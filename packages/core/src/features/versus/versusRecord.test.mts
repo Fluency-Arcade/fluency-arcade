@@ -24,7 +24,11 @@ const record = {
   lost: 1,
   drawn: 0,
   winRate: null,
-  headToHead: [{ name: "MINA", won: 2, lost: 1 }],
+  headToHead: [
+    { name: "MINA", won: 2, lost: 1, drawn: 0 },
+    { name: "SAM", won: 1, lost: 0, drawn: 1 },
+    { name: "BO", won: 0, lost: 0, drawn: 1 },
+  ],
   recent: [match, { ...match, rival: null, won: false }],
   rating: 1016,
 };
@@ -56,6 +60,13 @@ describe("versusRecordFromJson", () => {
     assert.equal(versusRecordFromJson({ ...record, rating: "1016" }), null);
     assert.equal(
       versusRecordFromJson({ ...record, headToHead: [{ name: 3 }] }),
+      null,
+    );
+    assert.equal(
+      versusRecordFromJson({
+        ...record,
+        headToHead: [{ name: "MINA", won: 2, lost: 1 }],
+      }),
       null,
     );
     assert.equal(
