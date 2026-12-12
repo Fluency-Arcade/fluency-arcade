@@ -8,7 +8,13 @@ export const MATCH_ENDS = ["hearts", "left", "draw"] as const;
 
 type MatchEnd = (typeof MATCH_ENDS)[number];
 
-export type HeadToHead = { name: string; won: number; lost: number };
+export type HeadToHead = {
+  name: string;
+  won: number;
+  lost: number;
+  /** Typing races against this rival that ended level. */
+  drawn: number;
+};
 
 export type RecentMatch = {
   /** The rival's name; null for a guest. */
@@ -31,7 +37,7 @@ export type VersusRecord = {
   drawn: number;
   /** Whole percent; null until VERSUS.recordWinRateFrom matches are played. */
   winRate: number | null;
-  /** One row per rival account, most played first. */
+  /** One row per rival account, most played (draws included) first. */
   headToHead: HeadToHead[];
   /** Newest first. */
   recent: RecentMatch[];
@@ -56,7 +62,8 @@ const isHeadToHead = (v: unknown): v is HeadToHead =>
   isRecord(v) &&
   typeof v.name === "string" &&
   isCount(v.won) &&
-  isCount(v.lost);
+  isCount(v.lost) &&
+  isCount(v.drawn);
 
 function matchFromJson(v: unknown): RecentMatch | null {
   if (!isRecord(v)) {

@@ -67,7 +67,9 @@ export function RecordModal({
                     {h.name.toUpperCase()}
                   </Text>
                   <Text style={styles.small}>
-                    {t("versusRecord.wonLost", { won: h.won, lost: h.lost })}
+                    {h.drawn > 0
+                      ? t("versusRecord.wonLostDrawn", h)
+                      : t("versusRecord.wonLost", h)}
                   </Text>
                 </View>
               ))

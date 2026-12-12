@@ -197,7 +197,40 @@ describe("versusRecordOf", () => {
       [record.recent[0].won, record.recent[0].drawn],
       [false, true],
     );
-    assert.deepEqual(record.headToHead, [{ name: "bo now", won: 1, lost: 0 }]);
+    assert.deepEqual(record.headToHead, [
+      { name: "bo now", won: 1, lost: 0, drawn: 1 },
+    ]);
+  });
+
+  it("gives a rival only drawn with a head-to-head row", () => {
+    const draw = match("bo", false, {
+      minigame: "typing-race",
+      winner: null,
+      reason: "draw",
+    });
+    const record = versusRecordOf([draw, match(null, true)], "me");
+
+    assert.deepEqual(record.headToHead, [
+      { name: "bo now", won: 0, lost: 0, drawn: 1 },
+    ]);
+  });
+
+  it("counts draws in the matches played against a rival when sorting", () => {
+    const draw = (rival: string) =>
+      match(rival, false, {
+        minigame: "typing-race",
+        winner: null,
+        reason: "draw",
+      });
+    const record = versusRecordOf(
+      [match("bo", true), draw("cy"), draw("cy")],
+      "me",
+    );
+
+    assert.deepEqual(
+      record.headToHead.map((h) => h.name),
+      ["cy now", "bo now"],
+    );
   });
 
   it("totals head-to-head per rival account by current name, most played first", () => {
@@ -214,8 +247,8 @@ describe("versusRecordOf", () => {
     );
 
     assert.deepEqual(record.headToHead, [
-      { name: "cy now", won: 1, lost: 2 },
-      { name: "bo now", won: 1, lost: 1 },
+      { name: "cy now", won: 1, lost: 2, drawn: 0 },
+      { name: "bo now", won: 1, lost: 1, drawn: 0 },
     ]);
     assert.deepEqual(
       [record.played, record.won, record.lost, record.winRate],
@@ -252,7 +285,9 @@ describe("versusRecordOf", () => {
     });
     const record = versusRecordOf([asP2], "me");
 
-    assert.deepEqual(record.headToHead, [{ name: "Bo", won: 1, lost: 0 }]);
+    assert.deepEqual(record.headToHead, [
+      { name: "Bo", won: 1, lost: 0, drawn: 0 },
+    ]);
     assert.deepEqual(
       [
         record.recent[0].won,

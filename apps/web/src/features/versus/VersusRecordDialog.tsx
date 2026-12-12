@@ -150,7 +150,9 @@ function Record({ record }: { record: VersusRecord }) {
               <li key={i} className={r.row}>
                 <span className={r.name}>{nameText(h.name, t)}</span>
                 <span className={r.wonLost}>
-                  {t("versusRecord.wonLost", { won: h.won, lost: h.lost })}
+                  {h.drawn > 0
+                    ? t("versusRecord.wonLostDrawn", h)
+                    : t("versusRecord.wonLost", h)}
                 </span>
               </li>
             ))}

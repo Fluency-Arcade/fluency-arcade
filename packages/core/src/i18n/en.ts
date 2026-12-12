@@ -701,6 +701,8 @@ export const en = {
     /** Head-to-head when every match so far was against a guest. */
     headToHeadNone: "Matches against other accounts show here.",
     wonLost: "{won} WON · {lost} LOST",
+    /** A head-to-head row once there is a draw against that rival, as the totals show DRAWN. */
+    wonLostDrawn: "{won} WON · {lost} LOST · {drawn} DRAWN",
     recent: "RECENT MATCHES",
     /** Hearts left at the end: yours, then the rival's. */
     hearts: "{mine}–{theirs}",

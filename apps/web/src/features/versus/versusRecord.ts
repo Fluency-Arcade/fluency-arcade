@@ -109,16 +109,18 @@ export function versusRecordOf(
       drawn += 1;
     }
 
-    // A draw counts in the totals only: neither player won it.
-    if (rivalId && !draw) {
+    if (rivalId) {
       const h = rivals.get(rivalId) ?? {
         name: rivalName ?? "",
         won: 0,
         lost: 0,
+        drawn: 0,
       };
 
       if (win) {
         h.won += 1;
+      } else if (draw) {
+        h.drawn += 1;
       } else {
         h.lost += 1;
       }
@@ -141,8 +143,9 @@ export function versusRecordOf(
   }
 
   // A stable sort, so rivals played as often keep the most recent first.
+  const playedAgainst = (h: HeadToHead) => h.won + h.lost + h.drawn;
   const headToHead = [...rivals.values()]
-    .sort((a, b) => b.won + b.lost - (a.won + a.lost))
+    .sort((a, b) => playedAgainst(b) - playedAgainst(a))
     .slice(0, VERSUS.recordHeadToHead);
 
   return {
