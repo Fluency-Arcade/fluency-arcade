@@ -146,3 +146,47 @@ test("Wordbies: letters fill in from half the walk, a knockout then scores 0, an
   await page.clock.fastForward(WORDBIES.missTagMs);
   await expect(missed).toBeHidden();
 });
+
+/** Hides or shows the page, as switching tabs does. */
+const setHidden = (page: Page, hidden: boolean) =>
+  page.evaluate((h) => {
+    Object.defineProperty(document, "hidden", {
+      configurable: true,
+      get: () => h,
+    });
+    Object.defineProperty(document, "visibilityState", {
+      configurable: true,
+      get: () => (h ? "hidden" : "visible"),
+    });
+    document.dispatchEvent(new Event("visibilitychange"));
+  }, hidden);
+
+test("Wordbies: a tab hidden during the countdown starts the run paused, and it plays on once the tab is back", async ({
+  page,
+}) => {
+  await startRun(page);
+  // Still in the 3, 2, 1.
+  await expect(
+    page.getByRole("status").filter({ hasText: /^[123]$/ }),
+  ).toBeVisible();
+  await setHidden(page, true);
+
+  // Thirty seconds hidden, a second at a time: the countdown reaches GO, but nothing sets off and no heart breaks.
+  for (let s = 0; s < 30; s++) {
+    await page.clock.fastForward(1000);
+    await expect(hearts(page, WORDBIES.hearts)).toBeVisible();
+  }
+
+  await expect(page.getByText(en.countdownGo)).toBeHidden();
+  await expect(walkers(page)).toHaveCount(0);
+
+  // Back on the tab, the first Wordbie sets off and the run plays as usual.
+  await setHidden(page, false);
+  await fastForwardTo(page, walkers(page).first());
+  await expect(hearts(page, WORDBIES.hearts)).toBeVisible();
+  await expect(gameOver(page)).toBeHidden();
+
+  // It walks on to Stik, untyped, and breaks one heart.
+  await fastForwardTo(page, hearts(page, WORDBIES.hearts - 1));
+  await expect(gameOver(page)).toBeHidden();
+});

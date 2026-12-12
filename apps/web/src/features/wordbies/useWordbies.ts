@@ -136,6 +136,11 @@ export function useWordbies(
 
     document.addEventListener("visibilitychange", onVisibility);
 
+    // A tab hidden during the countdown sends no change at GO: the run starts paused.
+    if (document.hidden) {
+      onVisibility();
+    }
+
     return () => {
       window.clearInterval(id);
       document.removeEventListener("visibilitychange", onVisibility);
