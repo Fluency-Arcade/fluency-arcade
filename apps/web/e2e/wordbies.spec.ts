@@ -185,4 +185,8 @@ test("Wordbies: a tab hidden during the countdown starts the run paused, and it 
   await fastForwardTo(page, walkers(page).first());
   await expect(hearts(page, WORDBIES.hearts)).toBeVisible();
   await expect(gameOver(page)).toBeHidden();
+
+  // It walks on to Stik, untyped, and breaks one heart.
+  await fastForwardTo(page, hearts(page, WORDBIES.hearts - 1));
+  await expect(gameOver(page)).toBeHidden();
 });
