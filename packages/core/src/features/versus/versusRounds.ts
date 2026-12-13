@@ -37,7 +37,6 @@ import {
   promptCards,
 } from "../../game/minigames/word-strike/wordStrikeRounds.ts";
 import type { Difficulty, Direction, Round } from "../../game/types.ts";
-import { isAcceptedAnswer } from "../../lib/matching.ts";
 import { drawOrder, rankOrder } from "../../lib/random.ts";
 import { wordsUpToTier } from "../../packs/index.ts";
 import type { LanguagePack } from "../../packs/types.ts";
@@ -419,11 +418,3 @@ export const roundDeadline = (
   startsAt +
   (minigame === "listening" ? LISTENING.firstSayingMaxMs : 0) +
   fuseMs;
-
-/** Whether an answer (typed, or a picked option) is right for the round, by the pack's matching settings. */
-export const isRightAnswer = (
-  pack: LanguagePack,
-  round: Round,
-  given: string,
-): boolean =>
-  isAcceptedAnswer(given, round.accepted, pack.matching, round.answerLang.code);
