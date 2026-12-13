@@ -4,7 +4,7 @@ import {
   judgePair,
   lockoutUntil,
 } from "@fluency-arcade/core/features/versus/versusPairs";
-import { isRightAnswer } from "@fluency-arcade/core/features/versus/versusRounds";
+import { isRightAnswer } from "@fluency-arcade/core/game/answer";
 import type { Round } from "@fluency-arcade/core/game/types";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import { and, eq, gt, isNull, lt, lte, or, sql } from "drizzle-orm";

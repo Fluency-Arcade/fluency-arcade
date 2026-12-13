@@ -8,6 +8,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { LISTENING, MAX_TIER, RULES, VERSUS } from "../../config/game.ts";
+import { isRightAnswer } from "../../game/answer.ts";
 import {
   buildSentenceRound,
   builtSentence,
@@ -30,7 +31,6 @@ import {
   dealDraw,
   dealtSettings,
   drawGame,
-  isRightAnswer,
   isSameChoice,
   roomRound,
   type RoomSettings,
@@ -222,6 +222,23 @@ describe("isRightAnswer on a Gap Guard pick", () => {
           );
         }
       }
+    });
+  }
+});
+
+describe("isRightAnswer on a Gap Guard pick that differs only by an accent", () => {
+  const cases = [
+    ["pl-en", "gap.she-teacher", "nauczycielką", "nauczycielka"],
+    ["fr-en", "gap.i-ate-at-restaurant", "mangé", "mange"],
+  ] as const;
+
+  for (const [packId, gapId, right, lookAlike] of cases) {
+    it(`${gapId}: "${lookAlike}" is wrong, "${right}" is right`, () => {
+      const pack = getPack(packId);
+      const round = roomRound(pack, gapRoom, gapId, byOption);
+
+      assert.equal(isRightAnswer(pack, round, lookAlike), false);
+      assert.equal(isRightAnswer(pack, round, right), true);
     });
   }
 });

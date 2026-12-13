@@ -7,10 +7,8 @@
  */
 import { ARENA } from "@fluency-arcade/core/config/game";
 import { judgePair } from "@fluency-arcade/core/features/versus/versusPairs";
-import {
-  isRightAnswer,
-  roomRound,
-} from "@fluency-arcade/core/features/versus/versusRounds";
+import { roomRound } from "@fluency-arcade/core/features/versus/versusRounds";
+import { isRightAnswer } from "@fluency-arcade/core/game/answer";
 import { choiceRound } from "@fluency-arcade/core/game/minigames/multiple-choice/multipleChoiceRounds";
 import type { ArenaMinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
 import type {
