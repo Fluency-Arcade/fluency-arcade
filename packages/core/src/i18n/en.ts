@@ -37,6 +37,87 @@ export const en = {
     label: "Difficulty",
     names: { easy: "EASY", normal: "NORMAL", hard: "HARD" },
   },
+  /** The level check (#769, round 59 option B): a new account finds its difficulty. */
+  levelCheck: {
+    title: "FIND YOUR LEVEL",
+    pageTitle: "Find your level",
+    loading: "Loading the level check",
+    step: "STEP {n} OF 3",
+    stepShort: "{n}/3",
+    done: "DONE",
+    skip: "SKIP",
+    whereHeading: "WHERE ARE YOU WITH {language}?",
+    whereLabel: "Where are you with {language}?",
+    /** The four answers to WHERE ARE YOU?. */
+    where: {
+      brandNew: {
+        name: "BRAND NEW",
+        line: "I'm just starting. No test, start on EASY.",
+      },
+      basics: { name: "A FEW BASICS", line: "I know some words and phrases." },
+      chats: {
+        name: "SIMPLE CHATS",
+        line: "I can order food and ask the way.",
+      },
+      advanced: {
+        name: "ADVANCED",
+        line: "I can follow most conversations.",
+      },
+    },
+    continue: "CONTINUE",
+    bandHeading: "TAP EVERY WORD YOU KNOW",
+    bandLine: "A few aren't real words. Tapping one counts against you.",
+    /** Each band's name: band 1 is the pack's most common words (tier 1). */
+    bands: {
+      "1": "BAND 1 · MOST COMMON",
+      "2": "BAND 2 · COMMON",
+      "3": "BAND 3 · LESS COMMON",
+    },
+    bandsShort: { "1": "BAND 1", "2": "BAND 2", "3": "BAND 3" },
+    bandWords: "Band {n} words",
+    tapped: "{n} TAPPED",
+    next: "NEXT",
+    quickHeading: "QUICK CHECK",
+    quickCount: "{n} / {of}",
+    quickProgress: "Check {n} of {of}",
+    quickLine: "You tapped this one. What does it mean?",
+    meanings: "Meanings",
+    resultHeading: "YOUR LEVEL",
+    resultSet: "Difficulty set to {difficulty}",
+    /** What the difficulty found means, by difficulty. */
+    resultLine: {
+      easy: "EASY sticks to the most common words while you learn them.",
+      normal:
+        "You know the most common words. NORMAL mixes them with the next band, so new words come in at your level.",
+      hard: "You know the common words well. HARD adds the less common ones too.",
+    },
+    passed: "{n} OF {of} · PASSED",
+    passedShort: "{n}/{of} PASSED",
+    yourLevel: "{n} OF {of} · YOUR LEVEL",
+    yourLevelShort: "{n}/{of} HERE",
+    yourLevelUnchecked: "YOUR LEVEL",
+    notPassed: "{n} OF {of}",
+    notChecked: "NOT CHECKED",
+    quickRight: "{n} OF {of} RIGHT",
+    quickRightShort: "{n}/{of}",
+    keepChecking:
+      "Your first 5 games keep checking. Take it again any time with FIND MY LEVEL by the difficulty.",
+    start: "START PLAYING",
+    /** The Single player area's link to take the check again. */
+    findMyLevel: "FIND MY LEVEL",
+  },
+  /** A solo game over's offer to move the difficulty, in the games after a level check (board Lv59Adjust). */
+  levelNudge: {
+    upTitle: "TOO EASY?",
+    upLine:
+      "You got {right} of {rounds} right on {difficulty}. {to} adds the less common words.",
+    downTitle: "TOUGH ONE?",
+    downLine:
+      "You got {right} of {rounds} right on {difficulty}. {to} sticks to the more common words while you learn them.",
+    moveUp: "MOVE UP TO {to}",
+    tryLower: "TRY {to}",
+    stay: "STAY ON {difficulty}",
+  },
   /** The practice duel: only the account's missed items, no best score. */
   practice: {
     button: "PRACTISE MISSED WORDS",

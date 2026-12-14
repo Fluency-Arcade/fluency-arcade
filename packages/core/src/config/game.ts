@@ -23,6 +23,8 @@ export const SETTING_KEYS = {
   studyDirection: "word-duel:study-direction",
   /** Story mode's difficulty, the one last picked on a scene page (#594). */
   storyDifficulty: "word-duel:story-difficulty",
+  /** The solo game overs left that may nudge the difficulty after a level check (#769). */
+  levelNudges: "word-duel:level-nudges",
 } as const;
 
 /** Solo duel rules. */
