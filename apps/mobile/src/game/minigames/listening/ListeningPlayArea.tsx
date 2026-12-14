@@ -186,7 +186,7 @@ function Meaning({
     >
       <LangText
         t={option}
-        numberOfLines={2}
+        numberOfLines={3}
         adjustsFontSizeToFit
         minimumFontScale={0.6}
         style={styles.meaningText}
