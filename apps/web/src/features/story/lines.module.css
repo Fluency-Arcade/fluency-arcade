@@ -72,3 +72,24 @@
 .you {
   background: var(--player);
 }
+
+/* Over the round's prompt: the line before and YOU · LINE n OF m. */
+.context {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: calc(10px * var(--s));
+  align-items: center;
+  padding: calc(14px * var(--s)) calc(20px * var(--s)) 0;
+  text-align: center;
+}
+
+/* Hard's note under the typed line. */
+.spacing {
+  margin: calc(8px * var(--s)) 0 0;
+  font-size: calc(12px * var(--s));
+  font-weight: 700;
+  color: var(--muted);
+  text-align: center;
+  letter-spacing: 2px;
+}

@@ -1,0 +1,163 @@
+/* A scene's game over (design canvas round 57, option B; source board St57BOver). */
+
+.over {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: calc(14px * var(--s));
+  min-height: 0;
+  padding: calc(44px * var(--s)) calc(28px * var(--s)) calc(20px * var(--s));
+  overflow-y: auto;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(14px * var(--s)) calc(24px * var(--s));
+  align-items: flex-end;
+}
+
+.titleBox {
+  display: flex;
+  flex: 1 1 calc(240px * var(--s));
+  flex-direction: column;
+  gap: 6px;
+}
+
+.title {
+  margin: 0;
+  font-size: calc(32px * var(--s));
+  letter-spacing: 3px;
+}
+
+.cleared {
+  color: #1e9c8a;
+}
+
+.lost {
+  color: #e0284a;
+}
+
+.phrase {
+  font-family: var(--font-words);
+  font-size: calc(20px * var(--s));
+}
+
+.scoreBox {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-end;
+}
+
+.label {
+  margin: 0;
+  font-size: calc(13px * var(--s));
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.score {
+  font-size: calc(40px * var(--s));
+  font-weight: 700;
+  line-height: 1;
+}
+
+.actions {
+  --btn-ink: var(--ink);
+  --btn-edge: var(--ink);
+
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-width: 0;
+}
+
+.action {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.lines {
+  display: flex;
+  gap: calc(14px * var(--s));
+  align-items: center;
+}
+
+.squares {
+  flex: 1;
+  height: calc(12px * var(--s));
+}
+
+.count {
+  flex: none;
+  font-family: var(--font-words);
+  font-size: calc(16px * var(--s));
+  color: #4a4060;
+}
+
+.review {
+  display: flex;
+  flex-direction: column;
+  padding-top: calc(10px * var(--s));
+  border-top: 4px solid var(--ink);
+}
+
+.rows {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px calc(14px * var(--s));
+  align-items: baseline;
+  padding: calc(10px * var(--s)) 0;
+  border-bottom: 2px solid var(--track);
+}
+
+.lineNumber {
+  flex: none;
+  width: calc(56px * var(--s));
+}
+
+.said {
+  display: flex;
+  flex: 1 1 calc(260px * var(--s));
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.target {
+  font-family: var(--font-words);
+  font-size: calc(20px * var(--s));
+}
+
+.base {
+  font-family: var(--font-words);
+  font-size: calc(15px * var(--s));
+  color: var(--muted);
+}
+
+.given {
+  flex: none;
+  font-family: var(--font-words);
+  font-size: calc(16px * var(--s));
+  color: #b8203f;
+}
+
+@media (width < 600px) {
+  .over {
+    padding-inline: calc(16px * var(--s));
+  }
+
+  .title {
+    font-size: calc(24px * var(--s));
+  }
+}
