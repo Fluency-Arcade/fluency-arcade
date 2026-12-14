@@ -14,11 +14,14 @@ import n from "./nav.module.css";
 export function TopBar({
   lead,
   title,
+  status,
   account,
 }: {
   lead: ReactNode;
   /** An area screen's coloured title strip; on a phone it drops under the bar. */
   title?: ReactNode;
+  /** Shown just before the corner, such as a flashcard session's card count. */
+  status?: ReactNode;
   /**
    * The `AccountCorner`. Undefined in a page's fallback, before the account
    * is read: the corner is then held empty, so the sound button and the
@@ -37,6 +40,7 @@ export function TopBar({
       <div
         className={`${n.barCorner} ${account === undefined ? n.barCornerWaiting : ""}`}
       >
+        {status}
         <div className={`${n.cornerFrame} ${joined ? n.cornerJoined : ""}`}>
           <SoundButton className={n.cornerSound} />
           {joined && <span className={n.cornerDivider} aria-hidden="true" />}

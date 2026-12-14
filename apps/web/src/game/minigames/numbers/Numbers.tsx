@@ -17,9 +17,13 @@ import tm from "@/components/title.module.css";
 
 import styles from "./numbers.module.css";
 
-/** Says the pack's number prompts, dates in the current year. */
+/** Says the pack's number prompts, dates in the current year and prices in its currency. */
 const sayerFor = (pack: LanguagePack) =>
-  numberSayer(pack.meta.target.code, new Date().getFullYear());
+  numberSayer(
+    pack.meta.target.code,
+    new Date().getFullYear(),
+    pack.meta.currency,
+  );
 
 /** The sample answer on the card and in the how-to: 03:45, drawn in boxes. */
 function SampleBoxes({ className }: { className: string }) {

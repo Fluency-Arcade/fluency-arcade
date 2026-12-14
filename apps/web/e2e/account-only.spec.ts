@@ -5,9 +5,10 @@ import { test } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";
 
 /**
- * The daily challenge, the Wordbook and Study keep an account's history
+ * The daily challenge, the Wordbook and study mode keep an account's history
  * (ADR 0008), and Versus and Arena are for accounts only (#519, #418): a
- * guest's MULTIPLAYER and DAILY cards are locked, and the Wordbook asks a guest to sign in. Playing
+ * guest's MULTIPLAYER and DAILY cards are locked, and the Wordbook and
+ * study mode ask a guest to sign in. Playing
  * them signed in is covered by the account journeys and the Versus tests.
  */
 
@@ -75,24 +76,27 @@ test("the daily challenge sends a guest back to the hub", async ({ page }) => {
   await expect(lockedCard(page, en.daily.tag)).toBeVisible();
 });
 
-test("STUDY opens the Wordbook, which asks a guest to sign in", async ({
+test("STUDY opens study mode, which asks a guest to sign in", async ({
   page,
 }) => {
   const study = page.getByRole("link", { name: new RegExp(en.nav.study) });
 
   await page.goto("/");
+  await expect(study).toContainText(en.nav.studyLine);
   await expectHydrated(study);
   await study.click();
-  await expect(page).toHaveURL("/wordbook");
-  await expect(wordbookPrompt(page)).toBeVisible();
+  await expect(page).toHaveURL("/study");
+  await expect(page.getByText(en.study.guestTitle)).toBeVisible();
+  await expect(
+    page.getByText(en.study.signInToStudy, { exact: true }),
+  ).toHaveCount(2);
   await expectSignInOffer(
     page,
     page.getByRole("main").getByRole("button", { name: en.account.signIn }),
   );
 });
 
-test("the old Study address opens the Wordbook", async ({ page }) => {
-  await page.goto("/study");
-  await expect(page).toHaveURL("/wordbook");
+test("the Wordbook asks a guest to sign in", async ({ page }) => {
+  await page.goto("/wordbook");
   await expect(wordbookPrompt(page)).toBeVisible();
 });

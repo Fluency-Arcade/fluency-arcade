@@ -1,0 +1,87 @@
+"use client";
+
+import {
+  type ComeBack,
+  comeBackIn,
+} from "@fluency-arcade/core/features/study/comeBack";
+import type { StudySession } from "@fluency-arcade/core/features/study/flashcards";
+import {
+  type CardRating,
+  comeBackTimes,
+  RATINGS,
+} from "@fluency-arcade/core/game/fsrs/cardOf";
+import { useTranslations } from "next-intl";
+
+import type { Translator } from "@/i18n/translator";
+
+import { Button } from "../../components/ui/Button";
+import type { StudyCard } from "./server/studyDeal";
+
+import c from "./session.module.css";
+
+const comeBackText = (t: Translator, when: ComeBack) =>
+  when.unit === "soon"
+    ? t("study.comeBack.soon")
+    : t(`study.comeBack.${when.unit}`, { n: when.n });
+
+/**
+ * The four ratings under a flipped card (keys 1 to 4), each with when the
+ * card would come back: FSRS's own preview from the card's answers so far,
+ * this session's included, as of the flip.
+ */
+export function Ratings({
+  card,
+  session,
+  flippedAt,
+  onRate,
+}: {
+  card: StudyCard;
+  session: StudySession;
+  flippedAt: number;
+  onRate: (rating: CardRating) => void;
+}) {
+  const t = useTranslations();
+  const now = new Date(flippedAt);
+  const times = comeBackTimes(
+    [
+      ...card.answers,
+      ...session.ratings
+        .filter((r) => r.itemId === card.itemId)
+        .map((r) => ({
+          at: new Date(r.at),
+          right: r.rating !== "again",
+          rating: r.rating,
+        })),
+    ],
+    now,
+  );
+
+  return (
+    <div role="group" aria-label={t("study.rateGroup")} className={c.ratings}>
+      {RATINGS.map((rating, i) => {
+        const when = comeBackText(
+          t,
+          comeBackIn(times[rating].getTime() - now.getTime()),
+        );
+        const name = t(`study.ratings.${rating}`);
+
+        return (
+          <Button
+            key={rating}
+            className={`${c.rate} ${c[rating]}`}
+            aria-label={t("study.rateAria", { rating: name, key: i + 1, when })}
+            // eslint-disable-next-line jsx-a11y/no-autofocus -- focus moves to the next action (docs/standards.md section 6): after a flip, GOOD, so Enter rates as Anki's default does.
+            autoFocus={rating === "good"}
+            onClick={() => onRate(rating)}
+          >
+            <span className={c.rateNumber} aria-hidden="true">
+              {i + 1}
+            </span>
+            <span className={c.rateName}>{name}</span>
+            <span className={c.rateWhen}>{when}</span>
+          </Button>
+        );
+      })}
+    </div>
+  );
+}

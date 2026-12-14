@@ -22,6 +22,8 @@ export const SETTING_KEYS = {
   gauntletMode: "word-duel:gauntlet-mode",
   /** Typing race's text: WORDS or SENTENCES. */
   raceText: "word-duel:race-text",
+  /** Study mode's direction switch (#764), apart from the minigames' direction. */
+  studyDirection: "word-duel:study-direction",
 } as const;
 
 /** Solo duel rules. */
@@ -94,7 +96,7 @@ export const FUSE = {
     gauntletMs: { normal: 10_000, hard: 9_000 },
     floorMs: 5_000,
   },
-  // Hear it, then type four digits. The Gauntlet never deals Numbers; its fuses are kept only to fill the record.
+  // Hear it, then type its digits. The Gauntlet never deals Numbers; its fuses are kept only to fill the record.
   numbers: {
     soloStartMs: 12_000,
     gauntletMs: { normal: 11_000, hard: 10_000 },
@@ -467,3 +469,16 @@ export const ARENA = {
   /** A Spike deals the rival's next challenge this far above their Arena rating. */
   spikeAbove: { min: 200, max: 300 },
 } as const;
+
+/** Study mode's flashcards (#764). */
+export const STUDY = {
+  /** The most cards a DUE session deals, as PRACTISE N DUE does. */
+  dueSession: 20,
+  /** The cards a NEW WORDS session deals. */
+  newSession: 10,
+  /** The other cards shown before a card rated AGAIN comes back. */
+  againGap: 3,
+} as const;
+
+/** The minigame id a flashcard session's duel is kept under: study mode, not a minigame (#764). */
+export const FLASHCARDS_ID = "flashcards" as const;

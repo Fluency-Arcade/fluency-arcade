@@ -133,7 +133,7 @@ function groupedFromJson(v: unknown): GroupedEntry | null {
   const nextDue = dayOf(v.nextDue);
 
   return label && lastAt && nextDue
-    ? { ...entry, label, lastAt, nextDue }
+    ? { ...entry, label, lastAt, nextDue, studied: v.studied === true }
     : null;
 }
 

@@ -1,0 +1,74 @@
+/**
+ * The study screen's DUE decks (#764): for each direction, its due cards in
+ * the draw's order (most at risk first) and how many more come due by this
+ * time tomorrow, worked out from the round log like the Wordbook's counts.
+ */
+import { WORDBOOK } from "../../config/game.ts";
+import { type Card, cardOf, isDue } from "../../game/fsrs/cardOf.ts";
+import {
+  type AnswerRow,
+  cardAnswerOf,
+  dueCards,
+  dueIdsOf,
+} from "../../game/fsrs/dueCards.ts";
+import type { Direction } from "../../game/types.ts";
+
+/** One direction's DUE deck: its due items, most at risk first, the cards due tomorrow, and how many cards it has at all (none: a brand-new account). */
+export type DueDeck = { due: string[]; tomorrow: number; cards: number };
+
+const HOUR_MS = 3_600_000;
+
+/** The cards in `kind` as of `now`. */
+function cardsIn(rows: readonly AnswerRow[], kind: Direction, now: Date) {
+  // React Native's Hermes has no `Map.groupBy`: a loop instead.
+  const byItem = new Map<string, AnswerRow[]>();
+
+  for (const r of rows) {
+    if (r.promptKind !== kind) {
+      continue;
+    }
+
+    const answers = byItem.get(r.itemId);
+
+    if (answers) {
+      answers.push(r);
+    } else {
+      byItem.set(r.itemId, [r]);
+    }
+  }
+
+  return [...byItem.values()].map((answers) =>
+    cardOf(answers.map(cardAnswerOf), now),
+  );
+}
+
+/** How many of `cards` aren't due now but come due within `WORDBOOK.tomorrowHours`, as `dueForecast` counts items. */
+function dueTomorrow(cards: readonly Card[], now: Date) {
+  const from = now.getTime();
+  const to = from + WORDBOOK.tomorrowHours * HOUR_MS;
+
+  return cards.filter((c) => {
+    const at = c.due.getTime();
+
+    return !isDue(c) && at > from && at <= to;
+  }).length;
+}
+
+/** Each direction's DUE deck as of `now`. */
+export function dueDecks(
+  rows: readonly AnswerRow[],
+  now: Date,
+): Record<Direction, DueDeck> {
+  const cards = dueCards(rows, now);
+  const deck = (kind: Direction): DueDeck => {
+    const inKind = cardsIn(rows, kind, now);
+
+    return {
+      due: dueIdsOf(cards, [kind]),
+      tomorrow: dueTomorrow(inKind, now),
+      cards: inKind.length,
+    };
+  };
+
+  return { toTarget: deck("toTarget"), toBase: deck("toBase") };
+}
