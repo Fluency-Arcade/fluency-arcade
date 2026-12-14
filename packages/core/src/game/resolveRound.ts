@@ -91,13 +91,15 @@ export function resolveRound(state: DuelState, action: Resolve): DuelState {
     ? pairing === "wrong" || boardCleared
     : stageCleared;
 
-  const lastItem =
-    state.dailyTotal != null && state.rounds.length + 1 >= state.dailyTotal;
+  // A daily challenge ends on its last item, a story game on its last YOU line.
+  const total = state.dailyTotal ?? state.storyLines;
+  const lastItem = total != null && state.rounds.length + 1 >= total;
   const gameOver = hearts.you === 0 || lastItem;
   const newBest =
     gameOver &&
     !state.practice &&
     !daily &&
+    state.storyLines == null &&
     state.best != null &&
     score > state.best;
   const played: PlayedRound = {

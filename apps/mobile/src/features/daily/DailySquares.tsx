@@ -1,14 +1,14 @@
-import {
-  type DailySquare,
-  dailySquares,
-} from "@fluency-arcade/core/features/daily/daily";
 import type { DuelState } from "@fluency-arcade/core/game/duel";
+import {
+  type ProgressSquare,
+  progressSquares,
+} from "@fluency-arcade/core/game/progressSquares";
 import { StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { colors } from "@/theme/theme";
 
-const SQUARE_COLOR: Record<DailySquare, string> = {
+const SQUARE_COLOR: Record<ProgressSquare, string> = {
   right: colors.player,
   missed: colors.rival,
   now: colors.accent,
@@ -18,7 +18,7 @@ const SQUARE_COLOR: Record<DailySquare, string> = {
 /** The daily challenge's progress towards its last item, in the stage bar's place: one square per item (round 45, option A). */
 export function DailyProgress({ state }: { state: DuelState }) {
   const t = useTranslations();
-  const squares = dailySquares(state);
+  const squares = progressSquares(state);
 
   return (
     <View

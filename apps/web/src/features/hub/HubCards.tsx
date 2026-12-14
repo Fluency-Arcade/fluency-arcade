@@ -4,6 +4,8 @@ import type { ReactNode } from "react";
 
 import { ArrowNav } from "../../components/ArrowNav";
 import { BookIcon } from "../../components/icons/BookIcon";
+import { type StoryHub, StoryHubCard } from "../story/StoryHubCard";
+import { StoryIcon } from "../story/StoryIcons";
 import { HubCard } from "./HubCard";
 import { StudyHubCard } from "./StudyHubCard";
 
@@ -13,7 +15,8 @@ import n from "../../components/nav.module.css";
 const PLAY_PATH = "M0 0h1v8h-1zM1 1h1v6h-1zM2 2h1v4h-1zM3 3h1v2h-1z";
 
 /**
- * The hub's cards (board LayoutCalmHub*): the play cards together, SINGLE
+ * The hub's cards (board LayoutCalmHub*): STORY first where the pack has
+ * scenes (#594, St57AHub), then the play cards together, SINGLE
  * PLAYER and `daily` (the daily challenge's card), then STUDY. The
  * leaderboards have no card while they cover only Gauntlet: Gauntlet's card
  * and game over link to them. STUDY opens study mode, its line counting the
@@ -26,8 +29,11 @@ export async function HubCards({
   hub,
 }: {
   daily: ReactNode;
-  /** An account's due cards per direction (null for a guest); none in the fallback. */
-  hub?: { studyDue: Record<Direction, number> | null };
+  /** An account's due cards per direction (null for a guest), and story mode (null for a pack without it); none in the fallback. */
+  hub?: {
+    studyDue: Record<Direction, number> | null;
+    story: StoryHub | null;
+  };
 }) {
   const t = await getTranslations();
   const study = {
@@ -38,6 +44,12 @@ export async function HubCards({
 
   return (
     <ArrowNav className={n.hub} aria-label={t("nav.areasLabel")}>
+      {hub?.story && (
+        <StoryHubCard
+          story={hub.story}
+          icon={<StoryIcon className={n.cardIcon} />}
+        />
+      )}
       <HubCard
         href="/single-player"
         className={n.cardSingle}

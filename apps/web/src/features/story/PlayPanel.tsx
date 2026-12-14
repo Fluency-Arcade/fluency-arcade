@@ -1,0 +1,55 @@
+"use client";
+
+import { STORY_DIFFICULTIES } from "@fluency-arcade/core/config/game";
+import Link from "next/link";
+import { useTranslations } from "next-intl";
+
+import { buttonClass } from "../../components/ui/Button";
+import { ToggleGroup } from "../../components/ui/ToggleGroup";
+import { storyDifficulty } from "./storySettings";
+
+import s from "./story.module.css";
+
+/**
+ * Step 4, PLAY THE SCENE (board St57BStart): the difficulty, the last one
+ * picked in this browser (else EASY), a line on what it asks, and START.
+ */
+export function PlayPanel({
+  sceneId,
+  language,
+}: {
+  sceneId: string;
+  /** The pack's target language's name, for Hard's line. */
+  language: string;
+}) {
+  const t = useTranslations();
+  const difficulty = storyDifficulty.useValue();
+
+  return (
+    <section className={s.play} aria-labelledby="play-scene">
+      <div className={s.playPick}>
+        <h3 id="play-scene" className={s.playTitle}>
+          <span className={`${s.stepNumber} ${s.playNumber}`}>4</span>
+          {t("story.steps.play")}
+        </h3>
+        <ToggleGroup
+          label={t("story.difficultyLabel")}
+          options={STORY_DIFFICULTIES}
+          value={difficulty}
+          onValueChange={storyDifficulty.set}
+          className={s.difficulty}
+          renderOption={(d) => t(`story.difficulties.${d}`)}
+        />
+        <p className={s.playHint}>
+          {t(`story.hints.${difficulty}`, { language })}
+        </p>
+      </div>
+      <Link
+        href={`/story/${sceneId}/play/${difficulty}`}
+        className={buttonClass(s.startButton, "primary")}
+      >
+        {t("story.start")}
+      </Link>
+    </section>
+  );
+}

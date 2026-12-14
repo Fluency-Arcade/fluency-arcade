@@ -36,6 +36,12 @@ export interface DuelState {
   practice: boolean;
   /** A daily challenge: how many items it asks. The duel ends once all are asked, and keeps no best score. Null otherwise. */
   dailyTotal: number | null;
+  /**
+   * A story game (#594): how many YOU lines its scene has. It plays them in
+   * order and ends after the last or out of hearts, and keeps no best score.
+   * Null otherwise.
+   */
+  storyLines: number | null;
   /** A Gauntlet run: a random minigame each round, the score its rounds survived. Null for any other duel. */
   gauntlet: GauntletRun | null;
   /** A solo duel's minigame, whose fuse it plays at (`FUSE`). Null for a Gauntlet run, whose rounds bring their own. */
@@ -144,13 +150,14 @@ function afterRounds(lastMissed: string[], rounds: PlayedRound[]): string[] {
 }
 
 /**
- * What kind of duel: a solo duel of one `minigame` (a practice duel or a
- * daily challenge too) or a Gauntlet run. A solo duel
+ * What kind of duel: a solo duel of one `minigame` (a practice duel, a
+ * daily challenge or a story game too) or a Gauntlet run. A solo duel
  * must name its minigame, since its fuse is that game's.
  */
 export type DuelKind = {
   practice?: boolean;
   dailyTotal?: number | null;
+  storyLines?: number | null;
 } & (
   | { minigame: RoundMinigameId; gauntlet?: never }
   | { gauntlet: GauntletRun; minigame?: never }
@@ -159,7 +166,7 @@ export type DuelKind = {
 /** The fields that say what kind of duel a state is, kept across play again. */
 type KindOf = Pick<
   DuelState,
-  "practice" | "dailyTotal" | "gauntlet" | "minigame"
+  "practice" | "dailyTotal" | "storyLines" | "gauntlet" | "minigame"
 >;
 
 /**
@@ -192,6 +199,7 @@ export function initialDuel(sample: Round, kind: DuelKind): DuelState {
   return freshDuel(sample, {
     practice: kind.practice ?? false,
     dailyTotal: kind.dailyTotal ?? null,
+    storyLines: kind.storyLines ?? null,
     gauntlet: kind.gauntlet ?? null,
     minigame: kind.minigame ?? null,
   });
@@ -200,7 +208,7 @@ export function initialDuel(sample: Round, kind: DuelKind): DuelState {
 /** A duel of this kind on its ready screen; play again starts from one too. */
 function freshDuel(
   sample: Round,
-  { practice, dailyTotal, gauntlet, minigame }: KindOf,
+  { practice, dailyTotal, storyLines, gauntlet, minigame }: KindOf,
 ): DuelState {
   const hearts = gauntlet ? gauntletHearts(gauntlet.mode) : RULES.startHearts;
 
@@ -213,6 +221,7 @@ function freshDuel(
     newBest: false,
     practice,
     dailyTotal,
+    storyLines,
     gauntlet: gauntlet && newRun(gauntlet.mode),
     minigame,
     lastMissed: null,

@@ -1,6 +1,7 @@
 import { RULES } from "@fluency-arcade/core/config/game";
 import { type DuelState, padScore } from "@fluency-arcade/core/game/duel";
 import { useTranslations } from "next-intl";
+import type { ReactNode } from "react";
 
 import { HeartRow } from "../../components/ui/PixelHeart";
 import { DailyProgress } from "../daily/DailySquares";
@@ -34,8 +35,15 @@ function YourHearts({ state }: { state: DuelState }) {
   );
 }
 
-/** Top of the board: your hearts, the score, and stage progress underneath (a daily challenge's squares instead). */
-export function Hud({ state }: { state: DuelState }) {
+/** Top of the board: your hearts, the score, and stage progress underneath (a daily challenge's squares, or `progress`, instead). */
+export function Hud({
+  state,
+  progress,
+}: {
+  state: DuelState;
+  /** In the stage bar's place: a story game's line squares. */
+  progress?: ReactNode;
+}) {
   const t = useTranslations();
 
   const { outcome, animating, fxKey, phase, stage } = state;
@@ -86,11 +94,12 @@ export function Hud({ state }: { state: DuelState }) {
         </div>
       </div>
       {/* A daily challenge shows its items instead of stages; a Matching pairs board is the stage, with its own fuse instead of a bar. */}
-      {state.dailyTotal != null ? (
-        <DailyProgress state={state} />
-      ) : (
-        !state.round.board && <StageProgress state={state} stage={stage} />
-      )}
+      {progress ??
+        (state.dailyTotal != null ? (
+          <DailyProgress state={state} />
+        ) : (
+          !state.round.board && <StageProgress state={state} stage={stage} />
+        ))}
     </>
   );
 }

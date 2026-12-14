@@ -139,3 +139,44 @@ describe("resolveRound in a daily challenge", () => {
     assert.equal(missedInARow(10).outcome?.gameOver, true);
   });
 });
+
+describe("resolveRound in a story game", () => {
+  /** A story game of 4 YOU lines, played with these outcomes in order. */
+  function played(...right: boolean[]): DuelState {
+    let state = playing({ storyLines: 4, best: 0 });
+
+    for (const [i, r] of right.entries()) {
+      state = resolveRound(
+        { ...state, phase: "playing" },
+        r
+          ? { loser: "rival", reason: "correct", given: "b", at: 1000 + i }
+          : { loser: "you", reason: "wrong", given: "d", at: 1000 + i },
+      );
+    }
+
+    return state;
+  }
+
+  it("breaks a heart of yours on a miss", () => {
+    assert.equal(played(false).hearts.you, playing().hearts.you - 1);
+  });
+
+  it("ends after its last YOU line, with a heart left", () => {
+    assert.equal(played(true, false, true).outcome?.gameOver, false);
+    assert.equal(played(true, false, true, false).outcome?.gameOver, true);
+  });
+
+  it("ends out of hearts before its last line", () => {
+    const lost = played(false, false, false);
+
+    assert.equal(lost.outcome?.gameOver, true);
+    assert.equal(lost.hearts.you, 0);
+  });
+
+  it("keeps no best score", () => {
+    const over = played(true, true, true, true);
+
+    assert.equal(over.newBest, false);
+    assert.equal(over.best, 0);
+  });
+});

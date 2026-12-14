@@ -15,6 +15,7 @@ import type {
   languagePackSchema,
   matchingSettingsSchema,
   packMetaSchema,
+  scenesSchema,
   wordItemSchema,
   wordNotesSchema,
 } from "./schema.ts";
@@ -43,6 +44,10 @@ export type LanguagePack = z.infer<typeof languagePackSchema>;
  * settings. Words, gaps and grammar points load apart (`PackContent`) for the
  * chosen language only, so no screen bundles every pack's.
  */
+/** A story mode scene (#594) and one of its lines. */
+export type Scene = z.infer<typeof scenesSchema>[number];
+export type SceneLine = Scene["lines"][number];
+
 export type WordNote = z.infer<typeof wordNotesSchema>[number];
 
 export type PackShell = Omit<LanguagePack, "words" | "gaps" | "grammar">;

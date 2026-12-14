@@ -220,6 +220,11 @@ export const en = {
     /** The mobile app hub's WORDBOOK card's line. */
     wordbookLine: "Focus and progress",
     leaderboard: "LEADERBOARD",
+    story: "STORY",
+    /** The STORY card's line for an account: the pack's scenes it has cleared. */
+    storyLine: "{n} of {total} scenes cleared",
+    /** The STORY card's line for a guest, who can play the first scene. */
+    storyLineGuest: "First scene free",
     /** A page's skeleton, for screen readers while the page loads. */
     loading: "LOADING…",
   },
@@ -644,7 +649,11 @@ export const en = {
     /** {from} and {to} are language names. */
     directionAria: "Swap direction, now {from} to {to}",
     wordbook: "WORDBOOK",
-    sets: { due: "DUE", new: "NEW WORDS" },
+    sets: { due: "DUE", new: "NEW WORDS", scene: "SCENE" },
+    /** A scene's deck (story mode's STUDY step): its words, all in one session. */
+    sceneWords:
+      "{n, plural, one {word in this scene} other {words in this scene}}",
+    guestScene: "The words of a story mode scene",
     dueNow: "{n, plural, one {card due now} other {cards due now}}",
     dueNone: "Nothing due right now",
     dueFresh:
@@ -705,6 +714,78 @@ export const en = {
         "{n, plural, =0 {} one {1 card is due tomorrow.} other {# cards are due tomorrow.}}",
       more: "STUDY MORE",
       back: "BACK",
+    },
+  },
+  /** Story mode (#594): the scene list, a scene's page and steps, the scene game and its game over. */
+  story: {
+    pageTitle: "Story",
+    title: "STORY",
+    scenesLabel: "Scenes",
+    sceneNumber: "SCENE {n}",
+    counts: "{lines} lines · {words} words",
+    cleared: "CLEARED",
+    /** {difficulty} is the hardest one the scene was won at, e.g. EASY. */
+    clearedAt: "CLEARED · {difficulty}",
+    play: "PLAY",
+    lockedAria: "Locked: sign in to play",
+    signIn: "SIGN IN",
+    guestNotice:
+      "{n, plural, one {Sign in to keep the scene you clear.} other {Guests can play the first scene. Sign in to play all # and keep the ones you clear.}}",
+    stepsLabel: "Steps",
+    steps: {
+      listen: "LISTEN",
+      listenLine: "Hear the scene, line by line",
+      words: "WORDS",
+      wordsLine: "The {n} words and their meanings",
+      study: "STUDY",
+      studyLine: "Study these {n} words",
+      play: "PLAY THE SCENE",
+    },
+    done: "Done",
+    opensStudy: "Opens study mode",
+    difficultyLabel: "Difficulty",
+    difficulties: { easy: "EASY", medium: "MEDIUM", hard: "HARD" },
+    /** {language} is the pack's target language. */
+    hints: {
+      easy: "Join the word tiles into each line.",
+      medium: "Pick the missing word in each line.",
+      hard: "Type each whole line in {language}.",
+    },
+    start: "START",
+    speakers: { staff: "STAFF", you: "YOU" },
+    listen: "LISTEN",
+    replay: "REPLAY",
+    pause: "Pause",
+    resume: "Play",
+    previous: "PREVIOUS",
+    previousAria: "Previous line",
+    next: "NEXT",
+    lineOf: "LINE {n} OF {total}",
+    linesAria: "Line {n} of {total}",
+    backToScene: "BACK TO THE SCENE",
+    wordsTitle: "{n} WORDS IN THIS SCENE",
+    /** {word} is the target word the button says. */
+    say: "Say {word}",
+    nextStudy: "NEXT: STUDY",
+    typeLine: "Type the line in {language}",
+    spacing: "SPACES AND FULL STOPS DON’T COUNT",
+    enter: "ENTER",
+    over: {
+      cleared: "SCENE CLEARED",
+      lost: "OUT OF HEARTS",
+      score: "SCORE · {difficulty}",
+      right: "{n} of {total} lines right",
+      outOn: "Out of hearts on line {n} of {total}",
+      linesAria: "{n} of {total} lines right",
+      toReview: "TO REVIEW",
+      line: "LINE {n}",
+      /** Read before the struck-through answer the player gave. */
+      youSaid: "You answered",
+      timedOut: "Out of time",
+      nextScene: "NEXT SCENE",
+      playAgain: "PLAY AGAIN",
+      start: "START",
+      scene: "SCENE",
     },
   },
   wordbook: {
