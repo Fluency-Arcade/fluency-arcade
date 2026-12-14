@@ -52,7 +52,7 @@ describe("storyRound at Easy", () => {
 
   it("counts as a gap round against every item the line uses", () => {
     assert.equal(round.promptKind, "gap");
-    assert.equal(round.promptId, "scene.cafe.4");
+    assert.equal(round.promptId, "cafe.4");
     assert.deepEqual(round.lineItems, [
       "시원하다.cool",
       "커피.coffee",

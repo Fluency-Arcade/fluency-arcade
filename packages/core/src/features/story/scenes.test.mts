@@ -25,7 +25,7 @@ const ITEMS: Item[] = [
 ];
 
 const CAFE: Scene = {
-  id: "scene.cafe",
+  id: "cafe",
   name: "At the café",
   target: "카페에서",
   icon: "cup",
@@ -77,7 +77,7 @@ describe("sceneProblems", () => {
 
   it("finds a repeated scene id", () => {
     assert.deepEqual(sceneProblems([CAFE, CAFE], ITEMS), [
-      "scenes.json scene.cafe: id used twice",
+      "scenes.json cafe: id used twice",
     ]);
   });
 
@@ -88,7 +88,7 @@ describe("sceneProblems", () => {
     };
 
     assert.deepEqual(sceneProblems([scene], ITEMS), [
-      "scenes.json scene.cafe line 1: no item 차.tea",
+      "scenes.json cafe line 1: no item 차.tea",
     ]);
   });
 
@@ -96,7 +96,7 @@ describe("sceneProblems", () => {
     const scene = { ...CAFE, lines: [CAFE.lines[0]] };
 
     assert.deepEqual(sceneProblems([scene], ITEMS), [
-      "scenes.json scene.cafe: no YOU line",
+      "scenes.json cafe: no YOU line",
     ]);
   });
 
@@ -104,7 +104,7 @@ describe("sceneProblems", () => {
     const scene = { ...CAFE, lines: [{ ...CAFE.lines[1], items: [] }] };
 
     assert.deepEqual(sceneProblems([scene], ITEMS), [
-      "scenes.json scene.cafe line 1: a YOU line needs at least one item",
+      "scenes.json cafe line 1: a YOU line needs at least one item",
     ]);
   });
 
@@ -115,7 +115,7 @@ describe("sceneProblems", () => {
     };
 
     assert.deepEqual(sceneProblems([scene], ITEMS), [
-      "scenes.json scene.cafe line 1: 주다 is not in the line",
+      "scenes.json cafe line 1: 주다 is not in the line",
     ]);
   });
 });

@@ -82,7 +82,7 @@ describe("storyRecordOf", () => {
 
     assert.equal(r.mode, "story");
     assert.equal(r.minigameId, "story-medium");
-    assert.equal(r.sceneId, "scene.cafe");
+    assert.equal(r.sceneId, "cafe");
     assert.equal(r.direction, null);
     assert.equal(r.stageReached, 2);
   });
@@ -93,11 +93,11 @@ describe("storyRecordOf", () => {
     assert.deepEqual(
       r.rounds.map((x) => [x.itemId, x.promptId, x.promptKind, x.stage]),
       [
-        ["커피.coffee", "scene.cafe.2", "toTarget", 1],
-        ["주다.give", "scene.cafe.2", "toTarget", 1],
-        ["시원하다.cool", "scene.cafe.4", "toTarget", 2],
-        ["커피.coffee", "scene.cafe.4", "toTarget", 2],
-        ["주다.give", "scene.cafe.4", "toTarget", 2],
+        ["커피.coffee", "cafe.2", "toTarget", 1],
+        ["주다.give", "cafe.2", "toTarget", 1],
+        ["시원하다.cool", "cafe.4", "toTarget", 2],
+        ["커피.coffee", "cafe.4", "toTarget", 2],
+        ["주다.give", "cafe.4", "toTarget", 2],
       ],
     );
     assert.deepEqual(
@@ -128,8 +128,8 @@ describe("isStoryRun", () => {
     const [first, ...rest] = cleared.rounds;
 
     for (const bad of [
-      { ...first, promptId: "scene.cafe.1" },
-      { ...first, promptId: "scene.cafe.9" },
+      { ...first, promptId: "cafe.1" },
+      { ...first, promptId: "cafe.9" },
       { ...first, itemId: "메뉴.menu" },
       { ...first, promptKind: "toTarget" as const },
       { ...first, stage: 2 },
