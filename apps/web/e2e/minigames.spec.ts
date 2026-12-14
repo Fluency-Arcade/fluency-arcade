@@ -149,6 +149,53 @@ test("Listening", async ({ page }) => {
   await finish(page);
 });
 
+/**
+ * The digits of the time or date said last: Spanish says a time 15:45 and a
+ * date "14 de diciembre", which is typed day then month, 1412.
+ */
+async function numberDigits(page: Page): Promise<string> {
+  const said = await page.evaluate(() =>
+    "e2eSpoken" in window && Array.isArray(window.e2eSpoken)
+      ? String(window.e2eSpoken.at(-1))
+      : "",
+  );
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const time = /^(\d+):(\d\d)$/.exec(said);
+
+  if (time) {
+    return pad(Number(time[1])) + time[2];
+  }
+
+  const months = Array.from({ length: 12 }, (_, i) =>
+    new Intl.DateTimeFormat("es", { month: "long" }).format(
+      new Date(2026, i, 1),
+    ),
+  );
+  const [day, , month] = said.split(" ");
+
+  return pad(Number(day)) + pad(months.indexOf(month) + 1);
+}
+
+test("Numbers", async ({ page }) => {
+  const boxes = page.getByRole("main").getByRole("textbox");
+
+  await startDuel(page, en.modes.numbers);
+  await expect(boxes).toBeEditable();
+  await boxes.fill(await numberDigits(page));
+  await boxes.press("Enter");
+  await expect(band(page, en.numbers.right)).toBeVisible();
+  await expect(stageBar(page, 1)).toBeVisible();
+
+  // No time or date is written 99:99.
+  await expect(boxes).toBeEditable();
+  await boxes.fill("9999");
+  await boxes.press("Enter");
+  await expect(
+    band(page, t("numbers.wrong", { answer: "" }).trim()),
+  ).toBeVisible();
+  await finish(page);
+});
+
 test("Sentence building", async ({ page }) => {
   const tiles = page.getByRole("group", { name: en.sentence.tileRow });
 

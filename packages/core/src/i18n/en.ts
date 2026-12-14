@@ -21,6 +21,7 @@ export const en = {
     "matching-pairs": "Matching pairs",
     "typing-race": "Typing race",
     listening: "Listening",
+    numbers: "Numbers",
   } satisfies Record<MinigameId, string>,
   modesLabel: "Minigame",
   /** Gauntlet: a random minigame every round until the hearts run out. */
@@ -107,6 +108,19 @@ export const en = {
     replay: "REPLAY",
     replayAria: "Replay the word",
     meaningsLabel: "Meanings",
+  },
+  /** Numbers: a time or a date heard and typed in digits. */
+  numbers: {
+    kinds: { time: "TIME", date: "DATE" },
+    asks: { time: "WHAT TIME IS IT?", date: "WHAT DATE IS IT?" },
+    replayAria: { time: "Replay the time", date: "Replay the date" },
+    answerLabel: {
+      time: "The time, hours then minutes",
+      date: "The date, day then month",
+    },
+    right: "Right",
+    wrong: "Wrong, it was {answer}",
+    previewAria: "A time heard and typed in digits",
   },
   /** Typing race: the text typed against the clock, and its run's result. */
   race: {
@@ -536,6 +550,16 @@ export const en = {
         "A right answer fills the stage bar. Wrong or too slow breaks a heart",
       ],
       rule: "Press REPLAY or Space to hear the word again. Your time starts once it has been spoken.",
+    },
+    numbers: {
+      description:
+        "Hear a time or a date in {language} and type its digits. Needs sound.",
+      steps: [
+        "A time or a date is spoken",
+        "Type its digits into the boxes, then press Enter",
+        "A right answer fills the stage bar. Wrong or too slow breaks a heart",
+      ],
+      rule: "Times take either clock: 3:45 in the afternoon is 03:45 or 15:45. Dates are day then month. Press REPLAY to hear it again.",
     },
   } satisfies Record<
     MinigameId,

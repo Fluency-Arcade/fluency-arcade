@@ -83,6 +83,8 @@ export interface Round {
   joined?: true;
   /** Listening: the prompt is spoken, never written, until the round is over, and the fuse waits until it has been said once. */
   spoken?: boolean;
+  /** Numbers: what the prompt says, a time or a date, which sets the answer boxes. Its `reveal` is the answer as the boxes show it, 03:45 or 14/12. */
+  number?: NumberKind;
   /**
    * Matching pairs: the board this round is dealt on. The round itself asks
    * the board's lead pair; the player may pair any of its tiles. A board is
@@ -123,6 +125,9 @@ export interface MatchBoard {
 }
 
 export type Direction = "toTarget" | "toBase";
+
+/** What a Numbers prompt says: a time (HH:MM) or a date (DD/MM). */
+export type NumberKind = "time" | "date";
 
 /** Matching pairs' prompt kinds, so the Wordbook can tell it from Word Strike; it asks matchToTarget, and only older duels have matchToBase. */
 type MatchKind = "matchToTarget" | "matchToBase";

@@ -22,4 +22,6 @@ export const HAS_CONTENT = {
   "typing-race": (pack) => askableWords(pack).length > 0,
   // Multiple choice's options; whether a voice speaks the language is known only in the browser.
   listening: (pack) => askableWords(pack).length >= RULES.choiceOptions,
+  // Number prompts are generated, so every pack has them; whether a voice speaks the language is known only in the browser.
+  numbers: () => true,
 } as const satisfies Record<MinigameId, (pack: LanguagePack) => boolean>;

@@ -78,8 +78,8 @@ function CarouselBarSkeleton({ count }: { count: number }) {
  * `MinigameCards`' classes: on a desktop the side column's card list and the
  * active card's DIFFICULTY, direction and HOW TO PLAY beside the card; on a
  * phone or tablet SETTINGS over the peeking carousel and its dots; the
- * Credits link. The card list is Gauntlet and every minigame but Listening,
- * which waits for the browser's voices as the real list does; the setting
+ * Credits link. The card list is Gauntlet and every minigame but Listening
+ * and Numbers, which wait for the browser's voices as the real list does; the setting
  * the player chose isn't known yet, so no difficulty is lit.
  */
 export async function SingleSkeleton() {

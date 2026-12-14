@@ -41,12 +41,19 @@ export const newRun = (mode: GauntletMode): GauntletRun => ({
 });
 
 /**
+ * Whether a run deals this minigame: not Typing race, which has no rounds,
+ * nor Numbers, whose number prompts are generated rather than pack items.
+ */
+export const dealsInRuns = (game: MinigameId): boolean =>
+  game !== "typing-race" && game !== "numbers";
+
+/**
  * Whether the Single player area offers a run with these minigames (those
- * the pack can play): it needs two it deals in rounds, since a run never
- * deals the same game twice in a row and never deals Typing race.
+ * the pack can play): it needs two it deals (`dealsInRuns`), since a run
+ * never deals the same game twice in a row.
  */
 export const offersGauntlet = (games: readonly MinigameId[]): boolean =>
-  games.filter((game) => game !== "typing-race").length >= 2;
+  games.filter(dealsInRuns).length >= 2;
 
 export const gauntletHearts = (mode: GauntletMode): number =>
   GAUNTLET.hearts[mode];

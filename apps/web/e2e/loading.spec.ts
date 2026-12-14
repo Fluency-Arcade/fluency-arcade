@@ -1,3 +1,4 @@
+import { VERSUS_MINIGAME_IDS } from "@fluency-arcade/core/game/minigames/shared/ids";
 import { en } from "@fluency-arcade/core/i18n/en";
 import {
   type Browser,
@@ -251,7 +252,10 @@ signedIn(
 
     const shell = await staticShell(page, browser, "/versus");
 
-    for (const game of [...Object.values(en.modes), en.versus.random]) {
+    for (const game of [
+      ...VERSUS_MINIGAME_IDS.map((id) => en.modes[id]),
+      en.versus.random,
+    ]) {
       await expectPainted(shell, game.toUpperCase());
     }
 
