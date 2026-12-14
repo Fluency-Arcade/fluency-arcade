@@ -60,17 +60,24 @@ export function fakeSpeech(lang: string) {
 }
 
 /**
- * A guest who has already picked PACK, so `/` is the hub, with speech faked
- * and Playwright's clock installed: time runs as usual until a test fast
- * forwards it to run a fuse down.
+ * A guest who has already picked PACK (or `guestPack`, with a voice for
+ * `voiceLang`), so `/` is the hub, with speech faked and Playwright's clock
+ * installed: time runs as usual until a test fast forwards it to run a fuse
+ * down.
  */
-export const test = base.extend<{ guest: undefined }>({
+export const test = base.extend<{
+  guest: undefined;
+  guestPack: string;
+  voiceLang: string;
+}>({
+  guestPack: [PACK, { option: true }],
+  voiceLang: [VOICE_LANG, { option: true }],
   guest: [
-    async ({ context, page, baseURL }, use) => {
+    async ({ context, page, baseURL, guestPack, voiceLang }, use) => {
       await context.addCookies([
-        { name: PACK_COOKIE, value: PACK, url: baseURL },
+        { name: PACK_COOKIE, value: guestPack, url: baseURL },
       ]);
-      await context.addInitScript(fakeSpeech, VOICE_LANG);
+      await context.addInitScript(fakeSpeech, voiceLang);
       await page.clock.install();
       await use(undefined);
     },

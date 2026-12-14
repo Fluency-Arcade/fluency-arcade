@@ -1,3 +1,4 @@
+import { withoutSpacing } from "../features/story/lineAnswer.ts";
 import { isAcceptedAnswer } from "../lib/matching.ts";
 import type { LanguagePack } from "../packs/types.ts";
 import type { DuelAction } from "./duel.ts";
@@ -8,7 +9,8 @@ import type { Round, RoundRules } from "./types.ts";
  * option (Gap Guard, Multiple choice, Listening) is right only when it is the
  * right option exactly, the one its tile marks right: the pack's loose
  * matching forgives typing, and Gap Guard's options often differ only by an
- * accent. Anything typed or built is matched by the pack's settings.
+ * accent. Anything typed or built is matched by the pack's settings; a
+ * story line typed at Hard leaves out its spaces and full stops first.
  */
 export function isRightAnswer(
   pack: LanguagePack,
@@ -17,6 +19,15 @@ export function isRightAnswer(
 ): boolean {
   if (round.options?.includes(round.reveal.text)) {
     return given === round.reveal.text;
+  }
+
+  if (round.ignoresSpacing) {
+    return isAcceptedAnswer(
+      withoutSpacing(given),
+      round.accepted.map(withoutSpacing),
+      pack.matching,
+      round.answerLang.code,
+    );
   }
 
   return isAcceptedAnswer(

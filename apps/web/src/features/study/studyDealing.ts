@@ -8,9 +8,13 @@ import { loadStudyDeal } from "@/server/reads";
 import { duelsSent } from "../duel/history";
 import type { StudyCard } from "./server/studyDeal";
 
-/** A session dealt: its study set and direction, the pack's words and its cards. */
+/** A story mode scene as SCENE's deck deals it: its id, name and number of words. */
+export type StudyScene = { id: string; name: string; words: number };
+
+/** A session dealt: its study set (and SCENE's scene) and direction, the pack's words and its cards. */
 export type StudyRun = {
   set: StudySet;
+  scene: StudyScene | null;
   direction: Direction;
   pack: LanguagePack;
   cards: StudyCard[];
@@ -27,16 +31,23 @@ export async function dealOrOffline(
   set: StudySet,
   direction: Direction,
   difficulty: Difficulty,
+  scene: StudyScene | null,
 ): Promise<StudyRun | undefined> {
   try {
     await duelsSent();
 
     const [cards, pack] = await Promise.all([
-      loadStudyDeal({ packId, set, direction, difficulty }),
+      loadStudyDeal({
+        packId,
+        set,
+        direction,
+        difficulty,
+        ...(scene && { sceneId: scene.id }),
+      }),
       loadPack(packId),
     ]);
 
-    return cards ? { set, direction, pack, cards } : undefined;
+    return cards ? { set, scene, direction, pack, cards } : undefined;
   } catch {
     return undefined;
   }

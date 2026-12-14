@@ -37,13 +37,17 @@ export function HubFallback() {
 /**
  * An area screen's fallback: its top bar (BACK, the title strip, the sound
  * button) over its frame, empty or holding `children` (the screen's own
- * skeleton).
+ * skeleton). A story mode scene's pages pass `scene`: their strip waits
+ * empty for the scene's name, never naming STORY first, and BACK waits
+ * inert, as where it goes depends on the scene.
  */
 export function AreaFallback({
   screen,
+  scene = false,
   children,
 }: {
   screen: BarScreen;
+  scene?: boolean;
   children?: ReactNode;
 }) {
   return (
@@ -53,7 +57,10 @@ export function AreaFallback({
       <div
         className={`${n.screen} ${screen === "wordbook" || screen === "progress" ? n.wordbookFrame : ""}`}
       >
-        <AreaBar screen={screen} />
+        <AreaBar
+          screen={screen}
+          scene={scene ? { name: "\u00a0", back: null } : undefined}
+        />
         {children}
       </div>
     </div>

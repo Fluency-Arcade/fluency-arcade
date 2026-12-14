@@ -159,8 +159,15 @@
     {
       "idx": 22,
       "version": "7",
-      "when": 1797266702534,
-      "tag": "0022_remove_gauntlet",
+      "when": 1797261296032,
+      "tag": "0022_story_scene",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1797272224769,
+      "tag": "0023_remove_gauntlet",
       "breakpoints": true
     }
   ]

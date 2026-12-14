@@ -10,7 +10,9 @@ import { Button } from "../../components/ui/Button";
 import { DirectionSwitch } from "../settings/SettingsSwitches";
 import { ChevronIcon } from "./DeckIcons";
 import { DueDeck, LockedDeck, NewDeck } from "./Decks";
+import { SceneDeck } from "./SceneDeck";
 import type { StudyShelf } from "./server/data/studyShelf";
+import type { StudyScene } from "./studyDealing";
 import { studyDirection } from "./studyDirection";
 
 import tm from "../../components/title.module.css";
@@ -19,17 +21,20 @@ import s from "./study.module.css";
 /**
  * The deck shelf (board St58ADesk, St58APhone): CHOOSE A DECK with the
  * direction switch and the way to the Wordbook, then one deck per study
- * set and an empty place where story mode's scene sets will go. A guest
+ * set, and a story mode scene's when one is asked for (`scene`), else an
+ * empty place. A guest
  * sees the decks locked and the sign-in ask.
  */
 export function Shelf({
   shelf,
+  scene,
   direction,
   dealing,
   failed,
   onStudy,
 }: {
   shelf: StudyShelf | null;
+  scene: StudyScene | null;
   direction: Direction;
   dealing: boolean;
   failed: boolean;
@@ -76,30 +81,70 @@ export function Shelf({
           {t("study.loadFailed")}
         </p>
       )}
-      <div className={s.shelf}>
-        {signedIn ? (
-          <>
-            <DueDeck
-              deck={shelf?.due[direction] ?? null}
-              answerMs={shelf?.answerMs ?? null}
-              dealing={dealing}
-              onStudy={() => onStudy("due")}
-            />
-            <NewDeck
-              counts={shelf?.newWords ?? null}
-              first={shelf ? shelf.due[direction].due.length === 0 : false}
-              dealing={dealing}
-              onStudy={() => onStudy("new")}
-            />
-          </>
-        ) : (
-          <>
-            <LockedDeck set="due" />
-            <LockedDeck set="new" />
-          </>
-        )}
-        <div className={s.slot} aria-hidden="true" />
-      </div>
+      <ShelfDecks
+        shelf={shelf}
+        scene={scene}
+        direction={direction}
+        dealing={dealing}
+        signedIn={signedIn}
+        onStudy={onStudy}
+      />
     </>
+  );
+}
+
+/** The decks: DUE and NEW WORDS (locked for a guest), then SCENE's or the empty place for one. */
+function ShelfDecks({
+  shelf,
+  scene,
+  direction,
+  dealing,
+  signedIn,
+  onStudy,
+}: {
+  shelf: StudyShelf | null;
+  scene: StudyScene | null;
+  direction: Direction;
+  dealing: boolean;
+  signedIn: boolean;
+  onStudy: (set: StudySet) => void;
+}) {
+  return (
+    <div className={s.shelf}>
+      {signedIn ? (
+        <>
+          <DueDeck
+            deck={shelf?.due[direction] ?? null}
+            answerMs={shelf?.answerMs ?? null}
+            dealing={dealing}
+            onStudy={() => onStudy("due")}
+          />
+          <NewDeck
+            counts={shelf?.newWords ?? null}
+            first={shelf ? shelf.due[direction].due.length === 0 : false}
+            dealing={dealing}
+            onStudy={() => onStudy("new")}
+          />
+        </>
+      ) : (
+        <>
+          <LockedDeck set="due" />
+          <LockedDeck set="new" />
+        </>
+      )}
+      {scene ? (
+        signedIn ? (
+          <SceneDeck
+            scene={scene}
+            dealing={dealing}
+            onStudy={() => onStudy("scene")}
+          />
+        ) : (
+          <LockedDeck set="scene" />
+        )
+      ) : (
+        <div className={s.slot} aria-hidden="true" />
+      )}
+    </div>
   );
 }

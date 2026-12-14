@@ -10,7 +10,7 @@ import { useSoloSettings } from "../single-player/soloSettings";
 import { FlashcardSession } from "./FlashcardSession";
 import type { StudyShelf } from "./server/data/studyShelf";
 import { Shelf } from "./Shelf";
-import { dealOrOffline, type StudyRun } from "./studyDealing";
+import { dealOrOffline, type StudyRun, type StudyScene } from "./studyDealing";
 import { studyDirection } from "./studyDirection";
 
 import s from "./study.module.css";
@@ -23,9 +23,12 @@ import s from "./study.module.css";
  */
 export function Study({
   shelf,
+  scene,
   bar,
 }: {
   shelf: StudyShelf | null;
+  /** The scene whose words SCENE's deck deals (`/study?scene=`); null for none. */
+  scene: StudyScene | null;
   bar: ReactNode;
 }) {
   const { pack } = useMenuScreen();
@@ -37,7 +40,13 @@ export function Study({
 
   const deal = (set: StudySet, way: Direction) => {
     startDeal(async () => {
-      const dealt = await dealOrOffline(pack.meta.id, set, way, difficulty);
+      const dealt = await dealOrOffline(
+        pack.meta.id,
+        set,
+        way,
+        difficulty,
+        set === "scene" ? scene : null,
+      );
 
       setFailed(!dealt);
       // Nothing left to deal (all studied meanwhile): back to the shelf.
@@ -67,6 +76,7 @@ export function Study({
       <main className={s.body}>
         <Shelf
           shelf={shelf}
+          scene={scene}
           direction={direction}
           dealing={dealing}
           failed={failed}

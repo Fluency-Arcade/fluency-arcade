@@ -174,7 +174,13 @@ export function LockedDeck({ set }: { set: StudySet }) {
         <LockIcon />
       </h2>
       <span className={s.words}>
-        {set === "due" ? t("study.guestDue") : t("study.guestNew")}
+        {t(
+          set === "due"
+            ? "study.guestDue"
+            : set === "new"
+              ? "study.guestNew"
+              : "study.guestScene",
+        )}
       </span>
       <span className={`${s.small} ${s.deckButton}`}>
         {t("study.signInToStudy")}

@@ -1,7 +1,7 @@
 /**
  * Study sets (#764): the cards a flashcard session deals, as a list of pack
  * items. DUE is the account's due cards in one prompt kind (`dueIdsOf`);
- * NEW WORDS is here. Story mode's scene sets will pass their own lists.
+ * NEW WORDS is here; SCENE is a story mode scene's words (`sceneWordIds`).
  */
 import { MAX_TIER } from "../../config/game.ts";
 import type { Difficulty } from "../../game/types.ts";
@@ -23,5 +23,5 @@ export const newWordIds = (
     .map((w) => w.id);
 
 /** The study sets the study screen shows as decks, in its order. */
-export const STUDY_SETS = ["due", "new"] as const;
+export const STUDY_SETS = ["due", "new", "scene"] as const;
 export type StudySet = (typeof STUDY_SETS)[number];

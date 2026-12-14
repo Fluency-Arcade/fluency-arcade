@@ -8,13 +8,13 @@ import { describe, it } from "node:test";
 
 import { DAILY_ITEMS } from "../../config/game.ts";
 import { duelReducer, initialDuel, isDailyDone } from "../../game/duel.ts";
+import { progressSquares } from "../../game/progressSquares.ts";
 import type { Round } from "../../game/types.ts";
 import { seededShuffle } from "../../lib/random.ts";
 import type { LanguagePack } from "../../packs/types.ts";
 import {
   clockAhead,
   completedDay,
-  dailySquares,
   dailyStatusOf,
   dailyWords,
   dayBefore,
@@ -212,7 +212,7 @@ describe("a daily duel", () => {
     assert.ok(isDailyDone(allMissed));
   });
   it("marks one square per item: right, missed, the one asked, then those to come", () => {
-    assert.deepEqual(dailySquares(play(["rival", "you"], 4)), [
+    assert.deepEqual(progressSquares(play(["rival", "you"], 4)), [
       "right",
       "missed",
       "now",
@@ -227,8 +227,13 @@ describe("a daily duel", () => {
       at: 9,
     });
 
-    assert.deepEqual(dailySquares(shown), ["right", "missed", "toCome"]);
-    assert.deepEqual(dailySquares(play(["rival", "you", "rival"])), [
+    assert.deepEqual(progressSquares(shown), ["right", "missed", "toCome"]);
+    assert.deepEqual(
+      progressSquares({ ...shown, dailyTotal: null, storyLines: 4 }),
+      ["right", "missed", "toCome", "toCome"],
+      "a story game has one square per YOU line",
+    );
+    assert.deepEqual(progressSquares(play(["rival", "you", "rival"])), [
       "right",
       "missed",
       "right",

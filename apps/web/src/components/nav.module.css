@@ -312,6 +312,10 @@
   background: var(--player);
 }
 
+.areaStory {
+  background: var(--rival);
+}
+
 /* The legal pages and the account page share the lilac. */
 .areaLegal {
   background: var(--line);
@@ -618,6 +622,12 @@
 .cardStudy {
   --edge: var(--player);
   --icon: var(--player);
+}
+
+/* STORY is dark, edged in story mode's red (round 57, option A). */
+.cardStory {
+  --edge: var(--rival);
+  --icon: var(--rival);
 }
 
 /* DAILY is a dark card edged in the accent; locked for a guest, a plain

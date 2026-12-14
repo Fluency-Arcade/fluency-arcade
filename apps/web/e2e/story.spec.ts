@@ -1,0 +1,96 @@
+import { youLines } from "@fluency-arcade/core/features/story/scenes";
+import { en } from "@fluency-arcade/core/i18n/en";
+import scenesJson from "@fluency-arcade/core/packs/ko-en/scenes.json";
+import { scenesSchema } from "@fluency-arcade/core/packs/schema";
+import { expect, type Page } from "@playwright/test";
+
+import { band, hearts } from "./fixtures/duel";
+import { test } from "./fixtures/guest";
+import { expectHydrated } from "./fixtures/hydration";
+import { t } from "./fixtures/text";
+
+/** Story mode is Korean's only, so the guest has picked Korean, with a Korean voice. */
+test.use({ guestPack: "ko-en", voiceLang: "ko-KR" });
+
+const scenes = scenesSchema.parse(scenesJson);
+const [scene] = scenes;
+const lines = youLines(scene);
+
+/** A YOU line's tiles in its own order: its words, the full stop or ! at the end shown apart. */
+const wordsOf = (line: string) => line.replace(/[.!?]+$/, "").split(" ");
+
+/** Places line `i`'s tiles in order, or back to front, and checks it. */
+async function build(page: Page, i: number, order: "right" | "reversed") {
+  const tiles = page.getByRole("group", { name: en.sentence.tileRow });
+  const words = wordsOf(lines[i].target);
+
+  await expect(
+    page.getByText(t("story.lineOf", { n: i + 1, total: lines.length })),
+  ).toBeVisible();
+  await expect(tiles.getByRole("button").first()).toBeEnabled();
+
+  for (const word of order === "right" ? words : words.reverse()) {
+    await tiles
+      .getByRole("button", { name: word, exact: true })
+      .first()
+      .click();
+  }
+
+  await page.getByRole("button", { name: en.sentence.check }).click();
+}
+
+test("A guest plays the first scene at Easy: a line right, a line wrong, then SCENE CLEARED with the line to review", async ({
+  page,
+}) => {
+  // The hub's STORY card, once the browser's Korean voice is known.
+  const story = page.getByRole("link", { name: new RegExp(en.nav.story) });
+
+  await page.goto("/");
+  await expectHydrated(story);
+  await expect(story).toContainText(en.nav.storyLineGuest);
+  await story.click();
+  await expect(page).toHaveURL("/story");
+
+  // The scene list, with the guest's notice.
+  await expect(
+    page.getByText(t("story.guestNotice", { n: scenes.length })),
+  ).toBeVisible();
+  await page.getByRole("link", { name: new RegExp(scene.name, "i") }).click();
+  await expect(page).toHaveURL(`/story/${scene.id}`);
+
+  // EASY is picked to start with.
+  await expect(
+    page.getByRole("radio", { name: en.story.difficulties.easy }),
+  ).toBeChecked();
+  await page.getByRole("link", { name: en.story.start }).click();
+  await expect(page).toHaveURL(`/story/${scene.id}/play/easy`);
+
+  // It counts down on its own: the first YOU line, built right.
+  await build(page, 0, "right");
+  await expect(band(page, en.correct)).toBeVisible();
+
+  // The second back to front: a heart breaks and the line is shown.
+  await build(page, 1, "reversed");
+  await expect(band(page, en.wrong)).toBeVisible();
+  await expect(hearts(page, 2)).toBeVisible();
+
+  for (const i of lines.keys().drop(2)) {
+    await build(page, i, "right");
+  }
+
+  await expect(page.getByText(en.story.over.cleared)).toBeVisible();
+  await expect(
+    page.getByText(
+      t("story.over.right", { n: lines.length - 1, total: lines.length }),
+    ),
+  ).toBeVisible();
+
+  // TO REVIEW: the line missed, with the tiles as placed struck through.
+  const review = page.getByRole("region", { name: en.story.over.toReview });
+
+  await expect(review.getByRole("listitem")).toHaveCount(1);
+  await expect(review).toContainText(lines[1].target);
+  await expect(
+    page.getByRole("button", { name: en.story.over.playAgain }),
+  ).toBeVisible();
+});
