@@ -28,6 +28,10 @@ Two friends race on Word Strike or Gap Guard in a private **room**. One makes it
 
 **The mobile app is a second client of the same rooms** (#577). The app can't call server actions, so each Versus action has a thin API route beside the room's GET (`POST /api/versus` to create, and `join`, `answer`, `race-words`, `rematch`, `leave`, `saw-end` and `listen` under `/api/versus/[code]/`), built by `versusPosts` in `src/features/versus/server/versusRoutes.ts` over the same functions the server actions call (`versusMoves.ts`), with the seat token in the header the GET already reads and the session from the cookie. Nothing about a room is decided twice: the app's screens step the same core rules the web's do (`versusFrame.ts` walks the duel reducer from the server's rounds, `raceFrame.ts` the race clock, and the band, pairs board, rematch line and seat names beside them), and listen on the same channel with core's `realtimeLine.ts`, so an app player and a browser share a room by its code. The app keeps its seat token in memory only: closing the app leaves the seat as closing the tab does, and its presence goes after Ably's 15 seconds. It joins by code only; FIND OPPONENT and changing a room's settings stay on the web for now.
 
+## Update (2026-12-14, #773): the mobile app has no Versus
+
+The mobile app stopped being a client of the rooms: #773 removed its Versus screens, so the API routes above serve no client until #766 removes them with the rest of Versus.
+
 ## Considered options
 
 - **Browsers publish to each other over Ably and agree on the winner.** Rejected: either browser could claim it answered first, and two clocks never agree on "first". One referee is simpler and can't be argued with.
