@@ -1,0 +1,15 @@
+# The level check: bands are the tiers, the result is the difficulty setting, nothing is saved to the account
+
+#769, 2026-12-14.
+
+A new account started on NORMAL and often found the games too hard or too easy. The level check finds a starting point in about a minute: the player says roughly where they are, taps the words they know in bands of common words with made-up words mixed in, proves a few of them, and the result sets the difficulty (design round 59, option B).
+
+**Bands are the pack's tiers.** Band 1 is tier 1, band 2 tier 2, band 3 tier 3. The tiers already come from each pack's graded or frequency source list (ADR 0009), so no frequency rank is added to pack words. A band is 10 askable words of its tier and 5 of the pack's made-up words (`madeUp.json`, checked by `pnpm check:packs`: at least 30, no duplicates, none an item's target), shuffled. Real words tapped minus two for each made-up word tapped is the band's score; 8 passes. After a pass the band above is checked; after a fail the check stops, unless no band has passed yet, when the band below is checked. The level is the highest band passed, one lower at two or more misses in a five-word quick check of words tapped (Multiple choice rounds towards the base language).
+
+**The result is the difficulty setting.** Level 0 sets Easy, 1 Normal, 2 or 3 Hard, in the browser setting every solo game already reads (ADR 0011). It is one setting per browser, not per pack, so a check in one pack sets it for all. No level is stored, no database table or column is added, no words go into the Wordbook and no round is written to word history: the check isn't a game.
+
+**Who sees it, and once.** Accounts only (ADR 0008: guests start on NORMAL as before). `/` shows it in its Suspense hole, as it picks the language step or the hub, when the player is signed in, the chosen pack has made-up words, the account has no game in its word history, and the browser has no `wd-level-check` cookie. SKIP and the end set that cookie (a year, HttpOnly, from a server action, like the pack cookie). FIND MY LEVEL, by the Single player area's difficulty, retakes it at `/level`, with BACK in place of SKIP.
+
+**Keep checking.** Finishing the check sets a count of 5 in the browser's storage. Each solo game over that plays at the difficulty (the Single player area's games and Wordbies; not practice duels, the daily challenge or story mode) takes one, and offers TOO EASY? (10 or more rounds, 90% right, not on Hard) or TOUGH ONE? (10 or more rounds, 40% right or fewer, not on Easy). Only a tap moves the difficulty.
+
+**Later.** Other packs' made-up words (#791), the mobile app (#792), a script check and topics (#790).

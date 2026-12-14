@@ -11,6 +11,7 @@ import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/Button";
 import { GameOverCoach } from "@/features/coach/GameOverCoach";
+import { LevelNudge } from "@/features/level-check/LevelNudge";
 
 import { RaceReview } from "./RaceReview";
 
@@ -41,6 +42,7 @@ export function RaceGameOver({
 
   const { wpm, accuracy, finished } = raceScore(state);
   const misses = raceMisses(state);
+  const rounds = raceRounds(state);
 
   return (
     <div className={go.panel} role="status">
@@ -75,10 +77,14 @@ export function RaceGameOver({
             </Button>
           </span>
         </div>
+        <LevelNudge
+          rounds={rounds.length}
+          right={rounds.filter((r) => r.right).length}
+        />
         <GameOverCoach
           game={{
             startedAt: state.startedAt,
-            rounds: raceRounds(state),
+            rounds,
             newBest: state.newBest,
             dailyDone: null,
           }}

@@ -8,6 +8,7 @@ import { useId } from "react";
 import type { SoloSettings } from "@/features/single-player/soloSettings";
 import { type AnyMinigame, isRoundMinigame } from "@/game/types";
 
+import { FindMyLevel } from "../level-check/FindMyLevel";
 import {
   DifficultySwitch,
   DirectionSwitch,
@@ -22,10 +23,11 @@ const SHARED_RULES = ["sharedRules.combo", "sharedRules.stages"] as const;
 const COMBO_ONLY = ["sharedRules.combo"] as const;
 
 /**
- * One minigame's settings and how-to panel: the difficulty switch, WORDS
- * FROM (an account's, for the games that draw a word mix), the direction
- * switch (Word Strike only) and HOW TO PLAY with its illustrated steps and
- * rules. On a desktop they sit in the Single player area's side
+ * One minigame's settings and how-to panel: the difficulty switch with
+ * FIND MY LEVEL for an account (board Lv59Adjust), WORDS FROM (an account's,
+ * for the games that draw a word mix), the direction switch (Word Strike
+ * only) and HOW TO PLAY with its illustrated steps and rules. On a desktop
+ * they sit in the Single player area's side
  * column, in light text with the DIFFICULTY label showing (board LayoutSet);
  * on a phone or tablet in the SETTINGS dialog, the how-to on a light panel and
  * the difficulty named for screen readers only (LayoutSetDialog*).
@@ -82,6 +84,7 @@ export function MinigameSettings({
             </span>
           )}
           <DifficultySwitch value={difficulty} onChange={setDifficulty} />
+          <FindMyLevel packId={pack.meta.id} />
         </div>
       )}
 

@@ -1,0 +1,50 @@
+import { hasMadeUp, loadMadeUp } from "@fluency-arcade/core/packs/index";
+import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
+import { Suspense } from "react";
+
+import { ScreenProvider } from "@/components/ScreenAccount";
+import { shownPackId } from "@/features/language/packCookie";
+import { LevelCheck } from "@/features/level-check/LevelCheck";
+import { LevelSkeleton } from "@/features/level-check/LevelSkeleton";
+import { loadScreen } from "@/server/data/screen";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations();
+
+  return { title: t("levelCheck.pageTitle"), robots: { index: false } };
+}
+
+/** The shell is static; the check streams in once the chosen pack and the account are read (ADR 0011). */
+export default function LevelPage() {
+  return (
+    <Suspense fallback={<LevelSkeleton />}>
+      <Retake />
+    </Suspense>
+  );
+}
+
+/**
+ * FIND MY LEVEL's retake of the level check (#769), with BACK in place of
+ * SKIP: accounts only, on a pack with made-up words; anyone else goes to
+ * the Single player area, which shows no link to it.
+ */
+async function Retake() {
+  const screen = await loadScreen();
+  const packId = shownPackId(screen.packId);
+
+  if (!screen.account.user || !hasMadeUp(packId)) {
+    redirect("/play");
+  }
+
+  return (
+    <ScreenProvider {...screen}>
+      <LevelCheck
+        packId={packId}
+        madeUp={await loadMadeUp(packId)}
+        place="retake"
+      />
+    </ScreenProvider>
+  );
+}
