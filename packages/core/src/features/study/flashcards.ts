@@ -1,0 +1,152 @@
+/**
+ * A flashcard session (#764): the cards of one study set, shown front first,
+ * flipped, then rated AGAIN, HARD, GOOD or EASY. A card rated AGAIN comes
+ * back later in the session; the session ends once every card was rated
+ * without AGAIN. Pure, so the screen only wires it to the clock and keys.
+ */
+import { FLASHCARDS_ID, HISTORY_LIMITS, STUDY } from "../../config/game.ts";
+import type { CardRating } from "../../game/fsrs/cardOf.ts";
+import type { Direction } from "../../game/types.ts";
+
+/** One rating given: the card, the rating, the time from showing it to the flip, and when. */
+export type GivenRating = {
+  itemId: string;
+  rating: CardRating;
+  answerMs: number;
+  at: number;
+};
+
+export type StudySession = {
+  /** The cards still to rate, the one shown first. */
+  queue: string[];
+  /** When the shown card appeared. */
+  shownAt: number;
+  /** When it was flipped; null while its front shows. */
+  flippedAt: number | null;
+  /** Every rating so far, oldest first. */
+  ratings: GivenRating[];
+  startedAt: number;
+};
+
+export type StudyAction =
+  | { type: "flip"; at: number }
+  | { type: "rate"; rating: CardRating; at: number };
+
+export const startSession = (
+  itemIds: readonly string[],
+  at: number,
+): StudySession => ({
+  queue: [...itemIds],
+  shownAt: at,
+  flippedAt: null,
+  ratings: [],
+  startedAt: at,
+});
+
+/** The queue after rating its first card: gone, or for AGAIN back after `STUDY.againGap` others (at the end when fewer are left). */
+function nextQueue(queue: readonly string[], rating: CardRating): string[] {
+  const [card, ...rest] = queue;
+
+  if (rating !== "again") {
+    return rest;
+  }
+
+  const back = Math.min(STUDY.againGap, rest.length);
+
+  return [...rest.slice(0, back), card, ...rest.slice(back)];
+}
+
+export function studyReducer(
+  s: StudySession,
+  action: StudyAction,
+): StudySession {
+  const card = s.queue.at(0);
+
+  if (card === undefined) {
+    return s;
+  }
+
+  switch (action.type) {
+    case "flip":
+      return s.flippedAt === null ? { ...s, flippedAt: action.at } : s;
+    case "rate":
+      if (s.flippedAt === null) {
+        return s;
+      }
+
+      return {
+        ...s,
+        queue: nextQueue(s.queue, action.rating),
+        shownAt: action.at,
+        flippedAt: null,
+        ratings: [
+          ...s.ratings,
+          {
+            itemId: card,
+            rating: action.rating,
+            answerMs: s.flippedAt - s.shownAt,
+            at: action.at,
+          },
+        ],
+      };
+  }
+}
+
+/** Each card's first rating: what the session end counts it as. */
+const firstOf = (s: StudySession): GivenRating[] => {
+  const seen = new Set<string>();
+
+  return s.ratings.filter((r) => !seen.has(r.itemId) && seen.add(r.itemId));
+};
+
+/** How many cards were first rated each way; together, the cards studied. */
+export function firstRatings(s: StudySession): Record<CardRating, number> {
+  const first = firstOf(s);
+  const count = (rating: CardRating) =>
+    first.filter((f) => f.rating === rating).length;
+
+  return {
+    again: count("again"),
+    hard: count("hard"),
+    good: count("good"),
+    easy: count("easy"),
+  };
+}
+
+/** The session's score: cards rated GOOD or EASY the first time. */
+export const sessionScore = (s: StudySession): number =>
+  firstOf(s).filter((r) => r.rating === "good" || r.rating === "easy").length;
+
+/**
+ * A session as an app sends it to word history (ADR 0008): a solo duel of
+ * `flashcards`, one round per rating in the direction's prompt kind, AGAIN
+ * kept as wrong and the rest as right, with the rating beside it. Its times
+ * are offsets from the session's start, as `duelRecordOf`'s are.
+ */
+export function studyRecordOf(
+  id: string,
+  meta: { packId: string; direction: Direction },
+  s: StudySession,
+  endedAt: number,
+) {
+  return {
+    id,
+    ...meta,
+    minigameId: FLASHCARDS_ID,
+    mode: "solo" as const,
+    score: sessionScore(s),
+    stageReached: 1,
+    durationMs: Math.round(Math.max(0, endedAt - s.startedAt)),
+    rounds: s.ratings.slice(0, HISTORY_LIMITS.maxRounds).map((r) => ({
+      itemId: r.itemId,
+      promptId: r.itemId,
+      promptKind: meta.direction,
+      outcome: r.rating === "again" ? ("wrong" as const) : ("correct" as const),
+      given: null,
+      answerMs: Math.round(r.answerMs),
+      stage: 1,
+      atMs: Math.round(r.at - s.startedAt),
+      rating: r.rating,
+    })),
+  };
+}

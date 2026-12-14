@@ -1,0 +1,152 @@
+/**
+ * Unit tests for a flashcard session (#764): flipping, rating, AGAIN cards
+ * coming back, and what the session end counts.
+ *
+ *   pnpm test
+ */
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+
+import { type CardRating, RATINGS } from "../../game/fsrs/cardOf.ts";
+import {
+  firstRatings,
+  sessionScore,
+  startSession,
+  studyRecordOf,
+  studyReducer,
+  type StudySession,
+} from "./flashcards.ts";
+
+/** Flip the current card at `at` and rate it a second later. */
+const flipAndRate = (
+  s: StudySession,
+  rating: CardRating,
+  at: number,
+): StudySession =>
+  studyReducer(studyReducer(s, { type: "flip", at }), {
+    type: "rate",
+    rating,
+    at: at + 1000,
+  });
+
+const rateAll = (s: StudySession, ratings: CardRating[]) =>
+  ratings.reduce((state, r, i) => flipAndRate(state, r, 10_000 * (i + 1)), s);
+
+describe("studyReducer", () => {
+  it("shows the front first, and flips to the answer", () => {
+    const s = startSession(["a", "b"], 0);
+
+    assert.equal(s.queue[0], "a");
+    assert.equal(s.flippedAt, null);
+    assert.equal(studyReducer(s, { type: "flip", at: 2500 }).flippedAt, 2500);
+  });
+
+  it("only takes a rating once the card is flipped", () => {
+    const s = startSession(["a", "b"], 0);
+
+    assert.equal(studyReducer(s, { type: "rate", rating: "good", at: 1 }), s);
+  });
+
+  it("keeps each rating with the time from showing the card to the flip", () => {
+    let s = startSession(["a", "b"], 0);
+
+    s = studyReducer(s, { type: "flip", at: 4000 });
+    s = studyReducer(s, { type: "rate", rating: "hard", at: 6000 });
+
+    assert.deepEqual(s.ratings, [
+      { itemId: "a", rating: "hard", answerMs: 4000, at: 6000 },
+    ]);
+    assert.deepEqual(s.queue, ["b"]);
+    assert.equal(s.flippedAt, null);
+    assert.equal(s.shownAt, 6000);
+  });
+
+  it("brings an AGAIN card back after 3 other cards", () => {
+    const s = flipAndRate(
+      startSession(["a", "b", "c", "d", "e"], 0),
+      "again",
+      1,
+    );
+
+    assert.deepEqual(s.queue, ["b", "c", "d", "a", "e"]);
+  });
+
+  it("brings an AGAIN card back at the end when fewer than 3 are left, and straight away when it is the last", () => {
+    const fewer = flipAndRate(startSession(["a", "b", "c"], 0), "again", 1);
+    const last = flipAndRate(startSession(["a"], 0), "again", 1);
+
+    assert.deepEqual(fewer.queue, ["b", "c", "a"]);
+    assert.deepEqual(last.queue, ["a"]);
+  });
+
+  it("ends once every card was rated without AGAIN", () => {
+    const s = rateAll(startSession(["a", "b"], 0), ["again", "good", "easy"]);
+
+    assert.deepEqual(s.queue, []);
+    assert.equal(s.ratings.length, 3);
+  });
+});
+
+describe("the session end", () => {
+  const s = rateAll(startSession(["a", "b", "c", "d"], 0), [
+    "again",
+    "hard",
+    "good",
+    "easy",
+    "good",
+  ]);
+
+  it("counts each card once, by the rating it was first given", () => {
+    const counts = firstRatings(s);
+
+    assert.deepEqual(
+      RATINGS.map((r) => counts[r]),
+      [1, 1, 1, 1],
+    );
+  });
+
+  it("scores the cards rated GOOD or EASY the first time", () => {
+    assert.equal(sessionScore(s), 2);
+  });
+});
+
+describe("studyRecordOf", () => {
+  const s = rateAll(startSession(["a", "b"], 5000), ["again", "good", "hard"]);
+  const record = studyRecordOf(
+    "id-1",
+    { packId: "en-ko", direction: "toBase" },
+    s,
+    60_000,
+  );
+
+  it("keeps the session as a solo flashcards duel scored by first GOOD or EASY ratings", () => {
+    assert.equal(record.minigameId, "flashcards");
+    assert.equal(record.mode, "solo");
+    assert.equal(record.direction, "toBase");
+    assert.equal(record.score, 1);
+    assert.equal(record.durationMs, 55_000);
+    assert.equal(record.rounds.length, 3);
+  });
+
+  it("keeps each rating as a round in the direction's prompt kind, AGAIN as wrong", () => {
+    assert.deepEqual(record.rounds[0], {
+      itemId: "a",
+      promptId: "a",
+      promptKind: "toBase",
+      outcome: "wrong",
+      given: null,
+      answerMs: 10_000 - 5000,
+      stage: 1,
+      atMs: 11_000 - 5000,
+      rating: "again",
+    });
+    assert.deepEqual(
+      record.rounds.map((r) => [r.outcome, r.rating]),
+      [
+        ["wrong", "again"],
+        ["correct", "good"],
+        ["correct", "hard"],
+      ],
+    );
+  });
+});
