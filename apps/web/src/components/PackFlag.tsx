@@ -3,7 +3,7 @@ import type { PackShell } from "@fluency-arcade/core/packs/types";
 
 /**
  * A pack's pixel flag as crisp SVG, stretched to its box (the language
- * step's tiles, Arena's player cards and rival strip). Decorative unless
+ * step's tiles). Decorative unless
  * given a `label`.
  */
 export function PackFlag({

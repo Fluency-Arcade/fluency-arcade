@@ -44,7 +44,7 @@ export function pairOf(pack: LanguagePack, word: WordItem): MatchPair {
 }
 
 /** The round asking the board's first pair that has not been locked in. */
-export function boardRound(pack: LanguagePack, board: MatchBoard): Round {
+function boardRound(pack: LanguagePack, board: MatchBoard): Round {
   const lead = leadPair(board);
   const { target } = pack.meta;
 
@@ -92,7 +92,7 @@ function dealPairs(pack: LanguagePack, next: () => WordItem, poolSize: number) {
  * one on the board aren't lost from the draw: they lead the next board, so a
  * missed word still comes up early.
  */
-export function nextBoardWords(
+function nextBoardWords(
   pack: LanguagePack,
   draw: Draw<WordItem>,
   poolSize: number,
@@ -104,7 +104,7 @@ export function nextBoardWords(
   return words;
 }
 
-export const tilesOf = (pairs: MatchPair[]): MatchBoard["tiles"] =>
+const tilesOf = (pairs: MatchPair[]): MatchBoard["tiles"] =>
   pairs.flatMap((p) => [
     { itemId: p.itemId, side: "word" as const },
     { itemId: p.itemId, side: "meaning" as const },

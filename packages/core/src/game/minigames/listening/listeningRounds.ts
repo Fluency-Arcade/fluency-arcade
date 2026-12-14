@@ -4,7 +4,6 @@
  */
 import { MAX_TIER, RULES } from "../../../config/game.ts";
 import { withoutClarifier } from "../../../lib/matching.ts";
-import { seededRandom } from "../../../lib/random.ts";
 import { askableWords, wordsUpToTier } from "../../../packs/index.ts";
 import type { LanguagePack, WordItem } from "../../../packs/types.ts";
 import type {
@@ -52,13 +51,6 @@ export function buildListeningRound(
     spoken: true,
   };
 }
-
-/** A word as a versus round: its wrong options and their order follow from `seed`, so every caller with the same seed gets the same round. */
-export const seededListeningRound = (
-  pack: LanguagePack,
-  word: WordItem,
-  seed: string,
-): Round => buildListeningRound(pack, word, seededRandom(seed));
 
 /** The longest meaning the card's preview shows, so each of its four chips stays on one line. */
 export const PREVIEW_MAX_CHARS = 7;

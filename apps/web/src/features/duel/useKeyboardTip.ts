@@ -8,8 +8,7 @@ import type { AnyMinigame } from "@/game/types";
 /**
  * START for a solo duel, with the one-time keyboard tip in front of the
  * first game typed in a language with a keyboard of its own (remembered per
- * language on this device). Versus rooms never use it: their countdown is
- * shared.
+ * language on this device).
  */
 export function useKeyboardTip(
   minigame: Pick<AnyMinigame, "typesAnswers">,

@@ -2,7 +2,7 @@ import { PRACTICE_MIN_MISSED, RULES } from "@fluency-arcade/core/config/game";
 import { en } from "@fluency-arcade/core/i18n/en";
 import { expect, type Page } from "@playwright/test";
 
-import { answersTo, targetFor } from "./fixtures/answers";
+import { answersTo } from "./fixtures/answers";
 import {
   band,
   hearts,
@@ -12,31 +12,11 @@ import {
 } from "./fixtures/duel";
 import { seedHistory, WORDS, wrong } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
-import { test as signedIn } from "./fixtures/signedIn";
-import {
-  press,
-  secondPlayerBrowser,
-  versusFromHub,
-  versusHearts,
-  versusOver,
-} from "./fixtures/versus";
+import { test } from "./fixtures/signedIn";
 import { openWordbook, wordbookReady, wordRow } from "./fixtures/wordbook";
 
 /** The wrong answer the game gives: no other request carries it. */
 const GIVEN = "qqqq";
-
-/**
- * A signed-in player, and `rival`: another test player in a browser of their
- * own on the same device, closed when the test ends, pass or fail.
- */
-const test = signedIn.extend<{ rival: Page }>({
-  rival: async ({ browser }, provide, testInfo) => {
-    const context = await secondPlayerBrowser(browser, testInfo);
-
-    await provide(await context.newPage());
-    await context.close();
-  },
-});
 
 /** Missed words, so the Wordbook has a list to wait on. */
 const seedMissed = (userId: string) =>
@@ -47,7 +27,7 @@ const seedMissed = (userId: string) =>
     },
   ]);
 
-/** The server action that carries GIVEN (the game's record, or the Versus answer), once it is in. */
+/** The server action that carries GIVEN (the game's record), once it is in. */
 const givenLands = (page: Page) =>
   page.waitForResponse(
     (r) =>
@@ -158,79 +138,5 @@ test("the Wordbook stays cached until a game records words", async ({
   await recorded;
   await page.getByRole("link", { name: en.wordbook.gameOverLink }).click();
   await expect(page).toHaveURL("/wordbook");
-  await expectMissShown(page, meaning);
-});
-
-/**
- * A Versus match the rival ends clears the Wordbook this browser keeps too:
- * the player misses, the rival wins every round, and the player goes
- * back to the Wordbook without MENU (#501).
- */
-test("a Versus match the rival ends clears the cached Wordbook", async ({
-  page,
-  signedIn,
-  rival,
-}) => {
-  // The Wordbook, two browsers and a whole match: past 30s on CI.
-  test.slow();
-  await seedMissed(signedIn.id);
-  await openWordbook(page);
-  // The rival makes the room and waits in it; the player joins by its code
-  // from the hub, so the browser keeps the Wordbook it holds.
-  await rival.goto("/versus");
-  const wordStrike = rival.getByRole("radio", {
-    name: en.modes["word-strike"],
-  });
-
-  await expectHydrated(wordStrike);
-  await wordStrike.click();
-  await press(rival, en.versus.createButton);
-  await expect(rival).toHaveURL(/\/versus\/[A-Z]{4}$/);
-  const code = new URL(rival.url()).pathname.split("/").at(-1) ?? "";
-
-  await backToHub(page);
-  await versusFromHub(page);
-  const codeBox = page.getByRole("textbox", { name: en.versus.codeLabel });
-
-  await expectHydrated(codeBox);
-  await codeBox.fill(code);
-  await press(page, en.versus.joinButton);
-  await expect(page).toHaveURL(`/versus/${code}`);
-
-  // The player misses the first word; the rival answers every word right.
-  const input = page.getByRole("textbox", { name: en.inputLabel });
-  const go = page.getByRole("button", { name: en.go });
-  const rivalGo = rival.getByRole("button", { name: en.go });
-
-  await expect(go).toBeEnabled();
-  const meaning = await prompt(page).innerText();
-  const answered = givenLands(page);
-
-  await input.fill(GIVEN);
-  await go.click();
-  await answered;
-  let last = "";
-
-  for (let left = RULES.startHearts - 1; left >= 0; left--) {
-    await expect(prompt(rival)).not.toHaveText(last);
-    await expect(rivalGo).toBeEnabled();
-    last = await prompt(rival).innerText();
-    await rival
-      .getByRole("textbox", { name: en.inputLabel })
-      .fill(targetFor(last));
-    await rivalGo.click();
-    await expect(versusHearts(page, "you", left)).toBeVisible();
-  }
-
-  await expect(versusOver(page)).toContainText(en.versus.youLose);
-
-  // Back the way the player came, not MENU: the room, then the Versus area,
-  // whose BACK goes to the Multiplayer page.
-  await page.goBack();
-  await expect(page).toHaveURL("/versus");
-  await page.getByRole("link", { name: en.nav.backAria, exact: true }).click();
-  await expect(page).toHaveURL("/multiplayer");
-  await backToHub(page);
-  await study(page);
   await expectMissShown(page, meaning);
 });

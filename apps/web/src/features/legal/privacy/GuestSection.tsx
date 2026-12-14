@@ -11,10 +11,6 @@ export function GuestSection() {
         and the Wordbook&apos;s tab and filters) stay in your browser&apos;s
         local storage and are never sent to us.
       </p>
-      <p>
-        Versus, like the daily challenge, needs an account, so no Versus room
-        keeps anything about a guest.
-      </p>
     </>
   );
 }

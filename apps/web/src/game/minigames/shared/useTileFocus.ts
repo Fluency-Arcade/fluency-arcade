@@ -19,7 +19,7 @@ export function useTileFocus(
   phase: ControlsProps["phase"],
   /** The board's tiles: a new array is a new board. */
   tiles: readonly unknown[] | undefined,
-  /** Changes when a pair leaves the board (solo: the pairs animating; versus: the pairs locked in). */
+  /** Changes when a pair leaves the board: the pairs animating. */
   animating: unknown,
 ) {
   const gridRef = useRef<HTMLDivElement>(null);

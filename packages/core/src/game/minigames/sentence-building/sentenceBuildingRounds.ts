@@ -3,7 +3,7 @@
  * tested with `node --test`. Relative imports keep it loadable there.
  */
 import { MAX_TIER, RULES } from "../../../config/game.ts";
-import { rankOrder, shuffle } from "../../../lib/random.ts";
+import { shuffle } from "../../../lib/random.ts";
 import { askableGaps, gapsUpToTier, itemTier } from "../../../packs/index.ts";
 import {
   GAP_MARKER,
@@ -341,26 +341,6 @@ export function buildSentenceRound(
     options: random ? shuffleTiles(words) : words,
     edges: edgePunctuation(sentence),
     ...(gap.tiles && { joined: true }),
-  };
-}
-
-/**
- * A gap sentence as a versus round: the tiles sorted by the round's rank, so
- * both players get them in the same place, and moved one place round if that
- * reads as the sentence (unless every order does: all words alike).
- */
-export function rankedSentenceRound(
-  pack: LanguagePack,
-  gap: GapPrompt,
-  rank: (word: string) => string,
-): Round {
-  const words = sentenceTiles(gap);
-  const tiles = rankOrder(words, rank);
-  const inOrder = tiles.every((word, i) => word === words[i]);
-
-  return {
-    ...buildSentenceRound(pack, gap, false),
-    options: inOrder ? [...tiles.slice(1), ...tiles.slice(0, 1)] : tiles,
   };
 }
 

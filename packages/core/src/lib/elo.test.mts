@@ -1,5 +1,5 @@
 /**
- * Unit tests for the Elo step every rating uses (Versus rating, #398).
+ * Unit tests for the Elo step the challenge ratings use (ADR 0024).
  *
  *   pnpm test
  */

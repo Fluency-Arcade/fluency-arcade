@@ -3,10 +3,8 @@
 /*
  * The account reads a screen makes after the player acts, with no page
  * render to carry them: at a duel's start and game over, in the practice
- * chooser, after a versus match, on the Wordbook's Anki export and on STUDY
- * in study mode, and the
- * word note game over's coach
- * adds (pack content, for guests too). Every first-render read lives in
+ * chooser, on the Wordbook's Anki export and on STUDY in study mode, and the
+ * word note game over's coach adds (pack content, for guests too). Every first-render read lives in
  * `src/server/data/` and comes from the page's Suspense hole instead. Each of
  * these is a public endpoint, so it reads the session itself and returns
  * only the caller's own data.
@@ -15,7 +13,6 @@
 import type { GameOverReads } from "@fluency-arcade/core/features/coach/gameOverReads";
 import type { DailyStatus } from "@fluency-arcade/core/features/daily/daily";
 import type { MissedLists } from "@fluency-arcade/core/features/study/missedLists";
-import type { VersusRecord } from "@fluency-arcade/core/features/versus/versusRecord";
 import { LABELS } from "@fluency-arcade/core/features/wordbook/itemLabel";
 import type { GroupedEntry } from "@fluency-arcade/core/features/wordbook/wordbook";
 import type { DueCard } from "@fluency-arcade/core/game/fsrs/dueCards";
@@ -30,7 +27,6 @@ import {
   readStudyDeal,
   type StudyCard,
 } from "../features/study/server/studyDeal";
-import { readVersusRecord } from "../features/versus/server/data/versusRecord";
 import { readWordbookGroups } from "../features/wordbook/server/wordbookGroups";
 import { currentUserId } from "./auth";
 
@@ -47,18 +43,6 @@ export async function loadDaily(packId: unknown): Promise<DailyStatus | null> {
   }
 
   return readDailyStatus(userId, packId);
-}
-
-/**
- * The signed-in account's versus record, with its rating in `packId`, for
- * the record dialog; null for a guest, and for a pack that isn't one.
- */
-export async function loadVersusRecord(
-  packId: unknown,
-): Promise<VersusRecord | null> {
-  const userId = await currentUserId();
-
-  return userId && isPackId(packId) ? readVersusRecord(userId, packId) : null;
 }
 
 /**

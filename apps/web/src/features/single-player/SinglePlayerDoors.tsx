@@ -1,4 +1,3 @@
-import type { GamePick } from "@fluency-arcade/core/features/versus/gameCards";
 import { padScore } from "@fluency-arcade/core/game/duel";
 import { modeName } from "@fluency-arcade/core/game/modeName";
 import { getTranslations } from "next-intl/server";
@@ -12,7 +11,7 @@ import doors from "../../components/doors.module.css";
 import d from "./doors.module.css";
 
 /** The minigames whose cards stand in the MINIGAMES door's window, left to right. */
-const SCENE_GAMES: GamePick[] = ["word-strike", "gap-guard", "listening"];
+const SCENE_GAMES = ["word-strike", "gap-guard", "listening"] as const;
 
 /** The WORDBIES door's window: the graveyard, Stik idling and a Wordbie walking in with its word, and an account's BEST. */
 async function WordbiesScene({ best }: { best: number | null | undefined }) {

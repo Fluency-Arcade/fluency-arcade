@@ -47,34 +47,6 @@ export type RoundMinigameId = Exclude<MinigameId, "typing-race">;
  */
 const FIXED_DIRECTION_MINIGAMES: readonly MinigameId[] = ["word-strike"];
 
-/** What a versus room can run, Word Strike first as its default. */
-export const VERSUS_MINIGAME_IDS = [
-  "word-strike",
-  "gap-guard",
-  "multiple-choice",
-  "sentence-building",
-  "matching-pairs",
-  "typing-race",
-  "listening",
-] as const satisfies readonly MinigameId[];
-
-export type VersusMinigameId = (typeof VERSUS_MINIGAME_IDS)[number];
-
-/** The formats an Arena match mixes (#418), each a minigame's round: every round minigame. */
-export const ARENA_MINIGAME_IDS = [
-  "word-strike",
-  "gap-guard",
-  "multiple-choice",
-  "listening",
-  "sentence-building",
-  "matching-pairs",
-] as const satisfies readonly RoundMinigameId[];
-
-export type ArenaMinigameId = (typeof ARENA_MINIGAME_IDS)[number];
-
-/** The versus minigames dealt in rounds, each judged as it is answered: every one but Typing race, one race per match. */
-export type RoundVersusMinigameId = Extract<VersusMinigameId, RoundMinigameId>;
-
 /**
  * The prompt kind a duel of this minigame asks: its direction, or gaps. Multiple
  * choice asks either direction per round, so it takes the direction given.

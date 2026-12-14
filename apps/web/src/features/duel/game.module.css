@@ -96,7 +96,7 @@
 /* ---------- Mode bar ---------- */
 
 /* The bar above the board holds only the controls (design round 41, option
-   B): BACK on the left, Stik or the room code and the sound button on the
+   B): BACK on the left, Stik and the sound button on the
    right. One height in every game, so nothing jumps between them. */
 .modeBar {
   display: flex;
@@ -854,31 +854,6 @@
   }
 }
 
-/* ---------- Banners ---------- */
-
-.bannerPhrase {
-  font-family: var(--font-words);
-  font-size: calc(26px * var(--s));
-}
-
-/* ---------- Versus game over ---------- */
-
-/* Covers the prompt area: who won on one side, rounds won on the other. */
-.gameOver {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: calc(48px * var(--s));
-  align-items: center;
-  padding: calc(28px * var(--s)) calc(48px * var(--s));
-  overflow-y: auto;
-  color: var(--board);
-  background: var(--ink);
-  animation: bannerIn 240ms steps(3, end);
-}
-
 .srOnly {
   position: absolute;
   width: 1px;
@@ -886,16 +861,6 @@
   overflow: hidden;
   white-space: nowrap;
   clip-path: inset(50%);
-}
-
-@keyframes bannerIn {
-  0% {
-    clip-path: inset(45% 0 45% 0);
-  }
-
-  100% {
-    clip-path: inset(0 0 0 0);
-  }
 }
 
 /* ---------- Controls ---------- */
@@ -1059,13 +1024,6 @@
   .choiceButton {
     font-size: calc(22px * var(--fit, 1));
   }
-
-  .gameOver {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-    align-content: center;
-    padding: 16px 12px;
-  }
 }
 
 /* ---------- Short screen: a phone with its keyboard open ---------- */
@@ -1185,14 +1143,6 @@
     font-size: calc(28px * var(--s));
   }
 
-  /* Taller than the board here, so it starts at the top and scrolls: centred,
-     the top of it would overflow upwards out of reach. */
-  .gameOver {
-    gap: calc(12px * var(--s));
-    align-content: start;
-    padding: calc(12px * var(--s));
-  }
-
   .controlStrip {
     padding: calc(8px * var(--s)) calc(12px * var(--s));
   }
@@ -1213,9 +1163,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .boardJolt,
-  .boardJoltAgain,
-  .bannerIn,
-  .gameOver {
+  .boardJoltAgain {
     animation: none;
   }
 
@@ -1373,29 +1321,6 @@
   box-shadow: none;
 }
 
-/* Versus: a claimed pair takes a muted shade of its claimer's colour, blocked for both; the rival's border is dashed, so the two differ without colour too. */
-.matchMine,
-.matchTheirs,
-.matchMine:hover:not([aria-disabled="true"]),
-.matchTheirs:hover:not([aria-disabled="true"]) {
-  background: var(--player-pale);
-  border-color: var(--player-ink);
-  box-shadow: none;
-  animation: matchPop 240ms steps(3, end) both;
-}
-
-.matchTheirs,
-.matchTheirs:hover:not([aria-disabled="true"]) {
-  background: var(--rival-pale);
-  border-color: var(--rival-ink);
-  border-style: dashed;
-}
-
-/* Versus: one shared board, 4 by 3 from a tablet up and 2 by 6 on a phone, so long meanings fit. */
-.matchShared {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
 /* A pair that has left the board keeps its place, so the others don't move. */
 .matchGap {
   border: 4px solid var(--strip);
@@ -1439,10 +1364,6 @@
   .matchTile {
     font-size: calc(20px * var(--s));
   }
-
-  .matchShared {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1451,9 +1372,7 @@
   }
 
   .matchRight,
-  .matchWrong,
-  .matchMine,
-  .matchTheirs {
+  .matchWrong {
     animation: none;
   }
 }

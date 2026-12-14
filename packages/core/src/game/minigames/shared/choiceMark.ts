@@ -4,9 +4,8 @@ import type { Outcome, Round } from "../../types.ts";
 export type ChoiceMark = "right" | "wrong" | "reveal";
 
 /**
- * How an option is marked once the round resolved. The pick is judged by the
- * answer, not the reason: in versus a round can be won by the other player
- * after this one picked wrong.
+ * How an option is marked once the round resolved: the pick right or wrong,
+ * and the right answer revealed beside a wrong pick.
  */
 export function choiceMark(
   option: string,

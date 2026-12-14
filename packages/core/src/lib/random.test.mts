@@ -6,13 +6,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import {
-  drawOrder,
-  dueRankOf,
-  MISSED_EVERY,
-  rankOrder,
-  weave,
-} from "./random.ts";
+import { drawOrder, dueRankOf, MISSED_EVERY, weave } from "./random.ts";
 
 const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 const TRIES = 200;
@@ -259,18 +253,5 @@ describe("drawOrder", () => {
     );
 
     assert.deepEqual(deal(draw.next, 3), ["only", "only", "only"]);
-  });
-});
-
-describe("rankOrder", () => {
-  it("sorts items by their rank, keeping alike ranks in place", () => {
-    const rank = (word: string) =>
-      ({ el: "b", gato: "a", come: "b" })[word] ?? "";
-
-    assert.deepEqual(rankOrder(["el", "gato", "come"], rank), [
-      "gato",
-      "el",
-      "come",
-    ]);
   });
 });

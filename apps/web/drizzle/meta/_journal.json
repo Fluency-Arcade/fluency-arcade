@@ -148,6 +148,13 @@
       "when": 1797248775492,
       "tag": "0020_flashcard_rating",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1797252920467,
+      "tag": "0021_remove_multiplayer",
+      "breakpoints": true
     }
   ]
 }

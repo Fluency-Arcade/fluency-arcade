@@ -1,8 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-import { HotkeyLink } from "../../components/HotkeyLink";
-
 import n from "../../components/nav.module.css";
 
 /** What a card shows: its icon, name, one short line and a chevron. */
@@ -12,8 +10,8 @@ export interface CardFace {
   icon: ReactNode;
 }
 
-/** A card's insides, the same whether the card is a link or a button. */
-export function HubCardFace({ icon, name, line }: CardFace) {
+/** A card's insides, the same whether the card is a link or locked. */
+function HubCardFace({ icon, name, line }: CardFace) {
   return (
     <>
       {icon}
@@ -36,34 +34,24 @@ export function HubCardFace({ icon, name, line }: CardFace) {
   );
 }
 
-/** One area's card: its face, all one link; `hotkey` opens it too. */
+/** One area's card: its face, all one link. */
 export function HubCard({
   href,
-  hotkey,
   className,
   ...face
 }: CardFace & {
   href: string;
-  hotkey?: string;
   className: string;
 }) {
-  const contents = <HubCardFace {...face} />;
-  const cardClass = `${n.card} ${className}`;
-
-  return hotkey ? (
-    <HotkeyLink href={href} hotkey={hotkey} className={cardClass}>
-      {contents}
-    </HotkeyLink>
-  ) : (
-    <Link href={href} className={cardClass}>
-      {contents}
+  return (
+    <Link href={href} className={`${n.card} ${className}`}>
+      <HubCardFace {...face} />
     </Link>
   );
 }
 
 /**
- * A card a guest can't play (Versus and the daily challenge are for
- * accounts): muted, its chevron hidden but kept so the card keeps its size,
+ * A card a guest can't play (the daily challenge is for accounts): muted, its chevron hidden but kept so the card keeps its size,
  * and no link, press or hover; announced as a link that is unavailable.
  */
 export function LockedHubCard({

@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 import d from "./doors.module.css";
 
-/** One door on a doors page (Multiplayer, Single player): its icon or scene, name, one line, its action, and a plate (Arena's rating, Wordbies' BEST). */
+/** One door on the Single player doors page: its icon or scene, name, one line, its action, and a plate (Wordbies' BEST). */
 export function Door({
   href,
   className,

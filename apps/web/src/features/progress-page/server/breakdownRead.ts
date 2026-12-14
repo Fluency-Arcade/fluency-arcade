@@ -1,4 +1,3 @@
-import { ARENA_ID } from "@fluency-arcade/core/config/game";
 import {
   type Breakdown,
   type BreakdownRow,
@@ -7,18 +6,16 @@ import {
 } from "@fluency-arcade/core/features/progress-page/breakdown";
 import type { ProgressWindow } from "@fluency-arcade/core/features/progress-page/progressSeries";
 import { loadPack } from "@fluency-arcade/core/packs/index";
-import { and, eq, exists, ne, or, sql } from "drizzle-orm";
+import { and, eq, ne } from "drizzle-orm";
 
 import { getDb } from "@/server/db";
-import { arenaMatch, arenaRound, duel, roundResult } from "@/server/schema";
+import { duel, roundResult } from "@/server/schema";
 
 import "server-only";
 
 /**
  * An account's round log in one pack outside Typing race, each round with
- * the minigame it was played in: its duel's, or for an Arena duel (which
- * mixes every format) the minigame of the challenge it answered, found by
- * the player's seat, the challenge's number and when it was decided.
+ * the minigame its duel was played in.
  */
 function readGameRows(
   userId: string,
@@ -33,39 +30,10 @@ function readGameRows(
       outcome: roundResult.outcome,
       answerMs: roundResult.answerMs,
       at: roundResult.at,
-      game: sql<string>`coalesce(${arenaRound.minigame}, ${duel.minigameId})`,
+      game: duel.minigameId,
     })
     .from(roundResult)
     .innerJoin(duel, eq(duel.id, roundResult.duelId))
-    .leftJoin(
-      arenaRound,
-      and(
-        eq(duel.minigameId, ARENA_ID),
-        eq(arenaRound.n, roundResult.stage),
-        eq(arenaRound.resolvedAt, roundResult.at),
-        eq(arenaRound.promptKind, roundResult.promptKind),
-        exists(
-          db
-            .select({ id: arenaMatch.id })
-            .from(arenaMatch)
-            .where(
-              and(
-                eq(arenaMatch.id, arenaRound.matchId),
-                or(
-                  and(
-                    eq(arenaRound.seat, "p1"),
-                    eq(arenaMatch.p1UserId, userId),
-                  ),
-                  and(
-                    eq(arenaRound.seat, "p2"),
-                    eq(arenaMatch.p2UserId, userId),
-                  ),
-                ),
-              ),
-            ),
-        ),
-      ),
-    )
     .where(
       and(
         eq(roundResult.userId, userId),

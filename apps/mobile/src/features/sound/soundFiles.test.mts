@@ -1,6 +1,6 @@
 /**
- * Unit tests for the bundled sound files: every sound the app bundles (core's
- * note table but the two-player room sounds) has its WAV file, rendered to the sound's length, and there are no others.
+ * Unit tests for the bundled sound files: every sound in core's note table
+ * has its WAV file, rendered to the sound's length, and there are no others.
  * After changing the table, run `pnpm --filter @fluency-arcade/mobile sounds`.
  *
  *   pnpm test
@@ -10,9 +10,10 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, it } from "node:test";
 
-import { soundLength } from "@fluency-arcade/core/features/sound/soundBank";
-
-import { APP_SOUND_NAMES } from "./appSounds.ts";
+import {
+  SOUND_NAMES,
+  soundLength,
+} from "@fluency-arcade/core/features/sound/soundBank";
 
 const DIR = join(import.meta.dirname, "../../../assets/sounds");
 
@@ -31,22 +32,11 @@ describe("sound files", () => {
   it("has one WAV file for each sound in the table, and no others", () => {
     assert.deepEqual(
       readdirSync(DIR).toSorted(),
-      APP_SOUND_NAMES.map((name) => `${name}.wav`).toSorted(),
+      SOUND_NAMES.map((name) => `${name}.wav`).toSorted(),
     );
   });
 
-  it("bundles none of the sounds only a two-player room plays", () => {
-    for (const name of [
-      "rivalJoined",
-      "attackSent",
-      "attackBlocked",
-      "attackLanded",
-    ]) {
-      assert.ok(!APP_SOUND_NAMES.some((bundled) => bundled === name), name);
-    }
-  });
-
-  for (const name of APP_SOUND_NAMES) {
+  for (const name of SOUND_NAMES) {
     it(`${name}.wav lasts as long as the sound`, () => {
       const ms = wavLengthMs(readFileSync(join(DIR, `${name}.wav`)));
 

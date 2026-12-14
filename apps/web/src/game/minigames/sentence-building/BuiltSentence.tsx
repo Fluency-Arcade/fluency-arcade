@@ -30,9 +30,9 @@ export function BuiltSentence({
 }: {
   round: Round;
   placed: readonly number[];
-  /** Set once the round has resolved: the words show right if this player won it, wrong otherwise. */
+  /** Set once the round has resolved: the words show right if the player got it, wrong otherwise. */
   outcome: Outcome | null;
-  /** Whether a placed word can be taken back: false once the round has resolved, and in versus once this player is out of it. */
+  /** Whether a placed word can be taken back: false once the round has resolved. */
   live: boolean;
   onTakeBack: (tile: number) => void;
 }) {

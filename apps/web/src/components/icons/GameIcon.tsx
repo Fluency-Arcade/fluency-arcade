@@ -1,13 +1,16 @@
-import type { GamePick } from "@fluency-arcade/core/features/versus/gameCards";
+import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
 import type { CSSProperties } from "react";
 
 /**
- * Each Versus game card's pixel icon (round 37, VsPickD): a viewBox in icon
+ * Each minigame card's pixel icon (round 37, VsPickD): a viewBox in icon
  * pixels, the main shape, and a second shape in the accent colour (or, with
  * `hole`, cut out in the card's colour).
  */
+/** Numbers has no card that shows an icon (no Gauntlet tile, not on the MINIGAMES door), so none is drawn for it. */
+type IconGame = Exclude<MinigameId, "numbers">;
+
 const ICONS: Record<
-  GamePick,
+  IconGame,
   { w: number; h: number; d: string; d2: string; hole?: true }
 > = {
   "word-strike": {
@@ -54,13 +57,6 @@ const ICONS: Record<
     d: "M0 2h2v3h-2zM2 1h1v5h-1zM3 0h1v7h-1z",
     d2: "M5 2h1v3h-1zM6 0h1v1h-1zM7 1h1v5h-1zM6 6h1v1h-1z",
   },
-  random: {
-    w: 7,
-    h: 7,
-    d: "M0 0h7v7h-7z",
-    d2: "M1 1h1v1h-1zM5 1h1v1h-1zM3 3h1v1h-1zM1 5h1v1h-1zM5 5h1v1h-1z",
-    hole: true,
-  },
 };
 
 /** A game card's icon; sized by `--icon-px` (one icon pixel) from the card's CSS, coloured by `currentColor`, `--icon-accent` and `--icon-hole`. */
@@ -68,7 +64,7 @@ export function GameIcon({
   pick,
   className,
 }: {
-  pick: GamePick;
+  pick: IconGame;
   className?: string;
 }) {
   const { w, h, d, d2, hole } = ICONS[pick];

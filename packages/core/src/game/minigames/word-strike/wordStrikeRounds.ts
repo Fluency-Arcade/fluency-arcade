@@ -1,7 +1,6 @@
 /**
- * Word Strike's rounds: plain functions with no React, so the versus server
- * can deal and check the same rounds the solo minigame does. Relative imports
- * keep it loadable by `node --test`.
+ * Word Strike's rounds: plain functions with no React, so they can be tested
+ * with `node --test`. Relative imports keep it loadable there.
  */
 import { MAX_TIER } from "../../../config/game.ts";
 import { normalizeAnswer } from "../../../lib/matching.ts";

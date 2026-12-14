@@ -20,9 +20,8 @@
   --player-ink: #1e9c8a;
   --rival-ink: #e0284a;
 
-  /* Versus Matching pairs: the muted shades a claimed tile takes, the player's and the rival's. */
+  /* A pale teal on light panels: your leaderboard row, a solid word's tag. */
   --player-pale: #b8eee5;
-  --rival-pale: #ffc7d0;
 
   /* A wrong answer shown back on the light board, and Typing race's
      mistyped letters behind it. */
@@ -42,7 +41,7 @@
   --shadow: 8px 8px 0 var(--ink);
 
   /* Size step (--s) and heart pixel size (--px); see the media queries below.
-     These steps are the duel's and the versus room's; the menu screens swap
+     These steps are the duel's; the menu screens swap
      in --s-menu (`.menuScale` in nav.module.css), the Single player area
      --s-single (`.singleScale`). */
   --s: 1;

@@ -92,11 +92,6 @@
   background: var(--accent);
 }
 
-/* Versus: out of the round, waiting for its result. */
-.out {
-  background: var(--line);
-}
-
 .feedbackLabel {
   font-family: var(--font-ui);
   font-size: calc(20px * var(--s));

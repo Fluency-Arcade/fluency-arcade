@@ -20,7 +20,7 @@ import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { sql } from "drizzle-orm";
 import { z } from "zod";
 
-import { rateChallenges } from "../features/arena/server/challengeRatings";
+import { rateChallenges } from "../features/challenge-rating/server/challengeRatings";
 import { DAILY_TAG } from "../features/daily/server/data/daily";
 import { WORDBOOK_TAG } from "../features/wordbook/server/wordbookPage";
 import { getDb } from "./db";

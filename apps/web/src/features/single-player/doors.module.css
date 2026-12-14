@@ -1,7 +1,6 @@
 /*
- * The Single player doors page (round 53, Wd53Doors, option A): the
- * Multiplayer page's doors, WORDBIES with a graveyard scene in its window
- * and MINIGAMES as a white card.
+ * The Single player doors page (round 53, Wd53Doors, option A): WORDBIES
+ * with a graveyard scene in its window and MINIGAMES as a white card.
  */
 .doors {
   grid-template-rows: calc(440px * var(--s));

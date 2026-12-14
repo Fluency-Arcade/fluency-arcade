@@ -16,7 +16,7 @@ import type { Difficulty } from "../../types.ts";
 import { gapPool } from "../gap-guard/gapGuardRounds.ts";
 import { fullSentence } from "../sentence-building/sentenceBuildingRounds.ts";
 
-/** WORDS or SENTENCES, picked before START (in versus, with the room's settings). */
+/** WORDS or SENTENCES, picked before START. */
 export type RaceText = (typeof RACE_TEXTS)[number];
 
 /** One dealt piece of text: a word item's target form (without its context), or a gap sentence filled in. */
@@ -44,7 +44,7 @@ export const wordPiece = (word: WordItem): RacePiece => ({
   words: typedWords(withoutClarifier(word.target)),
 });
 
-export const gapPiece = (gap: GapPrompt): RacePiece => ({
+const gapPiece = (gap: GapPrompt): RacePiece => ({
   itemId: gap.tests,
   promptId: gap.id,
   words: typedWords(fullSentence(gap)),

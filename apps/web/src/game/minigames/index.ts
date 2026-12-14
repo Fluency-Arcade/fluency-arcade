@@ -1,11 +1,8 @@
-import {
-  promptKindsOf,
-  type RoundVersusMinigameId,
-} from "@fluency-arcade/core/game/minigames/shared/ids";
+import { promptKindsOf } from "@fluency-arcade/core/game/minigames/shared/ids";
 import type { Direction, PromptKind } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 
-import type { AnyMinigame, Minigame } from "../types";
+import type { AnyMinigame } from "../types";
 import { gapGuard } from "./gap-guard/GapGuard";
 import { listening } from "./listening/Listening";
 import { matchingPairs } from "./matching-pairs/MatchingPairs";
@@ -31,18 +28,6 @@ export const MINIGAMES: AnyMinigame[] = [
 export function getMinigame(id: string): AnyMinigame {
   return MINIGAMES.find((m) => m.id === id) ?? MINIGAMES[0];
 }
-
-const VERSUS_MINIGAMES: Record<RoundVersusMinigameId, Minigame> = {
-  "word-strike": wordStrike,
-  "gap-guard": gapGuard,
-  "multiple-choice": multipleChoice,
-  "sentence-building": sentenceBuilding,
-  "matching-pairs": matchingPairs,
-  listening,
-};
-
-export const getVersusMinigame = (id: RoundVersusMinigameId): Minigame =>
-  VERSUS_MINIGAMES[id];
 
 /** The minigames the pack has content for, in registry order. */
 export function minigamesFor(pack: LanguagePack): AnyMinigame[] {

@@ -1,5 +1,5 @@
 /**
- * Unit tests for the duel reducer's versus path (ADR 0002, 0012).
+ * Unit tests for the duel reducer: chosen pairs, boards and spoken rounds (ADR 0002).
  *
  *   pnpm test
  */
@@ -11,7 +11,7 @@ import type { Round } from "./types.ts";
 
 const lang = { lang: "xx", dir: "ltr" as const };
 
-/** A gap round as versus deals it: no answers yet, the prompt standing in for the reveal. */
+/** A gap round with no answers, the prompt standing in for the reveal. */
 const dealt: Round = {
   itemId: "item",
   promptId: "gap",
@@ -29,69 +29,6 @@ const decided: Round = {
   accepted: ["b"],
   reveal: { ...lang, text: "b" },
 };
-
-function playing(): DuelState {
-  const countdown = duelReducer(initialDuel(dealt, { versus: true }), {
-    type: "countdown",
-  });
-
-  return duelReducer(countdown, {
-    type: "start",
-    round: dealt,
-    at: 0,
-    fuseMs: 10_000,
-  });
-}
-
-describe("resolve in versus", () => {
-  it("takes the decided round, so the answer can be shown", () => {
-    const after = duelReducer(playing(), {
-      type: "resolve",
-      loser: null,
-      reason: "wrong",
-      given: "d",
-      round: decided,
-      at: 1,
-    });
-
-    assert.equal(after.round.reveal.text, "b");
-    assert.deepEqual(after.rounds.at(-1)?.round.accepted, ["b"]);
-    assert.equal(after.outcome?.given, "d");
-  });
-
-  it("keeps the round it had when none is given (solo)", () => {
-    const after = duelReducer(playing(), {
-      type: "resolve",
-      loser: "rival",
-      reason: "correct",
-      at: 1,
-    });
-
-    assert.equal(after.round, dealt);
-  });
-
-  it("breaks a heart only when someone wins", () => {
-    const rivalFirst = duelReducer(playing(), {
-      type: "resolve",
-      loser: "you",
-      reason: "correct",
-      given: "d",
-      round: decided,
-      at: 1,
-    });
-
-    assert.equal(rivalFirst.hearts.you, playing().hearts.you - 1);
-    const nobody = duelReducer(playing(), {
-      type: "resolve",
-      loser: null,
-      reason: "timeout",
-      round: decided,
-      at: 1,
-    });
-
-    assert.deepEqual(nobody.hearts, playing().hearts);
-  });
-});
 
 describe("resolve in solo with a chosen pair (Matching pairs)", () => {
   const soloPlaying = (): DuelState => {
@@ -239,69 +176,6 @@ describe("a spoken round's fuse", () => {
     });
 
     assert.equal(duelReducer(resolved, { type: "spoken" }), resolved);
-  });
-});
-
-describe("resolve in Arena", () => {
-  function arenaPlaying(): DuelState {
-    const countdown = duelReducer(
-      initialDuel(dealt, { versus: true, arena: true }),
-      { type: "countdown" },
-    );
-
-    return duelReducer(countdown, {
-      type: "start",
-      round: dealt,
-      at: 0,
-      fuseMs: 10_000,
-    });
-  }
-
-  const right = (state: DuelState, at: number) => {
-    const hit = duelReducer(state, {
-      type: "resolve",
-      loser: "rival",
-      reason: "correct",
-      round: decided,
-      at,
-    });
-
-    return duelReducer(hit, { type: "next", round: dealt, at, fuseMs: 9_000 });
-  };
-
-  it("breaks none of the rival's hearts on a right answer, so play goes on", () => {
-    let state = arenaPlaying();
-
-    for (let i = 1; i <= 4; i++) {
-      state = right(state, i);
-    }
-
-    assert.equal(state.phase, "playing");
-    assert.equal(state.hearts.rival, 3);
-    assert.equal(state.rounds.length, 4);
-  });
-
-  it("ends when your own hearts run out", () => {
-    let state = arenaPlaying();
-
-    for (let i = 1; i <= 3; i++) {
-      state = duelReducer(state, {
-        type: "resolve",
-        loser: "you",
-        reason: "timeout",
-        round: decided,
-        at: i,
-      });
-      state = duelReducer(state, {
-        type: "next",
-        round: dealt,
-        at: i,
-        fuseMs: 9_000,
-      });
-    }
-
-    assert.equal(state.hearts.you, 0);
-    assert.equal(state.outcome?.gameOver, true);
   });
 });
 

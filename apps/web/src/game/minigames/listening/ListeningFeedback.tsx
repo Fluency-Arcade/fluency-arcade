@@ -1,6 +1,5 @@
 "use client";
 
-import type { VersusBandView } from "@fluency-arcade/core/features/versus/versusBand";
 import type { DuelState } from "@fluency-arcade/core/game/duel";
 import type { Outcome } from "@fluency-arcade/core/game/types";
 import { useTranslations } from "next-intl";
@@ -39,48 +38,23 @@ function bandOf(outcome: Outcome, stage: number, t: Translator) {
   };
 }
 
-/** The panel's colour for each versus band. */
-const VERSUS_TONES: Record<VersusBandView["tone"], string> = {
-  right: styles.right,
-  wrong: styles.wrong,
-  none: styles.stage,
-  out: styles.out,
-};
-
-/** Versus: the band alone in the panel, in place of REPLAY while this player is out of the round. */
-export function ListeningBandPanel({ band }: { band: VersusBandView }) {
-  return (
-    <div
-      role="status"
-      className={`${styles.feedback} ${VERSUS_TONES[band.tone]}`}
-    >
-      <span className={styles.feedbackLabel}>{band.label}</span>
-    </div>
-  );
-}
-
 /**
  * Listening's outcome, in place of REPLAY and the fuse: the written word, so
  * the player links sound and spelling, and its meaning after a miss (any
- * round this player didn't win). Versus labels it with its own `band`. Long
- * words and meanings step down to fit the panel.
+ * round this player didn't win). Long words and meanings step down to fit the panel.
  */
 export function ListeningFeedback({
   state,
   outcome,
-  band,
 }: {
   state: DuelState;
   outcome: Outcome;
-  band?: VersusBandView | null;
 }) {
   const t = useTranslations();
 
   const { round } = state;
   const ref = useRef<HTMLDivElement | null>(null);
-  const { label, tone } = band
-    ? { label: band.label, tone: VERSUS_TONES[band.tone] }
-    : bandOf(outcome, state.stage, t);
+  const { label, tone } = bandOf(outcome, state.stage, t);
 
   useFitHeight(ref, [state.fxKey]);
 

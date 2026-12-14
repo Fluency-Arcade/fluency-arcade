@@ -2,11 +2,9 @@
  * Pure duel state machine shared by every minigame.
  *
  * Outcomes are expressed as "whose heart broke" rather than "was the answer
- * right", so versus feeds in server-decided outcomes (the rival answered
- * first → loser: "you", nobody right → loser: null) through the same reducer
- * (ADR 0002, 0012).
+ * right" (ADR 0002).
  */
-import { fuseForStage, RULES, VERSUS } from "../config/game.ts";
+import { fuseForStage, RULES } from "../config/game.ts";
 import {
   gauntletFuse,
   gauntletHearts,
@@ -27,14 +25,6 @@ import type {
 } from "./types.ts";
 
 export interface DuelState {
-  /** Versus: no stages, scores, combos or comebacks, and the duel ends when either side runs out of hearts. */
-  versus: boolean;
-  /**
-   * Arena (#418), a kind of versus: each player answers their own challenges,
-   * so a right answer breaks none of the rival's hearts, and the duel ends
-   * when yours run out or, told by `gameOver` with `forfeit`, the rival's.
-   */
-  arena: boolean;
   phase: Phase;
   stage: number;
   score: number;
@@ -48,7 +38,7 @@ export interface DuelState {
   dailyTotal: number | null;
   /** A Gauntlet run: a random minigame each round, the score its rounds survived. Null for any other duel. */
   gauntlet: GauntletRun | null;
-  /** A solo duel's minigame, whose fuse it plays at (`FUSE`). Null for versus and Gauntlet, whose rounds bring their own. */
+  /** A solo duel's minigame, whose fuse it plays at (`FUSE`). Null for a Gauntlet run, whose rounds bring their own. */
   minigame: RoundMinigameId | null;
   /**
    * Ids of items whose last outcome for this duel's prompt kind was a miss,
@@ -88,31 +78,28 @@ export type DuelAction =
   | { type: "loadLastMissed"; itemIds: string[] | null }
   | { type: "countdown" }
   | { type: "tick" }
-  /** `fuseMs` is set by the versus server; solo takes it from its game and stage, Gauntlet from the round's game and number. `game`: Gauntlet, the minigame that dealt the round. */
+  /** The fuse comes from a solo duel's game and stage, or a Gauntlet round's game and number. `game`: Gauntlet, the minigame that dealt the round. */
   | {
       type: "start";
       round: Round;
       at: number;
-      fuseMs?: number;
       game?: RoundMinigameId;
     }
   /**
-   * `loser` is null when no heart breaks (versus: nobody answered right).
-   * `round` is versus's decided round, now carrying the answers it was dealt without,
-   * or Matching pairs' round for the pair the player chose. A pairing leaves a board that goes on playing.
+   * `round` is Matching pairs' round for the pair the player chose. A pairing
+   * leaves a board that goes on playing.
    */
   | {
       type: "resolve";
-      loser: Side | null;
+      loser: Side;
       reason: Reason;
       given?: string;
       at: number;
       round?: Round;
     }
-  /** `forfeit`: versus, the other player left mid-match (or, in Arena, ran out of hearts), so the duel ends wherever it is. */
   /** Matching pairs: this animating pair is over. */
   | { type: "pairDone"; key: number }
-  | { type: "gameOver"; forfeit?: boolean }
+  | { type: "gameOver" }
   /** Listening: the round's word has been spoken for the first time, so its fuse starts. */
   | { type: "spoken" }
   /** Gauntlet: the round's start band has shown, so the round and its fuse start; its answer time counts from `at`. */
@@ -121,7 +108,6 @@ export type DuelAction =
       type: "next";
       round: Round;
       at: number;
-      fuseMs?: number;
       game?: RoundMinigameId;
     };
 
@@ -159,45 +145,38 @@ function afterRounds(lastMissed: string[], rounds: PlayedRound[]): string[] {
 
 /**
  * What kind of duel: a solo duel of one `minigame` (a practice duel or a
- * daily challenge too), versus (ADR 0012) or a Gauntlet run. A solo duel
+ * daily challenge too) or a Gauntlet run. A solo duel
  * must name its minigame, since its fuse is that game's.
  */
 export type DuelKind = {
   practice?: boolean;
   dailyTotal?: number | null;
 } & (
-  | { minigame: RoundMinigameId; versus?: never; gauntlet?: never }
-  | { versus: true; arena?: boolean; minigame?: never; gauntlet?: never }
-  | { gauntlet: GauntletRun; minigame?: never; versus?: never }
+  | { minigame: RoundMinigameId; gauntlet?: never }
+  | { gauntlet: GauntletRun; minigame?: never }
 );
 
 /** The fields that say what kind of duel a state is, kept across play again. */
 type KindOf = Pick<
   DuelState,
-  "practice" | "versus" | "arena" | "dailyTotal" | "gauntlet" | "minigame"
+  "practice" | "dailyTotal" | "gauntlet" | "minigame"
 >;
 
 /**
- * The fuse of a round dealt at this stage: versus's as the server `sent` it,
- * a Gauntlet round's from its game and number, a solo duel's from its game
- * and stage. Before versus or a Gauntlet run deals its first round, the
- * versus start, which never burns.
+ * The fuse of a round dealt at this stage: a Gauntlet round's from its game
+ * and number, a solo duel's from its game and stage. Before a Gauntlet run
+ * deals its first round, Word Strike's first, which never burns.
  */
 function dealtFuse(
   minigame: RoundMinigameId | null,
   stage: number,
   run: GauntletRun | null,
-  sent?: number,
 ): number {
-  if (sent != null) {
-    return sent;
-  }
-
   if (run?.game) {
     return gauntletFuse(run.game, run.round);
   }
 
-  return minigame ? fuseForStage(minigame, stage) : VERSUS.fuseStartMs;
+  return fuseForStage(minigame ?? "word-strike", stage);
 }
 
 /** A Gauntlet run's next round: its number and game, behind its start band. */
@@ -210,8 +189,6 @@ function dealtRun(run: GauntletRun | null, game?: RoundMinigameId) {
 export function initialDuel(sample: Round, kind: DuelKind): DuelState {
   return freshDuel(sample, {
     practice: kind.practice ?? false,
-    versus: kind.versus ?? false,
-    arena: "arena" in kind && kind.arena === true,
     dailyTotal: kind.dailyTotal ?? null,
     gauntlet: kind.gauntlet ?? null,
     minigame: kind.minigame ?? null,
@@ -221,13 +198,11 @@ export function initialDuel(sample: Round, kind: DuelKind): DuelState {
 /** A duel of this kind on its ready screen; play again starts from one too. */
 function freshDuel(
   sample: Round,
-  { practice, versus, arena, dailyTotal, gauntlet, minigame }: KindOf,
+  { practice, dailyTotal, gauntlet, minigame }: KindOf,
 ): DuelState {
   const hearts = gauntlet ? gauntletHearts(gauntlet.mode) : RULES.startHearts;
 
   return {
-    versus,
-    arena,
     phase: "idle",
     stage: 1,
     score: 0,
@@ -298,7 +273,7 @@ export function duelReducer(state: DuelState, action: DuelAction): DuelState {
         lastMissed: state.lastMissed,
         phase: "playing",
         fxKey: state.fxKey,
-        fuseMs: dealtFuse(state.minigame, 1, run, action.fuseMs),
+        fuseMs: dealtFuse(state.minigame, 1, run),
         startedAt: action.at,
         roundShownAt: action.at,
         promptSpoken: !action.round.spoken,
@@ -347,10 +322,6 @@ export function duelReducer(state: DuelState, action: DuelAction): DuelState {
       };
 
     case "gameOver":
-      if (action.forfeit && state.versus && state.phase !== "gameOver") {
-        return { ...state, phase: "gameOver" };
-      }
-
       if (state.phase !== "resolving" || !state.outcome?.gameOver) {
         return state;
       }
@@ -376,9 +347,7 @@ export function duelReducer(state: DuelState, action: DuelAction): DuelState {
           hurtKey: 0,
           roundShownAt: action.at,
           promptSpoken: !action.round.spoken,
-          fuseMs: run
-            ? dealtFuse(null, state.stage, run, action.fuseMs)
-            : (action.fuseMs ?? state.fuseMs),
+          fuseMs: run ? dealtFuse(null, state.stage, run) : state.fuseMs,
           gauntlet: run,
         };
       }

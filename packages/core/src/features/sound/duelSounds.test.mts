@@ -10,13 +10,11 @@ import type { Outcome } from "../../game/types.ts";
 import { duelSounds, soloResult, type SoundView } from "./duelSounds.ts";
 
 const view = (over: Partial<SoundView> = {}): SoundView => ({
-  versus: false,
   phase: "playing",
   count: 0,
   fxKey: 0,
   outcome: null,
   fuseLit: 20,
-  lockedOut: false,
   result: null,
   ...over,
 });
@@ -32,11 +30,8 @@ const outcome = (over: Partial<Outcome> = {}): Outcome => ({
 });
 
 /** The sounds when the duel goes from playing to showing this outcome. */
-const resolved = (o: Outcome, versus = false) =>
-  duelSounds(
-    view({ versus }),
-    view({ versus, phase: "resolving", fxKey: 1, outcome: o }),
-  );
+const resolved = (o: Outcome) =>
+  duelSounds(view(), view({ phase: "resolving", fxKey: 1, outcome: o }));
 
 describe("duelSounds", () => {
   it("plays nothing on a first view", () => {
@@ -144,46 +139,6 @@ describe("duelSounds", () => {
     });
   });
 
-  describe("versus outcomes", () => {
-    it("plays right when you were first", () => {
-      assert.deepEqual(resolved(outcome({ loser: "rival" }), true), ["right"]);
-    });
-
-    it("plays rivalHit when the rival was first", () => {
-      assert.deepEqual(resolved(outcome({ loser: "you", points: 0 }), true), [
-        "rivalHit",
-      ]);
-    });
-
-    it("plays nothing when nobody was right in time", () => {
-      assert.deepEqual(
-        resolved(outcome({ loser: null, reason: "timeout", points: 0 }), true),
-        [],
-      );
-      assert.deepEqual(
-        resolved(outcome({ loser: null, reason: "wrong", points: 0 }), true),
-        [],
-      );
-    });
-
-    it("plays wrong when a wrong answer locks you out", () => {
-      assert.deepEqual(
-        duelSounds(
-          view({ versus: true }),
-          view({ versus: true, lockedOut: true }),
-        ),
-        ["wrong"],
-      );
-      assert.deepEqual(
-        duelSounds(
-          view({ versus: true, lockedOut: true }),
-          view({ versus: true, lockedOut: true }),
-        ),
-        [],
-      );
-    });
-  });
-
   describe("fuse ticks", () => {
     it("ticks on each drop to 5 down to 1 while playing", () => {
       for (let lit = 5; lit >= 1; lit--) {
@@ -222,29 +177,17 @@ describe("duelSounds", () => {
         [],
       );
     });
-
-    it("ticks in versus too, locked out or not", () => {
-      assert.deepEqual(
-        duelSounds(
-          view({ versus: true, lockedOut: true, fuseLit: 4 }),
-          view({ versus: true, lockedOut: true, fuseLit: 3 }),
-        ),
-        ["tick"],
-      );
-    });
   });
 
   describe("game over", () => {
-    const over = (result: "win" | "lose", versus = false) =>
+    const over = (result: "win" | "lose") =>
       duelSounds(
         view({
-          versus,
           phase: "resolving",
           fxKey: 4,
           outcome: outcome({ gameOver: true }),
         }),
         view({
-          versus,
           phase: "gameOver",
           fxKey: 4,
           outcome: outcome({ gameOver: true }),
@@ -252,14 +195,12 @@ describe("duelSounds", () => {
         }),
       );
 
-    it("plays win on a new best or a versus win", () => {
+    it("plays win on a new best", () => {
       assert.deepEqual(over("win"), ["win"]);
-      assert.deepEqual(over("win", true), ["win"]);
     });
 
     it("plays lose otherwise", () => {
       assert.deepEqual(over("lose"), ["lose"]);
-      assert.deepEqual(over("lose", true), ["lose"]);
     });
 
     it("plays once", () => {

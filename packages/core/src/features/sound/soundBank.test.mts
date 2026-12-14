@@ -8,7 +8,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { FUSE, FUSE_SEGMENTS, RULES, VERSUS } from "../../config/game.ts";
+import { FUSE, FUSE_SEGMENTS, RULES } from "../../config/game.ts";
 import {
   DUEL_SOUND_NAMES,
   fillNoise,
@@ -30,20 +30,11 @@ const LIMITS: Record<DuelSoundName, number> = {
   comeback: RULES.hitPauseMs,
   stageClear: RULES.stageClearMs,
   heartBreak: RULES.revealMs,
-  rivalHit: RULES.revealMs,
-  wrong: RULES.revealMs,
   // One segment of the shortest fuse any duel can burn.
-  tick:
-    Math.min(VERSUS.fuseMinMs, ...Object.values(FUSE).map((f) => f.floorMs)) /
-    FUSE_SEGMENTS,
+  tick: Math.min(...Object.values(FUSE).map((f) => f.floorMs)) / FUSE_SEGMENTS,
   win: 1_000,
   lose: 1_000,
   dailyDone: 1_000,
-  rivalJoined: 1_000,
-  // Arena attacks (#515): each ends while its band is still on screen.
-  attackSent: 1_000,
-  attackBlocked: RULES.hitPauseMs,
-  attackLanded: 1_000,
 };
 
 /** The longest each UI sound may last: one note, or a two-note blip. */
@@ -107,10 +98,6 @@ describe("SOUNDS", () => {
 
   it("the quietest duel voice is 0.4, so UI sounds are at most half of it", () => {
     assert.equal(quietestDuelVoice, 0.4);
-  });
-
-  it("rivalHit is a strike, then heartBreak 50 ms later", () => {
-    assert.equal(soundLength("rivalHit"), soundLength("heartBreak") + 50);
   });
 });
 

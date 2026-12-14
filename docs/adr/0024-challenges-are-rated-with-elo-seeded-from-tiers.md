@@ -1,5 +1,7 @@
 # Challenges are rated with Elo, seeded from tiers
 
+Superseded in part (2026-12-14, #766) by ADR 0030: Arena and Versus were removed, so every round now moves a challenge rating against a player rated 1200. The rest still stands.
+
 Arena (#418) will match players across language packs, so a hard Korean word has to count the same as a hard Spanish word. Tiers (ADR 0009) only say 1, 2 or 3, set by hand from each pack's own source, and say nothing about how players really do. So every **challenge** (an item and prompt kind, the key item stats already use) gets a **challenge rating** per pack, the way chess sites rate puzzles: the challenge "plays" each player who answers it.
 
 **Seed.** A challenge with no stored row reads its seed, a pure function of the pack and item: the item's tier, with the pack's tiers spread evenly from 800 (easiest) to 1600 (hardest), so a pack of three tiers seeds 800, 1200 and 1600 (a pack of one tier seeds 1200). Retired items count towards the spread, so retiring content never moves a seed.

@@ -40,8 +40,7 @@ export interface DailyRun {
 
 /**
  * Solo duel controller: wires the pure reducer to timers, the CPU rival, best
- * scores and word history (accounts only). A versus controller would replace the fuse/CPU part
- * with server messages while reusing `duelReducer` and the same screen.
+ * scores and word history (accounts only).
  *
  * A practice duel (accounts only) deals only the items in `practice` (the
  * missed items, read with the page so they are there before START, or

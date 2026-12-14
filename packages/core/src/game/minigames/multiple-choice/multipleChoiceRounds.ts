@@ -4,12 +4,7 @@
  */
 import { MAX_TIER, RULES } from "../../../config/game.ts";
 import { isAcceptedAnswer } from "../../../lib/matching.ts";
-import {
-  drawOrder,
-  dueRankOf,
-  seededRandom,
-  shuffle,
-} from "../../../lib/random.ts";
+import { drawOrder, dueRankOf, shuffle } from "../../../lib/random.ts";
 import { askableWords, wordsUpToTier } from "../../../packs/index.ts";
 import type { LanguagePack, WordItem } from "../../../packs/types.ts";
 import {
@@ -82,20 +77,6 @@ export const buildChoiceRound = (
   fits: (text: string) => boolean = () => true,
 ): Round =>
   choiceRound(pack, word, direction, random ? Math.random : null, fits);
-
-/**
- * A word as a versus round: its way round, wrong options and option order all
- * follow from `seed`, so every caller with the same seed gets the same round.
- */
-export function seededChoiceRound(
-  pack: LanguagePack,
-  word: WordItem,
-  seed: string,
-): Round {
-  const random = seededRandom(seed);
-
-  return choiceRound(pack, word, randomDirection(random), random, () => true);
-}
 
 /** A word as a round asked in one direction, its wrong options and order by `random` (pack order, right first, when null). */
 export function choiceRound(

@@ -12,16 +12,10 @@ export const DUEL_SOUND_NAMES = [
   "comeback",
   "stageClear",
   "heartBreak",
-  "rivalHit",
-  "wrong",
   "tick",
   "win",
   "lose",
   "dailyDone",
-  "rivalJoined",
-  "attackSent",
-  "attackBlocked",
-  "attackLanded",
 ] as const satisfies readonly string[];
 
 /** The UI sounds: a press, a toggle group or tab switch, a dialog opening and closing. */
@@ -86,7 +80,6 @@ const triangle = (
 // Note frequencies in Hz.
 const C3 = 130.81;
 const F3 = 174.61;
-const F3s = 185;
 const G3 = 196;
 const C4 = 261.63;
 const E4b = 311.13;
@@ -138,16 +131,9 @@ export const SOUNDS: Record<SoundName, Voice[]> = {
   ],
   /** Your heart breaks: a crack, then a falling buzz. */
   heartBreak,
-  /** Versus: the rival was first, a quick strike, then your heart breaking. */
-  rivalHit: [
-    square(E6, 0, 40, 0.4),
-    ...heartBreak.map((v) => ({ ...v, start: v.start + 50 })),
-  ],
-  /** Versus: a wrong answer locks you out of the round; no heart broke, so no crack. */
-  wrong: [square(G3, 0, 90, 0.4), square(F3s, 90, 140, 0.4)],
   /** One fuse segment lost near the end: a soft, short click. */
   tick: [triangle(C6, 0, 30, 0.5)],
-  /** A won versus duel, or a solo NEW BEST!: a short fanfare. */
+  /** A solo NEW BEST!: a short fanfare. */
   win: [
     square(C5, 0, 110, 0.5),
     square(C5, 130, 110, 0.5),
@@ -181,38 +167,6 @@ export const SOUNDS: Record<SoundName, Voice[]> = {
     square(E6, 400, 420, 0.45),
     triangle(C4, 0, 400, 0.45),
     triangle(G3, 400, 420, 0.45),
-  ],
-  /** Versus: the rival joins your room, a two-note doorbell. */
-  rivalJoined: [triangle(B5, 0, 120, 0.5), triangle(E6, 120, 240, 0.5)],
-  /** Arena: your charge sends an attack, a zap rising away from you. */
-  attackSent: [
-    {
-      wave: "square",
-      freq: G4,
-      slideTo: C7,
-      start: 0,
-      length: 180,
-      level: 0.45,
-    },
-    square(G6, 180, 90, 0.4),
-  ],
-  /** Arena: your right answer knocks an incoming attack off the queue, a clank. */
-  attackBlocked: [
-    { wave: "noise", start: 0, length: 40, level: 0.4 },
-    square(C6, 20, 70, 0.45),
-  ],
-  /** Arena: an attack lands on your challenge, a falling alarm. */
-  attackLanded: [
-    square(E5, 0, 90, 0.45),
-    square(E5, 120, 90, 0.45),
-    {
-      wave: "square",
-      freq: C5,
-      slideTo: C4,
-      start: 240,
-      length: 200,
-      level: 0.45,
-    },
   ],
   /*
    * UI sounds: shorter than the shortest duel sound (tick, 30 ms) and at most

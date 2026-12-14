@@ -13,12 +13,11 @@ import { join } from "node:path";
 import {
   ENVELOPE,
   fillNoise,
+  SOUND_NAMES,
   soundLength,
   SOUNDS,
   type Voice,
 } from "@fluency-arcade/core/features/sound/soundBank";
-
-import { APP_SOUND_NAMES } from "../src/features/sound/appSounds.ts";
 
 const RATE = 44_100;
 const DIR = join(import.meta.dirname, "../assets/sounds");
@@ -108,7 +107,7 @@ function wav(samples: Float32Array): Buffer {
 
 mkdirSync(DIR, { recursive: true });
 
-for (const name of APP_SOUND_NAMES) {
+for (const name of SOUND_NAMES) {
   const samples = new Float32Array(
     Math.round((soundLength(name) / 1000) * RATE),
   );

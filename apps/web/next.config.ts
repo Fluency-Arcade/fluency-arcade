@@ -8,6 +8,18 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   // The shared game rules, packs and interface text ship as TypeScript source (ADR 0025).
   transpilePackages: ["@fluency-arcade/core"],
+  redirects() {
+    return [
+      // Multiplayer was removed (#766): old Multiplayer, Versus and Arena links land on the hub.
+      ...[
+        "/multiplayer",
+        "/versus",
+        "/versus/:path*",
+        "/arena",
+        "/arena/:path*",
+      ].map((source) => ({ source, destination: "/", permanent: true })),
+    ];
+  },
 };
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");

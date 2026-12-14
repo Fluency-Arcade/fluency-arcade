@@ -308,16 +308,6 @@
   background: var(--accent);
 }
 
-.areaVersus {
-  background: var(--rival);
-}
-
-/* Multiplayer and Arena: teal with Arena's red shadow (board ArMpPickADesk). */
-.areaMultiplayer {
-  background: var(--player);
-  box-shadow: calc(6px * var(--s)) calc(6px * var(--s)) 0 var(--rival);
-}
-
 .areaStudy {
   background: var(--player);
 }
@@ -336,21 +326,6 @@
 .soundIcon {
   width: auto;
   height: 1em;
-}
-
-/* In a versus room's waiting bar, alone in the corner: a game bar's
-   frameless lilac glyph (round 54, option A), hover turning it yellow. */
-.barSound {
-  --focus-border: 0px;
-
-  width: calc(44px * var(--s));
-  height: calc(44px * var(--s));
-  color: var(--line);
-  border: 0;
-}
-
-.barSound:hover:not(:disabled) {
-  color: var(--accent);
 }
 
 /* The top bar's corner from tablet up (round 54, option B, R54BHub): the
@@ -628,7 +603,7 @@
   background: #3b335a;
 }
 
-/* SINGLE PLAYER is the light card; VERSUS and STUDY are dark, edged in their area's colour. */
+/* SINGLE PLAYER is the light card; STUDY is dark, edged in its area's colour. */
 .cardSingle {
   --edge: var(--accent);
   --icon: var(--ink);
@@ -641,25 +616,9 @@
   background: var(--track);
 }
 
-.cardVersus {
-  --edge: var(--rival);
-  --icon: var(--rival);
-}
-
 .cardStudy {
   --edge: var(--player);
   --icon: var(--player);
-}
-
-/* MULTIPLAYER: teal edge, red shadow, crossed swords in both (board ArMpHubDesk). */
-.cardMultiplayer {
-  --edge: var(--player);
-  --card-shadow: var(--rival);
-  --icon: var(--player);
-}
-
-.cardIconSecond {
-  fill: var(--rival);
 }
 
 /* DAILY is a dark card edged in the accent; locked for a guest, a plain
@@ -695,10 +654,6 @@
   --icon: var(--muted);
 
   color: var(--line);
-}
-
-.cardLocked .cardIconSecond {
-  fill: var(--muted);
 }
 
 /* A locked card keeps its chevron's room, so it is the size of the rest. */
