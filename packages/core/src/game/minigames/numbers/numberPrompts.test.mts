@@ -64,10 +64,36 @@ describe("drawNumberPrompt", () => {
     assert.deepEqual([...kinds].sort(), ["date", "time"]);
   });
 
-  it("mixes in sums and prices for a pack with the words and a currency", () => {
+  it("mixes in sums, prices and counts for a pack with the words, a currency and counters", () => {
     const kinds = new Set(many(1, 2027, korean.meta).map((p) => p.kind));
 
-    assert.deepEqual([...kinds].sort(), ["date", "price", "sum", "time"]);
+    assert.deepEqual([...kinds].sort(), [
+      "count",
+      "date",
+      "price",
+      "sum",
+      "time",
+    ]);
+  });
+
+  it("deals no counts without counters", () => {
+    const meta = {
+      numbers: korean.meta.numbers,
+      currency: korean.meta.currency,
+    };
+
+    assert.ok(!many(1, 2027, meta).some((p) => p.kind === "count"));
+  });
+
+  it("counts to 10 before stage 3, and up to 30 from it", () => {
+    const counts = (stage: number) =>
+      many(stage, 2027, korean.meta).flatMap((p) =>
+        p.kind === "count" ? [p.count] : [],
+      );
+
+    assert.ok(counts(2).every((n) => n >= 1 && n <= 10));
+    assert.ok(counts(3).some((n) => n > 10));
+    assert.ok(counts(3).every((n) => n >= 1 && n <= 30));
   });
 
   it("deals no sums without the words, and no prices without a currency", () => {
@@ -241,7 +267,7 @@ describe("shownAnswer", () => {
 
 describe("isOpenBox", () => {
   it("opens one box for a sum or a price, and boxes the digits of a time or a date", () => {
-    assert.ok(isOpenBox("sum") && isOpenBox("price"));
+    assert.ok(isOpenBox("sum") && isOpenBox("price") && isOpenBox("count"));
     assert.ok(!isOpenBox("time") && !isOpenBox("date"));
   });
 });
@@ -305,6 +331,24 @@ describe("startNumberDraw", () => {
 
     assert.match(a.promptId, /^numbers:(time|date):\d{4}$/);
     assert.equal(a.itemId, a.promptId);
+  });
+});
+
+describe("startNumberDraw for counts", () => {
+  it("says a pack word with its number and counter, right only for how many", () => {
+    const random = seededRandom("counts");
+    const draw = startNumberDraw(korean, say, { year: 2027, random });
+    const count = Array.from({ length: 60 }, () => draw.next()).find(
+      (r) => r.number === "count",
+    );
+
+    assert.ok(count);
+    assert.match(count.prompt.text, /^\S+ \d+(개|명|살|마리|권)$/);
+    assert.equal(count.prompt.lang, "ko");
+    assert.equal(count.reveal.text, count.prompt.text.replace(/\D/g, ""));
+    assert.match(count.promptId, /^numbers:count:\d+$/);
+    assert.ok(isRightAnswer(korean, count, count.reveal.text));
+    assert.ok(!isRightAnswer(korean, count, `${count.reveal.text}0`));
   });
 });
 

@@ -207,6 +207,19 @@ export const packMetaSchema = z.strictObject({
    * country's as for the flag. A pack without one deals no PRICE rounds.
    */
   currency: z.enum(["KRW", "JPY", "CNY", "EUR", "PLN"]).optional(),
+  /**
+   * Numbers: the counters its COUNT rounds say ("사과 3개"): each names a word
+   * item and the counter said after its number, and `said` places the word
+   * and the count in the pack's order ("{word} {count}", "{count}{word}").
+   * A pack without them deals no COUNT rounds. Its checks beyond shape are
+   * `counterProblems` in `../game/minigames/numbers/counters.ts`.
+   */
+  counters: z
+    .strictObject({
+      said: text,
+      items: z.array(z.strictObject({ itemId: entryId, counter: text })).min(1),
+    })
+    .optional(),
 });
 
 const feedbackPhrasesSchema = z.strictObject({

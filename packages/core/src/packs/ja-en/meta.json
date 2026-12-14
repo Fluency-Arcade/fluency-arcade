@@ -75,5 +75,18 @@
     }
   ],
   "numbers": { "plus": "たす", "minus": "ひく" },
-  "currency": "JPY"
+  "currency": "JPY",
+  "counters": {
+    "said": "{word}{count}",
+    "items": [
+      { "itemId": "卵.egg", "counter": "個" },
+      { "itemId": "学生.student", "counter": "人" },
+      { "itemId": "友達.friend", "counter": "人" },
+      { "itemId": "子供.child", "counter": "歳" },
+      { "itemId": "猫.cat", "counter": "匹" },
+      { "itemId": "犬.dog", "counter": "匹" },
+      { "itemId": "本.book", "counter": "冊" },
+      { "itemId": "辞書.dictionary", "counter": "冊" }
+    ]
+  }
 }
