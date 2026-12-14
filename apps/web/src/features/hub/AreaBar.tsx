@@ -10,10 +10,11 @@ import { TopBar } from "../../components/TopBar";
 import n from "../../components/nav.module.css";
 
 type Area = "singlePlayer" | "single";
-/** A screen under the shared top bar: an area or a doors page (`singlePlayer` is the Single player doors page, `single` the minigames area it opens), study mode (the hub's Study card), the Wordbook and its Progress page, the leaderboards, the account page, or a legal page (Credits among them). */
+/** A screen under the shared top bar: an area or a doors page (`singlePlayer` is the Single player doors page, `single` the minigames area it opens), study mode (the hub's Study card), story mode's scene list, the Wordbook and its Progress page, the leaderboards, the account page, or a legal page (Credits among them). */
 export type BarScreen =
   | Area
   | "study"
+  | "story"
   | "wordbook"
   | "progress"
   | "leaderboard"
@@ -28,6 +29,7 @@ function screens(t: Translator) {
     singlePlayer: { name: t("nav.single"), strip: n.areaSingle },
     single: { name: t("nav.single"), strip: n.areaSingle },
     study: { name: t("study.title"), strip: n.areaStudy },
+    story: { name: t("story.title"), strip: n.areaStory },
     wordbook: { name: t("wordbook.title"), strip: n.areaStudy },
     progress: { name: t("progressPage.title"), strip: n.areaStudy },
     leaderboard: {
@@ -61,21 +63,27 @@ function screens(t: Translator) {
  * the screen's title strip in its colour beside it, the sound button and
  * the account. BACK goes to the hub, or to the doors page that opens the
  * screen: Single player's for the minigames area, the Wordbook for its
- * Progress page. Escape goes back too, unless a menu or dialog is open (it
+ * Progress page; a story mode `scene`'s page names its scene in the strip
+ * and goes back where it says. Escape goes back too, unless a menu or dialog is open (it
  * closes that instead) or the player is typing.
  */
 export async function AreaBar({
   screen,
+  scene,
   account,
 }: {
   screen: BarScreen;
+  /** A story mode scene's page (#594): the scene's name, in story mode's strip, and where BACK goes. */
+  scene?: { name: string; back: string };
   /** The `AccountCorner`; undefined in a page's fallback, before the account is read; null on a page that reads no account. */
   account?: ReactNode;
 }) {
   const t = await getTranslations();
-  const { name, strip } = screens(t)[screen];
-  const back =
-    screen === "single"
+  const shown = screens(t)[screen];
+  const { name, strip } = scene ? { ...shown, name: scene.name } : shown;
+  const back = scene
+    ? scene.back
+    : screen === "single"
       ? "/single-player"
       : screen === "progress"
         ? "/wordbook"

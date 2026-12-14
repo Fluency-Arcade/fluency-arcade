@@ -1,0 +1,419 @@
+/* Story mode (#594, round 57 option B): the scene list, a scene's page and steps. */
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: calc(22px * var(--s));
+  min-height: 0;
+  padding-right: 8px;
+}
+
+.glyph {
+  flex: none;
+  width: calc(12px * var(--s));
+  height: calc(12px * var(--s));
+}
+
+/* ---------- The scene list (St57BScenes) ---------- */
+
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(10px * var(--s)) calc(16px * var(--s));
+  align-items: center;
+  padding: calc(12px * var(--s)) calc(16px * var(--s));
+  color: var(--ink);
+  background: var(--board);
+  box-shadow: calc(8px * var(--s)) calc(8px * var(--s)) 0 var(--line);
+}
+
+.noticeText {
+  flex: 1 1 200px;
+  margin: 0;
+  font-family: var(--font-words);
+  font-size: calc(16px * var(--s));
+  line-height: 1.35;
+}
+
+.noticeButton {
+  min-height: 44px;
+  padding: 0 calc(20px * var(--s));
+  font-size: calc(16px * var(--s));
+}
+
+.scenes {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: calc(22px * var(--s));
+  padding: 0 8px 8px 0;
+  margin: 0;
+  list-style: none;
+}
+
+.sceneItem {
+  display: flex;
+  min-width: 0;
+}
+
+.sceneCard {
+  --focus-shadow: calc(8px * var(--s));
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: calc(14px * var(--s));
+  align-items: flex-start;
+  min-width: 0;
+  height: calc(380px * var(--s));
+  padding: calc(18px * var(--s));
+  font: inherit;
+  color: var(--ink);
+  text-align: left;
+  text-decoration: none;
+  background: var(--board);
+  border: 4px solid var(--ink);
+  box-shadow: calc(8px * var(--s)) calc(8px * var(--s)) 0 #000;
+}
+
+.sceneCard:hover {
+  background: var(--track);
+}
+
+.sceneNext {
+  border-color: var(--accent);
+  box-shadow: calc(8px * var(--s)) calc(8px * var(--s)) 0 var(--accent);
+}
+
+.sceneLocked,
+.sceneLocked:hover {
+  color: var(--line);
+  background: #332c4e;
+  border-color: #4a4060;
+  box-shadow: none;
+}
+
+.sceneArt {
+  display: flex;
+  flex: none;
+  align-items: center;
+  align-self: stretch;
+  justify-content: center;
+  height: calc(130px * var(--s));
+  color: var(--rival);
+  background: var(--night);
+}
+
+.sceneLocked .sceneArt {
+  color: var(--muted);
+}
+
+.sceneIcon {
+  width: calc(70px * var(--s));
+  height: calc(70px * var(--s));
+}
+
+.sceneText {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.sceneNumber {
+  font-size: calc(13px * var(--s));
+  color: #4a4060;
+  letter-spacing: 2px;
+}
+
+.sceneName {
+  font-size: calc(17px * var(--s));
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 2px;
+}
+
+.sceneTarget,
+.sceneCounts {
+  font-family: var(--font-words);
+  font-size: calc(15px * var(--s));
+  color: #4a4060;
+}
+
+.sceneCounts {
+  font-size: calc(14px * var(--s));
+}
+
+.sceneCountsInline {
+  display: none;
+}
+
+.sceneLocked .sceneNumber,
+.sceneLocked .sceneTarget,
+.sceneLocked .sceneCounts {
+  color: var(--line);
+}
+
+.chip {
+  display: inline-flex;
+  flex: none;
+  gap: 6px;
+  align-items: center;
+  height: calc(28px * var(--s));
+  padding: 0 10px;
+  font-size: calc(13px * var(--s));
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.chipCleared {
+  background: var(--player);
+}
+
+.chipNext {
+  background: var(--accent);
+}
+
+.chipLater {
+  border: 3px solid var(--ink);
+}
+
+.chipLocked {
+  color: var(--line);
+  border: 3px solid var(--muted);
+}
+
+/* ---------- Phone and tablet portrait: one column of rows ---------- */
+
+@media (width < 900px) {
+  .scenes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(12px * var(--s));
+  }
+
+  .sceneCard {
+    flex-direction: row;
+    align-items: center;
+    height: calc(84px * var(--s));
+    padding: 0 calc(14px * var(--s));
+  }
+
+  .sceneArt {
+    align-self: auto;
+    width: calc(64px * var(--s));
+    height: calc(64px * var(--s));
+  }
+
+  .sceneIcon {
+    width: calc(38px * var(--s));
+    height: calc(38px * var(--s));
+  }
+
+  .sceneNumber,
+  .sceneCounts {
+    display: none;
+  }
+
+  .sceneCountsInline {
+    display: inline;
+  }
+
+  .sceneName {
+    font-size: calc(14px * var(--s));
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- A scene's page (St57BStart) ---------- */
+
+/* The light board the page's parts sit on. */
+.board {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: calc(24px * var(--s)) calc(28px * var(--s));
+  margin-right: 8px;
+  color: var(--ink);
+  background: var(--board);
+  border: 4px solid var(--ink);
+  box-shadow: calc(8px * var(--s)) calc(8px * var(--s)) 0 #000;
+}
+
+.start {
+  gap: calc(20px * var(--s));
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(12px * var(--s)) calc(18px * var(--s));
+  align-items: center;
+}
+
+.headArt {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: calc(80px * var(--s));
+  height: calc(80px * var(--s));
+  color: var(--rival);
+  background: var(--ink);
+}
+
+.headIcon {
+  width: calc(48px * var(--s));
+  height: calc(48px * var(--s));
+}
+
+.headText {
+  display: flex;
+  flex: 1 1 180px;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.headName {
+  margin: 0;
+  font-size: calc(24px * var(--s));
+  letter-spacing: 3px;
+}
+
+.headMeta {
+  font-family: var(--font-words);
+  font-size: calc(16px * var(--s));
+  color: #4a4060;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(12px * var(--s));
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: calc(16px * var(--s));
+  color: var(--ink);
+  text-decoration: none;
+  background: #fff;
+  border: 4px solid var(--ink);
+}
+
+.step:hover {
+  background: var(--track);
+}
+
+.stepTop {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.stepNumber {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: calc(30px * var(--s));
+  height: calc(30px * var(--s));
+  font-weight: 700;
+  color: var(--board);
+  background: var(--ink);
+}
+
+.stepName {
+  flex: 1 1 0;
+  font-size: calc(16px * var(--s));
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.stepDone {
+  display: flex;
+  color: var(--player-ink);
+}
+
+.stepLine {
+  font-family: var(--font-words);
+  font-size: calc(15px * var(--s));
+  color: var(--muted);
+}
+
+.play {
+  display: flex;
+  gap: calc(16px * var(--s)) calc(28px * var(--s));
+  align-items: flex-end;
+  padding: calc(18px * var(--s)) calc(20px * var(--s));
+  color: var(--board);
+  background: var(--ink);
+}
+
+.playPick {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.playTitle {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 0;
+  font-size: calc(16px * var(--s));
+  letter-spacing: 2px;
+}
+
+.playNumber {
+  color: var(--ink);
+  background: var(--accent);
+}
+
+.difficulty {
+  font-size: calc(15px * var(--s));
+}
+
+.playHint {
+  margin: 0;
+  font-family: var(--font-words);
+  font-size: calc(16px * var(--s));
+  color: var(--line);
+}
+
+.startButton {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 calc(20px * var(--s));
+  font-size: calc(16px * var(--s));
+}
+
+@media (width < 900px) {
+  .board {
+    padding: calc(14px * var(--s)) calc(16px * var(--s));
+  }
+
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stepLine {
+    display: none;
+  }
+
+  .play {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
