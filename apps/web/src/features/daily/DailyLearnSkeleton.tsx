@@ -20,7 +20,7 @@ export function DailyLearnSkeleton({ t }: { t: Translator }) {
     <div className={`${styles.page} ${n.menuScale}`}>
       <div className={n.screen}>
         <DailyBar streak={null} />
-        <Skeleton status={t("daily.learn.loading")}>
+        <Skeleton status={t("nav.loading")}>
           <div className={l.learn}>
             <div className={l.heading}>
               <h2 className={l.title}>

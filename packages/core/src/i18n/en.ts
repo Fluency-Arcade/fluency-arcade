@@ -339,7 +339,6 @@ export const en = {
       sayAria: "Say {text}",
       then: "Then a quick quiz: pick what each one means.",
       startQuiz: "START QUIZ",
-      loading: "Loading today's items",
     },
     /** The tag on a learn screen row and over a quiz round's prompt. */
     kind: { phrase: "PHRASE", word: "WORD" },
