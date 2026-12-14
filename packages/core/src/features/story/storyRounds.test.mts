@@ -95,6 +95,19 @@ describe("storyRound at Medium", () => {
     assert.ok(gaps.size > 1);
   });
 
+  it("never gaps a word the line says twice, which would show the answer", () => {
+    const MILK = 2; // 우유만 주세요. 빵도 하나 주세요.
+
+    for (let play = 0; play < 40; play++) {
+      const round = storyRound(pack, cafe, MILK, "medium");
+
+      assert.notEqual(round.reveal.text, "주세요");
+      assert.ok(
+        !`${round.gap?.before}${round.gap?.after}`.includes(round.reveal.text),
+      );
+    }
+  });
+
   it("counts against the gapped item only, as Gap Guard does", () => {
     const round = storyRound(pack, cafe, ICED, "medium");
 

@@ -125,6 +125,26 @@ describe("sceneProblems", () => {
   });
 });
 
+describe("sceneProblems on repeated words", () => {
+  it("finds a YOU line whose every item it says twice, so Medium has no gap", () => {
+    const scene = {
+      ...CAFE,
+      lines: [
+        {
+          speaker: "you" as const,
+          target: "커피 주세요. 커피 주세요.",
+          base: "Coffee, please. Coffee, please.",
+          items: [{ id: "커피.coffee" }, { id: "주다.give", form: "주세요" }],
+        },
+      ],
+    };
+
+    assert.deepEqual(sceneProblems([scene], ITEMS), [
+      "scenes.json cafe line 1: a YOU line needs an item it says only once",
+    ]);
+  });
+});
+
 describe("sayingMaxMs", () => {
   it("waits longer for a longer line, from a floor", () => {
     assert.equal(sayingMaxMs(""), 1500);

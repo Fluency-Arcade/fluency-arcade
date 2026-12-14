@@ -25,10 +25,15 @@ export const youLines = (scene: Scene): SceneLine[] =>
 export const sayingMaxMs = (text: string): number =>
   STORY_LISTEN.sayingMaxMs + text.length * STORY_LISTEN.perCharMs;
 
+/** Whether the line says `form` exactly once: Medium can gap only such a word, as a second copy would show the answer. */
+export const saidOnce = (line: SceneLine, form: string): boolean =>
+  line.target.split(form).length === 2;
+
 /**
  * What is wrong with a pack's scenes: ids used once, every tagged item real
  * and said in its line, at least one YOU line, and every YOU line tagged with
- * at least one item (the item its round counts against).
+ * at least one item (the item its round counts against), one of them said
+ * only once in it (the one Medium can gap).
  */
 export function sceneProblems(
   scenes: readonly Scene[],
@@ -57,6 +62,16 @@ export function sceneProblems(
 
       if (line.speaker === "you" && line.items.length === 0) {
         problems.push(`${lineAt}: a YOU line needs at least one item`);
+      } else if (
+        line.speaker === "you" &&
+        !line.items.some((tag) => {
+          const item = byId.get(tag.id);
+
+          // An unknown item or a form not in the line is reported below.
+          return !item || line.target.split(formIn(tag, item)).length <= 2;
+        })
+      ) {
+        problems.push(`${lineAt}: a YOU line needs an item it says only once`);
       }
 
       for (const tag of line.items) {

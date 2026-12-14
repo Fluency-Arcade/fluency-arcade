@@ -23,7 +23,7 @@ import {
   type Scene,
   type SceneLine,
 } from "../../packs/types.ts";
-import { formIn, youLines } from "./scenes.ts";
+import { formIn, saidOnce, youLines } from "./scenes.ts";
 
 export type StoryDifficulty = (typeof STORY_DIFFICULTIES)[number];
 
@@ -105,7 +105,8 @@ export function storyRound(
       };
 
     case "medium": {
-      const [word] = shuffle(words);
+      // A word the line says twice would still show in the gap's line.
+      const [word] = shuffle(words.filter((w) => saidOnce(line, w.form)));
 
       return buildGapRound(
         pack,
