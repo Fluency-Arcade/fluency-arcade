@@ -1,3 +1,4 @@
+import type { WORDS_FROM } from "../config/game.ts";
 import type {
   Item,
   LanguageInfo,
@@ -141,6 +142,17 @@ export interface MinigameOptions {
   difficulty: Difficulty;
   /** Listening's WORDS or SENTENCES switch, as Typing race's; WORDS when left out. */
   text?: RaceText;
+  /** A signed-in player's WORDS FROM and Wordbook, for a game that draws a word mix (#771); left out, it draws the difficulty's tier list. */
+  mix?: WordMixChoice;
+}
+
+/** One step of WORDS FROM: the Wordbook's share of a word mix, in percent. */
+export type WordsFrom = (typeof WORDS_FROM)[number];
+
+/** What a word mix is drawn from: WORDS FROM and the account's Wordbook item ids, lowest recall chance first (`recallOrder`). */
+export interface WordMixChoice {
+  book: readonly string[];
+  wordsFrom: WordsFrom;
 }
 
 /**
