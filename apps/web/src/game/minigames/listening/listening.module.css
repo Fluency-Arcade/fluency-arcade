@@ -56,6 +56,27 @@
   height: calc(120px * var(--s));
 }
 
+/* SLOWER: says it again slower, a short row under REPLAY. */
+.slower {
+  --focus-shadow: 4px;
+
+  flex-shrink: 0;
+  width: 100%;
+  min-height: calc(46px * var(--s));
+  font-family: var(--font-ui);
+  font-size: calc(18px * var(--s));
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 2px;
+  background: var(--board);
+  border: var(--border);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.slower:hover:not([aria-disabled="true"]) {
+  background: var(--track);
+}
+
 .fuse {
   flex-shrink: 0;
   width: 100%;
@@ -286,9 +307,20 @@
     padding: 10px 10px 14px;
   }
 
+  /* SLOWER beside REPLAY, so the speaker keeps its height. */
   .side {
+    display: grid;
     flex-basis: 128px;
-    gap: 16px;
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 16px 12px;
+  }
+
+  .slower {
+    width: auto;
+    min-height: 0;
+    padding: 0 14px;
+    font-size: 15px;
   }
 
   .replay {
@@ -302,10 +334,13 @@
   }
 
   .fuse {
+    grid-column: 1 / -1;
     height: 8px;
   }
 
   .feedback {
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
     gap: 2px;
   }
 
