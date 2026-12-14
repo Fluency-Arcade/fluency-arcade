@@ -7122,5 +7122,96 @@
     "target": "날카롭다",
     "base": ["sharp"],
     "tier": 3
+  },
+  {
+    "id": "표.ticket",
+    "kind": "word",
+    "target": "표",
+    "base": ["ticket"],
+    "tier": 1
+  },
+  {
+    "id": "자리.seat",
+    "kind": "word",
+    "target": "자리",
+    "base": ["seat"],
+    "tier": 1
+  },
+  {
+    "id": "여기.here",
+    "kind": "word",
+    "target": "여기",
+    "base": ["here"],
+    "tier": 1
+  },
+  {
+    "id": "어디.where",
+    "kind": "word",
+    "target": "어디",
+    "base": ["where"],
+    "tier": 1
+  },
+  {
+    "id": "언제.when",
+    "kind": "word",
+    "target": "언제",
+    "base": ["when"],
+    "tier": 1
+  },
+  {
+    "id": "뒤.behind",
+    "kind": "word",
+    "target": "뒤",
+    "base": ["behind", "back (rear)"],
+    "tier": 1
+  },
+  {
+    "id": "얼마.how-much",
+    "kind": "word",
+    "target": "얼마",
+    "base": ["how much"],
+    "tier": 1
+  },
+  {
+    "id": "원.won",
+    "kind": "word",
+    "target": "원",
+    "base": ["won (Korean money)", "Korean won"],
+    "tier": 1
+  },
+  {
+    "id": "조금.a-little",
+    "kind": "word",
+    "target": "조금",
+    "base": ["a little", "a bit"],
+    "tier": 1
+  },
+  {
+    "id": "분.minute",
+    "kind": "word",
+    "target": "분",
+    "base": ["minute", "minutes"],
+    "tier": 1
+  },
+  {
+    "id": "걸리다.take-time",
+    "kind": "word",
+    "target": "걸리다",
+    "base": ["to take (time)"],
+    "tier": 1
+  },
+  {
+    "id": "괜찮다.okay",
+    "kind": "word",
+    "target": "괜찮다",
+    "base": ["okay", "all right", "fine"],
+    "tier": 1
+  },
+  {
+    "id": "깎다.discount",
+    "kind": "word",
+    "target": "깎다",
+    "base": ["to give a discount", "to lower the price"],
+    "tier": 2
   }
 ]
