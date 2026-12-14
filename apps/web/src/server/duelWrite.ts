@@ -1,12 +1,14 @@
 import {
   FLASHCARDS_ID,
   HISTORY_LIMITS,
+  STORY_GAME_IDS,
 } from "@fluency-arcade/core/config/game";
 import {
   completedDay,
   isDailyRun,
   utcDay,
 } from "@fluency-arcade/core/features/daily/daily";
+import { isStoryGameId } from "@fluency-arcade/core/features/story/storyRecord";
 import { ratingFits } from "@fluency-arcade/core/features/study/flashcards";
 import { RATINGS } from "@fluency-arcade/core/game/fsrs/cardOf";
 import {
@@ -22,6 +24,8 @@ import { z } from "zod";
 
 import { rateChallenges } from "../features/challenge-rating/server/challengeRatings";
 import { DAILY_TAG } from "../features/daily/server/data/daily";
+import { STORY_TAG } from "../features/story/server/data/storyProgress";
+import { isSceneRun } from "../features/story/server/storyCheck";
 import { WORDBOOK_TAG } from "../features/wordbook/server/wordbookPage";
 import { getDb } from "./db";
 import { isDuplicate } from "./dbErrors";
@@ -71,6 +75,8 @@ const duelSchema = z.strictObject({
     z.enum(Object.keys(MINIGAME_PROMPT_KINDS) as [MinigameId, ...MinigameId[]]),
     // A flashcard session in study mode (#764), kept as a duel.
     z.literal(FLASHCARDS_ID),
+    // A story game (#594), one id per difficulty.
+    z.enum(Object.values(STORY_GAME_IDS)),
   ]),
   direction: z.enum(DIRECTIONS).nullable(),
   mode: z.enum(SENT_MODES),
@@ -81,6 +87,8 @@ const duelSchema = z.strictObject({
   rounds: z.array(roundSchema).min(1).max(HISTORY_LIMITS.maxRounds),
   /** Set when the duel is a daily challenge: the UTC day of the set it was dealt. */
   daily: z.strictObject({ day: z.iso.date() }).nullish(),
+  /** Set when the duel is a story game (mode `story`): the scene it played. */
+  sceneId: id.nullish(),
 });
 
 /** A duel as the browser sends it to word history (ADR 0008). */
@@ -107,6 +115,11 @@ function lookup(pack: LanguagePack): PackPrompts {
  * flashcard session asks its direction's word kind.
  */
 function asksKind(d: DuelRecord, r: RoundRecord): boolean {
+  // A story game's rounds are checked against its scene instead (`isStoryDuel`).
+  if (isStoryGameId(d.minigameId)) {
+    return false;
+  }
+
   if (d.minigameId === FLASHCARDS_ID) {
     return d.direction !== null && r.promptKind === d.direction;
   }
@@ -129,15 +142,26 @@ function isValidRound(
     return false;
   }
 
-  if (r.atMs > d.durationMs || r.stage > d.stageReached) {
-    return false;
-  }
+  return (
+    r.stage <= d.stageReached && isTimed(d, r) && namesPrompt(lookup(pack), r)
+  );
+}
 
-  if ((r.outcome === "timeout") !== (r.given === null && r.answerMs === null)) {
-    return false;
-  }
+/** Whether the round falls inside the duel, and has an answer and its time exactly when it didn't time out. */
+const isTimed = (d: DuelRecord, r: RoundRecord): boolean =>
+  r.atMs <= d.durationMs &&
+  (r.outcome === "timeout") === (r.given === null && r.answerMs === null);
 
-  return namesPrompt(lookup(pack), r);
+/** A story game (#594): mode `story`, a story id and a scene together, with no direction or day, and rounds its scene could have dealt. */
+async function isStoryDuel(
+  d: DuelRecord & { sceneId: string },
+): Promise<boolean> {
+  return (
+    d.direction === null &&
+    !d.daily &&
+    d.rounds.every((r) => isTimed(d, r)) &&
+    (await isSceneRun(d))
+  );
 }
 
 /** The parts of a duel the daily checks look at; a daily challenge is always a minigame's. */
@@ -154,18 +178,30 @@ async function parseDuel(input: unknown): Promise<DuelRecord | null> {
     return null;
   }
 
-  const { minigameId, direction } = parsed.data;
+  const { minigameId, direction, mode, sceneId } = parsed.data;
+
+  if (!listPacks().some((p) => p.id === parsed.data.packId)) {
+    return null;
+  }
+
+  // A story game names its scene, and no other duel does.
+  if (isStoryGameId(minigameId) || mode === "story" || sceneId != null) {
+    return isStoryGameId(minigameId) &&
+      mode === "story" &&
+      sceneId != null &&
+      (await isStoryDuel({ ...parsed.data, sceneId }))
+      ? parsed.data
+      : null;
+  }
+
   const d = {
     ...parsed.data,
+    minigameId,
     direction:
       minigameId === FLASHCARDS_ID
         ? direction
         : recordedDirection(minigameId, direction),
   };
-
-  if (!listPacks().some((p) => p.id === d.packId)) {
-    return null;
-  }
 
   const pack = await loadPack(d.packId);
 
@@ -236,7 +272,7 @@ export async function writeDuel(
   // and only on the day it was dealt (a run that crossed midnight is kept as plain history).
   const today = utcDay(endedAt);
   const countedDay =
-    d.daily && d.minigameId !== FLASHCARDS_ID
+    d.daily && d.minigameId !== FLASHCARDS_ID && !isStoryGameId(d.minigameId)
       ? completedDay(
           { ...runOf(d, d.minigameId), day: d.daily.day },
           pack,
@@ -260,6 +296,7 @@ export async function writeDuel(
         rounds: d.rounds.length,
         startedAt,
         endedAt,
+        sceneId: d.sceneId ?? null,
       }),
       db.insert(roundResult).values(
         rounds.map(({ r, at }) => ({
@@ -290,6 +327,10 @@ export async function writeDuel(
     throw error;
   }
 
-  // New answers change the Wordbook, and a daily run counted changes the streak.
-  return countedDay ? [WORDBOOK_TAG, DAILY_TAG] : [WORDBOOK_TAG];
+  // New answers change the Wordbook, a daily run counted changes the streak, and a story game the scenes cleared.
+  return [
+    WORDBOOK_TAG,
+    ...(countedDay ? [DAILY_TAG] : []),
+    ...(d.sceneId == null ? [] : [STORY_TAG]),
+  ];
 }

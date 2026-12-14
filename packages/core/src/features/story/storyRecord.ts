@@ -21,6 +21,13 @@ export const linesThrough = (
 const storyKind = (difficulty: StoryDifficulty): PromptKind =>
   difficulty === "hard" ? "toTarget" : "gap";
 
+/** The id a story game's duel is kept under, one per difficulty. */
+export type StoryGameId = (typeof STORY_GAME_IDS)[StoryDifficulty];
+
+/** Whether a kept duel's `minigameId` is a story game's. */
+export const isStoryGameId = (id: string): id is StoryGameId =>
+  Object.values(STORY_GAME_IDS).some((s) => s === id);
+
 /** The story difficulty a kept duel's `minigameId` names; undefined for any other game. */
 export const storyDifficultyOf = (
   minigameId: string,
