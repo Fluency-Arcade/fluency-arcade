@@ -123,11 +123,23 @@ test("A new account finds its level: band 2 fails, band 1 passes, 4 of 5 in the 
       }),
     }),
   ).toBeVisible();
+  // A phone shows the rows' short text.
   await expect(
-    page.getByText(t("levelCheck.passed", { n: 9, of: 10 })),
+    page.getByText(
+      t(isMobile ? "levelCheck.passedShort" : "levelCheck.passed", {
+        n: 9,
+        of: 10,
+      }),
+    ),
   ).toBeVisible();
   await expect(
-    page.getByText(t("levelCheck.quickRight", { n: 4, of: 5 })),
+    page.getByText(
+      t(isMobile ? "levelCheck.quickRightShort" : "levelCheck.quickRight", {
+        n: 4,
+        of: 5,
+      }),
+      { exact: true },
+    ),
   ).toBeVisible();
   await page.getByRole("button", { name: en.levelCheck.start }).click();
   await expect(hubLink(page)).toBeVisible();
