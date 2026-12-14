@@ -1,4 +1,4 @@
-import { RACE, RULES } from "@fluency-arcade/core/config/game";
+import { LISTENING, RACE, RULES } from "@fluency-arcade/core/config/game";
 import { en } from "@fluency-arcade/core/i18n/en";
 import type { Locator, Page } from "@playwright/test";
 import { expect } from "@playwright/test";
@@ -8,6 +8,7 @@ import {
   gapAnswers,
   LANGS,
   meaningsOf,
+  sentenceMeanings,
   sentenceWords,
   targetFor,
 } from "./fixtures/answers";
@@ -129,24 +130,63 @@ test("Multiple choice", async ({ page }) => {
   await finish(page);
 });
 
+/** What the fake voice said last. */
+const lastSaid = (page: Page) =>
+  page.evaluate(() =>
+    "e2eSpoken" in window && Array.isArray(window.e2eSpoken)
+      ? String(window.e2eSpoken.at(-1))
+      : "",
+  );
+
+/** Listening's four meanings. */
+const meanings = (page: Page) =>
+  page
+    .getByRole("group", { name: en.listening.meaningsLabel })
+    .getByRole("button");
+
 test("Listening", async ({ page }) => {
   await startDuel(page, en.modes.listening);
-  await answerChoices(
-    page,
-    page
-      .getByRole("group", { name: en.listening.meaningsLabel })
-      .getByRole("button"),
-    async () => {
-      const spoken = await page.evaluate(() =>
-        "e2eSpoken" in window && Array.isArray(window.e2eSpoken)
-          ? String(window.e2eSpoken.at(-1))
-          : "",
-      );
-
-      return meaningsOf(spoken);
-    },
+  await answerChoices(page, meanings(page), async () =>
+    meaningsOf(await lastSaid(page)),
   );
   await finish(page);
+});
+
+test("Listening's SENTENCES says a sentence, again slower, and is remembered", async ({
+  page,
+}) => {
+  const sentences = page
+    .getByRole("group", { name: en.listening.textLabel })
+    .getByRole("radio", { name: en.race.texts.sentences });
+
+  await openCard(page, en.modes.listening, en.title.play);
+  await expectHydrated(sentences);
+  await sentences.click();
+  await page.getByRole("button", { name: en.start }).click();
+  await expect(meanings(page).first()).toBeEnabled();
+  const said = await lastSaid(page);
+
+  expect(sentenceMeanings(said).length).toBeGreaterThan(0);
+  await page.getByRole("button", { name: en.listening.slowerAria }).click();
+  await expect
+    .poll(() =>
+      page.evaluate(() =>
+        "e2eRates" in window && Array.isArray(window.e2eRates)
+          ? Number(window.e2eRates.at(-1))
+          : 0,
+      ),
+    )
+    .toBe(LISTENING.slowerRate);
+  await expect.poll(() => lastSaid(page)).toBe(said);
+
+  await answerChoices(page, meanings(page), async () =>
+    sentenceMeanings(await lastSaid(page)),
+  );
+  await finish(page);
+
+  // Remembered in this browser: a fresh visit opens Listening on SENTENCES.
+  await openCard(page, en.modes.listening, en.title.play);
+  await expect(sentences).toBeChecked();
 });
 
 /**
