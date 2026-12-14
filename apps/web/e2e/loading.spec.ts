@@ -206,7 +206,9 @@ signedIn(
 
     // BACK's word is hidden on a phone: its link, named for screen readers, is there.
     await expect(
-      shell.locator(`a[aria-label="${en.nav.backAria}"]`).locator("visible=true"),
+      shell
+        .locator(`a[aria-label="${en.nav.backAria}"]`)
+        .locator("visible=true"),
     ).toBeVisible();
     await expect(shell.locator("h1").locator("visible=true")).toHaveText(
       en.daily.tag,
