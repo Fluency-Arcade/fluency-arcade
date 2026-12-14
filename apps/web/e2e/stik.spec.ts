@@ -63,7 +63,8 @@ signedIn(
     await page.keyboard.type(answer.slice(1));
     await expect(input).toHaveValue(answer);
     await page.keyboard.press("Enter");
-    await expect(band(page, en.correct)).toBeVisible();
+    // A practice duel's items were all missed: a right answer is a comeback.
+    await expect(band(page, en.comeback)).toBeVisible();
     await expect(stik(page)).toHaveAttribute("data-pose", "right");
   },
 );

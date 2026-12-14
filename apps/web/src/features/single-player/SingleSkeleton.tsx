@@ -152,7 +152,7 @@ export async function SingleSkeleton() {
           </div>
         </div>
 
-        {names.length > 1 && <CarouselBarSkeleton count={names.length} />}
+        <CarouselBarSkeleton count={names.length} />
 
         <button
           type="button"

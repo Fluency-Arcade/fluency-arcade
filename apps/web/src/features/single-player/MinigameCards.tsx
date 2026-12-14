@@ -125,13 +125,13 @@ export function MinigameCards({
         onPlay={onPlay}
       />
 
-      {cards.length > 1 && (
-        <CarouselBar
-          ids={cards.map((m) => m.id)}
-          activeIndex={activeIndex}
-          step={step}
-        />
-      )}
+      {/* Even for one card (Typing race until the voices are known), so the
+          card doesn't move when Listening and Numbers join it. */}
+      <CarouselBar
+        ids={cards.map((m) => m.id)}
+        activeIndex={activeIndex}
+        step={step}
+      />
 
       <CreditsLink pack={pack} className={tm.credits} />
 

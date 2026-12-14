@@ -80,7 +80,8 @@ signedIn("Word Strike", async ({ page, signedIn: player }) => {
   await expect(go).toBeEnabled();
   await input.fill(targetFor(await prompt(page).innerText()));
   await go.click();
-  await expect(band(page, en.correct)).toBeVisible();
+  // Every item a practice duel asks was missed: a right answer is a comeback.
+  await expect(band(page, en.comeback)).toBeVisible();
   await expect(
     page.getByRole("img", { name: new RegExp(`^${en.score} [1-9]\\d*$`) }),
   ).toBeVisible();
@@ -330,7 +331,8 @@ signedIn("Sentence building", async ({ page, signedIn: player }) => {
   await startPractice(page, player.id, "sentence-building");
   const first = await build("right");
 
-  await expect(band(page, en.correct)).toBeVisible();
+  // Every item a practice duel asks was missed: a right answer is a comeback.
+  await expect(band(page, en.comeback)).toBeVisible();
 
   // The next round's sentence.
   await expect(prompt(page)).not.toHaveText(first);
