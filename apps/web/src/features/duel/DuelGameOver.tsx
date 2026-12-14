@@ -1,14 +1,15 @@
-import type { DuelState } from "@fluency-arcade/core/game/duel";
+import { type DuelState, missesOf } from "@fluency-arcade/core/game/duel";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 
 import type { DailyLoad } from "@/features/daily/useDailyStatus";
 
 import { GameOverCoach } from "../coach/GameOverCoach";
 import { DailyDone } from "../daily/DailyDone";
+import { LevelNudge } from "../level-check/LevelNudge";
 import { duelCoachGame } from "./duelCoachGame";
 import { GameOverPanel } from "./GameOverPanel";
 
-/** A solo duel's game over: the panel with Stik's coach row, or a daily challenge's DAILY DONE. */
+/** A solo duel's game over: the panel with the level check's nudge and Stik's coach row, or a daily challenge's DAILY DONE. */
 export function DuelGameOver({
   state,
   pack,
@@ -39,6 +40,15 @@ export function DuelGameOver({
       state={state}
       pack={pack}
       onStart={onStart}
+      nudge={
+        // A practice duel deals only missed items, at no difficulty.
+        !state.practice && (
+          <LevelNudge
+            rounds={state.rounds.length}
+            right={state.rounds.length - missesOf(state.rounds).length}
+          />
+        )
+      }
       coach={
         <GameOverCoach
           game={duelCoachGame(state)}

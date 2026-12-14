@@ -51,6 +51,7 @@ export function GameOverPanel({
   pack,
   onStart,
   coach,
+  nudge,
   result,
   review,
 }: {
@@ -59,6 +60,8 @@ export function GameOverPanel({
   onStart: () => void;
   /** Stik's coach row, between the result and the review list. */
   coach: ReactNode;
+  /** The level check's TOO EASY? or TOUGH ONE? under the result (#769). */
+  nudge?: ReactNode;
   /** A run's own result (Wordbies' score and wave, and NEW BEST), in place of the score. */
   result?: ReactNode;
   /** In place of the rounds lost: Wordbies' GOT THROUGH; false when it has none. */
@@ -92,6 +95,7 @@ export function GameOverPanel({
             </Button>
           </span>
         </div>
+        {nudge}
         {coach}
         {list}
       </div>

@@ -1,0 +1,55 @@
+/* The game over nudge (board Lv59Adjust): a light panel on an accent edge, up in yellow and down in teal. */
+
+.nudge {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: calc(20px * var(--s)) calc(24px * var(--s));
+  color: var(--ink);
+  background: var(--board);
+  border: var(--border);
+}
+
+.up {
+  box-shadow: 8px 8px 0 var(--accent);
+}
+
+.down {
+  box-shadow: 8px 8px 0 var(--player);
+}
+
+.title {
+  margin: 0;
+  font-size: calc(17px * var(--s));
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.line {
+  margin: 0;
+  font-family: var(--font-words);
+  font-size: calc(17px * var(--s));
+  line-height: 1.4;
+  color: #4a4060;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.move,
+.stay {
+  min-height: 52px;
+  padding: 0 calc(22px * var(--s));
+  font-size: calc(17px * var(--s));
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.stay {
+  color: var(--ink);
+  border-color: var(--ink);
+}
