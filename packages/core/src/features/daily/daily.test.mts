@@ -42,6 +42,7 @@ const pack = {
   words,
   gaps: [],
   grammar: [],
+  phrases: [],
 } as unknown as LanguagePack;
 
 describe("utcDay", () => {

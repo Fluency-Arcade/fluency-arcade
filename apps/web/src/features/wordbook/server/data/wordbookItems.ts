@@ -1,4 +1,4 @@
-import { loadPack } from "@fluency-arcade/core/packs/index";
+import { loadPack, packItems } from "@fluency-arcade/core/packs/index";
 import { and, eq, sql } from "drizzle-orm";
 
 import { getDb } from "../../../../server/db";
@@ -10,7 +10,7 @@ import "server-only";
 export async function loadItemIds(packId: string): Promise<Set<string>> {
   const pack = await loadPack(packId);
 
-  return new Set([...pack.words, ...pack.grammar].map((i) => i.id));
+  return new Set(packItems(pack).map((i) => i.id));
 }
 
 /**

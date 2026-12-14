@@ -1,6 +1,7 @@
 import { FLASHCARDS_ID } from "../../config/game.ts";
 import { MINIGAME_PROMPT_KINDS } from "../../game/minigames/shared/ids.ts";
 import type { PromptKind } from "../../game/types.ts";
+import { packItems } from "../../packs/index.ts";
 import type { LanguagePack } from "../../packs/types.ts";
 
 /** A Wordbook tab's game filter: every game, one minigame (Word Strike covers both directions), or study mode's flashcards. */
@@ -66,9 +67,7 @@ const whenSince = (days: number, now: Date): Date =>
 
 /** The tiers a pack has, easiest first: the Difficulty filter's choices. */
 export const packTiers = (pack: LanguagePack): number[] =>
-  [...new Set([...pack.words, ...pack.grammar].map((i) => i.tier))].sort(
-    (a, b) => a - b,
-  );
+  [...new Set(packItems(pack).map((i) => i.tier))].sort((a, b) => a - b);
 
 /** What a row is searched and filtered by, read from the pack. */
 export type ItemFacts = {

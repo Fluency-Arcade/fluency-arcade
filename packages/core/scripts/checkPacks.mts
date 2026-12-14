@@ -4,7 +4,7 @@
  * - each file matches its schema (`src/packs/schema.ts`), with no unknown
  *   fields, exactly one blank per gap sentence, exactly three different options per
  *   gap and the answer among them;
- * - ids are unique across the whole pack;
+ * - ids are unique across the whole pack, phrases (`phrases.json`) included;
  * - every prompt's `tests` names an item (word or grammar), and a prompt that
  *   is still asked doesn't test a retired item;
  * - no word's main meaning is the bare form of another's clarified one
@@ -23,7 +23,7 @@ import { join } from "node:path";
 
 import { sentenceProblems } from "../src/game/minigames/sentence-building/sentenceBuildingRounds.ts";
 import { normalizeAnswer, withoutClarifier } from "../src/lib/matching.ts";
-import { askableWords } from "../src/packs/index.ts";
+import { askableWords, packItems } from "../src/packs/index.ts";
 import { noteProblems } from "../src/packs/notes.ts";
 import { languagePackSchema, wordNotesSchema } from "../src/packs/schema.ts";
 import type { WordItem } from "../src/packs/types.ts";
@@ -33,6 +33,7 @@ const FILES = [
   "meta",
   "words",
   "grammar",
+  "phrases",
   "gaps",
   "feedback",
   "matching",
@@ -97,6 +98,7 @@ for (const dir of readdirSync(PACKS_DIR, { withFileTypes: true }).filter((d) =>
   const entries = [
     ...pack.words.map((e) => ["words", e] as const),
     ...pack.grammar.map((e) => ["grammar", e] as const),
+    ...pack.phrases.map((e) => ["phrases", e] as const),
     ...pack.gaps.map((e) => ["gaps", e] as const),
   ];
 
@@ -110,7 +112,7 @@ for (const dir of readdirSync(PACKS_DIR, { withFileTypes: true }).filter((d) =>
     }
   }
 
-  const items = new Map([...pack.words, ...pack.grammar].map((i) => [i.id, i]));
+  const items = new Map(packItems(pack).map((i) => [i.id, i]));
 
   for (const gap of pack.gaps) {
     const item = items.get(gap.tests);
@@ -183,17 +185,14 @@ for (const dir of readdirSync(PACKS_DIR, { withFileTypes: true }).filter((d) =>
       fail(name, `notes.json ${issue.path.join(" ")}: ${issue.message}`);
     }
   } else if (notes) {
-    for (const problem of noteProblems(notes.data, [
-      ...pack.words,
-      ...pack.grammar,
-    ])) {
+    for (const problem of noteProblems(notes.data, packItems(pack))) {
       fail(name, problem);
     }
   }
 
   if (failures === 0) {
     console.log(
-      `✓ ${name}: ${pack.words.length} words, ${pack.grammar.length} grammar items, ${pack.gaps.length} gaps, ${notes?.data?.length ?? 0} notes`,
+      `✓ ${name}: ${pack.words.length} words, ${pack.grammar.length} grammar items, ${pack.phrases.length} phrases, ${pack.gaps.length} gaps, ${notes?.data?.length ?? 0} notes`,
     );
   }
 }

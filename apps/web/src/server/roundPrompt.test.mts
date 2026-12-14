@@ -10,6 +10,7 @@ import { kindAsks, namesPrompt, packPrompts } from "./roundPrompt.ts";
 
 const prompts = packPrompts({
   words: [{ id: "w1" }, { id: "w2" }],
+  phrases: [{ id: "p1" }],
   gaps: [{ id: "g1", tests: "w2" }],
 });
 const round = (promptKind: string, promptId: string, itemId: string) =>
@@ -21,6 +22,12 @@ describe("a round's prompt", () => {
     assert.ok(namesPrompt(prompts, round("matchToTarget", "w1", "w1")));
     assert.ok(!namesPrompt(prompts, round("toBase", "w1", "w2")));
     assert.ok(!namesPrompt(prompts, round("toBase", "w9", "w9")));
+  });
+
+  it("is a phrase asked as itself, as the daily challenge asks it", () => {
+    assert.ok(namesPrompt(prompts, round("toBase", "p1", "p1")));
+    assert.ok(!namesPrompt(prompts, round("toBase", "p1", "w1")));
+    assert.ok(!namesPrompt(prompts, round("gap", "p1", "p1")));
   });
 
   it("is a gap sentence under the item it tests", () => {

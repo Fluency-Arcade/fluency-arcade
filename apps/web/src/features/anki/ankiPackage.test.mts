@@ -49,6 +49,7 @@ const pack: LanguagePack = {
       tier: 3,
     },
   ],
+  phrases: [],
   grammar: [
     {
       id: "grammar.subject",

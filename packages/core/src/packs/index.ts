@@ -24,6 +24,7 @@ import type {
   PackContent,
   PackMeta,
   PackShell,
+  PhraseItem,
   WordItem,
 } from "./types.ts";
 import zhEnFeedback from "./zh-en/feedback.json" with { type: "json" };
@@ -32,13 +33,13 @@ import zhEnMeta from "./zh-en/meta.json" with { type: "json" };
 
 /**
  * Pack registry: game code reads pack content only through here. To add a
- * language: create a folder with the same six JSON files and `content.ts`,
+ * language: create a folder with the same seven JSON files and `content.ts`,
  * and add one entry here. Nothing else in the game needs to change. The JSON is cast, not
  * parsed: `pnpm check:packs` validates it against `./schema.ts` instead, so
  * zod stays out of the browser.
  *
  * Each entry has the pack's shell (small, always bundled) and a loader for its
- * words, gaps and grammar points (the bulk: `<id>/content.ts`, a separate chunk fetched only
+ * words, gaps, grammar points and phrases (the bulk: `<id>/content.ts`, a separate chunk fetched only
  * for a pack in use; one plain `import()`, which every bundler takes).
  * A `hidden` pack keeps its content but can't be chosen (ADR 0023).
  */
@@ -198,8 +199,15 @@ export function onPackLoaded(onChange: () => void): () => void {
  */
 const askable = new WeakMap<
   LanguagePack,
-  { words: WordItem[]; gaps: GapPrompt[] }
+  { words: WordItem[]; gaps: GapPrompt[]; phrases: PhraseItem[] }
 >();
+
+/** Every item of the pack, words, grammar points and phrases, retired ones included. */
+export const packItems = (pack: LanguagePack): Item[] => [
+  ...pack.words,
+  ...pack.grammar,
+  ...pack.phrases,
+];
 
 /** Entries a minigame may ask: retired items, and prompts testing them, are left out. */
 function askableEntries(pack: LanguagePack) {
@@ -207,7 +215,7 @@ function askableEntries(pack: LanguagePack) {
 
   if (!cached) {
     const retiredItems = new Set(
-      [...pack.words, ...pack.grammar]
+      packItems(pack)
         .filter((i) => i.retired)
         .map((i) => i.id),
     );
@@ -215,6 +223,7 @@ function askableEntries(pack: LanguagePack) {
     cached = {
       words: pack.words.filter((w) => !w.retired),
       gaps: pack.gaps.filter((g) => !g.retired && !retiredItems.has(g.tests)),
+      phrases: pack.phrases.filter((p) => !p.retired),
     };
     askable.set(pack, cached);
   }
@@ -229,9 +238,7 @@ export function findItem(pack: LanguagePack, itemId: string): Item | undefined {
   let byId = itemsById.get(pack);
 
   if (!byId) {
-    byId = new Map<string, Item>(
-      [...pack.words, ...pack.grammar].map((i) => [i.id, i]),
-    );
+    byId = new Map<string, Item>(packItems(pack).map((i) => [i.id, i]));
     itemsById.set(pack, byId);
   }
 
@@ -241,6 +248,10 @@ export function findItem(pack: LanguagePack, itemId: string): Item | undefined {
 export const askableWords = (pack: LanguagePack): WordItem[] =>
   askableEntries(pack).words;
 
+/** The phrases the daily challenge may ask: retired ones are left out. */
+export const askablePhrases = (pack: LanguagePack): PhraseItem[] =>
+  askableEntries(pack).phrases;
+
 /** Askable words whose tier is at most `maxTier`. */
 export const wordsUpToTier = (
   pack: LanguagePack,
@@ -249,12 +260,12 @@ export const wordsUpToTier = (
 
 const tiers = new WeakMap<LanguagePack, Map<string, number>>();
 
-/** An item's tier, word or grammar point (ADR 0009). */
+/** An item's tier, word, grammar point or phrase (ADR 0009). */
 export function itemTier(pack: LanguagePack, itemId: string): number {
   let byId = tiers.get(pack);
 
   if (!byId) {
-    byId = new Map([...pack.words, ...pack.grammar].map((i) => [i.id, i.tier]));
+    byId = new Map(packItems(pack).map((i) => [i.id, i.tier]));
     tiers.set(pack, byId);
   }
 

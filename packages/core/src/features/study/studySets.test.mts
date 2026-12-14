@@ -28,6 +28,7 @@ const pack = {
   ],
   gaps: [{ id: "g1", tests: "a", tier: 1 }],
   grammar: [],
+  phrases: [],
 } as unknown as LanguagePack;
 
 describe("newWordIds", () => {

@@ -4,8 +4,9 @@
  */
 import type { PromptKind } from "@fluency-arcade/core/game/types";
 
-/** Word ids, and the item each gap prompt tests, retired ones included (ids are never reused). */
+/** Word and phrase ids, and the item each gap prompt tests, retired ones included (ids are never reused). */
 export interface PackPrompts {
+  /** Items asked as themselves: words, and phrases (the daily challenge asks them to-base). */
   words: Set<string>;
   gapTests: Map<string, string>;
 }
@@ -13,9 +14,10 @@ export interface PackPrompts {
 /** A pack's prompts; takes only the ids, so a test can build a pack of them. */
 export const packPrompts = (pack: {
   words: readonly { id: string }[];
+  phrases: readonly { id: string }[];
   gaps: readonly { id: string; tests: string }[];
 }): PackPrompts => ({
-  words: new Set(pack.words.map((w) => w.id)),
+  words: new Set([...pack.words, ...pack.phrases].map((w) => w.id)),
   gapTests: new Map(pack.gaps.map((g) => [g.id, g.tests])),
 });
 
@@ -28,7 +30,7 @@ const isGap = (p: PackPrompts, promptId: string, itemId: string) =>
 /**
  * Which items a prompt kind asks: a gap round asks a gap sentence under the
  * item it tests; Typing race types a word as itself or a gap sentence under
- * its item; the rest ask a word as itself (Matching pairs too).
+ * its item; the rest ask a word or a phrase as itself (Matching pairs too).
  */
 export function kindAsks(kind: PromptKind): "word" | "gap" | "both" {
   switch (kind) {

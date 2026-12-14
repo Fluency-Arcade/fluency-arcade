@@ -231,6 +231,7 @@ describe("packTiers", () => {
     const pack = {
       words: [{ tier: 3 }, { tier: 1 }, { tier: 3 }],
       grammar: [{ tier: 2 }],
+      phrases: [],
     } as unknown as LanguagePack;
 
     assert.deepEqual(packTiers(pack), [1, 2, 3]);
