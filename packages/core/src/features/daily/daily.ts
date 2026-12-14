@@ -95,16 +95,19 @@ export function dailyDraw(pack: LanguagePack, day: string): RoundDraw {
 export type DailySquare = "right" | "missed" | "now" | "toCome";
 
 /**
- * A daily challenge's progress, one square per item. A square fills as soon
+ * A daily challenge's progress, one square per item (a story game's, one
+ * per YOU line). A square fills as soon
  * as its round is resolved; the next is "now" only once it is asked or about
  * to be (the ready screen, the countdown), never during a band or at the end.
  */
 export function dailySquares(
-  state: Pick<DuelState, "dailyTotal" | "rounds" | "phase">,
+  state: Pick<DuelState, "dailyTotal" | "storyLines" | "rounds" | "phase">,
 ): DailySquare[] {
   const asking = state.phase !== "resolving" && state.phase !== "gameOver";
 
-  return Array.from({ length: state.dailyTotal ?? 0 }, (_, i) => {
+  const total = state.dailyTotal ?? state.storyLines ?? 0;
+
+  return Array.from({ length: total }, (_, i) => {
     const played = state.rounds.at(i);
 
     if (played) {

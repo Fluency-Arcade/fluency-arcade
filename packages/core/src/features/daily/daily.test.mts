@@ -228,6 +228,11 @@ describe("a daily duel", () => {
     });
 
     assert.deepEqual(dailySquares(shown), ["right", "missed", "toCome"]);
+    assert.deepEqual(
+      dailySquares({ ...shown, dailyTotal: null, storyLines: 4 }),
+      ["right", "missed", "toCome", "toCome"],
+      "a story game has one square per YOU line",
+    );
     assert.deepEqual(dailySquares(play(["rival", "you", "rival"])), [
       "right",
       "missed",
