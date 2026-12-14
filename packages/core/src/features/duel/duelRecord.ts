@@ -2,6 +2,7 @@ import { HISTORY_LIMITS } from "../../config/game.ts";
 import type { DuelState } from "../../game/duel.ts";
 import type { MinigameId } from "../../game/minigames/shared/ids.ts";
 import type { Direction } from "../../game/types.ts";
+import type { StoryGameId } from "../story/storyRecord.ts";
 
 /**
  * A finished or abandoned solo duel as an app sends it to the account's word
@@ -13,7 +14,7 @@ export function duelRecordOf(
   id: string,
   meta: {
     packId: string;
-    minigameId: MinigameId;
+    minigameId: MinigameId | StoryGameId;
     direction: Direction | null;
     daily?: { day: string };
   },

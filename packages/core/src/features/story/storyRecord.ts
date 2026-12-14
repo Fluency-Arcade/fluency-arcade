@@ -54,7 +54,7 @@ export function storyRecordOf(
     id,
     {
       packId: meta.packId,
-      minigameId: "word-strike",
+      minigameId: STORY_GAME_IDS[meta.difficulty],
       direction: null,
     },
     { ...state, rounds, stage: Math.max(1, linesThrough(state)) },
@@ -63,7 +63,6 @@ export function storyRecordOf(
 
   return {
     ...base,
-    minigameId: STORY_GAME_IDS[meta.difficulty],
     mode: "story" as const,
     sceneId: meta.sceneId,
   };

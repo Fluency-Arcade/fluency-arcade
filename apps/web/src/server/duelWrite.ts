@@ -8,7 +8,10 @@ import {
   isDailyRun,
   utcDay,
 } from "@fluency-arcade/core/features/daily/daily";
-import { isStoryGameId } from "@fluency-arcade/core/features/story/storyRecord";
+import {
+  isStoryGameId,
+  type StoryGameId,
+} from "@fluency-arcade/core/features/story/storyRecord";
 import { ratingFits } from "@fluency-arcade/core/features/study/flashcards";
 import { RATINGS } from "@fluency-arcade/core/game/fsrs/cardOf";
 import {
@@ -94,6 +97,10 @@ const duelSchema = z.strictObject({
 /** A duel as the browser sends it to word history (ADR 0008). */
 export type DuelRecord = z.infer<typeof duelSchema>;
 type RoundRecord = DuelRecord["rounds"][number];
+/** A kept duel of a minigame or a flashcard session: a story game's is checked against its scene instead (`isStoryDuel`). */
+type MinigameDuel = DuelRecord & {
+  minigameId: Exclude<DuelRecord["minigameId"], StoryGameId>;
+};
 
 const lookups = new WeakMap<LanguagePack, PackPrompts>();
 
@@ -114,12 +121,7 @@ function lookup(pack: LanguagePack): PackPrompts {
  * direction asks every round that way, one without never does, and a
  * flashcard session asks its direction's word kind.
  */
-function asksKind(d: DuelRecord, r: RoundRecord): boolean {
-  // A story game's rounds are checked against its scene instead (`isStoryDuel`).
-  if (isStoryGameId(d.minigameId)) {
-    return false;
-  }
-
+function asksKind(d: MinigameDuel, r: RoundRecord): boolean {
   if (d.minigameId === FLASHCARDS_ID) {
     return d.direction !== null && r.promptKind === d.direction;
   }
@@ -134,7 +136,7 @@ function asksKind(d: DuelRecord, r: RoundRecord): boolean {
 
 /** Whether the round names a real item and prompt of the pack that this duel can ask, rated if and only if it is a flashcard. */
 function isValidRound(
-  d: DuelRecord,
+  d: MinigameDuel,
   pack: LanguagePack,
   r: RoundRecord,
 ): boolean {
