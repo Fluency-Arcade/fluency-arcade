@@ -9,7 +9,8 @@ export type ModeCopy = (
   key: `modes.${MinigameId}` | "wordbies.title" | "study.flashcards",
 ) => string;
 
-const isMinigameId = (id: string): id is MinigameId =>
+/** Whether an id is a minigame's, not Wordbies', study mode's or an old id's. */
+export const isMinigameId = (id: string): id is MinigameId =>
   Object.hasOwn(MINIGAME_PROMPT_KINDS, id);
 
 /**

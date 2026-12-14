@@ -49,7 +49,7 @@ describe("singlePlayerCards", () => {
     );
   });
 
-  it("leaves a game out that the pack has no content for", () => {
+  it("keeps a listed game the caller passes on its own", () => {
     assert.deepEqual(
       singlePlayerCards([{ id: "listening" }], [voice("es-ES")], "es").map(
         (m) => m.id,

@@ -1,5 +1,6 @@
 import { HAS_CONTENT } from "@fluency-arcade/core/game/minigames/shared/content";
-import { modeName } from "@fluency-arcade/core/game/modeName";
+import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
+import { isMinigameId, modeName } from "@fluency-arcade/core/game/modeName";
 import { getTranslations } from "next-intl/server";
 import type { CSSProperties } from "react";
 
@@ -22,17 +23,21 @@ const ACTIVE = 0;
 /** Where the pack's language goes in a description: split there, since the shell doesn't know the pack yet. */
 const LANGUAGE = "\u0000";
 
-/** The first card's description, a flat block the size of a language's name where the pack's goes. */
-function Description({ t }: { t: Translator }) {
-  const [before, after] = t("minigameInfo.typing-race.description", {
+/** The active card's description, a flat block the size of a language's name where the pack's goes. */
+function Description({ t, id }: { t: Translator; id: MinigameId }) {
+  const [before, ...after] = t(`minigameInfo.${id}.description`, {
     language: LANGUAGE,
   }).split(LANGUAGE);
 
   return (
     <p className={tm.description}>
       {before}
-      <Bar width={7} />
-      {after}
+      {after.length > 0 && (
+        <>
+          <Bar width={7} />
+          {after.join(LANGUAGE)}
+        </>
+      )}
     </p>
   );
 }
@@ -107,8 +112,11 @@ export async function SingleSkeleton() {
     Object.keys(HAS_CONTENT).map((id) => ({ id })),
     null,
     "",
-  ).map((m) => m.id);
-  const names = ids.map((id) => modeName(t, id));
+  )
+    .map((m) => m.id)
+    .filter(isMinigameId);
+  const cards = ids.map((id) => ({ id, name: modeName(t, id) }));
+  const names = cards.map((card) => card.name);
 
   return (
     <Skeleton status={t("nav.loading")}>
@@ -125,12 +133,12 @@ export async function SingleSkeleton() {
             className={tm.track}
             style={{ "--index": ACTIVE } as CSSProperties}
           >
-            {names.map((name, i) =>
+            {cards.map(({ id, name }, i) =>
               i === ACTIVE ? (
                 <section key={name} className={`${u.panel} ${tm.card}`}>
                   <div className={tm.previewBox} />
                   <h2 className={tm.cardName}>{name.toUpperCase()}</h2>
-                  <Description t={t} />
+                  <Description t={t} id={id} />
                   <button
                     type="button"
                     className={`${u.button} ${u.primary} ${tm.play}`}
