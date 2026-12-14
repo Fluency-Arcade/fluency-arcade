@@ -6,6 +6,7 @@ import { useState } from "react";
 
 import { activeCardIndex } from "@/features/single-player/singlePlayerCards";
 import type { SoloSettings } from "@/features/single-player/soloSettings";
+import type { AnyMinigame } from "@/game/types";
 import type { Translator } from "@/i18n/translator";
 import { stepIndex } from "@/lib/swipe";
 import { useSwipe } from "@/lib/useSwipe";
@@ -16,7 +17,6 @@ import { SettingsDialog } from "../settings/SettingsDialog";
 import { CarouselBar } from "./CarouselBar";
 import { MinigameCarousel } from "./MinigameCarousel";
 import { MinigameSide } from "./MinigameSide";
-import { GAUNTLET_ID, type SoloCard } from "./soloCards";
 import { useCardFocus } from "./useCardFocus";
 import { useCardKeys } from "./useCardKeys";
 
@@ -26,31 +26,27 @@ type Props = {
   pack: PackShell;
   /** The pack with its words and gaps; previews wait for it (their boxes keep their size). */
   content: LanguagePack | null;
-  /** Gauntlet's card first, then each minigame the pack has content for. */
-  cards: SoloCard[];
+  /** Each listed minigame the pack has content for. */
+  cards: AnyMinigame[];
   initialId: string;
   settings: SoloSettings;
   onPlay: (id: string) => void;
 };
 
-/** What the SETTINGS button shows: Gauntlet's mode, or the difficulty for a minigame that has one. */
+/** What the SETTINGS button shows: the difficulty, for a minigame that has one. */
 function settingShown(
-  card: SoloCard,
+  card: AnyMinigame,
   settings: SoloSettings,
   t: Translator,
 ): string | null {
-  if (card.id === GAUNTLET_ID) {
-    return t(`gauntlet.modes.${settings.gauntletMode}`);
-  }
-
   return card.usesDifficulty
     ? t(`difficulty.names.${settings.difficulty}`)
     : null;
 }
 
 /**
- * The Single player area's contents: the Gauntlet card and the minigame
- * cards, one of them the active card, with its settings and how-to panel.
+ * The Single player area's contents: the minigame cards, one of them the
+ * active card, with its settings and how-to panel.
  *
  * On a desktop (board LayoutSet, LayoutSetCardDesk) a side column lists the
  * minigames and holds the settings and the how-to panel; the active card
@@ -123,20 +119,19 @@ export function MinigameCards({
         cards={cards}
         activeIndex={activeIndex}
         opts={{ direction, difficulty }}
-        mode={settings.gauntletMode}
         swipe={swipe}
         playRef={playButton}
         onPick={setActiveIndex}
         onPlay={onPlay}
       />
 
-      {cards.length > 1 && (
-        <CarouselBar
-          ids={cards.map((m) => m.id)}
-          activeIndex={activeIndex}
-          step={step}
-        />
-      )}
+      {/* Even for one card (Typing race until the voices are known), so the
+          card doesn't move when Listening and Numbers join it. */}
+      <CarouselBar
+        ids={cards.map((m) => m.id)}
+        activeIndex={activeIndex}
+        step={step}
+      />
 
       <CreditsLink pack={pack} className={tm.credits} />
 

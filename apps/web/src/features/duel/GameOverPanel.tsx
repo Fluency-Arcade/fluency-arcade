@@ -52,8 +52,6 @@ export function GameOverPanel({
   onStart,
   coach,
   result,
-  startLabel,
-  link,
   review,
 }: {
   state: PanelGame;
@@ -61,11 +59,8 @@ export function GameOverPanel({
   onStart: () => void;
   /** Stik's coach row, between the result and the review list. */
   coach: ReactNode;
-  /** A Gauntlet run's result (rounds survived, its mode and NEW BEST), in place of the score. */
+  /** A run's own result (Wordbies' score and wave, and NEW BEST), in place of the score. */
   result?: ReactNode;
-  startLabel?: string;
-  /** A secondary link under the start button (Gauntlet's LEADERBOARD). */
-  link?: ReactNode;
   /** In place of the rounds lost: Wordbies' GOT THROUGH; false when it has none. */
   review?: ReactNode;
 }) {
@@ -93,9 +88,8 @@ export function GameOverPanel({
               autoFocus
               onClick={onStart}
             >
-              {startLabel ?? t("start")}
+              {t("start")}
             </Button>
-            {link}
           </span>
         </div>
         {coach}

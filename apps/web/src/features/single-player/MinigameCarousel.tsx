@@ -1,20 +1,19 @@
-import type { GauntletMode } from "@fluency-arcade/core/features/gauntlet/gauntlet";
+import { modeName } from "@fluency-arcade/core/game/modeName";
 import type { MinigameOptions } from "@fluency-arcade/core/game/types";
 import type { LanguagePack, PackShell } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 import type { CSSProperties, Ref } from "react";
 
+import type { AnyMinigame } from "@/game/types";
 import type { useSwipe } from "@/lib/useSwipe";
 
 import { Button } from "../../components/ui/Button";
-import { GauntletCard } from "../gauntlet/GauntletCard";
 import { MinigameCard } from "./MinigameCard";
-import { cardName, GAUNTLET_ID, type SoloCard } from "./soloCards";
 
 import tm from "../../components/title.module.css";
 
 /**
- * The phone and tablet carousel of the Gauntlet and minigame cards: the active card in the
+ * The phone and tablet carousel of the minigame cards: the active card in the
  * middle and its neighbours peeking out dark at its sides. On a desktop CSS
  * shows only the active card.
  */
@@ -24,7 +23,6 @@ export function MinigameCarousel({
   cards,
   activeIndex,
   opts,
-  mode,
   swipe,
   playRef,
   onPick,
@@ -32,11 +30,9 @@ export function MinigameCarousel({
 }: {
   pack: PackShell;
   content: LanguagePack | null;
-  cards: SoloCard[];
+  cards: AnyMinigame[];
   activeIndex: number;
   opts: MinigameOptions;
-  /** The Gauntlet mode picked, whose hearts its card shows. */
-  mode: GauntletMode;
   swipe: ReturnType<typeof useSwipe>;
   playRef: Ref<HTMLButtonElement>;
   onPick: (index: number) => void;
@@ -52,15 +48,7 @@ export function MinigameCarousel({
       >
         {cards.map((m, i) => {
           if (i === activeIndex) {
-            return m.id === GAUNTLET_ID ? (
-              <GauntletCard
-                key={m.id}
-                mode={mode}
-                ready={content != null}
-                playRef={playRef}
-                onPlay={() => onPlay(m.id)}
-              />
-            ) : (
+            return (
               <MinigameCard
                 key={m.id}
                 pack={pack}
@@ -73,7 +61,7 @@ export function MinigameCarousel({
             );
           }
 
-          const name = cardName(m, t);
+          const name = modeName(t, m.id);
 
           return (
             <Button

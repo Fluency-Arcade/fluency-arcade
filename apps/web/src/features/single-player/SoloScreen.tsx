@@ -1,7 +1,5 @@
 "use client";
 
-import type { BestRuns } from "@fluency-arcade/core/features/gauntlet/bestRuns";
-import { dealsInRuns } from "@fluency-arcade/core/features/gauntlet/gauntlet";
 import type { MissedLists } from "@fluency-arcade/core/features/study/missedLists";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import type { ReactNode } from "react";
@@ -25,8 +23,6 @@ import {
 import { packVars } from "../../components/packVars";
 import { PortalRoot } from "../../components/ui/PortalRoot";
 import { Duel } from "../duel/Duel";
-import { Gauntlet } from "../gauntlet/Gauntlet.tsx";
-import { GAUNTLET_ID } from "./soloCards";
 import { SoloMenuContext } from "./SoloMenuCards";
 import type { SoloPractice } from "./soloView";
 import { useSoloView } from "./useSoloView";
@@ -35,14 +31,12 @@ import n from "../../components/nav.module.css";
 import styles from "../duel/game.module.css";
 
 /**
- * The screen that starts solo duels and Gauntlet runs: loads the chosen pack
+ * The screen that starts solo duels: loads the chosen pack
  * and the session, shows `menu` (the Single player area, rendered on the
  * server), and swaps it for the duel or run until MENU brings the menu back.
  * The Wordbook's practice links land here too.
  */
 export function SoloScreen(props: {
-  /** The account's best Gauntlet run per mode; null for a guest. */
-  bestRuns: BestRuns | null;
   /** The account's missed items, read with the page so a practice duel has them before START; null for a guest. */
   missed: MissedLists | null;
   menu: ReactNode;
@@ -55,11 +49,9 @@ export function SoloScreen(props: {
 }
 
 function SoloView({
-  bestRuns,
   missed,
   menu,
 }: {
-  bestRuns: BestRuns | null;
   missed: MissedLists | null;
   menu: ReactNode;
 }) {
@@ -93,19 +85,6 @@ function SoloView({
         >
           {menu}
         </SoloMenuContext>
-      ) : view.minigameId === GAUNTLET_ID ? (
-        <Gauntlet
-          key={duel.run}
-          pack={pack}
-          games={minigames
-            .filter(isRoundMinigame)
-            .filter((m) => dealsInRuns(m.id))}
-          mode={settings.gauntletMode}
-          best={bestRuns?.[settings.gauntletMode] ?? null}
-          onMenu={toMenu}
-          account={account}
-          onOpenSignIn={openSignIn}
-        />
       ) : (
         <SoloGame
           key={duel.run}

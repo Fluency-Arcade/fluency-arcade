@@ -24,7 +24,7 @@ import { CoachBubble } from "./CoachBubble";
 import a from "../account/account.module.css";
 import c from "./coach.module.css";
 
-/** The game just played, as Stik's tip reads it: a duel, a Gauntlet run or a Typing race run. */
+/** The game just played, as Stik's tip reads it: a duel or a Typing race run. */
 export interface CoachGame {
   /** Tells games apart, so each game's tip plays in: when it started. */
   startedAt: number;

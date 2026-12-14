@@ -8,7 +8,7 @@ import n from "../../components/nav.module.css";
 
 /**
  * A screen under the shared top bar that plays no solo duel (the
- * leaderboards, the Wordbook): the top bar over `children`, whose
+ * Wordbook, the account page): the top bar over `children`, whose
  * client parts read the pack and the account with `useMenuScreen`. The
  * Wordbook's frame, and its Progress page's, is narrower on a desktop.
  */

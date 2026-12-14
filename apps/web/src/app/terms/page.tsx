@@ -26,7 +26,7 @@ export default function TermsPage() {
   );
 }
 
-/** Who runs the game, accounts, fair play and what other players see. */
+/** Who runs the game, accounts and fair play. */
 async function PlayingTerms({ mail }: { mail: ReactNode }) {
   const t = await getTranslations();
 
@@ -63,18 +63,11 @@ async function PlayingTerms({ mail }: { mail: ReactNode }) {
           cheat, such as using scripts or tools to answer for you, or tampering
           with scores;
         </li>
-        <li>abuse or harass other players, including through your username;</li>
         <li>
           scrape the site, overload it, or try to break into it, its accounts or
           its servers.
         </li>
       </ul>
-
-      <h2>Your content</h2>
-      <p>
-        Your username is shown to other players on the leaderboards. Use a name
-        you are happy for other players to see.
-      </p>
     </>
   );
 }

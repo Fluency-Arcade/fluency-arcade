@@ -24,12 +24,41 @@ import {
 } from "./fixtures/duel";
 import { test } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";
+import { startPractice } from "./fixtures/practice";
+import { test as signedIn } from "./fixtures/signedIn";
 import { t } from "./fixtures/text";
 
 /**
- * Each solo minigame from START to game over, as a guest: one right answer,
- * one wrong one, the fuse running out on the hearts left, then START again.
+ * Each solo minigame from START to game over: one right answer, one wrong
+ * one, the fuse running out on the hearts left, then START again. The games
+ * on the Single player list are played as a guest; the practice games, off
+ * the list, as a practice duel from the hub's practice chooser (ADR 0031).
  */
+
+test("the Single player list holds only Typing race, Listening and Numbers", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "The desktop side column lists every card at once.");
+  const card = (name: string) =>
+    page.getByRole("button", { name: name.toUpperCase(), exact: true });
+
+  await page.goto("/play");
+
+  for (const id of ["typing-race", "listening", "numbers"] as const) {
+    await expect(card(en.modes[id])).toBeVisible();
+  }
+
+  for (const id of [
+    "word-strike",
+    "gap-guard",
+    "multiple-choice",
+    "sentence-building",
+    "matching-pairs",
+  ] as const) {
+    await expect(card(en.modes[id])).toHaveCount(0);
+  }
+});
 
 /** The round's prompt: the first paragraph on the board. */
 const prompt = (page: Page) =>
@@ -42,16 +71,17 @@ async function finish(page: Page) {
   await startAgain(page);
 }
 
-test("Word Strike", async ({ page }) => {
+signedIn("Word Strike", async ({ page, signedIn: player }) => {
   const input = page.getByRole("textbox", { name: en.inputLabel });
   const go = page.getByRole("button", { name: en.go });
 
-  await startDuel(page, en.modes["word-strike"]);
+  await startPractice(page, player.id, "word-strike");
   await expect(page.getByRole("img", { name: `${en.score} 0` })).toBeVisible();
   await expect(go).toBeEnabled();
   await input.fill(targetFor(await prompt(page).innerText()));
   await go.click();
-  await expect(band(page, en.correct)).toBeVisible();
+  // Every item a practice duel asks was missed: a right answer is a comeback.
+  await expect(band(page, en.comeback)).toBeVisible();
   await expect(
     page.getByRole("img", { name: new RegExp(`^${en.score} [1-9]\\d*$`) }),
   ).toBeVisible();
@@ -110,8 +140,8 @@ async function answerChoices(
   await pick(false);
 }
 
-test("Gap Guard", async ({ page }) => {
-  await startDuel(page, en.modes["gap-guard"]);
+signedIn("Gap Guard", async ({ page, signedIn: player }) => {
+  await startPractice(page, player.id, "gap-guard");
   // The sentence with its gap, then its translation.
   await answerChoices(page, choices(page), async () =>
     gapAnswers(
@@ -121,8 +151,8 @@ test("Gap Guard", async ({ page }) => {
   await finish(page);
 });
 
-test("Multiple choice", async ({ page }) => {
-  await startDuel(page, en.modes["multiple-choice"]);
+signedIn("Multiple choice", async ({ page, signedIn: player }) => {
+  await startPractice(page, player.id, "multiple-choice");
   // It asks both ways: a meaning or a Spanish word.
   await answerChoices(page, choices(page), async () =>
     answersTo(await prompt(page).innerText()),
@@ -317,7 +347,7 @@ test.describe("Numbers: count", () => {
   });
 });
 
-test("Sentence building", async ({ page }) => {
+signedIn("Sentence building", async ({ page, signedIn: player }) => {
   const tiles = page.getByRole("group", { name: en.sentence.tileRow });
 
   /** Places the round's tiles in the sentence's order, or back to front, checks it, and returns its translation. */
@@ -341,10 +371,11 @@ test("Sentence building", async ({ page }) => {
     return translation;
   };
 
-  await startDuel(page, en.modes["sentence-building"]);
+  await startPractice(page, player.id, "sentence-building");
   const first = await build("right");
 
-  await expect(band(page, en.correct)).toBeVisible();
+  // Every item a practice duel asks was missed: a right answer is a comeback.
+  await expect(band(page, en.comeback)).toBeVisible();
 
   // The next round's sentence.
   await expect(prompt(page)).not.toHaveText(first);
@@ -353,7 +384,7 @@ test("Sentence building", async ({ page }) => {
   await finish(page);
 });
 
-test("Matching Pairs", async ({ page }) => {
+signedIn("Matching Pairs", async ({ page, signedIn: player }) => {
   const board = page.getByRole("group", { name: en.matchBoardLabel });
   // Each tile is in Spanish or English; a cognate ("horrible") is both.
   const spanish = board.locator(`button[lang='${LANGS.target}']`);
@@ -361,7 +392,7 @@ test("Matching Pairs", async ({ page }) => {
   const tile = (side: Locator, name: string) =>
     side.getByText(name, { exact: true });
 
-  await startDuel(page, en.modes["matching-pairs"]);
+  await startPractice(page, player.id, "matching-pairs");
   await expect(spanish.first()).toBeEnabled();
   const words = await spanish.allInnerTexts();
   const meanings = await english.allInnerTexts();
@@ -488,31 +519,4 @@ test("Typing race counts every letter typed at speed", async ({ page }) => {
   await expect(
     page.getByRole("img", { name: t("race.accuracyAria", { n }) }),
   ).toBeVisible();
-});
-
-test("Matching pairs' HOW TO PLAY has no stage bar or direction", async ({
-  page,
-  isMobile,
-}) => {
-  test.skip(isMobile, "On a phone HOW TO PLAY is in the SETTINGS dialog.");
-  const howTo = page.getByRole("region", { name: en.title.howTo });
-  const pick = (name: string) =>
-    page.getByRole("button", { name: name.toUpperCase(), exact: true });
-  const stages = t("sharedRules.stages", {
-    hearts: RULES.startHearts,
-    step: RULES.fuseStepMs / 1000,
-  });
-
-  await page.goto("/play");
-  await expectHydrated(pick(en.modes["matching-pairs"]));
-  await pick(en.modes["matching-pairs"]).click();
-  await expect(howTo).toContainText(
-    t("sharedRules.combo", { cap: RULES.comboCap }),
-  );
-  await expect(howTo).toContainText(en.minigameInfo["matching-pairs"].rule);
-  await expect(howTo).not.toContainText(/stage bar|direction/i);
-
-  await pick(en.modes["word-strike"]).click();
-  await expect(howTo).toContainText(stages);
-  await expect(howTo).toContainText(en.minigameInfo["word-strike"].rule);
 });

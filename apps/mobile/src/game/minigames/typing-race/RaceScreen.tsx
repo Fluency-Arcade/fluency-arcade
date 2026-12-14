@@ -1,4 +1,4 @@
-import { FUSE_SEGMENTS, RACE_TEXTS } from "@fluency-arcade/core/config/game";
+import { FUSE_SEGMENTS } from "@fluency-arcade/core/config/game";
 import { timeBarLit } from "@fluency-arcade/core/game/minigames/typing-race/race";
 import type { Difficulty } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
@@ -7,10 +7,10 @@ import { useTranslations } from "use-intl";
 
 import { Screen } from "@/components/Screen";
 import { PixelButton } from "@/components/ui/PixelButton";
-import { ToggleRow } from "@/components/ui/ToggleRow";
 import { DuelFrame } from "@/features/duel/DuelFrame";
 import { FuseBar } from "@/features/duel/FuseBar";
 import { useSettings } from "@/features/settings/SettingsProvider";
+import { TextSwitch } from "@/game/minigames/shared/TextSwitch";
 
 import { RaceBoard } from "./RaceBoard";
 import { RaceGameOver } from "./RaceGameOver";
@@ -58,18 +58,11 @@ export function RaceScreen({
         </View>
         {phase === "idle" ? (
           <View style={styles.ready}>
-            <View style={styles.text}>
-              <ToggleRow
-                onBoard
-                label={t("race.textLabel")}
-                options={RACE_TEXTS.map((text) => ({
-                  value: text,
-                  label: t(`race.texts.${text}`),
-                }))}
-                value={raceText}
-                onChange={setRaceText}
-              />
-            </View>
+            <TextSwitch
+              label={t("race.textLabel")}
+              value={raceText}
+              onChange={setRaceText}
+            />
             <PixelButton
               label={t("start")}
               onPress={start}
@@ -102,7 +95,6 @@ const styles = StyleSheet.create({
     gap: 28,
     paddingHorizontal: 16,
   },
-  text: { width: 260 },
   // Not full-width: the button is as wide as its word needs.
   start: { minWidth: 180, minHeight: 60 },
   startLabel: { fontSize: 28, letterSpacing: 3 },

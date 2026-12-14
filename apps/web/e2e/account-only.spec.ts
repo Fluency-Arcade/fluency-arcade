@@ -63,6 +63,16 @@ test("old Multiplayer, Versus and Arena links land on the hub (#766)", async ({
   }
 });
 
+test("an old leaderboard link lands on Single player (#767)", async ({
+  page,
+}) => {
+  await page.goto("/leaderboard");
+  await expect(page).toHaveURL("/play");
+  await expect(
+    page.getByRole("region", { name: en.modes["typing-race"] }),
+  ).toBeVisible();
+});
+
 const wordbookPrompt = (page: Page) =>
   page.getByRole("main").getByText(en.wordbook.guestTitle);
 

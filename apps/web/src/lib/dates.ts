@@ -1,5 +1,4 @@
 import { timeLeft } from "@fluency-arcade/core/features/daily/daily";
-import { weekLeft } from "@fluency-arcade/core/features/leaderboard/week";
 
 import type { Translator } from "../i18n/translator.ts";
 
@@ -21,35 +20,6 @@ export function timeLeftLabel(ms: number, t: Translator): string {
   const left = timeLeft(ms);
 
   return "hours" in left
-    ? t("leaderboard.hoursAria", { h: left.hours })
-    : t("leaderboard.minutesAria", { m: left.minutes });
-}
-
-/**
- * Time left in the leaderboard week, rounded down: days and hours ("4D 6H"),
- * hours ("6H") in the last day, minutes ("12M") in the last hour.
- */
-export function weekLeftText(ms: number, t: Translator): string {
-  const left = weekLeft(ms);
-
-  if ("days" in left) {
-    return t("leaderboard.days", { d: left.days, h: left.hours });
-  }
-
-  return "hours" in left
-    ? t("leaderboard.hours", { h: left.hours })
-    : t("leaderboard.minutes", { m: left.minutes });
-}
-
-/** The same time left spelled out for screen readers ("4 days 6 hours"). */
-export function weekLeftLabel(ms: number, t: Translator): string {
-  const left = weekLeft(ms);
-
-  if ("days" in left) {
-    return t("leaderboard.daysAria", { d: left.days, h: left.hours });
-  }
-
-  return "hours" in left
-    ? t("leaderboard.hoursAria", { h: left.hours })
-    : t("leaderboard.minutesAria", { m: left.minutes });
+    ? t("daily.hoursAria", { h: left.hours })
+    : t("daily.minutesAria", { m: left.minutes });
 }

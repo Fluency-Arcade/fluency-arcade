@@ -1,16 +1,12 @@
+import { modeName } from "@fluency-arcade/core/game/modeName";
 import type { LanguagePack, PackShell } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 
 import type { SoloSettings } from "@/features/single-player/soloSettings";
+import type { AnyMinigame } from "@/game/types";
 
 import { Dialog } from "../../components/ui/Dialog";
-import { GauntletSettings } from "../gauntlet/GauntletSettings";
 import { MinigameSettings } from "../single-player/MinigameSettings";
-import {
-  cardName,
-  GAUNTLET_ID,
-  type SoloCard,
-} from "../single-player/soloCards";
 
 import tm from "../../components/title.module.css";
 
@@ -24,7 +20,7 @@ export function SettingsDialog({
 }: {
   pack: PackShell;
   content: LanguagePack | null;
-  card: SoloCard;
+  card: AnyMinigame;
   settings: SoloSettings;
   onClose: () => void;
 }) {
@@ -32,22 +28,18 @@ export function SettingsDialog({
 
   return (
     <Dialog
-      title={cardName(card, t).toUpperCase()}
+      title={modeName(t, card.id).toUpperCase()}
       closeLabel={t("title.close")}
       onClose={onClose}
       className={tm.settingsDialogFrame}
     >
-      {card.id === GAUNTLET_ID ? (
-        <GauntletSettings settings={settings} place="dialog" />
-      ) : (
-        <MinigameSettings
-          pack={pack}
-          content={content}
-          minigame={card}
-          settings={settings}
-          place="dialog"
-        />
-      )}
+      <MinigameSettings
+        pack={pack}
+        content={content}
+        minigame={card}
+        settings={settings}
+        place="dialog"
+      />
     </Dialog>
   );
 }

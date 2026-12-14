@@ -20,7 +20,7 @@
   --player-ink: #1e9c8a;
   --rival-ink: #e0284a;
 
-  /* A pale teal on light panels: your leaderboard row, a solid word's tag. */
+  /* A pale teal on light panels: a solid word's tag. */
   --player-pale: #b8eee5;
 
   /* A wrong answer shown back on the light board, and Typing race's

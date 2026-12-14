@@ -1,12 +1,11 @@
-import { DIFFICULTIES, GAUNTLET_MODES } from "@fluency-arcade/core/config/game";
+import { DIFFICULTIES } from "@fluency-arcade/core/config/game";
 import { useEffect, useEffectEvent } from "react";
 
 import { DESKTOP_QUERY } from "@/config/layout";
 import { cardArrowMove } from "@/features/single-player/singlePlayerCards";
 import type { SoloSettings } from "@/features/single-player/soloSettings";
+import type { AnyMinigame } from "@/game/types";
 import { keyOwnedElsewhere, numberKey } from "@/lib/keys";
-
-import { GAUNTLET_ID, type SoloCard } from "./soloCards";
 
 /** Controls that handle the arrow keys themselves (a Radix group's own arrows), or the Reverse switch. */
 const OWNS_ARROWS = '[data-radix-collection-item], [role="switch"]';
@@ -23,14 +22,14 @@ export function useCardKeys({
   enabled,
   active,
   count,
-  settings: { difficulty, setDifficulty, gauntletMode, setGauntletMode },
+  settings: { difficulty, setDifficulty },
   step,
   pick,
   onPlay,
 }: {
   enabled: boolean;
   /** The active card. */
-  active: SoloCard;
+  active: AnyMinigame;
   /** How many cards there are. */
   count: number;
   settings: SoloSettings;
@@ -49,7 +48,7 @@ export function useCardKeys({
       ? undefined
       : cardArrowMove(e.key, {
           desktop: window.matchMedia(DESKTOP_QUERY).matches,
-          usesDifficulty: active.id === GAUNTLET_ID || active.usesDifficulty,
+          usesDifficulty: active.usesDifficulty,
         });
     const n = numberKey(e, count);
 
@@ -58,14 +57,6 @@ export function useCardKeys({
 
       if ("card" in move) {
         step(move.card);
-      } else if (active.id === GAUNTLET_ID) {
-        // Gauntlet's mode switch takes the difficulty's keys; stops at its ends.
-        const i = GAUNTLET_MODES.indexOf(gauntletMode) + move.difficulty;
-        const mode = i >= 0 ? GAUNTLET_MODES.at(i) : undefined;
-
-        if (mode) {
-          setGauntletMode(mode);
-        }
       } else {
         // Stops at the switch's ends.
         const i = DIFFICULTIES.indexOf(difficulty) + move.difficulty;

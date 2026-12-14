@@ -9,7 +9,6 @@ import type { ReactNode } from "react";
 import { AccountIcon } from "../../components/icons/AccountIcon";
 import { FlameIcon } from "../../components/icons/FlameIcon";
 import { LanguageIcon } from "../../components/icons/LanguageIcon";
-import { PodiumIcon } from "../../components/icons/PodiumIcon";
 import { MenuItem } from "../../components/ui/Menu";
 import { LinkedTick } from "./LinkedTick";
 
@@ -39,19 +38,6 @@ function LinkRow({
         <span aria-hidden="true">&gt;</span>
       </Link>
     </MenuItem>
-  );
-}
-
-/** LEADERBOARD: the Gauntlet leaderboards. */
-export function LeaderboardRow() {
-  const t = useTranslations();
-
-  return (
-    <LinkRow
-      href="/leaderboard"
-      icon={<PodiumIcon className={a.podiumIcon} />}
-      name={t("nav.leaderboard")}
-    />
   );
 }
 

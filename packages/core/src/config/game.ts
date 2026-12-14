@@ -15,8 +15,6 @@ export const SETTING_KEYS = {
   direction: "word-duel:direction",
   /** Sound effects on or off (ADR 0016). */
   sound: "word-duel:sound",
-  /** The Gauntlet mode last picked: NORMAL or ULTRA. */
-  gauntletMode: "word-duel:gauntlet-mode",
   /** Typing race's text: WORDS or SENTENCES. */
   raceText: "word-duel:race-text",
   /** Listening's text, WORDS or SENTENCES, kept apart from Typing race's. */
@@ -60,54 +58,44 @@ export const FUSE_TICK_FROM = 5;
 /**
  * Each minigame's fuse, fitted to how long its rounds take to answer:
  * `soloStartMs` starts a solo duel (one `RULES.fuseStepMs` shorter each
- * stage), and is a Gauntlet round's at Easy; `gauntletMs` is a Gauntlet
- * round's at Normal and Difficult (shortening on through Difficult, see
- * `GAUNTLET.hardStepMs`); and neither goes below `floorMs`. Matching
+ * stage), never going below `floorMs`. Matching
  * pairs' times are per pair: its board's one fuse is worked out from them
  * (`boardFuseMs`).
  */
 export const FUSE = {
   "word-strike": {
     soloStartMs: 9_000,
-    gauntletMs: { normal: 8_000, hard: 7_000 },
     floorMs: 4_000,
   },
   "gap-guard": {
     soloStartMs: 10_000,
-    gauntletMs: { normal: 9_000, hard: 8_000 },
     floorMs: 5_000,
   },
   "multiple-choice": {
     soloStartMs: 7_000,
-    gauntletMs: { normal: 6_000, hard: 5_000 },
     floorMs: 3_000,
   },
   "matching-pairs": {
     soloStartMs: 10_000,
-    gauntletMs: { normal: 9_000, hard: 8_000 },
     floorMs: 4_000,
   },
   "sentence-building": {
     soloStartMs: 15_000,
-    gauntletMs: { normal: 13_000, hard: 11_000 },
     floorMs: 8_000,
   },
   listening: {
     soloStartMs: 11_000,
-    gauntletMs: { normal: 10_000, hard: 9_000 },
     floorMs: 5_000,
   },
-  // Hear it, then type its digits. The Gauntlet never deals Numbers; its fuses are kept only to fill the record.
+  // Hear it, then type its digits.
   numbers: {
     soloStartMs: 12_000,
-    gauntletMs: { normal: 11_000, hard: 10_000 },
     floorMs: 6_000,
   },
 } as const satisfies Record<
   RoundMinigameId,
   {
     soloStartMs: number;
-    gauntletMs: Record<"normal" | "hard", number>;
     floorMs: number;
   }
 >;
@@ -163,29 +151,6 @@ export const DIFFICULTIES = ["easy", "normal", "hard"] as const;
 export const DEFAULT_DIFFICULTY = "normal";
 export const MAX_TIER = { easy: 1, normal: 2, hard: 3 } as const;
 
-/** Gauntlet's modes in switch order: NORMAL first, the one a first visit gets. */
-export const GAUNTLET_MODES = ["normal", "ultra"] as const;
-
-/**
- * Gauntlet runs: a random minigame each round until the hearts run out.
- * Everyone climbs the same difficulty ladder in the same direction, at the same
- * fuse for each round, so runs compare fairly.
- */
-export const GAUNTLET = {
-  /** Hearts a run starts with; none come back. */
-  hearts: { normal: 3, ultra: 1 },
-  /** Rounds played at Easy, and up to the end of Normal; Difficult after that. */
-  easyRounds: 10,
-  normalRounds: 20,
-  /** Through Difficult, each game's fuse (`FUSE`) shortens by this much every this many rounds, down to its floor. */
-  hardStepMs: 500,
-  hardStepRounds: 10,
-  /** How long a round's start band (its number and game) shows before the round. */
-  introMs: 1_300,
-  /** Every round asks this way: Word Strike's solo default. */
-  direction: "toTarget",
-} as const;
-
 /** Typing race runs. */
 export const RACE = {
   /** One clock for the whole run, the same at every difficulty, so WPM compares between runs. */
@@ -215,8 +180,12 @@ export const MATCH = {
 export const LISTENING = {
   /** With no voice reported by then, the browser has none and the Listening card stays away. */
   voicesWaitMs: 1000,
-  /** The fuse starts by then if the browser never reports the first saying finished. */
-  firstSayingMaxMs: 2000,
+  /**
+   * The fuse starts by then if the device never reports the first saying
+   * finished: long enough for the longest pack sentence (about 4.5 s at the
+   * voice's own rate), so a sentence is said once before its fuse runs.
+   */
+  firstSayingMaxMs: 6000,
   /** SLOWER's speech rate (SpeechSynthesis `rate`, 1 is the voice's own). */
   slowerRate: 0.7,
 } as const;
