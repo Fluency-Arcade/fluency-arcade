@@ -100,7 +100,9 @@ export function LanguageStep({
 
     // The pack already chosen: back to the hub the router keeps, with no
     // server call, since setting the cookie in an action would clear it (#471).
-    if (value === chosen) {
+    // Only on `/language`: at `/` no pack is chosen yet, and the one picked at
+    // first is only the default, so CONTINUE must set the cookie (#769).
+    if (withBack && value === chosen) {
       router.push("/");
 
       return;
