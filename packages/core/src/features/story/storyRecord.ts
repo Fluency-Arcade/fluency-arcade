@@ -29,9 +29,7 @@ export const isStoryGameId = (id: string): id is StoryGameId =>
   Object.values(STORY_GAME_IDS).some((s) => s === id);
 
 /** The story difficulty a kept duel's `minigameId` names; undefined for any other game. */
-export const storyDifficultyOf = (
-  minigameId: string,
-): StoryDifficulty | undefined =>
+const storyDifficultyOf = (minigameId: string): StoryDifficulty | undefined =>
   STORY_DIFFICULTIES.find((d) => STORY_GAME_IDS[d] === minigameId);
 
 /**
