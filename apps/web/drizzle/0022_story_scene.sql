@@ -1,0 +1,1 @@
+ALTER TABLE "duel" ADD COLUMN "scene_id" text;

@@ -155,6 +155,13 @@
       "when": 1797252920467,
       "tag": "0021_remove_multiplayer",
       "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1797261296032,
+      "tag": "0022_story_scene",
+      "breakpoints": true
     }
   ]
 }

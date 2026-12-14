@@ -1,13 +1,13 @@
-import {
-  type DailySquare,
-  dailySquares,
-} from "@fluency-arcade/core/features/daily/daily";
 import type { DuelState } from "@fluency-arcade/core/game/duel";
+import {
+  type ProgressSquare,
+  progressSquares,
+} from "@fluency-arcade/core/game/progressSquares";
 import { useTranslations } from "next-intl";
 
 import styles from "./daily.module.css";
 
-const SQUARE_CLASS: Record<DailySquare, string | undefined> = {
+const SQUARE_CLASS: Record<ProgressSquare, string | undefined> = {
   right: styles.right,
   missed: styles.missed,
   now: styles.now,
@@ -19,7 +19,7 @@ function DailySquares({
   squares,
   label,
 }: {
-  squares: DailySquare[];
+  squares: ProgressSquare[];
   label: string;
 }) {
   return (
@@ -36,7 +36,7 @@ function DailySquares({
 export function DailyProgress({ state }: { state: DuelState }) {
   const t = useTranslations();
 
-  const squares = dailySquares(state);
+  const squares = progressSquares(state);
 
   return (
     <DailySquares

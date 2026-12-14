@@ -23,6 +23,8 @@ export const SETTING_KEYS = {
   listeningText: "word-duel:listening-text",
   /** Study mode's direction switch (#764), apart from the minigames' direction. */
   studyDirection: "word-duel:study-direction",
+  /** Story mode's difficulty, the one last picked on a scene page (#594). */
+  storyDifficulty: "word-duel:story-difficulty",
 } as const;
 
 /** Solo duel rules. */
@@ -367,3 +369,28 @@ export const STUDY = {
 
 /** The minigame id a flashcard session's duel is kept under: study mode, not a minigame (#764). */
 export const FLASHCARDS_ID = "flashcards" as const;
+
+/** Story mode's difficulties (#594): Easy builds each YOU line from tiles, Medium fills its gap, Hard types it. */
+export const STORY_DIFFICULTIES = ["easy", "medium", "hard"] as const;
+
+/** The minigame id a story game's duel is kept under: one per difficulty, with `mode` story and its scene (#594). */
+export const STORY_GAME_IDS = {
+  easy: "story-easy",
+  medium: "story-medium",
+  hard: "story-hard",
+} as const satisfies Record<(typeof STORY_DIFFICULTIES)[number], string>;
+
+/** Story mode's options at Medium: the gap's word and three others of the scene. */
+export const STORY_OPTIONS = 4;
+
+/** Story mode's LISTEN (#594): how lines are said one after another. */
+export const STORY_LISTEN = {
+  /** The quiet between one line ending and the next starting. */
+  lineGapMs: 700,
+  /**
+   * A line the browser never reports finished (no voice, or speech muted)
+   * goes on after this long, plus `perCharMs` for each of its characters.
+   */
+  sayingMaxMs: 1_500,
+  perCharMs: 150,
+} as const;

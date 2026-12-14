@@ -46,7 +46,9 @@ export function FlashcardSession({
     state.ratings.filter((r) => r.rating !== "again").map((r) => r.itemId),
   ).size;
   const shown = Math.min(done + 1, total);
-  const setName = t(`study.sets.${run.set}`);
+  const setName = run.scene
+    ? run.scene.name.toUpperCase()
+    : t(`study.sets.${run.set}`);
   const itemId = state.queue.at(0);
   const card = run.cards.find((x) => x.itemId === itemId);
   const item = itemId === undefined ? undefined : findItem(run.pack, itemId);

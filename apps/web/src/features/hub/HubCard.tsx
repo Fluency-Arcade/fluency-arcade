@@ -10,8 +10,8 @@ export interface CardFace {
   icon: ReactNode;
 }
 
-/** A card's insides, the same whether the card is a link or locked. */
-function HubCardFace({ icon, name, line }: CardFace) {
+/** A card's insides, the same whether the card is a link, locked or waiting. */
+export function HubCardFace({ icon, name, line }: CardFace) {
   return (
     <>
       {icon}

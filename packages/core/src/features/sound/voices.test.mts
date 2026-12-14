@@ -6,7 +6,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { voiceFor, voiceForWord, voicePair } from "./voices.ts";
+import { sceneVoices, voiceFor, voiceForWord, voicePair } from "./voices.ts";
 
 const voice = (lang: string, localService = true, name = lang) => ({
   lang,
@@ -199,5 +199,38 @@ describe("voicePair and voiceForWord", () => {
 
   it("finds none when no voice speaks the language", () => {
     assert.equal(voiceForWord([named("Daniel", "en-GB")], "ko", listed), null);
+  });
+});
+
+describe("sceneVoices", () => {
+  const named = (name: string) => ({ name, lang: "ko-KR", localService: true });
+  const listed = [
+    { name: "Yuna", gender: "female" as const },
+    { name: "InJoon", gender: "male" as const },
+  ];
+
+  it("gives STAFF the best female voice and YOU the best male one", () => {
+    const pair = sceneVoices(
+      [named("InJoon"), named("Yuna"), named("Flo")],
+      "ko",
+      listed,
+    );
+
+    assert.equal(pair.staff?.name, "Yuna");
+    assert.equal(pair.you?.name, "InJoon");
+  });
+
+  it("gives YOU another voice of the language when the pack lists one side only", () => {
+    const pair = sceneVoices([named("Yuna"), named("Sora")], "ko", listed);
+
+    assert.equal(pair.staff?.name, "Yuna");
+    assert.equal(pair.you?.name, "Sora");
+  });
+
+  it("gives both the one voice there is", () => {
+    const pair = sceneVoices([named("Yuna")], "ko", listed);
+
+    assert.equal(pair.staff?.name, "Yuna");
+    assert.equal(pair.you?.name, "Yuna");
   });
 });

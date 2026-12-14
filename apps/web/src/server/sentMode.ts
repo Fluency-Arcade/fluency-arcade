@@ -4,7 +4,8 @@
  */
 import type { DUEL_MODES } from "./schema.ts";
 
-/** A solo duel. */
+/** A solo duel, or a story game (#594). */
 export const SENT_MODES = [
   "solo",
+  "story",
 ] as const satisfies readonly (typeof DUEL_MODES)[number][];

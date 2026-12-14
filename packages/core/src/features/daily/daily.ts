@@ -55,30 +55,6 @@ export function secondsUntilNextDay(now: Date): number {
   return Math.ceil(msUntilNextDay(now) / 1000);
 }
 
-/** One square of a daily challenge's progress: an item right, missed, being asked, or still to come. */
-export type DailySquare = "right" | "missed" | "now" | "toCome";
-
-/**
- * A daily challenge's progress, one square per item. A square fills as soon
- * as its round is resolved; the next is "now" only once it is asked or about
- * to be (the ready screen, the countdown), never during a band or at the end.
- */
-export function dailySquares(
-  state: Pick<DuelState, "dailyTotal" | "rounds" | "phase">,
-): DailySquare[] {
-  const asking = state.phase !== "resolving" && state.phase !== "gameOver";
-
-  return Array.from({ length: state.dailyTotal ?? 0 }, (_, i) => {
-    const played = state.rounds.at(i);
-
-    if (played) {
-      return played.reason === "correct" ? "right" : "missed";
-    }
-
-    return asking && i === state.rounds.length ? "now" : "toCome";
-  });
-}
-
 /**
  * The number of the daily item on screen, 1 to the set's size: the one
  * being asked, or the one just answered while its band shows and at the end.

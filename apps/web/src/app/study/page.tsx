@@ -1,3 +1,5 @@
+import { sceneWordIds } from "@fluency-arcade/core/features/story/scenes";
+import { loadScenes } from "@fluency-arcade/core/packs/index";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
@@ -8,6 +10,7 @@ import { shownPackId } from "@/features/language/packCookie";
 import { readChosenPack } from "@/features/language/server/chosenPack";
 import { loadStudyShelf } from "@/features/study/server/data/studyShelf";
 import { ShelfSkeleton } from "@/features/study/ShelfSkeleton";
+import type { StudyScene } from "@/features/study/studyDealing";
 import { StudyScreen } from "@/features/study/StudyScreen";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -25,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * skeleton; the screen streams in once the chosen pack, the account and
  * its decks are read (ADR 0018).
  */
-export default function StudyPage() {
+export default function StudyPage({ searchParams }: PageProps<"/study">) {
   return (
     <Suspense
       fallback={
@@ -35,17 +38,35 @@ export default function StudyPage() {
       }
     >
       <InScreen>
-        <Shelf />
+        <Shelf searchParams={searchParams} />
       </InScreen>
     </Suspense>
   );
 }
 
-async function Shelf() {
+async function Shelf({
+  searchParams,
+}: Pick<PageProps<"/study">, "searchParams">) {
   // Before a language is chosen study mode, like the top bar, shows the default pack.
   const packId = shownPackId(await readChosenPack());
+  const [shelf, scene] = await Promise.all([
+    readShelf(packId),
+    studyScene(packId, (await searchParams).scene),
+  ]);
 
-  return <StudyScreen shelf={await readShelf(packId)} />;
+  return <StudyScreen shelf={shelf} scene={scene} />;
+}
+
+/** A story mode scene's STUDY step (`?scene=`): the pack's scene, if it has that one. */
+async function studyScene(
+  packId: string,
+  sceneId: string | string[] | undefined,
+): Promise<StudyScene | null> {
+  const scene = (await loadScenes(packId)).find((s) => s.id === sceneId);
+
+  return scene
+    ? { id: scene.id, name: scene.name, words: sceneWordIds(scene).length }
+    : null;
 }
 
 async function readShelf(packId: string) {

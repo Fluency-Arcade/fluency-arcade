@@ -25,6 +25,7 @@ import type {
   PackMeta,
   PackShell,
   PhraseItem,
+  Scene,
   WordItem,
 } from "./types.ts";
 import zhEnFeedback from "./zh-en/feedback.json" with { type: "json" };
@@ -46,6 +47,8 @@ import zhEnMeta from "./zh-en/meta.json" with { type: "json" };
 type PackEntry = {
   shell: PackShell;
   loadContent: () => Promise<PackContent>;
+  /** Story mode's scenes (`<id>/scenes.json`, #594); a pack without any has none. */
+  loadScenes?: () => Promise<Scene[]>;
   hidden?: true;
 };
 
@@ -57,6 +60,9 @@ const PACKS: Record<string, PackEntry> = {
       matching: koEnMatching as MatchingSettings,
     },
     loadContent: async () => (await import("./ko-en/content.ts")).content,
+    loadScenes: async () =>
+      (await import("./ko-en/scenes.json", { with: { type: "json" } }))
+        .default as Scene[],
   },
   "es-en": {
     shell: {
@@ -132,6 +138,11 @@ function packEntry(id: string): PackEntry {
   }
 
   return entry;
+}
+
+/** The pack's story mode scenes, in order; none for a pack without any. Throws for an unknown id. */
+export async function loadScenes(id: string): Promise<Scene[]> {
+  return (await packEntry(id).loadScenes?.()) ?? [];
 }
 
 /** The pack's shell, there at once. Throws for an unknown id. */

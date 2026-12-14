@@ -297,6 +297,45 @@ export const languagePackSchema = z.strictObject({
   matching: matchingSettingsSchema,
 });
 
+/** The pixel icons a scene can show; the apps draw each one. */
+export const SCENE_ICONS = ["cup", "train", "apple", "bus", "bowl"] as const;
+
+/** One item a scene line uses, and the form it takes in the line when that isn't its target word ("주세요" for 주다). */
+const sceneItemSchema = z.strictObject({
+  id: entryId,
+  form: text.optional(),
+});
+
+/**
+ * A pack's optional scenes (`scenes.json`, story mode, #594): short spoken
+ * scenes played line by line. Its checks beyond shape are `sceneProblems` in
+ * `../features/story/scenes.ts`.
+ */
+export const scenesSchema = z.array(
+  z.strictObject({
+    id: entryId,
+    /** The scene's name in the base language, e.g. "At the café". */
+    name: text,
+    /** The scene's name in the target language, e.g. "카페에서". */
+    target: text,
+    icon: z.enum(SCENE_ICONS),
+    lines: z
+      .array(
+        z.strictObject({
+          /** STAFF lines are heard; the player plays the YOU lines. */
+          speaker: z.enum(["staff", "you"]),
+          target: text,
+          base: text,
+          /** Other ways of typing a YOU line that are also right at Hard. */
+          accepted: z.array(text).optional(),
+          /** The pack items the line uses, in the order they appear. */
+          items: z.array(sceneItemSchema),
+        }),
+      )
+      .min(1),
+  }),
+);
+
 /**
  * A pack's optional word notes (`notes.json`): Stik's second sentence about a
  * word the player keeps missing. Server only, never in the pack shell; the

@@ -43,8 +43,8 @@ export const OUTCOMES = [
   "wrong",
   "timeout",
 ] as const satisfies readonly Reason[];
-/** How an account's recorded game was played: on its own (solo, daily, practice, Gauntlet), or against a bot (bot games were removed in #525; their old rows still read). */
-export const DUEL_MODES = ["solo", "bot"] as const;
+/** How an account's recorded game was played: on its own (solo, daily, practice, Gauntlet), against a bot (bot games were removed in #525; their old rows still read), or a story game (#594). */
+export const DUEL_MODES = ["solo", "bot", "story"] as const;
 
 const createdAt = () => timestamp("created_at").notNull().defaultNow();
 const updatedAt = () =>
@@ -180,6 +180,8 @@ export const duel = pgTable(
     rounds: integer("rounds").notNull(),
     startedAt: timestamp("started_at").notNull(),
     endedAt: timestamp("ended_at").notNull(),
+    /** A story game's scene (mode `story`, #594); null for every other duel. */
+    sceneId: text("scene_id"),
   },
   (t) => [index("duel_user_id_ended_at_idx").on(t.userId, t.endedAt)],
 );

@@ -14,18 +14,25 @@
  * - `meta.json` has a flag, every rectangle on its 24 × 16 grid, and Numbers'
  *   words for plus and minus and its currency are well formed when present;
  * - an optional `notes.json` passes `noteProblems` (`src/packs/notes.ts`); the
- *   web app's tests check it has a loader there.
+ *   web app's tests check it has a loader there;
+ * - an optional `scenes.json` (story mode) passes `sceneProblems`
+ *   (`src/features/story/scenes.ts`), and the registry loads it.
  *
  *   pnpm check:packs
  */
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
+import { sceneProblems } from "../src/features/story/scenes.ts";
 import { sentenceProblems } from "../src/game/minigames/sentence-building/sentenceBuildingRounds.ts";
 import { normalizeAnswer, withoutClarifier } from "../src/lib/matching.ts";
-import { askableWords, packItems } from "../src/packs/index.ts";
+import { askableWords, loadScenes, packItems } from "../src/packs/index.ts";
 import { noteProblems } from "../src/packs/notes.ts";
-import { languagePackSchema, wordNotesSchema } from "../src/packs/schema.ts";
+import {
+  languagePackSchema,
+  scenesSchema,
+  wordNotesSchema,
+} from "../src/packs/schema.ts";
 import type { WordItem } from "../src/packs/types.ts";
 import { PACKS_DIR, readJson } from "./packJson.mts";
 
@@ -190,9 +197,31 @@ for (const dir of readdirSync(PACKS_DIR, { withFileTypes: true }).filter((d) =>
     }
   }
 
+  const scenesPath = join(PACKS_DIR, name, "scenes.json");
+  const scenes = existsSync(scenesPath)
+    ? scenesSchema.safeParse(readJson(scenesPath))
+    : null;
+
+  if (scenes && !scenes.success) {
+    for (const issue of scenes.error.issues) {
+      fail(name, `scenes.json ${issue.path.join(" ")}: ${issue.message}`);
+    }
+  } else if (scenes) {
+    for (const problem of sceneProblems(scenes.data, [
+      ...pack.words,
+      ...pack.grammar,
+    ])) {
+      fail(name, problem);
+    }
+
+    if ((await loadScenes(name)).length !== scenes.data.length) {
+      fail(name, "scenes.json has no loader in src/packs/index.ts");
+    }
+  }
+
   if (failures === 0) {
     console.log(
-      `✓ ${name}: ${pack.words.length} words, ${pack.grammar.length} grammar items, ${pack.phrases.length} phrases, ${pack.gaps.length} gaps, ${notes?.data?.length ?? 0} notes`,
+      `✓ ${name}: ${pack.words.length} words, ${pack.grammar.length} grammar items, ${pack.phrases.length} phrases, ${pack.gaps.length} gaps, ${notes?.data?.length ?? 0} notes, ${scenes?.data?.length ?? 0} scenes`,
     );
   }
 }

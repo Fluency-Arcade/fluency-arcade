@@ -144,3 +144,25 @@ export function voiceForWord<V extends VoiceLike>(
 
   return female ?? male ?? voiceFor(voices, code, preferred);
 }
+
+/**
+ * Story mode's two speakers (#594), kept for the whole scene: STAFF says its
+ * lines in the best female voice and YOU in the best male one; with one
+ * side missing the other is the next best voice of the language, and with
+ * one voice in all both share it. Null for both when none speaks it.
+ */
+export function sceneVoices<V extends VoiceLike>(
+  voices: readonly V[],
+  code: string,
+  preferred: readonly PreferredVoice[],
+): { staff: V | null; you: V | null } {
+  const { female, male } = voicePair(voices, code, preferred);
+  const ranked = rankedVoices(voices, code, preferred);
+  const staff = female ?? male ?? ranked.at(0) ?? null;
+  const you =
+    (female && male) ??
+    ranked.find((v) => staff && baseName(v) !== baseName(staff)) ??
+    staff;
+
+  return { staff, you };
+}
