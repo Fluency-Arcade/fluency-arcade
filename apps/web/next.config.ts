@@ -8,10 +8,6 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   // The shared game rules, packs and interface text ship as TypeScript source (ADR 0025).
   transpilePackages: ["@fluency-arcade/core"],
-  // The Study page was removed (#434): old links and search results land on the Wordbook.
-  redirects() {
-    return [{ source: "/study", destination: "/wordbook", permanent: true }];
-  },
 };
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");

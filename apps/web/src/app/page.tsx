@@ -60,7 +60,6 @@ async function Entry() {
   return (
     <ScreenProvider {...screen}>
       <HubScreen
-        packId={packId}
         hasDaily={hasDaily}
         hub={hub}
         brand={<Brand place="topBar" />}

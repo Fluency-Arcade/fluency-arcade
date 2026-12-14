@@ -96,12 +96,18 @@ async function backToHub(page: Page) {
   await expect(page).toHaveURL("/");
 }
 
-/** STUDY on the hub, to the Wordbook, once its rows have hydrated. */
+/** STUDY on the hub, then study mode's WORDBOOK, once its rows have hydrated. */
 async function study(page: Page) {
   const link = page.getByRole("link", { name: new RegExp(en.nav.study) });
 
   await expectHydrated(link);
   await link.click();
+  await expect(page).toHaveURL("/study");
+
+  const wordbook = page.getByRole("link", { name: en.study.wordbook });
+
+  await expectHydrated(wordbook);
+  await wordbook.click();
   await expect(page).toHaveURL("/wordbook");
   await wordbookReady(page);
 }
