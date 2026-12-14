@@ -189,25 +189,43 @@ async function numberDigits(page: Page): Promise<string> {
   return pad(Number(day)) + pad(months.indexOf(month) + 1);
 }
 
-test("Numbers", async ({ page }) => {
-  const boxes = page.getByRole("main").getByRole("textbox");
+/**
+ * Each kind of Numbers round, dealt for sure: every random pick is `random`,
+ * and a pack with sums and prices picks its kind from TIME, DATE, SUM and
+ * PRICE in that order.
+ */
+for (const [kind, random] of [
+  ["time", 0.1],
+  ["date", 0.3],
+  ["sum", 0.6],
+  ["price", 0.9],
+] as const) {
+  test(`Numbers: ${kind}`, async ({ page }) => {
+    const boxes = page.getByRole("main").getByRole("textbox");
 
-  await startDuel(page, en.modes.numbers);
-  await expect(boxes).toBeEditable();
-  await boxes.fill(await numberDigits(page));
-  await boxes.press("Enter");
-  await expect(band(page, en.numbers.right)).toBeVisible();
-  await expect(stageBar(page, 1)).toBeVisible();
+    await page.addInitScript((r) => {
+      Math.random = () => r;
+    }, random);
+    await startDuel(page, en.modes.numbers);
+    await expect(
+      page.getByText(en.numbers.kinds[kind], { exact: true }),
+    ).toBeVisible();
+    await expect(boxes).toBeEditable();
+    await boxes.fill(await numberDigits(page));
+    await boxes.press("Enter");
+    await expect(band(page, en.numbers.right)).toBeVisible();
+    await expect(stageBar(page, 1)).toBeVisible();
 
-  // No time or date is written 99:99, no sum makes 9999 and no price in euros costs it.
-  await expect(boxes).toBeEditable();
-  await boxes.fill("9999");
-  await boxes.press("Enter");
-  await expect(
-    band(page, t("numbers.wrong", { answer: "" }).trim()),
-  ).toBeVisible();
-  await finish(page);
-});
+    // No time or date is written 99:99, no sum makes 9999 and no price in euros costs it.
+    await expect(boxes).toBeEditable();
+    await boxes.fill("9999");
+    await boxes.press("Enter");
+    await expect(
+      band(page, t("numbers.wrong", { answer: "" }).trim()),
+    ).toBeVisible();
+    await finish(page);
+  });
+}
 
 test("Sentence building", async ({ page }) => {
   const tiles = page.getByRole("group", { name: en.sentence.tileRow });
