@@ -3823,5 +3823,145 @@
     "answer": "avons",
     "options": ["avons", "sommes", "ai"],
     "orders": ["Nous avons mangé une salade hier."]
+  },
+  {
+    "id": "gap.i-have-sore-throat",
+    "kind": "gap",
+    "tests": "grammar.avoir",
+    "sentence": "J'___ mal à la gorge.",
+    "translation": "I have a sore throat.",
+    "answer": "ai",
+    "options": ["ai", "as", "a"]
+  },
+  {
+    "id": "gap.brother-has-cold",
+    "kind": "gap",
+    "tests": "grammar.avoir",
+    "sentence": "Mon frère ___ un rhume.",
+    "translation": "My brother has a cold.",
+    "answer": "a",
+    "options": ["a", "as", "ont"]
+  },
+  {
+    "id": "gap.new-rug-living-room",
+    "kind": "gap",
+    "tests": "grammar.avoir",
+    "sentence": "Nous ___ un nouveau tapis dans le salon.",
+    "translation": "We have a new rug in the living room.",
+    "answer": "avons",
+    "options": ["avons", "avez", "ont"],
+    "orders": ["Dans le salon nous avons un nouveau tapis."]
+  },
+  {
+    "id": "gap.do-you-have-bike",
+    "kind": "gap",
+    "tests": "grammar.avoir",
+    "sentence": "Vous ___ un vélo ?",
+    "translation": "Do you have a bike?",
+    "answer": "avez",
+    "options": ["avez", "avons", "ont"]
+  },
+  {
+    "id": "gap.pillows-in-cupboard",
+    "kind": "gap",
+    "tests": "grammar.etre",
+    "sentence": "Les oreillers ___ dans le placard.",
+    "translation": "The pillows are in the cupboard.",
+    "answer": "sont",
+    "options": ["sont", "est", "sommes"]
+  },
+  {
+    "id": "gap.internship-this-week",
+    "kind": "gap",
+    "tests": "grammar.etre",
+    "sentence": "Tu ___ en stage cette semaine ?",
+    "translation": "Are you on an internship this week?",
+    "answer": "es",
+    "options": ["es", "est", "suis"],
+    "orders": ["Cette semaine tu es en stage ?"]
+  },
+  {
+    "id": "gap.i-am-at-bakery",
+    "kind": "gap",
+    "tests": "grammar.etre",
+    "sentence": "Je ___ à la boulangerie.",
+    "translation": "I'm at the bakery.",
+    "answer": "suis",
+    "options": ["suis", "es", "est"]
+  },
+  {
+    "id": "gap.we-are-on-platform",
+    "kind": "gap",
+    "tests": "grammar.etre",
+    "sentence": "Nous ___ sur le quai.",
+    "translation": "We're on the platform.",
+    "answer": "sommes",
+    "options": ["sommes", "sont", "êtes"]
+  },
+  {
+    "id": "gap.selling-my-bike",
+    "kind": "gap",
+    "tests": "grammar.present-ir-re",
+    "sentence": "Je ___ mon vélo.",
+    "translation": "I'm selling my bike.",
+    "answer": "vends",
+    "options": ["vends", "vend", "vendons"]
+  },
+  {
+    "id": "gap.expecting-parcel-today",
+    "kind": "gap",
+    "tests": "grammar.present-ir-re",
+    "sentence": "Nous ___ un colis aujourd'hui.",
+    "translation": "We're expecting a parcel today.",
+    "answer": "attendons",
+    "options": ["attendons", "attendez", "attendent"],
+    "orders": ["Aujourd'hui nous attendons un colis."]
+  },
+  {
+    "id": "gap.cat-sleeps-on-blanket",
+    "kind": "gap",
+    "tests": "grammar.present-ir-re",
+    "sentence": "Le chat ___ sur la couverture.",
+    "translation": "The cat is sleeping on the blanket.",
+    "answer": "dort",
+    "options": ["dort", "dors", "dorment"]
+  },
+  {
+    "id": "gap.honey-in-tea",
+    "kind": "gap",
+    "tests": "grammar.partitive",
+    "sentence": "Je mets ___ miel dans mon thé.",
+    "translation": "I put some honey in my tea.",
+    "answer": "du",
+    "options": ["du", "de la", "de l'"],
+    "orders": ["Dans mon thé je mets du miel."]
+  },
+  {
+    "id": "gap.irons-shirts-sunday",
+    "kind": "gap",
+    "tests": "grammar.present-er",
+    "sentence": "Mon père ___ ses chemises le dimanche.",
+    "translation": "My father irons his shirts on Sundays.",
+    "answer": "repasse",
+    "options": ["repasse", "repasses", "repassent"],
+    "orders": ["Le dimanche mon père repasse ses chemises."]
+  },
+  {
+    "id": "gap.tip-for-waiter",
+    "kind": "gap",
+    "tests": "grammar.contraction",
+    "sentence": "Elle laisse un pourboire ___ serveur.",
+    "translation": "She leaves a tip for the waiter.",
+    "answer": "au",
+    "options": ["au", "aux", "à la"]
+  },
+  {
+    "id": "gap.frying-pan-very-hot",
+    "kind": "gap",
+    "tests": "grammar.demonstrative",
+    "sentence": "___ poêle est très chaude.",
+    "translation": "This frying pan is very hot.",
+    "answer": "Cette",
+    "options": ["Cette", "Ce", "Cet"]
   }
 ]

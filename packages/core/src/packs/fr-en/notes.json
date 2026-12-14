@@ -1200,5 +1200,61 @@
   {
     "itemId": "rêver.to-dream",
     "note": "Rêver is dreaming, in sleep or of a wish; un rêve is a dream."
+  },
+  {
+    "itemId": "la-librairie.bookshop",
+    "note": "A librairie sells books; a library is une bibliothèque."
+  },
+  {
+    "itemId": "le-tour.turn",
+    "note": "Le tour is a turn or a trip round; la tour is a tower."
+  },
+  {
+    "itemId": "la-pomme-de-terre.potato",
+    "note": "Literally an apple of the earth; une pomme on its own is an apple."
+  },
+  {
+    "itemId": "le-rhume.cold",
+    "note": "Un rhume is a cold you catch; froid is cold weather or things."
+  },
+  {
+    "itemId": "la-livre.pound",
+    "note": "La livre is a pound; le livre is a book."
+  },
+  {
+    "itemId": "la-mode.fashion",
+    "note": "La mode is fashion; le mode is a mode or way of doing something."
+  },
+  {
+    "itemId": "la-poêle.frying-pan",
+    "note": "La poêle is a frying pan; le poêle is a stove that heats a room."
+  },
+  {
+    "itemId": "la-casserole.saucepan",
+    "note": "A casserole is the pan itself, not a dish cooked in the oven."
+  },
+  {
+    "itemId": "le-stage.internship",
+    "note": "A stage is an internship or course; a theatre stage is la scène."
+  },
+  {
+    "itemId": "l'évier.sink",
+    "note": "L'évier is in the kitchen; a bathroom basin is le lavabo."
+  },
+  {
+    "itemId": "le-poivre.pepper",
+    "note": "Le poivre is the spice; le poivron is the vegetable."
+  },
+  {
+    "itemId": "le-poivron.pepper",
+    "note": "Le poivron is the vegetable; le poivre is the spice."
+  },
+  {
+    "itemId": "l'addition.bill",
+    "note": "L'addition is for food and drink; a bill for a service is une facture."
+  },
+  {
+    "itemId": "le-pourboire.tip",
+    "note": "From pour boire, \"for a drink\"; advice called a tip is un conseil."
   }
 ]
