@@ -7619,5 +7619,215 @@
     "target": "le renard",
     "base": ["fox"],
     "tier": 3
+  },
+  {
+    "id": "le-sucre.sugar",
+    "kind": "word",
+    "target": "le sucre",
+    "base": ["sugar"],
+    "tier": 1
+  },
+  {
+    "id": "le-vélo.bike",
+    "kind": "word",
+    "target": "le vélo",
+    "base": ["bike", "bicycle"],
+    "tier": 1
+  },
+  {
+    "id": "le-billet.ticket",
+    "kind": "word",
+    "target": "le billet",
+    "base": ["ticket (train, show)", "banknote"],
+    "tier": 1
+  },
+  {
+    "id": "la-librairie.bookshop",
+    "kind": "word",
+    "target": "la librairie",
+    "base": ["bookshop", "bookstore"],
+    "tier": 2
+  },
+  {
+    "id": "la-boulangerie.bakery",
+    "kind": "word",
+    "target": "la boulangerie",
+    "base": ["bakery", "baker's"],
+    "tier": 2
+  },
+  {
+    "id": "le-tour.turn",
+    "kind": "word",
+    "target": "le tour",
+    "base": ["turn (a go)", "lap", "trip round"],
+    "tier": 2
+  },
+  {
+    "id": "la-pomme-de-terre.potato",
+    "kind": "word",
+    "target": "la pomme de terre",
+    "base": ["potato"],
+    "tier": 2
+  },
+  {
+    "id": "la-gorge.throat",
+    "kind": "word",
+    "target": "la gorge",
+    "base": ["throat"],
+    "tier": 2
+  },
+  {
+    "id": "le-rhume.cold",
+    "kind": "word",
+    "target": "le rhume",
+    "base": ["cold (the illness)", "common cold"],
+    "tier": 2
+  },
+  {
+    "id": "la-livre.pound",
+    "kind": "word",
+    "target": "la livre",
+    "base": ["pound (money or weight)"],
+    "tier": 3
+  },
+  {
+    "id": "la-mode.fashion",
+    "kind": "word",
+    "target": "la mode",
+    "base": ["fashion"],
+    "tier": 3
+  },
+  {
+    "id": "la-poêle.frying-pan",
+    "kind": "word",
+    "target": "la poêle",
+    "base": ["frying pan", "pan (for frying)"],
+    "tier": 3
+  },
+  {
+    "id": "la-casserole.saucepan",
+    "kind": "word",
+    "target": "la casserole",
+    "base": ["saucepan"],
+    "tier": 3
+  },
+  {
+    "id": "le-stage.internship",
+    "kind": "word",
+    "target": "le stage",
+    "base": ["internship", "work placement", "training course"],
+    "tier": 3
+  },
+  {
+    "id": "l'oreiller.pillow",
+    "kind": "word",
+    "target": "l'oreiller",
+    "base": ["pillow"],
+    "tier": 3
+  },
+  {
+    "id": "la-couverture.blanket",
+    "kind": "word",
+    "target": "la couverture",
+    "base": ["blanket", "cover (of a book)"],
+    "tier": 3
+  },
+  {
+    "id": "le-rideau.curtain",
+    "kind": "word",
+    "target": "le rideau",
+    "base": ["curtain"],
+    "tier": 3
+  },
+  {
+    "id": "le-tapis.rug",
+    "kind": "word",
+    "target": "le tapis",
+    "base": ["rug", "carpet", "mat"],
+    "tier": 3
+  },
+  {
+    "id": "le-placard.cupboard",
+    "kind": "word",
+    "target": "le placard",
+    "base": ["cupboard", "closet"],
+    "tier": 3
+  },
+  {
+    "id": "le-tiroir.drawer",
+    "kind": "word",
+    "target": "le tiroir",
+    "base": ["drawer"],
+    "tier": 3
+  },
+  {
+    "id": "l'évier.sink",
+    "kind": "word",
+    "target": "l'évier",
+    "base": ["sink (kitchen)", "kitchen sink"],
+    "tier": 3
+  },
+  {
+    "id": "le-poivre.pepper",
+    "kind": "word",
+    "target": "le poivre",
+    "base": ["pepper (the spice)"],
+    "tier": 3
+  },
+  {
+    "id": "le-poivron.pepper",
+    "kind": "word",
+    "target": "le poivron",
+    "base": ["pepper (the vegetable)", "bell pepper"],
+    "tier": 3
+  },
+  {
+    "id": "l'addition.bill",
+    "kind": "word",
+    "target": "l'addition",
+    "base": ["bill (at a restaurant)", "check (at a restaurant)"],
+    "tier": 3
+  },
+  {
+    "id": "le-pourboire.tip",
+    "kind": "word",
+    "target": "le pourboire",
+    "base": ["tip (money for service)", "gratuity"],
+    "tier": 3
+  },
+  {
+    "id": "le-quai.platform",
+    "kind": "word",
+    "target": "le quai",
+    "base": ["platform (at a station)", "quay"],
+    "tier": 3
+  },
+  {
+    "id": "le-carrefour.crossroads",
+    "kind": "word",
+    "target": "le carrefour",
+    "base": ["crossroads", "junction", "intersection"],
+    "tier": 3
+  },
+  {
+    "id": "le-trottoir.pavement",
+    "kind": "word",
+    "target": "le trottoir",
+    "base": ["pavement (beside a road)", "sidewalk"],
+    "tier": 3
+  },
+  {
+    "id": "le-colis.parcel",
+    "kind": "word",
+    "target": "le colis",
+    "base": ["parcel", "package"],
+    "tier": 3
+  },
+  {
+    "id": "repasser.to-iron",
+    "kind": "word",
+    "target": "repasser",
+    "base": ["to iron"],
+    "tier": 3
   }
 ]
