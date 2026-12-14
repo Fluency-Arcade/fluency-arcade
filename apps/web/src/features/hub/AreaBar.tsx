@@ -63,8 +63,8 @@ function screens(t: Translator) {
  * the screen's title strip in its colour beside it, the sound button and
  * the account. BACK goes to the hub, or to the doors page that opens the
  * screen: Single player's for the minigames area, the Wordbook for its
- * Progress page; a story mode `scene`'s page names its scene in the strip
- * and goes back where it says. Escape goes back too, unless a menu or dialog is open (it
+ * Progress page; a story mode `scene`'s page names its scene in the strip,
+ * and it or study mode opened from a scene goes back where `scene` says. Escape goes back too, unless a menu or dialog is open (it
  * closes that instead) or the player is typing.
  */
 export async function AreaBar({
@@ -73,14 +73,14 @@ export async function AreaBar({
   account,
 }: {
   screen: BarScreen;
-  /** A story mode scene's page (#594): the scene's name, in story mode's strip, and where BACK goes. */
-  scene?: { name: string; back: string };
+  /** Opened from a story mode scene (#594): where BACK goes, and on the scene's own pages its name, in story mode's strip. */
+  scene?: { name?: string; back: string };
   /** The `AccountCorner`; undefined in a page's fallback, before the account is read; null on a page that reads no account. */
   account?: ReactNode;
 }) {
   const t = await getTranslations();
   const shown = screens(t)[screen];
-  const { name, strip } = scene ? { ...shown, name: scene.name } : shown;
+  const { name, strip } = scene?.name ? { ...shown, name: scene.name } : shown;
   const back = scene
     ? scene.back
     : screen === "single"

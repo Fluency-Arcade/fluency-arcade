@@ -2,13 +2,15 @@ import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
 
 import s from "./study.module.css";
 
-/** A deck's pixel icon (board St58Kit): two stacked cards, NEW WORDS' with a mark; dim on a guest's or an empty deck. */
+/** A deck's pixel icon (board St58Kit): two stacked cards, NEW WORDS' with a mark, SCENE's in story mode's red; dim on a guest's or an empty deck. */
 export function DeckIcon({ set, lit }: { set: StudySet; lit: boolean }) {
   const front = !lit
     ? "var(--muted)"
     : set === "due"
       ? "var(--accent)"
-      : "var(--player)";
+      : set === "new"
+        ? "var(--player)"
+        : "var(--rival)";
 
   return (
     <svg

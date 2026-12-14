@@ -3,6 +3,7 @@ import {
   DIRECTIONS,
   STUDY,
 } from "@fluency-arcade/core/config/game";
+import { sceneWordIds } from "@fluency-arcade/core/features/story/scenes";
 import {
   newWordIds,
   STUDY_SETS,
@@ -14,7 +15,11 @@ import {
   dueIdsOf,
 } from "@fluency-arcade/core/game/fsrs/dueCards";
 import { shuffle } from "@fluency-arcade/core/lib/random";
-import { isPackId, loadPack } from "@fluency-arcade/core/packs/index";
+import {
+  isPackId,
+  loadPack,
+  loadScenes,
+} from "@fluency-arcade/core/packs/index";
 import { z } from "zod";
 
 import { readWordNotes } from "../../../server/data/notes";
@@ -35,13 +40,54 @@ const dealSchema = z.strictObject({
   set: z.enum(STUDY_SETS),
   direction: z.enum(DIRECTIONS),
   difficulty: z.enum(DIFFICULTIES),
+  /** SCENE's scene. */
+  sceneId: z.string().max(64).optional(),
 });
+
+/** The ids a study set deals, before the cards are made. */
+async function dealtIds(
+  userId: string,
+  deal: z.infer<typeof dealSchema>,
+  rows: Awaited<ReturnType<typeof readAnswerRows>>,
+): Promise<string[] | null> {
+  const { packId, set, direction, difficulty, sceneId } = deal;
+
+  switch (set) {
+    case "due":
+      return dueIdsOf(dueCards(rows, new Date()), [direction]).slice(
+        0,
+        STUDY.dueSession,
+      );
+
+    case "new":
+      return shuffle(
+        newWordIds(
+          await loadPack(packId),
+          await readAnsweredIds(userId, packId),
+          difficulty,
+        ),
+      ).slice(0, STUDY.newSession);
+
+    case "scene": {
+      const scene = (await loadScenes(packId)).find((x) => x.id === sceneId);
+
+      return scene ? shuffle(sceneWordIds(scene)) : null;
+    }
+
+    default: {
+      const unhandled: never = set;
+
+      throw new Error(`Unknown study set ${String(unhandled)}`);
+    }
+  }
+}
 
 /**
  * A session's cards from one study set (#764): DUE deals its due cards in
  * the direction's prompt kind, most at risk first, up to `STUDY.dueSession`;
  * NEW WORDS deals `STUDY.newSession` never-answered words of the difficulty,
- * shuffled. Null for a request that doesn't read.
+ * shuffled; SCENE deals all of a scene's words, shuffled. Null for a
+ * request that doesn't read.
  */
 export async function readStudyDeal(
   userId: string,
@@ -53,24 +99,17 @@ export async function readStudyDeal(
     return null;
   }
 
-  const { packId, set, direction, difficulty } = parsed.data;
+  const { packId, direction } = parsed.data;
   const [rows, notes] = await Promise.all([
     readAnswerRows(userId, packId),
     readWordNotes(packId),
   ]);
-  const ids =
-    set === "due"
-      ? dueIdsOf(dueCards(rows, new Date()), [direction]).slice(
-          0,
-          STUDY.dueSession,
-        )
-      : shuffle(
-          newWordIds(
-            await loadPack(packId),
-            await readAnsweredIds(userId, packId),
-            difficulty,
-          ),
-        ).slice(0, STUDY.newSession);
+  const ids = await dealtIds(userId, parsed.data, rows);
+
+  if (!ids) {
+    return null;
+  }
+
   const byCard = Map.groupBy(
     rows.filter((r) => r.promptKind === direction),
     (r) => r.itemId,
