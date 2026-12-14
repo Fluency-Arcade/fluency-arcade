@@ -119,5 +119,18 @@
     }
   ],
   "numbers": { "plus": "더하기", "minus": "빼기" },
-  "currency": "KRW"
+  "currency": "KRW",
+  "counters": {
+    "said": "{word} {count}",
+    "items": [
+      { "itemId": "사과.apple", "counter": "개" },
+      { "itemId": "가방.bag", "counter": "개" },
+      { "itemId": "사람.person", "counter": "명" },
+      { "itemId": "친구.friend", "counter": "명" },
+      { "itemId": "아이.child", "counter": "살" },
+      { "itemId": "고양이.cat", "counter": "마리" },
+      { "itemId": "강아지.puppy", "counter": "마리" },
+      { "itemId": "책.book", "counter": "권" }
+    ]
+  }
 }

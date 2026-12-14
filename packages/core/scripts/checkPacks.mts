@@ -12,7 +12,9 @@
  *   with different senses, both name their sense; the same for target words
  *   ("bat" next to "bat (animal)");
  * - `meta.json` has a flag, every rectangle on its 24 × 16 grid, and Numbers'
- *   words for plus and minus and its currency are well formed when present;
+ *   words for plus and minus and its currency are well formed when present,
+ *   and its counters pass `counterProblems`
+ *   (`src/game/minigames/numbers/counters.ts`);
  * - an optional `notes.json` passes `noteProblems` (`src/packs/notes.ts`); the
  *   web app's tests check it has a loader there;
  * - an optional `scenes.json` (story mode) passes `sceneProblems`
@@ -24,6 +26,7 @@ import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 import { sceneProblems } from "../src/features/story/scenes.ts";
+import { counterProblems } from "../src/game/minigames/numbers/counters.ts";
 import { sentenceProblems } from "../src/game/minigames/sentence-building/sentenceBuildingRounds.ts";
 import { normalizeAnswer, withoutClarifier } from "../src/lib/matching.ts";
 import { askableWords, loadScenes, packItems } from "../src/packs/index.ts";
@@ -179,6 +182,12 @@ for (const dir of readdirSync(PACKS_DIR, { withFileTypes: true }).filter((d) =>
         name,
         `words.json ${other.id}: "${other.target}" needs a clarifier, as ${w.id} is "${w.target}"`,
       );
+    }
+  }
+
+  if (pack.meta.counters) {
+    for (const problem of counterProblems(pack.meta.counters, pack.words)) {
+      fail(name, problem);
     }
   }
 
