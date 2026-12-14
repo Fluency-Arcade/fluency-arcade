@@ -10,6 +10,7 @@ import { describe, it } from "node:test";
 import { type CardRating, RATINGS } from "../../game/fsrs/cardOf.ts";
 import {
   firstRatings,
+  ratingFits,
   sessionScore,
   startSession,
   studyRecordOf,
@@ -147,6 +148,47 @@ describe("studyRecordOf", () => {
         ["correct", "good"],
         ["correct", "hard"],
       ],
+    );
+  });
+});
+
+describe("ratingFits", () => {
+  it("needs a rating on every flashcard round, with AGAIN wrong and the rest right", () => {
+    assert.equal(
+      ratingFits("flashcards", { outcome: "wrong", rating: "again" }),
+      true,
+    );
+    assert.equal(
+      ratingFits("flashcards", { outcome: "correct", rating: "hard" }),
+      true,
+    );
+    assert.equal(
+      ratingFits("flashcards", { outcome: "correct", rating: "again" }),
+      false,
+    );
+    assert.equal(
+      ratingFits("flashcards", { outcome: "wrong", rating: "good" }),
+      false,
+    );
+    assert.equal(
+      ratingFits("flashcards", { outcome: "timeout", rating: "again" }),
+      false,
+    );
+    assert.equal(
+      ratingFits("flashcards", { outcome: "correct", rating: null }),
+      false,
+    );
+  });
+
+  it("never takes a rating on a game's round", () => {
+    assert.equal(
+      ratingFits("word-strike", { outcome: "correct", rating: null }),
+      true,
+    );
+    assert.equal(ratingFits("word-strike", { outcome: "correct" }), true);
+    assert.equal(
+      ratingFits("word-strike", { outcome: "correct", rating: "good" }),
+      false,
     );
   });
 });

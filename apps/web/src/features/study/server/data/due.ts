@@ -26,6 +26,7 @@ export function readAnswerRows(
       outcome: roundResult.outcome,
       answerMs: roundResult.answerMs,
       at: roundResult.at,
+      rating: roundResult.rating,
     })
     .from(roundResult)
     .where(

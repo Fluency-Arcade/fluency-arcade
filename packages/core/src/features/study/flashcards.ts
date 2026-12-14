@@ -6,7 +6,7 @@
  */
 import { FLASHCARDS_ID, HISTORY_LIMITS, STUDY } from "../../config/game.ts";
 import type { CardRating } from "../../game/fsrs/cardOf.ts";
-import type { Direction } from "../../game/types.ts";
+import type { Direction, Reason } from "../../game/types.ts";
 
 /** One rating given: the card, the rating, the time from showing it to the flip, and when. */
 export type GivenRating = {
@@ -149,4 +149,22 @@ export function studyRecordOf(
       rating: r.rating,
     })),
   };
+}
+
+/**
+ * Whether a round's rating fits its duel, as the server checks it: every
+ * flashcard round has one, AGAIN kept as wrong and the rest as right; a
+ * game's round never has one.
+ */
+export function ratingFits(
+  minigameId: string,
+  round: { outcome: Reason; rating?: CardRating | null },
+): boolean {
+  if (minigameId !== FLASHCARDS_ID) {
+    return round.rating == null;
+  }
+
+  return round.rating == null
+    ? false
+    : round.outcome === (round.rating === "again" ? "wrong" : "correct");
 }
