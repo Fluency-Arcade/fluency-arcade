@@ -1,5 +1,5 @@
-import type { RACE_TEXTS } from "../../../config/game.ts";
 import type { Direction, PromptKind } from "../../types.ts";
+import type { RaceText } from "../typing-race/raceText.ts";
 
 /**
  * Every minigame's id and the prompt kinds it may ask. Plain data, so the
@@ -122,7 +122,7 @@ export const duelDirection = (
 export function promptKindsOf(
   minigame: MinigameId,
   direction: Direction,
-  text: (typeof RACE_TEXTS)[number] = "words",
+  text: RaceText = "words",
 ): readonly PromptKind[] {
   if (minigame === "listening") {
     return text === "sentences" ? ["gap"] : ["toBase"];
