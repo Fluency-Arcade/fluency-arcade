@@ -26,7 +26,7 @@ export function useCardKeys({
   settings: { difficulty, setDifficulty },
   step,
   pick,
-  onPlay,
+  play,
 }: {
   enabled: boolean;
   /** The active card. */
@@ -36,7 +36,8 @@ export function useCardKeys({
   settings: SoloSettings;
   step: (delta: 1 | -1) => void;
   pick: (index: number) => void;
-  onPlay: (id: string) => void;
+  /** Presses the active card's PLAY: a disabled PLAY (its pack or the Wordbook still loading) plays nothing. */
+  play: () => void;
 }) {
   const onKey = useEffectEvent((e: KeyboardEvent) => {
     const target = e.target instanceof Element ? e.target : null;
@@ -67,7 +68,7 @@ export function useCardKeys({
         }
       }
     } else if (e.key === "Enter" && !target?.closest("button, input, a")) {
-      onPlay(active.id);
+      play();
     } else if (n !== undefined) {
       pick(n - 1);
     }
