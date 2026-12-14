@@ -1,5 +1,6 @@
 "use client";
 
+import { numberKindOf } from "@fluency-arcade/core/game/minigames/numbers/numberPrompts";
 import type { NumberKind, Round } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
@@ -30,7 +31,7 @@ export function NumbersPlayArea({
   const t = useTranslations();
 
   const { round, phase, outcome, promptSpoken, rounds } = state;
-  const kind: NumberKind = round.number ?? "time";
+  const kind = numberKindOf(round);
   // The round's number, so each round is said afresh and its boxes start empty.
   const roundNo = rounds.length - (outcome ? 1 : 0);
 

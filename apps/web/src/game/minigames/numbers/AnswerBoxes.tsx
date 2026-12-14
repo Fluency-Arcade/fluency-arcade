@@ -3,13 +3,9 @@
 import {
   NUMBER_DIGITS,
   NUMBER_SEPARATOR,
+  numberKindOf,
 } from "@fluency-arcade/core/game/minigames/numbers/numberPrompts";
-import type {
-  NumberKind,
-  Outcome,
-  Phase,
-  Round,
-} from "@fluency-arcade/core/game/types";
+import type { Outcome, Phase, Round } from "@fluency-arcade/core/game/types";
 import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 
@@ -49,7 +45,7 @@ export function AnswerBoxes({
   const inputRef = useRef<HTMLInputElement>(null);
   const [typed, setTyped] = useState({ roundNo, digits: "" });
   const digits = typed.roundNo === roundNo ? typed.digits : "";
-  const kind: NumberKind = round.number ?? "time";
+  const kind = numberKindOf(round);
   const live = phase === "playing";
   const result =
     outcome && !live
@@ -72,7 +68,18 @@ export function AnswerBoxes({
     const clean = field.value.replace(/\D/g, "").slice(0, NUMBER_DIGITS);
 
     field.value = clean;
+    // Digits always go in at the end, where the outlined box is.
+    field.setSelectionRange(clean.length, clean.length);
     setTyped({ roundNo, digits: clean });
+  };
+
+  // An arrow key or a click can't move the unseen caret into the middle.
+  const keepCaretAtEnd = () => {
+    const field = inputRef.current;
+
+    if (field && field.selectionStart !== field.value.length) {
+      field.setSelectionRange(field.value.length, field.value.length);
+    }
   };
 
   const submit = () => {
@@ -90,6 +97,7 @@ export function AnswerBoxes({
           freshKey={live ? `round-${String(roundNo)}` : null}
           onEnter={submit}
           onInput={onInput}
+          onSelect={keepCaretAtEnd}
           className={styles.input}
           lang={round.answerLang.code}
           inputMode="numeric"
@@ -107,14 +115,30 @@ export function AnswerBoxes({
           ))}
         </span>
       </span>
-      <span role="status" className={g.srOnly}>
-        {result === "right"
-          ? t("numbers.right")
-          : result === "wrong"
-            ? t("numbers.wrong", { answer: round.reveal.text })
-            : ""}
-      </span>
+      <ResultLine result={result} answer={round.reveal.text} />
     </div>
+  );
+}
+
+/** The outcome for screen readers only: the boxes show it on screen. */
+function ResultLine({
+  result,
+  answer,
+}: {
+  result: "right" | "wrong" | null;
+  /** The right answer as the boxes show it, 03:45. */
+  answer: string;
+}) {
+  const t = useTranslations();
+
+  return (
+    <span role="status" className={g.srOnly}>
+      {result === "right"
+        ? t("numbers.right")
+        : result === "wrong"
+          ? t("numbers.wrong", { answer })
+          : ""}
+    </span>
   );
 }
 

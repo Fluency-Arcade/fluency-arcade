@@ -14,6 +14,7 @@ import { isRightAnswer } from "../../answer.ts";
 import {
   drawNumberPrompt,
   numberAnswer,
+  numberKindOf,
   type NumberPrompt,
   sampleNumberRound,
   shownAnswer,
@@ -183,5 +184,14 @@ describe("sampleNumberRound", () => {
       sampleNumberRound(pack, say),
     );
     assert.equal(sampleNumberRound(pack, say).number, "time");
+  });
+});
+
+describe("numberKindOf", () => {
+  it("reads a Numbers round's kind, and refuses any other round", () => {
+    const round = sampleNumberRound(pack, say);
+
+    assert.equal(numberKindOf(round), "time");
+    assert.throws(() => numberKindOf({ ...round, number: undefined }));
   });
 });

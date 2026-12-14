@@ -65,7 +65,7 @@ function SoloView({
 }) {
   const { pack: shell, content: pack, account, openSignIn } = useMenuScreen();
   // Until the pack's content has loaded, every minigame is taken to have
-  // content; Listening waits for a voice that speaks the language.
+  // content; Listening and Numbers wait for a voice that speaks the language.
   const voices = useVoices();
   const minigames = singlePlayerCards(
     pack ? minigamesFor(pack) : MINIGAMES,
