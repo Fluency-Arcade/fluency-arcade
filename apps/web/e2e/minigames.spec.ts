@@ -187,6 +187,13 @@ test("Listening's SENTENCES says a sentence, again slower, and is remembered", a
   // Remembered in this browser: a fresh visit opens Listening on SENTENCES.
   await openCard(page, en.modes.listening, en.title.play);
   await expect(sentences).toBeChecked();
+  // Typing race's switch is its own: still WORDS.
+  await openCard(page, en.modes["typing-race"], en.title.play);
+  await expect(
+    page
+      .getByRole("radiogroup", { name: en.race.textLabel })
+      .getByRole("radio", { name: en.race.texts.words }),
+  ).toBeChecked();
 });
 
 /**
