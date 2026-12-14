@@ -172,7 +172,8 @@ signedIn(
       page.getByText(t("daily.itemCount", { n: 1, total: DAILY_ITEMS })),
       page
         .getByRole("img", { name: `${en.score} 0` })
-        .locator("xpath=ancestor::div[contains(@class, '__board')][1]"),
+        // The score's box, the HUD, then the board.
+        .locator("xpath=ancestor::div[3]"),
     ]);
   },
 );
