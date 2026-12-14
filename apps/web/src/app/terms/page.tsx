@@ -26,7 +26,7 @@ export default function TermsPage() {
   );
 }
 
-/** Who runs the game, accounts, fair play and what other players see. */
+/** Who runs the game, accounts and fair play. */
 async function PlayingTerms({ mail }: { mail: ReactNode }) {
   const t = await getTranslations();
 
@@ -69,12 +69,6 @@ async function PlayingTerms({ mail }: { mail: ReactNode }) {
           its servers.
         </li>
       </ul>
-
-      <h2>Your content</h2>
-      <p>
-        Your username is shown to other players on the leaderboards. Use a name
-        you are happy for other players to see.
-      </p>
     </>
   );
 }

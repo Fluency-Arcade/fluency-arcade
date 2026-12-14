@@ -5,7 +5,6 @@ import {
 } from "@fluency-arcade/core/config/game";
 import {
   type BoardClock,
-  boardClockId,
   clockFor,
 } from "@fluency-arcade/core/game/boardClock";
 import type { DuelAction, DuelState } from "@fluency-arcade/core/game/duel";
@@ -19,8 +18,7 @@ import {
 } from "react";
 
 /**
- * A solo duel's clock, shared by every solo controller (`useDuel`,
- * `useGauntlet`): the countdown, the fuse while a round is live, Matching
+ * A solo duel's clock (`useDuel`): the countdown, the fuse while a round is live, Matching
  * pairs' animations, and holding each outcome on screen before the next
  * round or game over. `begin` runs on GO and deals the first round;
  * `advance` deals the next one.
@@ -43,10 +41,9 @@ export function useRoundClock({
   const boardClockRef = useRef<BoardClock | null>(null);
 
   // Fuse timer while a prompt is live; Listening's waits until its word has
-  // been said once, and a Gauntlet round's until its start band has shown.
+  // been said once.
   const { board } = state.round;
-  const waiting = !state.promptSpoken || state.gauntlet?.intro === true;
-  const gauntletRound = state.gauntlet?.round ?? null;
+  const waiting = !state.promptSpoken;
 
   useEffect(() => {
     if (state.phase !== "playing" || waiting) {
@@ -61,7 +58,7 @@ export function useRoundClock({
     if (board) {
       boardClockRef.current = clockFor(
         boardClockRef.current,
-        boardClockId(board.id, gauntletRound),
+        board.id,
         performance.now(),
         total,
       );
@@ -86,15 +83,7 @@ export function useRoundClock({
     }, 50);
 
     return () => window.clearInterval(id);
-  }, [
-    state.phase,
-    state.round,
-    state.fuseMs,
-    board,
-    waiting,
-    gauntletRound,
-    dispatch,
-  ]);
+  }, [state.phase, state.round, state.fuseMs, board, waiting, dispatch]);
 
   // Matching pairs: each pair's animation ends on its own time, however many are running.
   const { animating } = state;

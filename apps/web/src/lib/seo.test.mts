@@ -8,7 +8,6 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { DIFFICULTIES } from "@fluency-arcade/core/config/game";
-import { MINIGAME_PROMPT_KINDS } from "@fluency-arcade/core/game/minigames/shared/ids";
 import { en, type InterfaceText } from "@fluency-arcade/core/i18n/en";
 import { createTranslator } from "next-intl";
 
@@ -61,13 +60,12 @@ describe("seoCopy", () => {
     assert.doesNotMatch(JSON.stringify(copy), /Word Duel/);
   });
 
-  it("gives the Single player area's minigame count and names the Gauntlet", () => {
+  it("names the Single player list's games", () => {
     const copy = seoCopy("Pixel Quiz", languages, intl);
-    const count = Object.keys(MINIGAME_PROMPT_KINDS).length;
 
     assert.equal(
       copy.descriptions["/play"],
-      `Duel the CPU rival in ${count} minigames, Word Strike and Gap Guard among them, or run the Gauntlet, at ${DIFFICULTIES.length} difficulty levels.`,
+      `Play Typing race against the clock, or type the words you hear in Listening, at ${DIFFICULTIES.length} difficulty levels.`,
     );
   });
 

@@ -312,9 +312,8 @@
   background: var(--player);
 }
 
-/* The leaderboards and the account page share the lilac of the legal pages and of the leaderboards' hub card edge. */
-.areaLegal,
-.areaLeaderboard {
+/* The legal pages and the account page share the lilac. */
+.areaLegal {
   background: var(--line);
 }
 

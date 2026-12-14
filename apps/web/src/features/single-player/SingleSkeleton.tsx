@@ -5,7 +5,7 @@ import type { CSSProperties } from "react";
 
 import type { Translator } from "@/i18n/translator";
 
-import { Skeleton } from "../../components/Skeleton";
+import { Bar, Skeleton } from "../../components/Skeleton";
 import {
   DifficultySkeleton,
   DirectionSkeleton,
@@ -16,8 +16,26 @@ import { singlePlayerCards } from "./singlePlayerCards";
 import tm from "../../components/title.module.css";
 import u from "../../components/ui/ui.module.css";
 
-/** The card the area opens on after a refresh: the first minigame, after Gauntlet's card. */
-const ACTIVE = 1;
+/** The card the area opens on after a refresh: the first. */
+const ACTIVE = 0;
+
+/** Where the pack's language goes in a description: split there, since the shell doesn't know the pack yet. */
+const LANGUAGE = "\u0000";
+
+/** The first card's description, a flat block the size of a language's name where the pack's goes. */
+function Description({ t }: { t: Translator }) {
+  const [before, after] = t("minigameInfo.typing-race.description", {
+    language: LANGUAGE,
+  }).split(LANGUAGE);
+
+  return (
+    <p className={tm.description}>
+      {before}
+      <Bar width={7} />
+      {after}
+    </p>
+  );
+}
 
 /** The desktop side column: the card list, the active card pressed, and its DIFFICULTY, direction and HOW TO PLAY. */
 function SideSkeleton({ t, names }: { t: Translator; names: string[] }) {
@@ -28,7 +46,7 @@ function SideSkeleton({ t, names }: { t: Translator; names: string[] }) {
           <button
             key={name}
             type="button"
-            className={`${u.button} ${tm.minigameButton} ${i === 0 ? tm.gauntletButton : ""}`}
+            className={`${u.button} ${tm.minigameButton}`}
             aria-pressed={i === ACTIVE}
           >
             {name.toUpperCase()}
@@ -78,8 +96,8 @@ function CarouselBarSkeleton({ count }: { count: number }) {
  * `MinigameCards`' classes: on a desktop the side column's card list and the
  * active card's DIFFICULTY, direction and HOW TO PLAY beside the card; on a
  * phone or tablet SETTINGS over the peeking carousel and its dots; the
- * Credits link. The card list is Gauntlet and every minigame but Listening
- * and Numbers, which wait for the browser's voices as the real list does; the setting
+ * Credits link. The card list is every listed game but Listening and
+ * Numbers, which wait for the browser's voices as the real list does; the setting
  * the player chose isn't known yet, so no difficulty is lit.
  */
 export async function SingleSkeleton() {
@@ -90,7 +108,7 @@ export async function SingleSkeleton() {
     null,
     "",
   ).map((m) => m.id);
-  const names = [t("gauntlet.name"), ...ids.map((id) => modeName(t, id))];
+  const names = ids.map((id) => modeName(t, id));
 
   return (
     <Skeleton status={t("nav.loading")}>
@@ -112,9 +130,7 @@ export async function SingleSkeleton() {
                 <section key={name} className={`${u.panel} ${tm.card}`}>
                   <div className={tm.previewBox} />
                   <h2 className={tm.cardName}>{name.toUpperCase()}</h2>
-                  <p className={tm.description}>
-                    {t("minigameInfo.word-strike.description")}
-                  </p>
+                  <Description t={t} />
                   <button
                     type="button"
                     className={`${u.button} ${u.primary} ${tm.play}`}
@@ -136,7 +152,7 @@ export async function SingleSkeleton() {
           </div>
         </div>
 
-        <CarouselBarSkeleton count={names.length} />
+        {names.length > 1 && <CarouselBarSkeleton count={names.length} />}
 
         <button
           type="button"

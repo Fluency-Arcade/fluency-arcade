@@ -24,40 +24,6 @@ export const en = {
     numbers: "Numbers",
   } satisfies Record<MinigameId, string>,
   modesLabel: "Minigame",
-  /** Gauntlet: a random minigame every round until the hearts run out. */
-  gauntlet: {
-    name: "Gauntlet",
-    description:
-      "Round after round of random games, harder as you go. See how far you get.",
-    modeLabel: "Mode",
-    modes: { normal: "NORMAL", ultra: "ULTRA" },
-    heartsAria: "{n} hearts",
-    heartAria: "1 heart",
-    /** The card's picture: the games around a big question mark. */
-    previewAria: "A random game every round",
-    steps: [
-      "Every round is a different game, picked at random",
-      "Wrong or too slow breaks a heart. Hearts don't come back",
-      "Rounds get harder after {easy} and after {normal}",
-    ],
-    rules: [
-      "NORMAL gives you {normal} hearts; ULTRA gives you {ultra}, so one miss ends the run.",
-      "Your score is the rounds you survive. A Matching pairs board is one round.",
-    ],
-    /** The band across the board as a round starts, over the game's name. */
-    roundStart: "ROUND {n}",
-    round: "ROUND",
-    roundAria: "Round {n}",
-    /** The difficulty ladder under the HUD. */
-    ladderAria: "Difficulty: {name}",
-    survived: "{n} ROUNDS",
-    survivedOne: "1 ROUND",
-    startAgain: "START AGAIN",
-    /** Stik's game over tip, naming the game missed most this run. */
-    tipBroke:
-      "broke {n} of your {max} hearts. A few rounds of it on its own would help.",
-    tipEnded: "ended your run. A few rounds of it on its own would help.",
-  },
   /** The direction switch's name; on means target → base. */
   directionSwitch: "Reverse direction",
   /** Days as the Wordbook names them (`dayText` in `packages/core/src/lib/dayText.ts`). */
@@ -219,7 +185,6 @@ export const en = {
     studyLineDue: "Flashcards · {n} due",
     /** The mobile app hub's WORDBOOK card's line. */
     wordbookLine: "Focus and progress",
-    leaderboard: "LEADERBOARD",
     /** A page's skeleton, for screen readers while the page loads. */
     loading: "LOADING…",
   },
@@ -229,7 +194,7 @@ export const en = {
     wordbiesLine: "Knock out the word monsters before they reach Stik.",
     wordbiesAction: "PLAY",
     minigames: "MINIGAMES",
-    minigamesLine: "Word Strike, Gap Guard and the rest, one at a time.",
+    minigamesLine: "Typing race, Listening and more, one at a time.",
     /** The mobile app's MINIGAMES line, whose list holds only these two; the web moves onto it in #767. */
     minigamesLineApp: "Typing race and Listening, one at a time.",
     minigamesAction: "CHOOSE",
@@ -259,38 +224,6 @@ export const en = {
     knockedOut: "KNOCKED OUT · {n}",
     /** The scene, for screen readers: the words walking at Stik, closest first. */
     sceneAria: "Wordbies walking at Stik",
-  },
-  /** The Gauntlet leaderboards (`/leaderboard`): best runs per language and mode, this week and all time. */
-  leaderboard: {
-    /** The page title of `/leaderboard`. */
-    title: "Leaderboard",
-    periods: { week: "THIS WEEK", all: "ALL TIME" },
-    periodLabel: "Period",
-    /** Under THIS WEEK: the time to the Monday 00:00 UTC reset, from `days`, `hours` or `minutes`. */
-    resetsIn: "RESETS IN {time}",
-    days: "{d}D {h}H",
-    hours: "{h}H",
-    minutes: "{m}M",
-    /** The countdown as screen readers hear it, from `daysAria`, `hoursAria` or `minutesAria`. */
-    resetsInAria: "Resets in {time}",
-    daysAria:
-      "{d, plural, one {# day} other {# days}} {h, plural, one {# hour} other {# hours}}",
-    hoursAria: "{h, plural, one {# hour} other {# hours}}",
-    minutesAria: "{m, plural, one {# minute} other {# minutes}}",
-    rounds: "ROUNDS",
-    /** A ranked row as screen readers hear it. */
-    rowAria:
-      "Rank {rank}: {name}, {rounds, plural, one {# round} other {# rounds}}",
-    /** A board with no runs yet. */
-    empty: "No runs yet. Be the first!",
-    play: "PLAY GAUNTLET",
-    start: "START GAUNTLET",
-    /** The pinned row: the viewer's own place, or a sign-in prompt for a guest. */
-    yourRow: "Your best run",
-    you: "YOU",
-    /** The pinned row's rank with no run on the board. */
-    noRank: "–",
-    signIn: "SIGN IN",
   },
   /** The daily challenge: its hub card, its duel and its game over. */
   daily: {
@@ -1019,7 +952,7 @@ export const en = {
         "Average time of right answers (bars) and share too slow (squares) {where}, {per}.",
       firstWeek: "Starts after your first week.",
       foot: {
-        game: "Typing race isn't counted: typing a word you can see isn't remembering it. Daily, practice and Gauntlet rounds count under their game, and an item counts in every game it was played in.",
+        game: "Typing race isn't counted: typing a word you can see isn't remembering it. Daily and practice rounds count under their game, and an item counts in every game it was played in.",
         difficulty:
           "Difficulty is the item's tier, as the Wordbook's Difficulty filter names it.",
         /** {listening} is the target to base prompt kind, "Korean to English". */
@@ -1097,7 +1030,7 @@ export const en = {
     homeDescription:
       "{game} is a free pixel-art duel for vocabulary practice in {languages}. Right answers break the rival's hearts. No sign-up needed.",
     playDescription:
-      "Duel the CPU rival in {count} minigames, {wordStrike} and {gapGuard} among them, or run the {gauntlet}, at {difficulties} difficulty levels.",
+      "Play {typingRace} against the clock, or type the words you hear in {listening}, at {difficulties} difficulty levels.",
     privacyDescription:
       "What {game} keeps about you, why, who processes it, and how to delete your account and its data.",
     learnTitle: "Learn {language} vocabulary with arcade word games",

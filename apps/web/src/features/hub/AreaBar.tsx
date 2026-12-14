@@ -10,13 +10,12 @@ import { TopBar } from "../../components/TopBar";
 import n from "../../components/nav.module.css";
 
 type Area = "singlePlayer" | "single";
-/** A screen under the shared top bar: an area or a doors page (`singlePlayer` is the Single player doors page, `single` the minigames area it opens), study mode (the hub's Study card), the Wordbook and its Progress page, the leaderboards, the account page, or a legal page (Credits among them). */
+/** A screen under the shared top bar: an area or a doors page (`singlePlayer` is the Single player doors page, `single` the minigames area it opens), study mode (the hub's Study card), the Wordbook and its Progress page, the account page, or a legal page (Credits among them). */
 export type BarScreen =
   | Area
   | "study"
   | "wordbook"
   | "progress"
-  | "leaderboard"
   | "account"
   | "privacy"
   | "terms"
@@ -30,10 +29,6 @@ function screens(t: Translator) {
     study: { name: t("study.title"), strip: n.areaStudy },
     wordbook: { name: t("wordbook.title"), strip: n.areaStudy },
     progress: { name: t("progressPage.title"), strip: n.areaStudy },
-    leaderboard: {
-      name: t("nav.leaderboard"),
-      strip: n.areaLeaderboard,
-    },
     account: {
       name: t("account.page.title"),
       strip: `${n.areaLegal} ${n.areaTitleInline}`,
