@@ -1,5 +1,5 @@
-import { dailySquares } from "@fluency-arcade/core/features/daily/daily";
 import type { DuelState } from "@fluency-arcade/core/game/duel";
+import { progressSquares } from "@fluency-arcade/core/game/progressSquares";
 import { useTranslations } from "next-intl";
 
 import type { DailyLoad } from "@/features/daily/useDailyStatus";
@@ -64,7 +64,7 @@ export function DailyResult({
 }) {
   const t = useTranslations();
 
-  const squares = dailySquares(state);
+  const squares = progressSquares(state);
   const right = squares.filter((s) => s === "right").length;
   const status = load?.status;
   const dayChanged = status != null && !status.doneToday;

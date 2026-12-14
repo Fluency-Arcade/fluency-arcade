@@ -1,8 +1,8 @@
 "use client";
 
-import { dailySquares } from "@fluency-arcade/core/features/daily/daily";
 import type { StoryDifficulty } from "@fluency-arcade/core/features/story/storyRounds";
 import { type DuelState, missesOf } from "@fluency-arcade/core/game/duel";
+import { progressSquares } from "@fluency-arcade/core/game/progressSquares";
 import { langText } from "@fluency-arcade/core/game/types";
 import type { LanguagePack, Scene } from "@fluency-arcade/core/packs/types";
 import Link from "next/link";
@@ -40,7 +40,7 @@ export function StoryGameOver({
 }) {
   const t = useTranslations();
   const cleared = state.hearts.you > 0;
-  const squares = dailySquares(state);
+  const squares = progressSquares(state);
   const right = squares.filter((s) => s === "right").length;
   const { target } = pack.meta;
   const phrase = cleared ? pack.feedback.stageClear : pack.feedback.gameOver;

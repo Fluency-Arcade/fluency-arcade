@@ -1,9 +1,9 @@
 "use client";
 
 import { DEFAULT_DIFFICULTY } from "@fluency-arcade/core/config/game";
-import { dailySquares } from "@fluency-arcade/core/features/daily/daily";
 import type { StoryDifficulty } from "@fluency-arcade/core/features/story/storyRounds";
 import { type DuelState, missesOf } from "@fluency-arcade/core/game/duel";
+import { progressSquares } from "@fluency-arcade/core/game/progressSquares";
 import type { LanguagePack, Scene } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 import { useEffect, useEffectEvent } from "react";
@@ -149,7 +149,7 @@ function StoryRound({
   onSpoken: () => void;
 }) {
   const t = useTranslations();
-  const squares = dailySquares(state);
+  const squares = progressSquares(state);
   const live = state.phase === "playing" || state.phase === "resolving";
 
   return (
