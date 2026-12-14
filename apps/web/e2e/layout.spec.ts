@@ -4,15 +4,19 @@ import { expect, type Locator, type Page, test } from "@playwright/test";
 import { createTranslator } from "next-intl";
 
 import { PACK_COOKIE } from "../src/features/language/packCookie";
+import { fakeSpeech, PACK as PRACTICE_PACK } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";
+import { choosePractice, seedPractice } from "./fixtures/practice";
+import { test as signedIn } from "./fixtures/signedIn";
 
 const messages: InterfaceText = en;
 const t = createTranslator({ locale: "en", messages });
 
 /**
  * The language the tests' guest has already picked, so `/` is the hub. Its
- * answers are typed with a keyboard of its own, so a duel opens with the
- * one-time keyboard tip, which `startWordStrike` closes.
+ * answers are typed with a keyboard of its own, so Typing race and Wordbies
+ * open with the one-time keyboard tip. Speech is faked with a Korean voice,
+ * so Numbers, a duel typed in digits, is on the Single player list.
  */
 const PACK = "ko-en";
 
@@ -20,6 +24,7 @@ test.beforeEach(async ({ context }) => {
   await context.addCookies([
     { name: PACK_COOKIE, value: PACK, domain: "localhost", path: "/" },
   ]);
+  await context.addInitScript(fakeSpeech, "ko-KR");
 });
 
 /** True when the page is wider than the screen, so it scrolls sideways. */
@@ -30,20 +35,39 @@ const scrollsSideways = (page: Page) =>
       document.documentElement.clientWidth,
   );
 
-const wordStrike = (page: Page) =>
-  page.getByRole("region", { name: en.modes["word-strike"] });
-
 /** Stik's strip on the hub, with a guest's tip. */
 const hubCoach = (page: Page) =>
   page.getByRole("status").filter({ hasText: en.coach.guest }).locator("..");
 
-/** Starts a Word Strike duel from Single player, the answer input ready. */
-async function startWordStrike(page: Page) {
-  await wordStrike(page).getByRole("button", { name: en.title.play }).click();
+/**
+ * Makes a card in the Single player carousel the active one, as a tap on its
+ * edge would, again until it takes, since a tap before hydration does
+ * nothing; then waits for the carousel to stop.
+ */
+async function chooseCard(page: Page, name: string) {
+  const card = page.getByRole("region", { name });
+
+  await expect(async () => {
+    if (!(await card.isVisible())) {
+      await page
+        .getByRole("button", { name: t("title.choose", { name }) })
+        .dispatchEvent("click", undefined, { timeout: 1000 });
+    }
+
+    await expect(card).toBeVisible({ timeout: 1000 });
+  }).toPass();
+  await expectCardStill(card);
+
+  return card;
+}
+
+/** Starts a Numbers duel from Single player, the answer input ready. */
+async function startNumbers(page: Page) {
+  const card = await chooseCard(page, en.modes.numbers);
+
+  await card.getByRole("button", { name: en.title.play }).click();
   await page.getByRole("button", { name: en.start }).click();
-  // PACK's one-time keyboard tip comes first.
-  await page.getByRole("button", { name: en.keyboardTip.done }).click();
-  await expect(page.getByRole("textbox")).toBeEnabled();
+  await expect(page.getByRole("textbox")).toBeEditable();
 }
 
 /**
@@ -110,15 +134,15 @@ test("a phone's corner menu turns sound off, and a duel's sound button shows it"
   await expect(sound).not.toBeChecked();
 
   await page.goto("/play");
-  await startWordStrike(page);
+  await startNumbers(page);
   await expect(soundButton).toHaveAttribute("aria-pressed", "false");
   await soundButton.click();
   await expect(soundButton).toHaveAttribute("aria-pressed", "true");
 });
 
-test("Word Strike fits above the phone keyboard", async ({ page }) => {
+test("a duel's answer box fits above the phone keyboard", async ({ page }) => {
   await page.goto("/play");
-  await startWordStrike(page);
+  await startNumbers(page);
   await moveViewport(page, KEYBOARD_UP);
   await expectAboveKeyboard(page, page.getByRole("textbox"));
 });
@@ -129,7 +153,7 @@ test("A duel stays put when Safari bounces with no keyboard", async ({
   const modeBar = page.getByRole("button", { name: en.menuAria }).locator("..");
 
   await page.goto("/play");
-  await startWordStrike(page);
+  await startNumbers(page);
 
   await expect(modeBar).toBeVisible();
 
@@ -232,23 +256,9 @@ async function expectCardStill(card: Locator) {
 }
 
 test("Typing race's text fits above the phone keyboard", async ({ page }) => {
-  const name = en.modes["typing-race"];
-
-  const card = page.getByRole("region", { name });
-
   await page.goto("/play");
-  // Its card is off screen in the carousel: choose it as a tap on its edge would,
-  // again until it takes, since a tap before hydration does nothing.
-  await expect(async () => {
-    if (!(await card.isVisible())) {
-      await page
-        .getByRole("button", { name: t("title.choose", { name }) })
-        .dispatchEvent("click", undefined, { timeout: 1000 });
-    }
+  const card = await chooseCard(page, en.modes["typing-race"]);
 
-    await expect(card).toBeVisible({ timeout: 1000 });
-  }).toPass();
-  await expectCardStill(card);
   await card.getByRole("button", { name: en.title.play }).click();
   await page.getByRole("button", { name: en.start }).click();
   await page.getByRole("button", { name: en.keyboardTip.done }).click();
@@ -274,40 +284,43 @@ const textLines = (page: Page, selector: string) =>
       .size;
   });
 
-test("the game header stays on one line at 360px", async ({ page }) => {
-  await page.setViewportSize({ width: 360, height: 740 });
-  await page.goto("/play");
-  const name = en.modes["sentence-building"];
+// The longest minigame name, Sentence building's, is played from practice.
+signedIn(
+  "the game header stays on one line at 360px",
+  async ({ page, signedIn: player }) => {
+    const name = en.modes["sentence-building"];
 
-  // The longest minigame name. A phone swipes the carousel; its NEXT button
-  // is there only for a keyboard.
-  const card = page.getByRole("region", { name });
+    await page.setViewportSize({ width: 360, height: 740 });
+    // The practice is seeded in the signed-in player's own pack, not this file's.
+    await page.context().addCookies([
+      {
+        name: PACK_COOKIE,
+        value: PRACTICE_PACK,
+        domain: "localhost",
+        path: "/",
+      },
+    ]);
+    await seedPractice(player.id, "sentence-building");
+    await page.goto("/");
+    await choosePractice(page, "sentence-building");
 
-  while (!(await card.isVisible())) {
-    await page.getByRole("button", { name: en.title.next }).press("Enter");
-  }
+    const plate = page.getByRole("main").getByRole("heading", { level: 1 });
 
-  // The carousel slides; PLAY is clicked once the card has stopped.
-  await expectCardStill(card);
-  await card.getByRole("button", { name: en.title.play }).click();
-  await expect(page.getByRole("button", { name: en.start })).toBeVisible();
+    await expect(plate).toHaveText(name.toUpperCase());
+    expect(await textLines(page, "main h1")).toBe(1);
 
-  const plate = page.getByRole("main").getByRole("heading", { level: 1 });
+    // BACK, Stik's slot and the sound button share the bar's one row.
+    const back = await page
+      .getByRole("button", { name: en.menuAria })
+      .boundingBox();
+    const sound = await page
+      .getByRole("button", { name: en.sound.buttonAria })
+      .boundingBox();
 
-  await expect(plate).toHaveText(name.toUpperCase());
-  expect(await textLines(page, "main h1")).toBe(1);
-
-  // BACK, Stik's slot and the sound button share the bar's one row.
-  const back = await page
-    .getByRole("button", { name: en.menuAria })
-    .boundingBox();
-  const sound = await page
-    .getByRole("button", { name: en.sound.buttonAria })
-    .boundingBox();
-
-  expect(back?.y).toBe(sound?.y);
-  expect(await scrollsSideways(page)).toBe(false);
-});
+    expect(back?.y).toBe(sound?.y);
+    expect(await scrollsSideways(page)).toBe(false);
+  },
+);
 
 test("the hub shows Stik's strip and SINGLE PLAYER on the first screen", async ({
   page,
@@ -331,19 +344,18 @@ test("Stik's SIGN IN on the hub's strip opens sign-in", async ({ page }) => {
   ).toBeVisible();
 });
 
-/** Loses a Word Strike duel with a wrong answer for each heart, up to game over. */
-async function loseWordStrike(page: Page) {
+/** Loses a Numbers duel with a wrong answer for each heart, up to game over. */
+async function loseNumbers(page: Page) {
   await page.goto("/play");
-  await startWordStrike(page);
+  await startNumbers(page);
   const input = page.getByRole("textbox");
-  const go = page.getByRole("button", { name: en.go });
 
   for (let left = RULES.startHearts - 1; left >= 0; left--) {
-    // GO is live once the round is: typing before it is cleared.
-    await expect(go).toBeEnabled();
-    // A wrong answer in the answer's script: one in another script is not taken.
-    await input.fill("가가가");
-    await go.click();
+    // The box is live once the round is: typing before it is cleared.
+    await expect(input).toBeEditable();
+    // No time or date is written 99:99, no sum makes 9999 and no price costs it.
+    await input.fill("9999");
+    await input.press("Enter");
     // The next answer waits for this one's heart to break.
     await expect(
       page.getByRole("img", {
@@ -362,7 +374,7 @@ async function loseWordStrike(page: Page) {
 test("Stik's strip at game over keeps TO REVIEW in place, and its SIGN IN opens sign-in", async ({
   page,
 }) => {
-  await loseWordStrike(page);
+  await loseNumbers(page);
   const review = page.getByText(en.toReview);
   // Its place in the layout: tapping the button may scroll the board.
   const top = () =>
@@ -386,9 +398,11 @@ test("no screen scrolls sideways", async ({ page }) => {
   expect(await scrollsSideways(page)).toBe(false);
 
   await page.goto("/play");
-  await expect(wordStrike(page)).toBeVisible();
+  await expect(
+    page.getByRole("region", { name: en.modes["typing-race"] }),
+  ).toBeVisible();
   expect(await scrollsSideways(page)).toBe(false);
 
-  await startWordStrike(page);
+  await startNumbers(page);
   expect(await scrollsSideways(page)).toBe(false);
 });
