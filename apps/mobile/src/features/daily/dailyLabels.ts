@@ -13,6 +13,6 @@ export function timeLeftLabel(ms: number, t: Translator): string {
   const left = timeLeft(ms);
 
   return "hours" in left
-    ? t("leaderboard.hoursAria", { h: left.hours })
-    : t("leaderboard.minutesAria", { m: left.minutes });
+    ? t("daily.hoursAria", { h: left.hours })
+    : t("daily.minutesAria", { m: left.minutes });
 }

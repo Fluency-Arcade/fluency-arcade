@@ -301,6 +301,9 @@ export const en = {
     nextAria: "Streak: {streak}. Next daily in {time}.",
     hours: "{h}h",
     minutes: "{m}m",
+    /** `{time}` in `nextAria`, from `hoursAria` or `minutesAria`. */
+    hoursAria: "{h, plural, one {# hour} other {# hours}}",
+    minutesAria: "{m, plural, one {# minute} other {# minutes}}",
     /** The squares under the HUD: how many of the day's items were asked so far. */
     askedAria: "{n} of {total} asked",
     /** The end of a run, in place of GAME OVER. */
