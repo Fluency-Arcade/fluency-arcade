@@ -7,11 +7,10 @@ import type { AnyMinigame } from "@/game/types";
 
 import { useMenuScreen } from "../../components/MenuScreen";
 import { MinigameCards } from "./MinigameCards";
-import { soloCards } from "./soloCards";
 
 /** What the Single player area's cards get from the solo screen around them. */
 export interface SoloMenu {
-  /** The minigames the pack has content for; all of them until it has loaded. */
+  /** The listed minigames the pack has content for; all of them until it has loaded. */
   minigames: AnyMinigame[];
   settings: SoloSettings;
   /** The minigame played last this visit, so its card is the active one. */
@@ -39,7 +38,7 @@ export function SoloMenuCards() {
       key={`${pack.meta.id}:${lastId}`}
       pack={pack}
       content={content}
-      cards={soloCards(minigames)}
+      cards={minigames}
       initialId={lastId}
       settings={settings}
       onPlay={play}

@@ -14,7 +14,7 @@ const VOICE_LANG = "es-ES";
  * `window.e2eSpoken` (its rate in `window.e2eRates`), so a test knows the
  * word and no sound plays.
  */
-function fakeSpeech(lang: string) {
+export function fakeSpeech(lang: string) {
   const spoken: string[] = [];
   const rates: number[] = [];
 

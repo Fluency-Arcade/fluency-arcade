@@ -117,8 +117,7 @@ export interface MinigameScreenProps {
 
 /**
  * A minigame that runs its own screen instead of a duel of rounds, with no
- * hearts, stages or fuse (Typing race). It has no practice duel, and the
- * Gauntlet never deals it.
+ * hearts, stages or fuse (Typing race). It has no practice duel.
  */
 export interface ScreenMinigame extends MinigameBasics<"typing-race"> {
   Screen: ComponentType<MinigameScreenProps>;
@@ -128,6 +127,6 @@ export interface ScreenMinigame extends MinigameBasics<"typing-race"> {
 /** Any minigame in the registry: one dealt in rounds, or one with its own screen. */
 export type AnyMinigame = Minigame | ScreenMinigame;
 
-/** Whether the minigame is dealt in rounds, as a duel and the Gauntlet need. */
+/** Whether the minigame is dealt in rounds, as a duel needs. */
 export const isRoundMinigame = (m: AnyMinigame): m is Minigame =>
   m.Screen === undefined;

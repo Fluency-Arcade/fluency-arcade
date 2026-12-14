@@ -1,13 +1,9 @@
 import type { DailyStatus } from "@fluency-arcade/core/features/daily/daily";
 import { duelRecordOf } from "@fluency-arcade/core/features/duel/duelRecord";
-import { roundsByGame } from "@fluency-arcade/core/features/gauntlet/gauntlet";
 import type { MissedLists } from "@fluency-arcade/core/features/study/missedLists";
 import type { DuelState } from "@fluency-arcade/core/game/duel";
 import type { DueCard } from "@fluency-arcade/core/game/fsrs/dueCards";
-import type {
-  MinigameId,
-  RoundMinigameId,
-} from "@fluency-arcade/core/game/minigames/shared/ids";
+import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
 import type { Direction, PromptKind } from "@fluency-arcade/core/game/types";
 
 import type { DuelRecord } from "@/server/duelWrite";
@@ -129,29 +125,6 @@ export function sendRecord(record: DuelRecord): Promise<void> {
   void track(sent);
 
   return sent;
-}
-
-/**
- * Send a finished or abandoned Gauntlet run's rounds to word history, as one
- * duel per minigame it dealt, since a duel is one minigame's (ADR 0008). Its
- * score is in the run itself, so these duels keep none. Never rejects.
- */
-export async function sendRun(
-  packId: string,
-  state: DuelState,
-  endedAt: number,
-  directionOf: (game: RoundMinigameId) => Direction | null,
-): Promise<void> {
-  await Promise.all(
-    roundsByGame(state.rounds).map(({ game, rounds }) =>
-      sendDuel(
-        newDuelId(),
-        { packId, minigameId: game, direction: directionOf(game) },
-        { ...state, rounds, score: 0 },
-        endedAt,
-      ),
-    ),
-  );
 }
 
 async function deliver(record: DuelRecord): Promise<void> {

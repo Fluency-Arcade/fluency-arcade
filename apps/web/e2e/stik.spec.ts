@@ -3,9 +3,11 @@ import type { Page } from "@playwright/test";
 import { expect } from "@playwright/test";
 
 import { targetFor } from "./fixtures/answers";
-import { band, prompt, startDuel } from "./fixtures/duel";
+import { band, prompt } from "./fixtures/duel";
 import { test } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";
+import { startPractice } from "./fixtures/practice";
+import { test as signedIn } from "./fixtures/signedIn";
 
 /**
  * A click on Stik plays a random reaction (#626), and in a duel leaves the
@@ -42,28 +44,30 @@ test("a click on the hub's Stik plays a reaction, a new one each time", async ({
   await expect(hubStik).toHaveAttribute("data-pose", "dizzy");
 });
 
-test("a click on Stik mid-duel keeps the answer box's focus, and a right answer's reaction replaces his", async ({
-  page,
-}) => {
-  const input = page.getByRole("textbox", { name: en.inputLabel });
+signedIn(
+  "a click on Stik mid-duel keeps the answer box's focus, and a right answer's reaction replaces his",
+  async ({ page, signedIn: player }) => {
+    const input = page.getByRole("textbox", { name: en.inputLabel });
 
-  await startDuel(page, en.modes["word-strike"]);
-  await expect(input).toBeEnabled();
-  await expect(input).toBeFocused();
-  const answer = targetFor(await prompt(page).innerText());
+    await startPractice(page, player.id, "word-strike");
+    await expect(input).toBeEnabled();
+    await expect(input).toBeFocused();
+    const answer = targetFor(await prompt(page).innerText());
 
-  await input.pressSequentially(answer.slice(0, 1));
-  await stik(page).click();
-  await expect(stik(page)).toHaveAttribute("data-pose", REACTION);
-  await expect(input).toBeFocused();
+    await input.pressSequentially(answer.slice(0, 1));
+    await stik(page).click();
+    await expect(stik(page)).toHaveAttribute("data-pose", REACTION);
+    await expect(input).toBeFocused();
 
-  // Typed straight on, without clicking back into the box.
-  await page.keyboard.type(answer.slice(1));
-  await expect(input).toHaveValue(answer);
-  await page.keyboard.press("Enter");
-  await expect(band(page, en.correct)).toBeVisible();
-  await expect(stik(page)).toHaveAttribute("data-pose", "right");
-});
+    // Typed straight on, without clicking back into the box.
+    await page.keyboard.type(answer.slice(1));
+    await expect(input).toHaveValue(answer);
+    await page.keyboard.press("Enter");
+    // A practice duel's items were all missed: a right answer is a comeback.
+    await expect(band(page, en.comeback)).toBeVisible();
+    await expect(stik(page)).toHaveAttribute("data-pose", "right");
+  },
+);
 
 test("a click on Stik in the WORDBIES door plays a reaction and stays on the page", async ({
   page,

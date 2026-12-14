@@ -2,48 +2,17 @@ import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids"
 import type { CSSProperties } from "react";
 
 /**
- * Each minigame card's pixel icon (round 37, VsPickD): a viewBox in icon
+ * A minigame card's pixel icon (round 37, VsPickD): a viewBox in icon
  * pixels, the main shape, and a second shape in the accent colour (or, with
  * `hole`, cut out in the card's colour).
  */
-/** Numbers has no card that shows an icon (no Gauntlet tile, not on the MINIGAMES door), so none is drawn for it. */
-type IconGame = Exclude<MinigameId, "numbers">;
+/** The games whose cards stand in the MINIGAMES door's window; no other card shows an icon. */
+type IconGame = Extract<MinigameId, "typing-race" | "listening">;
 
 const ICONS: Record<
   IconGame,
   { w: number; h: number; d: string; d2: string; hole?: true }
 > = {
-  "word-strike": {
-    w: 5,
-    h: 8,
-    d: "M2 0h3v1h-3zM1 1h3v1h-3zM0 2h3v1h-3zM0 3h5v1h-5zM2 4h3v1h-3zM1 5h3v1h-3zM1 6h2v1h-2zM0 7h2v1h-2z",
-    d2: "",
-  },
-  "gap-guard": {
-    w: 7,
-    h: 8,
-    d: "M0 0h7v4h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1z",
-    d2: "M3 1h1v3h-1z",
-    hole: true,
-  },
-  "multiple-choice": {
-    w: 7,
-    h: 7,
-    d: "M0 0h3v3h-3zM0 4h3v3h-3zM4 4h3v3h-3z",
-    d2: "M4 0h3v3h-3z",
-  },
-  "sentence-building": {
-    w: 7,
-    h: 7,
-    d: "M0 0h4v2h-4zM5 0h2v2h-2zM0 3h2v2h-2zM3 3h4v2h-4z",
-    d2: "M0 6h7v1h-7z",
-  },
-  "matching-pairs": {
-    w: 8,
-    h: 7,
-    d: "M0 0h3v3h-3zM0 4h3v3h-3zM5 4h3v3h-3z",
-    d2: "M5 0h3v3h-3zM3 1h2v1h-2z",
-  },
   // Lines of text, the caret after the one being typed.
   "typing-race": {
     w: 8,

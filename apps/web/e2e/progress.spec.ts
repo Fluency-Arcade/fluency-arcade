@@ -5,9 +5,8 @@ import { en } from "@fluency-arcade/core/i18n/en";
 import meta from "@fluency-arcade/core/packs/es-en/meta.json";
 import { expect } from "@playwright/test";
 
-import { answersTo } from "./fixtures/answers";
+import { meaningsOf } from "./fixtures/answers";
 import {
-  band,
   fastForwardTo,
   hearts,
   playToGameOver,
@@ -25,30 +24,39 @@ test("a game's misses go into the Wordbook", async ({ page, isMobile }) => {
     isMobile,
     "A whole game, then the Wordbook and an opened row: past 30s on a CI phone",
   );
-  const input = page.getByRole("textbox", { name: en.inputLabel });
-  const go = page.getByRole("button", { name: en.go });
+  const options = page
+    .getByRole("group", { name: en.listening.meaningsLabel })
+    .getByRole("button");
 
-  await startDuel(page, en.modes["word-strike"]);
-  await expect(go).toBeEnabled();
+  await startDuel(page, en.modes.listening);
+  await expect(options.first()).toBeEnabled();
 
-  const meaning = await prompt(page).innerText();
+  // The word the fake voice said, and a meaning that isn't its own.
+  const word = await page.evaluate(() =>
+    "e2eSpoken" in window && Array.isArray(window.e2eSpoken)
+      ? String(window.e2eSpoken.at(-1))
+      : "",
+  );
+  const meanings = meaningsOf(word);
+  const names = await options.allInnerTexts();
+  const wrongPick = names.findIndex(
+    (name) => !meanings.some((m) => name.endsWith(m)),
+  );
 
-  await input.fill("zzzz");
-  await go.click();
-  await expect(band(page, en.wrong)).toBeVisible();
+  await options.nth(wrongPick).click();
   await expect(hearts(page, RULES.startHearts - 1)).toBeVisible();
   await playToGameOver(page, RULES.startHearts - 1);
 
   await page.getByRole("link", { name: en.wordbook.gameOverLink }).click();
 
-  // Any word with that meaning: the prompt doesn't say which one it asked.
-  const word = wordRow(
+  // Any of the word's meanings: the row names the word and one of them.
+  const row = wordRow(
     page,
-    answersTo(meaning).map((target) => `${target} ${meaning}`),
+    meanings.map((meaning) => `${word} ${meaning}`),
   );
 
-  await expect(word).toContainText(en.wordbook.missedMeta);
-  await word.click();
+  await expect(row).toContainText(en.wordbook.missedMeta);
+  await row.click();
   await expect(page.getByText(en.wordbook.card.howWell)).toBeVisible();
 });
 

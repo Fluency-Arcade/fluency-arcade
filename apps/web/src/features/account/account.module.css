@@ -471,7 +471,7 @@
   color: var(--muted);
 }
 
-/* The account menu's shortcuts: LEADERBOARD, WORDBOOK, DAILY, LANGUAGE and ACCOUNT. */
+/* The account menu's shortcuts: WORDBOOK, DAILY, LANGUAGE and ACCOUNT. */
 .menuRow {
   --focus-shadow: 4px;
 
@@ -537,14 +537,6 @@
 .menuRowName {
   flex: 1;
   text-align: start;
-}
-
-.podiumIcon {
-  display: block;
-  flex: none;
-  width: calc(18.4px * var(--s));
-  height: calc(16px * var(--s));
-  color: var(--ink);
 }
 
 /* SOUND's speaker: ink, with its waves in the darker teal that reads on the white row (board R54Kit). */
@@ -646,11 +638,6 @@
   .accountIcon {
     width: 18px;
     height: 21px;
-  }
-
-  .podiumIcon {
-    width: 23px;
-    height: 20px;
   }
 
   .soundIcon {

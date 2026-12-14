@@ -9,13 +9,21 @@ import {
 } from "@fluency-arcade/core/features/sound/voices";
 import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
 
+/**
+ * The games on the Single player list. The practice games (Word Strike, Gap
+ * Guard, Multiple choice, Sentence building, Matching pairs) are played from
+ * practice, Daily and story mode instead (ADR 0031).
+ */
+const LISTED: readonly MinigameId[] = ["typing-race", "listening", "numbers"];
+
 /** The minigames whose prompts are spoken by the device's voice. */
 const SPOKEN: readonly MinigameId[] = ["listening", "numbers"];
 
 /**
- * The Single player cards: Listening and Numbers, last in the registry, only
- * once the voices are known (`voices` is null until then) and one speaks the
- * language, so they never show and then disappear, and no other card moves.
+ * The Single player cards: the listed games, with Listening and Numbers,
+ * last in the registry, only once the voices are known (`voices` is null
+ * until then) and one speaks the language, so they never show and then
+ * disappear, and no other card moves.
  */
 export function singlePlayerCards<M extends { id: string }>(
   minigames: readonly M[],
@@ -23,8 +31,10 @@ export function singlePlayerCards<M extends { id: string }>(
   code: string,
 ): M[] {
   const speaks = voices != null && voiceFor(voices, code) != null;
+  const is = (ids: readonly MinigameId[], m: M) =>
+    ids.some((id) => id === m.id);
 
-  return minigames.filter((m) => speaks || !SPOKEN.some((id) => id === m.id));
+  return minigames.filter((m) => is(LISTED, m) && (speaks || !is(SPOKEN, m)));
 }
 
 /** The card the area opens on: the remembered one, or the first when it isn't there. */
