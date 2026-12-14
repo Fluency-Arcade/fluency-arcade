@@ -16,12 +16,14 @@ const TONES = {
 /**
  * Listening's outcome, in place of REPLAY and the fuse: the band's label,
  * the written word, so the player links sound and spelling, and its meaning
- * after a miss. Long words and meanings step down to fit the panel.
+ * after a miss. Long words, sentences and meanings step down to fit the panel.
  */
 export function ListeningFeedback({ state }: { state: DuelState }) {
   const t = useTranslations();
   const band = feedbackBandContent(state, t);
   const { round, outcome } = state;
+  // SENTENCES' rounds count under the gap kind, and are written smaller over more lines.
+  const sentence = round.promptKind === "gap";
 
   if (!band) {
     return null;
@@ -35,10 +37,10 @@ export function ListeningFeedback({ state }: { state: DuelState }) {
       <Text style={styles.label}>{band.label}</Text>
       <LangText
         t={round.prompt}
-        numberOfLines={round.prompt.reading == null ? 2 : 3}
+        numberOfLines={sentence ? 4 : round.prompt.reading == null ? 2 : 3}
         adjustsFontSizeToFit
         minimumFontScale={0.5}
-        style={styles.written}
+        style={[styles.written, sentence && styles.sentence]}
       />
       {outcome?.loser !== "rival" && (
         <LangText
@@ -78,6 +80,7 @@ const styles = StyleSheet.create({
     color: colors.ink,
     textAlign: "center",
   },
+  sentence: { fontSize: 28, lineHeight: 34 },
   revealed: {
     alignSelf: "stretch",
     fontSize: 22,

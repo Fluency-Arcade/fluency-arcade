@@ -18,8 +18,8 @@ import { useSpokenWord } from "./useSpokenWord";
 
 /**
  * Listening's board while a round is on (design round 32, layout E, as a
- * portrait screen draws it): REPLAY with the fuse under it on top, the four
- * meanings below. The outcome takes REPLAY's place.
+ * portrait screen draws it): REPLAY over SLOWER with the fuse under them on
+ * top, the four meanings below, one per row. The outcome takes their place.
  */
 export function ListeningPlayArea(props: PlayAreaProps) {
   const { rounds, outcome } = props.state;
@@ -38,7 +38,7 @@ function ListeningRound({
   const t = useTranslations();
   const { round, phase, outcome, promptSpoken } = state;
   const live = phase === "playing";
-  const { speaking, say, voiceless } = useSpokenWord(
+  const { speaking, say, saySlower, voiceless } = useSpokenWord(
     round.prompt,
     pack.meta.target.voices,
     onSpoken,
@@ -58,6 +58,7 @@ function ListeningRound({
               live={live}
               say={say}
             />
+            {!voiceless && <SlowerButton live={live} saySlower={saySlower} />}
             <FuseBar
               lit={fuseLit}
               waiting={!promptSpoken}
@@ -121,7 +122,7 @@ function ReplayButton({
       {voiceless ? (
         <LangText
           t={word}
-          numberOfLines={2}
+          numberOfLines={4}
           adjustsFontSizeToFit
           style={styles.writtenPrompt}
         />
@@ -131,6 +132,30 @@ function ReplayButton({
           <Text style={styles.replayLabel}>{t("listening.replay")}</Text>
         </>
       )}
+    </Pressable>
+  );
+}
+
+/** SLOWER: says it again at a slower rate, in REPLAY's style. */
+function SlowerButton({
+  live,
+  saySlower,
+}: {
+  live: boolean;
+  saySlower: () => void;
+}) {
+  const t = useTranslations();
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={t("listening.slowerAria")}
+      accessibilityState={{ disabled: !live }}
+      disabled={!live}
+      onPress={saySlower}
+      style={({ pressed }) => [styles.slower, pressed && styles.pressed]}
+    >
+      <Text style={styles.slowerLabel}>{t("listening.slower")}</Text>
     </Pressable>
   );
 }
@@ -161,7 +186,7 @@ function Meaning({
     >
       <LangText
         t={option}
-        numberOfLines={2}
+        numberOfLines={3}
         adjustsFontSizeToFit
         minimumFontScale={0.6}
         style={styles.meaningText}
@@ -190,6 +215,21 @@ const styles = StyleSheet.create({
   replayLabel: {
     fontFamily: fonts.pixelBold,
     fontSize: 24,
+    letterSpacing: 2,
+    color: colors.ink,
+  },
+  slower: {
+    alignItems: "center",
+    justifyContent: "center",
+    minHeight: 46,
+    backgroundColor: colors.board,
+    borderWidth: BORDER,
+    borderColor: colors.ink,
+    boxShadow: pixelShadow(6, colors.ink),
+  },
+  slowerLabel: {
+    fontFamily: fonts.pixelBold,
+    fontSize: 20,
     letterSpacing: 2,
     color: colors.ink,
   },

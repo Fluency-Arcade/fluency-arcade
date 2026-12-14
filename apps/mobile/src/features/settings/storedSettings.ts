@@ -18,6 +18,8 @@ export interface StoredSettings {
   direction: Direction;
   /** Typing race's text: WORDS or SENTENCES. */
   raceText: RaceText;
+  /** Listening's text: WORDS or SENTENCES, apart from Typing race's. */
+  listeningText: RaceText;
   /** The sound button: whether sound effects and UI sounds play (ADR 0016). */
   sound: "on" | "off";
 }
@@ -38,6 +40,8 @@ export function parseSettings(
     direction:
       DIRECTIONS.find((d) => d === stored.direction) ?? DEFAULT_DIRECTION,
     raceText: RACE_TEXTS.find((text) => text === stored.raceText) ?? "words",
+    listeningText:
+      RACE_TEXTS.find((text) => text === stored.listeningText) ?? "words",
     // On unless the player turned it off.
     sound: stored.sound === "off" ? "off" : "on",
   };
