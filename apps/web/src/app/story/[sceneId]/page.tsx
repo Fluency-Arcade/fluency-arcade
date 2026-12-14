@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 export default function ScenePage({ params }: PageProps<"/story/[sceneId]">) {
   return (
-    <Suspense fallback={<AreaFallback screen="story" />}>
+    <Suspense fallback={<AreaFallback screen="story" scene />}>
       <InScreen>
         <SceneOf params={params} />
       </InScreen>

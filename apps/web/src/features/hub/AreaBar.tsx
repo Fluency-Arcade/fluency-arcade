@@ -64,7 +64,8 @@ function screens(t: Translator) {
  * the account. BACK goes to the hub, or to the doors page that opens the
  * screen: Single player's for the minigames area, the Wordbook for its
  * Progress page; a story mode `scene`'s page names its scene in the strip,
- * and it or study mode opened from a scene goes back where `scene` says. Escape goes back too, unless a menu or dialog is open (it
+ * and it or study mode opened from a scene goes back where `scene` says (a
+ * scene page's fallback holds BACK inert, `back` null). Escape goes back too, unless a menu or dialog is open (it
  * closes that instead) or the player is typing.
  */
 export async function AreaBar({
@@ -73,8 +74,8 @@ export async function AreaBar({
   account,
 }: {
   screen: BarScreen;
-  /** Opened from a story mode scene (#594): where BACK goes, and on the scene's own pages its name, in story mode's strip. */
-  scene?: { name?: string; back: string };
+  /** Opened from a story mode scene (#594): where BACK goes (null while a scene page's fallback waits), and on the scene's own pages its name, in story mode's strip. */
+  scene?: { name?: string; back: string | null };
   /** The `AccountCorner`; undefined in a page's fallback, before the account is read; null on a page that reads no account. */
   account?: ReactNode;
 }) {
@@ -92,12 +93,18 @@ export async function AreaBar({
   return (
     <TopBar
       lead={
-        <>
-          <EscapeBack href={back} />
-          <Link href={back} className={n.back} aria-label={t("nav.backAria")}>
+        back === null ? (
+          <span className={n.back} aria-hidden="true">
             &lt;<span className={n.backLabel}> {t("nav.back")}</span>
-          </Link>
-        </>
+          </span>
+        ) : (
+          <>
+            <EscapeBack href={back} />
+            <Link href={back} className={n.back} aria-label={t("nav.backAria")}>
+              &lt;<span className={n.backLabel}> {t("nav.back")}</span>
+            </Link>
+          </>
+        )
       }
       title={<h1 className={`${n.areaTitle} ${strip}`}>{name}</h1>}
       account={account}

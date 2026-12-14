@@ -19,7 +19,7 @@ export default function WordsPage({
   params,
 }: PageProps<"/story/[sceneId]/words">) {
   return (
-    <Suspense fallback={<AreaFallback screen="story" />}>
+    <Suspense fallback={<AreaFallback screen="story" scene />}>
       <InScreen>
         <WordsOf params={params} />
       </InScreen>
