@@ -1,1 +1,457 @@
-[]
+[
+  {
+    "id": "phrase.bill-please",
+    "kind": "phrase",
+    "target": "계산서 주세요.",
+    "base": ["Could I get the bill, please?", "The bill, please.", "The check, please."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.to-go",
+    "kind": "phrase",
+    "target": "포장해 주세요.",
+    "base": ["To take away, please.", "To go, please.", "Takeaway, please."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.eat-here",
+    "kind": "phrase",
+    "target": "여기서 먹을게요.",
+    "base": ["I'll eat here.", "For here, please."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.menu-please",
+    "kind": "phrase",
+    "target": "메뉴 좀 주세요.",
+    "base": ["Could I have the menu, please?", "The menu, please."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.water-please",
+    "kind": "phrase",
+    "target": "물 좀 주세요.",
+    "base": ["Some water, please.", "Could I have some water, please?"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.this-please",
+    "kind": "phrase",
+    "target": "이거 주세요.",
+    "base": ["This one, please.", "I'll have this, please."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.not-spicy",
+    "kind": "phrase",
+    "target": "맵지 않게 해 주세요.",
+    "base": ["Not spicy, please.", "Please make it not spicy."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.really-delicious",
+    "kind": "phrase",
+    "target": "정말 맛있어요.",
+    "base": ["It's really delicious.", "It's really tasty."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.thanks-for-the-meal",
+    "kind": "phrase",
+    "target": "잘 먹었습니다.",
+    "base": ["Thank you for the meal.", "I enjoyed the meal."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.seat-free",
+    "kind": "phrase",
+    "target": "이 자리 비었어요?",
+    "base": ["Is this seat free?", "Is this seat empty?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.two-of-us",
+    "kind": "phrase",
+    "target": "두 명이에요.",
+    "base": ["There are two of us.", "A table for two."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.card-ok",
+    "kind": "phrase",
+    "target": "카드 돼요?",
+    "base": ["Can I pay by card?", "Do you take cards?"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.pay-cash",
+    "kind": "phrase",
+    "target": "현금으로 할게요.",
+    "base": ["I'll pay in cash.", "I'll pay cash."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.receipt-please",
+    "kind": "phrase",
+    "target": "영수증 주세요.",
+    "base": ["Could I have a receipt, please?", "A receipt, please."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.iced-americano",
+    "kind": "phrase",
+    "target": "아이스 아메리카노 한 잔 주세요.",
+    "base": ["One iced Americano, please.", "An iced Americano, please."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.no-ice",
+    "kind": "phrase",
+    "target": "얼음 빼 주세요.",
+    "base": ["No ice, please.", "Without ice, please."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.one-more",
+    "kind": "phrase",
+    "target": "하나 더 주세요.",
+    "base": ["One more, please."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.what-do-you-recommend",
+    "kind": "phrase",
+    "target": "뭐가 맛있어요?",
+    "base": ["What's good here?", "What do you recommend?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.im-full",
+    "kind": "phrase",
+    "target": "배불러요.",
+    "base": ["I'm full."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.not-hungry",
+    "kind": "phrase",
+    "target": "배 안 고파요.",
+    "base": ["I'm not hungry."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.how-much",
+    "kind": "phrase",
+    "target": "이거 얼마예요?",
+    "base": ["How much is this?", "How much is it?"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.just-looking",
+    "kind": "phrase",
+    "target": "그냥 구경하는 거예요.",
+    "base": ["I'm just looking.", "I'm just browsing."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.discount-please",
+    "kind": "phrase",
+    "target": "좀 깎아 주세요.",
+    "base": ["Could you give me a discount?", "Can you lower the price?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.too-expensive",
+    "kind": "phrase",
+    "target": "너무 비싸요.",
+    "base": ["It's too expensive."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.other-colour",
+    "kind": "phrase",
+    "target": "다른 색 있어요?",
+    "base": ["Do you have another colour?", "Do you have another color?", "Do you have it in another colour?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.try-on",
+    "kind": "phrase",
+    "target": "입어 봐도 돼요?",
+    "base": ["Can I try it on?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.no-bag",
+    "kind": "phrase",
+    "target": "봉투는 필요 없어요.",
+    "base": ["I don't need a bag."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.ill-take-this",
+    "kind": "phrase",
+    "target": "이걸로 할게요.",
+    "base": ["I'll take this one.", "I'll go with this one."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.refund-please",
+    "kind": "phrase",
+    "target": "환불해 주세요.",
+    "base": ["I'd like a refund, please.", "A refund, please."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.can-i-exchange",
+    "kind": "phrase",
+    "target": "교환할 수 있어요?",
+    "base": ["Can I exchange it?", "Can I swap it?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.bigger-size",
+    "kind": "phrase",
+    "target": "더 큰 사이즈 있어요?",
+    "base": ["Do you have a bigger size?", "Do you have it in a bigger size?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.wheres-the-toilet",
+    "kind": "phrase",
+    "target": "화장실이 어디예요?",
+    "base": ["Where's the toilet?", "Where is the toilet?", "Where's the bathroom?", "Where's the restroom?"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.wheres-the-station",
+    "kind": "phrase",
+    "target": "역이 어디예요?",
+    "base": ["Where's the station?", "Where is the station?"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.is-it-far",
+    "kind": "phrase",
+    "target": "여기서 멀어요?",
+    "base": ["Is it far from here?"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.can-i-walk",
+    "kind": "phrase",
+    "target": "걸어서 갈 수 있어요?",
+    "base": ["Can I walk there?", "Can I get there on foot?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.stop-here",
+    "kind": "phrase",
+    "target": "여기서 세워 주세요.",
+    "base": ["Please stop here.", "Stop here, please."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.this-address",
+    "kind": "phrase",
+    "target": "이 주소로 가 주세요.",
+    "base": ["Please take me to this address.", "To this address, please."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.does-this-bus-go",
+    "kind": "phrase",
+    "target": "이 버스 여기 가요?",
+    "base": ["Does this bus go here?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.which-exit",
+    "kind": "phrase",
+    "target": "몇 번 출구예요?",
+    "base": ["Which exit is it?", "Which exit number is it?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.im-lost",
+    "kind": "phrase",
+    "target": "길을 잃었어요.",
+    "base": ["I'm lost.", "I've lost my way."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.go-right",
+    "kind": "phrase",
+    "target": "오른쪽으로 가세요.",
+    "base": ["Go right.", "Turn right."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.go-left",
+    "kind": "phrase",
+    "target": "왼쪽으로 가세요.",
+    "base": ["Go left.", "Turn left."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.go-straight",
+    "kind": "phrase",
+    "target": "쭉 가세요.",
+    "base": ["Go straight ahead.", "Go straight on."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.next-station",
+    "kind": "phrase",
+    "target": "다음 역은 어디예요?",
+    "base": ["What's the next station?", "Which station is next?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.how-long",
+    "kind": "phrase",
+    "target": "얼마나 걸려요?",
+    "base": ["How long does it take?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.speak-slowly",
+    "kind": "phrase",
+    "target": "천천히 말해 주세요.",
+    "base": ["Please speak slowly.", "Could you speak slowly, please?"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.say-again",
+    "kind": "phrase",
+    "target": "다시 한번 말해 주세요.",
+    "base": ["Could you say that again, please?", "Please say that again."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.didnt-understand",
+    "kind": "phrase",
+    "target": "이해 못 했어요.",
+    "base": ["I didn't understand.", "I didn't get that."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.speak-english",
+    "kind": "phrase",
+    "target": "영어 할 수 있어요?",
+    "base": ["Can you speak English?", "Do you speak English?"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.help",
+    "kind": "phrase",
+    "target": "도와주세요!",
+    "base": ["Help me, please!", "Help!", "Please help me!"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.take-a-photo",
+    "kind": "phrase",
+    "target": "사진 좀 찍어 주실래요?",
+    "base": ["Could you take a photo for me?", "Would you take a picture of me?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.what-is-this",
+    "kind": "phrase",
+    "target": "이게 뭐예요?",
+    "base": ["What is this?", "What's this?"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.how-in-korean",
+    "kind": "phrase",
+    "target": "한국어로 뭐라고 해요?",
+    "base": ["How do you say it in Korean?", "What's it called in Korean?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.wifi-password",
+    "kind": "phrase",
+    "target": "와이파이 비밀번호가 뭐예요?",
+    "base": ["What's the Wi-Fi password?", "What is the wifi password?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.need-hospital",
+    "kind": "phrase",
+    "target": "병원에 가야 해요.",
+    "base": ["I need to go to the hospital.", "I have to go to the hospital."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.feel-sick",
+    "kind": "phrase",
+    "target": "몸이 안 좋아요.",
+    "base": ["I don't feel well.", "I'm not feeling well."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.nice-to-meet-you",
+    "kind": "phrase",
+    "target": "처음 뵙겠습니다.",
+    "base": ["Nice to meet you.", "How do you do?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.im-sorry",
+    "kind": "phrase",
+    "target": "죄송합니다.",
+    "base": ["I'm sorry.", "I apologise."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.excuse-me",
+    "kind": "phrase",
+    "target": "실례합니다.",
+    "base": ["Excuse me."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.thank-you",
+    "kind": "phrase",
+    "target": "감사합니다.",
+    "base": ["Thank you.", "Thank you very much."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.goodbye-to-one-leaving",
+    "kind": "phrase",
+    "target": "안녕히 가세요.",
+    "base": ["Goodbye (to someone leaving).", "Goodbye, take care (to someone leaving)."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.goodbye-when-leaving",
+    "kind": "phrase",
+    "target": "안녕히 계세요.",
+    "base": ["Goodbye (when you're leaving).", "Goodbye, stay well (when you're leaving)."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.see-you-again",
+    "kind": "phrase",
+    "target": "또 만나요.",
+    "base": ["See you again.", "See you later."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.sorry-im-late",
+    "kind": "phrase",
+    "target": "늦어서 죄송해요.",
+    "base": ["Sorry I'm late.", "Sorry for being late."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.happy-birthday",
+    "kind": "phrase",
+    "target": "생일 축하해요.",
+    "base": ["Happy birthday."],
+    "tier": 1
+  }
+]
