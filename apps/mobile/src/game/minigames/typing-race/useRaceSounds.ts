@@ -7,13 +7,11 @@ export function useRaceSounds(state: RaceState, timeBarLit: number) {
   const { phase } = state;
 
   useDuelSounds({
-    versus: false,
     phase,
     count: state.count,
     fxKey: 0,
     outcome: null,
     fuseLit: timeBarLit,
-    lockedOut: false,
     result: phase === "gameOver" ? (state.newBest ? "win" : "lose") : null,
   });
 }

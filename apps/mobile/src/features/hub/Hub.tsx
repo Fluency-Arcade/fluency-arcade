@@ -7,7 +7,6 @@ import { Screen } from "@/components/Screen";
 import { PixelArt } from "@/components/ui/PixelArt";
 import { AccountCorner } from "@/features/account/AccountCorner";
 import { DailyCard } from "@/features/daily/DailyCard";
-import { MultiplayerCard } from "@/features/multiplayer/MultiplayerCard";
 import { WordbookCard } from "@/features/wordbook/WordbookCard";
 import { colors } from "@/theme/theme";
 
@@ -29,7 +28,7 @@ const PLAY_ROWS = [
 /**
  * The hub: the game's name, the corner's account menu (round 54, option B:
  * sound, the language step and the account), and a card per area the app has: SINGLE PLAYER,
- * MULTIPLAYER, DAILY, then WORDBOOK. It starts no duel itself.
+ * DAILY, then WORDBOOK. It starts no duel itself.
  */
 export function Hub({ packId }: { packId: string }) {
   const t = useTranslations();
@@ -55,7 +54,6 @@ export function Hub({ packId }: { packId: string }) {
           light
           onPress={() => router.push("/single-player")}
         />
-        <MultiplayerCard />
         <DailyCard packId={packId} />
         <WordbookCard />
       </ScrollView>

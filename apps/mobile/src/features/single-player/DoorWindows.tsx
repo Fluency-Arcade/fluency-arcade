@@ -1,26 +1,18 @@
-import type { GamePick } from "@fluency-arcade/core/features/versus/gameCards";
 import { Image, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { PixelArt } from "@/components/ui/PixelArt";
 import { Stik } from "@/features/coach/Stik";
-import { GAME_ICONS } from "@/features/versus/gameIcons";
 import { WordbieSprite } from "@/features/wordbies/Sprite";
 import { useReduceMotion } from "@/lib/useReduceMotion";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
 import graveyard from "../../../assets/brand/wordbies/graveyard.png";
 import { bestPlate } from "./doors";
+import { GAME_ICONS, SCENE_GAMES } from "./gameIcons";
 
 /** The ground both windows stand on, from their bottom edge. */
 const GROUND = 26;
-
-/** The minigames whose cards stand in the MINIGAMES door's window, left to right. */
-const SCENE_GAMES = [
-  "word-strike",
-  "gap-guard",
-  "listening",
-] as const satisfies readonly GamePick[];
 
 /** The WORDBIES door's window: the graveyard, Stik idling and a Wordbie walking in place with its word, and an account's BEST. */
 export function WordbiesWindow({ best }: { best: number | undefined }) {

@@ -1,13 +1,9 @@
 import {
   isUiSound,
-  SOUND_NAMES,
   type SoundName,
 } from "@fluency-arcade/core/features/sound/soundBank";
 import { createAudioPlayer, setAudioModeAsync } from "expo-audio";
 
-import attackBlocked from "../../../assets/sounds/attackBlocked.wav";
-import attackLanded from "../../../assets/sounds/attackLanded.wav";
-import attackSent from "../../../assets/sounds/attackSent.wav";
 import click from "../../../assets/sounds/click.wav";
 import close from "../../../assets/sounds/close.wav";
 import comeback from "../../../assets/sounds/comeback.wav";
@@ -19,12 +15,12 @@ import lose from "../../../assets/sounds/lose.wav";
 import open from "../../../assets/sounds/open.wav";
 import right from "../../../assets/sounds/right.wav";
 import rivalHit from "../../../assets/sounds/rivalHit.wav";
-import rivalJoined from "../../../assets/sounds/rivalJoined.wav";
 import stageClear from "../../../assets/sounds/stageClear.wav";
 import tick from "../../../assets/sounds/tick.wav";
 import toggle from "../../../assets/sounds/toggle.wav";
 import win from "../../../assets/sounds/win.wav";
 import wrong from "../../../assets/sounds/wrong.wav";
+import { APP_SOUND_NAMES, type AppSoundName } from "./appSounds";
 
 /*
  * The app's sound effects and UI sounds (ADR 0016): core's note table,
@@ -32,8 +28,8 @@ import wrong from "../../../assets/sounds/wrong.wav";
  * player so it starts at once.
  */
 
-/** Each sound's bundled file. */
-const FILES: Record<SoundName, number> = {
+/** Each bundled sound's file. */
+const FILES: Record<AppSoundName, number> = {
   count,
   go,
   right,
@@ -46,10 +42,6 @@ const FILES: Record<SoundName, number> = {
   win,
   lose,
   dailyDone,
-  rivalJoined,
-  attackSent,
-  attackBlocked,
-  attackLanded,
   click,
   toggle,
   open,
@@ -59,8 +51,8 @@ const FILES: Record<SoundName, number> = {
 /** At most one UI sound starts in this window; the rest are dropped, so mashing a button ticks instead of buzzing. */
 const UI_GAP_MS = 60;
 
-const players = new Map(
-  SOUND_NAMES.map((name) => [name, createAudioPlayer(FILES[name])]),
+const players = new Map<SoundName, ReturnType<typeof createAudioPlayer>>(
+  APP_SOUND_NAMES.map((name) => [name, createAudioPlayer(FILES[name])]),
 );
 let lastUi: number | null = null;
 

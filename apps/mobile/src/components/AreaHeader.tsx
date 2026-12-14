@@ -22,7 +22,7 @@ export function AreaHeader({
   title: string;
   strip: string;
   shadow?: string;
-  back?: "/" | "/single-player" | "/multiplayer" | "/versus";
+  back?: "/" | "/single-player";
 }) {
   const t = useTranslations();
   const router = useRouter();

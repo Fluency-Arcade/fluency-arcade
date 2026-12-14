@@ -10,6 +10,10 @@ Ably's free plan allows 500 monthly active users, and every client id that conne
 
 **One server process only.** Memory isn't shared between serverless instances, so on a preview, where Vercel may serve the stream and a catch-up from different instances, live updates and presence are unreliable. Previews have no Ably key either way; test Versus locally or in the browser tests.
 
+## Update (2026-12-14, #773): the mobile app no longer reads the line
+
+#773 removed the mobile app's Versus client, `appLine.ts` with it, so only the browser reads the stand-in.
+
 ## Considered options
 
 - **A separate Ably app or key for tests.** Rejected: monthly active users are counted per account, not per key.

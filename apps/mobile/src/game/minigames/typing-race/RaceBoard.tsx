@@ -103,15 +103,12 @@ export function RaceBoard({
   text,
   onType,
   onEnter,
-  rivalAt,
 }: {
   state: RaceState;
   pack: PackShell;
   text: RaceText;
   onType: (value: string) => void;
   onEnter: () => void;
-  /** Versus: the word the rival is on; absent solo. */
-  rivalAt?: number;
 }) {
   const t = useTranslations();
   const linesRef = useRef<ComponentRef<typeof ScrollView>>(null);
@@ -146,12 +143,7 @@ export function RaceBoard({
           style={[styles.lines, { maxHeight: LINES * size.lineHeight }]}
           contentContainerStyle={[styles.words, { direction: target.dir }]}
         >
-          <RaceWords
-            state={state}
-            size={size}
-            onCurrentTop={keepInView}
-            rivalAt={rivalAt}
-          />
+          <RaceWords state={state} size={size} onCurrentTop={keepInView} />
         </ScrollView>
       )}
       <TextInput
@@ -185,18 +177,12 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-    paddingHorizontal: 8,
+    paddingHorizontal: 14,
     paddingBottom: 4,
   },
   // Shrinks on a short screen, so the text stays above the keyboard.
   lines: { flexGrow: 0, alignSelf: "stretch" },
-  // Six of the page's side points sit inside, so versus's rival caret before a line's first word isn't clipped.
-  words: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    columnGap: 8,
-    paddingHorizontal: 6,
-  },
+  words: { flexDirection: "row", flexWrap: "wrap", columnGap: 8 },
   // Over the whole page and never seen: the text under it shows what is typed.
   input: {
     position: "absolute",

@@ -31,14 +31,11 @@ export function RaceWords({
   state,
   size,
   onCurrentTop,
-  rivalAt,
 }: {
   state: RaceState;
   size: TextSize;
   /** Where the current word's line starts, so the board can keep it in view. */
   onCurrentTop: (top: number) => void;
-  /** Versus: the word the rival is on (their words finished), marked by a red caret before it; absent solo. */
-  rivalAt?: number;
 }) {
   const { words, done, typed, composing } = state;
   const at = done.length;
@@ -62,12 +59,6 @@ export function RaceWords({
 
     return (
       <View key={i} style={{ height: size.lineHeight }}>
-        {i === rivalAt && (
-          <View
-            style={[styles.rivalCaret, { height: size.fontSize }]}
-            accessibilityElementsHidden
-          />
-        )}
         {finished && !finished.right ? (
           // A letter left untyped in a finished word is a mistake too.
           <Letters
@@ -132,12 +123,4 @@ const styles = StyleSheet.create({
     backgroundColor: colors.accentPale,
   },
   caret: { width: 3, backgroundColor: colors.ink },
-  // Centred in the gap before the rival's word.
-  rivalCaret: {
-    position: "absolute",
-    left: -5.5,
-    alignSelf: "center",
-    width: 3,
-    backgroundColor: colors.rival,
-  },
 });

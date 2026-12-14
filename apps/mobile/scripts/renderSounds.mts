@@ -1,6 +1,6 @@
 /**
  * Renders core's note table to the app's bundled sound files (ADR 0016), one
- * 16-bit mono WAV per sound in `assets/sounds/`, the way the web's synth
+ * 16-bit mono WAV per sound the app bundles in `assets/sounds/`, the way the web's synth
  * plays it: each voice's oscillator or noise burst through its envelope,
  * summed at the master level. Run it by hand after changing the table, and
  * commit the files:
@@ -13,11 +13,12 @@ import { join } from "node:path";
 import {
   ENVELOPE,
   fillNoise,
-  SOUND_NAMES,
   soundLength,
   SOUNDS,
   type Voice,
 } from "@fluency-arcade/core/features/sound/soundBank";
+
+import { APP_SOUND_NAMES } from "../src/features/sound/appSounds.ts";
 
 const RATE = 44_100;
 const DIR = join(import.meta.dirname, "../assets/sounds");
@@ -107,7 +108,7 @@ function wav(samples: Float32Array): Buffer {
 
 mkdirSync(DIR, { recursive: true });
 
-for (const name of SOUND_NAMES) {
+for (const name of APP_SOUND_NAMES) {
   const samples = new Float32Array(
     Math.round((soundLength(name) / 1000) * RATE),
   );
