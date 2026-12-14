@@ -160,4 +160,8 @@
   .title {
     font-size: calc(24px * var(--s));
   }
+
+  .scoreBox {
+    align-items: flex-start;
+  }
 }

@@ -28,7 +28,7 @@
   font-family: var(--font-words);
   font-size: clamp(calc(32px * var(--s)), 6vw, calc(56px * var(--s)));
   line-height: 1.25;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .base {
@@ -78,7 +78,9 @@
 }
 
 .navButton {
+  display: inline-flex;
   gap: 8px;
+  align-items: center;
 }
 
 @media (width < 600px) {

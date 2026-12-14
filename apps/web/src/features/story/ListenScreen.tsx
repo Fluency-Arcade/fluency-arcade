@@ -8,7 +8,7 @@ import { useEffect } from "react";
 
 import { ChevronIcon } from "../../components/icons/ChevronIcon";
 import { SpeakerIcon } from "../../components/icons/SpeakerIcon";
-import { LangSpan } from "../../components/LangSpan";
+import { LangSpan, wordBreakStyle } from "../../components/LangSpan";
 import { packVars } from "../../components/packVars";
 import { Button, buttonClass } from "../../components/ui/Button";
 import { PortalRoot } from "../../components/ui/PortalRoot";
@@ -93,6 +93,7 @@ function ListenThread({
 }) {
   const t = useTranslations();
   const line = scene.lines[listen.index];
+  const said = langText(target, line.target);
   const before = scene.lines.at(listen.index - 1);
 
   return (
@@ -108,8 +109,8 @@ function ListenThread({
       <span className={`${l.chip} ${l[line.speaker]}`}>
         {t(`story.speakers.${line.speaker}`)}
       </span>
-      <p className={s.line}>
-        <LangSpan t={langText(target, line.target)} />
+      <p className={s.line} style={wordBreakStyle(said)}>
+        <LangSpan t={said} />
       </p>
       <p className={s.base}>{line.base}</p>
       <div className={s.controls}>
