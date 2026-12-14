@@ -11,7 +11,8 @@
  *   ("to work" next to "to work (function)"): if two words share a meaning
  *   with different senses, both name their sense; the same for target words
  *   ("bat" next to "bat (animal)");
- * - `meta.json` has a flag, every rectangle on its 24 × 16 grid;
+ * - `meta.json` has a flag, every rectangle on its 24 × 16 grid, and Numbers'
+ *   words for plus and minus and its currency are well formed when present;
  * - an optional `notes.json` passes `noteProblems` (`src/packs/notes.ts`); the
  *   web app's tests check it has a loader there.
  *
