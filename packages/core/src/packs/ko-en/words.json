@@ -4,7 +4,8 @@
     "kind": "word",
     "target": "물",
     "base": ["water"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "불.fire",
@@ -74,7 +75,8 @@
     "kind": "word",
     "target": "우유",
     "base": ["milk"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "사과.apple",
@@ -214,7 +216,8 @@
     "kind": "word",
     "target": "돈",
     "base": ["money"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "날.day",
@@ -312,7 +315,8 @@
     "kind": "word",
     "target": "시장",
     "base": ["market", "marketplace"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "힘.strength",
@@ -501,7 +505,8 @@
     "kind": "word",
     "target": "커피",
     "base": ["coffee"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "가슴.chest",
@@ -760,14 +765,16 @@
     "kind": "word",
     "target": "병원",
     "base": ["hospital"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "경찰.police",
     "kind": "word",
     "target": "경찰",
     "base": ["police", "police officer", "policeman", "cop"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "저녁.evening",
@@ -879,7 +886,8 @@
     "kind": "word",
     "target": "버스",
     "base": ["bus"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "사진.photo",
@@ -1250,7 +1258,8 @@
     "kind": "word",
     "target": "가게",
     "base": ["shop", "store"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "약속.promise",
@@ -1418,7 +1427,8 @@
     "kind": "word",
     "target": "식당",
     "base": ["restaurant", "cafeteria", "canteen", "dining hall", "diner"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "칠월.july",
@@ -1684,7 +1694,8 @@
     "kind": "word",
     "target": "지하철",
     "base": ["subway", "metro", "underground", "tube"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "사무실.office",
@@ -1719,14 +1730,16 @@
     "kind": "word",
     "target": "왼쪽",
     "base": ["left", "left side"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "택시.taxi",
     "kind": "word",
     "target": "택시",
     "base": ["taxi", "cab"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "잡지.magazine",
@@ -1754,14 +1767,16 @@
     "kind": "word",
     "target": "오른쪽",
     "base": ["right (side)", "right side"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "지도.map",
     "kind": "word",
     "target": "지도",
     "base": ["map"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "화장실.bathroom",
@@ -1776,7 +1791,8 @@
       "lavatory",
       "WC"
     ],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "주말.weekend",
@@ -1896,7 +1912,8 @@
     "kind": "word",
     "target": "카드",
     "base": ["card"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "단어.word",
@@ -1987,7 +2004,8 @@
     "kind": "word",
     "target": "공항",
     "base": ["airport"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "군인.soldier",
@@ -2008,7 +2026,8 @@
     "kind": "word",
     "target": "호텔",
     "base": ["hotel"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "청소.cleaning",
@@ -2140,7 +2159,8 @@
     "kind": "word",
     "target": "맥주",
     "base": ["beer"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "교과서.textbook",
@@ -2294,7 +2314,8 @@
     "kind": "word",
     "target": "지갑",
     "base": ["wallet", "purse"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "모자.hat",
@@ -2315,14 +2336,16 @@
     "kind": "word",
     "target": "역",
     "base": ["station", "train station", "subway station"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "여권.passport",
     "kind": "word",
     "target": "여권",
     "base": ["passport"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "열쇠.key",
@@ -2389,7 +2412,8 @@
     "kind": "word",
     "target": "수건",
     "base": ["towel"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "양복.suit",
@@ -2403,7 +2427,8 @@
     "kind": "word",
     "target": "젓가락",
     "base": ["chopsticks", "chopstick"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "피아노.piano",
@@ -2459,7 +2484,8 @@
     "kind": "word",
     "target": "메뉴",
     "base": ["menu"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "외국어.foreign-language",
@@ -2690,7 +2716,8 @@
     "kind": "word",
     "target": "약국",
     "base": ["pharmacy", "drugstore", "chemist", "chemist's"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "지난주.last-week",
@@ -2725,7 +2752,8 @@
     "kind": "word",
     "target": "숟가락",
     "base": ["spoon"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "치약.toothpaste",
@@ -2933,7 +2961,8 @@
       "smartphone",
       "mobile"
     ],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "휴지통.trash-can",
@@ -3823,7 +3852,8 @@
     "kind": "word",
     "target": "가격",
     "base": ["price", "cost"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "모임.meeting",
@@ -4510,7 +4540,8 @@
     "kind": "word",
     "target": "입구",
     "base": ["entrance", "entry", "way in"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "배우.actor",
@@ -4524,7 +4555,8 @@
     "kind": "word",
     "target": "계단",
     "base": ["stairs", "staircase", "steps", "stairway", "step"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "뼈.bone",
@@ -4587,7 +4619,8 @@
     "kind": "word",
     "target": "현금",
     "base": ["cash"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "껍질.peel",
@@ -7122,5 +7155,29 @@
     "target": "날카롭다",
     "base": ["sharp"],
     "tier": 3
+  },
+  {
+    "id": "영수증.receipt",
+    "kind": "word",
+    "target": "영수증",
+    "base": ["receipt"],
+    "tier": 2,
+    "everyday": true
+  },
+  {
+    "id": "할인.discount",
+    "kind": "word",
+    "target": "할인",
+    "base": ["discount"],
+    "tier": 2,
+    "everyday": true
+  },
+  {
+    "id": "출구.exit",
+    "kind": "word",
+    "target": "출구",
+    "base": ["exit", "way out"],
+    "tier": 2,
+    "everyday": true
   }
 ]

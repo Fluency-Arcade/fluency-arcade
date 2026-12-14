@@ -1,18 +1,28 @@
 import { isAcceptedAnswer } from "../../../lib/matching.ts";
-import type { LanguagePack, WordItem } from "../../../packs/types.ts";
+import type {
+  LanguagePack,
+  PhraseItem,
+  WordItem,
+} from "../../../packs/types.ts";
 
-/** Every way the word is written in the target language. */
-const forms = (word: WordItem) => [word.target, ...(word.targetAlt ?? [])];
+/** A word or a phrase: what a choice round can offer. */
+export type ChoiceItem = WordItem | PhraseItem;
+
+/** Every way the item is written in the target language. */
+const forms = (item: ChoiceItem) =>
+  item.kind === "word"
+    ? [item.target, ...(item.targetAlt ?? [])]
+    : [item.target];
 
 /**
- * Whether two words are the same answer to a player: answer matching accepts a
+ * Whether two words (or phrases) are the same answer to a player: answer matching accepts a
  * target form or a meaning of one as an answer for the other. Minigames use it
  * to keep a second right answer off the screen.
  */
 export function sameAnswer(
   pack: LanguagePack,
-  a: WordItem,
-  b: WordItem,
+  a: ChoiceItem,
+  b: ChoiceItem,
 ): boolean {
   const { target, base } = pack.meta;
   const share = (x: readonly string[], y: readonly string[], lang: string) =>

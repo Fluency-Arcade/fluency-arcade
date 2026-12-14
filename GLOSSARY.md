@@ -126,8 +126,16 @@ _Avoid_: UI language, app language
 Which way a Word Strike round is translated: base → target or target → base.
 
 **Item**:
-One thing the player learns in a language pack: a word, or a grammar point such as the object particle 을/를. Word history is kept per item, whichever minigame asked it.
+One thing the player learns in a language pack: a word, a phrase, or a grammar point such as the object particle 을/를. Word history is kept per item, whichever minigame asked it.
 _Avoid_: Card, entry, vocab
+
+**Phrase**:
+An item that is a short, useful sentence or set expression to say whole, such as 계산서 주세요 ("The bill, please"), kept in a pack's `phrases.json` beside its words (ADR 0031). It has a target, accepted meanings and a tier like a word, and is asked target to base; the daily challenge teaches 3 a day, and the Wordbook lists them with the words.
+_Avoid_: Sentence, expression, chunk
+
+**Everyday word**:
+A word item marked `everyday: true`: one a traveller or newcomer needs in the first weeks (receipt, exit, water). The daily challenge picks its 2 words from them.
+_Avoid_: Common word, core word
 
 **Reading**:
 How a word written in characters learners may not read yet is pronounced: the kana under a Japanese word's kanji (食べる, たべる), the pinyin under a Chinese word (猫, māo). Shown in small text under the word wherever it appears. A reading in the script learners type (kana) is accepted as an answer like the written form; pinyin isn't, since Chinese is typed as characters. Words already written in that script have none.
@@ -207,7 +215,7 @@ The second part of FOCUS TODAY: up to 5 items the account keeps missing over all
 _Avoid_: Weak words, problem words
 
 **Daily challenge**:
-A duel, for an account, over a fixed set of 10 Word Strike items per language pack (Normal tiers, target to base), the same for every player on a UTC day and in the same order. It has no hearts of the player's: every run is one go at all 10 items, a miss (wrong or out of time) marks that item's square red and the run carries on, and it always ends on DAILY DONE with the streak, never GAME OVER. It counts as done once all 10 have been asked; leaving before the last item doesn't count, and the day can be started again. Its rounds go into word history, but it never keeps a best score; the HUD shows DAILY and 10 squares, one per item, in place of the stage bar. Started from the DAILY card on the hub; guests see the card muted, with "Sign in to play", and it opens nothing.
+A short lesson, for an account, over today's 5 items per language pack: 3 phrases, then 2 everyday words (Normal tiers), the same for every player on a UTC day and in the same order. A pack with too few of them makes up the 5 from its Normal-tier words. It opens on the learn screen at `/daily`, which lists the 5 with their meanings and a speaker on each (and PLAY ALL) where a voice for the pack's language is known; START QUIZ then plays them as a duel, one round each, in which the player picks what the item means from four (target to base). It has no hearts of the player's: every run is one go at all 5 items, a miss (wrong or out of time) marks that item's square red and the run carries on, and it always ends on DAILY DONE with the streak, never GAME OVER. It counts as done once all 5 have been asked; leaving before the last item doesn't count, and the day can be started again. Its rounds go into word history, but it never keeps a best score; the HUD shows DAILY, the item count and 5 squares, one per item, in place of the stage bar. Started from the DAILY card on the hub; guests see the card muted, with "Sign in to play", and it opens nothing.
 _Avoid_: Daily duel, daily quiz
 
 **Streak**:

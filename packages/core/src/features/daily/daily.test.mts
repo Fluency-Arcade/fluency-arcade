@@ -15,8 +15,8 @@ import type { LanguagePack } from "../../packs/types.ts";
 import {
   clockAhead,
   completedDay,
+  dailyItemNumber,
   dailyStatusOf,
-  dailyWords,
   dayBefore,
   hubDailyStatus,
   isDailyRun,
@@ -29,9 +29,11 @@ import {
   timeLeft,
   utcDay,
 } from "./daily.ts";
+import { dailyItems, dailyRound } from "./dailySet.ts";
 
 const words = Array.from({ length: 40 }, (_, i) => ({
   id: `w${i}`,
+  kind: "word",
   target: `t${i}`,
   base: [`b${i}`],
   tier: 1 + (i % 3),
@@ -42,6 +44,23 @@ const pack = {
   words,
   gaps: [],
   grammar: [],
+  phrases: [],
+} as unknown as LanguagePack;
+
+/** Twelve phrases, tiers 1 to 3, one retired; every fourth word is an everyday word. */
+const phrases = Array.from({ length: 12 }, (_, i) => ({
+  id: `p${i}`,
+  kind: "phrase",
+  target: `phrase ${i}.`,
+  base: [`Meaning ${i}.`],
+  tier: 1 + (i % 3),
+  ...(i === 11 && { retired: true }),
+}));
+const withPhrases = {
+  ...pack,
+  meta: { ...pack.meta, id: "ph" },
+  words: words.map((w, i) => (i % 4 === 0 ? { ...w, everyday: true } : w)),
+  phrases,
 } as unknown as LanguagePack;
 
 describe("utcDay", () => {
@@ -62,25 +81,59 @@ describe("utcDay", () => {
   });
 });
 
-describe("dailyWords", () => {
+describe("dailyItems", () => {
   it("is the same for everyone on a day, in the same order", () => {
-    const a = dailyWords(pack, "2026-12-01").map((w) => w.id);
+    const a = dailyItems(withPhrases, "2026-12-01").map((w) => w.id);
 
     assert.deepEqual(
       a,
-      dailyWords(pack, "2026-12-01").map((w) => w.id),
+      dailyItems(withPhrases, "2026-12-01").map((w) => w.id),
     );
     assert.equal(a.length, DAILY_ITEMS);
     assert.equal(new Set(a).size, DAILY_ITEMS);
   });
-  it("uses Normal tiers only, and differs by day and by pack", () => {
-    const day = dailyWords(pack, "2026-12-01");
+  it("is 3 phrases, then 2 everyday words, all of Normal tiers and still asked", () => {
+    const day = dailyItems(withPhrases, "2026-12-01");
 
-    assert.ok(day.every((w) => w.tier <= 2));
-    assert.notDeepEqual(day, dailyWords(pack, "2026-12-02"));
-    const other: LanguagePack = { ...pack, meta: { ...pack.meta, id: "yy" } };
+    assert.deepEqual(
+      day.map((i) => i.kind),
+      ["phrase", "phrase", "phrase", "word", "word"],
+    );
+    assert.ok(day.every((i) => i.tier <= 2 && !i.retired));
+    assert.ok(day.slice(3).every((w) => w.kind === "word" && w.everyday));
+  });
+  it("differs by day and by pack", () => {
+    const day = dailyItems(withPhrases, "2026-12-01");
 
-    assert.notDeepEqual(day, dailyWords(other, "2026-12-01"));
+    assert.notDeepEqual(day, dailyItems(withPhrases, "2026-12-02"));
+    const other: LanguagePack = {
+      ...withPhrases,
+      meta: { ...withPhrases.meta, id: "yy" },
+    };
+
+    assert.notDeepEqual(day, dailyItems(other, "2026-12-01"));
+  });
+  it("fills up with Normal-tier words in a pack with no phrases or everyday words", () => {
+    const day = dailyItems(pack, "2026-12-01");
+
+    assert.equal(day.length, DAILY_ITEMS);
+    assert.equal(new Set(day.map((w) => w.id)).size, DAILY_ITEMS);
+    assert.ok(day.every((w) => w.kind === "word" && w.tier <= 2));
+  });
+  it("fills only the gap in a pack short of phrases and everyday words", () => {
+    const short = {
+      ...withPhrases,
+      words: words.map((w, i) => (i === 0 ? { ...w, everyday: true } : w)),
+      phrases: phrases.slice(0, 1),
+    } as unknown as LanguagePack;
+    const day = dailyItems(short, "2026-12-01");
+
+    assert.deepEqual(
+      day.slice(0, 2).map((i) => i.id),
+      ["p0", "w0"],
+    );
+    assert.equal(new Set(day.map((i) => i.id)).size, DAILY_ITEMS);
+    assert.ok(day.slice(2).every((w) => w.kind === "word" && w.tier <= 2));
   });
   it("seeded shuffle keeps every item", () => {
     assert.deepEqual(
@@ -90,34 +143,104 @@ describe("dailyWords", () => {
   });
 });
 
+describe("dailyRound", () => {
+  const [phrase, , , word] = dailyItems(withPhrases, "2026-12-01");
+
+  it("asks a phrase to-base, its meaning picked from four phrases' meanings", () => {
+    const round = dailyRound(withPhrases, phrase, Math.random);
+    const options = round.options ?? [];
+    const meanings = phrases.filter((p) => !p.retired).map((p) => p.base[0]);
+
+    assert.equal(round.itemId, phrase.id);
+    assert.equal(round.promptKind, "toBase");
+    assert.equal(round.prompt.text, phrase.target);
+    assert.equal(round.reveal.text, phrase.base[0]);
+    assert.equal(options.length, 4);
+    assert.equal(new Set(options).size, 4);
+    assert.ok(options.includes(phrase.base[0]));
+    assert.ok(options.every((o) => meanings.includes(o)));
+  });
+  it("asks a word to-base, its wrong options other words' meanings", () => {
+    const round = dailyRound(withPhrases, word, Math.random);
+    const options = round.options ?? [];
+
+    assert.equal(round.promptKind, "toBase");
+    assert.equal(options.length, 4);
+    assert.equal(new Set(options).size, 4);
+    assert.ok(options.every((o) => words.some((w) => w.base[0] === o)));
+  });
+  it("takes a phrase's wrong options from the nearest tier first, never a meaning that is the answer", () => {
+    // A tier-1 phrase with the asked one's meaning: never a wrong option.
+    const same = {
+      ...withPhrases,
+      phrases: [...phrases, { ...phrases[0], id: "twin", target: "twin." }],
+    } as unknown as LanguagePack;
+    const asked = same.phrases[0];
+    const round = dailyRound(same, asked, null);
+    const wrong = (round.options ?? []).filter((o) => o !== asked.base[0]);
+
+    assert.equal(wrong.length, 3);
+    assert.ok(
+      wrong.every((o) => phrases.find((p) => p.base[0] === o)?.tier === 1),
+    );
+  });
+});
+
 describe("daily run checks", () => {
   const day = "2026-12-01";
-  const ids = dailyWords(pack, day).map((w) => w.id);
-  const run = { minigameId: "word-strike", direction: "toBase", itemIds: ids };
+  const ids = dailyItems(withPhrases, day).map((w) => w.id);
+  const run = {
+    minigameId: "multiple-choice",
+    promptKinds: ids.map(() => "toBase"),
+    itemIds: ids,
+  };
 
   it("accepts the set in order, whole or as far as it got", () => {
-    assert.ok(isDailyRun(run, pack, day));
-    assert.ok(isDailyRun({ ...run, itemIds: ids.slice(0, 4) }, pack, day));
-  });
-  it("rejects another order, too many rounds, another minigame or direction", () => {
+    assert.ok(isDailyRun(run, withPhrases, day));
     assert.ok(
-      !isDailyRun(
-        { ...run, itemIds: [ids[1], ids[0], ...ids.slice(2)] },
-        pack,
+      isDailyRun(
+        {
+          ...run,
+          itemIds: ids.slice(0, 4),
+          promptKinds: run.promptKinds.slice(0, 4),
+        },
+        withPhrases,
         day,
       ),
     );
-    assert.ok(!isDailyRun({ ...run, itemIds: [...ids, ids[0]] }, pack, day));
-    assert.ok(!isDailyRun({ ...run, minigameId: "gap-guard" }, pack, day));
-    assert.ok(!isDailyRun({ ...run, direction: "toTarget" }, pack, day));
+  });
+  it("rejects another order, too many rounds, another minigame or a round asked the other way", () => {
+    assert.ok(
+      !isDailyRun(
+        { ...run, itemIds: [ids[1], ids[0], ...ids.slice(2)] },
+        withPhrases,
+        day,
+      ),
+    );
+    assert.ok(
+      !isDailyRun({ ...run, itemIds: [...ids, ids[0]] }, withPhrases, day),
+    );
+    assert.ok(
+      !isDailyRun({ ...run, minigameId: "word-strike" }, withPhrases, day),
+    );
+    assert.ok(
+      !isDailyRun(
+        { ...run, promptKinds: ["toTarget", ...run.promptKinds.slice(1)] },
+        withPhrases,
+        day,
+      ),
+    );
   });
   it("counts only a full run dealt today", () => {
-    assert.equal(completedDay({ ...run, day }, pack, day), day);
+    assert.equal(completedDay({ ...run, day }, withPhrases, day), day);
     assert.equal(
-      completedDay({ ...run, day, itemIds: ids.slice(0, 9) }, pack, day),
+      completedDay({ ...run, day, itemIds: ids.slice(0, 4) }, withPhrases, day),
       null,
     );
-    assert.equal(completedDay({ ...run, day }, pack, "2026-12-02"), null);
+    assert.equal(
+      completedDay({ ...run, day }, withPhrases, "2026-12-02"),
+      null,
+    );
   });
 });
 
@@ -238,6 +361,21 @@ describe("a daily duel", () => {
       "missed",
       "right",
     ]);
+  });
+  it("numbers the item being asked, or the one just answered while its band shows", () => {
+    assert.equal(dailyItemNumber(play(["rival", "you"], 4)), 3);
+    assert.equal(
+      dailyItemNumber(
+        duelReducer(play(["rival"], 3), {
+          type: "resolve",
+          loser: "you",
+          reason: "timeout",
+          at: 9,
+        }),
+      ),
+      2,
+    );
+    assert.equal(dailyItemNumber(play(["rival", "you", "rival"])), 3);
   });
   it("is still being played before the last item, and never sets a best", () => {
     const mid = play(["rival", "you"], 10);

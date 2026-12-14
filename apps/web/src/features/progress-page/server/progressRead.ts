@@ -8,7 +8,7 @@ import {
   type ProgressWindow,
 } from "@fluency-arcade/core/features/progress-page/progressSeries";
 import { labelTimeline } from "@fluency-arcade/core/features/wordbook/wordbookLabels";
-import { loadPack } from "@fluency-arcade/core/packs/index";
+import { loadPack, packItems } from "@fluency-arcade/core/packs/index";
 
 import { readAnswerRows } from "@/features/study/server/data/due";
 
@@ -35,7 +35,7 @@ export async function readProgress(
     loadPack(packId),
     readAnswerRows(userId, packId),
   ]);
-  const items = [...pack.words, ...pack.grammar];
+  const items = packItems(pack);
   const known = new Set(items.map((i) => i.id));
   const rows = all.filter((r) => known.has(r.itemId));
   const now = new Date();

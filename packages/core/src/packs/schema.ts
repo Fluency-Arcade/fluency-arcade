@@ -56,6 +56,24 @@ export const wordItemSchema = z.strictObject({
   base: z.array(text).min(1),
   /** How hard the word is, 1 (easiest) to 3, from its source grade (ADR 0009). Difficulty picks which tiers a duel draws. */
   tier,
+  /** A word worth knowing day to day (receipt, cash, toilet): the daily challenge asks two of them each day. */
+  everyday: z.literal(true).optional(),
+});
+
+/**
+ * A whole phrase as it is said, e.g. "계산서 주세요." (Could I get the bill,
+ * please?). Only the daily challenge asks phrases for now; notes about when
+ * to say one go in `notes.json`, like word notes.
+ */
+export const phraseItemSchema = z.strictObject({
+  ...envelope,
+  kind: z.literal("phrase"),
+  /** The phrase as said, with its punctuation. */
+  target: text,
+  /** Accepted meanings; the first is the main one, shown. Each phrase means one clear thing. */
+  base: z.array(text).min(1),
+  /** How hard the phrase is, 1 (easiest) to 3 (ADR 0009). */
+  tier,
 });
 
 /** A grammar point that isn't a word, e.g. the object particle 을/를. */
@@ -286,6 +304,7 @@ export const languagePackSchema = z.strictObject({
   meta: packMetaSchema,
   words: z.array(wordItemSchema),
   grammar: z.array(grammarItemSchema),
+  phrases: z.array(phraseItemSchema),
   gaps: z.array(gapPromptSchema),
   feedback: feedbackPhrasesSchema,
   matching: matchingSettingsSchema,

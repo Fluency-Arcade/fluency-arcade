@@ -2,7 +2,11 @@
 
 import type { StudySession } from "@fluency-arcade/core/features/study/flashcards";
 import type { CardRating } from "@fluency-arcade/core/game/fsrs/cardOf";
-import type { LanguageInfo, WordItem } from "@fluency-arcade/core/packs/types";
+import type {
+  LanguageInfo,
+  PhraseItem,
+  WordItem,
+} from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
@@ -34,7 +38,8 @@ export function Flashcard({
 }: {
   run: StudyRun;
   card: StudyCard;
-  item: WordItem;
+  /** A word, or a phrase the daily challenge asked (DUE takes it under to-base). */
+  item: WordItem | PhraseItem;
   session: StudySession;
   setName: string;
   onFlip: () => void;
@@ -52,7 +57,10 @@ export function Flashcard({
         prompt={prompt}
         word={
           asksTarget ? (
-            <WordWithReading text={item.target} reading={item.reading} />
+            <WordWithReading
+              text={item.target}
+              reading={item.kind === "word" ? item.reading : undefined}
+            />
           ) : (
             prompt
           )
@@ -70,7 +78,10 @@ export function Flashcard({
           {t("study.answer")}
         </span>
         <span lang={target.code} dir={target.dir} className={c.answer}>
-          <WordWithReading text={item.target} reading={item.reading} />
+          <WordWithReading
+            text={item.target}
+            reading={item.kind === "word" ? item.reading : undefined}
+          />
         </span>
         <span className={c.rule} aria-hidden="true" />
         <span lang={base.code} dir={base.dir} className={c.meaning}>

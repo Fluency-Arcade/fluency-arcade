@@ -2,7 +2,9 @@ import { FUSE_SEGMENTS } from "@fluency-arcade/core/config/game";
 import type { DuelState } from "@fluency-arcade/core/game/duel";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
-import type { ReactNode } from "react";
+import type { ComponentType, ReactNode } from "react";
+
+import type { PromptFrameProps } from "@/game/types";
 
 import { FeedbackBand } from "./FeedbackBand";
 import { FuseBar } from "./FuseBar";
@@ -22,6 +24,7 @@ export function PromptBoard({
   onStart,
   ready,
   grid,
+  promptFrame,
 }: {
   state: DuelState;
   pack: PackShell;
@@ -31,6 +34,8 @@ export function PromptBoard({
   ready?: ReactNode;
   /** Matching pairs: the tiles, shown under the board's fuse in place of the prompt. */
   grid?: ReactNode;
+  /** The minigame's own parts around the prompt (`Minigame.PromptFrame`). */
+  promptFrame?: ComponentType<PromptFrameProps>;
 }) {
   const t = useTranslations();
 
@@ -82,6 +87,7 @@ export function PromptBoard({
               state={state}
               fuseLit={fuseLit}
               fuseActive={fuseActive}
+              Frame={promptFrame}
             />
           )}
         </>

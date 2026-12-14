@@ -1,25 +1,26 @@
 "use client";
 
-import { DAILY_OPTS } from "@fluency-arcade/core/features/daily/daily";
+import { DAILY_OPTS } from "@fluency-arcade/core/features/daily/dailySet";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 
 import { useAccount } from "@/features/account/useAccount";
 import { duelsSent } from "@/features/duel/history";
 import { usePackContent } from "@/features/language/usePackContent";
-import { wordStrike } from "@/game/minigames/word-strike/WordStrike";
 import { useViewportHeight, viewportVars } from "@/lib/useViewportHeight";
 
 import { packVars } from "../../components/packVars";
 import { PortalRoot } from "../../components/ui/PortalRoot";
 import { Duel } from "../duel/Duel";
 import { useChosenPack } from "../language/ChosenPack";
+import { dailyQuiz } from "./DailyQuiz";
 import { DailySkeleton } from "./DailySkeleton";
 
 import styles from "../duel/game.module.css";
 
 /**
- * `/daily`: the daily challenge, a solo Word Strike duel over the day's set.
+ * `/daily/quiz`: the daily challenge's quiz, a solo duel over the day's
+ * set, each item's meaning picked from four.
  * `day` is the server's UTC day, read on arrival: the server sent away a
  * guest or a finished account, and lets a run that finishes here stay on its
  * game over. Until the pack's words arrive it shows the page's skeleton: the
@@ -49,7 +50,7 @@ export function DailyScreen({ day }: { day: string }) {
       {pack ? (
         <Duel
           pack={pack}
-          minigame={wordStrike}
+          minigame={dailyQuiz}
           direction={DAILY_OPTS.direction}
           difficulty={DAILY_OPTS.difficulty}
           practice={null}

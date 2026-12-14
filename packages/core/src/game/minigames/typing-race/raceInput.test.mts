@@ -117,6 +117,7 @@ describe("a mistyped word in the review", () => {
       },
     ],
     grammar: [],
+    phrases: [],
   } as unknown as LanguagePack;
   const miss = (p: Partial<RacePiece>) => ({
     shown: "sol",

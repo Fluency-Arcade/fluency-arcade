@@ -308,7 +308,9 @@
   background: var(--accent);
 }
 
-.areaStudy {
+/* Study mode, the Wordbook and the daily challenge share the teal of the DAILY strip. */
+.areaStudy,
+.areaDaily {
   background: var(--player);
 }
 

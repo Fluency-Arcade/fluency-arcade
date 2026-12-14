@@ -15,6 +15,7 @@ import type {
   languagePackSchema,
   matchingSettingsSchema,
   packMetaSchema,
+  phraseItemSchema,
   scenesSchema,
   wordItemSchema,
   wordNotesSchema,
@@ -32,7 +33,8 @@ export type MatchingSettings = z.infer<typeof matchingSettingsSchema>;
 /** Items: what the player learns. Word history is kept per item id. */
 export type WordItem = z.infer<typeof wordItemSchema>;
 export type GrammarItem = z.infer<typeof grammarItemSchema>;
-export type Item = WordItem | GrammarItem;
+export type PhraseItem = z.infer<typeof phraseItemSchema>;
+export type Item = WordItem | GrammarItem | PhraseItem;
 
 /** Prompts: one way of asking about an item, named by `tests`. */
 export type GapPrompt = z.infer<typeof gapPromptSchema>;
@@ -41,7 +43,7 @@ export type LanguagePack = z.infer<typeof languagePackSchema>;
 
 /**
  * What every screen has at once: the pack's meta, feedback phrases and matching
- * settings. Words, gaps and grammar points load apart (`PackContent`) for the
+ * settings. Words, gaps, grammar points and phrases load apart (`PackContent`) for the
  * chosen language only, so no screen bundles every pack's.
  */
 /** A story mode scene (#594) and one of its lines. */
@@ -50,5 +52,6 @@ export type SceneLine = Scene["lines"][number];
 
 export type WordNote = z.infer<typeof wordNotesSchema>[number];
 
-export type PackShell = Omit<LanguagePack, "words" | "gaps" | "grammar">;
-export type PackContent = Pick<LanguagePack, "words" | "gaps" | "grammar">;
+type ContentKey = "words" | "gaps" | "grammar" | "phrases";
+export type PackShell = Omit<LanguagePack, ContentKey>;
+export type PackContent = Pick<LanguagePack, ContentKey>;

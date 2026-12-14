@@ -43,6 +43,7 @@ const pack: LanguagePack = {
       retired: true,
     },
   ],
+  phrases: [],
   grammar: [
     {
       id: "grammar.subject",

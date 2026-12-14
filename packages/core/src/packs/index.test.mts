@@ -7,12 +7,17 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import {
+  askablePhrases,
+  findItem,
   getPackShell,
+  itemTier,
   listPacks,
   loadedPack,
   loadPack,
   onPackLoaded,
+  packItems,
 } from "./index.ts";
+import type { LanguagePack } from "./types.ts";
 
 describe("loadPack", () => {
   it("shares one fetch per pack, and announces its arrival once", async () => {
@@ -55,5 +60,38 @@ describe("listPacks", () => {
     assert.ok(!listPacks().some((p) => p.id === "en-ko"));
     assert.equal(getPackShell("en-ko").meta.base.code, "ko");
     assert.ok((await loadPack("en-ko")).words.length >= 600);
+  });
+});
+
+describe("phrases", () => {
+  const phrase = (id: string, retired?: true) => ({
+    id,
+    kind: "phrase" as const,
+    target: `${id}.`,
+    base: [`${id} meaning`],
+    tier: 2 as const,
+    ...(retired && { retired }),
+  });
+  const pack = {
+    words: [{ id: "w", kind: "word", target: "w", base: ["w"], tier: 1 }],
+    grammar: [{ id: "g", kind: "grammar", target: "g", base: "g", tier: 1 }],
+    phrases: [phrase("p"), phrase("old", true)],
+    gaps: [],
+  } as unknown as LanguagePack;
+
+  it("are items: listed with words and grammar, found by id and tier, retired ones too", () => {
+    assert.deepEqual(
+      packItems(pack).map((i) => i.id),
+      ["w", "g", "p", "old"],
+    );
+    assert.equal(findItem(pack, "old")?.kind, "phrase");
+    assert.equal(itemTier(pack, "p"), 2);
+  });
+
+  it("are asked only while not retired", () => {
+    assert.deepEqual(
+      askablePhrases(pack).map((p) => p.id),
+      ["p"],
+    );
   });
 });

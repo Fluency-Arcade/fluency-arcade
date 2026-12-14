@@ -1,16 +1,11 @@
 /**
- * The daily challenge's pure rules: the day's set, the UTC day and the
- * streak. Both apps and the server read them here, so they can't draw
- * different words.
+ * The daily challenge's pure rules: the run check, the UTC day and the
+ * streak. Both apps and the server read them here, so they can't count
+ * different runs. The day's set and its rounds are in `./dailySet.ts`.
  */
-import { DAILY_ITEMS } from "../../config/game.ts";
-import {
-  buildRound,
-  promptCards,
-} from "../../game/minigames/word-strike/wordStrikeRounds.ts";
-import type { MinigameOptions, RoundDraw } from "../../game/types.ts";
-import { seededShuffle } from "../../lib/random.ts";
-import type { LanguagePack, WordItem } from "../../packs/types.ts";
+import type { DuelState } from "../../game/duel.ts";
+import type { LanguagePack } from "../../packs/types.ts";
+import { dailyItems } from "./dailySet.ts";
 
 /**
  * How far the server's clock is ahead of the device's (ms, negative when
@@ -38,12 +33,6 @@ export function timeLeft(ms: number): { hours: number } | { minutes: number } {
   return hours > 0 ? { hours } : { minutes };
 }
 
-/** The daily challenge is always Word Strike on Normal tiers, target to base. */
-export const DAILY_OPTS: MinigameOptions = {
-  direction: "toBase",
-  difficulty: "normal",
-};
-
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /** The UTC calendar day ("2026-12-01"): the day changes at 00:00 UTC for everyone. */
@@ -67,47 +56,42 @@ export function secondsUntilNextDay(now: Date): number {
 }
 
 /**
- * The day's words for a pack: a seeded shuffle of its prompt cards (so a
- * prompt shared by two words is asked once), the first of each card. The same
- * for every player, in the same order.
+ * The number of the daily item on screen, 1 to the set's size: the one
+ * being asked, or the one just answered while its band shows and at the end.
  */
-export function dailyWords(pack: LanguagePack, day: string): WordItem[] {
-  return seededShuffle(promptCards(pack, DAILY_OPTS), `${pack.meta.id}:${day}`)
-    .slice(0, DAILY_ITEMS)
-    .map((card) => card[0]);
-}
+export function dailyItemNumber(
+  state: Pick<DuelState, "dailyTotal" | "rounds" | "phase">,
+): number {
+  const asking = state.phase !== "resolving" && state.phase !== "gameOver";
 
-/** Deals the day's words in order, once each. */
-export function dailyDraw(pack: LanguagePack, day: string): RoundDraw {
-  const words = dailyWords(pack, day);
-  let i = 0;
-
-  return {
-    next: () => buildRound(pack, DAILY_OPTS, words[i++ % words.length]),
-    workIn: () => {
-      // The set is the same for everyone, so missed items are not woven in.
-    },
-  };
+  return Math.min(
+    state.rounds.length + (asking ? 1 : 0),
+    state.dailyTotal ?? 0,
+  );
 }
 
 /** The parts of a sent duel that decide whether it is a valid daily run. */
 export interface DailyRunCheck {
   minigameId: string;
-  direction: string | null;
+  /** Each round's prompt kind, in order. */
+  promptKinds: readonly string[];
   itemIds: readonly string[];
 }
 
-/** Whether the duel is Word Strike, target to base, asked over the day's set in order as far as it got. */
+/** The minigame a daily challenge is played as: its meaning picked from four. */
+const DAILY_MINIGAME = "multiple-choice";
+
+/** Whether the duel is the daily quiz, every round target to base, asked over the day's set in order as far as it got. */
 export function isDailyRun(
   run: DailyRunCheck,
   pack: LanguagePack,
   day: string,
 ): boolean {
-  const set = dailyWords(pack, day);
+  const set = dailyItems(pack, day);
 
   return (
-    run.minigameId === "word-strike" &&
-    run.direction === DAILY_OPTS.direction &&
+    run.minigameId === DAILY_MINIGAME &&
+    run.promptKinds.every((kind) => kind === "toBase") &&
     run.itemIds.length <= set.length &&
     run.itemIds.every((id, i) => id === set[i].id)
   );
@@ -123,7 +107,7 @@ export function completedDay(
   today: string,
 ): string | null {
   return run.day === today &&
-    run.itemIds.length === dailyWords(pack, today).length
+    run.itemIds.length === dailyItems(pack, today).length
     ? today
     : null;
 }

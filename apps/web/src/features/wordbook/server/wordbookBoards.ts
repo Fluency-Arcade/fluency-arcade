@@ -13,7 +13,7 @@ import type {
 } from "@fluency-arcade/core/features/wordbook/wordbook";
 import { labelItems } from "@fluency-arcade/core/features/wordbook/wordbookLabels";
 import type { TimedAnswerRow } from "@fluency-arcade/core/game/fsrs/dueCards";
-import { loadPack } from "@fluency-arcade/core/packs/index";
+import { loadPack, packItems } from "@fluency-arcade/core/packs/index";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 
 import { readAnswerRows } from "@/features/study/server/data/due";
@@ -31,7 +31,7 @@ async function readLabelled(
   answers: Promise<TimedAnswerRow[]> = readAnswerRows(userId, packId),
 ) {
   const [pack, all] = await Promise.all([loadPack(packId), answers]);
-  const known = new Set([...pack.words, ...pack.grammar].map((i) => i.id));
+  const known = new Set(packItems(pack).map((i) => i.id));
   const rows = all.filter((r) => known.has(r.itemId));
   const now = new Date();
 
