@@ -855,6 +855,9 @@ export const en = {
     dueFresh:
       "No cards yet. Every word you study or play becomes a card, and comes back here when it's due.",
     tomorrow: "+{n} TOMORROW",
+    /** Under the DUE count with cards due: {min} whole minutes for one session at the account's average answer time, {tomorrow} the cards due tomorrow (left out at 0). */
+    dueMeta:
+      "ABOUT {min, number} MIN{tomorrow, plural, =0 {} other { · +# TOMORROW}}",
     newCount:
       "{n, plural, one {word never answered} other {words never answered}}",
     newNone: "No new words at this difficulty",

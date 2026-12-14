@@ -40,3 +40,38 @@ export function LockIcon() {
     </svg>
   );
 }
+
+/** WORDBOOK's pixel chevron. */
+export function ChevronIcon() {
+  return (
+    <svg
+      width="6"
+      height="10"
+      viewBox="0 0 4 7"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+    >
+      <path
+        fill="currentColor"
+        d="M0 0h1v1h-1zM1 1h1v1h-1zM2 2h1v1h-1zM3 3h1v1h-1zM2 4h1v1h-1zM1 5h1v1h-1zM0 6h1v1h-1z"
+      />
+    </svg>
+  );
+}
+
+/** The play triangle on a deck's STUDY (board St58A*). */
+export function PlayIcon() {
+  return (
+    <svg
+      className={s.playIcon}
+      viewBox="0 0 4 7"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+    >
+      <path
+        fill="currentColor"
+        d="M0 0h1v7h-1zM1 1h1v5h-1zM2 2h1v3h-1zM3 3h1v1h-1z"
+      />
+    </svg>
+  );
+}

@@ -4,6 +4,7 @@ import {
   type DueDeck,
   dueDecks,
 } from "@fluency-arcade/core/features/study/studyShelf";
+import { answerTimeMs } from "@fluency-arcade/core/features/wordbook/dueToday";
 import type { Difficulty, Direction } from "@fluency-arcade/core/game/types";
 import { isPackId, loadPack } from "@fluency-arcade/core/packs/index";
 import { cacheLife, cacheTag } from "next/cache";
@@ -15,9 +16,10 @@ import { readAnswerRows } from "./due";
 
 import "server-only";
 
-/** What the study screen's decks show: each direction's DUE deck and how many NEW WORDS each difficulty has. */
+/** What the study screen's decks show: each direction's DUE deck, the account's average answer time for its ABOUT N MIN, and how many NEW WORDS each difficulty has. */
 export type StudyShelf = {
   due: Record<Direction, DueDeck>;
+  answerMs: number;
   newWords: Record<Difficulty, number>;
 };
 
@@ -46,9 +48,11 @@ export async function loadStudyShelf(
     loadPack(packId),
   ]);
   const count = (d: Difficulty) => newWordIds(pack, answered, d).length;
+  const now = new Date();
 
   return {
-    due: dueDecks(rows, new Date()),
+    due: dueDecks(rows, now),
+    answerMs: answerTimeMs(rows, now),
     newWords: {
       easy: count(DIFFICULTIES[0]),
       normal: count(DIFFICULTIES[1]),

@@ -3,29 +3,34 @@
 import { STUDY } from "@fluency-arcade/core/config/game";
 import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
 import type { DueDeck as Due } from "@fluency-arcade/core/features/study/studyShelf";
+import { practiceMinutes } from "@fluency-arcade/core/features/wordbook/dueToday";
 import type { Difficulty } from "@fluency-arcade/core/game/types";
 import { useTranslations } from "next-intl";
 
 import { Button } from "../../components/ui/Button";
 import { DifficultySwitch } from "../settings/SettingsSwitches";
 import { useSoloSettings } from "../single-player/soloSettings";
-import { DeckIcon, LockIcon } from "./DeckIcons";
+import { DeckIcon, LockIcon, PlayIcon } from "./DeckIcons";
 
 import tm from "../../components/title.module.css";
 import s from "./study.module.css";
 
 /**
- * DUE (board St58A*): the cards due now in the chosen direction, with how
- * many more come due tomorrow, and STUDY with the session's size. With none
+ * DUE (board St58A*): the cards due now in the chosen direction, with
+ * about how long the session takes at the account's average answer time
+ * (`answerMs`, as the Wordbook's PRACTISE N DUE) and how many more come
+ * due tomorrow, and STUDY with the session's size. With none
  * due its STUDY is off with the reason; a brand-new account has no cards
  * yet. `deck` is null when the shelf didn't load: STUDY still deals.
  */
 export function DueDeck({
   deck,
+  answerMs,
   dealing,
   onStudy,
 }: {
   deck: Due | null;
+  answerMs: number | null;
   dealing: boolean;
   onStudy: () => void;
 }) {
@@ -56,10 +61,20 @@ export function DueDeck({
           </span>
         )
       )}
-      {deck && deck.tomorrow > 0 && (
+      {deck && n !== null && n > 0 && answerMs !== null ? (
         <span className={s.small}>
-          {t("study.tomorrow", { n: deck.tomorrow })}
+          {t("study.dueMeta", {
+            min: practiceMinutes(Math.min(n, STUDY.dueSession), answerMs),
+            tomorrow: deck.tomorrow,
+          })}
         </span>
+      ) : (
+        deck &&
+        deck.tomorrow > 0 && (
+          <span className={s.small}>
+            {t("study.tomorrow", { n: deck.tomorrow })}
+          </span>
+        )
       )}
       <Button
         variant="primary"
@@ -74,6 +89,7 @@ export function DueDeck({
         }
         onClick={onStudy}
       >
+        {has && <PlayIcon />}
         {n !== null && n > 0
           ? t("study.studyCount", { n: Math.min(n, STUDY.dueSession) })
           : t("study.study")}
@@ -136,6 +152,7 @@ export function NewDeck({
         aria-label={none ? t("study.newNoneAria") : undefined}
         onClick={onStudy}
       >
+        {!none && <PlayIcon />}
         {n !== null && n > 0
           ? t("study.studyCount", { n: Math.min(n, STUDY.newSession) })
           : t("study.study")}

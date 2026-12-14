@@ -8,6 +8,7 @@ import { useTranslations } from "next-intl";
 import { useMenuScreen } from "../../components/MenuScreen";
 import { Button } from "../../components/ui/Button";
 import { DirectionSwitch } from "../settings/SettingsSwitches";
+import { ChevronIcon } from "./DeckIcons";
 import { DueDeck, LockedDeck, NewDeck } from "./Decks";
 import type { StudyShelf } from "./server/data/studyShelf";
 import { studyDirection } from "./studyDirection";
@@ -80,6 +81,7 @@ export function Shelf({
           <>
             <DueDeck
               deck={shelf?.due[direction] ?? null}
+              answerMs={shelf?.answerMs ?? null}
               dealing={dealing}
               onStudy={() => onStudy("due")}
             />
@@ -99,22 +101,5 @@ export function Shelf({
         <div className={s.slot} aria-hidden="true" />
       </div>
     </>
-  );
-}
-
-function ChevronIcon() {
-  return (
-    <svg
-      width="6"
-      height="10"
-      viewBox="0 0 4 7"
-      shapeRendering="crispEdges"
-      aria-hidden="true"
-    >
-      <path
-        fill="currentColor"
-        d="M0 0h1v1h-1zM1 1h1v1h-1zM2 2h1v1h-1zM3 3h1v1h-1zM2 4h1v1h-1zM1 5h1v1h-1zM0 6h1v1h-1z"
-      />
-    </svg>
   );
 }

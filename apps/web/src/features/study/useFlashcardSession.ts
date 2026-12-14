@@ -30,18 +30,11 @@ export function useFlashcardSession(
       Date.now(),
     ),
   );
-  const stateRef = useRef(state);
   const sentRef = useRef(false);
   const over = state.queue.length === 0;
 
-  useEffect(() => {
-    stateRef.current = state;
-  }, [state]);
-
   const send = () => {
-    const s = stateRef.current;
-
-    if (sentRef.current || s.ratings.length === 0) {
+    if (sentRef.current || state.ratings.length === 0) {
       return;
     }
 
@@ -50,7 +43,7 @@ export function useFlashcardSession(
       studyRecordOf(
         id,
         { packId: run.pack.meta.id, direction: run.direction },
-        s,
+        state,
         Date.now(),
       ),
     );

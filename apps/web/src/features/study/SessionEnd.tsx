@@ -82,6 +82,8 @@ export function SessionEnd({
             variant="primary"
             className={c.endButton}
             disabled={dealing}
+            // eslint-disable-next-line jsx-a11y/no-autofocus -- focus moves to the next action (docs/standards.md section 6) at the session end.
+            autoFocus
             onClick={onMore}
           >
             {t("study.end.more")}

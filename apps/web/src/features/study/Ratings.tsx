@@ -70,6 +70,8 @@ export function Ratings({
             key={rating}
             className={`${c.rate} ${c[rating]}`}
             aria-label={t("study.rateAria", { rating: name, key: i + 1, when })}
+            // eslint-disable-next-line jsx-a11y/no-autofocus -- focus moves to the next action (docs/standards.md section 6): after a flip, GOOD, so Enter rates as Anki's default does.
+            autoFocus={rating === "good"}
             onClick={() => onRate(rating)}
           >
             <span className={c.rateNumber} aria-hidden="true">

@@ -37,6 +37,12 @@
   letter-spacing: 2px;
 }
 
+/* The skeleton's empty switch frame, about the size of a pack's CARDS switch. */
+.switchSkeleton {
+  width: calc(172px * var(--s));
+  cursor: default;
+}
+
 .wordbookLink {
   display: inline-flex;
   gap: calc(10px * var(--s));
@@ -156,6 +162,11 @@
 /* The Single player area's difficulty switch, without its signal bars, as on the board. */
 .difficulty [aria-hidden="true"] {
   display: none;
+}
+
+.playIcon {
+  width: calc(8px * var(--s));
+  height: calc(14px * var(--s));
 }
 
 .deckButton {

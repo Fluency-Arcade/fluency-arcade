@@ -19,13 +19,28 @@ export type DueDeck = { due: string[]; tomorrow: number; cards: number };
 const HOUR_MS = 3_600_000;
 
 /** The cards in `kind` as of `now`. */
-const cardsIn = (rows: readonly AnswerRow[], kind: Direction, now: Date) =>
-  [
-    ...Map.groupBy(
-      rows.filter((r) => r.promptKind === kind),
-      (r) => r.itemId,
-    ).values(),
-  ].map((answers) => cardOf(answers.map(cardAnswerOf), now));
+function cardsIn(rows: readonly AnswerRow[], kind: Direction, now: Date) {
+  // React Native's Hermes has no `Map.groupBy`: a loop instead.
+  const byItem = new Map<string, AnswerRow[]>();
+
+  for (const r of rows) {
+    if (r.promptKind !== kind) {
+      continue;
+    }
+
+    const answers = byItem.get(r.itemId);
+
+    if (answers) {
+      answers.push(r);
+    } else {
+      byItem.set(r.itemId, [r]);
+    }
+  }
+
+  return [...byItem.values()].map((answers) =>
+    cardOf(answers.map(cardAnswerOf), now),
+  );
+}
 
 /** How many of `cards` aren't due now but come due within `WORDBOOK.tomorrowHours`, as `dueForecast` counts items. */
 function dueTomorrow(cards: readonly Card[], now: Date) {
