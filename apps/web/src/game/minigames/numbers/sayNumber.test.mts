@@ -29,4 +29,18 @@ describe("numberSayer", () => {
     assert.equal(numberSayer("es", 2026)(date).text, "14 de diciembre");
     assert.equal(numberSayer("pl", 2026)(date).text, "14 grudnia");
   });
+
+  it("says a price as a whole amount in its currency", () => {
+    const price = (
+      code: string,
+      currency: "KRW" | "EUR" | "CNY",
+      amount: number,
+    ) =>
+      numberSayer(code, 2026, currency)({ kind: "price", amount, currency })
+        .text;
+
+    assert.equal(price("ko", "KRW", 3000), "₩3,000");
+    assert.equal(price("es", "EUR", 45), "45\u00a0€");
+    assert.equal(price("zh", "CNY", 45), "¥45");
+  });
 });

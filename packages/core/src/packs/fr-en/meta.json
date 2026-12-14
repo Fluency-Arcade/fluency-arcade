@@ -82,5 +82,7 @@
       "licence": "CC BY-SA 4.0",
       "usage": "Reference for meanings; English answers were written by hand."
     }
-  ]
+  ],
+  "numbers": { "plus": "plus", "minus": "moins" },
+  "currency": "EUR"
 }

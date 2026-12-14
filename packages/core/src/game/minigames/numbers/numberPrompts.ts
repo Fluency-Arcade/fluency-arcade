@@ -1,11 +1,12 @@
 /**
- * Numbers' number prompts: a time or a date, drawn at random, said in the
- * pack's language and answered in digits. Plain functions with no `Intl`
- * (Hermes lacks parts of it): the app says each prompt with its own
- * formatting and hands back the words (ADR 0029).
+ * Numbers' number prompts: a time, a date, a sum or a price, drawn at random,
+ * said in the pack's language and answered in digits. Plain functions with no
+ * `Intl` (Hermes lacks parts of it): the app says times, dates and prices with
+ * its own formatting and hands back the words (ADR 0029); a sum is digits and
+ * the pack's own words for plus and minus.
  */
 import { RULES } from "../../../config/game.ts";
-import type { LanguagePack } from "../../../packs/types.ts";
+import type { LanguagePack, PackMeta } from "../../../packs/types.ts";
 import {
   answerLang,
   langText,
@@ -15,10 +16,21 @@ import {
   type RoundDraw,
 } from "../../types.ts";
 
-/** A number prompt: a time of day (hour 0–23) or a day of the year (month 1–12). Generated, never a pack item. */
+type Currency = NonNullable<PackMeta["currency"]>;
+
+/**
+ * A number prompt: a time of day (hour 0–23), a day of the year (month 1–12),
+ * a sum of two whole numbers, or a whole price in the pack's currency.
+ * Generated, never a pack item.
+ */
 export type NumberPrompt =
   | { kind: "time"; hour: number; minute: number }
-  | { kind: "date"; month: number; day: number };
+  | { kind: "date"; month: number; day: number }
+  | { kind: "sum"; a: number; op: "plus" | "minus"; b: number }
+  | { kind: "price"; amount: number; currency: Currency };
+
+/** The prompts the app says; a sum core says itself. */
+export type SaidPrompt = Exclude<NumberPrompt, { kind: "sum" }>;
 
 /**
  * How the app said a prompt: the words, and for a time whether its clock
@@ -29,19 +41,53 @@ interface SaidNumber {
   twelveHour: boolean;
 }
 
-export type SayNumber = (prompt: NumberPrompt) => SaidNumber;
+export type SayNumber = (prompt: SaidPrompt) => SaidNumber;
+
+/** The kinds answered in four boxes, two pairs of digits. */
+type BoxedKind = Extract<NumberKind, "time" | "date">;
 
 /** What the answer boxes draw between the two pairs of digits: never typed. */
-export const NUMBER_SEPARATOR: Record<NumberKind, string> = {
+export const NUMBER_SEPARATOR: Record<BoxedKind, string> = {
   time: ":",
   date: "/",
 };
 
-/** Every answer is four digits: HH:MM or DD/MM (day then month, the English base's order). */
+/** A time or a date is four digits: HH:MM or DD/MM (day then month, the English base's order). */
 export const NUMBER_DIGITS = 4;
 
-/** Before this stage a time is a whole, half or quarter hour; from it, any minute. */
-const ANY_MINUTE_STAGE = 3;
+/** The most digits the open box takes: more than any sum or price, so it never hints at the length. */
+export const OPEN_BOX_DIGITS = 7;
+
+/**
+ * A sum or a price is typed into one open box, the same size whatever the
+ * answer, so it never shows how many digits; a time or a date into four boxes.
+ */
+export const isOpenBox = (kind: NumberKind): kind is "sum" | "price" =>
+  kind === "sum" || kind === "price";
+
+/**
+ * Before this stage a time is a whole, half or quarter hour and a sum makes
+ * at most 20; from it, any minute and sums up to 100.
+ */
+const HARDER_STAGE = 3;
+
+/** The biggest result a sum makes before and from `HARDER_STAGE`. */
+const SUM_MAX = { early: 20, later: 100 };
+
+/**
+ * The whole amounts a PRICE round asks in each currency, sized to what things
+ * cost there: won in hundreds, yen in tens, the rest in whole units.
+ */
+export const PRICE_AMOUNTS: Record<
+  Currency,
+  { min: number; max: number; step: number }
+> = {
+  KRW: { min: 1000, max: 50_000, step: 100 },
+  JPY: { min: 100, max: 10_000, step: 10 },
+  CNY: { min: 1, max: 500, step: 1 },
+  EUR: { min: 1, max: 100, step: 1 },
+  PLN: { min: 1, max: 400, step: 1 },
+};
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -51,19 +97,68 @@ const pick = (n: number, random: () => number) => Math.floor(random() * n);
 const daysIn = (year: number, month: number) =>
   new Date(Date.UTC(year, month, 0)).getUTCDate();
 
-/** A time or a date, half each; a time's minute is a quarter hour before stage 3. A date is a real day of `year`. */
+/** A sum of two numbers from 1, its result at most `max` and never below 0. */
+function drawSum(max: number, random: () => number): NumberPrompt {
+  if (random() < 0.5) {
+    const a = 1 + pick(max - 1, random);
+
+    return { kind: "sum", a, op: "plus", b: 1 + pick(max - a, random) };
+  }
+
+  const a = 1 + pick(max, random);
+
+  return { kind: "sum", a, op: "minus", b: 1 + pick(a, random) };
+}
+
+/** A whole price in the currency, one of its steps between its least and most. */
+function drawPrice(currency: Currency, random: () => number): NumberPrompt {
+  const { min, max, step } = PRICE_AMOUNTS[currency];
+  const amount = min + step * pick((max - min) / step + 1, random);
+
+  return { kind: "price", amount, currency };
+}
+
+/**
+ * Any kind the pack can say, in equal shares: a time and a date always, a sum
+ * when it has the words for plus and minus, a price when it has a currency.
+ * A time's minute is a quarter hour and a sum makes at most 20 before stage 3.
+ * A date is a real day of `year`.
+ */
 export function drawNumberPrompt({
   stage,
   year,
+  meta = {},
   random = Math.random,
 }: {
   stage: number;
   year: number;
+  meta?: Pick<PackMeta, "numbers" | "currency">;
   random?: () => number;
 }): NumberPrompt {
-  if (random() < 0.5) {
-    const minute =
-      stage < ANY_MINUTE_STAGE ? 15 * pick(4, random) : pick(60, random);
+  const harder = stage >= HARDER_STAGE;
+  const { currency } = meta;
+  const kinds: NumberKind[] = ["time", "date"];
+
+  if (meta.numbers) {
+    kinds.push("sum");
+  }
+
+  if (currency) {
+    kinds.push("price");
+  }
+
+  const kind = kinds[pick(kinds.length, random)];
+
+  if (kind === "sum") {
+    return drawSum(harder ? SUM_MAX.later : SUM_MAX.early, random);
+  }
+
+  if (kind === "price" && currency) {
+    return drawPrice(currency, random);
+  }
+
+  if (kind === "time") {
+    const minute = harder ? pick(60, random) : 15 * pick(4, random);
 
     return { kind: "time", hour: pick(24, random), minute };
   }
@@ -73,17 +168,32 @@ export function drawNumberPrompt({
   return { kind: "date", month, day: 1 + pick(daysIn(year, month), random) };
 }
 
+/** The one right answer to a date, a sum or a price. */
+function oneAnswer(prompt: Exclude<NumberPrompt, { kind: "time" }>): string {
+  switch (prompt.kind) {
+    case "date":
+      return pad(prompt.day) + pad(prompt.month);
+    case "sum":
+      return String(
+        prompt.op === "plus" ? prompt.a + prompt.b : prompt.a - prompt.b,
+      );
+    case "price":
+      return String(prompt.amount);
+  }
+}
+
 /**
  * A prompt's answer in digits: `digits` as the boxes show it once the round
  * is over (a time's hour as said), and every answer that is right. A time
  * takes the hour on either clock: 오후 3:45 is 0345 or 1545, midnight 12 or 00.
+ * A sum is its result and a price its amount, with no leading zeros.
  */
 export function numberAnswer(
   prompt: NumberPrompt,
   twelveHour: boolean,
 ): { digits: string; accepted: string[] } {
-  if (prompt.kind === "date") {
-    const digits = pad(prompt.day) + pad(prompt.month);
+  if (prompt.kind !== "time") {
+    const digits = oneAnswer(prompt);
 
     return { digits, accepted: [digits] };
   }
@@ -96,9 +206,11 @@ export function numberAnswer(
   return { digits: said, accepted: said === twin ? [said] : [said, twin] };
 }
 
-/** Digits as the boxes show them, with the colon or slash drawn between: 03:45, 14/12. */
+/** Digits as the boxes show them, with the colon or slash drawn between: 03:45, 14/12; a sum or a price bare: 12, 3000. */
 export const shownAnswer = (kind: NumberKind, digits: string): string =>
-  `${digits.slice(0, 2)}${NUMBER_SEPARATOR[kind]}${digits.slice(2)}`;
+  isOpenBox(kind)
+    ? digits
+    : `${digits.slice(0, 2)}${NUMBER_SEPARATOR[kind]}${digits.slice(2)}`;
 
 /** A Numbers round's kind, which sets its boxes; any other round is a bug, so it throws. */
 export function numberKindOf(round: Round): NumberKind {
@@ -109,6 +221,23 @@ export function numberKindOf(round: Round): NumberKind {
   return round.number;
 }
 
+/**
+ * How a sum is said: its digits and the pack's words, "7 더하기 5". Only
+ * drawn for a pack with the words, so their absence is a bug.
+ */
+function saySum(
+  pack: LanguagePack,
+  { a, op, b }: Extract<NumberPrompt, { kind: "sum" }>,
+): SaidNumber {
+  const words = pack.meta.numbers;
+
+  if (!words) {
+    throw new Error(`Pack ${pack.meta.id} has no words for a sum`);
+  }
+
+  return { text: `${String(a)} ${words[op]} ${String(b)}`, twelveHour: false };
+}
+
 /** The round for a prompt: said once before the fuse starts, answered in digits. */
 function numberRound(
   pack: LanguagePack,
@@ -116,7 +245,7 @@ function numberRound(
   say: SayNumber,
 ): Round {
   const { target } = pack.meta;
-  const said = say(prompt);
+  const said = prompt.kind === "sum" ? saySum(pack, prompt) : say(prompt);
   const { digits, accepted } = numberAnswer(prompt, said.twelveHour);
   const id = `numbers:${prompt.kind}:${digits}`;
 
@@ -155,7 +284,11 @@ export function startNumberDraw(
     next: () => {
       const stage = 1 + Math.floor(right / RULES.startHearts);
 
-      return numberRound(pack, drawNumberPrompt({ stage, year, random }), say);
+      return numberRound(
+        pack,
+        drawNumberPrompt({ stage, year, meta: pack.meta, random }),
+        say,
+      );
     },
     // Number prompts are generated: there are no due items to work in.
     workIn: () => undefined,

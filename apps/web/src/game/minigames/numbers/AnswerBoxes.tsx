@@ -1,10 +1,13 @@
 "use client";
 
 import {
+  isOpenBox,
   NUMBER_DIGITS,
   NUMBER_SEPARATOR,
   numberKindOf,
+  OPEN_BOX_DIGITS,
 } from "@fluency-arcade/core/game/minigames/numbers/numberPrompts";
+import type { NumberKind } from "@fluency-arcade/core/game/types";
 import type { Outcome, Phase, Round } from "@fluency-arcade/core/game/types";
 import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
@@ -20,11 +23,13 @@ const PAIR = NUMBER_DIGITS / 2;
 
 /**
  * Numbers' answer: one real numeric `<input>`, drawn as four boxes with the
- * colon or slash between (round 57, board D). Digits fill left to right, the
- * next box outlined; Backspace steps back and Enter answers. Once the round
- * is over the boxes turn green, or red with the right answer in them, and a
- * screen-reader-only line says which. The field stays mounted, read-only
- * between rounds, so it keeps focus and a phone keyboard stays open.
+ * colon or slash between for a time or a date, or as one open box for a sum
+ * or a price, the same size whatever the answer (round 57, board D). Digits
+ * fill left to right, the next box outlined; Backspace steps back and Enter
+ * answers. Once the round is over the boxes turn green, or red with the right
+ * answer in them, and a screen-reader-only line says which. The field stays
+ * mounted, read-only between rounds, so it keeps focus and a phone keyboard
+ * stays open.
  */
 export function AnswerBoxes({
   round,
@@ -46,6 +51,7 @@ export function AnswerBoxes({
   const [typed, setTyped] = useState({ roundNo, digits: "" });
   const digits = typed.roundNo === roundNo ? typed.digits : "";
   const kind = numberKindOf(round);
+  const most = isOpenBox(kind) ? OPEN_BOX_DIGITS : NUMBER_DIGITS;
   const live = phase === "playing";
   const result =
     outcome && !live
@@ -64,8 +70,8 @@ export function AnswerBoxes({
       return;
     }
 
-    // Only digits go in; the colon or slash is drawn, never typed.
-    const clean = field.value.replace(/\D/g, "").slice(0, NUMBER_DIGITS);
+    // Only digits go in; the colon or slash is drawn, and commas or spaces typed are dropped.
+    const clean = field.value.replace(/\D/g, "").slice(0, most);
 
     field.value = clean;
     // Digits always go in at the end, where the outlined box is.
@@ -101,19 +107,10 @@ export function AnswerBoxes({
           className={styles.input}
           lang={round.answerLang.code}
           inputMode="numeric"
-          maxLength={NUMBER_DIGITS}
+          maxLength={most}
           readOnly={!live}
         />
-        <span className={styles.cells} aria-hidden="true">
-          {Array.from({ length: NUMBER_DIGITS }, (_, i) => (
-            <Cell
-              key={i}
-              digit={shown.charAt(i)}
-              next={live && i === digits.length}
-              separator={i === PAIR - 1 ? NUMBER_SEPARATOR[kind] : null}
-            />
-          ))}
-        </span>
+        <Cells kind={kind} shown={shown} next={live ? digits.length : null} />
       </span>
       <ResultLine result={result} answer={round.reveal.text} />
     </div>
@@ -138,6 +135,39 @@ function ResultLine({
         : result === "wrong"
           ? t("numbers.wrong", { answer })
           : ""}
+    </span>
+  );
+}
+
+/**
+ * What the field is drawn as: one open box holding the digits for a sum or a
+ * price, or a box per digit for a time or a date, `next` outlined.
+ */
+function Cells({
+  kind,
+  shown,
+  next,
+}: {
+  kind: NumberKind;
+  /** The digits typed, or the right answer's once the round is lost. */
+  shown: string;
+  /** Which box the next digit goes in, or null between rounds. */
+  next: number | null;
+}) {
+  return (
+    <span className={styles.cells} aria-hidden="true">
+      {isOpenBox(kind) ? (
+        <span className={`${styles.cell} ${styles.open}`}>{shown}</span>
+      ) : (
+        Array.from({ length: NUMBER_DIGITS }, (_, i) => (
+          <Cell
+            key={i}
+            digit={shown.charAt(i)}
+            next={i === next}
+            separator={i === PAIR - 1 ? NUMBER_SEPARATOR[kind] : null}
+          />
+        ))
+      )}
     </span>
   );
 }

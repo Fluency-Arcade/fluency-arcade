@@ -4,6 +4,8 @@
 
 **The rules.** A **number prompt** is generated, not stored. `packages/core/src/game/minigames/numbers/numberPrompts.ts` draws one at random (a time, hour 0–23, a quarter hour before stage 3 and any minute from it; or a real day of this year), works out its answer digits (a time's hour on either clock), and deals rounds from it. It never touches `Intl`: core runs on Hermes, which lacks parts of it (the Wordbies crash). The app says each prompt with the platform's own `Intl.DateTimeFormat` in the pack's language (`numberSayer` in `apps/web/src/game/minigames/numbers/sayNumber.ts`) and hands the words back to core, which builds the round. The device voice reads them, as in Listening.
 
+**Sums and prices** (#775). A sum is digits and the pack's own words for plus and minus (`numbers: { plus, minus }` in `meta.json`, 더하기 and 빼기): two words of pack content, not spelling rules, so core says it with no `Intl`. A price is a whole amount the app formats with `Intl.NumberFormat` in the pack's `currency` (₩3,000); the amounts each currency asks are sized in core (`PRICE_AMOUNTS`). A pack without the words deals no sums, one without a currency no prices.
+
 **What it keeps.** A number prompt has no pack id, no tier and no history: Numbers has no prompt kinds (`MINIGAME_PROMPT_KINDS`), so `keepsHistory` is false and a Numbers duel sends nothing to the round log, the Wordbook or stats, and reads no due or missed items. Its best score is kept like any minigame's, under `numbers`. The Gauntlet, versus, Arena and the daily challenge never deal it (`dealsInRuns`). No schema change.
 
 ## Considered options

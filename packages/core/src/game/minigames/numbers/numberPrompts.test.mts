@@ -13,38 +13,117 @@ import { loadPack } from "../../../packs/index.ts";
 import { isRightAnswer } from "../../answer.ts";
 import {
   drawNumberPrompt,
+  isOpenBox,
   numberAnswer,
   numberKindOf,
   type NumberPrompt,
+  PRICE_AMOUNTS,
+  type SaidPrompt,
   sampleNumberRound,
   shownAnswer,
   startNumberDraw,
 } from "./numberPrompts.ts";
 
+// English, which has no words for sums and no currency: times and dates only.
 const pack = await loadPack("en-ko");
+const korean = await loadPack("ko-en");
 
-/** Says a prompt the way a 12-hour clock would, for the tests. */
-const say = (prompt: NumberPrompt) => ({
+/** Says a prompt the way a 12-hour clock would, and a price with a made-up sign, for the tests. */
+const say = (prompt: SaidPrompt) => ({
   text:
     prompt.kind === "time"
       ? `${prompt.hour}h${prompt.minute}`
-      : `${prompt.day}.${prompt.month}`,
+      : prompt.kind === "date"
+        ? `${prompt.day}.${prompt.month}`
+        : `$${prompt.amount} ${prompt.currency}`,
   twelveHour: true,
 });
 
-const many = (stage: number, year = 2027) => {
+const many = (
+  stage: number,
+  year = 2027,
+  meta: Parameters<typeof drawNumberPrompt>[0]["meta"] = {},
+) => {
   const random = seededRandom(`stage ${stage}`);
 
   return Array.from({ length: 400 }, () =>
-    drawNumberPrompt({ stage, year, random }),
+    drawNumberPrompt({ stage, year, meta, random }),
   );
 };
+
+const sums = (stage: number) =>
+  many(stage, 2027, korean.meta).flatMap((p) => (p.kind === "sum" ? [p] : []));
+
+const sumOf = (p: Extract<NumberPrompt, { kind: "sum" }>) =>
+  p.op === "plus" ? p.a + p.b : p.a - p.b;
 
 describe("drawNumberPrompt", () => {
   it("mixes times and dates", () => {
     const kinds = new Set(many(1).map((p) => p.kind));
 
     assert.deepEqual([...kinds].sort(), ["date", "time"]);
+  });
+
+  it("mixes in sums and prices for a pack with the words and a currency", () => {
+    const kinds = new Set(many(1, 2027, korean.meta).map((p) => p.kind));
+
+    assert.deepEqual([...kinds].sort(), ["date", "price", "sum", "time"]);
+  });
+
+  it("deals no sums without the words, and no prices without a currency", () => {
+    const kinds = (meta: Parameters<typeof many>[2]) =>
+      new Set(many(1, 2027, meta).map((p) => p.kind));
+
+    assert.ok(!kinds({ currency: "KRW" }).has("sum"));
+    assert.ok(kinds({ currency: "KRW" }).has("price"));
+    assert.ok(!kinds({ numbers: { plus: "+", minus: "-" } }).has("price"));
+    assert.ok(kinds({ numbers: { plus: "+", minus: "-" } }).has("sum"));
+  });
+
+  it("keeps sums up to 20 before stage 3, and up to 100 from it", () => {
+    for (const stage of [1, 2]) {
+      assert.ok(sums(stage).every((p) => sumOf(p) <= 20));
+    }
+
+    assert.ok(sums(3).some((p) => sumOf(p) > 20));
+    assert.ok(sums(3).every((p) => sumOf(p) <= 100));
+  });
+
+  it("adds and takes away whole numbers, never below 0", () => {
+    const all = [...sums(1), ...sums(3)];
+
+    assert.deepEqual([...new Set(all.map((p) => p.op))].sort(), [
+      "minus",
+      "plus",
+    ]);
+
+    for (const p of all) {
+      assert.ok(Number.isInteger(p.a) && Number.isInteger(p.b));
+      assert.ok(p.a >= 1 && p.b >= 1, `${p.a} ${p.op} ${p.b}`);
+      assert.ok(sumOf(p) >= 0, `${p.a} ${p.op} ${p.b}`);
+    }
+  });
+
+  it("sizes prices to the currency, whole amounts in its steps", () => {
+    for (const currency of ["KRW", "JPY", "CNY", "EUR", "PLN"] as const) {
+      const { min, max, step } = PRICE_AMOUNTS[currency];
+      const prices = many(1, 2027, { currency }).flatMap((p) =>
+        p.kind === "price" ? [p] : [],
+      );
+
+      assert.ok(prices.length > 0);
+
+      for (const p of prices) {
+        assert.equal(p.currency, currency);
+        assert.ok(p.amount >= min && p.amount <= max, `${p.amount}`);
+        assert.equal(p.amount % step, 0, `${p.amount}`);
+      }
+    }
+  });
+
+  it("asks won in hundreds from 1,000 to 50,000, and euros from 1 to 100", () => {
+    assert.deepEqual(PRICE_AMOUNTS.KRW, { min: 1000, max: 50_000, step: 100 });
+    assert.deepEqual(PRICE_AMOUNTS.EUR, { min: 1, max: 100, step: 1 });
   });
 
   it("asks whole, half and quarter hours before stage 3", () => {
@@ -128,10 +207,42 @@ describe("numberAnswer", () => {
   });
 });
 
+describe("numberAnswer for sums and prices", () => {
+  it("is the sum's result, with no leading zeros", () => {
+    assert.deepEqual(
+      numberAnswer({ kind: "sum", a: 7, op: "plus", b: 5 }, false),
+      { digits: "12", accepted: ["12"] },
+    );
+    assert.deepEqual(
+      numberAnswer({ kind: "sum", a: 7, op: "minus", b: 7 }, false),
+      { digits: "0", accepted: ["0"] },
+    );
+  });
+
+  it("is the price's amount in digits", () => {
+    assert.deepEqual(
+      numberAnswer({ kind: "price", amount: 3000, currency: "KRW" }, false),
+      { digits: "3000", accepted: ["3000"] },
+    );
+  });
+});
+
 describe("shownAnswer", () => {
   it("draws the colon or slash between the digits", () => {
     assert.equal(shownAnswer("time", "0345"), "03:45");
     assert.equal(shownAnswer("date", "1412"), "14/12");
+  });
+
+  it("shows a sum or a price as its bare digits", () => {
+    assert.equal(shownAnswer("sum", "12"), "12");
+    assert.equal(shownAnswer("price", "3000"), "3000");
+  });
+});
+
+describe("isOpenBox", () => {
+  it("opens one box for a sum or a price, and boxes the digits of a time or a date", () => {
+    assert.ok(isOpenBox("sum") && isOpenBox("price"));
+    assert.ok(!isOpenBox("time") && !isOpenBox("date"));
   });
 });
 
@@ -166,6 +277,26 @@ describe("startNumberDraw", () => {
     }
 
     assert.ok(minutes(100, draw).some((m) => m % 15 !== 0));
+  });
+
+  it("says a sum with the pack's own words, and a price as the app says it", () => {
+    const random = seededRandom("korean");
+    const draw = startNumberDraw(korean, say, { year: 2027, random });
+    const rounds = Array.from({ length: 60 }, () => draw.next());
+    const sum = rounds.find((r) => r.number === "sum");
+    const price = rounds.find((r) => r.number === "price");
+
+    assert.ok(sum && price);
+    assert.match(sum.prompt.text, /^\d+ (더하기|빼기) \d+$/);
+    assert.equal(sum.prompt.lang, "ko");
+    assert.match(price.prompt.text, /^\$\d+ KRW$/);
+
+    for (const round of [sum, price]) {
+      assert.match(round.reveal.text, /^\d+$/);
+      assert.match(round.promptId, /^numbers:(sum|price):\d+$/);
+      assert.ok(isRightAnswer(korean, round, round.reveal.text));
+      assert.ok(!isRightAnswer(korean, round, `${round.reveal.text}1`));
+    }
   });
 
   it("gives each prompt its own id", () => {
