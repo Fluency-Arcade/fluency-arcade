@@ -63,7 +63,6 @@ async function PlayingTerms({ mail }: { mail: ReactNode }) {
           cheat, such as using scripts or tools to answer for you, or tampering
           with scores;
         </li>
-        <li>abuse or harass other players, including through your username;</li>
         <li>
           scrape the site, overload it, or try to break into it, its accounts or
           its servers.
