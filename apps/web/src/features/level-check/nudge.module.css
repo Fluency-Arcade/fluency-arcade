@@ -4,7 +4,7 @@
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: calc(12px * var(--s));
   padding: calc(20px * var(--s)) calc(24px * var(--s));
   color: var(--ink);
   background: var(--board);
@@ -37,12 +37,12 @@
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: calc(12px * var(--s));
 }
 
 .move,
 .stay {
-  min-height: 52px;
+  min-height: calc(52px * var(--s));
   padding: 0 calc(22px * var(--s));
   font-size: calc(17px * var(--s));
   font-weight: 700;
