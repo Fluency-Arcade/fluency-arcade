@@ -4,6 +4,7 @@ import { LEVEL_CHECK } from "@fluency-arcade/core/config/game";
 import {
   type Band,
   levelCheck,
+  type LevelCheckAction,
   type LevelCheckState,
 } from "@fluency-arcade/core/features/level-check/levelCheck";
 import type { Difficulty } from "@fluency-arcade/core/game/types";
@@ -52,8 +53,7 @@ export function LevelCheck({
   const pack = use(loadPack(packId));
   const deck = { pack, madeUp };
   const [state, dispatch] = useReducer(
-    (s: LevelCheckState, a: Parameters<typeof levelCheck>[2]) =>
-      levelCheck(deck, s, a),
+    (s: LevelCheckState, a: LevelCheckAction) => levelCheck(deck, s, a),
     WHERE,
   );
   const [leaving, startLeaving] = useTransition();
@@ -76,6 +76,10 @@ export function LevelCheck({
   };
 
   const begin = (band: Band | null) => {
+    if (leaving) {
+      return;
+    }
+
     if (band === null) {
       finish("easy");
 

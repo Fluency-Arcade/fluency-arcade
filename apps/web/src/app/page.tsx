@@ -57,21 +57,20 @@ async function Entry() {
     );
   }
 
-  const [screen, hub, hasDaily, levelCheck] = await Promise.all([
+  // The made-up words load with the rest: none for most packs, and a
+  // module already loaded once the check has been seen.
+  const [screen, hub, hasDaily, levelCheck, madeUp] = await Promise.all([
     loadScreen(),
     loadHub(),
     readHasDaily(packId),
     levelCheckDue(packId),
+    loadMadeUp(packId),
   ]);
 
   if (levelCheck) {
     return (
       <ScreenProvider {...screen}>
-        <LevelCheck
-          packId={packId}
-          madeUp={await loadMadeUp(packId)}
-          place="first"
-        />
+        <LevelCheck packId={packId} madeUp={madeUp} place="first" />
       </ScreenProvider>
     );
   }
