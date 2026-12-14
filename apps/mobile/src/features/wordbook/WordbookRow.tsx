@@ -1,6 +1,10 @@
 import { labelMeta } from "@fluency-arcade/core/features/wordbook/labelText";
 import type { GroupedEntry } from "@fluency-arcade/core/features/wordbook/wordbook";
-import { langText, targetText } from "@fluency-arcade/core/game/types";
+import {
+  langText,
+  mainMeaning,
+  targetText,
+} from "@fluency-arcade/core/game/types";
 import { findItem } from "@fluency-arcade/core/packs/index";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useQueryClient } from "@tanstack/react-query";
@@ -49,7 +53,7 @@ export function WordbookRow({
   }
 
   const { target, base } = pack.meta;
-  const baseWord = item.kind === "word" ? item.base[0] : item.base;
+  const baseWord = mainMeaning(item);
   const meta = labelMeta(entry.label, entry, t);
   // Pressing down asks for the stats before the tap opens the row.
   const prefetch = async () => {

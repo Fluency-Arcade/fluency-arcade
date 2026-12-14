@@ -1,7 +1,7 @@
 "use client";
 
 import { missedIds } from "@fluency-arcade/core/features/coach/gameOverTip";
-import { missesOf } from "@fluency-arcade/core/game/duel";
+import { type DuelState, missesOf } from "@fluency-arcade/core/game/duel";
 import { modeName } from "@fluency-arcade/core/game/modeName";
 import type {
   Difficulty,
@@ -14,6 +14,7 @@ import { useTranslations } from "next-intl";
 import type { Account } from "@/features/account/useAccount";
 import { stikReaction } from "@/features/coach/stik";
 import { usePrefetchGameOverReads } from "@/features/coach/usePrefetchGameOverReads";
+import { DailyQuizBar } from "@/features/daily/DailyQuizBar";
 import { useDailyStatus } from "@/features/daily/useDailyStatus";
 import { ListeningTextSwitch } from "@/game/minigames/listening/ListeningTextSwitch";
 import { useListeningText } from "@/game/minigames/listening/useListeningText";
@@ -49,7 +50,12 @@ interface DuelProps {
   onOpenSignIn?: () => void;
 }
 
-/** One duel: the ready screen, the rounds and game over; Escape is BACK outside a live round. A daily challenge is the day's fixed set. */
+/**
+ * One duel: the ready screen, the rounds and game over; Escape is BACK
+ * outside a live round. A daily challenge is the day's fixed set, under the
+ * quiz's own bar and with no name plate: its name is the bar's DAILY strip
+ * (board Dl60A*).
+ */
 export function Duel({
   pack,
   minigame,
@@ -87,7 +93,6 @@ export function Duel({
   useEscape(onMenu, { enabled: leavesOnEscape(state.phase) });
   const lost = state.hurtKey > 0;
   const dailyLoad = useDailyStatus(pack.meta.id, daily != null && settled);
-  const stik = stikReaction(state, fuseLit);
 
   return (
     <main className={styles.screen}>
@@ -98,14 +103,12 @@ export function Duel({
           aria-hidden="true"
         />
       )}
-      <DuelModeBar state={state} stik={stik} onMenu={onMenu} />
+      <ModeBar daily={daily} state={state} fuseLit={fuseLit} onMenu={onMenu} />
       {/* The two jolts are alike; taking turns on each miss replays it back to back, in every mode (a daily challenge breaks no heart of yours). */}
       <div
         className={`${styles.board} ${lost ? (missesOf(state.rounds).length % 2 ? styles.boardJolt : styles.boardJoltAgain) : ""}`}
       >
-        <NamePlate
-          name={daily ? t("daily.tag") : modeName(t, minigame.id).toUpperCase()}
-        />
+        {!daily && <NamePlate name={modeName(t, minigame.id).toUpperCase()} />}
         <Hud state={state} />
         {state.phase === "gameOver" ? (
           <DuelGameOver
@@ -133,5 +136,28 @@ export function Duel({
       </div>
       <KeyboardTip language={tip.language} onDone={tip.close} />
     </main>
+  );
+}
+
+/** The bar over the board: the daily quiz's own (board Dl60A*, no Stik), or the duel's with Stik. */
+function ModeBar({
+  daily,
+  state,
+  fuseLit,
+  onMenu,
+}: {
+  daily: DailyRun | null;
+  state: DuelState;
+  fuseLit: number;
+  onMenu: () => void;
+}) {
+  return daily ? (
+    <DailyQuizBar state={state} onMenu={onMenu} />
+  ) : (
+    <DuelModeBar
+      state={state}
+      stik={stikReaction(state, fuseLit)}
+      onMenu={onMenu}
+    />
   );
 }

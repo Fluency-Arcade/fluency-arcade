@@ -1,3 +1,4 @@
+import { DAILY_ITEMS } from "@fluency-arcade/core/config/game";
 import { en } from "@fluency-arcade/core/i18n/en";
 import {
   type Browser,
@@ -8,6 +9,7 @@ import {
 
 import { test as guest } from "./fixtures/guest";
 import { test as signedIn } from "./fixtures/signedIn";
+import { t } from "./fixtures/text";
 
 /**
  * Loading states (docs/standards.md section 3, #458): each page's skeleton
@@ -137,17 +139,44 @@ guest(
   },
 );
 
-signedIn("Daily: BACK and the board don't move", async ({ page, browser }) => {
-  await page.goto("/daily");
-  await expect(
-    page.getByRole("textbox", { name: en.inputLabel }),
-  ).toBeVisible();
+signedIn(
+  "Daily: BACK, the heading and START QUIZ don't move",
+  async ({ page, browser }) => {
+    await page.goto("/daily");
+    await expect(
+      page
+        .getByRole("list", { name: en.daily.learn.listAria })
+        .getByRole("listitem"),
+    ).toHaveCount(DAILY_ITEMS);
 
-  await expectNoShift(page, browser, "/daily", [
-    page.getByRole("button", { name: en.nav.back }),
-    page.getByRole("heading", { name: en.daily.tag, level: 1 }).locator(".."),
-  ]);
-});
+    await expectNoShift(page, browser, "/daily", [
+      page.getByRole("link", { name: en.nav.backAria }),
+      page.getByRole("heading", { name: en.daily.tag, level: 1 }).locator(".."),
+      page.getByRole("heading", {
+        name: t("daily.learn.title", { n: DAILY_ITEMS }),
+      }),
+      page.getByRole("link", { name: en.daily.learn.startQuiz }),
+    ]);
+  },
+);
+
+signedIn(
+  "Daily quiz: BACK, the DAILY strip, the count and the board don't move",
+  async ({ page, browser }) => {
+    await page.goto("/daily/quiz");
+    await expect(page.getByRole("button", { name: en.start })).toBeVisible();
+
+    await expectNoShift(page, browser, "/daily/quiz", [
+      page.getByRole("button", { name: en.menuAria }),
+      page.getByRole("heading", { name: en.daily.tag, level: 1 }).locator(".."),
+      page.getByText(t("daily.itemCount", { n: 1, total: DAILY_ITEMS })),
+      page
+        .getByRole("img", { name: `${en.score} 0` })
+        // The score's box, the HUD, then the board.
+        .locator("xpath=ancestor::div[3]"),
+    ]);
+  },
+);
 
 /** `text` is painted in the static shell: shown, and not drawn in a see-through colour. */
 async function expectPainted(shell: Page, text: string) {
@@ -184,17 +213,28 @@ guest(
 );
 
 signedIn(
-  "Daily: the game frame and LOADING are in the first paint (#502)",
+  "Daily: the learn screen's frame is in the first paint (#502)",
   async ({ page, browser }) => {
     await page.goto("/");
     const shell = await staticShell(page, browser, "/daily");
-    // With JavaScript off the streamed screen's own skeleton stays in Next's hidden div.
-    const frame = shell.locator("[inert]").filter({ visible: true });
+    // With JavaScript off the streamed screen stays in Next's hidden div:
+    // only what is shown counts.
+    const shown = (text: string) =>
+      shell.getByText(text, { exact: true }).locator("visible=true");
 
-    await expect(frame.getByText(en.nav.back)).toBeVisible();
-    await expect(frame.locator("svg").first()).toBeVisible();
-    await expect(frame.locator("h1")).toHaveText(en.daily.tag);
-    await expect(frame.getByText(en.nav.loading)).toBeVisible();
+    // BACK's word is hidden on a phone: its link, named for screen readers, is there.
+    await expect(
+      shell
+        .locator(`a[aria-label="${en.nav.backAria}"]`)
+        .locator("visible=true"),
+    ).toBeVisible();
+    await expect(shell.locator("h1").locator("visible=true")).toHaveText(
+      en.daily.tag,
+    );
+    await expect(
+      shown(t("daily.learn.title", { n: DAILY_ITEMS })),
+    ).toBeVisible();
+    await expect(shown(en.daily.learn.startQuiz)).toBeVisible();
     await shell.context().close();
   },
 );

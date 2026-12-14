@@ -72,6 +72,7 @@ export function DuelBoard({
         onStart={onStart}
         ready={ready}
         grid={onBoard ? controls : undefined}
+        promptFrame={minigame.PromptFrame}
       />
       {!onBoard && controls && (
         <div className={styles.controlStrip}>

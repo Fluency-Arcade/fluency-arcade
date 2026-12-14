@@ -14,7 +14,7 @@ const NOTE_MAX = 90;
 const length = (s: string) => graphemes(s.trim()).length;
 
 /**
- * What is wrong with a pack's notes: each names a word item of the pack, at
+ * What is wrong with a pack's notes: each names a word or a phrase of the pack, at
  * most one note per item, 1 to 90 characters, and no `{` placeholder (a note
  * is said as written).
  */
@@ -22,8 +22,8 @@ export function noteProblems(
   notes: readonly WordNote[],
   items: readonly Item[],
 ): string[] {
-  const words = new Set(
-    items.filter((i) => i.kind === "word").map((i) => i.id),
+  const noted = new Set(
+    items.filter((i) => i.kind !== "grammar").map((i) => i.id),
   );
   const seen = new Set<string>();
   const problems: string[] = [];
@@ -34,8 +34,8 @@ export function noteProblems(
     };
     const chars = length(note);
 
-    if (!words.has(itemId)) {
-      fail("not a word item in this pack");
+    if (!noted.has(itemId)) {
+      fail("not a word or phrase in this pack");
     }
 
     if (seen.has(itemId)) {

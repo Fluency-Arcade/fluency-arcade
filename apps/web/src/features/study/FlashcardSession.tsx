@@ -73,7 +73,7 @@ export function FlashcardSession({
         ) : (
           <>
             <Steps done={done} total={total} />
-            {card && item?.kind === "word" && (
+            {card && item && item.kind !== "grammar" && (
               <Flashcard
                 key={`${card.itemId}:${state.ratings.length}`}
                 run={run}

@@ -1,4 +1,8 @@
-import { dailyWords, utcDay } from "@fluency-arcade/core/features/daily/daily";
+import { utcDay } from "@fluency-arcade/core/features/daily/daily";
+import {
+  type DailyItem,
+  dailyItems,
+} from "@fluency-arcade/core/features/daily/dailySet";
 import { listPacks, loadPack } from "@fluency-arcade/core/packs/index";
 import { cacheLife } from "next/cache";
 import { cookies } from "next/headers";
@@ -21,11 +25,19 @@ export async function readChosenPack(): Promise<string | null> {
   );
 }
 
-/** Whether the pack has a daily set on this UTC day; the same for every player, so cached by pack and day. */
-export async function hasDailySet(packId: string, day: string) {
+/** The pack's daily set on this UTC day; the same for every player, so cached by pack and day. */
+export async function loadDailySet(
+  packId: string,
+  day: string,
+): Promise<DailyItem[]> {
   "use cache";
 
-  return dailyWords(await loadPack(packId), day).length > 0;
+  return dailyItems(await loadPack(packId), day);
+}
+
+/** Whether the pack has a daily set on this UTC day. */
+export async function hasDailySet(packId: string, day: string) {
+  return (await loadDailySet(packId, day)).length > 0;
 }
 
 /**

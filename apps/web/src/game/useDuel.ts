@@ -1,7 +1,7 @@
 import {
   dailyDraw,
-  dailyWords,
-} from "@fluency-arcade/core/features/daily/daily";
+  dailyItems,
+} from "@fluency-arcade/core/features/daily/dailySet";
 import { youLines } from "@fluency-arcade/core/features/story/scenes";
 import { storyRecordOf } from "@fluency-arcade/core/features/story/storyRecord";
 import {
@@ -41,7 +41,7 @@ import { WORD_STATS_KEY } from "@/features/wordbook/wordStats";
 import type { Minigame } from "./types";
 import { useRoundClock } from "./useRoundClock";
 
-/** The day's set a daily challenge asks (`dailyWords`). */
+/** The day's set a daily challenge asks (`dailyItems`). */
 export interface DailyRun {
   day: string;
 }
@@ -88,7 +88,7 @@ export function useDuel(
         : minigame.sampleRound(pack, opts),
       {
         practice: practising,
-        dailyTotal: daily && dailyWords(pack, daily.day).length,
+        dailyTotal: daily && dailyItems(pack, daily.day).length,
         storyLines: story && youLines(story.scene).length,
         minigame: minigame.id,
       },

@@ -14,6 +14,13 @@ const ITEMS: Item[] = [
   { id: "눈.snow", kind: "word", target: "눈", base: ["snow"], tier: 1 },
   { id: "눈.eye", kind: "word", target: "눈", base: ["eye"], tier: 1 },
   { id: "을/를", kind: "grammar", target: "을/를", base: "object", tier: 1 },
+  {
+    id: "계산서-주세요",
+    kind: "phrase",
+    target: "계산서 주세요.",
+    base: ["Could I get the bill, please?"],
+    tier: 1,
+  },
 ];
 
 describe("noteProblems", () => {
@@ -30,17 +37,27 @@ describe("noteProblems", () => {
     );
   });
 
+  it("passes a note on a phrase: when to say it", () => {
+    assert.deepEqual(
+      noteProblems(
+        [{ itemId: "계산서-주세요", note: "Say it at the table." }],
+        ITEMS,
+      ),
+      [],
+    );
+  });
+
   it("flags a note on an id that is not an item", () => {
     assert.deepEqual(
       noteProblems([{ itemId: "비.rain", note: "Rain." }], ITEMS),
-      ["notes.json 비.rain: not a word item in this pack"],
+      ["notes.json 비.rain: not a word or phrase in this pack"],
     );
   });
 
   it("flags a note on a grammar item", () => {
     assert.deepEqual(
       noteProblems([{ itemId: "을/를", note: "Object." }], ITEMS),
-      ["notes.json 을/를: not a word item in this pack"],
+      ["notes.json 을/를: not a word or phrase in this pack"],
     );
   });
 

@@ -5,7 +5,7 @@ import {
   type GameAnswerRow,
 } from "@fluency-arcade/core/features/progress-page/breakdown";
 import type { ProgressWindow } from "@fluency-arcade/core/features/progress-page/progressSeries";
-import { loadPack } from "@fluency-arcade/core/packs/index";
+import { loadPack, packItems } from "@fluency-arcade/core/packs/index";
 import { and, eq, ne } from "drizzle-orm";
 
 import { getDb } from "@/server/db";
@@ -59,9 +59,7 @@ export async function readBreakdown(
     loadPack(packId),
     readGameRows(userId, packId),
   ]);
-  const tiers = new Map(
-    [...pack.words, ...pack.grammar].map((i) => [i.id, i.tier]),
-  );
+  const tiers = new Map(packItems(pack).map((i) => [i.id, i.tier]));
 
   return breakdownRows(
     by,

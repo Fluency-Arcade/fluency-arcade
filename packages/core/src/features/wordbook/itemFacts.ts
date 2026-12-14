@@ -21,7 +21,9 @@ export function itemFacts(
             ...(item.reading ? [item.reading] : []),
             ...item.base,
           ]
-        : [item.target, item.base];
+        : item.kind === "phrase"
+          ? [item.target, ...item.base]
+          : [item.target, item.base];
 
     return { tier: item.tier, words };
   };

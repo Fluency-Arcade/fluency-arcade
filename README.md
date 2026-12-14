@@ -34,12 +34,12 @@ Paths starting `src/`, `e2e/`, `scripts/` or `drizzle/` are the web app's, under
 | --- | --- |
 | `packages/core/src/config/game.ts` | Game name, default pack id, duel rules (hearts, fuse, scoring) |
 | `packages/core/src/i18n/en.ts` | All interface text: the English messages file (the only interface language for now), loaded by `src/i18n/request.ts`, which sits with the rest of the next-intl setup in `src/i18n/`, and read through `useTranslations()` or `getTranslations()` |
-| `packages/core/src/packs/<id>/` | A language pack: `meta.json`, `words.json`, `grammar.json`, `gaps.json`, `feedback.json`, `matching.json`, and `content.ts`, which the registry imports for the pack's words, gaps and grammar points |
+| `packages/core/src/packs/<id>/` | A language pack: `meta.json`, `words.json`, `phrases.json`, `grammar.json`, `gaps.json`, `feedback.json`, `matching.json`, and `content.ts`, which the registry imports for the pack's words, phrases, gaps and grammar points |
 | `packages/core/src/packs/schema.ts` | Pack schemas (zod); `packages/core/src/packs/types.ts` infers the types from them |
 | `packages/core/src/packs/index.ts` | Pack registry (the only way game code reads pack content) and font loading |
 | `packages/core/scripts/` | `pnpm check:packs` validates every pack; `pnpm packs:ids` gives new entries an id |
 | `packages/core/src/game/` | The rules every mode and both apps share: the duel reducer, the round types (`types.ts`) and each minigame's rounds (`minigames/<minigame>/*Rounds.ts`), with their tests |
-| `packages/core/src/features/<area>/` | An area's plain rules that both apps and the server read: the daily challenge's set, UTC day and streak (`daily/daily.ts`), what a duel sends to word history (`duel/`), and game over's tip (`coach/`), with their tests |
+| `packages/core/src/features/<area>/` | An area's plain rules that both apps and the server read: the daily challenge's set and rounds (`daily/dailySet.ts`), UTC day, run check and streak (`daily/daily.ts`), what a duel sends to word history (`duel/`), and game over's tip (`coach/`), with their tests |
 | `apps/mobile/` | The mobile app (Expo, Expo Router): its screens in `src/app/`, an area's parts in `src/features/<area>/` (`language`, `hub`, `single-player`, `duel`, `daily`, `account`, `coach`, `settings`, `sound`), each minigame's controls or play area in `src/game/minigames/<minigame>/` (listed in `mobileMinigames.ts`), the solo duel's controller `src/game/useSoloDuel.ts` on its round clock (`useRoundClock.ts`), and `src/theme/theme.ts`, the colours, fonts and sizes copied from the web app's `globals.css`. See [Mobile app](#mobile-app) |
 | `src/features/<area>/` | One folder per area of the game (`hub`, `single-player`, `duel`, `daily`, `study`, `wordbook`, `anki`, `coach`, `learn`, `legal`, `account`, `language`, `settings`, `sound`, `challenge-rating`): its components, CSS modules, hooks, logic and tests together (ADR 0019) |
 | `src/features/<area>/server/` | That area's server actions and queries; `server/data/` holds its reads made with each page in its Suspense hole (ADR 0018) |
@@ -63,7 +63,8 @@ A pack's content is **items** (what the player learns) and **prompts** (one way 
 
 | File | Kind | Payload |
 | --- | --- | --- |
-| `words.json` | item, `word` | `target` (a word with more than one meaning gets context, `bat (animal)`, which players needn't type), optional `targetAlt`, `base` (accepted answers, main one first; a vague meaning gets a clarifier, `to lose (an item)`, which players needn't type), `tier` (1 easiest to 3; ADR 0009) |
+| `words.json` | item, `word` | `target` (a word with more than one meaning gets context, `bat (animal)`, which players needn't type), optional `targetAlt`, `base` (accepted answers, main one first; a vague meaning gets a clarifier, `to lose (an item)`, which players needn't type), `tier` (1 easiest to 3; ADR 0009), optional `everyday: true` (an everyday word, for the daily challenge) |
+| `phrases.json` | item, `phrase` | `target` (a whole phrase, `계산서 주세요`), `base` (accepted meanings, main one first), `tier` (ADR 0031); `[]` in a pack with none yet |
 | `grammar.json` | item, `grammar` | `target` (e.g. `을/를`), `base` (short description), `tier` (1 easiest to 3, set by hand; ADR 0009) |
 | `gaps.json` | prompt, `gap` | `tests` (an item id), `sentence` with one `___`, `translation`, `answer`, `options` |
 
@@ -78,7 +79,7 @@ A Word Strike round asks a word item directly; a gap tests the one item named by
 
 ### Word notes
 
-A pack may have `notes.json`: a list of `{ "itemId": "<word item id>", "note": "<text>" }`, one entry per line. When Stik names a word the player keeps missing (the hub's missed-words tip, and the game over and daily result tips that name a word), its note follows as a second sentence in the same bubble. Notes are optional, on word items only; a pack that adds the file also adds its loader in `src/server/data/notes.ts` (notes load on the server with the tip, never in the pack shell). `pnpm check:packs` checks every `itemId` is a word item in the pack, no item has two notes, each note is 1 to 90 characters and no note has a `{` placeholder; `pnpm test` checks the loader is there.
+A pack may have `notes.json`: a list of `{ "itemId": "<word or phrase item id>", "note": "<text>" }`, one entry per line. When Stik names a word the player keeps missing (the hub's missed-words tip, and the game over and daily result tips that name a word), its note follows as a second sentence in the same bubble. Notes are optional, on word and phrase items only; a pack that adds the file also adds its loader in `src/server/data/notes.ts` (notes load on the server with the tip, never in the pack shell). `pnpm check:packs` checks every `itemId` is a word or phrase item in the pack, no item has two notes, each note is 1 to 90 characters and no note has a `{` placeholder; `pnpm test` checks the loader is there.
 
 A pack may have `scenes.json`, its story mode scenes (#594; Korean's only so far): each an `id`, an English `name`, a `target` name, an `icon` (`cup`, `train`, `apple`, `bus` or `bowl`) and its `lines`, each with its `speaker` (`staff` or `you`), `target` and `base` text, the `items` it uses (`{ "id": "<item id>" }`, with `"form"` when the line says the item in another form, such as 주세요 for 주다) and any other `accepted` answers. A pack that adds the file also adds `loadScenes` to its entry in `packs/index.ts`. `pnpm check:packs` checks the scenes against the schema, every item is the pack's and each form is in its line, ids are unique, and every scene has a YOU line and every YOU line an item.
 

@@ -145,7 +145,9 @@ function isValidRound(
   }
 
   return (
-    r.stage <= d.stageReached && isTimed(d, r) && namesPrompt(lookup(pack), r)
+    r.stage <= d.stageReached &&
+    isTimed(d, r) &&
+    namesPrompt(lookup(pack), r, { daily: d.daily != null })
   );
 }
 
@@ -169,7 +171,7 @@ async function isStoryDuel(
 /** The parts of a duel the daily checks look at; a daily challenge is always a minigame's. */
 const runOf = (d: DuelRecord, minigameId: MinigameId) => ({
   minigameId,
-  direction: d.direction,
+  promptKinds: d.rounds.map((r) => r.promptKind),
   itemIds: d.rounds.map((r) => r.itemId),
 });
 

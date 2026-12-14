@@ -83,7 +83,7 @@ export function ankiCards(
       continue;
     }
 
-    const back = item.kind === "word" ? item.base.join("; ") : item.base;
+    const back = item.kind === "grammar" ? item.base : item.base.join("; ");
 
     items.push({
       guid: guid(item.id),

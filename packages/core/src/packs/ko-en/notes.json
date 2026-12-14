@@ -917,5 +917,17 @@
   {
     "itemId": "국민.citizens",
     "note": "국 (country) + 민 (people): the people of a nation."
+  },
+  {
+    "itemId": "phrase.goodbye-to-one-leaving",
+    "note": "Said by the one staying: 가세요 is 'go well'. The one leaving says 안녕히 계세요."
+  },
+  {
+    "itemId": "phrase.goodbye-when-leaving",
+    "note": "Said by the one leaving: 계세요 is 'stay well'. The one staying says 안녕히 가세요."
+  },
+  {
+    "itemId": "phrase.thanks-for-the-meal",
+    "note": "Said after eating. Before a meal, say 잘 먹겠습니다."
   }
 ]

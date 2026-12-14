@@ -60,12 +60,27 @@ export function useChoiceKeys(
  * (two by two when there are four, on a phone), picked by tap, keys 1 to 9,
  * or the arrow keys and Enter.
  */
-export function ChoiceControls({
+export function ChoiceControls(props: ControlsProps) {
+  const four = (props.round.options ?? NO_OPTIONS).length === 4;
+
+  return (
+    <ChoiceRow
+      {...props}
+      className={
+        four ? `${styles.choiceRow} ${styles.choiceRowFour}` : styles.choiceRow
+      }
+    />
+  );
+}
+
+/** A choice minigame's options laid out by `className`, with their keys and shared text size. */
+export function ChoiceRow({
   round,
   phase,
   outcome,
   onSubmit,
-}: ControlsProps) {
+  className,
+}: Omit<ControlsProps, "pack"> & { className: string }) {
   const rowRef = useRef<HTMLDivElement>(null);
   const buttonRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const options = round.options ?? NO_OPTIONS;
@@ -86,14 +101,7 @@ export function ChoiceControls({
   useChoiceKeys(rowRef, live, options, onSubmit);
 
   return (
-    <div
-      ref={rowRef}
-      className={
-        options.length === 4
-          ? `${styles.choiceRow} ${styles.choiceRowFour}`
-          : styles.choiceRow
-      }
-    >
+    <div ref={rowRef} className={className}>
       {options.map((option, i) => (
         <ChoiceButton
           key={`${round.promptId}-${option}`}
