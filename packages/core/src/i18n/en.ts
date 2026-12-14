@@ -78,26 +78,35 @@ export const en = {
     textLabel: "Text to hear",
     meaningsLabel: "Meanings",
   },
-  /** Numbers: a time, a date, a sum or a price heard and typed in digits. */
+  /** Numbers: a time, a date, a sum, a price or a count heard and typed in digits. */
   numbers: {
-    kinds: { time: "TIME", date: "DATE", sum: "SUM", price: "PRICE" },
+    kinds: {
+      time: "TIME",
+      date: "DATE",
+      sum: "SUM",
+      price: "PRICE",
+      count: "COUNT",
+    },
     asks: {
       time: "WHAT TIME IS IT?",
       date: "WHAT DATE IS IT?",
       sum: "WHAT DOES IT MAKE?",
       price: "HOW MUCH IS IT?",
+      count: "HOW MANY?",
     },
     replayAria: {
       time: "Replay the time",
       date: "Replay the date",
       sum: "Replay the sum",
       price: "Replay the price",
+      count: "Replay the count",
     },
     answerLabel: {
       time: "The time, hours then minutes",
       date: "The date, day then month",
       sum: "The answer",
       price: "The price",
+      count: "How many",
     },
     right: "Right",
     wrong: "Wrong, it was {answer}",
@@ -401,13 +410,13 @@ export const en = {
     },
     numbers: {
       description:
-        "Hear a time, a date, a sum or a price in {language} and type its digits. Needs sound.",
+        "Hear a time, a date, a sum, a price or a count in {language} and type its digits. Needs sound.",
       steps: [
-        "A time, a date, a sum or a price is spoken",
+        "A time, a date, a sum, a price or a count is spoken",
         "Type its digits into the boxes, then press Enter",
         "A right answer fills the stage bar. Wrong or too slow breaks a heart",
       ],
-      rule: "Times take either clock: 3:45 in the afternoon is 03:45 or 15:45. Dates are day then month. A sum or a price is one whole number. Press REPLAY to hear it again.",
+      rule: "Times take either clock: 3:45 in the afternoon is 03:45 or 15:45. Dates are day then month. A sum, a price or a count is one whole number. Press REPLAY to hear it again.",
     },
   } satisfies Record<
     MinigameId,

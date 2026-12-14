@@ -91,5 +91,18 @@
     }
   ],
   "numbers": { "plus": "加", "minus": "减" },
-  "currency": "CNY"
+  "currency": "CNY",
+  "counters": {
+    "said": "{count}{word}",
+    "items": [
+      { "itemId": "苹果.apple", "counter": "个" },
+      { "itemId": "人.person", "counter": "个" },
+      { "itemId": "学生.student", "counter": "个" },
+      { "itemId": "孩子.child", "counter": "岁" },
+      { "itemId": "猫.cat", "counter": "只" },
+      { "itemId": "狗.dog", "counter": "只" },
+      { "itemId": "书.book", "counter": "本" },
+      { "itemId": "杂志.magazine", "counter": "本" }
+    ]
+  }
 }

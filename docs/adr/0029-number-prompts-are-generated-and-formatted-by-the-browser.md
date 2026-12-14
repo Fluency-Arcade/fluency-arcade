@@ -6,6 +6,8 @@
 
 **Sums and prices** (#775). A sum is digits and the pack's own words for plus and minus (`numbers: { plus, minus }` in `meta.json`, 더하기 and 빼기): two words of pack content, not spelling rules, so core says it with no `Intl`. A price is a whole amount the app formats with `Intl.NumberFormat` in the pack's `currency` (₩3,000); the amounts each currency asks are sized in core (`PRICE_AMOUNTS`). A pack without the words deals no sums, one without a currency no prices.
 
+**Counts** (#776). A count is a pack word, a number in digits and its counter, placed by the pack (`counters: { said, items }` in `meta.json`: `said` is "{word} {count}" in Korean, "{word}{count}" in Japanese, "{count}{word}" in Chinese, and each item names a word and its counter). Core says it with no `Intl`; the digits are left to the device voice, which reads them in the counter's number system (사과 3개 as 세 개, 1人 as ひとり, 2个 as 两个), checked on the Mac voices. A pack without counters deals no counts.
+
 **What it keeps.** A number prompt has no pack id, no tier and no history: Numbers has no prompt kinds (`MINIGAME_PROMPT_KINDS`), so `keepsHistory` is false and a Numbers duel sends nothing to the round log, the Wordbook or stats, and reads no due or missed items. Its best score is kept like any minigame's, under `numbers`. The Gauntlet, versus, Arena and the daily challenge never deal it (`dealsInRuns`). No schema change.
 
 ## Considered options

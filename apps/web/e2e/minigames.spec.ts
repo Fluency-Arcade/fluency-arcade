@@ -304,6 +304,49 @@ for (const [kind, random] of [
   });
 }
 
+test.describe("Numbers: count", () => {
+  // Counters are in the Korean, Japanese and Chinese packs only.
+  test.use({ guestPack: "ko-en", voiceLang: "ko-KR" });
+
+  /**
+   * Korean picks its kind from TIME, DATE, SUM, PRICE and COUNT in that
+   * order, so every random pick at 0.9 deals a COUNT of the last counter.
+   */
+  test("says a word with its counter, answered with how many", async ({
+    page,
+  }) => {
+    const box = page.getByRole("main").getByRole("textbox");
+    const said = () =>
+      page.evaluate(() =>
+        "e2eSpoken" in window && Array.isArray(window.e2eSpoken)
+          ? String(window.e2eSpoken.at(-1))
+          : "",
+      );
+
+    await page.addInitScript(() => {
+      Math.random = () => 0.9;
+    });
+    await startDuel(page, en.modes.numbers);
+    await expect(
+      page.getByText(en.numbers.kinds.count, { exact: true }),
+    ).toBeVisible();
+    await expect(page.getByText(en.numbers.asks.count)).toBeVisible();
+    await expect(box).toBeEditable();
+    expect(await said()).toMatch(/^\S+ \d+권$/);
+    await box.fill((await said()).replace(/\D/g, ""));
+    await box.press("Enter");
+    await expect(band(page, en.numbers.right)).toBeVisible();
+
+    await expect(box).toBeEditable();
+    await box.fill("99");
+    await box.press("Enter");
+    await expect(
+      band(page, t("numbers.wrong", { answer: "" }).trim()),
+    ).toBeVisible();
+    await finish(page);
+  });
+});
+
 signedIn("Sentence building", async ({ page, signedIn: player }) => {
   const tiles = page.getByRole("group", { name: en.sentence.tileRow });
 

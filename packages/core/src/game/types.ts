@@ -86,7 +86,7 @@ export interface Round {
   spoken?: boolean;
   /** The minigame whose fuse this round plays at, where it isn't its duel's: Listening's sentences play at Sentence building's. */
   fuseGame?: RoundMinigameId;
-  /** Numbers: what the prompt says, a time, a date, a sum or a price, which sets the answer boxes. Its `reveal` is the answer as the boxes show it: 03:45, 14/12, 12 or 3000. */
+  /** Numbers: what the prompt says, a time, a date, a sum, a price or a count, which sets the answer boxes. Its `reveal` is the answer as the boxes show it: 03:45, 14/12, 12, 3000 or 3. */
   number?: NumberKind;
   /**
    * Matching pairs: the board this round is dealt on. The round itself asks
@@ -124,8 +124,8 @@ export interface MatchBoard {
 
 export type Direction = "toTarget" | "toBase";
 
-/** What a Numbers prompt says: a time (HH:MM), a date (DD/MM), a sum or a price (digits in one open box). */
-export type NumberKind = "time" | "date" | "sum" | "price";
+/** What a Numbers prompt says: a time (HH:MM), a date (DD/MM), a sum, a price or a count (digits in one open box). */
+export type NumberKind = "time" | "date" | "sum" | "price" | "count";
 
 /** Matching pairs' prompt kinds, so the Wordbook can tell it from Word Strike; it asks matchToTarget, and only older duels have matchToBase. */
 type MatchKind = "matchToTarget" | "matchToBase";
