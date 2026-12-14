@@ -1,9 +1,11 @@
+import { LEVEL_CHECK, RACE } from "@fluency-arcade/core/config/game";
 import { en } from "@fluency-arcade/core/i18n/en";
 import madeUp from "@fluency-arcade/core/packs/ko-en/madeUp.json";
 import words from "@fluency-arcade/core/packs/ko-en/words.json";
-import { expect, type Page } from "@playwright/test";
+import { type BrowserContext, expect, type Page } from "@playwright/test";
 
 import { LEVEL_CHECK_COOKIE } from "../src/features/level-check/levelCheckCookie";
+import { fastForwardTo, openCardFromHub } from "./fixtures/duel";
 import { expectHydrated } from "./fixtures/hydration";
 import { test } from "./fixtures/signedIn";
 import { t } from "./fixtures/text";
@@ -44,6 +46,44 @@ async function tap(page: Page, n: number, real: number, fake: number) {
   await page.getByRole("button", { name: en.levelCheck.next }).click();
 }
 
+/**
+ * WebKit drops a Secure cookie over http://localhost, where the tests run
+ * (players are on https), so it gets the cookie the server sent.
+ */
+async function keepCookie(context: BrowserContext, baseURL?: string) {
+  if (!(await context.cookies()).some((c) => c.name === LEVEL_CHECK_COOKIE)) {
+    await context.addCookies([
+      { name: LEVEL_CHECK_COOKIE, value: "1", url: baseURL },
+    ]);
+  }
+}
+
+/** Opens `/play`'s difficulty row, in SETTINGS on a phone. */
+async function openDifficulty(page: Page, isMobile: boolean) {
+  await page.goto("/play");
+
+  if (isMobile) {
+    const settings = page.getByRole("button", { name: en.title.settings });
+
+    await expectHydrated(settings);
+    await settings.click();
+  }
+}
+
+const difficulty = (page: Page, name: string) =>
+  page.getByRole("radio", { name });
+
+/** BRAND NEW on Where are you?: EASY, with no word check. */
+async function brandNew(page: Page) {
+  const tile = page.getByRole("radio", {
+    name: new RegExp(en.levelCheck.where.brandNew.name),
+  });
+
+  await expectHydrated(tile);
+  await tile.click();
+  await page.getByRole("button", { name: en.levelCheck.continue }).click();
+}
+
 /** Answers quick check `n` of 5 right or wrong. */
 async function answer(page: Page, n: number, right: boolean) {
   await expect(
@@ -82,13 +122,7 @@ test("A new account can SKIP the level check, and then gets the hub", async ({
   await skip.click();
   await expect(hubLink(page)).toBeVisible();
 
-  // WebKit drops a Secure cookie over http://localhost, where the tests run
-  // (players are on https), so it gets the cookie the server sent.
-  if (!(await context.cookies()).some((c) => c.name === LEVEL_CHECK_COOKIE)) {
-    await context.addCookies([
-      { name: LEVEL_CHECK_COOKIE, value: "1", url: baseURL },
-    ]);
-  }
+  await keepCookie(context, baseURL);
 
   await page.reload();
   await expect(hubLink(page)).toBeVisible();
@@ -146,19 +180,79 @@ test("A new account finds its level: band 2 fails, band 1 passes, 4 of 5 in the 
 
   // The Single player area plays at NORMAL now, with FIND MY LEVEL by it
   // (in SETTINGS on a phone).
-  await page.goto("/play");
-
-  if (isMobile) {
-    const settings = page.getByRole("button", { name: en.title.settings });
-
-    await expectHydrated(settings);
-    await settings.click();
-  }
-
-  const normal = page.getByRole("radio", { name: en.difficulty.names.normal });
-
-  await expect(normal).toHaveAttribute("aria-checked", "true");
+  await openDifficulty(page, isMobile);
+  await expect(difficulty(page, en.difficulty.names.normal)).toHaveAttribute(
+    "aria-checked",
+    "true",
+  );
   await expect(
     page.getByRole("link", { name: en.levelCheck.findMyLevel }),
   ).toBeVisible();
+});
+
+test("FIND MY LEVEL retakes the check from Single player, with BACK in place of SKIP", async ({
+  page,
+  isMobile,
+}) => {
+  await openDifficulty(page, isMobile);
+  await page.getByRole("link", { name: en.levelCheck.findMyLevel }).click();
+  await expect(page).toHaveURL("/level");
+  await expect(page.getByRole("link", { name: en.nav.backAria })).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: en.levelCheck.skip }),
+  ).toHaveCount(0);
+  await brandNew(page);
+  await expect(page).toHaveURL("/play");
+
+  await openDifficulty(page, isMobile);
+  await expect(difficulty(page, en.difficulty.names.easy)).toHaveAttribute(
+    "aria-checked",
+    "true",
+  );
+});
+
+test("A Typing race all right after the check asks TOO EASY?, and MOVE UP sets the next difficulty", async ({
+  page,
+  context,
+  baseURL,
+  isMobile,
+}) => {
+  await page.goto("/");
+  await brandNew(page);
+  await expect(hubLink(page)).toBeVisible();
+  await keepCookie(context, baseURL);
+
+  await openCardFromHub(page, en.modes["typing-race"], en.title.play);
+  await page.getByRole("button", { name: en.start }).click();
+
+  const text = page
+    .locator("label")
+    .filter({ hasText: en.race.textLabel })
+    .locator("[lang='ko']");
+  const input = page.getByRole("textbox", { name: en.race.inputLabel });
+
+  await expect(text).toBeVisible();
+  await expectHydrated(input);
+  // Enough words right for the nudge to judge the game.
+  const right = (await text.locator(":scope > span").allInnerTexts()).slice(
+    0,
+    LEVEL_CHECK.nudgeMinRounds,
+  );
+
+  await input.pressSequentially(`${right.join(" ")} `);
+  await page.clock.fastForward(RACE.runMs);
+  await fastForwardTo(page, page.getByText(en.race.timesUp));
+  await expect(page.getByText(en.levelNudge.upTitle)).toBeVisible();
+  await page
+    .getByRole("button", {
+      name: t("levelNudge.moveUp", { to: en.difficulty.names.normal }),
+    })
+    .click();
+  await expect(page.getByText(en.levelNudge.upTitle)).toHaveCount(0);
+
+  await openDifficulty(page, isMobile);
+  await expect(difficulty(page, en.difficulty.names.normal)).toHaveAttribute(
+    "aria-checked",
+    "true",
+  );
 });
