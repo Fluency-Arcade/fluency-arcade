@@ -19,7 +19,7 @@ import { DailySkeleton } from "./DailySkeleton";
 import styles from "../duel/game.module.css";
 
 /**
- * `/daily?quiz=1`: the daily challenge's quiz, a solo duel over the day's
+ * `/daily/quiz`: the daily challenge's quiz, a solo duel over the day's
  * set, each item's meaning picked from four.
  * `day` is the server's UTC day, read on arrival: the server sent away a
  * guest or a finished account, and lets a run that finishes here stay on its

@@ -63,13 +63,17 @@ export function Hud({
   return (
     <>
       <div className={styles.hud}>
-        {/* A daily challenge has no hearts of yours (round 45, option A). */}
-        {state.dailyTotal == null && <YourHearts state={state} />}
+        {/* A daily challenge has no hearts of yours (round 45, option A): DAILY stands in their place (board Dl60A*). */}
+        {state.dailyTotal == null ? (
+          <YourHearts state={state} />
+        ) : (
+          <div className={styles.hudSide}>
+            <span className={styles.hudLabel}>{t("daily.tag")}</span>
+          </div>
+        )}
         <div className={styles.scoreBox} aria-live="polite">
-          {state.practice || state.dailyTotal != null ? (
-            <span className={styles.best}>
-              {state.practice ? t("practice.tag") : t("daily.tag")}
-            </span>
+          {state.practice ? (
+            <span className={styles.best}>{t("practice.tag")}</span>
           ) : (
             state.best != null && (
               <span className={styles.best}>

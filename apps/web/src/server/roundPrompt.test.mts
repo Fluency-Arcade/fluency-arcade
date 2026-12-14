@@ -24,10 +24,18 @@ describe("a round's prompt", () => {
     assert.ok(!namesPrompt(prompts, round("toBase", "w9", "w9")));
   });
 
-  it("is a phrase asked as itself, as the daily challenge asks it", () => {
-    assert.ok(namesPrompt(prompts, round("toBase", "p1", "p1")));
-    assert.ok(!namesPrompt(prompts, round("toBase", "p1", "w1")));
-    assert.ok(!namesPrompt(prompts, round("gap", "p1", "p1")));
+  it("is a phrase asked as itself to base, only in a daily run", () => {
+    const daily = { daily: true };
+
+    assert.ok(namesPrompt(prompts, round("toBase", "p1", "p1"), daily));
+    assert.ok(!namesPrompt(prompts, round("toBase", "p1", "w1"), daily));
+    assert.ok(!namesPrompt(prompts, round("gap", "p1", "p1"), daily));
+    assert.ok(!namesPrompt(prompts, round("toTarget", "p1", "p1"), daily));
+    assert.ok(!namesPrompt(prompts, round("typing", "p1", "p1"), daily));
+    assert.ok(!namesPrompt(prompts, round("toBase", "p1", "p1")));
+    assert.ok(
+      !namesPrompt(prompts, round("toBase", "p1", "p1"), { daily: false }),
+    );
   });
 
   it("is a gap sentence under the item it tests", () => {

@@ -160,6 +160,23 @@ signedIn(
   },
 );
 
+signedIn(
+  "Daily quiz: BACK, the DAILY strip, the count and the board don't move",
+  async ({ page, browser }) => {
+    await page.goto("/daily/quiz");
+    await expect(page.getByRole("button", { name: en.start })).toBeVisible();
+
+    await expectNoShift(page, browser, "/daily/quiz", [
+      page.getByRole("button", { name: en.menuAria }),
+      page.getByRole("heading", { name: en.daily.tag, level: 1 }).locator(".."),
+      page.getByText(t("daily.itemCount", { n: 1, total: DAILY_ITEMS })),
+      page
+        .getByRole("img", { name: `${en.score} 0` })
+        .locator("xpath=ancestor::div[contains(@class, '__board')][1]"),
+    ]);
+  },
+);
+
 /** `text` is painted in the static shell: shown, and not drawn in a see-through colour. */
 async function expectPainted(shell: Page, text: string) {
   const word = shell.getByText(text, { exact: true }).locator("visible=true");

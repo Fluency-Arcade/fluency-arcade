@@ -6,8 +6,9 @@ import type { PromptKind } from "@fluency-arcade/core/game/types";
 
 /** Word and phrase ids, and the item each gap prompt tests, retired ones included (ids are never reused). */
 export interface PackPrompts {
-  /** Items asked as themselves: words, and phrases (the daily challenge asks them to-base). */
   words: Set<string>;
+  /** Asked only by the daily challenge, to base. */
+  phrases: Set<string>;
   gapTests: Map<string, string>;
 }
 
@@ -17,7 +18,8 @@ export const packPrompts = (pack: {
   phrases: readonly { id: string }[];
   gaps: readonly { id: string; tests: string }[];
 }): PackPrompts => ({
-  words: new Set([...pack.words, ...pack.phrases].map((w) => w.id)),
+  words: new Set(pack.words.map((w) => w.id)),
+  phrases: new Set(pack.phrases.map((p) => p.id)),
   gapTests: new Map(pack.gaps.map((g) => [g.id, g.tests])),
 });
 
@@ -30,7 +32,7 @@ const isGap = (p: PackPrompts, promptId: string, itemId: string) =>
 /**
  * Which items a prompt kind asks: a gap round asks a gap sentence under the
  * item it tests; Typing race types a word as itself or a gap sentence under
- * its item; the rest ask a word or a phrase as itself (Matching pairs too).
+ * its item; the rest ask a word as itself (Matching pairs too).
  */
 export function kindAsks(kind: PromptKind): "word" | "gap" | "both" {
   switch (kind) {
@@ -52,14 +54,24 @@ export function kindAsks(kind: PromptKind): "word" | "gap" | "both" {
   }
 }
 
-/** Whether the round asks a real prompt of the pack in a way its prompt kind can. */
+/**
+ * Whether the round asks a real prompt of the pack in a way its prompt kind
+ * can. A phrase counts only in a daily run (`daily`), asked as itself to base.
+ */
 export function namesPrompt(
   p: PackPrompts,
   r: { promptKind: PromptKind; promptId: string; itemId: string },
+  { daily = false }: { daily?: boolean } = {},
 ): boolean {
   const asks = kindAsks(r.promptKind);
+  const phrase =
+    daily &&
+    r.promptKind === "toBase" &&
+    r.promptId === r.itemId &&
+    p.phrases.has(r.itemId);
 
   return (
+    phrase ||
     (asks !== "gap" && isWord(p, r.promptId, r.itemId)) ||
     (asks !== "word" && isGap(p, r.promptId, r.itemId))
   );

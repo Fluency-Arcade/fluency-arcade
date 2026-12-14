@@ -13,7 +13,7 @@ import type {
   RoundRules,
 } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
-import type { ComponentType } from "react";
+import type { ComponentType, ReactNode } from "react";
 
 import type { Account } from "../features/account/useAccount";
 
@@ -50,12 +50,21 @@ export interface PlayAreaProps {
  */
 interface StripView {
   Controls: ComponentType<ControlsProps>;
+  /** Wraps the shared prompt with the minigame's own parts around it (the daily quiz's tag and speaker). */
+  PromptFrame?: ComponentType<PromptFrameProps>;
   PlayArea?: never;
+}
+
+/** Props for a minigame's frame around the shared prompt: the round, and the prompt itself. */
+export interface PromptFrameProps {
+  round: Round;
+  children: ReactNode;
 }
 
 interface PlayAreaView {
   PlayArea: ComponentType<PlayAreaProps>;
   Controls?: never;
+  PromptFrame?: never;
 }
 
 /**

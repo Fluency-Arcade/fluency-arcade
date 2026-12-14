@@ -1,8 +1,8 @@
 import { FUSE_SEGMENTS } from "@fluency-arcade/core/config/game";
 import type { DuelState } from "@fluency-arcade/core/game/duel";
-import { useRef } from "react";
+import { type ComponentType, useRef } from "react";
 
-import { DailySay, ItemKindTag } from "@/features/daily/DailySay";
+import type { PromptFrameProps } from "@/game/types";
 import { FIT_STEPS_PROMPT, useFitText } from "@/lib/useFitText";
 
 import {
@@ -13,22 +13,23 @@ import {
 import { ComebackSparks } from "./ComebackSparks";
 import { FuseBar } from "./FuseBar";
 
-import q from "../daily/dailyQuiz.module.css";
 import styles from "./game.module.css";
 
 /**
  * The round's prompt, coloured by whose heart broke, with its gap, its
- * translation and its fuse under it. A daily quiz round has its PHRASE or
- * WORD tag over it and a speaker beside it.
+ * translation and its fuse under it. `Frame` is the minigame's own parts
+ * around the prompt, if it has any.
  */
 export function RoundPrompt({
   state,
   fuseLit,
   fuseActive,
+  Frame,
 }: {
   state: DuelState;
   fuseLit: number;
   fuseActive: boolean;
+  Frame?: ComponentType<PromptFrameProps>;
 }) {
   const { round, outcome, phase, fxKey } = state;
   // Whose heart broke colours the prompt.
@@ -78,15 +79,7 @@ export function RoundPrompt({
 
   return (
     <>
-      {round.itemKind && <ItemKindTag kind={round.itemKind} />}
-      {round.itemKind ? (
-        <span className={q.promptRow}>
-          {prompt}
-          <DailySay prompt={round.prompt} />
-        </span>
-      ) : (
-        prompt
-      )}
+      {Frame ? <Frame round={round}>{prompt}</Frame> : prompt}
 
       {round.translation && (
         <p

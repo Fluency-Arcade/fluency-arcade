@@ -2,6 +2,7 @@ import { DAILY_ITEMS } from "@fluency-arcade/core/config/game";
 
 import type { Translator } from "@/i18n/translator";
 
+import { PlayIcon } from "../../components/icons/PlayIcon";
 import { SpeakerIcon } from "../../components/icons/SpeakerIcon";
 import { Bar, Skeleton } from "../../components/Skeleton";
 import { DailyBar } from "./DailyBar";
@@ -50,6 +51,7 @@ export function DailyLearnSkeleton({ t }: { t: Translator }) {
             <div className={l.foot}>
               <p className={l.then}>{t("daily.learn.then")}</p>
               <span className={`${u.button} ${u.primary} ${l.start}`}>
+                <PlayIcon className={l.playIcon} />
                 {t("daily.learn.startQuiz")}
               </span>
             </div>

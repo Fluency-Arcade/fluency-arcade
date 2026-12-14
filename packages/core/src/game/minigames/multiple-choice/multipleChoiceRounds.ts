@@ -17,7 +17,7 @@ import {
   type RoundRules,
   targetText,
 } from "../../types.ts";
-import { sameAnswer } from "../shared/sameAnswer.ts";
+import { type ChoiceItem, sameAnswer } from "../shared/sameAnswer.ts";
 import {
   acceptedBases,
   acceptedTargets,
@@ -40,11 +40,35 @@ export function distractors(
   shown: (w: WordItem) => string,
   isRight: (text: string) => boolean,
 ): WordItem[] {
-  const pool = askableWords(pack).filter((w) => w.id !== word.id);
-  const near = (random ? shuffle(pool, random) : pool).sort(
-    (a, b) => Math.abs(a.tier - word.tier) - Math.abs(b.tier - word.tier),
+  return nearestDistractors(
+    pack,
+    word,
+    askableWords(pack),
+    count,
+    random,
+    shown,
+    isRight,
   );
-  const picked: WordItem[] = [];
+}
+
+/**
+ * `distractors` from any pool of the item's kind: a phrase's are other
+ * phrases (the daily challenge).
+ */
+export function nearestDistractors<T extends ChoiceItem>(
+  pack: LanguagePack,
+  item: T,
+  items: readonly T[],
+  count: number,
+  random: (() => number) | null,
+  shown: (x: T) => string,
+  isRight: (text: string) => boolean,
+): T[] {
+  const pool = items.filter((x) => x.id !== item.id);
+  const near = (random ? shuffle(pool, random) : pool).sort(
+    (a, b) => Math.abs(a.tier - item.tier) - Math.abs(b.tier - item.tier),
+  );
+  const picked: T[] = [];
 
   // Matching is slow, so only the candidates reached are checked, not the
   // whole pack: checking every word made each round scan the pack.
@@ -55,7 +79,7 @@ export function distractors(
 
     if (
       !isRight(shown(candidate)) &&
-      ![word, ...picked].some((other) => sameAnswer(pack, candidate, other))
+      ![item, ...picked].some((other) => sameAnswer(pack, candidate, other))
     ) {
       picked.push(candidate);
     }

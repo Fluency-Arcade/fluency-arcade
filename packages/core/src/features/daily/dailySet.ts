@@ -4,7 +4,10 @@
  * so they can't deal different items.
  */
 import { DAILY_ITEMS, DAILY_MIX, MAX_TIER, RULES } from "../../config/game.ts";
-import { choiceRound } from "../../game/minigames/multiple-choice/multipleChoiceRounds.ts";
+import {
+  choiceRound,
+  nearestDistractors,
+} from "../../game/minigames/multiple-choice/multipleChoiceRounds.ts";
 import { promptCards } from "../../game/minigames/word-strike/wordStrikeRounds.ts";
 import {
   answerLang,
@@ -52,38 +55,6 @@ export function dailyItems(pack: LanguagePack, day: string): DailyItem[] {
   return [...phrases, ...everyday, ...others].slice(0, DAILY_ITEMS);
 }
 
-/**
- * The wrong options for a phrase: other phrases' main meanings, nearest tier
- * first, random within a tier by `random` (pack order when null), never one
- * accepted as the phrase's meaning nor the same as another option.
- */
-function phraseDistractors(
-  pack: LanguagePack,
-  phrase: PhraseItem,
-  random: (() => number) | null,
-): string[] {
-  const code = pack.meta.base.code;
-  const same = (text: string, accepted: string[]) =>
-    isAcceptedAnswer(text, accepted, pack.matching, code);
-  const pool = askablePhrases(pack).filter((p) => p.id !== phrase.id);
-  const near = (random ? shuffle(pool, random) : pool).sort(
-    (a, b) => Math.abs(a.tier - phrase.tier) - Math.abs(b.tier - phrase.tier),
-  );
-  const picked: string[] = [];
-
-  for (const { base } of near) {
-    if (picked.length === RULES.choiceOptions - 1) {
-      break;
-    }
-
-    if (!same(base[0], phrase.base) && !same(base[0], picked)) {
-      picked.push(base[0]);
-    }
-  }
-
-  return picked;
-}
-
 /** A phrase asked target to base, its meaning picked from four. */
 function phraseRound(
   pack: LanguagePack,
@@ -91,7 +62,18 @@ function phraseRound(
   random: (() => number) | null,
 ): Round {
   const { target, base } = pack.meta;
-  const options = [phrase.base[0], ...phraseDistractors(pack, phrase, random)];
+  // Its wrong options are other phrases' meanings, as Multiple choice picks a word's.
+  const meaning = (p: PhraseItem) => p.base[0];
+  const wrong = nearestDistractors(
+    pack,
+    phrase,
+    askablePhrases(pack),
+    RULES.choiceOptions - 1,
+    random,
+    meaning,
+    (text) => isAcceptedAnswer(text, phrase.base, pack.matching, base.code),
+  );
+  const options = [phrase, ...wrong].map(meaning);
 
   return {
     itemId: phrase.id,

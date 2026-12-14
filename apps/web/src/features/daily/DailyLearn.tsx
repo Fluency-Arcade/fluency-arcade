@@ -4,6 +4,7 @@ import type { DailyItem } from "@fluency-arcade/core/features/daily/dailySet";
 import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
 
+import { PlayIcon } from "../../components/icons/PlayIcon";
 import { SpeakerIcon } from "../../components/icons/SpeakerIcon";
 import { packVars } from "../../components/packVars";
 import { Button, buttonClass } from "../../components/ui/Button";
@@ -20,7 +21,7 @@ import l from "./dailyLearn.module.css";
 /**
  * `/daily`'s learn screen (round 60, option A · Phrase list): today's items
  * in order, each with a speaker once a voice for the pack's language is
- * known, PLAY ALL, and START QUIZ, which opens the Daily duel. Nothing is
+ * known, PLAY ALL, and START QUIZ, which opens the Daily duel (`/daily/quiz`). Nothing is
  * kept for this step.
  */
 export function DailyLearn({
@@ -42,11 +43,12 @@ export function DailyLearn({
     ...(phrases > 0 ? [t("daily.learn.phrases", { n: phrases })] : []),
     t("daily.learn.words", { n: items.length - phrases }),
   ].join(" · ");
-  const date = format.dateTime(new Date(`${day}T00:00:00Z`), {
-    weekday: "short",
-    day: "numeric",
-    month: "short",
-    timeZone: "UTC",
+  // The board's order, "Mon 14 Dec", whatever order the locale gives the parts.
+  const at = new Date(`${day}T00:00:00Z`);
+  const date = t("daily.learn.date", {
+    weekday: format.dateTime(at, { weekday: "short", timeZone: "UTC" }),
+    day: format.dateTime(at, { day: "numeric", timeZone: "UTC" }),
+    month: format.dateTime(at, { month: "short", timeZone: "UTC" }),
   });
 
   return (
@@ -90,9 +92,10 @@ export function DailyLearn({
           <div className={l.foot}>
             <p className={l.then}>{t("daily.learn.then")}</p>
             <Link
-              href="/daily?quiz=1"
+              href="/daily/quiz"
               className={buttonClass(l.start, "primary")}
             >
+              <PlayIcon className={l.playIcon} />
               {t("daily.learn.startQuiz")}
             </Link>
           </div>

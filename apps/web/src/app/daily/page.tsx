@@ -1,17 +1,11 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
-import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
 import { ScreenProvider } from "@/components/ScreenAccount";
 import { DailyLearn } from "@/features/daily/DailyLearn";
 import { DailyLearnSkeleton } from "@/features/daily/DailyLearnSkeleton";
-import { DailyScreen } from "@/features/daily/DailyScreen";
-import { loadDailyStatus } from "@/features/daily/server/data/daily";
-import { shownPackId } from "@/features/language/packCookie";
-import { loadDailySet } from "@/features/language/server/chosenPack";
-import { loadScreen } from "@/server/data/screen";
+import { dailyGate } from "@/features/daily/server/dailyGate";
 
 /** Accounts only, so it is not indexed. */
 export async function generateMetadata(): Promise<Metadata> {
@@ -24,62 +18,32 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * The shell is static; the screen streams in once the chosen pack and the
- * account are read (ADR 0011): the learn screen, or with `?quiz=1` (its
- * START QUIZ) the Daily duel.
+ * The daily challenge's learn screen, where the DAILY card lands; its START
+ * QUIZ opens `/daily/quiz`. The shell is static; the screen streams in once
+ * the chosen pack and the account are read (ADR 0011).
  */
-export default function DailyPage({ searchParams }: PageProps<"/daily">) {
+export default function DailyPage() {
   return (
     <Suspense fallback={<Fallback />}>
-      <Daily searchParams={searchParams} />
+      <Daily />
     </Suspense>
   );
 }
 
-/** The static shell's skeleton: the learn screen, where the DAILY card lands. */
+/** The static shell's skeleton. */
 async function Fallback() {
   const t = await getTranslations();
 
   return <DailyLearnSkeleton t={t} />;
 }
 
-/**
- * Only an account that hasn't completed today's challenge comes in; a guest,
- * a finished account, or a pack with no set today goes back to the hub. The
- * gate is for arriving: when the run's own recording re-renders the page in
- * its server action's response, the finished run stays on its game over.
- */
-async function Daily({
-  searchParams,
-}: Pick<PageProps<"/daily">, "searchParams">) {
-  const screen = await loadScreen();
-  const { user } = screen.account;
-
-  if (!user) {
-    redirect("/");
-  }
-
-  const packId = shownPackId(screen.packId);
-  const [status, { quiz }] = await Promise.all([
-    loadDailyStatus(user.id, packId),
-    searchParams,
-  ]);
-  const items = await loadDailySet(packId, status.day);
-
-  // Next sends this header with a server action, whose response re-renders the page.
-  const arriving = !(await headers()).has("next-action");
-
-  if ((arriving && status.doneToday) || items.length === 0) {
-    redirect("/");
-  }
+/** Past the gate (`dailyGate`): today's items, to learn before the quiz. */
+async function Daily() {
+  const { screen, status, items } = await dailyGate();
 
   return (
     <ScreenProvider {...screen}>
-      {quiz === "1" ? (
-        <DailyScreen day={status.day} />
-      ) : (
-        <DailyLearn items={items} day={status.day} streak={status.streak} />
-      )}
+      <DailyLearn items={items} day={status.day} streak={status.streak} />
     </ScreenProvider>
   );
 }

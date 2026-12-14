@@ -62,7 +62,7 @@ test("the daily, learned then played to the end through misses, is kept for the 
     page.getByText(t("daily.learn.words", { n: DAILY_ITEMS })),
   ).toBeVisible();
   await page.getByRole("link", { name: en.daily.learn.startQuiz }).click();
-  await expect(page).toHaveURL("/daily?quiz=1");
+  await expect(page).toHaveURL("/daily/quiz");
 
   await page.getByRole("button", { name: en.start }).click();
   await expect(asked(0)).toBeVisible();

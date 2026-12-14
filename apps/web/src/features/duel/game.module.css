@@ -170,20 +170,6 @@
   margin-inline: auto calc(8px * var(--s));
 }
 
-/* A daily quiz's item count ("3 / 5"), at the bar's end before Stik. */
-.modeCount {
-  margin-inline-start: auto;
-  font-size: calc(20px * var(--s));
-  font-weight: 700;
-  color: var(--board);
-  letter-spacing: 2px;
-  white-space: nowrap;
-}
-
-.modeCount + .stikSlot {
-  margin-inline-start: calc(8px * var(--s));
-}
-
 /* The slot takes the bar's free space, so the sound button sits right after it. */
 .stikSlot + .modeSound {
   margin-inline-start: 0;

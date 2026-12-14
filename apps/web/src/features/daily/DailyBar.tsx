@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import type { ReactNode } from "react";
 
 import { EscapeBack } from "../../components/EscapeBack";
 import { FlameIcon } from "../../components/icons/FlameIcon";
@@ -18,7 +19,7 @@ export function DailyBar({ streak }: { streak: number | null }) {
   const t = useTranslations();
 
   return (
-    <TopBar
+    <DailyTopBar
       lead={
         <>
           <EscapeBack href="/" />
@@ -26,11 +27,6 @@ export function DailyBar({ streak }: { streak: number | null }) {
             &lt;<span className={n.backLabel}> {t("nav.back")}</span>
           </Link>
         </>
-      }
-      title={
-        <h1 className={`${n.areaTitle} ${n.areaDaily} ${n.areaTitleInline}`}>
-          {t("daily.tag")}
-        </h1>
       }
       status={
         <span
@@ -50,6 +46,32 @@ export function DailyBar({ streak }: { streak: number | null }) {
           </span>
         </span>
       }
+    />
+  );
+}
+
+/**
+ * The daily challenge's bar, on the learn screen and in the quiz (board
+ * Dl60A*): `lead` (BACK), the DAILY strip, `status` and the sound button.
+ */
+export function DailyTopBar({
+  lead,
+  status,
+}: {
+  lead: ReactNode;
+  status: ReactNode;
+}) {
+  const t = useTranslations();
+
+  return (
+    <TopBar
+      lead={lead}
+      title={
+        <h1 className={`${n.areaTitle} ${n.areaDaily} ${n.areaTitleInline}`}>
+          {t("daily.tag")}
+        </h1>
+      }
+      status={status}
       account={null}
     />
   );

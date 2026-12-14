@@ -56,3 +56,19 @@
   width: auto;
   height: 14px;
 }
+
+/* The quiz bar's BACK: a button in the learn screen's outlined BACK. */
+.back {
+  font-family: inherit;
+  cursor: pointer;
+  background: none;
+}
+
+/* "3 / 5" before the sound button. */
+.count {
+  font-size: calc(20px * var(--s));
+  font-weight: 700;
+  color: var(--board);
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
