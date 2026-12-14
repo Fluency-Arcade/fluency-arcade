@@ -164,19 +164,21 @@ type KindOf = Pick<
 
 /**
  * The fuse of a round dealt at this stage: a Gauntlet round's from its game
- * and number, a solo duel's from its game and stage. Before a Gauntlet run
- * deals its first round, Word Strike's first, which never burns.
+ * and number, a solo duel's from its game (or the round's own, `fuseGame`)
+ * and stage. Before a Gauntlet run deals its first round, Word Strike's
+ * first, which never burns.
  */
 function dealtFuse(
   minigame: RoundMinigameId | null,
   stage: number,
   run: GauntletRun | null,
+  round?: Round,
 ): number {
   if (run?.game) {
     return gauntletFuse(run.game, run.round);
   }
 
-  return fuseForStage(minigame ?? "word-strike", stage);
+  return fuseForStage(round?.fuseGame ?? minigame ?? "word-strike", stage);
 }
 
 /** A Gauntlet run's next round: its number and game, behind its start band. */
@@ -273,7 +275,7 @@ export function duelReducer(state: DuelState, action: DuelAction): DuelState {
         lastMissed: state.lastMissed,
         phase: "playing",
         fxKey: state.fxKey,
-        fuseMs: dealtFuse(state.minigame, 1, run),
+        fuseMs: dealtFuse(state.minigame, 1, run, action.round),
         startedAt: action.at,
         roundShownAt: action.at,
         promptSpoken: !action.round.spoken,
@@ -364,7 +366,7 @@ export function duelReducer(state: DuelState, action: DuelAction): DuelState {
         roundShownAt: action.at,
         promptSpoken: !action.round.spoken,
         stage,
-        fuseMs: dealtFuse(state.minigame, stage, null),
+        fuseMs: dealtFuse(state.minigame, stage, null, action.round),
         hearts: { ...state.hearts, rival: state.maxHearts },
       };
     }

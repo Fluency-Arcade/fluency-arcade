@@ -186,3 +186,40 @@ describe("padScore", () => {
     assert.equal(padScore(12_345), "12345");
   });
 });
+
+describe("a round with its own fuse (Listening's sentences)", () => {
+  const sentence: Round = {
+    ...decided,
+    spoken: true,
+    fuseGame: "sentence-building",
+  };
+  const started = () =>
+    duelReducer(
+      duelReducer(initialDuel(decided, { minigame: "listening" }), {
+        type: "countdown",
+      }),
+      { type: "start", round: sentence, at: 0 },
+    );
+
+  it("starts at that game's fuse, not the duel's", () => {
+    assert.equal(started().fuseMs, 15_000);
+  });
+
+  it("shortens it a step on the next stage", () => {
+    const cleared = {
+      ...started(),
+      phase: "resolving" as const,
+      outcome: {
+        loser: "rival" as const,
+        reason: "correct" as const,
+        points: 0,
+        stageCleared: true,
+        comeback: false,
+        gameOver: false,
+      },
+    };
+    const next = duelReducer(cleared, { type: "next", round: sentence, at: 1 });
+
+    assert.equal(next.fuseMs, 14_000);
+  });
+});
