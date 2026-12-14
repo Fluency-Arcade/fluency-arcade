@@ -3,7 +3,7 @@ import { useTranslations } from "use-intl";
 
 import { colors, fonts } from "@/theme/theme";
 
-/** Game over's score, with a tag (a Gauntlet run's mode) and NEW BEST for an account that beat its best beside it. */
+/** Game over's score, with a tag (a practice duel's PRACTICE) and NEW BEST for an account that beat its best beside it. */
 export function ScoreRow({
   score,
   tag,

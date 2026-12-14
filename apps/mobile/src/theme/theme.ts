@@ -21,7 +21,7 @@ export const colors = {
   rivalInk: "#e0284a",
   wrongInk: "#b8203f",
   muted: "#6b5f7d",
-  /** The viewer's own row in a leaderboard's top 10. */
+  /** The Wordbook's SOLID label, in its tag and its meter. */
   playerPale: "#b8eee5",
   /** The rival's claimed pairs on a shared Matching pairs board. */
   rivalPale: "#ffc7d0",
@@ -40,7 +40,7 @@ export const colors = {
   skeletonInk: "rgba(42, 36, 64, 0.12)",
   /** The streak flame's orange (`daily.module.css`). */
   flame: "#ff8a3d",
-  /** The Wordbook's second line of text on the board (also a leaderboard's labels and countdown, and LEADERBOARD on the Gauntlet card), and its good and bad stats (`wordbook.module.css`). */
+  /** The Wordbook's second line of text on the board and its good and bad stats (`wordbook.module.css`). */
   softInk: "#4a4060",
   goodInk: "#1f7a6c",
   badInk: "#a31f3a",
