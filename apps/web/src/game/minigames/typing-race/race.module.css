@@ -97,16 +97,6 @@
   padding: calc(20px * var(--s));
 }
 
-.textSwitch {
-  box-shadow: 6px 6px 0 var(--ink);
-}
-
-.textSwitch > * {
-  min-height: calc(45px * var(--s));
-  padding: 0 calc(25px * var(--s));
-  font-size: calc(17px * var(--s));
-}
-
 /* ---------- The page of text ---------- */
 
 .page {
@@ -354,12 +344,6 @@
 
   .ready {
     gap: 26px;
-  }
-
-  .textSwitch > * {
-    min-height: 46px;
-    padding: 0 14px;
-    font-size: 15px;
   }
 
   .reviewList {
