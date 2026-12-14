@@ -156,7 +156,7 @@ test("Listening's SENTENCES says a sentence, again slower, and is remembered", a
   page,
 }) => {
   const sentences = page
-    .getByRole("group", { name: en.listening.textLabel })
+    .getByRole("radiogroup", { name: en.listening.textLabel })
     .getByRole("radio", { name: en.race.texts.sentences });
 
   await openCard(page, en.modes.listening, en.title.play);
