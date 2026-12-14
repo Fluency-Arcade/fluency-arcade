@@ -35,7 +35,9 @@ describe("numberSayer", () => {
       code: string,
       currency: "KRW" | "EUR" | "CNY",
       amount: number,
-    ) => numberSayer(code, 2026)({ kind: "price", amount, currency }).text;
+    ) =>
+      numberSayer(code, 2026, currency)({ kind: "price", amount, currency })
+        .text;
 
     assert.equal(price("ko", "KRW", 3000), "₩3,000");
     assert.equal(price("es", "EUR", 45), "45\u00a0€");

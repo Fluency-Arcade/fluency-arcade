@@ -10,12 +10,25 @@ import type {
  * diciembre); a price is a whole amount in its currency (₩3,000, 45 €). Core
  * can't do this: Hermes lacks parts of `Intl`. Core says a sum itself.
  */
-export function numberSayer(code: string, year: number): SayNumber {
+export function numberSayer(
+  code: string,
+  year: number,
+  /** The pack's currency; a pack without one deals no prices. */
+  currency?: string,
+): SayNumber {
   const clock = new Intl.DateTimeFormat(code, {
     hour: "numeric",
     minute: "numeric",
   });
   const day = new Intl.DateTimeFormat(code, { month: "long", day: "numeric" });
+  // Whole amounts only: no cents shown, 45 € rather than 45,00 €.
+  const money =
+    currency &&
+    new Intl.NumberFormat(code, {
+      style: "currency",
+      currency,
+      minimumFractionDigits: 0,
+    });
   const { hourCycle } = clock.resolvedOptions();
   const twelveHour = hourCycle === "h11" || hourCycle === "h12";
 
@@ -32,15 +45,11 @@ export function numberSayer(code: string, year: number): SayNumber {
           twelveHour: false,
         };
       case "price":
-        return {
-          // Whole amounts only: no cents shown, 45 € rather than 45,00 €.
-          text: new Intl.NumberFormat(code, {
-            style: "currency",
-            currency: prompt.currency,
-            minimumFractionDigits: 0,
-          }).format(prompt.amount),
-          twelveHour: false,
-        };
+        if (!money) {
+          throw new Error(`No currency to say a price in ${code}`);
+        }
+
+        return { text: money.format(prompt.amount), twelveHour: false };
     }
   };
 }
