@@ -10,4 +10,6 @@ Every solo game took its words from the pack, up to the difficulty's tier, and n
 
 **Which games.** Typing race and Listening, with WORDS: the Single player area's games that draw pack words by difficulty. The spec named Word Strike, Multiple choice and Matching pairs too, but the games reshape (ADR 0031) took them off the area while it was being built, and practice duels, the daily, story mode, study mode and gap sentences keep their own draws. A game that comes back to the area picks up the mix in its own ticket. Wordbies follows in #785; the mobile app later.
 
+**Typing race answers don't count.** The spec drew the line at words answered in any prompt kind, but the Wordbook read the mix uses leaves out Typing race answers, as the Wordbook page itself does: a typed word has no FSRS card, so no recall chance to sort by. A word only ever typed in Typing race is a new word for the mix. Counting it would need a second read of the round log for one game; it can follow if players notice.
+
 **Default.** Until the player first moves it, ALL NEW while the Wordbook in the pack has fewer than 30 words, HALF from then, so a new player keeps meeting new words and a regular one gets a mix.

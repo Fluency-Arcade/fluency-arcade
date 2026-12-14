@@ -159,8 +159,8 @@ export const hasListeningSentences = (pack: LanguagePack): boolean =>
 
 /**
  * The difficulty's tiers in a shuffled draw order: its words (or the word
- * mix), or with
- * SENTENCES its gap sentences (words when it has none, or the pack too few).
+ * mix), or with SENTENCES its gap sentences (words when it has none, or the
+ * pack too few).
  */
 export function startListeningDraw(
   pack: LanguagePack,

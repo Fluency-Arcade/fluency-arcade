@@ -10,11 +10,11 @@ import "server-only";
 
 /**
  * An account's Wordbook in one pack for the mobile app and the web's word
- * mix: every item grouped
- * by label, whole (the app shows each group's first rows and applies the
- * search and filters itself, as the web does while filtering), with FOCUS
- * TODAY and PROGRESS, both from one read of its round log. Null for a pack the server doesn't know. The caller
- * has read the session: the mobile app's Wordbook route.
+ * mix: every item grouped by label, whole (the app shows each group's first
+ * rows and applies the search and filters itself, as the web does while
+ * filtering), with FOCUS TODAY and PROGRESS, both from one read of its round
+ * log. Null for a pack the server doesn't know. The caller has read the
+ * session: the Wordbook route.
  */
 export async function readAppWordbook(
   userId: string,
