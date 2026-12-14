@@ -191,6 +191,11 @@
     display: inline;
   }
 
+  /* PLAY ALL always on its own line under them, loaded or not, so the title holds still. */
+  .counts {
+    flex: 1 1 60%;
+  }
+
   .row {
     padding: 8px 12px;
   }

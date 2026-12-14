@@ -6,7 +6,7 @@ import { PACK_COOKIE } from "../src/features/language/packCookie";
 import { meaningsOf } from "./fixtures/answers";
 import { fastForwardTo, prompt } from "./fixtures/duel";
 import { newSession, signIn, test } from "./fixtures/signedIn";
-import { escapeRegExp, t } from "./fixtures/text";
+import { t } from "./fixtures/text";
 
 /** The hub's DAILY card once today's is done: the streak and the wait for the next one. */
 const doneCard = (page: Page) =>
@@ -80,13 +80,21 @@ test("the daily, learned then played to the end through misses, is kept for the 
     }
 
     const meanings = meaningsOf(await prompt(page).innerText());
-    const right = choices.filter({
-      hasText: new RegExp(`^\\d?(${meanings.map(escapeRegExp).join("|")})$`),
-    });
+    // Each option's name: its text without the key number in front.
+    const names = await choices.evaluateAll((buttons) =>
+      buttons.map((b) =>
+        b.textContent.replace(
+          b.querySelector("[aria-hidden='true']")?.textContent ?? "",
+          "",
+        ),
+      ),
+    );
+    const index = names.findIndex((n) => meanings.includes(n) === round < 2);
 
-    await (round === 2 ? choices.filter({ hasNot: right }).first() : right)
-      .first()
-      .click();
+    expect(index, `an option to pick in ${names.join(", ")}`).toBeGreaterThan(
+      -1,
+    );
+    await choices.nth(index).click();
     await expect(asked(round + 1)).toBeVisible();
   }
 
