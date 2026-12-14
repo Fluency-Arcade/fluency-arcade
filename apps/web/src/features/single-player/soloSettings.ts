@@ -3,19 +3,16 @@ import {
   DEFAULT_DIRECTION,
   DIFFICULTIES,
   DIRECTIONS,
-  GAUNTLET_MODES,
   SETTING_KEYS,
 } from "@fluency-arcade/core/config/game";
-import type { GauntletMode } from "@fluency-arcade/core/features/gauntlet/gauntlet";
 import type { Difficulty, Direction } from "@fluency-arcade/core/game/types";
 
 import { storedSetting } from "../../lib/storedSetting";
 
 /**
  * The difficulty and direction last picked on the minigame cards, kept in
- * this browser (ADR 0011), so the Single player area uses them, and the
- * Gauntlet mode last picked. A first visit gets Normal,
- * base → target, and a NORMAL Gauntlet.
+ * this browser (ADR 0011), so the Single player area uses them. A first
+ * visit gets Normal, base → target.
  */
 const difficultySetting = storedSetting<Difficulty>(
   SETTING_KEYS.difficulty,
@@ -27,19 +24,12 @@ const directionSetting = storedSetting<Direction>(
   DIRECTIONS,
   DEFAULT_DIRECTION,
 );
-const gauntletModeSetting = storedSetting<GauntletMode>(
-  SETTING_KEYS.gauntletMode,
-  GAUNTLET_MODES,
-  GAUNTLET_MODES[0],
-);
 
 export interface SoloSettings {
   difficulty: Difficulty;
   direction: Direction;
   setDifficulty: (d: Difficulty) => void;
   setDirection: (d: Direction) => void;
-  gauntletMode: GauntletMode;
-  setGauntletMode: (m: GauntletMode) => void;
 }
 
 export function useSoloSettings(): SoloSettings {
@@ -48,7 +38,5 @@ export function useSoloSettings(): SoloSettings {
     direction: directionSetting.useValue(),
     setDifficulty: difficultySetting.set,
     setDirection: directionSetting.set,
-    gauntletMode: gauntletModeSetting.useValue(),
-    setGauntletMode: gauntletModeSetting.set,
   };
 }

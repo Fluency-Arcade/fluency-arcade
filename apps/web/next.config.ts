@@ -18,6 +18,8 @@ const nextConfig: NextConfig = {
         "/arena",
         "/arena/:path*",
       ].map((source) => ({ source, destination: "/", permanent: true })),
+      // Gauntlet and its leaderboards were removed (#767): old leaderboard links land on Single player.
+      { source: "/leaderboard", destination: "/play", permanent: true },
     ];
   },
 };

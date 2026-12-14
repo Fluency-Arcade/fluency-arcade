@@ -1,5 +1,4 @@
 import { DIFFICULTIES } from "@fluency-arcade/core/config/game";
-import { MINIGAME_PROMPT_KINDS } from "@fluency-arcade/core/game/minigames/shared/ids";
 import type { Metadata } from "next";
 
 import type { Translator } from "../i18n/translator.ts";
@@ -39,10 +38,8 @@ export function seoCopy(
     descriptions: {
       "/": t("seo.homeDescription", { game, languages }),
       "/play": t("seo.playDescription", {
-        count: Object.keys(MINIGAME_PROMPT_KINDS).length,
-        wordStrike: t("modes.word-strike"),
-        gapGuard: t("modes.gap-guard"),
-        gauntlet: t("gauntlet.name"),
+        typingRace: t("modes.typing-race"),
+        listening: t("modes.listening"),
         difficulties: DIFFICULTIES.length,
       }),
       "/privacy": t("seo.privacyDescription", { game }),

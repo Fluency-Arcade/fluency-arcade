@@ -11,7 +11,7 @@ import doors from "../../components/doors.module.css";
 import d from "./doors.module.css";
 
 /** The minigames whose cards stand in the MINIGAMES door's window, left to right. */
-const SCENE_GAMES = ["word-strike", "gap-guard", "listening"] as const;
+const SCENE_GAMES = ["typing-race", "listening"] as const;
 
 /** The WORDBIES door's window: the graveyard, Stik idling and a Wordbie walking in with its word, and an account's BEST. */
 async function WordbiesScene({ best }: { best: number | null | undefined }) {
@@ -34,7 +34,7 @@ async function WordbiesScene({ best }: { best: number | null | undefined }) {
   );
 }
 
-/** The MINIGAMES door's window, the size of WORDBIES': three minigames' cards on the dark grid, each with its game icon and name. */
+/** The MINIGAMES door's window, the size of WORDBIES': the listed games' cards on the dark grid, each with its game icon and name. */
 async function MinigamesScene() {
   const t = await getTranslations();
 

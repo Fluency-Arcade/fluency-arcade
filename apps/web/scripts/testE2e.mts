@@ -5,7 +5,7 @@
  * Arguments go to Playwright.
  *
  *   pnpm test:e2e
- *   pnpm test:e2e --project=desktop e2e/gauntlet.spec.ts
+ *   pnpm test:e2e --project=desktop e2e/daily.spec.ts
  */
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";

@@ -80,8 +80,8 @@ async function bringToFront(page: Page, name: string, choose: Locator) {
 }
 
 /**
- * Opens a minigame's or Gauntlet's card in the minigames area and presses its
- * button (or link: Gauntlet's LEADERBOARD), up to the duel's START, from the
+ * Opens a minigame's card in the minigames area and presses its button, up
+ * to the duel's START, from the
  * hub through the Single player doors page, as a player gets there.
  */
 export async function openCard(page: Page, name: string, button: string) {

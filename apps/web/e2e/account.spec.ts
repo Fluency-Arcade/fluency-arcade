@@ -106,7 +106,6 @@ test("the account menu's shortcuts lead to the account page, where the username 
   const menu = await openAccountMenu(page);
 
   for (const name of [
-    en.nav.leaderboard,
     en.wordbook.title,
     en.daily.tag,
     en.account.menu.language,

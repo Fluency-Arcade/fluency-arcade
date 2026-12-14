@@ -1,31 +1,16 @@
-import { PRACTICE_MIN_MISSED, RULES } from "@fluency-arcade/core/config/game";
+import { RULES } from "@fluency-arcade/core/config/game";
 import { en } from "@fluency-arcade/core/i18n/en";
 import { expect, type Page } from "@playwright/test";
 
 import { answersTo } from "./fixtures/answers";
-import {
-  band,
-  hearts,
-  openCardFromHub,
-  playToGameOver,
-  prompt,
-} from "./fixtures/duel";
-import { seedHistory, WORDS, wrong } from "./fixtures/history";
+import { band, hearts, playToGameOver, prompt } from "./fixtures/duel";
 import { expectHydrated } from "./fixtures/hydration";
+import { choosePractice, seedPractice } from "./fixtures/practice";
 import { test } from "./fixtures/signedIn";
 import { openWordbook, wordbookReady, wordRow } from "./fixtures/wordbook";
 
 /** The wrong answer the game gives: no other request carries it. */
 const GIVEN = "qqqq";
-
-/** Missed words, so the Wordbook has a list to wait on. */
-const seedMissed = (userId: string) =>
-  seedHistory(userId, [
-    {
-      daysAgo: 1,
-      rounds: WORDS.slice(0, PRACTICE_MIN_MISSED).map((w) => wrong(w)),
-    },
-  ]);
 
 /** The server action that carries GIVEN (the game's record), once it is in. */
 const givenLands = (page: Page) =>
@@ -103,7 +88,7 @@ test("the Wordbook stays cached until a game records words", async ({
 }) => {
   // The Wordbook twice, then a whole game and an opened row: past 30s on CI.
   test.slow();
-  await seedMissed(signedIn.id);
+  await seedPractice(signedIn.id, "word-strike");
   await openWordbook(page);
   const loads = wordbookLoads(page);
 
@@ -118,9 +103,9 @@ test("the Wordbook stays cached until a game records words", async ({
   await study(page);
   expect(loads).toEqual([]);
 
-  // A game with a miss, reached without a page load.
+  // A practice duel with a miss, reached without a page load.
   await backToHub(page);
-  await openCardFromHub(page, en.modes["word-strike"], en.title.play);
+  await choosePractice(page, "word-strike");
   await page.getByRole("button", { name: en.start }).click();
   const go = page.getByRole("button", { name: en.go });
 

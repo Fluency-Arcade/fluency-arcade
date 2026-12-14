@@ -1,10 +1,8 @@
 /**
  * Database schema. The first four tables are Better Auth's (user, session,
  * account, verification) and must keep these field names; then game data
- * owned by an account (ADR 0006, ADR 0008 for word history, and Gauntlet
- * runs); last the challenge ratings every account's answers move (ADR 0024).
+ * owned by an account (ADR 0006, ADR 0008 for word history); last the challenge ratings every account's answers move (ADR 0024).
  */
-import { GAUNTLET_MODES } from "@fluency-arcade/core/config/game";
 import { RATINGS } from "@fluency-arcade/core/game/fsrs/cardOf";
 import type {
   Direction,
@@ -43,7 +41,7 @@ export const OUTCOMES = [
   "wrong",
   "timeout",
 ] as const satisfies readonly Reason[];
-/** How an account's recorded game was played: on its own (solo, daily, practice, Gauntlet), against a bot (bot games were removed in #525; their old rows still read), or a story game (#594). */
+/** How an account's recorded game was played: on its own (solo, daily, practice), against a bot (bot games were removed in #525; their old rows still read), or a story game (#594). */
 export const DUEL_MODES = ["solo", "bot", "story"] as const;
 
 const createdAt = () => timestamp("created_at").notNull().defaultNow();
@@ -235,28 +233,6 @@ export const itemStat = pgTable(
   },
   (t) => [
     primaryKey({ columns: [t.userId, t.packId, t.itemId, t.promptKind] }),
-  ],
-);
-
-/**
- * One finished Gauntlet run played by an account: the pack, the mode and the
- * rounds survived. Every run is kept, so a week's runs can be ranked as well
- * as each account's best (the highest run per pack and mode).
- */
-export const gauntletRun = pgTable(
-  "gauntlet_run",
-  {
-    /** Made by the browser, so a run sent twice is kept once. */
-    id: uuid("id").primaryKey(),
-    userId: userId(),
-    packId: text("pack_id").notNull(),
-    mode: text("mode", { enum: GAUNTLET_MODES }).notNull(),
-    rounds: integer("rounds").notNull(),
-    finishedAt: timestamp("finished_at").notNull().defaultNow(),
-  },
-  (t) => [
-    index("gauntlet_run_best_idx").on(t.userId, t.packId, t.mode, t.rounds),
-    index("gauntlet_run_week_idx").on(t.packId, t.mode, t.finishedAt),
   ],
 );
 

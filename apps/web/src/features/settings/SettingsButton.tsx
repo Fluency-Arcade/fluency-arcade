@@ -7,7 +7,7 @@ import tm from "../../components/title.module.css";
 
 /**
  * The phone and tablet SETTINGS button above the carousel, showing the
- * difficulty for a minigame that has one, or Gauntlet's mode; it opens the
+ * difficulty for a minigame that has one; it opens the
  * settings dialog.
  */
 export function SettingsButton({

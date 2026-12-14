@@ -134,19 +134,7 @@ guest(
     ).toBeEnabled();
 
     await expectNoShift(page, browser, "/play", [
-      page.getByRole("region", { name: en.modes["word-strike"] }),
-    ]);
-  },
-);
-
-guest(
-  "Leaderboard: THIS WEEK's board doesn't move",
-  async ({ page, browser }) => {
-    await page.goto("/leaderboard");
-
-    await expectNoShift(page, browser, "/leaderboard", [
-      page.getByRole("link", { name: en.leaderboard.play }),
-      page.getByRole("tabpanel", { name: en.leaderboard.periods.week }),
+      page.getByRole("region", { name: en.modes["typing-race"] }),
     ]);
   },
 );

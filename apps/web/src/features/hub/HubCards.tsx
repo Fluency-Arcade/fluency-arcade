@@ -17,9 +17,7 @@ const PLAY_PATH = "M0 0h1v8h-1zM1 1h1v6h-1zM2 2h1v4h-1zM3 3h1v2h-1z";
 /**
  * The hub's cards (board LayoutCalmHub*): STORY first where the pack has
  * scenes (#594, St57AHub), then the play cards together, SINGLE
- * PLAYER and `daily` (the daily challenge's card), then STUDY. The
- * leaderboards have no card while they cover only Gauntlet: Gauntlet's card
- * and game over link to them. STUDY opens study mode, its line counting the
+ * PLAYER and `daily` (the daily challenge's card), then STUDY. STUDY opens study mode, its line counting the
  * cards due (#764). A page's fallback, with no pack or account yet, shows the
  * same cards with STUDY's line without a count. The arrow keys move between
  * the cards (`ArrowNav`).

@@ -17,7 +17,7 @@ CI (`.github/workflows/checks.yml`) runs on every pull request and push to `main
 
 ```bash
 pnpm test:e2e                                       # both projects
-pnpm test:e2e --project=desktop e2e/gauntlet.spec.ts # Playwright's arguments pass through
+pnpm test:e2e --project=desktop e2e/daily.spec.ts    # Playwright's arguments pass through
 ```
 
 It starts the database (`e2e/compose.yml`), migrates it, builds and serves the app on port 3387 (or reuses a server already there), runs the tests and removes the database again. Shared helpers live in `e2e/fixtures/`; a test signed in uses the `signedIn` fixture (`e2e/fixtures/signedIn.ts`); traces of failed tests are in `test-results/`.
@@ -39,9 +39,9 @@ Paths starting `src/`, `e2e/`, `scripts/` or `drizzle/` are the web app's, under
 | `packages/core/src/packs/index.ts` | Pack registry (the only way game code reads pack content) and font loading |
 | `packages/core/scripts/` | `pnpm check:packs` validates every pack; `pnpm packs:ids` gives new entries an id |
 | `packages/core/src/game/` | The rules every mode and both apps share: the duel reducer, the round types (`types.ts`) and each minigame's rounds (`minigames/<minigame>/*Rounds.ts`), with their tests |
-| `packages/core/src/features/<area>/` | An area's plain rules that both apps and the server read: the daily challenge's set and rounds (`daily/dailySet.ts`), UTC day, run check and streak (`daily/daily.ts`), what a duel sends to word history (`duel/`), game over's tip (`coach/`) and the Gauntlet's rounds (`gauntlet/`), with their tests |
+| `packages/core/src/features/<area>/` | An area's plain rules that both apps and the server read: the daily challenge's set and rounds (`daily/dailySet.ts`), UTC day, run check and streak (`daily/daily.ts`), what a duel sends to word history (`duel/`), and game over's tip (`coach/`), with their tests |
 | `apps/mobile/` | The mobile app (Expo, Expo Router): its screens in `src/app/`, an area's parts in `src/features/<area>/` (`language`, `hub`, `single-player`, `duel`, `daily`, `account`, `coach`, `settings`, `sound`), each minigame's controls or play area in `src/game/minigames/<minigame>/` (listed in `mobileMinigames.ts`), the solo duel's controller `src/game/useSoloDuel.ts` on its round clock (`useRoundClock.ts`), and `src/theme/theme.ts`, the colours, fonts and sizes copied from the web app's `globals.css`. See [Mobile app](#mobile-app) |
-| `src/features/<area>/` | One folder per area of the game (`hub`, `single-player`, `duel`, `gauntlet`, `daily`, `study`, `wordbook`, `anki`, `coach`, `leaderboard`, `learn`, `legal`, `account`, `language`, `settings`, `sound`, `challenge-rating`): its components, CSS modules, hooks, logic and tests together (ADR 0019) |
+| `src/features/<area>/` | One folder per area of the game (`hub`, `single-player`, `duel`, `daily`, `study`, `wordbook`, `anki`, `coach`, `learn`, `legal`, `account`, `language`, `settings`, `sound`, `challenge-rating`): its components, CSS modules, hooks, logic and tests together (ADR 0019) |
 | `src/features/<area>/server/` | That area's server actions and queries; `server/data/` holds its reads made with each page in its Suspense hole (ADR 0018) |
 | `src/features/account/progress.ts` | Best scores, for accounts only: a guest has none |
 | `src/features/account/useAccount.ts` | The account the page read on the server; sign in, link, sign out and delete |
@@ -50,7 +50,7 @@ Paths starting `src/`, `e2e/`, `scripts/` or `drizzle/` are the web app's, under
 | `src/game/` | The web side of the duel engine: the controllers and clocks (`useDuel.ts`), and the minigame module types (`types.ts`); mode-specific logic lives in its feature |
 | `src/game/minigames/` | The registry (`index.ts`), one folder per minigame (module, controls, hooks, CSS; its rounds are in core), and `shared/` for parts several minigames use |
 | `src/components/` | Site-wide parts only: menu screen, top bar, page skeletons, fallbacks, how-to panel, `LangSpan`; `icons/` holds the icons |
-| `src/components/ui/` | Shared controls: Button, Choice button, Text input, Dialog, Menu, Toggle group, Tabs, Panel, and the pixel heart (Radix behaviour, our pixel styles; ADR 0013) |
+| `src/components/ui/` | Shared controls: Button, Choice button, Text input, Dialog, Menu, Toggle group, Panel, and the pixel heart (Radix behaviour, our pixel styles; ADR 0013) |
 | `src/lib/` | Generic helpers and hooks only: dates, keys, swipe, paging, stored settings |
 | `packages/core/src/lib/` | The generic helpers the rules use: answer matching (`matching.ts`), random, script |
 | `src/server/` | Server infrastructure only: Drizzle schema, database, Better Auth, session, word history (`reads.ts`: the few reads made after the player acts) |
@@ -104,7 +104,7 @@ A pack may have `scenes.json`, its story mode scenes (#594; Korean's only so far
 
 ## Adding a minigame
 
-Write a module that implements `Minigame` (`src/game/types.ts`): its rounds file, in `packages/core/src/game/minigames/<minigame>/`, builds `Round`s from the pack (reading entries through the registry, skipping retired ones via `askableWords`/`askableGaps`, and setting each round's `itemId`, `promptId`, `promptKind` and `tier`; set `usesDifficulty` if it draws by `opts.difficulty`) and the module, in the web app, renders its own controls, its card `Preview` (shown in the Single player area) and its three `HowTo` steps. Hearts, scoring, fuse, banners and effects come from the shared duel. Put its files in their own folder, `src/game/minigames/<minigame>/` (kebab-case), and parts several minigames use in `src/game/minigames/shared/`. Then add it to `src/game/minigames/index.ts`, and give it a label in `modes` and a description and steps in `minigameInfo` in each interface text set (`packages/core/src/i18n/en.ts`, ...).
+Write a module that implements `Minigame` (`src/game/types.ts`): its rounds file, in `packages/core/src/game/minigames/<minigame>/`, builds `Round`s from the pack (reading entries through the registry, skipping retired ones via `askableWords`/`askableGaps`, and setting each round's `itemId`, `promptId`, `promptKind` and `tier`; set `usesDifficulty` if it draws by `opts.difficulty`) and the module, in the web app, renders its own controls, its card `Preview` (shown in the Single player area) and its three `HowTo` steps. Hearts, scoring, fuse, banners and effects come from the shared duel. Put its files in their own folder, `src/game/minigames/<minigame>/` (kebab-case), and parts several minigames use in `src/game/minigames/shared/`. Then add it to `src/game/minigames/index.ts` (and, for a card on the Single player list, to `LISTED` in `src/features/single-player/singlePlayerCards.ts`; ADR 0031), and give it a label in `modes` and a description and steps in `minigameInfo` in each interface text set (`packages/core/src/i18n/en.ts`, ...).
 
 ## Accounts
 
@@ -204,13 +204,10 @@ The first run makes the native projects in `apps/mobile/ios` and `apps/mobile/an
 | `GET /api/packs/[packId]/missed?kind=…` | The account's missed items for each prompt kind asked for, for a solo duel's comebacks | `loadMissedLists` |
 | `GET /api/packs/[packId]/game-over?item=…` | Game over's reads: miss totals and word notes for the items one game missed | `loadGameOverReads` |
 | `GET /api/packs/[packId]/daily` | Where the account stands today in the pack's daily challenge: the day, the streak, whether it is done. A daily run itself is recorded by `POST /api/duels`, with its `daily.day` | `loadDaily` |
-| `POST /api/gauntlet` | Saves a finished Gauntlet run (a run sent twice is kept once), then expires the web's cached runs | `saveGauntletRun` |
-| `GET /api/packs/[packId]/gauntlet` | The account's best Gauntlet run per mode | `loadGauntletBests` |
-| `GET /api/packs/[packId]/leaderboards` | The pack's Gauntlet leaderboards, each mode's THIS WEEK and ALL TIME with the viewer's own row | `loadLeaderboards` |
 | `GET /api/packs/[packId]/wordbook` | Every item of the account's Wordbook grouped by label, with FOCUS TODAY and PROGRESS; the app searches, filters and shows each group's first rows with core's rules | (the web reads it with the page) |
 | `GET /api/packs/[packId]/words/[itemId]/stats` | An opened Wordbook row's stats (the web's own route) | (the web fetches it too) |
 
-Every route but the leaderboards answers 401 to a guest; the leaderboards give a guest the sign-in row. The server's address is `EXPO_PUBLIC_API_URL`: `apps/mobile/.env.development` points it at the local web app (`http://localhost:3000`, so run `pnpm dev` too), and `apps/mobile/.env.production` points a Release build at the live site, `https://www.fluencyarcade.com` (Expo CLI picks the file by the build configuration). The Android emulator reaches the Mac's `localhost` after `adb reverse tcp:3000 tcp:3000`. To run signed in without a real account, make the dev database's Demo Player (`pnpm db:demo-account`) and put the value of the cookie it prints in `apps/mobile/.env.development.local` as `EXPO_PUBLIC_DEV_SESSION=<value>`: a development build then starts signed in as Demo Player.
+Every route answers 401 to a guest. The server's address is `EXPO_PUBLIC_API_URL`: `apps/mobile/.env.development` points it at the local web app (`http://localhost:3000`, so run `pnpm dev` too), and `apps/mobile/.env.production` points a Release build at the live site, `https://www.fluencyarcade.com` (Expo CLI picks the file by the build configuration). The Android emulator reaches the Mac's `localhost` after `adb reverse tcp:3000 tcp:3000`. To run signed in without a real account, make the dev database's Demo Player (`pnpm db:demo-account`) and put the value of the cookie it prints in `apps/mobile/.env.development.local` as `EXPO_PUBLIC_DEV_SESSION=<value>`: a development build then starts signed in as Demo Player.
 
 ## Credits (Korean pack)
 

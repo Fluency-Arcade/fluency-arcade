@@ -1,11 +1,12 @@
 import { HAS_CONTENT } from "@fluency-arcade/core/game/minigames/shared/content";
-import { modeName } from "@fluency-arcade/core/game/modeName";
+import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
+import { isMinigameId, modeName } from "@fluency-arcade/core/game/modeName";
 import { getTranslations } from "next-intl/server";
 import type { CSSProperties } from "react";
 
 import type { Translator } from "@/i18n/translator";
 
-import { Skeleton } from "../../components/Skeleton";
+import { Bar, Skeleton } from "../../components/Skeleton";
 import {
   DifficultySkeleton,
   DirectionSkeleton,
@@ -16,8 +17,30 @@ import { singlePlayerCards } from "./singlePlayerCards";
 import tm from "../../components/title.module.css";
 import u from "../../components/ui/ui.module.css";
 
-/** The card the area opens on after a refresh: the first minigame, after Gauntlet's card. */
-const ACTIVE = 1;
+/** The card the area opens on after a refresh: the first. */
+const ACTIVE = 0;
+
+/** Where the pack's language goes in a description: split there, since the shell doesn't know the pack yet. */
+const LANGUAGE = "\u0000";
+
+/** The active card's description, a flat block the size of a language's name where the pack's goes. */
+function Description({ t, id }: { t: Translator; id: MinigameId }) {
+  const [before, ...after] = t(`minigameInfo.${id}.description`, {
+    language: LANGUAGE,
+  }).split(LANGUAGE);
+
+  return (
+    <p className={tm.description}>
+      {before}
+      {after.length > 0 && (
+        <>
+          <Bar width={7} />
+          {after.join(LANGUAGE)}
+        </>
+      )}
+    </p>
+  );
+}
 
 /** The desktop side column: the card list, the active card pressed, and its DIFFICULTY, direction and HOW TO PLAY. */
 function SideSkeleton({ t, names }: { t: Translator; names: string[] }) {
@@ -28,7 +51,7 @@ function SideSkeleton({ t, names }: { t: Translator; names: string[] }) {
           <button
             key={name}
             type="button"
-            className={`${u.button} ${tm.minigameButton} ${i === 0 ? tm.gauntletButton : ""}`}
+            className={`${u.button} ${tm.minigameButton}`}
             aria-pressed={i === ACTIVE}
           >
             {name.toUpperCase()}
@@ -78,8 +101,8 @@ function CarouselBarSkeleton({ count }: { count: number }) {
  * `MinigameCards`' classes: on a desktop the side column's card list and the
  * active card's DIFFICULTY, direction and HOW TO PLAY beside the card; on a
  * phone or tablet SETTINGS over the peeking carousel and its dots; the
- * Credits link. The card list is Gauntlet and every minigame but Listening
- * and Numbers, which wait for the browser's voices as the real list does; the setting
+ * Credits link. The card list is every listed game but Listening and
+ * Numbers, which wait for the browser's voices as the real list does; the setting
  * the player chose isn't known yet, so no difficulty is lit.
  */
 export async function SingleSkeleton() {
@@ -89,8 +112,11 @@ export async function SingleSkeleton() {
     Object.keys(HAS_CONTENT).map((id) => ({ id })),
     null,
     "",
-  ).map((m) => m.id);
-  const names = [t("gauntlet.name"), ...ids.map((id) => modeName(t, id))];
+  )
+    .map((m) => m.id)
+    .filter(isMinigameId);
+  const cards = ids.map((id) => ({ id, name: modeName(t, id) }));
+  const names = cards.map((card) => card.name);
 
   return (
     <Skeleton status={t("nav.loading")}>
@@ -107,14 +133,12 @@ export async function SingleSkeleton() {
             className={tm.track}
             style={{ "--index": ACTIVE } as CSSProperties}
           >
-            {names.map((name, i) =>
+            {cards.map(({ id, name }, i) =>
               i === ACTIVE ? (
                 <section key={name} className={`${u.panel} ${tm.card}`}>
                   <div className={tm.previewBox} />
                   <h2 className={tm.cardName}>{name.toUpperCase()}</h2>
-                  <p className={tm.description}>
-                    {t("minigameInfo.word-strike.description")}
-                  </p>
+                  <Description t={t} id={id} />
                   <button
                     type="button"
                     className={`${u.button} ${u.primary} ${tm.play}`}
