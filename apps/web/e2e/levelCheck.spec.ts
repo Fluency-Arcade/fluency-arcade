@@ -224,6 +224,9 @@ test("A Typing race all right after the check asks TOO EASY?, and MOVE UP sets t
 
   await openCardFromHub(page, en.modes["typing-race"], en.title.play);
   await page.getByRole("button", { name: en.start }).click();
+  // Korean has a keyboard of its own: its one-time tip comes first, and
+  // GOT IT starts the race.
+  await page.getByRole("button", { name: en.keyboardTip.done }).click();
 
   const text = page
     .locator("label")
