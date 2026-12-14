@@ -318,6 +318,13 @@ export const scenesSchema = z.array(
 );
 
 /**
+ * A pack's optional made-up words (`madeUp.json`, #769): words that look like
+ * the language's but aren't, mixed into the level check's bands. The checks
+ * beyond shape are `madeUpProblems` in `./madeUp.ts`.
+ */
+export const madeUpSchema = z.array(text);
+
+/**
  * A pack's optional word notes (`notes.json`): Stik's second sentence about a
  * word the player keeps missing. Server only, never in the pack shell; the
  * checks beyond shape are `noteProblems` in `./notes.ts`.

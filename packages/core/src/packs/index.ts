@@ -48,6 +48,8 @@ type PackEntry = {
   loadContent: () => Promise<PackContent>;
   /** Story mode's scenes (`<id>/scenes.json`, #594); a pack without any has none. */
   loadScenes?: () => Promise<Scene[]>;
+  /** The level check's made-up words (`<id>/madeUp.json`, #769); a pack without any has no level check. */
+  loadMadeUp?: () => Promise<string[]>;
   hidden?: true;
 };
 
@@ -62,6 +64,8 @@ const PACKS: Record<string, PackEntry> = {
     loadScenes: async () =>
       (await import("./ko-en/scenes.json", { with: { type: "json" } }))
         .default as Scene[],
+    loadMadeUp: async () =>
+      (await import("./ko-en/madeUp.json", { with: { type: "json" } })).default,
   },
   "es-en": {
     shell: {
@@ -142,6 +146,15 @@ function packEntry(id: string): PackEntry {
 /** The pack's story mode scenes, in order; none for a pack without any. Throws for an unknown id. */
 export async function loadScenes(id: string): Promise<Scene[]> {
   return (await packEntry(id).loadScenes?.()) ?? [];
+}
+
+/** Whether the pack has made-up words, so the level check can run in it (#769). Throws for an unknown id. */
+export const hasMadeUp = (id: string): boolean =>
+  packEntry(id).loadMadeUp != null;
+
+/** The pack's made-up words for the level check; none for a pack without any. Throws for an unknown id. */
+export async function loadMadeUp(id: string): Promise<string[]> {
+  return (await packEntry(id).loadMadeUp?.()) ?? [];
 }
 
 /** The pack's shell, there at once. Throws for an unknown id. */

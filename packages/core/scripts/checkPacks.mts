@@ -16,7 +16,9 @@
  * - an optional `notes.json` passes `noteProblems` (`src/packs/notes.ts`); the
  *   web app's tests check it has a loader there;
  * - an optional `scenes.json` (story mode) passes `sceneProblems`
- *   (`src/features/story/scenes.ts`), and the registry loads it.
+ *   (`src/features/story/scenes.ts`), and the registry loads it;
+ * - an optional `madeUp.json` (the level check's made-up words) passes
+ *   `madeUpProblems` (`src/packs/madeUp.ts`), and the registry loads it.
  *
  *   pnpm check:packs
  */
@@ -26,10 +28,12 @@ import { join } from "node:path";
 import { sceneProblems } from "../src/features/story/scenes.ts";
 import { sentenceProblems } from "../src/game/minigames/sentence-building/sentenceBuildingRounds.ts";
 import { normalizeAnswer, withoutClarifier } from "../src/lib/matching.ts";
-import { askableWords, loadScenes } from "../src/packs/index.ts";
+import { askableWords, loadMadeUp, loadScenes } from "../src/packs/index.ts";
+import { madeUpProblems } from "../src/packs/madeUp.ts";
 import { noteProblems } from "../src/packs/notes.ts";
 import {
   languagePackSchema,
+  madeUpSchema,
   scenesSchema,
   wordNotesSchema,
 } from "../src/packs/schema.ts";
@@ -220,9 +224,31 @@ for (const dir of readdirSync(PACKS_DIR, { withFileTypes: true }).filter((d) =>
     }
   }
 
+  const madeUpPath = join(PACKS_DIR, name, "madeUp.json");
+  const madeUp = existsSync(madeUpPath)
+    ? madeUpSchema.safeParse(readJson(madeUpPath))
+    : null;
+
+  if (madeUp && !madeUp.success) {
+    for (const issue of madeUp.error.issues) {
+      fail(name, `madeUp.json ${issue.path.join(" ")}: ${issue.message}`);
+    }
+  } else if (madeUp) {
+    for (const problem of madeUpProblems(madeUp.data, [
+      ...pack.words,
+      ...pack.grammar,
+    ])) {
+      fail(name, problem);
+    }
+
+    if ((await loadMadeUp(name)).length !== madeUp.data.length) {
+      fail(name, "madeUp.json has no loader in src/packs/index.ts");
+    }
+  }
+
   if (failures === 0) {
     console.log(
-      `✓ ${name}: ${pack.words.length} words, ${pack.grammar.length} grammar items, ${pack.gaps.length} gaps, ${notes?.data?.length ?? 0} notes, ${scenes?.data?.length ?? 0} scenes`,
+      `✓ ${name}: ${pack.words.length} words, ${pack.grammar.length} grammar items, ${pack.gaps.length} gaps, ${notes?.data?.length ?? 0} notes, ${scenes?.data?.length ?? 0} scenes, ${madeUp?.data?.length ?? 0} made-up words`,
     );
   }
 }

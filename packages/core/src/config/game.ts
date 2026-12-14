@@ -360,3 +360,24 @@ export const STORY_LISTEN = {
   sayingMaxMs: 1_500,
   perCharMs: 150,
 } as const;
+
+/** The level check (#769, ADR 0032): bands are the pack's tiers. */
+export const LEVEL_CHECK = {
+  /** A band's tiles: this many of the tier's words and of the pack's made-up words. */
+  realTiles: 10,
+  madeUpTiles: 5,
+  /** A band is passed at this score: real words tapped − `madeUpCost` × made-up words tapped. */
+  passScore: 8,
+  madeUpCost: 2,
+  /** The quick check's words, and the misses that lower the level by one. */
+  checkWords: 5,
+  checkDrop: 2,
+  /** A pack's `madeUp.json` holds at least this many words. */
+  minMadeUp: 30,
+  /** The solo game overs after a check that may nudge the difficulty. */
+  nudgeGames: 5,
+  /** A game over nudges only after this many rounds, at these shares right. */
+  nudgeMinRounds: 10,
+  nudgeUpShare: 0.9,
+  nudgeDownShare: 0.4,
+} as const;
