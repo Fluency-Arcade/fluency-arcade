@@ -20,7 +20,8 @@ async function stopSpeech() {
 
 /**
  * Says Listening's word with the device's own voice (expo-speech), once as
- * the round opens and again on each `say`, in the voice core's rules pick.
+ * the round opens and again on each `say` (or `saySlower`, at SLOWER's
+ * rate), in the voice core's rules pick.
  * `onFirstSaid` runs when the first saying ends (or after `firstSayingMaxMs`
  * if the device never reports it), so the fuse waits for slow voices. Speech
  * plays even with the sound button off: it is the prompt. Mount it once per
@@ -48,8 +49,8 @@ export function useSpokenWord(
   const [coin] = useState(Math.random);
   const voice = voiceForWord(voices, word.lang, preferred ?? [], () => coin);
 
-  /** Starts a saying. */
-  const speak = () => {
+  /** Starts a saying, at the voice's own rate unless given one. */
+  const speak = (rate = 1) => {
     const saying = current.current + 1;
     const ended = () => {
       if (current.current === saying) {
@@ -63,19 +64,22 @@ export function useSpokenWord(
     Speech.speak(withoutClarifier(word.text), {
       language: voice?.lang ?? word.lang,
       voice: voice?.identifier,
+      rate,
       onDone: ended,
       onStopped: ended,
       onError: ended,
     });
   };
 
-  /** A replay: cuts off any saying still going, then says the word again. */
-  const say = () => {
+  /** A replay: cuts off any saying still going, then says the word again at `rate`. */
+  const sayAt = (rate: number) => {
     setSpeaking(true);
     current.current = 0;
     void stopSpeech();
-    speak();
+    speak(rate);
   };
+  const say = () => sayAt(1);
+  const saySlower = () => sayAt(LISTENING.slowerRate);
 
   // The first saying, as the round opens; the round's end cuts speech off.
   const sayFirst = useEffectEvent(() => speak());
@@ -100,5 +104,5 @@ export function useSpokenWord(
   }, []);
 
   // No voice on the device speaks the word's language: it can't be heard.
-  return { speaking, say, voiceless: voice == null };
+  return { speaking, say, saySlower, voiceless: voice == null };
 }
