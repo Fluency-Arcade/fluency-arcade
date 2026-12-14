@@ -205,9 +205,9 @@ signedIn(
       shell.getByText(text, { exact: true }).locator("visible=true");
 
     await expect(shown(en.nav.back).first()).toBeVisible();
-    await expect(
-      shell.getByRole("heading", { name: en.daily.tag, level: 1 }),
-    ).toBeVisible();
+    await expect(shell.locator("h1").locator("visible=true")).toHaveText(
+      en.daily.tag,
+    );
     await expect(
       shown(t("daily.learn.title", { n: DAILY_ITEMS })),
     ).toBeVisible();
