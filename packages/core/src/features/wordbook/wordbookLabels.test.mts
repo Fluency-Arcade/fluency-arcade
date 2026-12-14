@@ -35,6 +35,25 @@ const steady = (itemId: string, n: number): AnswerRow[] =>
   );
 
 describe("labelItems", () => {
+  it("marks the items rated on a flashcard as studied", () => {
+    const items = labelItems(
+      [
+        { ...row("w1", "2026-12-08T11:00:00Z"), rating: "good" },
+        row("w2", "2026-12-08T11:00:00Z"),
+        { ...row("w2", "2026-12-08T11:30:00Z"), rating: null },
+      ],
+      NOW,
+    );
+
+    assert.deepEqual(
+      items.map((i) => [i.itemId, i.studied]),
+      [
+        ["w1", true],
+        ["w2", false],
+      ],
+    );
+  });
+
   it("gives each item the soonest due time among its cards", () => {
     const toTarget = [row("w1", "2026-12-08T11:00:00Z")];
     const toBase = [
@@ -111,6 +130,7 @@ const item = (itemId: string, label: ItemLabel, lastIso = "2026-12-01") => ({
   label,
   lastAt: at(lastIso),
   nextDue: at(lastIso),
+  studied: false,
 });
 
 describe("groupByLabel", () => {
@@ -162,7 +182,7 @@ describe("groupByLabel", () => {
             ? { label: "learning", due: day(-i) }
             : { label: "new", answers: 1 };
 
-      return { itemId: id, label, lastAt, nextDue: lastAt };
+      return { itemId: id, label, lastAt, nextDue: lastAt, studied: false };
     });
     // A fixed shuffle, so the input order says nothing.
     const shuffled = mixed.toSorted(

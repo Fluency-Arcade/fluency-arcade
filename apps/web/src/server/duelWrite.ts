@@ -1,9 +1,14 @@
-import { HISTORY_LIMITS } from "@fluency-arcade/core/config/game";
+import {
+  FLASHCARDS_ID,
+  HISTORY_LIMITS,
+} from "@fluency-arcade/core/config/game";
 import {
   completedDay,
   isDailyRun,
   utcDay,
 } from "@fluency-arcade/core/features/daily/daily";
+import { ratingFits } from "@fluency-arcade/core/features/study/flashcards";
+import { RATINGS } from "@fluency-arcade/core/game/fsrs/cardOf";
 import {
   isKindOf,
   MINIGAME_PROMPT_KINDS,
@@ -54,15 +59,19 @@ const roundSchema = z.strictObject({
   stage: z.int().min(1).max(MAX_STAGE),
   /** Ms since the duel's first prompt; the server anchors it to its own clock. */
   atMs: ms(MAX_DURATION_MS),
+  /** A flashcard's rating (#764); left out or null for a game's round. */
+  rating: z.enum(RATINGS).nullish(),
 });
 
 const duelSchema = z.strictObject({
   /** Made by the browser, so a duel sent twice is only kept once. */
   id: z.uuid(),
   packId: id,
-  minigameId: z.enum(
-    Object.keys(MINIGAME_PROMPT_KINDS) as [MinigameId, ...MinigameId[]],
-  ),
+  minigameId: z.union([
+    z.enum(Object.keys(MINIGAME_PROMPT_KINDS) as [MinigameId, ...MinigameId[]]),
+    // A flashcard session in study mode (#764), kept as a duel.
+    z.literal(FLASHCARDS_ID),
+  ]),
   direction: z.enum(DIRECTIONS).nullable(),
   mode: z.enum(SENT_MODES),
   score: z.int().min(0).max(MAX_SCORE),
@@ -92,20 +101,31 @@ function lookup(pack: LanguagePack): PackPrompts {
   return found;
 }
 
-/** Whether the round names a real item and prompt of the pack that this minigame can ask. */
+/**
+ * Whether the round's prompt kind is one the duel asks: a minigame with a
+ * direction asks every round that way, one without never does, and a
+ * flashcard session asks its direction's word kind.
+ */
+function asksKind(d: DuelRecord, r: RoundRecord): boolean {
+  if (d.minigameId === FLASHCARDS_ID) {
+    return d.direction !== null && r.promptKind === d.direction;
+  }
+
+  const kinds: readonly string[] = MINIGAME_PROMPT_KINDS[d.minigameId];
+
+  return (
+    kinds.includes(r.promptKind) &&
+    isKindOf(d.minigameId, d.direction, r.promptKind)
+  );
+}
+
+/** Whether the round names a real item and prompt of the pack that this duel can ask, rated if and only if it is a flashcard. */
 function isValidRound(
   d: DuelRecord,
   pack: LanguagePack,
   r: RoundRecord,
 ): boolean {
-  const kinds: readonly string[] = MINIGAME_PROMPT_KINDS[d.minigameId];
-
-  if (!kinds.includes(r.promptKind)) {
-    return false;
-  }
-
-  // A minigame with a direction asks every round that way; one without never does.
-  if (!isKindOf(d.minigameId, d.direction, r.promptKind)) {
+  if (!asksKind(d, r) || !ratingFits(d.minigameId, r)) {
     return false;
   }
 
@@ -120,9 +140,9 @@ function isValidRound(
   return namesPrompt(lookup(pack), r);
 }
 
-/** The parts of a duel the daily checks look at. */
-const runOf = (d: DuelRecord) => ({
-  minigameId: d.minigameId,
+/** The parts of a duel the daily checks look at; a daily challenge is always a minigame's. */
+const runOf = (d: DuelRecord, minigameId: MinigameId) => ({
+  minigameId,
   direction: d.direction,
   itemIds: d.rounds.map((r) => r.itemId),
 });
@@ -134,9 +154,13 @@ async function parseDuel(input: unknown): Promise<DuelRecord | null> {
     return null;
   }
 
+  const { minigameId, direction } = parsed.data;
   const d = {
     ...parsed.data,
-    direction: recordedDirection(parsed.data.minigameId, parsed.data.direction),
+    direction:
+      minigameId === FLASHCARDS_ID
+        ? direction
+        : recordedDirection(minigameId, direction),
   };
 
   if (!listPacks().some((p) => p.id === d.packId)) {
@@ -149,7 +173,14 @@ async function parseDuel(input: unknown): Promise<DuelRecord | null> {
     return null;
   }
 
-  return !d.daily || isDailyRun(runOf(d), pack, d.daily.day) ? d : null;
+  if (!d.daily) {
+    return d;
+  }
+
+  return d.minigameId !== FLASHCARDS_ID &&
+    isDailyRun(runOf(d, d.minigameId), pack, d.daily.day)
+    ? d
+    : null;
 }
 
 /**
@@ -204,9 +235,14 @@ export async function writeDuel(
   // A daily challenge counts once all of its items were asked, win or lose,
   // and only on the day it was dealt (a run that crossed midnight is kept as plain history).
   const today = utcDay(endedAt);
-  const countedDay = d.daily
-    ? completedDay({ ...runOf(d), day: d.daily.day }, pack, today)
-    : null;
+  const countedDay =
+    d.daily && d.minigameId !== FLASHCARDS_ID
+      ? completedDay(
+          { ...runOf(d, d.minigameId), day: d.daily.day },
+          pack,
+          today,
+        )
+      : null;
 
   try {
     // neon-http runs a batch as one transaction. A duel id sent before fails
@@ -238,10 +274,12 @@ export async function writeDuel(
           answerMs: r.answerMs,
           stage: r.stage,
           at,
+          rating: r.rating ?? null,
         })),
       ),
       addItemStats(userId, d.packId, rounds),
-      ...rateChallenges(pack, d.rounds),
+      // A flashcard is rated by the player, not answered, so it moves no challenge rating.
+      ...(d.minigameId === FLASHCARDS_ID ? [] : rateChallenges(pack, d.rounds)),
       ...(countedDay ? [keepStreak(userId, d.packId, countedDay)] : []),
     ]);
   } catch (error) {

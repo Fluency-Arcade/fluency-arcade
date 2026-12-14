@@ -77,6 +77,8 @@ describe("appWordbookFromJson", () => {
     assert.ok(due);
     assert.deepEqual(due.lastAt, new Date("2026-12-07T10:00:00.000Z"));
     assert.deepEqual(due.nextDue, new Date("2026-12-09T08:00:00.000Z"));
+    // An entry sent without `studied` (an older server) was never studied.
+    assert.equal(due.studied, false);
     assert.deepEqual(due.firstSeenAt, new Date("2026-12-01T10:00:00.000Z"));
     assert.deepEqual(due.label, {
       label: "due",

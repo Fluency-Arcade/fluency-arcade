@@ -85,6 +85,33 @@ describe("dueCards", () => {
   });
 });
 
+describe("dueCards with flashcard rows", () => {
+  it("replays a flashcard row as its rating: HARD remembers less than a game's right answer", () => {
+    const at = new Date("2026-11-07T12:00:00Z");
+    const [game] = dueCards(
+      [{ itemId: "w1", promptKind: "toBase", outcome: "correct", at }],
+      now,
+    );
+    const [hard] = dueCards(
+      [
+        {
+          itemId: "w1",
+          promptKind: "toBase",
+          outcome: "correct",
+          at,
+          rating: "hard",
+        },
+      ],
+      now,
+    );
+
+    assert.ok(
+      hard.recall < game.recall,
+      `hard ${hard.recall}, game ${game.recall}`,
+    );
+  });
+});
+
 describe("dueIdsOf", () => {
   it("lists the due items in the prompt kinds asked for, in due order, each once", () => {
     const cards = [

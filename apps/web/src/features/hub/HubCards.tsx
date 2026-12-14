@@ -1,3 +1,4 @@
+import type { Direction } from "@fluency-arcade/core/game/types";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
@@ -5,7 +6,7 @@ import { ArrowNav } from "../../components/ArrowNav";
 import { BookIcon } from "../../components/icons/BookIcon";
 import { SWORD_PATHS } from "../../components/pixelSwords";
 import { HubCard, HubCardFace, LockedHubCard } from "./HubCard";
-import { RememberedStudyCard } from "./RememberedStudyCard";
+import { StudyHubCard } from "./StudyHubCard";
 
 import n from "../../components/nav.module.css";
 
@@ -17,12 +18,12 @@ const PLAY_PATH = "M0 0h1v8h-1zM1 1h1v6h-1zM2 2h1v4h-1zM3 3h1v2h-1z";
  * PLAYER, MULTIPLAYER (board ArMpHubDesk: Versus and Arena behind one card,
  * #418) and `daily` (the daily challenge's card), then STUDY. The
  * leaderboards have no card while they cover only Gauntlet: Gauntlet's card
- * and game over link to them. STUDY opens the Wordbook as this browser left
- * it for `packId`, and MULTIPLAYER is for accounts only (#519, #418):
+ * and game over link to them. STUDY opens study mode, its line counting the
+ * cards due (#764), and MULTIPLAYER is for accounts only (#519, #418):
  * `signedIn`, read on the server with the page, opens the Multiplayer page,
  * and a guest's card is locked (`LockedHubCard`, board ArMpHubGuestDesk). A
  * page's fallback, with no pack or account yet, shows the same cards with
- * STUDY to plain `/wordbook` and MULTIPLAYER's frame with its line kept
+ * STUDY's line without a count and MULTIPLAYER's frame with its line kept
  * empty, as the DAILY card's is: the line depends on the account, so it is
  * never guessed. Keys: the arrow keys move between the cards (`ArrowNav`),
  * M opens MULTIPLAYER.
@@ -32,8 +33,8 @@ export async function HubCards({
   hub,
 }: {
   daily: ReactNode;
-  /** The chosen pack and whether an account is signed in; none in the fallback. */
-  hub?: { packId: string; signedIn: boolean };
+  /** Whether an account is signed in, and its due cards per direction (null for a guest); none in the fallback. */
+  hub?: { signedIn: boolean; studyDue: Record<Direction, number> | null };
 }) {
   const t = await getTranslations();
   const multiplayer = {
@@ -55,7 +56,6 @@ export async function HubCards({
   const study = {
     className: n.cardStudy,
     name: t("nav.study"),
-    line: t("nav.studyLine"),
     icon: <BookIcon className={n.cardIcon} />,
   };
 
@@ -91,9 +91,9 @@ export async function HubCards({
       )}
       {daily}
       {hub ? (
-        <RememberedStudyCard packId={hub.packId} {...study} />
+        <StudyHubCard due={hub.studyDue} {...study} />
       ) : (
-        <HubCard href="/wordbook" {...study} />
+        <HubCard href="/study" {...study} line={t("nav.studyLine")} />
       )}
     </ArrowNav>
   );

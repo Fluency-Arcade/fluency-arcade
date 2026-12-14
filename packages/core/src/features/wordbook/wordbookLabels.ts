@@ -3,18 +3,20 @@
  * and grouped in the Wordbook's order. Nothing is stored.
  */
 import { type Card, cardOf, cardTimeline } from "../../game/fsrs/cardOf.ts";
-import type { AnswerRow } from "../../game/fsrs/dueCards.ts";
+import { type AnswerRow, cardAnswerOf } from "../../game/fsrs/dueCards.ts";
 import { byLabel, type ItemLabel, itemLabel, type Label } from "./itemLabel.ts";
 
 /**
- * An item with its label, when it was last answered outside Typing race, and
- * when FSRS schedules its soonest card (`nextDue`, for the due forecast).
+ * An item with its label, when it was last answered outside Typing race,
+ * when FSRS schedules its soonest card (`nextDue`, for the due forecast), and
+ * whether it was rated on a flashcard (`studied`, the Flashcards game filter).
  */
 export type LabelledItem = {
   itemId: string;
   label: ItemLabel;
   lastAt: Date;
   nextDue: Date;
+  studied: boolean;
 };
 
 const time = (d: Date | null) => d?.getTime() ?? -Infinity;
@@ -29,12 +31,7 @@ const itemCards = (answers: readonly ItemAnswer[], now: Date): Card[] =>
       answers.filter((a) => a.promptKind !== "typing"),
       (a) => a.promptKind,
     ).values(),
-  ].map((kind) =>
-    cardOf(
-      kind.map((a) => ({ at: a.at, right: a.outcome === "correct" })),
-      now,
-    ),
-  );
+  ].map((kind) => cardOf(kind.map(cardAnswerOf), now));
 
 /**
  * The items answered in `rows`, each labelled by `itemLabel` from one card
@@ -58,6 +55,7 @@ export function labelItems(
       label: itemLabel(cards, answers.length),
       lastAt: new Date(Math.max(...answers.map((a) => a.at.getTime()))),
       nextDue: new Date(Math.min(...cards.map((c) => c.due.getTime()))),
+      studied: answers.some((a) => a.rating != null),
     };
   });
 }
@@ -94,9 +92,7 @@ export function labelTimeline(
     itemId,
     times: answers.map((a) => a.at.getTime()),
     cards: [...Map.groupBy(answers, (a) => a.promptKind).values()].map((kind) =>
-      cardTimeline(
-        kind.map((a) => ({ at: a.at, right: a.outcome === "correct" })),
-      ),
+      cardTimeline(kind.map(cardAnswerOf)),
     ),
   }));
 

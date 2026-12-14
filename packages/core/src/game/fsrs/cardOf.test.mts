@@ -6,7 +6,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { cardOf, cardTimeline, isDue } from "./cardOf.ts";
+import { cardOf, cardTimeline, comeBackTimes, isDue } from "./cardOf.ts";
 
 const at = (iso: string) => new Date(iso);
 const right = (iso: string) => ({ at: at(iso), right: true });
@@ -124,5 +124,79 @@ describe("cardTimeline", () => {
 
   it("has no card before the first answer", () => {
     assert.equal(cardTimeline(answers)(at("2026-10-31T00:00:00Z")), null);
+  });
+});
+
+const rated = (iso: string, rating: "again" | "hard" | "good" | "easy") => ({
+  at: at(iso),
+  right: rating !== "again",
+  rating,
+});
+
+describe("cardOf with flashcard ratings", () => {
+  const first = right("2026-12-01T10:00:00Z");
+  const now = at("2026-12-04T10:00:00Z");
+  const after = (rating: "again" | "hard" | "good" | "easy") =>
+    cardOf([first, rated("2026-12-03T10:00:00Z", rating)], now);
+
+  it("replays GOOD as a right answer, and AGAIN as a miss", () => {
+    assert.deepEqual(
+      after("good"),
+      cardOf([first, right("2026-12-03T10:00:00Z")], now),
+    );
+    assert.deepEqual(
+      after("again"),
+      cardOf([first, miss("2026-12-03T10:00:00Z")], now),
+    );
+  });
+
+  it("lasts longer the easier the rating: AGAIN, then HARD, then GOOD, then EASY", () => {
+    const [again, hard, good, easy] = (
+      ["again", "hard", "good", "easy"] as const
+    ).map((r) => after(r).stability);
+
+    assert.ok(again < hard, `again ${again}, hard ${hard}`);
+    assert.ok(hard < good, `hard ${hard}, good ${good}`);
+    assert.ok(good < easy, `good ${good}, easy ${easy}`);
+  });
+
+  it("leaves game rows as they were: right is Good, a miss is Again", () => {
+    const answers = [first, miss("2026-12-02T10:00:00Z")];
+
+    assert.deepEqual(
+      cardOf(
+        answers.map((a) => ({ ...a, rating: null })),
+        now,
+      ),
+      cardOf(answers, now),
+    );
+  });
+});
+
+describe("comeBackTimes", () => {
+  const now = at("2026-12-04T10:00:00Z");
+
+  it("brings a new card back soonest after AGAIN and latest after EASY", () => {
+    const times = comeBackTimes([], now);
+
+    assert.ok(times.again < times.hard);
+    assert.ok(times.hard <= times.good);
+    assert.ok(times.good < times.easy);
+    assert.ok(times.again > now);
+  });
+
+  it("is when cardOf would next schedule the card after each rating", () => {
+    const answers = [right("2026-12-01T10:00:00Z")];
+    const times = comeBackTimes(answers, now);
+
+    for (const rating of ["again", "hard", "good", "easy"] as const) {
+      assert.deepEqual(
+        times[rating],
+        cardOf(
+          [...answers, { at: now, right: rating !== "again", rating }],
+          now,
+        ).due,
+      );
+    }
   });
 });
