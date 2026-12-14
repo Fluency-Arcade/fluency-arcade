@@ -5,9 +5,8 @@ export function LawfulBasisSection() {
       <h2>Why we use it</h2>
       <ul>
         <li>
-          To give you the game and keep your scores, streak, Wordbook and Versus
-          record across devices: this is needed to provide the service you ask
-          for (contract).
+          To give you the game and keep your scores, streak and Wordbook across
+          devices: this is needed to provide the service you ask for (contract).
         </li>
         <li>
           To keep accounts secure, such as the IP address and user agent kept

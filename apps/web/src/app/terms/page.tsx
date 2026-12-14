@@ -19,7 +19,7 @@ export default function TermsPage() {
   const mail = <a href={`mailto:${OPERATOR.email}`}>{OPERATOR.email}</a>;
 
   return (
-    <LegalScreen screen="terms" updated="11 December 2026">
+    <LegalScreen screen="terms" updated="14 December 2026">
       <PlayingTerms mail={mail} />
       <ServiceTerms mail={mail} />
     </LegalScreen>
@@ -41,8 +41,8 @@ async function PlayingTerms({ mail }: { mail: ReactNode }) {
       <h2>Using {GAME_NAME}</h2>
       <p>
         {GAME_NAME} is a free game for practising vocabulary. You can play it as
-        a guest, without an account; Versus, Arena and the daily challenge need
-        one. Use it for your own, personal learning and play.
+        a guest, without an account; the daily challenge needs one. Use it for
+        your own, personal learning and play.
       </p>
 
       <h2>Accounts</h2>
@@ -61,11 +61,9 @@ async function PlayingTerms({ mail }: { mail: ReactNode }) {
       <ul>
         <li>
           cheat, such as using scripts or tools to answer for you, or tampering
-          with scores or Versus rounds;
+          with scores;
         </li>
-        <li>
-          abuse or harass other players in Versus, including through your name;
-        </li>
+        <li>abuse or harass other players, including through your username;</li>
         <li>
           scrape the site, overload it, or try to break into it, its accounts or
           its servers.
@@ -74,9 +72,8 @@ async function PlayingTerms({ mail }: { mail: ReactNode }) {
 
       <h2>Your content</h2>
       <p>
-        Your name, from your sign-in provider, is shown to your opponents in
-        Versus and in their Versus record. Use a name you are happy for other
-        players to see.
+        Your username is shown to other players on the leaderboards. Use a name
+        you are happy for other players to see.
       </p>
     </>
   );

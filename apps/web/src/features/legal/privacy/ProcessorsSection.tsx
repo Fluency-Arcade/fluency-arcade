@@ -29,10 +29,6 @@ export function ProcessorsSection() {
           email address and the email&apos;s text.
         </li>
         <li>
-          <strong>Ably</strong> carries the live messages of a Versus room, so
-          it sees your IP address while you are in one.
-        </li>
-        <li>
           <strong>Google Fonts</strong> serves the font for each language&apos;s
           words, so Google sees your IP address and browser when the font loads.
         </li>
