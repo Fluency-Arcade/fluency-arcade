@@ -1,5 +1,7 @@
 # Versus runs on Ably, with our server as the referee
 
+Superseded (2026-12-14, #766) by ADR 0029: multiplayer was removed, Versus and its records with it.
+
 Two friends race on Word Strike or Gap Guard in a private **room**. One makes it in the Versus area, picking the minigame there (until #134 the hub's VERSUS panel could make a Word Strike room too), and shares its four-letter **room code** or link (`/versus/<code>`); the other joins, and both get the same prompts at the same time. The first right answer our server receives breaks the other player's heart.
 
 **A room runs one minigame** (#37). It is picked with the Word Strike / Gap Guard switch in the Versus area (default Word Strike) and stored on the room (`versus_room.minigame`; rooms made before the column are Word Strike). Every match and rematch in the room plays it. The room takes the saved difficulty (picked on the minigame cards) for either minigame and Word Strike's direction, which a Gap Guard room ignores. Gap Guard can't be picked when the pack has no askable gap sentences at that difficulty.

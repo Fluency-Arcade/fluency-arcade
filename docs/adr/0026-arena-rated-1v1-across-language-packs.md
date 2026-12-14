@@ -1,5 +1,7 @@
 # Arena: a rated 1v1 across language packs
 
+Superseded (2026-12-14, #766) by ADR 0029: multiplayer was removed, Arena and its records with it.
+
 Versus (ADR 0012) races two players on the same prompts, so both must learn the same pack. Arena (#418) lets a Korean learner play a Spanish learner, with a rating that means the same in every pack. Challenge ratings (ADR 0024) put every pack's challenges on one scale, so a player can be dealt challenges near their own rating in their own pack.
 
 **Shape.** Each player gets their own private stream of mixed challenges. Nobody races: a right answer breaks nothing, and a wrong answer or an expired fuse breaks one of your own 3 hearts. The first player out of hearts loses. One request can end both players' last challenges at once, so hearts count as broken in the order they broke: a miss when it was answered, an expired fuse at its deadline. The duel reducer has an Arena kind that still shows a hit on a right answer but leaves the rival's hearts alone. Each format starts at its solo fuse, shortened by the solo step for every heart either player has lost, so a match speeds up for both as it goes.

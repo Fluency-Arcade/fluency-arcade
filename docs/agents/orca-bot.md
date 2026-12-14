@@ -187,7 +187,7 @@ Once Matt has scoped a feature, write the full spec straight away; don't wait fo
 
 On the weekly check-in, or when Matt asks:
 
-1. Read the open issues, the recent merged PRs, `GLOSSARY.md`, and the planned items in `AGENTS.md` (more language packs, weak-word tracking, two-player versus).
+1. Read the open issues, the recent merged PRs, `GLOSSARY.md`, and the planned items in `AGENTS.md` (more language packs, weak-word tracking).
 2. Suggest **at most three** feature ideas. Each one should move the game forward for a learner, not polish something no one will notice. For each idea, give one line on what it is, one line on why now, and a rough size (S, M or L).
 3. Ask Matt which ones to keep. Open issues only for the ones he picks, labelled `needs-triage`, and ask him for the scope.
 4. Never bring back an idea Matt turned down or labelled `wontfix`.
