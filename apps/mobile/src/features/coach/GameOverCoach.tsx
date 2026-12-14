@@ -25,25 +25,21 @@ import { Stik } from "./Stik";
 export function GameOverCoach({
   game,
   pack,
-  kept = true,
 }: {
   /** The game just played (a duel or a Typing race run): when it started, each round's item and whether it was right, and whether it beat the best. */
   game: Omit<GameOverGame, "daily"> & { startedAt: number };
   pack: LanguagePack;
-  /** Whether the game reaches the account's word history. A Gauntlet run's rounds don't yet (only the run is saved), so its tip comes from the run alone, as core's guest tip does. */
-  kept?: boolean;
 }) {
   const t = useTranslations();
   const reduceMotion = useReduceMotion();
   const { startedAt, rounds, newBest } = game;
-  // A game not kept is read from this game alone: nothing is read.
-  const missed = kept ? missedIds(rounds) : [];
+  const missed = missedIds(rounds);
   const { data } = useQuery(
     gameOverReadsQuery(pack.meta.id, missed, startedAt),
   );
   const known = missed.length === 0 || data !== undefined;
   // Until the misses are in, the tip they will most likely give (a word missed for the first time) holds the row's size.
-  const totals = kept ? (data?.totals ?? {}) : null;
+  const totals = data?.totals ?? {};
   const tip = gameOverTip({ rounds, newBest, daily: null }, totals);
   const note = "itemId" in tip ? (data?.notes[tip.itemId] ?? null) : null;
   const line = lineFor(tip, pack, startedAt, note, t);

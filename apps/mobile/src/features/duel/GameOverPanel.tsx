@@ -6,7 +6,6 @@ import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
 import { PixelButton } from "@/components/ui/PixelButton";
-import { TextLink } from "@/components/ui/TextLink";
 import { GameOverCoach } from "@/features/coach/GameOverCoach";
 import { coachRounds } from "@/features/duel/accountSaves";
 import { useAnnounce } from "@/lib/useAnnounce";
@@ -17,32 +16,23 @@ import { ScoreRow } from "./ScoreRow";
 
 /**
  * Game over, in the board's place: the score (with NEW BEST for an account
- * that beat its best, or a practice duel's PRACTICE), the pack's game-over phrase, START AGAIN and any link under it, Stik's
+ * that beat its best, or a practice duel's PRACTICE), the pack's game-over phrase, START, Stik's
  * tip, then every round lost as one list to review.
  */
 export function GameOverPanel({
   state,
   pack,
   onStart,
-  result,
-  link,
-  kept = true,
 }: {
   state: DuelState;
   pack: LanguagePack;
   onStart: () => void;
-  /** A Gauntlet run's result in place of the score: the rounds survived, and its mode as a tag beside them. */
-  result?: { score: string; tag: string };
-  /** A plain link under START AGAIN: a Gauntlet run's LEADERBOARD. */
-  link?: { label: string; onPress: () => void };
-  /** Whether the game reaches the account's word history (a Gauntlet run's rounds don't yet): Stik's tip then never says it was saved. */
-  kept?: boolean;
 }) {
   const t = useTranslations();
   const misses = missesOf(state.rounds);
   const phrase = pack.feedback.gameOver;
 
-  const score = result?.score ?? t("finalScore", { score: state.score });
+  const score = t("finalScore", { score: state.score });
 
   useAnnounce(
     `${t("gameOver")}. ${score}${state.newBest ? `. ${t("newBest")}` : ""}`,
@@ -59,7 +49,7 @@ export function GameOverPanel({
         </Text>
         <ScoreRow
           score={score}
-          tag={result?.tag ?? (state.practice ? t("practice.tag") : undefined)}
+          tag={state.practice ? t("practice.tag") : undefined}
           newBest={state.newBest}
         />
         {phrase != null && (
@@ -69,11 +59,10 @@ export function GameOverPanel({
           />
         )}
         <PixelButton
-          label={t("gauntlet.startAgain")}
+          label={t("start")}
           onPress={onStart}
           style={styles.start}
         />
-        {link && <TextLink label={link.label} onPress={link.onPress} />}
       </View>
       <GameOverCoach
         game={{
@@ -82,7 +71,6 @@ export function GameOverPanel({
           newBest: state.newBest,
         }}
         pack={pack}
-        kept={kept}
       />
       {misses.length > 0 && <ReviewList misses={misses} />}
     </ScrollView>
