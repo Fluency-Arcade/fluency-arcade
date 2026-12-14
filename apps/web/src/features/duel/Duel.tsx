@@ -7,6 +7,7 @@ import type {
   Difficulty,
   Direction,
   MinigameOptions,
+  WordMixChoice,
 } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
@@ -39,6 +40,8 @@ interface DuelProps {
   minigame: Minigame;
   direction: Direction;
   difficulty: Difficulty;
+  /** WORDS FROM's word mix to draw from in place of the tier list; absent for a guest and every game it doesn't apply to. */
+  mix?: WordMixChoice;
   /** A practice duel's missed items, the only ones it draws; null for any other duel. */
   practice: readonly string[] | null;
   /** Set for the daily challenge: the day whose set is asked. Keep it stable between renders. */
@@ -55,6 +58,7 @@ export function Duel({
   minigame,
   direction,
   difficulty,
+  mix,
   practice,
   daily = null,
   onMenu,
@@ -64,7 +68,7 @@ export function Duel({
   const t = useTranslations();
 
   const { offered, text } = useListeningText(minigame.id, pack);
-  const opts: MinigameOptions = { direction, difficulty, text };
+  const opts: MinigameOptions = { direction, difficulty, text, mix };
   const { state, fuseLit, settled, start, submit, spoken } = useDuel(
     pack,
     minigame,

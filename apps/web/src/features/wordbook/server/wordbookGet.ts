@@ -4,7 +4,7 @@ import type { AppWordbook } from "@fluency-arcade/core/features/wordbook/wordboo
 const PRIVATE = { "Cache-Control": "private, no-store" };
 
 /**
- * The Wordbook route's GET, for the mobile app: every item of the account's
+ * The Wordbook route's GET, for the mobile app and the web's word mix: every item of the account's
  * Wordbook in the pack, grouped by label, with FOCUS TODAY and PROGRESS.
  * The session and the read are passed in so it can be tested without a
  * database (`route.ts` passes the real ones). 401 for a guest, who has no

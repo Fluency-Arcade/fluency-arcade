@@ -7,8 +7,9 @@ import type { SoloSettings } from "@/features/single-player/soloSettings";
 import type { AnyMinigame } from "@/game/types";
 import { keyOwnedElsewhere, numberKey } from "@/lib/keys";
 
-/** Controls that handle the arrow keys themselves (a Radix group's own arrows), or the Reverse switch. */
-const OWNS_ARROWS = '[data-radix-collection-item], [role="switch"]';
+/** Controls that handle the arrow keys themselves (a Radix group's own arrows, WORDS FROM's range), or the Reverse switch. */
+const OWNS_ARROWS =
+  '[data-radix-collection-item], [role="switch"], input[type="range"]';
 
 /**
  * The Single player cards' keys, on the whole page: the arrow keys follow

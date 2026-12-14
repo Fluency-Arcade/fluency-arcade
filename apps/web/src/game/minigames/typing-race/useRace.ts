@@ -16,7 +16,10 @@ import {
   startRaceDraw,
 } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
 import { splitTyped } from "@fluency-arcade/core/game/minigames/typing-race/raceWord";
-import type { Difficulty } from "@fluency-arcade/core/game/types";
+import type {
+  Difficulty,
+  WordMixChoice,
+} from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useEffectEvent, useReducer, useRef, useState } from "react";
@@ -39,6 +42,8 @@ export function useRace(
   pack: LanguagePack,
   difficulty: Difficulty,
   text: RaceText,
+  /** WORDS FROM's word mix for WORDS; absent for a guest. */
+  mix?: WordMixChoice,
 ) {
   const [state, dispatch] = useReducer(raceReducer, undefined, initialRace);
   // Whole seconds left on the clock: the HUD changes once a second, not every tick.
@@ -85,7 +90,7 @@ export function useRace(
   // GO: a fresh draw, run id and clock, and the first stretch of text.
   // Only the countdown's timeout calls it.
   const begin = useEffectEvent(() => {
-    const draw = startRaceDraw(racePool(pack, text, difficulty));
+    const draw = startRaceDraw(racePool(pack, text, difficulty, mix));
 
     if (missedRef.current?.length) {
       draw.workIn(missedRef.current);

@@ -36,6 +36,7 @@ import {
   sendDuel,
   sendRecord,
 } from "@/features/duel/history";
+import { WORDBOOK_KEY } from "@/features/wordbook/wordbookQuery";
 import { WORD_STATS_KEY } from "@/features/wordbook/wordStats";
 
 import type { Minigame } from "./types";
@@ -250,8 +251,12 @@ export function useDuel(
         }
       }
 
-      // The Wordbook's open rows ask the round log again for this duel's answers.
-      await queryClient.invalidateQueries({ queryKey: [WORD_STATS_KEY] });
+      // The Wordbook's open rows ask the round log again for this duel's
+      // answers, and the next word mix reads the Wordbook as it now stands.
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: [WORD_STATS_KEY] }),
+        queryClient.invalidateQueries({ queryKey: [WORDBOOK_KEY] }),
+      ]);
     };
 
     void settle();

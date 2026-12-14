@@ -1,6 +1,7 @@
 "use client";
 
 import type { MissedLists } from "@fluency-arcade/core/features/study/missedLists";
+import type { WordMixChoice } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import type { ReactNode } from "react";
 
@@ -23,9 +24,10 @@ import {
 import { packVars } from "../../components/packVars";
 import { PortalRoot } from "../../components/ui/PortalRoot";
 import { Duel } from "../duel/Duel";
-import { SoloMenuContext } from "./SoloMenuCards";
+import { SoloMenuContext } from "./soloMenu";
 import type { SoloPractice } from "./soloView";
 import { useSoloView } from "./useSoloView";
+import { usesWordMix, useWordsFrom } from "./wordsFrom";
 
 import n from "../../components/nav.module.css";
 import styles from "../duel/game.module.css";
@@ -65,6 +67,7 @@ function SoloView({
     shell.meta.target.code,
   );
   const settings = useSoloSettings();
+  const wordsFrom = useWordsFrom(shell.meta.id, pack, account.user != null);
   // The duel fits the visible height, so a phone keyboard doesn't push it off screen.
   const visible = useViewportHeight();
   const { view, play, toMenu } = useSoloView(pack, settings.direction, missed);
@@ -81,7 +84,13 @@ function SoloView({
     >
       {!inDuel ? (
         <SoloMenuContext
-          value={{ minigames, settings, lastId: view.minigameId, play }}
+          value={{
+            minigames,
+            settings,
+            wordsFrom,
+            lastId: view.minigameId,
+            play,
+          }}
         >
           {menu}
         </SoloMenuContext>
@@ -91,6 +100,7 @@ function SoloView({
           minigame={getMinigame(view.minigameId)}
           pack={pack}
           settings={settings}
+          mix={usesWordMix(view.minigameId) ? wordsFrom?.mix : undefined}
           practice={duel.practice}
           account={account}
           onMenu={toMenu}
@@ -107,6 +117,7 @@ function SoloGame({
   minigame,
   pack,
   settings,
+  mix,
   practice,
   account,
   onMenu,
@@ -115,6 +126,8 @@ function SoloGame({
   minigame: AnyMinigame;
   pack: LanguagePack;
   settings: SoloSettings;
+  /** WORDS FROM's word mix, for an account in a game it applies to. */
+  mix: WordMixChoice | undefined;
   practice: SoloPractice | undefined;
   account: Account;
   onMenu: () => void;
@@ -125,6 +138,7 @@ function SoloGame({
       <minigame.Screen
         pack={pack}
         difficulty={settings.difficulty}
+        mix={mix}
         account={account}
         onMenu={onMenu}
         onOpenSignIn={onOpenSignIn}
@@ -138,6 +152,7 @@ function SoloGame({
       minigame={minigame}
       direction={practice?.direction ?? settings.direction}
       difficulty={settings.difficulty}
+      mix={mix}
       practice={practice?.itemIds ?? null}
       onMenu={onMenu}
       account={account}

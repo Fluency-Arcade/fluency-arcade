@@ -1,25 +1,10 @@
 "use client";
 
-import { createContext, use } from "react";
-
-import type { SoloSettings } from "@/features/single-player/soloSettings";
-import type { AnyMinigame } from "@/game/types";
+import { use } from "react";
 
 import { useMenuScreen } from "../../components/MenuScreen";
 import { MinigameCards } from "./MinigameCards";
-
-/** What the Single player area's cards get from the solo screen around them. */
-export interface SoloMenu {
-  /** The listed minigames the pack has content for; all of them until it has loaded. */
-  minigames: AnyMinigame[];
-  settings: SoloSettings;
-  /** The minigame played last this visit, so its card is the active one. */
-  lastId: string;
-  play: (id: string) => void;
-}
-
-/** Given by `SoloScreen` around its menu. */
-export const SoloMenuContext = createContext<SoloMenu | null>(null);
+import { SoloMenuContext } from "./soloMenu";
 
 /** The Single player area's minigame cards, with their settings and how-to panel. Only inside a `SoloScreen`'s menu. */
 export function SoloMenuCards() {
