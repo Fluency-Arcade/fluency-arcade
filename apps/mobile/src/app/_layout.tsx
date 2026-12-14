@@ -81,8 +81,6 @@ function Screens() {
           <Stack.Screen name="play/index" />
           <Stack.Screen name="play/[minigame]" options={GAME} />
           <Stack.Screen name="wordbies" options={GAME} />
-          <Stack.Screen name="gauntlet" options={GAME} />
-          <Stack.Screen name="leaderboard" />
           <Stack.Screen name="daily" options={GAME} />
           <Stack.Screen name="wordbook" />
         </Stack.Protected>

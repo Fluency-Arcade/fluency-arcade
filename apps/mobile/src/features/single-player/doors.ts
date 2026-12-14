@@ -18,7 +18,7 @@ export const DOORS = [
     route: "/play",
     light: true,
     name: "singlePlayer.minigames",
-    line: "singlePlayer.minigamesLine",
+    line: "singlePlayer.minigamesLineApp",
     action: "singlePlayer.minigamesAction",
   },
 ] as const;

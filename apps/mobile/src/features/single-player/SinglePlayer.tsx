@@ -1,5 +1,4 @@
 import { DIFFICULTIES } from "@fluency-arcade/core/config/game";
-import { offersGauntlet } from "@fluency-arcade/core/features/gauntlet/gauntlet";
 import { getPackShell, loadPack } from "@fluency-arcade/core/packs/index";
 import { useRouter } from "expo-router";
 import { Suspense, use } from "react";
@@ -9,13 +8,12 @@ import { useTranslations } from "use-intl";
 import { AreaHeader } from "@/components/AreaHeader";
 import { Screen } from "@/components/Screen";
 import { ToggleRow } from "@/components/ui/ToggleRow";
-import {
-  GauntletCard,
-  GauntletCardFallback,
-} from "@/features/gauntlet/GauntletCard";
 import { useSettings } from "@/features/settings/SettingsProvider";
 import { useSpeaks } from "@/game/minigames/listening/useDeviceVoices";
-import { MINIGAME_IDS, minigamesFor } from "@/game/minigames/mobileMinigames";
+import {
+  SINGLE_PLAYER_GAMES,
+  singlePlayerGamesFor,
+} from "@/game/minigames/mobileMinigames";
 import { colors, fonts } from "@/theme/theme";
 
 import { DirectionSwitch } from "./DirectionSwitch";
@@ -24,8 +22,8 @@ import { MinigameCard, MinigameCardFallback } from "./MinigameCard";
 /**
  * The minigames area: BACK to the Single player doors page, the sound button and the area's
  * title strip, the
- * difficulty switch and Word Strike's direction switch, then the Gauntlet
- * card and a card for each minigame the pack can play, in the web app's order. It starts no duel
+ * difficulty switch and Word Strike's direction switch, then a card for
+ * each of Typing race and Listening the pack can play. It starts no duel
  * itself.
  */
 export function SinglePlayer({ packId }: { packId: string }) {
@@ -67,8 +65,7 @@ export function SinglePlayer({ packId }: { packId: string }) {
         <Suspense
           fallback={
             <>
-              <GauntletCardFallback />
-              {MINIGAME_IDS.map((id) => (
+              {SINGLE_PLAYER_GAMES.map((id) => (
                 <MinigameCardFallback key={id} />
               ))}
             </>
@@ -81,22 +78,15 @@ export function SinglePlayer({ packId }: { packId: string }) {
   );
 }
 
-/** The pack's cards, Gauntlet first while it can run; waits for its words and gaps, and the device's voices, which say what it can play. */
+/** The pack's cards; waits for its words and the device's voices, which say what it can play. */
 function MinigameCards({ packId }: { packId: string }) {
   const router = useRouter();
   const pack = use(loadPack(packId));
   const speaks = useSpeaks(pack.meta.target.code);
-  const minigames = minigamesFor(pack, speaks);
 
   return (
     <>
-      {offersGauntlet(minigames) && (
-        <GauntletCard
-          onPlay={() => router.push("/gauntlet")}
-          onOpenLeaderboard={() => router.push("/leaderboard")}
-        />
-      )}
-      {minigames.map((id) => (
+      {singlePlayerGamesFor(pack, speaks).map((id) => (
         <MinigameCard
           key={id}
           id={id}

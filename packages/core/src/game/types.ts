@@ -5,6 +5,7 @@ import type {
   TextDirection,
 } from "../packs/types.ts";
 import type { RoundMinigameId } from "./minigames/shared/ids.ts";
+import type { RaceText } from "./minigames/typing-race/raceText.ts";
 
 /** A piece of text plus the language attributes it must be rendered with. */
 export interface LangText {
@@ -83,6 +84,8 @@ export interface Round {
   joined?: true;
   /** Listening: the prompt is spoken, never written, until the round is over, and the fuse waits until it has been said once. */
   spoken?: boolean;
+  /** The minigame whose fuse this round plays at, where it isn't its duel's: Listening's sentences play at Sentence building's. */
+  fuseGame?: RoundMinigameId;
   /** Numbers: what the prompt says, a time, a date, a sum or a price, which sets the answer boxes. Its `reveal` is the answer as the boxes show it: 03:45, 14/12, 12 or 3000. */
   number?: NumberKind;
   /**
@@ -136,6 +139,8 @@ export type Difficulty = "easy" | "normal" | "hard";
 export interface MinigameOptions {
   direction: Direction;
   difficulty: Difficulty;
+  /** Listening's WORDS or SENTENCES switch, as Typing race's; WORDS when left out. */
+  text?: RaceText;
 }
 
 /**

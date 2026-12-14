@@ -15,6 +15,8 @@ import type { Account } from "@/features/account/useAccount";
 import { stikReaction } from "@/features/coach/stik";
 import { usePrefetchGameOverReads } from "@/features/coach/usePrefetchGameOverReads";
 import { useDailyStatus } from "@/features/daily/useDailyStatus";
+import { ListeningTextSwitch } from "@/game/minigames/listening/ListeningTextSwitch";
+import { useListeningText } from "@/game/minigames/listening/useListeningText";
 import type { Minigame } from "@/game/types";
 import { type DailyRun, useDuel } from "@/game/useDuel";
 import { leavesOnEscape } from "@/lib/keys";
@@ -61,7 +63,8 @@ export function Duel({
 }: DuelProps) {
   const t = useTranslations();
 
-  const opts: MinigameOptions = { direction, difficulty };
+  const { offered, text } = useListeningText(minigame.id, pack);
+  const opts: MinigameOptions = { direction, difficulty, text };
   const { state, fuseLit, settled, start, submit, spoken } = useDuel(
     pack,
     minigame,
@@ -124,6 +127,7 @@ export function Duel({
             onStart={tip.onStart}
             onSubmit={submit}
             onSpoken={spoken}
+            ready={offered && <ListeningTextSwitch value={text} />}
           />
         )}
       </div>

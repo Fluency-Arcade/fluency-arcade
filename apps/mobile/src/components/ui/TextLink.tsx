@@ -8,7 +8,7 @@ import {
 
 import { colors, fonts } from "@/theme/theme";
 
-/** A plain underlined link in the words font, tall enough to tap: LEADERBOARD on the Gauntlet card and under START AGAIN. `labelStyle` sets its size and colour where they differ, as on the web. */
+/** A plain underlined link in the words font, tall enough to tap, as in the email sign-in. `labelStyle` sets its size and colour where they differ, as on the web. */
 export function TextLink({
   label,
   onPress,

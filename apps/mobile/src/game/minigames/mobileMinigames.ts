@@ -9,7 +9,7 @@ import type { RoundRules } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 
 /** The minigames the mobile app plays so far, in the Single player area's order (the web app's). */
-export const MINIGAME_IDS = [
+const MINIGAME_IDS = [
   "word-strike",
   "gap-guard",
   "multiple-choice",
@@ -49,9 +49,17 @@ export const minigamesFor = (
     (id) => HAS_CONTENT[id](pack) && (id !== "listening" || speaks),
   );
 
-/** The minigames a Gauntlet run deals for the pack: every one it can play but Typing race. */
-export const roundMinigamesFor = (
+/** The minigames with a card in the Single player list and in the MINIGAMES door's window, in that order; the rest are played from the Wordbook's practice and the daily. */
+export const SINGLE_PLAYER_GAMES = [
+  "typing-race",
+  "listening",
+] as const satisfies readonly MobileMinigameId[];
+
+/** The Single player list's cards for the pack: those of its minigames that `minigamesFor` lets it play. */
+export const singlePlayerGamesFor = (
   pack: LanguagePack,
   speaks: boolean,
-): MobileRoundMinigameId[] =>
-  minigamesFor(pack, speaks).filter((id) => id !== "typing-race");
+): MobileMinigameId[] =>
+  minigamesFor(pack, speaks).filter((id) =>
+    SINGLE_PLAYER_GAMES.some((game) => game === id),
+  );

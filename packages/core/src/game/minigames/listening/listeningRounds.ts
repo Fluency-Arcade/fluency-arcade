@@ -4,18 +4,32 @@
  */
 import { MAX_TIER, RULES } from "../../../config/game.ts";
 import { withoutClarifier } from "../../../lib/matching.ts";
-import { askableWords, wordsUpToTier } from "../../../packs/index.ts";
-import type { LanguagePack, WordItem } from "../../../packs/types.ts";
+import { shuffle } from "../../../lib/random.ts";
+import {
+  askableGaps,
+  askableWords,
+  itemTier,
+  wordsUpToTier,
+} from "../../../packs/index.ts";
 import type {
-  MinigameOptions,
-  Round,
-  RoundDraw,
-  RoundRules,
+  GapPrompt,
+  LanguagePack,
+  WordItem,
+} from "../../../packs/types.ts";
+import {
+  answerLang,
+  langText,
+  type MinigameOptions,
+  type Round,
+  type RoundDraw,
+  type RoundRules,
 } from "../../types.ts";
+import { gapPool, startGapDraw } from "../gap-guard/gapGuardRounds.ts";
 import {
   choiceDraw,
   choiceRound,
 } from "../multiple-choice/multipleChoiceRounds.ts";
+import { fullSentence } from "../sentence-building/sentenceBuildingRounds.ts";
 
 /** A word's target forms as they are said: a clarifier, "bat (animal)", is not read out. */
 const saidForms = (word: WordItem) =>
@@ -52,6 +66,71 @@ export function buildListeningRound(
   };
 }
 
+/**
+ * The wrong meanings for a sentence: other gap sentences' translations,
+ * nearest tier first, random within a tier by `random`. Never the right one
+ * again, a sentence that sounds the same (its meaning is right by ear), or
+ * the same text twice.
+ */
+function sentenceDistractors(
+  pack: LanguagePack,
+  gap: GapPrompt,
+  random: () => number,
+): string[] {
+  const said = fullSentence(gap);
+  const tier = itemTier(pack, gap.tests);
+  const near = shuffle(
+    askableGaps(pack).filter((g) => fullSentence(g) !== said),
+    random,
+  ).sort(
+    (a, b) =>
+      Math.abs(itemTier(pack, a.tests) - tier) -
+      Math.abs(itemTier(pack, b.tests) - tier),
+  );
+  const picked = new Set([gap.translation]);
+
+  for (const candidate of near) {
+    if (picked.size === RULES.choiceOptions) {
+      break;
+    }
+
+    picked.add(candidate.translation);
+  }
+
+  picked.delete(gap.translation);
+
+  return [...picked];
+}
+
+/**
+ * A gap sentence as Listening's SENTENCES asks it: the sentence spoken with
+ * its gap filled in, its translation picked from four. It counts under the
+ * gap prompt kind of the item it tests, as Sentence building's rounds do,
+ * and plays at Sentence building's fuse.
+ */
+export function buildListeningSentenceRound(
+  pack: LanguagePack,
+  gap: GapPrompt,
+  random: () => number,
+): Round {
+  const { target, base } = pack.meta;
+  const options = [gap.translation, ...sentenceDistractors(pack, gap, random)];
+
+  return {
+    itemId: gap.tests,
+    promptId: gap.id,
+    promptKind: "gap",
+    tier: itemTier(pack, gap.tests),
+    prompt: langText(target, fullSentence(gap)),
+    accepted: [gap.translation],
+    reveal: langText(base, gap.translation),
+    answerLang: answerLang(base),
+    options: shuffle(options, random),
+    spoken: true,
+    fuseGame: "sentence-building",
+  };
+}
+
 /** The longest meaning the card's preview shows, so each of its four chips stays on one line. */
 export const PREVIEW_MAX_CHARS = 7;
 
@@ -77,11 +156,29 @@ export function sampleListeningRound(pack: LanguagePack): Round {
   return buildListeningRound(pack, words[0], null);
 }
 
-/** The words in the difficulty's tiers, in a shuffled draw order. */
+/** Whether the pack has sentences enough for SENTENCES: four different translations, so a round has its four meanings. */
+export const hasListeningSentences = (pack: LanguagePack): boolean =>
+  new Set(askableGaps(pack).map((g) => g.translation)).size >=
+  RULES.choiceOptions;
+
+/**
+ * The difficulty's tiers in a shuffled draw order: its words, or with
+ * SENTENCES its gap sentences (words when it has none, or the pack too few).
+ */
 export function startListeningDraw(
   pack: LanguagePack,
   opts: MinigameOptions,
 ): RoundDraw {
+  const sentences = hasListeningSentences(pack)
+    ? gapPool(pack, opts.difficulty)
+    : [];
+
+  if (opts.text === "sentences" && sentences.length > 0) {
+    return startGapDraw(sentences, (gap) =>
+      buildListeningSentenceRound(pack, gap, Math.random),
+    );
+  }
+
   return choiceDraw(wordsUpToTier(pack, MAX_TIER[opts.difficulty]), (word) =>
     buildListeningRound(pack, word, Math.random),
   );

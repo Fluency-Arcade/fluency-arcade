@@ -21,6 +21,7 @@ export function DuelBoard({
   onSubmit,
   onSpoken,
   stripNote,
+  ready,
 }: {
   state: DuelState;
   pack: LanguagePack;
@@ -31,6 +32,8 @@ export function DuelBoard({
   onSpoken: () => void;
   /** Under the controls in their strip: a story game's Hard spacing hint. */
   stripNote?: ReactNode;
+  /** Shown over START on the ready screen: Listening's text switch. */
+  ready?: ReactNode;
 }) {
   // No strip until a play area's first round: the board holds START and the countdown alone.
   const waiting = state.phase === "idle" || state.phase === "countdown";
@@ -70,6 +73,7 @@ export function DuelBoard({
         pack={pack}
         fuseLit={fuseLit}
         onStart={onStart}
+        ready={ready}
         grid={onBoard ? controls : undefined}
       />
       {!onBoard && controls && (

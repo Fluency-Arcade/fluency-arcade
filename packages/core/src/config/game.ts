@@ -19,6 +19,8 @@ export const SETTING_KEYS = {
   gauntletMode: "word-duel:gauntlet-mode",
   /** Typing race's text: WORDS or SENTENCES. */
   raceText: "word-duel:race-text",
+  /** Listening's text, WORDS or SENTENCES, kept apart from Typing race's. */
+  listeningText: "word-duel:listening-text",
   /** Study mode's direction switch (#764), apart from the minigames' direction. */
   studyDirection: "word-duel:study-direction",
   /** Story mode's difficulty, the one last picked on a scene page (#594). */
@@ -215,6 +217,8 @@ export const LISTENING = {
   voicesWaitMs: 1000,
   /** The fuse starts by then if the browser never reports the first saying finished. */
   firstSayingMaxMs: 2000,
+  /** SLOWER's speech rate (SpeechSynthesis `rate`, 1 is the voice's own). */
+  slowerRate: 0.7,
 } as const;
 
 /** The fuse for a whole Matching pairs board, from the stage's round fuse (it shortens by stage like any fuse). */

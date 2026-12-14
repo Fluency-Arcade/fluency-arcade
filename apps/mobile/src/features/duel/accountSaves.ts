@@ -83,7 +83,7 @@ const NO_READS: GameOverReads = { totals: null, notes: {} };
  * word notes of the items it missed, in one read. `saveDuel` waits for it
  * before it sends the game, so the totals never include the game; never read
  * again (no stale time, no retry) for the same reason. An empty `missed`
- * skips it: a game with no miss, or one not kept (a Gauntlet run's).
+ * skips it: a game with no miss.
  */
 export const gameOverReadsQuery = (
   packId: string,

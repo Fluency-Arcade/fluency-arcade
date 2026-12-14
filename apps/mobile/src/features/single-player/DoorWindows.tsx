@@ -4,12 +4,13 @@ import { useTranslations } from "use-intl";
 import { PixelArt } from "@/components/ui/PixelArt";
 import { Stik } from "@/features/coach/Stik";
 import { WordbieSprite } from "@/features/wordbies/Sprite";
+import { SINGLE_PLAYER_GAMES } from "@/game/minigames/mobileMinigames";
 import { useReduceMotion } from "@/lib/useReduceMotion";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
 import graveyard from "../../../assets/brand/wordbies/graveyard.png";
 import { bestPlate } from "./doors";
-import { GAME_ICONS, SCENE_GAMES } from "./gameIcons";
+import { GAME_ICONS } from "./gameIcons";
 
 /** The ground both windows stand on, from their bottom edge. */
 const GROUND = 26;
@@ -45,7 +46,7 @@ export function WordbiesWindow({ best }: { best: number | undefined }) {
   );
 }
 
-/** The MINIGAMES door's window, the size of WORDBIES': three minigames' cards on the dark screen, each with its game icon and name. */
+/** The MINIGAMES door's window, the size of WORDBIES': a card for each game on the Single player list, on the dark screen, each with its game icon and name. */
 export function MinigamesWindow() {
   const t = useTranslations();
 
@@ -57,7 +58,7 @@ export function MinigamesWindow() {
     >
       <View style={styles.ground} />
       <View style={styles.cards}>
-        {SCENE_GAMES.map((game, i) => {
+        {SINGLE_PLAYER_GAMES.map((game, i) => {
           const icon = GAME_ICONS[game];
           const face = i === 1 ? colors.accent : colors.board;
 
@@ -73,11 +74,7 @@ export function MinigamesWindow() {
               <View>
                 <PixelArt rows={icon.main} px={3} color={colors.ink} />
                 <View style={StyleSheet.absoluteFill}>
-                  <PixelArt
-                    rows={icon.second}
-                    px={3}
-                    color={icon.hole ? face : colors.rival}
-                  />
+                  <PixelArt rows={icon.second} px={3} color={colors.rival} />
                 </View>
               </View>
               <Text style={styles.cardName}>

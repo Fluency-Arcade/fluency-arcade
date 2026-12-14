@@ -472,6 +472,11 @@
   align-items: center;
 }
 
+/* Listening's text switch over START, as far from it as Typing race's. */
+.readyOver {
+  margin-bottom: calc(14px * var(--s));
+}
+
 .ready .startButton {
   --focus-shadow: 6px;
 

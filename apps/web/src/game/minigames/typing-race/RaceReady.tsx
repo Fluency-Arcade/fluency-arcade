@@ -1,11 +1,11 @@
 "use client";
 
-import { RACE_TEXTS } from "@fluency-arcade/core/config/game";
 import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
 import { useTranslations } from "next-intl";
 
-import { ToggleGroup } from "@/components/ui/ToggleGroup";
 import { ReadyStart } from "@/features/duel/ReadyStart";
+
+import { TextSwitch } from "../shared/TextSwitch";
 
 import r from "./race.module.css";
 
@@ -23,14 +23,7 @@ export function RaceReady({
 
   return (
     <div className={r.ready}>
-      <ToggleGroup
-        label={t("race.textLabel")}
-        options={RACE_TEXTS}
-        value={text}
-        onValueChange={onText}
-        className={r.textSwitch}
-        renderOption={(option) => t(`race.texts.${option}`)}
-      />
+      <TextSwitch label={t("race.textLabel")} value={text} onChange={onText} />
       <ReadyStart onStart={onStart} />
     </div>
   );

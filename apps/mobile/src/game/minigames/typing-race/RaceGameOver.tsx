@@ -61,7 +61,7 @@ export function RaceGameOver({
             ` · ${t("race.best", { n: state.best })}`}
         </Text>
         <PixelButton
-          label={t("gauntlet.startAgain")}
+          label={t("start")}
           onPress={onStart}
           style={styles.start}
         />
