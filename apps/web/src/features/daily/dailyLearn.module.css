@@ -1,0 +1,206 @@
+/*
+ * The daily challenge's learn screen (round 60, option A · Phrase list,
+ * boards Dl60ADesk and Dl60APhone): today's items in one panel under a
+ * heading row, START QUIZ under them.
+ */
+
+.learn {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: calc(22px * var(--s));
+  min-height: 0;
+}
+
+/* ---------- Top bar ---------- */
+
+.streak {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-size: calc(17px * var(--s));
+  color: var(--board);
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+/* The page's fallback: the streak's place is held until the account is read. */
+.waiting {
+  visibility: hidden;
+}
+
+.flame {
+  width: auto;
+  height: calc(21px * var(--s));
+  color: var(--accent);
+}
+
+.streakShort {
+  display: none;
+}
+
+/* ---------- Heading row ---------- */
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+}
+
+.title {
+  margin: 0;
+  font-size: calc(15px * var(--s));
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.counts {
+  flex: 1 1 auto;
+  font-family: var(--font-words);
+  font-size: calc(17px * var(--s));
+  color: var(--line);
+}
+
+.playAll {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  letter-spacing: 2px;
+}
+
+.speakerIcon {
+  width: auto;
+  height: 14px;
+}
+
+/* ---------- The items ---------- */
+
+.list {
+  display: grid;
+  grid-auto-rows: minmax(calc(66px * var(--s)), 1fr);
+  padding: 0;
+  margin: 0 8px 0 0;
+  list-style: none;
+  box-shadow: 8px 8px 0 #000;
+}
+
+.row {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  min-width: 0;
+  padding: 8px 18px;
+  border-bottom: 3px solid var(--track);
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+/* HEARING ONE: the row being said, its speaker lit. */
+.rowSaying {
+  background: var(--accent-pale);
+}
+
+.speaker {
+  width: 44px;
+  height: 44px;
+  background: var(--board);
+  border-width: 4px;
+}
+
+.rowSaying .speaker {
+  background: var(--accent);
+}
+
+.words {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-family: var(--font-words);
+}
+
+.target {
+  font-size: calc(26px * var(--s));
+  line-height: 1.15;
+  word-break: keep-all;
+}
+
+.meaning {
+  font-size: calc(15px * var(--s));
+  line-height: 1.2;
+  color: var(--muted);
+}
+
+.tag {
+  flex: none;
+  padding: 2px 6px;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  border: 2px solid var(--line);
+}
+
+/* ---------- Foot ---------- */
+
+.foot {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.then {
+  flex: 1 1 auto;
+  margin: 0;
+  font-family: var(--font-words);
+  font-size: calc(17px * var(--s));
+  color: var(--line);
+}
+
+.start {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 26px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* ---------- Phone ---------- */
+
+@media (width < 600px) {
+  .streakLong,
+  .date,
+  .tag,
+  .then {
+    display: none;
+  }
+
+  .streakShort {
+    display: inline;
+  }
+
+  .row {
+    padding: 8px 12px;
+  }
+
+  .target {
+    font-size: 21px;
+  }
+
+  .start {
+    flex: 1 1 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rowSaying {
+    transition: none;
+  }
+}

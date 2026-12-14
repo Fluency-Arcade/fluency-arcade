@@ -2,6 +2,7 @@ import { FUSE_SEGMENTS } from "@fluency-arcade/core/config/game";
 import type { DuelState } from "@fluency-arcade/core/game/duel";
 import { useRef } from "react";
 
+import { DailySay, ItemKindTag } from "@/features/daily/DailySay";
 import { FIT_STEPS_PROMPT, useFitText } from "@/lib/useFitText";
 
 import {
@@ -12,11 +13,13 @@ import {
 import { ComebackSparks } from "./ComebackSparks";
 import { FuseBar } from "./FuseBar";
 
+import q from "../daily/dailyQuiz.module.css";
 import styles from "./game.module.css";
 
 /**
  * The round's prompt, coloured by whose heart broke, with its gap, its
- * translation and its fuse under it.
+ * translation and its fuse under it. A daily quiz round has its PHRASE or
+ * WORD tag over it and a speaker beside it.
  */
 export function RoundPrompt({
   state,
@@ -46,34 +49,44 @@ export function RoundPrompt({
     FIT_STEPS_PROMPT,
   );
 
+  const prompt = (
+    <p
+      ref={promptRef}
+      key={`${round.promptId}-${fxKey}`}
+      className={`${styles.prompt} ${round.gap ? styles.promptSentence : ""} ${fxClass} ${comeback ? styles.promptComeback : ""}`}
+      lang={round.prompt.lang}
+      dir={round.prompt.dir}
+      style={wordBreakStyle(round.prompt)}
+    >
+      {round.gap ? (
+        <>
+          {round.gap.before}
+          <span className={`${styles.blank} ${hit ? styles.blankFilled : ""}`}>
+            {hit ? round.reveal.text : " "}
+          </span>
+          {round.gap.after}
+        </>
+      ) : (
+        <WordWithReading
+          text={round.prompt.text}
+          reading={round.prompt.reading}
+        />
+      )}
+      {comeback && <ComebackSparks />}
+    </p>
+  );
+
   return (
     <>
-      <p
-        ref={promptRef}
-        key={`${round.promptId}-${fxKey}`}
-        className={`${styles.prompt} ${round.gap ? styles.promptSentence : ""} ${fxClass} ${comeback ? styles.promptComeback : ""}`}
-        lang={round.prompt.lang}
-        dir={round.prompt.dir}
-        style={wordBreakStyle(round.prompt)}
-      >
-        {round.gap ? (
-          <>
-            {round.gap.before}
-            <span
-              className={`${styles.blank} ${hit ? styles.blankFilled : ""}`}
-            >
-              {hit ? round.reveal.text : " "}
-            </span>
-            {round.gap.after}
-          </>
-        ) : (
-          <WordWithReading
-            text={round.prompt.text}
-            reading={round.prompt.reading}
-          />
-        )}
-        {comeback && <ComebackSparks />}
-      </p>
+      {round.itemKind && <ItemKindTag kind={round.itemKind} />}
+      {round.itemKind ? (
+        <span className={q.promptRow}>
+          {prompt}
+          <DailySay prompt={round.prompt} />
+        </span>
+      ) : (
+        prompt
+      )}
 
       {round.translation && (
         <p

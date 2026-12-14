@@ -5,14 +5,13 @@ import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
 import { ScreenProvider } from "@/components/ScreenAccount";
+import { DailyLearn } from "@/features/daily/DailyLearn";
+import { DailyLearnSkeleton } from "@/features/daily/DailyLearnSkeleton";
 import { DailyScreen } from "@/features/daily/DailyScreen";
-import { DailySkeleton } from "@/features/daily/DailySkeleton";
 import { loadDailyStatus } from "@/features/daily/server/data/daily";
 import { shownPackId } from "@/features/language/packCookie";
-import { hasDailySet } from "@/features/language/server/chosenPack";
+import { loadDailySet } from "@/features/language/server/chosenPack";
 import { loadScreen } from "@/server/data/screen";
-
-import styles from "@/features/duel/game.module.css";
 
 /** Accounts only, so it is not indexed. */
 export async function generateMetadata(): Promise<Metadata> {
@@ -24,24 +23,24 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-/** The shell is static; the screen streams in once the chosen pack and the account are read (ADR 0011). */
-export default function DailyPage() {
+/**
+ * The shell is static; the screen streams in once the chosen pack and the
+ * account are read (ADR 0011): the learn screen, or with `?quiz=1` (its
+ * START QUIZ) the Daily duel.
+ */
+export default function DailyPage({ searchParams }: PageProps<"/daily">) {
   return (
     <Suspense fallback={<Fallback />}>
-      <Daily />
+      <Daily searchParams={searchParams} />
     </Suspense>
   );
 }
 
-/** The static shell's skeleton of the daily duel. */
+/** The static shell's skeleton: the learn screen, where the DAILY card lands. */
 async function Fallback() {
   const t = await getTranslations();
 
-  return (
-    <div className={styles.page}>
-      <DailySkeleton t={t} />
-    </div>
-  );
+  return <DailyLearnSkeleton t={t} />;
 }
 
 /**
@@ -50,7 +49,9 @@ async function Fallback() {
  * gate is for arriving: when the run's own recording re-renders the page in
  * its server action's response, the finished run stays on its game over.
  */
-async function Daily() {
+async function Daily({
+  searchParams,
+}: Pick<PageProps<"/daily">, "searchParams">) {
   const screen = await loadScreen();
   const { user } = screen.account;
 
@@ -59,21 +60,26 @@ async function Daily() {
   }
 
   const packId = shownPackId(screen.packId);
-  const status = await loadDailyStatus(user.id, packId);
+  const [status, { quiz }] = await Promise.all([
+    loadDailyStatus(user.id, packId),
+    searchParams,
+  ]);
+  const items = await loadDailySet(packId, status.day);
 
   // Next sends this header with a server action, whose response re-renders the page.
   const arriving = !(await headers()).has("next-action");
 
-  if (
-    (arriving && status.doneToday) ||
-    !(await hasDailySet(packId, status.day))
-  ) {
+  if ((arriving && status.doneToday) || items.length === 0) {
     redirect("/");
   }
 
   return (
     <ScreenProvider {...screen}>
-      <DailyScreen day={status.day} />
+      {quiz === "1" ? (
+        <DailyScreen day={status.day} />
+      ) : (
+        <DailyLearn items={items} day={status.day} streak={status.streak} />
+      )}
     </ScreenProvider>
   );
 }
