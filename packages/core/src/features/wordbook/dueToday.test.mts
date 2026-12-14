@@ -25,6 +25,7 @@ const due = (itemId: string, recall: number): LabelledItem => ({
   label: { label: "due", recall, missedAt: null },
   lastAt: NOW,
   nextDue: NOW,
+  studied: false,
 });
 
 const learning = (itemId: string): LabelledItem => ({
@@ -32,6 +33,7 @@ const learning = (itemId: string): LabelledItem => ({
   label: { label: "learning", due: NOW },
   lastAt: NOW,
   nextDue: NOW,
+  studied: false,
 });
 
 const row = (
