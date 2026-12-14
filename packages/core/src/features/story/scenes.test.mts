@@ -1,0 +1,121 @@
+/**
+ * Unit tests for story mode's scene rules: a scene's words and YOU lines,
+ * and the checks `pnpm check:packs` runs on a pack's `scenes.json`.
+ *
+ *   pnpm test
+ */
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+
+import type { Item, Scene } from "../../packs/types.ts";
+import { sceneProblems, sceneWordIds, youLines } from "./scenes.ts";
+
+const word = (id: string, target: string): Item => ({
+  id,
+  kind: "word",
+  target,
+  base: [id],
+  tier: 1,
+});
+
+const ITEMS: Item[] = [
+  word("커피.coffee", "커피"),
+  word("주다.give", "주다"),
+  word("메뉴.menu", "메뉴"),
+];
+
+const CAFE: Scene = {
+  id: "scene.cafe",
+  name: "At the café",
+  target: "카페에서",
+  icon: "cup",
+  lines: [
+    {
+      speaker: "staff",
+      target: "메뉴 여기 있어요.",
+      base: "Here’s the menu.",
+      items: [{ id: "메뉴.menu" }],
+    },
+    {
+      speaker: "you",
+      target: "커피 주세요.",
+      base: "Coffee, please.",
+      items: [{ id: "커피.coffee" }, { id: "주다.give", form: "주세요" }],
+    },
+    {
+      speaker: "staff",
+      target: "커피요?",
+      base: "Coffee?",
+      items: [{ id: "커피.coffee" }],
+    },
+  ],
+};
+
+describe("sceneWordIds", () => {
+  it("lists the items the lines use, once each, in order of first use", () => {
+    assert.deepEqual(sceneWordIds(CAFE), [
+      "메뉴.menu",
+      "커피.coffee",
+      "주다.give",
+    ]);
+  });
+});
+
+describe("youLines", () => {
+  it("keeps only the lines the player plays", () => {
+    assert.deepEqual(
+      youLines(CAFE).map((l) => l.target),
+      ["커피 주세요."],
+    );
+  });
+});
+
+describe("sceneProblems", () => {
+  it("passes a well-formed scene", () => {
+    assert.deepEqual(sceneProblems([CAFE], ITEMS), []);
+  });
+
+  it("finds a repeated scene id", () => {
+    assert.deepEqual(sceneProblems([CAFE, CAFE], ITEMS), [
+      "scenes.json scene.cafe: id used twice",
+    ]);
+  });
+
+  it("finds an item id the pack doesn't have", () => {
+    const scene = {
+      ...CAFE,
+      lines: [{ ...CAFE.lines[1], items: [{ id: "차.tea" }] }],
+    };
+
+    assert.deepEqual(sceneProblems([scene], ITEMS), [
+      "scenes.json scene.cafe line 1: no item 차.tea",
+    ]);
+  });
+
+  it("finds a scene with no YOU line", () => {
+    const scene = { ...CAFE, lines: [CAFE.lines[0]] };
+
+    assert.deepEqual(sceneProblems([scene], ITEMS), [
+      "scenes.json scene.cafe: no YOU line",
+    ]);
+  });
+
+  it("finds a YOU line tagged with no item", () => {
+    const scene = { ...CAFE, lines: [{ ...CAFE.lines[1], items: [] }] };
+
+    assert.deepEqual(sceneProblems([scene], ITEMS), [
+      "scenes.json scene.cafe line 1: a YOU line needs at least one item",
+    ]);
+  });
+
+  it("finds an item whose form isn't in the line", () => {
+    const scene = {
+      ...CAFE,
+      lines: [{ ...CAFE.lines[1], items: [{ id: "주다.give" }] }],
+    };
+
+    assert.deepEqual(sceneProblems([scene], ITEMS), [
+      "scenes.json scene.cafe line 1: 주다 is not in the line",
+    ]);
+  });
+});

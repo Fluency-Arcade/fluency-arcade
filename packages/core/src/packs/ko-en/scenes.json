@@ -1,0 +1,69 @@
+[
+  {
+    "id": "scene.cafe",
+    "name": "At the café",
+    "target": "카페에서",
+    "icon": "cup",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "어서 오세요. 메뉴 여기 있어요.",
+        "base": "Welcome. Here’s the menu.",
+        "items": [{ "id": "메뉴.menu" }]
+      },
+      {
+        "speaker": "you",
+        "target": "커피 한 잔 주세요.",
+        "base": "One coffee, please.",
+        "items": [{ "id": "커피.coffee" }, { "id": "주다.give", "form": "주세요" }]
+      },
+      {
+        "speaker": "staff",
+        "target": "뜨거운 커피요?",
+        "base": "A hot coffee?",
+        "items": [{ "id": "뜨겁다.hot", "form": "뜨거운" }, { "id": "커피.coffee" }]
+      },
+      {
+        "speaker": "you",
+        "target": "아니요, 시원한 커피 주세요.",
+        "base": "No, an iced coffee, please.",
+        "accepted": ["아니요 시원한 커피 주세요."],
+        "items": [
+          { "id": "시원하다.cool", "form": "시원한" },
+          { "id": "커피.coffee" },
+          { "id": "주다.give", "form": "주세요" }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "우유하고 설탕 드릴까요?",
+        "base": "Would you like milk and sugar?",
+        "items": [{ "id": "우유.milk" }, { "id": "설탕.sugar" }]
+      },
+      {
+        "speaker": "you",
+        "target": "우유만 주세요. 빵도 하나 주세요.",
+        "base": "Just milk, please. And one bread, please.",
+        "items": [
+          { "id": "우유.milk" },
+          { "id": "주다.give", "form": "주세요" },
+          { "id": "빵.bread" },
+          { "id": "하나.one" }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "카드예요, 현금이에요?",
+        "base": "Card or cash?",
+        "items": [{ "id": "카드.card" }, { "id": "현금.cash" }]
+      },
+      {
+        "speaker": "you",
+        "target": "카드요. 감사합니다!",
+        "base": "Card. Thank you!",
+        "accepted": ["카드요. 감사합니다."],
+        "items": [{ "id": "카드.card" }]
+      }
+    ]
+  }
+]
