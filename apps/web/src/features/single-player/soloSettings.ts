@@ -13,8 +13,8 @@ import { storedSetting } from "../../lib/storedSetting";
 
 /**
  * The difficulty and direction last picked on the minigame cards, kept in
- * this browser (ADR 0011), so the Single player area and a new versus room
- * use them, and the Gauntlet mode last picked. A first visit gets Normal,
+ * this browser (ADR 0011), so the Single player area uses them, and the
+ * Gauntlet mode last picked. A first visit gets Normal,
  * base → target, and a NORMAL Gauntlet.
  */
 const difficultySetting = storedSetting<Difficulty>(

@@ -64,13 +64,11 @@ export function RaceScreen({
         : FUSE_SEGMENTS;
 
   useDuelSounds({
-    versus: false,
     phase,
     count: state.count,
     fxKey: 0,
     outcome: null,
     fuseLit: lit,
-    lockedOut: false,
     result: phase === "gameOver" ? (state.newBest ? "win" : "lose") : null,
   });
   useEscape(onMenu, { enabled: leavesOnEscape(phase) });

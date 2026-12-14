@@ -77,7 +77,7 @@ export interface Round {
   options?: string[];
   /** Multiple choice: each target-language option's reading, by its text; options without one are left out. */
   readings?: Partial<Record<string, string>>;
-  /** Sentence building: the punctuation that opens and ends the sentence, fixed around the tiles. Part of the prompt, so versus shows it before the result. */
+  /** Sentence building: the punctuation that opens and ends the sentence, fixed around the tiles. Part of the prompt. */
   edges?: { start: string; end: string };
   /** Sentence building: the tiles join without spaces (the gap's sentence lists its `tiles`). */
   joined?: true;
@@ -89,19 +89,6 @@ export interface Round {
    * one stage with one fuse for all its pairs.
    */
   board?: MatchBoard;
-  /**
-   * Versus Matching pairs: the board's tiles as both browsers see them, in
-   * place of `board`. Each has an opaque key and its text; which tiles pair
-   * is known only to the server.
-   */
-  tiles?: BoardTile[];
-}
-
-/** A tile on a versus Matching pairs board. */
-export interface BoardTile {
-  key: string;
-  side: "word" | "meaning";
-  text: LangText;
 }
 
 /** One pair on a Matching pairs board: a word tile (dark) and its meaning tile (light). */
@@ -148,8 +135,8 @@ export type Side = "you" | "rival";
 export type Reason = "correct" | "wrong" | "timeout";
 
 export interface Outcome {
-  /** Whose heart broke; null when none did (versus: nobody answered right). */
-  loser: Side | null;
+  /** Whose heart broke. */
+  loser: Side;
   reason: Reason;
   /** Points gained by this outcome (0 on a loss), excluding stage bonus. */
   points: number;

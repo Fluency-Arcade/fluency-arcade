@@ -1,7 +1,6 @@
 "use client";
 
-import { DIFFICULTIES, RACE_TEXTS } from "@fluency-arcade/core/config/game";
-import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
+import { DIFFICULTIES } from "@fluency-arcade/core/config/game";
 import type { Difficulty, Direction } from "@fluency-arcade/core/game/types";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
@@ -93,27 +92,5 @@ export function DirectionSwitch({
         <span className={tm.switchKnob} />
       </span>
     </Button>
-  );
-}
-
-/** Typing race's WORDS / SENTENCES switch, for a versus room. Its colours come from the `tm.settings` block around it. */
-export function RaceTextSwitch({
-  value,
-  onChange,
-}: {
-  value: RaceText;
-  onChange: (text: RaceText) => void;
-}) {
-  const t = useTranslations();
-
-  return (
-    <ToggleGroup
-      label={t("race.textLabel")}
-      options={RACE_TEXTS}
-      value={value}
-      onValueChange={onChange}
-      optionClassName={() => `${tm.difficultyOption} ${tm.raceTextOption}`}
-      renderOption={(text) => t(`race.texts.${text}`)}
-    />
   );
 }

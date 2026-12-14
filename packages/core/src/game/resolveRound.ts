@@ -1,7 +1,7 @@
 /**
  * Resolving a round: whose heart broke, the score and combo, a comeback, a
  * cleared stage or board, and whether the duel is over. Pure, like the rest
- * of the duel reducer (ADR 0002, 0012).
+ * of the duel reducer (ADR 0002).
  */
 import { RULES } from "../config/game.ts";
 import type { DuelAction, DuelState } from "./duel.ts";
@@ -15,7 +15,7 @@ export function resolveRound(state: DuelState, action: Resolve): DuelState {
     return state;
   }
 
-  const { versus, gauntlet } = state;
+  const { gauntlet } = state;
   const { board } = state.round;
   // The board as it stands, whatever the round the pick was made from carried.
   const round = board
@@ -41,20 +41,15 @@ export function resolveRound(state: DuelState, action: Resolve): DuelState {
   // A daily challenge has no hearts of yours: a miss is marked and the run goes on to its last item.
   const daily = state.dailyTotal != null;
 
-  // Arena's right answers break no heart: the rival plays their own challenges.
-  const breaks =
-    !(daily && action.loser === "you") &&
-    !(state.arena && action.loser === "rival");
-
-  if (action.loser && breaks) {
+  if (!(daily && action.loser === "you")) {
     hearts[action.loser] = Math.max(0, hearts[action.loser] - 1);
   }
 
   let { score, combo } = state;
   let points = 0;
 
-  if (versus || gauntlet) {
-    // Versus keeps no score; a Gauntlet run counts rounds survived, below.
+  if (gauntlet) {
+    // A Gauntlet run counts rounds survived, below.
   } else if (action.loser === "rival") {
     combo += 1;
     points = RULES.pointsPerHit * round.tier * Math.min(combo, RULES.comboCap);
@@ -65,9 +60,7 @@ export function resolveRound(state: DuelState, action: Resolve): DuelState {
 
   // One comeback per item per duel.
   const comeback =
-    !versus &&
-    action.loser === "rival" &&
-    !!state.lastMissed?.includes(round.itemId);
+    action.loser === "rival" && !!state.lastMissed?.includes(round.itemId);
   const lastMissed =
     comeback && state.lastMissed
       ? state.lastMissed.filter((id) => id !== round.itemId)
@@ -79,7 +72,7 @@ export function resolveRound(state: DuelState, action: Resolve): DuelState {
     action.reason === "correct" &&
     round.board.locked.length + 1 >= round.board.pairs.length;
   const stageCleared =
-    !versus && !gauntlet && (round.board ? boardCleared : hearts.rival === 0);
+    !gauntlet && (round.board ? boardCleared : hearts.rival === 0);
 
   if (stageCleared) {
     score += RULES.stageBonus;
@@ -100,8 +93,7 @@ export function resolveRound(state: DuelState, action: Resolve): DuelState {
 
   const lastItem =
     state.dailyTotal != null && state.rounds.length + 1 >= state.dailyTotal;
-  const gameOver =
-    hearts.you === 0 || lastItem || (versus && hearts.rival === 0);
+  const gameOver = hearts.you === 0 || lastItem;
   const newBest =
     gameOver &&
     !state.practice &&

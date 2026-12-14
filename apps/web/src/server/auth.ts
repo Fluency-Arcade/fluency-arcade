@@ -6,7 +6,6 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { headers } from "next/headers";
 
 import { giveUsername } from "../features/account/server/usernameStore";
-import { clearSeatNames } from "../features/versus/server/versusRoom";
 import { getDb } from "./db";
 import { sendConfirmEmail, sendExistingEmail, sendResetEmail } from "./email";
 import * as schema from "./schema";
@@ -67,21 +66,15 @@ function create() {
       },
     },
     // A player deletes their own account from the account page. Its rows go
-    // with it by cascade (versus seats keep the match with no user), and its
-    // name is cleared from those seats first. Better Auth's fresh-session
-    // check stays on: a session over a day old signs in again before deleting.
-    // The names are cleared in their own batch, as the ids are gone after the
-    // delete; if the delete itself then fails, the seats stay nameless.
+    // with it by cascade. Better Auth's fresh-session check stays on: a
+    // session over a day old signs in again before deleting.
     user: {
       // The username: given at sign-up by the hook below and changed through
       // our own server action (its rules), never by Better Auth's endpoints.
       additionalFields: {
         username: { type: "string", required: false, input: false },
       },
-      deleteUser: {
-        enabled: true,
-        beforeDelete: (user) => clearSeatNames(user.id),
-      },
+      deleteUser: { enabled: true },
     },
     // Every new account is given a username made from its name (#364),
     // just after its row is made: the conditional update retries on a clash,

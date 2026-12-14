@@ -13,33 +13,27 @@ import styles from "./game.module.css";
 
 /**
  * The middle of the board: START on the ready screen, then the countdown,
- * then the prompt, its fuse, the feedback band over it, and game over.
+ * then the prompt, its fuse and the feedback band over it.
  */
 export function PromptBoard({
   state,
   pack,
   fuseLit,
   onStart,
-  band,
-  gameOverPanel,
   grid,
 }: {
   state: DuelState;
   pack: PackShell;
   fuseLit: number;
   onStart: () => void;
-  /** Versus: its own feedback band in place of the solo one. */
-  band?: ReactNode;
-  /** Versus: its game over, over the board. Solo's takes the board's place instead. */
-  gameOverPanel?: ReactNode;
   /** Matching pairs: the tiles, shown under the board's fuse in place of the prompt. */
   grid?: ReactNode;
 }) {
   const t = useTranslations();
 
   const { round, phase } = state;
-  // Matching pairs: solo's board, or a versus board's tiles.
-  const onBoard = round.board != null || round.tiles != null;
+  // Matching pairs: the board's tiles in place of a prompt.
+  const onBoard = round.board != null;
   const waiting = phase === "idle" || phase === "countdown";
   const fuseActive = phase === "playing" || phase === "resolving";
 
@@ -85,9 +79,7 @@ export function PromptBoard({
         </>
       )}
 
-      {band !== undefined ? band : <FeedbackBand state={state} pack={pack} />}
-
-      {phase === "gameOver" && gameOverPanel}
+      <FeedbackBand state={state} pack={pack} />
     </div>
   );
 }

@@ -59,7 +59,7 @@ export const en = {
   },
   /** The direction switch's name; on means target → base. */
   directionSwitch: "Reverse direction",
-  /** Days as the Wordbook and the versus record name them (`dayText` in `packages/core/src/lib/dayText.ts`). */
+  /** Days as the Wordbook names them (`dayText` in `packages/core/src/lib/dayText.ts`). */
   days: {
     today: "TODAY",
     yesterday: "YESTERDAY",
@@ -125,16 +125,6 @@ export const en = {
     oneWord: "1 WORD",
     previewAria: "Words typed against the clock",
     spaceKey: "SPACE",
-    /** Versus: each seat's words right in the HUD, and how far through the text each has typed. */
-    wordsRightAria: "{name}: {n, plural, one {# word} other {# words}} right",
-    lanesAria: "Words finished: you {you}, {rival} {theirs}",
-    /** Versus game over. */
-    draw: "DRAW",
-    score: "{mine}–{theirs} WORDS",
-    player: "Player",
-    wordsRight: "WORDS",
-    accuracyHeading: "ACCURACY",
-    noMisses: "No mistyped words",
   },
   matchBoardLabel: "Tiles to pair",
   inputLabel: "Your answer",
@@ -172,6 +162,8 @@ export const en = {
     "Stage {stage}: {n} of {max} right answers to the next stage",
   timeLeftAria: "Time left",
   menuAria: "Back to the menu",
+  /** An error or 404 page's way back to the hub. */
+  backToMenu: "BACK TO MENU",
   /** The language step, the hub, the area screens and the top bar they share. */
   nav: {
     languageHeading: "WHAT ARE YOU LEARNING?",
@@ -190,14 +182,7 @@ export const en = {
     /** The Single player area's page title. */
     singleTitle: "Single player",
     singleLine: "Play solo",
-    versus: "VERSUS",
-    /** The hub's card for the Multiplayer page: Versus and Arena. */
-    multiplayer: "MULTIPLAYER",
-    multiplayerLine: "Versus · Arena",
-    /** The mobile app hub's MULTIPLAYER line, while its Multiplayer page has only Versus. */
-    multiplayerAppLine: "Play a friend",
-    arena: "ARENA",
-    /** The MULTIPLAYER and DAILY cards' line for a guest, whose card is locked. */
+    /** The DAILY card's line for a guest, whose card is locked. */
     guestLine: "Sign in to play",
     study: "STUDY",
     studyLine: "Wordbook",
@@ -206,18 +191,6 @@ export const en = {
     leaderboard: "LEADERBOARD",
     /** A page's skeleton, for screen readers while the page loads. */
     loading: "LOADING…",
-  },
-  /** The Multiplayer page (`/multiplayer`): a door to Versus and one to Arena. */
-  multiplayer: {
-    /** The page title. */
-    title: "Multiplayer",
-    modesLabel: "Multiplayer modes",
-    versusLine: "Race a friend in the same language.",
-    versusAction: "ROOMS",
-    arenaLine: "Rated 1v1 against a player of any language.",
-    arenaAction: "FIND OPPONENT",
-    /** Under the account's Arena rating for the current pack. */
-    rating: "RATING",
   },
   /** The Single player doors page (`/single-player`, #595): a door to Wordbies and one to the minigames. */
   singlePlayer: {
@@ -253,76 +226,6 @@ export const en = {
     knockedOut: "KNOCKED OUT · {n}",
     /** The scene, for screen readers: the words walking at Stik, closest first. */
     sceneAria: "Wordbies walking at Stik",
-  },
-  /** Arena (#418): the rated 1v1 mode where players of any language meet. */
-  arena: {
-    /** The page title. */
-    title: "Arena",
-    finding: "FINDING A RIVAL",
-    you: "YOU",
-    rival: "RIVAL",
-    anyLanguage: "Any language",
-    /** The rating range FIND OPPONENT searches now. */
-    range: "{low}-{high}",
-    findingBody:
-      "You each play your own language. The rating range widens as you wait.",
-    cancel: "CANCEL",
-    findFailed: "Couldn't look for a rival. Try again.",
-    tryAgain: "TRY AGAIN",
-    /** The rival strip's label for screen readers. */
-    rivalLabel: "Rival: {name}, {pack}",
-    youWin: "YOU WIN!",
-    youLose: "YOU LOSE",
-    vs: "VS",
-    heartsLeft: "{n, plural, one {# HEART LEFT} other {# HEARTS LEFT}}",
-    rivalWins: "{rival} WINS",
-    rivalLeft: "RIVAL LEFT",
-    youLeft: "YOU LEFT",
-    ratingLabel: "ARENA RATING",
-    hitHardest: "HIT HARDEST",
-    noneMissed: "Not one heart lost to a word.",
-    tooSlow: "TOO SLOW",
-    wrong: "WRONG",
-    rematch: "REMATCH",
-    rematchNote: "A rematch starts when you both press it.",
-    rematchWaiting: "Waiting for {rival}…",
-    rivalWantsRematch: "{rival} WANTS A REMATCH",
-    findAnother: "FIND ANOTHER",
-    /** BACK mid-match, for screen readers: leaving loses the match. */
-    leaveAria: "Back: leave the match (you lose it)",
-    /** A player whose account has no name. */
-    nameless: "PLAYER",
-    missing: "MATCH NOT FOUND",
-    lostLine:
-      "This match isn't yours, or it never started. Find a rival from the Multiplayer page.",
-    /** Charge and attacks (#515). The HUD's label by your charge meter. */
-    charge: "CHARGE",
-    /** A charge meter, for screen readers. */
-    chargeAria: "{who}: charge {n} of {max}",
-    yourCharge: "Your charge",
-    rivalCharge: "{rival}'s charge",
-    attacks: { rush: "RUSH", spike: "SPIKE" },
-    /** The incoming queue bar, for screen readers: `queueItem`s joined, or empty. */
-    queueAria: "Incoming queue: {list}",
-    queueEmpty: "Incoming queue: empty",
-    queueItem: "{attack} in {n, plural, one {# second} other {# seconds}}",
-    queueBlocked: "{attack} blocked",
-    /** An attack's seconds left before it lands, under its icon on the queue bar. */
-    queueSeconds: "{n}s",
-    /** The band when your charge sends an attack. */
-    sent: "{attack} SENT",
-    sentLine: {
-      rush: "{rival} gets less time",
-      spike: "{rival} gets a harder word",
-    },
-    /** The band after a right answer that cancelled an incoming attack. */
-    blocked: "CORRECT · {attack} BLOCKED",
-    /** The band over a challenge an attack landed on: the attacks' names, then what they did. */
-    landed: {
-      rush: "Less time",
-      spike: "A harder word",
-      both: "A harder word, less time",
-    },
   },
   /** The Gauntlet leaderboards (`/leaderboard`): best runs per language and mode, this week and all time. */
   leaderboard: {
@@ -435,21 +338,6 @@ export const en = {
     body: "This page could not be found.",
     /** The browser tab's title; the screen itself says `title`. */
     pageTitle: "Page not found",
-  },
-  /** The Versus area at `/versus`; its room parts share `versus` below. */
-  versusArea: {
-    /** The page title. */
-    title: "Versus",
-    recordFailed:
-      "Your versus record didn't load. Come back to this screen to try again.",
-    wins: "W {n}",
-    losses: "L {n}",
-    /** Drawn Typing races, after the losses, shown only once there is one. */
-    draws: "D {n}",
-    /** The account's Versus rating in the current pack (#398), before the wins and losses. */
-    rating: "RATING {n}",
-    versusRival: "vs {name}",
-    fullRecord: "FULL RECORD",
   },
   title: {
     play: "PLAY",
@@ -671,7 +559,7 @@ export const en = {
     delete: {
       button: "DELETE ACCOUNT",
       title: "DELETE YOUR ACCOUNT?",
-      body: "This removes your scores, streak, Wordbook stats and Versus history for good.",
+      body: "This removes your scores, streak and Wordbook stats for good.",
       cancel: "CANCEL",
       confirm: "DELETE ACCOUNT",
       deleting: "DELETING…",
@@ -680,35 +568,6 @@ export const en = {
       signInAgain:
         "For safety, sign out and sign in again, then delete your account.",
     },
-  },
-  versusRecord: {
-    /** The versus record dialog's title. */
-    title: "VERSUS RECORD",
-    loading: "LOADING…",
-    failed: "Your versus record didn't load. Close this and try again.",
-    empty: "No versus matches yet",
-    played: "PLAYED",
-    won: "WON",
-    lost: "LOST",
-    /** Typing race matches that ended level, in the totals once there is one; DRAW on a recent match. */
-    drawn: "DRAWN",
-    draw: "DRAW",
-    winRate: "WIN RATE",
-    percent: "{n}%",
-    /** The account's Versus rating in the current pack (#398). */
-    rating: "RATING",
-    headToHead: "HEAD-TO-HEAD",
-    /** Head-to-head when every match so far was against a guest. */
-    headToHeadNone: "Matches against other accounts show here.",
-    wonLost: "{won} WON · {lost} LOST",
-    /** A head-to-head row once there is a draw against that rival, as the totals show DRAWN. */
-    wonLostDrawn: "{won} WON · {lost} LOST · {drawn} DRAWN",
-    recent: "RECENT MATCHES",
-    /** Hearts left at the end: yours, then the rival's. */
-    hearts: "{mine}–{theirs}",
-    heartsAria: "Hearts left: you {mine}, rival {theirs}",
-    rivalLeft: "RIVAL LEFT",
-    youLeft: "YOU LEFT",
   },
   /** The emails the server sends (plain text, English only, ADR 0023). */
   emails: {
@@ -725,114 +584,6 @@ export const en = {
       subject: "You already have a {game} account",
       body: "Someone, maybe you, tried to make a {game} account with this email, but it already has one. Sign in the way you did before, or use FORGOT PASSWORD? on the sign-in panel to add a password:\n\n{link}\n\nIf it wasn't you, you can ignore this email.",
     },
-  },
-  versus: {
-    createTitle: "CREATE A ROOM",
-    /** Over the game grid, and over the direction switch beside it. */
-    game: "GAME",
-    direction: "DIRECTION",
-    /** Typing race's WORDS / SENTENCES setting, in the room's settings panel. */
-    text: "TEXT",
-    /** The game grid's last card: the room draws a new game from the ticked ones for each match. */
-    random: "RANDOM",
-    /** The game grid's name while RANDOM is picked: its game cards tick the games it draws from. */
-    gamesAria: "Games RANDOM draws from",
-    createButton: "CREATE ROOM",
-    /** Over CREATE ROOM: pairs the player with a stranger in the same language (an open room). */
-    findButton: "FIND OPPONENT",
-    findFailed: "Couldn't look for an opponent. Try again.",
-    /** Beside the room code box, under the create panel. */
-    joinTitle: "JOIN",
-    codeLabel: "Room code",
-    codePlaceholder: "BKTR",
-    joinButton: "JOIN",
-    working: "…",
-    createFailed: "The room couldn't be made. Try again.",
-    joinFailed: "Couldn't reach the room. Try again.",
-    missing: "No room with that code",
-    full: "This room is full",
-    errorBody: "Check the code with your friend, or make a room of your own.",
-    title: "VERSUS",
-    /** The room tag over a versus room; <room> sets the code apart. */
-    roomCode: "ROOM <room>{code}</room>",
-    player: "PLAYER {n}",
-    guest: "GUEST",
-    ready: "READY",
-    joined: "JOINED",
-    waiting: "WAITING…",
-    waitingBody: "Your friend joins with the code below.",
-    /** The waiting room of an open room, in place of the code; the ellipsis is animated after it. */
-    finding: "FINDING AN OPPONENT",
-    findingDots: "…",
-    findingBody: "Someone learning the same language will join here.",
-    cancel: "CANCEL",
-    /** An open room nobody joined has expired. */
-    nobodyCame: "Nobody turned up",
-    nobodyCameBody:
-      "Nobody else was looking for a match. Try again in a while.",
-    searchAgain: "SEARCH AGAIN",
-    emptySlot: "Empty slot",
-    codeHeading: "ROOM CODE",
-    codeAria: "Room code {letters}",
-    copyLink: "COPY LINK",
-    shareLink: "SHARE LINK",
-    copied: "COPIED!",
-    shareTitle: "Race me in {game}",
-    /** The mobile app's share sheet: the room's code and its web link. */
-    shareMessage: "Race me in {game}! Room {code}: {url}",
-    share: "SHARE",
-    getReady: "GET READY",
-    settings: "{minigame} · {difficulty}",
-    connecting: "CONNECTING…",
-    /** Feedback bands. {rival} is the other player's name. */
-    youFirst: "FIRST! {rival} LOSES A HEART",
-    rivalFirst: "{rival} GOT IT FIRST",
-    /** Matching pairs: the band once a shared board ends; the taker's pairs come first. */
-    boardWon: "YOU TAKE THE BOARD {mine}–{theirs}",
-    boardLost: "{rival} TAKES THE BOARD {theirs}–{mine}",
-    boardDraw: "DRAW {mine}–{theirs}",
-    boardTimeDraw: "TIME UP · DRAW {mine}–{theirs}",
-    /** A wrong pair holds this player off the shared board for a moment; the pips show how long. */
-    wrongPair: "WRONG",
-    lockoutAria: "Back in a moment",
-    /** The pair counts in the HUD. */
-    pairsAria: "{who}: {n, plural, one {# pair} other {# pairs}}",
-    /** After a claimed tile's text, for screen readers. */
-    yourPair: ", your pair",
-    rivalPair: ", {rival}'s pair",
-    lockedOut: "WRONG · YOU ARE OUT THIS ROUND",
-    bothSlow: "TOO SLOW, BOTH OF YOU · IT WAS",
-    bothWrong: "WRONG, BOTH OF YOU · IT WAS",
-    youWin: "YOU WIN!",
-    youLose: "YOU LOSE",
-    vs: "VS",
-    heartsLeft: "{n} HEARTS LEFT",
-    oneHeartLeft: "1 HEART LEFT",
-    rivalWins: "{rival} WINS",
-    roundsWon: "ROUNDS WON",
-    backToMenu: "BACK TO MENU",
-    /** Game over's answer bar. {rival} is the other player's name. */
-    rematch: "REMATCH",
-    rematchNote: "Same room, fresh hearts.",
-    rematchNoteRace: "Same room, a new text.",
-    /** The room's settings: CHANGE opens the dialog (PLAYER 1 only); NEXT heads the line at game over. */
-    change: "CHANGE",
-    changeAria: "Change the room's game, difficulty and direction",
-    settingsTitle: "ROOM SETTINGS",
-    done: "DONE",
-    next: "NEXT",
-    /** Over REMATCH for PLAYER 2 after PLAYER 1 ({rival}) changed the settings at game over. */
-    changedGame: "{rival} CHANGED THE GAME",
-    changedSettings: "{rival} CHANGED THE SETTINGS",
-    rivalWantsRematch: "{rival} WANTS A REMATCH",
-    waitingForRival: "WAITING FOR {rival}…",
-    rivalLeft: "RIVAL LEFT",
-    /** Game over's tag when the other player left before the match was won. */
-    rivalLeftTag: "RIVAL LEFT",
-    /** Shown to a player who comes back after leaving or dropping out. */
-    youLeft: "You left this room",
-    youLeftBody:
-      "Leaving before a match is won loses it. Make a new room to play again.",
   },
   wordbook: {
     title: "WORDBOOK",
@@ -1146,7 +897,7 @@ export const en = {
         "Average time of right answers (bars) and share too slow (squares) {where}, {per}.",
       firstWeek: "Starts after your first week.",
       foot: {
-        game: "Typing race isn't counted: typing a word you can see isn't remembering it. Daily, practice, Gauntlet, versus and Arena rounds count under their game, and an item counts in every game it was played in.",
+        game: "Typing race isn't counted: typing a word you can see isn't remembering it. Daily, practice and Gauntlet rounds count under their game, and an item counts in every game it was played in.",
         difficulty:
           "Difficulty is the item's tier, as the Wordbook's Difficulty filter names it.",
         /** {listening} is the target to base prompt kind, "Korean to English". */
@@ -1233,7 +984,7 @@ export const en = {
     creditsDescription:
       "Thanks and licences for the word lists, libraries and fonts {game} is built from.",
     termsDescription:
-      "The rules for playing {game}: accounts, fair play in Versus, and what the free service promises.",
+      "The rules for playing {game}: accounts, fair play, and what the free service promises.",
     /** The share card's line under the name. */
     tagline: "Vocabulary duels in {languages}",
     cardAlt: "{game}: vocabulary duels in {languages}",

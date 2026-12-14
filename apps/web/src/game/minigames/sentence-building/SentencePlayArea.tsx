@@ -6,7 +6,6 @@ import { wordBreakStyle } from "@/components/LangSpan";
 import { Button } from "@/components/ui/Button";
 import { FeedbackBand } from "@/features/duel/FeedbackBand";
 import { FuseBar } from "@/features/duel/FuseBar";
-import { VersusBand } from "@/features/versus/VersusBand.tsx";
 
 import type { PlayAreaProps } from "../../types";
 import { WordBank } from "../shared/WordBank";
@@ -20,9 +19,7 @@ import styles from "./sentence.module.css";
 /**
  * Sentence building's board while a round is on (design canvas, design C): the
  * line to translate, the sentence being built and the fuse, over a strip of the
- * words to place and CHECK. The right or wrong band covers the strip; in
- * versus the versus band does, and the locked line once a wrong CHECK puts
- * this player out of the round.
+ * words to place and CHECK. The right or wrong band covers the strip.
  */
 export function SentencePlayArea(props: PlayAreaProps) {
   const { rounds, outcome } = props.state;
@@ -31,19 +28,11 @@ export function SentencePlayArea(props: PlayAreaProps) {
   return <SentenceRound key={rounds.length - (outcome ? 1 : 0)} {...props} />;
 }
 
-function SentenceRound({
-  state,
-  pack,
-  fuseLit,
-  onSubmit,
-  locked = false,
-  band,
-}: PlayAreaProps) {
+function SentenceRound({ state, pack, fuseLit, onSubmit }: PlayAreaProps) {
   const t = useTranslations();
 
   const { round, phase } = state;
-  // Versus: after a CHECK the tiles stay frozen until the round's result arrives.
-  const live = phase === "playing" && !locked;
+  const live = phase === "playing";
   const { placed, complete, tileRefs, checkRef, place, takeBack, check } =
     useSentenceTiles(round, live, onSubmit);
   const { outcome } = state;
@@ -85,12 +74,7 @@ function SentenceRound({
         >
           {t("sentence.check")}
         </Button>
-        {/* Only versus passes a band, null while there is none. */}
-        {band === undefined ? (
-          <FeedbackBand state={state} pack={pack} cover />
-        ) : (
-          <VersusBand state={state} pack={pack} band={band} cover />
-        )}
+        <FeedbackBand state={state} pack={pack} cover />
       </div>
     </>
   );

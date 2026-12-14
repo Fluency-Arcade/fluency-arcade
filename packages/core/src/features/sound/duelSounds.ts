@@ -8,19 +8,16 @@ import type { DuelState } from "../../game/duel.ts";
 import type { Outcome, Phase } from "../../game/types.ts";
 import type { SoundName } from "./soundBank.ts";
 
-/** The slice of a solo or versus duel that sounds follow. */
+/** The slice of a duel that sounds follow. */
 export interface SoundView {
-  versus: boolean;
   phase: Phase;
   count: number;
   fxKey: number;
   outcome: Outcome | null;
   fuseLit: number;
-  /** Versus: this player answered wrong and is out of the round. Always false in solo. */
-  lockedOut: boolean;
   /**
-   * How the duel ended, set only at game over: solo wins on a NEW BEST!,
-   * versus when this player won, and a daily challenge always reaches
+   * How the duel ended, set only at game over: a NEW BEST! wins, and a
+   * daily challenge always reaches
    * DAILY DONE. Null while the duel is on.
    */
   result: "win" | "lose" | "dailyDone" | null;
@@ -45,20 +42,8 @@ export function soloResult(
   return state.newBest ? "win" : "lose";
 }
 
-/** The sound for an outcome as the band shows it: STAGE over COMEBACK over CORRECT in solo. */
-function outcomeSound(versus: boolean, outcome: Outcome): SoundName | null {
-  if (versus) {
-    switch (outcome.loser) {
-      case "rival":
-        return "right";
-      case "you":
-        return "rivalHit";
-      case null:
-        // Nobody right in time: no heart broke, so nothing plays.
-        return null;
-    }
-  }
-
+/** The sound for an outcome as the band shows it: STAGE over COMEBACK over CORRECT. */
+function outcomeSound(outcome: Outcome): SoundName {
   switch (outcome.reason) {
     case "correct":
       return outcome.stageCleared
@@ -96,15 +81,7 @@ export function duelSounds(
 
   // A Matching pairs pair has its outcome while the board plays on.
   if (next.outcome && next.fxKey !== prev.fxKey) {
-    const sound = outcomeSound(next.versus, next.outcome);
-
-    if (sound) {
-      sounds.push(sound);
-    }
-  }
-
-  if (next.versus && next.lockedOut && !prev.lockedOut) {
-    sounds.push("wrong");
+    sounds.push(outcomeSound(next.outcome));
   }
 
   // A refill for the next round goes up, so it never ticks.

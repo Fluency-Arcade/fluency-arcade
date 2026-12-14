@@ -4,7 +4,7 @@
  */
 import type { DUEL_MODES } from "./schema.ts";
 
-/** A solo duel; versus rounds are written by the server alone. */
+/** A solo duel. */
 export const SENT_MODES = [
   "solo",
 ] as const satisfies readonly (typeof DUEL_MODES)[number][];

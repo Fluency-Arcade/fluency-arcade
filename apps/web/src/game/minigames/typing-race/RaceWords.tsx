@@ -18,19 +18,15 @@ const MARK_CLASS: Record<CharMark, string> = {
 /**
  * The text's words: finished ones in ink, their wrong letters red on pink;
  * the current word on a pale yellow strip, with the caret after what is
- * typed; the rest muted. Each word stays whole on its line. In versus, the
- * rival's mark sits before the word they are on.
+ * typed; the rest muted. Each word stays whole on its line.
  */
 export function RaceWords({
   state,
   currentRef,
-  rivalAt,
 }: {
   state: RaceState;
   /** The current word, so the board can keep its line in view. */
   currentRef: RefObject<HTMLSpanElement | null>;
-  /** Versus: the word the rival is on (their words finished); absent solo. */
-  rivalAt?: number;
 }) {
   return state.words.map((word, i) => (
     <Word
@@ -39,7 +35,6 @@ export function RaceWords({
       i={i}
       state={state}
       currentRef={currentRef}
-      rival={i === rivalAt}
     />
   ));
 }
@@ -50,37 +45,25 @@ function Word({
   i,
   state,
   currentRef,
-  rival,
 }: {
   text: string;
   i: number;
   state: RaceState;
   currentRef: RefObject<HTMLSpanElement | null>;
-  rival: boolean;
 }) {
   const { done, typed, composing } = state;
   const at = done.length;
   const finished = done.at(i);
-  const mark = rival && <span className={r.rivalCaret} aria-hidden="true" />;
 
   if (i > at) {
-    return (
-      <span className={`${r.word} ${r.todo}`}>
-        {mark}
-        {text}
-      </span>
-    );
+    return <span className={`${r.word} ${r.todo}`}>{text}</span>;
   }
 
   if (finished) {
     return finished.right ? (
-      <span className={`${r.word} ${r.right}`}>
-        {mark}
-        {text}
-      </span>
+      <span className={`${r.word} ${r.right}`}>{text}</span>
     ) : (
       <span className={r.word}>
-        {mark}
         {/* A letter left untyped in a finished word is a mistake too. */}
         {wordMarks(text, finished.typed, "").map((c, j) => (
           <span
@@ -99,7 +82,6 @@ function Word({
 
   return (
     <span ref={currentRef} className={`${r.word} ${r.current}`}>
-      {mark}
       {marks.map((c, j) => (
         <span key={j}>
           {j === caret && <span className={r.caret} />}

@@ -1,5 +1,6 @@
 import {
   isUiSound,
+  SOUND_NAMES,
   type SoundName,
 } from "@fluency-arcade/core/features/sound/soundBank";
 import { createAudioPlayer, setAudioModeAsync } from "expo-audio";
@@ -14,13 +15,10 @@ import heartBreak from "../../../assets/sounds/heartBreak.wav";
 import lose from "../../../assets/sounds/lose.wav";
 import open from "../../../assets/sounds/open.wav";
 import right from "../../../assets/sounds/right.wav";
-import rivalHit from "../../../assets/sounds/rivalHit.wav";
 import stageClear from "../../../assets/sounds/stageClear.wav";
 import tick from "../../../assets/sounds/tick.wav";
 import toggle from "../../../assets/sounds/toggle.wav";
 import win from "../../../assets/sounds/win.wav";
-import wrong from "../../../assets/sounds/wrong.wav";
-import { APP_SOUND_NAMES, type AppSoundName } from "./appSounds";
 
 /*
  * The app's sound effects and UI sounds (ADR 0016): core's note table,
@@ -29,15 +27,13 @@ import { APP_SOUND_NAMES, type AppSoundName } from "./appSounds";
  */
 
 /** Each bundled sound's file. */
-const FILES: Record<AppSoundName, number> = {
+const FILES: Record<SoundName, number> = {
   count,
   go,
   right,
   comeback,
   stageClear,
   heartBreak,
-  rivalHit,
-  wrong,
   tick,
   win,
   lose,
@@ -52,7 +48,7 @@ const FILES: Record<AppSoundName, number> = {
 const UI_GAP_MS = 60;
 
 const players = new Map<SoundName, ReturnType<typeof createAudioPlayer>>(
-  APP_SOUND_NAMES.map((name) => [name, createAudioPlayer(FILES[name])]),
+  SOUND_NAMES.map((name) => [name, createAudioPlayer(FILES[name])]),
 );
 let lastUi: number | null = null;
 

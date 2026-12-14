@@ -6,9 +6,8 @@ import { expectHydrated } from "./fixtures/hydration";
 
 /**
  * The daily challenge, the Wordbook and Study keep an account's history
- * (ADR 0008), and Versus and Arena are for accounts only (#519, #418): a
- * guest's MULTIPLAYER and DAILY cards are locked, and the Wordbook asks a guest to sign in. Playing
- * them signed in is covered by the account journeys and the Versus tests.
+ * (ADR 0008): a guest's DAILY card is locked, and the Wordbook asks a guest
+ * to sign in. Playing them signed in is covered by the account journeys.
  */
 
 const signInDialog = (page: Page) =>
@@ -29,29 +28,26 @@ async function expectSignInOffer(page: Page, button: Locator) {
   await expect(signInDialog(page)).toBeHidden();
 }
 
-test("a guest's MULTIPLAYER and DAILY cards are locked, and M opens nothing", async ({
+test("a guest's DAILY card is locked, and M opens nothing", async ({
   page,
 }) => {
   await page.goto("/");
+  const card = lockedCard(page, en.daily.tag);
 
-  for (const name of [en.nav.multiplayer, en.daily.tag]) {
-    const card = lockedCard(page, name);
-
-    await expectHydrated(card);
-    await expect(card).toBeDisabled();
-    await expect(card).not.toHaveAttribute("href");
-    await card.click({ force: true });
-  }
-
+  await expectHydrated(card);
+  await expect(card).toBeDisabled();
+  await expect(card).not.toHaveAttribute("href");
+  await card.click({ force: true });
+  // M opened the Multiplayer page before it was removed (#766).
   await page.keyboard.press("m");
   await expect(signInDialog(page)).toBeHidden();
   await expect(page).toHaveURL("/");
 });
 
-test("Multiplayer, Versus, Arena and their links send a guest back to the hub", async ({
+test("old Multiplayer, Versus and Arena links land on the hub (#766)", async ({
   page,
 }) => {
-  const multiplayer = lockedCard(page, en.nav.multiplayer);
+  const single = page.getByRole("link", { name: new RegExp(en.nav.single) });
 
   for (const path of [
     "/multiplayer",
@@ -62,7 +58,7 @@ test("Multiplayer, Versus, Arena and their links send a guest back to the hub", 
   ]) {
     await page.goto(path);
     await expect(page).toHaveURL("/");
-    await expect(multiplayer).toBeVisible();
+    await expect(single).toBeVisible();
   }
 });
 

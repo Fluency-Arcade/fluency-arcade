@@ -1,5 +1,4 @@
 import { LISTENING } from "@fluency-arcade/core/config/game";
-import { voiceFor } from "@fluency-arcade/core/features/sound/voices";
 import { useSyncExternalStore } from "react";
 
 const NONE: readonly SpeechSynthesisVoice[] = [];
@@ -51,11 +50,4 @@ export function useVoices(): readonly SpeechSynthesisVoice[] | null {
     () => known,
     () => null,
   );
-}
-
-/** Whether the browser has a voice for this language; false until its voices are known, so Listening never shows and then disappears. */
-export function useSpeaks(code: string): boolean {
-  const voices = useVoices();
-
-  return voices != null && voiceFor(voices, code) != null;
 }

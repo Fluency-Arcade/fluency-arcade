@@ -21,7 +21,7 @@ import {
   weekChange,
 } from "./progressSeries.ts";
 
-/** A round with the minigame it was played in (a duel's, or an Arena challenge's). */
+/** A round with the minigame it was played in (its duel's). */
 export type GameAnswerRow = TimedAnswerRow & { game: string };
 
 /** The table's switch: GAME first. */

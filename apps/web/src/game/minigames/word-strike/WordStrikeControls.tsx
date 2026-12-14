@@ -13,12 +13,7 @@ import styles from "@/features/duel/game.module.css";
 import k from "@/features/duel/keyboard.module.css";
 
 /** Word Strike's answer input and GO, with the wrong-keyboard hint under them. */
-export function WordStrikeControls({
-  round,
-  phase,
-  onSubmit,
-  locked = false,
-}: ControlsProps) {
+export function WordStrikeControls({ round, phase, onSubmit }: ControlsProps) {
   const t = useTranslations();
 
   const inputRef = useRef<HTMLInputElement>(null);
@@ -33,7 +28,7 @@ export function WordStrikeControls({
     phase === "countdown" || phase === "playing" || phase === "resolving";
   // Typing is allowed during the countdown so the input can hold focus, but
   // nothing submits until the round is live (and the input is cleared then).
-  const editable = (phase === "countdown" || phase === "playing") && !locked;
+  const editable = phase === "countdown" || phase === "playing";
 
   // An empty, focused input on START (the countdown) and for every new prompt.
   const freshKey =
@@ -46,7 +41,7 @@ export function WordStrikeControls({
   const submitNow = () => {
     const value = inputRef.current?.value ?? "";
 
-    if (phase !== "playing" || locked || !value.trim()) {
+    if (phase !== "playing" || !value.trim()) {
       return;
     }
 
@@ -84,11 +79,10 @@ export function WordStrikeControls({
             lang={round.answerLang.code}
             dir={round.answerLang.dir}
             placeholder={t("hintTypeIn", { language })}
-            // Locked out of a versus round, the input stays enabled (read-only) so
-            // it keeps focus and a phone keyboard stays open for the next round.
+            // Between rounds the input stays enabled (read-only) so it keeps
+            // focus and a phone keyboard stays open for the next round.
             disabled={!inGame}
             readOnly={!editable}
-            aria-disabled={locked || undefined}
             aria-describedby={hinted ? hintId : undefined}
           />
         </span>
@@ -98,7 +92,7 @@ export function WordStrikeControls({
           className={styles.goldButton}
           onClick={submitNow}
           silent
-          disabled={phase !== "playing" || locked}
+          disabled={phase !== "playing"}
         >
           {t("go")}
         </Button>

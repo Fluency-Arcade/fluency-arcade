@@ -1,4 +1,4 @@
-/* A doors page's doors (Multiplayer, board ArMpPickADesk; Single player, Wd53Doors): hub-style cards side by side, stacked on a phone. Each page sets a door's --edge, --card-shadow and --icon. */
+/* A doors page's doors (Single player, Wd53Doors): hub-style cards side by side, stacked on a phone. Each page sets a door's --edge, --card-shadow and --icon. */
 .doors {
   display: grid;
   flex: 1 1 0;
@@ -31,14 +31,6 @@
 
 .door:hover {
   background: #3b335a;
-}
-
-.doorIcon {
-  flex: none;
-  width: calc(88px * var(--s));
-  height: auto;
-  margin-bottom: auto;
-  color: var(--icon);
 }
 
 .doorName {
@@ -80,10 +72,6 @@
 
   .door {
     padding: 20px 20px 18px;
-  }
-
-  .doorIcon {
-    width: 64px;
   }
 
   .doorName {

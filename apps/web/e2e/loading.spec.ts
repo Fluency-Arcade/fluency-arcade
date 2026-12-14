@@ -137,18 +137,6 @@ guest(
   },
 );
 
-signedIn(
-  "Versus: the game grid and the settings panel don't move",
-  async ({ page, browser }) => {
-    await page.goto("/versus");
-
-    await expectNoShift(page, browser, "/versus", [
-      page.getByRole("radiogroup", { name: en.modesLabel }),
-      page.getByRole("region", { name: en.versus.createTitle }),
-    ]);
-  },
-);
-
 guest(
   "Leaderboard: THIS WEEK's board doesn't move",
   async ({ page, browser }) => {
@@ -207,24 +195,6 @@ guest(
   },
 );
 
-guest(
-  "the hub's first paint never guesses the MULTIPLAYER card's line (#519, #418)",
-  async ({ page, browser }) => {
-    await page.goto("/");
-    const hub = await staticShell(page, browser, "/", { status: false });
-
-    await expectPainted(hub, en.nav.multiplayer);
-
-    for (const line of [en.nav.multiplayerLine, en.nav.guestLine]) {
-      await expect(
-        hub.getByText(line, { exact: true }).locator("visible=true"),
-      ).toHaveCount(0);
-    }
-
-    await hub.context().close();
-  },
-);
-
 signedIn(
   "Daily: the game frame and LOADING are in the first paint (#502)",
   async ({ page, browser }) => {
@@ -237,29 +207,6 @@ signedIn(
     await expect(frame.locator("svg").first()).toBeVisible();
     await expect(frame.locator("h1")).toHaveText(en.daily.tag);
     await expect(frame.getByText(en.nav.loading)).toBeVisible();
-    await shell.context().close();
-  },
-);
-
-signedIn(
-  "Versus: a signed-in player's first paint has every game and never SIGN IN (#499)",
-  async ({ page, browser }) => {
-    await page.goto("/versus");
-    await expect(
-      page.getByRole("region", { name: en.versusRecord.title }),
-    ).toContainText(en.versusRecord.empty);
-
-    const shell = await staticShell(page, browser, "/versus");
-
-    for (const game of [...Object.values(en.modes), en.versus.random]) {
-      await expectPainted(shell, game.toUpperCase());
-    }
-
-    await expect(
-      shell
-        .getByText(en.account.signIn, { exact: true })
-        .locator("visible=true"),
-    ).toHaveCount(0);
     await shell.context().close();
   },
 );

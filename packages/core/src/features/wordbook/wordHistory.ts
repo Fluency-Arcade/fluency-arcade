@@ -4,7 +4,7 @@ import type { Direction, PromptKind, Reason } from "../../game/types.ts";
 /** One round from an item's round log, with the game and direction of its duel. */
 export type LoggedRound = {
   at: Date;
-  /** The duel's minigame id: a minigame's, or `wordbies` or `arena` for those modes' duels. */
+  /** The duel's minigame id: a minigame's, or `wordbies` for its runs. */
   minigame: string;
   /** The duel's direction; null for minigames without one. */
   direction: Direction | null;

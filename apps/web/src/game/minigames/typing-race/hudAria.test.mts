@@ -1,6 +1,6 @@
 /**
- * Unit tests for the HUD labels screen readers hear in Typing race and
- * Matching pairs: a count of 1 reads in the singular, any other in the plural.
+ * Unit tests for the HUD labels screen readers hear in Typing race: a count
+ * of 1 reads in the singular, any other in the plural.
  *
  *   pnpm test
  */
@@ -22,21 +22,5 @@ describe("HUD aria labels", () => {
   it("reads the speed as one word per minute or many", () => {
     assert.equal(t("race.wpmAria", { n: 1 }), "1 word per minute");
     assert.equal(t("race.wpmAria", { n: 2 }), "2 words per minute");
-  });
-
-  it("reads a racer's words right as one word or many", () => {
-    assert.equal(
-      t("race.wordsRightAria", { name: "You", n: 1 }),
-      "You: 1 word right",
-    );
-    assert.equal(
-      t("race.wordsRightAria", { name: "You", n: 2 }),
-      "You: 2 words right",
-    );
-  });
-
-  it("reads a player's pairs as one pair or many", () => {
-    assert.equal(t("versus.pairsAria", { who: "You", n: 1 }), "You: 1 pair");
-    assert.equal(t("versus.pairsAria", { who: "You", n: 2 }), "You: 2 pairs");
   });
 });

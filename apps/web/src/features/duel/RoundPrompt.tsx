@@ -28,12 +28,9 @@ export function RoundPrompt({
   fuseActive: boolean;
 }) {
   const { round, outcome, phase, fxKey } = state;
-  // Whose heart broke colours the prompt; in versus nobody's may have.
+  // Whose heart broke colours the prompt.
   const hit = outcome?.loser === "rival";
   const lost = outcome?.loser === "you";
-  // A gap fills with the answer when the player gets it; in versus, once anyone
-  // has, or nobody did, since the answer is shown to both then.
-  const filled = hit || (state.versus && outcome != null);
   const fxClass = hit ? styles.promptHit : lost ? styles.promptMiss : "";
   const comeback = phase === "resolving" && outcome?.comeback;
 
@@ -63,9 +60,9 @@ export function RoundPrompt({
           <>
             {round.gap.before}
             <span
-              className={`${styles.blank} ${filled ? styles.blankFilled : ""}`}
+              className={`${styles.blank} ${hit ? styles.blankFilled : ""}`}
             >
-              {filled ? round.reveal.text : " "}
+              {hit ? round.reveal.text : " "}
             </span>
             {round.gap.after}
           </>

@@ -345,9 +345,7 @@ const player = createSoundPlayer({
 /**
  * Browsers only start audio inside a tap, click or key press, so the first
  * of these on any screen unlocks it (every screen has a Button, so every
- * screen loads this module). A player opening a versus link fresh may
- * miss their first countdown until they tap or type: there is no way round
- * that before a gesture.
+ * screen loads this module).
  */
 const GESTURES = ["pointerdown", "pointerup", "touchend", "keydown"] as const;
 let armed = false;

@@ -65,13 +65,11 @@ export function ChoiceControls({
   phase,
   outcome,
   onSubmit,
-  locked = false,
 }: ControlsProps) {
   const rowRef = useRef<HTMLDivElement>(null);
   const buttonRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const options = round.options ?? NO_OPTIONS;
-  // Versus: after a pick the options stay locked until the round's result arrives.
-  const live = phase === "playing" && !locked;
+  const live = phase === "playing";
   // Before the first round the choices stay blank so they don't give the sample away.
   const waiting = phase === "idle" || phase === "countdown";
 

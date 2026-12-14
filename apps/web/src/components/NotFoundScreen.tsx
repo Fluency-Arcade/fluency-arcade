@@ -10,8 +10,7 @@ import { packVars } from "./packVars";
 import styles from "../features/duel/game.module.css";
 
 /**
- * The 404 page, laid out like a versus room that can't be opened, in the
- * chosen pack's font. It needs no pack, so it is its own fallback too.
+ * The 404 page, as the error page lays it out, in the chosen pack's font. It needs no pack, so it is its own fallback too.
  */
 export function NotFoundScreen() {
   const t = useTranslations();

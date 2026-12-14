@@ -13,8 +13,6 @@ import "server-only";
 
 /** What the hub shows of the account besides its top bar. */
 export type HubData = {
-  /** Whether an account is signed in: VERSUS opens for one, and is locked for a guest (#519). */
-  signedIn: boolean;
   /** Null for a guest, who has no streak (ADR 0008). */
   daily: DailyStatus | null;
   tip: CoachTip;
@@ -51,5 +49,5 @@ export async function loadHub(): Promise<HubData> {
     readNow(),
   ]);
 
-  return { signedIn: userId != null, daily, tip, now };
+  return { daily, tip, now };
 }

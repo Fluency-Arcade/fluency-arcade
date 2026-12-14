@@ -37,14 +37,10 @@ describe("gameWayText", () => {
     );
   });
 
-  it("names Wordbies and the Arena by their titles, and an unknown id by itself", () => {
+  it("names Wordbies by its title, and an unknown id by itself", () => {
     assert.equal(
       gameWayText(t, meta, { minigame: "wordbies", direction: null }),
       "wordbies.title",
-    );
-    assert.equal(
-      gameWayText(t, meta, { minigame: "arena", direction: null }),
-      "arena.title",
     );
     assert.equal(
       gameWayText(t, meta, { minigame: "old-game", direction: null }),

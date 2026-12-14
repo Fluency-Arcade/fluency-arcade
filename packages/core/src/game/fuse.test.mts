@@ -220,18 +220,4 @@ describe("the duel's fuse", () => {
 
     assert.equal(eleventh.fuseMs, FUSE.listening.gauntletMs.normal);
   });
-
-  it("takes versus's fuse from the server", () => {
-    const countdown = duelReducer(initialDuel(word, { versus: true }), {
-      type: "countdown",
-    });
-    const state = duelReducer(countdown, {
-      type: "start",
-      round: word,
-      at: 0,
-      fuseMs: 6_000,
-    });
-
-    assert.equal(state.fuseMs, 6_000);
-  });
 });

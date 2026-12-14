@@ -1,7 +1,6 @@
 /**
- * Gap Guard's rounds: plain functions with no React, so the versus server can
- * deal and check the same rounds the solo minigame does. Relative imports
- * keep it loadable by `node --test`.
+ * Gap Guard's rounds: plain functions with no React, so they can be tested
+ * with `node --test`. Relative imports keep it loadable there.
  */
 import { MAX_TIER } from "../../../config/game.ts";
 import { drawOrder, dueRankOf, shuffle } from "../../../lib/random.ts";

@@ -17,7 +17,7 @@ import { useFitHeight } from "@/lib/useFitText";
 import { ListenIcon } from "../../../components/icons/ListenIcon";
 import type { PlayAreaProps } from "../../types";
 import { useChoiceKeys } from "../shared/ChoiceControls";
-import { ListeningBandPanel, ListeningFeedback } from "./ListeningFeedback";
+import { ListeningFeedback } from "./ListeningFeedback";
 import { useSpokenWord } from "./useSpokenWord";
 
 import styles from "./listening.module.css";
@@ -27,8 +27,7 @@ const NO_OPTIONS: string[] = [];
 /**
  * Listening's board while a round is on (design round 32, layout E): the
  * REPLAY column with the fuse under it beside the four meanings; on a portrait
- * screen the column sits on top. The outcome takes the column's place; in
- * versus, so does the locked line once this player is out of the round.
+ * screen the column sits on top. The outcome takes the column's place.
  */
 export function ListeningPlayArea(props: PlayAreaProps) {
   const { rounds, outcome } = props.state;
@@ -43,14 +42,11 @@ function ListeningRound({
   fuseLit,
   onSubmit,
   onSpoken,
-  locked = false,
-  band,
 }: PlayAreaProps) {
   const t = useTranslations();
 
   const { round, phase, outcome, promptSpoken } = state;
-  // Versus: after a pick the meanings stay frozen until the round's result arrives.
-  const live = phase === "playing" && !locked;
+  const live = phase === "playing";
   const options = round.options ?? NO_OPTIONS;
   const meaningsRef = useRef<HTMLDivElement>(null);
   const { speaking, say, voiceless } = useSpokenWord(
@@ -67,20 +63,16 @@ function ListeningRound({
     <div className={styles.play}>
       <div className={styles.side}>
         {outcome && phase === "resolving" ? (
-          <ListeningFeedback state={state} outcome={outcome} band={band} />
+          <ListeningFeedback state={state} outcome={outcome} />
         ) : (
           <>
-            {band ? (
-              <ListeningBandPanel band={band} />
-            ) : (
-              <ReplayButton
-                word={round.prompt}
-                speaking={speaking}
-                voiceless={voiceless}
-                live={live}
-                say={say}
-              />
-            )}
+            <ReplayButton
+              word={round.prompt}
+              speaking={speaking}
+              voiceless={voiceless}
+              live={live}
+              say={say}
+            />
             <FuseBar
               lit={fuseLit}
               active

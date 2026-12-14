@@ -1,7 +1,7 @@
 /**
  * Unit tests for the modes a browser may send to word history (#452, #525):
- * a solo duel only. Versus rounds are written by the server, and bot games
- * are gone, though old bot rows still read (`DUEL_MODES`).
+ * a solo duel only. Bot games are gone, though old bot rows still read
+ * (`DUEL_MODES`).
  *
  *   pnpm test
  */
@@ -11,7 +11,7 @@ import { describe, it } from "node:test";
 import { SENT_MODES } from "./sentMode.ts";
 
 describe("the modes a browser may send", () => {
-  it("are solo only, never versus or bot", () => {
+  it("are solo only, never bot", () => {
     assert.deepEqual([...SENT_MODES], ["solo"]);
   });
 });

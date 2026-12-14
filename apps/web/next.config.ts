@@ -8,9 +8,19 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   // The shared game rules, packs and interface text ship as TypeScript source (ADR 0025).
   transpilePackages: ["@fluency-arcade/core"],
-  // The Study page was removed (#434): old links and search results land on the Wordbook.
   redirects() {
-    return [{ source: "/study", destination: "/wordbook", permanent: true }];
+    return [
+      // The Study page was removed (#434): old links and search results land on the Wordbook.
+      { source: "/study", destination: "/wordbook", permanent: true },
+      // Multiplayer was removed (#766): old Multiplayer, Versus and Arena links land on the hub.
+      ...[
+        "/multiplayer",
+        "/versus",
+        "/versus/:path*",
+        "/arena",
+        "/arena/:path*",
+      ].map((source) => ({ source, destination: "/", permanent: true })),
+    ];
   },
 };
 

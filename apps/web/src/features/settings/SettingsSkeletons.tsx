@@ -1,4 +1,4 @@
-import { DIFFICULTIES, RACE_TEXTS } from "@fluency-arcade/core/config/game";
+import { DIFFICULTIES } from "@fluency-arcade/core/config/game";
 
 import type { Translator } from "@/i18n/translator";
 
@@ -43,22 +43,5 @@ export function DirectionSkeleton() {
         <span className={tm.switchKnob} />
       </span>
     </button>
-  );
-}
-
-/** `RaceTextSwitch` in a page's skeleton: WORDS and SENTENCES, neither lit. */
-export function RaceTextSkeleton({ t }: { t: Translator }) {
-  return (
-    <div className={u.toggleGroup}>
-      {RACE_TEXTS.map((text) => (
-        <button
-          key={text}
-          type="button"
-          className={`${u.toggleItem} ${tm.difficultyOption} ${tm.raceTextOption}`}
-        >
-          {t(`race.texts.${text}`)}
-        </button>
-      ))}
-    </div>
   );
 }

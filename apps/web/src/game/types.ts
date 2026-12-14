@@ -1,4 +1,3 @@
-import type { VersusBandView } from "@fluency-arcade/core/features/versus/versusBand";
 import type { DuelState } from "@fluency-arcade/core/game/duel";
 import type { AnimatingPair } from "@fluency-arcade/core/game/matchBoard";
 import type {
@@ -33,8 +32,6 @@ export interface ControlsProps {
   outcome: Outcome | null;
   /** `itemId` is the item the answer is for, when the player chose it (Matching pairs). */
   onSubmit: (answer: string, itemId?: string) => void;
-  /** Versus: this player answered wrong and is out of the round. */
-  locked?: boolean;
 }
 
 /** Props for a minigame that draws the whole board under the header while a round is on. */
@@ -43,12 +40,8 @@ export interface PlayAreaProps {
   pack: LanguagePack;
   fuseLit: number;
   onSubmit: (answer: string) => void;
-  /** Listening: the round's word has been said once, so its fuse starts. Versus starts it by the server's clock instead. */
+  /** Listening: the round's word has been said once, so its fuse starts. */
   onSpoken: () => void;
-  /** Versus: this player answered and the options stay frozen until the round's result arrives. */
-  locked?: boolean;
-  /** Versus: the band shown in place of the play area's own outcome (who struck first, nobody right, or out of the round); null while there is none. */
-  band?: VersusBandView | null;
 }
 
 /**
@@ -125,7 +118,7 @@ export interface MinigameScreenProps {
 /**
  * A minigame that runs its own screen instead of a duel of rounds, with no
  * hearts, stages or fuse (Typing race). It has no practice duel, and the
- * Gauntlet and versus never deal it.
+ * Gauntlet never deals it.
  */
 export interface ScreenMinigame extends MinigameBasics<"typing-race"> {
   Screen: ComponentType<MinigameScreenProps>;
@@ -135,6 +128,6 @@ export interface ScreenMinigame extends MinigameBasics<"typing-race"> {
 /** Any minigame in the registry: one dealt in rounds, or one with its own screen. */
 export type AnyMinigame = Minigame | ScreenMinigame;
 
-/** Whether the minigame is dealt in rounds, as a duel, the Gauntlet and versus need. */
+/** Whether the minigame is dealt in rounds, as a duel and the Gauntlet need. */
 export const isRoundMinigame = (m: AnyMinigame): m is Minigame =>
   m.Screen === undefined;

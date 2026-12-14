@@ -43,7 +43,7 @@ export function HubScreen({
            from its cache keeps the tip as it was. */}
         <HubCoach key={hub.now} tip={hub.tip} />
         <HubCards
-          hub={{ packId, signedIn: hub.signedIn }}
+          hub={{ packId }}
           daily={
             <DailyCard
               status={hubDailyStatus(hub.daily, hasDaily)}

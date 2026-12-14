@@ -4,13 +4,13 @@ import type { DuelAction } from "./duel.ts";
 import type { Round, RoundRules } from "./types.ts";
 
 /**
- * Whether an answer is right for the round, in solo and versus alike. A picked
+ * Whether an answer is right for the round. A picked
  * option (Gap Guard, Multiple choice, Listening) is right only when it is the
  * right option exactly, the one its tile marks right: the pack's loose
  * matching forgives typing, and Gap Guard's options often differ only by an
  * accent. Anything typed or built is matched by the pack's settings.
  */
-export function isRightAnswer(
+function isRightAnswer(
   pack: LanguagePack,
   round: Round,
   given: string,

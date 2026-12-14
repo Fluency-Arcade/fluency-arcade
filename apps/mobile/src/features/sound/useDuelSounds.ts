@@ -10,7 +10,7 @@ import { usePlaySound } from "./usePlaySound";
  * Plays a game's sound effects (ADR 0016): each change in what the game
  * shows plays the sounds core's `duelSounds` picks for it, once. A side
  * effect at the screen, so the reducer and the controllers' timing stay as
- * they are. The app has only solo games, so core's versus fields are always off.
+ * they are.
  */
 export function useDuelSounds({
   phase,
@@ -19,20 +19,18 @@ export function useDuelSounds({
   outcome,
   fuseLit,
   result,
-}: Omit<SoundView, "versus" | "lockedOut">) {
+}: SoundView) {
   const prev = useRef<SoundView | null>(null);
   const playSound = usePlaySound();
   const play = useEffectEvent(playSound);
 
   useEffect(() => {
     const view = {
-      versus: false,
       phase,
       count,
       fxKey,
       outcome,
       fuseLit,
-      lockedOut: false,
       result,
     };
 
