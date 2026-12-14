@@ -84,9 +84,6 @@ function Screens() {
           <Stack.Screen name="gauntlet" options={GAME} />
           <Stack.Screen name="leaderboard" />
           <Stack.Screen name="daily" options={GAME} />
-          <Stack.Screen name="multiplayer" />
-          <Stack.Screen name="versus/index" />
-          <Stack.Screen name="versus/[code]" options={GAME} />
           <Stack.Screen name="wordbook" />
         </Stack.Protected>
         <Stack.Protected guard={!signedIn}>
