@@ -21,3 +21,7 @@ export const newWordIds = (
   wordsUpToTier(pack, MAX_TIER[difficulty])
     .filter((w) => !answered.has(w.id))
     .map((w) => w.id);
+
+/** The study sets the study screen shows as decks, in its order. */
+export const STUDY_SETS = ["due", "new"] as const;
+export type StudySet = (typeof STUDY_SETS)[number];

@@ -22,6 +22,8 @@ export const SETTING_KEYS = {
   gauntletMode: "word-duel:gauntlet-mode",
   /** Typing race's text: WORDS or SENTENCES. */
   raceText: "word-duel:race-text",
+  /** Study mode's direction switch (#764), apart from the minigames' direction. */
+  studyDirection: "word-duel:study-direction",
 } as const;
 
 /** Solo duel rules. */
@@ -473,4 +475,4 @@ export const STUDY = {
 } as const;
 
 /** The minigame id a flashcard session's duel is kept under: study mode, not a minigame (#764). */
-export const FLASHCARDS_ID = "flashcards";
+export const FLASHCARDS_ID = "flashcards" as const;

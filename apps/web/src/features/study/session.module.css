@@ -1,0 +1,436 @@
+/* A flashcard session (#764, round 58 option A): progress steps, the big card, the four ratings, the session end. */
+
+.back {
+  font-family: inherit;
+  cursor: pointer;
+  background: transparent;
+}
+
+.count {
+  font-size: calc(21px * var(--s));
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.steps {
+  display: grid;
+  flex: none;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 4px;
+  height: calc(10px * var(--s));
+}
+
+.step {
+  background: #4e4670;
+}
+
+.stepDone {
+  background: var(--player);
+}
+
+.stepNow {
+  background: var(--accent);
+}
+
+.stage {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: calc(26px * var(--s));
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.card {
+  --focus-shadow: calc(8px * var(--s));
+
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: calc(14px * var(--s));
+  align-items: center;
+  justify-content: center;
+  width: min(calc(608px * var(--s)), 100%);
+  min-height: calc(420px * var(--s));
+  padding: calc(48px * var(--s)) calc(24px * var(--s));
+  margin-right: 8px;
+  font-family: inherit;
+  color: var(--ink);
+  text-align: center;
+  background: var(--board);
+  border: 4px solid var(--ink);
+  box-shadow: calc(8px * var(--s)) calc(8px * var(--s)) 0 #000;
+}
+
+.card[type="button"] {
+  cursor: pointer;
+}
+
+.cardBack {
+  box-shadow: calc(8px * var(--s)) calc(8px * var(--s)) 0 var(--player);
+}
+
+.corner {
+  position: absolute;
+  top: calc(16px * var(--s));
+  font-size: calc(12px * var(--s));
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+.cornerLeft {
+  left: calc(18px * var(--s));
+}
+
+.cornerRight {
+  right: calc(18px * var(--s));
+}
+
+.hint {
+  position: absolute;
+  right: 0;
+  bottom: calc(18px * var(--s));
+  left: 0;
+  font-size: calc(12px * var(--s));
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+.hintTouch {
+  display: none;
+}
+
+.prompt {
+  font-family: var(--font-words);
+  font-size: calc(104px * var(--s));
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.promptLong {
+  font-size: calc(56px * var(--s));
+}
+
+.answer {
+  font-family: var(--font-words);
+  font-size: calc(64px * var(--s));
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.rule {
+  width: 60%;
+  border-top: 3px dashed var(--line);
+}
+
+.meaning {
+  font-family: var(--font-words);
+  font-size: calc(44px * var(--s));
+  line-height: 1.1;
+}
+
+.others {
+  font-family: var(--font-words);
+  font-size: calc(22px * var(--s));
+  color: var(--muted);
+}
+
+.note {
+  max-width: 90%;
+  margin: 0;
+  font-family: var(--font-words);
+  font-size: calc(17px * var(--s));
+  line-height: 1.4;
+  color: #4a4060;
+}
+
+.flip,
+.endButton {
+  display: inline-flex;
+  gap: calc(10px * var(--s));
+  align-items: center;
+  justify-content: center;
+  min-height: calc(52px * var(--s));
+  padding: 0 calc(26px * var(--s));
+  font-size: calc(18px * var(--s));
+  font-weight: 700;
+}
+
+.flip {
+  width: min(calc(608px * var(--s)), 100%);
+  margin-right: 8px;
+}
+
+.key {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  border: 2px solid currentcolor;
+}
+
+.ratings {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(16px * var(--s));
+  width: min(calc(608px * var(--s)), 100%);
+  margin-right: 8px;
+}
+
+.rate {
+  --focus-shadow: 4px;
+
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: center;
+  justify-content: center;
+  height: calc(78px * var(--s));
+  padding: 0;
+  font-family: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  border: 4px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.rate:active {
+  box-shadow: none;
+  transform: translate(4px, 4px);
+}
+
+.rateNumber {
+  position: absolute;
+  top: 3px;
+  left: 7px;
+  font-size: 12px;
+}
+
+.rateName {
+  font-size: calc(18px * var(--s));
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.rateWhen {
+  font-size: calc(12px * var(--s));
+  letter-spacing: 1px;
+}
+
+.again {
+  background: var(--rival);
+}
+
+.hard {
+  background: var(--line);
+}
+
+.good {
+  background: var(--player);
+}
+
+.easy {
+  background: var(--accent);
+}
+
+/* ---------- The session end ---------- */
+
+.end {
+  --btn-ink: var(--ink);
+  --btn-edge: var(--ink);
+
+  display: flex;
+  flex-direction: column;
+  gap: calc(16px * var(--s));
+  width: min(calc(620px * var(--s)), 100%);
+  padding: calc(24px * var(--s)) calc(28px * var(--s));
+  margin-right: 8px;
+  color: var(--ink);
+  background: var(--board);
+  border: 4px solid var(--accent);
+  box-shadow: calc(8px * var(--s)) calc(8px * var(--s)) 0 var(--accent);
+}
+
+.endTitle {
+  margin: 0;
+  font-size: calc(15px * var(--s));
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.studied {
+  display: flex;
+  gap: calc(14px * var(--s));
+  align-items: baseline;
+}
+
+.studiedNumber {
+  font-size: calc(64px * var(--s));
+  font-weight: 700;
+  line-height: 1;
+}
+
+.studiedWords {
+  font-family: var(--font-words);
+  font-size: calc(20px * var(--s));
+}
+
+.bar {
+  display: flex;
+  height: 24px;
+  border: 3px solid var(--ink);
+}
+
+.barPart + .barPart {
+  border-left: 3px solid var(--ink);
+}
+
+.tallies {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.tally {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  background: #fff;
+  border: 3px solid var(--ink);
+}
+
+.tallyName {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: calc(13px * var(--s));
+  color: #4a4060;
+  letter-spacing: 1px;
+}
+
+.swatch {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--ink);
+}
+
+.tallyCount {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.endLine {
+  margin: 0;
+  font-family: var(--font-words);
+  font-size: calc(17px * var(--s));
+  line-height: 1.35;
+  color: #4a4060;
+}
+
+.endButtons {
+  display: flex;
+  gap: 12px;
+}
+
+@media (width <= 760px) {
+  .steps {
+    height: calc(8px * var(--s));
+  }
+
+  .stage {
+    gap: calc(18px * var(--s));
+    justify-content: flex-start;
+  }
+
+  .card {
+    min-height: calc(420px * var(--s));
+  }
+
+  .prompt {
+    font-size: calc(72px * var(--s));
+  }
+
+  .promptLong {
+    font-size: calc(40px * var(--s));
+  }
+
+  .answer {
+    font-size: calc(48px * var(--s));
+  }
+
+  .meaning {
+    font-size: calc(34px * var(--s));
+  }
+
+  .others {
+    font-size: calc(19px * var(--s));
+  }
+
+  .hintDesk {
+    display: none;
+  }
+
+  .hintTouch {
+    display: block;
+  }
+
+  .flipKey {
+    display: none;
+  }
+
+  .ratings {
+    gap: 8px;
+  }
+
+  .rate {
+    height: calc(72px * var(--s));
+  }
+
+  .rateName {
+    font-size: calc(14px * var(--s));
+    letter-spacing: 1px;
+  }
+
+  .rateWhen {
+    font-size: calc(11px * var(--s));
+    letter-spacing: 0;
+  }
+
+  .end {
+    padding: calc(18px * var(--s));
+  }
+
+  .studiedNumber {
+    font-size: calc(48px * var(--s));
+  }
+
+  .tallies {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .endButtons {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rate:active {
+    transform: none;
+  }
+}

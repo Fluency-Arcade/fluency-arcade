@@ -850,12 +850,13 @@ export const en = {
     directionAria: "Swap direction, now {from} to {to}",
     wordbook: "WORDBOOK",
     sets: { due: "DUE", new: "NEW WORDS" },
-    dueNow: "cards due now",
+    dueNow: "{n, plural, one {card due now} other {cards due now}}",
     dueNone: "Nothing due right now",
     dueFresh:
       "No cards yet. Every word you study or play becomes a card, and comes back here when it's due.",
     tomorrow: "+{n} TOMORROW",
-    newCount: "words never answered",
+    newCount:
+      "{n, plural, one {word never answered} other {words never answered}}",
     newNone: "No new words at this difficulty",
     perSession: "{n} A SESSION",
     study: "STUDY",
