@@ -56,21 +56,21 @@
   height: calc(120px * var(--s));
 }
 
-/* SLOWER: says it again slower, a short row under REPLAY. */
+/* SLOWER: says it again slower, a short row under REPLAY in REPLAY's style. */
 .slower {
-  --focus-shadow: 4px;
+  --focus-shadow: 6px;
 
   flex-shrink: 0;
   width: 100%;
   min-height: calc(46px * var(--s));
   font-family: var(--font-ui);
-  font-size: calc(18px * var(--s));
+  font-size: calc(20px * var(--s));
   font-weight: 700;
   color: var(--ink);
   letter-spacing: 2px;
   background: var(--board);
   border: var(--border);
-  box-shadow: 4px 4px 0 var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
 }
 
 .slower:hover:not([aria-disabled="true"]) {
