@@ -87,7 +87,9 @@ test("STUDY opens study mode, which asks a guest to sign in", async ({
   await study.click();
   await expect(page).toHaveURL("/study");
   await expect(page.getByText(en.study.guestTitle)).toBeVisible();
-  await expect(page.getByText(en.study.signInToStudy)).toHaveCount(2);
+  await expect(
+    page.getByText(en.study.signInToStudy, { exact: true }),
+  ).toHaveCount(2);
   await expectSignInOffer(
     page,
     page.getByRole("main").getByRole("button", { name: en.account.signIn }),
