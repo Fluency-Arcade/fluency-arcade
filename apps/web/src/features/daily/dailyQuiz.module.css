@@ -32,11 +32,20 @@
   max-width: 100%;
 }
 
+/* Ink on the board's white, as on the learn screen's panel. */
 .say {
+  flex: none;
   width: 44px;
   height: 44px;
+  color: var(--ink);
   background: var(--board);
+  border-color: var(--ink);
   border-width: 4px;
+}
+
+.say:hover:not(:disabled) {
+  background: var(--track);
+  border-color: var(--ink);
 }
 
 .saying {

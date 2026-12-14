@@ -1,3 +1,4 @@
+import { dailyItemNumber } from "@fluency-arcade/core/features/daily/daily";
 import type { DuelState } from "@fluency-arcade/core/game/duel";
 import { useTranslations } from "next-intl";
 
@@ -10,14 +11,14 @@ import { SoundButton } from "../sound/SoundButton";
 
 import styles from "./game.module.css";
 
-/** The bar above a solo duel's board, controls only: BACK, Stik's slot and the sound button. The name is on the board's `NamePlate`. */
+/** The bar above a solo duel's board: BACK, a daily quiz's item count ("3 / 5", board Dl60A*), Stik's slot and the sound button. The name is on the board's `NamePlate`. */
 export function DuelModeBar({
   state,
   stik,
   onMenu,
 }: {
   /** A daily challenge's (`dailyTotal`) Stik stays on the ledge at game over, idle: DAILY DONE has no coach row (round 45, DdADoneDesk). */
-  state: Pick<DuelState, "phase" | "fxKey" | "dailyTotal">;
+  state: Pick<DuelState, "phase" | "fxKey" | "dailyTotal" | "rounds">;
   /** Stik's reaction (`stikReaction`); a Typing race run has no outcomes, so Stik idles. */
   stik: StikReaction;
   onMenu: () => void;
@@ -26,6 +27,8 @@ export function DuelModeBar({
 
   const over = state.phase === "gameOver";
   const stikStays = state.dailyTotal != null;
+  const count = state.dailyTotal != null &&
+    !over && { n: dailyItemNumber(state), total: state.dailyTotal };
 
   return (
     <div className={styles.modeBar}>
@@ -37,6 +40,14 @@ export function DuelModeBar({
         <ChevronIcon className={styles.backChevron} />
         {t("nav.back")}
       </Button>
+      {count && (
+        <span
+          className={styles.modeCount}
+          aria-label={t("daily.itemAria", count)}
+        >
+          {t("daily.itemCount", count)}
+        </span>
+      )}
       {/* Stik stands on the board's top edge, in a slot that keeps its room
           in the bar; at game over Stik leaves it for the coach row. */}
       <span className={styles.stikSlot}>

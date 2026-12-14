@@ -14,6 +14,7 @@ import type { LanguagePack } from "../../packs/types.ts";
 import {
   clockAhead,
   completedDay,
+  dailyItemNumber,
   dailySquares,
   dailyStatusOf,
   dayBefore,
@@ -355,6 +356,21 @@ describe("a daily duel", () => {
       "missed",
       "right",
     ]);
+  });
+  it("numbers the item being asked, or the one just answered while its band shows", () => {
+    assert.equal(dailyItemNumber(play(["rival", "you"], 4)), 3);
+    assert.equal(
+      dailyItemNumber(
+        duelReducer(play(["rival"], 3), {
+          type: "resolve",
+          loser: "you",
+          reason: "timeout",
+          at: 9,
+        }),
+      ),
+      2,
+    );
+    assert.equal(dailyItemNumber(play(["rival", "you", "rival"])), 3);
   });
   it("is still being played before the last item, and never sets a best", () => {
     const mid = play(["rival", "you"], 10);

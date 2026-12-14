@@ -79,6 +79,21 @@ export function dailySquares(
   });
 }
 
+/**
+ * The number of the daily item on screen, 1 to the set's size: the one
+ * being asked, or the one just answered while its band shows and at the end.
+ */
+export function dailyItemNumber(
+  state: Pick<DuelState, "dailyTotal" | "rounds" | "phase">,
+): number {
+  const asking = state.phase !== "resolving" && state.phase !== "gameOver";
+
+  return Math.min(
+    state.rounds.length + (asking ? 1 : 0),
+    state.dailyTotal ?? 0,
+  );
+}
+
 /** The parts of a sent duel that decide whether it is a valid daily run. */
 export interface DailyRunCheck {
   minigameId: string;
