@@ -6,7 +6,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { isPromptKind, promptKindsOf } from "./ids.ts";
+import { isPromptKind, keepsHistory, promptKindsOf } from "./ids.ts";
 
 describe("promptKindsOf", () => {
   it("asks Word Strike's one direction only", () => {
@@ -44,5 +44,13 @@ describe("isPromptKind", () => {
     for (const value of ["shouting", "", null, 3, ["gap"]]) {
       assert.equal(isPromptKind(value), false);
     }
+  });
+});
+
+describe("keepsHistory", () => {
+  it("keeps every minigame's rounds in word history but Numbers'", () => {
+    assert.equal(keepsHistory("listening"), true);
+    assert.equal(keepsHistory("typing-race"), true);
+    assert.equal(keepsHistory("numbers"), false);
   });
 });

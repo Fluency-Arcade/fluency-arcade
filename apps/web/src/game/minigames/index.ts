@@ -7,6 +7,7 @@ import { gapGuard } from "./gap-guard/GapGuard";
 import { listening } from "./listening/Listening";
 import { matchingPairs } from "./matching-pairs/MatchingPairs";
 import { multipleChoice } from "./multiple-choice/MultipleChoice";
+import { numbers } from "./numbers/Numbers";
 import { sentenceBuilding } from "./sentence-building/SentenceBuilding";
 import { typingRace } from "./typing-race/TypingRace";
 import { wordStrike } from "./word-strike/WordStrike";
@@ -19,8 +20,9 @@ export const MINIGAMES: AnyMinigame[] = [
   sentenceBuilding,
   matchingPairs,
   typingRace,
-  // Last, so its card, shown only once a voice is known, never moves another.
+  // Last, so their cards, shown only once a voice is known, never move another.
   listening,
+  numbers,
 ];
 
 export function getMinigame(id: string): AnyMinigame {

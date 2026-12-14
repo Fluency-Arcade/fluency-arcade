@@ -1,4 +1,4 @@
--- Multiplayer is removed (#766, ADR 0029): Versus and Arena games go, with what their rounds added.
+-- Multiplayer is removed (#766, ADR 0030): Versus and Arena games go, with what their rounds added.
 -- 1. The item stats those rounds touched are rebuilt from the solo rounds left in the round log
 --    (item_stat is rebuildable from it), counted as `totalsByItem` counts them, in the order played.
 --    A key with no rounds left is deleted.

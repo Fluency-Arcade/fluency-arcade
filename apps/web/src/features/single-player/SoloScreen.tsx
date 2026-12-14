@@ -1,6 +1,7 @@
 "use client";
 
 import type { BestRuns } from "@fluency-arcade/core/features/gauntlet/bestRuns";
+import { dealsInRuns } from "@fluency-arcade/core/features/gauntlet/gauntlet";
 import type { MissedLists } from "@fluency-arcade/core/features/study/missedLists";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import type { ReactNode } from "react";
@@ -64,7 +65,7 @@ function SoloView({
 }) {
   const { pack: shell, content: pack, account, openSignIn } = useMenuScreen();
   // Until the pack's content has loaded, every minigame is taken to have
-  // content; Listening waits for a voice that speaks the language.
+  // content; Listening and Numbers wait for a voice that speaks the language.
   const voices = useVoices();
   const minigames = singlePlayerCards(
     pack ? minigamesFor(pack) : MINIGAMES,
@@ -96,7 +97,9 @@ function SoloView({
         <Gauntlet
           key={duel.run}
           pack={pack}
-          games={minigames.filter(isRoundMinigame)}
+          games={minigames
+            .filter(isRoundMinigame)
+            .filter((m) => dealsInRuns(m.id))}
           mode={settings.gauntletMode}
           best={bestRuns?.[settings.gauntletMode] ?? null}
           onMenu={toMenu}

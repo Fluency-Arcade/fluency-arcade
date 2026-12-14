@@ -91,6 +91,12 @@ export const FUSE = {
     gauntletMs: { normal: 10_000, hard: 9_000 },
     floorMs: 5_000,
   },
+  // Hear it, then type four digits. The Gauntlet never deals Numbers; its fuses are kept only to fill the record.
+  numbers: {
+    soloStartMs: 12_000,
+    gauntletMs: { normal: 11_000, hard: 10_000 },
+    floorMs: 6_000,
+  },
 } as const satisfies Record<
   RoundMinigameId,
   {

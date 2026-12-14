@@ -9,12 +9,13 @@ import {
 } from "@fluency-arcade/core/features/sound/voices";
 import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
 
-const LISTENING_ID: MinigameId = "listening";
+/** The minigames whose prompts are spoken by the device's voice. */
+const SPOKEN: readonly MinigameId[] = ["listening", "numbers"];
 
 /**
- * The Single player cards: Listening, last in the registry, only once the
- * voices are known (`voices` is null until then) and one speaks the language,
- * so it never shows and then disappears, and no other card moves.
+ * The Single player cards: Listening and Numbers, last in the registry, only
+ * once the voices are known (`voices` is null until then) and one speaks the
+ * language, so they never show and then disappear, and no other card moves.
  */
 export function singlePlayerCards<M extends { id: string }>(
   minigames: readonly M[],
@@ -23,7 +24,7 @@ export function singlePlayerCards<M extends { id: string }>(
 ): M[] {
   const speaks = voices != null && voiceFor(voices, code) != null;
 
-  return minigames.filter((m) => m.id !== LISTENING_ID || speaks);
+  return minigames.filter((m) => speaks || !SPOKEN.some((id) => id === m.id));
 }
 
 /** The card the area opens on: the remembered one, or the first when it isn't there. */

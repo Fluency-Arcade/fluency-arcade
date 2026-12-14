@@ -1,6 +1,6 @@
 # Ably only on the live site; everything else uses a local stand-in
 
-Superseded (2026-12-14, #766) by ADR 0029: multiplayer was removed, so nothing uses Ably or the local stand-in any more.
+Superseded (2026-12-14, #766) by ADR 0030: multiplayer was removed, so nothing uses Ably or the local stand-in any more.
 
 Ably's free plan allows 500 monthly active users, and every client id that connects in a month counts as one. A seat's client id is `versus:<code>:<seat>`, so every Versus room counts two. In December 2026 the account reached 670: the browser tests on CI (Ably's key as a repository secret), local runs of them, development and every worker's demo recordings shared the account with real players, each room making two new client ids. Over the cap, Ably restricts the account, which would break live Versus for real players.
 

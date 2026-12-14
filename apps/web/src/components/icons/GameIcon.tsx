@@ -6,8 +6,11 @@ import type { CSSProperties } from "react";
  * pixels, the main shape, and a second shape in the accent colour (or, with
  * `hole`, cut out in the card's colour).
  */
+/** Numbers has no card that shows an icon (no Gauntlet tile, not on the MINIGAMES door), so none is drawn for it. */
+type IconGame = Exclude<MinigameId, "numbers">;
+
 const ICONS: Record<
-  MinigameId,
+  IconGame,
   { w: number; h: number; d: string; d2: string; hole?: true }
 > = {
   "word-strike": {
@@ -61,7 +64,7 @@ export function GameIcon({
   pick,
   className,
 }: {
-  pick: MinigameId;
+  pick: IconGame;
   className?: string;
 }) {
   const { w, h, d, d2, hole } = ICONS[pick];

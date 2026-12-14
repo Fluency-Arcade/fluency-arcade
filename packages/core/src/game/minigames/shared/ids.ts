@@ -15,9 +15,19 @@ export const MINIGAME_PROMPT_KINDS = {
   "typing-race": ["typing"],
   // Always hear the target word and pick its meaning: Word Strike's target → base kind, as Multiple choice counts.
   listening: ["toBase"],
+  // Number prompts are generated, not pack items: none is kept in word history.
+  numbers: [],
 } as const satisfies Record<string, readonly PromptKind[]>;
 
 export type MinigameId = keyof typeof MINIGAME_PROMPT_KINDS;
+
+/**
+ * Whether a duel of this minigame goes into word history (the round log, the
+ * Wordbook and stats): every one with prompt kinds. Numbers has none, as its
+ * number prompts are generated rather than pack items.
+ */
+export const keepsHistory = (minigame: MinigameId): boolean =>
+  MINIGAME_PROMPT_KINDS[minigame].length > 0;
 
 /** Whether a value read from the server is a prompt kind: one some minigame asks. */
 export const isPromptKind = (v: unknown): v is PromptKind =>
@@ -59,6 +69,8 @@ export function promptKindFor(
     // One way only; older duels also have matchToBase rounds.
     case "matching-pairs":
       return "matchToTarget";
+    case "numbers":
+      throw new Error("Numbers asks number prompts, which have no prompt kind");
 
     default: {
       const unhandled: never = minigame;

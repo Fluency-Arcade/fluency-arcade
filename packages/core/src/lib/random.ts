@@ -162,7 +162,7 @@ export function dueRankOf<T>(
  * `crypto` can be seeded, and these few lines give every player the same
  * daily order without a dependency.
  */
-function seededRandom(seed: string): () => number {
+export function seededRandom(seed: string): () => number {
   let h = 0x811c9dc5;
 
   for (let i = 0; i < seed.length; i++) {

@@ -9,7 +9,10 @@ import {
   type DueCard,
   dueIdsOf,
 } from "@fluency-arcade/core/game/fsrs/dueCards";
-import { promptKindsOf } from "@fluency-arcade/core/game/minigames/shared/ids";
+import {
+  keepsHistory,
+  promptKindsOf,
+} from "@fluency-arcade/core/game/minigames/shared/ids";
 import type {
   MinigameOptions,
   RoundDraw,
@@ -85,7 +88,9 @@ export function useDuel(
   // the draw works them in early (ADR 0027). Null for a guest.
   const dueRef = useRef<string[] | null>(null);
   const { direction } = opts;
-  const drawsDue = !practising && !daily;
+  // Numbers keeps no word history: no due or missed items, and nothing is sent.
+  const keeps = keepsHistory(minigame.id);
+  const drawsDue = !practising && !daily && keeps;
 
   /** Keeps the due items read, and works them into the draw under way. */
   const workInDue = (cards: DueCard[] | null) => {
@@ -125,6 +130,10 @@ export function useDuel(
   // Items last missed in this prompt kind, for comebacks (accounts only).
   // Play again carries the list on from the duel's rounds instead of reloading.
   useEffect(() => {
+    if (!keeps) {
+      return;
+    }
+
     let live = true;
     // A minigame that picks its direction per round works in what was missed either way.
     const load = async () => {
@@ -149,7 +158,7 @@ export function useDuel(
     return () => {
       live = false;
     };
-  }, [pack.meta.id, minigame, direction]);
+  }, [pack.meta.id, minigame, direction, keeps]);
 
   useEffect(() => {
     // Every solo score is offered; progress sends it if it may be a new best.
@@ -270,7 +279,7 @@ export function useDuel(
 
   // GO: a fresh draw order and duel id, and the first round.
   const begin = () => {
-    duelIdRef.current = newDuelId();
+    duelIdRef.current = keeps ? newDuelId() : null;
     setSettled(false);
     drawRef.current = startDraw();
     dispatch({

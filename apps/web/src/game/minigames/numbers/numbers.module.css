@@ -1,0 +1,261 @@
+/*
+ * Numbers' board (design round 57, board D, centre stage): the kind and its
+ * question, REPLAY, the fuse and the answer boxes in one centred column. The
+ * boxes keep one size in every state; only their colours change.
+ */
+
+.play {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: calc(20px * var(--s));
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: calc(20px * var(--s)) calc(24px * var(--s));
+  text-align: center;
+}
+
+.ask {
+  display: flex;
+  gap: calc(12px * var(--s));
+  align-items: center;
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: calc(28px * var(--s));
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 1px;
+}
+
+.kind {
+  padding: calc(4px * var(--s)) calc(10px * var(--s));
+  font-size: calc(14px * var(--s));
+  letter-spacing: 3px;
+  background: var(--accent);
+}
+
+.replay {
+  --focus-shadow: 6px;
+
+  display: flex;
+  flex-shrink: 0;
+  gap: calc(14px * var(--s));
+  align-items: center;
+  justify-content: center;
+  width: calc(280px * var(--s));
+  height: calc(96px * var(--s));
+  font-family: var(--font-ui);
+  font-size: calc(24px * var(--s));
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 2px;
+  background: var(--board);
+  border: var(--border);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.replay:hover:not([aria-disabled="true"]) {
+  background: var(--track);
+}
+
+/* While the time or date is being said. */
+.replay.saying {
+  background: var(--accent);
+}
+
+.speaker {
+  flex-shrink: 0;
+  width: calc(64px * var(--s));
+  height: calc(64px * var(--s));
+}
+
+/* No voice for the language: the words, written where the speaker was. */
+.written {
+  font-family: var(--font-words);
+  font-size: calc(24px * var(--s));
+  line-height: 1.1;
+}
+
+.fuse {
+  flex-shrink: 0;
+  width: min(calc(520px * var(--s)), 100%);
+  height: calc(12px * var(--s));
+  margin: 0;
+}
+
+.answer {
+  position: relative;
+}
+
+/* The one input sits over the boxes, unseen: the boxes are its display. */
+.field {
+  --focus-border: 0px;
+
+  position: relative;
+  display: flex;
+}
+
+.field .input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  font-size: 16px;
+  color: transparent;
+  cursor: text;
+  caret-color: transparent;
+  background: transparent;
+  border: 0;
+  opacity: 0;
+}
+
+.cells {
+  display: flex;
+  gap: calc(10px * var(--s));
+  align-items: center;
+  pointer-events: none;
+}
+
+.cell {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(76px * var(--s));
+  height: calc(104px * var(--s));
+  font-family: var(--font-ui);
+  font-size: calc(60px * var(--s));
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--board);
+  border: var(--border);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+/* The box the next digit goes in. */
+.cell.next {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.separator {
+  width: calc(30px * var(--s));
+  font-family: var(--font-ui);
+  font-size: calc(60px * var(--s));
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.right .cell {
+  background: var(--player);
+}
+
+.wrong .cell {
+  background: var(--rival);
+}
+
+/* The card's preview and the how-to's step: a speaker over 03:45 in boxes. */
+.pvSpeaker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(calc(80px * var(--s)), 34cqh);
+  height: min(calc(80px * var(--s)), 34cqh);
+  color: var(--ink);
+  background: var(--board);
+  border: var(--border);
+}
+
+.pvSpeakerIcon {
+  width: 58%;
+  height: 58%;
+}
+
+.pvBoxes,
+.stepBoxes {
+  display: flex;
+  gap: calc(4px * var(--s));
+  align-items: center;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.pvBoxes {
+  font-size: min(calc(26px * var(--s)), 14cqh);
+}
+
+.stepBoxes {
+  gap: calc(2px * var(--s));
+  font-size: calc(10px * var(--s));
+}
+
+.stepBoxes > span {
+  border-width: 2px;
+}
+
+.pvBoxes > span,
+.stepBoxes > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.4em;
+  height: 1.8em;
+  background: var(--board);
+  border: 3px solid var(--ink);
+}
+
+.stepSpeaker {
+  width: calc(26px * var(--s));
+  height: calc(26px * var(--s));
+  color: var(--ink);
+}
+
+@media (width < 600px) {
+  .play {
+    gap: calc(16px * var(--s));
+    padding: calc(14px * var(--s)) calc(12px * var(--s));
+  }
+
+  .ask {
+    font-size: calc(18px * var(--s));
+  }
+
+  .replay {
+    width: calc(200px * var(--s));
+    height: calc(72px * var(--s));
+    font-size: calc(18px * var(--s));
+  }
+
+  .speaker {
+    width: calc(40px * var(--s));
+    height: calc(40px * var(--s));
+  }
+
+  .fuse {
+    width: min(calc(300px * var(--s)), 100%);
+  }
+
+  .cells {
+    gap: calc(6px * var(--s));
+  }
+
+  .cell {
+    width: calc(46px * var(--s));
+    height: calc(64px * var(--s));
+    font-size: calc(34px * var(--s));
+  }
+
+  .separator {
+    width: calc(18px * var(--s));
+    font-size: calc(34px * var(--s));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .replay {
+    transition: none;
+  }
+}

@@ -10,7 +10,7 @@ import type { Round, RoundRules } from "./types.ts";
  * matching forgives typing, and Gap Guard's options often differ only by an
  * accent. Anything typed or built is matched by the pack's settings.
  */
-function isRightAnswer(
+export function isRightAnswer(
   pack: LanguagePack,
   round: Round,
   given: string,

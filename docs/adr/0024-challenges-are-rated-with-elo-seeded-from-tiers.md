@@ -1,6 +1,6 @@
 # Challenges are rated with Elo, seeded from tiers
 
-Superseded in part (2026-12-14, #766) by ADR 0029: Arena and Versus were removed, so every round now moves a challenge rating against a player rated 1200. The rest still stands.
+Superseded in part (2026-12-14, #766) by ADR 0030: Arena and Versus were removed, so every round now moves a challenge rating against a player rated 1200. The rest still stands.
 
 Arena (#418) will match players across language packs, so a hard Korean word has to count the same as a hard Spanish word. Tiers (ADR 0009) only say 1, 2 or 3, set by hand from each pack's own source, and say nothing about how players really do. So every **challenge** (an item and prompt kind, the key item stats already use) gets a **challenge rating** per pack, the way chess sites rate puzzles: the challenge "plays" each player who answers it.
 
