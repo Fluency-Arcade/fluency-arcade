@@ -150,8 +150,9 @@ test("Listening", async ({ page }) => {
 });
 
 /**
- * The digits of the time or date said last: Spanish says a time 15:45 and a
- * date "14 de diciembre", which is typed day then month, 1412.
+ * The digits of the prompt said last: Spanish says a time 15:45, a date
+ * "14 de diciembre", typed day then month, 1412, a sum "7 más 5" or
+ * "12 menos 5", and a price "45 €".
  */
 async function numberDigits(page: Page): Promise<string> {
   const said = await page.evaluate(() =>
@@ -164,6 +165,18 @@ async function numberDigits(page: Page): Promise<string> {
 
   if (time) {
     return pad(Number(time[1])) + time[2];
+  }
+
+  const sum = /^(\d+) (más|menos) (\d+)$/.exec(said);
+
+  if (sum) {
+    const [, a, op, b] = sum;
+
+    return String(Number(a) + (op === "más" ? 1 : -1) * Number(b));
+  }
+
+  if (said.endsWith("€")) {
+    return said.replace(/\D/g, "");
   }
 
   const months = Array.from({ length: 12 }, (_, i) =>
@@ -186,7 +199,7 @@ test("Numbers", async ({ page }) => {
   await expect(band(page, en.numbers.right)).toBeVisible();
   await expect(stageBar(page, 1)).toBeVisible();
 
-  // No time or date is written 99:99.
+  // No time or date is written 99:99, no sum makes 9999 and no price in euros costs it.
   await expect(boxes).toBeEditable();
   await boxes.fill("9999");
   await boxes.press("Enter");
