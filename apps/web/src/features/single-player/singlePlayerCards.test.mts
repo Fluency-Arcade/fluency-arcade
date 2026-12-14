@@ -21,23 +21,24 @@ describe("singlePlayerCards", () => {
     { id: "word-strike" },
     { id: "multiple-choice" },
     { id: "listening" },
+    { id: "numbers" },
   ];
 
-  it("keeps Listening, last, when the pack's language has a voice", () => {
+  it("keeps Listening and Numbers, last, when the pack's language has a voice", () => {
     assert.deepEqual(
       singlePlayerCards(minigames, [voice("es-ES")], "es").map((m) => m.id),
-      ["word-strike", "multiple-choice", "listening"],
+      ["word-strike", "multiple-choice", "listening", "numbers"],
     );
   });
 
-  it("leaves Listening out while the voices are not known yet", () => {
+  it("leaves Listening and Numbers out while the voices are not known yet", () => {
     assert.deepEqual(
       singlePlayerCards(minigames, null, "es").map((m) => m.id),
       ["word-strike", "multiple-choice"],
     );
   });
 
-  it("leaves Listening out when no voice speaks the language", () => {
+  it("leaves Listening and Numbers out when no voice speaks the language", () => {
     assert.deepEqual(
       singlePlayerCards(minigames, [voice("en-US")], "ko").map((m) => m.id),
       ["word-strike", "multiple-choice"],

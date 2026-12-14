@@ -77,11 +77,11 @@ export interface DifficultySample {
 }
 
 /**
- * The minigames the page shows. Not Listening: it needs a voice on the
- * player's device, which a page built on the server can't know. Not Typing
- * race either, which has no board for this page yet.
+ * The minigames the page shows. Not Listening or Numbers: they need a voice
+ * on the player's device, which a page built on the server can't know. Not
+ * Typing race either, which has no board for this page yet.
  */
-type CardId = Exclude<MinigameId, "listening" | "typing-race">;
+type CardId = Exclude<MinigameId, "listening" | "numbers" | "typing-race">;
 
 /** The minigame cards' order, as on the agreed board: the word games, then the sentence ones. */
 const CARD_ORDER: readonly CardId[] = [

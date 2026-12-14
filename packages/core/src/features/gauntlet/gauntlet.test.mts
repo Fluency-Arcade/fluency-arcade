@@ -17,6 +17,7 @@ import type {
 } from "../../game/types.ts";
 import type { LanguagePack } from "../../packs/types.ts";
 import {
+  dealsInRuns,
   difficultyAt,
   gauntletHearts,
   ladderAt,
@@ -120,6 +121,18 @@ describe("offersGauntlet", () => {
 
   it("never counts Typing race, which a run never deals", () => {
     assert.equal(offersGauntlet(["word-strike", "typing-race"]), false);
+  });
+
+  it("never counts Numbers, whose prompts aren't pack items", () => {
+    assert.equal(offersGauntlet(["word-strike", "numbers"]), false);
+  });
+});
+
+describe("dealsInRuns", () => {
+  it("deals every round minigame but Numbers", () => {
+    assert.equal(dealsInRuns("listening"), true);
+    assert.equal(dealsInRuns("numbers"), false);
+    assert.equal(dealsInRuns("typing-race"), false);
   });
 });
 

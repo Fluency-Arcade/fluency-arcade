@@ -1,6 +1,7 @@
 "use client";
 
 import type { BestRuns } from "@fluency-arcade/core/features/gauntlet/bestRuns";
+import { dealsInRuns } from "@fluency-arcade/core/features/gauntlet/gauntlet";
 import type { MissedLists } from "@fluency-arcade/core/features/study/missedLists";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import type { ReactNode } from "react";
@@ -96,7 +97,9 @@ function SoloView({
         <Gauntlet
           key={duel.run}
           pack={pack}
-          games={minigames.filter(isRoundMinigame)}
+          games={minigames
+            .filter(isRoundMinigame)
+            .filter((m) => dealsInRuns(m.id))}
           mode={settings.gauntletMode}
           best={bestRuns?.[settings.gauntletMode] ?? null}
           onMenu={toMenu}

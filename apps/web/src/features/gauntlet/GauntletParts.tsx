@@ -41,7 +41,7 @@ export function GameTiles({
   games,
   className,
 }: {
-  games: readonly RoundMinigameId[];
+  games: readonly Exclude<RoundMinigameId, "numbers">[];
   className?: string;
 }) {
   return games.map((game) => (
