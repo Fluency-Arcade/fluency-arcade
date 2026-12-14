@@ -3,6 +3,7 @@
  * the checks `pnpm check:packs` runs on it beyond its shape (`scenesSchema`).
  * Pure, so the tests share them.
  */
+import { STORY_LISTEN } from "../../config/game.ts";
 import type { Item, Scene, SceneLine } from "../../packs/types.ts";
 
 /** One item a line uses, as the line says it: its form, or the item's target word. */
@@ -19,6 +20,10 @@ export const sceneWordIds = (scene: Scene): string[] => [
 /** The lines the player plays, in order. */
 export const youLines = (scene: Scene): SceneLine[] =>
   scene.lines.filter((l) => l.speaker === "you");
+
+/** How long LISTEN waits for a line to be said before going on, when the browser never says it ended. */
+export const sayingMaxMs = (text: string): number =>
+  STORY_LISTEN.sayingMaxMs + text.length * STORY_LISTEN.perCharMs;
 
 /**
  * What is wrong with a pack's scenes: ids used once, every tagged item real

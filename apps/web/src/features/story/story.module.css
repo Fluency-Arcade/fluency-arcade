@@ -15,6 +15,18 @@
   height: calc(12px * var(--s));
 }
 
+.arrow {
+  flex: none;
+  width: calc(8px * var(--s));
+  height: calc(14px * var(--s));
+}
+
+.pauseGlyph {
+  display: block;
+  width: calc(12px * var(--s));
+  height: calc(14px * var(--s));
+}
+
 /* ---------- The scene list (St57BScenes) ---------- */
 
 .notice {
@@ -415,5 +427,103 @@
   .play {
     flex-direction: column;
     align-items: stretch;
+  }
+}
+
+/* ---------- WORDS (St57BWords) ---------- */
+
+.words {
+  gap: calc(14px * var(--s));
+}
+
+.wordsTitle {
+  padding-bottom: calc(12px * var(--s));
+  margin: 0;
+  font-size: calc(18px * var(--s));
+  letter-spacing: 3px;
+  border-bottom: 4px solid var(--ink);
+}
+
+.wordCards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.wordCard {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: calc(126px * var(--s));
+  padding: calc(12px * var(--s)) calc(14px * var(--s));
+  background: #fff;
+  border: 3px solid var(--line);
+}
+
+.wordTarget {
+  padding-right: calc(44px * var(--s));
+  font-family: var(--font-words);
+  font-size: calc(28px * var(--s));
+  line-height: 1.15;
+}
+
+.wordBase {
+  font-family: var(--font-words);
+  font-size: calc(16px * var(--s));
+}
+
+.wordNote {
+  font-size: calc(11px * var(--s));
+  line-height: 1.4;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.wordSay {
+  --btn-ink: var(--ink);
+  --btn-edge: var(--ink);
+
+  position: absolute;
+  top: calc(10px * var(--s));
+  right: calc(10px * var(--s));
+}
+
+/* The speaker's waves in the darker teal, on white. */
+.wordSayIcon {
+  --accent: #1e9c8a;
+
+  width: calc(20px * var(--s));
+  height: calc(16px * var(--s));
+}
+
+.wordsFoot {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.nextStudy {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 calc(18px * var(--s));
+}
+
+@media (width < 900px) {
+  .wordCards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wordCard {
+    min-height: calc(100px * var(--s));
+  }
+
+  .wordTarget {
+    font-size: calc(22px * var(--s));
   }
 }

@@ -8,7 +8,12 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import type { Item, Scene } from "../../packs/types.ts";
-import { sceneProblems, sceneWordIds, youLines } from "./scenes.ts";
+import {
+  sayingMaxMs,
+  sceneProblems,
+  sceneWordIds,
+  youLines,
+} from "./scenes.ts";
 
 const word = (id: string, target: string): Item => ({
   id,
@@ -117,5 +122,12 @@ describe("sceneProblems", () => {
     assert.deepEqual(sceneProblems([scene], ITEMS), [
       "scenes.json cafe line 1: 주다 is not in the line",
     ]);
+  });
+});
+
+describe("sayingMaxMs", () => {
+  it("waits longer for a longer line, from a floor", () => {
+    assert.equal(sayingMaxMs(""), 1500);
+    assert.equal(sayingMaxMs("커피 주세요."), 1500 + 7 * 150);
   });
 });

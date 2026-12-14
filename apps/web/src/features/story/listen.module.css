@@ -1,0 +1,92 @@
+/* LISTEN (design canvas round 57, option B; source board St57BListen). */
+
+.board {
+  --btn-ink: var(--ink);
+  --btn-edge: var(--ink);
+
+  padding: 0 calc(28px * var(--s));
+}
+
+.squares {
+  margin-top: calc(44px * var(--s));
+}
+
+.thread {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: calc(14px * var(--s));
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: calc(16px * var(--s)) 0;
+  text-align: center;
+}
+
+.line {
+  margin: 0;
+  font-family: var(--font-words);
+  font-size: clamp(calc(32px * var(--s)), 6vw, calc(56px * var(--s)));
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.base {
+  margin: 0;
+  font-family: var(--font-words);
+  font-size: calc(20px * var(--s));
+  color: #4a4060;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  margin-top: calc(8px * var(--s));
+}
+
+.replay,
+.pause {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  height: calc(64px * var(--s));
+  padding: 0 calc(24px * var(--s));
+}
+
+/* The speaker's waves in ink, on the yellow button. */
+.replayIcon {
+  --accent: var(--ink);
+
+  width: calc(30px * var(--s));
+  height: calc(24px * var(--s));
+}
+
+.nav {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: calc(14px * var(--s)) 0;
+  border-top: 4px solid var(--track);
+}
+
+.lineOf {
+  flex: 1;
+  font-size: calc(13px * var(--s));
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 2px;
+}
+
+.navButton {
+  gap: 8px;
+}
+
+@media (width < 600px) {
+  .board {
+    padding-inline: calc(16px * var(--s));
+  }
+
+  .navLabel {
+    display: none;
+  }
+}
