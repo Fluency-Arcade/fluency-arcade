@@ -4,7 +4,7 @@ import { voiceFor } from "@fluency-arcade/core/features/sound/voices";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
-import { HubCard } from "../hub/HubCard";
+import { HubCard, HubCardFace } from "../hub/HubCard";
 import { useVoices } from "../sound/useVoices";
 
 import n from "../../components/nav.module.css";
@@ -20,9 +20,11 @@ export type StoryHub = {
 
 /**
  * STORY, first on the hub (board St57AHub): "2 of 5 scenes cleared", or
- * "First scene free" for a guest. Like Listening's card it shows only once
+ * "First scene free" for a guest. Like Listening's card it opens only once
  * the browser's voices are known and one speaks the language, as the scenes
- * are spoken; with none it never shows.
+ * are spoken; with none it never shows. Until they are known it holds its
+ * place, a still card with an empty line, so the cards after it don't move
+ * along when it arrives.
  */
 export function StoryHubCard({
   story,
@@ -34,7 +36,18 @@ export function StoryHubCard({
   const t = useTranslations();
   const voices = useVoices();
 
-  if (!voices || !voiceFor(voices, story.lang)) {
+  if (!voices) {
+    return (
+      <div
+        className={`${n.card} ${n.cardStory} ${n.cardIdle}`}
+        aria-hidden="true"
+      >
+        <HubCardFace icon={icon} name={t("nav.story")} line={"\u00a0"} />
+      </div>
+    );
+  }
+
+  if (!voiceFor(voices, story.lang)) {
     return null;
   }
 
