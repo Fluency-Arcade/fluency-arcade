@@ -82,6 +82,8 @@ export interface Round {
   edges?: { start: string; end: string };
   /** Sentence building: the tiles join without spaces (the gap's sentence lists its `tiles`). */
   joined?: true;
+  /** The daily challenge: the kind of item asked, labelled PHRASE or WORD over the prompt. */
+  itemKind?: "phrase" | "word";
   /** Listening: the prompt is spoken, never written, until the round is over, and the fuse waits until it has been said once. */
   spoken?: boolean;
   /** The minigame whose fuse this round plays at, where it isn't its duel's: Listening's sentences play at Sentence building's. */

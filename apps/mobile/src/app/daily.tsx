@@ -1,7 +1,5 @@
-import {
-  type DailyStatus,
-  dailyWords,
-} from "@fluency-arcade/core/features/daily/daily";
+import type { DailyStatus } from "@fluency-arcade/core/features/daily/daily";
+import { dailyItems } from "@fluency-arcade/core/features/daily/dailySet";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useQuery } from "@tanstack/react-query";
@@ -60,7 +58,7 @@ function DailyRun({
   // The status as it stood on arrival, whatever is read after.
   const [{ day, doneToday }] = useState(arrival);
 
-  if (doneToday || dailyWords(pack, day).length === 0) {
+  if (doneToday || dailyItems(pack, day).length === 0) {
     return <Redirect href="/" />;
   }
 

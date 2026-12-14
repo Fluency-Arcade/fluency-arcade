@@ -289,7 +289,10 @@ export const HISTORY_LIMITS = {
 } as const;
 
 /** Items in each pack's daily challenge: the same list for every player on a UTC day. */
-export const DAILY_ITEMS = 10;
+export const DAILY_ITEMS = 5;
+
+/** The daily challenge's mix: phrases first, then everyday words; a pack short of either fills up with Normal-tier words. */
+export const DAILY_MIX = { phrases: 3, everyday: 2 } as const;
 
 /** Stik the stats coach: the hub tip's window, and the coach bubble's timings (design round 33). */
 export const COACH = {

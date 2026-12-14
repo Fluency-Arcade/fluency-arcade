@@ -321,6 +321,29 @@ export const en = {
     /** A run that asked every item but ended after the day changed. */
     dayChanged:
       "The day changed before you finished, so this run didn't count.",
+    /** The learn screen (round 60, option A): today's items before the quiz. */
+    learn: {
+      title: "TODAY'S {n}",
+      /** How many of each kind are in today's set, joined with " · " and then the day. */
+      phrases: "{n, plural, one {# phrase} other {# phrases}}",
+      words: "{n, plural, one {# word} other {# words}}",
+      /** The streak in the top bar; on a phone just its number. */
+      streak: "{n} DAY STREAK",
+      streakAria: "{n} day streak",
+      playAll: "PLAY ALL",
+      listAria: "Today's phrases and words",
+      /** A row's speaker button. */
+      sayAria: "Say {text}",
+      then: "Then a quick quiz: pick what each one means.",
+      startQuiz: "START QUIZ",
+      loading: "Loading today's items",
+    },
+    /** The tag on a learn screen row and over a quiz round's prompt. */
+    kind: { phrase: "PHRASE", word: "WORD" },
+    /** The quiz round's speaker beside the prompt. */
+    hearAgain: "Hear it again",
+    /** The quiz's four meanings. */
+    choicesAria: "Pick what it means",
   },
   /**
    * Stik the stats coach: the hub and game over tips and their buttons.

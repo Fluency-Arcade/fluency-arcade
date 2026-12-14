@@ -1,7 +1,7 @@
 import {
   dailyDraw,
-  dailyWords,
-} from "@fluency-arcade/core/features/daily/daily";
+  dailyItems,
+} from "@fluency-arcade/core/features/daily/dailySet";
 import { keepOnly } from "@fluency-arcade/core/features/wordbook/wordbookFilter";
 import { answered } from "@fluency-arcade/core/game/answer";
 import { duelReducer, initialDuel } from "@fluency-arcade/core/game/duel";
@@ -46,7 +46,7 @@ export function useSoloDuel(
   const [state, dispatch] = useReducer(duelReducer, undefined, () => ({
     ...initialDuel(rules.sampleRound(pack, opts), {
       minigame: rules.id,
-      dailyTotal: daily && dailyWords(pack, daily.day).length,
+      dailyTotal: daily && dailyItems(pack, daily.day).length,
       practice: practice != null,
     }),
     lastMissed: practice && [...practice],

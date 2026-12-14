@@ -143,7 +143,7 @@ function isValidRound(
 /** The parts of a duel the daily checks look at; a daily challenge is always a minigame's. */
 const runOf = (d: DuelRecord, minigameId: MinigameId) => ({
   minigameId,
-  direction: d.direction,
+  promptKinds: d.rounds.map((r) => r.promptKind),
   itemIds: d.rounds.map((r) => r.itemId),
 });
 

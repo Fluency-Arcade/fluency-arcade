@@ -1,4 +1,4 @@
-import { DAILY_OPTS } from "@fluency-arcade/core/features/daily/daily";
+import { DAILY_OPTS } from "@fluency-arcade/core/features/daily/dailySet";
 import { wordStrikeRules } from "@fluency-arcade/core/game/minigames/word-strike/wordStrikeRounds";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useQuery } from "@tanstack/react-query";
