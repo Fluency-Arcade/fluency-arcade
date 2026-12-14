@@ -1,6 +1,6 @@
 /**
- * Unit tests for the Single player area's cards: Listening only with a voice,
- * and the card it opens on.
+ * Unit tests for the Single player area's cards: only the real games,
+ * Listening only with a voice, and the card it opens on.
  *
  *   pnpm test
  */
@@ -19,29 +19,42 @@ const voice = (lang: string) => ({ lang, localService: true, name: lang });
 describe("singlePlayerCards", () => {
   const minigames = [
     { id: "word-strike" },
+    { id: "gap-guard" },
     { id: "multiple-choice" },
+    { id: "sentence-building" },
+    { id: "matching-pairs" },
+    { id: "typing-race" },
     { id: "listening" },
     { id: "numbers" },
   ];
 
-  it("keeps Listening and Numbers, last, when the pack's language has a voice", () => {
+  it("lists only the real games, Listening and Numbers last, when the pack's language has a voice", () => {
     assert.deepEqual(
       singlePlayerCards(minigames, [voice("es-ES")], "es").map((m) => m.id),
-      ["word-strike", "multiple-choice", "listening", "numbers"],
+      ["typing-race", "listening", "numbers"],
     );
   });
 
   it("leaves Listening and Numbers out while the voices are not known yet", () => {
     assert.deepEqual(
       singlePlayerCards(minigames, null, "es").map((m) => m.id),
-      ["word-strike", "multiple-choice"],
+      ["typing-race"],
     );
   });
 
   it("leaves Listening and Numbers out when no voice speaks the language", () => {
     assert.deepEqual(
       singlePlayerCards(minigames, [voice("en-US")], "ko").map((m) => m.id),
-      ["word-strike", "multiple-choice"],
+      ["typing-race"],
+    );
+  });
+
+  it("leaves a game out that the pack has no content for", () => {
+    assert.deepEqual(
+      singlePlayerCards([{ id: "listening" }], [voice("es-ES")], "es").map(
+        (m) => m.id,
+      ),
+      ["listening"],
     );
   });
 });
@@ -55,6 +68,16 @@ describe("activeCardIndex", () => {
 
   it("opens on the first card when the remembered one is not there (Listening with no voice)", () => {
     assert.equal(activeCardIndex(cards, "listening"), 0);
+  });
+
+  it("opens on the first card for a game that is off the list (a hub tip's Word Strike)", () => {
+    assert.equal(
+      activeCardIndex(
+        [{ id: "typing-race" }, { id: "listening" }],
+        "word-strike",
+      ),
+      0,
+    );
   });
 });
 
