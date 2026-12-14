@@ -3,8 +3,8 @@
 /*
  * The account reads a screen makes after the player acts, with no page
  * render to carry them: at a duel's start and game over, in the practice
- * chooser and on the Wordbook's Anki export, and the word note game over's
- * coach adds (pack content, for guests too). Every first-render read lives in
+ * chooser, on the Wordbook's Anki export and on STUDY in study mode, and the
+ * word note game over's coach adds (pack content, for guests too). Every first-render read lives in
  * `src/server/data/` and comes from the page's Suspense hole instead. Each of
  * these is a public endpoint, so it reads the session itself and returns
  * only the caller's own data.
@@ -23,6 +23,10 @@ import { readDailyStatus } from "../features/daily/server/data/daily";
 import { readDueCards } from "../features/study/server/data/due";
 import { readMissedLists } from "../features/study/server/data/missed";
 import { missedListsFor } from "../features/study/server/missedListsFor";
+import {
+  readStudyDeal,
+  type StudyCard,
+} from "../features/study/server/studyDeal";
 import { readWordbookGroups } from "../features/wordbook/server/wordbookGroups";
 import { currentUserId } from "./auth";
 
@@ -107,4 +111,17 @@ export async function loadWordbookAll(
   const { groups } = await readWordbookGroups(userId, packId, "all");
 
   return LABELS.flatMap((label) => groups[label]);
+}
+
+/**
+ * A flashcard session's cards for the signed-in account (`readStudyDeal`),
+ * dealt when the player presses STUDY or STUDY MORE, after any session still
+ * being sent is in. Null for a guest or a request that doesn't read.
+ */
+export async function loadStudyDeal(
+  input: unknown,
+): Promise<StudyCard[] | null> {
+  const userId = await currentUserId();
+
+  return userId ? readStudyDeal(userId, input) : null;
 }

@@ -134,6 +134,12 @@
   box-shadow: 3px 3px 0 var(--ink);
 }
 
+/* A sum's or a price's one box: the same width whatever the answer. */
+.open {
+  width: calc(420px * var(--s));
+  letter-spacing: 4px;
+}
+
 /* The box the next digit goes in. */
 .cell.next {
   border-color: var(--accent);
@@ -251,6 +257,10 @@
   .separator {
     width: calc(18px * var(--s));
     font-size: calc(34px * var(--s));
+  }
+
+  .open {
+    width: calc(240px * var(--s));
   }
 }
 

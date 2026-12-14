@@ -1,14 +1,18 @@
-import { wayOf } from "../../game/minigames/shared/ids.ts";
+import { FLASHCARDS_ID } from "../../config/game.ts";
+import { MINIGAME_PROMPT_KINDS } from "../../game/minigames/shared/ids.ts";
 import type { PromptKind } from "../../game/types.ts";
 import type { LanguagePack } from "../../packs/types.ts";
 
-/** A Wordbook tab's game filter: every game, or one minigame (Word Strike covers both directions). */
-export const GAMES = ["all", "word-strike", "gap", "match", "typing"] as const;
+/** A Wordbook tab's game filter: every game, one minigame (Word Strike covers both directions), or study mode's flashcards. */
+export const GAMES = [
+  "all",
+  "word-strike",
+  "gap",
+  "match",
+  "typing",
+  "flashcards",
+] as const;
 export type GameFilter = (typeof GAMES)[number];
-
-/** Whether a prompt kind belongs to the game. */
-const inGame = (kind: PromptKind, game: Exclude<GameFilter, "all">): boolean =>
-  wayOf(kind).minigame === GAME_MINIGAME[game];
 
 export const GAME_MINIGAME = {
   "word-strike": "word-strike",
@@ -16,6 +20,19 @@ export const GAME_MINIGAME = {
   match: "matching-pairs",
   typing: "typing-race",
 } as const;
+
+/** The prompt kinds each game asks; flashcards ask Word Strike's, so they share its cards. */
+const GAME_KINDS: Record<Exclude<GameFilter, "all">, readonly PromptKind[]> = {
+  "word-strike": MINIGAME_PROMPT_KINDS["word-strike"],
+  gap: MINIGAME_PROMPT_KINDS["gap-guard"],
+  match: MINIGAME_PROMPT_KINDS["matching-pairs"],
+  typing: MINIGAME_PROMPT_KINDS["typing-race"],
+  [FLASHCARDS_ID]: MINIGAME_PROMPT_KINDS["word-strike"],
+};
+
+/** Whether a prompt kind belongs to the game. */
+const inGame = (kind: PromptKind, game: Exclude<GameFilter, "all">): boolean =>
+  GAME_KINDS[game].includes(kind);
 
 /** The MISSED tab's When filter: every miss, or only items last missed in the past 7 or 30 days. */
 type WhenFilter = "all" | "7" | "30";
@@ -92,6 +109,15 @@ export const longestRun = (
       .map((k) => k.run),
   );
 
+/** Whether an entry has history in the game: for Flashcards, whether it was studied there. */
+const playedIn = (
+  e: { kinds: { kind: PromptKind }[]; studied?: boolean },
+  game: Exclude<GameFilter, "all">,
+): boolean =>
+  game === FLASHCARDS_ID
+    ? e.studied === true
+    : e.kinds.some((k) => inGame(k.kind, game));
+
 /**
  * Lower case with accents taken off Latin letters only, so "cafe" finds
  * "café" but kana keep their voicing marks (が is not か).
@@ -105,7 +131,8 @@ const fold = (s: string): string =>
 
 /**
  * The entries that match the search and the filters, in their order. An
- * entry stays when its item has history in the chosen game, sits in the
+ * entry stays when its item has history in the chosen game (for Flashcards,
+ * was `studied` there, since they share Word Strike's kinds), sits in the
  * chosen difficulty (tier), was last missed within the When window, is on a
  * run at least as long as RUN in the chosen game, and any of its words
  * contains the search text.
@@ -115,6 +142,8 @@ export function filterEntries<
     itemId: string;
     kinds: { kind: PromptKind; run: number }[];
     lastMissedAt: Date | null;
+    /** Whether the item was rated on a flashcard. */
+    studied?: boolean;
   },
 >(
   entries: E[],
@@ -142,7 +171,7 @@ export function filterEntries<
 
     const game = f.game;
 
-    if (game !== "all" && !e.kinds.some((k) => inGame(k.kind, game))) {
+    if (game !== "all" && !playedIn(e, game)) {
       return false;
     }
 

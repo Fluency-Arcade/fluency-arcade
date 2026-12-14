@@ -92,6 +92,23 @@ describe("filterEntries", () => {
     assert.deepEqual(ids({ ...NO_FILTERS, game: "match" }), ["casa"]);
   });
 
+  it("filters Flashcards by the items studied there, whose answers share Word Strike's kinds", () => {
+    const studied = [
+      { ...entry("cafe", daysAgo(1), "toBase"), studied: true },
+      entry("gato", daysAgo(7), "toTarget"),
+    ];
+
+    assert.deepEqual(
+      filterEntries(
+        studied,
+        { ...NO_FILTERS, game: "flashcards" },
+        (id) => facts[id],
+        NOW,
+      ).map((e) => e.itemId),
+      ["cafe"],
+    );
+  });
+
   it("filters by tier, and combines with the rest", () => {
     assert.deepEqual(ids({ ...NO_FILTERS, tier: 1 }), ["cafe", "casa"]);
     assert.deepEqual(

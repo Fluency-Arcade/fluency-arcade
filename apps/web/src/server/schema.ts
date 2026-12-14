@@ -5,6 +5,7 @@
  * runs); last the challenge ratings every account's answers move (ADR 0024).
  */
 import { GAUNTLET_MODES } from "@fluency-arcade/core/config/game";
+import { RATINGS } from "@fluency-arcade/core/game/fsrs/cardOf";
 import type {
   Direction,
   PromptKind,
@@ -203,6 +204,8 @@ export const roundResult = pgTable(
     answerMs: integer("answer_ms"),
     stage: integer("stage").notNull(),
     at: timestamp("at").notNull(),
+    /** A flashcard's rating (#764); null for every game's round. */
+    rating: text("rating", { enum: RATINGS }),
   },
   (t) => [
     index("round_result_user_item_idx").on(t.userId, t.packId, t.itemId),

@@ -109,14 +109,26 @@ export const en = {
     replayAria: "Replay the word",
     meaningsLabel: "Meanings",
   },
-  /** Numbers: a time or a date heard and typed in digits. */
+  /** Numbers: a time, a date, a sum or a price heard and typed in digits. */
   numbers: {
-    kinds: { time: "TIME", date: "DATE" },
-    asks: { time: "WHAT TIME IS IT?", date: "WHAT DATE IS IT?" },
-    replayAria: { time: "Replay the time", date: "Replay the date" },
+    kinds: { time: "TIME", date: "DATE", sum: "SUM", price: "PRICE" },
+    asks: {
+      time: "WHAT TIME IS IT?",
+      date: "WHAT DATE IS IT?",
+      sum: "WHAT DOES IT MAKE?",
+      price: "HOW MUCH IS IT?",
+    },
+    replayAria: {
+      time: "Replay the time",
+      date: "Replay the date",
+      sum: "Replay the sum",
+      price: "Replay the price",
+    },
     answerLabel: {
       time: "The time, hours then minutes",
       date: "The date, day then month",
+      sum: "The answer",
+      price: "The price",
     },
     right: "Right",
     wrong: "Wrong, it was {answer}",
@@ -199,7 +211,9 @@ export const en = {
     /** The DAILY card's line for a guest, whose card is locked. */
     guestLine: "Sign in to play",
     study: "STUDY",
-    studyLine: "Wordbook",
+    /** The STUDY card's line, with the DUE count in the remembered direction when any are due (board St58Hub). */
+    studyLine: "Flashcards",
+    studyLineDue: "Flashcards · {n} due",
     /** The mobile app hub's WORDBOOK card's line. */
     wordbookLine: "Focus and progress",
     leaderboard: "LEADERBOARD",
@@ -441,13 +455,13 @@ export const en = {
     },
     numbers: {
       description:
-        "Hear a time or a date in {language} and type its digits. Needs sound.",
+        "Hear a time, a date, a sum or a price in {language} and type its digits. Needs sound.",
       steps: [
-        "A time or a date is spoken",
+        "A time, a date, a sum or a price is spoken",
         "Type its digits into the boxes, then press Enter",
         "A right answer fills the stage bar. Wrong or too slow breaks a heart",
       ],
-      rule: "Times take either clock: 3:45 in the afternoon is 03:45 or 15:45. Dates are day then month. Press REPLAY to hear it again.",
+      rule: "Times take either clock: 3:45 in the afternoon is 03:45 or 15:45. Dates are day then month. A sum or a price is one whole number. Press REPLAY to hear it again.",
     },
   } satisfies Record<
     MinigameId,
@@ -607,6 +621,82 @@ export const en = {
     existing: {
       subject: "You already have a {game} account",
       body: "Someone, maybe you, tried to make a {game} account with this email, but it already has one. Sign in the way you did before, or use FORGOT PASSWORD? on the sign-in panel to add a password:\n\n{link}\n\nIf it wasn't you, you can ignore this email.",
+    },
+  },
+  /** Study mode at `/study` (#764, round 58 option A · Deck shelf): the study sets as decks, then flashcard sessions. */
+  study: {
+    pageTitle: "Study",
+    title: "STUDY",
+    /** A session's title strip: STUDY and the study set. */
+    sessionTitle: "STUDY · {set}",
+    /** The Wordbook's game filter and BY GAME rows name flashcard answers so. */
+    flashcards: "Flashcards",
+    chooseDeck: "CHOOSE A DECK",
+    cards: "CARDS",
+    /** {from} and {to} are language names. */
+    directionAria: "Swap direction, now {from} to {to}",
+    wordbook: "WORDBOOK",
+    sets: { due: "DUE", new: "NEW WORDS" },
+    dueNow: "{n, plural, one {card due now} other {cards due now}}",
+    dueNone: "Nothing due right now",
+    dueFresh:
+      "No cards yet. Every word you study or play becomes a card, and comes back here when it's due.",
+    tomorrow: "+{n} TOMORROW",
+    /** Under the DUE count with cards due: {min} whole minutes for one session at the account's average answer time, {tomorrow} the cards due tomorrow (left out at 0). */
+    dueMeta:
+      "ABOUT {min, number} MIN{tomorrow, plural, =0 {} other { · +# TOMORROW}}",
+    newCount:
+      "{n, plural, one {word never answered} other {words never answered}}",
+    newNone: "No new words at this difficulty",
+    perSession: "{n} A SESSION",
+    study: "STUDY",
+    studyCount: "STUDY {n}",
+    dueNoneAria:
+      "Study: nothing is due right now, {n, plural, =0 {none come due tomorrow} one {# card comes due tomorrow} other {# cards come due tomorrow}}",
+    dueFreshAria: "Study: no cards yet",
+    newNoneAria: "Study: no new words at this difficulty",
+    guestTitle: "STUDY WITH FLASHCARDS",
+    guestBody:
+      "Sign in to study the cards that are due and new words from the pack, both ways. You can still play as a guest.",
+    guestDue: "The cards due for review",
+    guestNew: "Pack words you've never answered",
+    signInToStudy: "SIGN IN TO STUDY",
+    backAria: "Back to the study screen",
+    loadFailed: "Couldn't load the cards. Check your connection and try again.",
+    /** The session's card count in the top bar, and its progress steps. */
+    count: "{n} / {total}",
+    countAria: "Card {n} of {total}",
+    stepsAria: "{n} of {total} cards",
+    answer: "ANSWER",
+    flip: "FLIP",
+    space: "SPACE",
+    flipHint: "CLICK OR SPACE TO FLIP",
+    flipHintTouch: "TAP TO FLIP",
+    /** {prompt} is the card's front. */
+    flipAria: "{prompt}. Flip the card",
+    rateGroup: "How well did you know it?",
+    ratings: { again: "AGAIN", hard: "HARD", good: "GOOD", easy: "EASY" },
+    /** {rating} is a rating's name, {key} its number key, {when} its come-back time. */
+    rateAria: "{rating}, key {key}, next in {when}",
+    /** When a card would come back after a rating: under 10 minutes, or a count of a unit. */
+    comeBack: {
+      soon: "<10m",
+      minutes: "{n}m",
+      hours: "{n}h",
+      days: "{n}d",
+      months: "{n}mo",
+      years: "{n}y",
+    },
+    end: {
+      title: "SESSION DONE · {set}",
+      studied: "{n, plural, one {card studied} other {cards studied}}",
+      barAria: "Again {again}, hard {hard}, good {good}, easy {easy}",
+      again:
+        "{n, plural, =0 {} one {The one you rated AGAIN comes back soon.} other {The # you rated AGAIN come back soon.}}",
+      tomorrow:
+        "{n, plural, =0 {} one {1 card is due tomorrow.} other {# cards are due tomorrow.}}",
+      more: "STUDY MORE",
+      back: "BACK",
     },
   },
   wordbook: {

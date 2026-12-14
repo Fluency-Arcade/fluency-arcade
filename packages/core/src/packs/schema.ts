@@ -197,6 +197,16 @@ export const packMetaSchema = z.strictObject({
    * only. Omit when Jua and the fill font draw everything.
    */
   fonts: z.strictObject({ system: z.array(text).min(1) }).optional(),
+  /**
+   * Numbers: the target language's words for plus and minus, as a sum is said
+   * ("7 더하기 5"). A pack without them deals no SUM rounds.
+   */
+  numbers: z.strictObject({ plus: text, minus: text }).optional(),
+  /**
+   * Numbers: the ISO 4217 code of the money its PRICE rounds ask, the best-known
+   * country's as for the flag. A pack without one deals no PRICE rounds.
+   */
+  currency: z.enum(["KRW", "JPY", "CNY", "EUR", "PLN"]).optional(),
 });
 
 const feedbackPhrasesSchema = z.strictObject({

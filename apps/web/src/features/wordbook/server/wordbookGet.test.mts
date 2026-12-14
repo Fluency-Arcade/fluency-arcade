@@ -32,6 +32,7 @@ const WORDBOOK: AppWordbook = {
           label: { label: "due", recall: 0.5, missedAt: null },
           lastAt: new Date("2026-12-06T10:00:00Z"),
           nextDue: new Date("2026-12-06T10:10:00Z"),
+          studied: false,
         },
       ],
       learning: [],

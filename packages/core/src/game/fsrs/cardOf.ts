@@ -9,11 +9,34 @@ import { type Card as FsrsCard, createEmptyCard, fsrs, Rating } from "ts-fsrs";
 /** The recall chance FSRS schedules for: a card below it is due. */
 const DESIRED_RECALL = 0.9;
 
-/** One answer from the round log: right, or a miss (wrong or too slow). */
+/** The four ratings a flashcard is given after it flips, as in Anki (#764). */
+export const RATINGS = ["again", "hard", "good", "easy"] as const;
+export type CardRating = (typeof RATINGS)[number];
+
+const FSRS_RATING = {
+  again: Rating.Again,
+  hard: Rating.Hard,
+  good: Rating.Good,
+  easy: Rating.Easy,
+} as const satisfies Record<CardRating, Rating>;
+
+/**
+ * One answer from the round log: right, or a miss (wrong or too slow), and
+ * a flashcard's rating; null or left out for a game's round, which counts
+ * right as Good and a miss as Again.
+ */
 export interface CardAnswer {
   at: Date;
   right: boolean;
+  rating?: CardRating | null;
 }
+
+const fsrsRating = (answer: CardAnswer) =>
+  answer.rating
+    ? FSRS_RATING[answer.rating]
+    : answer.right
+      ? Rating.Good
+      : Rating.Again;
 
 /** Where a card stands now. */
 export interface Card {
@@ -41,7 +64,8 @@ type Step = {
 
 /**
  * Each answer as a review at its own time, oldest first, same-day ones
- * included; right is Good and a miss is Again. One step per answer.
+ * included; a rating as itself, else right is Good and a miss is Again. One
+ * step per answer.
  */
 function replay(answers: readonly CardAnswer[]): Step[] {
   const sorted = answers.toSorted((a, b) => a.at.getTime() - b.at.getTime());
@@ -55,11 +79,7 @@ function replay(answers: readonly CardAnswer[]): Step[] {
   let lastMissedAt: Date | null = null;
 
   return sorted.map((answer) => {
-    card = scheduler.next(
-      card,
-      answer.at,
-      answer.right ? Rating.Good : Rating.Again,
-    ).card;
+    card = scheduler.next(card, answer.at, fsrsRating(answer)).card;
     lastMissedAt = answer.right ? lastMissedAt : answer.at;
 
     return {
@@ -88,6 +108,29 @@ export function cardOf(answers: readonly CardAnswer[], now: Date): Card {
   }
 
   return cardAfter(last, now);
+}
+
+/**
+ * When the card would come back after each rating given `now`, after
+ * `answers` (none for a card never answered): FSRS's own preview, for the
+ * flashcard's rating buttons.
+ */
+export function comeBackTimes(
+  answers: readonly CardAnswer[],
+  now: Date,
+): Record<CardRating, Date> {
+  const last = replay(answers).at(-1);
+  const preview = scheduler.repeat(
+    last ? last.card : createEmptyCard(now),
+    now,
+  );
+
+  return {
+    again: preview[Rating.Again].card.due,
+    hard: preview[Rating.Hard].card.due,
+    good: preview[Rating.Good].card.due,
+    easy: preview[Rating.Easy].card.due,
+  };
 }
 
 /**

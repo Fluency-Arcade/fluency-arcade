@@ -19,4 +19,4 @@ Supersedes the draw-order part of ADR 0010 (#598, 2026-12-07). "Last missed" bro
 - **Write the FSRS maths ourselves.** Rejected (Matt): `ts-fsrs` is MIT, maintained by the FSRS authors, and has no dependencies.
 - **`ts-fsrs` 6.** Not now: its default scheduler is built asynchronously, which would make every card read async, and its default model is FSRS-7, which Anki doesn't use yet.
 - **Store card state in a table.** Left for later (Matt): replaying the log needs no migration and can't drift from it.
-- **Hard and Easy ratings, or tuning FSRS per account.** Out of scope: answers are strictly right or wrong (ADR 0004), and Anki's optimiser needs far more reviews than most accounts have.
+- **Hard and Easy ratings, or tuning FSRS per account.** (Superseded for flashcards by ADR 0029, whose four ratings are the player's own; games still answer right or wrong.) Out of scope: answers are strictly right or wrong (ADR 0004), and Anki's optimiser needs far more reviews than most accounts have.

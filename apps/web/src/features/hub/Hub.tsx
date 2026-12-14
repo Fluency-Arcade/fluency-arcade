@@ -14,21 +14,18 @@ import n from "../../components/nav.module.css";
 
 /**
  * `/` once a language is chosen: the hub, Stik's coach strip over its cards,
- * and the Privacy, Terms and Credits links under them. `packId`: the chosen
- * pack; `hasDaily`: whether the pack has a daily set today (the DAILY card
+ * and the Privacy, Terms and Credits links under them. `hasDaily`: whether the pack has a daily set today (the DAILY card
  * stays without one, at a streak of 0, so the cards never shift); `hub`: whether an
- * account is signed in, its daily status and Stik's tip; all read on the server, so the
+ * account is signed in, its daily status, its due cards and Stik's tip; all read on the server, so the
  * hub's first render has them. `brand` and `legalLinks` are the server's
  * `Brand` and `LegalLinks`.
  */
 export function HubScreen({
-  packId,
   hasDaily,
   hub,
   brand,
   legalLinks,
 }: {
-  packId: string;
   hasDaily: boolean;
   hub: HubData;
   brand: ReactNode;
@@ -43,7 +40,7 @@ export function HubScreen({
            from its cache keeps the tip as it was. */}
         <HubCoach key={hub.now} tip={hub.tip} />
         <HubCards
-          hub={{ packId }}
+          hub={{ studyDue: hub.studyDue }}
           daily={
             <DailyCard
               status={hubDailyStatus(hub.daily, hasDaily)}

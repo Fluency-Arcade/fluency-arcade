@@ -10,8 +10,6 @@ const nextConfig: NextConfig = {
   transpilePackages: ["@fluency-arcade/core"],
   redirects() {
     return [
-      // The Study page was removed (#434): old links and search results land on the Wordbook.
-      { source: "/study", destination: "/wordbook", permanent: true },
       // Multiplayer was removed (#766): old Multiplayer, Versus and Arena links land on the hub.
       ...[
         "/multiplayer",
