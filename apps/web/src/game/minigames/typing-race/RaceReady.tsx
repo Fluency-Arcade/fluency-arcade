@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 
 import { ReadyStart } from "@/features/duel/ReadyStart";
 
-import { RaceTextSwitch } from "./RaceTextSwitch";
+import { TextSwitch } from "../shared/TextSwitch";
 
 import r from "./race.module.css";
 
@@ -23,11 +23,7 @@ export function RaceReady({
 
   return (
     <div className={r.ready}>
-      <RaceTextSwitch
-        label={t("race.textLabel")}
-        value={text}
-        onChange={onText}
-      />
+      <TextSwitch label={t("race.textLabel")} value={text} onChange={onText} />
       <ReadyStart onStart={onStart} />
     </div>
   );

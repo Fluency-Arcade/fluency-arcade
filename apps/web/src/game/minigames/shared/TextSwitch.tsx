@@ -6,10 +6,10 @@ import { useTranslations } from "next-intl";
 
 import { ToggleGroup } from "@/components/ui/ToggleGroup";
 
-import styles from "./raceTextSwitch.module.css";
+import styles from "./textSwitch.module.css";
 
 /** The WORDS / SENTENCES switch before START (board TrReady), Typing race's and Listening's. */
-export function RaceTextSwitch({
+export function TextSwitch({
   label,
   value,
   onChange,
