@@ -2,10 +2,11 @@ import { DAILY_ITEMS } from "@fluency-arcade/core/config/game";
 import { en } from "@fluency-arcade/core/i18n/en";
 import { expect, type Page } from "@playwright/test";
 
+import { PACK_COOKIE } from "../src/features/language/packCookie";
 import { meaningsOf } from "./fixtures/answers";
 import { fastForwardTo, prompt } from "./fixtures/duel";
 import { newSession, signIn, test } from "./fixtures/signedIn";
-import { t } from "./fixtures/text";
+import { escapeRegExp, t } from "./fixtures/text";
 
 /** The hub's DAILY card once today's is done: the streak and the wait for the next one. */
 const doneCard = (page: Page) =>
@@ -24,43 +25,68 @@ const doneCardSpoken = (page: Page) =>
     ),
   );
 
-test("the daily, played to the end through misses, is kept for the account", async ({
+test("the daily, learned then played to the end through misses, is kept for the account", async ({
   page,
   context,
   baseURL,
   signedIn,
 }) => {
-  // Ten rounds, then three page loads.
+  // Five rounds, then three page loads.
   test.slow();
-  const input = page.getByRole("textbox", { name: en.inputLabel });
-  const go = page.getByRole("button", { name: en.go });
   const asked = (n: number) =>
     page.getByRole("img", {
       name: t("daily.askedAria", { n, total: DAILY_ITEMS }),
     });
+  const choices = page
+    .getByRole("group", { name: en.daily.choicesAria })
+    .getByRole("button");
 
   await page.goto("/");
   await page
     .getByRole("link", { name: new RegExp(`^${en.daily.tag}`) })
     .click();
+
+  // The learn screen: today's items, then START QUIZ. The test pack has no
+  // phrases yet, so all five are words.
+  await expect(
+    page.getByRole("heading", {
+      name: t("daily.learn.title", { n: DAILY_ITEMS }),
+    }),
+  ).toBeVisible();
+  await expect(
+    page
+      .getByRole("list", { name: en.daily.learn.listAria })
+      .getByRole("listitem"),
+  ).toHaveCount(DAILY_ITEMS);
+  await expect(
+    page.getByText(t("daily.learn.words", { n: DAILY_ITEMS })),
+  ).toBeVisible();
+  await page.getByRole("link", { name: en.daily.learn.startQuiz }).click();
+  await expect(page).toHaveURL("/daily?quiz=1");
+
   await page.getByRole("button", { name: en.start }).click();
   await expect(asked(0)).toBeVisible();
 
-  // Two right, a wrong answer, two fuses run out, then the rest right: the
-  // run never ends early, however many are missed.
+  // Two right, a wrong pick, then two fuses run out: the run never ends
+  // early, however many are missed.
   for (let round = 0; round < DAILY_ITEMS; round++) {
-    await expect(go).toBeEnabled();
+    await expect(choices).toHaveCount(4);
+    await expect(choices.first()).toBeEnabled();
     await expect(asked(round)).toBeVisible();
 
-    if (round === 3 || round === 4) {
+    if (round >= 3) {
       await fastForwardTo(page, asked(round + 1));
       continue;
     }
 
-    const shown = await prompt(page).innerText();
+    const meanings = meaningsOf(await prompt(page).innerText());
+    const right = choices.filter({
+      hasText: new RegExp(`^\\d?(${meanings.map(escapeRegExp).join("|")})$`),
+    });
 
-    await input.fill(round === 2 ? "not it" : meaningsOf(shown)[0]);
-    await go.click();
+    await (round === 2 ? choices.filter({ hasNot: right }).first() : right)
+      .first()
+      .click();
     await expect(asked(round + 1)).toBeVisible();
   }
 
@@ -68,9 +94,8 @@ test("the daily, played to the end through misses, is kept for the account", asy
 
   await expect(done).toBeVisible();
   await expect(page.getByText(en.gameOver)).toHaveCount(0);
-  // DAILY DONE drops the answer strip (round 46, option B).
-  await expect(input).toHaveCount(0);
-  await expect(go).toHaveCount(0);
+  // DAILY DONE drops the choices (round 46, option B).
+  await expect(choices).toHaveCount(0);
   await expect(
     done.getByRole("img", {
       name: t("daily.rightAria", { n: DAILY_ITEMS - 3, total: DAILY_ITEMS }),
@@ -94,4 +119,27 @@ test("the daily, played to the end through misses, is kept for the account", asy
   await signIn(context, baseURL ?? "", await newSession(signedIn.id));
   await page.reload();
   await expect(doneCard(page)).toBeVisible();
+});
+
+test("the Korean daily's learn screen lists three phrases, then two words", async ({
+  page,
+  context,
+  baseURL,
+}) => {
+  await context.addCookies([
+    { name: PACK_COOKIE, value: "ko-en", url: baseURL },
+  ]);
+  await page.goto("/daily");
+
+  const rows = page
+    .getByRole("list", { name: en.daily.learn.listAria })
+    .getByRole("listitem");
+
+  await expect(rows).toHaveCount(DAILY_ITEMS);
+  await expect(
+    rows.getByText(en.daily.kind.phrase, { exact: true }),
+  ).toHaveCount(3);
+  await expect(rows.getByText(en.daily.kind.word, { exact: true })).toHaveCount(
+    2,
+  );
 });

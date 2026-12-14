@@ -1,3 +1,5 @@
+import { useTranslations } from "next-intl";
+
 import { multipleChoice } from "@/game/minigames/multiple-choice/MultipleChoice";
 import { ChoiceRow } from "@/game/minigames/shared/ChoiceControls";
 import type { ControlsProps, StripMinigame } from "@/game/types";
@@ -14,6 +16,13 @@ export const dailyQuiz: StripMinigame = {
   Controls: DailyChoices,
 };
 
+/** The four meanings, as one named group. */
 function DailyChoices(props: ControlsProps) {
-  return <ChoiceRow {...props} className={q.choices} />;
+  const t = useTranslations();
+
+  return (
+    <div role="group" aria-label={t("daily.choicesAria")}>
+      <ChoiceRow {...props} className={q.choices} />
+    </div>
+  );
 }

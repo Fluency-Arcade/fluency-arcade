@@ -28,7 +28,9 @@ export function DailyBar({ streak }: { streak: number | null }) {
         </>
       }
       title={
-        <h1 className={`${n.areaTitle} ${n.areaDaily}`}>{t("daily.tag")}</h1>
+        <h1 className={`${n.areaTitle} ${n.areaDaily} ${n.areaTitleInline}`}>
+          {t("daily.tag")}
+        </h1>
       }
       status={
         <span
