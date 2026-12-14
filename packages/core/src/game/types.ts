@@ -91,6 +91,14 @@ export interface Round {
    * one stage with one fuse for all its pairs.
    */
   board?: MatchBoard;
+  /**
+   * Story mode: every item the line uses, when its round counts against each
+   * of them in word history (Easy and Hard). Unset for a round that counts
+   * against `itemId` alone.
+   */
+  lineItems?: string[];
+  /** Story mode's Hard: spaces and full stops in a typed line don't count. */
+  ignoresSpacing?: true;
 }
 
 /** One pair on a Matching pairs board: a word tile (dark) and its meaning tile (light). */
