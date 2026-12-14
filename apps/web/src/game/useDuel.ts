@@ -2,6 +2,13 @@ import {
   dailyDraw,
   dailyWords,
 } from "@fluency-arcade/core/features/daily/daily";
+import { youLines } from "@fluency-arcade/core/features/story/scenes";
+import { storyRecordOf } from "@fluency-arcade/core/features/story/storyRecord";
+import {
+  startStoryDraw,
+  type StoryDifficulty,
+  storyRound,
+} from "@fluency-arcade/core/features/story/storyRounds";
 import { keepOnly } from "@fluency-arcade/core/features/wordbook/wordbookFilter";
 import { answered } from "@fluency-arcade/core/game/answer";
 import { duelReducer, initialDuel } from "@fluency-arcade/core/game/duel";
@@ -17,7 +24,7 @@ import type {
   MinigameOptions,
   RoundDraw,
 } from "@fluency-arcade/core/game/types";
-import type { LanguagePack } from "@fluency-arcade/core/packs/types";
+import type { LanguagePack, Scene } from "@fluency-arcade/core/packs/types";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useEffectEvent, useReducer, useRef, useState } from "react";
 
@@ -27,6 +34,7 @@ import {
   loadMissedOrOffline,
   newDuelId,
   sendDuel,
+  sendRecord,
 } from "@/features/duel/history";
 import { WORD_STATS_KEY } from "@/features/wordbook/wordStats";
 
@@ -36,6 +44,12 @@ import { useRoundClock } from "./useRoundClock";
 /** The day's set a daily challenge asks (`dailyWords`). */
 export interface DailyRun {
   day: string;
+}
+
+/** The scene a story game plays (#594), at one of story mode's difficulties. */
+export interface StoryRun {
+  scene: Scene;
+  difficulty: StoryDifficulty;
 }
 
 /**
@@ -50,6 +64,10 @@ export interface DailyRun {
  * A daily challenge (accounts only) asks the day's fixed set in order and ends
  * after the last item; it keeps no best score either, and its rounds go into
  * word history.
+ *
+ * A story game (#594) plays its scene's YOU lines in order, as the minigame
+ * that `minigame` names, and ends after the last or out of hearts; it keeps
+ * no best score, and is kept as a story duel of its scene (accounts only).
  */
 export function useDuel(
   pack: LanguagePack,
@@ -57,15 +75,24 @@ export function useDuel(
   opts: MinigameOptions,
   practice: readonly string[] | null = null,
   daily: DailyRun | null = null,
+  story: StoryRun | null = null,
 ) {
   const practising = practice != null;
+  // Neither keeps a best score.
+  const noBest = practising || daily != null || story != null;
   // Opens on the ready screen; START runs the countdown, then the first round.
   const [state, dispatch] = useReducer(duelReducer, undefined, () =>
-    initialDuel(minigame.sampleRound(pack, opts), {
-      practice: practising,
-      dailyTotal: daily && dailyWords(pack, daily.day).length,
-      minigame: minigame.id,
-    }),
+    initialDuel(
+      story
+        ? storyRound(pack, story.scene, 0, story.difficulty)
+        : minigame.sampleRound(pack, opts),
+      {
+        practice: practising,
+        dailyTotal: daily && dailyWords(pack, daily.day).length,
+        storyLines: story && youLines(story.scene).length,
+        minigame: minigame.id,
+      },
+    ),
   );
   // Whether this duel's send to word history has finished (also true for a guest, which sends nothing).
   const [settled, setSettled] = useState(false);
@@ -74,9 +101,9 @@ export function useDuel(
   useEffect(() => {
     dispatch({
       type: "loadBest",
-      best: practising || daily ? null : getBest(pack.meta.id, minigame.id),
+      best: noBest ? null : getBest(pack.meta.id, minigame.id),
     });
-  }, [pack.meta.id, minigame.id, practising, daily]);
+  }, [pack.meta.id, minigame.id, noBest]);
 
   // The duel's draw order; each duel, play again included, starts a fresh one.
   const drawRef = useRef<RoundDraw | null>(null);
@@ -90,7 +117,7 @@ export function useDuel(
   const { direction } = opts;
   // Numbers keeps no word history: no due or missed items, and nothing is sent.
   const keeps = keepsHistory(minigame.id);
-  const drawsDue = !practising && !daily && keeps;
+  const drawsDue = !noBest && keeps;
 
   /** Keeps the due items read, and works them into the draw under way. */
   const workInDue = (cards: DueCard[] | null) => {
@@ -162,10 +189,10 @@ export function useDuel(
 
   useEffect(() => {
     // Every solo score is offered; progress sends it if it may be a new best.
-    if (state.phase === "gameOver" && !practising && !daily) {
+    if (state.phase === "gameOver" && !noBest) {
       recordBest(pack.meta.id, minigame.id, state.score);
     }
-  }, [state.phase, state.score, pack.meta.id, minigame.id, practising, daily]);
+  }, [state.phase, state.score, pack.meta.id, minigame.id, noBest]);
 
   // Word history: each duel is sent once, at game over or when the player
   // leaves it (ADR 0008). The id is set when the first prompt shows and
@@ -195,7 +222,22 @@ export function useDuel(
     };
     // `settled` tells a daily challenge's game over that its streak is in. sendDuel never rejects.
     const settle = async () => {
-      await sendDuel(id, meta, stateRef.current, performance.now());
+      const now = performance.now();
+
+      await (story
+        ? sendRecord(
+            storyRecordOf(
+              id,
+              {
+                packId: pack.meta.id,
+                sceneId: story.scene.id,
+                difficulty: story.difficulty,
+              },
+              stateRef.current,
+              now,
+            ),
+          )
+        : sendDuel(id, meta, stateRef.current, now));
       setSettled(true);
 
       // Play again draws from the due cards as this duel left them.
@@ -233,6 +275,10 @@ export function useDuel(
   const startDraw = () => {
     if (daily) {
       return dailyDraw(pack, daily.day);
+    }
+
+    if (story) {
+      return startStoryDraw(pack, story.scene, story.difficulty);
     }
 
     const missed = stateRef.current.lastMissed ?? loadedMissedRef.current;
