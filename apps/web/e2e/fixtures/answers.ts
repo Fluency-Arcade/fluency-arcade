@@ -6,6 +6,7 @@ import { acceptedTargets } from "@fluency-arcade/core/game/minigames/word-strike
 import { withoutClarifier } from "@fluency-arcade/core/lib/matching";
 import gaps from "@fluency-arcade/core/packs/es-en/gaps.json";
 import grammar from "@fluency-arcade/core/packs/es-en/grammar.json";
+import phrases from "@fluency-arcade/core/packs/es-en/phrases.json";
 import words from "@fluency-arcade/core/packs/es-en/words.json";
 import {
   askableGaps,
@@ -26,6 +27,7 @@ const pack = {
   words,
   gaps,
   grammar,
+  phrases,
 } as LanguagePack;
 
 /** The same multiset of words, in any order. */
