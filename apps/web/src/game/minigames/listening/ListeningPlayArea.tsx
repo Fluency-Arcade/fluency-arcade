@@ -4,20 +4,18 @@ import {
   type ChoiceMark,
   choiceMark,
 } from "@fluency-arcade/core/game/minigames/shared/choiceMark";
-import type { LangText, Round } from "@fluency-arcade/core/game/types";
+import type { Round } from "@fluency-arcade/core/game/types";
 import { useTranslations } from "next-intl";
-import { useEffect, useEffectEvent, useRef } from "react";
+import { useRef } from "react";
 
-import { wordBreakStyle } from "@/components/LangSpan";
-import { Button } from "@/components/ui/Button";
 import { ChoiceButton } from "@/components/ui/ChoiceButton";
 import { FuseBar } from "@/features/duel/FuseBar";
 import { useFitHeight } from "@/lib/useFitText";
 
-import { ListenIcon } from "../../../components/icons/ListenIcon";
 import type { PlayAreaProps } from "../../types";
 import { useChoiceKeys } from "../shared/ChoiceControls";
 import { ListeningFeedback } from "./ListeningFeedback";
+import { ListeningReplay, useReplayKeys } from "./ListeningReplay";
 import { useSpokenWord } from "./useSpokenWord";
 
 import styles from "./listening.module.css";
@@ -26,8 +24,9 @@ const NO_OPTIONS: string[] = [];
 
 /**
  * Listening's board while a round is on (design round 32, layout E): the
- * REPLAY column with the fuse under it beside the four meanings; on a portrait
- * screen the column sits on top. The outcome takes the column's place.
+ * REPLAY and SLOWER column with the fuse under it beside the four meanings,
+ * a word's or a sentence's, one per row; on a portrait screen the column sits
+ * on top. The outcome takes the column's place.
  */
 export function ListeningPlayArea(props: PlayAreaProps) {
   const { rounds, outcome } = props.state;
@@ -49,7 +48,7 @@ function ListeningRound({
   const live = phase === "playing";
   const options = round.options ?? NO_OPTIONS;
   const meaningsRef = useRef<HTMLDivElement>(null);
-  const { speaking, say, voiceless } = useSpokenWord(
+  const { speaking, say, saySlower, voiceless } = useSpokenWord(
     round.prompt,
     pack.meta.target.voices,
     onSpoken,
@@ -57,7 +56,7 @@ function ListeningRound({
 
   useChoiceKeys(meaningsRef, live, options, onSubmit);
 
-  useSpaceReplay(live, say);
+  useReplayKeys(live, say, saySlower);
 
   return (
     <div className={styles.play}>
@@ -66,12 +65,13 @@ function ListeningRound({
           <ListeningFeedback state={state} outcome={outcome} />
         ) : (
           <>
-            <ReplayButton
-              word={round.prompt}
+            <ListeningReplay
+              prompt={round.prompt}
               speaking={speaking}
               voiceless={voiceless}
               live={live}
               say={say}
+              saySlower={saySlower}
             />
             <FuseBar
               lit={fuseLit}
@@ -101,72 +101,6 @@ function ListeningRound({
         ))}
       </div>
     </div>
-  );
-}
-
-/** Space says the word again; it never presses the focused meaning. */
-function useSpaceReplay(live: boolean, say: () => void) {
-  const sayFromEffect = useEffectEvent(say);
-
-  useEffect(() => {
-    if (!live) {
-      return;
-    }
-
-    const onKey = (e: globalThis.KeyboardEvent) => {
-      if (e.key === " ") {
-        e.preventDefault();
-
-        if (!e.repeat) {
-          sayFromEffect();
-        }
-      }
-    };
-
-    window.addEventListener("keydown", onKey);
-
-    return () => window.removeEventListener("keydown", onKey);
-  }, [live]);
-}
-
-/** REPLAY: says the word again. With no voice for the language, the column only shows the word, written where the speaker was, so the round can still be played. */
-function ReplayButton({
-  word,
-  speaking,
-  voiceless,
-  live,
-  say,
-}: {
-  word: LangText;
-  speaking: boolean;
-  voiceless: boolean;
-  live: boolean;
-  say: () => void;
-}) {
-  const t = useTranslations();
-
-  return (
-    <Button
-      silent
-      className={`${styles.replay} ${speaking ? styles.saying : ""}`}
-      aria-label={voiceless ? undefined : t("listening.replayAria")}
-      aria-disabled={!live || voiceless}
-      onClick={live && !voiceless ? say : undefined}
-    >
-      {voiceless ? (
-        <span
-          className={styles.writtenPrompt}
-          lang={word.lang}
-          dir={word.dir}
-          style={wordBreakStyle(word)}
-        >
-          {word.text}
-        </span>
-      ) : (
-        <ListenIcon saying={speaking} className={styles.speaker} />
-      )}
-      {!voiceless && <span>{t("listening.replay")}</span>}
-    </Button>
   );
 }
 

@@ -1,5 +1,6 @@
 import type { DuelState } from "@fluency-arcade/core/game/duel";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
+import type { ReactNode } from "react";
 
 import type { Minigame } from "@/game/types";
 
@@ -19,6 +20,7 @@ export function DuelBoard({
   onStart,
   onSubmit,
   onSpoken,
+  ready,
 }: {
   state: DuelState;
   pack: LanguagePack;
@@ -27,6 +29,8 @@ export function DuelBoard({
   onStart: () => void;
   onSubmit: (answer: string, itemId?: string) => void;
   onSpoken: () => void;
+  /** Shown over START on the ready screen: Listening's text switch. */
+  ready?: ReactNode;
 }) {
   // No strip until a play area's first round: the board holds START and the countdown alone.
   const waiting = state.phase === "idle" || state.phase === "countdown";
@@ -66,6 +70,7 @@ export function DuelBoard({
         pack={pack}
         fuseLit={fuseLit}
         onStart={onStart}
+        ready={ready}
         grid={onBoard ? controls : undefined}
       />
       {!onBoard && controls && (

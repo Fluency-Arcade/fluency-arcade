@@ -10,7 +10,7 @@ import { useVoices } from "@/features/sound/useVoices";
 
 /**
  * Says Listening's word with the browser's own speech, once as the round
- * opens and again on each `say`. `onFirstSaid` runs when the first saying ends
+ * opens and again on each `say` (or `saySlower`, at SLOWER's rate). `onFirstSaid` runs when the first saying ends
  * (or after `firstSayingMaxMs` if the browser never reports it), so the fuse
  * waits for slow voices. Speech plays even with the sound button off: it is
  * the prompt. Mount it once per round.
@@ -40,8 +40,8 @@ export function useSpokenWord(
   const voice =
     voices && voiceForWord(voices, word.lang, preferred ?? [], () => coin);
 
-  /** Starts a saying. */
-  const speak = () => {
+  /** Starts a saying, at the voice's own rate unless given one. */
+  const speak = (rate = 1) => {
     if (typeof speechSynthesis === "undefined") {
       firstSaid.current();
 
@@ -52,6 +52,7 @@ export function useSpokenWord(
 
     utterance.lang = voice?.lang ?? word.lang;
     utterance.voice = voice ?? null;
+    utterance.rate = rate;
 
     const ended = () => {
       if (current.current === utterance) {
@@ -68,15 +69,17 @@ export function useSpokenWord(
   };
 
   /** A replay: cuts off any saying still going, then says the word again. */
-  const say = () => {
+  const sayAt = (rate: number) => {
     setSpeaking(true);
 
     if (typeof speechSynthesis !== "undefined") {
       speechSynthesis.cancel();
     }
 
-    speak();
+    speak(rate);
   };
+  const say = () => sayAt(1);
+  const saySlower = () => sayAt(LISTENING.slowerRate);
 
   // The first saying, as the round opens; the round's end cuts speech off.
   const sayFirst = useEffectEvent(() => speak());
@@ -106,5 +109,5 @@ export function useSpokenWord(
   // The voices are known and none speaks the word's language: it can't be heard.
   const voiceless = voices != null && voice == null;
 
-  return { speaking, say, voiceless };
+  return { speaking, say, saySlower, voiceless };
 }

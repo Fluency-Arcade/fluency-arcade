@@ -1,4 +1,5 @@
 import type { Direction, PromptKind } from "../../types.ts";
+import type { RaceText } from "../typing-race/raceText.ts";
 
 /**
  * Every minigame's id and the prompt kinds it may ask. Plain data, so the
@@ -13,8 +14,9 @@ export const MINIGAME_PROMPT_KINDS = {
   "sentence-building": ["gap"],
   // A shown word or sentence typed out: its own kind, so copying text never counts as a recall miss elsewhere.
   "typing-race": ["typing"],
-  // Always hear the target word and pick its meaning: Word Strike's target → base kind, as Multiple choice counts.
-  listening: ["toBase"],
+  // Hear the target word and pick its meaning: Word Strike's target → base kind, as Multiple choice counts.
+  // SENTENCES counts under the gap sentence heard, as Sentence building does.
+  listening: ["toBase", "gap"],
   // Number prompts are generated, not pack items: none is kept in word history.
   numbers: [],
 } as const satisfies Record<string, readonly PromptKind[]>;
@@ -114,15 +116,22 @@ export const duelDirection = (
 
 /**
  * The prompt kinds a duel of this minigame asks, so the missed and due items
- * it works in come from them: its one direction's kind, or every kind it may ask.
+ * it works in come from them: its one direction's kind, Listening's text's
+ * kind (WORDS, the default, or SENTENCES), or every kind it may ask.
  */
-export const promptKindsOf = (
+export function promptKindsOf(
   minigame: MinigameId,
   direction: Direction,
-): readonly PromptKind[] =>
-  FIXED_DIRECTION_MINIGAMES.includes(minigame)
+  text: RaceText = "words",
+): readonly PromptKind[] {
+  if (minigame === "listening") {
+    return text === "sentences" ? ["gap"] : ["toBase"];
+  }
+
+  return FIXED_DIRECTION_MINIGAMES.includes(minigame)
     ? [promptKindFor(minigame, direction)]
     : MINIGAME_PROMPT_KINDS[minigame];
+}
 
 /**
  * A duel's direction as the server keeps it. Matching pairs had a direction

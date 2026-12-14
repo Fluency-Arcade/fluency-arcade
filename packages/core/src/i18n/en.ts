@@ -106,7 +106,10 @@ export const en = {
   /** Listening's duel: the word is spoken, never written, until the round is over. */
   listening: {
     replay: "REPLAY",
-    replayAria: "Replay the word",
+    replayAria: "Hear it again",
+    slower: "SLOWER",
+    slowerAria: "Hear it again, slower",
+    textLabel: "Text to hear",
     meaningsLabel: "Meanings",
   },
   /** Numbers: a time, a date, a sum or a price heard and typed in digits. */
@@ -450,13 +453,13 @@ export const en = {
     },
     listening: {
       description:
-        "Hear a word in {language} and pick what it means from four choices. Needs sound.",
+        "Hear a word or a sentence in {language} and pick what it means from four choices. Needs sound.",
       steps: [
-        "A word is spoken",
+        "A word or a sentence is spoken",
         "Pick its meaning, or press 1, 2, 3 or 4",
         "A right answer fills the stage bar. Wrong or too slow breaks a heart",
       ],
-      rule: "Press REPLAY or Space to hear the word again. Your time starts once it has been spoken.",
+      rule: "Press REPLAY or Space to hear it again, SLOWER or S to hear it slower. Your time starts once it has been spoken.",
     },
     numbers: {
       description:

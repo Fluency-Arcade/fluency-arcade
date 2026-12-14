@@ -6,7 +6,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { isPromptKind, keepsHistory, promptKindsOf } from "./ids.ts";
+import { isKindOf, isPromptKind, keepsHistory, promptKindsOf } from "./ids.ts";
 
 describe("promptKindsOf", () => {
   it("asks Word Strike's one direction only", () => {
@@ -25,6 +25,23 @@ describe("promptKindsOf", () => {
     ]);
     assert.deepEqual(promptKindsOf("sentence-building", "toTarget"), ["gap"]);
     assert.deepEqual(promptKindsOf("listening", "toTarget"), ["toBase"]);
+  });
+
+  it("asks Listening's text's kind: words target to base, sentences gaps", () => {
+    assert.deepEqual(promptKindsOf("listening", "toTarget", "words"), [
+      "toBase",
+    ]);
+    assert.deepEqual(promptKindsOf("listening", "toTarget", "sentences"), [
+      "gap",
+    ]);
+  });
+});
+
+describe("isKindOf", () => {
+  it("keeps Listening's sentence rounds under gap, and its words under target to base", () => {
+    assert.equal(isKindOf("listening", null, "gap"), true);
+    assert.equal(isKindOf("listening", null, "toBase"), true);
+    assert.equal(isKindOf("listening", null, "toTarget"), false);
   });
 });
 
