@@ -10,6 +10,7 @@ interface Settings extends StoredSettings {
   setDifficulty: (difficulty: Difficulty) => void;
   setDirection: (direction: Direction) => void;
   setRaceText: (raceText: RaceText) => void;
+  setListeningText: (listeningText: RaceText) => void;
   setSoundOn: (on: boolean) => void;
 }
 
@@ -39,6 +40,8 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
         setDifficulty: (difficulty) => set("difficulty", difficulty),
         setDirection: (direction) => set("direction", direction),
         setRaceText: (raceText) => set("raceText", raceText),
+        setListeningText: (listeningText) =>
+          set("listeningText", listeningText),
         setSoundOn: (on) => set("sound", on ? "on" : "off"),
       }}
     >

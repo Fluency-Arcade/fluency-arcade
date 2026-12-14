@@ -1,6 +1,6 @@
 import type { DuelState } from "@fluency-arcade/core/game/duel";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
-import type { ComponentType } from "react";
+import type { ComponentType, ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
 
 import type { ControlsProps, PlayAreaProps } from "@/game/controlsProps";
@@ -40,6 +40,7 @@ export function DuelBoard({
   onStart,
   onSubmit,
   onSpoken,
+  ready,
 }: {
   state: DuelState;
   pack: LanguagePack;
@@ -48,6 +49,8 @@ export function DuelBoard({
   onStart: () => void;
   onSubmit: (answer: string, itemId?: string) => void;
   onSpoken: () => void;
+  /** Shown over START on the ready screen: Listening's text switch. */
+  ready?: ReactNode;
 }) {
   const { Controls, PlayArea } = VIEWS[minigameId];
   // A play area shows from its first round: the board holds START and the countdown alone.
@@ -72,6 +75,7 @@ export function DuelBoard({
         pack={pack}
         fuseLit={fuseLit}
         onStart={onStart}
+        ready={ready}
       />
       {Controls && (
         <View style={styles.strip}>

@@ -1,7 +1,7 @@
 /**
  * Unit tests for reading the settings the device remembers: the chosen
  * language pack, the difficulty, Word Strike's direction, Typing race's
- * text and the sound button.
+ * and Listening's text, and the sound button.
  *
  *   pnpm test
  */
@@ -16,6 +16,7 @@ const NONE = {
   difficulty: null,
   direction: null,
   raceText: null,
+  listeningText: null,
   sound: null,
 };
 
@@ -26,6 +27,7 @@ describe("parseSettings", () => {
       difficulty: "normal",
       direction: "toTarget",
       raceText: "words",
+      listeningText: "words",
       sound: "on",
     });
   });
@@ -35,7 +37,8 @@ describe("parseSettings", () => {
       packId: "es-en",
       difficulty: "hard",
       direction: "toBase",
-      raceText: "sentences",
+      raceText: "words",
+      listeningText: "sentences",
       sound: "off",
     };
 
@@ -43,14 +46,16 @@ describe("parseSettings", () => {
   });
 
   it("falls back to base to target and WORDS for values it doesn't know", () => {
-    const { direction, raceText } = parseSettings({
+    const { direction, raceText, listeningText } = parseSettings({
       ...NONE,
       direction: "sideways",
       raceText: "poems",
+      listeningText: "songs",
     });
 
     assert.equal(direction, "toTarget");
     assert.equal(raceText, "words");
+    assert.equal(listeningText, "words");
   });
 
   it("asks for the language again when the remembered one is unknown or can't be chosen", () => {

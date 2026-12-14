@@ -1,3 +1,4 @@
+import { hasListeningSentences } from "@fluency-arcade/core/game/minigames/listening/listeningRounds";
 import {
   duelDirection,
   promptKindsOf,
@@ -8,10 +9,12 @@ import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
 
 import { Screen } from "@/components/Screen";
+import { useSettings } from "@/features/settings/SettingsProvider";
 import {
   MINIGAME_RULES,
   type MobileRoundMinigameId,
 } from "@/game/minigames/mobileMinigames";
+import { TextSwitch } from "@/game/minigames/shared/TextSwitch";
 import { useSoloDuel } from "@/game/useSoloDuel";
 import { useReduceMotion } from "@/lib/useReduceMotion";
 
@@ -56,13 +59,17 @@ export function Duel({
     ...bestQuery(packId, minigameId),
     enabled,
   });
-  const kinds = promptKindsOf(minigameId, direction);
+  const { listeningText, setListeningText } = useSettings();
+  // Listening's switch shows where the pack has sentences for it; otherwise it plays words.
+  const offered = minigameId === "listening" && hasListeningSentences(pack);
+  const text = offered ? listeningText : "words";
+  const kinds = promptKindsOf(minigameId, direction, text);
   const { data: due } = useQuery({ ...dueQuery(packId, kinds), enabled });
   const { data: missed } = useQuery({ ...missedQuery(packId, kinds), enabled });
   const { state, fuseLit, start, submit, spoken } = useSoloDuel(
     pack,
     MINIGAME_RULES[minigameId],
-    { direction, difficulty },
+    { direction, difficulty, text },
     best,
     null,
     practice,
@@ -89,6 +96,15 @@ export function Duel({
             onStart={start}
             onSubmit={submit}
             onSpoken={spoken}
+            ready={
+              offered && (
+                <TextSwitch
+                  label={t("listening.textLabel")}
+                  value={text}
+                  onChange={setListeningText}
+                />
+              )
+            }
           />
         )}
       </DuelFrame>

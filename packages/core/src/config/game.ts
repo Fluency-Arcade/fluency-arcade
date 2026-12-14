@@ -180,8 +180,12 @@ export const MATCH = {
 export const LISTENING = {
   /** With no voice reported by then, the browser has none and the Listening card stays away. */
   voicesWaitMs: 1000,
-  /** The fuse starts by then if the browser never reports the first saying finished. */
-  firstSayingMaxMs: 2000,
+  /**
+   * The fuse starts by then if the device never reports the first saying
+   * finished: long enough for the longest pack sentence (about 4.5 s at the
+   * voice's own rate), so a sentence is said once before its fuse runs.
+   */
+  firstSayingMaxMs: 6000,
   /** SLOWER's speech rate (SpeechSynthesis `rate`, 1 is the voice's own). */
   slowerRate: 0.7,
 } as const;

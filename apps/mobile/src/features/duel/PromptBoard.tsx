@@ -1,5 +1,6 @@
 import type { DuelState } from "@fluency-arcade/core/game/duel";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
+import type { ReactNode } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
@@ -12,19 +13,23 @@ import { FeedbackBand } from "./FeedbackBand";
 import { FuseBar } from "./FuseBar";
 
 /**
- * The middle of the board: START on the ready screen, then the countdown,
- * then the prompt, its fuse and the feedback band over it.
+ * The middle of the board: START on the ready screen (under `ready`, when
+ * given), then the countdown, then the prompt, its fuse and the feedback
+ * band over it.
  */
 export function PromptBoard({
   state,
   pack,
   fuseLit,
   onStart,
+  ready,
 }: {
   state: DuelState;
   pack: PackShell;
   fuseLit: number;
   onStart: () => void;
+  /** Shown over START on the ready screen: Listening's text switch. */
+  ready?: ReactNode;
 }) {
   const t = useTranslations();
   const { phase, count } = state;
@@ -33,12 +38,15 @@ export function PromptBoard({
   return (
     <View style={styles.area}>
       {phase === "idle" && (
-        <PixelButton
-          label={t("start")}
-          onPress={onStart}
-          style={styles.start}
-          labelStyle={styles.startLabel}
-        />
+        <View style={styles.ready}>
+          {ready}
+          <PixelButton
+            label={t("start")}
+            onPress={onStart}
+            style={styles.start}
+            labelStyle={styles.startLabel}
+          />
+        </View>
       )}
       {phase === "countdown" && <Countdown count={count} />}
       {fuseActive && (
@@ -110,6 +118,8 @@ const styles = StyleSheet.create({
     paddingBottom: 60,
     overflow: "hidden",
   },
+  // Typing race's spacing between its switch and START.
+  ready: { alignItems: "center", gap: 28 },
   start: { minWidth: 180, minHeight: 60 },
   startLabel: { fontSize: 28, letterSpacing: 3 },
   prompt: {
