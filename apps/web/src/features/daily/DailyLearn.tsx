@@ -62,12 +62,16 @@ export function DailyLearn({
               {counts}
               <span className={l.date}> · {date}</span>
             </span>
-            {canSay && (
-              <Button variant="outlined" className={l.playAll} onClick={sayAll}>
-                <SpeakerIcon on className={l.speakerIcon} />
-                {t("daily.learn.playAll")}
-              </Button>
-            )}
+            {/* Laid out before a voice is known, hidden, so the heading doesn't move when it shows. */}
+            <Button
+              variant="outlined"
+              className={`${l.playAll} ${canSay ? "" : l.unheard}`}
+              onClick={sayAll}
+              disabled={!canSay}
+            >
+              <SpeakerIcon on className={l.speakerIcon} />
+              {t("daily.learn.playAll")}
+            </Button>
           </div>
           <ul
             className={`${u.panel} ${l.list}`}

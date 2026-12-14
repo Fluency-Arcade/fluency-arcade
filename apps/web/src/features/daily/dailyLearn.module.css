@@ -69,6 +69,11 @@
   letter-spacing: 2px;
 }
 
+/* PLAY ALL before a voice is known, or with none: its place kept, unseen and out of reach. */
+.unheard {
+  visibility: hidden;
+}
+
 .speakerIcon {
   width: auto;
   height: 14px;
