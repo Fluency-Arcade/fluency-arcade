@@ -4,7 +4,13 @@
  */
 import { isPromptKind } from "../minigames/shared/ids.ts";
 import type { PromptKind, Reason } from "../types.ts";
-import { type Card, cardOf, isDue } from "./cardOf.ts";
+import {
+  type Card,
+  type CardAnswer,
+  cardOf,
+  type CardRating,
+  isDue,
+} from "./cardOf.ts";
 
 /** One answer from the round log. */
 export interface AnswerRow {
@@ -12,7 +18,18 @@ export interface AnswerRow {
   promptKind: PromptKind;
   outcome: Reason;
   at: Date;
+  /** A flashcard's rating (#764); null or left out for a game's round. */
+  rating?: CardRating | null;
 }
+
+/** A round-log row as `cardOf` replays it. */
+export const cardAnswerOf = (
+  row: Pick<AnswerRow, "at" | "outcome" | "rating">,
+): CardAnswer => ({
+  at: row.at,
+  right: row.outcome === "correct",
+  rating: row.rating,
+});
 
 /** A round with how long it took (null on a timeout), for the Progress page's SPEED (#596). */
 export type TimedAnswerRow = AnswerRow & { answerMs: number | null };
@@ -49,10 +66,7 @@ export function dueCards(rows: readonly AnswerRow[], now: Date): DueCard[] {
   return [...byCard.values()]
     .map((answers): Scored => {
       const { itemId, promptKind } = answers[0];
-      const card = cardOf(
-        answers.map((a) => ({ at: a.at, right: a.outcome === "correct" })),
-        now,
-      );
+      const card = cardOf(answers.map(cardAnswerOf), now);
 
       return { itemId, promptKind, ...card };
     })
