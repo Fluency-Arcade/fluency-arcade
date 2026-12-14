@@ -34,12 +34,10 @@ function ListeningRound({
   fuseLit,
   onSubmit,
   onSpoken,
-  locked = false,
-  band,
 }: PlayAreaProps) {
   const t = useTranslations();
   const { round, phase, outcome, promptSpoken } = state;
-  const live = phase === "playing" && !locked;
+  const live = phase === "playing";
   const { speaking, say, voiceless } = useSpokenWord(
     round.prompt,
     pack.meta.target.voices,
@@ -49,9 +47,7 @@ function ListeningRound({
   return (
     <View style={styles.play}>
       <View style={styles.side}>
-        {band ? (
-          band
-        ) : outcome && phase === "resolving" ? (
+        {outcome && phase === "resolving" ? (
           <ListeningFeedback state={state} />
         ) : (
           <>

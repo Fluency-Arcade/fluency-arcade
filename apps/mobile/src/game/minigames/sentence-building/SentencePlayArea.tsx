@@ -25,17 +25,10 @@ export function SentencePlayArea(props: PlayAreaProps) {
   return <SentenceRound key={rounds.length - (outcome ? 1 : 0)} {...props} />;
 }
 
-function SentenceRound({
-  state,
-  pack,
-  fuseLit,
-  onSubmit,
-  locked = false,
-  band,
-}: PlayAreaProps) {
+function SentenceRound({ state, pack, fuseLit, onSubmit }: PlayAreaProps) {
   const t = useTranslations();
   const { round, phase, outcome } = state;
-  const live = phase === "playing" && !locked;
+  const live = phase === "playing";
   /** Tile indices in the order the player placed them. */
   const [placed, setPlaced] = useState<number[]>([]);
   const complete = placed.length === (round.options?.length ?? 0);
@@ -72,7 +65,7 @@ function SentenceRound({
           onPress={() => onSubmit(builtSentence(round, placed))}
           style={styles.check}
         />
-        {band === undefined ? <FeedbackBand state={state} pack={pack} /> : band}
+        <FeedbackBand state={state} pack={pack} />
       </View>
     </>
   );

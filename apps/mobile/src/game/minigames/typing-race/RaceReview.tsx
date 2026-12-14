@@ -17,12 +17,9 @@ import { colors, fonts } from "@/theme/theme";
 export function RaceReview({
   misses,
   pack,
-  heading,
 }: {
   misses: RaceMiss[];
   pack: LanguagePack;
-  /** Versus names whose words they are; solo shows TO REVIEW. */
-  heading?: string;
 }) {
   const t = useTranslations();
   const { target, base } = pack.meta;
@@ -30,7 +27,7 @@ export function RaceReview({
   return (
     <View>
       <Text accessibilityRole="header" style={styles.heading}>
-        {heading ?? t("toReview")}
+        {t("toReview")}
       </Text>
       {/* Index keys: the list is fixed while shown. */}
       {misses.map((miss, i) => (

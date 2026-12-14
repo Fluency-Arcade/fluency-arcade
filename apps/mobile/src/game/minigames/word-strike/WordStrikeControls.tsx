@@ -18,12 +18,7 @@ const PLAIN_TEXT = {
 } as const;
 
 /** Word Strike's answer input and GO, with the wrong-keyboard hint under them. */
-export function WordStrikeControls({
-  round,
-  phase,
-  onSubmit,
-  locked = false,
-}: ControlsProps) {
+export function WordStrikeControls({ round, phase, onSubmit }: ControlsProps) {
   const t = useTranslations();
   const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
   // What is typed for this prompt, and how many answers were caught on the
@@ -53,7 +48,7 @@ export function WordStrikeControls({
   useAnnounce(hint);
 
   const submit = (answer: string) => {
-    if (phase !== "playing" || locked || !answer.trim()) {
+    if (phase !== "playing" || !answer.trim()) {
       return;
     }
 
@@ -104,7 +99,7 @@ export function WordStrikeControls({
         <PixelButton
           label={t("go")}
           silent
-          disabled={phase !== "playing" || locked}
+          disabled={phase !== "playing"}
           onPress={() => submit(text)}
         />
       </View>
