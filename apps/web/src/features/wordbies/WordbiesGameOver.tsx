@@ -3,7 +3,7 @@ import {
   gotThrough,
   knockedOut,
 } from "@fluency-arcade/core/features/wordbies/wordbiesRecord";
-import { padScore } from "@fluency-arcade/core/game/duel";
+import { missesOf, padScore } from "@fluency-arcade/core/game/duel";
 import type { PlayedRound } from "@fluency-arcade/core/game/types";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
@@ -13,6 +13,7 @@ import { LangSpan } from "../../components/LangSpan";
 import { Stik } from "../coach/Stik.tsx";
 import { GameOverPanel } from "../duel/GameOverPanel";
 import { CrossIcon, TickIcon } from "../duel/ReviewIcons";
+import { LevelNudge } from "../level-check/LevelNudge";
 
 import o from "../duel/gameOver.module.css";
 import w from "./wordbies.module.css";
@@ -109,6 +110,12 @@ export function WordbiesGameOver({
         pack={pack}
         onStart={onStart}
         coach={null}
+        nudge={
+          <LevelNudge
+            rounds={state.rounds.length}
+            right={state.rounds.length - missesOf(state.rounds).length}
+          />
+        }
         result={
           <>
             {t("wordbies.result", {

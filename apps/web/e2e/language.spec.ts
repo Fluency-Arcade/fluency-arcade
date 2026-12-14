@@ -59,6 +59,29 @@ test("a first visit picks a language, lands on the hub and remembers it", async 
   }
 });
 
+test("a first visit's CONTINUE keeps the language picked at first", async ({
+  page,
+}) => {
+  const korean = page.getByRole("radio", { name: /KOREAN/ });
+
+  await page.goto("/");
+  await expectHydrated(korean);
+  await expect(korean).toBeChecked();
+
+  const choice = page.waitForResponse(
+    async (r) =>
+      (await r.headerValue("set-cookie"))?.includes(PACK_COOKIE) === true,
+  );
+
+  await page.getByRole("button", { name: en.nav.continue }).click();
+  expect((await (await choice).headerValue("set-cookie")) ?? "").toContain(
+    `${PACK_COOKIE}=ko-en`,
+  );
+  await expect(
+    page.getByRole("link", { name: new RegExp(en.nav.single) }),
+  ).toBeVisible();
+});
+
 test("a cookie naming the hidden English for Korean speakers course falls back to the language step", async ({
   page,
   context,

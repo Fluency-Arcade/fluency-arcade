@@ -56,6 +56,14 @@ The number of right answers in a row; it multiplies points up to a cap.
 **Difficulty**:
 Easy, Normal or Hard, picked in the Single player area (in the side column on a desktop, in the settings dialog on a phone or tablet; ↑ ↓ change it too); one setting shared by every minigame, remembered in this browser. It decides which tiers the duel draws items from: Easy tier 1, Normal tiers 1–2, Hard every tier. A gap sentence counts as the tier of the item it tests. It does not change the fuse.
 _Avoid_: Level (a stage is a level of the duel), mode
+
+**Level check**:
+A new account's first screen after the language step or signing in, at `/` in place of the hub (ADR 0032), on a pack with made-up words: WHERE ARE YOU? (four tiles; BRAND NEW sets Easy at once), then bands of words to tap as known, a five-word quick check of words tapped, and the result, which sets the difficulty: level 0 Easy, 1 Normal, 2 or 3 Hard. The level is the highest band passed, one lower at two or more quick check misses. Shown once per browser (SKIP or the end sets the `wd-level-check` cookie) and only to an account with no game yet; FIND MY LEVEL by the Single player area's difficulty retakes it at `/level`. The next five solo game overs after it may offer TOO EASY? or TOUGH ONE?, a move up or down a difficulty. Nothing is saved to the account.
+_Avoid_: Placement test, onboarding quiz
+
+**Band**:
+One screen of the level check's words: 10 words of one tier (band 1 is tier 1) and 5 made-up words, shuffled. Its score is real words tapped minus two for each made-up word tapped; 8 or more passes. After a pass the band above is checked, after a first fail the band below.
+_Avoid_: Level, tier (a band is shown, a tier is set in the pack)
 _Avoid_: Streak
 
 **Sound effects**:
@@ -136,6 +144,10 @@ _Avoid_: Furigana, romanisation, pronunciation
 **Tier**:
 How hard an item is, from 1 (easiest) to 3, set in the language pack: a word's comes from its grade or frequency band in the source list, a grammar point's is set by hand in the order a course teaches it. A right answer is worth more points the higher its item's tier.
 _Avoid_: Grade (that is the source list's word for it), level
+
+**Made-up word**:
+A word that looks and sounds like the target language's but isn't one, listed in a pack's optional `madeUp.json` (at least 30, none an item's target) and mixed into the level check's bands, so tapping every tile doesn't pass. A pack without them has no level check.
+_Avoid_: Fake word, pseudo-word, distractor (that is a wrong option)
 
 **Prompt**:
 One way of asking about an item, which the player must answer: a word to translate or a gap sentence. Each prompt tests exactly one item.
