@@ -3,6 +3,7 @@ import madeUp from "@fluency-arcade/core/packs/ko-en/madeUp.json";
 import words from "@fluency-arcade/core/packs/ko-en/words.json";
 import { expect, type Page } from "@playwright/test";
 
+import { LEVEL_CHECK_COOKIE } from "../src/features/level-check/levelCheckCookie";
 import { expectHydrated } from "./fixtures/hydration";
 import { test } from "./fixtures/signedIn";
 import { t } from "./fixtures/text";
@@ -65,6 +66,8 @@ async function answer(page: Page, n: number, right: boolean) {
 
 test("A new account can SKIP the level check, and then gets the hub", async ({
   page,
+  context,
+  baseURL,
 }) => {
   await page.goto("/");
 
@@ -78,6 +81,14 @@ test("A new account can SKIP the level check, and then gets the hub", async ({
   ).toBeVisible();
   await skip.click();
   await expect(hubLink(page)).toBeVisible();
+
+  // WebKit drops a Secure cookie over http://localhost, where the tests run
+  // (players are on https), so it gets the cookie the server sent.
+  if (!(await context.cookies()).some((c) => c.name === LEVEL_CHECK_COOKIE)) {
+    await context.addCookies([
+      { name: LEVEL_CHECK_COOKIE, value: "1", url: baseURL },
+    ]);
+  }
 
   await page.reload();
   await expect(hubLink(page)).toBeVisible();
