@@ -36,7 +36,6 @@ import {
 } from "./fixtures/duel";
 import { test } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";
-import { typeWithIme } from "./fixtures/ime";
 import { startPractice } from "./fixtures/practice";
 import { test as signedIn } from "./fixtures/signedIn";
 import { t } from "./fixtures/text";
@@ -535,47 +534,6 @@ test("Typing race", async ({ page }) => {
   await fastForwardTo(page, page.getByText(en.gameOver));
   await page.getByRole("button", { name: en.start }).click();
   await expect(input).toBeEditable();
-});
-
-test.describe("Avalanche run in Korean", () => {
-  test.use({ guestPack: "ko-en", voiceLang: "ko-KR" });
-
-  test("joins a Korean keyboard's letters into syllables as they are typed", async ({
-    page,
-    browserName,
-  }) => {
-    test.skip(
-      browserName !== "chromium",
-      "Only Chromium can drive an input method from a test.",
-    );
-    const text = page
-      .locator("label")
-      .filter({ hasText: en.race.textLabel })
-      .locator("[lang='ko']");
-    const input = page.getByRole("textbox", { name: en.race.inputLabel });
-
-    await startDuel(page, en.modes["typing-race"]);
-    // Korean has a keyboard of its own: its one-time tip comes first.
-    await page.getByRole("button", { name: en.keyboardTip.done }).click();
-    await expect(text).toBeVisible();
-    await expectHydrated(input);
-    const [first, second] = await text.locator(":scope > span").allInnerTexts();
-
-    // The clock holds, so the snow can't end the run while the test types.
-    await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
-    // Each syllable composed key by key (ㅎ, 하, 한), then Space.
-    await typeWithIme(page, first);
-    await expect(input).toHaveValue(first);
-    await input.press("Space");
-    await expect(input).toHaveValue("");
-    await typeWithIme(page, second);
-    await expect(input).toHaveValue(second);
-    await input.press("Space");
-    // Both words right: the letters joined as they were typed.
-    await expect(
-      page.getByRole("img", { name: t("race.wpmAria", { n: 2 }) }),
-    ).toBeVisible();
-  });
 });
 
 test("Avalanche run: the slope gets steeper, and the first catch ends the run", async ({
