@@ -65,6 +65,18 @@
   --screen-gap: calc(14px * var(--s));
 }
 
+/* An arcade game's duel: wider, for its scene, as Wordbies' run. */
+.arcadeScreen {
+  max-width: calc(1220px * var(--s));
+  max-height: calc(900px * var(--s));
+}
+
+/* Its board is as tall as its scene and what is under it. */
+.arcadeScreen .board {
+  flex: 0 1 auto;
+  min-height: 0;
+}
+
 /* Wrong answer: the edge of the whole page flashes pink-red. Fixed to the
    visible area like the page (--vvtop, --vvh), not the layout viewport, so
    with the keyboard open no edge sits under it. */
@@ -298,6 +310,24 @@
   color: var(--ink);
   background: var(--player);
   animation: tagIn 240ms steps(3, end);
+}
+
+/* An arcade game's combo beside the score (round 63). */
+.comboTag {
+  padding: calc(2px * var(--s)) calc(6px * var(--s));
+  font-size: calc(14px * var(--s));
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--accent);
+}
+
+/* An arcade game's STAGE n over the score, and an account's best beside it. */
+.arcadeLine {
+  display: flex;
+  gap: calc(14px * var(--s));
+  justify-content: flex-end;
+  font-weight: 700;
+  color: var(--ink);
 }
 
 @keyframes tagIn {

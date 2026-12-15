@@ -35,10 +35,10 @@ export function DuelBoard({
   /** Shown over START on the ready screen: Listening's text switch. */
   ready?: ReactNode;
 }) {
-  // No strip until a play area's first round: the board holds START and the countdown alone.
+  // No strip until a play area's first round: the board holds START and the countdown alone, unless an arcade game draws them in its scene.
   const waiting = state.phase === "idle" || state.phase === "countdown";
 
-  if (minigame.PlayArea && !waiting) {
+  if (minigame.PlayArea && (!waiting || minigame.arcade)) {
     return (
       <minigame.PlayArea
         state={state}
@@ -46,6 +46,7 @@ export function DuelBoard({
         fuseLit={fuseLit}
         onSubmit={onSubmit}
         onSpoken={onSpoken}
+        onStart={onStart}
       />
     );
   }

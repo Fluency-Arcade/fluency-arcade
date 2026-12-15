@@ -10,8 +10,9 @@ import { HowToStep, StageProgressVisual } from "@/components/HowToParts";
 
 import { ListenIcon } from "../../../components/icons/ListenIcon";
 import type { Minigame } from "../../types";
-import { NumbersPlayArea } from "./NumbersPlayArea";
 import { numberSayer } from "./sayNumber";
+import { TicketGameOver } from "./TicketGameOver";
+import { TicketOffice } from "./TicketOffice";
 
 import tm from "@/components/title.module.css";
 
@@ -81,7 +82,7 @@ function NumbersHowTo() {
 
 export const numbers: Minigame = {
   id: "numbers",
-  // A time or a date heard in the target language, typed in digits.
+  // Ticket office: a time, a date, a sum, a price or a count heard in the target language, typed in digits.
   usesDirection: false,
   usesDifficulty: false,
   hasContent: HAS_CONTENT.numbers,
@@ -90,7 +91,8 @@ export const numbers: Minigame = {
     startNumberDraw(pack, sayerFor(pack), {
       year: new Date().getFullYear(),
     }),
-  PlayArea: NumbersPlayArea,
+  PlayArea: TicketOffice,
+  arcade: { GameOver: TicketGameOver },
   Preview: NumbersPreview,
   HowTo: NumbersHowTo,
 };

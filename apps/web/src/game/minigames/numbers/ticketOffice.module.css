@@ -1,0 +1,643 @@
+/*
+ * Ticket office (design round 63, option B final, `Tk63BF*`): the office seen
+ * from inside, the platform through its window, and the ticket printing under
+ * the scene. --art is one art pixel of the scene and the sprites: four screen
+ * pixels on a desktop, three on a tablet, two on a phone. --t scales the
+ * ticket. Everything moves in steps, never eased.
+ */
+
+.office {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* ---------- The scene ---------- */
+
+.scene {
+  /* Art rows of the 120-row scene cut off under its bottom edge. */
+  --crop: 16;
+  --art: 4px;
+
+  position: relative;
+  flex: 0 1 calc(96 * var(--art));
+  min-height: calc(40 * var(--art));
+  overflow: hidden;
+  image-rendering: pixelated;
+  background: var(--ink);
+  border-block-start: var(--border);
+}
+
+/* Game over: a shorter strip of the closed office. */
+.closed {
+  --crop: 32;
+
+  flex: none;
+  height: calc(62 * var(--art));
+}
+
+/* The whole scene, its window centred, anchored to the scene's bottom. */
+.world {
+  position: absolute;
+  bottom: calc(var(--crop) * -1 * var(--art));
+  left: calc(50% - 192 * var(--art));
+  width: calc(384 * var(--art));
+  height: calc(120 * var(--art));
+}
+
+.world > * {
+  position: absolute;
+}
+
+.layer {
+  inset: 0;
+  background: no-repeat 0 0 / 100% 100%;
+}
+
+.outside {
+  background-image: url("/brand/ticket-office/outside.png");
+}
+
+.inside {
+  background-image: url("/brand/ticket-office/inside.png");
+}
+
+.glass {
+  background-image: url("/brand/ticket-office/glass.png");
+}
+
+/* Down on the ready screen and at game over; it rolls up over the countdown. */
+.shutter {
+  top: calc(26 * var(--art));
+  left: calc(150 * var(--art));
+  width: calc(84 * var(--art));
+  height: calc(58 * var(--art));
+  background: url("/brand/ticket-office/shutter.png") no-repeat 0 100% /
+    calc(84 * var(--art)) calc(58 * var(--art));
+}
+
+.opening .shutter {
+  animation: shutterUp 2600ms steps(13) forwards;
+}
+
+@keyframes shutterUp {
+  to {
+    height: 0;
+  }
+}
+
+.stik {
+  --stik-px: var(--art);
+
+  top: calc(42 * var(--art));
+  left: calc(104 * var(--art));
+}
+
+/* ---------- Travellers: 32x40 art-pixel cells, a row each, 7 frames ---------- */
+
+.sprite {
+  display: block;
+  width: calc(32 * var(--art));
+  height: calc(40 * var(--art));
+  background: url("/brand/ticket-office/travellers.png") no-repeat;
+  background-position-x: calc(var(--frame, 0) * -32 * var(--art));
+  background-position-y: calc(var(--row) * -40 * var(--art));
+  background-size: calc(224 * var(--art)) calc(120 * var(--art));
+}
+
+.cat {
+  --row: 0;
+}
+
+.commuter {
+  --row: 1;
+}
+
+.frog {
+  --row: 2;
+}
+
+.stand {
+  --frame: 0;
+}
+
+/* Talking takes turns with standing while the device voice speaks. */
+.talk {
+  animation: talk 360ms steps(1) infinite;
+}
+
+.walk {
+  animation: walk 280ms steps(1) infinite;
+}
+
+/* From half their patience: waiting. */
+.wait {
+  --frame: 4;
+}
+
+.cross {
+  --frame: 5;
+
+  animation: fume 240ms steps(1) 3;
+}
+
+/* Served: a hop or two. */
+.happy {
+  --frame: 6;
+
+  animation: hop 300ms steps(1) 2;
+}
+
+@keyframes talk {
+  0% {
+    background-position-x: calc(-32 * var(--art));
+  }
+
+  50% {
+    background-position-x: 0;
+  }
+}
+
+@keyframes walk {
+  0% {
+    background-position-x: calc(-64 * var(--art));
+  }
+
+  50% {
+    background-position-x: calc(-96 * var(--art));
+  }
+}
+
+@keyframes hop {
+  0% {
+    transform: translateY(calc(-3 * var(--art)));
+  }
+
+  50% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes fume {
+  0% {
+    transform: translateX(calc(-1 * var(--art)));
+  }
+
+  50% {
+    transform: translateX(calc(1 * var(--art)));
+  }
+}
+
+.queued {
+  width: calc(32 * var(--art));
+  height: calc(40 * var(--art));
+}
+
+/* The traveller at the hatch walks up from the front of the queue. */
+.atHatch {
+  top: calc(46 * var(--art));
+  left: calc(176 * var(--art));
+  width: calc(32 * var(--art));
+  height: calc(40 * var(--art));
+  animation: walkUp 480ms steps(6) both;
+}
+
+.walkingUp,
+.arrived {
+  position: absolute;
+  inset: 0;
+}
+
+.walkingUp {
+  animation:
+    walk 240ms steps(1) 2,
+    gone 1ms 480ms forwards;
+}
+
+.arrived {
+  animation: gone 480ms steps(1);
+}
+
+@keyframes walkUp {
+  from {
+    transform: translate(calc(22 * var(--art)), calc(-6 * var(--art)));
+  }
+}
+
+@keyframes gone {
+  from,
+  to {
+    visibility: hidden;
+  }
+}
+
+/* The last traveller leaves the hatch as the next walks up. */
+.leaving {
+  top: calc(46 * var(--art));
+  left: calc(176 * var(--art));
+  animation:
+    leave 600ms steps(8) forwards,
+    gone 1ms 600ms forwards;
+}
+
+.leaving .sprite {
+  transform: scaleX(-1);
+}
+
+@keyframes leave {
+  to {
+    transform: translateX(calc(-34 * var(--art)));
+  }
+}
+
+/* ---------- The speech bubble: REPLAY, and the patience bar (the fuse) ---------- */
+
+.bubble {
+  bottom: calc(77 * var(--art));
+  left: calc(172 * var(--art));
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: calc(6px * var(--s));
+  align-items: flex-start;
+  max-width: calc(108 * var(--art));
+}
+
+.say {
+  --focus-shadow: 4px;
+
+  position: relative;
+  display: flex;
+  gap: calc(10px * var(--s));
+  align-items: center;
+  padding: calc(8px * var(--s)) calc(14px * var(--s));
+  font-family: var(--font-ui);
+  font-size: calc(15px * var(--s));
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 1px;
+  white-space: nowrap;
+  background: var(--board);
+  border: var(--border);
+  box-shadow: 4px 4px 0 var(--night);
+}
+
+/* The bubble's tail, down to the traveller. */
+.say::after {
+  position: absolute;
+  bottom: -12px;
+  left: 14px;
+  width: 12px;
+  height: 8px;
+  content: "";
+  background: var(--board);
+  border: inherit;
+  border-top: 0;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+button.say:hover:not([aria-disabled="true"]) {
+  background: var(--accent-pale);
+}
+
+/* What they said, once the round is over, or with no voice for the language. */
+.words {
+  font-family: var(--font-words);
+  font-size: calc(20px * var(--s));
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0;
+  white-space: normal;
+}
+
+.hit {
+  border-color: var(--player-ink);
+}
+
+.miss {
+  border-color: var(--rival-ink);
+}
+
+.speaker {
+  flex: none;
+  width: calc(24px * var(--s));
+  height: calc(24px * var(--s));
+}
+
+.patience {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  background: var(--ink);
+}
+
+.patience span {
+  width: calc(11px * var(--s));
+  height: calc(8px * var(--s));
+  background: var(--muted);
+}
+
+.patience .on {
+  background: var(--accent);
+}
+
+.low .on {
+  background: var(--rival);
+}
+
+/* Before the prompt has been said once, the patience waits, outlined. */
+.waiting .on {
+  background: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.points {
+  top: calc(48 * var(--art));
+  left: calc(150 * var(--art));
+  z-index: 4;
+  font-size: calc(30px * var(--s));
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent);
+  text-shadow: 3px 3px 0 var(--night);
+  animation: rise 480ms steps(4) both;
+}
+
+.points small {
+  display: block;
+  font-size: 0.55em;
+  color: var(--board);
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(calc(6 * var(--art)));
+  }
+}
+
+/* ---------- Over the scene: START, the countdown, RUSH HOUR ---------- */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ReadyStart's OR PRESS ENTER, on a dark tag over the shutter. */
+.overlay > * > span:last-child {
+  padding: 2px 8px;
+  color: var(--board);
+  background: var(--ink);
+}
+
+.rush {
+  position: absolute;
+  top: 6px;
+  right: 0;
+  left: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: center;
+  padding: calc(8px * var(--s)) 0 calc(7px * var(--s));
+  color: var(--board);
+  background: var(--ink);
+  border-block: 4px solid var(--accent);
+  animation: bandIn 240ms steps(3) both;
+}
+
+.rush b {
+  font-size: calc(34px * var(--s));
+  color: var(--accent);
+  letter-spacing: 5px;
+  text-shadow: 3px 3px 0 var(--night);
+}
+
+.rush span {
+  font-size: calc(15px * var(--s));
+  letter-spacing: 2px;
+}
+
+@keyframes bandIn {
+  from {
+    transform: scaleY(0.2);
+  }
+}
+
+/* ---------- The ticket strip: the printer's slot and the ticket ---------- */
+
+.strip {
+  --t: var(--s);
+
+  position: relative;
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding: calc(30px * var(--t)) calc(16px * var(--s)) calc(34px * var(--t));
+  background: var(--track);
+  border-block-start: var(--border);
+}
+
+.slot {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(640px, 92%);
+  height: 10px;
+  background: var(--night);
+  transform: translateX(-50%);
+}
+
+.ticketSpot {
+  position: relative;
+}
+
+.ticket {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  color: var(--ink);
+  background: var(--accent-pale);
+  border: var(--border);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+/* Printed PAID: it lifts to the traveller. */
+.lift {
+  animation: lift 360ms steps(4) forwards;
+}
+
+@keyframes lift {
+  to {
+    transform: translateY(calc(-30px * var(--t)));
+  }
+}
+
+.stub {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  justify-content: space-between;
+  padding: calc(10px * var(--t)) calc(12px * var(--t));
+  font-weight: 700;
+  color: var(--board);
+  background: var(--rival);
+}
+
+.blank .stub {
+  background: var(--line);
+}
+
+.stubKind {
+  font-size: calc(17px * var(--t));
+  letter-spacing: 2px;
+}
+
+.stubNo {
+  font-size: calc(12px * var(--t));
+  letter-spacing: 1px;
+}
+
+.perf {
+  width: 4px;
+  background: repeating-linear-gradient(var(--ink) 0 4px, transparent 4px 9px);
+}
+
+.ticketBody {
+  display: flex;
+  flex-direction: column;
+  gap: calc(8px * var(--t));
+  padding: calc(10px * var(--t)) calc(20px * var(--t)) calc(14px * var(--t));
+}
+
+.ticketAsk {
+  font-size: calc(17px * var(--t));
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.barcode {
+  width: calc(40px * var(--t));
+  margin: 10px 12px 10px 0;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ink) 0 3px,
+    transparent 3px 5px,
+    var(--ink) 5px 6px,
+    transparent 6px 9px
+  );
+}
+
+.stamp {
+  position: absolute;
+  top: calc(-22px * var(--t));
+  right: calc(24px * var(--t));
+  padding: 4px 10px;
+  font-size: calc(20px * var(--t));
+  font-weight: 700;
+  color: var(--player-ink);
+  letter-spacing: 3px;
+  background: var(--board);
+  border: 4px solid var(--player-ink);
+  animation: stamp 240ms steps(3) both;
+}
+
+.void {
+  color: var(--rival-ink);
+  border-color: var(--rival-ink);
+}
+
+@keyframes stamp {
+  from {
+    transform: scale(1.6);
+  }
+}
+
+.itWas {
+  position: absolute;
+  top: calc(100% + 12px * var(--t));
+  right: 0;
+  left: 0;
+  font-size: calc(17px * var(--t));
+  font-weight: 700;
+  color: var(--rival-ink);
+  text-align: center;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.itWas b {
+  padding: 0 6px;
+  color: var(--ink);
+  background: var(--accent);
+}
+
+/* ---------- Game over ---------- */
+
+.reviewKind {
+  padding: 2px 6px;
+  font-family: var(--font-ui);
+  font-size: calc(12px * var(--s));
+  font-weight: 700;
+  letter-spacing: 1px;
+  background: var(--accent);
+}
+
+.served {
+  margin-block-start: calc(14px * var(--s));
+}
+
+.servedHeading {
+  padding-block: 4px;
+  cursor: pointer;
+}
+
+.servedHeading::marker {
+  color: var(--player-ink);
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (width < 1200px) {
+  .scene {
+    --art: 3px;
+  }
+}
+
+@media (width < 600px) {
+  .scene {
+    --art: 2px;
+  }
+
+  .strip {
+    --t: calc(0.72 * var(--s));
+
+    padding-inline: 4px;
+  }
+
+  .overlay > div > button:first-child {
+    min-width: 0;
+    padding: calc(8px * var(--s)) calc(28px * var(--s));
+    font-size: calc(28px * var(--s));
+  }
+}
+
+/* The traveller still comes and goes; the hops, fuming and flourishes stop. */
+@media (prefers-reduced-motion: reduce) {
+  .talk,
+  .cross,
+  .happy,
+  .points,
+  .rush,
+  .stamp,
+  .lift,
+  .opening .shutter {
+    animation: none;
+  }
+}

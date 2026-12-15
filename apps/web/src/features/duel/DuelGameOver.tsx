@@ -1,7 +1,9 @@
 import { type DuelState, missesOf } from "@fluency-arcade/core/game/duel";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
+import type { ComponentType } from "react";
 
 import type { DailyLoad } from "@/features/daily/useDailyStatus";
+import type { ArcadeGameOverProps } from "@/game/types";
 
 import { GameOverCoach } from "../coach/GameOverCoach";
 import { DailyDone } from "../daily/DailyDone";
@@ -19,6 +21,7 @@ export function DuelGameOver({
   onStart,
   onMenu,
   onOpenSignIn,
+  GameOver,
 }: {
   state: DuelState;
   pack: LanguagePack;
@@ -29,35 +32,46 @@ export function DuelGameOver({
   onStart: () => void;
   onMenu: () => void;
   onOpenSignIn?: () => void;
+  /** An arcade game's own game over (`Minigame.arcade`), around the same coach row and nudge. */
+  GameOver?: ComponentType<ArcadeGameOverProps>;
 }) {
   // A daily challenge always ends on DAILY DONE, drawn without Stik's row (round 46, R46BDesk).
   if (daily) {
     return <DailyDone state={state} load={dailyLoad} onBack={onMenu} />;
   }
 
-  return (
+  // A practice duel deals only missed items, at no difficulty.
+  const nudge = !state.practice && (
+    <LevelNudge
+      rounds={state.rounds.length}
+      right={state.rounds.length - missesOf(state.rounds).length}
+    />
+  );
+  const coach = (
+    <GameOverCoach
+      game={duelCoachGame(state)}
+      pack={pack}
+      signedIn={signedIn}
+      daily={null}
+      onOpenSignIn={onOpenSignIn}
+    />
+  );
+
+  return GameOver ? (
+    <GameOver
+      state={state}
+      pack={pack}
+      onStart={onStart}
+      coach={coach}
+      nudge={nudge}
+    />
+  ) : (
     <GameOverPanel
       state={state}
       pack={pack}
       onStart={onStart}
-      nudge={
-        // A practice duel deals only missed items, at no difficulty.
-        !state.practice && (
-          <LevelNudge
-            rounds={state.rounds.length}
-            right={state.rounds.length - missesOf(state.rounds).length}
-          />
-        )
-      }
-      coach={
-        <GameOverCoach
-          game={duelCoachGame(state)}
-          pack={pack}
-          signedIn={signedIn}
-          daily={null}
-          onOpenSignIn={onOpenSignIn}
-        />
-      }
+      nudge={nudge}
+      coach={coach}
     />
   );
 }

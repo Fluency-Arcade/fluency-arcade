@@ -39,10 +39,13 @@ function YourHearts({ state }: { state: DuelState }) {
 export function Hud({
   state,
   progress,
+  arcade = false,
 }: {
   state: DuelState;
   /** In the stage bar's place: a story game's line squares. */
   progress?: ReactNode;
+  /** An arcade game's (round 63): STAGE n over the score and the combo beside it, with no stage bar; its points show in its scene. */
+  arcade?: boolean;
 }) {
   const t = useTranslations();
 
@@ -72,7 +75,9 @@ export function Hud({
           </div>
         )}
         <div className={styles.scoreBox} aria-live="polite">
-          {state.practice ? (
+          {arcade ? (
+            <ArcadeLine state={state} />
+          ) : state.practice ? (
             <span className={styles.best}>{t("practice.tag")}</span>
           ) : (
             state.best != null && (
@@ -82,7 +87,8 @@ export function Hud({
             )
           )}
           <span className={styles.scoreRow}>
-            {scored && (
+            {arcade && <ComboTag combo={state.combo} />}
+            {!arcade && scored && (
               <span key={`pts-${scored.key}`} className={styles.pointsTag}>
                 {t("pointsLabel", { points: scored.points })}
               </span>
@@ -98,13 +104,45 @@ export function Hud({
         </div>
       </div>
       {/* A daily challenge shows its items instead of stages; a Matching pairs board is the stage, with its own fuse instead of a bar. */}
-      {progress ??
-        (state.dailyTotal != null ? (
-          <DailyProgress state={state} />
-        ) : (
-          !state.round.board && <StageProgress state={state} stage={stage} />
-        ))}
+      {!arcade &&
+        (progress ??
+          (state.dailyTotal != null ? (
+            <DailyProgress state={state} />
+          ) : (
+            !state.round.board && <StageProgress state={state} stage={stage} />
+          )))}
     </>
+  );
+}
+
+/** An arcade game's combo beside the score, from two right in a row. */
+function ComboTag({ combo }: { combo: number }) {
+  const t = useTranslations();
+
+  return (
+    combo > 1 && (
+      <span
+        className={styles.comboTag}
+        role="img"
+        aria-label={t("numbers.comboAria", { n: combo })}
+      >
+        {t("numbers.combo", { n: combo })}
+      </span>
+    )
+  );
+}
+
+/** An arcade game's line over the score: the stage, and an account's best. */
+function ArcadeLine({ state }: { state: DuelState }) {
+  const t = useTranslations();
+
+  return (
+    <span className={`${styles.best} ${styles.arcadeLine}`}>
+      <span>{t("numbers.stage", { n: state.stage })}</span>
+      {state.best != null && (
+        <span>{t("best", { score: padScore(state.best) })}</span>
+      )}
+    </span>
   );
 }
 

@@ -43,6 +43,19 @@ export interface PlayAreaProps {
   onSubmit: (answer: string) => void;
   /** Listening: the round's word has been said once, so its fuse starts. */
   onSpoken: () => void;
+  /** START on an arcade game's ready screen, which its play area draws. */
+  onStart: () => void;
+}
+
+/** Props for an arcade game's own game over, around the shared panel's parts. */
+export interface ArcadeGameOverProps {
+  state: DuelState;
+  pack: LanguagePack;
+  onStart: () => void;
+  /** Stik's coach row, as every duel's game over has it. */
+  coach: ReactNode;
+  /** The level check's TOO EASY? or TOUGH ONE?. */
+  nudge: ReactNode;
 }
 
 /**
@@ -54,6 +67,7 @@ interface StripView {
   /** Wraps the shared prompt with the minigame's own parts around it (the daily quiz's tag and speaker). */
   PromptFrame?: ComponentType<PromptFrameProps>;
   PlayArea?: never;
+  arcade?: never;
 }
 
 /** Props for a minigame's frame around the shared prompt: the round, and the prompt itself. */
@@ -64,6 +78,12 @@ export interface PromptFrameProps {
 
 interface PlayAreaView {
   PlayArea: ComponentType<PlayAreaProps>;
+  /**
+   * An arcade game (#821): its play area draws the ready screen and the
+   * countdown too, the duel has no name plate, stage bar or Stik on the
+   * ledge, and game over is its own.
+   */
+  arcade?: { GameOver: ComponentType<ArcadeGameOverProps> };
   Controls?: never;
   PromptFrame?: never;
 }

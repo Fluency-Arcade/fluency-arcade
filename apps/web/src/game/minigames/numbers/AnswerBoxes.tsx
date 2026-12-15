@@ -22,14 +22,14 @@ import styles from "./numbers.module.css";
 const PAIR = NUMBER_DIGITS / 2;
 
 /**
- * Numbers' answer: one real numeric `<input>`, drawn as four boxes with the
- * colon or slash between for a time or a date, or as one open box for a sum
- * or a price, the same size whatever the answer (round 57, board D). Digits
- * fill left to right, the next box outlined; Backspace steps back and Enter
- * answers. Once the round is over the boxes turn green, or red with the right
- * answer in them, and a screen-reader-only line says which. The field stays
- * mounted, read-only between rounds, so it keeps focus and a phone keyboard
- * stays open.
+ * Ticket office's answer, on the ticket: one real numeric `<input>`, drawn as
+ * four boxes with the colon or slash between for a time or a date, or as one
+ * open box for a sum, a price or a count, the same size whatever the answer
+ * (round 63, `Tk63Tickets`). Digits fill left to right, the next box
+ * outlined; Backspace steps back and Enter answers. Once the round is over the
+ * boxes turn green, or red with what was typed (the ticket says what it
+ * was), and a screen-reader-only line says which. The field stays mounted,
+ * read-only between rounds, so it keeps focus and a phone keyboard stays open.
  */
 export function AnswerBoxes({
   round,
@@ -59,9 +59,6 @@ export function AnswerBoxes({
         ? "right"
         : "wrong"
       : null;
-  // The right answer's digits, without the drawn colon or slash.
-  const shown =
-    result === "wrong" ? round.reveal.text.replace(/\D/g, "") : digits;
 
   const onInput = () => {
     const field = inputRef.current;
@@ -110,7 +107,7 @@ export function AnswerBoxes({
           maxLength={most}
           readOnly={!live}
         />
-        <Cells kind={kind} shown={shown} next={live ? digits.length : null} />
+        <Cells kind={kind} shown={digits} next={live ? digits.length : null} />
       </span>
       <ResultLine result={result} answer={round.reveal.text} />
     </div>
@@ -140,24 +137,33 @@ function ResultLine({
 }
 
 /**
- * What the field is drawn as: one open box holding the digits for a sum or a
- * price, or a box per digit for a time or a date, `next` outlined.
+ * What the field is drawn as: one open box holding the digits for a sum, a
+ * price or a count (a count's with × before it, how many tickets), or a box
+ * per digit for a time or a date, `next` outlined. Empty, the ready screen's
+ * blank ticket.
  */
-function Cells({
+export function Cells({
   kind,
   shown,
   next,
 }: {
   kind: NumberKind;
-  /** The digits typed, or the right answer's once the round is lost. */
+  /** The digits typed. */
   shown: string;
   /** Which box the next digit goes in, or null between rounds. */
   next: number | null;
 }) {
+  const t = useTranslations();
+
   return (
     <span className={styles.cells} aria-hidden="true">
       {isOpenBox(kind) ? (
-        <span className={`${styles.cell} ${styles.open}`}>{shown}</span>
+        <>
+          {kind === "count" && (
+            <span className={styles.times}>{t("numbers.times")}</span>
+          )}
+          <span className={`${styles.cell} ${styles.open}`}>{shown}</span>
+        </>
       ) : (
         Array.from({ length: NUMBER_DIGITS }, (_, i) => (
           <Cell
