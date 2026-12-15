@@ -279,9 +279,8 @@ export const en = {
     oneWord: "1 WORD",
     previewAria: "Words typed against the clock",
     spaceKey: "SPACE",
-    /** The HUD's count, and game over's, of the times the snow wave caught Stik. */
-    caught: "CAUGHT ×{n}",
-    caughtAria: "Caught by the snow {n, plural, one {once} other {# times}}",
+    /** Game over when the snow wave caught Stik, which ends the run. */
+    caught: "CAUGHT",
     /** Over the scene as the wave reaches Stik. */
     caughtPop: "CAUGHT!",
     /** The band at a checkpoint, at 0:40 and 0:20 on the clock. */

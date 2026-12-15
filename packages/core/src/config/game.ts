@@ -176,8 +176,6 @@ export const RACE = {
 export const AVALANCHE = {
   /** Stik's most lead over the wave, in words; he starts with all of it. */
   maxLead: 6,
-  /** Once caught, the snow bumps Stik this many words ahead again. */
-  bumpLead: 3,
   /** The checkpoints, from GO: at 0:40 and 0:20 on the clock the slope gets STEEPER! */
   checkpointsMs: [20_000, 40_000],
   /** Each checkpoint passed adds this share of the starting pace. */
@@ -186,9 +184,8 @@ export const AVALANCHE = {
   setPace: { easy: 15, normal: 25, hard: 35 },
   /** Stik throws his arms up this long after a word typed right, and stumbles this long after a wrong one. */
   poseMs: 500,
-  /** Once caught, Stik tumbles this long, then rides on dusted with snow until `dustedMs`. */
+  /** Once caught, Stik tumbles this long under CAUGHT!, then the run is over. */
   tumbleMs: 720,
-  dustedMs: 1_500,
 } as const;
 
 /** Word Strike's directions, in switch order: base → target is a first visit's. */

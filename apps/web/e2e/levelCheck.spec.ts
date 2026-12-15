@@ -268,8 +268,9 @@ test("A Typing race all right after the check asks TOO EASY?, and MOVE UP sets t
   );
 
   await input.pressSequentially(`${right.join(" ")} `);
+  // Nothing more typed: the snow catches Stik, which ends the run.
   await page.clock.fastForward(RACE.runMs);
-  await fastForwardTo(page, page.getByText(en.race.timesUp));
+  await fastForwardTo(page, page.getByText(en.gameOver));
   await expect(page.getByText(en.levelNudge.upTitle)).toBeVisible();
   await page
     .getByRole("button", {

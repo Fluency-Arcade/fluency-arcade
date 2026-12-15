@@ -69,11 +69,7 @@ export function RaceScreen({
       <div className={styles.board}>
         {phase !== "gameOver" && (
           <>
-            <RaceHud
-              state={state}
-              secondsLeft={secondsLeft}
-              caught={avalanche.chase.caught}
-            />
+            <RaceHud state={state} secondsLeft={secondsLeft} />
             <AvalancheScene {...avalanche} still={phase !== "playing"}>
               {phase === "idle" && (
                 <RaceReady settings={settings} onStart={tip.onStart} />
@@ -86,7 +82,7 @@ export function RaceScreen({
         ) : phase === "gameOver" ? (
           <RaceGameOver
             state={state}
-            caught={avalanche.chase.caught}
+            caught={avalanche.chase.caughtAt != null}
             pack={pack}
             signedIn={account.user != null}
             onStart={tip.onStart}

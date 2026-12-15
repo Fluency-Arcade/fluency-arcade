@@ -31,6 +31,10 @@ test("the daily, learned then played to the end through misses, is kept for the 
     page.getByRole("img", {
       name: t("daily.askedAria", { n, total: DAILY_ITEMS }),
     });
+  const item = (n: number) =>
+    page.getByRole("img", {
+      name: t("daily.itemAria", { n, total: DAILY_ITEMS }),
+    });
   const choices = page
     .getByRole("group", { name: en.daily.choicesAria })
     .getByRole("button");
@@ -45,6 +49,10 @@ test("the daily, learned then played to the end through misses, is kept for the 
     page.getByRole("heading", {
       name: t("daily.learn.title", { n: DAILY_ITEMS }),
     }),
+  ).toBeVisible();
+  // Screen readers hear the streak by its label, not as a bare number.
+  await expect(
+    page.getByRole("img", { name: t("daily.learn.streakAria", { n: 0 }) }),
   ).toBeVisible();
   await expect(
     page
@@ -71,6 +79,7 @@ test("the daily, learned then played to the end through misses, is kept for the 
     await expect(choices).toHaveCount(4);
     await expect(choices.first()).toBeEnabled();
     await expect(asked(round)).toBeVisible();
+    await expect(item(round + 1)).toBeVisible();
 
     if (round >= 3) {
       await fastForwardTo(page, asked(round + 1));

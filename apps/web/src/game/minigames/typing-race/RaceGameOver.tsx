@@ -22,9 +22,10 @@ import r from "./race.module.css";
 
 /**
  * A run's game over (boards Av61AOver and Av61AOverCaught) on the shared
- * panel: Stik at the lodge or in the snow over TIME'S UP, the WPM and
- * accuracy with GOT AWAY or CAUGHT ×n, the words typed, START to play
- * again, Stik's tip, then the mistyped words to review.
+ * panel: Stik at the lodge under TIME'S UP, or in the snow under GAME OVER
+ * once it caught him, the WPM and accuracy with GOT AWAY or CAUGHT, the
+ * words typed, START to play again, Stik's tip, then the mistyped words to
+ * review.
  */
 export function RaceGameOver({
   state,
@@ -35,8 +36,8 @@ export function RaceGameOver({
   onOpenSignIn,
 }: {
   state: RaceState;
-  /** The times the snow caught Stik in the run. */
-  caught: number;
+  /** Whether the snow caught Stik, which ended the run. */
+  caught: boolean;
   pack: LanguagePack;
   signedIn: boolean;
   onStart: () => void;
@@ -50,7 +51,7 @@ export function RaceGameOver({
 
   return (
     <>
-      <AvalancheStrip caught={caught > 0} />
+      <AvalancheStrip caught={caught} />
       <GameOverPanel
         // The run's own review list stands in for the rounds lost.
         state={{
@@ -61,7 +62,7 @@ export function RaceGameOver({
         }}
         pack={pack}
         onStart={onStart}
-        title={t("race.timesUp")}
+        title={caught ? t("gameOver") : t("race.timesUp")}
         result={
           <RaceResult
             wpm={wpm}
@@ -107,7 +108,7 @@ export function RaceGameOver({
   );
 }
 
-/** The run's WPM and accuracy, GOT AWAY or CAUGHT ×n, and NEW BEST. */
+/** The run's WPM and accuracy, GOT AWAY or CAUGHT, and NEW BEST. */
 function RaceResult({
   wpm,
   accuracy,
@@ -116,7 +117,7 @@ function RaceResult({
 }: {
   wpm: number;
   accuracy: number;
-  caught: number;
+  caught: boolean;
   newBest: boolean;
 }) {
   const t = useTranslations();
@@ -124,8 +125,8 @@ function RaceResult({
   return (
     <>
       {t("race.result", { wpm, accuracy })}
-      <span className={`${r.verdict} ${caught > 0 ? r.caughtVerdict : ""}`}>
-        {caught > 0 ? t("race.caught", { n: caught }) : t("race.gotAway")}
+      <span className={`${r.verdict} ${caught ? r.caughtVerdict : ""}`}>
+        {caught ? t("race.caught") : t("race.gotAway")}
       </span>
       {newBest && <span className={go.newBest}>{t("newBest")}</span>}
     </>
