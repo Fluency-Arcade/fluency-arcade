@@ -36,7 +36,7 @@ export function ListeningPlayArea(props: PlayAreaProps) {
   // The round's number, so each round is said afresh and its box starts empty.
   const roundNo = rounds.length - (outcome ? 1 : 0);
 
-  const { ref: beatRef, duck } = useBeatLoop(live, state.fuseMs);
+  const { ref: beatRef, setCalling } = useBeatLoop(live, state.fuseMs);
 
   return (
     <div className={`${d.floor} ${phase === "gameOver" ? d.floorOver : ""}`}>
@@ -44,7 +44,7 @@ export function ListeningPlayArea(props: PlayAreaProps) {
       <audio ref={beatRef} src={BEAT_SRC} loop preload="auto" />
       {live ? (
         <>
-          <DanceRound key={roundNo} {...props} onCalling={duck} />
+          <DanceRound key={roundNo} {...props} onCalling={setCalling} />
           <ListeningAnswer
             round={round}
             roundNo={roundNo}
@@ -74,7 +74,7 @@ function DanceRound({
   onSpoken,
   onCalling,
 }: PlayAreaProps & {
-  /** Boom starts or stops calling: the beat ducks under the call. */
+  /** Boom starts or stops calling: the beat pauses under the call. */
   onCalling: (calling: boolean) => void;
 }) {
   const { round, phase } = state;

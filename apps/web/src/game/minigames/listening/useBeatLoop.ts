@@ -1,6 +1,5 @@
-import { DANCE_OFF } from "@fluency-arcade/core/config/game";
 import { beatLoopRate } from "@fluency-arcade/core/game/minigames/listening/danceOff";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { useSoundOn } from "@/features/sound/soundSetting";
 
@@ -18,12 +17,15 @@ async function startLoop(audio: HTMLAudioElement) {
  * Dance-off's drum loop (#827) on the `<audio>` element given `ref`: one
  * short file played on repeat with the browser's own looping while a round
  * runs (`on`) and sound is on, sped up or slowed to the stage's beat. No
- * timing code: the note's hops are CSS, the loop is the browser's. `duck`
- * turns it down while Boom calls, so the call is heard over it.
+ * timing code: the note's hops are CSS, the loop is the browser's. It pauses
+ * while Boom calls (`setCalling`), so the call is heard, and carries on from
+ * where it stopped: pausing works on every browser, where an iPhone ignores
+ * an element's volume.
  */
 export function useBeatLoop(on: boolean, fuseMs: number) {
   const ref = useRef<HTMLAudioElement>(null);
-  const playing = useSoundOn() && on;
+  const [calling, setCalling] = useState(false);
+  const playing = useSoundOn() && on && !calling;
 
   useEffect(() => {
     const audio = ref.current;
@@ -47,11 +49,5 @@ export function useBeatLoop(on: boolean, fuseMs: number) {
     }
   }, [fuseMs]);
 
-  const duck = (calling: boolean) => {
-    if (ref.current) {
-      ref.current.volume = calling ? DANCE_OFF.duckedVolume : 1;
-    }
-  };
-
-  return { ref, duck };
+  return { ref, setCalling };
 }

@@ -208,8 +208,6 @@ export const DANCE_OFF = {
   lanePips: 8,
   /** The drum loop's own tempo, as rendered (`DRUM_LOOP`); it plays faster or slower to the stage's BPM. */
   loopBpm: 120,
-  /** The drum loop's volume (0 to 1) while Boom calls, so the call is heard over it. */
-  duckedVolume: 0.25,
 } as const;
 
 /** Listening's speech (the browser's own voices). */
