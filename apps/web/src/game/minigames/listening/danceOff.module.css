@@ -60,7 +60,8 @@
   overflow: hidden;
   image-rendering: pixelated;
 
-  /* The wall's 32-pixel stripe (pale, a line, pink), lined up with the picture's. */
+  /* The wall's 32-pixel stripe (pale, a line, pink), lined up with the
+     picture's: its colours are disco.png's top row, so they change with it. */
   background:
     url("/brand/dance-off/disco.png") no-repeat center bottom /
       calc(384 * var(--art)) calc(120 * var(--art)),
