@@ -183,6 +183,8 @@ test("Wordbies: a tab hidden during the countdown starts the run paused, and it 
   // Back on the tab, the first Wordbie sets off and the run plays as usual.
   await setHidden(page, false);
   await fastForwardTo(page, walkers(page).first());
+  // Alone: a second one setting off with it would reach Stik with it and break two hearts at once (#802).
+  await expect(walkers(page)).toHaveCount(1);
   await expect(hearts(page, WORDBIES.hearts)).toBeVisible();
   await expect(gameOver(page)).toBeHidden();
 
