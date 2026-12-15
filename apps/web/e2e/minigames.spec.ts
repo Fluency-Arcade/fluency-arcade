@@ -36,7 +36,7 @@ import {
 } from "./fixtures/duel";
 import { test } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";
-import { macKoreanSteps, replayIme } from "./fixtures/macKorean";
+import { macKoreanCalls, replayIme } from "./fixtures/macKorean";
 import { startPractice } from "./fixtures/practice";
 import { test as signedIn } from "./fixtures/signedIn";
 import { t } from "./fixtures/text";
@@ -602,7 +602,12 @@ test.describe("Avalanche run in Korean", () => {
 
   test("takes words typed with the Mac's Korean input method", async ({
     page,
+    browserName,
   }) => {
+    test.skip(
+      browserName !== "chromium",
+      "Replayed through Chromium's input method handling",
+    );
     const text = page
       .locator("label")
       .filter({ hasText: en.race.textLabel })
@@ -628,13 +633,14 @@ test.describe("Avalanche run in Korean", () => {
     await page.getByRole("button", { name: en.keyboardTip.done }).click();
     await expect(text).toBeVisible();
     await expectHydrated(input);
+    await expect(input).toBeFocused();
     const words = (await text.locator(":scope > span").allInnerTexts()).slice(
       0,
       3,
     );
 
     for (const word of words) {
-      await replayIme(input, macKoreanSteps(word));
+      await replayIme(page, macKoreanCalls(word));
       // Space finished the word, so the field is left empty for the next.
       await expect(input).toHaveValue("");
     }

@@ -1,29 +1,20 @@
-import type { Locator } from "@playwright/test";
+import type { Page } from "@playwright/test";
 
 /**
  * Korean typed with the Mac's Korean 2-Set input method in Chromium, replayed
- * as the events that input method gives (recorded on a Mac in Chromium, #843).
- * Chrome's DevTools IME commands commit Android-style, so they can't stand in
- * for it. The order, per key:
+ * through Chromium's own input method handling (the DevTools IME commands),
+ * as the calls that input method makes (recorded on a Mac in Chromium, #843):
  *
- * - A jamo that changes the syllable being composed: keydown (229, composing),
- *   compositionupdate, beforeinput and input (insertCompositionText, composing).
- * - A jamo that starts the next syllable: the syllable being composed is
- *   updated once more (losing a final consonant the next syllable takes) and
- *   ends (compositionend), then the next one starts (compositionstart,
- *   compositionupdate, input), all in the same task.
- * - Space while composing: the space joins the composition (compositionupdate
- *   and input with "국 "), then compositionend with "국 ". No input follows.
+ * - Each key that changes the syllable being composed marks the new syllable
+ *   (compositionupdate, then input).
+ * - A key that starts the next syllable marks the syllable once more (losing a
+ *   final consonant the next syllable takes), commits it (compositionend) and
+ *   marks the next one (compositionstart, compositionupdate, input).
+ * - Space while composing joins the syllable and is committed with it: "국 ".
  */
 
-/** One event of a replay: a key, or a composition step with the text it composes. */
-export type ImeStep =
-  | { type: "keydown" | "keyup"; key: string; keyCode: number }
-  | {
-      type: "compositionstart" | "compositionupdate" | "compositionend";
-      data: string;
-    }
-  | { type: "input"; data: string };
+/** One call of the input method: the syllable it marks as being composed, or the text it commits. */
+export type ImeCall = { mark: string } | { commit: string };
 
 const FIRST = 0xac00;
 const CHO = Array.from("ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ");
@@ -45,7 +36,6 @@ const DOUBLE_JONG: Partial<Record<string, [string, string]>> = {
   ㅀ: ["ㄹ", "ㅎ"],
   ㅄ: ["ㅂ", "ㅅ"],
 };
-
 /** Vowels typed as two keys, and the vowel the first key gives (ㅘ is ㅗ then ㅏ). */
 const DOUBLE_JUNG: Partial<Record<number, number>> = {
   9: 8,
@@ -91,12 +81,6 @@ function syllableSteps(ch: string): string[] {
   return steps;
 }
 
-const key = (type: "keydown" | "keyup", keyCode = 229): ImeStep => ({
-  type,
-  key: keyCode === 32 ? " " : "Process",
-  keyCode,
-});
-
 /**
  * The final `prev` (a syllable's offset from 가) has once `consonant` joins
  * it: as its final when it has none, or as a double final's second consonant
@@ -117,153 +101,73 @@ function joinedFinal(prev: number, consonant: string): number | null {
 }
 
 /**
- * The events for typing `word` (Hangul syllables only) and then Space, as
- * the Mac's 2-Set input method gives them in Chromium. A syllable's initial
- * consonant first joins the syllable before it as its final, or as the second
- * consonant of a double final, wherever it can, and moves on when the vowel
- * comes, as the input method does.
+ * The input method's calls for typing `word` (Hangul syllables only) and then
+ * Space. A syllable's initial consonant first joins the syllable before it as
+ * its final, or as the second consonant of a double final, wherever it can,
+ * and moves on when the vowel comes, as the input method does.
  */
-export function macKoreanSteps(word: string): ImeStep[] {
-  const steps: ImeStep[] = [];
-  let composing = "";
-  const update = (data: string) => {
-    steps.push({ type: "compositionupdate", data }, { type: "input", data });
-    composing = data;
+export function macKoreanCalls(word: string): ImeCall[] {
+  const calls: ImeCall[] = [];
+  let marked = "";
+  const mark = (text: string) => {
+    calls.push({ mark: text });
+    marked = text;
   };
-  const end = () => {
-    steps.push({ type: "compositionend", data: composing });
-    composing = "";
+  const commit = () => {
+    calls.push({ commit: marked });
+    marked = "";
   };
 
   for (const ch of word) {
     const [initial, ...rest] = syllableSteps(ch);
-    const code = composing.charCodeAt(0) - FIRST;
-    const prev = composing && code >= 0 ? code : null;
+    const code = marked.charCodeAt(0) - FIRST;
+    const prev = marked && code >= 0 ? code : null;
     const joined = prev == null ? null : joinedFinal(prev, initial);
 
-    steps.push(key("keydown"));
-
     if (prev != null && joined != null) {
-      // The consonant joins the syllable's final for now.
-      update(String.fromCharCode(FIRST + prev - (prev % 28) + joined));
-      steps.push(key("keyup", 0));
-      steps.push(key("keydown"));
-      // The vowel takes it back: the syllable is updated without it and ends.
-      update(String.fromCharCode(FIRST + prev));
-      end();
-      steps.push({ type: "compositionstart", data: "" });
-      update(rest[0]);
+      // The consonant joins the syllable's final for now; the vowel takes it
+      // back, so the syllable is marked without it and committed.
+      mark(String.fromCharCode(FIRST + prev - (prev % 28) + joined));
+      mark(String.fromCharCode(FIRST + prev));
+      commit();
+      mark(rest[0]);
       rest.shift();
     } else {
-      if (composing) {
-        update(composing);
-        end();
+      if (marked) {
+        mark(marked);
+        commit();
       }
 
-      steps.push({ type: "compositionstart", data: "" });
-      update(initial);
+      mark(initial);
     }
-
-    steps.push(key("keyup", 0));
 
     for (const shown of rest) {
-      steps.push(key("keydown"));
-      update(shown);
-      steps.push(key("keyup", 0));
+      mark(shown);
     }
   }
 
-  // Space joins the composition, which ends with it.
-  steps.push(key("keydown"));
-  update(`${composing} `);
-  end();
-  steps.push(key("keyup", 32));
+  // Space joins the syllable and is committed with it.
+  mark(`${marked} `);
+  commit();
 
-  return steps;
+  return calls;
 }
 
-/**
- * Plays `steps` into the input as Chromium would: each input event replaces
- * the text being composed (from where the caret was at compositionstart) with
- * the step's text before it fires, and the page's handlers run in between.
- * The input method owns the field while a syllable is composing, so it throws
- * if a handler rewrites the field or moves the caret then: on the Mac that
- * breaks the syllable.
- */
-export async function replayIme(input: Locator, steps: ImeStep[]) {
-  const fault = await input.evaluate((el: HTMLInputElement, all: ImeStep[]) => {
-    let from = 0;
-    let to = 0;
-    let composing = false;
-    // The field as the input method last left it, while composing.
-    let left: string | null = null;
-    const check = (step: ImeStep) =>
-      left != null &&
-      (el.value !== left || el.selectionStart !== to || el.selectionEnd !== to)
-        ? `${step.type} ${JSON.stringify("data" in step ? step.data : "")}: the field was ${JSON.stringify(el.value)} (caret ${el.selectionStart}), not ${JSON.stringify(left)} (caret ${to})`
-        : null;
+/** Makes `calls` in the page's focused field, through Chromium's input method handling (Chromium only). */
+export async function replayIme(page: Page, calls: ImeCall[]) {
+  const cdp = await page.context().newCDPSession(page);
 
-    for (const step of all) {
-      if ("keyCode" in step) {
-        const e = new KeyboardEvent(step.type, {
-          key: step.key,
-          bubbles: true,
-          cancelable: true,
-          isComposing: composing || step.keyCode === 229,
-        });
-
-        Object.defineProperty(e, "keyCode", { value: step.keyCode });
-        el.dispatchEvent(e);
-      } else if (step.type === "input") {
-        el.dispatchEvent(
-          new InputEvent("beforeinput", {
-            data: step.data,
-            inputType: "insertCompositionText",
-            isComposing: true,
-            bubbles: true,
-            cancelable: true,
-          }),
-        );
-        el.value = el.value.slice(0, from) + step.data + el.value.slice(to);
-        to = from + step.data.length;
-        el.setSelectionRange(to, to);
-        left = el.value;
-        el.dispatchEvent(
-          new InputEvent("input", {
-            data: step.data,
-            inputType: "insertCompositionText",
-            isComposing: true,
-            bubbles: true,
-          }),
-        );
-      } else {
-        if (step.type === "compositionstart") {
-          from = el.selectionStart ?? el.value.length;
-          to = from;
-          composing = true;
-        }
-
-        if (step.type === "compositionend") {
-          composing = false;
-          left = null;
-        }
-
-        el.dispatchEvent(
-          new CompositionEvent(step.type, { data: step.data, bubbles: true }),
-        );
-      }
-
-      const after = check(step);
-
-      if (after) {
-        return after;
-      }
+  for (const call of calls) {
+    if ("mark" in call) {
+      await cdp.send("Input.imeSetComposition", {
+        text: call.mark,
+        selectionStart: call.mark.length,
+        selectionEnd: call.mark.length,
+      });
+    } else {
+      await cdp.send("Input.insertText", { text: call.commit });
     }
-
-    return null;
-  }, steps);
-
-  if (fault) {
-    throw new Error(`The page changed the field mid-composition, at ${fault}`);
   }
+
+  await cdp.detach();
 }
