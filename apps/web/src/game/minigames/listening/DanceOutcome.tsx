@@ -63,13 +63,14 @@ function StageBand({ state }: { state: DuelState }) {
 
 /**
  * A round's outcome on the floor: the word over Stik (with sparks on a
- * right answer), what was said written on a card with its meaning (teal when
- * right), and the STAGE band when it clears a stage.
+ * right answer), and what was said written on a card with its meaning, or
+ * the STAGE band in its place when it clears a stage (board Dn62FStage*):
+ * the box under the floor still shows the word.
  */
 export function DanceOutcome({ state }: { state: DuelState }) {
   const t = useTranslations();
 
-  const { phase, outcome, round } = state;
+  const { phase, outcome } = state;
 
   if (phase !== "resolving" || !outcome) {
     return null;
@@ -93,26 +94,38 @@ export function DanceOutcome({ state }: { state: DuelState }) {
       >
         {pop.label}
       </span>
-      <span
-        className={`${d.at} ${d.card} ${right ? d.cardRight : ""}`}
-        style={at(198, 58)}
-      >
-        <span
-          className={d.cardWord}
-          lang={round.prompt.lang}
-          dir={round.prompt.dir}
-          style={wordBreakStyle(round.prompt)}
-        >
-          <WordWithReading
-            text={round.prompt.text}
-            reading={round.prompt.reading}
-          />
-        </span>
-        {round.translation && (
-          <LangSpan t={round.translation} className={d.cardMeaning} />
-        )}
-      </span>
-      {outcome.stageCleared && <StageBand state={state} />}
+      {outcome.stageCleared ? (
+        <StageBand state={state} />
+      ) : (
+        <WordCard state={state} right={right} />
+      )}
     </>
+  );
+}
+
+/** What was said, written on a card with its meaning: teal when right. */
+function WordCard({ state, right }: { state: DuelState; right: boolean }) {
+  const { round } = state;
+
+  return (
+    <span
+      className={`${d.at} ${d.card} ${right ? d.cardRight : ""}`}
+      style={at(198, 58)}
+    >
+      <span
+        className={d.cardWord}
+        lang={round.prompt.lang}
+        dir={round.prompt.dir}
+        style={wordBreakStyle(round.prompt)}
+      >
+        <WordWithReading
+          text={round.prompt.text}
+          reading={round.prompt.reading}
+        />
+      </span>
+      {round.translation && (
+        <LangSpan t={round.translation} className={d.cardMeaning} />
+      )}
+    </span>
   );
 }
