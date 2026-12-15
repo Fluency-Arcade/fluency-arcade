@@ -10,6 +10,7 @@ import {
   withoutSpacing,
   withoutUnheard,
 } from "../../../features/story/lineAnswer.ts";
+import { isAcceptedAnswer } from "../../../lib/matching.ts";
 import {
   askableGaps,
   askableWords,
@@ -18,7 +19,13 @@ import {
   loadPack,
 } from "../../../packs/index.ts";
 import { isRightAnswer } from "../../answer.ts";
-import { fullSentence } from "../sentence-building/sentenceBuildingRounds.ts";
+import type { Round } from "../../types.ts";
+import {
+  buildSentenceRound,
+  builtSentence,
+  fullSentence,
+} from "../sentence-building/sentenceBuildingRounds.ts";
+import { hasListeningSentences } from "./listeningRounds.ts";
 import {
   buildTypedListeningRound,
   buildTypedListeningSentenceRound,
@@ -262,4 +269,205 @@ describe("typedListeningRules", () => {
       assert.ok(askableWords(pack).some((w) => w.id === sample.itemId));
     }
   });
+});
+
+/** The tile indices that place `words` in their order, each tile once. */
+function placing(tiles: readonly string[], words: readonly string[]): number[] {
+  const used = new Set<number>();
+
+  return words.map((word) => {
+    const i = tiles.findIndex((t, j) => t === word && !used.has(j));
+
+    used.add(i);
+
+    return i;
+  });
+}
+
+/** Rounds from a draw until `n` are dealt. */
+const deal = (draw: { next: () => Round }, n: number): Round[] =>
+  Array.from({ length: n }, () => draw.next());
+
+describe("startTypedListeningDraw: PICK in the target language", () => {
+  for (const pack of packs) {
+    it(`${pack.meta.id}: four target words, the said one right and the others pack words that are wrong`, () => {
+      const draw = startTypedListeningDraw(pack, {
+        direction: "toTarget",
+        difficulty: "hard",
+        answerBy: "pick",
+      });
+      const targets = new Set(askableWords(pack).map((w) => w.target));
+
+      for (const round of deal(draw, 30)) {
+        const options = round.options ?? [];
+
+        assert.equal(options.length, 4, round.promptId);
+        assert.equal(new Set(options).size, 4, round.promptId);
+        assert.ok(options.includes(round.prompt.text), round.promptId);
+        assert.ok(
+          options.every((o) => targets.has(o)),
+          round.promptId,
+        );
+        assert.ok(isRightAnswer(pack, round, round.prompt.text));
+
+        for (const wrong of options.filter((o) => o !== round.prompt.text)) {
+          assert.ok(
+            !isRightAnswer(pack, round, wrong),
+            `${round.promptId}: ${wrong}`,
+          );
+        }
+
+        assert.equal(round.answerLang.code, pack.meta.target.code);
+        assert.equal(round.promptKind, "toTarget");
+      }
+    });
+  }
+});
+
+describe("startTypedListeningDraw: ANSWER IN the base language", () => {
+  for (const pack of packs) {
+    it(`${pack.meta.id}: TYPE takes any meaning of the word said, typed loosely as Word Strike takes them, and not another word's`, () => {
+      const draw = startTypedListeningDraw(pack, {
+        direction: "toTarget",
+        difficulty: "hard",
+        answerIn: "base",
+      });
+
+      for (const round of deal(draw, 30)) {
+        const word = askableWords(pack).find((w) => w.id === round.itemId);
+
+        assert.ok(word, round.itemId);
+        assert.equal(round.answerLang.code, pack.meta.base.code);
+        assert.equal(round.options, undefined);
+        assert.equal(round.prompt.text, word.target);
+        assert.equal(round.reveal.text, word.base[0]);
+
+        for (const meaning of word.base) {
+          assert.ok(
+            isRightAnswer(pack, round, meaning),
+            `${word.id}: ${meaning}`,
+          );
+          assert.ok(
+            isRightAnswer(pack, round, ` ${meaning.toUpperCase()} `),
+            `${word.id}: ${meaning} loosely`,
+          );
+        }
+
+        const other = askableWords(pack).find(
+          (w) => !round.accepted.includes(w.base[0]) && w.base[0].length > 6,
+        );
+
+        if (other) {
+          assert.ok(
+            !isRightAnswer(pack, round, other.base[0]),
+            `${word.id}: ${other.base[0]}`,
+          );
+        }
+
+        assert.equal(round.promptKind, "toTarget");
+      }
+    });
+
+    it(`${pack.meta.id}: PICK shows four meanings, the word's right and the others wrong`, () => {
+      const draw = startTypedListeningDraw(pack, {
+        direction: "toTarget",
+        difficulty: "hard",
+        answerBy: "pick",
+        answerIn: "base",
+      });
+
+      for (const round of deal(draw, 30)) {
+        const options = round.options ?? [];
+
+        assert.equal(options.length, 4, round.promptId);
+        assert.ok(options.includes(round.reveal.text), round.promptId);
+        assert.ok(isRightAnswer(pack, round, round.reveal.text));
+        assert.equal(
+          options.filter((o) => isRightAnswer(pack, round, o)).length,
+          1,
+          round.promptId,
+        );
+      }
+    });
+  }
+});
+
+describe("startTypedListeningDraw: SENTENCES", () => {
+  for (const pack of packs.filter((p) => hasListeningSentences(p))) {
+    const sentences = new Set(askableGaps(pack).map(fullSentence));
+
+    it(`${pack.meta.id}: PICK shows four of the pack's sentences, the one said right and the others wrong`, () => {
+      const draw = startTypedListeningDraw(pack, {
+        direction: "toTarget",
+        difficulty: "hard",
+        text: "sentences",
+        answerBy: "pick",
+        // Sentences are always answered in the target language.
+        answerIn: "base",
+      });
+
+      for (const round of deal(draw, 30)) {
+        const options = round.options ?? [];
+
+        assert.equal(round.promptKind, "gap");
+        assert.equal(round.answerLang.code, pack.meta.target.code);
+        assert.equal(options.length, 4, round.promptId);
+        assert.equal(new Set(options).size, 4, round.promptId);
+        assert.ok(
+          options.every((o) => sentences.has(o)),
+          round.promptId,
+        );
+        assert.ok(isRightAnswer(pack, round, round.prompt.text));
+        assert.equal(
+          options.filter((o) => isRightAnswer(pack, round, o)).length,
+          1,
+          round.promptId,
+        );
+      }
+    });
+
+    it(`${pack.meta.id}: BUILD shuffles the sentence's tiles; placed in its order it is right, in a wrong order wrong`, () => {
+      const draw = startTypedListeningDraw(pack, {
+        direction: "toTarget",
+        difficulty: "hard",
+        text: "sentences",
+        answerBy: "build",
+      });
+
+      for (const round of deal(draw, 30)) {
+        const gap = askableGaps(pack).find((g) => g.id === round.promptId);
+        const tiles = round.options ?? [];
+
+        assert.ok(gap, round.promptId);
+        assert.equal(round.promptKind, "gap");
+        assert.equal(round.prompt.text, fullSentence(gap));
+        assert.ok(tiles.length >= 3, round.promptId);
+
+        const ordered = builtSentence(
+          round,
+          placing(tiles, buildSentenceRound(pack, gap, false).options ?? []),
+        );
+        const asDealt = builtSentence(round, [...tiles.keys()]);
+
+        assert.ok(
+          isRightAnswer(pack, round, ordered),
+          `${round.promptId}: ${ordered}`,
+        );
+
+        if (
+          !isAcceptedAnswer(
+            asDealt,
+            round.accepted,
+            pack.matching,
+            pack.meta.target.code,
+          )
+        ) {
+          assert.ok(
+            !isRightAnswer(pack, round, asDealt),
+            `${round.promptId}: ${asDealt}`,
+          );
+        }
+      }
+    });
+  }
 });

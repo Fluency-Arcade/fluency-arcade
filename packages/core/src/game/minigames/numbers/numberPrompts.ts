@@ -7,6 +7,7 @@
  * (`./counters.ts`).
  */
 import { RULES } from "../../../config/game.ts";
+import { shuffle } from "../../../lib/random.ts";
 import type { LanguagePack, PackMeta } from "../../../packs/types.ts";
 import {
   answerLang,
@@ -125,6 +126,13 @@ function drawPrice(currency: Currency, random: () => number): NumberPrompt {
   return { kind: "price", amount, currency };
 }
 
+/** The number prompts a draw deals in: how far in, the year its dates fall in, and its random numbers. */
+interface DrawSettings {
+  stage: number;
+  year: number;
+  random: () => number;
+}
+
 /**
  * Any kind the pack can say, in equal shares: a time and a date always, a sum
  * when it has the words for plus and minus, a price when it has a currency,
@@ -143,23 +151,34 @@ export function drawNumberPrompt({
   meta?: Pick<PackMeta, "numbers" | "currency" | "counters">;
   random?: () => number;
 }): NumberPrompt {
-  const harder = stage >= HARDER_STAGE;
-  const { currency, counters } = meta;
   const kinds: NumberKind[] = ["time", "date"];
 
   if (meta.numbers) {
     kinds.push("sum");
   }
 
-  if (currency) {
+  if (meta.currency) {
     kinds.push("price");
   }
 
-  if (counters) {
+  if (meta.counters) {
     kinds.push("count");
   }
 
-  const kind = kinds[pick(kinds.length, random)];
+  return drawOfKind(kinds[pick(kinds.length, random)], meta, {
+    stage,
+    year,
+    random,
+  });
+}
+
+/** A prompt of this kind, which the pack can say. */
+function drawOfKind(
+  kind: NumberKind,
+  { currency, counters }: Pick<PackMeta, "currency" | "counters">,
+  { stage, year, random }: DrawSettings,
+): NumberPrompt {
+  const harder = stage >= HARDER_STAGE;
 
   if (kind === "sum") {
     return drawSum(harder ? SUM_MAX.later : SUM_MAX.early, random);
@@ -182,6 +201,35 @@ export function drawNumberPrompt({
   const month = 1 + pick(12, random);
 
   return { kind: "date", month, day: 1 + pick(daysIn(year, month), random) };
+}
+
+/** Prompts drawn for a round's wrong answers before giving up: far more than the smallest kind (a count from 1 to 10) needs. */
+const CHOICE_TRIES = 200;
+
+/**
+ * A round's four answers for PICK (#839), shuffled: the one said and three
+ * other prompts' of its kind at its stage, as its boxes would show them, none
+ * an answer the round takes (a time's other clock).
+ */
+function numberChoices(
+  pack: LanguagePack,
+  prompt: NumberPrompt,
+  round: Pick<Round, "reveal" | "accepted">,
+  twelveHour: boolean,
+  settings: DrawSettings,
+): string[] {
+  const shown = new Set([round.reveal.text]);
+
+  for (let i = 0; i < CHOICE_TRIES && shown.size < RULES.choiceOptions; i++) {
+    const other = drawOfKind(prompt.kind, pack.meta, settings);
+    const { digits } = numberAnswer(other, twelveHour);
+
+    if (!round.accepted.includes(digits)) {
+      shown.add(shownAnswer(prompt.kind, digits));
+    }
+  }
+
+  return shuffle([...shown], settings.random);
 }
 
 /** The one right answer to a date, a sum, a price or a count. */
@@ -257,11 +305,16 @@ function saySum(
   return { text: `${String(a)} ${words[op]} ${String(b)}`, twelveHour: false };
 }
 
-/** The round for a prompt: said once before the fuse starts, answered in digits. */
+/**
+ * The round for a prompt: said once before the fuse starts, answered in
+ * digits, or with `choices` (PICK) picked from four of its kind drawn by
+ * these settings.
+ */
 function numberRound(
   pack: LanguagePack,
   prompt: NumberPrompt,
   say: SayNumber,
+  choices?: DrawSettings,
 ): Round {
   const { target } = pack.meta;
   const said =
@@ -273,7 +326,7 @@ function numberRound(
   const { digits, accepted } = numberAnswer(prompt, said.twelveHour);
   const id = `numbers:${prompt.kind}:${digits}`;
 
-  return {
+  const round: Round = {
     itemId: id,
     promptId: id,
     tier: 1,
@@ -286,6 +339,13 @@ function numberRound(
     spoken: true,
     number: prompt.kind,
   };
+
+  return choices
+    ? {
+        ...round,
+        options: numberChoices(pack, prompt, round, said.twelveHour, choices),
+      }
+    : round;
 }
 
 /** The ready screen's round: always 3:45 in the afternoon. */
@@ -293,25 +353,35 @@ export const sampleNumberRound = (pack: LanguagePack, say: SayNumber): Round =>
   numberRound(pack, { kind: "time", hour: 15, minute: 45 }, say);
 
 /**
- * A Numbers duel's draw: a fresh prompt each round, in random order. It
- * counts right answers as they settle to know the stage, since a solo stage
- * clears with the rival's last heart (`RULES.startHearts` right answers).
+ * A Numbers duel's draw: a fresh prompt each round, in random order, typed
+ * or with `pick` (PICK, #839) picked from four. It counts right answers as
+ * they settle to know the stage, since a solo stage clears with the rival's
+ * last heart (`RULES.startHearts` right answers).
  */
 export function startNumberDraw(
   pack: LanguagePack,
   say: SayNumber,
-  { year, random = Math.random }: { year: number; random?: () => number },
+  {
+    year,
+    random = Math.random,
+    pick: picked = false,
+  }: { year: number; random?: () => number; pick?: boolean },
 ): RoundDraw {
   let right = 0;
 
   return {
     next: () => {
-      const stage = 1 + Math.floor(right / RULES.startHearts);
+      const settings = {
+        stage: 1 + Math.floor(right / RULES.startHearts),
+        year,
+        random,
+      };
 
       return numberRound(
         pack,
-        drawNumberPrompt({ stage, year, meta: pack.meta, random }),
+        drawNumberPrompt({ ...settings, meta: pack.meta }),
         say,
+        picked ? settings : undefined,
       );
     },
     // Number prompts are generated: there are no due items to work in.

@@ -23,12 +23,21 @@ import {
   targetText,
 } from "../../types.ts";
 import { gapPool, startGapDraw } from "../gap-guard/gapGuardRounds.ts";
-import { choiceDraw } from "../multiple-choice/multipleChoiceRounds.ts";
-import { fullSentence } from "../sentence-building/sentenceBuildingRounds.ts";
+import {
+  choiceDraw,
+  withWordChoices,
+} from "../multiple-choice/multipleChoiceRounds.ts";
+import {
+  buildSentenceRound,
+  fullSentence,
+  isBuildable,
+} from "../sentence-building/sentenceBuildingRounds.ts";
 import {
   hasListeningSentences,
+  heardBases,
   PREVIEW_MAX_CHARS,
   saidForms,
+  sentenceChoices,
 } from "./listeningRounds.ts";
 
 /**
@@ -78,6 +87,33 @@ export function buildTypedListeningRound(
 }
 
 /**
+ * A word as Dance-off asks it with ANSWER IN set to the base language
+ * (#839): the target word spoken, answered with its meaning, any meaning of
+ * a word said the same, matched as Word Strike matches meanings. It counts
+ * under the same prompt kind as a word typed back, so word history keeps
+ * one record whichever way it is answered.
+ */
+export function buildListeningMeaningRound(
+  pack: LanguagePack,
+  word: WordItem,
+): Round {
+  const { target, base } = pack.meta;
+
+  return {
+    itemId: word.id,
+    promptId: word.id,
+    promptKind: "toTarget",
+    tier: word.tier,
+    prompt: targetText(target, word),
+    translation: langText(base, word.base[0]),
+    accepted: heardBases(pack, word),
+    reveal: langText(base, word.base[0]),
+    answerLang: answerLang(base),
+    spoken: true,
+  };
+}
+
+/**
  * A gap sentence as Listening's SENTENCES asks it: spoken with its gap filled
  * in, typed back with any of its word orders. It counts under the gap prompt
  * kind of the item it tests, as Sentence building's rounds do, and plays at
@@ -106,6 +142,36 @@ export function buildTypedListeningSentenceRound(
   };
 }
 
+/**
+ * A sentence as Dance-off's BUILD asks it (#839): spoken, then built from
+ * its shuffled tiles as Sentence building's are, any of its listed word
+ * orders right.
+ */
+export function buildListeningTilesRound(
+  pack: LanguagePack,
+  gap: GapPrompt,
+): Round {
+  const { options, edges, joined, accepted } = buildSentenceRound(
+    pack,
+    gap,
+    true,
+  );
+
+  return {
+    ...buildTypedListeningSentenceRound(pack, gap),
+    accepted,
+    options,
+    edges,
+    ...(joined && { joined }),
+  };
+}
+
+/** A sentence as Dance-off's PICK asks it (#839): spoken, then picked from four of the pack's sentences. */
+const pickedSentenceRound = (pack: LanguagePack, gap: GapPrompt): Round => ({
+  ...buildTypedListeningSentenceRound(pack, gap),
+  options: sentenceChoices(pack, gap, Math.random, fullSentence),
+});
+
 /** The card's and how-to's sample: the pack's first word short enough to fit the sample box, or its first word. */
 export function sampleTypedListeningRound(pack: LanguagePack): Round {
   const words = askableWords(pack);
@@ -117,7 +183,10 @@ export function sampleTypedListeningRound(pack: LanguagePack): Round {
 
 /**
  * The difficulty's tiers in a shuffled draw order: its words, or with
- * SENTENCES its gap sentences (words when it has none, or the pack too few).
+ * SENTENCES its gap sentences (words when it has none, or the pack too few),
+ * each asked as ANSWER BY and ANSWER IN say (#839). Sentences are always
+ * answered in the target language; BUILD deals only the sentences short
+ * enough to build, and is typed when there are none.
  */
 export function startTypedListeningDraw(
   pack: LanguagePack,
@@ -128,14 +197,32 @@ export function startTypedListeningDraw(
     : [];
 
   if (opts.text === "sentences" && sentences.length > 0) {
+    const buildable = sentences.filter(isBuildable);
+
+    if (opts.answerBy === "build" && buildable.length > 0) {
+      return startGapDraw(buildable, (gap) =>
+        buildListeningTilesRound(pack, gap),
+      );
+    }
+
     return startGapDraw(sentences, (gap) =>
-      buildTypedListeningSentenceRound(pack, gap),
+      opts.answerBy === "pick"
+        ? pickedSentenceRound(pack, gap)
+        : buildTypedListeningSentenceRound(pack, gap),
     );
   }
 
-  return choiceDraw(wordsUpToTier(pack, MAX_TIER[opts.difficulty]), (word) =>
-    buildTypedListeningRound(pack, word),
-  );
+  const meaning = opts.answerIn === "base";
+
+  return choiceDraw(wordsUpToTier(pack, MAX_TIER[opts.difficulty]), (word) => {
+    const round = meaning
+      ? buildListeningMeaningRound(pack, word)
+      : buildTypedListeningRound(pack, word);
+
+    return opts.answerBy === "pick"
+      ? withWordChoices(pack, word, round, meaning ? "toBase" : "toTarget")
+      : round;
+  });
 }
 
 /** Listening's typed rules, the web app's: its sample round and its draw. */

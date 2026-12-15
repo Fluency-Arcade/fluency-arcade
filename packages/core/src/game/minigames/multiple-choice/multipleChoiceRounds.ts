@@ -154,6 +154,30 @@ export function choiceRound(
   };
 }
 
+/**
+ * Another game's word round with four options to pick from (PICK, #839):
+ * its word shown as `side` shows it and three other pack words dealt as
+ * Multiple choice deals them, none of them an answer the round takes.
+ */
+export function withWordChoices(
+  pack: LanguagePack,
+  word: WordItem,
+  round: Round,
+  side: Direction,
+  random: () => number = Math.random,
+): Round {
+  const { options, readings } = choiceRound(
+    pack,
+    word,
+    side,
+    random,
+    () => true,
+    round.accepted,
+  );
+
+  return { ...round, options, ...(readings && { readings }) };
+}
+
 /** Which way round a round asks, picked at random per round (by `random`, `Math.random` unless seeded). */
 function randomDirection(random: () => number = Math.random): Direction {
   return random() < 0.5 ? "toTarget" : "toBase";
