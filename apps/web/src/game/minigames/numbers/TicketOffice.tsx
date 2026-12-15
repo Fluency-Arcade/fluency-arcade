@@ -3,6 +3,7 @@
 import { type DuelState, scoredPoints } from "@fluency-arcade/core/game/duel";
 import {
   queueAt,
+  queueLength,
   travellerAt,
 } from "@fluency-arcade/core/game/minigames/numbers/ticketOffice";
 import { useTranslations } from "next-intl";
@@ -100,28 +101,35 @@ function Travellers({
   fuseLit,
   onSpoken,
 }: Pick<PlayAreaProps, "state" | "pack" | "fuseLit" | "onSpoken">) {
-  const { phase, outcome, rounds, startedAt, stage } = state;
+  const { phase, outcome, rounds, castSeed, stage } = state;
   const roundNo = rounds.length - (outcome ? 1 : 0);
   const waiting = phase === "idle" || phase === "countdown";
   const rush = phase === "resolving" && Boolean(outcome?.stageCleared);
+  // At RUSH HOUR the next stage's longer queue is already here, impatient.
+  const queueStage = rush ? stage + 1 : stage;
 
   return (
     <>
-      {/* At RUSH HOUR the next stage's longer queue is already here, impatient. */}
       <Queue
-        travellers={queueAt(startedAt, roundNo, rush ? stage + 1 : stage)}
+        travellers={queueAt(
+          castSeed,
+          roundNo,
+          queueLength(queueStage, "phone"),
+        )}
+        wide={queueLength(queueStage, "wide")}
         impatient={rush}
-        steppedUp={phase === "playing" ? roundNo : undefined}
+        steppedUp={phase === "playing" && roundNo > 0 ? roundNo : undefined}
       />
+      {/* The first traveller waits at the shutter, then is served there. */}
       {waiting && (
         <span className={styles.atWindow}>
-          <TravellerSprite who={travellerAt(startedAt, roundNo)} face="stand" />
+          <TravellerSprite who={travellerAt(castSeed, roundNo)} face="stand" />
         </span>
       )}
       {phase === "playing" && roundNo > 0 && (
         <span key={`leaving-${String(roundNo)}`} className={styles.leaving}>
           <TravellerSprite
-            who={travellerAt(startedAt, roundNo - 1)}
+            who={travellerAt(castSeed, roundNo - 1)}
             face="walk"
           />
         </span>
@@ -132,7 +140,8 @@ function Travellers({
           state={state}
           pack={pack}
           fuseLit={fuseLit}
-          who={travellerAt(startedAt, roundNo)}
+          who={travellerAt(castSeed, roundNo)}
+          walkUp={roundNo > 0}
           onSpoken={onSpoken}
         />
       )}

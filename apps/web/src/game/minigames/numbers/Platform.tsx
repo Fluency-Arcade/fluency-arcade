@@ -8,8 +8,9 @@ import styles from "./ticketOffice.module.css";
 
 /**
  * Where the queue stands, nearest the kiosk first, in art pixels from the
- * platform's left edge. On a wide scene it is one row; on a phone the first
- * two stand in row 1 and the rest double back along the rope in row 2.
+ * platform's left edge. On a wide scene it is one row of up to five; on a
+ * phone the first two stand in row 1 and up to five more double back along
+ * the rope in row 2.
  */
 const QUEUE_SPOTS = [
   { x: 134, phoneX: 134, phoneRow: 1 },
@@ -17,6 +18,8 @@ const QUEUE_SPOTS = [
   { x: 202, phoneX: 146, phoneRow: 2 },
   { x: 236, phoneX: 112, phoneRow: 2 },
   { x: 270, phoneX: 78, phoneRow: 2 },
+  { x: 304, phoneX: 44, phoneRow: 2 },
+  { x: 338, phoneX: 10, phoneRow: 2 },
 ] as const;
 
 /** A traveller's sprite: who they are and their face. */
@@ -37,16 +40,20 @@ export function TravellerSprite({
 }
 
 /**
- * The travellers waiting behind the one at the window. They wait in turns,
- * some tapping a foot, or all of them at rush hour. `steppedUp` is the round
- * they last stepped up one place in, as the front one walked to the window.
+ * The travellers waiting behind the one at the window: all of `travellers`
+ * on a phone, the first `wide` of them on a wider platform. They wait in
+ * turns, some tapping a foot, or all of them at rush hour. `steppedUp` is
+ * the round they last stepped up one place in, as the front one walked to
+ * the window.
  */
 export function Queue({
   travellers,
+  wide,
   impatient = false,
   steppedUp,
 }: {
   travellers: readonly Traveller[];
+  wide: number;
   impatient?: boolean;
   steppedUp?: number;
 }) {
@@ -57,7 +64,7 @@ export function Queue({
       <span
         // A spot per place in the queue, mounted afresh each round they step up.
         key={`${String(steppedUp)}-${String(spot.x)}`}
-        className={`${styles.queued} ${spot.phoneRow === 2 ? styles.backRow : ""} ${steppedUp === undefined ? "" : styles.stepUp}`}
+        className={`${styles.queued} ${spot.phoneRow === 2 ? styles.backRow : ""} ${i < wide ? "" : styles.phoneOnly} ${steppedUp === undefined ? "" : styles.stepUp}`}
         style={
           {
             "--x": spot.x,

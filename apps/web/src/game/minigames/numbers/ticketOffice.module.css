@@ -279,6 +279,11 @@
   left: calc(var(--x) * var(--art));
 }
 
+/* Further back than a wide platform's one row holds: a phone's rope row only. */
+.phoneOnly {
+  display: none;
+}
+
 /* As the front one walks to the window, everyone behind steps up a place. */
 .stepUp {
   animation: stepUp 480ms steps(6) both;
@@ -760,7 +765,8 @@ button.say:hover:not([aria-disabled="true"]) {
   }
 
   .rope,
-  .closed .roof {
+  .closed .roof,
+  .phoneOnly {
     display: block;
   }
 
@@ -790,8 +796,13 @@ button.say:hover:not([aria-disabled="true"]) {
   }
 }
 
-/* The traveller still comes and goes; the hops, fuming and flourishes stop. */
+/* Travellers appear in place rather than walking; the hops, fuming and flourishes stop. */
 @media (prefers-reduced-motion: reduce) {
+  .stepUp,
+  .walkingIn,
+  .arrived,
+  .stomping,
+  .stomping .sprite,
   .talk,
   .cross,
   .happy,
@@ -801,5 +812,11 @@ button.say:hover:not([aria-disabled="true"]) {
   .lift,
   .opening .shutter {
     animation: none;
+  }
+
+  /* The walk-up's walker and the one leaving still end hidden, at once. */
+  .walkingUp,
+  .leaving {
+    animation: gone 1ms forwards;
   }
 }

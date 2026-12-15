@@ -10,6 +10,7 @@ import { describe, it } from "node:test";
 import { FUSE_SEGMENTS } from "../../../config/game.ts";
 import {
   queueAt,
+  queueLength,
   travellerAt,
   travellerFace,
   TRAVELLERS,
@@ -51,16 +52,24 @@ describe("travellerAt", () => {
   });
 });
 
-describe("queueAt", () => {
-  it("is two travellers at stage 1 and longer each rush hour, up to five", () => {
-    assert.equal(queueAt(7, 0, 1).length, 2);
-    assert.equal(queueAt(7, 0, 2).length, 4);
-    assert.equal(queueAt(7, 0, 3).length, 5);
-    assert.equal(queueAt(7, 0, 9).length, 5);
+describe("queueLength", () => {
+  it("on a wide platform is two at stage 1 and longer each rush hour, up to five", () => {
+    assert.equal(queueLength(1, "wide"), 2);
+    assert.equal(queueLength(2, "wide"), 4);
+    assert.equal(queueLength(3, "wide"), 5);
+    assert.equal(queueLength(9, "wide"), 5);
   });
 
+  it("on a phone's deeper platform is three at stage 1, then up to seven along the rope", () => {
+    assert.equal(queueLength(1, "phone"), 3);
+    assert.equal(queueLength(2, "phone"), 7);
+    assert.equal(queueLength(9, "phone"), 7);
+  });
+});
+
+describe("queueAt", () => {
   it("is the next travellers to come to the hatch, in order", () => {
-    assert.deepEqual(queueAt(7, 4, 1), [travellerAt(7, 5), travellerAt(7, 6)]);
+    assert.deepEqual(queueAt(7, 4, 2), [travellerAt(7, 5), travellerAt(7, 6)]);
   });
 });
 
