@@ -1,0 +1,211 @@
+import { en } from "@fluency-arcade/core/i18n/en";
+import { withoutClarifier } from "@fluency-arcade/core/lib/matching";
+import { expect, type Locator, type Page } from "@playwright/test";
+
+import { answersTo, meaningsOf } from "./fixtures/answers";
+import { chip, chipName } from "./fixtures/chips";
+import { band, fastForwardTo, openGame } from "./fixtures/duel";
+import { test } from "./fixtures/guest";
+import { lastSaid, numberDigits } from "./fixtures/heard";
+import { expectHydrated } from "./fixtures/hydration";
+
+/**
+ * More ways to answer (#839): ANSWER BY's PICK and BUILD, and Dance-off's
+ * ANSWER IN, each set with its chip on a game's ready screen and remembered
+ * per game in this browser. Played as a guest in Spanish.
+ */
+
+/** Steps a chip on until it shows `value`. */
+async function setChip(page: Page, label: string, value: string) {
+  const setting = chip(page, label);
+  const name = chipName(label, value);
+
+  await expectHydrated(setting);
+
+  for (
+    let i = 0;
+    i < 4 && (await setting.getAttribute("aria-label")) !== name;
+    i++
+  ) {
+    await setting.click();
+  }
+
+  await expect(setting).toHaveAccessibleName(name);
+}
+
+/** Waits for a round's four answers on `row`, open to pick. */
+async function live(row: Locator) {
+  await expect(row.getByRole("button").first()).toBeEnabled();
+  await expect(row.getByRole("button")).toHaveCount(4);
+}
+
+/**
+ * Picks one of the four answers on `row` by its number key: the first that
+ * `isRight` says is right, or with `right` false the first it says isn't.
+ */
+async function pick(
+  page: Page,
+  row: Locator,
+  isRight: (text: string) => boolean,
+  right = true,
+) {
+  // Each answer's text, without the number key drawn in its corner.
+  const texts = (await row.getByRole("button").allInnerTexts()).map((s) =>
+    withoutClarifier(s.replace(/^\d\s*/, "").trim()),
+  );
+  const at = texts.findIndex((text) => isRight(text) === right);
+
+  expect(at, texts.join(" / ")).toBeGreaterThanOrEqual(0);
+  await page.keyboard.press(String(at + 1));
+}
+
+test("Dance-off: PICK the word heard from four, then remembered", async ({
+  page,
+}) => {
+  await openGame(page, en.modes.listening);
+  await setChip(page, en.readyChips.answerByLabel, en.readyChips.answerBy.pick);
+  await page.getByRole("button", { name: en.start }).click();
+
+  const row = page.getByRole("group", { name: en.listening.picksLabel });
+
+  await live(row);
+  const first = await lastSaid(page);
+
+  await pick(page, row, (text) => text === first);
+  await expect(band(page, en.danceOff.right)).toBeVisible();
+
+  await live(row);
+  const said = await lastSaid(page);
+
+  await pick(page, row, (text) => text === said, false);
+  await expect(band(page, en.danceOff.miss)).toContainText(said);
+
+  await openGame(page, en.modes.listening);
+  await expect(chip(page, en.readyChips.answerByLabel)).toHaveAccessibleName(
+    chipName(en.readyChips.answerByLabel, en.readyChips.answerBy.pick),
+  );
+});
+
+test("Dance-off: ANSWER IN English, typed and picked", async ({ page }) => {
+  await openGame(page, en.modes.listening);
+  await setChip(page, en.readyChips.answerInLabel, "ENGLISH");
+  const box = page.getByRole("textbox", { name: en.listening.meaningLabel });
+
+  await page.getByRole("button", { name: en.start }).click();
+  await expect(box).toBeEditable();
+  await box.fill(meaningsOf(await lastSaid(page))[0] ?? "");
+  await box.press("Enter");
+  await expect(band(page, en.danceOff.right)).toBeVisible();
+
+  // PICK shows four meanings.
+  await openGame(page, en.modes.listening);
+  await setChip(page, en.readyChips.answerByLabel, en.readyChips.answerBy.pick);
+  await page.getByRole("button", { name: en.start }).click();
+  const row = page.getByRole("group", {
+    name: en.listening.meaningPicksLabel,
+  });
+
+  await live(row);
+  const meanings = meaningsOf(await lastSaid(page));
+
+  await pick(page, row, (text) => meanings.includes(text));
+  await expect(band(page, en.danceOff.right)).toBeVisible();
+});
+
+test("Dance-off: BUILD the sentence heard from its tiles, with UNDO", async ({
+  page,
+}) => {
+  // A steady draw that says "¿Dónde está la llave?" first.
+  await page.addInitScript(() => {
+    Math.random = () => 0.019;
+  });
+  await openGame(page, en.modes.listening);
+  await setChip(page, en.listening.textLabel, en.race.texts.sentences);
+  await setChip(
+    page,
+    en.readyChips.answerByLabel,
+    en.readyChips.answerBy.build,
+  );
+  await page.getByRole("button", { name: en.start }).click();
+
+  const bank = page.getByRole("group", { name: en.sentence.tileRow });
+  const built = page.getByRole("status", { name: en.listening.builtLabel });
+  const tile = (word: string) =>
+    bank.getByRole("button", { name: word, exact: true }).first();
+
+  await expect(tile("llave")).toBeVisible();
+  expect(await lastSaid(page)).toBe("¿Dónde está la llave?");
+
+  // A word placed and taken back with UNDO.
+  await tile("la").click();
+  await expect(built).toHaveText("¿La");
+  await page.getByRole("button", { name: en.listening.undoAria }).click();
+  await expect(tile("la")).toBeVisible();
+
+  for (const word of ["dónde", "está", "la", "llave"]) {
+    await tile(word).click();
+  }
+
+  await expect(built).toHaveText("¿Dónde está la llave");
+  await page.getByRole("button", { name: en.sentence.check }).click();
+  await expect(band(page, en.danceOff.right)).toBeVisible();
+
+  // The next sentence built backwards is a miss.
+  await expect(bank.getByRole("button").first()).toBeVisible();
+  const tiles = (await bank.getByRole("button").allInnerTexts()).reverse();
+
+  for (const word of tiles) {
+    await tile(word).click();
+  }
+
+  await page.keyboard.press("Enter");
+  await expect(band(page, en.danceOff.miss)).toBeVisible();
+});
+
+test("Ticket office: PICK what they ask for from four", async ({ page }) => {
+  await openGame(page, en.modes.numbers);
+  await setChip(page, en.readyChips.answerByLabel, en.readyChips.answerBy.pick);
+  await page.getByRole("button", { name: en.start }).click();
+
+  const row = page.getByRole("main").getByRole("group").last();
+
+  // The right answer is what was said, in the boxes' digits.
+  await live(row);
+  const said = await numberDigits(page);
+
+  await pick(page, row, (text) => text.replace(/\D/g, "") === said);
+  await expect(page.getByText(en.numbers.paid)).toBeVisible();
+
+  await live(row);
+  const next = await numberDigits(page);
+
+  await pick(page, row, (text) => text.replace(/\D/g, "") === next, false);
+  await expect(page.getByText(en.numbers.void)).toBeVisible();
+});
+
+test("Wordbies: PICK the closest Wordbie's answer by its number key", async ({
+  page,
+}) => {
+  await page.goto("/wordbies");
+  await setChip(page, en.readyChips.answerByLabel, en.readyChips.answerBy.pick);
+  await page.getByRole("button", { name: en.start }).click();
+
+  const first = page
+    .getByRole("list", { name: en.wordbies.sceneAria })
+    .getByRole("listitem")
+    .first();
+
+  await fastForwardTo(page, first);
+  const row = page.getByRole("group", { name: en.wordbies.picksLabel });
+
+  await live(row);
+  const answers = answersTo((await first.innerText()).split("\n")[0] ?? "");
+  const isRight = (text: string) => answers.includes(text);
+
+  // A wrong pick locks the row for the stun and breaks no heart.
+  await pick(page, row, isRight, false);
+  await expect(page.getByText(en.wordbies.locked)).toBeAttached();
+  await page.clock.fastForward(1000);
+  await pick(page, row, isRight);
+  await expect(page.getByRole("img", { name: `${en.score} 1` })).toBeVisible();
+});

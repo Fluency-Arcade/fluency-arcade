@@ -36,6 +36,7 @@ import {
   startDuel,
 } from "./fixtures/duel";
 import { test } from "./fixtures/guest";
+import { lastSaid, numberDigits } from "./fixtures/heard";
 import { expectHydrated } from "./fixtures/hydration";
 import { macKoreanCalls, replayIme } from "./fixtures/macKorean";
 import { startPractice } from "./fixtures/practice";
@@ -149,14 +150,6 @@ signedIn("Multiple choice", async ({ page, signedIn: player }) => {
   await finish(page);
 });
 
-/** What the fake voice said last. */
-const lastSaid = (page: Page) =>
-  page.evaluate(() =>
-    "e2eSpoken" in window && Array.isArray(window.e2eSpoken)
-      ? String(window.e2eSpoken.at(-1))
-      : "",
-  );
-
 /** Listening's answer box. */
 const listeningBox = (page: Page) =>
   page.getByRole("textbox", { name: en.listening.answerLabel });
@@ -254,46 +247,6 @@ test("Listening's SENTENCES says a sentence, again slower, and is remembered", a
     chipName(en.race.textLabel, en.race.texts.words),
   );
 });
-
-/**
- * The digits of the prompt said last: Spanish says a time 15:45, a date
- * "14 de diciembre", typed day then month, 1412, a sum "7 más 5" or
- * "12 menos 5", and a price "45 €".
- */
-async function numberDigits(page: Page): Promise<string> {
-  const said = await page.evaluate(() =>
-    "e2eSpoken" in window && Array.isArray(window.e2eSpoken)
-      ? String(window.e2eSpoken.at(-1))
-      : "",
-  );
-  const pad = (n: number) => String(n).padStart(2, "0");
-  const time = /^(\d+):(\d\d)$/.exec(said);
-
-  if (time) {
-    return pad(Number(time[1])) + time[2];
-  }
-
-  const sum = /^(\d+) (más|menos) (\d+)$/.exec(said);
-
-  if (sum) {
-    const [, a, op, b] = sum;
-
-    return String(Number(a) + (op === "más" ? 1 : -1) * Number(b));
-  }
-
-  if (said.endsWith("€")) {
-    return said.replace(/\D/g, "");
-  }
-
-  const months = Array.from({ length: 12 }, (_, i) =>
-    new Intl.DateTimeFormat("es", { month: "long" }).format(
-      new Date(2026, i, 1),
-    ),
-  );
-  const [day, , month] = said.split(" ");
-
-  return pad(Number(day)) + pad(months.indexOf(month) + 1);
-}
 
 /**
  * Each kind of Ticket office round (Numbers), dealt for sure: every random
