@@ -295,9 +295,10 @@ async function numberDigits(page: Page): Promise<string> {
 }
 
 /**
- * Each kind of Numbers round, dealt for sure: every random pick is `random`,
- * and a pack with sums and prices picks its kind from TIME, DATE, SUM and
- * PRICE in that order.
+ * Each kind of Ticket office round (Numbers), dealt for sure: every random
+ * pick is `random`, and a pack with sums and prices picks its kind from TIME,
+ * DATE, SUM and PRICE in that order. A right answer prints the ticket PAID, a
+ * wrong one VOID with what it was.
  */
 for (const [kind, random] of [
   ["time", 0.1],
@@ -305,7 +306,7 @@ for (const [kind, random] of [
   ["sum", 0.6],
   ["price", 0.9],
 ] as const) {
-  test(`Numbers: ${kind}`, async ({ page }) => {
+  test(`Ticket office: ${kind}`, async ({ page }) => {
     const boxes = page.getByRole("main").getByRole("textbox");
 
     await page.addInitScript((r) => {
@@ -319,7 +320,7 @@ for (const [kind, random] of [
     await boxes.fill(await numberDigits(page));
     await boxes.press("Enter");
     await expect(band(page, en.numbers.right)).toBeVisible();
-    await expect(stageBar(page, 1)).toBeVisible();
+    await expect(page.getByText(en.numbers.paid)).toBeVisible();
 
     // No time or date is written 99:99, no sum makes 9999 and no price in euros costs it.
     await expect(boxes).toBeEditable();
@@ -328,11 +329,43 @@ for (const [kind, random] of [
     await expect(
       band(page, t("numbers.wrong", { answer: "" }).trim()),
     ).toBeVisible();
+    await expect(page.getByText(en.numbers.void)).toBeVisible();
+    await expect(page.getByText(/^IT WAS/)).toBeVisible();
     await finish(page);
   });
 }
 
-test.describe("Numbers: count", () => {
+test("Ticket office: a traveller served, the next out of patience, then NO TICKET at game over", async ({
+  page,
+}) => {
+  const boxes = page.getByRole("main").getByRole("textbox");
+
+  // Every round a time.
+  await page.addInitScript(() => {
+    Math.random = () => 0.1;
+  });
+  await startDuel(page, en.modes.numbers);
+  await expect(boxes).toBeEditable();
+  await boxes.fill(await numberDigits(page));
+  await boxes.press("Enter");
+  await expect(page.getByText(en.numbers.paid)).toBeVisible();
+
+  // The next traveller runs out of patience: their ticket is VOID and a heart breaks.
+  await expect(boxes).toBeEditable();
+  await fastForwardTo(page, page.getByText(en.numbers.void));
+  await expect(hearts(page, RULES.startHearts - 1)).toBeVisible();
+
+  await playToGameOver(page, RULES.startHearts - 1);
+  await expect(
+    page.getByRole("heading", {
+      name: t("numbers.noTicket", { n: RULES.startHearts }),
+    }),
+  ).toBeVisible();
+  await expect(page.getByText(t("numbers.served", { n: 1 }))).toBeVisible();
+  await expect(page.getByText(/ · SERVED 1$/)).toBeVisible();
+});
+
+test.describe("Ticket office: count", () => {
   // Counters are in the Korean, Japanese and Chinese packs only.
   test.use({ guestPack: "ko-en", voiceLang: "ko-KR" });
 

@@ -17,7 +17,7 @@ const t = createTranslator({ locale: "en", messages });
  * The language the tests' guest has already picked, so `/` is the hub. Its
  * answers are typed with a keyboard of its own, so Typing race and Wordbies
  * open with the one-time keyboard tip. Speech is faked with a Korean voice,
- * so Numbers, a duel typed in digits, is on the Single player list.
+ * so Ticket office (Numbers), a duel typed in digits, is on the Single player list.
  */
 const PACK = "ko-en";
 
@@ -62,7 +62,7 @@ async function chooseCard(page: Page, name: string) {
   return card;
 }
 
-/** Starts a Numbers duel from Single player, the answer input ready. */
+/** Starts a Ticket office duel from Single player, the answer input ready. */
 async function startNumbers(page: Page) {
   const card = await chooseCard(page, en.modes.numbers);
 
@@ -345,7 +345,10 @@ test("Stik's SIGN IN on the hub's strip opens sign-in", async ({ page }) => {
   ).toBeVisible();
 });
 
-/** Loses a Numbers duel with a wrong answer for each heart, up to game over. */
+/** Game over's review heading after a Ticket office duel lost with no traveller served. */
+const noTicket = t("numbers.noTicket", { n: RULES.startHearts });
+
+/** Loses a Ticket office duel with a wrong answer for each heart, up to game over. */
 async function loseNumbers(page: Page) {
   await page.goto("/play");
   await startNumbers(page);
@@ -369,14 +372,14 @@ async function loseNumbers(page: Page) {
     ).toBeVisible();
   }
 
-  await expect(page.getByText(en.toReview)).toBeVisible();
+  await expect(page.getByText(noTicket)).toBeVisible();
 }
 
-test("Stik's strip at game over keeps TO REVIEW in place, and its SIGN IN opens sign-in", async ({
+test("Stik's strip at game over keeps the review list in place, and its SIGN IN opens sign-in", async ({
   page,
 }) => {
   await loseNumbers(page);
-  const review = page.getByText(en.toReview);
+  const review = page.getByText(noTicket);
   // Its place in the layout: tapping the button may scroll the board.
   const top = () =>
     review.evaluate((e) =>
