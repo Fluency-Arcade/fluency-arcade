@@ -209,6 +209,11 @@ test("Listening's SENTENCES says a sentence, again slower, and is remembered", a
     .getByRole("radiogroup", { name: en.listening.textLabel })
     .getByRole("radio", { name: en.race.texts.sentences });
 
+  // A steady draw that says "¿Dónde está la llave?" first, so there is
+  // punctuation you can't hear to leave out.
+  await page.addInitScript(() => {
+    Math.random = () => 0.019;
+  });
   await openCard(page, en.modes.listening, en.title.play);
   await expectHydrated(sentences);
   await sentences.click();
@@ -216,7 +221,7 @@ test("Listening's SENTENCES says a sentence, again slower, and is remembered", a
   await expect(listeningBox(page)).toBeEditable();
   const said = await lastSaid(page);
 
-  expect(said).toContain(" ");
+  expect(said).toBe("¿Dónde está la llave?");
   await page.getByRole("button", { name: en.listening.slowerAria }).click();
   await expect
     .poll(() =>
