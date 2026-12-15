@@ -2,6 +2,7 @@
 
 import {
   type Band,
+  FIRST_WHERE,
   WHERE_ANSWERS,
   type WhereAnswer,
 } from "@fluency-arcade/core/features/level-check/levelCheck";
@@ -32,7 +33,7 @@ export function WhereStep({
 }) {
   const t = useTranslations();
 
-  const [where, setWhere] = useState<WhereAnswer>("basics");
+  const [where, setWhere] = useState<WhereAnswer>(FIRST_WHERE);
   const language = pack.meta.target.name.toUpperCase();
 
   return (

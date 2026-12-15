@@ -29,6 +29,9 @@ export const WHERE_ANSWERS = {
 
 export type WhereAnswer = keyof typeof WHERE_ANSWERS;
 
+/** The answer picked at first, so a quick CONTINUE still checks. */
+export const FIRST_WHERE: WhereAnswer = "basics";
+
 /** One band as checked: the real words tapped as known, of how many real tiles, and whether it passed. */
 export interface BandResult {
   band: Band;

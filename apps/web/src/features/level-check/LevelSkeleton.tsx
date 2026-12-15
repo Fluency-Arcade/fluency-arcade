@@ -1,4 +1,5 @@
 import {
+  FIRST_WHERE,
   WHERE_ANSWERS,
   type WhereAnswer,
 } from "@fluency-arcade/core/features/level-check/levelCheck";
@@ -12,9 +13,6 @@ import l from "./level.module.css";
 
 /** The WHERE ARE YOU? tiles, as the level check's first screen lists them. */
 const TILES = Object.keys(WHERE_ANSWERS) as WhereAnswer[];
-
-/** The tile picked at first, as `WhereStep` does. */
-const PICKED: WhereAnswer = "basics";
 
 /**
  * `/level`'s fallback: the level check's bar with STEP 1 OF 3, and its first
@@ -55,7 +53,7 @@ export async function LevelSkeleton() {
                 <span
                   key={w}
                   className={l.whereTile}
-                  data-state={w === PICKED ? "on" : "off"}
+                  data-state={w === FIRST_WHERE ? "on" : "off"}
                 >
                   <span className={l.bars}>
                     {TILES.map((b, k) => (
