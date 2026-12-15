@@ -37,12 +37,15 @@ export function Hatch({
   pack,
   fuseLit,
   who,
+  walkUp,
   onSpoken,
 }: {
   state: DuelState;
   pack: LanguagePack;
   fuseLit: number;
   who: Traveller;
+  /** They walk up from the queue; the first is already at the window. */
+  walkUp: boolean;
   onSpoken: () => void;
 }) {
   const t = useTranslations();
@@ -61,12 +64,18 @@ export function Hatch({
 
   return (
     <>
-      <span className={`${styles.atWindow} ${styles.walkingIn}`}>
-        <TravellerSprite who={who} face="walk" className={styles.walkingUp} />
-        <span className={styles.arrived}>
+      {walkUp ? (
+        <span className={`${styles.atWindow} ${styles.walkingIn}`}>
+          <TravellerSprite who={who} face="walk" className={styles.walkingUp} />
+          <span className={styles.arrived}>
+            <TravellerSprite who={who} face={face} />
+          </span>
+        </span>
+      ) : (
+        <span className={styles.atWindow}>
           <TravellerSprite who={who} face={face} />
         </span>
-      </span>
+      )}
       <div className={styles.bubble}>
         {said ? (
           <LangSpan

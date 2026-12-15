@@ -62,6 +62,12 @@ export interface DuelState {
   /** Controller clock (ms) when the first prompt showed, and when the current one did. */
   startedAt: number;
   roundShownAt: number;
+  /**
+   * The seed a game's scene deals its cast from (view only): 0 for the first
+   * duel, then the last duel's `startedAt` from the next countdown on, so the
+   * ready screen and countdown show the cast that plays.
+   */
+  castSeed: number;
   /** Listening: whether the round's word has been spoken once; its fuse waits until then. True for every other round. */
   promptSpoken: boolean;
 }
@@ -198,6 +204,7 @@ function freshDuel(
     rounds: [],
     startedAt: 0,
     roundShownAt: 0,
+    castSeed: 0,
     promptSpoken: true,
   };
 }
@@ -223,6 +230,7 @@ export function duelReducer(state: DuelState, action: DuelAction): DuelState {
           state.lastMissed && afterRounds(state.lastMissed, state.rounds),
         phase: "countdown",
         fxKey: state.fxKey,
+        castSeed: state.startedAt || state.castSeed,
       };
 
     case "tick":
@@ -246,6 +254,7 @@ export function duelReducer(state: DuelState, action: DuelAction): DuelState {
         fuseMs: dealtFuse(state.minigame, 1, action.round),
         startedAt: action.at,
         roundShownAt: action.at,
+        castSeed: state.castSeed,
         promptSpoken: !action.round.spoken,
       };
     }

@@ -101,7 +101,7 @@ export const ticketReview = (state: DuelState) =>
 
 /** Game over's picture over the panel: the shutter down and the last traveller stomping off. */
 export function ClosedOffice({ state }: { state: DuelState }) {
-  const { startedAt, rounds } = state;
+  const { castSeed, rounds } = state;
 
   return (
     <div className={`${styles.scene} ${styles.closed}`} aria-hidden="true">
@@ -112,7 +112,7 @@ export function ClosedOffice({ state }: { state: DuelState }) {
           rounds.length > 0 && (
             <span className={styles.stomping}>
               <TravellerSprite
-                who={travellerAt(startedAt, rounds.length - 1)}
+                who={travellerAt(castSeed, rounds.length - 1)}
                 face="stand"
               />
             </span>

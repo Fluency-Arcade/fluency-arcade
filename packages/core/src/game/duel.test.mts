@@ -185,6 +185,31 @@ describe("a spoken round's fuse", () => {
   });
 });
 
+describe("castSeed, the seed a game's scene deals its cast from", () => {
+  const ready = () => initialDuel(dealt, { minigame: "numbers" });
+  const countdown = (state: DuelState) =>
+    duelReducer(state, { type: "countdown" });
+  const start = (state: DuelState, at: number) =>
+    duelReducer(state, { type: "start", round: dealt, at });
+
+  it("is the same on the ready screen, the countdown and the duel it starts", () => {
+    const idle = ready();
+    const playing = start(countdown(idle), 5000);
+
+    assert.equal(countdown(idle).castSeed, idle.castSeed);
+    assert.equal(playing.castSeed, idle.castSeed);
+  });
+
+  it("changes for the next duel, from the countdown on", () => {
+    const first = start(countdown(ready()), 5000);
+    const over: DuelState = { ...first, phase: "gameOver" };
+    const again = countdown(over);
+
+    assert.notEqual(again.castSeed, first.castSeed);
+    assert.equal(start(again, 9000).castSeed, again.castSeed);
+  });
+});
+
 describe("padScore", () => {
   it("shows a score as four digits, as the HUD and best plates do", () => {
     assert.equal(padScore(0), "0000");
