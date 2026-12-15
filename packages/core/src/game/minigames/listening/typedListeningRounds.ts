@@ -73,7 +73,7 @@ export function buildTypedListeningRound(
     reveal: targetText(target, word),
     answerLang: answerLang(target),
     spoken: true,
-    ignoresSpacing: true,
+    ignores: "unheard",
   };
 }
 
@@ -101,7 +101,7 @@ export function buildTypedListeningSentenceRound(
     reveal: said,
     answerLang: answerLang(target),
     spoken: true,
-    ignoresSpacing: true,
+    ignores: "unheard",
     fuseGame: "sentence-building",
   };
 }
