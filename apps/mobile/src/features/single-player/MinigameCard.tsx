@@ -25,7 +25,9 @@ export function MinigameCard({
         {name.toUpperCase()}
       </Text>
       <Text style={styles.description}>
-        {t(`minigameInfo.${id}.description`, { language })}
+        {id === "listening"
+          ? t("listening.pickDescription", { language })
+          : t(`minigameInfo.${id}.description`, { language })}
       </Text>
       <PixelButton
         label={t("title.play")}

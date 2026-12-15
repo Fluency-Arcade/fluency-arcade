@@ -33,8 +33,9 @@ function MissRow({ miss }: { miss: Miss }) {
   const t = useTranslations();
 
   const { round } = miss;
-  // A gap round's own prompt is the answer's sentence, so its translation is what was asked.
-  const asked = round.gap ? round.translation : round.prompt;
+  // A gap round's own prompt is the answer's sentence, and a spoken round's
+  // is what was typed back, so their translation stands for what was asked.
+  const asked = round.gap || round.spoken ? round.translation : round.prompt;
 
   return (
     <li className={styles.row}>
