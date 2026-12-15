@@ -88,3 +88,7 @@ export function sceneProblems(
 
   return problems;
 }
+
+/** The scene's line a story round's prompt id names (`<scene>.<number in the scene, from 1>`), counted from 0. */
+export const lineOfPrompt = (promptId: string): number =>
+  Number(promptId.slice(promptId.lastIndexOf(".") + 1)) - 1;

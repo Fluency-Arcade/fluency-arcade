@@ -9,6 +9,7 @@ import { describe, it } from "node:test";
 
 import type { Item, Scene } from "../../packs/types.ts";
 import {
+  lineOfPrompt,
   sayingMaxMs,
   sceneProblems,
   sceneWordIds,
@@ -149,5 +150,13 @@ describe("sayingMaxMs", () => {
   it("waits longer for a longer line, from a floor", () => {
     assert.equal(sayingMaxMs(""), 1500);
     assert.equal(sayingMaxMs("커피 주세요."), 1500 + 7 * 150);
+  });
+});
+
+describe("lineOfPrompt", () => {
+  it("reads the scene's line a story round's prompt id names, from 0", () => {
+    assert.equal(lineOfPrompt("cafe.1"), 0);
+    assert.equal(lineOfPrompt("cafe.12"), 11);
+    assert.equal(lineOfPrompt("at.the.cafe.3"), 2);
   });
 });

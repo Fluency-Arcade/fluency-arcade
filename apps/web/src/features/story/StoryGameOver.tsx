@@ -1,5 +1,6 @@
 "use client";
 
+import { lineOfPrompt } from "@fluency-arcade/core/features/story/scenes";
 import type { StoryDifficulty } from "@fluency-arcade/core/features/story/storyRounds";
 import { type DuelState, missesOf } from "@fluency-arcade/core/game/duel";
 import { progressSquares } from "@fluency-arcade/core/game/progressSquares";
@@ -12,7 +13,6 @@ import { LangSpan } from "../../components/LangSpan";
 import { Button, buttonClass } from "../../components/ui/Button";
 import { LineSquares } from "./LineSquares";
 import { ArrowIcon } from "./StoryGlyphs";
-import { lineOfPrompt } from "./StoryLineContext";
 
 import game from "../duel/game.module.css";
 import o from "./over.module.css";

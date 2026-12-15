@@ -1,3 +1,4 @@
+import type { StoryProgress } from "@fluency-arcade/core/features/story/storyRead";
 import { loadScenes } from "@fluency-arcade/core/packs/index";
 import type { Scene } from "@fluency-arcade/core/packs/types";
 import { notFound, redirect } from "next/navigation";
@@ -5,7 +6,7 @@ import { notFound, redirect } from "next/navigation";
 import { getCurrentUser } from "../../../../server/data/user";
 import { shownPackId } from "../../../language/packCookie";
 import { readChosenPack } from "../../../language/server/chosenPack";
-import { loadStoryProgress, type StoryProgress } from "./storyProgress";
+import { loadStoryProgress } from "./storyProgress";
 
 import "server-only";
 
