@@ -47,7 +47,7 @@ export function Wordbies({
   pack: LanguagePack;
   difficulty: Difficulty;
   direction: Direction;
-  /** An account's word mix by WORDS FROM; undefined for a guest, or while the Wordbook loads, for the tier list. */
+  /** An account's WORDS FROM and Wordbook; undefined: the tier list. */
   mix: WordMixChoice | undefined;
   /** The account's best in this pack; null for a guest. */
   best: number | null;

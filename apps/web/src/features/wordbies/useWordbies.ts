@@ -5,15 +5,17 @@ import {
   wordbiesReducer,
 } from "@fluency-arcade/core/features/wordbies/wordbies";
 import {
+  startWordbiesDraw,
+  type WordbiesDraw,
+} from "@fluency-arcade/core/features/wordbies/wordbiesDraw";
+import {
   dealWordbie,
   wordbieHit,
 } from "@fluency-arcade/core/features/wordbies/wordbiesMatch";
 import { wordbiesRecord } from "@fluency-arcade/core/features/wordbies/wordbiesRecord";
-import { wordStrikeRules } from "@fluency-arcade/core/game/minigames/word-strike/wordStrikeRounds";
 import type {
   Difficulty,
   Direction,
-  RoundDraw,
   WordMixChoice,
 } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
@@ -33,22 +35,24 @@ const CLOCK_MS = 50;
 
 /**
  * A Wordbies run's controller: wires the pure reducer to the countdown, the
- * run clock, Word Strike's draw (from the word mix with one), the tab being hidden, the best score and
- * word history (accounts only). Each run, play again included, deals a
- * fresh draw.
+ * run clock, Wordbies' draw (a fresh word mix each wave with one), the tab
+ * being hidden, the best score and word history (accounts only). Each run,
+ * play again included, deals a fresh draw.
  */
 export function useWordbies(
   pack: LanguagePack,
   difficulty: Difficulty,
   direction: Direction,
-  /** The word mix by WORDS FROM, as it stands at GO; undefined deals the tier list. */
+  /** An account's WORDS FROM and Wordbook at GO; undefined: the tier list. */
   mix: WordMixChoice | undefined,
   /** The account's best in this pack, as the page read it; null for a guest. */
   best: number | null,
 ) {
   const [state, dispatch] = useReducer(wordbiesReducer, best, initialWordbies);
   const stateRef = useRef(state);
-  const drawRef = useRef<RoundDraw | null>(null);
+  const drawRef = useRef<WordbiesDraw | null>(null);
+  // The wave the draw last dealt for: a new one draws a fresh word mix.
+  const drawWaveRef = useRef(1);
   // The account's missed Word Strike items this way, worked in early (ADR 0010); null for a guest or while loading.
   const missedRef = useRef<string[] | null>(null);
   const runIdRef = useRef<string | null>(null);
@@ -84,7 +88,7 @@ export function useWordbies(
 
   // GO: a fresh draw and run id. Only the countdown's timeout calls it.
   const begin = useEffectEvent(() => {
-    const draw = wordStrikeRules.startDraw(pack, {
+    const draw = startWordbiesDraw(pack, {
       direction,
       difficulty,
       mix,
@@ -95,6 +99,7 @@ export function useWordbies(
     }
 
     drawRef.current = draw;
+    drawWaveRef.current = 1;
     runIdRef.current = newDuelId();
     dispatch({ type: "start", at: performance.now() });
   });
@@ -119,6 +124,11 @@ export function useWordbies(
     const draw = drawRef.current;
 
     dispatch({ type: "clock", at });
+
+    if (draw && stateRef.current.wave !== drawWaveRef.current) {
+      drawWaveRef.current = stateRef.current.wave;
+      draw.nextWave();
+    }
 
     if (draw && spawnDue(stateRef.current, at)) {
       const round = dealWordbie(pack, draw, stateRef.current.walking);

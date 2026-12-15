@@ -32,7 +32,6 @@ export function WordbiesScreen() {
   const visible = useViewportHeight();
   const { user, bests } = useScreenAccount();
   const wordsFrom = useWordsFrom(shell.meta.id, pack, user != null);
-  const mix = wordsFrom?.mix;
 
   return (
     <PortalRoot
@@ -43,8 +42,7 @@ export function WordbiesScreen() {
         pack={pack}
         difficulty={difficulty}
         direction={direction}
-        // Wordbook words at the difficulty's tiers only, as its new words are.
-        mix={mix && { ...mix, capBookTier: true }}
+        mix={wordsFrom?.mix}
         // An account with no run yet has a best of 0, as in a duel.
         best={bests && wordbiesBest(bests)}
         onMenu={() => router.push("/single-player")}

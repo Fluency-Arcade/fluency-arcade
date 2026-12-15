@@ -1,8 +1,8 @@
 /**
  * The word mix (#771): the words Listening and Typing race (with WORDS) and
- * Wordbies (#785) draw from for a signed-in player, in place of the difficulty's tier list.
- * WORDS FROM sets the Wordbook's share; the rest are words the account
- * never answered.
+ * Wordbies (#785) draw from for a signed-in player, in place of the
+ * difficulty's tier list. WORDS FROM sets the Wordbook's share; the rest are
+ * words the account never answered.
  */
 import { MAX_TIER, WORD_MIX } from "../../../config/game.ts";
 import type {
