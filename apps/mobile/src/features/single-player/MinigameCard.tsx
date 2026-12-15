@@ -2,6 +2,7 @@ import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { PixelButton } from "@/components/ui/PixelButton";
+import { minigameName } from "@/game/minigames/minigameName";
 import type { MobileMinigameId } from "@/game/minigames/mobileMinigames";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
@@ -17,7 +18,7 @@ export function MinigameCard({
   onPlay: () => void;
 }) {
   const t = useTranslations();
-  const name = t(`modes.${id}`);
+  const name = minigameName(t, id);
 
   return (
     <View style={styles.card}>

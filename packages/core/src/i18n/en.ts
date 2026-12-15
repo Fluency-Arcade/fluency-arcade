@@ -19,6 +19,7 @@ export const en = {
     "multiple-choice": "Multiple choice",
     "sentence-building": "Sentence building",
     "matching-pairs": "Matching pairs",
+    /** Typing race, played on the web as an arcade game (#828); the phone app names its own `race.appName`. */
     "typing-race": "Avalanche run",
     listening: "Listening",
     numbers: "Numbers",
@@ -218,6 +219,8 @@ export const en = {
   },
   /** Typing race: the text typed against the clock, and its run's result. */
   race: {
+    /** The phone app's name for it, where it is still plain Typing race; the web calls it Avalanche run (`modes.typing-race`). */
+    appName: "Typing race",
     texts: { words: "WORDS", sentences: "SENTENCES" },
     textLabel: "Text to type",
     inputLabel: "Type the text",
@@ -326,7 +329,7 @@ export const en = {
     wordbiesLine: "Knock out the word monsters before they reach Stik.",
     wordbiesAction: "PLAY",
     minigames: "MINIGAMES",
-    minigamesLine: "Typing race, Listening and more, one at a time.",
+    minigamesLine: "Avalanche run, Listening and more, one at a time.",
     /** The mobile app's MINIGAMES line, whose list holds only these two; the web moves onto it in #767. */
     minigamesLineApp: "Typing race and Listening, one at a time.",
     minigamesAction: "CHOOSE",

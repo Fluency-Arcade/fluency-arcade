@@ -51,7 +51,7 @@ export function RaceScreen({
 
   return (
     <Screen>
-      <DuelFrame name={t("modes.typing-race")} onBack={onBack}>
+      <DuelFrame name={t("race.appName")} onBack={onBack}>
         <RaceHud state={state} secondsLeft={secondsLeft} />
         <View style={styles.timeBar}>
           <FuseBar lit={lit} />
