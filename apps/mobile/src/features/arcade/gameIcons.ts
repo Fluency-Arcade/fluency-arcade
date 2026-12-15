@@ -1,12 +1,12 @@
-import type { SINGLE_PLAYER_GAMES } from "@/game/minigames/mobileMinigames";
+import type { AppArcadeGame } from "@/game/minigames/mobileMinigames";
 
 /**
- * Each Single player game's pixel icon, the web's (`GameIcon.tsx`, round 37,
- * VsPickD) as rows: the main shape, and a second drawn over it in the accent
- * colour.
+ * Typing race's and Listening's pixel icons, from the web's old minigame
+ * cards (round 37, VsPickD), as rows: the main shape, and a second drawn
+ * over it in the rival's colour.
  */
 export const GAME_ICONS: Record<
-  (typeof SINGLE_PLAYER_GAMES)[number],
+  Exclude<AppArcadeGame, "wordbies">,
   { main: readonly string[]; second: readonly string[] }
 > = {
   "typing-race": {

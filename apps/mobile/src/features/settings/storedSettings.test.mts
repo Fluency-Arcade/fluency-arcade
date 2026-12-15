@@ -1,6 +1,7 @@
 /**
  * Unit tests for reading the settings the device remembers: the chosen
- * language pack, the difficulty, Word Strike's direction, Typing race's
+ * language pack, the difficulty (shared and each arcade game's own), Word
+ * Strike's direction, Typing race's
  * and Listening's text, the sound button and story mode's difficulty.
  *
  *   pnpm test
@@ -8,7 +9,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { parseSettings } from "./storedSettings.ts";
+import { difficultyOf, parseSettings } from "./storedSettings.ts";
 
 /** Nothing stored: a first launch. */
 const NONE = {
@@ -19,6 +20,7 @@ const NONE = {
   listeningText: null,
   sound: null,
   storyDifficulty: null,
+  ownDifficulty: { wordbies: null, "typing-race": null, listening: null },
 };
 
 describe("parseSettings", () => {
@@ -31,6 +33,7 @@ describe("parseSettings", () => {
       listeningText: "words",
       sound: "on",
       storyDifficulty: "easy",
+      ownDifficulty: {},
     });
   });
 
@@ -43,9 +46,16 @@ describe("parseSettings", () => {
       listeningText: "sentences",
       sound: "off",
       storyDifficulty: "hard",
+      ownDifficulty: { wordbies: "easy", "typing-race": "hard" },
     };
 
-    assert.deepEqual(parseSettings(stored), stored);
+    assert.deepEqual(
+      parseSettings({
+        ...stored,
+        ownDifficulty: { ...stored.ownDifficulty, listening: null },
+      }),
+      stored,
+    );
   });
 
   it("falls back to base to target and WORDS for values it doesn't know", () => {
@@ -83,5 +93,31 @@ describe("parseSettings", () => {
 
   it("keeps sound on for a value it doesn't know", () => {
     assert.equal(parseSettings({ ...NONE, sound: "loud" }).sound, "on");
+  });
+
+  it("leaves out a game's own difficulty it doesn't know, so the game plays the shared one", () => {
+    assert.deepEqual(
+      parseSettings({
+        ...NONE,
+        ownDifficulty: { ...NONE.ownDifficulty, listening: "brutal" },
+      }).ownDifficulty,
+      {},
+    );
+  });
+});
+
+describe("difficultyOf", () => {
+  const settings = {
+    ...parseSettings(NONE),
+    difficulty: "hard" as const,
+    ownDifficulty: { wordbies: "easy" as const },
+  };
+
+  it("is a game's own difficulty once the player has set it there", () => {
+    assert.equal(difficultyOf(settings, "wordbies"), "easy");
+  });
+
+  it("is the shared difficulty until then", () => {
+    assert.equal(difficultyOf(settings, "listening"), "hard");
   });
 });

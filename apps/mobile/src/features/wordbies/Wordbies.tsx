@@ -8,6 +8,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
 
 import { Screen } from "@/components/Screen";
+import { WordbiesChips } from "@/features/arcade/GameChips";
 import { saveWordbies } from "@/features/duel/accountSaves";
 import { DuelFrame } from "@/features/duel/DuelFrame";
 import { missedQuery } from "@/features/duel/duelReads";
@@ -84,7 +85,13 @@ export function Wordbies({
           <>
             <WordbiesScene
               state={state}
-              overlay={<WordbiesOverlay state={state} onStart={start} />}
+              overlay={
+                <WordbiesOverlay
+                  state={state}
+                  onStart={start}
+                  settings={<WordbiesChips pack={pack} />}
+                />
+              }
             />
             <WordbiesInput
               phase={phase}

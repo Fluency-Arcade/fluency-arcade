@@ -1,10 +1,10 @@
 import { Redirect } from "expo-router";
 
+import { ArcadeList } from "@/features/arcade/ArcadeList";
 import { useSettings } from "@/features/settings/SettingsProvider";
-import { SinglePlayer } from "@/features/single-player/SinglePlayer";
 
-/** The Single player area, in the chosen language. */
-export default function Play() {
+/** The ARCADE list (#823), in the chosen language. */
+export default function ArcadePage() {
   const { packId } = useSettings();
 
   // No language chosen yet: back to the first screen, which asks for one.
@@ -12,5 +12,5 @@ export default function Play() {
     return <Redirect href="/" />;
   }
 
-  return <SinglePlayer packId={packId} />;
+  return <ArcadeList packId={packId} />;
 }

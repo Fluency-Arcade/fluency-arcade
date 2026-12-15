@@ -1,7 +1,18 @@
 import { SETTING_KEYS } from "@fluency-arcade/core/config/game";
+import { gameSettingKey } from "@fluency-arcade/core/features/arcade/arcadeGames";
+import type { Difficulty } from "@fluency-arcade/core/game/types";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-import { parseSettings, type StoredSettings } from "./storedSettings";
+import {
+  APP_ARCADE_GAMES,
+  type AppArcadeGame,
+} from "@/game/minigames/mobileMinigames";
+
+import {
+  parseSettings,
+  type StoredSettings,
+  type StoredStrings,
+} from "./storedSettings";
 
 /** Where the device keeps each setting; the game settings' keys are the web app's. */
 const KEYS = {
@@ -12,59 +23,73 @@ const KEYS = {
   listeningText: SETTING_KEYS.listeningText,
   sound: SETTING_KEYS.sound,
   storyDifficulty: SETTING_KEYS.storyDifficulty,
-} as const satisfies Record<keyof StoredSettings, string>;
+} as const satisfies Record<
+  Exclude<keyof StoredSettings, "ownDifficulty">,
+  string
+>;
+
+/** Where a game keeps its own difficulty: the web's key for it (#823). */
+const ownDifficultyKey = (game: AppArcadeGame) =>
+  gameSettingKey(SETTING_KEYS.difficulty, game);
+
+type Key = keyof typeof KEYS;
+
+/** Nothing stored: a first launch. */
+const NOTHING: StoredStrings = {
+  packId: null,
+  difficulty: null,
+  direction: null,
+  raceText: null,
+  listeningText: null,
+  sound: null,
+  storyDifficulty: null,
+  ownDifficulty: { wordbies: null, "typing-race": null, listening: null },
+};
 
 /** The remembered settings, read once as the app opens. */
 export async function readSettings(): Promise<StoredSettings> {
   try {
-    const [
-      packId,
-      difficulty,
-      direction,
-      raceText,
-      listeningText,
-      sound,
-      storyDifficulty,
-    ] = await Promise.all([
-      AsyncStorage.getItem(KEYS.packId),
-      AsyncStorage.getItem(KEYS.difficulty),
-      AsyncStorage.getItem(KEYS.direction),
-      AsyncStorage.getItem(KEYS.raceText),
-      AsyncStorage.getItem(KEYS.listeningText),
-      AsyncStorage.getItem(KEYS.sound),
-      AsyncStorage.getItem(KEYS.storyDifficulty),
+    const names = Object.keys(KEYS) as Key[];
+    const [values, own] = await Promise.all([
+      Promise.all(names.map((name) => AsyncStorage.getItem(KEYS[name]))),
+      Promise.all(
+        APP_ARCADE_GAMES.map((game) =>
+          AsyncStorage.getItem(ownDifficultyKey(game)),
+        ),
+      ),
     ]);
+    const stored = { ...NOTHING, ownDifficulty: { ...NOTHING.ownDifficulty } };
 
-    return parseSettings({
-      packId,
-      difficulty,
-      direction,
-      raceText,
-      listeningText,
-      sound,
-      storyDifficulty,
+    names.forEach((name, i) => {
+      stored[name] = values[i] ?? null;
     });
+    APP_ARCADE_GAMES.forEach((game, i) => {
+      stored.ownDifficulty[game] = own[i] ?? null;
+    });
+
+    return parseSettings(stored);
   } catch {
     // Storage can't be read: the app opens as on a first launch.
-    return parseSettings({
-      packId: null,
-      difficulty: null,
-      direction: null,
-      raceText: null,
-      listeningText: null,
-      sound: null,
-      storyDifficulty: null,
-    });
+    return parseSettings(NOTHING);
   }
 }
 
 /** Remembers one setting on the device. */
-export async function saveSetting(
-  setting: keyof StoredSettings,
-  value: string,
+export async function saveSetting(setting: Key, value: string): Promise<void> {
+  await save(KEYS[setting], value);
+}
+
+/** Remembers a game's own difficulty on the device. */
+export async function saveOwnDifficulty(
+  game: AppArcadeGame,
+  difficulty: Difficulty,
 ): Promise<void> {
+  await save(ownDifficultyKey(game), difficulty);
+}
+
+async function save(key: string, value: string) {
   try {
-    await AsyncStorage.setItem(KEYS[setting], value);
+    await AsyncStorage.setItem(key, value);
   } catch {
     // Storage is full or blocked: the setting lasts until the app closes.
   }

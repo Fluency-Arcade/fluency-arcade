@@ -52,7 +52,7 @@ export function DuelBoard({
   onSpoken: () => void;
   /** Under the controls in their strip: a story game's Hard spacing hint. */
   stripNote?: ReactNode;
-  /** Shown over START on the ready screen: Listening's text switch. */
+  /** Under START on the ready screen: an arcade game's settings chips. */
   ready?: ReactNode;
 }) {
   const { Controls, PlayArea } = VIEWS[minigameId];
