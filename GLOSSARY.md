@@ -341,7 +341,7 @@ The minigame in which the player types target-language text shown ahead of the c
 Typing race's score: words typed right in the run's minute.
 
 **Avalanche run**:
-Typing race's look and name on the web (#828): Stik sledges down a snowy mountain with a snow wave behind him, over the text. The wave closes in at the **pace**, and each word typed right pulls Stik a word ahead, up to his full lead of 6 words; when it reaches him he tumbles, CAUGHT ×n counts up in the HUD, the snow bumps him 3 words ahead and the run goes on. STEEPER! at the two **checkpoints**, 0:40 and 0:20 on the clock, raises the pace by a fifth of it each. Game over shows GOT AWAY at the lodge when he was never caught, or CAUGHT ×n. The clock, WPM, accuracy, best scores and the minigame id are Typing race's; the catches are shown only, never kept.
+Typing race's look and name on the web (#828): Stik sledges down a snowy mountain with a snow wave behind him, over the text. The wave closes in at the **pace**, and each word typed right pulls Stik a word ahead, up to his full lead of 6 words; when it reaches him he tumbles under CAUGHT! and the run is over (one life, #837): typing stops counting there, and WPM is still the words typed right per the run's minute. STEEPER! at the two **checkpoints**, 0:40 and 0:20 on the clock, raises the pace by a fifth of it each. Game over shows TIME'S UP and GOT AWAY at the lodge when he lasted the minute, or GAME OVER and CAUGHT beside the wave. The clock, WPM, accuracy, best scores and the minigame id are Typing race's; the catch is shown only, never kept.
 _Avoid_: level, wave count (a wave is Wordbies')
 
 **Pace**:

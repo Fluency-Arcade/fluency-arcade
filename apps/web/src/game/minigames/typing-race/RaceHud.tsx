@@ -8,18 +8,15 @@ import { useTranslations } from "next-intl";
 import r from "./race.module.css";
 
 /**
- * The run's HUD (board Av61A): time left, WPM and accuracy, then the times
- * the snow caught Stik and the account's best.
+ * The run's HUD (board Av61A): time left, WPM and accuracy, then the
+ * account's best.
  */
 export function RaceHud({
   state,
   secondsLeft,
-  caught,
 }: {
   state: RaceState;
   secondsLeft: number;
-  /** Avalanche run's catches so far; shown only, never kept. */
-  caught: number;
 }) {
   const t = useTranslations();
 
@@ -52,20 +49,9 @@ export function RaceHud({
           {t("race.accuracy", { n: accuracy })}
         </span>
       </div>
-      <span className={r.aside}>
-        {caught > 0 && (
-          <span
-            role="img"
-            className={r.caught}
-            aria-label={t("race.caughtAria", { n: caught })}
-          >
-            {t("race.caught", { n: caught })}
-          </span>
-        )}
-        {state.best != null && (
-          <span className={r.best}>{t("race.best", { n: state.best })}</span>
-        )}
-      </span>
+      {state.best != null && (
+        <span className={r.best}>{t("race.best", { n: state.best })}</span>
+      )}
     </div>
   );
 }

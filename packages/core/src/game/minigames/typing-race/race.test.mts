@@ -150,6 +150,37 @@ describe("a run", () => {
     assert.equal(state.done.length, 0);
   });
 
+  it("stops early, keeping only the words finished by then (Avalanche run's catch)", () => {
+    const state = run(
+      started(WORDS),
+      type("사과 ", 1500),
+      type("학교 ", 2500),
+      { type: "stop", at: 2000 },
+      type("친구 ", 2600),
+    );
+
+    assert.equal(state.stoppedAt, 2000);
+    assert.deepEqual(
+      state.done.map((d) => d.typed),
+      ["사과"],
+    );
+    assert.equal(state.typed, "");
+  });
+
+  it("stops only once, and only while typing", () => {
+    const stopped = run(
+      started(WORDS),
+      { type: "stop", at: 2000 },
+      { type: "stop", at: 3000 },
+    );
+
+    assert.equal(stopped.stoppedAt, 2000);
+    assert.equal(
+      run(initialRace(), { type: "stop", at: 2000 }).stoppedAt,
+      null,
+    );
+  });
+
   it("adds words dealt later after the ones ahead", () => {
     const state = run(started(WORDS), {
       type: "deal",

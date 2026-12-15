@@ -13,9 +13,7 @@ import { wordMarks } from "./raceWord.ts";
 export interface Avalanche {
   /** Stik's lead over the wave: 1 is the most he can have, 0 is caught. */
   lead: number;
-  /** How often the wave caught Stik; shown only, never kept. */
-  caught: number;
-  /** When it last caught him, on the run's clock; null before it ever has. */
+  /** When it caught him, which ends the run, on the run's clock; null while it hasn't. */
   caughtAt: number | null;
   /** The checkpoints passed: 0, then 1 at 0:40 and 2 at 0:20. */
   checkpoint: number;
@@ -23,28 +21,23 @@ export interface Avalanche {
 
 const PER_MINUTE = 60_000;
 
-/** The chase as it runs: Stik's lead in words, and the catches so far. */
+/** The chase as it runs: Stik's lead in words, and when the wave caught him. */
 interface Chase {
   lead: number;
-  caught: number;
   caughtAt: number | null;
 }
 
-/** The wave gains on Stik for `ms` from `from`, `gain` words a millisecond, catching him each time it reaches him. */
+/** The wave gains on Stik for `ms` from `from`, `gain` words a millisecond; once it reaches him he stays caught. */
 function close(chase: Chase, gain: number, from: number, ms: number): Chase {
-  const reach = chase.lead / gain;
-
-  if (reach > ms) {
-    return { ...chase, lead: chase.lead - gain * ms };
+  if (chase.caughtAt != null) {
+    return chase;
   }
 
-  const caught = {
-    lead: AVALANCHE.bumpLead,
-    caught: chase.caught + 1,
-    caughtAt: from + reach,
-  };
+  const reach = chase.lead / gain;
 
-  return close(caught, gain, from + reach, ms - reach);
+  return reach > ms
+    ? { ...chase, lead: chase.lead - gain * ms }
+    : { lead: 0, caughtAt: from + reach };
 }
 
 /** The checkpoints passed `ms` after GO. */
@@ -71,14 +64,17 @@ function chaseTo(
   return end < to ? chaseTo(closed, pace, startedAt, end, to) : closed;
 }
 
-/** The run's chase at `at`: the wave gains `pace` words a minute, and each word typed right pulls Stik a word ahead. */
+/**
+ * The run's chase at `at`: the wave gains `pace` words a minute, and each
+ * word typed right pulls Stik a word ahead, until the wave catches him.
+ */
 export function avalancheAt(
   race: Pick<RaceState, "startedAt" | "done">,
   pace: number,
   at: number,
 ): Avalanche {
   const { startedAt } = race;
-  let chase: Chase = { lead: AVALANCHE.maxLead, caught: 0, caughtAt: null };
+  let chase: Chase = { lead: AVALANCHE.maxLead, caughtAt: null };
   let t = startedAt;
 
   for (const word of race.done) {
@@ -89,7 +85,7 @@ export function avalancheAt(
     chase = chaseTo(chase, pace, startedAt, t, word.endedAt);
     t = word.endedAt;
 
-    if (word.right) {
+    if (word.right && chase.caughtAt == null) {
       chase.lead = Math.min(AVALANCHE.maxLead, chase.lead + 1);
     }
   }
@@ -112,27 +108,32 @@ export const avalanchePace = (
   difficulty: Difficulty,
 ): number => (best ? best : AVALANCHE.setPace[difficulty]);
 
+/**
+ * A run's chase at `at`, at its own pace: the one place the controller (which
+ * ends the run on a catch) and the scene (which shows it) both read it from.
+ */
+export const runChase = (
+  race: Pick<RaceState, "startedAt" | "done" | "bestAtStart">,
+  difficulty: Difficulty,
+  at: number,
+): Avalanche =>
+  avalancheAt(race, avalanchePace(race.bestAtStart, difficulty), at);
+
 /** Stik's pose on the sledge, a tag of the sprite sheet. */
 export type SledPose = "ride" | "cheer" | "stumble" | "tumble" | "dusted";
 
 /**
- * Stik's pose at `at`: tumbling when the wave has just caught him, then
- * dusted with snow; stumbling over a wrong letter or just after a wrong word;
- * arms up just after a word typed right; otherwise riding.
+ * Stik's pose at `at`: tumbling once the wave has caught him; stumbling over
+ * a wrong letter or just after a wrong word; arms up just after a word typed
+ * right; otherwise riding. ("dusted" is game over's, beside the wave.)
  */
 export function sledPose(
   race: Pick<RaceState, "done" | "words" | "typed" | "composing">,
   caughtAt: number | null,
   at: number,
 ): SledPose {
-  const sinceCaught = caughtAt == null ? Infinity : at - caughtAt;
-
-  if (sinceCaught < AVALANCHE.tumbleMs) {
+  if (caughtAt != null && at >= caughtAt) {
     return "tumble";
-  }
-
-  if (sinceCaught < AVALANCHE.dustedMs) {
-    return "dusted";
   }
 
   const shown = race.words.at(race.done.length)?.text ?? "";
