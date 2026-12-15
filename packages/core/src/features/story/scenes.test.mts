@@ -13,6 +13,7 @@ import {
   sayingMaxMs,
   sceneProblems,
   sceneWordIds,
+  sceneWords,
   youLines,
 } from "./scenes.ts";
 
@@ -158,5 +159,35 @@ describe("lineOfPrompt", () => {
     assert.equal(lineOfPrompt("cafe.1"), 0);
     assert.equal(lineOfPrompt("cafe.12"), 11);
     assert.equal(lineOfPrompt("at.the.cafe.3"), 2);
+  });
+});
+
+describe("sceneWords", () => {
+  it("lists the scene's words in order of first use, each with its first meaning and its note", () => {
+    const items = [
+      ...ITEMS.slice(0, 2),
+      { ...word("메뉴.menu", "메뉴"), base: "menu" },
+    ];
+
+    assert.deepEqual(
+      sceneWords(items, CAFE, { "커피.coffee": "A loanword." }),
+      [
+        { id: "메뉴.menu", target: "메뉴", base: "menu", note: null },
+        {
+          id: "커피.coffee",
+          target: "커피",
+          base: "커피.coffee",
+          note: "A loanword.",
+        },
+        { id: "주다.give", target: "주다", base: "주다.give", note: null },
+      ],
+    );
+  });
+
+  it("leaves out a tagged item the pack doesn't have", () => {
+    assert.deepEqual(
+      sceneWords(ITEMS.slice(0, 2), CAFE, {}).map((w) => w.id),
+      ["커피.coffee", "주다.give"],
+    );
   });
 });

@@ -1,5 +1,6 @@
 "use client";
 
+import type { SceneWord } from "@fluency-arcade/core/features/story/scenes";
 import { langText } from "@fluency-arcade/core/game/types";
 import { withoutClarifier } from "@fluency-arcade/core/lib/matching";
 import type { LanguageInfo } from "@fluency-arcade/core/packs/types";
@@ -9,7 +10,6 @@ import { useEffect } from "react";
 import { SpeakerIcon } from "../../components/icons/SpeakerIcon";
 import { LangSpan } from "../../components/LangSpan";
 import { Button } from "../../components/ui/Button";
-import type { SceneWord } from "./server/data/sceneWords";
 import { markStep } from "./storySettings";
 import { sayLine, useSceneVoices } from "./useSceneVoices";
 

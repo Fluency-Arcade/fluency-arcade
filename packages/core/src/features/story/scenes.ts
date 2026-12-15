@@ -17,6 +17,44 @@ export const sceneWordIds = (scene: Scene): string[] => [
   ...new Set(scene.lines.flatMap((l) => l.items.map((i) => i.id))),
 ];
 
+/** One of a scene's words as WORDS shows it. */
+export type SceneWord = {
+  id: string;
+  target: string;
+  /** Its first meaning. */
+  base: string;
+  /** The pack's note on the word, if it has one. */
+  note: string | null;
+};
+
+/**
+ * A scene's words as WORDS lists them: its tagged items in order of first
+ * use, each with its first meaning and the pack's note (`notes`, by item
+ * id). An item the pack doesn't have is left out.
+ */
+export function sceneWords(
+  items: readonly Item[],
+  scene: Scene,
+  notes: Partial<Record<string, string>>,
+): SceneWord[] {
+  const byId = new Map(items.map((item) => [item.id, item]));
+
+  return sceneWordIds(scene).flatMap((id) => {
+    const item = byId.get(id);
+
+    return item
+      ? [
+          {
+            id,
+            target: item.target,
+            base: typeof item.base === "string" ? item.base : item.base[0],
+            note: notes[id] ?? null,
+          },
+        ]
+      : [];
+  });
+}
+
 /** The lines the player plays, in order. */
 export const youLines = (scene: Scene): SceneLine[] =>
   scene.lines.filter((l) => l.speaker === "you");
