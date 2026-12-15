@@ -1,6 +1,11 @@
 "use client";
 
-import type { Band } from "@fluency-arcade/core/features/level-check/levelCheck";
+import {
+  type Band,
+  FIRST_WHERE,
+  WHERE_ANSWERS,
+  type WhereAnswer,
+} from "@fluency-arcade/core/features/level-check/levelCheck";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -10,11 +15,7 @@ import { ToggleGroup } from "../../components/ui/ToggleGroup";
 
 import l from "./level.module.css";
 
-/** The answers to WHERE ARE YOU?, each with the band its word check starts at (BRAND NEW: none, EASY at once). */
-const WHERE = { brandNew: null, basics: 1, chats: 2, advanced: 3 } as const;
-
-type Where = keyof typeof WHERE;
-const ANSWERS = Object.keys(WHERE) as Where[];
+const ANSWERS = Object.keys(WHERE_ANSWERS) as WhereAnswer[];
 
 /**
  * WHERE ARE YOU? (board Lv59BDesk, first screen): four tiles in a 2 × 2
@@ -32,7 +33,7 @@ export function WhereStep({
 }) {
   const t = useTranslations();
 
-  const [where, setWhere] = useState<Where>("basics");
+  const [where, setWhere] = useState<WhereAnswer>(FIRST_WHERE);
   const language = pack.meta.target.name.toUpperCase();
 
   return (
@@ -67,7 +68,7 @@ export function WhereStep({
         variant="primary"
         className={l.go}
         aria-disabled={busy}
-        onClick={() => onContinue(WHERE[where])}
+        onClick={() => onContinue(WHERE_ANSWERS[where])}
       >
         {t("levelCheck.continue")}
       </Button>

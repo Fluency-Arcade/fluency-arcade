@@ -1,4 +1,4 @@
-import { DAILY_ITEMS } from "@fluency-arcade/core/config/game";
+import { DAILY_ITEMS, DAILY_MIX } from "@fluency-arcade/core/config/game";
 
 import type { Translator } from "@/i18n/translator";
 
@@ -15,7 +15,8 @@ import l from "./dailyLearn.module.css";
 /**
  * The learn screen while `/daily` reads the pack and the account: its bar
  * with the streak's place held, its heading and START QUIZ as they stand,
- * and a flat block in each row where today's items go.
+ * and in each row a flat block where today's item goes, with its PHRASE or
+ * WORD tag as the day's mix (`DAILY_MIX`) orders them.
  */
 export function DailyLearnSkeleton({ t }: { t: Translator }) {
   return (
@@ -44,6 +45,11 @@ export function DailyLearnSkeleton({ t }: { t: Translator }) {
                   <span className={l.words}>
                     <Bar width={12} className={l.target} />
                     <Bar width={18} className={l.meaning} />
+                  </span>
+                  <span className={l.tag}>
+                    {t(
+                      `daily.kind.${i < DAILY_MIX.phrases ? "phrase" : "word"}`,
+                    )}
                   </span>
                 </li>
               ))}

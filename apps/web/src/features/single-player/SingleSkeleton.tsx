@@ -7,10 +7,7 @@ import type { CSSProperties } from "react";
 import type { Translator } from "@/i18n/translator";
 
 import { Bar, Skeleton } from "../../components/Skeleton";
-import {
-  DifficultySkeleton,
-  DirectionSkeleton,
-} from "../settings/SettingsSkeletons";
+import { DifficultySkeleton } from "../settings/SettingsSkeletons";
 import { SlidersIcon } from "../settings/SlidersIcon";
 import { singlePlayerCards } from "./singlePlayerCards";
 
@@ -42,7 +39,7 @@ function Description({ t, id }: { t: Translator; id: MinigameId }) {
   );
 }
 
-/** The desktop side column: the card list, the active card pressed, and its DIFFICULTY, direction and HOW TO PLAY. */
+/** The desktop side column: the card list, the active card pressed, and its DIFFICULTY and HOW TO PLAY (no listed game has a direction switch). */
 function SideSkeleton({ t, names }: { t: Translator; names: string[] }) {
   return (
     <div className={tm.side}>
@@ -65,7 +62,6 @@ function SideSkeleton({ t, names }: { t: Translator; names: string[] }) {
           </span>
           <DifficultySkeleton t={t} />
         </div>
-        <DirectionSkeleton />
         <div className={tm.howTo}>
           <h2 className={tm.howToTitle}>{t("title.howTo")}</h2>
         </div>
@@ -99,7 +95,7 @@ function CarouselBarSkeleton({ count }: { count: number }) {
 /**
  * The Single player area while its page loads (board LayoutSet), in
  * `MinigameCards`' classes: on a desktop the side column's card list and the
- * active card's DIFFICULTY, direction and HOW TO PLAY beside the card; on a
+ * active card's DIFFICULTY and HOW TO PLAY beside the card; on a
  * phone or tablet SETTINGS over the peeking carousel and its dots; the
  * Credits link. The card list is every listed game but Listening and
  * Numbers, which wait for the browser's voices as the real list does; the setting

@@ -2,8 +2,6 @@ import { DIFFICULTIES } from "@fluency-arcade/core/config/game";
 
 import type { Translator } from "@/i18n/translator";
 
-import { Bar } from "../../components/Skeleton";
-
 import tm from "../../components/title.module.css";
 import u from "../../components/ui/ui.module.css";
 
@@ -29,19 +27,5 @@ export function DifficultySkeleton({ t }: { t: Translator }) {
         </button>
       ))}
     </div>
-  );
-}
-
-/** `DirectionSwitch` in a page's skeleton: a block where the languages go, and the switch off. */
-export function DirectionSkeleton() {
-  return (
-    <button type="button" className={`${u.button} ${tm.directionSwitch}`}>
-      <span className={tm.directionLabel}>
-        <Bar width={14} dim />
-      </span>
-      <span className={tm.switchTrack}>
-        <span className={tm.switchKnob} />
-      </span>
-    </button>
   );
 }

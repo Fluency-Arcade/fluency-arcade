@@ -15,6 +15,23 @@ import type { LanguagePack } from "../../packs/types.ts";
 /** A band of the check: the pack's tier of the same number (ADR 0009). */
 export type Band = 1 | 2 | 3;
 
+/**
+ * The answers to WHERE ARE YOU?, in the order its tiles show, each with the
+ * band its word check starts at (BRAND NEW: none, EASY at once). The level
+ * check's first screen and `/level`'s skeleton both list these.
+ */
+export const WHERE_ANSWERS = {
+  brandNew: null,
+  basics: 1,
+  chats: 2,
+  advanced: 3,
+} as const satisfies Record<string, Band | null>;
+
+export type WhereAnswer = keyof typeof WHERE_ANSWERS;
+
+/** The answer picked at first, so a quick CONTINUE still checks. */
+export const FIRST_WHERE: WhereAnswer = "basics";
+
 /** One band as checked: the real words tapped as known, of how many real tiles, and whether it passed. */
 export interface BandResult {
   band: Band;
