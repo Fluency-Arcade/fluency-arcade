@@ -561,11 +561,15 @@ test.describe("Avalanche run in Korean", () => {
     await expectHydrated(input);
     const [first, second] = await text.locator(":scope > span").allInnerTexts();
 
+    // The clock holds, so the snow can't end the run while the test types.
+    await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
     // Each syllable composed key by key (ㅎ, 하, 한), then Space.
     await typeWithIme(page, first);
     await expect(input).toHaveValue(first);
     await input.press("Space");
+    await expect(input).toHaveValue("");
     await typeWithIme(page, second);
+    await expect(input).toHaveValue(second);
     await input.press("Space");
     // Both words right: the letters joined as they were typed.
     await expect(
