@@ -449,6 +449,16 @@
   min-width: calc(140px * var(--s));
 }
 
+/* BUILD's extra row: the box and the note move closer so the strip still fits. */
+.floorBuild .field,
+.floorBuild .enter {
+  margin-block-start: calc(12px * var(--s));
+}
+
+.floorBuild .note {
+  margin-block-start: calc(2px * var(--s));
+}
+
 /* The sentence built so far, in the box's look. */
 .built {
   display: flex;
@@ -465,8 +475,8 @@
   align-items: center;
 
   /* One row of tiles, so START doesn't move the strip. */
-  min-height: calc(60px * var(--s));
-  margin-block-start: calc(12px * var(--s));
+  min-height: calc(52px * var(--s));
+  margin-block-start: calc(6px * var(--s));
 }
 
 .undo {

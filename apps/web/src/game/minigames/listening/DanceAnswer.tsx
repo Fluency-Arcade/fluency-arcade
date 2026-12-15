@@ -1,6 +1,9 @@
 "use client";
 
-import { boardWords } from "@fluency-arcade/core/game/minigames/sentence-building/sentenceBuildingRounds";
+import {
+  boardWords,
+  builtSentence,
+} from "@fluency-arcade/core/game/minigames/sentence-building/sentenceBuildingRounds";
 import type { AnswerBy, Round } from "@fluency-arcade/core/game/types";
 import { useTranslations } from "next-intl";
 
@@ -88,7 +91,10 @@ function DanceBuild({ round, phase, outcome, onSubmit }: DanceAnswerProps) {
         ? d.fieldRight
         : d.fieldMissed
       : "";
-  const words = boardWords(round, placed).join(round.joined ? "" : " ");
+  // The sentence's closing punctuation shows once every tile is placed.
+  const shown = complete
+    ? builtSentence(round, placed)
+    : `${round.edges?.start ?? ""}${boardWords(round, placed).join(round.joined ? "" : " ")}`;
 
   return (
     <>
@@ -100,7 +106,7 @@ function DanceBuild({ round, phase, outcome, onSubmit }: DanceAnswerProps) {
           dir={round.answerLang.dir}
           style={wordBreakStyle(round.answerLang)}
         >
-          {placed.length > 0 ? `${round.edges?.start ?? ""}${words}` : "\u00A0"}
+          {placed.length > 0 ? shown : "\u00A0"}
         </output>
       </span>
       {/* CHECK, as Sentence building's: a phone has no keyboard Enter to stand in for it. */}

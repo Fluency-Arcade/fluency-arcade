@@ -146,7 +146,7 @@ test("Dance-off: BUILD the sentence heard from its tiles, with UNDO", async ({
     await tile(word).click();
   }
 
-  await expect(built).toHaveText("¿Dónde está la llave");
+  await expect(built).toHaveText("¿Dónde está la llave?");
   await page.getByRole("button", { name: en.sentence.check }).click();
   await expect(band(page, en.danceOff.right)).toBeVisible();
 
