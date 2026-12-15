@@ -471,7 +471,8 @@
     "kind": "word",
     "target": "l'argent",
     "base": ["money", "silver"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "la-nuit.night",
@@ -892,7 +893,8 @@
     "kind": "word",
     "target": "la police",
     "base": ["police", "police force"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "le-mois.month",
@@ -990,7 +992,8 @@
     "kind": "word",
     "target": "le train",
     "base": ["train"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "l'œil.eye",
@@ -1148,7 +1151,8 @@
     "kind": "word",
     "target": "l'eau",
     "base": ["water"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "le-compte.account",
@@ -1594,7 +1598,8 @@
     "kind": "word",
     "target": "le plan",
     "base": ["plan", "map"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "l'instant.moment",
@@ -1900,7 +1905,8 @@
     "kind": "word",
     "target": "le café",
     "base": ["coffee", "café", "cafe"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "calme.calm",
@@ -1970,7 +1976,8 @@
     "kind": "word",
     "target": "l'hôpital",
     "base": ["hospital"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "le-meurtre.murder",
@@ -2006,7 +2013,8 @@
     "kind": "word",
     "target": "le marché",
     "base": ["market", "deal"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "marcher.to-walk",
@@ -2261,7 +2269,8 @@
     "kind": "word",
     "target": "la carte",
     "base": ["card", "map", "menu"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "envoyer.to-send",
@@ -2319,7 +2328,8 @@
     "kind": "word",
     "target": "le sac",
     "base": ["bag"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "acheter.to-buy",
@@ -2361,7 +2371,8 @@
     "kind": "word",
     "target": "le prix",
     "base": ["price", "prize", "cost"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "l'âge.age",
@@ -2609,7 +2620,8 @@
     "kind": "word",
     "target": "l'hôtel",
     "base": ["hotel"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "la-victime.victim",
@@ -2856,7 +2868,8 @@
     "kind": "word",
     "target": "la sortie",
     "base": ["exit", "way out", "outing"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "la-recherche.research",
@@ -3499,7 +3512,8 @@
     "target": "la clé",
     "targetAlt": ["la clef"],
     "base": ["key"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "l'enfer.hell",
@@ -3824,7 +3838,8 @@
     "kind": "word",
     "target": "l'entrée",
     "base": ["entrance", "way in", "starter", "entry"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "le-vol.flight",
@@ -3979,7 +3994,8 @@
     "kind": "word",
     "target": "la banque",
     "base": ["bank (money)"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "la-lune.moon",
@@ -4021,7 +4037,8 @@
     "kind": "word",
     "target": "le thé",
     "base": ["tea"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "le-mur.wall",
@@ -4178,7 +4195,8 @@
     "kind": "word",
     "target": "le magasin",
     "base": ["shop", "store"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "le-souvenir.memory",
@@ -4412,7 +4430,8 @@
     "kind": "word",
     "target": "le portable",
     "base": ["mobile", "mobile phone", "cell phone", "cellphone"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "le-portable.laptop",
@@ -4567,7 +4586,8 @@
     "kind": "word",
     "target": "le bus",
     "base": ["bus"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "tourner.to-turn",
@@ -4700,14 +4720,16 @@
     "kind": "word",
     "target": "le taxi",
     "base": ["taxi", "cab"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "le-restaurant.restaurant",
     "kind": "word",
     "target": "le restaurant",
     "base": ["restaurant"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "la-piste.track",
@@ -4861,7 +4883,8 @@
     "kind": "word",
     "target": "les toilettes",
     "base": ["toilet", "toilets", "loo", "bathroom", "restroom"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "le-sol.ground",
@@ -5092,7 +5115,8 @@
     "kind": "word",
     "target": "le pain",
     "base": ["bread", "loaf"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "l'arbre.tree",
@@ -6241,7 +6265,8 @@
     "kind": "word",
     "target": "le portefeuille",
     "base": ["wallet"],
-    "tier": 3
+    "tier": 3,
+    "everyday": true
   },
   {
     "id": "adorer.to-adore",
@@ -6593,7 +6618,8 @@
     "kind": "word",
     "target": "le métro",
     "base": ["underground (train)", "tube", "subway", "metro"],
-    "tier": 3
+    "tier": 3,
+    "everyday": true
   },
   {
     "id": "le-diamant.diamond",
@@ -6635,7 +6661,8 @@
     "kind": "word",
     "target": "l'escalier",
     "base": ["stairs", "staircase", "stairway"],
-    "tier": 3
+    "tier": 3,
+    "everyday": true
   },
   {
     "id": "la-lampe.lamp",
@@ -6733,14 +6760,16 @@
     "kind": "word",
     "target": "la serviette",
     "base": ["towel", "napkin", "briefcase"],
-    "tier": 3
+    "tier": 3,
+    "everyday": true
   },
   {
     "id": "le-passeport.passport",
     "kind": "word",
     "target": "le passeport",
     "base": ["passport"],
-    "tier": 3
+    "tier": 3,
+    "everyday": true
   },
   {
     "id": "le-bâton.stick",
@@ -6846,7 +6875,8 @@
     "kind": "word",
     "target": "le menu",
     "base": ["menu"],
-    "tier": 3
+    "tier": 3,
+    "everyday": true
   },
   {
     "id": "la-branche.branch",
@@ -7296,7 +7326,8 @@
     "kind": "word",
     "target": "le lait",
     "base": ["milk"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "le-fromage.cheese",
@@ -7310,7 +7341,8 @@
     "kind": "word",
     "target": "la gare",
     "base": ["train station", "railway station", "station (trains)"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "la-montagne.mountain",
@@ -7414,14 +7446,16 @@
     "kind": "word",
     "target": "la fourchette",
     "base": ["fork"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "la-cuillère.spoon",
     "kind": "word",
     "target": "la cuillère",
     "base": ["spoon"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "le-manteau.coat",
@@ -7639,7 +7673,8 @@
     "kind": "word",
     "target": "le billet",
     "base": ["ticket (train, show)", "banknote"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "la-librairie.bookshop",
@@ -7786,7 +7821,8 @@
     "kind": "word",
     "target": "l'addition",
     "base": ["bill (at a restaurant)", "check (at a restaurant)"],
-    "tier": 3
+    "tier": 3,
+    "everyday": true
   },
   {
     "id": "le-pourboire.tip",
@@ -7829,5 +7865,61 @@
     "target": "repasser",
     "base": ["to iron"],
     "tier": 3
+  },
+  {
+    "id": "le-reçu.receipt",
+    "kind": "word",
+    "target": "le reçu",
+    "base": ["receipt"],
+    "tier": 2,
+    "everyday": true
+  },
+  {
+    "id": "l-aéroport.airport",
+    "kind": "word",
+    "target": "l'aéroport",
+    "base": ["airport"],
+    "tier": 1,
+    "everyday": true
+  },
+  {
+    "id": "la-pharmacie.pharmacy",
+    "kind": "word",
+    "target": "la pharmacie",
+    "base": ["pharmacy", "chemist"],
+    "tier": 1,
+    "everyday": true
+  },
+  {
+    "id": "le-supermarché.supermarket",
+    "kind": "word",
+    "target": "le supermarché",
+    "base": ["supermarket"],
+    "tier": 1,
+    "everyday": true
+  },
+  {
+    "id": "les-espèces.cash",
+    "kind": "word",
+    "target": "les espèces",
+    "base": ["cash"],
+    "tier": 3,
+    "everyday": true
+  },
+  {
+    "id": "la-réduction.discount",
+    "kind": "word",
+    "target": "la réduction",
+    "base": ["discount"],
+    "tier": 2,
+    "everyday": true
+  },
+  {
+    "id": "l-ascenseur.lift",
+    "kind": "word",
+    "target": "l'ascenseur",
+    "base": ["lift", "elevator"],
+    "tier": 2,
+    "everyday": true
   }
 ]
