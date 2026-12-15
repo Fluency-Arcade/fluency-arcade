@@ -1,4 +1,4 @@
-import { DAILY_ITEMS } from "@fluency-arcade/core/config/game";
+import { DAILY_ITEMS, DAILY_MIX } from "@fluency-arcade/core/config/game";
 import { en } from "@fluency-arcade/core/i18n/en";
 import { expect, type Page } from "@playwright/test";
 
@@ -46,8 +46,7 @@ test("the daily, learned then played to the end through misses, is kept for the 
     .getByRole("link", { name: new RegExp(`^${en.daily.tag}`) })
     .click();
 
-  // The learn screen: today's items, then START QUIZ. The test pack has no
-  // phrases yet, so all five are words.
+  // The learn screen: today's phrases and words, then START QUIZ.
   await expect(
     page.getByRole("heading", {
       name: t("daily.learn.title", { n: DAILY_ITEMS }),
@@ -59,7 +58,12 @@ test("the daily, learned then played to the end through misses, is kept for the 
       .getByRole("listitem"),
   ).toHaveCount(DAILY_ITEMS);
   await expect(
-    page.getByText(t("daily.learn.words", { n: DAILY_ITEMS })),
+    page.getByText(
+      [
+        t("daily.learn.phrases", { n: DAILY_MIX.phrases }),
+        t("daily.learn.words", { n: DAILY_MIX.everyday }),
+      ].join(" · "),
+    ),
   ).toBeVisible();
   await page.getByRole("link", { name: en.daily.learn.startQuiz }).click();
   await expect(page).toHaveURL("/daily/quiz");

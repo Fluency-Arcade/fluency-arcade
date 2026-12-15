@@ -10,6 +10,7 @@ import phrases from "@fluency-arcade/core/packs/es-en/phrases.json";
 import words from "@fluency-arcade/core/packs/es-en/words.json";
 import {
   askableGaps,
+  askablePhrases,
   askableWords,
   getPackShell,
 } from "@fluency-arcade/core/packs/index";
@@ -37,9 +38,9 @@ const sameWords = (a: readonly string[], b: readonly string[]) =>
 
 /** The answer lookups for any pack's data (`loadPack`); PACK's are exported below. */
 export function answersFor(pack: LanguagePack) {
-  /** The meanings of a target-language word, as the pack writes them. */
+  /** The meanings of a target-language word or phrase, as the pack writes them. */
   const meaningsOf = (target: string) =>
-    askableWords(pack)
+    [...askableWords(pack), ...askablePhrases(pack)]
       .filter((w) => withoutClarifier(w.target) === withoutClarifier(target))
       .flatMap((w) => w.base);
 
