@@ -71,12 +71,6 @@
   max-height: calc(900px * var(--s));
 }
 
-/* Its board is as tall as its scene and what is under it. */
-.arcadeScreen .board {
-  flex: 0 1 auto;
-  min-height: 0;
-}
-
 /* Wrong answer: the edge of the whole page flashes pink-red. Fixed to the
    visible area like the page (--vvtop, --vvh), not the layout viewport, so
    with the keyboard open no edge sits under it. */
