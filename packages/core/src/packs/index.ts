@@ -75,6 +75,8 @@ const PACKS: Record<string, PackEntry> = {
       matching: esEnMatching as MatchingSettings,
     },
     loadContent: async () => (await import("./es-en/content.ts")).content,
+    loadMadeUp: async () =>
+      (await import("./es-en/madeUp.json", { with: { type: "json" } })).default,
   },
   "fr-en": {
     shell: {
@@ -83,6 +85,8 @@ const PACKS: Record<string, PackEntry> = {
       matching: frEnMatching as MatchingSettings,
     },
     loadContent: async () => (await import("./fr-en/content.ts")).content,
+    loadMadeUp: async () =>
+      (await import("./fr-en/madeUp.json", { with: { type: "json" } })).default,
   },
   "pl-en": {
     shell: {
@@ -99,6 +103,8 @@ const PACKS: Record<string, PackEntry> = {
       matching: jaEnMatching as MatchingSettings,
     },
     loadContent: async () => (await import("./ja-en/content.ts")).content,
+    loadMadeUp: async () =>
+      (await import("./ja-en/madeUp.json", { with: { type: "json" } })).default,
   },
   "zh-en": {
     shell: {

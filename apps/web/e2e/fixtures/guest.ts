@@ -1,6 +1,7 @@
 import { test as base } from "@playwright/test";
 
 import { PACK_COOKIE } from "../../src/features/language/packCookie";
+import { LEVEL_CHECK_COOKIE } from "../../src/features/level-check/levelCheckCookie";
 
 /** The language pack the guest has picked: typed in Latin letters, so no keyboard tip. */
 export const PACK = "es-en";
@@ -63,19 +64,28 @@ export function fakeSpeech(lang: string) {
  * A guest who has already picked PACK (or `guestPack`, with a voice for
  * `voiceLang`), so `/` is the hub, with speech faked and Playwright's clock
  * installed: time runs as usual until a test fast forwards it to run a fuse
- * down.
+ * down. The browser has seen the level check, so a test that signs in gets the
+ * hub at `/`; `seenLevelCheck: false` leaves the check to show.
  */
 export const test = base.extend<{
   guest: undefined;
   guestPack: string;
   voiceLang: string;
+  seenLevelCheck: boolean;
 }>({
   guestPack: [PACK, { option: true }],
   voiceLang: [VOICE_LANG, { option: true }],
+  seenLevelCheck: [true, { option: true }],
   guest: [
-    async ({ context, page, baseURL, guestPack, voiceLang }, use) => {
+    async (
+      { context, page, baseURL, guestPack, voiceLang, seenLevelCheck },
+      use,
+    ) => {
       await context.addCookies([
         { name: PACK_COOKIE, value: guestPack, url: baseURL },
+        ...(seenLevelCheck
+          ? [{ name: LEVEL_CHECK_COOKIE, value: "1", url: baseURL }]
+          : []),
       ]);
       await context.addInitScript(fakeSpeech, voiceLang);
       await page.clock.install();

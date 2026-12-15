@@ -12,4 +12,6 @@ A new account started on NORMAL and often found the games too hard or too easy. 
 
 **Keep checking.** Finishing the check sets a count of 5 in the browser's storage. Each solo game over that plays at the difficulty (the Single player area's games and Wordbies; not practice duels, the daily challenge or story mode) takes one, and offers TOO EASY? (10 or more rounds, 90% right, not on Hard) or TOUGH ONE? (10 or more rounds, 40% right or fewer, not on Easy). Only a tap moves the difficulty.
 
-**Later.** Other packs' made-up words (#791), the mobile app (#792), a script check and topics (#790).
+**Articles** (#791). A tile shows the pack's target, so a Spanish or French noun has its article (el agua). About the same share of each of those packs' made-up words has one too (el brusel, la mordiza), so an article never gives the answer away.
+
+**Later.** The mobile app (#792), a script check and topics (#790).

@@ -11,10 +11,10 @@ import { test } from "./fixtures/signedIn";
 import { t } from "./fixtures/text";
 
 /**
- * The level check (#769): a new account on the Korean pack, the only one
- * with made-up words, sees it at `/` before the hub.
+ * The level check (#769): a new account on a pack with made-up words sees it
+ * at `/` before the hub. Walked through on the Korean pack.
  */
-test.use({ guestPack: "ko-en", voiceLang: "ko-KR" });
+test.use({ guestPack: "ko-en", voiceLang: "ko-KR", seenLevelCheck: false });
 
 const hubLink = (page: Page) =>
   page.getByRole("link", { name: new RegExp(en.nav.single) });
@@ -102,6 +102,37 @@ async function answer(page: Page, n: number, right: boolean) {
   const pick = texts.findIndex((x) => meanings.has(x.slice(1)) === right);
 
   await options.nth(pick).click();
+}
+
+for (const [pack, language] of [
+  ["es-en", "SPANISH"],
+  ["fr-en", "FRENCH"],
+  ["ja-en", "JAPANESE"],
+] as const) {
+  test.describe(pack, () => {
+    test.use({ guestPack: pack });
+
+    test(`A new account on the ${language} pack gets the level check and its first band`, async ({
+      page,
+    }) => {
+      await page.goto("/");
+
+      await expect(
+        page.getByRole("heading", {
+          name: t("levelCheck.whereHeading", { language }),
+        }),
+      ).toBeVisible();
+
+      const chats = page.getByRole("radio", {
+        name: new RegExp(en.levelCheck.where.chats.name),
+      });
+
+      await expectHydrated(chats);
+      await chats.click();
+      await page.getByRole("button", { name: en.levelCheck.continue }).click();
+      await expect(bandWords(page, 2).getByRole("button")).toHaveCount(15);
+    });
+  });
 }
 
 test("A new account can SKIP the level check, and then gets the hub", async ({
