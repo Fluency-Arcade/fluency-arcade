@@ -31,6 +31,7 @@ function packOf(n: number, m = 0): LanguagePack {
     ],
     gaps: [],
     grammar: [],
+    phrases: [],
   } as unknown as LanguagePack;
 }
 
