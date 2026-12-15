@@ -11,6 +11,7 @@ import { WordbiesScene } from "./WordbiesScene";
 
 import n from "../../components/nav.module.css";
 import u from "../../components/ui/ui.module.css";
+import e from "../duel/enterButton.module.css";
 import styles from "../duel/game.module.css";
 import w from "./wordbies.module.css";
 
@@ -55,7 +56,7 @@ export function WordbiesSkeleton({ t }: { t: Translator }) {
               </span>
               <button
                 type="button"
-                className={`${u.button} ${u.outlined} ${w.enterKey}`}
+                className={`${u.button} ${u.outlined} ${e.enterKey}`}
                 disabled
               >
                 {t("wordbies.enterKey")}

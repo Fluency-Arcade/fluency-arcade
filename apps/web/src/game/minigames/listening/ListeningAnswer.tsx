@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { useRef } from "react";
 
 import { TextInput } from "@/components/ui/TextInput";
-import { EnterButton } from "@/features/wordbies/WordbiesInput";
+import { EnterButton } from "@/features/duel/EnterButton";
 
 import styles from "./danceOff.module.css";
 

@@ -405,18 +405,6 @@
   }
 }
 
-/* The outlined Button at the input's height, in the board's muted line colours (Wd53ADeskPlay). */
-.enterKey {
-  --btn-ink: var(--muted);
-  --btn-edge: var(--line);
-
-  flex: none;
-  align-self: stretch;
-  padding: 0 calc(18px * var(--s));
-  font-size: calc(18px * var(--s));
-  letter-spacing: calc(2px * var(--s));
-}
-
 /* 3 · 2 · 1 over the night scene: light text with the night's pixel shadow, as the +1 has. */
 .countLight {
   color: var(--board);
@@ -550,13 +538,6 @@
 
   .mob {
     left: calc((43 + var(--i) * 25) * var(--art));
-  }
-}
-
-/* Touch screens have no Enter key to point at. */
-@media (hover: none), (width < 600px) {
-  .enterKey {
-    display: none;
   }
 }
 

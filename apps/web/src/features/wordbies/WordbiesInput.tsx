@@ -4,41 +4,12 @@ import { isWrongScript } from "@fluency-arcade/core/lib/script";
 import { useTranslations } from "next-intl";
 import { useId, useRef, useState } from "react";
 
-import { Button } from "@/components/ui/Button";
 import { TextInput } from "@/components/ui/TextInput";
+import { EnterButton } from "@/features/duel/EnterButton";
 
 import styles from "../duel/game.module.css";
 import k from "../duel/keyboard.module.css";
 import w from "./wordbies.module.css";
-
-/** ENTER beside the input: sends the answer as the Enter key does, and leaves focus in the input so typing carries on. Dance-off's answer box has it too. */
-export function EnterButton({
-  disabled,
-  onPress,
-  className = "",
-}: {
-  disabled: boolean;
-  onPress: () => void;
-  /** The place a game gives it in its own layout. */
-  className?: string;
-}) {
-  const t = useTranslations();
-
-  return (
-    <Button
-      variant="outlined"
-      className={`${w.enterKey} ${className}`}
-      aria-label={t("wordbies.enterAria")}
-      disabled={disabled}
-      onMouseDown={(e) => {
-        e.preventDefault();
-      }}
-      onClick={onPress}
-    >
-      {t("wordbies.enterKey")}
-    </Button>
-  );
-}
 
 /**
  * The one answer input under the scene (round 53, `Wd53ADeskWrong`): Enter,
