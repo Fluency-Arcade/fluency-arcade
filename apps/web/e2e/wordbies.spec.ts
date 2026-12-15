@@ -1,11 +1,13 @@
-import { WORDBIES } from "@fluency-arcade/core/config/game";
+import { SETTING_KEYS, WORDBIES } from "@fluency-arcade/core/config/game";
 import { en } from "@fluency-arcade/core/i18n/en";
 import { expect, type Locator, type Page } from "@playwright/test";
 
 import { answersTo, targetFor } from "./fixtures/answers";
 import { fastForwardTo, gameOver, hearts } from "./fixtures/duel";
 import { test } from "./fixtures/guest";
+import { right, seedHistory, WORDS } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
+import { test as signedIn } from "./fixtures/signedIn";
 import { t } from "./fixtures/text";
 
 /** The hub's SINGLE PLAYER, to the doors page. */
@@ -192,3 +194,37 @@ test("Wordbies: a tab hidden during the countdown starts the run paused, and it 
   await fastForwardTo(page, hearts(page, WORDBIES.hearts - 1));
   await expect(gameOver(page)).toBeHidden();
 });
+
+signedIn(
+  "Wordbies at ALL WORDBOOK: every Wordbie carries a Wordbook word",
+  async ({ page, signedIn: player }) => {
+    // Tier 1, so every difficulty's word mix takes them.
+    const book = WORDS.filter((w) => w.tier === 1).slice(0, 40);
+    const targets = new Set(book.map((w) => w.target));
+
+    await seedHistory(player.id, [{ daysAgo: 1, rounds: book.map(right) }]);
+    await page.addInitScript(
+      ([key]) => localStorage.setItem(key, "100"),
+      [SETTING_KEYS.wordsFrom],
+    );
+
+    // The run's word mix is taken at GO, so START waits for the Wordbook.
+    const wordbook = page.waitForResponse(/\/api\/packs\/[^/]+\/wordbook/);
+
+    await page.goto("/wordbies");
+    await wordbook;
+    const start = page.getByRole("button", { name: en.start });
+
+    await expectHydrated(start);
+    await start.click();
+
+    for (let n = 1; n <= 3; n++) {
+      const walker = walkers(page).nth(n - 1);
+
+      await fastForwardTo(page, walker);
+      const answers = answersTo(await promptOf(walker));
+
+      expect(answers.some((a) => targets.has(a))).toBe(true);
+    }
+  },
+);

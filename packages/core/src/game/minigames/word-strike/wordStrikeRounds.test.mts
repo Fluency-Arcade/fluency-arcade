@@ -8,7 +8,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { loadPack } from "../../../packs/index.ts";
+import { askableWords, loadPack } from "../../../packs/index.ts";
 import type { LanguagePack, WordItem } from "../../../packs/types.ts";
 import {
   acceptedBases,
@@ -112,5 +112,19 @@ describe("Word Strike's rules", () => {
     const dealt = pack.words.map(() => draw.next().promptId);
 
     assert.deepEqual(dealt.toSorted(), pack.words.map((w) => w.id).toSorted());
+  });
+
+  it("deals from the word mix when it has one (Wordbies, #785)", () => {
+    const book = askableWords(es)
+      .filter((w) => w.tier === 1)
+      .slice(0, 40)
+      .map((w) => w.id);
+    const draw = wordStrikeRules.startDraw(es, {
+      ...opts,
+      mix: { book, wordsFrom: 100, capBookTier: true },
+    });
+    const dealt = new Set(book.map(() => draw.next().itemId));
+
+    assert.ok([...dealt].every((id) => book.includes(id)));
   });
 });

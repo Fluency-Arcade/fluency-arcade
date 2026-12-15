@@ -2,11 +2,10 @@
  * Word Strike's rounds: plain functions with no React, so they can be tested
  * with `node --test`. Relative imports keep it loadable there.
  */
-import { MAX_TIER } from "../../../config/game.ts";
 import { normalizeAnswer } from "../../../lib/matching.ts";
 import { drawOrder, dueRankOf } from "../../../lib/random.ts";
 import { isWrongScript } from "../../../lib/script.ts";
-import { askableWords, wordsUpToTier } from "../../../packs/index.ts";
+import { askableWords } from "../../../packs/index.ts";
 import type { LanguagePack, WordItem } from "../../../packs/types.ts";
 import {
   answerLang,
@@ -17,6 +16,7 @@ import {
   type RoundRules,
   targetText,
 } from "../../types.ts";
+import { drawWords } from "../shared/wordMix.ts";
 
 const unique = (items: string[]) =>
   items.filter((x, i) => items.indexOf(x) === i);
@@ -127,7 +127,8 @@ export function buildRound(
 }
 
 /**
- * The words in the difficulty's tiers, grouped by the prompt text they show in
+ * The words in the difficulty's tiers, or the word mix with `opts.mix`
+ * (Wordbies, #785), grouped by the prompt text they show in
  * this direction: "house" (집, 주택) or 눈 (eye, snow) is one card, asked once
  * per pass through the pool. Any word of the card's answers is accepted.
  */
@@ -139,7 +140,7 @@ export function promptCards(
     opts.direction === "toTarget" ? pack.meta.base.code : pack.meta.target.code;
   const cards = new Map<string, WordItem[]>();
 
-  for (const word of wordsUpToTier(pack, MAX_TIER[opts.difficulty])) {
+  for (const word of drawWords(pack, opts.difficulty, opts.mix)) {
     const text = opts.direction === "toTarget" ? word.base[0] : word.target;
     const key = promptKey(text, pack, lang);
 

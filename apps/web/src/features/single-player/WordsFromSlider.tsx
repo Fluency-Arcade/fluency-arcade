@@ -21,8 +21,9 @@ const STEP_NAMES = {
 
 /**
  * WORDS FROM (#771): a native range of five steps, NEW to WORDBOOK, with the
- * step's name beside its label. Only for a signed-in player, under DIFFICULTY
- * for the games that draw a word mix; nothing otherwise.
+ * step's name beside its label, and a line saying Wordbies follows it too
+ * (#785). Only for a signed-in player, under DIFFICULTY for the games that
+ * draw a word mix; nothing otherwise.
  */
 export function WordsFromSlider({ minigameId }: { minigameId: string }) {
   const t = useTranslations();
@@ -71,6 +72,7 @@ export function WordsFromSlider({ minigameId }: { minigameId: string }) {
         <span>{t("wordsFrom.new")}</span>
         <span>{t("wordsFrom.wordbook")}</span>
       </span>
+      <p className={tm.wordsFromNote}>{t("wordsFrom.alsoWordbies")}</p>
     </div>
   );
 }
