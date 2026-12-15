@@ -10,13 +10,17 @@ import type { Wordbie } from "./wordbies.ts";
 /** A letter (or digit) the tag can hide; spaces and punctuation always show. */
 const isLetter = (grapheme: string) => /[\p{L}\p{N}]/u.test(grapheme);
 
+/** How many letters a tag can hide in `answer`, counted by grapheme. */
+export const letterCount = (answer: string): number =>
+  graphemes(answer).filter(isLetter).length;
+
 /**
  * How many of a Wordbie's answer letters (`round.reveal`, counted by
  * grapheme) its tag shows at `at`: none for the first `hintFrom` of its walk,
  * then one more at even steps, so the last is still hidden at Stik.
  */
 export function hintLetters(wordbie: Wordbie, at: number): number {
-  const letters = graphemes(wordbie.round.reveal.text).filter(isLetter).length;
+  const letters = letterCount(wordbie.round.reveal.text);
   const from = wordbie.walkMs * WORDBIES.hintFrom;
   const walked = at - wordbie.spawnAt;
 

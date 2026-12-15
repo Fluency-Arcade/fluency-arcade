@@ -105,6 +105,46 @@ describe("the board's sentence", () => {
     assert.equal(board(g, [3, 4, 5, 0, 1, 2]), "¿En la ciudad hay un hotel?");
   });
 
+  it("keeps a space between the words and spaced edge punctuation, as in French", () => {
+    const question = gap("Comment tu ___appelles ?", "t'");
+    const quote = gap("« ___ va bien ! »", "Ça");
+
+    assert.deepEqual(buildSentenceRound(packs[0], question, false).options, [
+      "comment",
+      "tu",
+      "t'appelles",
+    ]);
+    assert.equal(board(question, [0, 1, 2]), "Comment tu t'appelles ?");
+    assert.equal(board(question, [2, 0, 1]), "T'appelles comment tu ?");
+    assert.deepEqual(buildSentenceRound(packs[0], quote, false).options, [
+      "ça",
+      "va",
+      "bien",
+    ]);
+    assert.equal(board(quote, [0, 1, 2]), "« Ça va bien ! »");
+  });
+
+  for (const pack of packs) {
+    it(`${pack.meta.id}: every sentence deals no empty tile, and its tiles in order are right`, () => {
+      for (const g of buildableGaps(pack)) {
+        const round = buildSentenceRound(pack, g, false);
+        const tiles = round.options ?? [];
+        const inOrder = [...tiles.keys()];
+
+        assert.ok(tiles.every(Boolean), `${g.id}: ${JSON.stringify(tiles)}`);
+        assert.ok(
+          isAcceptedAnswer(
+            builtSentence(round, inOrder),
+            round.accepted,
+            pack.matching,
+            pack.meta.target.code,
+          ),
+          `${g.id}: ${builtSentence(round, inOrder)}`,
+        );
+      }
+    });
+  }
+
   it("keeps a name's capital wherever it is placed", () => {
     assert.equal(
       board(gap("Ana come ___.", "pan", undefined, true), [2, 1, 0]),
@@ -191,6 +231,11 @@ describe("splitting a sentence", () => {
 describe("the length filter", () => {
   const words = (n: number) =>
     Array.from({ length: n }, (_, i) => `w${i}`).join(" ");
+
+  it("doesn't count spaced edge punctuation as a word", () => {
+    assert.equal(isBuildable(gap("Ça ___ ?", "va")), false);
+    assert.equal(isBuildable(gap("« Ça ___ bien ! »", "va")), true);
+  });
 
   it("keeps 3 to 8 words and skips the rest", () => {
     for (const [n, ok] of [

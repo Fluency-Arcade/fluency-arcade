@@ -7,10 +7,10 @@ import { useTranslations } from "next-intl";
 
 import { HowToStep } from "@/components/HowToParts";
 import { wordBreakStyle } from "@/components/LangSpan";
-import { HeartRow } from "@/components/ui/PixelHeart";
 
 import { ListenIcon } from "../../../components/icons/ListenIcon";
 import type { Minigame, ShowcaseProps } from "../../types";
+import { DanceLaneStep } from "./DanceLane";
 import { DanceOffResult } from "./DanceOffResult";
 import { ListeningPlayArea } from "./ListeningPlayArea";
 
@@ -50,18 +50,7 @@ function ListeningHowTo(props: ShowcaseProps) {
       <HowToStep
         n={3}
         text={t("minigameInfo.listening.steps.2")}
-        visual={
-          <span aria-hidden="true">
-            <HeartRow
-              count={1}
-              max={2}
-              color="var(--player)"
-              breakingIndex={null}
-              fxKey={0}
-              label=""
-            />
-          </span>
-        }
+        visual={<DanceLaneStep className={styles.stepLane} />}
       />
     </>
   );

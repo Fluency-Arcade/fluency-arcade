@@ -30,7 +30,9 @@ export function BuiltSentence({
   onTakeBack: (tile: number) => void;
 }) {
   const t = useTranslations();
-  const { start, end } = round.edges ?? NO_EDGES;
+  const edges = round.edges ?? NO_EDGES;
+  // The board's gap stands in for French's space before "?" and after "«"; a Text would show it twice.
+  const [start, end] = [edges.start.trim(), edges.end.trim()];
   const complete = placed.length === (round.options?.length ?? 0);
   const { code, dir } = round.answerLang;
   const mark = outcome

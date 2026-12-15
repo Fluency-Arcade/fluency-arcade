@@ -1,6 +1,6 @@
 /*
  * Ticket office's answer boxes on the ticket (design round 63, `Tk63Tickets`),
- * and Numbers' card preview and how-to. The boxes keep one size in every
+ * and its how-to's step. The boxes keep one size in every
  * state; only their colours change. --t is the ticket's scale, set by its
  * strip.
  */
@@ -94,25 +94,14 @@
   box-shadow: 4px 4px 0 var(--rival-ink);
 }
 
-/* The how-to's step: 03:45 in boxes. */
-.stepBoxes {
-  display: flex;
-  gap: calc(2px * var(--s));
-  align-items: center;
-  font-family: var(--font-ui);
-  font-size: calc(10px * var(--s));
-  font-weight: 700;
-  color: var(--ink);
+/* The how-to's step: the ticket's boxes with 03:45, at a quarter of their size. */
+.stepCells {
+  --t: calc(0.25 * var(--s));
 }
 
-.stepBoxes > span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.4em;
-  height: 1.8em;
-  background: var(--board);
-  border: 2px solid var(--ink);
+.stepCells .cell {
+  border-width: 2px;
+  box-shadow: 2px 2px 0 var(--ink);
 }
 
 .stepSpeaker {

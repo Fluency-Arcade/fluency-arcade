@@ -1,0 +1,1 @@
+- [ ] Changed a screen or game? Its loading skeleton and preview are updated.

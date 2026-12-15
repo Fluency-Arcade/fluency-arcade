@@ -10,7 +10,12 @@ import { describe, it } from "node:test";
 
 import type { Round } from "../../game/types.ts";
 import type { Wordbie } from "./wordbies.ts";
-import { hintLetters, knockoutPoints, maskedAnswer } from "./wordbiesHints.ts";
+import {
+  hintLetters,
+  knockoutPoints,
+  letterCount,
+  maskedAnswer,
+} from "./wordbiesHints.ts";
 
 /** A Wordbie carrying `answer`, setting off at 0 ms on a 10 s walk. */
 const wordbie = (answer: string): Wordbie => {
@@ -66,6 +71,14 @@ describe("hintLetters", () => {
   it("counts letters only, not spaces or punctuation", () => {
     // "a b!": two letters.
     assert.equal(hintLetters(wordbie("a b!"), 9_999), 1);
+  });
+});
+
+describe("letterCount", () => {
+  it("counts the letters a tag can hide, by grapheme, not spaces or punctuation", () => {
+    assert.equal(letterCount("ice cream!"), 8);
+    assert.equal(letterCount("물"), 1);
+    assert.equal(letterCount("e\u0301te\u0301"), 3);
   });
 });
 
