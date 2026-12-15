@@ -44,10 +44,17 @@ export function useSoloDuel(
   rules: RoundRules,
   opts: MinigameOptions,
   best: number | null,
-  daily: { day: string } | null = null,
-  practice: readonly string[] | null = null,
-  account: { due?: readonly string[]; missed?: readonly string[] } = {},
-  story: { scene: Scene; difficulty: StoryDifficulty } | null = null,
+  {
+    daily = null,
+    practice = null,
+    account = {},
+    story = null,
+  }: {
+    daily?: { day: string } | null;
+    practice?: readonly string[] | null;
+    account?: { due?: readonly string[]; missed?: readonly string[] };
+    story?: { scene: Scene; difficulty: StoryDifficulty } | null;
+  } = {},
 ) {
   const { due, missed } = account;
   // Opens on the ready screen; START runs the countdown, then the first round.

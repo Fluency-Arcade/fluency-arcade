@@ -66,10 +66,7 @@ export function StoryGame({
     MINIGAME_RULES[minigameId],
     { direction: "toTarget", difficulty: DEFAULT_DIFFICULTY },
     null,
-    null,
-    null,
-    {},
-    { scene, difficulty },
+    { story: { scene, difficulty } },
   );
 
   useSaveStory({ packId: pack.meta.id, sceneId: scene.id, difficulty }, state);
