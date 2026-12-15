@@ -1,3 +1,4 @@
+import type { StoryDifficulty } from "@fluency-arcade/core/features/story/storyRounds";
 import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
 import type { Difficulty, Direction } from "@fluency-arcade/core/game/types";
 import { createContext, type ReactNode, use, useState } from "react";
@@ -12,6 +13,7 @@ interface Settings extends StoredSettings {
   setRaceText: (raceText: RaceText) => void;
   setListeningText: (listeningText: RaceText) => void;
   setSoundOn: (on: boolean) => void;
+  setStoryDifficulty: (difficulty: StoryDifficulty) => void;
 }
 
 const SettingsContext = createContext<Settings | null>(null);
@@ -43,6 +45,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
         setListeningText: (listeningText) =>
           set("listeningText", listeningText),
         setSoundOn: (on) => set("sound", on ? "on" : "off"),
+        setStoryDifficulty: (difficulty) => set("storyDifficulty", difficulty),
       }}
     >
       {children}

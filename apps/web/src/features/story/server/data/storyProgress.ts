@@ -1,10 +1,18 @@
-import { youLines } from "@fluency-arcade/core/features/story/scenes";
+import {
+  sceneWordIds,
+  youLines,
+} from "@fluency-arcade/core/features/story/scenes";
+import type {
+  StoryProgress,
+  StoryRead,
+} from "@fluency-arcade/core/features/story/storyRead";
 import { clearedDifficulty } from "@fluency-arcade/core/features/story/storyRecord";
-import type { StoryDifficulty } from "@fluency-arcade/core/features/story/storyRounds";
+import { loadScenes } from "@fluency-arcade/core/packs/index";
 import type { Scene } from "@fluency-arcade/core/packs/types";
 import { and, eq } from "drizzle-orm";
 import { cacheLife, cacheTag } from "next/cache";
 
+import { readWordNotes } from "../../../../server/data/notes";
 import { getDb } from "../../../../server/db";
 import { duel } from "../../../../server/schema";
 
@@ -13,23 +21,15 @@ import "server-only";
 /** The tag on an account's cached story progress; a story game recorded updates it. */
 export const STORY_TAG = "story";
 
-/** The scenes an account has cleared, each with the hardest difficulty it was won at; a scene not cleared yet is missing. */
-export type StoryProgress = Partial<Record<string, StoryDifficulty>>;
-
 /**
  * Which of the pack's scenes the account has cleared (#594), from its story
- * games' rows: one that got through every YOU line. Cached in this
- * browser's router; a story game recorded updates `STORY_TAG`.
+ * games' rows: one that got through every YOU line. Read fresh.
  */
-export async function loadStoryProgress(
+async function readStoryProgress(
   userId: string,
   packId: string,
   scenes: readonly Scene[],
 ): Promise<StoryProgress> {
-  "use cache: private";
-  cacheLife("minutes");
-  cacheTag(STORY_TAG);
-
   const rows = await getDb()
     .select({
       sceneId: duel.sceneId,
@@ -56,4 +56,42 @@ export async function loadStoryProgress(
       return cleared ? [[scene.id, cleared]] : [];
     }),
   );
+}
+
+/**
+ * `readStoryProgress`, cached in this browser's router; a story game
+ * recorded updates `STORY_TAG`.
+ */
+export async function loadStoryProgress(
+  userId: string,
+  packId: string,
+  scenes: readonly Scene[],
+): Promise<StoryProgress> {
+  "use cache: private";
+  cacheLife("minutes");
+  cacheTag(STORY_TAG);
+
+  return readStoryProgress(userId, packId, scenes);
+}
+
+/**
+ * Story mode in a pack for the mobile app (#782), read fresh: the scenes the
+ * account has cleared, and the word notes of the pack's scenes' words,
+ * which WORDS shows.
+ */
+export async function readStory(
+  userId: string,
+  packId: string,
+): Promise<StoryRead> {
+  const scenes = await loadScenes(packId);
+  const [cleared, notes] = await Promise.all([
+    readStoryProgress(userId, packId, scenes),
+    readWordNotes(packId),
+  ]);
+  const words = new Set(scenes.flatMap(sceneWordIds));
+
+  return {
+    cleared,
+    notes: Object.fromEntries([...notes].filter(([id]) => words.has(id))),
+  };
 }

@@ -1,5 +1,6 @@
 import { RULES } from "@fluency-arcade/core/config/game";
 import { type DuelState, padScore } from "@fluency-arcade/core/game/duel";
+import type { ReactNode } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
@@ -7,8 +8,15 @@ import { HeartRow } from "@/components/ui/HeartRow";
 import { DailyProgress } from "@/features/daily/DailySquares";
 import { colors, fonts } from "@/theme/theme";
 
-/** Top of the board: your hearts, the score, and stage progress underneath (a daily challenge's squares instead). */
-export function Hud({ state }: { state: DuelState }) {
+/** Top of the board: your hearts, the score, and stage progress underneath (a daily challenge's squares, or `progress`, instead). */
+export function Hud({
+  state,
+  progress,
+}: {
+  state: DuelState;
+  /** In the stage bar's place: a story game's line squares. */
+  progress?: ReactNode;
+}) {
   const t = useTranslations();
   const { hearts, maxHearts, outcome, phase, score } = state;
   const daily = state.dailyTotal != null;
@@ -61,11 +69,12 @@ export function Hud({ state }: { state: DuelState }) {
           </View>
         </View>
       </View>
-      {daily ? (
-        <DailyProgress state={state} />
-      ) : (
-        <StageProgress state={state} />
-      )}
+      {progress ??
+        (daily ? (
+          <DailyProgress state={state} />
+        ) : (
+          <StageProgress state={state} />
+        ))}
     </>
   );
 }

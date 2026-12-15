@@ -9,9 +9,11 @@ import { describe, it } from "node:test";
 
 import type { Item, Scene } from "../../packs/types.ts";
 import {
+  lineOfPrompt,
   sayingMaxMs,
   sceneProblems,
   sceneWordIds,
+  sceneWords,
   youLines,
 } from "./scenes.ts";
 
@@ -149,5 +151,49 @@ describe("sayingMaxMs", () => {
   it("waits longer for a longer line, from a floor", () => {
     assert.equal(sayingMaxMs(""), 1500);
     assert.equal(sayingMaxMs("커피 주세요."), 1500 + 7 * 150);
+  });
+});
+
+describe("lineOfPrompt", () => {
+  it("reads the scene's line a story round's prompt id names, from 0", () => {
+    assert.equal(lineOfPrompt("cafe.1"), 0);
+    assert.equal(lineOfPrompt("cafe.12"), 11);
+    assert.equal(lineOfPrompt("at.the.cafe.3"), 2);
+  });
+});
+
+describe("sceneWords", () => {
+  it("lists the scene's words in order of first use, each with its first meaning and its note", () => {
+    const items: Item[] = [
+      ...ITEMS.slice(0, 2),
+      {
+        id: "메뉴.menu",
+        kind: "word",
+        target: "메뉴",
+        base: ["menu", "the menu"],
+        tier: 1,
+      } satisfies Item,
+    ];
+
+    assert.deepEqual(
+      sceneWords(items, CAFE, { "커피.coffee": "A loanword." }),
+      [
+        { id: "메뉴.menu", target: "메뉴", base: "menu", note: null },
+        {
+          id: "커피.coffee",
+          target: "커피",
+          base: "커피.coffee",
+          note: "A loanword.",
+        },
+        { id: "주다.give", target: "주다", base: "주다.give", note: null },
+      ],
+    );
+  });
+
+  it("leaves out a tagged item the pack doesn't have", () => {
+    assert.deepEqual(
+      sceneWords(ITEMS.slice(0, 2), CAFE, {}).map((w) => w.id),
+      ["커피.coffee", "주다.give"],
+    );
   });
 });

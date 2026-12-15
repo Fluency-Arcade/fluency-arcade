@@ -4,7 +4,9 @@ import {
   DIFFICULTIES,
   DIRECTIONS,
   RACE_TEXTS,
+  STORY_DIFFICULTIES,
 } from "@fluency-arcade/core/config/game";
+import type { StoryDifficulty } from "@fluency-arcade/core/features/story/storyRounds";
 import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
 import type { Difficulty, Direction } from "@fluency-arcade/core/game/types";
 import { listPacks } from "@fluency-arcade/core/packs/index";
@@ -22,12 +24,14 @@ export interface StoredSettings {
   listeningText: RaceText;
   /** The sound button: whether sound effects and UI sounds play (ADR 0016). */
   sound: "on" | "off";
+  /** Story mode's difficulty, the one last picked on a scene page. */
+  storyDifficulty: StoryDifficulty;
 }
 
 /**
  * The settings as stored, each value checked: a pack that is unknown or can
  * no longer be chosen asks for the language again, and any other unknown
- * value is a first launch's (Normal, base → target, WORDS, sound on).
+ * value is a first launch's (Normal, base → target, WORDS, sound on, Easy).
  * `null` is a value never stored.
  */
 export function parseSettings(
@@ -44,5 +48,7 @@ export function parseSettings(
       RACE_TEXTS.find((text) => text === stored.listeningText) ?? "words",
     // On unless the player turned it off.
     sound: stored.sound === "off" ? "off" : "on",
+    storyDifficulty:
+      STORY_DIFFICULTIES.find((d) => d === stored.storyDifficulty) ?? "easy",
   };
 }

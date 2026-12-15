@@ -1,4 +1,4 @@
-import { useRouter } from "expo-router";
+import { type Href, useRouter } from "expo-router";
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
@@ -22,7 +22,7 @@ export function AreaHeader({
   title: string;
   strip: string;
   shadow?: string;
-  back?: "/" | "/single-player";
+  back?: Href;
 }) {
   const t = useTranslations();
   const router = useRouter();

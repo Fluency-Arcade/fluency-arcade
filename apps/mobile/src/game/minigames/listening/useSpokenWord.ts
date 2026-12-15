@@ -10,7 +10,7 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { useDeviceVoices } from "./useDeviceVoices";
 
 /** Stops any saying. */
-async function stopSpeech() {
+export async function stopSpeech() {
   try {
     await Speech.stop();
   } catch {

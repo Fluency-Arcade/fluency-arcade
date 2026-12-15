@@ -1,3 +1,4 @@
+import type { SceneWord } from "@fluency-arcade/core/features/story/scenes";
 import { getPackShell } from "@fluency-arcade/core/packs/index";
 import type { Scene } from "@fluency-arcade/core/packs/types";
 import Link from "next/link";
@@ -7,7 +8,6 @@ import { MenuScreen } from "../../components/MenuScreen";
 import { MenuAccountCorner } from "../account/AccountCorner";
 import { AreaBar } from "../hub/AreaBar";
 import { SceneWordCards } from "./SceneWordCards";
-import type { SceneWord } from "./server/data/sceneWords";
 import { ArrowIcon } from "./StoryGlyphs";
 
 import u from "../../components/ui/ui.module.css";

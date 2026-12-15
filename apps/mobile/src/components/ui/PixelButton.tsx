@@ -15,7 +15,7 @@ import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
  * The app's button: a hard-edged pixel block with an offset shadow.
  * `primary` is the gold action; `quiet` is an outlined control on the dark
  * grid, such as BACK. An `icon` goes before the label, such as PRACTISE's
- * play mark. A press clicks (ADR 0016), unless it is `silent`.
+ * play mark, or alone (PAUSE's bars). A press clicks (ADR 0016), unless it is `silent`.
  */
 export function PixelButton({
   label,
@@ -28,7 +28,8 @@ export function PixelButton({
   style,
   labelStyle,
 }: {
-  label: string;
+  /** None for an icon alone, which then needs `accessibilityLabel`. */
+  label?: string;
   icon?: ReactNode;
   onPress: () => void;
   variant?: "primary" | "quiet";
@@ -64,15 +65,17 @@ export function PixelButton({
       ]}
     >
       {icon}
-      <Text
-        style={[
-          styles.label,
-          variant === "quiet" && styles.quietLabel,
-          labelStyle,
-        ]}
-      >
-        {label}
-      </Text>
+      {label != null && (
+        <Text
+          style={[
+            styles.label,
+            variant === "quiet" && styles.quietLabel,
+            labelStyle,
+          ]}
+        >
+          {label}
+        </Text>
+      )}
     </Pressable>
   );
 }

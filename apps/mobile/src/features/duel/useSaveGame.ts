@@ -1,8 +1,9 @@
+import type { StoryDifficulty } from "@fluency-arcade/core/features/story/storyRounds";
 import type { DuelState } from "@fluency-arcade/core/game/duel";
 import { type QueryClient, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 
-import { type DuelMeta, saveDuel } from "./accountSaves";
+import { type DuelMeta, saveDuel, saveStory } from "./accountSaves";
 
 /**
  * Sends the account's solo game (a duel, a Typing race run or a
@@ -62,13 +63,24 @@ export function useSaveGame(
   return ended?.game === game.startedAt ? ended.kept : undefined;
 }
 
+/** A solo duel as `useSaveGame` reads it. */
+const duelGame = (state: DuelState) => ({
+  startedAt: state.startedAt,
+  played: state.rounds.length > 0,
+  over: state.phase === "gameOver",
+});
+
 /** `useSaveGame` for a solo duel, a daily challenge's included. */
 export const useSaveDuel = (meta: DuelMeta, state: DuelState) =>
-  useSaveGame(
-    {
-      startedAt: state.startedAt,
-      played: state.rounds.length > 0,
-      over: state.phase === "gameOver",
-    },
-    (queryClient, endedAt) => saveDuel(queryClient, meta, state, endedAt),
+  useSaveGame(duelGame(state), (queryClient, endedAt) =>
+    saveDuel(queryClient, meta, state, endedAt),
+  );
+
+/** `useSaveGame` for a story game of a scene at a difficulty. */
+export const useSaveStory = (
+  meta: { packId: string; sceneId: string; difficulty: StoryDifficulty },
+  state: DuelState,
+) =>
+  useSaveGame(duelGame(state), (queryClient, endedAt) =>
+    saveStory(queryClient, meta, state, endedAt),
   );

@@ -1,4 +1,7 @@
-import { youLines } from "@fluency-arcade/core/features/story/scenes";
+import {
+  lineOfPrompt,
+  youLines,
+} from "@fluency-arcade/core/features/story/scenes";
 import { langText } from "@fluency-arcade/core/game/types";
 import type { LanguageInfo, Scene } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
@@ -6,11 +9,6 @@ import { useTranslations } from "next-intl";
 import { LangSpan } from "../../components/LangSpan";
 
 import l from "./lines.module.css";
-
-/** The scene's line a round's prompt id names: `<scene>.<number in the scene, from 1>`. */
-export function lineOfPrompt(promptId: string): number {
-  return Number(promptId.slice(promptId.lastIndexOf(".") + 1)) - 1;
-}
 
 /**
  * Over a story round's prompt: the line said before it (the other

@@ -1,7 +1,7 @@
 /**
  * Unit tests for reading the settings the device remembers: the chosen
  * language pack, the difficulty, Word Strike's direction, Typing race's
- * and Listening's text, and the sound button.
+ * and Listening's text, the sound button and story mode's difficulty.
  *
  *   pnpm test
  */
@@ -18,6 +18,7 @@ const NONE = {
   raceText: null,
   listeningText: null,
   sound: null,
+  storyDifficulty: null,
 };
 
 describe("parseSettings", () => {
@@ -29,6 +30,7 @@ describe("parseSettings", () => {
       raceText: "words",
       listeningText: "words",
       sound: "on",
+      storyDifficulty: "easy",
     });
   });
 
@@ -40,6 +42,7 @@ describe("parseSettings", () => {
       raceText: "words",
       listeningText: "sentences",
       sound: "off",
+      storyDifficulty: "hard",
     };
 
     assert.deepEqual(parseSettings(stored), stored);
@@ -68,6 +71,13 @@ describe("parseSettings", () => {
     assert.equal(
       parseSettings({ ...NONE, difficulty: "brutal" }).difficulty,
       "normal",
+    );
+  });
+
+  it("falls back to Easy for a story difficulty it doesn't know", () => {
+    assert.equal(
+      parseSettings({ ...NONE, storyDifficulty: "normal" }).storyDifficulty,
+      "easy",
     );
   });
 

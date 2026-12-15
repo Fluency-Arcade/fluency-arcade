@@ -47,7 +47,7 @@ export function DailyDuel({
     wordStrikeRules,
     DAILY_OPTS,
     null,
-    daily,
+    { daily },
   );
   const sent = useSaveDuel(
     {

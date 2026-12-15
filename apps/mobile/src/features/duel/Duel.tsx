@@ -71,9 +71,7 @@ export function Duel({
     MINIGAME_RULES[minigameId],
     { direction, difficulty, text },
     best,
-    null,
-    practice,
-    { due, missed },
+    { practice, account: { due, missed } },
   );
 
   useSaveDuel(
