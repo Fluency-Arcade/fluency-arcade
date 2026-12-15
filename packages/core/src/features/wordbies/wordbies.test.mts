@@ -263,18 +263,25 @@ describe("waves", () => {
   });
 
   it("holds the next Wordbie back while the most are on screen", () => {
-    const one = play(...started, waveOne()[0]);
-    const [first] = one.walking;
+    // Wave 2 sends more Wordbies than the screen holds: its first ones, a spawn gap apart, fill it.
+    const from = 30_000;
+    const { spawnGapMs } = waveOf(2);
+    const lastAt2 = from + (WORDBIES.maxOnScreen - 1) * spawnGapMs;
+    const full = play(
+      ...started,
+      ...waveOne(),
+      ...knockAll(lastAt + 1),
+      { type: "clock", at: from },
+      ...Array.from({ length: WORDBIES.maxOnScreen }, (_, i) => ({
+        type: "spawn" as const,
+        round: round(`n${i}`),
+        at: from + i * spawnGapMs,
+      })),
+    );
 
-    assert.ok(first);
-
-    // The screen at its most while the wave has more to send.
-    const full = {
-      ...one,
-      walking: Array.from({ length: WORDBIES.maxOnScreen }, () => first),
-    };
-
-    assert.equal(spawnDue(full, 60_000), false);
+    assert.ok(waveOf(2).size > WORDBIES.maxOnScreen);
+    assert.equal(full.walking.length, WORDBIES.maxOnScreen);
+    assert.equal(spawnDue(full, lastAt2 + spawnGapMs), false);
   });
 
   it("sends no more than the wave's Wordbies", () => {
