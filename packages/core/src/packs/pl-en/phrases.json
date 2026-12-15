@@ -125,7 +125,7 @@
   {
     "id": "phrase.recommend",
     "kind": "phrase",
-    "target": "Co polecacie?",
+    "target": "Co warto zamówić?",
     "base": ["What do you recommend?", "What's good here?"],
     "tier": 2
   },
@@ -139,7 +139,7 @@
   {
     "id": "phrase.one-more",
     "kind": "phrase",
-    "target": "Jeszcze raz to samo, proszę.",
+    "target": "Jeszcze jedno, proszę.",
     "base": ["One more, please."],
     "tier": 1
   },
@@ -153,7 +153,7 @@
   {
     "id": "phrase.not-spicy",
     "kind": "phrase",
-    "target": "Poproszę nieostre.",
+    "target": "Poproszę nie na ostro.",
     "base": ["Not spicy, please.", "Please make it not spicy."],
     "tier": 2
   },
@@ -368,7 +368,7 @@
   {
     "id": "phrase.speak-english",
     "kind": "phrase",
-    "target": "Czy mówi pan po angielsku?",
+    "target": "Czy można tu mówić po angielsku?",
     "base": ["Do you speak English?", "Can you speak English?"],
     "tier": 1
   },
@@ -445,7 +445,7 @@
   {
     "id": "phrase.take-a-photo",
     "kind": "phrase",
-    "target": "Czy może mi pan zrobić zdjęcie?",
+    "target": "Czy mogę prosić o zrobienie zdjęcia?",
     "base": [
       "Could you take a photo for me?",
       "Would you take a picture of me?"
