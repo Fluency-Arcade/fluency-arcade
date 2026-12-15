@@ -106,7 +106,11 @@ export async function CoverageCard({
       </ul>
       <p className={p.caption}>
         <span>{t("progressPage.coverage.caption")}</span>
-        <span className={p.meaning}>{t("progressPage.coverage.meaning")}</span>
+        <span className={p.meaning}>
+          {t("progressPage.coverage.meaning", {
+            typingRace: t("modes.typing-race"),
+          })}
+        </span>
       </p>
     </section>
   );

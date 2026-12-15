@@ -97,7 +97,9 @@ export async function RowCharts({
         name={t("progressPage.right.name")}
         plot={await plot(rightPlot)}
         caption={`${t("progressPage.breakdown.rightCaption", { where, per })} ${t(`progressPage.right.gaps.${window}`)}`}
-        meaning={t("progressPage.right.meaning")}
+        meaning={t("progressPage.right.meaning", {
+          typingRace: t("modes.typing-race"),
+        })}
       />
       <MiniChart
         name={t("progressPage.speed.name")}

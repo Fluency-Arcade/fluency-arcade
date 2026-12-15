@@ -104,7 +104,9 @@ export async function RightChart({ window, series }: Props) {
       plot={plot}
       firstWeekLine={t("progressPage.firstWeekChart")}
       caption={`${t("progressPage.right.caption", { per })} ${t(`progressPage.right.gaps.${window}`)}`}
-      meaning={t("progressPage.right.meaning")}
+      meaning={t("progressPage.right.meaning", {
+        typingRace: t("modes.typing-race"),
+      })}
     />
   );
 }
