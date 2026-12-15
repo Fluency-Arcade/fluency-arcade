@@ -4,6 +4,7 @@ import {
   answerLang,
   type Difficulty,
   type Direction,
+  type WordMixChoice,
 } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
@@ -39,12 +40,15 @@ export function Wordbies({
   pack,
   difficulty,
   direction,
+  mix,
   best,
   onMenu,
 }: {
   pack: LanguagePack;
   difficulty: Difficulty;
   direction: Direction;
+  /** An account's WORDS FROM and Wordbook; undefined: the tier list. */
+  mix: WordMixChoice | undefined;
   /** The account's best in this pack; null for a guest. */
   best: number | null;
   onMenu: () => void;
@@ -55,6 +59,7 @@ export function Wordbies({
     pack,
     difficulty,
     direction,
+    mix,
     best,
   );
   const lang = answerLang(

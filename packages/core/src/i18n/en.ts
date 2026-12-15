@@ -42,6 +42,8 @@ export const en = {
     label: "Words from",
     new: "NEW",
     wordbook: "WORDBOOK",
+    /** Under the slider: Wordbies (#785), which has no settings of its own, follows it too. */
+    alsoWordbies: "Wordbies uses this too.",
     /** The five steps, NEW to WORDBOOK. */
     steps: {
       allNew: "ALL NEW",

@@ -1,8 +1,8 @@
 /**
- * The word mix (#771): the words Listening and Typing race draw from with
- * WORDS for a signed-in player, in place of the difficulty's tier list.
- * WORDS FROM sets the Wordbook's share; the rest are words the account
- * never answered.
+ * The word mix (#771): the words Listening and Typing race (with WORDS) and
+ * Wordbies (#785) draw from for a signed-in player, in place of the
+ * difficulty's tier list. WORDS FROM sets the Wordbook's share; the rest are
+ * words the account never answered.
  */
 import { MAX_TIER, WORD_MIX } from "../../../config/game.ts";
 import type {
@@ -20,14 +20,14 @@ const askableById = (pack: LanguagePack) =>
 /**
  * Up to `WORD_MIX.size` words: the Wordbook share (`wordsFrom` percent) from
  * `book`, the account's Wordbook item ids lowest recall chance first, any
- * tier; the new share shuffled from the difficulty's tiers, never answered.
- * A side that runs short is filled from the other.
+ * tier or, with `capBookTier`, only the difficulty's tiers; the new share
+ * shuffled from the difficulty's tiers, never answered. A side that runs
+ * short is filled from the other.
  */
 export function wordMix(
   pack: LanguagePack,
   difficulty: Difficulty,
-  book: readonly string[],
-  wordsFrom: WordsFrom,
+  { book, wordsFrom, capBookTier = false }: WordMixChoice,
   random: () => number = Math.random,
 ): WordItem[] {
   const answered = new Set(book);
@@ -39,7 +39,9 @@ export function wordMix(
   );
 
   const known = askableById(pack);
-  const own = book.flatMap((id) => known.get(id) ?? []);
+  const own = book
+    .flatMap((id) => known.get(id) ?? [])
+    .filter((w) => !capBookTier || w.tier <= MAX_TIER[difficulty]);
   // Each side fills the other's gap.
   const share = Math.round((WORD_MIX.size * wordsFrom) / 100);
   const fromBook = Math.min(
@@ -91,5 +93,5 @@ export const drawWords = (
   mix: WordMixChoice | undefined,
 ): WordItem[] =>
   mix
-    ? wordMix(pack, difficulty, mix.book, mix.wordsFrom)
+    ? wordMix(pack, difficulty, mix)
     : wordsUpToTier(pack, MAX_TIER[difficulty]);

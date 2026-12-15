@@ -43,7 +43,7 @@ describe("wordMix", () => {
   it("ALL NEW is 40 words never answered, from the difficulty's tiers", () => {
     const pack = packOf(60, 10);
     const book = range("w", 0, 10);
-    const mix = ids(wordMix(pack, "easy", book, 0));
+    const mix = ids(wordMix(pack, "easy", { book, wordsFrom: 0 }));
 
     assert.equal(mix.length, 40);
     assert.ok(mix.every((id) => id.startsWith("w") && !book.includes(id)));
@@ -53,14 +53,17 @@ describe("wordMix", () => {
     const pack = packOf(60, 10);
     const book = [...range("h", 0, 10), ...range("w", 0, 50)];
 
-    assert.deepEqual(ids(wordMix(pack, "easy", book, 100)), book.slice(0, 40));
+    assert.deepEqual(
+      ids(wordMix(pack, "easy", { book, wordsFrom: 100 })),
+      book.slice(0, 40),
+    );
   });
 
   it("HALF and 25% split the 40 between the Wordbook and new words", () => {
     const pack = packOf(100);
     const book = range("w", 0, 50);
-    const half = ids(wordMix(pack, "easy", book, 50));
-    const quarter = ids(wordMix(pack, "easy", book, 25));
+    const half = ids(wordMix(pack, "easy", { book, wordsFrom: 50 }));
+    const quarter = ids(wordMix(pack, "easy", { book, wordsFrom: 25 }));
 
     assert.deepEqual(half.slice(0, 20), book.slice(0, 20));
     assert.equal(half.filter((id) => !book.includes(id)).length, 20);
@@ -71,7 +74,7 @@ describe("wordMix", () => {
   it("new words fill the gap when the Wordbook runs short", () => {
     const pack = packOf(100);
     const book = range("w", 0, 10);
-    const mix = ids(wordMix(pack, "easy", book, 100));
+    const mix = ids(wordMix(pack, "easy", { book, wordsFrom: 100 }));
 
     assert.equal(mix.length, 40);
     assert.deepEqual(mix.slice(0, 10), book);
@@ -80,7 +83,7 @@ describe("wordMix", () => {
   it("Wordbook words fill the gap when new words run short, still lowest recall first", () => {
     const pack = packOf(45);
     const book = range("w", 0, 35);
-    const mix = ids(wordMix(pack, "easy", book, 0));
+    const mix = ids(wordMix(pack, "easy", { book, wordsFrom: 0 }));
 
     assert.equal(mix.length, 40);
     assert.deepEqual(mix.slice(0, 30), book.slice(0, 30));
@@ -91,12 +94,17 @@ describe("wordMix", () => {
     const pack = packOf(12, 30);
     const book = ["h0", "h1", "w0"];
 
-    assert.equal(wordMix(pack, "easy", book, 50).length, 14);
+    assert.equal(wordMix(pack, "easy", { book, wordsFrom: 50 }).length, 14);
   });
 
   it("leaves out retired words and Wordbook items that aren't words", () => {
     const pack = packOf(20);
-    const mix = ids(wordMix(pack, "easy", ["gone", "grammar-1", "w0"], 100));
+    const mix = ids(
+      wordMix(pack, "easy", {
+        book: ["gone", "grammar-1", "w0"],
+        wordsFrom: 100,
+      }),
+    );
 
     assert.equal(mix[0], "w0");
     assert.ok(!mix.includes("gone") && !mix.includes("grammar-1"));
@@ -107,16 +115,51 @@ describe("wordMix", () => {
     const tierList = ["w0", "w1", "w2", "w3", "w4"];
 
     for (const wordsFrom of [0, 50, 100] as const) {
-      const mix = ids(wordMix(pack, "easy", ["w1", "w3"], wordsFrom));
+      const mix = ids(wordMix(pack, "easy", { book: ["w1", "w3"], wordsFrom }));
 
       assert.ok(tierList.every((id) => mix.includes(id)));
     }
   });
 
+  it("with the tier cap, takes Wordbook words only up to the difficulty's tier", () => {
+    const pack = packOf(60, 10);
+    const book = [...range("h", 0, 10), ...range("w", 0, 50)];
+    const mix = ids(
+      wordMix(pack, "easy", { book, wordsFrom: 100, capBookTier: true }),
+    );
+
+    assert.deepEqual(mix, range("w", 0, 40));
+  });
+
+  it("with the tier cap, new words fill the gap the capped Wordbook leaves", () => {
+    const pack = packOf(60, 30);
+    const book = [...range("h", 0, 30), ...range("w", 0, 5)];
+    const mix = ids(
+      wordMix(pack, "easy", { book, wordsFrom: 100, capBookTier: true }),
+    );
+
+    assert.deepEqual(mix.slice(0, 5), range("w", 0, 5));
+    assert.equal(mix.length, 40);
+    assert.ok(mix.every((id) => id.startsWith("w")));
+  });
+
+  it("with the tier cap, short of 40 in all, it is the whole tier list", () => {
+    const pack = packOf(5, 30);
+    const mix = ids(
+      wordMix(pack, "easy", {
+        book: ["h0", "w1", "w3"],
+        wordsFrom: 50,
+        capBookTier: true,
+      }),
+    );
+
+    assert.deepEqual(mix.toSorted(), range("w", 0, 5));
+  });
+
   it("deals the new share in the order `random` shuffles it", () => {
     const pack = packOf(50);
-    const a = ids(wordMix(pack, "easy", [], 0, () => 0));
-    const b = ids(wordMix(pack, "easy", [], 0, () => 0));
+    const a = ids(wordMix(pack, "easy", { book: [], wordsFrom: 0 }, () => 0));
+    const b = ids(wordMix(pack, "easy", { book: [], wordsFrom: 0 }, () => 0));
 
     assert.deepEqual(a, b);
     assert.notDeepEqual(a, range("w", 0, 40));
