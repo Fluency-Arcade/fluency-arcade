@@ -5,6 +5,13 @@
  * 128×72 art-pixel pictures side by side).
  */
 
+/* The page's main landmark, spaced like the frame it sits in. */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: calc(22px * var(--s));
+}
+
 .cards {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

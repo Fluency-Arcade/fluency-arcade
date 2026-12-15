@@ -272,7 +272,7 @@ test("the hub shows Stik's strip and ARCADE on the first screen", async ({
 }) => {
   await page.goto("/");
   const coach = hubCoach(page);
-  const arcade = page.getByRole("link", { name: en.nav.arcade });
+  const arcade = page.getByRole("link", { name: new RegExp(en.nav.arcade) });
 
   await expect(coach).toBeInViewport({ ratio: 1 });
   await expect(arcade).toBeInViewport({ ratio: 1 });
@@ -341,7 +341,9 @@ test("Stik's strip at game over keeps the review list in place, and its SIGN IN 
 
 test("no screen scrolls sideways", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("link", { name: en.nav.arcade })).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: new RegExp(en.nav.arcade) }),
+  ).toBeVisible();
   expect(await scrollsSideways(page)).toBe(false);
 
   await page.goto("/arcade");

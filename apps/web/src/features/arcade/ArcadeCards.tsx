@@ -53,7 +53,7 @@ export async function ArcadeCards({
   };
 
   return (
-    <>
+    <main className={a.page}>
       <ArcadeNav className={a.cards} aria-label={t("arcadePage.listLabel")}>
         {ARCADE_GAMES.map((game, i) => (
           <ArcadeCard
@@ -76,6 +76,6 @@ export async function ArcadeCards({
       <p className={a.keys}>
         {t.rich("arcadePage.keys", { k: (chunks) => <b>{chunks}</b> })}
       </p>
-    </>
+    </main>
   );
 }
