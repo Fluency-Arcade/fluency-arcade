@@ -248,7 +248,7 @@ export const en = {
     right: "Right",
     wrong: "Wrong, it was {answer}",
     previewAria: "A time heard and typed in digits",
-    /** Ticket office's scene and ticket (round 63, option B final). */
+    /** Ticket office's scene and ticket (round 63). */
     ticket: "TICKET",
     ticketNo: "№ {n}",
     readyAsk: "TYPE WHAT THEY ASK FOR",

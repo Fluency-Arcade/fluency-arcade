@@ -7,8 +7,15 @@ import { FUSE_SEGMENTS } from "../../../config/game.ts";
 import { seededRandom } from "../../../lib/random.ts";
 import type { Outcome, Phase } from "../../types.ts";
 
-/** The three travellers who come to the hatch: a cat, a commuter and a frog kid. */
-export const TRAVELLERS = ["cat", "commuter", "frog"] as const;
+/** The six travellers who come to the hatch: a cat, a commuter and a frog kid, each in two colours. */
+export const TRAVELLERS = [
+  "cat",
+  "commuter",
+  "frog",
+  "greyCat",
+  "pinkCommuter",
+  "purpleFrog",
+] as const;
 
 export type Traveller = (typeof TRAVELLERS)[number];
 
@@ -20,31 +27,45 @@ export function travellerAt(seed: number, roundNo: number): Traveller {
   const random = seededRandom(`ticket-office:${String(seed)}`);
   let at = Math.floor(random() * TRAVELLERS.length);
 
-  // Each next traveller is one of the two others.
+  // Each next traveller is one of the others.
   for (let n = 0; n < roundNo; n++) {
-    at = (at + 1 + Math.floor(random() * 2)) % TRAVELLERS.length;
+    at =
+      (at + 1 + Math.floor(random() * (TRAVELLERS.length - 1))) %
+      TRAVELLERS.length;
   }
 
   return TRAVELLERS[at];
 }
 
-/** How many wait behind the traveller at stage 1; each rush hour adds two, up to the most the platform holds. */
-const QUEUE = { first: 2, perStage: 2, most: 5 } as const;
+/**
+ * How many wait behind the traveller at stage 1, and how many each rush hour
+ * adds, up to the most the platform holds: one row on a wide platform; on a
+ * phone's deeper one a second row doubles back along a rope.
+ */
+const QUEUES = {
+  wide: { first: 2, perStage: 2, most: 5 },
+  phone: { first: 3, perStage: 4, most: 7 },
+} as const;
+
+/** How many wait behind the traveller at the hatch at `stage` on a `platform`. */
+export function queueLength(
+  stage: number,
+  platform: keyof typeof QUEUES,
+): number {
+  const { first, perStage, most } = QUEUES[platform];
+
+  return Math.min(first + perStage * (stage - 1), most);
+}
 
 /**
  * Who waits behind the traveller at the hatch in round `roundNo`: the next
- * ones to come up, in order, as many as the stage's queue holds.
+ * `length` to come up, in order.
  */
 export function queueAt(
   seed: number,
   roundNo: number,
-  stage: number,
+  length: number,
 ): Traveller[] {
-  const length = Math.min(
-    QUEUE.first + QUEUE.perStage * (stage - 1),
-    QUEUE.most,
-  );
-
   return Array.from({ length }, (_, i) => travellerAt(seed, roundNo + 1 + i));
 }
 

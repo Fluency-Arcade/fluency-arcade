@@ -6,6 +6,7 @@ import {
   padScore,
 } from "@fluency-arcade/core/game/duel";
 import { numberKindOf } from "@fluency-arcade/core/game/minigames/numbers/numberPrompts";
+import { travellerAt } from "@fluency-arcade/core/game/minigames/numbers/ticketOffice";
 import type { PlayedRound } from "@fluency-arcade/core/game/types";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useId } from "react";
@@ -15,7 +16,7 @@ import { Stik } from "@/features/coach/Stik.tsx";
 import { CrossIcon, TickIcon } from "@/features/duel/ReviewIcons";
 import type { ArcadeResultProps } from "@/game/types";
 
-import { OfficeWorld } from "./OfficeWorld";
+import { Platform, TravellerSprite } from "./Platform";
 
 import o from "@/features/duel/gameOver.module.css";
 
@@ -98,17 +99,24 @@ export function TicketResult({ state }: ArcadeResultProps) {
 export const ticketReview = (state: DuelState) =>
   missesOf(state.rounds).length > 0 && <TicketReview rounds={state.rounds} />;
 
-/** Game over's picture over the panel: the shutter down, Stik wincing at the counter. */
-export function ClosedOffice() {
+/** Game over's picture over the panel: the shutter down and the last traveller stomping off. */
+export function ClosedOffice({ state }: { state: DuelState }) {
+  const { castSeed, rounds } = state;
+
   return (
     <div className={`${styles.scene} ${styles.closed}`} aria-hidden="true">
-      <OfficeWorld
+      <Platform
         shutter
-        platform={null}
-        front={
-          <span className={styles.stik}>
-            <Stik pose="miss" />
-          </span>
+        stik={<Stik pose="miss" />}
+        people={
+          rounds.length > 0 && (
+            <span className={styles.stomping}>
+              <TravellerSprite
+                who={travellerAt(castSeed, rounds.length - 1)}
+                face="stand"
+              />
+            </span>
+          )
         }
       />
     </div>
