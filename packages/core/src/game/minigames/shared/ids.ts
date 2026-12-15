@@ -14,9 +14,10 @@ export const MINIGAME_PROMPT_KINDS = {
   "sentence-building": ["gap"],
   // A shown word or sentence typed out: its own kind, so copying text never counts as a recall miss elsewhere.
   "typing-race": ["typing"],
-  // Hear the target word and pick its meaning: Word Strike's target → base kind, as Multiple choice counts.
-  // SENTENCES counts under the gap sentence heard, as Sentence building does.
-  listening: ["toBase", "gap"],
+  // Hear the target word and type it: Word Strike's base → target kind, as the player makes the word (#804).
+  // SENTENCES counts under the gap sentence heard, as Sentence building does. The phone app still
+  // picks the meaning from four, under target → base, until it types too.
+  listening: ["toTarget", "toBase", "gap"],
   // Number prompts are generated, not pack items: none is kept in word history.
   numbers: [],
 } as const satisfies Record<string, readonly PromptKind[]>;
@@ -62,7 +63,7 @@ export function promptKindFor(
     case "multiple-choice":
       return direction;
     case "listening":
-      return "toBase";
+      return "toTarget";
     case "gap-guard":
     case "sentence-building":
       return "gap";
@@ -125,7 +126,7 @@ export function promptKindsOf(
   text: RaceText = "words",
 ): readonly PromptKind[] {
   if (minigame === "listening") {
-    return text === "sentences" ? ["gap"] : ["toBase"];
+    return text === "sentences" ? ["gap"] : ["toTarget"];
   }
 
   return FIXED_DIRECTION_MINIGAMES.includes(minigame)

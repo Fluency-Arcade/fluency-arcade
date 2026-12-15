@@ -32,7 +32,7 @@ import {
 import { fullSentence } from "../sentence-building/sentenceBuildingRounds.ts";
 
 /** A word's target forms as they are said: a clarifier, "bat (animal)", is not read out. */
-const saidForms = (word: WordItem) =>
+export const saidForms = (word: WordItem) =>
   [word.target, ...(word.targetAlt ?? [])].map(withoutClarifier);
 
 /**

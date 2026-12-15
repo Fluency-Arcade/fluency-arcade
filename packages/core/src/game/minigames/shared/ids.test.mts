@@ -24,12 +24,12 @@ describe("promptKindsOf", () => {
       "matchToBase",
     ]);
     assert.deepEqual(promptKindsOf("sentence-building", "toTarget"), ["gap"]);
-    assert.deepEqual(promptKindsOf("listening", "toTarget"), ["toBase"]);
+    assert.deepEqual(promptKindsOf("listening", "toTarget"), ["toTarget"]);
   });
 
-  it("asks Listening's text's kind: words target to base, sentences gaps", () => {
+  it("asks Listening's text's kind: words base to target, as they are typed, sentences gaps", () => {
     assert.deepEqual(promptKindsOf("listening", "toTarget", "words"), [
-      "toBase",
+      "toTarget",
     ]);
     assert.deepEqual(promptKindsOf("listening", "toTarget", "sentences"), [
       "gap",
@@ -38,10 +38,11 @@ describe("promptKindsOf", () => {
 });
 
 describe("isKindOf", () => {
-  it("keeps Listening's sentence rounds under gap, and its words under target to base", () => {
+  it("keeps Listening's sentence rounds under gap, its typed words under base to target, and the picked ones the phone app still sends under target to base", () => {
     assert.equal(isKindOf("listening", null, "gap"), true);
+    assert.equal(isKindOf("listening", null, "toTarget"), true);
     assert.equal(isKindOf("listening", null, "toBase"), true);
-    assert.equal(isKindOf("listening", null, "toTarget"), false);
+    assert.equal(isKindOf("listening", null, "matchToTarget"), false);
   });
 });
 
