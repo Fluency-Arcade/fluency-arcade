@@ -19,6 +19,24 @@ export type StoryHub = {
 };
 
 /**
+ * STORY while it waits: a still card with an empty line. The hub's fallback
+ * shows it too, so the cards don't move when the hub arrives for a pack with
+ * scenes.
+ */
+export function StoryHubCardWaiting({ icon }: { icon: ReactNode }) {
+  const t = useTranslations();
+
+  return (
+    <div
+      className={`${n.card} ${n.cardStory} ${n.cardIdle}`}
+      aria-hidden="true"
+    >
+      <HubCardFace icon={icon} name={t("nav.story")} line={"\u00a0"} />
+    </div>
+  );
+}
+
+/**
  * STORY, first on the hub (board St57AHub): "2 of 5 scenes cleared", or
  * "First scene free" for a guest. Like Listening's card it opens only once
  * the browser's voices are known and one speaks the language, as the scenes
@@ -37,14 +55,7 @@ export function StoryHubCard({
   const voices = useVoices();
 
   if (!voices) {
-    return (
-      <div
-        className={`${n.card} ${n.cardStory} ${n.cardIdle}`}
-        aria-hidden="true"
-      >
-        <HubCardFace icon={icon} name={t("nav.story")} line={"\u00a0"} />
-      </div>
-    );
+    return <StoryHubCardWaiting icon={icon} />;
   }
 
   if (!voiceFor(voices, story.lang)) {

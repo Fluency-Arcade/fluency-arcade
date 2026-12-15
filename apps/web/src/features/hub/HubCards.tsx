@@ -4,7 +4,11 @@ import type { ReactNode } from "react";
 
 import { ArrowNav } from "../../components/ArrowNav";
 import { BookIcon } from "../../components/icons/BookIcon";
-import { type StoryHub, StoryHubCard } from "../story/StoryHubCard";
+import {
+  type StoryHub,
+  StoryHubCard,
+  StoryHubCardWaiting,
+} from "../story/StoryHubCard";
 import { StoryIcon } from "../story/StoryIcons";
 import { HubCard } from "./HubCard";
 import { StudyHubCard } from "./StudyHubCard";
@@ -19,7 +23,8 @@ const PLAY_PATH = "M0 0h1v8h-1zM1 1h1v6h-1zM2 2h1v4h-1zM3 3h1v2h-1z";
  * scenes (#594, St57AHub), then the play cards together, SINGLE
  * PLAYER and `daily` (the daily challenge's card), then STUDY. STUDY opens study mode, its line counting the
  * cards due (#764). A page's fallback, with no pack or account yet, shows the
- * same cards with STUDY's line without a count. The arrow keys move between
+ * same cards: STORY waiting, with an empty line (only a pack with scenes
+ * keeps it once the hub arrives), and STUDY's line without a count. The arrow keys move between
  * the cards (`ArrowNav`).
  */
 export async function HubCards({
@@ -39,14 +44,14 @@ export async function HubCards({
     name: t("nav.study"),
     icon: <BookIcon className={n.cardIcon} />,
   };
+  const storyIcon = <StoryIcon className={n.cardIcon} />;
 
   return (
     <ArrowNav className={n.hub} aria-label={t("nav.areasLabel")}>
-      {hub?.story && (
-        <StoryHubCard
-          story={hub.story}
-          icon={<StoryIcon className={n.cardIcon} />}
-        />
+      {hub ? (
+        hub.story && <StoryHubCard story={hub.story} icon={storyIcon} />
+      ) : (
+        <StoryHubCardWaiting icon={storyIcon} />
       )}
       <HubCard
         href="/single-player"
