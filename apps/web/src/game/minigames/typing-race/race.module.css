@@ -111,13 +111,13 @@
 
 /* ---------- The page of text ---------- */
 
+/* The two lines keep their size; the scene above gives way, above a phone's keyboard too. */
 .page {
   display: flex;
-  flex: 1;
+  flex: 1 0 auto;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 0;
   padding: calc(20px * var(--s)) calc(46px * var(--s));
 }
 

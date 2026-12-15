@@ -257,7 +257,9 @@
 
 .pop {
   position: absolute;
-  bottom: calc(76 * var(--art));
+
+  /* Over Stik's shoulder, kept inside a scene shrunk by a short screen. */
+  bottom: min(calc(76 * var(--art)), calc(100% - 3.5em));
   left: calc((var(--stik-x) + 66) * var(--art));
   padding: 4px 10px 6px;
   font-size: calc(24px * var(--s));
@@ -307,7 +309,7 @@
   }
 
   .pop {
-    bottom: calc(66 * var(--art));
+    bottom: min(calc(66 * var(--art)), calc(100% - 3.5em));
     left: calc((var(--stik-x) + 54) * var(--art));
     border-width: 3px;
     box-shadow: 3px 3px 0 var(--night);
