@@ -24,6 +24,7 @@ import {
   buildSentenceRound,
   builtSentence,
   fullSentence,
+  isBuildable,
 } from "../sentence-building/sentenceBuildingRounds.ts";
 import { hasListeningSentences } from "./listeningRounds.ts";
 import {
@@ -415,16 +416,20 @@ describe("startTypedListeningDraw: SENTENCES", () => {
       }
     });
 
-    it(`${pack.meta.id}: BUILD shuffles the sentence's tiles; placed in its order it is right, in a wrong order wrong`, () => {
+    it(`${pack.meta.id}: BUILD shuffles the sentence's tiles; placed in its order it is right, in any other order wrong`, () => {
+      const pool = askableGaps(pack).filter(isBuildable);
       const draw = startTypedListeningDraw(pack, {
         direction: "toTarget",
         difficulty: "hard",
         text: "sentences",
         answerBy: "build",
       });
+      const rounds = deal(draw, pool.length);
 
-      for (const round of deal(draw, 30)) {
-        const gap = askableGaps(pack).find((g) => g.id === round.promptId);
+      assert.equal(new Set(rounds.map((r) => r.promptId)).size, pool.length);
+
+      for (const round of rounds) {
+        const gap = pool.find((g) => g.id === round.promptId);
         const tiles = round.options ?? [];
 
         assert.ok(gap, round.promptId);
@@ -432,29 +437,37 @@ describe("startTypedListeningDraw: SENTENCES", () => {
         assert.equal(round.prompt.text, fullSentence(gap));
         assert.ok(tiles.length >= 3, round.promptId);
 
-        const ordered = builtSentence(
-          round,
-          placing(tiles, buildSentenceRound(pack, gap, false).options ?? []),
+        const inOrder = placing(
+          tiles,
+          buildSentenceRound(pack, gap, false).options ?? [],
         );
-        const asDealt = builtSentence(round, [...tiles.keys()]);
+        const ordered = builtSentence(round, inOrder);
 
         assert.ok(
           isRightAnswer(pack, round, ordered),
           `${round.promptId}: ${ordered}`,
         );
 
-        if (
-          !isAcceptedAnswer(
-            asDealt,
-            round.accepted,
-            pack.matching,
-            pack.meta.target.code,
-          )
-        ) {
-          assert.ok(
-            !isRightAnswer(pack, round, asDealt),
-            `${round.promptId}: ${asDealt}`,
-          );
+        // Every rotation puts a different tile first, whatever the deal.
+        for (const k of inOrder.keys()) {
+          const built = builtSentence(round, [
+            ...inOrder.slice(k),
+            ...inOrder.slice(0, k),
+          ]);
+
+          if (
+            !isAcceptedAnswer(
+              built,
+              round.accepted,
+              pack.matching,
+              pack.meta.target.code,
+            )
+          ) {
+            assert.ok(
+              !isRightAnswer(pack, round, built),
+              `${round.promptId}: ${built}`,
+            );
+          }
         }
       }
     });
