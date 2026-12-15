@@ -14,7 +14,7 @@ import { useSoloSettings } from "./soloSettings";
 
 import tm from "../../components/title.module.css";
 
-/** A duel's rules, under every round minigame's own, by message key. */
+/** An arcade game's rules, under its round minigame's own, by message key. */
 const SHARED_RULES = ["sharedRules.combo", "sharedRules.stages"] as const;
 
 /**

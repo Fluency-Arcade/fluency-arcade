@@ -251,7 +251,7 @@ export const en = {
     /** Ticket office's scene and ticket (round 63). */
     ticket: "TICKET",
     ticketNo: "№ {n}",
-    readyAsk: "TYPE WHAT THEY ASK FOR",
+    readyAsk: "ANSWER WHAT THEY ASK FOR",
     /** A COUNT's sign before its box: how many tickets. */
     times: "×",
     paid: "PAID ✓",
@@ -366,8 +366,8 @@ export const en = {
     lines: {
       wordbies: "Knock out the word monsters before they reach Stik.",
       "typing-race": "Type fast to keep Stik ahead of the snow.",
-      listening: "Type what Boom calls before the beat reaches Stik.",
-      numbers: "Type the times, dates and fares travellers ask for.",
+      listening: "Answer what Boom calls before the beat reaches Stik.",
+      numbers: "Give travellers the times, dates and fares they ask for.",
     },
     /** The line of a spoken game's card when the device has no voice for the language; the card is dimmed. */
     noVoice: "No {language} voice on this device.",
@@ -399,7 +399,7 @@ export const en = {
     /** Dance-off's ANSWER IN (#839): the language its words are answered in, named by the pack. */
     answerInLabel: "Answer in",
   },
-  /** Wordbies (#595): word monsters walk at Stik; type their words' translations to knock them out. */
+  /** Wordbies (#595): word monsters walk at Stik; answer their words' translations to knock them out. */
   wordbies: {
     /** The page title. */
     title: "Wordbies",
@@ -409,7 +409,7 @@ export const en = {
     howTo: {
       steps: [
         "A Wordbie walks in with a word on its tag",
-        "Type its translation and press Enter before it reaches Stik",
+        "Answer with its translation before it reaches Stik",
         "Wait and its tag fills in, a letter at a time; then it scores nothing",
       ],
       rule: "A Wordbie that reaches Stik breaks a heart. Each wave is bigger and faster.",
@@ -597,20 +597,20 @@ export const en = {
     },
     listening: {
       description:
-        "Hear a word or a sentence in {language} and type what you hear. Needs sound.",
+        "Hear a word or a sentence in {language} and answer what you hear. Needs sound.",
       steps: [
         "A word or a sentence is spoken",
-        "Type what you hear and press ENTER",
+        "Answer what you hear: type it, pick it or build it",
         "Answer before the note reaches Stik. Wrong or too late breaks a heart",
       ],
       rule: "Press REPLAY to hear it again and SLOWER to hear it slower. While the box is empty, Space says it again, and S says it slower where S isn't a letter you type. Spaces and punctuation don't count. The note sets off once it has been said and reaches Stik in 16 beats; each stage the beat gets faster.",
     },
     numbers: {
       description:
-        "Travellers ask for a time, a date, a sum, a price or a count in {language}: type its digits onto their ticket. Needs sound.",
+        "Travellers ask for a time, a date, a sum, a price or a count in {language}: answer it on their ticket. Needs sound.",
       steps: [
         "A traveller asks for a time, a date, a sum, a price or a count",
-        "Type its digits onto the ticket, then press Enter",
+        "Type its digits onto the ticket, or pick it from four",
         "Right prints the ticket. Wrong or too slow breaks a heart",
       ],
       rule: "Times take either clock: 3:45 in the afternoon is 03:45 or 15:45. Dates are day then month. A sum, a price or a count is one whole number. Press REPLAY to hear it again.",
@@ -624,11 +624,11 @@ export const en = {
       rule: string;
     }
   >,
-  /** A duel's rules, under every round minigame's own. */
+  /** An arcade game's rules, under its round minigame's own: it shows STAGE n beside the score, not a stage bar. */
   sharedRules: {
     combo: "Right answers in a row build a combo: up to {cap}× points.",
     stages:
-      "Get {hearts} right to fill the stage bar and reach the next stage. Each stage gives you {step} second less to answer.",
+      "Get {hearts} right to reach the next stage. Each stage gives you {step} second less to answer.",
   },
   creditsLabel: "Word data:",
   sound: {

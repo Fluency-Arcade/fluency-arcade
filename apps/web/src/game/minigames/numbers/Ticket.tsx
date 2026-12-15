@@ -49,7 +49,7 @@ function TicketFrame({
   );
 }
 
-/** The ready screen's ticket in the printer: blank, TYPE WHAT THEY ASK FOR. */
+/** The ready screen's ticket in the printer: blank, ANSWER WHAT THEY ASK FOR. */
 export function BlankTicket() {
   const t = useTranslations();
 
