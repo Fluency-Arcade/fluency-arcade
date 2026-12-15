@@ -10,6 +10,7 @@ import { wordBreakStyle } from "@/components/LangSpan";
 
 import { ListenIcon } from "../../../components/icons/ListenIcon";
 import type { Minigame, ShowcaseProps } from "../../types";
+import { DanceOffResult } from "./DanceOffResult";
 import { ListeningPlayArea } from "./ListeningPlayArea";
 
 import tm from "@/components/title.module.css";
@@ -74,6 +75,8 @@ export const listening: Minigame = {
   usesDifficulty: true,
   hasContent: HAS_CONTENT.listening,
   PlayArea: ListeningPlayArea,
+  // Played as Dance-off on the web (#827).
+  arcade: { Result: DanceOffResult },
   Preview: ListeningPreview,
   HowTo: ListeningHowTo,
 };

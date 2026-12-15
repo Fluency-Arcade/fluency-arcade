@@ -5,15 +5,16 @@ import { useTranslations } from "next-intl";
 import { useRef } from "react";
 
 import { TextInput } from "@/components/ui/TextInput";
+import { EnterButton } from "@/features/wordbies/WordbiesInput";
 
-import styles from "./listening.module.css";
+import styles from "./danceOff.module.css";
 
 /**
- * Listening's answer: Numbers' one open box, here a visible text field the
- * player types what they heard into, in the language, and sends with Enter.
- * Once the round is over it turns green, or red with what was typed struck
- * through. It stays mounted, read-only between rounds, so it keeps focus and
- * a phone keyboard stays open; each round empties it.
+ * Listening's answer: the open box the player types what they heard into,
+ * in the language, and sends with Enter or ENTER beside it. Once the round
+ * is over it turns teal, or pink with what was typed struck through. It
+ * stays mounted, read-only between rounds, so it keeps focus and a phone
+ * keyboard stays open; each round empties it.
  */
 export function ListeningAnswer({
   round,
@@ -49,7 +50,7 @@ export function ListeningAnswer({
   };
 
   return (
-    <div className={styles.answer}>
+    <>
       <span
         data-focus-field
         className={`${styles.field} ${result ? styles[result] : ""}`}
@@ -65,7 +66,7 @@ export function ListeningAnswer({
           readOnly={!live}
         />
       </span>
-      <p className={styles.note}>{t("listening.spacingNote")}</p>
-    </div>
+      <EnterButton disabled={!live} onPress={submit} className={styles.enter} />
+    </>
   );
 }
