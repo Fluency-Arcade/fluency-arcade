@@ -11,20 +11,23 @@ import styles from "../duel/game.module.css";
 import k from "../duel/keyboard.module.css";
 import w from "./wordbies.module.css";
 
-/** ENTER beside the input: sends the answer as the Enter key does, and leaves focus in the input so typing carries on. */
-function EnterButton({
+/** ENTER beside the input: sends the answer as the Enter key does, and leaves focus in the input so typing carries on. Dance-off's answer box has it too. */
+export function EnterButton({
   disabled,
   onPress,
+  className = "",
 }: {
   disabled: boolean;
   onPress: () => void;
+  /** The place a game gives it in its own layout. */
+  className?: string;
 }) {
   const t = useTranslations();
 
   return (
     <Button
       variant="outlined"
-      className={w.enterKey}
+      className={`${w.enterKey} ${className}`}
       aria-label={t("wordbies.enterAria")}
       disabled={disabled}
       onMouseDown={(e) => {

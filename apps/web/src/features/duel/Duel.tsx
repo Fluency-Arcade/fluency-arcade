@@ -25,10 +25,9 @@ import { leavesOnEscape } from "@/lib/keys";
 import { useEscape } from "@/lib/useEscape";
 
 import { useSoloDuelSounds } from "../sound/useSoloDuelSounds";
-import { DuelBoard } from "./DuelBoard";
 import { duelCoachGame } from "./duelCoachGame";
-import { DuelGameOver } from "./DuelGameOver";
 import { DuelModeBar } from "./DuelModeBar";
+import { DuelPlay } from "./DuelPlay";
 import { Hud } from "./Hud";
 import { KeyboardTip } from "./KeyboardTip.tsx";
 import { NamePlate } from "./NamePlate";
@@ -96,10 +95,11 @@ export function Duel({
   );
   useEscape(onMenu, { enabled: leavesOnEscape(state.phase) });
   const lost = state.hurtKey > 0;
+  const { arcade } = minigame;
   const dailyLoad = useDailyStatus(pack.meta.id, daily != null && settled);
 
   return (
-    <main className={styles.screen}>
+    <main className={`${styles.screen} ${arcade ? styles.arcadeScreen : ""}`}>
       {lost && (
         <div
           key={state.hurtKey}
@@ -107,52 +107,55 @@ export function Duel({
           aria-hidden="true"
         />
       )}
-      <ModeBar daily={daily} state={state} fuseLit={fuseLit} onMenu={onMenu} />
+      <ModeBar
+        daily={daily}
+        state={state}
+        fuseLit={fuseLit}
+        arcade={arcade != null}
+        onMenu={onMenu}
+      />
       {/* The two jolts are alike; taking turns on each miss replays it back to back, in every mode (a daily challenge breaks no heart of yours). */}
       <div
         className={`${styles.board} ${lost ? (missesOf(state.rounds).length % 2 ? styles.boardJolt : styles.boardJoltAgain) : ""}`}
       >
-        {!daily && <NamePlate name={modeName(t, minigame.id).toUpperCase()} />}
-        <Hud state={state} />
-        {state.phase === "gameOver" ? (
-          <DuelGameOver
-            state={state}
-            pack={pack}
-            signedIn={account.user != null}
-            daily={daily != null}
-            dailyLoad={dailyLoad}
-            onStart={tip.onStart}
-            onMenu={onMenu}
-            onOpenSignIn={onOpenSignIn}
-          />
-        ) : (
-          <DuelBoard
-            state={state}
-            pack={pack}
-            minigame={minigame}
-            fuseLit={fuseLit}
-            onStart={tip.onStart}
-            onSubmit={submit}
-            onSpoken={spoken}
-            ready={offered && <ListeningTextSwitch value={text} />}
-          />
+        {/* An arcade game has no name plate (#821). */}
+        {!daily && !arcade && (
+          <NamePlate name={modeName(t, minigame.id).toUpperCase()} />
         )}
+        <Hud state={state} arcade={arcade != null} />
+        <DuelPlay
+          state={state}
+          pack={pack}
+          minigame={minigame}
+          fuseLit={fuseLit}
+          signedIn={account.user != null}
+          daily={daily != null}
+          dailyLoad={dailyLoad}
+          onStart={tip.onStart}
+          onSubmit={submit}
+          onSpoken={spoken}
+          ready={offered && <ListeningTextSwitch value={text} />}
+          onMenu={onMenu}
+          onOpenSignIn={onOpenSignIn}
+        />
       </div>
       <KeyboardTip language={tip.language} onDone={tip.close} />
     </main>
   );
 }
 
-/** The bar over the board: the daily quiz's own (board Dl60A*, no Stik), or the duel's with Stik. */
+/** The bar over the board: the daily quiz's own (board Dl60A*, no Stik), or the duel's with Stik (an arcade game's Stik is in its scene). */
 function ModeBar({
   daily,
   state,
   fuseLit,
+  arcade,
   onMenu,
 }: {
   daily: DailyRun | null;
   state: DuelState;
   fuseLit: number;
+  arcade: boolean;
   onMenu: () => void;
 }) {
   return daily ? (
@@ -160,7 +163,7 @@ function ModeBar({
   ) : (
     <DuelModeBar
       state={state}
-      stik={stikReaction(state, fuseLit)}
+      stik={arcade ? null : stikReaction(state, fuseLit)}
       onMenu={onMenu}
     />
   );
