@@ -5,8 +5,9 @@ import {
 import { HAS_CONTENT } from "@fluency-arcade/core/game/minigames/shared/content";
 import { useTranslations } from "next-intl";
 
-import { HowToStep, StageProgressVisual } from "@/components/HowToParts";
+import { HowToStep } from "@/components/HowToParts";
 import { wordBreakStyle } from "@/components/LangSpan";
+import { HeartRow } from "@/components/ui/PixelHeart";
 
 import { ListenIcon } from "../../../components/icons/ListenIcon";
 import type { Minigame, ShowcaseProps } from "../../types";
@@ -15,7 +16,7 @@ import { ListeningPlayArea } from "./ListeningPlayArea";
 
 import styles from "./listening.module.css";
 
-/** The sample word as the player types it, in an open box like the duel's. */
+/** The sample word as the answer, on a tile that fits typing, picking and building it alike. */
 function SampleBox({ pack, className }: ShowcaseProps & { className: string }) {
   const { prompt } = sampleTypedListeningRound(pack);
 
@@ -44,12 +45,23 @@ function ListeningHowTo(props: ShowcaseProps) {
       <HowToStep
         n={2}
         text={t("minigameInfo.listening.steps.1")}
-        visual={<SampleBox {...props} className={styles.stepBox} />}
+        visual={<SampleBox {...props} className={styles.stepTile} />}
       />
       <HowToStep
         n={3}
         text={t("minigameInfo.listening.steps.2")}
-        visual={<StageProgressVisual />}
+        visual={
+          <span aria-hidden="true">
+            <HeartRow
+              count={1}
+              max={2}
+              color="var(--player)"
+              breakingIndex={null}
+              fxKey={0}
+              label=""
+            />
+          </span>
+        }
       />
     </>
   );

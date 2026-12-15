@@ -1,5 +1,5 @@
-/* The how-to's sample word in an open box (Dance-off's floor is in danceOff.module.css). */
-.stepBox {
+/* The how-to's sample word on an answer tile, typed, picked or built alike (Dance-off's floor is in danceOff.module.css). */
+.stepTile {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -12,6 +12,7 @@
   white-space: nowrap;
   background: var(--board);
   border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
 }
 
 .stepSpeaker {

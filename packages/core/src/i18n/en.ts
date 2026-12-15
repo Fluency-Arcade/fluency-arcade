@@ -603,7 +603,7 @@ export const en = {
         "Answer what you hear: type it, pick it or build it",
         "Answer before the note reaches Stik. Wrong or too late breaks a heart",
       ],
-      rule: "Press REPLAY to hear it again and SLOWER to hear it slower. While the box is empty, Space says it again, and S says it slower where S isn't a letter you type. Spaces and punctuation don't count. The note sets off once it has been said and reaches Stik in 16 beats; each stage the beat gets faster.",
+      rule: "Press REPLAY to hear it again and SLOWER to hear it slower. When you type: Space says it again while the box is empty, S says it slower where S isn't a letter you type, and spaces and punctuation don't count. The note sets off once it has been said and reaches Stik in 16 beats; each stage the beat gets faster.",
     },
     numbers: {
       description:
