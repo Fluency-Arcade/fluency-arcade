@@ -13,7 +13,7 @@ import { ReadyStart } from "@/features/duel/ReadyStart";
 
 import type { PlayAreaProps } from "../../types";
 import { Hatch } from "./Hatch";
-import { OfficeWorld, Queue, TravellerSprite } from "./OfficeWorld";
+import { Platform, Queue, TravellerSprite } from "./Platform";
 import { BlankTicket, Ticket } from "./Ticket";
 import { ClosedOffice } from "./TicketGameOver";
 
@@ -22,14 +22,14 @@ import g from "@/features/duel/game.module.css";
 import styles from "./ticketOffice.module.css";
 
 /**
- * Ticket office (round 63, option B final): Numbers played at a station
- * ticket window. The scene through the window over the ticket printing
- * under it, from the ready screen (the shutter down) to the last round,
- * then the office closed as game over's picture over the shared panel.
+ * Ticket office (round 63, option A final): Numbers played at a station
+ * ticket kiosk. The platform over the ticket printing under it, from the
+ * ready screen (the shutter down, the queue already waiting) to the last
+ * round, then the kiosk closed as game over's picture over the shared panel.
  */
 export function TicketOffice(props: PlayAreaProps) {
   return props.state.phase === "gameOver" ? (
-    <ClosedOffice />
+    <ClosedOffice state={props.state} />
   ) : (
     <OpenOffice {...props} />
   );
@@ -45,60 +45,33 @@ function OpenOffice({
   onStart,
   ready,
 }: PlayAreaProps) {
-  const { round, phase, outcome, rounds, startedAt, stage, fxKey } = state;
-  // The round's number, so each round's traveller and ticket are fresh.
+  const { round, phase, outcome, rounds, fxKey } = state;
+  // The round's number, so each round's ticket is fresh.
   const roundNo = rounds.length - (outcome ? 1 : 0);
   const waiting = phase === "idle" || phase === "countdown";
   const stik = stikReaction(state, fuseLit);
 
   return (
     <div className={styles.office}>
-      <div className={styles.scene}>
-        <OfficeWorld
+      <div
+        className={`${styles.scene} ${phase === "countdown" ? styles.opening : ""}`}
+      >
+        <Platform
           shutter={waiting}
-          className={phase === "countdown" ? styles.opening : ""}
-          platform={
-            <>
-              {/* The travellers are dealt once the duel starts: the platform is empty behind the shutter until then. */}
-              {!waiting && (
-                <Queue travellers={queueAt(startedAt, roundNo, stage)} />
-              )}
-              {phase === "playing" && roundNo > 0 && (
-                <span
-                  key={`leaving-${String(roundNo)}`}
-                  className={styles.leaving}
-                >
-                  <TravellerSprite
-                    who={travellerAt(startedAt, roundNo - 1)}
-                    face="walk"
-                  />
-                </span>
-              )}
-              {!waiting && (
-                <Hatch
-                  key={`hatch-${String(roundNo)}`}
-                  state={state}
-                  pack={pack}
-                  fuseLit={fuseLit}
-                  who={travellerAt(startedAt, roundNo)}
-                  onSpoken={onSpoken}
-                />
-              )}
-            </>
-          }
-          front={
-            <>
-              <span className={styles.stik}>
-                <Stik key={fxKey} pose={stik.pose} reactMs={stik.reactMs} />
-              </span>
-              <Points state={state} />
-            </>
+          stik={<Stik key={fxKey} pose={stik.pose} reactMs={stik.reactMs} />}
+          people={
+            <Travellers
+              state={state}
+              pack={pack}
+              fuseLit={fuseLit}
+              onSpoken={onSpoken}
+            />
           }
         />
         {phase === "idle" && <OfficeReady onStart={onStart} ready={ready} />}
         <SceneBands state={state} />
       </div>
-      <div className={styles.strip}>
+      <div className={`${styles.strip} ${waiting ? styles.ghost : ""}`}>
         <span className={styles.slot} aria-hidden="true" />
         {waiting ? (
           <BlankTicket />
@@ -116,13 +89,65 @@ function OpenOffice({
   );
 }
 
-/** Over the closed shutter before the first round: START, with HOW TO PLAY under it. */
+/**
+ * On the platform: the queue, who waits at the shutter before the first
+ * round, the one served last walking off, the traveller at the window (fresh
+ * each round) and the points they brought.
+ */
+function Travellers({
+  state,
+  pack,
+  fuseLit,
+  onSpoken,
+}: Pick<PlayAreaProps, "state" | "pack" | "fuseLit" | "onSpoken">) {
+  const { phase, outcome, rounds, startedAt, stage } = state;
+  const roundNo = rounds.length - (outcome ? 1 : 0);
+  const waiting = phase === "idle" || phase === "countdown";
+  const rush = phase === "resolving" && Boolean(outcome?.stageCleared);
+
+  return (
+    <>
+      {/* At RUSH HOUR the next stage's longer queue is already here, impatient. */}
+      <Queue
+        travellers={queueAt(startedAt, roundNo, rush ? stage + 1 : stage)}
+        impatient={rush}
+        steppedUp={phase === "playing" ? roundNo : undefined}
+      />
+      {waiting && (
+        <span className={styles.atWindow}>
+          <TravellerSprite who={travellerAt(startedAt, roundNo)} face="stand" />
+        </span>
+      )}
+      {phase === "playing" && roundNo > 0 && (
+        <span key={`leaving-${String(roundNo)}`} className={styles.leaving}>
+          <TravellerSprite
+            who={travellerAt(startedAt, roundNo - 1)}
+            face="walk"
+          />
+        </span>
+      )}
+      {!waiting && (
+        <Hatch
+          key={`hatch-${String(roundNo)}`}
+          state={state}
+          pack={pack}
+          fuseLit={fuseLit}
+          who={travellerAt(startedAt, roundNo)}
+          onSpoken={onSpoken}
+        />
+      )}
+      <Points state={state} />
+    </>
+  );
+}
+
+/** Over the train before the first round: START, with HOW TO PLAY under it. */
 function OfficeReady({
   onStart,
   ready,
 }: Pick<PlayAreaProps, "onStart" | "ready">) {
   return (
-    <div className={styles.overlay}>
+    <div className={styles.ready}>
       <ReadyStart
         onStart={onStart}
         hintClassName={g.sceneHint}

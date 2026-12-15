@@ -1,9 +1,9 @@
 /*
- * Ticket office (design round 63, option B final, `Tk63BF*`): the office seen
- * from inside, the platform through its window, and the ticket printing under
- * the scene. --art is one art pixel of the scene and the sprites: four screen
- * pixels on a desktop, three on a tablet, two on a phone. --t scales the
- * ticket. Everything moves in steps, never eased.
+ * Ticket office (design round 63, option A final, `Tk63AF*`): the platform,
+ * Stik in the ticket kiosk at its left, the queue in front of the train, and
+ * the ticket printing under the scene. --art is one art pixel of the scene
+ * and the sprites: four screen pixels on a desktop, three on a tablet, two
+ * on a phone. --t scales the ticket. Everything moves in steps, never eased.
  */
 
 .office {
@@ -13,22 +13,15 @@
   min-height: 0;
 }
 
-/* The duel's board around the office is as tall as the scene and the strip,
-   not the screen's height (Dance-off's floor fills its board instead). */
-:has(> .office) {
-  flex: 0 1 auto;
-  min-height: 0;
-}
-
 /* ---------- The scene ---------- */
 
 .scene {
-  /* Art rows of the 120-row scene cut off under its bottom edge. */
-  --crop: 16;
+  /* Art rows between the front row's feet and the scene's bottom. */
+  --floor: 8;
   --art: 4px;
 
   position: relative;
-  flex: 0 1 calc(96 * var(--art));
+  flex: 1;
   min-height: calc(40 * var(--art));
   overflow: hidden;
   image-rendering: pixelated;
@@ -36,56 +29,96 @@
   border-block-start: var(--border);
 }
 
-/* Game over: a shorter strip of the closed office. */
+/* Game over: a shorter strip of the closed kiosk, the canopy left off. */
 .closed {
-  --crop: 32;
+  --floor: 4;
 
   flex: none;
-  height: calc(62 * var(--art));
+  height: calc(66 * var(--art));
 }
 
-/* The whole scene, its window centred, anchored to the scene's bottom. */
-.world {
+/*
+ * The platform's front edge: the line the front row stands on, the whole
+ * 400x300 world hung from it, so the art is cropped at the right and the
+ * top, never letterboxed. Its children are placed in art pixels from it.
+ */
+.ground {
   position: absolute;
-  bottom: calc(var(--crop) * -1 * var(--art));
-  left: calc(50% - 192 * var(--art));
-  width: calc(384 * var(--art));
-  height: calc(120 * var(--art));
+  bottom: calc(var(--floor) * var(--art));
+  left: 0;
+  width: calc(400 * var(--art));
+  height: 0;
 }
 
-.world > * {
+.ground > * {
   position: absolute;
 }
 
-.layer {
-  inset: 0;
+.world,
+.clock,
+.kioskBack,
+.kioskFront,
+.rope,
+.roof {
   background: no-repeat 0 0 / 100% 100%;
 }
 
-.outside {
-  background-image: url("/brand/ticket-office/outside.png");
+.world {
+  top: calc(-220 * var(--art));
+  left: 0;
+  z-index: 1;
+  width: calc(400 * var(--art));
+  height: calc(300 * var(--art));
+  background-image: url("/brand/ticket-office/world.png");
 }
 
-.inside {
-  background-image: url("/brand/ticket-office/inside.png");
+.clock {
+  top: calc(-106 * var(--art));
+  left: calc(188 * var(--art));
+  z-index: 2;
+  width: calc(24 * var(--art));
+  height: calc(56 * var(--art));
+  background-image: url("/brand/ticket-office/clock.png");
 }
 
-.glass {
-  background-image: url("/brand/ticket-office/glass.png");
+.kioskBack,
+.kioskFront {
+  top: calc(-100 * var(--art));
+  left: 0;
+  width: calc(100 * var(--art));
+  height: calc(100 * var(--art));
+}
+
+.kioskBack {
+  z-index: 3;
+  background-image: url("/brand/ticket-office/kiosk-back.png");
+}
+
+.kioskFront {
+  z-index: 5;
+  background-image: url("/brand/ticket-office/kiosk-front.png");
 }
 
 /* Down on the ready screen and at game over; it rolls up over the countdown. */
 .shutter {
-  top: calc(26 * var(--art));
-  left: calc(150 * var(--art));
-  width: calc(84 * var(--art));
-  height: calc(58 * var(--art));
-  background: url("/brand/ticket-office/shutter.png") no-repeat 0 100% /
-    calc(84 * var(--art)) calc(58 * var(--art));
+  top: calc(-71 * var(--art));
+  left: calc(14 * var(--art));
+  z-index: 6;
+  width: calc(72 * var(--art));
+  height: calc(35 * var(--art));
+  background: url("/brand/ticket-office/shutter.png") no-repeat left
+    calc(-14 * var(--art)) bottom calc(-36 * var(--art)) /
+    calc(100 * var(--art)) calc(100 * var(--art));
 }
 
 .opening .shutter {
   animation: shutterUp 2600ms steps(13) forwards;
+}
+
+/* Game over keeps no rope, and the canopy only on a phone. */
+.closed .roof,
+.closed .rope {
+  display: none;
 }
 
 @keyframes shutterUp {
@@ -97,8 +130,31 @@
 .stik {
   --stik-px: var(--art);
 
-  top: calc(42 * var(--art));
-  left: calc(104 * var(--art));
+  top: calc(-71 * var(--art));
+  left: calc(28 * var(--art));
+  z-index: 4;
+}
+
+/* The rope the queue doubles back along: a phone's deep platform only. */
+.rope {
+  top: calc(2 * var(--art));
+  left: 0;
+  z-index: 8;
+  display: none;
+  width: calc(220 * var(--art));
+  height: calc(20 * var(--art));
+  background-image: url("/brand/ticket-office/rope.png");
+}
+
+/* The canopy and its bunting, hung from the scene's top. */
+.roof {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  width: calc(400 * var(--art));
+  height: calc(24 * var(--art));
+  background-image: url("/brand/ticket-office/roof.png");
 }
 
 /* ---------- Travellers: 32x40 art-pixel cells, a row each, 7 frames ---------- */
@@ -110,7 +166,7 @@
   background: url("/brand/ticket-office/travellers.png") no-repeat;
   background-position-x: calc(var(--frame, 0) * -32 * var(--art));
   background-position-y: calc(var(--row) * -40 * var(--art));
-  background-size: calc(224 * var(--art)) calc(120 * var(--art));
+  background-size: calc(224 * var(--art)) calc(240 * var(--art));
 }
 
 .cat {
@@ -123,6 +179,18 @@
 
 .frog {
   --row: 2;
+}
+
+.greyCat {
+  --row: 3;
+}
+
+.pinkCommuter {
+  --row: 4;
+}
+
+.purpleFrog {
+  --row: 5;
 }
 
 .stand {
@@ -196,17 +264,40 @@
   }
 }
 
-.queued {
+/* Everyone stands with their feet on the ground line (row 2 a step nearer). */
+.queued,
+.atWindow,
+.leaving,
+.stomping {
+  bottom: 0;
+  z-index: 7;
   width: calc(32 * var(--art));
   height: calc(40 * var(--art));
 }
 
-/* The traveller at the hatch walks up from the front of the queue. */
-.atHatch {
-  top: calc(46 * var(--art));
-  left: calc(176 * var(--art));
-  width: calc(32 * var(--art));
-  height: calc(40 * var(--art));
+.queued {
+  left: calc(var(--x) * var(--art));
+}
+
+/* As the front one walks to the window, everyone behind steps up a place. */
+.stepUp {
+  animation: stepUp 480ms steps(6) both;
+}
+
+@keyframes stepUp {
+  from {
+    transform: translateX(calc(var(--step, 34) * var(--art)));
+  }
+}
+
+/* At the kiosk's window, or waiting at its shutter before the first round. */
+.atWindow,
+.leaving {
+  left: calc(98 * var(--art));
+}
+
+/* The traveller at the window walks up from the front of the queue. */
+.walkingIn {
   animation: walkUp 480ms steps(6) both;
 }
 
@@ -228,7 +319,7 @@
 
 @keyframes walkUp {
   from {
-    transform: translate(calc(22 * var(--art)), calc(-6 * var(--art)));
+    transform: translateX(calc(36 * var(--art)));
   }
 }
 
@@ -239,31 +330,49 @@
   }
 }
 
-/* The last traveller leaves the hatch as the next walks up. */
+/* The last traveller leaves the window, past the kiosk, as the next walks up. */
 .leaving {
-  top: calc(46 * var(--art));
-  left: calc(176 * var(--art));
   animation:
     leave 600ms steps(8) forwards,
     gone 1ms 600ms forwards;
 }
 
-.leaving .sprite {
+.leaving .sprite,
+.stomping .sprite {
   transform: scaleX(-1);
 }
 
 @keyframes leave {
   to {
-    transform: translateX(calc(-34 * var(--art)));
+    transform: translateX(calc(-38 * var(--art)));
+  }
+}
+
+/* Game over: the last traveller stomps off along the platform, unserved. */
+.stomping {
+  left: calc(156 * var(--art));
+  animation: stompOff 1200ms steps(10) both;
+}
+
+.stomping .sprite {
+  --frame: 2;
+
+  animation: walk 280ms steps(1) 4;
+}
+
+@keyframes stompOff {
+  from {
+    transform: translateX(calc(-58 * var(--art)));
   }
 }
 
 /* ---------- The speech bubble: REPLAY, and the patience bar (the fuse) ---------- */
 
+/* Over the traveller at the window, their head 40 art rows over the ground. */
 .bubble {
-  bottom: calc(77 * var(--art));
-  left: calc(172 * var(--art));
-  z-index: 3;
+  bottom: calc(43 * var(--art));
+  left: calc(96 * var(--art));
+  z-index: 11;
   display: flex;
   flex-direction: column;
   gap: calc(6px * var(--s));
@@ -360,9 +469,9 @@ button.say:hover:not([aria-disabled="true"]) {
 }
 
 .points {
-  top: calc(48 * var(--art));
-  left: calc(150 * var(--art));
-  z-index: 4;
+  top: calc(-36 * var(--art));
+  left: calc(64 * var(--art));
+  z-index: 12;
   font-size: calc(30px * var(--s));
   font-weight: 700;
   line-height: 1;
@@ -388,10 +497,19 @@ button.say:hover:not([aria-disabled="true"]) {
 .overlay {
   position: absolute;
   inset: 0;
-  z-index: 5;
+  z-index: 13;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+/* START over the train, right of the kiosk; centred over a phone's scene. */
+.ready {
+  position: absolute;
+  top: 46%;
+  left: 71%;
+  z-index: 13;
+  transform: translate(-50%, -54%);
 }
 
 .rush {
@@ -399,7 +517,7 @@ button.say:hover:not([aria-disabled="true"]) {
   top: 6px;
   right: 0;
   left: 0;
-  z-index: 5;
+  z-index: 12;
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -436,10 +554,13 @@ button.say:hover:not([aria-disabled="true"]) {
 
   position: relative;
   display: flex;
-  flex: 1 0 auto;
+  flex: none;
   align-items: center;
   justify-content: center;
-  padding: calc(30px * var(--t)) calc(16px * var(--s)) calc(34px * var(--t));
+
+  /* One height in every state, so the scene above never jumps. */
+  min-height: calc(194px * var(--s));
+  padding: calc(18px * var(--t)) calc(16px * var(--s)) calc(30px * var(--t));
   background: var(--track);
   border-block-start: var(--border);
 }
@@ -578,6 +699,18 @@ button.say:hover:not([aria-disabled="true"]) {
   background: var(--accent);
 }
 
+/* The ready screen's ticket: in the printer, greyed out until START. */
+.ghost .ticket {
+  box-shadow: none;
+  opacity: 0.45;
+  filter: grayscale(1);
+}
+
+.ghost .stubKind,
+.ghost .ticketAsk {
+  visibility: hidden;
+}
+
 /* ---------- Game over ---------- */
 
 .reviewKind {
@@ -612,7 +745,42 @@ button.say:hover:not([aria-disabled="true"]) {
 
 @media (width < 600px) {
   .scene {
+    --floor: 56;
     --art: 2px;
+  }
+
+  .closed {
+    --floor: 4;
+
+    height: calc(100 * var(--art));
+  }
+
+  .clock {
+    left: calc(154 * var(--art));
+  }
+
+  .rope,
+  .closed .roof {
+    display: block;
+  }
+
+  /* The queue doubles back along the rope, a row nearer. */
+  .queued {
+    left: calc(var(--phone-x) * var(--art));
+  }
+
+  /* Row 2 runs the other way, so it steps up to the right. */
+  .backRow {
+    --step: -34;
+
+    bottom: calc(-44 * var(--art));
+    z-index: 9;
+  }
+
+  .ready {
+    top: 40%;
+    left: 50%;
+    width: 100%;
   }
 
   .strip {

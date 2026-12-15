@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/Button";
 
 import { ListenIcon } from "../../../components/icons/ListenIcon";
 import { useSpokenWord } from "../listening/useSpokenWord";
-import { TravellerSprite } from "./OfficeWorld";
+import { TravellerSprite } from "./Platform";
 
 import styles from "./ticketOffice.module.css";
 
@@ -26,7 +26,7 @@ const PATIENCE = FUSE_SEGMENTS / 2;
 const PATIENCE_LOW = 3;
 
 /**
- * The traveller at the hatch for one round: they walk up from the queue and
+ * The traveller at the kiosk's window for one round: they walk up from the queue and
  * ask aloud, their speech bubble is REPLAY (or, with no voice for the
  * language, the words), and their patience under it is the fuse. Once the
  * round is over the bubble shows what they said, and they hop when served or
@@ -61,7 +61,7 @@ export function Hatch({
 
   return (
     <>
-      <span className={styles.atHatch}>
+      <span className={`${styles.atWindow} ${styles.walkingIn}`}>
         <TravellerSprite who={who} face="walk" className={styles.walkingUp} />
         <span className={styles.arrived}>
           <TravellerSprite who={who} face={face} />

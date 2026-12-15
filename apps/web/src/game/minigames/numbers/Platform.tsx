@@ -2,17 +2,21 @@ import type {
   Traveller,
   TravellerFace,
 } from "@fluency-arcade/core/game/minigames/numbers/ticketOffice";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 import styles from "./ticketOffice.module.css";
 
-/** Where the queue stands on the platform, nearest first (art pixels of the scene). */
+/**
+ * Where the queue stands, nearest the kiosk first, in art pixels from the
+ * platform's left edge. On a wide scene it is one row; on a phone the first
+ * two stand in row 1 and the rest double back along the rope in row 2.
+ */
 const QUEUE_SPOTS = [
-  { x: 198, y: 40 },
-  { x: 220, y: 40 },
-  { x: 190, y: 36 },
-  { x: 226, y: 36 },
-  { x: 208, y: 34 },
+  { x: 134, phoneX: 134, phoneRow: 1 },
+  { x: 168, phoneX: 168, phoneRow: 1 },
+  { x: 202, phoneX: 146, phoneRow: 2 },
+  { x: 236, phoneX: 112, phoneRow: 2 },
+  { x: 270, phoneX: 78, phoneRow: 2 },
 ] as const;
 
 /** A traveller's sprite: who they are and their face. */
@@ -32,51 +36,80 @@ export function TravellerSprite({
   );
 }
 
-/** The travellers waiting behind the one at the hatch, the farthest drawn first. */
-export function Queue({ travellers }: { travellers: readonly Traveller[] }) {
-  return QUEUE_SPOTS.slice(0, travellers.length)
-    .map((spot, i) => ({ spot, who: travellers[i] }))
-    .reverse()
-    .map(({ spot, who }) => (
+/**
+ * The travellers waiting behind the one at the window. They wait in turns,
+ * some tapping a foot, or all of them at rush hour. `steppedUp` is the round
+ * they last stepped up one place in, as the front one walked to the window.
+ */
+export function Queue({
+  travellers,
+  impatient = false,
+  steppedUp,
+}: {
+  travellers: readonly Traveller[];
+  impatient?: boolean;
+  steppedUp?: number;
+}) {
+  return travellers.map((who, i) => {
+    const spot = QUEUE_SPOTS[i];
+
+    return (
       <span
-        key={`${String(spot.x)}-${String(spot.y)}`}
-        className={styles.queued}
-        style={{
-          left: `calc(${String(spot.x)} * var(--art))`,
-          top: `calc(${String(spot.y)} * var(--art))`,
-        }}
+        // A spot per place in the queue, mounted afresh each round they step up.
+        key={`${String(steppedUp)}-${String(spot.x)}`}
+        className={`${styles.queued} ${spot.phoneRow === 2 ? styles.backRow : ""} ${steppedUp === undefined ? "" : styles.stepUp}`}
+        style={
+          {
+            "--x": spot.x,
+            "--phone-x": spot.phoneX,
+          } as CSSProperties
+        }
       >
-        <TravellerSprite who={who} face="stand" />
+        <TravellerSprite
+          who={who}
+          face={impatient || i % 2 === 1 ? "wait" : "stand"}
+        />
       </span>
-    ));
+    );
+  });
 }
 
 /**
- * The ticket office seen from inside (round 63, option B): the platform and
- * its queue through the window, the office over them, the shutter when it is
- * down, then Stik and whatever sits in front. One art pixel is `--art`.
+ * The platform (round 63, option A final, `Tk63AF*`): the world (the train,
+ * the canopy's posts, the departure board), the hanging clock, the kiosk
+ * with Stik in it and its shutter when it is down, then the travellers and
+ * whatever stands in front. Everything stands on the front row's feet, a
+ * line just above the scene's bottom, so the scene fills whatever height it
+ * is given and the art is cropped at the right and the top. One art pixel
+ * is `--art`.
  */
-export function OfficeWorld({
-  platform,
+export function Platform({
   shutter,
-  front,
-  className = "",
+  stik,
+  people,
+  roof = true,
 }: {
-  /** The travellers outside the window: the queue and who is at the hatch. */
-  platform: ReactNode;
   shutter: boolean;
-  /** In front of the office: Stik, the speech bubble, the points. */
-  front: ReactNode;
-  className?: string;
+  /** Stik behind the kiosk's window. */
+  stik: ReactNode;
+  /** On the platform: the queue, who is at the window, the bubble, the points. */
+  people: ReactNode;
+  /** The canopy with its bunting along the scene's top. */
+  roof?: boolean;
 }) {
   return (
-    <div className={`${styles.world} ${className}`}>
-      <span className={`${styles.layer} ${styles.outside}`} />
-      {platform}
-      <span className={`${styles.layer} ${styles.inside}`} />
-      <span className={`${styles.layer} ${styles.glass}`} />
-      {shutter && <span className={styles.shutter} />}
-      {front}
-    </div>
+    <>
+      <div className={styles.ground}>
+        <span className={styles.world} />
+        <span className={styles.clock} />
+        <span className={styles.kioskBack} />
+        <span className={styles.stik}>{stik}</span>
+        <span className={styles.kioskFront} />
+        {shutter && <span className={styles.shutter} />}
+        <span className={styles.rope} />
+        {people}
+      </div>
+      {roof && <span className={styles.roof} />}
+    </>
   );
 }
