@@ -1,13 +1,11 @@
 import { LISTENING } from "@fluency-arcade/core/config/game";
-import { voiceForWord } from "@fluency-arcade/core/features/sound/voices";
 import { startFirstSaying } from "@fluency-arcade/core/game/minigames/listening/firstSaying";
 import type { LangText } from "@fluency-arcade/core/game/types";
 import { withoutClarifier } from "@fluency-arcade/core/lib/matching";
-import type { LanguageInfo } from "@fluency-arcade/core/packs/types";
 import * as Speech from "expo-speech";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 
-import { useDeviceVoices } from "./useDeviceVoices";
+import { useSpeaks } from "./useDeviceVoices";
 
 /** Stops any saying. */
 export async function stopSpeech() {
@@ -21,19 +19,15 @@ export async function stopSpeech() {
 /**
  * Says Listening's word with the device's own voice (expo-speech), once as
  * the round opens and again on each `say` (or `saySlower`, at SLOWER's
- * rate), in the voice core's rules pick.
+ * rate), in the device's own voice for the language: a saying sets only its
+ * language, never a voice (#838).
  * `onFirstSaid` runs when the first saying ends (or after `firstSayingMaxMs`
  * if the device never reports it), so the fuse waits for slow voices. Speech
  * plays even with the sound button off: it is the prompt. Mount it once per
  * round.
  */
-export function useSpokenWord(
-  word: LangText,
-  /** The pack's preferred voices for the language, best first. */
-  preferred: LanguageInfo["voices"],
-  onFirstSaid: () => void,
-) {
-  const voices = useDeviceVoices();
+export function useSpokenWord(word: LangText, onFirstSaid: () => void) {
+  const speaks = useSpeaks(word.lang);
   // Each round mounts saying its word, so it starts out speaking.
   const [speaking, setSpeaking] = useState(true);
   // The latest saying's number; events from one cut off by a replay are ignored.
@@ -43,11 +37,6 @@ export function useSpokenWord(
   useEffect(() => {
     firstSaid.current = onFirstSaid;
   }, [onFirstSaid]);
-
-  // One coin per round (the hook mounts once per word): the word is said by
-  // the best female or the best male voice, and replays keep the same one.
-  const [coin] = useState(Math.random);
-  const voice = voiceForWord(voices, word.lang, preferred ?? [], () => coin);
 
   /** Starts a saying, at the voice's own rate unless given one. */
   const speak = (rate = 1) => {
@@ -62,8 +51,7 @@ export function useSpokenWord(
 
     current.current = saying;
     Speech.speak(withoutClarifier(word.text), {
-      language: voice?.lang ?? word.lang,
-      voice: voice?.identifier,
+      language: word.lang,
       rate,
       onDone: ended,
       onStopped: ended,
@@ -104,5 +92,5 @@ export function useSpokenWord(
   }, []);
 
   // No voice on the device speaks the word's language: it can't be heard.
-  return { speaking, say, saySlower, voiceless: voice == null };
+  return { speaking, say, saySlower, voiceless: !speaks };
 }

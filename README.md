@@ -189,7 +189,7 @@ Later installs over Wi-Fi:
 
 An app signed by a free Apple ID stops opening after 7 days. Run step 4 again to install it for another 7 days; your games and sign-in stay.
 
-**Sound and speech.** The sound effects are WAV files in `apps/mobile/assets/sounds/`, rendered from core's note table (ADR 0016). After changing the table, run `pnpm --filter @fluency-arcade/mobile sounds` and commit the files; `pnpm test` fails while a sound has no file or a stale one. Listening says its word with `expo-speech`, the device's own Apple or Google voices, picked by core's voice rules (`packages/core/src/features/sound/voices.ts`); its card shows only when a voice speaks the language.
+**Sound and speech.** The sound effects are WAV files in `apps/mobile/assets/sounds/`, rendered from core's note table (ADR 0016). After changing the table, run `pnpm --filter @fluency-arcade/mobile sounds` and commit the files; `pnpm test` fails while a sound has no file or a stale one. Listening says its word with `expo-speech`, in the device's own voice for the language (only the language is set); its card shows only when a voice speaks it (`speaksLanguage` in `packages/core/src/features/sound/voices.ts`).
 
 The first run makes the native projects in `apps/mobile/ios` and `apps/mobile/android` (not committed; configure them in `app.json`, never by hand). Add a package with `pnpm exec expo install <package>`, which picks the version the Expo SDK needs. The app's checks (`lint`, `typecheck`, `test`, knip, formatting) run with the root ones; native builds don't run on CI yet (#507).
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { voiceFor } from "@fluency-arcade/core/features/sound/voices";
+import { speaksLanguage } from "@fluency-arcade/core/features/sound/voices";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
@@ -58,7 +58,7 @@ export function StoryHubCard({
     return <StoryHubCardWaiting icon={icon} />;
   }
 
-  if (!voiceFor(voices, story.lang)) {
+  if (!speaksLanguage(voices, story.lang)) {
     return null;
   }
 

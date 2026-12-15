@@ -4,7 +4,7 @@ import { useEffect, useEffectEvent, useState } from "react";
 import { useSpeech } from "@/features/sound/useSpeech";
 
 /**
- * Says the learn screen's items with Listening's voices: one item, or all of
+ * Says the learn screen's items with Listening's speech: one item, or all of
  * them in order, each waiting for the last to finish. `saying` is the id of
  * the item being said, null when quiet. A new saying cuts off the one
  * going, PLAY ALL's run included; leaving the screen stops it.
@@ -14,7 +14,7 @@ export function useSayItems(
   pack: PackShell,
 ) {
   const { target } = pack.meta;
-  const speech = useSpeech(target.code, target.voices);
+  const speech = useSpeech(target.code);
   const [saying, setSaying] = useState<string | null>(null);
 
   /** Says the item at `i`, then, when `on`, the ones after it. */

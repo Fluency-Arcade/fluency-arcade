@@ -4,7 +4,7 @@
  * be tested with `node --test`.
  */
 import {
-  voiceFor,
+  speaksLanguage,
   type VoiceLike,
 } from "@fluency-arcade/core/features/sound/voices";
 import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
@@ -30,7 +30,7 @@ export function singlePlayerCards<M extends { id: string }>(
   voices: readonly VoiceLike[] | null,
   code: string,
 ): M[] {
-  const speaks = voices != null && voiceFor(voices, code) != null;
+  const speaks = voices != null && speaksLanguage(voices, code);
   const is = (ids: readonly MinigameId[], m: M) =>
     ids.some((id) => id === m.id);
 

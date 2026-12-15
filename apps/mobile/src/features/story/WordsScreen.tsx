@@ -11,16 +11,17 @@ import { AreaHeader } from "@/components/AreaHeader";
 import { LangText } from "@/components/LangText";
 import { Screen } from "@/components/Screen";
 import { Speaker } from "@/features/sound/Speaker";
+import { useSpeaks } from "@/game/minigames/listening/useDeviceVoices";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
 import { storyQuery } from "./storyQueries";
 import { useStorySteps } from "./StoryStepsProvider";
-import { sayLine, useSceneVoices } from "./useSceneListen";
+import { sayLine } from "./useSceneListen";
 
 /**
  * WORDS (board St57BWords, at App · 390): the scene's words, each with its
  * English, the pack's note (once read) and a speaker button that says it
- * in STAFF's voice. The web's NEXT: STUDY is left out: the app has no
+ * in the device's voice. The web's NEXT: STUDY is left out: the app has no
  * study mode yet. Opening it ticks the scene's WORDS step.
  */
 export function WordsScreen({
@@ -33,7 +34,7 @@ export function WordsScreen({
   const t = useTranslations();
   const { target } = pack.meta;
   const { data } = useQuery(storyQuery(pack.meta.id));
-  const { staff } = useSceneVoices(target);
+  const speaks = useSpeaks(target.code);
   const { mark } = useStorySteps();
   const words = sceneWords(
     [...pack.words, ...pack.grammar],
@@ -69,7 +70,7 @@ export function WordsScreen({
                   <Text style={styles.note}>{word.note}</Text>
                 )}
               </View>
-              {staff && (
+              {speaks && (
                 <Pressable
                   accessibilityRole="button"
                   accessibilityLabel={t("story.say", { word: word.target })}
@@ -77,7 +78,6 @@ export function WordsScreen({
                     sayLine(
                       withoutClarifier(word.target),
                       target.code,
-                      staff,
                       () => {},
                     )
                   }

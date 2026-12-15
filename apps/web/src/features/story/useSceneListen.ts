@@ -3,17 +3,19 @@ import { sayingMaxMs } from "@fluency-arcade/core/features/story/scenes";
 import type { LanguageInfo, Scene } from "@fluency-arcade/core/packs/types";
 import { useEffect, useEffectEvent, useState } from "react";
 
-import { sayLine, stopSaying, useSceneVoices } from "./useSceneVoices";
+import { useVoices } from "../sound/useVoices";
+import { sayLine, stopSaying } from "./sceneSpeech";
 
 /**
- * LISTEN's player (#594): says the scene one line at a time, STAFF and YOU
- * each in their own voice, going on to the next line once one is said
+ * LISTEN's player (#594): says the scene one line at a time in the device's
+ * voice for the language, once the browser's voices are known, going on to
+ * the next line once one is said
  * (or after `sayingMaxMs` when the browser never says so). PAUSE stops it;
  * REPLAY, PREVIOUS and NEXT say a line again, the one before or the one
  * after. `take` counts sayings, so saying the same line again starts over.
  */
 export function useSceneListen(scene: Scene, target: LanguageInfo) {
-  const voices = useSceneVoices(target);
+  const voices = useVoices();
   const [at, setAt] = useState({ index: 0, playing: true, take: 0 });
   const last = scene.lines.length - 1;
 
@@ -43,7 +45,7 @@ export function useSceneListen(scene: Scene, target: LanguageInfo) {
     };
     const wait = window.setTimeout(done, sayingMaxMs(line.target));
 
-    sayLine(line.target, target.code, voices[line.speaker], done);
+    sayLine(line.target, target.code, done);
 
     return () => {
       live = false;
