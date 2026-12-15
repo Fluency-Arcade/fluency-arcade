@@ -41,8 +41,8 @@ const play = (...actions: WordbiesAction[]): WordbiesState =>
 const run = play(
   { type: "start", at: 1_000 },
   { type: "spawn", round: round("night"), at: 1_000 },
-  { type: "spawn", round: round("moon"), at: 2_000 },
-  { type: "answer", hit: 2, given: "moon!", at: 4_500 },
+  { type: "spawn", round: round("moon"), at: 4_000 },
+  { type: "answer", hit: 2, given: "moon!", at: 6_500 },
   { type: "clock", at: 15_000 },
 );
 
@@ -68,7 +68,7 @@ describe("wordbiesRecord", () => {
         r.atMs,
       ]),
       [
-        ["moon", "toBase", "correct", "moon!", 2_500, 3_500],
+        ["moon", "toBase", "correct", "moon!", 2_500, 5_500],
         ["night", "toBase", "timeout", null, null, 14_000],
       ],
     );

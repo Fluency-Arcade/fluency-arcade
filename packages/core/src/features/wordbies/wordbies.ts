@@ -115,7 +115,7 @@ export type WordbiesAction =
   | { type: "tick" }
   /** GO: the first moment the player can type. */
   | { type: "start"; at: number }
-  /** A Wordbie sets off carrying `round`. */
+  /** A Wordbie sets off carrying `round`, if one is due (`spawnDue`); otherwise nothing happens. */
   | { type: "spawn"; round: Round; at: number }
   /** The run clock moved on: Wordbies whose walk is over reach Stik. */
   | { type: "clock"; at: number }
@@ -356,6 +356,11 @@ export function wordbiesReducer(
       };
 
     case "spawn": {
+      // A beat can read the run from before the last spawn rendered: only one that is due sets off.
+      if (!spawnDue(state, action.at)) {
+        return state;
+      }
+
       const { walkMs } = waveOf(state.wave);
 
       return {
