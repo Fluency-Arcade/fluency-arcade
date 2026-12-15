@@ -150,3 +150,15 @@
   height: calc(26px * var(--s));
   color: var(--ink);
 }
+
+/* The how-to's last step: a ticket printed PAID. */
+.stepPaid {
+  padding: 1px 4px;
+  font-family: var(--font-ui);
+  font-size: calc(10px * var(--s));
+  font-weight: 700;
+  color: var(--player-ink);
+  letter-spacing: 1px;
+  background: var(--board);
+  border: 2px solid var(--player-ink);
+}

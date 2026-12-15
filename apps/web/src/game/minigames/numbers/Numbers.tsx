@@ -6,7 +6,7 @@ import { HAS_CONTENT } from "@fluency-arcade/core/game/minigames/shared/content"
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 
-import { HowToStep, StageProgressVisual } from "@/components/HowToParts";
+import { HowToStep } from "@/components/HowToParts";
 
 import { ListenIcon } from "../../../components/icons/ListenIcon";
 import type { Minigame } from "../../types";
@@ -74,7 +74,11 @@ function NumbersHowTo() {
       <HowToStep
         n={3}
         text={t("minigameInfo.numbers.steps.2")}
-        visual={<StageProgressVisual />}
+        visual={
+          <span className={styles.stepPaid} aria-hidden="true">
+            {t("numbers.paid")}
+          </span>
+        }
       />
     </>
   );
