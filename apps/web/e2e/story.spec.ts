@@ -94,3 +94,21 @@ test("A guest plays the first scene at Easy: a line right, a line wrong, then SC
     page.getByRole("button", { name: en.story.over.playAgain }),
   ).toBeVisible();
 });
+
+test("LISTEN says the scene's first line in the device's own Korean voice", async ({
+  page,
+}) => {
+  await page.goto(`/story/${scene.id}/listen`);
+
+  // Only the pack's language is set, never a voice (#838), though the fake
+  // voice is ko-KR.
+  await expect
+    .poll(() =>
+      page.evaluate(() =>
+        "e2eVoices" in window && Array.isArray(window.e2eVoices)
+          ? (window.e2eVoices as unknown[]).at(0)
+          : null,
+      ),
+    )
+    .toEqual({ lang: "ko", voice: null });
+});
