@@ -3,11 +3,7 @@
     "id": "phrase.bill-please",
     "kind": "phrase",
     "target": "계산서 주세요.",
-    "base": [
-      "Could I get the bill, please?",
-      "The bill, please.",
-      "The check, please."
-    ],
+    "base": ["Could I get the bill, please?", "The bill, please.", "The check, please."],
     "tier": 1
   },
   {
@@ -175,11 +171,7 @@
     "id": "phrase.other-colour",
     "kind": "phrase",
     "target": "다른 색 있어요?",
-    "base": [
-      "Do you have another colour?",
-      "Do you have another color?",
-      "Do you have it in another colour?"
-    ],
+    "base": ["Do you have another colour?", "Do you have another color?", "Do you have it in another colour?"],
     "tier": 2
   },
   {
@@ -228,12 +220,7 @@
     "id": "phrase.wheres-the-toilet",
     "kind": "phrase",
     "target": "화장실이 어디예요?",
-    "base": [
-      "Where's the toilet?",
-      "Where is the toilet?",
-      "Where's the bathroom?",
-      "Where's the restroom?"
-    ],
+    "base": ["Where's the toilet?", "Where is the toilet?", "Where's the bathroom?", "Where's the restroom?"],
     "tier": 1
   },
   {
@@ -366,10 +353,7 @@
     "id": "phrase.take-a-photo",
     "kind": "phrase",
     "target": "사진 좀 찍어 주실래요?",
-    "base": [
-      "Could you take a photo for me?",
-      "Would you take a picture of me?"
-    ],
+    "base": ["Could you take a photo for me?", "Would you take a picture of me?"],
     "tier": 2
   },
   {
@@ -439,20 +423,14 @@
     "id": "phrase.goodbye-to-one-leaving",
     "kind": "phrase",
     "target": "안녕히 가세요.",
-    "base": [
-      "Goodbye (to someone leaving).",
-      "Goodbye, take care (to someone leaving)."
-    ],
+    "base": ["Goodbye (to someone leaving).", "Goodbye, take care (to someone leaving)."],
     "tier": 1
   },
   {
     "id": "phrase.goodbye-when-leaving",
     "kind": "phrase",
     "target": "안녕히 계세요.",
-    "base": [
-      "Goodbye (when you're leaving).",
-      "Goodbye, stay well (when you're leaving)."
-    ],
+    "base": ["Goodbye (when you're leaving).", "Goodbye, stay well (when you're leaving)."],
     "tier": 1
   },
   {
