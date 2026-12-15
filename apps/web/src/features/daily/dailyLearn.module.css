@@ -204,7 +204,7 @@
 
   /* Room for a two-line phrase, so the rows stand the same loading or loaded. */
   .list {
-    grid-auto-rows: minmax(calc(84px * var(--s)), 1fr);
+    grid-auto-rows: minmax(calc(88px * var(--s)), 1fr);
   }
 
   .row {
