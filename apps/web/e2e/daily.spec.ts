@@ -8,22 +8,16 @@ import { fastForwardTo, prompt } from "./fixtures/duel";
 import { newSession, signIn, test } from "./fixtures/signedIn";
 import { t } from "./fixtures/text";
 
-/** The hub's DAILY card once today's is done: the streak and the wait for the next one. */
-const doneCard = (page: Page) =>
-  page.getByText(
-    new RegExp(`^${t("daily.next", { streak: en.daily.streakOne, time: "" })}`),
-  );
+/** The hub's cards. */
+const hubCards = (page: Page) =>
+  page.getByRole("navigation", { name: en.nav.areasLabel });
 
-/** The same line as screen readers hear it, with the time spelled out. */
-const doneCardSpoken = (page: Page) =>
-  page.getByText(
-    new RegExp(
-      `^${t("daily.nextAria", { streak: en.daily.streakOne, time: "" })}`.replace(
-        /\.$/,
-        "",
-      ),
-    ),
-  );
+/** The hub's DAILY card once today's is done: muted, with the streak's DAY 1 in its corner (#823). */
+const doneCard = (page: Page) =>
+  hubCards(page)
+    .locator(":scope > div")
+    .filter({ hasText: en.daily.tag })
+    .filter({ hasText: t("daily.day", { n: 1 }) });
 
 test("the daily, learned then played to the end through misses, is kept for the account", async ({
   page,
@@ -131,9 +125,10 @@ test("the daily, learned then played to the end through misses, is kept for the 
   await page.goto("/daily");
   await expect(page).toHaveURL("/");
   await expect(doneCard(page)).toBeVisible();
-  // Screen readers skip the short line and hear it spelled out instead.
-  await expect(doneCard(page)).toHaveAttribute("aria-hidden", "true");
-  await expect(doneCardSpoken(page)).toBeAttached();
+  // Done, it opens nothing until tomorrow's.
+  await expect(
+    hubCards(page).getByRole("link", { name: new RegExp(en.daily.tag) }),
+  ).toHaveCount(0);
 
   // Another session of the same player sees it done too.
   await context.clearCookies({ name: /better-auth/ });

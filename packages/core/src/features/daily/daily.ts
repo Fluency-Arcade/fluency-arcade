@@ -22,17 +22,6 @@ export function clockAhead(
   return Number.isNaN(server) ? 0 : server - deviceNow;
 }
 
-/**
- * Time left in `ms`, rounded down, as the DAILY card says it: whole hours,
- * or minutes under an hour.
- */
-export function timeLeft(ms: number): { hours: number } | { minutes: number } {
-  const minutes = Math.max(0, Math.floor(ms / 60_000));
-  const hours = Math.floor(minutes / 60);
-
-  return hours > 0 ? { hours } : { minutes };
-}
-
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /** The UTC calendar day ("2026-12-01"): the day changes at 00:00 UTC for everyone. */

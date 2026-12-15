@@ -1,46 +1,16 @@
-/* Listening's card preview and the how-to's first step (Dance-off's floor is in danceOff.module.css). */
-.pvSpeaker {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: min(calc(110px * var(--s)), 40cqh);
-  height: min(calc(110px * var(--s)), 40cqh);
-  color: var(--ink);
-  background: var(--board);
-  border: var(--border);
-  box-shadow: 4px 4px 0 var(--ink);
-}
-
-.pvSpeakerIcon {
-  width: 58%;
-  height: 58%;
-}
-
-/* The sample word in an open box: the card's, then the how-to's smaller one. */
-.pvBox,
+/* The how-to's sample word in an open box (Dance-off's floor is in danceOff.module.css). */
 .stepBox {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-words);
-  color: var(--ink);
-  white-space: nowrap;
-  background: var(--board);
-}
-
-.pvBox {
-  min-width: min(calc(150px * var(--s)), 60cqw);
-  height: min(calc(60px * var(--s)), 26cqh);
-  padding: 0 calc(12px * var(--s));
-  font-size: min(calc(26px * var(--s)), 14cqh);
-  border: 3px solid var(--ink);
-}
-
-.stepBox {
   min-width: calc(60px * var(--s));
   height: calc(22px * var(--s));
   padding: 0 calc(6px * var(--s));
+  font-family: var(--font-words);
   font-size: calc(11px * var(--s));
+  color: var(--ink);
+  white-space: nowrap;
+  background: var(--board);
   border: 2px solid var(--ink);
 }
 

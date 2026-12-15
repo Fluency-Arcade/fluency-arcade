@@ -28,14 +28,14 @@ export default function LevelPage() {
 /**
  * FIND MY LEVEL's retake of the level check (#769), with BACK in place of
  * SKIP: accounts only, on a pack with made-up words; anyone else goes to
- * the Single player area, which shows no link to it.
+ * the ARCADE page.
  */
 async function Retake() {
   const screen = await loadScreen();
   const packId = shownPackId(screen.packId);
 
   if (!screen.account.user || !hasMadeUp(packId)) {
-    redirect("/play");
+    redirect("/arcade");
   }
 
   return (

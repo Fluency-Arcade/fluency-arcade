@@ -327,7 +327,7 @@
  * 44, option A): one strip as wide as the
  * cards, with their edge and shadow, Stik standing inside it on the left and
  * the tip beside him. It is only as tall as its content: the tip is laid out
- * from the start, unseen until it types in, so nothing below moves. Breakpoints from src/config/layout.ts
+ * from the start, unseen until it types in, so nothing below moves. Breakpoints from the layouts in globals.css
  * (600 and 1200px), as the hub's cards (nav.module.css).
  */
 @media (600px <= width < 1200px) and (orientation: portrait), (width < 600px) {

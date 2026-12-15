@@ -10,7 +10,7 @@ import { useSettings } from "@/features/settings/SettingsProvider";
 import { Wordbies } from "@/features/wordbies/Wordbies";
 import { goBack } from "@/lib/goBack";
 
-/** A Wordbies run in the chosen language, at the Single player area's difficulty and Word Strike's direction. */
+/** A Wordbies run in the chosen language, at its own difficulty and Word Strike's direction. */
 export default function WordbiesPage() {
   const { packId } = useSettings();
 
@@ -33,7 +33,7 @@ export default function WordbiesPage() {
  */
 function WordbiesRun({ packId }: { packId: string }) {
   const router = useRouter();
-  const { difficulty, direction } = useSettings();
+  const { difficultyFor, direction } = useSettings();
   const pack = use(loadPack(packId));
   const { data: best = null, isLoading } = useQuery({
     ...bestQuery(packId, WORDBIES_ID),
@@ -47,10 +47,10 @@ function WordbiesRun({ packId }: { packId: string }) {
   return (
     <Wordbies
       pack={pack}
-      difficulty={difficulty}
+      difficulty={difficultyFor("wordbies")}
       direction={direction}
       best={best}
-      onBack={() => goBack(router, "/single-player")}
+      onBack={() => goBack(router, "/arcade")}
     />
   );
 }

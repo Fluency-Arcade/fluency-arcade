@@ -23,7 +23,7 @@ async function fetchWordbook(
 
 /**
  * The signed-in account's whole Wordbook in one pack, from the Wordbook
- * route: the Single player area's word mix reads it (WORDS FROM, #771).
+ * route: the arcade games' word mix reads it (WORDS FROM, #771).
  * One retry, so a failed read soon falls back to the tier list.
  */
 export const wordbookQuery = (packId: string) =>

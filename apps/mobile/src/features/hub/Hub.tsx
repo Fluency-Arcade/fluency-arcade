@@ -14,7 +14,7 @@ import { colors } from "@/theme/theme";
 import logoBar from "../../../assets/brand/logoBar.png";
 import { HubCard } from "./HubCard";
 
-/** The SINGLE PLAYER card's 8 × 8 play arrow, the web app's. */
+/** The ARCADE card's 8 × 8 play arrow, the web app's. */
 const PLAY_ROWS = [
   "1000",
   "1100",
@@ -29,7 +29,7 @@ const PLAY_ROWS = [
 /**
  * The hub: the game's name, the corner's account menu (round 54, option B:
  * sound, the language step and the account), and a card per area the app has: STORY,
- * SINGLE PLAYER, DAILY, then WORDBOOK. It starts no duel itself.
+ * ARCADE, DAILY, then WORDBOOK. It starts no duel itself.
  */
 export function Hub({ packId }: { packId: string }) {
   const t = useTranslations();
@@ -50,11 +50,10 @@ export function Hub({ packId }: { packId: string }) {
         <StoryHubCard packId={packId} />
         <HubCard
           icon={<PixelArt rows={PLAY_ROWS} px={6} color={colors.ink} />}
-          name={t("nav.single")}
-          line={t("nav.singleLine")}
+          name={t("nav.arcade")}
           edge={colors.accent}
           light
-          onPress={() => router.push("/single-player")}
+          onPress={() => router.push("/arcade")}
         />
         <DailyCard packId={packId} />
         <WordbookCard />

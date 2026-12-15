@@ -73,27 +73,31 @@
 
 /* ---------- Before START ---------- */
 
-/* The ready screen keeps its size; the scene above gives way. */
+/* START and the settings in the sky over the slope, clear of Stik on his sled (board Ar64W1ReadyAvalancheDesk). */
 .ready {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
   display: flex;
-  flex: 1 0 auto;
-  flex-direction: column;
-  gap: calc(18px * var(--s));
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  padding: calc(18px * var(--s)) 0;
+  padding-top: calc(20px * var(--s));
+  container: ready / size;
 }
 
-.howTo {
-  max-width: calc(560px * var(--s));
-  padding: calc(8px * var(--s)) calc(16px * var(--s));
-  margin: 0;
-  font-family: var(--font-words);
-  font-size: calc(19px * var(--s));
-  color: var(--ink);
-  text-align: center;
-  background: var(--board);
-  border: 4px solid var(--night);
+/* The text's place before START: grey word-shaped blocks, two lines of them
+   (after `.lines`, whose block display this replaces). */
+.lines.ghost {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5em;
+  align-content: flex-start;
+}
+
+.ghost span {
+  height: 0.6em;
+  margin: 0.5em 0;
+  background: var(--line);
 }
 
 /* ---------- The page of text ---------- */
@@ -246,46 +250,10 @@
   color: var(--muted);
 }
 
-/* ---------- Card preview and how-to ---------- */
+/* ---------- How-to ---------- */
 
-.pvCard {
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  gap: calc(12px * var(--s));
-  width: 82%;
-  padding: calc(18px * var(--s)) calc(20px * var(--s));
-  color: var(--ink);
-  background: var(--board);
-  border: var(--border);
-  box-shadow: 4px 4px 0 var(--ink);
-}
-
-.pvBar {
-  display: grid;
-  grid-template-columns: repeat(20, minmax(0, 1fr));
-  gap: 3px;
-  height: calc(7px * var(--s));
-}
-
-.pvBar > span,
-.stepBar > span {
-  background: var(--track);
-}
-
-.pvBar > .pvOn,
 .stepBar > .pvOn {
   background: var(--accent);
-}
-
-.pvText {
-  font-family: var(--font-words);
-  font-size: min(calc(25px * var(--s)), 12cqh);
-  line-height: 1.5;
-}
-
-.pvWord {
-  margin-inline-end: 0.4em;
 }
 
 .pvCaret {
@@ -306,6 +274,7 @@
 
 .stepBar > span {
   flex: 1;
+  background: var(--track);
 }
 
 /* ---------- Sizes ---------- */
@@ -360,10 +329,6 @@
 
   .page {
     padding: 12px 16px;
-  }
-
-  .ready {
-    gap: 26px;
   }
 
   .reviewList {

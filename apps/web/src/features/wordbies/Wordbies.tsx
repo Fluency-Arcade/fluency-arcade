@@ -8,6 +8,7 @@ import {
 } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
+import type { ReactNode } from "react";
 
 import { leavesOnEscape } from "@/lib/keys";
 import { useEscape } from "@/lib/useEscape";
@@ -43,6 +44,7 @@ export function Wordbies({
   mix,
   best,
   onMenu,
+  settings,
 }: {
   pack: LanguagePack;
   difficulty: Difficulty;
@@ -52,6 +54,8 @@ export function Wordbies({
   /** The account's best in this pack; null for a guest. */
   best: number | null;
   onMenu: () => void;
+  /** Its settings under START on the ready screen (`WordbiesChips`). */
+  settings: ReactNode;
 }) {
   const t = useTranslations();
 
@@ -90,7 +94,13 @@ export function Wordbies({
             <WordbiesScene
               state={state}
               label={t("wordbies.sceneAria")}
-              overlay={<WordbiesOverlay state={state} onStart={tip.onStart} />}
+              overlay={
+                <WordbiesOverlay
+                  state={state}
+                  settings={settings}
+                  onStart={tip.onStart}
+                />
+              }
             />
             <WordbiesInput
               phase={phase}

@@ -3,22 +3,18 @@ import type { ReactNode } from "react";
 
 import n from "../../components/nav.module.css";
 
-/** What a card shows: its icon, name, one short line and a chevron. */
+/** What a card shows: its icon, its name and a chevron; no line under the name (Matt, #823). */
 export interface CardFace {
   name: string;
-  line: string;
   icon: ReactNode;
 }
 
 /** A card's insides, the same whether the card is a link, locked or waiting. */
-export function HubCardFace({ icon, name, line }: CardFace) {
+export function HubCardFace({ icon, name }: CardFace) {
   return (
     <>
       {icon}
-      <span className={n.cardText}>
-        <span className={n.cardName}>{name}</span>
-        <span className={n.cardLine}>{line}</span>
-      </span>
+      <span className={n.cardName}>{name}</span>
       <svg
         viewBox="0 0 3 5"
         className={n.cardChevron}

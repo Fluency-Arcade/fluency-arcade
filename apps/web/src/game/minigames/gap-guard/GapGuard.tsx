@@ -25,38 +25,6 @@ const buildRound = (
 ): Round =>
   buildGapRound(pack, gap, shuffleOptions ? shuffle(gap.options) : gap.options);
 
-function GapGuardPreview({ pack }: ShowcaseProps) {
-  const round = buildRound(pack, askableGaps(pack)[0], false);
-  const { lang, dir } = round.prompt;
-
-  return (
-    <span className={tm.preview}>
-      <span
-        className={`${tm.pvPrompt} ${tm.pvSentence}`}
-        lang={lang}
-        dir={dir}
-        style={{ wordBreak: round.prompt.wordBreak ?? "normal" }}
-      >
-        {round.gap?.before}
-        <span className={tm.pvBlank}>{round.reveal.text}</span>
-        {round.gap?.after}
-      </span>
-      <span className={tm.pvChips}>
-        {(round.options ?? []).map((o) => (
-          <span
-            key={o}
-            lang={lang}
-            dir={dir}
-            className={`${tm.pvChip} ${o === round.reveal.text ? tm.pvChipOn : ""}`}
-          >
-            {o}
-          </span>
-        ))}
-      </span>
-    </span>
-  );
-}
-
 function GapGuardHowTo({ pack }: ShowcaseProps) {
   const t = useTranslations();
 
@@ -114,6 +82,5 @@ export const gapGuard: StripMinigame = {
     return missedItemIds.filter((id) => byItem.has(id));
   },
   Controls: ChoiceControls,
-  Preview: GapGuardPreview,
   HowTo: GapGuardHowTo,
 };

@@ -6,7 +6,7 @@ import { SoundButton } from "../sound/SoundButton";
 
 import styles from "../duel/game.module.css";
 
-/** The bar above the Wordbies board (round 53, `Wd53Kit`): BACK to the Single player doors page and the sound button. Stik is in the scene, not on the ledge. */
+/** The bar above the Wordbies board (round 53, `Wd53Kit`): BACK to the ARCADE page and the sound button. Stik is in the scene, not on the ledge. */
 export function WordbiesBar({ onMenu }: { onMenu: () => void }) {
   const t = useTranslations();
 

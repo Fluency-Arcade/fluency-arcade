@@ -169,7 +169,7 @@
   text-underline-offset: 4px;
 }
 
-/* A phone (breakpoint from src/config/layout.ts): the board fills the width (board AcPageAPagePhone). */
+/* A phone (breakpoint from the layouts in globals.css): the board fills the width (board AcPageAPagePhone). */
 @media (width < 600px) {
   .page {
     gap: 16px;

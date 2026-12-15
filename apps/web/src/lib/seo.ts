@@ -6,7 +6,7 @@ import type { Translator } from "../i18n/translator.ts";
 /** The fixed pages search engines index, as canonical paths; with the language pages (`learnPaths`), everything else is noindex or blocked. */
 export const INDEXED_PATHS = [
   "/",
-  "/play",
+  "/arcade",
   "/privacy",
   "/terms",
   "/credits",
@@ -37,9 +37,11 @@ export function seoCopy(
     cardAlt: t("seo.cardAlt", { game, languages }),
     descriptions: {
       "/": t("seo.homeDescription", { game, languages }),
-      "/play": t("seo.playDescription", {
+      "/arcade": t("seo.arcadeDescription", {
+        wordbies: t("wordbies.title"),
         typingRace: t("modes.typing-race"),
         listening: t("modes.listening"),
+        numbers: t("modes.numbers"),
         difficulties: DIFFICULTIES.length,
       }),
       "/privacy": t("seo.privacyDescription", { game }),

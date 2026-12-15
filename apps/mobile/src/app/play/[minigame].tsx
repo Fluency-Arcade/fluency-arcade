@@ -62,26 +62,37 @@ function PlayDuel({
   way: Direction | null;
 }) {
   const router = useRouter();
-  const { difficulty, direction } = useSettings();
-  const onBack = () => goBack(router, "/play");
+  const { difficulty, difficultyFor, direction } = useSettings();
+  const onBack = () => goBack(router, "/arcade");
   const pack = use(loadPack(packId));
   const speaks = useSpeaks(pack.meta.target.code);
 
   // A pack with nothing for this minigame to ask never deals a round, and
   // Listening needs a voice.
   if (!minigamesFor(pack, speaks).includes(minigameId)) {
-    return <Redirect href="/play" />;
+    return <Redirect href="/arcade" />;
   }
 
   if (minigameId === "typing-race") {
-    return <RaceScreen pack={pack} difficulty={difficulty} onBack={onBack} />;
+    return (
+      <RaceScreen
+        pack={pack}
+        difficulty={difficultyFor("typing-race")}
+        onBack={onBack}
+      />
+    );
   }
 
   return (
     <Duel
       pack={pack}
       minigameId={minigameId}
-      difficulty={difficulty}
+      // Listening on the ARCADE list plays its own difficulty; a practice duel the shared one.
+      difficulty={
+        minigameId === "listening" && practice == null
+          ? difficultyFor("listening")
+          : difficulty
+      }
       direction={way ?? direction}
       onBack={onBack}
       practice={practice}

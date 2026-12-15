@@ -1,0 +1,150 @@
+/*
+ * A game's settings under START (#823, round 64 look E, boards Ar64E*):
+ * pixel chips with an icon from the chip sheet (public/brand/arcade/
+ * chip-icons.png: eight 12×12 art-pixel icons in a row, dark over light),
+ * the value and dots for its steps.
+ */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(10px * var(--s));
+  justify-content: center;
+}
+
+.chip {
+  --focus-shadow: 4px;
+  --btn-shadow: 4px 4px 0 var(--ink);
+
+  display: flex;
+  gap: calc(10px * var(--s));
+  align-items: center;
+  height: calc(46px * var(--s));
+  padding: 0 calc(12px * var(--s)) 0 calc(10px * var(--s));
+  color: var(--ink);
+  background: var(--board);
+  border: 3px solid var(--ink);
+}
+
+.help {
+  justify-content: center;
+  width: calc(46px * var(--s));
+  padding: 0;
+}
+
+.icon {
+  --ip: calc(2px * var(--s));
+
+  flex: none;
+  width: calc(12 * var(--ip));
+  height: calc(12 * var(--ip));
+  image-rendering: pixelated;
+  background: url("/brand/arcade/chip-icons.png") no-repeat;
+  background-size: calc(96 * var(--ip)) calc(24 * var(--ip));
+}
+
+.iconBars {
+  background-position: 0 0;
+}
+
+.iconText {
+  background-position: calc(-12 * var(--ip)) 0;
+}
+
+.iconBook {
+  background-position: calc(-24 * var(--ip)) 0;
+}
+
+.iconSwap {
+  background-position: calc(-36 * var(--ip)) 0;
+}
+
+.iconHelp {
+  background-position: calc(-48 * var(--ip)) 0;
+}
+
+.value {
+  display: flex;
+  flex-direction: column;
+  gap: calc(5px * var(--s));
+  align-items: flex-start;
+  font-size: calc(14px * var(--s));
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+}
+
+.dots {
+  display: flex;
+  gap: 3px;
+}
+
+.dots b {
+  width: calc(5px * var(--s));
+  height: calc(5px * var(--s));
+  background: var(--line);
+}
+
+.dots .on {
+  background: var(--ink);
+}
+
+.hint {
+  padding: calc(4px * var(--s)) calc(10px * var(--s));
+  font-size: calc(12px * var(--s));
+  color: var(--board);
+  letter-spacing: calc(2px * var(--s));
+  background: var(--ink);
+}
+
+.touchHint {
+  display: none;
+}
+
+.howToDialog {
+  max-width: calc(640px * var(--s));
+}
+
+/* Touch screens have no number keys to point at. */
+@media (hover: none) {
+  .keysHint,
+  .keysOnly {
+    display: none;
+  }
+
+  .touchHint {
+    display: inline;
+  }
+}
+
+/* A phone: smaller chips, still one row when they fit. */
+@media (width < 600px) {
+  .chips {
+    gap: 6px;
+  }
+
+  .chip {
+    --btn-shadow: 3px 3px 0 var(--ink);
+
+    gap: 6px;
+    height: 44px;
+    padding: 0 8px;
+  }
+
+  .help {
+    width: 44px;
+  }
+
+  .icon {
+    --ip: 1.5px;
+  }
+
+  .value {
+    font-size: 12px;
+  }
+
+  .dots b {
+    width: 4px;
+    height: 4px;
+  }
+}

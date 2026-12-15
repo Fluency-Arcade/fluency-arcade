@@ -3,7 +3,6 @@ import type { Round } from "@fluency-arcade/core/game/types";
 import { useTranslations } from "next-intl";
 
 import { HowToStep, StageProgressVisual } from "@/components/HowToParts";
-import { wordBreakStyle } from "@/components/LangSpan";
 
 import type { ShowcaseProps } from "../../types";
 
@@ -32,30 +31,6 @@ function SampleTiles({
           {word}
         </span>
       ))}
-    </span>
-  );
-}
-
-export function SentenceBuildingPreview({ pack }: ShowcaseProps) {
-  const round = sampleSentenceRound(pack);
-  const { prompt } = round;
-
-  return (
-    <span className={tm.preview}>
-      <span
-        className={`${tm.pvPrompt} ${tm.pvSentence}`}
-        lang={prompt.lang}
-        dir={prompt.dir}
-        style={wordBreakStyle(prompt)}
-      >
-        {prompt.text}
-      </span>
-      <SampleTiles
-        round={round}
-        row={tm.pvTiles}
-        tile={tm.pvChip}
-        lit={tm.pvChipOn}
-      />
     </span>
   );
 }

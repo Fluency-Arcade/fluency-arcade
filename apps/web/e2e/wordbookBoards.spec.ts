@@ -32,7 +32,7 @@ test("a new account sees its first week and nothing to practise yet", async ({
   await expect(focus(page).getByText(en.wordbook.focus.nothing)).toBeVisible();
   await expect(
     focus(page).getByRole("link", { name: en.wordbook.play }),
-  ).toHaveAttribute("href", "/play");
+  ).toHaveAttribute("href", "/arcade");
 });
 
 test("trouble words list the items the account keeps missing, over all time", async ({

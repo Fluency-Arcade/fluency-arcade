@@ -2,6 +2,7 @@ import {
   waveOf,
   type WordbiesState,
 } from "@fluency-arcade/core/features/wordbies/wordbies";
+import type { ReactNode } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
@@ -10,13 +11,15 @@ import { Countdown } from "@/features/duel/Countdown";
 import { useAnnounce } from "@/lib/useAnnounce";
 import { BORDER, colors, fonts } from "@/theme/theme";
 
-/** Over the scene: START on the ready screen, then 3 · 2 · 1 · GO!, and the WAVE band as each wave after the first sets off (`Wd53AApp`). */
+/** Over the scene: START and `settings` (its chips) on the ready screen, then 3 · 2 · 1 · GO!, and the WAVE band as each wave after the first sets off (`Wd53AApp`). */
 export function WordbiesOverlay({
   state,
   onStart,
+  settings,
 }: {
   state: WordbiesState;
   onStart: () => void;
+  settings: ReactNode;
 }) {
   const t = useTranslations();
   const { phase, count, bandUntil } = state;
@@ -27,12 +30,15 @@ export function WordbiesOverlay({
       style={styles.overlay}
     >
       {phase === "idle" && (
-        <PixelButton
-          label={t("start")}
-          onPress={onStart}
-          style={styles.start}
-          labelStyle={styles.startLabel}
-        />
+        <>
+          <PixelButton
+            label={t("start")}
+            onPress={onStart}
+            style={styles.start}
+            labelStyle={styles.startLabel}
+          />
+          {settings}
+        </>
       )}
       {phase === "countdown" && <Countdown count={count} light />}
       {bandUntil !== null && <WaveBand wave={state.wave} />}
@@ -66,6 +72,7 @@ const styles = StyleSheet.create({
     zIndex: 4,
     alignItems: "center",
     justifyContent: "center",
+    gap: 14,
   },
   start: { minWidth: 180, minHeight: 60 },
   startLabel: { fontSize: 28, letterSpacing: 3 },

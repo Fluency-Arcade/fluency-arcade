@@ -60,12 +60,12 @@ describe("seoCopy", () => {
     assert.doesNotMatch(JSON.stringify(copy), /Word Duel/);
   });
 
-  it("names the Single player list's games", () => {
+  it("names the ARCADE page's games", () => {
     const copy = seoCopy("Pixel Quiz", languages, intl);
 
     assert.equal(
-      copy.descriptions["/play"],
-      `Play Avalanche run against the clock, or type the words you hear in Dance-off, at ${DIFFICULTIES.length} difficulty levels.`,
+      copy.descriptions["/arcade"],
+      `Wordbies, Avalanche run, Dance-off and Ticket office: four arcade games for your vocabulary, at ${DIFFICULTIES.length} difficulty levels.`,
     );
   });
 
@@ -95,12 +95,12 @@ describe("indexedMetadata", () => {
   const copy = seoCopy("Pixel Quiz", languages, intl);
 
   it("gives an area page its area name and canonical path, and the full title to previews", () => {
-    const meta = indexedMetadata(copy, "/play", "Single player");
+    const meta = indexedMetadata(copy, "/arcade", "Arcade");
 
-    assert.equal(meta.title, "Single player");
-    assert.deepEqual(meta.alternates, { canonical: "/play" });
-    assert.equal(meta.openGraph?.title, "Single player · Pixel Quiz");
-    assert.equal(meta.openGraph.url, "/play");
+    assert.equal(meta.title, "Arcade");
+    assert.deepEqual(meta.alternates, { canonical: "/arcade" });
+    assert.equal(meta.openGraph?.title, "Arcade · Pixel Quiz");
+    assert.equal(meta.openGraph.url, "/arcade");
   });
 
   it("gives / its whole title, untouched by the template", () => {

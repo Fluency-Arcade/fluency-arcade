@@ -3,7 +3,7 @@ import type {
   SledPose,
 } from "@fluency-arcade/core/game/minigames/typing-race/avalanche";
 import { useTranslations } from "next-intl";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 import a from "./avalanche.module.css";
 
@@ -45,12 +45,15 @@ export function AvalancheScene({
   steeper,
   popped,
   still,
+  children,
 }: {
   chase: Avalanche;
   pose: SledPose;
   steeper: number;
   popped: boolean;
   still: boolean;
+  /** Over the slope: the ready screen's START and settings. */
+  children?: ReactNode;
 }) {
   const t = useTranslations();
 
@@ -74,6 +77,7 @@ export function AvalancheScene({
         )}
         {popped && <span className={a.pop}>{t("race.caughtPop")}</span>}
       </div>
+      {children}
     </div>
   );
 }

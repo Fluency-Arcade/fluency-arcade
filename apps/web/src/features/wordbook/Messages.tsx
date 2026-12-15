@@ -49,7 +49,7 @@ export function Empty({ play }: { play: boolean }) {
   return (
     <Message title={t("wordbook.emptyTitle")} text={t("wordbook.emptyBody")}>
       {play && (
-        <Link href="/play" className={w.gold}>
+        <Link href="/arcade" className={w.gold}>
           {t("wordbook.play")}
         </Link>
       )}

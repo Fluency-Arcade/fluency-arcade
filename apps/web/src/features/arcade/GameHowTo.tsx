@@ -1,0 +1,112 @@
+"use client";
+
+import { RULES } from "@fluency-arcade/core/config/game";
+import type { Difficulty } from "@fluency-arcade/core/game/types";
+import type { LanguagePack } from "@fluency-arcade/core/packs/types";
+import { useTranslations } from "next-intl";
+import type { ReactNode } from "react";
+
+import { type AnyMinigame, isRoundMinigame } from "@/game/types";
+
+import { HowToStep } from "../../components/HowToParts";
+import { FindMyLevel } from "../level-check/FindMyLevel";
+import { useSoloSettings } from "./soloSettings";
+
+import tm from "../../components/title.module.css";
+
+/** A duel's rules, under every round minigame's own, by message key. */
+const SHARED_RULES = ["sharedRules.combo", "sharedRules.stages"] as const;
+
+/**
+ * HOW TO PLAY for an arcade game, in the dialog its ? chip opens (#823):
+ * its illustrated steps, its rules, and FIND MY LEVEL for an account in a
+ * game with a difficulty.
+ */
+export function MinigameHowTo({
+  minigame,
+  pack,
+  difficulty,
+  signedIn,
+}: {
+  minigame: AnyMinigame;
+  pack: LanguagePack;
+  difficulty: Difficulty;
+  signedIn: boolean;
+}) {
+  const t = useTranslations();
+  const { direction } = useSoloSettings();
+  const rule = t(`minigameInfo.${minigame.id}.rule`);
+  // Combos and stages are a duel's; a minigame with its own screen has neither.
+  const shared = isRoundMinigame(minigame) ? SHARED_RULES : [];
+  const rules = [
+    ...shared.map((key) =>
+      t(key, {
+        cap: RULES.comboCap,
+        hearts: RULES.startHearts,
+        step: RULES.fuseStepMs / 1000,
+      }),
+    ),
+    ...(rule ? [rule] : []),
+  ];
+
+  return (
+    <HowToBody
+      steps={<minigame.HowTo pack={pack} opts={{ direction, difficulty }} />}
+      rules={rules}
+      findMyLevel={
+        minigame.usesDifficulty && (
+          <FindMyLevel packId={pack.meta.id} signedIn={signedIn} />
+        )
+      }
+    />
+  );
+}
+
+/** Wordbies' HOW TO PLAY: its steps in words, its rule and FIND MY LEVEL. */
+export function WordbiesHowTo({
+  packId,
+  signedIn,
+}: {
+  packId: string;
+  signedIn: boolean;
+}) {
+  const t = useTranslations();
+
+  return (
+    <HowToBody
+      steps={[0, 1, 2].map((i) => (
+        <HowToStep
+          key={i}
+          n={i + 1}
+          visual={null}
+          text={t(`wordbies.howTo.steps.${i}`)}
+        />
+      ))}
+      rules={[t("wordbies.howTo.rule")]}
+      findMyLevel={<FindMyLevel packId={packId} signedIn={signedIn} />}
+    />
+  );
+}
+
+/** The steps, the rules under them and FIND MY LEVEL, in the dialog's ink colours (`tm.settings`). */
+function HowToBody({
+  steps,
+  rules,
+  findMyLevel,
+}: {
+  steps: ReactNode;
+  rules: readonly string[];
+  findMyLevel: ReactNode;
+}) {
+  return (
+    <div className={`${tm.settings} ${tm.howTo}`}>
+      <ol className={tm.steps}>{steps}</ol>
+      <ul className={tm.rules}>
+        {rules.map((r) => (
+          <li key={r}>{r}</li>
+        ))}
+      </ul>
+      {findMyLevel}
+    </div>
+  );
+}

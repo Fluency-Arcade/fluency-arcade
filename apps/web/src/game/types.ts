@@ -45,7 +45,7 @@ export interface PlayAreaProps {
   onSpoken: () => void;
   /** An arcade game's ready screen, drawn in its scene: START pressed. */
   onStart: () => void;
-  /** An arcade game's ready screen: shown over START (Listening's text switch). */
+  /** An arcade game's ready screen: its settings under START (`ReadyChips`); none in a practice duel or the daily challenge. */
   ready?: ReactNode;
 }
 
@@ -117,7 +117,7 @@ interface Practised {
   ) => string[];
 }
 
-/** What every minigame has, whatever it plays: its card, settings and how-to. */
+/** What every minigame has, whatever it plays: its settings and how-to. */
 interface MinigameBasics<Id extends MinigameId> {
   id: Id;
   /** Whether the base/target direction toggle applies. Keep in step with `FIXED_DIRECTION_MINIGAMES` in `minigames/ids.ts`. */
@@ -128,8 +128,6 @@ interface MinigameBasics<Id extends MinigameId> {
   typesAnswers?: true;
   /** Whether the pack has anything for this minigame to ask; its card hides otherwise. */
   hasContent: (pack: LanguagePack) => boolean;
-  /** Static picture of a round, shown on its minigame card and the hub. */
-  Preview: ComponentType<ShowcaseProps>;
   /** The three illustrated steps in the how-to panel. */
   HowTo: ComponentType<ShowcaseProps>;
 }
@@ -148,6 +146,8 @@ export interface MinigameScreenProps {
   onMenu: () => void;
   /** Opens the sign-in dialog for a guest's coach tip. */
   onOpenSignIn: () => void;
+  /** Its settings under START on the ready screen (`ReadyChips`). */
+  settings: ReactNode;
 }
 
 /**

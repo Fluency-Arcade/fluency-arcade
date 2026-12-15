@@ -1,5 +1,4 @@
 import type { DailyStatus } from "@fluency-arcade/core/features/daily/daily";
-import type { Direction } from "@fluency-arcade/core/game/types";
 import { getPackShell, loadScenes } from "@fluency-arcade/core/packs/index";
 import { cacheLife } from "next/cache";
 
@@ -10,9 +9,7 @@ import { getCurrentUser } from "../../../../server/data/user";
 import { loadHubTip } from "../../../coach/server/data/coach";
 import { loadDailyStatus } from "../../../daily/server/data/daily";
 import { readChosenPack } from "../../../language/server/chosenPack";
-import { loadStoryProgress } from "../../../story/server/data/storyProgress";
 import type { StoryHub } from "../../../story/StoryHubCard";
-import { loadStudyShelf } from "../../../study/server/data/studyShelf";
 
 import "server-only";
 
@@ -20,8 +17,6 @@ import "server-only";
 export type HubData = {
   /** Null for a guest, who has no streak (ADR 0008). */
   daily: DailyStatus | null;
-  /** The due cards in each direction, for the STUDY card's line (#764); null for a guest. */
-  studyDue: Record<Direction, number> | null;
   /** Story mode's card (#594); null for a pack without scenes. */
   story: StoryHub | null;
   tip: CoachTip;
@@ -52,39 +47,21 @@ export async function loadHub(): Promise<HubData> {
   ]);
   const packId = shownPackId(chosen);
   const userId = user?.id ?? null;
-  const [daily, shelf, tip, now, story] = await Promise.all([
+  const [daily, tip, now, story] = await Promise.all([
     userId ? loadDailyStatus(userId, packId) : null,
-    userId ? loadStudyShelf(packId) : null,
     loadHubTip(userId, packId),
     readNow(),
-    loadStoryHub(userId, packId),
+    loadStoryHub(packId),
   ]);
-  const studyDue = shelf && {
-    toTarget: shelf.due.toTarget.due.length,
-    toBase: shelf.due.toBase.due.length,
-  };
 
-  return { daily, studyDue, story, tip, now };
+  return { daily, story, tip, now };
 }
 
-/** STORY's line: how many of the pack's scenes the account has cleared; null for a pack without scenes. */
-async function loadStoryHub(
-  userId: string | null,
-  packId: string,
-): Promise<StoryHub | null> {
+/** STORY's card: the voice its scenes are said in; null for a pack without scenes. */
+async function loadStoryHub(packId: string): Promise<StoryHub | null> {
   const scenes = await loadScenes(packId);
 
-  if (scenes.length === 0) {
-    return null;
-  }
-
-  const progress = userId
-    ? await loadStoryProgress(userId, packId, scenes)
-    : null;
-
-  return {
-    lang: getPackShell(packId).meta.target.code,
-    scenes: scenes.length,
-    cleared: progress && Object.keys(progress).length,
-  };
+  return scenes.length === 0
+    ? null
+    : { lang: getPackShell(packId).meta.target.code };
 }

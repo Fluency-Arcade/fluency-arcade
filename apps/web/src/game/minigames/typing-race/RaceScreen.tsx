@@ -14,7 +14,7 @@ import { avalancheView } from "./avalancheView";
 import { RaceBoard } from "./RaceBoard";
 import { RaceGameOver } from "./RaceGameOver";
 import { RaceHud } from "./RaceHud";
-import { RaceReady } from "./RaceReady";
+import { RaceGhost, RaceReady } from "./RaceReady";
 import { raceTextSetting } from "./raceTextSetting";
 import { useRace } from "./useRace";
 import { useRaceSounds } from "./useRaceSounds";
@@ -39,6 +39,7 @@ export function RaceScreen({
   account,
   onMenu,
   onOpenSignIn,
+  settings,
 }: MinigameScreenProps) {
   const text = raceTextSetting.useValue();
   const { state, now, secondsLeft, start, type, enter } = useRace(
@@ -69,15 +70,15 @@ export function RaceScreen({
         {phase !== "gameOver" && (
           <>
             <RaceHud state={state} secondsLeft={secondsLeft} />
-            <AvalancheScene {...avalanche} still={phase !== "playing"} />
+            <AvalancheScene {...avalanche} still={phase !== "playing"}>
+              {phase === "idle" && (
+                <RaceReady settings={settings} onStart={tip.onStart} />
+              )}
+            </AvalancheScene>
           </>
         )}
         {phase === "idle" ? (
-          <RaceReady
-            text={text}
-            onText={raceTextSetting.set}
-            onStart={tip.onStart}
-          />
+          <RaceGhost sentences={text === "sentences"} />
         ) : phase === "gameOver" ? (
           <RaceGameOver
             state={state}

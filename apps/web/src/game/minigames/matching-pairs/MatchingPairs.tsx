@@ -4,10 +4,7 @@ import { practiceWords } from "@fluency-arcade/core/game/minigames/word-strike/w
 
 import type { Minigame } from "../../types";
 import { MatchingPairsControls } from "./MatchingPairsControls";
-import {
-  MatchingPairsHowTo,
-  MatchingPairsPreview,
-} from "./MatchingPairsShowcase";
+import { MatchingPairsHowTo } from "./MatchingPairsShowcase";
 
 export const matchingPairs: Minigame = {
   ...matchingPairsRules,
@@ -17,6 +14,5 @@ export const matchingPairs: Minigame = {
   practiceItems: (pack, missedItemIds) =>
     practiceWords(pack, missedItemIds).map((w) => w.id),
   Controls: MatchingPairsControls,
-  Preview: MatchingPairsPreview,
   HowTo: MatchingPairsHowTo,
 };

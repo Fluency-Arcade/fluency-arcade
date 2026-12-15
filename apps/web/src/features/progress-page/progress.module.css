@@ -3,7 +3,7 @@
  * Pg53DCover): the pack and the window switch over four white chart cards
  * on the grid, two by two on a desktop and tablet, stacked on a phone.
  * Pixel rules: 4px borders, square corners, unblurred shadows, no motion.
- * Breakpoints from src/config/layout.ts.
+ * Breakpoints from the layouts in globals.css.
  */
 
 .body {

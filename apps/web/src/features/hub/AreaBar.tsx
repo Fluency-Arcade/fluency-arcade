@@ -9,10 +9,9 @@ import { TopBar } from "../../components/TopBar";
 
 import n from "../../components/nav.module.css";
 
-type Area = "singlePlayer" | "single";
-/** A screen under the shared top bar: an area or a doors page (`singlePlayer` is the Single player doors page, `single` the minigames area it opens), study mode (the hub's Study card), story mode's scene list, the Wordbook and its Progress page, the account page, or a legal page (Credits among them). */
+/** A screen under the shared top bar: the ARCADE page, study mode (the hub's Study card), story mode's scene list, the Wordbook and its Progress page, the account page, or a legal page (Credits among them). */
 export type BarScreen =
-  | Area
+  | "arcade"
   | "study"
   | "story"
   | "wordbook"
@@ -25,8 +24,7 @@ export type BarScreen =
 /** Each screen's title and title strip colour. */
 function screens(t: Translator) {
   return {
-    singlePlayer: { name: t("nav.single"), strip: n.areaSingle },
-    single: { name: t("nav.single"), strip: n.areaSingle },
+    arcade: { name: t("nav.arcade"), strip: n.areaArcade },
     study: { name: t("study.title"), strip: n.areaStudy },
     story: { name: t("story.title"), strip: n.areaStory },
     wordbook: { name: t("wordbook.title"), strip: n.areaStudy },
@@ -56,9 +54,8 @@ function screens(t: Translator) {
 /**
  * An area screen's top bar (board LayoutSet): BACK (`<` alone on a phone),
  * the screen's title strip in its colour beside it, the sound button and
- * the account. BACK goes to the hub, or to the doors page that opens the
- * screen: Single player's for the minigames area, the Wordbook for its
- * Progress page; a story mode `scene`'s page names its scene in the strip,
+ * the account. BACK goes to the hub, or to the screen that opens this
+ * one: the Wordbook for its Progress page; a story mode `scene`'s page names its scene in the strip,
  * and it or study mode opened from a scene goes back where `scene` says (a
  * scene page's fallback holds BACK inert, `back` null). Escape goes back too, unless a menu or dialog is open (it
  * closes that instead) or the player is typing.
@@ -77,13 +74,7 @@ export async function AreaBar({
   const t = await getTranslations();
   const shown = screens(t)[screen];
   const { name, strip } = scene?.name ? { ...shown, name: scene.name } : shown;
-  const back = scene
-    ? scene.back
-    : screen === "single"
-      ? "/single-player"
-      : screen === "progress"
-        ? "/wordbook"
-        : "/";
+  const back = scene ? scene.back : screen === "progress" ? "/wordbook" : "/";
 
   return (
     <TopBar

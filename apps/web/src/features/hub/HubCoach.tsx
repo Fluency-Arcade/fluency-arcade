@@ -6,9 +6,8 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useLayoutEffect, useState } from "react";
 
+import { useSoloSettings } from "@/features/arcade/soloSettings";
 import type { CoachTip } from "@/features/coach/coachTip";
-import { showMinigame } from "@/features/single-player/minigameLink";
-import { useSoloSettings } from "@/features/single-player/soloSettings";
 import type { Translator } from "@/i18n/translator";
 
 import { useMenuScreen } from "../../components/MenuScreen";
@@ -68,14 +67,11 @@ function tipAction(
     case "streak":
       return link("/daily", t("coach.playDaily"));
     case "untried":
-      return link("/play", t("coach.tryIt"), () =>
-        showMinigame(tip.minigameId),
-      );
+      return link(`/play?game=${tip.minigameId}`, t("coach.tryIt"));
     // Word Strike with the weaker direction chosen, as the player's own setting.
     case "direction":
-      return link("/play", t("coach.play"), () => {
+      return link("/play?game=word-strike", t("coach.play"), () => {
         on.direction(tip.weaker);
-        showMinigame("word-strike");
       });
     // A celebration: nothing to press.
     case "gotDown":
@@ -85,7 +81,7 @@ function tipAction(
     case "slow":
     case "best":
     case "nudge":
-      return link("/play", t("coach.play"));
+      return link("/arcade", t("coach.play"));
   }
 }
 

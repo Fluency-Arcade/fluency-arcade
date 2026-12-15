@@ -112,6 +112,7 @@ export function WordbiesGameOver({
         coach={null}
         nudge={
           <LevelNudge
+            game="wordbies"
             rounds={state.rounds.length}
             right={state.rounds.length - missesOf(state.rounds).length}
           />

@@ -39,7 +39,7 @@ export function DuelPlay({
   onStart: () => void;
   onSubmit: (answer: string, itemId?: string) => void;
   onSpoken: () => void;
-  /** Shown over START on the ready screen: Listening's text switch. */
+  /** Under START on an arcade game's ready screen: its settings. */
   ready: ReactNode;
   onMenu: () => void;
   onOpenSignIn?: () => void;

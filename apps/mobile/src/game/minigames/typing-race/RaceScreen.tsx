@@ -7,10 +7,10 @@ import { useTranslations } from "use-intl";
 
 import { Screen } from "@/components/Screen";
 import { PixelButton } from "@/components/ui/PixelButton";
+import { RaceChips } from "@/features/arcade/GameChips";
 import { DuelFrame } from "@/features/duel/DuelFrame";
 import { FuseBar } from "@/features/duel/FuseBar";
 import { useSettings } from "@/features/settings/SettingsProvider";
-import { TextSwitch } from "@/game/minigames/shared/TextSwitch";
 
 import { RaceBoard } from "./RaceBoard";
 import { RaceGameOver } from "./RaceGameOver";
@@ -19,8 +19,8 @@ import { useRace } from "./useRace";
 import { useRaceSounds } from "./useRaceSounds";
 
 /**
- * A Typing race run in the duel frame: the HUD and the time bar, then the
- * WORDS / SENTENCES switch over START, the page of text, or game over. The
+ * A Typing race run in the duel frame: the HUD and the time bar, then
+ * START over its settings chips, the page of text, or game over. The
  * run counts in the account's word history and best scores.
  */
 export function RaceScreen({
@@ -33,7 +33,7 @@ export function RaceScreen({
   onBack: () => void;
 }) {
   const t = useTranslations();
-  const { raceText, setRaceText } = useSettings();
+  const { raceText } = useSettings();
   const { state, secondsLeft, start, type, enter } = useRace(
     pack,
     difficulty,
@@ -58,17 +58,13 @@ export function RaceScreen({
         </View>
         {phase === "idle" ? (
           <View style={styles.ready}>
-            <TextSwitch
-              label={t("race.textLabel")}
-              value={raceText}
-              onChange={setRaceText}
-            />
             <PixelButton
               label={t("start")}
               onPress={start}
               style={styles.start}
               labelStyle={styles.startLabel}
             />
+            <RaceChips />
           </View>
         ) : phase === "gameOver" ? (
           <RaceGameOver state={state} pack={pack} onStart={start} />
@@ -92,7 +88,7 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-    gap: 28,
+    gap: 22,
     paddingHorizontal: 16,
   },
   // Not full-width: the button is as wide as its word needs.

@@ -37,9 +37,9 @@ export function LevelBar({
       <div className={n.barLead}>
         {place === "retake" && (
           <>
-            <EscapeBack href="/play" />
+            <EscapeBack href="/arcade" />
             <Link
-              href="/play"
+              href="/arcade"
               className={n.back}
               aria-label={t("nav.backAria")}
             >

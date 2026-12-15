@@ -31,8 +31,8 @@ type KeyPress = Pick<
 >;
 
 /**
- * The number key pressed, 1 to `count`, for picking an answer option or a
- * Single player card; undefined for any other key. A number with Alt, Ctrl
+ * The number key pressed, 1 to `count`, for picking an answer option, an
+ * ARCADE card or a settings chip; undefined for any other key. A number with Alt, Ctrl
  * or Meta held belongs to the browser (Cmd+1 switches tabs), and a held
  * key's repeats would pick again.
  */

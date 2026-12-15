@@ -27,6 +27,12 @@
   background: var(--strip);
 }
 
+/* Before the first round: the round's controls already in the strip, greyed
+   out (round 64 way 1), so nothing moves on START. */
+.floorReady :is(.replay, .slower, .field, .enter, .note) {
+  opacity: 0.45;
+}
+
 /* Game over: the short picture over the panel, as wide as the floor. */
 .floorOver {
   flex: none;
@@ -298,6 +304,25 @@
   gap: calc(16px * var(--s));
   align-items: center;
   justify-content: center;
+}
+
+/* START and the settings sit high, under the disco ball, clear of Stik and Boom (Ar64W1ReadyDanceDesk). */
+.readyOverlay {
+  justify-content: flex-start;
+  padding-top: calc(36px * var(--s));
+  container: ready / size;
+}
+
+/* A phone's ball is smaller: START comes up under it. */
+@media (width <= 520px) {
+  .readyOverlay {
+    padding-top: 16px;
+  }
+
+  /* The ready screen's "Type what you hear" fits the phone's box (Ar64W1ReadyDancePhone). */
+  .input::placeholder {
+    font-size: 0.75em;
+  }
 }
 
 /* ---------- The controls strip ---------- */

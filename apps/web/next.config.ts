@@ -18,8 +18,17 @@ const nextConfig: NextConfig = {
         "/arena",
         "/arena/:path*",
       ].map((source) => ({ source, destination: "/", permanent: true })),
-      // Gauntlet and its leaderboards were removed (#767): old leaderboard links land on Single player.
-      { source: "/leaderboard", destination: "/play", permanent: true },
+      // Gauntlet and its leaderboards were removed (#767): old leaderboard links land on the ARCADE page.
+      { source: "/leaderboard", destination: "/arcade", permanent: true },
+      // Single player became ARCADE (#823): its doors page moved, and the minigame list at `/play` went.
+      // `/play?game=` is still the game runner, which a game's card and the practice links open.
+      { source: "/single-player", destination: "/arcade", permanent: true },
+      {
+        source: "/play",
+        missing: [{ type: "query", key: "game" }],
+        destination: "/arcade",
+        permanent: true,
+      },
     ];
   },
 };

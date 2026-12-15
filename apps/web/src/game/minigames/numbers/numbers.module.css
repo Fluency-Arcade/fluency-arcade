@@ -94,47 +94,17 @@
   box-shadow: 4px 4px 0 var(--rival-ink);
 }
 
-/* The card's preview and the how-to's step: a speaker over 03:45 in boxes. */
-.pvSpeaker {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: min(calc(80px * var(--s)), 34cqh);
-  height: min(calc(80px * var(--s)), 34cqh);
-  color: var(--ink);
-  background: var(--board);
-  border: var(--border);
-}
-
-.pvSpeakerIcon {
-  width: 58%;
-  height: 58%;
-}
-
-.pvBoxes,
+/* The how-to's step: 03:45 in boxes. */
 .stepBoxes {
   display: flex;
-  gap: calc(4px * var(--s));
+  gap: calc(2px * var(--s));
   align-items: center;
   font-family: var(--font-ui);
+  font-size: calc(10px * var(--s));
   font-weight: 700;
   color: var(--ink);
 }
 
-.pvBoxes {
-  font-size: min(calc(26px * var(--s)), 14cqh);
-}
-
-.stepBoxes {
-  gap: calc(2px * var(--s));
-  font-size: calc(10px * var(--s));
-}
-
-.stepBoxes > span {
-  border-width: 2px;
-}
-
-.pvBoxes > span,
 .stepBoxes > span {
   display: flex;
   align-items: center;
@@ -142,7 +112,7 @@
   width: 1.4em;
   height: 1.8em;
   background: var(--board);
-  border: 3px solid var(--ink);
+  border: 2px solid var(--ink);
 }
 
 .stepSpeaker {

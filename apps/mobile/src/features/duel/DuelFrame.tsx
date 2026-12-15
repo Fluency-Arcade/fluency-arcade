@@ -24,7 +24,7 @@ const CHEVRON = [
 ] as const;
 
 /**
- * The frame every game plays in: BACK to the Single player area and the
+ * The frame every game plays in: BACK to the ARCADE list and the
  * sound button in the bar above the board, both frameless lilac glyphs
  * (round 54, option A's, as the app duel board draws BACK: the `<` alone), and the game's name on a plate set into the board's top edge. The
  * board shrinks to stay above the keyboard. `backLabel` names where BACK

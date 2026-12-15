@@ -8,8 +8,8 @@ import { expectHydrated } from "./fixtures/hydration";
 /** Another pack than the guest fixture's. */
 const OTHER = "fr-en";
 
-const single = (page: Page) =>
-  page.getByRole("link", { name: new RegExp(en.nav.single) });
+const arcade = (page: Page) =>
+  page.getByRole("link", { name: new RegExp(en.nav.arcade) });
 
 async function openLanguageStep(page: Page) {
   const logo = page.getByRole("link", { name: /choose another language/ });
@@ -29,7 +29,7 @@ test("the same language keeps the cached hub; another opens the new pack", async
   page,
 }) => {
   await page.goto("/");
-  await expectHydrated(single(page));
+  await expectHydrated(arcade(page));
   await openLanguageStep(page);
   const continueButton = page.getByRole("button", { name: en.nav.continue });
 
@@ -51,7 +51,7 @@ test("the same language keeps the cached hub; another opens the new pack", async
   });
   await continueButton.click();
   await expect(page).toHaveURL("/");
-  await expect(single(page)).toBeVisible();
+  await expect(arcade(page)).toBeVisible();
   expect(hubLoads).toEqual([]);
 
   await openLanguageStep(page);
@@ -66,5 +66,5 @@ test("the same language keeps the cached hub; another opens the new pack", async
     `${PACK_COOKIE}=${OTHER}`,
   );
   await expect(page).toHaveURL("/");
-  await expect(single(page)).toBeVisible();
+  await expect(arcade(page)).toBeVisible();
 });

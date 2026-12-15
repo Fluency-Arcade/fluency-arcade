@@ -43,7 +43,7 @@ export function FocusBoard({
       ) : (
         <>
           <p className={b.text}>{t("wordbook.focus.nothing")}</p>
-          <Link href="/play" className={`${w.gold} ${b.action}`}>
+          <Link href="/arcade" className={`${w.gold} ${b.action}`}>
             {t("wordbook.play")}
           </Link>
         </>

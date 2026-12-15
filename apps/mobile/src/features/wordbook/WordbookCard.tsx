@@ -15,7 +15,6 @@ export function WordbookCard() {
     <HubCard
       icon={<BookArt px={6} color={colors.player} />}
       name={t("wordbook.title")}
-      line={t("nav.wordbookLine")}
       edge={colors.player}
       onPress={() => router.push("/wordbook")}
     />
