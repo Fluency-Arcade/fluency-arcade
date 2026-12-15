@@ -58,6 +58,7 @@ export function ItemCount({
   return (
     <span
       className={q.count}
+      role="img"
       aria-label={t("daily.itemAria", { n: number, total })}
     >
       {t("daily.itemCount", { n: number, total })}

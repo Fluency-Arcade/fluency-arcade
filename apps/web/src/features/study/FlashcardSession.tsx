@@ -121,7 +121,11 @@ function SessionBar({
       title={<h1 className={`${n.areaTitle} ${n.areaStudy}`}>{title}</h1>}
       status={
         count && (
-          <span className={c.count} aria-label={t("study.countAria", count)}>
+          <span
+            className={c.count}
+            role="img"
+            aria-label={t("study.countAria", count)}
+          >
             {t("study.count", count)}
           </span>
         )

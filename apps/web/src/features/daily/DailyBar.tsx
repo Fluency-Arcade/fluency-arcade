@@ -31,6 +31,7 @@ export function DailyBar({ streak }: { streak: number | null }) {
       status={
         <span
           className={`${l.streak} ${streak == null ? l.waiting : ""}`}
+          role={streak == null ? undefined : "img"}
           aria-label={
             streak == null
               ? undefined
