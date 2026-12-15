@@ -516,6 +516,15 @@ button.say:hover:not([aria-disabled="true"]) {
   padding: calc(10px * var(--t)) calc(20px * var(--t)) calc(14px * var(--t));
 }
 
+/* PICK (#839): the four answers in the boxes' place, in the ticket's size. */
+.picks {
+  min-width: calc(380px * var(--t));
+}
+
+.picks button {
+  font-family: var(--font-ui);
+}
+
 .ticketAsk {
   font-size: calc(17px * var(--t));
   font-weight: 700;
@@ -619,6 +628,10 @@ button.say:hover:not([aria-disabled="true"]) {
     --t: calc(0.72 * var(--s));
 
     padding-inline: 4px;
+  }
+
+  .picks {
+    min-width: 0;
   }
 }
 

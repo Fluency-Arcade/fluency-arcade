@@ -5,7 +5,10 @@ import type { Outcome, Phase, Round } from "@fluency-arcade/core/game/types";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
+import { ChoiceRow } from "../shared/ChoiceControls";
 import { AnswerBoxes, Cells } from "./AnswerBoxes";
+
+import g from "@/features/duel/game.module.css";
 
 import styles from "./ticketOffice.module.css";
 
@@ -64,7 +67,8 @@ export function BlankTicket() {
 
 /**
  * The round's ticket (round 63, `Tk63Tickets`): the stub shows the kind and
- * the ticket's number, the line the question, then the answer boxes. A right
+ * the ticket's number, the line the question, then the answer boxes, or
+ * with PICK four answers (#839). A right
  * answer prints it PAID and lifts it to the traveller; a miss makes it VOID,
  * with what it was under it.
  */
@@ -99,13 +103,26 @@ export function Ticket({
         ask={t(`numbers.asks.${kind}`)}
         className={result === "paid" ? styles.lift : ""}
       >
-        <AnswerBoxes
-          round={round}
-          roundNo={roundNo}
-          phase={phase}
-          outcome={outcome}
-          onSubmit={onSubmit}
-        />
+        {round.options ? (
+          // PICK (#839): four answers of the round's kind, by tap or keys 1 to 4.
+          <div role="group" aria-label={t(`numbers.answerLabel.${kind}`)}>
+            <ChoiceRow
+              round={round}
+              phase={phase}
+              outcome={outcome}
+              onSubmit={onSubmit}
+              className={`${g.choiceRow} ${g.choiceRowFour} ${styles.picks}`}
+            />
+          </div>
+        ) : (
+          <AnswerBoxes
+            round={round}
+            roundNo={roundNo}
+            phase={phase}
+            outcome={outcome}
+            onSubmit={onSubmit}
+          />
+        )}
         {/* The screen-reader line under the boxes says the outcome. */}
         {result && (
           <span
