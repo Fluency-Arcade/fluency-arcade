@@ -136,7 +136,6 @@
 .target {
   font-size: calc(26px * var(--s));
   line-height: 1.15;
-  word-break: keep-all;
 }
 
 .meaning {

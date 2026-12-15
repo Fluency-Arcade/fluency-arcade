@@ -8,7 +8,7 @@ import type { PackShell } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 
 import { SpeakerIcon } from "../../components/icons/SpeakerIcon";
-import { LangSpan } from "../../components/LangSpan";
+import { LangSpan, wordBreakStyle } from "../../components/LangSpan";
 import { Button } from "../../components/ui/Button";
 
 import l from "./dailyLearn.module.css";
@@ -32,6 +32,7 @@ export function DailyItemRow({
 }) {
   const t = useTranslations();
   const { target, base } = pack.meta;
+  const said = targetText(target, item);
 
   return (
     <li className={`${l.row} ${saying ? l.rowSaying : ""}`}>
@@ -47,7 +48,7 @@ export function DailyItemRow({
         </Button>
       )}
       <span className={l.words}>
-        <LangSpan t={targetText(target, item)} className={l.target} />
+        <LangSpan t={said} className={l.target} style={wordBreakStyle(said)} />
         <LangSpan t={langText(base, mainMeaning(item))} className={l.meaning} />
       </span>
       <span className={l.tag}>{t(`daily.kind.${item.kind}`)}</span>

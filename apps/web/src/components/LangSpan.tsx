@@ -32,12 +32,14 @@ export function WordWithReading({
 export function LangSpan({
   t,
   className,
+  style,
 }: {
   t: LangText;
   className?: string;
+  style?: CSSProperties;
 }) {
   return (
-    <span lang={t.lang} dir={t.dir} className={className}>
+    <span lang={t.lang} dir={t.dir} className={className} style={style}>
       <WordWithReading text={t.text} reading={t.reading} />
     </span>
   );
