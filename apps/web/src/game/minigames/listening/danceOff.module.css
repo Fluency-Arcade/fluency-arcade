@@ -1,22 +1,21 @@
 /*
  * Dance-off, Listening's arcade look (round 62, option A, boards Dn62F*):
  * the disco floor over the controls strip. --art is one art pixel of the
- * sprites and the scene: four screen pixels on a desktop, three on a
- * tablet, two on a phone. Everything on the floor moves in steps.
+ * sprites and the scene. On a desktop or tablet it is sized from the room
+ * the floor has, so the whole picture shows as the board draws it (at most
+ * four screen pixels, and never narrower than the floor); on a phone it is
+ * two. Everything on the floor moves in steps.
  */
 .floor {
-  --art: 4px;
   --strip-pad: calc(28px * var(--s));
+
+  /* The strip under the picture: REPLAY's row, its margin and the note. */
+  --controls: calc(150px * var(--s));
 
   display: grid;
   flex: 1;
-
-  /* The floor gives way first on a short screen (a phone's keyboard open), down to half its height. */
   grid-template:
-    "scene scene scene scene scene scene" minmax(
-      calc(60 * var(--art)),
-      calc(120 * var(--art))
-    )
+    "scene scene scene scene scene scene" auto
     ". replay slower field enter ." auto
     ". note note note note ." auto
     / var(--strip-pad) auto auto minmax(0, 1fr) auto var(--strip-pad);
@@ -24,21 +23,27 @@
   align-content: start;
   min-height: 0;
   padding-block-end: calc(14px * var(--s));
+  container-type: size;
   background: var(--strip);
 }
 
-/* Game over: the short picture over the panel. */
+/* Game over: the short picture over the panel, as wide as the floor. */
 .floorOver {
   flex: none;
-  grid-template-rows: calc(60 * var(--art));
   padding-block-end: 0;
+  container-type: inline-size;
 }
 
 /* ---------- The scene ---------- */
 
 .scene {
+  --art: max(100cqw / 384, min(4px, (100cqh - var(--controls)) / 120));
+
   position: relative;
   grid-area: scene;
+
+  /* A screen too wide for its height crops the picture's top, never the floor. */
+  height: min(calc(120 * var(--art)), 100cqh - var(--controls));
   overflow: hidden;
   image-rendering: pixelated;
   background: url("/brand/dance-off/disco.png") no-repeat center bottom;
@@ -48,6 +53,9 @@
 
 /* Game over's picture: the floor's lower half, the two still dancing. */
 .sceneOver {
+  --art: min(4px, 100cqw / 384);
+
+  height: calc(60 * var(--art));
   border-block-end: none;
 }
 
@@ -426,20 +434,31 @@
 
 /* ---------- Smaller screens ---------- */
 
-@media (width < 1200px) {
-  .floor {
-    --art: 3px;
-  }
-}
-
 /* Phones: REPLAY and SLOWER stack their icon over the label, and the board's sizes are plain px. */
 @media (width < 600px) {
+  /* The strip ends under the note, as the board's does; the floor gives way first on a short screen (the keyboard open), down to half its height. */
   .floor {
-    --art: 2px;
     --strip-pad: 10px;
 
+    flex: 0 1 auto;
+    grid-template-rows: minmax(120px, 240px) auto auto;
     column-gap: 8px;
     padding-block-end: 10px;
+    container-type: normal;
+  }
+
+  .floorOver {
+    grid-template-rows: auto;
+  }
+
+  .scene {
+    --art: 2px;
+
+    height: auto;
+  }
+
+  .sceneOver {
+    height: calc(60 * var(--art));
   }
 
   .chip {
