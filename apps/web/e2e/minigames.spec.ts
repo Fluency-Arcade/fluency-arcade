@@ -209,6 +209,11 @@ test("Listening's SENTENCES says a sentence, again slower, and is remembered", a
     .getByRole("radiogroup", { name: en.listening.textLabel })
     .getByRole("radio", { name: en.race.texts.sentences });
 
+  // A steady draw that says "¿Dónde está la llave?" first, so there is
+  // punctuation you can't hear to leave out.
+  await page.addInitScript(() => {
+    Math.random = () => 0.019;
+  });
   await openCard(page, en.modes.listening, en.title.play);
   await expectHydrated(sentences);
   await sentences.click();
@@ -216,7 +221,7 @@ test("Listening's SENTENCES says a sentence, again slower, and is remembered", a
   await expect(listeningBox(page)).toBeEditable();
   const said = await lastSaid(page);
 
-  expect(said).toContain(" ");
+  expect(said).toBe("¿Dónde está la llave?");
   await page.getByRole("button", { name: en.listening.slowerAria }).click();
   await expect
     .poll(() =>
@@ -229,8 +234,12 @@ test("Listening's SENTENCES says a sentence, again slower, and is remembered", a
     .toBe(LISTENING.slowerRate);
   await expect.poll(() => lastSaid(page)).toBe(said);
 
-  // Typed with its spaces and full stops left out: still right.
-  await answerListening(page, (sentence) => sentence.replace(/[\s.]/g, ""));
+  // Typed without its spaces and the punctuation you can't hear (¿ ? , and
+  // the rest), as the note under the box says: still right.
+  await expect(page.getByText(en.listening.spacingNote)).toBeVisible();
+  await answerListening(page, (sentence) =>
+    sentence.replace(/[\s.?¿!¡,;:…«»"“”]/g, ""),
+  );
   await finish(page);
 
   // Remembered in this browser: a fresh visit opens Listening on SENTENCES.

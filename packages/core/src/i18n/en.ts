@@ -178,7 +178,7 @@ export const en = {
       "Hear a word or a sentence in {language} and pick what it means from four choices. Needs sound.",
     answerLabel: "Type what you hear",
     /** The small line under the answer box. */
-    spacingNote: "Spaces and full stops don't count",
+    spacingNote: "Spaces and punctuation don't count",
   },
   /** Numbers: a time, a date, a sum, a price or a count heard and typed in digits. */
   numbers: {
@@ -534,7 +534,7 @@ export const en = {
         "Type what you hear and press ENTER",
         "A right answer fills the stage bar. Wrong or too slow breaks a heart",
       ],
-      rule: "Press REPLAY to hear it again and SLOWER to hear it slower. While the box is empty, Space says it again, and S says it slower where S isn't a letter you type. Spaces and full stops don't count. Your time starts once it has been spoken.",
+      rule: "Press REPLAY to hear it again and SLOWER to hear it slower. While the box is empty, Space says it again, and S says it slower where S isn't a letter you type. Spaces and punctuation don't count. Your time starts once it has been spoken.",
     },
     numbers: {
       description:

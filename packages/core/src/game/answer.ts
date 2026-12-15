@@ -1,4 +1,7 @@
-import { withoutSpacing } from "../features/story/lineAnswer.ts";
+import {
+  withoutSpacing,
+  withoutUnheard,
+} from "../features/story/lineAnswer.ts";
 import { isAcceptedAnswer } from "../lib/matching.ts";
 import type { LanguagePack } from "../packs/types.ts";
 import type { DuelAction } from "./duel.ts";
@@ -10,7 +13,8 @@ import type { Round, RoundRules } from "./types.ts";
  * right option exactly, the one its tile marks right: the pack's loose
  * matching forgives typing, and Gap Guard's options often differ only by an
  * accent. Anything typed or built is matched by the pack's settings; a
- * story line typed at Hard leaves out its spaces and full stops first.
+ * story line typed at Hard leaves out its spaces and full stops first, and a
+ * Listening answer the punctuation you can't hear as well.
  */
 export function isRightAnswer(
   pack: LanguagePack,
@@ -21,10 +25,13 @@ export function isRightAnswer(
     return given === round.reveal.text;
   }
 
-  if (round.ignoresSpacing) {
+  if (round.ignores) {
+    const leaveOut =
+      round.ignores === "unheard" ? withoutUnheard : withoutSpacing;
+
     return isAcceptedAnswer(
-      withoutSpacing(given),
-      round.accepted.map(withoutSpacing),
+      leaveOut(given),
+      round.accepted.map(leaveOut),
       pack.matching,
       round.answerLang.code,
     );

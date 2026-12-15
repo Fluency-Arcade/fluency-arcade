@@ -103,8 +103,12 @@ export interface Round {
    * against `itemId` alone.
    */
   lineItems?: string[];
-  /** Story mode's Hard: spaces and full stops in a typed line don't count. */
-  ignoresSpacing?: true;
+  /**
+   * What a typed answer leaves out before it is matched: `spacing`, spaces
+   * and full stops (story mode's Hard); `unheard`, those and the punctuation
+   * you can't hear too (Listening).
+   */
+  ignores?: "spacing" | "unheard";
 }
 
 /** One pair on a Matching pairs board: a word tile (dark) and its meaning tile (light). */
