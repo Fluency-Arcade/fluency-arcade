@@ -46,11 +46,11 @@ async function startRun(page: Page) {
   await start.click();
 }
 
-test("Doors to Wordbies: a knockout, then game over with what got through and what was knocked out", async ({
+test("ARCADE to Wordbies: a knockout, then game over with what got through and what was knocked out", async ({
   page,
 }) => {
   await toArcade(page);
-  await page.getByRole("link", { name: new RegExp(en.wordbies.name) }).click();
+  await page.getByRole("link", { name: new RegExp(en.wordbies.title) }).click();
   await expect(page).toHaveURL("/wordbies");
 
   const start = page.getByRole("button", { name: en.start });
