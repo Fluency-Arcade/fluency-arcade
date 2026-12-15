@@ -93,7 +93,7 @@ test("Dance-off: ANSWER IN English, typed and picked", async ({ page }) => {
 
   await page.getByRole("button", { name: en.start }).click();
   await expect(box).toBeEditable();
-  await box.fill(meaningsOf(await lastSaid(page))[0] ?? "");
+  await box.fill(withoutClarifier(meaningsOf(await lastSaid(page))[0] ?? ""));
   await box.press("Enter");
   await expect(band(page, en.danceOff.right)).toBeVisible();
 
@@ -106,7 +106,8 @@ test("Dance-off: ANSWER IN English, typed and picked", async ({ page }) => {
   });
 
   await live(row);
-  const meanings = meaningsOf(await lastSaid(page));
+  // The buttons are read without clarifiers, so the meanings are too.
+  const meanings = meaningsOf(await lastSaid(page)).map(withoutClarifier);
 
   await pick(page, row, (text) => meanings.includes(text));
   await expect(band(page, en.danceOff.right)).toBeVisible();
