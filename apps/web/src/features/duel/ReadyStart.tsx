@@ -75,7 +75,7 @@ export function ReadyStart({
   }, []);
 
   return (
-    <div className={styles.ready}>
+    <div className={`${styles.ready} ${settings ? styles.readyChips : ""}`}>
       <Button
         ref={ref}
         variant="primary"

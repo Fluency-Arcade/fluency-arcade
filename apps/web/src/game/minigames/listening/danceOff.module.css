@@ -306,10 +306,23 @@
   justify-content: center;
 }
 
-/* START and the settings sit high, over the disco ball, clear of Stik and Boom (Ar64EDanceDesk). */
+/* START and the settings sit high, under the disco ball, clear of Stik and Boom (Ar64W1ReadyDanceDesk). */
 .readyOverlay {
   justify-content: flex-start;
-  padding-top: calc(16px * var(--s));
+  padding-top: calc(36px * var(--s));
+  container: ready / size;
+}
+
+/* A phone's ball is smaller: START comes up under it. */
+@media (width <= 520px) {
+  .readyOverlay {
+    padding-top: 16px;
+  }
+
+  /* The ready screen's "Type what you hear" fits the phone's box (Ar64W1ReadyDancePhone). */
+  .input::placeholder {
+    font-size: 0.75em;
+  }
 }
 
 /* ---------- The controls strip ---------- */

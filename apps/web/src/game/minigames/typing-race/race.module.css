@@ -86,14 +86,16 @@
 
 /* ---------- Before START ---------- */
 
-/* START and the settings over the slope (board Ar64W1ReadyAvalancheDesk). */
+/* START and the settings in the sky over the slope, clear of Stik on his sled (board Ar64W1ReadyAvalancheDesk). */
 .ready {
   position: absolute;
   inset: 0;
   z-index: 3;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
+  padding-top: calc(20px * var(--s));
+  container: ready / size;
 }
 
 /* The text's place before START: grey word-shaped blocks, two lines of them
