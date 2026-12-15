@@ -634,8 +634,11 @@ test("Avalanche run: the slope gets steeper, and the first catch ends the run", 
   await expect(
     page.getByRole("status").getByText(en.race.steeper),
   ).toBeVisible();
-  // The wave catches Stik, and that is the end of the run.
-  await page.clock.fastForward((caughtAt ?? 0) - first);
+  // The wave catches Stik (a tick after it, inside his tumble), and that is
+  // the end of the run.
+  await page.clock.fastForward(
+    (caughtAt ?? 0) - first + AVALANCHE.tumbleMs / 2,
+  );
   await expect(page.getByText(en.race.caughtPop)).toBeVisible();
   await fastForwardTo(page, page.getByText(en.gameOver));
   await expect(
