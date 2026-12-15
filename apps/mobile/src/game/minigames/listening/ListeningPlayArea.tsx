@@ -40,6 +40,7 @@ function ListeningRound({
   const live = phase === "playing";
   const { speaking, say, saySlower, voiceless } = useSpokenWord(
     round.prompt,
+    pack.meta.target.voices,
     onSpoken,
   );
 
