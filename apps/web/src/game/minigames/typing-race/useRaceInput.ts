@@ -11,7 +11,8 @@ import { keepCaretAtEnd } from "./raceCaret";
  * word typed on the wrong keyboard (none of the language's letters) isn't
  * finished or counted, and the hint shows; the clock keeps running, so it
  * can't pause the run. The input is hidden, so the player only ever types at
- * its end: the caret is put back there after each change.
+ * its end: the caret is put back there after each change typed outside a
+ * composition.
  */
 export function useRaceInput({
   script,
@@ -30,7 +31,8 @@ export function useRaceInput({
   // Words caught on the wrong keyboard in a row; a word on the right one clears it.
   const [caught, setCaught] = useState(0);
 
-  const onInput = () => {
+  /** `moveCaret` is false at a composition's end, when moving it would break the next syllable. */
+  const change = (moveCaret: boolean) => {
     const input = inputRef.current;
 
     if (!input) {
@@ -38,26 +40,28 @@ export function useRaceInput({
     }
 
     const composing = composingRef.current;
-    const change = typedInput(input.value, composing, script);
+    const typedNow = typedInput(input.value, composing, script);
 
     // The hint stays until a word is finished on the right keyboard.
-    if (change.keyboard === "wrong") {
+    if (typedNow.keyboard === "wrong") {
       setCaught((n) => n + 1);
-    } else if (change.keyboard === "right") {
+    } else if (typedNow.keyboard === "right") {
       setCaught(0);
     }
 
-    const rest = onType(change.value, composing);
+    const rest = onType(typedNow.value, composing);
 
     if (rest !== input.value) {
       input.value = rest;
     }
 
-    // Moving the caret mid-syllable would break the keyboard's composition.
-    if (!composing) {
+    // Moving the caret while the keyboard composes, or as it commits a
+    // syllable, would break the composition of the next one.
+    if (moveCaret && !composing) {
       keepCaretAtEnd(input);
     }
   };
+  const onInput = () => change(true);
 
   const enter = () => {
     if (isWrongScript(typed, script)) {
@@ -75,7 +79,7 @@ export function useRaceInput({
 
   const onComposingChange = (composing: string) => {
     composingRef.current = composing;
-    onInput();
+    change(false);
   };
 
   return { inputRef, caught, onInput, onEnter: enter, onComposingChange };
