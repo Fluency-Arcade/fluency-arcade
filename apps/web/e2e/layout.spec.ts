@@ -1,5 +1,6 @@
 import { RULES } from "@fluency-arcade/core/config/game";
 import { en, type InterfaceText } from "@fluency-arcade/core/i18n/en";
+import japanesePhrases from "@fluency-arcade/core/packs/ja-en/phrases.json";
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { createTranslator } from "next-intl";
 
@@ -406,3 +407,33 @@ test("no screen scrolls sideways", async ({ page }) => {
   await startNumbers(page);
   expect(await scrollsSideways(page)).toBe(false);
 });
+
+// Which phrases today holds depends on the date, so the pack's longest is put in the first row.
+signedIn(
+  "a long Japanese phrase wraps on the daily's learn screen",
+  async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page
+      .context()
+      .addCookies([
+        { name: PACK_COOKIE, value: "ja-en", domain: "localhost", path: "/" },
+      ]);
+    await page.goto("/daily");
+
+    const [longest] = japanesePhrases
+      .map((p) => p.target)
+      .sort((a, b) => b.length - a.length);
+    const target = page
+      .getByRole("list", { name: en.daily.learn.listAria })
+      .getByRole("listitem")
+      .first()
+      .locator("[lang='ja']");
+
+    await expect(target).toBeVisible();
+    await target.evaluate((el, text) => {
+      el.textContent = text;
+    }, longest);
+
+    expect(await scrollsSideways(page)).toBe(false);
+  },
+);

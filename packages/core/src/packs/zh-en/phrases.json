@@ -1,1 +1,469 @@
-[]
+[
+  {
+    "id": "phrase.hello",
+    "kind": "phrase",
+    "target": "你好。",
+    "base": ["Hello.", "Hi."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.good-morning",
+    "kind": "phrase",
+    "target": "早上好。",
+    "base": ["Good morning."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.good-night",
+    "kind": "phrase",
+    "target": "晚安。",
+    "base": ["Good night."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.goodbye",
+    "kind": "phrase",
+    "target": "再见。",
+    "base": ["Goodbye.", "Bye."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.see-you-tomorrow",
+    "kind": "phrase",
+    "target": "明天见。",
+    "base": ["See you tomorrow."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.thank-you",
+    "kind": "phrase",
+    "target": "谢谢。",
+    "base": ["Thank you.", "Thanks."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.youre-welcome",
+    "kind": "phrase",
+    "target": "不客气。",
+    "base": ["You're welcome.", "Don't mention it."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.excuse-me",
+    "kind": "phrase",
+    "target": "不好意思。",
+    "base": ["Excuse me."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.im-sorry",
+    "kind": "phrase",
+    "target": "对不起。",
+    "base": ["I'm sorry.", "I apologise."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.no-thank-you",
+    "kind": "phrase",
+    "target": "不用了，谢谢。",
+    "base": ["No, thank you.", "No, thanks."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.nice-to-meet-you",
+    "kind": "phrase",
+    "target": "很高兴认识你。",
+    "base": ["Nice to meet you.", "Pleased to meet you."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.bill-please",
+    "kind": "phrase",
+    "target": "买单。",
+    "base": [
+      "Could I get the bill, please?",
+      "The bill, please.",
+      "The check, please."
+    ],
+    "tier": 1
+  },
+  {
+    "id": "phrase.menu-please",
+    "kind": "phrase",
+    "target": "请给我菜单。",
+    "base": ["Could I have the menu, please?", "The menu, please."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.water-please",
+    "kind": "phrase",
+    "target": "请给我一杯水。",
+    "base": ["Some water, please.", "Could I have some water, please?"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.coffee-please",
+    "kind": "phrase",
+    "target": "请给我一杯咖啡。",
+    "base": ["A coffee, please.", "One coffee, please."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.this-please",
+    "kind": "phrase",
+    "target": "我要这个。",
+    "base": ["This one, please.", "I'll have this, please."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.to-go",
+    "kind": "phrase",
+    "target": "我要打包。",
+    "base": ["To take away, please.", "To go, please.", "Takeaway, please."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.eat-here",
+    "kind": "phrase",
+    "target": "在这儿吃。",
+    "base": ["I'll eat here.", "For here, please."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.two-of-us",
+    "kind": "phrase",
+    "target": "我们两个人。",
+    "base": ["There are two of us.", "A table for two."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.recommend",
+    "kind": "phrase",
+    "target": "你推荐什么？",
+    "base": ["What do you recommend?", "What's good here?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.really-delicious",
+    "kind": "phrase",
+    "target": "很好吃。",
+    "base": ["It's really delicious.", "It's really tasty."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.one-more",
+    "kind": "phrase",
+    "target": "再来一个。",
+    "base": ["One more, please."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.no-ice",
+    "kind": "phrase",
+    "target": "请不要加冰。",
+    "base": ["No ice, please.", "Without ice, please."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.not-spicy",
+    "kind": "phrase",
+    "target": "请不要放辣。",
+    "base": ["Not spicy, please.", "Please make it not spicy."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.allergy",
+    "kind": "phrase",
+    "target": "我过敏。",
+    "base": ["I have an allergy."],
+    "tier": 3
+  },
+  {
+    "id": "phrase.no-meat",
+    "kind": "phrase",
+    "target": "我不吃肉。",
+    "base": ["I don't eat meat."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.how-much",
+    "kind": "phrase",
+    "target": "这个多少钱？",
+    "base": ["How much is this?", "How much is it?"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.just-looking",
+    "kind": "phrase",
+    "target": "我只是看看。",
+    "base": ["I'm just looking.", "I'm just browsing."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.ill-take-this",
+    "kind": "phrase",
+    "target": "我就买这个。",
+    "base": ["I'll take this one.", "I'll go with this one."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.too-expensive",
+    "kind": "phrase",
+    "target": "太贵了。",
+    "base": ["It's too expensive."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.try-on",
+    "kind": "phrase",
+    "target": "可以试穿吗？",
+    "base": ["Can I try it on?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.card-ok",
+    "kind": "phrase",
+    "target": "可以刷卡吗？",
+    "base": ["Can I pay by card?", "Do you take cards?"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.pay-cash",
+    "kind": "phrase",
+    "target": "我付现金。",
+    "base": ["I'll pay in cash.", "I'll pay cash."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.receipt-please",
+    "kind": "phrase",
+    "target": "请给我收据。",
+    "base": ["Could I have a receipt, please?", "A receipt, please."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.no-bag",
+    "kind": "phrase",
+    "target": "不用袋子。",
+    "base": ["I don't need a bag."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.bigger-size",
+    "kind": "phrase",
+    "target": "有大一号的吗？",
+    "base": ["Do you have a bigger size?", "Do you have it in a bigger size?"],
+    "tier": 3
+  },
+  {
+    "id": "phrase.refund",
+    "kind": "phrase",
+    "target": "我要退款。",
+    "base": ["I'd like a refund, please.", "A refund, please."],
+    "tier": 3
+  },
+  {
+    "id": "phrase.wheres-the-toilet",
+    "kind": "phrase",
+    "target": "洗手间在哪里？",
+    "base": [
+      "Where's the toilet?",
+      "Where is the toilet?",
+      "Where's the bathroom?",
+      "Where's the restroom?"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "phrase.wheres-the-station",
+    "kind": "phrase",
+    "target": "火车站在哪里？",
+    "base": ["Where's the station?", "Where is the station?"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.wheres-the-exit",
+    "kind": "phrase",
+    "target": "出口在哪里？",
+    "base": ["Where's the exit?", "Where is the exit?"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.is-it-far",
+    "kind": "phrase",
+    "target": "离这里远吗？",
+    "base": ["Is it far from here?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.how-long",
+    "kind": "phrase",
+    "target": "要多长时间？",
+    "base": ["How long does it take?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.go-straight",
+    "kind": "phrase",
+    "target": "请一直走。",
+    "base": ["Go straight ahead.", "Go straight on."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.go-left",
+    "kind": "phrase",
+    "target": "请向左转。",
+    "base": ["Turn left.", "Go left."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.go-right",
+    "kind": "phrase",
+    "target": "请向右转。",
+    "base": ["Turn right.", "Go right."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.stop-here",
+    "kind": "phrase",
+    "target": "请在这里停车。",
+    "base": ["Please stop here.", "Stop here, please."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.this-address",
+    "kind": "phrase",
+    "target": "请送我到这个地址。",
+    "base": ["Please take me to this address.", "To this address, please."],
+    "tier": 3
+  },
+  {
+    "id": "phrase.ticket-please",
+    "kind": "phrase",
+    "target": "请给我一张票。",
+    "base": ["One ticket, please.", "A ticket, please."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.which-platform",
+    "kind": "phrase",
+    "target": "在几号站台？",
+    "base": ["Which platform is it?"],
+    "tier": 3
+  },
+  {
+    "id": "phrase.bus-to-station",
+    "kind": "phrase",
+    "target": "这路公交车去火车站吗？",
+    "base": ["Does this bus go to the station?"],
+    "tier": 3
+  },
+  {
+    "id": "phrase.reservation",
+    "kind": "phrase",
+    "target": "我预订了。",
+    "base": ["I have a reservation.", "I've got a booking."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.help",
+    "kind": "phrase",
+    "target": "救命！",
+    "base": ["Help!", "Help me, please!", "Please help me!"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.can-you-help",
+    "kind": "phrase",
+    "target": "你能帮我一下吗？",
+    "base": ["Can you help me?", "Could you help me?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.speak-english",
+    "kind": "phrase",
+    "target": "你会说英语吗？",
+    "base": ["Do you speak English?", "Can you speak English?"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.didnt-understand",
+    "kind": "phrase",
+    "target": "我听不懂。",
+    "base": ["I don't understand.", "I didn't understand."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.say-again",
+    "kind": "phrase",
+    "target": "请再说一遍。",
+    "base": ["Could you say that again, please?", "Please say that again."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.speak-slowly",
+    "kind": "phrase",
+    "target": "请说慢一点。",
+    "base": ["Please speak slowly.", "Could you speak slowly, please?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.what-is-this",
+    "kind": "phrase",
+    "target": "这是什么？",
+    "base": ["What is this?", "What's this?"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.how-to-say",
+    "kind": "phrase",
+    "target": "用中文怎么说？",
+    "base": ["How do you say it in Chinese?", "What's it called in Chinese?"],
+    "tier": 3
+  },
+  {
+    "id": "phrase.wifi-password",
+    "kind": "phrase",
+    "target": "Wi-Fi密码是多少？",
+    "base": ["What's the Wi-Fi password?", "What is the wifi password?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.need-doctor",
+    "kind": "phrase",
+    "target": "我需要看医生。",
+    "base": ["I need a doctor."],
+    "tier": 3
+  },
+  {
+    "id": "phrase.feel-sick",
+    "kind": "phrase",
+    "target": "我不舒服。",
+    "base": ["I don't feel well.", "I'm not feeling well."],
+    "tier": 3
+  },
+  {
+    "id": "phrase.im-lost",
+    "kind": "phrase",
+    "target": "我迷路了。",
+    "base": ["I'm lost.", "I've lost my way."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.call-police",
+    "kind": "phrase",
+    "target": "请报警。",
+    "base": ["Please call the police."],
+    "tier": 3
+  },
+  {
+    "id": "phrase.take-a-photo",
+    "kind": "phrase",
+    "target": "可以帮我拍张照吗？",
+    "base": [
+      "Could you take a photo for me?",
+      "Would you take a picture of me?"
+    ],
+    "tier": 3
+  }
+]

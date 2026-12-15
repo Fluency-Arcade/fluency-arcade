@@ -416,7 +416,8 @@
     "target": "水",
     "reading": "みず",
     "base": ["water"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "お茶.tea",
@@ -424,7 +425,8 @@
     "target": "お茶",
     "reading": "おちゃ",
     "base": ["tea", "green tea"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "ご飯.rice-cooked",
@@ -511,7 +513,8 @@
     "kind": "word",
     "target": "パン",
     "base": ["bread"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "牛乳.milk",
@@ -519,14 +522,16 @@
     "target": "牛乳",
     "reading": "ぎゅうにゅう",
     "base": ["milk"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "コーヒー.coffee",
     "kind": "word",
     "target": "コーヒー",
     "base": ["coffee"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "お酒.alcohol",
@@ -597,7 +602,8 @@
     "kind": "word",
     "target": "トイレ",
     "base": ["toilet", "bathroom"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "お風呂.bath",
@@ -743,7 +749,8 @@
     "kind": "word",
     "target": "かばん",
     "base": ["bag"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "傘.umbrella",
@@ -751,7 +758,8 @@
     "target": "傘",
     "reading": "かさ",
     "base": ["umbrella"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "時計.clock",
@@ -799,7 +807,8 @@
     "target": "お金",
     "reading": "おかね",
     "base": ["money"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "財布.wallet",
@@ -807,7 +816,8 @@
     "target": "財布",
     "reading": "さいふ",
     "base": ["wallet", "purse"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "切符.ticket",
@@ -815,7 +825,8 @@
     "target": "切符",
     "reading": "きっぷ",
     "base": ["ticket"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "写真.photo",
@@ -959,7 +970,8 @@
     "target": "駅",
     "reading": "えき",
     "base": ["station (train)", "station"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "電車.train",
@@ -967,7 +979,8 @@
     "target": "電車",
     "reading": "でんしゃ",
     "base": ["train"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "車.car",
@@ -990,7 +1003,8 @@
     "kind": "word",
     "target": "バス",
     "base": ["bus"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "飛行機.airplane",
@@ -1014,7 +1028,8 @@
     "target": "店",
     "reading": "みせ",
     "base": ["shop", "store"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "銀行.bank",
@@ -1022,7 +1037,8 @@
     "target": "銀行",
     "reading": "ぎんこう",
     "base": ["bank (money)"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "病院.hospital",
@@ -1030,7 +1046,8 @@
     "target": "病院",
     "reading": "びょういん",
     "base": ["hospital"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "図書館.library",
@@ -1046,7 +1063,8 @@
     "target": "郵便局",
     "reading": "ゆうびんきょく",
     "base": ["post office"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "公園.park",
@@ -1326,7 +1344,8 @@
     "target": "薬",
     "reading": "くすり",
     "base": ["medicine", "drug"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "今日.today",
@@ -4030,7 +4049,8 @@
     "target": "地図",
     "reading": "ちず",
     "base": ["map"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "空港.airport",
@@ -4038,7 +4058,8 @@
     "target": "空港",
     "reading": "くうこう",
     "base": ["airport"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "港.harbour",
@@ -4086,7 +4107,8 @@
     "target": "箸",
     "reading": "はし",
     "base": ["chopsticks"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "角.corner",
@@ -4173,7 +4195,8 @@
     "kind": "word",
     "target": "ホテル",
     "base": ["hotel"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "旅行.trip",
@@ -4197,7 +4220,8 @@
     "target": "荷物",
     "reading": "にもつ",
     "base": ["luggage", "baggage"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "住所.address",
@@ -4205,7 +4229,8 @@
     "target": "住所",
     "reading": "じゅうしょ",
     "base": ["address"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "田舎.countryside",
@@ -4277,7 +4302,8 @@
     "target": "入口",
     "reading": "いりぐち",
     "base": ["entrance"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "出口.exit",
@@ -4285,7 +4311,8 @@
     "target": "出口",
     "reading": "でぐち",
     "base": ["exit"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "階段.stairs",
@@ -4293,7 +4320,8 @@
     "target": "階段",
     "reading": "かいだん",
     "base": ["stairs"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "屋上.rooftop",
@@ -4700,7 +4728,8 @@
     "target": "警察",
     "reading": "けいさつ",
     "base": ["police"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "安全.safety",
@@ -6837,7 +6866,8 @@
     "target": "値段",
     "reading": "ねだん",
     "base": ["price"],
-    "tier": 3
+    "tier": 3,
+    "everyday": true
   },
   {
     "id": "料金.fee",
@@ -6965,7 +6995,8 @@
     "target": "会計",
     "reading": "かいけい",
     "base": ["bill (at a restaurant)", "accounting"],
-    "tier": 3
+    "tier": 3,
+    "everyday": true
   },
   {
     "id": "書類.documents",
@@ -8065,14 +8096,16 @@
     "reading": "かぎ",
     "targetAlt": ["カギ"],
     "base": ["key", "lock"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "タオル.towel",
     "kind": "word",
     "target": "タオル",
     "base": ["towel"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "靴下.socks",
@@ -8338,7 +8371,8 @@
     "kind": "word",
     "target": "スーパー",
     "base": ["supermarket"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "コンビニ.convenience-store",
@@ -8433,7 +8467,8 @@
     "target": "割引",
     "reading": "わりびき",
     "base": ["discount"],
-    "tier": 3
+    "tier": 3,
+    "everyday": true
   },
   {
     "id": "領収書.receipt",
@@ -8441,7 +8476,8 @@
     "target": "領収書",
     "reading": "りょうしゅうしょ",
     "base": ["receipt (for payment)"],
-    "tier": 3
+    "tier": 3,
+    "everyday": true
   },
   {
     "id": "予算.budget",
@@ -8562,5 +8598,72 @@
     "reading": "のりかえる",
     "base": ["to change (trains)", "to transfer (trains)"],
     "tier": 3
+  },
+  {
+    "id": "現金.cash",
+    "kind": "word",
+    "target": "現金",
+    "reading": "げんきん",
+    "base": ["cash"],
+    "tier": 1,
+    "everyday": true
+  },
+  {
+    "id": "カード.card",
+    "kind": "word",
+    "target": "カード",
+    "base": ["card"],
+    "tier": 1,
+    "everyday": true
+  },
+  {
+    "id": "パスポート.passport",
+    "kind": "word",
+    "target": "パスポート",
+    "base": ["passport"],
+    "tier": 2,
+    "everyday": true
+  },
+  {
+    "id": "メニュー.menu",
+    "kind": "word",
+    "target": "メニュー",
+    "base": ["menu"],
+    "tier": 1,
+    "everyday": true
+  },
+  {
+    "id": "レストラン.restaurant",
+    "kind": "word",
+    "target": "レストラン",
+    "base": ["restaurant"],
+    "tier": 1,
+    "everyday": true
+  },
+  {
+    "id": "タクシー.taxi",
+    "kind": "word",
+    "target": "タクシー",
+    "base": ["taxi"],
+    "tier": 1,
+    "everyday": true
+  },
+  {
+    "id": "地下鉄.subway",
+    "kind": "word",
+    "target": "地下鉄",
+    "reading": "ちかてつ",
+    "base": ["subway", "underground"],
+    "tier": 2,
+    "everyday": true
+  },
+  {
+    "id": "薬局.pharmacy",
+    "kind": "word",
+    "target": "薬局",
+    "reading": "やっきょく",
+    "base": ["pharmacy", "chemist"],
+    "tier": 2,
+    "everyday": true
   }
 ]

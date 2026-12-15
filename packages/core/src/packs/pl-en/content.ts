@@ -2,6 +2,7 @@ import type {
   GapPrompt,
   GrammarItem,
   PackContent,
+  PhraseItem,
   WordItem,
 } from "../types.ts";
 import gaps from "./gaps.json" with { type: "json" };
@@ -17,5 +18,5 @@ export const content: PackContent = {
   words: words as WordItem[],
   gaps: gaps as GapPrompt[],
   grammar: grammar as GrammarItem[],
-  phrases,
+  phrases: phrases as PhraseItem[],
 };

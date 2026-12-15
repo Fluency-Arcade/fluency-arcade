@@ -1,1 +1,469 @@
-[]
+[
+  {
+    "id": "phrase.hello",
+    "kind": "phrase",
+    "target": "こんにちは。",
+    "base": ["Hello.", "Hi."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.good-morning",
+    "kind": "phrase",
+    "target": "おはようございます。",
+    "base": ["Good morning."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.good-night",
+    "kind": "phrase",
+    "target": "おやすみなさい。",
+    "base": ["Good night."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.goodbye",
+    "kind": "phrase",
+    "target": "さようなら。",
+    "base": ["Goodbye.", "Bye."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.see-you-tomorrow",
+    "kind": "phrase",
+    "target": "また明日。",
+    "base": ["See you tomorrow."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.thank-you",
+    "kind": "phrase",
+    "target": "ありがとうございます。",
+    "base": ["Thank you.", "Thanks."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.youre-welcome",
+    "kind": "phrase",
+    "target": "どういたしまして。",
+    "base": ["You're welcome.", "Don't mention it."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.excuse-me",
+    "kind": "phrase",
+    "target": "すみません。",
+    "base": ["Excuse me."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.im-sorry",
+    "kind": "phrase",
+    "target": "ごめんなさい。",
+    "base": ["I'm sorry.", "I apologise."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.no-thank-you",
+    "kind": "phrase",
+    "target": "いいえ、結構です。",
+    "base": ["No, thank you.", "No, thanks."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.nice-to-meet-you",
+    "kind": "phrase",
+    "target": "はじめまして。",
+    "base": ["Nice to meet you.", "Pleased to meet you."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.bill-please",
+    "kind": "phrase",
+    "target": "お会計をお願いします。",
+    "base": [
+      "Could I get the bill, please?",
+      "The bill, please.",
+      "The check, please."
+    ],
+    "tier": 1
+  },
+  {
+    "id": "phrase.menu-please",
+    "kind": "phrase",
+    "target": "メニューをください。",
+    "base": ["Could I have the menu, please?", "The menu, please."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.water-please",
+    "kind": "phrase",
+    "target": "お水をください。",
+    "base": ["Some water, please.", "Could I have some water, please?"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.coffee-please",
+    "kind": "phrase",
+    "target": "コーヒーを一つください。",
+    "base": ["A coffee, please.", "One coffee, please."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.this-please",
+    "kind": "phrase",
+    "target": "これをください。",
+    "base": ["This one, please.", "I'll have this, please."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.to-go",
+    "kind": "phrase",
+    "target": "持ち帰りでお願いします。",
+    "base": ["To take away, please.", "To go, please.", "Takeaway, please."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.eat-here",
+    "kind": "phrase",
+    "target": "ここで食べます。",
+    "base": ["I'll eat here.", "For here, please."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.two-of-us",
+    "kind": "phrase",
+    "target": "二人です。",
+    "base": ["There are two of us.", "A table for two."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.recommend",
+    "kind": "phrase",
+    "target": "おすすめは何ですか？",
+    "base": ["What do you recommend?", "What's good here?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.really-delicious",
+    "kind": "phrase",
+    "target": "とてもおいしいです。",
+    "base": ["It's really delicious.", "It's really tasty."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.one-more",
+    "kind": "phrase",
+    "target": "もう一つください。",
+    "base": ["One more, please."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.no-ice",
+    "kind": "phrase",
+    "target": "氷なしでお願いします。",
+    "base": ["No ice, please.", "Without ice, please."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.not-spicy",
+    "kind": "phrase",
+    "target": "辛くしないでください。",
+    "base": ["Not spicy, please.", "Please make it not spicy."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.allergy",
+    "kind": "phrase",
+    "target": "アレルギーがあります。",
+    "base": ["I have an allergy."],
+    "tier": 3
+  },
+  {
+    "id": "phrase.no-meat",
+    "kind": "phrase",
+    "target": "肉は食べません。",
+    "base": ["I don't eat meat."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.how-much",
+    "kind": "phrase",
+    "target": "いくらですか？",
+    "base": ["How much is this?", "How much is it?"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.just-looking",
+    "kind": "phrase",
+    "target": "見ているだけです。",
+    "base": ["I'm just looking.", "I'm just browsing."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.ill-take-this",
+    "kind": "phrase",
+    "target": "これにします。",
+    "base": ["I'll take this one.", "I'll go with this one."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.too-expensive",
+    "kind": "phrase",
+    "target": "高すぎます。",
+    "base": ["It's too expensive."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.try-on",
+    "kind": "phrase",
+    "target": "試着してもいいですか？",
+    "base": ["Can I try it on?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.card-ok",
+    "kind": "phrase",
+    "target": "カードは使えますか？",
+    "base": ["Can I pay by card?", "Do you take cards?"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.pay-cash",
+    "kind": "phrase",
+    "target": "現金で払います。",
+    "base": ["I'll pay in cash.", "I'll pay cash."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.receipt-please",
+    "kind": "phrase",
+    "target": "レシートをください。",
+    "base": ["Could I have a receipt, please?", "A receipt, please."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.no-bag",
+    "kind": "phrase",
+    "target": "袋はいりません。",
+    "base": ["I don't need a bag."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.bigger-size",
+    "kind": "phrase",
+    "target": "もっと大きいサイズはありますか？",
+    "base": ["Do you have a bigger size?", "Do you have it in a bigger size?"],
+    "tier": 3
+  },
+  {
+    "id": "phrase.refund",
+    "kind": "phrase",
+    "target": "返金をお願いします。",
+    "base": ["I'd like a refund, please.", "A refund, please."],
+    "tier": 3
+  },
+  {
+    "id": "phrase.wheres-the-toilet",
+    "kind": "phrase",
+    "target": "トイレはどこですか？",
+    "base": [
+      "Where's the toilet?",
+      "Where is the toilet?",
+      "Where's the bathroom?",
+      "Where's the restroom?"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "phrase.wheres-the-station",
+    "kind": "phrase",
+    "target": "駅はどこですか？",
+    "base": ["Where's the station?", "Where is the station?"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.wheres-the-exit",
+    "kind": "phrase",
+    "target": "出口はどこですか？",
+    "base": ["Where's the exit?", "Where is the exit?"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.is-it-far",
+    "kind": "phrase",
+    "target": "ここから遠いですか？",
+    "base": ["Is it far from here?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.how-long",
+    "kind": "phrase",
+    "target": "どのくらいかかりますか？",
+    "base": ["How long does it take?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.go-straight",
+    "kind": "phrase",
+    "target": "まっすぐ行ってください。",
+    "base": ["Go straight ahead.", "Go straight on."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.go-left",
+    "kind": "phrase",
+    "target": "左に曲がってください。",
+    "base": ["Turn left.", "Go left."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.go-right",
+    "kind": "phrase",
+    "target": "右に曲がってください。",
+    "base": ["Turn right.", "Go right."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.stop-here",
+    "kind": "phrase",
+    "target": "ここで止めてください。",
+    "base": ["Please stop here.", "Stop here, please."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.this-address",
+    "kind": "phrase",
+    "target": "この住所までお願いします。",
+    "base": ["Please take me to this address.", "To this address, please."],
+    "tier": 3
+  },
+  {
+    "id": "phrase.ticket-please",
+    "kind": "phrase",
+    "target": "切符を一枚ください。",
+    "base": ["One ticket, please.", "A ticket, please."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.which-platform",
+    "kind": "phrase",
+    "target": "何番線ですか？",
+    "base": ["Which platform is it?"],
+    "tier": 3
+  },
+  {
+    "id": "phrase.bus-to-station",
+    "kind": "phrase",
+    "target": "このバスは駅に行きますか？",
+    "base": ["Does this bus go to the station?"],
+    "tier": 3
+  },
+  {
+    "id": "phrase.reservation",
+    "kind": "phrase",
+    "target": "予約しています。",
+    "base": ["I have a reservation.", "I've got a booking."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.help",
+    "kind": "phrase",
+    "target": "助けて！",
+    "base": ["Help!", "Help me, please!", "Please help me!"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.can-you-help",
+    "kind": "phrase",
+    "target": "手伝ってもらえますか？",
+    "base": ["Can you help me?", "Could you help me?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.speak-english",
+    "kind": "phrase",
+    "target": "英語を話せますか？",
+    "base": ["Do you speak English?", "Can you speak English?"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.didnt-understand",
+    "kind": "phrase",
+    "target": "わかりません。",
+    "base": ["I don't understand.", "I didn't understand."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.say-again",
+    "kind": "phrase",
+    "target": "もう一度お願いします。",
+    "base": ["Could you say that again, please?", "Please say that again."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.speak-slowly",
+    "kind": "phrase",
+    "target": "ゆっくり話してください。",
+    "base": ["Please speak slowly.", "Could you speak slowly, please?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.what-is-this",
+    "kind": "phrase",
+    "target": "これは何ですか？",
+    "base": ["What is this?", "What's this?"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.how-to-say",
+    "kind": "phrase",
+    "target": "日本語で何と言いますか？",
+    "base": ["How do you say it in Japanese?", "What's it called in Japanese?"],
+    "tier": 3
+  },
+  {
+    "id": "phrase.wifi-password",
+    "kind": "phrase",
+    "target": "Wi-Fiのパスワードは何ですか？",
+    "base": ["What's the Wi-Fi password?", "What is the wifi password?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.need-doctor",
+    "kind": "phrase",
+    "target": "医者に診てもらいたいです。",
+    "base": ["I need a doctor."],
+    "tier": 3
+  },
+  {
+    "id": "phrase.feel-sick",
+    "kind": "phrase",
+    "target": "気分が悪いです。",
+    "base": ["I don't feel well.", "I'm not feeling well."],
+    "tier": 3
+  },
+  {
+    "id": "phrase.im-lost",
+    "kind": "phrase",
+    "target": "道に迷いました。",
+    "base": ["I'm lost.", "I've lost my way."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.call-police",
+    "kind": "phrase",
+    "target": "警察を呼んでください。",
+    "base": ["Please call the police."],
+    "tier": 3
+  },
+  {
+    "id": "phrase.take-a-photo",
+    "kind": "phrase",
+    "target": "写真を撮ってもらえますか？",
+    "base": [
+      "Could you take a photo for me?",
+      "Would you take a picture of me?"
+    ],
+    "tier": 3
+  }
+]

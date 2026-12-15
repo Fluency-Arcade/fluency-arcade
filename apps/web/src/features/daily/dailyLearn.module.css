@@ -136,7 +136,6 @@
 .target {
   font-size: calc(26px * var(--s));
   line-height: 1.15;
-  word-break: keep-all;
 }
 
 .meaning {
@@ -200,6 +199,11 @@
   /* PLAY ALL always on its own line under them, loaded or not, so the title holds still. */
   .counts {
     flex: 1 1 60%;
+  }
+
+  /* Room for a two-line phrase, so the rows stand the same loading or loaded. */
+  .list {
+    grid-auto-rows: minmax(calc(88px * var(--s)), 1fr);
   }
 
   .row {
