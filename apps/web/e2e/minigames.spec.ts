@@ -191,6 +191,15 @@ test("Dance-off: Listening as an arcade game", async ({ page }) => {
   await expect(
     page.getByRole("group", { name: en.listening.meaningsLabel }),
   ).toHaveCount(0);
+  // Said in the device's own voice for the pack's language: only `lang` is
+  // set, never a voice (#838), though the fake voice is es-ES.
+  expect(
+    await page.evaluate(() =>
+      "e2eVoices" in window && Array.isArray(window.e2eVoices)
+        ? (window.e2eVoices as unknown[]).at(-1)
+        : null,
+    ),
+  ).toEqual({ lang: "es", voice: null });
   await answerListening(page, withoutClarifier);
   await finish(page);
 });

@@ -33,7 +33,7 @@ export function ItemKindTag({
 export function DailySay({ prompt }: { prompt: Round["prompt"] }) {
   const t = useTranslations();
   const { meta } = useChosenPack();
-  const speech = useSpeech(meta.target.code, meta.target.voices);
+  const speech = useSpeech(meta.target.code);
   const [speaking, setSpeaking] = useState(false);
   const stop = useEffectEvent(() => speech.stop());
 

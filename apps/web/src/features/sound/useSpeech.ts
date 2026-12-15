@@ -1,27 +1,20 @@
-import { voiceForWord } from "@fluency-arcade/core/features/sound/voices";
+import { speaksLanguage } from "@fluency-arcade/core/features/sound/voices";
 import { withoutClarifier } from "@fluency-arcade/core/lib/matching";
-import type { LanguageInfo } from "@fluency-arcade/core/packs/types";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 
 import { useVoices } from "./useVoices";
 
 /**
- * The browser's own speech in one language, Listening's voice choice: the
- * pack's best female or best male voice, picked once per mount, else
- * another voice of the language. `say` cuts off any saying still going;
+ * The browser's own speech in one language, in the voice the device has
+ * chosen for it: a saying sets only `lang`, never a voice (#838), so the
+ * player's own choice (on Apple devices, Spoken Content's) is heard.
+ * `say` cuts off any saying still going;
  * `onEnd` runs when the saying ends, never for one cut off. Speech plays
  * even with the sound button off: it is what the player asked to hear.
  */
-export function useSpeech(
-  lang: string,
-  /** The pack's preferred voices for the language, best first. */
-  preferred: LanguageInfo["voices"],
-) {
+export function useSpeech(lang: string) {
   const voices = useVoices();
-  // One coin per mount: every saying keeps the same voice.
-  const [coin] = useState(Math.random);
-  const voice =
-    voices && voiceForWord(voices, lang, preferred ?? [], () => coin);
+  const speaks = voices != null && speaksLanguage(voices, lang);
   // The latest saying; events from one cut off by a newer one are ignored.
   const current = useRef<SpeechSynthesisUtterance | null>(null);
 
@@ -45,8 +38,7 @@ export function useSpeech(
     stop();
     const utterance = new SpeechSynthesisUtterance(withoutClarifier(text));
 
-    utterance.lang = voice?.lang ?? lang;
-    utterance.voice = voice ?? null;
+    utterance.lang = lang;
     utterance.rate = rate;
 
     const ended = () => {
@@ -66,8 +58,8 @@ export function useSpeech(
     say,
     stop,
     /** A voice that speaks the language is known: it can be heard. */
-    canSay: voice != null,
+    canSay: speaks,
     /** The voices are known and none speaks the language: it can't be heard. */
-    voiceless: voices != null && voice == null,
+    voiceless: voices != null && !speaks,
   };
 }

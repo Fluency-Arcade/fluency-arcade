@@ -1,7 +1,6 @@
 import { LISTENING } from "@fluency-arcade/core/config/game";
 import { startFirstSaying } from "@fluency-arcade/core/game/minigames/listening/firstSaying";
 import type { LangText } from "@fluency-arcade/core/game/types";
-import type { LanguageInfo } from "@fluency-arcade/core/packs/types";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { useSpeech } from "@/features/sound/useSpeech";
@@ -13,13 +12,8 @@ import { useSpeech } from "@/features/sound/useSpeech";
  * `firstSayingMaxMs` if the browser never reports it), so the fuse waits for
  * slow voices. Mount it once per round.
  */
-export function useSpokenWord(
-  word: LangText,
-  /** The pack's preferred voices for the language, best first. */
-  preferred: LanguageInfo["voices"],
-  onFirstSaid: () => void,
-) {
-  const speech = useSpeech(word.lang, preferred);
+export function useSpokenWord(word: LangText, onFirstSaid: () => void) {
+  const speech = useSpeech(word.lang);
   // Each round mounts saying its word, so it starts out speaking (where the browser can speak).
   const [speaking, setSpeaking] = useState(
     () => typeof speechSynthesis !== "undefined",

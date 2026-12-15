@@ -166,3 +166,17 @@ export function sceneVoices<V extends VoiceLike>(
 
   return { staff, you };
 }
+
+/**
+ * Whether any of the device's voices speaks the pack's target language (its
+ * `code`), in any region. The web names no voice when it speaks (#838): the
+ * device says it in the voice the player chose for the language.
+ */
+export function speaksLanguage(
+  voices: readonly Pick<VoiceLike, "lang">[],
+  code: string,
+): boolean {
+  return voices.some(
+    (v) => primaryOf(tagOf(v.lang)) === primaryOf(tagOf(code)),
+  );
+}
