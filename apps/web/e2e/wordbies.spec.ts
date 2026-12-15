@@ -109,8 +109,12 @@ test("Wordbies: letters fill in from half the walk, a knockout then scores 0, an
   await fastForwardTo(page, first);
   const answer = targetFor(await promptOf(first));
 
-  await fastForwardTo(page, first.getByText(/_/));
-  await expect(first).not.toContainText(answer);
+  // Only the letters line is checked: a word spelt the same in both languages
+  // (general, general) has its answer in the prompt line too.
+  const letters = first.getByText(/_/);
+
+  await fastForwardTo(page, letters);
+  await expect(letters).not.toHaveText(answer);
 
   // Typed with letters showing: knocked out for +0, the score stays put.
   const input = page.getByRole("textbox", { name: en.inputLabel });
