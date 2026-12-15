@@ -54,7 +54,11 @@ export async function ArcadeCards({
 
   return (
     <main className={a.page}>
-      <ArcadeNav className={a.cards} aria-label={t("arcadePage.listLabel")}>
+      <ArcadeNav
+        live={bests !== undefined}
+        className={a.cards}
+        aria-label={t("arcadePage.listLabel")}
+      >
         {ARCADE_GAMES.map((game, i) => (
           <ArcadeCard
             key={game}
