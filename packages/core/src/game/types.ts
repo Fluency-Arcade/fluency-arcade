@@ -155,6 +155,8 @@ export type WordsFrom = (typeof WORDS_FROM)[number];
 export interface WordMixChoice {
   book: readonly string[];
   wordsFrom: WordsFrom;
+  /** Wordbook words only from the difficulty's tiers too, as Wordbies takes them (#785); any tier when left out. */
+  capBookTier?: boolean;
 }
 
 /**
