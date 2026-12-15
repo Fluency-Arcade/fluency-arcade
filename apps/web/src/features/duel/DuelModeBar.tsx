@@ -18,8 +18,8 @@ export function DuelModeBar({
 }: {
   /** A daily challenge's (`dailyTotal`) Stik stays on the ledge at game over, idle: DAILY DONE has no coach row (round 45, DdADoneDesk). */
   state: Pick<DuelState, "phase" | "fxKey" | "dailyTotal">;
-  /** Stik's reaction (`stikReaction`); absent when Stik is in the game's own scene (Avalanche run), leaving the ledge empty. */
-  stik?: StikReaction;
+  /** Stik's reaction (`stikReaction`). Null for an arcade game (Dance-off, Avalanche run), whose Stik is in its scene. */
+  stik: StikReaction | null;
   onMenu: () => void;
 }) {
   const t = useTranslations();

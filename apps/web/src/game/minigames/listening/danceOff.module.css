@@ -1,0 +1,538 @@
+/*
+ * Dance-off, Listening's arcade look (round 62, option A, boards Dn62F*):
+ * the disco floor over the controls strip. --art is one art pixel of the
+ * sprites and the scene. On a desktop or tablet it is sized from the room
+ * the floor has, so the whole picture shows as the board draws it (at most
+ * four screen pixels, and never narrower than the floor); on a phone it is
+ * two. Everything on the floor moves in steps.
+ */
+.floor {
+  --strip-pad: calc(28px * var(--s));
+
+  /* The strip under the picture: REPLAY's row, its margin and the note. */
+  --controls: calc(150px * var(--s));
+
+  display: grid;
+  flex: 1;
+  grid-template:
+    "scene scene scene scene scene scene" auto
+    ". replay slower field enter ." auto
+    ". note note note note ." auto
+    / var(--strip-pad) auto auto minmax(0, 1fr) auto var(--strip-pad);
+  column-gap: calc(16px * var(--s));
+  align-content: start;
+  min-height: 0;
+  padding-block-end: calc(14px * var(--s));
+  container-type: size;
+  background: var(--strip);
+}
+
+/* Game over: the short picture over the panel, as wide as the floor. */
+.floorOver {
+  flex: none;
+  padding-block-end: 0;
+  container-type: inline-size;
+}
+
+/* ---------- The scene ---------- */
+
+.scene {
+  --art: max(100cqw / 384, min(4px, (100cqh - var(--controls)) / 120));
+
+  position: relative;
+  grid-area: scene;
+
+  /* A screen too wide for its height crops the picture's top, never the floor. */
+  height: min(calc(120 * var(--art)), 100cqh - var(--controls));
+  overflow: hidden;
+  image-rendering: pixelated;
+  background: url("/brand/dance-off/disco.png") no-repeat center bottom;
+  background-size: calc(384 * var(--art)) calc(120 * var(--art));
+  border-block: var(--border);
+}
+
+/* Game over's picture: the floor's lower half, the two still dancing. */
+.sceneOver {
+  --art: min(4px, 100cqw / 384);
+
+  height: calc(60 * var(--art));
+  border-block-end: none;
+}
+
+/* A place in the scene's 384 x 120 picture, centred and standing on its bottom edge. */
+.at {
+  position: absolute;
+  top: calc(100% - (120 - var(--y)) * var(--art));
+  left: calc(50% + (var(--x) - 192) * var(--art));
+}
+
+/* A sprite: frame --f of its sheet (frames --cw art pixels wide), or --n frames from it on a loop. */
+.boom,
+.stik,
+.beat {
+  background-repeat: no-repeat;
+  background-position: calc(var(--f) * var(--cw) * -1 * var(--art)) 0;
+}
+
+.looping {
+  animation: frames var(--ms) steps(var(--n)) infinite;
+}
+
+@keyframes frames {
+  from {
+    background-position-x: calc(var(--f) * var(--cw) * -1 * var(--art));
+  }
+
+  to {
+    background-position-x: calc(
+      (var(--f) + var(--n)) * var(--cw) * -1 * var(--art)
+    );
+  }
+}
+
+.stik {
+  --cw: 40;
+
+  width: calc(40 * var(--art));
+  height: calc(44 * var(--art));
+  background-image: url("/brand/dance-off/stik-dance.png");
+  background-size: calc(480 * var(--art)) calc(44 * var(--art));
+}
+
+.boom {
+  --cw: 32;
+
+  width: calc(32 * var(--art));
+  height: calc(40 * var(--art));
+  background-image: url("/brand/dance-off/boom.png");
+  background-size: calc(192 * var(--art)) calc(40 * var(--art));
+}
+
+.beat {
+  --cw: 12;
+
+  width: calc(12 * var(--art));
+  height: calc(12 * var(--art));
+  background-image: url("/brand/dance-off/beats.png");
+  background-size: calc(108 * var(--art)) calc(12 * var(--art));
+}
+
+/* ---------- The lane ---------- */
+
+.lane {
+  position: absolute;
+  inset: 0;
+}
+
+/* Pip --i lights as the note lands on it, a pip every two beats. */
+.running .pip {
+  animation: pipLit 0s calc(var(--fuse) / var(--pips) * var(--i)) forwards;
+}
+
+@keyframes pipLit {
+  to {
+    background-position-x: calc(-12 * var(--art));
+  }
+}
+
+/* The note moves on a pip every two beats, and past the last one as the fuse runs out. */
+.running .note {
+  animation:
+    hop var(--fuse) steps(8, jump-end) forwards,
+    bounce var(--beat) steps(2) infinite;
+}
+
+@keyframes hop {
+  to {
+    left: calc(50% + (228 - 80 - 192) * var(--art));
+  }
+}
+
+/* It bounces on each beat. */
+@keyframes bounce {
+  50% {
+    translate: 0 calc(-2 * var(--art));
+  }
+}
+
+/* ---------- Chips, pops, the card and the band ---------- */
+
+.chip {
+  position: absolute;
+  top: calc(14px * var(--s));
+  padding: calc(4px * var(--s)) calc(10px * var(--s));
+  font-size: calc(18px * var(--s));
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  background: var(--board);
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.bpm {
+  right: calc(16px * var(--s));
+}
+
+.chipGold {
+  background: var(--accent);
+}
+
+.combo {
+  left: calc(16px * var(--s));
+  color: var(--player-ink);
+}
+
+.comboLost {
+  color: var(--wrong-ink);
+  background: var(--wrong-pale);
+}
+
+/* POINT!, MISS or LATE over Stik's head: outlined pixel letters. */
+.pop {
+  font-size: calc(30px * var(--s));
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  text-shadow:
+    3px 0 var(--ink),
+    -3px 0 var(--ink),
+    0 3px var(--ink),
+    0 -3px var(--ink),
+    3px 3px var(--ink),
+    -3px -3px var(--ink),
+    3px -3px var(--ink),
+    -3px 3px var(--ink);
+  transform: translate(-50%, -100%);
+  animation: popUp 300ms steps(3, end) both;
+}
+
+@keyframes popUp {
+  from {
+    transform: translate(-50%, -60%);
+  }
+}
+
+.popRight {
+  color: var(--player);
+}
+
+.popMiss {
+  color: var(--rival);
+}
+
+.popGold {
+  color: var(--accent);
+}
+
+/* What was said, written, with its meaning, on a card over the lane. */
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: calc(170 * var(--art));
+  padding: calc(8px * var(--s)) calc(14px * var(--s));
+  text-align: center;
+  background: var(--board);
+  border: 4px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  transform: translateX(-50%);
+}
+
+.cardRight {
+  color: var(--player-ink);
+  background: var(--player-pale);
+  border-color: var(--player-ink);
+}
+
+.cardWord {
+  font-family: var(--font-words);
+  font-size: calc(30px * var(--s));
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.cardMeaning {
+  font-family: var(--font-words);
+  font-size: calc(18px * var(--s));
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+/* STAGE n across the floor as a stage clears, as Wordbies' WAVE band. */
+.band {
+  position: absolute;
+
+  /* Under the chips, which keep showing the new beat. */
+  top: calc(60px * var(--s));
+  right: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(14px * var(--s)) 0 calc(16px * var(--s));
+  color: var(--board);
+  background: var(--ink);
+  border-block: 4px solid var(--accent);
+}
+
+.bandTitle {
+  font-size: calc(44px * var(--s));
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+}
+
+.bandLine {
+  font-size: calc(20px * var(--s));
+  letter-spacing: 0.1em;
+}
+
+/* START and the countdown, over the floor. */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: calc(16px * var(--s));
+  align-items: center;
+  justify-content: center;
+}
+
+/* OR PRESS ENTER, light on an ink label so it reads over the floor. */
+.hint {
+  padding: calc(4px * var(--s)) calc(10px * var(--s));
+  color: var(--board);
+  background: var(--ink);
+}
+
+/* ---------- The controls strip ---------- */
+
+.replay,
+.slower {
+  --focus-shadow: 4px;
+
+  display: flex;
+  gap: calc(10px * var(--s));
+  align-items: center;
+  justify-content: center;
+  min-height: calc(68px * var(--s));
+  padding: 0 calc(18px * var(--s));
+  margin-block-start: calc(20px * var(--s));
+  font-family: var(--font-ui);
+  font-size: calc(20px * var(--s));
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.1em;
+  background: var(--board);
+  border: var(--border);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.replay {
+  grid-area: replay;
+}
+
+.slower {
+  grid-area: slower;
+}
+
+.replay:hover:not([aria-disabled="true"]),
+.slower:hover:not([aria-disabled="true"]) {
+  background: var(--track);
+}
+
+/* While Boom calls. */
+.replay.saying {
+  background: var(--accent);
+}
+
+/* No voice for the language: the prompt written in REPLAY's and SLOWER's place. */
+.voiceless {
+  grid-column: replay-start / slower-end;
+  max-width: calc(360px * var(--s));
+}
+
+.writtenPrompt {
+  font-family: var(--font-words);
+  font-size: calc(24px * var(--s));
+  line-height: 1.15;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}
+
+.speaker {
+  flex: none;
+  width: calc(26px * var(--s));
+  height: calc(22px * var(--s));
+}
+
+.field {
+  display: flex;
+  grid-area: field;
+  margin-block-start: calc(20px * var(--s));
+}
+
+.field .input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: calc(68px * var(--s));
+  padding: 0 calc(20px * var(--s));
+  font-size: calc(32px * var(--s));
+  background: var(--board);
+  border: var(--border);
+}
+
+.fieldRight .input {
+  color: var(--player-ink);
+  background: var(--player-pale);
+  border-color: var(--player-ink);
+}
+
+/* A miss: what was typed, struck through; the note under it says what was said. */
+.fieldMissed .input {
+  color: var(--wrong-ink);
+  text-decoration: line-through 3px;
+  background: var(--wrong-pale);
+  border-color: var(--wrong-ink);
+}
+
+.enter {
+  grid-area: enter;
+  margin-block-start: calc(20px * var(--s));
+}
+
+.note {
+  grid-area: note;
+  margin: calc(8px * var(--s)) 0 0;
+  font-family: var(--font-words);
+  font-size: calc(18px * var(--s));
+  color: var(--muted);
+  text-align: center;
+}
+
+.noteLabel {
+  font-family: var(--font-ui);
+  letter-spacing: 0.06em;
+}
+
+.noteRight {
+  color: var(--player-ink);
+}
+
+.noteMiss {
+  color: var(--wrong-ink);
+}
+
+/* Game over's result, in place of the score. */
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: calc(6px * var(--s));
+}
+
+/* ---------- Smaller screens ---------- */
+
+/* Phones: REPLAY and SLOWER stack their icon over the label, and the board's sizes are plain px. */
+@media (width < 600px) {
+  /* The strip ends under the note, as the board's does; the floor gives way first on a short screen (the keyboard open), down to half its height. */
+  .floor {
+    --strip-pad: 10px;
+
+    flex: 0 1 auto;
+    grid-template-rows: minmax(120px, 240px) auto auto;
+    column-gap: 8px;
+    padding-block-end: 10px;
+    container-type: normal;
+  }
+
+  .floorOver {
+    grid-template-rows: auto;
+  }
+
+  .scene {
+    --art: 2px;
+
+    height: auto;
+  }
+
+  .sceneOver {
+    height: calc(60 * var(--art));
+  }
+
+  .chip {
+    top: 8px;
+    padding: 2px 6px;
+    font-size: 13px;
+  }
+
+  .bpm {
+    right: 8px;
+  }
+
+  .combo {
+    left: 8px;
+  }
+
+  .pop {
+    font-size: 20px;
+  }
+
+  .cardWord {
+    font-size: 20px;
+  }
+
+  .cardMeaning {
+    font-size: 13px;
+  }
+
+  .bandTitle {
+    font-size: 30px;
+  }
+
+  .bandLine {
+    font-size: 13px;
+  }
+
+  .replay,
+  .slower {
+    flex-direction: column;
+    gap: 2px;
+    min-height: 52px;
+    padding: 0 8px;
+    margin-block-start: 12px;
+    font-size: 12px;
+  }
+
+  .speaker {
+    width: 20px;
+    height: 16px;
+  }
+
+  .field {
+    margin-block-start: 12px;
+  }
+
+  .field .input {
+    min-height: 52px;
+    padding: 0 10px;
+    font-size: 19px;
+  }
+
+  .note {
+    font-size: 14px;
+  }
+}
+
+/* The beat still moves the note: it is the fuse. The bobbing, bounces and pops stop. */
+@media (prefers-reduced-motion: reduce) {
+  .looping,
+  .pop {
+    animation: none;
+  }
+
+  .running .note {
+    animation: hop var(--fuse) steps(8, jump-end) forwards;
+  }
+}

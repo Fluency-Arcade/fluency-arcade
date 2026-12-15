@@ -65,7 +65,7 @@ describe("seoCopy", () => {
 
     assert.equal(
       copy.descriptions["/play"],
-      `Play Avalanche run against the clock, or type the words you hear in Listening, at ${DIFFICULTIES.length} difficulty levels.`,
+      `Play Avalanche run against the clock, or type the words you hear in Dance-off, at ${DIFFICULTIES.length} difficulty levels.`,
     );
   });
 

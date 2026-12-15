@@ -222,6 +222,16 @@ export const WORD_MIX_MINIGAMES: readonly MinigameId[] = [
   "typing-race",
 ];
 
+/** Dance-off, Listening's arcade look (#827): its fuse is a beat, and its drum loop plays at that beat. */
+export const DANCE_OFF = {
+  /** A round lasts this many beats, so its BPM is 960 over the fuse's seconds. */
+  roundBeats: 16,
+  /** Beat pips on the lane from Boom to Stik; the note hops onto the next every two beats. */
+  lanePips: 8,
+  /** The drum loop's own tempo, as rendered (`DRUM_LOOP`); it plays faster or slower to the stage's BPM. */
+  loopBpm: 120,
+} as const;
+
 /** Listening's speech (the browser's own voices). */
 export const LISTENING = {
   /** With no voice reported by then, the browser has none and the Listening card stays away. */

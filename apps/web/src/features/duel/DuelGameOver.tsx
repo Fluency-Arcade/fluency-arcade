@@ -1,5 +1,6 @@
 import { type DuelState, missesOf } from "@fluency-arcade/core/game/duel";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
+import type { ReactNode } from "react";
 
 import type { DailyLoad } from "@/features/daily/useDailyStatus";
 
@@ -19,6 +20,7 @@ export function DuelGameOver({
   onStart,
   onMenu,
   onOpenSignIn,
+  result,
 }: {
   state: DuelState;
   pack: LanguagePack;
@@ -29,6 +31,8 @@ export function DuelGameOver({
   onStart: () => void;
   onMenu: () => void;
   onOpenSignIn?: () => void;
+  /** An arcade game's own result, in place of the score. */
+  result?: ReactNode;
 }) {
   // A daily challenge always ends on DAILY DONE, drawn without Stik's row (round 46, R46BDesk).
   if (daily) {
@@ -40,6 +44,7 @@ export function DuelGameOver({
       state={state}
       pack={pack}
       onStart={onStart}
+      result={result}
       nudge={
         // A practice duel deals only missed items, at no difficulty.
         !state.practice && (

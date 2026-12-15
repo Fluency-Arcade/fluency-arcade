@@ -43,6 +43,15 @@ export interface PlayAreaProps {
   onSubmit: (answer: string) => void;
   /** Listening: the round's word has been said once, so its fuse starts. */
   onSpoken: () => void;
+  /** An arcade game's ready screen, drawn in its scene: START pressed. */
+  onStart: () => void;
+  /** An arcade game's ready screen: shown over START (Listening's text switch). */
+  ready?: ReactNode;
+}
+
+/** Props for an arcade game's result at game over. */
+export interface ArcadeResultProps {
+  state: DuelState;
 }
 
 /**
@@ -54,6 +63,7 @@ interface StripView {
   /** Wraps the shared prompt with the minigame's own parts around it (the daily quiz's tag and speaker). */
   PromptFrame?: ComponentType<PromptFrameProps>;
   PlayArea?: never;
+  arcade?: never;
 }
 
 /** Props for a minigame's frame around the shared prompt: the round, and the prompt itself. */
@@ -64,6 +74,13 @@ export interface PromptFrameProps {
 
 interface PlayAreaView {
   PlayArea: ComponentType<PlayAreaProps>;
+  /**
+   * An arcade game (#821, Dance-off): its play area is a scene that also
+   * holds the ready screen, the countdown and game over's picture, and the
+   * duel shows no name plate, stage bar or Stik on its bar. `Result` is game
+   * over's line in place of the score.
+   */
+  arcade?: { Result: ComponentType<ArcadeResultProps> };
   Controls?: never;
   PromptFrame?: never;
 }

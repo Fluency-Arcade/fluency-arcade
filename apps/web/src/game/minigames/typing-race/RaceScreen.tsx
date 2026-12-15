@@ -62,6 +62,7 @@ export function RaceScreen({
     <main className={`${styles.screen} ${r.screen}`}>
       <DuelModeBar
         state={{ phase, fxKey: 0, dailyTotal: null }}
+        stik={null}
         onMenu={onMenu}
       />
       <div className={styles.board}>
