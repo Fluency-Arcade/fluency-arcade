@@ -387,13 +387,6 @@ button.say:hover:not([aria-disabled="true"]) {
   justify-content: center;
 }
 
-/* ReadyStart's OR PRESS ENTER, on a dark tag over the shutter. */
-.overlay > * > span:last-child {
-  padding: 2px 8px;
-  color: var(--board);
-  background: var(--ink);
-}
-
 .rush {
   position: absolute;
   top: 6px;
@@ -619,12 +612,6 @@ button.say:hover:not([aria-disabled="true"]) {
     --t: calc(0.72 * var(--s));
 
     padding-inline: 4px;
-  }
-
-  .overlay > div > button:first-child {
-    min-width: 0;
-    padding: calc(8px * var(--s)) calc(28px * var(--s));
-    font-size: calc(28px * var(--s));
   }
 }
 

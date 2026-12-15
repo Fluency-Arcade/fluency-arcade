@@ -6,7 +6,14 @@ import { Button } from "../../components/ui/Button";
 import styles from "./game.module.css";
 
 /** The ready screen: one START button, pressed by click, Enter or Space. */
-export function ReadyStart({ onStart }: { onStart: () => void }) {
+export function ReadyStart({
+  onStart,
+  onScene = false,
+}: {
+  onStart: () => void;
+  /** Over an arcade game's scene (round 63): OR PRESS ENTER on a dark tag. */
+  onScene?: boolean;
+}) {
   const t = useTranslations();
 
   const ref = useRef<HTMLButtonElement>(null);
@@ -38,7 +45,7 @@ export function ReadyStart({ onStart }: { onStart: () => void }) {
   }, []);
 
   return (
-    <div className={styles.ready}>
+    <div className={`${styles.ready} ${onScene ? styles.readyOnScene : ""}`}>
       <Button
         ref={ref}
         variant="primary"
