@@ -6,21 +6,37 @@
  */
 
 .scene {
-  /* One art pixel: 4 screen pixels on a desktop, whole so the sprites stay sharp. */
-  --art: round(down, calc(4px * var(--s)), 1px);
+  /* One art pixel: at least 4 screen pixels on a desktop, whole so the sprites stay sharp. */
+  --art-base: round(down, calc(4px * var(--s)), 1px);
+  --art: var(--art-base);
+
+  /* The art pixels across that must stay in view: Stik, the wave behind him and room ahead. */
+  --art-span: 240;
 
   /* Where Stik sits, and how far back the wave can be from him at full lead. */
   --stik-x: 120;
   --wave-range: 118;
 
   position: relative;
-  flex: 0 1 calc(120 * var(--art));
-  min-height: calc(50 * var(--art));
+
+  /* It takes the height the text leaves (#840), and gives way first above a phone's keyboard. */
+  flex: 1 1 calc(120 * var(--art-base));
+  min-height: calc(50 * var(--art-base));
+  container-type: size;
   overflow: hidden;
   image-rendering: pixelated;
 
   /* The sky sheet's own colour, above where the sheet ends. */
   background: #a8f0e4;
+}
+
+/* A tall scene scales its art up to fill its height, as far as Stik and the
+   wave stay in view; the sky goes on above the sheet past that. */
+.scene:not(.strip) > * {
+  --art: max(
+    var(--art-base),
+    round(down, min(100cqh / 120, 100cqw / var(--art-span)), 1px)
+  );
 }
 
 .art,
@@ -299,7 +315,8 @@
 
 @media (width < 600px) {
   .scene {
-    --art: 2px;
+    --art-base: 2px;
+    --art-span: 176;
     --stik-x: 70;
     --wave-range: 76;
   }

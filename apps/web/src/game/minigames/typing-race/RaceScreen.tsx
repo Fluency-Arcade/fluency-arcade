@@ -60,7 +60,7 @@ export function RaceScreen({
   useEscape(onMenu, { enabled: leavesOnEscape(phase) });
 
   return (
-    <main className={`${styles.screen} ${r.screen}`}>
+    <main className={`${styles.screen} ${styles.arcadeScreen} ${r.screen}`}>
       <DuelModeBar
         state={{ phase, fxKey: 0, dailyTotal: null }}
         stik={null}

@@ -15,12 +15,11 @@
   display: grid;
   flex: 1;
   grid-template:
-    "scene scene scene scene scene scene" auto
+    "scene scene scene scene scene scene" minmax(0, 1fr)
     ". replay slower field enter ." auto
     ". note note note note ." auto
     / var(--strip-pad) auto auto minmax(0, 1fr) auto var(--strip-pad);
   column-gap: calc(16px * var(--s));
-  align-content: start;
   min-height: 0;
   padding-block-end: calc(14px * var(--s));
   container-type: size;
@@ -42,18 +41,37 @@
 
 /* ---------- The scene ---------- */
 
+/*
+ * The scene takes all the height the strip leaves (#840). The picture always
+ * spans its width, and grows to its height as far as the two dancers stay in
+ * view (--art-span art pixels across, cropping the sides); a screen taller
+ * than that carries the wall's stripes on above the picture, and one too wide
+ * for its height crops the picture's top, never the floor.
+ */
 .scene {
-  --art: max(100cqw / 384, min(4px, (100cqh - var(--controls)) / 120));
+  --art-span: 240;
+  --art: max(
+    100cqw / 384,
+    min((100cqh - var(--controls)) / 120, 100cqw / var(--art-span))
+  );
 
   position: relative;
   grid-area: scene;
-
-  /* A screen too wide for its height crops the picture's top, never the floor. */
-  height: min(calc(120 * var(--art)), 100cqh - var(--controls));
   overflow: hidden;
   image-rendering: pixelated;
-  background: url("/brand/dance-off/disco.png") no-repeat center bottom;
-  background-size: calc(384 * var(--art)) calc(120 * var(--art));
+
+  /* The wall's 32-pixel stripe (pale, a line, pink), lined up with the
+     picture's: its colours are disco.png's top row, so they change with it. */
+  background:
+    url("/brand/dance-off/disco.png") no-repeat center bottom /
+      calc(384 * var(--art)) calc(120 * var(--art)),
+    linear-gradient(
+        90deg,
+        #efe6f2 calc(15 * var(--art)),
+        #d6c9dd 0 calc(16 * var(--art)),
+        #fce1e7 0
+      )
+      calc(50% + 16 * var(--art)) 0 / calc(32 * var(--art)) 100% repeat-x;
   border-block: var(--border);
 }
 
@@ -437,7 +455,7 @@
 /* BUILD (#839): a row for the tiles and UNDO under the box. */
 .floorBuild {
   grid-template:
-    "scene scene scene scene scene scene" auto
+    "scene scene scene scene scene scene" minmax(0, 1fr)
     ". replay slower field enter ." auto
     ". tiles tiles tiles tiles ." auto
     ". note note note note ." auto
@@ -535,21 +553,20 @@
   .floor {
     --strip-pad: 10px;
 
-    flex: 0 1 auto;
-    grid-template-rows: minmax(120px, 240px) auto auto;
+    flex: 1 1 auto;
+    grid-template-rows: minmax(120px, 1fr) auto auto;
     column-gap: 8px;
     padding-block-end: 10px;
     container-type: normal;
   }
 
   .floorOver {
+    flex: none;
     grid-template-rows: auto;
   }
 
   .scene {
     --art: 2px;
-
-    height: auto;
   }
 
   .sceneOver {
@@ -628,7 +645,7 @@
   /* BUILD: the sentence gets a row of its own, under REPLAY, SLOWER and CHECK. */
   .floorBuild {
     grid-template:
-      "scene scene scene scene scene scene" minmax(120px, 240px)
+      "scene scene scene scene scene scene" minmax(120px, 1fr)
       ". replay slower . enter ." auto
       ". field field field field ." auto
       ". tiles tiles tiles tiles ." auto

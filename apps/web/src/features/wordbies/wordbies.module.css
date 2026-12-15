@@ -6,7 +6,16 @@
  * step a walk frame, never eased.
  */
 .screen {
-  --art: 4px;
+  --art-base: 4px;
+
+  /* The art pixels across that stay in view when a tall scene scales up. */
+  --art-span: 240;
+
+  /* In the scene (its own container): bigger on a tall screen, as far as the span stays in view. */
+  --art: max(
+    var(--art-base),
+    round(down, min(100cqh / 120, 100cqw / var(--art-span)), 1px)
+  );
   --stik-left: 24px;
   --stop: calc(var(--stik-left) + 30 * var(--art));
   --tag-max: calc(250px * var(--s));
@@ -26,31 +35,37 @@
       var(--tag-pad-y) + 2 * var(--tag-edge)
   );
   --lift: calc(var(--tag-height) + var(--tag-gap));
-
-  max-width: calc(1220px * var(--s));
-  max-height: calc(900px * var(--s));
 }
 
 .board {
-  flex: 0 1 auto;
   min-height: 0;
 }
 
 /* ---------- The scene ---------- */
 
+/* It takes all the height the answer strip leaves (#840), the night sky going
+   on above the picture, and gives way first above a phone's keyboard. */
 .scene {
   position: relative;
-  flex: 0 1 calc(120 * var(--art));
-  min-height: calc(60 * var(--art));
+  flex: 1 1 calc(120 * var(--art-base));
+  min-height: calc(60 * var(--art-base));
 
   /* Its size comes from the board, never its content: tags read its height. */
   container-type: size;
   overflow: hidden;
   image-rendering: pixelated;
-  background: var(--night) url("/brand/wordbies/graveyard.png") no-repeat left
-    bottom;
-  background-size: calc(384 * var(--art)) calc(120 * var(--art));
+  background: var(--night);
   border-block-start: var(--border);
+}
+
+/* The graveyard, inside the scene so its art pixel is the one its sprites
+   stand by; a screen wider than the picture carries on with it. */
+.scene::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: url("/brand/wordbies/graveyard.png") repeat-x left bottom /
+    calc(384 * var(--art)) calc(120 * var(--art));
 }
 
 .stik {
@@ -468,7 +483,7 @@
 
 @media (width < 1200px) {
   .screen {
-    --art: 3px;
+    --art-base: 3px;
     --stik-left: 16px;
     --tag-max: calc(174px * var(--s));
     --tag-font: calc(19px * var(--s));
@@ -492,7 +507,8 @@
 
 @media (width < 600px) {
   .screen {
-    --art: 2px;
+    --art-base: 2px;
+    --art-span: 176;
     --stik-left: 8px;
     --tag-font: calc(15px * var(--s));
     --tag-pad-y: calc(3px * var(--s));

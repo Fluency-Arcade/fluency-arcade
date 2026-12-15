@@ -16,12 +16,21 @@ import styles from "./game.module.css";
  * HUD, the prompt and the answer strip will be (Matt, #502). `plate` is the
  * game's name. A plain component taking `t`, so the page's static shell
  * (with the shell's translator) and the screen waiting for its words (with
- * the pack's) show the same frame.
+ * the pack's) show the same frame. `arcade` gives it an arcade game's
+ * wider screen, as tall as the window (#840).
  */
-export function DuelSkeleton({ t, plate }: { t: Translator; plate: string }) {
+export function DuelSkeleton({
+  t,
+  plate,
+  arcade = false,
+}: {
+  t: Translator;
+  plate: string;
+  arcade?: boolean;
+}) {
   return (
     <Skeleton status={t("nav.loading")}>
-      <div className={styles.screen}>
+      <div className={`${styles.screen} ${arcade ? styles.arcadeScreen : ""}`}>
         <div className={styles.modeBar}>
           <span className={`${u.button} ${styles.modeButton}`}>
             <ChevronIcon className={styles.backChevron} />

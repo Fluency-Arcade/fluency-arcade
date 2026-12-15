@@ -102,11 +102,12 @@
 
 /* ---------- The page of text ---------- */
 
-/* The two lines keep their size, just under the scene, which gives way
-   above a phone's keyboard. */
+/* The two lines keep their size at the bottom of the board, under the
+   scene, which takes the rest of the height and gives way above a phone's
+   keyboard. */
 .page {
   display: flex;
-  flex: 1 0 auto;
+  flex: none;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
