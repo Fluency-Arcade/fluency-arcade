@@ -29,7 +29,8 @@
     "target": "杯子",
     "reading": "bēizi",
     "base": ["cup", "glass"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "北京.beijing",
@@ -69,7 +70,8 @@
     "target": "茶",
     "reading": "chá",
     "base": ["tea"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "吃.to-eat",
@@ -85,7 +87,8 @@
     "target": "出租车",
     "reading": "chūzūchē",
     "base": ["taxi", "cab"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "打电话.to-make-a-phone-call",
@@ -205,7 +208,8 @@
     "target": "饭馆",
     "reading": "fànguǎn",
     "base": ["restaurant"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "飞机.plane",
@@ -317,7 +321,8 @@
     "target": "火车站",
     "reading": "huǒchēzhàn",
     "base": ["train station", "railway station", "station"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "几.how-many-small-number",
@@ -589,7 +594,8 @@
     "target": "钱",
     "reading": "qián",
     "base": ["money"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "请.please",
@@ -659,7 +665,8 @@
     "target": "商店",
     "reading": "shāngdiàn",
     "base": ["shop", "store"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "上.up",
@@ -739,7 +746,8 @@
     "target": "水",
     "reading": "shuǐ",
     "base": ["water"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "水果.fruit",
@@ -1011,7 +1019,8 @@
     "target": "医院",
     "reading": "yīyuàn",
     "base": ["hospital"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "椅子.chair",
@@ -1363,7 +1372,8 @@
     "target": "公共汽车",
     "reading": "gōnggòng qìchē",
     "base": ["bus"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "公斤.kilogram",
@@ -1459,7 +1469,8 @@
     "target": "机场",
     "reading": "jīchǎng",
     "base": ["airport"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "鸡蛋.egg",
@@ -1523,7 +1534,8 @@
     "target": "咖啡",
     "reading": "kāfēi",
     "base": ["coffee"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "开始.to-begin",
@@ -1691,7 +1703,8 @@
     "target": "牛奶",
     "reading": "niúnǎi",
     "base": ["milk"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "女人.woman",
@@ -1723,7 +1736,8 @@
     "target": "票",
     "reading": "piào",
     "base": ["ticket"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "妻子.wife",
@@ -1835,7 +1849,8 @@
     "target": "手机",
     "reading": "shǒujī",
     "base": ["mobile phone", "phone", "cell phone", "mobile"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "送.to-give-as-a-gift",
@@ -2051,7 +2066,8 @@
     "target": "药",
     "reading": "yào",
     "base": ["medicine", "drug"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "要.to-want",
@@ -2339,7 +2355,8 @@
     "target": "包",
     "reading": "bāo",
     "base": ["bag", "package", "to wrap"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "饱.full-after-eating",
@@ -2427,7 +2444,8 @@
     "target": "宾馆",
     "reading": "bīnguǎn",
     "base": ["hotel", "guesthouse"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "冰箱.fridge",
@@ -2443,7 +2461,8 @@
     "target": "菜单",
     "reading": "càidān",
     "base": ["menu"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "参加.to-take-part",
@@ -2475,7 +2494,8 @@
     "target": "超市",
     "reading": "chāoshì",
     "base": ["supermarket"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "衬衫.shirt",
@@ -2627,7 +2647,8 @@
     "target": "地铁",
     "reading": "dìtiě",
     "base": ["underground", "subway", "metro", "tube"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "地图.map",
@@ -2635,7 +2656,8 @@
     "target": "地图",
     "reading": "dìtú",
     "base": ["map"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "灯.lamp",
@@ -2659,7 +2681,8 @@
     "target": "电梯",
     "reading": "diàntī",
     "base": ["lift", "elevator"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "电子.electronic",
@@ -2971,7 +2994,8 @@
     "target": "护照",
     "reading": "hùzhào",
     "base": ["passport"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "花.flower",
@@ -3344,7 +3368,8 @@
     "target": "筷子",
     "reading": "kuàizi",
     "base": ["chopsticks", "chopstick"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "蓝.blue",
@@ -3480,7 +3505,8 @@
     "target": "面包",
     "reading": "miànbāo",
     "base": ["bread"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "面条.noodles",
@@ -3736,7 +3762,8 @@
     "target": "伞",
     "reading": "sǎn",
     "base": ["umbrella"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "上网.to-go-online",
@@ -4016,7 +4043,8 @@
     "target": "洗手间",
     "reading": "xǐshǒujiān",
     "base": ["toilet", "bathroom", "restroom", "washroom"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "洗澡.to-take-a-bath",
@@ -4136,7 +4164,8 @@
     "target": "行李箱",
     "reading": "xínglixiāng",
     "base": ["suitcase", "luggage"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "兴趣.interest",
@@ -4288,7 +4317,8 @@
     "target": "银行",
     "reading": "yínháng",
     "base": ["bank (money)"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "应该.should",
@@ -6072,7 +6102,8 @@
     "target": "价格",
     "reading": "jiàgé",
     "base": ["price"],
-    "tier": 3
+    "tier": 3,
+    "everyday": true
   },
   {
     "id": "坚持.to-persist",
@@ -6748,7 +6779,8 @@
     "target": "毛巾",
     "reading": "máojīn",
     "base": ["towel"],
-    "tier": 3
+    "tier": 3,
+    "everyday": true
   },
   {
     "id": "美丽.beautiful",
@@ -6772,7 +6804,8 @@
     "target": "密码",
     "reading": "mìmǎ",
     "base": ["password", "PIN", "code"],
-    "tier": 3
+    "tier": 3,
+    "everyday": true
   },
   {
     "id": "免费.free-of-charge",
@@ -7252,7 +7285,8 @@
     "target": "入口",
     "reading": "rùkǒu",
     "base": ["entrance", "entry"],
-    "tier": 3
+    "tier": 3,
+    "everyday": true
   },
   {
     "id": "软.soft",
@@ -8340,7 +8374,8 @@
     "target": "钥匙",
     "reading": "yàoshi",
     "base": ["key (for a lock)", "key"],
-    "tier": 3
+    "tier": 3,
+    "everyday": true
   },
   {
     "id": "也许.perhaps",
@@ -9357,5 +9392,68 @@
     "reading": "wéijīn",
     "base": ["scarf"],
     "tier": 3
+  },
+  {
+    "id": "现金.cash",
+    "kind": "word",
+    "target": "现金",
+    "reading": "xiànjīn",
+    "base": ["cash"],
+    "tier": 2,
+    "everyday": true
+  },
+  {
+    "id": "银行卡.bank-card",
+    "kind": "word",
+    "target": "银行卡",
+    "reading": "yínhángkǎ",
+    "base": ["bank card"],
+    "tier": 2,
+    "everyday": true
+  },
+  {
+    "id": "收据.receipt",
+    "kind": "word",
+    "target": "收据",
+    "reading": "shōujù",
+    "base": ["receipt"],
+    "tier": 3,
+    "everyday": true
+  },
+  {
+    "id": "钱包.wallet",
+    "kind": "word",
+    "target": "钱包",
+    "reading": "qiánbāo",
+    "base": ["wallet", "purse"],
+    "tier": 2,
+    "everyday": true
+  },
+  {
+    "id": "出口.exit",
+    "kind": "word",
+    "target": "出口",
+    "reading": "chūkǒu",
+    "base": ["exit"],
+    "tier": 1,
+    "everyday": true
+  },
+  {
+    "id": "药店.pharmacy",
+    "kind": "word",
+    "target": "药店",
+    "reading": "yàodiàn",
+    "base": ["pharmacy", "chemist"],
+    "tier": 2,
+    "everyday": true
+  },
+  {
+    "id": "楼梯.stairs",
+    "kind": "word",
+    "target": "楼梯",
+    "reading": "lóutī",
+    "base": ["stairs"],
+    "tier": 2,
+    "everyday": true
   }
 ]
