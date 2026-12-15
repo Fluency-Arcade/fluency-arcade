@@ -125,19 +125,16 @@ async function expectNoShift(
   await shell.context().close();
 }
 
-guest(
-  "Single player: the active card doesn't move",
-  async ({ page, browser }) => {
-    await page.goto("/play");
-    await expect(
-      page.getByRole("button", { name: en.title.play, exact: true }),
-    ).toBeEnabled();
+guest("ARCADE: the cards don't move", async ({ page, browser }) => {
+  await page.goto("/arcade");
+  const list = page.getByRole("navigation", {
+    name: en.arcadePage.listLabel,
+  });
 
-    await expectNoShift(page, browser, "/play", [
-      page.getByRole("region", { name: en.modes["typing-race"] }),
-    ]);
-  },
-);
+  await expect(list.getByRole("link").first()).toBeVisible();
+
+  await expectNoShift(page, browser, "/arcade", [list]);
+});
 
 signedIn(
   "Daily: BACK, the heading and START QUIZ don't move",
@@ -207,10 +204,10 @@ guest(
     await expectPainted(hub, en.nav.arcadeLine);
     await hub.context().close();
 
-    const single = await staticShell(page, browser, "/play");
+    const arcade = await staticShell(page, browser, "/arcade");
 
-    await expectPainted(single, en.title.play);
-    await single.context().close();
+    await expectPainted(arcade, en.arcadePage.lines.wordbies);
+    await arcade.context().close();
 
     const study = await staticShell(page, browser, "/study", {
       status: false,

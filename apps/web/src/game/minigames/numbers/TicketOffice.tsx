@@ -43,6 +43,7 @@ function OpenOffice({
   onSubmit,
   onSpoken,
   onStart,
+  ready,
 }: PlayAreaProps) {
   const { round, phase, outcome, rounds, startedAt, stage, fxKey } = state;
   // The round's number, so each round's traveller and ticket are fresh.
@@ -94,11 +95,7 @@ function OpenOffice({
             </>
           }
         />
-        {phase === "idle" && (
-          <div className={styles.overlay}>
-            <ReadyStart onStart={onStart} hintClassName={g.sceneHint} />
-          </div>
-        )}
+        {phase === "idle" && <OfficeReady onStart={onStart} ready={ready} />}
         <SceneBands state={state} />
       </div>
       <div className={styles.strip}>
@@ -115,6 +112,22 @@ function OpenOffice({
           />
         )}
       </div>
+    </div>
+  );
+}
+
+/** Over the closed shutter before the first round: START, with HOW TO PLAY under it. */
+function OfficeReady({
+  onStart,
+  ready,
+}: Pick<PlayAreaProps, "onStart" | "ready">) {
+  return (
+    <div className={styles.overlay}>
+      <ReadyStart
+        onStart={onStart}
+        hintClassName={g.sceneHint}
+        settings={ready}
+      />
     </div>
   );
 }

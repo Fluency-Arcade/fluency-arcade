@@ -42,16 +42,12 @@ export const en = {
   /** WORDS FROM (#771): how much of a solo game comes from the Wordbook, for an account. */
   wordsFrom: {
     label: "Words from",
-    new: "NEW",
-    wordbook: "WORDBOOK",
-    /** Under the slider: Wordbies (#785), which has no settings of its own, follows it too. */
-    alsoWordbies: "Wordbies uses this too.",
-    /** The five steps, NEW to WORDBOOK. */
+    /** The five steps, NEW to WORDBOOK, as its chip on a ready screen shows them. */
     steps: {
       allNew: "ALL NEW",
-      quarter: "25% WORDBOOK",
+      quarter: "25%",
       half: "HALF",
-      threeQuarters: "75% WORDBOOK",
+      threeQuarters: "75%",
       allWordbook: "ALL WORDBOOK",
     },
   },
@@ -119,7 +115,7 @@ export const en = {
     quickRight: "{n} OF {of} RIGHT",
     quickRightShort: "{n}/{of}",
     keepChecking:
-      "Your first 5 games keep checking. Take it again any time with FIND MY LEVEL by the difficulty.",
+      "Your first 5 games keep checking. Take it again any time with FIND MY LEVEL in a game's HOW TO PLAY.",
     start: "START PLAYING",
     /** The link to take the check again. */
     findMyLevel: "FIND MY LEVEL",
@@ -283,9 +279,6 @@ export const en = {
     oneWord: "1 WORD",
     previewAria: "Words typed against the clock",
     spaceKey: "SPACE",
-    /** Avalanche run's ready screen, under START. */
-    howTo:
-      "Type the words to keep Stik ahead of the snow. Slow down and it catches up.",
     /** The HUD's count, and game over's, of the times the snow wave caught Stik. */
     caught: "CAUGHT ×{n}",
     caughtAria: "Caught by the snow {n, plural, one {once} other {# times}}",
@@ -406,13 +399,6 @@ export const en = {
     /** Wordbies' direction chip: the base and target codes, from → to. */
     direction: "{from} → {to}",
     directionLabel: "Direction",
-    wordsFromSteps: {
-      allNew: "ALL NEW",
-      quarter: "25%",
-      half: "HALF",
-      threeQuarters: "75%",
-      allWordbook: "ALL WORDBOOK",
-    },
   },
   /** Wordbies (#595): word monsters walk at Stik; type their words' translations to knock them out. */
   wordbies: {
@@ -420,6 +406,15 @@ export const en = {
     title: "Wordbies",
     name: "WORDBIES",
     backAria: "Back to Arcade",
+    /** HOW TO PLAY, from the ? chip on the ready screen (#823). */
+    howTo: {
+      steps: [
+        "A Wordbie walks in with a word on its tag",
+        "Type its translation and press Enter before it reaches Stik",
+        "Wait and its tag fills in, a letter at a time; then it scores nothing",
+      ],
+      rule: "A Wordbie that reaches Stik breaks a heart. Each wave is bigger and faster.",
+    },
     wave: "WAVE {n}",
     /** The band as a wave sets off: how many it sends. */
     waveLine: "{n} WORDBIES · FASTER",
@@ -547,18 +542,8 @@ export const en = {
   },
   title: {
     play: "PLAY",
-    choose: "Choose {name}",
     close: "Close",
-    previous: "Previous minigame",
-    next: "Next minigame",
-    pageOf: "Minigame {n} of {total}",
-    /** The button over the carousel that opens the settings dialog. */
-    settings: "SETTINGS",
     howTo: "HOW TO PLAY",
-    credits: "Credits",
-    creditsTitle: "CREDITS",
-    /** At the foot of the Credits dialog, to the Credits page. */
-    allCredits: "All credits",
   },
   minigameInfo: {
     "word-strike": {

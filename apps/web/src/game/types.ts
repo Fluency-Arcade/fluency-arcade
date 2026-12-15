@@ -45,7 +45,7 @@ export interface PlayAreaProps {
   onSpoken: () => void;
   /** An arcade game's ready screen, drawn in its scene: START pressed. */
   onStart: () => void;
-  /** An arcade game's ready screen: shown over START (Listening's text switch). */
+  /** An arcade game's ready screen: its settings under START (`ReadyChips`); none in a practice duel or the daily challenge. */
   ready?: ReactNode;
 }
 
@@ -146,6 +146,8 @@ export interface MinigameScreenProps {
   onMenu: () => void;
   /** Opens the sign-in dialog for a guest's coach tip. */
   onOpenSignIn: () => void;
+  /** Its settings under START on the ready screen (`ReadyChips`). */
+  settings: ReactNode;
 }
 
 /**

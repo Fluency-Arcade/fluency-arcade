@@ -30,7 +30,7 @@ export function PromptBoard({
   pack: PackShell;
   fuseLit: number;
   onStart: () => void;
-  /** Shown over START on the ready screen: Listening's text switch. */
+  /** Under START on an arcade game's ready screen: its settings. */
   ready?: ReactNode;
   /** Matching pairs: the tiles, shown under the board's fuse in place of the prompt. */
   grid?: ReactNode;
@@ -47,12 +47,7 @@ export function PromptBoard({
 
   return (
     <div className={`${styles.promptArea} ${onBoard ? styles.boardArea : ""}`}>
-      {phase === "idle" && (
-        <>
-          {ready && <div className={styles.readyOver}>{ready}</div>}
-          <ReadyStart onStart={onStart} />
-        </>
-      )}
+      {phase === "idle" && <ReadyStart onStart={onStart} settings={ready} />}
 
       <div className={styles.countdownLive} role="status" aria-live="assertive">
         {phase === "countdown" && (

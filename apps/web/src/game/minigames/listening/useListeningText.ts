@@ -14,13 +14,15 @@ export const listeningTextSetting = storedSetting<RaceText>(
 );
 
 /**
- * The text a solo duel deals: Listening's remembered switch where the pack
- * has sentences for it (`offered`, which shows the switch), otherwise words.
+ * The text a solo duel deals: Listening's remembered WORDS or SENTENCES
+ * where the pack has sentences for it (its chip shows then), otherwise words.
  */
-export function useListeningText(minigame: MinigameId, pack: LanguagePack) {
+export function useListeningText(
+  minigame: MinigameId,
+  pack: LanguagePack,
+): RaceText {
   const chosen = listeningTextSetting.useValue();
   const offered = minigame === "listening" && hasListeningSentences(pack);
-  const text: RaceText = offered ? chosen : "words";
 
-  return { offered, text };
+  return offered ? chosen : "words";
 }

@@ -6,7 +6,7 @@ import type { Direction } from "@fluency-arcade/core/game/types";
  * keeps no best; it is asked in the way the Wordbook picked, without changing
  * the saved direction.
  */
-export interface SoloPractice {
+interface SoloPractice {
   direction: Direction;
   itemIds: readonly string[];
 }

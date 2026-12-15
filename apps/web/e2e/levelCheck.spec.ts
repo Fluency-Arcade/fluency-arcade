@@ -5,6 +5,7 @@ import words from "@fluency-arcade/core/packs/ko-en/words.json";
 import { type BrowserContext, expect, type Page } from "@playwright/test";
 
 import { LEVEL_CHECK_COOKIE } from "../src/features/level-check/levelCheckCookie";
+import { chip, chipName, howToChip } from "./fixtures/chips";
 import { fastForwardTo, openGameFromHub } from "./fixtures/duel";
 import { expectHydrated } from "./fixtures/hydration";
 import { test } from "./fixtures/signedIn";
@@ -58,20 +59,24 @@ async function keepCookie(context: BrowserContext, baseURL?: string) {
   }
 }
 
-/** Opens `/play`'s difficulty row, in SETTINGS on a phone. */
-async function openDifficulty(page: Page, isMobile: boolean) {
-  await page.goto("/play");
-
-  if (isMobile) {
-    const settings = page.getByRole("button", { name: en.title.settings });
-
-    await expectHydrated(settings);
-    await settings.click();
-  }
+/** Opens Avalanche run's ready screen, its DIFFICULTY chip live. */
+async function openDifficulty(page: Page) {
+  await page.goto("/play?game=typing-race");
+  await expectHydrated(chip(page, en.difficulty.label));
 }
 
-const difficulty = (page: Page, name: string) =>
-  page.getByRole("radio", { name });
+/** The DIFFICULTY chip shows `name`. */
+const expectDifficulty = (page: Page, name: string) =>
+  expect(chip(page, en.difficulty.label)).toHaveAccessibleName(
+    chipName(en.difficulty.label, name),
+  );
+
+/** FIND MY LEVEL, in the game's HOW TO PLAY. */
+async function findMyLevel(page: Page) {
+  await howToChip(page).click();
+
+  return page.getByRole("link", { name: en.levelCheck.findMyLevel });
+}
 
 /** BRAND NEW on Where are you?: EASY, with no word check. */
 async function brandNew(page: Page) {
@@ -209,44 +214,33 @@ test("A new account finds its level: band 2 fails, band 1 passes, 4 of 5 in the 
   await page.getByRole("button", { name: en.levelCheck.start }).click();
   await expect(hubLink(page)).toBeVisible();
 
-  // The Single player area plays at NORMAL now, with FIND MY LEVEL by it
-  // (in SETTINGS on a phone).
-  await openDifficulty(page, isMobile);
-  await expect(difficulty(page, en.difficulty.names.normal)).toHaveAttribute(
-    "aria-checked",
-    "true",
-  );
-  await expect(
-    page.getByRole("link", { name: en.levelCheck.findMyLevel }),
-  ).toBeVisible();
+  // Each game plays at NORMAL now, with FIND MY LEVEL in its HOW TO PLAY.
+  await openDifficulty(page);
+  await expectDifficulty(page, en.difficulty.names.normal);
+  await expect(await findMyLevel(page)).toBeVisible();
 });
 
-test("FIND MY LEVEL retakes the check from Single player, with BACK in place of SKIP", async ({
+test("FIND MY LEVEL retakes the check from a game's HOW TO PLAY, with BACK in place of SKIP", async ({
   page,
-  isMobile,
 }) => {
-  await openDifficulty(page, isMobile);
-  await page.getByRole("link", { name: en.levelCheck.findMyLevel }).click();
+  await openDifficulty(page);
+  await (await findMyLevel(page)).click();
   await expect(page).toHaveURL("/level");
   await expect(page.getByRole("link", { name: en.nav.backAria })).toBeVisible();
   await expect(
     page.getByRole("button", { name: en.levelCheck.skip }),
   ).toHaveCount(0);
   await brandNew(page);
-  await expect(page).toHaveURL("/play");
+  await expect(page).toHaveURL("/arcade");
 
-  await openDifficulty(page, isMobile);
-  await expect(difficulty(page, en.difficulty.names.easy)).toHaveAttribute(
-    "aria-checked",
-    "true",
-  );
+  await openDifficulty(page);
+  await expectDifficulty(page, en.difficulty.names.easy);
 });
 
 test("A Typing race all right after the check asks TOO EASY?, and MOVE UP sets the next difficulty", async ({
   page,
   context,
   baseURL,
-  isMobile,
 }) => {
   await page.goto("/");
   await brandNew(page);
@@ -284,9 +278,6 @@ test("A Typing race all right after the check asks TOO EASY?, and MOVE UP sets t
     .click();
   await expect(page.getByText(en.levelNudge.upTitle)).toHaveCount(0);
 
-  await openDifficulty(page, isMobile);
-  await expect(difficulty(page, en.difficulty.names.normal)).toHaveAttribute(
-    "aria-checked",
-    "true",
-  );
+  await openDifficulty(page);
+  await expectDifficulty(page, en.difficulty.names.normal);
 });

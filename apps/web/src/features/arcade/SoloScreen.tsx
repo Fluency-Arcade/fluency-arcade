@@ -3,8 +3,9 @@
 import type { MissedLists } from "@fluency-arcade/core/features/study/missedLists";
 import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
 import { loadPack } from "@fluency-arcade/core/packs/index";
+import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useRouter } from "next/navigation";
-import { use } from "react";
+import { type ReactNode, use } from "react";
 
 import {
   type DifficultyGame,
@@ -23,6 +24,7 @@ import {
 import { packVars } from "../../components/packVars";
 import { PortalRoot } from "../../components/ui/PortalRoot";
 import { Duel } from "../duel/Duel";
+import { DanceChips, RaceChips, TicketChips } from "./GameChips";
 import { useSoloView } from "./useSoloView";
 import { usesWordMix, useWordsFrom, type WordMixGame } from "./wordsFrom";
 
@@ -37,6 +39,27 @@ const ownSettingsGame = (
   id: MinigameId,
 ): (DifficultyGame & WordMixGame) | null =>
   id === "typing-race" || id === "listening" ? id : null;
+
+/**
+ * A game's settings under START (#823): an arcade game's own chips; none
+ * for a practice duel, or a practice game opened by a hub tip.
+ */
+function gameSettings(
+  game: MinigameId,
+  pack: LanguagePack,
+  signedIn: boolean,
+): ReactNode {
+  switch (game) {
+    case "typing-race":
+      return <RaceChips pack={pack} signedIn={signedIn} />;
+    case "listening":
+      return <DanceChips pack={pack} signedIn={signedIn} />;
+    case "numbers":
+      return <TicketChips pack={pack} signedIn={signedIn} />;
+    default:
+      return null;
+  }
+}
 
 /**
  * The game runner at `/play?game=` (#823): the chosen pack's game, opened
@@ -80,6 +103,8 @@ function SoloView({
   const { run, practice } = useSoloView(pack, direction, missed);
   const mix = usesWordMix(game) ? wordsFrom?.mix : undefined;
   const toArcade = () => router.push("/arcade");
+  const settings =
+    practice == null && gameSettings(game, pack, account.user != null);
 
   return (
     <PortalRoot
@@ -98,6 +123,7 @@ function SoloView({
           onMenu={toArcade}
           account={account}
           onOpenSignIn={openSignIn}
+          settings={settings}
         />
       ) : (
         <minigame.Screen
@@ -108,6 +134,7 @@ function SoloView({
           account={account}
           onMenu={toArcade}
           onOpenSignIn={openSignIn}
+          settings={settings}
         />
       )}
       <MenuSignIn />

@@ -27,6 +27,12 @@
   background: var(--strip);
 }
 
+/* Before the first round: the round's controls already in the strip, greyed
+   out (round 64 way 1), so nothing moves on START. */
+.floorReady :is(.replay, .slower, .field, .enter, .note) {
+  opacity: 0.45;
+}
+
 /* Game over: the short picture over the panel, as wide as the floor. */
 .floorOver {
   flex: none;
@@ -298,6 +304,12 @@
   gap: calc(16px * var(--s));
   align-items: center;
   justify-content: center;
+}
+
+/* START and the settings sit high, over the disco ball, clear of Stik and Boom (Ar64EDanceDesk). */
+.readyOverlay {
+  justify-content: flex-start;
+  padding-top: calc(16px * var(--s));
 }
 
 /* ---------- The controls strip ---------- */
