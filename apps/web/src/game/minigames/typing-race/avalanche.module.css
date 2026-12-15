@@ -1,0 +1,330 @@
+/*
+ * Avalanche run's scene (design round 61, option A): the mountain in three
+ * parallax layers, the snow wave and Stik on his sledge, drawn from the
+ * sprite sheets in /brand/avalanche at whole pixels of art (`--art`). Sizes
+ * and places are the boards', in art pixels.
+ */
+
+.scene {
+  /* One art pixel: 4 screen pixels on a desktop, whole so the sprites stay sharp. */
+  --art: round(down, calc(4px * var(--s)), 1px);
+
+  /* Where Stik sits, and how far back the wave can be from him at full lead. */
+  --stik-x: 120;
+  --wave-range: 118;
+
+  position: relative;
+  flex: 0 1 calc(120 * var(--art));
+  min-height: calc(50 * var(--art));
+  overflow: hidden;
+  image-rendering: pixelated;
+
+  /* The sky sheet's own colour, above where the sheet ends. */
+  background: #a8f0e4;
+}
+
+.art,
+.calls {
+  position: absolute;
+  inset: 0;
+}
+
+.calls {
+  z-index: 7;
+  pointer-events: none;
+}
+
+/* ---------- The mountain ---------- */
+
+.layer {
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(120 * var(--art));
+  background-repeat: repeat-x;
+  background-position: 0 0;
+  background-size: calc(384 * var(--art)) calc(120 * var(--art));
+}
+
+.sky {
+  background-image: url("/brand/avalanche/mountain-sky.png");
+  animation: scroll 60s steps(384) infinite;
+}
+
+.hills {
+  background-image: url("/brand/avalanche/mountain-hills.png");
+  animation: scroll 14s steps(384) infinite;
+}
+
+.ground {
+  background-image: url("/brand/avalanche/mountain-ground.png");
+  animation: scroll 2.4s steps(96) infinite;
+}
+
+@keyframes scroll {
+  to {
+    background-position: calc(-384 * var(--art)) 0;
+  }
+}
+
+/* ---------- Sprites ---------- */
+
+.sprite {
+  position: absolute;
+  background-repeat: no-repeat;
+}
+
+/* Stik's sheet: 11 frames of 56 × 40, ride 0–1, stumble 3, tumble 4–7, dusted 8, cheer 9–10. */
+.stik {
+  bottom: calc(14 * var(--art));
+  left: calc(var(--stik-x) * var(--art));
+  z-index: 3;
+  width: calc(56 * var(--art));
+  height: calc(40 * var(--art));
+  background-image: url("/brand/avalanche/stik-sledge.png");
+  background-position: 0 0;
+  background-size: calc(616 * var(--art)) calc(40 * var(--art));
+}
+
+.ride {
+  animation: ride 320ms steps(2) infinite;
+}
+
+.stumble {
+  background-position: calc(-168 * var(--art)) 0;
+}
+
+.tumble {
+  background-position: calc(-224 * var(--art)) 0;
+  animation: tumble 360ms steps(4) infinite;
+}
+
+.dusted {
+  background-position: calc(-448 * var(--art)) 0;
+}
+
+.cheer {
+  background-position: calc(-504 * var(--art)) 0;
+  animation: cheer 500ms steps(2) infinite;
+}
+
+@keyframes ride {
+  to {
+    background-position: calc(-112 * var(--art)) 0;
+  }
+}
+
+@keyframes tumble {
+  to {
+    background-position: calc(-448 * var(--art)) 0;
+  }
+}
+
+@keyframes cheer {
+  to {
+    background-position: calc(-616 * var(--art)) 0;
+  }
+}
+
+/* Speed lines behind Stik as he pulls ahead: three short dashes. */
+.speed,
+.speed::before,
+.speed::after {
+  position: absolute;
+  height: var(--art);
+  background: var(--muted);
+}
+
+.speed {
+  bottom: calc(26 * var(--art));
+  left: calc((var(--stik-x) - 14) * var(--art));
+  z-index: 2;
+  width: calc(7.5 * var(--art));
+}
+
+.speed::before,
+.speed::after {
+  content: "";
+}
+
+.speed::before {
+  bottom: calc(7 * var(--art));
+  left: calc(8 * var(--art));
+  width: calc(11.5 * var(--art));
+}
+
+.speed::after {
+  bottom: calc(14 * var(--art));
+  left: calc(-4 * var(--art));
+  width: calc(15.5 * var(--art));
+}
+
+/* The wave's sheet: churn 0–3, surge 4, frames of 72 × 100. Its front is
+   `--lead` of the way back from Stik, in whole art pixels. */
+.wave {
+  bottom: calc(8 * var(--art));
+  left: calc(
+    (var(--stik-x) - 54 - round(var(--lead) * var(--wave-range), 1)) *
+      var(--art)
+  );
+  z-index: 6;
+  width: calc(72 * var(--art));
+  height: calc(100 * var(--art));
+  background-image: url("/brand/avalanche/snow-wave.png");
+  background-size: calc(360 * var(--art)) calc(100 * var(--art));
+  animation: churn 480ms steps(4) infinite;
+}
+
+.back {
+  z-index: 5;
+  margin-inline-start: calc(-52 * var(--art));
+  animation-delay: -120ms;
+}
+
+.back.far {
+  z-index: 4;
+  margin-inline-start: calc(-104 * var(--art));
+  animation-delay: -240ms;
+}
+
+.surge {
+  background-position: calc(-288 * var(--art)) 0;
+  animation: none;
+}
+
+@keyframes churn {
+  to {
+    background-position: calc(-288 * var(--art)) 0;
+  }
+}
+
+.flag {
+  bottom: calc(17 * var(--art));
+  left: calc((var(--stik-x) + 30) * var(--art));
+  z-index: 2;
+  width: calc(24 * var(--art));
+  height: calc(44 * var(--art));
+  background-image: url("/brand/avalanche/checkpoint-flag.png");
+  background-size: calc(48 * var(--art)) calc(44 * var(--art));
+  animation: flap 400ms steps(2) infinite;
+}
+
+@keyframes flap {
+  to {
+    background-position: calc(-48 * var(--art)) 0;
+  }
+}
+
+.lodge {
+  bottom: calc(17 * var(--art));
+  z-index: 2;
+  width: calc(80 * var(--art));
+  height: calc(60 * var(--art));
+  background-image: url("/brand/avalanche/lodge.png");
+  background-size: 100% 100%;
+}
+
+/* Before GO and at game over nothing moves. */
+.still .layer,
+.still .sprite {
+  animation: none;
+}
+
+/* ---------- STEEPER! and CAUGHT! ---------- */
+
+.band {
+  position: absolute;
+  inset-inline: 0;
+  top: 30%;
+  padding: calc(14px * var(--s)) 0 calc(16px * var(--s));
+  color: var(--board);
+  text-align: center;
+  background: var(--ink);
+  box-shadow: 0 calc(6px * var(--s)) 0 var(--night);
+}
+
+.band b {
+  display: block;
+  font-size: calc(40px * var(--s));
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 6px;
+}
+
+.band span {
+  font-size: calc(15px * var(--s));
+  letter-spacing: 2px;
+}
+
+.pop {
+  position: absolute;
+  bottom: calc(76 * var(--art));
+  left: calc((var(--stik-x) + 66) * var(--art));
+  padding: 4px 10px 6px;
+  font-size: calc(24px * var(--s));
+  font-weight: 700;
+  color: var(--rival-ink);
+  letter-spacing: 2px;
+  background: var(--board);
+  border: 4px solid var(--night);
+  box-shadow: 4px 4px 0 var(--night);
+}
+
+/* ---------- Game over's strip ---------- */
+
+.strip {
+  --stik-x: 110;
+
+  flex: none;
+  height: calc(64 * var(--art));
+  min-height: 0;
+}
+
+.strip .wave {
+  left: calc(-6 * var(--art));
+}
+
+/* Got away: Stik cheering just short of the lodge at the strip's right edge. */
+.away .stik {
+  left: calc(100% - 145 * var(--art));
+}
+
+.away .lodge {
+  right: calc(-5 * var(--art));
+  left: auto;
+}
+
+/* ---------- Phone ---------- */
+
+@media (width < 600px) {
+  .scene {
+    --art: 2px;
+    --stik-x: 70;
+    --wave-range: 76;
+  }
+
+  .band {
+    top: 22%;
+  }
+
+  .pop {
+    bottom: calc(66 * var(--art));
+    left: calc((var(--stik-x) + 54) * var(--art));
+    border-width: 3px;
+    box-shadow: 3px 3px 0 var(--night);
+  }
+
+  .strip {
+    --stik-x: 60;
+  }
+
+  .strip .wave {
+    left: calc(-20 * var(--art));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer,
+  .sprite {
+    animation: none;
+  }
+}

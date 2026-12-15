@@ -18,8 +18,8 @@ export function DuelModeBar({
 }: {
   /** A daily challenge's (`dailyTotal`) Stik stays on the ledge at game over, idle: DAILY DONE has no coach row (round 45, DdADoneDesk). */
   state: Pick<DuelState, "phase" | "fxKey" | "dailyTotal">;
-  /** Stik's reaction (`stikReaction`); a Typing race run has no outcomes, so Stik idles. */
-  stik: StikReaction;
+  /** Stik's reaction (`stikReaction`); absent when Stik is in the game's own scene (Avalanche run), leaving the ledge empty. */
+  stik?: StikReaction;
   onMenu: () => void;
 }) {
   const t = useTranslations();
@@ -40,7 +40,7 @@ export function DuelModeBar({
       {/* Stik stands on the board's top edge, in a slot that keeps its room
           in the bar; at game over Stik leaves it for the coach row. */}
       <span className={styles.stikSlot}>
-        {(!over || stikStays) && (
+        {stik && (!over || stikStays) && (
           <Stik
             key={state.fxKey}
             pose={stik.pose}

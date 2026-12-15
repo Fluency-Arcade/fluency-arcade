@@ -9,30 +9,34 @@ import {
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 
-import { Button } from "@/components/ui/Button";
 import { GameOverCoach } from "@/features/coach/GameOverCoach";
+import { GameOverPanel } from "@/features/duel/GameOverPanel";
 import { LevelNudge } from "@/features/level-check/LevelNudge";
 
+import { AvalancheStrip } from "./AvalancheScene";
 import { RaceReview } from "./RaceReview";
 
-import game from "@/features/duel/game.module.css";
 import go from "@/features/duel/gameOver.module.css";
 
 import r from "./race.module.css";
 
 /**
- * A run's game over (board TrOver), in the board's place as every game's
- * is: TIME'S UP with the WPM, accuracy and words typed, START to play again,
- * Stik's tip, then the mistyped words to review.
+ * A run's game over (boards Av61AOver and Av61AOverCaught) on the shared
+ * panel: Stik at the lodge or in the snow over TIME'S UP, the WPM and
+ * accuracy with GOT AWAY or CAUGHT ×n, the words typed, START to play
+ * again, Stik's tip, then the mistyped words to review.
  */
 export function RaceGameOver({
   state,
+  caught,
   pack,
   signedIn,
   onStart,
   onOpenSignIn,
 }: {
   state: RaceState;
+  /** The times the snow caught Stik in the run. */
+  caught: number;
   pack: LanguagePack;
   signedIn: boolean;
   onStart: () => void;
@@ -45,56 +49,64 @@ export function RaceGameOver({
   const rounds = raceRounds(state);
 
   return (
-    <div className={go.panel} role="status">
-      <div className={go.column}>
-        <div className={`${go.header} ${misses.length === 0 ? go.alone : ""}`}>
-          <span className={go.title}>{t("race.timesUp")}</span>
-          <span className={go.summary}>
-            <span className={go.score}>
-              {t("race.result", { wpm, accuracy })}
-              {state.newBest && (
-                <span className={go.newBest}>{t("newBest")}</span>
-              )}
-            </span>
-            <span className={r.overWords}>
-              {finished === 1
-                ? t("race.oneWord")
-                : t("race.words", { n: finished })}
-              {state.best != null &&
-                !state.newBest &&
-                ` · ${t("race.best", { n: state.best })}`}
-            </span>
-          </span>
-          <span className={go.action}>
-            <Button
-              variant="primary"
-              className={`${game.goldButton} ${go.start}`}
-              // eslint-disable-next-line jsx-a11y/no-autofocus -- focus moves to the next action at game over (docs/standards.md section 6).
-              autoFocus
-              onClick={onStart}
+    <>
+      <AvalancheStrip caught={caught > 0} />
+      <GameOverPanel
+        // The run's own review list stands in for the rounds lost.
+        state={{
+          rounds: [],
+          score: wpm,
+          practice: false,
+          newBest: state.newBest,
+        }}
+        pack={pack}
+        onStart={onStart}
+        title={t("race.timesUp")}
+        result={
+          <>
+            {t("race.result", { wpm, accuracy })}
+            <span
+              className={`${r.verdict} ${caught > 0 ? r.caughtVerdict : ""}`}
             >
-              {t("start")}
-            </Button>
+              {caught > 0 ? t("race.caught", { n: caught }) : t("race.gotAway")}
+            </span>
+            {state.newBest && (
+              <span className={go.newBest}>{t("newBest")}</span>
+            )}
+          </>
+        }
+        detail={
+          <span className={r.overWords}>
+            {finished === 1
+              ? t("race.oneWord")
+              : t("race.words", { n: finished })}
+            {state.best != null &&
+              !state.newBest &&
+              ` · ${t("race.best", { n: state.best })}`}
           </span>
-        </div>
-        <LevelNudge
-          rounds={rounds.length}
-          right={rounds.filter((r) => r.right).length}
-        />
-        <GameOverCoach
-          game={{
-            startedAt: state.startedAt,
-            rounds,
-            newBest: state.newBest,
-            dailyDone: null,
-          }}
-          pack={pack}
-          signedIn={signedIn}
-          daily={null}
-          onOpenSignIn={onOpenSignIn}
-        />
-        {misses.length > 0 && <RaceReview misses={misses} pack={pack} />}
-      </div>
-    </div>
+        }
+        nudge={
+          <LevelNudge
+            rounds={rounds.length}
+            right={rounds.filter((r) => r.right).length}
+          />
+        }
+        coach={
+          <GameOverCoach
+            game={{
+              startedAt: state.startedAt,
+              rounds,
+              newBest: state.newBest,
+              dailyDone: null,
+            }}
+            pack={pack}
+            signedIn={signedIn}
+            daily={null}
+            onOpenSignIn={onOpenSignIn}
+          />
+        }
+        review={misses.length > 0 && <RaceReview misses={misses} pack={pack} />}
+      />
+    </>
   );
 }

@@ -19,7 +19,7 @@ export const en = {
     "multiple-choice": "Multiple choice",
     "sentence-building": "Sentence building",
     "matching-pairs": "Matching pairs",
-    "typing-race": "Typing race",
+    "typing-race": "Avalanche run",
     listening: "Listening",
     numbers: "Numbers",
   } satisfies Record<MinigameId, string>,
@@ -233,6 +233,20 @@ export const en = {
     oneWord: "1 WORD",
     previewAria: "Words typed against the clock",
     spaceKey: "SPACE",
+    /** Avalanche run's ready screen, under START. */
+    howTo:
+      "Type the words to keep Stik ahead of the snow. Slow down and it catches up.",
+    /** The HUD's count, and game over's, of the times the snow wave caught Stik. */
+    caught: "CAUGHT ×{n}",
+    caughtAria: "Caught by the snow {n, plural, one {once} other {# times}}",
+    /** Over the scene as the wave reaches Stik. */
+    caughtPop: "CAUGHT!",
+    /** The band at a checkpoint, at 0:40 and 0:20 on the clock. */
+    steeper: "STEEPER!",
+    checkpoint:
+      "{n, plural, =1 {CHECKPOINT 1 · THE SNOW SPEEDS UP} other {CHECKPOINT 2 · LAST 20 SECONDS}}",
+    /** Game over when the wave never caught Stik: he reached the lodge. */
+    gotAway: "GOT AWAY",
   },
   matchBoardLabel: "Tiles to pair",
   inputLabel: "Your answer",

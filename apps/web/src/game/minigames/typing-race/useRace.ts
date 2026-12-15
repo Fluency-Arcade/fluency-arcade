@@ -207,8 +207,11 @@ export function useRace(
   // Leaving mid-run (BACK) unmounts the screen; a closed tab loses it.
   useEffect(() => () => sendFromEffect(), []);
 
-  /** START on the ready screen, or play again after game over. */
-  const start = () => dispatch({ type: "countdown" });
+  /** START on the ready screen, or play again after game over: the clock shows a full minute again. */
+  const start = () => {
+    setSecondsLeft(RACE.runMs / 1000);
+    dispatch({ type: "countdown" });
+  };
 
   /**
    * What the input holds now; returns the word still being typed, which the
