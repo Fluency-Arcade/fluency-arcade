@@ -601,6 +601,7 @@
 .step .tag {
   position: static;
   overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
   box-shadow: 2px 2px 0 var(--night);
   transform: none;
