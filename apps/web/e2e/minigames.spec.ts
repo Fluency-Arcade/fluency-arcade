@@ -229,8 +229,12 @@ test("Listening's SENTENCES says a sentence, again slower, and is remembered", a
     .toBe(LISTENING.slowerRate);
   await expect.poll(() => lastSaid(page)).toBe(said);
 
-  // Typed with its spaces and full stops left out: still right.
-  await answerListening(page, (sentence) => sentence.replace(/[\s.]/g, ""));
+  // Typed without its spaces and the punctuation you can't hear (¿ ? , and
+  // the rest), as the note under the box says: still right.
+  await expect(page.getByText(en.listening.spacingNote)).toBeVisible();
+  await answerListening(page, (sentence) =>
+    sentence.replace(/[\s.?¿!¡,;:…«»"“”]/g, ""),
+  );
   await finish(page);
 
   // Remembered in this browser: a fresh visit opens Listening on SENTENCES.

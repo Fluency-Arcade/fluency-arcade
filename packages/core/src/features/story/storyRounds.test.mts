@@ -136,6 +136,10 @@ describe("storyRound at Hard", () => {
     assert.ok(right("아니요, 시원한  커피 주세요"));
   });
 
+  it("counts the punctuation that isn't a full stop, unlike Listening", () => {
+    assert.ok(!right("아니요, 시원한 커피 주세요?"));
+  });
+
   it("takes one of the line's listed answers", () => {
     assert.ok(right("아니요 시원한 커피 주세요"));
   });

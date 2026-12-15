@@ -6,7 +6,10 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { withoutSpacing } from "../../../features/story/lineAnswer.ts";
+import {
+  withoutSpacing,
+  withoutUnheard,
+} from "../../../features/story/lineAnswer.ts";
 import {
   askableGaps,
   askableWords,
@@ -25,6 +28,9 @@ import {
 } from "./typedListeningRounds.ts";
 
 const packs = await Promise.all(listPacks().map((m) => loadPack(m.id)));
+
+/** The sentence punctuation a player can't hear, written out apart from the code under test. */
+const UNHEARD = /[?¿!¡,;:…«»"“”？！，、；：]/gu;
 
 describe("buildTypedListeningRound", () => {
   for (const pack of packs) {
@@ -115,7 +121,62 @@ describe("buildTypedListeningSentenceRound", () => {
         assert.ok(isRightAnswer(pack, round, withoutSpacing(said)), gap.id);
       }
     });
+
+    it(`${pack.meta.id}: takes the sentence without the punctuation you can't hear, but not with a word changed`, () => {
+      for (const gap of askableGaps(pack)) {
+        const round = buildTypedListeningSentenceRound(pack, gap);
+        const changed = gap.sentence.replace("___", "zzz");
+
+        assert.ok(
+          isRightAnswer(pack, round, fullSentence(gap).replace(UNHEARD, "")),
+          gap.id,
+        );
+        assert.equal(isRightAnswer(pack, round, changed), false, gap.id);
+        assert.equal(
+          isRightAnswer(pack, round, changed.replace(UNHEARD, "")),
+          false,
+          gap.id,
+        );
+      }
+    });
   }
+
+  it("doesn't count question marks, commas or full-width marks", async () => {
+    const typed = async (packId: string, gapId: string, given: string) => {
+      const pack = await loadPack(packId);
+      const gap = askableGaps(pack).find((g) => g.id === gapId);
+
+      assert.ok(gap, gapId);
+
+      return isRightAnswer(
+        pack,
+        buildTypedListeningSentenceRound(pack, gap),
+        given,
+      );
+    };
+
+    assert.ok(await typed("es-en", "gap.where-key", "Donde esta la llave"));
+    assert.ok(await typed("zh-en", "gap.what-is-this", "这是什么"));
+    assert.ok(
+      await typed("es-en", "gap.want-coffee", "quiero un cafe por favor"),
+    );
+    assert.equal(
+      await typed("es-en", "gap.where-key", "¿Dónde es la llave?"),
+      false,
+    );
+  });
+
+  it("counts French apostrophes", async () => {
+    const pack = await loadPack("fr-en");
+    const gap = askableGaps(pack).find((g) => g.sentence.startsWith("J'aime"));
+
+    assert.ok(gap);
+    const round = buildTypedListeningSentenceRound(pack, gap);
+    const said = fullSentence(gap);
+
+    assert.ok(isRightAnswer(pack, round, said));
+    assert.equal(isRightAnswer(pack, round, said.replace("'", "")), false);
+  });
 
   it("takes the sentence's other word orders", async () => {
     const pack = await loadPack("es-en");
@@ -134,6 +195,24 @@ describe("withoutSpacing", () => {
     assert.equal(withoutSpacing("Hay un árbol."), "Hayunárbol");
     assert.equal(withoutSpacing("猫が寝ています。"), "猫が寝ています");
     assert.equal(withoutSpacing("¿Qué es?"), "¿Quées?");
+  });
+});
+
+describe("withoutUnheard", () => {
+  it("leaves out spaces, full stops and the punctuation you can't hear", () => {
+    assert.equal(withoutUnheard("¿Dónde está la llave?"), "Dóndeestálallave");
+    assert.equal(withoutUnheard("这是什么？"), "这是什么");
+    assert.equal(
+      withoutUnheard("Quiero un café, por favor."),
+      "Quierouncaféporfavor",
+    );
+    assert.equal(withoutUnheard('¡Hola! «Sí»; “no”: "ya"…'), "HolaSínoya");
+    assert.equal(withoutUnheard("你好，我、你；他：她！"), "你好我你他她");
+  });
+
+  it("keeps apostrophes and hyphens, which are spelling", () => {
+    assert.equal(withoutUnheard("J'aime le thé."), "J'aimelethé");
+    assert.equal(withoutUnheard("Qu'est-ce que c'est ?"), "Qu'est-cequec'est");
   });
 });
 

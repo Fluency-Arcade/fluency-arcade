@@ -128,7 +128,7 @@ export function storyRound(
         reveal: langText(target, line.target),
         answerLang: answerLang(target),
         lineItems: items,
-        ignoresSpacing: true,
+        ignores: "spacing",
       };
     }
 
