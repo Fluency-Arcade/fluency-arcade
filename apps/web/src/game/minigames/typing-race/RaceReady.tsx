@@ -9,7 +9,7 @@ import { TextSwitch } from "../shared/TextSwitch";
 
 import r from "./race.module.css";
 
-/** Before START (board TrReady): the WORDS / SENTENCES switch over START. */
+/** Before START (board Av61AReady): the WORDS / SENTENCES switch over START, and how to play. */
 export function RaceReady({
   text,
   onText,
@@ -25,6 +25,7 @@ export function RaceReady({
     <div className={r.ready}>
       <TextSwitch label={t("race.textLabel")} value={text} onChange={onText} />
       <ReadyStart onStart={onStart} />
+      <p className={r.howTo}>{t("race.howTo")}</p>
     </div>
   );
 }

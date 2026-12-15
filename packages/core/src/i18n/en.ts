@@ -19,7 +19,8 @@ export const en = {
     "multiple-choice": "Multiple choice",
     "sentence-building": "Sentence building",
     "matching-pairs": "Matching pairs",
-    "typing-race": "Typing race",
+    /** Typing race, played on the web as an arcade game (#828); the phone app names its own `race.appName`. */
+    "typing-race": "Avalanche run",
     /** Listening, played on the web as an arcade game (#827); the phone app names its own `listening.appName`. */
     listening: "Dance-off",
     numbers: "Numbers",
@@ -246,6 +247,8 @@ export const en = {
   },
   /** Typing race: the text typed against the clock, and its run's result. */
   race: {
+    /** The phone app's name for it, where it is still plain Typing race; the web calls it Avalanche run (`modes.typing-race`). */
+    appName: "Typing race",
     texts: { words: "WORDS", sentences: "SENTENCES" },
     textLabel: "Text to type",
     inputLabel: "Type the text",
@@ -261,6 +264,20 @@ export const en = {
     oneWord: "1 WORD",
     previewAria: "Words typed against the clock",
     spaceKey: "SPACE",
+    /** Avalanche run's ready screen, under START. */
+    howTo:
+      "Type the words to keep Stik ahead of the snow. Slow down and it catches up.",
+    /** The HUD's count, and game over's, of the times the snow wave caught Stik. */
+    caught: "CAUGHT ×{n}",
+    caughtAria: "Caught by the snow {n, plural, one {once} other {# times}}",
+    /** Over the scene as the wave reaches Stik. */
+    caughtPop: "CAUGHT!",
+    /** The band at a checkpoint, at 0:40 and 0:20 on the clock. */
+    steeper: "STEEPER!",
+    checkpoint:
+      "{n, plural, =1 {CHECKPOINT 1 · THE SNOW SPEEDS UP} other {CHECKPOINT 2 · LAST 20 SECONDS}}",
+    /** Game over when the wave never caught Stik: he reached the lodge. */
+    gotAway: "GOT AWAY",
   },
   matchBoardLabel: "Tiles to pair",
   inputLabel: "Your answer",
@@ -340,7 +357,7 @@ export const en = {
     wordbiesLine: "Knock out the word monsters before they reach Stik.",
     wordbiesAction: "PLAY",
     minigames: "MINIGAMES",
-    minigamesLine: "Typing race, Dance-off and more, one at a time.",
+    minigamesLine: "Avalanche run, Dance-off and more, one at a time.",
     /** The mobile app's MINIGAMES line, whose list holds only these two; the web moves onto it in #767. */
     minigamesLineApp: "Typing race and Listening, one at a time.",
     minigamesAction: "CHOOSE",
