@@ -161,6 +161,7 @@ export async function BreakdownTable({
       <p className={b.foot}>
         {t(`progressPage.breakdown.foot.${by}`, {
           listening: focusKindName("toTarget", pack, t),
+          typingRace: t("modes.typing-race"),
         })}
       </p>
     </section>
