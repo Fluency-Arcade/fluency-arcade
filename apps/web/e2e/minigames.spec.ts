@@ -36,6 +36,7 @@ import {
 } from "./fixtures/duel";
 import { test } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";
+import { macKoreanCalls, replayIme } from "./fixtures/macKorean";
 import { startPractice } from "./fixtures/practice";
 import { test as signedIn } from "./fixtures/signedIn";
 import { t } from "./fixtures/text";
@@ -660,6 +661,61 @@ test("Avalanche run: the slope gets steeper, and the first catch ends the run", 
     page.getByRole("status").getByText(en.race.caught, { exact: true }),
   ).toBeVisible();
   await expect(page.getByText(en.race.timesUp)).toHaveCount(0);
+});
+
+test.describe("Avalanche run in Korean", () => {
+  test.use({ guestPack: "ko-en", voiceLang: "ko-KR" });
+
+  test("takes words typed with the Mac's Korean input method", async ({
+    page,
+    browserName,
+  }) => {
+    test.skip(
+      browserName !== "chromium",
+      "Replayed through Chromium's input method handling",
+    );
+    const text = page
+      .locator("label")
+      .filter({ hasText: en.race.textLabel })
+      .locator("[lang='ko']");
+    const input = page.getByRole("textbox", { name: en.race.inputLabel });
+
+    // A seeded draw, so a failure replays with the same words (a constant
+    // Math.random stalls the draw). The replay covers double finals across
+    // syllables, vowels typed as two keys and finals the next syllable takes.
+    await page.addInitScript(() => {
+      let seed = 10;
+
+      Math.random = () => {
+        seed = (seed + 0x6d2b79f5) | 0;
+        let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    });
+    await startDuel(page, en.modes["typing-race"]);
+    await page.getByRole("button", { name: en.keyboardTip.done }).click();
+    await expect(text).toBeVisible();
+    await expectHydrated(input);
+    await expect(input).toBeFocused();
+    const words = (await text.locator(":scope > span").allInnerTexts()).slice(
+      0,
+      3,
+    );
+
+    for (const word of words) {
+      await replayIme(page, macKoreanCalls(word));
+      // Space finished the word, so the field is left empty for the next.
+      await expect(input).toHaveValue("");
+    }
+
+    // Every word was finished as shown.
+    await expect(
+      page.getByRole("img", { name: t("race.accuracyAria", { n: 100 }) }),
+    ).toBeVisible();
+  });
 });
 
 test("Typing race counts every letter typed at speed", async ({ page }) => {

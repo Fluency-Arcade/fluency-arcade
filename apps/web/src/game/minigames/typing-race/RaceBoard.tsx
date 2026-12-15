@@ -80,7 +80,7 @@ export function RaceBoard({
         onEnter={input.onEnter}
         onInput={onInput}
         onComposingChange={onComposingChange}
-        className={styles.srOnly}
+        className={r.input}
         lang={target.code}
         dir={target.dir}
         // Editable in the countdown too, so the focus START gives opens a phone's
