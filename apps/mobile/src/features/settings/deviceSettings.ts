@@ -34,6 +34,17 @@ const ownDifficultyKey = (game: AppArcadeGame) =>
 
 type Key = keyof typeof KEYS;
 
+/** Every key's name, read in this order. */
+const NAMES = [
+  "packId",
+  "difficulty",
+  "direction",
+  "raceText",
+  "listeningText",
+  "sound",
+  "storyDifficulty",
+] as const satisfies readonly Key[];
+
 /** Nothing stored: a first launch. */
 const NOTHING: StoredStrings = {
   packId: null,
@@ -49,9 +60,8 @@ const NOTHING: StoredStrings = {
 /** The remembered settings, read once as the app opens. */
 export async function readSettings(): Promise<StoredSettings> {
   try {
-    const names = Object.keys(KEYS) as Key[];
     const [values, own] = await Promise.all([
-      Promise.all(names.map((name) => AsyncStorage.getItem(KEYS[name]))),
+      Promise.all(NAMES.map((name) => AsyncStorage.getItem(KEYS[name]))),
       Promise.all(
         APP_ARCADE_GAMES.map((game) =>
           AsyncStorage.getItem(ownDifficultyKey(game)),
@@ -60,7 +70,7 @@ export async function readSettings(): Promise<StoredSettings> {
     ]);
     const stored = { ...NOTHING, ownDifficulty: { ...NOTHING.ownDifficulty } };
 
-    names.forEach((name, i) => {
+    NAMES.forEach((name, i) => {
       stored[name] = values[i] ?? null;
     });
     APP_ARCADE_GAMES.forEach((game, i) => {
