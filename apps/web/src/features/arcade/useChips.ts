@@ -1,4 +1,5 @@
 import {
+  ANSWER_IN,
   DIFFICULTIES,
   DIRECTIONS,
   RACE_TEXTS,
@@ -10,6 +11,7 @@ import type { WordsFrom } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 
+import { type AnswerGame, useAnswerBy, useAnswerIn } from "./answerSettings";
 import {
   type DifficultyGame,
   useGameDifficulty,
@@ -18,7 +20,7 @@ import {
 import { useWordsFrom, type WordMixGame } from "./wordsFrom";
 
 /** A chip's picture in the chip icon sheet (`public/brand/arcade/chip-icons.png`). */
-export type ChipIcon = "bars" | "text" | "book" | "swap";
+export type ChipIcon = "bars" | "text" | "book" | "swap" | "pick" | "say";
 
 /** One setting's chip under START: its icon, its value and where that sits in its steps, and what a tap does. */
 export interface Chip {
@@ -117,4 +119,38 @@ export function useDirectionChip(pack: LanguagePack): Chip {
       to: to.code.toUpperCase(),
     }),
   });
+}
+
+/** A game's ANSWER BY (#839): TYPE or PICK, and BUILD with Dance-off's sentences. */
+export function useAnswerByChip(game: AnswerGame, text: RaceText): Chip {
+  const t = useTranslations();
+  const { value, steps, set } = useAnswerBy(game, text);
+
+  return chipOf(steps, value, set, {
+    label: t("readyChips.answerByLabel"),
+    icon: "pick",
+    value: t(`readyChips.answerBy.${value}`),
+  });
+}
+
+/**
+ * Dance-off's ANSWER IN (#839): the target language or the base, by the
+ * pack's names for them. Null with SENTENCES, which are always answered in
+ * the target language.
+ */
+export function useAnswerInChip(
+  pack: LanguagePack,
+  text: RaceText,
+): Chip | null {
+  const t = useTranslations();
+  const { value, set } = useAnswerIn(text);
+  const { target, base } = pack.meta;
+
+  return text === "words"
+    ? chipOf(ANSWER_IN, value, set, {
+        label: t("readyChips.answerInLabel"),
+        icon: "say",
+        value: (value === "target" ? target : base).name.toUpperCase(),
+      })
+    : null;
 }

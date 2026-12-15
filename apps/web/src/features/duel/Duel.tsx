@@ -14,11 +14,11 @@ import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
 import type { Account } from "@/features/account/useAccount";
+import { useArcadeOptions } from "@/features/arcade/answerSettings";
 import { stikReaction } from "@/features/coach/stik";
 import { usePrefetchGameOverReads } from "@/features/coach/usePrefetchGameOverReads";
 import { DailyQuizBar } from "@/features/daily/DailyQuizBar";
 import { useDailyStatus } from "@/features/daily/useDailyStatus";
-import { useListeningText } from "@/game/minigames/listening/useListeningText";
 import type { Minigame } from "@/game/types";
 import { type DailyRun, useDuel } from "@/game/useDuel";
 import { leavesOnEscape } from "@/lib/keys";
@@ -75,8 +75,8 @@ export function Duel({
 }: DuelProps) {
   const t = useTranslations();
 
-  const text = useListeningText(minigame.id, pack);
-  const opts: MinigameOptions = { direction, difficulty, text, mix };
+  const played = useArcadeOptions(minigame.id, pack);
+  const opts: MinigameOptions = { direction, difficulty, mix, ...played };
   const { state, fuseLit, settled, start, submit, spoken } = useDuel(
     pack,
     minigame,

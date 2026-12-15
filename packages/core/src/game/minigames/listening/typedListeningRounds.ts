@@ -93,10 +93,7 @@ export function buildTypedListeningRound(
  * under the same prompt kind as a word typed back, so word history keeps
  * one record whichever way it is answered.
  */
-export function buildListeningMeaningRound(
-  pack: LanguagePack,
-  word: WordItem,
-): Round {
+function buildListeningMeaningRound(pack: LanguagePack, word: WordItem): Round {
   const { target, base } = pack.meta;
 
   return {
@@ -147,10 +144,7 @@ export function buildTypedListeningSentenceRound(
  * its shuffled tiles as Sentence building's are, any of its listed word
  * orders right.
  */
-export function buildListeningTilesRound(
-  pack: LanguagePack,
-  gap: GapPrompt,
-): Round {
+function buildListeningTilesRound(pack: LanguagePack, gap: GapPrompt): Round {
   const { options, edges, joined, accepted } = buildSentenceRound(
     pack,
     gap,
@@ -172,14 +166,16 @@ const pickedSentenceRound = (pack: LanguagePack, gap: GapPrompt): Round => ({
   options: sentenceChoices(pack, gap, Math.random, fullSentence),
 });
 
-/** The card's and how-to's sample: the pack's first word short enough to fit the sample box, or its first word. */
-export function sampleTypedListeningRound(pack: LanguagePack): Round {
+/** The card's and how-to's sample word: the pack's first short enough to fit the sample box, or its first. */
+function sampleWord(pack: LanguagePack): WordItem {
   const words = askableWords(pack);
-  const word =
-    words.find((w) => w.target.length <= PREVIEW_MAX_CHARS) ?? words[0];
 
-  return buildTypedListeningRound(pack, word);
+  return words.find((w) => w.target.length <= PREVIEW_MAX_CHARS) ?? words[0];
 }
+
+/** The card's and how-to's sample round: the sample word typed back. */
+export const sampleTypedListeningRound = (pack: LanguagePack): Round =>
+  buildTypedListeningRound(pack, sampleWord(pack));
 
 /**
  * The difficulty's tiers in a shuffled draw order: its words, or with
@@ -228,6 +224,10 @@ export function startTypedListeningDraw(
 /** Listening's typed rules, the web app's: its sample round and its draw. */
 export const typedListeningRules: RoundRules = {
   id: "listening",
-  sampleRound: (pack) => sampleTypedListeningRound(pack),
+  // The ready screen's round is answered in the language ANSWER IN names (#839).
+  sampleRound: (pack, opts) =>
+    opts.answerIn === "base"
+      ? buildListeningMeaningRound(pack, sampleWord(pack))
+      : sampleTypedListeningRound(pack),
   startDraw: startTypedListeningDraw,
 };

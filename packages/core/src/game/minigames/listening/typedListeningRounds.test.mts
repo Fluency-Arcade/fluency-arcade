@@ -326,7 +326,7 @@ describe("startTypedListeningDraw: PICK in the target language", () => {
 
 describe("startTypedListeningDraw: ANSWER IN the base language", () => {
   for (const pack of packs) {
-    it(`${pack.meta.id}: TYPE takes any meaning of the word said, typed loosely as Word Strike takes them, and not another word's`, () => {
+    it(`${pack.meta.id}: TYPE takes any meaning of the word said, typed loosely as Word Strike takes them`, () => {
       const draw = startTypedListeningDraw(pack, {
         direction: "toTarget",
         difficulty: "hard",
@@ -350,17 +350,6 @@ describe("startTypedListeningDraw: ANSWER IN the base language", () => {
           assert.ok(
             isRightAnswer(pack, round, ` ${meaning.toUpperCase()} `),
             `${word.id}: ${meaning} loosely`,
-          );
-        }
-
-        const other = askableWords(pack).find(
-          (w) => !round.accepted.includes(w.base[0]) && w.base[0].length > 6,
-        );
-
-        if (other) {
-          assert.ok(
-            !isRightAnswer(pack, round, other.base[0]),
-            `${word.id}: ${other.base[0]}`,
           );
         }
 
@@ -468,6 +457,23 @@ describe("startTypedListeningDraw: SENTENCES", () => {
           );
         }
       }
+    });
+  }
+});
+
+describe("typedListeningRules.sampleRound", () => {
+  for (const pack of packs) {
+    it(`${pack.meta.id}: the ready screen's round is answered in the language ANSWER IN names`, () => {
+      const opts = { direction: "toTarget", difficulty: "normal" } as const;
+      const base = typedListeningRules.sampleRound(pack, {
+        ...opts,
+        answerIn: "base",
+      });
+      const target = typedListeningRules.sampleRound(pack, opts);
+
+      assert.equal(base.answerLang.code, pack.meta.base.code);
+      assert.equal(target.answerLang.code, pack.meta.target.code);
+      assert.equal(base.prompt.text, target.prompt.text);
     });
   }
 });

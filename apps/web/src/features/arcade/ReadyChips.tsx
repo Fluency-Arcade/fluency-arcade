@@ -16,6 +16,8 @@ const ICON = {
   text: c.iconText,
   book: c.iconBook,
   swap: c.iconSwap,
+  pick: c.iconPick,
+  say: c.iconSay,
 } satisfies Record<ChipIcon, string>;
 
 /**
@@ -23,7 +25,7 @@ const ICON = {
  * Ar64E*): under START, one chip per setting showing its value and dots
  * for where it sits, which a tap or its number key (1, 2, 3) steps on,
  * then ? for HOW TO PLAY (`howTo`, in a Dialog), and a line saying so.
- * A game with nothing to set (Ticket office) has only ?.
+ * A game with nothing to set would have only ?.
  */
 export function ReadyChips({
   chips,
