@@ -4268,6 +4268,9 @@
     "translation": "We're taking the lift to the third floor.",
     "answer": "windą",
     "options": ["windą", "winda", "windę"],
-    "orders": ["Na trzecie piętro jedziemy windą.", "Windą jedziemy na trzecie piętro."]
+    "orders": [
+      "Na trzecie piętro jedziemy windą.",
+      "Windą jedziemy na trzecie piętro."
+    ]
   }
 ]

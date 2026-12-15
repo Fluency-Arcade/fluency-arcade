@@ -62,11 +62,8 @@ const PACKS: Record<string, PackEntry> = {
       matching: koEnMatching as MatchingSettings,
     },
     loadContent: async () => (await import("./ko-en/content.ts")).content,
-    loadScenes: async () =>
-      (await import("./ko-en/scenes.json", { with: { type: "json" } }))
-        .default as Scene[],
-    loadMadeUp: async () =>
-      (await import("./ko-en/madeUp.json", { with: { type: "json" } })).default,
+    loadScenes: async () => (await import("./ko-en/story.ts")).story.scenes,
+    loadMadeUp: async () => (await import("./ko-en/story.ts")).story.madeUp,
   },
   "es-en": {
     shell: {

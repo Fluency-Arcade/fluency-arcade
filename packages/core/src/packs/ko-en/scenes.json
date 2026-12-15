@@ -15,13 +15,19 @@
         "speaker": "you",
         "target": "커피 한 잔 주세요.",
         "base": "One coffee, please.",
-        "items": [{ "id": "커피.coffee" }, { "id": "주다.give", "form": "주세요" }]
+        "items": [
+          { "id": "커피.coffee" },
+          { "id": "주다.give", "form": "주세요" }
+        ]
       },
       {
         "speaker": "staff",
         "target": "뜨거운 커피요?",
         "base": "A hot coffee?",
-        "items": [{ "id": "뜨겁다.hot", "form": "뜨거운" }, { "id": "커피.coffee" }]
+        "items": [
+          { "id": "뜨겁다.hot", "form": "뜨거운" },
+          { "id": "커피.coffee" }
+        ]
       },
       {
         "speaker": "you",

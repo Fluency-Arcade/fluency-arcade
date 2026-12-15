@@ -164,9 +164,15 @@ describe("lineOfPrompt", () => {
 
 describe("sceneWords", () => {
   it("lists the scene's words in order of first use, each with its first meaning and its note", () => {
-    const items = [
+    const items: Item[] = [
       ...ITEMS.slice(0, 2),
-      { ...word("메뉴.menu", "메뉴"), base: "menu" },
+      {
+        id: "메뉴.menu",
+        kind: "word",
+        target: "메뉴",
+        base: ["menu", "the menu"],
+        tier: 1,
+      } satisfies Item,
     ];
 
     assert.deepEqual(
