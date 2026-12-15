@@ -107,11 +107,12 @@ describe("Wordbies reaching Stik", () => {
   it("ends the run at 0 hearts, leaving the rest unrecorded", () => {
     const s = play(
       ...started,
-      { type: "spawn", round: round("a"), at: 0 },
-      { type: "spawn", round: round("b"), at: 100 },
-      { type: "spawn", round: round("c"), at: 200 },
-      { type: "spawn", round: round("d"), at: 5_000 },
-      { type: "clock", at: 14_200 },
+      ...["a", "b", "c", "d"].map((id, i) => ({
+        type: "spawn" as const,
+        round: round(id),
+        at: i * WORDBIES.spawnGapMs,
+      })),
+      { type: "clock", at: 2 * WORDBIES.spawnGapMs + WORDBIES.walkMs },
     );
 
     assert.equal(s.phase, "gameOver");
@@ -127,7 +128,7 @@ describe("answering", () => {
   const two: WordbiesAction[] = [
     ...started,
     { type: "spawn", round: round("night"), at: 0 },
-    { type: "spawn", round: round("moon"), at: 2_000 },
+    { type: "spawn", round: round("moon"), at: 3_000 },
   ];
 
   it("knocks out the Wordbie it hits, scoring 1 and recording a right answer", () => {
@@ -149,7 +150,7 @@ describe("answering", () => {
     );
     assert.equal(s.rounds[0]?.reason, "correct");
     assert.equal(s.rounds[0]?.given, "moon!");
-    assert.equal(s.rounds[0]?.answerMs, 3_000);
+    assert.equal(s.rounds[0]?.answerMs, 2_000);
     assert.equal(s.rounds[0]?.atMs, 5_000);
   });
 
@@ -246,17 +247,41 @@ describe("waves", () => {
     assert.equal(spawnDue(one, waveOf(1).spawnGapMs), true);
   });
 
+  it("sets off no second Wordbie before the spawn gap, if a late clock beat sends one (#802)", () => {
+    const s = play(...started, waveOne()[0], {
+      type: "spawn",
+      round: round("again"),
+      at: 50,
+    });
+
+    assert.deepEqual(
+      s.walking.map((w) => w.round.itemId),
+      ["w0"],
+    );
+    assert.equal(s.sent, 1);
+    assert.equal(spawnDue(s, waveOf(1).spawnGapMs), true);
+  });
+
   it("holds the next Wordbie back while the most are on screen", () => {
+    // Wave 2 sends more Wordbies than the screen holds: its first ones, a spawn gap apart, fill it.
+    const from = 30_000;
+    const { spawnGapMs } = waveOf(2);
+    const lastAt2 = from + (WORDBIES.maxOnScreen - 1) * spawnGapMs;
     const full = play(
       ...started,
+      ...waveOne(),
+      ...knockAll(lastAt + 1),
+      { type: "clock", at: from },
       ...Array.from({ length: WORDBIES.maxOnScreen }, (_, i) => ({
         type: "spawn" as const,
-        round: round(`w${i}`),
-        at: i,
+        round: round(`n${i}`),
+        at: from + i * spawnGapMs,
       })),
     );
 
-    assert.equal(spawnDue(full, 60_000), false);
+    assert.ok(waveOf(2).size > WORDBIES.maxOnScreen);
+    assert.equal(full.walking.length, WORDBIES.maxOnScreen);
+    assert.equal(spawnDue(full, lastAt2 + spawnGapMs), false);
   });
 
   it("sends no more than the wave's Wordbies", () => {
@@ -328,6 +353,16 @@ describe("pausing while the tab is hidden", () => {
 
     assert.equal(s.hearts, WORDBIES.hearts);
     assert.equal(spawnDue(s, 60_000), false);
+  });
+
+  it("sets off no Wordbie a clock beat sends while paused", () => {
+    const s = play(...paused, {
+      type: "spawn",
+      round: round("moon"),
+      at: 6_000,
+    });
+
+    assert.equal(s.walking.length, 1);
   });
 
   it("carries on where it stopped, the pause taken off every time", () => {
