@@ -20,6 +20,9 @@ const PIP_LIT = 1;
 const PIP_HIT = 2;
 const NOTE = 3;
 
+/** HOW TO PLAY's lane, Stik's end first: the note on its way, the pips behind it lit. */
+const STEP_LANE = [PIP_OFF, NOTE, PIP_LIT, PIP_LIT];
+
 /**
  * The lane of 8 beat pips from Boom to Stik, and the note hopping along it:
  * the round's fuse as its 16 beats. Once the word has been said the note
@@ -65,5 +68,20 @@ export function DanceLane({ state }: { state: DuelState }) {
         />
       )}
     </div>
+  );
+}
+
+/** HOW TO PLAY's picture of the lane: a few of its pips and the note, from the beats sheet. */
+export function DanceLaneStep({ className }: { className: string }) {
+  return (
+    <span className={className} aria-hidden="true">
+      {STEP_LANE.map((frame, i) => (
+        <span
+          key={i}
+          className={d.beat}
+          style={{ "--f": frame } as CSSProperties}
+        />
+      ))}
+    </span>
   );
 }

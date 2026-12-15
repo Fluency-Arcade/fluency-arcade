@@ -129,7 +129,7 @@ export function WordbiesChips({ pack, signedIn }: ChipsProps) {
   return (
     <ReadyChips
       chips={shown([difficulty.chip, direction, answerBy, wordsFrom])}
-      howTo={<WordbiesHowTo packId={pack.meta.id} signedIn={signedIn} />}
+      howTo={<WordbiesHowTo pack={pack} signedIn={signedIn} />}
     />
   );
 }

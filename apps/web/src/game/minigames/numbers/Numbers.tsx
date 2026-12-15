@@ -10,11 +10,15 @@ import { HowToStep } from "@/components/HowToParts";
 
 import { ListenIcon } from "../../../components/icons/ListenIcon";
 import type { Minigame } from "../../types";
+import { Cells } from "./AnswerBoxes";
 import { numberSayer } from "./sayNumber";
 import { TicketResult, ticketReview } from "./TicketGameOver";
 import { TicketOffice } from "./TicketOffice";
 
 import styles from "./numbers.module.css";
+
+/** HOW TO PLAY's ticket answer: 03:45, in the ticket's own boxes. */
+const STEP_TIME = "0345";
 
 /** Says the pack's number prompts, dates in the current year and prices in its currency. */
 const sayerFor = (pack: LanguagePack) =>
@@ -23,19 +27,6 @@ const sayerFor = (pack: LanguagePack) =>
     new Date().getFullYear(),
     pack.meta.currency,
   );
-
-/** The sample answer on the card and in the how-to: 03:45, drawn in boxes. */
-function SampleBoxes({ className }: { className: string }) {
-  return (
-    <span className={className} aria-hidden="true">
-      <span>0</span>
-      <span>3</span>
-      <b>:</b>
-      <span>4</span>
-      <span>5</span>
-    </span>
-  );
-}
 
 function NumbersHowTo() {
   const t = useTranslations();
@@ -50,7 +41,11 @@ function NumbersHowTo() {
       <HowToStep
         n={2}
         text={t("minigameInfo.numbers.steps.1")}
-        visual={<SampleBoxes className={styles.stepBoxes} />}
+        visual={
+          <span className={styles.stepCells}>
+            <Cells kind="time" shown={STEP_TIME} next={null} />
+          </span>
+        }
       />
       <HowToStep
         n={3}

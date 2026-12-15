@@ -7,11 +7,15 @@ import { useTranslations } from "next-intl";
 import { HowToStep } from "@/components/HowToParts";
 
 import type { ScreenMinigame, ShowcaseProps } from "../../types";
+import { RaceClock } from "./RaceHud";
 import { RaceScreen } from "./RaceScreen";
 
 import tm from "@/components/title.module.css";
 
 import r from "./race.module.css";
+
+/** The time left on HOW TO PLAY's clock: the run's last seconds. */
+const STEP_SECONDS_LEFT = 5;
 
 /** The pack's first words, the third of them being typed. */
 const sampleWords = (pack: LanguagePack) =>
@@ -58,11 +62,8 @@ function TypingRaceHowTo({ pack }: ShowcaseProps) {
         n={3}
         text={t("minigameInfo.typing-race.steps.2")}
         visual={
-          <span className={r.stepBar} aria-hidden="true">
-            <span />
-            <span className={r.pvOn} />
-            <span className={r.pvOn} />
-            <span />
+          <span className={`${r.stat} ${r.stepClock}`} aria-hidden="true">
+            <RaceClock secondsLeft={STEP_SECONDS_LEFT} />
           </span>
         }
       />
