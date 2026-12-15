@@ -164,14 +164,21 @@ export const en = {
   hintTypeIn: "Type it in {language}",
   /** Word Strike's how-to card: the key that sends the answer, beside it. */
   enterKey: "ENTER",
-  /** Listening's duel: the word is spoken, never written, until the round is over. */
+  /** Listening's duel: the word or sentence is spoken, never written, until the round is over, and typed back. */
   listening: {
     replay: "REPLAY",
     replayAria: "Hear it again",
     slower: "SLOWER",
     slowerAria: "Hear it again, slower",
     textLabel: "Text to hear",
+    /** The phone app's four meanings, until it types too. */
     meaningsLabel: "Meanings",
+    /** The phone app's card, where Listening still picks from four until it types too. */
+    pickDescription:
+      "Hear a word or a sentence in {language} and pick what it means from four choices. Needs sound.",
+    answerLabel: "Type what you hear",
+    /** The small line under the answer box. */
+    spacingNote: "Spaces and full stops don't count",
   },
   /** Numbers: a time, a date, a sum, a price or a count heard and typed in digits. */
   numbers: {
@@ -521,13 +528,13 @@ export const en = {
     },
     listening: {
       description:
-        "Hear a word or a sentence in {language} and pick what it means from four choices. Needs sound.",
+        "Hear a word or a sentence in {language} and type what you hear. Needs sound.",
       steps: [
         "A word or a sentence is spoken",
-        "Pick its meaning, or press 1, 2, 3 or 4",
+        "Type what you hear and press ENTER",
         "A right answer fills the stage bar. Wrong or too slow breaks a heart",
       ],
-      rule: "Press REPLAY or Space to hear it again, SLOWER or S to hear it slower. Your time starts once it has been spoken.",
+      rule: "Press REPLAY to hear it again and SLOWER to hear it slower. While the box is empty, Space says it again, and S says it slower where S isn't a letter you type. Spaces and full stops don't count. Your time starts once it has been spoken.",
     },
     numbers: {
       description:
@@ -1166,9 +1173,9 @@ export const en = {
         game: "Typing race isn't counted: typing a word you can see isn't remembering it. Daily and practice rounds count under their game, and an item counts in every game it was played in.",
         difficulty:
           "Difficulty is the item's tier, as the Wordbook's Difficulty filter names it.",
-        /** {listening} is the target to base prompt kind, "Korean to English". */
+        /** {listening} is the base to target prompt kind, "English to Korean". */
         prompt:
-          "Listening counts under {listening}; Sentence building under gap sentences. A prompt row counts SOLID cards: one item can be solid one way and not another.",
+          "Listening's words count under {listening} on the web (in the phone app, under the other way until it types too); its sentences and Sentence building under gap sentences. A prompt row counts SOLID cards: one item can be solid one way and not another.",
       },
     },
     firstWeekChart: "This chart starts once you have played for a week.",

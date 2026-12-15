@@ -11,11 +11,17 @@ import { ListenIcon } from "../../../components/icons/ListenIcon";
 
 import styles from "./listening.module.css";
 
-/** Space says it again and S says it slower; neither presses the focused meaning. */
+/**
+ * While the answer box is empty, Space says it again and S says it slower,
+ * and neither is typed. S only where the answer has a keyboard of its own: in
+ * a language typed in Latin letters S starts words, so there only the SLOWER
+ * button says it slower.
+ */
 export function useReplayKeys(
   live: boolean,
   say: () => void,
   saySlower: () => void,
+  slowerKey: boolean,
 ) {
   const sayFromEffect = useEffectEvent(say);
   const slowerFromEffect = useEffectEvent(saySlower);
@@ -30,7 +36,12 @@ export function useReplayKeys(
         return;
       }
 
-      const slower = e.key === "s" || e.key === "S";
+      // Once something is typed, Space and S are part of the answer.
+      if (e.target instanceof HTMLInputElement && e.target.value !== "") {
+        return;
+      }
+
+      const slower = slowerKey && (e.key === "s" || e.key === "S");
 
       if (e.key !== " " && !slower) {
         return;
@@ -50,7 +61,7 @@ export function useReplayKeys(
     window.addEventListener("keydown", onKey);
 
     return () => window.removeEventListener("keydown", onKey);
-  }, [live]);
+  }, [live, slowerKey]);
 }
 
 /**
@@ -98,6 +109,8 @@ export function ListeningReplay({
         className={`${styles.replay} ${speaking ? styles.saying : ""}`}
         aria-label={t("listening.replayAria")}
         aria-disabled={!canSay}
+        // A click keeps the answer box focused, so the player types straight on.
+        onMouseDown={(e) => e.preventDefault()}
         onClick={canSay ? say : undefined}
       >
         <ListenIcon saying={speaking} className={styles.speaker} />
@@ -108,6 +121,7 @@ export function ListeningReplay({
         className={styles.slower}
         aria-label={t("listening.slowerAria")}
         aria-disabled={!canSay}
+        onMouseDown={(e) => e.preventDefault()}
         onClick={canSay ? saySlower : undefined}
       >
         {t("listening.slower")}

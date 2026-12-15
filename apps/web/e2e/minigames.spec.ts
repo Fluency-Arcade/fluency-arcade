@@ -1,5 +1,6 @@
 import { LISTENING, RACE, RULES } from "@fluency-arcade/core/config/game";
 import { en } from "@fluency-arcade/core/i18n/en";
+import { withoutClarifier } from "@fluency-arcade/core/lib/matching";
 import type { Locator, Page } from "@playwright/test";
 import { expect } from "@playwright/test";
 
@@ -8,7 +9,6 @@ import {
   gapAnswers,
   LANGS,
   meaningsOf,
-  sentenceMeanings,
   sentenceWords,
   targetFor,
 } from "./fixtures/answers";
@@ -168,17 +168,37 @@ const lastSaid = (page: Page) =>
       : "",
   );
 
-/** Listening's four meanings. */
-const meanings = (page: Page) =>
-  page
-    .getByRole("group", { name: en.listening.meaningsLabel })
-    .getByRole("button");
+/** Listening's answer box. */
+const listeningBox = (page: Page) =>
+  page.getByRole("textbox", { name: en.listening.answerLabel });
+
+/**
+ * Types what was said last into Listening's box, then in the next round
+ * something wrong. `heard` turns what was said into what is typed.
+ */
+async function answerListening(page: Page, heard: (said: string) => string) {
+  const box = listeningBox(page);
+
+  await expect(box).toBeEditable();
+  await box.fill(heard(await lastSaid(page)));
+  await box.press("Enter");
+  await expect(stageBar(page, 1)).toBeVisible();
+
+  await expect(box).toBeEditable();
+  await expect(box).toHaveValue("");
+  await box.fill("zzzz");
+  await box.press("Enter");
+  await expect(box).toHaveValue("zzzz");
+}
 
 test("Listening", async ({ page }) => {
   await startDuel(page, en.modes.listening);
-  await answerChoices(page, meanings(page), async () =>
-    meaningsOf(await lastSaid(page)),
-  );
+  // No meanings to pick from: the box is the only answer.
+  await expect(listeningBox(page)).toBeEditable();
+  await expect(
+    page.getByRole("group", { name: en.listening.meaningsLabel }),
+  ).toHaveCount(0);
+  await answerListening(page, withoutClarifier);
   await finish(page);
 });
 
@@ -193,10 +213,10 @@ test("Listening's SENTENCES says a sentence, again slower, and is remembered", a
   await expectHydrated(sentences);
   await sentences.click();
   await page.getByRole("button", { name: en.start }).click();
-  await expect(meanings(page).first()).toBeEnabled();
+  await expect(listeningBox(page)).toBeEditable();
   const said = await lastSaid(page);
 
-  expect(sentenceMeanings(said).length).toBeGreaterThan(0);
+  expect(said).toContain(" ");
   await page.getByRole("button", { name: en.listening.slowerAria }).click();
   await expect
     .poll(() =>
@@ -209,9 +229,8 @@ test("Listening's SENTENCES says a sentence, again slower, and is remembered", a
     .toBe(LISTENING.slowerRate);
   await expect.poll(() => lastSaid(page)).toBe(said);
 
-  await answerChoices(page, meanings(page), async () =>
-    sentenceMeanings(await lastSaid(page)),
-  );
+  // Typed with its spaces and full stops left out: still right.
+  await answerListening(page, (sentence) => sentence.replace(/[\s.]/g, ""));
   await finish(page);
 
   // Remembered in this browser: a fresh visit opens Listening on SENTENCES.

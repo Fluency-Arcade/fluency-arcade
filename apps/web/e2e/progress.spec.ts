@@ -24,26 +24,21 @@ test("a game's misses go into the Wordbook", async ({ page, isMobile }) => {
     isMobile,
     "A whole game, then the Wordbook and an opened row: past 30s on a CI phone",
   );
-  const options = page
-    .getByRole("group", { name: en.listening.meaningsLabel })
-    .getByRole("button");
+  const box = page.getByRole("textbox", { name: en.listening.answerLabel });
 
   await startDuel(page, en.modes.listening);
-  await expect(options.first()).toBeEnabled();
+  await expect(box).toBeEditable();
 
-  // The word the fake voice said, and a meaning that isn't its own.
+  // The word the fake voice said, typed wrong.
   const word = await page.evaluate(() =>
     "e2eSpoken" in window && Array.isArray(window.e2eSpoken)
       ? String(window.e2eSpoken.at(-1))
       : "",
   );
   const meanings = meaningsOf(word);
-  const names = await options.allInnerTexts();
-  const wrongPick = names.findIndex(
-    (name) => !meanings.some((m) => name.endsWith(m)),
-  );
 
-  await options.nth(wrongPick).click();
+  await box.fill("zzzz");
+  await box.press("Enter");
   await expect(hearts(page, RULES.startHearts - 1)).toBeVisible();
   await playToGameOver(page, RULES.startHearts - 1);
 

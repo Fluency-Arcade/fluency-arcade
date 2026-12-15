@@ -160,7 +160,7 @@ export async function BreakdownTable({
       <BreakdownList rows={listRows} />
       <p className={b.foot}>
         {t(`progressPage.breakdown.foot.${by}`, {
-          listening: focusKindName("toBase", pack, t),
+          listening: focusKindName("toTarget", pack, t),
         })}
       </p>
     </section>

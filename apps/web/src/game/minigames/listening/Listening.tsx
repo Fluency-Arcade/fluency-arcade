@@ -1,11 +1,12 @@
 import {
-  listeningRules,
-  sampleListeningRound,
-} from "@fluency-arcade/core/game/minigames/listening/listeningRounds";
+  sampleTypedListeningRound,
+  typedListeningRules,
+} from "@fluency-arcade/core/game/minigames/listening/typedListeningRounds";
 import { HAS_CONTENT } from "@fluency-arcade/core/game/minigames/shared/content";
 import { useTranslations } from "next-intl";
 
 import { HowToStep, StageProgressVisual } from "@/components/HowToParts";
+import { wordBreakStyle } from "@/components/LangSpan";
 
 import { ListenIcon } from "../../../components/icons/ListenIcon";
 import type { Minigame, ShowcaseProps } from "../../types";
@@ -15,26 +16,18 @@ import tm from "@/components/title.module.css";
 
 import styles from "./listening.module.css";
 
-function Meanings({
-  pack,
-  chips,
-  chip,
-  chipOn,
-}: ShowcaseProps & { chips: string; chip: string; chipOn: string }) {
-  const round = sampleListeningRound(pack);
+/** The sample word as the player types it, in an open box like the duel's. */
+function SampleBox({ pack, className }: ShowcaseProps & { className: string }) {
+  const { prompt } = sampleTypedListeningRound(pack);
 
   return (
-    <span className={chips}>
-      {(round.options ?? []).map((o) => (
-        <span
-          key={o}
-          lang={round.answerLang.code}
-          dir={round.answerLang.dir}
-          className={`${chip} ${o === round.reveal.text ? chipOn : ""}`}
-        >
-          {o}
-        </span>
-      ))}
+    <span
+      className={className}
+      lang={prompt.lang}
+      dir={prompt.dir}
+      style={wordBreakStyle(prompt)}
+    >
+      {prompt.text}
     </span>
   );
 }
@@ -45,12 +38,7 @@ function ListeningPreview(props: ShowcaseProps) {
       <span className={styles.pvSpeaker}>
         <ListenIcon saying className={styles.pvSpeakerIcon} />
       </span>
-      <Meanings
-        {...props}
-        chips={`${tm.pvChips} ${tm.pvChipsFour}`}
-        chip={tm.pvChip}
-        chipOn={tm.pvChipOn}
-      />
+      <SampleBox {...props} className={styles.pvBox} />
     </span>
   );
 }
@@ -68,14 +56,7 @@ function ListeningHowTo(props: ShowcaseProps) {
       <HowToStep
         n={2}
         text={t("minigameInfo.listening.steps.1")}
-        visual={
-          <Meanings
-            {...props}
-            chips={tm.stepChipsFour}
-            chip={tm.stepChip}
-            chipOn={tm.stepChipOn}
-          />
-        }
+        visual={<SampleBox {...props} className={styles.stepBox} />}
       />
       <HowToStep
         n={3}
@@ -87,8 +68,8 @@ function ListeningHowTo(props: ShowcaseProps) {
 }
 
 export const listening: Minigame = {
-  ...listeningRules,
-  // Always hear the target word and pick its meaning.
+  ...typedListeningRules,
+  // Always hear the target word or sentence and type it.
   usesDirection: false,
   usesDifficulty: true,
   hasContent: HAS_CONTENT.listening,

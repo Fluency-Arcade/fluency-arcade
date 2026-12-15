@@ -4,8 +4,14 @@ import { matchingPairsRules } from "@fluency-arcade/core/game/minigames/matching
 import { multipleChoiceRules } from "@fluency-arcade/core/game/minigames/multiple-choice/multipleChoiceRounds";
 import { sentenceBuildingRules } from "@fluency-arcade/core/game/minigames/sentence-building/sentenceBuildingRounds";
 import { HAS_CONTENT } from "@fluency-arcade/core/game/minigames/shared/content";
+import { promptKindsOf } from "@fluency-arcade/core/game/minigames/shared/ids";
+import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
 import { wordStrikeRules } from "@fluency-arcade/core/game/minigames/word-strike/wordStrikeRounds";
-import type { RoundRules } from "@fluency-arcade/core/game/types";
+import type {
+  Direction,
+  PromptKind,
+  RoundRules,
+} from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 
 /** The minigames the mobile app plays so far, in the Single player area's order (the web app's). */
@@ -33,6 +39,21 @@ export const MINIGAME_RULES: Record<MobileRoundMinigameId, RoundRules> = {
   "matching-pairs": matchingPairsRules,
   listening: listeningRules,
 };
+
+/**
+ * The prompt kinds a phone duel reads its due and missed items in. The phone's
+ * Listening still picks a word's meaning, counted under target to base, while
+ * the web's types it under base to target (#804); the phone's typing ticket
+ * removes this.
+ */
+export const phonePromptKinds = (
+  id: MobileMinigameId,
+  direction: Direction,
+  text: RaceText,
+): readonly PromptKind[] =>
+  id === "listening" && text === "words"
+    ? ["toBase"]
+    : promptKindsOf(id, direction, text);
 
 export const isMinigameId = (id: unknown): id is MobileMinigameId =>
   MINIGAME_IDS.some((known) => known === id);

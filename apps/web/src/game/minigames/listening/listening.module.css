@@ -1,8 +1,9 @@
 /*
- * Listening's board (design round 32, layout E): the REPLAY column beside the
- * four meanings, which fill the board's height; on a portrait screen the
- * column sits on top at a fixed height. Nothing resizes as a round loads; long
- * meanings wrap and step down (--fit) instead of being cut off.
+ * Listening's board (design round 32, layout E, the four meanings replaced by
+ * Numbers' open answer box, #804): the REPLAY column beside the box; on a
+ * portrait screen the column sits on top at a fixed height. Nothing resizes as
+ * a round loads; long words and sentences in the outcome step down (--fit)
+ * instead of being cut off.
  */
 
 .play {
@@ -143,53 +144,50 @@
   overflow-wrap: anywhere;
 }
 
-.meanings {
-  display: grid;
+/* The answer: Numbers' open box, a visible text field, centred in its half. */
+.answer {
+  display: flex;
   flex: 1 1 0;
-  grid-template-rows: repeat(4, minmax(0, 1fr));
+  flex-direction: column;
   gap: calc(14px * var(--s));
-  min-width: 0;
-  min-height: 0;
-}
-
-.meaning {
-  display: flex;
-  gap: calc(14px * var(--s));
-  align-items: center;
-  justify-content: flex-start;
-  min-width: 0;
-  min-height: 0;
-  padding: calc(4px * var(--s)) calc(20px * var(--s)) calc(4px * var(--s))
-    calc(14px * var(--s));
-  line-height: 1.2;
-  text-align: start;
-}
-
-/* The text clips, not the row, so the row's focus corners show. */
-.meaningText {
-  min-width: 0;
-  max-height: 100%;
-  overflow: hidden;
-  font-size: calc(26px * var(--s) * var(--fit, 1));
-}
-
-.key {
-  display: flex;
-  flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: calc(38px * var(--s));
-  height: calc(38px * var(--s));
-  font-family: var(--font-ui);
-  font-size: calc(18px * var(--s));
-  font-weight: 700;
-  color: var(--board);
-  background: var(--ink);
+  min-width: 0;
+  min-height: 0;
 }
 
-.marked .key {
-  color: var(--ink);
+.field {
+  display: flex;
+  width: 100%;
+}
+
+.field .input {
+  box-sizing: border-box;
+  width: 100%;
+  height: calc(104px * var(--s));
+  padding: 0 calc(20px * var(--s));
+  font-size: calc(32px * var(--s));
+  text-align: center;
   background: var(--board);
+  border: var(--border);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.fieldRight .input {
+  background: var(--player);
+}
+
+/* A miss: what was typed, struck through; the outcome beside it shows what was said. */
+.fieldMissed .input {
+  text-decoration: line-through 3px;
+  background: var(--rival);
+}
+
+.note {
+  margin: 0;
+  font-family: var(--font-words);
+  font-size: calc(16px * var(--s));
+  color: var(--muted);
 }
 
 /* The card's preview and the how-to's first step. */
@@ -210,6 +208,34 @@
   height: 58%;
 }
 
+/* The sample word in an open box: the card's, then the how-to's smaller one. */
+.pvBox,
+.stepBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-words);
+  color: var(--ink);
+  white-space: nowrap;
+  background: var(--board);
+}
+
+.pvBox {
+  min-width: min(calc(150px * var(--s)), 60cqw);
+  height: min(calc(60px * var(--s)), 26cqh);
+  padding: 0 calc(12px * var(--s));
+  font-size: min(calc(26px * var(--s)), 14cqh);
+  border: 3px solid var(--ink);
+}
+
+.stepBox {
+  min-width: calc(60px * var(--s));
+  height: calc(22px * var(--s));
+  padding: 0 calc(6px * var(--s));
+  font-size: calc(11px * var(--s));
+  border: 2px solid var(--ink);
+}
+
 .stepSpeaker {
   width: calc(26px * var(--s));
   height: calc(26px * var(--s));
@@ -226,18 +252,14 @@
     flex-basis: calc(300px * var(--s));
   }
 
+  /* Under the column, so a phone keyboard doesn't cover it. */
+  .answer {
+    flex: 0 0 auto;
+  }
+
   .speaker {
     width: calc(110px * var(--s));
     height: calc(110px * var(--s));
-  }
-
-  .meaning {
-    padding: calc(6px * var(--s)) calc(18px * var(--s)) calc(6px * var(--s))
-      calc(14px * var(--s));
-  }
-
-  .meaningText {
-    font-size: calc(28px * var(--s) * var(--fit, 1));
   }
 }
 
@@ -282,21 +304,13 @@
     font-size: calc(18px * var(--fit, 1));
   }
 
-  .meanings {
-    gap: 10px;
+  .field .input {
+    height: 64px;
+    padding: 0 12px;
+    font-size: 22px;
   }
 
-  .meaning {
-    padding: 8px 12px 8px 10px;
-  }
-
-  .meaningText {
-    font-size: calc(20px * var(--fit, 1));
-  }
-
-  .key {
-    width: 26px;
-    height: 26px;
+  .note {
     font-size: 13px;
   }
 }
@@ -356,22 +370,9 @@
     font-size: calc(16px * var(--fit, 1));
   }
 
-  .meanings {
-    gap: 8px;
-  }
-
-  .meaning {
-    padding: 6px 10px 6px 8px;
-  }
-
-  .meaningText {
-    font-size: calc(18px * var(--fit, 1));
-  }
-
-  .key {
-    width: 22px;
-    height: 22px;
-    font-size: 12px;
+  .field .input {
+    height: 52px;
+    font-size: 20px;
   }
 }
 

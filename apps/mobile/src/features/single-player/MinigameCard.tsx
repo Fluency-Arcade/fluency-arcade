@@ -25,7 +25,10 @@ export function MinigameCard({
         {name.toUpperCase()}
       </Text>
       <Text style={styles.description}>
-        {t(`minigameInfo.${id}.description`, { language })}
+        {/* The phone's Listening still picks from four: its typing ticket (after #804) drops this branch and the key. */}
+        {id === "listening"
+          ? t("listening.pickDescription", { language })
+          : t(`minigameInfo.${id}.description`, { language })}
       </Text>
       <PixelButton
         label={t("title.play")}

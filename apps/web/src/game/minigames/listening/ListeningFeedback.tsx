@@ -39,9 +39,9 @@ function bandOf(outcome: Outcome, stage: number, t: Translator) {
 }
 
 /**
- * Listening's outcome, in place of REPLAY and the fuse: the written word, so
- * the player links sound and spelling, and its meaning after a miss (any
- * round this player didn't win). Long words and meanings step down to fit the panel.
+ * Listening's outcome, in place of REPLAY and the fuse: what was said,
+ * written, so the player links sound and spelling, and its meaning. Long
+ * words, sentences and meanings step down to fit the panel.
  */
 export function ListeningFeedback({
   state,
@@ -72,8 +72,8 @@ export function ListeningFeedback({
           reading={round.prompt.reading}
         />
       </span>
-      {outcome.loser !== "rival" && (
-        <LangSpan t={round.reveal} className={styles.revealed} />
+      {round.translation && (
+        <LangSpan t={round.translation} className={styles.revealed} />
       )}
     </div>
   );
