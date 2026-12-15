@@ -369,8 +369,6 @@ export const en = {
     keys: "<k>1–4</k> open a game · <k>← →</k> move · <k>ENTER</k> opens it. Its settings are on its ready screen, next to START.",
     /** The mobile app's line under its cards. */
     keysApp: "Each game's settings are on its ready screen, next to START.",
-    /** The word on the tag of the Wordbie walking in the mobile app's Wordbies card. */
-    sceneWord: "grave",
   },
   /** A game's settings on its ready screen (#823, round 64 look E): one chip per setting under START. */
   readyChips: {
