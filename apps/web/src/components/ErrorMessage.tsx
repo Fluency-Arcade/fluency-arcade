@@ -22,7 +22,7 @@ export function ErrorMessage({ title, body }: { title: string; body: string }) {
         <Link
           href="/"
           className={buttonClass(`${styles.modeButton} ${e.back}`)}
-          aria-label={t("menuAria")}
+          aria-label={t("nav.backAria")}
         >
           <ChevronIcon className={styles.backChevron} />
           {t("nav.back")}

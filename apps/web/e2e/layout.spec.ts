@@ -76,7 +76,9 @@ async function moveViewport(page: Page, area: typeof KEYBOARD_UP) {
 
 /** The game re-lays itself out on the next render, so both edges are polled. */
 async function expectAboveKeyboard(page: Page, bottom: Locator) {
-  const modeBar = page.getByRole("button", { name: en.menuAria }).locator("..");
+  const modeBar = page
+    .getByRole("button", { name: en.nav.backAria, exact: true })
+    .locator("..");
 
   await expect
     .poll(async () => {
@@ -125,7 +127,9 @@ test("a duel's answer box fits above the phone keyboard", async ({ page }) => {
 test("A duel stays put when Safari bounces with no keyboard", async ({
   page,
 }) => {
-  const modeBar = page.getByRole("button", { name: en.menuAria }).locator("..");
+  const modeBar = page
+    .getByRole("button", { name: en.nav.backAria, exact: true })
+    .locator("..");
 
   await startNumbers(page);
 
@@ -256,7 +260,7 @@ signedIn(
 
     // BACK, Stik's slot and the sound button share the bar's one row.
     const back = await page
-      .getByRole("button", { name: en.menuAria })
+      .getByRole("button", { name: en.nav.backAria, exact: true })
       .boundingBox();
     const sound = await page
       .getByRole("button", { name: en.sound.buttonAria })

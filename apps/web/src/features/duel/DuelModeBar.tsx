@@ -31,7 +31,7 @@ export function DuelModeBar({
     <div className={styles.modeBar}>
       <Button
         className={styles.modeButton}
-        aria-label={t("menuAria")}
+        aria-label={t("nav.backAria")}
         onClick={onMenu}
       >
         <ChevronIcon className={styles.backChevron} />
