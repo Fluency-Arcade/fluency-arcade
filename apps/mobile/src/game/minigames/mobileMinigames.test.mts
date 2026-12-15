@@ -11,7 +11,11 @@ import { describe, it } from "node:test";
 
 import { loadPack } from "@fluency-arcade/core/packs/index";
 
-import { minigamesFor, singlePlayerGamesFor } from "./mobileMinigames.ts";
+import {
+  minigamesFor,
+  phonePromptKinds,
+  singlePlayerGamesFor,
+} from "./mobileMinigames.ts";
 
 const pack = await loadPack("es-en");
 
@@ -45,6 +49,23 @@ describe("minigamesFor", () => {
       "matching-pairs",
       "typing-race",
       "listening",
+    ]);
+  });
+});
+
+describe("phonePromptKinds", () => {
+  it("reads Listening's words under target to base, the kind the phone's picked rounds count under", () => {
+    assert.deepEqual(phonePromptKinds("listening", "toTarget", "words"), [
+      "toBase",
+    ]);
+  });
+
+  it("reads every other duel's kinds as the web does", () => {
+    assert.deepEqual(phonePromptKinds("listening", "toTarget", "sentences"), [
+      "gap",
+    ]);
+    assert.deepEqual(phonePromptKinds("word-strike", "toBase", "words"), [
+      "toBase",
     ]);
   });
 });
