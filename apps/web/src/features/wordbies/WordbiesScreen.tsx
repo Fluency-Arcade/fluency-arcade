@@ -15,6 +15,7 @@ import { useViewportHeight, viewportVars } from "@/lib/useViewportHeight";
 import { packVars } from "../../components/packVars";
 import { useScreenAccount } from "../../components/ScreenAccount";
 import { PortalRoot } from "../../components/ui/PortalRoot";
+import { useAnswerBy } from "../arcade/answerSettings";
 import { WordbiesChips } from "../arcade/GameChips";
 import { StartHeld } from "../duel/ReadyStart";
 import { useChosenPack } from "../language/ChosenPack";
@@ -38,6 +39,7 @@ export function WordbiesScreen() {
   const visible = useViewportHeight();
   const { user, bests } = useScreenAccount();
   const wordsFrom = useWordsFrom("wordbies", shell.meta.id, pack, user != null);
+  const answerBy = useAnswerBy("wordbies", "words").value;
 
   return (
     <PortalRoot
@@ -52,6 +54,7 @@ export function WordbiesScreen() {
           mix={wordsFrom?.mix}
           // An account with no run yet has a best of 0, as in a duel.
           best={bests && wordbiesBest(bests)}
+          answerBy={answerBy}
           onMenu={() => router.push("/arcade")}
           settings={<WordbiesChips pack={pack} signedIn={user != null} />}
         />
