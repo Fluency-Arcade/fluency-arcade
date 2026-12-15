@@ -11,7 +11,7 @@ import { HowToStep } from "@/components/HowToParts";
 import { ListenIcon } from "../../../components/icons/ListenIcon";
 import type { Minigame } from "../../types";
 import { numberSayer } from "./sayNumber";
-import { TicketGameOver } from "./TicketGameOver";
+import { TicketResult, ticketReview } from "./TicketGameOver";
 import { TicketOffice } from "./TicketOffice";
 
 import tm from "@/components/title.module.css";
@@ -96,7 +96,7 @@ export const numbers: Minigame = {
       year: new Date().getFullYear(),
     }),
   PlayArea: TicketOffice,
-  arcade: { GameOver: TicketGameOver },
+  arcade: { Result: TicketResult, review: ticketReview, hudCombo: true },
   Preview: NumbersPreview,
   HowTo: NumbersHowTo,
 };

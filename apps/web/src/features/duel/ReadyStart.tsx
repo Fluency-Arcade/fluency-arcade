@@ -8,11 +8,11 @@ import styles from "./game.module.css";
 /** The ready screen: one START button, pressed by click, Enter or Space. */
 export function ReadyStart({
   onStart,
-  onScene = false,
+  hintClassName = "",
 }: {
   onStart: () => void;
-  /** Over an arcade game's scene (round 63): OR PRESS ENTER on a dark tag. */
-  onScene?: boolean;
+  /** The OR PRESS ENTER line's look over a game's own scene. */
+  hintClassName?: string;
 }) {
   const t = useTranslations();
 
@@ -45,7 +45,7 @@ export function ReadyStart({
   }, []);
 
   return (
-    <div className={`${styles.ready} ${onScene ? styles.readyOnScene : ""}`}>
+    <div className={styles.ready}>
       <Button
         ref={ref}
         variant="primary"
@@ -54,7 +54,9 @@ export function ReadyStart({
       >
         {t("start")}
       </Button>
-      <span className={styles.readyHint}>{t("pressEnter")}</span>
+      <span className={`${styles.readyHint} ${hintClassName}`}>
+        {t("pressEnter")}
+      </span>
     </div>
   );
 }

@@ -25,10 +25,9 @@ import { leavesOnEscape } from "@/lib/keys";
 import { useEscape } from "@/lib/useEscape";
 
 import { useSoloDuelSounds } from "../sound/useSoloDuelSounds";
-import { DuelBoard } from "./DuelBoard";
 import { duelCoachGame } from "./duelCoachGame";
-import { DuelGameOver } from "./DuelGameOver";
 import { DuelModeBar } from "./DuelModeBar";
+import { DuelPlay } from "./DuelPlay";
 import { Hud } from "./Hud";
 import { KeyboardTip } from "./KeyboardTip.tsx";
 import { NamePlate } from "./NamePlate";
@@ -71,6 +70,8 @@ export function Duel({
   account,
   onOpenSignIn,
 }: DuelProps) {
+  const t = useTranslations();
+
   const { offered, text } = useListeningText(minigame.id, pack);
   const opts: MinigameOptions = { direction, difficulty, text, mix };
   const { state, fuseLit, settled, start, submit, spoken } = useDuel(
@@ -84,15 +85,21 @@ export function Duel({
   const tip = useKeyboardTip(minigame, state.round.answerLang, start);
 
   useSoloDuelSounds(state, fuseLit);
-  usePrefetchDuelGameOver(state, pack.meta.id);
+  // Game over's tip is read while the last answer's band plays.
+  const lastBand = state.phase === "resolving" && state.outcome?.gameOver;
+
+  usePrefetchGameOverReads(
+    pack.meta.id,
+    lastBand ? missedIds(duelCoachGame(state).rounds) : null,
+    state.startedAt,
+  );
   useEscape(onMenu, { enabled: leavesOnEscape(state.phase) });
   const lost = state.hurtKey > 0;
+  const { arcade } = minigame;
   const dailyLoad = useDailyStatus(pack.meta.id, daily != null && settled);
 
   return (
-    <main
-      className={`${styles.screen} ${minigame.arcade ? styles.arcadeScreen : ""}`}
-    >
+    <main className={`${styles.screen} ${arcade ? styles.arcadeScreen : ""}`}>
       {lost && (
         <div
           key={state.hurtKey}
@@ -104,97 +111,59 @@ export function Duel({
         daily={daily}
         state={state}
         fuseLit={fuseLit}
+        arcade={arcade != null}
         onMenu={onMenu}
-        stikOnLedge={!minigame.arcade}
       />
       {/* The two jolts are alike; taking turns on each miss replays it back to back, in every mode (a daily challenge breaks no heart of yours). */}
       <div
         className={`${styles.board} ${lost ? (missesOf(state.rounds).length % 2 ? styles.boardJolt : styles.boardJoltAgain) : ""}`}
       >
-        <BoardHead state={state} minigame={minigame} daily={daily != null} />
-        {state.phase === "gameOver" ? (
-          <DuelGameOver
-            state={state}
-            pack={pack}
-            signedIn={account.user != null}
-            daily={daily != null}
-            dailyLoad={dailyLoad}
-            onStart={tip.onStart}
-            onMenu={onMenu}
-            onOpenSignIn={onOpenSignIn}
-            GameOver={minigame.arcade?.GameOver}
-          />
-        ) : (
-          <DuelBoard
-            state={state}
-            pack={pack}
-            minigame={minigame}
-            fuseLit={fuseLit}
-            onStart={tip.onStart}
-            onSubmit={submit}
-            onSpoken={spoken}
-            ready={offered && <ListeningTextSwitch value={text} />}
-          />
+        {/* An arcade game has no name plate (#821). */}
+        {!daily && !arcade && (
+          <NamePlate name={modeName(t, minigame.id).toUpperCase()} />
         )}
+        <Hud state={state} arcade={arcade != null} combo={arcade?.hudCombo} />
+        <DuelPlay
+          state={state}
+          pack={pack}
+          minigame={minigame}
+          fuseLit={fuseLit}
+          signedIn={account.user != null}
+          daily={daily != null}
+          dailyLoad={dailyLoad}
+          onStart={tip.onStart}
+          onSubmit={submit}
+          onSpoken={spoken}
+          ready={offered && <ListeningTextSwitch value={text} />}
+          onMenu={onMenu}
+          onOpenSignIn={onOpenSignIn}
+        />
       </div>
       <KeyboardTip language={tip.language} onDone={tip.close} />
     </main>
   );
 }
 
-/** Reads game over's tip while the last answer's band plays. */
-function usePrefetchDuelGameOver(state: DuelState, packId: string) {
-  const lastBand = state.phase === "resolving" && state.outcome?.gameOver;
-
-  usePrefetchGameOverReads(
-    packId,
-    lastBand ? missedIds(duelCoachGame(state).rounds) : null,
-    state.startedAt,
-  );
-}
-
-/** The top of the board: the name plate, but for a daily challenge or an arcade game (Matt, round 63), over the HUD. */
-function BoardHead({
-  state,
-  minigame,
-  daily,
-}: {
-  state: DuelState;
-  minigame: Minigame;
-  daily: boolean;
-}) {
-  const t = useTranslations();
-
-  return (
-    <>
-      {!daily && !minigame.arcade && (
-        <NamePlate name={modeName(t, minigame.id).toUpperCase()} />
-      )}
-      <Hud state={state} arcade={minigame.arcade != null} />
-    </>
-  );
-}
-
-/** The bar over the board: the daily quiz's own (board Dl60A*, no Stik), or the duel's, with Stik unless an arcade game's scene has him. */
+/** The bar over the board: the daily quiz's own (board Dl60A*, no Stik), or the duel's with Stik (an arcade game's Stik is in its scene). */
 function ModeBar({
   daily,
   state,
   fuseLit,
+  arcade,
   onMenu,
-  stikOnLedge,
 }: {
   daily: DailyRun | null;
   state: DuelState;
   fuseLit: number;
+  arcade: boolean;
   onMenu: () => void;
-  stikOnLedge: boolean;
 }) {
   return daily ? (
     <DailyQuizBar state={state} onMenu={onMenu} />
   ) : (
     <DuelModeBar
       state={state}
-      stik={stikOnLedge ? stikReaction(state, fuseLit) : null}
+      stik={arcade ? null : stikReaction(state, fuseLit)}
       onMenu={onMenu}
     />
   );

@@ -15,6 +15,7 @@ import type { PlayAreaProps } from "../../types";
 import { Hatch } from "./Hatch";
 import { OfficeWorld, Queue, TravellerSprite } from "./OfficeWorld";
 import { BlankTicket, Ticket } from "./Ticket";
+import { ClosedOffice } from "./TicketGameOver";
 
 import g from "@/features/duel/game.module.css";
 
@@ -23,9 +24,19 @@ import styles from "./ticketOffice.module.css";
 /**
  * Ticket office (round 63, option B final): Numbers played at a station
  * ticket window. The scene through the window over the ticket printing
- * under it, from the ready screen (the shutter down) to the last round.
+ * under it, from the ready screen (the shutter down) to the last round,
+ * then the office closed as game over's picture over the shared panel.
  */
-export function TicketOffice({
+export function TicketOffice(props: PlayAreaProps) {
+  return props.state.phase === "gameOver" ? (
+    <ClosedOffice />
+  ) : (
+    <OpenOffice {...props} />
+  );
+}
+
+/** The office from the ready screen to the last round. */
+function OpenOffice({
   state,
   pack,
   fuseLit,
@@ -85,7 +96,7 @@ export function TicketOffice({
         />
         {phase === "idle" && (
           <div className={styles.overlay}>
-            <ReadyStart onStart={onStart} onScene />
+            <ReadyStart onStart={onStart} hintClassName={g.sceneHint} />
           </div>
         )}
         <SceneBands state={state} />

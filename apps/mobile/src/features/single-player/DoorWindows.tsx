@@ -4,6 +4,7 @@ import { useTranslations } from "use-intl";
 import { PixelArt } from "@/components/ui/PixelArt";
 import { Stik } from "@/features/coach/Stik";
 import { WordbieSprite } from "@/features/wordbies/Sprite";
+import { minigameName } from "@/game/minigames/minigameName";
 import { SINGLE_PLAYER_GAMES } from "@/game/minigames/mobileMinigames";
 import { useReduceMotion } from "@/lib/useReduceMotion";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
@@ -78,7 +79,7 @@ export function MinigamesWindow() {
                 </View>
               </View>
               <Text style={styles.cardName}>
-                {t(`modes.${game}`).toUpperCase()}
+                {minigameName(t, game).toUpperCase()}
               </Text>
             </View>
           );

@@ -10,7 +10,8 @@ import styles from "./game.module.css";
 
 /**
  * A solo duel's board under the header, from the ready screen to the last
- * round: the prompt over the controls strip, or the minigame's own play area.
+ * round: the prompt over the controls strip, or the minigame's own play area
+ * (an arcade game's at game over too, as the picture over the panel).
  */
 export function DuelBoard({
   state,
@@ -35,7 +36,8 @@ export function DuelBoard({
   /** Shown over START on the ready screen: Listening's text switch. */
   ready?: ReactNode;
 }) {
-  // No strip until a play area's first round: the board holds START and the countdown alone, unless an arcade game draws them in its scene.
+  // No strip until a play area's first round: the board holds START and the
+  // countdown alone, unless an arcade game's scene holds them.
   const waiting = state.phase === "idle" || state.phase === "countdown";
 
   if (minigame.PlayArea && (!waiting || minigame.arcade)) {
@@ -47,6 +49,7 @@ export function DuelBoard({
         onSubmit={onSubmit}
         onSpoken={onSpoken}
         onStart={onStart}
+        ready={ready}
       />
     );
   }

@@ -1,45 +1,83 @@
 "use client";
 
+import type { DuelState } from "@fluency-arcade/core/game/duel";
 import { needsOwnKeyboard } from "@fluency-arcade/core/lib/script";
+import { useTranslations } from "next-intl";
+import { type ReactNode, useEffect, useEffectEvent } from "react";
 
-import { FuseBar } from "@/features/duel/FuseBar";
+import { ReadyStart } from "@/features/duel/ReadyStart";
 
 import type { PlayAreaProps } from "../../types";
+import { DanceNote } from "./DanceNote";
+import { DanceScene } from "./DanceScene";
 import { ListeningAnswer } from "./ListeningAnswer";
-import { ListeningFeedback } from "./ListeningFeedback";
 import { ListeningReplay, useReplayKeys } from "./ListeningReplay";
+import { useBeatLoop } from "./useBeatLoop";
 import { useSpokenWord } from "./useSpokenWord";
 
-import styles from "./listening.module.css";
+import g from "@/features/duel/game.module.css";
+
+import d from "./danceOff.module.css";
+
+/** The drum loop (`DRUM_LOOP`), rendered by `pnpm --filter @fluency-arcade/web beat`. */
+const BEAT_SRC = "/sounds/beat.wav";
 
 /**
- * Listening's board while a round is on (design round 32, layout E, with
- * Numbers' open box in place of the four meanings, #804): the REPLAY and
- * SLOWER column with the fuse under it beside the answer box; on a portrait
- * screen the column sits on top. The outcome takes the column's place.
+ * Listening, played as Dance-off (#827, round 62 option A, boards Dn62F*):
+ * the disco floor over REPLAY, SLOWER, the answer box and ENTER, with the
+ * drum loop on while a round runs. The floor also holds START and the
+ * countdown, and is game over's picture. The answer box stays mounted from
+ * round to round, so it keeps focus and a phone keyboard stays open.
  */
 export function ListeningPlayArea(props: PlayAreaProps) {
-  const { round, rounds, outcome, phase } = props.state;
+  const { state, onStart, ready, onSubmit } = props;
+  const { phase, rounds, outcome, round } = state;
+  const live = phase === "playing" || phase === "resolving";
   // The round's number, so each round is said afresh and its box starts empty.
   const roundNo = rounds.length - (outcome ? 1 : 0);
 
+  const { ref: beatRef, setCalling } = useBeatLoop(live, state.fuseMs);
+
   return (
-    <div className={styles.play}>
-      <ListeningSide key={roundNo} {...props} />
-      <ListeningAnswer
-        round={round}
-        roundNo={roundNo}
-        phase={phase}
-        outcome={outcome}
-        onSubmit={props.onSubmit}
-      />
+    <div className={`${d.floor} ${phase === "gameOver" ? d.floorOver : ""}`}>
+      {/* eslint-disable-next-line jsx-a11y/media-has-caption -- a drum loop: no words to caption. */}
+      <audio ref={beatRef} src={BEAT_SRC} loop preload="auto" />
+      {live ? (
+        <>
+          <DanceRound key={roundNo} {...props} onCalling={setCalling} />
+          <ListeningAnswer
+            round={round}
+            roundNo={roundNo}
+            phase={phase}
+            outcome={outcome}
+            onSubmit={onSubmit}
+          />
+        </>
+      ) : (
+        <DanceScene
+          state={state}
+          overlay={
+            phase !== "gameOver" && (
+              <DanceOverlay state={state} onStart={onStart} ready={ready} />
+            )
+          }
+        />
+      )}
     </div>
   );
 }
 
-/** REPLAY, SLOWER and the fuse, or the outcome once the round is over. Mounted once per round. */
-function ListeningSide({ state, pack, fuseLit, onSpoken }: PlayAreaProps) {
-  const { round, phase, outcome, promptSpoken } = state;
+/** One round on the floor: Boom calls the word (REPLAY and SLOWER call it again), the note hops, the outcome shows. Mounted once per round. */
+function DanceRound({
+  state,
+  pack,
+  onSpoken,
+  onCalling,
+}: PlayAreaProps & {
+  /** Boom starts or stops calling: the beat pauses under the call. */
+  onCalling: (calling: boolean) => void;
+}) {
+  const { round, phase } = state;
   const live = phase === "playing";
   const { speaking, say, saySlower, voiceless } = useSpokenWord(
     round.prompt,
@@ -53,29 +91,55 @@ function ListeningSide({ state, pack, fuseLit, onSpoken }: PlayAreaProps) {
     saySlower,
     needsOwnKeyboard(pack.meta.target.script),
   );
+  const callingFromEffect = useEffectEvent(onCalling);
+
+  useEffect(() => callingFromEffect(speaking), [speaking]);
 
   return (
-    <div className={styles.side}>
-      {outcome && phase === "resolving" ? (
-        <ListeningFeedback state={state} outcome={outcome} />
-      ) : (
-        <>
-          <ListeningReplay
-            prompt={round.prompt}
-            speaking={speaking}
-            voiceless={voiceless}
-            live={live}
-            say={say}
-            saySlower={saySlower}
-          />
-          <FuseBar
-            lit={fuseLit}
-            active
-            waiting={!promptSpoken}
-            className={styles.fuse}
-          />
-        </>
-      )}
+    <>
+      <DanceScene state={state} calling={speaking} />
+      <ListeningReplay
+        prompt={round.prompt}
+        speaking={speaking}
+        voiceless={voiceless}
+        live={live}
+        say={say}
+        saySlower={saySlower}
+      />
+      <DanceNote state={state} />
+    </>
+  );
+}
+
+/** Over the floor before the first round: START (with the text switch over it), then 3 · 2 · 1 · GO! */
+function DanceOverlay({
+  state,
+  onStart,
+  ready,
+}: {
+  state: DuelState;
+  onStart: () => void;
+  ready: ReactNode;
+}) {
+  const t = useTranslations();
+
+  if (state.phase === "idle") {
+    return (
+      <div className={d.overlay}>
+        {ready}
+        <ReadyStart onStart={onStart} hintClassName={g.sceneHint} />
+      </div>
+    );
+  }
+
+  return (
+    <div className={d.overlay} role="status" aria-live="assertive">
+      <span
+        key={state.count}
+        className={state.count > 0 ? g.countNumber : g.countGo}
+      >
+        {state.count > 0 ? state.count : t("countdownGo")}
+      </span>
     </div>
   );
 }

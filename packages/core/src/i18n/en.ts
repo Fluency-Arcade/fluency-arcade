@@ -20,7 +20,8 @@ export const en = {
     "sentence-building": "Sentence building",
     "matching-pairs": "Matching pairs",
     "typing-race": "Typing race",
-    listening: "Listening",
+    /** Listening, played on the web as an arcade game (#827); the phone app names its own `listening.appName`. */
+    listening: "Dance-off",
     numbers: "Ticket office",
   } satisfies Record<MinigameId, string>,
   modesLabel: "Minigame",
@@ -178,9 +179,34 @@ export const en = {
     /** The phone app's card, where Listening still picks from four until it types too. */
     pickDescription:
       "Hear a word or a sentence in {language} and pick what it means from four choices. Needs sound.",
+    /** The phone app's name for it, where it still picks from four; the web calls it Dance-off (`modes.listening`). */
+    appName: "Listening",
     answerLabel: "Type what you hear",
     /** The small line under the answer box. */
     spacingNote: "Spaces and punctuation don't count",
+  },
+  /** Dance-off, Listening on the web as an arcade game (#827): Boom the boombox calls, and a note hops along the lane to Stik on the beat. */
+  danceOff: {
+    combo: "COMBO ×{n}",
+    comboLost: "COMBO LOST",
+    /** The beat: the round's 16 beats fit its fuse. */
+    bpm: "♪ {bpm} BPM",
+    /** Over Stik's head after an answer. */
+    point: "POINT!",
+    miss: "MISS",
+    late: "LATE",
+    /** Under the answer box after a right answer: its points, times the combo once there is one. */
+    right: "RIGHT",
+    points: "{combo, plural, =1 {+{base}} other {+{base} × {combo}}}",
+    /** Under the answer box after a miss, before what was said: "MISS · it was bailar". */
+    itWas: "it was",
+    /** The STAGE band's second line: the beat before and after. */
+    fasterBeat: "FASTER BEAT · {from} → {to} BPM",
+    /** The STAGE band's second line once the beat is at its fastest. */
+    sameBeat: "{bpm} BPM",
+    /** Game over's result, in place of the score. */
+    result: "SCORE {score} · STAGE {stage}",
+    resultBeat: "BEST COMBO ×{combo} · {bpm} BPM",
   },
   /** Numbers: a time, a date, a sum, a price or a count heard and typed in digits. */
   numbers: {
@@ -231,9 +257,9 @@ export const en = {
     noTicket: "NO TICKET · {n}",
     served: "SERVED · {n}",
   },
-  /** An arcade game's HUD (#821): the stage over the score and the combo beside it. */
+  /** An arcade game's HUD (#821): the stage over the score, in the stage bar's place, and Ticket office's combo beside it. */
   arcade: {
-    stage: "STAGE {n}",
+    stage: "STAGE {stage}",
     combo: "×{n}",
     comboAria: "Combo {n}",
   },
@@ -333,7 +359,7 @@ export const en = {
     wordbiesLine: "Knock out the word monsters before they reach Stik.",
     wordbiesAction: "PLAY",
     minigames: "MINIGAMES",
-    minigamesLine: "Typing race, Listening and more, one at a time.",
+    minigamesLine: "Typing race, Dance-off and more, one at a time.",
     /** The mobile app's MINIGAMES line, whose list holds only these two; the web moves onto it in #767. */
     minigamesLineApp: "Typing race and Listening, one at a time.",
     minigamesAction: "CHOOSE",
@@ -555,9 +581,9 @@ export const en = {
       steps: [
         "A word or a sentence is spoken",
         "Type what you hear and press ENTER",
-        "A right answer fills the stage bar. Wrong or too slow breaks a heart",
+        "Answer before the note reaches Stik. Wrong or too late breaks a heart",
       ],
-      rule: "Press REPLAY to hear it again and SLOWER to hear it slower. While the box is empty, Space says it again, and S says it slower where S isn't a letter you type. Spaces and punctuation don't count. Your time starts once it has been spoken.",
+      rule: "Press REPLAY to hear it again and SLOWER to hear it slower. While the box is empty, Space says it again, and S says it slower where S isn't a letter you type. Spaces and punctuation don't count. The note sets off once it has been said and reaches Stik in 16 beats; each stage the beat gets faster.",
     },
     numbers: {
       description:
@@ -1198,7 +1224,7 @@ export const en = {
           "Difficulty is the item's tier, as the Wordbook's Difficulty filter names it.",
         /** {listening} is the base to target prompt kind, "English to Korean". */
         prompt:
-          "Listening's words count under {listening} on the web (in the phone app, under the other way until it types too); its sentences and Sentence building under gap sentences. A prompt row counts SOLID cards: one item can be solid one way and not another.",
+          "Dance-off's words count under {listening} on the web (in the phone app, under the other way until it types too); its sentences and Sentence building under gap sentences. A prompt row counts SOLID cards: one item can be solid one way and not another.",
       },
     },
     firstWeekChart: "This chart starts once you have played for a week.",

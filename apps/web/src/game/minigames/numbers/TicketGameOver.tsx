@@ -1,6 +1,10 @@
 "use client";
 
-import { missesOf, padScore } from "@fluency-arcade/core/game/duel";
+import {
+  type DuelState,
+  missesOf,
+  padScore,
+} from "@fluency-arcade/core/game/duel";
 import { numberKindOf } from "@fluency-arcade/core/game/minigames/numbers/numberPrompts";
 import type { PlayedRound } from "@fluency-arcade/core/game/types";
 import { useTranslations } from "next-intl";
@@ -8,9 +12,8 @@ import { type ReactNode, useId } from "react";
 
 import { LangSpan, wordBreakStyle } from "@/components/LangSpan";
 import { Stik } from "@/features/coach/Stik.tsx";
-import { GameOverPanel } from "@/features/duel/GameOverPanel";
 import { CrossIcon, TickIcon } from "@/features/duel/ReviewIcons";
-import type { ArcadeGameOverProps } from "@/game/types";
+import type { ArcadeResultProps } from "@/game/types";
 
 import { OfficeWorld } from "./OfficeWorld";
 
@@ -77,51 +80,37 @@ function TicketReview({ rounds }: { rounds: PlayedRound[] }) {
   );
 }
 
-/**
- * Ticket office's game over (round 63, `Tk63BFOver*`): the shutter comes down
- * with Stik wincing at the counter, then the shared game over with SCORE ·
- * SERVED, NO TICKET and SERVED.
- */
-export function TicketGameOver({
-  state,
-  pack,
-  onStart,
-  coach,
-  nudge,
-}: ArcadeGameOverProps) {
+/** Ticket office's game over result, in place of the score: SCORE · SERVED and NEW BEST (round 63, `Tk63BFOver*`). */
+export function TicketResult({ state }: ArcadeResultProps) {
   const t = useTranslations();
 
   const served = state.rounds.length - missesOf(state.rounds).length;
 
   return (
     <>
-      <div className={`${styles.scene} ${styles.closed}`} aria-hidden="true">
-        <OfficeWorld
-          shutter
-          platform={null}
-          front={
-            <span className={styles.stik}>
-              <Stik pose="miss" />
-            </span>
-          }
-        />
-      </div>
-      <GameOverPanel
-        state={state}
-        pack={pack}
-        onStart={onStart}
-        coach={coach}
-        nudge={nudge}
-        result={
-          <>
-            {t("numbers.result", { score: padScore(state.score), served })}
-            {state.newBest && <span className={o.newBest}>{t("newBest")}</span>}
-          </>
-        }
-        review={
-          state.rounds.length > served && <TicketReview rounds={state.rounds} />
+      {t("numbers.result", { score: padScore(state.score), served })}
+      {state.newBest && <span className={o.newBest}>{t("newBest")}</span>}
+    </>
+  );
+}
+
+/** Game over's list in place of the rounds lost: NO TICKET then SERVED, or false when every traveller was served. */
+export const ticketReview = (state: DuelState) =>
+  missesOf(state.rounds).length > 0 && <TicketReview rounds={state.rounds} />;
+
+/** Game over's picture over the panel: the shutter down, Stik wincing at the counter. */
+export function ClosedOffice() {
+  return (
+    <div className={`${styles.scene} ${styles.closed}`} aria-hidden="true">
+      <OfficeWorld
+        shutter
+        platform={null}
+        front={
+          <span className={styles.stik}>
+            <Stik pose="miss" />
+          </span>
         }
       />
-    </>
+    </div>
   );
 }

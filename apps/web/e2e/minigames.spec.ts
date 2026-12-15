@@ -1,4 +1,10 @@
-import { LISTENING, RACE, RULES } from "@fluency-arcade/core/config/game";
+import {
+  fuseForStage,
+  LISTENING,
+  RACE,
+  RULES,
+} from "@fluency-arcade/core/config/game";
+import { beatsPerMinute } from "@fluency-arcade/core/game/minigames/listening/danceOff";
 import { en } from "@fluency-arcade/core/i18n/en";
 import { withoutClarifier } from "@fluency-arcade/core/lib/matching";
 import type { Locator, Page } from "@playwright/test";
@@ -173,8 +179,9 @@ const listeningBox = (page: Page) =>
   page.getByRole("textbox", { name: en.listening.answerLabel });
 
 /**
- * Types what was said last into Listening's box, then in the next round
- * something wrong. `heard` turns what was said into what is typed.
+ * Types what was said last into Dance-off's box, then in the next round
+ * something wrong. `heard` turns what was said into what is typed. The line
+ * under the box says RIGHT, then MISS with what was said.
  */
 async function answerListening(page: Page, heard: (said: string) => string) {
   const box = listeningBox(page);
@@ -182,19 +189,29 @@ async function answerListening(page: Page, heard: (said: string) => string) {
   await expect(box).toBeEditable();
   await box.fill(heard(await lastSaid(page)));
   await box.press("Enter");
-  await expect(stageBar(page, 1)).toBeVisible();
+  await expect(band(page, en.danceOff.right)).toBeVisible();
 
   await expect(box).toBeEditable();
   await expect(box).toHaveValue("");
+  const said = await lastSaid(page);
+
   await box.fill("zzzz");
   await box.press("Enter");
   await expect(box).toHaveValue("zzzz");
+  await expect(band(page, en.danceOff.miss)).toContainText(said);
 }
 
-test("Listening", async ({ page }) => {
+test("Dance-off: Listening as an arcade game", async ({ page }) => {
   await startDuel(page, en.modes.listening);
-  // No meanings to pick from: the box is the only answer.
+  // No meanings to pick from: the box is the only answer, and the beat shows.
   await expect(listeningBox(page)).toBeEditable();
+  await expect(
+    page.getByText(
+      t("danceOff.bpm", {
+        bpm: beatsPerMinute(fuseForStage("listening", 1)),
+      }),
+    ),
+  ).toBeVisible();
   await expect(
     page.getByRole("group", { name: en.listening.meaningsLabel }),
   ).toHaveCount(0);

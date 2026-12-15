@@ -65,7 +65,7 @@
   --screen-gap: calc(14px * var(--s));
 }
 
-/* An arcade game's duel: wider, for its scene, as Wordbies' run. */
+/* An arcade game's screen (#821): wider, for its scene, as Wordbies' is. */
 .arcadeScreen {
   max-width: calc(1220px * var(--s));
   max-height: calc(900px * var(--s));
@@ -321,15 +321,6 @@
   background: var(--accent);
 }
 
-/* An arcade game's STAGE n over the score, and an account's best beside it. */
-.arcadeLine {
-  display: flex;
-  gap: calc(14px * var(--s));
-  justify-content: flex-end;
-  font-weight: 700;
-  color: var(--ink);
-}
-
 @keyframes tagIn {
   0% {
     opacity: 0;
@@ -502,9 +493,9 @@
   align-items: center;
 }
 
-/* Over an arcade game's scene: OR PRESS ENTER on a dark tag (round 63). */
-.readyOnScene .readyHint {
-  padding: 2px 8px;
+/* OR PRESS ENTER over an arcade game's scene: light on an ink label (ReadyStart's hintClassName). */
+.sceneHint {
+  padding: calc(4px * var(--s)) calc(10px * var(--s));
   color: var(--board);
   background: var(--ink);
 }

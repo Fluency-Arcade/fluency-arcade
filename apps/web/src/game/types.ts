@@ -43,19 +43,15 @@ export interface PlayAreaProps {
   onSubmit: (answer: string) => void;
   /** Listening: the round's word has been said once, so its fuse starts. */
   onSpoken: () => void;
-  /** START on an arcade game's ready screen, which its play area draws. */
+  /** An arcade game's ready screen, drawn in its scene: START pressed. */
   onStart: () => void;
+  /** An arcade game's ready screen: shown over START (Listening's text switch). */
+  ready?: ReactNode;
 }
 
-/** Props for an arcade game's own game over, around the shared panel's parts. */
-export interface ArcadeGameOverProps {
+/** Props for an arcade game's result at game over. */
+export interface ArcadeResultProps {
   state: DuelState;
-  pack: LanguagePack;
-  onStart: () => void;
-  /** Stik's coach row, as every duel's game over has it. */
-  coach: ReactNode;
-  /** The level check's TOO EASY? or TOUGH ONE?. */
-  nudge: ReactNode;
 }
 
 /**
@@ -79,11 +75,18 @@ export interface PromptFrameProps {
 interface PlayAreaView {
   PlayArea: ComponentType<PlayAreaProps>;
   /**
-   * An arcade game (#821): its play area draws the ready screen and the
-   * countdown too, the duel has no name plate, stage bar or Stik on the
-   * ledge, and game over is its own.
+   * An arcade game (#821; Dance-off, Ticket office): its play area is a
+   * scene that also holds the ready screen, the countdown and game over's
+   * picture, and the duel shows no name plate, stage bar or Stik on its bar.
+   * `Result` is game over's line in place of the score; `review`, if any,
+   * its list in place of the rounds lost (false when it has none);
+   * `hudCombo` puts the combo beside the score.
    */
-  arcade?: { GameOver: ComponentType<ArcadeGameOverProps> };
+  arcade?: {
+    Result: ComponentType<ArcadeResultProps>;
+    review?: (state: DuelState) => ReactNode;
+    hudCombo?: boolean;
+  };
   Controls?: never;
   PromptFrame?: never;
 }
