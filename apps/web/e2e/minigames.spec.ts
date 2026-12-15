@@ -36,6 +36,7 @@ import {
 } from "./fixtures/duel";
 import { test } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";
+import { macKoreanSteps, replayIme } from "./fixtures/macKorean";
 import { startPractice } from "./fixtures/practice";
 import { test as signedIn } from "./fixtures/signedIn";
 import { t } from "./fixtures/text";
@@ -594,6 +595,40 @@ test("Avalanche run: the snow catches a player who stops, and the slope gets ste
       .getByRole("status")
       .getByText(t("race.caught", { n: total }), { exact: true }),
   ).toBeVisible();
+});
+
+test.describe("Avalanche run in Korean", () => {
+  test.use({ guestPack: "ko-en", voiceLang: "ko-KR" });
+
+  test("takes words typed with the Mac's Korean input method", async ({
+    page,
+  }) => {
+    const text = page
+      .locator("label")
+      .filter({ hasText: en.race.textLabel })
+      .locator("[lang='ko']");
+    const input = page.getByRole("textbox", { name: en.race.inputLabel });
+
+    await startDuel(page, en.modes["typing-race"]);
+    await page.getByRole("button", { name: en.keyboardTip.done }).click();
+    await expect(text).toBeVisible();
+    await expectHydrated(input);
+    const words = (await text.locator(":scope > span").allInnerTexts()).slice(
+      0,
+      3,
+    );
+
+    for (const word of words) {
+      await replayIme(input, macKoreanSteps(word));
+      // Space finished the word, so the field is left empty for the next.
+      await expect(input).toHaveValue("");
+    }
+
+    // Every word was finished as shown.
+    await expect(
+      page.getByRole("img", { name: t("race.accuracyAria", { n: 100 }) }),
+    ).toBeVisible();
+  });
 });
 
 test("Typing race counts every letter typed at speed", async ({ page }) => {
