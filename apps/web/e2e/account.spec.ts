@@ -186,10 +186,13 @@ test("a sign-in method unlinks, and the last one can't be", async ({
       name: t("account.linkAria", { provider: en.account.providers.apple }),
     }),
   ).toBeHidden();
+  await expectHydrated(unlink("github"));
   await unlink("github").click();
+  // Exact: "Link GitHub" is also inside "Unlink GitHub".
   await expect(
     page.getByRole("button", {
       name: t("account.linkAria", { provider: en.account.providers.github }),
+      exact: true,
     }),
   ).toBeVisible();
   // Google is the last method left: no UNLINK, so the account keeps a way in.
