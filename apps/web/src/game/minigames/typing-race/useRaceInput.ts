@@ -1,7 +1,7 @@
 import { typedInput } from "@fluency-arcade/core/game/minigames/typing-race/raceInput";
 import { isWrongScript } from "@fluency-arcade/core/lib/script";
 import type { Script } from "@fluency-arcade/core/packs/types";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { keepCaretAtEnd } from "./raceCaret";
 
@@ -62,6 +62,28 @@ export function useRaceInput({
     }
   };
   const onInput = () => change(true);
+
+  // Chromium leaves the caret at the start once a syllable is committed: a
+  // Space or a letter typed outside a composition goes back to the end
+  // first. Never mid-composition, or as it commits, which breaks the next
+  // syllable.
+  useEffect(() => {
+    const input = inputRef.current;
+
+    if (!input) {
+      return;
+    }
+
+    const toEnd = (e: InputEvent) => {
+      if (!e.isComposing && e.inputType === "insertText") {
+        keepCaretAtEnd(input);
+      }
+    };
+
+    input.addEventListener("beforeinput", toEnd);
+
+    return () => input.removeEventListener("beforeinput", toEnd);
+  }, []);
 
   const enter = () => {
     if (isWrongScript(typed, script)) {
