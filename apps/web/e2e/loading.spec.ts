@@ -200,7 +200,6 @@ guest(
     // STORY waits in its place, as the hub's cards do for a pack with scenes (#819).
     await expectPainted(hub, en.nav.story);
     await expectPainted(hub, en.nav.arcade);
-    await expectPainted(hub, en.nav.arcadeLine);
     await hub.context().close();
 
     const arcade = await staticShell(page, browser, "/arcade");

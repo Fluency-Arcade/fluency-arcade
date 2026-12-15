@@ -346,22 +346,8 @@ export const en = {
     arcade: "ARCADE",
     /** The ARCADE page's title. */
     arcadeTitle: "Arcade",
-    arcadeLine: "Four games",
-    /** The mobile app's ARCADE card's line: it has no Ticket office yet. */
-    arcadeLineApp: "Three games",
-    /** The DAILY card's line for a guest, whose card is locked. */
-    guestLine: "Sign in to play",
     study: "STUDY",
-    /** The STUDY card's line, with the DUE count in the remembered direction when any are due (board St58Hub). */
-    studyLine: "Flashcards",
-    studyLineDue: "Flashcards · {n} due",
-    /** The mobile app hub's WORDBOOK card's line. */
-    wordbookLine: "Focus and progress",
     story: "STORY",
-    /** The STORY card's line for an account: the pack's scenes it has cleared. */
-    storyLine: "{n} of {total} scenes cleared",
-    /** The STORY card's line for a guest, who can play the first scene. */
-    storyLineGuest: "First scene free",
     /** A page's skeleton, for screen readers while the page loads. */
     loading: "LOADING…",
   },
@@ -439,17 +425,6 @@ export const en = {
     tag: "DAILY",
     /** The page title of `/daily`. */
     title: "Daily challenge",
-    streakOne: "1 day",
-    streak: "{n} days",
-    /** Today's daily is done: the streak, then the wait for the next one. `{time}` is whole hours, like "5h", or minutes under an hour. */
-    next: "{streak} · next in {time}",
-    /** `next` as screen readers hear it. `{time}` is spelled out, like "5 hours" or "12 minutes". */
-    nextAria: "Streak: {streak}. Next daily in {time}.",
-    hours: "{h}h",
-    minutes: "{m}m",
-    /** `{time}` in `nextAria`, from `hoursAria` or `minutesAria`. */
-    hoursAria: "{h, plural, one {# hour} other {# hours}}",
-    minutesAria: "{m, plural, one {# minute} other {# minutes}}",
     /** The quiz's top bar: the item on screen of the day's set. */
     itemCount: "{n} / {total}",
     itemAria: "Item {n} of {total}",
@@ -460,7 +435,7 @@ export const en = {
     /** The end's small squares and their count: items right of the day's set. */
     rightAria: "{n} of {total} right",
     count: "{n}/{total}",
-    /** The end: the streak after this run, beside the flame. */
+    /** The streak's day: at the end beside the flame, and the hub's DAILY badge (#823). */
     day: "DAY {n}",
     /** A run that asked every item but ended after the day changed. */
     dayChanged:

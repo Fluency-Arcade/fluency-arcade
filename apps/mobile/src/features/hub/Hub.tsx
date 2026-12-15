@@ -51,7 +51,6 @@ export function Hub({ packId }: { packId: string }) {
         <HubCard
           icon={<PixelArt rows={PLAY_ROWS} px={6} color={colors.ink} />}
           name={t("nav.arcade")}
-          line={t("nav.arcadeLineApp")}
           edge={colors.accent}
           light
           onPress={() => router.push("/arcade")}

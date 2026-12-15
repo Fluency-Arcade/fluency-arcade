@@ -16,7 +16,7 @@ const signInDialog = (page: Page) =>
 
 /** A guest's locked hub card, announced as a link that is unavailable. */
 const lockedCard = (page: Page, name: string) =>
-  page.getByRole("link", { name: `${name} ${en.nav.guestLine}` });
+  page.getByRole("link", { name, exact: true });
 
 /** `button` opens the sign-in dialog, and KEEP PLAYING AS A GUEST closes it. */
 async function expectSignInOffer(page: Page, button: Locator) {
@@ -88,7 +88,6 @@ test("STUDY opens study mode, which asks a guest to sign in", async ({
   const study = page.getByRole("link", { name: new RegExp(en.nav.study) });
 
   await page.goto("/");
-  await expect(study).toContainText(en.nav.studyLine);
   await expectHydrated(study);
   await study.click();
   await expect(page).toHaveURL("/study");

@@ -1,8 +1,4 @@
-import {
-  msUntilNextDay,
-  timeLeft,
-  utcDay,
-} from "@fluency-arcade/core/features/daily/daily";
+import { utcDay } from "@fluency-arcade/core/features/daily/daily";
 import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
 import { useEffect } from "react";
@@ -12,16 +8,14 @@ import { HubCard } from "@/features/hub/HubCard";
 import { useClock } from "@/lib/useClock";
 import { colors } from "@/theme/theme";
 
-import { timeLeftLabel } from "./dailyLabels";
 import { dailyQuery } from "./dailyStatus";
 import { PixelFlame } from "./PixelFlame";
 
 /**
- * The hub's DAILY card, for a signed-in account: the daily challenge and its
- * streak, or the wait for the next one once today's is done, when it is
- * muted and opens nothing. Until the status is read (or while offline) it is
- * the card's frame with an empty line, so the account never sees a wrong
- * count.
+ * The hub's DAILY card, for a signed-in account: the daily challenge, with
+ * the streak's DAY n over its top edge (#823), muted and opening nothing once
+ * today's is done. Until the status is read (or while offline) it is the
+ * card's still frame with no badge, so the account never sees a wrong day.
  */
 export function DailyCard({ packId }: { packId: string }) {
   const t = useTranslations();
@@ -45,34 +39,21 @@ export function DailyCard({ packId }: { packId: string }) {
       <HubCard
         icon={<PixelFlame card={{ color: colors.accent }} />}
         name={t("daily.tag")}
-        line={null}
         edge={colors.accent}
+        still
       />
     );
   }
 
-  const streak =
-    status.streak === 1
-      ? t("daily.streakOne")
-      : t("daily.streak", { n: status.streak });
+  const badge =
+    status.streak > 0 ? t("daily.day", { n: status.streak }) : undefined;
 
   if (status.doneToday) {
-    const ms = msUntilNextDay(now);
-    const left = timeLeft(ms);
-    const time =
-      "hours" in left
-        ? t("daily.hours", { h: left.hours })
-        : t("daily.minutes", { m: left.minutes });
-
     return (
       <HubCard
         icon={<PixelFlame card={{ color: colors.muted }} />}
         name={t("daily.tag")}
-        line={t("daily.next", { streak, time })}
-        lineLabel={t("daily.nextAria", {
-          streak,
-          time: timeLeftLabel(ms, t),
-        })}
+        badge={badge}
         edge={colors.muted}
         dim
       />
@@ -83,7 +64,7 @@ export function DailyCard({ packId }: { packId: string }) {
     <HubCard
       icon={<PixelFlame card={{ color: colors.accent }} />}
       name={t("daily.tag")}
-      line={streak}
+      badge={badge}
       edge={colors.accent}
       onPress={() => router.push("/daily")}
     />

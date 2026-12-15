@@ -92,7 +92,7 @@ _Avoid_: High score
 ## Arcade
 
 **Arcade**:
-The ARCADE page at `/arcade`, opened from the hub's ARCADE card ("Four games"), guests and accounts alike: one list of four equal **arcade cards**, Wordbies, Avalanche run, Dance-off and Ticket office, numbered 1 to 4. 1–4 open a game, the arrow keys move between cards and Enter opens one; BACK goes to the hub, as Escape does. Each game's settings are on its own ready screen, not here. It replaced Single player's doors page, its MINIGAMES door and the minigame screen at `/play` (#823); `/single-player` and a bare `/play` lead here. The phone app's list has three games (no Ticket office: "Three games").
+The ARCADE page at `/arcade`, opened from the hub's ARCADE card, guests and accounts alike: one list of four equal **arcade cards**, Wordbies, Avalanche run, Dance-off and Ticket office, numbered 1 to 4. 1–4 open a game, the arrow keys move between cards and Enter opens one; BACK goes to the hub, as Escape does. Each game's settings are on its own ready screen, not here. It replaced Single player's doors page, its MINIGAMES door and the minigame screen at `/play` (#823); `/single-player` and a bare `/play` lead here. The phone app's list has three games (no Ticket office).
 _Avoid_: Single player, solo menu, minigames screen
 
 **Arcade card**:
@@ -230,7 +230,7 @@ The second part of FOCUS TODAY: up to 5 items the account keeps missing over all
 _Avoid_: Weak words, problem words
 
 **Daily challenge**:
-A short lesson, for an account, over today's 5 items per language pack: 3 phrases, then 2 everyday words (Normal tiers), the same for every player on a UTC day and in the same order. A pack with too few of them makes up the 5 from its Normal-tier words. It opens on the learn screen at `/daily`, which lists the 5 with their meanings and a speaker on each (and PLAY ALL) where a voice for the pack's language is known; START QUIZ then plays them as a duel, one round each, in which the player picks what the item means from four (target to base). It has no hearts of the player's: every run is one go at all 5 items, a miss (wrong or out of time) marks that item's square red and the run carries on, and it always ends on DAILY DONE with the streak, never GAME OVER. It counts as done once all 5 have been asked; leaving before the last item doesn't count, and the day can be started again. Its rounds go into word history, but it never keeps a best score; the HUD shows DAILY, the item count and 5 squares, one per item, in place of the stage bar. Started from the DAILY card on the hub; guests see the card muted, with "Sign in to play", and it opens nothing.
+A short lesson, for an account, over today's 5 items per language pack: 3 phrases, then 2 everyday words (Normal tiers), the same for every player on a UTC day and in the same order. A pack with too few of them makes up the 5 from its Normal-tier words. It opens on the learn screen at `/daily`, which lists the 5 with their meanings and a speaker on each (and PLAY ALL) where a voice for the pack's language is known; START QUIZ then plays them as a duel, one round each, in which the player picks what the item means from four (target to base). It has no hearts of the player's: every run is one go at all 5 items, a miss (wrong or out of time) marks that item's square red and the run carries on, and it always ends on DAILY DONE with the streak, never GAME OVER. It counts as done once all 5 have been asked; leaving before the last item doesn't count, and the day can be started again. Its rounds go into word history, but it never keeps a best score; the HUD shows DAILY, the item count and 5 squares, one per item, in place of the stage bar. Started from the DAILY card on the hub, which shows the streak's day as a DAY n badge on its corner; guests see the card muted, and it opens nothing.
 _Avoid_: Daily duel, daily quiz
 
 **Streak**:
@@ -254,7 +254,7 @@ _Avoid_: Mode, game type
 The minigame in which the player types the translation of a word.
 
 **Hub**:
-The home screen at `/` once a language is chosen: the top bar over its cards: ARCADE (to the ARCADE page) and DAILY together, then STUDY, which opens the Wordbook; each with its icon, name and one short line. A guest's DAILY card is locked: muted, with "Sign in to play", and it opens nothing. The hub starts no duel itself.
+The home screen at `/` once a language is chosen: the top bar over its cards: ARCADE (to the ARCADE page) and DAILY together, then STUDY, which opens the Wordbook; each with its icon and name, and no line under it (#823). DAILY shows the streak's day as a DAY n badge on its corner. A guest's DAILY card is locked: muted, and it opens nothing. The hub starts no duel itself.
 _Avoid_: Title screen, menu, home page
 
 **Area**:
@@ -262,7 +262,7 @@ A screen the hub opens, such as the ARCADE page, headed by BACK (`< BACK`, on a 
 _Avoid_: Mode, section, tab
 
 **Study card**:
-The hub's STUDY card ("Flashcards · 14 due", the DUE count in the remembered direction): it opens study mode.
+The hub's STUDY card: it opens study mode.
 _Avoid_: Study area, review area
 
 **Study mode**:
@@ -274,7 +274,7 @@ A list of pack items study mode deals a session from, with a name and a count: D
 _Avoid_: Deck (the shelf's card for a set), list
 
 **Story mode**:
-The STORY card first on the hub (only for a pack with scenes, and only once the browser's voices are known and one speaks the target language; "N of M scenes cleared", for a guest "First scene free") opens it at `/story`: the scene list, then a scene's page with four steps. 1 LISTEN plays the scene line by line in the browser's speech, STAFF and YOU each in their own voice for the whole scene, with PAUSE, REPLAY, PREVIOUS and NEXT. 2 WORDS lists the scene's words with their pack notes and a speaker each. 3 STUDY opens study mode on them. LISTEN and WORDS tick once opened in the browser session; nothing is kept for them. 4 PLAY THE SCENE picks EASY, MEDIUM or HARD (remembered in this browser) and starts a **story game**: the duel board with your 3 hearts, the score and a square per YOU line, each round the line before it and a YOU line's English. Easy builds the line from its words as Sentence building does, Medium picks one of its tagged words for a gap from 4 options as Gap Guard does (a different word each play), Hard types the whole line, spaces and full stops not counting. A miss breaks a heart and shows the line; the game goes on to the next line. A scene is **cleared** when its last YOU line is answered with a heart left; out of hearts it is lost. Game over shows SCENE CLEARED or OUT OF HEARTS, the lines right and TO REVIEW, the lines missed. An account keeps each game as a duel of mode `story` with its scene (`story-easy`, `story-medium` or `story-hard`) and its word history (Easy and Medium as gap prompts, Hard as to target), but no best score; a guest plays only the first scene, and nothing is kept. Every scene is open to an account, in any order (#594).
+The STORY card first on the hub (only for a pack with scenes, and only once the browser's voices are known and one speaks the target language) opens it at `/story`: the scene list, then a scene's page with four steps. 1 LISTEN plays the scene line by line in the browser's speech, STAFF and YOU each in their own voice for the whole scene, with PAUSE, REPLAY, PREVIOUS and NEXT. 2 WORDS lists the scene's words with their pack notes and a speaker each. 3 STUDY opens study mode on them. LISTEN and WORDS tick once opened in the browser session; nothing is kept for them. 4 PLAY THE SCENE picks EASY, MEDIUM or HARD (remembered in this browser) and starts a **story game**: the duel board with your 3 hearts, the score and a square per YOU line, each round the line before it and a YOU line's English. Easy builds the line from its words as Sentence building does, Medium picks one of its tagged words for a gap from 4 options as Gap Guard does (a different word each play), Hard types the whole line, spaces and full stops not counting. A miss breaks a heart and shows the line; the game goes on to the next line. A scene is **cleared** when its last YOU line is answered with a heart left; out of hearts it is lost. Game over shows SCENE CLEARED or OUT OF HEARTS, the lines right and TO REVIEW, the lines missed. An account keeps each game as a duel of mode `story` with its scene (`story-easy`, `story-medium` or `story-hard`) and its word history (Easy and Medium as gap prompts, Hard as to target), but no best score; a guest plays only the first scene, and nothing is kept. Every scene is open to an account, in any order (#594).
 _Avoid_: Campaign, adventure mode
 
 **Scene**:

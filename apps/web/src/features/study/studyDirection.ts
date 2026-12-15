@@ -1,6 +1,5 @@
 import { DIRECTIONS, SETTING_KEYS } from "@fluency-arcade/core/config/game";
 import type { Direction } from "@fluency-arcade/core/game/types";
-import { useSyncExternalStore } from "react";
 
 import { storedSetting } from "../../lib/storedSetting";
 
@@ -14,9 +13,3 @@ export const studyDirection = storedSetting<Direction>(
   DIRECTIONS,
   "toBase",
 );
-
-const unknown = () => null;
-
-/** The remembered direction, or null on the server and while hydrating, which has no browser storage: the hub's STUDY card then shows no count. */
-export const useKnownStudyDirection = (): Direction | null =>
-  useSyncExternalStore(studyDirection.subscribe, studyDirection.read, unknown);
