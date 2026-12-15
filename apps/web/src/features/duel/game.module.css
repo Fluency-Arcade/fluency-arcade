@@ -306,6 +306,15 @@
   animation: tagIn 240ms steps(3, end);
 }
 
+/* An arcade game's combo beside the score (round 63). */
+.comboTag {
+  padding: calc(2px * var(--s)) calc(6px * var(--s));
+  font-size: calc(14px * var(--s));
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--accent);
+}
+
 @keyframes tagIn {
   0% {
     opacity: 0;
@@ -476,6 +485,13 @@
   flex-direction: column;
   gap: calc(18px * var(--s));
   align-items: center;
+}
+
+/* OR PRESS ENTER over an arcade game's scene: light on an ink label (ReadyStart's hintClassName). */
+.sceneHint {
+  padding: calc(4px * var(--s)) calc(10px * var(--s));
+  color: var(--board);
+  background: var(--ink);
 }
 
 /* Listening's text switch over START, as far from it as Typing race's. */

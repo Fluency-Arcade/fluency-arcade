@@ -300,13 +300,6 @@
   justify-content: center;
 }
 
-/* OR PRESS ENTER, light on an ink label so it reads over the floor. */
-.hint {
-  padding: calc(4px * var(--s)) calc(10px * var(--s));
-  color: var(--board);
-  background: var(--ink);
-}
-
 /* ---------- The controls strip ---------- */
 
 .replay,

@@ -50,7 +50,7 @@ function StageBand({ state }: { state: DuelState }) {
   return (
     <span className={d.band}>
       <span className={d.bandTitle}>
-        {t("danceOff.stage", { stage: state.stage + 1 })}
+        {t("arcade.stage", { stage: state.stage + 1 })}
       </span>
       <span className={d.bandLine}>
         {from === to

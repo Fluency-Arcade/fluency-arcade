@@ -127,7 +127,7 @@ function DanceOverlay({
     return (
       <div className={d.overlay}>
         {ready}
-        <ReadyStart onStart={onStart} hintClassName={d.hint} />
+        <ReadyStart onStart={onStart} hintClassName={g.sceneHint} />
       </div>
     );
   }

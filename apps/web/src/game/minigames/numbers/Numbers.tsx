@@ -6,12 +6,13 @@ import { HAS_CONTENT } from "@fluency-arcade/core/game/minigames/shared/content"
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 
-import { HowToStep, StageProgressVisual } from "@/components/HowToParts";
+import { HowToStep } from "@/components/HowToParts";
 
 import { ListenIcon } from "../../../components/icons/ListenIcon";
 import type { Minigame } from "../../types";
-import { NumbersPlayArea } from "./NumbersPlayArea";
 import { numberSayer } from "./sayNumber";
+import { TicketResult, ticketReview } from "./TicketGameOver";
+import { TicketOffice } from "./TicketOffice";
 
 import tm from "@/components/title.module.css";
 
@@ -73,7 +74,11 @@ function NumbersHowTo() {
       <HowToStep
         n={3}
         text={t("minigameInfo.numbers.steps.2")}
-        visual={<StageProgressVisual />}
+        visual={
+          <span className={styles.stepPaid} aria-hidden="true">
+            {t("numbers.paid")}
+          </span>
+        }
       />
     </>
   );
@@ -81,7 +86,7 @@ function NumbersHowTo() {
 
 export const numbers: Minigame = {
   id: "numbers",
-  // A time or a date heard in the target language, typed in digits.
+  // Ticket office: a time, a date, a sum, a price or a count heard in the target language, typed in digits.
   usesDirection: false,
   usesDifficulty: false,
   hasContent: HAS_CONTENT.numbers,
@@ -90,7 +95,8 @@ export const numbers: Minigame = {
     startNumberDraw(pack, sayerFor(pack), {
       year: new Date().getFullYear(),
     }),
-  PlayArea: NumbersPlayArea,
+  PlayArea: TicketOffice,
+  arcade: { Result: TicketResult, review: ticketReview, hudCombo: true },
   Preview: NumbersPreview,
   HowTo: NumbersHowTo,
 };

@@ -1,88 +1,9 @@
 /*
- * Numbers' board (design round 57, board D, centre stage): the kind and its
- * question, REPLAY, the fuse and the answer boxes in one centred column. The
- * boxes keep one size in every state; only their colours change.
+ * Ticket office's answer boxes on the ticket (design round 63, `Tk63Tickets`),
+ * and Numbers' card preview and how-to. The boxes keep one size in every
+ * state; only their colours change. --t is the ticket's scale, set by its
+ * strip.
  */
-
-.play {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: calc(20px * var(--s));
-  align-items: center;
-  justify-content: center;
-  min-height: 0;
-  padding: calc(20px * var(--s)) calc(24px * var(--s));
-  text-align: center;
-}
-
-.ask {
-  display: flex;
-  gap: calc(12px * var(--s));
-  align-items: center;
-  margin: 0;
-  font-family: var(--font-ui);
-  font-size: calc(28px * var(--s));
-  font-weight: 700;
-  color: var(--ink);
-  letter-spacing: 1px;
-}
-
-.kind {
-  padding: calc(4px * var(--s)) calc(10px * var(--s));
-  font-size: calc(14px * var(--s));
-  letter-spacing: 3px;
-  background: var(--accent);
-}
-
-.replay {
-  --focus-shadow: 6px;
-
-  display: flex;
-  flex-shrink: 0;
-  gap: calc(14px * var(--s));
-  align-items: center;
-  justify-content: center;
-  width: calc(280px * var(--s));
-  height: calc(96px * var(--s));
-  font-family: var(--font-ui);
-  font-size: calc(24px * var(--s));
-  font-weight: 700;
-  color: var(--ink);
-  letter-spacing: 2px;
-  background: var(--board);
-  border: var(--border);
-  box-shadow: 6px 6px 0 var(--ink);
-}
-
-.replay:hover:not([aria-disabled="true"]) {
-  background: var(--track);
-}
-
-/* While the time or date is being said. */
-.replay.saying {
-  background: var(--accent);
-}
-
-.speaker {
-  flex-shrink: 0;
-  width: calc(64px * var(--s));
-  height: calc(64px * var(--s));
-}
-
-/* No voice for the language: the words, written where the speaker was. */
-.written {
-  font-family: var(--font-words);
-  font-size: calc(24px * var(--s));
-  line-height: 1.1;
-}
-
-.fuse {
-  flex-shrink: 0;
-  width: min(calc(520px * var(--s)), 100%);
-  height: calc(12px * var(--s));
-  margin: 0;
-}
 
 .answer {
   position: relative;
@@ -113,7 +34,7 @@
 
 .cells {
   display: flex;
-  gap: calc(10px * var(--s));
+  gap: calc(8px * var(--t));
   align-items: center;
   pointer-events: none;
 }
@@ -123,35 +44,43 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: calc(76px * var(--s));
-  height: calc(104px * var(--s));
+  width: calc(58px * var(--t));
+  height: calc(70px * var(--t));
   font-family: var(--font-ui);
-  font-size: calc(60px * var(--s));
+  font-size: calc(42px * var(--t));
   font-weight: 700;
   color: var(--ink);
   background: var(--board);
   border: var(--border);
-  box-shadow: 3px 3px 0 var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
 }
 
-/* A sum's or a price's one box: the same width whatever the answer. */
+/* A sum's, a price's or a count's one box: the same width whatever the answer. */
 .open {
-  width: calc(420px * var(--s));
-  letter-spacing: 4px;
+  justify-content: flex-end;
+  width: calc(190px * var(--t));
+  padding-inline-end: calc(14px * var(--t));
+  letter-spacing: 2px;
 }
 
 /* The box the next digit goes in. */
 .cell.next {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 2px var(--ink);
+  box-shadow:
+    inset 0 0 0 4px var(--accent),
+    4px 4px 0 var(--ink);
 }
 
-.separator {
-  width: calc(30px * var(--s));
+.separator,
+.times {
   font-family: var(--font-ui);
-  font-size: calc(60px * var(--s));
+  font-size: calc(36px * var(--t));
   font-weight: 700;
   color: var(--ink);
+}
+
+.times {
+  margin-inline-end: calc(4px * var(--t));
+  font-size: calc(30px * var(--t));
 }
 
 .right .cell {
@@ -159,7 +88,10 @@
 }
 
 .wrong .cell {
-  background: var(--rival);
+  color: var(--rival-ink);
+  background: var(--wrong-pale);
+  border-color: var(--rival-ink);
+  box-shadow: 4px 4px 0 var(--rival-ink);
 }
 
 /* The card's preview and the how-to's step: a speaker over 03:45 in boxes. */
@@ -219,53 +151,14 @@
   color: var(--ink);
 }
 
-@media (width < 600px) {
-  .play {
-    gap: calc(16px * var(--s));
-    padding: calc(14px * var(--s)) calc(12px * var(--s));
-  }
-
-  .ask {
-    font-size: calc(18px * var(--s));
-  }
-
-  .replay {
-    width: calc(200px * var(--s));
-    height: calc(72px * var(--s));
-    font-size: calc(18px * var(--s));
-  }
-
-  .speaker {
-    width: calc(40px * var(--s));
-    height: calc(40px * var(--s));
-  }
-
-  .fuse {
-    width: min(calc(300px * var(--s)), 100%);
-  }
-
-  .cells {
-    gap: calc(6px * var(--s));
-  }
-
-  .cell {
-    width: calc(46px * var(--s));
-    height: calc(64px * var(--s));
-    font-size: calc(34px * var(--s));
-  }
-
-  .separator {
-    width: calc(18px * var(--s));
-    font-size: calc(34px * var(--s));
-  }
-
-  .open {
-    width: calc(240px * var(--s));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .replay {
-    transition: none;
-  }
+/* The how-to's last step: a ticket printed PAID. */
+.stepPaid {
+  padding: 1px 4px;
+  font-family: var(--font-ui);
+  font-size: calc(10px * var(--s));
+  font-weight: 700;
+  color: var(--player-ink);
+  letter-spacing: 1px;
+  background: var(--board);
+  border: 2px solid var(--player-ink);
 }

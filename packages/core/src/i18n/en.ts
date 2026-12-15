@@ -23,7 +23,7 @@ export const en = {
     "typing-race": "Avalanche run",
     /** Listening, played on the web as an arcade game (#827); the phone app names its own `listening.appName`. */
     listening: "Dance-off",
-    numbers: "Numbers",
+    numbers: "Ticket office",
   } satisfies Record<MinigameId, string>,
   modesLabel: "Minigame",
   /** The direction switch's name; on means target → base. */
@@ -205,8 +205,6 @@ export const en = {
     fasterBeat: "FASTER BEAT · {from} → {to} BPM",
     /** The STAGE band's second line once the beat is at its fastest. */
     sameBeat: "{bpm} BPM",
-    /** Over the score, in the stage bar's place. */
-    stage: "STAGE {stage}",
     /** Game over's result, in place of the score. */
     result: "SCORE {score} · STAGE {stage}",
     resultBeat: "BEST COMBO ×{combo} · {bpm} BPM",
@@ -220,12 +218,13 @@ export const en = {
       price: "PRICE",
       count: "COUNT",
     },
+    /** The ticket's question for each kind (round 63, `Tk63Tickets`). */
     asks: {
-      time: "WHAT TIME IS IT?",
-      date: "WHAT DATE IS IT?",
-      sum: "WHAT DOES IT MAKE?",
-      price: "HOW MUCH IS IT?",
-      count: "HOW MANY?",
+      time: "WHICH TRAIN?",
+      date: "WHICH DAY?",
+      sum: "WHAT'S THE TOTAL?",
+      price: "HOW MUCH DID THEY PAY?",
+      count: "HOW MANY TICKETS?",
     },
     replayAria: {
       time: "Replay the time",
@@ -244,6 +243,26 @@ export const en = {
     right: "Right",
     wrong: "Wrong, it was {answer}",
     previewAria: "A time heard and typed in digits",
+    /** Ticket office's scene and ticket (round 63, option B final). */
+    ticket: "TICKET",
+    ticketNo: "№ {n}",
+    readyAsk: "TYPE WHAT THEY ASK FOR",
+    /** A COUNT's sign before its box: how many tickets. */
+    times: "×",
+    paid: "PAID ✓",
+    void: "VOID",
+    itWas: "IT WAS <b>{answer}</b>",
+    rushHour: "RUSH HOUR",
+    rushHourLine: "STAGE {stage} · LESS PATIENCE",
+    result: "SCORE {score} · SERVED {served}",
+    noTicket: "NO TICKET · {n}",
+    served: "SERVED · {n}",
+  },
+  /** An arcade game's HUD (#821): the stage over the score, in the stage bar's place, and Ticket office's combo beside it. */
+  arcade: {
+    stage: "STAGE {stage}",
+    combo: "×{n}",
+    comboAria: "Combo {n}",
   },
   /** Typing race: the text typed against the clock, and its run's result. */
   race: {
@@ -585,11 +604,11 @@ export const en = {
     },
     numbers: {
       description:
-        "Hear a time, a date, a sum, a price or a count in {language} and type its digits. Needs sound.",
+        "Travellers ask for a time, a date, a sum, a price or a count in {language}: type its digits onto their ticket. Needs sound.",
       steps: [
-        "A time, a date, a sum, a price or a count is spoken",
-        "Type its digits into the boxes, then press Enter",
-        "A right answer fills the stage bar. Wrong or too slow breaks a heart",
+        "A traveller asks for a time, a date, a sum, a price or a count",
+        "Type its digits onto the ticket, then press Enter",
+        "Right prints the ticket. Wrong or too slow breaks a heart",
       ],
       rule: "Times take either clock: 3:45 in the afternoon is 03:45 or 15:45. Dates are day then month. A sum, a price or a count is one whole number. Press REPLAY to hear it again.",
     },

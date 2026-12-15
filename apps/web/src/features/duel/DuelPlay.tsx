@@ -75,6 +75,7 @@ export function DuelPlay({
         onMenu={onMenu}
         onOpenSignIn={onOpenSignIn}
         result={arcade && <arcade.Result state={state} />}
+        review={arcade?.review?.(state)}
       />
     </>
   );

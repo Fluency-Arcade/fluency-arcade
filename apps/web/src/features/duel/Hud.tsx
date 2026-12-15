@@ -1,5 +1,8 @@
-import { RULES } from "@fluency-arcade/core/config/game";
-import { type DuelState, padScore } from "@fluency-arcade/core/game/duel";
+import {
+  type DuelState,
+  padScore,
+  scoredPoints,
+} from "@fluency-arcade/core/game/duel";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
@@ -44,11 +47,14 @@ export function Hud({
   state,
   progress,
   arcade = false,
+  combo = false,
 }: {
   state: DuelState;
   /** In the stage bar's place: a story game's line squares. */
   progress?: ReactNode;
   arcade?: boolean;
+  /** An arcade game's combo beside the score, in place of the points just scored (Ticket office's show in its scene). */
+  combo?: boolean;
 }) {
   const t = useTranslations();
 
@@ -59,8 +65,7 @@ export function Hud({
     phase === "resolving" && outcome?.reason === "correct"
       ? {
           key: fxKey,
-          points:
-            outcome.points + (outcome.stageCleared ? RULES.stageBonus : 0),
+          points: scoredPoints(outcome),
         }
       : phase === "playing"
         ? pair
@@ -82,7 +87,7 @@ export function Hud({
             <span className={styles.best}>{t("practice.tag")}</span>
           ) : arcade ? (
             <span className={styles.best}>
-              {t("danceOff.stage", { stage })}
+              {t("arcade.stage", { stage })}
               {state.best != null &&
                 ` · ${t("best", { score: padScore(state.best) })}`}
             </span>
@@ -94,7 +99,8 @@ export function Hud({
             )
           )}
           <span className={styles.scoreRow}>
-            {scored && (
+            {combo && <ComboTag combo={state.combo} />}
+            {!combo && scored && (
               <span key={`pts-${scored.key}`} className={styles.pointsTag}>
                 {t("pointsLabel", { points: scored.points })}
               </span>
@@ -118,6 +124,23 @@ export function Hud({
             !state.round.board && <StageProgress state={state} stage={stage} />
           )))}
     </>
+  );
+}
+
+/** An arcade game's combo beside the score, from two right in a row. */
+function ComboTag({ combo }: { combo: number }) {
+  const t = useTranslations();
+
+  return (
+    combo > 1 && (
+      <span
+        className={styles.comboTag}
+        role="img"
+        aria-label={t("arcade.comboAria", { n: combo })}
+      >
+        {t("arcade.combo", { n: combo })}
+      </span>
+    )
   );
 }
 

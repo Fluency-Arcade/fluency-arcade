@@ -75,12 +75,18 @@ export interface PromptFrameProps {
 interface PlayAreaView {
   PlayArea: ComponentType<PlayAreaProps>;
   /**
-   * An arcade game (#821, Dance-off): its play area is a scene that also
-   * holds the ready screen, the countdown and game over's picture, and the
-   * duel shows no name plate, stage bar or Stik on its bar. `Result` is game
-   * over's line in place of the score.
+   * An arcade game (#821; Dance-off, Ticket office): its play area is a
+   * scene that also holds the ready screen, the countdown and game over's
+   * picture, and the duel shows no name plate, stage bar or Stik on its bar.
+   * `Result` is game over's line in place of the score; `review`, if any,
+   * its list in place of the rounds lost (false when it has none);
+   * `hudCombo` puts the combo beside the score.
    */
-  arcade?: { Result: ComponentType<ArcadeResultProps> };
+  arcade?: {
+    Result: ComponentType<ArcadeResultProps>;
+    review?: (state: DuelState) => ReactNode;
+    hudCombo?: boolean;
+  };
   Controls?: never;
   PromptFrame?: never;
 }

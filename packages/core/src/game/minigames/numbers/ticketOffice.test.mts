@@ -1,0 +1,96 @@
+/**
+ * Unit tests for Ticket office's view rules: which traveller comes to the
+ * hatch each round, who waits in the queue, and the traveller's face.
+ *
+ *   pnpm test
+ */
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+
+import { FUSE_SEGMENTS } from "../../../config/game.ts";
+import {
+  queueAt,
+  travellerAt,
+  travellerFace,
+  TRAVELLERS,
+} from "./ticketOffice.ts";
+
+describe("travellerAt", () => {
+  it("is one of the three travellers, the same for the same duel and round", () => {
+    for (let n = 0; n < 30; n++) {
+      assert.ok(TRAVELLERS.includes(travellerAt(1234, n)));
+      assert.equal(travellerAt(1234, n), travellerAt(1234, n));
+    }
+  });
+
+  it("never sends the same traveller twice in a row", () => {
+    for (const seed of [1, 99, 1_700_000_000_000]) {
+      for (let n = 1; n < 40; n++) {
+        assert.notEqual(travellerAt(seed, n), travellerAt(seed, n - 1));
+      }
+    }
+  });
+
+  it("deals all three over a duel, in a different order in another duel", () => {
+    const run = (seed: number) =>
+      Array.from({ length: 12 }, (_, n) => travellerAt(seed, n)).join();
+
+    assert.equal(new Set(run(5).split(",")).size, 3);
+    assert.notEqual(run(5), run(6));
+  });
+});
+
+describe("queueAt", () => {
+  it("is two travellers at stage 1 and longer each rush hour, up to five", () => {
+    assert.equal(queueAt(7, 0, 1).length, 2);
+    assert.equal(queueAt(7, 0, 2).length, 4);
+    assert.equal(queueAt(7, 0, 3).length, 5);
+    assert.equal(queueAt(7, 0, 9).length, 5);
+  });
+
+  it("is the next travellers to come to the hatch, in order", () => {
+    assert.deepEqual(queueAt(7, 4, 1), [travellerAt(7, 5), travellerAt(7, 6)]);
+  });
+});
+
+describe("travellerFace", () => {
+  const playing = { phase: "playing", outcome: null } as const;
+
+  it("talks while the prompt is said, and stands while the player types", () => {
+    assert.equal(
+      travellerFace({ ...playing, speaking: true, fuseLit: FUSE_SEGMENTS }),
+      "talk",
+    );
+    assert.equal(
+      travellerFace({ ...playing, speaking: false, fuseLit: FUSE_SEGMENTS }),
+      "stand",
+    );
+  });
+
+  it("waits, tapping a foot, once half the patience has run down", () => {
+    const half = FUSE_SEGMENTS / 2;
+
+    assert.equal(
+      travellerFace({ ...playing, speaking: false, fuseLit: half + 1 }),
+      "stand",
+    );
+    assert.equal(
+      travellerFace({ ...playing, speaking: false, fuseLit: half }),
+      "wait",
+    );
+  });
+
+  it("is happy when served, and cross on a wrong ticket or out of patience", () => {
+    const after = (reason: "correct" | "wrong" | "timeout") =>
+      travellerFace({
+        phase: "resolving",
+        outcome: { reason },
+        speaking: false,
+        fuseLit: 0,
+      });
+
+    assert.equal(after("correct"), "happy");
+    assert.equal(after("wrong"), "cross");
+    assert.equal(after("timeout"), "cross");
+  });
+});

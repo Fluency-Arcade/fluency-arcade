@@ -122,7 +122,7 @@ export function Duel({
         {!daily && !arcade && (
           <NamePlate name={modeName(t, minigame.id).toUpperCase()} />
         )}
-        <Hud state={state} arcade={arcade != null} />
+        <Hud state={state} arcade={arcade != null} combo={arcade?.hudCombo} />
         <DuelPlay
           state={state}
           pack={pack}

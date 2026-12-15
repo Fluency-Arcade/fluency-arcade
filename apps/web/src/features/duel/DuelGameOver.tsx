@@ -21,6 +21,7 @@ export function DuelGameOver({
   onMenu,
   onOpenSignIn,
   result,
+  review,
 }: {
   state: DuelState;
   pack: LanguagePack;
@@ -33,6 +34,8 @@ export function DuelGameOver({
   onOpenSignIn?: () => void;
   /** An arcade game's own result, in place of the score. */
   result?: ReactNode;
+  /** An arcade game's own list in place of the rounds lost (`Minigame.arcade.review`). */
+  review?: ReactNode;
 }) {
   // A daily challenge always ends on DAILY DONE, drawn without Stik's row (round 46, R46BDesk).
   if (daily) {
@@ -45,6 +48,7 @@ export function DuelGameOver({
       pack={pack}
       onStart={onStart}
       result={result}
+      review={review}
       nudge={
         // A practice duel deals only missed items, at no difficulty.
         !state.practice && (

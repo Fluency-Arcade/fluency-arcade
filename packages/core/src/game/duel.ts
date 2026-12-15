@@ -100,6 +100,13 @@ export type DuelAction =
 /** A score as the HUD and the best plates show it: four digits, zero-padded. */
 export const padScore = (score: number) => String(score).padStart(4, "0");
 
+/** The points a right answer scored as the player sees them: its own, and the stage bonus when it clears a stage. */
+export const scoredPoints = ({
+  points,
+  stageCleared,
+}: Pick<Outcome, "points" | "stageCleared">) =>
+  points + (stageCleared ? RULES.stageBonus : 0);
+
 /** The rounds the player lost, for the review list at game over. */
 export function missesOf(rounds: PlayedRound[]): Miss[] {
   return rounds.filter((r): r is Miss => r.reason !== "correct");
