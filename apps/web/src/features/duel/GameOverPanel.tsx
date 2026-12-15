@@ -53,6 +53,8 @@ export function GameOverPanel({
   coach,
   nudge,
   result,
+  title,
+  detail,
   review,
 }: {
   state: PanelGame;
@@ -64,6 +66,10 @@ export function GameOverPanel({
   nudge?: ReactNode;
   /** A run's own result (Wordbies' score and wave, and NEW BEST), in place of the score. */
   result?: ReactNode;
+  /** In place of GAME OVER: Avalanche run's TIME'S UP. */
+  title?: string;
+  /** Under the result, in place of the pack's game-over phrase: Avalanche run's words typed. */
+  detail?: ReactNode;
   /** In place of the rounds lost: Wordbies' GOT THROUGH; false when it has none. */
   review?: ReactNode;
 }) {
@@ -76,12 +82,12 @@ export function GameOverPanel({
     <div className={styles.panel} role="status">
       <div className={styles.column}>
         <div className={`${styles.header} ${list ? "" : styles.alone}`}>
-          <span className={styles.title}>{t("gameOver")}</span>
+          <span className={styles.title}>{title ?? t("gameOver")}</span>
           <span className={styles.summary}>
             <span className={styles.score}>
               {result ?? <DuelScore state={state} />}
             </span>
-            <GameOverPhrase pack={pack} />
+            {detail ?? <GameOverPhrase pack={pack} />}
           </span>
           <span className={styles.action}>
             <Button

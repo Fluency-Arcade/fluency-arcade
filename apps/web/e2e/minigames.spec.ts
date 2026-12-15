@@ -1,10 +1,16 @@
 import {
+  AVALANCHE,
+  DEFAULT_DIFFICULTY,
   fuseForStage,
   LISTENING,
   RACE,
   RULES,
 } from "@fluency-arcade/core/config/game";
 import { beatsPerMinute } from "@fluency-arcade/core/game/minigames/listening/danceOff";
+import {
+  avalancheAt,
+  avalanchePace,
+} from "@fluency-arcade/core/game/minigames/typing-race/avalanche";
 import { en } from "@fluency-arcade/core/i18n/en";
 import { withoutClarifier } from "@fluency-arcade/core/lib/matching";
 import type { Locator, Page } from "@playwright/test";
@@ -530,7 +536,9 @@ test("Typing race", async ({ page }) => {
   await expect(input).toBeEditable();
 });
 
-test("Typing race's time bar stays lit until time's up", async ({ page }) => {
+test("Avalanche run: the snow catches a player who stops, and the slope gets steeper", async ({
+  page,
+}) => {
   const start = page.getByRole("button", { name: en.start });
   const beat = (text: string) =>
     page.getByRole("status").getByText(text, { exact: true });
@@ -538,13 +546,12 @@ test("Typing race's time bar stays lit until time's up", async ({ page }) => {
     .locator("label")
     .filter({ hasText: en.race.textLabel })
     .locator(`[lang='${LANGS.target}']`);
-  const segments = page
-    .getByRole("meter", { name: en.timeLeftAria })
-    .locator(":scope > span");
+  const caught = (n: number) =>
+    page.getByRole("img", { name: t("race.caughtAria", { n }) });
 
   await openCard(page, en.modes["typing-race"], en.title.play);
   await expectHydrated(start);
-  // Paused before START, the race starts at a moment the test knows. The ready
+  // Paused before START, the run starts at a moment the test knows. The ready
   // screen runs no clock, so pausing a minute ahead jumps over nothing, and no
   // runner is slow enough for that minute to be past by the time it pauses.
   await page.clock.pauseAt(await page.evaluate(() => Date.now() + 60_000));
@@ -560,18 +567,33 @@ test("Typing race's time bar stays lit until time's up", async ({ page }) => {
   await expect(beat(en.countdownGo)).toBeVisible();
   await page.clock.fastForward(RULES.countdownGoMs);
   await expect(text).toBeVisible();
-  // The race started at this paused moment: one jump leaves two seconds.
-  await page.clock.fastForward(RACE.runMs - 2000);
-  await expect(
-    page.getByRole("timer", { name: t("race.timeLeftAria", { n: 2 }) }),
-  ).toBeVisible();
-  // One segment's worth of time left: the middle pair is still lit, the ends burnt out.
-  const burnt = await segments
-    .first()
-    .evaluate((el) => getComputedStyle(el).backgroundColor);
+  // Nothing typed: at a guest's set pace the wave reaches Stik once before
+  // the first checkpoint, and the run goes on.
+  const [first] = AVALANCHE.checkpointsMs;
 
-  await expect(segments.nth(9)).not.toHaveCSS("background-color", burnt);
-  await expect(segments.nth(10)).not.toHaveCSS("background-color", burnt);
+  await page.clock.fastForward(first - 1000);
+  await expect(caught(1)).toBeVisible();
+  await expect(text).toBeVisible();
+  // 0:40 on the clock: the first checkpoint.
+  await page.clock.fastForward(1000);
+  await expect(
+    page.getByRole("status").getByText(en.race.steeper),
+  ).toBeVisible();
+  // Game over shows the run's catches beside the WPM: every one at the set
+  // pace, since nothing was typed.
+  await page.clock.fastForward(RACE.runMs - first);
+  await fastForwardTo(page, page.getByText(en.race.timesUp));
+  const { caught: total } = avalancheAt(
+    { startedAt: 0, done: [] },
+    avalanchePace(null, DEFAULT_DIFFICULTY),
+    RACE.runMs,
+  );
+
+  await expect(
+    page
+      .getByRole("status")
+      .getByText(t("race.caught", { n: total }), { exact: true }),
+  ).toBeVisible();
 });
 
 test("Typing race counts every letter typed at speed", async ({ page }) => {

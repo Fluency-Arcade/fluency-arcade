@@ -340,6 +340,13 @@ The minigame in which the player types target-language text shown ahead of the c
 **WPM**:
 Typing race's score: words typed right in the run's minute.
 
+**Avalanche run**:
+Typing race's look and name on the web (#828): Stik sledges down a snowy mountain with a snow wave behind him, over the text. The wave closes in at the **pace**, and each word typed right pulls Stik a word ahead, up to his full lead of 6 words; when it reaches him he tumbles, CAUGHT ×n counts up in the HUD, the snow bumps him 3 words ahead and the run goes on. STEEPER! at the two **checkpoints**, 0:40 and 0:20 on the clock, raises the pace by a fifth of it each. Game over shows GOT AWAY at the lodge when he was never caught, or CAUGHT ×n. The clock, WPM, accuracy, best scores and the minigame id are Typing race's; the catches are shown only, never kept.
+_Avoid_: level, wave count (a wave is Wordbies')
+
+**Pace**:
+How fast Avalanche run's snow wave chases, in WPM: the account's best for the pack when the run started, or for a guest or a first run a set pace by difficulty (15, 25 or 35).
+
 **Matching pairs**:
 The minigame in which the player pairs words with their meanings on a **board** of 12 mixed, all white tiles: 6 pack words and their 6 meanings, tapped in either order. No two words on a board are the same answer (answer matching accepts a meaning or target form of one for the other), so every tile has exactly one partner; a word left off for that leads the next board. The whole board has one **fuse**, running edge to edge along its top from when the board is dealt; it does not refill when a pair locks in. A right pair leaves the board and scores; a wrong pair breaks one of the player's **hearts** and the miss is kept for the word tile of the pair made. Each pair is scored as it is made and animates on its own: only its two tiles wait, and every other tile can be picked straight away. A cleared board is one **stage** (STAGE band, next board); when the fuse runs out the board ends as TIME UP, a heart breaks, the miss is kept for the board's first pair still on it, and the next board is dealt. There are no rival hearts and no stage bar. The words are always in the base language and their meanings in the target language, so there is no **direction switch** (#323).
 
