@@ -35,14 +35,20 @@ function YourHearts({ state }: { state: DuelState }) {
   );
 }
 
-/** Top of the board: your hearts, the score, and stage progress underneath (a daily challenge's squares, or `progress`, instead). */
+/**
+ * Top of the board: your hearts, the score, and stage progress underneath (a
+ * daily challenge's squares, or `progress`, instead). An arcade game has no
+ * stage bar: its stage is named over the score, as Wordbies' wave is.
+ */
 export function Hud({
   state,
   progress,
+  arcade = false,
 }: {
   state: DuelState;
   /** In the stage bar's place: a story game's line squares. */
   progress?: ReactNode;
+  arcade?: boolean;
 }) {
   const t = useTranslations();
 
@@ -74,6 +80,12 @@ export function Hud({
         <div className={styles.scoreBox} aria-live="polite">
           {state.practice ? (
             <span className={styles.best}>{t("practice.tag")}</span>
+          ) : arcade ? (
+            <span className={styles.best}>
+              {t("danceOff.stage", { stage })}
+              {state.best != null &&
+                ` · ${t("best", { score: padScore(state.best) })}`}
+            </span>
           ) : (
             state.best != null && (
               <span className={styles.best}>
@@ -98,12 +110,13 @@ export function Hud({
         </div>
       </div>
       {/* A daily challenge shows its items instead of stages; a Matching pairs board is the stage, with its own fuse instead of a bar. */}
-      {progress ??
-        (state.dailyTotal != null ? (
-          <DailyProgress state={state} />
-        ) : (
-          !state.round.board && <StageProgress state={state} stage={stage} />
-        ))}
+      {!arcade &&
+        (progress ??
+          (state.dailyTotal != null ? (
+            <DailyProgress state={state} />
+          ) : (
+            !state.round.board && <StageProgress state={state} stage={stage} />
+          )))}
     </>
   );
 }

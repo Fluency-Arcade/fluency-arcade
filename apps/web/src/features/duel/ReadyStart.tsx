@@ -6,7 +6,14 @@ import { Button } from "../../components/ui/Button";
 import styles from "./game.module.css";
 
 /** The ready screen: one START button, pressed by click, Enter or Space. */
-export function ReadyStart({ onStart }: { onStart: () => void }) {
+export function ReadyStart({
+  onStart,
+  hintClassName = "",
+}: {
+  onStart: () => void;
+  /** The OR PRESS ENTER line's look over a game's own scene. */
+  hintClassName?: string;
+}) {
   const t = useTranslations();
 
   const ref = useRef<HTMLButtonElement>(null);
@@ -47,7 +54,9 @@ export function ReadyStart({ onStart }: { onStart: () => void }) {
       >
         {t("start")}
       </Button>
-      <span className={styles.readyHint}>{t("pressEnter")}</span>
+      <span className={`${styles.readyHint} ${hintClassName}`}>
+        {t("pressEnter")}
+      </span>
     </div>
   );
 }

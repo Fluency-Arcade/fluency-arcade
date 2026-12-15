@@ -14,6 +14,10 @@ React Native has no Web Audio, so the mobile app plays each sound from a short 1
 
 Considered: a Web Audio library for React Native, rejected by Matt (2026-12-06) for files made from the table; synthesising the samples on the device at launch, rejected as code to keep in step with two players instead of one script.
 
+## Update: Dance-off's drum loop (#827)
+
+Dance-off, Listening's arcade look, plays a beat while a round runs: Matt's call (2026-12-15) for that game alone, so ADR 0004's "no music" still holds everywhere else. It is one bar of drums in the same table (`DRUM_LOOP`: a triangle kick, a noise snare, high ticks), rendered to `public/sounds/beat.wav` by `pnpm --filter @fluency-arcade/web beat` with the same renderer as the app's files (`renderVoices` in core), and committed. The page plays it through an `<audio>` element with the browser's own looping and sets its playback rate to the stage's beat, so there is no audio timing code. It follows the sound button, stops between games and pauses while the word is said, carrying on from where it stopped: an iPhone ignores a media element's volume set from script, and pausing needs no Web Audio gain chain.
+
 ## Considered options
 
 - **CC0 sound packs or commissioned audio files.** Rejected: files to host and load, licences to track, and a look that is harder to keep consistent than notes in a table a test can check.

@@ -7,6 +7,7 @@ import { useTranslations } from "use-intl";
 
 import { Screen } from "@/components/Screen";
 import { useSettings } from "@/features/settings/SettingsProvider";
+import { minigameName } from "@/game/minigames/minigameName";
 import {
   MINIGAME_RULES,
   type MobileRoundMinigameId,
@@ -79,7 +80,7 @@ export function Duel({
 
   return (
     <Screen>
-      <DuelFrame name={t(`modes.${minigameId}`)} onBack={onBack}>
+      <DuelFrame name={minigameName(t, minigameId)} onBack={onBack}>
         <Hud state={state} />
         {state.phase === "gameOver" ? (
           <GameOverPanel state={state} pack={pack} onStart={start} />

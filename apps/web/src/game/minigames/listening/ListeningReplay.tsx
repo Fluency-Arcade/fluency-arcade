@@ -8,8 +8,9 @@ import { wordBreakStyle } from "@/components/LangSpan";
 import { Button } from "@/components/ui/Button";
 
 import { ListenIcon } from "../../../components/icons/ListenIcon";
+import { SlowerIcon } from "./SlowerIcon";
 
-import styles from "./listening.module.css";
+import styles from "./danceOff.module.css";
 
 /**
  * While the answer box is empty, Space says it again and S says it slower,
@@ -65,9 +66,9 @@ export function useReplayKeys(
 }
 
 /**
- * REPLAY, which says it again, over SLOWER, which says it again slower. With
- * no voice for the language, the column only shows the prompt, written where
- * the speaker was, so the round can still be played.
+ * REPLAY, which says it again (yellow while Boom calls), beside SLOWER,
+ * which says it again slower. With no voice for the language, the prompt is
+ * written in their place, so the round can still be played.
  */
 export function ListeningReplay({
   prompt,
@@ -89,7 +90,11 @@ export function ListeningReplay({
 
   if (voiceless) {
     return (
-      <Button silent className={styles.replay} aria-disabled>
+      <Button
+        silent
+        className={`${styles.replay} ${styles.voiceless}`}
+        aria-disabled
+      >
         <span
           className={styles.writtenPrompt}
           lang={prompt.lang}
@@ -124,7 +129,8 @@ export function ListeningReplay({
         onMouseDown={(e) => e.preventDefault()}
         onClick={canSay ? saySlower : undefined}
       >
-        {t("listening.slower")}
+        <SlowerIcon className={styles.speaker} />
+        <span>{t("listening.slower")}</span>
       </Button>
     </>
   );
