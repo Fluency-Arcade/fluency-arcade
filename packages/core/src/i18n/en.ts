@@ -1225,10 +1225,11 @@ export const en = {
         "Average time of right answers (bars) and share too slow (squares) {where}, {per}.",
       firstWeek: "Starts after your first week.",
       foot: {
+        /** {typingRace} is `modes.typing-race`. */
         game: "{typingRace} isn't counted: typing a word you can see isn't remembering it. Daily and practice rounds count under their game, and an item counts in every game it was played in.",
         difficulty:
           "Difficulty is the item's tier, as the Wordbook's Difficulty filter names it.",
-        /** {typingRace} is `modes.typing-race` in every foot; {listening} is the base to target prompt kind, "English to Korean". */
+        /** {listening} is the base to target prompt kind, "English to Korean". */
         prompt:
           "Dance-off's words count under {listening} on the web (in the phone app, under the other way until it types too); its sentences and Sentence building under gap sentences. A prompt row counts SOLID cards: one item can be solid one way and not another.",
       },
