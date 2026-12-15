@@ -7,7 +7,6 @@ import {
   type Traveller,
   travellerFace,
 } from "@fluency-arcade/core/game/minigames/numbers/ticketOffice";
-import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 
 import { LangSpan, wordBreakStyle } from "@/components/LangSpan";
@@ -34,14 +33,12 @@ const PATIENCE_LOW = 3;
  */
 export function Hatch({
   state,
-  pack,
   fuseLit,
   who,
   walkUp,
   onSpoken,
 }: {
   state: DuelState;
-  pack: LanguagePack;
   fuseLit: number;
   who: Traveller;
   /** They walk up from the queue; the first is already at the window. */
@@ -53,11 +50,7 @@ export function Hatch({
   const { round, phase, outcome, promptSpoken } = state;
   const { prompt } = round;
   const kind = numberKindOf(round);
-  const { speaking, say, voiceless } = useSpokenWord(
-    prompt,
-    pack.meta.target.voices,
-    onSpoken,
-  );
+  const { speaking, say, voiceless } = useSpokenWord(prompt, onSpoken);
   const live = phase === "playing";
   const face = travellerFace({ phase, outcome, speaking, fuseLit });
   const said = outcome && !live ? outcome.reason : null;

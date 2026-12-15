@@ -1,5 +1,5 @@
 import type { MinigameId } from "../../game/minigames/shared/ids.ts";
-import { voiceFor, type VoiceLike } from "../sound/voices.ts";
+import { speaksLanguage, type VoiceLike } from "../sound/voices.ts";
 
 /**
  * The games on the ARCADE page (#823), in its order: Wordbies, then the
@@ -62,6 +62,6 @@ export function voiceless(
   code: string,
 ): boolean {
   return (
-    SPOKEN.includes(game) && voices != null && voiceFor(voices, code) == null
+    SPOKEN.includes(game) && voices != null && !speaksLanguage(voices, code)
   );
 }

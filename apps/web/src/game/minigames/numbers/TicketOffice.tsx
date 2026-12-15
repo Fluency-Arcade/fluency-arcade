@@ -39,7 +39,6 @@ export function TicketOffice(props: PlayAreaProps) {
 /** The office from the ready screen to the last round. */
 function OpenOffice({
   state,
-  pack,
   fuseLit,
   onSubmit,
   onSpoken,
@@ -61,12 +60,7 @@ function OpenOffice({
           shutter={waiting}
           stik={<Stik key={fxKey} pose={stik.pose} reactMs={stik.reactMs} />}
           people={
-            <Travellers
-              state={state}
-              pack={pack}
-              fuseLit={fuseLit}
-              onSpoken={onSpoken}
-            />
+            <Travellers state={state} fuseLit={fuseLit} onSpoken={onSpoken} />
           }
         />
         {phase === "idle" && <OfficeReady onStart={onStart} ready={ready} />}
@@ -97,10 +91,9 @@ function OpenOffice({
  */
 function Travellers({
   state,
-  pack,
   fuseLit,
   onSpoken,
-}: Pick<PlayAreaProps, "state" | "pack" | "fuseLit" | "onSpoken">) {
+}: Pick<PlayAreaProps, "state" | "fuseLit" | "onSpoken">) {
   const { phase, outcome, rounds, castSeed, stage } = state;
   const roundNo = rounds.length - (outcome ? 1 : 0);
   const waiting = phase === "idle" || phase === "countdown";
@@ -138,7 +131,6 @@ function Travellers({
         <Hatch
           key={`hatch-${String(roundNo)}`}
           state={state}
-          pack={pack}
           fuseLit={fuseLit}
           who={travellerAt(castSeed, roundNo)}
           walkUp={roundNo > 0}
