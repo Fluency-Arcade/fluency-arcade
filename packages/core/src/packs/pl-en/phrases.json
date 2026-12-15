@@ -1,1 +1,455 @@
-[]
+[
+  {
+    "id": "phrase.hello",
+    "kind": "phrase",
+    "target": "Dzień dobry.",
+    "base": ["Hello.", "Hi."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.good-night",
+    "kind": "phrase",
+    "target": "Dobranoc.",
+    "base": ["Good night."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.goodbye",
+    "kind": "phrase",
+    "target": "Do widzenia.",
+    "base": ["Goodbye.", "Bye."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.see-you-tomorrow",
+    "kind": "phrase",
+    "target": "Do jutra.",
+    "base": ["See you tomorrow."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.thank-you",
+    "kind": "phrase",
+    "target": "Dziękuję.",
+    "base": ["Thank you.", "Thanks."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.youre-welcome",
+    "kind": "phrase",
+    "target": "Nie ma za co.",
+    "base": ["You're welcome.", "Don't mention it."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.excuse-me",
+    "kind": "phrase",
+    "target": "Przepraszam.",
+    "base": ["Excuse me."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.no-thank-you",
+    "kind": "phrase",
+    "target": "Nie, dziękuję.",
+    "base": ["No, thank you.", "No, thanks."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.nice-to-meet-you",
+    "kind": "phrase",
+    "target": "Miło mi.",
+    "base": ["Nice to meet you.", "Pleased to meet you."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.bill-please",
+    "kind": "phrase",
+    "target": "Poproszę rachunek.",
+    "base": [
+      "Could I get the bill, please?",
+      "The bill, please.",
+      "The check, please."
+    ],
+    "tier": 1
+  },
+  {
+    "id": "phrase.menu-please",
+    "kind": "phrase",
+    "target": "Poproszę menu.",
+    "base": ["Could I have the menu, please?", "The menu, please."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.water-please",
+    "kind": "phrase",
+    "target": "Poproszę wodę.",
+    "base": ["Some water, please.", "Could I have some water, please?"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.coffee-please",
+    "kind": "phrase",
+    "target": "Poproszę kawę.",
+    "base": ["A coffee, please.", "One coffee, please."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.this-please",
+    "kind": "phrase",
+    "target": "Poproszę to.",
+    "base": ["This one, please.", "I'll have this, please."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.to-go",
+    "kind": "phrase",
+    "target": "Na wynos, proszę.",
+    "base": ["To take away, please.", "To go, please.", "Takeaway, please."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.eat-here",
+    "kind": "phrase",
+    "target": "Na miejscu, proszę.",
+    "base": ["I'll eat here.", "For here, please."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.two-of-us",
+    "kind": "phrase",
+    "target": "Stolik dla dwóch osób.",
+    "base": ["A table for two.", "A table for two people."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.recommend",
+    "kind": "phrase",
+    "target": "Co polecacie?",
+    "base": ["What do you recommend?", "What's good here?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.really-delicious",
+    "kind": "phrase",
+    "target": "To jest bardzo smaczne.",
+    "base": ["It's really delicious.", "It's really tasty."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.one-more",
+    "kind": "phrase",
+    "target": "Jeszcze raz to samo, proszę.",
+    "base": ["One more, please."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.no-ice",
+    "kind": "phrase",
+    "target": "Bez lodu, proszę.",
+    "base": ["No ice, please.", "Without ice, please."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.not-spicy",
+    "kind": "phrase",
+    "target": "Poproszę nieostre.",
+    "base": ["Not spicy, please.", "Please make it not spicy."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.allergy",
+    "kind": "phrase",
+    "target": "Mam alergię.",
+    "base": ["I have an allergy."],
+    "tier": 3
+  },
+  {
+    "id": "phrase.no-meat",
+    "kind": "phrase",
+    "target": "Nie jem mięsa.",
+    "base": ["I don't eat meat."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.how-much",
+    "kind": "phrase",
+    "target": "Ile to kosztuje?",
+    "base": ["How much is this?", "How much is it?"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.just-looking",
+    "kind": "phrase",
+    "target": "Tylko się rozglądam.",
+    "base": ["I'm just looking.", "I'm just browsing."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.ill-take-this",
+    "kind": "phrase",
+    "target": "Biorę to.",
+    "base": ["I'll take this one.", "I'll go with this one."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.too-expensive",
+    "kind": "phrase",
+    "target": "To za drogie.",
+    "base": ["It's too expensive."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.try-on",
+    "kind": "phrase",
+    "target": "Czy mogę to przymierzyć?",
+    "base": ["Can I try it on?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.card-ok",
+    "kind": "phrase",
+    "target": "Czy można płacić kartą?",
+    "base": ["Can I pay by card?", "Do you take cards?"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.pay-cash",
+    "kind": "phrase",
+    "target": "Płacę gotówką.",
+    "base": ["I'll pay in cash.", "I'll pay cash."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.receipt-please",
+    "kind": "phrase",
+    "target": "Poproszę paragon.",
+    "base": ["Could I have a receipt, please?", "A receipt, please."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.no-bag",
+    "kind": "phrase",
+    "target": "Nie potrzebuję torby.",
+    "base": ["I don't need a bag."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.bigger-size",
+    "kind": "phrase",
+    "target": "Czy jest większy rozmiar?",
+    "base": ["Do you have a bigger size?", "Do you have it in a bigger size?"],
+    "tier": 3
+  },
+  {
+    "id": "phrase.refund",
+    "kind": "phrase",
+    "target": "Proszę o zwrot pieniędzy.",
+    "base": ["I'd like a refund, please.", "A refund, please."],
+    "tier": 3
+  },
+  {
+    "id": "phrase.wheres-the-toilet",
+    "kind": "phrase",
+    "target": "Gdzie jest toaleta?",
+    "base": [
+      "Where's the toilet?",
+      "Where is the toilet?",
+      "Where's the bathroom?",
+      "Where's the restroom?"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "phrase.wheres-the-station",
+    "kind": "phrase",
+    "target": "Gdzie jest dworzec?",
+    "base": ["Where's the station?", "Where is the station?"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.wheres-the-exit",
+    "kind": "phrase",
+    "target": "Gdzie jest wyjście?",
+    "base": ["Where's the exit?", "Where is the exit?"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.is-it-far",
+    "kind": "phrase",
+    "target": "Czy to daleko stąd?",
+    "base": ["Is it far from here?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.how-long",
+    "kind": "phrase",
+    "target": "Jak długo to trwa?",
+    "base": ["How long does it take?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.go-straight",
+    "kind": "phrase",
+    "target": "Proszę iść prosto.",
+    "base": ["Go straight ahead.", "Go straight on."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.go-left",
+    "kind": "phrase",
+    "target": "Proszę skręcić w lewo.",
+    "base": ["Turn left.", "Go left."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.go-right",
+    "kind": "phrase",
+    "target": "Proszę skręcić w prawo.",
+    "base": ["Turn right.", "Go right."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.stop-here",
+    "kind": "phrase",
+    "target": "Proszę się tu zatrzymać.",
+    "base": ["Please stop here.", "Stop here, please."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.this-address",
+    "kind": "phrase",
+    "target": "Proszę mnie zawieźć pod ten adres.",
+    "base": ["Please take me to this address.", "To this address, please."],
+    "tier": 3
+  },
+  {
+    "id": "phrase.ticket-please",
+    "kind": "phrase",
+    "target": "Poproszę jeden bilet.",
+    "base": ["One ticket, please.", "A ticket, please."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.which-platform",
+    "kind": "phrase",
+    "target": "Z którego peronu?",
+    "base": ["Which platform is it?"],
+    "tier": 3
+  },
+  {
+    "id": "phrase.bus-to-station",
+    "kind": "phrase",
+    "target": "Czy ten autobus jedzie na dworzec?",
+    "base": ["Does this bus go to the station?"],
+    "tier": 3
+  },
+  {
+    "id": "phrase.reservation",
+    "kind": "phrase",
+    "target": "Mam rezerwację.",
+    "base": ["I have a reservation.", "I've got a booking."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.help",
+    "kind": "phrase",
+    "target": "Pomocy!",
+    "base": ["Help!", "Help me, please!", "Please help me!"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.can-you-help",
+    "kind": "phrase",
+    "target": "Czy mogę prosić o pomoc?",
+    "base": ["Can you help me?", "Could you help me?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.speak-english",
+    "kind": "phrase",
+    "target": "Czy mówi pan po angielsku?",
+    "base": ["Do you speak English?", "Can you speak English?"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.didnt-understand",
+    "kind": "phrase",
+    "target": "Nie rozumiem.",
+    "base": ["I don't understand.", "I didn't understand."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.say-again",
+    "kind": "phrase",
+    "target": "Proszę powtórzyć.",
+    "base": ["Could you say that again, please?", "Please say that again."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.speak-slowly",
+    "kind": "phrase",
+    "target": "Proszę mówić wolniej.",
+    "base": ["Please speak slowly.", "Could you speak slowly, please?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.what-is-this",
+    "kind": "phrase",
+    "target": "Co to jest?",
+    "base": ["What is this?", "What's this?"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.how-to-say",
+    "kind": "phrase",
+    "target": "Jak to się mówi po polsku?",
+    "base": ["How do you say it in Polish?", "What's it called in Polish?"],
+    "tier": 3
+  },
+  {
+    "id": "phrase.wifi-password",
+    "kind": "phrase",
+    "target": "Jakie jest hasło do wifi?",
+    "base": ["What's the Wi-Fi password?", "What is the wifi password?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.need-doctor",
+    "kind": "phrase",
+    "target": "Potrzebuję lekarza.",
+    "base": ["I need a doctor."],
+    "tier": 3
+  },
+  {
+    "id": "phrase.feel-sick",
+    "kind": "phrase",
+    "target": "Źle się czuję.",
+    "base": ["I don't feel well.", "I'm not feeling well."],
+    "tier": 3
+  },
+  {
+    "id": "phrase.im-lost",
+    "kind": "phrase",
+    "target": "Nie wiem, gdzie jestem.",
+    "base": ["I'm lost.", "I've lost my way."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.call-police",
+    "kind": "phrase",
+    "target": "Proszę zadzwonić na policję.",
+    "base": ["Please call the police."],
+    "tier": 3
+  },
+  {
+    "id": "phrase.take-a-photo",
+    "kind": "phrase",
+    "target": "Czy może mi pan zrobić zdjęcie?",
+    "base": [
+      "Could you take a photo for me?",
+      "Would you take a picture of me?"
+    ],
+    "tier": 3
+  }
+]

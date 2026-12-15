@@ -1272,7 +1272,8 @@
     "kind": "word",
     "target": "pieniądze",
     "base": ["money"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "słuchać.to-listen",
@@ -1634,7 +1635,8 @@
     "kind": "word",
     "target": "telefon",
     "base": ["phone", "telephone"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "matka.mother",
@@ -2104,7 +2106,8 @@
     "kind": "word",
     "target": "policja",
     "base": ["police"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "gotowy.ready",
@@ -2332,7 +2335,8 @@
     "kind": "word",
     "target": "woda",
     "base": ["water"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "według.according-to",
@@ -3173,7 +3177,8 @@
     "kind": "word",
     "target": "szpital",
     "base": ["hospital"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "myśl.thought",
@@ -3477,7 +3482,8 @@
     "kind": "word",
     "target": "hotel",
     "base": ["hotel"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "lepszy.better",
@@ -3809,7 +3815,8 @@
     "kind": "word",
     "target": "klucz",
     "base": ["key"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "prowadzić.to-lead",
@@ -3920,7 +3927,8 @@
     "kind": "word",
     "target": "kawa",
     "base": ["coffee"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "lekarz.physician",
@@ -4088,7 +4096,8 @@
     "kind": "word",
     "target": "karta",
     "base": ["card"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "lista.list",
@@ -4250,7 +4259,8 @@
     "kind": "word",
     "target": "wyjście",
     "base": ["exit", "way out"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "małżeństwo.marriage",
@@ -4280,7 +4290,8 @@
     "kind": "word",
     "target": "bank",
     "base": ["bank (money)"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "telewizja.television",
@@ -4419,7 +4430,8 @@
     "kind": "word",
     "target": "sklep",
     "base": ["shop", "store"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "sprzedawać.to-sell",
@@ -4463,7 +4475,8 @@
     "kind": "word",
     "target": "restauracja",
     "base": ["restaurant"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "łódź.boat",
@@ -4493,7 +4506,8 @@
     "kind": "word",
     "target": "stacja",
     "base": ["station"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "język.language",
@@ -4558,7 +4572,8 @@
     "kind": "word",
     "target": "cena",
     "base": ["price"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "opowiadać.to-tell-a-story",
@@ -4626,7 +4641,8 @@
     "kind": "word",
     "target": "pociąg",
     "base": ["train"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "zapach.smell",
@@ -4934,7 +4950,8 @@
     "kind": "word",
     "target": "bilet",
     "base": ["ticket"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "radio.radio",
@@ -5300,7 +5317,8 @@
     "kind": "word",
     "target": "herbata",
     "base": ["tea"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "kamień.stone",
@@ -5520,7 +5538,8 @@
     "kind": "word",
     "target": "autobus",
     "base": ["bus"],
-    "tier": 3
+    "tier": 3,
+    "everyday": true
   },
   {
     "id": "taniec.dance",
@@ -5737,7 +5756,8 @@
     "kind": "word",
     "target": "torba",
     "base": ["bag"],
-    "tier": 3
+    "tier": 3,
+    "everyday": true
   },
   {
     "id": "prawnik.lawyer",
@@ -5860,7 +5880,8 @@
     "kind": "word",
     "target": "mleko",
     "base": ["milk"],
-    "tier": 3
+    "tier": 3,
+    "everyday": true
   },
   {
     "id": "szybki.fast",
@@ -5932,7 +5953,8 @@
     "kind": "word",
     "target": "lotnisko",
     "base": ["airport"],
-    "tier": 3
+    "tier": 3,
+    "everyday": true
   },
   {
     "id": "choroba.illness",
@@ -6121,7 +6143,8 @@
     "kind": "word",
     "target": "toaleta",
     "base": ["toilet", "restroom"],
-    "tier": 3
+    "tier": 3,
+    "everyday": true
   },
   {
     "id": "kara.punishment",
@@ -6427,7 +6450,8 @@
     "kind": "word",
     "target": "portfel",
     "base": ["wallet"],
-    "tier": 3
+    "tier": 3,
+    "everyday": true
   },
   {
     "id": "liczba.number",
@@ -6500,7 +6524,8 @@
     "kind": "word",
     "target": "taksówka",
     "base": ["taxi", "cab"],
-    "tier": 3
+    "tier": 3,
+    "everyday": true
   },
   {
     "id": "zasypiać.to-fall-asleep",
@@ -6742,7 +6767,8 @@
     "kind": "word",
     "target": "chleb",
     "base": ["bread"],
-    "tier": 3
+    "tier": 3,
+    "everyday": true
   },
   {
     "id": "fałszywy.false",
@@ -7012,7 +7038,8 @@
     "kind": "word",
     "target": "mapa",
     "base": ["map"],
-    "tier": 3
+    "tier": 3,
+    "everyday": true
   },
   {
     "id": "cukier.sugar",
@@ -7097,7 +7124,8 @@
     "kind": "word",
     "target": "schody",
     "base": ["stairs", "staircase"],
-    "tier": 3
+    "tier": 3,
+    "everyday": true
   },
   {
     "id": "nisko.low",
@@ -7111,7 +7139,8 @@
     "kind": "word",
     "target": "rynek",
     "base": ["market", "market square"],
-    "tier": 3
+    "tier": 3,
+    "everyday": true
   },
   {
     "id": "odległość.distance",
@@ -7269,7 +7298,8 @@
     "kind": "word",
     "target": "menu",
     "base": ["menu"],
-    "tier": 3
+    "tier": 3,
+    "everyday": true
   },
   {
     "id": "jaskinia.cave",
@@ -7305,7 +7335,8 @@
     "kind": "word",
     "target": "łyżka",
     "base": ["spoon"],
-    "tier": 3
+    "tier": 3,
+    "everyday": true
   },
   {
     "id": "talerz.plate",
@@ -7341,7 +7372,8 @@
     "kind": "word",
     "target": "widelec",
     "base": ["fork"],
-    "tier": 3
+    "tier": 3,
+    "everyday": true
   },
   {
     "id": "szklanka.glass-for-drinking",
@@ -7362,28 +7394,32 @@
     "kind": "word",
     "target": "paszport",
     "base": ["passport"],
-    "tier": 3
+    "tier": 3,
+    "everyday": true
   },
   {
     "id": "przystanek.stop-bus-or-tram",
     "kind": "word",
     "target": "przystanek",
     "base": ["stop (bus or tram)", "bus stop"],
-    "tier": 3
+    "tier": 3,
+    "everyday": true
   },
   {
     "id": "rachunek.bill-to-pay",
     "kind": "word",
     "target": "rachunek",
     "base": ["bill (to pay)"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "apteka.pharmacy",
     "kind": "word",
     "target": "apteka",
     "base": ["pharmacy", "chemist's"],
-    "tier": 3
+    "tier": 3,
+    "everyday": true
   },
   {
     "id": "sprzątać.to-tidy-up",
@@ -7442,7 +7478,8 @@
     "kind": "word",
     "target": "ręcznik",
     "base": ["towel"],
-    "tier": 3
+    "tier": 3,
+    "everyday": true
   },
   {
     "id": "mydło.soap",
@@ -7494,7 +7531,8 @@
     "kind": "word",
     "target": "winda",
     "base": ["lift", "elevator"],
-    "tier": 3
+    "tier": 3,
+    "everyday": true
   },
   {
     "id": "ładowarka.charger",
@@ -7517,5 +7555,45 @@
     "targetAlt": ["przymierzyć"],
     "base": ["to try on"],
     "tier": 3
+  },
+  {
+    "id": "gotówka.cash",
+    "kind": "word",
+    "target": "gotówka",
+    "base": ["cash"],
+    "tier": 2,
+    "everyday": true
+  },
+  {
+    "id": "paragon.receipt",
+    "kind": "word",
+    "target": "paragon",
+    "base": ["receipt"],
+    "tier": 2,
+    "everyday": true
+  },
+  {
+    "id": "zniżka.discount",
+    "kind": "word",
+    "target": "zniżka",
+    "base": ["discount"],
+    "tier": 2,
+    "everyday": true
+  },
+  {
+    "id": "wejście.entrance",
+    "kind": "word",
+    "target": "wejście",
+    "base": ["entrance"],
+    "tier": 1,
+    "everyday": true
+  },
+  {
+    "id": "supermarket.supermarket",
+    "kind": "word",
+    "target": "supermarket",
+    "base": ["supermarket"],
+    "tier": 1,
+    "everyday": true
   }
 ]
