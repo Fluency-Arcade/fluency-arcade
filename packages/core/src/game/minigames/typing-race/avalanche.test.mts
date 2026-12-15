@@ -1,6 +1,6 @@
 /**
  * Unit tests for Avalanche run's gap: how far ahead of the snow wave Stik
- * is, from the words typed against the pace, and how often it caught him.
+ * is, from the words typed against the pace, and when it caught him.
  *
  *   pnpm test
  */
@@ -19,7 +19,6 @@ describe("avalancheAt", () => {
   it("starts with Stik a full lead ahead", () => {
     assert.deepEqual(avalancheAt(run(), 30, 1000), {
       lead: 1,
-      caught: 0,
       caughtAt: null,
       checkpoint: 0,
     });
@@ -52,27 +51,25 @@ describe("avalancheAt", () => {
     assert.equal(avalancheAt(run(done), 30, 2500).lead, 1);
   });
 
-  it("counts a catch when the wave reaches Stik, and bumps him ahead again", () => {
-    // 6 words at 30 WPM is 12 s: caught at 13 000 ms, then 3 words ahead,
-    // and 2 s later one of them is gone.
-    assert.deepEqual(avalancheAt(run(), 30, 15_000), {
-      lead: 2 / 6,
-      caught: 1,
+  it("catches him once when the wave reaches him, and he stays caught", () => {
+    // 6 words at 30 WPM is 12 s: caught at 13 000 ms, and a word typed right
+    // after it pulls him nowhere.
+    const later = run([{ right: true, endedAt: 14_000 }]);
+
+    assert.deepEqual(avalancheAt(run(), 30, 13_000), {
+      lead: 0,
+      caughtAt: 13_000,
+      checkpoint: 0,
+    });
+    assert.deepEqual(avalancheAt(later, 30, 15_000), {
+      lead: 0,
       caughtAt: 13_000,
       checkpoint: 0,
     });
   });
 
-  it("catches him again if he still doesn't type", () => {
-    // Caught at 13 s, bumped 3 words (6 s) ahead, caught again at 19 s.
-    const chase = avalancheAt(run(), 30, 19_500);
-
-    assert.equal(chase.caught, 2);
-    assert.equal(chase.caughtAt, 19_000);
-  });
-
   it("never catches him at a pace of 0", () => {
-    assert.equal(avalancheAt(run(), 0, 61_000).caught, 0);
+    assert.equal(avalancheAt(run(), 0, 61_000).caughtAt, null);
   });
 
   it("passes a checkpoint at 0:40 and at 0:20 on the clock", () => {
@@ -85,14 +82,20 @@ describe("avalancheAt", () => {
   });
 
   it("speeds the wave up a fifth of the pace at each checkpoint", () => {
-    // Bumped to 3 words 18 s after GO (see above), it is 2 words behind at
-    // the checkpoint; then it gains 0.6 a second, not 0.5.
-    const words = (ms: number) =>
-      Math.round(avalancheAt(run(), 30, 1000 + ms).lead * 6 * 10) / 10;
+    // At 6 WPM the wave gains 0.1 words a second; 0.12 past 0:40 and 0.14
+    // past 0:20 on the clock.
+    const gained = (from: number, to: number) =>
+      Math.round(
+        (avalancheAt(run(), 6, 1000 + from).lead -
+          avalancheAt(run(), 6, 1000 + to).lead) *
+          6 *
+          100,
+      ) / 100;
 
-    assert.deepEqual([words(20_000), words(21_000)], [2, 1.4]);
-    // Past 0:20 on the clock, 0.7 a second.
-    assert.equal(Math.round((words(45_000) - words(46_000)) * 10) / 10, 0.7);
+    assert.deepEqual(
+      [gained(10_000, 11_000), gained(30_000, 31_000), gained(50_000, 51_000)],
+      [0.1, 0.12, 0.14],
+    );
   });
 });
 
@@ -156,11 +159,11 @@ describe("sledPose", () => {
     assert.equal(sledPose(race, caughtAt, 2300), "stumble");
   });
 
-  it("tumbles when caught, then rides on dusted with snow", () => {
+  it("tumbles once caught", () => {
     const { race, caughtAt } = sled([], "", 5000);
 
+    assert.equal(sledPose(race, caughtAt, 4900), "ride");
     assert.equal(sledPose(race, caughtAt, 5100), "tumble");
-    assert.equal(sledPose(race, caughtAt, 6000), "dusted");
-    assert.equal(sledPose(race, caughtAt, 7000), "ride");
+    assert.equal(sledPose(race, caughtAt, 7000), "tumble");
   });
 });

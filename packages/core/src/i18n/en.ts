@@ -286,9 +286,8 @@ export const en = {
     /** Avalanche run's ready screen, under START. */
     howTo:
       "Type the words to keep Stik ahead of the snow. Slow down and it catches up.",
-    /** The HUD's count, and game over's, of the times the snow wave caught Stik. */
-    caught: "CAUGHT ×{n}",
-    caughtAria: "Caught by the snow {n, plural, one {once} other {# times}}",
+    /** Game over when the snow wave caught Stik, which ends the run. */
+    caught: "CAUGHT",
     /** Over the scene as the wave reaches Stik. */
     caughtPop: "CAUGHT!",
     /** The band at a checkpoint, at 0:40 and 0:20 on the clock. */

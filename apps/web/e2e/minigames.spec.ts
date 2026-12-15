@@ -530,9 +530,9 @@ test("Typing race", async ({ page }) => {
   await expect(
     page.getByRole("img", { name: t("race.accuracyAria", { n: 50 }) }),
   ).toBeVisible();
-  // The clock runs out: 60 seconds in one jump.
+  // Nothing more typed: the snow catches Stik well inside the minute.
   await page.clock.fastForward(RACE.runMs);
-  await fastForwardTo(page, page.getByText(en.race.timesUp));
+  await fastForwardTo(page, page.getByText(en.gameOver));
   await page.getByRole("button", { name: en.start }).click();
   await expect(input).toBeEditable();
 });
@@ -574,7 +574,7 @@ test.describe("Avalanche run in Korean", () => {
   });
 });
 
-test("Avalanche run: the snow catches a player who stops, and the slope gets steeper", async ({
+test("Avalanche run: the slope gets steeper, and the first catch ends the run", async ({
   page,
 }) => {
   const start = page.getByRole("button", { name: en.start });
@@ -584,8 +584,7 @@ test("Avalanche run: the snow catches a player who stops, and the slope gets ste
     .locator("label")
     .filter({ hasText: en.race.textLabel })
     .locator(`[lang='${LANGS.target}']`);
-  const caught = (n: number) =>
-    page.getByRole("img", { name: t("race.caughtAria", { n }) });
+  const input = page.getByRole("textbox", { name: en.race.inputLabel });
 
   await openCard(page, en.modes["typing-race"], en.title.play);
   await expectHydrated(start);
@@ -605,33 +604,44 @@ test("Avalanche run: the snow catches a player who stops, and the slope gets ste
   await expect(beat(en.countdownGo)).toBeVisible();
   await page.clock.fastForward(RULES.countdownGoMs);
   await expect(text).toBeVisible();
-  // Nothing typed: at a guest's set pace the wave reaches Stik once before
-  // the first checkpoint, and the run goes on.
+  await expectHydrated(input);
+  // At a guest's set pace, three words typed right halfway to the first
+  // checkpoint keep Stik ahead of the wave until it, and no further.
   const [first] = AVALANCHE.checkpointsMs;
-
-  await page.clock.fastForward(first - 1000);
-  await expect(caught(1)).toBeVisible();
-  await expect(text).toBeVisible();
-  // 0:40 on the clock: the first checkpoint.
-  await page.clock.fastForward(1000);
-  await expect(
-    page.getByRole("status").getByText(en.race.steeper),
-  ).toBeVisible();
-  // Game over shows the run's catches beside the WPM: every one at the set
-  // pace, since nothing was typed.
-  await page.clock.fastForward(RACE.runMs - first);
-  await fastForwardTo(page, page.getByText(en.race.timesUp));
-  const { caught: total } = avalancheAt(
-    { startedAt: 0, done: [] },
-    avalanchePace(null, DEFAULT_DIFFICULTY),
+  const pace = avalanchePace(null, DEFAULT_DIFFICULTY);
+  const typed = [1, 2, 3].map(() => ({
+    typed: "",
+    right: true,
+    startedAt: first / 2,
+    endedAt: first / 2,
+  }));
+  const { caughtAt } = avalancheAt(
+    { startedAt: 0, done: typed },
+    pace,
     RACE.runMs,
   );
 
+  expect(caughtAt).toBeGreaterThan(first);
+  await page.clock.fastForward(first / 2);
+  const words = await text.locator(":scope > span").allInnerTexts();
+
+  await input.pressSequentially(`${words.slice(0, 3).join(" ")} `);
   await expect(
-    page
-      .getByRole("status")
-      .getByText(t("race.caught", { n: total }), { exact: true }),
+    page.getByRole("img", { name: t("race.wpmAria", { n: 3 }) }),
   ).toBeVisible();
+  // 0:40 on the clock: the first checkpoint, still ahead.
+  await page.clock.fastForward(first / 2);
+  await expect(
+    page.getByRole("status").getByText(en.race.steeper),
+  ).toBeVisible();
+  // The wave catches Stik, and that is the end of the run.
+  await page.clock.fastForward((caughtAt ?? 0) - first);
+  await expect(page.getByText(en.race.caughtPop)).toBeVisible();
+  await fastForwardTo(page, page.getByText(en.gameOver));
+  await expect(
+    page.getByRole("status").getByText(en.race.caught, { exact: true }),
+  ).toBeVisible();
+  await expect(page.getByText(en.race.timesUp)).toHaveCount(0);
 });
 
 test("Typing race counts every letter typed at speed", async ({ page }) => {

@@ -1,5 +1,9 @@
-import { RACE, RULES } from "@fluency-arcade/core/config/game";
+import { AVALANCHE, RACE, RULES } from "@fluency-arcade/core/config/game";
 import { missedIds } from "@fluency-arcade/core/features/coach/gameOverTip";
+import {
+  avalancheAt,
+  avalanchePace,
+} from "@fluency-arcade/core/game/minigames/typing-race/avalanche";
 import {
   initialRace,
   raceReducer,
@@ -128,7 +132,9 @@ export function useRace(
   );
   const holdForTip = useEffectEvent(() => tipRead(RACE.tipHoldMs));
 
-  // The clock runs from the first moment the player can type, not their first key.
+  // The clock runs from the first moment the player can type, not their first
+  // key. The snow catching Stik stops the run: typing stops counting there,
+  // and he tumbles under CAUGHT! before game over.
   useEffect(() => {
     if (phase !== "playing") {
       return;
@@ -151,11 +157,20 @@ export function useRace(
     };
     const id = window.setInterval(() => {
       const at = performance.now();
-      const left = end - at;
+      const race = stateRef.current;
+      const { caughtAt } = avalancheAt(
+        race,
+        avalanchePace(race.bestAtStart, difficulty),
+        Math.min(end, at),
+      );
 
       setNow(at);
 
-      if (left <= 0) {
+      if (caughtAt != null && race.stoppedAt == null) {
+        dispatch({ type: "stop", at: caughtAt });
+      }
+
+      if (at >= (caughtAt == null ? end : caughtAt + AVALANCHE.tumbleMs)) {
         window.clearInterval(id);
         void finish();
       }
@@ -165,7 +180,7 @@ export function useRace(
       live = false;
       window.clearInterval(id);
     };
-  }, [phase, startedAt]);
+  }, [phase, startedAt, difficulty]);
 
   const { wpm } = raceScore(state);
 
@@ -230,8 +245,9 @@ export function useRace(
   /** Enter finishes the word typed so far, as Space does. */
   const enter = () => dispatch({ type: "enter", at: performance.now() });
 
-  // A tick from the run before can still be in `now` until this run's first.
-  const at = Math.max(now, startedAt);
+  // A tick from the run before can still be in `now` until this run's first;
+  // the clock stands still once the run has stopped.
+  const at = Math.min(Math.max(now, startedAt), state.stoppedAt ?? Infinity);
   /** Whole seconds left: a full minute before GO, none at game over. */
   const secondsLeft =
     phase === "playing"

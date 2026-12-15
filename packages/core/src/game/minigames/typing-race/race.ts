@@ -46,6 +46,8 @@ export interface RaceState {
   best: number | null;
   /** The account's best when this run started (Avalanche run's pace); null for a guest or a first run. */
   bestAtStart: number | null;
+  /** When the run stopped before its clock ran out (the snow caught Avalanche run's Stik); null while it hasn't. */
+  stoppedAt: number | null;
   newBest: boolean;
 }
 
@@ -57,6 +59,7 @@ export type RaceAction =
   | { type: "deal"; pieces: RacePiece[] }
   | { type: "input"; value: string; composing: string; at: number }
   | { type: "enter"; at: number }
+  | { type: "stop"; at: number }
   | { type: "timeUp" };
 
 export function initialRace(): RaceState {
@@ -72,6 +75,7 @@ export function initialRace(): RaceState {
     startedAt: 0,
     best: null,
     bestAtStart: null,
+    stoppedAt: null,
     newBest: false,
   };
 }
@@ -98,7 +102,9 @@ function finish(state: RaceState, typed: string, at: number): RaceState {
 }
 
 const typing = (state: RaceState, at: number) =>
-  state.phase === "playing" && at < state.startedAt + RACE.runMs;
+  state.phase === "playing" &&
+  state.stoppedAt == null &&
+  at < state.startedAt + RACE.runMs;
 
 function typed(
   state: RaceState,
@@ -176,6 +182,21 @@ export function raceReducer(state: RaceState, action: RaceAction): RaceState {
       }
 
       return { ...finish(state, state.typed, action.at), typed: "" };
+
+    // Words finished after `at` (typed before the controller saw it) don't count.
+    case "stop":
+      if (state.phase !== "playing" || state.stoppedAt != null) {
+        return state;
+      }
+
+      return {
+        ...state,
+        stoppedAt: action.at,
+        done: state.done.filter((d) => d.endedAt <= action.at),
+        typed: "",
+        composing: "",
+        wordStartedAt: null,
+      };
 
     case "timeUp": {
       if (state.phase !== "playing") {

@@ -12,8 +12,8 @@ const BAND_MS = 1_500;
 
 /**
  * Avalanche run's chase as the scene and the HUD show it, from the run and
- * Typing race's clock (`now`, its last tick): the gap, the catches, Stik's
- * pose, and whether STEEPER! or CAUGHT! is up. In a run it moves on every
+ * Typing race's clock (`now`, its last tick): the gap, whether the snow
+ * caught Stik, his pose, and whether STEEPER! or CAUGHT! is up. In a run it moves on every
  * tick; before GO the chase hasn't started, and at game over it is the run's
  * end.
  */
@@ -48,9 +48,7 @@ export function avalancheView(
     pose: phase === "playing" ? sledPose(state, chase.caughtAt, at) : "ride",
     /** The checkpoint STEEPER! is showing for; 0 when it isn't. */
     steeper,
-    popped:
-      phase === "playing" &&
-      chase.caughtAt != null &&
-      at - chase.caughtAt < AVALANCHE.dustedMs,
+    /** CAUGHT! over the scene while Stik tumbles, before game over. */
+    popped: phase === "playing" && chase.caughtAt != null,
   };
 }
