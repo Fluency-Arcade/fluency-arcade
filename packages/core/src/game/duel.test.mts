@@ -6,7 +6,13 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { duelReducer, type DuelState, initialDuel, padScore } from "./duel.ts";
+import {
+  duelReducer,
+  type DuelState,
+  initialDuel,
+  padScore,
+  scoredPoints,
+} from "./duel.ts";
 import type { Round } from "./types.ts";
 
 const lang = { lang: "xx", dir: "ltr" as const };
@@ -221,5 +227,12 @@ describe("a round with its own fuse (Listening's sentences)", () => {
     const next = duelReducer(cleared, { type: "next", round: sentence, at: 1 });
 
     assert.equal(next.fuseMs, 14_000);
+  });
+});
+
+describe("scoredPoints", () => {
+  it("is an outcome's points, and the stage bonus when it clears a stage", () => {
+    assert.equal(scoredPoints({ points: 20, stageCleared: false }), 20);
+    assert.equal(scoredPoints({ points: 20, stageCleared: true }), 70);
   });
 });
