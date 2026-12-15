@@ -1,9 +1,14 @@
 import {
   AVALANCHE,
+  DEFAULT_DIFFICULTY,
   LISTENING,
   RACE,
   RULES,
 } from "@fluency-arcade/core/config/game";
+import {
+  avalancheAt,
+  avalanchePace,
+} from "@fluency-arcade/core/game/minigames/typing-race/avalanche";
 import { en } from "@fluency-arcade/core/i18n/en";
 import { withoutClarifier } from "@fluency-arcade/core/lib/matching";
 import type { Locator, Page } from "@playwright/test";
@@ -528,11 +533,20 @@ test("Avalanche run: the snow catches a player who stops, and the slope gets ste
   await expect(
     page.getByRole("status").getByText(en.race.steeper),
   ).toBeVisible();
-  // Game over shows the run's catches beside the WPM.
+  // Game over shows the run's catches beside the WPM: every one at the set
+  // pace, since nothing was typed.
   await page.clock.fastForward(RACE.runMs - first);
   await fastForwardTo(page, page.getByText(en.race.timesUp));
+  const { caught: total } = avalancheAt(
+    { startedAt: 0, done: [] },
+    avalanchePace(null, DEFAULT_DIFFICULTY),
+    RACE.runMs,
+  );
+
   await expect(
-    page.getByRole("status").getByText(/^CAUGHT ×\d+$/),
+    page
+      .getByRole("status")
+      .getByText(t("race.caught", { n: total }), { exact: true }),
   ).toBeVisible();
 });
 
