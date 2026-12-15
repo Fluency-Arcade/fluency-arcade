@@ -65,6 +65,10 @@ test("a DUE session rates each card, brings AGAIN back, and empties the deck", a
       name: t("study.flipAria", { prompt: second.base[0] }),
     }),
   ).toBeVisible();
+  // The card count is heard by its label, not as "1 / 2".
+  await expect(
+    page.getByRole("img", { name: t("study.countAria", { n: 1, total: 2 }) }),
+  ).toBeVisible();
   await flipAndRate(page, second.target, "1");
   await flipAndRate(page, first.target, "3");
   // Fewer than 3 others were left, so the AGAIN card comes back last.
