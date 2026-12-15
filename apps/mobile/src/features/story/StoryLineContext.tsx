@@ -46,7 +46,12 @@ export function StoryLineContext({
 }
 
 const styles = StyleSheet.create({
-  context: { gap: 8, alignItems: "center", paddingHorizontal: 20 },
+  context: {
+    gap: 8,
+    alignItems: "center",
+    paddingHorizontal: 20,
+    paddingTop: 12,
+  },
   speakerRow: { flexDirection: "row", alignItems: "center", gap: 10 },
   label: {
     fontFamily: fonts.pixelBold,

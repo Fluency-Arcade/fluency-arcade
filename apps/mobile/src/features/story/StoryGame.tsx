@@ -80,8 +80,6 @@ export function StoryGame({
     begin();
   }, []);
 
-  const squares = progressSquares(state);
-
   return (
     <Screen>
       <DuelFrame
@@ -89,18 +87,6 @@ export function StoryGame({
         onBack={onBack}
         backLabel={t("nav.backAria")}
       >
-        <Hud
-          state={state}
-          progress={
-            <LineSquares
-              states={squares}
-              label={t("story.over.linesAria", {
-                n: squares.filter((s) => s === "right").length,
-                total: squares.length,
-              })}
-            />
-          }
-        />
         {state.phase === "gameOver" ? (
           <StoryGameOver
             state={state}
@@ -129,7 +115,7 @@ export function StoryGame({
   );
 }
 
-/** Until game over: the line before and YOU's number, over the difficulty's round. */
+/** Until game over: the HUD with the line squares, the line before and YOU's number, and the round. */
 function StoryRound({
   state,
   pack,
@@ -151,9 +137,22 @@ function StoryRound({
 }) {
   const t = useTranslations();
   const live = state.phase === "playing" || state.phase === "resolving";
+  const squares = progressSquares(state);
 
   return (
     <>
+      <Hud
+        state={state}
+        progress={
+          <LineSquares
+            states={squares}
+            label={t("story.over.linesAria", {
+              n: squares.filter((s) => s === "right").length,
+              total: squares.length,
+            })}
+          />
+        }
+      />
       {live && (
         <StoryLineContext
           scene={scene}

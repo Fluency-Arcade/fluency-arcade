@@ -74,7 +74,7 @@ export function SceneList({
                 <Text numberOfLines={1} style={styles.name}>
                   {scene.name.toUpperCase()}
                 </Text>
-                <Text numberOfLines={1} style={styles.meta}>
+                <Text numberOfLines={2} style={styles.meta}>
                   <LangText t={langText(target, scene.target)} />
                   {` · ${counts}`}
                 </Text>
@@ -94,8 +94,9 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
-    height: 84,
+    minHeight: 84,
     paddingHorizontal: 14,
+    paddingVertical: 10,
     backgroundColor: colors.board,
     borderWidth: BORDER,
     borderColor: colors.ink,
