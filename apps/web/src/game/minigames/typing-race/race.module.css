@@ -122,6 +122,19 @@
   padding: calc(20px * var(--s)) calc(46px * var(--s));
 }
 
+/* The input that owns the keyboard: hidden like .srOnly, but with a real
+   width. In a 1px field Chromium puts the caret back at the start when a
+   keyboard's input method commits a syllable, so the next syllable takes its
+   place (#843). */
+.input {
+  position: absolute;
+  width: 10em;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
 /* A tap anywhere on the text focuses the input. */
 .text {
   display: flex;
