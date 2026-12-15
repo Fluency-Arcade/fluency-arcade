@@ -2,6 +2,7 @@ import { LABELS } from "@fluency-arcade/core/features/wordbook/itemLabel";
 import { getTranslations } from "next-intl/server";
 
 import { ChevronIcon } from "../../components/icons/ChevronIcon";
+import { Bar } from "../../components/Skeleton";
 import { DueBlock } from "./DuePractice";
 import { LABEL_CLASS, LabelMeter } from "./GroupHead";
 
@@ -15,6 +16,29 @@ const ROWS = [
   [76, 140],
   [56, 190],
 ] as const;
+
+/** The trouble words' box: a row of flat blocks per word, its meaning and its stats. */
+function TroubleBoxSkeleton() {
+  return (
+    <div className={b.troubleBox}>
+      {ROWS.map(([word, meaning]) => (
+        <span key={word} className={b.troubleRow}>
+          <span className={b.troubleWord}>
+            <span
+              className={`${b.block} ${b.wordBlock}`}
+              style={{ width: word }}
+            />
+            <span
+              className={`${b.block} ${b.meaningBlock}`}
+              style={{ width: meaning }}
+            />
+          </span>
+          <span className={`${b.block} ${b.statBlock}`} />
+        </span>
+      ))}
+    </div>
+  );
+}
 
 /**
  * FOCUS TODAY and PROGRESS while they load (rounds 52 and 56, loading):
@@ -41,28 +65,15 @@ export async function BoardsSkeleton() {
           <span className={`${b.caption} ${b.partTitle}`}>
             {t("wordbook.focus.troubleTitle")}
           </span>
-          <div className={b.troubleBox}>
-            {ROWS.map(([word, meaning]) => (
-              <span key={word} className={b.troubleRow}>
-                <span className={b.troubleWord}>
-                  <span
-                    className={`${b.block} ${b.wordBlock}`}
-                    style={{ width: word }}
-                  />
-                  <span
-                    className={`${b.block} ${b.meaningBlock}`}
-                    style={{ width: meaning }}
-                  />
-                </span>
-                <span className={`${b.block} ${b.statBlock}`} />
-              </span>
-            ))}
-          </div>
+          <TroubleBoxSkeleton />
         </div>
       </section>
       <section className={`${b.board} ${b.progress}`}>
         <div className={b.boardHead}>
           <h2 className={b.title}>{t("wordbook.progress.title")}</h2>
+          <span className={b.since}>
+            <Bar width={12} />
+          </span>
         </div>
         <div className={b.counts}>
           {LABELS.map((label) => (
