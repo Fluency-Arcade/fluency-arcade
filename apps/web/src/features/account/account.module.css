@@ -596,7 +596,7 @@
   letter-spacing: 1px;
 }
 
-/* A phone (breakpoint from src/config/layout.ts): the corner is one 44px
+/* A phone (breakpoint from the layouts in globals.css): the corner is one 44px
    square, the person icon for a guest or the account's initial, opening the
    menu that holds SOUND (round 54, R54BHub); the label is the button's
    aria-label. */

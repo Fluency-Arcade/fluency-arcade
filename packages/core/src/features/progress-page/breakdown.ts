@@ -28,7 +28,7 @@ export type GameAnswerRow = TimedAnswerRow & { game: string };
 export const BREAKDOWNS = ["game", "difficulty", "prompt"] as const;
 export type Breakdown = (typeof BREAKDOWNS)[number];
 
-/** The GAME rows, in the Single player area's order; Typing race never counts. */
+/** The GAME rows, in the minigame registry's order; Typing race never counts. */
 const BREAKDOWN_GAMES = [
   "word-strike",
   "gap-guard",

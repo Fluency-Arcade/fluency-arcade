@@ -89,9 +89,14 @@
   }
 }
 
-/* The menu screens' size step, per layout (design canvas round 25): phone 1,
+/* The three layouts (design canvas rounds 23 to 25): phone under 600px wide,
+   tablet from 600 to 1199px (portrait and landscape), desktop from 1200px.
+   Media queries can't share a value, so every stylesheet repeats these
+   numbers with a comment pointing here.
+
+   The menu screens' size step, per layout (design canvas round 25): phone 1,
    tablet portrait 1.15, tablet landscape 1, desktop 1.25 once there is height
-   for it. Breakpoints from src/config/layout.ts (600 and 1200px). */
+   for it. */
 @media (600px <= width < 1200px) and (orientation: portrait) {
   :root {
     --s-menu: 1.15;

@@ -7,7 +7,7 @@
 
 /* The Wordbook under the top bar: one light panel edged in the Study card's
    teal, as tall as its groups; the page scrolls. Breakpoints from
-   src/config/layout.ts (600px). */
+   the layouts in globals.css (600px). */
 .body {
   display: flex;
   flex-direction: column;
@@ -739,7 +739,7 @@ a.way:hover {
 
 /* ---------- Phone and tablet portrait: one row of tools ---------- */
 
-/* Breakpoints from src/config/layout.ts. The side column folds to the search
+/* Breakpoints from the layouts in globals.css. The side column folds to the search
    and FILTER, which opens the rest in a dialog. */ /* ---------- Phone ---------- */
 
 @media (width < 600px) {

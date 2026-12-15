@@ -3,7 +3,7 @@
  * canvas round 25, LayoutSet and its boards), the language step
  * (LangPickC*, round 35; LangHomeC* for BACK) and the hub (LayoutCalmHub*).
  * Pixel rules: 4px borders, square corners, unblurred offset shadows, no motion.
- * Layout breakpoints (600 and 1200px) come from src/config/layout.ts.
+ * Layout breakpoints (600 and 1200px) come from the layouts in globals.css.
  */
 
 /* On the page of every menu screen: their size step (src/app/globals.css),
@@ -740,7 +740,7 @@
 
 /* ---------- Tablet portrait and phone: one column of rows ---------- */
 
-/* Breakpoints from src/config/layout.ts (600 and 1200px). */
+/* Breakpoints from the layouts in globals.css (600 and 1200px). */
 @media (600px <= width < 1200px) and (orientation: portrait), (width < 600px) {
   .tiles {
     --cols: 2;
