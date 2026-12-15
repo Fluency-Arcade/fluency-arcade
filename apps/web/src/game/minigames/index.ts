@@ -13,7 +13,7 @@ import { typingRace } from "./typing-race/TypingRace";
 import { wordStrike } from "./word-strike/WordStrike";
 
 /** Minigame registry. New minigames are added here as separate modules. */
-export const MINIGAMES: AnyMinigame[] = [
+const MINIGAMES: AnyMinigame[] = [
   wordStrike,
   gapGuard,
   multipleChoice,

@@ -20,41 +20,6 @@ function sampleMatchBoard(
   return sampleBoard(pack, matchPool(pack, opts));
 }
 
-export function MatchingPairsPreview({ pack, opts }: ShowcaseProps) {
-  const { pairs } = sampleMatchBoard(pack, opts);
-  const shown = pairs.slice(0, 3);
-
-  return (
-    <span className={tm.preview}>
-      <span className={tm.pvMatch}>
-        {shown.map((p) => (
-          <span
-            key={`${p.itemId}-w`}
-            lang={p.word.lang}
-            dir={p.word.dir}
-            style={wordBreakStyle(p.word)}
-            className={tm.pvTile}
-          >
-            {p.word.text}
-          </span>
-        ))}
-        {shown.map((p, i) => (
-          <span
-            key={`${p.itemId}-m`}
-            lang={p.meaning.lang}
-            dir={p.meaning.dir}
-            style={wordBreakStyle(p.meaning)}
-            className={`${tm.pvTile} ${i === 0 ? tm.pvTileOn : ""}`}
-          >
-            {p.meaning.text}
-          </span>
-        ))}
-      </span>
-      <PreviewFuse lit={9} />
-    </span>
-  );
-}
-
 export function MatchingPairsHowTo({ pack, opts }: ShowcaseProps) {
   const t = useTranslations();
 
