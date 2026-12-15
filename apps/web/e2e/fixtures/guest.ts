@@ -12,12 +12,13 @@ const VOICE_LANG = "es-ES";
 /**
  * Speech in the page, faked: one voice for the pack's language, so Listening
  * shows on every browser, and each word "said" at once and kept in
- * `window.e2eSpoken` (its rate in `window.e2eRates`), so a test knows the
- * word and no sound plays.
+ * `window.e2eSpoken` (its rate in `window.e2eRates`, its language and voice
+ * in `window.e2eVoices`), so a test knows the word and no sound plays.
  */
 export function fakeSpeech(lang: string) {
   const spoken: string[] = [];
   const rates: number[] = [];
+  const voices: { lang: string; voice: unknown }[] = [];
 
   class Utterance extends EventTarget {
     lang = "";
@@ -46,6 +47,7 @@ export function fakeSpeech(lang: string) {
     speak(utterance: Utterance) {
       spoken.push(utterance.text);
       rates.push(utterance.rate);
+      voices.push({ lang: utterance.lang, voice: utterance.voice });
       setTimeout(() => utterance.dispatchEvent(new Event("end")));
     },
     cancel() {},
@@ -53,7 +55,11 @@ export function fakeSpeech(lang: string) {
     resume() {},
   });
 
-  Object.assign(window, { e2eSpoken: spoken, e2eRates: rates });
+  Object.assign(window, {
+    e2eSpoken: spoken,
+    e2eRates: rates,
+    e2eVoices: voices,
+  });
   Object.defineProperty(window, "speechSynthesis", { value: synth });
   Object.defineProperty(window, "SpeechSynthesisUtterance", {
     value: Utterance,

@@ -38,7 +38,6 @@ export function TicketOffice(props: PlayAreaProps) {
 /** The office from the ready screen to the last round. */
 function OpenOffice({
   state,
-  pack,
   fuseLit,
   onSubmit,
   onSpoken,
@@ -78,7 +77,6 @@ function OpenOffice({
                 <Hatch
                   key={`hatch-${String(roundNo)}`}
                   state={state}
-                  pack={pack}
                   fuseLit={fuseLit}
                   who={travellerAt(startedAt, roundNo)}
                   onSpoken={onSpoken}

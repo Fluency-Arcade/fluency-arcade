@@ -10,13 +10,14 @@ import { useEffect } from "react";
 import { SpeakerIcon } from "../../components/icons/SpeakerIcon";
 import { LangSpan } from "../../components/LangSpan";
 import { Button } from "../../components/ui/Button";
+import { useVoices } from "../sound/useVoices";
+import { sayLine } from "./sceneSpeech";
 import { markStep } from "./storySettings";
-import { sayLine, useSceneVoices } from "./useSceneVoices";
 
 import s from "./story.module.css";
 
 /**
- * WORDS' cards, each saying its word in STAFF's voice on its speaker
+ * WORDS' cards, each saying its word in the device's voice on its speaker
  * button. Opening them ticks the scene's WORDS step for the session.
  */
 export function SceneWordCards({
@@ -29,7 +30,7 @@ export function SceneWordCards({
   words: SceneWord[];
 }) {
   const t = useTranslations();
-  const voices = useSceneVoices(target);
+  const voices = useVoices();
 
   useEffect(() => {
     markStep(sceneId, "words");
@@ -51,12 +52,7 @@ export function SceneWordCards({
               className={s.wordSay}
               aria-label={t("story.say", { word: word.target })}
               onClick={() =>
-                sayLine(
-                  withoutClarifier(word.target),
-                  target.code,
-                  voices.staff,
-                  () => {},
-                )
+                sayLine(withoutClarifier(word.target), target.code, () => {})
               }
             >
               <SpeakerIcon on className={s.wordSayIcon} />
