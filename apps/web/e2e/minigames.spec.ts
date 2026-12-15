@@ -536,6 +536,59 @@ test("Typing race", async ({ page }) => {
   await expect(input).toBeEditable();
 });
 
+test("Avalanche run: a player who keeps ahead of the snow gets away at 0:00", async ({
+  page,
+}) => {
+  const text = page
+    .locator("label")
+    .filter({ hasText: en.race.textLabel })
+    .locator(`[lang='${LANGS.target}']`);
+  const input = page.getByRole("textbox", { name: en.race.inputLabel });
+
+  await startDuel(page, en.modes["typing-race"]);
+  await expect(text).toBeVisible();
+  await expectHydrated(input);
+  // The clock holds between bursts, so each word lands when the test says.
+  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
+  // Three words right every 5 s outrun a guest's set pace, past both
+  // checkpoints too (the bursts land up to a second later than planned here).
+  const burstMs = 5000;
+  const bursts = RACE.runMs / burstMs - 1;
+  const done = Array.from({ length: bursts * 3 }, (_, i) => {
+    const at = burstMs * (Math.floor(i / 3) + 1) + 1000;
+
+    return { typed: "", right: true, startedAt: at, endedAt: at };
+  });
+
+  expect(
+    avalancheAt(
+      { startedAt: 0, done },
+      avalanchePace(null, DEFAULT_DIFFICULTY),
+      RACE.runMs,
+    ).caughtAt,
+  ).toBeNull();
+
+  for (let burst = 0; burst < bursts; burst++) {
+    await page.clock.fastForward(burstMs);
+    const words = await text.locator(":scope > span").allInnerTexts();
+
+    await input.pressSequentially(
+      `${words.slice(burst * 3, burst * 3 + 3).join(" ")} `,
+    );
+    await expect(
+      page.getByRole("img", {
+        name: t("race.wpmAria", { n: (burst + 1) * 3 }),
+      }),
+    ).toBeVisible();
+  }
+
+  await fastForwardTo(page, page.getByText(en.race.timesUp));
+  await expect(
+    page.getByRole("status").getByText(en.race.gotAway, { exact: true }),
+  ).toBeVisible();
+  await expect(page.getByText(en.gameOver)).toHaveCount(0);
+});
+
 test("Avalanche run: the slope gets steeper, and the first catch ends the run", async ({
   page,
 }) => {
