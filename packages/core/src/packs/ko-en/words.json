@@ -7157,6 +7157,167 @@
     "tier": 3
   },
   {
+    "id": "표.ticket",
+    "kind": "word",
+    "target": "표",
+    "base": ["ticket"],
+    "tier": 1
+  },
+  {
+    "id": "자리.seat",
+    "kind": "word",
+    "target": "자리",
+    "base": ["seat"],
+    "tier": 1
+  },
+  {
+    "id": "여기.here",
+    "kind": "word",
+    "target": "여기",
+    "base": ["here"],
+    "tier": 1
+  },
+  {
+    "id": "어디.where",
+    "kind": "word",
+    "target": "어디",
+    "base": ["where"],
+    "tier": 1
+  },
+  {
+    "id": "언제.when",
+    "kind": "word",
+    "target": "언제",
+    "base": ["when"],
+    "tier": 1
+  },
+  {
+    "id": "뒤.behind",
+    "kind": "word",
+    "target": "뒤",
+    "base": ["behind", "back (rear)"],
+    "tier": 1
+  },
+  {
+    "id": "얼마.how-much",
+    "kind": "word",
+    "target": "얼마",
+    "base": ["how much"],
+    "tier": 1
+  },
+  {
+    "id": "원.won",
+    "kind": "word",
+    "target": "원",
+    "base": ["won (Korean money)", "Korean won"],
+    "tier": 1
+  },
+  {
+    "id": "조금.a-little",
+    "kind": "word",
+    "target": "조금",
+    "base": ["a little", "a bit"],
+    "tier": 1
+  },
+  {
+    "id": "분.minute",
+    "kind": "word",
+    "target": "분",
+    "base": ["minute", "minutes"],
+    "tier": 1
+  },
+  {
+    "id": "걸리다.take-time",
+    "kind": "word",
+    "target": "걸리다",
+    "base": ["to take (time)"],
+    "tier": 1
+  },
+  {
+    "id": "괜찮다.okay",
+    "kind": "word",
+    "target": "괜찮다",
+    "base": ["okay", "all right", "fine"],
+    "tier": 1
+  },
+  {
+    "id": "깎다.discount",
+    "kind": "word",
+    "target": "깎다",
+    "base": ["to give a discount", "to lower the price"],
+    "tier": 2
+  },
+  {
+    "id": "보이다.show",
+    "kind": "word",
+    "target": "보이다",
+    "base": ["to show"],
+    "tier": 1
+  },
+  {
+    "id": "있다.be-there",
+    "kind": "word",
+    "target": "있다",
+    "base": ["to be (there)", "to exist"],
+    "tier": 1
+  },
+  {
+    "id": "저쪽.over-there",
+    "kind": "word",
+    "target": "저쪽",
+    "base": ["over there"],
+    "tier": 1
+  },
+  {
+    "id": "아주.very",
+    "kind": "word",
+    "target": "아주",
+    "base": ["very"],
+    "tier": 1
+  },
+  {
+    "id": "드리다.offer",
+    "kind": "word",
+    "target": "드리다",
+    "base": ["to offer (humble)"],
+    "tier": 1
+  },
+  {
+    "id": "모두.altogether",
+    "kind": "word",
+    "target": "모두",
+    "base": ["altogether", "all"],
+    "tier": 1
+  },
+  {
+    "id": "후.after",
+    "kind": "word",
+    "target": "후",
+    "base": ["after (later)"],
+    "tier": 1
+  },
+  {
+    "id": "뭐.what",
+    "kind": "word",
+    "target": "뭐",
+    "base": ["what"],
+    "tier": 1
+  },
+  {
+    "id": "드시다.dine",
+    "kind": "word",
+    "target": "드시다",
+    "base": ["to have a meal (honorific)"],
+    "tier": 1
+  },
+  {
+    "id": "몇.how-many",
+    "kind": "word",
+    "target": "몇",
+    "base": ["how many"],
+    "tier": 1
+  },
+  {
     "id": "영수증.receipt",
     "kind": "word",
     "target": "영수증",
