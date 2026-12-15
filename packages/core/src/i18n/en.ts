@@ -1156,8 +1156,9 @@ export const en = {
         "3m": "A week without play has no bar.",
         all: "A month without play has no bar.",
       },
+      /** {typingRace} is the typing game's name, `modes.typing-race`. */
       meaning:
-        "Every game counts except Typing race; wrong or too slow is a miss. Higher is better.",
+        "Every game counts except {typingRace}; wrong or too slow is a miss. Higher is better.",
       aria: "Share of right answers, {per}, from {first} to {last}",
     },
     speed: {
@@ -1179,8 +1180,9 @@ export const en = {
       stat: "SEEN {seen}% · SOLID {solid}% · {size, number} ITEMS",
       aria: "{tier}: {seen, number} of {size, number} items seen, {solid, number} solid",
       caption: "How much of this pack you have met, by difficulty.",
+      /** {typingRace} is `modes.typing-race`. */
       meaning:
-        "Seen: answered at least once outside Typing race. Solid: SOLID now. It doesn't follow the window.",
+        "Seen: answered at least once outside {typingRace}. Solid: SOLID now. It doesn't follow the window.",
     },
     /** The breakdown table under the charts (#605, board Pg53DTable). */
     breakdown: {
@@ -1223,7 +1225,8 @@ export const en = {
         "Average time of right answers (bars) and share too slow (squares) {where}, {per}.",
       firstWeek: "Starts after your first week.",
       foot: {
-        game: "Typing race isn't counted: typing a word you can see isn't remembering it. Daily and practice rounds count under their game, and an item counts in every game it was played in.",
+        /** {typingRace} is `modes.typing-race`. */
+        game: "{typingRace} isn't counted: typing a word you can see isn't remembering it. Daily and practice rounds count under their game, and an item counts in every game it was played in.",
         difficulty:
           "Difficulty is the item's tier, as the Wordbook's Difficulty filter names it.",
         /** {listening} is the base to target prompt kind, "English to Korean". */
