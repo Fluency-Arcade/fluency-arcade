@@ -16,7 +16,7 @@ import {
 } from "./ticketOffice.ts";
 
 describe("travellerAt", () => {
-  it("is one of the three travellers, the same for the same duel and round", () => {
+  it("is one of the six travellers, the same for the same duel and round", () => {
     for (let n = 0; n < 30; n++) {
       assert.ok(TRAVELLERS.includes(travellerAt(1234, n)));
       assert.equal(travellerAt(1234, n), travellerAt(1234, n));
@@ -31,11 +31,22 @@ describe("travellerAt", () => {
     }
   });
 
-  it("deals all three over a duel, in a different order in another duel", () => {
-    const run = (seed: number) =>
-      Array.from({ length: 12 }, (_, n) => travellerAt(seed, n)).join();
+  it("is a cat, a commuter or a frog kid, each in two colours", () => {
+    assert.deepEqual(TRAVELLERS, [
+      "cat",
+      "commuter",
+      "frog",
+      "greyCat",
+      "pinkCommuter",
+      "purpleFrog",
+    ]);
+  });
 
-    assert.equal(new Set(run(5).split(",")).size, 3);
+  it("deals all six over a duel, in a different order in another duel", () => {
+    const run = (seed: number) =>
+      Array.from({ length: 40 }, (_, n) => travellerAt(seed, n)).join();
+
+    assert.equal(new Set(run(5).split(",")).size, 6);
     assert.notEqual(run(5), run(6));
   });
 });

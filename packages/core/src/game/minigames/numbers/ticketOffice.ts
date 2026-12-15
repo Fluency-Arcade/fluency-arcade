@@ -7,8 +7,15 @@ import { FUSE_SEGMENTS } from "../../../config/game.ts";
 import { seededRandom } from "../../../lib/random.ts";
 import type { Outcome, Phase } from "../../types.ts";
 
-/** The three travellers who come to the hatch: a cat, a commuter and a frog kid. */
-export const TRAVELLERS = ["cat", "commuter", "frog"] as const;
+/** The six travellers who come to the hatch: a cat, a commuter and a frog kid, each in two colours. */
+export const TRAVELLERS = [
+  "cat",
+  "commuter",
+  "frog",
+  "greyCat",
+  "pinkCommuter",
+  "purpleFrog",
+] as const;
 
 export type Traveller = (typeof TRAVELLERS)[number];
 
@@ -20,9 +27,11 @@ export function travellerAt(seed: number, roundNo: number): Traveller {
   const random = seededRandom(`ticket-office:${String(seed)}`);
   let at = Math.floor(random() * TRAVELLERS.length);
 
-  // Each next traveller is one of the two others.
+  // Each next traveller is one of the others.
   for (let n = 0; n < roundNo; n++) {
-    at = (at + 1 + Math.floor(random() * 2)) % TRAVELLERS.length;
+    at =
+      (at + 1 + Math.floor(random() * (TRAVELLERS.length - 1))) %
+      TRAVELLERS.length;
   }
 
   return TRAVELLERS[at];
