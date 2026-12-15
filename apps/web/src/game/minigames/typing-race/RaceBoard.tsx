@@ -51,14 +51,17 @@ export function RaceBoard({
   const currentRef = useLineScroll(linesRef, state);
   const inputId = useId();
   const hintId = useId();
+  const textId = useId();
 
   return (
-    <div className={r.page}>
+    <div className={r.page} role="group" aria-labelledby={textId}>
       <label
         htmlFor={inputId}
         className={`${r.text} ${text === "words" ? r.wordsText : r.sentencesText}`}
       >
-        <span className={styles.srOnly}>{t("race.textLabel")}</span>
+        <span id={textId} className={styles.srOnly}>
+          {t("race.textLabel")}
+        </span>
         {phase === "countdown" ? (
           <Countdown count={state.count} />
         ) : (

@@ -95,12 +95,12 @@ test("each arcade game's answer row sits at the bottom of the screen", async ({
     page.getByRole("textbox", { name: en.inputLabel }),
   );
 
-  // Avalanche run's answer row is its page of text, which the hidden input sits in.
+  // Avalanche run's answer row is its page of text.
   await page.goto("/play?game=typing-race");
   await page.getByRole("button", { name: en.start }).click();
   await expectAtBottom(
     page,
-    page.getByRole("textbox", { name: en.race.inputLabel }).locator(".."),
+    page.getByRole("group", { name: en.race.textLabel, exact: true }),
   );
 
   await page.goto("/play?game=numbers");
