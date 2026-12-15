@@ -6,39 +6,27 @@ import {
 } from "@fluency-arcade/core/game/minigames/typing-race/avalanche";
 import type { RaceState } from "@fluency-arcade/core/game/minigames/typing-race/race";
 import type { Difficulty } from "@fluency-arcade/core/game/types";
-import { useEffect, useState } from "react";
-
-/** The scene moves on this often in a run: stepped, as all pixel motion is. */
-const TICK_MS = 100;
 
 /** STEEPER! shows this long from a checkpoint. */
 const BAND_MS = 1_500;
 
 /**
  * Avalanche run's chase as the scene and the HUD show it, from the run and
- * Typing race's clock: the gap, the catches, Stik's pose, and whether
- * STEEPER! or CAUGHT! is up. In a run it moves on every tick; before GO the
- * chase hasn't started, and at game over it is the run's end.
+ * Typing race's clock (`now`, its last tick): the gap, the catches, Stik's
+ * pose, and whether STEEPER! or CAUGHT! is up. In a run it moves on every
+ * tick; before GO the chase hasn't started, and at game over it is the run's
+ * end.
  */
-export function useAvalanche(state: RaceState, difficulty: Difficulty) {
-  const [now, setNow] = useState(0);
+export function avalancheView(
+  state: RaceState,
+  difficulty: Difficulty,
+  now: number,
+) {
   const { phase, startedAt } = state;
-
-  useEffect(() => {
-    if (phase !== "playing") {
-      return;
-    }
-
-    const id = window.setInterval(() => setNow(performance.now()), TICK_MS);
-
-    return () => window.clearInterval(id);
-  }, [phase]);
-
   const end = startedAt + RACE.runMs;
-  // A tick from the run before can still be in `now` until this run's first.
   const at =
     phase === "playing"
-      ? Math.min(end, Math.max(startedAt, now))
+      ? Math.min(end, now)
       : phase === "gameOver"
         ? end
         : startedAt;

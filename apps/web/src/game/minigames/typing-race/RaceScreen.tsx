@@ -10,12 +10,12 @@ import { leavesOnEscape } from "@/lib/keys";
 import { useEscape } from "@/lib/useEscape";
 
 import { AvalancheScene } from "./AvalancheScene";
+import { avalancheView } from "./avalancheView";
 import { RaceBoard } from "./RaceBoard";
 import { RaceGameOver } from "./RaceGameOver";
 import { RaceHud } from "./RaceHud";
 import { RaceReady } from "./RaceReady";
 import { raceTextSetting } from "./raceTextSetting";
-import { useAvalanche } from "./useAvalanche";
 import { useRace } from "./useRace";
 import { useRaceSounds } from "./useRaceSounds";
 
@@ -41,7 +41,7 @@ export function RaceScreen({
   onOpenSignIn,
 }: MinigameScreenProps) {
   const text = raceTextSetting.useValue();
-  const { state, secondsLeft, start, type, enter } = useRace(
+  const { state, now, secondsLeft, start, type, enter } = useRace(
     pack,
     difficulty,
     text,
@@ -53,7 +53,7 @@ export function RaceScreen({
     start,
   );
   const { phase } = state;
-  const avalanche = useAvalanche(state, difficulty);
+  const avalanche = avalancheView(state, difficulty, now);
 
   useRaceSounds(state, secondsLeft);
   useEscape(onMenu, { enabled: leavesOnEscape(phase) });

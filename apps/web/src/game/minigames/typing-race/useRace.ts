@@ -46,8 +46,8 @@ export function useRace(
   mix?: WordMixChoice,
 ) {
   const [state, dispatch] = useReducer(raceReducer, undefined, initialRace);
-  // Whole seconds left on the clock: the HUD changes once a second, not every tick.
-  const [secondsLeft, setSecondsLeft] = useState(RACE.runMs / 1000);
+  // The clock's last tick (`performance.now()`): one clock for the HUD and Avalanche run's chase.
+  const [now, setNow] = useState(0);
   const stateRef = useRef(state);
   const drawRef = useRef<RaceDraw | null>(null);
   // The account's missed Typing race items, worked in early (ADR 0010); null for a guest or while loading.
@@ -98,7 +98,6 @@ export function useRace(
 
     drawRef.current = draw;
     runIdRef.current = newDuelId();
-    setSecondsLeft(RACE.runMs / 1000);
     dispatch({
       type: "start",
       pieces: dealAhead(draw, RACE.wordsAhead),
@@ -151,9 +150,10 @@ export function useRace(
       }
     };
     const id = window.setInterval(() => {
-      const left = end - performance.now();
+      const at = performance.now();
+      const left = end - at;
 
-      setSecondsLeft(Math.max(0, Math.ceil(left / 1000)));
+      setNow(at);
 
       if (left <= 0) {
         window.clearInterval(id);
@@ -207,11 +207,8 @@ export function useRace(
   // Leaving mid-run (BACK) unmounts the screen; a closed tab loses it.
   useEffect(() => () => sendFromEffect(), []);
 
-  /** START on the ready screen, or play again after game over: the clock shows a full minute again. */
-  const start = () => {
-    setSecondsLeft(RACE.runMs / 1000);
-    dispatch({ type: "countdown" });
-  };
+  /** START on the ready screen, or play again after game over. */
+  const start = () => dispatch({ type: "countdown" });
 
   /**
    * What the input holds now; returns the word still being typed, which the
@@ -233,5 +230,15 @@ export function useRace(
   /** Enter finishes the word typed so far, as Space does. */
   const enter = () => dispatch({ type: "enter", at: performance.now() });
 
-  return { state, secondsLeft, start, type, enter };
+  // A tick from the run before can still be in `now` until this run's first.
+  const at = Math.max(now, startedAt);
+  /** Whole seconds left: a full minute before GO, none at game over. */
+  const secondsLeft =
+    phase === "playing"
+      ? Math.max(0, Math.ceil((startedAt + RACE.runMs - at) / 1000))
+      : phase === "gameOver"
+        ? 0
+        : RACE.runMs / 1000;
+
+  return { state, now: at, secondsLeft, start, type, enter };
 }
