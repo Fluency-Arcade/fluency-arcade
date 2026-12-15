@@ -1161,7 +1161,7 @@ export const en = {
           "Difficulty is the item's tier, as the Wordbook's Difficulty filter names it.",
         /** {listening} is the base to target prompt kind, "English to Korean". */
         prompt:
-          "Listening's words count under {listening}; its sentences and Sentence building under gap sentences. A prompt row counts SOLID cards: one item can be solid one way and not another.",
+          "Listening's words count under {listening} on the web (in the phone app, under the other way until it types too); its sentences and Sentence building under gap sentences. A prompt row counts SOLID cards: one item can be solid one way and not another.",
       },
     },
     firstWeekChart: "This chart starts once you have played for a week.",
