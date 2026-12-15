@@ -1,7 +1,4 @@
-import {
-  buildSentenceRound,
-  fullSentence,
-} from "@fluency-arcade/core/game/minigames/sentence-building/sentenceBuildingRounds";
+import { buildSentenceRound } from "@fluency-arcade/core/game/minigames/sentence-building/sentenceBuildingRounds";
 import { acceptedTargets } from "@fluency-arcade/core/game/minigames/word-strike/wordStrikeRounds";
 import { withoutClarifier } from "@fluency-arcade/core/lib/matching";
 import gaps from "@fluency-arcade/core/packs/es-en/gaps.json";
@@ -74,12 +71,6 @@ export function answersFor(pack: LanguagePack) {
         .filter((g) => g.translation === translation)
         .map((g) => g.answer),
 
-    /** Listening's SENTENCES: the meanings of a sentence said with its gap filled in. */
-    sentenceMeanings: (said: string) =>
-      askableGaps(pack)
-        .filter((g) => fullSentence(g) === said)
-        .map((g) => g.translation),
-
     /**
      * Sentence building: the round's tiles in the sentence's order, as the
      * board shows them unshuffled. Two sentences may share a translation ("I
@@ -109,6 +100,5 @@ export const {
   meaningsOf,
   answersTo,
   gapAnswers,
-  sentenceMeanings,
   sentenceWords,
 } = answersFor(pack);
