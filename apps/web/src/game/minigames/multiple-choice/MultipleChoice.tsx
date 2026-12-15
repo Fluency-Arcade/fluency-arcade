@@ -4,42 +4,11 @@ import { practiceWords } from "@fluency-arcade/core/game/minigames/word-strike/w
 import { useTranslations } from "next-intl";
 
 import { HowToStep, StageProgressVisual } from "@/components/HowToParts";
-import { wordBreakStyle } from "@/components/LangSpan";
 
 import type { ShowcaseProps, StripMinigame } from "../../types";
 import { ChoiceControls } from "../shared/ChoiceControls";
 
 import tm from "@/components/title.module.css";
-
-function MultipleChoicePreview({ pack, opts }: ShowcaseProps) {
-  const round = multipleChoiceRules.sampleRound(pack, opts);
-  const { prompt } = round;
-
-  return (
-    <span className={tm.preview}>
-      <span
-        className={tm.pvPrompt}
-        lang={prompt.lang}
-        dir={prompt.dir}
-        style={wordBreakStyle(prompt)}
-      >
-        {prompt.text}
-      </span>
-      <span className={`${tm.pvChips} ${tm.pvChipsFour}`}>
-        {(round.options ?? []).map((o) => (
-          <span
-            key={o}
-            lang={round.answerLang.code}
-            dir={round.answerLang.dir}
-            className={`${tm.pvChip} ${o === round.reveal.text ? tm.pvChipOn : ""}`}
-          >
-            {o}
-          </span>
-        ))}
-      </span>
-    </span>
-  );
-}
 
 function MultipleChoiceHowTo({ pack, opts }: ShowcaseProps) {
   const t = useTranslations();
@@ -94,6 +63,5 @@ export const multipleChoice: StripMinigame = {
   practiceItems: (pack, missedItemIds) =>
     practiceWords(pack, missedItemIds).map((w) => w.id),
   Controls: ChoiceControls,
-  Preview: MultipleChoicePreview,
   HowTo: MultipleChoiceHowTo,
 };

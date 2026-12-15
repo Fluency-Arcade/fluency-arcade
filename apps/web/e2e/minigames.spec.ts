@@ -24,11 +24,12 @@ import {
   sentenceWords,
   targetFor,
 } from "./fixtures/answers";
+import { chip, chipName } from "./fixtures/chips";
 import {
   band,
   fastForwardTo,
   hearts,
-  openCard,
+  openGame,
   playToGameOver,
   stageBar,
   startAgain,
@@ -36,6 +37,7 @@ import {
 } from "./fixtures/duel";
 import { test } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";
+import { macKoreanCalls, replayIme } from "./fixtures/macKorean";
 import { startPractice } from "./fixtures/practice";
 import { test as signedIn } from "./fixtures/signedIn";
 import { t } from "./fixtures/text";
@@ -43,34 +45,9 @@ import { t } from "./fixtures/text";
 /**
  * Each solo minigame from START to game over: one right answer, one wrong
  * one, the fuse running out on the hearts left, then START again. The games
- * on the Single player list are played as a guest; the practice games, off
- * the list, as a practice duel from the hub's practice chooser (ADR 0031).
+ * on the ARCADE page are played as a guest; the practice games, off it, as
+ * a practice duel from the hub's practice chooser (ADR 0031).
  */
-
-test("the Single player list holds only Typing race, Listening and Numbers", async ({
-  page,
-  isMobile,
-}) => {
-  test.skip(isMobile, "The desktop side column lists every card at once.");
-  const card = (name: string) =>
-    page.getByRole("button", { name: name.toUpperCase(), exact: true });
-
-  await page.goto("/play");
-
-  for (const id of ["typing-race", "listening", "numbers"] as const) {
-    await expect(card(en.modes[id])).toBeVisible();
-  }
-
-  for (const id of [
-    "word-strike",
-    "gap-guard",
-    "multiple-choice",
-    "sentence-building",
-    "matching-pairs",
-  ] as const) {
-    await expect(card(en.modes[id])).toHaveCount(0);
-  }
-});
 
 /** The round's prompt: the first paragraph on the board. */
 const prompt = (page: Page) =>
@@ -237,18 +214,19 @@ test("Dance-off: Listening as an arcade game", async ({ page }) => {
 test("Listening's SENTENCES says a sentence, again slower, and is remembered", async ({
   page,
 }) => {
-  const sentences = page
-    .getByRole("radiogroup", { name: en.listening.textLabel })
-    .getByRole("radio", { name: en.race.texts.sentences });
+  const text = chip(page, en.listening.textLabel);
 
   // A steady draw that says "¿Dónde está la llave?" first, so there is
   // punctuation you can't hear to leave out.
   await page.addInitScript(() => {
     Math.random = () => 0.019;
   });
-  await openCard(page, en.modes.listening, en.title.play);
-  await expectHydrated(sentences);
-  await sentences.click();
+  await openGame(page, en.modes.listening);
+  await expectHydrated(text);
+  await text.click();
+  await expect(text).toHaveAccessibleName(
+    chipName(en.listening.textLabel, en.race.texts.sentences),
+  );
   await page.getByRole("button", { name: en.start }).click();
   await expect(listeningBox(page)).toBeEditable();
   const said = await lastSaid(page);
@@ -275,15 +253,15 @@ test("Listening's SENTENCES says a sentence, again slower, and is remembered", a
   await finish(page);
 
   // Remembered in this browser: a fresh visit opens Listening on SENTENCES.
-  await openCard(page, en.modes.listening, en.title.play);
-  await expect(sentences).toBeChecked();
-  // Typing race's switch is its own: still WORDS.
-  await openCard(page, en.modes["typing-race"], en.title.play);
-  await expect(
-    page
-      .getByRole("radiogroup", { name: en.race.textLabel })
-      .getByRole("radio", { name: en.race.texts.words }),
-  ).toBeChecked();
+  await openGame(page, en.modes.listening);
+  await expect(text).toHaveAccessibleName(
+    chipName(en.listening.textLabel, en.race.texts.sentences),
+  );
+  // Typing race's chip is its own: still WORDS.
+  await openGame(page, en.modes["typing-race"]);
+  await expect(chip(page, en.race.textLabel)).toHaveAccessibleName(
+    chipName(en.race.textLabel, en.race.texts.words),
+  );
 });
 
 /**
@@ -610,7 +588,7 @@ test("Avalanche run: the slope gets steeper, and the first catch ends the run", 
     .locator(`[lang='${LANGS.target}']`);
   const input = page.getByRole("textbox", { name: en.race.inputLabel });
 
-  await openCard(page, en.modes["typing-race"], en.title.play);
+  await openGame(page, en.modes["typing-race"]);
   await expectHydrated(start);
   // Paused before START, the run starts at a moment the test knows. The ready
   // screen runs no clock, so pausing a minute ahead jumps over nothing, and no
@@ -669,6 +647,61 @@ test("Avalanche run: the slope gets steeper, and the first catch ends the run", 
     page.getByRole("status").getByText(en.race.caught, { exact: true }),
   ).toBeVisible();
   await expect(page.getByText(en.race.timesUp)).toHaveCount(0);
+});
+
+test.describe("Avalanche run in Korean", () => {
+  test.use({ guestPack: "ko-en", voiceLang: "ko-KR" });
+
+  test("takes words typed with the Mac's Korean input method", async ({
+    page,
+    browserName,
+  }) => {
+    test.skip(
+      browserName !== "chromium",
+      "Replayed through Chromium's input method handling",
+    );
+    const text = page
+      .locator("label")
+      .filter({ hasText: en.race.textLabel })
+      .locator("[lang='ko']");
+    const input = page.getByRole("textbox", { name: en.race.inputLabel });
+
+    // A seeded draw, so a failure replays with the same words (a constant
+    // Math.random stalls the draw). The replay covers double finals across
+    // syllables, vowels typed as two keys and finals the next syllable takes.
+    await page.addInitScript(() => {
+      let seed = 10;
+
+      Math.random = () => {
+        seed = (seed + 0x6d2b79f5) | 0;
+        let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    });
+    await startDuel(page, en.modes["typing-race"]);
+    await page.getByRole("button", { name: en.keyboardTip.done }).click();
+    await expect(text).toBeVisible();
+    await expectHydrated(input);
+    await expect(input).toBeFocused();
+    const words = (await text.locator(":scope > span").allInnerTexts()).slice(
+      0,
+      3,
+    );
+
+    for (const word of words) {
+      await replayIme(page, macKoreanCalls(word));
+      // Space finished the word, so the field is left empty for the next.
+      await expect(input).toHaveValue("");
+    }
+
+    // Every word was finished as shown.
+    await expect(
+      page.getByRole("img", { name: t("race.accuracyAria", { n: 100 }) }),
+    ).toBeVisible();
+  });
 });
 
 test("Typing race counts every letter typed at speed", async ({ page }) => {

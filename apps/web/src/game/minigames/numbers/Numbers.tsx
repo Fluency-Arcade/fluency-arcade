@@ -14,8 +14,6 @@ import { numberSayer } from "./sayNumber";
 import { TicketResult, ticketReview } from "./TicketGameOver";
 import { TicketOffice } from "./TicketOffice";
 
-import tm from "@/components/title.module.css";
-
 import styles from "./numbers.module.css";
 
 /** Says the pack's number prompts, dates in the current year and prices in its currency. */
@@ -35,23 +33,6 @@ function SampleBoxes({ className }: { className: string }) {
       <b>:</b>
       <span>4</span>
       <span>5</span>
-    </span>
-  );
-}
-
-function NumbersPreview() {
-  const t = useTranslations();
-
-  return (
-    <span
-      className={tm.preview}
-      role="img"
-      aria-label={t("numbers.previewAria")}
-    >
-      <span className={styles.pvSpeaker}>
-        <ListenIcon saying className={styles.pvSpeakerIcon} />
-      </span>
-      <SampleBoxes className={styles.pvBoxes} />
     </span>
   );
 }
@@ -97,6 +78,5 @@ export const numbers: Minigame = {
     }),
   PlayArea: TicketOffice,
   arcade: { Result: TicketResult, review: ticketReview, hudCombo: true },
-  Preview: NumbersPreview,
   HowTo: NumbersHowTo,
 };

@@ -5,7 +5,7 @@ import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
-import { startPractice } from "@/features/study/practiceLink";
+import { practiceHref, startPractice } from "@/features/study/practiceLink";
 import {
   minigameName,
   type PracticeWay,
@@ -83,7 +83,7 @@ function PracticeChooserDialog({
             <li key={way.kind}>
               {!locked ? (
                 <Link
-                  href="/play"
+                  href={practiceHref(way.kind)}
                   onNavigate={() => startPractice(way.kind)}
                   className={w.way}
                   aria-label={t("practice.wayAria", {

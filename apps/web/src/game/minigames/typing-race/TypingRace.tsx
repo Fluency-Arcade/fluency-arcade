@@ -13,10 +13,6 @@ import tm from "@/components/title.module.css";
 
 import r from "./race.module.css";
 
-/** The time bar's segments in the preview, the middle ones lit as it burns in from both ends. */
-const PREVIEW_SEGMENTS = 20;
-const PREVIEW_LIT = 14;
-
 /** The pack's first words, the third of them being typed. */
 const sampleWords = (pack: LanguagePack) =>
   askableWords(pack)
@@ -33,40 +29,6 @@ function HalfTyped({ word }: { word: string }) {
       <span className={r.pvCaret} />
       <span className={r.todo}>{rest.join("")}</span>
     </>
-  );
-}
-
-function TypingRacePreview({ pack }: ShowcaseProps) {
-  const t = useTranslations();
-
-  const { target } = pack.meta;
-  const words = sampleWords(pack);
-  const mid = (PREVIEW_SEGMENTS - 1) / 2;
-
-  return (
-    <span className={r.pvCard} aria-label={t("race.previewAria")} role="img">
-      <span className={r.pvBar}>
-        {Array.from({ length: PREVIEW_SEGMENTS }, (_, i) => (
-          <span
-            key={i}
-            className={Math.abs(i - mid) < PREVIEW_LIT / 2 ? r.pvOn : undefined}
-          />
-        ))}
-      </span>
-      <span className={r.pvText} lang={target.code} dir={target.dir}>
-        {words.map((word, i) =>
-          i === 2 ? (
-            <span key={i} className={`${r.pvWord} ${r.current}`}>
-              <HalfTyped word={word} />
-            </span>
-          ) : (
-            <span key={i} className={`${r.pvWord} ${i > 2 ? r.todo : ""}`}>
-              {word}
-            </span>
-          ),
-        )}
-      </span>
-    </span>
   );
 }
 
@@ -115,6 +77,5 @@ export const typingRace: ScreenMinigame = {
   typesAnswers: true,
   hasContent: HAS_CONTENT["typing-race"],
   Screen: RaceScreen,
-  Preview: TypingRacePreview,
   HowTo: TypingRaceHowTo,
 };

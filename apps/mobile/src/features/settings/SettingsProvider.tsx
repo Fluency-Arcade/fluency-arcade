@@ -3,12 +3,17 @@ import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/r
 import type { Difficulty, Direction } from "@fluency-arcade/core/game/types";
 import { createContext, type ReactNode, use, useState } from "react";
 
-import { readSettings, saveSetting } from "./deviceSettings";
-import type { StoredSettings } from "./storedSettings";
+import type { AppArcadeGame } from "@/game/minigames/mobileMinigames";
+
+import { readSettings, saveOwnDifficulty, saveSetting } from "./deviceSettings";
+import { difficultyOf, type StoredSettings } from "./storedSettings";
 
 interface Settings extends StoredSettings {
   choosePack: (packId: string) => void;
-  setDifficulty: (difficulty: Difficulty) => void;
+  /** The difficulty `game` plays at: its own, else the shared one. */
+  difficultyFor: (game: AppArcadeGame) => Difficulty;
+  /** Sets `game`'s own difficulty, from the chip on its ready screen. */
+  setGameDifficulty: (game: AppArcadeGame, difficulty: Difficulty) => void;
   setDirection: (direction: Direction) => void;
   setRaceText: (raceText: RaceText) => void;
   setListeningText: (listeningText: RaceText) => void;
@@ -26,7 +31,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   const [settings, setSettings] = useState(use(stored));
 
   /** Changes one setting on every screen, and remembers it. */
-  const set = <K extends keyof StoredSettings>(
+  const set = <K extends Exclude<keyof StoredSettings, "ownDifficulty">>(
     setting: K,
     value: NonNullable<StoredSettings[K]>,
   ) => {
@@ -39,7 +44,14 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       value={{
         ...settings,
         choosePack: (packId) => set("packId", packId),
-        setDifficulty: (difficulty) => set("difficulty", difficulty),
+        difficultyFor: (game) => difficultyOf(settings, game),
+        setGameDifficulty: (game, difficulty) => {
+          setSettings((s) => ({
+            ...s,
+            ownDifficulty: { ...s.ownDifficulty, [game]: difficulty },
+          }));
+          void saveOwnDifficulty(game, difficulty);
+        },
         setDirection: (direction) => set("direction", direction),
         setRaceText: (raceText) => set("raceText", raceText),
         setListeningText: (listeningText) =>

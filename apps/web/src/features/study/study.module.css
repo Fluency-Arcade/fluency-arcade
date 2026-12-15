@@ -159,7 +159,7 @@
   letter-spacing: 1px;
 }
 
-/* The Single player area's difficulty switch, without its signal bars, as on the board. */
+/* The difficulty switch, without its signal bars, as on the board. */
 .difficulty [aria-hidden="true"] {
   display: none;
 }

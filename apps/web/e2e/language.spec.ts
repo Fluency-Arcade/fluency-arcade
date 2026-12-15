@@ -15,7 +15,7 @@ test("a first visit picks a language, lands on the hub and remembers it", async 
   baseURL,
 }) => {
   const spanish = page.getByRole("radio", { name: /SPANISH/ });
-  const single = page.getByRole("link", { name: new RegExp(en.nav.single) });
+  const arcade = page.getByRole("link", { name: new RegExp(en.nav.arcade) });
 
   await page.goto("/");
   await expect(
@@ -34,7 +34,7 @@ test("a first visit picks a language, lands on the hub and remembers it", async 
   const cookie = (await (await choice).headerValue("set-cookie")) ?? "";
 
   expect(cookie).toContain(`${PACK_COOKIE}=${PACK}`);
-  await expect(single).toBeVisible();
+  await expect(arcade).toBeVisible();
   await expect(page).toHaveURL("/");
 
   // WebKit drops a Secure cookie over http://localhost, where the tests run
@@ -47,13 +47,13 @@ test("a first visit picks a language, lands on the hub and remembers it", async 
 
   // Remembered: the hub again on the next visit, Spanish picked on the language step.
   await page.reload();
-  await expect(single).toBeVisible();
+  await expect(arcade).toBeVisible();
   await page.goto("/language");
   await expect(spanish).toBeChecked();
 
   // Screen readers can jump to the main content: one main landmark each on
-  // the hub, the Single player menu and a legal page.
-  for (const path of ["/", "/play", "/privacy"]) {
+  // the hub, the ARCADE page and a legal page.
+  for (const path of ["/", "/arcade", "/privacy"]) {
     await page.goto(path);
     await expect(page.getByRole("main")).toBeVisible();
   }
@@ -78,7 +78,7 @@ test("a first visit's CONTINUE keeps the language picked at first", async ({
     `${PACK_COOKIE}=ko-en`,
   );
   await expect(
-    page.getByRole("link", { name: new RegExp(en.nav.single) }),
+    page.getByRole("link", { name: new RegExp(en.nav.arcade) }),
   ).toBeVisible();
 });
 

@@ -427,7 +427,7 @@
 
 /* ---------- Desktop: side by side, PROGRESS on the left ---------- */
 
-/* Breakpoint from src/config/layout.ts. */
+/* Breakpoint from the layouts in globals.css. */
 @media (width >= 1200px) {
   .band {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);

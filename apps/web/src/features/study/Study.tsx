@@ -5,8 +5,8 @@ import type { Direction } from "@fluency-arcade/core/game/types";
 import { type ReactNode, useState, useTransition } from "react";
 
 import { useMenuScreen } from "../../components/MenuScreen";
+import { useSoloSettings } from "../arcade/soloSettings";
 import { newDuelId } from "../duel/history";
-import { useSoloSettings } from "../single-player/soloSettings";
 import { FlashcardSession } from "./FlashcardSession";
 import type { StudyShelf } from "./server/data/studyShelf";
 import { Shelf } from "./Shelf";
@@ -17,7 +17,7 @@ import s from "./study.module.css";
 
 /**
  * Study mode's screen: the deck shelf under `bar`, or a flashcard session
- * once STUDY deals one. The difficulty is the Single player area's; the
+ * once STUDY deals one. The difficulty is the shared one; the
  * direction is study mode's own. A session's `id` keys it, so STUDY MORE
  * starts the next one fresh.
  */

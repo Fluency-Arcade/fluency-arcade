@@ -494,11 +494,6 @@
   background: var(--ink);
 }
 
-/* Listening's text switch over START, as far from it as Typing race's. */
-.readyOver {
-  margin-bottom: calc(14px * var(--s));
-}
-
 .ready .startButton {
   --focus-shadow: 6px;
 
@@ -508,6 +503,42 @@
   letter-spacing: calc(4px * var(--s));
 
   --btn-shadow: 6px 6px 0 var(--ink);
+}
+
+/*
+ * START over an arcade game's chips (#823, boards Ar64W1Ready*): high in
+ * the scene's sky, and smaller as the scene gets shorter, so START, the
+ * chips and their hint stay clear of the characters on the ground. A
+ * scene's overlay that is a `ready` size container sets how short it is;
+ * the stack's parent passes on the size step, which the stack can't read
+ * while it sets its own.
+ */
+:has(> .readyChips) {
+  --s-outer: var(--s);
+}
+
+.readyChips {
+  --s: min(var(--s-outer), var(--s-fit, 9));
+
+  gap: calc(16px * var(--s));
+}
+
+@container ready (height < 520px) {
+  .readyChips {
+    --s-fit: 1;
+  }
+}
+
+@container ready (height < 420px) {
+  .readyChips {
+    --s-fit: 0.85;
+  }
+}
+
+@container ready (height < 300px) {
+  .readyChips {
+    --s-fit: 0.8;
+  }
 }
 
 .readyHint {
@@ -1046,6 +1077,14 @@
 
     --btn-shadow: 5px 5px 0 var(--ink);
     --focus-shadow: 5px;
+  }
+
+  /* Over chips, START follows the scene's size step as the chips do. */
+  .ready.readyChips .startButton {
+    min-width: calc(200px * var(--s));
+    min-height: 0;
+    padding: calc(10px * var(--s)) calc(28px * var(--s));
+    font-size: calc(32px * var(--s));
   }
 
   .choiceButton {

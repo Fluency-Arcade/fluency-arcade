@@ -4,7 +4,10 @@ import { levelNudge } from "@fluency-arcade/core/features/level-check/levelCheck
 import { useTranslations } from "next-intl";
 import { useEffect, useId, useState } from "react";
 
-import { useSoloSettings } from "@/features/single-player/soloSettings";
+import {
+  type DifficultyGame,
+  useGameDifficulty,
+} from "@/features/arcade/soloSettings";
 
 import { Button } from "../../components/ui/Button";
 import { levelNudges } from "./levelNudges";
@@ -15,19 +18,22 @@ import s from "./nudge.module.css";
  * TOO EASY? or TOUGH ONE? under a solo game over's result (board
  * Lv59Adjust), in the first games after a level check (#769): each such
  * game over takes one from the count, and offers a move when the game had
- * enough rounds and was easy or tough enough. Moving sets the difficulty;
+ * enough rounds and was easy or tough enough. Moving sets the difficulty of
+ * `game`, the one just played (null for a game with none of its own);
  * STAY just closes it. Never changes anything without a tap.
  */
 export function LevelNudge({
+  game,
   rounds,
   right,
 }: {
+  game: DifficultyGame | null;
   rounds: number;
   right: number;
 }) {
   const t = useTranslations();
 
-  const { difficulty, setDifficulty } = useSoloSettings();
+  const { value: difficulty, set: setDifficulty } = useGameDifficulty(game);
   const left = Number(levelNudges.useValue());
   // The count and difficulty as this game over opened: the game is judged
   // at the difficulty it was played at, and takes one game from the count once.

@@ -1,3 +1,4 @@
+import type { ArcadeGame } from "@fluency-arcade/core/features/arcade/arcadeGames";
 import { gapGuardRules } from "@fluency-arcade/core/game/minigames/gap-guard/gapGuardRounds";
 import { listeningRules } from "@fluency-arcade/core/game/minigames/listening/listeningRounds";
 import { matchingPairsRules } from "@fluency-arcade/core/game/minigames/matching-pairs/matchingPairsRounds";
@@ -14,7 +15,7 @@ import type {
 } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 
-/** The minigames the mobile app plays so far, in the Single player area's order (the web app's). */
+/** The minigames the mobile app plays so far, in the web app's registry order. */
 const MINIGAME_IDS = [
   "word-strike",
   "gap-guard",
@@ -59,7 +60,7 @@ export const isMinigameId = (id: unknown): id is MobileMinigameId =>
   MINIGAME_IDS.some((known) => known === id);
 
 /**
- * The minigames the pack has content for; a card shows only for these.
+ * The minigames the pack has content for: a duel or an ARCADE card opens only these.
  * Listening also needs a voice on the device that `speaks` the language.
  */
 export const minigamesFor = (
@@ -70,17 +71,22 @@ export const minigamesFor = (
     (id) => HAS_CONTENT[id](pack) && (id !== "listening" || speaks),
   );
 
-/** The minigames with a card in the Single player list and in the MINIGAMES door's window, in that order; the rest are played from the Wordbook's practice and the daily. */
-export const SINGLE_PLAYER_GAMES = [
+/** The arcade games the app has (no Ticket office), in the ARCADE list's order (#823). */
+export const APP_ARCADE_GAMES = [
+  "wordbies",
   "typing-race",
   "listening",
-] as const satisfies readonly MobileMinigameId[];
+] as const satisfies readonly ArcadeGame[];
 
-/** The Single player list's cards for the pack: those of its minigames that `minigamesFor` lets it play. */
-export const singlePlayerGamesFor = (
+export type AppArcadeGame = (typeof APP_ARCADE_GAMES)[number];
+
+/**
+ * Whether a game's ARCADE card is dimmed, opening nothing: Listening with
+ * no voice on the device that `speaks` the language, or a minigame the
+ * pack has nothing for. Wordbies plays any pack's words.
+ */
+export const arcadeCardOff = (
+  game: AppArcadeGame,
   pack: LanguagePack,
   speaks: boolean,
-): MobileMinigameId[] =>
-  minigamesFor(pack, speaks).filter((id) =>
-    SINGLE_PLAYER_GAMES.some((game) => game === id),
-  );
+): boolean => game !== "wordbies" && !minigamesFor(pack, speaks).includes(game);

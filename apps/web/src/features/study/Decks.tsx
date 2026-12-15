@@ -8,8 +8,8 @@ import type { Difficulty } from "@fluency-arcade/core/game/types";
 import { useTranslations } from "next-intl";
 
 import { Button } from "../../components/ui/Button";
+import { useSoloSettings } from "../arcade/soloSettings";
 import { DifficultySwitch } from "../settings/SettingsSwitches";
-import { useSoloSettings } from "../single-player/soloSettings";
 import { DeckIcon, LockIcon, PlayIcon } from "./DeckIcons";
 
 import tm from "../../components/title.module.css";
@@ -100,7 +100,7 @@ export function DueDeck({
 
 /**
  * NEW WORDS: the pack's words at the chosen difficulty the account never
- * answered, the Single player area's difficulty switch, and STUDY. It is
+ * answered, the shared difficulty's switch, and STUDY. It is
  * the lit deck when nothing is due (`first`). `counts` is null when the
  * shelf didn't load.
  */

@@ -11,7 +11,8 @@ export const DEFAULT_PACK_ID = "ko-en";
 
 /**
  * Browser storage keys for the settings (ADR 0011): the difficulty and
- * direction the Single player area uses, and whether sound effects play.
+ * direction the arcade games start from (each game then keeps its own
+ * difficulty under `gameSettingKey`, #823), and whether sound effects play.
  */
 export const SETTING_KEYS = {
   difficulty: "word-duel:difficulty",
@@ -213,7 +214,7 @@ export const WORD_MIX = {
   halfFrom: 30,
 } as const;
 
-/** The Single player area's games WORDS FROM applies to: those that draw pack words by difficulty, with WORDS. */
+/** The minigames WORDS FROM applies to: those that draw pack words by difficulty, with WORDS. */
 export const WORD_MIX_MINIGAMES: readonly MinigameId[] = [
   "listening",
   "typing-race",

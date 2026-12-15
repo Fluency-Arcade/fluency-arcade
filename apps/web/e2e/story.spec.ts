@@ -47,7 +47,6 @@ test("A guest plays the first scene at Easy: a line right, a line wrong, then SC
 
   await page.goto("/");
   await expectHydrated(story);
-  await expect(story).toContainText(en.nav.storyLineGuest);
   await story.click();
   await expect(page).toHaveURL("/story");
 

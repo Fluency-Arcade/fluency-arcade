@@ -27,7 +27,8 @@ const BEAT_SRC = "/sounds/beat.wav";
  * the disco floor over REPLAY, SLOWER, the answer box and ENTER, with the
  * drum loop on while a round runs. The floor also holds START and the
  * countdown, and is game over's picture. The answer box stays mounted from
- * round to round, so it keeps focus and a phone keyboard stays open.
+ * the ready screen, where it and the controls are greyed out, to the last
+ * round, so it keeps focus and a phone keyboard stays open.
  */
 export function ListeningPlayArea(props: PlayAreaProps) {
   const { state, onStart, ready, onSubmit } = props;
@@ -39,31 +40,60 @@ export function ListeningPlayArea(props: PlayAreaProps) {
   const { ref: beatRef, setCalling } = useBeatLoop(live, state.fuseMs);
 
   return (
-    <div className={`${d.floor} ${phase === "gameOver" ? d.floorOver : ""}`}>
+    <div
+      className={`${d.floor} ${phase === "gameOver" ? d.floorOver : live ? "" : d.floorReady}`}
+    >
       {/* eslint-disable-next-line jsx-a11y/media-has-caption -- a drum loop: no words to caption. */}
       <audio ref={beatRef} src={BEAT_SRC} loop preload="auto" />
       {live ? (
-        <>
-          <DanceRound key={roundNo} {...props} onCalling={setCalling} />
-          <ListeningAnswer
-            round={round}
-            roundNo={roundNo}
-            phase={phase}
-            outcome={outcome}
-            onSubmit={onSubmit}
-          />
-        </>
+        <DanceRound key={roundNo} {...props} onCalling={setCalling} />
       ) : (
-        <DanceScene
-          state={state}
-          overlay={
-            phase !== "gameOver" && (
-              <DanceOverlay state={state} onStart={onStart} ready={ready} />
-            )
-          }
+        <>
+          <DanceScene
+            state={state}
+            overlay={
+              phase !== "gameOver" && (
+                <DanceOverlay state={state} onStart={onStart} ready={ready} />
+              )
+            }
+          />
+          {phase !== "gameOver" && <ReadyControls state={state} />}
+        </>
+      )}
+      {phase !== "gameOver" && (
+        <ListeningAnswer
+          round={round}
+          roundNo={roundNo}
+          phase={phase}
+          outcome={outcome}
+          onSubmit={onSubmit}
         />
       )}
     </div>
+  );
+}
+
+/** Nothing is said before the first round. */
+const silent = () => undefined;
+
+/**
+ * REPLAY, SLOWER and the note before the first round, greyed out and
+ * disabled under the box, so the strip already holds the round's controls
+ * and nothing moves on START (#823, round 64 way 1).
+ */
+function ReadyControls({ state }: { state: DuelState }) {
+  return (
+    <>
+      <ListeningReplay
+        prompt={state.round.prompt}
+        speaking={false}
+        voiceless={false}
+        live={false}
+        say={silent}
+        saySlower={silent}
+      />
+      <DanceNote state={state} />
+    </>
   );
 }
 
@@ -110,7 +140,7 @@ function DanceRound({
   );
 }
 
-/** Over the floor before the first round: START (with the text switch over it), then 3 · 2 · 1 · GO! */
+/** Over the floor before the first round: START with the game's settings under it, then 3 · 2 · 1 · GO! */
 function DanceOverlay({
   state,
   onStart,
@@ -124,9 +154,12 @@ function DanceOverlay({
 
   if (state.phase === "idle") {
     return (
-      <div className={d.overlay}>
-        {ready}
-        <ReadyStart onStart={onStart} hintClassName={g.sceneHint} />
+      <div className={`${d.overlay} ${d.readyOverlay}`}>
+        <ReadyStart
+          onStart={onStart}
+          hintClassName={g.sceneHint}
+          settings={ready}
+        />
       </div>
     );
   }

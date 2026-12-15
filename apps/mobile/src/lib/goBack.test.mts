@@ -26,14 +26,14 @@ describe("goBack", () => {
   it("goes back to the screen the player came from", () => {
     const r = router(true);
 
-    goBack(r, "/play");
+    goBack(r, "/arcade");
     assert.deepEqual(r.calls, ["back"]);
   });
 
   it("goes to the parent when there is no screen to go back to", () => {
     const r = router(false);
 
-    goBack(r, "/play");
-    assert.deepEqual(r.calls, ["dismissTo /play"]);
+    goBack(r, "/arcade");
+    assert.deepEqual(r.calls, ["dismissTo /arcade"]);
   });
 });

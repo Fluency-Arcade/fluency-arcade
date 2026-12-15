@@ -78,8 +78,7 @@ function Screens() {
         <Stack.Protected guard={signedIn}>
           <Stack.Screen name="index" />
           <Stack.Screen name="language" />
-          <Stack.Screen name="single-player" />
-          <Stack.Screen name="play/index" />
+          <Stack.Screen name="arcade" />
           <Stack.Screen name="play/[minigame]" options={GAME} />
           <Stack.Screen name="wordbies" options={GAME} />
           <Stack.Screen name="daily" options={GAME} />

@@ -5,7 +5,7 @@
  * a column under the heads; a phone puts the small chart on the name line
  * and the figures under it, each with its own label.
  * Pixel rules: 4px borders, square corners, unblurred shadows, no motion.
- * Breakpoints from src/config/layout.ts.
+ * Breakpoints from the layouts in globals.css.
  */
 
 .table {

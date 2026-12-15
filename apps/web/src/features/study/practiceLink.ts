@@ -1,4 +1,7 @@
-import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
+import {
+  type MinigameId,
+  practiceWayOf,
+} from "@fluency-arcade/core/game/minigames/shared/ids";
 import type { PromptKind } from "@fluency-arcade/core/game/types";
 
 /** A way to practise: the prompt kind of a minigame with a direction, or a minigame without one by id. */
@@ -12,13 +15,13 @@ export type Practice = {
 };
 
 /**
- * The practice, handed from the Wordbook or the hub to the Single player area in
+ * The practice, handed from the Wordbook or the hub to the game runner in
  * memory during a client-side navigation, so the practice duel is the first
- * thing shown. Lost on a reload, which shows the Single player menu.
+ * thing shown. Lost on a reload, which shows the game's ready screen.
  */
 let practice: Practice | null = null;
 
-/** Called as a practice link navigates to the Single player area. */
+/** Called as a practice link navigates to the game runner (`practiceHref`). */
 export function startPractice(
   kind: PracticeKind,
   itemIds: readonly string[] | null = null,
@@ -34,3 +37,7 @@ export function takePractice(): Practice | null {
 
   return taken;
 }
+
+/** Where a practice link goes: the game runner, at the way's minigame. */
+export const practiceHref = (kind: PracticeKind): string =>
+  `/play?game=${practiceWayOf(kind).minigame}`;

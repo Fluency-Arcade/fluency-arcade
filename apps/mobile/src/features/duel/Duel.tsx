@@ -6,6 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
 
 import { Screen } from "@/components/Screen";
+import { ListeningChips } from "@/features/arcade/GameChips";
 import { useSettings } from "@/features/settings/SettingsProvider";
 import { minigameName } from "@/game/minigames/minigameName";
 import {
@@ -13,7 +14,6 @@ import {
   type MobileRoundMinigameId,
   phonePromptKinds,
 } from "@/game/minigames/mobileMinigames";
-import { TextSwitch } from "@/game/minigames/shared/TextSwitch";
 import { useSoloDuel } from "@/game/useSoloDuel";
 import { useReduceMotion } from "@/lib/useReduceMotion";
 
@@ -58,10 +58,12 @@ export function Duel({
     ...bestQuery(packId, minigameId),
     enabled,
   });
-  const { listeningText, setListeningText } = useSettings();
-  // Listening's switch shows where the pack has sentences for it; otherwise it plays words.
+  const { listeningText } = useSettings();
+  // Listening plays its chosen text where the pack has sentences for it; otherwise words.
   const offered = minigameId === "listening" && hasListeningSentences(pack);
   const text = offered ? listeningText : "words";
+  // Listening as an arcade game, not a practice duel: its chips on the ready screen.
+  const arcade = minigameId === "listening" && practice == null;
   const kinds = phonePromptKinds(minigameId, direction, text);
   const { data: due } = useQuery({ ...dueQuery(packId, kinds), enabled });
   const { data: missed } = useQuery({ ...missedQuery(packId, kinds), enabled });
@@ -93,15 +95,7 @@ export function Duel({
             onStart={start}
             onSubmit={submit}
             onSpoken={spoken}
-            ready={
-              offered && (
-                <TextSwitch
-                  label={t("listening.textLabel")}
-                  value={text}
-                  onChange={setListeningText}
-                />
-              )
-            }
+            ready={arcade && <ListeningChips pack={pack} />}
           />
         )}
       </DuelFrame>

@@ -1,8 +1,7 @@
 /**
- * Unit tests for which minigames get a card in the Single player list: only
- * the real games, Typing race and Listening, and Listening only where the
- * device can say the language. The practice games stay playable from the
- * Wordbook and the daily, so the app still plays them.
+ * Unit tests for the app's minigames: which an ARCADE card can open (all
+ * three, Listening only where the device can say the language), and that
+ * the practice games stay playable from the Wordbook and the daily.
  *
  *   pnpm test
  */
@@ -12,30 +11,29 @@ import { describe, it } from "node:test";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 
 import {
+  arcadeCardOff,
   minigamesFor,
   phonePromptKinds,
-  singlePlayerGamesFor,
 } from "./mobileMinigames.ts";
 
 const pack = await loadPack("es-en");
 
-describe("singlePlayerGamesFor", () => {
-  it("lists Typing race, then Listening, where the device speaks the language", () => {
-    assert.deepEqual(singlePlayerGamesFor(pack, true), [
-      "typing-race",
-      "listening",
-    ]);
+describe("arcadeCardOff", () => {
+  it("lights every card where the device speaks the language", () => {
+    for (const game of ["wordbies", "typing-race", "listening"] as const) {
+      assert.equal(arcadeCardOff(game, pack, true), false, game);
+    }
   });
 
-  it("leaves Listening out without a voice for the language", () => {
-    assert.deepEqual(singlePlayerGamesFor(pack, false), ["typing-race"]);
+  it("dims Listening without a voice for the language", () => {
+    assert.equal(arcadeCardOff("listening", pack, false), true);
+    assert.equal(arcadeCardOff("typing-race", pack, false), false);
   });
 
-  it("leaves out a game the pack has no content for", () => {
-    assert.deepEqual(
-      singlePlayerGamesFor({ ...pack, words: [], gaps: [] }, true),
-      [],
-    );
+  it("dims a game the pack has no content for", () => {
+    const empty = { ...pack, words: [], gaps: [] };
+
+    assert.equal(arcadeCardOff("typing-race", empty, true), true);
   });
 });
 

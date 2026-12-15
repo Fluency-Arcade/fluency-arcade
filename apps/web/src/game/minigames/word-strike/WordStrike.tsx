@@ -12,12 +12,7 @@ import { askableWords } from "@fluency-arcade/core/packs/index";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 
-import {
-  HowToStep,
-  PreviewFuse,
-  StageProgressVisual,
-} from "@/components/HowToParts";
-import { wordBreakStyle } from "@/components/LangSpan";
+import { HowToStep, StageProgressVisual } from "@/components/HowToParts";
 
 import { type ShowcaseProps, type StripMinigame } from "../../types";
 import { WordStrikeControls } from "./WordStrikeControls";
@@ -43,30 +38,6 @@ function sample(
         answer: langText(base, word.base[0]),
         answerName: base.name,
       };
-}
-
-function WordStrikePreview({ pack, opts }: ShowcaseProps) {
-  const { prompt, answer } = sample(pack, opts);
-
-  return (
-    <span className={tm.preview}>
-      <span
-        className={tm.pvPrompt}
-        lang={prompt.lang}
-        dir={prompt.dir}
-        style={wordBreakStyle(prompt)}
-      >
-        {prompt.text}
-      </span>
-      <span className={tm.pvInput}>
-        <span lang={answer.lang} dir={answer.dir}>
-          {answer.text}
-        </span>
-        <span className={tm.pvCaret} />
-      </span>
-      <PreviewFuse lit={9} />
-    </span>
-  );
 }
 
 function WordStrikeHowTo({ pack, opts }: ShowcaseProps) {
@@ -115,6 +86,5 @@ export const wordStrike: StripMinigame = {
   practiceItems: (pack, missedItemIds) =>
     practiceWords(pack, missedItemIds).map((w) => w.id),
   Controls: WordStrikeControls,
-  Preview: WordStrikePreview,
   HowTo: WordStrikeHowTo,
 };

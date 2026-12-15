@@ -13,8 +13,6 @@ import type { Minigame, ShowcaseProps } from "../../types";
 import { DanceOffResult } from "./DanceOffResult";
 import { ListeningPlayArea } from "./ListeningPlayArea";
 
-import tm from "@/components/title.module.css";
-
 import styles from "./listening.module.css";
 
 /** The sample word as the player types it, in an open box like the duel's. */
@@ -29,17 +27,6 @@ function SampleBox({ pack, className }: ShowcaseProps & { className: string }) {
       style={wordBreakStyle(prompt)}
     >
       {prompt.text}
-    </span>
-  );
-}
-
-function ListeningPreview(props: ShowcaseProps) {
-  return (
-    <span className={tm.preview}>
-      <span className={styles.pvSpeaker}>
-        <ListenIcon saying className={styles.pvSpeakerIcon} />
-      </span>
-      <SampleBox {...props} className={styles.pvBox} />
     </span>
   );
 }
@@ -77,6 +64,5 @@ export const listening: Minigame = {
   PlayArea: ListeningPlayArea,
   // Played as Dance-off on the web (#827).
   arcade: { Result: DanceOffResult },
-  Preview: ListeningPreview,
   HowTo: ListeningHowTo,
 };

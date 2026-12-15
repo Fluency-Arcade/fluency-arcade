@@ -1,12 +1,12 @@
 /**
- * Unit tests for the practice way handed from the Wordbook to the Single player area.
+ * Unit tests for the practice way handed from the Wordbook to the game runner.
  *
  *   pnpm test
  */
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
 
-import { startPractice, takePractice } from "./practiceLink.ts";
+import { practiceHref, startPractice, takePractice } from "./practiceLink.ts";
 
 describe("practice way", () => {
   // The way lives in a module variable: clear what an earlier test left.
@@ -33,5 +33,15 @@ describe("practice way", () => {
   it("carries the filtered items", () => {
     startPractice("gap", ["a", "b"]);
     assert.deepEqual(takePractice(), { kind: "gap", itemIds: ["a", "b"] });
+  });
+});
+
+describe("practiceHref", () => {
+  it("opens the game runner at the way's minigame", () => {
+    assert.equal(practiceHref("gap"), "/play?game=gap-guard");
+  });
+
+  it("opens a minigame named by id at itself", () => {
+    assert.equal(practiceHref("matching-pairs"), "/play?game=matching-pairs");
   });
 });

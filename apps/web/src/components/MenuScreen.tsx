@@ -40,7 +40,7 @@ const MenuScreenContext = createContext<
 /**
  * The chosen pack, its content once loaded, the account and SIGN IN, for
  * every client part of a menu screen (the hub, an area screen, the
- * Wordbook, the Single player area). The screen's layout stays on the
+ * Wordbook, an arcade game's screen). The screen's layout stays on the
  * server and passes its parts as `children`; each client part reads this
  * with `useMenuScreen`. `MenuSignIn` shows the sign-in dialog, which also
  * opens by itself from FORGOT PASSWORD?'s link.

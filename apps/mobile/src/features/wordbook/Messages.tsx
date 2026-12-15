@@ -36,7 +36,7 @@ export function Message({
   );
 }
 
-/** No words yet, under FOCUS TODAY, whose PLAY opens Single player. */
+/** No words yet, under FOCUS TODAY, whose PLAY opens the ARCADE list. */
 export function Empty() {
   const t = useTranslations();
 

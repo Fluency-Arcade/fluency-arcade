@@ -13,7 +13,7 @@ import { seedHistory, WORDS, wrong } from "./history";
 import { expectHydrated } from "./hydration";
 import { t } from "./text";
 
-/** The practice games: off the Single player list, played from practice (ADR 0031). */
+/** The practice games: off the ARCADE page, played from practice (ADR 0031). */
 type PracticeGame =
   | "word-strike"
   | "gap-guard"
@@ -99,7 +99,7 @@ export async function choosePractice(page: Page, game: PracticeGame) {
     .getByRole("dialog", { name: en.practice.chooserTitle })
     .getByRole("link", { name: new RegExp(`^${WAYS[game].name}: `) })
     .click();
-  await expect(page).toHaveURL("/play");
+  await expect(page).toHaveURL(/\/play\?game=/);
   await expect(page.getByRole("button", { name: en.start })).toBeVisible();
 }
 

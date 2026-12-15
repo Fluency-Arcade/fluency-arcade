@@ -1,0 +1,67 @@
+import type { MinigameId } from "../../game/minigames/shared/ids.ts";
+import { speaksLanguage, type VoiceLike } from "../sound/voices.ts";
+
+/**
+ * The games on the ARCADE page (#823), in its order: Wordbies, then the
+ * three minigames played as arcade games. Each is a card of its own, as
+ * equals; the practice games are played from practice, Daily and story
+ * mode instead (ADR 0031).
+ */
+export const ARCADE_GAMES = [
+  "wordbies",
+  "typing-race",
+  "listening",
+  "numbers",
+] as const satisfies readonly ("wordbies" | MinigameId)[];
+
+export type ArcadeGame = (typeof ARCADE_GAMES)[number];
+
+/**
+ * Where a game keeps its own value of a setting every game once shared
+ * (the difficulty, WORDS FROM): the shared key with the game's id after it.
+ */
+export const gameSettingKey = (key: string, game: ArcadeGame): string =>
+  `${key}:${game}`;
+
+/**
+ * A game's value of a setting: its own once the player has changed it
+ * there, else the shared value it starts from (#823).
+ */
+export function ownOrShared<T extends string>(
+  own: string | null,
+  values: readonly T[],
+  shared: T,
+): T {
+  return values.find((v) => v === own) ?? shared;
+}
+
+/** The value a setting's chip steps to: the next one, round from the last to the first. */
+export function nextStep<T>(values: readonly T[], current: T): T {
+  const next = values[(values.indexOf(current) + 1) % values.length];
+
+  return next ?? current;
+}
+
+/** An account's best in a game in a pack, from its best scores there; 0 before its first run. */
+export const arcadeBest = (
+  bests: Readonly<Partial<Record<string, number>>>,
+  game: ArcadeGame,
+): number => bests[game] ?? 0;
+
+/** The games whose prompts are spoken by the device's voice. */
+const SPOKEN: readonly ArcadeGame[] = ["listening", "numbers"];
+
+/**
+ * Whether a game's card is dimmed: it is spoken, and the device's voices
+ * are known (`voices` is null until then) with none for the language.
+ * Until they are known the card stays lit, as almost every device has one.
+ */
+export function voiceless(
+  game: ArcadeGame,
+  voices: readonly VoiceLike[] | null,
+  code: string,
+): boolean {
+  return (
+    SPOKEN.includes(game) && voices != null && !speaksLanguage(voices, code)
+  );
+}

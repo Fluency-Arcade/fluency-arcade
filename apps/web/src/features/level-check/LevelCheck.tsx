@@ -11,7 +11,7 @@ import type { Difficulty } from "@fluency-arcade/core/game/types";
 import { getPackShell, loadPack } from "@fluency-arcade/core/packs/index";
 import { use, useReducer, useTransition } from "react";
 
-import { useSoloSettings } from "@/features/single-player/soloSettings";
+import { setEveryDifficulty } from "@/features/arcade/soloSettings";
 
 import { packVars } from "../../components/packVars";
 import { PortalRoot } from "../../components/ui/PortalRoot";
@@ -27,7 +27,7 @@ import n from "../../components/nav.module.css";
 import styles from "../duel/game.module.css";
 import l from "./level.module.css";
 
-/** Where the check is taken: `/`'s first visit (SKIP), or a retake from the Single player area (BACK). */
+/** Where the check is taken: `/`'s first visit (SKIP), or a retake from a game (BACK goes to the ARCADE page). */
 export type LevelPlace = "first" | "retake";
 
 const WHERE: LevelCheckState = { step: "where" };
@@ -36,7 +36,7 @@ const WHERE: LevelCheckState = { step: "where" };
  * The level check (#769, boards Lv59BDesk and Lv59BPhone): WHERE ARE YOU?,
  * the word bands, the quick check and the result, which sets this
  * browser's difficulty and starts the game over nudges. SKIP or the end
- * set its cookie and open the hub, or the Single player area after a retake.
+ * set its cookie and open the hub, or the ARCADE page after a retake.
  * Suspends until the pack's words have loaded; `madeUp` is the pack's
  * made-up words, read on the server.
  */
@@ -57,7 +57,6 @@ export function LevelCheck({
     WHERE,
   );
   const [leaving, startLeaving] = useTransition();
-  const { setDifficulty } = useSoloSettings();
 
   /** Sets the difficulty found (none on SKIP) and leaves the check. */
   const finish = (difficulty: Difficulty | null) => {
@@ -66,7 +65,7 @@ export function LevelCheck({
     }
 
     if (difficulty) {
-      setDifficulty(difficulty);
+      setEveryDifficulty(difficulty);
       levelNudges.set(String(LEVEL_CHECK.nudgeGames));
     }
 

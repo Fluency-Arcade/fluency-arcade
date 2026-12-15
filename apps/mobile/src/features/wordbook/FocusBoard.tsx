@@ -50,7 +50,7 @@ export function FocusBoard({
         <Text style={boardStyles.text}>{t("wordbook.focus.nothing")}</Text>
         <PixelButton
           label={t("wordbook.play")}
-          onPress={() => router.push("/play")}
+          onPress={() => router.push("/arcade")}
           style={styles.action}
           labelStyle={styles.actionLabel}
         />

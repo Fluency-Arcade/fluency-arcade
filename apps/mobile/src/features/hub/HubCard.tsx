@@ -8,34 +8,35 @@ import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 const CHEVRON_ROWS = ["100", "010", "001", "010", "100"] as const;
 
 /**
- * One of the hub's cards: its icon, its name and one short line, and the
- * chevron, there in every state so the card never changes shape. `light` is
- * SINGLE PLAYER's white card; the others are dark, edged in `edge`, with a
- * shadow in `shadow` (the edge's colour unless it says otherwise). `dim`
- * greys the name (today's daily is done). Without `onPress` the card opens
- * nothing; without a `line` it is a frame still loading, kept from screen
- * readers. `lineLabel` is what screen readers hear in place of `line`, when
- * the line is written short ("next in 5h").
+ * One of the hub's cards: its icon, its name and the chevron, there in
+ * every state so the card never changes shape; no line under the name
+ * (Matt, #823). `badge` is a small pixel label over the card's top edge
+ * (the daily streak's DAY n), out of the card's layout so nothing moves when
+ * it arrives. `light` is ARCADE's white card; the others are dark, edged in
+ * `edge`, with a shadow in `shadow` (the edge's colour unless it says
+ * otherwise). `dim` greys the name (today's daily is done). Without
+ * `onPress` the card opens nothing; `still` is a frame still loading, kept
+ * from screen readers.
  */
 export function HubCard({
   icon,
   name,
-  line,
-  lineLabel,
+  badge,
   edge,
   shadow = edge,
   light = false,
   dim = false,
+  still = false,
   onPress,
 }: {
   icon: ReactNode;
   name: string;
-  line: string | null;
-  lineLabel?: string;
+  badge?: string;
   edge: string;
   shadow?: string;
   light?: boolean;
   dim?: boolean;
+  still?: boolean;
   onPress?: () => void;
 }) {
   const ink = light ? colors.ink : dim ? colors.line : colors.board;
@@ -44,30 +45,32 @@ export function HubCard({
     light && styles.light,
     { borderColor: edge, boxShadow: pixelShadow(8, shadow) },
   ];
-  const label = line == null ? undefined : `${name}. ${lineLabel ?? line}`;
+  const label = badge ? `${name}. ${badge}` : name;
   const parts = (
     <>
       {icon}
-      <View style={styles.text}>
-        <Text style={[styles.name, { color: ink }]}>{name}</Text>
-        <Text
-          numberOfLines={dim ? 1 : undefined}
-          style={[styles.line, light && styles.lightLine]}
-        >
-          {line ?? " "}
-        </Text>
-      </View>
+      <Text style={[styles.name, { color: ink }]}>{name}</Text>
       <PixelArt rows={CHEVRON_ROWS} px={4} color={ink} />
+      {badge && (
+        <Text
+          style={[
+            styles.badge,
+            { borderColor: edge, color: dim ? colors.line : colors.accent },
+          ]}
+        >
+          {badge}
+        </Text>
+      )}
     </>
   );
 
   if (!onPress) {
     return (
       <View
-        accessible={line != null}
-        accessibilityLabel={label}
-        accessibilityElementsHidden={line == null}
-        importantForAccessibility={line == null ? "no-hide-descendants" : "yes"}
+        accessible={!still}
+        accessibilityLabel={still ? undefined : label}
+        accessibilityElementsHidden={still}
+        importantForAccessibility={still ? "no-hide-descendants" : "yes"}
         style={box}
       >
         {parts}
@@ -101,8 +104,23 @@ const styles = StyleSheet.create({
   light: { backgroundColor: colors.board },
   // Pressed in: the card moves onto its shadow.
   pressed: { transform: [{ translateX: 2 }, { translateY: 2 }] },
-  text: { flex: 1, gap: 6 },
-  name: { fontFamily: fonts.pixelBold, fontSize: 22, letterSpacing: 4 },
-  line: { fontFamily: fonts.words, fontSize: 16, color: colors.line },
-  lightLine: { color: colors.ink },
+  name: {
+    flex: 1,
+    fontFamily: fonts.pixelBold,
+    fontSize: 22,
+    letterSpacing: 4,
+  },
+  // The web's DAY n badge: over the card's top edge, near its right corner.
+  badge: {
+    position: "absolute",
+    top: -14,
+    right: 14,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    fontFamily: fonts.pixelBold,
+    fontSize: 12,
+    letterSpacing: 2,
+    backgroundColor: colors.night,
+    borderWidth: 3,
+  },
 });

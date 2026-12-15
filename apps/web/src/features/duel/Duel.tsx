@@ -11,13 +11,13 @@ import type {
 } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
+import type { ReactNode } from "react";
 
 import type { Account } from "@/features/account/useAccount";
 import { stikReaction } from "@/features/coach/stik";
 import { usePrefetchGameOverReads } from "@/features/coach/usePrefetchGameOverReads";
 import { DailyQuizBar } from "@/features/daily/DailyQuizBar";
 import { useDailyStatus } from "@/features/daily/useDailyStatus";
-import { ListeningTextSwitch } from "@/game/minigames/listening/ListeningTextSwitch";
 import { useListeningText } from "@/game/minigames/listening/useListeningText";
 import type { Minigame } from "@/game/types";
 import { type DailyRun, useDuel } from "@/game/useDuel";
@@ -50,6 +50,8 @@ interface DuelProps {
   account: Account;
   /** Opens the sign-in dialog for a guest's coach tip; absent where guests never play (the daily challenge). */
   onOpenSignIn?: () => void;
+  /** An arcade game's settings under START (`ReadyChips`); none in a practice duel or the daily challenge. */
+  settings?: ReactNode;
 }
 
 /**
@@ -69,10 +71,11 @@ export function Duel({
   onMenu,
   account,
   onOpenSignIn,
+  settings,
 }: DuelProps) {
   const t = useTranslations();
 
-  const { offered, text } = useListeningText(minigame.id, pack);
+  const text = useListeningText(minigame.id, pack);
   const opts: MinigameOptions = { direction, difficulty, text, mix };
   const { state, fuseLit, settled, start, submit, spoken } = useDuel(
     pack,
@@ -134,7 +137,7 @@ export function Duel({
           onStart={tip.onStart}
           onSubmit={submit}
           onSpoken={spoken}
-          ready={offered && <ListeningTextSwitch value={text} />}
+          ready={settings}
           onMenu={onMenu}
           onOpenSignIn={onOpenSignIn}
         />

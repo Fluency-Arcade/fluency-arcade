@@ -51,9 +51,7 @@ export function AreaFallback({
   children?: ReactNode;
 }) {
   return (
-    <div
-      className={`${styles.page} ${screen === "single" ? n.singleScale : n.menuScale}`}
-    >
+    <div className={`${styles.page} ${n.menuScale}`}>
       <div
         className={`${n.screen} ${screen === "wordbook" || screen === "progress" ? n.wordbookFrame : ""}`}
       >
