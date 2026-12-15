@@ -4,7 +4,8 @@
     "kind": "word",
     "target": "el agua",
     "base": ["water"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "la-verdad.truth",
@@ -102,7 +103,8 @@
     "kind": "word",
     "target": "el dinero",
     "base": ["money"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "el-mundo.world",
@@ -228,7 +230,8 @@
     "kind": "word",
     "target": "la policía",
     "base": ["police", "police force"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "el-policía.police-officer",
@@ -622,7 +625,8 @@
     "kind": "word",
     "target": "el hospital",
     "base": ["hospital"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "el-fuego.fire",
@@ -650,7 +654,8 @@
     "kind": "word",
     "target": "el café",
     "base": ["coffee", "café"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "el-perro.dog",
@@ -756,7 +761,8 @@
     "kind": "word",
     "target": "el baño",
     "base": ["bathroom", "bath", "toilet", "restroom", "washroom", "loo"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "la-novia.girlfriend",
@@ -812,7 +818,8 @@
     "kind": "word",
     "target": "el hotel",
     "base": ["hotel"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "la-foto.photo",
@@ -856,7 +863,8 @@
     "kind": "word",
     "target": "la tienda",
     "base": ["shop", "store", "tent"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "el-mes.month",
@@ -905,7 +913,8 @@
     "kind": "word",
     "target": "la carta",
     "base": ["menu"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "el-novio.boyfriend",
@@ -975,7 +984,8 @@
     "kind": "word",
     "target": "el tren",
     "base": ["train"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "el-momento.moment",
@@ -2981,7 +2991,8 @@
     "kind": "word",
     "target": "el banco",
     "base": ["bank", "bench"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "el-norte.north",
@@ -2995,14 +3006,16 @@
     "kind": "word",
     "target": "el té",
     "base": ["tea"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "la-llave.key",
     "kind": "word",
     "target": "la llave",
     "base": ["key (for a lock)"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "la-espalda.back",
@@ -3037,7 +3050,8 @@
     "kind": "word",
     "target": "la estación",
     "base": ["station", "season"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "la-estrella.star",
@@ -3065,7 +3079,8 @@
     "kind": "word",
     "target": "la bolsa",
     "base": ["bag"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "el-arte.art",
@@ -3086,7 +3101,8 @@
     "kind": "word",
     "target": "el precio",
     "base": ["price"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "el-río.river",
@@ -3212,14 +3228,16 @@
     "kind": "word",
     "target": "el restaurante",
     "base": ["restaurant"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "la-leche.milk",
     "kind": "word",
     "target": "la leche",
     "base": ["milk"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "el-anillo.ring",
@@ -3289,7 +3307,8 @@
     "kind": "word",
     "target": "el pan",
     "base": ["bread"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "el-hielo.ice",
@@ -3410,7 +3429,8 @@
     "target": "el autobús",
     "targetAlt": ["el bus"],
     "base": ["bus"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "el-huevo.egg",
@@ -3445,7 +3465,8 @@
     "kind": "word",
     "target": "el mercado",
     "base": ["market", "marketplace"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "el-cerdo.pig",
@@ -3586,7 +3607,8 @@
     "kind": "word",
     "target": "la salida",
     "base": ["exit", "way out", "departure"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "la-esperanza.hope",
@@ -3621,7 +3643,8 @@
     "kind": "word",
     "target": "la tarjeta",
     "base": ["card"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "las-vacaciones.holiday",
@@ -3734,7 +3757,8 @@
     "kind": "word",
     "target": "el aeropuerto",
     "base": ["airport"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "el-techo.roof",
@@ -3783,7 +3807,8 @@
     "kind": "word",
     "target": "el mapa",
     "base": ["map"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "el-plato.plate",
@@ -5070,7 +5095,8 @@
     "kind": "word",
     "target": "el taxi",
     "base": ["taxi", "cab"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "la-naturaleza.nature",
@@ -5252,7 +5278,8 @@
     "kind": "word",
     "target": "la escalera",
     "base": ["stairs", "staircase", "ladder", "steps"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "la-sombra.shadow",
@@ -5543,7 +5570,8 @@
     "target": "el billete",
     "targetAlt": ["el boleto"],
     "base": ["ticket (for travel)", "banknote", "bill", "note", "bank note"],
-    "tier": 3
+    "tier": 3,
+    "everyday": true
   },
   {
     "id": "el-conejo.rabbit",
@@ -5571,7 +5599,8 @@
     "kind": "word",
     "target": "el pasaporte",
     "base": ["passport"],
-    "tier": 3
+    "tier": 3,
+    "everyday": true
   },
   {
     "id": "el-plástico.plastic",
@@ -5756,7 +5785,8 @@
     "kind": "word",
     "target": "la toalla",
     "base": ["towel"],
-    "tier": 3
+    "tier": 3,
+    "everyday": true
   },
   {
     "id": "el-vidrio.glass",
@@ -5913,7 +5943,8 @@
     "target": "el ascensor",
     "targetAlt": ["el elevador"],
     "base": ["lift", "elevator"],
-    "tier": 3
+    "tier": 3,
+    "everyday": true
   },
   {
     "id": "el-ala.wing",
@@ -7245,7 +7276,8 @@
     "kind": "word",
     "target": "la cuenta",
     "base": ["bill (in a restaurant)", "check (in a restaurant)", "account"],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "la-prueba.proof",
@@ -7279,7 +7311,8 @@
       "ticket (for a show)",
       "admission ticket"
     ],
-    "tier": 1
+    "tier": 1,
+    "everyday": true
   },
   {
     "id": "el-pescado.fish",
@@ -7352,7 +7385,8 @@
     "target": "la cartera",
     "targetAlt": ["la billetera"],
     "base": ["wallet", "billfold"],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "la-sal.salt",
@@ -7432,7 +7466,8 @@
     "kind": "word",
     "target": "el tenedor",
     "base": ["fork (for eating)"],
-    "tier": 3
+    "tier": 3,
+    "everyday": true
   },
   {
     "id": "la-verdura.vegetable",
@@ -7562,7 +7597,8 @@
     "base": [
       "receipt"
     ],
-    "tier": 2
+    "tier": 2,
+    "everyday": true
   },
   {
     "id": "la-tos.cough",
@@ -7801,5 +7837,53 @@
       "tight (of clothes)"
     ],
     "tier": 3
+  },
+  {
+    "id": "el-efectivo.cash",
+    "kind": "word",
+    "target": "el efectivo",
+    "base": ["cash"],
+    "tier": 2,
+    "everyday": true
+  },
+  {
+    "id": "el-descuento.discount",
+    "kind": "word",
+    "target": "el descuento",
+    "base": ["discount"],
+    "tier": 2,
+    "everyday": true
+  },
+  {
+    "id": "la-farmacia.pharmacy",
+    "kind": "word",
+    "target": "la farmacia",
+    "base": ["pharmacy", "chemist"],
+    "tier": 1,
+    "everyday": true
+  },
+  {
+    "id": "el-supermercado.supermarket",
+    "kind": "word",
+    "target": "el supermercado",
+    "base": ["supermarket"],
+    "tier": 1,
+    "everyday": true
+  },
+  {
+    "id": "la-cuchara.spoon",
+    "kind": "word",
+    "target": "la cuchara",
+    "base": ["spoon"],
+    "tier": 2,
+    "everyday": true
+  },
+  {
+    "id": "el-metro.underground",
+    "kind": "word",
+    "target": "el metro",
+    "base": ["underground (train)", "subway", "metro"],
+    "tier": 2,
+    "everyday": true
   }
 ]
