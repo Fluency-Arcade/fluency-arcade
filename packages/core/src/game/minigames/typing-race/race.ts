@@ -44,6 +44,8 @@ export interface RaceState {
   startedAt: number;
   /** The account's best WPM; null for a guest and while it loads. */
   best: number | null;
+  /** The account's best when this run started (Avalanche run's pace); null for a guest or a first run. */
+  bestAtStart: number | null;
   newBest: boolean;
 }
 
@@ -69,6 +71,7 @@ export function initialRace(): RaceState {
     wordStartedAt: null,
     startedAt: 0,
     best: null,
+    bestAtStart: null,
     newBest: false,
   };
 }
@@ -152,6 +155,7 @@ export function raceReducer(state: RaceState, action: RaceAction): RaceState {
         pieces: action.pieces,
         words: wordsOf(action.pieces, 0),
         startedAt: action.at,
+        bestAtStart: state.best,
       };
 
     case "deal":

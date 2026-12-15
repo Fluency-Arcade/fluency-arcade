@@ -209,6 +209,20 @@ describe("the scores", () => {
     assert.equal(play(2).newBest, false);
     assert.equal(play(null).newBest, false);
   });
+
+  it("keep the best the run started with, after a new best too", () => {
+    const state = run(
+      initialRace(),
+      { type: "loadBest", best: 1 },
+      { type: "countdown" },
+      { type: "start", pieces: WORDS, at: 1000 },
+      type("사과 학교 ", 1500),
+      { type: "timeUp" },
+    );
+
+    assert.equal(state.best, 2);
+    assert.equal(state.bestAtStart, 1);
+  });
 });
 
 describe("the round log", () => {
