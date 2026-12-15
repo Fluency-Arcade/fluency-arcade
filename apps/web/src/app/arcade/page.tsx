@@ -4,6 +4,7 @@ import { Suspense } from "react";
 
 import { ScreenProvider } from "@/components/ScreenAccount";
 import { AreaFallback } from "@/components/ScreenFallbacks";
+import { Skeleton } from "@/components/Skeleton";
 import { siteCopy } from "@/config/site";
 import { ArcadeCards } from "@/features/arcade/ArcadeCards";
 import { AreaScreen } from "@/features/hub/AreaScreen";
@@ -22,12 +23,23 @@ export default function ArcadePage() {
     <Suspense
       fallback={
         <AreaFallback screen="arcade">
-          <ArcadeCards />
+          <ArcadeSkeleton />
         </AreaFallback>
       }
     >
       <Area />
     </Suspense>
+  );
+}
+
+/** The cards as they paint before the account is read: inert, with no BEST (docs/standards.md section 3). */
+async function ArcadeSkeleton() {
+  const t = await getTranslations();
+
+  return (
+    <Skeleton status={t("nav.loading")}>
+      <ArcadeCards />
+    </Skeleton>
   );
 }
 
