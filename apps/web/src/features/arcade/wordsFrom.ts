@@ -54,6 +54,8 @@ export interface WordsFromState {
   set: (step: WordsFrom) => void;
   /** What a game's word mix is drawn from; undefined while loading or when the read failed, so the game draws the tier list. */
   mix: WordMixChoice | undefined;
+  /** The Wordbook is still being read: START waits for it, or a quick START would ignore WORDS FROM. */
+  waiting: boolean;
 }
 
 /**
@@ -74,7 +76,7 @@ export function useWordsFrom(
   const ownStored = own.useValue();
   const shared = sharedSetting.useValue();
   const stored = ownStored === "unset" ? shared : ownStored;
-  const { data } = useQuery({
+  const { data, isPending } = useQuery({
     ...wordbookQuery(packId),
     enabled: signedIn,
   });
@@ -93,5 +95,6 @@ export function useWordsFrom(
       own.set(String(step));
     },
     mix: book ? { book, wordsFrom: value } : undefined,
+    waiting: isPending,
   };
 }

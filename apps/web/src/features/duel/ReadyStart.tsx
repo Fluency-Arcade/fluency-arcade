@@ -1,9 +1,23 @@
 import { useTranslations } from "next-intl";
-import { type ReactNode, useEffect, useEffectEvent, useRef } from "react";
+import {
+  createContext,
+  type ReactNode,
+  use,
+  useEffect,
+  useEffectEvent,
+  useRef,
+} from "react";
 
 import { Button } from "../../components/ui/Button";
 
 import styles from "./game.module.css";
+
+/**
+ * True while START must wait: an account's game whose word mix draws on
+ * the Wordbook, before the Wordbook is read (WORDS FROM, #771). START shows
+ * but can't be pressed, by click or by Enter.
+ */
+export const StartHeld = createContext(false);
 
 /**
  * The ready screen: one START button, pressed by click, Enter or Space,
@@ -21,13 +35,23 @@ export function ReadyStart({
   settings?: ReactNode;
 }) {
   const t = useTranslations();
+  const held = use(StartHeld);
 
   const ref = useRef<HTMLButtonElement>(null);
-  const startFromEffect = useEffectEvent(onStart);
+  const startFromEffect = useEffectEvent(() => {
+    if (!held) {
+      onStart();
+    }
+  });
+
+  // START takes focus as it shows, and again once it stops waiting.
+  useEffect(() => {
+    if (!held) {
+      ref.current?.focus({ preventScroll: true });
+    }
+  }, [held]);
 
   useEffect(() => {
-    ref.current?.focus({ preventScroll: true });
-
     // Enter also works when focus has wandered off the button.
     const onKey = (e: globalThis.KeyboardEvent) => {
       if (e.key !== "Enter" || e.repeat) {
@@ -56,6 +80,7 @@ export function ReadyStart({
         ref={ref}
         variant="primary"
         className={`${styles.goldButton} ${styles.startButton}`}
+        disabled={held}
         onClick={onStart}
       >
         {t("start")}

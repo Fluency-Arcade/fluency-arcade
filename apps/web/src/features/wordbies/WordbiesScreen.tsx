@@ -16,6 +16,7 @@ import { packVars } from "../../components/packVars";
 import { useScreenAccount } from "../../components/ScreenAccount";
 import { PortalRoot } from "../../components/ui/PortalRoot";
 import { WordbiesChips } from "../arcade/GameChips";
+import { StartHeld } from "../duel/ReadyStart";
 import { useChosenPack } from "../language/ChosenPack";
 import { Wordbies } from "./Wordbies";
 
@@ -43,16 +44,18 @@ export function WordbiesScreen() {
       className={styles.page}
       style={{ ...packVars(shell), ...viewportVars(visible) }}
     >
-      <Wordbies
-        pack={pack}
-        difficulty={difficulty}
-        direction={direction}
-        mix={wordsFrom?.mix}
-        // An account with no run yet has a best of 0, as in a duel.
-        best={bests && wordbiesBest(bests)}
-        onMenu={() => router.push("/arcade")}
-        settings={<WordbiesChips pack={pack} signedIn={user != null} />}
-      />
+      <StartHeld value={wordsFrom?.waiting ?? false}>
+        <Wordbies
+          pack={pack}
+          difficulty={difficulty}
+          direction={direction}
+          mix={wordsFrom?.mix}
+          // An account with no run yet has a best of 0, as in a duel.
+          best={bests && wordbiesBest(bests)}
+          onMenu={() => router.push("/arcade")}
+          settings={<WordbiesChips pack={pack} signedIn={user != null} />}
+        />
+      </StartHeld>
     </PortalRoot>
   );
 }

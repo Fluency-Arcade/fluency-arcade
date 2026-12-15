@@ -73,3 +73,30 @@ signedIn(
     );
   },
 );
+
+signedIn(
+  "START waits for the Wordbook, so a quick START keeps WORDS FROM",
+  async ({ page, signedIn: player }) => {
+    await seedHistory(player.id, [
+      { daysAgo: 1, rounds: WORDS.slice(0, 40).map(right) },
+    ]);
+    let release = () => {};
+    const held = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+
+    await page.route("**/api/packs/*/wordbook", async (route) => {
+      await held;
+      await route.continue();
+    });
+    await openRace(page);
+    const start = page.getByRole("button", { name: en.start });
+
+    await expect(start).toBeDisabled();
+    release();
+    await expect(start).toBeEnabled();
+    await expect(wordsFrom(page)).toHaveAccessibleName(
+      chipName(en.wordsFrom.label, en.wordsFrom.steps.half),
+    );
+  },
+);

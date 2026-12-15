@@ -24,6 +24,7 @@ import {
 import { packVars } from "../../components/packVars";
 import { PortalRoot } from "../../components/ui/PortalRoot";
 import { Duel } from "../duel/Duel";
+import { StartHeld } from "../duel/ReadyStart";
 import { DanceChips, RaceChips, TicketChips } from "./GameChips";
 import { useSoloView } from "./useSoloView";
 import { usesWordMix, useWordsFrom, type WordMixGame } from "./wordsFrom";
@@ -102,6 +103,7 @@ function SoloView({
   const visible = useViewportHeight();
   const { run, practice } = useSoloView(pack, direction, missed);
   const mix = usesWordMix(game) ? wordsFrom?.mix : undefined;
+  const held = usesWordMix(game) && (wordsFrom?.waiting ?? false);
   const toArcade = () => router.push("/arcade");
   const settings =
     practice == null && gameSettings(game, pack, account.user != null);
@@ -111,32 +113,34 @@ function SoloView({
       className={styles.page}
       style={{ ...packVars(shell), ...viewportVars(visible) }}
     >
-      {isRoundMinigame(minigame) ? (
-        <Duel
-          key={`${game}-${String(run)}`}
-          pack={pack}
-          minigame={minigame}
-          direction={practice?.direction ?? direction}
-          difficulty={difficulty}
-          mix={mix}
-          practice={practice?.itemIds ?? null}
-          onMenu={toArcade}
-          account={account}
-          onOpenSignIn={openSignIn}
-          settings={settings}
-        />
-      ) : (
-        <minigame.Screen
-          key={`${game}-${String(run)}`}
-          pack={pack}
-          difficulty={difficulty}
-          mix={mix}
-          account={account}
-          onMenu={toArcade}
-          onOpenSignIn={openSignIn}
-          settings={settings}
-        />
-      )}
+      <StartHeld value={held}>
+        {isRoundMinigame(minigame) ? (
+          <Duel
+            key={`${game}-${String(run)}`}
+            pack={pack}
+            minigame={minigame}
+            direction={practice?.direction ?? direction}
+            difficulty={difficulty}
+            mix={mix}
+            practice={practice?.itemIds ?? null}
+            onMenu={toArcade}
+            account={account}
+            onOpenSignIn={openSignIn}
+            settings={settings}
+          />
+        ) : (
+          <minigame.Screen
+            key={`${game}-${String(run)}`}
+            pack={pack}
+            difficulty={difficulty}
+            mix={mix}
+            account={account}
+            onMenu={toArcade}
+            onOpenSignIn={openSignIn}
+            settings={settings}
+          />
+        )}
+      </StartHeld>
       <MenuSignIn />
     </PortalRoot>
   );
