@@ -609,6 +609,21 @@ test.describe("Avalanche run in Korean", () => {
       .locator("[lang='ko']");
     const input = page.getByRole("textbox", { name: en.race.inputLabel });
 
+    // A seeded draw, so a failure replays with the same words (a constant
+    // Math.random stalls the draw). The replay covers double finals across
+    // syllables, vowels typed as two keys and finals the next syllable takes.
+    await page.addInitScript(() => {
+      let seed = 10;
+
+      Math.random = () => {
+        seed = (seed + 0x6d2b79f5) | 0;
+        let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    });
     await startDuel(page, en.modes["typing-race"]);
     await page.getByRole("button", { name: en.keyboardTip.done }).click();
     await expect(text).toBeVisible();
