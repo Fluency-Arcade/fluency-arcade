@@ -28,7 +28,7 @@ import {
   band,
   fastForwardTo,
   hearts,
-  openCard,
+  openGame,
   playToGameOver,
   stageBar,
   startAgain,
@@ -43,34 +43,9 @@ import { t } from "./fixtures/text";
 /**
  * Each solo minigame from START to game over: one right answer, one wrong
  * one, the fuse running out on the hearts left, then START again. The games
- * on the Single player list are played as a guest; the practice games, off
- * the list, as a practice duel from the hub's practice chooser (ADR 0031).
+ * on the ARCADE page are played as a guest; the practice games, off it, as
+ * a practice duel from the hub's practice chooser (ADR 0031).
  */
-
-test("the Single player list holds only Typing race, Listening and Numbers", async ({
-  page,
-  isMobile,
-}) => {
-  test.skip(isMobile, "The desktop side column lists every card at once.");
-  const card = (name: string) =>
-    page.getByRole("button", { name: name.toUpperCase(), exact: true });
-
-  await page.goto("/play");
-
-  for (const id of ["typing-race", "listening", "numbers"] as const) {
-    await expect(card(en.modes[id])).toBeVisible();
-  }
-
-  for (const id of [
-    "word-strike",
-    "gap-guard",
-    "multiple-choice",
-    "sentence-building",
-    "matching-pairs",
-  ] as const) {
-    await expect(card(en.modes[id])).toHaveCount(0);
-  }
-});
 
 /** The round's prompt: the first paragraph on the board. */
 const prompt = (page: Page) =>
@@ -237,7 +212,7 @@ test("Listening's SENTENCES says a sentence, again slower, and is remembered", a
   await page.addInitScript(() => {
     Math.random = () => 0.019;
   });
-  await openCard(page, en.modes.listening, en.title.play);
+  await openGame(page, en.modes.listening);
   await expectHydrated(sentences);
   await sentences.click();
   await page.getByRole("button", { name: en.start }).click();
@@ -266,10 +241,10 @@ test("Listening's SENTENCES says a sentence, again slower, and is remembered", a
   await finish(page);
 
   // Remembered in this browser: a fresh visit opens Listening on SENTENCES.
-  await openCard(page, en.modes.listening, en.title.play);
+  await openGame(page, en.modes.listening);
   await expect(sentences).toBeChecked();
   // Typing race's switch is its own: still WORDS.
-  await openCard(page, en.modes["typing-race"], en.title.play);
+  await openGame(page, en.modes["typing-race"]);
   await expect(
     page
       .getByRole("radiogroup", { name: en.race.textLabel })
@@ -549,7 +524,7 @@ test("Avalanche run: the snow catches a player who stops, and the slope gets ste
   const caught = (n: number) =>
     page.getByRole("img", { name: t("race.caughtAria", { n }) });
 
-  await openCard(page, en.modes["typing-race"], en.title.play);
+  await openGame(page, en.modes["typing-race"]);
   await expectHydrated(start);
   // Paused before START, the run starts at a moment the test knows. The ready
   // screen runs no clock, so pausing a minute ahead jumps over nothing, and no

@@ -10,14 +10,14 @@ import { expectHydrated } from "./fixtures/hydration";
 import { test as signedIn } from "./fixtures/signedIn";
 import { t } from "./fixtures/text";
 
-/** The hub's SINGLE PLAYER, to the doors page. */
-async function toDoors(page: Page) {
-  const single = page.getByRole("link", { name: new RegExp(en.nav.single) });
+/** The hub's ARCADE, to the ARCADE page. */
+async function toArcade(page: Page) {
+  const arcade = page.getByRole("link", { name: new RegExp(en.nav.arcade) });
 
   await page.goto("/");
-  await expectHydrated(single);
-  await single.click();
-  await expect(page).toHaveURL("/single-player");
+  await expectHydrated(arcade);
+  await arcade.click();
+  await expect(page).toHaveURL("/arcade");
 }
 
 /** The graveyard's Wordbies: walking, just knocked out and just through. */
@@ -49,7 +49,7 @@ async function startRun(page: Page) {
 test("Doors to Wordbies: a knockout, then game over with what got through and what was knocked out", async ({
   page,
 }) => {
-  await toDoors(page);
+  await toArcade(page);
   await page.getByRole("link", { name: new RegExp(en.wordbies.name) }).click();
   await expect(page).toHaveURL("/wordbies");
 
@@ -96,22 +96,6 @@ test("Doors to Wordbies: a knockout, then game over with what got through and wh
     .getByText(t("wordbies.knockedOut", { n: 1 }))
     .click();
   await expect(row).toBeVisible();
-});
-
-test("MINIGAMES opens the minigames area, whose BACK returns to the doors", async ({
-  page,
-}) => {
-  await toDoors(page);
-  await page
-    .getByRole("link", { name: new RegExp(en.singlePlayer.minigames) })
-    .click();
-  await expect(page).toHaveURL("/play");
-
-  const back = page.getByRole("link", { name: en.nav.backAria, exact: true });
-
-  await expectHydrated(back);
-  await back.click();
-  await expect(page).toHaveURL("/single-player");
 });
 
 test("Wordbies: letters fill in from half the walk, a knockout then scores 0, and one that reaches Stik shows its answer", async ({

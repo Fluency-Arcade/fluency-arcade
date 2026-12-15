@@ -30,7 +30,7 @@ for (const pack of listPacks()) {
     await choice;
     await expect(page).toHaveURL("/");
     await expect(
-      page.getByRole("link", { name: new RegExp(en.nav.single) }),
+      page.getByRole("link", { name: new RegExp(en.nav.arcade) }),
     ).toBeVisible();
   });
 }

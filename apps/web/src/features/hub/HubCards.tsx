@@ -54,10 +54,10 @@ export async function HubCards({
         <StoryHubCardWaiting icon={storyIcon} />
       )}
       <HubCard
-        href="/single-player"
-        className={n.cardSingle}
-        name={t("nav.single")}
-        line={t("nav.singleLine")}
+        href="/arcade"
+        className={n.cardArcade}
+        name={t("nav.arcade")}
+        line={t("nav.arcadeLine")}
         icon={
           <svg
             viewBox="0 0 8 8"

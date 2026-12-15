@@ -4,6 +4,10 @@ import {
   WORDS_FROM,
 } from "@fluency-arcade/core/config/game";
 import {
+  type ArcadeGame,
+  gameSettingKey,
+} from "@fluency-arcade/core/features/arcade/arcadeGames";
+import {
   firstWordsFrom,
   recallOrder,
 } from "@fluency-arcade/core/game/minigames/shared/wordMix";
@@ -18,8 +22,24 @@ import { storedSetting } from "../../lib/storedSetting";
 /** WORDS FROM as stored: a step's percent, or `unset` until the player first moves it. */
 const STORED = ["unset", ...WORDS_FROM.map(String)];
 
-/** WORDS FROM, kept in this browser (ADR 0011) for every game it applies to. */
-const wordsFromSetting = storedSetting(SETTING_KEYS.wordsFrom, STORED, "unset");
+/** WORDS FROM as every game shared it before #823, kept in this browser (ADR 0011): where a game's own starts from. */
+const sharedSetting = storedSetting(SETTING_KEYS.wordsFrom, STORED, "unset");
+
+/** The games that draw a word mix: Wordbies and those in `WORD_MIX_MINIGAMES`. */
+export type WordMixGame = Extract<
+  ArcadeGame,
+  "wordbies" | "typing-race" | "listening"
+>;
+
+const ownSetting = (game: WordMixGame) =>
+  storedSetting(gameSettingKey(SETTING_KEYS.wordsFrom, game), STORED, "unset");
+
+/** Each game's own WORDS FROM (#823), `unset` until the player first changes it there. */
+const OWN = {
+  wordbies: ownSetting("wordbies"),
+  "typing-race": ownSetting("typing-race"),
+  listening: ownSetting("listening"),
+} satisfies Record<WordMixGame, unknown>;
 
 const stepOf = (stored: string): WordsFrom | undefined =>
   WORDS_FROM.find((step) => String(step) === stored);
@@ -32,25 +52,29 @@ export const usesWordMix = (minigameId: string): boolean =>
 export interface WordsFromState {
   value: WordsFrom;
   set: (step: WordsFrom) => void;
-  /** The Wordbook is still loading: PLAY waits for it. */
-  waiting: boolean;
   /** What a game's word mix is drawn from; undefined while loading or when the read failed, so the game draws the tier list. */
   mix: WordMixChoice | undefined;
 }
 
 /**
- * WORDS FROM for the Single player area, with the account's Wordbook read
- * through TanStack Query as the area opens. Before the player first moves
- * it, it follows the Wordbook's size (`firstWordsFrom`), ALL NEW while that
- * is loading. Null for a guest, who has no Wordbook.
+ * A game's WORDS FROM, with the account's Wordbook read through TanStack
+ * Query as the game opens. Until the player first changes it on that
+ * game's ready screen it is the value every game shared, and before that
+ * was ever moved it follows the Wordbook's size (`firstWordsFrom`), ALL
+ * NEW while that is loading. Null for a guest, who has no Wordbook.
  */
 export function useWordsFrom(
+  game: WordMixGame | null,
   packId: string,
   content: LanguagePack | null,
   signedIn: boolean,
 ): WordsFromState | null {
-  const stored = wordsFromSetting.useValue();
-  const { data, isPending } = useQuery({
+  // A practice duel's game has none of its own: it reads and sets the shared value.
+  const own = game ? OWN[game] : sharedSetting;
+  const ownStored = own.useValue();
+  const shared = sharedSetting.useValue();
+  const stored = ownStored === "unset" ? shared : ownStored;
+  const { data } = useQuery({
     ...wordbookQuery(packId),
     enabled: signedIn,
   });
@@ -65,8 +89,9 @@ export function useWordsFrom(
 
   return {
     value,
-    set: (step) => wordsFromSetting.set(String(step)),
-    waiting: isPending,
+    set: (step) => {
+      own.set(String(step));
+    },
     mix: book ? { book, wordsFrom: value } : undefined,
   };
 }

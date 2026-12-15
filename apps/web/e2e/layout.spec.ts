@@ -40,33 +40,9 @@ const scrollsSideways = (page: Page) =>
 const hubCoach = (page: Page) =>
   page.getByRole("status").filter({ hasText: en.coach.guest }).locator("..");
 
-/**
- * Makes a card in the Single player carousel the active one, as a tap on its
- * edge would, again until it takes, since a tap before hydration does
- * nothing; then waits for the carousel to stop.
- */
-async function chooseCard(page: Page, name: string) {
-  const card = page.getByRole("region", { name });
-
-  await expect(async () => {
-    if (!(await card.isVisible())) {
-      await page
-        .getByRole("button", { name: t("title.choose", { name }) })
-        .dispatchEvent("click", undefined, { timeout: 1000 });
-    }
-
-    await expect(card).toBeVisible({ timeout: 1000 });
-  }).toPass();
-  await expectCardStill(card);
-
-  return card;
-}
-
-/** Starts a Ticket office duel from Single player, the answer input ready. */
+/** Starts a Ticket office duel from its ready screen, the answer input ready. */
 async function startNumbers(page: Page) {
-  const card = await chooseCard(page, en.modes.numbers);
-
-  await card.getByRole("button", { name: en.title.play }).click();
+  await page.goto("/play?game=numbers");
   await page.getByRole("button", { name: en.start }).click();
   await expect(page.getByRole("textbox")).toBeEditable();
 }
@@ -134,7 +110,6 @@ test("a phone's corner menu turns sound off, and a duel's sound button shows it"
   // The menu stays open, showing the change.
   await expect(sound).not.toBeChecked();
 
-  await page.goto("/play");
   await startNumbers(page);
   await expect(soundButton).toHaveAttribute("aria-pressed", "false");
   await soundButton.click();
@@ -142,7 +117,6 @@ test("a phone's corner menu turns sound off, and a duel's sound button shows it"
 });
 
 test("a duel's answer box fits above the phone keyboard", async ({ page }) => {
-  await page.goto("/play");
   await startNumbers(page);
   await moveViewport(page, KEYBOARD_UP);
   await expectAboveKeyboard(page, page.getByRole("textbox"));
@@ -153,7 +127,6 @@ test("A duel stays put when Safari bounces with no keyboard", async ({
 }) => {
   const modeBar = page.getByRole("button", { name: en.menuAria }).locator("..");
 
-  await page.goto("/play");
   await startNumbers(page);
 
   await expect(modeBar).toBeVisible();
@@ -230,37 +203,8 @@ test("Wordbies' close word tags stay apart and in the scene above the phone keyb
     .toBe(true);
 });
 
-/**
- * Waits for the carousel to stop sliding to `card`: no transform transition
- * left on the card or the track around it. It slides in steps
- * (steps() in CSS), so Playwright can take it as still between two steps and
- * press PLAY there; the next step moves PLAY off the pointer before the
- * release, and the press never plays (#433).
- */
-async function expectCardStill(card: Locator) {
-  await expect
-    .poll(() =>
-      card.evaluate(
-        (el) =>
-          document
-            .getAnimations()
-            .filter(
-              (a) =>
-                a instanceof CSSTransition &&
-                a.transitionProperty === "transform" &&
-                a.effect instanceof KeyframeEffect &&
-                a.effect.target?.contains(el) === true,
-            ).length,
-      ),
-    )
-    .toBe(0);
-}
-
 test("Typing race's text fits above the phone keyboard", async ({ page }) => {
-  await page.goto("/play");
-  const card = await chooseCard(page, en.modes["typing-race"]);
-
-  await card.getByRole("button", { name: en.title.play }).click();
+  await page.goto("/play?game=typing-race");
   await page.getByRole("button", { name: en.start }).click();
   await page.getByRole("button", { name: en.keyboardTip.done }).click();
   await expect(
@@ -323,15 +267,15 @@ signedIn(
   },
 );
 
-test("the hub shows Stik's strip and SINGLE PLAYER on the first screen", async ({
+test("the hub shows Stik's strip and ARCADE on the first screen", async ({
   page,
 }) => {
   await page.goto("/");
   const coach = hubCoach(page);
-  const single = page.getByRole("link", { name: en.nav.single });
+  const arcade = page.getByRole("link", { name: en.nav.arcade });
 
   await expect(coach).toBeInViewport({ ratio: 1 });
-  await expect(single).toBeInViewport({ ratio: 1 });
+  await expect(arcade).toBeInViewport({ ratio: 1 });
 });
 
 test("Stik's SIGN IN on the hub's strip opens sign-in", async ({ page }) => {
@@ -350,7 +294,6 @@ const noTicket = t("numbers.noTicket", { n: RULES.startHearts });
 
 /** Loses a Ticket office duel with a wrong answer for each heart, up to game over. */
 async function loseNumbers(page: Page) {
-  await page.goto("/play");
   await startNumbers(page);
   const input = page.getByRole("textbox");
 
@@ -398,12 +341,12 @@ test("Stik's strip at game over keeps the review list in place, and its SIGN IN 
 
 test("no screen scrolls sideways", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("link", { name: en.nav.single })).toBeVisible();
+  await expect(page.getByRole("link", { name: en.nav.arcade })).toBeVisible();
   expect(await scrollsSideways(page)).toBe(false);
 
-  await page.goto("/play");
+  await page.goto("/arcade");
   await expect(
-    page.getByRole("region", { name: en.modes["typing-race"] }),
+    page.getByRole("link", { name: new RegExp(en.modes["typing-race"], "i") }),
   ).toBeVisible();
   expect(await scrollsSideways(page)).toBe(false);
 

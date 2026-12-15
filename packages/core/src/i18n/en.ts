@@ -121,7 +121,7 @@ export const en = {
     keepChecking:
       "Your first 5 games keep checking. Take it again any time with FIND MY LEVEL by the difficulty.",
     start: "START PLAYING",
-    /** The Single player area's link to take the check again. */
+    /** The link to take the check again. */
     findMyLevel: "FIND MY LEVEL",
   },
   /** A solo game over's offer to move the difficulty, in the games after a level check (board Lv59Adjust). */
@@ -350,10 +350,12 @@ export const en = {
     backAria: "Back",
     /** The hub's cards, one per area. */
     areasLabel: "Areas",
-    single: "SINGLE PLAYER",
-    /** The Single player area's page title. */
-    singleTitle: "Single player",
-    singleLine: "Play solo",
+    arcade: "ARCADE",
+    /** The ARCADE page's title. */
+    arcadeTitle: "Arcade",
+    arcadeLine: "Four games",
+    /** The mobile app's ARCADE card's line: it has no Ticket office yet. */
+    arcadeLineApp: "Three games",
     /** The DAILY card's line for a guest, whose card is locked. */
     guestLine: "Sign in to play",
     study: "STUDY",
@@ -370,27 +372,54 @@ export const en = {
     /** A page's skeleton, for screen readers while the page loads. */
     loading: "LOADING…",
   },
-  /** The Single player doors page (`/single-player`, #595): a door to Wordbies and one to the minigames. */
-  singlePlayer: {
-    modesLabel: "Single player modes",
-    wordbiesLine: "Knock out the word monsters before they reach Stik.",
-    wordbiesAction: "PLAY",
-    minigames: "MINIGAMES",
-    minigamesLine: "Avalanche run, Dance-off and more, one at a time.",
-    /** The mobile app's MINIGAMES line, whose list holds only these two; the web moves onto it in #767. */
-    minigamesLineApp: "Typing race and Listening, one at a time.",
-    minigamesAction: "CHOOSE",
-    /** Under the account's best Wordbies score in the current pack. */
+  /** The ARCADE page (`/arcade`, #823, round 64 option B): every game as an equal card. */
+  arcadePage: {
+    listLabel: "Arcade games",
+    /** Each card's line, by game. */
+    lines: {
+      wordbies: "Knock out the word monsters before they reach Stik.",
+      "typing-race": "Type fast to keep Stik ahead of the snow.",
+      listening: "Type what Boom calls before the beat reaches Stik.",
+      numbers: "Type the times, dates and fares travellers ask for.",
+    },
+    /** The line of a spoken game's card when the device has no voice for the language; the card is dimmed. */
+    noVoice: "No {language} voice on this device.",
     best: "BEST",
-    /** The word on the tag of the Wordbie walking in the WORDBIES door's scene. */
-    sceneWord: "grave",
+    bestWpm: "BEST WPM",
+    play: "PLAY",
+    /** Under the cards on a desktop. */
+    keys: "<k>1–4</k> open a game · <k>← →</k> move · <k>ENTER</k> opens it. Its settings are on its ready screen, next to START.",
+    /** The mobile app's line under its cards. */
+    keysApp: "Each game's settings are on its ready screen, next to START.",
+  },
+  /** A game's settings on its ready screen (#823, round 64 look E): one chip per setting under START. */
+  readyChips: {
+    label: "Settings",
+    /** A chip's name for screen readers: the setting, its value, and that a press changes it. */
+    chipAria: "{label}: {value}. Press to change.",
+    /** The chip that opens HOW TO PLAY. */
+    howToAria: "How to play",
+    /** Under the chips on a desktop; `n` is how many chips have a number key. */
+    hint: "TAP A CHIP OR PRESS 1–{n} · ENTER STARTS",
+    /** Under the chips on a phone. */
+    hintTouch: "TAP A CHIP TO CHANGE IT",
+    /** Wordbies' direction chip: the base and target codes, from → to. */
+    direction: "{from} → {to}",
+    directionLabel: "Direction",
+    wordsFromSteps: {
+      allNew: "ALL NEW",
+      quarter: "25%",
+      half: "HALF",
+      threeQuarters: "75%",
+      allWordbook: "ALL WORDBOOK",
+    },
   },
   /** Wordbies (#595): word monsters walk at Stik; type their words' translations to knock them out. */
   wordbies: {
     /** The page title. */
     title: "Wordbies",
     name: "WORDBIES",
-    backAria: "Back to Single player",
+    backAria: "Back to Arcade",
     wave: "WAVE {n}",
     /** The band as a wave sets off: how many it sends. */
     waveLine: "{n} WORDBIES · FASTER",
@@ -1313,8 +1342,8 @@ export const en = {
     homeTitle: "{game} · Vocabulary duels in {languages}",
     homeDescription:
       "{game} is a free pixel-art duel for vocabulary practice in {languages}. Right answers break the rival's hearts. No sign-up needed.",
-    playDescription:
-      "Play {typingRace} against the clock, or type the words you hear in {listening}, at {difficulties} difficulty levels.",
+    arcadeDescription:
+      "{wordbies}, {typingRace}, {listening} and {numbers}: four arcade games for your vocabulary, at {difficulties} difficulty levels.",
     privacyDescription:
       "What {game} keeps about you, why, who processes it, and how to delete your account and its data.",
     learnTitle: "Learn {language} vocabulary with arcade word games",

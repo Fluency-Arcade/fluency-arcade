@@ -12,7 +12,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useId } from "react";
 
-import { startPractice } from "@/features/study/practiceLink";
+import { practiceHref, startPractice } from "@/features/study/practiceLink";
 
 import { Button } from "../../components/ui/Button";
 import { useBook } from "./useBook";
@@ -111,7 +111,7 @@ function Practise({
 
   return (
     <Link
-      href="/play"
+      href={practiceHref(focusPractice(pick.kind))}
       onNavigate={() => startPractice(focusPractice(pick.kind), pick.itemIds)}
       className={`${w.gold} ${b.practise}`}
       aria-label={t("wordbook.focus.practiseDueAria", {

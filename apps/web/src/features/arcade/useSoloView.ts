@@ -5,31 +5,26 @@ import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useRouter } from "next/navigation";
 import { useLayoutEffect, useReducer, useState } from "react";
 
-import { takeShownMinigame } from "@/features/single-player/minigameLink";
-import { soloView } from "@/features/single-player/soloView";
+import { soloView } from "@/features/arcade/soloView";
 import { takePractice } from "@/features/study/practiceLink";
-import { getMinigame, MINIGAMES, practicePool } from "@/game/minigames";
+import { getMinigame, practicePool } from "@/game/minigames";
 
 /**
- * The solo screen's view (menu or duel) and the ways to change it: play a
- * minigame, go back to the menu, or land on a practice link (FOCUS TODAY's
- * PRACTISE or the hub tip's chooser) or
- * a hub tip's minigame.
- * `direction` is the saved way a practice link falls back to; `missed` is
- * the account's missed items, read with the page, that a practice deals.
+ * The game runner's view (the game's run, or a practice duel): it lands on
+ * a practice link (FOCUS TODAY's PRACTISE or the hub tip's chooser) as a
+ * practice duel. `direction` is the saved way a practice link falls back
+ * to; `missed` is the account's missed items, read with the page, that a
+ * practice deals.
  */
 export function useSoloView(
-  pack: LanguagePack | null,
+  pack: LanguagePack,
   direction: Direction,
   missed: MissedLists | null,
 ) {
-  const [view, dispatch] = useReducer(soloView, {
-    minigameId: MINIGAMES[0].id,
-    duel: null,
-  });
+  const [view, dispatch] = useReducer(soloView, { run: 0 });
 
   // The page is kept (hidden) between visits. Coming back by a link (not
-  // back or forward) never shows a practice duel from an earlier visit.
+  // back or forward) shows the game's ready screen afresh.
   const { bfcacheId } = useRouter();
   const [visit, setVisit] = useState(bfcacheId);
 
@@ -41,21 +36,9 @@ export function useSoloView(
   // Arriving from a Wordbook practice link: that way's duel, set to practise,
   // before the first paint. A layout effect rather than state set up on mount,
   // because it must run each time the kept page is shown; the state it sets
-  // renders before the browser paints, so the menu never shows. Only accounts
-  // see practice links.
+  // renders before the browser paints, so the plain game never shows. Only
+  // accounts see practice links.
   useLayoutEffect(() => {
-    // Arriving from a hub tip: the menu, at its minigame's card.
-    const shown = takeShownMinigame();
-
-    if (shown) {
-      dispatch({ type: "show", minigameId: shown });
-    }
-
-    // Nothing is taken before the pack's content is there; this runs again when it lands.
-    if (!pack) {
-      return;
-    }
-
     const taken = takePractice();
     const found = taken && practiceWayOf(taken.kind);
     const minigame = found && getMinigame(found.minigame);
@@ -67,8 +50,7 @@ export function useSoloView(
     const way = found.direction ?? direction;
 
     dispatch({
-      type: "play",
-      minigameId: minigame.id,
+      type: "practice",
       practice: {
         direction: way,
         // The Wordbook's focus items exactly, or every missed item of this way.
@@ -79,15 +61,5 @@ export function useSoloView(
     });
   }, [pack, direction, missed]);
 
-  const play = (id: string) => {
-    // Not before the pack's content is there: it says whether this minigame
-    // has anything to ask.
-    if (!pack || !getMinigame(id).hasContent(pack)) {
-      return;
-    }
-
-    dispatch({ type: "play", minigameId: id });
-  };
-
-  return { view, play, toMenu: () => dispatch({ type: "menu" }) };
+  return view;
 }

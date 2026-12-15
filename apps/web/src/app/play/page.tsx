@@ -1,43 +1,64 @@
+import { isMinigameId } from "@fluency-arcade/core/game/modeName";
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
 import { ScreenProvider } from "@/components/ScreenAccount";
-import { AreaFallback } from "@/components/ScreenFallbacks";
-import { siteCopy } from "@/config/site";
-import { SinglePlayerScreen } from "@/features/single-player/SingleArea";
-import { SingleSkeleton } from "@/features/single-player/SingleSkeleton";
+import { SoloScreen } from "@/features/arcade/SoloScreen";
+import { DuelSkeleton } from "@/features/duel/DuelSkeleton";
 import { loadChosenMissedLists } from "@/features/study/server/data/missed";
-import { indexedMetadata } from "@/lib/seo";
 import { loadScreen } from "@/server/data/screen";
 
+import styles from "@/features/duel/game.module.css";
+
+/** A game's run, like Wordbies': not indexed; the ARCADE page is. */
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();
 
-  return indexedMetadata(await siteCopy(), "/play", t("nav.singleTitle"));
+  return { title: t("nav.arcadeTitle"), robots: { index: false } };
 }
 
-/** The shell is static; the screen streams in once the chosen pack and the account are read (ADR 0011). */
-export default function PlayPage() {
+/**
+ * The game runner (#823): `?game=` names the game, opened at its ready
+ * screen from its ARCADE card or by a practice link. The shell is static;
+ * the game streams in once the chosen pack and the account are read (ADR
+ * 0011). `/play` with no game goes to the ARCADE page (`next.config.ts`).
+ */
+export default function PlayPage({ searchParams }: PageProps<"/play">) {
   return (
-    <Suspense
-      fallback={
-        <AreaFallback screen="single">
-          <SingleSkeleton />
-        </AreaFallback>
-      }
-    >
-      <Area />
+    <Suspense fallback={<Fallback />}>
+      <Game searchParams={searchParams} />
     </Suspense>
   );
 }
 
+/** The static shell's skeleton of a game's frame. */
+async function Fallback() {
+  const t = await getTranslations();
+
+  return (
+    <div className={styles.page}>
+      <DuelSkeleton t={t} plate={t("nav.arcade")} />
+    </div>
+  );
+}
+
 /**
- * The Single player area, the account's missed items read alongside the
- * account so they arrive together: a practice duel from
- * the Wordbook deals the missed items from its first START.
+ * The game, the account's missed items read alongside the account so they
+ * arrive together: a practice duel from the Wordbook deals the missed
+ * items from its first START. A game this app doesn't have goes to the
+ * ARCADE page.
  */
-async function Area() {
+async function Game({
+  searchParams,
+}: Pick<PageProps<"/play">, "searchParams">) {
+  const { game } = await searchParams;
+
+  if (typeof game !== "string" || !isMinigameId(game)) {
+    redirect("/arcade");
+  }
+
   const [screen, missed] = await Promise.all([
     loadScreen(),
     loadChosenMissedLists(),
@@ -45,7 +66,7 @@ async function Area() {
 
   return (
     <ScreenProvider {...screen}>
-      <SinglePlayerScreen missed={missed} />
+      <SoloScreen game={game} missed={missed} />
     </ScreenProvider>
   );
 }

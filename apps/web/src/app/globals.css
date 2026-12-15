@@ -42,15 +42,10 @@
 
   /* Size step (--s) and heart pixel size (--px); see the media queries below.
      These steps are the duel's; the menu screens swap
-     in --s-menu (`.menuScale` in nav.module.css), the Single player area
-     --s-single (`.singleScale`). */
+     in --s-menu (`.menuScale` in nav.module.css). */
   --s: 1;
   --px: 5px;
   --s-menu: 1;
-
-  /* The Single player area's step: the menu step, but one step smaller on a
-     desktop (board LayoutSet: 1.1 instead of 1.25 at 1440×900). */
-  --s-single: 1;
 }
 
 @media (width <= 520px) {
@@ -100,28 +95,24 @@
 @media (600px <= width < 1200px) and (orientation: portrait) {
   :root {
     --s-menu: 1.15;
-    --s-single: 1.15;
   }
 }
 
 @media (width >= 1200px) and (height >= 760px) {
   :root {
     --s-menu: 1.25;
-    --s-single: 1.1;
   }
 }
 
 @media (width >= 1600px) and (height >= 1040px) {
   :root {
     --s-menu: 1.5;
-    --s-single: 1.25;
   }
 }
 
 @media (width >= 2200px) and (height >= 1300px) {
   :root {
     --s-menu: 1.8;
-    --s-single: 1.5;
   }
 }
 

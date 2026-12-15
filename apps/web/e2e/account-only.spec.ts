@@ -48,7 +48,7 @@ test("a guest's DAILY card is locked, and M opens nothing", async ({
 test("old Multiplayer, Versus and Arena links land on the hub (#766)", async ({
   page,
 }) => {
-  const single = page.getByRole("link", { name: new RegExp(en.nav.single) });
+  const arcade = page.getByRole("link", { name: new RegExp(en.nav.arcade) });
 
   for (const path of [
     "/multiplayer",
@@ -59,17 +59,17 @@ test("old Multiplayer, Versus and Arena links land on the hub (#766)", async ({
   ]) {
     await page.goto(path);
     await expect(page).toHaveURL("/");
-    await expect(single).toBeVisible();
+    await expect(arcade).toBeVisible();
   }
 });
 
-test("an old leaderboard link lands on Single player (#767)", async ({
+test("an old leaderboard link lands on the ARCADE page (#767, #823)", async ({
   page,
 }) => {
   await page.goto("/leaderboard");
-  await expect(page).toHaveURL("/play");
+  await expect(page).toHaveURL("/arcade");
   await expect(
-    page.getByRole("region", { name: en.modes["typing-race"] }),
+    page.getByRole("link", { name: new RegExp(en.modes["typing-race"], "i") }),
   ).toBeVisible();
 });
 

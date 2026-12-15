@@ -5,7 +5,7 @@ import words from "@fluency-arcade/core/packs/ko-en/words.json";
 import { type BrowserContext, expect, type Page } from "@playwright/test";
 
 import { LEVEL_CHECK_COOKIE } from "../src/features/level-check/levelCheckCookie";
-import { fastForwardTo, openCardFromHub } from "./fixtures/duel";
+import { fastForwardTo, openGameFromHub } from "./fixtures/duel";
 import { expectHydrated } from "./fixtures/hydration";
 import { test } from "./fixtures/signedIn";
 import { t } from "./fixtures/text";
@@ -17,7 +17,7 @@ import { t } from "./fixtures/text";
 test.use({ guestPack: "ko-en", voiceLang: "ko-KR", seenLevelCheck: false });
 
 const hubLink = (page: Page) =>
-  page.getByRole("link", { name: new RegExp(en.nav.single) });
+  page.getByRole("link", { name: new RegExp(en.nav.arcade) });
 
 const bandWords = (page: Page, n: number) =>
   page.getByRole("group", { name: t("levelCheck.bandWords", { n }) });
@@ -253,7 +253,7 @@ test("A Typing race all right after the check asks TOO EASY?, and MOVE UP sets t
   await expect(hubLink(page)).toBeVisible();
   await keepCookie(context, baseURL);
 
-  await openCardFromHub(page, en.modes["typing-race"], en.title.play);
+  await openGameFromHub(page, en.modes["typing-race"]);
   await page.getByRole("button", { name: en.start }).click();
   // Korean has a keyboard of its own: its one-time tip comes first, and
   // GOT IT starts the race.

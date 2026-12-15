@@ -5,8 +5,8 @@ import type { Direction } from "@fluency-arcade/core/game/types";
 import { type ReactNode, useState, useTransition } from "react";
 
 import { useMenuScreen } from "../../components/MenuScreen";
+import { useSoloSettings } from "../arcade/soloSettings";
 import { newDuelId } from "../duel/history";
-import { useSoloSettings } from "../single-player/soloSettings";
 import { FlashcardSession } from "./FlashcardSession";
 import type { StudyShelf } from "./server/data/studyShelf";
 import { Shelf } from "./Shelf";

@@ -63,17 +63,12 @@ export function RaceGameOver({
         onStart={onStart}
         title={t("race.timesUp")}
         result={
-          <>
-            {t("race.result", { wpm, accuracy })}
-            <span
-              className={`${r.verdict} ${caught > 0 ? r.caughtVerdict : ""}`}
-            >
-              {caught > 0 ? t("race.caught", { n: caught }) : t("race.gotAway")}
-            </span>
-            {state.newBest && (
-              <span className={go.newBest}>{t("newBest")}</span>
-            )}
-          </>
+          <RaceResult
+            wpm={wpm}
+            accuracy={accuracy}
+            caught={caught}
+            newBest={state.newBest}
+          />
         }
         detail={
           <span className={r.overWords}>
@@ -87,6 +82,7 @@ export function RaceGameOver({
         }
         nudge={
           <LevelNudge
+            game="typing-race"
             rounds={rounds.length}
             right={rounds.filter((r) => r.right).length}
           />
@@ -107,6 +103,31 @@ export function RaceGameOver({
         }
         review={misses.length > 0 && <RaceReview misses={misses} pack={pack} />}
       />
+    </>
+  );
+}
+
+/** The run's WPM and accuracy, GOT AWAY or CAUGHT ×n, and NEW BEST. */
+function RaceResult({
+  wpm,
+  accuracy,
+  caught,
+  newBest,
+}: {
+  wpm: number;
+  accuracy: number;
+  caught: number;
+  newBest: boolean;
+}) {
+  const t = useTranslations();
+
+  return (
+    <>
+      {t("race.result", { wpm, accuracy })}
+      <span className={`${r.verdict} ${caught > 0 ? r.caughtVerdict : ""}`}>
+        {caught > 0 ? t("race.caught", { n: caught }) : t("race.gotAway")}
+      </span>
+      {newBest && <span className={go.newBest}>{t("newBest")}</span>}
     </>
   );
 }

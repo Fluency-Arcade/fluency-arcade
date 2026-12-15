@@ -6,130 +6,30 @@ import { expectHydrated } from "./hydration";
 import { t } from "./text";
 
 /**
- * Waits for the carousel to stop sliding to `card`. It slides in CSS steps, so
- * Playwright can take it as still between two steps and press PLAY there,
- * and the next step moves PLAY away before the release (#433).
+ * Opens a game from the hub as a player does: ARCADE, then the game's card
+ * on the ARCADE page, up to its ready screen's START.
  */
-async function expectStill(page: Page, name: string) {
-  const card = page.getByRole("region", { name });
-
-  await expect
-    .poll(() =>
-      card.evaluate(
-        (el) =>
-          document
-            .getAnimations()
-            .filter(
-              (a) =>
-                a instanceof CSSTransition &&
-                a.transitionProperty === "transform" &&
-                a.effect instanceof KeyframeEffect &&
-                a.effect.target?.contains(el) === true,
-            ).length,
-      ),
-    )
-    .toBe(0);
-}
-
-/**
- * Brings the card named `name` to the front of Single player. A desktop picks it from the
- * list. A phone moves the carousel on until the card is in front: players
- * swipe, and its previous and next buttons are there for screen readers, so
- * they are pressed from the keyboard.
- */
-async function bringToFront(page: Page, name: string, choose: Locator) {
-  const card = page.getByRole("region", { name });
-  const next = page.getByRole("button", { name: en.title.next });
-  const pager = page.getByRole("img", {
-    name: new RegExp(t("title.pageOf", { n: "\\d+", total: "\\d+" })),
-  });
-
-  if (await card.isVisible()) {
-    return;
-  }
-
-  if (!(await next.isVisible())) {
-    await expectHydrated(choose);
-    await choose.click();
-
-    return;
-  }
-
-  // A card before the one in front peeks in from the left.
-  const before = ((await choose.boundingBox())?.x ?? 0) < 0;
-  const step = before
-    ? page.getByRole("button", { name: en.title.previous })
-    : next;
-
-  await expectHydrated(step);
-  // The pager's last number is how many cards there are: never more presses.
-  const total = Number(
-    /(\d+)\D*$/.exec((await pager.getAttribute("aria-label")) ?? "")?.[1],
-  );
-
-  for (let pressed = 0; !(await card.isVisible()); pressed++) {
-    if (!(pressed < total)) {
-      throw new Error(`No card on the carousel is named "${name}"`);
-    }
-
-    const at = (await pager.getAttribute("aria-label")) ?? "";
-
-    await step.press("Enter");
-    await expect(pager).not.toHaveAttribute("aria-label", at);
-  }
-}
-
-/**
- * Opens a minigame's card in the minigames area and presses its button, up
- * to the duel's START, from the
- * hub through the Single player doors page, as a player gets there.
- */
-export async function openCard(page: Page, name: string, button: string) {
+export async function openGame(page: Page, name: string) {
   await page.goto("/");
-  await openCardFromHub(page, name, button);
+  await openGameFromHub(page, name);
 }
 
-/** `openCard` from the hub already on screen, so the browser's router keeps the pages it holds. */
-export async function openCardFromHub(
-  page: Page,
-  name: string,
-  button: string,
-) {
-  const card = page.getByRole("region", { name });
-  const single = page.getByRole("link", { name: new RegExp(en.nav.single) });
-  const choose = page
-    .getByRole("button", { name: t("title.choose", { name }) })
-    .or(page.getByRole("button", { name: name.toUpperCase(), exact: true }));
-  const press = card
-    .getByRole("button", { name: button })
-    .or(card.getByRole("link", { name: button }));
+/** `openGame` from the hub already on screen, so the browser's router keeps the pages it holds. */
+export async function openGameFromHub(page: Page, name: string) {
+  const arcade = page.getByRole("link", { name: new RegExp(en.nav.arcade) });
+  const card = page.getByRole("link", { name: new RegExp(name, "i") });
 
-  const minigames = page.getByRole("link", {
-    name: new RegExp(en.singlePlayer.minigames),
-  });
-
-  await expectHydrated(single);
-  await single.click();
-  await expect(page).toHaveURL("/single-player");
-  await expectHydrated(minigames);
-  await minigames.click();
-  await expect(page).toHaveURL("/play");
-  // The skeleton has the cards' names but not the carousel's NEXT, so a phone
-  // would read it as the desktop list: wait for the page to replace it.
-  await expect(
-    page.getByRole("status").filter({ hasText: en.nav.loading }),
-  ).toHaveCount(0);
-  await expect(card.or(choose).first()).toBeVisible();
-  await bringToFront(page, name, choose);
-  await expect(card).toBeVisible();
-  await expectStill(page, name);
-  await expectHydrated(press);
-  await press.click();
+  await expectHydrated(arcade);
+  await arcade.click();
+  await expect(page).toHaveURL("/arcade");
+  await expectHydrated(card);
+  await card.click();
+  await expect(page.getByRole("button", { name: en.start })).toBeVisible();
 }
 
 /** Opens a minigame and starts a duel, up to its first round. */
 export async function startDuel(page: Page, name: string) {
-  await openCard(page, name, en.title.play);
+  await openGame(page, name);
   await page.getByRole("button", { name: en.start }).click();
 }
 

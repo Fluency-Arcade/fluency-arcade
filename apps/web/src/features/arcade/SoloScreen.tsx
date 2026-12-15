@@ -1,0 +1,116 @@
+"use client";
+
+import type { MissedLists } from "@fluency-arcade/core/features/study/missedLists";
+import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
+import { loadPack } from "@fluency-arcade/core/packs/index";
+import { useRouter } from "next/navigation";
+import { use } from "react";
+
+import {
+  type DifficultyGame,
+  useGameDifficulty,
+  useSoloSettings,
+} from "@/features/arcade/soloSettings";
+import { getMinigame } from "@/game/minigames";
+import { isRoundMinigame } from "@/game/types";
+import { useViewportHeight, viewportVars } from "@/lib/useViewportHeight";
+
+import {
+  MenuScreenProvider,
+  MenuSignIn,
+  useMenuScreen,
+} from "../../components/MenuScreen";
+import { packVars } from "../../components/packVars";
+import { PortalRoot } from "../../components/ui/PortalRoot";
+import { Duel } from "../duel/Duel";
+import { useSoloView } from "./useSoloView";
+import { usesWordMix, useWordsFrom, type WordMixGame } from "./wordsFrom";
+
+import styles from "../duel/game.module.css";
+
+/**
+ * The arcade minigames with a difficulty and WORDS FROM of their own (#823);
+ * null for any other (a practice duel's, Ticket office's), which reads the
+ * shared ones.
+ */
+const ownSettingsGame = (
+  id: MinigameId,
+): (DifficultyGame & WordMixGame) | null =>
+  id === "typing-race" || id === "listening" ? id : null;
+
+/**
+ * The game runner at `/play?game=` (#823): the chosen pack's game, opened
+ * at its ready screen from its ARCADE card, or a practice duel from the
+ * Wordbook's and the hub's practice links. BACK goes to the ARCADE page.
+ * It suspends until the pack's words arrive, inside the page's Suspense.
+ */
+export function SoloScreen(props: {
+  game: MinigameId;
+  /** The account's missed items, read with the page so a practice duel has them before START; null for a guest. */
+  missed: MissedLists | null;
+}) {
+  return (
+    <MenuScreenProvider>
+      <SoloView {...props} />
+    </MenuScreenProvider>
+  );
+}
+
+function SoloView({
+  game,
+  missed,
+}: {
+  game: MinigameId;
+  missed: MissedLists | null;
+}) {
+  const router = useRouter();
+  const { pack: shell, account, openSignIn } = useMenuScreen();
+  const pack = use(loadPack(shell.meta.id));
+  const minigame = getMinigame(game);
+  const difficulty = useGameDifficulty(ownSettingsGame(game)).value;
+  const { direction } = useSoloSettings();
+  const wordsFrom = useWordsFrom(
+    ownSettingsGame(game),
+    shell.meta.id,
+    pack,
+    account.user != null,
+  );
+  // The duel fits the visible height, so a phone keyboard doesn't push it off screen.
+  const visible = useViewportHeight();
+  const { run, practice } = useSoloView(pack, direction, missed);
+  const mix = usesWordMix(game) ? wordsFrom?.mix : undefined;
+  const toArcade = () => router.push("/arcade");
+
+  return (
+    <PortalRoot
+      className={styles.page}
+      style={{ ...packVars(shell), ...viewportVars(visible) }}
+    >
+      {isRoundMinigame(minigame) ? (
+        <Duel
+          key={`${game}-${String(run)}`}
+          pack={pack}
+          minigame={minigame}
+          direction={practice?.direction ?? direction}
+          difficulty={difficulty}
+          mix={mix}
+          practice={practice?.itemIds ?? null}
+          onMenu={toArcade}
+          account={account}
+          onOpenSignIn={openSignIn}
+        />
+      ) : (
+        <minigame.Screen
+          key={`${game}-${String(run)}`}
+          pack={pack}
+          difficulty={difficulty}
+          mix={mix}
+          account={account}
+          onMenu={toArcade}
+          onOpenSignIn={openSignIn}
+        />
+      )}
+      <MenuSignIn />
+    </PortalRoot>
+  );
+}

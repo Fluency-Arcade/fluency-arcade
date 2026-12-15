@@ -35,7 +35,7 @@ async function Retake() {
   const packId = shownPackId(screen.packId);
 
   if (!screen.account.user || !hasMadeUp(packId)) {
-    redirect("/play");
+    redirect("/arcade");
   }
 
   return (

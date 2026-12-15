@@ -1,0 +1,47 @@
+"use client";
+
+import { ARCADE_GAMES } from "@fluency-arcade/core/features/arcade/arcadeGames";
+import { useRouter } from "next/navigation";
+import { type ComponentProps, useEffect, useEffectEvent } from "react";
+
+import { keyOwnedElsewhere, numberKey } from "@/lib/keys";
+
+import { ArrowNav } from "../../components/ArrowNav";
+import { arcadeHref } from "./arcadeHref";
+import { useArcadeVoice } from "./useArcadeVoice";
+
+/**
+ * The ARCADE page's list of cards: the arrow keys move between them, Enter
+ * opens one, and 1 to 4 open the game with that number, unless its card
+ * is dimmed for want of a voice.
+ */
+export function ArcadeNav(props: ComponentProps<"nav">) {
+  const router = useRouter();
+  const { off } = useArcadeVoice();
+  const openFromEffect = useEffectEvent((n: number) => {
+    const game = ARCADE_GAMES[n - 1];
+
+    if (!off(game)) {
+      router.push(arcadeHref(game));
+    }
+  });
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const n = numberKey(e, ARCADE_GAMES.length);
+
+      if (n === undefined || keyOwnedElsewhere(e)) {
+        return;
+      }
+
+      e.preventDefault();
+      openFromEffect(n);
+    };
+
+    window.addEventListener("keydown", onKey);
+
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  return <ArrowNav {...props} />;
+}

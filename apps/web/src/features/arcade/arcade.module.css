@@ -1,0 +1,205 @@
+/*
+ * The ARCADE page (#823, round 64 option B, boards Ar64BDesk and Ar64BPhone):
+ * four equal cards in a row on a desktop, a column on a phone, each with its
+ * game's art from the card sheet (public/brand/arcade/cards.png: four
+ * 128×72 art-pixel pictures side by side).
+ */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(28px * var(--s));
+  margin-top: calc(48px * var(--s));
+}
+
+.card {
+  --edge: #5a4f78;
+  --card-shadow: #1b1630;
+  --focus-shadow: calc(10px * var(--s));
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: calc(12px * var(--s));
+  min-width: 0;
+  padding: calc(18px * var(--s));
+  color: var(--board);
+  text-decoration: none;
+  background: #332c4e;
+  border: 4px solid var(--edge);
+  box-shadow: calc(10px * var(--s)) calc(10px * var(--s)) 0 var(--card-shadow);
+}
+
+.card:hover,
+.card:focus-visible {
+  --edge: var(--accent);
+  --card-shadow: #b8941b;
+}
+
+.off {
+  opacity: 0.55;
+}
+
+.key {
+  position: absolute;
+  top: calc(-14px * var(--s));
+  left: calc(-14px * var(--s));
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: calc(30px * var(--s));
+  height: calc(30px * var(--s));
+  font-size: calc(14px * var(--s));
+  font-weight: 700;
+  color: var(--line);
+  background: var(--night);
+  border: 3px solid #5a4f78;
+}
+
+.card:hover .key,
+.card:focus-visible .key {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.art {
+  width: 100%;
+  aspect-ratio: 128 / 72;
+  outline: 4px solid var(--night);
+  image-rendering: pixelated;
+  background: url("/brand/arcade/cards.png") no-repeat;
+  background-size: 400% 100%;
+}
+
+.artWordbies {
+  background-position: 0 0;
+}
+
+.artAvalanche {
+  background-position: calc(100% / 3) 0;
+}
+
+.artDance {
+  background-position: calc(200% / 3) 0;
+}
+
+.artTicket {
+  background-position: 100% 0;
+}
+
+.name {
+  margin-top: calc(6px * var(--s));
+  font-size: calc(18px * var(--s));
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.line {
+  min-height: 2.7em;
+  font-family: var(--font-words);
+  font-size: calc(16px * var(--s));
+  line-height: 1.35;
+  color: var(--line);
+}
+
+.foot {
+  display: flex;
+  gap: calc(10px * var(--s));
+  align-items: center;
+  justify-content: space-between;
+  min-height: calc(36px * var(--s));
+  margin-top: auto;
+}
+
+.best {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.best b {
+  font-size: calc(20px * var(--s));
+  letter-spacing: 2px;
+}
+
+.best small {
+  margin-top: 3px;
+  font-size: calc(11px * var(--s));
+  color: var(--line);
+  letter-spacing: 2px;
+}
+
+.play {
+  display: flex;
+  gap: calc(10px * var(--s));
+  align-items: center;
+  font-size: calc(18px * var(--s));
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 2px;
+}
+
+.chevron {
+  width: calc(8px * var(--s));
+  height: calc(14px * var(--s));
+  transform: scaleX(-1);
+}
+
+.settings {
+  align-self: flex-start;
+  min-height: calc(26px * var(--s));
+  padding: calc(4px * var(--s)) calc(8px * var(--s));
+  font-size: calc(12px * var(--s));
+  color: var(--line);
+  letter-spacing: 1px;
+  border: 2px solid #5a4f78;
+}
+
+.settingsEmpty {
+  visibility: hidden;
+}
+
+.keys {
+  margin: calc(48px * var(--s)) 0 0;
+  font-family: var(--font-words);
+  font-size: calc(16px * var(--s));
+  color: var(--line);
+  text-align: center;
+}
+
+.keys b {
+  font-family: var(--font-pixel), sans-serif;
+  color: var(--accent);
+  letter-spacing: 1px;
+}
+
+/* A phone and a portrait tablet: one card under another, no keys. */
+@media (width < 600px), (width < 1200px) and (orientation: portrait) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(18px * var(--s));
+    margin-top: calc(24px * var(--s));
+  }
+
+  .card {
+    padding: calc(12px * var(--s));
+    border-width: 3px;
+    box-shadow: calc(6px * var(--s)) calc(6px * var(--s)) 0 var(--card-shadow);
+  }
+
+  .key,
+  .keys {
+    display: none;
+  }
+
+  .name {
+    font-size: calc(20px * var(--s));
+  }
+
+  .line {
+    min-height: 0;
+    font-size: calc(15px * var(--s));
+  }
+}

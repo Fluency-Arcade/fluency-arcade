@@ -8,8 +8,8 @@ import type { Difficulty } from "@fluency-arcade/core/game/types";
 import { useTranslations } from "next-intl";
 
 import { Button } from "../../components/ui/Button";
+import { useSoloSettings } from "../arcade/soloSettings";
 import { DifficultySwitch } from "../settings/SettingsSwitches";
-import { useSoloSettings } from "../single-player/soloSettings";
 import { DeckIcon, LockIcon, PlayIcon } from "./DeckIcons";
 
 import tm from "../../components/title.module.css";

@@ -28,5 +28,5 @@ export async function finishLevelCheck(place: unknown): Promise<never> {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
   });
-  redirect(parsed === "first" ? "/" : "/play");
+  redirect(parsed === "first" ? "/" : "/arcade");
 }

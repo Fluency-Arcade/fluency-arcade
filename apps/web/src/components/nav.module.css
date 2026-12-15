@@ -12,11 +12,6 @@
   --s: var(--s-menu);
 }
 
-/* The Single player area's page: its own size step (src/app/globals.css). */
-.singleScale {
-  --s: var(--s-single);
-}
-
 /* The page frame of the menu screens: its content is capped at --frame-max. */
 .screen,
 .languageStep {
@@ -304,7 +299,7 @@
   }
 }
 
-.areaSingle {
+.areaArcade {
   background: var(--accent);
 }
 
@@ -608,8 +603,8 @@
   background: #3b335a;
 }
 
-/* SINGLE PLAYER is the light card; STUDY is dark, edged in its area's colour. */
-.cardSingle {
+/* ARCADE is the light card; STUDY is dark, edged in its area's colour. */
+.cardArcade {
   --edge: var(--accent);
   --icon: var(--ink);
 
@@ -617,7 +612,7 @@
   background: var(--board);
 }
 
-.cardSingle:hover {
+.cardArcade:hover {
   background: var(--track);
 }
 
@@ -715,7 +710,7 @@
   color: var(--line);
 }
 
-.cardSingle .cardLine {
+.cardArcade .cardLine {
   color: #4a4060;
 }
 
