@@ -508,13 +508,19 @@ button.say:hover:not([aria-disabled="true"]) {
   justify-content: center;
 }
 
-/* START over the train, right of the kiosk; centred over a phone's scene. */
+/*
+ * START and its chip, centred over the platform above the ground line: on a
+ * wide scene in the space right of the traveller at the window (over the
+ * train), on a phone across the whole scene.
+ */
 .ready {
   position: absolute;
-  top: 46%;
-  left: 71%;
+  inset: 0 0 calc(var(--floor) * var(--art)) calc(130 * var(--art));
   z-index: 13;
-  transform: translate(-50%, -54%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  container: ready / size;
 }
 
 .rush {
@@ -784,9 +790,7 @@ button.say:hover:not([aria-disabled="true"]) {
   }
 
   .ready {
-    top: 40%;
-    left: 50%;
-    width: 100%;
+    left: 0;
   }
 
   .strip {
