@@ -17,7 +17,7 @@ const t = createTranslator({ locale: "en", messages });
  * The language the tests' guest has already picked, so `/` is the hub. Its
  * answers are typed with a keyboard of its own, so Typing race and Wordbies
  * open with the one-time keyboard tip. Speech is faked with a Korean voice,
- * so Ticket office (Numbers), a duel typed in digits, is on the Single player list.
+ * so Ticket office (Numbers), a duel typed in digits, is on the ARCADE page.
  */
 const PACK = "ko-en";
 

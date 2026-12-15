@@ -87,8 +87,7 @@ async function skeletonPart(shell: Page, classes: string) {
 /**
  * Each of `frames` on the loaded page sits where its part sits in the
  * skeleton, as wide, to within a pixel. Heights are left out: a part may
- * grow downwards once its words arrive (the Single player card beside the
- * how-to steps) without moving anything above it.
+ * grow downwards once its words arrive without moving anything above it.
  */
 async function expectNoShift(
   page: Page,

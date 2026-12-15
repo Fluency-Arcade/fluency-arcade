@@ -13,7 +13,7 @@ import { seedHistory, WORDS, wrong } from "./history";
 import { expectHydrated } from "./hydration";
 import { t } from "./text";
 
-/** The practice games: off the Single player list, played from practice (ADR 0031). */
+/** The practice games: off the ARCADE page, played from practice (ADR 0031). */
 type PracticeGame =
   | "word-strike"
   | "gap-guard"
