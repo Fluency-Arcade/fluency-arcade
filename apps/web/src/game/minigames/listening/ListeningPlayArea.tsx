@@ -1,18 +1,21 @@
 "use client";
 
 import type { DuelState } from "@fluency-arcade/core/game/duel";
+import type { AnswerBy } from "@fluency-arcade/core/game/types";
 import { needsOwnKeyboard } from "@fluency-arcade/core/lib/script";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useEffect, useEffectEvent } from "react";
 
+import { useAnswerBy } from "@/features/arcade/answerSettings";
 import { ReadyStart } from "@/features/duel/ReadyStart";
 
 import type { PlayAreaProps } from "../../types";
+import { DanceAnswer } from "./DanceAnswer";
 import { DanceNote } from "./DanceNote";
 import { DanceScene } from "./DanceScene";
-import { ListeningAnswer } from "./ListeningAnswer";
 import { ListeningReplay, useReplayKeys } from "./ListeningReplay";
 import { useBeatLoop } from "./useBeatLoop";
+import { useListeningText } from "./useListeningText";
 import { useSpokenWord } from "./useSpokenWord";
 
 import g from "@/features/duel/game.module.css";
@@ -31,7 +34,12 @@ const BEAT_SRC = "/sounds/beat.wav";
  * round, so it keeps focus and a phone keyboard stays open.
  */
 export function ListeningPlayArea(props: PlayAreaProps) {
-  const { state, onStart, ready, onSubmit } = props;
+  const { state, pack, onStart, ready, onSubmit } = props;
+  // The duel deals by the same ANSWER BY (#839); its row shows from the ready screen.
+  const answerBy = useAnswerBy(
+    "listening",
+    useListeningText("listening", pack),
+  ).value;
   const { phase, rounds, outcome, round } = state;
   const live = phase === "playing" || phase === "resolving";
   // The round's number, so each round is said afresh and its box starts empty.
@@ -41,12 +49,17 @@ export function ListeningPlayArea(props: PlayAreaProps) {
 
   return (
     <div
-      className={`${d.floor} ${phase === "gameOver" ? d.floorOver : live ? "" : d.floorReady}`}
+      className={`${d.floor} ${phase === "gameOver" ? d.floorOver : live ? "" : d.floorReady} ${answerBy === "build" && phase !== "gameOver" ? d.floorBuild : ""}`}
     >
       {/* eslint-disable-next-line jsx-a11y/media-has-caption -- a drum loop: no words to caption. */}
       <audio ref={beatRef} src={BEAT_SRC} loop preload="auto" />
       {live ? (
-        <DanceRound key={roundNo} {...props} onCalling={setCalling} />
+        <DanceRound
+          key={roundNo}
+          {...props}
+          answerBy={answerBy}
+          onCalling={setCalling}
+        />
       ) : (
         <>
           <DanceScene
@@ -57,11 +70,14 @@ export function ListeningPlayArea(props: PlayAreaProps) {
               )
             }
           />
-          {phase !== "gameOver" && <ReadyControls state={state} />}
+          {phase !== "gameOver" && (
+            <ReadyControls state={state} answerBy={answerBy} />
+          )}
         </>
       )}
       {phase !== "gameOver" && (
-        <ListeningAnswer
+        <DanceAnswer
+          answerBy={answerBy}
           round={round}
           roundNo={roundNo}
           phase={phase}
@@ -81,7 +97,13 @@ const silent = () => undefined;
  * disabled under the box, so the strip already holds the round's controls
  * and nothing moves on START (#823, round 64 way 1).
  */
-function ReadyControls({ state }: { state: DuelState }) {
+function ReadyControls({
+  state,
+  answerBy,
+}: {
+  state: DuelState;
+  answerBy: AnswerBy;
+}) {
   return (
     <>
       <ListeningReplay
@@ -92,7 +114,7 @@ function ReadyControls({ state }: { state: DuelState }) {
         say={silent}
         saySlower={silent}
       />
-      <DanceNote state={state} />
+      <DanceNote state={state} answerBy={answerBy} />
     </>
   );
 }
@@ -100,10 +122,11 @@ function ReadyControls({ state }: { state: DuelState }) {
 /** One round on the floor: Boom calls the word (REPLAY and SLOWER call it again), the note hops, the outcome shows. Mounted once per round. */
 function DanceRound({
   state,
-  pack,
   onSpoken,
   onCalling,
+  answerBy,
 }: PlayAreaProps & {
+  answerBy: AnswerBy;
   /** Boom starts or stops calling: the beat pauses under the call. */
   onCalling: (calling: boolean) => void;
 }) {
@@ -114,11 +137,12 @@ function DanceRound({
     onSpoken,
   );
 
+  // S is free for SLOWER unless it is a letter typed into the box.
   useReplayKeys(
     live,
     say,
     saySlower,
-    needsOwnKeyboard(pack.meta.target.script),
+    answerBy !== "type" || needsOwnKeyboard(round.answerLang.script),
   );
   const callingFromEffect = useEffectEvent(onCalling);
 
@@ -135,7 +159,7 @@ function DanceRound({
         say={say}
         saySlower={saySlower}
       />
-      <DanceNote state={state} />
+      <DanceNote state={state} answerBy={answerBy} />
     </>
   );
 }

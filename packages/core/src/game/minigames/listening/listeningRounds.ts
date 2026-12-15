@@ -35,7 +35,7 @@ export const saidForms = (word: WordItem) =>
  * The meanings of every word that sounds like this one: "bat (animal)" and
  * "bat (sports)" can't be told apart by ear, so either meaning is right.
  */
-function heardBases(pack: LanguagePack, word: WordItem): string[] {
+export function heardBases(pack: LanguagePack, word: WordItem): string[] {
   const said = new Set(saidForms(word));
   const bases = askableWords(pack)
     .filter((w) => saidForms(w).some((form) => said.has(form)))
@@ -63,40 +63,54 @@ export function buildListeningRound(
 }
 
 /**
- * The wrong meanings for a sentence: other gap sentences' translations,
- * nearest tier first, random within a tier by `random`. Never the right one
- * again, a sentence that sounds the same (its meaning is right by ear), or
- * the same text twice.
+ * The wrong options for a sentence, as `shown` shows a sentence (its
+ * translation, or the sentence itself): other gap sentences', nearest tier
+ * first, random within a tier by `random`. Never the right one again, a
+ * sentence that sounds the same or is one of its other word orders (right
+ * by ear), or the same text twice.
  */
 function sentenceDistractors(
   pack: LanguagePack,
   gap: GapPrompt,
   random: () => number,
+  shown: (g: GapPrompt) => string,
 ): string[] {
-  const said = fullSentence(gap);
+  const said = [fullSentence(gap), ...(gap.orders ?? [])];
   const tier = itemTier(pack, gap.tests);
   const near = shuffle(
-    askableGaps(pack).filter((g) => fullSentence(g) !== said),
+    askableGaps(pack).filter((g) => !said.includes(fullSentence(g))),
     random,
   ).sort(
     (a, b) =>
       Math.abs(itemTier(pack, a.tests) - tier) -
       Math.abs(itemTier(pack, b.tests) - tier),
   );
-  const picked = new Set([gap.translation]);
+  const picked = new Set([shown(gap)]);
 
   for (const candidate of near) {
     if (picked.size === RULES.choiceOptions) {
       break;
     }
 
-    picked.add(candidate.translation);
+    picked.add(shown(candidate));
   }
 
-  picked.delete(gap.translation);
+  picked.delete(shown(gap));
 
   return [...picked];
 }
+
+/** A sentence's right option, as `shown` shows it, and its wrong ones, shuffled by `random`. */
+export const sentenceChoices = (
+  pack: LanguagePack,
+  gap: GapPrompt,
+  random: () => number,
+  shown: (g: GapPrompt) => string,
+): string[] =>
+  shuffle(
+    [shown(gap), ...sentenceDistractors(pack, gap, random, shown)],
+    random,
+  );
 
 /**
  * A gap sentence as Listening's SENTENCES asks it: the sentence spoken with
@@ -110,7 +124,6 @@ export function buildListeningSentenceRound(
   random: () => number,
 ): Round {
   const { target, base } = pack.meta;
-  const options = [gap.translation, ...sentenceDistractors(pack, gap, random)];
 
   return {
     itemId: gap.tests,
@@ -121,7 +134,7 @@ export function buildListeningSentenceRound(
     accepted: [gap.translation],
     reveal: langText(base, gap.translation),
     answerLang: answerLang(base),
-    options: shuffle(options, random),
+    options: sentenceChoices(pack, gap, random, (g) => g.translation),
     spoken: true,
     fuseGame: "sentence-building",
   };

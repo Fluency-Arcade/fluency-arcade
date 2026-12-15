@@ -1,11 +1,12 @@
 "use client";
 
-import type { Outcome, Phase, Round } from "@fluency-arcade/core/game/types";
 import { useTranslations } from "next-intl";
 import { useRef } from "react";
 
 import { TextInput } from "@/components/ui/TextInput";
 import { EnterButton } from "@/features/duel/EnterButton";
+
+import { type DanceAnswerProps, hearsMeaning } from "./danceAnswerProps";
 
 import styles from "./danceOff.module.css";
 
@@ -22,15 +23,12 @@ export function ListeningAnswer({
   phase,
   outcome,
   onSubmit,
-}: {
-  round: Round;
-  /** Which round this is, so each one starts empty. */
-  roundNo: number;
-  phase: Phase;
-  outcome: Outcome | null;
-  onSubmit: (answer: string) => void;
-}) {
+}: DanceAnswerProps) {
   const t = useTranslations();
+  // ANSWER IN set to the base language (#839): the box takes what it means.
+  const label = t(
+    hearsMeaning(round) ? "listening.meaningLabel" : "listening.answerLabel",
+  );
 
   const fieldRef = useRef<HTMLInputElement>(null);
   const live = phase === "playing";
@@ -57,7 +55,7 @@ export function ListeningAnswer({
       >
         <TextInput
           ref={fieldRef}
-          label={t("listening.answerLabel")}
+          label={label}
           freshKey={live ? `round-${String(roundNo)}` : null}
           onEnter={submit}
           className={styles.input}
@@ -65,9 +63,7 @@ export function ListeningAnswer({
           dir={round.answerLang.dir}
           readOnly={!live}
           // The ready screen's greyed box says what goes in it (Ar64W1ReadyDanceDesk).
-          placeholder={
-            phase === "idle" ? t("listening.answerLabel") : undefined
-          }
+          placeholder={phase === "idle" ? label : undefined}
         />
       </span>
       <EnterButton disabled={!live} onPress={submit} className={styles.enter} />

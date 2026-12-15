@@ -1,7 +1,7 @@
 /*
  * A game's settings under START (#823, round 64 look E, boards Ar64E*):
  * pixel chips with an icon from the chip sheet (public/brand/arcade/
- * chip-icons.png: eight 12×12 art-pixel icons in a row, dark over light),
+ * chip-icons.png: ten 12×12 art-pixel icons in a row, dark over light),
  * the value and dots for its steps.
  */
 
@@ -40,7 +40,7 @@
   height: calc(12 * var(--ip));
   image-rendering: pixelated;
   background: url("/brand/arcade/chip-icons.png") no-repeat;
-  background-size: calc(96 * var(--ip)) calc(24 * var(--ip));
+  background-size: calc(120 * var(--ip)) calc(24 * var(--ip));
 }
 
 .iconBars {
@@ -57,6 +57,14 @@
 
 .iconSwap {
   background-position: calc(-36 * var(--ip)) 0;
+}
+
+.iconPick {
+  background-position: calc(-96 * var(--ip)) 0;
+}
+
+.iconSay {
+  background-position: calc(-108 * var(--ip)) 0;
 }
 
 .iconHelp {

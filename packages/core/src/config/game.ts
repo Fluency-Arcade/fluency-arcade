@@ -19,6 +19,10 @@ export const SETTING_KEYS = {
   direction: "word-duel:direction",
   /** Sound effects on or off (ADR 0016). */
   sound: "word-duel:sound",
+  /** Each arcade game's ANSWER BY (#839), under `gameSettingKey`. */
+  answerBy: "word-duel:answer-by",
+  /** Dance-off's ANSWER IN (#839): the target language or the base. */
+  answerIn: "word-duel:answer-in",
   /** Typing race's text: WORDS or SENTENCES. */
   raceText: "word-duel:race-text",
   /** Listening's text, WORDS or SENTENCES, kept apart from Typing race's. */
@@ -194,6 +198,15 @@ export const DEFAULT_DIRECTION = "toTarget";
 
 /** Typing race's texts, in switch order: WORDS (a first visit's) or SENTENCES. */
 export const RACE_TEXTS = ["words", "sentences"] as const;
+
+/**
+ * How an arcade game is answered (#839), in its chip's order: TYPE it (a
+ * first visit's), PICK it from four, or BUILD a sentence from its tiles.
+ */
+export const ANSWER_BY = ["type", "pick", "build"] as const;
+
+/** Which language Dance-off's words are answered in (#839), in its chip's order: what was said (a first visit's) or what it means. */
+export const ANSWER_IN = ["target", "base"] as const;
 
 /** Matching pairs boards. */
 export const MATCH = {

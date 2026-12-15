@@ -39,6 +39,14 @@ export function wordbieHit(
   return hits.at(0)?.id ?? null;
 }
 
+/** The Wordbie PICK's four answers are for (#839): the one closest to Stik; null while none walks. */
+export function pickedWordbie(walking: readonly Wordbie[]): Wordbie | null {
+  return walking.reduce<Wordbie | null>(
+    (front, w) => (front && arrivesAt(front) <= arrivesAt(w) ? front : w),
+    null,
+  );
+}
+
 const wordOf = (pack: LanguagePack, round: Round): WordItem | undefined => {
   const item = findItem(pack, round.itemId);
 

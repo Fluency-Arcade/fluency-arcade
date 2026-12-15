@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  type AnswerBy,
   answerLang,
   type Difficulty,
   type Direction,
@@ -21,15 +22,19 @@ import { useWordbiesSounds } from "./useWordbiesSounds";
 import { WordbiesBar } from "./WordbiesBar";
 import { WordbiesGameOver } from "./WordbiesGameOver";
 import { WordbiesHud } from "./WordbiesHud";
-import { WordbiesInput } from "./WordbiesInput";
 import { WordbiesOverlay } from "./WordbiesOverlay";
+import { WordbiesAnswer } from "./WordbiesPicks";
 import { WordbiesScene } from "./WordbiesScene";
 
 import styles from "../duel/game.module.css";
 import w from "./wordbies.module.css";
 
-/** Wordbies types answers: its keyboard tip shows once before the first run, as Word Strike's does. */
-const TYPES_ANSWERS = { typesAnswers: true } as const;
+/** Typed, Wordbies' keyboard tip shows once before the first run, as Word Strike's does; PICK has none. */
+const TIP_BY = {
+  type: { typesAnswers: true },
+  pick: {},
+  build: {},
+} as const satisfies Record<AnswerBy, { typesAnswers?: true }>;
 
 /**
  * A Wordbies run in the duel frame (round 53, option A): BACK and sound in
@@ -43,6 +48,7 @@ export function Wordbies({
   direction,
   mix,
   best,
+  answerBy,
   onMenu,
   settings,
 }: {
@@ -53,6 +59,8 @@ export function Wordbies({
   mix: WordMixChoice | undefined;
   /** The account's best in this pack; null for a guest. */
   best: number | null;
+  /** TYPE, or PICK from four (#839). */
+  answerBy: AnswerBy;
   onMenu: () => void;
   /** Its settings under START on the ready screen (`WordbiesChips`). */
   settings: ReactNode;
@@ -65,11 +73,12 @@ export function Wordbies({
     direction,
     mix,
     best,
+    answerBy,
   );
   const lang = answerLang(
     direction === "toTarget" ? pack.meta.target : pack.meta.base,
   );
-  const tip = useKeyboardTip(TYPES_ANSWERS, lang, start);
+  const tip = useKeyboardTip(TIP_BY[answerBy], lang, start);
   const { phase, hurtKey } = state;
 
   useWordbiesSounds(state);
@@ -102,10 +111,10 @@ export function Wordbies({
                 />
               }
             />
-            <WordbiesInput
-              phase={phase}
+            <WordbiesAnswer
+              answerBy={answerBy}
+              state={state}
               answerLang={lang}
-              wrongKey={state.wrongKey}
               onAnswer={answer}
             />
           </>

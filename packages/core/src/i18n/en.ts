@@ -179,6 +179,15 @@ export const en = {
     /** The phone app's name for it, where it still picks from four; the web calls it Dance-off (`modes.listening`). */
     appName: "Listening",
     answerLabel: "Type what you hear",
+    /** The answer box with ANSWER IN set to the base language (#839). */
+    meaningLabel: "Type what it means",
+    /** PICK's four answers (#839): what was said, or with ANSWER IN set to the base language what it means. */
+    picksLabel: "Pick what you hear",
+    meaningPicksLabel: "Pick what it means",
+    /** BUILD (#839): the sentence as built so far, and the tile that takes the last word back. */
+    builtLabel: "The sentence you built",
+    undo: "UNDO",
+    undoAria: "Take back the last word",
     /** The small line under the answer box. */
     spacingNote: "Spaces and punctuation don't count",
   },
@@ -378,12 +387,17 @@ export const en = {
     /** The chip that opens HOW TO PLAY. */
     howToAria: "How to play",
     /** Under the chips on a desktop; `n` is how many chips have a number key. */
-    hint: "TAP A CHIP OR PRESS 1–{n} · ENTER STARTS",
+    hint: "{n, plural, one {TAP THE CHIP OR PRESS 1} other {TAP A CHIP OR PRESS 1–{n}}} · ENTER STARTS",
     /** Under the chips on a phone. */
     hintTouch: "TAP A CHIP TO CHANGE IT",
     /** Wordbies' direction chip: the base and target codes, from → to. */
     direction: "{from} → {to}",
     directionLabel: "Direction",
+    /** ANSWER BY (#839): how a game's rounds are answered. */
+    answerByLabel: "Answer by",
+    answerBy: { type: "TYPE", pick: "PICK", build: "BUILD" },
+    /** Dance-off's ANSWER IN (#839): the language its words are answered in, named by the pack. */
+    answerInLabel: "Answer in",
   },
   /** Wordbies (#595): word monsters walk at Stik; type their words' translations to knock them out. */
   wordbies: {
@@ -406,6 +420,8 @@ export const en = {
     waveBarAria: "{n} of {max} Wordbies in this wave knocked out",
     /** Beside the input while a wrong answer locks it. */
     locked: "LOCKED",
+    /** PICK's four answers (#839), for the Wordbie closest to Stik. */
+    picksLabel: "Pick the answer for the closest Wordbie",
     /** The button beside the input that sends the answer, as Enter does; its name for screen readers. */
     enterKey: "ENTER ↵",
     enterAria: "Send answer",

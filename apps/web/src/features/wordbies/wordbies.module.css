@@ -314,6 +314,12 @@
   position: relative;
 }
 
+/* PICK (#839): the four answers fill the row the input had. */
+.picks {
+  flex: 1;
+  min-width: 0;
+}
+
 .wrong {
   animation: shake 500ms steps(1, end);
 }

@@ -67,14 +67,15 @@ function NumbersHowTo() {
 
 export const numbers: Minigame = {
   id: "numbers",
-  // Ticket office: a time, a date, a sum, a price or a count heard in the target language, typed in digits.
+  // Ticket office: a time, a date, a sum, a price or a count heard in the target language, typed in digits or picked from four (#839).
   usesDirection: false,
   usesDifficulty: false,
   hasContent: HAS_CONTENT.numbers,
   sampleRound: (pack) => sampleNumberRound(pack, sayerFor(pack)),
-  startDraw: (pack) =>
+  startDraw: (pack, opts) =>
     startNumberDraw(pack, sayerFor(pack), {
       year: new Date().getFullYear(),
+      pick: opts.answerBy === "pick",
     }),
   PlayArea: TicketOffice,
   arcade: { Result: TicketResult, review: ticketReview, hudCombo: true },

@@ -14,6 +14,7 @@ import {
 } from "@fluency-arcade/core/features/wordbies/wordbiesMatch";
 import { wordbiesRecord } from "@fluency-arcade/core/features/wordbies/wordbiesRecord";
 import type {
+  AnswerBy,
   Difficulty,
   Direction,
   WordMixChoice,
@@ -47,6 +48,8 @@ export function useWordbies(
   mix: WordMixChoice | undefined,
   /** The account's best in this pack, as the page read it; null for a guest. */
   best: number | null,
+  /** TYPE, or PICK from four for the Wordbie closest to Stik (#839). */
+  answerBy: AnswerBy,
 ) {
   const [state, dispatch] = useReducer(wordbiesReducer, best, initialWordbies);
   const stateRef = useRef(state);
@@ -92,6 +95,7 @@ export function useWordbies(
       direction,
       difficulty,
       mix,
+      answerBy,
     });
 
     if (missedRef.current?.length) {

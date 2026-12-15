@@ -7,6 +7,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { isRightAnswer } from "../../game/answer.ts";
 import { promptCards } from "../../game/minigames/word-strike/wordStrikeRounds.ts";
 import { askableWords, findItem, loadPack } from "../../packs/index.ts";
 import { startWordbiesDraw } from "./wordbiesDraw.ts";
@@ -61,5 +62,42 @@ describe("startWordbiesDraw", () => {
     dealt.push(...Array.from({ length: half }, () => draw.next().promptId));
 
     assert.equal(new Set(dealt).size, dealt.length);
+  });
+});
+
+describe("startWordbiesDraw with PICK", () => {
+  for (const direction of ["toTarget", "toBase"] as const) {
+    it(`${direction}: each Wordbie carries four answers in the answer language, its own right and three other words' wrong`, () => {
+      const draw = startWordbiesDraw(es, {
+        direction,
+        difficulty: "hard",
+        answerBy: "pick",
+      });
+      const shown = new Set(
+        askableWords(es).flatMap((w) =>
+          direction === "toTarget" ? [w.target] : [w.base[0]],
+        ),
+      );
+
+      for (let i = 0; i < 40; i++) {
+        const round = draw.next();
+        const options = round.options ?? [];
+
+        assert.equal(options.length, 4, round.promptId);
+        assert.ok(
+          options.every((o) => shown.has(o)),
+          options.join(", "),
+        );
+        assert.equal(
+          options.filter((o) => isRightAnswer(es, round, o)).length,
+          1,
+          round.promptId,
+        );
+      }
+    });
+  }
+
+  it("deals no options when typed", () => {
+    assert.equal(startWordbiesDraw(es, opts).next().options, undefined);
   });
 });

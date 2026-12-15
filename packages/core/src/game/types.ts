@@ -1,4 +1,4 @@
-import type { WORDS_FROM } from "../config/game.ts";
+import type { ANSWER_BY, ANSWER_IN, WORDS_FROM } from "../config/game.ts";
 import type {
   Item,
   LanguageInfo,
@@ -148,9 +148,19 @@ export interface MinigameOptions {
   difficulty: Difficulty;
   /** Listening's WORDS or SENTENCES switch, as Typing race's; WORDS when left out. */
   text?: RaceText;
+  /** ANSWER BY: typed (when left out), picked from four or built from tiles (#839). */
+  answerBy?: AnswerBy;
+  /** Dance-off's ANSWER IN for words: the target language (when left out) or the base (#839). */
+  answerIn?: AnswerIn;
   /** A signed-in player's WORDS FROM and Wordbook, for a game that draws a word mix (#771); left out, it draws the difficulty's tier list. */
   mix?: WordMixChoice;
 }
+
+/** How an arcade game is answered: TYPE, PICK or BUILD. */
+export type AnswerBy = (typeof ANSWER_BY)[number];
+
+/** The language Dance-off's words are answered in. */
+export type AnswerIn = (typeof ANSWER_IN)[number];
 
 /** One step of WORDS FROM: the Wordbook's share of a word mix, in percent. */
 export type WordsFrom = (typeof WORDS_FROM)[number];

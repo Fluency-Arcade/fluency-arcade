@@ -99,8 +99,15 @@ _Avoid_: Single player, solo menu, minigames screen
 One game on the ARCADE page: its picture, name, one line, an account's BEST in the pack (WPM for Avalanche run), its settings in one line (difficulty, and direction or WORDS FROM) and PLAY. On a device with no voice for the pack's language, Dance-off's and Ticket office's cards stay in place, dimmed, with a note saying so, and open nothing.
 _Avoid_: Door, minigame card
 
+**Answer by**:
+A setting chip on the ready screens of Wordbies, Dance-off and Ticket office (#839), remembered per game in this browser: TYPE (a first visit's), PICK or, for Dance-off's SENTENCES only, BUILD; Avalanche run is typed only. PICK shows four answers on the answer row, picked by tap or keys 1 to 4: the right one and three other entries of the same kind from the pack and level (words, sentences, or a time, a date, a sum, a price or a count drawn at the stage), never one the round also takes; Wordbies' four are for the Wordbie closest to Stik. A wrong pick is a miss, as a wrong typed answer is (in Wordbies a lock). BUILD deals the sentence's shuffled **tiles**, placed by tap or their number keys, UNDO (or Backspace) taking the last back, and CHECK (or Enter) checks the order as Sentence building does. Rounds count in word history and best scores the same whichever way they are answered.
+_Avoid_: Answer mode, input mode
+
+**Answer in**:
+Dance-off's setting chip for WORDS (#839), remembered in this browser: the target language (what was said, a first visit's) or the base language (what it means), named by the pack's languages (KOREAN, ENGLISH). In the base language, any meaning of a word said the same is right, matched as Word Strike matches meanings, and PICK's four are meanings. SENTENCES are always answered in the target language.
+
 **Settings chips**:
-A game's settings as pixel chips under START on its ready screen (round 64 look E): each shows its icon, value and a dot per step; a tap or its number key steps it on, round from the last value to the first. Wordbies has DIFFICULTY, direction and WORDS FROM; Avalanche run and Dance-off DIFFICULTY, WORDS or SENTENCES and WORDS FROM; Ticket office none. WORDS FROM is an account's only. Last comes ?, which opens HOW TO PLAY: the game's steps and rules, and FIND MY LEVEL for an account.
+A game's settings as pixel chips under START on its ready screen (round 64 look E): each shows its icon, value and a dot per step; a tap or its number key steps it on, round from the last value to the first. Wordbies has DIFFICULTY, direction, ANSWER BY and WORDS FROM; Avalanche run DIFFICULTY, WORDS or SENTENCES and WORDS FROM; Dance-off DIFFICULTY, WORDS or SENTENCES, ANSWER BY, ANSWER IN (with WORDS) and WORDS FROM; Ticket office ANSWER BY. WORDS FROM is an account's only. Last comes ?, which opens HOW TO PLAY: the game's steps and rules, and FIND MY LEVEL for an account.
 _Avoid_: Settings dialog, options
 
 **Wordbies**:

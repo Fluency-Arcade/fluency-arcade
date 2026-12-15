@@ -13,7 +13,7 @@ import type { Direction, Round, RoundDraw } from "../../game/types.ts";
 import { loadPack } from "../../packs/index.ts";
 import type { LanguagePack, WordItem } from "../../packs/types.ts";
 import type { Wordbie } from "./wordbies.ts";
-import { dealWordbie, wordbieHit } from "./wordbiesMatch.ts";
+import { dealWordbie, pickedWordbie, wordbieHit } from "./wordbiesMatch.ts";
 
 const word = (target: string, base: string[]): WordItem => ({
   kind: "word",
@@ -61,6 +61,20 @@ const drawOf = (rounds: Round[]): RoundDraw => {
     workIn: () => {},
   };
 };
+
+describe("pickedWordbie", () => {
+  it("is the Wordbie closest to Stik, whichever set off first", () => {
+    const slow = walker("la luna", 0, 20_000);
+    const fast = walker("la noche", 1_000, 5_000);
+
+    assert.equal(pickedWordbie([slow, fast])?.id, fast.id);
+    assert.equal(pickedWordbie([slow])?.id, slow.id);
+  });
+
+  it("is none while no Wordbie walks", () => {
+    assert.equal(pickedWordbie([]), null);
+  });
+});
 
 describe("wordbieHit", () => {
   it("hits the Wordbie whose word the answer translates", () => {

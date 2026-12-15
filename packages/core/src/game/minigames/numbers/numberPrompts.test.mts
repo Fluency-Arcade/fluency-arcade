@@ -370,3 +370,78 @@ describe("numberKindOf", () => {
     assert.throws(() => numberKindOf({ ...round, number: undefined }));
   });
 });
+
+describe("startNumberDraw with PICK", () => {
+  /** How each kind's answer is shown on its ticket. */
+  const SHAPE = {
+    time: /^\d\d:\d\d$/,
+    date: /^\d\d\/\d\d$/,
+    sum: /^\d+$/,
+    price: /^\d+$/,
+    count: /^\d+$/,
+  };
+
+  it("deals four answers of the round's kind: the one said right, three others wrong on either clock", () => {
+    const random = seededRandom("pick");
+    const draw = startNumberDraw(korean, say, {
+      year: 2027,
+      random,
+      pick: true,
+    });
+    const kinds = new Set<string>();
+
+    for (let i = 0; i < 200; i++) {
+      const round = draw.next();
+      const kind = numberKindOf(round);
+      const options = round.options ?? [];
+
+      kinds.add(kind);
+      assert.equal(options.length, 4, round.promptId);
+      assert.equal(new Set(options).size, 4, round.promptId);
+      assert.ok(options.includes(round.reveal.text), round.promptId);
+      assert.ok(
+        options.every((o) => SHAPE[kind].test(o)),
+        options.join(" "),
+      );
+      assert.ok(isRightAnswer(korean, round, round.reveal.text));
+
+      for (const wrong of options.filter((o) => o !== round.reveal.text)) {
+        assert.ok(!isRightAnswer(korean, round, wrong), wrong);
+        assert.ok(!round.accepted.includes(wrong.replace(/\D/g, "")), wrong);
+      }
+    }
+
+    assert.deepEqual([...kinds].sort(), [
+      "count",
+      "date",
+      "price",
+      "sum",
+      "time",
+    ]);
+  });
+
+  it("keeps a time's wrong answers to quarter hours before stage 3", () => {
+    const draw = startNumberDraw(pack, say, {
+      year: 2027,
+      random: seededRandom("quarters"),
+      pick: true,
+    });
+
+    for (let i = 0; i < 50; i++) {
+      const round = draw.next();
+
+      if (round.number === "time") {
+        for (const o of round.options ?? []) {
+          assert.equal(Number(o.slice(3)) % 15, 0, o);
+        }
+      }
+    }
+  });
+
+  it("deals no options when typed", () => {
+    assert.equal(
+      startNumberDraw(pack, say, { year: 2027 }).next().options,
+      undefined,
+    );
+  });
+});

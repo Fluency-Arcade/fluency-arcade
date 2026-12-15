@@ -3,8 +3,10 @@
  * FROM for a signed-in player. Relative imports keep it loadable by
  * `node --test`.
  */
+import { withWordChoices } from "../../game/minigames/multiple-choice/multipleChoiceRounds.ts";
 import { wordStrikeRules } from "../../game/minigames/word-strike/wordStrikeRounds.ts";
-import type { MinigameOptions, RoundDraw } from "../../game/types.ts";
+import type { MinigameOptions, Round, RoundDraw } from "../../game/types.ts";
+import { findItem } from "../../packs/index.ts";
 import type { LanguagePack } from "../../packs/types.ts";
 
 /** A Wordbies run's draw: Word Strike's, and what changes as each wave sets off. */
@@ -16,7 +18,8 @@ export interface WordbiesDraw extends RoundDraw {
 /**
  * Word Strike's draw for a Wordbies run. With `opts.mix`, each wave draws a
  * fresh word mix, so a long run keeps meeting new words, and its Wordbook
- * words come only from the difficulty's tiers, as its new words do.
+ * words come only from the difficulty's tiers, as its new words do. With
+ * PICK (#839) each Wordbie carries four answers to pick from.
  */
 export function startWordbiesDraw(
   pack: LanguagePack,
@@ -25,9 +28,16 @@ export function startWordbiesDraw(
   const mix = opts.mix && { ...opts.mix, capBookTier: true };
   const start = () => wordStrikeRules.startDraw(pack, { ...opts, mix });
   let draw = start();
+  const dealt = (round: Round): Round => {
+    const word = findItem(pack, round.itemId);
+
+    return opts.answerBy === "pick" && word?.kind === "word"
+      ? withWordChoices(pack, word, round, opts.direction)
+      : round;
+  };
 
   return {
-    next: () => draw.next(),
+    next: () => dealt(draw.next()),
     workIn: (itemIds) => {
       draw.workIn(itemIds);
     },

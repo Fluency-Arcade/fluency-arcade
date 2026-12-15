@@ -29,7 +29,7 @@
 
 /* Before the first round: the round's controls already in the strip, greyed
    out (round 64 way 1), so nothing moves on START. */
-.floorReady :is(.replay, .slower, .field, .enter, .note) {
+.floorReady :is(.replay, .slower, .field, .enter, .note, .picks, .tiles) {
   opacity: 0.45;
 }
 
@@ -421,6 +421,83 @@
   margin-block-start: calc(20px * var(--s));
 }
 
+/* PICK (#839): the four answers in the box's and ENTER's place. */
+.picks {
+  grid-row: field;
+  grid-column: field-start / enter-end;
+  align-self: end;
+  margin-block-start: calc(20px * var(--s));
+}
+
+/* Sentences are long: two by two. */
+.pickSentences {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+/* BUILD (#839): a row for the tiles and UNDO under the box. */
+.floorBuild {
+  grid-template:
+    "scene scene scene scene scene scene" auto
+    ". replay slower field enter ." auto
+    ". tiles tiles tiles tiles ." auto
+    ". note note note note ." auto
+    / var(--strip-pad) auto auto minmax(0, 1fr) auto var(--strip-pad);
+}
+
+/* BUILD's CHECK in ENTER's place, as tall as the box. */
+.check {
+  min-width: calc(140px * var(--s));
+}
+
+/* BUILD's extra row: the box and the note move closer so the strip still fits. */
+.floorBuild .field,
+.floorBuild .enter {
+  margin-block-start: calc(12px * var(--s));
+}
+
+.floorBuild .note {
+  margin-block-start: calc(2px * var(--s));
+}
+
+/* The sentence built so far, in the box's look. */
+.built {
+  display: flex;
+  align-items: center;
+  font-family: var(--font-words);
+  font-size: calc(26px * var(--s));
+  line-height: 1.2;
+}
+
+.tiles {
+  display: flex;
+  grid-area: tiles;
+  gap: calc(10px * var(--s));
+  align-items: center;
+
+  /* One row of tiles, so START doesn't move the strip. */
+  min-height: calc(52px * var(--s));
+  margin-block-start: calc(6px * var(--s));
+}
+
+.undo {
+  --focus-shadow: 4px;
+
+  flex: none;
+  padding: calc(8px * var(--s)) calc(12px * var(--s));
+  margin-inline-start: auto;
+  font-family: var(--font-ui);
+  font-size: calc(18px * var(--s));
+  color: var(--ink);
+  background: var(--board);
+  border: 4px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.undo[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.45;
+}
+
 .note {
   grid-area: note;
   margin: calc(8px * var(--s)) 0 0;
@@ -536,6 +613,33 @@
     min-height: 52px;
     padding: 0 10px;
     font-size: 19px;
+  }
+
+  .picks {
+    margin-block-start: 12px;
+  }
+
+  .check {
+    min-width: 0;
+    padding: 0 10px;
+    font-size: 14px;
+  }
+
+  /* BUILD: the sentence gets a row of its own, under REPLAY, SLOWER and CHECK. */
+  .floorBuild {
+    grid-template:
+      "scene scene scene scene scene scene" minmax(120px, 240px)
+      ". replay slower . enter ." auto
+      ". field field field field ." auto
+      ". tiles tiles tiles tiles ." auto
+      ". note note note note ." auto
+      / var(--strip-pad) auto auto minmax(0, 1fr) auto var(--strip-pad);
+  }
+
+  .tiles {
+    gap: 6px;
+    min-height: 48px;
+    margin-block-start: 8px;
   }
 
   .note {
