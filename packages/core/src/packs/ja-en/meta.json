@@ -10,14 +10,7 @@
       "iphone": "Japanese > Kana or Romaji",
       "android": "Japanese"
     },
-    "wordBreak": "normal",
-    "voices": [
-      { "name": "Kyoko", "gender": "female" },
-      { "name": "Otoya", "gender": "male" },
-      { "name": "Nanami", "gender": "female" },
-      { "name": "Keita", "gender": "male" },
-      { "name": "Google 日本語", "gender": "female" }
-    ]
+    "wordBreak": "normal"
   },
   "base": {
     "name": "English",

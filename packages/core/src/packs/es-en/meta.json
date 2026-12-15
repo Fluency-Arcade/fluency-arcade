@@ -6,41 +6,7 @@
     "code": "es",
     "dir": "ltr",
     "script": "latin",
-    "wordBreak": "normal",
-    "voices": [
-      {
-        "name": "Mónica",
-        "gender": "female"
-      },
-      {
-        "name": "Paulina",
-        "gender": "female"
-      },
-      {
-        "name": "Jorge",
-        "gender": "male"
-      },
-      {
-        "name": "Elvira",
-        "gender": "female"
-      },
-      {
-        "name": "Álvaro",
-        "gender": "male"
-      },
-      {
-        "name": "Helena",
-        "gender": "female"
-      },
-      {
-        "name": "Pablo",
-        "gender": "male"
-      },
-      {
-        "name": "Google español",
-        "gender": "female"
-      }
-    ]
+    "wordBreak": "normal"
   },
   "base": {
     "name": "English",
