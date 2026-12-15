@@ -29,16 +29,16 @@ export function AccountDataSection() {
         </li>
         <li>
           <strong>Your game data:</strong> your best score for each language and
-          minigame; your daily challenge streak; each game you finish (language,
-          minigame, direction, whether you played alone or in story mode and,
-          for a story game, which scene, score, stage reached, rounds, start and
-          end time); each round in it (the word or sentence asked, whether you
-          were right, wrong or out of time, the answer you gave, how long you
-          took and, for a flashcard in study mode, the rating you gave it:
-          again, hard, good or easy); and totals for each word and sentence
-          (right, wrong and timed-out counts, how many you&apos;ve got right in
-          a row, when you first and last saw it and last missed it), which make
-          your Wordbook and missed-word practice.
+          minigame; your daily challenge streak; each game you finish or leave
+          part-way (language, minigame, direction, whether you played alone or
+          in story mode and, for a story game, which scene, score, stage
+          reached, rounds, start and end time); each round in it (the word or
+          sentence asked, whether you were right, wrong or out of time, the
+          answer you gave, how long you took and, for a flashcard in study mode,
+          the rating you gave it: again, hard, good or easy); and totals for
+          each word and sentence (right, wrong and timed-out counts, how many
+          you&apos;ve got right in a row, when you first and last saw it and
+          last missed it), which make your Wordbook and missed-word practice.
         </li>
       </ul>
       <p>
