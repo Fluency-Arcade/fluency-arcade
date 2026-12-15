@@ -11,7 +11,7 @@ export function AccountDataSection() {
         <li>
           <strong>Your profile:</strong> your name, email address (and whether
           the provider has verified it) and the address of your profile picture,
-          as the provider gives them.
+          as the provider gives them, and the username you choose.
         </li>
         <li>
           <strong>Your sign-in accounts:</strong> for each provider you sign in
@@ -29,15 +29,23 @@ export function AccountDataSection() {
         </li>
         <li>
           <strong>Your game data:</strong> your best score for each language and
-          minigame; your daily challenge streak; each duel you finish (language,
-          minigame, direction, score, stage reached, rounds, start and end
-          time); each round in it (the word or sentence asked, whether you were
-          right, wrong or out of time, the answer you gave and how long you
-          took); and totals for each word and sentence (right, wrong and
-          timed-out counts, when you first and last saw it and last missed it),
-          which make your Wordbook and missed-word practice.
+          minigame; your daily challenge streak; each game you finish (language,
+          minigame, direction, whether you played alone or in story mode and,
+          for a story game, which scene, score, stage reached, rounds, start and
+          end time); each round in it (the word or sentence asked, whether you
+          were right, wrong or out of time, the answer you gave, how long you
+          took and, for a flashcard in study mode, the rating you gave it:
+          again, hard, good or easy); and totals for each word and sentence
+          (right, wrong and timed-out counts, how many you&apos;ve got right in
+          a row, when you first and last saw it and last missed it), which make
+          your Wordbook and missed-word practice.
         </li>
       </ul>
+      <p>
+        Your answers also move each word&apos;s difficulty rating in its
+        language pack. These ratings are shared by all players and belong to no
+        account, so nothing in them points back to you.
+      </p>
     </>
   );
 }
