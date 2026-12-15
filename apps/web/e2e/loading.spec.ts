@@ -196,11 +196,13 @@ async function expectPainted(shell: Page, text: string) {
 }
 
 guest(
-  "fixed text is in the first paint: the hub's cards and a skeleton's words (#485)",
+  "fixed text is in the first paint: the hub's cards and a skeleton's words (#485, #819)",
   async ({ page, browser }) => {
     await page.goto("/");
     const hub = await staticShell(page, browser, "/", { status: false });
 
+    // STORY waits in its place, as the hub's cards do for a pack with scenes (#819).
+    await expectPainted(hub, en.nav.story);
     await expectPainted(hub, en.nav.single);
     await expectPainted(hub, en.nav.singleLine);
     await hub.context().close();
@@ -209,6 +211,19 @@ guest(
 
     await expectPainted(single, en.title.play);
     await single.context().close();
+
+    const study = await staticShell(page, browser, "/study", {
+      status: false,
+    });
+
+    await expectPainted(study, en.study.sets.due);
+    await expectPainted(study, en.study.sets.new);
+    await study.context().close();
+
+    const wordbies = await staticShell(page, browser, "/wordbies");
+
+    await expectPainted(wordbies, en.you);
+    await wordbies.context().close();
   },
 );
 
