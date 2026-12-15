@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
-import { ChevronIcon } from "./DeckIcons";
+import { ChevronIcon, DeckIcon } from "./DeckIcons";
 
 import tm from "../../components/title.module.css";
 import s from "./study.module.css";
@@ -9,7 +9,9 @@ import s from "./study.module.css";
 /**
  * The deck shelf while the pack and the account are read: the same head
  * (CARDS with an empty switch frame, and WORDBOOK, which needs neither) and
- * deck frames, empty, so nothing moves when the decks arrive.
+ * deck frames with their names, DUE and NEW WORDS as the shelf shows them,
+ * dim as the account isn't known yet, and the empty place for SCENE's, so
+ * nothing moves when the decks arrive.
  */
 export async function ShelfSkeleton() {
   const t = await getTranslations();
@@ -33,8 +35,14 @@ export async function ShelfSkeleton() {
         </Link>
       </div>
       <div className={s.shelf}>
-        <div className={`${s.deck} ${s.deckDim}`} />
-        <div className={`${s.deck} ${s.deckDim}`} />
+        {(["due", "new"] as const).map((set) => (
+          <div key={set} className={`${s.deck} ${s.deckDim}`}>
+            <h2 className={s.deckName}>
+              <DeckIcon set={set} lit={false} />
+              {t(`study.sets.${set}`)}
+            </h2>
+          </div>
+        ))}
         <div className={s.slot} />
       </div>
     </main>
