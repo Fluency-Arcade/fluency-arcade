@@ -245,13 +245,14 @@ export function useRace(
   /** Enter finishes the word typed so far, as Space does. */
   const enter = () => dispatch({ type: "enter", at: performance.now() });
 
-  // A tick from the run before can still be in `now` until this run's first;
-  // the clock stands still once the run has stopped.
-  const at = Math.min(Math.max(now, startedAt), state.stoppedAt ?? Infinity);
+  // A tick from the run before can still be in `now` until this run's first.
+  const at = Math.max(now, startedAt);
+  // The time left stands still once the run has stopped.
+  const clock = Math.min(at, state.stoppedAt ?? Infinity);
   /** Whole seconds left: a full minute before GO, none at game over. */
   const secondsLeft =
     phase === "playing"
-      ? Math.max(0, Math.ceil((startedAt + RACE.runMs - at) / 1000))
+      ? Math.max(0, Math.ceil((startedAt + RACE.runMs - clock) / 1000))
       : phase === "gameOver"
         ? 0
         : RACE.runMs / 1000;
