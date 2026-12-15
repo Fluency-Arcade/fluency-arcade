@@ -1,10 +1,12 @@
-import { WORDBIES_ID } from "@fluency-arcade/core/config/game";
+import { STORY_GAME_IDS, WORDBIES_ID } from "@fluency-arcade/core/config/game";
 import {
   type GameOverReads,
   isGameOverReads,
 } from "@fluency-arcade/core/features/coach/gameOverReads";
 import { duelRecordOf } from "@fluency-arcade/core/features/duel/duelRecord";
 import { duelSave } from "@fluency-arcade/core/features/duel/duelSave";
+import { storyRecordOf } from "@fluency-arcade/core/features/story/storyRecord";
+import type { StoryDifficulty } from "@fluency-arcade/core/features/story/storyRounds";
 import type { WordbiesState } from "@fluency-arcade/core/features/wordbies/wordbies";
 import {
   wordbiesOffersBest,
@@ -28,6 +30,7 @@ import { randomUUID } from "expo-crypto";
 
 import { api } from "@/features/account/api";
 import { dailyQuery } from "@/features/daily/dailyStatus";
+import { storyQuery } from "@/features/story/storyQueries";
 
 import { readDuelReadsAgain } from "./duelReads";
 
@@ -125,20 +128,27 @@ type GameSave = {
   score: number;
   readFirst: readonly string[];
   offerBest: boolean;
-  record: ReturnType<typeof duelRecordOf> | ReturnType<typeof raceRecord>;
+  record:
+    | ReturnType<typeof duelRecordOf>
+    | ReturnType<typeof raceRecord>
+    | ReturnType<typeof storyRecordOf>;
 };
 
 /**
  * Send the account's finished or abandoned game to its word history,
  * in one write (ADR 0008), and a finished one's score as its best when it may
  * be one (the server keeps the higher). A daily challenge's status is read
- * again once its run is in, so its streak is the new one, and the account's
+ * again once its run is in, so its streak is the new one, a story game's
+ * cleared scenes so a cleared scene shows, and the account's
  * due cards and missed lists once the game is kept. Never rejects:
  * answers whether the game was sent.
  */
 async function saveGame(
   queryClient: QueryClient,
-  meta: Pick<DuelMeta, "packId" | "daily"> & { minigameId: string },
+  meta: Pick<DuelMeta, "packId" | "daily"> & {
+    minigameId: string;
+    story?: true;
+  },
   game: GameSave,
 ): Promise<boolean> {
   const { readFirst, offerBest, score } = game;
@@ -159,6 +169,12 @@ async function saveGame(
     if (meta.daily) {
       await queryClient.invalidateQueries({
         queryKey: dailyQuery(meta.packId).queryKey,
+      });
+    }
+
+    if (meta.story) {
+      await queryClient.invalidateQueries({
+        queryKey: storyQuery(meta.packId).queryKey,
       });
     }
 
@@ -238,5 +254,32 @@ export const saveWordbies = (
       readFirst: [],
       offerBest: wordbiesOffersBest(state),
       record: wordbiesRecord(randomUUID(), packId, direction, state, endedAt),
+    },
+  );
+
+/**
+ * The account's finished or abandoned story game (#594) of a scene at a
+ * difficulty, as a story duel (`storyRecordOf`). It keeps no best score,
+ * and its game over has no coach, so nothing is read first.
+ */
+export const saveStory = (
+  queryClient: QueryClient,
+  meta: { packId: string; sceneId: string; difficulty: StoryDifficulty },
+  state: DuelState,
+  endedAt: number,
+) =>
+  saveGame(
+    queryClient,
+    {
+      packId: meta.packId,
+      minigameId: STORY_GAME_IDS[meta.difficulty],
+      story: true,
+    },
+    {
+      startedAt: state.startedAt,
+      score: state.score,
+      readFirst: [],
+      offerBest: false,
+      record: storyRecordOf(randomUUID(), meta, state, endedAt),
     },
   );

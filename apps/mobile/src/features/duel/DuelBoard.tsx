@@ -40,6 +40,7 @@ export function DuelBoard({
   onStart,
   onSubmit,
   onSpoken,
+  stripNote,
   ready,
 }: {
   state: DuelState;
@@ -49,6 +50,8 @@ export function DuelBoard({
   onStart: () => void;
   onSubmit: (answer: string, itemId?: string) => void;
   onSpoken: () => void;
+  /** Under the controls in their strip: a story game's Hard spacing hint. */
+  stripNote?: ReactNode;
   /** Shown over START on the ready screen: Listening's text switch. */
   ready?: ReactNode;
 }) {
@@ -85,6 +88,7 @@ export function DuelBoard({
             outcome={state.outcome}
             onSubmit={onSubmit}
           />
+          {stripNote}
         </View>
       )}
     </>

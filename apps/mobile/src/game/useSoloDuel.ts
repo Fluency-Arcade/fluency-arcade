@@ -2,6 +2,12 @@ import {
   dailyDraw,
   dailyItems,
 } from "@fluency-arcade/core/features/daily/dailySet";
+import { youLines } from "@fluency-arcade/core/features/story/scenes";
+import {
+  startStoryDraw,
+  type StoryDifficulty,
+  storyRound,
+} from "@fluency-arcade/core/features/story/storyRounds";
 import { keepOnly } from "@fluency-arcade/core/features/wordbook/wordbookFilter";
 import { answered } from "@fluency-arcade/core/game/answer";
 import { duelReducer, initialDuel } from "@fluency-arcade/core/game/duel";
@@ -10,7 +16,7 @@ import type {
   RoundDraw,
   RoundRules,
 } from "@fluency-arcade/core/game/types";
-import type { LanguagePack } from "@fluency-arcade/core/packs/types";
+import type { LanguagePack, Scene } from "@fluency-arcade/core/packs/types";
 import { useEffect, useEffectEvent, useReducer, useRef } from "react";
 
 import { useSoloDuelSounds } from "@/features/sound/useSoloDuelSounds";
@@ -29,7 +35,9 @@ import { useRoundClock } from "./useRoundClock";
  * `account` is what the account's duel of the whole pool reads, each
  * undefined until (or unless) it is read: `due`, the due
  * items the draw works in early (ADR 0027), and `missed`, the items last
- * missed, which a right answer turns into a comeback.
+ * missed, which a right answer turns into a comeback. `story` makes it a
+ * story game (#594): the scene's YOU lines in order, one round each at the
+ * difficulty, ending after the last or out of hearts.
  */
 export function useSoloDuel(
   pack: LanguagePack,
@@ -39,16 +47,23 @@ export function useSoloDuel(
   daily: { day: string } | null = null,
   practice: readonly string[] | null = null,
   account: { due?: readonly string[]; missed?: readonly string[] } = {},
+  story: { scene: Scene; difficulty: StoryDifficulty } | null = null,
 ) {
   const { due, missed } = account;
   // Opens on the ready screen; START runs the countdown, then the first round.
   // A practice duel counts its items as missed until each is answered right.
   const [state, dispatch] = useReducer(duelReducer, undefined, () => ({
-    ...initialDuel(rules.sampleRound(pack, opts), {
-      minigame: rules.id,
-      dailyTotal: daily && dailyItems(pack, daily.day).length,
-      practice: practice != null,
-    }),
+    ...initialDuel(
+      story
+        ? storyRound(pack, story.scene, 0, story.difficulty)
+        : rules.sampleRound(pack, opts),
+      {
+        minigame: rules.id,
+        dailyTotal: daily && dailyItems(pack, daily.day).length,
+        storyLines: story && youLines(story.scene).length,
+        practice: practice != null,
+      },
+    ),
     lastMissed: practice && [...practice],
   }));
   // The duel's draw order; each duel, START AGAIN included, starts a fresh one.
@@ -106,9 +121,11 @@ export function useSoloDuel(
 
   // GO: a fresh draw order and the first round.
   const begin = () => {
-    const draw = daily
-      ? dailyDraw(pack, daily.day)
-      : ((practice && practiceDraw(practice)) ?? poolDraw());
+    const draw = story
+      ? startStoryDraw(pack, story.scene, story.difficulty)
+      : daily
+        ? dailyDraw(pack, daily.day)
+        : ((practice && practiceDraw(practice)) ?? poolDraw());
 
     drawRef.current = draw;
     dispatch({ type: "start", round: draw.next(), at: performance.now() });

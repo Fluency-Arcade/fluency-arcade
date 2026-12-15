@@ -17,6 +17,7 @@ import { IntlProvider } from "use-intl";
 
 import { authClient } from "@/features/account/authClient";
 import { SettingsProvider } from "@/features/settings/SettingsProvider";
+import { StoryStepsProvider } from "@/features/story/StoryStepsProvider";
 import { colors } from "@/theme/theme";
 
 // Hermes has no Intl.PluralRules, which use-intl needs for the shared ICU
@@ -83,6 +84,14 @@ function Screens() {
           <Stack.Screen name="wordbies" options={GAME} />
           <Stack.Screen name="daily" options={GAME} />
           <Stack.Screen name="wordbook" />
+          <Stack.Screen name="story/index" />
+          <Stack.Screen name="story/[sceneId]/index" />
+          <Stack.Screen name="story/[sceneId]/listen" />
+          <Stack.Screen name="story/[sceneId]/words" />
+          <Stack.Screen
+            name="story/[sceneId]/play/[difficulty]"
+            options={GAME}
+          />
         </Stack.Protected>
         <Stack.Protected guard={!signedIn}>
           <Stack.Screen name="sign-in" />
@@ -94,7 +103,8 @@ function Screens() {
 
 /**
  * The app's frame: the two fonts, the English interface text (ADR 0023), the
- * remembered settings, what is read of the account, and the screens, which change with no slide
+ * remembered settings, what is read of the account, story mode's steps
+ * opened, and the screens, which change with no slide
  * (pixel style: no smooth motion).
  */
 export default function RootLayout() {
@@ -125,7 +135,9 @@ export default function RootLayout() {
       <Suspense fallback={null}>
         <QueryClientProvider client={queryClient}>
           <SettingsProvider>
-            <Screens />
+            <StoryStepsProvider>
+              <Screens />
+            </StoryStepsProvider>
           </SettingsProvider>
         </QueryClientProvider>
       </Suspense>
