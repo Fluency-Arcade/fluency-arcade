@@ -27,7 +27,7 @@ export function WordbiesSkeleton({ t }: { t: Translator }) {
 
   return (
     <Skeleton status={t("nav.loading")}>
-      <div className={`${styles.screen} ${w.screen}`}>
+      <div className={`${styles.screen} ${styles.arcadeScreen} ${w.screen}`}>
         <div className={styles.modeBar}>
           <span className={`${u.button} ${styles.modeButton}`}>
             <ChevronIcon className={styles.backChevron} />

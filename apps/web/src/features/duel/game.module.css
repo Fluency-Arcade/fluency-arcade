@@ -65,10 +65,12 @@
   --screen-gap: calc(14px * var(--s));
 }
 
-/* An arcade game's screen (#821): wider, for its scene, as Wordbies' is. */
+/* An arcade game's screen (#821): wider, for its scene, and as tall as the
+   window, so the scene takes all the height left and the answer row sits at
+   the bottom with no empty band under it (#840). */
 .arcadeScreen {
   max-width: calc(1220px * var(--s));
-  max-height: calc(900px * var(--s));
+  max-height: none;
 }
 
 /* Wrong answer: the edge of the whole page flashes pink-red. Fixed to the

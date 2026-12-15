@@ -18,15 +18,27 @@
 .scene {
   /* Art rows between the front row's feet and the scene's bottom. */
   --floor: 8;
-  --art: 4px;
+  --art-base: 4px;
+  --art: var(--art-base);
 
   position: relative;
   flex: 1;
   min-height: calc(40 * var(--art));
+  container-type: size;
   overflow: hidden;
   image-rendering: pixelated;
   background: var(--ink);
   border-block-start: var(--border);
+}
+
+/* A scene bigger than the world at its usual size scales the art up until the
+   world covers it (#840): edge to edge, cropped at the right and the top like
+   the board, never boxed in by the ink behind it. */
+.scene:not(.closed) > * {
+  --art: max(
+    var(--art-base),
+    round(up, max(100cqw / 400, 100cqh / (220 + var(--floor))), 1px)
+  );
 }
 
 /* Game over: a shorter strip of the closed kiosk, the canopy left off. */
@@ -759,14 +771,14 @@ button.say:hover:not([aria-disabled="true"]) {
 
 @media (width < 1200px) {
   .scene {
-    --art: 3px;
+    --art-base: 3px;
   }
 }
 
 @media (width < 600px) {
   .scene {
     --floor: 56;
-    --art: 2px;
+    --art-base: 2px;
   }
 
   .closed {

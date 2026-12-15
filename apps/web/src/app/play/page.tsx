@@ -39,7 +39,7 @@ async function Fallback() {
 
   return (
     <div className={styles.page}>
-      <DuelSkeleton t={t} plate={t("nav.arcade")} />
+      <DuelSkeleton t={t} plate={t("nav.arcade")} arcade />
     </div>
   );
 }

@@ -85,7 +85,7 @@ export function Wordbies({
   useEscape(onMenu, { enabled: leavesOnEscape(phase) });
 
   return (
-    <main className={`${styles.screen} ${w.screen}`}>
+    <main className={`${styles.screen} ${styles.arcadeScreen} ${w.screen}`}>
       {hurtKey > 0 && (
         <div key={hurtKey} className={styles.hurtFlash} aria-hidden="true" />
       )}
