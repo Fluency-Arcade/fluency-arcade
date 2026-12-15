@@ -30,8 +30,7 @@ export function RaceHud({
           className={r.stat}
           aria-label={t("race.timeLeftAria", { n: secondsLeft })}
         >
-          <ClockIcon />
-          <span className={r.value}>{clockText(secondsLeft)}</span>
+          <RaceClock secondsLeft={secondsLeft} />
         </span>
         <span
           role="img"
@@ -53,6 +52,16 @@ export function RaceHud({
         <span className={r.best}>{t("race.best", { n: state.best })}</span>
       )}
     </div>
+  );
+}
+
+/** The time left as the HUD draws it, its pixel clock first; HOW TO PLAY shows it too. */
+export function RaceClock({ secondsLeft }: { secondsLeft: number }) {
+  return (
+    <>
+      <ClockIcon />
+      <span className={r.value}>{clockText(secondsLeft)}</span>
+    </>
   );
 }
 

@@ -8,8 +8,8 @@ import type { ReactNode } from "react";
 
 import { type AnyMinigame, isRoundMinigame } from "@/game/types";
 
-import { HowToStep } from "../../components/HowToParts";
 import { FindMyLevel } from "../level-check/FindMyLevel";
+import { WordbiesSteps } from "../wordbies/WordbiesSteps";
 import { useSoloSettings } from "./soloSettings";
 
 import tm from "../../components/title.module.css";
@@ -62,28 +62,22 @@ export function MinigameHowTo({
   );
 }
 
-/** Wordbies' HOW TO PLAY: its steps in words, its rule and FIND MY LEVEL. */
+/** Wordbies' HOW TO PLAY: its steps, drawn with the run's parts, its rule and FIND MY LEVEL. */
 export function WordbiesHowTo({
-  packId,
+  pack,
   signedIn,
 }: {
-  packId: string;
+  pack: LanguagePack;
   signedIn: boolean;
 }) {
   const t = useTranslations();
+  const { direction } = useSoloSettings();
 
   return (
     <HowToBody
-      steps={[0, 1, 2].map((i) => (
-        <HowToStep
-          key={i}
-          n={i + 1}
-          visual={null}
-          text={t(`wordbies.howTo.steps.${i}`)}
-        />
-      ))}
+      steps={<WordbiesSteps pack={pack} direction={direction} />}
       rules={[t("wordbies.howTo.rule")]}
-      findMyLevel={<FindMyLevel packId={packId} signedIn={signedIn} />}
+      findMyLevel={<FindMyLevel packId={pack.meta.id} signedIn={signedIn} />}
     />
   );
 }

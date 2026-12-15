@@ -5,11 +5,12 @@ import {
 import { HAS_CONTENT } from "@fluency-arcade/core/game/minigames/shared/content";
 import { useTranslations } from "next-intl";
 
-import { HowToStep, StageProgressVisual } from "@/components/HowToParts";
+import { HowToStep } from "@/components/HowToParts";
 import { wordBreakStyle } from "@/components/LangSpan";
 
 import { ListenIcon } from "../../../components/icons/ListenIcon";
 import type { Minigame, ShowcaseProps } from "../../types";
+import { DanceLaneStep } from "./DanceLane";
 import { DanceOffResult } from "./DanceOffResult";
 import { ListeningPlayArea } from "./ListeningPlayArea";
 
@@ -49,7 +50,7 @@ function ListeningHowTo(props: ShowcaseProps) {
       <HowToStep
         n={3}
         text={t("minigameInfo.listening.steps.2")}
-        visual={<StageProgressVisual />}
+        visual={<DanceLaneStep className={styles.stepLane} />}
       />
     </>
   );

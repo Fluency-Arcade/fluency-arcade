@@ -19,3 +19,11 @@
   height: calc(26px * var(--s));
   color: var(--ink);
 }
+
+/* The how-to's last step: the note hopping along the lane's pips, at 1.5 screen pixels an art pixel. */
+.stepLane {
+  --art: calc(1.5px * var(--s));
+
+  display: flex;
+  image-rendering: pixelated;
+}
