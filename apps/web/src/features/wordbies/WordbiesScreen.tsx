@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { use } from "react";
 
 import { useSoloSettings } from "@/features/single-player/soloSettings";
+import { useWordsFrom } from "@/features/single-player/wordsFrom";
 import { useViewportHeight, viewportVars } from "@/lib/useViewportHeight";
 
 import { packVars } from "../../components/packVars";
@@ -18,7 +19,8 @@ import styles from "../duel/game.module.css";
 
 /**
  * `/wordbies`: a Wordbies run in the chosen pack, at the Single player
- * area's remembered difficulty and Word Strike's direction. It suspends
+ * area's remembered difficulty, Word Strike's direction and, for an
+ * account, WORDS FROM (#785). It suspends
  * until the pack's words arrive, inside the page's Suspense, whose fallback
  * is the run's skeleton.
  */
@@ -28,7 +30,9 @@ export function WordbiesScreen() {
   const pack = use(loadPack(shell.meta.id));
   const { difficulty, direction } = useSoloSettings();
   const visible = useViewportHeight();
-  const { bests } = useScreenAccount();
+  const { user, bests } = useScreenAccount();
+  const wordsFrom = useWordsFrom(shell.meta.id, pack, user != null);
+  const mix = wordsFrom?.mix;
 
   return (
     <PortalRoot
@@ -39,6 +43,8 @@ export function WordbiesScreen() {
         pack={pack}
         difficulty={difficulty}
         direction={direction}
+        // Wordbook words at the difficulty's tiers only, as its new words are.
+        mix={mix && { ...mix, capBookTier: true }}
         // An account with no run yet has a best of 0, as in a duel.
         best={bests && wordbiesBest(bests)}
         onMenu={() => router.push("/single-player")}

@@ -14,6 +14,7 @@ import type {
   Difficulty,
   Direction,
   RoundDraw,
+  WordMixChoice,
 } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useQueryClient } from "@tanstack/react-query";
@@ -32,7 +33,7 @@ const CLOCK_MS = 50;
 
 /**
  * A Wordbies run's controller: wires the pure reducer to the countdown, the
- * run clock, Word Strike's draw, the tab being hidden, the best score and
+ * run clock, Word Strike's draw (from the word mix with one), the tab being hidden, the best score and
  * word history (accounts only). Each run, play again included, deals a
  * fresh draw.
  */
@@ -40,6 +41,8 @@ export function useWordbies(
   pack: LanguagePack,
   difficulty: Difficulty,
   direction: Direction,
+  /** The word mix by WORDS FROM, as it stands at GO; undefined deals the tier list. */
+  mix: WordMixChoice | undefined,
   /** The account's best in this pack, as the page read it; null for a guest. */
   best: number | null,
 ) {
@@ -81,7 +84,11 @@ export function useWordbies(
 
   // GO: a fresh draw and run id. Only the countdown's timeout calls it.
   const begin = useEffectEvent(() => {
-    const draw = wordStrikeRules.startDraw(pack, { direction, difficulty });
+    const draw = wordStrikeRules.startDraw(pack, {
+      direction,
+      difficulty,
+      mix,
+    });
 
     if (missedRef.current?.length) {
       draw.workIn(missedRef.current);
