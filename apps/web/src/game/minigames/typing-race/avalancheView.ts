@@ -1,7 +1,6 @@
 import { AVALANCHE, RACE } from "@fluency-arcade/core/config/game";
 import {
-  avalancheAt,
-  avalanchePace,
+  runChase,
   sledPose,
 } from "@fluency-arcade/core/game/minigames/typing-race/avalanche";
 import type { RaceState } from "@fluency-arcade/core/game/minigames/typing-race/race";
@@ -30,11 +29,7 @@ export function avalancheView(
       : phase === "gameOver"
         ? end
         : startedAt;
-  const chase = avalancheAt(
-    state,
-    avalanchePace(state.bestAtStart, difficulty),
-    at,
-  );
+  const chase = runChase(state, difficulty, at);
   const checkpointMs = AVALANCHE.checkpointsMs.at(chase.checkpoint - 1);
   const steeper =
     phase === "playing" &&

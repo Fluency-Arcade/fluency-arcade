@@ -108,6 +108,17 @@ export const avalanchePace = (
   difficulty: Difficulty,
 ): number => (best ? best : AVALANCHE.setPace[difficulty]);
 
+/**
+ * A run's chase at `at`, at its own pace: the one place the controller (which
+ * ends the run on a catch) and the scene (which shows it) both read it from.
+ */
+export const runChase = (
+  race: Pick<RaceState, "startedAt" | "done" | "bestAtStart">,
+  difficulty: Difficulty,
+  at: number,
+): Avalanche =>
+  avalancheAt(race, avalanchePace(race.bestAtStart, difficulty), at);
+
 /** Stik's pose on the sledge, a tag of the sprite sheet. */
 export type SledPose = "ride" | "cheer" | "stumble" | "tumble" | "dusted";
 

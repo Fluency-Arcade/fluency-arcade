@@ -1,9 +1,6 @@
 import { AVALANCHE, RACE, RULES } from "@fluency-arcade/core/config/game";
 import { missedIds } from "@fluency-arcade/core/features/coach/gameOverTip";
-import {
-  avalancheAt,
-  avalanchePace,
-} from "@fluency-arcade/core/game/minigames/typing-race/avalanche";
+import { runChase } from "@fluency-arcade/core/game/minigames/typing-race/avalanche";
 import {
   initialRace,
   raceReducer,
@@ -158,11 +155,7 @@ export function useRace(
     const id = window.setInterval(() => {
       const at = performance.now();
       const race = stateRef.current;
-      const { caughtAt } = avalancheAt(
-        race,
-        avalanchePace(race.bestAtStart, difficulty),
-        Math.min(end, at),
-      );
+      const { caughtAt } = runChase(race, difficulty, Math.min(end, at));
 
       setNow(at);
 

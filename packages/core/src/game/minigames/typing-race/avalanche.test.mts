@@ -7,7 +7,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { avalancheAt, avalanchePace, sledPose } from "./avalanche.ts";
+import { avalancheAt, avalanchePace, runChase, sledPose } from "./avalanche.ts";
 
 /** A run that started at 1000 ms with these words finished. */
 const run = (done: { right: boolean; endedAt: number }[] = []) => ({
@@ -113,6 +113,18 @@ describe("avalanchePace", () => {
       ],
       [15, 25, 35],
     );
+  });
+});
+
+describe("runChase", () => {
+  it("chases at the account's best when the run started, or the set pace", () => {
+    // 6 words at 30 WPM: caught 12 s after GO; at the normal set pace of 25 WPM, 14.4 s.
+    const caughtAt = (bestAtStart: number | null) =>
+      Math.round(
+        runChase({ ...run(), bestAtStart }, "normal", 20_000).caughtAt ?? 0,
+      );
+
+    assert.deepEqual([caughtAt(30), caughtAt(null)], [13_000, 15_400]);
   });
 });
 
