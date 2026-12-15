@@ -37,14 +37,17 @@ export const fullSentence = (gap: GapPrompt): string =>
 export const sentenceWords = (gap: GapPrompt): string[] =>
   gap.tiles ?? splitOnSpaces(fullSentence(gap));
 
-/** The punctuation that opens and ends a sentence, e.g. "¿" and "?"; empty where there is none. */
+/**
+ * The punctuation that opens and ends a sentence, e.g. "¿" and "?", with the
+ * spaces French sets it apart by (" ?", "« "); empty where there is none.
+ */
 function edgePunctuation(sentence: string): {
   start: string;
   end: string;
 } {
   const trimmed = sentence.trim();
-  const start = /^\p{P}*/u.exec(trimmed)?.[0] ?? "";
-  const end = /\p{P}*$/u.exec(trimmed.slice(start.length))?.[0] ?? "";
+  const start = /^[\p{P}\s]*/u.exec(trimmed)?.[0] ?? "";
+  const end = /[\p{P}\s]*$/u.exec(trimmed.slice(start.length))?.[0] ?? "";
 
   return { start, end };
 }
@@ -55,16 +58,12 @@ const lowerFirst = (word: string): string =>
 
 /** A sentence's space-split words without its opening and final punctuation. */
 function wordsInside(sentence: string): string[] {
-  const words = splitOnSpaces(sentence);
-  const { start, end } = edgePunctuation(sentence);
-  const last = words.length - 1;
+  const trimmed = sentence.trim();
+  const { start, end } = edgePunctuation(trimmed);
 
-  return words.map((w, i) => {
-    const from = i === 0 ? start.length : 0;
-    const to = i === last ? w.length - end.length : w.length;
-
-    return w.slice(from, Math.max(from, to));
-  });
+  return splitOnSpaces(
+    trimmed.slice(start.length, trimmed.length - end.length),
+  );
 }
 
 /**
@@ -243,9 +242,7 @@ export function sentenceProblems(gap: GapPrompt): string[] {
 /** Whether the gap's sentence has few enough words to build quickly and few enough tiles to fit a phone. */
 export function isBuildable(gap: GapPrompt): boolean {
   const { min, max } = RULES.sentenceWords;
-  const count = gap.tiles
-    ? insideWords(gap).length
-    : splitOnSpaces(fullSentence(gap)).length;
+  const count = insideWords(gap).length;
 
   return count >= min && count <= max;
 }
