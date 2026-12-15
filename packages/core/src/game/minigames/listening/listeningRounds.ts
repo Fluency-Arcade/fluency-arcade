@@ -2,15 +2,10 @@
  * Listening's rounds: plain functions with no React, so they can be tested
  * with `node --test`. Relative imports keep it loadable there.
  */
-import { MAX_TIER, RULES } from "../../../config/game.ts";
+import { RULES } from "../../../config/game.ts";
 import { withoutClarifier } from "../../../lib/matching.ts";
 import { shuffle } from "../../../lib/random.ts";
-import {
-  askableGaps,
-  askableWords,
-  itemTier,
-  wordsUpToTier,
-} from "../../../packs/index.ts";
+import { askableGaps, askableWords, itemTier } from "../../../packs/index.ts";
 import type {
   GapPrompt,
   LanguagePack,
@@ -30,6 +25,7 @@ import {
   choiceRound,
 } from "../multiple-choice/multipleChoiceRounds.ts";
 import { fullSentence } from "../sentence-building/sentenceBuildingRounds.ts";
+import { drawWords } from "../shared/wordMix.ts";
 
 /** A word's target forms as they are said: a clarifier, "bat (animal)", is not read out. */
 const saidForms = (word: WordItem) =>
@@ -162,8 +158,9 @@ export const hasListeningSentences = (pack: LanguagePack): boolean =>
   RULES.choiceOptions;
 
 /**
- * The difficulty's tiers in a shuffled draw order: its words, or with
- * SENTENCES its gap sentences (words when it has none, or the pack too few).
+ * The difficulty's tiers in a shuffled draw order: its words (or the word
+ * mix), or with SENTENCES its gap sentences (words when it has none, or the
+ * pack too few).
  */
 export function startListeningDraw(
   pack: LanguagePack,
@@ -179,7 +176,7 @@ export function startListeningDraw(
     );
   }
 
-  return choiceDraw(wordsUpToTier(pack, MAX_TIER[opts.difficulty]), (word) =>
+  return choiceDraw(drawWords(pack, opts.difficulty, opts.mix), (word) =>
     buildListeningRound(pack, word, Math.random),
   );
 }

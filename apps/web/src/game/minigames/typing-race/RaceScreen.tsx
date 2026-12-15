@@ -38,6 +38,7 @@ const TYPES_ANSWERS = { typesAnswers: true } as const;
 export function RaceScreen({
   pack,
   difficulty,
+  mix,
   account,
   onMenu,
   onOpenSignIn,
@@ -49,6 +50,7 @@ export function RaceScreen({
     pack,
     difficulty,
     text,
+    mix,
   );
   const tip = useKeyboardTip(
     TYPES_ANSWERS,

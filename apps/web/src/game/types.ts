@@ -11,6 +11,7 @@ import type {
   Phase,
   Round,
   RoundRules,
+  WordMixChoice,
 } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import type { ComponentType, ReactNode } from "react";
@@ -118,6 +119,8 @@ interface MinigameRules extends MinigameBasics<RoundMinigameId>, RoundRules {
 export interface MinigameScreenProps {
   pack: LanguagePack;
   difficulty: Difficulty;
+  /** WORDS FROM's word mix for WORDS; absent for a guest. */
+  mix?: WordMixChoice;
   account: Account;
   onMenu: () => void;
   /** Opens the sign-in dialog for a guest's coach tip. */

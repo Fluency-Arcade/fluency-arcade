@@ -13,6 +13,7 @@ import {
   DifficultySwitch,
   DirectionSwitch,
 } from "../settings/SettingsSwitches";
+import { WordsFromSlider } from "./WordsFromSlider";
 
 import tm from "../../components/title.module.css";
 
@@ -23,9 +24,10 @@ const COMBO_ONLY = ["sharedRules.combo"] as const;
 
 /**
  * One minigame's settings and how-to panel: the difficulty switch with
- * FIND MY LEVEL for an account (board Lv59Adjust), the
- * direction switch (Word Strike only) and HOW TO PLAY with its illustrated
- * steps and rules. On a desktop they sit in the Single player area's side
+ * FIND MY LEVEL for an account (board Lv59Adjust), WORDS FROM (an account's,
+ * for the games that draw a word mix), the direction switch (Word Strike
+ * only) and HOW TO PLAY with its illustrated steps and rules. On a desktop
+ * they sit in the Single player area's side
  * column, in light text with the DIFFICULTY label showing (board LayoutSet);
  * on a phone or tablet in the SETTINGS dialog, the how-to on a light panel and
  * the difficulty named for screen readers only (LayoutSetDialog*).
@@ -85,6 +87,8 @@ export function MinigameSettings({
           <FindMyLevel packId={pack.meta.id} />
         </div>
       )}
+
+      <WordsFromSlider minigameId={minigame.id} />
 
       {minigame.usesDirection && (
         <DirectionSwitch

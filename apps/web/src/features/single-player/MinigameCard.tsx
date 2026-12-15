@@ -1,12 +1,14 @@
 import type { MinigameOptions } from "@fluency-arcade/core/game/types";
 import type { LanguagePack, PackShell } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
-import type { Ref } from "react";
+import { type Ref, use } from "react";
 
 import type { AnyMinigame } from "@/game/types";
 
 import { Button } from "../../components/ui/Button";
 import { Panel } from "../../components/ui/Panel";
+import { SoloMenuContext } from "./soloMenu";
+import { usesWordMix } from "./wordsFrom";
 
 import tm from "../../components/title.module.css";
 
@@ -29,6 +31,10 @@ export function MinigameCard({
 }) {
   const t = useTranslations();
 
+  // START waits for the Wordbook a word mix draws on.
+  const waitsForWordbook =
+    (use(SoloMenuContext)?.wordsFrom?.waiting ?? false) &&
+    usesWordMix(minigame.id);
   const name = t(`modes.${minigame.id}`);
   const Preview = minigame.Preview;
 
@@ -47,7 +53,7 @@ export function MinigameCard({
         ref={playRef}
         variant="primary"
         className={tm.play}
-        disabled={!content}
+        disabled={!content || waitsForWordbook}
         onClick={() => onPlay(minigame.id)}
       >
         {t("title.play")}

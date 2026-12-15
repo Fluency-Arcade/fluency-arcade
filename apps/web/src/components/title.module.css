@@ -499,6 +499,53 @@
   background: var(--ink);
 }
 
+/* WORDS FROM: a native range under DIFFICULTY, its step named beside the
+   label and NEW and WORDBOOK under its ends; only the browser's own range,
+   in the settings' colours. */
+.wordsFrom {
+  display: flex;
+  flex-direction: column;
+  gap: calc(8px * var(--s));
+}
+
+.wordsFromHead {
+  display: flex;
+  gap: calc(12px * var(--s));
+  justify-content: space-between;
+  margin-block-start: calc(4px * var(--s));
+  font-size: calc(14px * var(--s));
+  color: var(--set-sub);
+  letter-spacing: calc(3px * var(--s));
+}
+
+.wordsFromLabel {
+  text-transform: uppercase;
+}
+
+.wordsFromValue {
+  color: var(--set-fg);
+  letter-spacing: 1px;
+}
+
+.wordsFromField {
+  display: block;
+}
+
+.wordsFromRange {
+  display: block;
+  width: 100%;
+  margin: 0;
+  accent-color: var(--player);
+}
+
+.wordsFromEnds {
+  display: flex;
+  justify-content: space-between;
+  font-size: calc(12px * var(--s));
+  color: var(--set-sub);
+  letter-spacing: calc(2px * var(--s));
+}
+
 /* A small switch: the direction rounds are asked in, then a track and knob;
    on (reversed) moves the knob across and lights the track. */
 .directionSwitch {

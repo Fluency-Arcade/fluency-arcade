@@ -92,7 +92,7 @@ export function MinigameCards({
     settings,
     step,
     pick: setActiveIndex,
-    onPlay,
+    play: () => playButton.current?.click(),
   });
 
   return (

@@ -7,8 +7,9 @@ import type { SoloSettings } from "@/features/single-player/soloSettings";
 import type { AnyMinigame } from "@/game/types";
 import { keyOwnedElsewhere, numberKey } from "@/lib/keys";
 
-/** Controls that handle the arrow keys themselves (a Radix group's own arrows), or the Reverse switch. */
-const OWNS_ARROWS = '[data-radix-collection-item], [role="switch"]';
+/** Controls that handle the arrow keys themselves (a Radix group's own arrows, WORDS FROM's range), or the Reverse switch. */
+const OWNS_ARROWS =
+  '[data-radix-collection-item], [role="switch"], input[type="range"]';
 
 /**
  * The Single player cards' keys, on the whole page: the arrow keys follow
@@ -25,7 +26,7 @@ export function useCardKeys({
   settings: { difficulty, setDifficulty },
   step,
   pick,
-  onPlay,
+  play,
 }: {
   enabled: boolean;
   /** The active card. */
@@ -35,7 +36,8 @@ export function useCardKeys({
   settings: SoloSettings;
   step: (delta: 1 | -1) => void;
   pick: (index: number) => void;
-  onPlay: (id: string) => void;
+  /** Presses the active card's PLAY: a disabled PLAY (its pack or the Wordbook still loading) plays nothing. */
+  play: () => void;
 }) {
   const onKey = useEffectEvent((e: KeyboardEvent) => {
     const target = e.target instanceof Element ? e.target : null;
@@ -66,7 +68,7 @@ export function useCardKeys({
         }
       }
     } else if (e.key === "Enter" && !target?.closest("button, input, a")) {
-      onPlay(active.id);
+      play();
     } else if (n !== undefined) {
       pick(n - 1);
     }

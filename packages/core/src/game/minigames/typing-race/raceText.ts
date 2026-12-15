@@ -3,18 +3,19 @@
  * with its gap filled in) and their shuffled draw order. Plain functions
  * with no React; relative imports keep it loadable by `node --test`.
  */
-import { MAX_TIER, type RACE_TEXTS } from "../../../config/game.ts";
+import type { RACE_TEXTS } from "../../../config/game.ts";
 import { withoutClarifier } from "../../../lib/matching.ts";
 import { drawOrder } from "../../../lib/random.ts";
-import { askableWords, wordsUpToTier } from "../../../packs/index.ts";
+import { askableWords } from "../../../packs/index.ts";
 import type {
   GapPrompt,
   LanguagePack,
   WordItem,
 } from "../../../packs/types.ts";
-import type { Difficulty } from "../../types.ts";
+import type { Difficulty, WordMixChoice } from "../../types.ts";
 import { gapPool } from "../gap-guard/gapGuardRounds.ts";
 import { fullSentence } from "../sentence-building/sentenceBuildingRounds.ts";
+import { drawWords } from "../shared/wordMix.ts";
 
 /** WORDS or SENTENCES, picked before START. */
 export type RaceText = (typeof RACE_TEXTS)[number];
@@ -52,7 +53,8 @@ const gapPiece = (gap: GapPrompt): RacePiece => ({
 });
 
 /**
- * Everything the run can deal for this text and difficulty. A difficulty
+ * Everything the run can deal for this text and difficulty: WORDS from the
+ * word mix with `mix` (a signed-in player's WORDS FROM). A difficulty
  * with no sentences deals every word instead, so a run never has nothing to
  * type (`hasContent` asks for words).
  */
@@ -60,10 +62,11 @@ export function racePool(
   pack: LanguagePack,
   text: RaceText,
   difficulty: Difficulty,
+  mix?: WordMixChoice,
 ): RacePiece[] {
   const pool =
     text === "words"
-      ? wordsUpToTier(pack, MAX_TIER[difficulty]).map(wordPiece)
+      ? drawWords(pack, difficulty, mix).map(wordPiece)
       : gapPool(pack, difficulty).map(gapPiece);
 
   return pool.length > 0 ? pool : askableWords(pack).map(wordPiece);

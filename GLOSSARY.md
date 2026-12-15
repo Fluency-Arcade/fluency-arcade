@@ -57,6 +57,13 @@ The number of right answers in a row; it multiplies points up to a cap.
 Easy, Normal or Hard, picked in the Single player area (in the side column on a desktop, in the settings dialog on a phone or tablet; ↑ ↓ change it too); one setting shared by every minigame, remembered in this browser. It decides which tiers the duel draws items from: Easy tier 1, Normal tiers 1–2, Hard every tier. A gap sentence counts as the tier of the item it tests. It does not change the fuse.
 _Avoid_: Level (a stage is a level of the duel), mode
 
+**Words from**:
+An account's setting under DIFFICULTY in the Single player area, for Typing race and Listening (it applies with WORDS): a native slider of five steps from NEW to WORDBOOK, read as ALL NEW, 25% WORDBOOK, HALF, 75% WORDBOOK or ALL WORDBOOK, setting how much of a game's **word mix** comes from the account's Wordbook. Remembered in this browser for both games. Until the player first moves it, ALL NEW while the account's Wordbook in the pack has fewer than 30 words, HALF from then. A guest has no Wordbook and doesn't see it (#771, ADR 0033).
+_Avoid_: source, word source
+
+**Word mix**:
+The up to 40 words a signed-in player's Typing race or Listening with WORDS draws from at START, in place of the difficulty's tiers: the **words from** share of 40 from the Wordbook (items answered at least once outside Typing race, any tier, lowest recall chance first: DUE by recall chance, then the rest soonest due first), the rest new words (never answered, from the difficulty's tiers, shuffled). A side that runs short is filled from the other, so a mix never has fewer words than the tier list it replaces. While the Wordbook loads PLAY waits; if it can't be read, the game draws the tier list (#771, ADR 0033).
+
 **Level check**:
 A new account's first screen after the language step or signing in, at `/` in place of the hub (ADR 0032), on a pack with made-up words: WHERE ARE YOU? (four tiles; BRAND NEW sets Easy at once), then bands of words to tap as known, a five-word quick check of words tapped, and the result, which sets the difficulty: level 0 Easy, 1 Normal, 2 or 3 Hard. The level is the highest band passed, one lower at two or more quick check misses. Shown once per browser (SKIP or the end sets the `wd-level-check` cookie) and only to an account with no game yet; FIND MY LEVEL by the Single player area's difficulty retakes it at `/level`. The next five solo game overs after it may offer TOO EASY? or TOUGH ONE?, a move up or down a difficulty. Nothing is saved to the account.
 _Avoid_: Placement test, onboarding quiz

@@ -1,4 +1,7 @@
-import type { RoundMinigameId } from "../game/minigames/shared/ids.ts";
+import type {
+  MinigameId,
+  RoundMinigameId,
+} from "../game/minigames/shared/ids.ts";
 
 /** Display name of the game. Rename here. */
 export const GAME_NAME = "Fluency Arcade";
@@ -23,6 +26,8 @@ export const SETTING_KEYS = {
   studyDirection: "word-duel:study-direction",
   /** Story mode's difficulty, the one last picked on a scene page (#594). */
   storyDifficulty: "word-duel:story-difficulty",
+  /** WORDS FROM, the Wordbook's share of a word mix (#771); unset until the player first moves it. */
+  wordsFrom: "word-duel:words-from",
   /** The solo game overs left that may nudge the difficulty after a level check (#769). */
   levelNudges: "word-duel:level-nudges",
 } as const;
@@ -177,6 +182,23 @@ export const MATCH = {
   /** A board's one fuse is this share of Matching pairs' round fuse for each pair on it. */
   fuseShare: 0.5,
 } as const;
+
+/** WORDS FROM's five steps, NEW to WORDBOOK: the Wordbook's share of a word mix, in percent. */
+export const WORDS_FROM = [0, 25, 50, 75, 100] as const;
+
+/** The word mix a solo game draws from for a signed-in player (#771). */
+export const WORD_MIX = {
+  /** Words in a mix: the Wordbook share and the new share together. */
+  size: 40,
+  /** WORDS FROM before it's first moved: ALL NEW under this many Wordbook words in the pack, HALF from then. */
+  halfFrom: 30,
+} as const;
+
+/** The Single player area's games WORDS FROM applies to: those that draw pack words by difficulty, with WORDS. */
+export const WORD_MIX_MINIGAMES: readonly MinigameId[] = [
+  "listening",
+  "typing-race",
+];
 
 /** Listening's speech (the browser's own voices). */
 export const LISTENING = {

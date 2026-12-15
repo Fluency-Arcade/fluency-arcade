@@ -37,6 +37,20 @@ export const en = {
     label: "Difficulty",
     names: { easy: "EASY", normal: "NORMAL", hard: "HARD" },
   },
+  /** WORDS FROM (#771): how much of a solo game comes from the Wordbook, for an account. */
+  wordsFrom: {
+    label: "Words from",
+    new: "NEW",
+    wordbook: "WORDBOOK",
+    /** The five steps, NEW to WORDBOOK. */
+    steps: {
+      allNew: "ALL NEW",
+      quarter: "25% WORDBOOK",
+      half: "HALF",
+      threeQuarters: "75% WORDBOOK",
+      allWordbook: "ALL WORDBOOK",
+    },
+  },
   /** The level check (#769, round 59 option B): a new account finds its difficulty. */
   levelCheck: {
     title: "FIND YOUR LEVEL",
