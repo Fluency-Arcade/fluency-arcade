@@ -122,7 +122,6 @@ function ReadyControls({
 /** One round on the floor: Boom calls the word (REPLAY and SLOWER call it again), the note hops, the outcome shows. Mounted once per round. */
 function DanceRound({
   state,
-  pack,
   onSpoken,
   onCalling,
   answerBy,
