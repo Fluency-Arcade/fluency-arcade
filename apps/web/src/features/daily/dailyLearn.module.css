@@ -202,6 +202,11 @@
     flex: 1 1 60%;
   }
 
+  /* Room for a two-line phrase, so the rows stand the same loading or loaded. */
+  .list {
+    grid-auto-rows: minmax(calc(84px * var(--s)), 1fr);
+  }
+
   .row {
     padding: 8px 12px;
   }
