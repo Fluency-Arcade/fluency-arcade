@@ -10,7 +10,29 @@
       "iphone": "Chinese, Simplified > Pinyin – QWERTY",
       "android": "Chinese (Simplified) > Pinyin"
     },
-    "wordBreak": "normal"
+    "wordBreak": "normal",
+    "voices": [
+      {
+        "name": "Tingting",
+        "gender": "female"
+      },
+      {
+        "name": "Lili",
+        "gender": "female"
+      },
+      {
+        "name": "Xiaoxiao",
+        "gender": "female"
+      },
+      {
+        "name": "Yunxi",
+        "gender": "male"
+      },
+      {
+        "name": "Google 普通话",
+        "gender": "female"
+      }
+    ]
   },
   "base": {
     "name": "English",

@@ -6,7 +6,33 @@
     "code": "pl",
     "dir": "ltr",
     "script": "latin",
-    "wordBreak": "normal"
+    "wordBreak": "normal",
+    "voices": [
+      {
+        "name": "Zosia",
+        "gender": "female"
+      },
+      {
+        "name": "Zofia",
+        "gender": "female"
+      },
+      {
+        "name": "Marek",
+        "gender": "male"
+      },
+      {
+        "name": "Paulina",
+        "gender": "female"
+      },
+      {
+        "name": "Adam",
+        "gender": "male"
+      },
+      {
+        "name": "Google polski",
+        "gender": "female"
+      }
+    ]
   },
   "base": {
     "name": "English",

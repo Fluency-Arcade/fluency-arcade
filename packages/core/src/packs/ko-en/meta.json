@@ -6,7 +6,33 @@
     "code": "ko",
     "dir": "ltr",
     "script": "hangul",
-    "wordBreak": "keep-all"
+    "wordBreak": "keep-all",
+    "voices": [
+      {
+        "name": "Yuna",
+        "gender": "female"
+      },
+      {
+        "name": "SunHi",
+        "gender": "female"
+      },
+      {
+        "name": "InJoon",
+        "gender": "male"
+      },
+      {
+        "name": "Hyunsu",
+        "gender": "male"
+      },
+      {
+        "name": "Heami",
+        "gender": "female"
+      },
+      {
+        "name": "Google 한국의",
+        "gender": "female"
+      }
+    ]
   },
   "base": {
     "name": "English",

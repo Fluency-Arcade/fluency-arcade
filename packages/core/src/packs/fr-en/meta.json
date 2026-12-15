@@ -6,7 +6,45 @@
     "code": "fr",
     "dir": "ltr",
     "script": "latin",
-    "wordBreak": "normal"
+    "wordBreak": "normal",
+    "voices": [
+      {
+        "name": "Thomas",
+        "gender": "male"
+      },
+      {
+        "name": "Amélie",
+        "gender": "female"
+      },
+      {
+        "name": "Audrey",
+        "gender": "female"
+      },
+      {
+        "name": "Jacques",
+        "gender": "male"
+      },
+      {
+        "name": "Denise",
+        "gender": "female"
+      },
+      {
+        "name": "Henri",
+        "gender": "male"
+      },
+      {
+        "name": "Hortense",
+        "gender": "female"
+      },
+      {
+        "name": "Paul",
+        "gender": "male"
+      },
+      {
+        "name": "Google français",
+        "gender": "female"
+      }
+    ]
   },
   "base": {
     "name": "English",
