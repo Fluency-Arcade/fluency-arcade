@@ -554,39 +554,6 @@ test.describe("Avalanche run in Korean", () => {
       .locator("[lang='ko']");
     const input = page.getByRole("textbox", { name: en.race.inputLabel });
 
-    await page.addInitScript(() => {
-      const log: string[] = [];
-      const w = window as unknown as { imeLog: string[] };
-      w.imeLog = log;
-      const P = HTMLInputElement.prototype;
-      const d = Object.getOwnPropertyDescriptor(P, "value")!;
-      Object.defineProperty(P, "value", {
-        configurable: true,
-        get() {
-          return d.get!.call(this);
-        },
-        set(v: string) {
-          log.push(`SET ${JSON.stringify(v)} ${new Error().stack?.split("\n").slice(2, 6).join(" | ")}`);
-          d.set!.call(this, v);
-        },
-      });
-      for (const m of ["focus", "blur", "setSelectionRange"] as const) {
-        const o = P[m] as (...a: unknown[]) => unknown;
-        (P as unknown as Record<string, unknown>)[m] = function (this: HTMLInputElement, ...args: unknown[]) {
-          log.push(`${m} ${JSON.stringify(args)} ${new Error().stack?.split("\n").slice(2, 5).join(" | ")}`);
-          return o.apply(this, args);
-        };
-      }
-      for (const t of ["compositionstart", "compositionupdate", "compositionend", "input", "beforeinput", "focusin", "focusout", "keydown"]) {
-        document.addEventListener(t, (e) => {
-          const el = e.target as HTMLInputElement;
-          log.push(`${t} data=${JSON.stringify((e as CompositionEvent).data ?? "")} value=${JSON.stringify(el.value)} sel=${el.selectionStart},${el.selectionEnd} comp=${(e as InputEvent).isComposing}`);
-        }, true);
-      }
-      new MutationObserver((ms) => {
-        for (const m of ms) for (const n of m.removedNodes) if (n instanceof Element && (n.matches("input") || n.querySelector("input"))) log.push(`REMOVED ${n.tagName}.${n.className}`);
-      }).observe(document, { subtree: true, childList: true });
-    });
     await startDuel(page, en.modes["typing-race"]);
     // Korean has a keyboard of its own: its one-time tip comes first.
     await page.getByRole("button", { name: en.keyboardTip.done }).click();
@@ -595,9 +562,7 @@ test.describe("Avalanche run in Korean", () => {
     const [first, second] = await text.locator(":scope > span").allInnerTexts();
 
     // Each syllable composed key by key (ㅎ, 하, 한), then Space.
-    await page.evaluate(() => ((window as unknown as { imeLog: string[] }).imeLog.length = 0));
     await typeWithIme(page, first);
-    console.log("IMELOG\n" + (await page.evaluate(() => (window as unknown as { imeLog: string[] }).imeLog.join("\n"))));
     await expect(input).toHaveValue(first);
     await input.press("Space");
     await typeWithIme(page, second);
