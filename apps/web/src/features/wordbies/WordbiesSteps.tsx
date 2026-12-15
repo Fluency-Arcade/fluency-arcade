@@ -1,4 +1,7 @@
-import { maskedAnswer } from "@fluency-arcade/core/features/wordbies/wordbiesHints";
+import {
+  letterCount,
+  maskedAnswer,
+} from "@fluency-arcade/core/features/wordbies/wordbiesHints";
 import { wordStrikeRules } from "@fluency-arcade/core/game/minigames/word-strike/wordStrikeRounds";
 import type { Direction } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
@@ -13,7 +16,7 @@ import w from "./wordbies.module.css";
 
 /** The last step's tag halfway through filling in: half the answer's letters, rounded down. */
 const halfShown = (answer: string) =>
-  maskedAnswer(answer, Math.floor(Array.from(answer).length / 2));
+  maskedAnswer(answer, Math.floor(letterCount(answer) / 2));
 
 /**
  * Wordbies' HOW TO PLAY steps, drawn with the run's own parts and the pack's
