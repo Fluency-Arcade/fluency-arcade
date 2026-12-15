@@ -109,6 +109,8 @@ export function ListeningReplay({
         className={`${styles.replay} ${speaking ? styles.saying : ""}`}
         aria-label={t("listening.replayAria")}
         aria-disabled={!canSay}
+        // A click keeps the answer box focused, so the player types straight on.
+        onMouseDown={(e) => e.preventDefault()}
         onClick={canSay ? say : undefined}
       >
         <ListenIcon saying={speaking} className={styles.speaker} />
@@ -119,6 +121,7 @@ export function ListeningReplay({
         className={styles.slower}
         aria-label={t("listening.slowerAria")}
         aria-disabled={!canSay}
+        onMouseDown={(e) => e.preventDefault()}
         onClick={canSay ? saySlower : undefined}
       >
         {t("listening.slower")}
