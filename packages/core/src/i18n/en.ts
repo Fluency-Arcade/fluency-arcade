@@ -225,14 +225,17 @@ export const en = {
     paid: "PAID ✓",
     void: "VOID",
     itWas: "IT WAS <b>{answer}</b>",
-    combo: "×{n}",
-    comboAria: "Combo {n}",
-    stage: "STAGE {n}",
     rushHour: "RUSH HOUR",
     rushHourLine: "STAGE {stage} · LESS PATIENCE",
     result: "SCORE {score} · SERVED {served}",
     noTicket: "NO TICKET · {n}",
     served: "SERVED · {n}",
+  },
+  /** An arcade game's HUD (#821): the stage over the score and the combo beside it. */
+  arcade: {
+    stage: "STAGE {n}",
+    combo: "×{n}",
+    comboAria: "Combo {n}",
   },
   /** Typing race: the text typed against the clock, and its run's result. */
   race: {

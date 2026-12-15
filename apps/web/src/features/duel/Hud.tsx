@@ -1,5 +1,8 @@
-import { RULES } from "@fluency-arcade/core/config/game";
-import { type DuelState, padScore } from "@fluency-arcade/core/game/duel";
+import {
+  type DuelState,
+  padScore,
+  scoredPoints,
+} from "@fluency-arcade/core/game/duel";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
@@ -56,8 +59,7 @@ export function Hud({
     phase === "resolving" && outcome?.reason === "correct"
       ? {
           key: fxKey,
-          points:
-            outcome.points + (outcome.stageCleared ? RULES.stageBonus : 0),
+          points: scoredPoints(outcome),
         }
       : phase === "playing"
         ? pair
@@ -124,9 +126,9 @@ function ComboTag({ combo }: { combo: number }) {
       <span
         className={styles.comboTag}
         role="img"
-        aria-label={t("numbers.comboAria", { n: combo })}
+        aria-label={t("arcade.comboAria", { n: combo })}
       >
-        {t("numbers.combo", { n: combo })}
+        {t("arcade.combo", { n: combo })}
       </span>
     )
   );
@@ -138,7 +140,7 @@ function ArcadeLine({ state }: { state: DuelState }) {
 
   return (
     <span className={`${styles.best} ${styles.arcadeLine}`}>
-      <span>{t("numbers.stage", { n: state.stage })}</span>
+      <span>{t("arcade.stage", { n: state.stage })}</span>
       {state.best != null && (
         <span>{t("best", { score: padScore(state.best) })}</span>
       )}

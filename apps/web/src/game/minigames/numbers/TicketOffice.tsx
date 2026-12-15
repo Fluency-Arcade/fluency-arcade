@@ -1,7 +1,6 @@
 "use client";
 
-import { RULES } from "@fluency-arcade/core/config/game";
-import type { DuelState } from "@fluency-arcade/core/game/duel";
+import { type DuelState, scoredPoints } from "@fluency-arcade/core/game/duel";
 import {
   queueAt,
   travellerAt,
@@ -86,7 +85,7 @@ export function TicketOffice({
         />
         {phase === "idle" && (
           <div className={styles.overlay}>
-            <ReadyStart onStart={onStart} />
+            <ReadyStart onStart={onStart} onScene />
           </div>
         )}
         <SceneBands state={state} />
@@ -121,10 +120,8 @@ function Points({ state }: { state: DuelState }) {
 
   return (
     <span key={fxKey} className={styles.points} aria-hidden="true">
-      {t("pointsLabel", {
-        points: outcome.points + (outcome.stageCleared ? RULES.stageBonus : 0),
-      })}
-      {combo > 1 && <small>{t("numbers.combo", { n: combo })}</small>}
+      {t("pointsLabel", { points: scoredPoints(outcome) })}
+      {combo > 1 && <small>{t("arcade.combo", { n: combo })}</small>}
     </span>
   );
 }
