@@ -12,8 +12,8 @@ export type Practice = {
   kind: PracticeKind;
   /** The Wordbook's focus items, asked exactly; null for every missed item of that way (the hub tip's chooser). */
   itemIds: readonly string[] | null;
-  /** Where the game's BACK goes: the ARCADE page, or study mode for a drill it started (#786). */
-  back: "/arcade" | "/study";
+  /** Where the game's BACK goes: the ARCADE page, or study mode (with its scene's deck) for a drill it started (#786). */
+  back: "/arcade" | `/study${"" | `?scene=${string}`}`;
 };
 
 /**

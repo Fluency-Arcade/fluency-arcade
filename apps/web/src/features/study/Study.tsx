@@ -71,7 +71,11 @@ export function Study({
 
       // A drill: its practice duel on the game page, on the words dealt.
       if (drill) {
-        startPractice(drill.kind, drill.itemIds, "/study");
+        startPractice(
+          drill.kind,
+          drill.itemIds,
+          set === "scene" && scene ? `/study?scene=${scene.id}` : "/study",
+        );
         router.push(practiceHref(drill.kind));
 
         return;
