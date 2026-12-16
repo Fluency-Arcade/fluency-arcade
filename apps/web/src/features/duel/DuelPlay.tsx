@@ -7,10 +7,11 @@ import type { Minigame } from "@/game/types";
 
 import { DuelBoard } from "./DuelBoard";
 import { DuelGameOver } from "./DuelGameOver";
+import { ReadyLayer } from "./ReadyStart";
 
 /**
  * A solo duel under its HUD: the board from the ready screen to the last
- * round, then game over. An arcade game's scene stays over game over's
+ * round (an arcade game's START in the ready layer over it), then game over. An arcade game's scene stays over game over's
  * panel as its picture, and its own result takes the score's place.
  */
 export function DuelPlay({
@@ -24,7 +25,7 @@ export function DuelPlay({
   onStart,
   onSubmit,
   onSpoken,
-  ready,
+  settings,
   onMenu,
   onOpenSignIn,
 }: {
@@ -39,8 +40,8 @@ export function DuelPlay({
   onStart: () => void;
   onSubmit: (answer: string, itemId?: string) => void;
   onSpoken: () => void;
-  /** Under START on an arcade game's ready screen: its settings. */
-  ready: ReactNode;
+  /** An arcade game's row under START (`ReadyChips`); none in a practice duel or the daily challenge. */
+  settings: ReactNode;
   onMenu: () => void;
   onOpenSignIn?: () => void;
 }) {
@@ -54,12 +55,18 @@ export function DuelPlay({
       onStart={onStart}
       onSubmit={onSubmit}
       onSpoken={onSpoken}
-      ready={ready}
     />
   );
 
   if (state.phase !== "gameOver") {
-    return board;
+    return (
+      <>
+        {board}
+        {arcade && state.phase === "idle" && (
+          <ReadyLayer onStart={onStart} settings={settings} />
+        )}
+      </>
+    );
   }
 
   return (

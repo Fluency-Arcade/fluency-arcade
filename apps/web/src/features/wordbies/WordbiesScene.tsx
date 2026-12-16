@@ -119,7 +119,7 @@ function Miss({ reached: { wordbie, at } }: { reached: Reached }) {
 /**
  * The graveyard (round 53, option A): Stik at the left, the Wordbies walking
  * in from the right with their words on paper tags (the closest one's edged
- * red), the ones just knocked out and the ones that just reached Stik. `overlay` sits over it: START, the
+ * red), the ones just knocked out and the ones that just reached Stik. `overlay` sits over it: the
  * countdown or the WAVE band. Everything stops while the run is paused.
  */
 export function WordbiesScene({
