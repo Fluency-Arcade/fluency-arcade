@@ -1046,5 +1046,57 @@
   {
     "itemId": "przymierzać.to-try-on",
     "note": "przymierzać/przymierzyć is to try clothes on."
-  }
+  },
+{
+  "itemId": "szafa.wardrobe",
+  "note": "A szafa is a wardrobe or cupboard; a szuflada is a drawer and a półka a shelf."
+},
+{
+  "itemId": "upał.heatwave",
+  "note": "upał is the hot weather itself; gorący describes a hot thing."
+},
+{
+  "itemId": "pojutrze.the-day-after-tomorrow",
+  "note": "po (after) + jutro (tomorrow). The other way is przedwczoraj, the day before yesterday."
+},
+{
+  "itemId": "przedwczoraj.the-day-before-yesterday",
+  "note": "przed (before) + wczoraj (yesterday). The other way is pojutrze, the day after tomorrow."
+},
+{
+  "itemId": "kwadrans.quarter-of-an-hour",
+  "note": "Fifteen minutes: za kwadrans ósma is a quarter to eight."
+},
+{
+  "itemId": "pakować.to-pack",
+  "note": "pakować/spakować is to pack."
+},
+{
+  "itemId": "narzekać.to-complain",
+  "note": "Takes na + accusative: narzekać na pogodę, to complain about the weather."
+},
+{
+  "itemId": "denerwować-się.to-get-nervous",
+  "note": "denerwować się/zdenerwować się is to get nervous or upset."
+},
+{
+  "itemId": "wstydzić-się.to-be-ashamed",
+  "note": "Takes the genitive: wstydzić się błędu, to be ashamed of a mistake."
+},
+{
+  "itemId": "prasować.to-iron",
+  "note": "prasować/wyprasować is to iron clothes."
+},
+{
+  "itemId": "odkurzać.to-vacuum",
+  "note": "odkurzać/odkurzyć is to vacuum; the vacuum cleaner is an odkurzacz."
+},
+{
+  "itemId": "podlewać.to-water-plants",
+  "note": "podlewać/podlać is to water plants."
+},
+{
+  "itemId": "wieszać.to-hang-up",
+  "note": "wieszać/powiesić is to hang something up."
+}
 ]

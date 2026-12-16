@@ -125,7 +125,7 @@ const PL: Record<string, string> = Object.fromEntries(
   prawy złoty wdzięczny mądry święty ludzki zainteresowany ostrożny idealny poważny słaby smutny samotny znany
   ciemny specjalny szybki zaskoczony ulubiony zazdrosny główny zamknięty bogaty żywy krótki niebieski uroczy
   pusty twardy ogromny zakochany dzisiejszy podobny otwarty zdrowy świeży spokojny zielony fałszywy wygodny
-  młodszy nudny gruby ostry głęboki angielski`
+  młodszy nudny gruby ostry głęboki angielski rozczarowany`
     .split(/\s+/)
     .map((m) => [m, m.replace(/(y|(?<=[kg])i)$/, "a").replace(/i$/, "ia")]),
 );

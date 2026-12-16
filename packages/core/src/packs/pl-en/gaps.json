@@ -4269,5 +4269,251 @@
     "answer": "windą",
     "options": ["windą", "winda", "windę"],
     "orders": ["Na trzecie piętro jedziemy windą.", "Windą jedziemy na trzecie piętro."]
-  }
+  },
+{
+  "id": "gap.milk-is-in-fridge",
+  "kind": "gap",
+  "tests": "grammar.locative",
+  "sentence": "Mleko jest w ___.",
+  "translation": "The milk is in the fridge.",
+  "answer": "lodówce",
+  "options": [
+    "lodówce",
+    "lodówka",
+    "lodówkę"
+  ],
+  "orders": [
+    "W lodówce jest mleko."
+  ]
+},
+{
+  "id": "gap.shirt-in-wardrobe",
+  "kind": "gap",
+  "tests": "grammar.locative",
+  "sentence": "Koszula wisi w ___.",
+  "translation": "The shirt is hanging in the wardrobe.",
+  "answer": "szafie",
+  "options": [
+    "szafie",
+    "szafa",
+    "szafę"
+  ],
+  "orders": [
+    "W szafie wisi koszula."
+  ]
+},
+{
+  "id": "gap.no-umbrella-today",
+  "kind": "gap",
+  "tests": "grammar.genitive-negation",
+  "sentence": "Dzisiaj nie mam ___.",
+  "translation": "I don't have an umbrella today.",
+  "answer": "parasola",
+  "options": [
+    "parasola",
+    "parasol",
+    "parasolem"
+  ],
+  "orders": [
+    "Nie mam dzisiaj parasola.",
+    "Nie mam parasola dzisiaj."
+  ]
+},
+{
+  "id": "gap.not-a-single-cloud",
+  "kind": "gap",
+  "tests": "grammar.genitive-negation",
+  "sentence": "Na niebie nie ma ani jednej ___.",
+  "translation": "There isn't a single cloud in the sky.",
+  "answer": "chmury",
+  "options": [
+    "chmury",
+    "chmura",
+    "chmurę"
+  ],
+  "orders": [
+    "Nie ma ani jednej chmury na niebie."
+  ]
+},
+{
+  "id": "gap.nothing-visible-in-fog",
+  "kind": "gap",
+  "tests": "mgła.fog",
+  "sentence": "Nic nie widać we ___.",
+  "translation": "You can't see anything in the fog.",
+  "answer": "mgle",
+  "options": [
+    "mgle",
+    "mgła",
+    "mgłę"
+  ],
+  "orders": [
+    "We mgle nic nie widać."
+  ]
+},
+{
+  "id": "gap.rainbow-after-rain",
+  "kind": "gap",
+  "tests": "tęcza.rainbow",
+  "sentence": "Po deszczu na niebie pojawiła się ___.",
+  "translation": "A rainbow appeared in the sky after the rain.",
+  "answer": "tęcza",
+  "options": [
+    "tęcza",
+    "tęczę",
+    "tęczy"
+  ],
+  "orders": [
+    "Na niebie po deszczu pojawiła się tęcza.",
+    "Po deszczu pojawiła się na niebie tęcza.",
+    "Tęcza pojawiła się na niebie po deszczu."
+  ]
+},
+{
+  "id": "gap.no-time-until-day-after",
+  "kind": "gap",
+  "tests": "pojutrze.the-day-after-tomorrow",
+  "sentence": "Jutro nie mam czasu, ale ___ mam.",
+  "translation": "I don't have time tomorrow, but I do the day after tomorrow.",
+  "answer": "pojutrze",
+  "options": [
+    "pojutrze",
+    "wczoraj",
+    "przedwczoraj"
+  ],
+  "orders": [
+    "Jutro nie mam czasu, ale mam pojutrze."
+  ]
+},
+{
+  "id": "gap.iron-shirts-on-sunday",
+  "kind": "gap",
+  "tests": "prasować.to-iron",
+  "sentence": "W niedzielę zawsze ___ koszule.",
+  "translation": "On Sundays I always iron shirts.",
+  "answer": "prasuję",
+  "options": [
+    "prasuję",
+    "prasujesz",
+    "prasować"
+  ],
+  "orders": [
+    "Zawsze w niedzielę prasuję koszule.",
+    "Koszule zawsze prasuję w niedzielę."
+  ]
+},
+{
+  "id": "gap.water-flowers-every-day",
+  "kind": "gap",
+  "tests": "grammar.present-ac",
+  "sentence": "Codziennie ___ kwiaty.",
+  "translation": "I water the flowers every day.",
+  "answer": "podlewam",
+  "options": [
+    "podlewam",
+    "podlewasz",
+    "podlewać"
+  ],
+  "orders": [
+    "Podlewam codziennie kwiaty.",
+    "Podlewam kwiaty codziennie."
+  ]
+},
+{
+  "id": "gap.vacuum-flat-on-saturday",
+  "kind": "gap",
+  "tests": "grammar.present-ac",
+  "sentence": "W sobotę ___ mieszkanie.",
+  "translation": "We vacuum the flat on Saturday.",
+  "answer": "odkurzamy",
+  "options": [
+    "odkurzamy",
+    "odkurzacie",
+    "odkurzać"
+  ],
+  "orders": [
+    "Odkurzamy mieszkanie w sobotę."
+  ]
+},
+{
+  "id": "gap.why-keep-complaining",
+  "kind": "gap",
+  "tests": "grammar.present-ac",
+  "sentence": "Dlaczego ciągle ___?",
+  "translation": "Why do you keep complaining?",
+  "answer": "narzekasz",
+  "options": [
+    "narzekasz",
+    "narzekam",
+    "narzekać"
+  ]
+},
+{
+  "id": "gap.nervous-before-exam",
+  "kind": "gap",
+  "tests": "grammar.reflexive",
+  "sentence": "Przed egzaminem zawsze się ___.",
+  "translation": "I always get nervous before an exam.",
+  "answer": "denerwuję",
+  "options": [
+    "denerwuję",
+    "denerwujesz",
+    "denerwować"
+  ],
+  "orders": [
+    "Zawsze się denerwuję przed egzaminem.",
+    "Zawsze denerwuję się przed egzaminem.",
+    "Przed egzaminem zawsze denerwuję się."
+  ]
+},
+{
+  "id": "gap.fry-eggs-in-pan",
+  "kind": "gap",
+  "tests": "grammar.locative",
+  "sentence": "Smażę jajka na ___.",
+  "translation": "I fry eggs in a frying pan.",
+  "answer": "patelni",
+  "options": [
+    "patelni",
+    "patelnia",
+    "patelnię"
+  ],
+  "orders": [
+    "Jajka smażę na patelni.",
+    "Na patelni smażę jajka."
+  ]
+},
+{
+  "id": "gap.kettle-water-boiling",
+  "kind": "gap",
+  "tests": "grammar.locative",
+  "sentence": "Woda w ___ już się gotuje.",
+  "translation": "The water in the kettle is already boiling.",
+  "answer": "czajniku",
+  "options": [
+    "czajniku",
+    "czajnik",
+    "czajnika"
+  ],
+  "orders": [
+    "W czajniku woda już się gotuje.",
+    "Woda w czajniku gotuje się już."
+  ]
+},
+{
+  "id": "gap.keys-in-top-drawer",
+  "kind": "gap",
+  "tests": "grammar.locative",
+  "sentence": "Klucze są w górnej ___.",
+  "translation": "The keys are in the top drawer.",
+  "answer": "szufladzie",
+  "options": [
+    "szufladzie",
+    "szuflada",
+    "szufladę"
+  ],
+  "orders": [
+    "W górnej szufladzie są klucze."
+  ]
+}
 ]
