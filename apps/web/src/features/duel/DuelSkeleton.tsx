@@ -14,10 +14,11 @@ import styles from "./game.module.css";
  * in `Duel`'s classes: the bar (BACK, Stik idling on the ledge, the sound
  * button) and the board with its name plate, which says LOADING where the
  * HUD, the prompt and the answer strip will be (Matt, #502). `plate` is the
- * game's name; an arcade game has none (#821, #903). A plain component taking `t`, so the page's static shell
- * (with the shell's translator) and the screen waiting for its words (with
- * the pack's) show the same frame. `arcade` gives it an arcade game's
- * wider screen, as tall as the window (#840).
+ * game's name; an arcade game has none (#821, #903). A plain component
+ * taking `t`, so the page's static shell (with the shell's translator) and
+ * the screen waiting for its words (with the pack's) show the same frame.
+ * `arcade` gives it an arcade game's wider screen, as tall as the window
+ * (#840).
  */
 export function DuelSkeleton({
   t,
