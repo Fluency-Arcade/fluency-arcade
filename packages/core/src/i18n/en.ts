@@ -388,14 +388,24 @@ export const en = {
   /** A game's settings on its ready screen (#823, round 64 look E): one chip per setting under START. */
   readyChips: {
     label: "Settings",
-    /** A chip's name for screen readers: the setting, its value, and that a press changes it. */
+    /** The difficulty chip's name for screen readers: the setting, its value, and that a press changes it. */
     chipAria: "{label}: {value}. Press to change.",
     /** The chip that opens HOW TO PLAY. */
     howToAria: "How to play",
-    /** Under the chips on a desktop; `n` is how many chips have a number key. */
-    hint: "{n, plural, one {TAP THE CHIP OR PRESS 1} other {TAP A CHIP OR PRESS 1–{n}}} · ENTER STARTS",
-    /** Under the chips on a phone. */
+    /** The chip that opens the SETTINGS pop-up (#859), and the pop-up's title. */
+    settings: "SETTINGS",
+    /** The SETTINGS pop-up's button that closes it. */
+    done: "DONE",
+    /** Under the phone app's chips, until its ready screen follows the website's (#881). */
     hintTouch: "TAP A CHIP TO CHANGE IT",
+    /** START's key tag on a desktop (#859). */
+    enterKey: "ENTER",
+    /** The SETTINGS pop-up's keys line on a desktop; `n` is how many rows it has. */
+    keys: "{n, plural, one {1 CHANGES THE ROW} other {1–{n} CHANGE A ROW}} · ← → PICK · ESC CLOSES",
+    /** Beside ANSWER BY with WORDS, where BUILD is greyed. */
+    buildNote: "{build}: sentences only",
+    /** Beside Dance-off's ANSWER IN with SENTENCES, where it is greyed. */
+    answerInNote: "Sentences: always {language}",
     /** Wordbies' direction chip: the base and target codes, from → to. */
     direction: "{from} → {to}",
     directionLabel: "Direction",

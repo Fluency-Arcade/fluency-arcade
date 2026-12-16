@@ -1,8 +1,8 @@
 /*
- * A game's settings under START (#823, round 64 look E, boards Ar64E*):
- * pixel chips with an icon from the chip sheet (public/brand/arcade/
- * chip-icons.png: ten 12×12 art-pixel icons in a row, dark over light),
- * the value and dots for its steps.
+ * A game's row under START (#859, round 65 option A, boards Rd65AU*) and
+ * its SETTINGS pop-up (Rd65ASheet*): pixel chips with an icon from the chip
+ * sheet (public/brand/arcade/chip-icons.png: eleven 12×12 art-pixel icons in
+ * a row, dark over light), the difficulty's value and dots for its steps.
  */
 
 .chips {
@@ -14,6 +14,9 @@
 
 .chip {
   --focus-shadow: 4px;
+
+  position: relative;
+
   --btn-shadow: 4px 4px 0 var(--ink);
 
   display: flex;
@@ -40,7 +43,7 @@
   height: calc(12 * var(--ip));
   image-rendering: pixelated;
   background: url("/brand/arcade/chip-icons.png") no-repeat;
-  background-size: calc(120 * var(--ip)) calc(24 * var(--ip));
+  background-size: calc(132 * var(--ip)) calc(24 * var(--ip));
 }
 
 .iconBars {
@@ -65,6 +68,10 @@
 
 .iconSay {
   background-position: calc(-108 * var(--ip)) 0;
+}
+
+.iconSettings {
+  background-position: calc(-120 * var(--ip)) 0;
 }
 
 .iconHelp {
@@ -97,32 +104,21 @@
   background: var(--ink);
 }
 
-.hint {
-  padding: calc(4px * var(--s)) calc(10px * var(--s));
-  font-size: calc(12px * var(--s));
-  color: var(--board);
-  letter-spacing: calc(2px * var(--s));
-  background: var(--ink);
+/* The difficulty's values in one grid cell, only the chosen one shown: the chip keeps the widest one's width. */
+.stack {
+  display: grid;
 }
 
-.touchHint {
-  display: none;
+.stack > * {
+  grid-area: 1 / 1;
+}
+
+.stack > .off {
+  visibility: hidden;
 }
 
 .howToDialog {
   max-width: calc(640px * var(--s));
-}
-
-/* Touch screens have no number keys to point at. */
-@media (hover: none) {
-  .keysHint,
-  .keysOnly {
-    display: none;
-  }
-
-  .touchHint {
-    display: inline;
-  }
 }
 
 /* A phone: smaller chips, still one row when they fit. */
@@ -154,5 +150,151 @@
   .dots b {
     width: 4px;
     height: 4px;
+  }
+}
+
+/* ---------- The SETTINGS pop-up (Rd65ASheetDesk) ---------- */
+
+.settingsDialog {
+  max-width: calc(760px * var(--s));
+}
+
+.settingsBody {
+  display: flex;
+  flex-direction: column;
+  gap: calc(16px * var(--s));
+}
+
+.settingRow {
+  display: grid;
+  grid-template-columns: calc(210px * var(--s)) 1fr;
+  gap: calc(16px * var(--s));
+  align-items: center;
+}
+
+.settingLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.settingName {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: calc(15px * var(--s));
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* Why a value is greyed; the line is kept when empty so the pop-up never changes height. */
+.note {
+  min-height: 1.2em;
+  padding-left: calc(34px * var(--s));
+  font-family: var(--font-words);
+  font-size: calc(13px * var(--s));
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.settingValue {
+  padding: 0 8px;
+  font-size: calc(14px * var(--s));
+  white-space: nowrap;
+}
+
+/* Nothing in the row applies now: greyed in place, the chosen value pale. */
+.grey .settingName {
+  color: var(--muted);
+}
+
+.grey .settingName .icon {
+  opacity: 0.45;
+}
+
+.grey .settingValue[data-state="on"] {
+  background: var(--track);
+}
+
+.settingsFoot {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: calc(6px * var(--s));
+}
+
+.settingsKeys {
+  font-size: calc(12px * var(--s));
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+.done {
+  padding: 10px 30px;
+  font-size: calc(20px * var(--s));
+  letter-spacing: 2px;
+}
+
+/* Touch screens have no keys to point at. */
+@media (hover: none) {
+  .settingsKeys {
+    display: none;
+  }
+}
+
+/* A phone (Rd65ASheetPhone): each label over its values, the note on its right, DONE across. */
+@media (width < 600px) {
+  .settingsDialog {
+    gap: 16px;
+    padding: 20px 18px 22px;
+  }
+
+  .settingsBody {
+    gap: 12px;
+  }
+
+  .settingRow {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .settingLabel {
+    flex-direction: row;
+    gap: 8px;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .settingName {
+    gap: 8px;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+  }
+
+  .note {
+    min-height: 0;
+    padding: 0;
+    font-size: 12px;
+    text-align: right;
+  }
+
+  .settingValue {
+    min-height: 42px;
+    padding: 0 4px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    white-space: normal;
+    border-width: 3px;
+  }
+
+  .settingValue + .settingValue {
+    margin-inline-start: -3px;
+  }
+
+  .settingsFoot {
+    flex-direction: column;
+    align-items: stretch;
   }
 }

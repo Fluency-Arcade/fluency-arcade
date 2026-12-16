@@ -508,11 +508,57 @@
 }
 
 /*
- * START over an arcade game's chips (#823, boards Ar64W1Ready*): high in
- * the scene's sky, and smaller as the scene gets shorter, so START, the
- * chips and their hint stay clear of the characters on the ground. A
- * scene's overlay that is a `ready` size container sets how short it is;
- * the stack's parent passes on the size step, which the stack can't read
+ * An arcade game's ready layer (#859, round 65 option A, boards Rd65AU*):
+ * over the whole board, inset at the top by the tallest HUD band of the four
+ * games (Wordbies' name plate, HUD and stage bar) and at the bottom by the
+ * answer area (Avalanche run's text on a wide screen, Ticket office's ticket
+ * on a phone and a tablet held upright), so START and its row sit a fifth
+ * of the way down the scene, in the same spot in every game. The insets are
+ * those parts' heights at each layout, as round 65 measured them.
+ */
+.board:has(> .readyLayer) {
+  position: relative;
+}
+
+.readyLayer {
+  --ready-top: calc(80px * var(--s));
+  --ready-bottom: calc(143px * var(--s));
+
+  position: absolute;
+  inset: var(--ready-top) 0 var(--ready-bottom);
+  z-index: 15;
+  display: grid;
+  grid-template-rows: 1fr auto 4fr;
+  justify-items: center;
+  container: ready / size;
+  pointer-events: none;
+}
+
+/* A tablet held upright (the layouts in globals.css). */
+@media (width >= 600px) and (width < 1200px) and (orientation: portrait) {
+  .readyLayer {
+    --ready-top: calc(110px * var(--s));
+    --ready-bottom: calc(195px * var(--s));
+  }
+}
+
+/* A phone. */
+@media (width < 600px) {
+  .readyLayer {
+    --ready-top: 100px;
+    --ready-bottom: 194px;
+  }
+}
+
+.readyLayer > * {
+  grid-row: 2;
+  pointer-events: auto;
+}
+
+/*
+ * START and its row get smaller as the layer gets shorter, so they stay
+ * clear of the characters on the ground. The layer is a `ready` size
+ * container; its parent passes on the size step, which the row can't read
  * while it sets its own.
  */
 :has(> .readyChips) {
@@ -540,6 +586,41 @@
 @container ready (height < 300px) {
   .readyChips {
     --s-fit: 0.8;
+  }
+}
+
+/* A control's key on a small ink tag at its top left; desktops only (KeyTag). */
+.keyTag {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--board);
+  letter-spacing: 1px;
+  background: var(--ink);
+}
+
+.startButton:has(> .keyTag) {
+  position: relative;
+}
+
+.startButton .keyTag {
+  top: -12px;
+  left: -12px;
+}
+
+/* Touch screens have no keys to point at. */
+@media (hover: none) {
+  .keyTag {
+    display: none;
   }
 }
 
@@ -1081,7 +1162,7 @@
     --focus-shadow: 5px;
   }
 
-  /* Over chips, START follows the scene's size step as the chips do. */
+  /* Over a game's row, START follows the layer's size step as the row does. */
   .ready.readyChips .startButton {
     min-width: calc(200px * var(--s));
     min-height: 0;

@@ -137,7 +137,7 @@ export function Duel({
           onStart={tip.onStart}
           onSubmit={submit}
           onSpoken={spoken}
-          ready={settings}
+          settings={settings}
           onMenu={onMenu}
           onOpenSignIn={onOpenSignIn}
         />

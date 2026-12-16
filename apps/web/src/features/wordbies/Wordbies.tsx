@@ -16,6 +16,7 @@ import { useEscape } from "@/lib/useEscape";
 
 import { KeyboardTip } from "../duel/KeyboardTip.tsx";
 import { NamePlate } from "../duel/NamePlate";
+import { ReadyLayer } from "../duel/ReadyStart";
 import { useKeyboardTip } from "../duel/useKeyboardTip";
 import { useWordbies } from "./useWordbies";
 import { useWordbiesSounds } from "./useWordbiesSounds";
@@ -103,13 +104,7 @@ export function Wordbies({
             <WordbiesScene
               state={state}
               label={t("wordbies.sceneAria")}
-              overlay={
-                <WordbiesOverlay
-                  state={state}
-                  settings={settings}
-                  onStart={tip.onStart}
-                />
-              }
+              overlay={<WordbiesOverlay state={state} />}
             />
             <WordbiesAnswer
               answerBy={answerBy}
@@ -118,6 +113,9 @@ export function Wordbies({
               onAnswer={answer}
             />
           </>
+        )}
+        {phase === "idle" && (
+          <ReadyLayer onStart={tip.onStart} settings={settings} />
         )}
       </div>
       <KeyboardTip language={tip.language} onDone={tip.close} />
