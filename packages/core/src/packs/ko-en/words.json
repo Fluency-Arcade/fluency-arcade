@@ -2351,14 +2351,14 @@
     "id": "열쇠.key",
     "kind": "word",
     "target": "열쇠",
-    "base": ["key"],
+    "base": ["key (lock)"],
     "tier": 1
   },
   {
     "id": "오렌지.orange",
     "kind": "word",
     "target": "오렌지",
-    "base": ["orange"],
+    "base": ["orange (fruit)"],
     "tier": 1
   },
   {
