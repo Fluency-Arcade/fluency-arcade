@@ -9455,5 +9455,37 @@
     "base": ["stairs"],
     "tier": 2,
     "everyday": true
+  },
+  {
+    "id": "冰.ice",
+    "kind": "word",
+    "target": "冰",
+    "reading": "bīng",
+    "base": ["iced", "ice"],
+    "tier": 1
+  },
+  {
+    "id": "哪里.where",
+    "kind": "word",
+    "target": "哪里",
+    "reading": "nǎlǐ",
+    "base": ["where"],
+    "tier": 1
+  },
+  {
+    "id": "块.yuan-spoken",
+    "kind": "word",
+    "target": "块",
+    "reading": "kuài",
+    "base": ["kuai (spoken yuan)", "kuai"],
+    "tier": 1
+  },
+  {
+    "id": "付.to-pay",
+    "kind": "word",
+    "target": "付",
+    "reading": "fù",
+    "base": ["to pay", "pay"],
+    "tier": 2
   }
 ]
