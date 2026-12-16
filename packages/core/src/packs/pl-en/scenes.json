@@ -70,8 +70,7 @@
      {
       "text": "Poproszę",
       "base": "I’ll have, please",
-      "grammar": "grammar.present-ic-yc-ec",
-      "note": "From poprosić “ask for”: the usual way to order"
+      "note": "The one-time form of prosić “ask for”: the usual way to order"
      },
      {
       "text": "jedną",
@@ -154,8 +153,7 @@
      {
       "text": "Poproszę",
       "base": "I’ll have, please",
-      "grammar": "grammar.present-ic-yc-ec",
-      "note": "From poprosić “ask for”: the usual way to order"
+      "note": "The one-time form of prosić “ask for”: the usual way to order"
      },
      {
       "text": "mrożoną",
@@ -252,8 +250,7 @@
      {
       "text": "Poproszę",
       "base": "I’ll have, please",
-      "grammar": "grammar.present-ic-yc-ec",
-      "note": "From poprosić “ask for”: the usual way to order"
+      "note": "The one-time form of prosić “ask for”: the usual way to order"
      },
      {
       "text": "też",
@@ -362,7 +359,7 @@
      {
       "text": "Poproszę",
       "base": "may I have",
-      "grammar": "grammar.present-ic-yc-ec"
+      "note": "The one-time form of prosić “ask for”: the usual way to order"
      },
      {
       "text": "bilet",
@@ -601,7 +598,7 @@
       "text": "o trzeciej",
       "base": "at three",
       "grammar": "grammar.locative",
-      "note": "Hours use “third”: at the third (hour)"
+      "note": "Hours are counted like “third”: o trzeciej is “at the third (hour)”"
      }
     ]
    },
@@ -636,7 +633,7 @@
       "text": "Miłego",
       "base": "nice",
       "grammar": "grammar.adjective-agreement",
-      "note": "A wish takes these endings: “(I wish you) a nice…”"
+      "note": "Genitive, as in any wish: “(I wish you) a nice…”"
      },
      {
       "text": "dnia",
@@ -909,7 +906,9 @@
     "accepted": [
      "Poproszę jeszcze jednego banana.",
      "I jeszcze banana, proszę.",
-     "Poproszę też jednego banana."
+     "Poproszę też jednego banana.",
+     "I jeszcze jeden banan, proszę.",
+     "Poproszę jeszcze jeden banan."
     ],
     "items": [
      {
@@ -996,19 +995,16 @@
    },
    {
     "speaker": "you",
-    "target": "Proszę, oto pieniądze. Dziękuję!",
+    "target": "Proszę, tu są pieniądze. Dziękuję!",
     "base": "Here’s the money. Thank you!",
     "accepted": [
-     "Proszę, tu są pieniądze. Dziękuję!",
-     "Oto pieniądze. Dziękuję!"
+     "Tu są pieniądze. Dziękuję!",
+     "Proszę, tu są pieniądze. Dziękuję bardzo!"
     ],
     "items": [
      {
       "id": "proszę.please",
       "form": "Proszę"
-     },
-     {
-      "id": "oto.here-is"
      },
      {
       "id": "pieniądze.money"
@@ -1024,8 +1020,10 @@
       "base": "here you are"
      },
      {
-      "text": "oto",
-      "base": "here is"
+      "text": "tu są",
+      "base": "here is",
+      "grammar": "grammar.byc",
+      "note": "są “are”, as pieniądze is plural"
      },
      {
       "text": "pieniądze",
@@ -1478,8 +1476,7 @@
      {
       "text": "Poproszę",
       "base": "I’ll have, please",
-      "grammar": "grammar.present-ic-yc-ec",
-      "note": "From poprosić “ask for”: the usual way to order"
+      "note": "The one-time form of prosić “ask for”: the usual way to order"
      },
      {
       "text": "menu",
@@ -1546,13 +1543,12 @@
      {
       "text": "Poproszę",
       "base": "I’ll have, please",
-      "grammar": "grammar.present-ic-yc-ec",
-      "note": "From poprosić “ask for”: the usual way to order"
+      "note": "The one-time form of prosić “ask for”: the usual way to order"
      },
      {
       "text": "pierogi",
       "base": "dumplings",
-      "grammar": "grammar.nominative-plural"
+      "grammar": "grammar.accusative"
      },
      {
       "text": "i",
@@ -1649,8 +1645,7 @@
      {
       "text": "Poproszę",
       "base": "I’ll have, please",
-      "grammar": "grammar.present-ic-yc-ec",
-      "note": "From poprosić “ask for”: the usual way to order"
+      "note": "The one-time form of prosić “ask for”: the usual way to order"
      },
      {
       "text": "też",
@@ -1736,8 +1731,7 @@
      {
       "text": "Poproszę",
       "base": "I’ll have, please",
-      "grammar": "grammar.present-ic-yc-ec",
-      "note": "From poprosić “ask for”: the usual way to order"
+      "note": "The one-time form of prosić “ask for”: the usual way to order"
      },
      {
       "text": "rachunek",

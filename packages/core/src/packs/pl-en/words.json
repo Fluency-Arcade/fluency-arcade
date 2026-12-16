@@ -5332,7 +5332,7 @@
     "kind": "word",
     "target": "złoty",
     "targetAlt": ["złota"],
-    "base": ["golden", "gold", "zloty"],
+    "base": ["golden", "gold"],
     "tier": 2
   },
   {
