@@ -1,3 +1,4 @@
+import type { SpellNumber } from "../game/minigames/numbers/spelling.ts";
 import enKoFeedback from "./en-ko/feedback.json" with { type: "json" };
 import enKoMatching from "./en-ko/matching.json" with { type: "json" };
 import enKoMeta from "./en-ko/meta.json" with { type: "json" };
@@ -13,6 +14,7 @@ import jaEnMeta from "./ja-en/meta.json" with { type: "json" };
 import koEnFeedback from "./ko-en/feedback.json" with { type: "json" };
 import koEnMatching from "./ko-en/matching.json" with { type: "json" };
 import koEnMeta from "./ko-en/meta.json" with { type: "json" };
+import { spellNumber as spellKorean } from "./ko-en/numberWords.ts";
 import plEnFeedback from "./pl-en/feedback.json" with { type: "json" };
 import plEnMatching from "./pl-en/matching.json" with { type: "json" };
 import plEnMeta from "./pl-en/meta.json" with { type: "json" };
@@ -51,6 +53,8 @@ type PackEntry = {
   loadScenes?: () => Promise<Scene[]>;
   /** The level check's made-up words (`<id>/madeUp.json`, #769); a pack without any has no level check. */
   loadMadeUp?: () => Promise<string[]>;
+  /** Numbers' spelling module (`<id>/numberWords.ts`, #878): a pack with one writes its number prompts out in words. */
+  spellNumber?: SpellNumber;
   hidden?: true;
 };
 
@@ -64,6 +68,7 @@ const PACKS: Record<string, PackEntry> = {
     loadContent: async () => (await import("./ko-en/content.ts")).content,
     loadScenes: async () => (await import("./ko-en/story.ts")).story.scenes,
     loadMadeUp: async () => (await import("./ko-en/story.ts")).story.madeUp,
+    spellNumber: spellKorean,
   },
   "es-en": {
     shell: {
@@ -160,6 +165,10 @@ export const hasMadeUp = (id: string): boolean =>
 export async function loadMadeUp(id: string): Promise<string[]> {
   return (await packEntry(id).loadMadeUp?.()) ?? [];
 }
+
+/** The pack's number spelling, or nothing for a pack whose number prompts are heard only (#878). Throws for an unknown id. */
+export const numberSpeller = (id: string): SpellNumber | undefined =>
+  packEntry(id).spellNumber;
 
 /** The pack's shell, there at once. Throws for an unknown id. */
 export function getPackShell(id: string): PackShell {
