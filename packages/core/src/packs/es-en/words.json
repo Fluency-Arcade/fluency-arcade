@@ -7885,5 +7885,54 @@
     "base": ["underground (train)", "subway", "metro"],
     "tier": 2,
     "everyday": true
+  },
+  {
+    "id": "la-parada.stop",
+    "kind": "word",
+    "target": "la parada",
+    "base": ["stop (for a bus or train)", "bus stop"],
+    "tier": 2,
+    "everyday": true
+  },
+  {
+    "id": "el-plátano.banana",
+    "kind": "word",
+    "target": "el plátano",
+    "targetAlt": ["la banana"],
+    "base": ["banana", "plantain"],
+    "tier": 2,
+    "everyday": true
+  },
+  {
+    "id": "el-euro.euro",
+    "kind": "word",
+    "target": "el euro",
+    "base": ["euro"],
+    "tier": 1,
+    "everyday": true
+  },
+  {
+    "id": "picante.spicy",
+    "kind": "word",
+    "target": "picante",
+    "base": ["spicy"],
+    "tier": 2,
+    "everyday": true
+  },
+  {
+    "id": "aquí.here",
+    "kind": "word",
+    "target": "aquí",
+    "base": ["here"],
+    "tier": 1,
+    "everyday": true
+  },
+  {
+    "id": "tardar.to-take-time",
+    "kind": "word",
+    "target": "tardar",
+    "base": ["to take long", "to take time", "to be long"],
+    "tier": 2,
+    "everyday": true
   }
 ]
