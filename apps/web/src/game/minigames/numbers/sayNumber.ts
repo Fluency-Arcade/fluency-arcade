@@ -5,7 +5,8 @@ import type {
 
 /**
  * How Numbers says its prompts in a language: the browser's own date, time
- * and money formatting, nothing hand-written (ADR 0029). A time is hour and
+ * and money formatting, nothing hand-written (ADR 0029); a pack with a
+ * number spelling writes its prompts out instead (ADR 0034). A time is hour and
  * minute (오후 3:45, 15:45); a date is month and day of `year` (12월 14일, 14 de
  * diciembre); a price is a whole amount in its currency (₩3,000, 45 €). Core
  * can't do this: Hermes lacks parts of `Intl`. Core says a sum itself.

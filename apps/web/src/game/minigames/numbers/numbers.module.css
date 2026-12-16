@@ -110,6 +110,15 @@
   color: var(--ink);
 }
 
+/* The how-to's first step for a pack with number spelling (#878): the ready
+   screen's time written out, on two lines. */
+.stepWords {
+  font-family: var(--font-words);
+  font-size: calc(12px * var(--s));
+  line-height: 1.15;
+  text-align: center;
+}
+
 /* The how-to's last step: a ticket printed PAID. */
 .stepPaid {
   padding: 1px 4px;

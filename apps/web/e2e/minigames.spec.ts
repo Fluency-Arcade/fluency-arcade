@@ -274,6 +274,10 @@ for (const [kind, random] of [
       page.getByText(en.numbers.kinds[kind], { exact: true }),
     ).toBeVisible();
     await expect(boxes).toBeEditable();
+    // Spanish has no number spelling: heard only, never written while live.
+    await expect(
+      page.getByText(await lastSaid(page), { exact: true }),
+    ).toHaveCount(0);
     await boxes.fill(await numberDigits(page));
     await boxes.press("Enter");
     await expect(band(page, en.numbers.right)).toBeVisible();
@@ -347,24 +351,19 @@ test("Ticket office: SLOWER and S say it slower, Space again while the ticket is
   await expect(boxes).toHaveValue("1");
 });
 
-test.describe("Ticket office: count", () => {
-  // Counters are in the Korean, Japanese and Chinese packs only.
+test.describe("Ticket office in Korean", () => {
+  // Counters are in the Korean, Japanese and Chinese packs only, and Korean writes its prompts out (#878).
   test.use({ guestPack: "ko-en", voiceLang: "ko-KR" });
 
   /**
    * Korean picks its kind from TIME, DATE, SUM, PRICE and COUNT in that
-   * order, so every random pick at 0.9 deals a COUNT of the last counter.
+   * order, so every random pick at 0.9 deals a COUNT of 10 of the last
+   * counter's word.
    */
-  test("says a word with its counter, answered with how many", async ({
+  test("writes a count out in words in the bubble, as said, answered with how many", async ({
     page,
   }) => {
     const box = page.getByRole("main").getByRole("textbox");
-    const said = () =>
-      page.evaluate(() =>
-        "e2eSpoken" in window && Array.isArray(window.e2eSpoken)
-          ? String(window.e2eSpoken.at(-1))
-          : "",
-      );
 
     await page.addInitScript(() => {
       Math.random = () => 0.9;
@@ -375,10 +374,20 @@ test.describe("Ticket office: count", () => {
     ).toBeVisible();
     await expect(page.getByText(en.numbers.asks.count)).toBeVisible();
     await expect(box).toBeEditable();
-    expect(await said()).toMatch(/^\S+ \d+권$/);
-    await box.fill((await said()).replace(/\D/g, ""));
+
+    const said = await lastSaid(page);
+    const written = page.getByText(said, { exact: true });
+
+    expect(said).toMatch(/^\S+ 열 권$/);
+    await expect(written).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: en.numbers.replayAria.count }),
+    ).toBeVisible();
+    await box.fill("10");
     await box.press("Enter");
     await expect(band(page, en.numbers.right)).toBeVisible();
+    // Once the round is over the bubble still shows what was said.
+    await expect(written).toBeVisible();
 
     await expect(box).toBeEditable();
     await box.fill("99");
@@ -386,6 +395,7 @@ test.describe("Ticket office: count", () => {
     await expect(
       band(page, t("numbers.wrong", { answer: "" }).trim()),
     ).toBeVisible();
+    await expect(written).toBeVisible();
     await finish(page);
   });
 });

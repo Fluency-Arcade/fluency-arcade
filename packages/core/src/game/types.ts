@@ -92,6 +92,8 @@ export interface Round {
   itemKind?: "phrase" | "word";
   /** Listening: the prompt is spoken, never written, until the round is over, and the fuse waits until it has been said once. */
   spoken?: boolean;
+  /** Numbers, for a pack with number spelling (#878): the spoken prompt is also shown, written out in words, from the start of the round. */
+  written?: true;
   /** The fuse this round plays at, where it isn't its duel's at NORMAL: Dance-off's rounds play at their answer's, scaled by the difficulty (#858). */
   fuse?: RoundFuse;
   /** Numbers: what the prompt says, a time, a date, a sum, a price or a count, which sets the answer boxes. Its `reveal` is the answer as the boxes show it: 03:45, 14/12, 12, 3000 or 3. */

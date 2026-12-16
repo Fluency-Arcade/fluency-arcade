@@ -30,7 +30,8 @@ const PATIENCE_LOW = 3;
 /**
  * The traveller at the kiosk's window for one round: they walk up from the queue and
  * ask aloud, their speech bubble is REPLAY beside SLOWER (#867; or, with no
- * voice for the language, the words), and their patience under it is the fuse.
+ * voice for the language, the words), under the words written out for a pack
+ * with number spelling (#878), and their patience under it is the fuse.
  * Space says it again while the boxes are empty, and S always says it
  * slower, as the answer is digits. Once the
  * round is over the bubble shows what they said, and they hop when served or
@@ -87,15 +88,25 @@ export function Hatch({
           />
         ) : (
           <>
-            <Sayings
-              prompt={prompt}
-              kind={kind}
-              speaking={speaking}
-              voiceless={voiceless}
-              canSay={canSay}
-              say={say}
-              saySlower={saySlower}
-            />
+            {round.written && (
+              <LangSpan
+                t={prompt}
+                className={`${styles.say} ${styles.words} ${styles.written}`}
+                style={wordBreakStyle(prompt)}
+              />
+            )}
+            {/* With no voice, written words need no REPLAY standing in for them. */}
+            {!(voiceless && round.written) && (
+              <Sayings
+                prompt={prompt}
+                kind={kind}
+                speaking={speaking}
+                voiceless={voiceless}
+                canSay={canSay}
+                say={say}
+                saySlower={saySlower}
+              />
+            )}
             <Patience lit={fuseLit} waiting={!promptSpoken} />
           </>
         )}

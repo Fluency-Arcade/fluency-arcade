@@ -456,6 +456,40 @@ button.say:hover:not([aria-disabled="true"]) {
   white-space: normal;
 }
 
+/* The prompt written out over REPLAY (#878): one line, as wide as REPLAY and
+   SLOWER, so the bubble is the same height whatever it says and REPLAY and
+   the patience never move. */
+.written {
+  align-self: stretch;
+  padding-block: calc(4px * var(--s));
+  font-size: calc(18px * var(--s));
+  white-space: nowrap;
+}
+
+/* Only REPLAY under it has the tail. */
+.written::after {
+  content: none;
+}
+
+/* A scene too short for the line over REPLAY puts it beside SLOWER instead,
+   REPLAY and the patience still where they always are. */
+@container (height < 330px) {
+  .bubble:has(.written) {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: start;
+    max-width: none;
+  }
+
+  .written {
+    grid-area: 1 / 2;
+  }
+
+  .bubble:has(.written) .sayings {
+    grid-area: 1 / 1;
+  }
+}
+
 .hit {
   border-color: var(--player-ink);
 }
@@ -855,6 +889,18 @@ button.say:hover:not([aria-disabled="true"]) {
 
   .picks button {
     min-height: 48px;
+  }
+
+  /* The narrow platform has no room for a long prompt on one line (#878):
+     it wraps onto two, the line kept two high whatever it says, so REPLAY
+     and the patience never move. */
+  .bubble:has(.written) {
+    max-width: calc(100cqw - 100 * var(--art));
+  }
+
+  .written {
+    min-height: calc(2lh + 8px * var(--s) + 8px);
+    white-space: normal;
   }
 
   /* The platform is cropped at the right: SLOWER stacks over REPLAY. */
