@@ -630,7 +630,7 @@ export const en = {
         "Type its digits onto the ticket, or pick it from four",
         "Right prints the ticket. Wrong or too slow breaks a heart",
       ],
-      rule: "Times take either clock: 3:45 in the afternoon is 03:45 or 15:45. Dates are day then month. A sum, a price or a count is one whole number. Press REPLAY to hear it again.",
+      rule: "Times take either clock: 3:45 in the afternoon is 03:45 or 15:45. Dates are day then month. A sum, a price or a count is one whole number. Press REPLAY to hear it again and SLOWER to hear it slower: Space says it again while the ticket is empty, and S always says it slower.",
     },
   } satisfies Record<
     MinigameId,

@@ -416,6 +416,13 @@
   box-shadow: 4px 4px 0 var(--night);
 }
 
+/* REPLAY beside SLOWER (#867). */
+.sayings {
+  display: flex;
+  gap: calc(8px * var(--s));
+  align-items: stretch;
+}
+
 /* The bubble's tail, down to the traveller. */
 .say::after {
   position: absolute;
@@ -428,6 +435,11 @@
   border: inherit;
   border-top: 0;
   clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+/* Only REPLAY, the bubble itself, has the tail. */
+.slower::after {
+  content: none;
 }
 
 button.say:hover:not([aria-disabled="true"]) {
@@ -807,6 +819,12 @@ button.say:hover:not([aria-disabled="true"]) {
 
   .picks {
     min-width: 0;
+  }
+
+  /* The platform is cropped at the right: SLOWER stacks over REPLAY. */
+  .sayings {
+    flex-direction: column-reverse;
+    align-items: flex-start;
   }
 }
 

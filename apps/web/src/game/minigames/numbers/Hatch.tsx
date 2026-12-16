@@ -7,12 +7,15 @@ import {
   type Traveller,
   travellerFace,
 } from "@fluency-arcade/core/game/minigames/numbers/ticketOffice";
+import type { LangText, NumberKind } from "@fluency-arcade/core/game/types";
 import { useTranslations } from "next-intl";
 
 import { LangSpan, wordBreakStyle } from "@/components/LangSpan";
 import { Button } from "@/components/ui/Button";
 
 import { ListenIcon } from "../../../components/icons/ListenIcon";
+import { useReplayKeys } from "../listening/ListeningReplay";
+import { SlowerIcon } from "../listening/SlowerIcon";
 import { useSpokenWord } from "../listening/useSpokenWord";
 import { TravellerSprite } from "./Platform";
 
@@ -26,8 +29,10 @@ const PATIENCE_LOW = 3;
 
 /**
  * The traveller at the kiosk's window for one round: they walk up from the queue and
- * ask aloud, their speech bubble is REPLAY (or, with no voice for the
- * language, the words), and their patience under it is the fuse. Once the
+ * ask aloud, their speech bubble is REPLAY beside SLOWER (#867; or, with no
+ * voice for the language, the words), and their patience under it is the fuse.
+ * Space says it again while the boxes are empty, and S always says it
+ * slower, as the answer is digits. Once the
  * round is over the bubble shows what they said, and they hop when served or
  * go cross. Mounted once per round, so each round is said afresh.
  */
@@ -45,15 +50,19 @@ export function Hatch({
   walkUp: boolean;
   onSpoken: () => void;
 }) {
-  const t = useTranslations();
-
   const { round, phase, outcome, promptSpoken } = state;
   const { prompt } = round;
   const kind = numberKindOf(round);
-  const { speaking, say, voiceless } = useSpokenWord(prompt, onSpoken);
+  const { speaking, say, saySlower, voiceless } = useSpokenWord(
+    prompt,
+    onSpoken,
+  );
   const live = phase === "playing";
+  const canSay = live && !voiceless;
   const face = travellerFace({ phase, outcome, speaking, fuseLit });
   const said = outcome && !live ? outcome.reason : null;
+
+  useReplayKeys(canSay, say, saySlower, "always");
 
   return (
     <>
@@ -78,29 +87,80 @@ export function Hatch({
           />
         ) : (
           <>
-            <Button
-              silent
-              className={`${styles.say} ${voiceless ? styles.words : ""}`}
-              aria-label={
-                voiceless ? undefined : t(`numbers.replayAria.${kind}`)
-              }
-              aria-disabled={!live || voiceless}
-              onClick={live && !voiceless ? say : undefined}
-            >
-              {voiceless ? (
-                <LangSpan t={prompt} style={wordBreakStyle(prompt)} />
-              ) : (
-                <>
-                  <ListenIcon saying={speaking} className={styles.speaker} />
-                  <span>{t("listening.replay")}</span>
-                </>
-              )}
-            </Button>
+            <Sayings
+              prompt={prompt}
+              kind={kind}
+              speaking={speaking}
+              voiceless={voiceless}
+              canSay={canSay}
+              say={say}
+              saySlower={saySlower}
+            />
             <Patience lit={fuseLit} waiting={!promptSpoken} />
           </>
         )}
       </div>
     </>
+  );
+}
+
+/**
+ * The speech bubble while the round is live: REPLAY beside SLOWER, or with
+ * no voice for the language, the words in REPLAY's place and no SLOWER.
+ */
+function Sayings({
+  prompt,
+  kind,
+  speaking,
+  voiceless,
+  canSay,
+  say,
+  saySlower,
+}: {
+  prompt: LangText;
+  kind: NumberKind;
+  speaking: boolean;
+  voiceless: boolean;
+  canSay: boolean;
+  say: () => void;
+  saySlower: () => void;
+}) {
+  const t = useTranslations();
+
+  return (
+    <div className={styles.sayings}>
+      <Button
+        silent
+        className={`${styles.say} ${voiceless ? styles.words : ""}`}
+        aria-label={voiceless ? undefined : t(`numbers.replayAria.${kind}`)}
+        aria-disabled={!canSay}
+        // A click keeps the answer boxes focused, so the player types straight on.
+        onMouseDown={(e) => e.preventDefault()}
+        onClick={canSay ? say : undefined}
+      >
+        {voiceless ? (
+          <LangSpan t={prompt} style={wordBreakStyle(prompt)} />
+        ) : (
+          <>
+            <ListenIcon saying={speaking} className={styles.speaker} />
+            <span>{t("listening.replay")}</span>
+          </>
+        )}
+      </Button>
+      {!voiceless && (
+        <Button
+          silent
+          className={`${styles.say} ${styles.slower}`}
+          aria-label={t("listening.slowerAria")}
+          aria-disabled={!canSay}
+          onMouseDown={(e) => e.preventDefault()}
+          onClick={canSay ? saySlower : undefined}
+        >
+          <SlowerIcon className={styles.speaker} />
+          <span>{t("listening.slower")}</span>
+        </Button>
+      )}
+    </div>
   );
 }
 

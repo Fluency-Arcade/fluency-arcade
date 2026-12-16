@@ -13,16 +13,22 @@ import { SlowerIcon } from "./SlowerIcon";
 import styles from "./danceOff.module.css";
 
 /**
- * While the answer box is empty, Space says it again and S says it slower,
- * and neither is typed. S only where the answer has a keyboard of its own: in
- * a language typed in Latin letters S starts words, so there only the SLOWER
- * button says it slower.
+ * When S says it slower: never (in a language typed in Latin letters S
+ * starts words, so there only the SLOWER button does), while the answer box
+ * is empty (where the answer has a keyboard of its own), or always (an
+ * answer in digits, Ticket office's).
+ */
+type SlowerKey = "never" | "whileEmpty" | "always";
+
+/**
+ * While the answer box is empty, Space says it again and S says it slower
+ * (as `slowerKey` allows), and neither is typed.
  */
 export function useReplayKeys(
   live: boolean,
   say: () => void,
   saySlower: () => void,
-  slowerKey: boolean,
+  slowerKey: SlowerKey,
 ) {
   const sayFromEffect = useEffectEvent(say);
   const slowerFromEffect = useEffectEvent(saySlower);
@@ -37,12 +43,14 @@ export function useReplayKeys(
         return;
       }
 
-      // Once something is typed, Space and S are part of the answer.
-      if (e.target instanceof HTMLInputElement && e.target.value !== "") {
+      const slower = slowerKey !== "never" && (e.key === "s" || e.key === "S");
+      // Once something is typed, Space and S are part of the answer; S never is of digits.
+      const typed =
+        e.target instanceof HTMLInputElement && e.target.value !== "";
+
+      if (typed && !(slower && slowerKey === "always")) {
         return;
       }
-
-      const slower = slowerKey && (e.key === "s" || e.key === "S");
 
       if (e.key !== " " && !slower) {
         return;
