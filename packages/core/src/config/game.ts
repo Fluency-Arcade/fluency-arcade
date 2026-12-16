@@ -186,6 +186,8 @@ export const AVALANCHE = {
   paceRise: 0.2,
   /** The pace for a guest or a first run, by difficulty, in WPM. */
   setPace: { easy: 15, normal: 25, hard: 35 },
+  /** With a best, the pace is this share of it, by difficulty (#858). */
+  bestShare: { easy: 0.7, normal: 0.85, hard: 1 },
   /** Stik throws his arms up this long after a word typed right, and stumbles this long after a wrong one. */
   poseMs: 500,
   /** Once caught, Stik tumbles this long under CAUGHT!, then the run is over. */

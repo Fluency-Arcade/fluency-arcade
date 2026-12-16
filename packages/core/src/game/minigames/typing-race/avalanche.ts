@@ -100,13 +100,15 @@ export function avalancheAt(
 }
 
 /**
- * The wave's starting pace in WPM: the account's best for the pack, or for a
- * guest or a first run (no best, or a best of 0) a set pace by difficulty.
+ * The wave's starting pace in WPM: a share of the account's best for the pack
+ * by difficulty, or for a guest or a first run (no best, or a best of 0) a set
+ * pace by difficulty.
  */
 export const avalanchePace = (
   best: number | null,
   difficulty: Difficulty,
-): number => (best ? best : AVALANCHE.setPace[difficulty]);
+): number =>
+  best ? best * AVALANCHE.bestShare[difficulty] : AVALANCHE.setPace[difficulty];
 
 /**
  * A run's chase at `at`, at its own pace: the one place the controller (which

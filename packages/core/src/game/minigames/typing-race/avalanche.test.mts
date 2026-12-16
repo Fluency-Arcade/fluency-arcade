@@ -106,8 +106,15 @@ describe("avalancheAt", () => {
 });
 
 describe("avalanchePace", () => {
-  it("is the account's best WPM for the pack", () => {
-    assert.equal(avalanchePace(42, "easy"), 42);
+  it("is a share of the account's best WPM for the pack by difficulty: 70%, 85%, 100%", () => {
+    assert.deepEqual(
+      [
+        avalanchePace(40, "easy"),
+        avalanchePace(40, "normal"),
+        avalanchePace(40, "hard"),
+      ],
+      [28, 34, 40],
+    );
   });
 
   it("is a set pace by difficulty for a guest or a first run", () => {
@@ -123,14 +130,14 @@ describe("avalanchePace", () => {
 });
 
 describe("runChase", () => {
-  it("chases at the account's best when the run started, or the set pace", () => {
-    // 6 words at 30 WPM: caught 12 s after GO; at the normal set pace of 25 WPM, 14.4 s.
+  it("chases at NORMAL's share of the account's best when the run started, or the set pace", () => {
+    // A best of 40 on NORMAL races 34 WPM: 6 words caught 10.6 s after GO; at the normal set pace of 25 WPM, 14.4 s.
     const caughtAt = (bestAtStart: number | null) =>
       Math.round(
         runChase({ ...run(), bestAtStart }, "normal", 20_000).caughtAt ?? 0,
       );
 
-    assert.deepEqual([caughtAt(30), caughtAt(null)], [13_000, 15_400]);
+    assert.deepEqual([caughtAt(40), caughtAt(null)], [11_588, 15_400]);
   });
 });
 
