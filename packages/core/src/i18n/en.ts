@@ -273,6 +273,14 @@ export const en = {
   race: {
     /** The phone app's name for it, where it is still plain Typing race; the web calls it Avalanche run (`modes.typing-race`). */
     appName: "Typing race",
+    /** Its HOW TO PLAY on the phone, with no snow; the web's Avalanche run has `minigameInfo.typing-race`. */
+    appSteps: [
+      "Type the words as fast as you can",
+      "Space moves on to the next word, even with a mistake",
+      "Right words before time runs out count",
+    ],
+    appRule:
+      "One minute, the same at every difficulty. Accents, capitals and punctuation must match.",
     texts: { words: "WORDS", sentences: "SENTENCES" },
     textLabel: "Text to type",
     inputLabel: "Type the text",
@@ -588,12 +596,13 @@ export const en = {
     "typing-race": {
       description:
         "Type {language} words or whole sentences against the clock, as fast and as accurately as you can.",
+      /** Avalanche run's, on the web (#863); the phone app has its own `race.appSteps`. The rule's {first} and {second} are the checkpoints on the clock (`checkpointClocks`). */
       steps: [
         "Type the words as fast as you can",
         "Space moves on to the next word, even with a mistake",
-        "Right words before time runs out count",
+        "Right words keep Stik ahead of the snow. If it catches him, the run ends",
       ],
-      rule: "One minute, the same at every difficulty. Accents, capitals and punctuation must match.",
+      rule: "The run is one minute. The snow speeds up at each checkpoint ({first} and {second}). Reach the end of the minute and Stik gets away. Accents, capitals and punctuation must match.",
     },
     listening: {
       description:

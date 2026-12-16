@@ -4,9 +4,9 @@
  * Typing race's clock, with no loop of its own. Plain arithmetic, so it runs
  * on Hermes too.
  */
-import { AVALANCHE } from "../../../config/game.ts";
+import { AVALANCHE, RACE } from "../../../config/game.ts";
 import type { Difficulty } from "../../types.ts";
-import type { RaceState } from "./race.ts";
+import { clockText, type RaceState } from "./race.ts";
 import { wordMarks } from "./raceWord.ts";
 
 /** Where the chase stands at a moment of the run. */
@@ -148,4 +148,12 @@ export function sledPose(
   }
 
   return recent ? "cheer" : "ride";
+}
+
+/** The two checkpoints as the run's clock shows them (time left), for HOW TO PLAY's rule. */
+export function checkpointClocks(): { first: string; second: string } {
+  const [first, second] = AVALANCHE.checkpointsMs;
+  const onClock = (ms: number) => clockText((RACE.runMs - ms) / 1000);
+
+  return { first: onClock(first), second: onClock(second) };
 }
