@@ -176,6 +176,8 @@ export const WORDBIES = {
   spawnGapMs: 2_800,
   spawnStepMs: 200,
   spawnFloorMs: 1_200,
+  /** With PICK (#839), walk and gap times are this share of TYPE's: picking is quicker (#858). */
+  pickShare: 0.75,
   /** Wordbies on screen at once; the next waits for one to go. */
   maxOnScreen: 5,
   /** Two Wordbies closer than this share of the walk are close enough for their word tags to meet. */

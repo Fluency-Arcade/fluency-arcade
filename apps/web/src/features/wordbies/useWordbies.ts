@@ -212,7 +212,7 @@ export function useWordbies(
   useEffect(() => () => sendFromEffect(), []);
 
   /** START on the ready screen, or play again after game over. */
-  const start = () => dispatch({ type: "countdown" });
+  const start = () => dispatch({ type: "countdown", difficulty, answerBy });
 
   /**
    * An answer entered: it knocks out the closest Wordbie it is an accepted

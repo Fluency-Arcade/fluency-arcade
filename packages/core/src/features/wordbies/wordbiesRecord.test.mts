@@ -109,7 +109,11 @@ describe("wordbiesSounds", () => {
   const playing = play({ type: "start", at: 0 });
 
   it("counts down 3, 2, 1, then GO", () => {
-    const counting = wordbiesReducer(initialWordbies(), { type: "countdown" });
+    const counting = wordbiesReducer(initialWordbies(), {
+      type: "countdown",
+      difficulty: "normal",
+      answerBy: "type",
+    });
 
     assert.deepEqual(wordbiesSounds(initialWordbies(), counting), ["count"]);
     assert.deepEqual(
@@ -156,7 +160,11 @@ describe("wordbiesSounds", () => {
       hearts: 0,
       hurtKey: WORDBIES.hearts,
     };
-    const again = wordbiesReducer(over, { type: "countdown" });
+    const again = wordbiesReducer(over, {
+      type: "countdown",
+      difficulty: "normal",
+      answerBy: "type",
+    });
 
     assert.equal(again.count, RULES.countdownFrom);
     assert.deepEqual(wordbiesSounds(over, again), ["count"]);

@@ -13,12 +13,12 @@ import {
   initialWordbies,
   spawnDue,
   walkedAtResume,
-  waveOf,
   type WordbiesAction,
   wordbiesBest,
   wordbiesReducer,
   type WordbiesState,
 } from "./wordbies.ts";
+import { waveOf } from "./wordbiesWaves.ts";
 
 const round = (id: string): Round => ({
   itemId: id,
@@ -38,20 +38,77 @@ const play = (...actions: WordbiesAction[]): WordbiesState =>
 const started: WordbiesAction[] = [{ type: "start", at: 0 }];
 
 describe("waveOf", () => {
-  it("starts with 5 Wordbies walking 14 s, 2.8 s apart", () => {
-    assert.deepEqual(waveOf(1), { size: 5, walkMs: 14_000, spawnGapMs: 2_800 });
+  it("starts with 5 Wordbies walking 14 s, 2.8 s apart, on NORMAL with TYPE", () => {
+    assert.deepEqual(waveOf(1, "normal", "type"), {
+      size: 5,
+      walkMs: 14_000,
+      spawnGapMs: 2_800,
+    });
   });
 
   it("sends 2 more each wave, walking 1 s faster and 0.2 s closer together", () => {
-    assert.deepEqual(waveOf(3), { size: 9, walkMs: 12_000, spawnGapMs: 2_400 });
+    assert.deepEqual(waveOf(3, "normal", "type"), {
+      size: 9,
+      walkMs: 12_000,
+      spawnGapMs: 2_400,
+    });
   });
 
   it("never walks faster than 6 s or arrives closer than 1.2 s apart", () => {
-    assert.deepEqual(waveOf(20), {
+    assert.deepEqual(waveOf(20, "normal", "type"), {
       size: 43,
       walkMs: 6_000,
       spawnGapMs: 1_200,
     });
+  });
+
+  it("walks at 0.75 of TYPE's with PICK, floors too", () => {
+    assert.deepEqual(waveOf(1, "normal", "pick"), {
+      size: 5,
+      walkMs: 10_500,
+      spawnGapMs: 2_100,
+    });
+    assert.deepEqual(waveOf(20, "normal", "pick"), {
+      size: 43,
+      walkMs: 4_500,
+      spawnGapMs: 900,
+    });
+  });
+
+  it("gives EASY 1.35 and HARD 0.75 of NORMAL's walk, gap and floors, the same wave sizes", () => {
+    assert.deepEqual(waveOf(1, "easy", "type"), {
+      size: 5,
+      walkMs: 18_900,
+      spawnGapMs: 3_780,
+    });
+    assert.deepEqual(waveOf(3, "hard", "type"), {
+      size: 9,
+      walkMs: 9_000,
+      spawnGapMs: 1_800,
+    });
+    assert.deepEqual(waveOf(20, "easy", "pick"), {
+      size: 43,
+      walkMs: 6_075,
+      spawnGapMs: 1_215,
+    });
+  });
+});
+
+describe("a run's difficulty and ANSWER BY", () => {
+  it("set how fast its Wordbies walk and how far apart they set off", () => {
+    const s = play(
+      { type: "countdown", difficulty: "easy", answerBy: "pick" },
+      ...started,
+      { type: "spawn", round: round("night"), at: 0 },
+      // Not yet due: wave 1's gap is 2.835 s on EASY with PICK.
+      { type: "spawn", round: round("rain"), at: 2_834 },
+    );
+
+    assert.deepEqual(
+      s.walking.map((w) => w.walkMs),
+      [14_175],
+    );
+    assert.equal(s.nextSpawnAt, 2_835);
   });
 });
 
@@ -224,27 +281,32 @@ describe("answering", () => {
 describe("waves", () => {
   /** Wave 1's Wordbies, each set off as soon as it is due. */
   const waveOne = (): WordbiesAction[] =>
-    Array.from({ length: waveOf(1).size }, (_, i) => ({
+    Array.from({ length: waveOf(1, "normal", "type").size }, (_, i) => ({
       type: "spawn",
       round: round(`w${i}`),
-      at: i * waveOf(1).spawnGapMs,
+      at: i * waveOf(1, "normal", "type").spawnGapMs,
     }));
   const knockAll = (from: number): WordbiesAction[] =>
-    Array.from({ length: waveOf(1).size }, (_, i) => ({
+    Array.from({ length: waveOf(1, "normal", "type").size }, (_, i) => ({
       type: "answer",
       hit: i + 1,
       given: `w${i}!`,
       at: from + i,
     }));
-  const lastAt = (waveOf(1).size - 1) * waveOf(1).spawnGapMs;
+  const lastAt =
+    (waveOf(1, "normal", "type").size - 1) *
+    waveOf(1, "normal", "type").spawnGapMs;
 
   it("sends the first Wordbie at GO, the next a spawn gap later", () => {
     assert.equal(spawnDue(play(...started), 0), true);
 
     const one = play(...started, waveOne()[0]);
 
-    assert.equal(spawnDue(one, waveOf(1).spawnGapMs - 1), false);
-    assert.equal(spawnDue(one, waveOf(1).spawnGapMs), true);
+    assert.equal(
+      spawnDue(one, waveOf(1, "normal", "type").spawnGapMs - 1),
+      false,
+    );
+    assert.equal(spawnDue(one, waveOf(1, "normal", "type").spawnGapMs), true);
   });
 
   it("sets off no second Wordbie before the spawn gap, if a late clock beat sends one (#802)", () => {
@@ -259,13 +321,13 @@ describe("waves", () => {
       ["w0"],
     );
     assert.equal(s.sent, 1);
-    assert.equal(spawnDue(s, waveOf(1).spawnGapMs), true);
+    assert.equal(spawnDue(s, waveOf(1, "normal", "type").spawnGapMs), true);
   });
 
   it("holds the next Wordbie back while the most are on screen", () => {
     // Wave 2 sends more Wordbies than the screen holds: its first ones, a spawn gap apart, fill it.
     const from = 30_000;
-    const { spawnGapMs } = waveOf(2);
+    const { spawnGapMs } = waveOf(2, "normal", "type");
     const lastAt2 = from + (WORDBIES.maxOnScreen - 1) * spawnGapMs;
     const full = play(
       ...started,
@@ -279,7 +341,7 @@ describe("waves", () => {
       })),
     );
 
-    assert.ok(waveOf(2).size > WORDBIES.maxOnScreen);
+    assert.ok(waveOf(2, "normal", "type").size > WORDBIES.maxOnScreen);
     assert.equal(full.walking.length, WORDBIES.maxOnScreen);
     assert.equal(spawnDue(full, lastAt2 + spawnGapMs), false);
   });
@@ -297,7 +359,7 @@ describe("waves", () => {
 
   it("shows the next wave's band once the wave's last Wordbie is gone", () => {
     const s = play(...started, ...waveOne(), ...knockAll(lastAt + 1));
-    const goneAt = lastAt + waveOf(1).size;
+    const goneAt = lastAt + waveOf(1, "normal", "type").size;
 
     assert.equal(s.wave, 2);
     assert.equal(s.bandUntil, goneAt + WORDBIES.waveBandMs);
@@ -309,7 +371,7 @@ describe("waves", () => {
   it("counts a Wordbie that reached Stik as gone too", () => {
     const s = play(...started, ...waveOne(), ...knockAll(lastAt + 1).slice(1), {
       type: "clock",
-      at: waveOf(1).walkMs,
+      at: waveOf(1, "normal", "type").walkMs,
     });
 
     assert.equal(s.wave, 2);
@@ -323,11 +385,19 @@ describe("waves", () => {
       ...knockAll(lastAt + 1),
       { type: "clock", at: 30_000 },
       { type: "spawn", round: round("next"), at: 30_000 },
-      { type: "answer", hit: waveOf(1).size + 1, given: "next!", at: 31_000 },
+      {
+        type: "answer",
+        hit: waveOf(1, "normal", "type").size + 1,
+        given: "next!",
+        at: 31_000,
+      },
     );
 
     assert.equal(s.bandUntil, null);
-    assert.equal(s.fallen.at(-1)?.wordbie.walkMs, waveOf(2).walkMs);
+    assert.equal(
+      s.fallen.at(-1)?.wordbie.walkMs,
+      waveOf(2, "normal", "type").walkMs,
+    );
     assert.equal(s.rounds.at(-1)?.stage, 2);
     assert.equal(s.knocked, 1);
   });

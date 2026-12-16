@@ -1,8 +1,6 @@
 import { WORDBIES } from "@fluency-arcade/core/config/game";
-import {
-  waveOf,
-  type WordbiesState,
-} from "@fluency-arcade/core/features/wordbies/wordbies";
+import { type WordbiesState } from "@fluency-arcade/core/features/wordbies/wordbies";
+import { waveSize } from "@fluency-arcade/core/features/wordbies/wordbiesWaves";
 import { padScore } from "@fluency-arcade/core/game/duel";
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
@@ -14,7 +12,7 @@ import { colors, fonts } from "@/theme/theme";
 export function WordbiesHud({ state }: { state: WordbiesState }) {
   const t = useTranslations();
   const { hearts, wave, knocked, best, score } = state;
-  const size = waveOf(wave).size;
+  const size = waveSize(wave);
 
   return (
     <>
