@@ -62,8 +62,8 @@ export function ListeningAnswer({
           lang={round.answerLang.code}
           dir={round.answerLang.dir}
           readOnly={!live}
-          // The ready screen's greyed box says what goes in it (Ar64W1ReadyDanceDesk).
-          placeholder={phase === "idle" ? label : undefined}
+          // The empty box says what goes in it (Ar64W1ReadyDanceDesk, #872).
+          placeholder={label}
         />
       </span>
       <EnterButton disabled={!live} onPress={submit} className={styles.enter} />
