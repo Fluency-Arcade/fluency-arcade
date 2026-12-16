@@ -7596,296 +7596,222 @@
     "tier": 1,
     "everyday": true
   },
-{
-  "id": "lodówka.fridge",
-  "kind": "word",
-  "target": "lodówka",
-  "base": [
-    "fridge",
-    "refrigerator"
-  ],
-  "tier": 1
-},
-{
-  "id": "chmura.cloud",
-  "kind": "word",
-  "target": "chmura",
-  "base": [
-    "cloud"
-  ],
-  "tier": 1
-},
-{
-  "id": "szafa.wardrobe",
-  "kind": "word",
-  "target": "szafa",
-  "base": [
-    "wardrobe",
-    "closet"
-  ],
-  "tier": 1
-},
-{
-  "id": "półka.shelf",
-  "kind": "word",
-  "target": "półka",
-  "base": [
-    "shelf"
-  ],
-  "tier": 1
-},
-{
-  "id": "parasol.umbrella",
-  "kind": "word",
-  "target": "parasol",
-  "base": [
-    "umbrella"
-  ],
-  "tier": 1
-},
-{
-  "id": "popołudnie.afternoon",
-  "kind": "word",
-  "target": "popołudnie",
-  "base": [
-    "afternoon"
-  ],
-  "tier": 1
-},
-{
-  "id": "pralka.washing-machine",
-  "kind": "word",
-  "target": "pralka",
-  "base": [
-    "washing machine"
-  ],
-  "tier": 2
-},
-{
-  "id": "piekarnik.oven",
-  "kind": "word",
-  "target": "piekarnik",
-  "base": [
-    "oven"
-  ],
-  "tier": 2
-},
-{
-  "id": "czajnik.kettle",
-  "kind": "word",
-  "target": "czajnik",
-  "base": [
-    "kettle"
-  ],
-  "tier": 2
-},
-{
-  "id": "dywan.carpet",
-  "kind": "word",
-  "target": "dywan",
-  "base": [
-    "carpet",
-    "rug"
-  ],
-  "tier": 2
-},
-{
-  "id": "mgła.fog",
-  "kind": "word",
-  "target": "mgła",
-  "base": [
-    "fog"
-  ],
-  "tier": 2
-},
-{
-  "id": "pojutrze.the-day-after-tomorrow",
-  "kind": "word",
-  "target": "pojutrze",
-  "base": [
-    "the day after tomorrow"
-  ],
-  "tier": 2
-},
-{
-  "id": "przedwczoraj.the-day-before-yesterday",
-  "kind": "word",
-  "target": "przedwczoraj",
-  "base": [
-    "the day before yesterday"
-  ],
-  "tier": 2
-},
-{
-  "id": "pakować.to-pack",
-  "kind": "word",
-  "target": "pakować",
-  "base": [
-    "to pack (a bag)",
-    "to pack"
-  ],
-  "tier": 2
-},
-{
-  "id": "narzekać.to-complain",
-  "kind": "word",
-  "target": "narzekać",
-  "base": [
-    "to complain"
-  ],
-  "tier": 2
-},
-{
-  "id": "denerwować-się.to-get-nervous",
-  "kind": "word",
-  "target": "denerwować się",
-  "base": [
-    "to get nervous",
-    "to be nervous"
-  ],
-  "tier": 2
-},
-{
-  "id": "rozczarowany.disappointed",
-  "kind": "word",
-  "target": "rozczarowany",
+  {
+    "id": "lodówka.fridge",
+    "kind": "word",
+    "target": "lodówka",
+    "base": ["fridge", "refrigerator"],
+    "tier": 1
+  },
+  {
+    "id": "chmura.cloud",
+    "kind": "word",
+    "target": "chmura",
+    "base": ["cloud"],
+    "tier": 1
+  },
+  {
+    "id": "szafa.wardrobe",
+    "kind": "word",
+    "target": "szafa",
+    "base": ["wardrobe", "closet"],
+    "tier": 1
+  },
+  {
+    "id": "półka.shelf",
+    "kind": "word",
+    "target": "półka",
+    "base": ["shelf"],
+    "tier": 1
+  },
+  {
+    "id": "parasol.umbrella",
+    "kind": "word",
+    "target": "parasol",
+    "base": ["umbrella"],
+    "tier": 1
+  },
+  {
+    "id": "popołudnie.afternoon",
+    "kind": "word",
+    "target": "popołudnie",
+    "base": ["afternoon"],
+    "tier": 1
+  },
+  {
+    "id": "pralka.washing-machine",
+    "kind": "word",
+    "target": "pralka",
+    "base": ["washing machine"],
+    "tier": 2
+  },
+  {
+    "id": "piekarnik.oven",
+    "kind": "word",
+    "target": "piekarnik",
+    "base": ["oven"],
+    "tier": 2
+  },
+  {
+    "id": "czajnik.kettle",
+    "kind": "word",
+    "target": "czajnik",
+    "base": ["kettle"],
+    "tier": 2
+  },
+  {
+    "id": "dywan.carpet",
+    "kind": "word",
+    "target": "dywan",
+    "base": ["carpet", "rug"],
+    "tier": 2
+  },
+  {
+    "id": "mgła.fog",
+    "kind": "word",
+    "target": "mgła",
+    "base": ["fog"],
+    "tier": 2
+  },
+  {
+    "id": "pojutrze.the-day-after-tomorrow",
+    "kind": "word",
+    "target": "pojutrze",
+    "base": ["the day after tomorrow"],
+    "tier": 2
+  },
+  {
+    "id": "przedwczoraj.the-day-before-yesterday",
+    "kind": "word",
+    "target": "przedwczoraj",
+    "base": ["the day before yesterday"],
+    "tier": 2
+  },
+  {
+    "id": "pakować.to-pack",
+    "kind": "word",
+    "target": "pakować",
+    "base": ["to pack (a bag)", "to pack"],
+    "tier": 2
+  },
+  {
+    "id": "narzekać.to-complain",
+    "kind": "word",
+    "target": "narzekać",
+    "base": ["to complain"],
+    "tier": 2
+  },
+  {
+    "id": "denerwować-się.to-get-nervous",
+    "kind": "word",
+    "target": "denerwować się",
+    "base": ["to get nervous", "to be nervous"],
+    "tier": 2
+  },
+  {
+    "id": "rozczarowany.disappointed",
+    "kind": "word",
+    "target": "rozczarowany",
     "targetAlt": ["rozczarowana"],
-  "base": [
-    "disappointed"
-  ],
-  "tier": 2
-},
-{
-  "id": "zasłona.curtain",
-  "kind": "word",
-  "target": "zasłona",
-  "base": [
-    "curtain"
-  ],
-  "tier": 3
-},
-{
-  "id": "patelnia.frying-pan",
-  "kind": "word",
-  "target": "patelnia",
-  "base": [
-    "frying pan"
-  ],
-  "tier": 3
-},
-{
-  "id": "kołdra.duvet",
-  "kind": "word",
-  "target": "kołdra",
-  "base": [
-    "duvet",
-    "quilt"
-  ],
-  "tier": 3
-},
-{
-  "id": "szuflada.drawer",
-  "kind": "word",
-  "target": "szuflada",
-  "base": [
-    "drawer"
-  ],
-  "tier": 3
-},
-{
-  "id": "wiadro.bucket",
-  "kind": "word",
-  "target": "wiadro",
-  "base": [
-    "bucket"
-  ],
-  "tier": 3
-},
-{
-  "id": "kałuża.puddle",
-  "kind": "word",
-  "target": "kałuża",
-  "base": [
-    "puddle"
-  ],
-  "tier": 3
-},
-{
-  "id": "upał.heatwave",
-  "kind": "word",
-  "target": "upał",
-  "base": [
-    "heatwave",
-    "scorching heat"
-  ],
-  "tier": 3
-},
-{
-  "id": "tęcza.rainbow",
-  "kind": "word",
-  "target": "tęcza",
-  "base": [
-    "rainbow"
-  ],
-  "tier": 3
-},
-{
-  "id": "kwadrans.quarter-of-an-hour",
-  "kind": "word",
-  "target": "kwadrans",
-  "base": [
-    "quarter of an hour"
-  ],
-  "tier": 3
-},
-{
-  "id": "prasować.to-iron",
-  "kind": "word",
-  "target": "prasować",
-  "base": [
-    "to iron (clothes)",
-    "to iron"
-  ],
-  "tier": 3
-},
-{
-  "id": "odkurzać.to-vacuum",
-  "kind": "word",
-  "target": "odkurzać",
-  "base": [
-    "to vacuum",
-    "to hoover"
-  ],
-  "tier": 3
-},
-{
-  "id": "podlewać.to-water-plants",
-  "kind": "word",
-  "target": "podlewać",
-  "base": [
-    "to water (plants)",
-    "to water"
-  ],
-  "tier": 3
-},
-{
-  "id": "wieszać.to-hang-up",
-  "kind": "word",
-  "target": "wieszać",
-  "base": [
-    "to hang up (clothes)",
-    "to hang up"
-  ],
-  "tier": 3
-},
-{
-  "id": "wstydzić-się.to-be-ashamed",
-  "kind": "word",
-  "target": "wstydzić się",
-  "base": [
-    "to be ashamed",
-    "to be embarrassed"
-  ],
-  "tier": 3
-}
+    "base": ["disappointed"],
+    "tier": 2
+  },
+  {
+    "id": "zasłona.curtain",
+    "kind": "word",
+    "target": "zasłona",
+    "base": ["curtain"],
+    "tier": 3
+  },
+  {
+    "id": "patelnia.frying-pan",
+    "kind": "word",
+    "target": "patelnia",
+    "base": ["frying pan"],
+    "tier": 3
+  },
+  {
+    "id": "kołdra.duvet",
+    "kind": "word",
+    "target": "kołdra",
+    "base": ["duvet", "quilt"],
+    "tier": 3
+  },
+  {
+    "id": "szuflada.drawer",
+    "kind": "word",
+    "target": "szuflada",
+    "base": ["drawer"],
+    "tier": 3
+  },
+  {
+    "id": "wiadro.bucket",
+    "kind": "word",
+    "target": "wiadro",
+    "base": ["bucket"],
+    "tier": 3
+  },
+  {
+    "id": "kałuża.puddle",
+    "kind": "word",
+    "target": "kałuża",
+    "base": ["puddle"],
+    "tier": 3
+  },
+  {
+    "id": "upał.heatwave",
+    "kind": "word",
+    "target": "upał",
+    "base": ["heatwave", "heat wave", "scorching heat"],
+    "tier": 3
+  },
+  {
+    "id": "tęcza.rainbow",
+    "kind": "word",
+    "target": "tęcza",
+    "base": ["rainbow"],
+    "tier": 3
+  },
+  {
+    "id": "kwadrans.quarter-of-an-hour",
+    "kind": "word",
+    "target": "kwadrans",
+    "base": ["quarter of an hour"],
+    "tier": 3
+  },
+  {
+    "id": "prasować.to-iron",
+    "kind": "word",
+    "target": "prasować",
+    "base": ["to iron (clothes)", "to iron"],
+    "tier": 3
+  },
+  {
+    "id": "odkurzać.to-vacuum",
+    "kind": "word",
+    "target": "odkurzać",
+    "base": ["to vacuum", "to hoover"],
+    "tier": 3
+  },
+  {
+    "id": "podlewać.to-water-plants",
+    "kind": "word",
+    "target": "podlewać",
+    "base": ["to water (plants)", "to water"],
+    "tier": 3
+  },
+  {
+    "id": "wieszać.to-hang-up",
+    "kind": "word",
+    "target": "wieszać",
+    "base": ["to hang up (clothes)", "to hang up"],
+    "tier": 3
+  },
+  {
+    "id": "wstydzić-się.to-be-ashamed",
+    "kind": "word",
+    "target": "wstydzić się",
+    "base": ["to be ashamed", "to be embarrassed"],
+    "tier": 3
+  }
 ]
