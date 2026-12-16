@@ -47,11 +47,8 @@ export function useSoloSettings(): SoloSettings {
   };
 }
 
-/** The arcade games that have a difficulty; Ticket office has none. */
-export type DifficultyGame = Exclude<ArcadeGame, "numbers">;
-
 /** A game's own difficulty as stored: `unset` until the player first changes it there. */
-const ownDifficulty = (game: DifficultyGame) =>
+const ownDifficulty = (game: ArcadeGame) =>
   storedSetting<Difficulty | "unset">(
     gameSettingKey(SETTING_KEYS.difficulty, game),
     ["unset", ...DIFFICULTIES],
@@ -62,14 +59,15 @@ const OWN_DIFFICULTY = {
   wordbies: ownDifficulty("wordbies"),
   "typing-race": ownDifficulty("typing-race"),
   listening: ownDifficulty("listening"),
-} satisfies Record<DifficultyGame, unknown>;
+  numbers: ownDifficulty("numbers"),
+} satisfies Record<ArcadeGame, unknown>;
 
 /**
  * A game's difficulty (#823): its own once the player has changed it on
  * its ready screen, else the shared one. A null game (a practice duel)
  * reads and sets the shared one.
  */
-export function useGameDifficulty(game: DifficultyGame | null) {
+export function useGameDifficulty(game: ArcadeGame | null) {
   const own = game ? OWN_DIFFICULTY[game] : difficultySetting;
   const shared = difficultySetting.useValue();
 

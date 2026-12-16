@@ -121,10 +121,12 @@ test("the ready screen's keys: 1 steps the difficulty, 2 opens SETTINGS, its own
   await expect(difficulty).toHaveAccessibleName(/HARD/);
   await expect(page).toHaveURL("/play?game=listening");
 
-  // Ticket office has no difficulty: 1 opens SETTINGS.
+  // Ticket office has its own difficulty too (#867): 1 steps it, 2 opens SETTINGS.
   await openReady(page, "/play?game=numbers");
-  await expect(difficulty).toHaveCount(0);
+  await expect(difficulty).toHaveAccessibleName(/NORMAL/);
   await page.keyboard.press("1");
+  await expect(difficulty).toHaveAccessibleName(/HARD/);
+  await page.keyboard.press("2");
   await expect(
     settingRow(page, en.readyChips.answerByLabel).getByRole("radio"),
   ).toHaveCount(2);

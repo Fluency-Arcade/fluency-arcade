@@ -64,12 +64,17 @@ export const numbers: Minigame = {
   id: "numbers",
   // Ticket office: a time, a date, a sum, a price or a count heard in the target language, typed in digits or picked from four (#839).
   usesDirection: false,
-  usesDifficulty: false,
+  usesDifficulty: true,
   hasContent: HAS_CONTENT.numbers,
-  sampleRound: (pack) => sampleNumberRound(pack, sayerFor(pack)),
+  sampleRound: (pack, opts) =>
+    sampleNumberRound(pack, sayerFor(pack), {
+      difficulty: opts.difficulty,
+      pick: opts.answerBy === "pick",
+    }),
   startDraw: (pack, opts) =>
     startNumberDraw(pack, sayerFor(pack), {
       year: new Date().getFullYear(),
+      difficulty: opts.difficulty,
       pick: opts.answerBy === "pick",
     }),
   PlayArea: TicketOffice,

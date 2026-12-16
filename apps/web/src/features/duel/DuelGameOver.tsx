@@ -53,8 +53,12 @@ export function DuelGameOver({
         // A practice duel deals only missed items, at no difficulty.
         !state.practice && (
           <LevelNudge
-            // Of the solo duels on the ARCADE page, only Dance-off has a difficulty of its own.
-            game={state.minigame === "listening" ? "listening" : null}
+            // The solo duels on the ARCADE page, Dance-off and Ticket office, have a difficulty of their own.
+            game={
+              state.minigame === "listening" || state.minigame === "numbers"
+                ? state.minigame
+                : null
+            }
             rounds={state.rounds.length}
             right={state.rounds.length - missesOf(state.rounds).length}
           />
