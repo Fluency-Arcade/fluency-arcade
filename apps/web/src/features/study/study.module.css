@@ -217,6 +217,146 @@
   color: #4a4060;
 }
 
+/* ---------- STUDY with its exercise list (round 67, option C) ---------- */
+
+/* Each deck's STUDY anchors its own list. */
+.anchorDue {
+  --study-anchor: --study-due;
+}
+
+.anchorNew {
+  --study-anchor: --study-new;
+}
+
+.anchorScene {
+  --study-anchor: --study-scene;
+}
+
+.split {
+  display: flex;
+  align-self: flex-start;
+  margin-top: auto;
+  anchor-name: var(--study-anchor);
+}
+
+.split .splitMain {
+  align-self: auto;
+  padding: 0 calc(22px * var(--s));
+  margin-top: 0;
+}
+
+.splitMore {
+  --focus-shadow: 4px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(44px * var(--s));
+  min-height: calc(52px * var(--s));
+  padding: 0;
+  margin-left: -4px;
+}
+
+.exerciseGlyph {
+  flex: none;
+  width: calc(16px * var(--s));
+  height: calc(14px * var(--s));
+}
+
+.caret {
+  width: 14px;
+  height: 8px;
+}
+
+/* The list opens upward over the deck's own space above STUDY, in the top
+   layer, so nothing on the shelf moves; below it when there is no room. */
+.exercises {
+  inset: auto;
+  bottom: anchor(top);
+  left: anchor(left);
+  box-sizing: border-box;
+  width: calc(268px * var(--s));
+  padding: 10px;
+  margin: 0 0 10px;
+  position-anchor: var(--study-anchor);
+  position-try-fallbacks: flip-block;
+
+  /* The popover scrolls by default; the focus corners stick out of it. */
+  overflow: visible;
+
+  /* The account menu's shadow. No display here: a closed list stays hidden. */
+  box-shadow: 8px 8px 0 #000;
+}
+
+.exercises [role="radiogroup"] {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.exercise[data-focus-field] {
+  --focus-shadow: 4px;
+  --focus-border: 4px;
+
+  position: relative;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 12px;
+  font-size: calc(13.6px * var(--s));
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 2px;
+  white-space: nowrap;
+  cursor: pointer;
+  background: #fff;
+  border: 4px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.exercise[data-focus-field]:hover {
+  background: var(--track);
+}
+
+.exercise.exerciseOn {
+  background: var(--accent);
+}
+
+.exercise.exerciseOff {
+  color: var(--muted);
+  cursor: default;
+  background: var(--track);
+  border-color: #b9aec6;
+  box-shadow: none;
+}
+
+/* The radio itself is invisible over its whole row, so a click lands on it. */
+.exerciseInput {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  cursor: inherit;
+  opacity: 0;
+}
+
+.exerciseName {
+  flex: 1;
+}
+
+.exerciseHint {
+  font-size: calc(12px * var(--s));
+  letter-spacing: 1px;
+}
+
+/* The guest ask's SIGN IN at a button's normal size (board Ex67CGuestDesk). */
+.guestSignIn {
+  flex: none;
+  min-height: 44px;
+  padding: 0 calc(22px * var(--s));
+  font-size: calc(16px * var(--s));
+}
+
 .failed {
   margin: 0;
   font-family: var(--font-words);

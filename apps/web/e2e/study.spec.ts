@@ -1,16 +1,23 @@
+import {
+  PRACTICE_MIN_MISSED,
+  SETTING_KEYS,
+} from "@fluency-arcade/core/config/game";
 import { en } from "@fluency-arcade/core/i18n/en";
 import { expect, type Page } from "@playwright/test";
 
+import { fastForwardTo, prompt } from "./fixtures/duel";
 import { seedHistory, WORDS, wrong } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
 import { test } from "./fixtures/signedIn";
 import { t } from "./fixtures/text";
+import { duePractise, openWordbook } from "./fixtures/wordbook";
 
 /**
  * Study mode's flashcards (#764): a DUE session flips each card and rates
  * it, an AGAIN card comes back in the session, and the session's ratings
- * go to word history, so the DUE deck empties. The guest's sign-in ask is
- * in `account-only.spec.ts`.
+ * go to word history, so the DUE deck empties. A deck studied as a drill
+ * (#786) plays that game's practice duel on its words. The guest's sign-in
+ * ask is in `account-only.spec.ts`.
  */
 
 const deck = (page: Page, name: string) =>
@@ -93,4 +100,116 @@ test("a DUE session rates each card, brings AGAIN back, and empties the deck", a
       name: t("study.studyCount", { n: 10 }),
     }),
   ).toBeVisible();
+});
+
+/** Missed in Word Strike with the meaning shown, so due English → target; study mode is switched to that way. */
+async function dueShelf(page: Page) {
+  await page.goto("/study");
+
+  const direction = page.getByRole("switch", { name: en.directionSwitch });
+
+  await expectHydrated(direction);
+  await direction.click();
+  await expect(direction).toHaveAttribute("aria-checked", "false");
+
+  return deck(page, en.study.sets.due);
+}
+
+const chooser = (page: Page) =>
+  page.getByRole("radiogroup", { name: en.study.chooseExercise });
+
+test("a DUE deck studied as Word Strike plays its practice duel, and BACK comes back to study mode", async ({
+  page,
+  signedIn,
+}) => {
+  const missed = WORDS.slice(0, PRACTICE_MIN_MISSED);
+
+  await seedHistory(signedIn.id, [
+    { daysAgo: 1, rounds: missed.map((w) => wrong(w)) },
+  ]);
+  const due = await dueShelf(page);
+
+  await due.getByRole("button", { name: en.study.chooseExercise }).click();
+  await chooser(page).getByRole("radio", { name: "WORD STRIKE" }).click();
+  // Picking only sets the exercise: the list closes, and STUDY plays it.
+  await expect(chooser(page)).toBeHidden();
+
+  const study = due.getByRole("button", {
+    name: t("study.studyAria", {
+      study: t("study.studyCount", { n: missed.length }),
+      exercise: "WORD STRIKE",
+    }),
+  });
+
+  await study.click();
+  await expect(page).toHaveURL("/play?game=word-strike");
+  await page.getByRole("button", { name: en.start }).click();
+  await expect(page.getByText(en.practice.tag)).toBeVisible();
+  // Asked English → target, as the deck was studied.
+  await fastForwardTo(page, prompt(page));
+  expect(missed.flatMap((w) => w.base)).toContain(
+    await prompt(page).innerText(),
+  );
+
+  await page
+    .getByRole("button", { name: en.nav.backAria, exact: true })
+    .click();
+  await expect(page).toHaveURL("/study");
+  await expect(study).toBeVisible();
+});
+
+test("a drill a deck has too few words for is disabled with the reason", async ({
+  page,
+  signedIn,
+}) => {
+  const missed = WORDS.slice(0, PRACTICE_MIN_MISSED - 1);
+
+  await seedHistory(signedIn.id, [
+    { daysAgo: 1, rounds: missed.map((w) => wrong(w)) },
+  ]);
+  const due = await dueShelf(page);
+
+  await due.getByRole("button", { name: en.study.chooseExercise }).click();
+  await expect(
+    chooser(page).getByRole("radio", {
+      name: t("study.exerciseOffAria", {
+        exercise: "MATCHING PAIRS",
+        n: missed.length,
+        need: PRACTICE_MIN_MISSED,
+      }),
+    }),
+  ).toBeDisabled();
+  await expect(
+    chooser(page).getByRole("radio", { name: "FLASHCARDS" }),
+  ).toBeChecked();
+});
+
+test("the Wordbook's PRACTISE N DUE opens study mode with DUE's exercise list", async ({
+  page,
+  signedIn,
+}) => {
+  const missed = WORDS.slice(0, PRACTICE_MIN_MISSED);
+
+  await seedHistory(signedIn.id, [
+    { daysAgo: 1, rounds: missed.map((w) => wrong(w)) },
+  ]);
+  await openWordbook(page);
+  // DUE's cards are English → target: study mode is set that way.
+  await page.evaluate(
+    ([key, value]) => {
+      localStorage.setItem(key, value);
+    },
+    [SETTING_KEYS.studyDirection, "toTarget"],
+  );
+  await duePractise(page, missed.length).click();
+
+  await expect(page).toHaveURL("/study?deck=due");
+  await expect(
+    chooser(page).getByRole("radio", { name: "FLASHCARDS" }),
+  ).toBeFocused();
+  await chooser(page).getByRole("radio", { name: "MULTIPLE CHOICE" }).click();
+  await deck(page, en.study.sets.due)
+    .getByRole("button", { name: /MULTIPLE CHOICE$/ })
+    .click();
+  await expect(page).toHaveURL("/play?game=multiple-choice");
 });
