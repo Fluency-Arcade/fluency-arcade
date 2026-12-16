@@ -1,5 +1,6 @@
 "use client";
 
+import type { ArcadeGame } from "@fluency-arcade/core/features/arcade/arcadeGames";
 import type { MissedLists } from "@fluency-arcade/core/features/study/missedLists";
 import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
 import { loadPack } from "@fluency-arcade/core/packs/index";
@@ -8,7 +9,6 @@ import { useRouter } from "next/navigation";
 import { type ReactNode, use } from "react";
 
 import {
-  type DifficultyGame,
   useGameDifficulty,
   useSoloSettings,
 } from "@/features/arcade/soloSettings";
@@ -32,13 +32,14 @@ import { usesWordMix, useWordsFrom, type WordMixGame } from "./wordsFrom";
 import styles from "../duel/game.module.css";
 
 /**
- * The arcade minigames with a difficulty and WORDS FROM of their own (#823);
- * null for any other (a practice duel's, Ticket office's), which reads the
- * shared ones.
+ * The arcade minigames with a difficulty of their own (#823, Ticket
+ * office's #867); null for a practice duel's, which reads the shared one.
  */
-const ownSettingsGame = (
-  id: MinigameId,
-): (DifficultyGame & WordMixGame) | null =>
+const ownDifficultyGame = (id: MinigameId): ArcadeGame | null =>
+  id === "typing-race" || id === "listening" || id === "numbers" ? id : null;
+
+/** The arcade minigames with WORDS FROM of their own (#823); null for any other, which reads the shared one. */
+const ownWordsFromGame = (id: MinigameId): WordMixGame | null =>
   id === "typing-race" || id === "listening" ? id : null;
 
 /**
@@ -92,10 +93,10 @@ function SoloView({
   const { pack: shell, account, openSignIn } = useMenuScreen();
   const pack = use(loadPack(shell.meta.id));
   const minigame = getMinigame(game);
-  const difficulty = useGameDifficulty(ownSettingsGame(game)).value;
+  const difficulty = useGameDifficulty(ownDifficultyGame(game)).value;
   const { direction } = useSoloSettings();
   const wordsFrom = useWordsFrom(
-    ownSettingsGame(game),
+    ownWordsFromGame(game),
     shell.meta.id,
     pack,
     account.user != null,

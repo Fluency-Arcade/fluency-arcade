@@ -13,6 +13,9 @@ import type { DifficultyChip, GameSetting } from "./useChips";
 
 import c from "./chips.module.css";
 
+/** SETTINGS' key: key 1 steps the difficulty. */
+const SETTINGS_KEY = 2;
+
 /**
  * A game's row under START (#859, round 65 option A, boards Rd65AU*): the
  * difficulty chip (key 1), which a tap steps, SETTINGS (the next key), which
@@ -25,25 +28,23 @@ export function ReadyChips({
   settings,
   howTo,
 }: {
-  /** Null for Ticket office, which has none. */
-  difficulty: DifficultyChip | null;
+  difficulty: DifficultyChip;
   settings: readonly GameSetting[];
   howTo: ReactNode;
 }) {
   const t = useTranslations();
   const [open, setOpen] = useState<"settings" | "howTo" | null>(null);
-  const settingsKey = difficulty ? 2 : 1;
   const keyFromEffect = useEffectEvent((n: number) => {
-    if (n === settingsKey) {
+    if (n === SETTINGS_KEY) {
       setOpen("settings");
     } else {
-      difficulty?.onStep();
+      difficulty.onStep();
     }
   });
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const n = numberKey(e, settingsKey);
+      const n = numberKey(e, SETTINGS_KEY);
 
       if (n === undefined || keyOwnedElsewhere(e)) {
         return;
@@ -56,19 +57,19 @@ export function ReadyChips({
     window.addEventListener("keydown", onKey);
 
     return () => window.removeEventListener("keydown", onKey);
-  }, [settingsKey]);
+  }, []);
 
   return (
     <>
       <div className={c.chips} role="group" aria-label={t("readyChips.label")}>
-        {difficulty && <Difficulty chip={difficulty} />}
+        <Difficulty chip={difficulty} />
         <Button
           className={c.chip}
           aria-haspopup="dialog"
-          aria-keyshortcuts={String(settingsKey)}
+          aria-keyshortcuts={String(SETTINGS_KEY)}
           onClick={() => setOpen("settings")}
         >
-          <KeyTag name={String(settingsKey)} />
+          <KeyTag name={String(SETTINGS_KEY)} />
           <i className={`${c.icon} ${c.iconSettings}`} aria-hidden="true" />
           <span className={c.value}>{t("readyChips.settings")}</span>
         </Button>

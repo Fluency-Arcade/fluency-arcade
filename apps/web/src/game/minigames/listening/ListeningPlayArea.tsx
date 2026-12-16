@@ -128,7 +128,9 @@ function DanceRound({
     live,
     say,
     saySlower,
-    answerBy !== "type" || needsOwnKeyboard(round.answerLang.script),
+    answerBy !== "type" || needsOwnKeyboard(round.answerLang.script)
+      ? "whileEmpty"
+      : "never",
   );
   const callingFromEffect = useEffectEvent(onCalling);
 

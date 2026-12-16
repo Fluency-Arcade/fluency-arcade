@@ -1,13 +1,11 @@
 "use client";
 
+import type { ArcadeGame } from "@fluency-arcade/core/features/arcade/arcadeGames";
 import { levelNudge } from "@fluency-arcade/core/features/level-check/levelCheck";
 import { useTranslations } from "next-intl";
 import { useEffect, useId, useState } from "react";
 
-import {
-  type DifficultyGame,
-  useGameDifficulty,
-} from "@/features/arcade/soloSettings";
+import { useGameDifficulty } from "@/features/arcade/soloSettings";
 
 import { Button } from "../../components/ui/Button";
 import { levelNudges } from "./levelNudges";
@@ -27,7 +25,7 @@ export function LevelNudge({
   rounds,
   right,
 }: {
-  game: DifficultyGame | null;
+  game: ArcadeGame | null;
   rounds: number;
   right: number;
 }) {

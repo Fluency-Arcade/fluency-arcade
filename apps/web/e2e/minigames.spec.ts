@@ -150,6 +150,14 @@ signedIn("Multiple choice", async ({ page, signedIn: player }) => {
   await finish(page);
 });
 
+/** The rate the fake voice said its last saying at. */
+const lastRate = (page: Page) =>
+  page.evaluate(() =>
+    "e2eRates" in window && Array.isArray(window.e2eRates)
+      ? Number(window.e2eRates.at(-1))
+      : 0,
+  );
+
 /** Listening's answer box. */
 const listeningBox = (page: Page) =>
   page.getByRole("textbox", { name: en.listening.answerLabel });
@@ -220,15 +228,7 @@ test("Listening's SENTENCES says a sentence, again slower, and is remembered", a
 
   expect(said).toBe("¿Dónde está la llave?");
   await page.getByRole("button", { name: en.listening.slowerAria }).click();
-  await expect
-    .poll(() =>
-      page.evaluate(() =>
-        "e2eRates" in window && Array.isArray(window.e2eRates)
-          ? Number(window.e2eRates.at(-1))
-          : 0,
-      ),
-    )
-    .toBe(LISTENING.slowerRate);
+  await expect.poll(() => lastRate(page)).toBe(LISTENING.slowerRate);
   await expect.poll(() => lastSaid(page)).toBe(said);
 
   // Typed without its spaces and the punctuation you can't hear (¿ ? , and
@@ -320,6 +320,31 @@ test("Ticket office: a traveller served, the next out of patience, then NO TICKE
   ).toBeVisible();
   await expect(page.getByText(t("numbers.served", { n: 1 }))).toBeVisible();
   await expect(page.getByText(/ · SERVED 1$/)).toBeVisible();
+});
+
+test("Ticket office: SLOWER and S say it slower, Space again while the ticket is empty", async ({
+  page,
+  isMobile,
+}) => {
+  const boxes = page.getByRole("main").getByRole("textbox");
+
+  await startDuel(page, en.modes.numbers);
+  await expect(boxes).toBeEditable();
+  const said = await lastSaid(page);
+
+  await page.getByRole("button", { name: en.listening.slowerAria }).click();
+  await expect.poll(() => lastRate(page)).toBe(LISTENING.slowerRate);
+  await expect.poll(() => lastSaid(page)).toBe(said);
+  test.skip(isMobile, "Space and S are a keyboard's.");
+
+  await boxes.press(" ");
+  await expect.poll(() => lastRate(page)).toBe(1);
+
+  // The answer is digits, so S says it slower even once something is typed.
+  await boxes.press("1");
+  await boxes.press("s");
+  await expect.poll(() => lastRate(page)).toBe(LISTENING.slowerRate);
+  await expect(boxes).toHaveValue("1");
 });
 
 test.describe("Ticket office: count", () => {

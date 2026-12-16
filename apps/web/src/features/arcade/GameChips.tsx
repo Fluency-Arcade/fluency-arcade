@@ -101,19 +101,20 @@ export function DanceChips({ pack, signedIn }: ChipsProps) {
   );
 }
 
-/** Ticket office's row (`Rd65ATicketPhone`): no difficulty, SETTINGS with ANSWER BY (#839), then ? for HOW TO PLAY. */
+/** Ticket office's row (`Rd65ATicketPhone`): difficulty (#867), SETTINGS with ANSWER BY (#839), then ? for HOW TO PLAY. */
 export function TicketChips({ pack, signedIn }: ChipsProps) {
+  const difficulty = useDifficultyChip("numbers");
   const answerBy = useAnswerBySetting("numbers", "words");
 
   return (
     <ReadyChips
-      difficulty={null}
+      difficulty={difficulty.chip}
       settings={[answerBy]}
       howTo={
         <MinigameHowTo
           minigame={getMinigame("numbers")}
           pack={pack}
-          difficulty="normal"
+          difficulty={difficulty.value}
           signedIn={signedIn}
         />
       }

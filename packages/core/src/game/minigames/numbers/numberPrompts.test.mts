@@ -11,6 +11,7 @@ import { RULES } from "../../../config/game.ts";
 import { seededRandom } from "../../../lib/random.ts";
 import { loadPack } from "../../../packs/index.ts";
 import { isRightAnswer } from "../../answer.ts";
+import type { Difficulty } from "../../types.ts";
 import {
   drawNumberPrompt,
   isOpenBox,
@@ -43,16 +44,19 @@ const many = (
   stage: number,
   year = 2027,
   meta: Parameters<typeof drawNumberPrompt>[0]["meta"] = {},
+  difficulty: Difficulty = "normal",
 ) => {
   const random = seededRandom(`stage ${stage}`);
 
   return Array.from({ length: 400 }, () =>
-    drawNumberPrompt({ stage, year, meta, random }),
+    drawNumberPrompt({ stage, year, meta, random, difficulty }),
   );
 };
 
-const sums = (stage: number) =>
-  many(stage, 2027, korean.meta).flatMap((p) => (p.kind === "sum" ? [p] : []));
+const sums = (stage: number, difficulty: Difficulty = "normal") =>
+  many(stage, 2027, korean.meta, difficulty).flatMap((p) =>
+    p.kind === "sum" ? [p] : [],
+  );
 
 const sumOf = (p: Extract<NumberPrompt, { kind: "sum" }>) =>
   p.op === "plus" ? p.a + p.b : p.a - p.b;
@@ -190,6 +194,47 @@ describe("drawNumberPrompt", () => {
         }
       }
     }
+  });
+});
+
+describe("drawNumberPrompt by difficulty", () => {
+  const minutes = (stage: number, difficulty: Difficulty) =>
+    many(stage, 2027, korean.meta, difficulty).flatMap((p) =>
+      p.kind === "time" ? [p.minute] : [],
+    );
+  const counts = (stage: number, difficulty: Difficulty) =>
+    many(stage, 2027, korean.meta, difficulty).flatMap((p) =>
+      p.kind === "count" ? [p.count] : [],
+    );
+
+  it("keeps EASY on the easy rules all run: quarter hours, sums to 20, counts to 10", () => {
+    for (const stage of [1, 3, 9]) {
+      assert.ok(minutes(stage, "easy").every((m) => m % 15 === 0));
+      assert.ok(sums(stage, "easy").every((p) => sumOf(p) <= 20));
+      assert.ok(counts(stage, "easy").every((n) => n <= 10));
+    }
+  });
+
+  it("gives HARD the harder rules from stage 1: any minute, sums to 100, counts to 30", () => {
+    assert.ok(minutes(1, "hard").some((m) => m % 15 !== 0));
+    assert.ok(sums(1, "hard").some((p) => sumOf(p) > 20));
+    assert.ok(sums(1, "hard").every((p) => sumOf(p) <= 100));
+    assert.ok(counts(1, "hard").some((n) => n > 10));
+  });
+
+  it("keeps NORMAL as before: the harder rules from stage 3", () => {
+    assert.ok(minutes(2, "normal").every((m) => m % 15 === 0));
+    assert.ok(minutes(3, "normal").some((m) => m % 15 !== 0));
+  });
+
+  it("asks the same prices and dates whatever the difficulty", () => {
+    const others = (difficulty: Difficulty) =>
+      many(1, 2027, korean.meta, difficulty).filter(
+        (p) => p.kind === "price" || p.kind === "date",
+      );
+
+    assert.deepEqual(others("easy"), others("normal"));
+    assert.deepEqual(others("hard"), others("normal"));
   });
 });
 
@@ -349,6 +394,36 @@ describe("startNumberDraw for counts", () => {
     assert.match(count.promptId, /^numbers:count:\d+$/);
     assert.ok(isRightAnswer(korean, count, count.reveal.text));
     assert.ok(!isRightAnswer(korean, count, `${count.reveal.text}0`));
+  });
+});
+
+describe("Numbers rounds' fuse", () => {
+  it("plays each round at ANSWER BY's time, at the duel's difficulty", () => {
+    const typed = startNumberDraw(pack, say, {
+      year: 2027,
+      difficulty: "easy",
+    });
+    const picked = startNumberDraw(pack, say, {
+      year: 2027,
+      difficulty: "hard",
+      pick: true,
+    });
+
+    assert.deepEqual(typed.next().fuse, {
+      of: "numbers-type",
+      difficulty: "easy",
+    });
+    assert.deepEqual(picked.next().fuse, {
+      of: "numbers-pick",
+      difficulty: "hard",
+    });
+  });
+
+  it("gives the ready screen's round the time the first round will have", () => {
+    assert.deepEqual(
+      sampleNumberRound(pack, say, { difficulty: "hard", pick: true }).fuse,
+      { of: "numbers-pick", difficulty: "hard" },
+    );
   });
 });
 

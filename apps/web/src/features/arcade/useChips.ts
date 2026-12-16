@@ -6,7 +6,10 @@ import {
   WORDS_FROM,
 } from "@fluency-arcade/core/config/game";
 import { answerBySteps } from "@fluency-arcade/core/features/arcade/answerBy";
-import { nextStep } from "@fluency-arcade/core/features/arcade/arcadeGames";
+import {
+  type ArcadeGame,
+  nextStep,
+} from "@fluency-arcade/core/features/arcade/arcadeGames";
 import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
 import type { WordsFrom } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
@@ -14,11 +17,7 @@ import { useTranslations } from "next-intl";
 
 import { type AnswerGame, useAnswerBy, useAnswerIn } from "./answerSettings";
 import { type SettingRow, settingRow } from "./settingRow";
-import {
-  type DifficultyGame,
-  useGameDifficulty,
-  useSoloSettings,
-} from "./soloSettings";
+import { useGameDifficulty, useSoloSettings } from "./soloSettings";
 import { useWordsFrom, type WordMixGame } from "./wordsFrom";
 
 /** A setting's picture in the chip icon sheet (`public/brand/arcade/chip-icons.png`). */
@@ -45,7 +44,7 @@ export type GameSetting = SettingRow & {
 };
 
 /** A game's own difficulty (#823), its chip, and the value its HOW TO PLAY shows. */
-export function useDifficultyChip(game: DifficultyGame) {
+export function useDifficultyChip(game: ArcadeGame) {
   const t = useTranslations();
   const { value, set } = useGameDifficulty(game);
   const chip: DifficultyChip = {
