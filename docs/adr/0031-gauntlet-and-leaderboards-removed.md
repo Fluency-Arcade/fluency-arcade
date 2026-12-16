@@ -10,4 +10,4 @@ The Single player list had grown into a list of exercises. Gauntlet strung the p
 
 **What stays.** The five practice games stay in the minigame registry and keep playing where they are used: Wordbook practice (PRACTISE N DUE and missed-word practice), the hub tip's practice chooser, the daily challenge (Word Strike) and story mode. Only their cards leave Single player, which now lists Typing race, Listening and Numbers (Listening and Numbers while a voice for the pack is known); Wordbies keeps its own door. A link or remembered choice naming a removed card (the last card played, a hub tip) opens the list at its first card. Old solo best scores for the practice games stay in `best_score`, unshown.
 
-**Later.** The practice games return as study exercises (#786). New arcade games join the Single player list in their own tickets.
+**Later.** The word drills (Word Strike, Multiple choice, Matching pairs) returned as study exercises (#786); Gap Guard and Sentence building follow (#882). New arcade games join the Single player list in their own tickets.
