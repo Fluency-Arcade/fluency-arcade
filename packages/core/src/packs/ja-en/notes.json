@@ -1174,5 +1174,49 @@
   {
     "itemId": "明後日.day-after-tomorrow",
     "note": "Read あさって. It is two days from today, as 一昨日 is two days back."
+  },
+  {
+    "itemId": "ください.please-give-me",
+    "note": "Asks for a thing: 水をください. After a て form, asks for an act: 乗ってください."
+  },
+  {
+    "itemId": "いらっしゃいませ.welcome-shop",
+    "note": "What staff call out as you come in. No answer is expected; a nod is enough."
+  },
+  {
+    "itemId": "ミルク.milk-in-drinks",
+    "note": "Milk for coffee or tea. A carton of milk to drink is 牛乳."
+  },
+  {
+    "itemId": "席.seat",
+    "note": "Staff say お席, the polite form."
+  },
+  {
+    "itemId": "どうぞ.here-you-are",
+    "note": "Said as you hand something over, or to let someone go first."
+  },
+  {
+    "itemId": "りんご.apple",
+    "note": "Usually written in kana; the kanji 林檎 is rare."
+  },
+  {
+    "itemId": "バナナ.banana",
+    "note": "Counted with 本, like other long, thin things: バナナを一本."
+  },
+  {
+    "itemId": "円.yen",
+    "note": "Said after the number: 五百円 (ごひゃくえん)."
+  },
+  {
+    "itemId": "分.minute",
+    "note": "Read ふん or ぷん by the number before it: 五分 (ごふん), 二十分 (にじゅっぷん)."
+  },
+  {
+    "itemId": "かかる.to-take-time",
+    "note": "What a trip takes or a thing costs: 二十分かかります, it takes twenty minutes."
+  },
+  {
+    "itemId": "餃子.gyoza",
+    "note": "Pan-fried dumplings, often ordered with ramen."
   }
 ]

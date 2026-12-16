@@ -11,6 +11,7 @@ import { describe, it } from "node:test";
 import { isRightAnswer } from "../../game/answer.ts";
 import { builtSentence } from "../../game/minigames/sentence-building/sentenceBuildingRounds.ts";
 import { loadPack, loadScenes } from "../../packs/index.ts";
+import { youLines } from "./scenes.ts";
 import { startStoryDraw, storyRound } from "./storyRounds.ts";
 
 const pack = await loadPack("ko-en");
@@ -58,6 +59,45 @@ describe("storyRound at Easy", () => {
       "커피.coffee",
       "주다.give",
     ]);
+  });
+});
+
+describe("storyRound at Easy on a line with tiles", () => {
+  const [line] = youLines(cafe);
+  /** The first YOU line written without spaces, as a Japanese line is, and split by hand. */
+  const unspaced = {
+    ...line,
+    target: "커피한잔주세요.",
+    tiles: ["커피", "한", "잔", "주세요."],
+  };
+  const scene = {
+    ...cafe,
+    lines: cafe.lines.map((l) => (l === line ? unspaced : l)),
+  };
+  const round = storyRound(pack, scene, 0, "easy");
+  const tiles = round.options ?? [];
+  const order = (words: string[]) => words.map((w) => tiles.indexOf(w));
+
+  it("deals the line's tiles, joined without spaces", () => {
+    assert.deepEqual([...tiles].sort(), ["주세요", "커피", "한", "잔"].sort());
+    assert.equal(round.joined, true);
+  });
+
+  it("is right only when the tiles are built in the line's order", () => {
+    assert.ok(
+      isRightAnswer(
+        pack,
+        round,
+        builtSentence(round, order(["커피", "한", "잔", "주세요"])),
+      ),
+    );
+    assert.ok(
+      !isRightAnswer(
+        pack,
+        round,
+        builtSentence(round, order(["한", "잔", "커피", "주세요"])),
+      ),
+    );
   });
 });
 

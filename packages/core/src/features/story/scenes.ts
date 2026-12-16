@@ -93,8 +93,9 @@ export const saidOnce = (line: SceneLine, form: string): boolean =>
  * What is wrong with a pack's scenes: ids used once, every tagged item real
  * and said in its line, at least one YOU line, and every YOU line tagged with
  * at least one item (the item its round counts against), one of them said
- * only once in it (the one Medium can gap), and every line's breakdown
- * true to the line (`breakdownProblems`, #783; `scenesSchema` requires one).
+ * only once in it (the one Medium can gap), every line's tiles joining back
+ * into it, and every line's breakdown true to the line (`breakdownProblems`,
+ * #783; `scenesSchema` requires one).
  */
 export function sceneProblems(
   scenes: readonly Scene[],
@@ -133,6 +134,10 @@ export function sceneProblems(
         })
       ) {
         problems.push(`${lineAt}: a YOU line needs an item it says only once`);
+      }
+
+      if (line.tiles && line.tiles.join("") !== line.target) {
+        problems.push(`${lineAt}: tiles don't join to "${line.target}"`);
       }
 
       problems.push(
