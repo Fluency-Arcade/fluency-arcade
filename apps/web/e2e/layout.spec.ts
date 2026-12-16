@@ -42,7 +42,7 @@ const hubCoach = (page: Page) =>
 
 /** Starts a Ticket office duel from its ready screen, the answer input ready. */
 async function startNumbers(page: Page) {
-  await page.goto("/play?game=numbers");
+  await page.goto("/arcade/ticket-office");
   await page.getByRole("button", { name: en.start }).click();
   await expect(page.getByRole("textbox")).toBeEditable();
 }
@@ -183,7 +183,7 @@ const wordbieTags = (page: Page) =>
 test("Wordbies' close word tags stay apart and in the scene above the phone keyboard, long meanings too", async ({
   page,
 }) => {
-  await page.goto("/wordbies");
+  await page.goto("/arcade/wordbies");
   await page.getByRole("button", { name: en.start }).click();
   // PACK's one-time keyboard tip comes first.
   await page.getByRole("button", { name: en.keyboardTip.done }).click();
@@ -208,7 +208,7 @@ test("Wordbies' close word tags stay apart and in the scene above the phone keyb
 });
 
 test("Typing race's text fits above the phone keyboard", async ({ page }) => {
-  await page.goto("/play?game=typing-race");
+  await page.goto("/arcade/avalanche-run");
   await page.getByRole("button", { name: en.start }).click();
   await page.getByRole("button", { name: en.keyboardTip.done }).click();
   await expect(
@@ -229,7 +229,7 @@ test("Dance-off's answer box spans the row under REPLAY and SLOWER, above the ph
   await page.addInitScript(() => {
     localStorage.setItem("keyboardTip.ko", "1");
   });
-  await page.goto("/play?game=listening");
+  await page.goto("/arcade/dance-off");
   await page.getByRole("button", { name: en.start }).click();
   const box = page.getByRole("textbox", { name: en.listening.answerLabel });
   const slower = page.getByRole("button", { name: en.listening.slowerAria });

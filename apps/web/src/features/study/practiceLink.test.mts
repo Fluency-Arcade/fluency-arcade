@@ -50,11 +50,11 @@ describe("practice way", () => {
 });
 
 describe("practiceHref", () => {
-  it("opens the game runner at the way's minigame", () => {
-    assert.equal(practiceHref("gap"), "/play?game=gap-guard");
+  it("opens the way's minigame at its name", () => {
+    assert.equal(practiceHref("gap"), "/arcade/gap-guard");
   });
 
   it("opens a minigame named by id at itself", () => {
-    assert.equal(practiceHref("matching-pairs"), "/play?game=matching-pairs");
+    assert.equal(practiceHref("matching-pairs"), "/arcade/matching-pairs");
   });
 });
