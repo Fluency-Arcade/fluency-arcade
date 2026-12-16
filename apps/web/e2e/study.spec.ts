@@ -139,7 +139,7 @@ test("a DUE deck studied as Word Strike plays its practice duel, and BACK comes 
   });
 
   await study.click();
-  await expect(page).toHaveURL("/play?game=word-strike");
+  await expect(page).toHaveURL("/arcade/word-strike");
   await page.getByRole("button", { name: en.start }).click();
   await expect(page.getByText(en.practice.tag)).toBeVisible();
   // Asked English → target, as the deck was studied.
@@ -204,5 +204,5 @@ test("the Wordbook's PRACTISE N DUE opens study mode with DUE's exercise list", 
   await deck(page, en.study.sets.due)
     .getByRole("button", { name: /MULTIPLE CHOICE$/ })
     .click();
-  await expect(page).toHaveURL("/play?game=multiple-choice");
+  await expect(page).toHaveURL("/arcade/multiple-choice");
 });

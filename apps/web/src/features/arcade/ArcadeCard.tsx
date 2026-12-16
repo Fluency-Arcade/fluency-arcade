@@ -1,12 +1,12 @@
 "use client";
 
 import type { ArcadeGame } from "@fluency-arcade/core/features/arcade/arcadeGames";
+import { gameHref } from "@fluency-arcade/core/game/gamePaths";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
 import { ChevronIcon } from "../../components/icons/ChevronIcon";
-import { arcadeHref } from "./arcadeHref";
 import { CardSettings } from "./CardSettings";
 import { useArcadeVoice } from "./useArcadeVoice";
 
@@ -57,7 +57,7 @@ export function ArcadeCard({
       {body}
     </div>
   ) : (
-    <Link href={arcadeHref(game)} className={a.card}>
+    <Link href={gameHref(game)} className={a.card}>
       {body}
     </Link>
   );

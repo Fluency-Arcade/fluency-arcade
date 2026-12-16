@@ -64,7 +64,7 @@ function gameSettings(
 }
 
 /**
- * The game runner at `/play?game=` (#823): the chosen pack's game, opened
+ * The game runner at `/arcade/<slug>` (#823, #894): the chosen pack's game, opened
  * at its ready screen from its ARCADE card, or a practice duel from the
  * hub's and study mode's practice links. BACK goes to the ARCADE page, or
  * to study mode for a drill it started.

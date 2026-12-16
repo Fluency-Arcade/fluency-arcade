@@ -1,13 +1,13 @@
 "use client";
 
 import { ARCADE_GAMES } from "@fluency-arcade/core/features/arcade/arcadeGames";
+import { gameHref } from "@fluency-arcade/core/game/gamePaths";
 import { useRouter } from "next/navigation";
 import { type ComponentProps, useEffect, useEffectEvent } from "react";
 
 import { keyOwnedElsewhere, numberKey } from "@/lib/keys";
 
 import { ArrowNav } from "../../components/ArrowNav";
-import { arcadeHref } from "./arcadeHref";
 import { useArcadeVoice } from "./useArcadeVoice";
 
 /**
@@ -26,7 +26,7 @@ export function ArcadeNav({
     const game = ARCADE_GAMES[n - 1];
 
     if (!off(game)) {
-      router.push(arcadeHref(game));
+      router.push(gameHref(game));
     }
   });
 

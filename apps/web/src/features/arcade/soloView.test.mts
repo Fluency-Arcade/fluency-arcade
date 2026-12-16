@@ -1,5 +1,5 @@
 /**
- * Unit tests for the game runner's view (`/play?game=`): the game's run,
+ * Unit tests for the game runner's view (`/arcade/<slug>`): the game's run,
  * and a practice duel when a practice link opened it.
  *
  *   pnpm test

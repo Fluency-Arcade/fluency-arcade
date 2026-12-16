@@ -1,5 +1,6 @@
 "use client";
 
+import { gameHref } from "@fluency-arcade/core/game/gamePaths";
 import type { Direction } from "@fluency-arcade/core/game/types";
 import dynamic from "next/dynamic";
 import Link from "next/link";
@@ -67,10 +68,10 @@ function tipAction(
     case "streak":
       return link("/daily", t("coach.playDaily"));
     case "untried":
-      return link(`/play?game=${tip.minigameId}`, t("coach.tryIt"));
+      return link(gameHref(tip.minigameId), t("coach.tryIt"));
     // Word Strike with the weaker direction chosen, as the player's own setting.
     case "direction":
-      return link("/play?game=word-strike", t("coach.play"), () => {
+      return link(gameHref("word-strike"), t("coach.play"), () => {
         on.direction(tip.weaker);
       });
     // A celebration: nothing to press.
