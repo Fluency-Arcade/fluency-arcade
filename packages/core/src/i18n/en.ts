@@ -903,6 +903,7 @@ export const en = {
     replay: "REPLAY",
     pause: "Pause",
     resume: "Play",
+    breakdown: "BREAKDOWN",
     previous: "PREVIOUS",
     previousAria: "Previous line",
     next: "NEXT",

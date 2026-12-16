@@ -111,3 +111,53 @@ test("LISTEN says the scene's first line in the device's own Korean voice", asyn
     )
     .toEqual({ lang: "ko", voice: null });
 });
+
+test("LISTEN's BREAKDOWN shows each line's parts and grammar, staying open from line to line with nothing moving", async ({
+  page,
+}) => {
+  const [first, second] = scene.lines;
+  const toggle = page.getByRole("button", { name: en.story.breakdown });
+
+  // The clock holds, so the fake voice's lines never end and LISTEN stays
+  // on the line the test is on, still playing: BREAKDOWN doesn't pause it.
+  await page.clock.pauseAt(Date.now() + 1000);
+  await page.goto(`/story/${scene.id}/listen`);
+  await expectHydrated(toggle);
+
+  // Closed when LISTEN opens.
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(page.getByText(first.breakdown?.[0].base ?? "")).toBeHidden();
+
+  const english = page.getByText(first.base, { exact: true });
+  const replay = page.getByRole("button", { name: en.story.replay });
+  const before = {
+    english: await english.boundingBox(),
+    replay: await replay.boundingBox(),
+  };
+
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+
+  for (const part of first.breakdown ?? []) {
+    await expect(page.getByText(part.base, { exact: true })).toBeVisible();
+  }
+
+  expect(await english.boundingBox()).toEqual(before.english);
+  expect(await replay.boundingBox()).toEqual(before.replay);
+
+  // Still open on the next line, showing its parts: 잔 with its counter
+  // grammar point, 주세요 with its note.
+  await page.getByRole("button", { name: en.story.next }).click();
+  await expect(page.getByText(second.base, { exact: true })).toBeVisible();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await expect(page.getByText("counter for cups and glasses")).toBeVisible();
+
+  for (const part of second.breakdown ?? []) {
+    await expect(page.getByText(part.base, { exact: true })).toBeVisible();
+  }
+
+  expect(
+    (await page.getByText(second.base, { exact: true }).boundingBox())?.y,
+  ).toBe(before.english?.y);
+  expect(await replay.boundingBox()).toEqual(before.replay);
+});

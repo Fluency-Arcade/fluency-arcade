@@ -1,0 +1,48 @@
+import type { BreakdownGrammar } from "@fluency-arcade/core/features/story/scenes";
+import { langText } from "@fluency-arcade/core/game/types";
+import type { LanguageInfo, SceneLine } from "@fluency-arcade/core/packs/types";
+
+import { LangSpan } from "../../components/LangSpan";
+
+import s from "./listen.module.css";
+
+/**
+ * LISTEN's BREAKDOWN (#783): the line's parts in order, each in the target
+ * language with its meaning beside it and, under a part with grammar, the
+ * pack's grammar point (its target and English) and the part's note. Keyed
+ * by the line, so its list is fixed while shown.
+ */
+export function LineBreakdown({
+  line,
+  grammar,
+  target,
+}: {
+  line: SceneLine;
+  grammar: readonly BreakdownGrammar[];
+  target: LanguageInfo;
+}) {
+  const byId = new Map(grammar.map((g) => [g.id, g]));
+
+  return (
+    <ul className={s.parts}>
+      {(line.breakdown ?? []).map((part, i) => {
+        const point = part.grammar ? byId.get(part.grammar) : undefined;
+
+        return (
+          <li key={i} className={s.part}>
+            <span className={s.partText}>
+              <LangSpan t={langText(target, part.text)} />
+            </span>
+            <span className={s.partBase}>{part.base}</span>
+            {point && (
+              <span className={s.partGrammar}>
+                <LangSpan t={langText(target, point.target)} /> · {point.base}
+              </span>
+            )}
+            {part.note && <span className={s.partNote}>{part.note}</span>}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
