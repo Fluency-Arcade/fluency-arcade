@@ -123,7 +123,7 @@ test("LISTEN's BREAKDOWN shows each line's parts and grammar, staying open from 
   // The clock holds from here (well inside the gap before the next line),
   // so LISTEN stays on the line the test is on, still playing: BREAKDOWN
   // doesn't pause it.
-  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1));
+  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 200));
   await expect(
     page.getByText(t("story.lineOf", { n: 1, total: scene.lines.length })),
   ).toBeVisible();
