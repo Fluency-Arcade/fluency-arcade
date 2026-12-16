@@ -13,14 +13,10 @@ import { WORDBOOK_TAG } from "../../../wordbook/server/wordbookPage";
 import "server-only";
 
 /**
- * Whether the account has any game in its word history, in any pack.
- * Private, and updated with the Wordbook when a duel is recorded.
+ * Whether the account has any game in its word history, in any pack, read
+ * fresh: the mobile app asks it through `GET /api/duels` (#792).
  */
-async function hasPlayed(userId: string): Promise<boolean> {
-  "use cache: private";
-  cacheLife("minutes");
-  cacheTag(WORDBOOK_TAG);
-
+export async function readHasPlayed(userId: string): Promise<boolean> {
   const rows = await getDb()
     .select({ id: duel.id })
     .from(duel)
@@ -28,6 +24,18 @@ async function hasPlayed(userId: string): Promise<boolean> {
     .limit(1);
 
   return rows.length > 0;
+}
+
+/**
+ * `readHasPlayed`, private to this browser's router, and updated with the
+ * Wordbook when a duel is recorded.
+ */
+async function hasPlayed(userId: string): Promise<boolean> {
+  "use cache: private";
+  cacheLife("minutes");
+  cacheTag(WORDBOOK_TAG);
+
+  return readHasPlayed(userId);
 }
 
 /**

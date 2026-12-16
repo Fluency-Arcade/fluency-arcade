@@ -198,6 +198,7 @@ The first run makes the native projects in `apps/mobile/ios` and `apps/mobile/an
 | Route | What it does | Server action it matches |
 | --- | --- | --- |
 | `POST /api/duels` | Records a finished or abandoned duel: the duel, its round log and item stats | `recordDuel` |
+| `GET /api/duels` | `{ played }`: whether the account has any game yet, for the level check on the first screen | (the web reads it with `/`) |
 | `PUT /api/packs/[packId]/bests/[minigameId]` | Saves `{ score }` as the account's best, keeping the higher | `saveAccountBest` |
 | `GET /api/packs/[packId]/bests/[minigameId]` | The account's best in that minigame | (the web reads it with the page) |
 | `GET /api/packs/[packId]/due` | The account's due cards in the pack, most at risk first, which a solo duel works in early | `loadDueCards` |
