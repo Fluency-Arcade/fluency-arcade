@@ -30,6 +30,8 @@ export const SETTING_KEYS = {
   listeningText: "word-duel:listening-text",
   /** Study mode's direction switch (#764), apart from the minigames' direction. */
   studyDirection: "word-duel:study-direction",
+  /** Each study deck's exercise (#786), under `word-duel:study-exercise:<study set>`. */
+  studyExercise: "word-duel:study-exercise",
   /** Story mode's difficulty, the one last picked on a scene page (#594). */
   storyDifficulty: "word-duel:story-difficulty",
   /** WORDS FROM, the Wordbook's share of a word mix (#771); unset until the player first moves it. */

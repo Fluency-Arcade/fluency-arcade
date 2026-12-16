@@ -1,3 +1,4 @@
+import type { StudyExercise } from "@fluency-arcade/core/features/study/studyExercises";
 import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
 
 import s from "./study.module.css";
@@ -61,7 +62,46 @@ export function ChevronIcon() {
   );
 }
 
-/** The play triangle on a deck's STUDY (board St58A*). */
+/** Each study exercise's pixel glyph (board Ex67CMenuDesk). */
+const EXERCISE_GLYPHS: Record<StudyExercise, string> = {
+  flashcards:
+    "M2 0h6v1h-6zM2 1h1v1h-1zM7 1h1v1h-1zM0 2h6v1h-6zM7 2h1v1h-1zM0 3h1v1h-1zM5 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM2 4h2v1h-2zM5 4h3v1h-3zM0 5h1v1h-1zM5 5h1v1h-1zM0 6h6v1h-6z",
+  "word-strike":
+    "M0 0h8v1h-8zM0 1h1v1h-1zM2 1h1v1h-1zM4 1h1v1h-1zM6 1h2v1h-2zM0 2h8v1h-8zM0 3h2v1h-2zM3 3h1v1h-1zM5 3h1v1h-1zM7 3h1v1h-1zM0 4h8v1h-8zM0 5h1v1h-1zM2 5h4v1h-4zM7 5h1v1h-1zM0 6h8v1h-8z",
+  "multiple-choice":
+    "M0 0h3v1h-3zM5 0h3v1h-3zM0 1h1v1h-1zM2 1h1v1h-1zM5 1h3v1h-3zM0 2h3v1h-3zM5 2h3v1h-3zM0 4h3v1h-3zM5 4h3v1h-3zM0 5h1v1h-1zM2 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM0 6h3v1h-3zM5 6h3v1h-3z",
+  "matching-pairs":
+    "M0 0h2v1h-2zM6 0h2v1h-2zM0 1h2v1h-2zM6 1h2v1h-2zM2 2h1v1h-1zM5 2h1v1h-1zM3 3h2v1h-2zM2 4h1v1h-1zM5 4h1v1h-1zM0 5h2v1h-2zM6 5h2v1h-2zM0 6h2v1h-2zM6 6h2v1h-2z",
+};
+
+export function ExerciseGlyph({ exercise }: { exercise: StudyExercise }) {
+  return (
+    <svg
+      viewBox="0 0 8 7"
+      className={s.exerciseGlyph}
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+    >
+      <path fill="currentColor" d={EXERCISE_GLYPHS[exercise]} />
+    </svg>
+  );
+}
+
+/** The ▾ beside STUDY that opens a deck's exercise list. */
+export function CaretIcon() {
+  return (
+    <svg
+      viewBox="0 0 5 3"
+      className={s.caret}
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+    >
+      <path fill="currentColor" d="M0 0h5v1h-5zM1 1h3v1h-3zM2 2h1v1h-1z" />
+    </svg>
+  );
+}
+
+/** The play triangle on a story mode scene card's PLAY (board St58A*). */
 export function PlayIcon() {
   return (
     <svg

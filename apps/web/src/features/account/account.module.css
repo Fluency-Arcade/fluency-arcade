@@ -500,7 +500,7 @@
 .menuRowDone {
   color: var(--muted);
   background: var(--track);
-  border-color: #b9aec6;
+  border-color: var(--track-edge);
   box-shadow: none;
 }
 

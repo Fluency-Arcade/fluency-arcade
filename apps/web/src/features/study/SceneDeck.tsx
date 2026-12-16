@@ -1,9 +1,10 @@
 "use client";
 
+import type { StudyExercise } from "@fluency-arcade/core/features/study/studyExercises";
 import { useTranslations } from "next-intl";
 
-import { Button } from "../../components/ui/Button";
-import { DeckIcon, PlayIcon } from "./DeckIcons";
+import { DeckIcon } from "./DeckIcons";
+import { StudyButton } from "./StudyButton";
 import type { StudyScene } from "./studyDealing";
 
 import s from "./study.module.css";
@@ -20,7 +21,7 @@ export function SceneDeck({
 }: {
   scene: StudyScene;
   dealing: boolean;
-  onStudy: () => void;
+  onStudy: (exercise: StudyExercise) => void;
 }) {
   const t = useTranslations();
 
@@ -37,15 +38,14 @@ export function SceneDeck({
         </span>
       </span>
       <span className={s.small}>{scene.name.toUpperCase()}</span>
-      <Button
-        variant="primary"
-        className={s.deckButton}
-        disabled={dealing}
-        onClick={onStudy}
-      >
-        <PlayIcon />
-        {t("study.studyCount", { n: scene.words })}
-      </Button>
+      <StudyButton
+        set="scene"
+        words={scene.words}
+        primary
+        off={false}
+        dealing={dealing}
+        onStudy={onStudy}
+      />
     </section>
   );
 }

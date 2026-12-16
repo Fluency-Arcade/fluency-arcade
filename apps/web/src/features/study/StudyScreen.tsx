@@ -13,16 +13,20 @@ import type { StudyScene } from "./studyDealing";
 export function StudyScreen({
   shelf,
   scene,
+  dueOpen,
 }: {
   shelf: StudyShelf | null;
   /** Opened from a story mode scene's STUDY step: its deck, and BACK goes to the scene. */
   scene: StudyScene | null;
+  /** Opened from the Wordbook's PRACTISE N DUE (`?deck=due`): DUE's exercise list opens at once. */
+  dueOpen: boolean;
 }) {
   return (
     <MenuScreen>
       <Study
         shelf={shelf}
         scene={scene}
+        dueOpen={dueOpen}
         bar={
           <AreaBar
             screen="study"

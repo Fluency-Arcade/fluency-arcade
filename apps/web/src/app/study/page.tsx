@@ -49,12 +49,16 @@ async function Shelf({
 }: Pick<PageProps<"/study">, "searchParams">) {
   // Before a language is chosen study mode, like the top bar, shows the default pack.
   const packId = shownPackId(await readChosenPack());
+  const params = await searchParams;
   const [shelf, scene] = await Promise.all([
     readShelf(packId),
-    studyScene(packId, (await searchParams).scene),
+    studyScene(packId, params.scene),
   ]);
 
-  return <StudyScreen shelf={shelf} scene={scene} />;
+  // `?deck=due`, from the Wordbook's PRACTISE N DUE (#786): DUE's exercise list opens.
+  return (
+    <StudyScreen shelf={shelf} scene={scene} dueOpen={params.deck === "due"} />
+  );
 }
 
 /** A story mode scene's STUDY step (`?scene=`): the pack's scene, if it has that one. */

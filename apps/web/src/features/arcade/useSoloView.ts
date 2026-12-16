@@ -11,7 +11,7 @@ import { getMinigame, practicePool } from "@/game/minigames";
 
 /**
  * The game runner's view (the game's run, or a practice duel): it lands on
- * a practice link (FOCUS TODAY's PRACTISE or the hub tip's chooser) as a
+ * a practice link (the hub tip's chooser, or a study deck's drill) as a
  * practice duel. `direction` is the saved way a practice link falls back
  * to; `missed` is the account's missed items, read with the page, that a
  * practice deals.
@@ -33,7 +33,7 @@ export function useSoloView(
     dispatch({ type: "newVisit" });
   }
 
-  // Arriving from a Wordbook practice link: that way's duel, set to practise,
+  // Arriving from a practice link: that way's duel, set to practise,
   // before the first paint. A layout effect rather than state set up on mount,
   // because it must run each time the kept page is shown; the state it sets
   // renders before the browser paints, so the plain game never shows. Only
@@ -53,10 +53,11 @@ export function useSoloView(
       type: "practice",
       practice: {
         direction: way,
-        // The Wordbook's focus items exactly, or every missed item of this way.
+        // A study deck's dealt words exactly, or every missed item of this way.
         itemIds: taken.itemIds
           ? (minigame.practiceItems?.(pack, taken.itemIds) ?? [])
           : ((missed && practicePool(minigame, pack, missed, way)) ?? []),
+        back: taken.back,
       },
     });
   }, [pack, direction, missed]);
