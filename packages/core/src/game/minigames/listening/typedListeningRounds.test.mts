@@ -19,7 +19,7 @@ import {
   loadPack,
 } from "../../../packs/index.ts";
 import { isRightAnswer } from "../../answer.ts";
-import type { Round } from "../../types.ts";
+import type { MinigameOptions, Round } from "../../types.ts";
 import {
   buildSentenceRound,
   builtSentence,
@@ -120,7 +120,6 @@ describe("buildTypedListeningSentenceRound", () => {
         assert.equal(round.itemId, gap.tests);
         assert.equal(round.promptId, gap.id);
         assert.equal(round.tier, itemTier(pack, gap.tests));
-        assert.equal(round.fuseGame, "sentence-building");
         assert.equal(round.prompt.text, said);
         assert.equal(round.answerLang.code, pack.meta.target.code);
         assert.equal(round.options, undefined);
@@ -380,6 +379,39 @@ describe("startTypedListeningDraw: ANSWER IN the base language", () => {
       }
     });
   }
+});
+
+describe("startTypedListeningDraw: round time", () => {
+  const pack = packs.find((p) => hasListeningSentences(p)) ?? packs[0];
+  const fuseOf = (opts: Omit<MinigameOptions, "direction">) =>
+    startTypedListeningDraw(pack, { direction: "toTarget", ...opts }).next()
+      .fuse;
+
+  it("plays each round at its answer's time, at the difficulty's", () => {
+    assert.deepEqual(fuseOf({ difficulty: "easy", answerBy: "pick" }), {
+      of: "words-pick",
+      difficulty: "easy",
+    });
+    assert.deepEqual(fuseOf({ difficulty: "normal" }), {
+      of: "words-type",
+      difficulty: "normal",
+    });
+    assert.deepEqual(
+      fuseOf({ difficulty: "hard", text: "sentences", answerBy: "build" }),
+      { of: "sentences-build", difficulty: "hard" },
+    );
+    assert.deepEqual(fuseOf({ difficulty: "easy", text: "sentences" }), {
+      of: "sentences-type",
+      difficulty: "easy",
+    });
+  });
+
+  it("gives sentences picked from four BUILD's time", () => {
+    assert.deepEqual(
+      fuseOf({ difficulty: "normal", text: "sentences", answerBy: "pick" }),
+      { of: "sentences-build", difficulty: "normal" },
+    );
+  });
 });
 
 describe("startTypedListeningDraw: SENTENCES", () => {

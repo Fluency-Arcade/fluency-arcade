@@ -2,6 +2,7 @@ import type {
   MinigameId,
   RoundMinigameId,
 } from "../game/minigames/shared/ids.ts";
+import type { Difficulty } from "../game/types.ts";
 
 /** Display name of the game. Rename here. */
 export const GAME_NAME = "Fluency Arcade";
@@ -67,6 +68,35 @@ export const FUSE_SEGMENTS = 20;
 /** The fuse ticks once for each segment lost from this many left down to the last (a quarter of the fuse). */
 export const FUSE_TICK_FROM = 5;
 
+/** A fuse's time at NORMAL: its start, shortened one `RULES.fuseStepMs` each stage, never below its floor. */
+interface FuseTimes {
+  soloStartMs: number;
+  floorMs: number;
+}
+
+/**
+ * Dance-off's round time by what is answered (#858), at NORMAL: words picked
+ * from four or typed, sentences built from tiles or typed. Per answer, not per
+ * letter, so the beat stays steady within a stage.
+ */
+const DANCE_FUSE = {
+  "words-pick": { soloStartMs: 8_000, floorMs: 4_000 },
+  "words-type": { soloStartMs: 11_000, floorMs: 6_000 },
+  "sentences-build": { soloStartMs: 16_000, floorMs: 9_000 },
+  "sentences-type": { soloStartMs: 22_000, floorMs: 12_000 },
+} as const satisfies Record<string, FuseTimes>;
+
+export type DanceFuse = keyof typeof DANCE_FUSE;
+
+/** A fuse in the tables: a minigame's own, or one of Dance-off's answers. */
+export type FuseId = RoundMinigameId | DanceFuse;
+
+/**
+ * Time by difficulty (#858): EASY gets this times NORMAL's, HARD this, on the
+ * start, the step and the floor alike, so EASY stays easier all run.
+ */
+export const DIFFICULTY_TIME = { easy: 1.35, normal: 1, hard: 0.75 } as const;
+
 /**
  * Each minigame's fuse, fitted to how long its rounds take to answer:
  * `soloStartMs` starts a solo duel (one `RULES.fuseStepMs` shorter each
@@ -95,28 +125,34 @@ export const FUSE = {
     soloStartMs: 15_000,
     floorMs: 8_000,
   },
-  listening: {
-    soloStartMs: 11_000,
-    floorMs: 5_000,
-  },
+  // Dance-off's rounds each carry their answer's (`DANCE_FUSE`); this is typed words'.
+  listening: DANCE_FUSE["words-type"],
   // Hear it, then type its digits.
   numbers: {
     soloStartMs: 12_000,
     floorMs: 6_000,
   },
-} as const satisfies Record<
-  RoundMinigameId,
-  {
-    soloStartMs: number;
-    floorMs: number;
-  }
->;
+} as const satisfies Record<RoundMinigameId, FuseTimes>;
 
-/** A solo duel's fuse at this stage: its game's start, one step shorter each stage, down to its floor. */
-export function fuseForStage(game: RoundMinigameId, stage: number): number {
-  const { soloStartMs, floorMs } = FUSE[game];
+const FUSES: Record<FuseId, FuseTimes> = { ...FUSE, ...DANCE_FUSE };
 
-  return Math.max(floorMs, soloStartMs - (stage - 1) * RULES.fuseStepMs);
+/**
+ * A solo duel's fuse at this stage: its start, one step shorter each stage,
+ * down to its floor, all scaled by the difficulty's time (NORMAL's when left
+ * out: games with no difficulty switch).
+ */
+export function fuseForStage(
+  fuse: FuseId,
+  stage: number,
+  difficulty: Difficulty = "normal",
+): number {
+  const { soloStartMs, floorMs } = FUSES[fuse];
+  const normal = Math.max(
+    floorMs,
+    soloStartMs - (stage - 1) * RULES.fuseStepMs,
+  );
+
+  return Math.round(normal * DIFFICULTY_TIME[difficulty]);
 }
 
 /** Wordbies' id where an account keeps a best score per pack, beside the minigames' ids. */

@@ -9,6 +9,7 @@ import { describe, it } from "node:test";
 
 import {
   boardFuseMs,
+  type DanceFuse,
   FUSE,
   fuseForStage,
   MATCH,
@@ -20,7 +21,7 @@ import {
   type MinigameId,
   type RoundMinigameId,
 } from "./minigames/shared/ids.ts";
-import type { Round } from "./types.ts";
+import type { Difficulty, Round } from "./types.ts";
 
 /** Every minigame dealt in rounds; Typing race runs one clock instead of a fuse. */
 const GAMES = (Object.keys(MINIGAME_PROMPT_KINDS) as MinigameId[]).filter(
@@ -69,6 +70,35 @@ describe("a solo duel's fuse", () => {
     for (const game of GAMES) {
       assert.equal(fuseForStage(game, 99), FUSE[game].floorMs, game);
     }
+  });
+});
+
+describe("Dance-off's round time", () => {
+  it("is set by what is answered, at NORMAL: words picked or typed, sentences built or typed", () => {
+    const times = (fuse: DanceFuse) => [
+      fuseForStage(fuse, 1),
+      fuseForStage(fuse, 2),
+      fuseForStage(fuse, 99),
+    ];
+
+    assert.deepEqual(times("words-pick"), [8_000, 7_000, 4_000]);
+    assert.deepEqual(times("words-type"), [11_000, 10_000, 6_000]);
+    assert.deepEqual(times("sentences-build"), [16_000, 15_000, 9_000]);
+    assert.deepEqual(times("sentences-type"), [22_000, 21_000, 12_000]);
+  });
+});
+
+describe("difficulty's time", () => {
+  it("gives EASY 1.35 and HARD 0.75 of NORMAL's start, step and floor", () => {
+    const times = (difficulty: Difficulty) => [
+      fuseForStage("sentences-type", 1, difficulty),
+      fuseForStage("sentences-type", 2, difficulty),
+      fuseForStage("sentences-type", 99, difficulty),
+    ];
+
+    assert.deepEqual(times("easy"), [29_700, 28_350, 16_200]);
+    assert.deepEqual(times("normal"), [22_000, 21_000, 12_000]);
+    assert.deepEqual(times("hard"), [16_500, 15_750, 9_000]);
   });
 });
 

@@ -184,7 +184,7 @@ test("Dance-off: Listening as an arcade game", async ({ page }) => {
   await expect(
     page.getByText(
       t("danceOff.bpm", {
-        bpm: beatsPerMinute(fuseForStage("listening", 1)),
+        bpm: beatsPerMinute(fuseForStage("words-type", 1)),
       }),
     ),
   ).toBeVisible();

@@ -15,6 +15,7 @@ import {
   listPacks,
   loadPack,
 } from "../../../packs/index.ts";
+import type { MinigameOptions } from "../../types.ts";
 import { fullSentence } from "../sentence-building/sentenceBuildingRounds.ts";
 import {
   buildListeningRound,
@@ -81,7 +82,6 @@ describe("buildListeningSentenceRound", () => {
 
         assert.equal(round.spoken, true);
         assert.equal(round.promptKind, "gap");
-        assert.equal(round.fuseGame, "sentence-building");
         assert.equal(round.itemId, gap.tests);
         assert.equal(round.promptId, gap.id);
         assert.equal(round.tier, itemTier(pack, gap.tests));
@@ -146,6 +146,20 @@ describe("startListeningDraw", () => {
     assert.equal(new Set(dealt.map((r) => r.itemId)).size, 30);
     assert.ok(dealt.every((r) => r.tier === 1));
     assert.ok(dealt.every((r) => r.promptKind === "toBase" && r.spoken));
+  });
+
+  it("plays words at picked words' time and sentences at built sentences', at the difficulty's", () => {
+    const fuseOf = (opts: Omit<MinigameOptions, "direction">) =>
+      startListeningDraw(pack, { direction: "toTarget", ...opts }).next().fuse;
+
+    assert.deepEqual(fuseOf({ difficulty: "hard" }), {
+      of: "words-pick",
+      difficulty: "hard",
+    });
+    assert.deepEqual(fuseOf({ difficulty: "easy", text: "sentences" }), {
+      of: "sentences-build",
+      difficulty: "easy",
+    });
   });
 
   it("works missed items in early", () => {

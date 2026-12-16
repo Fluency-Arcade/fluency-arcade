@@ -5,7 +5,7 @@
  * loadable there. The phone app still deals the four-option rounds in
  * `listeningRounds.ts` until it types too.
  */
-import { MAX_TIER } from "../../../config/game.ts";
+import { type DanceFuse, MAX_TIER } from "../../../config/game.ts";
 import { isWrongScript } from "../../../lib/script.ts";
 import { askableWords, itemTier, wordsUpToTier } from "../../../packs/index.ts";
 import type {
@@ -38,6 +38,7 @@ import {
   PREVIEW_MAX_CHARS,
   saidForms,
   sentenceChoices,
+  withFuse,
 } from "./listeningRounds.ts";
 
 /**
@@ -113,8 +114,7 @@ function buildListeningMeaningRound(pack: LanguagePack, word: WordItem): Round {
 /**
  * A gap sentence as Listening's SENTENCES asks it: spoken with its gap filled
  * in, typed back with any of its word orders. It counts under the gap prompt
- * kind of the item it tests, as Sentence building's rounds do, and plays at
- * Sentence building's fuse.
+ * kind of the item it tests, as Sentence building's rounds do.
  */
 export function buildTypedListeningSentenceRound(
   pack: LanguagePack,
@@ -135,7 +135,6 @@ export function buildTypedListeningSentenceRound(
     answerLang: answerLang(target),
     spoken: true,
     ignores: "unheard",
-    fuseGame: "sentence-building",
   };
 }
 
@@ -188,36 +187,43 @@ export function startTypedListeningDraw(
   pack: LanguagePack,
   opts: MinigameOptions,
 ): RoundDraw {
+  const { difficulty, answerBy } = opts;
   const sentences = hasListeningSentences(pack)
-    ? gapPool(pack, opts.difficulty)
+    ? gapPool(pack, difficulty)
     : [];
+  const timed = (round: Round, of: DanceFuse): Round =>
+    withFuse(round, of, difficulty);
 
   if (opts.text === "sentences" && sentences.length > 0) {
     const buildable = sentences.filter(isBuildable);
 
-    if (opts.answerBy === "build" && buildable.length > 0) {
+    if (answerBy === "build" && buildable.length > 0) {
       return startGapDraw(buildable, (gap) =>
-        buildListeningTilesRound(pack, gap),
+        timed(buildListeningTilesRound(pack, gap), "sentences-build"),
       );
     }
 
+    // A sentence picked from four reads four sentences: BUILD's time.
     return startGapDraw(sentences, (gap) =>
-      opts.answerBy === "pick"
-        ? pickedSentenceRound(pack, gap)
-        : buildTypedListeningSentenceRound(pack, gap),
+      answerBy === "pick"
+        ? timed(pickedSentenceRound(pack, gap), "sentences-build")
+        : timed(buildTypedListeningSentenceRound(pack, gap), "sentences-type"),
     );
   }
 
   const meaning = opts.answerIn === "base";
 
-  return choiceDraw(wordsUpToTier(pack, MAX_TIER[opts.difficulty]), (word) => {
+  return choiceDraw(wordsUpToTier(pack, MAX_TIER[difficulty]), (word) => {
     const round = meaning
       ? buildListeningMeaningRound(pack, word)
       : buildTypedListeningRound(pack, word);
 
-    return opts.answerBy === "pick"
-      ? withWordChoices(pack, word, round, meaning ? "toBase" : "toTarget")
-      : round;
+    return answerBy === "pick"
+      ? timed(
+          withWordChoices(pack, word, round, meaning ? "toBase" : "toTarget"),
+          "words-pick",
+        )
+      : timed(round, "words-type");
   });
 }
 

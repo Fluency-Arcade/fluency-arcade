@@ -160,9 +160,15 @@ type KindOf = Pick<
   "practice" | "dailyTotal" | "storyLines" | "minigame"
 >;
 
-/** The fuse of a round dealt at this stage: from its game (or the round's own, `fuseGame`) and stage. */
-const dealtFuse = (minigame: RoundMinigameId, stage: number, round?: Round) =>
-  fuseForStage(round?.fuseGame ?? minigame, stage);
+/** The fuse of a round dealt at this stage: the round's own (`fuse`), or its game's at NORMAL. */
+export const dealtFuse = (
+  minigame: RoundMinigameId,
+  stage: number,
+  round?: Round,
+) =>
+  round?.fuse
+    ? fuseForStage(round.fuse.of, stage, round.fuse.difficulty)
+    : fuseForStage(minigame, stage);
 
 export function initialDuel(sample: Round, kind: DuelKind): DuelState {
   return freshDuel(sample, {

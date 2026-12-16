@@ -1,4 +1,9 @@
-import type { ANSWER_BY, ANSWER_IN, WORDS_FROM } from "../config/game.ts";
+import type {
+  ANSWER_BY,
+  ANSWER_IN,
+  FuseId,
+  WORDS_FROM,
+} from "../config/game.ts";
 import type {
   Item,
   LanguageInfo,
@@ -87,8 +92,8 @@ export interface Round {
   itemKind?: "phrase" | "word";
   /** Listening: the prompt is spoken, never written, until the round is over, and the fuse waits until it has been said once. */
   spoken?: boolean;
-  /** The minigame whose fuse this round plays at, where it isn't its duel's: Listening's sentences play at Sentence building's. */
-  fuseGame?: RoundMinigameId;
+  /** The fuse this round plays at, where it isn't its duel's at NORMAL: Dance-off's rounds play at their answer's, scaled by the difficulty (#858). */
+  fuse?: RoundFuse;
   /** Numbers: what the prompt says, a time, a date, a sum, a price or a count, which sets the answer boxes. Its `reveal` is the answer as the boxes show it: 03:45, 14/12, 12, 3000 or 3. */
   number?: NumberKind;
   /**
@@ -142,6 +147,12 @@ export type PromptKind = Direction | "gap" | MatchKind | "typing";
 
 /** Which tiers a duel draws from: Easy tier 1, Normal tiers 1–2, Hard every tier (ADR 0009). */
 export type Difficulty = "easy" | "normal" | "hard";
+
+/** A round's own fuse: which one in the tables, at which difficulty's time. */
+interface RoundFuse {
+  of: FuseId;
+  difficulty: Difficulty;
+}
 
 export interface MinigameOptions {
   direction: Direction;
