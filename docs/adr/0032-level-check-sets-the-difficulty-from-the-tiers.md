@@ -10,6 +10,8 @@ A new account started on NORMAL and often found the games too hard or too easy. 
 
 **Who sees it, and once.** Accounts only (ADR 0008: guests start on NORMAL as before). `/` shows it in its Suspense hole, as it picks the language step or the hub, when the player is signed in, the chosen pack has made-up words, the account has no game in its word history, and the browser has no `wd-level-check` cookie. SKIP and the end set that cookie (a year, HttpOnly, from a server action, like the pack cookie). FIND MY LEVEL, by the Single player area's difficulty, retakes it at `/level`, with BACK in place of SKIP.
 
+**In the mobile app (#792).** The same check, from the same rules in core, on the app's first screen: the app stores "done" on the device (`levelCheck`, with its other remembered settings) instead of the cookie, and asks `GET /api/duels` whether the account has played, the query `/` uses. FIND MY LEVEL is in each arcade game's HOW TO PLAY.
+
 **Keep checking.** Finishing the check sets a count of 5 in the browser's storage. Each solo game over that plays at the difficulty (the Single player area's games and Wordbies; not practice duels, the daily challenge or story mode) takes one, and offers TOO EASY? (10 or more rounds, 90% right, not on Hard) or TOUGH ONE? (10 or more rounds, 40% right or fewer, not on Easy). Only a tap moves the difficulty.
 
 **Articles** (#791). A tile shows the pack's target, so a Spanish or French noun has its article (el agua). About the same share of each of those packs' made-up words has one too (el brusel, la mordiza), so an article never gives the answer away.
