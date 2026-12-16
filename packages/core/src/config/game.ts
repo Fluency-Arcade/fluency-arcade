@@ -90,8 +90,19 @@ const DANCE_FUSE = {
 
 export type DanceFuse = keyof typeof DANCE_FUSE;
 
-/** A fuse in the tables: a minigame's own, or one of Dance-off's answers. */
-export type FuseId = RoundMinigameId | DanceFuse;
+/**
+ * Ticket office's round time by ANSWER BY (#867), at NORMAL: typing the
+ * digits takes longer than picking from four.
+ */
+const NUMBERS_FUSE = {
+  "numbers-type": { soloStartMs: 16_000, floorMs: 8_000 },
+  "numbers-pick": { soloStartMs: 12_000, floorMs: 6_000 },
+} as const satisfies Record<string, FuseTimes>;
+
+export type NumbersFuse = keyof typeof NUMBERS_FUSE;
+
+/** A fuse in the tables: a minigame's own, one of Dance-off's answers or one of Ticket office's. */
+export type FuseId = RoundMinigameId | DanceFuse | NumbersFuse;
 
 /**
  * Time by difficulty (#858): EASY gets this times NORMAL's, HARD this, on the
@@ -129,14 +140,15 @@ export const FUSE = {
   },
   // Dance-off's rounds each carry their answer's (`DANCE_FUSE`); this is typed words'.
   listening: DANCE_FUSE["words-type"],
-  // Hear it, then type its digits.
-  numbers: {
-    soloStartMs: 12_000,
-    floorMs: 6_000,
-  },
+  // Ticket office's rounds each carry their ANSWER BY's (`NUMBERS_FUSE`); this is typed digits'.
+  numbers: NUMBERS_FUSE["numbers-type"],
 } as const satisfies Record<RoundMinigameId, FuseTimes>;
 
-const FUSES: Record<FuseId, FuseTimes> = { ...FUSE, ...DANCE_FUSE };
+const FUSES: Record<FuseId, FuseTimes> = {
+  ...FUSE,
+  ...DANCE_FUSE,
+  ...NUMBERS_FUSE,
+};
 
 /**
  * A solo duel's fuse at this stage: its start, one step shorter each stage,

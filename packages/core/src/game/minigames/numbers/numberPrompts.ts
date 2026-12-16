@@ -11,6 +11,7 @@ import { shuffle } from "../../../lib/random.ts";
 import type { LanguagePack, PackMeta } from "../../../packs/types.ts";
 import {
   answerLang,
+  type Difficulty,
   langText,
   type NumberKind,
   type Reason,
@@ -73,13 +74,18 @@ export const isOpenBox = (
   kind === "sum" || kind === "price" || kind === "count";
 
 /**
- * Before this stage a time is a whole, half or quarter hour, a sum makes at
- * most 20 and a count is at most 10; from it, any minute, sums up to 100 and
- * counts up to 30.
+ * On the easy rules a time is a whole, half or quarter hour, a sum makes at
+ * most 20 and a count is at most 10; on the harder rules, any minute, sums
+ * up to 100 and counts up to 30. NORMAL plays the harder rules from this
+ * stage (#867).
  */
 const HARDER_STAGE = 3;
 
-/** The biggest result a sum makes before and from `HARDER_STAGE`. */
+/** Whether a round at this stage and difficulty is drawn on the harder rules: never on EASY, from stage 1 on HARD. */
+const harderRules = (stage: number, difficulty: Difficulty): boolean =>
+  difficulty === "hard" || (difficulty === "normal" && stage >= HARDER_STAGE);
+
+/** The biggest result a sum makes on the easy and the harder rules. */
 const SUM_MAX = { early: 20, later: 100 };
 
 /**
@@ -126,9 +132,10 @@ function drawPrice(currency: Currency, random: () => number): NumberPrompt {
   return { kind: "price", amount, currency };
 }
 
-/** The number prompts a draw deals in: how far in, the year its dates fall in, and its random numbers. */
+/** The number prompts a draw deals in: how far in, at which difficulty, the year its dates fall in, and its random numbers. */
 interface DrawSettings {
   stage: number;
+  difficulty: Difficulty;
   year: number;
   random: () => number;
 }
@@ -137,16 +144,19 @@ interface DrawSettings {
  * Any kind the pack can say, in equal shares: a time and a date always, a sum
  * when it has the words for plus and minus, a price when it has a currency,
  * a count when it has counters.
- * A time's minute is a quarter hour and a sum makes at most 20 before stage 3.
+ * A time's minute is a quarter hour and a sum makes at most 20 on the easy
+ * rules (`harderRules`); prices and dates are the same at every difficulty.
  * A date is a real day of `year`.
  */
 export function drawNumberPrompt({
   stage,
+  difficulty = "normal",
   year,
   meta = {},
   random = Math.random,
 }: {
   stage: number;
+  difficulty?: Difficulty;
   year: number;
   meta?: Pick<PackMeta, "numbers" | "currency" | "counters">;
   random?: () => number;
@@ -167,6 +177,7 @@ export function drawNumberPrompt({
 
   return drawOfKind(kinds[pick(kinds.length, random)], meta, {
     stage,
+    difficulty,
     year,
     random,
   });
@@ -176,9 +187,9 @@ export function drawNumberPrompt({
 function drawOfKind(
   kind: NumberKind,
   { currency, counters }: Pick<PackMeta, "currency" | "counters">,
-  { stage, year, random }: DrawSettings,
+  { stage, difficulty, year, random }: DrawSettings,
 ): NumberPrompt {
-  const harder = stage >= HARDER_STAGE;
+  const harder = harderRules(stage, difficulty);
 
   if (kind === "sum") {
     return drawSum(harder ? SUM_MAX.later : SUM_MAX.early, random);
@@ -305,15 +316,22 @@ function saySum(
   return { text: `${String(a)} ${words[op]} ${String(b)}`, twelveHour: false };
 }
 
+/** How a duel deals: at which difficulty, and whether its answers are picked from four (PICK, #839) or typed. */
+interface DealSettings {
+  difficulty: Difficulty;
+  pick: boolean;
+}
+
 /**
  * The round for a prompt: said once before the fuse starts, answered in
  * digits, or with `choices` (PICK) picked from four of its kind drawn by
- * these settings.
+ * these settings. It plays at its ANSWER BY's time at the difficulty's (#867).
  */
 function numberRound(
   pack: LanguagePack,
   prompt: NumberPrompt,
   say: SayNumber,
+  { difficulty, pick: picked }: DealSettings,
   choices?: DrawSettings,
 ): Round {
   const { target } = pack.meta;
@@ -338,6 +356,7 @@ function numberRound(
     answerLang: answerLang(target),
     spoken: true,
     number: prompt.kind,
+    fuse: { of: picked ? "numbers-pick" : "numbers-type", difficulty },
   };
 
   return choices
@@ -348,24 +367,35 @@ function numberRound(
     : round;
 }
 
-/** The ready screen's round: always 3:45 in the afternoon. */
-export const sampleNumberRound = (pack: LanguagePack, say: SayNumber): Round =>
-  numberRound(pack, { kind: "time", hour: 15, minute: 45 }, say);
+/** The ready screen's round: always 3:45 in the afternoon, at the time the first round will have. */
+export const sampleNumberRound = (
+  pack: LanguagePack,
+  say: SayNumber,
+  deal: DealSettings = { difficulty: "normal", pick: false },
+): Round =>
+  numberRound(pack, { kind: "time", hour: 15, minute: 45 }, say, deal);
 
 /**
- * A Numbers duel's draw: a fresh prompt each round, in random order, typed
- * or with `pick` (PICK, #839) picked from four. It counts right answers as
- * they settle to know the stage, since a solo stage clears with the rival's
- * last heart (`RULES.startHearts` right answers).
+ * A Numbers duel's draw: a fresh prompt each round, in random order, at the
+ * difficulty's rules and time (#867), typed or with `pick` (PICK, #839)
+ * picked from four. It counts right answers as they settle to know the
+ * stage, since a solo stage clears with the rival's last heart
+ * (`RULES.startHearts` right answers).
  */
 export function startNumberDraw(
   pack: LanguagePack,
   say: SayNumber,
   {
     year,
+    difficulty = "normal",
     random = Math.random,
     pick: picked = false,
-  }: { year: number; random?: () => number; pick?: boolean },
+  }: {
+    year: number;
+    difficulty?: Difficulty;
+    random?: () => number;
+    pick?: boolean;
+  },
 ): RoundDraw {
   let right = 0;
 
@@ -373,6 +403,7 @@ export function startNumberDraw(
     next: () => {
       const settings = {
         stage: 1 + Math.floor(right / RULES.startHearts),
+        difficulty,
         year,
         random,
       };
@@ -381,6 +412,7 @@ export function startNumberDraw(
         pack,
         drawNumberPrompt({ ...settings, meta: pack.meta }),
         say,
+        { difficulty, pick: picked },
         picked ? settings : undefined,
       );
     },

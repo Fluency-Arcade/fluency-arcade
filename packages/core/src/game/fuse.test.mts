@@ -13,6 +13,7 @@ import {
   FUSE,
   fuseForStage,
   MATCH,
+  type NumbersFuse,
   RULES,
 } from "../config/game.ts";
 import { duelReducer, type DuelState, initialDuel } from "./duel.ts";
@@ -38,10 +39,11 @@ describe("the fuse table", () => {
     }
   });
 
-  it("fits each game's time to answer: Sentence building longest, Word Strike shorter than Listening", () => {
+  it("fits each game's time to answer: Sentence building longest of the word games, Word Strike shorter than Listening", () => {
     const start = (game: RoundMinigameId) => FUSE[game].soloStartMs;
 
-    for (const game of GAMES) {
+    // Ticket office's digits are heard before they are typed, so it gets longer (#867).
+    for (const game of GAMES.filter((g) => g !== "numbers")) {
       assert.ok(start("sentence-building") >= start(game), game);
     }
 
@@ -85,6 +87,24 @@ describe("Dance-off's round time", () => {
     assert.deepEqual(times("words-type"), [11_000, 10_000, 6_000]);
     assert.deepEqual(times("sentences-build"), [16_000, 15_000, 9_000]);
     assert.deepEqual(times("sentences-type"), [22_000, 21_000, 12_000]);
+  });
+});
+
+describe("Ticket office's round time", () => {
+  it("is set by ANSWER BY, at NORMAL: typed 16s down to 8s, picked 12s down to 6s", () => {
+    const times = (fuse: NumbersFuse) => [
+      fuseForStage(fuse, 1),
+      fuseForStage(fuse, 2),
+      fuseForStage(fuse, 99),
+    ];
+
+    assert.deepEqual(times("numbers-type"), [16_000, 15_000, 8_000]);
+    assert.deepEqual(times("numbers-pick"), [12_000, 11_000, 6_000]);
+  });
+
+  it("is scaled by the difficulty: EASY + TYPE starts at 21.6s, HARD + TYPE at 12s", () => {
+    assert.equal(fuseForStage("numbers-type", 1, "easy"), 21_600);
+    assert.equal(fuseForStage("numbers-type", 1, "hard"), 12_000);
   });
 });
 
