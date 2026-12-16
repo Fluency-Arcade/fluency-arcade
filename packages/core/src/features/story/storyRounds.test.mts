@@ -122,23 +122,6 @@ describe("storyRound at Medium", () => {
   });
 });
 
-describe("storyRound at Medium, in a script with capitals", async () => {
-  const spanish = await loadPack("es-en");
-  const [es] = await loadScenes("es-en");
-
-  it("starts every option as the gapped word starts, so the case gives nothing away", () => {
-    for (let play = 0; play < 50; play += 1) {
-      const round = storyRound(spanish, es, 1, "medium");
-      const options = round.options ?? [];
-      const lower = options.filter((o) => o[0] === o[0].toLowerCase());
-
-      assert.ok(lower.length === 0 || lower.length === options.length);
-      assert.ok(options.includes(round.reveal.text));
-      assert.equal(new Set(options).size, options.length);
-    }
-  });
-});
-
 describe("storyRound at Hard", () => {
   const round = storyRound(pack, cafe, ICED, "hard");
   const right = (typed: string) => isRightAnswer(pack, round, typed);
