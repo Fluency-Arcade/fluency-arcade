@@ -358,8 +358,8 @@ export const scenesSchema = z.array(
           accepted: z.array(text).optional(),
           /** The pack items the line uses, in the order they appear. */
           items: z.array(sceneItemSchema),
-          /** The line's parts in order, shown under it on LISTEN; `sceneProblems` requires it. */
-          breakdown: z.array(breakdownPartSchema).optional(),
+          /** The line's parts in order, shown under it on LISTEN (#783). */
+          breakdown: z.array(breakdownPartSchema).min(1),
         }),
       )
       .min(1),

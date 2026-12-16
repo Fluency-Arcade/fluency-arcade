@@ -67,7 +67,7 @@ export function breakdownGrammar(
   items: readonly Item[],
 ): BreakdownGrammar[] {
   const ids = new Set(
-    scene.lines.flatMap((l) => (l.breakdown ?? []).map((p) => p.grammar)),
+    scene.lines.flatMap((l) => l.breakdown.map((p) => p.grammar)),
   );
 
   return items.flatMap((item) =>
@@ -93,8 +93,8 @@ export const saidOnce = (line: SceneLine, form: string): boolean =>
  * What is wrong with a pack's scenes: ids used once, every tagged item real
  * and said in its line, at least one YOU line, and every YOU line tagged with
  * at least one item (the item its round counts against), one of them said
- * only once in it (the one Medium can gap), and every line broken down
- * (`breakdownProblems`, #783).
+ * only once in it (the one Medium can gap), and every line's breakdown
+ * true to the line (`breakdownProblems`, #783; `scenesSchema` requires one).
  */
 export function sceneProblems(
   scenes: readonly Scene[],
@@ -135,10 +135,6 @@ export function sceneProblems(
         problems.push(`${lineAt}: a YOU line needs an item it says only once`);
       }
 
-      if (!line.breakdown?.length) {
-        problems.push(`${lineAt}: no breakdown`);
-      }
-
       problems.push(
         ...breakdownProblems(line, byId).map((p) => `${lineAt}: ${p}`),
       );
@@ -169,7 +165,7 @@ function breakdownProblems(
   const problems: string[] = [];
   let from = 0;
 
-  for (const part of line.breakdown ?? []) {
+  for (const part of line.breakdown) {
     const at = line.target.indexOf(part.text, from);
 
     if (at < 0) {

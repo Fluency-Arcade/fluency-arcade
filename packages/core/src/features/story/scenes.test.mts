@@ -175,14 +175,6 @@ describe("sceneProblems on repeated words", () => {
 });
 
 describe("sceneProblems on breakdowns", () => {
-  it("finds a line with no breakdown", () => {
-    const scene = { ...CAFE, lines: [{ ...CAFE.lines[1], breakdown: [] }] };
-
-    assert.deepEqual(sceneProblems([scene], ITEMS), [
-      "scenes.json cafe line 1: no breakdown",
-    ]);
-  });
-
   it("finds a part the line doesn't say", () => {
     const line = {
       ...CAFE.lines[1],

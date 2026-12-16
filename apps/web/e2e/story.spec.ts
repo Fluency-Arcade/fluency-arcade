@@ -131,7 +131,7 @@ test("LISTEN's BREAKDOWN shows each line's parts and grammar, staying open from 
   // Closed when LISTEN opens.
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
   await expect(
-    page.getByText(first.breakdown?.[0].base ?? "", { exact: true }),
+    page.getByText(first.breakdown[0].base, { exact: true }),
   ).toBeHidden();
 
   const english = page.getByText(first.base, { exact: true });
@@ -144,7 +144,7 @@ test("LISTEN's BREAKDOWN shows each line's parts and grammar, staying open from 
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
 
-  for (const part of first.breakdown ?? []) {
+  for (const part of first.breakdown) {
     await expect(page.getByText(part.base, { exact: true })).toBeVisible();
   }
 
@@ -158,7 +158,7 @@ test("LISTEN's BREAKDOWN shows each line's parts and grammar, staying open from 
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
   await expect(page.getByText("counter for cups and glasses")).toBeVisible();
 
-  for (const part of second.breakdown ?? []) {
+  for (const part of second.breakdown) {
     await expect(page.getByText(part.base, { exact: true })).toBeVisible();
   }
 
