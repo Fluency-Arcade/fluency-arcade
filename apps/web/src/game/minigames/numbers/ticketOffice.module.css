@@ -520,21 +520,6 @@ button.say:hover:not([aria-disabled="true"]) {
   justify-content: center;
 }
 
-/*
- * START and its chip, centred over the platform above the ground line: on a
- * wide scene in the space right of the traveller at the window (over the
- * train), on a phone across the whole scene.
- */
-.ready {
-  position: absolute;
-  inset: 0 0 calc(var(--floor) * var(--art)) calc(130 * var(--art));
-  z-index: 13;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  container: ready / size;
-}
-
 .rush {
   position: absolute;
   top: 6px;

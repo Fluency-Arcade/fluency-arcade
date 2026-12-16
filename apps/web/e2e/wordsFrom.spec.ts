@@ -3,7 +3,13 @@ import { withoutClarifier } from "@fluency-arcade/core/lib/matching";
 import { expect, type Page } from "@playwright/test";
 
 import { LANGS } from "./fixtures/answers";
-import { chip, chipName } from "./fixtures/chips";
+import {
+  chip,
+  expectSetting,
+  openSettings,
+  setChip,
+  settingRow,
+} from "./fixtures/chips";
 import { test as guest } from "./fixtures/guest";
 import { right, seedHistory, WORDS } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
@@ -15,18 +21,17 @@ import { test as signedIn } from "./fixtures/signedIn";
  * game. A guest has no Wordbook and no chip.
  */
 
-const wordsFrom = (page: Page) => chip(page, en.wordsFrom.label);
-
 /** Avalanche run's ready screen, its chips live. */
 async function openRace(page: Page) {
   await page.goto("/play?game=typing-race");
   await expectHydrated(chip(page, en.difficulty.label));
 }
 
-guest("a guest has no WORDS FROM chip", async ({ page }) => {
+guest("a guest has no WORDS FROM setting", async ({ page }) => {
   await openRace(page);
-  await expect(chip(page, en.difficulty.label)).toBeVisible();
-  await expect(wordsFrom(page)).toHaveCount(0);
+  await openSettings(page);
+  await expect(settingRow(page, en.race.textLabel)).toBeVisible();
+  await expect(settingRow(page, en.wordsFrom.label)).toHaveCount(0);
 });
 
 signedIn(
@@ -42,15 +47,8 @@ signedIn(
     );
 
     await openRace(page);
-    await expect(wordsFrom(page)).toHaveAccessibleName(
-      chipName(en.wordsFrom.label, en.wordsFrom.steps.half),
-    );
-    // HALF steps on to 75%, then ALL WORDBOOK.
-    await wordsFrom(page).click();
-    await wordsFrom(page).click();
-    await expect(wordsFrom(page)).toHaveAccessibleName(
-      chipName(en.wordsFrom.label, en.wordsFrom.steps.allWordbook),
-    );
+    await expectSetting(page, en.wordsFrom.label, en.wordsFrom.steps.half);
+    await setChip(page, en.wordsFrom.label, en.wordsFrom.steps.allWordbook);
 
     await page.getByRole("button", { name: en.start }).click();
 
@@ -68,9 +66,7 @@ signedIn(
 
     // Dance-off's WORDS FROM is its own: still HALF.
     await page.goto("/play?game=listening");
-    await expect(wordsFrom(page)).toHaveAccessibleName(
-      chipName(en.wordsFrom.label, en.wordsFrom.steps.half),
-    );
+    await expectSetting(page, en.wordsFrom.label, en.wordsFrom.steps.half);
   },
 );
 
@@ -95,8 +91,6 @@ signedIn(
     await expect(start).toBeDisabled();
     release();
     await expect(start).toBeEnabled();
-    await expect(wordsFrom(page)).toHaveAccessibleName(
-      chipName(en.wordsFrom.label, en.wordsFrom.steps.half),
-    );
+    await expectSetting(page, en.wordsFrom.label, en.wordsFrom.steps.half);
   },
 );

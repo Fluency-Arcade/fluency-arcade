@@ -4,10 +4,9 @@ import type { DuelState } from "@fluency-arcade/core/game/duel";
 import type { AnswerBy } from "@fluency-arcade/core/game/types";
 import { needsOwnKeyboard } from "@fluency-arcade/core/lib/script";
 import { useTranslations } from "next-intl";
-import { type ReactNode, useEffect, useEffectEvent } from "react";
+import { useEffect, useEffectEvent } from "react";
 
 import { useAnswerBy } from "@/features/arcade/answerSettings";
-import { ReadyStart } from "@/features/duel/ReadyStart";
 
 import type { PlayAreaProps } from "../../types";
 import { DanceAnswer } from "./DanceAnswer";
@@ -28,13 +27,12 @@ const BEAT_SRC = "/sounds/beat.wav";
 /**
  * Listening, played as Dance-off (#827, round 62 option A, boards Dn62F*):
  * the disco floor over REPLAY, SLOWER, the answer box and ENTER, with the
- * drum loop on while a round runs. The floor also holds START and the
- * countdown, and is game over's picture. The answer box stays mounted from
+ * drum loop on while a round runs. The floor also holds the countdown, and is game over's picture. The answer box stays mounted from
  * the ready screen, where it and the controls are greyed out, to the last
  * round, so it keeps focus and a phone keyboard stays open.
  */
 export function ListeningPlayArea(props: PlayAreaProps) {
-  const { state, pack, onStart, ready, onSubmit } = props;
+  const { state, pack, onSubmit } = props;
   // The duel deals by the same ANSWER BY (#839); its row shows from the ready screen.
   const answerBy = useAnswerBy(
     "listening",
@@ -64,11 +62,7 @@ export function ListeningPlayArea(props: PlayAreaProps) {
         <>
           <DanceScene
             state={state}
-            overlay={
-              phase !== "gameOver" && (
-                <DanceOverlay state={state} onStart={onStart} ready={ready} />
-              )
-            }
+            overlay={phase === "countdown" && <DanceOverlay state={state} />}
           />
           {phase !== "gameOver" && <ReadyControls state={state} />}
         </>
@@ -156,29 +150,9 @@ function DanceRound({
   );
 }
 
-/** Over the floor before the first round: START with the game's settings under it, then 3 · 2 · 1 · GO! */
-function DanceOverlay({
-  state,
-  onStart,
-  ready,
-}: {
-  state: DuelState;
-  onStart: () => void;
-  ready: ReactNode;
-}) {
+/** Over the floor before the first round: 3 · 2 · 1 · GO! (START is the duel's ready layer, over the board.) */
+function DanceOverlay({ state }: { state: DuelState }) {
   const t = useTranslations();
-
-  if (state.phase === "idle") {
-    return (
-      <div className={`${d.overlay} ${d.readyOverlay}`}>
-        <ReadyStart
-          onStart={onStart}
-          hintClassName={g.sceneHint}
-          settings={ready}
-        />
-      </div>
-    );
-  }
 
   return (
     <div className={d.overlay} role="status" aria-live="assertive">

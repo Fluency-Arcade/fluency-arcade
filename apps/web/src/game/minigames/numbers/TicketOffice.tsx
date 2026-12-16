@@ -10,7 +10,6 @@ import { useTranslations } from "next-intl";
 
 import { stikReaction } from "@/features/coach/stik";
 import { Stik } from "@/features/coach/Stik.tsx";
-import { ReadyStart } from "@/features/duel/ReadyStart";
 
 import type { PlayAreaProps } from "../../types";
 import { Hatch } from "./Hatch";
@@ -37,14 +36,7 @@ export function TicketOffice(props: PlayAreaProps) {
 }
 
 /** The office from the ready screen to the last round. */
-function OpenOffice({
-  state,
-  fuseLit,
-  onSubmit,
-  onSpoken,
-  onStart,
-  ready,
-}: PlayAreaProps) {
+function OpenOffice({ state, fuseLit, onSubmit, onSpoken }: PlayAreaProps) {
   const { round, phase, outcome, rounds, fxKey } = state;
   // The round's number, so each round's ticket is fresh.
   const roundNo = rounds.length - (outcome ? 1 : 0);
@@ -63,7 +55,6 @@ function OpenOffice({
             <Travellers state={state} fuseLit={fuseLit} onSpoken={onSpoken} />
           }
         />
-        {phase === "idle" && <OfficeReady onStart={onStart} ready={ready} />}
         <SceneBands state={state} />
       </div>
       <div className={`${styles.strip} ${waiting ? styles.ghost : ""}`}>
@@ -139,22 +130,6 @@ function Travellers({
       )}
       <Points state={state} />
     </>
-  );
-}
-
-/** Over the train before the first round: START, with HOW TO PLAY under it. */
-function OfficeReady({
-  onStart,
-  ready,
-}: Pick<PlayAreaProps, "onStart" | "ready">) {
-  return (
-    <div className={styles.ready}>
-      <ReadyStart
-        onStart={onStart}
-        hintClassName={g.sceneHint}
-        settings={ready}
-      />
-    </div>
   );
 }
 

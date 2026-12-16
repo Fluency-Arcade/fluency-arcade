@@ -24,7 +24,7 @@ import {
   sentenceWords,
   targetFor,
 } from "./fixtures/answers";
-import { chip, chipName } from "./fixtures/chips";
+import { expectSetting, setChip } from "./fixtures/chips";
 import {
   band,
   fastForwardTo,
@@ -207,19 +207,13 @@ test("Dance-off: Listening as an arcade game", async ({ page }) => {
 test("Listening's SENTENCES says a sentence, again slower, and is remembered", async ({
   page,
 }) => {
-  const text = chip(page, en.listening.textLabel);
-
   // A steady draw that says "¿Dónde está la llave?" first, so there is
   // punctuation you can't hear to leave out.
   await page.addInitScript(() => {
     Math.random = () => 0.019;
   });
   await openGame(page, en.modes.listening);
-  await expectHydrated(text);
-  await text.click();
-  await expect(text).toHaveAccessibleName(
-    chipName(en.listening.textLabel, en.race.texts.sentences),
-  );
+  await setChip(page, en.listening.textLabel, en.race.texts.sentences);
   await page.getByRole("button", { name: en.start }).click();
   await expect(listeningBox(page)).toBeEditable();
   const said = await lastSaid(page);
@@ -251,14 +245,10 @@ test("Listening's SENTENCES says a sentence, again slower, and is remembered", a
 
   // Remembered in this browser: a fresh visit opens Listening on SENTENCES.
   await openGame(page, en.modes.listening);
-  await expect(text).toHaveAccessibleName(
-    chipName(en.listening.textLabel, en.race.texts.sentences),
-  );
-  // Typing race's chip is its own: still WORDS.
+  await expectSetting(page, en.listening.textLabel, en.race.texts.sentences);
+  // Typing race's setting is its own: still WORDS.
   await openGame(page, en.modes["typing-race"]);
-  await expect(chip(page, en.race.textLabel)).toHaveAccessibleName(
-    chipName(en.race.textLabel, en.race.texts.words),
-  );
+  await expectSetting(page, en.race.textLabel, en.race.texts.words);
 });
 
 /**

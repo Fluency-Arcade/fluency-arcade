@@ -3,7 +3,7 @@ import { withoutClarifier } from "@fluency-arcade/core/lib/matching";
 import { expect, type Locator, type Page } from "@playwright/test";
 
 import { answersTo, meaningsOf } from "./fixtures/answers";
-import { chip, chipName, setChip } from "./fixtures/chips";
+import { expectSetting, setChip } from "./fixtures/chips";
 import { band, fastForwardTo, openGame } from "./fixtures/duel";
 import { test } from "./fixtures/guest";
 import { lastSaid, numberDigits } from "./fixtures/heard";
@@ -62,8 +62,10 @@ test("Dance-off: PICK the word heard from four, then remembered", async ({
   await expect(band(page, en.danceOff.miss)).toContainText(said);
 
   await openGame(page, en.modes.listening);
-  await expect(chip(page, en.readyChips.answerByLabel)).toHaveAccessibleName(
-    chipName(en.readyChips.answerByLabel, en.readyChips.answerBy.pick),
+  await expectSetting(
+    page,
+    en.readyChips.answerByLabel,
+    en.readyChips.answerBy.pick,
   );
 });
 
