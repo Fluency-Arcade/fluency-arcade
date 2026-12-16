@@ -1098,5 +1098,29 @@
   {
     "itemId": "wieszać.to-hang-up",
     "note": "wieszać/powiesić is to hang something up."
+  },
+  {
+    "itemId": "mrożony.iced",
+    "note": "Mrożona kawa is iced coffee; mrożonki are frozen food."
+  },
+  {
+    "itemId": "złoty.zloty",
+    "note": "Poland’s money: jeden złoty, dwa złote, pięć złotych."
+  },
+  {
+    "itemId": "pierogi.dumplings",
+    "note": "Filled dumplings; one of them is a pieróg."
+  },
+  {
+    "itemId": "żurek.sour-rye-soup",
+    "note": "A soup made with fermented rye flour, often with egg and sausage."
+  },
+  {
+    "itemId": "podawać.to-serve",
+    "note": "podawać/podać is to hand over or serve food."
+  },
+  {
+    "itemId": "smacznego.enjoy-your-meal",
+    "note": "Said before or during a meal, like “bon appétit”."
   }
 ]

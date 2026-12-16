@@ -292,7 +292,7 @@ The STORY card first on the hub (only for a pack with scenes, and only once the 
 _Avoid_: Campaign, adventure mode
 
 **Scene**:
-A short conversation in a language pack's `scenes.json` (Korean's and French's so far, the same five places in each): an id, an English and a target-language name, an icon and its lines, each said by STAFF or YOU, in the target language and English, with the pack items it uses (and the form it says them in), any other accepted answers, and its **breakdown**: the line's parts in order (a word or a chunk such as 주세요), each with its meaning in this line and, optionally, the id of the pack's grammar point it uses and a short note on its grammar or usage (#783). `pnpm check:packs` requires a breakdown on every line. A scene's **words** are its lines' items, in order of first use. Its YOU lines are the rounds of its story game.
+A short conversation in a language pack's `scenes.json` (Korean's, French's and Polish's so far, the same five places in each): an id, an English and a target-language name, an icon and its lines, each said by STAFF or YOU, in the target language and English, with the pack items it uses (and the form it says them in), any other accepted answers, and its **breakdown**: the line's parts in order (a word or a chunk such as 주세요), each with its meaning in this line and, optionally, the id of the pack's grammar point it uses and a short note on its grammar or usage (#783). `pnpm check:packs` requires a breakdown on every line. A scene's **words** are its lines' items, in order of first use. Its YOU lines are the rounds of its story game.
 _Avoid_: Level, chapter, dialogue
 
 **Top bar**:
