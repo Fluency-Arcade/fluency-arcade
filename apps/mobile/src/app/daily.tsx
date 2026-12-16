@@ -7,8 +7,10 @@ import { Redirect, useRouter } from "expo-router";
 import { Suspense, use, useState } from "react";
 
 import { Screen } from "@/components/Screen";
-import { DailyDuel } from "@/features/daily/DailyDuel";
+import { DailyLearn } from "@/features/daily/DailyLearn";
+import { DailyQuiz } from "@/features/daily/DailyQuiz";
 import { dailyQuery } from "@/features/daily/dailyStatus";
+import { dailyStep } from "@/features/daily/dailySteps";
 import { useSettings } from "@/features/settings/SettingsProvider";
 import { goBack } from "@/lib/goBack";
 
@@ -43,7 +45,8 @@ function DailyGate({ packId }: { packId: string }) {
 
 /**
  * Only an account that hasn't completed today's challenge comes in; a
- * finished one, or a pack with no set today, goes back to the hub. The gate
+ * finished one, or a pack with no set today, goes back to the hub. It opens
+ * on the learn screen, TODAY'S 5, and START QUIZ starts the quiz. The gate
  * is for arriving: once the run's own recording has the status read again,
  * the finished run stays on DAILY DONE.
  */
@@ -56,18 +59,32 @@ function DailyRun({
 }) {
   const router = useRouter();
   // The status as it stood on arrival, whatever is read after.
-  const [{ day, doneToday }] = useState(arrival);
+  const [status] = useState(arrival);
+  const [started, setStarted] = useState(false);
+  const items = dailyItems(pack, status.day);
+  const back = () => goBack(router, "/");
 
-  if (doneToday || dailyItems(pack, day).length === 0) {
-    return <Redirect href="/" />;
+  switch (dailyStep(status, items.length, started)) {
+    case "hub":
+      return <Redirect href="/" />;
+    case "learn":
+      return (
+        <DailyLearn
+          pack={pack}
+          items={items}
+          streak={status.streak}
+          onBack={back}
+          onStart={() => setStarted(true)}
+        />
+      );
+    case "quiz":
+      return (
+        <DailyQuiz
+          pack={pack}
+          day={status.day}
+          onBack={back}
+          onDone={() => router.dismissTo("/")}
+        />
+      );
   }
-
-  return (
-    <DailyDuel
-      pack={pack}
-      day={day}
-      onBack={() => goBack(router, "/")}
-      onDone={() => router.dismissTo("/")}
-    />
-  );
 }
