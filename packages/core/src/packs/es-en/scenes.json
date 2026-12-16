@@ -22,6 +22,30 @@
             "id": "la-carta.menu",
             "form": "carta"
           }
+        ],
+        "breakdown": [
+          {
+            "text": "Hola",
+            "base": "hello"
+          },
+          {
+            "text": "buenos días",
+            "base": "good morning"
+          },
+          {
+            "text": "Aquí",
+            "base": "here"
+          },
+          {
+            "text": "tiene",
+            "base": "you have",
+            "grammar": "grammar.present-er-ir",
+            "note": "Aquí tiene is “here you are”, politely (usted)"
+          },
+          {
+            "text": "la carta",
+            "base": "the menu"
+          }
         ]
       },
       {
@@ -32,6 +56,17 @@
           {
             "id": "el-café.coffee",
             "form": "café"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Un café",
+            "base": "one coffee",
+            "grammar": "grammar.indefinite-article"
+          },
+          {
+            "text": "por favor",
+            "base": "please"
           }
         ]
       },
@@ -51,6 +86,22 @@
           {
             "id": "caliente.hot"
           }
+        ],
+        "breakdown": [
+          {
+            "text": "¿Quiere",
+            "base": "would you like",
+            "note": "From querer “to want”, in the polite usted form"
+          },
+          {
+            "text": "un café",
+            "base": "a coffee",
+            "grammar": "grammar.indefinite-article"
+          },
+          {
+            "text": "caliente",
+            "base": "hot"
+          }
         ]
       },
       {
@@ -68,6 +119,26 @@
           {
             "id": "el-hielo.ice",
             "form": "hielo"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "No",
+            "base": "no"
+          },
+          {
+            "text": "un café",
+            "base": "a coffee",
+            "grammar": "grammar.indefinite-article"
+          },
+          {
+            "text": "con hielo",
+            "base": "with ice",
+            "note": "How you ask for an iced coffee in Spain"
+          },
+          {
+            "text": "por favor",
+            "base": "please"
           }
         ]
       },
@@ -88,6 +159,20 @@
             "id": "el-azúcar.sugar",
             "form": "azúcar"
           }
+        ],
+        "breakdown": [
+          {
+            "text": "¿Quiere",
+            "base": "would you like"
+          },
+          {
+            "text": "leche",
+            "base": "milk"
+          },
+          {
+            "text": "y azúcar",
+            "base": "and sugar"
+          }
         ]
       },
       {
@@ -105,6 +190,33 @@
           {
             "id": "el-pastel.cake",
             "form": "pastel"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Solo",
+            "base": "only, just"
+          },
+          {
+            "text": "leche",
+            "base": "milk"
+          },
+          {
+            "text": "por favor",
+            "base": "please"
+          },
+          {
+            "text": "Y",
+            "base": "and"
+          },
+          {
+            "text": "un pastel",
+            "base": "a cake",
+            "grammar": "grammar.indefinite-article"
+          },
+          {
+            "text": "también",
+            "base": "too"
           }
         ]
       },
@@ -128,6 +240,26 @@
             "id": "el-efectivo.cash",
             "form": "efectivo"
           }
+        ],
+        "breakdown": [
+          {
+            "text": "¿Va a pagar",
+            "base": "are you going to pay",
+            "grammar": "grammar.going-to"
+          },
+          {
+            "text": "con tarjeta",
+            "base": "by card"
+          },
+          {
+            "text": "o",
+            "base": "or"
+          },
+          {
+            "text": "en efectivo",
+            "base": "in cash",
+            "note": "Cash takes en, a card takes con"
+          }
         ]
       },
       {
@@ -141,6 +273,16 @@
           {
             "id": "la-tarjeta.card",
             "form": "tarjeta"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Con tarjeta",
+            "base": "by card"
+          },
+          {
+            "text": "¡Muchas gracias",
+            "base": "thank you very much"
           }
         ]
       }
@@ -165,6 +307,22 @@
             "id": "el-billete.ticket",
             "form": "billete"
           }
+        ],
+        "breakdown": [
+          {
+            "text": "¿Me enseña",
+            "base": "will you show me",
+            "note": "A polite request put as a question"
+          },
+          {
+            "text": "su billete",
+            "base": "your ticket",
+            "grammar": "grammar.possessive"
+          },
+          {
+            "text": "por favor",
+            "base": "please"
+          }
         ]
       },
       {
@@ -182,6 +340,22 @@
             "id": "estar.to-be",
             "form": "está"
           }
+        ],
+        "breakdown": [
+          {
+            "text": "Sí",
+            "base": "yes"
+          },
+          {
+            "text": "aquí",
+            "base": "here"
+          },
+          {
+            "text": "está",
+            "base": "it is",
+            "grammar": "grammar.estar",
+            "note": "estar says where something is"
+          }
         ]
       },
       {
@@ -196,6 +370,22 @@
           {
             "id": "estar.to-be",
             "form": "está"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Su asiento",
+            "base": "your seat",
+            "grammar": "grammar.possessive"
+          },
+          {
+            "text": "está",
+            "base": "is",
+            "grammar": "grammar.estar"
+          },
+          {
+            "text": "allí",
+            "base": "over there"
           }
         ]
       },
@@ -216,6 +406,22 @@
             "id": "el-baño.bathroom",
             "form": "baño"
           }
+        ],
+        "breakdown": [
+          {
+            "text": "¿Dónde",
+            "base": "where"
+          },
+          {
+            "text": "está",
+            "base": "is",
+            "grammar": "grammar.estar"
+          },
+          {
+            "text": "el baño",
+            "base": "the toilet",
+            "grammar": "grammar.definite-article"
+          }
         ]
       },
       {
@@ -230,6 +436,24 @@
           {
             "id": "estar.to-be",
             "form": "está"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "El baño",
+            "base": "the toilet",
+            "grammar": "grammar.definite-article"
+          },
+          {
+            "text": "está",
+            "base": "is",
+            "grammar": "grammar.estar"
+          },
+          {
+            "text": "al fondo",
+            "base": "at the back",
+            "grammar": "grammar.contraction",
+            "note": "a + el becomes al"
           }
         ]
       },
@@ -253,6 +477,27 @@
             "id": "el-tren.train",
             "form": "tren"
           }
+        ],
+        "breakdown": [
+          {
+            "text": "¿A qué hora",
+            "base": "at what time"
+          },
+          {
+            "text": "llega",
+            "base": "does it arrive",
+            "grammar": "grammar.present-ar"
+          },
+          {
+            "text": "el tren",
+            "base": "the train",
+            "grammar": "grammar.definite-article"
+          },
+          {
+            "text": "a Sevilla",
+            "base": "in Seville",
+            "note": "Arriving somewhere takes a"
+          }
         ]
       },
       {
@@ -263,6 +508,18 @@
           {
             "id": "llegar.to-arrive",
             "form": "Llegamos"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Llegamos",
+            "base": "we arrive",
+            "grammar": "grammar.present-ar"
+          },
+          {
+            "text": "a las tres",
+            "base": "at three o’clock",
+            "note": "Clock times take a las, except a la una"
           }
         ]
       },
@@ -285,6 +542,22 @@
           {
             "id": "el-día.day",
             "form": "día"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Muchas gracias",
+            "base": "thank you very much"
+          },
+          {
+            "text": "Que tenga",
+            "base": "may you have",
+            "note": "Que + tenga is how you wish someone something"
+          },
+          {
+            "text": "un buen día",
+            "base": "a nice day",
+            "note": "bueno shortens to buen before a masculine noun"
           }
         ]
       }
@@ -313,6 +586,31 @@
             "id": "bueno.good",
             "form": "buenas"
           }
+        ],
+        "breakdown": [
+          {
+            "text": "¡Hola",
+            "base": "hello"
+          },
+          {
+            "text": "Hoy",
+            "base": "today"
+          },
+          {
+            "text": "las manzanas",
+            "base": "the apples",
+            "grammar": "grammar.definite-article"
+          },
+          {
+            "text": "están",
+            "base": "are",
+            "grammar": "grammar.estar",
+            "note": "estar for how they taste today"
+          },
+          {
+            "text": "muy buenas",
+            "base": "very tasty"
+          }
         ]
       },
       {
@@ -332,6 +630,18 @@
             "id": "la-manzana.apple",
             "form": "manzanas"
           }
+        ],
+        "breakdown": [
+          {
+            "text": "¿Cuánto cuestan",
+            "base": "how much do they cost",
+            "note": "From costar; o turns into ue"
+          },
+          {
+            "text": "estas manzanas",
+            "base": "these apples",
+            "grammar": "grammar.demonstrative"
+          }
         ]
       },
       {
@@ -342,6 +652,18 @@
           {
             "id": "el-euro.euro",
             "form": "euros"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Tres",
+            "base": "three"
+          },
+          {
+            "text": "por dos euros",
+            "base": "for two euros",
+            "grammar": "grammar.por-para",
+            "note": "por for the price paid"
           }
         ]
       },
@@ -364,6 +686,27 @@
             "id": "el-descuento.discount",
             "form": "descuento"
           }
+        ],
+        "breakdown": [
+          {
+            "text": "Es un poco",
+            "base": "it’s a bit",
+            "grammar": "grammar.ser"
+          },
+          {
+            "text": "caro",
+            "base": "expensive"
+          },
+          {
+            "text": "¿Me hace",
+            "base": "will you give me",
+            "note": "Literally “do you make me”"
+          },
+          {
+            "text": "un descuento",
+            "base": "a discount",
+            "grammar": "grammar.indefinite-article"
+          }
         ]
       },
       {
@@ -374,6 +717,23 @@
           {
             "id": "dar.to-give",
             "form": "doy"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Vale",
+            "base": "all right",
+            "note": "The everyday “OK” in Spain"
+          },
+          {
+            "text": "Le doy",
+            "base": "I’ll give you",
+            "grammar": "grammar.object-pronoun",
+            "note": "le is “to you”, politely"
+          },
+          {
+            "text": "cuatro",
+            "base": "four"
           }
         ]
       },
@@ -390,6 +750,21 @@
             "id": "el-plátano.banana",
             "form": "plátano"
           }
+        ],
+        "breakdown": [
+          {
+            "text": "También",
+            "base": "also"
+          },
+          {
+            "text": "un plátano",
+            "base": "a banana",
+            "grammar": "grammar.indefinite-article"
+          },
+          {
+            "text": "por favor",
+            "base": "please"
+          }
         ]
       },
       {
@@ -400,6 +775,25 @@
           {
             "id": "el-euro.euro",
             "form": "euros"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Claro",
+            "base": "sure"
+          },
+          {
+            "text": "Son",
+            "base": "that is",
+            "grammar": "grammar.ser"
+          },
+          {
+            "text": "tres euros",
+            "base": "three euros"
+          },
+          {
+            "text": "en total",
+            "base": "altogether"
           }
         ]
       },
@@ -420,6 +814,26 @@
             "id": "el-dinero.money",
             "form": "dinero"
           }
+        ],
+        "breakdown": [
+          {
+            "text": "Aquí",
+            "base": "here"
+          },
+          {
+            "text": "tiene",
+            "base": "you have",
+            "note": "Aquí tiene: what you say as you hand something over"
+          },
+          {
+            "text": "el dinero",
+            "base": "the money",
+            "grammar": "grammar.definite-article"
+          },
+          {
+            "text": "Gracias",
+            "base": "thank you"
+          }
         ]
       }
     ]
@@ -438,6 +852,22 @@
           {
             "id": "ir.to-go",
             "form": "va"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Hola",
+            "base": "hello"
+          },
+          {
+            "text": "¿Adónde",
+            "base": "where to",
+            "note": "a + dónde, for where someone is headed"
+          },
+          {
+            "text": "va",
+            "base": "are you going",
+            "note": "From ir; va is the polite usted form"
           }
         ]
       },
@@ -469,6 +899,28 @@
             "id": "el-autobús.bus",
             "form": "autobús"
           }
+        ],
+        "breakdown": [
+          {
+            "text": "Voy",
+            "base": "I’m going"
+          },
+          {
+            "text": "al parque",
+            "base": "to the park",
+            "grammar": "grammar.contraction",
+            "note": "a + el becomes al"
+          },
+          {
+            "text": "¿Puedo tomar",
+            "base": "can I take",
+            "note": "Poder + infinitive; o turns into ue"
+          },
+          {
+            "text": "este autobús",
+            "base": "this bus",
+            "grammar": "grammar.demonstrative"
+          }
         ]
       },
       {
@@ -483,6 +935,26 @@
           {
             "id": "el-autobús.bus",
             "form": "autobús"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "No",
+            "base": "no"
+          },
+          {
+            "text": "tome",
+            "base": "take",
+            "note": "The polite usted form for telling someone to do it"
+          },
+          {
+            "text": "ese autobús",
+            "base": "that bus",
+            "grammar": "grammar.demonstrative"
+          },
+          {
+            "text": "de allí",
+            "base": "over there"
           }
         ]
       },
@@ -504,6 +976,22 @@
             "id": "el-autobús.bus",
             "form": "autobús"
           }
+        ],
+        "breakdown": [
+          {
+            "text": "¿Cuándo",
+            "base": "when"
+          },
+          {
+            "text": "viene",
+            "base": "does it come",
+            "grammar": "grammar.present-er-ir"
+          },
+          {
+            "text": "ese autobús",
+            "base": "that bus",
+            "grammar": "grammar.demonstrative"
+          }
         ]
       },
       {
@@ -523,6 +1011,22 @@
             "id": "el-minuto.minute",
             "form": "minutos"
           }
+        ],
+        "breakdown": [
+          {
+            "text": "Llega",
+            "base": "it arrives",
+            "grammar": "grammar.present-ar"
+          },
+          {
+            "text": "a esta parada",
+            "base": "at this stop",
+            "grammar": "grammar.demonstrative"
+          },
+          {
+            "text": "en cinco minutos",
+            "base": "in five minutes"
+          }
         ]
       },
       {
@@ -541,6 +1045,23 @@
             "id": "el-parque.park",
             "form": "parque"
           }
+        ],
+        "breakdown": [
+          {
+            "text": "¿Cuánto",
+            "base": "how long"
+          },
+          {
+            "text": "se tarda",
+            "base": "does it take",
+            "grammar": "grammar.reflexive",
+            "note": "se makes it “one takes”, about anyone"
+          },
+          {
+            "text": "hasta el parque",
+            "base": "to the park",
+            "note": "hasta is “as far as”"
+          }
         ]
       },
       {
@@ -556,6 +1077,22 @@
             "id": "el-minuto.minute",
             "form": "minutos"
           }
+        ],
+        "breakdown": [
+          {
+            "text": "Se tarda",
+            "base": "it takes",
+            "grammar": "grammar.reflexive"
+          },
+          {
+            "text": "unos",
+            "base": "about",
+            "note": "unos before a number means roughly"
+          },
+          {
+            "text": "veinte minutos",
+            "base": "twenty minutes"
+          }
         ]
       },
       {
@@ -569,6 +1106,22 @@
           {
             "id": "entender.to-understand",
             "form": "entiendo"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Vale",
+            "base": "okay"
+          },
+          {
+            "text": "entiendo",
+            "base": "I understand",
+            "grammar": "grammar.present-er-ir",
+            "note": "From entender; e turns into ie"
+          },
+          {
+            "text": "Muchas gracias",
+            "base": "thank you very much"
           }
         ]
       }
@@ -592,6 +1145,26 @@
           {
             "id": "aquí.here"
           }
+        ],
+        "breakdown": [
+          {
+            "text": "Buenas noches",
+            "base": "good evening",
+            "note": "Also said for good night"
+          },
+          {
+            "text": "Siéntese",
+            "base": "sit down",
+            "note": "Polite usted command of sentarse"
+          },
+          {
+            "text": "aquí",
+            "base": "here"
+          },
+          {
+            "text": "por favor",
+            "base": "please"
+          }
         ]
       },
       {
@@ -606,6 +1179,25 @@
           {
             "id": "la-carta.menu",
             "form": "carta"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Gracias",
+            "base": "thank you"
+          },
+          {
+            "text": "¿Me trae",
+            "base": "will you bring me"
+          },
+          {
+            "text": "la carta",
+            "base": "the menu",
+            "grammar": "grammar.definite-article"
+          },
+          {
+            "text": "por favor",
+            "base": "please"
           }
         ]
       },
@@ -625,6 +1217,27 @@
           {
             "id": "pedir.to-ask-for",
             "form": "pedir"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Aquí",
+            "base": "here"
+          },
+          {
+            "text": "la tiene",
+            "base": "you have it",
+            "grammar": "grammar.object-pronoun",
+            "note": "la stands for la carta"
+          },
+          {
+            "text": "¿Qué",
+            "base": "what"
+          },
+          {
+            "text": "va a pedir",
+            "base": "are you going to order",
+            "grammar": "grammar.going-to"
           }
         ]
       },
@@ -648,6 +1261,25 @@
             "id": "el-arroz.rice",
             "form": "arroz"
           }
+        ],
+        "breakdown": [
+          {
+            "text": "Una sopa",
+            "base": "one soup",
+            "grammar": "grammar.indefinite-article"
+          },
+          {
+            "text": "y un pollo",
+            "base": "and one chicken"
+          },
+          {
+            "text": "con arroz",
+            "base": "with rice"
+          },
+          {
+            "text": "por favor",
+            "base": "please"
+          }
         ]
       },
       {
@@ -670,6 +1302,27 @@
             "id": "parecer.to-seem",
             "form": "parece"
           }
+        ],
+        "breakdown": [
+          {
+            "text": "La sopa",
+            "base": "the soup",
+            "grammar": "grammar.definite-article"
+          },
+          {
+            "text": "está",
+            "base": "is",
+            "grammar": "grammar.estar"
+          },
+          {
+            "text": "un poco picante",
+            "base": "a bit spicy"
+          },
+          {
+            "text": "¿Le parece bien",
+            "base": "is that all right",
+            "note": "Literally “does it seem good to you?”"
+          }
         ]
       },
       {
@@ -688,6 +1341,29 @@
             "id": "el-agua.water",
             "form": "Agua"
           }
+        ],
+        "breakdown": [
+          {
+            "text": "Sí",
+            "base": "yes"
+          },
+          {
+            "text": "está bien",
+            "base": "that’s fine",
+            "grammar": "grammar.estar"
+          },
+          {
+            "text": "Agua",
+            "base": "water"
+          },
+          {
+            "text": "también",
+            "base": "too, as well"
+          },
+          {
+            "text": "por favor",
+            "base": "please"
+          }
         ]
       },
       {
@@ -702,6 +1378,21 @@
           {
             "id": "la-comida.food",
             "form": "comida"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Muy bien",
+            "base": "very good"
+          },
+          {
+            "text": "¡Disfrute",
+            "base": "enjoy",
+            "note": "Polite usted command of disfrutar"
+          },
+          {
+            "text": "de la comida",
+            "base": "your meal"
           }
         ]
       },
@@ -720,6 +1411,31 @@
           {
             "id": "la-cuenta.bill",
             "form": "cuenta"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Estaba",
+            "base": "it was",
+            "grammar": "grammar.imperfect"
+          },
+          {
+            "text": "todo",
+            "base": "all of it"
+          },
+          {
+            "text": "muy rico",
+            "base": "delicious",
+            "note": "rico is “rich”, and of food “tasty”"
+          },
+          {
+            "text": "La cuenta",
+            "base": "the bill",
+            "grammar": "grammar.definite-article"
+          },
+          {
+            "text": "por favor",
+            "base": "please"
           }
         ]
       }
