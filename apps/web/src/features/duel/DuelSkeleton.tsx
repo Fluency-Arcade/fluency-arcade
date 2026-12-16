@@ -31,25 +31,32 @@ export function DuelSkeleton({
   return (
     <Skeleton status={t("nav.loading")}>
       <div className={`${styles.screen} ${arcade ? styles.arcadeScreen : ""}`}>
-        <div className={styles.modeBar}>
-          <span className={`${u.button} ${styles.modeButton}`}>
-            <ChevronIcon className={styles.backChevron} />
-            {t("nav.back")}
-          </span>
-          <span className={styles.stikSlot}>
-            <Stik pose="idle" className={styles.ledgeStik} />
-          </span>
-          <span
-            className={`${u.button} ${u.icon} ${n.soundButton} ${styles.modeSound}`}
-          >
-            <SpeakerIcon on className={n.soundIcon} />
-          </span>
-        </div>
+        <ModeBarSkeleton t={t} />
         <div className={styles.board}>
           <h1 className={styles.namePlate}>{plate}</h1>
           <div className={styles.boardLoading}>{t("nav.loading")}</div>
         </div>
       </div>
     </Skeleton>
+  );
+}
+
+/** The bar over a duel's board while it loads: BACK, Stik idling on the ledge and the sound button. */
+export function ModeBarSkeleton({ t }: { t: Translator }) {
+  return (
+    <div className={styles.modeBar}>
+      <span className={`${u.button} ${styles.modeButton}`}>
+        <ChevronIcon className={styles.backChevron} />
+        {t("nav.back")}
+      </span>
+      <span className={styles.stikSlot}>
+        <Stik pose="idle" className={styles.ledgeStik} />
+      </span>
+      <span
+        className={`${u.button} ${u.icon} ${n.soundButton} ${styles.modeSound}`}
+      >
+        <SpeakerIcon on className={n.soundIcon} />
+      </span>
+    </div>
   );
 }
