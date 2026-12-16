@@ -56,11 +56,14 @@ export async function generateMetadata({
  * ARCADE card or by a practice link. The slug is read in a Suspense hole,
  * so the route keeps a static shell (as `/learn/[language]` does); each
  * game's shell is its skeleton, and the run streams in once the chosen
- * pack and the account are read (ADR 0011).
+ * pack and the account are read (ADR 0011). While a game's own shell is
+ * rebuilt (a best saved expires it at once, `updateTag`), the route's
+ * shell is served, which can't know the game: it shows a game's frame
+ * with no plate, never a blank page (#903).
  */
 export default function GamePage({ params }: PageProps<"/arcade/[game]">) {
   return (
-    <Suspense>
+    <Suspense fallback={<Fallback />}>
       <GameShell params={params} />
     </Suspense>
   );
@@ -79,11 +82,13 @@ async function GameShell({ params }: { params: Params }) {
 /**
  * The static shell's skeleton of the game's frame, as the loaded `Duel`
  * shows it: an arcade game's wide screen with no name plate (#821), a
- * practice game's with its own name on the plate (#903).
+ * practice game's with its own name on the plate (#903). With no `game`
+ * (the route's shell) it is an arcade game's frame, as most games opened
+ * from ARCADE are.
  */
-async function Fallback({ game }: { game: GameId }) {
+async function Fallback({ game }: { game?: GameId }) {
   const t = await getTranslations();
-  const arcade = ARCADE_GAMES.some((g) => g === game);
+  const arcade = game == null || ARCADE_GAMES.some((g) => g === game);
 
   return (
     <div className={styles.page}>
