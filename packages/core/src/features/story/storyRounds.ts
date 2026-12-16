@@ -61,7 +61,18 @@ function lineGap(
   };
 }
 
-/** Medium's options: the gap's word and others the scene says, shuffled. */
+/** `form` with its first letter capital or not, as `like`'s is. */
+const casedAs = (like: string, form: string): string => {
+  const capital = like.charAt(0) !== like.charAt(0).toLowerCase();
+  const first = form.charAt(0);
+
+  return (capital ? first.toUpperCase() : first.toLowerCase()) + form.slice(1);
+};
+
+/**
+ * Medium's options: the gap's word and others the scene says, shuffled. All
+ * start in the gap word's case, so a capital doesn't give the answer away.
+ */
 function gapOptions(
   pack: LanguagePack,
   scene: Scene,
@@ -69,7 +80,9 @@ function gapOptions(
 ): string[] {
   const others = [
     ...new Set(
-      scene.lines.flatMap((l) => lineWords(pack, l).map((w) => w.form)),
+      scene.lines.flatMap((l) =>
+        lineWords(pack, l).map((w) => casedAs(word.form, w.form)),
+      ),
     ),
   ].filter((form) => form !== word.form);
 
