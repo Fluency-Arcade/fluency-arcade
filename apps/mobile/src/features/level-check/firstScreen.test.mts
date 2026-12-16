@@ -7,7 +7,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { firstScreen } from "./firstScreen.ts";
+import { asksPlayed, firstScreen } from "./firstScreen.ts";
 
 /** A new account on the Korean pack, which has made-up words, with no game yet. */
 const NEW = {
@@ -43,5 +43,14 @@ describe("firstScreen", () => {
 
   it("is the hub when asking fails, never forcing the check", () => {
     assert.equal(firstScreen({ ...NEW, played: "failed" }), "hub");
+  });
+});
+
+describe("asksPlayed", () => {
+  it("asks only when the answer could show the check", () => {
+    assert.equal(asksPlayed(NEW), true);
+    assert.equal(asksPlayed({ ...NEW, packId: null }), false);
+    assert.equal(asksPlayed({ ...NEW, levelCheck: "done" }), false);
+    assert.equal(asksPlayed({ ...NEW, packId: "pl-en" }), false);
   });
 });

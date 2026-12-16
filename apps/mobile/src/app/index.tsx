@@ -1,11 +1,10 @@
-import { hasMadeUp } from "@fluency-arcade/core/packs/index";
 import { useQuery } from "@tanstack/react-query";
 import { Suspense } from "react";
 
 import { Screen } from "@/components/Screen";
 import { Hub } from "@/features/hub/Hub";
 import { LanguageStep } from "@/features/language/LanguageStep";
-import { firstScreen } from "@/features/level-check/firstScreen";
+import { asksPlayed, firstScreen } from "@/features/level-check/firstScreen";
 import { LevelCheck } from "@/features/level-check/LevelCheck";
 import { playedQuery } from "@/features/level-check/levelQueries";
 import { useSettings } from "@/features/settings/SettingsProvider";
@@ -21,9 +20,10 @@ const LOADING = <Screen>{null}</Screen>;
  */
 export default function Home() {
   const { packId, levelCheck } = useSettings();
-  // Asked only when the answer could show the check.
-  const asks = packId != null && levelCheck == null && hasMadeUp(packId);
-  const { data, isError } = useQuery({ ...playedQuery, enabled: asks });
+  const { data, isError } = useQuery({
+    ...playedQuery,
+    enabled: asksPlayed({ packId, levelCheck }),
+  });
   const screen = firstScreen({
     packId,
     levelCheck,

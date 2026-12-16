@@ -3,6 +3,15 @@ import { hasMadeUp } from "@fluency-arcade/core/packs/index";
 /** What the app's first screen shows. */
 export type FirstScreen = "language" | "loading" | "check" | "hub";
 
+/** Whether the first screen needs to ask if the account has played: only when the answer could show the check. */
+export const asksPlayed = ({
+  packId,
+  levelCheck,
+}: {
+  packId: string | null;
+  levelCheck: "done" | null;
+}): boolean => packId != null && levelCheck == null && hasMadeUp(packId);
+
 /**
  * The first screen's choice (#792, ADR 0032): the language step until a
  * language is chosen, then the level check for an account with no game yet
@@ -24,7 +33,7 @@ export function firstScreen({
     return "language";
   }
 
-  if (levelCheck === "done" || !hasMadeUp(packId)) {
+  if (!asksPlayed({ packId, levelCheck })) {
     return "hub";
   }
 
