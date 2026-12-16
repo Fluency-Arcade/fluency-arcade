@@ -4,6 +4,7 @@ import { answerLang } from "@fluency-arcade/core/game/types";
 
 import { DuelModeBar } from "@/features/duel/DuelModeBar";
 import { KeyboardTip } from "@/features/duel/KeyboardTip.tsx";
+import { ReadyLayer } from "@/features/duel/ReadyStart";
 import { useKeyboardTip } from "@/features/duel/useKeyboardTip";
 import { type MinigameScreenProps } from "@/game/types";
 import { leavesOnEscape } from "@/lib/keys";
@@ -13,8 +14,8 @@ import { AvalancheScene } from "./AvalancheScene";
 import { avalancheView } from "./avalancheView";
 import { RaceBoard } from "./RaceBoard";
 import { RaceGameOver } from "./RaceGameOver";
+import { RaceGhost } from "./RaceGhost";
 import { RaceHud } from "./RaceHud";
-import { RaceGhost, RaceReady } from "./RaceReady";
 import { raceTextSetting } from "./raceTextSetting";
 import { useRace } from "./useRace";
 import { useRaceSounds } from "./useRaceSounds";
@@ -70,11 +71,7 @@ export function RaceScreen({
         {phase !== "gameOver" && (
           <>
             <RaceHud state={state} secondsLeft={secondsLeft} />
-            <AvalancheScene {...avalanche} still={phase !== "playing"}>
-              {phase === "idle" && (
-                <RaceReady settings={settings} onStart={tip.onStart} />
-              )}
-            </AvalancheScene>
+            <AvalancheScene {...avalanche} still={phase !== "playing"} />
           </>
         )}
         {phase === "idle" ? (
@@ -96,6 +93,9 @@ export function RaceScreen({
             onType={type}
             onEnter={enter}
           />
+        )}
+        {phase === "idle" && (
+          <ReadyLayer onStart={tip.onStart} settings={settings} />
         )}
       </div>
       <KeyboardTip language={tip.language} onDone={tip.close} />

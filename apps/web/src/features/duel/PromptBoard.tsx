@@ -22,7 +22,6 @@ export function PromptBoard({
   pack,
   fuseLit,
   onStart,
-  ready,
   grid,
   promptFrame,
 }: {
@@ -30,8 +29,6 @@ export function PromptBoard({
   pack: PackShell;
   fuseLit: number;
   onStart: () => void;
-  /** Under START on an arcade game's ready screen: its settings. */
-  ready?: ReactNode;
   /** Matching pairs: the tiles, shown under the board's fuse in place of the prompt. */
   grid?: ReactNode;
   /** The minigame's own parts around the prompt (`Minigame.PromptFrame`). */
@@ -47,7 +44,7 @@ export function PromptBoard({
 
   return (
     <div className={`${styles.promptArea} ${onBoard ? styles.boardArea : ""}`}>
-      {phase === "idle" && <ReadyStart onStart={onStart} settings={ready} />}
+      {phase === "idle" && <ReadyStart onStart={onStart} />}
 
       <div className={styles.countdownLive} role="status" aria-live="assertive">
         {phase === "countdown" && (

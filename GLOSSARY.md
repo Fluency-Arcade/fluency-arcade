@@ -9,7 +9,7 @@ One game from START to game over, made of rounds against a single rival.
 _Avoid_: Match, session
 
 **Ready screen**:
-The board before the first round: hearts and score are shown, the prompt is hidden, START sits in the middle with the game's **settings chips** under it, and the game's answer row shows greyed out and disabled (Avalanche run's text as grey word blocks), with no description. Shown when a game is opened from the ARCADE page; play again after game over skips it. A practice duel or the daily challenge shows START alone.
+The board before the first round: hearts and score are shown, the prompt is hidden, START sits with the game's **settings chips** under it (in an arcade game, in one spot a fifth of the way down the scene, the same in all four games, #859), and the game's answer row shows greyed out and disabled (Avalanche run's text as grey word blocks), with no description. Shown when a game is opened from the ARCADE page; play again after game over skips it. A practice duel or the daily challenge shows START alone.
 _Avoid_: Lobby, start screen
 
 **Countdown**:
@@ -107,7 +107,10 @@ _Avoid_: Answer mode, input mode
 Dance-off's setting chip for WORDS (#839), remembered in this browser: the target language (what was said, a first visit's) or the base language (what it means), named by the pack's languages (KOREAN, ENGLISH). In the base language, any meaning of a word said the same is right, matched as Word Strike matches meanings, and PICK's four are meanings. SENTENCES are always answered in the target language.
 
 **Settings chips**:
-A game's settings as pixel chips under START on its ready screen (round 64 look E): each shows its icon, value and a dot per step; a tap or its number key steps it on, round from the last value to the first. Wordbies has DIFFICULTY, direction, ANSWER BY and WORDS FROM; Avalanche run DIFFICULTY, WORDS or SENTENCES and WORDS FROM; Dance-off DIFFICULTY, WORDS or SENTENCES, ANSWER BY, ANSWER IN (with WORDS) and WORDS FROM; Ticket office ANSWER BY. WORDS FROM is an account's only. Last comes ?, which opens HOW TO PLAY: the game's steps and rules, and FIND MY LEVEL for an account.
+The row under START on an arcade game's ready screen (round 65 option A, #859): the DIFFICULTY chip (key 1), which a tap steps from EASY to NORMAL to HARD and round, as wide as its widest value; SETTINGS (key 2), which opens the game's **SETTINGS pop-up**; and ?, which opens HOW TO PLAY: the game's steps and rules, and FIND MY LEVEL for an account. Ticket office has no difficulty: SETTINGS (key 1) and ?. Nothing in the row changes size as the settings change. On a desktop START and each chip carry their key on a small ink tag. The phone app still shows every setting as its own chip (until #881).
+
+**SETTINGS pop-up**:
+An arcade game's settings other than its difficulty, in a dialog opened from SETTINGS on its ready screen (#859): one row per setting, each with every value in place and the chosen one gold. Wordbies has direction, ANSWER BY and WORDS FROM; Avalanche run WORDS or SENTENCES and WORDS FROM; Dance-off WORDS or SENTENCES (where the pack has its sentences), ANSWER BY, ANSWER IN and WORDS FROM; Ticket office ANSWER BY. WORDS FROM is an account's only. A value that doesn't apply stays in place, greyed, with a short note (BUILD with WORDS; ANSWER IN with SENTENCES), so the pop-up keeps its height. Settings apply as they're chosen; 1–4 step the rows, ← → pick in a row, Escape or DONE closes.
 _Avoid_: Settings dialog, options
 
 **Wordbies**:

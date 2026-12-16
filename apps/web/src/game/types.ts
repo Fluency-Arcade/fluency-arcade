@@ -43,10 +43,6 @@ export interface PlayAreaProps {
   onSubmit: (answer: string) => void;
   /** Listening: the round's word has been said once, so its fuse starts. */
   onSpoken: () => void;
-  /** An arcade game's ready screen, drawn in its scene: START pressed. */
-  onStart: () => void;
-  /** An arcade game's ready screen: its settings under START (`ReadyChips`); none in a practice duel or the daily challenge. */
-  ready?: ReactNode;
 }
 
 /** Props for an arcade game's result at game over. */

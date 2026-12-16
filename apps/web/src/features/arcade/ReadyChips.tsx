@@ -7,109 +7,131 @@ import { keyOwnedElsewhere, numberKey } from "@/lib/keys";
 
 import { Button } from "../../components/ui/Button";
 import { Dialog } from "../../components/ui/Dialog";
-import type { Chip, ChipIcon } from "./useChips";
+import { KeyTag } from "../duel/ReadyStart";
+import { SettingsDialog } from "./SettingsDialog";
+import type { DifficultyChip, GameSetting } from "./useChips";
 
 import c from "./chips.module.css";
 
-const ICON = {
-  bars: c.iconBars,
-  text: c.iconText,
-  book: c.iconBook,
-  swap: c.iconSwap,
-  pick: c.iconPick,
-  say: c.iconSay,
-} satisfies Record<ChipIcon, string>;
-
 /**
- * A game's settings on its ready screen (#823, round 64 look E, boards
- * Ar64E*): under START, one chip per setting showing its value and dots
- * for where it sits, which a tap or its number key (1, 2, 3) steps on,
- * then ? for HOW TO PLAY (`howTo`, in a Dialog), and a line saying so.
- * A game with nothing to set would have only ?.
+ * A game's row under START (#859, round 65 option A, boards Rd65AU*): the
+ * difficulty chip (key 1), which a tap steps, SETTINGS (the next key), which
+ * opens the game's other settings in a pop-up, and ? for HOW TO PLAY
+ * (`howTo`). Nothing in the row changes size as the settings change: the
+ * difficulty chip is as wide as its widest value.
  */
 export function ReadyChips({
-  chips,
+  difficulty,
+  settings,
   howTo,
 }: {
-  chips: readonly Chip[];
+  /** Null for Ticket office, which has none. */
+  difficulty: DifficultyChip | null;
+  settings: readonly GameSetting[];
   howTo: ReactNode;
 }) {
   const t = useTranslations();
-  const [open, setOpen] = useState(false);
-  const stepFromEffect = useEffectEvent((n: number) => {
-    chips[n - 1]?.onStep();
+  const [open, setOpen] = useState<"settings" | "howTo" | null>(null);
+  const settingsKey = difficulty ? 2 : 1;
+  const keyFromEffect = useEffectEvent((n: number) => {
+    if (n === settingsKey) {
+      setOpen("settings");
+    } else {
+      difficulty?.onStep();
+    }
   });
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const n = numberKey(e, chips.length);
+      const n = numberKey(e, settingsKey);
 
       if (n === undefined || keyOwnedElsewhere(e)) {
         return;
       }
 
       e.preventDefault();
-      stepFromEffect(n);
+      keyFromEffect(n);
     };
 
     window.addEventListener("keydown", onKey);
 
     return () => window.removeEventListener("keydown", onKey);
-  }, [chips.length]);
+  }, [settingsKey]);
 
   return (
     <>
       <div className={c.chips} role="group" aria-label={t("readyChips.label")}>
-        {chips.map((chip) => (
-          <Button
-            key={chip.label}
-            className={c.chip}
-            aria-label={t("readyChips.chipAria", {
-              label: chip.label,
-              value: chip.value,
-            })}
-            onClick={chip.onStep}
-          >
-            <i className={`${c.icon} ${ICON[chip.icon]}`} aria-hidden="true" />
-            <span className={c.value}>
-              {chip.value}
-              <span className={c.dots} aria-hidden="true">
-                {Array.from({ length: chip.of }, (_, i) => (
-                  <b key={i} className={i === chip.at ? c.on : undefined} />
-                ))}
-              </span>
-            </span>
-          </Button>
-        ))}
+        {difficulty && <Difficulty chip={difficulty} />}
+        <Button
+          className={c.chip}
+          aria-haspopup="dialog"
+          aria-keyshortcuts={String(settingsKey)}
+          onClick={() => setOpen("settings")}
+        >
+          <KeyTag name={String(settingsKey)} />
+          <i className={`${c.icon} ${c.iconSettings}`} aria-hidden="true" />
+          <span className={c.value}>{t("readyChips.settings")}</span>
+        </Button>
         <Button
           className={`${c.chip} ${c.help}`}
           aria-label={t("readyChips.howToAria")}
           aria-haspopup="dialog"
-          onClick={() => setOpen(true)}
+          onClick={() => setOpen("howTo")}
         >
           <i className={`${c.icon} ${c.iconHelp}`} aria-hidden="true" />
         </Button>
       </div>
-      <span className={`${c.hint} ${chips.length > 0 ? "" : c.keysOnly}`}>
-        <span className={c.keysHint}>
-          {chips.length > 0
-            ? t("readyChips.hint", { n: chips.length })
-            : t("pressEnter")}
-        </span>
-        {chips.length > 0 && (
-          <span className={c.touchHint}>{t("readyChips.hintTouch")}</span>
-        )}
-      </span>
-      {open && (
+      {open === "settings" && (
+        <SettingsDialog settings={settings} onClose={() => setOpen(null)} />
+      )}
+      {open === "howTo" && (
         <Dialog
           title={t("title.howTo")}
           closeLabel={t("title.close")}
-          onClose={() => setOpen(false)}
+          onClose={() => setOpen(null)}
           className={c.howToDialog}
         >
           {howTo}
         </Dialog>
       )}
     </>
+  );
+}
+
+/**
+ * The difficulty chip: every value in one grid cell, only the chosen one
+ * visible, so the chip keeps the widest one's width (CSS only), with dots
+ * for where it sits.
+ */
+function Difficulty({ chip }: { chip: DifficultyChip }) {
+  const t = useTranslations();
+
+  return (
+    <Button
+      className={c.chip}
+      aria-label={t("readyChips.chipAria", {
+        label: chip.label,
+        value: chip.names[chip.at] ?? "",
+      })}
+      aria-keyshortcuts="1"
+      onClick={chip.onStep}
+    >
+      <KeyTag name="1" />
+      <i className={`${c.icon} ${c.iconBars}`} aria-hidden="true" />
+      <span className={c.value}>
+        <span className={c.stack}>
+          {chip.names.map((name, i) => (
+            <span key={name} className={i === chip.at ? undefined : c.off}>
+              {name}
+            </span>
+          ))}
+        </span>
+        <span className={c.dots} aria-hidden="true">
+          {chip.names.map((name, i) => (
+            <b key={name} className={i === chip.at ? c.on : undefined} />
+          ))}
+        </span>
+      </span>
+    </Button>
   );
 }

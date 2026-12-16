@@ -1,30 +1,4 @@
-"use client";
-
-import type { ReactNode } from "react";
-
-import { ReadyStart } from "@/features/duel/ReadyStart";
-
-import g from "../../../features/duel/game.module.css";
 import r from "./race.module.css";
-
-/** Before START (board Ar64W1ReadyAvalancheDesk): START over the slope, with the game's settings under it. */
-export function RaceReady({
-  settings,
-  onStart,
-}: {
-  settings: ReactNode;
-  onStart: () => void;
-}) {
-  return (
-    <div className={r.ready}>
-      <ReadyStart
-        onStart={onStart}
-        hintClassName={g.sceneHint}
-        settings={settings}
-      />
-    </div>
-  );
-}
 
 /** The widths of the grey word blocks, in characters: a run's text before START, unreadable (way 1, ghost controls). */
 const GHOST_WORDS = [7, 2, 10, 2, 7, 6, 2, 3, 2, 5, 2, 4, 11, 2, 6];
