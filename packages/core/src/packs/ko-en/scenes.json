@@ -104,8 +104,7 @@
           {
             "text": "우유하고",
             "base": "milk and",
-            "grammar": "grammar.and-particle",
-            "note": "하고 is the everyday spoken “and” between nouns"
+                        "note": "하고 is the everyday spoken “and” between nouns"
           },
           { "text": "설탕", "base": "sugar" },
           {
@@ -949,8 +948,7 @@
           {
             "text": "하나하고",
             "base": "one, and",
-            "grammar": "grammar.and-particle",
-            "note": "하고 is the everyday spoken “and” between nouns"
+                        "note": "하고 is the everyday spoken “and” between nouns"
           },
           {
             "text": "김치찌개",
@@ -1043,7 +1041,7 @@
           {
             "text": "드세요",
             "base": "please eat",
-            "note": "드시다, the polite “eat”, + -세요"
+            "note": "드시다, the polite “eat”, in its polite ask 드세요"
           }
         ]
       },
