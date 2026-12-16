@@ -16,7 +16,7 @@ import { ListeningPlayArea } from "./ListeningPlayArea";
 
 import styles from "./listening.module.css";
 
-/** The sample word as the player types it, in an open box like the duel's. */
+/** The sample word as the answer, on a tile that fits typing, picking and building it alike. */
 function SampleBox({ pack, className }: ShowcaseProps & { className: string }) {
   const { prompt } = sampleTypedListeningRound(pack);
 
@@ -45,7 +45,7 @@ function ListeningHowTo(props: ShowcaseProps) {
       <HowToStep
         n={2}
         text={t("minigameInfo.listening.steps.1")}
-        visual={<SampleBox {...props} className={styles.stepBox} />}
+        visual={<SampleBox {...props} className={styles.stepTile} />}
       />
       <HowToStep
         n={3}
