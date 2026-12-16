@@ -21,8 +21,8 @@ export function RaceChips() {
         useDifficultyChip("typing-race"),
         textChip(t, t("race.textLabel"), raceText, setRaceText),
       ]}
-      steps={STEP_INDEXES.map((i) => t(`minigameInfo.typing-race.steps.${i}`))}
-      rules={[t("minigameInfo.typing-race.rule")]}
+      steps={STEP_INDEXES.map((i) => t(`race.appSteps.${i}`))}
+      rules={[t("race.appRule")]}
     />
   );
 }
