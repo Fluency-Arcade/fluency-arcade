@@ -1,7 +1,4 @@
-import {
-  PRACTICE_MIN_MISSED,
-  SETTING_KEYS,
-} from "@fluency-arcade/core/config/game";
+import { PRACTICE_MIN_MISSED } from "@fluency-arcade/core/config/game";
 import { en } from "@fluency-arcade/core/i18n/en";
 import { expect, type Page } from "@playwright/test";
 
@@ -194,16 +191,12 @@ test("the Wordbook's PRACTISE N DUE opens study mode with DUE's exercise list", 
     { daysAgo: 1, rounds: missed.map((w) => wrong(w)) },
   ]);
   await openWordbook(page);
-  // DUE's cards are English → target: study mode is set that way.
-  await page.evaluate(
-    ([key, value]) => {
-      localStorage.setItem(key, value);
-    },
-    [SETTING_KEYS.studyDirection, "toTarget"],
-  );
   await duePractise(page, missed.length).click();
 
-  await expect(page).toHaveURL("/study?deck=due");
+  // In the way PRACTISE counted (English → target), not study mode's first one.
+  await expect(
+    page.getByRole("switch", { name: en.directionSwitch }),
+  ).toHaveAttribute("aria-checked", "false");
   await expect(
     chooser(page).getByRole("radio", { name: "FLASHCARDS" }),
   ).toBeFocused();
