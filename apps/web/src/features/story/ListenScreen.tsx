@@ -1,10 +1,11 @@
 "use client";
 
+import type { BreakdownGrammar } from "@fluency-arcade/core/features/story/scenes";
 import { langText } from "@fluency-arcade/core/game/types";
 import type { LanguageInfo, Scene } from "@fluency-arcade/core/packs/types";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { useEffect } from "react";
+import { useEffect, useId, useState } from "react";
 
 import { ChevronIcon } from "../../components/icons/ChevronIcon";
 import { SpeakerIcon } from "../../components/icons/SpeakerIcon";
@@ -16,6 +17,7 @@ import { Stik } from "../coach/Stik.tsx";
 import { NamePlate } from "../duel/NamePlate";
 import { useChosenPack } from "../language/ChosenPack";
 import { SoundButton } from "../sound/SoundButton";
+import { LineBreakdown } from "./LineBreakdown";
 import { LineSquares } from "./LineSquares";
 import { ArrowIcon, PauseGlyph } from "./StoryGlyphs";
 import { markStep } from "./storySettings";
@@ -29,9 +31,16 @@ import s from "./listen.module.css";
  * LISTEN (board St57BListen): the scene said one line at a time, the line
  * big in the target language with its English under it and the line before
  * it small above, a square per line, and PAUSE, REPLAY, PREVIOUS and NEXT.
- * The last line ends on the way back to the scene's page.
+ * The last line ends on the way back to the scene's page. `grammar` holds
+ * the pack's grammar points the scene's breakdowns name (#783).
  */
-export function ListenScreen({ scene }: { scene: Scene }) {
+export function ListenScreen({
+  scene,
+  grammar,
+}: {
+  scene: Scene;
+  grammar: BreakdownGrammar[];
+}) {
   const t = useTranslations();
   const shell = useChosenPack();
   const { target } = shell.meta;
@@ -71,7 +80,12 @@ export function ListenScreen({ scene }: { scene: Scene }) {
               total: scene.lines.length,
             })}
           />
-          <ListenThread scene={scene} target={target} listen={listen} />
+          <ListenThread
+            scene={scene}
+            grammar={grammar}
+            target={target}
+            listen={listen}
+          />
           <ListenNav scene={scene} listen={listen} />
         </div>
       </main>
@@ -81,38 +95,61 @@ export function ListenScreen({ scene }: { scene: Scene }) {
 
 type Listen = ReturnType<typeof useSceneListen>;
 
-/** The line before (small), the speaker, the line and its English, REPLAY and PAUSE. */
+/**
+ * The line before (small), the speaker, the line and its English, the
+ * BREAKDOWN fold, and REPLAY, PAUSE and BREAKDOWN. The fold starts closed
+ * and stays as the player left it from line to line; it takes the room
+ * between the English and the buttons whether open or not, so nothing moves.
+ */
 function ListenThread({
   scene,
+  grammar,
   target,
   listen,
 }: {
   scene: Scene;
+  grammar: BreakdownGrammar[];
   target: LanguageInfo;
   listen: Listen;
 }) {
   const t = useTranslations();
+  const [open, setOpen] = useState(false);
+  const foldId = useId();
   const line = scene.lines[listen.index];
   const said = langText(target, line.target);
   const before = scene.lines.at(listen.index - 1);
 
   return (
-    <div className={s.thread} aria-live="polite">
-      {listen.index > 0 && before && (
-        <p className={l.before}>
-          <span className={l.label}>
-            {t(`story.speakers.${before.speaker}`)} ·{" "}
-          </span>
-          <LangSpan t={langText(target, before.target)} /> · {before.base}
+    <div className={s.thread}>
+      <div className={s.said} aria-live="polite">
+        <p className={`${l.before} ${s.before}`}>
+          {listen.index > 0 && before && (
+            <>
+              <span className={l.label}>
+                {t(`story.speakers.${before.speaker}`)} ·{" "}
+              </span>
+              <LangSpan t={langText(target, before.target)} /> · {before.base}
+            </>
+          )}
         </p>
-      )}
-      <span className={`${l.chip} ${l[line.speaker]}`}>
-        {t(`story.speakers.${line.speaker}`)}
-      </span>
-      <p className={s.line} style={wordBreakStyle(said)}>
-        <LangSpan t={said} />
-      </p>
-      <p className={s.base}>{line.base}</p>
+        <span className={`${l.chip} ${l[line.speaker]}`}>
+          {t(`story.speakers.${line.speaker}`)}
+        </span>
+        <p className={s.line} style={wordBreakStyle(said)}>
+          <LangSpan t={said} />
+        </p>
+        <p className={s.base}>{line.base}</p>
+      </div>
+      <div id={foldId} className={s.fold}>
+        {open && (
+          <LineBreakdown
+            key={listen.index}
+            line={line}
+            grammar={grammar}
+            target={target}
+          />
+        )}
+      </div>
       <div className={s.controls}>
         <Button variant="primary" className={s.replay} onClick={listen.replay}>
           <SpeakerIcon on className={s.replayIcon} />
@@ -125,6 +162,17 @@ function ListenThread({
           onClick={listen.toggle}
         >
           <PauseGlyph playing={listen.playing} />
+        </Button>
+        <Button
+          variant="outlined"
+          className={s.breakdownToggle}
+          aria-expanded={open}
+          aria-controls={foldId}
+          onClick={() => {
+            setOpen(!open);
+          }}
+        >
+          {t("story.breakdown")}
         </Button>
       </div>
     </div>
