@@ -77,6 +77,25 @@ export function breakdownGrammar(
   );
 }
 
+/** A part of a line's breakdown with the grammar point it names, or `null` for none (or one the list lacks). */
+export type BreakdownPartView = SceneLine["breakdown"][number] & {
+  point: BreakdownGrammar | null;
+};
+
+/**
+ * A line's breakdown as LISTEN's BREAKDOWN shows it, in both apps (#783,
+ * #877): its parts in order, each with its grammar point from `grammar`.
+ */
+export function breakdownParts(
+  line: SceneLine,
+  grammar: readonly BreakdownGrammar[],
+): BreakdownPartView[] {
+  return line.breakdown.map((part) => ({
+    ...part,
+    point: grammar.find((g) => g.id === part.grammar) ?? null,
+  }));
+}
+
 /** The lines the player plays, in order. */
 export const youLines = (scene: Scene): SceneLine[] =>
   scene.lines.filter((l) => l.speaker === "you");
