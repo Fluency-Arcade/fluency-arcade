@@ -799,14 +799,50 @@ button.say:hover:not([aria-disabled="true"]) {
     left: 0;
   }
 
+  /* The ticket spans the strip, its digit boxes at least 44px wide (round 66, Ar66AFourPhone). */
   .strip {
-    --t: calc(0.72 * var(--s));
+    --t: calc(0.8 * var(--s));
 
-    padding-inline: 4px;
+    padding-inline: 10px;
+  }
+
+  .ticketSpot {
+    flex: 1;
+  }
+
+  .ticket {
+    width: 100%;
+  }
+
+  .ticketBody {
+    flex: 1;
+    align-items: center;
+    padding-inline: 8px;
+  }
+
+  .ticketAsk {
+    align-self: flex-start;
+  }
+
+  .barcode {
+    width: 24px;
+    margin-inline-end: 8px;
+  }
+
+  .stub {
+    padding-inline: 8px;
+  }
+
+  .pickGroup {
+    align-self: stretch;
   }
 
   .picks {
     min-width: 0;
+  }
+
+  .picks button {
+    min-height: 48px;
   }
 }
 

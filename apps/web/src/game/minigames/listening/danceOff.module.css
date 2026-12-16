@@ -541,14 +541,19 @@
 
 /* ---------- Smaller screens ---------- */
 
-/* Phones: REPLAY and SLOWER stack their icon over the label, and the board's sizes are plain px. */
+/* Phones: REPLAY and SLOWER in a compact row of their own above a full-width answer (round 66, option A, boards Ar66A*Phone), and the board's sizes are plain px. ENTER hides on phones, so the box spans the row. */
 @media (width < 600px) {
   /* The strip ends under the note, as the board's does; the floor gives way first on a short screen (the keyboard open), down to half its height. */
   .floor {
     --strip-pad: 10px;
 
     flex: 1 1 auto;
-    grid-template-rows: minmax(120px, 1fr) auto auto;
+    grid-template:
+      "scene scene scene scene scene scene" minmax(120px, 1fr)
+      ". replay slower . . ." auto
+      ". field field field field ." auto
+      ". note note note note ." auto
+      / var(--strip-pad) auto auto minmax(0, 1fr) auto var(--strip-pad);
     column-gap: 8px;
     padding-block-end: 10px;
     container-type: normal;
@@ -603,12 +608,17 @@
 
   .replay,
   .slower {
-    flex-direction: column;
-    gap: 2px;
-    min-height: 52px;
-    padding: 0 8px;
-    margin-block-start: 12px;
-    font-size: 12px;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 12px;
+    margin-block-start: 10px;
+    font-size: 13px;
+  }
+
+  /* No voice: the written prompt takes the whole row. */
+  .voiceless {
+    grid-column: 2 / -2;
+    max-width: none;
   }
 
   .speaker {
@@ -617,17 +627,24 @@
   }
 
   .field {
-    margin-block-start: 12px;
+    margin-block-start: 14px;
   }
 
   .field .input {
     min-height: 52px;
     padding: 0 10px;
-    font-size: 19px;
+    font-size: 20px;
   }
 
+  /* PICK: two by two across the full width. */
   .picks {
-    margin-block-start: 12px;
+    grid-column: field;
+    margin-block-start: 10px;
+  }
+
+  .picks button {
+    min-height: 52px;
+    font-size: calc(20px * var(--fit, 1));
   }
 
   .check {
@@ -647,10 +664,25 @@
       / var(--strip-pad) auto auto minmax(0, 1fr) auto var(--strip-pad);
   }
 
+  .floorBuild .field,
+  .floorBuild .enter {
+    margin-block-start: 10px;
+  }
+
+  .floorBuild .enter {
+    min-height: 44px;
+  }
+
+  /* The tiles wrap across the full width, UNDO with them. */
   .tiles {
-    gap: 6px;
+    flex-wrap: wrap;
+    gap: 8px;
     min-height: 48px;
     margin-block-start: 8px;
+  }
+
+  .tiles button {
+    min-height: 44px;
   }
 
   .note {

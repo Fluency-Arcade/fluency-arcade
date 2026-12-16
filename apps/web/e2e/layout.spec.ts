@@ -222,6 +222,37 @@ test("Typing race's text fits above the phone keyboard", async ({ page }) => {
   );
 });
 
+test("Dance-off's answer box spans the row under REPLAY and SLOWER, above the phone keyboard", async ({
+  page,
+}) => {
+  // PACK's one-time keyboard tip already seen, so START goes straight to play.
+  await page.addInitScript(() => {
+    localStorage.setItem("keyboardTip.ko", "1");
+  });
+  await page.goto("/play?game=listening");
+  await page.getByRole("button", { name: en.start }).click();
+  const box = page.getByRole("textbox", { name: en.listening.answerLabel });
+  const slower = page.getByRole("button", { name: en.listening.slowerAria });
+
+  await expect(box).toBeEditable();
+
+  // REPLAY and SLOWER have a row of their own, so the box keeps the row's width.
+  const boxAt = await box.boundingBox();
+  const slowerAt = await slower.boundingBox();
+  const width = page.viewportSize()?.width ?? 0;
+
+  expect(boxAt).not.toBeNull();
+  expect(slowerAt).not.toBeNull();
+
+  if (boxAt && slowerAt) {
+    expect(boxAt.y).toBeGreaterThanOrEqual(slowerAt.y + slowerAt.height);
+    expect(boxAt.width).toBeGreaterThan(width * 0.8);
+  }
+
+  await moveViewport(page, KEYBOARD_UP);
+  await expectAboveKeyboard(page, box);
+});
+
 /** The lines a piece of text is laid out on, from its line boxes' tops. */
 const textLines = (page: Page, selector: string) =>
   page.locator(selector).evaluate((el) => {
