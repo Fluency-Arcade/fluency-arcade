@@ -4,7 +4,7 @@ Each item in a language pack has a **tier** from 1 (easiest) to 3 (hardest), set
 
 A right answer is worth `pointsPerHit × tier`, so 10, 20 or 30 points before the combo multiplier. There is still one best score per pack and minigame, not one per difficulty: a harder duel scores more because it asks harder items, which rewards picking Hard without splitting bests.
 
-Difficulty does not change the fuse; the fuse still shortens only by stage (a Gauntlet run, which has no difficulty setting, shortens it by its ladder instead, #356).
+Before #858, difficulty did not change the fuse; the fuse shortened only by stage (a Gauntlet run, which has no difficulty setting, shortens it by its ladder instead, #356).
 
 Since #858, difficulty sets time as well as words in the arcade games (Wordbies, Dance-off, Avalanche run), the same way in each: Easy gets 1.35× Normal's time and Hard 0.75×, on the start, the per-stage step and the floor alike (`DIFFICULTY_TIME`). Dance-off's round time also depends on what is answered (`DANCE_FUSE`), and Avalanche run's pace for an account with a best is 70%, 85% or 100% of it. Ticket office and the games with no difficulty switch keep Normal's time.
 
