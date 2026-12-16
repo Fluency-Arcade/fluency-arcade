@@ -579,10 +579,6 @@
     transform: translateX(-50%);
   }
 
-  .field input {
-    min-height: 52px;
-  }
-
   .picks button {
     min-height: 52px;
   }
