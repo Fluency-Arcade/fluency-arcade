@@ -117,7 +117,7 @@
 /* The page draws its hidden input's focus corners just inside its edges, as
    it fills the board's width (#872). Beats data-focus-field's 0px. */
 .page[data-focus-field] {
-  --focus-border: -14px;
+  --focus-border: calc(-14px * var(--s));
 }
 
 /* The input that owns the keyboard: hidden like .srOnly, but with a real
