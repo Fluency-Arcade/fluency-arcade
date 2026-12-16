@@ -7981,6 +7981,7 @@
     "id": "s-il-vous-plaît.please",
     "kind": "word",
     "target": "s'il vous plaît",
+    "targetAlt": ["s'il te plaît"],
     "base": [
       "please"
     ],

@@ -11,6 +11,10 @@
         "base": "Hello! Here’s the menu.",
         "items": [
           {
+            "id": "bonjour.hello",
+            "form": "Bonjour"
+          },
+          {
             "id": "la-carte.card",
             "form": "carte"
           }
@@ -65,39 +69,48 @@
       },
       {
         "speaker": "staff",
-        "target": "Un café chaud ?",
-        "base": "A hot coffee?",
+        "target": "Chaud ou glacé, le café ?",
+        "base": "Hot or iced coffee?",
         "items": [
+          {
+            "id": "chaud.hot",
+            "form": "Chaud"
+          },
+          {
+            "id": "glacé.iced"
+          },
           {
             "id": "le-café.coffee",
             "form": "café"
-          },
-          {
-            "id": "chaud.hot",
-            "form": "chaud"
           }
         ],
         "breakdown": [
           {
-            "text": "Un café",
-            "base": "a coffee",
-            "grammar": "grammar.indefinite-article"
+            "text": "Chaud",
+            "base": "hot"
           },
           {
-            "text": "chaud",
-            "base": "hot",
-            "note": "Adjectives usually follow the noun"
+            "text": "ou",
+            "base": "or"
+          },
+          {
+            "text": "glacé",
+            "base": "iced"
+          },
+          {
+            "text": "le café",
+            "base": "the coffee",
+            "grammar": "grammar.definite-article",
+            "note": "Named at the end, as speech often does"
           }
         ]
       },
       {
         "speaker": "you",
-        "target": "Non, un café glacé, s'il vous plaît.",
-        "base": "No, an iced coffee, please.",
+        "target": "Un café glacé, s'il vous plaît.",
+        "base": "An iced coffee, please.",
         "accepted": [
-          "Non, un café glacé s'il vous plaît.",
-          "Non un café glacé, s'il vous plaît.",
-          "Non un café glacé s'il vous plaît."
+          "Un café glacé s'il vous plaît."
         ],
         "items": [
           {
@@ -115,17 +128,14 @@
         ],
         "breakdown": [
           {
-            "text": "Non",
-            "base": "no"
-          },
-          {
-            "text": "un café",
+            "text": "Un café",
             "base": "a coffee",
             "grammar": "grammar.indefinite-article"
           },
           {
             "text": "glacé",
-            "base": "iced"
+            "base": "iced",
+            "note": "Adjectives usually follow the noun"
           },
           {
             "text": "s'il vous plaît",
@@ -178,6 +188,10 @@
           "Juste un peu de lait. Et un croissant aussi s'il vous plaît."
         ],
         "items": [
+          {
+            "id": "juste.fair",
+            "form": "Juste"
+          },
           {
             "id": "peu.little",
             "form": "peu"
@@ -279,7 +293,8 @@
         "target": "Par carte. Merci beaucoup !",
         "base": "By card. Thank you very much!",
         "accepted": [
-          "Par carte, merci beaucoup !"
+          "Par carte, merci beaucoup !",
+          "Par carte merci beaucoup !"
         ],
         "items": [
           {
@@ -289,6 +304,9 @@
           {
             "id": "merci.thank-you",
             "form": "Merci"
+          },
+          {
+            "id": "beaucoup.a-lot"
           }
         ],
         "breakdown": [
@@ -375,6 +393,14 @@
           {
             "id": "la-place.place",
             "form": "place"
+          },
+          {
+            "id": "être.to-be",
+            "form": "est"
+          },
+          {
+            "id": "là.there",
+            "form": "là-bas"
           }
         ],
         "breakdown": [
@@ -399,6 +425,10 @@
         "target": "Où sont les toilettes ?",
         "base": "Where are the toilets?",
         "items": [
+          {
+            "id": "être.to-be",
+            "form": "sont"
+          },
           {
             "id": "les-toilettes.toilet",
             "form": "les toilettes"
@@ -430,6 +460,10 @@
           {
             "id": "les-toilettes.toilet",
             "form": "Les toilettes"
+          },
+          {
+            "id": "être.to-be",
+            "form": "sont"
           },
           {
             "id": "le-fond.bottom",
@@ -582,8 +616,16 @@
         "base": "Hello! The apples are very good.",
         "items": [
           {
+            "id": "bonjour.hello",
+            "form": "Bonjour"
+          },
+          {
             "id": "la-pomme.apple",
             "form": "pommes"
+          },
+          {
+            "id": "être.to-be",
+            "form": "sont"
           },
           {
             "id": "très.very",
@@ -628,9 +670,14 @@
         "accepted": [
           "C'est combien ces pommes ?",
           "Combien coûtent ces pommes ?",
-          "Elles coûtent combien, ces pommes ?"
+          "Elles coûtent combien, ces pommes ?",
+          "Elles coûtent combien ces pommes ?"
         ],
         "items": [
+          {
+            "id": "être.to-be",
+            "form": "est"
+          },
           {
             "id": "combien.how-much",
             "form": "combien"
@@ -693,6 +740,10 @@
         "base": "That’s a bit expensive. Can you give me a better price?",
         "items": [
           {
+            "id": "être.to-be",
+            "form": "est"
+          },
+          {
             "id": "peu.little",
             "form": "peu"
           },
@@ -744,6 +795,10 @@
         "target": "D'accord. Je vous en donne quatre.",
         "base": "All right. I’ll give you four.",
         "items": [
+          {
+            "id": "l'accord.agreement",
+            "form": "accord"
+          },
           {
             "id": "donner.to-give",
             "form": "donne"
@@ -810,6 +865,10 @@
         "base": "Very good. That’s five euros altogether.",
         "items": [
           {
+            "id": "très.very",
+            "form": "Très"
+          },
+          {
             "id": "faire.to-do",
             "form": "fait"
           },
@@ -843,16 +902,17 @@
       },
       {
         "speaker": "you",
-        "target": "Voilà l'argent. Merci, au revoir !",
-        "base": "Here’s the money. Thank you, goodbye!",
+        "target": "Voilà cinq euros. Merci, au revoir !",
+        "base": "Here’s five euros. Thank you, goodbye!",
         "accepted": [
-          "Voilà l'argent. Merci au revoir !",
-          "Voici l'argent. Merci, au revoir !"
+          "Voilà cinq euros. Merci au revoir !",
+          "Voici cinq euros. Merci, au revoir !",
+          "Voici cinq euros. Merci au revoir !"
         ],
         "items": [
           {
-            "id": "l'argent.money",
-            "form": "l'argent"
+            "id": "l'euro.euro",
+            "form": "euros"
           },
           {
             "id": "merci.thank-you",
@@ -865,9 +925,8 @@
             "base": "there you are"
           },
           {
-            "text": "l'argent",
-            "base": "the money",
-            "grammar": "grammar.definite-article"
+            "text": "cinq euros",
+            "base": "five euros"
           },
           {
             "text": "Merci",
@@ -892,6 +951,10 @@
         "target": "Bonjour. Vous allez où ?",
         "base": "Hello. Where are you going?",
         "items": [
+          {
+            "id": "bonjour.hello",
+            "form": "Bonjour"
+          },
           {
             "id": "aller.to-go",
             "form": "allez"
@@ -1008,7 +1071,8 @@
         "accepted": [
           "Il passe quand ce bus ?",
           "Quand est-ce qu'il passe, ce bus ?",
-          "Quand passe ce bus ?"
+          "Quand passe ce bus ?",
+          "Quand est-ce qu'il passe ce bus ?"
         ],
         "items": [
           {
@@ -1154,12 +1218,19 @@
         ],
         "items": [
           {
+            "id": "l'accord.agreement",
+            "form": "accord"
+          },
+          {
             "id": "comprendre.to-understand",
             "form": "comprends"
           },
           {
             "id": "merci.thank-you",
             "form": "Merci"
+          },
+          {
+            "id": "beaucoup.a-lot"
           }
         ],
         "breakdown": [
@@ -1298,6 +1369,10 @@
         ],
         "items": [
           {
+            "id": "aller.to-go",
+            "form": "vais"
+          },
+          {
             "id": "prendre.to-take",
             "form": "prendre"
           },
@@ -1351,12 +1426,20 @@
             "form": "poulet"
           },
           {
+            "id": "être.to-be",
+            "form": "est"
+          },
+          {
             "id": "peu.little",
             "form": "peu"
           },
           {
             "id": "épicé.spicy",
             "form": "épicé"
+          },
+          {
+            "id": "aller.to-go",
+            "form": "va"
           }
         ],
         "breakdown": [
@@ -1443,6 +1526,10 @@
         "base": "Very good. Enjoy your meal!",
         "items": [
           {
+            "id": "très.very",
+            "form": "Très"
+          },
+          {
             "id": "bon.good",
             "form": "Bon"
           },
@@ -1471,6 +1558,10 @@
           "C'était délicieux. L'addition s'il vous plaît."
         ],
         "items": [
+          {
+            "id": "être.to-be",
+            "form": "était"
+          },
           {
             "id": "délicieux.delicious",
             "form": "délicieux"
