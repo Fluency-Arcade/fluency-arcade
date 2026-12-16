@@ -11,11 +11,12 @@ import { AreaHeader } from "@/components/AreaHeader";
 import { LangText } from "@/components/LangText";
 import { Screen } from "@/components/Screen";
 import { Speaker } from "@/features/sound/Speaker";
+import { sayLine } from "@/game/minigames/listening/useSpokenWord";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
 import { storyQuery } from "./storyQueries";
 import { useStorySteps } from "./StoryStepsProvider";
-import { sayLine, useSceneVoices } from "./useSceneListen";
+import { useSceneVoices } from "./useSceneListen";
 
 /**
  * WORDS (board St57BWords, at App · 390): the scene's words, each with its

@@ -17,14 +17,16 @@ export const MARK_COLOR: Record<ChoiceMark, string> = {
 
 /**
  * The picking layout the choice minigames share: the round's options side by
- * side (two by two when there are four), picked by a tap.
+ * side (two by two when there are four), or one per row in a `column` (the
+ * daily quiz's), picked by a tap.
  */
 export function ChoiceControls({
   round,
   phase,
   outcome,
   onSubmit,
-}: ControlsProps) {
+  column = false,
+}: ControlsProps & { column?: boolean }) {
   const live = phase === "playing";
   // Before the first round the choices stay blank so they don't give the sample away.
   const waiting = phase === "idle" || phase === "countdown";
@@ -47,6 +49,7 @@ export function ChoiceControls({
             style={({ pressed }) => [
               styles.choice,
               options.length === 4 && styles.oneOfFour,
+              column && styles.oneRow,
               mark && { backgroundColor: MARK_COLOR[mark] },
               pressed && styles.pressed,
             ]}
@@ -81,6 +84,7 @@ const styles = StyleSheet.create({
   },
   // Two to a row: wider than a third of it, so the third option wraps.
   oneOfFour: { flexBasis: "40%" },
+  oneRow: { flexBasis: "100%", minHeight: 48 },
   pressed: { transform: [{ translateX: 2 }, { translateY: 2 }] },
   text: { fontSize: 24, color: colors.ink, textAlign: "center" },
 });

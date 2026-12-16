@@ -7,6 +7,7 @@ import type { LanguageInfo } from "@fluency-arcade/core/packs/types";
 import * as Speech from "expo-speech";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 
+import type { DeviceVoice } from "./deviceVoice";
 import { useDeviceVoices } from "./useDeviceVoices";
 
 /** Stops any saying. */
@@ -16,6 +17,23 @@ export async function stopSpeech() {
   } catch {
     // Nothing was being said, or the device has no speech: nothing to stop.
   }
+}
+
+/** Says `text` in the voice (the device's own speech), cutting off any saying still going; `onEnd` runs once it is said, or cut off. */
+export function sayLine(
+  text: string,
+  lang: string,
+  voice: DeviceVoice | null,
+  onEnd: () => void,
+): void {
+  void stopSpeech();
+  Speech.speak(text, {
+    language: voice?.lang ?? lang,
+    voice: voice?.identifier,
+    onDone: onEnd,
+    onStopped: onEnd,
+    onError: onEnd,
+  });
 }
 
 /**

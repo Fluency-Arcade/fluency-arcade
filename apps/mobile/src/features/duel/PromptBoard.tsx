@@ -15,7 +15,8 @@ import { FuseBar } from "./FuseBar";
 /**
  * The middle of the board: START on the ready screen (over `ready`, when
  * given), then the countdown, then the prompt, its fuse and the feedback
- * band over it.
+ * band over it. A daily challenge's round has its PHRASE or WORD tag over
+ * the prompt, and `beside` next to it (the daily quiz's speaker).
  */
 export function PromptBoard({
   state,
@@ -23,6 +24,7 @@ export function PromptBoard({
   fuseLit,
   onStart,
   ready,
+  beside,
 }: {
   state: DuelState;
   pack: PackShell;
@@ -30,6 +32,7 @@ export function PromptBoard({
   onStart: () => void;
   /** Under START on the ready screen: an arcade game's settings chips. */
   ready?: ReactNode;
+  beside?: ReactNode;
 }) {
   const t = useTranslations();
   const { phase, count } = state;
@@ -51,7 +54,7 @@ export function PromptBoard({
       {phase === "countdown" && <Countdown count={count} />}
       {fuseActive && (
         <>
-          <RoundPrompt state={state} />
+          <RoundPrompt state={state} beside={beside} />
           <FuseBar lit={fuseLit} />
         </>
       )}
@@ -61,11 +64,27 @@ export function PromptBoard({
 }
 
 /** The round's prompt, coloured by whose heart broke, with its gap and its translation. */
-function RoundPrompt({ state }: { state: DuelState }) {
+function RoundPrompt({
+  state,
+  beside,
+}: {
+  state: DuelState;
+  beside?: ReactNode;
+}) {
+  const t = useTranslations();
   const { round, outcome } = state;
   const hit = outcome?.loser === "rival";
   const lost = outcome?.loser === "you";
   const tone = hit ? styles.hit : lost ? styles.miss : null;
+  const prompt = (
+    <LangText
+      t={round.prompt}
+      numberOfLines={round.prompt.reading == null ? 2 : 3}
+      adjustsFontSizeToFit
+      minimumFontScale={0.4}
+      style={[styles.prompt, beside != null && styles.besideIt, tone]}
+    />
+  );
 
   return (
     <>
@@ -90,13 +109,19 @@ function RoundPrompt({ state }: { state: DuelState }) {
           {round.gap.after}
         </Text>
       ) : (
-        <LangText
-          t={round.prompt}
-          numberOfLines={round.prompt.reading == null ? 2 : 3}
-          adjustsFontSizeToFit
-          minimumFontScale={0.4}
-          style={[styles.prompt, tone]}
-        />
+        <>
+          {round.itemKind && (
+            <Text style={styles.kind}>{t(`daily.kind.${round.itemKind}`)}</Text>
+          )}
+          {beside == null ? (
+            prompt
+          ) : (
+            <View style={styles.promptRow}>
+              {prompt}
+              {beside}
+            </View>
+          )}
+        </>
       )}
       {round.translation && (
         <LangText t={round.translation} style={styles.translation} />
@@ -127,6 +152,20 @@ const styles = StyleSheet.create({
     fontSize: 40,
     color: colors.ink,
     textAlign: "center",
+  },
+  promptRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    alignSelf: "stretch",
+    gap: 12,
+  },
+  // Beside a speaker the prompt takes what is left of the row.
+  besideIt: { flex: 1 },
+  kind: {
+    fontFamily: fonts.pixel,
+    fontSize: 12,
+    letterSpacing: 2,
+    color: colors.muted,
   },
   sentence: { fontFamily: fonts.words, fontSize: 30, lineHeight: 38 },
   hit: { color: colors.playerInk },
