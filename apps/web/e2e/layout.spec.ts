@@ -241,10 +241,13 @@ test("Dance-off's answer box spans the row under REPLAY and SLOWER, above the ph
   const slowerAt = await slower.boundingBox();
   const width = page.viewportSize()?.width ?? 0;
 
-  expect(boxAt && slowerAt && boxAt.y >= slowerAt.y + slowerAt.height).toBe(
-    true,
-  );
-  expect(boxAt?.width ?? 0).toBeGreaterThan(width * 0.8);
+  expect(boxAt).not.toBeNull();
+  expect(slowerAt).not.toBeNull();
+
+  if (boxAt && slowerAt) {
+    expect(boxAt.y).toBeGreaterThanOrEqual(slowerAt.y + slowerAt.height);
+    expect(boxAt.width).toBeGreaterThan(width * 0.8);
+  }
 
   await moveViewport(page, KEYBOARD_UP);
   await expectAboveKeyboard(page, box);

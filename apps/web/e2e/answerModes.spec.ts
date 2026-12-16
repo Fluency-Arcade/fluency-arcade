@@ -14,6 +14,16 @@ import { lastSaid, numberDigits } from "./fixtures/heard";
  * per game in this browser. Played as a guest in Spanish.
  */
 
+/** A phone-width page, where the answer rows have phone rules of their own (#860). */
+const onPhone = (page: Page) => (page.viewportSize()?.width ?? 0) < 600;
+
+/** How much of the page's width `row` spans. */
+async function widthShare(page: Page, row: Locator) {
+  const box = await row.boundingBox();
+
+  return (box?.width ?? 0) / (page.viewportSize()?.width ?? 1);
+}
+
 /** Waits for a round's four answers on `row`, open to pick. */
 async function live(row: Locator) {
   await expect(row.getByRole("button").first()).toBeEnabled();
@@ -155,6 +165,12 @@ test("Ticket office: PICK what they ask for from four", async ({ page }) => {
 
   // The right answer is what was said, in the boxes' digits.
   await live(row);
+
+  // On a phone the ticket spans the strip, and its four answers the ticket.
+  if (onPhone(page)) {
+    expect(await widthShare(page, row)).toBeGreaterThan(0.5);
+  }
+
   const said = await numberDigits(page);
 
   await pick(page, row, (text) => text.replace(/\D/g, "") === said);
@@ -189,6 +205,12 @@ test("Wordbies: PICK the closest Wordbie's answer by its number key", async ({
   // A wrong pick locks the row for the stun and breaks no heart.
   await pick(page, row, isRight, false);
   await expect(page.getByText(en.wordbies.locked)).toBeAttached();
+
+  // On a phone LOCKED sits over the row, so the answers keep its full width.
+  if (onPhone(page)) {
+    expect(await widthShare(page, row)).toBeGreaterThan(0.8);
+  }
+
   await page.clock.fastForward(1000);
   await pick(page, row, isRight);
   await expect(page.getByRole("img", { name: `${en.score} 1` })).toBeVisible();
