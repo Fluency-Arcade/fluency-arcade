@@ -5,7 +5,9 @@ import { expect, type Locator, type Page, test } from "@playwright/test";
 import { createTranslator } from "next-intl";
 
 import { PACK_COOKIE } from "../src/features/language/packCookie";
+import { setChip } from "./fixtures/chips";
 import { fakeSpeech, PACK as PRACTICE_PACK } from "./fixtures/guest";
+import { lastSaid } from "./fixtures/heard";
 import { expectHydrated } from "./fixtures/hydration";
 import { choosePractice, seedPractice } from "./fixtures/practice";
 import { test as signedIn } from "./fixtures/signedIn";
@@ -122,6 +124,60 @@ test("a duel's answer box fits above the phone keyboard", async ({ page }) => {
   await startNumbers(page);
   await moveViewport(page, KEYBOARD_UP);
   await expectAboveKeyboard(page, page.getByRole("textbox"));
+});
+
+/**
+ * Ticket office's written prompt (#878) on HARD with every random pick at
+ * `random`: 0.8 deals a COUNT of 25 of the puppy, a long line (강아지 스물다섯
+ * 마리), and 0.97 a COUNT of 30 of the book, a short one (책 서른 권). Returns
+ * whether its line sits inside the scene that crops it, the line's height and
+ * where REPLAY is.
+ */
+async function writtenPrompt(page: Page, random: number) {
+  await page.goto("/play?game=numbers");
+  await setChip(page, en.difficulty.label, en.difficulty.names.hard);
+  await page.evaluate((r) => {
+    Math.random = () => r;
+  }, random);
+  await page.getByRole("button", { name: en.start }).click();
+  await expect(page.getByRole("textbox")).toBeEditable();
+
+  const line = page.getByText(await lastSaid(page), { exact: true });
+  const replay = await page
+    .getByRole("button", { name: en.numbers.replayAria.count })
+    .boundingBox();
+  const fits = await line.evaluate((el) => {
+    // The scene is the nearest box that hides what spills out of it.
+    let scene = el.parentElement;
+
+    while (scene && getComputedStyle(scene).overflow !== "hidden") {
+      scene = scene.parentElement;
+    }
+
+    const box = el.getBoundingClientRect();
+    const edge = scene?.getBoundingClientRect();
+
+    return Boolean(
+      edge &&
+      box.left >= edge.left &&
+      box.right <= edge.right &&
+      box.top >= edge.top,
+    );
+  });
+
+  return { fits, height: (await line.boundingBox())?.height, replay };
+}
+
+test("Ticket office's written prompt fits the phone's scene, long or short, and REPLAY never moves", async ({
+  page,
+}) => {
+  const long = await writtenPrompt(page, 0.8);
+  const short = await writtenPrompt(page, 0.97);
+
+  expect(long.fits).toBe(true);
+  expect(short.fits).toBe(true);
+  expect(long.height).toBe(short.height);
+  expect(long.replay).toEqual(short.replay);
 });
 
 test("A duel stays put when Safari bounces with no keyboard", async ({
