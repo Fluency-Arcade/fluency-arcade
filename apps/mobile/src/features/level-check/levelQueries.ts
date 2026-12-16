@@ -1,0 +1,37 @@
+import { loadMadeUp } from "@fluency-arcade/core/packs/index";
+import { queryOptions } from "@tanstack/react-query";
+
+import { api } from "@/features/account/api";
+
+const isPlayed = (body: unknown): body is { played: boolean } =>
+  typeof body === "object" &&
+  body != null &&
+  "played" in body &&
+  typeof body.played === "boolean";
+
+/**
+ * Whether the account has any game yet, in any pack (`GET /api/duels`), for
+ * the first screen's level check. Asked once: a failure shows the hub at
+ * once rather than retrying, as the check is never forced on an error.
+ */
+export const playedQuery = queryOptions({
+  queryKey: ["played"],
+  queryFn: async (): Promise<boolean> => {
+    const body: unknown = await (await api("/api/duels")).json();
+
+    if (!isPlayed(body)) {
+      throw new Error("Not a played answer");
+    }
+
+    return body.played;
+  },
+  retry: false,
+});
+
+/** The pack's made-up words for the level check, from the app's own bundle: they never change while it runs. */
+export const madeUpQuery = (packId: string) =>
+  queryOptions({
+    queryKey: ["madeUp", packId],
+    queryFn: (): Promise<string[]> => loadMadeUp(packId),
+    staleTime: Infinity,
+  });
