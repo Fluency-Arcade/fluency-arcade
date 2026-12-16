@@ -320,6 +320,21 @@ const sceneItemSchema = z.strictObject({
 });
 
 /**
+ * One part of a scene line's breakdown (#783): a word or chunk as the line
+ * says it, what it means there, and the grammar it shows.
+ */
+const breakdownPartSchema = z.strictObject({
+  /** The part as said in the line, e.g. "주세요". */
+  text,
+  /** Its meaning in the base language, for this line only. */
+  base: text,
+  /** The id of the pack's grammar point it uses, e.g. "grammar.counter-cups". */
+  grammar: entryId.optional(),
+  /** One short line on its grammar or usage. */
+  note: text.optional(),
+});
+
+/**
  * A pack's optional scenes (`scenes.json`, story mode, #594): short spoken
  * scenes played line by line. Its checks beyond shape are `sceneProblems` in
  * `../features/story/scenes.ts`.
@@ -343,6 +358,8 @@ export const scenesSchema = z.array(
           accepted: z.array(text).optional(),
           /** The pack items the line uses, in the order they appear. */
           items: z.array(sceneItemSchema),
+          /** The line's parts in order, shown under it on LISTEN; `sceneProblems` requires it. */
+          breakdown: z.array(breakdownPartSchema).optional(),
         }),
       )
       .min(1),
