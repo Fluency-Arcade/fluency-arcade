@@ -177,38 +177,64 @@ export const sampleTypedListeningRound = (pack: LanguagePack): Round =>
   buildTypedListeningRound(pack, sampleWord(pack));
 
 /**
+ * What Dance-off deals for these settings (#839): with SENTENCES the
+ * difficulty's gap sentences (only those short enough to build with BUILD,
+ * all of them when none are), none when the pack has too few; and the time
+ * each answer plays at (#858). A sentence picked from four reads four
+ * sentences, so it gets BUILD's time.
+ */
+function dealOf(
+  pack: LanguagePack,
+  { text, answerBy, difficulty }: MinigameOptions,
+): { sentences: GapPrompt[]; fuse: DanceFuse } {
+  const sentences =
+    text === "sentences" && hasListeningSentences(pack)
+      ? gapPool(pack, difficulty)
+      : [];
+  const buildable = sentences.filter(isBuildable);
+
+  if (answerBy === "build" && buildable.length > 0) {
+    return { sentences: buildable, fuse: "sentences-build" };
+  }
+
+  if (sentences.length > 0) {
+    return {
+      sentences,
+      fuse: answerBy === "pick" ? "sentences-build" : "sentences-type",
+    };
+  }
+
+  return { sentences, fuse: answerBy === "pick" ? "words-pick" : "words-type" };
+}
+
+/**
  * The difficulty's tiers in a shuffled draw order: its words, or with
  * SENTENCES its gap sentences (words when it has none, or the pack too few),
- * each asked as ANSWER BY and ANSWER IN say (#839). Sentences are always
- * answered in the target language; BUILD deals only the sentences short
- * enough to build, and is typed when there are none.
+ * each asked as ANSWER BY and ANSWER IN say (#839) and played at its answer's
+ * time (`dealOf`). Sentences are always answered in the target language;
+ * BUILD deals only the sentences short enough to build, and is typed when
+ * there are none.
  */
 export function startTypedListeningDraw(
   pack: LanguagePack,
   opts: MinigameOptions,
 ): RoundDraw {
   const { difficulty, answerBy } = opts;
-  const sentences = hasListeningSentences(pack)
-    ? gapPool(pack, difficulty)
-    : [];
-  const timed = (round: Round, of: DanceFuse): Round =>
-    withFuse(round, of, difficulty);
+  const { sentences, fuse } = dealOf(pack, opts);
+  const timed = (round: Round) => withFuse(round, fuse, difficulty);
 
-  if (opts.text === "sentences" && sentences.length > 0) {
-    const buildable = sentences.filter(isBuildable);
+  if (sentences.length > 0) {
+    return startGapDraw(sentences, (gap) => {
+      if (answerBy === "pick") {
+        return timed(pickedSentenceRound(pack, gap));
+      }
 
-    if (answerBy === "build" && buildable.length > 0) {
-      return startGapDraw(buildable, (gap) =>
-        timed(buildListeningTilesRound(pack, gap), "sentences-build"),
+      return timed(
+        fuse === "sentences-build"
+          ? buildListeningTilesRound(pack, gap)
+          : buildTypedListeningSentenceRound(pack, gap),
       );
-    }
-
-    // A sentence picked from four reads four sentences: BUILD's time.
-    return startGapDraw(sentences, (gap) =>
-      answerBy === "pick"
-        ? timed(pickedSentenceRound(pack, gap), "sentences-build")
-        : timed(buildTypedListeningSentenceRound(pack, gap), "sentences-type"),
-    );
+    });
   }
 
   const meaning = opts.answerIn === "base";
@@ -218,22 +244,26 @@ export function startTypedListeningDraw(
       ? buildListeningMeaningRound(pack, word)
       : buildTypedListeningRound(pack, word);
 
-    return answerBy === "pick"
-      ? timed(
-          withWordChoices(pack, word, round, meaning ? "toBase" : "toTarget"),
-          "words-pick",
-        )
-      : timed(round, "words-type");
+    return timed(
+      answerBy === "pick"
+        ? withWordChoices(pack, word, round, meaning ? "toBase" : "toTarget")
+        : round,
+    );
   });
 }
 
 /** Listening's typed rules, the web app's: its sample round and its draw. */
 export const typedListeningRules: RoundRules = {
   id: "listening",
-  // The ready screen's round is answered in the language ANSWER IN names (#839).
+  // The ready screen's round is answered in the language ANSWER IN names (#839),
+  // at the time the first round will have, so the beat shown matches (#858).
   sampleRound: (pack, opts) =>
-    opts.answerIn === "base"
-      ? buildListeningMeaningRound(pack, sampleWord(pack))
-      : sampleTypedListeningRound(pack),
+    withFuse(
+      opts.answerIn === "base"
+        ? buildListeningMeaningRound(pack, sampleWord(pack))
+        : sampleTypedListeningRound(pack),
+      dealOf(pack, opts).fuse,
+      opts.difficulty,
+    ),
   startDraw: startTypedListeningDraw,
 };

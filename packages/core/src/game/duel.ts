@@ -200,7 +200,7 @@ function freshDuel(
     lastMissed: null,
     hearts: { you: hearts, rival: RULES.startHearts },
     maxHearts: hearts,
-    fuseMs: dealtFuse(minigame, 1),
+    fuseMs: dealtFuse(minigame, 1, sample),
     round: sample,
     outcome: null,
     animating: [],

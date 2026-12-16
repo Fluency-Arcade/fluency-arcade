@@ -506,6 +506,35 @@ describe("startTypedListeningDraw: SENTENCES", () => {
   }
 });
 
+describe("typedListeningRules.sampleRound: round time", () => {
+  const pack = packs.find((p) => hasListeningSentences(p)) ?? packs[0];
+  const fuseOf = (opts: Omit<MinigameOptions, "direction">, of = pack) =>
+    typedListeningRules.sampleRound(of, { direction: "toTarget", ...opts })
+      .fuse;
+
+  it("is the first round's time for the chips as they are, so the ready screen's beat matches", () => {
+    assert.deepEqual(fuseOf({ difficulty: "easy", text: "sentences" }), {
+      of: "sentences-type",
+      difficulty: "easy",
+    });
+    assert.deepEqual(
+      fuseOf({ difficulty: "hard", text: "sentences", answerBy: "build" }),
+      { of: "sentences-build", difficulty: "hard" },
+    );
+    assert.deepEqual(fuseOf({ difficulty: "normal", answerBy: "pick" }), {
+      of: "words-pick",
+      difficulty: "normal",
+    });
+  });
+
+  it("is typed words' with SENTENCES when the pack has no gap sentences", () => {
+    assert.deepEqual(
+      fuseOf({ difficulty: "easy", text: "sentences" }, { ...pack, gaps: [] }),
+      { of: "words-type", difficulty: "easy" },
+    );
+  });
+});
+
 describe("typedListeningRules.sampleRound", () => {
   for (const pack of packs) {
     it(`${pack.meta.id}: the ready screen's round is answered in the language ANSWER IN names`, () => {

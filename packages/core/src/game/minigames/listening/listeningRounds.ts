@@ -169,6 +169,12 @@ export const hasListeningSentences = (pack: LanguagePack): boolean =>
   new Set(askableGaps(pack).map((g) => g.translation)).size >=
   RULES.choiceOptions;
 
+/** The gap sentences SENTENCES deals at the difficulty: none with WORDS, or when the pack has too few. */
+const sentencesOf = (pack: LanguagePack, opts: MinigameOptions) =>
+  opts.text === "sentences" && hasListeningSentences(pack)
+    ? gapPool(pack, opts.difficulty)
+    : [];
+
 /**
  * The difficulty's tiers in a shuffled draw order: its words (or the word
  * mix), or with SENTENCES its gap sentences (words when it has none, or the
@@ -178,12 +184,9 @@ export function startListeningDraw(
   pack: LanguagePack,
   opts: MinigameOptions,
 ): RoundDraw {
-  const sentences = hasListeningSentences(pack)
-    ? gapPool(pack, opts.difficulty)
-    : [];
+  const sentences = sentencesOf(pack, opts);
 
-  // Picked from four, a sentence reads four sentences: Dance-off's BUILD time.
-  if (opts.text === "sentences" && sentences.length > 0) {
+  if (sentences.length > 0) {
     return startGapDraw(sentences, (gap) =>
       withFuse(
         buildListeningSentenceRound(pack, gap, Math.random),
@@ -212,6 +215,13 @@ export const withFuse = (
 /** Listening's rules, the same in every app: its sample round and its draw. */
 export const listeningRules: RoundRules = {
   id: "listening",
-  sampleRound: (pack) => sampleListeningRound(pack),
+  // At the time the first round will have (#858): picked from four, a sentence
+  // reads four sentences, so it gets Dance-off's BUILD time.
+  sampleRound: (pack, opts) =>
+    withFuse(
+      sampleListeningRound(pack),
+      sentencesOf(pack, opts).length > 0 ? "sentences-build" : "words-pick",
+      opts.difficulty,
+    ),
   startDraw: startListeningDraw,
 };

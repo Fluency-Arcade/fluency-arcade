@@ -232,6 +232,13 @@ describe("a round with its own fuse (Dance-off's typed sentences on EASY)", () =
       { type: "start", round: sentence, at: 0 },
     );
 
+  it("shows the sample's own fuse on the ready screen", () => {
+    assert.equal(
+      initialDuel(sentence, { minigame: "listening" }).fuseMs,
+      29_700,
+    );
+  });
+
   it("starts at its answer's fuse at its difficulty, not the duel's", () => {
     assert.equal(started().fuseMs, 29_700);
   });

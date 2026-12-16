@@ -255,10 +255,10 @@ describe("Listening's rules", () => {
     const opts = { direction: "toTarget", difficulty: "easy" } as const;
 
     assert.equal(listeningRules.id, "listening");
-    assert.deepEqual(
-      listeningRules.sampleRound(pack, opts),
-      sampleListeningRound(pack),
-    );
+    assert.deepEqual(listeningRules.sampleRound(pack, opts), {
+      ...sampleListeningRound(pack),
+      fuse: { of: "words-pick", difficulty: "easy" },
+    });
     assert.equal(listeningRules.startDraw(pack, opts).next().spoken, true);
   });
 });
