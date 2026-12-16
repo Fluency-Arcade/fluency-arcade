@@ -1,14 +1,18 @@
 import type { Direction } from "@fluency-arcade/core/game/types";
 
+import type { Practice } from "@/features/study/practiceLink";
+
 /**
- * A practice duel (from the Wordbook) asks only the account's missed items
- * that way can ask (the filtered ones, when the Wordbook was filtered) and
- * keeps no best; it is asked in the way the Wordbook picked, without changing
- * the saved direction.
+ * A practice duel (from the hub tip's chooser, or a study deck's drill) asks
+ * only the items that way can ask (the deck's dealt words, or the account's
+ * missed items) and keeps no best; it is asked in the way picked, without
+ * changing the saved direction.
  */
 interface SoloPractice {
   direction: Direction;
   itemIds: readonly string[];
+  /** Where BACK goes: the ARCADE page, or study mode for a drill it started. */
+  back: Practice["back"];
 }
 
 /**
@@ -33,7 +37,7 @@ export function soloView(view: SoloView, action: SoloViewAction): SoloView {
     return { run: view.run + 1 };
   }
 
-  // Nothing left to practise (the Wordbook's counts were stale): the game, as a reload shows.
+  // Nothing left to practise (the counts were stale): the game, as a reload shows.
   if (action.practice.itemIds.length === 0) {
     return view;
   }

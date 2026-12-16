@@ -65,7 +65,8 @@ function gameSettings(
 /**
  * The game runner at `/play?game=` (#823): the chosen pack's game, opened
  * at its ready screen from its ARCADE card, or a practice duel from the
- * Wordbook's and the hub's practice links. BACK goes to the ARCADE page.
+ * hub's and study mode's practice links. BACK goes to the ARCADE page, or
+ * to study mode for a drill it started.
  * It suspends until the pack's words arrive, inside the page's Suspense.
  */
 export function SoloScreen(props: {
@@ -104,7 +105,8 @@ function SoloView({
   const { run, practice } = useSoloView(pack, direction, missed);
   const mix = usesWordMix(game) ? wordsFrom?.mix : undefined;
   const held = usesWordMix(game) && (wordsFrom?.waiting ?? false);
-  const toArcade = () => router.push("/arcade");
+  // A drill started in study mode goes back there (#786).
+  const back = () => router.push(practice?.back ?? "/arcade");
   const settings =
     practice == null && gameSettings(game, pack, account.user != null);
 
@@ -123,7 +125,7 @@ function SoloView({
             difficulty={difficulty}
             mix={mix}
             practice={practice?.itemIds ?? null}
-            onMenu={toArcade}
+            onMenu={back}
             account={account}
             onOpenSignIn={openSignIn}
             settings={settings}
@@ -135,7 +137,7 @@ function SoloView({
             difficulty={difficulty}
             mix={mix}
             account={account}
-            onMenu={toArcade}
+            onMenu={back}
             onOpenSignIn={openSignIn}
             settings={settings}
           />
