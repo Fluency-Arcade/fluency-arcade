@@ -39,8 +39,8 @@ const PLAIN_TEXT = {
  * caret in the focus colour while it has focus (as the web's, #872). The
  * keyboard's Enter sends what is typed and clears it, and the keyboard stays
  * up. A wrong answer shakes it and locks it for the stun, with LOCKED as a
- * tag over the row's top edge; an answer on the wrong keyboard is caught as in Word Strike, with the
- * switch-keyboard hint, and isn't sent.
+ * tag over the row's top edge; an answer on the wrong keyboard is caught as
+ * in Word Strike, with the switch-keyboard hint, and isn't sent.
  */
 export function WordbiesInput({
   phase,
