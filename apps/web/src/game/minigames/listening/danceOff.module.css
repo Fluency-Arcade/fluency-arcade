@@ -420,6 +420,12 @@
   border: var(--border);
 }
 
+/* Ready for typing (#872): the focus colour, as on every answer input. */
+.field .input:focus:read-write {
+  caret-color: var(--player);
+  border-color: var(--player);
+}
+
 .fieldRight .input {
   color: var(--player-ink);
   background: var(--player-pale);
