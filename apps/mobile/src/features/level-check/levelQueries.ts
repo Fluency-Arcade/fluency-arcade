@@ -11,8 +11,9 @@ const isPlayed = (body: unknown): body is { played: boolean } =>
 
 /**
  * Whether the account has any game yet, in any pack (`GET /api/duels`), for
- * the first screen's level check. Asked once: a failure shows the hub at
- * once rather than retrying, as the check is never forced on an error.
+ * the first screen's level check. Asked once per launch, never again on
+ * focus or reconnect: a failure shows the hub at once rather than retrying,
+ * and no later answer can swap the check in over it.
  */
 export const playedQuery = queryOptions({
   queryKey: ["played"],
@@ -26,6 +27,9 @@ export const playedQuery = queryOptions({
     return body.played;
   },
   retry: false,
+  staleTime: Infinity,
+  refetchOnWindowFocus: false,
+  refetchOnReconnect: false,
 });
 
 /** The pack's made-up words for the level check, from the app's own bundle: they never change while it runs. */
