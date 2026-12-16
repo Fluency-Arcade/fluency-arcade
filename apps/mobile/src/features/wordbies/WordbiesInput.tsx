@@ -1,8 +1,21 @@
 import type { WordbiesPhase } from "@fluency-arcade/core/features/wordbies/wordbies";
 import type { AnswerLang } from "@fluency-arcade/core/game/types";
 import { isWrongScript } from "@fluency-arcade/core/lib/script";
-import { type ComponentRef, useEffect, useRef, useState } from "react";
-import { Animated, StyleSheet, Text, TextInput, View } from "react-native";
+import {
+  type ComponentRef,
+  type Ref,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import {
+  Animated,
+  StyleSheet,
+  Text,
+  TextInput,
+  type TextInputProps,
+  View,
+} from "react-native";
 import { useTranslations } from "use-intl";
 
 import { useAnnounce } from "@/lib/useAnnounce";
@@ -21,11 +34,13 @@ const PLAIN_TEXT = {
 } as const;
 
 /**
- * The one answer input under the scene (`Wd53AApp`): the keyboard's Enter
- * sends what is typed and clears it, and the keyboard stays up. A wrong
- * answer shakes it and locks it for the stun, with LOCKED beside it; an
- * answer on the wrong keyboard is caught as in Word Strike, with the
- * switch-keyboard hint, and isn't sent.
+ * The one answer input under the scene (`Wd53AApp`), across the row's full
+ * width (round 66, `Ar66AFourPhone`): faded until START, its border and
+ * caret in the focus colour while it has focus (as the web's, #872). The
+ * keyboard's Enter sends what is typed and clears it, and the keyboard stays
+ * up. A wrong answer shakes it and locks it for the stun, with LOCKED as a
+ * tag over the row's top edge; an answer on the wrong keyboard is caught as
+ * in Word Strike, with the switch-keyboard hint, and isn't sent.
  */
 export function WordbiesInput({
   phase,
@@ -88,12 +103,13 @@ export function WordbiesInput({
 
   return (
     <View style={styles.strip}>
-      <View style={styles.typeRow}>
+      <View>
         <Animated.View
           style={[styles.field, { transform: [{ translateX: shake }] }]}
         >
-          <TextInput
+          <AnswerBox
             ref={inputRef}
+            idle={!inGame}
             accessibilityLabel={t("inputLabel")}
             accessibilityLanguage={code}
             value={text}
@@ -106,14 +122,10 @@ export function WordbiesInput({
             }
             // The keyboard's own text: a fast typist's Enter can land before the last letter is in state.
             onSubmitEditing={(e) => enter(e.nativeEvent.text)}
-            // Enter sends the answer and the keyboard stays up for the next.
-            submitBehavior="submit"
             placeholder={t("hintTypeIn", { language })}
-            placeholderTextColor={colors.muted}
             // Play again mounts the input mid-game: the native prop opens the keyboard with it.
             autoFocus={inGame}
-            {...PLAIN_TEXT}
-            style={[styles.input, { writingDirection: dir }]}
+            style={{ writingDirection: dir }}
           />
           {wrongKey > 0 && <LockBar key={wrongKey} still={reduceMotion} />}
         </Animated.View>
@@ -128,6 +140,45 @@ export function WordbiesInput({
   );
 }
 
+/**
+ * The answer box: faded until START (`idle`), but not `editable={false}`,
+ * which on Android loses the focus START gives it; its border and caret in
+ * the focus colour while it has focus (#872). Enter sends the answer and the
+ * keyboard stays up.
+ */
+function AnswerBox({
+  ref,
+  idle,
+  style,
+  ...props
+}: TextInputProps & {
+  ref: Ref<ComponentRef<typeof TextInput>>;
+  idle: boolean;
+}) {
+  const [focused, setFocused] = useState(false);
+
+  return (
+    <TextInput
+      ref={ref}
+      {...props}
+      {...PLAIN_TEXT}
+      submitBehavior="submit"
+      placeholderTextColor={colors.muted}
+      cursorColor={colors.player}
+      selectionColor={colors.player}
+      onFocus={() => setFocused(true)}
+      onBlur={() => setFocused(false)}
+      style={[
+        styles.input,
+        // A tap on the faded box before START doesn't make it look ready.
+        focused && !idle && styles.inputFocused,
+        idle && styles.inputIdle,
+        style,
+      ]}
+    />
+  );
+}
+
 const styles = StyleSheet.create({
   strip: {
     paddingHorizontal: 16,
@@ -137,18 +188,21 @@ const styles = StyleSheet.create({
     borderTopWidth: BORDER,
     borderColor: colors.ink,
   },
-  typeRow: { flexDirection: "row", alignItems: "center", gap: 12 },
-  field: { flex: 1, minWidth: 0 },
+  field: { width: "100%" },
+  // 52px tall with 20px text, as the web's on a phone (#860).
   input: {
+    height: 52,
     paddingHorizontal: 14,
-    paddingVertical: 8,
+    paddingVertical: 0,
     fontFamily: fonts.words,
-    fontSize: 22,
+    fontSize: 20,
     color: colors.ink,
     backgroundColor: colors.board,
     borderWidth: BORDER,
     borderColor: colors.ink,
   },
+  inputFocused: { borderColor: colors.player },
+  inputIdle: { opacity: 0.6 },
   hint: {
     marginTop: 6,
     fontFamily: fonts.words,

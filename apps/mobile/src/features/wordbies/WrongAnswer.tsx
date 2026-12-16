@@ -1,6 +1,6 @@
 import { WORDBIES } from "@fluency-arcade/core/config/game";
 import { useEffect, useState } from "react";
-import { Animated, StyleSheet, Text } from "react-native";
+import { Animated, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { stepRange } from "@/lib/pixelSteps";
@@ -72,7 +72,11 @@ export function LockBar({ still }: { still: boolean }) {
   );
 }
 
-/** LOCKED beside the input while a wrong answer's stun lasts; mounted for each. */
+/**
+ * LOCKED as a tag over the answer row's top edge while a wrong answer's stun
+ * lasts, so it never takes the box's width (round 66, `Ar66AModesPhone`, as
+ * the web's under 600px); mounted for each.
+ */
 export function Locked() {
   const t = useTranslations();
   const [over, setOver] = useState(false);
@@ -86,7 +90,9 @@ export function Locked() {
   }, []);
 
   return over ? null : (
-    <Text style={styles.locked}>{t("wordbies.locked")}</Text>
+    <View style={styles.lockedRow} pointerEvents="none">
+      <Text style={styles.locked}>{t("wordbies.locked")}</Text>
+    </View>
   );
 }
 
@@ -101,10 +107,24 @@ const styles = StyleSheet.create({
     backgroundColor: colors.rivalInk,
     transformOrigin: "left",
   },
+  // Centred over the row's top edge, above the box's border.
+  lockedRow: {
+    position: "absolute",
+    top: -14,
+    right: 0,
+    left: 0,
+    zIndex: 3,
+    alignItems: "center",
+  },
   locked: {
+    paddingHorizontal: 10,
+    paddingVertical: 2,
     fontFamily: fonts.pixelBold,
-    fontSize: 16,
+    fontSize: 14,
     letterSpacing: 2,
     color: colors.wrongInk,
+    backgroundColor: colors.wrongPale,
+    borderWidth: BORDER,
+    borderColor: colors.wrongInk,
   },
 });
