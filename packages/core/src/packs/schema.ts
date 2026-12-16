@@ -356,6 +356,13 @@ export const scenesSchema = z.array(
           base: text,
           /** Other ways of typing a YOU line that are also right at Hard. */
           accepted: z.array(text).optional(),
+          /**
+           * The line split into word tiles by hand, for a line written
+           * without spaces, as a gap prompt's `tiles` are: Easy's Sentence
+           * building round deals these. `sceneProblems` checks they join
+           * back into the line.
+           */
+          tiles: z.array(text).min(1).optional(),
           /** The pack items the line uses, in the order they appear. */
           items: z.array(sceneItemSchema),
           /** The line's parts in order, shown under it on LISTEN (#783). */

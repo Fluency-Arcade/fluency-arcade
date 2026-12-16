@@ -40,8 +40,8 @@ const lineWords = (pack: LanguagePack, line: SceneLine): LineWord[] =>
 /**
  * The line as a gap sentence with `word` left out, the shape Sentence
  * building and Gap Guard deal: its prompt id names the scene's line (its
- * number in the scene, from 1), and its other orders are the line's listed
- * answers.
+ * number in the scene, from 1), its other orders are the line's listed
+ * answers, and its tiles the line's hand-split ones where it lists them.
  */
 function lineGap(
   scene: Scene,
@@ -58,6 +58,7 @@ function lineGap(
     answer: word.form,
     options,
     ...(line.accepted && { orders: line.accepted }),
+    ...(line.tiles && { tiles: line.tiles }),
   };
 }
 
