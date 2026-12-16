@@ -130,7 +130,9 @@ test("LISTEN's BREAKDOWN shows each line's parts and grammar, staying open from 
 
   // Closed when LISTEN opens.
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
-  await expect(page.getByText(first.breakdown?.[0].base ?? "")).toBeHidden();
+  await expect(
+    page.getByText(first.breakdown?.[0].base ?? "", { exact: true }),
+  ).toBeHidden();
 
   const english = page.getByText(first.base, { exact: true });
   const replay = page.getByRole("button", { name: en.story.replay });
