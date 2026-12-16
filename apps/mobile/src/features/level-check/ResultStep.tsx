@@ -36,6 +36,7 @@ export function ResultStep({
       </Text>
       <View
         accessible
+        accessibilityRole="text"
         accessibilityLabel={t("levelCheck.resultSet", { difficulty: name })}
         style={styles.level}
       >
