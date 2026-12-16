@@ -9,7 +9,11 @@ import { describe, it } from "node:test";
 
 import { soloView } from "./soloView.ts";
 
-const practice = { direction: "toTarget", itemIds: ["a", "b"] } as const;
+const practice = {
+  direction: "toTarget",
+  itemIds: ["a", "b"],
+  back: "/arcade",
+} as const;
 
 describe("soloView", () => {
   it("starts a practice duel as a fresh run", () => {

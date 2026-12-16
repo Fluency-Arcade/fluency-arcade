@@ -20,7 +20,11 @@ describe("practice way", () => {
 
   it("is taken once", () => {
     startPractice("toBase");
-    assert.deepEqual(takePractice(), { kind: "toBase", itemIds: null });
+    assert.deepEqual(takePractice(), {
+      kind: "toBase",
+      itemIds: null,
+      back: "/arcade",
+    });
     assert.equal(takePractice(), null);
   });
 
@@ -32,7 +36,16 @@ describe("practice way", () => {
 
   it("carries the filtered items", () => {
     startPractice("gap", ["a", "b"]);
-    assert.deepEqual(takePractice(), { kind: "gap", itemIds: ["a", "b"] });
+    assert.deepEqual(takePractice(), {
+      kind: "gap",
+      itemIds: ["a", "b"],
+      back: "/arcade",
+    });
+  });
+
+  it("carries where BACK goes: study mode, for a drill it started", () => {
+    startPractice("matching-pairs", ["a"], "/study");
+    assert.equal(takePractice()?.back, "/study");
   });
 });
 

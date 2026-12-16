@@ -814,13 +814,21 @@ export const en = {
     perSession: "{n} A SESSION",
     study: "STUDY",
     studyCount: "STUDY {n}",
+    /** A deck's STUDY read out: {study} is its label (STUDY 9), {exercise} the study exercise it plays (WORD STRIKE). */
+    studyAria: "{study}, {exercise}",
+    /** The ▾ beside a deck's STUDY, and its exercise list. */
+    chooseExercise: "Choose how to study",
+    /** A drill in a deck's exercise list with fewer words than its practice duel needs. */
+    exerciseNeeds: "Needs {n}",
+    exerciseOffAria:
+      "{exercise}: this deck has {n, plural, one {# word} other {# words}}, needs {need}",
     dueNoneAria:
       "Study: nothing is due right now, {n, plural, =0 {none come due tomorrow} one {# card comes due tomorrow} other {# cards come due tomorrow}}",
     dueFreshAria: "Study: no cards yet",
     newNoneAria: "Study: no new words at this difficulty",
-    guestTitle: "STUDY WITH FLASHCARDS",
+    guestTitle: "STUDY YOUR WORDS",
     guestBody:
-      "Sign in to study the cards that are due and new words from the pack, both ways. You can still play as a guest.",
+      "Sign in to study the cards that are due and new words from the pack, as flashcards or as a game. You can still play as a guest.",
     guestDue: "The cards due for review",
     guestNew: "Pack words you've never answered",
     signInToStudy: "SIGN IN TO STUDY",

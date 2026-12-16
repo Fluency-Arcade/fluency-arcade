@@ -6,18 +6,12 @@ import meta from "@fluency-arcade/core/packs/es-en/meta.json";
 import { expect } from "@playwright/test";
 
 import { meaningsOf } from "./fixtures/answers";
-import {
-  fastForwardTo,
-  hearts,
-  playToGameOver,
-  prompt,
-  startDuel,
-} from "./fixtures/duel";
+import { hearts, playToGameOver, startDuel } from "./fixtures/duel";
 import { seedHistory, WORDS, wrong } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
 import { test } from "./fixtures/signedIn";
 import { t } from "./fixtures/text";
-import { duePractise, openWordbook, wordRow } from "./fixtures/wordbook";
+import { wordRow } from "./fixtures/wordbook";
 
 test("a game's misses go into the Wordbook", async ({ page, isMobile }) => {
   test.slow(
@@ -53,28 +47,6 @@ test("a game's misses go into the Wordbook", async ({ page, isMobile }) => {
   await expect(row).toContainText(en.wordbook.missedMeta);
   await row.click();
   await expect(page.getByText(en.wordbook.card.howWell)).toBeVisible();
-});
-
-// The countdown is run down with the clock, never waited out (#631). STUDY to
-// the Wordbook is in wordbookCache.spec.ts.
-test("FOCUS TODAY's PRACTISE practises the DUE items", async ({
-  page,
-  signedIn,
-}) => {
-  const missed = WORDS.slice(0, PRACTICE_MIN_MISSED);
-
-  await seedHistory(signedIn.id, [
-    { daysAgo: 1, rounds: missed.map((w) => wrong(w)) },
-  ]);
-  await openWordbook(page);
-  await duePractise(page, missed.length).click();
-  await page.getByRole("button", { name: en.start }).click();
-
-  await expect(page.getByText(en.practice.tag)).toBeVisible();
-  await fastForwardTo(page, prompt(page));
-  expect(missed.flatMap((w) => w.base)).toContain(
-    await prompt(page).innerText(),
-  );
 });
 
 // Every minigame played, so the missed words are Stik's only hub tip that

@@ -1,5 +1,6 @@
 "use client";
 
+import type { StudyExercise } from "@fluency-arcade/core/features/study/studyExercises";
 import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
 import type { Direction } from "@fluency-arcade/core/game/types";
 import Link from "next/link";
@@ -31,6 +32,7 @@ export function Shelf({
   direction,
   dealing,
   failed,
+  dueOpen,
   onStudy,
 }: {
   shelf: StudyShelf | null;
@@ -38,7 +40,9 @@ export function Shelf({
   direction: Direction;
   dealing: boolean;
   failed: boolean;
-  onStudy: (set: StudySet) => void;
+  /** Opened from the Wordbook's PRACTISE N DUE: DUE's exercise list opens at once. */
+  dueOpen: boolean;
+  onStudy: (set: StudySet, exercise: StudyExercise) => void;
 }) {
   const t = useTranslations();
   const { pack, account, openSignIn } = useMenuScreen();
@@ -71,7 +75,11 @@ export function Shelf({
             </h2>
             <span className={s.words}>{t("study.guestBody")}</span>
           </span>
-          <Button variant="primary" onClick={openSignIn}>
+          <Button
+            variant="primary"
+            className={s.guestSignIn}
+            onClick={openSignIn}
+          >
             {t("account.signIn")}
           </Button>
         </section>
@@ -87,6 +95,7 @@ export function Shelf({
         direction={direction}
         dealing={dealing}
         signedIn={signedIn}
+        dueOpen={dueOpen}
         onStudy={onStudy}
       />
     </>
@@ -100,6 +109,7 @@ function ShelfDecks({
   direction,
   dealing,
   signedIn,
+  dueOpen,
   onStudy,
 }: {
   shelf: StudyShelf | null;
@@ -107,7 +117,8 @@ function ShelfDecks({
   direction: Direction;
   dealing: boolean;
   signedIn: boolean;
-  onStudy: (set: StudySet) => void;
+  dueOpen: boolean;
+  onStudy: (set: StudySet, exercise: StudyExercise) => void;
 }) {
   return (
     <div className={s.shelf}>
@@ -117,13 +128,14 @@ function ShelfDecks({
             deck={shelf?.due[direction] ?? null}
             answerMs={shelf?.answerMs ?? null}
             dealing={dealing}
-            onStudy={() => onStudy("due")}
+            listOpen={dueOpen}
+            onStudy={(exercise) => onStudy("due", exercise)}
           />
           <NewDeck
             counts={shelf?.newWords ?? null}
             first={shelf ? shelf.due[direction].due.length === 0 : false}
             dealing={dealing}
-            onStudy={() => onStudy("new")}
+            onStudy={(exercise) => onStudy("new", exercise)}
           />
         </>
       ) : (
@@ -137,7 +149,7 @@ function ShelfDecks({
           <SceneDeck
             scene={scene}
             dealing={dealing}
-            onStudy={() => onStudy("scene")}
+            onStudy={(exercise) => onStudy("scene", exercise)}
           />
         ) : (
           <LockedDeck set="scene" />
