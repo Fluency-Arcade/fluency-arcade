@@ -14,6 +14,7 @@ import { Hud } from "@/features/duel/Hud";
 import { HurtFlash } from "@/features/duel/HurtFlash";
 import { PromptBoard } from "@/features/duel/PromptBoard";
 import { useSaveDuel } from "@/features/duel/useSaveGame";
+import type { ControlsProps } from "@/game/controlsProps";
 import { ChoiceControls } from "@/game/minigames/shared/ChoiceControls";
 import { useSoloDuel } from "@/game/useSoloDuel";
 import { useReduceMotion } from "@/lib/useReduceMotion";
@@ -99,12 +100,11 @@ export function DailyQuiz({
               }
             />
             <View style={styles.strip}>
-              <ChoiceControls
+              <DailyChoices
                 round={state.round}
                 phase={state.phase}
                 outcome={state.outcome}
                 onSubmit={submit}
-                column
               />
             </View>
           </>
@@ -112,6 +112,17 @@ export function DailyQuiz({
       </DuelFrame>
       {state.hurtKey > 0 && !reduceMotion && <HurtFlash key={state.hurtKey} />}
     </Screen>
+  );
+}
+
+/** The four meanings, one per row, as one named group (the web's). */
+function DailyChoices(props: ControlsProps) {
+  const t = useTranslations();
+
+  return (
+    <View accessibilityLabel={t("daily.choicesAria")}>
+      <ChoiceControls {...props} column />
+    </View>
   );
 }
 
