@@ -163,7 +163,7 @@ signedIn(
     await expect(page.getByRole("button", { name: en.start })).toBeVisible();
 
     await expectNoShift(page, browser, "/daily/quiz", [
-      page.getByRole("button", { name: en.menuAria }),
+      page.getByRole("button", { name: en.nav.backAria, exact: true }),
       page.getByRole("heading", { name: en.daily.tag, level: 1 }).locator(".."),
       page.getByText(t("daily.itemCount", { n: 1, total: DAILY_ITEMS })),
       page

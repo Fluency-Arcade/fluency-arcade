@@ -34,7 +34,7 @@ export function DailyQuizBar({
         <button
           type="button"
           className={`${n.back} ${q.back}`}
-          aria-label={t("menuAria")}
+          aria-label={t("nav.backAria")}
           onClick={onMenu}
         >
           &lt;<span className={n.backLabel}> {t("nav.back")}</span>
