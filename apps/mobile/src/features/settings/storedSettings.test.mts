@@ -20,6 +20,8 @@ const NONE = {
   listeningText: null,
   sound: null,
   storyDifficulty: null,
+  levelCheck: null,
+  levelNudges: null,
   ownDifficulty: { wordbies: null, "typing-race": null, listening: null },
 };
 
@@ -33,12 +35,15 @@ describe("parseSettings", () => {
       listeningText: "words",
       sound: "on",
       storyDifficulty: "easy",
+      levelCheck: null,
+      levelNudges: 0,
       ownDifficulty: {},
     });
   });
 
   it("keeps every remembered setting", () => {
     const stored = {
+      levelCheck: "done",
       packId: "es-en",
       difficulty: "hard",
       direction: "toBase",
@@ -52,9 +57,10 @@ describe("parseSettings", () => {
     assert.deepEqual(
       parseSettings({
         ...stored,
+        levelNudges: "3",
         ownDifficulty: { ...stored.ownDifficulty, listening: null },
       }),
-      stored,
+      { ...stored, levelNudges: 3 },
     );
   });
 
@@ -93,6 +99,21 @@ describe("parseSettings", () => {
 
   it("keeps sound on for a value it doesn't know", () => {
     assert.equal(parseSettings({ ...NONE, sound: "loud" }).sound, "on");
+  });
+
+  it("hasn't had the level check for a value it doesn't know", () => {
+    assert.equal(
+      parseSettings({ ...NONE, levelCheck: "yes" }).levelCheck,
+      null,
+    );
+  });
+
+  it("has no game over nudges left for a count it doesn't know", () => {
+    for (const levelNudges of ["6", "-1", "2.5", "two", ""]) {
+      assert.equal(parseSettings({ ...NONE, levelNudges }).levelNudges, 0);
+    }
+
+    assert.equal(parseSettings({ ...NONE, levelNudges: "5" }).levelNudges, 5);
   });
 
   it("leaves out a game's own difficulty it doesn't know, so the game plays the shared one", () => {

@@ -13,6 +13,7 @@ import { useTranslations } from "use-intl";
 import { PixelButton } from "@/components/ui/PixelButton";
 import { GameOverCoach } from "@/features/coach/GameOverCoach";
 import { ScoreRow } from "@/features/duel/ScoreRow";
+import { LevelNudge } from "@/features/level-check/LevelNudge";
 import { useAnnounce } from "@/lib/useAnnounce";
 import { colors, fonts } from "@/theme/theme";
 
@@ -21,7 +22,8 @@ import { RaceReview } from "./RaceReview";
 /**
  * A run's game over, in the board's place: TIME'S UP with the WPM and
  * accuracy (with NEW BEST for an account that beat its best), the words
- * typed and the account's best, START AGAIN, Stik's tip, then the mistyped
+ * typed and the account's best, START AGAIN, the level check's nudge,
+ * Stik's tip, then the mistyped
  * words to review.
  */
 export function RaceGameOver({
@@ -36,6 +38,7 @@ export function RaceGameOver({
   const t = useTranslations();
   const { wpm, accuracy, finished } = raceScore(state);
   const misses = raceMisses(state);
+  const rounds = raceRounds(state);
   const result = t("race.result", { wpm, accuracy });
 
   useAnnounce(
@@ -66,10 +69,15 @@ export function RaceGameOver({
           style={styles.start}
         />
       </View>
+      <LevelNudge
+        game="typing-race"
+        rounds={rounds.length}
+        right={rounds.filter((r) => r.right).length}
+      />
       <GameOverCoach
         game={{
           startedAt: state.startedAt,
-          rounds: raceRounds(state),
+          rounds,
           newBest: state.newBest,
         }}
         pack={pack}

@@ -23,6 +23,9 @@ const KEYS = {
   listeningText: SETTING_KEYS.listeningText,
   sound: SETTING_KEYS.sound,
   storyDifficulty: SETTING_KEYS.storyDifficulty,
+  // The web keeps this in its `wd-level-check` cookie (ADR 0032).
+  levelCheck: "word-duel:level-check",
+  levelNudges: SETTING_KEYS.levelNudges,
 } as const satisfies Record<
   Exclude<keyof StoredSettings, "ownDifficulty">,
   string
@@ -43,6 +46,8 @@ const NAMES = [
   "listeningText",
   "sound",
   "storyDifficulty",
+  "levelCheck",
+  "levelNudges",
 ] as const satisfies readonly Key[];
 
 /** Nothing stored: a first launch. */
@@ -54,6 +59,8 @@ const NOTHING: StoredStrings = {
   listeningText: null,
   sound: null,
   storyDifficulty: null,
+  levelCheck: null,
+  levelNudges: null,
   ownDifficulty: { wordbies: null, "typing-race": null, listening: null },
 };
 
@@ -95,6 +102,15 @@ export async function saveOwnDifficulty(
   difficulty: Difficulty,
 ): Promise<void> {
   await save(ownDifficultyKey(game), difficulty);
+}
+
+/** Forgets every game's own difficulty, so each plays the shared one (the level check's result). */
+export async function clearOwnDifficulties(): Promise<void> {
+  try {
+    await AsyncStorage.multiRemove(APP_ARCADE_GAMES.map(ownDifficultyKey));
+  } catch {
+    // Storage is blocked: the games play the shared difficulty until the app closes.
+  }
 }
 
 async function save(key: string, value: string) {

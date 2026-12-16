@@ -8,11 +8,13 @@ import {
 } from "react-native";
 import { useTranslations } from "use-intl";
 
+import { FindMyLevel } from "@/features/level-check/FindMyLevel";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
 /**
  * HOW TO PLAY for an arcade game, opened by its ? chip (#823): its steps,
- * numbered, then its rules. × or the device's back closes it.
+ * numbered, then its rules and FIND MY LEVEL: every arcade game in the
+ * app plays at a difficulty. × or the device's back closes it.
  */
 export function HowToDialog({
   steps,
@@ -55,6 +57,7 @@ export function HowToDialog({
                 <Text style={styles.text}>{rule}</Text>
               </View>
             ))}
+            <FindMyLevel onOpen={onClose} />
           </ScrollView>
         </View>
       </View>

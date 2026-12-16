@@ -3,6 +3,7 @@ import {
   DEFAULT_DIRECTION,
   DIFFICULTIES,
   DIRECTIONS,
+  LEVEL_CHECK,
   RACE_TEXTS,
   STORY_DIFFICULTIES,
 } from "@fluency-arcade/core/config/game";
@@ -16,7 +17,7 @@ import {
   type AppArcadeGame,
 } from "../../game/minigames/mobileMinigames.ts";
 
-/** What the device remembers: the language, the game settings and sound, nothing else. */
+/** What the device remembers: the language, the game settings, sound and the level check's, nothing else. */
 export interface StoredSettings {
   /** The chosen language pack; null until one is chosen, which shows the language step. */
   packId: string | null;
@@ -31,6 +32,10 @@ export interface StoredSettings {
   sound: "on" | "off";
   /** Story mode's difficulty, the one last picked on a scene page. */
   storyDifficulty: StoryDifficulty;
+  /** "done" once this device has finished or skipped the level check (#792, ADR 0032): the first screen never shows it again. */
+  levelCheck: "done" | null;
+  /** How many arcade game overs may still nudge the difficulty after a level check: `LEVEL_CHECK.nudgeGames` at its end, one less each. */
+  levelNudges: number;
   /** Each arcade game's own difficulty, once the player has changed it on its ready screen; until then it plays `difficulty`. */
   ownDifficulty: Partial<Record<AppArcadeGame, Difficulty>>;
 }
@@ -47,10 +52,17 @@ export const difficultyOf = (
   game: AppArcadeGame,
 ): Difficulty => settings.ownDifficulty[game] ?? settings.difficulty;
 
+/** The nudge counts the device can hold, "0" to "5". */
+const NUDGE_COUNTS = Array.from(
+  { length: LEVEL_CHECK.nudgeGames + 1 },
+  (_, n) => n,
+);
+
 /**
  * The settings as stored, each value checked: a pack that is unknown or can
  * no longer be chosen asks for the language again, and any other unknown
- * value is a first launch's (Normal, base → target, WORDS, sound on, Easy).
+ * value is a first launch's (Normal, base → target, WORDS, sound on, Easy,
+ * no level check had and no nudges left).
  * `null` is a value never stored.
  */
 export function parseSettings(stored: StoredStrings): StoredSettings {
@@ -77,6 +89,9 @@ export function parseSettings(stored: StoredStrings): StoredSettings {
     sound: stored.sound === "off" ? "off" : "on",
     storyDifficulty:
       STORY_DIFFICULTIES.find((d) => d === stored.storyDifficulty) ?? "easy",
+    levelCheck: stored.levelCheck === "done" ? "done" : null,
+    levelNudges:
+      NUDGE_COUNTS.find((n) => String(n) === stored.levelNudges) ?? 0,
     ownDifficulty,
   };
 }

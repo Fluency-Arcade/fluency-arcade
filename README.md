@@ -159,7 +159,7 @@ Server actions (in `src/server/` and each feature's `server/` folder) check the 
 
 ## Mobile app
 
-`apps/mobile` is the Expo app for iPhone and Android (ADR 0025): solo play of Wordbies, Typing race and Listening from the ARCADE list, each with its settings chips on its ready screen (Word Strike, Gap Guard, Multiple choice, Sentence building and Matching pairs play from the Wordbook's practice and the daily challenge), with the web's sound effects and sound button, the daily challenge from the hub's DAILY card, the Wordbook from its WORDBOOK card, story mode from its STORY card (the scene list, each scene's LISTEN with the device's voices, WORDS and its game at Easy, Medium or Hard; progress read from `GET /api/packs/[packId]/story`), all signed in to the player's account (the app has no guests: it opens on sign-in until a session is stored); with every rule, pack and message from `packages/core`. It needs Xcode (for the iOS Simulator) or Android Studio (for the emulator); there is no EAS build and it isn't in the stores.
+`apps/mobile` is the Expo app for iPhone and Android (ADR 0025): solo play of Wordbies, Typing race and Listening from the ARCADE list, each with its settings chips on its ready screen (Word Strike, Gap Guard, Multiple choice, Sentence building and Matching pairs play from the Wordbook's practice and the daily challenge), with the web's sound effects and sound button, the daily challenge from the hub's DAILY card, the Wordbook from its WORDBOOK card, the level check on the first screen for an account with no game yet (FIND MY LEVEL in each game's HOW TO PLAY retakes it; ADR 0032), story mode from its STORY card (the scene list, each scene's LISTEN with the device's voices, WORDS and its game at Easy, Medium or Hard; progress read from `GET /api/packs/[packId]/story`), all signed in to the player's account (the app has no guests: it opens on sign-in until a session is stored); with every rule, pack and message from `packages/core`. It needs Xcode (for the iOS Simulator) or Android Studio (for the emulator); there is no EAS build and it isn't in the stores.
 
 ```sh
 pnpm install
@@ -198,6 +198,7 @@ The first run makes the native projects in `apps/mobile/ios` and `apps/mobile/an
 | Route | What it does | Server action it matches |
 | --- | --- | --- |
 | `POST /api/duels` | Records a finished or abandoned duel: the duel, its round log and item stats | `recordDuel` |
+| `GET /api/duels` | `{ played }`: whether the account has any game yet, for the level check on the first screen | (the web reads it with `/`) |
 | `PUT /api/packs/[packId]/bests/[minigameId]` | Saves `{ score }` as the account's best, keeping the higher | `saveAccountBest` |
 | `GET /api/packs/[packId]/bests/[minigameId]` | The account's best in that minigame | (the web reads it with the page) |
 | `GET /api/packs/[packId]/due` | The account's due cards in the pack, most at risk first, which a solo duel works in early | `loadDueCards` |

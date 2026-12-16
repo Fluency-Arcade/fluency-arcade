@@ -1,3 +1,4 @@
+import { LEVEL_CHECK } from "@fluency-arcade/core/config/game";
 import type { StoryDifficulty } from "@fluency-arcade/core/features/story/storyRounds";
 import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
 import type { Difficulty, Direction } from "@fluency-arcade/core/game/types";
@@ -5,7 +6,12 @@ import { createContext, type ReactNode, use, useState } from "react";
 
 import type { AppArcadeGame } from "@/game/minigames/mobileMinigames";
 
-import { readSettings, saveOwnDifficulty, saveSetting } from "./deviceSettings";
+import {
+  clearOwnDifficulties,
+  readSettings,
+  saveOwnDifficulty,
+  saveSetting,
+} from "./deviceSettings";
 import { difficultyOf, type StoredSettings } from "./storedSettings";
 
 interface Settings extends StoredSettings {
@@ -19,6 +25,14 @@ interface Settings extends StoredSettings {
   setListeningText: (listeningText: RaceText) => void;
   setSoundOn: (on: boolean) => void;
   setStoryDifficulty: (difficulty: StoryDifficulty) => void;
+  /**
+   * SKIP (null) or the end of the level check: remembers this device has had
+   * it and, with a result, sets every game's difficulty to it and starts the
+   * game over nudges.
+   */
+  finishLevelCheck: (difficulty: Difficulty | null) => void;
+  /** The game over nudges left, as one game over takes one. */
+  setLevelNudges: (left: number) => void;
 }
 
 const SettingsContext = createContext<Settings | null>(null);
@@ -36,7 +50,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     value: NonNullable<StoredSettings[K]>,
   ) => {
     setSettings((s) => ({ ...s, [setting]: value }));
-    void saveSetting(setting, value);
+    void saveSetting(setting, String(value));
   };
 
   return (
@@ -58,6 +72,17 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
           set("listeningText", listeningText),
         setSoundOn: (on) => set("sound", on ? "on" : "off"),
         setStoryDifficulty: (difficulty) => set("storyDifficulty", difficulty),
+        finishLevelCheck: (difficulty) => {
+          if (difficulty) {
+            set("difficulty", difficulty);
+            setSettings((s) => ({ ...s, ownDifficulty: {} }));
+            void clearOwnDifficulties();
+            set("levelNudges", LEVEL_CHECK.nudgeGames);
+          }
+
+          set("levelCheck", "done");
+        },
+        setLevelNudges: (left) => set("levelNudges", left),
       }}
     >
       {children}

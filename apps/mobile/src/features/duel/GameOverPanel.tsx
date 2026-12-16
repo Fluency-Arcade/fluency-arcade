@@ -1,6 +1,7 @@
 import { type DuelState, missesOf } from "@fluency-arcade/core/game/duel";
 import { langText } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
+import type { ReactNode } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
@@ -16,17 +17,20 @@ import { ScoreRow } from "./ScoreRow";
 
 /**
  * Game over, in the board's place: the score (with NEW BEST for an account
- * that beat its best, or a practice duel's PRACTICE), the pack's game-over phrase, START, Stik's
+ * that beat its best, or a practice duel's PRACTICE), the pack's game-over phrase, START, the
+ * level check's `nudge` (an arcade game's), Stik's
  * tip, then every round lost as one list to review.
  */
 export function GameOverPanel({
   state,
   pack,
   onStart,
+  nudge,
 }: {
   state: DuelState;
   pack: LanguagePack;
   onStart: () => void;
+  nudge: ReactNode;
 }) {
   const t = useTranslations();
   const misses = missesOf(state.rounds);
@@ -64,6 +68,7 @@ export function GameOverPanel({
           style={styles.start}
         />
       </View>
+      {nudge}
       <GameOverCoach
         game={{
           startedAt: state.startedAt,

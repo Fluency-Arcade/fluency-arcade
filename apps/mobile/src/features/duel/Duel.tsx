@@ -1,3 +1,4 @@
+import { missesOf } from "@fluency-arcade/core/game/duel";
 import { hasListeningSentences } from "@fluency-arcade/core/game/minigames/listening/listeningRounds";
 import { duelDirection } from "@fluency-arcade/core/game/minigames/shared/ids";
 import type { Difficulty, Direction } from "@fluency-arcade/core/game/types";
@@ -7,6 +8,7 @@ import { useTranslations } from "use-intl";
 
 import { Screen } from "@/components/Screen";
 import { ListeningChips } from "@/features/arcade/GameChips";
+import { LevelNudge } from "@/features/level-check/LevelNudge";
 import { useSettings } from "@/features/settings/SettingsProvider";
 import { minigameName } from "@/game/minigames/minigameName";
 import {
@@ -85,7 +87,21 @@ export function Duel({
       <DuelFrame name={minigameName(t, minigameId)} onBack={onBack}>
         <Hud state={state} />
         {state.phase === "gameOver" ? (
-          <GameOverPanel state={state} pack={pack} onStart={start} />
+          <GameOverPanel
+            state={state}
+            pack={pack}
+            onStart={start}
+            nudge={
+              // Only Listening is an arcade game here; a practice duel has no difficulty of its own.
+              arcade && (
+                <LevelNudge
+                  game="listening"
+                  rounds={state.rounds.length}
+                  right={state.rounds.length - missesOf(state.rounds).length}
+                />
+              )
+            }
+          />
         ) : (
           <DuelBoard
             state={state}

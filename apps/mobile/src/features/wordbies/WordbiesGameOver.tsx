@@ -1,5 +1,5 @@
 import type { WordbiesState } from "@fluency-arcade/core/features/wordbies/wordbies";
-import { padScore } from "@fluency-arcade/core/game/duel";
+import { missesOf, padScore } from "@fluency-arcade/core/game/duel";
 import { langText } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { Image, ScrollView, StyleSheet, Text, View } from "react-native";
@@ -9,6 +9,7 @@ import { LangText } from "@/components/LangText";
 import { PixelButton } from "@/components/ui/PixelButton";
 import { Stik } from "@/features/coach/Stik";
 import { ScoreRow } from "@/features/duel/ScoreRow";
+import { LevelNudge } from "@/features/level-check/LevelNudge";
 import { ART } from "@/lib/pixelSteps";
 import { useAnnounce } from "@/lib/useAnnounce";
 import { useReduceMotion } from "@/lib/useReduceMotion";
@@ -25,7 +26,8 @@ const MOB = 3;
 /**
  * A Wordbies run's game over (`Wd53AApp`): Stik wincing with Wordbies at
  * the door, then the solo game over with the wave reached, the pack's
- * phrase, START to play again, GOT THROUGH and KNOCKED OUT.
+ * phrase, START to play again, the level check's nudge, GOT THROUGH and
+ * KNOCKED OUT.
  */
 export function WordbiesGameOver({
   state,
@@ -83,6 +85,11 @@ export function WordbiesGameOver({
             style={styles.start}
           />
         </View>
+        <LevelNudge
+          game="wordbies"
+          rounds={state.rounds.length}
+          right={state.rounds.length - missesOf(state.rounds).length}
+        />
         {state.rounds.length > 0 && <WordbiesReview state={state} />}
       </ScrollView>
     </>
