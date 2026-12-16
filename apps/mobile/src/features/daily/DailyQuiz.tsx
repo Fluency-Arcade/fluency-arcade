@@ -1,8 +1,11 @@
+import { dailyItemNumber } from "@fluency-arcade/core/features/daily/daily";
 import { DAILY_OPTS } from "@fluency-arcade/core/features/daily/dailySet";
-import { wordStrikeRules } from "@fluency-arcade/core/game/minigames/word-strike/wordStrikeRounds";
+import type { DuelState } from "@fluency-arcade/core/game/duel";
+import { multipleChoiceRules } from "@fluency-arcade/core/game/minigames/multiple-choice/multipleChoiceRounds";
+import { duelDirection } from "@fluency-arcade/core/game/minigames/shared/ids";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useQuery } from "@tanstack/react-query";
-import { StyleSheet, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { Screen } from "@/components/Screen";
@@ -11,21 +14,25 @@ import { Hud } from "@/features/duel/Hud";
 import { HurtFlash } from "@/features/duel/HurtFlash";
 import { PromptBoard } from "@/features/duel/PromptBoard";
 import { useSaveDuel } from "@/features/duel/useSaveGame";
-import { WordStrikeControls } from "@/game/minigames/word-strike/WordStrikeControls";
+import type { ControlsProps } from "@/game/controlsProps";
+import { ChoiceControls } from "@/game/minigames/shared/ChoiceControls";
 import { useSoloDuel } from "@/game/useSoloDuel";
 import { useReduceMotion } from "@/lib/useReduceMotion";
-import { BORDER, colors } from "@/theme/theme";
+import { BORDER, colors, fonts } from "@/theme/theme";
 
 import { DailyDone } from "./DailyDone";
+import { DailySay } from "./DailySay";
 import { dailyQuery } from "./dailyStatus";
 
 /**
- * The daily challenge, for a signed-in account: a Word Strike duel on Normal,
- * target to base, over the set of the UTC day `day` (the server's, read on
- * arrival), ending on DAILY DONE. Its run goes into word history, where the
- * server counts it for the streak; it keeps no best score.
+ * The daily challenge's quiz, for a signed-in account (round 60, option A,
+ * board Dl60APhone): a Multiple choice duel on Normal, target to base, over
+ * the set of the UTC day `day` (the server's, read on arrival), each item's
+ * meaning picked from four, one per row, ending on DAILY DONE. Its run is
+ * recorded as the web's quiz run is, so it goes into word history, where the
+ * server counts it for the day and the streak; it keeps no best score.
  */
-export function DailyDuel({
+export function DailyQuiz({
   pack,
   day,
   onBack,
@@ -44,7 +51,7 @@ export function DailyDuel({
   const daily = { day };
   const { state, fuseLit, start, submit } = useSoloDuel(
     pack,
-    wordStrikeRules,
+    multipleChoiceRules,
     DAILY_OPTS,
     null,
     { daily },
@@ -52,8 +59,8 @@ export function DailyDuel({
   const sent = useSaveDuel(
     {
       packId,
-      minigameId: wordStrikeRules.id,
-      direction: DAILY_OPTS.direction,
+      minigameId: multipleChoiceRules.id,
+      direction: duelDirection(multipleChoiceRules.id, DAILY_OPTS.direction),
       daily,
     },
     state,
@@ -69,7 +76,11 @@ export function DailyDuel({
 
   return (
     <Screen>
-      <DuelFrame name={t("daily.tag")} onBack={over ? onDone : onBack}>
+      <DuelFrame
+        name={t("daily.tag")}
+        onBack={over ? onDone : onBack}
+        status={!over && <ItemCount state={state} />}
+      >
         <Hud state={state} />
         {over ? (
           <DailyDone state={state} load={load} onBack={onDone} />
@@ -80,9 +91,16 @@ export function DailyDuel({
               pack={pack}
               fuseLit={fuseLit}
               onStart={start}
+              beside={
+                <DailySay
+                  key={state.round.promptId}
+                  round={state.round}
+                  target={pack.meta.target}
+                />
+              }
             />
             <View style={styles.strip}>
-              <WordStrikeControls
+              <DailyChoices
                 round={state.round}
                 phase={state.phase}
                 outcome={state.outcome}
@@ -97,7 +115,37 @@ export function DailyDuel({
   );
 }
 
+/** The four meanings, one per row, as one named group (the web's). */
+function DailyChoices(props: ControlsProps) {
+  const t = useTranslations();
+
+  return (
+    <View accessibilityLabel={t("daily.choicesAria")}>
+      <ChoiceControls {...props} column />
+    </View>
+  );
+}
+
+/** "3 / 5": the item on screen of the day's set, in the bar. */
+function ItemCount({ state }: { state: DuelState }) {
+  const t = useTranslations();
+  const item = { n: dailyItemNumber(state), total: state.dailyTotal ?? 0 };
+
+  return (
+    <Text accessibilityLabel={t("daily.itemAria", item)} style={styles.count}>
+      {t("daily.itemCount", item)}
+    </Text>
+  );
+}
+
 const styles = StyleSheet.create({
+  // "3 / 5": the item on screen of the day's set.
+  count: {
+    fontFamily: fonts.pixel,
+    fontSize: 17,
+    letterSpacing: 2,
+    color: colors.board,
+  },
   strip: {
     paddingHorizontal: 16,
     paddingTop: 14,
