@@ -645,7 +645,7 @@ export const en = {
   sharedRules: {
     combo: "Right answers in a row build a combo: up to {cap}× points.",
     stages:
-      "Get {hearts} right to reach the next stage. Each stage gives you {step} second less to answer.",
+      "Get {hearts} right to reach the next stage. Each stage gives you a little less time to answer.",
   },
   creditsLabel: "Word data:",
   sound: {

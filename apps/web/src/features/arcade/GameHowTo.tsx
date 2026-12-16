@@ -42,11 +42,7 @@ export function MinigameHowTo({
   const shared = isRoundMinigame(minigame) ? SHARED_RULES : [];
   const rules = [
     ...shared.map((key) =>
-      t(key, {
-        cap: RULES.comboCap,
-        hearts: RULES.startHearts,
-        step: RULES.fuseStepMs / 1000,
-      }),
+      t(key, { cap: RULES.comboCap, hearts: RULES.startHearts }),
     ),
     ...(rule ? [rule] : []),
   ];
