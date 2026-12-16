@@ -7,12 +7,9 @@ import {
   duePractice,
   practiceMinutes,
 } from "@fluency-arcade/core/features/wordbook/dueToday";
-import { focusPractice } from "@fluency-arcade/core/features/wordbook/focusKindName";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useId } from "react";
-
-import { practiceHref, startPractice } from "@/features/study/practiceLink";
 
 import { Button } from "../../components/ui/Button";
 import { useBook } from "./useBook";
@@ -37,9 +34,10 @@ export function DueBlock() {
 }
 
 /**
- * DUE TODAY: PRACTISE N DUE starts a practice duel over the DUE items
- * (`duePractice`), with about how long it takes and the due tomorrow count
- * under it. Under `PRACTICE_MIN_MISSED` items it can ask, the disabled block
+ * DUE TODAY: PRACTISE N DUE opens study mode's DUE deck with its exercise
+ * list open (`/study?deck=due`, #786), with about how long it takes and the
+ * due tomorrow count under it. Its count is what a practice duel over the
+ * DUE items (`duePractice`) could ask. Under `PRACTICE_MIN_MISSED` items it can ask, the disabled block
  * says why.
  */
 export function DuePractice({
@@ -111,8 +109,7 @@ function Practise({
 
   return (
     <Link
-      href={practiceHref(focusPractice(pick.kind))}
-      onNavigate={() => startPractice(focusPractice(pick.kind), pick.itemIds)}
+      href="/study?deck=due"
       className={`${w.gold} ${b.practise}`}
       aria-label={t("wordbook.focus.practiseDueAria", {
         n: due.count,
