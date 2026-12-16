@@ -131,6 +131,8 @@ guest("ARCADE: the cards don't move", async ({ page, browser }) => {
   });
 
   await expect(list.getByRole("link").first()).toBeVisible();
+  // The skeleton has the same links: measure once the streamed cards have replaced it.
+  await expect(page.locator("[inert]")).toHaveCount(0);
 
   await expectNoShift(page, browser, "/arcade", [list]);
 });
