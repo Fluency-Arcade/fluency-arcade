@@ -24,7 +24,7 @@ import { Wordbies } from "./Wordbies";
 import styles from "../duel/game.module.css";
 
 /**
- * `/wordbies`: a Wordbies run in the chosen pack, at Wordbies' own
+ * `/arcade/wordbies`: a Wordbies run in the chosen pack, at Wordbies' own
  * difficulty, Word Strike's direction and, for an account, Wordbies' own
  * WORDS FROM (#785, #823). It suspends
  * until the pack's words arrive, inside the page's Suspense, whose fallback

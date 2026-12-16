@@ -1,4 +1,5 @@
 import { fuseForStage } from "@fluency-arcade/core/config/game";
+import { gameHref } from "@fluency-arcade/core/game/gamePaths";
 import { beatsPerMinute } from "@fluency-arcade/core/game/minigames/listening/danceOff";
 import { en } from "@fluency-arcade/core/i18n/en";
 import { expect, type Page } from "@playwright/test";
@@ -87,7 +88,7 @@ test("Ticket office: its own difficulty sets its prompts, is remembered and show
     ["numbers", en.difficulty.names.easy],
     ["listening", en.difficulty.names.normal],
   ] as const) {
-    await page.goto(`/play?game=${game}`);
+    await page.goto(gameHref(game));
     await expectHydrated(chip(page, en.difficulty.label));
     await expect(chip(page, en.difficulty.label)).toHaveAccessibleName(
       chipName(en.difficulty.label, name),

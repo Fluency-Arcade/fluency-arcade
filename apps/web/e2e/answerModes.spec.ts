@@ -186,7 +186,7 @@ test("Ticket office: PICK what they ask for from four", async ({ page }) => {
 test("Wordbies: PICK the closest Wordbie's answer by its number key", async ({
   page,
 }) => {
-  await page.goto("/wordbies");
+  await page.goto("/arcade/wordbies");
   await setChip(page, en.readyChips.answerByLabel, en.readyChips.answerBy.pick);
   await page.getByRole("button", { name: en.start }).click();
 

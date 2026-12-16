@@ -43,7 +43,7 @@ async function openReady(page: Page, url: string) {
 test("nothing moves as the settings change, under START or in SETTINGS", async ({
   page,
 }) => {
-  await openReady(page, "/play?game=listening");
+  await openReady(page, "/arcade/dance-off");
   const before = await readyBoxes(page);
   const difficulty = chip(page, en.difficulty.label);
 
@@ -86,13 +86,13 @@ test("nothing moves as the settings change, under START or in SETTINGS", async (
 });
 
 test("START sits in the same spot in all four games", async ({ page }) => {
-  await openReady(page, "/play?game=listening");
+  await openReady(page, "/arcade/dance-off");
   const spot = await box(start(page));
 
   for (const url of [
-    "/wordbies",
-    "/play?game=typing-race",
-    "/play?game=numbers",
+    "/arcade/wordbies",
+    "/arcade/avalanche-run",
+    "/arcade/ticket-office",
   ]) {
     await openReady(page, url);
     expect(await box(start(page))).toEqual(spot);
@@ -104,7 +104,7 @@ test("the ready screen's keys: 1 steps the difficulty, 2 opens SETTINGS, its own
   isMobile,
 }) => {
   test.skip(isMobile, "The number keys are for a keyboard.");
-  await openReady(page, "/play?game=listening");
+  await openReady(page, "/arcade/dance-off");
   const difficulty = chip(page, en.difficulty.label);
   const text = (value: string) =>
     settingValue(page, en.listening.textLabel, value);
@@ -119,10 +119,10 @@ test("the ready screen's keys: 1 steps the difficulty, 2 opens SETTINGS, its own
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(difficulty).toHaveAccessibleName(/HARD/);
-  await expect(page).toHaveURL("/play?game=listening");
+  await expect(page).toHaveURL("/arcade/dance-off");
 
   // Ticket office has its own difficulty too (#867): 1 steps it, 2 opens SETTINGS.
-  await openReady(page, "/play?game=numbers");
+  await openReady(page, "/arcade/ticket-office");
   await expect(difficulty).toHaveAccessibleName(/NORMAL/);
   await page.keyboard.press("1");
   await expect(difficulty).toHaveAccessibleName(/HARD/);

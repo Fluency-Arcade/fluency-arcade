@@ -48,10 +48,10 @@ export function gotDown(
  * Not tried yet: the first minigame in `dealable` (the minigames this pack
  * can deal, in the minigame list's order) with no duel in `played`.
  */
-export function untried(
-  dealable: readonly string[],
+export function untried<Id extends string>(
+  dealable: readonly Id[],
   played: ReadonlySet<string>,
-): string | null {
+): Id | null {
   return dealable.find((id) => !played.has(id)) ?? null;
 }
 

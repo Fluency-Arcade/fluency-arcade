@@ -61,7 +61,7 @@ async function keepCookie(context: BrowserContext, baseURL?: string) {
 
 /** Opens Avalanche run's ready screen, its DIFFICULTY chip live. */
 async function openDifficulty(page: Page) {
-  await page.goto("/play?game=typing-race");
+  await page.goto("/arcade/avalanche-run");
   await expectHydrated(chip(page, en.difficulty.label));
 }
 

@@ -1,3 +1,4 @@
+import { GAME_SLUGS } from "@fluency-arcade/core/game/gamePaths";
 import { withSentryConfig } from "@sentry/nextjs/config";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
@@ -20,15 +21,18 @@ const nextConfig: NextConfig = {
       ].map((source) => ({ source, destination: "/", permanent: true })),
       // Gauntlet and its leaderboards were removed (#767): old leaderboard links land on the ARCADE page.
       { source: "/leaderboard", destination: "/arcade", permanent: true },
-      // Single player became ARCADE (#823): its doors page moved, and the minigame list at `/play` went.
-      // `/play?game=` is still the game runner, which a game's card and the practice links open.
+      // Single player became ARCADE (#823): its doors page moved.
       { source: "/single-player", destination: "/arcade", permanent: true },
-      {
+      // Each game moved to `/arcade/<slug>` (#894): Wordbies' page, and the game runner at `/play?game=<id>`.
+      // The first rule a request matches wins, so `/play` with no or an unknown game lands on the ARCADE page.
+      { source: "/wordbies", destination: "/arcade/wordbies", permanent: true },
+      ...Object.entries(GAME_SLUGS).map(([game, slug]) => ({
         source: "/play",
-        missing: [{ type: "query", key: "game" }],
-        destination: "/arcade",
+        has: [{ type: "query" as const, key: "game", value: game }],
+        destination: `/arcade/${slug}`,
         permanent: true,
-      },
+      })),
+      { source: "/play", destination: "/arcade", permanent: true },
     ];
   },
 };
