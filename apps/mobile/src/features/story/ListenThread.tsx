@@ -57,6 +57,8 @@ export function ListenThread({
           label={t("story.replay")}
           icon={<Speaker on color={colors.ink} waveColor={colors.ink} />}
           onPress={listen.replay}
+          style={styles.control}
+          labelStyle={styles.controlLabel}
         />
         <PixelButton
           icon={<PauseGlyph playing={listen.playing} color={colors.ink} />}
@@ -64,7 +66,7 @@ export function ListenThread({
             listen.playing ? t("story.pause") : t("story.resume")
           }
           onPress={listen.toggle}
-          style={styles.outlined}
+          style={[styles.control, styles.outlined]}
         />
         <PixelButton
           label={t("story.breakdown")}
@@ -72,7 +74,8 @@ export function ListenThread({
           onPress={() => {
             setOpen(!open);
           }}
-          style={styles.outlined}
+          style={[styles.control, styles.outlined, open && styles.opened]}
+          labelStyle={[styles.controlLabel, open && styles.openedLabel]}
         />
       </View>
     </View>
@@ -100,11 +103,17 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     flexWrap: "wrap",
     justifyContent: "center",
-    gap: 12,
+    gap: 8,
   },
+  // Narrower than the app's other buttons, so all three fit one row (as the web's phone width).
+  control: { paddingHorizontal: 12 },
+  controlLabel: { fontSize: 16, letterSpacing: 1 },
   outlined: {
     backgroundColor: colors.board,
     borderColor: colors.ink,
     boxShadow: "none",
   },
+  // BREAKDOWN while its fold is open: ink, as the web's.
+  opened: { backgroundColor: colors.ink },
+  openedLabel: { color: colors.board },
 });
