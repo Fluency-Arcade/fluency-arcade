@@ -7921,5 +7921,71 @@
     "base": ["lift", "elevator"],
     "tier": 2,
     "everyday": true
+  },
+  {
+    "id": "glacé.iced",
+    "kind": "word",
+    "target": "glacé",
+    "targetAlt": ["glacée"],
+    "base": [
+      "iced",
+      "ice-cold"
+    ],
+    "tier": 2,
+    "everyday": true
+  },
+  {
+    "id": "le-croissant.croissant",
+    "kind": "word",
+    "target": "le croissant",
+    "base": [
+      "croissant"
+    ],
+    "tier": 2,
+    "everyday": true
+  },
+  {
+    "id": "l'euro.euro",
+    "kind": "word",
+    "target": "l'euro",
+    "base": [
+      "euro"
+    ],
+    "tier": 1,
+    "everyday": true
+  },
+  {
+    "id": "épicé.spicy",
+    "kind": "word",
+    "target": "épicé",
+    "targetAlt": ["épicée"],
+    "base": [
+      "spicy",
+      "hot (spicy)"
+    ],
+    "tier": 2,
+    "everyday": true
+  },
+  {
+    "id": "délicieux.delicious",
+    "kind": "word",
+    "target": "délicieux",
+    "targetAlt": ["délicieuse"],
+    "base": [
+      "delicious"
+    ],
+    "tier": 2,
+    "everyday": true
+  },
+  {
+    "id": "s-il-vous-plaît.please",
+    "kind": "word",
+    "target": "s'il vous plaît",
+    "targetAlt": ["s'il te plaît"],
+    "base": [
+      "please"
+    ],
+    "tier": 1,
+    "everyday": true
   }
 ]

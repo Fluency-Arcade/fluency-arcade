@@ -1256,5 +1256,17 @@
   {
     "itemId": "le-pourboire.tip",
     "note": "From pour boire, \"for a drink\"; advice called a tip is un conseil."
+  },
+  {
+    "itemId": "glacé.iced",
+    "note": "Glacé is chilled with ice; plain cold is froid."
+  },
+  {
+    "itemId": "épicé.spicy",
+    "note": "Épicé is spicy; chaud is hot to the touch."
+  },
+  {
+    "itemId": "s-il-vous-plaît.please",
+    "note": "S'il vous plaît is polite or plural; to a friend say s'il te plaît."
   }
 ]
