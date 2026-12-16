@@ -803,10 +803,6 @@
         "base": "Here’s the money. Thank you.",
         "items": [
           {
-            "id": "aquí.here",
-            "form": "Aquí"
-          },
-          {
             "id": "tener.to-have",
             "form": "tiene"
           },
@@ -873,27 +869,20 @@
       },
       {
         "speaker": "you",
-        "target": "Voy al parque. ¿Puedo tomar este autobús?",
-        "base": "I’m going to the park. Can I take this bus?",
+        "target": "Voy al parque. ¿Este autobús va allí?",
+        "base": "I’m going to the park. Does this bus go there?",
         "accepted": [
-          "Voy al parque. ¿Puedo coger este autobús?",
-          "Voy al parque. ¿Puedo tomar este bus?"
+          "Voy al parque. ¿Va allí este autobús?",
+          "Voy al parque. ¿Este bus va allí?"
         ],
         "items": [
           {
             "id": "ir.to-go",
-            "form": "Voy"
+            "form": "va"
           },
           {
             "id": "el-parque.park",
             "form": "parque"
-          },
-          {
-            "id": "poder.to-be-able-to",
-            "form": "Puedo"
-          },
-          {
-            "id": "tomar.to-take"
           },
           {
             "id": "el-autobús.bus",
@@ -912,14 +901,18 @@
             "note": "a + el becomes al"
           },
           {
-            "text": "¿Puedo tomar",
-            "base": "can I take",
-            "note": "Poder + infinitive; o turns into ue"
-          },
-          {
-            "text": "este autobús",
+            "text": "¿Este autobús",
             "base": "this bus",
             "grammar": "grammar.demonstrative"
+          },
+          {
+            "text": "va",
+            "base": "does it go",
+            "note": "From ir “to go”"
+          },
+          {
+            "text": "allí",
+            "base": "there"
           }
         ]
       },
@@ -1054,8 +1047,7 @@
           {
             "text": "se tarda",
             "base": "does it take",
-            "grammar": "grammar.reflexive",
-            "note": "se makes it “one takes”, about anyone"
+            "note": "Impersonal se, not reflexive: “one takes”, about anyone"
           },
           {
             "text": "hasta el parque",
@@ -1082,7 +1074,7 @@
           {
             "text": "Se tarda",
             "base": "it takes",
-            "grammar": "grammar.reflexive"
+            "note": "Impersonal se, not reflexive: “one takes”, about anyone"
           },
           {
             "text": "unos",
@@ -1327,10 +1319,10 @@
       },
       {
         "speaker": "you",
-        "target": "Sí, está bien. Agua también, por favor.",
+        "target": "Sí, está bien. También agua, por favor.",
         "base": "Yes, that’s fine. Water too, please.",
         "accepted": [
-          "Sí, está bien. También agua, por favor."
+          "Sí, está bien. Agua también, por favor."
         ],
         "items": [
           {
@@ -1339,7 +1331,7 @@
           },
           {
             "id": "el-agua.water",
-            "form": "Agua"
+            "form": "agua"
           }
         ],
         "breakdown": [
@@ -1353,12 +1345,12 @@
             "grammar": "grammar.estar"
           },
           {
-            "text": "Agua",
-            "base": "water"
+            "text": "También",
+            "base": "too, as well"
           },
           {
-            "text": "también",
-            "base": "too, as well"
+            "text": "agua",
+            "base": "water"
           },
           {
             "text": "por favor",
@@ -1368,12 +1360,12 @@
       },
       {
         "speaker": "staff",
-        "target": "Muy bien. ¡Disfrute de la comida!",
+        "target": "Muy bien. ¡Que disfrute de la comida!",
         "base": "Very good. Enjoy your meal!",
         "items": [
           {
             "id": "disfrutar.to-enjoy",
-            "form": "Disfrute"
+            "form": "disfrute"
           },
           {
             "id": "la-comida.food",
@@ -1386,9 +1378,9 @@
             "base": "very good"
           },
           {
-            "text": "¡Disfrute",
+            "text": "¡Que disfrute",
             "base": "enjoy",
-            "note": "Polite usted command of disfrutar"
+            "note": "Que + disfrute: how you wish someone something"
           },
           {
             "text": "de la comida",
