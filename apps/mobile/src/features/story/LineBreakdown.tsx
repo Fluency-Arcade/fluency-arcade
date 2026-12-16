@@ -37,7 +37,7 @@ export function LineBreakdown({
                 {` · ${point.base}`}
               </Text>
             )}
-            {part.note != null && <Text style={styles.more}>{part.note}</Text>}
+            {part.note ? <Text style={styles.more}>{part.note}</Text> : null}
           </View>
         </View>
       ))}
