@@ -1,0 +1,1512 @@
+[
+  {
+    "id": "cafe",
+    "name": "At the café",
+    "target": "Au café",
+    "icon": "cup",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Bonjour ! Voici la carte.",
+        "base": "Hello! Here’s the menu.",
+        "items": [
+          {
+            "id": "la-carte.card",
+            "form": "carte"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Bonjour",
+            "base": "hello"
+          },
+          {
+            "text": "Voici",
+            "base": "here is"
+          },
+          {
+            "text": "la carte",
+            "base": "the menu",
+            "grammar": "grammar.definite-article",
+            "note": "Also “card”: in a café or restaurant it’s the menu"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Un café, s'il vous plaît.",
+        "base": "One coffee, please.",
+        "accepted": [
+          "Un café s'il vous plaît."
+        ],
+        "items": [
+          {
+            "id": "le-café.coffee",
+            "form": "café"
+          },
+          {
+            "id": "s-il-vous-plaît.please",
+            "form": "s'il vous plaît"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Un café",
+            "base": "one coffee",
+            "grammar": "grammar.indefinite-article",
+            "note": "Ordering a café gets you a small black espresso"
+          },
+          {
+            "text": "s'il vous plaît",
+            "base": "please",
+            "note": "Literally “if it pleases you”: the polite way to ask"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Un café chaud ?",
+        "base": "A hot coffee?",
+        "items": [
+          {
+            "id": "le-café.coffee",
+            "form": "café"
+          },
+          {
+            "id": "chaud.hot",
+            "form": "chaud"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Un café",
+            "base": "a coffee",
+            "grammar": "grammar.indefinite-article"
+          },
+          {
+            "text": "chaud",
+            "base": "hot",
+            "note": "Adjectives usually follow the noun"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Non, un café glacé, s'il vous plaît.",
+        "base": "No, an iced coffee, please.",
+        "accepted": [
+          "Non, un café glacé s'il vous plaît.",
+          "Non un café glacé, s'il vous plaît.",
+          "Non un café glacé s'il vous plaît."
+        ],
+        "items": [
+          {
+            "id": "le-café.coffee",
+            "form": "café"
+          },
+          {
+            "id": "glacé.iced",
+            "form": "glacé"
+          },
+          {
+            "id": "s-il-vous-plaît.please",
+            "form": "s'il vous plaît"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Non",
+            "base": "no"
+          },
+          {
+            "text": "un café",
+            "base": "a coffee",
+            "grammar": "grammar.indefinite-article"
+          },
+          {
+            "text": "glacé",
+            "base": "iced"
+          },
+          {
+            "text": "s'il vous plaît",
+            "base": "please",
+            "note": "Literally “if it pleases you”: the polite way to ask"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Avec du lait et du sucre ?",
+        "base": "With milk and sugar?",
+        "items": [
+          {
+            "id": "le-lait.milk",
+            "form": "lait"
+          },
+          {
+            "id": "le-sucre.sugar",
+            "form": "sucre"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Avec",
+            "base": "with",
+            "grammar": "grammar.preposition"
+          },
+          {
+            "text": "du lait",
+            "base": "some milk",
+            "grammar": "grammar.partitive"
+          },
+          {
+            "text": "et",
+            "base": "and"
+          },
+          {
+            "text": "du sucre",
+            "base": "some sugar",
+            "grammar": "grammar.partitive"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Juste un peu de lait. Et un croissant aussi, s'il vous plaît.",
+        "base": "Just a little milk. And a croissant too, please.",
+        "accepted": [
+          "Juste un peu de lait. Et un croissant aussi s'il vous plaît."
+        ],
+        "items": [
+          {
+            "id": "peu.little",
+            "form": "peu"
+          },
+          {
+            "id": "le-lait.milk",
+            "form": "lait"
+          },
+          {
+            "id": "le-croissant.croissant",
+            "form": "croissant"
+          },
+          {
+            "id": "aussi.also",
+            "form": "aussi"
+          },
+          {
+            "id": "s-il-vous-plaît.please",
+            "form": "s'il vous plaît"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Juste",
+            "base": "just"
+          },
+          {
+            "text": "un peu de",
+            "base": "a little",
+            "note": "After “un peu”, “some” is just de"
+          },
+          {
+            "text": "lait",
+            "base": "milk"
+          },
+          {
+            "text": "Et",
+            "base": "and"
+          },
+          {
+            "text": "un croissant",
+            "base": "a croissant",
+            "grammar": "grammar.indefinite-article"
+          },
+          {
+            "text": "aussi",
+            "base": "too"
+          },
+          {
+            "text": "s'il vous plaît",
+            "base": "please",
+            "note": "Literally “if it pleases you”: the polite way to ask"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Vous payez par carte ou en espèces ?",
+        "base": "Are you paying by card or cash?",
+        "items": [
+          {
+            "id": "payer.to-pay",
+            "form": "payez"
+          },
+          {
+            "id": "la-carte.card",
+            "form": "carte"
+          },
+          {
+            "id": "les-espèces.cash",
+            "form": "espèces"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Vous payez",
+            "base": "you’re paying",
+            "grammar": "grammar.present-er",
+            "note": "payer “to pay”"
+          },
+          {
+            "text": "par carte",
+            "base": "by card"
+          },
+          {
+            "text": "ou",
+            "base": "or",
+            "note": "Without the accent; où with one means “where”"
+          },
+          {
+            "text": "en espèces",
+            "base": "in cash",
+            "grammar": "grammar.preposition"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Par carte. Merci beaucoup !",
+        "base": "By card. Thank you very much!",
+        "accepted": [
+          "Par carte, merci beaucoup !"
+        ],
+        "items": [
+          {
+            "id": "la-carte.card",
+            "form": "carte"
+          },
+          {
+            "id": "merci.thank-you",
+            "form": "Merci"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Par carte",
+            "base": "by card",
+            "grammar": "grammar.preposition"
+          },
+          {
+            "text": "Merci beaucoup",
+            "base": "thank you very much"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "train",
+    "name": "On the train",
+    "target": "Dans le train",
+    "icon": "train",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Votre billet, s'il vous plaît.",
+        "base": "Your ticket, please.",
+        "items": [
+          {
+            "id": "le-billet.ticket",
+            "form": "billet"
+          },
+          {
+            "id": "s-il-vous-plaît.please",
+            "form": "s'il vous plaît"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Votre billet",
+            "base": "your ticket",
+            "grammar": "grammar.possessive"
+          },
+          {
+            "text": "s'il vous plaît",
+            "base": "please",
+            "note": "Literally “if it pleases you”: the polite way to ask"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Oui, voici mon billet.",
+        "base": "Yes, here’s my ticket.",
+        "accepted": [
+          "Oui voici mon billet."
+        ],
+        "items": [
+          {
+            "id": "le-billet.ticket",
+            "form": "billet"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Oui",
+            "base": "yes"
+          },
+          {
+            "text": "voici",
+            "base": "here is"
+          },
+          {
+            "text": "mon billet",
+            "base": "my ticket",
+            "grammar": "grammar.possessive"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Votre place est là-bas.",
+        "base": "Your seat is over there.",
+        "items": [
+          {
+            "id": "la-place.place",
+            "form": "place"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Votre place",
+            "base": "your seat",
+            "grammar": "grammar.possessive"
+          },
+          {
+            "text": "est",
+            "base": "is",
+            "grammar": "grammar.etre"
+          },
+          {
+            "text": "là-bas",
+            "base": "over there"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Où sont les toilettes ?",
+        "base": "Where are the toilets?",
+        "items": [
+          {
+            "id": "les-toilettes.toilet",
+            "form": "les toilettes"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Où",
+            "base": "where"
+          },
+          {
+            "text": "sont",
+            "base": "are",
+            "grammar": "grammar.etre"
+          },
+          {
+            "text": "les toilettes",
+            "base": "the toilet",
+            "grammar": "grammar.definite-article",
+            "note": "Always plural in French"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Les toilettes sont au fond de la voiture.",
+        "base": "The toilet is at the back of the carriage.",
+        "items": [
+          {
+            "id": "les-toilettes.toilet",
+            "form": "Les toilettes"
+          },
+          {
+            "id": "le-fond.bottom",
+            "form": "fond"
+          },
+          {
+            "id": "la-voiture.car",
+            "form": "voiture"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Les toilettes",
+            "base": "the toilet",
+            "grammar": "grammar.definite-article"
+          },
+          {
+            "text": "sont",
+            "base": "are",
+            "grammar": "grammar.etre"
+          },
+          {
+            "text": "au fond de",
+            "base": "at the back of",
+            "grammar": "grammar.contraction",
+            "note": "à + le becomes au"
+          },
+          {
+            "text": "la voiture",
+            "base": "the carriage",
+            "grammar": "grammar.definite-article",
+            "note": "A train carriage is une voiture too"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "On arrive à quelle heure à Lyon ?",
+        "base": "What time do we arrive in Lyon?",
+        "accepted": [
+          "À quelle heure on arrive à Lyon ?",
+          "À quelle heure arrive-t-on à Lyon ?",
+          "On arrive à Lyon à quelle heure ?"
+        ],
+        "items": [
+          {
+            "id": "arriver.to-arrive",
+            "form": "arrive"
+          },
+          {
+            "id": "l'heure.hour",
+            "form": "heure"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "On arrive",
+            "base": "we arrive",
+            "grammar": "grammar.present-er",
+            "note": "On, literally “one”, is the everyday “we”"
+          },
+          {
+            "text": "à quelle heure",
+            "base": "at what time"
+          },
+          {
+            "text": "à Lyon",
+            "base": "in Lyon",
+            "grammar": "grammar.preposition"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Nous arrivons à quinze heures.",
+        "base": "We arrive at three p.m.",
+        "items": [
+          {
+            "id": "arriver.to-arrive",
+            "form": "arrivons"
+          },
+          {
+            "id": "l'heure.hour",
+            "form": "heures"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Nous arrivons",
+            "base": "we arrive",
+            "grammar": "grammar.present-er"
+          },
+          {
+            "text": "à quinze heures",
+            "base": "at 15:00",
+            "grammar": "grammar.preposition",
+            "note": "Timetables use the 24-hour clock"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Merci, bonne journée !",
+        "base": "Thank you. Have a nice day!",
+        "accepted": [
+          "Merci bonne journée !"
+        ],
+        "items": [
+          {
+            "id": "merci.thank-you",
+            "form": "Merci"
+          },
+          {
+            "id": "bon.good",
+            "form": "bonne"
+          },
+          {
+            "id": "la-journée.day",
+            "form": "journée"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Merci",
+            "base": "thank you"
+          },
+          {
+            "text": "bonne",
+            "base": "good",
+            "grammar": "grammar.adjective-agreement",
+            "note": "bon becomes bonne before a feminine noun"
+          },
+          {
+            "text": "journée",
+            "base": "day"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "market",
+    "name": "At the market",
+    "target": "Au marché",
+    "icon": "apple",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Bonjour ! Les pommes sont très bonnes.",
+        "base": "Hello! The apples are very good.",
+        "items": [
+          {
+            "id": "la-pomme.apple",
+            "form": "pommes"
+          },
+          {
+            "id": "très.very",
+            "form": "très"
+          },
+          {
+            "id": "bon.good",
+            "form": "bonnes"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Bonjour",
+            "base": "hello"
+          },
+          {
+            "text": "Les pommes",
+            "base": "the apples",
+            "grammar": "grammar.definite-article"
+          },
+          {
+            "text": "sont",
+            "base": "are",
+            "grammar": "grammar.etre"
+          },
+          {
+            "text": "très",
+            "base": "very"
+          },
+          {
+            "text": "bonnes",
+            "base": "good",
+            "grammar": "grammar.adjective-agreement",
+            "note": "Feminine plural, to match pommes"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "C'est combien, ces pommes ?",
+        "base": "How much are these apples?",
+        "accepted": [
+          "C'est combien ces pommes ?",
+          "Combien coûtent ces pommes ?",
+          "Elles coûtent combien, ces pommes ?"
+        ],
+        "items": [
+          {
+            "id": "combien.how-much",
+            "form": "combien"
+          },
+          {
+            "id": "la-pomme.apple",
+            "form": "pommes"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "C'est",
+            "base": "it is",
+            "grammar": "grammar.etre"
+          },
+          {
+            "text": "combien",
+            "base": "how much"
+          },
+          {
+            "text": "ces pommes",
+            "base": "these apples",
+            "grammar": "grammar.demonstrative"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Trois pommes pour deux euros.",
+        "base": "Three apples for two euros.",
+        "items": [
+          {
+            "id": "la-pomme.apple",
+            "form": "pommes"
+          },
+          {
+            "id": "l'euro.euro",
+            "form": "euros"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Trois pommes",
+            "base": "three apples"
+          },
+          {
+            "text": "pour",
+            "base": "for",
+            "grammar": "grammar.preposition"
+          },
+          {
+            "text": "deux euros",
+            "base": "two euros"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "C'est un peu cher. Vous pouvez me faire un prix ?",
+        "base": "That’s a bit expensive. Can you give me a better price?",
+        "items": [
+          {
+            "id": "peu.little",
+            "form": "peu"
+          },
+          {
+            "id": "cher.expensive",
+            "form": "cher"
+          },
+          {
+            "id": "pouvoir.can",
+            "form": "pouvez"
+          },
+          {
+            "id": "faire.to-do",
+            "form": "faire"
+          },
+          {
+            "id": "le-prix.price",
+            "form": "prix"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "C'est",
+            "base": "it is",
+            "grammar": "grammar.etre"
+          },
+          {
+            "text": "un peu",
+            "base": "a bit"
+          },
+          {
+            "text": "cher",
+            "base": "expensive"
+          },
+          {
+            "text": "Vous pouvez",
+            "base": "can you",
+            "note": "pouvoir “can”"
+          },
+          {
+            "text": "me faire un prix",
+            "base": "give me a good price",
+            "note": "Set phrase: faire un prix is to knock something off"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "D'accord. Je vous en donne quatre.",
+        "base": "All right. I’ll give you four.",
+        "items": [
+          {
+            "id": "donner.to-give",
+            "form": "donne"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "D'accord",
+            "base": "all right"
+          },
+          {
+            "text": "Je vous en donne",
+            "base": "I’ll give you (of them)",
+            "grammar": "grammar.present-er",
+            "note": "en stands for “of them”"
+          },
+          {
+            "text": "quatre",
+            "base": "four"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Des fraises aussi, s'il vous plaît.",
+        "base": "Some strawberries too, please.",
+        "accepted": [
+          "Des fraises aussi s'il vous plaît."
+        ],
+        "items": [
+          {
+            "id": "la-fraise.strawberry",
+            "form": "fraises"
+          },
+          {
+            "id": "aussi.also",
+            "form": "aussi"
+          },
+          {
+            "id": "s-il-vous-plaît.please",
+            "form": "s'il vous plaît"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Des fraises",
+            "base": "some strawberries",
+            "grammar": "grammar.indefinite-article"
+          },
+          {
+            "text": "aussi",
+            "base": "too"
+          },
+          {
+            "text": "s'il vous plaît",
+            "base": "please",
+            "note": "Literally “if it pleases you”: the polite way to ask"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Très bien. Ça fait cinq euros en tout.",
+        "base": "Very good. That’s five euros altogether.",
+        "items": [
+          {
+            "id": "faire.to-do",
+            "form": "fait"
+          },
+          {
+            "id": "l'euro.euro",
+            "form": "euros"
+          },
+          {
+            "id": "tout.everything",
+            "form": "tout"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Très bien",
+            "base": "very good"
+          },
+          {
+            "text": "Ça fait",
+            "base": "that makes"
+          },
+          {
+            "text": "cinq euros",
+            "base": "five euros"
+          },
+          {
+            "text": "en tout",
+            "base": "altogether"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Voilà l'argent. Merci, au revoir !",
+        "base": "Here’s the money. Thank you, goodbye!",
+        "accepted": [
+          "Voilà l'argent. Merci au revoir !",
+          "Voici l'argent. Merci, au revoir !"
+        ],
+        "items": [
+          {
+            "id": "l'argent.money",
+            "form": "l'argent"
+          },
+          {
+            "id": "merci.thank-you",
+            "form": "Merci"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Voilà",
+            "base": "there you are"
+          },
+          {
+            "text": "l'argent",
+            "base": "the money",
+            "grammar": "grammar.definite-article"
+          },
+          {
+            "text": "Merci",
+            "base": "thank you"
+          },
+          {
+            "text": "au revoir",
+            "base": "goodbye"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bus-stop",
+    "name": "At the bus stop",
+    "target": "À l'arrêt de bus",
+    "icon": "bus",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Bonjour. Vous allez où ?",
+        "base": "Hello. Where are you going?",
+        "items": [
+          {
+            "id": "aller.to-go",
+            "form": "allez"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Bonjour",
+            "base": "hello"
+          },
+          {
+            "text": "Vous allez",
+            "base": "you’re going",
+            "note": "aller “to go”"
+          },
+          {
+            "text": "où",
+            "base": "where",
+            "note": "In speech the question word can come last"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Je vais à la gare. Je peux prendre ce bus ?",
+        "base": "I’m going to the station. Can I take this bus?",
+        "items": [
+          {
+            "id": "aller.to-go",
+            "form": "vais"
+          },
+          {
+            "id": "la-gare.train-station",
+            "form": "gare"
+          },
+          {
+            "id": "pouvoir.can",
+            "form": "peux"
+          },
+          {
+            "id": "prendre.to-take",
+            "form": "prendre"
+          },
+          {
+            "id": "le-bus.bus",
+            "form": "bus"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Je vais",
+            "base": "I’m going"
+          },
+          {
+            "text": "à la gare",
+            "base": "to the station",
+            "grammar": "grammar.preposition"
+          },
+          {
+            "text": "Je peux",
+            "base": "can I",
+            "note": "The rising voice makes it a question"
+          },
+          {
+            "text": "prendre",
+            "base": "take"
+          },
+          {
+            "text": "ce bus",
+            "base": "this bus",
+            "grammar": "grammar.demonstrative"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Non, prenez le bus en face.",
+        "base": "No, take the bus across the road.",
+        "items": [
+          {
+            "id": "prendre.to-take",
+            "form": "prenez"
+          },
+          {
+            "id": "le-bus.bus",
+            "form": "bus"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Non",
+            "base": "no"
+          },
+          {
+            "text": "prenez",
+            "base": "take",
+            "note": "The vous form on its own gives an instruction"
+          },
+          {
+            "text": "le bus",
+            "base": "the bus",
+            "grammar": "grammar.definite-article"
+          },
+          {
+            "text": "en face",
+            "base": "opposite"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Il passe quand, ce bus ?",
+        "base": "When does that bus come?",
+        "accepted": [
+          "Il passe quand ce bus ?",
+          "Quand est-ce qu'il passe, ce bus ?",
+          "Quand passe ce bus ?"
+        ],
+        "items": [
+          {
+            "id": "passer.to-pass",
+            "form": "passe"
+          },
+          {
+            "id": "le-bus.bus",
+            "form": "bus"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Il passe",
+            "base": "it comes by",
+            "grammar": "grammar.present-er",
+            "note": "passer: what a bus does at its stop"
+          },
+          {
+            "text": "quand",
+            "base": "when"
+          },
+          {
+            "text": "ce bus",
+            "base": "that bus",
+            "grammar": "grammar.demonstrative"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Il arrive dans cinq minutes.",
+        "base": "It’s coming in five minutes.",
+        "items": [
+          {
+            "id": "arriver.to-arrive",
+            "form": "arrive"
+          },
+          {
+            "id": "la-minute.minute",
+            "form": "minutes"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Il arrive",
+            "base": "it arrives",
+            "grammar": "grammar.present-er"
+          },
+          {
+            "text": "dans",
+            "base": "in",
+            "grammar": "grammar.preposition"
+          },
+          {
+            "text": "cinq minutes",
+            "base": "five minutes"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Il faut combien de temps pour aller à la gare ?",
+        "base": "How long does it take to get to the station?",
+        "accepted": [
+          "Il faut combien de temps pour aller jusqu'à la gare ?",
+          "Combien de temps faut-il pour aller à la gare ?"
+        ],
+        "items": [
+          {
+            "id": "combien.how-much",
+            "form": "combien"
+          },
+          {
+            "id": "le-temps.time",
+            "form": "temps"
+          },
+          {
+            "id": "aller.to-go",
+            "form": "aller"
+          },
+          {
+            "id": "la-gare.train-station",
+            "form": "gare"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Il faut",
+            "base": "it takes",
+            "note": "From falloir, “to be needed”"
+          },
+          {
+            "text": "combien de temps",
+            "base": "how much time"
+          },
+          {
+            "text": "pour aller",
+            "base": "to get"
+          },
+          {
+            "text": "à la gare",
+            "base": "to the station",
+            "grammar": "grammar.preposition"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Il faut environ vingt minutes.",
+        "base": "It takes about twenty minutes.",
+        "items": [
+          {
+            "id": "environ.about",
+            "form": "environ"
+          },
+          {
+            "id": "la-minute.minute",
+            "form": "minutes"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Il faut",
+            "base": "it takes"
+          },
+          {
+            "text": "environ",
+            "base": "about"
+          },
+          {
+            "text": "vingt minutes",
+            "base": "twenty minutes"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "D'accord, je comprends. Merci beaucoup.",
+        "base": "Okay, I understand. Thank you very much.",
+        "accepted": [
+          "D'accord je comprends. Merci beaucoup."
+        ],
+        "items": [
+          {
+            "id": "comprendre.to-understand",
+            "form": "comprends"
+          },
+          {
+            "id": "merci.thank-you",
+            "form": "Merci"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "D'accord",
+            "base": "okay"
+          },
+          {
+            "text": "je comprends",
+            "base": "I understand",
+            "grammar": "grammar.present-ir-re",
+            "note": "comprendre “to understand”"
+          },
+          {
+            "text": "Merci beaucoup",
+            "base": "thank you very much"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "restaurant",
+    "name": "At the restaurant",
+    "target": "Au restaurant",
+    "icon": "bowl",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Bonsoir ! Asseyez-vous ici, je vous en prie.",
+        "base": "Good evening! Please sit here.",
+        "items": [
+          {
+            "id": "asseoir.to-sit-down",
+            "form": "Asseyez"
+          },
+          {
+            "id": "ici.here",
+            "form": "ici"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Bonsoir",
+            "base": "good evening"
+          },
+          {
+            "text": "Asseyez-vous",
+            "base": "sit down",
+            "grammar": "grammar.reflexive",
+            "note": "s'asseoir “to sit down”"
+          },
+          {
+            "text": "ici",
+            "base": "here"
+          },
+          {
+            "text": "je vous en prie",
+            "base": "please",
+            "note": "Said when offering something"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Merci. La carte, s'il vous plaît.",
+        "base": "Thank you. The menu, please.",
+        "accepted": [
+          "Merci. La carte s'il vous plaît."
+        ],
+        "items": [
+          {
+            "id": "merci.thank-you",
+            "form": "Merci"
+          },
+          {
+            "id": "la-carte.card",
+            "form": "carte"
+          },
+          {
+            "id": "s-il-vous-plaît.please",
+            "form": "s'il vous plaît"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Merci",
+            "base": "thank you"
+          },
+          {
+            "text": "La carte",
+            "base": "the menu",
+            "grammar": "grammar.definite-article"
+          },
+          {
+            "text": "s'il vous plaît",
+            "base": "please",
+            "note": "Literally “if it pleases you”: the polite way to ask"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "La voici. Qu'est-ce que vous prenez ?",
+        "base": "Here it is. What will you have?",
+        "items": [
+          {
+            "id": "prendre.to-take",
+            "form": "prenez"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "La voici",
+            "base": "here it is",
+            "note": "La stands for la carte"
+          },
+          {
+            "text": "Qu'est-ce que",
+            "base": "what"
+          },
+          {
+            "text": "vous prenez",
+            "base": "are you having",
+            "grammar": "grammar.present-ir-re",
+            "note": "prendre: the verb for ordering food"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Je vais prendre une soupe et le poulet, s'il vous plaît.",
+        "base": "I’ll have a soup and the chicken, please.",
+        "accepted": [
+          "Je vais prendre une soupe et le poulet s'il vous plaît."
+        ],
+        "items": [
+          {
+            "id": "prendre.to-take",
+            "form": "prendre"
+          },
+          {
+            "id": "la-soupe.soup",
+            "form": "soupe"
+          },
+          {
+            "id": "le-poulet.chicken",
+            "form": "poulet"
+          },
+          {
+            "id": "s-il-vous-plaît.please",
+            "form": "s'il vous plaît"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Je vais prendre",
+            "base": "I’ll have",
+            "grammar": "grammar.going-to"
+          },
+          {
+            "text": "une soupe",
+            "base": "a soup",
+            "grammar": "grammar.indefinite-article"
+          },
+          {
+            "text": "et",
+            "base": "and"
+          },
+          {
+            "text": "le poulet",
+            "base": "the chicken",
+            "grammar": "grammar.definite-article"
+          },
+          {
+            "text": "s'il vous plaît",
+            "base": "please",
+            "note": "Literally “if it pleases you”: the polite way to ask"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Le poulet est un peu épicé. Ça vous va ?",
+        "base": "The chicken is a bit spicy. Is that okay?",
+        "items": [
+          {
+            "id": "le-poulet.chicken",
+            "form": "poulet"
+          },
+          {
+            "id": "peu.little",
+            "form": "peu"
+          },
+          {
+            "id": "épicé.spicy",
+            "form": "épicé"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Le poulet",
+            "base": "the chicken",
+            "grammar": "grammar.definite-article"
+          },
+          {
+            "text": "est",
+            "base": "is",
+            "grammar": "grammar.etre"
+          },
+          {
+            "text": "un peu",
+            "base": "a bit"
+          },
+          {
+            "text": "épicé",
+            "base": "spicy"
+          },
+          {
+            "text": "Ça vous va",
+            "base": "does that suit you",
+            "note": "aller also means “to suit”"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Oui, ça me va. De l'eau aussi, s'il vous plaît.",
+        "base": "Yes, that’s fine. Some water too, please.",
+        "accepted": [
+          "Oui ça me va. De l'eau aussi, s'il vous plaît.",
+          "Oui, ça me va. De l'eau aussi s'il vous plaît.",
+          "Oui ça me va. De l'eau aussi s'il vous plaît."
+        ],
+        "items": [
+          {
+            "id": "aller.to-go",
+            "form": "va"
+          },
+          {
+            "id": "l'eau.water",
+            "form": "l'eau"
+          },
+          {
+            "id": "aussi.also",
+            "form": "aussi"
+          },
+          {
+            "id": "s-il-vous-plaît.please",
+            "form": "s'il vous plaît"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Oui",
+            "base": "yes"
+          },
+          {
+            "text": "ça me va",
+            "base": "that suits me"
+          },
+          {
+            "text": "De l'eau",
+            "base": "some water",
+            "grammar": "grammar.partitive"
+          },
+          {
+            "text": "aussi",
+            "base": "too"
+          },
+          {
+            "text": "s'il vous plaît",
+            "base": "please",
+            "note": "Literally “if it pleases you”: the polite way to ask"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Très bien. Bon appétit !",
+        "base": "Very good. Enjoy your meal!",
+        "items": [
+          {
+            "id": "bon.good",
+            "form": "Bon"
+          },
+          {
+            "id": "l'appétit.appetite",
+            "form": "appétit"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Très bien",
+            "base": "very good"
+          },
+          {
+            "text": "Bon appétit",
+            "base": "enjoy your meal",
+            "note": "Literally “good appetite”"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "C'était délicieux. L'addition, s'il vous plaît.",
+        "base": "That was delicious. The bill, please.",
+        "accepted": [
+          "C'était délicieux. L'addition s'il vous plaît."
+        ],
+        "items": [
+          {
+            "id": "délicieux.delicious",
+            "form": "délicieux"
+          },
+          {
+            "id": "l'addition.bill",
+            "form": "L'addition"
+          },
+          {
+            "id": "s-il-vous-plaît.please",
+            "form": "s'il vous plaît"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "C'était",
+            "base": "it was",
+            "grammar": "grammar.etre",
+            "note": "The past of c'est"
+          },
+          {
+            "text": "délicieux",
+            "base": "delicious"
+          },
+          {
+            "text": "L'addition",
+            "base": "the bill",
+            "grammar": "grammar.definite-article"
+          },
+          {
+            "text": "s'il vous plaît",
+            "base": "please",
+            "note": "Literally “if it pleases you”: the polite way to ask"
+          }
+        ]
+      }
+    ]
+  }
+]
