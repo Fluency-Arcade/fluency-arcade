@@ -105,7 +105,11 @@ export function Ticket({
       >
         {round.options ? (
           // PICK (#839): four answers of the round's kind, by tap or keys 1 to 4.
-          <div role="group" aria-label={t(`numbers.answerLabel.${kind}`)}>
+          <div
+            role="group"
+            aria-label={t(`numbers.answerLabel.${kind}`)}
+            className={styles.pickGroup}
+          >
             <ChoiceRow
               round={round}
               phase={phase}
