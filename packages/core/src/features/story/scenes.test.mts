@@ -9,6 +9,7 @@ import { describe, it } from "node:test";
 
 import type { Item, Scene } from "../../packs/types.ts";
 import {
+  breakdownGrammar,
   lineOfPrompt,
   sayingMaxMs,
   sceneProblems,
@@ -25,10 +26,19 @@ const word = (id: string, target: string): Item => ({
   tier: 1,
 });
 
+const POLITE: Item = {
+  id: "grammar.polite",
+  kind: "grammar",
+  target: "-요",
+  base: "polite ending",
+  tier: 1,
+};
+
 const ITEMS: Item[] = [
   word("커피.coffee", "커피"),
   word("주다.give", "주다"),
   word("메뉴.menu", "메뉴"),
+  POLITE,
 ];
 
 const CAFE: Scene = {
@@ -42,18 +52,34 @@ const CAFE: Scene = {
       target: "메뉴 여기 있어요.",
       base: "Here’s the menu.",
       items: [{ id: "메뉴.menu" }],
+      breakdown: [
+        { text: "메뉴", base: "menu" },
+        { text: "여기", base: "here" },
+        { text: "있어요", base: "there is" },
+      ],
     },
     {
       speaker: "you",
       target: "커피 주세요.",
       base: "Coffee, please.",
       items: [{ id: "커피.coffee" }, { id: "주다.give", form: "주세요" }],
+      breakdown: [
+        { text: "커피", base: "coffee" },
+        { text: "주세요", base: "please give", note: "주다 + -세요" },
+      ],
     },
     {
       speaker: "staff",
       target: "커피요?",
       base: "Coffee?",
       items: [{ id: "커피.coffee" }],
+      breakdown: [
+        {
+          text: "커피요",
+          base: "coffee",
+          grammar: "grammar.polite",
+        },
+      ],
     },
   ],
 };
@@ -137,12 +163,73 @@ describe("sceneProblems on repeated words", () => {
           target: "커피 주세요. 커피 주세요.",
           base: "Coffee, please. Coffee, please.",
           items: [{ id: "커피.coffee" }, { id: "주다.give", form: "주세요" }],
+          breakdown: [{ text: "커피 주세요.", base: "coffee, please" }],
         },
       ],
     };
 
     assert.deepEqual(sceneProblems([scene], ITEMS), [
       "scenes.json cafe line 1: a YOU line needs an item it says only once",
+    ]);
+  });
+});
+
+describe("sceneProblems on breakdowns", () => {
+  it("finds a line with no breakdown", () => {
+    const scene = { ...CAFE, lines: [{ ...CAFE.lines[1], breakdown: [] }] };
+
+    assert.deepEqual(sceneProblems([scene], ITEMS), [
+      "scenes.json cafe line 1: no breakdown",
+    ]);
+  });
+
+  it("finds a part the line doesn't say", () => {
+    const line = {
+      ...CAFE.lines[1],
+      breakdown: [{ text: "차", base: "tea" }],
+    };
+
+    assert.deepEqual(sceneProblems([{ ...CAFE, lines: [line] }], ITEMS), [
+      "scenes.json cafe line 1: breakdown part 차 is not in the line in order",
+    ]);
+  });
+
+  it("finds parts out of the line's order", () => {
+    const line = {
+      ...CAFE.lines[1],
+      breakdown: [
+        { text: "주세요", base: "please give" },
+        { text: "커피", base: "coffee" },
+      ],
+    };
+
+    assert.deepEqual(sceneProblems([{ ...CAFE, lines: [line] }], ITEMS), [
+      "scenes.json cafe line 1: breakdown part 커피 is not in the line in order",
+    ]);
+  });
+
+  it("finds a grammar id that isn't one of the pack's grammar points", () => {
+    const line = {
+      ...CAFE.lines[1],
+      breakdown: [
+        { text: "커피", base: "coffee", grammar: "grammar.counter-cups" },
+        { text: "주세요", base: "please give", grammar: "주다.give" },
+      ],
+    };
+
+    assert.deepEqual(sceneProblems([{ ...CAFE, lines: [line] }], ITEMS), [
+      "scenes.json cafe line 1: no grammar point grammar.counter-cups",
+      "scenes.json cafe line 1: no grammar point 주다.give",
+    ]);
+  });
+});
+
+describe("breakdownGrammar", () => {
+  it("lists the grammar points the scene's breakdowns name, once each", () => {
+    const scene = { ...CAFE, lines: [...CAFE.lines, CAFE.lines[2]] };
+
+    assert.deepEqual(breakdownGrammar(scene, ITEMS), [
+      { id: "grammar.polite", target: "-요", base: "polite ending" },
     ]);
   });
 });

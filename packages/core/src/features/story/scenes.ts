@@ -55,6 +55,28 @@ export function sceneWords(
   });
 }
 
+/** A grammar point a line's breakdown names, as LISTEN shows it under the part. */
+export type BreakdownGrammar = { id: string; target: string; base: string };
+
+/**
+ * The pack's grammar points the scene's breakdowns name, once each, so
+ * LISTEN gets only those (#783). An id the pack doesn't have is left out.
+ */
+export function breakdownGrammar(
+  scene: Scene,
+  items: readonly Item[],
+): BreakdownGrammar[] {
+  const ids = new Set(
+    scene.lines.flatMap((l) => (l.breakdown ?? []).map((p) => p.grammar)),
+  );
+
+  return items.flatMap((item) =>
+    item.kind === "grammar" && ids.has(item.id)
+      ? [{ id: item.id, target: item.target, base: item.base }]
+      : [],
+  );
+}
+
 /** The lines the player plays, in order. */
 export const youLines = (scene: Scene): SceneLine[] =>
   scene.lines.filter((l) => l.speaker === "you");
@@ -71,7 +93,8 @@ export const saidOnce = (line: SceneLine, form: string): boolean =>
  * What is wrong with a pack's scenes: ids used once, every tagged item real
  * and said in its line, at least one YOU line, and every YOU line tagged with
  * at least one item (the item its round counts against), one of them said
- * only once in it (the one Medium can gap).
+ * only once in it (the one Medium can gap), and every line broken down
+ * (`breakdownProblems`, #783).
  */
 export function sceneProblems(
   scenes: readonly Scene[],
@@ -112,6 +135,14 @@ export function sceneProblems(
         problems.push(`${lineAt}: a YOU line needs an item it says only once`);
       }
 
+      if (!line.breakdown?.length) {
+        problems.push(`${lineAt}: no breakdown`);
+      }
+
+      problems.push(
+        ...breakdownProblems(line, byId).map((p) => `${lineAt}: ${p}`),
+      );
+
       for (const tag of line.items) {
         const item = byId.get(tag.id);
 
@@ -121,6 +152,34 @@ export function sceneProblems(
           problems.push(`${lineAt}: ${formIn(tag, item)} is not in the line`);
         }
       }
+    }
+  }
+
+  return problems;
+}
+
+/**
+ * What is wrong with a line's breakdown: each part said in the line, after
+ * the part before it, and each grammar id one of the pack's grammar points.
+ */
+function breakdownProblems(
+  line: SceneLine,
+  byId: ReadonlyMap<string, Item>,
+): string[] {
+  const problems: string[] = [];
+  let from = 0;
+
+  for (const part of line.breakdown ?? []) {
+    const at = line.target.indexOf(part.text, from);
+
+    if (at < 0) {
+      problems.push(`breakdown part ${part.text} is not in the line in order`);
+    } else {
+      from = at + part.text.length;
+    }
+
+    if (part.grammar && byId.get(part.grammar)?.kind !== "grammar") {
+      problems.push(`no grammar point ${part.grammar}`);
     }
   }
 
