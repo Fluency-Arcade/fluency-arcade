@@ -4,6 +4,7 @@ import {
   type GameId,
   gameOfSlug,
 } from "@fluency-arcade/core/game/gamePaths";
+import { modeName } from "@fluency-arcade/core/game/modeName";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
@@ -37,14 +38,14 @@ async function gameFor(params: Params): Promise<GameId> {
   return game;
 }
 
-/** A game's run, like the daily duel: not indexed; the ARCADE page is. */
+/** A game's run, titled by its name; like the daily duel, not indexed: the ARCADE page is. */
 export async function generateMetadata({
   params,
 }: PageProps<"/arcade/[game]">): Promise<Metadata> {
   const [t, game] = await Promise.all([getTranslations(), gameFor(params)]);
 
   return {
-    title: game === WORDBIES_ID ? t("wordbies.title") : t("nav.arcadeTitle"),
+    title: modeName(t, game),
     robots: { index: false },
   };
 }

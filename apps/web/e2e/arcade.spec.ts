@@ -63,6 +63,14 @@ test("a game's old address lands on its own (#894)", async ({ page }) => {
   await expect(page.getByRole("button", { name: en.start })).toBeVisible();
 });
 
+test("a game's tab is titled by its name (#903)", async ({ page }) => {
+  await page.goto("/arcade/dance-off");
+  await expect(page).toHaveTitle(new RegExp(`^${en.modes.listening} · `));
+
+  await page.goto("/arcade/word-strike");
+  await expect(page).toHaveTitle(new RegExp(`^${en.modes["word-strike"]} · `));
+});
+
 test("an unknown game's address shows the 404 page", async ({ page }) => {
   await page.goto("/arcade/nope");
   await expect(
