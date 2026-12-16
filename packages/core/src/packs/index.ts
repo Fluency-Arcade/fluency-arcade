@@ -100,6 +100,7 @@ const PACKS: Record<string, PackEntry> = {
       matching: jaEnMatching as MatchingSettings,
     },
     loadContent: async () => (await import("./ja-en/content.ts")).content,
+    loadScenes: async () => (await import("./ja-en/story.ts")).story.scenes,
     loadMadeUp: async () => (await import("./ja-en/madeUp.ts")).madeUp,
   },
   "zh-en": {

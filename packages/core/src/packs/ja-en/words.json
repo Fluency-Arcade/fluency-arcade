@@ -8665,5 +8665,99 @@
     "base": ["pharmacy", "chemist"],
     "tier": 2,
     "everyday": true
+  },
+  {
+    "id": "ください.please-give-me",
+    "kind": "word",
+    "target": "ください",
+    "base": ["please give me"],
+    "tier": 1,
+    "everyday": true
+  },
+  {
+    "id": "いらっしゃいませ.welcome-shop",
+    "kind": "word",
+    "target": "いらっしゃいませ",
+    "base": ["welcome (in a shop)"],
+    "tier": 1,
+    "everyday": true
+  },
+  {
+    "id": "ミルク.milk-in-drinks",
+    "kind": "word",
+    "target": "ミルク",
+    "base": ["milk for coffee or tea"],
+    "tier": 1
+  },
+  {
+    "id": "席.seat",
+    "kind": "word",
+    "target": "席",
+    "reading": "せき",
+    "base": ["seat"],
+    "tier": 1,
+    "everyday": true
+  },
+  {
+    "id": "どうぞ.here-you-are",
+    "kind": "word",
+    "target": "どうぞ",
+    "base": ["here you are", "go ahead"],
+    "tier": 1,
+    "everyday": true
+  },
+  {
+    "id": "りんご.apple",
+    "kind": "word",
+    "target": "りんご",
+    "base": ["apple"],
+    "tier": 1,
+    "everyday": true
+  },
+  {
+    "id": "バナナ.banana",
+    "kind": "word",
+    "target": "バナナ",
+    "base": ["banana"],
+    "tier": 1
+  },
+  {
+    "id": "円.yen",
+    "kind": "word",
+    "target": "円",
+    "reading": "えん",
+    "base": ["yen"],
+    "tier": 1,
+    "everyday": true
+  },
+  {
+    "id": "分.minute",
+    "kind": "word",
+    "target": "分",
+    "reading": "ふん",
+    "base": ["minute"],
+    "tier": 1
+  },
+  {
+    "id": "かかる.to-take-time",
+    "kind": "word",
+    "target": "かかる",
+    "base": ["to take (time)", "to cost"],
+    "tier": 2
+  },
+  {
+    "id": "ラーメン.ramen",
+    "kind": "word",
+    "target": "ラーメン",
+    "base": ["ramen"],
+    "tier": 1
+  },
+  {
+    "id": "餃子.gyoza",
+    "kind": "word",
+    "target": "餃子",
+    "reading": "ぎょうざ",
+    "base": ["gyoza", "dumplings"],
+    "tier": 2
   }
 ]

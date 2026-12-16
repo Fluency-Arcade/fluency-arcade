@@ -1,0 +1,1122 @@
+[
+  {
+    "id": "cafe",
+    "name": "At the café",
+    "target": "カフェで",
+    "icon": "cup",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "いらっしゃいませ。メニューはこちらです。",
+        "base": "Welcome. Here’s the menu.",
+        "tiles": ["いらっしゃいませ。", "メニュー", "は", "こちら", "です。"],
+        "items": [
+          { "id": "いらっしゃいませ.welcome-shop" },
+          { "id": "メニュー.menu" }
+        ],
+        "breakdown": [
+          {
+            "text": "いらっしゃいませ",
+            "base": "welcome",
+            "note": "What staff call out as you come in"
+          },
+          { "text": "メニュー", "base": "menu" },
+          { "text": "は", "base": "(topic)", "grammar": "grammar.wa-ga" },
+          {
+            "text": "こちら",
+            "base": "here, this way",
+            "note": "The polite word for ここ “here”"
+          },
+          { "text": "です", "base": "is", "grammar": "grammar.desu" }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "コーヒーを一つください。",
+        "base": "One coffee, please.",
+        "accepted": [
+          "コーヒー一つください。",
+          "コーヒーをひとつください。",
+          "コーヒーひとつください。"
+        ],
+        "tiles": ["コーヒー", "を", "一つ", "ください。"],
+        "items": [
+          { "id": "コーヒー.coffee" },
+          { "id": "一つ.one-thing" },
+          { "id": "ください.please-give-me" }
+        ],
+        "breakdown": [
+          { "text": "コーヒー", "base": "coffee" },
+          { "text": "を", "base": "(object)", "grammar": "grammar.wo" },
+          {
+            "text": "一つ",
+            "base": "one",
+            "grammar": "grammar.counters",
+            "note": "ひとつ: the general counter for things"
+          },
+          { "text": "ください", "base": "please give me" }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "ホットでよろしいですか？",
+        "base": "Would you like it hot?",
+        "tiles": ["ホット", "で", "よろしい", "ですか？"],
+        "items": [],
+        "breakdown": [
+          {
+            "text": "ホット",
+            "base": "hot (drink)",
+            "note": "Cafés say ホット and アイス for hot and iced drinks"
+          },
+          { "text": "で", "base": "as", "grammar": "grammar.de" },
+          {
+            "text": "よろしいですか",
+            "base": "is that all right?",
+            "note": "The polite form of いいですか"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "いいえ、アイスでお願いします。",
+        "base": "No, iced, please.",
+        "accepted": [
+          "いいえアイスでお願いします。",
+          "いいえ、アイスでおねがいします。",
+          "いいえアイスでおねがいします。"
+        ],
+        "tiles": ["いいえ、", "アイス", "で", "お願いします。"],
+        "items": [{ "id": "いいえ.no" }, { "id": "お願いします.please" }],
+        "breakdown": [
+          { "text": "いいえ", "base": "no" },
+          {
+            "text": "アイス",
+            "base": "iced",
+            "note": "Short for アイスコーヒー here"
+          },
+          { "text": "で", "base": "as", "grammar": "grammar.de" },
+          {
+            "text": "お願いします",
+            "base": "please",
+            "note": "Asks for something politely"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "ミルクとお砂糖はお使いですか？",
+        "base": "Would you like milk and sugar?",
+        "tiles": ["ミルク", "と", "お砂糖", "は", "お使い", "ですか？"],
+        "items": [{ "id": "ミルク.milk-in-drinks" }, { "id": "砂糖.sugar" }],
+        "breakdown": [
+          { "text": "ミルク", "base": "milk" },
+          {
+            "text": "と",
+            "base": "and",
+            "grammar": "grammar.he-to",
+            "note": "Joins nouns in a full list"
+          },
+          { "text": "お砂糖", "base": "sugar", "note": "お makes it polite" },
+          { "text": "は", "base": "(topic)", "grammar": "grammar.wa-ga" },
+          {
+            "text": "お使いですか",
+            "base": "will you use…?",
+            "note": "Polite form of 使う “use”"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "ミルクだけお願いします。それから、パンを一つください。",
+        "base": "Just milk, please. And one bread roll, please.",
+        "accepted": [
+          "ミルクだけお願いします。それからパンを一つください。",
+          "ミルクだけおねがいします。それから、パンをひとつください。",
+          "ミルクだけおねがいします。それからパンをひとつください。"
+        ],
+        "tiles": [
+          "ミルク",
+          "だけ",
+          "お願いします。",
+          "それから、",
+          "パン",
+          "を",
+          "一つ",
+          "ください。"
+        ],
+        "items": [
+          { "id": "ミルク.milk-in-drinks" },
+          { "id": "お願いします.please" },
+          { "id": "それから.after-that" },
+          { "id": "パン.bread" },
+          { "id": "一つ.one-thing" },
+          { "id": "ください.please-give-me" }
+        ],
+        "breakdown": [
+          { "text": "ミルク", "base": "milk" },
+          { "text": "だけ", "base": "only, just" },
+          { "text": "お願いします", "base": "please" },
+          { "text": "それから", "base": "and then" },
+          { "text": "パン", "base": "bread" },
+          { "text": "を", "base": "(object)", "grammar": "grammar.wo" },
+          { "text": "一つ", "base": "one", "grammar": "grammar.counters" },
+          { "text": "ください", "base": "please give me" }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "お支払いはカードですか、現金ですか？",
+        "base": "Card or cash?",
+        "tiles": ["お支払い", "は", "カード", "ですか、", "現金", "ですか？"],
+        "items": [{ "id": "カード.card" }, { "id": "現金.cash" }],
+        "breakdown": [
+          {
+            "text": "お支払い",
+            "base": "payment",
+            "note": "Polite noun from 払う “pay”"
+          },
+          { "text": "は", "base": "(topic)", "grammar": "grammar.wa-ga" },
+          { "text": "カード", "base": "card" },
+          { "text": "ですか", "base": "is it?", "grammar": "grammar.desu" },
+          { "text": "現金", "base": "cash" },
+          {
+            "text": "ですか",
+            "base": "is it?",
+            "grammar": "grammar.desu",
+            "note": "Two questions in a row ask “this or that?”"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "カードでお願いします。ありがとうございます。",
+        "base": "By card, please. Thank you!",
+        "accepted": ["カードでおねがいします。ありがとうございます。"],
+        "tiles": ["カード", "で", "お願いします。", "ありがとうございます。"],
+        "items": [
+          { "id": "カード.card" },
+          { "id": "お願いします.please" },
+          { "id": "ありがとう.thank-you" }
+        ],
+        "breakdown": [
+          { "text": "カード", "base": "card" },
+          {
+            "text": "で",
+            "base": "by",
+            "grammar": "grammar.de",
+            "note": "で also marks how you do something"
+          },
+          { "text": "お願いします", "base": "please" },
+          {
+            "text": "ありがとうございます",
+            "base": "thank you",
+            "note": "The polite form of ありがとう"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "train",
+    "name": "On the train",
+    "target": "電車で",
+    "icon": "train",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "切符を拝見します。",
+        "base": "May I see your ticket, please?",
+        "tiles": ["切符", "を", "拝見します。"],
+        "items": [{ "id": "切符.ticket" }],
+        "breakdown": [
+          { "text": "切符", "base": "ticket" },
+          { "text": "を", "base": "(object)", "grammar": "grammar.wo" },
+          {
+            "text": "拝見します",
+            "base": "I’ll take a look",
+            "note": "A humble verb staff use for 見る “see”"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "はい、どうぞ。",
+        "base": "Yes, here you are.",
+        "accepted": ["はいどうぞ。"],
+        "tiles": ["はい、", "どうぞ。"],
+        "items": [{ "id": "はい.yes" }, { "id": "どうぞ.here-you-are" }],
+        "breakdown": [
+          { "text": "はい", "base": "yes" },
+          {
+            "text": "どうぞ",
+            "base": "here you are",
+            "note": "Said as you hand something over"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "お席はあちらです。",
+        "base": "Your seat is over there.",
+        "tiles": ["お席", "は", "あちら", "です。"],
+        "items": [{ "id": "席.seat" }],
+        "breakdown": [
+          {
+            "text": "お席",
+            "base": "your seat",
+            "note": "お makes 席 “seat” polite"
+          },
+          { "text": "は", "base": "(topic)", "grammar": "grammar.wa-ga" },
+          {
+            "text": "あちら",
+            "base": "over there",
+            "note": "The polite word for あそこ"
+          },
+          { "text": "です", "base": "is", "grammar": "grammar.desu" }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "すみません、トイレはどこですか？",
+        "base": "Excuse me, where is the toilet?",
+        "accepted": [
+          "すみません。トイレはどこですか？",
+          "すみません、トイレはどこにありますか？",
+          "すみません。トイレはどこにありますか？"
+        ],
+        "tiles": ["すみません、", "トイレ", "は", "どこ", "ですか？"],
+        "items": [
+          { "id": "すみません.excuse-me" },
+          { "id": "トイレ.toilet" },
+          { "id": "どこ.where" }
+        ],
+        "breakdown": [
+          {
+            "text": "すみません",
+            "base": "excuse me",
+            "note": "Gets a stranger’s attention"
+          },
+          { "text": "トイレ", "base": "toilet" },
+          { "text": "は", "base": "(topic)", "grammar": "grammar.wa-ga" },
+          { "text": "どこ", "base": "where" },
+          {
+            "text": "ですか",
+            "base": "is it?",
+            "grammar": "grammar.desu",
+            "note": "か makes it a question"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "トイレは後ろにあります。",
+        "base": "The toilet is at the back.",
+        "tiles": ["トイレ", "は", "後ろ", "に", "あります。"],
+        "items": [
+          { "id": "トイレ.toilet" },
+          { "id": "後ろ.behind" },
+          { "id": "ある.to-be-things", "form": "あります" }
+        ],
+        "breakdown": [
+          { "text": "トイレ", "base": "toilet" },
+          { "text": "は", "base": "(topic)", "grammar": "grammar.wa-ga" },
+          { "text": "後ろ", "base": "the back" },
+          { "text": "に", "base": "at", "grammar": "grammar.ni" },
+          {
+            "text": "あります",
+            "base": "is (there)",
+            "grammar": "grammar.masu",
+            "note": "ある: for things, not people"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "東京には何時に着きますか？",
+        "base": "What time do we arrive in Tokyo?",
+        "accepted": [
+          "東京に何時に着きますか？",
+          "何時に東京に着きますか？",
+          "とうきょうにはなんじにつきますか？",
+          "とうきょうになんじにつきますか？",
+          "なんじにとうきょうにつきますか？"
+        ],
+        "tiles": ["東京", "に", "は", "何時", "に", "着きますか？"],
+        "items": [
+          { "id": "東京.tokyo" },
+          { "id": "着く.to-arrive", "form": "着きます" }
+        ],
+        "breakdown": [
+          { "text": "東京", "base": "Tokyo" },
+          { "text": "に", "base": "in", "grammar": "grammar.ni" },
+          {
+            "text": "は",
+            "base": "(topic)",
+            "grammar": "grammar.wa-ga",
+            "note": "には: “as for arriving in Tokyo”"
+          },
+          {
+            "text": "何時",
+            "base": "what time",
+            "note": "なんじ: 何 “what” + 時 “o’clock”"
+          },
+          { "text": "に", "base": "at", "grammar": "grammar.ni" },
+          {
+            "text": "着きますか",
+            "base": "do we arrive?",
+            "grammar": "grammar.masu",
+            "note": "着く “arrive” + ます + か"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "三時に着きます。",
+        "base": "We arrive at three o’clock.",
+        "tiles": ["三時", "に", "着きます。"],
+        "items": [
+          { "id": "三.three-number" },
+          { "id": "着く.to-arrive", "form": "着きます" }
+        ],
+        "breakdown": [
+          {
+            "text": "三時",
+            "base": "three o’clock",
+            "note": "さんじ: 三 “three” + 時 “o’clock”"
+          },
+          { "text": "に", "base": "at", "grammar": "grammar.ni" },
+          { "text": "着きます", "base": "we arrive", "grammar": "grammar.masu" }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "わかりました。ありがとうございます。",
+        "base": "I see. Thank you.",
+        "accepted": ["分かりました。ありがとうございます。"],
+        "tiles": ["わかりました。", "ありがとうございます。"],
+        "items": [
+          { "id": "分かる.to-understand", "form": "わかりました" },
+          { "id": "ありがとう.thank-you" }
+        ],
+        "breakdown": [
+          {
+            "text": "わかりました",
+            "base": "I understand, got it",
+            "grammar": "grammar.mashita",
+            "note": "Past of 分かる: what you say once you’ve been told"
+          },
+          {
+            "text": "ありがとうございます",
+            "base": "thank you",
+            "note": "The polite form of ありがとう"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "market",
+    "name": "At the market",
+    "target": "市場で",
+    "icon": "apple",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "いらっしゃいませ！今日はりんごがとても美味しいですよ。",
+        "base": "Welcome! The apples are very tasty today.",
+        "tiles": [
+          "いらっしゃいませ！",
+          "今日",
+          "は",
+          "りんご",
+          "が",
+          "とても",
+          "美味しい",
+          "ですよ。"
+        ],
+        "items": [
+          { "id": "いらっしゃいませ.welcome-shop" },
+          { "id": "今日.today" },
+          { "id": "りんご.apple" },
+          { "id": "とても.very" },
+          { "id": "美味しい.delicious" }
+        ],
+        "breakdown": [
+          { "text": "いらっしゃいませ", "base": "welcome" },
+          { "text": "今日", "base": "today" },
+          { "text": "は", "base": "(topic)", "grammar": "grammar.wa-ga" },
+          { "text": "りんご", "base": "apples" },
+          { "text": "が", "base": "(subject)", "grammar": "grammar.wa-ga" },
+          { "text": "とても", "base": "very" },
+          { "text": "美味しい", "base": "tasty" },
+          {
+            "text": "ですよ",
+            "base": "they are, you know",
+            "grammar": "grammar.desu",
+            "note": "よ tells the listener something new"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "このりんごはいくらですか？",
+        "base": "How much are these apples?",
+        "accepted": ["このりんご、いくらですか？", "このりんごいくらですか？"],
+        "tiles": ["この", "りんご", "は", "いくら", "ですか？"],
+        "items": [{ "id": "りんご.apple" }, { "id": "いくら.how-much-price" }],
+        "breakdown": [
+          {
+            "text": "この",
+            "base": "this, these",
+            "note": "Goes before a noun: この りんご"
+          },
+          { "text": "りんご", "base": "apples" },
+          { "text": "は", "base": "(topic)", "grammar": "grammar.wa-ga" },
+          { "text": "いくら", "base": "how much" },
+          { "text": "ですか", "base": "is it?", "grammar": "grammar.desu" }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "三つで五百円です。",
+        "base": "Three for five hundred yen.",
+        "tiles": ["三つ", "で", "五百円", "です。"],
+        "items": [
+          { "id": "三つ.three-things" },
+          { "id": "五.five" },
+          { "id": "百.hundred" },
+          { "id": "円.yen" }
+        ],
+        "breakdown": [
+          {
+            "text": "三つ",
+            "base": "three",
+            "grammar": "grammar.counters",
+            "note": "みっつ: the general counter"
+          },
+          {
+            "text": "で",
+            "base": "for",
+            "grammar": "grammar.de",
+            "note": "で sets the amount the price is for"
+          },
+          {
+            "text": "五百円",
+            "base": "500 yen",
+            "note": "ごひゃくえん: 五 “five” + 百 “hundred” + 円 “yen”"
+          },
+          { "text": "です", "base": "is", "grammar": "grammar.desu" }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "ちょっと高いですね。安くしてもらえませんか？",
+        "base": "That’s a bit expensive. Could you make it cheaper?",
+        "accepted": [
+          "少し高いですね。安くしてもらえませんか？",
+          "ちょっとたかいですね。やすくしてもらえませんか？",
+          "すこしたかいですね。やすくしてもらえませんか？"
+        ],
+        "tiles": [
+          "ちょっと",
+          "高い",
+          "ですね。",
+          "安く",
+          "して",
+          "もらえませんか？"
+        ],
+        "items": [
+          { "id": "ちょっと.a-bit" },
+          { "id": "高い.expensive" },
+          { "id": "安い.cheap", "form": "安く" }
+        ],
+        "breakdown": [
+          { "text": "ちょっと", "base": "a bit" },
+          {
+            "text": "高い",
+            "base": "expensive",
+            "note": "Also means “tall, high”"
+          },
+          {
+            "text": "ですね",
+            "base": "isn’t it",
+            "grammar": "grammar.desu",
+            "note": "ね asks the listener to agree"
+          },
+          {
+            "text": "安く",
+            "base": "cheaper",
+            "note": "安い “cheap” becomes 安く before する"
+          },
+          { "text": "して", "base": "make (it)", "grammar": "grammar.te-form" },
+          {
+            "text": "もらえませんか",
+            "base": "could you…?",
+            "note": "A polite way to ask a favour"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "じゃあ、四つで五百円でいいですよ。",
+        "base": "All right. Four for five hundred yen, then.",
+        "tiles": ["じゃあ、", "四つ", "で", "五百円", "で", "いいですよ。"],
+        "items": [
+          { "id": "四.four" },
+          { "id": "五.five" },
+          { "id": "百.hundred" },
+          { "id": "円.yen" }
+        ],
+        "breakdown": [
+          { "text": "じゃあ", "base": "well then" },
+          {
+            "text": "四つ",
+            "base": "four",
+            "grammar": "grammar.counters",
+            "note": "よっつ"
+          },
+          { "text": "で", "base": "for", "grammar": "grammar.de" },
+          { "text": "五百円", "base": "500 yen" },
+          {
+            "text": "でいいですよ",
+            "base": "is fine",
+            "note": "Agrees to a deal"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "バナナも一本ください。",
+        "base": "One banana too, please.",
+        "accepted": [
+          "バナナも一つください。",
+          "バナナもいっぽんください。",
+          "バナナもひとつください。"
+        ],
+        "tiles": ["バナナ", "も", "一本", "ください。"],
+        "items": [
+          { "id": "バナナ.banana" },
+          { "id": "一.one-number" },
+          { "id": "ください.please-give-me" }
+        ],
+        "breakdown": [
+          { "text": "バナナ", "base": "banana" },
+          { "text": "も", "base": "too", "grammar": "grammar.mo" },
+          {
+            "text": "一本",
+            "base": "one",
+            "grammar": "grammar.counters",
+            "note": "いっぽん: 本 counts long, thin things"
+          },
+          { "text": "ください", "base": "please give me" }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "はい、全部で六百円です。",
+        "base": "Sure. That’s six hundred yen altogether.",
+        "tiles": ["はい、", "全部", "で", "六百円", "です。"],
+        "items": [
+          { "id": "はい.yes" },
+          { "id": "全部.all" },
+          { "id": "六.six" },
+          { "id": "百.hundred" },
+          { "id": "円.yen" }
+        ],
+        "breakdown": [
+          { "text": "はい", "base": "sure" },
+          {
+            "text": "全部で",
+            "base": "altogether",
+            "grammar": "grammar.de",
+            "note": "全部 “all” + で"
+          },
+          { "text": "六百円", "base": "600 yen", "note": "ろっぴゃくえん" },
+          { "text": "です", "base": "is", "grammar": "grammar.desu" }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "はい、ちょうど六百円です。ありがとうございます。",
+        "base": "Here, exactly six hundred yen. Thank you.",
+        "accepted": [
+          "はいちょうど六百円です。ありがとうございます。",
+          "はい、ちょうどろっぴゃくえんです。ありがとうございます。",
+          "はいちょうどろっぴゃくえんです。ありがとうございます。"
+        ],
+        "tiles": [
+          "はい、",
+          "ちょうど",
+          "六百円",
+          "です。",
+          "ありがとうございます。"
+        ],
+        "items": [
+          { "id": "ちょうど.exactly" },
+          { "id": "円.yen" },
+          { "id": "ありがとう.thank-you" }
+        ],
+        "breakdown": [
+          { "text": "はい", "base": "here you are" },
+          {
+            "text": "ちょうど",
+            "base": "exactly",
+            "note": "Said when you hand over the right money"
+          },
+          { "text": "六百円", "base": "600 yen" },
+          { "text": "です", "base": "is", "grammar": "grammar.desu" },
+          {
+            "text": "ありがとうございます",
+            "base": "thank you",
+            "note": "The polite form of ありがとう"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bus-stop",
+    "name": "At the bus stop",
+    "target": "バス停で",
+    "icon": "bus",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "こんにちは。どちらまで行きますか？",
+        "base": "Hello. Where are you going?",
+        "tiles": ["こんにちは。", "どちら", "まで", "行きますか？"],
+        "items": [
+          { "id": "こんにちは.hello" },
+          { "id": "行く.to-go", "form": "行きます" }
+        ],
+        "breakdown": [
+          { "text": "こんにちは", "base": "hello" },
+          {
+            "text": "どちら",
+            "base": "where",
+            "note": "The polite word for どこ"
+          },
+          { "text": "まで", "base": "to, as far as" },
+          {
+            "text": "行きますか",
+            "base": "are you going?",
+            "grammar": "grammar.masu"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "公園に行きます。このバスに乗ればいいですか？",
+        "base": "I’m going to the park. Should I take this bus?",
+        "accepted": [
+          "公園へ行きます。このバスに乗ればいいですか？",
+          "こうえんにいきます。このバスにのればいいですか？",
+          "こうえんへいきます。このバスにのればいいですか？"
+        ],
+        "tiles": [
+          "公園",
+          "に",
+          "行きます。",
+          "この",
+          "バス",
+          "に",
+          "乗れば",
+          "いいですか？"
+        ],
+        "items": [
+          { "id": "公園.park" },
+          { "id": "行く.to-go", "form": "行きます" },
+          { "id": "バス.bus" },
+          { "id": "乗る.to-ride", "form": "乗れば" }
+        ],
+        "breakdown": [
+          { "text": "公園", "base": "park" },
+          { "text": "に", "base": "to", "grammar": "grammar.ni" },
+          {
+            "text": "行きます",
+            "base": "I’m going",
+            "grammar": "grammar.masu"
+          },
+          { "text": "この", "base": "this" },
+          { "text": "バス", "base": "bus" },
+          {
+            "text": "に",
+            "base": "(onto)",
+            "grammar": "grammar.ni",
+            "note": "乗る takes に: バスに乗る"
+          },
+          {
+            "text": "乗ればいいですか",
+            "base": "should I take…?",
+            "note": "乗る “ride” + ば “if” + いい “good”: is it good if I take…?"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "いいえ、あのバスに乗ってください。",
+        "base": "No, take that bus over there.",
+        "tiles": ["いいえ、", "あの", "バス", "に", "乗って", "ください。"],
+        "items": [
+          { "id": "いいえ.no" },
+          { "id": "バス.bus" },
+          { "id": "乗る.to-ride", "form": "乗って" },
+          { "id": "ください.please-give-me" }
+        ],
+        "breakdown": [
+          { "text": "いいえ", "base": "no" },
+          { "text": "あの", "base": "that (over there)" },
+          { "text": "バス", "base": "bus" },
+          { "text": "に", "base": "(onto)", "grammar": "grammar.ni" },
+          {
+            "text": "乗ってください",
+            "base": "please take",
+            "grammar": "grammar.te-form",
+            "note": "て form + ください asks someone to do it"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "あのバスはいつ来ますか？",
+        "base": "When does that bus come?",
+        "accepted": ["あのバスはいつきますか？"],
+        "tiles": ["あの", "バス", "は", "いつ", "来ますか？"],
+        "items": [
+          { "id": "バス.bus" },
+          { "id": "いつ.when-question" },
+          { "id": "来る.to-come", "form": "来ます" }
+        ],
+        "breakdown": [
+          { "text": "あの", "base": "that (over there)" },
+          { "text": "バス", "base": "bus" },
+          { "text": "は", "base": "(topic)", "grammar": "grammar.wa-ga" },
+          { "text": "いつ", "base": "when" },
+          {
+            "text": "来ますか",
+            "base": "does it come?",
+            "grammar": "grammar.masu",
+            "note": "来る “come” is irregular: 来ます (きます)"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "五分後に来ますよ。",
+        "base": "It comes in five minutes.",
+        "tiles": ["五分", "後", "に", "来ますよ。"],
+        "items": [
+          { "id": "五.five" },
+          { "id": "分.minute" },
+          { "id": "来る.to-come", "form": "来ます" }
+        ],
+        "breakdown": [
+          { "text": "五分", "base": "five minutes", "note": "ごふん" },
+          {
+            "text": "後に",
+            "base": "in, later",
+            "grammar": "grammar.ni",
+            "note": "後 (ご) after a length of time: five minutes from now"
+          },
+          { "text": "来ますよ", "base": "it comes", "grammar": "grammar.masu" }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "公園までどのくらいかかりますか？",
+        "base": "How long does it take to get to the park?",
+        "accepted": [
+          "公園までどれくらいかかりますか？",
+          "公園までどのぐらいかかりますか？",
+          "こうえんまでどのくらいかかりますか？",
+          "こうえんまでどれくらいかかりますか？",
+          "こうえんまでどのぐらいかかりますか？"
+        ],
+        "tiles": ["公園", "まで", "どのくらい", "かかりますか？"],
+        "items": [
+          { "id": "公園.park" },
+          { "id": "かかる.to-take-time", "form": "かかります" }
+        ],
+        "breakdown": [
+          { "text": "公園", "base": "park" },
+          { "text": "まで", "base": "to, as far as" },
+          { "text": "どのくらい", "base": "how long, how much" },
+          {
+            "text": "かかりますか",
+            "base": "does it take?",
+            "grammar": "grammar.masu",
+            "note": "かかる: to take time or money"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "二十分ぐらいです。",
+        "base": "About twenty minutes.",
+        "tiles": ["二十分", "ぐらい", "です。"],
+        "items": [
+          { "id": "二.two-number" },
+          { "id": "十.ten" },
+          { "id": "分.minute" }
+        ],
+        "breakdown": [
+          {
+            "text": "二十分",
+            "base": "twenty minutes",
+            "note": "にじゅっぷん"
+          },
+          { "text": "ぐらい", "base": "about" },
+          { "text": "です", "base": "it is", "grammar": "grammar.desu" }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "そうですか。どうもありがとうございます。",
+        "base": "I see. Thank you very much.",
+        "accepted": ["そうですか。ありがとうございます。"],
+        "tiles": ["そうですか。", "どうも", "ありがとうございます。"],
+        "items": [{ "id": "ありがとう.thank-you" }],
+        "breakdown": [
+          { "text": "そうですか", "base": "I see" },
+          {
+            "text": "どうも",
+            "base": "very much",
+            "note": "Makes thanks warmer"
+          },
+          {
+            "text": "ありがとうございます",
+            "base": "thank you",
+            "note": "The polite form of ありがとう"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "restaurant",
+    "name": "At the restaurant",
+    "target": "レストランで",
+    "icon": "bowl",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "いらっしゃいませ。こちらの席へどうぞ。",
+        "base": "Welcome. This way to your seat, please.",
+        "tiles": ["いらっしゃいませ。", "こちら", "の", "席", "へ", "どうぞ。"],
+        "items": [
+          { "id": "いらっしゃいませ.welcome-shop" },
+          { "id": "席.seat" },
+          { "id": "どうぞ.here-you-are" }
+        ],
+        "breakdown": [
+          { "text": "いらっしゃいませ", "base": "welcome" },
+          { "text": "こちら", "base": "this way" },
+          { "text": "の", "base": "(of)", "grammar": "grammar.no" },
+          { "text": "席", "base": "seat" },
+          { "text": "へ", "base": "to", "grammar": "grammar.he-to" },
+          {
+            "text": "どうぞ",
+            "base": "please (go ahead)",
+            "note": "Invites someone to do something"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "ありがとうございます。メニューをお願いします。",
+        "base": "Thank you. Could I have the menu, please?",
+        "accepted": [
+          "ありがとうございます。メニューをください。",
+          "ありがとうございます。メニューをおねがいします。"
+        ],
+        "tiles": ["ありがとうございます。", "メニュー", "を", "お願いします。"],
+        "items": [
+          { "id": "ありがとう.thank-you" },
+          { "id": "メニュー.menu" },
+          { "id": "お願いします.please" }
+        ],
+        "breakdown": [
+          {
+            "text": "ありがとうございます",
+            "base": "thank you",
+            "note": "The polite form of ありがとう"
+          },
+          { "text": "メニュー", "base": "menu" },
+          { "text": "を", "base": "(object)", "grammar": "grammar.wo" },
+          { "text": "お願いします", "base": "please" }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "はい、どうぞ。ご注文はお決まりですか？",
+        "base": "Here you are. Are you ready to order?",
+        "tiles": ["はい、", "どうぞ。", "ご注文", "は", "お決まり", "ですか？"],
+        "items": [{ "id": "はい.yes" }, { "id": "どうぞ.here-you-are" }],
+        "breakdown": [
+          { "text": "はい", "base": "yes" },
+          { "text": "どうぞ", "base": "here you are" },
+          {
+            "text": "ご注文",
+            "base": "your order",
+            "note": "ご makes 注文 “order” polite"
+          },
+          { "text": "は", "base": "(topic)", "grammar": "grammar.wa-ga" },
+          {
+            "text": "お決まりですか",
+            "base": "have you decided?",
+            "note": "Polite form of 決まる “be decided”"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "ラーメンを一つと、餃子を一つください。",
+        "base": "One ramen and one gyoza, please.",
+        "accepted": [
+          "ラーメンを一つと餃子を一つください。",
+          "餃子を一つと、ラーメンを一つください。",
+          "餃子を一つとラーメンを一つください。",
+          "ラーメンをひとつと、ぎょうざをひとつください。",
+          "ラーメンをひとつとぎょうざをひとつください。",
+          "ぎょうざをひとつと、ラーメンをひとつください。",
+          "ぎょうざをひとつとラーメンをひとつください。"
+        ],
+        "tiles": [
+          "ラーメン",
+          "を",
+          "一つ",
+          "と、",
+          "餃子",
+          "を",
+          "一つ",
+          "ください。"
+        ],
+        "items": [
+          { "id": "ラーメン.ramen" },
+          { "id": "一つ.one-thing" },
+          { "id": "餃子.gyoza" },
+          { "id": "ください.please-give-me" }
+        ],
+        "breakdown": [
+          { "text": "ラーメン", "base": "ramen" },
+          { "text": "を", "base": "(object)", "grammar": "grammar.wo" },
+          { "text": "一つ", "base": "one", "grammar": "grammar.counters" },
+          { "text": "と", "base": "and", "grammar": "grammar.he-to" },
+          { "text": "餃子", "base": "gyoza" },
+          { "text": "を", "base": "(object)", "grammar": "grammar.wo" },
+          { "text": "一つ", "base": "one", "grammar": "grammar.counters" },
+          { "text": "ください", "base": "please give me" }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "ラーメンは少し時間がかかりますが、大丈夫ですか？",
+        "base": "The ramen takes a little while. Is that okay?",
+        "tiles": [
+          "ラーメン",
+          "は",
+          "少し",
+          "時間",
+          "が",
+          "かかります",
+          "が、",
+          "大丈夫",
+          "ですか？"
+        ],
+        "items": [
+          { "id": "ラーメン.ramen" },
+          { "id": "少し.a-little" },
+          { "id": "時間.time-duration" },
+          { "id": "かかる.to-take-time", "form": "かかります" },
+          { "id": "大丈夫.okay" }
+        ],
+        "breakdown": [
+          { "text": "ラーメン", "base": "ramen" },
+          { "text": "は", "base": "(topic)", "grammar": "grammar.wa-ga" },
+          { "text": "少し", "base": "a little" },
+          { "text": "時間", "base": "time" },
+          { "text": "が", "base": "(subject)", "grammar": "grammar.wa-ga" },
+          { "text": "かかります", "base": "takes", "grammar": "grammar.masu" },
+          { "text": "が", "base": "but", "note": "Softens what comes next" },
+          { "text": "大丈夫", "base": "okay" },
+          { "text": "ですか", "base": "is it?", "grammar": "grammar.desu" }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "はい、大丈夫です。お水もください。",
+        "base": "Yes, that’s okay. Water too, please.",
+        "accepted": [
+          "はい大丈夫です。お水もください。",
+          "はい、だいじょうぶです。おみずもください。",
+          "はいだいじょうぶです。おみずもください。"
+        ],
+        "tiles": ["はい、", "大丈夫", "です。", "お水", "も", "ください。"],
+        "items": [
+          { "id": "はい.yes" },
+          { "id": "大丈夫.okay" },
+          { "id": "水.water" },
+          { "id": "ください.please-give-me" }
+        ],
+        "breakdown": [
+          { "text": "はい", "base": "yes" },
+          { "text": "大丈夫", "base": "okay" },
+          { "text": "です", "base": "it is", "grammar": "grammar.desu" },
+          { "text": "お水", "base": "water", "note": "お makes 水 polite" },
+          { "text": "も", "base": "too", "grammar": "grammar.mo" },
+          { "text": "ください", "base": "please give me" }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "はい、ごゆっくりどうぞ。",
+        "base": "Sure. Enjoy your meal.",
+        "tiles": ["はい、", "ごゆっくり", "どうぞ。"],
+        "items": [
+          { "id": "はい.yes" },
+          { "id": "ゆっくり.slowly" },
+          { "id": "どうぞ.here-you-are" }
+        ],
+        "breakdown": [
+          { "text": "はい", "base": "sure" },
+          {
+            "text": "ごゆっくりどうぞ",
+            "base": "take your time, enjoy",
+            "note": "ゆっくり “slowly” made polite with ご"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "ごちそうさまでした。お会計をお願いします。",
+        "base": "That was a lovely meal. The bill, please.",
+        "accepted": [
+          "ごちそうさまでした。お会計お願いします。",
+          "ごちそうさまでした。おかいけいをおねがいします。",
+          "ごちそうさまでした。おかいけいおねがいします。"
+        ],
+        "tiles": ["ごちそうさまでした。", "お会計", "を", "お願いします。"],
+        "items": [
+          { "id": "ごちそうさま.thanks-for-the-meal-after-eating" },
+          { "id": "会計.bill-at-a-restaurant" },
+          { "id": "お願いします.please" }
+        ],
+        "breakdown": [
+          {
+            "text": "ごちそうさまでした",
+            "base": "thank you for the meal",
+            "note": "Said after eating, to the cook or the staff"
+          },
+          {
+            "text": "お会計",
+            "base": "the bill",
+            "note": "お makes 会計 polite"
+          },
+          { "text": "を", "base": "(object)", "grammar": "grammar.wo" },
+          { "text": "お願いします", "base": "please" }
+        ]
+      }
+    ]
+  }
+]
