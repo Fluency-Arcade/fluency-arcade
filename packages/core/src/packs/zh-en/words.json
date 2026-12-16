@@ -9481,6 +9481,22 @@
     "tier": 1
   },
   {
+    "id": "慢用.enjoy-your-meal",
+    "kind": "word",
+    "target": "慢用",
+    "reading": "mànyòng",
+    "base": ["enjoy your meal"],
+    "tier": 2
+  },
+  {
+    "id": "车.vehicle",
+    "kind": "word",
+    "target": "车",
+    "reading": "chē",
+    "base": ["vehicle", "car"],
+    "tier": 1
+  },
+  {
     "id": "付.to-pay",
     "kind": "word",
     "target": "付",

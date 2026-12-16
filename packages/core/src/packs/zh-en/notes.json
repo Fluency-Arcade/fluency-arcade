@@ -1174,6 +1174,14 @@
     "note": "What people say for 元 with a price: 十块钱, ten yuan."
   },
   {
+    "itemId": "慢用.enjoy-your-meal",
+    "note": "Staff say 请慢用 as they set food down. 用 here is a polite word for eating."
+  },
+  {
+    "itemId": "车.vehicle",
+    "note": "Any road vehicle. At a stop, 车 usually means the bus you are waiting for."
+  },
+  {
     "itemId": "付.to-pay",
     "note": "付钱 is to pay; 付现金 is to pay in cash."
   }
