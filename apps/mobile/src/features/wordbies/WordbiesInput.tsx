@@ -170,7 +170,8 @@ function AnswerBox({
       onBlur={() => setFocused(false)}
       style={[
         styles.input,
-        focused && styles.inputFocused,
+        // A tap on the faded box before START doesn't make it look ready.
+        focused && !idle && styles.inputFocused,
         idle && styles.inputIdle,
         style,
       ]}
