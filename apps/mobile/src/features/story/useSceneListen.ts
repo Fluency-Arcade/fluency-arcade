@@ -2,29 +2,10 @@ import { STORY_LISTEN } from "@fluency-arcade/core/config/game";
 import { sceneVoices } from "@fluency-arcade/core/features/sound/voices";
 import { sayingMaxMs } from "@fluency-arcade/core/features/story/scenes";
 import type { LanguageInfo, Scene } from "@fluency-arcade/core/packs/types";
-import * as Speech from "expo-speech";
 import { useEffect, useEffectEvent, useState } from "react";
 
-import type { DeviceVoice } from "@/game/minigames/listening/deviceVoice";
 import { useDeviceVoices } from "@/game/minigames/listening/useDeviceVoices";
-import { stopSpeech } from "@/game/minigames/listening/useSpokenWord";
-
-/** Says `text` in the voice (the device's own speech), cutting off any saying still going; `onEnd` runs once it is said, or cut off. */
-export function sayLine(
-  text: string,
-  lang: string,
-  voice: DeviceVoice | null,
-  onEnd: () => void,
-): void {
-  void stopSpeech();
-  Speech.speak(text, {
-    language: voice?.lang ?? lang,
-    voice: voice?.identifier,
-    onDone: onEnd,
-    onStopped: onEnd,
-    onError: onEnd,
-  });
-}
+import { sayLine, stopSpeech } from "@/game/minigames/listening/useSpokenWord";
 
 /** A scene's speakers' voices on this device (`sceneVoices`); suspends until the device's voices are known. */
 export function useSceneVoices(target: LanguageInfo) {
