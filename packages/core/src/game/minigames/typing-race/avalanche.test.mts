@@ -7,7 +7,13 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { avalancheAt, avalanchePace, runChase, sledPose } from "./avalanche.ts";
+import {
+  avalancheAt,
+  avalanchePace,
+  checkpointClocks,
+  runChase,
+  sledPose,
+} from "./avalanche.ts";
 
 /** A run that started at 1000 ms with these words finished. */
 const run = (done: { right: boolean; endedAt: number }[] = []) => ({
@@ -177,5 +183,11 @@ describe("sledPose", () => {
     assert.equal(sledPose(race, caughtAt, 4900), "ride");
     assert.equal(sledPose(race, caughtAt, 5100), "tumble");
     assert.equal(sledPose(race, caughtAt, 7000), "tumble");
+  });
+});
+
+describe("checkpointClocks", () => {
+  it("gives each checkpoint as the run's clock shows it, time left", () => {
+    assert.deepEqual(checkpointClocks(), { first: "0:40", second: "0:20" });
   });
 });

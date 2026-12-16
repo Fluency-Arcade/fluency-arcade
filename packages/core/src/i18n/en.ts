@@ -596,13 +596,13 @@ export const en = {
     "typing-race": {
       description:
         "Type {language} words or whole sentences against the clock, as fast and as accurately as you can.",
-      /** Avalanche run's, on the web (#863); the phone app has its own `race.appSteps`. */
+      /** Avalanche run's, on the web (#863); the phone app has its own `race.appSteps`. The rule's {first} and {second} are the checkpoints on the clock (`checkpointClocks`). */
       steps: [
         "Type the words as fast as you can",
         "Space moves on to the next word, even with a mistake",
         "Right words keep Stik ahead of the snow. If it catches him, the run ends",
       ],
-      rule: "The run is one minute. The snow speeds up at each checkpoint (0:40 and 0:20). Reach the end of the minute and Stik gets away. Accents, capitals and punctuation must match.",
+      rule: "The run is one minute. The snow speeds up at each checkpoint ({first} and {second}). Reach the end of the minute and Stik gets away. Accents, capitals and punctuation must match.",
     },
     listening: {
       description:

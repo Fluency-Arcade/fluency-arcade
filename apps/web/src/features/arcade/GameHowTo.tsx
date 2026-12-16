@@ -1,6 +1,7 @@
 "use client";
 
 import { RULES } from "@fluency-arcade/core/config/game";
+import { checkpointClocks } from "@fluency-arcade/core/game/minigames/typing-race/avalanche";
 import type { Difficulty } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
@@ -35,7 +36,8 @@ export function MinigameHowTo({
 }) {
   const t = useTranslations();
   const { direction } = useSoloSettings();
-  const rule = t(`minigameInfo.${minigame.id}.rule`);
+  // Avalanche run's rule names its checkpoints; the other rules take no values.
+  const rule = t(`minigameInfo.${minigame.id}.rule`, checkpointClocks());
   // Combos and stages are a duel's; a minigame with its own screen has neither.
   const shared = isRoundMinigame(minigame) ? SHARED_RULES : [];
   const rules = [
