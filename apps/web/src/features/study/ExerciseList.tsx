@@ -8,6 +8,7 @@ import {
 } from "@fluency-arcade/core/features/study/studyExercises";
 import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
 import { modeName } from "@fluency-arcade/core/game/modeName";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
 
@@ -40,14 +41,18 @@ export function ExerciseList({
   open: boolean;
 }) {
   const t = useTranslations();
+  const router = useRouter();
   const list = useRef<HTMLDivElement>(null);
 
   // Arriving from the Wordbook: the popover has no attribute to start open.
+  // `deck` then leaves the address, so the shelf shown again after a
+  // flashcard session doesn't open the list a second time.
   useEffect(() => {
     if (open) {
       list.current?.showPopover();
+      router.replace("/study", { scroll: false });
     }
-  }, [open]);
+  }, [open, router]);
 
   return (
     <div
@@ -65,50 +70,77 @@ export function ExerciseList({
       }}
     >
       <div role="radiogroup" aria-label={t("study.chooseExercise")}>
-        {STUDY_EXERCISES.map((exercise) => {
-          const name = modeName(t, exercise).toUpperCase();
-          const on = exerciseOpen(exercise, words);
-
-          return (
-            <label
-              key={exercise}
-              data-focus-field
-              className={`${s.exercise} ${exercise === played ? s.exerciseOn : ""} ${on ? "" : s.exerciseOff}`}
-            >
-              <input
-                type="radio"
-                name={id}
-                className={s.exerciseInput}
-                checked={exercise === played}
-                disabled={!on}
-                aria-label={
-                  on
-                    ? undefined
-                    : t("study.exerciseOffAria", {
-                        exercise: name,
-                        n: words ?? 0,
-                        need: PRACTICE_MIN_MISSED,
-                      })
-                }
-                onChange={() => deckExercise[set].set(exercise)}
-                onClick={(e) => {
-                  // A click or tap (detail > 0) picks and closes; an arrow key fires a click with none.
-                  if (e.detail > 0) {
-                    list.current?.hidePopover();
-                  }
-                }}
-              />
-              <ExerciseGlyph exercise={exercise} />
-              <span className={s.exerciseName}>{name}</span>
-              {!on && (
-                <span className={s.exerciseHint}>
-                  {t("study.exerciseNeeds", { n: PRACTICE_MIN_MISSED })}
-                </span>
-              )}
-            </label>
-          );
-        })}
+        {STUDY_EXERCISES.map((exercise) => (
+          <ExerciseRow
+            key={exercise}
+            exercise={exercise}
+            group={id}
+            words={words}
+            checked={exercise === played}
+            onPick={() => deckExercise[set].set(exercise)}
+            onClose={() => list.current?.hidePopover()}
+          />
+        ))}
       </div>
     </div>
+  );
+}
+
+/** One exercise in the list: a radio over its whole row, with the reason it is off. */
+function ExerciseRow({
+  exercise,
+  group,
+  words,
+  checked,
+  onPick,
+  onClose,
+}: {
+  exercise: StudyExercise;
+  group: string;
+  words: number | null;
+  checked: boolean;
+  onPick: () => void;
+  onClose: () => void;
+}) {
+  const t = useTranslations();
+  const name = modeName(t, exercise).toUpperCase();
+  const on = exerciseOpen(exercise, words);
+
+  return (
+    <label
+      data-focus-field
+      className={`${s.exercise} ${checked ? s.exerciseOn : ""} ${on ? "" : s.exerciseOff}`}
+    >
+      <input
+        type="radio"
+        name={group}
+        className={s.exerciseInput}
+        checked={checked}
+        disabled={!on}
+        aria-label={
+          on
+            ? undefined
+            : t("study.exerciseOffAria", {
+                exercise: name,
+                n: words ?? 0,
+                need: PRACTICE_MIN_MISSED,
+              })
+        }
+        onChange={onPick}
+        onClick={(e) => {
+          // A click or tap (detail > 0) picks and closes; an arrow key fires a click with none.
+          if (e.detail > 0) {
+            onClose();
+          }
+        }}
+      />
+      <ExerciseGlyph exercise={exercise} />
+      <span className={s.exerciseName}>{name}</span>
+      {!on && (
+        <span className={s.exerciseHint}>
+          {t("study.exerciseNeeds", { n: PRACTICE_MIN_MISSED })}
+        </span>
+      )}
+    </label>
   );
 }
