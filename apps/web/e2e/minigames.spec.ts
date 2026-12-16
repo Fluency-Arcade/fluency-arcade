@@ -238,8 +238,12 @@ test("Listening's SENTENCES says a sentence, again slower, and is remembered", a
   await expect.poll(() => lastSaid(page)).toBe(said);
 
   // Typed without its spaces and the punctuation you can't hear (¿ ? , and
-  // the rest), as the note under the box says: still right.
-  await expect(page.getByText(en.listening.spacingNote)).toBeVisible();
+  // the rest): still right. The empty box says what goes in it, with no
+  // note under it (#872).
+  await expect(listeningBox(page)).toHaveAttribute(
+    "placeholder",
+    en.listening.answerLabel,
+  );
   await answerListening(page, (sentence) =>
     sentence.replace(/[\s.?¿!¡,;:…«»"“”]/g, ""),
   );

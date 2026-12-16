@@ -188,8 +188,6 @@ export const en = {
     builtLabel: "The sentence you built",
     undo: "UNDO",
     undoAria: "Take back the last word",
-    /** The small line under the answer box. */
-    spacingNote: "Spaces and punctuation don't count",
   },
   /** Dance-off, Listening on the web as an arcade game (#827): Boom the boombox calls, and a note hops along the lane to Stik on the beat. */
   danceOff: {

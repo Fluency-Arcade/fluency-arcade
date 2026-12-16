@@ -70,9 +70,7 @@ export function ListeningPlayArea(props: PlayAreaProps) {
               )
             }
           />
-          {phase !== "gameOver" && (
-            <ReadyControls state={state} answerBy={answerBy} />
-          )}
+          {phase !== "gameOver" && <ReadyControls state={state} />}
         </>
       )}
       {phase !== "gameOver" && (
@@ -97,13 +95,7 @@ const silent = () => undefined;
  * disabled under the box, so the strip already holds the round's controls
  * and nothing moves on START (#823, round 64 way 1).
  */
-function ReadyControls({
-  state,
-  answerBy,
-}: {
-  state: DuelState;
-  answerBy: AnswerBy;
-}) {
+function ReadyControls({ state }: { state: DuelState }) {
   return (
     <>
       <ListeningReplay
@@ -114,7 +106,7 @@ function ReadyControls({
         say={silent}
         saySlower={silent}
       />
-      <DanceNote state={state} answerBy={answerBy} />
+      <DanceNote state={state} />
     </>
   );
 }
@@ -159,7 +151,7 @@ function DanceRound({
         say={say}
         saySlower={saySlower}
       />
-      <DanceNote state={state} answerBy={answerBy} />
+      <DanceNote state={state} />
     </>
   );
 }

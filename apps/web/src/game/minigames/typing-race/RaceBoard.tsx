@@ -54,7 +54,13 @@ export function RaceBoard({
   const textId = useId();
 
   return (
-    <div className={r.page} role="group" aria-labelledby={textId}>
+    // The page draws the focus corners for its hidden input (#872).
+    <div
+      data-focus-field
+      className={r.page}
+      role="group"
+      aria-labelledby={textId}
+    >
       <label
         htmlFor={inputId}
         className={`${r.text} ${text === "words" ? r.wordsText : r.sentencesText}`}

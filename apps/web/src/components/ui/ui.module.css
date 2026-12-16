@@ -117,6 +117,13 @@
     color: #8a7fa6;
   }
 
+  /* Ready for typing: the border and caret take the focus colour, beside the
+     focus corners its data-focus-field wrapper draws (#872). */
+  .textInput:focus:read-write {
+    caret-color: var(--player);
+    border-color: var(--player);
+  }
+
   /* ---------- Choice button ---------- */
 
   .choice {
