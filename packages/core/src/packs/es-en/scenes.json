@@ -1,0 +1,1436 @@
+[
+  {
+    "id": "cafe",
+    "name": "At the café",
+    "target": "En la cafetería",
+    "icon": "cup",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Hola, buenos días. Aquí tiene la carta.",
+        "base": "Hello, good morning. Here’s the menu.",
+        "items": [
+          {
+            "id": "aquí.here",
+            "form": "Aquí"
+          },
+          {
+            "id": "tener.to-have",
+            "form": "tiene"
+          },
+          {
+            "id": "la-carta.menu",
+            "form": "carta"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Hola",
+            "base": "hello"
+          },
+          {
+            "text": "buenos días",
+            "base": "good morning"
+          },
+          {
+            "text": "Aquí",
+            "base": "here"
+          },
+          {
+            "text": "tiene",
+            "base": "you have",
+            "grammar": "grammar.present-er-ir",
+            "note": "Aquí tiene is “here you are”, politely (usted)"
+          },
+          {
+            "text": "la carta",
+            "base": "the menu"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Un café, por favor.",
+        "base": "One coffee, please.",
+        "items": [
+          {
+            "id": "el-café.coffee",
+            "form": "café"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Un café",
+            "base": "one coffee",
+            "grammar": "grammar.indefinite-article"
+          },
+          {
+            "text": "por favor",
+            "base": "please"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "¿Quiere un café caliente?",
+        "base": "Would you like a hot coffee?",
+        "items": [
+          {
+            "id": "querer.to-want",
+            "form": "Quiere"
+          },
+          {
+            "id": "el-café.coffee",
+            "form": "café"
+          },
+          {
+            "id": "caliente.hot"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "¿Quiere",
+            "base": "would you like",
+            "note": "From querer “to want”, in the polite usted form"
+          },
+          {
+            "text": "un café",
+            "base": "a coffee",
+            "grammar": "grammar.indefinite-article"
+          },
+          {
+            "text": "caliente",
+            "base": "hot"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "No, un café con hielo, por favor.",
+        "base": "No, an iced coffee, please.",
+        "accepted": [
+          "No, un café frío, por favor."
+        ],
+        "items": [
+          {
+            "id": "el-café.coffee",
+            "form": "café"
+          },
+          {
+            "id": "el-hielo.ice",
+            "form": "hielo"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "No",
+            "base": "no"
+          },
+          {
+            "text": "un café",
+            "base": "a coffee",
+            "grammar": "grammar.indefinite-article"
+          },
+          {
+            "text": "con hielo",
+            "base": "with ice",
+            "note": "How you ask for an iced coffee in Spain"
+          },
+          {
+            "text": "por favor",
+            "base": "please"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "¿Quiere leche y azúcar?",
+        "base": "Would you like milk and sugar?",
+        "items": [
+          {
+            "id": "querer.to-want",
+            "form": "Quiere"
+          },
+          {
+            "id": "la-leche.milk",
+            "form": "leche"
+          },
+          {
+            "id": "el-azúcar.sugar",
+            "form": "azúcar"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "¿Quiere",
+            "base": "would you like"
+          },
+          {
+            "text": "leche",
+            "base": "milk"
+          },
+          {
+            "text": "y azúcar",
+            "base": "and sugar"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Solo leche, por favor. Y un pastel también.",
+        "base": "Just milk, please. And a cake too.",
+        "accepted": [
+          "Solo leche, por favor. Y también un pastel."
+        ],
+        "items": [
+          {
+            "id": "la-leche.milk",
+            "form": "leche"
+          },
+          {
+            "id": "el-pastel.cake",
+            "form": "pastel"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Solo",
+            "base": "only, just"
+          },
+          {
+            "text": "leche",
+            "base": "milk"
+          },
+          {
+            "text": "por favor",
+            "base": "please"
+          },
+          {
+            "text": "Y",
+            "base": "and"
+          },
+          {
+            "text": "un pastel",
+            "base": "a cake",
+            "grammar": "grammar.indefinite-article"
+          },
+          {
+            "text": "también",
+            "base": "too"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "¿Va a pagar con tarjeta o en efectivo?",
+        "base": "Card or cash?",
+        "items": [
+          {
+            "id": "ir.to-go",
+            "form": "Va"
+          },
+          {
+            "id": "pagar.to-pay"
+          },
+          {
+            "id": "la-tarjeta.card",
+            "form": "tarjeta"
+          },
+          {
+            "id": "el-efectivo.cash",
+            "form": "efectivo"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "¿Va a pagar",
+            "base": "are you going to pay",
+            "grammar": "grammar.going-to"
+          },
+          {
+            "text": "con tarjeta",
+            "base": "by card"
+          },
+          {
+            "text": "o",
+            "base": "or"
+          },
+          {
+            "text": "en efectivo",
+            "base": "in cash",
+            "note": "Cash takes en, a card takes con"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Con tarjeta. ¡Muchas gracias!",
+        "base": "By card. Thank you very much!",
+        "accepted": [
+          "Con la tarjeta. ¡Muchas gracias!"
+        ],
+        "items": [
+          {
+            "id": "la-tarjeta.card",
+            "form": "tarjeta"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Con tarjeta",
+            "base": "by card"
+          },
+          {
+            "text": "¡Muchas gracias",
+            "base": "thank you very much"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "train",
+    "name": "On the train",
+    "target": "En el tren",
+    "icon": "train",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "¿Me enseña su billete, por favor?",
+        "base": "May I see your ticket, please?",
+        "items": [
+          {
+            "id": "enseñar.to-teach",
+            "form": "enseña"
+          },
+          {
+            "id": "el-billete.ticket",
+            "form": "billete"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "¿Me enseña",
+            "base": "will you show me",
+            "note": "A polite request put as a question"
+          },
+          {
+            "text": "su billete",
+            "base": "your ticket",
+            "grammar": "grammar.possessive"
+          },
+          {
+            "text": "por favor",
+            "base": "please"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Sí, aquí está.",
+        "base": "Yes, here it is.",
+        "accepted": [
+          "Sí, aquí tiene."
+        ],
+        "items": [
+          {
+            "id": "aquí.here"
+          },
+          {
+            "id": "estar.to-be",
+            "form": "está"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Sí",
+            "base": "yes"
+          },
+          {
+            "text": "aquí",
+            "base": "here"
+          },
+          {
+            "text": "está",
+            "base": "it is",
+            "grammar": "grammar.estar",
+            "note": "estar says where something is"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Su asiento está allí.",
+        "base": "Your seat is over there.",
+        "items": [
+          {
+            "id": "el-asiento.seat",
+            "form": "asiento"
+          },
+          {
+            "id": "estar.to-be",
+            "form": "está"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Su asiento",
+            "base": "your seat",
+            "grammar": "grammar.possessive"
+          },
+          {
+            "text": "está",
+            "base": "is",
+            "grammar": "grammar.estar"
+          },
+          {
+            "text": "allí",
+            "base": "over there"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "¿Dónde está el baño?",
+        "base": "Where is the toilet?",
+        "accepted": [
+          "¿Dónde está el aseo?",
+          "¿Dónde queda el baño?"
+        ],
+        "items": [
+          {
+            "id": "estar.to-be",
+            "form": "está"
+          },
+          {
+            "id": "el-baño.bathroom",
+            "form": "baño"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "¿Dónde",
+            "base": "where"
+          },
+          {
+            "text": "está",
+            "base": "is",
+            "grammar": "grammar.estar"
+          },
+          {
+            "text": "el baño",
+            "base": "the toilet",
+            "grammar": "grammar.definite-article"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "El baño está al fondo.",
+        "base": "The toilet is at the back.",
+        "items": [
+          {
+            "id": "el-baño.bathroom",
+            "form": "baño"
+          },
+          {
+            "id": "estar.to-be",
+            "form": "está"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "El baño",
+            "base": "the toilet",
+            "grammar": "grammar.definite-article"
+          },
+          {
+            "text": "está",
+            "base": "is",
+            "grammar": "grammar.estar"
+          },
+          {
+            "text": "al fondo",
+            "base": "at the back",
+            "grammar": "grammar.contraction",
+            "note": "a + el becomes al"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "¿A qué hora llega el tren a Sevilla?",
+        "base": "What time does the train get to Seville?",
+        "accepted": [
+          "¿A qué hora llegamos a Sevilla?"
+        ],
+        "items": [
+          {
+            "id": "la-hora.hour",
+            "form": "hora"
+          },
+          {
+            "id": "llegar.to-arrive",
+            "form": "llega"
+          },
+          {
+            "id": "el-tren.train",
+            "form": "tren"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "¿A qué hora",
+            "base": "at what time"
+          },
+          {
+            "text": "llega",
+            "base": "does it arrive",
+            "grammar": "grammar.present-ar"
+          },
+          {
+            "text": "el tren",
+            "base": "the train",
+            "grammar": "grammar.definite-article"
+          },
+          {
+            "text": "a Sevilla",
+            "base": "in Seville",
+            "note": "Arriving somewhere takes a"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Llegamos a las tres.",
+        "base": "We arrive at three o’clock.",
+        "items": [
+          {
+            "id": "llegar.to-arrive",
+            "form": "Llegamos"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Llegamos",
+            "base": "we arrive",
+            "grammar": "grammar.present-ar"
+          },
+          {
+            "text": "a las tres",
+            "base": "at three o’clock",
+            "note": "Clock times take a las, except a la una"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Muchas gracias. Que tenga un buen día.",
+        "base": "Thank you very much. Have a nice day.",
+        "accepted": [
+          "Gracias, que tenga un buen día."
+        ],
+        "items": [
+          {
+            "id": "tener.to-have",
+            "form": "tenga"
+          },
+          {
+            "id": "bueno.good",
+            "form": "buen"
+          },
+          {
+            "id": "el-día.day",
+            "form": "día"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Muchas gracias",
+            "base": "thank you very much"
+          },
+          {
+            "text": "Que tenga",
+            "base": "may you have",
+            "note": "Que + tenga is how you wish someone something"
+          },
+          {
+            "text": "un buen día",
+            "base": "a nice day",
+            "note": "bueno shortens to buen before a masculine noun"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "market",
+    "name": "At the market",
+    "target": "En el mercado",
+    "icon": "apple",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "¡Hola! Hoy las manzanas están muy buenas.",
+        "base": "Hello! The apples are very tasty today.",
+        "items": [
+          {
+            "id": "la-manzana.apple",
+            "form": "manzanas"
+          },
+          {
+            "id": "estar.to-be",
+            "form": "están"
+          },
+          {
+            "id": "bueno.good",
+            "form": "buenas"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "¡Hola",
+            "base": "hello"
+          },
+          {
+            "text": "Hoy",
+            "base": "today"
+          },
+          {
+            "text": "las manzanas",
+            "base": "the apples",
+            "grammar": "grammar.definite-article"
+          },
+          {
+            "text": "están",
+            "base": "are",
+            "grammar": "grammar.estar",
+            "note": "estar for how they taste today"
+          },
+          {
+            "text": "muy buenas",
+            "base": "very tasty"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "¿Cuánto cuestan estas manzanas?",
+        "base": "How much are these apples?",
+        "accepted": [
+          "¿Cuánto valen estas manzanas?",
+          "¿A cuánto están las manzanas?"
+        ],
+        "items": [
+          {
+            "id": "costar.to-cost",
+            "form": "cuestan"
+          },
+          {
+            "id": "la-manzana.apple",
+            "form": "manzanas"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "¿Cuánto cuestan",
+            "base": "how much do they cost",
+            "note": "From costar; o turns into ue"
+          },
+          {
+            "text": "estas manzanas",
+            "base": "these apples",
+            "grammar": "grammar.demonstrative"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Tres por dos euros.",
+        "base": "Three for two euros.",
+        "items": [
+          {
+            "id": "el-euro.euro",
+            "form": "euros"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Tres",
+            "base": "three"
+          },
+          {
+            "text": "por dos euros",
+            "base": "for two euros",
+            "grammar": "grammar.por-para",
+            "note": "por for the price paid"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Es un poco caro. ¿Me hace un descuento?",
+        "base": "That’s a bit expensive. Can you give me a discount?",
+        "accepted": [
+          "Es un poco caro. ¿Me hace una rebaja?"
+        ],
+        "items": [
+          {
+            "id": "caro.expensive"
+          },
+          {
+            "id": "hacer.to-do",
+            "form": "hace"
+          },
+          {
+            "id": "el-descuento.discount",
+            "form": "descuento"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Es un poco",
+            "base": "it’s a bit",
+            "grammar": "grammar.ser"
+          },
+          {
+            "text": "caro",
+            "base": "expensive"
+          },
+          {
+            "text": "¿Me hace",
+            "base": "will you give me",
+            "note": "Literally “do you make me”"
+          },
+          {
+            "text": "un descuento",
+            "base": "a discount",
+            "grammar": "grammar.indefinite-article"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Vale. Le doy cuatro.",
+        "base": "All right. I’ll give you four.",
+        "items": [
+          {
+            "id": "dar.to-give",
+            "form": "doy"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Vale",
+            "base": "all right",
+            "note": "The everyday “OK” in Spain"
+          },
+          {
+            "text": "Le doy",
+            "base": "I’ll give you",
+            "grammar": "grammar.object-pronoun",
+            "note": "le is “to you”, politely"
+          },
+          {
+            "text": "cuatro",
+            "base": "four"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "También un plátano, por favor.",
+        "base": "A banana too, please.",
+        "accepted": [
+          "Un plátano también, por favor.",
+          "Y un plátano, por favor."
+        ],
+        "items": [
+          {
+            "id": "el-plátano.banana",
+            "form": "plátano"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "También",
+            "base": "also"
+          },
+          {
+            "text": "un plátano",
+            "base": "a banana",
+            "grammar": "grammar.indefinite-article"
+          },
+          {
+            "text": "por favor",
+            "base": "please"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Claro. Son tres euros en total.",
+        "base": "Sure. That’s three euros altogether.",
+        "items": [
+          {
+            "id": "el-euro.euro",
+            "form": "euros"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Claro",
+            "base": "sure"
+          },
+          {
+            "text": "Son",
+            "base": "that is",
+            "grammar": "grammar.ser"
+          },
+          {
+            "text": "tres euros",
+            "base": "three euros"
+          },
+          {
+            "text": "en total",
+            "base": "altogether"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Aquí tiene el dinero. Gracias.",
+        "base": "Here’s the money. Thank you.",
+        "items": [
+          {
+            "id": "tener.to-have",
+            "form": "tiene"
+          },
+          {
+            "id": "el-dinero.money",
+            "form": "dinero"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Aquí",
+            "base": "here"
+          },
+          {
+            "text": "tiene",
+            "base": "you have",
+            "note": "Aquí tiene: what you say as you hand something over"
+          },
+          {
+            "text": "el dinero",
+            "base": "the money",
+            "grammar": "grammar.definite-article"
+          },
+          {
+            "text": "Gracias",
+            "base": "thank you"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bus-stop",
+    "name": "At the bus stop",
+    "target": "En la parada",
+    "icon": "bus",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Hola. ¿Adónde va?",
+        "base": "Hello. Where are you going?",
+        "items": [
+          {
+            "id": "ir.to-go",
+            "form": "va"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Hola",
+            "base": "hello"
+          },
+          {
+            "text": "¿Adónde",
+            "base": "where to",
+            "note": "a + dónde, for where someone is headed"
+          },
+          {
+            "text": "va",
+            "base": "are you going",
+            "note": "From ir; va is the polite usted form"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Voy al parque. ¿Este autobús va allí?",
+        "base": "I’m going to the park. Does this bus go there?",
+        "accepted": [
+          "Voy al parque. ¿Va allí este autobús?",
+          "Voy al parque. ¿Este bus va allí?"
+        ],
+        "items": [
+          {
+            "id": "ir.to-go",
+            "form": "va"
+          },
+          {
+            "id": "el-parque.park",
+            "form": "parque"
+          },
+          {
+            "id": "el-autobús.bus",
+            "form": "autobús"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Voy",
+            "base": "I’m going"
+          },
+          {
+            "text": "al parque",
+            "base": "to the park",
+            "grammar": "grammar.contraction",
+            "note": "a + el becomes al"
+          },
+          {
+            "text": "¿Este autobús",
+            "base": "this bus",
+            "grammar": "grammar.demonstrative"
+          },
+          {
+            "text": "va",
+            "base": "does it go",
+            "note": "From ir “to go”"
+          },
+          {
+            "text": "allí",
+            "base": "there"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "No, tome ese autobús de allí.",
+        "base": "No, take that bus over there.",
+        "items": [
+          {
+            "id": "tomar.to-take",
+            "form": "tome"
+          },
+          {
+            "id": "el-autobús.bus",
+            "form": "autobús"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "No",
+            "base": "no"
+          },
+          {
+            "text": "tome",
+            "base": "take",
+            "note": "The polite usted form for telling someone to do it"
+          },
+          {
+            "text": "ese autobús",
+            "base": "that bus",
+            "grammar": "grammar.demonstrative"
+          },
+          {
+            "text": "de allí",
+            "base": "over there"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "¿Cuándo viene ese autobús?",
+        "base": "When does that bus come?",
+        "accepted": [
+          "¿Cuándo pasa ese autobús?",
+          "¿Cuándo llega ese autobús?",
+          "¿Ese autobús cuándo viene?"
+        ],
+        "items": [
+          {
+            "id": "venir.to-come",
+            "form": "viene"
+          },
+          {
+            "id": "el-autobús.bus",
+            "form": "autobús"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "¿Cuándo",
+            "base": "when"
+          },
+          {
+            "text": "viene",
+            "base": "does it come",
+            "grammar": "grammar.present-er-ir"
+          },
+          {
+            "text": "ese autobús",
+            "base": "that bus",
+            "grammar": "grammar.demonstrative"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Llega a esta parada en cinco minutos.",
+        "base": "It gets to this stop in five minutes.",
+        "items": [
+          {
+            "id": "llegar.to-arrive",
+            "form": "Llega"
+          },
+          {
+            "id": "la-parada.stop",
+            "form": "parada"
+          },
+          {
+            "id": "el-minuto.minute",
+            "form": "minutos"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Llega",
+            "base": "it arrives",
+            "grammar": "grammar.present-ar"
+          },
+          {
+            "text": "a esta parada",
+            "base": "at this stop",
+            "grammar": "grammar.demonstrative"
+          },
+          {
+            "text": "en cinco minutos",
+            "base": "in five minutes"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "¿Cuánto se tarda hasta el parque?",
+        "base": "How long does it take to get to the park?",
+        "accepted": [
+          "¿Cuánto se tarda al parque?"
+        ],
+        "items": [
+          {
+            "id": "tardar.to-take-time",
+            "form": "tarda"
+          },
+          {
+            "id": "el-parque.park",
+            "form": "parque"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "¿Cuánto",
+            "base": "how long"
+          },
+          {
+            "text": "se tarda",
+            "base": "does it take",
+            "note": "Impersonal se, not reflexive: “one takes”, about anyone"
+          },
+          {
+            "text": "hasta el parque",
+            "base": "to the park",
+            "note": "hasta is “as far as”"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Se tarda unos veinte minutos.",
+        "base": "It takes about twenty minutes.",
+        "items": [
+          {
+            "id": "tardar.to-take-time",
+            "form": "tarda"
+          },
+          {
+            "id": "el-minuto.minute",
+            "form": "minutos"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Se tarda",
+            "base": "it takes",
+            "note": "Impersonal se, not reflexive: “one takes”, about anyone"
+          },
+          {
+            "text": "unos",
+            "base": "about",
+            "note": "unos before a number means roughly"
+          },
+          {
+            "text": "veinte minutos",
+            "base": "twenty minutes"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Vale, entiendo. Muchas gracias.",
+        "base": "Okay, I understand. Thank you very much.",
+        "accepted": [
+          "Vale, lo entiendo. Muchas gracias."
+        ],
+        "items": [
+          {
+            "id": "entender.to-understand",
+            "form": "entiendo"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Vale",
+            "base": "okay"
+          },
+          {
+            "text": "entiendo",
+            "base": "I understand",
+            "grammar": "grammar.present-er-ir",
+            "note": "From entender; e turns into ie"
+          },
+          {
+            "text": "Muchas gracias",
+            "base": "thank you very much"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "restaurant",
+    "name": "At the restaurant",
+    "target": "En el restaurante",
+    "icon": "bowl",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Buenas noches. Siéntese aquí, por favor.",
+        "base": "Good evening. Please sit here.",
+        "items": [
+          {
+            "id": "sentar.to-sit",
+            "form": "Siéntese"
+          },
+          {
+            "id": "aquí.here"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Buenas noches",
+            "base": "good evening",
+            "note": "Also said for good night"
+          },
+          {
+            "text": "Siéntese",
+            "base": "sit down",
+            "note": "Polite usted command of sentarse"
+          },
+          {
+            "text": "aquí",
+            "base": "here"
+          },
+          {
+            "text": "por favor",
+            "base": "please"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Gracias. ¿Me trae la carta, por favor?",
+        "base": "Thank you. Could I have the menu, please?",
+        "items": [
+          {
+            "id": "traer.to-bring",
+            "form": "trae"
+          },
+          {
+            "id": "la-carta.menu",
+            "form": "carta"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Gracias",
+            "base": "thank you"
+          },
+          {
+            "text": "¿Me trae",
+            "base": "will you bring me"
+          },
+          {
+            "text": "la carta",
+            "base": "the menu",
+            "grammar": "grammar.definite-article"
+          },
+          {
+            "text": "por favor",
+            "base": "please"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Aquí la tiene. ¿Qué va a pedir?",
+        "base": "Here you are. What would you like to order?",
+        "items": [
+          {
+            "id": "aquí.here",
+            "form": "Aquí"
+          },
+          {
+            "id": "tener.to-have",
+            "form": "tiene"
+          },
+          {
+            "id": "pedir.to-ask-for",
+            "form": "pedir"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Aquí",
+            "base": "here"
+          },
+          {
+            "text": "la tiene",
+            "base": "you have it",
+            "grammar": "grammar.object-pronoun",
+            "note": "la stands for la carta"
+          },
+          {
+            "text": "¿Qué",
+            "base": "what"
+          },
+          {
+            "text": "va a pedir",
+            "base": "are you going to order",
+            "grammar": "grammar.going-to"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Una sopa y un pollo con arroz, por favor.",
+        "base": "One soup and one chicken with rice, please.",
+        "accepted": [
+          "Un pollo con arroz y una sopa, por favor."
+        ],
+        "items": [
+          {
+            "id": "la-sopa.soup",
+            "form": "sopa"
+          },
+          {
+            "id": "el-pollo.chicken",
+            "form": "pollo"
+          },
+          {
+            "id": "el-arroz.rice",
+            "form": "arroz"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Una sopa",
+            "base": "one soup",
+            "grammar": "grammar.indefinite-article"
+          },
+          {
+            "text": "y un pollo",
+            "base": "and one chicken"
+          },
+          {
+            "text": "con arroz",
+            "base": "with rice"
+          },
+          {
+            "text": "por favor",
+            "base": "please"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "La sopa está un poco picante. ¿Le parece bien?",
+        "base": "The soup is a bit spicy. Is that okay?",
+        "items": [
+          {
+            "id": "la-sopa.soup",
+            "form": "sopa"
+          },
+          {
+            "id": "estar.to-be",
+            "form": "está"
+          },
+          {
+            "id": "picante.spicy"
+          },
+          {
+            "id": "parecer.to-seem",
+            "form": "parece"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "La sopa",
+            "base": "the soup",
+            "grammar": "grammar.definite-article"
+          },
+          {
+            "text": "está",
+            "base": "is",
+            "grammar": "grammar.estar"
+          },
+          {
+            "text": "un poco picante",
+            "base": "a bit spicy"
+          },
+          {
+            "text": "¿Le parece bien",
+            "base": "is that all right",
+            "note": "Literally “does it seem good to you?”"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Sí, está bien. También agua, por favor.",
+        "base": "Yes, that’s fine. Water too, please.",
+        "accepted": [
+          "Sí, está bien. Agua también, por favor."
+        ],
+        "items": [
+          {
+            "id": "estar.to-be",
+            "form": "está"
+          },
+          {
+            "id": "el-agua.water",
+            "form": "agua"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Sí",
+            "base": "yes"
+          },
+          {
+            "text": "está bien",
+            "base": "that’s fine",
+            "grammar": "grammar.estar"
+          },
+          {
+            "text": "También",
+            "base": "too, as well"
+          },
+          {
+            "text": "agua",
+            "base": "water"
+          },
+          {
+            "text": "por favor",
+            "base": "please"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Muy bien. ¡Que disfrute de la comida!",
+        "base": "Very good. Enjoy your meal!",
+        "items": [
+          {
+            "id": "disfrutar.to-enjoy",
+            "form": "disfrute"
+          },
+          {
+            "id": "la-comida.food",
+            "form": "comida"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Muy bien",
+            "base": "very good"
+          },
+          {
+            "text": "¡Que disfrute",
+            "base": "enjoy",
+            "note": "Que + disfrute: how you wish someone something"
+          },
+          {
+            "text": "de la comida",
+            "base": "your meal"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Estaba todo muy rico. La cuenta, por favor.",
+        "base": "That was all delicious. The bill, please.",
+        "accepted": [
+          "Todo estaba muy rico. La cuenta, por favor."
+        ],
+        "items": [
+          {
+            "id": "rico.rich",
+            "form": "rico"
+          },
+          {
+            "id": "la-cuenta.bill",
+            "form": "cuenta"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Estaba",
+            "base": "it was",
+            "grammar": "grammar.imperfect"
+          },
+          {
+            "text": "todo",
+            "base": "all of it"
+          },
+          {
+            "text": "muy rico",
+            "base": "delicious",
+            "note": "rico is “rich”, and of food “tasty”"
+          },
+          {
+            "text": "La cuenta",
+            "base": "the bill",
+            "grammar": "grammar.definite-article"
+          },
+          {
+            "text": "por favor",
+            "base": "please"
+          }
+        ]
+      }
+    ]
+  }
+]
