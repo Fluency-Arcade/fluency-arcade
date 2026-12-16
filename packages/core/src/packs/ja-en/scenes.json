@@ -563,7 +563,7 @@
         "base": "All right. Four for five hundred yen, then.",
         "tiles": ["じゃあ、", "四つ", "で", "五百円", "で", "いいですよ。"],
         "items": [
-          { "id": "四.four" },
+          { "id": "四つ.four-things" },
           { "id": "五.five" },
           { "id": "百.hundred" },
           { "id": "円.yen" }
@@ -597,7 +597,6 @@
         "tiles": ["バナナ", "も", "一本", "ください。"],
         "items": [
           { "id": "バナナ.banana" },
-          { "id": "一.one-number" },
           { "id": "ください.please-give-me" }
         ],
         "breakdown": [
@@ -901,9 +900,16 @@
     "lines": [
       {
         "speaker": "staff",
-        "target": "いらっしゃいませ。こちらの席へどうぞ。",
+        "target": "いらっしゃいませ。こちらのお席へどうぞ。",
         "base": "Welcome. This way to your seat, please.",
-        "tiles": ["いらっしゃいませ。", "こちら", "の", "席", "へ", "どうぞ。"],
+        "tiles": [
+          "いらっしゃいませ。",
+          "こちら",
+          "の",
+          "お席",
+          "へ",
+          "どうぞ。"
+        ],
         "items": [
           { "id": "いらっしゃいませ.welcome-shop" },
           { "id": "席.seat" },
@@ -913,7 +919,11 @@
           { "text": "いらっしゃいませ", "base": "welcome" },
           { "text": "こちら", "base": "this way" },
           { "text": "の", "base": "(of)", "grammar": "grammar.no" },
-          { "text": "席", "base": "seat" },
+          {
+            "text": "お席",
+            "base": "seat",
+            "note": "お makes 席 “seat” polite"
+          },
           { "text": "へ", "base": "to", "grammar": "grammar.he-to" },
           {
             "text": "どうぞ",

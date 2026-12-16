@@ -1680,7 +1680,7 @@
     "kind": "word",
     "target": "四",
     "reading": "よん",
-    "base": ["four"],
+    "base": ["four (number)", "four"],
     "tier": 1
   },
   {
@@ -1777,6 +1777,14 @@
     "target": "三つ",
     "reading": "みっつ",
     "base": ["three (things)", "three"],
+    "tier": 1
+  },
+  {
+    "id": "四つ.four-things",
+    "kind": "word",
+    "target": "四つ",
+    "reading": "よっつ",
+    "base": ["four (things)", "four"],
     "tier": 1
   },
   {
