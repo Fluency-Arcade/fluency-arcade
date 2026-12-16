@@ -150,7 +150,6 @@ signedIn("Multiple choice", async ({ page, signedIn: player }) => {
   await finish(page);
 });
 
-/** Listening's answer box. */
 /** The rate the fake voice said its last saying at. */
 const lastRate = (page: Page) =>
   page.evaluate(() =>
@@ -159,6 +158,7 @@ const lastRate = (page: Page) =>
       : 0,
   );
 
+/** Listening's answer box. */
 const listeningBox = (page: Page) =>
   page.getByRole("textbox", { name: en.listening.answerLabel });
 
