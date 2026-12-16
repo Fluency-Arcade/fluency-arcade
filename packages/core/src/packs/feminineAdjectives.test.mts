@@ -128,7 +128,8 @@ const PL: Record<string, string> = Object.fromEntries(
   prawy złoty wdzięczny mądry święty ludzki zainteresowany ostrożny idealny poważny słaby smutny samotny znany
   ciemny specjalny szybki zaskoczony ulubiony zazdrosny główny zamknięty bogaty żywy krótki niebieski uroczy
   pusty twardy ogromny zakochany dzisiejszy podobny otwarty zdrowy świeży spokojny zielony fałszywy wygodny
-  młodszy nudny gruby ostry głęboki angielski rozczarowany`
+  młodszy nudny gruby ostry głęboki angielski rozczarowany mrożony miły drogi tani
+  kwaśny smaczny`
     .split(/\s+/)
     .map((m) => [m, m.replace(/(y|(?<=[kg])i)$/, "a").replace(/i$/, "ia")]),
 );
@@ -170,9 +171,8 @@ const packs = [
     // Pronouns, conjunctions, numbers, adverbs and plural-only nouns; żonaty's feminine is another word.
     notAdjectives:
       `i ty my wy oni czy jeśli pani kiedy żeby nigdy dzięki przy wtedy trzy ani drzwi między dopóki
-      czyli cztery niestety wszyscy jakby włosy powoli urodziny śmieci plecy zakupy żonaty lody okulary schody`.split(
-        /\s+/,
-      ),
+      czyli cztery niestety wszyscy jakby włosy powoli urodziny śmieci plecy zakupy żonaty lody okulary schody
+      pierogi`.split(/\s+/),
   },
 ];
 

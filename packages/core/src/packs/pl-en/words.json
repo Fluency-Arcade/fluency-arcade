@@ -7813,5 +7813,116 @@
     "target": "wstydzić się",
     "base": ["to be ashamed", "to be embarrassed"],
     "tier": 3
+  },
+  {
+    "id": "mrożony.iced",
+    "kind": "word",
+    "target": "mrożony",
+    "targetAlt": ["mrożona"],
+    "base": ["iced", "frozen"],
+    "tier": 3
+  },
+  {
+    "id": "miły.pleasant",
+    "kind": "word",
+    "target": "miły",
+    "targetAlt": ["miła"],
+    "base": ["nice", "kind"],
+    "tier": 2
+  },
+  {
+    "id": "jabłko.apple",
+    "kind": "word",
+    "target": "jabłko",
+    "base": ["apple"],
+    "tier": 2,
+    "everyday": true
+  },
+  {
+    "id": "złoty.zloty",
+    "kind": "word",
+    "target": "złoty",
+    "base": ["zloty"],
+    "tier": 2,
+    "everyday": true
+  },
+  {
+    "id": "kilogram.kilogram",
+    "kind": "word",
+    "target": "kilogram",
+    "targetAlt": ["kilo"],
+    "base": ["kilogram", "kilo"],
+    "tier": 3,
+    "everyday": true
+  },
+  {
+    "id": "drogi.expensive",
+    "kind": "word",
+    "target": "drogi",
+    "targetAlt": ["droga"],
+    "base": ["expensive"],
+    "tier": 2
+  },
+  {
+    "id": "tani.cheap",
+    "kind": "word",
+    "target": "tani",
+    "targetAlt": ["tania"],
+    "base": ["cheap"],
+    "tier": 2
+  },
+  {
+    "id": "banan.banana",
+    "kind": "word",
+    "target": "banan",
+    "base": ["banana"],
+    "tier": 3,
+    "everyday": true
+  },
+  {
+    "id": "pierogi.dumplings",
+    "kind": "word",
+    "target": "pierogi",
+    "base": ["dumplings", "pierogi"],
+    "tier": 3,
+    "everyday": true
+  },
+  {
+    "id": "żurek.sour-rye-soup",
+    "kind": "word",
+    "target": "żurek",
+    "base": ["sour rye soup"],
+    "tier": 3
+  },
+  {
+    "id": "podawać.to-serve",
+    "kind": "word",
+    "target": "podawać",
+    "targetAlt": ["podać"],
+    "base": ["to serve", "to hand"],
+    "tier": 3
+  },
+  {
+    "id": "kwaśny.sour",
+    "kind": "word",
+    "target": "kwaśny",
+    "targetAlt": ["kwaśna"],
+    "base": ["sour"],
+    "tier": 3
+  },
+  {
+    "id": "smaczny.tasty",
+    "kind": "word",
+    "target": "smaczny",
+    "targetAlt": ["smaczna"],
+    "base": ["tasty"],
+    "tier": 2
+  },
+  {
+    "id": "smacznego.enjoy-your-meal",
+    "kind": "word",
+    "target": "smacznego",
+    "base": ["enjoy your meal"],
+    "tier": 2
   }
 ]

@@ -91,6 +91,7 @@ const PACKS: Record<string, PackEntry> = {
       matching: plEnMatching as MatchingSettings,
     },
     loadContent: async () => (await import("./pl-en/content.ts")).content,
+    loadScenes: async () => (await import("./pl-en/story.ts")).story.scenes,
   },
   "ja-en": {
     shell: {
