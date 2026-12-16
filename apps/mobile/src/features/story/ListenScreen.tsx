@@ -1,19 +1,17 @@
-import { langText } from "@fluency-arcade/core/game/types";
+import type { BreakdownGrammar } from "@fluency-arcade/core/features/story/scenes";
 import type { LanguageInfo, Scene } from "@fluency-arcade/core/packs/types";
 import { useEffect } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
-import { LangText } from "@/components/LangText";
 import { Screen } from "@/components/Screen";
 import { PixelButton } from "@/components/ui/PixelButton";
 import { DuelFrame } from "@/features/duel/DuelFrame";
-import { Speaker } from "@/features/sound/Speaker";
 import { colors, fonts } from "@/theme/theme";
 
-import { LineBefore, SpeakerChip } from "./LineBefore";
 import { LineSquares } from "./LineSquares";
-import { ArrowIcon, PauseGlyph } from "./StoryGlyphs";
+import { ListenThread } from "./ListenThread";
+import { ArrowIcon } from "./StoryGlyphs";
 import { useStorySteps } from "./StoryStepsProvider";
 import { useSceneListen } from "./useSceneListen";
 
@@ -24,14 +22,17 @@ type Listen = ReturnType<typeof useSceneListen>;
  * time, the line big in the target language with its English under it and
  * the line before it small above, a square per line, and PAUSE, REPLAY,
  * PREVIOUS and NEXT. The last line's NEXT goes back to the scene's page.
- * Opening it ticks the scene's LISTEN step.
+ * Opening it ticks the scene's LISTEN step. `grammar` holds the pack's
+ * grammar points the scene's breakdowns name (#877).
  */
 export function ListenScreen({
   scene,
+  grammar,
   target,
   onBack,
 }: {
   scene: Scene;
+  grammar: BreakdownGrammar[];
   target: LanguageInfo;
   onBack: () => void;
 }) {
@@ -64,50 +65,16 @@ export function ListenScreen({
               total: scene.lines.length,
             })}
           />
-          <ListenThread scene={scene} target={target} listen={listen} />
+          <ListenThread
+            scene={scene}
+            grammar={grammar}
+            target={target}
+            listen={listen}
+          />
           <ListenNav scene={scene} listen={listen} onBack={onBack} />
         </View>
       </DuelFrame>
     </Screen>
-  );
-}
-
-/** The line before (small), the speaker, the line and its English, REPLAY and PAUSE. */
-function ListenThread({
-  scene,
-  target,
-  listen,
-}: {
-  scene: Scene;
-  target: LanguageInfo;
-  listen: Listen;
-}) {
-  const t = useTranslations();
-  const line = scene.lines[listen.index];
-  const before = listen.index > 0 ? scene.lines.at(listen.index - 1) : null;
-
-  return (
-    <View accessibilityLiveRegion="polite" style={styles.thread}>
-      {before && <LineBefore line={before} target={target} />}
-      <SpeakerChip speaker={line.speaker} />
-      <LangText t={langText(target, line.target)} style={styles.line} />
-      <Text style={styles.base}>{line.base}</Text>
-      <View style={styles.controls}>
-        <PixelButton
-          label={t("story.replay")}
-          icon={<Speaker on color={colors.ink} waveColor={colors.ink} />}
-          onPress={listen.replay}
-        />
-        <PixelButton
-          icon={<PauseGlyph playing={listen.playing} color={colors.ink} />}
-          accessibilityLabel={
-            listen.playing ? t("story.pause") : t("story.resume")
-          }
-          onPress={listen.toggle}
-          style={styles.outlined}
-        />
-      </View>
-    </View>
   );
 }
 
@@ -152,25 +119,6 @@ function ListenNav({
 
 const styles = StyleSheet.create({
   board: { flex: 1, gap: 18, paddingHorizontal: 16, paddingTop: 30 },
-  thread: { flex: 1, gap: 12, justifyContent: "center" },
-  line: {
-    fontSize: 30,
-    lineHeight: 38,
-    color: colors.ink,
-    textAlign: "center",
-  },
-  base: {
-    fontFamily: fonts.words,
-    fontSize: 18,
-    color: colors.softInk,
-    textAlign: "center",
-  },
-  controls: {
-    flexDirection: "row",
-    justifyContent: "center",
-    gap: 12,
-    marginTop: 8,
-  },
   outlined: {
     backgroundColor: colors.board,
     borderColor: colors.ink,

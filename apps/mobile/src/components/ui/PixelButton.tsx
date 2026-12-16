@@ -25,6 +25,7 @@ export function PixelButton({
   disabled = false,
   silent = false,
   accessibilityLabel,
+  expanded,
   style,
   labelStyle,
 }: {
@@ -37,6 +38,8 @@ export function PixelButton({
   /** An answer control (GO): the answer's own duel sound plays, not a click. */
   silent?: boolean;
   accessibilityLabel?: string;
+  /** A toggle that opens a fold (LISTEN's BREAKDOWN): whether it is open. */
+  expanded?: boolean;
   style?: StyleProp<ViewStyle>;
   labelStyle?: StyleProp<TextStyle>;
 }) {
@@ -46,7 +49,7 @@ export function PixelButton({
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
-      accessibilityState={{ disabled }}
+      accessibilityState={{ disabled, expanded }}
       disabled={disabled}
       onPress={() => {
         if (!silent) {
