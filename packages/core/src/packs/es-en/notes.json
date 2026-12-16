@@ -1057,5 +1057,29 @@
   {
     "itemId": "harto.fed-up",
     "note": "Estar harto de algo: to be fed up with something."
+  },
+  {
+    "itemId": "la-parada.stop",
+    "note": "A stop for a bus or train; to stop is parar."
+  },
+  {
+    "itemId": "el-plátano.banana",
+    "note": "In Spain a banana is un plátano; in much of Latin America, una banana."
+  },
+  {
+    "itemId": "el-euro.euro",
+    "note": "The currency of Spain and much of Europe; the plural is euros."
+  },
+  {
+    "itemId": "picante.spicy",
+    "note": "Spicy hot; hot to the touch is caliente."
+  },
+  {
+    "itemId": "aquí.here",
+    "note": "Aquí tiene is what you hear when something is handed to you."
+  },
+  {
+    "itemId": "tardar.to-take-time",
+    "note": "For how long something takes: ¿Cuánto se tarda?"
   }
 ]
