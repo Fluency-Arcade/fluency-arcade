@@ -116,6 +116,7 @@ const PACKS: Record<string, PackEntry> = {
       matching: zhEnMatching as MatchingSettings,
     },
     loadContent: async () => (await import("./zh-en/content.ts")).content,
+    loadScenes: async () => (await import("./zh-en/story.ts")).story.scenes,
   },
   "en-ko": {
     // English is the only base language for now (ADR 0023).

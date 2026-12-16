@@ -1,0 +1,2158 @@
+[
+  {
+    "id": "cafe",
+    "name": "At the café",
+    "target": "在咖啡店",
+    "icon": "cup",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "欢迎光临！这是菜单。",
+        "base": "Welcome! Here’s the menu.",
+        "tiles": [
+          "欢迎",
+          "光临！",
+          "这",
+          "是",
+          "菜单。"
+        ],
+        "items": [
+          {
+            "id": "欢迎.welcome"
+          },
+          {
+            "id": "这.this"
+          },
+          {
+            "id": "是.to-be"
+          },
+          {
+            "id": "菜单.menu"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "欢迎光临",
+            "base": "welcome",
+            "note": "The set greeting from shop staff. No answer is needed"
+          },
+          {
+            "text": "这",
+            "base": "this"
+          },
+          {
+            "text": "是",
+            "base": "is",
+            "grammar": "grammar.shi"
+          },
+          {
+            "text": "菜单",
+            "base": "menu"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "请给我一杯咖啡。",
+        "base": "A cup of coffee, please.",
+        "accepted": [
+          "请给我来一杯咖啡。",
+          "我要一杯咖啡。"
+        ],
+        "tiles": [
+          "请",
+          "给",
+          "我",
+          "一",
+          "杯",
+          "咖啡。"
+        ],
+        "items": [
+          {
+            "id": "请.please"
+          },
+          {
+            "id": "给.to-give-hand-over"
+          },
+          {
+            "id": "我.i"
+          },
+          {
+            "id": "一.one"
+          },
+          {
+            "id": "咖啡.coffee"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "请",
+            "base": "please"
+          },
+          {
+            "text": "给",
+            "base": "give"
+          },
+          {
+            "text": "我",
+            "base": "me"
+          },
+          {
+            "text": "一",
+            "base": "one"
+          },
+          {
+            "text": "杯",
+            "base": "cup",
+            "grammar": "grammar.measure-two",
+            "note": "The measure word for drinks"
+          },
+          {
+            "text": "咖啡",
+            "base": "coffee"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "您要热的还是冰的？",
+        "base": "Would you like it hot or iced?",
+        "tiles": [
+          "您",
+          "要",
+          "热",
+          "的",
+          "还是",
+          "冰",
+          "的？"
+        ],
+        "items": [
+          {
+            "id": "您.you-polite"
+          },
+          {
+            "id": "要.to-want"
+          },
+          {
+            "id": "热.hot"
+          },
+          {
+            "id": "还是.or-in-questions"
+          },
+          {
+            "id": "冰.ice"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "您",
+            "base": "you",
+            "note": "The polite 你, which staff use with customers"
+          },
+          {
+            "text": "要",
+            "base": "want",
+            "grammar": "grammar.modals"
+          },
+          {
+            "text": "热的",
+            "base": "a hot one",
+            "grammar": "grammar.de"
+          },
+          {
+            "text": "还是",
+            "base": "or",
+            "note": "“or” in a question"
+          },
+          {
+            "text": "冰的",
+            "base": "an iced one",
+            "grammar": "grammar.de"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "不要热的，我要冰咖啡。",
+        "base": "Not hot, thanks. I’d like an iced coffee.",
+        "accepted": [
+          "不要热的我要冰咖啡。",
+          "不要热的，我要冰的咖啡。",
+          "不要热的我要冰的咖啡。",
+          "我要冰咖啡。",
+          "我要一杯冰咖啡。"
+        ],
+        "tiles": [
+          "不要",
+          "热",
+          "的，",
+          "我",
+          "要",
+          "冰",
+          "咖啡。"
+        ],
+        "items": [
+          {
+            "id": "不.not-general"
+          },
+          {
+            "id": "要.to-want"
+          },
+          {
+            "id": "热.hot"
+          },
+          {
+            "id": "我.i"
+          },
+          {
+            "id": "冰.ice"
+          },
+          {
+            "id": "咖啡.coffee"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "不要",
+            "base": "don’t want",
+            "grammar": "grammar.bu-mei"
+          },
+          {
+            "text": "热的",
+            "base": "a hot one",
+            "grammar": "grammar.de"
+          },
+          {
+            "text": "我",
+            "base": "I"
+          },
+          {
+            "text": "要",
+            "base": "want"
+          },
+          {
+            "text": "冰",
+            "base": "iced"
+          },
+          {
+            "text": "咖啡",
+            "base": "coffee"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "需要牛奶和糖吗？",
+        "base": "Do you need milk and sugar?",
+        "tiles": [
+          "需要",
+          "牛奶",
+          "和",
+          "糖",
+          "吗？"
+        ],
+        "items": [
+          {
+            "id": "需要.to-need"
+          },
+          {
+            "id": "牛奶.milk"
+          },
+          {
+            "id": "和.and"
+          },
+          {
+            "id": "糖.sugar"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "需要",
+            "base": "need"
+          },
+          {
+            "text": "牛奶",
+            "base": "milk"
+          },
+          {
+            "text": "和",
+            "base": "and",
+            "grammar": "grammar.he-ye"
+          },
+          {
+            "text": "糖",
+            "base": "sugar"
+          },
+          {
+            "text": "吗",
+            "base": "(question)",
+            "grammar": "grammar.ma"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "只要牛奶。再给我一个面包。",
+        "base": "Just milk. And a bread roll too, please.",
+        "accepted": [
+          "只要牛奶，再给我一个面包。",
+          "只要牛奶再给我一个面包。",
+          "只要牛奶。再来一个面包。"
+        ],
+        "tiles": [
+          "只要",
+          "牛奶。",
+          "再",
+          "给",
+          "我",
+          "一",
+          "个",
+          "面包。"
+        ],
+        "items": [
+          {
+            "id": "只.only"
+          },
+          {
+            "id": "要.to-want"
+          },
+          {
+            "id": "牛奶.milk"
+          },
+          {
+            "id": "再.again"
+          },
+          {
+            "id": "给.to-give-hand-over"
+          },
+          {
+            "id": "我.i"
+          },
+          {
+            "id": "一.one"
+          },
+          {
+            "id": "面包.bread"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "只要",
+            "base": "only want",
+            "note": "只 “only” + 要 “want”"
+          },
+          {
+            "text": "牛奶",
+            "base": "milk"
+          },
+          {
+            "text": "再",
+            "base": "also",
+            "note": "Here: one more thing on top"
+          },
+          {
+            "text": "给",
+            "base": "give"
+          },
+          {
+            "text": "我",
+            "base": "me"
+          },
+          {
+            "text": "一个",
+            "base": "one",
+            "grammar": "grammar.measure-one"
+          },
+          {
+            "text": "面包",
+            "base": "bread"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "您付现金还是用手机？",
+        "base": "Will you pay cash or by phone?",
+        "tiles": [
+          "您",
+          "付",
+          "现金",
+          "还是",
+          "用",
+          "手机？"
+        ],
+        "items": [
+          {
+            "id": "您.you-polite"
+          },
+          {
+            "id": "付.to-pay"
+          },
+          {
+            "id": "现金.cash"
+          },
+          {
+            "id": "还是.or-in-questions"
+          },
+          {
+            "id": "用.to-use"
+          },
+          {
+            "id": "手机.mobile-phone"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "您",
+            "base": "you"
+          },
+          {
+            "text": "付",
+            "base": "pay"
+          },
+          {
+            "text": "现金",
+            "base": "cash"
+          },
+          {
+            "text": "还是",
+            "base": "or"
+          },
+          {
+            "text": "用",
+            "base": "use"
+          },
+          {
+            "text": "手机",
+            "base": "mobile phone"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "用手机。谢谢！",
+        "base": "By phone. Thank you!",
+        "accepted": [
+          "用手机，谢谢！",
+          "用手机谢谢！",
+          "我用手机。谢谢！",
+          "我用手机付。谢谢！",
+          "用手机。谢谢。"
+        ],
+        "tiles": [
+          "用",
+          "手机。",
+          "谢谢！"
+        ],
+        "items": [
+          {
+            "id": "用.to-use"
+          },
+          {
+            "id": "手机.mobile-phone"
+          },
+          {
+            "id": "谢谢.thank-you"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "用",
+            "base": "use"
+          },
+          {
+            "text": "手机",
+            "base": "mobile phone",
+            "note": "Most people in China pay with an app on their phone"
+          },
+          {
+            "text": "谢谢",
+            "base": "thank you"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "train",
+    "name": "On the train",
+    "target": "在火车上",
+    "icon": "train",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "您好，请给我看一下您的票。",
+        "base": "Hello, may I see your ticket, please?",
+        "tiles": [
+          "您好，",
+          "请",
+          "给",
+          "我",
+          "看",
+          "一下",
+          "您",
+          "的",
+          "票。"
+        ],
+        "items": [
+          {
+            "id": "请.please"
+          },
+          {
+            "id": "给.to-give-hand-over"
+          },
+          {
+            "id": "我.i"
+          },
+          {
+            "id": "看.to-look"
+          },
+          {
+            "id": "您.you-polite"
+          },
+          {
+            "id": "票.ticket"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "您好",
+            "base": "hello",
+            "note": "The polite 你好"
+          },
+          {
+            "text": "请",
+            "base": "please"
+          },
+          {
+            "text": "给我看一下",
+            "base": "let me have a look",
+            "note": "一下 softens the request"
+          },
+          {
+            "text": "您的",
+            "base": "your",
+            "grammar": "grammar.de"
+          },
+          {
+            "text": "票",
+            "base": "ticket"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "好的，给您。",
+        "base": "Sure, here you are.",
+        "accepted": [
+          "好的给您。",
+          "好，给您。",
+          "好给您。",
+          "好的，给你。",
+          "好的给你。"
+        ],
+        "tiles": [
+          "好的，",
+          "给",
+          "您。"
+        ],
+        "items": [
+          {
+            "id": "好.good"
+          },
+          {
+            "id": "给.to-give-hand-over"
+          },
+          {
+            "id": "您.you-polite"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "好的",
+            "base": "sure"
+          },
+          {
+            "text": "给您",
+            "base": "here you are",
+            "note": "Said as you hand something over"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "您的座位在那边。",
+        "base": "Your seat is over there.",
+        "tiles": [
+          "您",
+          "的",
+          "座位",
+          "在",
+          "那边。"
+        ],
+        "items": [
+          {
+            "id": "您.you-polite"
+          },
+          {
+            "id": "座位.seat"
+          },
+          {
+            "id": "在.at"
+          },
+          {
+            "id": "那.that"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "您的",
+            "base": "your",
+            "grammar": "grammar.de"
+          },
+          {
+            "text": "座位",
+            "base": "seat"
+          },
+          {
+            "text": "在",
+            "base": "is at",
+            "grammar": "grammar.zai"
+          },
+          {
+            "text": "那边",
+            "base": "over there",
+            "note": "那 “that” + 边 “side”"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "请问，洗手间在哪里？",
+        "base": "Excuse me, where is the toilet?",
+        "accepted": [
+          "请问洗手间在哪里？",
+          "请问，洗手间在哪儿？",
+          "请问洗手间在哪儿？",
+          "请问，厕所在哪里？",
+          "请问厕所在哪里？",
+          "洗手间在哪里？",
+          "洗手间在哪儿？"
+        ],
+        "tiles": [
+          "请问，",
+          "洗手间",
+          "在",
+          "哪里？"
+        ],
+        "items": [
+          {
+            "id": "请.please"
+          },
+          {
+            "id": "问.to-ask"
+          },
+          {
+            "id": "洗手间.toilet"
+          },
+          {
+            "id": "在.at"
+          },
+          {
+            "id": "哪里.where"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "请问",
+            "base": "may I ask",
+            "note": "How you politely open a question to a stranger"
+          },
+          {
+            "text": "洗手间",
+            "base": "toilet"
+          },
+          {
+            "text": "在",
+            "base": "is at",
+            "grammar": "grammar.zai"
+          },
+          {
+            "text": "哪里",
+            "base": "where"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "洗手间在后面。",
+        "base": "The toilet is at the back.",
+        "tiles": [
+          "洗手间",
+          "在",
+          "后面。"
+        ],
+        "items": [
+          {
+            "id": "洗手间.toilet"
+          },
+          {
+            "id": "在.at"
+          },
+          {
+            "id": "后面.behind"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "洗手间",
+            "base": "toilet"
+          },
+          {
+            "text": "在",
+            "base": "is",
+            "grammar": "grammar.zai"
+          },
+          {
+            "text": "后面",
+            "base": "at the back"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "我们几点到北京？",
+        "base": "What time do we get to Beijing?",
+        "accepted": [
+          "几点到北京？",
+          "我们什么时候到北京？"
+        ],
+        "tiles": [
+          "我们",
+          "几",
+          "点",
+          "到",
+          "北京？"
+        ],
+        "items": [
+          {
+            "id": "我们.we-in-general"
+          },
+          {
+            "id": "几.how-many-small-number"
+          },
+          {
+            "id": "点.o-clock"
+          },
+          {
+            "id": "到.to-arrive"
+          },
+          {
+            "id": "北京.beijing"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "我们",
+            "base": "we"
+          },
+          {
+            "text": "几点",
+            "base": "what time",
+            "note": "几 “how many” + 点 “o’clock”"
+          },
+          {
+            "text": "到",
+            "base": "arrive"
+          },
+          {
+            "text": "北京",
+            "base": "Beijing"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "下午三点到。",
+        "base": "We arrive at three in the afternoon.",
+        "tiles": [
+          "下午",
+          "三",
+          "点",
+          "到。"
+        ],
+        "items": [
+          {
+            "id": "下午.afternoon"
+          },
+          {
+            "id": "三.three"
+          },
+          {
+            "id": "点.o-clock"
+          },
+          {
+            "id": "到.to-arrive"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "下午",
+            "base": "afternoon"
+          },
+          {
+            "text": "三点",
+            "base": "three o’clock"
+          },
+          {
+            "text": "到",
+            "base": "arrive"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "好的，谢谢您！",
+        "base": "Okay, thank you!",
+        "accepted": [
+          "好的谢谢您！",
+          "好的，谢谢你！",
+          "好的谢谢你！",
+          "好，谢谢您！",
+          "好谢谢您！",
+          "好的，谢谢！",
+          "好的谢谢！"
+        ],
+        "tiles": [
+          "好的，",
+          "谢谢",
+          "您！"
+        ],
+        "items": [
+          {
+            "id": "好.good"
+          },
+          {
+            "id": "谢谢.thank-you"
+          },
+          {
+            "id": "您.you-polite"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "好的",
+            "base": "okay"
+          },
+          {
+            "text": "谢谢",
+            "base": "thank you"
+          },
+          {
+            "text": "您",
+            "base": "you",
+            "note": "The polite 你"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "market",
+    "name": "At the market",
+    "target": "在市场",
+    "icon": "apple",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "快来看看！苹果又大又甜！",
+        "base": "Come and look! Apples, big and sweet!",
+        "tiles": [
+          "快",
+          "来",
+          "看看！",
+          "苹果",
+          "又",
+          "大",
+          "又",
+          "甜！"
+        ],
+        "items": [
+          {
+            "id": "快.fast"
+          },
+          {
+            "id": "来.to-come"
+          },
+          {
+            "id": "看.to-look"
+          },
+          {
+            "id": "苹果.apple"
+          },
+          {
+            "id": "又.again"
+          },
+          {
+            "id": "大.big"
+          },
+          {
+            "id": "甜.sweet"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "快",
+            "base": "quick"
+          },
+          {
+            "text": "来",
+            "base": "come"
+          },
+          {
+            "text": "看看",
+            "base": "have a look",
+            "note": "A doubled verb means “have a little…”"
+          },
+          {
+            "text": "苹果",
+            "base": "apples"
+          },
+          {
+            "text": "又大又甜",
+            "base": "big and sweet",
+            "note": "又…又… joins two qualities"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "这些苹果多少钱？",
+        "base": "How much are these apples?",
+        "accepted": [
+          "这些苹果怎么卖？",
+          "苹果多少钱？",
+          "苹果怎么卖？",
+          "这个苹果多少钱？"
+        ],
+        "tiles": [
+          "这些",
+          "苹果",
+          "多少",
+          "钱？"
+        ],
+        "items": [
+          {
+            "id": "这.this"
+          },
+          {
+            "id": "苹果.apple"
+          },
+          {
+            "id": "多少.how-many-any-number"
+          },
+          {
+            "id": "钱.money"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "这些",
+            "base": "these",
+            "note": "这 “this” + 些 for more than one"
+          },
+          {
+            "text": "苹果",
+            "base": "apples"
+          },
+          {
+            "text": "多少钱",
+            "base": "how much money"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "十块钱三个。",
+        "base": "Ten yuan for three.",
+        "tiles": [
+          "十",
+          "块",
+          "钱",
+          "三",
+          "个。"
+        ],
+        "items": [
+          {
+            "id": "十.ten"
+          },
+          {
+            "id": "块.yuan-spoken"
+          },
+          {
+            "id": "钱.money"
+          },
+          {
+            "id": "三.three"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "十块钱",
+            "base": "ten yuan",
+            "note": "块 is the spoken word for 元"
+          },
+          {
+            "text": "三个",
+            "base": "three of them",
+            "grammar": "grammar.measure-one"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "有点儿贵，便宜一点儿吧。",
+        "base": "That’s a bit expensive. Make it a bit cheaper.",
+        "accepted": [
+          "有点儿贵便宜一点儿吧。",
+          "有点贵，便宜一点吧。",
+          "有点贵便宜一点吧。",
+          "有点儿贵，便宜点儿吧。",
+          "有点儿贵便宜点儿吧。",
+          "有点贵，便宜点吧。",
+          "有点贵便宜点吧。",
+          "太贵了，便宜一点儿吧。",
+          "太贵了便宜一点儿吧。",
+          "太贵了，便宜一点吧。",
+          "太贵了便宜一点吧。"
+        ],
+        "tiles": [
+          "有点儿",
+          "贵，",
+          "便宜",
+          "一点儿",
+          "吧。"
+        ],
+        "items": [
+          {
+            "id": "贵.expensive"
+          },
+          {
+            "id": "便宜.cheap"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "有点儿",
+            "base": "a bit",
+            "note": "Before an adjective, usually a complaint"
+          },
+          {
+            "text": "贵",
+            "base": "expensive"
+          },
+          {
+            "text": "便宜",
+            "base": "cheap"
+          },
+          {
+            "text": "一点儿",
+            "base": "a little",
+            "note": "After an adjective: “a bit more…”"
+          },
+          {
+            "text": "吧",
+            "base": "(suggestion)"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "好吧，给你四个。",
+        "base": "All right, I’ll give you four.",
+        "tiles": [
+          "好吧，",
+          "给",
+          "你",
+          "四",
+          "个。"
+        ],
+        "items": [
+          {
+            "id": "好.good"
+          },
+          {
+            "id": "给.to-give-hand-over"
+          },
+          {
+            "id": "你.you-informal"
+          },
+          {
+            "id": "四.four"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "好吧",
+            "base": "all right",
+            "note": "吧 shows you’re giving in"
+          },
+          {
+            "text": "给你",
+            "base": "give you"
+          },
+          {
+            "text": "四个",
+            "base": "four",
+            "grammar": "grammar.measure-one"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "再给我一根香蕉。",
+        "base": "I’d also like one banana.",
+        "accepted": [
+          "我还要一根香蕉。",
+          "我还要一个香蕉。",
+          "再给我一个香蕉。"
+        ],
+        "tiles": [
+          "再",
+          "给",
+          "我",
+          "一",
+          "根",
+          "香蕉。"
+        ],
+        "items": [
+          {
+            "id": "再.again"
+          },
+          {
+            "id": "给.to-give-hand-over"
+          },
+          {
+            "id": "我.i"
+          },
+          {
+            "id": "一.one"
+          },
+          {
+            "id": "香蕉.banana"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "再",
+            "base": "also"
+          },
+          {
+            "text": "给",
+            "base": "give"
+          },
+          {
+            "text": "我",
+            "base": "me"
+          },
+          {
+            "text": "一根",
+            "base": "one",
+            "note": "根 is the measure word for long, thin things"
+          },
+          {
+            "text": "香蕉",
+            "base": "banana"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "好的，一共十五块。",
+        "base": "Sure. That’s fifteen yuan altogether.",
+        "tiles": [
+          "好的，",
+          "一共",
+          "十五",
+          "块。"
+        ],
+        "items": [
+          {
+            "id": "好.good"
+          },
+          {
+            "id": "一共.altogether"
+          },
+          {
+            "id": "十.ten"
+          },
+          {
+            "id": "五.five"
+          },
+          {
+            "id": "块.yuan-spoken"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "好的",
+            "base": "sure"
+          },
+          {
+            "text": "一共",
+            "base": "altogether"
+          },
+          {
+            "text": "十五块",
+            "base": "fifteen yuan"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "给您钱。谢谢！",
+        "base": "Here’s the money. Thank you!",
+        "accepted": [
+          "钱给您。谢谢！",
+          "给您钱，谢谢！",
+          "给您钱谢谢！",
+          "给你钱。谢谢！",
+          "给您钱。谢谢。"
+        ],
+        "tiles": [
+          "给",
+          "您",
+          "钱。",
+          "谢谢！"
+        ],
+        "items": [
+          {
+            "id": "给.to-give-hand-over"
+          },
+          {
+            "id": "您.you-polite"
+          },
+          {
+            "id": "钱.money"
+          },
+          {
+            "id": "谢谢.thank-you"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "给您",
+            "base": "here you are"
+          },
+          {
+            "text": "钱",
+            "base": "money"
+          },
+          {
+            "text": "谢谢",
+            "base": "thank you"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bus-stop",
+    "name": "At the bus stop",
+    "target": "在公共汽车站",
+    "icon": "bus",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "你好，你去哪里？",
+        "base": "Hello. Where are you going?",
+        "tiles": [
+          "你好，",
+          "你",
+          "去",
+          "哪里？"
+        ],
+        "items": [
+          {
+            "id": "你.you-informal"
+          },
+          {
+            "id": "去.to-go"
+          },
+          {
+            "id": "哪里.where"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "你好",
+            "base": "hello"
+          },
+          {
+            "text": "你",
+            "base": "you"
+          },
+          {
+            "text": "去",
+            "base": "go"
+          },
+          {
+            "text": "哪里",
+            "base": "where"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "我去公园，坐这路车可以吗？",
+        "base": "I’m going to the park. Can I take this bus?",
+        "accepted": [
+          "我去公园坐这路车可以吗？",
+          "我去公园，可以坐这路车吗？",
+          "我去公园可以坐这路车吗？",
+          "我去公园，坐这辆车可以吗？",
+          "我去公园坐这辆车可以吗？",
+          "我去公园，可以坐这辆车吗？",
+          "我去公园可以坐这辆车吗？"
+        ],
+        "tiles": [
+          "我",
+          "去",
+          "公园，",
+          "坐",
+          "这路",
+          "车",
+          "可以",
+          "吗？"
+        ],
+        "items": [
+          {
+            "id": "我.i"
+          },
+          {
+            "id": "去.to-go"
+          },
+          {
+            "id": "公园.park"
+          },
+          {
+            "id": "坐.to-sit"
+          },
+          {
+            "id": "这.this"
+          },
+          {
+            "id": "车.vehicle"
+          },
+          {
+            "id": "可以.can-be-allowed-to"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "我",
+            "base": "I"
+          },
+          {
+            "text": "去",
+            "base": "go to"
+          },
+          {
+            "text": "公园",
+            "base": "park"
+          },
+          {
+            "text": "坐",
+            "base": "take",
+            "note": "Literally “sit”, the verb for riding a bus or train"
+          },
+          {
+            "text": "这路车",
+            "base": "this bus",
+            "note": "路 is a bus route number or line"
+          },
+          {
+            "text": "可以",
+            "base": "be okay",
+            "grammar": "grammar.modals"
+          },
+          {
+            "text": "吗",
+            "base": "(question)",
+            "grammar": "grammar.ma"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "不行，你要坐对面的车。",
+        "base": "No, take the one across the road.",
+        "tiles": [
+          "不行，",
+          "你",
+          "要",
+          "坐",
+          "对面",
+          "的",
+          "车。"
+        ],
+        "items": [
+          {
+            "id": "不.not-general"
+          },
+          {
+            "id": "行.ok"
+          },
+          {
+            "id": "你.you-informal"
+          },
+          {
+            "id": "要.to-want"
+          },
+          {
+            "id": "坐.to-sit"
+          },
+          {
+            "id": "对面.opposite"
+          },
+          {
+            "id": "车.vehicle"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "不行",
+            "base": "no, that won’t do"
+          },
+          {
+            "text": "你",
+            "base": "you"
+          },
+          {
+            "text": "要",
+            "base": "need to",
+            "grammar": "grammar.modals"
+          },
+          {
+            "text": "坐",
+            "base": "take"
+          },
+          {
+            "text": "对面",
+            "base": "across the road"
+          },
+          {
+            "text": "的",
+            "base": "(links)",
+            "grammar": "grammar.de"
+          },
+          {
+            "text": "车",
+            "base": "bus"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "那路车什么时候来？",
+        "base": "When does that bus come?",
+        "accepted": [
+          "那辆车什么时候来？",
+          "那路公共汽车什么时候来？",
+          "那路车几点来？"
+        ],
+        "tiles": [
+          "那路",
+          "车",
+          "什么",
+          "时候",
+          "来？"
+        ],
+        "items": [
+          {
+            "id": "那.that"
+          },
+          {
+            "id": "车.vehicle"
+          },
+          {
+            "id": "什么.what"
+          },
+          {
+            "id": "时候.time-moment"
+          },
+          {
+            "id": "来.to-come"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "那路车",
+            "base": "that bus"
+          },
+          {
+            "text": "什么时候",
+            "base": "when",
+            "note": "什么 “what” + 时候 “time”"
+          },
+          {
+            "text": "来",
+            "base": "come"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "五分钟以后就到。",
+        "base": "It’ll be here in five minutes.",
+        "tiles": [
+          "五",
+          "分钟",
+          "以后",
+          "就",
+          "到。"
+        ],
+        "items": [
+          {
+            "id": "五.five"
+          },
+          {
+            "id": "分钟.minute"
+          },
+          {
+            "id": "以后.after"
+          },
+          {
+            "id": "到.to-arrive"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "五分钟",
+            "base": "five minutes"
+          },
+          {
+            "text": "以后",
+            "base": "later"
+          },
+          {
+            "text": "就",
+            "base": "then",
+            "note": "Says it will happen soon"
+          },
+          {
+            "text": "到",
+            "base": "arrive"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "到公园要多长时间？",
+        "base": "How long does it take to get to the park?",
+        "accepted": [
+          "到公园需要多长时间？",
+          "去公园要多长时间？",
+          "到公园要多久？",
+          "到公园要多长时间呢？"
+        ],
+        "tiles": [
+          "到",
+          "公园",
+          "要",
+          "多",
+          "长",
+          "时间？"
+        ],
+        "items": [
+          {
+            "id": "到.to-arrive"
+          },
+          {
+            "id": "公园.park"
+          },
+          {
+            "id": "要.to-want"
+          },
+          {
+            "id": "多.many"
+          },
+          {
+            "id": "长.long-length"
+          },
+          {
+            "id": "时间.time-duration"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "到",
+            "base": "to get to"
+          },
+          {
+            "text": "公园",
+            "base": "park"
+          },
+          {
+            "text": "要",
+            "base": "take"
+          },
+          {
+            "text": "多长时间",
+            "base": "how long",
+            "note": "多长 “how long” + 时间 “time”"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "大概二十分钟。",
+        "base": "About twenty minutes.",
+        "tiles": [
+          "大概",
+          "二十",
+          "分钟。"
+        ],
+        "items": [
+          {
+            "id": "大概.probably"
+          },
+          {
+            "id": "二.two-number"
+          },
+          {
+            "id": "十.ten"
+          },
+          {
+            "id": "分钟.minute"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "大概",
+            "base": "about"
+          },
+          {
+            "text": "二十",
+            "base": "twenty"
+          },
+          {
+            "text": "分钟",
+            "base": "minutes"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "好的，知道了。谢谢！",
+        "base": "Okay, got it. Thank you!",
+        "accepted": [
+          "好的知道了。谢谢！",
+          "好的，知道了，谢谢！",
+          "好的知道了谢谢！",
+          "好，知道了。谢谢！",
+          "好知道了。谢谢！",
+          "好的，明白了。谢谢！",
+          "好的明白了。谢谢！",
+          "好的，知道了。谢谢。",
+          "好的知道了。谢谢。"
+        ],
+        "tiles": [
+          "好的，",
+          "知道",
+          "了。",
+          "谢谢！"
+        ],
+        "items": [
+          {
+            "id": "好.good"
+          },
+          {
+            "id": "知道.to-know-a-fact"
+          },
+          {
+            "id": "谢谢.thank-you"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "好的",
+            "base": "okay"
+          },
+          {
+            "text": "知道了",
+            "base": "got it",
+            "grammar": "grammar.le",
+            "note": "知道 “know” + 了: now I know"
+          },
+          {
+            "text": "谢谢",
+            "base": "thank you"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "restaurant",
+    "name": "At the restaurant",
+    "target": "在饭馆",
+    "icon": "bowl",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "欢迎光临！请坐这儿。",
+        "base": "Welcome! Please sit here.",
+        "tiles": [
+          "欢迎",
+          "光临！",
+          "请",
+          "坐",
+          "这儿。"
+        ],
+        "items": [
+          {
+            "id": "欢迎.welcome"
+          },
+          {
+            "id": "请.please"
+          },
+          {
+            "id": "坐.to-sit"
+          },
+          {
+            "id": "这.this"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "欢迎光临",
+            "base": "welcome"
+          },
+          {
+            "text": "请",
+            "base": "please"
+          },
+          {
+            "text": "坐",
+            "base": "sit"
+          },
+          {
+            "text": "这儿",
+            "base": "here"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "谢谢。请给我菜单。",
+        "base": "Thank you. Could I have the menu, please?",
+        "accepted": [
+          "谢谢，请给我菜单。",
+          "谢谢请给我菜单。",
+          "谢谢。请给我看一下菜单。"
+        ],
+        "tiles": [
+          "谢谢。",
+          "请",
+          "给",
+          "我",
+          "菜单。"
+        ],
+        "items": [
+          {
+            "id": "谢谢.thank-you"
+          },
+          {
+            "id": "请.please"
+          },
+          {
+            "id": "给.to-give-hand-over"
+          },
+          {
+            "id": "我.i"
+          },
+          {
+            "id": "菜单.menu"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "谢谢",
+            "base": "thank you"
+          },
+          {
+            "text": "请",
+            "base": "please"
+          },
+          {
+            "text": "给",
+            "base": "give"
+          },
+          {
+            "text": "我",
+            "base": "me"
+          },
+          {
+            "text": "菜单",
+            "base": "menu"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "给您。您想吃点儿什么？",
+        "base": "Here you are. What would you like to eat?",
+        "tiles": [
+          "给",
+          "您。",
+          "您",
+          "想",
+          "吃",
+          "点儿",
+          "什么？"
+        ],
+        "items": [
+          {
+            "id": "给.to-give-hand-over"
+          },
+          {
+            "id": "您.you-polite"
+          },
+          {
+            "id": "想.to-think-about"
+          },
+          {
+            "id": "吃.to-eat"
+          },
+          {
+            "id": "什么.what"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "给您",
+            "base": "here you are"
+          },
+          {
+            "text": "您",
+            "base": "you"
+          },
+          {
+            "text": "想",
+            "base": "would like to",
+            "grammar": "grammar.modals"
+          },
+          {
+            "text": "吃",
+            "base": "eat"
+          },
+          {
+            "text": "点儿",
+            "base": "some",
+            "note": "Softens the question"
+          },
+          {
+            "text": "什么",
+            "base": "what"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "我要一碗牛肉面和一盘饺子。",
+        "base": "I’d like a bowl of beef noodles and a plate of dumplings.",
+        "accepted": [
+          "我要一碗牛肉面，一盘饺子。",
+          "我要一碗牛肉面一盘饺子。",
+          "我要一盘饺子和一碗牛肉面。",
+          "请给我一碗牛肉面和一盘饺子。"
+        ],
+        "tiles": [
+          "我",
+          "要",
+          "一",
+          "碗",
+          "牛肉",
+          "面",
+          "和",
+          "一",
+          "盘",
+          "饺子。"
+        ],
+        "items": [
+          {
+            "id": "我.i"
+          },
+          {
+            "id": "要.to-want"
+          },
+          {
+            "id": "一.one"
+          },
+          {
+            "id": "碗.bowl"
+          },
+          {
+            "id": "牛肉.beef"
+          },
+          {
+            "id": "面条.noodles",
+            "form": "面"
+          },
+          {
+            "id": "和.and"
+          },
+          {
+            "id": "盘子.plate",
+            "form": "盘"
+          },
+          {
+            "id": "饺子.dumplings"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "我",
+            "base": "I"
+          },
+          {
+            "text": "要",
+            "base": "want"
+          },
+          {
+            "text": "一碗",
+            "base": "a bowl of",
+            "grammar": "grammar.measure-one"
+          },
+          {
+            "text": "牛肉面",
+            "base": "beef noodles"
+          },
+          {
+            "text": "和",
+            "base": "and",
+            "grammar": "grammar.he-ye"
+          },
+          {
+            "text": "一盘",
+            "base": "a plate of"
+          },
+          {
+            "text": "饺子",
+            "base": "dumplings"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "牛肉面有点儿辣，可以吗？",
+        "base": "The beef noodles are a bit spicy. Is that okay?",
+        "tiles": [
+          "牛肉",
+          "面",
+          "有点儿",
+          "辣，",
+          "可以",
+          "吗？"
+        ],
+        "items": [
+          {
+            "id": "牛肉.beef"
+          },
+          {
+            "id": "面条.noodles",
+            "form": "面"
+          },
+          {
+            "id": "辣.spicy"
+          },
+          {
+            "id": "可以.can-be-allowed-to"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "牛肉面",
+            "base": "beef noodles"
+          },
+          {
+            "text": "有点儿",
+            "base": "a bit"
+          },
+          {
+            "text": "辣",
+            "base": "spicy"
+          },
+          {
+            "text": "可以",
+            "base": "okay"
+          },
+          {
+            "text": "吗",
+            "base": "(question)",
+            "grammar": "grammar.ma"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "可以。请再给我一杯水。",
+        "base": "That’s fine. A glass of water too, please.",
+        "accepted": [
+          "可以，请再给我一杯水。",
+          "可以请再给我一杯水。",
+          "没关系。请再给我一杯水。",
+          "可以。请给我一杯水。"
+        ],
+        "tiles": [
+          "可以。",
+          "请",
+          "再",
+          "给",
+          "我",
+          "一",
+          "杯",
+          "水。"
+        ],
+        "items": [
+          {
+            "id": "可以.can-be-allowed-to"
+          },
+          {
+            "id": "请.please"
+          },
+          {
+            "id": "再.again"
+          },
+          {
+            "id": "给.to-give-hand-over"
+          },
+          {
+            "id": "我.i"
+          },
+          {
+            "id": "一.one"
+          },
+          {
+            "id": "水.water"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "可以",
+            "base": "that’s fine"
+          },
+          {
+            "text": "请",
+            "base": "please"
+          },
+          {
+            "text": "再",
+            "base": "also"
+          },
+          {
+            "text": "给",
+            "base": "give"
+          },
+          {
+            "text": "我",
+            "base": "me"
+          },
+          {
+            "text": "一杯",
+            "base": "a glass of",
+            "grammar": "grammar.measure-two"
+          },
+          {
+            "text": "水",
+            "base": "water"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "好的，请慢用。",
+        "base": "Sure. Enjoy your meal.",
+        "tiles": [
+          "好的，",
+          "请",
+          "慢用。"
+        ],
+        "items": [
+          {
+            "id": "好.good"
+          },
+          {
+            "id": "请.please"
+          },
+          {
+            "id": "慢用.enjoy-your-meal"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "好的",
+            "base": "sure"
+          },
+          {
+            "text": "请慢用",
+            "base": "enjoy your meal",
+            "note": "Literally “please use slowly”"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "很好吃。服务员，买单！",
+        "base": "That was delicious. Excuse me, the bill, please!",
+        "accepted": [
+          "很好吃。服务员买单！",
+          "很好吃，服务员，买单！",
+          "很好吃服务员买单！",
+          "很好吃。服务员，结账！",
+          "很好吃。服务员结账！",
+          "很好吃。服务员，买单。",
+          "很好吃。服务员买单。"
+        ],
+        "tiles": [
+          "很",
+          "好吃。",
+          "服务员，",
+          "买单！"
+        ],
+        "items": [
+          {
+            "id": "很.very"
+          },
+          {
+            "id": "好吃.tasty"
+          },
+          {
+            "id": "服务员.waiter"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "很",
+            "base": "very",
+            "grammar": "grammar.hen"
+          },
+          {
+            "text": "好吃",
+            "base": "tasty"
+          },
+          {
+            "text": "服务员",
+            "base": "waiter",
+            "note": "How you call a server over"
+          },
+          {
+            "text": "买单",
+            "base": "the bill, please"
+          }
+        ]
+      }
+    ]
+  }
+]

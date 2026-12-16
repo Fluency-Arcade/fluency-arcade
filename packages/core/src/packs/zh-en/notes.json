@@ -1160,5 +1160,29 @@
   {
     "itemId": "生命.life-being-alive",
     "note": "生命 is a living being's life; daily life is 生活."
+  },
+  {
+    "itemId": "冰.ice",
+    "note": "Before a drink it means iced: 冰咖啡, iced coffee. 冰的 asks for it cold."
+  },
+  {
+    "itemId": "哪里.where",
+    "note": "哪儿 means the same and is what you hear in the north."
+  },
+  {
+    "itemId": "块.yuan-spoken",
+    "note": "What people say for 元 with a price: 十块钱, ten yuan."
+  },
+  {
+    "itemId": "慢用.enjoy-your-meal",
+    "note": "Staff say 请慢用 as they set food down. 用 here is a polite word for eating."
+  },
+  {
+    "itemId": "车.vehicle",
+    "note": "Any road vehicle. At a stop, 车 usually means the bus you are waiting for."
+  },
+  {
+    "itemId": "付.to-pay",
+    "note": "付钱 is to pay; 付现金 is to pay in cash."
   }
 ]
