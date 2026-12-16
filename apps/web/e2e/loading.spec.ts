@@ -224,6 +224,26 @@ guest(
   },
 );
 
+guest(
+  "a game's skeleton shows its plate as the loaded game does (#903)",
+  async ({ page, browser }) => {
+    await page.goto("/");
+    // An arcade game has no name plate (#821), loading or loaded.
+    const arcade = await staticShell(page, browser, "/arcade/dance-off");
+
+    await expect(arcade.locator("[inert] h1")).toHaveCount(0);
+    await arcade.context().close();
+
+    // A practice game's plate is its own name from the first frame.
+    const practice = await staticShell(page, browser, "/arcade/word-strike");
+
+    await expect(practice.locator("[inert] h1")).toHaveText(
+      en.modes["word-strike"].toUpperCase(),
+    );
+    await practice.context().close();
+  },
+);
+
 signedIn(
   "Daily: the learn screen's frame is in the first paint (#502)",
   async ({ page, browser }) => {

@@ -14,7 +14,7 @@ import styles from "./game.module.css";
  * in `Duel`'s classes: the bar (BACK, Stik idling on the ledge, the sound
  * button) and the board with its name plate, which says LOADING where the
  * HUD, the prompt and the answer strip will be (Matt, #502). `plate` is the
- * game's name. A plain component taking `t`, so the page's static shell
+ * game's name; an arcade game has none (#821, #903). A plain component taking `t`, so the page's static shell
  * (with the shell's translator) and the screen waiting for its words (with
  * the pack's) show the same frame. `arcade` gives it an arcade game's
  * wider screen, as tall as the window (#840).
@@ -25,7 +25,7 @@ export function DuelSkeleton({
   arcade = false,
 }: {
   t: Translator;
-  plate: string;
+  plate?: string;
   arcade?: boolean;
 }) {
   return (
@@ -33,7 +33,7 @@ export function DuelSkeleton({
       <div className={`${styles.screen} ${arcade ? styles.arcadeScreen : ""}`}>
         <ModeBarSkeleton t={t} />
         <div className={styles.board}>
-          <h1 className={styles.namePlate}>{plate}</h1>
+          {plate && <h1 className={styles.namePlate}>{plate}</h1>}
           <div className={styles.boardLoading}>{t("nav.loading")}</div>
         </div>
       </div>

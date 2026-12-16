@@ -1,4 +1,5 @@
 import { WORDBIES_ID } from "@fluency-arcade/core/config/game";
+import { ARCADE_GAMES } from "@fluency-arcade/core/features/arcade/arcadeGames";
 import {
   GAME_SLUGS,
   type GameId,
@@ -75,16 +76,25 @@ async function GameShell({ params }: { params: Params }) {
   );
 }
 
-/** The static shell's skeleton of the game's frame. */
+/**
+ * The static shell's skeleton of the game's frame, as the loaded `Duel`
+ * shows it: an arcade game's wide screen with no name plate (#821), a
+ * practice game's with its own name on the plate (#903).
+ */
 async function Fallback({ game }: { game: GameId }) {
   const t = await getTranslations();
+  const arcade = ARCADE_GAMES.some((g) => g === game);
 
   return (
     <div className={styles.page}>
       {game === WORDBIES_ID ? (
         <WordbiesSkeleton t={t} />
       ) : (
-        <DuelSkeleton t={t} plate={t("nav.arcade")} arcade />
+        <DuelSkeleton
+          t={t}
+          plate={arcade ? undefined : modeName(t, game).toUpperCase()}
+          arcade={arcade}
+        />
       )}
     </div>
   );
