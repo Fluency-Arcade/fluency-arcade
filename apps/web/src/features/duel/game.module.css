@@ -592,19 +592,19 @@
 /* A control's key on a small ink tag at its top left; desktops only (KeyTag). */
 .keyTag {
   position: absolute;
-  top: -10px;
-  left: -10px;
+  top: calc(-10px * var(--s));
+  left: calc(-10px * var(--s));
   z-index: 1;
   display: grid;
   place-items: center;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 4px;
-  font-size: 11px;
+  min-width: calc(20px * var(--s));
+  height: calc(20px * var(--s));
+  padding: 0 calc(4px * var(--s));
+  font-size: calc(11px * var(--s));
   font-weight: 700;
   line-height: 1;
   color: var(--board);
-  letter-spacing: 1px;
+  letter-spacing: calc(1px * var(--s));
   background: var(--ink);
 }
 
@@ -613,8 +613,8 @@
 }
 
 .startButton .keyTag {
-  top: -12px;
-  left: -12px;
+  top: calc(-12px * var(--s));
+  left: calc(-12px * var(--s));
 }
 
 /* Touch screens have no keys to point at. */

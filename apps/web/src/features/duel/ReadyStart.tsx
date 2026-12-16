@@ -36,8 +36,8 @@ export function KeyTag({ name }: { name: string }) {
  */
 export function ReadyLayer(props: {
   onStart: () => void;
-  /** The game's row under START (`ReadyChips`); OR PRESS ENTER without one. */
-  settings?: ReactNode;
+  /** The game's row under START (`ReadyChips`). */
+  settings: ReactNode;
 }) {
   return (
     <div className={styles.readyLayer}>

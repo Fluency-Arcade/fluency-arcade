@@ -175,17 +175,17 @@
 .settingLabel {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: calc(4px * var(--s));
 }
 
 .settingName {
   display: flex;
-  gap: 10px;
+  gap: calc(10px * var(--s));
   align-items: center;
   font-size: calc(15px * var(--s));
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 2px;
+  letter-spacing: calc(2px * var(--s));
 }
 
 /* Why a value is greyed; the line is kept when empty so the pop-up never changes height. */
@@ -199,7 +199,7 @@
 }
 
 .settingValue {
-  padding: 0 8px;
+  padding: 0 calc(8px * var(--s));
   font-size: calc(14px * var(--s));
   white-space: nowrap;
 }
@@ -219,7 +219,7 @@
 
 .settingsFoot {
   display: flex;
-  gap: 16px;
+  gap: calc(16px * var(--s));
   align-items: center;
   justify-content: space-between;
   margin-top: calc(6px * var(--s));
@@ -228,13 +228,13 @@
 .settingsKeys {
   font-size: calc(12px * var(--s));
   color: var(--muted);
-  letter-spacing: 2px;
+  letter-spacing: calc(2px * var(--s));
 }
 
 .done {
-  padding: 10px 30px;
+  padding: calc(10px * var(--s)) calc(30px * var(--s));
   font-size: calc(20px * var(--s));
-  letter-spacing: 2px;
+  letter-spacing: calc(2px * var(--s));
 }
 
 /* Touch screens have no keys to point at. */
