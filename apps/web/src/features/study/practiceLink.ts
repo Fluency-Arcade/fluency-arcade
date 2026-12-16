@@ -1,3 +1,4 @@
+import { gameHref } from "@fluency-arcade/core/game/gamePaths";
 import {
   type MinigameId,
   practiceWayOf,
@@ -41,6 +42,6 @@ export function takePractice(): Practice | null {
   return taken;
 }
 
-/** Where a practice link goes: the game runner, at the way's minigame. */
+/** Where a practice link goes: the way's minigame, at its own address. */
 export const practiceHref = (kind: PracticeKind): string =>
-  `/play?game=${practiceWayOf(kind).minigame}`;
+  gameHref(practiceWayOf(kind).minigame);

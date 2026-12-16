@@ -1,0 +1,34 @@
+import { WORDBIES_ID } from "../config/game.ts";
+import type { MinigameId } from "./minigames/shared/ids.ts";
+
+/**
+ * Each game's slug in its address, `/arcade/<slug>` (#894): its English
+ * name, so an address never shows an internal id. The ids stay as they
+ * are, as best scores and word history are kept under them.
+ */
+export const GAME_SLUGS = {
+  [WORDBIES_ID]: "wordbies",
+  "word-strike": "word-strike",
+  "gap-guard": "gap-guard",
+  "multiple-choice": "multiple-choice",
+  "matching-pairs": "matching-pairs",
+  "sentence-building": "sentence-building",
+  "typing-race": "avalanche-run",
+  listening: "dance-off",
+  numbers: "ticket-office",
+} as const satisfies Record<typeof WORDBIES_ID | MinigameId, string>;
+
+/** A game with an address of its own: Wordbies or a minigame. */
+export type GameId = keyof typeof GAME_SLUGS;
+
+/** Where a game opens, at its ready screen. */
+export const gameHref = (game: GameId): `/arcade/${string}` =>
+  `/arcade/${GAME_SLUGS[game]}`;
+
+const isGameId = (id: string): id is GameId => Object.hasOwn(GAME_SLUGS, id);
+
+/** The game a slug names; undefined for an unknown one. */
+export const gameOfSlug = (slug: string): GameId | undefined =>
+  Object.keys(GAME_SLUGS)
+    .filter(isGameId)
+    .find((game) => GAME_SLUGS[game] === slug);

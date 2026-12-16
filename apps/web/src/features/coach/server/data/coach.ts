@@ -4,6 +4,7 @@ import { COACH } from "@fluency-arcade/core/config/game";
 import { utcDay } from "@fluency-arcade/core/features/daily/daily";
 import { HAS_CONTENT } from "@fluency-arcade/core/game/minigames/shared/content";
 import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
+import { isMinigameId } from "@fluency-arcade/core/game/modeName";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import {
   and,
@@ -157,12 +158,12 @@ function speedRows(userId: string, packId: string) {
 }
 
 /** The minigames this pack can deal, in the minigame list's order. */
-async function dealable(packId: string): Promise<string[]> {
+async function dealable(packId: string): Promise<MinigameId[]> {
   const pack = await loadPack(packId);
 
-  return Object.entries(HAS_CONTENT)
-    .filter(([, hasContent]) => hasContent(pack))
-    .map(([id]) => id);
+  return Object.keys(HAS_CONTENT)
+    .filter(isMinigameId)
+    .filter((id) => HAS_CONTENT[id](pack));
 }
 
 /** The signed-in account's stats in one pack that the hub coach reads. */

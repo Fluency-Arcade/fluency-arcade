@@ -38,18 +38,36 @@ test("the hub's ARCADE opens one list of every game", async ({ page }) => {
   await expect(card(page, en.modes["word-strike"])).toHaveCount(0);
 
   await card(page, en.modes["typing-race"]).click();
-  await expect(page).toHaveURL("/play?game=typing-race");
+  await expect(page).toHaveURL("/arcade/avalanche-run");
   await expect(page.getByRole("button", { name: en.start })).toBeVisible();
 });
 
 test("Single player's old addresses land on the ARCADE page", async ({
   page,
 }) => {
-  for (const path of ["/single-player", "/play"]) {
+  for (const path of ["/single-player", "/play", "/play?game=nope"]) {
     await page.goto(path);
-    await expect(page).toHaveURL("/arcade");
+    // A redirect keeps the query string, so `?game=nope` stays on.
+    await expect(page).toHaveURL(/\/arcade(\?|$)/);
     await expect(card(page, en.wordbies.title)).toBeVisible();
   }
+});
+
+test("a game's old address lands on its own (#894)", async ({ page }) => {
+  await page.goto("/wordbies");
+  await expect(page).toHaveURL("/arcade/wordbies");
+  await expect(page).toHaveTitle(new RegExp(`^${en.wordbies.title}`));
+
+  await page.goto("/play?game=listening");
+  await expect(page).toHaveURL(/^[^?]*\/arcade\/dance-off(\?|$)/);
+  await expect(page.getByRole("button", { name: en.start })).toBeVisible();
+});
+
+test("an unknown game's address shows the 404 page", async ({ page }) => {
+  await page.goto("/arcade/nope");
+  await expect(
+    page.getByRole("heading", { name: en.notFound.title }),
+  ).toBeVisible();
 });
 
 test("a number key opens the game with that number", async ({
@@ -60,7 +78,7 @@ test("a number key opens the game with that number", async ({
   await page.goto("/arcade");
   await expectHydrated(card(page, en.modes.numbers));
   await page.keyboard.press("4");
-  await expect(page).toHaveURL("/play?game=numbers");
+  await expect(page).toHaveURL("/arcade/ticket-office");
 });
 
 /** The space between the bottom of a game's answer row and the bottom of the window. */
@@ -83,27 +101,27 @@ async function expectAtBottom(page: Page, row: Locator) {
 test("each arcade game's answer row sits at the bottom of the screen", async ({
   page,
 }) => {
-  await page.goto("/play?game=listening");
+  await page.goto("/arcade/dance-off");
   await expectAtBottom(
     page,
     page.getByRole("textbox", { name: en.listening.answerLabel }),
   );
 
-  await page.goto("/wordbies");
+  await page.goto("/arcade/wordbies");
   await expectAtBottom(
     page,
     page.getByRole("textbox", { name: en.inputLabel }),
   );
 
   // Avalanche run's answer row is its page of text.
-  await page.goto("/play?game=typing-race");
+  await page.goto("/arcade/avalanche-run");
   await page.getByRole("button", { name: en.start }).click();
   await expectAtBottom(
     page,
     page.getByRole("group", { name: en.race.textLabel, exact: true }),
   );
 
-  await page.goto("/play?game=numbers");
+  await page.goto("/arcade/ticket-office");
   await page.getByRole("button", { name: en.start }).click();
   const boxes = page.getByRole("main").getByRole("textbox");
 

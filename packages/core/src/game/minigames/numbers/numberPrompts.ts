@@ -1,6 +1,7 @@
 /**
  * Numbers' number prompts: a time, a date, a sum, a price or a count, drawn at random,
- * said in the pack's language and answered in digits. Plain functions with no
+ * said in the pack's language and answered in digits. A pack with a spelling
+ * module writes each prompt out in words and says that (`./spelling.ts`, #878). Plain functions with no
  * `Intl` (Hermes lacks parts of it): the app says times, dates and prices with
  * its own formatting and hands back the words (ADR 0029); a sum is digits and
  * the pack's own words for plus and minus, a count digits and a counter
@@ -19,6 +20,7 @@ import {
   type RoundDraw,
 } from "../../types.ts";
 import { type CountPrompt, drawCount, sayCount } from "./counters.ts";
+import { spellPrompt } from "./spelling.ts";
 
 type Currency = NonNullable<PackMeta["currency"]>;
 
@@ -41,7 +43,7 @@ export type SaidPrompt = Exclude<NumberPrompt, { kind: "sum" | "count" }>;
  * How the app said a prompt: the words, and for a time whether its clock
  * counts 12 hours (오후 3:45) or 24 (15:45), so the boxes show the hour as said.
  */
-interface SaidNumber {
+export interface SaidNumber {
   text: string;
   twelveHour: boolean;
 }
@@ -323,8 +325,8 @@ interface DealSettings {
 }
 
 /**
- * The round for a prompt: said once before the fuse starts, answered in
- * digits, or with `choices` (PICK) picked from four of its kind drawn by
+ * The round for a prompt: said once before the fuse starts (written out
+ * too, for a pack with a spelling module, #878), answered in digits, or with `choices` (PICK) picked from four of its kind drawn by
  * these settings. It plays at its ANSWER BY's time at the difficulty's (#867).
  */
 function numberRound(
@@ -335,12 +337,14 @@ function numberRound(
   choices?: DrawSettings,
 ): Round {
   const { target } = pack.meta;
+  const spelled = spellPrompt(pack, prompt);
   const said =
-    prompt.kind === "sum"
+    spelled ??
+    (prompt.kind === "sum"
       ? saySum(pack, prompt)
       : prompt.kind === "count"
         ? { text: sayCount(pack, prompt), twelveHour: false }
-        : say(prompt);
+        : say(prompt));
   const { digits, accepted } = numberAnswer(prompt, said.twelveHour);
   const id = `numbers:${prompt.kind}:${digits}`;
 
@@ -355,6 +359,7 @@ function numberRound(
     reveal: langText(target, shownAnswer(prompt.kind, digits)),
     answerLang: answerLang(target),
     spoken: true,
+    ...(spelled && { written: true }),
     number: prompt.kind,
     fuse: { of: picked ? "numbers-pick" : "numbers-type", difficulty },
   };

@@ -23,7 +23,7 @@ import { test as signedIn } from "./fixtures/signedIn";
 
 /** Avalanche run's ready screen, its chips live. */
 async function openRace(page: Page) {
-  await page.goto("/play?game=typing-race");
+  await page.goto("/arcade/avalanche-run");
   await expectHydrated(chip(page, en.difficulty.label));
 }
 
@@ -65,7 +65,7 @@ signedIn(
     }
 
     // Dance-off's WORDS FROM is its own: still HALF.
-    await page.goto("/play?game=listening");
+    await page.goto("/arcade/dance-off");
     await expectSetting(page, en.wordsFrom.label, en.wordsFrom.steps.half);
   },
 );

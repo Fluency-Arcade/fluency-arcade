@@ -6,6 +6,7 @@
 import { COACH } from "@fluency-arcade/core/config/game";
 import type { CoachPart } from "@fluency-arcade/core/features/coach/coachParts";
 import { dayBefore } from "@fluency-arcade/core/features/daily/daily";
+import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
 import type { Direction } from "@fluency-arcade/core/game/types";
 
 const DAY_MS = 86_400_000;
@@ -23,7 +24,7 @@ export type HubStats = {
   /** The word got down most recently this week, and how many were. */
   gotDown: { itemId: string; count: number } | null;
   /** A minigame the pack can deal that the account has never played in it. */
-  untried: string | null;
+  untried: MinigameId | null;
   weakerDirection: Direction | null;
   slow: { itemId: string; medianMs: number } | null;
 };
@@ -35,7 +36,7 @@ export type CoachTip =
   | ({ kind: "missed"; count: number } & NamedWord)
   | { kind: "streak"; days: number }
   | ({ kind: "gotDown"; count: number } & NamedWord)
-  | { kind: "untried"; minigameId: string }
+  | { kind: "untried"; minigameId: MinigameId }
   | { kind: "direction"; weaker: Direction }
   | ({ kind: "slow"; seconds: number } & NamedWord)
   | { kind: "best"; minigameId: string; score: number }

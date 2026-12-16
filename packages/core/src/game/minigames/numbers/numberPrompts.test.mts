@@ -28,6 +28,8 @@ import {
 // English, which has no words for sums and no currency: times and dates only.
 const pack = await loadPack("en-ko");
 const korean = await loadPack("ko-en");
+// Japanese has sums, prices and counts, and no number spelling: heard only.
+const japanese = await loadPack("ja-en");
 
 /** Says a prompt the way a 12-hour clock would, and a price with a made-up sign, for the tests. */
 const say = (prompt: SaidPrompt) => ({
@@ -351,22 +353,27 @@ describe("startNumberDraw", () => {
   });
 
   it("says a sum with the pack's own words, and a price as the app says it", () => {
-    const random = seededRandom("korean");
-    const draw = startNumberDraw(korean, say, { year: 2027, random });
+    const random = seededRandom("japanese");
+    const draw = startNumberDraw(japanese, say, { year: 2027, random });
     const rounds = Array.from({ length: 60 }, () => draw.next());
     const sum = rounds.find((r) => r.number === "sum");
     const price = rounds.find((r) => r.number === "price");
 
     assert.ok(sum && price);
-    assert.match(sum.prompt.text, /^\d+ (더하기|빼기) \d+$/);
-    assert.equal(sum.prompt.lang, "ko");
-    assert.match(price.prompt.text, /^\$\d+ KRW$/);
+    assert.match(
+      sum.prompt.text,
+      new RegExp(
+        `^\\d+ (${Object.values(japanese.meta.numbers ?? {}).join("|")}) \\d+$`,
+      ),
+    );
+    assert.equal(sum.prompt.lang, "ja");
+    assert.match(price.prompt.text, /^\$\d+ JPY$/);
 
     for (const round of [sum, price]) {
       assert.match(round.reveal.text, /^\d+$/);
       assert.match(round.promptId, /^numbers:(sum|price):\d+$/);
-      assert.ok(isRightAnswer(korean, round, round.reveal.text));
-      assert.ok(!isRightAnswer(korean, round, `${round.reveal.text}1`));
+      assert.ok(isRightAnswer(japanese, round, round.reveal.text));
+      assert.ok(!isRightAnswer(japanese, round, `${round.reveal.text}1`));
     }
   });
 
@@ -382,18 +389,77 @@ describe("startNumberDraw", () => {
 describe("startNumberDraw for counts", () => {
   it("says a pack word with its number and counter, right only for how many", () => {
     const random = seededRandom("counts");
-    const draw = startNumberDraw(korean, say, { year: 2027, random });
+    const draw = startNumberDraw(japanese, say, { year: 2027, random });
     const count = Array.from({ length: 60 }, () => draw.next()).find(
       (r) => r.number === "count",
     );
 
     assert.ok(count);
-    assert.match(count.prompt.text, /^\S+ \d+(개|명|살|마리|권)$/);
-    assert.equal(count.prompt.lang, "ko");
+    assert.match(count.prompt.text, /^\D+\d+\D+$/);
+    assert.equal(count.prompt.lang, "ja");
     assert.equal(count.reveal.text, count.prompt.text.replace(/\D/g, ""));
     assert.match(count.promptId, /^numbers:count:\d+$/);
-    assert.ok(isRightAnswer(korean, count, count.reveal.text));
-    assert.ok(!isRightAnswer(korean, count, `${count.reveal.text}0`));
+    assert.ok(isRightAnswer(japanese, count, count.reveal.text));
+    assert.ok(!isRightAnswer(japanese, count, `${count.reveal.text}0`));
+  });
+});
+
+describe("startNumberDraw for a pack with number spelling (#878)", () => {
+  it("writes every kind of prompt out in the pack's words, shown and said, answered in digits", () => {
+    const random = seededRandom("spelled");
+    const draw = startNumberDraw(korean, say, {
+      year: 2027,
+      random,
+      difficulty: "hard",
+    });
+    const rounds = Array.from({ length: 100 }, () => draw.next());
+
+    assert.deepEqual([...new Set(rounds.map((r) => r.number))].sort(), [
+      "count",
+      "date",
+      "price",
+      "sum",
+      "time",
+    ]);
+
+    for (const round of rounds) {
+      assert.equal(round.written, true);
+      assert.equal(round.prompt.lang, "ko");
+      assert.doesNotMatch(round.prompt.text, /\d/);
+      assert.ok(
+        isRightAnswer(korean, round, round.reveal.text.replace(/\D/g, "")),
+      );
+    }
+  });
+
+  it("counts the pack's own word, looked up from the count", () => {
+    const random = seededRandom("spelled counts");
+    const draw = startNumberDraw(korean, say, { year: 2027, random });
+    const count = Array.from({ length: 60 }, () => draw.next()).find(
+      (r) => r.number === "count",
+    );
+    const words = new Set(
+      korean.meta.counters?.items.map((i) => i.itemId.split(".")[0]),
+    );
+
+    assert.ok(count);
+    assert.ok(words.has(count.prompt.text.split(" ")[0]));
+  });
+
+  it("writes the ready screen's round out too, on the 12-hour clock", () => {
+    const round = sampleNumberRound(korean, say);
+
+    assert.equal(round.prompt.text, "오후 세 시 사십오 분");
+    assert.equal(round.written, true);
+    assert.equal(round.reveal.text, "03:45");
+    assert.deepEqual(round.accepted, ["0345", "1545"]);
+  });
+
+  it("leaves a pack with no spelling heard only, as the app says it", () => {
+    const round = sampleNumberRound(japanese, say);
+
+    assert.equal(round.written, undefined);
+    assert.equal(round.prompt.text, "15h45");
   });
 });
 

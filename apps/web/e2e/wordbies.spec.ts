@@ -37,9 +37,9 @@ const anyOf = (texts: readonly string[]) =>
     texts.map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"),
   );
 
-/** START from /wordbies, as a guest. */
+/** START from /arcade/wordbies, as a guest. */
 async function startRun(page: Page) {
-  await page.goto("/wordbies");
+  await page.goto("/arcade/wordbies");
   const start = page.getByRole("button", { name: en.start });
 
   await expectHydrated(start);
@@ -51,7 +51,7 @@ test("ARCADE to Wordbies: a knockout, then game over with what got through and w
 }) => {
   await toArcade(page);
   await page.getByRole("link", { name: new RegExp(en.wordbies.title) }).click();
-  await expect(page).toHaveURL("/wordbies");
+  await expect(page).toHaveURL("/arcade/wordbies");
 
   const start = page.getByRole("button", { name: en.start });
 
@@ -199,7 +199,7 @@ signedIn(
     // The run's word mix is taken at GO, so START waits for the Wordbook.
     const wordbook = page.waitForResponse(/\/api\/packs\/[^/]+\/wordbook/);
 
-    await page.goto("/wordbies");
+    await page.goto("/arcade/wordbies");
     await wordbook;
     const start = page.getByRole("button", { name: en.start });
 

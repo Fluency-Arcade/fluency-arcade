@@ -7,9 +7,10 @@ import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 
 import { HowToStep } from "@/components/HowToParts";
+import { LangSpan, wordBreakStyle } from "@/components/LangSpan";
 
 import { ListenIcon } from "../../../components/icons/ListenIcon";
-import type { Minigame } from "../../types";
+import type { Minigame, ShowcaseProps } from "../../types";
 import { Cells } from "./AnswerBoxes";
 import { numberSayer } from "./sayNumber";
 import { TicketResult, ticketReview } from "./TicketGameOver";
@@ -28,15 +29,27 @@ const sayerFor = (pack: LanguagePack) =>
     pack.meta.currency,
   );
 
-function NumbersHowTo() {
+/** HOW TO PLAY: the traveller's words written out for a pack with number spelling (#878), else the voice. */
+function NumbersHowTo({ pack }: ShowcaseProps) {
   const t = useTranslations();
+  const { prompt, written } = sampleNumberRound(pack, sayerFor(pack));
 
   return (
     <>
       <HowToStep
         n={1}
         text={t("minigameInfo.numbers.steps.0")}
-        visual={<ListenIcon saying className={styles.stepSpeaker} />}
+        visual={
+          written ? (
+            <LangSpan
+              t={prompt}
+              className={styles.stepWords}
+              style={wordBreakStyle(prompt)}
+            />
+          ) : (
+            <ListenIcon saying className={styles.stepSpeaker} />
+          )
+        }
       />
       <HowToStep
         n={2}
