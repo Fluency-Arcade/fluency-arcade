@@ -289,7 +289,7 @@ The STORY card first on the hub (only for a pack with scenes, and only once the 
 _Avoid_: Campaign, adventure mode
 
 **Scene**:
-A short conversation in a language pack's `scenes.json` (Korean's only, so far): an id, an English and a target-language name, an icon and its lines, each said by STAFF or YOU, in the target language and English, with the pack items it uses (and the form it says them in) and any other accepted answers. A scene's **words** are its lines' items, in order of first use. Its YOU lines are the rounds of its story game.
+A short conversation in a language pack's `scenes.json` (Korean's and Spanish's so far, the same five places in each): an id, an English and a target-language name, an icon and its lines, each said by STAFF or YOU, in the target language and English, with the pack items it uses (and the form it says them in) and any other accepted answers. A scene's **words** are its lines' items, in order of first use. Its YOU lines are the rounds of its story game.
 _Avoid_: Level, chapter, dialogue
 
 **Top bar**:

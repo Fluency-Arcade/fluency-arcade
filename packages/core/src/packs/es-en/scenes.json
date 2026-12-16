@@ -1,0 +1,728 @@
+[
+  {
+    "id": "cafe",
+    "name": "At the café",
+    "target": "En la cafetería",
+    "icon": "cup",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Hola, buenos días. Aquí tiene la carta.",
+        "base": "Hello, good morning. Here’s the menu.",
+        "items": [
+          {
+            "id": "aquí.here",
+            "form": "Aquí"
+          },
+          {
+            "id": "tener.to-have",
+            "form": "tiene"
+          },
+          {
+            "id": "la-carta.menu",
+            "form": "carta"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Un café, por favor.",
+        "base": "One coffee, please.",
+        "items": [
+          {
+            "id": "el-café.coffee",
+            "form": "café"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "¿Quiere un café caliente?",
+        "base": "Would you like a hot coffee?",
+        "items": [
+          {
+            "id": "querer.to-want",
+            "form": "Quiere"
+          },
+          {
+            "id": "el-café.coffee",
+            "form": "café"
+          },
+          {
+            "id": "caliente.hot"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "No, un café con hielo, por favor.",
+        "base": "No, an iced coffee, please.",
+        "accepted": [
+          "No, un café frío, por favor."
+        ],
+        "items": [
+          {
+            "id": "el-café.coffee",
+            "form": "café"
+          },
+          {
+            "id": "el-hielo.ice",
+            "form": "hielo"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "¿Quiere leche y azúcar?",
+        "base": "Would you like milk and sugar?",
+        "items": [
+          {
+            "id": "querer.to-want",
+            "form": "Quiere"
+          },
+          {
+            "id": "la-leche.milk",
+            "form": "leche"
+          },
+          {
+            "id": "el-azúcar.sugar",
+            "form": "azúcar"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Solo leche, por favor. Y un pastel también.",
+        "base": "Just milk, please. And a cake too.",
+        "accepted": [
+          "Solo leche, por favor. Y también un pastel."
+        ],
+        "items": [
+          {
+            "id": "la-leche.milk",
+            "form": "leche"
+          },
+          {
+            "id": "el-pastel.cake",
+            "form": "pastel"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "¿Va a pagar con tarjeta o en efectivo?",
+        "base": "Card or cash?",
+        "items": [
+          {
+            "id": "ir.to-go",
+            "form": "Va"
+          },
+          {
+            "id": "pagar.to-pay"
+          },
+          {
+            "id": "la-tarjeta.card",
+            "form": "tarjeta"
+          },
+          {
+            "id": "el-efectivo.cash",
+            "form": "efectivo"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Con tarjeta. ¡Muchas gracias!",
+        "base": "By card. Thank you very much!",
+        "accepted": [
+          "Con la tarjeta. ¡Muchas gracias!"
+        ],
+        "items": [
+          {
+            "id": "la-tarjeta.card",
+            "form": "tarjeta"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "train",
+    "name": "On the train",
+    "target": "En el tren",
+    "icon": "train",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "¿Me enseña su billete, por favor?",
+        "base": "May I see your ticket, please?",
+        "items": [
+          {
+            "id": "enseñar.to-teach",
+            "form": "enseña"
+          },
+          {
+            "id": "el-billete.ticket",
+            "form": "billete"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Sí, aquí está.",
+        "base": "Yes, here it is.",
+        "accepted": [
+          "Sí, aquí tiene."
+        ],
+        "items": [
+          {
+            "id": "aquí.here"
+          },
+          {
+            "id": "estar.to-be",
+            "form": "está"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Su asiento está allí.",
+        "base": "Your seat is over there.",
+        "items": [
+          {
+            "id": "el-asiento.seat",
+            "form": "asiento"
+          },
+          {
+            "id": "estar.to-be",
+            "form": "está"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "¿Dónde está el baño?",
+        "base": "Where is the toilet?",
+        "accepted": [
+          "¿Dónde está el aseo?",
+          "¿Dónde queda el baño?"
+        ],
+        "items": [
+          {
+            "id": "estar.to-be",
+            "form": "está"
+          },
+          {
+            "id": "el-baño.bathroom",
+            "form": "baño"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "El baño está al fondo.",
+        "base": "The toilet is at the back.",
+        "items": [
+          {
+            "id": "el-baño.bathroom",
+            "form": "baño"
+          },
+          {
+            "id": "estar.to-be",
+            "form": "está"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "¿A qué hora llega el tren a Sevilla?",
+        "base": "What time does the train get to Seville?",
+        "accepted": [
+          "¿A qué hora llegamos a Sevilla?"
+        ],
+        "items": [
+          {
+            "id": "la-hora.hour",
+            "form": "hora"
+          },
+          {
+            "id": "llegar.to-arrive",
+            "form": "llega"
+          },
+          {
+            "id": "el-tren.train",
+            "form": "tren"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Llegamos a las tres.",
+        "base": "We arrive at three o’clock.",
+        "items": [
+          {
+            "id": "llegar.to-arrive",
+            "form": "Llegamos"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Muchas gracias. Que tenga un buen día.",
+        "base": "Thank you very much. Have a nice day.",
+        "accepted": [
+          "Gracias, que tenga un buen día."
+        ],
+        "items": [
+          {
+            "id": "tener.to-have",
+            "form": "tenga"
+          },
+          {
+            "id": "bueno.good",
+            "form": "buen"
+          },
+          {
+            "id": "el-día.day",
+            "form": "día"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "market",
+    "name": "At the market",
+    "target": "En el mercado",
+    "icon": "apple",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "¡Hola! Hoy las manzanas están muy buenas.",
+        "base": "Hello! The apples are very tasty today.",
+        "items": [
+          {
+            "id": "la-manzana.apple",
+            "form": "manzanas"
+          },
+          {
+            "id": "estar.to-be",
+            "form": "están"
+          },
+          {
+            "id": "bueno.good",
+            "form": "buenas"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "¿Cuánto cuestan estas manzanas?",
+        "base": "How much are these apples?",
+        "accepted": [
+          "¿Cuánto valen estas manzanas?",
+          "¿A cuánto están las manzanas?"
+        ],
+        "items": [
+          {
+            "id": "costar.to-cost",
+            "form": "cuestan"
+          },
+          {
+            "id": "la-manzana.apple",
+            "form": "manzanas"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Tres por dos euros.",
+        "base": "Three for two euros.",
+        "items": [
+          {
+            "id": "el-euro.euro",
+            "form": "euros"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Es un poco caro. ¿Me hace un descuento?",
+        "base": "That’s a bit expensive. Can you give me a discount?",
+        "accepted": [
+          "Es un poco caro. ¿Me hace una rebaja?"
+        ],
+        "items": [
+          {
+            "id": "caro.expensive"
+          },
+          {
+            "id": "hacer.to-do",
+            "form": "hace"
+          },
+          {
+            "id": "el-descuento.discount",
+            "form": "descuento"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Vale. Le doy cuatro.",
+        "base": "All right. I’ll give you four.",
+        "items": [
+          {
+            "id": "dar.to-give",
+            "form": "doy"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "También un plátano, por favor.",
+        "base": "A banana too, please.",
+        "accepted": [
+          "Un plátano también, por favor.",
+          "Y un plátano, por favor."
+        ],
+        "items": [
+          {
+            "id": "el-plátano.banana",
+            "form": "plátano"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Claro. Son tres euros en total.",
+        "base": "Sure. That’s three euros altogether.",
+        "items": [
+          {
+            "id": "el-euro.euro",
+            "form": "euros"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Aquí tiene el dinero. Gracias.",
+        "base": "Here’s the money. Thank you.",
+        "items": [
+          {
+            "id": "aquí.here",
+            "form": "Aquí"
+          },
+          {
+            "id": "tener.to-have",
+            "form": "tiene"
+          },
+          {
+            "id": "el-dinero.money",
+            "form": "dinero"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bus-stop",
+    "name": "At the bus stop",
+    "target": "En la parada",
+    "icon": "bus",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Hola. ¿Adónde va?",
+        "base": "Hello. Where are you going?",
+        "items": [
+          {
+            "id": "ir.to-go",
+            "form": "va"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Voy al parque. ¿Puedo tomar este autobús?",
+        "base": "I’m going to the park. Can I take this bus?",
+        "accepted": [
+          "Voy al parque. ¿Puedo coger este autobús?",
+          "Voy al parque. ¿Puedo tomar este bus?"
+        ],
+        "items": [
+          {
+            "id": "ir.to-go",
+            "form": "Voy"
+          },
+          {
+            "id": "el-parque.park",
+            "form": "parque"
+          },
+          {
+            "id": "poder.to-be-able-to",
+            "form": "Puedo"
+          },
+          {
+            "id": "tomar.to-take"
+          },
+          {
+            "id": "el-autobús.bus",
+            "form": "autobús"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "No, tome ese autobús de allí.",
+        "base": "No, take that bus over there.",
+        "items": [
+          {
+            "id": "tomar.to-take",
+            "form": "tome"
+          },
+          {
+            "id": "el-autobús.bus",
+            "form": "autobús"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "¿Cuándo viene ese autobús?",
+        "base": "When does that bus come?",
+        "accepted": [
+          "¿Cuándo pasa ese autobús?",
+          "¿Cuándo llega ese autobús?",
+          "¿Ese autobús cuándo viene?"
+        ],
+        "items": [
+          {
+            "id": "venir.to-come",
+            "form": "viene"
+          },
+          {
+            "id": "el-autobús.bus",
+            "form": "autobús"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Llega a esta parada en cinco minutos.",
+        "base": "It gets to this stop in five minutes.",
+        "items": [
+          {
+            "id": "llegar.to-arrive",
+            "form": "Llega"
+          },
+          {
+            "id": "la-parada.stop",
+            "form": "parada"
+          },
+          {
+            "id": "el-minuto.minute",
+            "form": "minutos"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "¿Cuánto se tarda hasta el parque?",
+        "base": "How long does it take to get to the park?",
+        "accepted": [
+          "¿Cuánto se tarda al parque?"
+        ],
+        "items": [
+          {
+            "id": "tardar.to-take-time",
+            "form": "tarda"
+          },
+          {
+            "id": "el-parque.park",
+            "form": "parque"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Se tarda unos veinte minutos.",
+        "base": "It takes about twenty minutes.",
+        "items": [
+          {
+            "id": "tardar.to-take-time",
+            "form": "tarda"
+          },
+          {
+            "id": "el-minuto.minute",
+            "form": "minutos"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Vale, entiendo. Muchas gracias.",
+        "base": "Okay, I understand. Thank you very much.",
+        "accepted": [
+          "Vale, lo entiendo. Muchas gracias."
+        ],
+        "items": [
+          {
+            "id": "entender.to-understand",
+            "form": "entiendo"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "restaurant",
+    "name": "At the restaurant",
+    "target": "En el restaurante",
+    "icon": "bowl",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Buenas noches. Siéntese aquí, por favor.",
+        "base": "Good evening. Please sit here.",
+        "items": [
+          {
+            "id": "sentar.to-sit",
+            "form": "Siéntese"
+          },
+          {
+            "id": "aquí.here"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Gracias. ¿Me trae la carta, por favor?",
+        "base": "Thank you. Could I have the menu, please?",
+        "items": [
+          {
+            "id": "traer.to-bring",
+            "form": "trae"
+          },
+          {
+            "id": "la-carta.menu",
+            "form": "carta"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Aquí la tiene. ¿Qué va a pedir?",
+        "base": "Here you are. What would you like to order?",
+        "items": [
+          {
+            "id": "aquí.here",
+            "form": "Aquí"
+          },
+          {
+            "id": "tener.to-have",
+            "form": "tiene"
+          },
+          {
+            "id": "pedir.to-ask-for",
+            "form": "pedir"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Una sopa y un pollo con arroz, por favor.",
+        "base": "One soup and one chicken with rice, please.",
+        "accepted": [
+          "Un pollo con arroz y una sopa, por favor."
+        ],
+        "items": [
+          {
+            "id": "la-sopa.soup",
+            "form": "sopa"
+          },
+          {
+            "id": "el-pollo.chicken",
+            "form": "pollo"
+          },
+          {
+            "id": "el-arroz.rice",
+            "form": "arroz"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "La sopa está un poco picante. ¿Le parece bien?",
+        "base": "The soup is a bit spicy. Is that okay?",
+        "items": [
+          {
+            "id": "la-sopa.soup",
+            "form": "sopa"
+          },
+          {
+            "id": "estar.to-be",
+            "form": "está"
+          },
+          {
+            "id": "picante.spicy"
+          },
+          {
+            "id": "parecer.to-seem",
+            "form": "parece"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Sí, está bien. Agua también, por favor.",
+        "base": "Yes, that’s fine. Water too, please.",
+        "accepted": [
+          "Sí, está bien. También agua, por favor."
+        ],
+        "items": [
+          {
+            "id": "estar.to-be",
+            "form": "está"
+          },
+          {
+            "id": "el-agua.water",
+            "form": "Agua"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Muy bien. ¡Disfrute de la comida!",
+        "base": "Very good. Enjoy your meal!",
+        "items": [
+          {
+            "id": "disfrutar.to-enjoy",
+            "form": "Disfrute"
+          },
+          {
+            "id": "la-comida.food",
+            "form": "comida"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Estaba todo muy rico. La cuenta, por favor.",
+        "base": "That was all delicious. The bill, please.",
+        "accepted": [
+          "Todo estaba muy rico. La cuenta, por favor."
+        ],
+        "items": [
+          {
+            "id": "rico.rich",
+            "form": "rico"
+          },
+          {
+            "id": "la-cuenta.bill",
+            "form": "cuenta"
+          }
+        ]
+      }
+    ]
+  }
+]

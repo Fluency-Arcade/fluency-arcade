@@ -5,11 +5,11 @@ import { scenesSchema } from "@fluency-arcade/core/packs/schema";
 import { expect, type Page } from "@playwright/test";
 
 import { band, hearts } from "./fixtures/duel";
-import { test } from "./fixtures/guest";
+import { PACK, test } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";
 import { t } from "./fixtures/text";
 
-/** Story mode is Korean's only, so the guest has picked Korean, with a Korean voice. */
+/** The story game is played in Korean, so the guest has picked it, with a Korean voice. */
 test.use({ guestPack: "ko-en", voiceLang: "ko-KR" });
 
 const scenes = scenesSchema.parse(scenesJson);
@@ -110,4 +110,18 @@ test("LISTEN says the scene's first line in the device's own Korean voice", asyn
       ),
     )
     .toEqual({ lang: "ko", voice: null });
+});
+
+test.describe("in Spanish", () => {
+  test.use({ guestPack: PACK, voiceLang: "es-ES" });
+
+  test("the hub's STORY card opens the same first scene", async ({ page }) => {
+    const story = page.getByRole("link", { name: new RegExp(en.nav.story) });
+
+    await page.goto("/");
+    await expectHydrated(story);
+    await story.click();
+    await page.getByRole("link", { name: new RegExp(scene.name, "i") }).click();
+    await expect(page).toHaveURL(`/story/${scene.id}`);
+  });
 });

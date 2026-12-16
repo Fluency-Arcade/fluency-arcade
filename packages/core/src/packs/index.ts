@@ -72,6 +72,7 @@ const PACKS: Record<string, PackEntry> = {
       matching: esEnMatching as MatchingSettings,
     },
     loadContent: async () => (await import("./es-en/content.ts")).content,
+    loadScenes: async () => (await import("./es-en/story.ts")).story.scenes,
     loadMadeUp: async () => (await import("./es-en/madeUp.ts")).madeUp,
   },
   "fr-en": {
