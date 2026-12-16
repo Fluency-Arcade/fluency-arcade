@@ -216,6 +216,22 @@ describe("sceneProblems on breakdowns", () => {
   });
 });
 
+describe("sceneProblems on tiles", () => {
+  it("passes tiles that join back into the line", () => {
+    const line = { ...CAFE.lines[1], tiles: ["커피", " 주세요."] };
+
+    assert.deepEqual(sceneProblems([{ ...CAFE, lines: [line] }], ITEMS), []);
+  });
+
+  it("finds tiles that don't join back into the line", () => {
+    const line = { ...CAFE.lines[1], tiles: ["커피", "주세요."] };
+
+    assert.deepEqual(sceneProblems([{ ...CAFE, lines: [line] }], ITEMS), [
+      'scenes.json cafe line 1: tiles don\'t join to "커피 주세요."',
+    ]);
+  });
+});
+
 describe("breakdownGrammar", () => {
   it("lists the grammar points the scene's breakdowns name, once each", () => {
     const scene = { ...CAFE, lines: [...CAFE.lines, CAFE.lines[2]] };
