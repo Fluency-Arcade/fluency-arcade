@@ -5,33 +5,15 @@
  * `node --test`.
  */
 import { RULES, WORDBIES, WORDBIES_ID } from "../../config/game.ts";
-import type { PlayedRound, Round } from "../../game/types.ts";
+import type {
+  AnswerBy,
+  Difficulty,
+  PlayedRound,
+  Round,
+} from "../../game/types.ts";
 import { knockoutPoints } from "./wordbiesHints.ts";
 import { tagLevelAt } from "./wordbiesTags.ts";
-
-/** One wave: how many Wordbies it sends, how long each walks to Stik, and the time between two setting off. */
-export interface Wave {
-  size: number;
-  walkMs: number;
-  spawnGapMs: number;
-}
-
-/** Wave `n` (from 1): more Wordbies each wave, walking faster and closer together, down to the floors. */
-export function waveOf(n: number): Wave {
-  const steps = n - 1;
-
-  return {
-    size: WORDBIES.firstWave + steps * WORDBIES.waveStep,
-    walkMs: Math.max(
-      WORDBIES.walkFloorMs,
-      WORDBIES.walkMs - steps * WORDBIES.walkStepMs,
-    ),
-    spawnGapMs: Math.max(
-      WORDBIES.spawnFloorMs,
-      WORDBIES.spawnGapMs - steps * WORDBIES.spawnStepMs,
-    ),
-  };
-}
+import { waveOf, waveSize } from "./wordbiesWaves.ts";
 
 /** One Wordbie on screen: the round it carries, when it set off and how long its walk to Stik takes. */
 export interface Wordbie {
@@ -69,6 +51,9 @@ export type WordbiesPhase = "idle" | "countdown" | "playing" | "gameOver";
 
 export interface WordbiesState {
   phase: WordbiesPhase;
+  /** The run's difficulty and ANSWER BY, from START: they set its waves' times (`waveOf`). */
+  difficulty: Difficulty;
+  answerBy: AnswerBy;
   /** The countdown's number; 0 is GO. */
   count: number;
   hearts: number;
@@ -110,8 +95,8 @@ export interface WordbiesState {
 }
 
 export type WordbiesAction =
-  /** START, or play again after game over. */
-  | { type: "countdown" }
+  /** START, or play again after game over, at the ready screen's difficulty and ANSWER BY. */
+  | { type: "countdown"; difficulty: Difficulty; answerBy: AnswerBy }
   | { type: "tick" }
   /** GO: the first moment the player can type. */
   | { type: "start"; at: number }
@@ -141,6 +126,8 @@ const live = (state: WordbiesState) =>
 export function initialWordbies(best: number | null = null): WordbiesState {
   return {
     phase: "idle",
+    difficulty: "normal",
+    answerBy: "type",
     count: RULES.countdownFrom,
     hearts: WORDBIES.hearts,
     wave: 1,
@@ -174,7 +161,7 @@ export function initialWordbies(best: number | null = null): WordbiesState {
 export function spawnDue(state: WordbiesState, at: number): boolean {
   return (
     live(state) &&
-    state.sent < waveOf(state.wave).size &&
+    state.sent < waveSize(state.wave) &&
     state.walking.length < WORDBIES.maxOnScreen &&
     at >= state.nextSpawnAt
   );
@@ -184,7 +171,7 @@ export function spawnDue(state: WordbiesState, at: number): boolean {
 function waveCleared(state: WordbiesState, at: number): WordbiesState {
   if (
     state.phase !== "playing" ||
-    state.sent < waveOf(state.wave).size ||
+    state.sent < waveSize(state.wave) ||
     state.walking.length > 0
   ) {
     return state;
@@ -343,7 +330,12 @@ export function wordbiesReducer(
 ): WordbiesState {
   switch (action.type) {
     case "countdown":
-      return { ...initialWordbies(state.best), phase: "countdown" };
+      return {
+        ...initialWordbies(state.best),
+        difficulty: action.difficulty,
+        answerBy: action.answerBy,
+        phase: "countdown",
+      };
     case "tick":
       return { ...state, count: state.count - 1 };
     case "start":
@@ -361,12 +353,16 @@ export function wordbiesReducer(
         return state;
       }
 
-      const { walkMs } = waveOf(state.wave);
+      const { walkMs, spawnGapMs } = waveOf(
+        state.wave,
+        state.difficulty,
+        state.answerBy,
+      );
 
       return {
         ...state,
         sent: state.sent + 1,
-        nextSpawnAt: action.at + waveOf(state.wave).spawnGapMs,
+        nextSpawnAt: action.at + spawnGapMs,
         nextId: state.nextId + 1,
         walking: [
           ...state.walking,

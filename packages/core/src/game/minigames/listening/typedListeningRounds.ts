@@ -5,7 +5,7 @@
  * loadable there. The phone app still deals the four-option rounds in
  * `listeningRounds.ts` until it types too.
  */
-import { MAX_TIER } from "../../../config/game.ts";
+import { type DanceFuse, MAX_TIER } from "../../../config/game.ts";
 import { isWrongScript } from "../../../lib/script.ts";
 import { askableWords, itemTier, wordsUpToTier } from "../../../packs/index.ts";
 import type {
@@ -38,6 +38,7 @@ import {
   PREVIEW_MAX_CHARS,
   saidForms,
   sentenceChoices,
+  withFuse,
 } from "./listeningRounds.ts";
 
 /**
@@ -113,8 +114,7 @@ function buildListeningMeaningRound(pack: LanguagePack, word: WordItem): Round {
 /**
  * A gap sentence as Listening's SENTENCES asks it: spoken with its gap filled
  * in, typed back with any of its word orders. It counts under the gap prompt
- * kind of the item it tests, as Sentence building's rounds do, and plays at
- * Sentence building's fuse.
+ * kind of the item it tests, as Sentence building's rounds do.
  */
 export function buildTypedListeningSentenceRound(
   pack: LanguagePack,
@@ -135,7 +135,6 @@ export function buildTypedListeningSentenceRound(
     answerLang: answerLang(target),
     spoken: true,
     ignores: "unheard",
-    fuseGame: "sentence-building",
   };
 }
 
@@ -178,56 +177,93 @@ export const sampleTypedListeningRound = (pack: LanguagePack): Round =>
   buildTypedListeningRound(pack, sampleWord(pack));
 
 /**
+ * What Dance-off deals for these settings (#839): with SENTENCES the
+ * difficulty's gap sentences (only those short enough to build with BUILD,
+ * all of them when none are), none when the pack has too few; and the time
+ * each answer plays at (#858). A sentence picked from four reads four
+ * sentences, so it gets BUILD's time.
+ */
+function dealOf(
+  pack: LanguagePack,
+  { text, answerBy, difficulty }: MinigameOptions,
+): { sentences: GapPrompt[]; fuse: DanceFuse } {
+  const sentences =
+    text === "sentences" && hasListeningSentences(pack)
+      ? gapPool(pack, difficulty)
+      : [];
+  const buildable = sentences.filter(isBuildable);
+
+  if (answerBy === "build" && buildable.length > 0) {
+    return { sentences: buildable, fuse: "sentences-build" };
+  }
+
+  if (sentences.length > 0) {
+    return {
+      sentences,
+      fuse: answerBy === "pick" ? "sentences-build" : "sentences-type",
+    };
+  }
+
+  return { sentences, fuse: answerBy === "pick" ? "words-pick" : "words-type" };
+}
+
+/**
  * The difficulty's tiers in a shuffled draw order: its words, or with
  * SENTENCES its gap sentences (words when it has none, or the pack too few),
- * each asked as ANSWER BY and ANSWER IN say (#839). Sentences are always
- * answered in the target language; BUILD deals only the sentences short
- * enough to build, and is typed when there are none.
+ * each asked as ANSWER BY and ANSWER IN say (#839) and played at its answer's
+ * time (`dealOf`). Sentences are always answered in the target language;
+ * BUILD deals only the sentences short enough to build, and is typed when
+ * there are none.
  */
 export function startTypedListeningDraw(
   pack: LanguagePack,
   opts: MinigameOptions,
 ): RoundDraw {
-  const sentences = hasListeningSentences(pack)
-    ? gapPool(pack, opts.difficulty)
-    : [];
+  const { difficulty, answerBy } = opts;
+  const { sentences, fuse } = dealOf(pack, opts);
+  const timed = (round: Round) => withFuse(round, fuse, difficulty);
 
-  if (opts.text === "sentences" && sentences.length > 0) {
-    const buildable = sentences.filter(isBuildable);
+  if (sentences.length > 0) {
+    return startGapDraw(sentences, (gap) => {
+      if (answerBy === "pick") {
+        return timed(pickedSentenceRound(pack, gap));
+      }
 
-    if (opts.answerBy === "build" && buildable.length > 0) {
-      return startGapDraw(buildable, (gap) =>
-        buildListeningTilesRound(pack, gap),
+      return timed(
+        fuse === "sentences-build"
+          ? buildListeningTilesRound(pack, gap)
+          : buildTypedListeningSentenceRound(pack, gap),
       );
-    }
-
-    return startGapDraw(sentences, (gap) =>
-      opts.answerBy === "pick"
-        ? pickedSentenceRound(pack, gap)
-        : buildTypedListeningSentenceRound(pack, gap),
-    );
+    });
   }
 
   const meaning = opts.answerIn === "base";
 
-  return choiceDraw(wordsUpToTier(pack, MAX_TIER[opts.difficulty]), (word) => {
+  return choiceDraw(wordsUpToTier(pack, MAX_TIER[difficulty]), (word) => {
     const round = meaning
       ? buildListeningMeaningRound(pack, word)
       : buildTypedListeningRound(pack, word);
 
-    return opts.answerBy === "pick"
-      ? withWordChoices(pack, word, round, meaning ? "toBase" : "toTarget")
-      : round;
+    return timed(
+      answerBy === "pick"
+        ? withWordChoices(pack, word, round, meaning ? "toBase" : "toTarget")
+        : round,
+    );
   });
 }
 
 /** Listening's typed rules, the web app's: its sample round and its draw. */
 export const typedListeningRules: RoundRules = {
   id: "listening",
-  // The ready screen's round is answered in the language ANSWER IN names (#839).
+  // The ready screen's round is answered in the language ANSWER IN names (#839),
+  // at the time the first round will have, so the beat shown matches (#858).
   sampleRound: (pack, opts) =>
-    opts.answerIn === "base"
-      ? buildListeningMeaningRound(pack, sampleWord(pack))
-      : sampleTypedListeningRound(pack),
+    withFuse(
+      opts.answerIn === "base"
+        ? buildListeningMeaningRound(pack, sampleWord(pack))
+        : sampleTypedListeningRound(pack),
+      dealOf(pack, opts).fuse,
+      opts.difficulty,
+    ),
   startDraw: startTypedListeningDraw,
 };

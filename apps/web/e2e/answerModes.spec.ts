@@ -3,35 +3,16 @@ import { withoutClarifier } from "@fluency-arcade/core/lib/matching";
 import { expect, type Locator, type Page } from "@playwright/test";
 
 import { answersTo, meaningsOf } from "./fixtures/answers";
-import { chip, chipName } from "./fixtures/chips";
+import { chip, chipName, setChip } from "./fixtures/chips";
 import { band, fastForwardTo, openGame } from "./fixtures/duel";
 import { test } from "./fixtures/guest";
 import { lastSaid, numberDigits } from "./fixtures/heard";
-import { expectHydrated } from "./fixtures/hydration";
 
 /**
  * More ways to answer (#839): ANSWER BY's PICK and BUILD, and Dance-off's
  * ANSWER IN, each set with its chip on a game's ready screen and remembered
  * per game in this browser. Played as a guest in Spanish.
  */
-
-/** Steps a chip on until it shows `value`. */
-async function setChip(page: Page, label: string, value: string) {
-  const setting = chip(page, label);
-  const name = chipName(label, value);
-
-  await expectHydrated(setting);
-
-  for (
-    let i = 0;
-    i < 4 && (await setting.getAttribute("aria-label")) !== name;
-    i++
-  ) {
-    await setting.click();
-  }
-
-  await expect(setting).toHaveAccessibleName(name);
-}
 
 /** Waits for a round's four answers on `row`, open to pick. */
 async function live(row: Locator) {

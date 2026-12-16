@@ -1,7 +1,5 @@
-import {
-  waveOf,
-  type WordbiesState,
-} from "@fluency-arcade/core/features/wordbies/wordbies";
+import { type WordbiesState } from "@fluency-arcade/core/features/wordbies/wordbies";
+import { waveSize } from "@fluency-arcade/core/features/wordbies/wordbiesWaves";
 import type { ReactNode } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
@@ -50,7 +48,7 @@ export function WordbiesOverlay({
 function WaveBand({ wave }: { wave: number }) {
   const t = useTranslations();
   const title = t("wordbies.wave", { n: wave });
-  const line = t("wordbies.waveLine", { n: waveOf(wave).size });
+  const line = t("wordbies.waveLine", { n: waveSize(wave) });
 
   useAnnounce(`${title}. ${line}`);
 

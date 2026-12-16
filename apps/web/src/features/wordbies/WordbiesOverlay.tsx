@@ -1,7 +1,5 @@
-import {
-  waveOf,
-  type WordbiesState,
-} from "@fluency-arcade/core/features/wordbies/wordbies";
+import { type WordbiesState } from "@fluency-arcade/core/features/wordbies/wordbies";
+import { waveSize } from "@fluency-arcade/core/features/wordbies/wordbiesWaves";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
@@ -53,7 +51,7 @@ export function WordbiesOverlay({
         <span className={w.band}>
           <span className={w.bandTitle}>{t("wordbies.wave", { n: wave })}</span>
           <span className={w.bandLine}>
-            {t("wordbies.waveLine", { n: waveOf(wave).size })}
+            {t("wordbies.waveLine", { n: waveSize(wave) })}
           </span>
         </span>
       )}

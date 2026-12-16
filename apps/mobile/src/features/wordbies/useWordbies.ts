@@ -105,7 +105,8 @@ export function useWordbies(
   }, [phase]);
 
   /** START on the ready screen, or play again after game over. */
-  const start = () => dispatch({ type: "countdown" });
+  const start = () =>
+    dispatch({ type: "countdown", difficulty, answerBy: "type" });
 
   /** An answer entered; the input keeps what was typed while a wrong answer's stun locks it. */
   const answer = (given: string) =>

@@ -218,11 +218,11 @@ describe("padScore", () => {
   });
 });
 
-describe("a round with its own fuse (Listening's sentences)", () => {
+describe("a round with its own fuse (Dance-off's typed sentences on EASY)", () => {
   const sentence: Round = {
     ...decided,
     spoken: true,
-    fuseGame: "sentence-building",
+    fuse: { of: "sentences-type", difficulty: "easy" },
   };
   const started = () =>
     duelReducer(
@@ -232,8 +232,15 @@ describe("a round with its own fuse (Listening's sentences)", () => {
       { type: "start", round: sentence, at: 0 },
     );
 
-  it("starts at that game's fuse, not the duel's", () => {
-    assert.equal(started().fuseMs, 15_000);
+  it("shows the sample's own fuse on the ready screen", () => {
+    assert.equal(
+      initialDuel(sentence, { minigame: "listening" }).fuseMs,
+      29_700,
+    );
+  });
+
+  it("starts at its answer's fuse at its difficulty, not the duel's", () => {
+    assert.equal(started().fuseMs, 29_700);
   });
 
   it("shortens it a step on the next stage", () => {
@@ -251,7 +258,7 @@ describe("a round with its own fuse (Listening's sentences)", () => {
     };
     const next = duelReducer(cleared, { type: "next", round: sentence, at: 1 });
 
-    assert.equal(next.fuseMs, 14_000);
+    assert.equal(next.fuseMs, 28_350);
   });
 });
 

@@ -1,5 +1,4 @@
-import { fuseForStage } from "@fluency-arcade/core/config/game";
-import type { DuelState } from "@fluency-arcade/core/game/duel";
+import { dealtFuse, type DuelState } from "@fluency-arcade/core/game/duel";
 import { beatsPerMinute } from "@fluency-arcade/core/game/minigames/listening/danceOff";
 import type { Outcome } from "@fluency-arcade/core/game/types";
 import { useTranslations } from "next-intl";
@@ -18,10 +17,12 @@ import d from "./danceOff.module.css";
 /** The beats sheet's burst frame: sparks on a right answer. */
 const BURST = 8;
 
-/** The beat's BPM now, or the next stage's while the STAGE band shows (`next`). */
+/** The beat's BPM now, or the next stage's (at this round's answer time) while the STAGE band shows (`next`). */
 export const nextBeat = (state: DuelState, next: boolean) =>
   beatsPerMinute(
-    next ? fuseForStage(state.minigame, state.stage + 1) : state.fuseMs,
+    next
+      ? dealtFuse(state.minigame, state.stage + 1, state.round)
+      : state.fuseMs,
   );
 
 /** The word over Stik's head: POINT! (or COMEBACK), MISS, or LATE when the note got there first. */

@@ -52,7 +52,11 @@ const play = (state: WordbiesState, ...actions: WordbiesAction[]) =>
 
 /** A run just past GO at 0, as the countdown leaves it. */
 const started = () =>
-  play(initialWordbies(null), { type: "countdown" }, { type: "start", at: 0 });
+  play(
+    initialWordbies(null),
+    { type: "countdown", difficulty: "normal", answerBy: "type" },
+    { type: "start", at: 0 },
+  );
 
 /** The run after one beat of the clock at `at`. */
 const beat = (state: WordbiesState, at: number, draw = newDraw()) =>
@@ -69,7 +73,11 @@ describe("beatActions", () => {
   });
 
   it("sends none before GO, while there is no draw", () => {
-    const counting = play(initialWordbies(null), { type: "countdown" });
+    const counting = play(initialWordbies(null), {
+      type: "countdown",
+      difficulty: "normal",
+      answerBy: "type",
+    });
 
     assert.deepEqual(beatActions(counting, 0, pack, null), [
       { type: "clock", at: 0 },

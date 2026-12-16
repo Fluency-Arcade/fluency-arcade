@@ -11,7 +11,11 @@ import {
 } from "@fluency-arcade/core/features/story/storyRounds";
 import { keepOnly } from "@fluency-arcade/core/features/wordbook/wordbookFilter";
 import { answered } from "@fluency-arcade/core/game/answer";
-import { duelReducer, initialDuel } from "@fluency-arcade/core/game/duel";
+import {
+  dealtFuse,
+  duelReducer,
+  initialDuel,
+} from "@fluency-arcade/core/game/duel";
 import {
   type DueCard,
   dueIdsOf,
@@ -353,5 +357,17 @@ export function useDuel(
   /** Listening: the round's word has been said once. */
   const spoken = () => dispatch({ type: "spoken" });
 
-  return { state, fuseLit, settled, start, submit, spoken };
+  // The duel keeps the sample it opened with, but the settings chips can
+  // change on the ready screen: until the first round, it shows the time that
+  // round will have for the settings as they are now (#858), as Dance-off's beat.
+  const waiting =
+    story == null && (state.phase === "idle" || state.phase === "countdown");
+  const shown = waiting
+    ? {
+        ...state,
+        fuseMs: dealtFuse(minigame.id, 1, minigame.sampleRound(pack, opts)),
+      }
+    : state;
+
+  return { state: shown, fuseLit, settled, start, submit, spoken };
 }
