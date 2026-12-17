@@ -34,3 +34,13 @@ describe("language page counts", () => {
     );
   });
 });
+
+describe("language page and share copy", () => {
+  it("describes stages and the player's own hearts, with no rival", () => {
+    assert.equal(
+      t("learn.lead", { counts: "1,035 Spanish words" }),
+      "Play arcade word games with 1,035 Spanish words. Right answers take you up a stage; a wrong one breaks a heart.",
+    );
+    assert.doesNotMatch(JSON.stringify(en.seo), /rival/i);
+  });
+});
