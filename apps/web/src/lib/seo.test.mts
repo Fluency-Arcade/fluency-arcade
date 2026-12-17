@@ -44,7 +44,7 @@ describe("seoCopy", () => {
 
     assert.equal(
       copy.homeTitle,
-      "Pixel Quiz · Vocabulary duels in Korean, Spanish, French, and Japanese",
+      "Pixel Quiz · Arcade vocabulary games in Korean, Spanish, French, and Japanese",
     );
     assert.match(
       copy.descriptions["/"],

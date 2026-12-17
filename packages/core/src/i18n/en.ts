@@ -137,7 +137,7 @@ export const en = {
     button: "PRACTISE MISSED WORDS",
     chooserTitle: "PRACTISE",
     chooserBody:
-      "A duel of only the words you last missed, from every difficulty. It keeps no best score.",
+      "A game of only the words you last missed, from every difficulty. It keeps no best score.",
     waysLabel: "Which words to practise",
     /** A locked way's hint: under {n} missed, practice can't start. */
     tooFew: "Practice needs {n}",
@@ -500,7 +500,7 @@ export const en = {
   coach: {
     guest: "Sign in and I'll keep your stats.",
     signIn: "SIGN IN",
-    welcome: "Play a duel and I'll start your stats.",
+    welcome: "Play a game and I'll start your stats.",
     play: "PLAY",
     missed: "You've missed {word} {n} times this week.",
     missedOnce: "You've missed {word} once this week.",
@@ -1141,7 +1141,7 @@ export const en = {
       "Sign in and every word you answer goes in your Wordbook: the ones you keep missing, and the ones you know best. You can still play as a guest.",
     emptyTitle: "NO WORDS YET",
     emptyBody:
-      "Play a duel and the words you answer show up here: the ones to practise, and the ones you know best.",
+      "Play a game and the words you answer show up here: the ones to practise, and the ones you know best.",
     play: "PLAY",
   },
   /** The Progress page (#596): one pack's charts over a window, opened from the Wordbook's PROGRESS. */
@@ -1342,7 +1342,7 @@ export const en = {
    * every pack's target language from the registry. Never shown on a screen.
    */
   seo: {
-    homeTitle: "{game} · Vocabulary duels in {languages}",
+    homeTitle: "{game} · Arcade vocabulary games in {languages}",
     homeDescription:
       "{game} is free pixel-art vocabulary practice in {languages}. Climb stages; a miss breaks a heart.",
     arcadeDescription:
@@ -1357,8 +1357,8 @@ export const en = {
     termsDescription:
       "The rules for playing {game}: accounts, fair play, and what the free service promises.",
     /** The share card's line under the name. */
-    tagline: "Vocabulary duels in {languages}",
-    cardAlt: "{game}: vocabulary duels in {languages}",
+    tagline: "Arcade vocabulary games in {languages}",
+    cardAlt: "{game}: arcade vocabulary games in {languages}",
   },
 } as const;
 

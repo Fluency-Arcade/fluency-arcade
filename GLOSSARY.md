@@ -6,6 +6,7 @@ Fluency Arcade (`GAME_NAME` in `packages/core/src/config/game.ts`; the repo and 
 
 **Duel**:
 One game from START to game over, made of rounds against a single rival.
+A code word only: players never see it; the game's text says "game" (#913).
 _Avoid_: Match, session
 
 **Ready screen**:
