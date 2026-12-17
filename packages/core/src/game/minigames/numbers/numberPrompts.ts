@@ -66,6 +66,20 @@ export const NUMBER_DIGITS = 4;
 export const OPEN_BOX_DIGITS = 7;
 
 /**
+ * The digits a player typed into the answer boxes, at most `most` of them.
+ * Full-width digits (１５４５, from a Japanese keyboard in hiragana mode)
+ * count as their ASCII ones; commas, spaces and anything else are dropped,
+ * as the colon or slash is drawn, never typed.
+ */
+export const typedDigits = (value: string, most: number): string =>
+  value
+    .replace(/[０-９]/g, (digit) =>
+      String.fromCharCode(digit.charCodeAt(0) - 0xfee0),
+    )
+    .replace(/\D/g, "")
+    .slice(0, most);
+
+/**
  * A sum, a price or a count is typed into one open box, the same size
  * whatever the answer, so it never shows how many digits; a time or a date
  * into four boxes.

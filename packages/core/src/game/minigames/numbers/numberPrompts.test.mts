@@ -23,6 +23,7 @@ import {
   sampleNumberRound,
   shownAnswer,
   startNumberDraw,
+  typedDigits,
 } from "./numberPrompts.ts";
 
 // English, which has no words for sums and no currency: times and dates only.
@@ -584,5 +585,22 @@ describe("startNumberDraw with PICK", () => {
       startNumberDraw(pack, say, { year: 2027 }).next().options,
       undefined,
     );
+  });
+});
+
+describe("typedDigits", () => {
+  it("counts full-width digits (a Japanese keyboard's) as their ASCII ones", () => {
+    assert.equal(typedDigits("１５４５", 4), "1545");
+  });
+
+  it("drops commas, spaces and anything else that is not a digit", () => {
+    assert.equal(typedDigits("１,２3", 7), "123");
+    assert.equal(typedDigits("1 2.3", 7), "123");
+    assert.equal(typedDigits("abc", 4), "");
+  });
+
+  it("keeps only as many digits as the boxes take", () => {
+    assert.equal(typedDigits("12345", 4), "1234");
+    assert.equal(typedDigits("１２３４５６７８", 7), "1234567");
   });
 });

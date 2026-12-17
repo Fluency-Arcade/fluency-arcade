@@ -6,6 +6,7 @@ import {
   NUMBER_SEPARATOR,
   numberKindOf,
   OPEN_BOX_DIGITS,
+  typedDigits,
 } from "@fluency-arcade/core/game/minigames/numbers/numberPrompts";
 import type { NumberKind } from "@fluency-arcade/core/game/types";
 import type { Outcome, Phase, Round } from "@fluency-arcade/core/game/types";
@@ -67,8 +68,7 @@ export function AnswerBoxes({
       return;
     }
 
-    // Only digits go in; the colon or slash is drawn, and commas or spaces typed are dropped.
-    const clean = field.value.replace(/\D/g, "").slice(0, most);
+    const clean = typedDigits(field.value, most);
 
     field.value = clean;
     // Digits always go in at the end, where the outlined box is.
