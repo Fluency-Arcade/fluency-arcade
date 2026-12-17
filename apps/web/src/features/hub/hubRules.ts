@@ -45,8 +45,10 @@ export function gotDown(
 }
 
 /**
- * Not tried yet: the first minigame in `dealable` (the minigames this pack
- * can deal, in the minigame list's order) with no duel in `played`.
+ * Not tried yet: the first game in `dealable` (the ARCADE games this pack
+ * can deal, in the page's order) not in `played`, the games with a duel or
+ * a best score in the pack. A Wordbies run is kept as a Word Strike duel,
+ * so Wordbies counts as played once it has a best.
  */
 export function untried<Id extends string>(
   dealable: readonly Id[],

@@ -114,7 +114,7 @@ describe("hubTip", () => {
   it("suggests a minigame not tried yet", () => {
     assert.deepEqual(
       hubTip({ ...PLAYED, untried: "listening" }, TODAY, NO_NOTES, 0),
-      { kind: "untried", minigameId: "listening" },
+      { kind: "untried", game: "listening" },
     );
   });
 
@@ -172,7 +172,7 @@ describe("hubTip", () => {
 
     assert.equal(new Set(kinds).size, 3);
 
-    const two: HubStats = { ...PLAYED, untried: "gap-guard", best: ALL.best };
+    const two: HubStats = { ...PLAYED, untried: "wordbies", best: ALL.best };
 
     assert.notEqual(kind(two, TODAY, 7), kind(two, TOMORROW, 7));
   });
