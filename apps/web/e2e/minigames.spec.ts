@@ -28,6 +28,7 @@ import { expectSetting, setChip } from "./fixtures/chips";
 import {
   band,
   fastForwardTo,
+  gameOver,
   hearts,
   openGame,
   playToGameOver,
@@ -302,7 +303,14 @@ for (const [kind, random] of [
     ).toBeVisible();
     await expect(page.getByText(en.numbers.void)).toBeVisible();
     await expect(page.getByText(/^IT WAS/)).toBeVisible();
-    await finish(page);
+    await expect(hearts(page, RULES.startHearts - 1)).toBeVisible();
+    await playToGameOver(page, RULES.startHearts - 1);
+    // NO TICKET strikes what was typed under the answer, and says TOO SLOW for the rest (round 68).
+    const missed = gameOver(page).getByRole("listitem");
+
+    await expect(missed.first().locator("s")).toHaveText(/^99\D?99$/);
+    await expect(missed.last()).toContainText(en.tooSlowShort);
+    await startAgain(page);
   });
 }
 
