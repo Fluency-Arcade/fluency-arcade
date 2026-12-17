@@ -5,6 +5,7 @@ import {
 } from "@fluency-arcade/core/features/sound/soundBank";
 import { createAudioPlayer, setAudioModeAsync } from "expo-audio";
 
+import caught from "../../../assets/sounds/caught.wav";
 import click from "../../../assets/sounds/click.wav";
 import close from "../../../assets/sounds/close.wav";
 import comeback from "../../../assets/sounds/comeback.wav";
@@ -15,10 +16,20 @@ import heartBreak from "../../../assets/sounds/heartBreak.wav";
 import lose from "../../../assets/sounds/lose.wav";
 import open from "../../../assets/sounds/open.wav";
 import right from "../../../assets/sounds/right.wav";
+import rumble from "../../../assets/sounds/rumble.wav";
+import slip from "../../../assets/sounds/slip.wav";
 import stageClear from "../../../assets/sounds/stageClear.wav";
+import steeper from "../../../assets/sounds/steeper.wav";
+import streak from "../../../assets/sounds/streak.wav";
 import tick from "../../../assets/sounds/tick.wav";
 import toggle from "../../../assets/sounds/toggle.wav";
+import whoosh from "../../../assets/sounds/whoosh.wav";
 import win from "../../../assets/sounds/win.wav";
+import wordRight1 from "../../../assets/sounds/wordRight1.wav";
+import wordRight2 from "../../../assets/sounds/wordRight2.wav";
+import wordRight3 from "../../../assets/sounds/wordRight3.wav";
+import wordRight4 from "../../../assets/sounds/wordRight4.wav";
+import wordRight5 from "../../../assets/sounds/wordRight5.wav";
 
 /*
  * The app's sound effects and UI sounds (ADR 0016): core's note table,
@@ -38,6 +49,17 @@ const FILES: Record<SoundName, number> = {
   win,
   lose,
   dailyDone,
+  whoosh,
+  wordRight1,
+  wordRight2,
+  wordRight3,
+  wordRight4,
+  wordRight5,
+  slip,
+  streak,
+  steeper,
+  rumble,
+  caught,
   click,
   toggle,
   open,

@@ -121,6 +121,22 @@ export const runChase = (
 ): Avalanche =>
   avalancheAt(race, avalanchePace(race.bestAtStart, difficulty), at);
 
+/**
+ * The lead meter's lit pips (#940): Stik's lead in words, rounded up, so the
+ * last pip goes out as the wave reaches him. The tiny allowance keeps a lead
+ * of exactly two words at two pips despite floating-point error.
+ */
+export const leadPips = (chase: Pick<Avalanche, "lead">): number =>
+  Math.max(0, Math.ceil(chase.lead * AVALANCHE.maxLead - 1e-9));
+
+/** The snow is close: `AVALANCHE.dangerPips` words behind or fewer, and it hasn't caught him yet. */
+export const inDanger = (chase: Pick<Avalanche, "lead" | "caughtAt">) =>
+  chase.caughtAt == null && leadPips(chase) <= AVALANCHE.dangerPips;
+
+/** The words typed right in a row up to the last one finished; 0 after a wrong one. */
+export const streakOf = (done: readonly { right: boolean }[]): number =>
+  done.length - 1 - done.findLastIndex((d) => !d.right);
+
 /** Stik's pose on the sledge, a tag of the sprite sheet. */
 export type SledPose = "ride" | "cheer" | "stumble" | "tumble" | "dusted";
 
