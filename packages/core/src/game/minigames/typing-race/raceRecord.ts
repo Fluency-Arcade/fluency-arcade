@@ -25,7 +25,7 @@ export function raceRecord(
     minigameId: "typing-race" as const,
     direction: null,
     mode: "solo" as const,
-    score: raceScore(state).wpm,
+    score: raceScore(state, endedAt).wpm,
     stageReached: 1,
     durationMs,
     rounds: raceRounds(state)

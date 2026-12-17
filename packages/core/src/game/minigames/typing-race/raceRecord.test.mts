@@ -106,6 +106,8 @@ describe("the run in word history", () => {
     const caught = run(state, { type: "stop", at: 91_000 });
 
     assert.equal(raceRecord("id", "ko-en", state, 76_000).durationMs, 75_000);
+    // Left mid-run: one word right in 0:30 is 2 WPM.
+    assert.equal(raceRecord("id", "ko-en", state, 31_000).score, 2);
     assert.equal(raceRecord("id", "ko-en", caught, 999_999).durationMs, 90_000);
   });
 });
