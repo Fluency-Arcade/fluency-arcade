@@ -1,6 +1,7 @@
 import {
   type DailyStatus,
-  timeUntilNextDay,
+  timeLeftInDay,
+  utcDay,
   weekStrip,
 } from "@fluency-arcade/core/features/daily/daily";
 import { useFormatter, useTranslations } from "next-intl";
@@ -32,7 +33,7 @@ function WeekStrip({ status }: { status: DailyStatus }) {
   return (
     <span className={styles.week} aria-hidden="true">
       {strip.map((day, i) => (
-        <span key={i} className={`${styles.weekDay} ${styles[day]}`}>
+        <span key={i} className={`${styles.weekDay} ${styles[day] ?? ""}`}>
           <i className={styles.weekSquare} />
           {format.dateTime(new Date(monday + i * DAY_MS), {
             weekday: "narrow",
@@ -69,10 +70,13 @@ function StreakCard({ status }: { status: DailyStatus }) {
 export function DailyStreak({ load }: { load: DailyLoad | undefined }) {
   const t = useTranslations();
   // DAILY DONE only renders in the browser after a run, so the server's time is never read.
-  const left = timeUntilNextDay(new Date(useClock(0)));
+  const now = new Date(useClock(0));
 
   const status = load?.status;
   const dayChanged = status != null && !status.doneToday;
+  // Counted to the end of the run's day; once it's over, the next daily is open and the line hides.
+  const left = timeLeftInDay(status?.day ?? utcDay(now), now);
+  const noCountdown = dayChanged || left === null;
 
   return (
     <div className={styles.streak}>
@@ -95,10 +99,10 @@ export function DailyStreak({ load }: { load: DailyLoad | undefined }) {
         <StreakCard status={status} />
       )}
       <p
-        className={`${styles.next} ${dayChanged ? styles.hidden : ""}`}
-        aria-hidden={dayChanged || undefined}
+        className={`${styles.next} ${noCountdown ? styles.hidden : ""}`}
+        aria-hidden={noCountdown || undefined}
       >
-        {t("daily.nextIn", left)}
+        {left && t("daily.nextIn", left)}
       </p>
     </div>
   );

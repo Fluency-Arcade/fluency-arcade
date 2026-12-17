@@ -69,12 +69,21 @@ export function weekStrip(day: string, streak: number): WeekDay[] {
   });
 }
 
-/** Hours and whole minutes, rounded up, until the next UTC midnight: DAILY DONE's NEXT DAILY IN. */
-export function timeUntilNextDay(now: Date): {
-  hours: number;
-  minutes: number;
-} {
-  const minutes = Math.ceil(msUntilNextDay(now) / 60_000);
+/**
+ * Hours and whole minutes, rounded up, left in the UTC `day`: DAILY DONE's
+ * NEXT DAILY IN. Null once that day is over and the next daily is open.
+ */
+export function timeLeftInDay(
+  day: string,
+  now: Date,
+): { hours: number; minutes: number } | null {
+  const ms = Date.parse(`${day}T00:00:00Z`) + DAY_MS - now.getTime();
+
+  if (ms <= 0) {
+    return null;
+  }
+
+  const minutes = Math.ceil(ms / 60_000);
 
   return { hours: Math.floor(minutes / 60), minutes: minutes % 60 };
 }

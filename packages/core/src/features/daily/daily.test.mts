@@ -26,7 +26,7 @@ import {
   secondsUntilNextDay,
   shownStreak,
   streakAfter,
-  timeUntilNextDay,
+  timeLeftInDay,
   utcDay,
   weekStrip,
 } from "./daily.ts";
@@ -536,15 +536,18 @@ describe("weekStrip", () => {
   });
 });
 
-describe("timeUntilNextDay", () => {
-  it("gives the hours and minutes left until the next UTC midnight, rounded up", () => {
-    assert.deepEqual(timeUntilNextDay(new Date("2026-12-17T17:17:30Z")), {
-      hours: 6,
-      minutes: 43,
-    });
-    assert.deepEqual(timeUntilNextDay(new Date("2026-12-17T23:59:59Z")), {
-      hours: 0,
-      minutes: 1,
-    });
+describe("timeLeftInDay", () => {
+  it("counts down to the end of the given UTC day, rounded up", () => {
+    assert.deepEqual(
+      timeLeftInDay("2026-12-17", new Date("2026-12-17T17:17:30Z")),
+      { hours: 6, minutes: 43 },
+    );
+  });
+
+  it("is null once the day is over", () => {
+    assert.equal(
+      timeLeftInDay("2026-12-17", new Date("2026-12-18T00:00:00Z")),
+      null,
+    );
   });
 });
