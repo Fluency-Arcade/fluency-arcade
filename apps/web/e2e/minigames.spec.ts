@@ -313,7 +313,6 @@ test("Ticket office: a date typed month then day is PAID", async ({ page }) => {
   await boxes.press("Enter");
   await expect(band(page, en.numbers.right)).toBeVisible();
   await expect(page.getByText(en.numbers.paid)).toBeVisible();
-  await finish(page);
 });
 
 test("Ticket office: a traveller served, the next out of patience, then NO TICKET at game over", async ({
