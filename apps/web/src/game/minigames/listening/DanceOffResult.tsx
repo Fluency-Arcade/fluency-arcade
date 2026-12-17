@@ -1,3 +1,4 @@
+import { padScore } from "@fluency-arcade/core/game/duel";
 import {
   beatsPerMinute,
   bestCombo,
@@ -17,7 +18,10 @@ export function DanceOffResult({ state }: ArcadeResultProps) {
   return (
     <span className={d.result}>
       <span>
-        {t("danceOff.result", { score: state.score, stage: state.stage })}
+        {t("danceOff.result", {
+          score: padScore(state.score),
+          stage: state.stage,
+        })}
         {state.newBest && <span className={go.newBest}>{t("newBest")}</span>}
       </span>
       <span>
