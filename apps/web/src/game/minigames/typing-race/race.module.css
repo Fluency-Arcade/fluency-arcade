@@ -257,18 +257,6 @@
 }
 
 /* The HUD's clock, at the step's size. */
-.stepClock {
-  gap: calc(4px * var(--s));
-}
-
-.stepClock .clock {
-  width: calc(14px * var(--s));
-  height: calc(14px * var(--s));
-}
-
-.stepClock .value {
-  font-size: calc(19px * var(--s));
-}
 
 /* ---------- Sizes ---------- */
 

@@ -306,6 +306,13 @@ export const en = {
     /** The band at a checkpoint, every 20 seconds of the run. */
     steeper: "STEEPER!",
     checkpoint: "CHECKPOINT {n} · THE SNOW SPEEDS UP",
+    /** Avalanche run's lead meter (#940): a pip for each word Stik is ahead of the snow. */
+    lead: "LEAD",
+    leadAria: "Lead {n} of {max} words",
+    /** Over Stik for each word typed right. */
+    plusOne: "+1",
+    /** The chip for 5, 10… words typed right in a row. */
+    streak: "×{n} STREAK",
   },
   matchBoardLabel: "Tiles to pair",
   inputLabel: "Your answer",
