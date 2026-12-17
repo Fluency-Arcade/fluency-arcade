@@ -95,7 +95,7 @@
 .count {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: calc(6px * var(--s));
 }
 
 .countNumber {
@@ -109,6 +109,14 @@
   font-weight: 700;
   color: var(--muted);
   letter-spacing: 2px;
+}
+
+/* The streak card and the countdown; the strip's colours: the flame's orange, and the week's days still to come in darker golds. */
+.streak {
+  --day-lit: #ff8a3d;
+  --day-later: #ffe27a;
+  --day-later-edge: #c9a21c;
+  --day-later-ink: #a9861a;
 }
 
 /* The streak card keeps one size in every state, so nothing moves when the streak loads or during its motion. */
@@ -233,7 +241,7 @@
 .weekDay {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: calc(4px * var(--s));
   align-items: center;
   font-size: calc(10px * var(--s));
   font-weight: 700;
@@ -244,13 +252,13 @@
   place-items: center;
   width: calc(18px * var(--s));
   height: calc(18px * var(--s));
-  background: #fff6cf;
+  background: var(--accent-pale);
   border: 3px solid var(--ink);
 }
 
 .lit .weekSquare,
 .now .weekSquare {
-  background: #ff8a3d;
+  background: var(--day-lit);
 }
 
 /* Today: ringed in white, with a white core, once the flame and DAY n are in. */
@@ -268,18 +276,18 @@
 
 @keyframes todayLights {
   from {
-    background: #fff6cf;
+    background: var(--accent-pale);
     box-shadow: none;
   }
 }
 
 .later {
-  color: #a9861a;
+  color: var(--day-later-ink);
 }
 
 .later .weekSquare {
-  background: #ffe27a;
-  border-color: #c9a21c;
+  background: var(--day-later);
+  border-color: var(--day-later-edge);
 }
 
 .next {
@@ -307,8 +315,8 @@
 }
 
 .tile.perfectTile {
-  width: 28px;
-  height: 28px;
+  width: calc(28px * var(--s));
+  height: calc(28px * var(--s));
 }
 
 .heading {
