@@ -1,7 +1,7 @@
 "use client";
 
 import { missedIds } from "@fluency-arcade/core/features/coach/gameOverTip";
-import { type DuelState, missesOf } from "@fluency-arcade/core/game/duel";
+import { missesOf } from "@fluency-arcade/core/game/duel";
 import { modeName } from "@fluency-arcade/core/game/modeName";
 import type {
   Difficulty,
@@ -15,7 +15,6 @@ import type { ReactNode } from "react";
 
 import type { Account } from "@/features/account/useAccount";
 import { useArcadeOptions } from "@/features/arcade/answerSettings";
-import { stikReaction } from "@/features/coach/stik";
 import { usePrefetchGameOverReads } from "@/features/coach/usePrefetchGameOverReads";
 import { DailyQuizBar } from "@/features/daily/DailyQuizBar";
 import { useDailyStatus } from "@/features/daily/useDailyStatus";
@@ -110,13 +109,11 @@ export function Duel({
           aria-hidden="true"
         />
       )}
-      <ModeBar
-        daily={daily}
-        state={state}
-        fuseLit={fuseLit}
-        arcade={arcade != null}
-        onMenu={onMenu}
-      />
+      {daily ? (
+        <DailyQuizBar state={state} onMenu={onMenu} />
+      ) : (
+        <DuelModeBar onMenu={onMenu} />
+      )}
       {/* The two jolts are alike; taking turns on each miss replays it back to back, in every mode (a daily challenge breaks no heart of yours). */}
       <div
         className={`${styles.board} ${lost ? (missesOf(state.rounds).length % 2 ? styles.boardJolt : styles.boardJoltAgain) : ""}`}
@@ -144,30 +141,5 @@ export function Duel({
       </div>
       <KeyboardTip language={tip.language} onDone={tip.close} />
     </main>
-  );
-}
-
-/** The bar over the board: the daily quiz's own (board Dl60A*, no Stik), or the duel's with Stik (an arcade game's Stik is in its scene). */
-function ModeBar({
-  daily,
-  state,
-  fuseLit,
-  arcade,
-  onMenu,
-}: {
-  daily: DailyRun | null;
-  state: DuelState;
-  fuseLit: number;
-  arcade: boolean;
-  onMenu: () => void;
-}) {
-  return daily ? (
-    <DailyQuizBar state={state} onMenu={onMenu} />
-  ) : (
-    <DuelModeBar
-      state={state}
-      stik={arcade ? null : stikReaction(state, fuseLit)}
-      onMenu={onMenu}
-    />
   );
 }

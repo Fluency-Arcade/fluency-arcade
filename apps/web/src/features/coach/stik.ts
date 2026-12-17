@@ -1,6 +1,6 @@
 /**
- * How Stik, the joystick character on the board's top edge, reacts to a solo
- * duel's moments. Pure, so Stik follows the reducer's state and adds no game
+ * How Stik, the joystick character, reacts to a game's moments, in a game's
+ * scene (Ticket office's platform). Pure, so Stik follows the reducer's state and adds no game
  * state or timers of its own.
  */
 import { FUSE_TICK_FROM, RULES } from "@fluency-arcade/core/config/game";
@@ -28,7 +28,7 @@ export interface StikReaction {
 }
 
 /**
- * Stik's pose for this moment of a solo duel or the daily (#108): a wave at
+ * Stik's pose for this moment of a game (#108): a wave at
  * the countdown, a reaction held for each outcome's feedback band, a look
  * around while the round's fuse is low (`fuseLit` segments left), idle otherwise.
  */

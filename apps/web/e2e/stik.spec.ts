@@ -5,16 +5,12 @@ import type { Page } from "@playwright/test";
 import { expect } from "@playwright/test";
 
 import * as schema from "../src/server/schema";
-import { targetFor } from "./fixtures/answers";
-import { band, prompt } from "./fixtures/duel";
 import { PACK, test } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";
-import { startPractice } from "./fixtures/practice";
 import { test as signedIn, testDb } from "./fixtures/signedIn";
 
 /**
- * A click on Stik plays a random reaction (#626), and in a duel leaves the
- * answer box with focus and gives way to the game's reactions.
+ * A click on Stik plays a random reaction (#626).
  */
 
 /**
@@ -23,9 +19,6 @@ import { test as signedIn, testDb } from "./fixtures/signedIn";
  */
 const stik = (page: Page) =>
   page.locator("[data-pose]").filter({ visible: true });
-
-/** A tap's reaction: any pose but idle and wait. */
-const REACTION = /^(wave|cheer|right|shrug|dizzy|miss)$/;
 
 test("a click on the hub's Stik plays a reaction, a new one each time", async ({
   page,
@@ -47,30 +40,14 @@ test("a click on the hub's Stik plays a reaction, a new one each time", async ({
   await expect(hubStik).toHaveAttribute("data-pose", "dizzy");
 });
 
-signedIn(
-  "a click on Stik mid-duel keeps the answer box's focus, and a right answer's reaction replaces his",
-  async ({ page, signedIn: player }) => {
-    const input = page.getByRole("textbox", { name: en.inputLabel });
-
-    await startPractice(page, player.id, "word-strike");
-    await expect(input).toBeEnabled();
-    await expect(input).toBeFocused();
-    const answer = targetFor(await prompt(page).innerText());
-
-    await input.pressSequentially(answer.slice(0, 1));
-    await stik(page).click();
-    await expect(stik(page)).toHaveAttribute("data-pose", REACTION);
-    await expect(input).toBeFocused();
-
-    // Typed straight on, without clicking back into the box.
-    await page.keyboard.type(answer.slice(1));
-    await expect(input).toHaveValue(answer);
-    await page.keyboard.press("Enter");
-    // A practice duel's items were all missed: a right answer is a comeback.
-    await expect(band(page, en.comeback)).toBeVisible();
-    await expect(stik(page)).toHaveAttribute("data-pose", "right");
-  },
-);
+test("a game screen's bar has no Stik: BACK and the sound button only (#924)", async ({
+  page,
+}) => {
+  await page.goto("/arcade/word-strike");
+  await expect(page.getByRole("button", { name: en.start })).toBeVisible();
+  // Word Strike has no scene, so the bar was its only Stik.
+  await expect(stik(page)).toHaveCount(0);
+});
 
 /**
  * An account in PACK that has played every ARCADE minigame (so no "not
