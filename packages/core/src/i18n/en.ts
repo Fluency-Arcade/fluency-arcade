@@ -662,7 +662,7 @@ export const en = {
     /** The top bar's SIGN IN from tablet up, and the guest menu's SIGN IN row on a phone. */
     signInAria: "Sign in",
     /** A guest's top bar corner on a phone: one button opening SOUND, LANGUAGE and SIGN IN. */
-    guestMenuAria: "Menu: sound and sign in",
+    guestMenuAria: "Menu: sound, language and sign in",
     panelTitle: "SIGN IN",
     panelBody:
       "Keep your best scores and word history on any device. You don't need an account to play.",
