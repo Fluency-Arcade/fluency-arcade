@@ -2,8 +2,8 @@
  * Unit tests for the ARCADE page's games and each game's own settings
  * (#823): their keys, following the shared value until a game has its
  * own, stepping a chip, an account's best per game, and a spoken game's
- * card dimmed when no voice speaks the language, and the games a pack can
- * deal.
+ * card dimmed when no voice speaks the language, and the minigames a pack
+ * can deal.
  *
  *   pnpm test
  */
@@ -15,7 +15,7 @@ import { loadPack } from "../../packs/index.ts";
 import {
   ARCADE_GAMES,
   arcadeBest,
-  arcadeGamesDealt,
+  arcadeMinigamesDealt,
   gameSettingKey,
   nextStep,
   ownOrShared,
@@ -108,16 +108,20 @@ describe("voiceless", () => {
   });
 });
 
-describe("arcadeGamesDealt", () => {
-  it("lists every ARCADE game, in its order, for a pack with words", async () => {
+describe("arcadeMinigamesDealt", () => {
+  it("lists the ARCADE minigames, in its order, without Wordbies", async () => {
     const pack = await loadPack("es-en");
 
-    assert.deepEqual(arcadeGamesDealt(pack), ARCADE_GAMES);
+    assert.deepEqual(arcadeMinigamesDealt(pack), [
+      "typing-race",
+      "listening",
+      "numbers",
+    ]);
   });
 
   it("leaves out the games that ask words for a pack without any", async () => {
     const pack = { ...(await loadPack("es-en")), words: [] };
 
-    assert.deepEqual(arcadeGamesDealt(pack), ["numbers"]);
+    assert.deepEqual(arcadeMinigamesDealt(pack), ["numbers"]);
   });
 });

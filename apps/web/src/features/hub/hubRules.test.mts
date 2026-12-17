@@ -1,6 +1,6 @@
 /**
  * Unit tests for the rules behind Stik's hub tips: which word the player has
- * got down, which ARCADE game they haven't tried, which direction is weaker and
+ * got down, which ARCADE minigame they haven't tried, which direction is weaker and
  * which word is slow.
  *
  *   pnpm test
@@ -63,23 +63,16 @@ describe("gotDown", () => {
 });
 
 describe("untried", () => {
-  const dealable = ["wordbies", "typing-race", "listening", "numbers"];
+  const dealable = ["typing-race", "listening", "numbers"];
 
-  it("names the first game in the list never played in this pack", () => {
+  it("names the first ARCADE minigame never played in this pack", () => {
     assert.equal(
-      untried(dealable, new Set(["wordbies", "typing-race"])),
+      untried(dealable, new Set(["word-strike", "typing-race"])),
       "listening",
     );
   });
 
-  it("names Wordbies when only its Word Strike duels were played, with no best", () => {
-    assert.equal(
-      untried(dealable, new Set(["word-strike", "gap-guard"])),
-      "wordbies",
-    );
-  });
-
-  it("has nothing to say once every game the pack deals was played", () => {
+  it("has nothing to say once every one the pack deals was played", () => {
     assert.equal(untried(dealable, new Set(dealable)), null);
   });
 });

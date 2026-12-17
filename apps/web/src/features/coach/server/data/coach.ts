@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 
 import { COACH } from "@fluency-arcade/core/config/game";
-import { arcadeGamesDealt } from "@fluency-arcade/core/features/arcade/arcadeGames";
+import { arcadeMinigamesDealt } from "@fluency-arcade/core/features/arcade/arcadeGames";
 import { utcDay } from "@fluency-arcade/core/features/daily/daily";
 import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
 import { loadPack } from "@fluency-arcade/core/packs/index";
@@ -156,14 +156,14 @@ function speedRows(userId: string, packId: string) {
     .groupBy(roundResult.itemId);
 }
 
-/** The ARCADE games this pack can deal, in the page's order. */
+/** The ARCADE minigames this pack can deal, in the page's order. */
 const dealable = async (packId: string) =>
-  arcadeGamesDealt(await loadPack(packId));
+  arcadeMinigamesDealt(await loadPack(packId));
 
 /** The signed-in account's stats in one pack that the hub coach reads. */
 async function hubStats(userId: string, packId: string): Promise<HubStats> {
   const db = getDb();
-  const [played, missed, streak, best, bested, streaks, tally, speeds, games] =
+  const [played, missed, streak, best, streaks, tally, speeds, games] =
     await Promise.all([
       db
         .selectDistinct({ minigameId: duel.minigameId })
@@ -195,10 +195,6 @@ async function hubStats(userId: string, packId: string): Promise<HubStats> {
         .where(and(eq(bestScore.userId, userId), eq(bestScore.packId, packId)))
         .orderBy(desc(bestScore.score))
         .limit(1),
-      db
-        .select({ minigameId: bestScore.minigameId })
-        .from(bestScore)
-        .where(and(eq(bestScore.userId, userId), eq(bestScore.packId, packId))),
       streakRows(userId, packId),
       directionTally(userId, packId),
       speedRows(userId, packId),
@@ -211,10 +207,7 @@ async function hubStats(userId: string, packId: string): Promise<HubStats> {
     streak: streak.at(0) ?? null,
     best: best.at(0) ?? null,
     gotDown: gotDown(streaks, new Date()),
-    untried: untried(
-      games,
-      new Set([...played, ...bested].map((p) => p.minigameId)),
-    ),
+    untried: untried(games, new Set(played.map((p) => p.minigameId))),
     weakerDirection: weakerDirection(tally),
     slow: slowWord(speeds),
   };

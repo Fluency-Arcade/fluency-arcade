@@ -136,7 +136,7 @@ function lineWith(
         pose: "wave",
         text: [
           t("coach.untried", {
-            game: modeName(t, tip.game),
+            game: modeName(t, tip.minigameId),
           }),
         ],
       };

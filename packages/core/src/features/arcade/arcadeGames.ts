@@ -20,12 +20,12 @@ export const ARCADE_GAMES = [
 export type ArcadeGame = (typeof ARCADE_GAMES)[number];
 
 /**
- * The ARCADE games a pack can deal, in the page's order. Wordbies asks
- * Word Strike's words, so it needs what Word Strike does.
+ * The minigames on the ARCADE page a pack can deal, in the page's order:
+ * Wordbies left out, as its runs are kept as Word Strike duels.
  */
-export const arcadeGamesDealt = (pack: LanguagePack): ArcadeGame[] =>
-  ARCADE_GAMES.filter((game) =>
-    HAS_CONTENT[game === WORDBIES_ID ? "word-strike" : game](pack),
+export const arcadeMinigamesDealt = (pack: LanguagePack): MinigameId[] =>
+  ARCADE_GAMES.filter((game) => game !== WORDBIES_ID).filter((game) =>
+    HAS_CONTENT[game](pack),
   );
 
 /**

@@ -68,7 +68,7 @@ function tipAction(
     case "streak":
       return link("/daily", t("coach.playDaily"));
     case "untried":
-      return link(gameHref(tip.game), t("coach.tryIt"));
+      return link(gameHref(tip.minigameId), t("coach.tryIt"));
     // Word Strike with the weaker direction chosen, as the player's own setting.
     case "direction":
       return link(gameHref("word-strike"), t("coach.play"), () => {
