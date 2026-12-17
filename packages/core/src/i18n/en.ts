@@ -470,6 +470,16 @@ export const en = {
     count: "{n}/{total}",
     /** The streak's day: at the end beside the flame, and the hub's DAILY badge (#823). */
     day: "DAY {n}",
+    /** DAILY DONE's label under the count, and under it for all five right. */
+    right: "RIGHT",
+    perfect: "PERFECT!",
+    /** The streak card offline, when the streak can't load (round 69). */
+    dayNone: "DAY –",
+    offline: "OFFLINE · NO STREAK THIS TIME",
+    /** Under the streak card: the time left until the next UTC day's daily. */
+    nextIn: "NEXT DAILY IN {hours}H {minutes}M",
+    /** In TO REVIEW's place when every item was right. */
+    allRight: "ALL {n} RIGHT · NOTHING TO REVIEW",
     /** A run that asked every item but ended after the day changed. */
     dayChanged:
       "The day changed before you finished, so this run didn't count.",

@@ -44,6 +44,50 @@ export function secondsUntilNextDay(now: Date): number {
   return Math.ceil(msUntilNextDay(now) / 1000);
 }
 
+/** A day on DAILY DONE's seven-day strip: in the streak, today, still to come, or not played. */
+export type WeekDay = "lit" | "now" | "later" | "off";
+
+/**
+ * DAILY DONE's seven-day strip, Monday first, for a streak that counts
+ * `day` (UTC): today, the streak's earlier days this week lit, the days
+ * after today still to come.
+ */
+export function weekStrip(day: string, streak: number): WeekDay[] {
+  // getUTCDay counts from Sunday; the strip starts on Monday.
+  const today = (new Date(`${day}T00:00:00Z`).getUTCDay() + 6) % 7;
+
+  return Array.from({ length: 7 }, (_, i) => {
+    if (i === today) {
+      return "now";
+    }
+
+    if (i > today) {
+      return "later";
+    }
+
+    return today - i < streak ? "lit" : "off";
+  });
+}
+
+/**
+ * Hours and whole minutes, rounded up, left in the UTC `day`: DAILY DONE's
+ * NEXT DAILY IN. Null once that day is over and the next daily is open.
+ */
+export function timeLeftInDay(
+  day: string,
+  now: Date,
+): { hours: number; minutes: number } | null {
+  const ms = Date.parse(`${day}T00:00:00Z`) + DAY_MS - now.getTime();
+
+  if (ms <= 0) {
+    return null;
+  }
+
+  const minutes = Math.ceil(ms / 60_000);
+
+  return { hours: Math.floor(minutes / 60), minutes: minutes % 60 };
+}
+
 /**
  * The number of the daily item on screen, 1 to the set's size: the one
  * being asked, or the one just answered while its band shows and at the end.

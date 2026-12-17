@@ -117,6 +117,10 @@ test("the daily, learned then played to the end through misses, is kept for the 
     }),
   ).toBeVisible();
   await expect(done).toContainText(t("daily.day", { n: 1 }));
+  // The streak card's countdown to the next UTC day (round 69).
+  await expect(done).toContainText(
+    new RegExp(en.daily.nextIn.replace(/\{\w+\}/g, "\\d+")),
+  );
   await expect(done.getByRole("listitem")).toHaveCount(3);
   // STUDY MISSED (#925): study mode's MISSED deck on the three items missed.
   await expect(

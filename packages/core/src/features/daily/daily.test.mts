@@ -26,7 +26,9 @@ import {
   secondsUntilNextDay,
   shownStreak,
   streakAfter,
+  timeLeftInDay,
   utcDay,
+  weekStrip,
 } from "./daily.ts";
 import { dailyItems, dailyRound } from "./dailySet.ts";
 
@@ -503,5 +505,49 @@ describe("clockAhead", () => {
   it("is 0 without a date it can read: the device's clock stands", () => {
     assert.equal(clockAhead(null, device), 0);
     assert.equal(clockAhead("soon", device), 0);
+  });
+});
+
+describe("weekStrip", () => {
+  it("lights the streak's days this week up to today, Monday first", () => {
+    // 2026-12-17 is a Thursday.
+    assert.deepEqual(weekStrip("2026-12-17", 4), [
+      "lit",
+      "lit",
+      "lit",
+      "now",
+      "later",
+      "later",
+      "later",
+    ]);
+  });
+
+  it("leaves the days before a short streak unlit, with Sunday last", () => {
+    // 2026-12-20 is a Sunday.
+    assert.deepEqual(weekStrip("2026-12-20", 2), [
+      "off",
+      "off",
+      "off",
+      "off",
+      "off",
+      "lit",
+      "now",
+    ]);
+  });
+});
+
+describe("timeLeftInDay", () => {
+  it("counts down to the end of the given UTC day, rounded up", () => {
+    assert.deepEqual(
+      timeLeftInDay("2026-12-17", new Date("2026-12-17T17:17:30Z")),
+      { hours: 6, minutes: 43 },
+    );
+  });
+
+  it("is null once the day is over", () => {
+    assert.equal(
+      timeLeftInDay("2026-12-17", new Date("2026-12-18T00:00:00Z")),
+      null,
+    );
   });
 });
