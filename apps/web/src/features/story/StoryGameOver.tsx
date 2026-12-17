@@ -93,6 +93,15 @@ export function StoryGameOver({
   );
 }
 
+/**
+ * Focus moves to the next action at game over (docs/standards.md section 6).
+ * A callback ref, since React's `autoFocus` skips an `<a>`; defined once here
+ * so a re-render doesn't pull focus back.
+ */
+function focusOnMount(el: HTMLAnchorElement | null) {
+  el?.focus();
+}
+
 /** Cleared: NEXT SCENE (when there is one) and PLAY AGAIN; lost: START and SCENE. */
 function OverActions({
   cleared,
@@ -112,6 +121,7 @@ function OverActions({
     <div className={o.actions}>
       {next && (
         <Link
+          ref={focusOnMount}
           href={`/story/${nextSceneId}`}
           className={buttonClass(`${game.goldButton} ${o.action}`, "primary")}
         >
