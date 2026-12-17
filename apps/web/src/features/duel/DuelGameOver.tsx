@@ -1,3 +1,4 @@
+import { missedStudyIds } from "@fluency-arcade/core/features/study/studySets";
 import { type DuelState, missesOf } from "@fluency-arcade/core/game/duel";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import type { ReactNode } from "react";
@@ -37,9 +38,21 @@ export function DuelGameOver({
   /** An arcade game's own list in place of the rounds lost (`Minigame.arcade.review`). */
   review?: ReactNode;
 }) {
+  const missedIds = missedStudyIds(
+    pack,
+    missesOf(state.rounds).map((m) => m.round.itemId),
+  );
+
   // A daily challenge always ends on DAILY DONE, drawn without Stik's row (round 46, R46BDesk).
   if (daily) {
-    return <DailyDone state={state} load={dailyLoad} onBack={onMenu} />;
+    return (
+      <DailyDone
+        state={state}
+        load={dailyLoad}
+        missed={{ itemIds: missedIds, from: "daily" }}
+        onBack={onMenu}
+      />
+    );
   }
 
   return (
@@ -49,6 +62,8 @@ export function DuelGameOver({
       onStart={onStart}
       result={result}
       review={review}
+      // Ticket office's numbers aren't pack words: its runs have none to study.
+      missed={{ itemIds: missedIds, from: state.minigame }}
       nudge={
         // A practice duel deals only missed items, at no difficulty.
         !state.practice && (

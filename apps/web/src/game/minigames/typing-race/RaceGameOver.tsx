@@ -1,3 +1,4 @@
+import { missedStudyIds } from "@fluency-arcade/core/features/study/studySets";
 import {
   raceScore,
   type RaceState,
@@ -71,16 +72,7 @@ export function RaceGameOver({
             newBest={state.newBest}
           />
         }
-        detail={
-          <span className={r.overWords}>
-            {finished === 1
-              ? t("race.oneWord")
-              : t("race.words", { n: finished })}
-            {state.best != null &&
-              !state.newBest &&
-              ` · ${t("race.best", { n: state.best })}`}
-          </span>
-        }
+        detail={<RaceWords finished={finished} state={state} />}
         nudge={
           <LevelNudge
             game="typing-race"
@@ -103,8 +95,35 @@ export function RaceGameOver({
           />
         }
         review={misses.length > 0 && <RaceReview misses={misses} pack={pack} />}
+        missed={{
+          itemIds: missedStudyIds(
+            pack,
+            misses.map((m) => m.piece.itemId),
+          ),
+          from: "typing-race",
+        }}
       />
     </>
+  );
+}
+
+/** Under the result: the words typed, and the account's best unless this run beat it. */
+function RaceWords({
+  finished,
+  state,
+}: {
+  finished: number;
+  state: Pick<RaceState, "best" | "newBest">;
+}) {
+  const t = useTranslations();
+
+  return (
+    <span className={r.overWords}>
+      {finished === 1 ? t("race.oneWord") : t("race.words", { n: finished })}
+      {state.best != null &&
+        !state.newBest &&
+        ` · ${t("race.best", { n: state.best })}`}
+    </span>
   );
 }
 
