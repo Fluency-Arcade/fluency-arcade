@@ -1,3 +1,4 @@
+import { missedStudyIds } from "@fluency-arcade/core/features/study/studySets";
 import {
   clockText,
   raceScore,
@@ -67,16 +68,7 @@ export function RaceGameOver({
           <RaceResult wpm={wpm} accuracy={accuracy} newBest={state.newBest} />
         }
         detail={
-          <span className={r.overWords}>
-            {t("race.lasted", { time: clockText(seconds) })}
-            {" · "}
-            {finished === 1
-              ? t("race.oneWord")
-              : t("race.words", { n: finished })}
-            {state.best != null &&
-              !state.newBest &&
-              ` · ${t("race.best", { n: state.best })}`}
-          </span>
+          <RaceWords seconds={seconds} finished={finished} state={state} />
         }
         nudge={
           <LevelNudge
@@ -100,8 +92,39 @@ export function RaceGameOver({
           />
         }
         review={misses.length > 0 && <RaceReview misses={misses} pack={pack} />}
+        missed={{
+          itemIds: missedStudyIds(
+            pack,
+            misses.map((m) => m.piece.itemId),
+          ),
+          from: "typing-race",
+        }}
       />
     </>
+  );
+}
+
+/** Under the result: how long the run lasted, the words typed, and the account's best unless this run beat it. */
+function RaceWords({
+  seconds,
+  finished,
+  state,
+}: {
+  seconds: number;
+  finished: number;
+  state: Pick<RaceState, "best" | "newBest">;
+}) {
+  const t = useTranslations();
+
+  return (
+    <span className={r.overWords}>
+      {t("race.lasted", { time: clockText(seconds) })}
+      {" · "}
+      {finished === 1 ? t("race.oneWord") : t("race.words", { n: finished })}
+      {state.best != null &&
+        !state.newBest &&
+        ` · ${t("race.best", { n: state.best })}`}
+    </span>
   );
 }
 

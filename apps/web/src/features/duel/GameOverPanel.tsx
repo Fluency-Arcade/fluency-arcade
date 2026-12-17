@@ -4,6 +4,8 @@ import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
 import { Button } from "../../components/ui/Button";
+import type { MissedSet } from "../study/missedLink";
+import { StudyMissedLink } from "../study/StudyMissedLink";
 import { ReviewList } from "./ReviewList";
 
 import game from "./game.module.css";
@@ -43,8 +45,9 @@ function GameOverPhrase({ pack }: { pack: PackShell }) {
 
 /**
  * A solo duel's game over, in the board's place (design canvas, review option
- * 1): the score and play again, Stik's tip, then every round lost as one
- * list to review (or the game's own list, `review`).
+ * 1): the score and play again with STUDY MISSED under it, Stik's tip,
+ * then every round lost as one list to review (or the game's own list,
+ * `review`).
  */
 export function GameOverPanel({
   state,
@@ -56,6 +59,7 @@ export function GameOverPanel({
   title,
   detail,
   review,
+  missed,
 }: {
   state: PanelGame;
   pack: PackShell;
@@ -72,6 +76,8 @@ export function GameOverPanel({
   detail?: ReactNode;
   /** In place of the rounds lost: Wordbies' GOT THROUGH; false when it has none. */
   review?: ReactNode;
+  /** The words STUDY MISSED opens study mode on (`missedStudyIds`), and the game. */
+  missed: MissedSet;
 }) {
   const t = useTranslations();
 
@@ -99,6 +105,10 @@ export function GameOverPanel({
             >
               {t("start")}
             </Button>
+            <StudyMissedLink
+              missed={missed}
+              className={`${styles.start} ${styles.studyMissed}`}
+            />
           </span>
         </div>
         {nudge}

@@ -158,6 +158,14 @@ export function NewDeck({
   );
 }
 
+/** What a guest's locked deck says it holds. */
+const GUEST_TEXT = {
+  due: "study.guestDue",
+  new: "study.guestNew",
+  scene: "study.guestScene",
+  missed: "study.guestMissed",
+} as const satisfies Record<StudySet, `study.guest${string}`>;
+
 /** A guest's deck: what it holds, locked, and SIGN IN TO STUDY. */
 export function LockedDeck({ set }: { set: StudySet }) {
   const t = useTranslations();
@@ -170,15 +178,7 @@ export function LockedDeck({ set }: { set: StudySet }) {
         {t(`study.sets.${set}`)}
         <LockIcon />
       </h2>
-      <span className={s.words}>
-        {t(
-          set === "due"
-            ? "study.guestDue"
-            : set === "new"
-              ? "study.guestNew"
-              : "study.guestScene",
-        )}
-      </span>
+      <span className={s.words}>{t(GUEST_TEXT[set])}</span>
       <span className={`${s.small} ${s.deckButton}`}>
         {t("study.signInToStudy")}
       </span>

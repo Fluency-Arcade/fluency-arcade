@@ -1,5 +1,7 @@
 import { sceneWordIds } from "@fluency-arcade/core/features/story/scenes";
-import { loadScenes } from "@fluency-arcade/core/packs/index";
+import { missedStudyIds } from "@fluency-arcade/core/features/study/studySets";
+import { modeName } from "@fluency-arcade/core/game/modeName";
+import { loadPack, loadScenes } from "@fluency-arcade/core/packs/index";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
@@ -8,9 +10,10 @@ import { InScreen } from "@/components/InScreen";
 import { AreaFallback } from "@/components/ScreenFallbacks";
 import { shownPackId } from "@/features/language/packCookie";
 import { readChosenPack } from "@/features/language/server/chosenPack";
+import { missedOfParams, studyMissedHref } from "@/features/study/missedLink";
 import { loadStudyShelf } from "@/features/study/server/data/studyShelf";
 import { ShelfSkeleton } from "@/features/study/ShelfSkeleton";
-import type { StudyScene } from "@/features/study/studyDealing";
+import type { LinkedSet } from "@/features/study/studyDealing";
 import { StudyScreen } from "@/features/study/StudyScreen";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -50,26 +53,62 @@ async function Shelf({
   // Before a language is chosen study mode, like the top bar, shows the default pack.
   const packId = shownPackId(await readChosenPack());
   const params = await searchParams;
-  const [shelf, scene] = await Promise.all([
+  const [shelf, linked] = await Promise.all([
     readShelf(packId),
-    studyScene(packId, params.scene),
+    linkedSet(packId, params),
   ]);
 
   // `?deck=due`, from the Wordbook's PRACTISE N DUE (#786): DUE's exercise list opens.
   return (
-    <StudyScreen shelf={shelf} scene={scene} dueOpen={params.deck === "due"} />
+    <StudyScreen
+      shelf={shelf}
+      linked={linked}
+      dueOpen={params.deck === "due"}
+    />
   );
 }
 
-/** A story mode scene's STUDY step (`?scene=`): the pack's scene, if it has that one. */
-async function studyScene(
+/**
+ * The deck a link asks for: a game over's STUDY MISSED (`?missed=&from=`,
+ * #925), the missed words the pack has, or a story mode scene's STUDY step
+ * (`?scene=`), the pack's scene if it has that one. Null for neither, or
+ * nothing to deal.
+ */
+async function linkedSet(
   packId: string,
-  sceneId: string | string[] | undefined,
-): Promise<StudyScene | null> {
-  const scene = (await loadScenes(packId)).find((s) => s.id === sceneId);
+  params: Awaited<PageProps<"/study">["searchParams"]>,
+): Promise<LinkedSet | null> {
+  const missed = missedOfParams(params);
+
+  if (missed) {
+    const [pack, t] = await Promise.all([loadPack(packId), getTranslations()]);
+    const itemIds = missedStudyIds(pack, missed.itemIds);
+    const game =
+      missed.from === "daily"
+        ? t("study.missedInDaily")
+        : modeName(t, missed.from);
+
+    return itemIds.length > 0
+      ? {
+          set: "missed",
+          itemIds,
+          name: t("study.missedIn", { game }),
+          words: itemIds.length,
+          href: studyMissedHref(itemIds, missed.from),
+        }
+      : null;
+  }
+
+  const scene = (await loadScenes(packId)).find((s) => s.id === params.scene);
 
   return scene
-    ? { id: scene.id, name: scene.name, words: sceneWordIds(scene).length }
+    ? {
+        set: "scene",
+        id: scene.id,
+        name: scene.name,
+        words: sceneWordIds(scene).length,
+        href: `/study?scene=${scene.id}`,
+      }
     : null;
 }
 

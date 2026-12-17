@@ -1,3 +1,4 @@
+import { missedStudyIds } from "@fluency-arcade/core/features/study/studySets";
 import type { WordbiesState } from "@fluency-arcade/core/features/wordbies/wordbies";
 import {
   gotThrough,
@@ -5,7 +6,7 @@ import {
 } from "@fluency-arcade/core/features/wordbies/wordbiesRecord";
 import { missesOf, padScore } from "@fluency-arcade/core/game/duel";
 import type { PlayedRound } from "@fluency-arcade/core/game/types";
-import type { PackShell } from "@fluency-arcade/core/packs/types";
+import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 import { type CSSProperties, type ReactNode, useId } from "react";
 
@@ -85,7 +86,7 @@ export function WordbiesGameOver({
   onStart,
 }: {
   state: WordbiesState;
-  pack: PackShell;
+  pack: LanguagePack;
   onStart: () => void;
 }) {
   const t = useTranslations();
@@ -110,6 +111,13 @@ export function WordbiesGameOver({
         pack={pack}
         onStart={onStart}
         coach={null}
+        missed={{
+          itemIds: missedStudyIds(
+            pack,
+            missesOf(state.rounds).map((m) => m.round.itemId),
+          ),
+          from: "wordbies",
+        }}
         nudge={
           <LevelNudge
             game="wordbies"

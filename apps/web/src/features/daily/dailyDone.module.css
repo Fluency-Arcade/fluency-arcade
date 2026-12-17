@@ -40,6 +40,14 @@
   letter-spacing: 3px;
 }
 
+/* BACK, then STUDY MISSED when the day's set had misses. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(10px * var(--s));
+  align-items: center;
+}
+
 .back {
   height: calc(40px * var(--s));
   padding: 0 calc(17px * var(--s));
