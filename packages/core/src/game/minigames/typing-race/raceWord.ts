@@ -2,6 +2,7 @@
  * How Typing race judges one word: plain functions with no React, so they
  * can be tested with `node --test`.
  */
+import { straightApostrophes } from "../../../lib/matching.ts";
 
 /** How one character of the current word shows: typed right or wrong, still to type, being composed, or typed past the word's end. */
 export type CharMark = "right" | "wrong" | "todo" | "composing" | "extra";
@@ -18,12 +19,21 @@ export interface MarkedChar {
 const chars = (text: string): string[] => Array.from(text.normalize("NFC"));
 
 /**
+ * Whether typed text is the shown text, in NFC. A curly apostrophe, which
+ * phone keyboards type, is the straight one.
+ */
+export const sameText = (shown: string, typed: string): boolean =>
+  straightApostrophes(typed.normalize("NFC")) ===
+  straightApostrophes(shown.normalize("NFC"));
+
+/**
  * A finished word is right only when it is the shown word exactly: accents,
- * capitals and attached punctuation too. The text is on screen, so spelling
- * is the skill; Word Strike's lenient answer judge doesn't apply.
+ * capitals and attached punctuation too, though a curly apostrophe is the
+ * straight one. The text is on screen, so spelling is the skill; Word
+ * Strike's lenient answer judge doesn't apply.
  */
 export const isRightWord = (shown: string, typed: string): boolean =>
-  typed.normalize("NFC") === shown.normalize("NFC");
+  sameText(shown, typed);
 
 /**
  * The current word's characters with their marks. `composing` is the
@@ -43,7 +53,7 @@ export function wordMarks(
       ? { ch, mark: "todo" }
       : i >= judged
         ? { ch: all[i], mark: "composing" }
-        : { ch, mark: all[i] === ch ? "right" : "wrong" },
+        : { ch, mark: sameText(ch, all[i]) ? "right" : "wrong" },
   );
 
   return [

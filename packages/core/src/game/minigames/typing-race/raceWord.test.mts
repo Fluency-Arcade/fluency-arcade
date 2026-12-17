@@ -25,6 +25,11 @@ describe("a finished word", () => {
     assert.equal(isRightWord("sol", "sols"), false);
   });
 
+  it("counts a curly apostrophe, which phone keyboards type, as the straight one", () => {
+    assert.equal(isRightWord("l'été", "l\u2019été"), true);
+    assert.equal(isRightWord("l'été", "l\u02BCété"), true);
+  });
+
   it("matches an accent typed as a combining mark", () => {
     assert.equal(isRightWord("décimo", "décimo"), true);
   });
@@ -43,6 +48,13 @@ describe("the marks on the current word", () => {
       wordMarks("llave", "llb", "").map((m) => m.mark),
       ["right", "right", "wrong", "todo", "todo"],
     );
+  });
+
+  it("marks a curly apostrophe right where the shown word has a straight one", () => {
+    assert.deepEqual(wordMarks("l'été", "l\u2019", "").slice(0, 2), [
+      { ch: "l", mark: "right" },
+      { ch: "'", mark: "right" },
+    ]);
   });
 
   it("shows extra characters past the word's end as wrong, after it", () => {
