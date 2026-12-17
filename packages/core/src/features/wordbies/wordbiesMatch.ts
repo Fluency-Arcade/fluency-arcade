@@ -1,5 +1,5 @@
 /**
- * Which Wordbie an answer knocks out, and dealing Wordbies that never share
+ * Which Wordbie an answer knocks out, what a wrong one shows, and dealing Wordbies that never share
  * an answer on screen. Plain functions with Word Strike's rounds and its
  * accepted-answer rule; relative imports keep it loadable by `node --test`.
  */
@@ -8,7 +8,7 @@ import type { Round, RoundDraw } from "../../game/types.ts";
 import { isAcceptedAnswer } from "../../lib/matching.ts";
 import { findItem } from "../../packs/index.ts";
 import type { LanguagePack, WordItem } from "../../packs/types.ts";
-import { arrivesAt, type Wordbie } from "./wordbies.ts";
+import { arrivesAt, type Wordbie, type WordbiesState } from "./wordbies.ts";
 
 /**
  * Rounds drawn before a spawn gives up for now: enough to get past the few
@@ -38,6 +38,10 @@ export function wordbieHit(
 
   return hits.at(0)?.id ?? null;
 }
+
+/** The wrong answer to show struck, as of the run clock: only while it still locks the input (round 68). */
+export const struckAnswer = (state: WordbiesState): string | null =>
+  state.clockAt < state.stunUntil ? state.wrongGiven : null;
 
 /** The Wordbie PICK's four answers are for (#839): the one closest to Stik; null while none walks. */
 export function pickedWordbie(walking: readonly Wordbie[]): Wordbie | null {
