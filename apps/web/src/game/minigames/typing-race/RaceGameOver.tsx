@@ -120,9 +120,7 @@ function RaceResult({
   return (
     <>
       {t("race.result", { wpm, accuracy })}
-      <span className={`${r.verdict} ${r.caughtVerdict}`}>
-        {t("race.caught")}
-      </span>
+      <span className={r.verdict}>{t("race.caught")}</span>
       {newBest && <span className={go.newBest}>{t("newBest")}</span>}
     </>
   );
