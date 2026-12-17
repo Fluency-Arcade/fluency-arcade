@@ -6,14 +6,14 @@ import type { RaceMiss } from "@fluency-arcade/core/game/minigames/typing-race/r
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 
-import { CrossIcon } from "@/features/duel/ReviewIcons";
+import { CrossIcon, TickIcon } from "@/components/icons/MarkIcons";
 
 import game from "@/features/duel/game.module.css";
 import go from "@/features/duel/gameOver.module.css";
 
 import r from "./race.module.css";
 
-/** The mistyped words at game over (board TrOver): each word, what was typed with its wrong letters red, and its meaning. */
+/** The mistyped words at game over (board TrOver): each word after a tick, what was typed struck with its wrong letters red (round 68), and its meaning. */
 export function RaceReview({
   misses,
   pack,
@@ -33,15 +33,18 @@ export function RaceReview({
       <ol className={`${go.list} ${r.reviewList}`}>
         {misses.map((miss, i) => (
           <li key={i} className={go.row}>
-            <span className={r.reviewWord} lang={target.code} dir={target.dir}>
-              {miss.shown}
+            <span className={`${go.line} ${r.reviewWord}`}>
+              <TickIcon className={go.icon} />
+              <span lang={target.code} dir={target.dir}>
+                {miss.shown}
+              </span>
             </span>
             <span className={`${go.line} ${r.reviewTyped}`}>
-              <CrossIcon />
+              <CrossIcon className={go.icon} />
               <span className={game.srOnly}>{t("youAnswered")}</span>
-              <span lang={target.code} dir={target.dir}>
+              <s lang={target.code} dir={target.dir}>
                 <TypedLetters shown={miss.shown} typed={miss.typed} />
-              </span>
+              </s>
             </span>
             <span className={r.reviewMeaning} lang={base.code} dir={base.dir}>
               {missMeaning(pack, miss)}

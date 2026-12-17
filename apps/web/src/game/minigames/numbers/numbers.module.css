@@ -94,6 +94,21 @@
   box-shadow: 4px 4px 0 var(--rival-ink);
 }
 
+/* A wrong answer's boxes struck with one dark bar (round 68). */
+.struck .cells {
+  position: relative;
+}
+
+.struck .cells::after {
+  position: absolute;
+  inset-inline: calc(-8px * var(--t));
+  top: calc(50% - 2px);
+  z-index: 1;
+  height: 4px;
+  content: "";
+  background: var(--ink);
+}
+
 /* The how-to's step: the ticket's boxes with 03:45, at a quarter of their size. */
 .stepCells {
   --t: calc(0.25 * var(--s));

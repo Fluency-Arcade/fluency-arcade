@@ -5,6 +5,8 @@ import type { Outcome, Phase, Round } from "@fluency-arcade/core/game/types";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
+import { ClockIcon, TickIcon } from "@/components/icons/MarkIcons";
+
 import { ChoiceRow } from "../shared/ChoiceControls";
 import { AnswerBoxes, Cells } from "./AnswerBoxes";
 
@@ -70,7 +72,7 @@ export function BlankTicket() {
  * the ticket's number, the line the question, then the answer boxes, or
  * with PICK four answers (#839). A right
  * answer prints it PAID and lifts it to the traveller; a miss makes it VOID,
- * with what it was under it.
+ * with a tick and what it was under it, after TOO SLOW on a time-out (round 68).
  */
 export function Ticket({
   round,
@@ -139,6 +141,13 @@ export function Ticket({
       </TicketFrame>
       {result === "void" && (
         <span className={styles.itWas} aria-hidden="true">
+          {outcome?.reason === "timeout" && (
+            <span className={styles.tooSlow}>
+              <ClockIcon className={styles.itWasIcon} />
+              {t("tooSlowShort")}
+            </span>
+          )}
+          <TickIcon className={styles.itWasIcon} />
           {t.rich("numbers.itWas", {
             answer: round.reveal.text,
             b: (chunks) => <b>{chunks}</b>,
