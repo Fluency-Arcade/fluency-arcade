@@ -81,8 +81,8 @@ test("LISTEN says the scene's first line in the device's own Korean voice", asyn
 }) => {
   await page.goto(`/story/${scene.id}/listen`);
 
-  // Only the pack's language is set, never a voice (#838), though the fake
-  // voice is ko-KR.
+  // The fake ko-KR voice is marked default, so only the pack's language is
+  // set, no voice (#838, #926).
   await expect
     .poll(() =>
       page.evaluate(() =>
