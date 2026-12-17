@@ -1586,7 +1586,7 @@
     "id": "recordar.to-remember",
     "kind": "word",
     "target": "recordar",
-    "base": ["to remember", "to remind", "to recall"],
+    "base": ["to remember (without de)", "to remind", "to recall"],
     "tier": 1
   },
   {
@@ -7934,5 +7934,221 @@
     "base": ["to take long", "to take time", "to be long"],
     "tier": 2,
     "everyday": true
+  },
+  {
+    "id": "quejarse.to-complain",
+    "kind": "word",
+    "target": "quejarse",
+    "base": ["to complain"],
+    "tier": 3
+  },
+  {
+    "id": "acostarse.to-go-to-bed",
+    "kind": "word",
+    "target": "acostarse",
+    "base": ["to go to bed"],
+    "tier": 2,
+    "everyday": true
+  },
+  {
+    "id": "levantarse.to-get-up",
+    "kind": "word",
+    "target": "levantarse",
+    "base": ["to get up"],
+    "tier": 2,
+    "everyday": true
+  },
+  {
+    "id": "acordarse.to-recall",
+    "kind": "word",
+    "target": "acordarse",
+    "base": ["to remember (reflexive, with de)"],
+    "tier": 3
+  },
+  {
+    "id": "perderse.to-get-lost",
+    "kind": "word",
+    "target": "perderse",
+    "base": ["to get lost"],
+    "tier": 2
+  },
+  {
+    "id": "enterarse.to-hear-about",
+    "kind": "word",
+    "target": "enterarse",
+    "base": ["to hear about (news)"],
+    "tier": 3
+  },
+  {
+    "id": "darse-cuenta.to-realise",
+    "kind": "word",
+    "target": "darse cuenta",
+    "base": ["to realise"],
+    "tier": 3
+  },
+  {
+    "id": "sin-embargo.however",
+    "kind": "word",
+    "target": "sin embargo",
+    "base": ["however"],
+    "tier": 3
+  },
+  {
+    "id": "todavía.still",
+    "kind": "word",
+    "target": "todavía",
+    "base": ["still", "yet"],
+    "tier": 2,
+    "everyday": true
+  },
+  {
+    "id": "en-cuanto.as-soon-as",
+    "kind": "word",
+    "target": "en cuanto",
+    "base": ["as soon as"],
+    "tier": 3
+  },
+  {
+    "id": "mientras.while",
+    "kind": "word",
+    "target": "mientras",
+    "base": ["while"],
+    "tier": 2,
+    "everyday": true
+  },
+  {
+    "id": "aunque.although",
+    "kind": "word",
+    "target": "aunque",
+    "base": ["although", "even though"],
+    "tier": 3
+  },
+  {
+    "id": "de-repente.suddenly",
+    "kind": "word",
+    "target": "de repente",
+    "base": ["suddenly"],
+    "tier": 2
+  },
+  {
+    "id": "a-menudo.often",
+    "kind": "word",
+    "target": "a menudo",
+    "base": ["often"],
+    "tier": 2
+  },
+  {
+    "id": "temprano.early",
+    "kind": "word",
+    "target": "temprano",
+    "base": ["early"],
+    "tier": 1,
+    "everyday": true
+  },
+  {
+    "id": "nunca.never",
+    "kind": "word",
+    "target": "nunca",
+    "base": ["never"],
+    "tier": 1,
+    "everyday": true
+  },
+  {
+    "id": "el-microondas.microwave",
+    "kind": "word",
+    "target": "el microondas",
+    "base": ["microwave"],
+    "tier": 2
+  },
+  {
+    "id": "la-lavadora.washing-machine",
+    "kind": "word",
+    "target": "la lavadora",
+    "base": ["washing machine"],
+    "tier": 2
+  },
+  {
+    "id": "el-grifo.tap",
+    "kind": "word",
+    "target": "el grifo",
+    "base": ["tap"],
+    "tier": 2
+  },
+  {
+    "id": "el-fregadero.sink",
+    "kind": "word",
+    "target": "el fregadero",
+    "base": ["sink"],
+    "tier": 3
+  },
+  {
+    "id": "la-servilleta.napkin",
+    "kind": "word",
+    "target": "la servilleta",
+    "base": ["napkin"],
+    "tier": 2
+  },
+  {
+    "id": "el-pasillo.hallway",
+    "kind": "word",
+    "target": "el pasillo",
+    "base": ["hallway"],
+    "tier": 2
+  },
+  {
+    "id": "la-propina.tip",
+    "kind": "word",
+    "target": "la propina",
+    "base": ["tip (money)"],
+    "tier": 2
+  },
+  {
+    "id": "el-sueldo.salary",
+    "kind": "word",
+    "target": "el sueldo",
+    "base": ["salary"],
+    "tier": 3
+  },
+  {
+    "id": "la-rebaja.sale",
+    "kind": "word",
+    "target": "la rebaja",
+    "base": ["sale (reduced prices)"],
+    "tier": 3
+  },
+  {
+    "id": "la-pastilla.pill",
+    "kind": "word",
+    "target": "la pastilla",
+    "base": ["pill"],
+    "tier": 2
+  },
+  {
+    "id": "el-tobillo.ankle",
+    "kind": "word",
+    "target": "el tobillo",
+    "base": ["ankle"],
+    "tier": 3
+  },
+  {
+    "id": "la-muñeca.wrist",
+    "kind": "word",
+    "target": "la muñeca",
+    "base": ["wrist"],
+    "tier": 3
+  },
+  {
+    "id": "el-codo.elbow",
+    "kind": "word",
+    "target": "el codo",
+    "base": ["elbow"],
+    "tier": 3
+  },
+  {
+    "id": "adelgazar.to-lose-weight",
+    "kind": "word",
+    "target": "adelgazar",
+    "base": ["to lose weight"],
+    "tier": 3
   }
 ]

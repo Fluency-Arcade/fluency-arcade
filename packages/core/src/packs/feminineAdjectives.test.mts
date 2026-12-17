@@ -140,8 +140,6 @@ const PL: Record<string, string> = Object.fromEntries(
  * verb) with a typically masculine adjective ending must be on the list,
  * unless it's one of the few words with that ending that isn't an adjective.
  */
-const none: string[] = [];
-
 const packs = [
   {
     name: "es-en",
@@ -150,7 +148,7 @@ const packs = [
     matching: esMatching,
     feminine: ES,
     masculineEnding: /o$/,
-    notAdjectives: none,
+    notAdjectives: ["temprano"],
   },
   {
     name: "fr-en",

@@ -4245,5 +4245,144 @@
     "orders": [
       "Mi hijo ya sube solo la cremallera."
     ]
+  },
+  {
+    "id": "gap.de-pequena-school-on-foot",
+    "kind": "gap",
+    "tests": "grammar.imperfect",
+    "sentence": "De pequeña, ella ___ a la escuela andando.",
+    "translation": "As a little girl, she used to go to school on foot.",
+    "answer": "iba",
+    "options": ["iba", "va", "fue"]
+  },
+  {
+    "id": "gap.while-cooking-kids-watched-tv",
+    "kind": "gap",
+    "tests": "grammar.imperfect",
+    "sentence": "Mientras yo cocinaba, mis hijos ___ la tele.",
+    "translation": "While I was cooking, my children were watching TV.",
+    "answer": "veían",
+    "options": ["veían", "ven", "vieron"]
+  },
+  {
+    "id": "gap.used-to-live-small-flat",
+    "kind": "gap",
+    "tests": "grammar.imperfect",
+    "sentence": "Antes, nosotros ___ en un piso pequeño.",
+    "translation": "We used to live in a small flat.",
+    "answer": "vivíamos",
+    "options": ["vivíamos", "viven", "vivía"]
+  },
+  {
+    "id": "gap.it-was-cold-and-raining",
+    "kind": "gap",
+    "tests": "grammar.imperfect",
+    "sentence": "Hacía mucho frío y ___ mucho.",
+    "translation": "It was very cold and it was raining a lot.",
+    "answer": "llovía",
+    "options": ["llovía", "llueve", "lloverá"]
+  },
+  {
+    "id": "gap.see-maria-greet-her",
+    "kind": "gap",
+    "tests": "grammar.object-pronoun",
+    "sentence": "Veo a María. Yo ___ saludo.",
+    "translation": "I see María. I greet her.",
+    "answer": "la",
+    "options": ["la", "lo", "las"]
+  },
+  {
+    "id": "gap.have-your-keys-bring-them",
+    "kind": "gap",
+    "tests": "grammar.object-pronoun",
+    "sentence": "Tengo tus llaves. Mañana ___ traigo.",
+    "translation": "I have your keys. Tomorrow I'll bring them.",
+    "answer": "las",
+    "options": ["las", "los", "la"]
+  },
+  {
+    "id": "gap.where-is-cheese-cant-see-it",
+    "kind": "gap",
+    "tests": "grammar.object-pronoun",
+    "sentence": "¿Dónde está el queso? No ___ veo.",
+    "translation": "Where is the cheese? I can't see it.",
+    "answer": "lo",
+    "options": ["lo", "la", "los"]
+  },
+  {
+    "id": "gap.new-film-want-to-see-it",
+    "kind": "gap",
+    "tests": "grammar.object-pronoun",
+    "sentence": "Es una película nueva. Quiero ___ ver hoy.",
+    "translation": "It's a new film. I want to see it today.",
+    "answer": "la",
+    "options": ["la", "lo", "las"]
+  },
+  {
+    "id": "gap.hotter-today-than-yesterday",
+    "kind": "gap",
+    "tests": "grammar.comparative",
+    "sentence": "Hoy hace ___ calor que ayer.",
+    "translation": "It's hotter today than yesterday.",
+    "answer": "más",
+    "options": ["más", "menos", "tan"],
+    "orders": ["Hace más calor hoy que ayer."]
+  },
+  {
+    "id": "gap.sister-runs-as-fast",
+    "kind": "gap",
+    "tests": "grammar.comparative",
+    "sentence": "Mi hermana corre ___ rápido como yo.",
+    "translation": "My sister runs as fast as I do.",
+    "answer": "tan",
+    "options": ["tan", "más", "menos"]
+  },
+  {
+    "id": "gap.suitcase-weighs-less",
+    "kind": "gap",
+    "tests": "grammar.comparative",
+    "sentence": "Esta maleta pesa ___ que la mía.",
+    "translation": "This suitcase weighs less than mine.",
+    "answer": "menos",
+    "options": ["menos", "más", "tan"]
+  },
+  {
+    "id": "gap.work-for-big-company",
+    "kind": "gap",
+    "tests": "grammar.por-para",
+    "sentence": "Trabajo ___ una empresa grande.",
+    "translation": "I work for a big company.",
+    "answer": "para",
+    "options": ["para", "por", "de"]
+  },
+  {
+    "id": "gap.paid-ten-euros-shirt",
+    "kind": "gap",
+    "tests": "grammar.por-para",
+    "sentence": "Pagué diez euros ___ la camisa.",
+    "translation": "I paid ten euros for the shirt.",
+    "answer": "por",
+    "options": ["por", "para", "en"],
+    "orders": ["Por la camisa pagué diez euros."]
+  },
+  {
+    "id": "gap.leave-for-airport-eight",
+    "kind": "gap",
+    "tests": "grammar.por-para",
+    "sentence": "Salgo ___ el aeropuerto a las ocho.",
+    "translation": "I leave for the airport at eight.",
+    "answer": "para",
+    "options": ["para", "por", "en"],
+    "orders": ["A las ocho salgo para el aeropuerto."]
+  },
+  {
+    "id": "gap.talk-by-phone-every-day",
+    "kind": "gap",
+    "tests": "grammar.por-para",
+    "sentence": "Hablamos ___ teléfono todos los días.",
+    "translation": "We talk by phone every day.",
+    "answer": "por",
+    "options": ["por", "para", "de"],
+    "orders": ["Todos los días hablamos por teléfono."]
   }
 ]
