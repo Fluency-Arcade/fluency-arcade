@@ -78,9 +78,11 @@ function tipAction(
     case "gotDown":
     case undefined:
       return null;
+    // "Can you beat it?": that game, at its ready screen.
+    case "best":
+      return link(gameHref(tip.minigameId), t("coach.play"));
     case "welcome":
     case "slow":
-    case "best":
     case "nudge":
       return link("/arcade", t("coach.play"));
   }
