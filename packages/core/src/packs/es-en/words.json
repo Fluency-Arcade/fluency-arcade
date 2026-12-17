@@ -1586,7 +1586,7 @@
     "id": "recordar.to-remember",
     "kind": "word",
     "target": "recordar",
-    "base": ["to remember", "to remind", "to recall"],
+    "base": ["to remember (without de)", "to remind", "to recall"],
     "tier": 1
   },
   {
@@ -7962,7 +7962,7 @@
     "id": "acordarse.to-recall",
     "kind": "word",
     "target": "acordarse",
-    "base": ["to recall"],
+    "base": ["to remember (reflexive, with de)"],
     "tier": 3
   },
   {
