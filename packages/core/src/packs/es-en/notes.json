@@ -1081,5 +1081,53 @@
   {
     "itemId": "tardar.to-take-time",
     "note": "For how long something takes: ¿Cuánto se tarda?"
+  },
+  {
+    "itemId": "acordarse.to-recall",
+    "note": "Like recordar, but reflexive with de: me acuerdo de ti. Recordar: te recuerdo."
+  },
+  {
+    "itemId": "quejarse.to-complain",
+    "note": "Reflexive, and followed by de for what you complain about: me quejo del ruido."
+  },
+  {
+    "itemId": "perderse.to-get-lost",
+    "note": "Not to lose something (perder): perderse is to get lost, me pierdo en la ciudad."
+  },
+  {
+    "itemId": "enterarse.to-hear-about",
+    "note": "Reflexive, with de: me enteré de la noticia. Hearing news, unlike averiguar."
+  },
+  {
+    "itemId": "darse-cuenta.to-realise",
+    "note": "Always darse cuenta de: me doy cuenta de que... Not realizar, which means to carry out."
+  },
+  {
+    "itemId": "todavía.still",
+    "note": "Means still in todavía duerme and yet in todavía no he comido."
+  },
+  {
+    "itemId": "aunque.although",
+    "note": "Means although or even if; the verb that follows can be indicative or subjunctive."
+  },
+  {
+    "itemId": "nunca.never",
+    "note": "Works with no before the verb: no voy nunca, or nunca voy. Both mean never."
+  },
+  {
+    "itemId": "la-propina.tip",
+    "note": "A tip for service, not a hint or advice (that is un consejo)."
+  },
+  {
+    "itemId": "la-muñeca.wrist",
+    "note": "Not only the wrist: la muñeca is also a doll."
+  },
+  {
+    "itemId": "la-rebaja.sale",
+    "note": "Usually plural, las rebajas: the sales. A single discount is el descuento."
+  },
+  {
+    "itemId": "adelgazar.to-lose-weight",
+    "note": "Not to become thin by accident only: adelgazar is to lose weight, with no object."
   }
 ]
