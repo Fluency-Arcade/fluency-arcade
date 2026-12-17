@@ -209,7 +209,17 @@ test("Dance-off: Listening as an arcade game", async ({ page }) => {
     ),
   ).toEqual({ lang: "es", voice: null });
   await answerListening(page, withoutClarifier);
-  await finish(page);
+  await expect(hearts(page, RULES.startHearts - 1)).toBeVisible();
+  await playToGameOver(page, RULES.startHearts - 1);
+  // The result shows the score as the HUD does: four digits, zero-padded.
+  await expect(
+    page.getByText(
+      new RegExp(
+        `^${en.danceOff.result.replace("{score}", "\\d{4}").replace("{stage}", "\\d+")}`,
+      ),
+    ),
+  ).toBeVisible();
+  await startAgain(page);
 });
 
 test("Listening's SENTENCES says a sentence, again slower, and is remembered", async ({
