@@ -21,6 +21,7 @@ import {
 import { cacheLife, cacheTag } from "next/cache";
 
 import {
+  BEST_TIP_GAMES,
   type CoachTip,
   type HubStats,
   hubTip,
@@ -160,6 +161,15 @@ function speedRows(userId: string, packId: string) {
 const dealable = async (packId: string) =>
   arcadeMinigamesDealt(await loadPack(packId));
 
+/** The best row read as the tip's game, which the query already limited to `BEST_TIP_GAMES`. */
+function bestTipOf(
+  row: { minigameId: string; score: number } | undefined,
+): HubStats["best"] {
+  const game = BEST_TIP_GAMES.find((g) => g === row?.minigameId);
+
+  return row && game ? { minigameId: game, score: row.score } : null;
+}
+
 /** The signed-in account's stats in one pack that the hub coach reads. */
 async function hubStats(userId: string, packId: string): Promise<HubStats> {
   const db = getDb();
@@ -189,10 +199,17 @@ async function hubStats(userId: string, packId: string): Promise<HubStats> {
         .where(
           and(eq(dailyStreak.userId, userId), eq(dailyStreak.packId, packId)),
         ),
+      // Only a game on the ARCADE page that keeps points (#917).
       db
         .select({ minigameId: bestScore.minigameId, score: bestScore.score })
         .from(bestScore)
-        .where(and(eq(bestScore.userId, userId), eq(bestScore.packId, packId)))
+        .where(
+          and(
+            eq(bestScore.userId, userId),
+            eq(bestScore.packId, packId),
+            inArray(bestScore.minigameId, BEST_TIP_GAMES),
+          ),
+        )
         .orderBy(desc(bestScore.score))
         .limit(1),
       streakRows(userId, packId),
@@ -205,7 +222,7 @@ async function hubStats(userId: string, packId: string): Promise<HubStats> {
     played: played.length > 0,
     missedThisWeek: missed.at(0) ?? null,
     streak: streak.at(0) ?? null,
-    best: best.at(0) ?? null,
+    best: bestTipOf(best.at(0)),
     gotDown: gotDown(streaks, new Date()),
     untried: untried(games, new Set(played.map((p) => p.minigameId))),
     weakerDirection: weakerDirection(tally),
