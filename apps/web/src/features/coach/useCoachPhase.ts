@@ -13,6 +13,14 @@ export type CoachPhase = "dots" | "hold" | "open" | "typing" | "done";
 export const charMs = (chars: number) =>
   Math.min(COACH.charMs, COACH.typeMaxMs / Math.max(1, chars));
 
+/**
+ * Where an arrival starts: the dots while the tip loads, else `hold`, which
+ * still shows the dots. A tip there on the first render starts at `hold` too,
+ * so the server HTML keeps the dots until hydration and the bubble opens once.
+ */
+export const firstPhase = (key: string | null): CoachPhase =>
+  key ? "hold" : "dots";
+
 const reducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -20,7 +28,8 @@ const reducedMotion = () =>
  * Plays the coach's arrival for the tip with this `tipKey` (null while it
  * loads) and `chars` characters; `skip` shows the whole message at once. It
  * plays on every mount, so on every real load of its screen; a tip that is
- * there from the first render skips the dots. A screen the router restores
+ * there from the first render holds at the dots until hydration, then opens
+ * without waiting for the dots' minimum time. A screen the router restores
  * from its client cache keeps its state, so a tip already `done` stays done.
  */
 export function useCoachPhase(
@@ -28,12 +37,12 @@ export function useCoachPhase(
   chars: number,
 ): { phase: CoachPhase; skip: () => void } {
   const [state, setState] = useState<{ key: string | null; phase: CoachPhase }>(
-    () => ({ key, phase: key ? "open" : "dots" }),
+    () => ({ key, phase: firstPhase(key) }),
   );
   const dotsSince = useRef(0);
   // A new tip (or loading again) restarts the arrival.
   const current: typeof state =
-    state.key === key ? state : { key, phase: key ? "hold" : "dots" };
+    state.key === key ? state : { key, phase: firstPhase(key) };
 
   if (current !== state) {
     setState(current);
