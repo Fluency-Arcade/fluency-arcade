@@ -407,6 +407,7 @@
   font-weight: 700;
   color: var(--ink);
   letter-spacing: 2px;
+  white-space: nowrap;
   background: var(--accent);
   border: 4px solid var(--ink);
   box-shadow: 4px 4px 0 var(--ink);
@@ -554,6 +555,11 @@
     left: calc((var(--stik-x) + 54) * var(--art));
     border-width: 3px;
     box-shadow: 3px 3px 0 var(--night);
+  }
+
+  /* Nearer Stik, so the chip stays inside a phone's narrow scene. */
+  .streak {
+    left: calc((var(--stik-x) + 34) * var(--art));
   }
 
   .strip {
