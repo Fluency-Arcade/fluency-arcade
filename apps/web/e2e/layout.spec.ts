@@ -45,7 +45,11 @@ const hubCoach = (page: Page) =>
 /** Starts a Ticket office duel from its ready screen, the answer input ready. */
 async function startNumbers(page: Page) {
   await page.goto("/arcade/ticket-office");
-  await page.getByRole("button", { name: en.start }).click();
+  const start = page.getByRole("button", { name: en.start });
+
+  // The game's page is static: a tap before hydration starts nothing.
+  await expectHydrated(start);
+  await start.click();
   await expect(page.getByRole("textbox")).toBeEditable();
 }
 

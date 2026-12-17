@@ -1,4 +1,7 @@
-import type { BreakdownGrammar } from "@fluency-arcade/core/features/story/scenes";
+import {
+  type BreakdownGrammar,
+  breakdownParts,
+} from "@fluency-arcade/core/features/story/scenes";
 import { langText } from "@fluency-arcade/core/game/types";
 import type { LanguageInfo, SceneLine } from "@fluency-arcade/core/packs/types";
 
@@ -21,33 +24,26 @@ export function LineBreakdown({
   grammar: readonly BreakdownGrammar[];
   target: LanguageInfo;
 }) {
-  const byId = new Map(grammar.map((g) => [g.id, g]));
-
   return (
     <ul className={s.parts}>
-      {line.breakdown.map((part, i) => {
-        const point = part.grammar ? byId.get(part.grammar) : undefined;
-
-        return (
-          <li key={i} className={s.part}>
-            <span className={s.partText}>
-              <LangSpan t={langText(target, part.text)} />
+      {breakdownParts(line, grammar).map(({ point, ...part }, i) => (
+        <li key={i} className={s.part}>
+          <span className={s.partText}>
+            <LangSpan t={langText(target, part.text)} />
+          </span>
+          <span className={s.partBase}>{part.base}</span>
+          {(point ?? part.note) && (
+            <span className={s.partMore}>
+              {point && (
+                <span className={s.partGrammar}>
+                  <LangSpan t={langText(target, point.target)} /> · {point.base}
+                </span>
+              )}
+              {part.note && <span>{part.note}</span>}
             </span>
-            <span className={s.partBase}>{part.base}</span>
-            {(point ?? part.note) && (
-              <span className={s.partMore}>
-                {point && (
-                  <span className={s.partGrammar}>
-                    <LangSpan t={langText(target, point.target)} /> ·{" "}
-                    {point.base}
-                  </span>
-                )}
-                {part.note && <span>{part.note}</span>}
-              </span>
-            )}
-          </li>
-        );
-      })}
+          )}
+        </li>
+      ))}
     </ul>
   );
 }

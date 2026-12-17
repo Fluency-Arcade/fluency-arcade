@@ -1,6 +1,7 @@
-import { getPackShell } from "@fluency-arcade/core/packs/index";
+import { breakdownGrammar } from "@fluency-arcade/core/features/story/scenes";
+import { getPackShell, loadPack } from "@fluency-arcade/core/packs/index";
 import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
-import { Suspense } from "react";
+import { Suspense, use } from "react";
 
 import { Screen } from "@/components/Screen";
 import { useSettings } from "@/features/settings/SettingsProvider";
@@ -24,7 +25,7 @@ export default function ListenPage() {
   );
 }
 
-/** LISTEN, once the pack's scenes and the device's voices are read; a scene it doesn't have goes back to the list. */
+/** LISTEN, once the pack's grammar points, its scenes and the device's voices are read; a scene it doesn't have goes back to the list. */
 function Listen({
   packId,
   sceneId,
@@ -33,6 +34,7 @@ function Listen({
   sceneId: string | string[] | undefined;
 }) {
   const router = useRouter();
+  const pack = use(loadPack(packId));
   const scene = useScenes(packId).find((s) => s.id === sceneId);
 
   if (!scene) {
@@ -42,6 +44,7 @@ function Listen({
   return (
     <ListenScreen
       scene={scene}
+      grammar={breakdownGrammar(scene, pack.grammar)}
       target={getPackShell(packId).meta.target}
       onBack={() => goBack(router, `/story/${scene.id}`)}
     />

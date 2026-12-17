@@ -10,6 +10,7 @@ import { describe, it } from "node:test";
 import type { Item, Scene } from "../../packs/types.ts";
 import {
   breakdownGrammar,
+  breakdownParts,
   lineOfPrompt,
   sayingMaxMs,
   sceneProblems,
@@ -239,6 +240,29 @@ describe("breakdownGrammar", () => {
     assert.deepEqual(breakdownGrammar(scene, ITEMS), [
       { id: "grammar.polite", target: "-요", base: "polite ending" },
     ]);
+  });
+});
+
+describe("breakdownParts", () => {
+  const POLITE = { id: "grammar.polite", target: "-요", base: "polite ending" };
+
+  it("gives each part of the line the grammar point it names", () => {
+    assert.deepEqual(breakdownParts(CAFE.lines[2], [POLITE]), [
+      {
+        text: "커피요",
+        base: "coffee",
+        grammar: "grammar.polite",
+        point: POLITE,
+      },
+    ]);
+  });
+
+  it("gives no point to a part without grammar or one the list lacks", () => {
+    assert.deepEqual(
+      breakdownParts(CAFE.lines[1], [POLITE]).map((p) => p.point),
+      [null, null],
+    );
+    assert.equal(breakdownParts(CAFE.lines[2], [])[0]?.point, null);
   });
 });
 
