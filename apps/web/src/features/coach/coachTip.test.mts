@@ -6,6 +6,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { ARCADE_GAMES } from "@fluency-arcade/core/features/arcade/arcadeGames";
+
 import { BEST_TIP_GAMES, type HubStats, hubTip } from "./coachTip.ts";
 
 /** Day 20790 since 1970-01-01, a multiple of 2, 3 and 6. */
@@ -150,7 +152,23 @@ describe("hubTip", () => {
   });
 
   it("names only the ARCADE games that keep points: never a practice game or Avalanche run", () => {
-    assert.deepEqual(BEST_TIP_GAMES, ["wordbies", "listening", "numbers"]);
+    const practice = [
+      "word-strike",
+      "gap-guard",
+      "multiple-choice",
+      "matching-pairs",
+      "sentence-building",
+    ];
+
+    for (const game of BEST_TIP_GAMES) {
+      assert.ok(ARCADE_GAMES.includes(game), `${game} is on ARCADE`);
+    }
+
+    for (const game of [...practice, "typing-race"]) {
+      assert.ok(!BEST_TIP_GAMES.some((g) => g === game), `${game} is left out`);
+    }
+
+    assert.equal(BEST_TIP_GAMES.length, ARCADE_GAMES.length - 1);
   });
 
   it("gives the general nudge when the stats hold nothing to say", () => {
