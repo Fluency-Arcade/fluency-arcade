@@ -1,0 +1,15 @@
+- generic [ref=e20] clickable [onclick]
+  - banner
+    - heading "Fluency Arcade: choose another language" [level=1, ref=e2]
+      - link "Fluency Arcade: choose another language" [ref=e10]
+    - button "Menu: sound, language and sign in" [expanded=true, ref=e19]
+  - main
+    - generic [ref=e5] clickable [onclick]
+      - button "SIGN IN" [ref=e17]
+  - menu "Menu: sound, language and sign in"
+    - menuitemcheckbox "SOUND" [checked=true, ref=e21]
+      - StaticText "SOUND"
+    - menuitem "LANGUAGE" [ref=e22]
+      - StaticText "LANGUAGE"
+    - menuitem "SIGN IN" [ref=e23]
+- generic [ref=e15] clickable [onclick]
