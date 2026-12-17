@@ -41,7 +41,8 @@ export type SaidPrompt = Exclude<NumberPrompt, { kind: "sum" | "count" }>;
 
 /**
  * How the app said a prompt: the words, and for a time whether its clock
- * counts 12 hours (오후 3:45) or 24 (15:45), so the boxes show the hour as said.
+ * counts 12 hours (오후 3:45) or 24 (15:45), so the boxes show an am hour as
+ * said and a pm one on the 24-hour clock.
  */
 export interface SaidNumber {
   text: string;
