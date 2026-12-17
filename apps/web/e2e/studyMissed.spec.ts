@@ -10,7 +10,8 @@ import { t } from "./fixtures/text";
 
 /**
  * STUDY MISSED (#925): a game over with misses opens study mode on just
- * those words, as MISSED's deck named for the game. A guest finds the deck
+ * those words, as MISSED's deck named for the game; DAILY DONE's is in
+ * `daily.spec.ts`. A guest finds the deck
  * locked behind the sign-in ask; an account studies it.
  */
 
@@ -43,6 +44,23 @@ guest(
     await expect(deck).toContainText(en.study.signInToStudy);
   },
 );
+
+guest("a run with no misses shows no STUDY MISSED", async ({ page }) => {
+  await page.goto("/arcade/avalanche-run");
+  const start = page.getByRole("button", { name: en.start });
+
+  await expectHydrated(start);
+  await start.click();
+
+  // Nothing typed: the clock runs out, or the snow catches Stik, with no word missed.
+  const over = page
+    .getByRole("status")
+    .filter({ hasText: new RegExp(`${en.gameOver}|${en.race.timesUp}`) });
+
+  await fastForwardTo(page, over);
+  await expect(over.getByRole("button", { name: en.start })).toBeVisible();
+  await expect(studyMissed(page)).toHaveCount(0);
+});
 
 guest(
   "a link with no word the pack has opens study mode without MISSED's deck",
