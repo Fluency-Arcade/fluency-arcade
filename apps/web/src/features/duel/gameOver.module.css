@@ -83,6 +83,16 @@
   white-space: nowrap;
 }
 
+/* STUDY MISSED under START, an ink line box on the white board. */
+.studyMissed {
+  --btn-ink: var(--ink);
+  --btn-edge: var(--ink);
+  --btn-hover-bg: var(--track);
+  --btn-hover-edge: var(--ink);
+
+  margin-block-start: calc(8px * var(--s));
+}
+
 /* Nothing to review: the header stands alone in the middle of the board. */
 .alone {
   flex-direction: column;

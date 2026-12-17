@@ -19,6 +19,17 @@ describe("HUD aria labels", () => {
     assert.equal(t("race.timeLeftAria", { n: 2 }), "Time left 2 seconds");
   });
 
+  it("reads the time survived as one second or many", () => {
+    assert.equal(
+      t("race.timeSurvivedAria", { n: 1 }),
+      "Time survived 1 second",
+    );
+    assert.equal(
+      t("race.timeSurvivedAria", { n: 85 }),
+      "Time survived 85 seconds",
+    );
+  });
+
   it("reads the speed as one word per minute or many", () => {
     assert.equal(t("race.wpmAria", { n: 1 }), "1 word per minute");
     assert.equal(t("race.wpmAria", { n: 2 }), "2 words per minute");

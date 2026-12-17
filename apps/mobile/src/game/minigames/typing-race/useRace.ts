@@ -63,6 +63,7 @@ export function useRace(
       type: "start",
       pieces: dealAhead(draw, RACE.wordsAhead),
       at: performance.now(),
+      runMs: RACE.runMs,
     });
   });
 

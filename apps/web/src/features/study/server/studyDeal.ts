@@ -5,6 +5,7 @@ import {
 } from "@fluency-arcade/core/config/game";
 import { sceneWordIds } from "@fluency-arcade/core/features/story/scenes";
 import {
+  missedStudyIds,
   newWordIds,
   STUDY_SETS,
 } from "@fluency-arcade/core/features/study/studySets";
@@ -42,6 +43,8 @@ const dealSchema = z.strictObject({
   difficulty: z.enum(DIFFICULTIES),
   /** SCENE's scene. */
   sceneId: z.string().max(64).optional(),
+  /** MISSED's items, from a game over's STUDY MISSED. */
+  missedIds: z.array(z.string().max(64)).max(STUDY.missedMax).optional(),
 });
 
 /** The ids a study set deals, before the cards are made. */
@@ -50,7 +53,7 @@ async function dealtIds(
   deal: z.infer<typeof dealSchema>,
   rows: Awaited<ReturnType<typeof readAnswerRows>>,
 ): Promise<string[] | null> {
-  const { packId, set, direction, difficulty, sceneId } = deal;
+  const { packId, set, direction, difficulty, sceneId, missedIds } = deal;
 
   switch (set) {
     case "due":
@@ -74,6 +77,11 @@ async function dealtIds(
       return scene ? shuffle(sceneWordIds(scene)) : null;
     }
 
+    case "missed":
+      return missedIds
+        ? shuffle(missedStudyIds(await loadPack(packId), missedIds))
+        : null;
+
     default: {
       const unhandled: never = set;
 
@@ -86,7 +94,8 @@ async function dealtIds(
  * A session's cards from one study set (#764): DUE deals its due cards in
  * the direction's prompt kind, most at risk first, up to `STUDY.dueSession`;
  * NEW WORDS deals `STUDY.newSession` never-answered words of the difficulty,
- * shuffled; SCENE deals all of a scene's words, shuffled. Null for a
+ * shuffled; SCENE deals all of a scene's words, and MISSED every missed
+ * word it is handed that the pack has, shuffled. Null for a
  * request that doesn't read.
  */
 export async function readStudyDeal(

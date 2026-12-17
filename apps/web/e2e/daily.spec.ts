@@ -122,6 +122,10 @@ test("the daily, learned then played to the end through misses, is kept for the 
     new RegExp(en.daily.nextIn.replace(/\{\w+\}/g, "\\d+")),
   );
   await expect(done.getByRole("listitem")).toHaveCount(3);
+  // STUDY MISSED (#925): study mode's MISSED deck on the three items missed.
+  await expect(
+    done.getByRole("link", { name: t("studyMissed", { n: 3 }) }),
+  ).toHaveAttribute("href", /^\/study\?missed=[^&]+&from=daily$/);
   // Its BACK is named "Back", not "< BACK", and has focus.
   await expect(
     done.getByRole("button", { name: en.nav.backAria, exact: true }),

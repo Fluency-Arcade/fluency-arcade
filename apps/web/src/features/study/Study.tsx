@@ -16,7 +16,7 @@ import { FlashcardSession } from "./FlashcardSession";
 import { practiceHref, startPractice } from "./practiceLink";
 import type { StudyShelf } from "./server/data/studyShelf";
 import { Shelf } from "./Shelf";
-import { dealOrOffline, type StudyRun, type StudyScene } from "./studyDealing";
+import { dealOrOffline, type LinkedSet, type StudyRun } from "./studyDealing";
 import { studyDirection } from "./studyDirection";
 
 import s from "./study.module.css";
@@ -30,13 +30,13 @@ import s from "./study.module.css";
  */
 export function Study({
   shelf,
-  scene,
+  linked,
   dueOpen,
   bar,
 }: {
   shelf: StudyShelf | null;
-  /** The scene whose words SCENE's deck deals (`/study?scene=`); null for none. */
-  scene: StudyScene | null;
+  /** The deck a link opened study mode on (`/study?scene=`, `/study?missed=`); null for none. */
+  linked: LinkedSet | null;
   /** Opened from the Wordbook's PRACTISE N DUE (`/study?deck=due`): DUE's exercise list opens at once. */
   dueOpen: boolean;
   bar: ReactNode;
@@ -50,13 +50,15 @@ export function Study({
   const [dealing, startDeal] = useTransition();
 
   const deal = (set: StudySet, way: Direction, exercise: StudyExercise) => {
+    const ownLinked = linked?.set === set ? linked : null;
+
     startDeal(async () => {
       const dealt = await dealOrOffline(
         pack.meta.id,
         set,
         way,
         difficulty,
-        set === "scene" ? scene : null,
+        ownLinked,
       );
       const drill =
         dealt &&
@@ -71,11 +73,7 @@ export function Study({
 
       // A drill: its practice duel on the game page, on the words dealt.
       if (drill) {
-        startPractice(
-          drill.kind,
-          drill.itemIds,
-          set === "scene" && scene ? `/study?scene=${scene.id}` : "/study",
-        );
+        startPractice(drill.kind, drill.itemIds, ownLinked?.href ?? "/study");
         router.push(practiceHref(drill.kind));
 
         return;
@@ -109,7 +107,7 @@ export function Study({
       <main className={s.body}>
         <Shelf
           shelf={shelf}
-          scene={scene}
+          linked={linked}
           direction={direction}
           dealing={dealing}
           failed={failed}

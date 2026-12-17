@@ -1,7 +1,9 @@
+import { voiceToSet } from "@fluency-arcade/core/features/sound/voices";
+
 /**
- * Says `text` in the device's own voice for `lang` (only the language is set,
- * #838), cutting off any saying still going; `onEnd` runs once it is said, or
- * cut off.
+ * Says `text` in the device's own voice for `lang` where the browser marks
+ * one, else the best installed voice (`voiceToSet`), cutting off any saying
+ * still going; `onEnd` runs once it is said, or cut off.
  */
 export function sayLine(text: string, lang: string, onEnd: () => void): void {
   if (typeof speechSynthesis === "undefined") {
@@ -11,6 +13,7 @@ export function sayLine(text: string, lang: string, onEnd: () => void): void {
   const utterance = new SpeechSynthesisUtterance(text);
 
   utterance.lang = lang;
+  utterance.voice = voiceToSet(speechSynthesis.getVoices(), lang);
   utterance.addEventListener("end", onEnd);
   utterance.addEventListener("error", onEnd);
   speechSynthesis.cancel();

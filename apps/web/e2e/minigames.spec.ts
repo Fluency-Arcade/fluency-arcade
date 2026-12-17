@@ -199,8 +199,8 @@ test("Dance-off: Listening as an arcade game", async ({ page }) => {
   await expect(
     page.getByRole("group", { name: en.listening.meaningsLabel }),
   ).toHaveCount(0);
-  // Said in the device's own voice for the pack's language: only `lang` is
-  // set, never a voice (#838), though the fake voice is es-ES.
+  // Said in the device's own voice for the pack's language: the fake es-ES
+  // voice is marked default, so only `lang` is set, no voice (#838, #926).
   expect(
     await page.evaluate(() =>
       "e2eVoices" in window && Array.isArray(window.e2eVoices)
@@ -209,7 +209,17 @@ test("Dance-off: Listening as an arcade game", async ({ page }) => {
     ),
   ).toEqual({ lang: "es", voice: null });
   await answerListening(page, withoutClarifier);
-  await finish(page);
+  await expect(hearts(page, RULES.startHearts - 1)).toBeVisible();
+  await playToGameOver(page, RULES.startHearts - 1);
+  // The result shows the score as the HUD does: four digits, zero-padded.
+  await expect(
+    page.getByText(
+      new RegExp(
+        `^${en.danceOff.result.replace("{score}", "\\d{4}").replace("{stage}", "\\d+")}`,
+      ),
+    ),
+  ).toBeVisible();
+  await startAgain(page);
 });
 
 test("Listening's SENTENCES says a sentence, again slower, and is remembered", async ({
@@ -295,6 +305,25 @@ for (const [kind, random] of [
     await finish(page);
   });
 }
+
+test("Ticket office: a date typed month then day is PAID", async ({ page }) => {
+  const boxes = page.getByRole("main").getByRole("textbox");
+
+  await page.addInitScript(() => {
+    Math.random = () => 0.3;
+  });
+  await startDuel(page, en.modes.numbers);
+  await expect(
+    page.getByText(en.numbers.kinds.date, { exact: true }),
+  ).toBeVisible();
+  await expect(boxes).toBeEditable();
+  const dayMonth = await numberDigits(page);
+
+  await boxes.fill(dayMonth.slice(2) + dayMonth.slice(0, 2));
+  await boxes.press("Enter");
+  await expect(band(page, en.numbers.right)).toBeVisible();
+  await expect(page.getByText(en.numbers.paid)).toBeVisible();
+});
 
 test("Ticket office: a traveller served, the next out of patience, then NO TICKET at game over", async ({
   page,
@@ -540,7 +569,7 @@ test("Typing race", async ({ page }) => {
   await expect(input).toBeEditable();
 });
 
-test("Avalanche run: a player who keeps ahead of the snow gets away at 0:00", async ({
+test("Avalanche run has no time limit: past 1:00 the slope keeps getting steeper until the snow catches Stik", async ({
   page,
 }) => {
   const text = page
@@ -548,18 +577,23 @@ test("Avalanche run: a player who keeps ahead of the snow gets away at 0:00", as
     .filter({ hasText: en.race.textLabel })
     .locator(`[lang='${LANGS.target}']`);
   const input = page.getByRole("textbox", { name: en.race.inputLabel });
+  const band = (n: number) =>
+    page.getByRole("status").getByText(t("race.checkpoint", { n }));
+  const clock = page.getByRole("timer");
 
   await startDuel(page, en.modes["typing-race"]);
   await expect(text).toBeVisible();
   await expectHydrated(input);
   // The clock holds between bursts, so each word lands when the test says.
   await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
-  // Three words right every 5 s outrun a guest's set pace, past both
-  // checkpoints too (the bursts land up to a second later than planned here).
+  // Four words right every 5 s outrun a guest's set pace past 1:20, its
+  // fourth checkpoint (the bursts land up to a few seconds later than
+  // planned here).
   const burstMs = 5000;
-  const bursts = RACE.runMs / burstMs - 1;
-  const done = Array.from({ length: bursts * 3 }, (_, i) => {
-    const at = burstMs * (Math.floor(i / 3) + 1) + 1000;
+  const perBurst = 4;
+  const lastMs = AVALANCHE.checkpointEveryMs * 4;
+  const done = Array.from({ length: (lastMs / burstMs) * perBurst }, (_, i) => {
+    const at = burstMs * (Math.floor(i / perBurst) + 1) + 1000;
 
     return { typed: "", right: true, startedAt: at, endedAt: at };
   });
@@ -568,29 +602,50 @@ test("Avalanche run: a player who keeps ahead of the snow gets away at 0:00", as
     avalancheAt(
       { startedAt: 0, done },
       avalanchePace(null, DEFAULT_DIFFICULTY),
-      RACE.runMs,
+      lastMs + burstMs,
     ).caughtAt,
   ).toBeNull();
 
-  for (let burst = 0; burst < bursts; burst++) {
-    await page.clock.fastForward(burstMs);
+  let typed = 0;
+  const burst = async () => {
     const words = await text.locator(":scope > span").allInnerTexts();
 
     await input.pressSequentially(
-      `${words.slice(burst * 3, burst * 3 + 3).join(" ")} `,
+      `${words.slice(typed, typed + perBurst).join(" ")} `,
     );
-    await expect(
-      page.getByRole("img", {
-        name: t("race.wpmAria", { n: (burst + 1) * 3 }),
-      }),
-    ).toBeVisible();
-  }
+    typed += perBurst;
+    await expect(input).toHaveValue("");
+  };
+  // Bursts up to a few seconds before checkpoint `n`, then one second at a
+  // time until its STEEPER! band shows (it stays up longer than a second).
+  const burstsTo = async (n: number) => {
+    const bursts = (AVALANCHE.checkpointEveryMs * n) / burstMs - 1;
 
-  await fastForwardTo(page, page.getByText(en.race.timesUp));
+    while (typed / perBurst < bursts) {
+      await page.clock.fastForward(burstMs);
+      await burst();
+    }
+
+    await fastForwardTo(page, band(n));
+  };
+
+  // 1:00 survived: no time's up, the third checkpoint.
+  await burstsTo(3);
+  await expect(clock).toHaveText(/1:0\d/);
+  await expect(page.getByText(en.race.timesUp)).toHaveCount(0);
+  await burst();
+  // 1:20: steeper again.
+  await burstsTo(4);
+  await expect(clock).toHaveText(/1:2\d/);
+  // Nothing more typed: the snow catches Stik, and game over shows how long
+  // he lasted.
+  await fastForwardTo(page, page.getByText(en.gameOver));
   await expect(
-    page.getByRole("status").getByText(en.race.gotAway, { exact: true }),
+    page.getByRole("status").getByText(en.race.caught, { exact: true }),
   ).toBeVisible();
-  await expect(page.getByText(en.gameOver)).toHaveCount(0);
+  await expect(
+    page.getByText(new RegExp(t("race.lasted", { time: "1:[2-9]\\d" }))),
+  ).toBeVisible();
 });
 
 test("Avalanche run: the slope gets steeper, and the first catch ends the run", async ({
@@ -626,7 +681,7 @@ test("Avalanche run: the slope gets steeper, and the first catch ends the run", 
   await expectHydrated(input);
   // At a guest's set pace, three words typed right halfway to the first
   // checkpoint keep Stik ahead of the wave until it, and no further.
-  const [first] = AVALANCHE.checkpointsMs;
+  const first = AVALANCHE.checkpointEveryMs;
   const pace = avalanchePace(null, DEFAULT_DIFFICULTY);
   const typed = [1, 2, 3].map(() => ({
     typed: "",
@@ -645,10 +700,8 @@ test("Avalanche run: the slope gets steeper, and the first catch ends the run", 
   const words = await text.locator(":scope > span").allInnerTexts();
 
   await input.pressSequentially(`${words.slice(0, 3).join(" ")} `);
-  await expect(
-    page.getByRole("img", { name: t("race.wpmAria", { n: 3 }) }),
-  ).toBeVisible();
-  // 0:40 on the clock: the first checkpoint, still ahead.
+  await expect(input).toHaveValue("");
+  // 0:20 survived: the first checkpoint, still ahead.
   await page.clock.fastForward(first / 2);
   await expect(
     page.getByRole("status").getByText(en.race.steeper),

@@ -2,14 +2,12 @@ import { initialWordbies } from "@fluency-arcade/core/features/wordbies/wordbies
 
 import type { Translator } from "@/i18n/translator";
 
-import { ChevronIcon } from "../../components/icons/ChevronIcon";
-import { SpeakerIcon } from "../../components/icons/SpeakerIcon";
 import { Skeleton } from "../../components/Skeleton";
+import { ModeBarSkeleton } from "../duel/DuelSkeleton";
 import { NamePlate } from "../duel/NamePlate";
 import { WordbiesHud } from "./WordbiesHud";
 import { WordbiesScene } from "./WordbiesScene";
 
-import n from "../../components/nav.module.css";
 import u from "../../components/ui/ui.module.css";
 import e from "../duel/enterButton.module.css";
 import styles from "../duel/game.module.css";
@@ -28,17 +26,7 @@ export function WordbiesSkeleton({ t }: { t: Translator }) {
   return (
     <Skeleton status={t("nav.loading")}>
       <div className={`${styles.screen} ${styles.arcadeScreen} ${w.screen}`}>
-        <div className={styles.modeBar}>
-          <span className={`${u.button} ${styles.modeButton}`}>
-            <ChevronIcon className={styles.backChevron} />
-            {t("nav.back")}
-          </span>
-          <span
-            className={`${u.button} ${u.icon} ${n.soundButton} ${styles.modeSound}`}
-          >
-            <SpeakerIcon on className={n.soundIcon} />
-          </span>
-        </div>
+        <ModeBarSkeleton t={t} />
         <div className={`${styles.board} ${w.board}`}>
           <NamePlate name={t("wordbies.name")} />
           <WordbiesHud state={fresh} />

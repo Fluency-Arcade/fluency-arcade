@@ -19,7 +19,7 @@
   border-top: 4px solid var(--strip);
 }
 
-/* The result at the left, BACK at the right; BACK wraps under it when the row is too narrow. */
+/* The title at the left, BACK and STUDY MISSED at the right; they wrap under it when the row is too narrow. */
 .header {
   display: flex;
   flex-wrap: wrap;
@@ -33,6 +33,14 @@
   font-weight: 700;
   line-height: 1;
   letter-spacing: 3px;
+}
+
+/* BACK, then STUDY MISSED when the day's set had misses. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(10px * var(--s));
+  align-items: center;
 }
 
 .back {

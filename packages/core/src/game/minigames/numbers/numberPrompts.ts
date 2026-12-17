@@ -41,7 +41,8 @@ export type SaidPrompt = Exclude<NumberPrompt, { kind: "sum" | "count" }>;
 
 /**
  * How the app said a prompt: the words, and for a time whether its clock
- * counts 12 hours (오후 3:45) or 24 (15:45), so the boxes show the hour as said.
+ * counts 12 hours (오후 3:45) or 24 (15:45), so the boxes show an am hour as
+ * said and a pm one on the 24-hour clock.
  */
 export interface SaidNumber {
   text: string;
@@ -259,11 +260,11 @@ function numberChoices(
   return shuffle([...shown], settings.random);
 }
 
-/** The one right answer to a date, a sum, a price or a count. */
-function oneAnswer(prompt: Exclude<NumberPrompt, { kind: "time" }>): string {
+/** The one right answer to a sum, a price or a count. */
+function oneAnswer(
+  prompt: Exclude<NumberPrompt, { kind: "time" | "date" }>,
+): string {
   switch (prompt.kind) {
-    case "date":
-      return pad(prompt.day) + pad(prompt.month);
     case "sum":
       return String(
         prompt.op === "plus" ? prompt.a + prompt.b : prompt.a - prompt.b,
@@ -275,17 +276,33 @@ function oneAnswer(prompt: Exclude<NumberPrompt, { kind: "time" }>): string {
   }
 }
 
+/** The answer shown first, then any other right answer, once each. */
+const answers = (digits: string, other: string) => ({
+  digits,
+  accepted: digits === other ? [digits] : [digits, other],
+});
+
 /**
  * A prompt's answer in digits: `digits` as the boxes show it once the round
- * is over (a time's hour as said), and every answer that is right. A time
- * takes the hour on either clock: 오후 3:45 is 0345 or 1545, midnight 12 or 00.
- * A sum is its result, a price its amount and a count how many, with no
- * leading zeros.
+ * is over, and every answer that is right. A time takes the hour on either
+ * clock: 오후 3:45 is 1545 or 0345, midnight 12 or 00. It shows on the clock
+ * it is said on, except that an afternoon hour said on the 12-hour clock
+ * shows on the 24-hour one, so it reads as pm: 15:45, not 03:45. A date
+ * shows day then month and is right in either order, since the prompt says
+ * which is which: 4 December is 0412 or 1204. A sum is its result, a price
+ * its amount and a count how many, with no leading zeros.
  */
 export function numberAnswer(
   prompt: NumberPrompt,
   twelveHour: boolean,
 ): { digits: string; accepted: string[] } {
+  if (prompt.kind === "date") {
+    return answers(
+      pad(prompt.day) + pad(prompt.month),
+      pad(prompt.month) + pad(prompt.day),
+    );
+  }
+
   if (prompt.kind !== "time") {
     const digits = oneAnswer(prompt);
 
@@ -295,9 +312,8 @@ export function numberAnswer(
   const { hour, minute } = prompt;
   const h12 = pad(((hour + 11) % 12) + 1) + pad(minute);
   const h24 = pad(hour) + pad(minute);
-  const [said, twin] = twelveHour ? [h12, h24] : [h24, h12];
 
-  return { digits: said, accepted: said === twin ? [said] : [said, twin] };
+  return twelveHour && hour < 12 ? answers(h12, h24) : answers(h24, h12);
 }
 
 /** Digits as the boxes show them, with the colon or slash drawn between: 03:45, 14/12; a sum, a price or a count bare: 12, 3000. */

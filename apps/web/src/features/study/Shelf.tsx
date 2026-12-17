@@ -11,9 +11,9 @@ import { Button } from "../../components/ui/Button";
 import { DirectionSwitch } from "../settings/SettingsSwitches";
 import { ChevronIcon } from "./DeckIcons";
 import { DueDeck, LockedDeck, NewDeck } from "./Decks";
-import { SceneDeck } from "./SceneDeck";
+import { LinkedDeck } from "./LinkedDeck";
 import type { StudyShelf } from "./server/data/studyShelf";
-import type { StudyScene } from "./studyDealing";
+import type { LinkedSet } from "./studyDealing";
 import { studyDirection } from "./studyDirection";
 
 import tm from "../../components/title.module.css";
@@ -22,13 +22,13 @@ import s from "./study.module.css";
 /**
  * The deck shelf (board St58ADesk, St58APhone): CHOOSE A DECK with the
  * direction switch and the way to the Wordbook, then one deck per study
- * set, and a story mode scene's when one is asked for (`scene`), else an
- * empty place. A guest
+ * set, and the deck a link asked for (`linked`: a story mode scene's or a
+ * game over's missed items), else an empty place. A guest
  * sees the decks locked and the sign-in ask.
  */
 export function Shelf({
   shelf,
-  scene,
+  linked,
   direction,
   dealing,
   failed,
@@ -36,7 +36,7 @@ export function Shelf({
   onStudy,
 }: {
   shelf: StudyShelf | null;
-  scene: StudyScene | null;
+  linked: LinkedSet | null;
   direction: Direction;
   dealing: boolean;
   failed: boolean;
@@ -91,7 +91,7 @@ export function Shelf({
       )}
       <ShelfDecks
         shelf={shelf}
-        scene={scene}
+        linked={linked}
         direction={direction}
         dealing={dealing}
         signedIn={signedIn}
@@ -102,10 +102,10 @@ export function Shelf({
   );
 }
 
-/** The decks: DUE and NEW WORDS (locked for a guest), then SCENE's or the empty place for one. */
+/** The decks: DUE and NEW WORDS (locked for a guest), then the linked deck (locked too) or the empty place for one. */
 function ShelfDecks({
   shelf,
-  scene,
+  linked,
   direction,
   dealing,
   signedIn,
@@ -113,7 +113,7 @@ function ShelfDecks({
   onStudy,
 }: {
   shelf: StudyShelf | null;
-  scene: StudyScene | null;
+  linked: LinkedSet | null;
   direction: Direction;
   dealing: boolean;
   signedIn: boolean;
@@ -144,15 +144,15 @@ function ShelfDecks({
           <LockedDeck set="new" />
         </>
       )}
-      {scene ? (
+      {linked ? (
         signedIn ? (
-          <SceneDeck
-            scene={scene}
+          <LinkedDeck
+            linked={linked}
             dealing={dealing}
-            onStudy={(exercise) => onStudy("scene", exercise)}
+            onStudy={(exercise) => onStudy(linked.set, exercise)}
           />
         ) : (
-          <LockedDeck set="scene" />
+          <LockedDeck set={linked.set} />
         )
       ) : (
         <div className={s.slot} aria-hidden="true" />

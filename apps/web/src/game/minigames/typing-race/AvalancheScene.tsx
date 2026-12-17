@@ -79,28 +79,16 @@ export function AvalancheScene({
 }
 
 /**
- * Game over's strip over the result: Stik cheering at the lodge when he got
- * away, or dusted with snow beside the wave when it caught him.
+ * Game over's strip over the result: Stik dusted with snow beside the wave
+ * that caught him, the only way a run ends (#923).
  */
-export function AvalancheStrip({ caught }: { caught: boolean }) {
+export function AvalancheStrip() {
   return (
-    <div
-      className={`${a.scene} ${a.still} ${a.strip} ${caught ? "" : a.away}`}
-      aria-hidden="true"
-    >
+    <div className={`${a.scene} ${a.still} ${a.strip}`} aria-hidden="true">
       <div className={a.art}>
         <Mountain />
-        {caught ? (
-          <>
-            <Wave surge={false} />
-            <Sled pose="dusted" />
-          </>
-        ) : (
-          <>
-            <span className={`${a.sprite} ${a.lodge}`} />
-            <Sled pose="cheer" />
-          </>
-        )}
+        <Wave surge={false} />
+        <Sled pose="dusted" />
       </div>
     </div>
   );
