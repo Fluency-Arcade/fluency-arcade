@@ -99,6 +99,14 @@ describe("a mistyped word in the review", () => {
     ]);
   });
 
+  it("marks a curly apostrophe right, shown as typed", () => {
+    assert.deepEqual(typedLetters("l'été", "l\u2019été").slice(0, 2), [
+      { ch: "l", right: true },
+      { ch: "\u2019", right: true },
+    ]);
+    assert.ok(typedLetters("l'été", "l\u2019été").every((l) => l.right));
+  });
+
   it("marks letters typed past the word's end wrong", () => {
     assert.deepEqual(typedLetters("no", "nop").at(-1), {
       ch: "p",

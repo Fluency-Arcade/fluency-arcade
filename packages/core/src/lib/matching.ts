@@ -74,10 +74,15 @@ function splitElided(
   return null;
 }
 
+/** `text` with every curly or modifier-letter apostrophe typed as the straight one. */
+export function straightApostrophes(text: string): string {
+  return text.replace(APOSTROPHES, "'");
+}
+
 /** Unicode form, diacritics, punctuation, case and spacing, as the pack sets them. */
 function clean(raw: string, settings: MatchingSettings, lang: string): string {
   const form = settings.normalization ?? "NFC";
-  let s = raw.normalize(form).replace(APOSTROPHES, "'").trim();
+  let s = straightApostrophes(raw.normalize(form)).trim();
 
   if (settings.ignoreDiacritics) {
     // Decompose, drop combining marks, recompose. Hangul jamo are letters,

@@ -9,7 +9,7 @@ import { findItem } from "../../../packs/index.ts";
 import type { LanguagePack, Script } from "../../../packs/types.ts";
 import type { RaceState } from "./race.ts";
 import type { RaceMiss } from "./raceRounds.ts";
-import { splitTyped } from "./raceWord.ts";
+import { sameText, splitTyped } from "./raceWord.ts";
 
 /**
  * What the run is given for a change of the input. A word finished on the
@@ -48,7 +48,7 @@ export function runsLow(
   );
 }
 
-/** What was typed, letter by letter: wrong where it isn't the shown word's letter. */
+/** What was typed, letter by letter as typed: wrong where it isn't the shown word's letter. */
 export function typedLetters(
   shown: string,
   typed: string,
@@ -57,7 +57,7 @@ export function typedLetters(
 
   return Array.from(typed.normalize("NFC")).map((ch, i) => ({
     ch,
-    right: want[i] === ch,
+    right: i < want.length && sameText(want[i], ch),
   }));
 }
 
