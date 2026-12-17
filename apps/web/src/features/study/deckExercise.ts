@@ -17,10 +17,11 @@ const stored = (set: StudySet) =>
 /**
  * Each study deck's exercise, remembered in this browser (ADR 0011) like
  * the study direction, starting as Flashcards. SCENE keeps one for every
- * scene.
+ * scene, MISSED one for every game over.
  */
 export const deckExercise: Record<StudySet, ReturnType<typeof stored>> = {
   due: stored("due"),
   new: stored("new"),
   scene: stored("scene"),
+  missed: stored("missed"),
 };

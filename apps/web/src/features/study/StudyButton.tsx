@@ -20,6 +20,8 @@ const ANCHORS: Record<StudySet, string | undefined> = {
   due: s.anchorDue,
   new: s.anchorNew,
   scene: s.anchorScene,
+  // MISSED takes SCENE's place on the shelf; the two are never shown together.
+  missed: s.anchorScene,
 };
 
 /**

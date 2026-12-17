@@ -3,7 +3,7 @@ import { MenuAccountCorner } from "../account/AccountCorner";
 import { AreaBar } from "../hub/AreaBar";
 import type { StudyShelf } from "./server/data/studyShelf";
 import { Study } from "./Study";
-import type { StudyScene } from "./studyDealing";
+import type { LinkedSet } from "./studyDealing";
 
 /**
  * `/study` (#764): the deck shelf under the shared top bar, whose BACK goes
@@ -12,12 +12,12 @@ import type { StudyScene } from "./studyDealing";
  */
 export function StudyScreen({
   shelf,
-  scene,
+  linked,
   dueOpen,
 }: {
   shelf: StudyShelf | null;
-  /** Opened from a story mode scene's STUDY step: its deck, and BACK goes to the scene. */
-  scene: StudyScene | null;
+  /** Opened on a linked deck: a story mode scene's STUDY step (BACK goes to the scene) or a game over's STUDY MISSED. */
+  linked: LinkedSet | null;
   /** Opened from the Wordbook's PRACTISE N DUE (`?deck=due`): DUE's exercise list opens at once. */
   dueOpen: boolean;
 }) {
@@ -25,12 +25,16 @@ export function StudyScreen({
     <MenuScreen>
       <Study
         shelf={shelf}
-        scene={scene}
+        linked={linked}
         dueOpen={dueOpen}
         bar={
           <AreaBar
             screen="study"
-            scene={scene ? { back: `/story/${scene.id}` } : undefined}
+            scene={
+              linked?.set === "scene"
+                ? { back: `/story/${linked.id}` }
+                : undefined
+            }
             account={<MenuAccountCorner />}
           />
         }

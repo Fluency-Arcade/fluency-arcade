@@ -328,6 +328,8 @@ export const en = {
   stageUp: "STAGE {stage}",
   comeback: "COMEBACK",
   gameOver: "GAME OVER",
+  /** At game over, after a run with misses (#925): study mode on the {n} words missed. */
+  studyMissed: "STUDY MISSED ({n})",
   finalScore: "SCORE {score}",
   newBest: "NEW BEST!",
   toReview: "TO REVIEW",
@@ -805,11 +807,17 @@ export const en = {
     /** {from} and {to} are language names. */
     directionAria: "Swap direction, now {from} to {to}",
     wordbook: "WORDBOOK",
-    sets: { due: "DUE", new: "NEW WORDS", scene: "SCENE" },
+    sets: { due: "DUE", new: "NEW WORDS", scene: "SCENE", missed: "MISSED" },
     /** A scene's deck (story mode's STUDY step): its words, all in one session. */
     sceneWords:
       "{n, plural, one {word in this scene} other {words in this scene}}",
     guestScene: "The words of a story mode scene",
+    /** A game over's deck (its STUDY MISSED, #925): the words missed in that run, all in one session. */
+    missedWords: "{n, plural, one {word you missed} other {words you missed}}",
+    /** MISSED's set name: {game} is the game the words were missed in (Avalanche run, the daily challenge). */
+    missedIn: "Missed in {game}",
+    missedInDaily: "the daily challenge",
+    guestMissed: "The words you missed in a game",
     dueNow: "{n, plural, one {card due now} other {cards due now}}",
     dueNone: "Nothing due right now",
     dueFresh:

@@ -8,13 +8,25 @@ import { loadStudyDeal } from "@/server/reads";
 import { duelsSent } from "../duel/history";
 import type { StudyCard } from "./server/studyDeal";
 
-/** A story mode scene as SCENE's deck deals it: its id, name and number of words. */
-export type StudyScene = { id: string; name: string; words: number };
+/**
+ * The deck a link opens study mode on, in the shelf's third place: a story
+ * mode scene's (its STUDY step, `?scene=`) or a game over's missed items
+ * (STUDY MISSED, `?missed=`, #925). `name` is the set's name, `words` how
+ * many it deals, and `href` the address that opens it, where a drill's
+ * BACK returns.
+ */
+export type LinkedSet = {
+  name: string;
+  words: number;
+  href: `/study?${string}`;
+} & (
+  { set: "scene"; id: string } | { set: "missed"; itemIds: readonly string[] }
+);
 
-/** A session dealt: its study set (and SCENE's scene) and direction, the pack's words and its cards. */
+/** A session dealt: its study set (and the linked deck it is, if any) and direction, the pack's words and its cards. */
 export type StudyRun = {
   set: StudySet;
-  scene: StudyScene | null;
+  linked: LinkedSet | null;
   direction: Direction;
   pack: LanguagePack;
   cards: StudyCard[];
@@ -31,7 +43,8 @@ export async function dealOrOffline(
   set: StudySet,
   direction: Direction,
   difficulty: Difficulty,
-  scene: StudyScene | null,
+  /** The linked deck, when `set` is its set. */
+  linked: LinkedSet | null,
 ): Promise<StudyRun | undefined> {
   try {
     await duelsSent();
@@ -42,12 +55,13 @@ export async function dealOrOffline(
         set,
         direction,
         difficulty,
-        ...(scene && { sceneId: scene.id }),
+        ...(linked?.set === "scene" && { sceneId: linked.id }),
+        ...(linked?.set === "missed" && { missedIds: linked.itemIds }),
       }),
       loadPack(packId),
     ]);
 
-    return cards ? { set, scene, direction, pack, cards } : undefined;
+    return cards ? { set, linked, direction, pack, cards } : undefined;
   } catch {
     return undefined;
   }

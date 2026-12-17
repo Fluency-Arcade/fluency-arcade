@@ -455,6 +455,8 @@ export const STUDY = {
   newSession: 10,
   /** The other cards shown before a card rated AGAIN comes back. */
   againGap: 3,
+  /** The most items a MISSED set takes from a game over's address (#925): more than any run misses, and the address stays short. */
+  missedMax: 100,
 } as const;
 
 /** The minigame id a flashcard session's duel is kept under: study mode, not a minigame (#764). */
