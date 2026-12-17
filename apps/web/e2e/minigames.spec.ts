@@ -199,8 +199,8 @@ test("Dance-off: Listening as an arcade game", async ({ page }) => {
   await expect(
     page.getByRole("group", { name: en.listening.meaningsLabel }),
   ).toHaveCount(0);
-  // Said in the device's own voice for the pack's language: only `lang` is
-  // set, never a voice (#838), though the fake voice is es-ES.
+  // Said in the device's own voice for the pack's language: the fake es-ES
+  // voice is marked default, so only `lang` is set, no voice (#838, #926).
   expect(
     await page.evaluate(() =>
       "e2eVoices" in window && Array.isArray(window.e2eVoices)
@@ -295,6 +295,26 @@ for (const [kind, random] of [
     await finish(page);
   });
 }
+
+test("Ticket office: a date typed month then day is PAID", async ({ page }) => {
+  const boxes = page.getByRole("main").getByRole("textbox");
+
+  await page.addInitScript(() => {
+    Math.random = () => 0.3;
+  });
+  await startDuel(page, en.modes.numbers);
+  await expect(
+    page.getByText(en.numbers.kinds.date, { exact: true }),
+  ).toBeVisible();
+  await expect(boxes).toBeEditable();
+  const dayMonth = await numberDigits(page);
+
+  await boxes.fill(dayMonth.slice(2) + dayMonth.slice(0, 2));
+  await boxes.press("Enter");
+  await expect(band(page, en.numbers.right)).toBeVisible();
+  await expect(page.getByText(en.numbers.paid)).toBeVisible();
+  await finish(page);
+});
 
 test("Ticket office: a traveller served, the next out of patience, then NO TICKET at game over", async ({
   page,
