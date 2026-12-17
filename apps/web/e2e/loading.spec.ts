@@ -224,6 +224,18 @@ guest(
   },
 );
 
+guest(
+  "an arcade game's skeleton has no name plate, as the loaded game (#903)",
+  async ({ page, browser }) => {
+    await page.goto("/");
+    // An arcade game has no name plate (#821), loading or loaded.
+    const arcade = await staticShell(page, browser, "/arcade/dance-off");
+
+    await expect(arcade.locator("[inert] h1")).toHaveCount(0);
+    await arcade.context().close();
+  },
+);
+
 signedIn(
   "Daily: the learn screen's frame is in the first paint (#502)",
   async ({ page, browser }) => {

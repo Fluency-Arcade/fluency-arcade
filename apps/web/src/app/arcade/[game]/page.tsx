@@ -1,9 +1,11 @@
 import { WORDBIES_ID } from "@fluency-arcade/core/config/game";
+import { ARCADE_GAMES } from "@fluency-arcade/core/features/arcade/arcadeGames";
 import {
   GAME_SLUGS,
   type GameId,
   gameOfSlug,
 } from "@fluency-arcade/core/game/gamePaths";
+import { modeName } from "@fluency-arcade/core/game/modeName";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
@@ -37,14 +39,14 @@ async function gameFor(params: Params): Promise<GameId> {
   return game;
 }
 
-/** A game's run, like the daily duel: not indexed; the ARCADE page is. */
+/** A game's run, titled by its name; like the daily duel, not indexed: the ARCADE page is. */
 export async function generateMetadata({
   params,
 }: PageProps<"/arcade/[game]">): Promise<Metadata> {
   const [t, game] = await Promise.all([getTranslations(), gameFor(params)]);
 
   return {
-    title: game === WORDBIES_ID ? t("wordbies.title") : t("nav.arcadeTitle"),
+    title: modeName(t, game),
     robots: { index: false },
   };
 }
@@ -54,11 +56,14 @@ export async function generateMetadata({
  * ARCADE card or by a practice link. The slug is read in a Suspense hole,
  * so the route keeps a static shell (as `/learn/[language]` does); each
  * game's shell is its skeleton, and the run streams in once the chosen
- * pack and the account are read (ADR 0011).
+ * pack and the account are read (ADR 0011). While a game's own shell is
+ * rebuilt (a best saved expires it at once, `updateTag`), the route's
+ * shell is served, which can't know the game: it shows a game's frame
+ * with no plate, never a blank page (#903).
  */
 export default function GamePage({ params }: PageProps<"/arcade/[game]">) {
   return (
-    <Suspense>
+    <Suspense fallback={<Fallback />}>
       <GameShell params={params} />
     </Suspense>
   );
@@ -74,16 +79,27 @@ async function GameShell({ params }: { params: Params }) {
   );
 }
 
-/** The static shell's skeleton of the game's frame. */
-async function Fallback({ game }: { game: GameId }) {
+/**
+ * The static shell's skeleton of the game's frame, as the loaded `Duel`
+ * shows it: an arcade game's wide screen with no name plate (#821), a
+ * practice game's with its own name on the plate (#903). With no `game`
+ * (the route's shell) it is an arcade game's frame, as most games opened
+ * from ARCADE are.
+ */
+async function Fallback({ game }: { game?: GameId }) {
   const t = await getTranslations();
+  const arcade = game == null || ARCADE_GAMES.some((g) => g === game);
 
   return (
     <div className={styles.page}>
       {game === WORDBIES_ID ? (
         <WordbiesSkeleton t={t} />
       ) : (
-        <DuelSkeleton t={t} plate={t("nav.arcade")} arcade />
+        <DuelSkeleton
+          t={t}
+          plate={arcade ? undefined : modeName(t, game).toUpperCase()}
+          arcade={arcade}
+        />
       )}
     </div>
   );
