@@ -8,7 +8,6 @@ import type { LanguagePack, Scene } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 import { useEffect, useEffectEvent } from "react";
 
-import { stikReaction } from "@/features/coach/stik";
 import { gapGuard } from "@/game/minigames/gap-guard/GapGuard";
 import { sentenceBuilding } from "@/game/minigames/sentence-building/SentenceBuilding";
 import { wordStrike } from "@/game/minigames/word-strike/WordStrike";
@@ -89,11 +88,7 @@ export function StoryGame({
           aria-hidden="true"
         />
       )}
-      <DuelModeBar
-        state={state}
-        stik={stikReaction(state, fuseLit)}
-        onMenu={onBack}
-      />
+      <DuelModeBar onMenu={onBack} />
       <div
         className={`${styles.board} ${lost ? (missesOf(state.rounds).length % 2 ? styles.boardJolt : styles.boardJoltAgain) : ""}`}
       >

@@ -242,16 +242,23 @@ describe("drawNumberPrompt by difficulty", () => {
 });
 
 describe("numberAnswer", () => {
-  it("shows the hour as said and accepts its 24-hour twin", () => {
+  it("shows a pm hour on the 24-hour clock and accepts its 12-hour twin", () => {
     const time = { kind: "time", hour: 15, minute: 45 } as const;
 
     assert.deepEqual(numberAnswer(time, true), {
-      digits: "0345",
-      accepted: ["0345", "1545"],
+      digits: "1545",
+      accepted: ["1545", "0345"],
     });
     assert.deepEqual(numberAnswer(time, false), {
       digits: "1545",
       accepted: ["1545", "0345"],
+    });
+  });
+
+  it("shows an am hour as said on the 12-hour clock", () => {
+    assert.deepEqual(numberAnswer({ kind: "time", hour: 0, minute: 5 }, true), {
+      digits: "1205",
+      accepted: ["1205", "0005"],
     });
   });
 
@@ -261,8 +268,8 @@ describe("numberAnswer", () => {
       ["1205", "0005"],
     );
     assert.deepEqual(
-      numberAnswer({ kind: "time", hour: 12, minute: 30 }, false).accepted,
-      ["1230"],
+      numberAnswer({ kind: "time", hour: 12, minute: 30 }, true),
+      { digits: "1230", accepted: ["1230"] },
     );
   });
 
@@ -273,10 +280,17 @@ describe("numberAnswer", () => {
     });
   });
 
-  it("writes a date day then month", () => {
+  it("shows a date day then month and accepts it month then day too", () => {
     assert.deepEqual(numberAnswer({ kind: "date", month: 12, day: 4 }, false), {
       digits: "0412",
-      accepted: ["0412"],
+      accepted: ["0412", "1204"],
+    });
+  });
+
+  it("has one answer for a date that reads the same in either order", () => {
+    assert.deepEqual(numberAnswer({ kind: "date", month: 5, day: 5 }, false), {
+      digits: "0505",
+      accepted: ["0505"],
     });
   });
 });
@@ -452,8 +466,8 @@ describe("startNumberDraw for a pack with number spelling (#878)", () => {
 
     assert.equal(round.prompt.text, "오후 세 시 사십오 분");
     assert.equal(round.written, true);
-    assert.equal(round.reveal.text, "03:45");
-    assert.deepEqual(round.accepted, ["0345", "1545"]);
+    assert.equal(round.reveal.text, "15:45");
+    assert.deepEqual(round.accepted, ["1545", "0345"]);
   });
 
   it("leaves a pack with no spelling heard only, as the app says it", () => {
@@ -560,6 +574,30 @@ describe("startNumberDraw with PICK", () => {
       "sum",
       "time",
     ]);
+  });
+
+  it("shows a pm time's options on the 24-hour clock, as its reveal", () => {
+    const draw = startNumberDraw(korean, say, {
+      year: 2027,
+      random: seededRandom("pm"),
+      pick: true,
+    });
+    const hours = new Set<number>();
+
+    for (let i = 0; i < 200; i++) {
+      const round = draw.next();
+
+      if (round.number === "time") {
+        for (const o of round.options ?? []) {
+          hours.add(Number(o.slice(0, 2)));
+        }
+      }
+    }
+
+    assert.ok(
+      [...hours].some((h) => h > 12),
+      [...hours].join(" "),
+    );
   });
 
   it("keeps a time's wrong answers to quarter hours before stage 3", () => {

@@ -283,6 +283,9 @@ export const en = {
     textLabel: "Text to type",
     inputLabel: "Type the text",
     timeLeftAria: "Time left {n, plural, one {# second} other {# seconds}}",
+    /** Avalanche run's HUD clock, counting up from GO (#923). */
+    timeSurvivedAria:
+      "Time survived {n, plural, one {# second} other {# seconds}}",
     wpm: "WPM",
     wpmAria: "{n, plural, one {# word} other {# words}} per minute",
     accuracy: "{n}%",
@@ -292,18 +295,17 @@ export const en = {
     result: "{wpm} WPM · {accuracy}%",
     words: "{n} WORDS",
     oneWord: "1 WORD",
+    /** Avalanche run's game over: how long the run lasted before the snow caught Stik, as m:ss. */
+    lasted: "LASTED {time}",
     previewAria: "Words typed against the clock",
     spaceKey: "SPACE",
     /** Game over when the snow wave caught Stik, which ends the run. */
     caught: "CAUGHT",
     /** Over the scene as the wave reaches Stik. */
     caughtPop: "CAUGHT!",
-    /** The band at a checkpoint, at 0:40 and 0:20 on the clock. */
+    /** The band at a checkpoint, every 20 seconds of the run. */
     steeper: "STEEPER!",
-    checkpoint:
-      "{n, plural, =1 {CHECKPOINT 1 · THE SNOW SPEEDS UP} other {CHECKPOINT 2 · LAST 20 SECONDS}}",
-    /** Game over when the wave never caught Stik: he reached the lodge. */
-    gotAway: "GOT AWAY",
+    checkpoint: "CHECKPOINT {n} · THE SNOW SPEEDS UP",
   },
   matchBoardLabel: "Tiles to pair",
   inputLabel: "Your answer",
@@ -606,13 +608,13 @@ export const en = {
     "typing-race": {
       description:
         "Type {language} words or whole sentences against the clock, as fast and as accurately as you can.",
-      /** Avalanche run's, on the web (#863); the phone app has its own `race.appSteps`. The rule's {first} and {second} are the checkpoints on the clock (`checkpointClocks`). */
+      /** Avalanche run's, on the web (#863); the phone app has its own `race.appSteps`. The rule's {seconds} is the time between checkpoints (`AVALANCHE.checkpointEveryMs`). */
       steps: [
         "Type the words as fast as you can",
         "Space moves on to the next word, even with a mistake",
         "Right words keep Stik ahead of the snow. If it catches him, the run ends",
       ],
-      rule: "The run is one minute. The snow speeds up at each checkpoint ({first} and {second}). Reach the end of the minute and Stik gets away. Accents, capitals and punctuation must match.",
+      rule: "The run lasts until the snow catches Stik. Every {seconds} seconds the slope gets steeper and the snow speeds up. Accents, capitals and punctuation must match.",
     },
     listening: {
       description:
@@ -632,7 +634,7 @@ export const en = {
         "Type its digits onto the ticket, or pick it from four",
         "Right prints the ticket. Wrong or too slow breaks a heart",
       ],
-      rule: "Times take either clock: 3:45 in the afternoon is 03:45 or 15:45. Dates are day then month. A sum, a price or a count is one whole number. Press REPLAY to hear it again and SLOWER to hear it slower: Space says it again while the ticket is empty, and S always says it slower.",
+      rule: "Times take either clock: 3:45 in the afternoon is 03:45 or 15:45. Dates take either order: 4 December is 04/12 or 12/04. A sum, a price or a count is one whole number. Press REPLAY to hear it again and SLOWER to hear it slower: Space says it again while the ticket is empty, and S always says it slower.",
     },
   } satisfies Record<
     MinigameId,

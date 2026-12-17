@@ -61,7 +61,7 @@
   container: duel / size;
   color: var(--board);
 
-  /* The gap between the mode bar and the board, which Stik reaches across. */
+  /* The gap between the mode bar and the board. */
   --screen-gap: calc(14px * var(--s));
 }
 
@@ -104,8 +104,8 @@
 /* ---------- Mode bar ---------- */
 
 /* The bar above the board holds only the controls (design round 41, option
-   B): BACK on the left, Stik and the sound button on the
-   right. One height in every game, so nothing jumps between them. */
+   B): BACK on the left and the sound button on the right. One height in
+   every game, so nothing jumps between them. */
 .modeBar {
   display: flex;
   gap: calc(8px * var(--s));
@@ -161,35 +161,6 @@
 
 .modeSound:hover:not(:disabled) {
   color: var(--accent);
-}
-
-/* Stik's slot in a solo duel's bar, before the sound button (design round
-   31, option C): it keeps the room Stik stands in, so Stik never covers the
-   sound button. One art pixel is a third of a heart pixel, rounded down to
-   whole pixels, and never under 2px (round 41): 2px on a phone and a
-   desktop, 3px at --s 2. */
-.stikSlot {
-  --stik-px: max(2px, round(down, var(--px) / 3, 1px));
-
-  position: relative;
-  flex: none;
-  align-self: stretch;
-  width: calc(40 * var(--stik-px));
-  margin-inline: auto calc(8px * var(--s));
-}
-
-/* The slot takes the bar's free space, so the sound button sits right after it. */
-.stikSlot + .modeSound {
-  margin-inline-start: 0;
-}
-
-/* Stik stands on the board's top edge, like a character on a platform: down
-   across the gap under the bar, its feet (two art pixels above the bottom of
-   its cell) on the inner edge of the board's 4px border. */
-.ledgeStik {
-  position: absolute;
-  inset-inline-start: 0;
-  bottom: calc(-1 * (var(--screen-gap) + 4px + 2 * var(--stik-px)));
 }
 
 /* The heading in the bar of a room message or an error page. */
@@ -1091,10 +1062,6 @@
     height: 44px;
   }
 
-  .stikSlot {
-    margin-inline-end: 0;
-  }
-
   .namePlate {
     --plate-h: 36px;
 
@@ -1190,11 +1157,6 @@
 
   .modeButton {
     font-size: calc(13px * var(--s));
-  }
-
-  /* The bar is shorter here, so Stik takes its smallest scale and stays below the top of the page. */
-  .stikSlot {
-    --stik-px: 1px;
   }
 
   /* The smallest plate that keeps the longest name on one line. */

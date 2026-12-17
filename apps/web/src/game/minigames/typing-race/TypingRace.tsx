@@ -14,8 +14,8 @@ import tm from "@/components/title.module.css";
 
 import r from "./race.module.css";
 
-/** The time left on HOW TO PLAY's clock: the run's last seconds. */
-const STEP_SECONDS_LEFT = 5;
+/** The time survived on HOW TO PLAY's clock: a run well past its first minute. */
+const STEP_SECONDS = 85;
 
 /** The pack's first words, the third of them being typed. */
 const sampleWords = (pack: LanguagePack) =>
@@ -63,7 +63,7 @@ function TypingRaceHowTo({ pack }: ShowcaseProps) {
         text={t("minigameInfo.typing-race.steps.2")}
         visual={
           <span className={`${r.stat} ${r.stepClock}`} aria-hidden="true">
-            <RaceClock secondsLeft={STEP_SECONDS_LEFT} />
+            <RaceClock seconds={STEP_SECONDS} />
           </span>
         }
       />

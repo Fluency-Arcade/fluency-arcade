@@ -14,13 +14,13 @@ import type { ReactNode } from "react";
 import { leavesOnEscape } from "@/lib/keys";
 import { useEscape } from "@/lib/useEscape";
 
+import { DuelModeBar } from "../duel/DuelModeBar";
 import { KeyboardTip } from "../duel/KeyboardTip.tsx";
 import { NamePlate } from "../duel/NamePlate";
 import { ReadyLayer } from "../duel/ReadyStart";
 import { useKeyboardTip } from "../duel/useKeyboardTip";
 import { useWordbies } from "./useWordbies";
 import { useWordbiesSounds } from "./useWordbiesSounds";
-import { WordbiesBar } from "./WordbiesBar";
 import { WordbiesGameOver } from "./WordbiesGameOver";
 import { WordbiesHud } from "./WordbiesHud";
 import { WordbiesOverlay } from "./WordbiesOverlay";
@@ -90,7 +90,7 @@ export function Wordbies({
       {hurtKey > 0 && (
         <div key={hurtKey} className={styles.hurtFlash} aria-hidden="true" />
       )}
-      <WordbiesBar onMenu={onMenu} />
+      <DuelModeBar backAria={t("wordbies.backAria")} onMenu={onMenu} />
       {/* The two jolts are alike; taking turns on each heart lost replays it back to back. */}
       <div
         className={`${styles.board} ${w.board} ${hurtKey ? (hurtKey % 2 ? styles.boardJolt : styles.boardJoltAgain) : ""}`}

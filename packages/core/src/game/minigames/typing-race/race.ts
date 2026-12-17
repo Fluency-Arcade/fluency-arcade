@@ -1,6 +1,7 @@
 /**
  * Typing race's rules as a pure reducer (ADR 0002): the player types the
- * dealt text word by word against one clock. Timed actions carry `at`; the
+ * dealt text word by word, against the phone app's one clock or, in
+ * Avalanche run, until the snow catches Stik (#923). Timed actions carry `at`; the
  * controller deals text and runs the clock. Relative imports keep it
  * loadable by `node --test`.
  */
@@ -42,11 +43,13 @@ export interface RaceState {
   wordStartedAt: number | null;
   /** When typing opened (the clock's start), in ms. */
   startedAt: number;
+  /** How long the run's clock runs: the phone app's minute, or null for Avalanche run, which lasts until it stops (#923). */
+  runMs: number | null;
   /** The account's best WPM; null for a guest and while it loads. */
   best: number | null;
   /** The account's best when this run started (Avalanche run's pace); null for a guest or a first run. */
   bestAtStart: number | null;
-  /** When the run stopped before its clock ran out (the snow caught Avalanche run's Stik); null while it hasn't. */
+  /** When the run stopped (the snow caught Avalanche run's Stik); null while it hasn't. */
   stoppedAt: number | null;
   newBest: boolean;
 }
@@ -55,7 +58,7 @@ export type RaceAction =
   | { type: "loadBest"; best: number | null }
   | { type: "countdown" }
   | { type: "tick" }
-  | { type: "start"; pieces: RacePiece[]; at: number }
+  | { type: "start"; pieces: RacePiece[]; at: number; runMs: number | null }
   | { type: "deal"; pieces: RacePiece[] }
   | { type: "input"; value: string; composing: string; at: number }
   | { type: "enter"; at: number }
@@ -73,6 +76,7 @@ export function initialRace(): RaceState {
     composing: "",
     wordStartedAt: null,
     startedAt: 0,
+    runMs: null,
     best: null,
     bestAtStart: null,
     stoppedAt: null,
@@ -104,7 +108,7 @@ function finish(state: RaceState, typed: string, at: number): RaceState {
 const typing = (state: RaceState, at: number) =>
   state.phase === "playing" &&
   state.stoppedAt == null &&
-  at < state.startedAt + RACE.runMs;
+  (state.runMs == null || at < state.startedAt + state.runMs);
 
 function typed(
   state: RaceState,
@@ -161,6 +165,7 @@ export function raceReducer(state: RaceState, action: RaceAction): RaceState {
         pieces: action.pieces,
         words: wordsOf(action.pieces, 0),
         startedAt: action.at,
+        runMs: action.runMs,
         bestAtStart: state.best,
       };
 
@@ -223,26 +228,47 @@ export function raceReducer(state: RaceState, action: RaceAction): RaceState {
   }
 }
 
+/** How long the run has lasted at `at`, from GO to its stop or its clock's end if either came sooner. */
+export function runLength(
+  state: Pick<RaceState, "startedAt" | "runMs" | "stoppedAt">,
+  at: number,
+): number {
+  const { startedAt, runMs, stoppedAt } = state;
+  const end = Math.min(
+    at,
+    stoppedAt ?? Infinity,
+    runMs == null ? Infinity : startedAt + runMs,
+  );
+
+  return Math.max(0, end - startedAt);
+}
+
 /**
  * WPM counts whole words right, not characters / 5, so Korean and Latin
- * packs score alike; it is also the run's score. Accuracy is right words of
+ * packs score alike; it is also the run's score. It is taken over the run's
+ * clock or, with none, over the time the run has lasted at `at` (its stop by
+ * default), so runs of any length compare. Accuracy is right words of
  * finished ones, 100% before the first.
  */
-export function raceScore(state: RaceState) {
+export function raceScore(state: RaceState, at = Infinity) {
   const finished = state.done.length;
   const right = state.done.filter((d) => d.right).length;
+  const ms = state.runMs ?? runLength(state, at);
 
   return {
     right,
     finished,
-    wpm: Math.round((right * 60_000) / RACE.runMs),
+    wpm:
+      right > 0 && ms > 0 && Number.isFinite(ms)
+        ? Math.round((right * 60_000) / ms)
+        : 0,
     accuracy: finished ? Math.round((right / finished) * 100) : 100,
   };
 }
 
 /**
- * Seconds left as m:ss. Hand-written: `Intl.DurationFormat` isn't in every
- * browser the game supports yet, and a clock under a minute needs no more.
+ * Seconds as m:ss, the minutes running on past 59. Hand-written:
+ * `Intl.DurationFormat` isn't in every browser the game supports yet.
  */
 export const clockText = (seconds: number): string =>
   `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;

@@ -6,7 +6,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { RULES } from "../../../config/game.ts";
+import { RACE, RULES } from "../../../config/game.ts";
 import {
   initialRace,
   type RaceAction,
@@ -27,7 +27,10 @@ const run = (state: RaceState, ...actions: RaceAction[]) =>
   actions.reduce(raceReducer, state);
 
 /** A run started at 1000 ms on these pieces. */
-function started(pieces: RacePiece[]): RaceState {
+function started(
+  pieces: RacePiece[],
+  runMs: number | null = RACE.runMs,
+): RaceState {
   const ticks = Array.from({ length: RULES.countdownFrom }, (): RaceAction => ({
     type: "tick",
   }));
@@ -36,6 +39,7 @@ function started(pieces: RacePiece[]): RaceState {
     type: "start",
     pieces,
     at: 1000,
+    runMs,
   });
 }
 
@@ -95,5 +99,15 @@ describe("the run in word history", () => {
     const state = run(started(WORDS), type("사과 ", 1500));
 
     assert.equal(raceRecord("id", "ko-en", state, 999_999).durationMs, 60_000);
+  });
+
+  it("keeps the time a run with no clock lasted: to its catch, or to when it is sent", () => {
+    const state = run(started(WORDS, null), type("사과 ", 1500));
+    const caught = run(state, { type: "stop", at: 91_000 });
+
+    assert.equal(raceRecord("id", "ko-en", state, 76_000).durationMs, 75_000);
+    // Left mid-run: one word right in 0:30 is 2 WPM.
+    assert.equal(raceRecord("id", "ko-en", state, 31_000).score, 2);
+    assert.equal(raceRecord("id", "ko-en", caught, 999_999).durationMs, 90_000);
   });
 });

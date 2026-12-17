@@ -1,30 +1,21 @@
 import { FUSE_SEGMENTS } from "@fluency-arcade/core/config/game";
-import {
-  type RaceState,
-  timeBarLit,
-} from "@fluency-arcade/core/game/minigames/typing-race/race";
+import type { RaceState } from "@fluency-arcade/core/game/minigames/typing-race/race";
 
 import { useDuelSounds } from "@/features/sound/useDuelSounds";
 
 /**
- * A run's sounds, as a duel's: the countdown, the clock ticking down as a
- * fuse would (its time bar is no longer drawn), and the end.
+ * A run's sounds, as a duel's: the countdown and the end. No clock runs
+ * down (#923), so no fuse ticks.
  */
-export function useRaceSounds(state: RaceState, secondsLeft: number) {
+export function useRaceSounds(state: RaceState) {
   const { phase } = state;
-  const lit =
-    phase === "playing"
-      ? timeBarLit(secondsLeft * 1000)
-      : phase === "gameOver"
-        ? 0
-        : FUSE_SEGMENTS;
 
   useDuelSounds({
     phase,
     count: state.count,
     fxKey: 0,
     outcome: null,
-    fuseLit: lit,
+    fuseLit: FUSE_SEGMENTS,
     result: phase === "gameOver" ? (state.newBest ? "win" : "lose") : null,
   });
 }

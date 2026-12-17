@@ -13,7 +13,6 @@ import { LangSpan, wordBreakStyle } from "../../components/LangSpan";
 import { packVars } from "../../components/packVars";
 import { Button, buttonClass } from "../../components/ui/Button";
 import { PortalRoot } from "../../components/ui/PortalRoot";
-import { Stik } from "../coach/Stik.tsx";
 import { NamePlate } from "../duel/NamePlate";
 import { useChosenPack } from "../language/ChosenPack";
 import { SoundButton } from "../sound/SoundButton";
@@ -59,9 +58,6 @@ export function ListenScreen({
             <ChevronIcon className={game.backChevron} />
             {t("nav.back")}
           </Link>
-          <span className={game.stikSlot}>
-            <Stik pose="idle" className={game.ledgeStik} />
-          </span>
           <SoundButton className={game.modeSound} />
         </div>
         <div className={`${game.board} ${s.board}`}>

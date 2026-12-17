@@ -1,5 +1,6 @@
 import { missedStudyIds } from "@fluency-arcade/core/features/study/studySets";
 import {
+  clockText,
   raceScore,
   type RaceState,
 } from "@fluency-arcade/core/game/minigames/typing-race/race";
@@ -22,23 +23,22 @@ import go from "@/features/duel/gameOver.module.css";
 import r from "./race.module.css";
 
 /**
- * A run's game over (boards Av61AOver and Av61AOverCaught) on the shared
- * panel: Stik at the lodge under TIME'S UP, or in the snow under GAME OVER
- * once it caught him, the WPM and accuracy with GOT AWAY or CAUGHT, the
- * words typed, START to play again, Stik's tip, then the mistyped words to
- * review.
+ * A run's game over (board Av61AOverCaught) on the shared panel: Stik in
+ * the snow under GAME OVER, the WPM and accuracy with CAUGHT, how long the
+ * run lasted (#923) and the words typed, START to play again, Stik's tip,
+ * then the mistyped words to review.
  */
 export function RaceGameOver({
   state,
-  caught,
+  seconds,
   pack,
   signedIn,
   onStart,
   onOpenSignIn,
 }: {
   state: RaceState;
-  /** Whether the snow caught Stik, which ended the run. */
-  caught: boolean;
+  /** Whole seconds the run lasted before the snow caught Stik. */
+  seconds: number;
   pack: LanguagePack;
   signedIn: boolean;
   onStart: () => void;
@@ -52,7 +52,7 @@ export function RaceGameOver({
 
   return (
     <>
-      <AvalancheStrip caught={caught} />
+      <AvalancheStrip />
       <GameOverPanel
         // The run's own review list stands in for the rounds lost.
         state={{
@@ -63,16 +63,13 @@ export function RaceGameOver({
         }}
         pack={pack}
         onStart={onStart}
-        title={caught ? t("gameOver") : t("race.timesUp")}
+        title={t("gameOver")}
         result={
-          <RaceResult
-            wpm={wpm}
-            accuracy={accuracy}
-            caught={caught}
-            newBest={state.newBest}
-          />
+          <RaceResult wpm={wpm} accuracy={accuracy} newBest={state.newBest} />
         }
-        detail={<RaceWords finished={finished} state={state} />}
+        detail={
+          <RaceWords seconds={seconds} finished={finished} state={state} />
+        }
         nudge={
           <LevelNudge
             game="typing-race"
@@ -107,11 +104,13 @@ export function RaceGameOver({
   );
 }
 
-/** Under the result: the words typed, and the account's best unless this run beat it. */
+/** Under the result: how long the run lasted, the words typed, and the account's best unless this run beat it. */
 function RaceWords({
+  seconds,
   finished,
   state,
 }: {
+  seconds: number;
   finished: number;
   state: Pick<RaceState, "best" | "newBest">;
 }) {
@@ -119,6 +118,8 @@ function RaceWords({
 
   return (
     <span className={r.overWords}>
+      {t("race.lasted", { time: clockText(seconds) })}
+      {" · "}
       {finished === 1 ? t("race.oneWord") : t("race.words", { n: finished })}
       {state.best != null &&
         !state.newBest &&
@@ -127,16 +128,14 @@ function RaceWords({
   );
 }
 
-/** The run's WPM and accuracy, GOT AWAY or CAUGHT, and NEW BEST. */
+/** The run's WPM and accuracy, CAUGHT, and NEW BEST. */
 function RaceResult({
   wpm,
   accuracy,
-  caught,
   newBest,
 }: {
   wpm: number;
   accuracy: number;
-  caught: boolean;
   newBest: boolean;
 }) {
   const t = useTranslations();
@@ -144,9 +143,7 @@ function RaceResult({
   return (
     <>
       {t("race.result", { wpm, accuracy })}
-      <span className={`${r.verdict} ${caught ? r.caughtVerdict : ""}`}>
-        {caught ? t("race.caught") : t("race.gotAway")}
-      </span>
+      <span className={r.verdict}>{t("race.caught")}</span>
       {newBest && <span className={go.newBest}>{t("newBest")}</span>}
     </>
   );
