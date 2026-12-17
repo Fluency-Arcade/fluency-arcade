@@ -8,19 +8,22 @@ import { useTranslations } from "next-intl";
 import r from "./race.module.css";
 
 /**
- * The run's HUD (board Av61A): time left, WPM and accuracy, then the
- * account's best.
+ * The run's HUD (board Av61A): time survived (#923), WPM so far and
+ * accuracy, then the account's best.
  */
 export function RaceHud({
   state,
-  secondsLeft,
+  now,
+  secondsSurvived,
 }: {
   state: RaceState;
-  secondsLeft: number;
+  /** The clock's last tick, for the WPM over the run so far. */
+  now: number;
+  secondsSurvived: number;
 }) {
   const t = useTranslations();
 
-  const { wpm, accuracy } = raceScore(state);
+  const { wpm, accuracy } = raceScore(state, now);
 
   return (
     <div className={r.hud}>
@@ -28,9 +31,9 @@ export function RaceHud({
         <span
           role="timer"
           className={r.stat}
-          aria-label={t("race.timeLeftAria", { n: secondsLeft })}
+          aria-label={t("race.timeSurvivedAria", { n: secondsSurvived })}
         >
-          <RaceClock secondsLeft={secondsLeft} />
+          <RaceClock seconds={secondsSurvived} />
         </span>
         <span
           role="img"
@@ -55,17 +58,17 @@ export function RaceHud({
   );
 }
 
-/** The time left as the HUD draws it, its pixel clock first; HOW TO PLAY shows it too. */
-export function RaceClock({ secondsLeft }: { secondsLeft: number }) {
+/** The time survived as the HUD draws it, its pixel clock first; HOW TO PLAY shows it too. */
+export function RaceClock({ seconds }: { seconds: number }) {
   return (
     <>
       <ClockIcon />
-      <span className={r.value}>{clockText(secondsLeft)}</span>
+      <span className={r.value}>{clockText(seconds)}</span>
     </>
   );
 }
 
-/** A pixel clock beside the time left. */
+/** A pixel clock beside the time survived. */
 function ClockIcon() {
   return (
     <svg

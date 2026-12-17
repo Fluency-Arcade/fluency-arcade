@@ -5,6 +5,7 @@ import {
   initialRace,
   raceReducer,
   raceScore,
+  runLength,
 } from "@fluency-arcade/core/game/minigames/typing-race/race";
 import { runsLow } from "@fluency-arcade/core/game/minigames/typing-race/raceInput";
 import { raceRecord } from "@fluency-arcade/core/game/minigames/typing-race/raceRecord";
@@ -35,8 +36,8 @@ import {
 import { WORD_STATS_KEY } from "@/features/wordbook/wordStats";
 
 /**
- * A Typing race run's controller: wires the pure reducer to the countdown,
- * the one clock, the text's draw order, the best score and word history
+ * An Avalanche run's controller: wires the pure reducer to the countdown,
+ * the clock counting up until the snow catches Stik (#923), the text's draw order, the best score and word history
  * (accounts only). Each run, play again included, deals a fresh draw.
  */
 export function useRace(
@@ -103,6 +104,8 @@ export function useRace(
       type: "start",
       pieces: dealAhead(draw, RACE.wordsAhead),
       at: performance.now(),
+      // No time limit: the run lasts until the snow catches Stik (#923).
+      runMs: null,
     });
   });
 
@@ -138,9 +141,8 @@ export function useRace(
     }
 
     let live = true;
-    const end = startedAt + RACE.runMs;
-    // At 0:00 the board holds (typing no longer counts) while a miss's read
-    // is still on its way, so game over's strip is laid out at its tip's size.
+    // After his tumble the board holds while a miss's read is still on its
+    // way, so game over's strip is laid out at its tip's size.
     const finish = async () => {
       try {
         await holdForTip();
@@ -155,15 +157,19 @@ export function useRace(
     const id = window.setInterval(() => {
       const at = performance.now();
       const race = stateRef.current;
-      const { caughtAt } = runChase(race, difficulty, Math.min(end, at));
+      const { caughtAt } = runChase(race, difficulty, at);
 
       setNow(at);
 
-      if (caughtAt != null && race.stoppedAt == null) {
+      if (caughtAt == null) {
+        return;
+      }
+
+      if (race.stoppedAt == null) {
         dispatch({ type: "stop", at: caughtAt });
       }
 
-      if (at >= (caughtAt == null ? end : caughtAt + AVALANCHE.tumbleMs)) {
+      if (at >= caughtAt + AVALANCHE.tumbleMs) {
         window.clearInterval(id);
         void finish();
       }
@@ -240,15 +246,11 @@ export function useRace(
 
   // A tick from the run before can still be in `now` until this run's first.
   const at = Math.max(now, startedAt);
-  // The time left stands still once the run has stopped.
-  const clock = Math.min(at, state.stoppedAt ?? Infinity);
-  /** Whole seconds left: a full minute before GO, none at game over. */
-  const secondsLeft =
-    phase === "playing"
-      ? Math.max(0, Math.ceil((startedAt + RACE.runMs - clock) / 1000))
-      : phase === "gameOver"
-        ? 0
-        : RACE.runMs / 1000;
+  /** Whole seconds survived, standing still once the run has stopped: none before GO. */
+  const secondsSurvived =
+    phase === "playing" || phase === "gameOver"
+      ? Math.floor(runLength(state, at) / 1000)
+      : 0;
 
-  return { state, now: at, secondsLeft, start, type, enter };
+  return { state, now: at, secondsSurvived, start, type, enter };
 }

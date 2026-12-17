@@ -1,4 +1,4 @@
-import { AVALANCHE, RACE } from "@fluency-arcade/core/config/game";
+import { AVALANCHE } from "@fluency-arcade/core/config/game";
 import {
   runChase,
   sledPose,
@@ -22,19 +22,17 @@ export function avalancheView(
   now: number,
 ) {
   const { phase, startedAt } = state;
-  const end = startedAt + RACE.runMs;
   const at =
     phase === "playing"
-      ? Math.min(end, now)
+      ? now
       : phase === "gameOver"
-        ? end
+        ? (state.stoppedAt ?? startedAt)
         : startedAt;
   const chase = runChase(state, difficulty, at);
-  const checkpointMs = AVALANCHE.checkpointsMs.at(chase.checkpoint - 1);
+  const sinceCheckpoint =
+    at - startedAt - chase.checkpoint * AVALANCHE.checkpointEveryMs;
   const steeper =
-    phase === "playing" &&
-    checkpointMs != null &&
-    at - startedAt - checkpointMs < BAND_MS
+    phase === "playing" && chase.checkpoint > 0 && sinceCheckpoint < BAND_MS
       ? chase.checkpoint
       : 0;
 
