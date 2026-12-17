@@ -1,13 +1,16 @@
+import { randomUUID } from "node:crypto";
+
 import { en } from "@fluency-arcade/core/i18n/en";
 import type { Page } from "@playwright/test";
 import { expect } from "@playwright/test";
 
+import * as schema from "../src/server/schema";
 import { targetFor } from "./fixtures/answers";
 import { band, prompt } from "./fixtures/duel";
-import { test } from "./fixtures/guest";
+import { PACK, test } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";
 import { startPractice } from "./fixtures/practice";
-import { test as signedIn } from "./fixtures/signedIn";
+import { test as signedIn, testDb } from "./fixtures/signedIn";
 
 /**
  * A click on Stik plays a random reaction (#626), and in a duel leaves the
@@ -66,5 +69,75 @@ signedIn(
     // A practice duel's items were all missed: a right answer is a comeback.
     await expect(band(page, en.comeback)).toBeVisible();
     await expect(stik(page)).toHaveAttribute("data-pose", "right");
+  },
+);
+
+/**
+ * An account in PACK that has played every ARCADE minigame (so no "not
+ * tried yet" tip) and keeps these bests, and nothing else Stik would name:
+ * the best tip, when it applies, is the hub's only tip.
+ */
+async function seedBests(userId: string, bests: Record<string, number>) {
+  const at = new Date();
+
+  await testDb.insert(schema.duel).values(
+    ["typing-race", "listening", "numbers"].map((minigameId) => ({
+      id: randomUUID(),
+      userId,
+      packId: PACK,
+      minigameId,
+      score: 1,
+      stageReached: 1,
+      rounds: 1,
+      startedAt: at,
+      endedAt: at,
+    })),
+  );
+  await testDb.insert(schema.bestScore).values(
+    Object.entries(bests).map(([minigameId, score]) => ({
+      userId,
+      packId: PACK,
+      minigameId,
+      score,
+    })),
+  );
+}
+
+const bestLine = (game: string, n: number) =>
+  en.coach.best.replace("{game}", game).replace("{n}", String(n));
+
+signedIn(
+  "the hub's best tip names an ARCADE game, never a practice game, and PLAY opens it",
+  async ({ page, signedIn: player }) => {
+    await seedBests(player.id, {
+      "word-strike": 900,
+      "typing-race": 500,
+      listening: 300,
+    });
+    await page.goto("/");
+
+    const coach = page
+      .getByRole("status")
+      .filter({ hasText: bestLine(en.modes.listening, 300) })
+      .locator("..");
+
+    await expect(coach).toBeVisible();
+    await coach.getByRole("link", { name: en.coach.play }).click();
+    await expect(page).toHaveURL(/\/arcade\/dance-off$/);
+  },
+);
+
+signedIn(
+  "with only practice-game and Avalanche run bests, the hub gives no best tip",
+  async ({ page, signedIn: player }) => {
+    await seedBests(player.id, { "word-strike": 900, "typing-race": 500 });
+    await page.goto("/");
+
+    await expect(
+      page.getByRole("status").filter({ hasText: en.coach.nudge }),
+    ).toBeAttached();
+    await expect(
+      page.getByRole("status").filter({ hasText: en.modes["word-strike"] }),
+    ).toHaveCount(0);
   },
 );

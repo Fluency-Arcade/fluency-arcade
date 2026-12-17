@@ -6,7 +6,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { type HubStats, hubTip } from "./coachTip.ts";
+import { ARCADE_GAMES } from "@fluency-arcade/core/features/arcade/arcadeGames";
+
+import { BEST_TIP_GAMES, type HubStats, hubTip } from "./coachTip.ts";
 
 /** Day 20790 since 1970-01-01, a multiple of 2, 3 and 6. */
 const TODAY = "2026-12-03";
@@ -31,7 +33,7 @@ const PLAYED: HubStats = {
 const ALL: HubStats = {
   ...PLAYED,
   missedThisWeek: { itemId: "이기다.to-win", count: 4 },
-  best: { minigameId: "word-strike", score: 16 },
+  best: { minigameId: "listening", score: 16 },
   gotDown: { itemId: "먹다.to-eat", count: 4 },
   untried: "listening",
   weakerDirection: "toTarget",
@@ -140,13 +142,33 @@ describe("hubTip", () => {
   it("points at the best score", () => {
     assert.deepEqual(
       hubTip(
-        { ...PLAYED, best: { minigameId: "word-strike", score: 16 } },
+        { ...PLAYED, best: { minigameId: "listening", score: 16 } },
         TODAY,
         NO_NOTES,
         0,
       ),
-      { kind: "best", minigameId: "word-strike", score: 16 },
+      { kind: "best", minigameId: "listening", score: 16 },
     );
+  });
+
+  it("names only the ARCADE games that keep points: never a practice game or Avalanche run", () => {
+    const practice = [
+      "word-strike",
+      "gap-guard",
+      "multiple-choice",
+      "matching-pairs",
+      "sentence-building",
+    ];
+
+    for (const game of BEST_TIP_GAMES) {
+      assert.ok(ARCADE_GAMES.includes(game), `${game} is on ARCADE`);
+    }
+
+    for (const game of [...practice, "typing-race"]) {
+      assert.ok(!BEST_TIP_GAMES.some((g) => g === game), `${game} is left out`);
+    }
+
+    assert.equal(BEST_TIP_GAMES.length, ARCADE_GAMES.length - 1);
   });
 
   it("gives the general nudge when the stats hold nothing to say", () => {

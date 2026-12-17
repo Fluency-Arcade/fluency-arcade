@@ -4,12 +4,28 @@
  */
 
 import { COACH } from "@fluency-arcade/core/config/game";
+import {
+  ARCADE_GAMES,
+  type ArcadeGame,
+} from "@fluency-arcade/core/features/arcade/arcadeGames";
 import type { CoachPart } from "@fluency-arcade/core/features/coach/coachParts";
 import { dayBefore } from "@fluency-arcade/core/features/daily/daily";
 import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
 import type { Direction } from "@fluency-arcade/core/game/types";
 
 const DAY_MS = 86_400_000;
+
+/** An ARCADE game whose best is points; Avalanche run's is WPM. */
+type BestTipGame = Exclude<ArcadeGame, "typing-race">;
+
+/**
+ * The games the best tip can name (#917): those on the ARCADE page that keep
+ * points, so PLAY opens one the player finds there. Practice games, story
+ * and flashcards keep bests too, but are never named.
+ */
+export const BEST_TIP_GAMES = ARCADE_GAMES.filter(
+  (game): game is BestTipGame => game !== "typing-race",
+);
 
 /** A word Stik names, with the word note it adds as a second sentence (null if the word has none). */
 type NamedWord = { itemId: string; note: string | null };
@@ -20,7 +36,8 @@ export type HubStats = {
   played: boolean;
   missedThisWeek: { itemId: string; count: number } | null;
   streak: { lastDay: string; current: number } | null;
-  best: { minigameId: string; score: number } | null;
+  /** The highest best in this pack of the `BEST_TIP_GAMES`. */
+  best: { minigameId: BestTipGame; score: number } | null;
   /** The word got down most recently this week, and how many were. */
   gotDown: { itemId: string; count: number } | null;
   /** A minigame the pack can deal that the account has never played in it. */
@@ -39,7 +56,7 @@ export type CoachTip =
   | { kind: "untried"; minigameId: MinigameId }
   | { kind: "direction"; weaker: Direction }
   | ({ kind: "slow"; seconds: number } & NamedWord)
-  | { kind: "best"; minigameId: string; score: number }
+  | { kind: "best"; minigameId: BestTipGame; score: number }
   | { kind: "nudge" };
 
 /**
