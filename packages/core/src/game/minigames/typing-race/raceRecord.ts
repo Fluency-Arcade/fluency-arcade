@@ -2,8 +2,8 @@
  * A Typing race run as word history keeps it, the same from the web app and
  * the mobile app. A plain function, loadable by `node --test`.
  */
-import { HISTORY_LIMITS, RACE } from "../../../config/game.ts";
-import { raceScore, type RaceState } from "./race.ts";
+import { HISTORY_LIMITS } from "../../../config/game.ts";
+import { raceScore, type RaceState, runLength } from "./race.ts";
 import { raceRounds } from "./raceRounds.ts";
 
 /**
@@ -17,9 +17,7 @@ export function raceRecord(
   state: RaceState,
   endedAt: number,
 ) {
-  const durationMs = Math.round(
-    Math.min(RACE.runMs, Math.max(0, endedAt - state.startedAt)),
-  );
+  const durationMs = Math.round(runLength(state, endedAt));
 
   return {
     id,

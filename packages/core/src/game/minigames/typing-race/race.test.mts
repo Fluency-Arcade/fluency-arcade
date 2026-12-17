@@ -16,6 +16,7 @@ import {
   raceReducer,
   raceScore,
   type RaceState,
+  runLength,
   timeBarLit,
 } from "./race.ts";
 import { raceMisses, raceRounds } from "./raceRounds.ts";
@@ -36,8 +37,11 @@ const sentence = (id: string, item: string, text: string): RacePiece => ({
 const run = (state: RaceState, ...actions: RaceAction[]) =>
   actions.reduce(raceReducer, state);
 
-/** A run started at 1000 ms on these pieces. */
-function started(pieces: RacePiece[]): RaceState {
+/** A run started at 1000 ms on these pieces, on the phone app's one-minute clock or (null) Avalanche run's none. */
+function started(
+  pieces: RacePiece[],
+  runMs: number | null = RACE.runMs,
+): RaceState {
   const ticks = Array.from({ length: RULES.countdownFrom }, (): RaceAction => ({
     type: "tick",
   }));
@@ -46,6 +50,7 @@ function started(pieces: RacePiece[]): RaceState {
     type: "start",
     pieces,
     at: 1000,
+    runMs,
   });
 }
 
@@ -150,6 +155,20 @@ describe("a run", () => {
     assert.equal(state.done.length, 0);
   });
 
+  it("runs on with no clock until it stops (Avalanche run, #923)", () => {
+    const state = run(
+      started(WORDS, null),
+      type("사과 ", 1000 + RACE.runMs * 3),
+      { type: "stop", at: 1000 + RACE.runMs * 4 },
+      type("학교 ", 1000 + RACE.runMs * 5),
+    );
+
+    assert.deepEqual(
+      state.done.map((d) => d.typed),
+      ["사과"],
+    );
+  });
+
   it("stops early, keeping only the words finished by then (Avalanche run's catch)", () => {
     const state = run(
       started(WORDS),
@@ -200,6 +219,17 @@ describe("a run", () => {
   });
 });
 
+describe("runLength", () => {
+  it("is the time from GO, up to the stop or the clock's end", () => {
+    const endless = started(WORDS, null);
+
+    assert.equal(runLength(endless, 91_000), 90_000);
+    assert.equal(runLength({ ...endless, stoppedAt: 31_000 }, 91_000), 30_000);
+    assert.equal(runLength(started(WORDS), 91_000), RACE.runMs);
+    assert.equal(runLength(endless, 500), 0);
+  });
+});
+
 describe("the scores", () => {
   it("count whole words right per minute, and accuracy as right of finished", () => {
     const state = run(
@@ -215,6 +245,16 @@ describe("the scores", () => {
       wpm: Math.round((2 * 60_000) / RACE.runMs),
       accuracy: 67,
     });
+  });
+
+  it("count WPM over the time a run with no clock has lasted, to its stop", () => {
+    // Two words right in 30 s is 4 WPM; stopped at 0:45, 2.67 rounds to 3.
+    const typed = run(started(WORDS, null), type("사과 학교 ", 1500));
+
+    assert.equal(raceScore(typed, 31_000).wpm, 4);
+    assert.equal(raceScore({ ...typed, stoppedAt: 46_000 }).wpm, 3);
+    assert.equal(raceScore({ ...typed, stoppedAt: 46_000 }, 61_000).wpm, 3);
+    assert.equal(raceScore(typed, 1000).wpm, 0);
   });
 
   it("start at 0 WPM and 100% accuracy", () => {
@@ -246,7 +286,7 @@ describe("the scores", () => {
       initialRace(),
       { type: "loadBest", best: 1 },
       { type: "countdown" },
-      { type: "start", pieces: WORDS, at: 1000 },
+      { type: "start", pieces: WORDS, at: 1000, runMs: RACE.runMs },
       type("사과 학교 ", 1500),
       { type: "timeUp" },
     );

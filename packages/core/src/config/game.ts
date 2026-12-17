@@ -217,7 +217,7 @@ export const MAX_TIER = { easy: 1, normal: 2, hard: 3 } as const;
 
 /** Typing race runs. */
 export const RACE = {
-  /** One clock for the whole run, the same at every difficulty, so WPM compares between runs. */
+  /** The phone app's run: one clock, the same at every difficulty. The web's Avalanche run has none and lasts until the snow catches Stik (#923). */
   runMs: 60_000,
   /** The longest the board holds at 0:00 while game over's tip is still being read (a slow network), so Stik's strip has its size when the board appears. */
   tipHoldMs: 1_500,
@@ -232,8 +232,8 @@ export const RACE = {
 export const AVALANCHE = {
   /** Stik's most lead over the wave, in words; he starts with all of it. */
   maxLead: 6,
-  /** The checkpoints, from GO: at 0:40 and 0:20 on the clock the slope gets STEEPER! */
-  checkpointsMs: [20_000, 40_000],
+  /** Every this long from GO, for as long as the run lasts, the slope gets STEEPER! (#923) */
+  checkpointEveryMs: 20_000,
   /** Each checkpoint passed adds this share of the starting pace. */
   paceRise: 0.2,
   /** The pace for a guest or a first run, by difficulty, in WPM. */

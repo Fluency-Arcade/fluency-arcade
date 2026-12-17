@@ -7,13 +7,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import {
-  avalancheAt,
-  avalanchePace,
-  checkpointClocks,
-  runChase,
-  sledPose,
-} from "./avalanche.ts";
+import { avalancheAt, avalanchePace, runChase, sledPose } from "./avalanche.ts";
 
 /** A run that started at 1000 ms with these words finished. */
 const run = (done: { right: boolean; endedAt: number }[] = []) => ({
@@ -78,12 +72,12 @@ describe("avalancheAt", () => {
     assert.equal(avalancheAt(run(), 0, 61_000).caughtAt, null);
   });
 
-  it("passes a checkpoint at 0:40 and at 0:20 on the clock", () => {
+  it("passes a checkpoint every 20 s for as long as the run lasts", () => {
     const at = (ms: number) => avalancheAt(run(), 0, 1000 + ms).checkpoint;
 
     assert.deepEqual(
-      [at(19_999), at(20_000), at(39_999), at(40_000)],
-      [0, 1, 1, 2],
+      [at(19_999), at(20_000), at(40_000), at(60_000), at(80_000), at(200_000)],
+      [0, 1, 2, 3, 4, 10],
     );
   });
 
@@ -102,6 +96,20 @@ describe("avalancheAt", () => {
       [gained(10_000, 11_000), gained(30_000, 31_000), gained(50_000, 51_000)],
       [0.1, 0.12, 0.14],
     );
+  });
+
+  it("keeps speeding the wave up past 1:00", () => {
+    // At 0.6 WPM the wave gains 0.01 words a second, a fifth more each
+    // checkpoint: 0.016 past the third (1:00) and 0.02 past the fifth (1:40).
+    const gained = (from: number) =>
+      Math.round(
+        (avalancheAt(run(), 0.6, 1000 + from).lead -
+          avalancheAt(run(), 0.6, 1000 + from + 1000).lead) *
+          6 *
+          1000,
+      ) / 1000;
+
+    assert.deepEqual([gained(70_000), gained(110_000)], [0.016, 0.02]);
   });
 });
 
@@ -190,11 +198,5 @@ describe("sledPose", () => {
     assert.equal(sledPose(race, caughtAt, 4900), "ride");
     assert.equal(sledPose(race, caughtAt, 5100), "tumble");
     assert.equal(sledPose(race, caughtAt, 7000), "tumble");
-  });
-});
-
-describe("checkpointClocks", () => {
-  it("gives each checkpoint as the run's clock shows it, time left", () => {
-    assert.deepEqual(checkpointClocks(), { first: "0:40", second: "0:20" });
   });
 });
