@@ -1,6 +1,7 @@
 /*
- * A daily challenge's end, DAILY DONE (design canvas round 46, option B;
- * boards R46BDesk and R46BPhone, sizes from the source board R46Kit).
+ * A daily challenge's end, DAILY DONE: the scoreboard and streak card from
+ * design canvas round 69 (option A with C's motion, boards Dd69Final*),
+ * TO REVIEW from round 46 (option B, sizes from R46Kit).
  * The board is drawn at 1440×900, where the size step --s is 1.4, so each
  * desktop size here is the board's divided by 1.4; the phone's are the
  * board's own, at --s 1.
@@ -27,12 +28,6 @@
   justify-content: space-between;
 }
 
-.result {
-  display: flex;
-  flex-direction: column;
-  gap: calc(10px * var(--s));
-}
-
 .title {
   font-size: calc(37px * var(--s));
   font-weight: 700;
@@ -49,6 +44,271 @@
   --btn-edge: var(--ink);
   --btn-hover-bg: var(--track);
   --btn-hover-edge: var(--ink);
+}
+
+/* The scoreboard at the left, the streak card at the right; the card goes under it when the row is too narrow. */
+.result {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(20px * var(--s));
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: calc(4px * var(--s));
+}
+
+.score {
+  display: flex;
+  gap: calc(20px * var(--s));
+  align-items: center;
+}
+
+.tiles {
+  display: flex;
+  gap: calc(8px * var(--s));
+}
+
+/* A tile for each item: teal with a tick, or red with a cross. */
+.tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(46px * var(--s));
+  height: calc(46px * var(--s));
+  color: var(--board);
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.tile svg {
+  width: 55%;
+  height: 55%;
+}
+
+.tileRight {
+  background: var(--player);
+}
+
+.tileMissed {
+  background: var(--rival);
+}
+
+.count {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.countNumber {
+  font-size: calc(34px * var(--s));
+  line-height: 1;
+}
+
+.label,
+.next {
+  font-size: calc(11.5px * var(--s));
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+/* The streak card keeps one size in every state, so nothing moves when the streak loads or during its motion. */
+.card {
+  display: flex;
+  gap: calc(16px * var(--s));
+  align-items: center;
+  width: calc(330px * var(--s));
+  height: calc(92px * var(--s));
+  padding: calc(12px * var(--s)) calc(18px * var(--s));
+  border: 3px solid var(--ink);
+}
+
+.cardLive {
+  background: var(--accent);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+/* Offline: dashed and grey, no shadow. */
+.cardOffline {
+  color: var(--muted);
+  background: var(--track);
+  border: 3px dashed var(--track-edge);
+}
+
+/* The day changed: the note on the board's white. */
+.cardChanged {
+  background: var(--board);
+}
+
+.cardText {
+  min-width: 0;
+}
+
+/* The flame's box: the flame grows up from its bottom in steps. */
+.flameBox {
+  display: grid;
+  flex: none;
+  place-items: end center;
+  width: calc(48px * var(--s));
+  height: calc(60px * var(--s));
+}
+
+/* public/brand/daily/flame.png: three 16x20 frames side by side. */
+.flame {
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  background: url("/brand/daily/flame.png") 0 0 / 300% 100% no-repeat;
+  transform-origin: 50% 100%;
+  animation:
+    flameFlicker 480ms steps(3) infinite,
+    flameGrow 700ms steps(4) 300ms both;
+}
+
+.cardOffline .flame,
+.cardChanged .flame {
+  opacity: 0.35;
+  filter: grayscale(1);
+  animation: none;
+}
+
+@keyframes flameFlicker {
+  to {
+    background-position: 150% 0;
+  }
+}
+
+@keyframes flameGrow {
+  0% {
+    transform: scale(0);
+  }
+
+  25% {
+    transform: scale(0.4);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.day {
+  margin-bottom: calc(8px * var(--s));
+  font-size: calc(26px * var(--s));
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 2px;
+}
+
+/* DAY n shows once the flame starts growing. */
+.cardLive .day {
+  animation: appear 1ms step-start 300ms both;
+}
+
+@keyframes appear {
+  from {
+    visibility: hidden;
+  }
+}
+
+.offline {
+  margin-top: calc(6px * var(--s));
+  font-size: calc(10px * var(--s));
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.note {
+  margin: 0;
+  font-family: var(--font-words);
+  font-size: calc(14px * var(--s));
+  line-height: 1.25;
+}
+
+/* The seven-day strip: a square and the day's letter for each day of the week. */
+.week {
+  display: flex;
+  gap: calc(6px * var(--s));
+}
+
+.weekDay {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  font-size: calc(10px * var(--s));
+  font-weight: 700;
+}
+
+.weekSquare {
+  display: grid;
+  place-items: center;
+  width: calc(18px * var(--s));
+  height: calc(18px * var(--s));
+  background: #fff6cf;
+  border: 3px solid var(--ink);
+}
+
+.lit .weekSquare,
+.now .weekSquare {
+  background: #ff8a3d;
+}
+
+/* Today: ringed in white, with a white core, once the flame and DAY n are in. */
+.now .weekSquare {
+  box-shadow: 0 0 0 3px var(--board);
+  animation: todayLights 1ms step-start 1100ms both;
+}
+
+.now .weekSquare::after {
+  width: calc(5px * var(--s));
+  height: calc(5px * var(--s));
+  content: "";
+  background: var(--board);
+}
+
+@keyframes todayLights {
+  from {
+    background: #fff6cf;
+    box-shadow: none;
+  }
+}
+
+.later {
+  color: #a9861a;
+}
+
+.later .weekSquare {
+  background: #ffe27a;
+  border-color: #c9a21c;
+}
+
+.next {
+  margin: calc(8px * var(--s)) 0 0;
+  text-align: right;
+}
+
+/* The countdown's space, kept while it's hidden. */
+.hidden {
+  visibility: hidden;
+}
+
+/* All five right: a light teal line in TO REVIEW's place. */
+.perfect {
+  display: flex;
+  gap: calc(12px * var(--s));
+  align-items: center;
+  padding: calc(14px * var(--s)) calc(16px * var(--s));
+  margin: 0;
+  font-size: calc(15px * var(--s));
+  font-weight: 700;
+  letter-spacing: 1px;
+  background: var(--player-pale);
+  border: 3px solid var(--ink);
+}
+
+.tile.perfectTile {
+  width: 28px;
+  height: 28px;
 }
 
 .heading {
@@ -123,6 +383,75 @@
     font-size: 30px;
   }
 
+  .result {
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .score {
+    gap: 14px;
+  }
+
+  /* The tiles share the row's width, square. */
+  .tiles {
+    flex: 1;
+    gap: 7px;
+  }
+
+  .tile {
+    flex: 1;
+    width: auto;
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .countNumber {
+    font-size: 30px;
+  }
+
+  .label,
+  .next {
+    font-size: 13px;
+  }
+
+  .card {
+    gap: 14px;
+    width: 100%;
+    height: 84px;
+    padding: 10px 14px;
+  }
+
+  .flameBox {
+    width: 40px;
+    height: 50px;
+  }
+
+  .day {
+    font-size: 24px;
+  }
+
+  .offline {
+    font-size: 11px;
+  }
+
+  .note {
+    font-size: 15px;
+  }
+
+  .weekDay {
+    font-size: 11px;
+  }
+
+  .weekSquare {
+    width: 22px;
+    height: 22px;
+  }
+
+  .next {
+    text-align: left;
+  }
+
   .back {
     height: 48px;
     padding: 0 18px;
@@ -151,5 +480,14 @@
   .slow,
   .given {
     font-size: 13px;
+  }
+}
+
+/* Reduced motion: the card shows its end state at once, the flame still. */
+@media (prefers-reduced-motion: reduce) {
+  .flame,
+  .cardLive .day,
+  .now .weekSquare {
+    animation: none;
   }
 }
