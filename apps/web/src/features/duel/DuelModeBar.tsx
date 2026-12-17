@@ -7,14 +7,21 @@ import { SoundButton } from "../sound/SoundButton";
 import styles from "./game.module.css";
 
 /** The bar above a solo duel's board, controls only: BACK and the sound button. The name is on the board's `NamePlate`; Stik is in the game's scene or the game-over coach row, not in the bar (#924). */
-export function DuelModeBar({ onMenu }: { onMenu: () => void }) {
+export function DuelModeBar({
+  backAria,
+  onMenu,
+}: {
+  /** BACK's accessible name, where it says more than `nav.backAria` (Wordbies: back to ARCADE). */
+  backAria?: string;
+  onMenu: () => void;
+}) {
   const t = useTranslations();
 
   return (
     <div className={styles.modeBar}>
       <Button
         className={styles.modeButton}
-        aria-label={t("nav.backAria")}
+        aria-label={backAria ?? t("nav.backAria")}
         onClick={onMenu}
       >
         <ChevronIcon className={styles.backChevron} />
