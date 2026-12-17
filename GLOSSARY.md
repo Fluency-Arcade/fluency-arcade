@@ -28,11 +28,11 @@ Stik's speech bubble holding one tip worked out from the player's stats (on the 
 _Avoid_: Hint, advice, mascot message
 
 **Heart**:
-One unit of life in a heart row. A right answer breaks one of the rival's hearts; a wrong answer or timeout breaks one of the player's.
+One unit of life in the player's heart row. A wrong answer or timeout breaks one; a right answer fills the stage progress instead.
 _Avoid_: Life, HP
 
 **Stage progress**:
-How many right answers are left before the next stage, drawn in solo play as a thin bar of chunks under the header. Each chunk is one of the CPU rival's hearts.
+How many right answers are left before the next stage, drawn in solo play as a thin bar of chunks under the header, one chunk per right answer still needed. The duel reducer still counts these as the rival's hearts (ADR 0005); players never see a rival.
 _Avoid_: Level bar, XP
 
 **Round**:
@@ -47,7 +47,7 @@ The time limit on a round, shown as a shrinking bar. Each minigame has its own, 
 _Avoid_: Timer, countdown (the countdown is the 3, 2, 1 before the first round)
 
 **Stage**:
-A level of the duel. Clearing all of the rival's hearts advances the stage and shortens the fuse.
+A level of the duel. Filling the stage progress advances the stage and shortens the fuse.
 _Avoid_: Level, wave (a wave is Wordbies')
 
 **Combo**:
