@@ -117,17 +117,25 @@ export function voiceFor<V extends VoiceLike>(
  * The voice the web sets on a saying in the language (its `code`). None when
  * the browser marks one of the language's voices default: Safari does, and
  * speaks in the device's own choice for it (Spoken Content's, #838) when only
- * `lang` is set. Otherwise the best voice: Chrome marks only the system
+ * `lang` is set. Otherwise the best voice on the device, or the best online
+ * one when the language has none there: Chrome marks only the system
  * language's voice default and, given only `lang`, takes the first voice it
- * lists, often a novelty one, so Jian (Premium) is set ahead of Eddy.
+ * lists, often a novelty one, so Jian (Premium) is set ahead of Eddy and of
+ * the online Google 한국의.
  */
-export function setVoiceFor<V extends VoiceLike & { default: boolean }>(
+export function voiceToSet<V extends VoiceLike & { default: boolean }>(
   voices: readonly V[],
   code: string,
 ): V | null {
   const own = voices.filter((v) => sameLanguage(v.lang, code));
 
-  return own.some((v) => v.default) ? null : voiceFor(own, code);
+  if (own.some((v) => v.default)) {
+    return null;
+  }
+
+  const onDevice = own.filter((v) => v.localService);
+
+  return voiceFor(onDevice.length > 0 ? onDevice : own, code);
 }
 
 /** The best female and the best male voice among the pack's listed voices; null for a side with none. */

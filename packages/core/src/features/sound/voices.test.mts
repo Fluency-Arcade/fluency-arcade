@@ -8,11 +8,11 @@ import { describe, it } from "node:test";
 
 import {
   sceneVoices,
-  setVoiceFor,
   speaksLanguage,
   voiceFor,
   voiceForWord,
   voicePair,
+  voiceToSet,
 } from "./voices.ts";
 
 const voice = (lang: string, localService = true, name = lang) => ({
@@ -267,7 +267,7 @@ describe("speaksLanguage", () => {
   });
 });
 
-describe("setVoiceFor", () => {
+describe("voiceToSet", () => {
   /** A Korean voice as Chromium lists it on a Mac, novelty voices first. */
   const listed = (name: string, isDefault = false) => ({
     ...voice("ko-KR", true, name),
@@ -280,7 +280,7 @@ describe("setVoiceFor", () => {
       listed("Eddy (Korean (South Korea))"),
     ];
 
-    assert.equal(setVoiceFor(voices, "ko"), null);
+    assert.equal(voiceToSet(voices, "ko"), null);
   });
 
   it("sets the best voice when none of the language's is default", () => {
@@ -292,10 +292,29 @@ describe("setVoiceFor", () => {
       { ...voice("en-GB", true, "Jamie (Premium)"), default: true },
     ];
 
-    assert.equal(setVoiceFor(voices, "ko")?.name, "Jian (Premium)");
+    assert.equal(voiceToSet(voices, "ko")?.name, "Jian (Premium)");
+  });
+
+  it("sets a voice on the device ahead of an online one", () => {
+    const voices = [
+      listed("Eddy (Korean (South Korea))"),
+      listed("Jian (Premium)"),
+      { ...voice("ko-KR", false, "Google 한국의"), default: false },
+    ];
+
+    assert.equal(voiceToSet(voices, "ko")?.name, "Jian (Premium)");
+  });
+
+  it("sets an online voice when the language has none on the device", () => {
+    const google = {
+      ...voice("ko-KR", false, "Google 한국의"),
+      default: false,
+    };
+
+    assert.equal(voiceToSet([google], "ko")?.name, "Google 한국의");
   });
 
   it("sets none when no voice speaks the language", () => {
-    assert.equal(setVoiceFor([listed("Yuna")], "es"), null);
+    assert.equal(voiceToSet([listed("Yuna")], "es"), null);
   });
 });

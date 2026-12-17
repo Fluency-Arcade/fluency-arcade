@@ -1,6 +1,6 @@
 import {
-  setVoiceFor,
   speaksLanguage,
+  voiceToSet,
 } from "@fluency-arcade/core/features/sound/voices";
 import { withoutClarifier } from "@fluency-arcade/core/lib/matching";
 import { useRef } from "react";
@@ -10,7 +10,7 @@ import { useVoices } from "./useVoices";
 /**
  * The browser's own speech in one language, in the voice the device has
  * chosen for it where the browser marks one (Safari, #838), else the best
- * installed voice (Chrome, `setVoiceFor`).
+ * installed voice (Chrome, `voiceToSet`).
  * `say` cuts off any saying still going;
  * `onEnd` runs when the saying ends, never for one cut off. Speech plays
  * even with the sound button off: it is what the player asked to hear.
@@ -42,7 +42,7 @@ export function useSpeech(lang: string) {
     const utterance = new SpeechSynthesisUtterance(withoutClarifier(text));
 
     utterance.lang = lang;
-    utterance.voice = voices && setVoiceFor(voices, lang);
+    utterance.voice = voices && voiceToSet(voices, lang);
     utterance.rate = rate;
 
     const ended = () => {
