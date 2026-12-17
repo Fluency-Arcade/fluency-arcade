@@ -351,6 +351,41 @@ test("Ticket office: SLOWER and S say it slower, Space again while the ticket is
   await expect(boxes).toHaveValue("1");
 });
 
+test.describe("Ticket office in Japanese", () => {
+  test.use({ guestPack: "ja-en", voiceLang: "ja-JP" });
+
+  /**
+   * A Japanese keyboard in hiragana mode types full-width digits (１５４５):
+   * each counts as its digit, so the boxes fill and the answer is right (#921).
+   */
+  test("takes digits typed full-width", async ({ page }) => {
+    const boxes = page.getByRole("main").getByRole("textbox");
+
+    // Every round a time.
+    await page.addInitScript(() => {
+      Math.random = () => 0.1;
+    });
+    await startDuel(page, en.modes.numbers);
+    await expect(
+      page.getByText(en.numbers.kinds.time, { exact: true }),
+    ).toBeVisible();
+    await expect(boxes).toBeEditable();
+
+    const digits = await numberDigits(page);
+
+    await boxes.focus();
+    await page.keyboard.insertText(
+      digits.replace(/\d/g, (d) =>
+        String.fromCharCode(d.charCodeAt(0) + 0xfee0),
+      ),
+    );
+    await expect(boxes).toHaveValue(digits);
+    await boxes.press("Enter");
+    await expect(band(page, en.numbers.right)).toBeVisible();
+    await expect(page.getByText(en.numbers.paid)).toBeVisible();
+  });
+});
+
 test.describe("Ticket office in Korean", () => {
   // Counters are in the Korean, Japanese and Chinese packs only, and Korean writes its prompts out (#878).
   test.use({ guestPack: "ko-en", voiceLang: "ko-KR" });
