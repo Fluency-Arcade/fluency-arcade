@@ -1,10 +1,9 @@
 import { createHash } from "node:crypto";
 
 import { COACH } from "@fluency-arcade/core/config/game";
+import { arcadeMinigamesDealt } from "@fluency-arcade/core/features/arcade/arcadeGames";
 import { utcDay } from "@fluency-arcade/core/features/daily/daily";
-import { HAS_CONTENT } from "@fluency-arcade/core/game/minigames/shared/content";
 import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
-import { isMinigameId } from "@fluency-arcade/core/game/modeName";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import {
   and,
@@ -157,14 +156,9 @@ function speedRows(userId: string, packId: string) {
     .groupBy(roundResult.itemId);
 }
 
-/** The minigames this pack can deal, in the minigame list's order. */
-async function dealable(packId: string): Promise<MinigameId[]> {
-  const pack = await loadPack(packId);
-
-  return Object.keys(HAS_CONTENT)
-    .filter(isMinigameId)
-    .filter((id) => HAS_CONTENT[id](pack));
-}
+/** The ARCADE minigames this pack can deal, in the page's order. */
+const dealable = async (packId: string) =>
+  arcadeMinigamesDealt(await loadPack(packId));
 
 /** The signed-in account's stats in one pack that the hub coach reads. */
 async function hubStats(userId: string, packId: string): Promise<HubStats> {

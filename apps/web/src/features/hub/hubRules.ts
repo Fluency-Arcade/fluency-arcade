@@ -45,8 +45,8 @@ export function gotDown(
 }
 
 /**
- * Not tried yet: the first minigame in `dealable` (the minigames this pack
- * can deal, in the minigame list's order) with no duel in `played`.
+ * Not tried yet: the first minigame in `dealable` (the ARCADE minigames this
+ * pack can deal, in the page's order) with no duel in `played`.
  */
 export function untried<Id extends string>(
   dealable: readonly Id[],

@@ -1,4 +1,7 @@
+import { WORDBIES_ID } from "../../config/game.ts";
+import { HAS_CONTENT } from "../../game/minigames/shared/content.ts";
 import type { MinigameId } from "../../game/minigames/shared/ids.ts";
+import type { LanguagePack } from "../../packs/types.ts";
 import { speaksLanguage, type VoiceLike } from "../sound/voices.ts";
 
 /**
@@ -15,6 +18,15 @@ export const ARCADE_GAMES = [
 ] as const satisfies readonly ("wordbies" | MinigameId)[];
 
 export type ArcadeGame = (typeof ARCADE_GAMES)[number];
+
+/**
+ * The minigames on the ARCADE page a pack can deal, in the page's order:
+ * Wordbies left out, as its runs are kept as Word Strike duels.
+ */
+export const arcadeMinigamesDealt = (pack: LanguagePack): MinigameId[] =>
+  ARCADE_GAMES.filter((game) => game !== WORDBIES_ID).filter((game) =>
+    HAS_CONTENT[game](pack),
+  );
 
 /**
  * Where a game keeps its own value of a setting every game once shared
