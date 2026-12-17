@@ -38,6 +38,9 @@ const tagOf = (lang: string) => lang.replace(/_/g, "-").toLowerCase();
 const primaryOf = (tag: string) => tag.split("-")[0];
 /** The voice's own name, without its quality or language: "Yuna (Premium)" is Yuna. */
 const baseName = (v: VoiceLike) => v.name.split(" (")[0].trim();
+/** Whether a voice's `lang` is the language of `code`, in any region. */
+const sameLanguage = (lang: string, code: string) =>
+  primaryOf(tagOf(lang)) === primaryOf(tagOf(code));
 
 /** Premium before Enhanced before the default download of the same voice. */
 function qualityRank(v: VoiceLike): number {
@@ -110,6 +113,23 @@ export function voiceFor<V extends VoiceLike>(
   return rankedVoices(voices, code, preferred).at(0) ?? null;
 }
 
+/**
+ * The voice the web sets on a saying in the language (its `code`). None when
+ * the browser marks one of the language's voices default: Safari does, and
+ * speaks in the device's own choice for it (Spoken Content's, #838) when only
+ * `lang` is set. Otherwise the best voice: Chrome marks only the system
+ * language's voice default and, given only `lang`, takes the first voice it
+ * lists, often a novelty one, so Jian (Premium) is set ahead of Eddy.
+ */
+export function setVoiceFor<V extends VoiceLike & { default: boolean }>(
+  voices: readonly V[],
+  code: string,
+): V | null {
+  const own = voices.filter((v) => sameLanguage(v.lang, code));
+
+  return own.some((v) => v.default) ? null : voiceFor(own, code);
+}
+
 /** The best female and the best male voice among the pack's listed voices; null for a side with none. */
 export function voicePair<V extends VoiceLike>(
   voices: readonly V[],
@@ -169,14 +189,11 @@ export function sceneVoices<V extends VoiceLike>(
 
 /**
  * Whether any of the device's voices speaks the pack's target language (its
- * `code`), in any region. The web names no voice when it speaks (#838): the
- * device says it in the voice the player chose for the language.
+ * `code`), in any region.
  */
 export function speaksLanguage(
   voices: readonly Pick<VoiceLike, "lang">[],
   code: string,
 ): boolean {
-  return voices.some(
-    (v) => primaryOf(tagOf(v.lang)) === primaryOf(tagOf(code)),
-  );
+  return voices.some((v) => sameLanguage(v.lang, code));
 }

@@ -8,6 +8,7 @@ import { describe, it } from "node:test";
 
 import {
   sceneVoices,
+  setVoiceFor,
   speaksLanguage,
   voiceFor,
   voiceForWord,
@@ -263,5 +264,38 @@ describe("speaksLanguage", () => {
 
   it("is false with no voices", () => {
     assert.equal(speaksLanguage([], "ko"), false);
+  });
+});
+
+describe("setVoiceFor", () => {
+  /** A Korean voice as Chromium lists it on a Mac, novelty voices first. */
+  const listed = (name: string, isDefault = false) => ({
+    ...voice("ko-KR", true, name),
+    default: isDefault,
+  });
+
+  it("sets no voice when the browser marks one of the language's voices default", () => {
+    const voices = [
+      listed("Yuna", true),
+      listed("Eddy (Korean (South Korea))"),
+    ];
+
+    assert.equal(setVoiceFor(voices, "ko"), null);
+  });
+
+  it("sets the best voice when none of the language's is default", () => {
+    const voices = [
+      listed("Eddy (Korean (South Korea))"),
+      listed("Grandma (Korean (South Korea))"),
+      listed("Jian (Premium)"),
+      listed("Yuna"),
+      { ...voice("en-GB", true, "Jamie (Premium)"), default: true },
+    ];
+
+    assert.equal(setVoiceFor(voices, "ko")?.name, "Jian (Premium)");
+  });
+
+  it("sets none when no voice speaks the language", () => {
+    assert.equal(setVoiceFor([listed("Yuna")], "es"), null);
   });
 });
