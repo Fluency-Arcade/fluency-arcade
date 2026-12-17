@@ -4,9 +4,9 @@
  * Typing race's clock, with no loop of its own. Plain arithmetic, so it runs
  * on Hermes too.
  */
-import { AVALANCHE, RACE } from "../../../config/game.ts";
+import { AVALANCHE } from "../../../config/game.ts";
 import type { Difficulty } from "../../types.ts";
-import { clockText, type RaceState } from "./race.ts";
+import type { RaceState } from "./race.ts";
 import { wordMarks } from "./raceWord.ts";
 
 /** Where the chase stands at a moment of the run. */
@@ -15,7 +15,7 @@ export interface Avalanche {
   lead: number;
   /** When it caught him, which ends the run, on the run's clock; null while it hasn't. */
   caughtAt: number | null;
-  /** The checkpoints passed: 0, then 1 at 0:40 and 2 at 0:20. */
+  /** The checkpoints passed: 0, then one more every 20 s. */
   checkpoint: number;
 }
 
@@ -42,7 +42,7 @@ function close(chase: Chase, gain: number, from: number, ms: number): Chase {
 
 /** The checkpoints passed `ms` after GO. */
 const checkpointAt = (ms: number) =>
-  AVALANCHE.checkpointsMs.filter((c) => c <= ms).length;
+  Math.max(0, Math.floor(ms / AVALANCHE.checkpointEveryMs));
 
 /**
  * The wave gains on Stik from `from` to `to`, at `pace` raised by each
@@ -56,8 +56,8 @@ function chaseTo(
   to: number,
 ): Chase {
   const checkpoint = checkpointAt(from - startedAt);
-  const next = AVALANCHE.checkpointsMs.at(checkpoint);
-  const end = next == null ? to : Math.min(to, startedAt + next);
+  const next = startedAt + (checkpoint + 1) * AVALANCHE.checkpointEveryMs;
+  const end = Math.min(to, next);
   const gain = (pace * (1 + AVALANCHE.paceRise * checkpoint)) / PER_MINUTE;
   const closed = close(chase, gain, from, end - from);
 
@@ -150,12 +150,4 @@ export function sledPose(
   }
 
   return recent ? "cheer" : "ride";
-}
-
-/** The two checkpoints as the run's clock shows them (time left), for HOW TO PLAY's rule. */
-export function checkpointClocks(): { first: string; second: string } {
-  const [first, second] = AVALANCHE.checkpointsMs;
-  const onClock = (ms: number) => clockText((RACE.runMs - ms) / 1000);
-
-  return { first: onClock(first), second: onClock(second) };
 }

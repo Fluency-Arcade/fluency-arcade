@@ -6,7 +6,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { RULES } from "../../../config/game.ts";
+import { RACE, RULES } from "../../../config/game.ts";
 import { initialRace, type RaceAction, raceReducer } from "./race.ts";
 import { raceSave } from "./raceSave.ts";
 import type { RacePiece } from "./raceText.ts";
@@ -34,7 +34,7 @@ function run(best: number | null, typed: string, ...end: RaceAction[]) {
     { type: "loadBest", best },
     { type: "countdown" },
     ...ticks,
-    { type: "start", pieces: WORDS, at: 1000 },
+    { type: "start", pieces: WORDS, at: 1000, runMs: RACE.runMs },
     { type: "input", value: typed, composing: "", at: 2000 },
     ...end,
   ];

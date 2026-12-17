@@ -43,7 +43,7 @@ export function RaceScreen({
   settings,
 }: MinigameScreenProps) {
   const text = raceTextSetting.useValue();
-  const { state, now, secondsLeft, start, type, enter } = useRace(
+  const { state, now, secondsSurvived, start, type, enter } = useRace(
     pack,
     difficulty,
     text,
@@ -57,7 +57,7 @@ export function RaceScreen({
   const { phase } = state;
   const avalanche = avalancheView(state, difficulty, now);
 
-  useRaceSounds(state, secondsLeft);
+  useRaceSounds(state);
   useEscape(onMenu, { enabled: leavesOnEscape(phase) });
 
   return (
@@ -66,7 +66,11 @@ export function RaceScreen({
       <div className={styles.board}>
         {phase !== "gameOver" && (
           <>
-            <RaceHud state={state} secondsLeft={secondsLeft} />
+            <RaceHud
+              state={state}
+              now={now}
+              secondsSurvived={secondsSurvived}
+            />
             <AvalancheScene {...avalanche} still={phase !== "playing"} />
           </>
         )}
@@ -75,7 +79,7 @@ export function RaceScreen({
         ) : phase === "gameOver" ? (
           <RaceGameOver
             state={state}
-            caught={avalanche.chase.caughtAt != null}
+            seconds={secondsSurvived}
             pack={pack}
             signedIn={account.user != null}
             onStart={tip.onStart}

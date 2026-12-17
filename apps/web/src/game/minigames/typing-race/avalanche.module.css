@@ -230,15 +230,6 @@
   }
 }
 
-.lodge {
-  bottom: calc(17 * var(--art));
-  z-index: 2;
-  width: calc(80 * var(--art));
-  height: calc(60 * var(--art));
-  background-image: url("/brand/avalanche/lodge.png");
-  background-size: 100% 100%;
-}
-
 /* Before GO and at game over nothing moves. */
 .still .layer,
 .still .sprite {
@@ -299,16 +290,6 @@
 
 .strip .wave {
   left: calc(-6 * var(--art));
-}
-
-/* Got away: Stik cheering just short of the lodge at the strip's right edge. */
-.away .stik {
-  left: calc(100% - 145 * var(--art));
-}
-
-.away .lodge {
-  right: calc(-5 * var(--art));
-  left: auto;
 }
 
 /* ---------- Phone ---------- */
