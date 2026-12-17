@@ -104,7 +104,8 @@
 /* ---------- Mode bar ---------- */
 
 /* The bar above the board holds only the controls (design round 41, option
-   B): BACK on the left and the sound button on the right. One height in every game, so nothing jumps between them. */
+   B): BACK on the left and the sound button on the right. One height in
+   every game, so nothing jumps between them. */
 .modeBar {
   display: flex;
   gap: calc(8px * var(--s));

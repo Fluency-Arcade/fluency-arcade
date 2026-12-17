@@ -10,8 +10,9 @@ import styles from "./game.module.css";
 
 /**
  * A duel's frame while its page or its pack's words load (board GameHeadB*),
- * in `Duel`'s classes: the bar (BACK and the sound button) and the board with its name plate, which says LOADING where the
- * HUD, the prompt and the answer strip will be (Matt, #502). `plate` is the
+ * in `Duel`'s classes: the bar (BACK and the sound button) and the board
+ * with its name plate, which says LOADING where the HUD, the prompt and the
+ * answer strip will be (Matt, #502). `plate` is the
  * game's name; an arcade game has none (#821, #903). A plain component
  * taking `t`, so the page's static shell (with the shell's translator) and
  * the screen waiting for its words (with the pack's) show the same frame.
