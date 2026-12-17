@@ -40,6 +40,15 @@ test("a click on the hub's Stik plays a reaction, a new one each time", async ({
   await expect(hubStik).toHaveAttribute("data-pose", "dizzy");
 });
 
+test("a game screen's bar has no Stik: BACK and the sound button only (#924)", async ({
+  page,
+}) => {
+  await page.goto("/arcade/word-strike");
+  await expect(page.getByRole("button", { name: en.start })).toBeVisible();
+  // Word Strike has no scene, so the bar was its only Stik.
+  await expect(stik(page)).toHaveCount(0);
+});
+
 /**
  * An account in PACK that has played every ARCADE minigame (so no "not
  * tried yet" tip) and keeps these bests, and nothing else Stik would name:
