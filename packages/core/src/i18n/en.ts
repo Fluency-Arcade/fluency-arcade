@@ -1344,7 +1344,7 @@ export const en = {
   seo: {
     homeTitle: "{game} · Vocabulary duels in {languages}",
     homeDescription:
-      "{game} is a free pixel-art word arcade in {languages}. Right answers climb a stage; wrong ones break a heart. No sign-up needed.",
+      "{game} is free pixel-art vocabulary practice in {languages}. Climb stages; a miss breaks a heart.",
     arcadeDescription:
       "{wordbies}, {typingRace}, {listening} and {numbers}: four arcade games for your vocabulary, at {difficulties} difficulty levels.",
     privacyDescription:
