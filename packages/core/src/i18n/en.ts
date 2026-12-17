@@ -1287,7 +1287,7 @@ export const en = {
     /** Above the language's own name; {language} and {base} are English names. */
     eyebrow: "LEARN {language} · FROM {base}",
     /** {counts} is a list of the parts below that the pack has. */
-    lead: "Duel a pixel rival with {counts}. Every right answer breaks one of its hearts.",
+    lead: "Play arcade word games with {counts}. Right answers take you up a stage; a wrong one breaks a heart.",
     words: "{n, number} {language} words",
     sentences: "{n, number} sentences",
     grammar: "{n, number} grammar points",
@@ -1344,14 +1344,14 @@ export const en = {
   seo: {
     homeTitle: "{game} · Vocabulary duels in {languages}",
     homeDescription:
-      "{game} is a free pixel-art duel for vocabulary practice in {languages}. Right answers break the rival's hearts. No sign-up needed.",
+      "{game} is a free pixel-art word arcade in {languages}. Right answers climb a stage; wrong ones break a heart. No sign-up needed.",
     arcadeDescription:
       "{wordbies}, {typingRace}, {listening} and {numbers}: four arcade games for your vocabulary, at {difficulties} difficulty levels.",
     privacyDescription:
       "What {game} keeps about you, why, who processes it, and how to delete your account and its data.",
     learnTitle: "Learn {language} vocabulary with arcade word games",
     learnDescription:
-      "Practise {language} vocabulary free in {game}: duel a pixel rival in arcade word games at {difficulties} difficulty levels. No sign-up needed.",
+      "Practise {language} vocabulary free in {game}: arcade word games at {difficulties} difficulty levels. No sign-up needed.",
     creditsDescription:
       "Thanks and licences for the word lists, libraries and fonts {game} is built from.",
     termsDescription:
