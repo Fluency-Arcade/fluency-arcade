@@ -4313,10 +4313,10 @@
     "id": "gap.new-film-want-to-see-it",
     "kind": "gap",
     "tests": "grammar.object-pronoun",
-    "sentence": "Es una película nueva. Quiero ___ ver hoy.",
+    "sentence": "Es una película nueva. ___ quiero ver hoy.",
     "translation": "It's a new film. I want to see it today.",
-    "answer": "la",
-    "options": ["la", "lo", "las"]
+    "answer": "La",
+    "options": ["La", "Lo", "Las"]
   },
   {
     "id": "gap.hotter-today-than-yesterday",
