@@ -19,11 +19,12 @@ export interface MarkedChar {
 const chars = (text: string): string[] => Array.from(text.normalize("NFC"));
 
 /**
- * Whether typed text is the shown text. A curly apostrophe, which
+ * Whether typed text is the shown text, in NFC. A curly apostrophe, which
  * phone keyboards type, is the straight one.
  */
 export const sameText = (shown: string, typed: string): boolean =>
-  straightApostrophes(typed) === straightApostrophes(shown);
+  straightApostrophes(typed.normalize("NFC")) ===
+  straightApostrophes(shown.normalize("NFC"));
 
 /**
  * A finished word is right only when it is the shown word exactly: accents,
@@ -32,7 +33,7 @@ export const sameText = (shown: string, typed: string): boolean =>
  * Strike's lenient answer judge doesn't apply.
  */
 export const isRightWord = (shown: string, typed: string): boolean =>
-  sameText(shown.normalize("NFC"), typed.normalize("NFC"));
+  sameText(shown, typed);
 
 /**
  * The current word's characters with their marks. `composing` is the
