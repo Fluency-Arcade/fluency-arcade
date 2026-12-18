@@ -5,18 +5,19 @@ import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
-import { PixelButton } from "@/components/ui/PixelButton";
 import { colors, fonts } from "@/theme/theme";
 
 import { Countdown } from "./Countdown";
 import { FeedbackBand } from "./FeedbackBand";
 import { FuseBar } from "./FuseBar";
+import { StartButton } from "./StartButton";
 
 /**
- * The middle of the board: START on the ready screen (an arcade game's is
- * in its ready layer, so it gives no `onStart`), then the countdown, then the prompt, its fuse and the feedback
- * band over it. A daily challenge's round has its PHRASE or WORD tag over
- * the prompt, and `beside` next to it (the daily quiz's speaker).
+ * The middle of the board: START on the ready screen (not an arcade
+ * game's: that is in `ReadyLayer`, so it gives no `onStart`), then the
+ * countdown, then the prompt, its fuse and the feedback band over it. A
+ * daily challenge's round has its PHRASE or WORD tag over the prompt, and
+ * `beside` next to it (the daily quiz's speaker).
  */
 export function PromptBoard({
   state,
@@ -31,20 +32,12 @@ export function PromptBoard({
   onStart?: () => void;
   beside?: ReactNode;
 }) {
-  const t = useTranslations();
   const { phase, count } = state;
   const fuseActive = phase === "playing" || phase === "resolving";
 
   return (
     <View style={styles.area}>
-      {phase === "idle" && onStart && (
-        <PixelButton
-          label={t("start")}
-          onPress={onStart}
-          style={styles.start}
-          labelStyle={styles.startLabel}
-        />
-      )}
+      {phase === "idle" && onStart && <StartButton onPress={onStart} />}
       {phase === "countdown" && <Countdown count={count} />}
       {fuseActive && (
         <>
@@ -137,8 +130,6 @@ const styles = StyleSheet.create({
     paddingBottom: 60,
     overflow: "hidden",
   },
-  start: { minWidth: 180, minHeight: 60 },
-  startLabel: { fontSize: 28, letterSpacing: 3 },
   prompt: {
     alignSelf: "stretch",
     fontSize: 40,

@@ -7,7 +7,7 @@ import { PixelDialog } from "@/components/ui/PixelDialog";
 import { ToggleRow } from "@/components/ui/ToggleRow";
 import { colors, fonts } from "@/theme/theme";
 
-import { CHIP_ICONS } from "./chipIcons";
+import { CHIP_ICONS, ICON_PX } from "./chipIcons";
 import type { GameSetting } from "./useChips";
 
 /**
@@ -34,7 +34,7 @@ export function SettingsDialog({
             <View style={styles.name}>
               <PixelArt
                 rows={CHIP_ICONS[setting.icon]}
-                px={2}
+                px={ICON_PX}
                 color={setting.grey ? colors.muted : colors.ink}
               />
               <Text style={[styles.label, setting.grey && styles.labelGrey]}>

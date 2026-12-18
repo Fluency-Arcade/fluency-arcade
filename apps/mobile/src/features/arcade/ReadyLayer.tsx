@@ -1,8 +1,7 @@
 import type { ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
-import { useTranslations } from "use-intl";
 
-import { PixelButton } from "@/components/ui/PixelButton";
+import { StartButton } from "@/features/duel/StartButton";
 import { READY_INSET } from "@/theme/theme";
 
 /**
@@ -20,18 +19,11 @@ export function ReadyLayer({
   onStart: () => void;
   settings: ReactNode;
 }) {
-  const t = useTranslations();
-
   return (
     <View pointerEvents="box-none" style={styles.layer}>
       <View style={styles.above} />
       <View style={styles.ready}>
-        <PixelButton
-          label={t("start")}
-          onPress={onStart}
-          style={styles.start}
-          labelStyle={styles.startLabel}
-        />
+        <StartButton onPress={onStart} />
         {settings}
       </View>
       <View style={styles.below} />
@@ -53,7 +45,4 @@ const styles = StyleSheet.create({
   below: { flex: 4 },
   // Room between START and the row under it.
   ready: { alignItems: "center", gap: 22 },
-  // Not full-width: the button is as wide as its word needs.
-  start: { minWidth: 180, minHeight: 60 },
-  startLabel: { fontSize: 28, letterSpacing: 3 },
 });

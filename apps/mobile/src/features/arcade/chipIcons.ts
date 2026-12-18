@@ -1,3 +1,6 @@
+/** A chip icon's art pixel, in points. */
+export const ICON_PX = 2;
+
 /**
  * The chips' 12 × 12 icons, the web's chip sheet
  * (`apps/web/public/brand/arcade/chip-icons.png`) as rows: `1` is a pixel.

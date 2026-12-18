@@ -6,13 +6,10 @@ import { PixelArt } from "@/components/ui/PixelArt";
 import { usePlaySound } from "@/features/sound/usePlaySound";
 import { colors, fonts, pixelShadow } from "@/theme/theme";
 
-import { CHIP_ICONS } from "./chipIcons";
+import { CHIP_ICONS, ICON_PX } from "./chipIcons";
 import { HowToDialog } from "./HowToDialog";
 import { SettingsDialog } from "./SettingsDialog";
 import type { DifficultyChip, GameSetting } from "./useChips";
-
-/** A chip icon's art pixel, in points. */
-const ICON_PX = 2;
 
 /**
  * A game's row under START (#881, the web's #859, round 65 option A,
