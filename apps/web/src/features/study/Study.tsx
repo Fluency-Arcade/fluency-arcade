@@ -59,6 +59,7 @@ export function Study({
         way,
         difficulty,
         ownLinked,
+        exercise,
       );
       const drill =
         dealt &&

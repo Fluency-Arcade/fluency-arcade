@@ -852,6 +852,9 @@ export const en = {
     /** A drill in a deck's exercise list with fewer words than its practice duel needs, read out with why. */
     exerciseOffAria:
       "{exercise}: this deck has {n, plural, one {# word} other {# words}}, needs {need}",
+    /** The same for Gap Guard or Sentence building, which ask only the deck's words with a sentence. */
+    exerciseOffSentencesAria:
+      "{exercise}: this deck has {n, plural, one {# word} other {# words}} with a sentence, needs {need}",
     dueNoneAria:
       "Study: nothing is due right now, {n, plural, =0 {none come due tomorrow} one {# card comes due tomorrow} other {# cards come due tomorrow}}",
     dueFreshAria: "Study: no cards yet",

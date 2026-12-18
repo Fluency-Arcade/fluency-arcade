@@ -1,4 +1,8 @@
 import { DIFFICULTIES } from "@fluency-arcade/core/config/game";
+import {
+  type SentenceCounts,
+  sentenceCounts,
+} from "@fluency-arcade/core/features/study/studyExercises";
 import { newWordIds } from "@fluency-arcade/core/features/study/studySets";
 import {
   type DueDeck,
@@ -16,11 +20,18 @@ import { readAnswerRows } from "./due";
 
 import "server-only";
 
-/** What the study screen's decks show: each direction's DUE deck, the account's average answer time for its ABOUT N MIN, and how many NEW WORDS each difficulty has. */
+/**
+ * What the study screen's decks show: each direction's DUE deck, the
+ * account's average answer time for its ABOUT N MIN, and how many NEW WORDS
+ * each difficulty has; and for each, how many of those words each sentence
+ * drill can ask (#882), the counts its deal goes by.
+ */
 export type StudyShelf = {
   due: Record<Direction, DueDeck>;
+  dueSentences: Record<Direction, SentenceCounts>;
   answerMs: number;
   newWords: Record<Difficulty, number>;
+  newSentences: Record<Difficulty, SentenceCounts>;
 };
 
 /**
@@ -47,16 +58,24 @@ export async function loadStudyShelf(
     readAnsweredIds(userId, packId),
     loadPack(packId),
   ]);
-  const count = (d: Difficulty) => newWordIds(pack, answered, d).length;
   const now = new Date();
+  const due = dueDecks(rows, now);
+  const [easy, normal, hard] = DIFFICULTIES.map((d) =>
+    newWordIds(pack, answered, d),
+  );
 
   return {
-    due: dueDecks(rows, now),
+    due,
+    dueSentences: {
+      toTarget: sentenceCounts(pack, due.toTarget.due),
+      toBase: sentenceCounts(pack, due.toBase.due),
+    },
     answerMs: answerTimeMs(rows, now),
-    newWords: {
-      easy: count(DIFFICULTIES[0]),
-      normal: count(DIFFICULTIES[1]),
-      hard: count(DIFFICULTIES[2]),
+    newWords: { easy: easy.length, normal: normal.length, hard: hard.length },
+    newSentences: {
+      easy: sentenceCounts(pack, easy),
+      normal: sentenceCounts(pack, normal),
+      hard: sentenceCounts(pack, hard),
     },
   };
 }

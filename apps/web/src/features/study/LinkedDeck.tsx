@@ -35,17 +35,17 @@ export function LinkedDeck({
         {t(`study.sets.${set}`)}
       </h2>
       <span className={s.count}>
-        <span className={s.countNumber}>{words}</span>
+        <span className={s.countNumber}>{words.words}</span>
         <span className={s.words}>
           {t(set === "scene" ? "study.sceneWords" : "study.missedWords", {
-            n: words,
+            n: words.words,
           })}
         </span>
       </span>
       <span className={s.small}>{name.toUpperCase()}</span>
       <StudyButton
         set={set}
-        words={words}
+        deck={words}
         primary
         off={false}
         dealing={dealing}
