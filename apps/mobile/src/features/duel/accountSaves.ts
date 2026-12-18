@@ -7,6 +7,7 @@ import { duelRecordOf } from "@fluency-arcade/core/features/duel/duelRecord";
 import { duelSave } from "@fluency-arcade/core/features/duel/duelSave";
 import { storyRecordOf } from "@fluency-arcade/core/features/story/storyRecord";
 import type { StoryDifficulty } from "@fluency-arcade/core/features/story/storyRounds";
+import type { studyRecordOf } from "@fluency-arcade/core/features/study/flashcards";
 import type { WordbiesState } from "@fluency-arcade/core/features/wordbies/wordbies";
 import {
   wordbiesOffersBest,
@@ -131,7 +132,8 @@ type GameSave = {
   record:
     | ReturnType<typeof duelRecordOf>
     | ReturnType<typeof raceRecord>
-    | ReturnType<typeof storyRecordOf>;
+    | ReturnType<typeof storyRecordOf>
+    | ReturnType<typeof studyRecordOf>;
 };
 
 /**
@@ -143,7 +145,7 @@ type GameSave = {
  * due cards and missed lists once the game is kept. Never rejects:
  * answers whether the game was sent.
  */
-async function saveGame(
+export async function saveGame(
   queryClient: QueryClient,
   meta: Pick<DuelMeta, "packId" | "daily"> & {
     minigameId: string;

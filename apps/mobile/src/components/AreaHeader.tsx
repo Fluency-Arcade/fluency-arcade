@@ -1,4 +1,5 @@
 import { type Href, useRouter } from "expo-router";
+import type { ReactNode } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
@@ -11,18 +12,27 @@ import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
  * An area's top: BACK and the sound button, then the area's title on a strip
  * in its colour (`strip`), with its shadow (`shadow`, black by default), on
  * its own row. BACK goes to the screen the player came from, or to `back`
- * (the hub by default) when the app opened straight onto this one.
+ * (the hub by default) when the app opened straight onto this one, unless
+ * `onBack` says otherwise (a flashcard session's BACK, to the shelf, read
+ * out as `backLabel`). `status` sits beside the sound button (the
+ * session's card count).
  */
 export function AreaHeader({
   title,
   strip,
   shadow = colors.shadow,
   back = "/",
+  onBack,
+  backLabel,
+  status,
 }: {
   title: string;
   strip: string;
   shadow?: string;
   back?: Href;
+  onBack?: () => void;
+  backLabel?: string;
+  status?: ReactNode;
 }) {
   const t = useTranslations();
   const router = useRouter();
@@ -33,11 +43,14 @@ export function AreaHeader({
         <PixelButton
           variant="quiet"
           label="<"
-          accessibilityLabel={t("nav.backAria")}
-          onPress={() => goBack(router, back)}
+          accessibilityLabel={backLabel ?? t("nav.backAria")}
+          onPress={onBack ?? (() => goBack(router, back))}
           style={styles.back}
         />
-        <SoundButton />
+        <View style={styles.side}>
+          {status}
+          <SoundButton />
+        </View>
       </View>
       <Text
         accessibilityRole="header"
@@ -64,6 +77,7 @@ const styles = StyleSheet.create({
     marginRight: 8,
   },
   back: { minWidth: 44, paddingHorizontal: 12 },
+  side: { flexDirection: "row", alignItems: "center", gap: 14 },
   title: {
     marginTop: 14,
     // Room for the strip's shadow.

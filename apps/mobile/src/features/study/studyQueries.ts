@@ -1,0 +1,108 @@
+import { FLASHCARDS_ID } from "@fluency-arcade/core/config/game";
+import {
+  sessionScore,
+  type StudyCard,
+  studyRecordOf,
+  type StudySession,
+} from "@fluency-arcade/core/features/study/flashcards";
+import {
+  studyCardsFromJson,
+  studyShelfFromJson,
+} from "@fluency-arcade/core/features/study/studyJson";
+import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
+import type { StudyShelf } from "@fluency-arcade/core/features/study/studyShelf";
+import type { Difficulty, Direction } from "@fluency-arcade/core/game/types";
+import { type QueryClient, queryOptions } from "@tanstack/react-query";
+import { randomUUID } from "expo-crypto";
+
+import { api } from "@/features/account/api";
+import { saveGame } from "@/features/duel/accountSaves";
+import { wordbookQuery } from "@/features/wordbook/wordbookQueries";
+
+const studyPath = (packId: string) =>
+  `/api/packs/${encodeURIComponent(packId)}/study`;
+
+/**
+ * The account's study shelf in one pack (#780): each direction's DUE deck,
+ * its average answer time and the NEW WORDS at each difficulty, the web's
+ * own read. Read again once a flashcard session is saved (`saveStudy`).
+ */
+export const studyShelfQuery = (packId: string) =>
+  queryOptions({
+    queryKey: ["study", packId],
+    queryFn: async (): Promise<StudyShelf> => {
+      const shelf = studyShelfFromJson(
+        await (await api(studyPath(packId))).json(),
+      );
+
+      if (!shelf) {
+        throw new Error("Not a study shelf");
+      }
+
+      return shelf;
+    },
+  });
+
+/** What a session is dealt from: its study set, direction and difficulty, and SCENE's scene. */
+export type Deal = {
+  set: StudySet;
+  direction: Direction;
+  difficulty: Difficulty;
+  sceneId?: string;
+};
+
+/**
+ * A flashcard session's cards from one study set, dealt by the server as
+ * on the web (`readStudyDeal`). Rejects when offline or refused.
+ */
+export async function dealStudy(
+  packId: string,
+  deal: Deal,
+): Promise<StudyCard[]> {
+  const response = await api(`${studyPath(packId)}/deal`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(deal),
+  });
+  const cards = studyCardsFromJson(await response.json());
+
+  if (!cards) {
+    throw new Error("Not study cards");
+  }
+
+  return cards;
+}
+
+/**
+ * Sends a flashcard session to word history as a solo duel of
+ * `flashcards` (`studyRecordOf`), the way every game is sent; it keeps no
+ * best score and has no coach. Once kept, the shelf and the Wordbook are
+ * read again so their counts are current. Never rejects: answers whether
+ * it was sent.
+ */
+export async function saveStudy(
+  queryClient: QueryClient,
+  meta: { packId: string; direction: Direction },
+  session: StudySession,
+  endedAt: number,
+): Promise<boolean> {
+  const kept = await saveGame(
+    queryClient,
+    { packId: meta.packId, minigameId: FLASHCARDS_ID },
+    {
+      startedAt: session.startedAt,
+      score: sessionScore(session),
+      readFirst: [],
+      offerBest: false,
+      // The id keeps a session sent twice to one row.
+      record: studyRecordOf(randomUUID(), meta, session, endedAt),
+    },
+  );
+
+  if (kept) {
+    await queryClient.invalidateQueries(studyShelfQuery(meta.packId));
+    await queryClient.invalidateQueries(wordbookQuery(meta.packId));
+  }
+
+  return kept;
+}

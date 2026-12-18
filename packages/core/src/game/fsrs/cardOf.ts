@@ -68,7 +68,9 @@ type Step = {
  * step per answer.
  */
 function replay(answers: readonly CardAnswer[]): Step[] {
-  const sorted = answers.toSorted((a, b) => a.at.getTime() - b.at.getTime());
+  // A copy sorted in place: the mobile app's flashcards replay answers too,
+  // and React Native's Hermes has no `toSorted`.
+  const sorted = [...answers].sort((a, b) => a.at.getTime() - b.at.getTime());
   const first = sorted.at(0);
 
   if (!first) {
