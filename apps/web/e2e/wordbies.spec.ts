@@ -74,6 +74,8 @@ test("ARCADE to Wordbies: a knockout, then game over with what got through and w
   await input.fill("zzz");
   await input.press("Enter");
   await expect(page.getByText(en.wordbies.locked)).toBeAttached();
+  // What was typed stays in the box, struck, while it is locked (round 68).
+  await expect(page.locator("s", { hasText: "zzz" })).toBeAttached();
   await expect(hearts(page, WORDBIES.hearts)).toBeVisible();
 
   // The rest walk all the way to Stik, a heart each, until none are left.

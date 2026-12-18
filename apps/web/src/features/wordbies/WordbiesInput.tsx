@@ -14,19 +14,22 @@ import w from "./wordbies.module.css";
 /**
  * The one answer input under the scene (round 53, `Wd53ADeskWrong`): Enter,
  * or the ENTER button beside it, sends what is typed and clears it. A wrong answer shakes it and locks it
- * for the stun, with LOCKED beside it; an answer on the wrong keyboard is
+ * for the stun, struck in the box and read-only (round 68) with LOCKED beside it; an answer on the wrong keyboard is
  * caught as in Word Strike, with the switch-keyboard hint, and isn't sent.
  */
 export function WordbiesInput({
   phase,
   answerLang,
   wrongKey,
+  struck,
   onAnswer,
 }: {
   phase: WordbiesPhase;
   answerLang: AnswerLang;
   /** Counts wrong answers: each one replays the shake and the lock. */
   wrongKey: number;
+  /** The wrong answer, shown struck over the input while it is locked; null otherwise. */
+  struck: string | null;
   /** Sends an answer; false while the stun still locks the input. */
   onAnswer: (given: string) => boolean;
 }) {
@@ -84,11 +87,10 @@ export function WordbiesInput({
             dir={answerLang.dir}
             placeholder={t("hintTypeIn", { language })}
             disabled={phase !== "countdown" && phase !== "playing"}
+            readOnly={struck != null}
             aria-describedby={caught ? hintId : undefined}
           />
-          {wrongKey > 0 && (
-            <span key={wrongKey} className={w.lockBar} aria-hidden="true" />
-          )}
+          <StunMarks wrongKey={wrongKey} struck={struck} lang={answerLang} />
         </span>
         {wrongKey > 0 && (
           <span key={`locked-${wrongKey}`} className={w.locked} role="status">
@@ -103,5 +105,35 @@ export function WordbiesInput({
         </p>
       )}
     </div>
+  );
+}
+
+/** Over the input while it is locked: the wrong answer struck (round 68), and the stun draining away under it. */
+function StunMarks({
+  wrongKey,
+  struck,
+  lang,
+}: {
+  wrongKey: number;
+  struck: string | null;
+  /** The answer's language, for the struck answer. */
+  lang: AnswerLang;
+}) {
+  return (
+    <>
+      {struck != null && (
+        <s
+          className={`${styles.answerInput} ${w.struck}`}
+          lang={lang.code}
+          dir={lang.dir}
+          aria-hidden="true"
+        >
+          {struck}
+        </s>
+      )}
+      {wrongKey > 0 && (
+        <span key={wrongKey} className={w.lockBar} aria-hidden="true" />
+      )}
+    </>
   );
 }

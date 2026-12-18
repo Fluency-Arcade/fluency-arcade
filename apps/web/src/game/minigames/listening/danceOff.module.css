@@ -428,6 +428,12 @@
   border-color: var(--wrong-ink);
 }
 
+/* LATE (round 68): what was typed before the note landed was never sent, so it stays grey, unstruck. */
+.fieldLate .input {
+  color: var(--muted);
+  text-decoration: none;
+}
+
 .enter {
   grid-area: enter;
   margin-block-start: calc(20px * var(--s));

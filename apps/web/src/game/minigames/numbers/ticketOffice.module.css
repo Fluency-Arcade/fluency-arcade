@@ -748,18 +748,38 @@ button.say:hover:not([aria-disabled="true"]) {
   top: calc(100% + 12px * var(--t));
   right: 0;
   left: 0;
+  display: flex;
+  gap: calc(8px * var(--t));
+  align-items: center;
+  justify-content: center;
   font-size: calc(17px * var(--t));
   font-weight: 700;
-  color: var(--rival-ink);
-  text-align: center;
+  color: var(--muted);
   letter-spacing: 1px;
   white-space: nowrap;
 }
 
+.itWasIcon {
+  flex: none;
+  width: calc(16px * var(--t));
+  height: calc(16px * var(--t));
+}
+
+/* The right answer in green, in the words font (round 68). */
 .itWas b {
-  padding: 0 6px;
-  color: var(--ink);
-  background: var(--accent);
+  font-family: var(--font-words);
+  font-size: 1.45em;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--player-ink);
+  letter-spacing: 0;
+}
+
+.tooSlow {
+  display: inline-flex;
+  gap: calc(6px * var(--t));
+  align-items: center;
+  margin-inline-end: calc(8px * var(--t));
 }
 
 /* The ready screen's ticket: in the printer, greyed out until START. */
@@ -776,13 +796,14 @@ button.say:hover:not([aria-disabled="true"]) {
 
 /* ---------- Game over ---------- */
 
+/* The kind, a grey word before what the traveller said (round 68). */
 .reviewKind {
-  padding: 2px 6px;
+  margin-inline-end: calc(10px * var(--s));
   font-family: var(--font-ui);
   font-size: calc(12px * var(--s));
   font-weight: 700;
-  letter-spacing: 1px;
-  background: var(--accent);
+  color: var(--muted);
+  letter-spacing: 1.5px;
 }
 
 .served {

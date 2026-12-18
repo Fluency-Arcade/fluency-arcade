@@ -239,6 +239,10 @@
   font-size: calc(18px * var(--s));
 }
 
+.reviewTyped s {
+  text-decoration: line-through 2px var(--wrong-ink);
+}
+
 .reviewMeaning {
   font-family: var(--font-words);
   font-size: calc(14px * var(--s));

@@ -28,8 +28,8 @@ const PAIR = NUMBER_DIGITS / 2;
  * open box for a sum, a price or a count, the same size whatever the answer
  * (round 63, `Tk63Tickets`). Digits fill left to right, the next box
  * outlined; Backspace steps back and Enter answers. Once the round is over the
- * boxes turn green, or red with what was typed (the ticket says what it
- * was), and a screen-reader-only line says which. The field stays mounted,
+ * boxes turn green, or red with what was typed, struck through on a wrong
+ * answer (round 68; the ticket says what it was), and a screen-reader-only line says which. The field stays mounted,
  * read-only between rounds, so it keeps focus and a phone keyboard stays open.
  */
 export function AnswerBoxes({
@@ -91,8 +91,13 @@ export function AnswerBoxes({
     }
   };
 
+  // A wrong answer's digits are struck; a time-out's half-typed ones aren't an answer.
+  const struck = !live && outcome?.reason === "wrong";
+
   return (
-    <div className={`${styles.answer} ${result ? styles[result] : ""}`}>
+    <div
+      className={`${styles.answer} ${result ? styles[result] : ""} ${struck ? styles.struck : ""}`}
+    >
       <span data-focus-field className={styles.field}>
         <TextInput
           ref={inputRef}

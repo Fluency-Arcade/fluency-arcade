@@ -389,6 +389,22 @@
   }
 }
 
+/* A wrong answer, struck in the box while the stun locks it (round 68); the
+   input is empty underneath. */
+.struck {
+  position: absolute;
+  inset: 4px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  font-family: var(--font-words);
+  color: var(--wrong-ink);
+  white-space: nowrap;
+  text-decoration-thickness: 3px;
+  pointer-events: none;
+  background: var(--wrong-pale);
+}
+
 /* The stun draining away under the input. */
 .lockBar {
   position: absolute;

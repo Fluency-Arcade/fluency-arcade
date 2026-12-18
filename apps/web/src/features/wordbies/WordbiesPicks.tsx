@@ -1,7 +1,10 @@
 "use client";
 
 import type { WordbiesState } from "@fluency-arcade/core/features/wordbies/wordbies";
-import { pickedWordbie } from "@fluency-arcade/core/features/wordbies/wordbiesMatch";
+import {
+  pickedWordbie,
+  struckAnswer,
+} from "@fluency-arcade/core/features/wordbies/wordbiesMatch";
 import type { AnswerBy, AnswerLang } from "@fluency-arcade/core/game/types";
 import { useTranslations } from "next-intl";
 import { useRef } from "react";
@@ -39,6 +42,7 @@ export function WordbiesAnswer({
       phase={state.phase}
       answerLang={answerLang}
       wrongKey={state.wrongKey}
+      struck={struckAnswer(state)}
       onAnswer={onAnswer}
     />
   );
@@ -47,8 +51,9 @@ export function WordbiesAnswer({
 /**
  * PICK under the scene (#839): four answers for the Wordbie closest to
  * Stik, picked by tap or keys 1 to 4, and the next one's once it is gone.
- * A wrong pick shakes the row and locks it for the stun, with LOCKED beside
- * it, as a wrong typed answer does.
+ * A wrong pick shakes the row and locks it for the stun, struck on red with
+ * LOCKED beside it, as a wrong typed answer does; no right one is shown, as
+ * a wrong answer aims at no Wordbie (round 68).
  */
 function WordbiesPicks({
   state,
@@ -68,6 +73,7 @@ function WordbiesPicks({
   const front = pickedWordbie(state.walking);
   const options = front?.round.options ?? BLANK;
   const live = phase === "playing" && front != null;
+  const struck = struckAnswer(state);
   const pick = (option: string) => {
     onAnswer(option);
   };
@@ -99,6 +105,7 @@ function WordbiesPicks({
                 buttonRefs.current[i] = el;
               }}
               keyNumber={i + 1}
+              mark={option === struck ? "wrong" : undefined}
               className={styles.choiceButton}
               lang={answerLang.code}
               dir={answerLang.dir}
