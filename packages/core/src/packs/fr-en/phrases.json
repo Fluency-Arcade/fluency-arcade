@@ -397,7 +397,12 @@
     "id": "phrase.speak-slowly",
     "kind": "phrase",
     "target": "Parlez plus lentement, s'il vous plaît.",
-    "base": ["Please speak slowly.", "Could you speak slowly, please?"],
+    "base": [
+      "Please speak more slowly.",
+      "Could you speak more slowly, please?",
+      "Please speak slowly.",
+      "Could you speak slowly, please?"
+    ],
     "tier": 2
   },
   {
