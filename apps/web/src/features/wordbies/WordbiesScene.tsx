@@ -84,7 +84,7 @@ function hintAt(wordbie: Wordbie, at: number): string | null {
   return shown > 0 ? maskedAnswer(wordbie.round.reveal.text, shown) : null;
 }
 
-/** A Wordbie just knocked out, held where it stood: its answer on a teal tag, its points (+0 once letters showed; none when a wrong pick cleared it), and its knockout frames. */
+/** A Wordbie just knocked out, held where it stood: its answer on a teal tag (only its word with PICK, `heldTag`), its points (+0 once letters showed; none when a wrong pick cleared it), and its knockout frames. */
 function Knockout({ fallen: { wordbie, at, wrong } }: { fallen: Fallen }) {
   return (
     <li
@@ -101,7 +101,7 @@ function Knockout({ fallen: { wordbie, at, wrong } }: { fallen: Fallen }) {
   );
 }
 
-/** A Wordbie that just reached Stik, held where it reached him: its answer on a red tag, then it fades. */
+/** A Wordbie that just reached Stik, held where it reached him: its answer on a red tag (only its word with PICK, `heldTag`), then it fades. */
 function Miss({ reached: { wordbie, at } }: { reached: Reached }) {
   const style = {
     ...heldStyle(wordbie, at),

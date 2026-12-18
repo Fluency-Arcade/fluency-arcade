@@ -100,7 +100,7 @@ export function Walker({
   );
 }
 
-/** A Wordbie just knocked out, held where it stood: its answer on a teal tag, its points rising (+0 once letters showed; none when a wrong pick cleared it), and its knockout frames. */
+/** A Wordbie just knocked out, held where it stood: its answer on a teal tag (only its word with PICK, `heldTag`), its points rising (+0 once letters showed; none when a wrong pick cleared it), and its knockout frames. */
 export function Knockout({
   fallen: { wordbie, at, wrong },
   scene,
@@ -142,7 +142,7 @@ export function Knockout({
   );
 }
 
-/** A Wordbie that just reached Stik, held where it reached him: its answer on a red tag, then it fades. */
+/** A Wordbie that just reached Stik, held where it reached him: its answer on a red tag (only its word with PICK, `heldTag`), then it fades. */
 export function Miss({
   reached: { wordbie, at },
   scene,
