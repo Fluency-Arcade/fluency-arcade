@@ -14,7 +14,7 @@ import w from "./wordbies.module.css";
 /**
  * The one answer input under the scene (round 53, `Wd53ADeskWrong`): Enter,
  * or the ENTER button beside it, sends what is typed and clears it. A wrong answer shakes it and locks it
- * for the stun, struck in the box (round 68) with LOCKED beside it; an answer on the wrong keyboard is
+ * for the stun, struck in the box and read-only (round 68) with LOCKED beside it; an answer on the wrong keyboard is
  * caught as in Word Strike, with the switch-keyboard hint, and isn't sent.
  */
 export function WordbiesInput({
@@ -87,6 +87,7 @@ export function WordbiesInput({
             dir={answerLang.dir}
             placeholder={t("hintTypeIn", { language })}
             disabled={phase !== "countdown" && phase !== "playing"}
+            readOnly={struck != null}
             aria-describedby={caught ? hintId : undefined}
           />
           <StunMarks wrongKey={wrongKey} struck={struck} lang={answerLang} />
