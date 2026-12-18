@@ -87,7 +87,7 @@ describe("travellerFace", () => {
     );
   });
 
-  it("waits, tapping a foot, once half the patience has run down", () => {
+  it("waits once half the patience has run down", () => {
     const half = FUSE_SEGMENTS / 2;
 
     assert.equal(
@@ -97,6 +97,23 @@ describe("travellerFace", () => {
     assert.equal(
       travellerFace({ ...playing, speaking: false, fuseLit: half }),
       "wait",
+    );
+  });
+
+  it("taps a foot in the last quarter of their patience", () => {
+    const quarter = FUSE_SEGMENTS / 4;
+
+    assert.equal(
+      travellerFace({ ...playing, speaking: false, fuseLit: quarter + 1 }),
+      "wait",
+    );
+    assert.equal(
+      travellerFace({ ...playing, speaking: false, fuseLit: quarter }),
+      "tap",
+    );
+    assert.equal(
+      travellerFace({ ...playing, speaking: true, fuseLit: quarter }),
+      "talk",
     );
   });
 

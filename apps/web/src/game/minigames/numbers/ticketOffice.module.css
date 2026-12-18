@@ -169,7 +169,7 @@
   background-image: url("/brand/ticket-office/roof.png");
 }
 
-/* ---------- Travellers: 32x40 art-pixel cells, a row each, 7 frames ---------- */
+/* ---------- Travellers: 32x40 art-pixel cells, a row each, 8 frames ---------- */
 
 .sprite {
   display: block;
@@ -178,7 +178,7 @@
   background: url("/brand/ticket-office/travellers.png") no-repeat;
   background-position-x: calc(var(--frame, 0) * -32 * var(--art));
   background-position-y: calc(var(--row) * -40 * var(--art));
-  background-size: calc(224 * var(--art)) calc(240 * var(--art));
+  background-size: calc(256 * var(--art)) calc(240 * var(--art));
 }
 
 .cat {
@@ -223,6 +223,13 @@
   --frame: 4;
 }
 
+/* The last quarter of their patience: waiting, tapping a foot. */
+.tap {
+  --frame: 4;
+
+  animation: tap 400ms steps(1) infinite;
+}
+
 .cross {
   --frame: 5;
 
@@ -253,6 +260,16 @@
 
   50% {
     background-position-x: calc(-96 * var(--art));
+  }
+}
+
+@keyframes tap {
+  0% {
+    background-position-x: calc(-224 * var(--art));
+  }
+
+  50% {
+    background-position-x: calc(-128 * var(--art));
   }
 }
 
@@ -939,6 +956,7 @@ button.say:hover:not([aria-disabled="true"]) {
   .stomping,
   .stomping .sprite,
   .talk,
+  .tap,
   .cross,
   .happy,
   .points,

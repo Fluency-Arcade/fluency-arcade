@@ -4,6 +4,7 @@
  * them when they play; the mobile app plays WAV files rendered from this
  * table. Pure, so `node --test` can check every sound without listening.
  */
+import { COMBO_SEMITONES } from "./comboPitch.ts";
 
 export const DUEL_SOUND_NAMES = [
   "count",
@@ -51,10 +52,11 @@ export const UI_SOUND_NAMES = [
 ] as const satisfies readonly string[];
 
 /**
- * A knockout's coin up a Wordbies combo (#941): `right`, then a step higher
- * for each quick knockout after it, staying on the top step.
+ * A right answer's coin up an arcade game's combo (#941, #942): `right`, then
+ * a step higher (`COMBO_SEMITONES`) for each right answer in a row, staying
+ * on the top step.
  */
-export const KNOCKOUT_STEPS = [
+export const RIGHT_STEPS = [
   "right",
   "rightX2",
   "rightX3",
@@ -71,10 +73,33 @@ export const WORDBIES_SOUND_NAMES = [
   "groan",
 ] as const satisfies readonly string[];
 
+/** Ticket office's PAID up a combo (#942): the stamp, then each step of `RIGHT_STEPS`' coin. */
+export const PAID_STEPS = [
+  "paid",
+  "paidX2",
+  "paidX3",
+  "paidX4",
+] as const satisfies readonly string[];
+
+/**
+ * Dance-off's and Ticket office's own sounds (#942): the record scratch of a
+ * lost combo; the ding of a traveller stepping up, the printer's tick per
+ * digit, PAID's and VOID's stamps and RUSH HOUR's station chime.
+ */
+export const ARCADE_DUEL_SOUND_NAMES = [
+  "scratch",
+  "ding",
+  "printTick",
+  ...PAID_STEPS,
+  "voided",
+  "rushHour",
+] as const satisfies readonly string[];
+
 export const SOUND_NAMES = [
   ...DUEL_SOUND_NAMES,
   ...AVALANCHE_SOUND_NAMES,
   ...WORDBIES_SOUND_NAMES,
+  ...ARCADE_DUEL_SOUND_NAMES,
   ...UI_SOUND_NAMES,
 ] as const;
 
@@ -160,6 +185,10 @@ const E6 = 1318.51;
 const G6 = 1567.98;
 const C7 = 2093;
 
+/** `voices` `ms` later. */
+const after = (voices: Voice[], ms: number): Voice[] =>
+  voices.map((v) => ({ ...v, start: v.start + ms }));
+
 /** `voices` `semitones` higher. */
 const raised = (voices: Voice[], semitones: number): Voice[] =>
   voices.map((v) =>
@@ -168,6 +197,29 @@ const raised = (voices: Voice[], semitones: number): Voice[] =>
 
 /** A right answer: a two-note coin, up. */
 const right: Voice[] = [square(E5, 0, 60, 0.5), square(B5, 60, 110, 0.5)];
+
+/** PAID's stamp: a ka-chunk, noise over a low thump. */
+const stamp: Voice[] = [
+  noise(0, 50, 0.5),
+  slide("triangle", 160, 60, 0, 110, 0.6),
+];
+
+/** VOID's stamp: shorter and duller. */
+const dullStamp: Voice[] = [
+  noise(0, 40, 0.35),
+  slide("triangle", 120, 50, 0, 100, 0.5),
+];
+
+/** How long a stamp lands before what follows it. */
+const STAMP_MS = 80;
+const DULL_STAMP_MS = 50;
+
+/** A station chime: ding-dong, two bell notes over a low one. */
+const chime: Voice[] = [
+  triangle(E5, 0, 300, 0.5),
+  triangle(C5, 320, 450, 0.5),
+  triangle(C4, 0, 770, 0.3),
+];
 
 const heartBreak: Voice[] = [
   { wave: "noise", start: 0, length: 60, level: 0.5 },
@@ -241,10 +293,10 @@ export const SOUNDS: Record<SoundName, Voice[]> = {
     triangle(C4, 0, 400, 0.45),
     triangle(G3, 400, 420, 0.45),
   ],
-  /** Wordbies' combo: right's coin two, four and seven semitones higher. */
-  rightX2: raised(right, 2),
-  rightX3: raised(right, 4),
-  rightX4: raised(right, 7),
+  /** The arcade games' combo: right's coin a step higher (`COMBO_SEMITONES`) for each right answer in a row. */
+  rightX2: raised(right, COMBO_SEMITONES[1]),
+  rightX3: raised(right, COMBO_SEMITONES[2]),
+  rightX4: raised(right, COMBO_SEMITONES[3]),
   /** A +0 knockout: a shorter, quieter coin, its top note lower. */
   rightLate: [square(E5, 0, 50, 0.4), square(A5, 50, 80, 0.32)],
   /** A wrong answer as the input locks: a short, low buzz. */
@@ -254,6 +306,24 @@ export const SOUNDS: Record<SoundName, Voice[]> = {
     slide("triangle", 220, 160, 0, 380, 0.45),
     slide("square", 110, 90, 0, 380, 0.18),
   ],
+  /** A ×2 or longer combo lost in Dance-off: a record scratch, just after the heart's crack. */
+  scratch: after(
+    [noise(0, 80, 0.4), slide("square", 900, 150, 0, 180, 0.32)],
+    DULL_STAMP_MS,
+  ),
+  /** A traveller steps up to Ticket office's window: one bell, ding. */
+  ding: [triangle(E6, 0, 200, 0.4), triangle(E5, 0, 200, 0.2)],
+  /** A digit printed on the ticket: a tick as quiet as a UI sound, since it comes with every key. */
+  printTick: [triangle(G6, 0, 22, 0.2)],
+  /** PAID: the stamp, then the combo's coin. */
+  paid: [...stamp, ...after(right, STAMP_MS)],
+  paidX2: [...stamp, ...after(raised(right, COMBO_SEMITONES[1]), STAMP_MS)],
+  paidX3: [...stamp, ...after(raised(right, COMBO_SEMITONES[2]), STAMP_MS)],
+  paidX4: [...stamp, ...after(raised(right, COMBO_SEMITONES[3]), STAMP_MS)],
+  /** VOID: the dull stamp, then the heart breaks. */
+  voided: [...dullStamp, ...after(heartBreak, DULL_STAMP_MS)],
+  /** The PAID that brings RUSH HOUR: the stamp, then the station chime in place of the stage sound. */
+  rushHour: [...stamp, ...after(chime, STAMP_MS)],
   /*
    * Avalanche run's sounds. A word's blip comes every second or two, so it
    * is shorter and quieter than `right`.
@@ -303,43 +373,6 @@ export const SOUNDS: Record<SoundName, Voice[]> = {
   /** A dialog closing: the same two notes, down. */
   close: [triangle(C6, 0, 13, 0.18), triangle(G5, 13, 15, 0.18)],
 };
-
-/** Dance-off's drum loop (#827): one bar of four beats at `DANCE_OFF.loopBpm`, played on repeat at the stage's beat. */
-export const DRUM_LOOP_MS = 2_000;
-
-/** A kick: a low thump falling fast. */
-const kick = (start: number): Voice => ({
-  wave: "triangle",
-  freq: 150,
-  slideTo: 45,
-  start,
-  length: 140,
-  level: 0.6,
-});
-
-/** A snare: a short burst of the noise. */
-const snare = (start: number): Voice => ({
-  wave: "noise",
-  start,
-  length: 90,
-  level: 0.35,
-});
-
-/** A closed hat: a tiny high tick on the off-beats. */
-const hat = (start: number): Voice => triangle(C7, start, 20, 0.2);
-
-/** Kick on 1 and 3 (and the "and" of 3), snare on 2 and 4, a hat between every beat. */
-export const DRUM_LOOP: Voice[] = [
-  kick(0),
-  hat(250),
-  snare(500),
-  hat(750),
-  kick(1_000),
-  kick(1_250),
-  hat(1_250),
-  snare(1_500),
-  hat(1_750),
-];
 
 /**
  * How every voice is played, by the web's synth and the app's rendered files

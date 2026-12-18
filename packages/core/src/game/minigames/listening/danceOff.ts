@@ -19,6 +19,10 @@ export const beatsPerMinute = (fuseMs: number): number =>
 export const beatLoopRate = (fuseMs: number): number =>
   exactBpm(fuseMs) / DANCE_OFF.loopBpm;
 
+/** The beats left of a round's 16 with `leftMs` of its `totalMs` fuse to go; none once the time is up. */
+export const beatsLeftAt = (leftMs: number, totalMs: number): number =>
+  Math.max(0, Math.ceil((leftMs / totalMs) * DANCE_OFF.roundBeats));
+
 /** The longest run of right answers in a duel: game over's BEST COMBO. */
 export function bestCombo(rounds: readonly PlayedRound[]): number {
   let best = 0;
