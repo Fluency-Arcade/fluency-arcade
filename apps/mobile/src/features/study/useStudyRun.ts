@@ -7,6 +7,8 @@ import {
 } from "@fluency-arcade/core/features/study/flashcards";
 import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
 import type { Direction } from "@fluency-arcade/core/game/types";
+import { findItem } from "@fluency-arcade/core/packs/index";
+import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useMutation } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { BackHandler } from "react-native";
@@ -32,13 +34,22 @@ export type StudyRun = {
  * (`useSaveGame`); `busy` holds STUDY back until it is in, so a card just
  * rated isn't dealt again. `failed` when the last deal couldn't be read.
  */
-export function useStudyRun(packId: string, sceneId: string | undefined) {
+export function useStudyRun(pack: LanguagePack, sceneId: string | undefined) {
+  const packId = pack.meta.id;
   const { studyDirection, difficulty } = useSettings();
   const [run, setRun] = useState<StudyRun | null>(null);
   const dealing = useMutation({
     mutationFn: (deal: Deal) => dealStudy(packId, deal),
     // Nothing left to deal (all studied meanwhile): the shelf stays.
-    onSuccess: (cards, deal) => {
+    onSuccess: (dealt, deal) => {
+      // Only cards with a face: an item the pack no longer has as a word or
+      // phrase (a retired id, a pack update since the deal) is left out.
+      const cards = dealt.filter((c) => {
+        const kind = findItem(pack, c.itemId)?.kind;
+
+        return kind === "word" || kind === "phrase";
+      });
+
       setRun(
         cards.length > 0
           ? {

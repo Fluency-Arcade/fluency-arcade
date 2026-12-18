@@ -24,10 +24,7 @@ export function Study({
 }) {
   const t = useTranslations();
   const { data: shelf } = useQuery(studyShelfQuery(pack.meta.id));
-  const { run, busy, failed, deal, act, close } = useStudyRun(
-    pack.meta.id,
-    scene?.id,
-  );
+  const { run, busy, failed, deal, act, close } = useStudyRun(pack, scene?.id);
 
   return (
     <Screen>
