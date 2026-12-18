@@ -1,4 +1,4 @@
-import { nextStep } from "@fluency-arcade/core/features/arcade/arcadeGames";
+import { nextStep } from "./arcadeGames.ts";
 
 /** One value in a SETTINGS row: its id, its name, and whether it is greyed (doesn't apply now). */
 interface SettingOption {
@@ -8,9 +8,9 @@ interface SettingOption {
 }
 
 /**
- * One row of an arcade game's SETTINGS pop-up (#859): every value the
- * setting has, in place, those that don't apply now greyed, so the pop-up
- * never changes as the settings do.
+ * One row of an arcade game's SETTINGS pop-up (#859), in both apps (#881):
+ * every value the setting has, in place, those that don't apply now greyed,
+ * so the pop-up never changes as the settings do.
  */
 export interface SettingRow {
   options: readonly SettingOption[];

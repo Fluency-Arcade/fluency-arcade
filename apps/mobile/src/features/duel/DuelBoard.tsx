@@ -3,6 +3,7 @@ import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import type { ComponentType, ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
 
+import { ReadyLayer } from "@/features/arcade/ReadyLayer";
 import type { ControlsProps, PlayAreaProps } from "@/game/controlsProps";
 import { ListeningPlayArea } from "@/game/minigames/listening/ListeningPlayArea";
 import { MatchPlayArea } from "@/game/minigames/matching-pairs/MatchPlayArea";
@@ -52,7 +53,7 @@ export function DuelBoard({
   onSpoken: () => void;
   /** Under the controls in their strip: a story game's Hard spacing hint. */
   stripNote?: ReactNode;
-  /** Under START on the ready screen: an arcade game's settings chips. */
+  /** An arcade game's row under START (`ReadyChips`): START then sits in its ready layer over the board. */
   ready?: ReactNode;
 }) {
   const { Controls, PlayArea } = VIEWS[minigameId];
@@ -77,8 +78,7 @@ export function DuelBoard({
         state={state}
         pack={pack}
         fuseLit={fuseLit}
-        onStart={onStart}
-        ready={ready}
+        onStart={ready ? undefined : onStart}
       />
       {Controls && (
         <View style={styles.strip}>
@@ -90,6 +90,9 @@ export function DuelBoard({
           />
           {stripNote}
         </View>
+      )}
+      {ready && state.phase === "idle" && (
+        <ReadyLayer onStart={onStart} settings={ready} />
       )}
     </>
   );

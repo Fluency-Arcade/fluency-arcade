@@ -1,43 +1,18 @@
 import { type WordbiesState } from "@fluency-arcade/core/features/wordbies/wordbies";
 import { waveSize } from "@fluency-arcade/core/features/wordbies/wordbiesWaves";
-import type { ReactNode } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
-import { PixelButton } from "@/components/ui/PixelButton";
 import { Countdown } from "@/features/duel/Countdown";
 import { useAnnounce } from "@/lib/useAnnounce";
 import { BORDER, colors, fonts } from "@/theme/theme";
 
-/** Over the scene: START and `settings` (its chips) on the ready screen, then 3 · 2 · 1 · GO!, and the WAVE band as each wave after the first sets off (`Wd53AApp`). */
-export function WordbiesOverlay({
-  state,
-  onStart,
-  settings,
-}: {
-  state: WordbiesState;
-  onStart: () => void;
-  settings: ReactNode;
-}) {
-  const t = useTranslations();
+/** Over the scene: 3 · 2 · 1 · GO!, and the WAVE band as each wave after the first sets off (`Wd53AApp`). START is in the arcade ready layer. */
+export function WordbiesOverlay({ state }: { state: WordbiesState }) {
   const { phase, count, bandUntil } = state;
 
   return (
-    <View
-      pointerEvents={phase === "idle" ? "box-none" : "none"}
-      style={styles.overlay}
-    >
-      {phase === "idle" && (
-        <>
-          <PixelButton
-            label={t("start")}
-            onPress={onStart}
-            style={styles.start}
-            labelStyle={styles.startLabel}
-          />
-          {settings}
-        </>
-      )}
+    <View pointerEvents="none" style={styles.overlay}>
       {phase === "countdown" && <Countdown count={count} light />}
       {bandUntil !== null && <WaveBand wave={state.wave} />}
     </View>
@@ -70,10 +45,7 @@ const styles = StyleSheet.create({
     zIndex: 4,
     alignItems: "center",
     justifyContent: "center",
-    gap: 14,
   },
-  start: { minWidth: 180, minHeight: 60 },
-  startLabel: { fontSize: 28, letterSpacing: 3 },
   band: {
     position: "absolute",
     top: "38%",

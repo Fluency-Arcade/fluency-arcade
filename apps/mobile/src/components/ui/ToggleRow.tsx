@@ -12,9 +12,10 @@ function rowsOf<T>(options: readonly T[], cols: number): (T | null)[][] {
 
 /**
  * A one-of-several switch: its options side by side, the chosen one gold
- * (or teal). Choosing another ticks (ADR 0016). With `cols` the options
- * wrap into rows of that many, joined by ink lines, as the Wordbook's
- * filters.
+ * (or teal). Choosing another ticks (ADR 0016). An `off` option doesn't
+ * apply now: it stays in place, greyed, and can't be chosen. With `cols`
+ * the options wrap into rows of that many, joined by ink lines, as the
+ * Wordbook's filters.
  */
 export function ToggleRow<T extends string>({
   label,
@@ -27,7 +28,7 @@ export function ToggleRow<T extends string>({
 }: {
   /** The group's name, for screen readers. */
   label: string;
-  options: readonly { value: T; label: string }[];
+  options: readonly { value: T; label: string; off?: boolean }[];
   value: T;
   onChange: (value: T) => void;
   /** On the light board, where the options are in ink; otherwise on the dark grid. */
@@ -59,7 +60,8 @@ export function ToggleRow<T extends string>({
               <Pressable
                 key={option.value}
                 accessibilityRole="radio"
-                accessibilityState={{ checked: on }}
+                accessibilityState={{ checked: on, disabled: option.off }}
+                disabled={option.off}
                 onPress={() => {
                   if (!on) {
                     playSound("toggle");
@@ -71,6 +73,7 @@ export function ToggleRow<T extends string>({
                   styles.option,
                   grid && styles.optionSmall,
                   on && (tone === "teal" ? styles.onTeal : styles.onGold),
+                  option.off && styles.off,
                 ]}
               >
                 <Text
@@ -78,7 +81,11 @@ export function ToggleRow<T extends string>({
                   style={
                     grid
                       ? [styles.small, on && styles.smallOn]
-                      : [styles.label, (on || onBoard) && styles.labelInk]
+                      : [
+                          styles.label,
+                          (on || onBoard) && styles.labelInk,
+                          option.off && styles.labelOff,
+                        ]
                   }
                 >
                   {option.label}
@@ -125,6 +132,8 @@ const styles = StyleSheet.create({
     color: colors.board,
   },
   labelInk: { color: colors.ink },
+  off: { backgroundColor: colors.track },
+  labelOff: { color: colors.muted },
   small: { fontFamily: fonts.pixel, fontSize: 12, color: colors.ink },
   smallOn: { fontFamily: fonts.pixelBold },
 });
