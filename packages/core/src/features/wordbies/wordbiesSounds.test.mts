@@ -87,8 +87,10 @@ describe("wordbiesSounds", () => {
           spawnAt: 0,
           walkMs: 14_000,
           tagLevel: 0,
+          showsAnswer: true,
         },
         at: walked,
+        wrong: false,
       },
     ],
   });
@@ -125,6 +127,28 @@ describe("wordbiesSounds", () => {
     const one = knockedOut(1, 1_000, 1);
 
     assert.deepEqual(wordbiesSounds(one, { ...one, clockAt: 1_050 }), []);
+  });
+
+  it("buzzes and breaks a heart on a wrong pick, with no coin for the Wordbie it clears", () => {
+    const picking = wordbiesReducer(
+      wordbiesReducer(
+        wordbiesReducer(initialWordbies(), {
+          type: "countdown",
+          difficulty: "normal",
+          answerBy: "pick",
+        }),
+        { type: "start", at: 0 },
+      ),
+      spawn("night", 0),
+    );
+    const wrong = wordbiesReducer(picking, {
+      type: "answer",
+      hit: null,
+      given: "x",
+      at: 1_000,
+    });
+
+    assert.deepEqual(wordbiesSounds(picking, wrong), ["miss", "heartBreak"]);
   });
 
   it("buzzes on a wrong answer, once per answer taken", () => {
@@ -168,6 +192,7 @@ describe("wordbiesSounds", () => {
       spawnAt,
       walkMs: 14_000,
       tagLevel: 0,
+      showsAnswer: true,
     });
     const two = { ...playing, walking: [walker(1, 0), walker(2, 10)] };
 

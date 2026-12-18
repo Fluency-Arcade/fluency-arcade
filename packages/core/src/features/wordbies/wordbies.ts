@@ -11,7 +11,7 @@ import type {
   PlayedRound,
   Round,
 } from "../../game/types.ts";
-import { knockoutPoints } from "./wordbiesHints.ts";
+import { answered } from "./wordbiesAnswer.ts";
 import { resumed } from "./wordbiesPause.ts";
 import { tagLevelAt } from "./wordbiesTags.ts";
 import { waveOf, waveSize } from "./wordbiesWaves.ts";
@@ -25,6 +25,12 @@ export interface Wordbie {
   walkMs: number;
   /** How many tag heights its word tag sits above the lowest, so it doesn't cover a close neighbour's (`tagLevelAt`). */
   tagLevel: number;
+  /**
+   * Whether its tag shows its answer: the letters as it nears Stik
+   * (`hintLetters`), and the answer once knocked out or at Stik. Not with
+   * PICK, which tests the player instead (#977).
+   */
+  showsAnswer: boolean;
 }
 
 /** An account's Wordbies best in a pack, from its best scores there; 0 before its first run. */
@@ -35,14 +41,24 @@ export const wordbiesBest = (
 /** When a Wordbie reaches Stik. */
 export const arrivesAt = (w: Wordbie) => w.spawnAt + w.walkMs;
 
-/** A Wordbie just knocked out, where it stood, while its knockout frames play. */
-export interface Fallen {
+/** A Wordbie that just reached Stik (`at`), held there while its answer shows on a red tag. */
+export interface Reached {
   wordbie: Wordbie;
   at: number;
 }
 
-/** A Wordbie that just reached Stik (`at`), held there while its answer shows on a red tag. */
-export type Reached = Fallen;
+/** A Wordbie just knocked out, where it stood, while its knockout frames play; `wrong` when a wrong pick cleared it, scoring nothing (#977). */
+export interface Fallen extends Reached {
+  wrong: boolean;
+}
+
+/** The Wordbie PICK's four answers are for (#839): the one closest to Stik; null while none walks. */
+export function pickedWordbie(walking: readonly Wordbie[]): Wordbie | null {
+  return walking.reduce<Wordbie | null>(
+    (front, w) => (front && arrivesAt(front) <= arrivesAt(w) ? front : w),
+    null,
+  );
+}
 
 /**
  * "idle" is the ready screen with START; "countdown" runs 3, 2, 1, GO; a run
@@ -251,55 +267,6 @@ function arrive(state: WordbiesState, at: number): WordbiesState {
   });
 }
 
-/** Knocks out Wordbie `hit` with `given`; a wrong answer (none hit) locks the input for the stun instead. Ignored while stunned. */
-function answer(
-  state: WordbiesState,
-  { hit, given, at }: { hit: number | null; given: string; at: number },
-): WordbiesState {
-  const wordbie = state.walking.find((w) => w.id === hit);
-
-  if (!live(state) || at < state.stunUntil) {
-    return state;
-  }
-
-  if (!wordbie) {
-    return {
-      ...state,
-      stunUntil: at + WORDBIES.stunMs,
-      wrongGiven: given,
-      wrongKey: state.wrongKey + 1,
-      combo: 0,
-    };
-  }
-
-  const points = knockoutPoints(wordbie, at);
-  const combo = points === 0 ? 0 : at < state.comboUntil ? state.combo + 1 : 1;
-
-  return waveCleared(
-    {
-      ...state,
-      score: state.score + points,
-      combo,
-      comboUntil: at + WORDBIES.comboMs,
-      knocked: state.knocked + 1,
-      walking: state.walking.filter((w) => w !== wordbie),
-      fallen: [...state.fallen, { wordbie, at }],
-      rounds: [
-        ...state.rounds,
-        {
-          round: wordbie.round,
-          reason: "correct",
-          given,
-          answerMs: at - wordbie.spawnAt,
-          atMs: at - state.startedAt,
-          stage: state.wave,
-        },
-      ],
-    },
-    at,
-  );
-}
-
 /** The clock at `at`: knockouts whose frames are over and miss tags whose time is up are cleared, and Wordbies whose walk is over reach Stik. */
 function clock(state: WordbiesState, at: number): WordbiesState {
   const bandOver = state.bandUntil !== null && at >= state.bandUntil;
@@ -367,6 +334,7 @@ export function wordbiesReducer(
             spawnAt: action.at,
             walkMs,
             tagLevel: tagLevelAt(state.walking, action.at, walkMs),
+            showsAnswer: state.answerBy === "type",
           },
         ],
       };
@@ -374,8 +342,18 @@ export function wordbiesReducer(
 
     case "clock":
       return live(state) ? clock(state, action.at) : state;
-    case "answer":
-      return answer(state, action);
+
+    case "answer": {
+      if (!live(state) || action.at < state.stunUntil) {
+        return state;
+      }
+
+      const picked =
+        state.answerBy === "pick" ? pickedWordbie(state.walking) : null;
+
+      return waveCleared(ended(answered(state, action, picked)), action.at);
+    }
+
     case "pause":
       return live(state) ? { ...state, pausedAt: action.at } : state;
     case "resume":

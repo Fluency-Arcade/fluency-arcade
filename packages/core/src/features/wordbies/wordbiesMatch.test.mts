@@ -12,8 +12,8 @@ import { buildRound } from "../../game/minigames/word-strike/wordStrikeRounds.ts
 import type { Direction, Round, RoundDraw } from "../../game/types.ts";
 import { loadPack } from "../../packs/index.ts";
 import type { LanguagePack, WordItem } from "../../packs/types.ts";
-import type { Wordbie } from "./wordbies.ts";
-import { dealWordbie, pickedWordbie, wordbieHit } from "./wordbiesMatch.ts";
+import { pickedWordbie, type Wordbie } from "./wordbies.ts";
+import { dealWordbie, wordbieHit } from "./wordbiesMatch.ts";
 
 const word = (target: string, base: string[]): WordItem => ({
   kind: "word",
@@ -50,6 +50,7 @@ const walker = (target: string, spawnAt: number, walkMs = 10_000): Wordbie => ({
   spawnAt,
   walkMs,
   tagLevel: 0,
+  showsAnswer: true,
 });
 
 /** A draw that deals these rounds in order, then the last one forever. */
