@@ -19,17 +19,19 @@ import { api } from "@/features/account/api";
 import { saveGame } from "@/features/duel/accountSaves";
 import { wordbookQuery } from "@/features/wordbook/wordbookQueries";
 
+import { studyShelfKey } from "./studyShelfKey";
+
 const studyPath = (packId: string) =>
   `/api/packs/${encodeURIComponent(packId)}/study`;
 
 /**
  * The account's study shelf in one pack (#780): each direction's DUE deck,
  * its average answer time and the NEW WORDS at each difficulty, the web's
- * own read. Read again once a flashcard session is saved (`saveStudy`).
+ * own read. Read again once any game is kept (`saveGame`).
  */
 export const studyShelfQuery = (packId: string) =>
   queryOptions({
-    queryKey: ["study", packId],
+    queryKey: studyShelfKey(packId),
     queryFn: async (): Promise<StudyShelf> => {
       const shelf = studyShelfFromJson(
         await (await api(studyPath(packId))).json(),
@@ -100,7 +102,6 @@ export async function saveStudy(
   );
 
   if (kept) {
-    await queryClient.invalidateQueries(studyShelfQuery(meta.packId));
     await queryClient.invalidateQueries(wordbookQuery(meta.packId));
   }
 

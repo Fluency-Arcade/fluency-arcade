@@ -32,6 +32,7 @@ import { randomUUID } from "expo-crypto";
 import { api } from "@/features/account/api";
 import { dailyQuery } from "@/features/daily/dailyStatus";
 import { storyQuery } from "@/features/story/storyQueries";
+import { studyShelfKey } from "@/features/study/studyShelfKey";
 
 import { readDuelReadsAgain } from "./duelReads";
 
@@ -193,10 +194,11 @@ export async function saveGame(
     }
 
     await readDuelReadsAgain(queryClient, meta.packId);
-    // A drill is played over the study shelf it came from (#883): its decks
-    // are read again for the shelf BACK returns to. The shelf's key, as
-    // `studyShelfQuery` names it (which imports this file).
-    await queryClient.invalidateQueries({ queryKey: ["study", meta.packId] });
+    // Every game changes the study shelf's decks, and a drill is played over
+    // the shelf it came from (#883): read them again for the shelf BACK returns to.
+    await queryClient.invalidateQueries({
+      queryKey: studyShelfKey(meta.packId),
+    });
 
     return true;
   } catch {
