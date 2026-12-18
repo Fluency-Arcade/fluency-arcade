@@ -8,6 +8,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import { siteCopy } from "@/config/site";
+import { learnGames } from "@/features/learn/learnGamePage";
 import {
   learnContent,
   learnPath,
@@ -67,6 +68,7 @@ async function Learn({
       packId={id}
       pack={getPackShell(id)}
       content={learnContent(pack)}
+      arcade={learnGames(pack)}
     />
   );
 }
