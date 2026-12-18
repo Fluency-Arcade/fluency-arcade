@@ -1218,5 +1218,49 @@
   {
     "itemId": "餃子.gyoza",
     "note": "Pan-fried dumplings, often ordered with ramen."
+  },
+  {
+    "itemId": "預ける.to-leave-in-care",
+    "note": "Leave something with someone or a place: 荷物を預ける. Not 貸す (lend) or 借りる (borrow)."
+  },
+  {
+    "itemId": "晴れ.sunny-weather",
+    "note": "The noun; 晴れる is the verb. 曇り (cloudy) and 雨 (rain) are its forecast neighbours."
+  },
+  {
+    "itemId": "小銭.small-change",
+    "note": "Coins, from 小 (small) and 銭 (old money word). 両替 changes notes into 小銭."
+  },
+  {
+    "itemId": "梅雨.rainy-season",
+    "note": "Read つゆ, not うめあめ. The rainy season runs from June to July."
+  },
+  {
+    "itemId": "雷.thunder",
+    "note": "Read かみなり. 雷が鳴る: the thunder rumbles."
+  },
+  {
+    "itemId": "片道.one-way",
+    "note": "Pair with 往復 (round trip): 往復切符 is a return ticket, 片道切符 is a single."
+  },
+  {
+    "itemId": "頭痛.headache",
+    "note": "In speech, 頭が痛い is just as common: 頭が痛いです."
+  },
+  {
+    "itemId": "暖房.heating",
+    "note": "Opposite of 冷房 (air conditioning). 暖房をつける turns the heating on."
+  },
+  {
+    "itemId": "それに.besides",
+    "note": "Adds one more point to what was just said. そして is a plain 'and then'."
+  },
+  {
+    "itemId": "さっき.a-moment-ago",
+    "note": "Casual 'a moment ago'. In formal speech people say 先ほど."
+  },
+  {
+    "itemId": "注文.order-at-restaurant",
+    "note": "Say 注文をお願いします to call the waiter. 予約 is a reservation, not an order."
   }
 ]
