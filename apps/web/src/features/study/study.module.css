@@ -89,6 +89,11 @@
   cursor: progress;
 }
 
+/* A guest's row keeps the export's place, so nothing moves after the skeleton. */
+.ankiExportPlace {
+  visibility: hidden;
+}
+
 .shelf {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

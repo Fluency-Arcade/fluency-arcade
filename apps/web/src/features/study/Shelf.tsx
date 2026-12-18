@@ -92,7 +92,8 @@ export function Shelf({
 /**
  * The top row: CHOOSE A DECK, the direction switch, WORDBOOK and, for an
  * account, the Anki export, disabled while the account has no cards at all
- * (`shelf`: null while it loads); a failed export's line shows under it.
+ * (`shelf`: null while it loads), and for a guest its empty place, so the
+ * row is as wide as the skeleton's; a failed export's line shows under it.
  */
 function ShelfHead({
   shelf,
@@ -123,7 +124,7 @@ function ShelfHead({
           {t("study.wordbook")}
           <ChevronIcon />
         </Link>
-        {account.user != null && (
+        {account.user != null ? (
           <AnkiExportButton
             pack={pack}
             empty={
@@ -131,6 +132,11 @@ function ShelfHead({
               Object.values(shelf.due).every((deck) => deck.cards === 0)
             }
             onFail={setExportFailed}
+          />
+        ) : (
+          <span
+            className={`${s.ankiExport} ${s.ankiExportPlace}`}
+            aria-hidden="true"
           />
         )}
       </div>
