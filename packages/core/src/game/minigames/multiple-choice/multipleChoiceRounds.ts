@@ -3,7 +3,12 @@
  * tested with `node --test`. Relative imports keep it loadable there.
  */
 import { MAX_TIER, RULES } from "../../../config/game.ts";
-import { isAcceptedAnswer } from "../../../lib/matching.ts";
+import { editDistance } from "../../../lib/editDistance.ts";
+import {
+  isAcceptedAnswer,
+  normalizeAnswer,
+  withoutClarifier,
+} from "../../../lib/matching.ts";
 import { drawOrder, dueRankOf, shuffle } from "../../../lib/random.ts";
 import { askableWords, wordsUpToTier } from "../../../packs/index.ts";
 import type { LanguagePack, WordItem } from "../../../packs/types.ts";
@@ -28,9 +33,8 @@ import {
  * The wrong options for a word: other words of the pack whose shown text is
  * not accepted as the round's answer (`isRight`, so homographs, folded
  * accents and dropped articles count) and that share neither an answer nor a
- * meaning with the word or each other. Nearest tier first, random within a
- * tier by `random` (pack order when null). Fewer than asked only in a pack too
- * small to have enough.
+ * meaning with the word or each other, closest first (`nearestDistractors`).
+ * Fewer than asked only in a pack too small to have enough.
  */
 export function distractors(
   pack: LanguagePack,
@@ -51,9 +55,48 @@ export function distractors(
   );
 }
 
+const lookKeys = new WeakMap<LanguagePack, Map<string, string[]>>();
+
+/**
+ * How an item's target form looks to a player, to rank wrong options by how
+ * close they are: its reading where it has one (kana, pinyin), its clarifier
+ * left out, folded as the pack's matching folds it, then decomposed, so a
+ * Hangul syllable is its letters and an accent its own mark: 싸다 and 살다 are
+ * one letter from 사다, 쓰다 two. Built once per pack and item: folding the
+ * whole pack for each round made dealing slow.
+ */
+function lookKey(pack: LanguagePack, item: ChoiceItem): string[] {
+  let keys = lookKeys.get(pack);
+
+  if (!keys) {
+    keys = new Map();
+    lookKeys.set(pack, keys);
+  }
+
+  let key = keys.get(item.id);
+
+  if (key === undefined) {
+    const form = (item.kind === "word" && item.reading) || item.target;
+
+    key = Array.from(
+      normalizeAnswer(
+        withoutClarifier(form),
+        pack.matching,
+        pack.meta.target.code,
+      ).normalize("NFD"),
+    );
+    keys.set(item.id, key);
+  }
+
+  return key;
+}
+
 /**
  * `distractors` from any pool of the item's kind: a phrase's are other
- * phrases (the daily challenge).
+ * phrases (the daily challenge). Close wrong options: the items whose target
+ * forms look or sound most like the item's (fewest letters apart, by
+ * `lookKey`), ties by the nearest tier, then at random by `random` (pack
+ * order when null).
  */
 export function nearestDistractors<T extends ChoiceItem>(
   pack: LanguagePack,
@@ -64,10 +107,17 @@ export function nearestDistractors<T extends ChoiceItem>(
   shown: (x: T) => string,
   isRight: (text: string) => boolean,
 ): T[] {
-  const pool = items.filter((x) => x.id !== item.id);
-  const near = (random ? shuffle(pool, random) : pool).sort(
-    (a, b) => Math.abs(a.tier - item.tier) - Math.abs(b.tier - item.tier),
-  );
+  const key = lookKey(pack, item);
+  const pool = items
+    .filter((x) => x.id !== item.id)
+    .map((x) => ({
+      x,
+      apart: editDistance(lookKey(pack, x), key),
+      tiers: Math.abs(x.tier - item.tier),
+    }));
+  const near = (random ? shuffle(pool, random) : pool)
+    .sort((a, b) => a.apart - b.apart || a.tiers - b.tiers)
+    .map(({ x }) => x);
   const picked: T[] = [];
 
   // Matching is slow, so only the candidates reached are checked, not the
