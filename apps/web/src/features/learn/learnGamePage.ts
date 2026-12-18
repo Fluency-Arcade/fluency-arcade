@@ -1,0 +1,105 @@
+import { WORDBIES_ID } from "@fluency-arcade/core/config/game";
+import {
+  ARCADE_GAMES,
+  type ArcadeGame,
+  arcadeMinigamesDealt,
+} from "@fluency-arcade/core/features/arcade/arcadeGames";
+import { GAME_SLUGS } from "@fluency-arcade/core/game/gamePaths";
+import { startNumberDraw } from "@fluency-arcade/core/game/minigames/numbers/numberPrompts";
+import type { LangText } from "@fluency-arcade/core/game/types";
+import { seededRandom } from "@fluency-arcade/core/lib/random";
+import { listPacks, loadPack } from "@fluency-arcade/core/packs/index";
+import type { LanguagePack } from "@fluency-arcade/core/packs/types";
+
+import { numberSayer } from "../../game/minigames/numbers/sayNumber.ts";
+import { learnPath, learnSlug, packIdForSlug } from "./learnPage.ts";
+
+/**
+ * The language game pages (`/learn/korean/dance-off`, #895): one public
+ * page per ARCADE game a pack deals, at the language page's path and the
+ * game's slug, so it matches the game's own `/arcade/<slug>`.
+ */
+
+/** The ARCADE games a pack has a page for, in the ARCADE page's order: Wordbies and every minigame it deals. */
+export function learnGames(pack: LanguagePack): ArcadeGame[] {
+  const dealt: readonly string[] = arcadeMinigamesDealt(pack);
+
+  return ARCADE_GAMES.filter((g) => g === WORDBIES_ID || dealt.includes(g));
+}
+
+export const learnGamePath = (languageName: string, game: ArcadeGame) =>
+  `${learnPath(languageName)}/${GAME_SLUGS[game]}`;
+
+/** Every language game page's slugs, pack by pack in registry order. */
+export async function learnGameParams() {
+  const packs = await Promise.all(listPacks().map((p) => loadPack(p.id)));
+
+  return packs.flatMap((pack) =>
+    learnGames(pack).map((game) => ({
+      language: learnSlug(pack.meta.target.name),
+      game: GAME_SLUGS[game],
+    })),
+  );
+}
+
+/** Every language game page, for the sitemap. */
+export const learnGamePaths = async () =>
+  (await learnGameParams()).map((p) => `/learn/${p.language}/${p.game}`);
+
+/** The pack and game a page's slugs name, or null for a pair with no page. */
+export async function learnGameFor(
+  languageSlug: string,
+  gameSlug: string,
+): Promise<{ pack: LanguagePack; game: ArcadeGame } | null> {
+  const id = packIdForSlug(languageSlug);
+
+  if (!id) {
+    return null;
+  }
+
+  const pack = await loadPack(id);
+  const game = learnGames(pack).find((g) => GAME_SLUGS[g] === gameSlug);
+
+  return game ? { pack, game } : null;
+}
+
+const TICKET_SAMPLES = 6;
+
+/**
+ * The year Ticket office's samples are dated in: a fixed one, so the page
+ * is the same on every build. Only the day and month are said.
+ */
+const SAMPLE_YEAR = 2026;
+
+/** A prompt as the traveller says it, and the ticket's answer. */
+export interface TicketSample {
+  id: string;
+  prompt: LangText;
+  answer: string;
+}
+
+/**
+ * Ticket office's samples: its first prompts from a fixed seed, as a game
+ * deals them at NORMAL, so every build shows the same ones. Repeats are
+ * skipped.
+ */
+export function ticketSamples(pack: LanguagePack): TicketSample[] {
+  const draw = startNumberDraw(
+    pack,
+    numberSayer(pack.meta.target.code, SAMPLE_YEAR, pack.meta.currency),
+    { year: SAMPLE_YEAR, random: seededRandom("learn") },
+  );
+  const samples = new Map<string, TicketSample>();
+
+  while (samples.size < TICKET_SAMPLES) {
+    const round = draw.next();
+
+    samples.set(round.promptId, {
+      id: round.promptId,
+      prompt: round.prompt,
+      answer: round.reveal.text,
+    });
+  }
+
+  return [...samples.values()];
+}

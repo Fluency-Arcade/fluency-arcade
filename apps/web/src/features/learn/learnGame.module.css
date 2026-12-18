@@ -1,0 +1,61 @@
+/* A language game page and the language page's ARCADE links (#895): the
+   language page's look (`learn.module.css`), with the game's ARCADE card art. */
+.title {
+  margin: 0;
+  font-size: calc(88px * var(--k));
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 4px;
+  text-shadow: calc(8px * var(--k)) calc(8px * var(--k)) 0 #000;
+}
+
+.heroArt {
+  width: calc(384px * var(--k));
+}
+
+.ticketAnswer {
+  font-size: calc(20px * var(--k));
+  color: var(--line);
+}
+
+.arcadeItem {
+  display: flex;
+}
+
+.arcadeLink {
+  flex-grow: 1;
+  text-decoration: none;
+}
+
+.arcadeArt {
+  outline-color: var(--tone);
+}
+
+@media (width <= 700px) {
+  .title {
+    font-size: 48px;
+    text-shadow: 6px 6px 0 #000;
+  }
+
+  .heroArt {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .ticketAnswer {
+    font-size: 16px;
+  }
+
+  .arcadeArt {
+    flex-shrink: 0;
+    width: 96px;
+  }
+}
+
+.eyebrowLink {
+  text-decoration: none;
+}
+
+.eyebrowLink:hover {
+  text-decoration: underline;
+}

@@ -7,18 +7,11 @@ import { padScore } from "@fluency-arcade/core/game/duel";
 import { modeName } from "@fluency-arcade/core/game/modeName";
 import { getTranslations } from "next-intl/server";
 
+import { ARCADE_ART } from "./arcadeArt";
 import { ArcadeCard } from "./ArcadeCard";
 import { ArcadeNav } from "./ArcadeNav";
 
 import a from "./arcade.module.css";
-
-/** Each game's picture in the card art sheet (`public/brand/arcade/cards.png`). */
-const ART = {
-  wordbies: a.artWordbies,
-  "typing-race": a.artAvalanche,
-  listening: a.artDance,
-  numbers: a.artTicket,
-} satisfies Record<ArcadeGame, string>;
 
 /**
  * The ARCADE page's list (#823, round 64 option B, `Ar64BDesk`): every game
@@ -68,7 +61,7 @@ export async function ArcadeCards({
                 <span className={a.key} aria-hidden="true">
                   {i + 1}
                 </span>
-                <span className={`${a.art} ${ART[game]}`} />
+                <span className={`${a.art} ${ARCADE_ART[game]}`} />
                 <span className={a.name}>{name(game)}</span>
               </>
             }

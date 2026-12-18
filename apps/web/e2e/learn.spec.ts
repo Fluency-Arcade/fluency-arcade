@@ -51,3 +51,45 @@ test("the Spanish page groups its word count", async ({ page }) => {
     page.getByText(`${words} ${meta.target.name} words`),
   ).toBeVisible();
 });
+
+/**
+ * A language game page (#895), opened from its language page: PLAY picks
+ * the language and opens the game's ready screen. Avalanche run, as it
+ * needs no voice on the test browsers.
+ */
+test("a language page's game page leads into that game", async ({ page }) => {
+  const name = en.modes["typing-race"];
+
+  await page.goto(learnPath("Korean"));
+  await page.getByRole("link", { name: new RegExp(name, "i") }).click();
+  await expect(page).toHaveURL("/learn/korean/avalanche-run");
+  await expect(
+    page.getByRole("heading", { level: 1, name: name.toUpperCase() }),
+  ).toBeVisible();
+  await expect(page).toHaveTitle(new RegExp(`^${name}: a Korean typing game`));
+  const choice = page.waitForResponse(
+    async (r) =>
+      (await r.headerValue("set-cookie"))?.includes(`${PACK_COOKIE}=ko-en`) ===
+      true,
+  );
+
+  // A form, so it works before hydration too.
+  await page.getByRole("button", { name: en.learn.play }).first().click();
+  await choice;
+  await expect(page).toHaveURL("/arcade/avalanche-run");
+  await expect(page.getByRole("button", { name: en.start })).toBeVisible();
+});
+
+test("Ticket office's page shows what travellers ask for", async ({ page }) => {
+  await page.goto("/learn/spanish/ticket-office");
+  await expect(
+    page.getByRole("heading", { name: en.learn.ticketHeading }),
+  ).toBeVisible();
+});
+
+test("a game with no page shows the 404 page", async ({ page }) => {
+  await page.goto("/learn/korean/nope");
+  await expect(
+    page.getByRole("heading", { name: en.notFound.title }),
+  ).toBeVisible();
+});

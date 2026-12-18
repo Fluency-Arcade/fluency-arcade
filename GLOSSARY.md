@@ -100,6 +100,10 @@ _Avoid_: Single player, solo menu, minigames screen
 One game on the ARCADE page: its picture, name, one line, an account's BEST in the pack (WPM for Avalanche run), its settings in one line (difficulty, and direction or WORDS or SENTENCES; Ticket office's difficulty alone) and PLAY. On a device with no voice for the pack's language, Dance-off's and Ticket office's cards stay in place, dimmed, with a note saying so, and open nothing.
 _Avoid_: Door, minigame card
 
+**Language game page**:
+A public page for one arcade game in one language, `/learn/<language>/<game>` (`/learn/korean/dance-off`, #895), for search: the language page's look, with the game's name, what it is in that language, its arcade card's picture, sample items from the pack (Ticket office: a few of the prompts travellers ask) and PLAY, which picks the language and opens the game's ready screen. One for each arcade game a pack deals, built at build time; its language page links to it.
+_Avoid_: Landing page, game landing page
+
 **Answer by**:
 A setting chip on the ready screens of Wordbies, Dance-off and Ticket office (#839), remembered per game in this browser: TYPE (a first visit's), PICK or, for Dance-off's SENTENCES only, BUILD; Avalanche run is typed only. PICK shows four answers on the answer row, picked by tap or keys 1 to 4: the right one and three other entries of the same kind from the pack and level (words, sentences, or a time, a date, a sum, a price or a count drawn at the stage), never one the round also takes; Wordbies' four are for the Wordbie closest to Stik. A wrong pick is a miss, as a wrong typed answer is (in Wordbies a lock). BUILD deals the sentence's shuffled **tiles**, placed by tap or their number keys, UNDO (or Backspace) taking the last back, and CHECK (or Enter) checks the order as Sentence building does. Rounds count in word history and best scores the same whichever way they are answered.
 _Avoid_: Answer mode, input mode
