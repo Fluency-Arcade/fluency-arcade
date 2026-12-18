@@ -1,15 +1,47 @@
 /**
- * Which of the duel's sounds a Wordbies run plays (ADR 0016): a change in
- * what the run shows becomes the sounds for it. Pure, so it can be tested in
- * Node.
+ * Which sounds a Wordbies run plays (ADR 0016): a change in what the run
+ * shows becomes the sounds for it. Pure, so it can be tested in Node.
  */
-import type { SoundName } from "../sound/soundBank.ts";
+import { KNOCKOUT_STEPS, type SoundName } from "../sound/soundBank.ts";
 import type { WordbiesState } from "./wordbies.ts";
+import { closeAt } from "./wordbiesDanger.ts";
+import { knockoutPoints } from "./wordbiesHints.ts";
+
+/** A knockout's coin: a +0 one's duller coin, or a step higher for each knockout of the combo, staying on the top step. */
+function knockoutSound(state: WordbiesState): SoundName | null {
+  const knockout = state.fallen.at(-1);
+
+  if (!knockout) {
+    return null;
+  }
+
+  if (knockoutPoints(knockout.wordbie, knockout.at) === 0) {
+    return "rightLate";
+  }
+
+  return (
+    KNOCKOUT_STEPS[Math.min(state.combo, KNOCKOUT_STEPS.length) - 1] ?? "right"
+  );
+}
+
+/** Whether a Wordbie walking in both views got close to Stik between them; a pause moves both its start and the clock on, so it never counts. */
+function gotClose(prev: WordbiesState, next: WordbiesState): boolean {
+  return next.walking.some((w) => {
+    const before = prev.walking.find((p) => p.id === w.id);
+
+    return (
+      before != null &&
+      !closeAt(before, prev.clockAt) &&
+      closeAt(w, next.clockAt)
+    );
+  });
+}
 
 /**
  * The sounds to play now that the run shows `next` instead of `prev`: the
- * countdown, the right answer on a knockout, the heart break when a Wordbie
- * reaches Stik, stage clear as a wave's band shows, and win (a new best) or
+ * countdown, a coin on every knockout (`knockoutSound`), a buzz on a wrong
+ * answer, a groan as a Wordbie gets close to Stik, the heart break when one
+ * reaches him, stage clear as a wave's band shows, and win (a new best) or
  * lose at game over. A first view (`prev` null) plays nothing.
  */
 export function wordbiesSounds(
@@ -29,9 +61,22 @@ export function wordbiesSounds(
     sounds.push(next.count > 0 ? "count" : "go");
   }
 
-  // Play again starts every count from 0, so only a rise is an event.
-  if (next.score > prev.score) {
-    sounds.push("right");
+  // A knockout stays in `fallen` while its frames play: only a new one is an event.
+  const knockedOut = next.fallen.some(
+    (f) => !prev.fallen.some((p) => p.wordbie.id === f.wordbie.id),
+  );
+  const knockout = knockedOut ? knockoutSound(next) : null;
+
+  if (knockout) {
+    sounds.push(knockout);
+  }
+
+  if (next.wrongKey > prev.wrongKey) {
+    sounds.push("miss");
+  }
+
+  if (gotClose(prev, next)) {
+    sounds.push("groan");
   }
 
   if (next.hurtKey > prev.hurtKey) {

@@ -1,0 +1,233 @@
+/**
+ * Unit tests for the sounds a Wordbies run plays: the countdown, every
+ * knockout (higher up a combo, duller at +0), the buzz on a wrong answer, the
+ * groan as a Wordbie gets close, the heart break, the waves and the end.
+ *
+ *   pnpm test
+ */
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+
+import { RULES, WORDBIES } from "../../config/game.ts";
+import type { Round } from "../../game/types.ts";
+import {
+  initialWordbies,
+  type WordbiesAction,
+  wordbiesReducer,
+  type WordbiesState,
+} from "./wordbies.ts";
+import { wordbiesSounds } from "./wordbiesSounds.ts";
+
+const round = (id: string): Round => ({
+  itemId: id,
+  promptId: id,
+  promptKind: "toBase",
+  tier: 1,
+  prompt: { text: id, lang: "ko", dir: "ltr" },
+  accepted: [`${id}!`],
+  reveal: { text: `${id}!`, lang: "en", dir: "ltr" },
+  answerLang: { code: "en", dir: "ltr", script: "latin", name: "English" },
+});
+
+const play = (...actions: WordbiesAction[]): WordbiesState =>
+  actions.reduce(wordbiesReducer, initialWordbies());
+
+/** The sounds each action plays, in order, from a run started at 0 ms. */
+function heard(...actions: WordbiesAction[]): string[][] {
+  let state = play({ type: "start", at: 0 });
+
+  return actions.map((action) => {
+    const next = wordbiesReducer(state, action);
+    const sounds = wordbiesSounds(state, next);
+
+    state = next;
+
+    return sounds;
+  });
+}
+
+const spawn = (id: string, at: number): WordbiesAction => ({
+  type: "spawn",
+  round: round(id),
+  at,
+});
+const ko = (hit: number, at: number): WordbiesAction => ({
+  type: "answer",
+  hit,
+  given: "x",
+  at,
+});
+
+describe("wordbiesSounds", () => {
+  const playing = play({ type: "start", at: 0 });
+
+  it("counts down 3, 2, 1, then GO", () => {
+    const counting = wordbiesReducer(initialWordbies(), {
+      type: "countdown",
+      difficulty: "normal",
+      answerBy: "type",
+    });
+
+    assert.deepEqual(wordbiesSounds(initialWordbies(), counting), ["count"]);
+    assert.deepEqual(
+      wordbiesSounds({ ...counting, count: 1 }, { ...counting, count: 0 }),
+      ["go"],
+    );
+  });
+
+  /** A run showing a knockout of Wordbie `id`, `walked` ms into its 14 s walk, at `combo`. */
+  const knockedOut = (id: number, walked: number, combo: number) => ({
+    ...playing,
+    combo,
+    fallen: [
+      {
+        wordbie: {
+          id,
+          round: round("night"),
+          spawnAt: 0,
+          walkMs: 14_000,
+          tagLevel: 0,
+        },
+        at: walked,
+      },
+    ],
+  });
+
+  it("plays the coin a step higher for each knockout of a combo, staying on the top step", () => {
+    assert.deepEqual(
+      [1, 2, 3, 4, 5].map((combo) =>
+        wordbiesSounds(playing, knockedOut(combo, 1_000, combo)),
+      ),
+      [["right"], ["rightX2"], ["rightX3"], ["rightX4"], ["rightX4"]],
+    );
+  });
+
+  it("plays a coin for the knockout the reducer combos", () => {
+    assert.deepEqual(
+      heard(spawn("a", 0), spawn("b", 2_800), ko(1, 3_000), ko(2, 3_500)).slice(
+        2,
+      ),
+      [["right"], ["rightX2"]],
+    );
+  });
+
+  it("plays a duller coin on a +0 knockout, though the score stays the same", () => {
+    // A first letter shows 7 s into a 14 s walk.
+    assert.deepEqual(wordbiesSounds(playing, knockedOut(1, 7_000, 0)), [
+      "rightLate",
+    ]);
+    assert.deepEqual(heard(spawn("night", 0), ko(1, 7_000)).at(-1), [
+      "rightLate",
+    ]);
+  });
+
+  it("plays no coin again as a knockout's frames play out", () => {
+    const one = knockedOut(1, 1_000, 1);
+
+    assert.deepEqual(wordbiesSounds(one, { ...one, clockAt: 1_050 }), []);
+  });
+
+  it("buzzes on a wrong answer, once per answer taken", () => {
+    const wrong = (at: number): WordbiesAction => ({
+      type: "answer",
+      hit: null,
+      given: "x",
+      at,
+    });
+
+    assert.deepEqual(
+      heard(spawn("a", 0), wrong(1_000), wrong(1_100)).slice(1),
+      [
+        ["miss"],
+        // Still stunned: the answer isn't taken.
+        [],
+      ],
+    );
+  });
+
+  it("groans once as a Wordbie gets close to Stik, then breaks the heart as it arrives", () => {
+    const close = 14_000 * WORDBIES.dangerFrom;
+
+    assert.deepEqual(
+      heard(
+        spawn("a", 0),
+        { type: "clock", at: close - 1 },
+        { type: "clock", at: close },
+        { type: "clock", at: close + 50 },
+        { type: "clock", at: 14_000 },
+      ).slice(1),
+      [[], ["groan"], [], ["heartBreak"]],
+    );
+  });
+
+  it("groans once when two get close on the same beat", () => {
+    const close = 14_000 * WORDBIES.dangerFrom;
+    const walker = (id: number, spawnAt: number) => ({
+      id,
+      round: round("night"),
+      spawnAt,
+      walkMs: 14_000,
+      tagLevel: 0,
+    });
+    const two = { ...playing, walking: [walker(1, 0), walker(2, 10)] };
+
+    assert.deepEqual(wordbiesSounds(two, { ...two, clockAt: close + 10 }), [
+      "groan",
+    ]);
+  });
+
+  it("doesn't groan again for a close Wordbie when the run comes back from a pause", () => {
+    const close = 14_000 * WORDBIES.dangerFrom;
+
+    assert.deepEqual(
+      heard(
+        spawn("a", 0),
+        { type: "clock", at: close },
+        { type: "pause", at: close + 10 },
+        { type: "resume", at: close + 60_000 },
+        { type: "clock", at: close + 60_050 },
+      ).slice(2),
+      [[], [], []],
+    );
+  });
+
+  it("plays stage clear as the next wave's band shows", () => {
+    assert.deepEqual(wordbiesSounds(playing, { ...playing, wave: 2 }), [
+      "stageClear",
+    ]);
+  });
+
+  it("wins at game over on a new best, and loses otherwise", () => {
+    const over = { ...playing, phase: "gameOver" as const, hearts: 0 };
+
+    assert.deepEqual(wordbiesSounds(playing, { ...over, newBest: true }), [
+      "win",
+    ]);
+    assert.deepEqual(wordbiesSounds(playing, over), ["lose"]);
+  });
+
+  it("plays nothing on a first view or when nothing changed", () => {
+    assert.deepEqual(wordbiesSounds(null, playing), []);
+    assert.deepEqual(wordbiesSounds(playing, playing), []);
+  });
+
+  it("stays quiet as play again resets the run", () => {
+    const over = {
+      ...playing,
+      phase: "gameOver" as const,
+      wave: 3,
+      score: 9,
+      hearts: 0,
+      hurtKey: WORDBIES.hearts,
+      wrongKey: 4,
+    };
+    const again = wordbiesReducer(over, {
+      type: "countdown",
+      difficulty: "normal",
+      answerBy: "type",
+    });
+
+    assert.equal(again.count, RULES.countdownFrom);
+    assert.deepEqual(wordbiesSounds(over, again), ["count"]);
+  });
+});

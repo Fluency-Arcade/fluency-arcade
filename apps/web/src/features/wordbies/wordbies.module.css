@@ -77,6 +77,21 @@
   z-index: 1;
 }
 
+/* A Wordbie close to Stik: he trembles on the spot. */
+.trembling {
+  animation: tremble 160ms steps(1, end) infinite;
+}
+
+@keyframes tremble {
+  25% {
+    transform: translateX(calc(-1 * var(--art)));
+  }
+
+  75% {
+    transform: translateX(var(--art));
+  }
+}
+
 .walkers {
   position: absolute;
   inset: 0;
@@ -618,7 +633,8 @@
   .plusOne,
   .wrong,
   .wrongAgain,
-  .lockBar {
+  .lockBar,
+  .trembling {
     animation: none;
   }
 }

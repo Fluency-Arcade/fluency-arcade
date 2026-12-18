@@ -128,7 +128,7 @@ export function Hud({
 }
 
 /** An arcade game's combo beside the score, from two right in a row. */
-function ComboTag({ combo }: { combo: number }) {
+export function ComboTag({ combo }: { combo: number }) {
   const t = useTranslations();
 
   return (

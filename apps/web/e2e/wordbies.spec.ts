@@ -139,6 +139,36 @@ test("Wordbies: letters fill in from half the walk, a knockout then scores 0, an
   await expect(missed).toBeHidden();
 });
 
+test("Wordbies: two knockouts in quick succession show the combo", async ({
+  page,
+}) => {
+  await startRun(page);
+
+  // The second Wordbie sets off a spawn gap after the first: both are walking.
+  await fastForwardTo(page, walkers(page).nth(1));
+  const prompts = [
+    await promptOf(walkers(page).first()),
+    await promptOf(walkers(page).nth(1)),
+  ];
+  const input = page.getByRole("textbox", { name: en.inputLabel });
+
+  for (const prompt of prompts) {
+    await input.fill(targetFor(prompt));
+    await input.press("Enter");
+  }
+
+  await expect(page.getByRole("img", { name: `${en.score} 2` })).toBeVisible();
+  await expect(
+    page.getByRole("img", { name: t("arcade.comboAria", { n: 2 }) }),
+  ).toBeVisible();
+
+  // Too slow for the next knockout to carry it on: the combo goes.
+  await page.clock.fastForward(WORDBIES.comboMs);
+  await expect(
+    page.getByRole("img", { name: t("arcade.comboAria", { n: 2 }) }),
+  ).toBeHidden();
+});
+
 /** Hides or shows the page, as switching tabs does. */
 const setHidden = (page: Page, hidden: boolean) =>
   page.evaluate((h) => {

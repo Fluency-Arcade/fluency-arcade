@@ -24,18 +24,22 @@ function HeartSvg({ fill, highlight }: { fill: string; highlight?: boolean }) {
   );
 }
 
-/** One 7×6 pixel heart. `breaking` plays the flash-and-jolt break effect. */
+/** One 7×6 pixel heart. `breaking` plays the flash-and-jolt break effect; `pulsing` beats it while it is about to break. */
 function PixelHeart({
   full,
   color,
   breaking,
+  pulsing,
 }: {
   full: boolean;
   color: string;
   breaking?: boolean;
+  pulsing?: boolean;
 }) {
   return (
-    <span className={`${u.heart} ${breaking ? u.heartBreaking : ""}`}>
+    <span
+      className={`${u.heart} ${breaking ? u.heartBreaking : ""} ${pulsing ? u.heartPulsing : ""}`}
+    >
       <HeartSvg fill={full ? color : "var(--heart-empty)"} highlight={full} />
       {breaking && (
         <span className={u.heartFlash}>
@@ -53,6 +57,7 @@ export function HeartRow({
   breakingIndex,
   fxKey,
   label,
+  pulseIndex = null,
 }: {
   count: number;
   max: number;
@@ -60,6 +65,8 @@ export function HeartRow({
   breakingIndex: number | null;
   fxKey: number;
   label: string;
+  /** The heart about to break, beating; null when none is. */
+  pulseIndex?: number | null;
 }) {
   return (
     <span className={u.heartRow} role="img" aria-label={label}>
@@ -69,6 +76,7 @@ export function HeartRow({
           full={i < count}
           color={color}
           breaking={i === breakingIndex}
+          pulsing={i === pulseIndex}
         />
       ))}
     </span>

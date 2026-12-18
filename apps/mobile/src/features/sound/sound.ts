@@ -12,10 +12,16 @@ import comeback from "../../../assets/sounds/comeback.wav";
 import count from "../../../assets/sounds/count.wav";
 import dailyDone from "../../../assets/sounds/dailyDone.wav";
 import go from "../../../assets/sounds/go.wav";
+import groan from "../../../assets/sounds/groan.wav";
 import heartBreak from "../../../assets/sounds/heartBreak.wav";
 import lose from "../../../assets/sounds/lose.wav";
+import miss from "../../../assets/sounds/miss.wav";
 import open from "../../../assets/sounds/open.wav";
 import right from "../../../assets/sounds/right.wav";
+import rightLate from "../../../assets/sounds/rightLate.wav";
+import rightX2 from "../../../assets/sounds/rightX2.wav";
+import rightX3 from "../../../assets/sounds/rightX3.wav";
+import rightX4 from "../../../assets/sounds/rightX4.wav";
 import rumble from "../../../assets/sounds/rumble.wav";
 import slip from "../../../assets/sounds/slip.wav";
 import stageClear from "../../../assets/sounds/stageClear.wav";
@@ -49,6 +55,12 @@ const FILES: Record<SoundName, number> = {
   win,
   lose,
   dailyDone,
+  rightX2,
+  rightX3,
+  rightX4,
+  rightLate,
+  miss,
+  groan,
   whoosh,
   wordRight1,
   wordRight2,

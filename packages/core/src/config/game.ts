@@ -200,6 +200,10 @@ export const WORDBIES = {
   tagLevels: 3,
   /** How long a wrong answer locks the input. */
   stunMs: 500,
+  /** A scoring knockout this soon after the last one carries on the combo, its coin a step higher (#941). */
+  comboMs: 2_000,
+  /** The share of its walk after which a Wordbie is close to Stik: a groan, Stik trembles, the next heart to break pulses (#941). */
+  dangerFrom: 0.8,
   /** How long the WAVE band shows before the next wave sets off. */
   waveBandMs: 1_800,
   /** A knockout's frames on the sprite sheet: hit flash, stagger, crumble, pages, dust. */

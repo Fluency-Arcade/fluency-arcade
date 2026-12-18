@@ -1,6 +1,7 @@
 /**
  * Unit tests for a Wordbies run's rules: the waves, Wordbies arriving at
- * Stik, knockouts, the stun after a wrong answer and pausing.
+ * Stik, knockouts and their combo, the stun after a wrong answer, a Wordbie
+ * close to Stik and pausing.
  *
  *   pnpm test
  */
@@ -18,6 +19,7 @@ import {
   wordbiesReducer,
   type WordbiesState,
 } from "./wordbies.ts";
+import { inDanger } from "./wordbiesDanger.ts";
 import { struckAnswer } from "./wordbiesMatch.ts";
 import { waveOf } from "./wordbiesWaves.ts";
 
@@ -427,6 +429,93 @@ describe("waves", () => {
         .knocked,
       2,
     );
+  });
+});
+
+describe("a combo", () => {
+  // Three Wordbies 2.8 s apart on a 14 s walk: each scores until 7 s into its walk.
+  const three: WordbiesAction[] = [
+    ...started,
+    { type: "spawn", round: round("night"), at: 0 },
+    { type: "spawn", round: round("moon"), at: 2_800 },
+    { type: "spawn", round: round("star"), at: 5_600 },
+  ];
+  const ko = (hit: number, at: number): WordbiesAction => ({
+    type: "answer",
+    hit,
+    given: "x",
+    at,
+  });
+
+  it("counts scoring knockouts in a row, each within the combo time of the last", () => {
+    assert.equal(play(...three, ko(1, 5_700)).combo, 1);
+    assert.equal(play(...three, ko(1, 5_700), ko(2, 6_000)).combo, 2);
+    assert.equal(
+      play(
+        ...three,
+        ko(1, 5_700),
+        ko(2, 6_000),
+        ko(3, 6_000 + WORDBIES.comboMs - 1),
+      ).combo,
+      3,
+    );
+  });
+
+  it("starts again at 1 after a slower knockout", () => {
+    assert.equal(
+      play(...three, ko(2, 5_700), ko(3, 5_700 + WORDBIES.comboMs)).combo,
+      1,
+    );
+  });
+
+  it("ends on a wrong answer, a +0 knockout or a heart lost", () => {
+    const two = [...three, ko(2, 5_700), ko(3, 6_000)];
+
+    assert.equal(
+      play(...two, { type: "answer", hit: null, given: "x", at: 6_100 }).combo,
+      0,
+    );
+    // night's first letter shows 7 s into its walk.
+    assert.equal(play(...two, ko(1, 7_000)).combo, 0);
+    assert.equal(play(...two, { type: "clock", at: 14_000 }).combo, 0);
+  });
+
+  it("carries on over a pause, the pause taken off its time", () => {
+    const s = play(
+      ...three,
+      ko(1, 5_700),
+      { type: "pause", at: 6_000 },
+      { type: "resume", at: 36_000 },
+      ko(2, 36_200),
+    );
+
+    assert.equal(s.combo, 2);
+  });
+});
+
+describe("a Wordbie close to Stik", () => {
+  const one: WordbiesAction[] = [
+    ...started,
+    { type: "spawn", round: round("night"), at: 0 },
+  ];
+  const close = 14_000 * WORDBIES.dangerFrom;
+
+  it("puts Stik in danger once it has walked the danger share of its walk", () => {
+    assert.equal(
+      inDanger(play(...one, { type: "clock", at: close - 1 })),
+      false,
+    );
+    assert.equal(inDanger(play(...one, { type: "clock", at: close })), true);
+  });
+
+  it("is no danger once it is knocked out", () => {
+    const s = play(
+      ...one,
+      { type: "clock", at: close },
+      { type: "answer", hit: 1, given: "night!", at: close },
+    );
+
+    assert.equal(inDanger(s), false);
   });
 });
 
