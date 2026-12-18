@@ -19,7 +19,14 @@ import {
   type Round,
   type RoundDraw,
 } from "../../types.ts";
-import { type CountPrompt, drawCount, sayCount } from "./counters.ts";
+import { closeAnswers } from "./closeAnswers.ts";
+import {
+  COUNT_MAX,
+  type CountPrompt,
+  drawCount,
+  sayCount,
+} from "./counters.ts";
+import { numberAnswer } from "./numberAnswer.ts";
 import { spellPrompt, SUM_SYMBOLS, sumText, sumWords } from "./spelling.ts";
 
 type Currency = NonNullable<PackMeta["currency"]>;
@@ -105,6 +112,9 @@ const harderRules = (stage: number, difficulty: Difficulty): boolean =>
 /** The biggest result a sum makes on the easy and the harder rules. */
 const SUM_MAX = { early: 20, later: 100 };
 
+/** Minutes between the times asked: quarter hours on the easy rules, any minute on the harder. */
+const minuteStep = (harder: boolean) => (harder ? 1 : 15);
+
 /**
  * The whole amounts a PRICE round asks in each currency, sized to what things
  * cost there: won in hundreds, yen in tens, the rest in whole units.
@@ -119,8 +129,6 @@ export const PRICE_AMOUNTS: Record<
   EUR: { min: 1, max: 100, step: 1 },
   PLN: { min: 1, max: 400, step: 1 },
 };
-
-const pad = (n: number) => String(n).padStart(2, "0");
 
 const pick = (n: number, random: () => number) => Math.floor(random() * n);
 
@@ -221,7 +229,8 @@ function drawOfKind(
   }
 
   if (kind === "time") {
-    const minute = harder ? pick(60, random) : 15 * pick(4, random);
+    const step = minuteStep(harder);
+    const minute = step * pick(60 / step, random);
 
     return { kind: "time", hour: pick(24, random), minute };
   }
@@ -236,8 +245,10 @@ const CHOICE_TRIES = 200;
 
 /**
  * A round's four answers for PICK (#839), shuffled: the one said and three
- * other prompts' of its kind at its stage, as its boxes would show them, none
- * an answer the round takes (a time's other clock).
+ * close wrong answers (`closeAnswers`, #963), as its boxes would show them,
+ * none an answer the round takes (a time's other clock, a date's other
+ * order). Only a kind too small to give three close ones at the stage is
+ * filled with other prompts of its kind.
  */
 function numberChoices(
   pack: LanguagePack,
@@ -247,73 +258,31 @@ function numberChoices(
   settings: DrawSettings,
 ): string[] {
   const shown = new Set([round.reveal.text]);
-
-  for (let i = 0; i < CHOICE_TRIES && shown.size < RULES.choiceOptions; i++) {
-    const other = drawOfKind(prompt.kind, pack.meta, settings);
-    const { digits } = numberAnswer(other, twelveHour);
-
-    if (!round.accepted.includes(digits)) {
+  const harder = harderRules(settings.stage, settings.difficulty);
+  const digitsOf = (other: NumberPrompt) =>
+    numberAnswer(other, twelveHour).digits;
+  const add = (digits: string) => {
+    if (shown.size < RULES.choiceOptions && !round.accepted.includes(digits)) {
       shown.add(shownAnswer(prompt.kind, digits));
     }
+  };
+  const close = closeAnswers(prompt, twelveHour, {
+    minuteStep: minuteStep(harder),
+    sumMax: harder ? SUM_MAX.later : SUM_MAX.early,
+    countMax: harder ? COUNT_MAX.later : COUNT_MAX.early,
+    year: settings.year,
+    prices: PRICE_AMOUNTS,
+  });
+
+  for (const digits of shuffle(close, settings.random)) {
+    add(digits);
+  }
+
+  for (let i = 0; i < CHOICE_TRIES && shown.size < RULES.choiceOptions; i++) {
+    add(digitsOf(drawOfKind(prompt.kind, pack.meta, settings)));
   }
 
   return shuffle([...shown], settings.random);
-}
-
-/** The one right answer to a sum, a price or a count. */
-function oneAnswer(
-  prompt: Exclude<NumberPrompt, { kind: "time" | "date" }>,
-): string {
-  switch (prompt.kind) {
-    case "sum":
-      return String(
-        prompt.op === "plus" ? prompt.a + prompt.b : prompt.a - prompt.b,
-      );
-    case "price":
-      return String(prompt.amount);
-    case "count":
-      return String(prompt.count);
-  }
-}
-
-/** The answer shown first, then any other right answer, once each. */
-const answers = (digits: string, other: string) => ({
-  digits,
-  accepted: digits === other ? [digits] : [digits, other],
-});
-
-/**
- * A prompt's answer in digits: `digits` as the boxes show it once the round
- * is over, and every answer that is right. A time takes the hour on either
- * clock: 오후 3:45 is 1545 or 0345, midnight 12 or 00. It shows on the clock
- * it is said on, except that an afternoon hour said on the 12-hour clock
- * shows on the 24-hour one, so it reads as pm: 15:45, not 03:45. A date
- * shows day then month and is right in either order, since the prompt says
- * which is which: 4 December is 0412 or 1204. A sum is its result, a price
- * its amount and a count how many, with no leading zeros.
- */
-export function numberAnswer(
-  prompt: NumberPrompt,
-  twelveHour: boolean,
-): { digits: string; accepted: string[] } {
-  if (prompt.kind === "date") {
-    return answers(
-      pad(prompt.day) + pad(prompt.month),
-      pad(prompt.month) + pad(prompt.day),
-    );
-  }
-
-  if (prompt.kind !== "time") {
-    const digits = oneAnswer(prompt);
-
-    return { digits, accepted: [digits] };
-  }
-
-  const { hour, minute } = prompt;
-  const h12 = pad(((hour + 11) % 12) + 1) + pad(minute);
-  const h24 = pad(hour) + pad(minute);
-
-  return twelveHour && hour < 12 ? answers(h12, h24) : answers(h24, h12);
 }
 
 /** Digits as the boxes show them, with the colon or slash drawn between: 03:45, 14/12; a sum, a price or a count bare: 12, 3000. */
