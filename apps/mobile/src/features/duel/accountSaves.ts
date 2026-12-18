@@ -193,6 +193,10 @@ export async function saveGame(
     }
 
     await readDuelReadsAgain(queryClient, meta.packId);
+    // A drill is played over the study shelf it came from (#883): its decks
+    // are read again for the shelf BACK returns to. The shelf's key, as
+    // `studyShelfQuery` names it (which imports this file).
+    await queryClient.invalidateQueries({ queryKey: ["study", meta.packId] });
 
     return true;
   } catch {
