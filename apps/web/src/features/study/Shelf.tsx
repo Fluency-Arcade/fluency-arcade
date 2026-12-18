@@ -23,7 +23,7 @@ import s from "./study.module.css";
 /**
  * The deck shelf (board St58ADesk, St58APhone): CHOOSE A DECK with the
  * direction switch, the way to the Wordbook and, for an account, the Anki
- * export of every Wordbook item (disabled while it has no cards at all),
+ * export of every Wordbook item (disabled while the Wordbook is empty),
  * then one deck per study
  * set, and the deck a link asked for (`linked`: a story mode scene's or a
  * game over's missed items), else an empty place. A guest
@@ -91,7 +91,7 @@ export function Shelf({
 
 /**
  * The top row: CHOOSE A DECK, the direction switch, WORDBOOK and, for an
- * account, the Anki export, disabled while the account has no cards at all
+ * account, the Anki export, disabled while its Wordbook has no items
  * (`shelf`: null while it loads), and for a guest its empty place, so the
  * row is as wide as the skeleton's; a failed export's line shows under it.
  */
@@ -127,10 +127,7 @@ function ShelfHead({
         {account.user != null ? (
           <AnkiExportButton
             pack={pack}
-            empty={
-              shelf != null &&
-              Object.values(shelf.due).every((deck) => deck.cards === 0)
-            }
+            empty={shelf?.items === 0}
             onFail={setExportFailed}
           />
         ) : (

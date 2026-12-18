@@ -4,6 +4,7 @@ import { newWordIds } from "@fluency-arcade/core/features/study/studySets";
 import {
   dueDecks,
   type StudyShelf,
+  wordbookItemCount,
 } from "@fluency-arcade/core/features/study/studyShelf";
 import { answerTimeMs } from "@fluency-arcade/core/features/wordbook/dueToday";
 import { isPackId, loadPack } from "@fluency-arcade/core/packs/index";
@@ -43,6 +44,7 @@ export async function readStudyShelf(
 
   return {
     due,
+    items: wordbookItemCount(rows),
     dueSentences: {
       toTarget: sentenceCounts(pack, due.toTarget.due),
       toBase: sentenceCounts(pack, due.toBase.due),

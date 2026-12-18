@@ -14,6 +14,7 @@ const SHELF = {
     toTarget: { due: ["gato.cat"], tomorrow: 1, cards: 3 },
     toBase: { due: [], tomorrow: 0, cards: 0 },
   },
+  items: 4,
   dueSentences: {
     toTarget: { "gap-guard": 1, "sentence-building": 0 },
     toBase: {},
@@ -50,6 +51,7 @@ describe("studyShelfFromJson", () => {
       },
     ],
     ["no answer time", { ...SHELF, answerMs: "4s" }],
+    ["no Wordbook item count", { ...SHELF, items: undefined }],
     ["a missing difficulty", { ...SHELF, newWords: { easy: 1, normal: 2 } }],
     [
       "a sentence count for a drill it doesn't know",

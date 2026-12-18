@@ -69,6 +69,7 @@ export function studyShelfFromJson(v: unknown): StudyShelf | null {
 
   return isDueDeck(toTarget) &&
     isDueDeck(toBase) &&
+    isCount(v.items) &&
     isCount(easy) &&
     isCount(normal) &&
     isCount(hard) &&
@@ -79,6 +80,7 @@ export function studyShelfFromJson(v: unknown): StudyShelf | null {
     newSentences.hard
     ? {
         due: { toTarget, toBase },
+        items: v.items,
         dueSentences: {
           toTarget: dueSentences.toTarget,
           toBase: dueSentences.toBase,

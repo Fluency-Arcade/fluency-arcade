@@ -16,6 +16,7 @@ const SHELF = {
     toTarget: { due: ["gato.cat"], tomorrow: 1, cards: 3 },
     toBase: { due: [], tomorrow: 0, cards: 2 },
   },
+  items: 4,
   dueSentences: { toTarget: { "gap-guard": 1 }, toBase: {} },
   answerMs: 4000,
   newWords: { easy: 10, normal: 20, hard: 30 },

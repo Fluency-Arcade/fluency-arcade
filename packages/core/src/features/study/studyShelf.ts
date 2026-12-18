@@ -19,12 +19,15 @@ export type DueDeck = { due: string[]; tomorrow: number; cards: number };
 
 /**
  * What the study screen's decks show: each direction's DUE deck, the
- * account's average answer time for its ABOUT N MIN, and how many NEW WORDS
+ * account's average answer time for its ABOUT N MIN, how many items its
+ * Wordbook holds, and how many NEW WORDS
  * each difficulty has; and for each, how many of those words each sentence
  * drill can ask (#882), the counts its deal goes by.
  */
 export type StudyShelf = {
   due: Record<Direction, DueDeck>;
+  /** How many items the Wordbook holds (none: the Anki export is disabled). */
+  items: number;
   dueSentences: Record<Direction, SentenceCounts>;
   answerMs: number;
   newWords: Record<Difficulty, number>;
@@ -86,4 +89,15 @@ export function dueDecks(
   };
 
   return { toTarget: deck("toTarget"), toBase: deck("toBase") };
+}
+
+/**
+ * How many items the Wordbook holds, from the same rows: every item
+ * answered outside Typing race, Gap Guard's and the match boards' included,
+ * which make no word card (`labelItems`).
+ */
+export function wordbookItemCount(rows: readonly AnswerRow[]): number {
+  return new Set(
+    rows.filter((r) => r.promptKind !== "typing").map((r) => r.itemId),
+  ).size;
 }
