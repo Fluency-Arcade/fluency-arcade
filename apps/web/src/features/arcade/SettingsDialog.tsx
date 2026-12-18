@@ -18,6 +18,7 @@ const ICON = {
   swap: c.iconSwap,
   pick: c.iconPick,
   say: c.iconSay,
+  tag: c.iconTag,
 } satisfies Record<ChipIcon, string>;
 
 /**
@@ -25,7 +26,7 @@ const ICON = {
  * setting, every value in place and the chosen one gold. A value that
  * doesn't apply now stays, greyed, so the pop-up keeps its height.
  * Settings apply as they are chosen; 1–4 step the rows, ← → pick in a row,
- * Escape or DONE closes.
+ * Escape or DONE closes. TOPIC (#593) is a native menu in the row's place.
  */
 export function SettingsDialog({
   settings,
@@ -78,18 +79,22 @@ export function SettingsDialog({
               />
               {setting.label}
             </span>
-            <ToggleGroup
-              label={setting.label}
-              options={setting.options.map((o) => o.id)}
-              value={setting.value}
-              onValueChange={setting.pick}
-              className={c.settingValues}
-              optionClassName={() => c.settingValue}
-              isDisabled={(id) =>
-                setting.options.find((o) => o.id === id)?.off ?? true
-              }
-              renderOption={(_, i) => setting.options[i]?.name}
-            />
+            {setting.menu ? (
+              <SettingMenu setting={setting} />
+            ) : (
+              <ToggleGroup
+                label={setting.label}
+                options={setting.options.map((o) => o.id)}
+                value={setting.value}
+                onValueChange={setting.pick}
+                className={c.settingValues}
+                optionClassName={() => c.settingValue}
+                isDisabled={(id) =>
+                  setting.options.find((o) => o.id === id)?.off ?? true
+                }
+                renderOption={(_, i) => setting.options[i]?.name}
+              />
+            )}
           </div>
         ))}
         <div className={c.settingsFoot}>
@@ -102,5 +107,28 @@ export function SettingsDialog({
         </div>
       </div>
     </Dialog>
+  );
+}
+
+/** A setting picked from a native menu (TOPIC), disabled while greyed. */
+function SettingMenu({ setting }: { setting: GameSetting }) {
+  return (
+    <span data-focus-field className={c.settingMenu}>
+      <select
+        aria-label={setting.label}
+        className={c.settingSelect}
+        value={setting.value}
+        disabled={setting.grey}
+        onChange={(e) => {
+          setting.pick(e.target.value);
+        }}
+      >
+        {setting.options.map((o) => (
+          <option key={o.id} value={o.id} disabled={o.off}>
+            {o.name}
+          </option>
+        ))}
+      </select>
+    </span>
   );
 }

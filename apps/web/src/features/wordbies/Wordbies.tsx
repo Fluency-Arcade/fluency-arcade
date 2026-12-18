@@ -7,6 +7,7 @@ import {
   type Direction,
   type WordMixChoice,
 } from "@fluency-arcade/core/game/types";
+import type { Topic } from "@fluency-arcade/core/packs/topics";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
@@ -50,6 +51,7 @@ export function Wordbies({
   mix,
   best,
   answerBy,
+  topic,
   onMenu,
   settings,
 }: {
@@ -62,6 +64,8 @@ export function Wordbies({
   best: number | null;
   /** TYPE, or PICK from four (#839). */
   answerBy: AnswerBy;
+  /** TOPIC (#593); undefined: ALL. */
+  topic: Topic | undefined;
   onMenu: () => void;
   /** Its settings under START on the ready screen (`WordbiesChips`). */
   settings: ReactNode;
@@ -75,6 +79,7 @@ export function Wordbies({
     mix,
     best,
     answerBy,
+    topic,
   );
   const lang = answerLang(
     direction === "toTarget" ? pack.meta.target : pack.meta.base,

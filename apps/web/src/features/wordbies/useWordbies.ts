@@ -19,6 +19,7 @@ import type {
   Direction,
   WordMixChoice,
 } from "@fluency-arcade/core/game/types";
+import type { Topic } from "@fluency-arcade/core/packs/topics";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useEffectEvent, useReducer, useRef } from "react";
@@ -50,6 +51,8 @@ export function useWordbies(
   best: number | null,
   /** TYPE, or PICK from four for the Wordbie closest to Stik (#839). */
   answerBy: AnswerBy,
+  /** TOPIC (#593); undefined: ALL. */
+  topic: Topic | undefined,
 ) {
   const [state, dispatch] = useReducer(wordbiesReducer, best, initialWordbies);
   const stateRef = useRef(state);
@@ -96,6 +99,7 @@ export function useWordbies(
       difficulty,
       mix,
       answerBy,
+      topic,
     });
 
     if (missedRef.current?.length) {
