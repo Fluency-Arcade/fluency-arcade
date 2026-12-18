@@ -12,10 +12,10 @@ import { seededRandom } from "../../../lib/random.ts";
 import { loadPack } from "../../../packs/index.ts";
 import { isRightAnswer } from "../../answer.ts";
 import type { Difficulty } from "../../types.ts";
+import { numberAnswer } from "./numberAnswer.ts";
 import {
   drawNumberPrompt,
   isOpenBox,
-  numberAnswer,
   numberKindOf,
   type NumberPrompt,
   PRICE_AMOUNTS,
@@ -598,6 +598,67 @@ describe("startNumberDraw with PICK", () => {
       "sum",
       "time",
     ]);
+  });
+
+  it("deals wrong answers close to the right one (#963)", () => {
+    const draw = startNumberDraw(korean, say, {
+      year: 2027,
+      random: seededRandom("close"),
+      pick: true,
+    });
+    /** Minutes into the day, or days into 2027, of a shown answer. */
+    const minutes = (o: string) =>
+      Number(o.slice(0, 2)) * 60 + Number(o.slice(3));
+    const day = (o: string) =>
+      Date.UTC(2027, Number(o.slice(3)) - 1, Number(o.slice(0, 2))) /
+      86_400_000;
+    /** Whether a wrong answer is close to the right one by its kind's rule. */
+    const isClose = {
+      // An hour or a quarter or half hour off, on either clock.
+      time: (o: string, right: string) =>
+        [15, 30, 60, 660, 690, 705].includes(
+          Math.abs(minutes(o) - minutes(right)) % 720,
+        ),
+      // A day or two off, or the same day a month off.
+      date: (o: string, right: string) =>
+        [1, 2].includes(Math.abs(day(o) - day(right))) ||
+        (o.slice(0, 2) === right.slice(0, 2) &&
+          [1, 11].includes(
+            Math.abs(Number(o.slice(3)) - Number(right.slice(3))),
+          )),
+      sum: () => true,
+      // As many digits, one changed or two swapped.
+      price: (o: string, right: string) => {
+        const apart = Array.from(o).flatMap((d, i) =>
+          d === right[i] ? [] : [i],
+        );
+
+        return (
+          o.length === right.length &&
+          (apart.length === 1 ||
+            (apart.length === 2 &&
+              o[apart[0]] === right[apart[1]] &&
+              o[apart[1]] === right[apart[0]]))
+        );
+      },
+      count: (o: string, right: string) =>
+        [1, 2].includes(Math.abs(Number(o) - Number(right))),
+    };
+
+    for (let i = 0; i < 300; i++) {
+      const round = draw.next();
+      const right = round.reveal.text;
+      const wrong = (round.options ?? []).filter((o) => o !== right);
+      const kind = numberKindOf(round);
+      const close = wrong.filter((o) => isClose[kind](o, right));
+      // A count of 1 or 10 (the most before stage 3) has only two close to it: its third is any other.
+      const edge = kind === "count" && ["1", "10"].includes(right);
+
+      assert.ok(
+        close.length >= (edge ? 2 : 3),
+        `${round.promptId}: ${wrong.join(" ")}`,
+      );
+    }
   });
 
   it("shows a pm time's options on the 24-hour clock, as its reveal", () => {

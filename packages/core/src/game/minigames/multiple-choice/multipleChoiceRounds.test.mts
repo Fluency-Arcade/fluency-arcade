@@ -7,6 +7,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { RULES } from "../../../config/game.ts";
+import { editDistance } from "../../../lib/editDistance.ts";
 import { isAcceptedAnswer, normalizeAnswer } from "../../../lib/matching.ts";
 import { askableWords, listPacks, loadPack } from "../../../packs/index.ts";
 import type { LanguagePack, WordItem } from "../../../packs/types.ts";
@@ -20,6 +21,9 @@ import {
 } from "./multipleChoiceRounds.ts";
 
 const DIRECTIONS: Direction[] = ["toTarget", "toBase"];
+/** The edit distance between two texts' code points. */
+const distance = (a: string, b: string) =>
+  editDistance(Array.from(a), Array.from(b));
 const packs = await Promise.all(listPacks().map((m) => loadPack(m.id)));
 
 function checkRound(
@@ -95,26 +99,126 @@ describe("buildChoiceRound", () => {
 });
 
 describe("distractors", () => {
-  it("stay in the word's tier where the pack has enough", () => {
-    for (const pack of packs) {
-      const word = askableWords(pack).find((w) => w.tier === 1);
+  const korean = packs.find((p) => p.meta.id === "ko-en");
+  const frenchPack = packs.find((p) => p.meta.id === "fr-en");
 
-      assert.ok(word);
-      const sameTier = askableWords(pack).filter((w) => w.tier === 1).length;
+  /** The target forms of a word's three wrong options, with nothing ruled out. */
+  const lookAlikes = (pack: LanguagePack, target: string) => {
+    const word = askableWords(pack).find((w) => w.target === target);
 
-      if (sameTier < 40) {
-        continue;
+    assert.ok(word, target);
+
+    return distractors(
+      pack,
+      word,
+      3,
+      Math.random,
+      (w) => w.target,
+      () => false,
+    ).map((d) => d.target);
+  };
+
+  it("are the words that look most like the one asked, letter by letter", () => {
+    assert.ok(korean && frenchPack);
+    const dealt = new Set<string>();
+
+    for (let i = 0; i < 30; i++) {
+      for (const target of lookAlikes(korean, "사다")) {
+        dealt.add(target);
+        // One jamo apart: a Hangul syllable counts as its letters.
+        assert.equal(
+          distance(target.normalize("NFD"), "사다".normalize("NFD")),
+          1,
+          target,
+        );
       }
+    }
 
-      assert.ok(
+    assert.ok(dealt.has("싸다") && dealt.has("살다"), [...dealt].join(" "));
+    // Its article left out, as the pack's matching leaves it out: le feu, la peur.
+    const french = lookAlikes(frenchPack, "peu");
+
+    assert.ok(
+      french.every((t) => distance(t.split(" ").at(-1) ?? t, "peu") === 1),
+      french.join(" "),
+    );
+  });
+
+  it("deal a word different look-alikes, not always the same three", () => {
+    assert.ok(korean);
+    const dealt = new Set(
+      Array.from({ length: 20 }, () =>
+        lookAlikes(korean, "사다").sort().join(),
+      ),
+    );
+
+    assert.ok(dealt.size > 1, [...dealt].join(" | "));
+  });
+
+  /** A pack of only these words, ids w0, w1, ... in order. */
+  const packOf = (
+    pack: LanguagePack,
+    words: { target: string; tier: 1 | 2 | 3; reading?: string }[],
+  ): LanguagePack => ({
+    ...pack,
+    words: words.map((w, i) => ({
+      kind: "word",
+      id: `w${String(i)}`,
+      base: [`meaning ${String(i)}`],
+      ...w,
+    })),
+  });
+
+  it("go by a word's reading where it has one, its clarifier left out", () => {
+    const japanese = packs.find((p) => p.meta.id === "ja-en");
+
+    assert.ok(japanese);
+    const small = packOf(japanese, [
+      { target: "猫", reading: "ねこ", tier: 1 },
+      { target: "根子", reading: "ねご", tier: 1 },
+      { target: "ねこ (cat)", tier: 1 },
+      { target: "猫背", reading: "ねこぜ", tier: 1 },
+      { target: "かいだん", tier: 1 },
+      { target: "でんしゃ", tier: 1 },
+    ]);
+    const [cat] = askableWords(small);
+    const found = distractors(
+      small,
+      cat,
+      3,
+      Math.random,
+      (w) => w.id,
+      () => false,
+    );
+
+    assert.deepEqual(found.map((d) => d.id).sort(), ["w1", "w2", "w3"]);
+  });
+
+  it("break a tie by the nearest tier", () => {
+    assert.ok(korean);
+    const small = packOf(korean, [
+      { target: "사다", tier: 1 },
+      { target: "가다", tier: 3 },
+      { target: "자다", tier: 2 },
+      { target: "타다", tier: 1 },
+      { target: "차다", tier: 3 },
+      { target: "파다", tier: 1 },
+    ]);
+    const [buy] = askableWords(small);
+
+    for (let i = 0; i < 10; i++) {
+      assert.deepEqual(
         distractors(
-          pack,
-          word,
+          small,
+          buy,
           3,
           Math.random,
           (w) => w.target,
           () => false,
-        ).every((d) => d.tier === 1),
+        )
+          .map((d) => d.target)
+          .sort(),
+        ["자다", "타다", "파다"],
       );
     }
   });

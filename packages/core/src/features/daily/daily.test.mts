@@ -185,6 +185,37 @@ describe("dailyRound", () => {
       wrong.every((o) => phrases.find((p) => p.base[0] === o)?.tier === 1),
     );
   });
+  it("takes the phrases that look most like the asked one before nearer tiers", () => {
+    const targets = [
+      "abcd.",
+      "abce.",
+      "abcf.",
+      "abdd.",
+      "zzzz.",
+      "yyyy.",
+      "xxxx.",
+    ];
+    const lookAlike = {
+      ...withPhrases,
+      phrases: targets.map((target, i) => ({
+        id: `l${i}`,
+        kind: "phrase",
+        target,
+        base: [`Look ${i}.`],
+        // The look-alikes are the farthest tier from the asked one.
+        tier: i === 0 || i > 3 ? 1 : 3,
+      })),
+    } as unknown as LanguagePack;
+    const asked = lookAlike.phrases[0];
+    const round = dailyRound(lookAlike, asked, Math.random);
+
+    assert.deepEqual((round.options ?? []).sort(), [
+      "Look 0.",
+      "Look 1.",
+      "Look 2.",
+      "Look 3.",
+    ]);
+  });
 });
 
 describe("daily run checks", () => {
