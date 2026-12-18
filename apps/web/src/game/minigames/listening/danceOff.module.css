@@ -138,7 +138,7 @@
   width: calc(12 * var(--art));
   height: calc(12 * var(--art));
   background-image: url("/brand/dance-off/beats.png");
-  background-size: calc(108 * var(--art)) calc(12 * var(--art));
+  background-size: calc(120 * var(--art)) calc(12 * var(--art));
 }
 
 /* ---------- The lane ---------- */
@@ -156,6 +156,23 @@
 @keyframes pipLit {
   to {
     background-position-x: calc(-12 * var(--art));
+  }
+}
+
+/* The fuse's last quarter (#942): the last two pips flash red on the beat, in place of ticks. */
+.warn::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background-image: url("/brand/dance-off/beats.png");
+  background-position: calc(-108 * var(--art)) 0;
+  background-size: calc(120 * var(--art)) calc(12 * var(--art));
+  animation: warn var(--beat) steps(1) infinite;
+}
+
+@keyframes warn {
+  50% {
+    visibility: hidden;
   }
 }
 
@@ -699,7 +716,8 @@
 /* The beat still moves the note: it is the fuse. The bobbing, bounces and pops stop. */
 @media (prefers-reduced-motion: reduce) {
   .looping,
-  .pop {
+  .pop,
+  .warn::after {
     animation: none;
   }
 

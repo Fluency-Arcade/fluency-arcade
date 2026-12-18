@@ -214,6 +214,9 @@ const dullStamp: Voice[] = [
 const STAMP_MS = 80;
 const DULL_STAMP_MS = 50;
 
+/** How long after the heart's crack a lost combo's record scratch starts, so both are heard. */
+const SCRATCH_AFTER_MS = 50;
+
 /** A station chime: ding-dong, two bell notes over a low one. */
 const chime: Voice[] = [
   triangle(E5, 0, 300, 0.5),
@@ -309,7 +312,7 @@ export const SOUNDS: Record<SoundName, Voice[]> = {
   /** A ×2 or longer combo lost in Dance-off: a record scratch, just after the heart's crack. */
   scratch: after(
     [noise(0, 80, 0.4), slide("square", 900, 150, 0, 180, 0.32)],
-    DULL_STAMP_MS,
+    SCRATCH_AFTER_MS,
   ),
   /** A traveller steps up to Ticket office's window: one bell, ding. */
   ding: [triangle(E6, 0, 200, 0.4), triangle(E5, 0, 200, 0.2)],

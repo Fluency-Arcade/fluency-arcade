@@ -3,7 +3,7 @@
  * (`duelSounds`), with the right answer's coin climbing with the combo
  * (`comboStep`) and each game's own on top. Pure, so it is tested in Node.
  */
-import { DANCE_OFF, FUSE_SEGMENTS, FUSE_TICK_FROM } from "../../config/game.ts";
+import { FUSE_SEGMENTS } from "../../config/game.ts";
 import type { DuelState } from "../../game/duel.ts";
 import { comboLost } from "../../game/minigames/listening/danceOff.ts";
 import { comboStep } from "./comboPitch.ts";
@@ -16,15 +16,18 @@ export interface ArcadeSoundView extends SoundView {
   combo: number;
   /** The run of right answers the last miss ended; 0 after a right one. */
   comboLost: number;
-  /** Beats left of the round's 16 (Dance-off's fuse). */
-  beatsLeft: number;
 }
+
+/** Which sounds a duel plays as what it shows changes: a duel's, or an arcade game's own. */
+export type DuelSoundPicker = (
+  prev: ArcadeSoundView | null,
+  next: ArcadeSoundView,
+) => SoundName[];
 
 /** What an arcade duel's sounds follow, given its fuse now. */
 export function arcadeSoundView(
   state: DuelState,
   fuseLit: number,
-  beatsLeft: number,
 ): ArcadeSoundView {
   return {
     phase: state.phase,
@@ -35,12 +38,8 @@ export function arcadeSoundView(
     result: soloResult(state),
     combo: state.combo,
     comboLost: comboLost(state.rounds),
-    beatsLeft,
   };
 }
-
-/** Dance-off ticks on each of the round's last beats: the same last quarter as the fuse's ticks. */
-const TICK_BEATS = (DANCE_OFF.roundBeats * FUSE_TICK_FROM) / FUSE_SEGMENTS;
 
 /** A combo this long or longer lost scratches the record: the one COMBO ×n showed. */
 const SCRATCH_FROM = 2;
@@ -52,8 +51,8 @@ const resolved = (prev: ArcadeSoundView, next: ArcadeSoundView) =>
 /**
  * Dance-off's sounds now that it shows `next` instead of `prev`: a duel's,
  * with the right answer's coin up the combo, the record scratch as a miss
- * ends a combo of two or more, and the fuse's ticks on each of the last four
- * beats rather than its segments, so they land with the drums. A first view
+ * ends a combo of two or more, and no fuse ticks: they would fight the drum
+ * loop, so the last pips flash red instead (`pipsWarn`). A first view
  * (`prev` null) plays nothing.
  */
 export function danceOffSounds(
@@ -73,15 +72,6 @@ export function danceOffSounds(
     sounds.push("scratch");
   }
 
-  if (
-    next.phase === "playing" &&
-    next.beatsLeft < prev.beatsLeft &&
-    next.beatsLeft >= 1 &&
-    next.beatsLeft <= TICK_BEATS
-  ) {
-    sounds.push("tick");
-  }
-
   return sounds;
 }
 
@@ -93,7 +83,7 @@ const STAMPED: Partial<Record<SoundName, SoundName>> = {
 
 /**
  * Ticket office's sounds now that it shows `next` instead of `prev`: a
- * duel's, with PAID stamped before the combo's coin, VOID stamped before the
+ * duel's, with PAID (a comeback's too) stamped before the combo's coin, VOID stamped before the
  * heart breaks, RUSH HOUR's station chime in place of the stage sound, and a
  * ding as the next traveller steps up (the first is at the window as the
  * shutter goes up, on GO). A first view (`prev` null) plays nothing.
@@ -106,8 +96,11 @@ export function ticketOfficeSounds(
     return [];
   }
 
+  // Every right answer prints PAID, a comeback's too.
   const sounds = duelSounds(prev, next).map((s) =>
-    s === "right" ? comboStep(PAID_STEPS, next.combo) : (STAMPED[s] ?? s),
+    s === "right" || s === "comeback"
+      ? comboStep(PAID_STEPS, next.combo)
+      : (STAMPED[s] ?? s),
   );
 
   if (prev.phase === "resolving" && next.phase === "playing") {

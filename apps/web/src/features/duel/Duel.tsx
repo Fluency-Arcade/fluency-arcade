@@ -76,7 +76,7 @@ export function Duel({
 
   const played = useArcadeOptions(minigame.id, pack);
   const opts: MinigameOptions = { direction, difficulty, mix, ...played };
-  const { state, fuseLit, beatsLeft, settled, start, submit, spoken } = useDuel(
+  const { state, fuseLit, settled, start, submit, spoken } = useDuel(
     pack,
     minigame,
     opts,
@@ -86,7 +86,7 @@ export function Duel({
 
   const tip = useKeyboardTip(minigame, state.round.answerLang, start);
 
-  useSoloDuelSounds(state, fuseLit, beatsLeft, minigame.arcade?.sounds);
+  useSoloDuelSounds(state, fuseLit, minigame.arcade?.sounds);
   // Game over's tip is read while the last answer's band plays.
   const lastBand = state.phase === "resolving" && state.outcome?.gameOver;
 

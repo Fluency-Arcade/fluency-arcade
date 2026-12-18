@@ -108,6 +108,7 @@ function ReadyControls({ state }: { state: DuelState }) {
 /** One round on the floor: Boom calls the word (REPLAY and SLOWER call it again), the note hops, the outcome shows. Mounted once per round. */
 function DanceRound({
   state,
+  fuseLit,
   onSpoken,
   onCalling,
   answerBy,
@@ -138,7 +139,7 @@ function DanceRound({
 
   return (
     <>
-      <DanceScene state={state} calling={speaking} />
+      <DanceScene state={state} calling={speaking} fuseLit={fuseLit} />
       <ListeningReplay
         prompt={round.prompt}
         speaking={speaking}

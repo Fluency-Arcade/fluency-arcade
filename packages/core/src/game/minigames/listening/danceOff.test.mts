@@ -7,13 +7,19 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import {
+  DANCE_OFF,
+  FUSE_SEGMENTS,
+  FUSE_TICK_FROM,
+} from "../../../config/game.ts";
 import type { PlayedRound, Reason } from "../../types.ts";
 import {
   beatLoopRate,
-  beatsLeftAt,
   beatsPerMinute,
   bestCombo,
   comboLost,
+  pipsWarn,
+  WARNING_PIPS,
 } from "./danceOff.ts";
 
 const played = (reasons: Reason[]): PlayedRound[] =>
@@ -81,17 +87,17 @@ describe("comboLost", () => {
   });
 });
 
-describe("beatsLeftAt", () => {
-  it("counts the round's 16 beats down as its fuse runs", () => {
-    assert.equal(beatsLeftAt(16_000, 16_000), 16);
-    assert.equal(beatsLeftAt(15_999, 16_000), 16);
-    assert.equal(beatsLeftAt(4_000, 16_000), 4);
-    assert.equal(beatsLeftAt(3_999, 16_000), 4);
-    assert.equal(beatsLeftAt(1, 16_000), 1);
+describe("pipsWarn", () => {
+  it("flashes the last pips in the fuse's last quarter, where a fuse would tick", () => {
+    assert.equal(pipsWarn(FUSE_TICK_FROM + 1), false);
+    assert.equal(pipsWarn(FUSE_TICK_FROM), true);
+    assert.equal(pipsWarn(1), true);
   });
 
-  it("is none once the time is up", () => {
-    assert.equal(beatsLeftAt(0, 16_000), 0);
-    assert.equal(beatsLeftAt(-50, 16_000), 0);
+  it("is the last two pips, the last four of the round's 16 beats", () => {
+    assert.equal(
+      (WARNING_PIPS / DANCE_OFF.lanePips) * DANCE_OFF.roundBeats,
+      (FUSE_TICK_FROM / FUSE_SEGMENTS) * DANCE_OFF.roundBeats,
+    );
   });
 });

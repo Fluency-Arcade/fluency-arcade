@@ -1,6 +1,5 @@
 import {
   boardFuseMs,
-  DANCE_OFF,
   FUSE_SEGMENTS,
   RULES,
 } from "@fluency-arcade/core/config/game";
@@ -9,7 +8,6 @@ import {
   clockFor,
 } from "@fluency-arcade/core/game/boardClock";
 import type { DuelAction, DuelState } from "@fluency-arcade/core/game/duel";
-import { beatsLeftAt } from "@fluency-arcade/core/game/minigames/listening/danceOff";
 import { fuseLitAt, holdMs } from "@fluency-arcade/core/game/roundClock";
 import {
   type Dispatch,
@@ -37,8 +35,6 @@ export function useRoundClock({
   advance: () => void;
 }) {
   const [fuseLit, setFuseLit] = useState(FUSE_SEGMENTS);
-  // Dance-off's beat: its fuse as the round's 16 beats, for its ticks.
-  const [beatsLeft, setBeatsLeft] = useState<number>(DANCE_OFF.roundBeats);
 
   // A Matching pairs board has one fuse, started when the board is dealt. Each pair
   // made moves on to a new round, so the deadline outlives the round.
@@ -70,10 +66,7 @@ export function useRoundClock({
     }
 
     const id = window.setInterval(() => {
-      const left = deadline - performance.now();
-      const lit = fuseLitAt(left, total);
-
-      setBeatsLeft(beatsLeftAt(left, total));
+      const lit = fuseLitAt(deadline - performance.now(), total);
 
       if (lit === 0) {
         window.clearInterval(id);
@@ -124,7 +117,6 @@ export function useRoundClock({
           dispatch({ type: "gameOver" });
         } else {
           setFuseLit(FUSE_SEGMENTS);
-          setBeatsLeft(DANCE_OFF.roundBeats);
           advanceFromEffect();
         }
       },
@@ -148,7 +140,6 @@ export function useRoundClock({
           dispatch({ type: "tick" });
         } else {
           setFuseLit(FUSE_SEGMENTS);
-          setBeatsLeft(DANCE_OFF.roundBeats);
           boardClockRef.current = null;
           beginFromEffect();
         }
@@ -159,5 +150,5 @@ export function useRoundClock({
     return () => window.clearTimeout(t);
   }, [phase, count, dispatch]);
 
-  return { fuseLit, beatsLeft };
+  return fuseLit;
 }

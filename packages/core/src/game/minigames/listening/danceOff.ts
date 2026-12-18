@@ -2,7 +2,7 @@
  * Dance-off's beat (#827): Listening's fuse played as 16 beats, so a stage's
  * shorter fuse is a faster beat. Pure, so the duel's rules stay Listening's.
  */
-import { DANCE_OFF } from "../../../config/game.ts";
+import { DANCE_OFF, FUSE_TICK_FROM } from "../../../config/game.ts";
 import type { PlayedRound } from "../../types.ts";
 
 const MS_PER_MINUTE = 60_000;
@@ -19,9 +19,15 @@ export const beatsPerMinute = (fuseMs: number): number =>
 export const beatLoopRate = (fuseMs: number): number =>
   exactBpm(fuseMs) / DANCE_OFF.loopBpm;
 
-/** The beats left of a round's 16 with `leftMs` of its `totalMs` fuse to go; none once the time is up. */
-export const beatsLeftAt = (leftMs: number, totalMs: number): number =>
-  Math.max(0, Math.ceil((leftMs / totalMs) * DANCE_OFF.roundBeats));
+/** How many pips by Stik flash red in the fuse's last quarter (#942): the last four beats. */
+export const WARNING_PIPS = 2;
+
+/**
+ * Whether the last pips flash red with `fuseLit` fuse segments left: its last
+ * quarter, where another game's fuse ticks. Dance-off has no ticks, as they
+ * would fight the drum loop.
+ */
+export const pipsWarn = (fuseLit: number): boolean => fuseLit <= FUSE_TICK_FROM;
 
 /** The longest run of right answers in a duel: game over's BEST COMBO. */
 export function bestCombo(rounds: readonly PlayedRound[]): number {
