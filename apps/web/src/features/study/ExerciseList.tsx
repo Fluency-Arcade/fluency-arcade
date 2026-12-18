@@ -2,8 +2,11 @@
 
 import { PRACTICE_MIN_MISSED } from "@fluency-arcade/core/config/game";
 import {
+  type DeckWords,
   exerciseOpen,
-  STUDY_EXERCISES,
+  exerciseWords,
+  isSentenceDrill,
+  shownExercises,
   type StudyExercise,
 } from "@fluency-arcade/core/features/study/studyExercises";
 import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
@@ -25,18 +28,19 @@ import s from "./study.module.css";
  * light dismiss, Escape and arrow keys. Picking one sets the deck's
  * exercise; a click also closes the list (arrow keys move through it, and
  * Escape closes it). A drill the deck has too few words for is disabled
- * with the reason. `open` shows it at once (from the Wordbook).
+ * with the reason; a sentence drill the pack has no content for is left
+ * out. `open` shows it at once (from the Wordbook).
  */
 export function ExerciseList({
   id,
   set,
-  words,
+  deck,
   played,
   open,
 }: {
   id: string;
   set: StudySet;
-  words: number | null;
+  deck: DeckWords | null;
   played: StudyExercise;
   open: boolean;
 }) {
@@ -70,12 +74,12 @@ export function ExerciseList({
       }}
     >
       <div role="radiogroup" aria-label={t("study.chooseExercise")}>
-        {STUDY_EXERCISES.map((exercise) => (
+        {shownExercises(deck).map((exercise) => (
           <ExerciseRow
             key={exercise}
             exercise={exercise}
             group={id}
-            words={words}
+            words={exerciseWords(exercise, deck)}
             checked={exercise === played}
             onPick={() => deckExercise[set].set(exercise)}
             onClose={() => list.current?.hidePopover()}
@@ -120,11 +124,16 @@ function ExerciseRow({
         aria-label={
           on
             ? undefined
-            : t("study.exerciseOffAria", {
-                exercise: name,
-                n: words ?? 0,
-                need: PRACTICE_MIN_MISSED,
-              })
+            : t(
+                isSentenceDrill(exercise)
+                  ? "study.exerciseOffSentencesAria"
+                  : "study.exerciseOffAria",
+                {
+                  exercise: name,
+                  n: words ?? 0,
+                  need: PRACTICE_MIN_MISSED,
+                },
+              )
         }
         onChange={onPick}
         onClick={(e) => {

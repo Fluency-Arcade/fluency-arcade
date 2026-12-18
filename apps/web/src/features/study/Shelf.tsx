@@ -126,6 +126,7 @@ function ShelfDecks({
         <>
           <DueDeck
             deck={shelf?.due[direction] ?? null}
+            sentences={shelf?.dueSentences[direction] ?? null}
             answerMs={shelf?.answerMs ?? null}
             dealing={dealing}
             listOpen={dueOpen}
@@ -133,6 +134,7 @@ function ShelfDecks({
           />
           <NewDeck
             counts={shelf?.newWords ?? null}
+            sentences={shelf?.newSentences ?? null}
             first={shelf ? shelf.due[direction].due.length === 0 : false}
             dealing={dealing}
             onStudy={(exercise) => onStudy("new", exercise)}

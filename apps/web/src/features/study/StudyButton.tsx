@@ -1,6 +1,8 @@
 "use client";
 
 import {
+  type DeckWords,
+  exerciseWords,
   playedExercise,
   type StudyExercise,
 } from "@fluency-arcade/core/features/study/studyExercises";
@@ -28,13 +30,14 @@ const ANCHORS: Record<StudySet, string | undefined> = {
  * A deck's STUDY with its exercise list beside it (board Ex67CShelfDesk):
  * the exercise it plays, its glyph and STUDY N, and the ▾ that opens the
  * list. It plays the deck's remembered exercise, or Flashcards while that
- * drill has too few words (`words`, the session's size; null when the
- * shelf didn't load). An `off` deck has nothing to study: both parts are
+ * drill has too few words (`deck`, the session's size as each exercise;
+ * null when the shelf didn't load), and STUDY N counts the words that
+ * exercise deals. An `off` deck has nothing to study: both parts are
  * disabled, and `offLabel` says why.
  */
 export function StudyButton({
   set,
-  words,
+  deck,
   primary,
   off,
   offLabel,
@@ -43,7 +46,7 @@ export function StudyButton({
   onStudy,
 }: {
   set: StudySet;
-  words: number | null;
+  deck: DeckWords | null;
   primary: boolean;
   off: boolean;
   offLabel?: string;
@@ -54,7 +57,8 @@ export function StudyButton({
 }) {
   const t = useTranslations();
   const listId = useId();
-  const played = playedExercise(deckExercise[set].useValue(), words);
+  const played = playedExercise(deckExercise[set].useValue(), deck);
+  const words = exerciseWords(played, deck);
   const study =
     words !== null && words > 0
       ? t("study.studyCount", { n: words })
@@ -93,7 +97,7 @@ export function StudyButton({
         <ExerciseList
           id={listId}
           set={set}
-          words={words}
+          deck={deck}
           played={played}
           open={listOpen}
         />

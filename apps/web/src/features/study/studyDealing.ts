@@ -1,3 +1,7 @@
+import type {
+  DeckWords,
+  StudyExercise,
+} from "@fluency-arcade/core/features/study/studyExercises";
 import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
 import type { Difficulty, Direction } from "@fluency-arcade/core/game/types";
 import { loadPack } from "@fluency-arcade/core/packs/index";
@@ -12,12 +16,12 @@ import type { StudyCard } from "./server/studyDeal";
  * The deck a link opens study mode on, in the shelf's third place: a story
  * mode scene's (its STUDY step, `?scene=`) or a game over's missed items
  * (STUDY MISSED, `?missed=`, #925). `name` is the set's name, `words` how
- * many it deals, and `href` the address that opens it, where a drill's
- * BACK returns.
+ * many it deals as each exercise, and `href` the address that opens it,
+ * where a drill's BACK returns.
  */
 export type LinkedSet = {
   name: string;
-  words: number;
+  words: DeckWords;
   href: `/study?${string}`;
 } & (
   { set: "scene"; id: string } | { set: "missed"; itemIds: readonly string[] }
@@ -45,6 +49,7 @@ export async function dealOrOffline(
   difficulty: Difficulty,
   /** The linked deck, when `set` is its set. */
   linked: LinkedSet | null,
+  exercise: StudyExercise,
 ): Promise<StudyRun | undefined> {
   try {
     await duelsSent();
@@ -55,6 +60,7 @@ export async function dealOrOffline(
         set,
         direction,
         difficulty,
+        exercise,
         ...(linked?.set === "scene" && { sceneId: linked.id }),
         ...(linked?.set === "missed" && { missedIds: linked.itemIds }),
       }),

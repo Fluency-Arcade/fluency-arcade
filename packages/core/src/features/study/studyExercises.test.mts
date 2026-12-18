@@ -1,6 +1,7 @@
 /**
  * Unit tests for study exercises (#786): a study deck dealt into a drill's
- * practice duel, and Flashcards when a drill has too few words.
+ * practice duel, and Flashcards when a drill has too few words; Gap Guard
+ * and Sentence building (#882) dealt from the deck's words with a sentence.
  *
  *   pnpm test
  */
@@ -8,7 +9,15 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import type { LanguagePack } from "../../packs/types.ts";
-import { drillPractice, playedExercise } from "./studyExercises.ts";
+import {
+  deckWords,
+  drillPractice,
+  exerciseDeal,
+  playedExercise,
+  sentenceCounts,
+  shownExercises,
+  STUDY_EXERCISES,
+} from "./studyExercises.ts";
 
 const word = (id: string, retired = false) => ({
   id,
@@ -24,6 +33,28 @@ const pack = {
     .map((id) => word(id))
     .concat(word("r", true)),
   gaps: [{ id: "g1", tests: "a", tier: 1 }],
+  grammar: [],
+  phrases: [],
+} as unknown as LanguagePack;
+
+/** A gap sentence of `words` words testing `tests`. */
+const gap = (tests: string, words = 4) => ({
+  id: `g-${tests}`,
+  tests,
+  tier: 1,
+  sentence: `${Array.from({ length: words - 1 }, () => "w").join(" ")} ___`,
+  answer: `t-${tests}`,
+  translation: "t",
+  options: [`t-${tests}`],
+});
+/**
+ * Words a to e have a gap sentence Sentence building can build; f's is too
+ * long to build, so only Gap Guard asks it; g and h have none.
+ */
+const sentencePack = {
+  ...pack,
+  words: ["a", "b", "c", "d", "e", "f", "g", "h"].map((id) => word(id)),
+  gaps: [gap("a"), gap("b"), gap("c"), gap("d"), gap("e"), gap("f", 12)],
   grammar: [],
   phrases: [],
 } as unknown as LanguagePack;
@@ -70,16 +101,130 @@ describe("drillPractice", () => {
   });
 });
 
+const deck = (words: number, gaps?: number, sentences?: number) => ({
+  words,
+  sentences: {
+    ...(gaps !== undefined && { "gap-guard": gaps }),
+    ...(sentences !== undefined && { "sentence-building": sentences }),
+  },
+});
+
+describe("drillPractice for the sentence drills", () => {
+  it("hands Gap Guard the dealt words it has a gap sentence for", () => {
+    assert.deepEqual(
+      drillPractice(
+        "gap-guard",
+        sentencePack,
+        ["g", "a", "b", "c", "d", "f"],
+        "toBase",
+      ),
+      { kind: "gap-guard", itemIds: ["a", "b", "c", "d", "f"] },
+    );
+  });
+
+  it("falls back to Flashcards under 5 sentences Sentence building can build", () => {
+    assert.equal(
+      drillPractice(
+        "sentence-building",
+        sentencePack,
+        ["a", "b", "c", "d", "f"],
+        "toTarget",
+      ),
+      null,
+    );
+  });
+});
+
+describe("exerciseDeal", () => {
+  it("keeps a sentence drill's words before cutting to the session's size", () => {
+    assert.deepEqual(
+      exerciseDeal("gap-guard", sentencePack, ["g", "a", "h", "b", "c"], 2),
+      ["a", "b"],
+    );
+  });
+
+  it("leaves out a sentence Sentence building can't build", () => {
+    assert.deepEqual(
+      exerciseDeal("sentence-building", sentencePack, ["f", "a", "g"]),
+      ["a"],
+    );
+  });
+
+  it("deals Flashcards and the word drills as dealt", () => {
+    assert.deepEqual(
+      exerciseDeal("flashcards", sentencePack, ["g", "a", "h"], 2),
+      ["g", "a"],
+    );
+    assert.deepEqual(
+      exerciseDeal("word-strike", sentencePack, ["g", "a", "h"]),
+      ["g", "a", "h"],
+    );
+  });
+});
+
+describe("sentenceCounts", () => {
+  it("counts the words each sentence drill can ask", () => {
+    assert.deepEqual(sentenceCounts(sentencePack, ["a", "f", "g"]), {
+      "gap-guard": 2,
+      "sentence-building": 1,
+    });
+  });
+
+  it("leaves out a drill the pack has nothing for", () => {
+    assert.deepEqual(
+      sentenceCounts({ ...sentencePack, gaps: [] }, ["a", "f"]),
+      {},
+    );
+  });
+});
+
+describe("deckWords", () => {
+  it("cuts every count to the session's size", () => {
+    assert.deepEqual(
+      deckWords(30, { "gap-guard": 25, "sentence-building": 7 }, 20),
+      deck(20, 20, 7),
+    );
+  });
+});
+
+describe("shownExercises", () => {
+  it("lists every exercise while the deck isn't known", () => {
+    assert.deepEqual(shownExercises(null), STUDY_EXERCISES);
+  });
+
+  it("leaves out a sentence drill the pack has nothing for", () => {
+    assert.deepEqual(shownExercises(deck(9, 3)), [
+      "flashcards",
+      "word-strike",
+      "multiple-choice",
+      "matching-pairs",
+      "gap-guard",
+    ]);
+  });
+});
+
 describe("playedExercise", () => {
   it("is the deck's chosen drill when it deals 5 words or more", () => {
-    assert.equal(playedExercise("word-strike", 5), "word-strike");
+    assert.equal(playedExercise("word-strike", deck(5)), "word-strike");
   });
 
   it("is Flashcards while the deck deals fewer than 5", () => {
-    assert.equal(playedExercise("matching-pairs", 4), "flashcards");
+    assert.equal(playedExercise("matching-pairs", deck(4)), "flashcards");
   });
 
   it("keeps the chosen drill while the deck's size isn't known", () => {
     assert.equal(playedExercise("multiple-choice", null), "multiple-choice");
+  });
+
+  it("goes by a sentence drill's own count, not the deck's", () => {
+    assert.equal(playedExercise("gap-guard", deck(20, 4, 9)), "flashcards");
+    assert.equal(
+      playedExercise("sentence-building", deck(3, 4, 5)),
+      "sentence-building",
+    );
+  });
+
+  it("is Flashcards for a sentence drill the pack has nothing for", () => {
+    assert.equal(playedExercise("gap-guard", deck(20)), "flashcards");
   });
 });

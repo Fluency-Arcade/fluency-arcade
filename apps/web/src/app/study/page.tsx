@@ -1,7 +1,12 @@
 import { sceneWordIds } from "@fluency-arcade/core/features/story/scenes";
+import {
+  deckWords,
+  sentenceCounts,
+} from "@fluency-arcade/core/features/study/studyExercises";
 import { missedStudyIds } from "@fluency-arcade/core/features/study/studySets";
 import { modeName } from "@fluency-arcade/core/game/modeName";
 import { loadPack, loadScenes } from "@fluency-arcade/core/packs/index";
+import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
@@ -93,24 +98,32 @@ async function linkedSet(
           set: "missed",
           itemIds,
           name: t("study.missedIn", { game }),
-          words: itemIds.length,
+          words: wordsOf(pack, itemIds),
           href: studyMissedHref(itemIds, missed.from),
         }
       : null;
   }
 
-  const scene = (await loadScenes(packId)).find((s) => s.id === params.scene);
+  const [scenes, pack] = await Promise.all([
+    loadScenes(packId),
+    loadPack(packId),
+  ]);
+  const scene = scenes.find((s) => s.id === params.scene);
 
   return scene
     ? {
         set: "scene",
         id: scene.id,
         name: scene.name,
-        words: sceneWordIds(scene).length,
+        words: wordsOf(pack, sceneWordIds(scene)),
         href: `/study?scene=${scene.id}`,
       }
     : null;
 }
+
+/** A linked deck's counts: it deals all its words, as every exercise. */
+const wordsOf = (pack: LanguagePack, itemIds: readonly string[]) =>
+  deckWords(itemIds.length, sentenceCounts(pack, itemIds), Infinity);
 
 async function readShelf(packId: string) {
   try {
