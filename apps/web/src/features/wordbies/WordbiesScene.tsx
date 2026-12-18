@@ -9,6 +9,7 @@ import {
 } from "@fluency-arcade/core/features/wordbies/wordbies";
 import { inDanger } from "@fluency-arcade/core/features/wordbies/wordbiesDanger";
 import {
+  heldTag,
   hintLetters,
   knockoutPoints,
   maskedAnswer,
@@ -83,16 +84,18 @@ function hintAt(wordbie: Wordbie, at: number): string | null {
   return shown > 0 ? maskedAnswer(wordbie.round.reveal.text, shown) : null;
 }
 
-/** A Wordbie just knocked out, held where it stood: its answer on a teal tag, its points (+0 once letters showed), and its knockout frames. */
-function Knockout({ fallen: { wordbie, at } }: { fallen: Fallen }) {
+/** A Wordbie just knocked out, held where it stood: its answer on a teal tag, its points (+0 once letters showed; none when a wrong pick cleared it), and its knockout frames. */
+function Knockout({ fallen: { wordbie, at, wrong } }: { fallen: Fallen }) {
   return (
     <li
       className={`${w.walker} ${w.fallen}`}
       style={heldStyle(wordbie, at)}
       aria-hidden="true"
     >
-      <LangSpan t={wordbie.round.reveal} className={`${w.tag} ${w.tagHit}`} />
-      <span className={w.plusOne}>+{knockoutPoints(wordbie, at)}</span>
+      <LangSpan t={heldTag(wordbie)} className={`${w.tag} ${w.tagHit}`} />
+      {!wrong && (
+        <span className={w.plusOne}>+{knockoutPoints(wordbie, at)}</span>
+      )}
       <span className={`${w.wordbie} ${w.knockout}`} />
     </li>
   );
@@ -111,7 +114,7 @@ function Miss({ reached: { wordbie, at } }: { reached: Reached }) {
       style={style}
       aria-hidden="true"
     >
-      <LangSpan t={wordbie.round.reveal} className={`${w.tag} ${w.tagMiss}`} />
+      <LangSpan t={heldTag(wordbie)} className={`${w.tag} ${w.tagMiss}`} />
       <span className={w.wordbie} aria-hidden="true" />
     </li>
   );

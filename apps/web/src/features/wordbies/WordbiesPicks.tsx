@@ -2,7 +2,7 @@
 
 import type { WordbiesState } from "@fluency-arcade/core/features/wordbies/wordbies";
 import {
-  pickedWordbie,
+  picksFor,
   struckAnswer,
 } from "@fluency-arcade/core/features/wordbies/wordbiesMatch";
 import type { AnswerBy, AnswerLang } from "@fluency-arcade/core/game/types";
@@ -51,9 +51,9 @@ export function WordbiesAnswer({
 /**
  * PICK under the scene (#839): four answers for the Wordbie closest to
  * Stik, picked by tap or keys 1 to 4, and the next one's once it is gone.
- * A wrong pick shakes the row and locks it for the stun, struck on red with
- * LOCKED beside it, as a wrong typed answer does; no right one is shown, as
- * a wrong answer aims at no Wordbie (round 68).
+ * A wrong pick costs a heart and clears its Wordbie (#977); its four stay
+ * for the stun, the pick struck on red with LOCKED beside it and the row
+ * shaking, as a wrong typed answer does, and no right one is shown.
  */
 function WordbiesPicks({
   state,
@@ -70,7 +70,7 @@ function WordbiesPicks({
   const rowRef = useRef<HTMLDivElement>(null);
   const buttonRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const { phase, wrongKey } = state;
-  const front = pickedWordbie(state.walking);
+  const front = picksFor(state);
   const options = front?.round.options ?? BLANK;
   const live = phase === "playing" && front != null;
   const struck = struckAnswer(state);
