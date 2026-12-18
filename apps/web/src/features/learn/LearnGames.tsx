@@ -6,8 +6,8 @@ import { LearnGameSample } from "./LearnGameSample";
 
 import l from "./learn.module.css";
 
-/** Each card's colour, in turn (board A, Hero). */
-const CARD_TONES = [l.toneAccent, l.tonePlayer, l.toneRival];
+/** Each card's colour, in turn (board A, Hero); the ARCADE list's too. */
+export const CARD_TONES = [l.toneAccent, l.tonePlayer, l.toneRival];
 
 /** The learn page's minigame cards, each with a real item from the pack. */
 export async function LearnGames({ games }: { games: GameSample[] }) {

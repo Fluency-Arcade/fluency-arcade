@@ -6,12 +6,11 @@ import { getTranslations } from "next-intl/server";
 import { ARCADE_ART } from "@/features/arcade/arcadeArt";
 import { learnGamePath } from "@/features/learn/learnGamePage";
 
+import { CARD_TONES } from "./LearnGames";
+
 import a from "../arcade/arcade.module.css";
 import l from "./learn.module.css";
 import g from "./learnGame.module.css";
-
-/** Each link's colour, in turn, as the minigame cards above. */
-const CARD_TONES = [l.toneAccent, l.tonePlayer, l.toneRival];
 
 /** The language page's ARCADE list (#895): one link per game page, with its ARCADE card's art and line. */
 export async function LearnArcade({
