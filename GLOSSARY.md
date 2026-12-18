@@ -277,7 +277,7 @@ The hub's STUDY card: it opens study mode.
 _Avoid_: Study area, review area
 
 **Study mode**:
-The screen at `/study` (accounts only; a guest sees the sign-in ask): the deck shelf with a deck per study set, the direction switch (remembered in this browser) and a link to the Wordbook; then a flashcard session, where each card's prompt is on its front, a click, Space or Enter flips it to the target word, its meanings and its pack note, and the player gives a rating. A card rated AGAIN comes back after 3 others; the session ends once every card was rated without AGAIN, and is kept as a solo duel of `flashcards` (#764, ADR 0029). Each deck's STUDY can play another **study exercise** instead, chosen with the ▾ beside it (#786).
+The screen at `/study` (accounts only; a guest sees the sign-in ask): the deck shelf with a deck per study set, the direction switch (remembered in this browser) and a link to the Wordbook; then a flashcard session, where each card's prompt is on its front, a click, Space or Enter flips it to the target word, its meanings and its pack note, and the player gives a rating. A card rated AGAIN comes back after 3 others; the session ends once every card was rated without AGAIN, and is kept as a solo duel of `flashcards` (#764, ADR 0029). Each deck's STUDY can play another **study exercise** instead, chosen with the ▾ beside it (#786). The mobile app has it too, from its hub's STUDY card (#780): DUE, NEW WORDS and a scene's deck (opened from the scene's STUDY step or WORDS' NEXT: STUDY), flashcards only, with no guest state as the app has no guests.
 _Avoid_: Review mode, Anki mode
 
 **Study exercise**:
