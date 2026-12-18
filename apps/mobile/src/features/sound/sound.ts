@@ -11,24 +11,33 @@ import close from "../../../assets/sounds/close.wav";
 import comeback from "../../../assets/sounds/comeback.wav";
 import count from "../../../assets/sounds/count.wav";
 import dailyDone from "../../../assets/sounds/dailyDone.wav";
+import ding from "../../../assets/sounds/ding.wav";
 import go from "../../../assets/sounds/go.wav";
 import groan from "../../../assets/sounds/groan.wav";
 import heartBreak from "../../../assets/sounds/heartBreak.wav";
 import lose from "../../../assets/sounds/lose.wav";
 import miss from "../../../assets/sounds/miss.wav";
 import open from "../../../assets/sounds/open.wav";
+import paid from "../../../assets/sounds/paid.wav";
+import paidX2 from "../../../assets/sounds/paidX2.wav";
+import paidX3 from "../../../assets/sounds/paidX3.wav";
+import paidX4 from "../../../assets/sounds/paidX4.wav";
+import printTick from "../../../assets/sounds/printTick.wav";
 import right from "../../../assets/sounds/right.wav";
 import rightLate from "../../../assets/sounds/rightLate.wav";
 import rightX2 from "../../../assets/sounds/rightX2.wav";
 import rightX3 from "../../../assets/sounds/rightX3.wav";
 import rightX4 from "../../../assets/sounds/rightX4.wav";
 import rumble from "../../../assets/sounds/rumble.wav";
+import rushHour from "../../../assets/sounds/rushHour.wav";
+import scratch from "../../../assets/sounds/scratch.wav";
 import slip from "../../../assets/sounds/slip.wav";
 import stageClear from "../../../assets/sounds/stageClear.wav";
 import steeper from "../../../assets/sounds/steeper.wav";
 import streak from "../../../assets/sounds/streak.wav";
 import tick from "../../../assets/sounds/tick.wav";
 import toggle from "../../../assets/sounds/toggle.wav";
+import voided from "../../../assets/sounds/voided.wav";
 import whoosh from "../../../assets/sounds/whoosh.wav";
 import win from "../../../assets/sounds/win.wav";
 import wordRight1 from "../../../assets/sounds/wordRight1.wav";
@@ -72,6 +81,15 @@ const FILES: Record<SoundName, number> = {
   steeper,
   rumble,
   caught,
+  scratch,
+  ding,
+  printTick,
+  paid,
+  paidX2,
+  paidX3,
+  paidX4,
+  voided,
+  rushHour,
   click,
   toggle,
   open,

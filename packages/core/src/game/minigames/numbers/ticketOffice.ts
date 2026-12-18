@@ -3,7 +3,7 @@
  * window. Which traveller comes to the hatch, who waits behind them and how
  * they look are view only; the rounds, scoring and stages are Numbers'.
  */
-import { FUSE_SEGMENTS } from "../../../config/game.ts";
+import { FUSE_SEGMENTS, FUSE_TICK_FROM } from "../../../config/game.ts";
 import { seededRandom } from "../../../lib/random.ts";
 import type { Outcome, Phase } from "../../types.ts";
 
@@ -70,12 +70,13 @@ export function queueAt(
 }
 
 /** A traveller's face, one frame row of their sprite sheet. */
-export type TravellerFace = "stand" | "talk" | "wait" | "cross" | "happy";
+export type TravellerFace =
+  "stand" | "talk" | "wait" | "tap" | "cross" | "happy";
 
 /**
  * The traveller's face: talking while the prompt is said, waiting once half
- * their patience (the fuse) has run down, happy when served and cross on a
- * miss.
+ * their patience (the fuse) has run down and tapping a foot in its last
+ * quarter, as the fuse ticks; happy when served and cross on a miss.
  */
 export function travellerFace({
   phase,
@@ -97,5 +98,13 @@ export function travellerFace({
     return "talk";
   }
 
-  return phase === "playing" && fuseLit <= FUSE_SEGMENTS / 2 ? "wait" : "stand";
+  if (phase !== "playing") {
+    return "stand";
+  }
+
+  if (fuseLit <= FUSE_TICK_FROM) {
+    return "tap";
+  }
+
+  return fuseLit <= FUSE_SEGMENTS / 2 ? "wait" : "stand";
 }

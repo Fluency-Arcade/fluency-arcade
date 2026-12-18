@@ -7,12 +7,19 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import {
+  DANCE_OFF,
+  FUSE_SEGMENTS,
+  FUSE_TICK_FROM,
+} from "../../../config/game.ts";
 import type { PlayedRound, Reason } from "../../types.ts";
 import {
   beatLoopRate,
   beatsPerMinute,
   bestCombo,
   comboLost,
+  pipsWarn,
+  WARNING_PIPS,
 } from "./danceOff.ts";
 
 const played = (reasons: Reason[]): PlayedRound[] =>
@@ -77,5 +84,20 @@ describe("comboLost", () => {
     assert.equal(comboLost(played(["correct", "correct"])), 0);
     assert.equal(comboLost(played(["wrong", "wrong"])), 0);
     assert.equal(comboLost([]), 0);
+  });
+});
+
+describe("pipsWarn", () => {
+  it("flashes the last pips in the fuse's last quarter, where a fuse would tick", () => {
+    assert.equal(pipsWarn(FUSE_TICK_FROM + 1), false);
+    assert.equal(pipsWarn(FUSE_TICK_FROM), true);
+    assert.equal(pipsWarn(1), true);
+  });
+
+  it("is the last two pips, the last four of the round's 16 beats", () => {
+    assert.equal(
+      (WARNING_PIPS / DANCE_OFF.lanePips) * DANCE_OFF.roundBeats,
+      (FUSE_TICK_FROM / FUSE_SEGMENTS) * DANCE_OFF.roundBeats,
+    );
   });
 });

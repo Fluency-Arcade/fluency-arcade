@@ -62,7 +62,7 @@ export function ChevronIcon() {
   );
 }
 
-/** Each study exercise's pixel glyph (board Ex67CMenuDesk). */
+/** Each study exercise's pixel glyph (board Ex67CMenuDesk; Gap Guard's and Sentence building's in the same style, #882). */
 const EXERCISE_GLYPHS: Record<StudyExercise, string> = {
   flashcards:
     "M2 0h6v1h-6zM2 1h1v1h-1zM7 1h1v1h-1zM0 2h6v1h-6zM7 2h1v1h-1zM0 3h1v1h-1zM5 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM2 4h2v1h-2zM5 4h3v1h-3zM0 5h1v1h-1zM5 5h1v1h-1zM0 6h6v1h-6z",
@@ -72,6 +72,12 @@ const EXERCISE_GLYPHS: Record<StudyExercise, string> = {
     "M0 0h3v1h-3zM5 0h3v1h-3zM0 1h1v1h-1zM2 1h1v1h-1zM5 1h3v1h-3zM0 2h3v1h-3zM5 2h3v1h-3zM0 4h3v1h-3zM5 4h3v1h-3zM0 5h1v1h-1zM2 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM0 6h3v1h-3zM5 6h3v1h-3z",
   "matching-pairs":
     "M0 0h2v1h-2zM6 0h2v1h-2zM0 1h2v1h-2zM6 1h2v1h-2zM2 2h1v1h-1zM5 2h1v1h-1zM3 3h2v1h-2zM2 4h1v1h-1zM5 4h1v1h-1zM0 5h2v1h-2zM6 5h2v1h-2zM0 6h2v1h-2zM6 6h2v1h-2z",
+  // A sentence's lines, the middle one with its missing piece.
+  "gap-guard":
+    "M0 0h3v1h-3zM4 0h4v1h-4zM0 2h2v1h-2zM3 2h4v1h-4zM3 3h1v1h-1zM6 3h1v1h-1zM0 4h2v1h-2zM3 4h4v1h-4zM0 6h4v1h-4zM5 6h3v1h-3z",
+  // A word tile lifted over the tiles already in place.
+  "sentence-building":
+    "M5 0h3v1h-3zM5 1h3v1h-3zM0 3h3v1h-3zM4 3h3v1h-3zM0 4h3v1h-3zM4 4h3v1h-3zM0 6h8v1h-8z",
 };
 
 export function ExerciseGlyph({ exercise }: { exercise: StudyExercise }) {

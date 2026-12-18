@@ -105,10 +105,7 @@ export function GameOverPanel({
             >
               {t("start")}
             </Button>
-            <StudyMissedLink
-              missed={missed}
-              className={`${styles.start} ${styles.studyMissed}`}
-            />
+            <StudyMissedLink missed={missed} className={styles.studyMissed} />
           </span>
         </div>
         {nudge}

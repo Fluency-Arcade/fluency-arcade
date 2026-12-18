@@ -5,6 +5,10 @@ import {
 } from "@fluency-arcade/core/config/game";
 import { sceneWordIds } from "@fluency-arcade/core/features/story/scenes";
 import {
+  exerciseDeal,
+  STUDY_EXERCISES,
+} from "@fluency-arcade/core/features/study/studyExercises";
+import {
   missedStudyIds,
   newWordIds,
   STUDY_SETS,
@@ -45,41 +49,45 @@ const dealSchema = z.strictObject({
   sceneId: z.string().max(64).optional(),
   /** MISSED's items, from a game over's STUDY MISSED. */
   missedIds: z.array(z.string().max(64)).max(STUDY.missedMax).optional(),
+  /** The exercise STUDY plays; Flashcards when left out. A sentence drill deals only the words it can ask (#882). */
+  exercise: z.enum(STUDY_EXERCISES).optional(),
 });
 
-/** The ids a study set deals, before the cards are made. */
+/** The ids a study set deals as its exercise, before the cards are made. */
 async function dealtIds(
   userId: string,
   deal: z.infer<typeof dealSchema>,
   rows: Awaited<ReturnType<typeof readAnswerRows>>,
 ): Promise<string[] | null> {
   const { packId, set, direction, difficulty, sceneId, missedIds } = deal;
+  const pack = await loadPack(packId);
+  const dealOf = (ids: readonly string[], size?: number) =>
+    exerciseDeal(deal.exercise ?? "flashcards", pack, ids, size);
 
   switch (set) {
     case "due":
-      return dueIdsOf(dueCards(rows, new Date()), [direction]).slice(
-        0,
+      return dealOf(
+        dueIdsOf(dueCards(rows, new Date()), [direction]),
         STUDY.dueSession,
       );
 
     case "new":
-      return shuffle(
-        newWordIds(
-          await loadPack(packId),
-          await readAnsweredIds(userId, packId),
-          difficulty,
+      return dealOf(
+        shuffle(
+          newWordIds(pack, await readAnsweredIds(userId, packId), difficulty),
         ),
-      ).slice(0, STUDY.newSession);
+        STUDY.newSession,
+      );
 
     case "scene": {
       const scene = (await loadScenes(packId)).find((x) => x.id === sceneId);
 
-      return scene ? shuffle(sceneWordIds(scene)) : null;
+      return scene ? dealOf(shuffle(sceneWordIds(scene))) : null;
     }
 
     case "missed":
       return missedIds
-        ? shuffle(missedStudyIds(await loadPack(packId), missedIds))
+        ? dealOf(shuffle(missedStudyIds(pack, missedIds)))
         : null;
 
     default: {
@@ -95,8 +103,9 @@ async function dealtIds(
  * the direction's prompt kind, most at risk first, up to `STUDY.dueSession`;
  * NEW WORDS deals `STUDY.newSession` never-answered words of the difficulty,
  * shuffled; SCENE deals all of a scene's words, and MISSED every missed
- * word it is handed that the pack has, shuffled. Null for a
- * request that doesn't read.
+ * word it is handed that the pack has, shuffled. Gap Guard and Sentence
+ * building deal the same way from the set's words they can ask (#882).
+ * Null for a request that doesn't read.
  */
 export async function readStudyDeal(
   userId: string,

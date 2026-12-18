@@ -1,3 +1,4 @@
+import { ticketOfficeSounds } from "@fluency-arcade/core/features/sound/arcadeDuelSounds";
 import {
   sampleNumberRound,
   startNumberDraw,
@@ -91,6 +92,11 @@ export const numbers: Minigame = {
       pick: opts.answerBy === "pick",
     }),
   PlayArea: TicketOffice,
-  arcade: { Result: TicketResult, review: ticketReview, hudCombo: true },
+  arcade: {
+    Result: TicketResult,
+    review: ticketReview,
+    hudCombo: true,
+    sounds: ticketOfficeSounds,
+  },
   HowTo: NumbersHowTo,
 };

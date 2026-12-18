@@ -39,7 +39,7 @@
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: calc(10px * var(--s));
+  gap: calc(14px * var(--s));
   align-items: center;
 }
 
@@ -52,6 +52,11 @@
   --btn-edge: var(--ink);
   --btn-hover-bg: var(--track);
   --btn-hover-edge: var(--ink);
+}
+
+/* STUDY MISSED beside BACK, at its height. */
+.studyMissed {
+  height: calc(40px * var(--s));
 }
 
 /* The scoreboard at the left, the streak card at the right; the card goes under it when the row is too narrow. */
@@ -472,6 +477,10 @@
     height: 48px;
     padding: 0 18px;
     font-size: 16px;
+  }
+
+  .studyMissed {
+    height: 48px;
   }
 
   .heading {

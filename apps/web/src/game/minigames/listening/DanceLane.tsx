@@ -1,5 +1,6 @@
 import { DANCE_OFF } from "@fluency-arcade/core/config/game";
 import type { DuelState } from "@fluency-arcade/core/game/duel";
+import { WARNING_PIPS } from "@fluency-arcade/core/game/minigames/listening/danceOff";
 import type { CSSProperties } from "react";
 
 import { DanceSprite } from "./DanceSprite";
@@ -29,9 +30,16 @@ const STEP_LANE = [PIP_OFF, NOTE, PIP_LIT, PIP_LIT];
  * moves on a pip every two beats and bounces on each beat, lighting the
  * pips behind it, and reaches Stik as the fuse runs out; all of it CSS
  * steps timed by the fuse (`--fuse`), so no timer of its own. A right answer
- * turns the lane teal; a miss leaves it lit, the note fallen by Stik.
+ * turns the lane teal; a miss leaves it lit, the note fallen by Stik. In
+ * the fuse's last quarter (`warn`) the last two pips flash red on the beat.
  */
-export function DanceLane({ state }: { state: DuelState }) {
+export function DanceLane({
+  state,
+  warn,
+}: {
+  state: DuelState;
+  warn: boolean;
+}) {
   const { phase, outcome, promptSpoken, fuseMs } = state;
   const running = phase === "playing" && promptSpoken;
   const result = phase === "resolving" ? outcome?.loser : undefined;
@@ -51,7 +59,7 @@ export function DanceLane({ state }: { state: DuelState }) {
       {Array.from({ length: DANCE_OFF.lanePips }, (_, i) => (
         <DanceSprite
           key={i}
-          sheet={`${d.beat} ${d.pip}`}
+          sheet={`${d.beat} ${d.pip} ${running && warn && i >= DANCE_OFF.lanePips - WARNING_PIPS ? d.warn : ""}`}
           x={FIRST_PIP.x - i * PIP_STEP}
           y={FIRST_PIP.y}
           pose={{ frame: pip }}

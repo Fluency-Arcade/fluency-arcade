@@ -1,3 +1,4 @@
+import type { DuelSoundPicker } from "@fluency-arcade/core/features/sound/arcadeDuelSounds";
 import type { DuelState } from "@fluency-arcade/core/game/duel";
 import type { AnimatingPair } from "@fluency-arcade/core/game/matchBoard";
 import type {
@@ -76,12 +77,14 @@ interface PlayAreaView {
    * picture, and the duel shows no name plate, stage bar or Stik on its bar.
    * `Result` is game over's line in place of the score; `review`, if any,
    * its list in place of the rounds lost (false when it has none);
-   * `hudCombo` puts the combo beside the score.
+   * `hudCombo` puts the combo beside the score; `sounds` picks its own
+   * sounds in place of a duel's (#942).
    */
   arcade?: {
     Result: ComponentType<ArcadeResultProps>;
     review?: (state: DuelState) => ReactNode;
     hudCombo?: boolean;
+    sounds?: DuelSoundPicker;
   };
   Controls?: never;
   PromptFrame?: never;
