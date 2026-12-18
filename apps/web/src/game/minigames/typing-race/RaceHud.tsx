@@ -58,8 +58,8 @@ export function RaceHud({
   );
 }
 
-/** The time survived as the HUD draws it, its pixel clock first; HOW TO PLAY shows it too. */
-export function RaceClock({ seconds }: { seconds: number }) {
+/** The time survived as the HUD draws it, its pixel clock first. */
+function RaceClock({ seconds }: { seconds: number }) {
   return (
     <>
       <ClockIcon />

@@ -57,7 +57,7 @@ export function RaceScreen({
   const { phase } = state;
   const avalanche = avalancheView(state, difficulty, now);
 
-  useRaceSounds(state);
+  useRaceSounds(state, avalanche.chase, now);
   useEscape(onMenu, { enabled: leavesOnEscape(phase) });
 
   return (

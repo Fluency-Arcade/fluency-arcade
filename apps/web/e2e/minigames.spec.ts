@@ -648,10 +648,14 @@ test("Avalanche run has no time limit: past 1:00 the slope keeps getting steeper
   ).toBeVisible();
 });
 
-test("Avalanche run: the slope gets steeper, and the first catch ends the run", async ({
+test("Avalanche run: the slope gets steeper, the lead meter empties, and the first catch ends the run", async ({
   page,
 }) => {
   const start = page.getByRole("button", { name: en.start });
+  const meter = (n: number) =>
+    page.getByRole("img", {
+      name: t("race.leadAria", { n, max: AVALANCHE.maxLead }),
+    });
   const beat = (text: string) =>
     page.getByRole("status").getByText(text, { exact: true });
   const text = page
@@ -679,6 +683,8 @@ test("Avalanche run: the slope gets steeper, and the first catch ends the run", 
   await page.clock.fastForward(RULES.countdownGoMs);
   await expect(text).toBeVisible();
   await expectHydrated(input);
+  // Stik sets off with his whole lead.
+  await expect(meter(AVALANCHE.maxLead)).toBeVisible();
   // At a guest's set pace, three words typed right halfway to the first
   // checkpoint keep Stik ahead of the wave until it, and no further.
   const first = AVALANCHE.checkpointEveryMs;
@@ -712,6 +718,7 @@ test("Avalanche run: the slope gets steeper, and the first catch ends the run", 
     (caughtAt ?? 0) - first + AVALANCHE.tumbleMs / 2,
   );
   await expect(page.getByText(en.race.caughtPop)).toBeVisible();
+  await expect(meter(0)).toBeVisible();
   await fastForwardTo(page, page.getByText(en.gameOver));
   await expect(
     page.getByRole("status").getByText(en.race.caught, { exact: true }),

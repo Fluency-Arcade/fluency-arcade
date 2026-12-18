@@ -1,15 +1,18 @@
 /**
  * Unit tests for the sound bank: every sound is well formed, each duel sound
  * ends before the duel moves on, so sounds never run into each other, and the
- * UI sounds stay shorter and quieter than every duel sound.
+ * UI sounds stay shorter and quieter than every duel sound. Avalanche run's
+ * sounds end before what they mark moves on, and its frequent ones stay short
+ * and quiet.
  *
  *   pnpm test
  */
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { FUSE, FUSE_SEGMENTS, RULES } from "../../config/game.ts";
+import { AVALANCHE, FUSE, FUSE_SEGMENTS, RULES } from "../../config/game.ts";
 import {
+  AVALANCHE_SOUND_NAMES,
   DUEL_SOUND_NAMES,
   fillNoise,
   SOUND_NAMES,
@@ -18,9 +21,11 @@ import {
   SOUNDS,
   UI_SOUND_NAMES,
   type UiSoundName,
+  WORD_RIGHT_STEPS,
 } from "./soundBank.ts";
 
-type DuelSoundName = Exclude<SoundName, UiSoundName>;
+type DuelSoundName = (typeof DUEL_SOUND_NAMES)[number];
+type AvalancheSoundName = (typeof AVALANCHE_SOUND_NAMES)[number];
 
 /** The pause after each duel sound's event: the sound must end inside it. */
 const LIMITS: Record<DuelSoundName, number> = {
@@ -35,6 +40,24 @@ const LIMITS: Record<DuelSoundName, number> = {
   win: 1_000,
   lose: 1_000,
   dailyDone: 1_000,
+};
+
+/** The next word at the fastest a player types, 200 WPM. */
+const NEXT_WORD_MS = 300;
+
+/** How long each of Avalanche run's sounds may last: until what it marks can come again. */
+const AVALANCHE_LIMITS: Record<AvalancheSoundName, number> = {
+  whoosh: RULES.countdownGoMs,
+  wordRight1: NEXT_WORD_MS,
+  wordRight2: NEXT_WORD_MS,
+  wordRight3: NEXT_WORD_MS,
+  wordRight4: NEXT_WORD_MS,
+  wordRight5: NEXT_WORD_MS,
+  slip: NEXT_WORD_MS,
+  streak: NEXT_WORD_MS,
+  steeper: AVALANCHE.checkpointEveryMs,
+  rumble: AVALANCHE.rumbleEveryMs,
+  caught: AVALANCHE.tumbleMs,
 };
 
 /** The longest each UI sound may last: one note, or a two-note blip. */
@@ -81,6 +104,35 @@ describe("SOUNDS", () => {
       assert.ok(soundLength(name) < LIMITS[name]);
     });
   }
+
+  for (const name of AVALANCHE_SOUND_NAMES) {
+    it(`${name} ends before what it marks comes again (${soundLength(name)} < ${AVALANCHE_LIMITS[name]} ms)`, () => {
+      assert.ok(soundLength(name) < AVALANCHE_LIMITS[name]);
+    });
+  }
+
+  for (const name of WORD_RIGHT_STEPS) {
+    it(`${name}, heard every word, is shorter and quieter than right`, () => {
+      assert.ok(soundLength(name) < soundLength("right"));
+      assert.ok(Math.max(...levels([name])) < Math.min(...levels(["right"])));
+    });
+  }
+
+  it("each step of a word's blip is higher than the one before", () => {
+    const pitch = (n: SoundName) => {
+      const v = SOUNDS[n].at(0);
+
+      return v && v.wave !== "noise" ? v.freq : 0;
+    };
+
+    const pitches = WORD_RIGHT_STEPS.map(pitch);
+
+    assert.equal(new Set(pitches).size, pitches.length);
+    assert.deepEqual(
+      pitches,
+      pitches.toSorted((a, b) => a - b),
+    );
+  });
 
   for (const name of UI_SOUND_NAMES) {
     it(`${name} lasts at most ${UI_LIMITS[name]} ms, shorter than every duel sound`, () => {

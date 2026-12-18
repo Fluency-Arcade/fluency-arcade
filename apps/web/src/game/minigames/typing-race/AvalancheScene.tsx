@@ -5,6 +5,8 @@ import type {
 import { useTranslations } from "next-intl";
 import type { CSSProperties } from "react";
 
+import { LeadMeter } from "./LeadMeter";
+
 import a from "./avalanche.module.css";
 
 /** The mountain's three parallax layers: sky, hills and the slope Stik rides. */
@@ -37,39 +39,72 @@ function Sled({ pose }: { pose: SledPose }) {
 /**
  * Avalanche run's scene band (board Av61A): the mountain scrolling as Stik
  * sledges, the snow wave behind him at the chase's gap, STEEPER! at a
- * checkpoint and CAUGHT! when the wave reaches him. `still` before GO.
+ * checkpoint and CAUGHT! when the wave reaches him. Over it (#940): the lead
+ * meter, a +1 for each word typed right, the streak chip, GO's snow puff, a
+ * shake and a red edge while the snow is close, and a white flash on CAUGHT!.
+ * `still` before GO.
  */
 export function AvalancheScene({
   chase,
   pose,
   steeper,
   popped,
+  pips,
+  danger,
+  word,
+  streak,
+  puff,
   still,
 }: {
   chase: Avalanche;
   pose: SledPose;
   steeper: number;
   popped: boolean;
+  pips: number;
+  danger: boolean;
+  word: { key: number; right: boolean } | null;
+  streak: number;
+  puff: boolean;
   still: boolean;
 }) {
   const t = useTranslations();
 
   const style = { "--lead": chase.lead } as CSSProperties;
+  const shake = popped ? a.caught : danger ? a.shaking : "";
 
   return (
     <div className={`${a.scene} ${still ? a.still : ""}`} style={style}>
-      <div className={a.art} aria-hidden="true">
+      <div className={`${a.art} ${shake}`} aria-hidden="true">
         <Mountain />
         {steeper > 0 && <span className={`${a.sprite} ${a.flag}`} />}
         <Wave surge={pose === "tumble"} />
         {pose === "cheer" && <span className={a.speed} />}
+        {puff && <span className={a.puff} />}
         <Sled pose={pose} />
+        {word?.right && (
+          <span key={word.key} className={a.plusOne}>
+            {t("race.plusOne")}
+          </span>
+        )}
+        {danger && <span className={a.edge} />}
+        {popped && <span className={a.flash} />}
       </div>
+      <LeadMeter
+        pips={pips}
+        danger={danger}
+        slipped={word?.right === false}
+        className={a.sceneMeter}
+      />
       <div role="status" className={a.calls}>
         {steeper > 0 && (
           <span className={a.band}>
             <b>{t("race.steeper")}</b>
             <span>{t("race.checkpoint", { n: steeper })}</span>
+          </span>
+        )}
+        {streak > 0 && (
+          <span key={streak} className={a.streak}>
+            {t("race.streak", { n: streak })}
           </span>
         )}
         {popped && <span className={a.pop}>{t("race.caughtPop")}</span>}
