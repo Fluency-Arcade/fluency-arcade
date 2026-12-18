@@ -19,7 +19,8 @@ const ICON_PX = 2;
  * boards Rd65AU*Phone): the difficulty chip, which a tap steps, SETTINGS,
  * which opens the game's other settings in a pop-up, and ? for HOW TO PLAY
  * (`steps` and `rules`). Nothing in the row changes size as the settings
- * change: the difficulty chip is as wide as its widest value.
+ * change: the difficulty chip is as wide as its widest value, with dots
+ * for where it sits.
  */
 export function ReadyChips({
   difficulty,
@@ -46,28 +47,7 @@ export function ReadyChips({
       accessibilityLabel={t("readyChips.label")}
       style={styles.chips}
     >
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={t("readyChips.chipAria", {
-          label: difficulty.label,
-          value: difficulty.names[difficulty.at] ?? "",
-        })}
-        onPress={press(difficulty.onStep)}
-        style={({ pressed }) => [styles.chip, pressed && styles.pressed]}
-      >
-        <PixelArt rows={CHIP_ICONS.bars} px={ICON_PX} color={colors.ink} />
-        {/* Every value laid in one column, only the chosen one with height: the chip keeps the widest's width. */}
-        <View>
-          {difficulty.names.map((name, i) => (
-            <Text
-              key={name}
-              style={[styles.value, i !== difficulty.at && styles.off]}
-            >
-              {name}
-            </Text>
-          ))}
-        </View>
-      </Pressable>
+      <Difficulty chip={difficulty} onPress={press(difficulty.onStep)} />
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={t("readyChips.settings")}
@@ -103,6 +83,55 @@ export function ReadyChips({
   );
 }
 
+/**
+ * The difficulty chip: every value in one column, only the chosen one with
+ * height, so the chip keeps the widest one's width, with dots for where it
+ * sits.
+ */
+function Difficulty({
+  chip,
+  onPress,
+}: {
+  chip: DifficultyChip;
+  onPress: () => void;
+}) {
+  const t = useTranslations();
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={t("readyChips.chipAria", {
+        label: chip.label,
+        value: chip.names[chip.at] ?? "",
+      })}
+      onPress={onPress}
+      style={({ pressed }) => [styles.chip, pressed && styles.pressed]}
+    >
+      <PixelArt rows={CHIP_ICONS.bars} px={ICON_PX} color={colors.ink} />
+      <View style={styles.values}>
+        <View>
+          {chip.names.map((name, i) => (
+            <Text
+              key={name}
+              style={[styles.value, i !== chip.at && styles.off]}
+            >
+              {name}
+            </Text>
+          ))}
+        </View>
+        <View style={styles.dots}>
+          {chip.names.map((name, i) => (
+            <View
+              key={name}
+              style={[styles.dot, i === chip.at && styles.dotOn]}
+            />
+          ))}
+        </View>
+      </View>
+    </Pressable>
+  );
+}
+
 const styles = StyleSheet.create({
   chips: { flexDirection: "row", justifyContent: "center", gap: 6 },
   chip: {
@@ -126,6 +155,10 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
     color: colors.ink,
   },
+  values: { gap: 4 },
+  dots: { flexDirection: "row", gap: 3 },
+  dot: { width: 5, height: 5, backgroundColor: colors.line },
+  dotOn: { backgroundColor: colors.ink },
   // A value not chosen: it keeps its width in the column but takes no height.
   off: { height: 0, opacity: 0 },
 });
