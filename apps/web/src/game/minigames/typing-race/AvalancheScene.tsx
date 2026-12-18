@@ -42,7 +42,8 @@ function Sled({ pose }: { pose: SledPose }) {
  * checkpoint and CAUGHT! when the wave reaches him. Over it (#940): the lead
  * meter, a +1 for each word typed right, the streak chip, GO's snow puff, a
  * shake and a red edge while the snow is close, and a white flash on CAUGHT!.
- * `still` before GO.
+ * `still` before GO, with no lead meter yet (#962); the meter sits over the
+ * scene, so nothing moves when it appears.
  */
 export function AvalancheScene({
   chase,
@@ -89,12 +90,14 @@ export function AvalancheScene({
         {danger && <span className={a.edge} />}
         {popped && <span className={a.flash} />}
       </div>
-      <LeadMeter
-        pips={pips}
-        danger={danger}
-        slipped={word?.right === false}
-        className={a.sceneMeter}
-      />
+      {!still && (
+        <LeadMeter
+          pips={pips}
+          danger={danger}
+          slipped={word?.right === false}
+          className={a.sceneMeter}
+        />
+      )}
       <div role="status" className={a.calls}>
         {steeper > 0 && (
           <span className={a.band}>
