@@ -46,8 +46,8 @@ export function ScriptStep({
         options={ANSWERS}
         value={answer}
         onValueChange={setAnswer}
-        className={l.whereTiles}
-        optionClassName={() => `${l.whereTile} ${l.scriptTile}`}
+        className={`${l.whereTiles} ${l.pairTiles}`}
+        optionClassName={() => l.whereTile}
         renderOption={(a) => (
           <ScriptTileContent answer={a} script={script} pack={pack} />
         )}

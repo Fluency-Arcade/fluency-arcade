@@ -102,18 +102,13 @@
 }
 
 /*
- * CAN YOU READ …?'s two tiles fill the box of WHERE ARE YOU?'s four (two
- * rows and the gap), so the first step is one size on every pack and
+ * CAN YOU READ …?'s two tiles, at the top of a box as tall as WHERE ARE
+ * YOU?'s two rows, so CONTINUE sits in the same place on every pack and
  * `/level`'s skeleton needn't know the pack (#790).
  */
-.scriptTile,
-.tilesSkeleton {
+.pairTiles {
+  align-content: start;
   height: calc((2 * 190px + 24px) * var(--s));
-}
-
-/* `/level`'s skeleton before the pack is known: one flat block in that box. */
-.tilesSkeleton {
-  grid-column: 1 / -1;
 }
 
 /* Tiles, not joined boxes: none overlaps the one before it. */
@@ -519,8 +514,7 @@
     padding: 14px;
   }
 
-  .scriptTile,
-  .tilesSkeleton {
+  .pairTiles {
     height: calc(2 * 176px + 14px);
   }
 

@@ -64,6 +64,10 @@ export function useLevelCheck(deck: LevelDeck, place: LevelPlace) {
   };
 
   const readScript = (answer: ScriptAnswer) => {
+    if (leaving) {
+      return;
+    }
+
     const where = SCRIPT_ANSWERS[answer];
 
     if (where === null) {

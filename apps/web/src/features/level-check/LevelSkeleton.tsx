@@ -29,8 +29,8 @@ const SCRIPT_TILES = Object.keys(SCRIPT_ANSWERS) as ScriptAnswer[];
  * `/level`'s fallback: the level check's bar and its first screen in their
  * real classes. Before the pack is known (`pack` null, the static shell) it
  * shows only what every pack's first step shares: the step text and heading
- * flat, and one flat block where the tiles go, which CAN YOU READ …? and
- * WHERE ARE YOU? fill alike. Once the pack is known it shows that step,
+ * flat, and two flat tiles in a box as tall as WHERE ARE YOU?'s two rows,
+ * which CAN YOU READ …? keeps too. Once the pack is known it shows that step,
  * CAN YOU READ …? with YES picked on a pack `askedScript` names (#790), else
  * WHERE ARE YOU? with A FEW BASICS.
  */
@@ -84,7 +84,7 @@ export async function LevelSkeleton({ pack }: { pack: PackShell | null }) {
   );
 }
 
-/** The first step's heading and tiles, or flat blocks while `pack` is null. */
+/** The first step's heading and tiles, or flat ones while `pack` is null. */
 async function FirstStep({ pack }: { pack: PackShell | null }) {
   const t = await getTranslations();
 
@@ -96,8 +96,9 @@ async function FirstStep({ pack }: { pack: PackShell | null }) {
         <h2 className={l.heading}>
           <Bar width={24} dim />
         </h2>
-        <div className={l.whereTiles}>
-          <span className={`${l.whereTile} ${l.tilesSkeleton}`} />
+        <div className={`${l.whereTiles} ${l.pairTiles}`}>
+          <span className={l.whereTile} />
+          <span className={l.whereTile} />
         </div>
       </>
     );
@@ -109,11 +110,11 @@ async function FirstStep({ pack }: { pack: PackShell | null }) {
         <h2 className={l.heading}>
           {t(`levelCheck.script.${script}.heading`)}
         </h2>
-        <div className={l.whereTiles}>
+        <div className={`${l.whereTiles} ${l.pairTiles}`}>
           {SCRIPT_TILES.map((a) => (
             <span
               key={a}
-              className={`${l.whereTile} ${l.scriptTile}`}
+              className={l.whereTile}
               data-state={a === FIRST_SCRIPT ? "on" : "off"}
             >
               <ScriptTileContent answer={a} script={script} pack={pack} />
