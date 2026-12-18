@@ -172,12 +172,6 @@
   align-items: center;
 }
 
-.settingLabel {
-  display: flex;
-  flex-direction: column;
-  gap: calc(4px * var(--s));
-}
-
 .settingName {
   display: flex;
   gap: calc(10px * var(--s));
@@ -186,16 +180,6 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: calc(2px * var(--s));
-}
-
-/* Why a value is greyed; the line is kept when empty so the pop-up never changes height. */
-.note {
-  min-height: 1.2em;
-  padding-left: calc(34px * var(--s));
-  font-family: var(--font-words);
-  font-size: calc(13px * var(--s));
-  color: var(--muted);
-  white-space: nowrap;
 }
 
 .settingValue {
@@ -244,7 +228,7 @@
   }
 }
 
-/* A phone (Rd65ASheetPhone): each label over its values, the note on its right, DONE across. */
+/* A phone (Rd65ASheetPhone): each label over its values, DONE across. */
 @media (width < 600px) {
   .settingsDialog {
     gap: 16px;
@@ -260,24 +244,10 @@
     gap: 6px;
   }
 
-  .settingLabel {
-    flex-direction: row;
-    gap: 8px;
-    align-items: baseline;
-    justify-content: space-between;
-  }
-
   .settingName {
     gap: 8px;
     font-size: 13px;
     letter-spacing: 1.5px;
-  }
-
-  .note {
-    min-height: 0;
-    padding: 0;
-    font-size: 12px;
-    text-align: right;
   }
 
   .settingValue {

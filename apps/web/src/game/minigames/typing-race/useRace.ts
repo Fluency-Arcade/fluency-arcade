@@ -24,7 +24,14 @@ import type {
 } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useQueryClient } from "@tanstack/react-query";
-import { useEffect, useEffectEvent, useReducer, useRef, useState } from "react";
+import {
+  useEffect,
+  useEffectEvent,
+  useLayoutEffect,
+  useReducer,
+  useRef,
+  useState,
+} from "react";
 
 import { getBest, recordBest } from "@/features/account/progress";
 import { usePrefetchGameOverReads } from "@/features/coach/usePrefetchGameOverReads";
@@ -109,7 +116,9 @@ export function useRace(
     });
   });
 
-  useEffect(() => {
+  // A layout effect sets each beat's timer in the commit that shows the beat,
+  // so no beat (GO above all) is on screen with its timer not yet set.
+  useLayoutEffect(() => {
     if (phase !== "countdown") {
       return;
     }

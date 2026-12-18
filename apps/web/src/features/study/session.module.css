@@ -89,20 +89,6 @@
   right: calc(18px * var(--s));
 }
 
-.hint {
-  position: absolute;
-  right: 0;
-  bottom: calc(18px * var(--s));
-  left: 0;
-  font-size: calc(12px * var(--s));
-  color: var(--muted);
-  letter-spacing: 2px;
-}
-
-.hintTouch {
-  display: none;
-}
-
 .prompt {
   font-family: var(--font-words);
   font-size: calc(104px * var(--s));
@@ -380,14 +366,6 @@
 
   .others {
     font-size: calc(19px * var(--s));
-  }
-
-  .hintDesk {
-    display: none;
-  }
-
-  .hintTouch {
-    display: block;
   }
 
   .flipKey {

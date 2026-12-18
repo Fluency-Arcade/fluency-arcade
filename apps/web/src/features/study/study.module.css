@@ -344,11 +344,6 @@
   flex: 1;
 }
 
-.exerciseHint {
-  font-size: calc(12px * var(--s));
-  letter-spacing: 1px;
-}
-
 /* The guest ask's SIGN IN at a button's normal size (board Ex67CGuestDesk). */
 .guestSignIn {
   flex: none;

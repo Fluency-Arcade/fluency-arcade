@@ -23,9 +23,9 @@ const ICON = {
 /**
  * An arcade game's SETTINGS pop-up (#859, boards Rd65ASheet*): one row per
  * setting, every value in place and the chosen one gold. A value that
- * doesn't apply now stays, greyed, with a note beside the label, so the
- * pop-up keeps its height. Settings apply as they are chosen; 1–4 step the
- * rows, ← → pick in a row, Escape or DONE closes.
+ * doesn't apply now stays, greyed, so the pop-up keeps its height.
+ * Settings apply as they are chosen; 1–4 step the rows, ← → pick in a row,
+ * Escape or DONE closes.
  */
 export function SettingsDialog({
   settings,
@@ -71,15 +71,12 @@ export function SettingsDialog({
             key={setting.label}
             className={`${c.settingRow} ${setting.grey ? c.grey : ""}`}
           >
-            <span className={c.settingLabel}>
-              <span className={c.settingName}>
-                <i
-                  className={`${c.icon} ${ICON[setting.icon]}`}
-                  aria-hidden="true"
-                />
-                {setting.label}
-              </span>
-              <span className={c.note}>{setting.note}</span>
+            <span className={c.settingName}>
+              <i
+                className={`${c.icon} ${ICON[setting.icon]}`}
+                aria-hidden="true"
+              />
+              {setting.label}
             </span>
             <ToggleGroup
               label={setting.label}
