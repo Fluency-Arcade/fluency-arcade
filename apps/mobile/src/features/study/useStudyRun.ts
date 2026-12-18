@@ -45,46 +45,51 @@ export function useStudyRun(pack: LanguagePack, sceneId: string | undefined) {
   const { studyDirection, difficulty } = useSettings();
   const [run, setRun] = useState<StudyRun | null>(null);
   const dealing = useMutation({
-    mutationFn: ({ deal }: { deal: Deal; exercise: AppExercise }) =>
-      dealStudy(packId, deal),
-    // Nothing left to deal (all studied meanwhile): the shelf stays.
-    onSuccess: (dealt, { deal, exercise }) => {
-      const drill = drillRoute(
-        exercise,
-        pack,
-        dealt.map((c) => c.itemId),
-        deal.direction,
-      );
-
-      if (drill) {
-        router.push(drill);
-
-        return;
-      }
-
-      // Only cards with a face: an item the pack no longer has as a word or
-      // phrase (a retired id, a pack update since the deal) is left out.
-      const cards = dealt.filter((c) => {
-        const kind = findItem(pack, c.itemId)?.kind;
-
-        return kind === "word" || kind === "phrase";
-      });
-
-      setRun(
-        cards.length > 0
-          ? {
-              deal,
-              cards,
-              session: startSession(
-                cards.map((c) => c.itemId),
-                Date.now(),
-              ),
-              open: true,
-            }
-          : null,
-      );
-    },
+    mutationFn: (deal: Deal) => dealStudy(packId, deal),
   });
+
+  /**
+   * A deal that came back: a drill's practice round pushed over the shelf,
+   * else the flashcard session. Nothing left to deal (all studied
+   * meanwhile): the shelf stays.
+   */
+  const dealt = (cards: StudyCard[], deal: Deal, exercise: AppExercise) => {
+    const drill = drillRoute(
+      exercise,
+      pack,
+      cards.map((c) => c.itemId),
+      deal.direction,
+    );
+
+    if (drill) {
+      router.push(drill);
+
+      return;
+    }
+
+    // Only cards with a face: an item the pack no longer has as a word or
+    // phrase (a retired id, a pack update since the deal) is left out.
+    const faced = cards.filter((c) => {
+      const kind = findItem(pack, c.itemId)?.kind;
+
+      return kind === "word" || kind === "phrase";
+    });
+
+    setRun(
+      faced.length > 0
+        ? {
+            deal,
+            cards: faced,
+            session: startSession(
+              faced.map((c) => c.itemId),
+              Date.now(),
+            ),
+            open: true,
+          }
+        : null,
+    );
+  };
+
   const played = (run?.session.ratings.length ?? 0) > 0;
   const over = run != null && (run.session.queue.length === 0 || !run.open);
   const kept = useSaveGame(
@@ -125,14 +130,17 @@ export function useStudyRun(pack: LanguagePack, sceneId: string | undefined) {
       exercise: AppExercise = "flashcards",
       direction: Direction = studyDirection,
     ) => {
-      dealing.mutate({
-        deal: {
-          set,
-          direction,
-          difficulty,
-          ...(set === "scene" && sceneId != null && { sceneId }),
-        },
-        exercise,
+      const deal: Deal = {
+        set,
+        direction,
+        difficulty,
+        ...(set === "scene" && sceneId != null && { sceneId }),
+      };
+
+      // The call's own callback: TanStack drops it once the shelf is left,
+      // so a slow deal never pushes a drill over another screen.
+      dealing.mutate(deal, {
+        onSuccess: (cards) => dealt(cards, deal, exercise),
       });
     },
     act: (action: StudyAction) => {
