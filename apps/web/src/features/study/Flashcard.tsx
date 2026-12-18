@@ -145,10 +145,6 @@ function Front({
         >
           {word}
         </span>
-        <span className={`${c.hint} ${c.hintDesk}`}>{t("study.flipHint")}</span>
-        <span className={`${c.hint} ${c.hintTouch}`}>
-          {t("study.flipHintTouch")}
-        </span>
       </Button>
       <Button variant="primary" className={c.flip} onClick={onFlip}>
         {t("study.flip")}

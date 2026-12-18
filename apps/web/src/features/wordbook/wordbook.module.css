@@ -376,13 +376,6 @@ a.way:hover {
   box-shadow: none;
 }
 
-.wayHint {
-  font-family: var(--font-words);
-  font-size: calc(15px * var(--s));
-  font-weight: 400;
-  letter-spacing: 0;
-}
-
 /* ---------- Rows ---------- */
 
 /* The rows run edge to edge in the panel, a line between each. They scroll

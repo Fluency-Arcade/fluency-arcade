@@ -35,12 +35,10 @@ export interface DifficultyChip {
   onStep: () => void;
 }
 
-/** One setting in a game's SETTINGS pop-up: its row, named, with its chip icon and why values are greyed. */
+/** One setting in a game's SETTINGS pop-up: its row, named, with its chip icon. */
 export type GameSetting = SettingRow & {
   label: string;
   icon: ChipIcon;
-  /** Why some values are greyed now (BUILD: sentences only), beside the label. */
-  note?: string;
 };
 
 /** A game's own difficulty (#823), its chip, and the value its HOW TO PLAY shows. */
@@ -153,12 +151,6 @@ export function useAnswerBySetting(
   return {
     label: t("readyChips.answerByLabel"),
     icon: "pick",
-    note:
-      steps.length < values.length
-        ? t("readyChips.buildNote", {
-            build: t("readyChips.answerBy.build"),
-          })
-        : undefined,
     ...settingRow({
       values,
       open: steps,
@@ -186,9 +178,6 @@ export function useAnswerInSetting(
   return {
     label: t("readyChips.answerInLabel"),
     icon: "say",
-    note: words
-      ? undefined
-      : t("readyChips.answerInNote", { language: target.name }),
     ...settingRow({
       values: ANSWER_IN,
       open: words ? ANSWER_IN : [],

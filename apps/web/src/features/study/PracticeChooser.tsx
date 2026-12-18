@@ -70,11 +70,6 @@ function PracticeChooserDialog({
                   minigameName(way.minigame, t).toUpperCase()
                 )}
               </span>
-              {locked && (
-                <span className={w.wayHint}>
-                  {t("practice.tooFew", { n: PRACTICE_MIN_MISSED })}
-                </span>
-              )}
               <span className={w.wayCount}>{way.count}</span>
             </>
           );

@@ -12,16 +12,9 @@ import s from "./story.module.css";
 
 /**
  * Step 4, PLAY THE SCENE (board St57BStart): the difficulty, the last one
- * picked in this browser (else EASY), a line on what it asks, and START.
+ * picked in this browser (else EASY), and START.
  */
-export function PlayPanel({
-  sceneId,
-  language,
-}: {
-  sceneId: string;
-  /** The pack's target language's name, for Hard's line. */
-  language: string;
-}) {
+export function PlayPanel({ sceneId }: { sceneId: string }) {
   const t = useTranslations();
   const difficulty = storyDifficulty.useValue();
 
@@ -40,9 +33,6 @@ export function PlayPanel({
           className={s.difficulty}
           renderOption={(d) => t(`story.difficulties.${d}`)}
         />
-        <p className={s.playHint}>
-          {t(`story.hints.${difficulty}`, { language })}
-        </p>
       </div>
       <Link
         href={`/story/${sceneId}/play/${difficulty}`}

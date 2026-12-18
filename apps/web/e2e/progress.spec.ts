@@ -51,7 +51,7 @@ test("a game's misses go into the Wordbook", async ({ page, isMobile }) => {
 
 // Every minigame played, so the missed words are Stik's only hub tip that
 // applies, whatever the day's rotation.
-test("the practice chooser says why a way with too few misses is locked", async ({
+test("the practice chooser locks a way with too few misses, and its name says why", async ({
   page,
   signedIn,
 }) => {
@@ -82,8 +82,7 @@ test("the practice chooser says why a way with too few misses is locked", async 
     }),
   });
 
+  // Disabled and dimmed, with no note saying why: its accessible name says it (#944).
   await expect(locked).toBeDisabled();
-  await expect(locked).toContainText(
-    t("practice.tooFew", { n: PRACTICE_MIN_MISSED }),
-  );
+  await expect(locked).toHaveText(new RegExp(`^[^0-9]*${missed.length}\\s*$`));
 });
