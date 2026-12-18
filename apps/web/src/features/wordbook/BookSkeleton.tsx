@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 
 import { BoardsSkeleton } from "./BoardsSkeleton";
 import { GroupHead, LABEL_CLASS } from "./GroupHead";
-import { chevron, deckIcon, funnel } from "./WordbookIcons";
+import { chevron, funnel } from "./WordbookIcons";
 
 import u from "../../components/ui/ui.module.css";
 import styles from "../duel/game.module.css";
@@ -86,9 +86,6 @@ export async function BookSkeleton({ shell = false }: { shell?: boolean }) {
                 {t("wordbook.filterButton")}
               </span>
             </div>
-            <span className={w.export} aria-disabled="true">
-              {deckIcon}
-            </span>
           </div>
           <div className={w.groups}>
             {LABELS.map((label, i) => (

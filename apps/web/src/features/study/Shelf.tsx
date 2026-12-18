@@ -5,10 +5,12 @@ import type { StudyShelf } from "@fluency-arcade/core/features/study/studyShelf"
 import type { Direction } from "@fluency-arcade/core/game/types";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 
 import { useMenuScreen } from "../../components/MenuScreen";
 import { Button } from "../../components/ui/Button";
 import { DirectionSwitch } from "../settings/SettingsSwitches";
+import { AnkiExportButton } from "./AnkiExportButton";
 import { ChevronIcon } from "./DeckIcons";
 import { DueDeck, LockedDeck, NewDeck } from "./Decks";
 import { LinkedDeck } from "./LinkedDeck";
@@ -20,7 +22,9 @@ import s from "./study.module.css";
 
 /**
  * The deck shelf (board St58ADesk, St58APhone): CHOOSE A DECK with the
- * direction switch and the way to the Wordbook, then one deck per study
+ * direction switch, the way to the Wordbook and, for an account, the Anki
+ * export of every Wordbook item (disabled while it has no cards at all),
+ * then one deck per study
  * set, and the deck a link asked for (`linked`: a story mode scene's or a
  * game over's missed items), else an empty place. A guest
  * sees the decks locked and the sign-in ask.
@@ -44,28 +48,12 @@ export function Shelf({
   onStudy: (set: StudySet, exercise: StudyExercise) => void;
 }) {
   const t = useTranslations();
-  const { pack, account, openSignIn } = useMenuScreen();
+  const { account, openSignIn } = useMenuScreen();
   const signedIn = account.user != null;
 
   return (
     <>
-      <div className={s.head}>
-        <h2 className={s.headTitle}>{t("study.chooseDeck")}</h2>
-        <span className={s.direction}>
-          <span className={s.label}>{t("study.cards")}</span>
-          <span className={`${tm.settings} ${tm.settingsSide}`}>
-            <DirectionSwitch
-              pack={pack}
-              value={direction}
-              onChange={studyDirection.set}
-            />
-          </span>
-        </span>
-        <Link href="/wordbook" className={s.wordbookLink}>
-          {t("study.wordbook")}
-          <ChevronIcon />
-        </Link>
-      </div>
+      <ShelfHead shelf={shelf} direction={direction} />
       {!signedIn && (
         <section className={s.guest} aria-labelledby="study-guest">
           <span className={s.guestText}>
@@ -97,6 +85,60 @@ export function Shelf({
         dueOpen={dueOpen}
         onStudy={onStudy}
       />
+    </>
+  );
+}
+
+/**
+ * The top row: CHOOSE A DECK, the direction switch, WORDBOOK and, for an
+ * account, the Anki export, disabled while the account has no cards at all
+ * (`shelf`: null while it loads); a failed export's line shows under it.
+ */
+function ShelfHead({
+  shelf,
+  direction,
+}: {
+  shelf: StudyShelf | null;
+  direction: Direction;
+}) {
+  const t = useTranslations();
+  const { pack, account } = useMenuScreen();
+  const [exportFailed, setExportFailed] = useState(false);
+
+  return (
+    <>
+      <div className={s.head}>
+        <h2 className={s.headTitle}>{t("study.chooseDeck")}</h2>
+        <span className={s.direction}>
+          <span className={s.label}>{t("study.cards")}</span>
+          <span className={`${tm.settings} ${tm.settingsSide}`}>
+            <DirectionSwitch
+              pack={pack}
+              value={direction}
+              onChange={studyDirection.set}
+            />
+          </span>
+        </span>
+        <Link href="/wordbook" className={s.wordbookLink}>
+          {t("study.wordbook")}
+          <ChevronIcon />
+        </Link>
+        {account.user != null && (
+          <AnkiExportButton
+            pack={pack}
+            empty={
+              shelf != null &&
+              Object.values(shelf.due).every((deck) => deck.cards === 0)
+            }
+            onFail={setExportFailed}
+          />
+        )}
+      </div>
+      {exportFailed && (
+        <p className={s.failed} role="alert">
+          {t("study.ankiExportError")}
+        </p>
+      )}
     </>
   );
 }

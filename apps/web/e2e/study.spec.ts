@@ -300,3 +300,38 @@ test("a sentence drill a deck has too few words with a sentence for is disabled,
     }),
   ).toBeVisible();
 });
+
+test("the shelf's Anki export downloads every Wordbook item as an .apkg", async ({
+  page,
+  signedIn,
+}) => {
+  await seedHistory(signedIn.id, [
+    { daysAgo: 1, rounds: [wrong(WORDS[0]), wrong(WORDS[1])] },
+  ]);
+  await page.goto("/study");
+
+  const exportButton = page.getByRole("button", {
+    name: en.study.ankiExport,
+    exact: true,
+  });
+
+  await expectHydrated(exportButton);
+  await expect(exportButton).not.toHaveAttribute("aria-disabled", "true");
+
+  const download = page.waitForEvent("download");
+
+  await exportButton.click();
+  expect((await download).suggestedFilename()).toMatch(
+    /-wordbook-\d{4}-\d{2}-\d{2}\.apkg$/,
+  );
+});
+
+test("an account with no Wordbook items finds the Anki export disabled with the reason", async ({
+  page,
+}) => {
+  await page.goto("/study");
+
+  await expect(
+    page.getByRole("button", { name: en.study.ankiExportNone }),
+  ).toHaveAttribute("aria-disabled", "true");
+});
