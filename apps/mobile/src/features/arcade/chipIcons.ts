@@ -45,6 +45,20 @@ export const CHIP_ICONS = {
     "000100000000",
     "000000000000",
   ],
+  settings: [
+    "000000000000",
+    "000110000000",
+    "110110111111",
+    "000110000000",
+    "000000000000",
+    "000000011000",
+    "111111011011",
+    "000000011000",
+    "000000000000",
+    "000011000000",
+    "111011011111",
+    "000011000000",
+  ],
   help: [
     "000000000000",
     "000111110000",
@@ -61,4 +75,5 @@ export const CHIP_ICONS = {
   ],
 } as const;
 
-export type ChipIcon = Exclude<keyof typeof CHIP_ICONS, "help">;
+/** A setting's icon in the SETTINGS pop-up. */
+export type ChipIcon = "text" | "swap";
