@@ -1,7 +1,8 @@
+import type { StudyShelf } from "@fluency-arcade/core/features/study/studyShelf";
+
 import { MenuScreen } from "../../components/MenuScreen";
 import { MenuAccountCorner } from "../account/AccountCorner";
 import { AreaBar } from "../hub/AreaBar";
-import type { StudyShelf } from "./server/data/studyShelf";
 import { Study } from "./Study";
 import type { LinkedSet } from "./studyDealing";
 

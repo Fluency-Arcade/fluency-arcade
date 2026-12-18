@@ -75,7 +75,7 @@ export function SceneScreen({
               />
             </View>
           )}
-          <SceneSteps sceneId={scene.id} />
+          <SceneSteps sceneId={scene.id} words={sceneWordIds(scene).length} />
           <PlayPanel sceneId={scene.id} language={target.name} />
         </View>
       </ScrollView>

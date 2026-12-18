@@ -3,6 +3,7 @@ import { langText } from "@fluency-arcade/core/game/types";
 import { withoutClarifier } from "@fluency-arcade/core/lib/matching";
 import type { LanguagePack, Scene } from "@fluency-arcade/core/packs/types";
 import { useQuery } from "@tanstack/react-query";
+import { useRouter } from "expo-router";
 import { useEffect } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
@@ -10,6 +11,7 @@ import { useTranslations } from "use-intl";
 import { AreaHeader } from "@/components/AreaHeader";
 import { LangText } from "@/components/LangText";
 import { Screen } from "@/components/Screen";
+import { PixelButton } from "@/components/ui/PixelButton";
 import { Speaker } from "@/features/sound/Speaker";
 import { sayLine } from "@/game/minigames/listening/useSpokenWord";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
@@ -21,8 +23,8 @@ import { useSceneVoices } from "./useSceneListen";
 /**
  * WORDS (board St57BWords, at App · 390): the scene's words, each with its
  * English, the pack's note (once read) and a speaker button that says it
- * in STAFF's voice. The web's NEXT: STUDY is left out: the app has no
- * study mode yet. Opening it ticks the scene's WORDS step.
+ * in STAFF's voice, then NEXT: STUDY, which opens study mode on them.
+ * Opening it ticks the scene's WORDS step.
  */
 export function WordsScreen({
   pack,
@@ -32,6 +34,7 @@ export function WordsScreen({
   scene: Scene;
 }) {
   const t = useTranslations();
+  const router = useRouter();
   const { target } = pack.meta;
   const { data } = useQuery(storyQuery(pack.meta.id));
   const { staff } = useSceneVoices(target);
@@ -92,6 +95,11 @@ export function WordsScreen({
               )}
             </View>
           ))}
+          <PixelButton
+            label={t("story.nextStudy")}
+            onPress={() => router.push(`/study?scene=${scene.id}`)}
+            style={styles.next}
+          />
         </View>
       </ScrollView>
     </Screen>
@@ -148,4 +156,5 @@ const styles = StyleSheet.create({
     borderColor: colors.ink,
   },
   pressed: { backgroundColor: colors.track },
+  next: { marginTop: 8 },
 });

@@ -4,6 +4,7 @@ import {
   STUDY,
 } from "@fluency-arcade/core/config/game";
 import { sceneWordIds } from "@fluency-arcade/core/features/story/scenes";
+import type { StudyCard } from "@fluency-arcade/core/features/study/flashcards";
 import {
   exerciseDeal,
   STUDY_EXERCISES,
@@ -13,7 +14,6 @@ import {
   newWordIds,
   STUDY_SETS,
 } from "@fluency-arcade/core/features/study/studySets";
-import type { CardAnswer } from "@fluency-arcade/core/game/fsrs/cardOf";
 import {
   cardAnswerOf,
   dueCards,
@@ -32,13 +32,6 @@ import { readAnsweredIds } from "./data/answered";
 import { readAnswerRows } from "./data/due";
 
 import "server-only";
-
-/** One dealt flashcard: its item, the card's answers so far (for its come-back times) and its pack note. */
-export type StudyCard = {
-  itemId: string;
-  answers: CardAnswer[];
-  note: string | null;
-};
 
 const dealSchema = z.strictObject({
   packId: z.string().refine(isPackId),

@@ -24,6 +24,8 @@ export interface StoredSettings {
   difficulty: Difficulty;
   /** Word Strike's direction. */
   direction: Direction;
+  /** Study mode's direction, apart from the games' (#780). */
+  studyDirection: Direction;
   /** Typing race's text: WORDS or SENTENCES. */
   raceText: RaceText;
   /** Listening's text: WORDS or SENTENCES, apart from Typing race's. */
@@ -61,7 +63,8 @@ const NUDGE_COUNTS = Array.from(
 /**
  * The settings as stored, each value checked: a pack that is unknown or can
  * no longer be chosen asks for the language again, and any other unknown
- * value is a first launch's (Normal, base → target, WORDS, sound on, Easy,
+ * value is a first launch's (Normal, base → target, study mode's target →
+ * base, WORDS, sound on, Easy,
  * no level check had and no nudges left).
  * `null` is a value never stored.
  */
@@ -82,6 +85,9 @@ export function parseSettings(stored: StoredStrings): StoredSettings {
       DIFFICULTIES.find((d) => d === stored.difficulty) ?? DEFAULT_DIFFICULTY,
     direction:
       DIRECTIONS.find((d) => d === stored.direction) ?? DEFAULT_DIRECTION,
+    // The web's first visit: target → base, the target word on the front.
+    studyDirection:
+      DIRECTIONS.find((d) => d === stored.studyDirection) ?? "toBase",
     raceText: RACE_TEXTS.find((text) => text === stored.raceText) ?? "words",
     listeningText:
       RACE_TEXTS.find((text) => text === stored.listeningText) ?? "words",

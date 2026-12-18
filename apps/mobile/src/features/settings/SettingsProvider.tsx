@@ -16,11 +16,14 @@ import { difficultyOf, type StoredSettings } from "./storedSettings";
 
 interface Settings extends StoredSettings {
   choosePack: (packId: string) => void;
+  /** Sets the shared difficulty, from study mode's NEW WORDS deck; a game with its own keeps it. */
+  setDifficulty: (difficulty: Difficulty) => void;
   /** The difficulty `game` plays at: its own, else the shared one. */
   difficultyFor: (game: AppArcadeGame) => Difficulty;
   /** Sets `game`'s own difficulty, from the chip on its ready screen. */
   setGameDifficulty: (game: AppArcadeGame, difficulty: Difficulty) => void;
   setDirection: (direction: Direction) => void;
+  setStudyDirection: (direction: Direction) => void;
   setRaceText: (raceText: RaceText) => void;
   setListeningText: (listeningText: RaceText) => void;
   setSoundOn: (on: boolean) => void;
@@ -58,6 +61,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       value={{
         ...settings,
         choosePack: (packId) => set("packId", packId),
+        setDifficulty: (difficulty) => set("difficulty", difficulty),
         difficultyFor: (game) => difficultyOf(settings, game),
         setGameDifficulty: (game, difficulty) => {
           setSettings((s) => ({
@@ -67,6 +71,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
           void saveOwnDifficulty(game, difficulty);
         },
         setDirection: (direction) => set("direction", direction),
+        setStudyDirection: (direction) => set("studyDirection", direction),
         setRaceText: (raceText) => set("raceText", raceText),
         setListeningText: (listeningText) =>
           set("listeningText", listeningText),

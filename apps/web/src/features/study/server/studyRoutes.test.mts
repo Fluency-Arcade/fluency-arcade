@@ -1,0 +1,146 @@
+/**
+ * Unit tests for the study shelf route (`GET /api/packs/[packId]/study`)
+ * and the study deal route (`POST /api/packs/[packId]/study/deal`), with
+ * the session and the reads stubbed.
+ *
+ *   pnpm test
+ */
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+
+import { studyDealPost } from "./studyDealPost.ts";
+import { studyShelfGet } from "./studyShelfGet.ts";
+
+const SHELF = {
+  due: {
+    toTarget: { due: ["gato.cat"], tomorrow: 1, cards: 3 },
+    toBase: { due: [], tomorrow: 0, cards: 2 },
+  },
+  dueSentences: { toTarget: { "gap-guard": 1 }, toBase: {} },
+  answerMs: 4000,
+  newWords: { easy: 10, normal: 20, hard: 30 },
+  newSentences: { easy: {}, normal: {}, hard: {} },
+};
+const CARDS = [{ itemId: "gato.cat", answers: [], note: null }];
+const ctx = (packId: string) => ({ params: Promise.resolve({ packId }) });
+const get = () => new Request("http://localhost/api/packs/es-en/study");
+const post = (body: string) =>
+  new Request("http://localhost/api/packs/es-en/study/deal", {
+    method: "POST",
+    body,
+  });
+const signedIn = () => Promise.resolve("u1");
+const guest = () => Promise.resolve(null);
+
+describe("studyShelfGet", () => {
+  it("answers the signed-in account's shelf in the pack, as read", async () => {
+    const asked: unknown[] = [];
+    const GET = studyShelfGet({
+      currentUserId: signedIn,
+      readStudyShelf: (userId, packId) => {
+        asked.push([userId, packId]);
+
+        return Promise.resolve(SHELF);
+      },
+    });
+    const res = await GET(get(), ctx("es-en"));
+
+    assert.equal(res.status, 200);
+    assert.deepEqual(await res.json(), SHELF);
+    assert.deepEqual(asked, [["u1", "es-en"]]);
+    assert.equal(res.headers.get("Cache-Control"), "private, no-store");
+  });
+
+  it("answers 401 for a guest, without reading anything", async () => {
+    const GET = studyShelfGet({
+      currentUserId: guest,
+      readStudyShelf: () => assert.fail("a guest has no shelf"),
+    });
+    const res = await GET(get(), ctx("es-en"));
+
+    assert.equal(res.status, 401);
+    assert.equal(res.headers.get("Cache-Control"), "private, no-store");
+  });
+
+  it("answers 404 for a pack the read doesn't know", async () => {
+    const GET = studyShelfGet({
+      currentUserId: signedIn,
+      readStudyShelf: () => Promise.resolve(null),
+    });
+    const res = await GET(get(), ctx("xx-yy"));
+
+    assert.equal(res.status, 404);
+  });
+});
+
+describe("studyDealPost", () => {
+  it("deals the cards the body asks for, in the route's pack", async () => {
+    const asked: unknown[] = [];
+    const POST = studyDealPost({
+      currentUserId: signedIn,
+      readStudyDeal: (userId, input) => {
+        asked.push([userId, input]);
+
+        return Promise.resolve(CARDS);
+      },
+    });
+    const res = await POST(
+      post(
+        JSON.stringify({
+          packId: "fr-en",
+          set: "due",
+          direction: "toBase",
+          difficulty: "easy",
+        }),
+      ),
+      ctx("es-en"),
+    );
+
+    assert.equal(res.status, 200);
+    assert.deepEqual(await res.json(), CARDS);
+    assert.deepEqual(asked, [
+      [
+        "u1",
+        {
+          packId: "es-en",
+          set: "due",
+          direction: "toBase",
+          difficulty: "easy",
+        },
+      ],
+    ]);
+    assert.equal(res.headers.get("Cache-Control"), "private, no-store");
+  });
+
+  it("answers 401 for a guest, without dealing", async () => {
+    const POST = studyDealPost({
+      currentUserId: guest,
+      readStudyDeal: () => assert.fail("a guest has no cards"),
+    });
+    const res = await POST(post("{}"), ctx("es-en"));
+
+    assert.equal(res.status, 401);
+  });
+
+  it("answers 400 for a deal the read refuses", async () => {
+    const POST = studyDealPost({
+      currentUserId: signedIn,
+      readStudyDeal: () => Promise.resolve(null),
+    });
+    const res = await POST(post(JSON.stringify({ set: "all" })), ctx("es-en"));
+
+    assert.equal(res.status, 400);
+  });
+
+  for (const body of ["not json", "[]", "null", '"due"']) {
+    it(`answers 400 for a body that isn't an object (${body}), without dealing`, async () => {
+      const POST = studyDealPost({
+        currentUserId: signedIn,
+        readStudyDeal: () => assert.fail("not a deal"),
+      });
+      const res = await POST(post(body), ctx("es-en"));
+
+      assert.equal(res.status, 400);
+    });
+  }
+});
