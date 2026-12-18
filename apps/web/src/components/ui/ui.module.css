@@ -160,8 +160,31 @@
     background: var(--rival);
   }
 
+  .choiceWrong s {
+    text-decoration-thickness: 3px;
+  }
+
   .choiceReveal {
-    background: var(--accent);
+    background: var(--player);
+  }
+
+  /* A judged pick's cross or tick, on the corner (round 68). */
+  .choiceBadge {
+    position: absolute;
+    inset-block-start: calc(-9px * var(--s));
+    inset-inline-end: calc(-9px * var(--s));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(24px * var(--s));
+    height: calc(24px * var(--s));
+    background: var(--board);
+    border: 3px solid var(--ink);
+  }
+
+  .choiceBadgeIcon {
+    width: calc(12px * var(--s));
+    height: calc(12px * var(--s));
   }
 
   /* ---------- Dialog ---------- */

@@ -28,6 +28,7 @@ import { expectSetting, setChip } from "./fixtures/chips";
 import {
   band,
   fastForwardTo,
+  gameOver,
   hearts,
   openGame,
   playToGameOver,
@@ -124,6 +125,16 @@ async function answerChoices(
     await expect(
       right ? stageBar(page, 1) : hearts(page, RULES.startHearts - 1),
     ).toBeVisible();
+
+    if (!right) {
+      // The wrong pick struck, the right one shown beside it (round 68).
+      await expect(options.nth(index).locator("s")).toHaveText(
+        names[index]?.trim() ?? "",
+      );
+      await expect(
+        options.nth(names.findIndex((n) => accepted.includes(n))),
+      ).toHaveClass(/choiceReveal/);
+    }
   };
 
   await pick(true);
@@ -183,6 +194,7 @@ async function answerListening(page: Page, heard: (said: string) => string) {
   await box.press("Enter");
   await expect(box).toHaveValue("zzzz");
   await expect(band(page, en.danceOff.miss)).toContainText(said);
+  await expect(box).toHaveCSS("text-decoration-line", "line-through");
 }
 
 test("Dance-off: Listening as an arcade game", async ({ page }) => {
@@ -210,7 +222,16 @@ test("Dance-off: Listening as an arcade game", async ({ page }) => {
   ).toEqual({ lang: "es", voice: null });
   await answerListening(page, withoutClarifier);
   await expect(hearts(page, RULES.startHearts - 1)).toBeVisible();
-  await playToGameOver(page, RULES.startHearts - 1);
+
+  // LATE: what was typed before the note landed was never sent, so it isn't struck (round 68).
+  const box = listeningBox(page);
+
+  await expect(box).toBeEditable();
+  await box.fill("zz");
+  await fastForwardTo(page, band(page, en.danceOff.late));
+  await expect(box).toHaveValue("zz");
+  await expect(box).toHaveCSS("text-decoration-line", "none");
+  await playToGameOver(page, RULES.startHearts - 2);
   // The result shows the score as the HUD does: four digits, zero-padded.
   await expect(
     page.getByText(
@@ -302,7 +323,14 @@ for (const [kind, random] of [
     ).toBeVisible();
     await expect(page.getByText(en.numbers.void)).toBeVisible();
     await expect(page.getByText(/^IT WAS/)).toBeVisible();
-    await finish(page);
+    await expect(hearts(page, RULES.startHearts - 1)).toBeVisible();
+    await playToGameOver(page, RULES.startHearts - 1);
+    // NO TICKET strikes what was typed under the answer, and says TOO SLOW for the rest (round 68).
+    const missed = gameOver(page).getByRole("listitem");
+
+    await expect(missed.first().locator("s")).toHaveText(/^99\D?99$/);
+    await expect(missed.last()).toContainText(en.tooSlowShort);
+    await startAgain(page);
   });
 }
 
@@ -648,10 +676,14 @@ test("Avalanche run has no time limit: past 1:00 the slope keeps getting steeper
   ).toBeVisible();
 });
 
-test("Avalanche run: the slope gets steeper, and the first catch ends the run", async ({
+test("Avalanche run: the slope gets steeper, the lead meter empties, and the first catch ends the run", async ({
   page,
 }) => {
   const start = page.getByRole("button", { name: en.start });
+  const meter = (n: number) =>
+    page.getByRole("img", {
+      name: t("race.leadAria", { n, max: AVALANCHE.maxLead }),
+    });
   const beat = (text: string) =>
     page.getByRole("status").getByText(text, { exact: true });
   const text = page
@@ -679,6 +711,8 @@ test("Avalanche run: the slope gets steeper, and the first catch ends the run", 
   await page.clock.fastForward(RULES.countdownGoMs);
   await expect(text).toBeVisible();
   await expectHydrated(input);
+  // Stik sets off with his whole lead.
+  await expect(meter(AVALANCHE.maxLead)).toBeVisible();
   // At a guest's set pace, three words typed right halfway to the first
   // checkpoint keep Stik ahead of the wave until it, and no further.
   const first = AVALANCHE.checkpointEveryMs;
@@ -712,6 +746,7 @@ test("Avalanche run: the slope gets steeper, and the first catch ends the run", 
     (caughtAt ?? 0) - first + AVALANCHE.tumbleMs / 2,
   );
   await expect(page.getByText(en.race.caughtPop)).toBeVisible();
+  await expect(meter(0)).toBeVisible();
   await fastForwardTo(page, page.getByText(en.gameOver));
   await expect(
     page.getByRole("status").getByText(en.race.caught, { exact: true }),

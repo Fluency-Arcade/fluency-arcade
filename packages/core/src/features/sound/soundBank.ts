@@ -18,6 +18,30 @@ export const DUEL_SOUND_NAMES = [
   "dailyDone",
 ] as const satisfies readonly string[];
 
+/**
+ * Avalanche run's sounds (#940): GO's whoosh, a blip per word typed right
+ * rising a step for each word of a streak (`WORD_RIGHT_STEPS`), a wrong
+ * word's thud, the streak arpeggio, STEEPER!'s horn, the snow's rumble while
+ * it is close, and the crash when it catches Stik.
+ */
+export const WORD_RIGHT_STEPS = [
+  "wordRight1",
+  "wordRight2",
+  "wordRight3",
+  "wordRight4",
+  "wordRight5",
+] as const satisfies readonly string[];
+
+export const AVALANCHE_SOUND_NAMES = [
+  "whoosh",
+  ...WORD_RIGHT_STEPS,
+  "slip",
+  "streak",
+  "steeper",
+  "rumble",
+  "caught",
+] as const satisfies readonly string[];
+
 /** The UI sounds: a press, a toggle group or tab switch, a dialog opening and closing. */
 export const UI_SOUND_NAMES = [
   "click",
@@ -49,6 +73,7 @@ export const WORDBIES_SOUND_NAMES = [
 
 export const SOUND_NAMES = [
   ...DUEL_SOUND_NAMES,
+  ...AVALANCHE_SOUND_NAMES,
   ...WORDBIES_SOUND_NAMES,
   ...UI_SOUND_NAMES,
 ] as const;
@@ -89,6 +114,20 @@ const square = (
   length,
   level,
 });
+const slide = (
+  wave: "square" | "triangle",
+  freq: number,
+  slideTo: number,
+  start: number,
+  length: number,
+  level: number,
+): Voice => ({ wave, freq, slideTo, start, length, level });
+const noise = (start: number, length: number, level: number): Voice => ({
+  wave: "noise",
+  start,
+  length,
+  level,
+});
 const triangle = (
   freq: number,
   start: number,
@@ -116,19 +155,10 @@ const G5 = 783.99;
 const A5 = 880;
 const B5 = 987.77;
 const C6 = 1046.5;
+const D6 = 1174.66;
 const E6 = 1318.51;
 const G6 = 1567.98;
 const C7 = 2093;
-
-/** A note `freq` Hz sliding to `slideTo` over its length. */
-const slide = (
-  wave: "square" | "triangle",
-  freq: number,
-  slideTo: number,
-  start: number,
-  length: number,
-  level: number,
-): Voice => ({ wave, freq, slideTo, start, length, level });
 
 /** `voices` `semitones` higher. */
 const raised = (voices: Voice[], semitones: number): Voice[] =>
@@ -223,6 +253,41 @@ export const SOUNDS: Record<SoundName, Voice[]> = {
   groan: [
     slide("triangle", 220, 160, 0, 380, 0.45),
     slide("square", 110, 90, 0, 380, 0.18),
+  ],
+  /*
+   * Avalanche run's sounds. A word's blip comes every second or two, so it
+   * is shorter and quieter than `right`.
+   */
+  /** GO in Avalanche run: a snowy whoosh as the sledge sets off. */
+  whoosh: [noise(0, 200, 0.22), slide("triangle", 300, 900, 0, 200, 0.25)],
+  /** A word typed right: one quiet blip, a step of the scale higher for each word of the streak. */
+  wordRight1: [square(G5, 0, 40, 0.28)],
+  wordRight2: [square(A5, 0, 40, 0.28)],
+  wordRight3: [square(B5, 0, 40, 0.28)],
+  wordRight4: [square(C6, 0, 40, 0.28)],
+  wordRight5: [square(D6, 0, 40, 0.28)],
+  /** A wrong word: a soft, low thud. */
+  slip: [noise(0, 40, 0.25), slide("triangle", 180, 90, 0, 130, 0.55)],
+  /** A streak of 5, 10…: a quick rising arpeggio, COMEBACK's shape. */
+  streak: [
+    square(G5, 0, 45, 0.4),
+    square(C6, 45, 45, 0.4),
+    square(E6, 90, 45, 0.4),
+    square(G6, 135, 130, 0.4),
+  ],
+  /** STEEPER!: a two-note horn, its second note sliding down. */
+  steeper: [
+    square(E5, 0, 140, 0.45),
+    slide("square", C5, A4, 160, 280, 0.45),
+    triangle(C4, 0, 440, 0.4),
+  ],
+  /** The snow close behind: a low pulse, repeated while it stays close. */
+  rumble: [noise(0, 120, 0.15), slide("triangle", 72, 48, 0, 260, 0.6)],
+  /** CAUGHT!: a crash and a long fall. */
+  caught: [
+    noise(0, 250, 0.55),
+    slide("square", 400, 60, 0, 520, 0.42),
+    slide("triangle", 120, 40, 0, 520, 0.6),
   ],
   /*
    * UI sounds: shorter than the shortest duel sound (tick, 30 ms) and at most

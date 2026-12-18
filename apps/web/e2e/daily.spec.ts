@@ -73,15 +73,15 @@ test("the daily, learned then played to the end through misses, is kept for the 
   await page.getByRole("button", { name: en.start }).click();
   await expect(asked(0)).toBeVisible();
 
-  // Two right, a wrong pick, then two fuses run out: the run never ends
-  // early, however many are missed.
+  // Three right, a wrong pick, then a fuse runs out: the run never ends
+  // early, however many are missed, and never clears a stage (#943).
   for (let round = 0; round < DAILY_ITEMS; round++) {
     await expect(choices).toHaveCount(4);
     await expect(choices.first()).toBeEnabled();
     await expect(asked(round)).toBeVisible();
     await expect(item(round + 1)).toBeVisible();
 
-    if (round >= 3) {
+    if (round >= 4) {
       await fastForwardTo(page, asked(round + 1));
       continue;
     }
@@ -96,13 +96,18 @@ test("the daily, learned then played to the end through misses, is kept for the 
         ),
       ),
     );
-    const index = names.findIndex((n) => meanings.includes(n) === round < 2);
+    const index = names.findIndex((n) => meanings.includes(n) === round < 3);
 
     expect(index, `an option to pick in ${names.join(", ")}`).toBeGreaterThan(
       -1,
     );
     await choices.nth(index).click();
     await expect(asked(round + 1)).toBeVisible();
+
+    if (round === 2) {
+      await expect(page.getByText(en.correct, { exact: true })).toBeVisible();
+      await expect(page.getByText(t("stageUp", { stage: 2 }))).toHaveCount(0);
+    }
   }
 
   const done = page.getByRole("status").filter({ hasText: en.daily.done });
@@ -113,7 +118,7 @@ test("the daily, learned then played to the end through misses, is kept for the 
   await expect(choices).toHaveCount(0);
   await expect(
     done.getByRole("img", {
-      name: t("daily.rightAria", { n: DAILY_ITEMS - 3, total: DAILY_ITEMS }),
+      name: t("daily.rightAria", { n: DAILY_ITEMS - 2, total: DAILY_ITEMS }),
     }),
   ).toBeVisible();
   await expect(done).toContainText(t("daily.day", { n: 1 }));
@@ -121,10 +126,10 @@ test("the daily, learned then played to the end through misses, is kept for the 
   await expect(done).toContainText(
     new RegExp(en.daily.nextIn.replace(/\{\w+\}/g, "\\d+")),
   );
-  await expect(done.getByRole("listitem")).toHaveCount(3);
-  // STUDY MISSED (#925): study mode's MISSED deck on the three items missed.
+  await expect(done.getByRole("listitem")).toHaveCount(2);
+  // STUDY MISSED (#925): study mode's MISSED deck on the two items missed.
   await expect(
-    done.getByRole("link", { name: t("studyMissed", { n: 3 }) }),
+    done.getByRole("link", { name: t("studyMissed", { n: 2 }) }),
   ).toHaveAttribute("href", /^\/study\?missed=[^&]+&from=daily$/);
   // Its BACK is named "Back", not "< BACK", and has focus.
   await expect(

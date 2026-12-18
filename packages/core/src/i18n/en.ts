@@ -139,8 +139,6 @@ export const en = {
     chooserBody:
       "A game of only the words you last missed, from every difficulty. It keeps no best score.",
     waysLabel: "Which words to practise",
-    /** A locked way's hint: under {n} missed, practice can't start. */
-    tooFew: "Practice needs {n}",
     wayAria: "{way}: {n} missed",
     /** A locked way, read out with why: {n} missed, under the {need} practice needs. */
     wayOffAria: "{way}: {n} missed, practice needs {need}",
@@ -306,6 +304,13 @@ export const en = {
     /** The band at a checkpoint, every 20 seconds of the run. */
     steeper: "STEEPER!",
     checkpoint: "CHECKPOINT {n} · THE SNOW SPEEDS UP",
+    /** Avalanche run's lead meter (#940): a pip for each word Stik is ahead of the snow. */
+    lead: "LEAD",
+    leadAria: "Lead {n} of {max} words",
+    /** Over Stik for each word typed right. */
+    plusOne: "+1",
+    /** The chip for 5, 10… words typed right in a row. */
+    streak: "×{n} STREAK",
   },
   matchBoardLabel: "Tiles to pair",
   inputLabel: "Your answer",
@@ -385,7 +390,7 @@ export const en = {
     bestWpm: "BEST WPM",
     play: "PLAY",
     /** Under the cards on a desktop. */
-    keys: "<k>1–4</k> open a game · <k>← →</k> move · <k>ENTER</k> opens it. Its settings are on its ready screen, next to START.",
+    keys: "<k>1–4</k> open a game · <k>← →</k> move · <k>ENTER</k> opens it.",
     /** The mobile app's line under its cards. */
     keysApp: "Each game's settings are on its ready screen, next to START.",
   },
@@ -406,10 +411,6 @@ export const en = {
     enterKey: "ENTER",
     /** The SETTINGS pop-up's keys line on a desktop; `n` is how many rows it has. */
     keys: "{n, plural, one {1 CHANGES THE ROW} other {1–{n} CHANGE A ROW}} · ← → PICK · ESC CLOSES",
-    /** Beside ANSWER BY with WORDS, where BUILD is greyed. */
-    buildNote: "{build}: sentences only",
-    /** Beside Dance-off's ANSWER IN with SENTENCES, where it is greyed. */
-    answerInNote: "Sentences: always {language}",
     /** Wordbies' direction chip: the base and target codes, from → to. */
     direction: "{from} → {to}",
     directionLabel: "Direction",
@@ -848,8 +849,7 @@ export const en = {
     studyAria: "{study}, {exercise}",
     /** The ▾ beside a deck's STUDY, and its exercise list. */
     chooseExercise: "Choose how to study",
-    /** A drill in a deck's exercise list with fewer words than its practice duel needs. */
-    exerciseNeeds: "Needs {n}",
+    /** A drill in a deck's exercise list with fewer words than its practice duel needs, read out with why. */
     exerciseOffAria:
       "{exercise}: this deck has {n, plural, one {# word} other {# words}}, needs {need}",
     dueNoneAria:
@@ -871,8 +871,6 @@ export const en = {
     answer: "ANSWER",
     flip: "FLIP",
     space: "SPACE",
-    flipHint: "CLICK OR SPACE TO FLIP",
-    flipHintTouch: "TAP TO FLIP",
     /** {prompt} is the card's front. */
     flipAria: "{prompt}. Flip the card",
     rateGroup: "How well did you know it?",
@@ -929,7 +927,7 @@ export const en = {
     opensStudy: "Opens study mode",
     difficultyLabel: "Difficulty",
     difficulties: { easy: "EASY", medium: "MEDIUM", hard: "HARD" },
-    /** {language} is the pack's target language. */
+    /** The phone app's line under the difficulty: what it asks; {language} is the pack's target language. */
     hints: {
       easy: "Join the word tiles into each line.",
       medium: "Pick the missing word in each line.",
@@ -1002,9 +1000,9 @@ export const en = {
         "ABOUT {min, number} MIN{tomorrow, plural, =0 {} other { · +# TOMORROW}}",
       practiseDueAria:
         "Practise {n, plural, one {# due item} other {# due items}}, about {min, plural, one {# minute} other {# minutes}}.{tomorrow, plural, =0 {} one { # more is due tomorrow.} other { # more are due tomorrow.}}",
-      /** The disabled block's line: {n} items practice can ask, under the {need} it needs. */
+      /** The disabled block's line: the {n} items due, under the number practice needs. */
       dueOff:
-        "{n, plural, =0 {Nothing due right now.} other {# due, practice needs {need}.}}{tomorrow, plural, =0 {} other { +# tomorrow.}}",
+        "{n, plural, =0 {Nothing due right now.} other {# due.}}{tomorrow, plural, =0 {} other { +# tomorrow.}}",
       dueOffAria:
         "PRACTISE: {n, plural, =0 {nothing is due right now} other {# due, and practice needs {need}}}.{tomorrow, plural, =0 {} one { # more is due tomorrow.} other { # more are due tomorrow.}}",
       /** TROUBLE WORDS: the items the account keeps missing, over all time. */

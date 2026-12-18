@@ -83,6 +83,8 @@ export interface WordbiesState {
   clockAt: number;
   /** A wrong answer locks the input until this time. */
   stunUntil: number;
+  /** The last wrong answer, shown struck while it locks the input (`struckAnswer`); "" before any. */
+  wrongGiven: string;
   /** Each round as word history keeps it: a knockout is right, a Wordbie that reached Stik too slow. */
   rounds: PlayedRound[];
   nextId: number;
@@ -149,6 +151,7 @@ export function initialWordbies(best: number | null = null): WordbiesState {
     reached: [],
     clockAt: 0,
     stunUntil: 0,
+    wrongGiven: "",
     rounds: [],
     nextId: 1,
     best,
@@ -263,6 +266,7 @@ function answer(
     return {
       ...state,
       stunUntil: at + WORDBIES.stunMs,
+      wrongGiven: given,
       wrongKey: state.wrongKey + 1,
       combo: 0,
     };

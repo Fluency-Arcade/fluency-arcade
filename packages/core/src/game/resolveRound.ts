@@ -68,7 +68,9 @@ export function resolveRound(state: DuelState, action: Resolve): DuelState {
     round.board != null &&
     action.reason === "correct" &&
     round.board.locked.length + 1 >= round.board.pairs.length;
-  const stageCleared = round.board ? boardCleared : hearts.rival === 0;
+  // A daily challenge has no stages: no stage band, sound or cheer, and every item keeps the starting fuse.
+  const stageCleared =
+    !daily && (round.board ? boardCleared : hearts.rival === 0);
 
   if (stageCleared) {
     score += RULES.stageBonus;

@@ -89,7 +89,7 @@ function DanceBuild({ round, phase, outcome, onSubmit }: DanceAnswerProps) {
     outcome && !live
       ? outcome.loser === "rival"
         ? d.fieldRight
-        : d.fieldMissed
+        : `${d.fieldMissed} ${outcome.reason === "timeout" ? d.fieldLate : ""}`
       : "";
   // The sentence's closing punctuation shows once every tile is placed.
   const shown = complete

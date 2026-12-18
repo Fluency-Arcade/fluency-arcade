@@ -1,13 +1,37 @@
 import { AVALANCHE } from "@fluency-arcade/core/config/game";
 import {
+  inDanger,
+  leadPips,
   runChase,
   sledPose,
+  streakOf,
 } from "@fluency-arcade/core/game/minigames/typing-race/avalanche";
 import type { RaceState } from "@fluency-arcade/core/game/minigames/typing-race/race";
 import type { Difficulty } from "@fluency-arcade/core/game/types";
 
 /** STEEPER! shows this long from a checkpoint. */
 const BAND_MS = 1_500;
+
+/** A word's +1 over Stik, and the lead meter's red flash for a wrong one, show this long. */
+const WORD_MS = 700;
+
+/** A streak's chip shows this long from the word that made it. */
+const STREAK_MS = 1_500;
+
+/** GO's snow puff behind the sledge shows this long. */
+const PUFF_MS = 600;
+
+/**
+ * The streak the chip shows (5, 10…) while it is up, from the word that made
+ * it; 0 when it isn't.
+ */
+function streakChip(done: RaceState["done"], at: number): number {
+  const streak = streakOf(done);
+  const shown = streak - (streak % AVALANCHE.streakEvery);
+  const madeIt = done.at(done.length - 1 - (streak - shown));
+
+  return shown > 0 && madeIt && at - madeIt.endedAt < STREAK_MS ? shown : 0;
+}
 
 /**
  * Avalanche run's chase as the scene and the HUD show it, from the run and
@@ -21,7 +45,7 @@ export function avalancheView(
   difficulty: Difficulty,
   now: number,
 ) {
-  const { phase, startedAt } = state;
+  const { phase, startedAt, done } = state;
   const at =
     phase === "playing"
       ? now
@@ -35,6 +59,9 @@ export function avalancheView(
     phase === "playing" && chase.checkpoint > 0 && sinceCheckpoint < BAND_MS
       ? chase.checkpoint
       : 0;
+  // Stik still riding: neither before GO nor caught.
+  const riding = phase === "playing" && chase.caughtAt == null;
+  const last = done.at(-1);
 
   return {
     chase,
@@ -43,5 +70,18 @@ export function avalancheView(
     steeper,
     /** CAUGHT! over the scene while Stik tumbles, before game over. */
     popped: phase === "playing" && chase.caughtAt != null,
+    /** The lead meter's lit pips. */
+    pips: leadPips(chase),
+    /** The snow close behind: the meter blinks red and the scene shakes. */
+    danger: riding && inDanger(chase),
+    /** The word just finished, keyed by its count so each one pops anew; null once it has shown. */
+    word:
+      riding && last && at - last.endedAt < WORD_MS
+        ? { key: done.length, right: last.right }
+        : null,
+    /** The ×5 STREAK chip's count; 0 when it isn't up. */
+    streak: riding ? streakChip(done, at) : 0,
+    /** GO's snow puff behind the sledge. */
+    puff: riding && at - startedAt < PUFF_MS,
   };
 }

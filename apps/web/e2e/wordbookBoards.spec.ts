@@ -149,7 +149,8 @@ test("DUE TODAY counts the DUE items and PROGRESS the ones due tomorrow, both fo
   ]);
   await openWordbook(page);
 
-  // Too few for a practice duel: the disabled block says why.
+  // Too few for a practice duel: the disabled block shows the counts, and
+  // only its accessible name says why (#944).
   const dueOff = (n: number, tomorrow: number) =>
     focus(page).getByRole("button", {
       name: t("wordbook.focus.dueOffAria", {
@@ -163,11 +164,7 @@ test("DUE TODAY counts the DUE items and PROGRESS the ones due tomorrow, both fo
 
   await expect(dueOff(2, 1)).toBeDisabled();
   await expect(dueOff(2, 1)).toContainText(
-    t("wordbook.focus.dueOff", {
-      n: 2,
-      need: PRACTICE_MIN_MISSED,
-      tomorrow: 1,
-    }),
+    t("wordbook.focus.dueOff", { n: 2, tomorrow: 1 }),
   );
   await expect(dueTomorrow(1)).toBeVisible();
   await expect(

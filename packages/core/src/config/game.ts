@@ -248,6 +248,12 @@ export const AVALANCHE = {
   poseMs: 500,
   /** Once caught, Stik tumbles this long under CAUGHT!, then the run is over. */
   tumbleMs: 720,
+  /** At this many lead meter pips or fewer the snow is close: the meter blinks red and the snow rumbles (#940). */
+  dangerPips: 2,
+  /** Every this many words typed right in a row is a streak: its chip and its arpeggio. */
+  streakEvery: 5,
+  /** While the snow is close it rumbles once this often. */
+  rumbleEveryMs: 1_000,
 } as const;
 
 /** Word Strike's directions, in switch order: base → target is a first visit's. */

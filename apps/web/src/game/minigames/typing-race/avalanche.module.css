@@ -278,6 +278,252 @@
   box-shadow: 4px 4px 0 var(--night);
 }
 
+/* ---------- Feel (#940): the lead meter, pops, shakes and flashes ---------- */
+
+.meter {
+  display: inline-flex;
+  gap: calc(5px * var(--s));
+  align-items: center;
+}
+
+.meterLabel {
+  padding: 0 calc(5px * var(--s));
+  margin-inline-end: calc(4px * var(--s));
+  font-size: calc(15px * var(--s));
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 2px;
+  background: var(--board);
+  border: 3px solid var(--ink);
+}
+
+.pip {
+  width: calc(20px * var(--s));
+  height: calc(20px * var(--s));
+  background: var(--board);
+  border: 4px solid var(--ink);
+}
+
+.lit {
+  background: var(--player);
+}
+
+.danger .lit {
+  animation: pipBlink 400ms steps(1, end) infinite;
+}
+
+.missed {
+  animation: pipMissed 700ms steps(1, end);
+}
+
+@keyframes pipBlink {
+  0% {
+    background: var(--rival);
+  }
+
+  50% {
+    background: var(--board);
+  }
+}
+
+@keyframes pipMissed {
+  0%,
+  50% {
+    background: var(--rival);
+  }
+
+  25%,
+  75% {
+    background: var(--board);
+  }
+}
+
+/* Over the slope ahead of the wave, centred on Stik, kept inside a short scene. */
+.sceneMeter {
+  position: absolute;
+  bottom: min(calc(100 * var(--art)), calc(100% - 2.5em));
+  left: calc((var(--stik-x) + 28) * var(--art));
+  z-index: 7;
+  transform: translateX(-50%);
+}
+
+/* A word typed right: +1 rising over Stik's head. */
+.plusOne {
+  position: absolute;
+  bottom: calc(54 * var(--art));
+  left: calc((var(--stik-x) + 22) * var(--art));
+  z-index: 7;
+  font-size: calc(26px * var(--s));
+  font-weight: 700;
+  color: var(--player);
+  text-shadow:
+    2px 0 0 var(--ink),
+    -2px 0 0 var(--ink),
+    0 2px 0 var(--ink),
+    0 -2px 0 var(--ink);
+  animation: rise 700ms steps(5, end) forwards;
+}
+
+@keyframes rise {
+  60% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(calc(-14 * var(--art)));
+  }
+}
+
+/* GO: a puff of snow kicked up behind the sledge, in art pixels. */
+.puff {
+  position: absolute;
+  bottom: calc(16 * var(--art));
+  left: calc((var(--stik-x) - 6) * var(--art));
+  z-index: 2;
+  width: calc(4 * var(--art));
+  height: calc(4 * var(--art));
+  background: var(--board);
+  box-shadow:
+    calc(-5 * var(--art)) calc(-3 * var(--art)) 0 var(--board),
+    calc(-9 * var(--art)) calc(1 * var(--art)) 0 var(--board),
+    calc(-4 * var(--art)) calc(4 * var(--art)) 0 var(--line),
+    calc(2 * var(--art)) calc(-5 * var(--art)) 0 var(--line);
+  animation: puff 600ms steps(3, end) forwards;
+}
+
+@keyframes puff {
+  to {
+    opacity: 0;
+    transform: translate(calc(-6 * var(--art)), calc(-4 * var(--art)));
+  }
+}
+
+/* The streak chip: tilted, right of the sledge at Stik's head height, as in the demo. */
+.streak {
+  position: absolute;
+  bottom: calc(40 * var(--art));
+  left: calc((var(--stik-x) + 60) * var(--art));
+  z-index: 7;
+  padding: 2px 10px 4px;
+  font-size: calc(20px * var(--s));
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 2px;
+  white-space: nowrap;
+  background: var(--accent);
+  border: 4px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  transform: rotate(-3deg);
+  animation: chipIn 1500ms steps(1, end) forwards;
+}
+
+@keyframes chipIn {
+  0% {
+    transform: rotate(-3deg) scale(0.6);
+  }
+
+  8% {
+    transform: rotate(-3deg) scale(1.2);
+  }
+
+  16% {
+    transform: rotate(-3deg) scale(1);
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: rotate(-3deg) scale(1);
+  }
+}
+
+/* The snow close: the scene shakes a pixel and its edge blinks red. */
+.shaking {
+  animation: shake 240ms steps(1, end) infinite;
+}
+
+@keyframes shake {
+  0% {
+    transform: translate(1px, 0);
+  }
+
+  25% {
+    transform: translate(0, 1px);
+  }
+
+  50% {
+    transform: translate(-1px, 0);
+  }
+
+  75% {
+    transform: translate(0, -1px);
+  }
+}
+
+.edge {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  box-shadow: inset 0 0 0 calc(4 * var(--art)) var(--rival);
+  animation: edgeBlink 500ms steps(1, end) infinite;
+}
+
+@keyframes edgeBlink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* CAUGHT!: a white flash and a shake that dies down. */
+.caught {
+  animation: caughtShake 600ms steps(1, end);
+}
+
+@keyframes caughtShake {
+  0% {
+    transform: translate(3px, -2px);
+  }
+
+  15% {
+    transform: translate(-3px, 2px);
+  }
+
+  30% {
+    transform: translate(2px, 2px);
+  }
+
+  45% {
+    transform: translate(-2px, -1px);
+  }
+
+  60% {
+    transform: translate(1px, 1px);
+  }
+
+  75%,
+  100% {
+    transform: none;
+  }
+}
+
+.flash {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background: var(--board);
+  animation: flash 600ms steps(4, end) forwards;
+}
+
+@keyframes flash {
+  to {
+    opacity: 0;
+  }
+}
+
 /* ---------- Game over's strip ---------- */
 
 .strip {
@@ -313,6 +559,14 @@
     box-shadow: 3px 3px 0 var(--night);
   }
 
+  /* No room right of the sledge on a phone: over Stik's shoulder instead, inside the scene. */
+  .streak {
+    bottom: min(calc(66 * var(--art)), calc(100% - 3.5em));
+    left: calc((var(--stik-x) + 34) * var(--art));
+    border-width: 3px;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+
   .strip {
     --stik-x: 60;
   }
@@ -324,7 +578,24 @@
 
 @media (prefers-reduced-motion: reduce) {
   .layer,
-  .sprite {
+  .sprite,
+  .shaking,
+  .caught,
+  .edge,
+  .plusOne,
+  .puff,
+  .streak {
     animation: none;
+  }
+
+  /* Steady red, no blinking. */
+  .danger .lit,
+  .missed {
+    background: var(--rival);
+    animation: none;
+  }
+
+  .flash {
+    display: none;
   }
 }

@@ -20,6 +20,7 @@ import {
   type WordbiesState,
 } from "./wordbies.ts";
 import { inDanger } from "./wordbiesDanger.ts";
+import { struckAnswer } from "./wordbiesMatch.ts";
 import { waveOf } from "./wordbiesWaves.ts";
 
 const round = (id: string): Round => ({
@@ -241,6 +242,24 @@ describe("answering", () => {
       play(...stunned, { type: "answer", hit: 1, given: "night!", at: 5_500 })
         .score,
       1,
+    );
+  });
+
+  it("keeps a wrong answer struck for the stun, then lets it go (round 68)", () => {
+    const wrong = [
+      ...two,
+      { type: "answer", hit: null, given: "nite", at: 5_000 },
+    ] satisfies WordbiesAction[];
+
+    assert.equal(struckAnswer(play(...two)), null);
+    assert.equal(struckAnswer(play(...wrong)), "nite");
+    assert.equal(
+      struckAnswer(play(...wrong, { type: "clock", at: 5_499 })),
+      "nite",
+    );
+    assert.equal(
+      struckAnswer(play(...wrong, { type: "clock", at: 5_500 })),
+      null,
     );
   });
 

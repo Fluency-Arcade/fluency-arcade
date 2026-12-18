@@ -7,7 +7,15 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { avalancheAt, avalanchePace, runChase, sledPose } from "./avalanche.ts";
+import {
+  avalancheAt,
+  avalanchePace,
+  inDanger,
+  leadPips,
+  runChase,
+  sledPose,
+  streakOf,
+} from "./avalanche.ts";
 
 /** A run that started at 1000 ms with these words finished. */
 const run = (done: { right: boolean; endedAt: number }[] = []) => ({
@@ -198,5 +206,35 @@ describe("sledPose", () => {
     assert.equal(sledPose(race, caughtAt, 4900), "ride");
     assert.equal(sledPose(race, caughtAt, 5100), "tumble");
     assert.equal(sledPose(race, caughtAt, 7000), "tumble");
+  });
+});
+
+describe("leadPips", () => {
+  it("lights a pip for each word of lead, rounded up, so the last goes out as the wave reaches him", () => {
+    assert.equal(leadPips({ lead: 1 }), 6);
+    assert.equal(leadPips({ lead: 2 / 6 }), 2);
+    assert.equal(leadPips({ lead: 2.1 / 6 }), 3);
+    assert.equal(leadPips({ lead: 0.01 }), 1);
+    assert.equal(leadPips({ lead: 0 }), 0);
+  });
+});
+
+describe("inDanger", () => {
+  it("is the snow 2 words behind or closer, until it has caught him", () => {
+    assert.equal(inDanger({ lead: 3 / 6, caughtAt: null }), false);
+    assert.equal(inDanger({ lead: 2 / 6, caughtAt: null }), true);
+    assert.equal(inDanger({ lead: 0.05, caughtAt: null }), true);
+    assert.equal(inDanger({ lead: 0, caughtAt: 5000 }), false);
+  });
+});
+
+describe("streakOf", () => {
+  const words = (...right: boolean[]) => right.map((r) => ({ right: r }));
+
+  it("counts the words typed right in a row up to the last one finished", () => {
+    assert.equal(streakOf(words()), 0);
+    assert.equal(streakOf(words(true, true)), 2);
+    assert.equal(streakOf(words(true, false, true, true, true)), 3);
+    assert.equal(streakOf(words(true, true, false)), 0);
   });
 });

@@ -2,11 +2,15 @@ import type { Miss, Round } from "@fluency-arcade/core/game/types";
 import { useTranslations } from "next-intl";
 
 import {
+  ClockIcon,
+  CrossIcon,
+  TickIcon,
+} from "../../components/icons/MarkIcons";
+import {
   LangSpan,
   wordBreakStyle,
   WordWithReading,
 } from "../../components/LangSpan";
-import { ClockIcon, CrossIcon, TickIcon } from "./ReviewIcons";
 
 import game from "./game.module.css";
 import styles from "./gameOver.module.css";
@@ -30,8 +34,6 @@ export function ReviewList({ misses }: { misses: Miss[] }) {
 }
 
 function MissRow({ miss }: { miss: Miss }) {
-  const t = useTranslations();
-
   const { round } = miss;
   // A gap round's own prompt is the answer's sentence, and a spoken round's
   // is what was typed back, so their translation stands for what was asked.
@@ -50,30 +52,43 @@ function MissRow({ miss }: { miss: Miss }) {
         </span>
       )}
       <span className={`${styles.line} ${styles.answer}`}>
-        <TickIcon />
+        <TickIcon className={styles.icon} />
         <Answer round={round} />
       </span>
-      {miss.reason === "timeout" ? (
-        <span className={`${styles.line} ${styles.slow}`}>
-          <ClockIcon />
-          {t("tooSlowShort")}
-        </span>
-      ) : (
-        miss.given && (
-          <span className={`${styles.line} ${styles.given}`}>
-            <CrossIcon />
-            <span className={game.srOnly}>{t("youAnswered")}</span>
-            <span
-              className={styles.givenAnswer}
-              lang={round.answerLang.code}
-              dir={round.answerLang.dir}
-            >
-              {miss.given}
-            </span>
-          </span>
-        )
-      )}
+      <MissLine miss={miss} />
     </li>
+  );
+}
+
+/** Under the accepted answer: what the player answered, struck (round 68), or TOO SLOW. */
+export function MissLine({ miss }: { miss: Miss }) {
+  const t = useTranslations();
+
+  const { round } = miss;
+
+  if (miss.reason === "timeout") {
+    return (
+      <span className={`${styles.line} ${styles.slow}`}>
+        <ClockIcon className={styles.icon} />
+        {t("tooSlowShort")}
+      </span>
+    );
+  }
+
+  return (
+    miss.given && (
+      <span className={`${styles.line} ${styles.given}`}>
+        <CrossIcon className={styles.icon} />
+        <span className={game.srOnly}>{t("youAnswered")}</span>
+        <s
+          className={styles.givenAnswer}
+          lang={round.answerLang.code}
+          dir={round.answerLang.dir}
+        >
+          {miss.given}
+        </s>
+      </span>
+    )
   );
 }
 

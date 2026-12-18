@@ -136,11 +136,6 @@ function ExerciseRow({
       />
       <ExerciseGlyph exercise={exercise} />
       <span className={s.exerciseName}>{name}</span>
-      {!on && (
-        <span className={s.exerciseHint}>
-          {t("study.exerciseNeeds", { n: PRACTICE_MIN_MISSED })}
-        </span>
-      )}
     </label>
   );
 }

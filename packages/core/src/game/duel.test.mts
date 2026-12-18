@@ -268,3 +268,30 @@ describe("scoredPoints", () => {
     assert.equal(scoredPoints({ points: 20, stageCleared: true }), 70);
   });
 });
+
+describe("a daily challenge", () => {
+  it("has no stages: five right in a row keep stage 1 and its starting fuse", () => {
+    const kind = { dailyTotal: 5, minigame: "multiple-choice" } as const;
+    let state = duelReducer(
+      duelReducer(initialDuel(dealt, kind), { type: "countdown" }),
+      { type: "start", round: dealt, at: 0 },
+    );
+    const startFuse = state.fuseMs;
+
+    for (let at = 1; at <= 5; at++) {
+      state = duelReducer(state, {
+        type: "resolve",
+        loser: "rival",
+        reason: "correct",
+        at,
+      });
+
+      assert.equal(state.outcome?.stageCleared, false);
+
+      state = duelReducer(state, { type: "next", round: dealt, at });
+    }
+
+    assert.equal(state.stage, 1);
+    assert.equal(state.fuseMs, startFuse);
+  });
+});

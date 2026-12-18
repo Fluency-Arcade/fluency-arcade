@@ -7,15 +7,15 @@ import { useTranslations } from "next-intl";
 import { HowToStep } from "@/components/HowToParts";
 
 import type { ScreenMinigame, ShowcaseProps } from "../../types";
-import { RaceClock } from "./RaceHud";
+import { LeadMeter } from "./LeadMeter";
 import { RaceScreen } from "./RaceScreen";
 
 import tm from "@/components/title.module.css";
 
 import r from "./race.module.css";
 
-/** The time survived on HOW TO PLAY's clock: a run well past its first minute. */
-const STEP_SECONDS = 85;
+/** The lead meter on HOW TO PLAY: Stik a few words ahead of the snow. */
+const STEP_PIPS = 4;
 
 /** The pack's first words, the third of them being typed. */
 const sampleWords = (pack: LanguagePack) =>
@@ -62,8 +62,8 @@ function TypingRaceHowTo({ pack }: ShowcaseProps) {
         n={3}
         text={t("minigameInfo.typing-race.steps.2")}
         visual={
-          <span className={`${r.stat} ${r.stepClock}`} aria-hidden="true">
-            <RaceClock seconds={STEP_SECONDS} />
+          <span aria-hidden="true">
+            <LeadMeter pips={STEP_PIPS} danger={false} slipped={false} />
           </span>
         }
       />

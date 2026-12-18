@@ -65,7 +65,7 @@ export async function SceneScreen({
             )}
           </div>
           <SceneSteps sceneId={scene.id} words={words} />
-          <PlayPanel sceneId={scene.id} language={target.name} />
+          <PlayPanel sceneId={scene.id} />
         </div>
       </main>
     </MenuScreen>

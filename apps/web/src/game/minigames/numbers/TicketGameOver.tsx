@@ -5,15 +5,19 @@ import {
   missesOf,
   padScore,
 } from "@fluency-arcade/core/game/duel";
-import { numberKindOf } from "@fluency-arcade/core/game/minigames/numbers/numberPrompts";
+import {
+  numberKindOf,
+  shownAnswer,
+} from "@fluency-arcade/core/game/minigames/numbers/numberPrompts";
 import { travellerAt } from "@fluency-arcade/core/game/minigames/numbers/ticketOffice";
 import type { PlayedRound } from "@fluency-arcade/core/game/types";
 import { useTranslations } from "next-intl";
-import { type ReactNode, useId } from "react";
+import { useId } from "react";
 
+import { TickIcon } from "@/components/icons/MarkIcons";
 import { LangSpan, wordBreakStyle } from "@/components/LangSpan";
 import { Stik } from "@/features/coach/Stik.tsx";
-import { CrossIcon, TickIcon } from "@/features/duel/ReviewIcons";
+import { MissLine } from "@/features/duel/ReviewList";
 import type { ArcadeResultProps } from "@/game/types";
 
 import { Platform, TravellerSprite } from "./Platform";
@@ -22,35 +26,49 @@ import o from "@/features/duel/gameOver.module.css";
 
 import styles from "./ticketOffice.module.css";
 
-/** Rounds as review rows: what the traveller said, then `mark`, the kind and the answer. */
-function TicketRows({
-  rounds,
-  mark,
-}: {
-  rounds: PlayedRound[];
-  mark: ReactNode;
-}) {
+/**
+ * Rounds as review rows (round 68): the kind as a grey word before what the
+ * traveller said, a tick and the answer, then on a miss what was typed or
+ * picked, struck, or TOO SLOW.
+ */
+function TicketRows({ rounds }: { rounds: PlayedRound[] }) {
   const t = useTranslations();
 
   return (
     <ol className={o.list}>
       {/* Index keys: the list is fixed at game over. */}
-      {rounds.map(({ round }, i) => (
-        <li key={i} className={o.row}>
-          <LangSpan
-            t={round.prompt}
-            className={o.asked}
-            style={wordBreakStyle(round.prompt)}
-          />
-          <span className={`${o.line} ${o.answer}`}>
-            {mark}
-            <span className={styles.reviewKind}>
-              {t(`numbers.kinds.${numberKindOf(round)}`)}
+      {rounds.map((played, i) => {
+        const { round } = played;
+        const kind = numberKindOf(round);
+
+        return (
+          <li key={i} className={o.row}>
+            <span className={o.asked}>
+              <span className={styles.reviewKind}>
+                {t(`numbers.kinds.${kind}`)}
+              </span>
+              <LangSpan t={round.prompt} style={wordBreakStyle(round.prompt)} />
             </span>
-            <LangSpan t={round.reveal} />
-          </span>
-        </li>
-      ))}
+            <span className={`${o.line} ${o.answer}`}>
+              <TickIcon className={o.icon} />
+              <LangSpan t={round.reveal} />
+            </span>
+            {played.reason !== "correct" && (
+              <MissLine
+                miss={{
+                  ...played,
+                  reason: played.reason,
+                  // Typed answers are kept as bare digits; a pick as it was shown.
+                  given:
+                    played.given && !round.options
+                      ? shownAnswer(kind, played.given)
+                      : played.given,
+                }}
+              />
+            )}
+          </li>
+        );
+      })}
     </ol>
   );
 }
@@ -68,13 +86,13 @@ function TicketReview({ rounds }: { rounds: PlayedRound[] }) {
       <h2 id={headingId} className={o.heading}>
         {t("numbers.noTicket", { n: misses.length })}
       </h2>
-      <TicketRows rounds={misses} mark={<CrossIcon />} />
+      <TicketRows rounds={misses} />
       {served.length > 0 && (
         <details className={styles.served}>
           <summary className={`${o.heading} ${styles.servedHeading}`}>
             {t("numbers.served", { n: served.length })}
           </summary>
-          <TicketRows rounds={served} mark={<TickIcon />} />
+          <TicketRows rounds={served} />
         </details>
       )}
     </section>

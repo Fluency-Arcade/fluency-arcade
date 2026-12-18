@@ -38,8 +38,8 @@ export function DueBlock() {
  * DUE TODAY: PRACTISE N DUE opens study mode's DUE deck with its exercise
  * list open (`/study?deck=due`, #786) in the direction counted here, with about how long it takes and the
  * due tomorrow count under it. Its count is what a practice duel over the
- * DUE items (`duePractice`) could ask. Under `PRACTICE_MIN_MISSED` items it can ask, the disabled block
- * says why.
+ * DUE items (`duePractice`) could ask. Under `PRACTICE_MIN_MISSED` items it can ask, it is a disabled
+ * block with the counts; its accessible name says why.
  */
 export function DuePractice({
   due,

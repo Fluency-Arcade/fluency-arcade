@@ -8,12 +8,12 @@ import { missesOf, padScore } from "@fluency-arcade/core/game/duel";
 import type { PlayedRound } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
-import { type CSSProperties, type ReactNode, useId } from "react";
+import { type CSSProperties, useId } from "react";
 
+import { TickIcon } from "../../components/icons/MarkIcons";
 import { LangSpan } from "../../components/LangSpan";
 import { Stik } from "../coach/Stik.tsx";
 import { GameOverPanel } from "../duel/GameOverPanel";
-import { CrossIcon, TickIcon } from "../duel/ReviewIcons";
 import { LevelNudge } from "../level-check/LevelNudge";
 
 import o from "../duel/gameOver.module.css";
@@ -22,14 +22,8 @@ import w from "./wordbies.module.css";
 /** The Wordbies at the top of game over, at Stik, who winces. */
 const MOB = 3;
 
-/** Words, each with its answer beside `mark`, in the shipped review list's rows. */
-function WordRows({
-  rounds,
-  mark,
-}: {
-  rounds: PlayedRound[];
-  mark: ReactNode;
-}) {
+/** Words, each with its answer beside a tick (round 68: the heading says whether they got through), in the shipped review list's rows. */
+function WordRows({ rounds }: { rounds: PlayedRound[] }) {
   return (
     <ol className={o.list}>
       {/* Index keys: the list is fixed at game over. */}
@@ -37,7 +31,7 @@ function WordRows({
         <li key={i} className={o.row}>
           <LangSpan t={round.prompt} className={o.asked} />
           <span className={`${o.line} ${o.answer}`}>
-            {mark}
+            <TickIcon className={o.icon} />
             <LangSpan t={round.reveal} />
           </span>
         </li>
@@ -46,7 +40,7 @@ function WordRows({
   );
 }
 
-/** The words that reached Stik, each beside the miss mark, then the ones knocked out, folded away. */
+/** The words that reached Stik, then the ones knocked out, folded away. */
 function Review({
   misses,
   knocked,
@@ -62,13 +56,13 @@ function Review({
       <h2 id={headingId} className={o.heading}>
         {t("wordbies.gotThrough", { n: misses.length })}
       </h2>
-      <WordRows rounds={misses} mark={<CrossIcon />} />
+      <WordRows rounds={misses} />
       {knocked.length > 0 && (
         <details className={w.knockedOut}>
           <summary className={`${o.heading} ${w.knockedOutHeading}`}>
             {t("wordbies.knockedOut", { n: knocked.length })}
           </summary>
-          <WordRows rounds={knocked} mark={<TickIcon />} />
+          <WordRows rounds={knocked} />
         </details>
       )}
     </section>

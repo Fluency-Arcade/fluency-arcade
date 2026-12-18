@@ -239,6 +239,10 @@
   font-size: calc(18px * var(--s));
 }
 
+.reviewTyped s {
+  text-decoration: line-through 2px var(--wrong-ink);
+}
+
 .reviewMeaning {
   font-family: var(--font-words);
   font-size: calc(14px * var(--s));
@@ -254,20 +258,6 @@
   height: 1em;
   vertical-align: -0.12em;
   background: var(--ink);
-}
-
-/* The HUD's clock, at the step's size. */
-.stepClock {
-  gap: calc(4px * var(--s));
-}
-
-.stepClock .clock {
-  width: calc(14px * var(--s));
-  height: calc(14px * var(--s));
-}
-
-.stepClock .value {
-  font-size: calc(19px * var(--s));
 }
 
 /* ---------- Sizes ---------- */
