@@ -676,13 +676,8 @@ test("Avalanche run: the slope gets steeper, and the first catch ends the run", 
 
   await page.clock.fastForward(RULES.countdownBeatMs);
   await expect(beat(en.countdownGo)).toBeVisible();
-  // GO can be on screen before the effect has set its timer: a fast-forward
-  // then fires nothing. The clock is paused, so the next one lands on the
-  // timer exactly, and the run still starts at a moment the test knows.
-  await expect(async () => {
-    await page.clock.fastForward(RULES.countdownGoMs);
-    await expect(text).toBeVisible({ timeout: 5_000 });
-  }).toPass();
+  await page.clock.fastForward(RULES.countdownGoMs);
+  await expect(text).toBeVisible();
   await expectHydrated(input);
   // At a guest's set pace, three words typed right halfway to the first
   // checkpoint keep Stik ahead of the wave until it, and no further.
