@@ -92,6 +92,8 @@ export interface Round {
   itemKind?: "phrase" | "word";
   /** Listening: the prompt is spoken, never written, until the round is over, and the fuse waits until it has been said once. */
   spoken?: boolean;
+  /** What the voice says when it isn't the prompt as shown: a sum's operators in the pack's words, shown as + and − (#964). */
+  said?: LangText;
   /** Numbers, for a pack with number spelling (#878): the spoken prompt is also shown, written out in words, from the start of the round. */
   written?: true;
   /** The fuse this round plays at, where it isn't its duel's at NORMAL: Dance-off's rounds play at their answer's, scaled by the difficulty (#858). */

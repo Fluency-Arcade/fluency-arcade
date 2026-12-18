@@ -1,3 +1,4 @@
+import { RACE_TEXTS } from "@fluency-arcade/core/config/game";
 import { hasListeningSentences } from "@fluency-arcade/core/game/minigames/listening/listeningRounds";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "use-intl";
@@ -5,21 +6,29 @@ import { useTranslations } from "use-intl";
 import { useSettings } from "@/features/settings/SettingsProvider";
 
 import { ReadyChips } from "./ReadyChips";
-import { textChip, useDifficultyChip, useDirectionChip } from "./useChips";
+import {
+  textSetting,
+  useDifficultyChip,
+  useDirectionSetting,
+} from "./useChips";
 
 /** Each game's three how-to steps, by index. */
 const STEP_INDEXES = [0, 1, 2] as const;
 
-/** Typing race's chips: difficulty, and WORDS or SENTENCES. */
+/** Typing race's row: difficulty, and WORDS or SENTENCES in SETTINGS. */
 export function RaceChips() {
   const t = useTranslations();
   const { raceText, setRaceText } = useSettings();
 
   return (
     <ReadyChips
-      chips={[
-        useDifficultyChip("typing-race"),
-        textChip(t, t("race.textLabel"), raceText, setRaceText),
+      difficulty={useDifficultyChip("typing-race")}
+      settings={[
+        textSetting(t, t("race.textLabel"), {
+          value: raceText,
+          set: setRaceText,
+          open: RACE_TEXTS,
+        }),
       ]}
       steps={STEP_INDEXES.map((i) => t(`race.appSteps.${i}`))}
       rules={[t("race.appRule")]}
@@ -27,27 +36,25 @@ export function RaceChips() {
   );
 }
 
-/** Listening's chips: difficulty, and WORDS or SENTENCES where the pack has sentences for it. */
+/**
+ * Listening's row: difficulty, and WORDS or SENTENCES in SETTINGS. A pack
+ * without sentences for it plays WORDS, with SENTENCES greyed.
+ */
 export function ListeningChips({ pack }: { pack: LanguagePack }) {
   const t = useTranslations();
   const { listeningText, setListeningText } = useSettings();
-  const difficulty = useDifficultyChip("listening");
+  const sentences = hasListeningSentences(pack);
 
   return (
     <ReadyChips
-      chips={
-        hasListeningSentences(pack)
-          ? [
-              difficulty,
-              textChip(
-                t,
-                t("listening.textLabel"),
-                listeningText,
-                setListeningText,
-              ),
-            ]
-          : [difficulty]
-      }
+      difficulty={useDifficultyChip("listening")}
+      settings={[
+        textSetting(t, t("listening.textLabel"), {
+          value: sentences ? listeningText : "words",
+          set: setListeningText,
+          open: sentences ? RACE_TEXTS : ["words"],
+        }),
+      ]}
       // The phone's Listening still picks from four: its card's line says how it plays.
       steps={[
         t("listening.pickDescription", { language: pack.meta.target.name }),
@@ -57,13 +64,14 @@ export function ListeningChips({ pack }: { pack: LanguagePack }) {
   );
 }
 
-/** Wordbies' chips: difficulty and direction. */
+/** Wordbies' row: difficulty, and direction in SETTINGS. */
 export function WordbiesChips({ pack }: { pack: LanguagePack }) {
   const t = useTranslations();
 
   return (
     <ReadyChips
-      chips={[useDifficultyChip("wordbies"), useDirectionChip(pack)]}
+      difficulty={useDifficultyChip("wordbies")}
+      settings={[useDirectionSetting(pack)]}
       steps={STEP_INDEXES.map((i) => t(`wordbies.howTo.steps.${i}`))}
       rules={[t("wordbies.howTo.rule")]}
     />

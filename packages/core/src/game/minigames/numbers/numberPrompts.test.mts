@@ -375,13 +375,17 @@ describe("startNumberDraw", () => {
     const price = rounds.find((r) => r.number === "price");
 
     assert.ok(sum && price);
+    assert.match(sum.prompt.text, /^\d+ [+−] \d+$/);
+    assert.equal(sum.prompt.lang, "ja");
+    assert.ok(sum.said);
     assert.match(
-      sum.prompt.text,
+      sum.said.text,
       new RegExp(
         `^\\d+ (${Object.values(japanese.meta.numbers ?? {}).join("|")}) \\d+$`,
       ),
     );
-    assert.equal(sum.prompt.lang, "ja");
+    assert.equal(sum.said.lang, "ja");
+    assert.equal(price.said, undefined);
     assert.match(price.prompt.text, /^\$\d+ JPY$/);
 
     for (const round of [sum, price]) {
@@ -444,6 +448,26 @@ describe("startNumberDraw for a pack with number spelling (#878)", () => {
       assert.ok(
         isRightAnswer(korean, round, round.reveal.text.replace(/\D/g, "")),
       );
+    }
+  });
+
+  it("shows a sum's operator as a symbol and says it in the pack's words (#964)", () => {
+    const random = seededRandom("spelled sums");
+    const draw = startNumberDraw(korean, say, { year: 2027, random });
+    const sums = Array.from({ length: 80 }, () => draw.next()).filter(
+      (r) => r.number === "sum",
+    );
+    const { plus, minus } = korean.meta.numbers ?? {};
+
+    assert.ok(sums.length > 0);
+
+    for (const round of sums) {
+      const [a, op, b] = round.prompt.text.split(" ");
+
+      assert.ok(op === "+" || op === "−", round.prompt.text);
+      assert.ok(round.said);
+      assert.equal(round.said.text, `${a} ${op === "+" ? plus : minus} ${b}`);
+      assert.equal(round.said.lang, "ko");
     }
   });
 

@@ -10,13 +10,16 @@ import {
   type ArcadeGame,
   nextStep,
 } from "@fluency-arcade/core/features/arcade/arcadeGames";
+import {
+  type SettingRow,
+  settingRow,
+} from "@fluency-arcade/core/features/arcade/settingRow";
 import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
 import type { WordsFrom } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 
 import { type AnswerGame, useAnswerBy, useAnswerIn } from "./answerSettings";
-import { type SettingRow, settingRow } from "./settingRow";
 import { useGameDifficulty, useSoloSettings } from "./soloSettings";
 import { useWordsFrom, type WordMixGame } from "./wordsFrom";
 
