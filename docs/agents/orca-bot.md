@@ -42,7 +42,7 @@ The short list, always asked:
 - anything that costs money, or adds a service, a dependency or an env var,
 - a database schema change or a migration,
 - auth, account data, or what guests can do (ADR 0006, 0008),
-- a brand-new screen with no agreed board on the design canvases (`docs/design.md`). That needs a design round, in its own canvas file, with Matt (AGENTS.md "Working on a feature" step 4).
+- a brand-new screen with no agreed design round (`docs/design.md`). That needs a design round with Matt, as one interactive page shared as an Orca artifact (AGENTS.md "Working on a feature" step 4).
 
 You decide everything else once scope is set: behaviour details, rules and scoring within the scope, pack content (including retiring items, ADR 0007), copy, layout within existing screens, glossary terms and ADRs that record your decisions, and the Demo flow. Also everything a reviewer wouldn't notice: names in the code, how a module is split up, small refactors, fixes for check or lint failures.
 
@@ -97,15 +97,15 @@ Each run:
 3. Pick work: the `ready-for-agent` issues with no open blocker, oldest first, unless Matt set an order on the issue or in chat. Run at most **3** issues at once. Don't run two issues at the same time if they're likely to touch the same files. Put the second one in the queue instead.
 4. Find work: if fewer than 3 workers are running and fewer than 2 `found-by-bot` issues are open, find one bug, small polish or pack-content gap (play the game, read the packs, look at recent PRs). Open it as a spec (see Speccing), labelled `found-by-bot` and `ready-for-agent`, and pick it up like any other issue. If what you found is really a feature, save it for the Ideas check-in instead.
 5. For each picked issue, swap `ready-for-agent` for `in-progress` and start an Orca worker in a new top-level worktree named `issue-<n>-<slug>`. Give the worker a self-contained spec: the issue body and its decisions, this playbook's "What you decide" and "Never" sections, and what counts as done (below). Tell Matt you started it (see Telling Matt).
-6. When a build worker says its PR is open and Checks pass, start its reviewer (see Review).
-7. When a worker reports back, check its evidence, including that every High and Medium finding is answered. Then remove `in-progress`, and tell Matt the PR is ready. The PR closes the issue when Matt merges it.
+6. When a build worker says its branch is built, checks pass locally and the demo is recorded, start its reviewer (see Review). Pass each review and its answers between the two until the review is clear.
+7. When a build worker reports done with its PR link, check its evidence, including that the last review has no High or Medium open. Then remove `in-progress`, and tell Matt the PR is ready. The PR closes the issue when Matt merges it.
 8. End with a summary to Matt: one line per thing started and one line per PR ready, plus any questions waiting on him. If nothing changed, say nothing.
 
 ### What counts as done for a worker
 
 - The branch is cut from `origin/main`, and each commit does one thing.
 - The code follows `docs/standards.md`, and `pnpm format:check && pnpm check:packs && pnpm lint && pnpm lint:css && pnpm knip && pnpm typecheck && pnpm test` passes.
-- Once the PR is open and Checks pass, the worker tells you (one message, not `worker_done`) and keeps watching the PR. After the review lands it fixes or answers each finding (see Review), and only then reports done.
+- Once the branch is built, checks pass locally and the demo is recorded, the worker tells you (one message, not `worker_done`) and waits for the review. It answers each review round (see Review), and only when the review is clear does it push, open the PR, watch Checks until green and report done.
 - The issue's **Demo flow** is recorded at desktop and embedded in the PR (see Demo recording). Phone width too, only if the change is phone-specific UI. If the issue has no Demo flow, the worker records the shortest path from the title screen to the change.
 - Glossary terms are used in code, the PR and commits.
 - Every product decision the worker took is in the issue's **Decisions** as "bot (recommended)".
@@ -122,17 +122,18 @@ Each run:
 
 ## Review
 
-Every PR gets one review from a separate **reviewer worker** before it is ready. Reviews are comments: a reviewer never approves, requests changes or merges.
+Every branch gets a review from a separate **reviewer worker** before its PR exists. Nothing about the review goes on GitHub: no review comments, no answer tables. The files stay in the issue's demo folder. You run each round from your `review-branch` skill.
 
-1. Start the reviewer in the build worker's worktree (`--worktree` set to it), with the PR number, the issue number and these steps.
-2. The reviewer reads `docs/standards.md`, the issue's spec (its **Behaviour** and **Decisions**) and the PR's diff (`gh pr diff <n>`), opening the files around each change. On any PR that adds or changes a page or its fallback, it checks the Loading states rule (`docs/standards.md` §3): the page loads throttled with no blank screen and nothing jumping or changing casing. It grades findings only on lines the PR changed; anything older can become a `found-by-bot` issue suggestion in its report to you.
-3. It posts **one comment review**: `gh pr review <n> --comment --body-file <file>`, in this shape:
+1. When the build worker says its branch is ready for review, start a reviewer in its worktree (`--worktree` set to it), with the issue number, the round number and these steps. Every round gets a fresh reviewer worker, never a reused one.
+2. The reviewer reads `docs/standards.md`, the issue's spec (its **Behaviour** and **Decisions**) and the local diff (`git diff origin/main...HEAD`), opening the files around each change. On any branch that adds or changes a page or its fallback, it checks the Loading states rule (`docs/standards.md` §3): the page loads throttled with no blank screen and nothing jumping or changing casing. It grades findings only on lines the branch changed; anything older can become a `found-by-bot` issue suggestion in its report to you.
+3. It hunts bugs by stress testing, not just reading. It runs the change: rapid taps, refresh or back mid-flow, guest and account, every pack the change touches, empty and very long content, the smallest phone and desktop widths, a slow network. For pure logic it writes throwaway tests with odd inputs, never committed. Each finding says how to show it.
+4. It writes the review to `~/word-duel-demos/issue-<n>-<slug>/review-<round>.md`, in this shape:
 
    ```
    **Spec:** matches #<issue> / differs: <how>
 
    **High**
-   - H1 `packages/core/src/game/duel.ts:142`: <what is wrong>. Breaks: <standards section and rule>. Fix: <suggested fix>.
+   - H1 `packages/core/src/game/duel.ts:142`: <what is wrong>. Breaks: <standards section and rule>. Shown by: <steps or test>. Fix: <suggested fix>.
 
    **Medium**
    - M1 …
@@ -142,10 +143,13 @@ Every PR gets one review from a separate **reviewer worker** before it is ready.
    ```
 
    An empty grade says "None." Findings are numbered so the builder can answer them by number.
-4. The reviewer sends you `worker_done` with the review's link and its counts per grade. Send the link to the build worker.
-5. The build worker fixes every High and Medium finding, or for a Medium explains why not, handles each Low by fixing it or listing it in the PR body as a possible follow-up, pushes, and posts one PR comment answering each finding by number (fixed in `<sha>`, or why not). Then it waits for Checks and reports done.
+5. The reviewer sends you `worker_done` with the file's path and its counts per grade.
+6. Start a fresh **challenger worker** in the same worktree. It tries to disprove each finding: reruns it, reads the code, and checks the cited rule and the spec's **Decisions**. It writes `review-<round>-checked.md` beside the review, marking each finding confirmed, disproved or regraded (with the new grade). Send its path to the build worker; only confirmed findings, at their checked grade, go to the builder.
+7. The build worker fixes every High and Medium finding (a declined Medium needs a reason the reviewer accepts), and fixes each Low or lists it as a follow-up. It writes one line per finding to `review-<round>-answers.md` beside the review (fixed in `<sha>`, or why not), then tells you.
+8. Start the next round with a fresh reviewer and the answers. It reviews the new commits and the answers the same way, and a fresh challenger checks it. Rounds go on until no High or Medium is open, at most 3. If one is still open after round 3, tell Matt as a **Needs you** item, and no PR is opened until he decides.
+9. When the review is clear, the build worker pushes and opens the PR. The body is as in "What counts as done", with the Low follow-ups as one line. It watches Checks until green, then reports done.
 
-A PR reopened by Matt's review comments isn't reviewed again unless the fixes are large; the build worker still follows the standards.
+Fixes for failing Checks after the PR opens aren't reviewed again unless they are large. A PR reopened by Matt's review comments isn't reviewed again unless the fixes are large either; the build worker still follows the standards.
 
 ## Demo recording
 
@@ -175,7 +179,7 @@ The demo runs as a **guest** by default. When the Demo flow needs an account, us
 Matt sets scope. You decide the rest and write the spec.
 
 1. For a feature, agree the scope with Matt: what's in now, and what's deferred to a later ticket. Ask about anything on the short list now, so the build doesn't stop for it. Use `/grill-with-docs` when the scope needs shaping. Bugs, small polish and pack content you found need no scope from Matt.
-2. If it needs a brand-new screen, agree a board with Matt on the round's own canvas. The spec names the agreed boards and links each one (`<canvas link>#artboard-<Board>`, the round canvas, the current canvas or the archive, see `docs/design.md`); there is no export step. Layout within existing screens is yours.
+2. If it needs a brand-new screen, agree a design round with Matt (`docs/design.md`). The spec's Decisions name the agreed option and its slider values and link the round's artifact, and PNGs of the agreed option at each size are attached to the issue; the build is checked against those. An older screen's spec links its boards on the canvases instead. Layout within existing screens is yours.
 3. Decide everything else within the scope yourself, taking your recommended option. Record lasting decisions in `GLOSSARY.md` or an ADR.
 4. For bigger work, split it with `/to-spec` and then `/to-tickets`, so each child issue fits in one PR. Pieces split off for size stay in scope. Deferred pieces become issues labelled `needs-triage`, waiting for Matt's go.
 5. Write the **Demo flow**: the numbered steps a player takes from the title screen to show the change working end to end. Include the edge cases worth seeing, such as a wrong answer, an expired fuse, or a long prompt, and say whether the demo is played as a guest or as an account.
