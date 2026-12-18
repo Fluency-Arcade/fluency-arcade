@@ -2,20 +2,20 @@ import {
   type ComeBack,
   comeBackIn,
 } from "@fluency-arcade/core/features/study/comeBack";
-import type {
-  StudyCard,
-  StudySession,
+import {
+  sessionComeBackTimes,
+  type StudyCard,
+  type StudySession,
 } from "@fluency-arcade/core/features/study/flashcards";
 import {
   type CardRating,
-  comeBackTimes,
   RATINGS,
 } from "@fluency-arcade/core/game/fsrs/cardOf";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 
-import { usePlaySound } from "@/features/sound/usePlaySound";
-import { colors, fonts, pixelShadow } from "@/theme/theme";
+import { PixelButton } from "@/components/ui/PixelButton";
+import { colors } from "@/theme/theme";
 
 /** Each rating's colour, as the web's session styles give them. */
 export const RATING_COLORS = {
@@ -42,21 +42,8 @@ export function Ratings({
   onRate: (rating: CardRating) => void;
 }) {
   const t = useTranslations();
-  const playSound = usePlaySound();
   const now = new Date(flippedAt);
-  const times = comeBackTimes(
-    [
-      ...card.answers,
-      ...session.ratings
-        .filter((r) => r.itemId === card.itemId)
-        .map((r) => ({
-          at: new Date(r.at),
-          right: r.rating !== "again",
-          rating: r.rating,
-        })),
-    ],
-    now,
-  );
+  const times = sessionComeBackTimes(card, session, now);
   const comeBack = (when: ComeBack) =>
     when.unit === "soon"
       ? t("study.comeBack.soon")
@@ -71,23 +58,15 @@ export function Ratings({
         const name = t(`study.ratings.${rating}`);
 
         return (
-          <Pressable
+          <PixelButton
             key={rating}
-            accessibilityRole="button"
+            label={name}
+            detail={when}
             accessibilityLabel={`${name}, ${when}`}
-            onPress={() => {
-              playSound("click");
-              onRate(rating);
-            }}
-            style={({ pressed }) => [
-              styles.rate,
-              { backgroundColor: RATING_COLORS[rating] },
-              pressed && styles.pressed,
-            ]}
-          >
-            <Text style={styles.name}>{name}</Text>
-            <Text style={styles.when}>{when}</Text>
-          </Pressable>
+            onPress={() => onRate(rating)}
+            style={[styles.rate, { backgroundColor: RATING_COLORS[rating] }]}
+            labelStyle={styles.name}
+          />
         );
       })}
     </View>
@@ -96,21 +75,6 @@ export function Ratings({
 
 const styles = StyleSheet.create({
   ratings: { flexDirection: "row", gap: 10 },
-  rate: {
-    flex: 1,
-    alignItems: "center",
-    gap: 4,
-    minHeight: 64,
-    justifyContent: "center",
-    paddingVertical: 8,
-    boxShadow: pixelShadow(4),
-  },
-  pressed: { transform: [{ translateX: 2 }, { translateY: 2 }] },
-  name: {
-    fontFamily: fonts.pixelBold,
-    fontSize: 14,
-    letterSpacing: 1,
-    color: colors.ink,
-  },
-  when: { fontFamily: fonts.pixel, fontSize: 12, color: colors.ink },
+  rate: { flex: 1, gap: 4, minHeight: 64, paddingHorizontal: 4 },
+  name: { fontSize: 14, letterSpacing: 1 },
 });

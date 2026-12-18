@@ -5,7 +5,11 @@
  * without AGAIN. Pure, so the screen only wires it to the clock and keys.
  */
 import { FLASHCARDS_ID, HISTORY_LIMITS, STUDY } from "../../config/game.ts";
-import type { CardAnswer, CardRating } from "../../game/fsrs/cardOf.ts";
+import {
+  type CardAnswer,
+  type CardRating,
+  comeBackTimes,
+} from "../../game/fsrs/cardOf.ts";
 import type { Direction, Reason } from "../../game/types.ts";
 
 /** One dealt flashcard: its item, the card's answers so far (for its come-back times) and its pack note. */
@@ -97,6 +101,31 @@ export function studyReducer(
         ],
       };
   }
+}
+
+/**
+ * When a card would come back after each rating, as of `now`: FSRS's own
+ * preview from its answers so far, this session's ratings of it included
+ * (AGAIN as a miss), for the rating buttons under a flipped card.
+ */
+export function sessionComeBackTimes(
+  card: StudyCard,
+  s: StudySession,
+  now: Date,
+): Record<CardRating, Date> {
+  return comeBackTimes(
+    [
+      ...card.answers,
+      ...s.ratings
+        .filter((r) => r.itemId === card.itemId)
+        .map((r) => ({
+          at: new Date(r.at),
+          right: r.rating !== "again",
+          rating: r.rating,
+        })),
+    ],
+    now,
+  );
 }
 
 /** Each card's first rating: what the session end counts it as. */

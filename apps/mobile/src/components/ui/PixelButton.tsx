@@ -19,6 +19,7 @@ import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
  */
 export function PixelButton({
   label,
+  detail,
   icon,
   onPress,
   variant = "primary",
@@ -31,6 +32,8 @@ export function PixelButton({
 }: {
   /** None for an icon alone, which then needs `accessibilityLabel`. */
   label?: string;
+  /** A small second line under the label (a rating's come-back time). */
+  detail?: string;
   icon?: ReactNode;
   onPress: () => void;
   variant?: "primary" | "quiet";
@@ -79,6 +82,7 @@ export function PixelButton({
           {label}
         </Text>
       )}
+      {detail != null && <Text style={styles.detail}>{detail}</Text>}
     </Pressable>
   );
 }
@@ -109,5 +113,6 @@ const styles = StyleSheet.create({
     letterSpacing: 2,
     color: colors.ink,
   },
+  detail: { fontFamily: fonts.pixel, fontSize: 12, color: colors.ink },
   quietLabel: { fontFamily: fonts.pixel, fontSize: 16, color: colors.board },
 });

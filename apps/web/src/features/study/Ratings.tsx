@@ -3,11 +3,13 @@ import {
   type ComeBack,
   comeBackIn,
 } from "@fluency-arcade/core/features/study/comeBack";
-import type { StudyCard } from "@fluency-arcade/core/features/study/flashcards";
-import type { StudySession } from "@fluency-arcade/core/features/study/flashcards";
+import {
+  sessionComeBackTimes,
+  type StudyCard,
+  type StudySession,
+} from "@fluency-arcade/core/features/study/flashcards";
 import {
   type CardRating,
-  comeBackTimes,
   RATINGS,
 } from "@fluency-arcade/core/game/fsrs/cardOf";
 import { useTranslations } from "next-intl";
@@ -41,19 +43,7 @@ export function Ratings({
 }) {
   const t = useTranslations();
   const now = new Date(flippedAt);
-  const times = comeBackTimes(
-    [
-      ...card.answers,
-      ...session.ratings
-        .filter((r) => r.itemId === card.itemId)
-        .map((r) => ({
-          at: new Date(r.at),
-          right: r.rating !== "again",
-          rating: r.rating,
-        })),
-    ],
-    now,
-  );
+  const times = sessionComeBackTimes(card, session, now);
 
   return (
     <div role="group" aria-label={t("study.rateGroup")} className={c.ratings}>
