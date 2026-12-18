@@ -582,7 +582,7 @@
     "id": "나이.age",
     "kind": "word",
     "target": "나이",
-    "base": ["age"],
+    "base": ["age (how old)"],
     "tier": 1
   },
   {
@@ -2469,7 +2469,7 @@
     "id": "파티.party",
     "kind": "word",
     "target": "파티",
-    "base": ["party"],
+    "base": ["party (celebration)"],
     "tier": 1
   },
   {
@@ -4022,7 +4022,7 @@
     "id": "피부.skin",
     "kind": "word",
     "target": "피부",
-    "base": ["skin"],
+    "base": ["skin (body)"],
     "tier": 2
   },
   {
