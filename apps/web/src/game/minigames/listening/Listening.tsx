@@ -1,3 +1,4 @@
+import { danceOffSounds } from "@fluency-arcade/core/features/sound/arcadeDuelSounds";
 import {
   sampleTypedListeningRound,
   typedListeningRules,
@@ -64,6 +65,6 @@ export const listening: Minigame = {
   hasContent: HAS_CONTENT.listening,
   PlayArea: ListeningPlayArea,
   // Played as Dance-off on the web (#827).
-  arcade: { Result: DanceOffResult },
+  arcade: { Result: DanceOffResult, sounds: danceOffSounds },
   HowTo: ListeningHowTo,
 };

@@ -345,7 +345,12 @@ export function useDuel(
     });
   };
 
-  const fuseLit = useRoundClock({ state, dispatch, begin, advance });
+  const { fuseLit, beatsLeft } = useRoundClock({
+    state,
+    dispatch,
+    begin,
+    advance,
+  });
 
   /** START on the ready screen, or play again after game over. */
   const start = () => dispatch({ type: "countdown" });
@@ -369,5 +374,5 @@ export function useDuel(
       }
     : state;
 
-  return { state: shown, fuseLit, settled, start, submit, spoken };
+  return { state: shown, fuseLit, beatsLeft, settled, start, submit, spoken };
 }
