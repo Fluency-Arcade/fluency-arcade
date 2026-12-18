@@ -1,9 +1,9 @@
 "use client";
-
 import {
   type ComeBack,
   comeBackIn,
 } from "@fluency-arcade/core/features/study/comeBack";
+import type { StudyCard } from "@fluency-arcade/core/features/study/flashcards";
 import type { StudySession } from "@fluency-arcade/core/features/study/flashcards";
 import {
   type CardRating,
@@ -15,7 +15,6 @@ import { useTranslations } from "next-intl";
 import type { Translator } from "@/i18n/translator";
 
 import { Button } from "../../components/ui/Button";
-import type { StudyCard } from "./server/studyDeal";
 
 import c from "./session.module.css";
 

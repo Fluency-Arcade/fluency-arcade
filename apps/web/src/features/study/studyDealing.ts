@@ -1,3 +1,4 @@
+import type { StudyCard } from "@fluency-arcade/core/features/study/flashcards";
 import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
 import type { Difficulty, Direction } from "@fluency-arcade/core/game/types";
 import { loadPack } from "@fluency-arcade/core/packs/index";
@@ -6,7 +7,6 @@ import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { loadStudyDeal } from "@/server/reads";
 
 import { duelsSent } from "../duel/history";
-import type { StudyCard } from "./server/studyDeal";
 
 /**
  * The deck a link opens study mode on, in the shelf's third place: a story

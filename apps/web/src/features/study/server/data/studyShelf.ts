@@ -1,11 +1,11 @@
 import { DIFFICULTIES } from "@fluency-arcade/core/config/game";
 import { newWordIds } from "@fluency-arcade/core/features/study/studySets";
 import {
-  type DueDeck,
   dueDecks,
+  type StudyShelf,
 } from "@fluency-arcade/core/features/study/studyShelf";
 import { answerTimeMs } from "@fluency-arcade/core/features/wordbook/dueToday";
-import type { Difficulty, Direction } from "@fluency-arcade/core/game/types";
+import type { Difficulty } from "@fluency-arcade/core/game/types";
 import { isPackId, loadPack } from "@fluency-arcade/core/packs/index";
 import { cacheLife, cacheTag } from "next/cache";
 
@@ -15,13 +15,6 @@ import { readAnsweredIds } from "./answered";
 import { readAnswerRows } from "./due";
 
 import "server-only";
-
-/** What the study screen's decks show: each direction's DUE deck, the account's average answer time for its ABOUT N MIN, and how many NEW WORDS each difficulty has. */
-export type StudyShelf = {
-  due: Record<Direction, DueDeck>;
-  answerMs: number;
-  newWords: Record<Difficulty, number>;
-};
 
 /**
  * An account's study screen in one pack (#764), as `/study` and the hub's

@@ -1,4 +1,4 @@
-import type { StudyCard } from "./studyDeal";
+import type { StudyCard } from "@fluency-arcade/core/features/study/flashcards";
 
 /** The app keeps no copy of a deal; no other cache may keep an account's cards. */
 const PRIVATE = { "Cache-Control": "private, no-store" };

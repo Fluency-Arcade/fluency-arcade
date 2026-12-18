@@ -1,5 +1,5 @@
 "use client";
-
+import type { StudyCard } from "@fluency-arcade/core/features/study/flashcards";
 import type { StudySession } from "@fluency-arcade/core/features/study/flashcards";
 import type { CardRating } from "@fluency-arcade/core/game/fsrs/cardOf";
 import type {
@@ -13,7 +13,6 @@ import type { ReactNode } from "react";
 import { WordWithReading } from "../../components/LangSpan";
 import { Button } from "../../components/ui/Button";
 import { Ratings } from "./Ratings";
-import type { StudyCard } from "./server/studyDeal";
 import type { StudyRun } from "./studyDealing";
 
 import c from "./session.module.css";

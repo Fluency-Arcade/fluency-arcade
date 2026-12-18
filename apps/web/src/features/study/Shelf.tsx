@@ -1,7 +1,7 @@
 "use client";
-
 import type { StudyExercise } from "@fluency-arcade/core/features/study/studyExercises";
 import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
+import type { StudyShelf } from "@fluency-arcade/core/features/study/studyShelf";
 import type { Direction } from "@fluency-arcade/core/game/types";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
@@ -12,7 +12,6 @@ import { DirectionSwitch } from "../settings/SettingsSwitches";
 import { ChevronIcon } from "./DeckIcons";
 import { DueDeck, LockedDeck, NewDeck } from "./Decks";
 import { LinkedDeck } from "./LinkedDeck";
-import type { StudyShelf } from "./server/data/studyShelf";
 import type { LinkedSet } from "./studyDealing";
 import { studyDirection } from "./studyDirection";
 

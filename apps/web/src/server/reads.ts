@@ -9,9 +9,9 @@
  * these is a public endpoint, so it reads the session itself and returns
  * only the caller's own data.
  */
-
 import type { GameOverReads } from "@fluency-arcade/core/features/coach/gameOverReads";
 import type { DailyStatus } from "@fluency-arcade/core/features/daily/daily";
+import type { StudyCard } from "@fluency-arcade/core/features/study/flashcards";
 import type { MissedLists } from "@fluency-arcade/core/features/study/missedLists";
 import { LABELS } from "@fluency-arcade/core/features/wordbook/itemLabel";
 import type { GroupedEntry } from "@fluency-arcade/core/features/wordbook/wordbook";
@@ -23,10 +23,7 @@ import { readDailyStatus } from "../features/daily/server/data/daily";
 import { readDueCards } from "../features/study/server/data/due";
 import { readMissedLists } from "../features/study/server/data/missed";
 import { missedListsFor } from "../features/study/server/missedListsFor";
-import {
-  readStudyDeal,
-  type StudyCard,
-} from "../features/study/server/studyDeal";
+import { readStudyDeal } from "../features/study/server/studyDeal";
 import { readWordbookGroups } from "../features/wordbook/server/wordbookGroups";
 import { currentUserId } from "./auth";
 

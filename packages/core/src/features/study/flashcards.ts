@@ -5,8 +5,15 @@
  * without AGAIN. Pure, so the screen only wires it to the clock and keys.
  */
 import { FLASHCARDS_ID, HISTORY_LIMITS, STUDY } from "../../config/game.ts";
-import type { CardRating } from "../../game/fsrs/cardOf.ts";
+import type { CardAnswer, CardRating } from "../../game/fsrs/cardOf.ts";
 import type { Direction, Reason } from "../../game/types.ts";
+
+/** One dealt flashcard: its item, the card's answers so far (for its come-back times) and its pack note. */
+export type StudyCard = {
+  itemId: string;
+  answers: CardAnswer[];
+  note: string | null;
+};
 
 /** One rating given: the card, the rating, the time from showing it to the flip, and when. */
 export type GivenRating = {

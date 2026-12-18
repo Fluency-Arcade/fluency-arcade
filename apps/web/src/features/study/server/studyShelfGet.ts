@@ -1,4 +1,4 @@
-import type { StudyShelf } from "./data/studyShelf";
+import type { StudyShelf } from "@fluency-arcade/core/features/study/studyShelf";
 
 /** The app keeps the shelf with TanStack Query; no other cache may keep an account's cards. */
 const PRIVATE = { "Cache-Control": "private, no-store" };

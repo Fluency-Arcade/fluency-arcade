@@ -1,0 +1,120 @@
+/**
+ * Unit tests for reading the study routes' JSON (#780): the shelf and a
+ * session's dealt cards, as the mobile app gets them.
+ *
+ *   pnpm test
+ */
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+
+import { studyCardsFromJson, studyShelfFromJson } from "./studyJson.ts";
+
+const SHELF = {
+  due: {
+    toTarget: { due: ["gato.cat"], tomorrow: 1, cards: 3 },
+    toBase: { due: [], tomorrow: 0, cards: 0 },
+  },
+  answerMs: 4000,
+  newWords: { easy: 10, normal: 20, hard: 30 },
+};
+
+describe("studyShelfFromJson", () => {
+  it("reads a shelf as the route sends it", () => {
+    assert.deepEqual(
+      studyShelfFromJson(JSON.parse(JSON.stringify(SHELF))),
+      SHELF,
+    );
+  });
+
+  for (const [name, bad] of [
+    ["nothing", null],
+    ["a list", []],
+    [
+      "a missing direction",
+      { ...SHELF, due: { toTarget: SHELF.due.toTarget } },
+    ],
+    [
+      "a due list that isn't ids",
+      {
+        ...SHELF,
+        due: { ...SHELF.due, toBase: { due: [1], tomorrow: 0, cards: 0 } },
+      },
+    ],
+    ["no answer time", { ...SHELF, answerMs: "4s" }],
+    ["a missing difficulty", { ...SHELF, newWords: { easy: 1, normal: 2 } }],
+  ] as const) {
+    it(`is null for ${name}`, () => {
+      assert.equal(studyShelfFromJson(bad), null);
+    });
+  }
+});
+
+describe("studyCardsFromJson", () => {
+  it("reads dealt cards, their answers' times as dates", () => {
+    assert.deepEqual(
+      studyCardsFromJson([
+        {
+          itemId: "gato.cat",
+          answers: [
+            { at: "2026-12-01T10:00:00.000Z", right: true, rating: "good" },
+            { at: "2026-12-02T10:00:00.000Z", right: false, rating: null },
+            { at: "2026-12-03T10:00:00.000Z", right: true },
+          ],
+          note: "A pet.",
+        },
+        { itemId: "perro.dog", answers: [], note: null },
+      ]),
+      [
+        {
+          itemId: "gato.cat",
+          answers: [
+            {
+              at: new Date("2026-12-01T10:00:00.000Z"),
+              right: true,
+              rating: "good",
+            },
+            {
+              at: new Date("2026-12-02T10:00:00.000Z"),
+              right: false,
+              rating: null,
+            },
+            {
+              at: new Date("2026-12-03T10:00:00.000Z"),
+              right: true,
+              rating: null,
+            },
+          ],
+          note: "A pet.",
+        },
+        { itemId: "perro.dog", answers: [], note: null },
+      ],
+    );
+  });
+
+  for (const [name, bad] of [
+    ["nothing", null],
+    ["an object", {}],
+    ["a card without an id", [{ answers: [], note: null }]],
+    [
+      "a time that isn't one",
+      [{ itemId: "a", answers: [{ at: "soon", right: true }], note: null }],
+    ],
+    [
+      "a rating that isn't one",
+      [
+        {
+          itemId: "a",
+          answers: [
+            { at: "2026-12-01T10:00:00.000Z", right: true, rating: "meh" },
+          ],
+          note: null,
+        },
+      ],
+    ],
+    ["a note that isn't text", [{ itemId: "a", answers: [], note: 3 }]],
+  ] as const) {
+    it(`is null for ${name}`, () => {
+      assert.equal(studyCardsFromJson(bad), null);
+    });
+  }
+});
