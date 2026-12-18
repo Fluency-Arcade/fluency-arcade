@@ -1,3 +1,4 @@
+import type { DuelSoundPicker } from "@fluency-arcade/core/features/sound/arcadeDuelSounds";
 import type { DuelState } from "@fluency-arcade/core/game/duel";
 import type { AnimatingPair } from "@fluency-arcade/core/game/matchBoard";
 import type {
@@ -17,7 +18,6 @@ import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import type { ComponentType, ReactNode } from "react";
 
 import type { Account } from "../features/account/useAccount";
-import type { DuelSoundPicker } from "../features/sound/useSoloDuelSounds";
 
 /** Props for a minigame's title-screen preview and how-to steps. */
 export interface ShowcaseProps {

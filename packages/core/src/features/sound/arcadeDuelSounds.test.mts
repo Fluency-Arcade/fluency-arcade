@@ -1,7 +1,7 @@
 /**
  * Unit tests for which sounds Dance-off and Ticket office play on top of a
- * duel's: the combo's climbing coin, Dance-off's record scratch and its fuse
- * ticks on the beat, and Ticket office's ding, stamps and station chime.
+ * duel's: the combo's climbing coin, Dance-off's record scratch and no fuse
+ * ticks, and Ticket office's ding, stamps and station chime.
  *
  *   pnpm test
  */
@@ -26,7 +26,6 @@ const view = (over: Partial<ArcadeSoundView> = {}): ArcadeSoundView => ({
   result: null,
   combo: 0,
   comboLost: 0,
-  beatsLeft: 16,
   ...over,
 });
 
@@ -98,42 +97,12 @@ describe("danceOffSounds", () => {
     assert.deepEqual(danceOffSounds(view(), miss(0)), ["heartBreak"]);
   });
 
-  it("ticks on each of the last four beats, not on the fuse's segments", () => {
-    const ticks = [16, 6, 5, 4, 3, 2, 1].map((beatsLeft, i, all) =>
-      danceOffSounds(
-        view({ beatsLeft: all[i - 1] ?? 16, fuseLit: 8 - i }),
-        view({ beatsLeft, fuseLit: 7 - i }),
-      ),
+  it("never ticks: the last pips flash instead, as ticks would fight the drum loop", () => {
+    const ticks = [6, 5, 4, 3, 2, 1].map((fuseLit) =>
+      danceOffSounds(view({ fuseLit: fuseLit + 1 }), view({ fuseLit })),
     );
 
-    assert.deepEqual(ticks, [
-      [],
-      [],
-      [],
-      ["tick"],
-      ["tick"],
-      ["tick"],
-      ["tick"],
-    ]);
-  });
-
-  it("never ticks as the next round fills the beats again, or on a time-out", () => {
-    assert.deepEqual(
-      danceOffSounds(view({ beatsLeft: 1 }), view({ beatsLeft: 16 })),
-      [],
-    );
-    assert.deepEqual(
-      danceOffSounds(
-        view({ beatsLeft: 1 }),
-        view({
-          phase: "resolving",
-          beatsLeft: 0,
-          fxKey: 1,
-          outcome: outcome({ loser: "you", reason: "timeout", points: 0 }),
-        }),
-      ),
-      ["heartBreak"],
-    );
+    assert.deepEqual(ticks, [[], [], [], [], [], []]);
   });
 });
 
@@ -147,6 +116,12 @@ describe("ticketOfficeSounds", () => {
       [1, 2, 3, 4, 5].map((combo) => ticketOfficeSounds(view(), right(combo))),
       [["paid"], ["paidX2"], ["paidX3"], ["paidX4"], ["paidX4"]],
     );
+  });
+
+  it("stamps a comeback's PAID too, its coin up the combo", () => {
+    assert.deepEqual(ticketOfficeSounds(view(), right(2, { comeback: true })), [
+      "paidX2",
+    ]);
   });
 
   it("stamps VOID before the heart breaks, on a wrong answer or out of patience", () => {

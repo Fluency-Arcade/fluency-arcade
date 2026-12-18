@@ -1,6 +1,9 @@
-import { DANCE_OFF } from "@fluency-arcade/core/config/game";
+import { DANCE_OFF, FUSE_SEGMENTS } from "@fluency-arcade/core/config/game";
 import type { DuelState } from "@fluency-arcade/core/game/duel";
-import { comboLost } from "@fluency-arcade/core/game/minigames/listening/danceOff";
+import {
+  comboLost,
+  pipsWarn,
+} from "@fluency-arcade/core/game/minigames/listening/danceOff";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
@@ -101,11 +104,14 @@ function Chips({ state }: { state: DuelState }) {
 export function DanceScene({
   state,
   calling = false,
+  fuseLit = FUSE_SEGMENTS,
   overlay,
 }: {
   state: DuelState;
   /** Boom is saying the word. */
   calling?: boolean;
+  /** The round's fuse segments left: in its last quarter the last pips flash. */
+  fuseLit?: number;
   overlay?: ReactNode;
 }) {
   const beatMs = state.fuseMs / DANCE_OFF.roundBeats;
@@ -114,7 +120,7 @@ export function DanceScene({
 
   return (
     <div className={`${d.scene} ${over ? d.sceneOver : ""}`}>
-      {round && <DanceLane state={state} />}
+      {round && <DanceLane state={state} warn={pipsWarn(fuseLit)} />}
       <DanceSprite
         sheet={d.boom}
         {...BOOM}
