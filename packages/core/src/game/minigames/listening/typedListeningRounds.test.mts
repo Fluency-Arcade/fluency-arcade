@@ -20,13 +20,17 @@ import {
 } from "../../../packs/index.ts";
 import { isRightAnswer } from "../../answer.ts";
 import type { MinigameOptions, Round } from "../../types.ts";
+import { withWordChoices } from "../multiple-choice/multipleChoiceRounds.ts";
 import {
   buildSentenceRound,
   builtSentence,
   fullSentence,
   isBuildable,
 } from "../sentence-building/sentenceBuildingRounds.ts";
-import { hasListeningSentences } from "./listeningRounds.ts";
+import {
+  buildListeningRound,
+  hasListeningSentences,
+} from "./listeningRounds.ts";
 import {
   buildTypedListeningRound,
   buildTypedListeningSentenceRound,
@@ -319,6 +323,37 @@ describe("startTypedListeningDraw: PICK in the target language", () => {
 
         assert.equal(round.answerLang.code, pack.meta.target.code);
         assert.equal(round.promptKind, "toTarget");
+      }
+    });
+  }
+});
+
+describe("a heard word's options (#963)", () => {
+  // Said the same, written apart: 花 and 鼻 are both はな, 书 and 输 both shū.
+  const SAID_ALIKE = [
+    { packId: "ja-en", heard: "花", alike: "鼻", meaning: "nose" },
+    { packId: "zh-en", heard: "书", alike: "输", meaning: "to lose (a game)" },
+  ];
+
+  for (const { packId, heard, alike, meaning } of SAID_ALIKE) {
+    it(`${packId}: never offers a word said like ${heard} as a wrong one, and takes it typed`, async () => {
+      const pack = await loadPack(packId);
+      const word = askableWords(pack).find((w) => w.target === heard);
+
+      assert.ok(word);
+      const typed = buildTypedListeningRound(pack, word);
+
+      assert.ok(isRightAnswer(pack, typed, alike));
+
+      for (let i = 0; i < 20; i++) {
+        const picked = withWordChoices(pack, word, typed, "toTarget");
+        const meanings = buildListeningRound(pack, word, Math.random);
+
+        assert.ok(!picked.options?.includes(alike), picked.options?.join());
+        assert.ok(
+          !meanings.options?.includes(meaning),
+          meanings.options?.join(),
+        );
       }
     });
   }

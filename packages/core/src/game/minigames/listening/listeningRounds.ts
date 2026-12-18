@@ -28,13 +28,22 @@ import {
 import { fullSentence } from "../sentence-building/sentenceBuildingRounds.ts";
 import { drawWords } from "../shared/wordMix.ts";
 
-/** A word's target forms as they are said: a clarifier, "bat (animal)", is not read out. */
+/**
+ * A word's target forms as they are said, its reading too: 花 and 鼻 are both
+ * read はな, so the ear can't tell them apart. A clarifier, "bat (animal)", is
+ * not read out.
+ */
 export const saidForms = (word: WordItem) =>
-  [word.target, ...(word.targetAlt ?? [])].map(withoutClarifier);
+  [
+    word.target,
+    ...(word.targetAlt ?? []),
+    ...(word.reading ? [word.reading] : []),
+  ].map(withoutClarifier);
 
 /**
  * The meanings of every word that sounds like this one: "bat (animal)" and
- * "bat (sports)" can't be told apart by ear, so either meaning is right.
+ * "bat (sports)", or 花 (flower) and 鼻 (nose), can't be told apart by ear,
+ * so either meaning is right.
  */
 export function heardBases(pack: LanguagePack, word: WordItem): string[] {
   const said = new Set(saidForms(word));
