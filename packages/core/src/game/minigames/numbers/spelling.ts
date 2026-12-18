@@ -39,16 +39,14 @@ export function sumWords(pack: LanguagePack): SumOps {
   return words;
 }
 
-/** The prompt as the module reads it, a sum with these operators or the pack's words. Only drawn for a pack with counters, so their absence is a bug. */
+/** The prompt as the module reads it, a sum with these operators. Only drawn for a pack with counters, so their absence is a bug. */
 function spellable(
   pack: LanguagePack,
   prompt: NumberPrompt,
-  ops?: SumOps,
+  ops: SumOps,
 ): SpellablePrompt {
   if (prompt.kind === "sum") {
-    const opWord = (ops ?? sumWords(pack))[prompt.op];
-
-    return { kind: "sum", a: prompt.a, opWord, b: prompt.b };
+    return { kind: "sum", a: prompt.a, opWord: ops[prompt.op], b: prompt.b };
   }
 
   if (prompt.kind === "count") {
@@ -65,14 +63,14 @@ function spellable(
 }
 
 /**
- * The prompt written out in the pack's words, a sum's operators in its words
- * or the ones given (the screen's symbols, #964), or nothing for a pack with
- * no spelling module (heard only).
+ * The prompt written out in the pack's words, a sum with the operators given
+ * (the pack's words, or the screen's symbols, #964), or nothing for a pack
+ * with no spelling module (heard only).
  */
 export function spellPrompt(
   pack: LanguagePack,
   prompt: NumberPrompt,
-  ops?: SumOps,
+  ops: SumOps,
 ): SaidNumber | undefined {
   const spell = numberSpeller(pack.meta.id);
 
