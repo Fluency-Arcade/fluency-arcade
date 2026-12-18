@@ -16,6 +16,11 @@ import {
   APP_ARCADE_GAMES,
   type AppArcadeGame,
 } from "../../game/minigames/mobileMinigames.ts";
+import {
+  APP_EXERCISES,
+  type AppExercise,
+  type AppStudySet,
+} from "../study/studyDrill.ts";
 
 /** What the device remembers: the language, the game settings, sound and the level check's, nothing else. */
 export interface StoredSettings {
@@ -40,13 +45,18 @@ export interface StoredSettings {
   levelNudges: number;
   /** Each arcade game's own difficulty, once the player has changed it on its ready screen; until then it plays `difficulty`. */
   ownDifficulty: Partial<Record<AppArcadeGame, Difficulty>>;
+  /** Each study deck's exercise (#883), Flashcards until picked in its list. SCENE keeps one for every scene. */
+  studyExercise: Record<AppStudySet, AppExercise>;
 }
 
 /** The settings as the device keeps them: strings, or null for one never stored. */
 export type StoredStrings = Record<
-  Exclude<keyof StoredSettings, "ownDifficulty">,
+  Exclude<keyof StoredSettings, "ownDifficulty" | "studyExercise">,
   string | null
-> & { ownDifficulty: Record<AppArcadeGame, string | null> };
+> & {
+  ownDifficulty: Record<AppArcadeGame, string | null>;
+  studyExercise: Record<AppStudySet, string | null>;
+};
 
 /** The difficulty a game plays at: its own once set there, else the shared one. */
 export const difficultyOf = (
@@ -65,7 +75,7 @@ const NUDGE_COUNTS = Array.from(
  * no longer be chosen asks for the language again, and any other unknown
  * value is a first launch's (Normal, base → target, study mode's target →
  * base, WORDS, sound on, Easy,
- * no level check had and no nudges left).
+ * no level check had and no nudges left, Flashcards).
  * `null` is a value never stored.
  */
 export function parseSettings(stored: StoredStrings): StoredSettings {
@@ -99,5 +109,14 @@ export function parseSettings(stored: StoredStrings): StoredSettings {
     levelNudges:
       NUDGE_COUNTS.find((n) => String(n) === stored.levelNudges) ?? 0,
     ownDifficulty,
+    studyExercise: {
+      due: exerciseOf(stored.studyExercise.due),
+      new: exerciseOf(stored.studyExercise.new),
+      scene: exerciseOf(stored.studyExercise.scene),
+    },
   };
 }
+
+/** A deck's stored exercise, or Flashcards for one the app doesn't have. */
+const exerciseOf = (stored: string | null): AppExercise =>
+  APP_EXERCISES.find((e) => e === stored) ?? "flashcards";

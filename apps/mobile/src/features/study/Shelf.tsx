@@ -1,4 +1,3 @@
-import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
 import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
@@ -13,6 +12,7 @@ import { colors, fonts } from "@/theme/theme";
 import { CHEVRON_ROWS } from "./DeckArt";
 import { DueDeck, NewDeck, SceneDeck } from "./Decks";
 import { DirectionSwitch } from "./DirectionSwitch";
+import type { AppExercise, AppStudySet } from "./studyDrill";
 import { studyShelfQuery } from "./studyQueries";
 
 /** A story mode scene's deck, when study mode was opened from the scene: its name and how many words it deals. */
@@ -38,7 +38,7 @@ export function Shelf({
   scene: LinkedScene | null;
   busy: boolean;
   failed: boolean;
-  onStudy: (set: StudySet) => void;
+  onStudy: (set: AppStudySet, exercise: AppExercise) => void;
 }) {
   const t = useTranslations();
   const router = useRouter();
@@ -75,20 +75,20 @@ export function Shelf({
           answerMs={shelf?.answerMs ?? null}
           waiting={!isError}
           busy={busy}
-          onStudy={() => onStudy("due")}
+          onStudy={(exercise) => onStudy("due", exercise)}
         />
         <NewDeck
           counts={shelf?.newWords ?? null}
           first={due !== null && due.due.length === 0}
           waiting={!isError}
           busy={busy}
-          onStudy={() => onStudy("new")}
+          onStudy={(exercise) => onStudy("new", exercise)}
         />
         {scene && (
           <SceneDeck
             scene={scene}
             busy={busy}
-            onStudy={() => onStudy("scene")}
+            onStudy={(exercise) => onStudy("scene", exercise)}
           />
         )}
       </ScrollView>

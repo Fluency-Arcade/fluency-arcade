@@ -54,7 +54,12 @@ export const deckStyles = StyleSheet.create({
     letterSpacing: 1,
     color: colors.muted,
   },
-  button: { alignSelf: "flex-start", minHeight: 52, paddingHorizontal: 26 },
+  /** STUDY and the ▾ beside it, one split button. */
+  split: { flexDirection: "row", alignSelf: "flex-start" },
+  splitPart: { minHeight: 52 },
+  button: { paddingHorizontal: 22 },
+  /** The ▾, its border over STUDY's. */
+  more: { width: 44, paddingHorizontal: 0, marginLeft: -BORDER },
   /** A deck's STUDY that isn't its lit one: outlined in ink on the board. */
   outlined: { backgroundColor: colors.white, borderColor: colors.ink },
   buttonLabel: { fontSize: 18 },

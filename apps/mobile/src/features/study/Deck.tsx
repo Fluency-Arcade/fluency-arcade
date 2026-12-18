@@ -1,16 +1,16 @@
-import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
 import type { ReactNode } from "react";
 import { Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
-import { PixelButton } from "@/components/ui/PixelButton";
-
 import { DeckArt } from "./DeckArt";
 import { deckStyles as s } from "./deckStyles";
+import { StudyButton } from "./StudyButton";
+import type { AppExercise, AppStudySet } from "./studyDrill";
 
 /**
  * One deck: its pixel cards and name, what it holds (`children`), and
- * STUDY with the session's size (`words`, null while the shelf is read).
+ * STUDY with the session's size (`words`, null while the shelf is read)
+ * and the deck's exercise list.
  * `lit` is the deck to study first, `off` one with nothing in it, whose
  * STUDY is disabled with `offLabel` saying why.
  */
@@ -24,13 +24,13 @@ export function Deck({
   onStudy,
   children,
 }: {
-  set: StudySet;
+  set: AppStudySet;
   lit: boolean;
   off: boolean;
   offLabel?: string;
   words: number | null;
   busy: boolean;
-  onStudy: () => void;
+  onStudy: (exercise: AppExercise) => void;
   children: ReactNode;
 }) {
   const t = useTranslations();
@@ -44,17 +44,14 @@ export function Deck({
         </Text>
       </View>
       {children}
-      <PixelButton
-        label={
-          words !== null && words > 0
-            ? t("study.studyCount", { n: words })
-            : t("study.study")
-        }
-        accessibilityLabel={off ? offLabel : undefined}
-        disabled={off || busy}
-        onPress={onStudy}
-        style={[s.button, !lit && s.outlined]}
-        labelStyle={s.buttonLabel}
+      <StudyButton
+        set={set}
+        words={words}
+        lit={lit}
+        off={off}
+        offLabel={offLabel}
+        busy={busy}
+        onStudy={onStudy}
       />
     </View>
   );

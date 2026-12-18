@@ -24,6 +24,7 @@ const NONE = {
   levelCheck: null,
   levelNudges: null,
   ownDifficulty: { wordbies: null, "typing-race": null, listening: null },
+  studyExercise: { due: null, new: null, scene: null },
 };
 
 describe("parseSettings", () => {
@@ -40,6 +41,11 @@ describe("parseSettings", () => {
       levelCheck: null,
       levelNudges: 0,
       ownDifficulty: {},
+      studyExercise: {
+        due: "flashcards",
+        new: "flashcards",
+        scene: "flashcards",
+      },
     });
   });
 
@@ -55,6 +61,11 @@ describe("parseSettings", () => {
       sound: "off",
       storyDifficulty: "hard",
       ownDifficulty: { wordbies: "easy", "typing-race": "hard" },
+      studyExercise: {
+        due: "word-strike",
+        new: "matching-pairs",
+        scene: "multiple-choice",
+      },
     };
 
     assert.deepEqual(
@@ -129,6 +140,17 @@ describe("parseSettings", () => {
         ownDifficulty: { ...NONE.ownDifficulty, listening: "brutal" },
       }).ownDifficulty,
       {},
+    );
+  });
+
+  it("studies a deck as Flashcards for an exercise the app doesn't have", () => {
+    // Gap Guard is a web study exercise the app doesn't offer yet (#882).
+    assert.deepEqual(
+      parseSettings({
+        ...NONE,
+        studyExercise: { due: "gap-guard", new: "juggling", scene: null },
+      }).studyExercise,
+      { due: "flashcards", new: "flashcards", scene: "flashcards" },
     );
   });
 });
