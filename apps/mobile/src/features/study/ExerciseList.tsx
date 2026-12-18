@@ -9,6 +9,7 @@ import {
   useWindowDimensions,
   View,
 } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslations } from "use-intl";
 
 import { PixelArt } from "@/components/ui/PixelArt";
@@ -21,10 +22,20 @@ import { APP_EXERCISES, type AppExercise } from "./studyDrill";
 /** Where a deck's STUDY sits on screen, measured when its ▾ is pressed. */
 export type Anchor = { x: number; y: number; h: number };
 
-/** The list's width, its gap from STUDY, and the room it takes: four rows and the frame. */
+/** The list's width, its gap from STUDY, its rows' height and gap, and its padding. */
 const LIST_WIDTH = 268;
 const DROP = 10;
-const LIST_ROOM = 220;
+const ROW = 44;
+const ROW_GAP = 6;
+const PAD = 10;
+const SHADOW = 8;
+/** The room the list takes above STUDY: its rows, gaps, padding, frame, shadow and gap. */
+const LIST_ROOM =
+  APP_EXERCISES.length * ROW +
+  (APP_EXERCISES.length - 1) * ROW_GAP +
+  2 * (PAD + BORDER) +
+  SHADOW +
+  DROP;
 
 /**
  * A deck's exercise list as the account menu opens (`at`, null while
@@ -47,6 +58,7 @@ export function ExerciseMenu({
 }) {
   const t = useTranslations();
   const { height } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
 
   return (
     <Modal
@@ -67,7 +79,7 @@ export function ExerciseMenu({
           style={[
             styles.menu,
             { left: at.x },
-            at.y >= LIST_ROOM + DROP
+            at.y >= insets.top + LIST_ROOM
               ? { bottom: height - at.y + DROP }
               : { top: at.y + at.h + DROP },
           ]}
@@ -157,16 +169,16 @@ const styles = StyleSheet.create({
   menu: {
     position: "absolute",
     width: LIST_WIDTH,
-    padding: 10,
+    padding: PAD,
     backgroundColor: colors.board,
     borderWidth: BORDER,
     borderColor: colors.ink,
-    boxShadow: pixelShadow(8),
+    boxShadow: pixelShadow(SHADOW),
   },
-  group: { gap: 6 },
+  group: { gap: ROW_GAP },
   // Each exercise a small white block, as on the board.
   row: {
-    minHeight: 44,
+    minHeight: ROW,
     paddingHorizontal: 12,
     backgroundColor: colors.white,
     borderWidth: BORDER,
