@@ -12,7 +12,7 @@ import { useState } from "react";
 
 import { Button } from "../../components/ui/Button";
 import { ToggleGroup } from "../../components/ui/ToggleGroup";
-import { ScriptBars } from "./ScriptBars";
+import { ScriptTileContent } from "./ScriptTileContent";
 
 import l from "./level.module.css";
 
@@ -37,7 +37,6 @@ export function ScriptStep({
   const t = useTranslations();
 
   const [answer, setAnswer] = useState<ScriptAnswer>(FIRST_SCRIPT);
-  const { target } = pack.meta;
 
   return (
     <>
@@ -48,24 +47,9 @@ export function ScriptStep({
         value={answer}
         onValueChange={setAnswer}
         className={l.whereTiles}
-        optionClassName={() => l.whereTile}
+        optionClassName={() => `${l.whereTile} ${l.scriptTile}`}
         renderOption={(a) => (
-          <>
-            <ScriptBars answer={a} />
-            <span className={l.whereName}>
-              {t(`levelCheck.scriptAnswers.${a}.name`)}
-            </span>
-            <span className={l.whereLine}>
-              {t.rich(`levelCheck.scriptAnswers.${a}.line`, {
-                sample: t(`levelCheck.script.${script}.sample`),
-                lang: (chunks) => (
-                  <span lang={target.code} dir={target.dir}>
-                    {chunks}
-                  </span>
-                ),
-              })}
-            </span>
-          </>
+          <ScriptTileContent answer={a} script={script} pack={pack} />
         )}
       />
       <Button

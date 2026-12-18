@@ -1,5 +1,4 @@
 import {
-  type AskedScript,
   askedScript,
   FIRST_SCRIPT,
   FIRST_WHERE,
@@ -14,7 +13,7 @@ import { getTranslations } from "next-intl/server";
 
 import { packVars } from "../../components/packVars";
 import { Bar, Skeleton } from "../../components/Skeleton";
-import { ScriptBars } from "./ScriptBars";
+import { ScriptTileContent } from "./ScriptTileContent";
 
 import n from "../../components/nav.module.css";
 import styles from "../duel/game.module.css";
@@ -27,17 +26,18 @@ const TILES = Object.keys(WHERE_ANSWERS) as WhereAnswer[];
 const SCRIPT_TILES = Object.keys(SCRIPT_ANSWERS) as ScriptAnswer[];
 
 /**
- * `/level`'s fallback: the level check's bar with STEP 1, and its first
- * screen in their real classes. Before the pack is known (`pack` null), and
- * on a latin-script pack, that is WHERE ARE YOU?, its heading flat and A FEW
- * BASICS picked as at first; on a pack `askedScript` names, CAN YOU READ …?
- * with YES picked (#790).
+ * `/level`'s fallback: the level check's bar and its first screen in their
+ * real classes. Before the pack is known (`pack` null, the static shell) it
+ * shows only what every pack's first step shares: the step text and heading
+ * flat, and one flat block where the tiles go, which CAN YOU READ …? and
+ * WHERE ARE YOU? fill alike. Once the pack is known it shows that step,
+ * CAN YOU READ …? with YES picked on a pack `askedScript` names (#790), else
+ * WHERE ARE YOU? with A FEW BASICS.
  */
 export async function LevelSkeleton({ pack }: { pack: PackShell | null }) {
   const t = await getTranslations();
 
-  const script = pack && askedScript(pack);
-  const of = stepCount(script != null);
+  const of = stepCount(pack != null && askedScript(pack) != null);
 
   return (
     <div
@@ -57,21 +57,23 @@ export async function LevelSkeleton({ pack }: { pack: PackShell | null }) {
             </h1>
             <div className={n.barCorner}>
               <span className={l.stepText}>
-                <span className={l.wide}>
-                  {t("levelCheck.step", { n: 1, of })}
-                </span>
-                <span className={l.narrow}>
-                  {t("levelCheck.stepShort", { n: 1, of })}
-                </span>
+                {pack ? (
+                  <>
+                    <span className={l.wide}>
+                      {t("levelCheck.step", { n: 1, of })}
+                    </span>
+                    <span className={l.narrow}>
+                      {t("levelCheck.stepShort", { n: 1, of })}
+                    </span>
+                  </>
+                ) : (
+                  <Bar width={6} dim />
+                )}
               </span>
             </div>
           </header>
           <main className={l.main}>
-            {pack && script ? (
-              <ScriptTiles pack={pack} script={script} />
-            ) : (
-              <WhereTiles />
-            )}
+            <FirstStep pack={pack} />
             <span className={`${l.go} ${l.goSkeleton}`}>
               {t("levelCheck.continue")}
             </span>
@@ -82,79 +84,79 @@ export async function LevelSkeleton({ pack }: { pack: PackShell | null }) {
   );
 }
 
-/** WHERE ARE YOU?'s heading, flat, and its tiles with their signal bars. */
-async function WhereTiles() {
+/** The first step's heading and tiles, or flat blocks while `pack` is null. */
+async function FirstStep({ pack }: { pack: PackShell | null }) {
   const t = await getTranslations();
+
+  const script = pack && askedScript(pack);
+
+  if (!pack) {
+    return (
+      <>
+        <h2 className={l.heading}>
+          <Bar width={24} dim />
+        </h2>
+        <div className={l.whereTiles}>
+          <span className={`${l.whereTile} ${l.tilesSkeleton}`} />
+        </div>
+      </>
+    );
+  }
+
+  if (script) {
+    return (
+      <>
+        <h2 className={l.heading}>
+          {t(`levelCheck.script.${script}.heading`)}
+        </h2>
+        <div className={l.whereTiles}>
+          {SCRIPT_TILES.map((a) => (
+            <span
+              key={a}
+              className={`${l.whereTile} ${l.scriptTile}`}
+              data-state={a === FIRST_SCRIPT ? "on" : "off"}
+            >
+              <ScriptTileContent answer={a} script={script} pack={pack} />
+            </span>
+          ))}
+        </div>
+      </>
+    );
+  }
 
   return (
     <>
       <h2 className={l.heading}>
-        <Bar width={24} dim />
+        {t("levelCheck.whereHeading", {
+          language: pack.meta.target.name.toUpperCase(),
+        })}
       </h2>
-      <div className={l.whereTiles}>
-        {TILES.map((w, i) => (
-          <span
-            key={w}
-            className={l.whereTile}
-            data-state={w === FIRST_WHERE ? "on" : "off"}
-          >
-            <span className={l.bars}>
-              {TILES.map((b, k) => (
-                <span key={b} className={`${l.bar} ${k <= i ? l.barOn : ""}`} />
-              ))}
-            </span>
-            <span className={l.whereName}>
-              {t(`levelCheck.where.${w}.name`)}
-            </span>
-            <span className={l.whereLine}>
-              {t(`levelCheck.where.${w}.line`)}
-            </span>
-          </span>
-        ))}
-      </div>
+      <WhereTiles />
     </>
   );
 }
 
-/** CAN YOU READ …?'s heading and its YES and NOT YET tiles. */
-async function ScriptTiles({
-  pack,
-  script,
-}: {
-  pack: PackShell;
-  script: AskedScript;
-}) {
+/** WHERE ARE YOU?'s tiles with their signal bars, A FEW BASICS picked. */
+async function WhereTiles() {
   const t = await getTranslations();
 
-  const { target } = pack.meta;
-
   return (
-    <>
-      <h2 className={l.heading}>{t(`levelCheck.script.${script}.heading`)}</h2>
-      <div className={l.whereTiles}>
-        {SCRIPT_TILES.map((a) => (
-          <span
-            key={a}
-            className={l.whereTile}
-            data-state={a === FIRST_SCRIPT ? "on" : "off"}
-          >
-            <ScriptBars answer={a} />
-            <span className={l.whereName}>
-              {t(`levelCheck.scriptAnswers.${a}.name`)}
-            </span>
-            <span className={l.whereLine}>
-              {t.rich(`levelCheck.scriptAnswers.${a}.line`, {
-                sample: t(`levelCheck.script.${script}.sample`),
-                lang: (chunks) => (
-                  <span lang={target.code} dir={target.dir}>
-                    {chunks}
-                  </span>
-                ),
-              })}
-            </span>
+    <div className={l.whereTiles}>
+      {TILES.map((w, i) => (
+        <span
+          key={w}
+          className={l.whereTile}
+          data-state={w === FIRST_WHERE ? "on" : "off"}
+        >
+          <span className={l.bars}>
+            {TILES.map((b, k) => (
+              <span key={b} className={`${l.bar} ${k <= i ? l.barOn : ""}`} />
+            ))}
           </span>
-        ))}
-      </div>
-    </>
+          <span className={l.whereName}>{t(`levelCheck.where.${w}.name`)}</span>
+          <span className={l.whereLine}>{t(`levelCheck.where.${w}.line`)}</span>
+        </span>
+      ))}
+    </div>
   );
 }

@@ -30,12 +30,13 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function LevelPage() {
   return (
     <Suspense fallback={<LevelSkeleton pack={null} />}>
-      <PackSkeleton />
+      <PackHole />
     </Suspense>
   );
 }
 
-async function PackSkeleton() {
+/** Reads the chosen pack, so the check's own skeleton shows that pack's first step while the account and the words load. */
+async function PackHole() {
   const pack = getPackShell(shownPackId(await readChosenPack()));
 
   return (

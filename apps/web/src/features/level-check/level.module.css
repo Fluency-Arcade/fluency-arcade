@@ -101,6 +101,21 @@
   box-shadow: 8px 8px 0 #000;
 }
 
+/*
+ * CAN YOU READ …?'s two tiles fill the box of WHERE ARE YOU?'s four (two
+ * rows and the gap), so the first step is one size on every pack and
+ * `/level`'s skeleton needn't know the pack (#790).
+ */
+.scriptTile,
+.tilesSkeleton {
+  height: calc((2 * 190px + 24px) * var(--s));
+}
+
+/* `/level`'s skeleton before the pack is known: one flat block in that box. */
+.tilesSkeleton {
+  grid-column: 1 / -1;
+}
+
 /* Tiles, not joined boxes: none overlaps the one before it. */
 .whereTile + .whereTile {
   margin-inline-start: 0;
@@ -502,6 +517,11 @@
   .whereTile {
     height: 176px;
     padding: 14px;
+  }
+
+  .scriptTile,
+  .tilesSkeleton {
+    height: calc(2 * 176px + 14px);
   }
 
   .bars {
