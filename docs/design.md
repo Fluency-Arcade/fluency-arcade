@@ -1,14 +1,15 @@
-# Design canvas
+# Design
 
-Every Fluency Arcade mock-up lives on a design canvas (private artifacts), and only there; the repo keeps no copy. Each round explores two to four options for one screen or feature, as boards; the agreed one is then built in `src/`. New screens follow an agreed board (AGENTS.md, Working on a feature).
+Each design round is one interactive page, shared to Matt as an Orca artifact (see "Design rounds" below). The design canvases (private artifacts) are the record of the boards up to now: their links and board names still resolve, so old issues, specs and code comments that name a board still open. New rounds no longer go on a canvas, and nothing is folded into them. The repo keeps no copy of any mock-up.
 
-There are two long-lived canvases and a small one per open round:
+There are two canvases:
 
 - **Current canvas**, https://claude.ai/artifact/CkFtR7tDWH1riUSWJYoF8A: the boards that shipped or are agreed (126), one **page per area** (use the page selector at the top left): Hub and language step (21 boards), Single player (30), Study and Wordbook (22), Duel (44), Account (9). One more page holds the 27 boards of the multiplayer area removed in #766 (ADR 0030) until they move to the archive. Open it on the Hub page.
 - **Archive canvas** (read-only), https://claude.ai/artifact/9HsPT5gf5UN9NRocnbhxvW: every other board (244, plus 16 `*Src` copies), under its original name: options that were not built, earlier rounds, history. Board frames are locked.
-- **A round canvas** for each design round in progress (see "Design rounds" below).
 
-All are private. Pages are in one file, so a board on one page can import a board on another: the Study and Wordbook page (and the retired multiplayer page) use the source boards `LayoutSet` (Single player page) and `NavDoorsHub`, `NavKit*` (Hub page). It is not known whether the canvas skips loading the boards of pages that are not open; if the file is slow, split an area into its own canvas.
+Some rounds had a round canvas of their own; their row in "What was built" links it.
+
+All are private. The current canvas's pages are in one file, so a board on one page can import a board on another: the Study and Wordbook page (and the retired multiplayer page) use the source boards `LayoutSet` (Single player page) and `NavDoorsHub`, `NavKit*` (Hub page). It is not known whether the canvas skips loading the boards of pages that are not open; if the file is slow, split an area into its own canvas.
 
 The old single canvas with all 27 rounds, https://claude.ai/artifact/4aRo9VYK8D2ZWZp2Nifpis, stays as an untouched backup until Matt removes it. Old issues, specs and code comments that link to it still open; the board names in them (`DifficultyRow`, `LayoutSet*`) resolve in the current canvas or the archive.
 
@@ -40,7 +41,7 @@ The archive holds the rest: for example `Attract*`, `HowToGap`, `MinExplain`, `M
 
 ## What was built
 
-The code in `src/` is the source of truth for what shipped; the boards show the options considered and why the shipped one looks the way it does. Later rounds refine earlier ones, so the newest round on a screen wins. Every board named in the "Built" column is on a page of the current canvas.
+The code in `src/` is the source of truth for what shipped; the boards show the options considered and why the shipped one looks the way it does. Later rounds refine earlier ones, so the newest round on a screen wins. Every board named in the "Built" column is on a page of the current canvas. Rounds made as an artifact have no boards: their row links the artifact and names the option and its slider values.
 
 | Round | Built | How it carried on |
 | --- | --- | --- |
@@ -124,16 +125,16 @@ The code in `src/` is the source of truth for what shipped; the boards show the 
 | 59 · Level check (#769) | B · Word grid (`Lv59BDesk`, `Lv59BPhone`, `Lv59Adjust`; source board `Lv59Kit`, option `b`; round canvas https://claude.ai/artifact/ULR39qMgviMh5V7ceYjtmY): the FIND YOUR LEVEL bar with the step and SKIP (BACK on a retake) (`LevelBar.tsx`); WHERE ARE YOU? as four tiles (`WhereStep.tsx`); a band of 15 word tiles, five columns or three on a phone (`BandStep.tsx`); the quick check with four meanings, keys 1 to 4 (`QuickStep.tsx`); the result with the difficulty row and the band list (`ResultStep.tsx`, `BandRows.tsx`); TOO EASY? and TOUGH ONE? under a solo game over's result (`LevelNudge.tsx`); FIND MY LEVEL under the difficulty switch (`FindMyLevel.tsx`) | FIND MY LEVEL sits under the switch, as the side column is too narrow for the board's one row. A FEW BASICS is picked at first. The board's Word Strike game over is a Typing race, Listening or Wordbies one, as Word Strike left the Single player area (#805). Options A and C stay on the round canvas; the mobile app is #792 |
 | 61 · Avalanche run (#828) | A · text under the scene, as agreed: no name plate and no time bar (`Av61APlay*`, `Av61AReady*`, `Av61ARight*`, `Av61AMiss*`, `Av61AHarder*`, `Av61ACaught*`, `Av61AOver*`, `Av61AOverCaught*`; source board `Av61Kit`). The boards are local, in `~/orca/design/issue-821-avalanche-run/boards/`, until they move to a round canvas. Typing race's run as AVALANCHE RUN: the HUD, the scene with Stik on his sledge and the snow wave (`AvalancheScene.tsx`, sprites in `public/brand/avalanche/`), the text over two lines; STEEPER! at 0:40 and 0:20, CAUGHT!; game over on the shared panel under the lodge or the wave, with GOT AWAY or CAUGHT (`RaceGameOver.tsx`). Since #923 the run has no time limit: the HUD clock counts up the time survived, STEEPER! comes every 20 s, and game over is only under the wave, with CAUGHT and LASTED m:ss; the lodge and GOT AWAY are gone. Since #837 one catch ends the run: no CAUGHT ×n chip in the HUD, and the boards' CAUGHT ×n is built as plain CAUGHT under GAME OVER | Web only; the mobile app keeps Typing race's look. Card preview and how-to unchanged (#820). Boards not yet folded into the current canvas |
 
-When a design round is agreed and built, add its row here.
+When a design round is agreed and built, add its row here: link the round's artifact and name the option and its slider values.
 
 ## Design rounds
 
-Each new design round goes in its own small canvas file, not into the current or the archive canvas. That keeps every canvas quick to open and a round's options together while they are compared.
+Each design round is one self-contained interactive HTML page, shared to Matt as an Orca artifact. Agents can't reach claude.ai canvases, so new rounds don't use them.
 
-1. Create a new private canvas for the round, named for it (for example "Fluency Arcade round 28: <topic>"), and put its boards in it under names that do not clash with existing boards. Link it from the issue.
-2. Agree an option with Matt on that canvas. Specs and issues link the agreed boards there.
-3. Build the agreed option in `src/`, then add the round's row to "What was built".
-4. Fold the agreed boards into the current canvas, on the page of their screen (copy the board files, with any bigger board they import; add a page if a new area appears). Move the round's other options, and any older board the new one replaces, to the archive canvas. Keep every board's name. Then the round canvas can go.
+1. Make the page in the round's folder outside the repo (`~/orca/design/<issue>-<topic>/`). It shows two to four options as tabs. Each option renders at every device size: phone 390×844, tablet portrait 820×1180, tablet landscape 1180×820 and desktop 1280×800, plus an ALL view with them side by side.
+2. Give it sliders for the values that are a matter of taste (sizes, gaps, radius, an accent's hue, animation speed, a timer's length) and toggles for states (long text, empty, skeleton).
+3. Share it with Matt as an Orca artifact and link it from the issue. Matt tunes it and copies the page's picks line: the option and its slider values, also as a URL hash that reopens the page as picked.
+4. Put the agreed option, its slider values and the artifact link in the spec's Decisions, and attach PNGs of the agreed option at each size to the issue. Builders and reviewers check the build against those.
+5. Build it in `src/`, then add the round's row to "What was built".
 
-Nothing is deleted when boards move: a name always exists in the current canvas or the archive.
-
+Pixel art is still drawn in Aseprite. The round's working files stay in its folder; the repo keeps no copy.

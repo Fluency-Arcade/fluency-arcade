@@ -23,7 +23,7 @@ Fluency Arcade (`GAME_NAME` in `packages/core/src/config/game.ts`; the repo and 
 - `docs/standards.md`: the code standards, and how review findings are graded.
 - `README.md`: code layout, how to add a language pack or a minigame. Source is grouped by feature (ADR 0019): in `apps/web`, an area's files live in `src/features/<area>/`, each minigame in `src/game/minigames/<minigame>/`, and `src/components`, `src/lib` and `src/server` hold only generic parts. Plain rules, packs and interface text live at the same paths under `packages/core/src/`, which never imports React, Next.js, the DOM or an app (ADR 0025).
 - GitHub issues: planned work (see Agent skills below).
-- `docs/design.md`: the design canvases, the only home of the mock-ups: the current canvas (https://claude.ai/artifact/CkFtR7tDWH1riUSWJYoF8A, private; shipped and agreed boards, one page per area), the read-only archive (https://claude.ai/artifact/9HsPT5gf5UN9NRocnbhxvW; every other board), how to read a board, and which option was built in each round (the built navigation is round 20). Read the agreed board before building a screen.
+- `docs/design.md`: how a design round works (one interactive page per round, shared as an Orca artifact) and the design canvases, the record of the boards up to now: the current canvas (https://claude.ai/artifact/CkFtR7tDWH1riUSWJYoF8A, private; shipped and agreed boards, one page per area), the read-only archive (https://claude.ai/artifact/9HsPT5gf5UN9NRocnbhxvW; every other board), how to read a board, and which option was built in each round (the built navigation is round 20). Before building a screen, read the agreed design round named in its spec (option, slider values, PNGs); an older screen's board stays on the canvases.
 
 ### Commits and pull requests
 
@@ -34,7 +34,7 @@ Fluency Arcade (`GAME_NAME` in `packages/core/src/config/game.ts`; the repo and 
 1. Find or open a GitHub issue for it.
 2. Shape it with `/grill-with-docs`, which updates `GLOSSARY.md` and adds ADRs as decisions land.
 3. For bigger work, `/to-spec` then `/to-tickets` to break it into issues.
-4. Visual changes: mock them up in a new canvas file for the round and agree before building (see `docs/design.md`). Once built, add a row for the design round to the "What was built" table in `docs/design.md` and fold the agreed boards into the current canvas, on their area's page.
+4. Visual changes: mock them up as the round's interactive page, shared as an Orca artifact, and agree before building (see `docs/design.md`). Once built, add a row for the design round to the "What was built" table in `docs/design.md`, linking the artifact and naming the option and its slider values.
 
 ## Agent skills
 
