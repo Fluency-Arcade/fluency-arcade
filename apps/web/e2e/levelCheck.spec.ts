@@ -78,6 +78,17 @@ async function findMyLevel(page: Page) {
   return page.getByRole("link", { name: en.levelCheck.findMyLevel });
 }
 
+/** CAN YOU READ …? answered with `answer` (YES is picked at first). */
+async function readsScript(page: Page, answer: "yes" | "notYet" = "yes") {
+  const tile = page.getByRole("radio", {
+    name: new RegExp(en.levelCheck.scriptAnswers[answer].name),
+  });
+
+  await expectHydrated(tile);
+  await tile.click();
+  await page.getByRole("button", { name: en.levelCheck.continue }).click();
+}
+
 /** BRAND NEW on Where are you?: EASY, with no word check. */
 async function brandNew(page: Page) {
   const tile = page.getByRole("radio", {
@@ -122,6 +133,10 @@ for (const [pack, language] of [
     }) => {
       await page.goto("/");
 
+      if (pack === "ja-en") {
+        await readsScript(page);
+      }
+
       await expect(
         page.getByRole("heading", {
           name: t("levelCheck.whereHeading", { language }),
@@ -151,9 +166,7 @@ test("A new account can SKIP the level check, and then gets the hub", async ({
 
   await expectHydrated(skip);
   await expect(
-    page.getByRole("heading", {
-      name: t("levelCheck.whereHeading", { language: "KOREAN" }),
-    }),
+    page.getByRole("heading", { name: en.levelCheck.script.hangul.heading }),
   ).toBeVisible();
   await skip.click();
   await expect(hubLink(page)).toBeVisible();
@@ -164,11 +177,33 @@ test("A new account can SKIP the level check, and then gets the hub", async ({
   await expect(hubLink(page)).toBeVisible();
 });
 
+test("NOT YET on CAN YOU READ HANGUL? sets EASY and opens the hub, as BRAND NEW does", async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto("/");
+  // A phone shows the step's short text.
+  await expect(
+    page.getByText(
+      t(isMobile ? "levelCheck.stepShort" : "levelCheck.step", {
+        n: 1,
+        of: 4,
+      }),
+    ),
+  ).toBeVisible();
+  await readsScript(page, "notYet");
+  await expect(hubLink(page)).toBeVisible();
+
+  await openDifficulty(page);
+  await expectDifficulty(page, en.difficulty.names.easy);
+});
+
 test("A new account finds its level: band 2 fails, band 1 passes, 4 of 5 in the quick check sets NORMAL", async ({
   page,
   isMobile,
 }) => {
   await page.goto("/");
+  await readsScript(page);
 
   const chats = page.getByRole("radio", {
     name: new RegExp(en.levelCheck.where.chats.name),
@@ -230,6 +265,7 @@ test("FIND MY LEVEL retakes the check from a game's HOW TO PLAY, with BACK in pl
   await expect(
     page.getByRole("button", { name: en.levelCheck.skip }),
   ).toHaveCount(0);
+  await readsScript(page);
   await brandNew(page);
   await expect(page).toHaveURL("/arcade");
 
@@ -243,6 +279,7 @@ test("A Typing race all right after the check asks TOO EASY?, and MOVE UP sets t
   baseURL,
 }) => {
   await page.goto("/");
+  await readsScript(page);
   await brandNew(page);
   await expect(hubLink(page)).toBeVisible();
   await keepCookie(context, baseURL);

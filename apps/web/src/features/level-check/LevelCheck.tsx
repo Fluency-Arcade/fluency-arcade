@@ -1,26 +1,17 @@
 "use client";
 
-import { LEVEL_CHECK } from "@fluency-arcade/core/config/game";
-import {
-  type Band,
-  levelCheck,
-  type LevelCheckAction,
-  type LevelCheckState,
-} from "@fluency-arcade/core/features/level-check/levelCheck";
-import type { Difficulty } from "@fluency-arcade/core/game/types";
+import { askedScript } from "@fluency-arcade/core/features/level-check/levelCheck";
 import { getPackShell, loadPack } from "@fluency-arcade/core/packs/index";
-import { use, useReducer, useTransition } from "react";
-
-import { setEveryDifficulty } from "@/features/arcade/soloSettings";
+import { use } from "react";
 
 import { packVars } from "../../components/packVars";
 import { PortalRoot } from "../../components/ui/PortalRoot";
 import { BandStep } from "./BandStep";
 import { LevelBar } from "./LevelBar";
-import { levelNudges } from "./levelNudges";
 import { QuickStep } from "./QuickStep";
 import { ResultStep } from "./ResultStep";
-import { finishLevelCheck } from "./server/levelCheckDone";
+import { ScriptStep } from "./ScriptStep";
+import { useLevelCheck } from "./useLevelCheck";
 import { WhereStep } from "./WhereStep";
 
 import n from "../../components/nav.module.css";
@@ -30,12 +21,10 @@ import l from "./level.module.css";
 /** Where the check is taken: `/`'s first visit (SKIP), or a retake from a game (BACK goes to the ARCADE page). */
 export type LevelPlace = "first" | "retake";
 
-const WHERE: LevelCheckState = { step: "where" };
-
 /**
- * The level check (#769, boards Lv59BDesk and Lv59BPhone): WHERE ARE YOU?,
- * the word bands, the quick check and the result, which sets this
- * browser's difficulty and starts the game over nudges. SKIP or the end
+ * The level check (#769, boards Lv59BDesk and Lv59BPhone): CAN YOU READ …?
+ * on a pack not written in latin letters (#790), WHERE ARE YOU?, the word
+ * bands, the quick check and the result, which sets this browser's difficulty and starts the game over nudges. SKIP or the end
  * set its cookie and open the hub, or the ARCADE page after a retake.
  * Suspends until the pack's words have loaded; `madeUp` is the pack's
  * made-up words, read on the server.
@@ -51,42 +40,11 @@ export function LevelCheck({
 }) {
   // One promise per pack (`loadPack` shares it), so `use` waits once.
   const pack = use(loadPack(packId));
-  const deck = { pack, madeUp };
-  const [state, dispatch] = useReducer(
-    (s: LevelCheckState, a: LevelCheckAction) => levelCheck(deck, s, a),
-    WHERE,
+  const script = askedScript(pack);
+  const { state, dispatch, leaving, finish, begin, readScript } = useLevelCheck(
+    { pack, madeUp },
+    place,
   );
-  const [leaving, startLeaving] = useTransition();
-
-  /** Sets the difficulty found (none on SKIP) and leaves the check. */
-  const finish = (difficulty: Difficulty | null) => {
-    if (leaving) {
-      return;
-    }
-
-    if (difficulty) {
-      setEveryDifficulty(difficulty);
-      levelNudges.set(String(LEVEL_CHECK.nudgeGames));
-    }
-
-    startLeaving(async () => {
-      await finishLevelCheck(place);
-    });
-  };
-
-  const begin = (band: Band | null) => {
-    if (leaving) {
-      return;
-    }
-
-    if (band === null) {
-      finish("easy");
-
-      return;
-    }
-
-    dispatch({ type: "begin", band, seed: String(Math.random()) });
-  };
 
   return (
     <PortalRoot
@@ -94,8 +52,21 @@ export function LevelCheck({
       style={packVars(getPackShell(packId))}
     >
       <div className={`${n.screen} ${l.frame}`}>
-        <LevelBar step={state.step} place={place} onSkip={() => finish(null)} />
+        <LevelBar
+          step={state.step}
+          scriptAsked={script !== null}
+          place={place}
+          onSkip={() => finish(null)}
+        />
         <main className={l.main}>
+          {state.step === "script" && script && (
+            <ScriptStep
+              pack={pack}
+              script={script}
+              busy={leaving}
+              onContinue={readScript}
+            />
+          )}
           {state.step === "where" && (
             <WhereStep pack={pack} busy={leaving} onContinue={begin} />
           )}

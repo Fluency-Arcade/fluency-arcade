@@ -1,6 +1,10 @@
 "use client";
 
-import type { LevelCheckState } from "@fluency-arcade/core/features/level-check/levelCheck";
+import {
+  type LevelCheckState,
+  stepCount,
+  stepNumber,
+} from "@fluency-arcade/core/features/level-check/levelCheck";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
@@ -11,26 +15,27 @@ import type { LevelPlace } from "./LevelCheck";
 import n from "../../components/nav.module.css";
 import l from "./level.module.css";
 
-/** Each step's number in STEP n OF 3; the result has none. */
-const STEP_NUMBER = { where: 1, band: 2, quick: 3, result: null } as const;
-
 /**
  * The level check's top bar (board Lv59Kit): BACK on a retake only, the
- * FIND YOUR LEVEL strip, the step, and SKIP on a first visit until the
+ * FIND YOUR LEVEL strip, the step (of 4 when `scriptAsked`), and SKIP on a first visit until the
  * result.
  */
 export function LevelBar({
   step,
+  scriptAsked,
   place,
   onSkip,
 }: {
   step: LevelCheckState["step"];
+  /** Whether the check opens on CAN YOU READ …?, which counts one more step. */
+  scriptAsked: boolean;
   place: LevelPlace;
   onSkip: () => void;
 }) {
   const t = useTranslations();
 
-  const number = STEP_NUMBER[step];
+  const number = stepNumber(step, scriptAsked);
+  const of = stepCount(scriptAsked);
 
   return (
     <header className={`${n.bar} ${l.bar}`}>
@@ -56,10 +61,10 @@ export function LevelBar({
           ) : (
             <>
               <span className={l.wide}>
-                {t("levelCheck.step", { n: number })}
+                {t("levelCheck.step", { n: number, of })}
               </span>
               <span className={l.narrow}>
-                {t("levelCheck.stepShort", { n: number })}
+                {t("levelCheck.stepShort", { n: number, of })}
               </span>
             </>
           )}
