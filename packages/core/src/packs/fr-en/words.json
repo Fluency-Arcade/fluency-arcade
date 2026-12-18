@@ -4429,7 +4429,7 @@
     "id": "le-portable.mobile",
     "kind": "word",
     "target": "le portable",
-    "base": ["mobile", "mobile phone", "cell phone", "cellphone"],
+    "base": ["mobile phone", "mobile", "cell phone", "cellphone"],
     "tier": 2,
     "everyday": true
   },
