@@ -68,7 +68,7 @@ export function DanceLane({
       ))}
       {result !== "rival" && (
         <DanceSprite
-          sheet={`${d.beat} ${result ? "" : d.note}`}
+          sheet={`${d.beat} ${result ? "" : d.laneNote}`}
           {...(result
             ? NOTE_MISSED
             : { x: FIRST_PIP.x, y: FIRST_PIP.y - NOTE_LIFT })}
