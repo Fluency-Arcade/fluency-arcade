@@ -1,4 +1,8 @@
-import type { LevelCheckState } from "@fluency-arcade/core/features/level-check/levelCheck";
+import {
+  type LevelCheckState,
+  stepCount,
+  stepNumber,
+} from "@fluency-arcade/core/features/level-check/levelCheck";
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
@@ -8,8 +12,8 @@ import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 /** Where the check is taken: the first screen (SKIP), or a retake from a game's HOW TO PLAY (BACK). */
 export type LevelPlace = "first" | "retake";
 
-/** Each step's number in n/3; the result has none. */
-const STEP_NUMBER = { where: 1, band: 2, quick: 3, result: null } as const;
+/** The mobile app's check doesn't ask about the script yet (#994). */
+const SCRIPT_ASKED = false;
 
 /**
  * The level check's top bar (boards Lv59Kit, Lv59BPhone): BACK on a retake
@@ -27,7 +31,8 @@ export function LevelBar({
   onBack: () => void;
 }) {
   const t = useTranslations();
-  const number = STEP_NUMBER[step];
+  const number = stepNumber(step, SCRIPT_ASKED);
+  const of = stepCount(SCRIPT_ASKED);
 
   return (
     <>
@@ -44,10 +49,10 @@ export function LevelBar({
         <View style={styles.corner}>
           {number !== null && (
             <Text
-              accessibilityLabel={t("levelCheck.step", { n: number })}
+              accessibilityLabel={t("levelCheck.step", { n: number, of })}
               style={styles.step}
             >
-              {t("levelCheck.stepShort", { n: number })}
+              {t("levelCheck.stepShort", { n: number, of })}
             </Text>
           )}
           {place === "first" && number !== null && (

@@ -1,4 +1,8 @@
-import { hasMadeUp, loadMadeUp } from "@fluency-arcade/core/packs/index";
+import {
+  getPackShell,
+  hasMadeUp,
+  loadMadeUp,
+} from "@fluency-arcade/core/packs/index";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
@@ -6,6 +10,7 @@ import { Suspense } from "react";
 
 import { ScreenProvider } from "@/components/ScreenAccount";
 import { shownPackId } from "@/features/language/packCookie";
+import { readChosenPack } from "@/features/language/server/chosenPack";
 import { LevelCheck } from "@/features/level-check/LevelCheck";
 import { LevelSkeleton } from "@/features/level-check/LevelSkeleton";
 import { loadScreen } from "@/server/data/screen";
@@ -16,10 +21,26 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("levelCheck.pageTitle"), robots: { index: false } };
 }
 
-/** The shell is static; the check streams in once the chosen pack and the account are read (ADR 0011). */
+/**
+ * The shell is static; the check streams in once the chosen pack and the
+ * account are read (ADR 0011). The pack's cookie is read first, so the
+ * skeleton shows that pack's first step (CAN YOU READ …? on Korean, #790)
+ * while the account and the words load.
+ */
 export default function LevelPage() {
   return (
-    <Suspense fallback={<LevelSkeleton />}>
+    <Suspense fallback={<LevelSkeleton pack={null} />}>
+      <PackHole />
+    </Suspense>
+  );
+}
+
+/** Reads the chosen pack, so the check's own skeleton shows that pack's first step while the account and the words load. */
+async function PackHole() {
+  const pack = getPackShell(shownPackId(await readChosenPack()));
+
+  return (
+    <Suspense fallback={<LevelSkeleton pack={pack} />}>
       <Retake />
     </Suspense>
   );

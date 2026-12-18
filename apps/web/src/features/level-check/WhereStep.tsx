@@ -68,7 +68,15 @@ export function WhereStep({
         variant="primary"
         className={l.go}
         aria-disabled={busy}
-        onClick={() => onContinue(WHERE_ANSWERS[where])}
+        onClick={(e) => {
+          // CAN YOU READ …?'s CONTINUE sits in this one's place: the second
+          // click of a double-click there must not answer this step unseen.
+          if (e.detail > 1) {
+            return;
+          }
+
+          onContinue(WHERE_ANSWERS[where]);
+        }}
       >
         {t("levelCheck.continue")}
       </Button>

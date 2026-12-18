@@ -101,6 +101,16 @@
   box-shadow: 8px 8px 0 #000;
 }
 
+/*
+ * CAN YOU READ …?'s two tiles, at the top of a box as tall as WHERE ARE
+ * YOU?'s two rows, so CONTINUE sits in the same place on every pack and
+ * `/level`'s skeleton needn't know the pack (#790).
+ */
+.pairTiles {
+  align-content: start;
+  height: calc((2 * 190px + 24px) * var(--s));
+}
+
 /* Tiles, not joined boxes: none overlaps the one before it. */
 .whereTile + .whereTile {
   margin-inline-start: 0;
@@ -502,6 +512,10 @@
   .whereTile {
     height: 176px;
     padding: 14px;
+  }
+
+  .pairTiles {
+    height: calc(2 * 176px + 14px);
   }
 
   .bars {

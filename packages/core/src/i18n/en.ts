@@ -74,10 +74,36 @@ export const en = {
     title: "FIND YOUR LEVEL",
     pageTitle: "Find your level",
     loading: "Loading the level check",
-    step: "STEP {n} OF 3",
-    stepShort: "{n}/3",
+    step: "STEP {n} OF {of}",
+    stepShort: "{n}/{of}",
     done: "DONE",
     skip: "SKIP",
+    /**
+     * CAN YOU READ …?, the first step on a pack not written in latin
+     * letters, by the pack's script: its name and a sample of it.
+     */
+    script: {
+      hangul: {
+        heading: "CAN YOU READ HANGUL?",
+        label: "Can you read Hangul?",
+        sample: "한글",
+      },
+      japanese: {
+        heading: "CAN YOU READ HIRAGANA?",
+        label: "Can you read hiragana?",
+        sample: "ひらがな",
+      },
+      han: {
+        heading: "CAN YOU READ CHINESE CHARACTERS?",
+        label: "Can you read Chinese characters?",
+        sample: "汉字",
+      },
+    },
+    /** The two answers to CAN YOU READ …?; `<lang>` holds the script's sample. */
+    scriptAnswers: {
+      yes: { name: "YES", line: "I can read <lang>{sample}</lang>" },
+      notYet: { name: "NOT YET", line: "Start at the very beginning" },
+    },
     whereHeading: "WHERE ARE YOU WITH {language}?",
     whereLabel: "Where are you with {language}?",
     /** The four answers to WHERE ARE YOU?. */
