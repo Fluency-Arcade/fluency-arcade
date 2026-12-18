@@ -27,6 +27,7 @@ import {
   fullSentence,
   isBuildable,
 } from "../sentence-building/sentenceBuildingRounds.ts";
+import { topicWords } from "../shared/topicWords.ts";
 import {
   buildListeningRound,
   hasListeningSentences,
@@ -260,6 +261,52 @@ describe("startTypedListeningDraw", () => {
     ).next();
 
     assert.equal(round.promptKind, "toTarget");
+  });
+});
+
+describe("startTypedListeningDraw: WORDS FROM and TOPIC (#593)", () => {
+  const ko = packs.find((p) => p.meta.id === "ko-en");
+
+  assert.ok(ko);
+
+  const dealt = (opts: Partial<MinigameOptions>, n = 30) => {
+    const draw = startTypedListeningDraw(ko, {
+      direction: "toTarget",
+      difficulty: "easy",
+      ...opts,
+    });
+
+    return Array.from({ length: n }, () => draw.next());
+  };
+
+  it("deals only the topic's words, typed or picked", () => {
+    const food = new Set(topicWords(ko, "food").map((w) => w.id));
+
+    for (const answerBy of ["type", "pick"] as const) {
+      const rounds = dealt({ topic: "food", answerBy });
+
+      assert.ok(rounds.every((r) => food.has(r.itemId)));
+    }
+  });
+
+  it("deals from the word mix with WORDS FROM: ALL WORDBOOK takes the Wordbook's words, any tier", () => {
+    const book = askableWords(ko)
+      .filter((w) => w.tier === 3)
+      .slice(0, 40)
+      .map((w) => w.id);
+    const rounds = dealt({ mix: { book, wordsFrom: 100 } });
+
+    assert.ok(rounds.every((r) => book.includes(r.itemId)));
+  });
+
+  it("deals both WORDS FROM sides from the topic", () => {
+    const travel = new Set(topicWords(ko, "travel").map((w) => w.id));
+    const book = askableWords(ko)
+      .slice(0, 60)
+      .map((w) => w.id);
+    const rounds = dealt({ topic: "travel", mix: { book, wordsFrom: 50 } });
+
+    assert.ok(rounds.every((r) => travel.has(r.itemId)));
   });
 });
 

@@ -140,7 +140,7 @@ export function promptCards(
     opts.direction === "toTarget" ? pack.meta.base.code : pack.meta.target.code;
   const cards = new Map<string, WordItem[]>();
 
-  for (const word of drawWords(pack, opts.difficulty, opts.mix)) {
+  for (const word of drawWords(pack, opts.difficulty, opts.mix, opts.topic)) {
     const text = opts.direction === "toTarget" ? word.base[0] : word.target;
     const key = promptKey(text, pack, lang);
 

@@ -51,6 +51,24 @@ export const en = {
       allWordbook: "ALL WORDBOOK",
     },
   },
+  /** TOPIC in a word game's SETTINGS (#593): ALL, or one topic's words only. */
+  topics: {
+    label: "Topic",
+    all: "ALL",
+    /** Each topic's name, by its id in `packs/topics.ts`. */
+    names: {
+      food: "FOOD AND DRINK",
+      home: "HOME",
+      people: "PEOPLE AND FAMILY",
+      body: "BODY AND HEALTH",
+      travel: "TRAVEL AND TRANSPORT",
+      town: "AROUND TOWN",
+      work: "SCHOOL AND WORK",
+      shopping: "SHOPPING AND MONEY",
+      nature: "NATURE AND WEATHER",
+      "free-time": "FREE TIME",
+    },
+  },
   /** The level check (#769, round 59 option B): a new account finds its difficulty. */
   levelCheck: {
     title: "FIND YOUR LEVEL",

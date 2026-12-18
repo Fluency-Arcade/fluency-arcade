@@ -21,10 +21,11 @@ import { useTranslations } from "next-intl";
 
 import { type AnswerGame, useAnswerBy, useAnswerIn } from "./answerSettings";
 import { useGameDifficulty, useSoloSettings } from "./soloSettings";
+import { useTopic } from "./topicSetting";
 import { useWordsFrom, type WordMixGame } from "./wordsFrom";
 
 /** A setting's picture in the chip icon sheet (`public/brand/arcade/chip-icons.png`). */
-export type ChipIcon = "text" | "book" | "swap" | "pick" | "say";
+export type ChipIcon = "text" | "book" | "swap" | "pick" | "say" | "tag";
 
 /**
  * The difficulty chip under START (#859, option A): every value's name, so
@@ -42,6 +43,8 @@ export interface DifficultyChip {
 export type GameSetting = SettingRow & {
   label: string;
   icon: ChipIcon;
+  /** Picked from a native menu, not a row of values: TOPIC's ten don't fit one row (#593). */
+  menu?: true;
 };
 
 /** A game's own difficulty (#823), its chip, and the value its HOW TO PLAY shows. */
@@ -187,6 +190,38 @@ export function useAnswerInSetting(
       value,
       set,
       name: (v) => (v === "target" ? target : base).name.toUpperCase(),
+    }),
+  };
+}
+
+/**
+ * A word game's TOPIC (#593): ALL, then each topic the pack offers. None
+ * (null) in a pack with no tags yet. With SENTENCES, which have no topics,
+ * the row stays in place, greyed at ALL.
+ */
+export function useTopicSetting(
+  game: WordMixGame,
+  pack: LanguagePack,
+  text: RaceText,
+): GameSetting | null {
+  const t = useTranslations();
+  const { offered, played, set } = useTopic(game, pack, text);
+  const values = ["all", ...offered] as const;
+
+  if (offered.length === 0) {
+    return null;
+  }
+
+  return {
+    label: t("topics.label"),
+    icon: "tag",
+    menu: true,
+    ...settingRow({
+      values,
+      open: text === "words" ? values : [],
+      value: played ?? "all",
+      set,
+      name: (v) => (v === "all" ? t("topics.all") : t(`topics.names.${v}`)),
     }),
   };
 }

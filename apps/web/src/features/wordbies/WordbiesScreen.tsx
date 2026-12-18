@@ -17,6 +17,7 @@ import { useScreenAccount } from "../../components/ScreenAccount";
 import { PortalRoot } from "../../components/ui/PortalRoot";
 import { useAnswerBy } from "../arcade/answerSettings";
 import { WordbiesChips } from "../arcade/GameChips";
+import { useTopic } from "../arcade/topicSetting";
 import { StartHeld } from "../duel/ReadyStart";
 import { useChosenPack } from "../language/ChosenPack";
 import { Wordbies } from "./Wordbies";
@@ -26,7 +27,7 @@ import styles from "../duel/game.module.css";
 /**
  * `/arcade/wordbies`: a Wordbies run in the chosen pack, at Wordbies' own
  * difficulty, Word Strike's direction and, for an account, Wordbies' own
- * WORDS FROM (#785, #823). It suspends
+ * WORDS FROM (#785, #823) and TOPIC (#593). It suspends
  * until the pack's words arrive, inside the page's Suspense, whose fallback
  * is the run's skeleton.
  */
@@ -40,6 +41,7 @@ export function WordbiesScreen() {
   const { user, bests } = useScreenAccount();
   const wordsFrom = useWordsFrom("wordbies", shell.meta.id, pack, user != null);
   const answerBy = useAnswerBy("wordbies", "words").value;
+  const topic = useTopic("wordbies", pack, "words").played;
 
   return (
     <PortalRoot
@@ -55,6 +57,7 @@ export function WordbiesScreen() {
           // An account with no run yet has a best of 0, as in a duel.
           best={bests && wordbiesBest(bests)}
           answerBy={answerBy}
+          topic={topic}
           onMenu={() => router.push("/arcade")}
           settings={<WordbiesChips pack={pack} signedIn={user != null} />}
         />

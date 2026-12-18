@@ -22,6 +22,7 @@ import type {
   Difficulty,
   WordMixChoice,
 } from "@fluency-arcade/core/game/types";
+import type { Topic } from "@fluency-arcade/core/packs/topics";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useQueryClient } from "@tanstack/react-query";
 import {
@@ -53,6 +54,8 @@ export function useRace(
   text: RaceText,
   /** WORDS FROM's word mix for WORDS; absent for a guest. */
   mix?: WordMixChoice,
+  /** TOPIC for WORDS (#593); absent under ALL. */
+  topic?: Topic,
 ) {
   const [state, dispatch] = useReducer(raceReducer, undefined, initialRace);
   // The clock's last tick (`performance.now()`): one clock for the HUD and Avalanche run's chase.
@@ -99,7 +102,7 @@ export function useRace(
   // GO: a fresh draw, run id and clock, and the first stretch of text.
   // Only the countdown's timeout calls it.
   const begin = useEffectEvent(() => {
-    const draw = startRaceDraw(racePool(pack, text, difficulty, mix));
+    const draw = startRaceDraw(racePool(pack, text, difficulty, mix, topic));
 
     if (missedRef.current?.length) {
       draw.workIn(missedRef.current);

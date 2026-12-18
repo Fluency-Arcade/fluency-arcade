@@ -63,7 +63,7 @@ A pack's content is **items** (what the player learns) and **prompts** (one way 
 
 | File | Kind | Payload |
 | --- | --- | --- |
-| `words.json` | item, `word` | `target` (a word with more than one meaning gets context, `bat (animal)`, which players needn't type), optional `targetAlt`, `base` (accepted answers, main one first; a vague meaning gets a clarifier, `to lose (an item)`, which players needn't type), `tier` (1 easiest to 3; ADR 0009), optional `everyday: true` (an everyday word, for the daily challenge) |
+| `words.json` | item, `word` | `target` (a word with more than one meaning gets context, `bat (animal)`, which players needn't type), optional `targetAlt`, `base` (accepted answers, main one first; a vague meaning gets a clarifier, `to lose (an item)`, which players needn't type), `tier` (1 easiest to 3; ADR 0009), optional `everyday: true` (an everyday word, for the daily challenge), optional `topics` (one or two of the shared topic ids in `packages/core/src/packs/topics.ts` that the word clearly fits; give every new word its topics where it fits one, and none where it doesn't; ADR 0035) |
 | `phrases.json` | item, `phrase` | `target` (a whole phrase, `계산서 주세요`), `base` (accepted meanings, main one first), `tier` (ADR 0031); `[]` in a pack with none yet |
 | `grammar.json` | item, `grammar` | `target` (e.g. `을/를`), `base` (short description), `tier` (1 easiest to 3, set by hand; ADR 0009) |
 | `gaps.json` | prompt, `gap` | `tests` (an item id), `sentence` with one `___`, `translation`, `answer`, `options` |

@@ -5,9 +5,9 @@
  * loadable there. The phone app still deals the four-option rounds in
  * `listeningRounds.ts` until it types too.
  */
-import { type DanceFuse, MAX_TIER } from "../../../config/game.ts";
+import type { DanceFuse } from "../../../config/game.ts";
 import { isWrongScript } from "../../../lib/script.ts";
-import { askableWords, itemTier, wordsUpToTier } from "../../../packs/index.ts";
+import { askableWords, itemTier } from "../../../packs/index.ts";
 import type {
   GapPrompt,
   LanguagePack,
@@ -32,6 +32,7 @@ import {
   fullSentence,
   isBuildable,
 } from "../sentence-building/sentenceBuildingRounds.ts";
+import { drawWords } from "../shared/wordMix.ts";
 import {
   hasListeningSentences,
   heardBases,
@@ -208,7 +209,8 @@ function dealOf(
 }
 
 /**
- * The difficulty's tiers in a shuffled draw order: its words, or with
+ * The difficulty's tiers in a shuffled draw order: its words (or the word
+ * mix, and only the topic's with one, #593), or with
  * SENTENCES its gap sentences (words when it has none, or the pack too few),
  * each asked as ANSWER BY and ANSWER IN say (#839) and played at its answer's
  * time (`dealOf`). Sentences are always answered in the target language;
@@ -239,17 +241,20 @@ export function startTypedListeningDraw(
 
   const meaning = opts.answerIn === "base";
 
-  return choiceDraw(wordsUpToTier(pack, MAX_TIER[difficulty]), (word) => {
-    const round = meaning
-      ? buildListeningMeaningRound(pack, word)
-      : buildTypedListeningRound(pack, word);
+  return choiceDraw(
+    drawWords(pack, difficulty, opts.mix, opts.topic),
+    (word) => {
+      const round = meaning
+        ? buildListeningMeaningRound(pack, word)
+        : buildTypedListeningRound(pack, word);
 
-    return timed(
-      answerBy === "pick"
-        ? withWordChoices(pack, word, round, meaning ? "toBase" : "toTarget")
-        : round,
-    );
-  });
+      return timed(
+        answerBy === "pick"
+          ? withWordChoices(pack, word, round, meaning ? "toBase" : "toTarget")
+          : round,
+      );
+    },
+  );
 }
 
 /** Listening's typed rules, the web app's: its sample round and its draw. */
