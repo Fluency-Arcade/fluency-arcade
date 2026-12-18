@@ -7,6 +7,7 @@ import {
   type Wordbie,
   type WordbiesState,
 } from "@fluency-arcade/core/features/wordbies/wordbies";
+import { inDanger } from "@fluency-arcade/core/features/wordbies/wordbiesDanger";
 import {
   hintLetters,
   knockoutPoints,
@@ -138,11 +139,13 @@ export function WordbiesScene({
 
   return (
     <div className={`${w.scene} ${state.pausedAt !== null ? w.paused : ""}`}>
-      <Stik
-        key={banded ? `wave-${state.wave}` : `hurt-${state.hurtKey}`}
-        pose={banded ? "right" : state.hurtKey > 0 ? "miss" : "idle"}
-        className={w.stik}
-      />
+      {/* Stik trembles while a Wordbie is close; his own frames run on the sprite inside. */}
+      <span className={`${w.stik} ${inDanger(state) ? w.trembling : ""}`}>
+        <Stik
+          key={banded ? `wave-${state.wave}` : `hurt-${state.hurtKey}`}
+          pose={banded ? "right" : state.hurtKey > 0 ? "miss" : "idle"}
+        />
+      </span>
       <ul className={w.walkers} aria-label={label}>
         {state.fallen.map((f) => (
           <Knockout key={`ko-${f.wordbie.id}`} fallen={f} />
