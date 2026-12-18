@@ -1,7 +1,11 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useEffect, useEffectEvent } from "react";
+import {
+  type KeyboardEvent as KeyEvent,
+  useEffect,
+  useEffectEvent,
+} from "react";
 
 import { numberKey } from "@/lib/keys";
 
@@ -25,7 +29,7 @@ const ICON = {
  * An arcade game's SETTINGS pop-up (#859, boards Rd65ASheet*): one row per
  * setting, every value in place and the chosen one gold. A value that
  * doesn't apply now stays, greyed, so the pop-up keeps its height.
- * Settings apply as they are chosen; 1–4 step the rows, ← → pick in a row,
+ * Settings apply as they are chosen; the number keys step the rows, ← → pick in a row,
  * Escape or DONE closes. TOPIC (#593) is a native menu in the row's place.
  */
 export function SettingsDialog({
@@ -110,8 +114,35 @@ export function SettingsDialog({
   );
 }
 
-/** A setting picked from a native menu (TOPIC), disabled while greyed. */
+/** ← and → move a menu by this many values, as they pick in the other rows. */
+const ARROW_STEP: Partial<Record<string, number>> = {
+  ArrowLeft: -1,
+  ArrowRight: 1,
+};
+
+/**
+ * A setting picked from a native menu (TOPIC), disabled while greyed. ← →
+ * pick the value before or after, as in the other rows; a closed native
+ * menu leaves those keys alone.
+ */
 function SettingMenu({ setting }: { setting: GameSetting }) {
+  const open = setting.options.filter((o) => !o.off);
+  const onKeyDown = (e: KeyEvent<HTMLSelectElement>) => {
+    const step = ARROW_STEP[e.key];
+    const at = open.findIndex((o) => o.id === setting.value);
+    const next = step === undefined ? undefined : open[at + step];
+
+    if (step === undefined) {
+      return;
+    }
+
+    e.preventDefault();
+
+    if (next) {
+      setting.pick(next.id);
+    }
+  };
+
   return (
     <span data-focus-field className={c.settingMenu}>
       <select
@@ -119,6 +150,7 @@ function SettingMenu({ setting }: { setting: GameSetting }) {
         className={c.settingSelect}
         value={setting.value}
         disabled={setting.grey}
+        onKeyDown={onKeyDown}
         onChange={(e) => {
           setting.pick(e.target.value);
         }}
