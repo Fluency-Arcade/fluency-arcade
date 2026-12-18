@@ -12,7 +12,7 @@ import { useStudyRun } from "./useStudyRun";
 
 /**
  * Study mode (#780): the deck shelf, or a flashcard session once STUDY
- * deals one (`useStudyRun`). The edge swipe is off while a session is
+ * deals one (`useStudyRun`); a drill opens its practice round over it. The edge swipe is off while a session is
  * shown, so it is left only by BACK, to the shelf.
  */
 export function Study({
@@ -43,7 +43,7 @@ export function Study({
           tomorrow={shelf?.due[run.deal.direction].tomorrow ?? 0}
           busy={busy}
           onAction={act}
-          onMore={() => deal(run.deal.set, run.deal.direction)}
+          onMore={() => deal(run.deal.set, "flashcards", run.deal.direction)}
           onBack={close}
         />
       ) : (

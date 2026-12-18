@@ -4,6 +4,11 @@ import type { Difficulty } from "@fluency-arcade/core/game/types";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import {
+  APP_STUDY_SETS,
+  type AppExercise,
+  type AppStudySet,
+} from "@/features/study/studyDrill";
+import {
   APP_ARCADE_GAMES,
   type AppArcadeGame,
 } from "@/game/minigames/mobileMinigames";
@@ -28,13 +33,17 @@ const KEYS = {
   levelCheck: "word-duel:level-check",
   levelNudges: SETTING_KEYS.levelNudges,
 } as const satisfies Record<
-  Exclude<keyof StoredSettings, "ownDifficulty">,
+  Exclude<keyof StoredSettings, "ownDifficulty" | "studyExercise">,
   string
 >;
 
 /** Where a game keeps its own difficulty: the web's key for it (#823). */
 const ownDifficultyKey = (game: AppArcadeGame) =>
   gameSettingKey(SETTING_KEYS.difficulty, game);
+
+/** Where a study deck keeps its exercise: the web's key for it (#883). */
+const studyExerciseKey = (set: AppStudySet) =>
+  `${SETTING_KEYS.studyExercise}:${set}`;
 
 type Key = keyof typeof KEYS;
 
@@ -65,26 +74,39 @@ const NOTHING: StoredStrings = {
   levelCheck: null,
   levelNudges: null,
   ownDifficulty: { wordbies: null, "typing-race": null, listening: null },
+  studyExercise: { due: null, new: null, scene: null },
 };
 
 /** The remembered settings, read once as the app opens. */
 export async function readSettings(): Promise<StoredSettings> {
   try {
-    const [values, own] = await Promise.all([
+    const [values, own, exercises] = await Promise.all([
       Promise.all(NAMES.map((name) => AsyncStorage.getItem(KEYS[name]))),
       Promise.all(
         APP_ARCADE_GAMES.map((game) =>
           AsyncStorage.getItem(ownDifficultyKey(game)),
         ),
       ),
+      Promise.all(
+        APP_STUDY_SETS.map((set) =>
+          AsyncStorage.getItem(studyExerciseKey(set)),
+        ),
+      ),
     ]);
-    const stored = { ...NOTHING, ownDifficulty: { ...NOTHING.ownDifficulty } };
+    const stored = {
+      ...NOTHING,
+      ownDifficulty: { ...NOTHING.ownDifficulty },
+      studyExercise: { ...NOTHING.studyExercise },
+    };
 
     NAMES.forEach((name, i) => {
       stored[name] = values[i] ?? null;
     });
     APP_ARCADE_GAMES.forEach((game, i) => {
       stored.ownDifficulty[game] = own[i] ?? null;
+    });
+    APP_STUDY_SETS.forEach((set, i) => {
+      stored.studyExercise[set] = exercises[i] ?? null;
     });
 
     return parseSettings(stored);
@@ -105,6 +127,14 @@ export async function saveOwnDifficulty(
   difficulty: Difficulty,
 ): Promise<void> {
   await save(ownDifficultyKey(game), difficulty);
+}
+
+/** Remembers a study deck's exercise on the device. */
+export async function saveStudyExercise(
+  set: AppStudySet,
+  exercise: AppExercise,
+): Promise<void> {
+  await save(studyExerciseKey(set), exercise);
 }
 
 /** Forgets every game's own difficulty, so each plays the shared one (the level check's result). */

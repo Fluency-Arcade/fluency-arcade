@@ -10,12 +10,14 @@ import type { Direction } from "@fluency-arcade/core/game/types";
 import { findItem } from "@fluency-arcade/core/packs/index";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useMutation } from "@tanstack/react-query";
+import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { BackHandler } from "react-native";
 
 import { useSaveGame } from "@/features/duel/useSaveGame";
 import { useSettings } from "@/features/settings/SettingsProvider";
 
+import { type AppExercise, drillRoute } from "./studyDrill";
 import { type Deal, dealStudy, saveStudy } from "./studyQueries";
 
 /** A session dealt: what it was dealt from, its cards, its state, and whether it is on screen (false once BACK left it for the shelf). */
@@ -28,7 +30,10 @@ export type StudyRun = {
 
 /**
  * Study mode's sessions in one pack (#780): STUDY deals one from a study
- * set (`deal`, the scene's with `sceneId`), its cards are flipped and rated
+ * set (`deal`, the scene's with `sceneId`). A drill (#883) plays its
+ * practice round on the dealt words, pushed over the shelf so BACK returns
+ * to it; Flashcards, or a drill with too few words, deals a flashcard
+ * session, whose cards are flipped and rated
  * (`act`), and BACK leaves it for the shelf (`close`), Android's back
  * included. A session is sent once, as one duel, when it ends or is left
  * (`useSaveGame`); `busy` holds STUDY back until it is in, so a card just
@@ -36,12 +41,27 @@ export type StudyRun = {
  */
 export function useStudyRun(pack: LanguagePack, sceneId: string | undefined) {
   const packId = pack.meta.id;
+  const router = useRouter();
   const { studyDirection, difficulty } = useSettings();
   const [run, setRun] = useState<StudyRun | null>(null);
   const dealing = useMutation({
-    mutationFn: (deal: Deal) => dealStudy(packId, deal),
+    mutationFn: ({ deal }: { deal: Deal; exercise: AppExercise }) =>
+      dealStudy(packId, deal),
     // Nothing left to deal (all studied meanwhile): the shelf stays.
-    onSuccess: (dealt, deal) => {
+    onSuccess: (dealt, { deal, exercise }) => {
+      const drill = drillRoute(
+        exercise,
+        pack,
+        dealt.map((c) => c.itemId),
+        deal.direction,
+      );
+
+      if (drill) {
+        router.push(drill);
+
+        return;
+      }
+
       // Only cards with a face: an item the pack no longer has as a word or
       // phrase (a retired id, a pack update since the deal) is left out.
       const cards = dealt.filter((c) => {
@@ -100,12 +120,19 @@ export function useStudyRun(pack: LanguagePack, sceneId: string | undefined) {
     run,
     busy: dealing.isPending || (played && over && kept === undefined),
     failed: dealing.isError,
-    deal: (set: StudySet, direction: Direction = studyDirection) => {
+    deal: (
+      set: StudySet,
+      exercise: AppExercise = "flashcards",
+      direction: Direction = studyDirection,
+    ) => {
       dealing.mutate({
-        set,
-        direction,
-        difficulty,
-        ...(set === "scene" && sceneId != null && { sceneId }),
+        deal: {
+          set,
+          direction,
+          difficulty,
+          ...(set === "scene" && sceneId != null && { sceneId }),
+        },
+        exercise,
       });
     },
     act: (action: StudyAction) => {

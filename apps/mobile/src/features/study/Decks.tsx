@@ -10,6 +10,7 @@ import { useSettings } from "@/features/settings/SettingsProvider";
 
 import { Count, Deck } from "./Deck";
 import { deckStyles as s } from "./deckStyles";
+import type { AppExercise } from "./studyDrill";
 
 /**
  * DUE (board St58APhone): the cards due now in the chosen direction, about
@@ -30,7 +31,7 @@ export function DueDeck({
   /** False once the shelf couldn't be read: no count is coming. */
   waiting: boolean;
   busy: boolean;
-  onStudy: () => void;
+  onStudy: (exercise: AppExercise) => void;
 }) {
   const t = useTranslations();
   const n = deck ? deck.due.length : null;
@@ -91,7 +92,7 @@ export function NewDeck({
   /** False once the shelf couldn't be read: no count is coming. */
   waiting: boolean;
   busy: boolean;
-  onStudy: () => void;
+  onStudy: (exercise: AppExercise) => void;
 }) {
   const t = useTranslations();
   const { difficulty, setDifficulty } = useSettings();
@@ -139,7 +140,7 @@ export function SceneDeck({
 }: {
   scene: { name: string; words: number };
   busy: boolean;
-  onStudy: () => void;
+  onStudy: (exercise: AppExercise) => void;
 }) {
   const t = useTranslations();
 

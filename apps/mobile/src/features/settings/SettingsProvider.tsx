@@ -4,6 +4,7 @@ import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/r
 import type { Difficulty, Direction } from "@fluency-arcade/core/game/types";
 import { createContext, type ReactNode, use, useState } from "react";
 
+import type { AppExercise, AppStudySet } from "@/features/study/studyDrill";
 import type { AppArcadeGame } from "@/game/minigames/mobileMinigames";
 
 import {
@@ -11,6 +12,7 @@ import {
   readSettings,
   saveOwnDifficulty,
   saveSetting,
+  saveStudyExercise,
 } from "./deviceSettings";
 import { difficultyOf, type StoredSettings } from "./storedSettings";
 
@@ -24,6 +26,8 @@ interface Settings extends StoredSettings {
   setGameDifficulty: (game: AppArcadeGame, difficulty: Difficulty) => void;
   setDirection: (direction: Direction) => void;
   setStudyDirection: (direction: Direction) => void;
+  /** Sets a study deck's exercise, from its list on the shelf. */
+  setStudyExercise: (set: AppStudySet, exercise: AppExercise) => void;
   setRaceText: (raceText: RaceText) => void;
   setListeningText: (listeningText: RaceText) => void;
   setSoundOn: (on: boolean) => void;
@@ -48,7 +52,9 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   const [settings, setSettings] = useState(use(stored));
 
   /** Changes one setting on every screen, and remembers it. */
-  const set = <K extends Exclude<keyof StoredSettings, "ownDifficulty">>(
+  const set = <
+    K extends Exclude<keyof StoredSettings, "ownDifficulty" | "studyExercise">,
+  >(
     setting: K,
     value: NonNullable<StoredSettings[K]>,
   ) => {
@@ -72,6 +78,13 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
         },
         setDirection: (direction) => set("direction", direction),
         setStudyDirection: (direction) => set("studyDirection", direction),
+        setStudyExercise: (deck, exercise) => {
+          setSettings((s) => ({
+            ...s,
+            studyExercise: { ...s.studyExercise, [deck]: exercise },
+          }));
+          void saveStudyExercise(deck, exercise);
+        },
         setRaceText: (raceText) => set("raceText", raceText),
         setListeningText: (listeningText) =>
           set("listeningText", listeningText),
