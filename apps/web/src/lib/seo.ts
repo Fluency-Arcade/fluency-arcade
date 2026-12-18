@@ -1,9 +1,11 @@
 import { DIFFICULTIES } from "@fluency-arcade/core/config/game";
+import type { ArcadeGame } from "@fluency-arcade/core/features/arcade/arcadeGames";
+import { modeName } from "@fluency-arcade/core/game/modeName";
 import type { Metadata } from "next";
 
 import type { Translator } from "../i18n/translator.ts";
 
-/** The fixed pages search engines index, as canonical paths; with the language pages (`learnPaths`), everything else is noindex or blocked. */
+/** The fixed pages search engines index, as canonical paths; with the language pages and their game pages (`learnPaths`, `learnGamePaths`), everything else is noindex or blocked. */
 export const INDEXED_PATHS = [
   "/",
   "/arcade",
@@ -57,6 +59,21 @@ export function seoCopy(
         difficulties: DIFFICULTIES.length,
       }),
     }),
+    /** A language game page (`/learn/korean/dance-off`), by the language's English name and the game. */
+    learnGame: (language: string, id: ArcadeGame) => {
+      const name = modeName(t, id);
+      const kind = t(`seo.learnGameKinds.${id}`, { language });
+
+      return {
+        title: t("seo.learnGameTitle", { game: name, kind }),
+        description: t("seo.learnGameDescription", {
+          game: name,
+          kind,
+          site: game,
+          lead: t(`learn.gameLeads.${id}`, { language }),
+        }),
+      };
+    },
   };
 }
 
@@ -97,6 +114,18 @@ export function learnMetadata(
   path: string,
 ): Metadata {
   const { title, description } = copy.learn(language);
+
+  return pageMetadata(copy, path, title, description);
+}
+
+/** A language game page's metadata (`/learn/korean/dance-off`), titled like an area page. */
+export function learnGameMetadata(
+  copy: SeoCopy,
+  language: string,
+  game: ArcadeGame,
+  path: string,
+): Metadata {
+  const { title, description } = copy.learnGame(language, game);
 
   return pageMetadata(copy, path, title, description);
 }

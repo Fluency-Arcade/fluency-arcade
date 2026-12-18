@@ -16,6 +16,7 @@ import {
   INDEXED_PATHS,
   indexedMetadata,
   languageList,
+  learnGameMetadata,
   learnMetadata,
   seoCopy,
 } from "./seo.ts";
@@ -144,6 +145,58 @@ describe("learnMetadata", () => {
           150,
         language,
       );
+    }
+  });
+});
+
+describe("learnGameMetadata", () => {
+  const copy = seoCopy("Pixel Quiz", languages, intl);
+  const games = ["wordbies", "typing-race", "listening", "numbers"] as const;
+
+  it("titles each game page by its game, its language and what kind of game it is", () => {
+    const dance = learnGameMetadata(
+      copy,
+      "Korean",
+      "listening",
+      "/learn/korean/dance-off",
+    );
+
+    assert.equal(dance.title, "Dance-off: a Korean listening game");
+    assert.equal(
+      dance.openGraph?.title,
+      "Dance-off: a Korean listening game · Pixel Quiz",
+    );
+    assert.deepEqual(dance.alternates, {
+      canonical: "/learn/korean/dance-off",
+    });
+    assert.equal(dance.openGraph.url, "/learn/korean/dance-off");
+    assert.match(String(dance.description), /Korean listening game/);
+    assert.match(String(dance.description), /Pixel Quiz/);
+  });
+
+  it("names each game's kind for search: word game, typing game, listening game, numbers practice", () => {
+    assert.deepEqual(
+      games.map((g) => learnGameMetadata(copy, "Spanish", g, "/x").title),
+      [
+        "Wordbies: a Spanish word game",
+        "Avalanche run: a Spanish typing game",
+        "Dance-off: a Spanish listening game",
+        "Ticket office: Spanish numbers practice",
+      ],
+    );
+  });
+
+  it("gives every page its own description, of 160 characters or less", () => {
+    const descriptions = languages.flatMap((language) =>
+      games.map((g) =>
+        String(learnGameMetadata(copy, language, g, "/x").description),
+      ),
+    );
+
+    assert.equal(new Set(descriptions).size, descriptions.length);
+
+    for (const d of descriptions) {
+      assert.ok(d.length <= 160, d);
     }
   });
 });

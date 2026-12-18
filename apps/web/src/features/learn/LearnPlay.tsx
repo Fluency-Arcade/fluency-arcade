@@ -1,29 +1,36 @@
 "use client";
 
+import type { ArcadeGame } from "@fluency-arcade/core/features/arcade/arcadeGames";
 import { useTranslations } from "next-intl";
 
-import { enterHub } from "@/features/language/server/packChoice";
+import { enterGame, enterHub } from "@/features/language/server/packChoice";
 
 import { Button } from "../../components/ui/Button";
 
 import l from "./learn.module.css";
 
 /**
- * The language page's PLAY: chooses its pack, as the language step does
- * (ADR 0011), and opens the hub. A form, so a press before hydration still
- * goes through. The page's only client code.
+ * A language page's PLAY: chooses its pack, as the language step does
+ * (ADR 0011), and opens the hub, or on a language game page that `game`'s
+ * ready screen. A form, so a press before hydration still goes through.
+ * The page's only client code.
  */
 export function LearnPlay({
   packId,
+  game,
   size,
 }: {
   packId: string;
+  game?: ArcadeGame;
   size: "hero" | "closing";
 }) {
   const t = useTranslations();
+  const action = game
+    ? enterGame.bind(null, packId, game)
+    : enterHub.bind(null, packId);
 
   return (
-    <form action={enterHub.bind(null, packId)}>
+    <form action={action}>
       <Button
         type="submit"
         className={`${l.play} ${size === "hero" ? l.playHero : l.playClosing}`}
