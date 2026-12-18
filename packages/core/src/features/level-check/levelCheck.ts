@@ -10,7 +10,7 @@ import { choiceRound } from "../../game/minigames/multiple-choice/multipleChoice
 import type { Difficulty, Round } from "../../game/types.ts";
 import { seededRandom, seededShuffle, shuffle } from "../../lib/random.ts";
 import { askableWords } from "../../packs/index.ts";
-import type { LanguagePack } from "../../packs/types.ts";
+import type { LanguagePack, PackShell, Script } from "../../packs/types.ts";
 
 /** A band of the check: the pack's tier of the same number (ADR 0009). */
 export type Band = 1 | 2 | 3;
@@ -31,6 +31,35 @@ export type WhereAnswer = keyof typeof WHERE_ANSWERS;
 
 /** The answer picked at first, so a quick CONTINUE still checks. */
 export const FIRST_WHERE: WhereAnswer = "basics";
+
+/** A script CAN YOU READ …? asks about: any but latin letters. */
+export type AskedScript = Exclude<Script, "latin">;
+
+/**
+ * The script the level check asks about first, on a pack not written in
+ * latin letters (#790); null on a latin-script pack, which opens on WHERE
+ * ARE YOU?.
+ */
+export function askedScript(pack: PackShell): AskedScript | null {
+  const { script } = pack.meta.target;
+
+  return script === "latin" ? null : script;
+}
+
+/**
+ * The answers to CAN YOU READ …?, in the order its tiles show, each with the
+ * WHERE ARE YOU? answer it gives: YES none, so WHERE ARE YOU? is asked next;
+ * NOT YET is BRAND NEW, since nothing teaches the script yet.
+ */
+export const SCRIPT_ANSWERS = {
+  yes: null,
+  notYet: "brandNew",
+} as const satisfies Record<string, WhereAnswer | null>;
+
+export type ScriptAnswer = keyof typeof SCRIPT_ANSWERS;
+
+/** The answer picked at first, as A FEW BASICS is on WHERE ARE YOU?. */
+export const FIRST_SCRIPT: ScriptAnswer = "yes";
 
 /** One band as checked: the real words tapped as known, of how many real tiles, and whether it passed. */
 export interface BandResult {
@@ -141,8 +170,9 @@ export function dealBand(deck: LevelDeck, band: Band, seed: string): Tile[] {
   return shuffle([...real, ...madeUp], random);
 }
 
-/** The check from its second screen on; WHERE ARE YOU? is before it. */
+/** The check's steps: CAN YOU READ …? on a pack `askedScript` names, then WHERE ARE YOU?, the bands, the quick check and the result. */
 export type LevelCheckState =
+  | { step: "script" }
   | { step: "where" }
   | {
       step: "band";
@@ -172,11 +202,39 @@ export type LevelCheckState =
     };
 
 export type LevelCheckAction =
+  /** CONTINUE on CAN YOU READ …? with YES. */
+  | { type: "readsScript" }
   /** CONTINUE on WHERE ARE YOU?, at the band the answer starts at; `seed` deals every band. */
   | { type: "begin"; band: Band; seed: string }
   | { type: "toggle"; id: string }
   | { type: "next" }
   | { type: "answer"; option: string };
+
+/** The check's first step: CAN YOU READ …? on a pack `askedScript` names, else WHERE ARE YOU?. */
+export function firstStep(pack: PackShell): LevelCheckState {
+  return askedScript(pack) ? { step: "script" } : { step: "where" };
+}
+
+/** Each step's number in STEP n OF 3; the result has none. */
+const STEP_NUMBER = { where: 1, band: 2, quick: 3, result: null } as const;
+
+/** How many numbered steps the check has: one more when the script is asked. */
+export const stepCount = (scriptAsked: boolean): number =>
+  STEP_NUMBER.quick + (scriptAsked ? 1 : 0);
+
+/** A step's number in STEP n OF `stepCount`, null for the result; the script step is 1 and moves the rest one on. */
+export function stepNumber(
+  step: LevelCheckState["step"],
+  scriptAsked: boolean,
+): number | null {
+  if (step === "script") {
+    return 1;
+  }
+
+  const number = STEP_NUMBER[step];
+
+  return number === null || !scriptAsked ? number : number + 1;
+}
 
 /**
  * The quick check's rounds: up to `checkWords` of the real words tapped in
@@ -249,6 +307,8 @@ export function levelCheck(
   action: LevelCheckAction,
 ): LevelCheckState {
   switch (action.type) {
+    case "readsScript":
+      return state.step === "script" ? { step: "where" } : state;
     case "begin":
       return {
         step: "band",

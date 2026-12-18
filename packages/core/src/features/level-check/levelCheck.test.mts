@@ -1,7 +1,7 @@
 /**
- * Unit tests for the level check's rules (#769): a band's score, the order
- * bands are checked in, the quick check's drop and the difficulty a level
- * sets.
+ * Unit tests for the level check's rules (#769): the order of its steps, a
+ * band's score, the order bands are checked in, the quick check's drop and
+ * the difficulty a level sets.
  *
  *   pnpm test
  */
@@ -9,17 +9,23 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { isRightAnswer } from "../../game/answer.ts";
-import { loadMadeUp, loadPack } from "../../packs/index.ts";
+import { getPackShell, loadMadeUp, loadPack } from "../../packs/index.ts";
 import {
+  askedScript,
   type BandResult,
   bandScore,
   checkedLevel,
   dealBand,
   difficultyForLevel,
+  firstStep,
   levelCheck,
   type LevelCheckState,
   levelNudge,
   nextBand,
+  SCRIPT_ANSWERS,
+  stepCount,
+  stepNumber,
+  WHERE_ANSWERS,
 } from "./levelCheck.ts";
 
 const pack = await loadPack("ko-en");
@@ -37,6 +43,58 @@ const fail = (band: 1 | 2 | 3): BandResult => ({
   known: [],
   real: 10,
   passed: false,
+});
+
+describe("the level check's steps", () => {
+  it("asks about the script first on a pack not written in latin letters", () => {
+    for (const [id, script] of [
+      ["ko-en", "hangul"],
+      ["ja-en", "japanese"],
+      ["zh-en", "han"],
+    ] as const) {
+      const shell = getPackShell(id);
+
+      assert.equal(askedScript(shell), script);
+      assert.deepEqual(firstStep(shell), { step: "script" });
+    }
+  });
+
+  it("opens on WHERE ARE YOU? on a latin-script pack", () => {
+    for (const id of ["es-en", "fr-en", "pl-en"]) {
+      const shell = getPackShell(id);
+
+      assert.equal(askedScript(shell), null);
+      assert.deepEqual(firstStep(shell), { step: "where" });
+    }
+  });
+
+  it("goes on to WHERE ARE YOU? after YES", () => {
+    assert.equal(SCRIPT_ANSWERS.yes, null);
+    assert.deepEqual(
+      levelCheck(deck, { step: "script" }, { type: "readsScript" }),
+      { step: "where" },
+    );
+  });
+
+  it("answers BRAND NEW after NOT YET: EASY, with no word check", () => {
+    assert.equal(SCRIPT_ANSWERS.notYet, "brandNew");
+    assert.equal(WHERE_ANSWERS[SCRIPT_ANSWERS.notYet], null);
+  });
+
+  it("numbers the steps one on when the script is asked", () => {
+    const steps = ["script", "where", "band", "quick", "result"] as const;
+
+    assert.equal(stepCount(true), 4);
+    assert.deepEqual(
+      steps.map((s) => stepNumber(s, true)),
+      [1, 2, 3, 4, null],
+    );
+    assert.equal(stepCount(false), 3);
+    assert.deepEqual(
+      steps.slice(1).map((s) => stepNumber(s, false)),
+      [1, 2, 3, null],
+    );
+  });
 });
 
 describe("bandScore", () => {
