@@ -203,7 +203,20 @@ test("A new account finds its level: band 2 fails, band 1 passes, 4 of 5 in the 
   isMobile,
 }) => {
   await page.goto("/");
-  await readsScript(page);
+
+  // A double-click on YES's CONTINUE stops at WHERE ARE YOU?, whose
+  // CONTINUE sits in the same place.
+  await expectHydrated(
+    page.getByRole("radio", {
+      name: new RegExp(en.levelCheck.scriptAnswers.yes.name),
+    }),
+  );
+  await page.getByRole("button", { name: en.levelCheck.continue }).dblclick();
+  await expect(
+    page.getByRole("heading", {
+      name: t("levelCheck.whereHeading", { language: "KOREAN" }),
+    }),
+  ).toBeVisible();
 
   const chats = page.getByRole("radio", {
     name: new RegExp(en.levelCheck.where.chats.name),
