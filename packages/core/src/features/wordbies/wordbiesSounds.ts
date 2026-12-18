@@ -2,7 +2,8 @@
  * Which sounds a Wordbies run plays (ADR 0016): a change in what the run
  * shows becomes the sounds for it. Pure, so it can be tested in Node.
  */
-import { KNOCKOUT_STEPS, type SoundName } from "../sound/soundBank.ts";
+import { comboStep } from "../sound/comboPitch.ts";
+import { RIGHT_STEPS, type SoundName } from "../sound/soundBank.ts";
 import type { WordbiesState } from "./wordbies.ts";
 import { closeAt } from "./wordbiesDanger.ts";
 import { knockoutPoints } from "./wordbiesHints.ts";
@@ -19,9 +20,7 @@ function knockoutSound(state: WordbiesState): SoundName | null {
     return "rightLate";
   }
 
-  return (
-    KNOCKOUT_STEPS[Math.min(state.combo, KNOCKOUT_STEPS.length) - 1] ?? "right"
-  );
+  return comboStep(RIGHT_STEPS, state.combo);
 }
 
 /** Whether a Wordbie walking in both views got close to Stik between them; a pause moves both its start and the clock on, so it never counts. */
