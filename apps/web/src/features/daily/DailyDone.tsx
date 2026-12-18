@@ -51,7 +51,7 @@ export function DailyDone({
           >
             &lt; {t("nav.back")}
           </Button>
-          <StudyMissedLink missed={missed} className={styles.back} />
+          <StudyMissedLink missed={missed} className={styles.studyMissed} />
         </span>
       </div>
       <DailyResult state={state} load={load} />

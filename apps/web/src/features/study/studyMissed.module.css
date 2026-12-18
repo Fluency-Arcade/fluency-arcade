@@ -1,0 +1,33 @@
+/*
+ * STUDY MISSED (N) on a game over and DAILY DONE (#946, round 70 option A ·
+ * Teal twin): START's own pixel button (`primary`) filled teal, the book
+ * before the label, centred. Its height comes from the screen's class.
+ */
+
+.studyMissed {
+  --btn-shadow: 4px 4px 0 var(--ink);
+
+  display: inline-flex;
+  gap: calc(9px * var(--s));
+  align-items: center;
+  justify-content: center;
+  padding-inline: calc(14px * var(--s));
+  font-size: calc(15px * var(--s));
+  letter-spacing: calc(1.5px * var(--s));
+  white-space: nowrap;
+  background: var(--player);
+}
+
+.book {
+  flex: none;
+  width: calc(17.5px * var(--s));
+  height: calc(15px * var(--s));
+}
+
+@media (width < 600px) {
+  .studyMissed {
+    padding-inline: 12px;
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+}
