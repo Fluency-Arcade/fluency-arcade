@@ -122,17 +122,18 @@ Each run:
 
 ## Review
 
-Every branch gets a review from a separate **reviewer worker** before its PR exists. Nothing about the review goes on GitHub: no review comments, no answer tables. The files stay in the issue's demo folder.
+Every branch gets a review from a separate **reviewer worker** before its PR exists. Nothing about the review goes on GitHub: no review comments, no answer tables. The files stay in the issue's demo folder. You run each round from your `review-branch` skill.
 
-1. When the build worker says its branch is ready for review, start the reviewer in its worktree (`--worktree` set to it), with the issue number, the round number and these steps.
+1. When the build worker says its branch is ready for review, start a reviewer in its worktree (`--worktree` set to it), with the issue number, the round number and these steps. Every round gets a fresh reviewer worker, never a reused one.
 2. The reviewer reads `docs/standards.md`, the issue's spec (its **Behaviour** and **Decisions**) and the local diff (`git diff origin/main...HEAD`), opening the files around each change. On any branch that adds or changes a page or its fallback, it checks the Loading states rule (`docs/standards.md` §3): the page loads throttled with no blank screen and nothing jumping or changing casing. It grades findings only on lines the branch changed; anything older can become a `found-by-bot` issue suggestion in its report to you.
-3. It writes the review to `~/word-duel-demos/issue-<n>-<slug>/review-<round>.md`, in this shape:
+3. It hunts bugs by stress testing, not just reading. It runs the change: rapid taps, refresh or back mid-flow, guest and account, every pack the change touches, empty and very long content, the smallest phone and desktop widths, a slow network. For pure logic it writes throwaway tests with odd inputs, never committed. Each finding says how to show it.
+4. It writes the review to `~/word-duel-demos/issue-<n>-<slug>/review-<round>.md`, in this shape:
 
    ```
    **Spec:** matches #<issue> / differs: <how>
 
    **High**
-   - H1 `packages/core/src/game/duel.ts:142`: <what is wrong>. Breaks: <standards section and rule>. Fix: <suggested fix>.
+   - H1 `packages/core/src/game/duel.ts:142`: <what is wrong>. Breaks: <standards section and rule>. Shown by: <steps or test>. Fix: <suggested fix>.
 
    **Medium**
    - M1 …
@@ -142,10 +143,11 @@ Every branch gets a review from a separate **reviewer worker** before its PR exi
    ```
 
    An empty grade says "None." Findings are numbered so the builder can answer them by number.
-4. The reviewer sends you `worker_done` with the file's path and its counts per grade. Send the path to the build worker.
-5. The build worker fixes every High and Medium finding (a declined Medium needs a reason the reviewer accepts), and fixes each Low or lists it as a follow-up. It writes one line per finding to `review-<round>-answers.md` beside the review (fixed in `<sha>`, or why not), then tells you.
-6. Start the reviewer again for the next round, with the answers. It reviews the new commits and the answers the same way. Rounds go on until no High or Medium is open, at most 3. If one is still open after round 3, tell Matt as a **Needs you** item, and no PR is opened until he decides.
-7. When the review is clear, the build worker pushes and opens the PR. The body is as in "What counts as done", with the Low follow-ups as one line. It watches Checks until green, then reports done.
+5. The reviewer sends you `worker_done` with the file's path and its counts per grade.
+6. Start a fresh **challenger worker** in the same worktree. It tries to disprove each finding: reruns it, reads the code, and checks the cited rule and the spec's **Decisions**. It writes `review-<round>-checked.md` beside the review, marking each finding confirmed, disproved or regraded (with the new grade). Send its path to the build worker; only confirmed findings, at their checked grade, go to the builder.
+7. The build worker fixes every High and Medium finding (a declined Medium needs a reason the reviewer accepts), and fixes each Low or lists it as a follow-up. It writes one line per finding to `review-<round>-answers.md` beside the review (fixed in `<sha>`, or why not), then tells you.
+8. Start the next round with a fresh reviewer and the answers. It reviews the new commits and the answers the same way, and a fresh challenger checks it. Rounds go on until no High or Medium is open, at most 3. If one is still open after round 3, tell Matt as a **Needs you** item, and no PR is opened until he decides.
+9. When the review is clear, the build worker pushes and opens the PR. The body is as in "What counts as done", with the Low follow-ups as one line. It watches Checks until green, then reports done.
 
 Fixes for failing Checks after the PR opens aren't reviewed again unless they are large. A PR reopened by Matt's review comments isn't reviewed again unless the fixes are large either; the build worker still follows the standards.
 
