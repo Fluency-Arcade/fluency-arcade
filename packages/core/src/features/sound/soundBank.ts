@@ -26,7 +26,32 @@ export const UI_SOUND_NAMES = [
   "close",
 ] as const satisfies readonly string[];
 
-export const SOUND_NAMES = [...DUEL_SOUND_NAMES, ...UI_SOUND_NAMES] as const;
+/**
+ * A knockout's coin up a Wordbies combo (#941): `right`, then a step higher
+ * for each quick knockout after it, staying on the top step.
+ */
+export const KNOCKOUT_STEPS = [
+  "right",
+  "rightX2",
+  "rightX3",
+  "rightX4",
+] as const satisfies readonly string[];
+
+/** Wordbies' own sounds (#941): the combo's higher coins, a +0 knockout's duller one, a wrong answer's buzz and the groan of a Wordbie close to Stik. */
+export const WORDBIES_SOUND_NAMES = [
+  "rightX2",
+  "rightX3",
+  "rightX4",
+  "rightLate",
+  "miss",
+  "groan",
+] as const satisfies readonly string[];
+
+export const SOUND_NAMES = [
+  ...DUEL_SOUND_NAMES,
+  ...WORDBIES_SOUND_NAMES,
+  ...UI_SOUND_NAMES,
+] as const;
 
 export type SoundName = (typeof SOUND_NAMES)[number];
 export type UiSoundName = (typeof UI_SOUND_NAMES)[number];
@@ -95,6 +120,25 @@ const E6 = 1318.51;
 const G6 = 1567.98;
 const C7 = 2093;
 
+/** A note `freq` Hz sliding to `slideTo` over its length. */
+const slide = (
+  wave: "square" | "triangle",
+  freq: number,
+  slideTo: number,
+  start: number,
+  length: number,
+  level: number,
+): Voice => ({ wave, freq, slideTo, start, length, level });
+
+/** `voices` `semitones` higher. */
+const raised = (voices: Voice[], semitones: number): Voice[] =>
+  voices.map((v) =>
+    v.wave === "noise" ? v : { ...v, freq: v.freq * 2 ** (semitones / 12) },
+  );
+
+/** A right answer: a two-note coin, up. */
+const right: Voice[] = [square(E5, 0, 60, 0.5), square(B5, 60, 110, 0.5)];
+
 const heartBreak: Voice[] = [
   { wave: "noise", start: 0, length: 60, level: 0.5 },
   {
@@ -112,8 +156,7 @@ export const SOUNDS: Record<SoundName, Voice[]> = {
   count: [square(A4, 0, 90, 0.5)],
   /** GO!: higher and longer. */
   go: [square(A5, 0, 300, 0.6), triangle(A4, 0, 300, 0.5)],
-  /** A right answer: a two-note coin, up. */
-  right: [square(E5, 0, 60, 0.5), square(B5, 60, 110, 0.5)],
+  right,
   /** A COMEBACK: a brighter four-note sparkle, like the band's sparks. */
   comeback: [
     square(G5, 0, 50, 0.45),
@@ -167,6 +210,19 @@ export const SOUNDS: Record<SoundName, Voice[]> = {
     square(E6, 400, 420, 0.45),
     triangle(C4, 0, 400, 0.45),
     triangle(G3, 400, 420, 0.45),
+  ],
+  /** Wordbies' combo: right's coin two, four and seven semitones higher. */
+  rightX2: raised(right, 2),
+  rightX3: raised(right, 4),
+  rightX4: raised(right, 7),
+  /** A +0 knockout: a shorter, quieter coin, its top note lower. */
+  rightLate: [square(E5, 0, 50, 0.4), square(A5, 50, 80, 0.32)],
+  /** A wrong answer as the input locks: a short, low buzz. */
+  miss: [slide("square", 140, 110, 0, 140, 0.38), square(147, 0, 140, 0.25)],
+  /** A Wordbie close to Stik: a low groan, falling. */
+  groan: [
+    slide("triangle", 220, 160, 0, 380, 0.45),
+    slide("square", 110, 90, 0, 380, 0.18),
   ],
   /*
    * UI sounds: shorter than the shortest duel sound (tick, 30 ms) and at most

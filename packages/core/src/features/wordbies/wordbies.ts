@@ -12,6 +12,7 @@ import type {
   Round,
 } from "../../game/types.ts";
 import { knockoutPoints } from "./wordbiesHints.ts";
+import { resumed } from "./wordbiesPause.ts";
 import { tagLevelAt } from "./wordbiesTags.ts";
 import { waveOf, waveSize } from "./wordbiesWaves.ts";
 
@@ -92,6 +93,10 @@ export interface WordbiesState {
   hurtKey: number;
   /** Counts each wrong answer, so the input's shake replays. */
   wrongKey: number;
+  /** Scoring knockouts in a row, each within `WORDBIES.comboMs` of the last; 0 after a wrong answer, a +0 knockout or a heart lost. */
+  combo: number;
+  /** A scoring knockout before this time carries on the combo. */
+  comboUntil: number;
 }
 
 export type WordbiesAction =
@@ -150,6 +155,8 @@ export function initialWordbies(best: number | null = null): WordbiesState {
     newBest: false,
     hurtKey: 0,
     wrongKey: 0,
+    combo: 0,
+    comboUntil: 0,
   };
 }
 
@@ -237,6 +244,7 @@ function arrive(state: WordbiesState, at: number): WordbiesState {
       })),
     ],
     hurtKey: state.hurtKey + 1,
+    combo: 0,
   });
 }
 
@@ -256,13 +264,19 @@ function answer(
       ...state,
       stunUntil: at + WORDBIES.stunMs,
       wrongKey: state.wrongKey + 1,
+      combo: 0,
     };
   }
+
+  const points = knockoutPoints(wordbie, at);
+  const combo = points === 0 ? 0 : at < state.comboUntil ? state.combo + 1 : 1;
 
   return waveCleared(
     {
       ...state,
-      score: state.score + knockoutPoints(wordbie, at),
+      score: state.score + points,
+      combo,
+      comboUntil: at + WORDBIES.comboMs,
       knocked: state.knocked + 1,
       walking: state.walking.filter((w) => w !== wordbie),
       fallen: [...state.fallen, { wordbie, at }],
@@ -299,29 +313,6 @@ function clock(state: WordbiesState, at: number): WordbiesState {
     ),
     at,
   );
-}
-
-/** Back from a pause: every time still ahead, and the run's start, move on by its length, so the run carries on where it stopped. */
-function resume(state: WordbiesState, at: number): WordbiesState {
-  if (state.pausedAt === null) {
-    return state;
-  }
-
-  const d = at - state.pausedAt;
-
-  return {
-    ...state,
-    pausedAt: null,
-    resumedAt: at,
-    startedAt: state.startedAt + d,
-    nextSpawnAt: state.nextSpawnAt + d,
-    stunUntil: state.stunUntil + d,
-    bandUntil: state.bandUntil === null ? null : state.bandUntil + d,
-    walking: state.walking.map((w) => ({ ...w, spawnAt: w.spawnAt + d })),
-    clockAt: state.clockAt + d,
-    fallen: state.fallen.map((f) => ({ ...f, at: f.at + d })),
-    reached: state.reached.map((r) => ({ ...r, at: r.at + d })),
-  };
 }
 
 export function wordbiesReducer(
@@ -384,7 +375,7 @@ export function wordbiesReducer(
     case "pause":
       return live(state) ? { ...state, pausedAt: action.at } : state;
     case "resume":
-      return resume(state, action.at);
+      return resumed(state, action.at);
 
     default: {
       const unhandled: never = action;

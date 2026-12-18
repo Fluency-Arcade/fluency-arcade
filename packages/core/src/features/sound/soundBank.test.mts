@@ -1,26 +1,32 @@
 /**
  * Unit tests for the sound bank: every sound is well formed, each duel sound
  * ends before the duel moves on, so sounds never run into each other, and the
- * UI sounds stay shorter and quieter than every duel sound.
+ * UI sounds stay shorter and quieter than every duel sound. Wordbies' sounds
+ * end before what they mark comes again, its frequent ones no louder than
+ * `right`, and its combo's coins climb.
  *
  *   pnpm test
  */
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { FUSE, FUSE_SEGMENTS, RULES } from "../../config/game.ts";
+import { FUSE, FUSE_SEGMENTS, RULES, WORDBIES } from "../../config/game.ts";
+import { waveOf } from "../wordbies/wordbiesWaves.ts";
 import {
   DUEL_SOUND_NAMES,
   fillNoise,
+  KNOCKOUT_STEPS,
   SOUND_NAMES,
   soundLength,
   type SoundName,
   SOUNDS,
   UI_SOUND_NAMES,
   type UiSoundName,
+  WORDBIES_SOUND_NAMES,
 } from "./soundBank.ts";
 
-type DuelSoundName = Exclude<SoundName, UiSoundName>;
+type DuelSoundName = (typeof DUEL_SOUND_NAMES)[number];
+type WordbiesSoundName = (typeof WORDBIES_SOUND_NAMES)[number];
 
 /** The pause after each duel sound's event: the sound must end inside it. */
 const LIMITS: Record<DuelSoundName, number> = {
@@ -35,6 +41,19 @@ const LIMITS: Record<DuelSoundName, number> = {
   win: 1_000,
   lose: 1_000,
   dailyDone: 1_000,
+};
+
+/** The last share of the shortest walk any Wordbie takes: from close to Stik to reaching him. */
+const CLOSE_MS = waveOf(99, "hard", "pick").walkMs * (1 - WORDBIES.dangerFrom);
+
+/** How long each of Wordbies' sounds may last: until what it marks can come again. */
+const WORDBIES_LIMITS: Record<WordbiesSoundName, number> = {
+  rightX2: RULES.hitPauseMs,
+  rightX3: RULES.hitPauseMs,
+  rightX4: RULES.hitPauseMs,
+  rightLate: RULES.hitPauseMs,
+  miss: WORDBIES.stunMs,
+  groan: CLOSE_MS,
 };
 
 /** The longest each UI sound may last: one note, or a two-note blip. */
@@ -79,6 +98,42 @@ describe("SOUNDS", () => {
   for (const name of DUEL_SOUND_NAMES) {
     it(`${name} ends before the duel moves on (${soundLength(name)} < ${LIMITS[name]} ms)`, () => {
       assert.ok(soundLength(name) < LIMITS[name]);
+    });
+  }
+
+  for (const name of WORDBIES_SOUND_NAMES) {
+    it(`${name} ends before what it marks comes again (${soundLength(name)} < ${WORDBIES_LIMITS[name]} ms)`, () => {
+      assert.ok(soundLength(name) < WORDBIES_LIMITS[name]);
+    });
+  }
+
+  for (const name of ["rightLate", "miss"] as const) {
+    it(`${name}, heard on any answer, is no longer or louder than right`, () => {
+      assert.ok(soundLength(name) <= soundLength("right"));
+      assert.ok(Math.max(...levels([name])) < Math.min(...levels(["right"])));
+    });
+  }
+
+  it("each knockout of a combo plays a higher coin than the one before", () => {
+    const pitch = (n: SoundName) => {
+      const v = SOUNDS[n].at(0);
+
+      return v && v.wave !== "noise" ? v.freq : 0;
+    };
+    const pitches = KNOCKOUT_STEPS.map(pitch);
+
+    assert.equal(KNOCKOUT_STEPS[0], "right");
+    assert.deepEqual(
+      pitches,
+      pitches.toSorted((a, b) => a - b),
+    );
+    assert.equal(new Set(pitches).size, pitches.length);
+  });
+
+  for (const name of KNOCKOUT_STEPS) {
+    it(`${name} is right's coin, as long and as loud`, () => {
+      assert.equal(soundLength(name), soundLength("right"));
+      assert.deepEqual(levels([name]), levels(["right"]));
     });
   }
 
