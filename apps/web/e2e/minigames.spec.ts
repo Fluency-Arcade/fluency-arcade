@@ -314,6 +314,11 @@ for (const [kind, random] of [
     await expect(band(page, en.numbers.right)).toBeVisible();
     await expect(page.getByText(en.numbers.paid)).toBeVisible();
 
+    if (kind === "sum") {
+      // Said "7 más 5", shown with the symbol once the round is over (#964).
+      await expect(page.getByText(/^\d+ [+−] \d+$/)).toBeVisible();
+    }
+
     // No time or date is written 99:99, no sum makes 9999 and no price in euros costs it.
     await expect(boxes).toBeEditable();
     await boxes.fill("9999");
