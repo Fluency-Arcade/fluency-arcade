@@ -31,7 +31,7 @@
     "id": "phrase.thank-you",
     "kind": "phrase",
     "target": "Merci beaucoup.",
-    "base": ["Thank you.", "Thanks."],
+    "base": ["Thank you very much.", "Thanks a lot.", "Thank you.", "Thanks."],
     "tier": 1
   },
   {
