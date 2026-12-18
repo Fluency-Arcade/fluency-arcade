@@ -176,8 +176,8 @@
   }
 }
 
-/* The note moves on a pip every two beats, and past the last one as the fuse runs out. */
-.running .note {
+/* The lane note moves on a pip every two beats, and past the last one as the fuse runs out. */
+.running .laneNote {
   animation:
     hop var(--fuse) steps(8, jump-end) forwards,
     bounce var(--beat) steps(2) infinite;
@@ -721,7 +721,7 @@
     animation: none;
   }
 
-  .running .note {
+  .running .laneNote {
     animation: hop var(--fuse) steps(8, jump-end) forwards;
   }
 }
