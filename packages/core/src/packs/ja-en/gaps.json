@@ -4460,5 +4460,161 @@
     "options": ["乗り換えました", "乗り換えませんでした", "乗り換えます"],
     "orders": ["電車を昨日乗り換えました。"],
     "tiles": ["昨日", "電車", "を", "乗り換えました。"]
+  },
+  {
+    "id": "gap.this-vacuum-cleaner-is-light-and-convenient",
+    "kind": "gap",
+    "tests": "grammar.adjectives",
+    "sentence": "この掃除機は軽くて___です。",
+    "translation": "This vacuum cleaner is light and convenient.",
+    "answer": "便利",
+    "options": ["便利", "便利な", "便利に"],
+    "tiles": ["この", "掃除機", "は", "軽くて", "便利", "です。"]
+  },
+  {
+    "id": "gap.this-toothbrush-is-soft",
+    "kind": "gap",
+    "tests": "grammar.adjectives",
+    "sentence": "この歯ブラシは___です。",
+    "translation": "This toothbrush is soft.",
+    "answer": "柔らかい",
+    "options": ["柔らかい", "柔らかく", "柔らかくて"],
+    "tiles": ["この", "歯ブラシ", "は", "柔らかい", "です。"]
+  },
+  {
+    "id": "gap.i-bought-a-pretty-handkerchief",
+    "kind": "gap",
+    "tests": "grammar.adjectives",
+    "sentence": "___ハンカチを買いました。",
+    "translation": "I bought a pretty handkerchief.",
+    "answer": "きれいな",
+    "options": ["きれいな", "きれいに", "きれいで"],
+    "tiles": ["きれいな", "ハンカチ", "を", "買いました。"]
+  },
+  {
+    "id": "gap.tomorrow-will-be-sunny",
+    "kind": "gap",
+    "tests": "grammar.desu",
+    "sentence": "明日は晴れ___。",
+    "translation": "Tomorrow will be sunny.",
+    "answer": "です",
+    "options": ["です", "じゃないです", "でした"],
+    "tiles": ["明日", "は", "晴れ", "です。"]
+  },
+  {
+    "id": "gap.that-is-not-my-eraser",
+    "kind": "gap",
+    "tests": "grammar.desu",
+    "sentence": "あれは私の消しゴム___。",
+    "translation": "That is not my eraser.",
+    "answer": "じゃないです",
+    "options": ["じゃないです", "です", "でした"],
+    "tiles": ["あれ", "は", "私", "の", "消しゴム", "じゃないです。"]
+  },
+  {
+    "id": "gap.i-write-japanese-in-my-notebook-every-day",
+    "kind": "gap",
+    "tests": "grammar.masu",
+    "sentence": "毎日ノートに日本語を___。",
+    "translation": "I write Japanese in my notebook every day.",
+    "answer": "書きます",
+    "options": ["書きます", "書きません", "書きました"],
+    "orders": ["ノートに毎日日本語を書きます。"],
+    "tiles": ["毎日", "ノート", "に", "日本語", "を", "書きます。"]
+  },
+  {
+    "id": "gap.i-will-do-the-shopping-later",
+    "kind": "gap",
+    "tests": "grammar.masu",
+    "sentence": "買い物は後で___。",
+    "translation": "I will do the shopping later.",
+    "answer": "します",
+    "options": ["します", "しません", "しました"],
+    "orders": ["後で買い物はします。"],
+    "tiles": ["買い物", "は", "後で", "します。"]
+  },
+  {
+    "id": "gap.i-will-watch-tomorrows-weather-forecast",
+    "kind": "gap",
+    "tests": "grammar.no",
+    "sentence": "明日___天気予報を見ます。",
+    "translation": "I will watch tomorrow's weather forecast.",
+    "answer": "の",
+    "options": ["の", "を", "に"],
+    "tiles": ["明日", "の", "天気予報", "を", "見ます。"]
+  },
+  {
+    "id": "gap.this-is-my-older-sisters-handkerchief",
+    "kind": "gap",
+    "tests": "grammar.no",
+    "sentence": "これは姉___ハンカチです。",
+    "translation": "This is my older sister's handkerchief.",
+    "answer": "の",
+    "options": ["の", "を", "に"],
+    "tiles": ["これ", "は", "姉", "の", "ハンカチ", "です。"]
+  },
+  {
+    "id": "gap.i-drank-coffee-a-moment-ago",
+    "kind": "gap",
+    "tests": "grammar.plain-past",
+    "sentence": "さっきコーヒーを___。",
+    "translation": "I drank coffee a moment ago.",
+    "answer": "飲んだ",
+    "options": ["飲んだ", "飲む", "飲まない"],
+    "orders": ["コーヒーをさっき飲んだ。"],
+    "tiles": ["さっき", "コーヒー", "を", "飲んだ。"]
+  },
+  {
+    "id": "gap.i-bought-batteries-yesterday",
+    "kind": "gap",
+    "tests": "grammar.plain-past",
+    "sentence": "昨日電池を___。",
+    "translation": "I bought batteries yesterday.",
+    "answer": "買った",
+    "options": ["買った", "買う", "買わない"],
+    "orders": ["電池を昨日買った。"],
+    "tiles": ["昨日", "電池", "を", "買った。"]
+  },
+  {
+    "id": "gap.a-rainbow-has-appeared",
+    "kind": "gap",
+    "tests": "grammar.wa-ga",
+    "sentence": "虹___出ました。",
+    "translation": "A rainbow has appeared.",
+    "answer": "が",
+    "options": ["が", "は", "を"],
+    "tiles": ["虹", "が", "出ました。"]
+  },
+  {
+    "id": "gap.which-one-is-your-eraser",
+    "kind": "gap",
+    "tests": "grammar.wa-ga",
+    "sentence": "どれ___あなたの消しゴムですか。",
+    "translation": "Which one is your eraser?",
+    "answer": "が",
+    "options": ["が", "は", "を"],
+    "tiles": ["どれ", "が", "あなた", "の", "消しゴム", "ですか。"]
+  },
+  {
+    "id": "gap.i-wash-the-plates-with-detergent",
+    "kind": "gap",
+    "tests": "grammar.wo",
+    "sentence": "洗剤で皿___洗います。",
+    "translation": "I wash the plates with detergent.",
+    "answer": "を",
+    "options": ["を", "が", "へ"],
+    "orders": ["皿を洗剤で洗います。"],
+    "tiles": ["洗剤", "で", "皿", "を", "洗います。"]
+  },
+  {
+    "id": "gap.i-gave-a-handkerchief-to-a-friend",
+    "kind": "gap",
+    "tests": "grammar.wo",
+    "sentence": "友達にハンカチ___あげました。",
+    "translation": "I gave a handkerchief to a friend.",
+    "answer": "を",
+    "options": ["を", "が", "へ"],
+    "orders": ["ハンカチを友達にあげました。"],
+    "tiles": ["友達", "に", "ハンカチ", "を", "あげました。"]
   }
 ]

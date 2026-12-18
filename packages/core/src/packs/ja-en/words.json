@@ -8767,5 +8767,241 @@
     "reading": "ぎょうざ",
     "base": ["gyoza", "dumplings"],
     "tier": 2
+  },
+  {
+    "id": "買い物.shopping",
+    "kind": "word",
+    "target": "買い物",
+    "reading": "かいもの",
+    "base": ["shopping"],
+    "tier": 1
+  },
+  {
+    "id": "後で.later",
+    "kind": "word",
+    "target": "後で",
+    "reading": "あとで",
+    "base": ["later", "afterwards"],
+    "tier": 1
+  },
+  {
+    "id": "ノート.notebook",
+    "kind": "word",
+    "target": "ノート",
+    "base": ["notebook"],
+    "tier": 1
+  },
+  {
+    "id": "歯ブラシ.toothbrush",
+    "kind": "word",
+    "target": "歯ブラシ",
+    "reading": "はブラシ",
+    "base": ["toothbrush"],
+    "tier": 2
+  },
+  {
+    "id": "頭痛.headache",
+    "kind": "word",
+    "target": "頭痛",
+    "reading": "ずつう",
+    "base": ["headache"],
+    "tier": 2
+  },
+  {
+    "id": "晴れ.sunny-weather",
+    "kind": "word",
+    "target": "晴れ",
+    "reading": "はれ",
+    "base": ["sunny weather", "clear sky"],
+    "tier": 2
+  },
+  {
+    "id": "天気予報.weather-forecast",
+    "kind": "word",
+    "target": "天気予報",
+    "reading": "てんきよほう",
+    "base": ["weather forecast"],
+    "tier": 2
+  },
+  {
+    "id": "さっき.a-moment-ago",
+    "kind": "word",
+    "target": "さっき",
+    "base": ["a moment ago"],
+    "tier": 2
+  },
+  {
+    "id": "乾杯.cheers",
+    "kind": "word",
+    "target": "乾杯",
+    "reading": "かんぱい",
+    "base": ["cheers (a toast)"],
+    "tier": 2
+  },
+  {
+    "id": "注文.order-at-restaurant",
+    "kind": "word",
+    "target": "注文",
+    "reading": "ちゅうもん",
+    "base": ["order (at a restaurant)"],
+    "tier": 2
+  },
+  {
+    "id": "駐車場.parking-lot",
+    "kind": "word",
+    "target": "駐車場",
+    "reading": "ちゅうしゃじょう",
+    "base": ["parking lot"],
+    "tier": 2
+  },
+  {
+    "id": "ハンカチ.handkerchief",
+    "kind": "word",
+    "target": "ハンカチ",
+    "base": ["handkerchief"],
+    "tier": 2
+  },
+  {
+    "id": "消しゴム.eraser",
+    "kind": "word",
+    "target": "消しゴム",
+    "reading": "けしゴム",
+    "base": ["eraser"],
+    "tier": 2
+  },
+  {
+    "id": "電池.battery",
+    "kind": "word",
+    "target": "電池",
+    "reading": "でんち",
+    "base": ["battery"],
+    "tier": 2
+  },
+  {
+    "id": "小銭.small-change",
+    "kind": "word",
+    "target": "小銭",
+    "reading": "こぜに",
+    "base": ["coins (small change)"],
+    "tier": 2
+  },
+  {
+    "id": "掃除機.vacuum-cleaner",
+    "kind": "word",
+    "target": "掃除機",
+    "reading": "そうじき",
+    "base": ["vacuum cleaner"],
+    "tier": 3
+  },
+  {
+    "id": "電子レンジ.microwave",
+    "kind": "word",
+    "target": "電子レンジ",
+    "reading": "でんしレンジ",
+    "base": ["microwave oven"],
+    "tier": 3
+  },
+  {
+    "id": "両替.currency-exchange",
+    "kind": "word",
+    "target": "両替",
+    "reading": "りょうがえ",
+    "base": ["currency exchange"],
+    "tier": 3
+  },
+  {
+    "id": "目覚まし時計.alarm-clock",
+    "kind": "word",
+    "target": "目覚まし時計",
+    "reading": "めざましどけい",
+    "base": ["alarm clock"],
+    "tier": 3
+  },
+  {
+    "id": "体温.body-temperature",
+    "kind": "word",
+    "target": "体温",
+    "reading": "たいおん",
+    "base": ["body temperature"],
+    "tier": 3
+  },
+  {
+    "id": "虹.rainbow",
+    "kind": "word",
+    "target": "虹",
+    "reading": "にじ",
+    "base": ["rainbow"],
+    "tier": 3
+  },
+  {
+    "id": "雷.thunder",
+    "kind": "word",
+    "target": "雷",
+    "reading": "かみなり",
+    "base": ["thunder", "lightning"],
+    "tier": 3
+  },
+  {
+    "id": "梅雨.rainy-season",
+    "kind": "word",
+    "target": "梅雨",
+    "reading": "つゆ",
+    "base": ["rainy season"],
+    "tier": 3
+  },
+  {
+    "id": "それに.besides",
+    "kind": "word",
+    "target": "それに",
+    "base": ["besides", "what is more"],
+    "tier": 3
+  },
+  {
+    "id": "満員.full-house",
+    "kind": "word",
+    "target": "満員",
+    "reading": "まんいん",
+    "base": ["full (of people)", "packed"],
+    "tier": 3
+  },
+  {
+    "id": "預ける.to-leave-in-care",
+    "kind": "word",
+    "target": "預ける",
+    "reading": "あずける",
+    "base": ["to leave in someone's care", "to deposit"],
+    "tier": 3
+  },
+  {
+    "id": "片道.one-way",
+    "kind": "word",
+    "target": "片道",
+    "reading": "かたみち",
+    "base": ["one-way (trip)"],
+    "tier": 3
+  },
+  {
+    "id": "往復.round-trip",
+    "kind": "word",
+    "target": "往復",
+    "reading": "おうふく",
+    "base": ["round trip"],
+    "tier": 3
+  },
+  {
+    "id": "洗剤.detergent",
+    "kind": "word",
+    "target": "洗剤",
+    "reading": "せんざい",
+    "base": ["detergent"],
+    "tier": 3
+  },
+  {
+    "id": "暖房.heating",
+    "kind": "word",
+    "target": "暖房",
+    "reading": "だんぼう",
+    "base": ["heating (of a room)"],
+    "tier": 3
   }
 ]
