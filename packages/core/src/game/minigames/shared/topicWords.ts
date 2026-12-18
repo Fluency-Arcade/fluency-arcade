@@ -3,7 +3,7 @@
  * stored TOPIC plays, and the words a topic's draw takes. Under ALL (no
  * topic) a draw is the difficulty's tier list, as before.
  */
-import { TOPIC_MIN_WORDS } from "../../../config/game.ts";
+import { MAX_TIER, TOPIC_MIN_WORDS } from "../../../config/game.ts";
 import { askableWords } from "../../../packs/index.ts";
 import { type Topic, TOPICS } from "../../../packs/topics.ts";
 import type { LanguagePack, WordItem } from "../../../packs/types.ts";
@@ -33,8 +33,11 @@ export function upToTier(
   need: number,
 ): WordItem[] {
   const within = (tier: number) => words.filter((w) => w.tier <= tier);
-  const tier =
-    [1, 2, 3].find((t) => t >= maxTier && within(t).length >= need) ?? 3;
+  const tiers = Array.from(
+    { length: MAX_TIER.hard - maxTier + 1 },
+    (_, i) => maxTier + i,
+  );
+  const tier = tiers.find((t) => within(t).length >= need) ?? MAX_TIER.hard;
 
   return within(tier);
 }
