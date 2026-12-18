@@ -618,7 +618,7 @@
     "kind": "word",
     "target": "热",
     "reading": "rè",
-    "base": ["hot"],
+    "base": ["hot (temperature)"],
     "tier": 1
   },
   {
@@ -1115,7 +1115,7 @@
     "kind": "word",
     "target": "桌子",
     "reading": "zhuōzi",
-    "base": ["table", "desk"],
+    "base": ["table (furniture)", "desk"],
     "tier": 1
   },
   {
