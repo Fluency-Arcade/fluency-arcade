@@ -4,6 +4,7 @@ import type {
   FuseId,
   WORDS_FROM,
 } from "../config/game.ts";
+import type { Topic } from "../packs/topics.ts";
 import type {
   Item,
   LanguageInfo,
@@ -169,6 +170,8 @@ export interface MinigameOptions {
   answerIn?: AnswerIn;
   /** A signed-in player's WORDS FROM and Wordbook, for a game that draws a word mix (#771); left out, it draws the difficulty's tier list. */
   mix?: WordMixChoice;
+  /** The word games' TOPIC (#593): only its words are drawn; left out, ALL. */
+  topic?: Topic;
 }
 
 /** How an arcade game is answered: TYPE, PICK or BUILD. */

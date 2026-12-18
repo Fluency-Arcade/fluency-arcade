@@ -20,7 +20,9 @@
  * - an optional `scenes.json` (story mode) passes `sceneProblems`
  *   (`src/features/story/scenes.ts`), and the registry loads it;
  * - an optional `madeUp.json` (the level check's made-up words) passes
- *   `madeUpProblems` (`src/packs/madeUp.ts`), and the registry loads it.
+ *   `madeUpProblems` (`src/packs/madeUp.ts`), and the registry loads it;
+ * - a word's `topics` are one or two real topic ids, none twice (the schema),
+ *   and each pack's askable word count per topic is printed (#593).
  *
  *   pnpm check:packs
  */
@@ -30,6 +32,7 @@ import { join } from "node:path";
 import { sceneProblems } from "../src/features/story/scenes.ts";
 import { counterProblems } from "../src/game/minigames/numbers/counters.ts";
 import { sentenceProblems } from "../src/game/minigames/sentence-building/sentenceBuildingRounds.ts";
+import { topicWords } from "../src/game/minigames/shared/topicWords.ts";
 import { normalizeAnswer, withoutClarifier } from "../src/lib/matching.ts";
 import {
   askableWords,
@@ -45,6 +48,7 @@ import {
   scenesSchema,
   wordNotesSchema,
 } from "../src/packs/schema.ts";
+import { TOPICS } from "../src/packs/topics.ts";
 import type { WordItem } from "../src/packs/types.ts";
 import { PACKS_DIR, readJson } from "./packJson.mts";
 
@@ -262,6 +266,17 @@ for (const dir of readdirSync(PACKS_DIR, { withFileTypes: true }).filter((d) =>
   if (failures === 0) {
     console.log(
       `✓ ${name}: ${pack.words.length} words, ${pack.grammar.length} grammar items, ${pack.phrases.length} phrases, ${pack.gaps.length} gaps, ${notes?.data?.length ?? 0} notes, ${scenes?.data?.length ?? 0} scenes, ${madeUp?.data?.length ?? 0} made-up words`,
+    );
+
+    // Askable words per topic (#593): a topic is offered from TOPIC_MIN_WORDS.
+    const perTopic = TOPICS.map(
+      (topic) => `${topic} ${String(topicWords(pack, topic).length)}`,
+    );
+
+    console.log(
+      words.some((w) => w.topics)
+        ? `  topics: ${perTopic.join(", ")}`
+        : "  topics: none tagged yet",
     );
   }
 }

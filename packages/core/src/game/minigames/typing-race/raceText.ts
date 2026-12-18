@@ -7,6 +7,7 @@ import type { RACE_TEXTS } from "../../../config/game.ts";
 import { withoutClarifier } from "../../../lib/matching.ts";
 import { drawOrder } from "../../../lib/random.ts";
 import { askableWords } from "../../../packs/index.ts";
+import type { Topic } from "../../../packs/topics.ts";
 import type {
   GapPrompt,
   LanguagePack,
@@ -54,7 +55,8 @@ const gapPiece = (gap: GapPrompt): RacePiece => ({
 
 /**
  * Everything the run can deal for this text and difficulty: WORDS from the
- * word mix with `mix` (a signed-in player's WORDS FROM). A difficulty
+ * word mix with `mix` (a signed-in player's WORDS FROM), and only the
+ * `topic`'s words with one (#593). A difficulty
  * with no sentences deals every word instead, so a run never has nothing to
  * type (`hasContent` asks for words).
  */
@@ -63,10 +65,11 @@ export function racePool(
   text: RaceText,
   difficulty: Difficulty,
   mix?: WordMixChoice,
+  topic?: Topic,
 ): RacePiece[] {
   const pool =
     text === "words"
-      ? drawWords(pack, difficulty, mix).map(wordPiece)
+      ? drawWords(pack, difficulty, mix, topic).map(wordPiece)
       : gapPool(pack, difficulty).map(gapPiece);
 
   return pool.length > 0 ? pool : askableWords(pack).map(wordPiece);

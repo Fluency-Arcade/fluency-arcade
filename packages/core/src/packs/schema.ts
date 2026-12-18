@@ -13,6 +13,7 @@
 import { z } from "zod";
 
 import { FLAG_GRID, isOnFlagGrid } from "./flag.ts";
+import { TOPICS } from "./topics.ts";
 import { GAP_MARKER } from "./types.ts";
 
 const text = z.string().trim().min(1);
@@ -58,6 +59,13 @@ export const wordItemSchema = z.strictObject({
   tier,
   /** A word worth knowing day to day (receipt, cash, toilet): the daily challenge asks two of them each day. */
   everyday: z.literal(true).optional(),
+  /** The one or two topics the word clearly fits (#593, ADR 0035); a word that fits none has no topics and plays only under ALL. */
+  topics: z
+    .array(z.enum(TOPICS))
+    .min(1)
+    .max(2)
+    .refine((t) => new Set(t).size === t.length, "a topic is listed twice")
+    .optional(),
 });
 
 /**

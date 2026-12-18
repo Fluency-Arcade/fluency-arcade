@@ -205,12 +205,14 @@ export function startListeningDraw(
     );
   }
 
-  return choiceDraw(drawWords(pack, opts.difficulty, opts.mix), (word) =>
-    withFuse(
-      buildListeningRound(pack, word, Math.random),
-      "words-pick",
-      opts.difficulty,
-    ),
+  return choiceDraw(
+    drawWords(pack, opts.difficulty, opts.mix, opts.topic),
+    (word) =>
+      withFuse(
+        buildListeningRound(pack, word, Math.random),
+        "words-pick",
+        opts.difficulty,
+      ),
   );
 }
 

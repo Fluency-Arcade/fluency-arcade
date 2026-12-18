@@ -38,6 +38,8 @@ export const SETTING_KEYS = {
   wordsFrom: "word-duel:words-from",
   /** The solo game overs left that may nudge the difficulty after a level check (#769). */
   levelNudges: "word-duel:level-nudges",
+  /** Each word game's TOPIC (#593), under `gameSettingKey`: a topic id, or `all`. */
+  topic: "word-duel:topic",
 } as const;
 
 /** Solo duel rules. */
@@ -290,6 +292,13 @@ export const WORD_MIX = {
   /** WORDS FROM before it's first moved: ALL NEW under this many Wordbook words in the pack, HALF from then. */
   halfFrom: 30,
 } as const;
+
+/**
+ * A topic is offered in a pack once it has this many askable words (#593),
+ * and a draw that has fewer of the topic's words at its difficulty is
+ * topped up to this many from the topic's higher tiers.
+ */
+export const TOPIC_MIN_WORDS = 20;
 
 /** The minigames WORDS FROM applies to: those that draw pack words by difficulty, with WORDS. */
 export const WORD_MIX_MINIGAMES: readonly MinigameId[] = [
