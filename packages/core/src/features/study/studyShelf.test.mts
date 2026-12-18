@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import type { AnswerRow } from "../../game/fsrs/dueCards.ts";
-import { dueDecks } from "./studyShelf.ts";
+import { dueDecks, wordbookItemCount } from "./studyShelf.ts";
 
 const now = new Date("2026-12-14T12:00:00Z");
 const row = (
@@ -51,5 +51,40 @@ describe("dueDecks", () => {
     assert.deepEqual(decks.toBase.due, ["c"]);
     assert.equal(decks.toBase.tomorrow, 1);
     assert.equal(decks.toTarget.tomorrow, 0);
+  });
+});
+
+describe("wordbookItemCount", () => {
+  it("counts an item answered only in Gap Guard, though it has no word card", () => {
+    const rows = [row("a", "gap", "wrong", "2026-12-14T11:00:00Z")];
+
+    assert.equal(dueDecks(rows, now).toTarget.cards, 0);
+    assert.equal(dueDecks(rows, now).toBase.cards, 0);
+    assert.equal(wordbookItemCount(rows), 1);
+  });
+
+  it("counts an item answered only on a match board", () => {
+    assert.equal(
+      wordbookItemCount([
+        row("a", "matchToTarget", "correct", "2026-12-14T11:00:00Z"),
+        row("b", "matchToBase", "wrong", "2026-12-14T11:00:00Z"),
+      ]),
+      2,
+    );
+  });
+
+  it("counts each item once, and leaves out one only typed", () => {
+    assert.equal(
+      wordbookItemCount([
+        row("a", "toTarget", "correct", "2026-12-13T11:00:00Z"),
+        row("a", "gap", "wrong", "2026-12-14T11:00:00Z"),
+        row("b", "typing", "correct", "2026-12-14T11:00:00Z"),
+      ]),
+      1,
+    );
+  });
+
+  it("is 0 for a brand-new account", () => {
+    assert.equal(wordbookItemCount([]), 0);
   });
 });

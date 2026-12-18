@@ -95,7 +95,7 @@ function NoMatches({ nav }: { nav: WordbookNav }) {
 /**
  * One account's Wordbook in one pack, as the URL names it (`wordbookHref`),
  * streamed in from the server: FOCUS TODAY and PROGRESS over one panel, the
- * search, FILTER and the Anki export over the items grouped by label. Every
+ * search and FILTER over the items grouped by label. Every
  * change is the URL (`useWordbookNav`); the rows are the server's, or the
  * browser's matches of every item through the search and filters
  * (`shownGroups`).
@@ -131,7 +131,7 @@ export function Book({
     shown,
     facts: itemFacts(pack),
   });
-  // Every match, for the export: null when not filtering,
+  // Every match, for the boards: null when not filtering,
   // "loading" until every item has arrived to filter.
   const matches = isFiltering(filters) && !nav.listed ? "loading" : found;
 
@@ -146,7 +146,7 @@ export function Book({
         />
       )}
       <div className={w.panel}>
-        <ListHead nav={nav} matches={matches} />
+        <ListHead nav={nav} />
         {found?.length === 0 ? (
           <NoMatches nav={nav} />
         ) : (

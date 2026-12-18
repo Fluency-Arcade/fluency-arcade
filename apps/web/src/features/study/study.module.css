@@ -60,6 +60,40 @@
   border-color: var(--accent);
 }
 
+/* The Anki export: a square icon button after WORDBOOK, in its frame. */
+.ankiExport {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(36px * var(--s));
+  height: calc(36px * var(--s));
+  color: var(--board);
+  border: 3px solid var(--line);
+}
+
+.ankiExport svg {
+  width: calc(20px * var(--s));
+  height: calc(20px * var(--s));
+}
+
+.ankiExport:hover:not([aria-disabled="true"]) {
+  border-color: var(--accent);
+}
+
+.ankiExport[aria-disabled="true"] {
+  color: var(--muted);
+  cursor: default;
+}
+
+.ankiExport[aria-busy="true"] {
+  cursor: progress;
+}
+
+/* A guest's row keeps the export's place, so nothing moves after the skeleton. */
+.ankiExportPlace {
+  visibility: hidden;
+}
+
 .shelf {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

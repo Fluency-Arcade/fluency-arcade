@@ -82,7 +82,7 @@ test("the daily challenge sends a guest back to the hub", async ({ page }) => {
   await expect(lockedCard(page, en.daily.tag)).toBeVisible();
 });
 
-test("STUDY opens study mode, which asks a guest to sign in", async ({
+test("STUDY opens study mode, which asks a guest to sign in and has no Anki export", async ({
   page,
 }) => {
   const study = page.getByRole("link", { name: new RegExp(en.nav.study) });
@@ -95,6 +95,9 @@ test("STUDY opens study mode, which asks a guest to sign in", async ({
   await expect(
     page.getByText(en.study.signInToStudy, { exact: true }),
   ).toHaveCount(2);
+  await expect(
+    page.getByRole("button", { name: en.study.ankiExport }),
+  ).toHaveCount(0);
   await expectSignInOffer(
     page,
     page.getByRole("main").getByRole("button", { name: en.account.signIn }),

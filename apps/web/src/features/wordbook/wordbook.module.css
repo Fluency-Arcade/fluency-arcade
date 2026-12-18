@@ -66,7 +66,7 @@
   background: rgb(42 36 64 / 12%);
 }
 
-/* ---------- Search, FILTER and the Anki export (board Wb52List) ---------- */
+/* ---------- Search and FILTER (board Wb52List) ---------- */
 
 /* Every tool is one height, in the row and in the filters dialog (which
    opens outside the panel). */
@@ -75,7 +75,7 @@
   --tool-h: calc(40px * var(--s));
 }
 
-/* The search, FILTER and the Anki icon in one row over the groups. */
+/* The search and FILTER in one row over the groups. */
 .listHead {
   display: flex;
   gap: 8px;
@@ -252,56 +252,6 @@
 }
 
 /* ---------- The line above the list ---------- */
-
-/* PRACTISE (or the BEST line) on the left, the Anki icon on the right. */
-
-/* ---------- The line under the row ---------- */
-
-.intro {
-  margin: 0;
-  font-family: var(--font-words);
-  font-size: calc(16px * var(--s));
-  line-height: 1.4;
-  color: #4a4060;
-}
-
-/* The Anki export: a small square icon button at the row's end. */
-.export {
-  --focus-border: 3px;
-
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: var(--tool-h);
-  height: var(--tool-h);
-  color: var(--ink);
-  background: var(--board);
-  border: 3px solid var(--ink);
-}
-
-.export svg {
-  width: calc(22px * var(--s));
-  height: calc(22px * var(--s));
-}
-
-.export:hover:not([aria-disabled="true"]) {
-  background: var(--track);
-}
-
-.export[aria-disabled="true"] {
-  color: var(--muted);
-  cursor: default;
-}
-
-.export[aria-busy="true"] {
-  cursor: progress;
-}
-
-/* The export's failure line, under the row. */
-.intro.exportError {
-  padding: 0 calc(24px * var(--s)) calc(12px * var(--s));
-  font-size: calc(15px * var(--s));
-}
 
 /* ---------- Practise missed words ---------- */
 .chooser {
@@ -748,10 +698,6 @@ a.way:hover {
 
   .listHead {
     padding: 14px 16px;
-  }
-
-  .intro.exportError {
-    padding-inline: 16px;
   }
 
   .groupHead {

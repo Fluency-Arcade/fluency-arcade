@@ -817,6 +817,14 @@ export const en = {
     /** {from} and {to} are language names. */
     directionAria: "Swap direction, now {from} to {to}",
     wordbook: "WORDBOOK",
+    /** The icon button after WORDBOOK that downloads every Wordbook item as an Anki deck (.apkg): its name and tooltip. */
+    ankiExport: "Export to Anki",
+    /** The export button's name while the deck is being made. */
+    ankiExporting: "Exporting to Anki…",
+    /** The disabled export button's name for an account with no Wordbook items yet. */
+    ankiExportNone: "Export to Anki: no words yet",
+    ankiExportError:
+      "Couldn't make the Anki deck. Check your connection and try again.",
     sets: { due: "DUE", new: "NEW WORDS", scene: "SCENE", missed: "MISSED" },
     /** A scene's deck (story mode's STUDY step): its words, all in one session. */
     sceneWords:
@@ -1070,14 +1078,6 @@ export const en = {
     noMatchesTitle: "NO MATCHES",
     noMatchesBody: "No word fits these filters.",
     clearFilters: "CLEAR FILTERS",
-    /** The icon button that downloads the Wordbook as an Anki deck (.apkg): its name and tooltip. */
-    ankiExport: "Export to Anki",
-    /** The export button's name while the deck is being made. */
-    ankiExporting: "Exporting to Anki…",
-    /** The disabled export button's name while the filters match no items. */
-    ankiExportNone: "Export to Anki: no words match the filters",
-    ankiExportError:
-      "Couldn't make the Anki deck. Check your connection and try again.",
     /** Inside the exported deck: the cloze note type's name, and the deck's description in Anki. */
     ankiClozeType: "{game} Cloze",
     ankiDeckDesc: "Words from the {game} Wordbook, exported {date}.",

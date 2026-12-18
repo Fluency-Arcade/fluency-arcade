@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
-import { CaretIcon, ChevronIcon, DeckIcon } from "./DeckIcons";
+import { AnkiDeckIcon, CaretIcon, ChevronIcon, DeckIcon } from "./DeckIcons";
 
 import tm from "../../components/title.module.css";
 import u from "../../components/ui/ui.module.css";
@@ -9,7 +9,8 @@ import s from "./study.module.css";
 
 /**
  * The deck shelf while the pack and the account are read: the same head
- * (CARDS with an empty switch frame, and WORDBOOK, which needs neither) and
+ * (CARDS with an empty switch frame, WORDBOOK, which needs neither, and the
+ * Anki export's frame, dim) and
  * deck frames with their names and split STUDY, DUE and NEW WORDS as the shelf shows them,
  * dim as the account isn't known yet, and the empty place for SCENE's, so
  * nothing moves when the decks arrive.
@@ -34,6 +35,9 @@ export async function ShelfSkeleton() {
           {t("study.wordbook")}
           <ChevronIcon />
         </Link>
+        <span className={s.ankiExport} aria-disabled="true">
+          <AnkiDeckIcon />
+        </span>
       </div>
       <div className={s.shelf}>
         {(["due", "new"] as const).map((set) => (

@@ -1,7 +1,7 @@
 /*
  * The fixed parts of the legacy schema-11 Anki collection inside an `.apkg`:
  * the SQLite schema, the default collection, deck and deck options JSON, and
- * the note type JSON. `ankiPackage.ts` fills them with a Wordbook tab's cards.
+ * the note type JSON. `ankiPackage.ts` fills them with the Wordbook's cards.
  *
  * Ported from the Python genanki (https://github.com/kerrickstaley/genanki),
  * under its MIT licence:
