@@ -16,6 +16,7 @@ const NONE = {
   packId: null,
   difficulty: null,
   direction: null,
+  studyDirection: null,
   raceText: null,
   listeningText: null,
   sound: null,
@@ -31,6 +32,7 @@ describe("parseSettings", () => {
       packId: null,
       difficulty: "normal",
       direction: "toTarget",
+      studyDirection: "toBase",
       raceText: "words",
       listeningText: "words",
       sound: "on",
@@ -47,6 +49,7 @@ describe("parseSettings", () => {
       packId: "es-en",
       difficulty: "hard",
       direction: "toBase",
+      studyDirection: "toTarget",
       raceText: "words",
       listeningText: "sentences",
       sound: "off",
@@ -65,14 +68,17 @@ describe("parseSettings", () => {
   });
 
   it("falls back to base to target and WORDS for values it doesn't know", () => {
-    const { direction, raceText, listeningText } = parseSettings({
-      ...NONE,
-      direction: "sideways",
-      raceText: "poems",
-      listeningText: "songs",
-    });
+    const { direction, studyDirection, raceText, listeningText } =
+      parseSettings({
+        ...NONE,
+        direction: "sideways",
+        studyDirection: "up",
+        raceText: "poems",
+        listeningText: "songs",
+      });
 
     assert.equal(direction, "toTarget");
+    assert.equal(studyDirection, "toBase");
     assert.equal(raceText, "words");
     assert.equal(listeningText, "words");
   });

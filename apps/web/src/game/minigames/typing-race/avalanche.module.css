@@ -286,17 +286,6 @@
   align-items: center;
 }
 
-.meterLabel {
-  padding: 0 calc(5px * var(--s));
-  margin-inline-end: calc(4px * var(--s));
-  font-size: calc(15px * var(--s));
-  font-weight: 700;
-  color: var(--ink);
-  letter-spacing: 2px;
-  background: var(--board);
-  border: 3px solid var(--ink);
-}
-
 .pip {
   width: calc(20px * var(--s));
   height: calc(20px * var(--s));

@@ -305,7 +305,6 @@ export const en = {
     steeper: "STEEPER!",
     checkpoint: "CHECKPOINT {n} · THE SNOW SPEEDS UP",
     /** Avalanche run's lead meter (#940): a pip for each word Stik is ahead of the snow. */
-    lead: "LEAD",
     leadAria: "Lead {n} of {max} words",
     /** Over Stik for each word typed right. */
     plusOne: "+1",

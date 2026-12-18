@@ -7,10 +7,15 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { type CardRating, RATINGS } from "../../game/fsrs/cardOf.ts";
+import {
+  type CardRating,
+  comeBackTimes,
+  RATINGS,
+} from "../../game/fsrs/cardOf.ts";
 import {
   firstRatings,
   ratingFits,
+  sessionComeBackTimes,
   sessionScore,
   startSession,
   studyRecordOf,
@@ -189,6 +194,39 @@ describe("ratingFits", () => {
     assert.equal(
       ratingFits("word-strike", { outcome: "correct", rating: "good" }),
       false,
+    );
+  });
+});
+
+describe("sessionComeBackTimes", () => {
+  const before = { at: new Date(Date.UTC(2026, 11, 1)), right: true };
+  const card = { itemId: "a", answers: [before], note: null };
+  const start = Date.UTC(2026, 11, 18, 10);
+
+  it("previews from the card's answers when it wasn't rated this session", () => {
+    const s = startSession(["a", "b"], start);
+    const now = new Date(start + 5000);
+
+    assert.deepEqual(
+      sessionComeBackTimes(card, s, now),
+      comeBackTimes([before], now),
+    );
+  });
+
+  it("counts this session's ratings of the card, AGAIN as a miss, and no other card's", () => {
+    let s = startSession(["a", "b"], start);
+
+    s = flipAndRate(s, "again", start + 1000);
+    s = flipAndRate(s, "good", start + 3000);
+
+    const now = new Date(start + 9000);
+
+    assert.deepEqual(
+      sessionComeBackTimes(card, s, now),
+      comeBackTimes(
+        [before, { at: new Date(start + 2000), right: false, rating: "again" }],
+        now,
+      ),
     );
   });
 });

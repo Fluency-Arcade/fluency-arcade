@@ -11,7 +11,7 @@ import { colors, fonts } from "@/theme/theme";
 /**
  * The last step, PLAY THE SCENE (board St57BStart): the difficulty, the
  * last one picked on this device (else EASY), a line on what it asks, and
- * START. It is step 3: the app has no STUDY step.
+ * START. It is step 4, after STUDY.
  */
 export function PlayPanel({
   sceneId,
@@ -28,7 +28,7 @@ export function PlayPanel({
   return (
     <View style={styles.play}>
       <View style={styles.title}>
-        <Text style={styles.number}>3</Text>
+        <Text style={styles.number}>4</Text>
         <Text accessibilityRole="header" style={styles.titleText}>
           {t("story.steps.play")}
         </Text>

@@ -2,21 +2,20 @@ import { useRouter } from "expo-router";
 import { useTranslations } from "use-intl";
 
 import { HubCard } from "@/features/hub/HubCard";
+import { BookArt } from "@/features/wordbook/BookArt";
 import { colors } from "@/theme/theme";
 
-import { BookArt } from "./BookArt";
-
-/** The hub's WORDBOOK card, the last one: it opens the account's Wordbook. */
-export function WordbookCard() {
+/** The hub's STUDY card, the last one, as on the web: it opens study mode, whose WORDBOOK opens the Wordbook. */
+export function StudyHubCard() {
   const t = useTranslations();
   const router = useRouter();
 
   return (
     <HubCard
       icon={<BookArt px={6} color={colors.player} />}
-      name={t("wordbook.title")}
+      name={t("nav.study")}
       edge={colors.player}
-      onPress={() => router.push("/wordbook")}
+      onPress={() => router.push("/study")}
     />
   );
 }
