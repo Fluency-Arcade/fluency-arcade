@@ -1,10 +1,11 @@
+import { WORDBIES } from "@fluency-arcade/core/config/game";
 import { en } from "@fluency-arcade/core/i18n/en";
 import { withoutClarifier } from "@fluency-arcade/core/lib/matching";
 import { expect, type Locator, type Page } from "@playwright/test";
 
 import { answersTo, meaningsOf } from "./fixtures/answers";
 import { expectSetting, setChip } from "./fixtures/chips";
-import { band, fastForwardTo, openGame } from "./fixtures/duel";
+import { band, fastForwardTo, hearts, openGame } from "./fixtures/duel";
 import { test } from "./fixtures/guest";
 import { lastSaid, numberDigits } from "./fixtures/heard";
 
@@ -183,35 +184,48 @@ test("Ticket office: PICK what they ask for from four", async ({ page }) => {
   await expect(page.getByText(en.numbers.void)).toBeVisible();
 });
 
-test("Wordbies: PICK the closest Wordbie's answer by its number key", async ({
+test("Wordbies: PICK shows no letters, and a wrong pick costs a heart and moves to the next Wordbie", async ({
   page,
 }) => {
   await page.goto("/arcade/wordbies");
   await setChip(page, en.readyChips.answerByLabel, en.readyChips.answerBy.pick);
   await page.getByRole("button", { name: en.start }).click();
 
-  const first = page
-    .getByRole("list", { name: en.wordbies.sceneAria })
-    .getByRole("listitem")
-    .first();
+  const scene = page.getByRole("list", { name: en.wordbies.sceneAria });
+  const first = scene.getByRole("listitem").first();
 
   await fastForwardTo(page, first);
   const row = page.getByRole("group", { name: en.wordbies.picksLabel });
 
   await live(row);
-  const answers = answersTo((await first.innerText()).split("\n")[0] ?? "");
-  const isRight = (text: string) => answers.includes(text);
+  const promptOf = async (walker: Locator) =>
+    (await walker.innerText()).split("\n")[0] ?? "";
+  const prompt = await promptOf(first);
 
-  // A wrong pick locks the row for the stun and breaks no heart.
-  await pick(page, row, isRight, false);
+  // Past half its 10.5 s walk, where a typed run's tag fills in letters, it still shows only its word (#977).
+  await page.clock.fastForward(6000);
+  await expect(scene.getByText(/_/)).toHaveCount(0);
+
+  // A wrong pick breaks a heart and clears that Wordbie, its pick struck while the row locks.
+  const isRightFor = (p: string) => (text: string) =>
+    answersTo(p).includes(text);
+
+  await pick(page, row, isRightFor(prompt), false);
+  await expect(hearts(page, WORDBIES.hearts - 1)).toBeVisible();
   await expect(page.getByText(en.wordbies.locked)).toBeAttached();
+  await expect(page.getByRole("img", { name: `${en.score} 0` })).toBeVisible();
 
   // On a phone LOCKED sits over the row, so the answers keep its full width.
   if (onPhone(page)) {
     expect(await widthShare(page, row)).toBeGreaterThan(0.8);
   }
 
+  // Once the stun is over, the next Wordbie's four are up and a right pick knocks it out.
   await page.clock.fastForward(1000);
-  await pick(page, row, isRight);
+  const next = scene.getByRole("listitem").first();
+
+  await expect(next).not.toContainText(prompt);
+  await live(row);
+  await pick(page, row, isRightFor(await promptOf(next)));
   await expect(page.getByRole("img", { name: `${en.score} 1` })).toBeVisible();
 });

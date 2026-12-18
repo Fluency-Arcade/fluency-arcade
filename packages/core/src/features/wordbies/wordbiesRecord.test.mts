@@ -82,6 +82,22 @@ describe("gotThrough", () => {
   });
 });
 
+describe("gotThrough with PICK", () => {
+  it("lists a wrongly picked word too, where it cost the heart (#977)", () => {
+    const picked = play(
+      { type: "countdown", difficulty: "normal", answerBy: "pick" },
+      { type: "start", at: 1_000 },
+      { type: "spawn", round: round("night"), at: 1_000 },
+      { type: "answer", hit: null, given: "moon!", at: 2_000 },
+    );
+
+    assert.deepEqual(
+      gotThrough(picked).map((m) => [m.round.itemId, m.reason, m.given]),
+      [["night", "wrong", "moon!"]],
+    );
+  });
+});
+
 describe("knockedOut", () => {
   it("lists the words the player knocked out, in the order they did", () => {
     const more = wordbiesReducer(run, {

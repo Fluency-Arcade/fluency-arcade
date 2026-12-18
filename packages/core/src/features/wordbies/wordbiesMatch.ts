@@ -8,7 +8,12 @@ import type { Round, RoundDraw } from "../../game/types.ts";
 import { isAcceptedAnswer } from "../../lib/matching.ts";
 import { findItem } from "../../packs/index.ts";
 import type { LanguagePack, WordItem } from "../../packs/types.ts";
-import { arrivesAt, type Wordbie, type WordbiesState } from "./wordbies.ts";
+import {
+  arrivesAt,
+  pickedWordbie,
+  type Wordbie,
+  type WordbiesState,
+} from "./wordbies.ts";
 
 /**
  * Rounds drawn before a spawn gives up for now: enough to get past the few
@@ -43,12 +48,17 @@ export function wordbieHit(
 export const struckAnswer = (state: WordbiesState): string | null =>
   state.clockAt < state.stunUntil ? state.wrongGiven : null;
 
-/** The Wordbie PICK's four answers are for (#839): the one closest to Stik; null while none walks. */
-export function pickedWordbie(walking: readonly Wordbie[]): Wordbie | null {
-  return walking.reduce<Wordbie | null>(
-    (front, w) => (front && arrivesAt(front) <= arrivesAt(w) ? front : w),
-    null,
-  );
+/**
+ * The Wordbie PICK shows four answers for: while a wrong pick is struck, the
+ * one it cleared, so the pick shows as wrong among its four (#977); then the
+ * one closest to Stik (`pickedWordbie`). Null while none walks.
+ */
+export function picksFor(state: WordbiesState): Wordbie | null {
+  const last = state.fallen.at(-1);
+
+  return last?.wrong && struckAnswer(state) !== null
+    ? last.wordbie
+    : pickedWordbie(state.walking);
 }
 
 const wordOf = (pack: LanguagePack, round: Round): WordItem | undefined => {

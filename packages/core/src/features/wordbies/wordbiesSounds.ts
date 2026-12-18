@@ -12,7 +12,8 @@ import { knockoutPoints } from "./wordbiesHints.ts";
 function knockoutSound(state: WordbiesState): SoundName | null {
   const knockout = state.fallen.at(-1);
 
-  if (!knockout) {
+  // A wrong pick's buzz and heart break play for it instead (#977).
+  if (!knockout || knockout.wrong) {
     return null;
   }
 

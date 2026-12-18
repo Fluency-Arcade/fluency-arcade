@@ -47,7 +47,14 @@ describe("tag levels", () => {
     spawnAt: number,
     tagLevel: number,
     walkMs = 14_000,
-  ) => ({ id, round: round(`w${id}`), spawnAt, walkMs, tagLevel });
+  ) => ({
+    id,
+    round: round(`w${id}`),
+    spawnAt,
+    walkMs,
+    tagLevel,
+    showsAnswer: true,
+  });
 
   it("puts the first Wordbie's tag on the lowest level", () => {
     assert.equal(tagLevelAt([], 0, 14_000), 0);

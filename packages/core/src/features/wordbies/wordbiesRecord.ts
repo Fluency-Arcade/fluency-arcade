@@ -33,9 +33,9 @@ export function wordbiesRecord(
   );
 }
 
-/** The words that reached Stik, in the order they did: game over's GOT THROUGH. */
+/** The words that reached Stik or were picked wrong, each costing a heart, in the order they did: game over's GOT THROUGH. */
 export const gotThrough = (state: WordbiesState): Miss[] =>
-  state.rounds.filter((r): r is Miss => r.reason === "timeout");
+  state.rounds.filter((r): r is Miss => r.reason !== "correct");
 
 /** The words the player knocked out, in the order they did: game over's KNOCKED OUT. */
 export const knockedOut = (state: WordbiesState): PlayedRound[] =>

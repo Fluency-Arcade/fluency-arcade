@@ -4,7 +4,10 @@ import type {
   Reached,
   Wordbie,
 } from "@fluency-arcade/core/features/wordbies/wordbies";
-import { knockoutPoints } from "@fluency-arcade/core/features/wordbies/wordbiesHints";
+import {
+  heldTag,
+  knockoutPoints,
+} from "@fluency-arcade/core/features/wordbies/wordbiesHints";
 import { useEffect, useState } from "react";
 import { Animated, StyleSheet, View } from "react-native";
 
@@ -97,9 +100,9 @@ export function Walker({
   );
 }
 
-/** A Wordbie just knocked out, held where it stood: its answer on a teal tag, its points rising (+0 once letters showed), and its knockout frames. */
+/** A Wordbie just knocked out, held where it stood: its answer on a teal tag (only its word with PICK, `heldTag`), its points rising (+0 once letters showed; none when a wrong pick cleared it), and its knockout frames. */
 export function Knockout({
-  fallen: { wordbie, at },
+  fallen: { wordbie, at, wrong },
   scene,
   still,
 }: {
@@ -123,19 +126,23 @@ export function Knockout({
       ]}
     >
       <Tag
-        t={wordbie.round.reveal}
+        t={heldTag(wordbie)}
         bottom={tagBottom(wordbie.tagLevel, scene.height)}
         tone="hit"
       />
-      <Animated.Text style={[styles.plusOne, { transform: [{ translateY }] }]}>
-        +{knockoutPoints(wordbie, at)}
-      </Animated.Text>
+      {!wrong && (
+        <Animated.Text
+          style={[styles.plusOne, { transform: [{ translateY }] }]}
+        >
+          +{knockoutPoints(wordbie, at)}
+        </Animated.Text>
+      )}
       <WordbieSprite knockoutMs={WORDBIES.knockoutMs} still={still} />
     </View>
   );
 }
 
-/** A Wordbie that just reached Stik, held where it reached him: its answer on a red tag, then it fades. */
+/** A Wordbie that just reached Stik, held where it reached him: its answer on a red tag (only its word with PICK, `heldTag`), then it fades. */
 export function Miss({
   reached: { wordbie, at },
   scene,
@@ -166,7 +173,7 @@ export function Miss({
       ]}
     >
       <Tag
-        t={wordbie.round.reveal}
+        t={heldTag(wordbie)}
         bottom={tagBottom(wordbie.tagLevel, scene.height)}
         tone="miss"
       />

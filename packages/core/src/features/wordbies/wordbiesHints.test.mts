@@ -11,6 +11,7 @@ import { describe, it } from "node:test";
 import type { Round } from "../../game/types.ts";
 import type { Wordbie } from "./wordbies.ts";
 import {
+  heldTag,
   hintLetters,
   knockoutPoints,
   letterCount,
@@ -30,7 +31,14 @@ const wordbie = (answer: string): Wordbie => {
     answerLang: { code: "ko", dir: "ltr", script: "hangul", name: "Korean" },
   };
 
-  return { id: 1, round, spawnAt: 0, walkMs: 10_000, tagLevel: 0 };
+  return {
+    id: 1,
+    round,
+    spawnAt: 0,
+    walkMs: 10_000,
+    tagLevel: 0,
+    showsAnswer: true,
+  };
 };
 
 describe("hintLetters", () => {
@@ -105,5 +113,18 @@ describe("knockoutPoints", () => {
 
   it("scores 0 once a letter shows", () => {
     assert.equal(knockoutPoints(wordbie("apple"), 5_000), 0);
+  });
+});
+
+describe("heldTag", () => {
+  it("shows a knocked-out or arrived Wordbie's answer", () => {
+    assert.equal(heldTag(wordbie("night")).text, "night");
+  });
+
+  it("shows only its prompt when its tag doesn't show the answer (PICK, #977)", () => {
+    assert.equal(
+      heldTag({ ...wordbie("night"), showsAnswer: false }).text,
+      "prompt",
+    );
   });
 });

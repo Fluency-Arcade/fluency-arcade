@@ -20,7 +20,8 @@ import {
   type WordbiesState,
 } from "./wordbies.ts";
 import { inDanger } from "./wordbiesDanger.ts";
-import { struckAnswer } from "./wordbiesMatch.ts";
+import { hintLetters } from "./wordbiesHints.ts";
+import { picksFor, struckAnswer } from "./wordbiesMatch.ts";
 import { waveOf } from "./wordbiesWaves.ts";
 
 const round = (id: string): Round => ({
@@ -296,6 +297,125 @@ describe("answering", () => {
     });
 
     assert.equal(s.score, 1);
+  });
+});
+
+describe("answering by PICK (#977)", () => {
+  const picking: WordbiesAction[] = [
+    { type: "countdown", difficulty: "normal", answerBy: "pick" },
+    ...started,
+    { type: "spawn", round: round("night"), at: 0 },
+    { type: "spawn", round: round("moon"), at: 2_100 },
+  ];
+  // night walks 10.5 s with PICK: past half its walk at 9 s, when a typed run's tag would show letters.
+  const late = 9_000;
+
+  it("shows no answer on any Wordbie's tag, so a late knockout still scores 1", () => {
+    const s = play(...picking, { type: "clock", at: late });
+
+    assert.deepEqual(
+      s.walking.map((w) => [w.showsAnswer, hintLetters(w, late)]),
+      [
+        [false, 0],
+        [false, 0],
+      ],
+    );
+    assert.equal(
+      play(...picking, { type: "answer", hit: 1, given: "night!", at: late })
+        .score,
+      1,
+    );
+  });
+
+  it("still shows a typed run's tags their answer", () => {
+    const s = play(...started, {
+      type: "spawn",
+      round: round("night"),
+      at: 0,
+    });
+
+    assert.equal(s.walking[0]?.showsAnswer, true);
+  });
+
+  it("on a wrong pick takes a heart and clears the Wordbie picked for, scoring nothing", () => {
+    const s = play(...picking, {
+      type: "answer",
+      hit: null,
+      given: "x",
+      at: 5_000,
+    });
+
+    assert.equal(s.hearts, WORDBIES.hearts - 1);
+    assert.equal(s.hurtKey, 1);
+    assert.equal(s.score, 0);
+    assert.equal(s.knocked, 0);
+    assert.deepEqual(
+      s.walking.map((w) => w.round.itemId),
+      ["moon"],
+    );
+    assert.deepEqual(
+      s.fallen.map((f) => [f.wordbie.round.itemId, f.at, f.wrong]),
+      [["night", 5_000, true]],
+    );
+    assert.equal(s.rounds[0]?.reason, "wrong");
+    assert.equal(s.rounds[0]?.given, "x");
+    assert.equal(s.rounds[0]?.round.itemId, "night");
+  });
+
+  it("counts a pick that is another Wordbie's answer as wrong for the one picked for", () => {
+    const s = play(...picking, {
+      type: "answer",
+      hit: 2,
+      given: "moon!",
+      at: 5_000,
+    });
+
+    assert.equal(s.hearts, WORDBIES.hearts - 1);
+    assert.deepEqual(
+      s.walking.map((w) => w.round.itemId),
+      ["moon"],
+    );
+  });
+
+  it("shows a wrong pick struck for the stun, as a wrong typed answer is", () => {
+    const s = play(...picking, {
+      type: "answer",
+      hit: null,
+      given: "x",
+      at: 5_000,
+    });
+
+    assert.equal(s.wrongKey, 1);
+    assert.equal(struckAnswer(s), "x");
+  });
+
+  it("keeps the wrong pick's four on show while it is struck, then the next Wordbie's", () => {
+    const wrong = play(...picking, {
+      type: "answer",
+      hit: null,
+      given: "x",
+      at: 5_000,
+    });
+
+    assert.equal(picksFor(wrong)?.round.itemId, "night");
+    assert.equal(
+      picksFor(wordbiesReducer(wrong, { type: "clock", at: 5_500 }))?.round
+        .itemId,
+      "moon",
+    );
+  });
+
+  it("ends the run when a wrong pick takes the last heart", () => {
+    const s = play(
+      ...picking,
+      { type: "spawn", round: round("rain"), at: 4_200 },
+      { type: "answer", hit: null, given: "x", at: 5_000 },
+      { type: "answer", hit: null, given: "y", at: 6_000 },
+      { type: "answer", hit: null, given: "z", at: 7_000 },
+    );
+
+    assert.equal(s.hearts, 0);
+    assert.equal(s.phase, "gameOver");
   });
 });
 

@@ -4,6 +4,7 @@
  * every app; relative imports keep it loadable by `node --test`.
  */
 import { WORDBIES } from "../../config/game.ts";
+import type { LangText } from "../../game/types.ts";
 import { graphemes } from "../../lib/graphemes.ts";
 import type { Wordbie } from "./wordbies.ts";
 
@@ -17,14 +18,15 @@ export const letterCount = (answer: string): number =>
 /**
  * How many of a Wordbie's answer letters (`round.reveal`, counted by
  * grapheme) its tag shows at `at`: none for the first `hintFrom` of its walk,
- * then one more at even steps, so the last is still hidden at Stik.
+ * then one more at even steps, so the last is still hidden at Stik. None
+ * ever on a tag that doesn't show its answer (PICK, #977).
  */
 export function hintLetters(wordbie: Wordbie, at: number): number {
   const letters = letterCount(wordbie.round.reveal.text);
   const from = wordbie.walkMs * WORDBIES.hintFrom;
   const walked = at - wordbie.spawnAt;
 
-  if (letters < 2 || walked < from) {
+  if (!wordbie.showsAnswer || letters < 2 || walked < from) {
     return 0;
   }
 
@@ -45,3 +47,7 @@ export function maskedAnswer(answer: string, shown: number): string {
 /** A knockout's points: 1, or 0 once its tag shows a letter. */
 export const knockoutPoints = (wordbie: Wordbie, at: number): number =>
   hintLetters(wordbie, at) > 0 ? 0 : 1;
+
+/** What a knocked-out or arrived Wordbie's tag shows: its answer, or only its prompt when its tag never shows the answer (PICK, #977). */
+export const heldTag = (wordbie: Wordbie): LangText =>
+  wordbie.showsAnswer ? wordbie.round.reveal : wordbie.round.prompt;
