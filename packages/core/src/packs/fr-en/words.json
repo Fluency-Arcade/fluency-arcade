@@ -94,7 +94,7 @@
     "id": "peu.little",
     "kind": "word",
     "target": "peu",
-    "base": ["little", "not much", "few"],
+    "base": ["little (not much)", "not much", "few"],
     "tier": 1
   },
   {

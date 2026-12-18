@@ -6,6 +6,7 @@
  */
 import { type CardAnswer, RATINGS } from "../../game/fsrs/cardOf.ts";
 import type { StudyCard } from "./flashcards.ts";
+import { SENTENCE_DRILLS, type SentenceCounts } from "./studyExercises.ts";
 import type { DueDeck, StudyShelf } from "./studyShelf.ts";
 
 const isRecord = (v: unknown): v is Record<string, unknown> =>
@@ -21,11 +22,34 @@ const isDueDeck = (v: unknown): v is DueDeck =>
   isCount(v.tomorrow) &&
   isCount(v.cards);
 
+/** A deck's sentence-drill counts: only drills it knows, each a count. */
+function sentenceCountsFromJson(v: unknown): SentenceCounts | null {
+  if (!isRecord(v)) {
+    return null;
+  }
+
+  const counts: SentenceCounts = {};
+
+  for (const [key, n] of Object.entries(v)) {
+    const drill = SENTENCE_DRILLS.find((d) => d === key);
+
+    if (!drill || !isCount(n)) {
+      return null;
+    }
+
+    counts[drill] = n;
+  }
+
+  return counts;
+}
+
 export function studyShelfFromJson(v: unknown): StudyShelf | null {
   if (
     !isRecord(v) ||
     !isRecord(v.due) ||
     !isRecord(v.newWords) ||
+    !isRecord(v.dueSentences) ||
+    !isRecord(v.newSentences) ||
     !isCount(v.answerMs)
   ) {
     return null;
@@ -33,16 +57,39 @@ export function studyShelfFromJson(v: unknown): StudyShelf | null {
 
   const { toTarget, toBase } = v.due;
   const { easy, normal, hard } = v.newWords;
+  const dueSentences = {
+    toTarget: sentenceCountsFromJson(v.dueSentences.toTarget),
+    toBase: sentenceCountsFromJson(v.dueSentences.toBase),
+  };
+  const newSentences = {
+    easy: sentenceCountsFromJson(v.newSentences.easy),
+    normal: sentenceCountsFromJson(v.newSentences.normal),
+    hard: sentenceCountsFromJson(v.newSentences.hard),
+  };
 
   return isDueDeck(toTarget) &&
     isDueDeck(toBase) &&
     isCount(easy) &&
     isCount(normal) &&
-    isCount(hard)
+    isCount(hard) &&
+    dueSentences.toTarget &&
+    dueSentences.toBase &&
+    newSentences.easy &&
+    newSentences.normal &&
+    newSentences.hard
     ? {
         due: { toTarget, toBase },
+        dueSentences: {
+          toTarget: dueSentences.toTarget,
+          toBase: dueSentences.toBase,
+        },
         answerMs: v.answerMs,
         newWords: { easy, normal, hard },
+        newSentences: {
+          easy: newSentences.easy,
+          normal: newSentences.normal,
+          hard: newSentences.hard,
+        },
       }
     : null;
 }

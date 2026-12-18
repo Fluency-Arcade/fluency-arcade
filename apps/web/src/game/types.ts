@@ -17,6 +17,7 @@ import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import type { ComponentType, ReactNode } from "react";
 
 import type { Account } from "../features/account/useAccount";
+import type { DuelSoundPicker } from "../features/sound/useSoloDuelSounds";
 
 /** Props for a minigame's title-screen preview and how-to steps. */
 export interface ShowcaseProps {
@@ -76,12 +77,14 @@ interface PlayAreaView {
    * picture, and the duel shows no name plate, stage bar or Stik on its bar.
    * `Result` is game over's line in place of the score; `review`, if any,
    * its list in place of the rounds lost (false when it has none);
-   * `hudCombo` puts the combo beside the score.
+   * `hudCombo` puts the combo beside the score; `sounds` picks its own
+   * sounds in place of a duel's (#942).
    */
   arcade?: {
     Result: ComponentType<ArcadeResultProps>;
     review?: (state: DuelState) => ReactNode;
     hudCombo?: boolean;
+    sounds?: DuelSoundPicker;
   };
   Controls?: never;
   PromptFrame?: never;

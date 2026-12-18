@@ -12,15 +12,23 @@ import {
   dueIdsOf,
 } from "../../game/fsrs/dueCards.ts";
 import type { Difficulty, Direction } from "../../game/types.ts";
+import type { SentenceCounts } from "./studyExercises.ts";
 
 /** One direction's DUE deck: its due items, most at risk first, the cards due tomorrow, and how many cards it has at all (none: a brand-new account). */
 export type DueDeck = { due: string[]; tomorrow: number; cards: number };
 
-/** What the study screen's decks show: each direction's DUE deck, the account's average answer time for its ABOUT N MIN, and how many NEW WORDS each difficulty has. */
+/**
+ * What the study screen's decks show: each direction's DUE deck, the
+ * account's average answer time for its ABOUT N MIN, and how many NEW WORDS
+ * each difficulty has; and for each, how many of those words each sentence
+ * drill can ask (#882), the counts its deal goes by.
+ */
 export type StudyShelf = {
   due: Record<Direction, DueDeck>;
+  dueSentences: Record<Direction, SentenceCounts>;
   answerMs: number;
   newWords: Record<Difficulty, number>;
+  newSentences: Record<Difficulty, SentenceCounts>;
 };
 
 const HOUR_MS = 3_600_000;

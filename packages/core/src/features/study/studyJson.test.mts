@@ -14,8 +14,17 @@ const SHELF = {
     toTarget: { due: ["gato.cat"], tomorrow: 1, cards: 3 },
     toBase: { due: [], tomorrow: 0, cards: 0 },
   },
+  dueSentences: {
+    toTarget: { "gap-guard": 1, "sentence-building": 0 },
+    toBase: {},
+  },
   answerMs: 4000,
   newWords: { easy: 10, normal: 20, hard: 30 },
+  newSentences: {
+    easy: { "gap-guard": 4 },
+    normal: { "gap-guard": 8 },
+    hard: { "gap-guard": 12 },
+  },
 };
 
 describe("studyShelfFromJson", () => {
@@ -42,6 +51,14 @@ describe("studyShelfFromJson", () => {
     ],
     ["no answer time", { ...SHELF, answerMs: "4s" }],
     ["a missing difficulty", { ...SHELF, newWords: { easy: 1, normal: 2 } }],
+    [
+      "a sentence count for a drill it doesn't know",
+      {
+        ...SHELF,
+        newSentences: { ...SHELF.newSentences, easy: { "word-strike": 3 } },
+      },
+    ],
+    ["no due sentence counts", { ...SHELF, dueSentences: undefined }],
   ] as const) {
     it(`is null for ${name}`, () => {
       assert.equal(studyShelfFromJson(bad), null);

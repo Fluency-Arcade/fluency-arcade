@@ -1,5 +1,6 @@
 import { PRACTICE_MIN_MISSED } from "@fluency-arcade/core/config/game";
 import { en } from "@fluency-arcade/core/i18n/en";
+import gaps from "@fluency-arcade/core/packs/es-en/gaps.json";
 import { expect, type Page } from "@playwright/test";
 
 import { fastForwardTo, prompt } from "./fixtures/duel";
@@ -13,7 +14,8 @@ import { duePractise, openWordbook } from "./fixtures/wordbook";
  * Study mode's flashcards (#764): a DUE session flips each card and rates
  * it, an AGAIN card comes back in the session, and the session's ratings
  * go to word history, so the DUE deck empties. A deck studied as a drill
- * (#786) plays that game's practice duel on its words. The guest's sign-in
+ * (#786) plays that game's practice duel on its words; as Gap Guard or
+ * Sentence building (#882), on its words with a sentence. The guest's sign-in
  * ask is in `account-only.spec.ts`.
  */
 
@@ -205,4 +207,96 @@ test("the Wordbook's PRACTISE N DUE opens study mode with DUE's exercise list", 
     .getByRole("button", { name: /MULTIPLE CHOICE$/ })
     .click();
   await expect(page).toHaveURL("/arcade/multiple-choice");
+});
+
+/** PACK's gap sentences still asked, and its words with and without one. */
+const asked = gaps.filter((g) => !("retired" in g && g.retired));
+const withGap = WORDS.filter((w) => asked.some((g) => g.tests === w.id));
+const withoutGap = WORDS.filter((w) => !withGap.includes(w));
+
+test("a DUE deck studied as Gap Guard deals only its words with a gap sentence, and BACK comes back to study mode", async ({
+  page,
+  signedIn,
+}) => {
+  const sentenced = withGap.slice(0, PRACTICE_MIN_MISSED);
+  const missed = [...sentenced, ...withoutGap.slice(0, 3)];
+
+  await seedHistory(signedIn.id, [
+    { daysAgo: 1, rounds: missed.map((w) => wrong(w)) },
+  ]);
+  const due = await dueShelf(page);
+
+  await due.getByRole("button", { name: en.study.chooseExercise }).click();
+  await expect(chooser(page).getByRole("radio")).toHaveCount(6);
+  await chooser(page).getByRole("radio", { name: "GAP GUARD" }).click();
+  await expect(chooser(page)).toBeHidden();
+
+  // STUDY counts the deck's words with a sentence, not all its due words.
+  const study = due.getByRole("button", {
+    name: t("study.studyAria", {
+      study: t("study.studyCount", { n: sentenced.length }),
+      exercise: "GAP GUARD",
+    }),
+  });
+
+  await study.click();
+  await expect(page).toHaveURL("/arcade/gap-guard");
+  await page.getByRole("button", { name: en.start }).click();
+  await expect(page.getByText(en.practice.tag)).toBeVisible();
+
+  // The round shows one of the dealt words' gap sentences, by its translation.
+  const dealt = asked.filter((g) => sentenced.some((w) => w.id === g.tests));
+  const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+  await fastForwardTo(
+    page,
+    page
+      .getByRole("main")
+      .getByText(
+        new RegExp(`^(${dealt.map((g) => escape(g.translation)).join("|")})$`),
+      )
+      .first(),
+  );
+
+  await page
+    .getByRole("button", { name: en.nav.backAria, exact: true })
+    .click();
+  await expect(page).toHaveURL("/study");
+  await expect(study).toBeVisible();
+});
+
+test("a sentence drill a deck has too few words with a sentence for is disabled, and STUDY plays Flashcards", async ({
+  page,
+  signedIn,
+}) => {
+  const sentenced = withGap.slice(0, PRACTICE_MIN_MISSED - 1);
+  const missed = [...sentenced, ...withoutGap.slice(0, 4)];
+
+  await seedHistory(signedIn.id, [
+    { daysAgo: 1, rounds: missed.map((w) => wrong(w)) },
+  ]);
+  const due = await dueShelf(page);
+
+  await due.getByRole("button", { name: en.study.chooseExercise }).click();
+  await expect(
+    chooser(page).getByRole("radio", {
+      name: t("study.exerciseOffSentencesAria", {
+        exercise: "GAP GUARD",
+        n: sentenced.length,
+        need: PRACTICE_MIN_MISSED,
+      }),
+    }),
+  ).toBeDisabled();
+  await expect(
+    chooser(page).getByRole("radio", { name: "WORD STRIKE" }),
+  ).toBeEnabled();
+  await page.keyboard.press("Escape");
+  await expect(
+    due.getByRole("button", {
+      name: t("study.studyAria", {
+        study: t("study.studyCount", { n: missed.length }),
+        exercise: "FLASHCARDS",
+      }),
+    }),
+  ).toBeVisible();
 });

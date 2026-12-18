@@ -1,16 +1,63 @@
-import { soloResult } from "@fluency-arcade/core/features/sound/duelSounds";
+import {
+  type ArcadeSoundView,
+  arcadeSoundView,
+} from "@fluency-arcade/core/features/sound/arcadeDuelSounds";
+import { duelSounds } from "@fluency-arcade/core/features/sound/duelSounds";
+import type { SoundName } from "@fluency-arcade/core/features/sound/soundBank";
 import type { DuelState } from "@fluency-arcade/core/game/duel";
+import { useEffect, useRef } from "react";
 
-import { useDuelSounds } from "@/features/sound/useDuelSounds";
+import { playSound } from "./sound";
 
-/** A solo duel's sounds. */
-export function useSoloDuelSounds(state: DuelState, fuseLit: number) {
-  useDuelSounds({
-    phase: state.phase,
-    count: state.count,
-    fxKey: state.fxKey,
-    outcome: state.outcome,
+/** Which sounds a duel plays as what it shows changes: a duel's, or an arcade game's own. */
+export type DuelSoundPicker = (
+  prev: ArcadeSoundView | null,
+  next: ArcadeSoundView,
+) => SoundName[];
+
+/**
+ * Plays a solo duel's sound effects (ADR 0016): each change in what the duel
+ * shows plays the sounds `pick` chooses for it, once. A side effect at the
+ * screen, so the reducer and the controllers' timing stay as they are.
+ */
+export function useSoloDuelSounds(
+  state: DuelState,
+  fuseLit: number,
+  beatsLeft: number,
+  pick: DuelSoundPicker = duelSounds,
+) {
+  const prev = useRef<ArcadeSoundView | null>(null);
+  const view = arcadeSoundView(state, fuseLit, beatsLeft);
+  const { phase, count, fxKey, outcome, result, combo, comboLost } = view;
+
+  useEffect(() => {
+    const next = {
+      phase,
+      count,
+      fxKey,
+      outcome,
+      fuseLit,
+      result,
+      combo,
+      comboLost,
+      beatsLeft,
+    };
+
+    for (const sound of pick(prev.current, next)) {
+      playSound(sound);
+    }
+
+    prev.current = next;
+  }, [
+    phase,
+    count,
+    fxKey,
+    outcome,
     fuseLit,
-    result: soloResult(state),
-  });
+    result,
+    combo,
+    comboLost,
+    beatsLeft,
+    pick,
+  ]);
 }

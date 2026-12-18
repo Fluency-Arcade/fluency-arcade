@@ -852,6 +852,9 @@ export const en = {
     /** A drill in a deck's exercise list with fewer words than its practice duel needs, read out with why. */
     exerciseOffAria:
       "{exercise}: this deck has {n, plural, one {# word} other {# words}}, needs {need}",
+    /** The same for Gap Guard or Sentence building, which ask only the deck's words with a sentence. */
+    exerciseOffSentencesAria:
+      "{exercise}: this deck has {n, plural, one {# word} other {# words}} with a sentence, needs {need}",
     dueNoneAria:
       "Study: nothing is due right now, {n, plural, =0 {none come due tomorrow} one {# card comes due tomorrow} other {# cards come due tomorrow}}",
     dueFreshAria: "Study: no cards yet",
@@ -1328,6 +1331,21 @@ export const en = {
     wordsCount: "{n, number} words",
     grammarHeading: "{n, number} GRAMMAR POINTS, SUCH AS",
     otherLanguages: "Other languages",
+    /** The language page's list of its arcade games' pages (#895). */
+    arcadeHeading: "ARCADE",
+    /** A language game page's lead line under the game's name: what the game is in that language. */
+    gameLeads: {
+      wordbies:
+        "Answer each Wordbie's {language} word with its translation before it reaches Stik.",
+      "typing-race":
+        "Type {language} words and sentences fast to keep Stik ahead of the snow.",
+      listening:
+        "Hear {language} words and sentences and answer what you hear before the beat reaches Stik.",
+      numbers:
+        "Travellers ask for times, dates and other numbers in {language}: answer on their ticket.",
+    },
+    /** Ticket office's page: a few prompts as travellers say them, each with its ticket. */
+    ticketHeading: "TRAVELLERS ASK FOR",
   },
   /** The Privacy Policy and Terms of Service: their titles and the links to them. Their prose sits in their pages. */
   legal: {
@@ -1370,6 +1388,17 @@ export const en = {
     learnTitle: "Learn {language} vocabulary with arcade word games",
     learnDescription:
       "Practise {language} vocabulary free in {game}: arcade word games at {difficulties} difficulty levels. No sign-up needed.",
+    /** A language game page's (`/learn/korean/dance-off`): {game} is the arcade game's name, {kind} what kind of game it is (`learnGameKinds`). */
+    learnGameTitle: "{game}: {kind}",
+    /** {site} is GAME_NAME, {lead} the page's lead line (`learn.gameLeads`). */
+    learnGameDescription: "Play {game}, {kind}, free in {site}. {lead}",
+    /** What kind of game each arcade game is, in the words people search for; {language} is the target language's English name. */
+    learnGameKinds: {
+      wordbies: "a {language} word game",
+      "typing-race": "a {language} typing game",
+      listening: "a {language} listening game",
+      numbers: "{language} numbers practice",
+    },
     creditsDescription:
       "Thanks and licences for the word lists, libraries and fonts {game} is built from.",
     termsDescription:

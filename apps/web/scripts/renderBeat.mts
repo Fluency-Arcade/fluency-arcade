@@ -10,13 +10,13 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 import {
+  DRUM_LOOP,
+  DRUM_LOOP_MS,
+} from "@fluency-arcade/core/features/sound/drumLoop";
+import {
   renderVoices,
   wavFile,
 } from "@fluency-arcade/core/features/sound/renderVoices";
-import {
-  DRUM_LOOP,
-  DRUM_LOOP_MS,
-} from "@fluency-arcade/core/features/sound/soundBank";
 
 // Half the app's rate: drums lose nothing, and the file is half the size.
 const RATE = 22_050;

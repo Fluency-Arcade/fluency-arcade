@@ -1,7 +1,11 @@
 "use client";
 
 import { STUDY } from "@fluency-arcade/core/config/game";
-import type { StudyExercise } from "@fluency-arcade/core/features/study/studyExercises";
+import {
+  deckWords,
+  type SentenceCounts,
+  type StudyExercise,
+} from "@fluency-arcade/core/features/study/studyExercises";
 import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
 import type { DueDeck as Due } from "@fluency-arcade/core/features/study/studyShelf";
 import { practiceMinutes } from "@fluency-arcade/core/features/wordbook/dueToday";
@@ -22,16 +26,20 @@ import s from "./study.module.css";
  * (`answerMs`, as the Wordbook's PRACTISE N DUE) and how many more come
  * due tomorrow, and STUDY with the session's size and its exercise list. With none
  * due its STUDY is off with the reason; a brand-new account has no cards
- * yet. `deck` is null when the shelf didn't load: STUDY still deals.
+ * yet. `sentences` counts its due cards each sentence drill can ask.
+ * `deck` and `sentences` are null when the shelf didn't load: STUDY still
+ * deals.
  */
 export function DueDeck({
   deck,
+  sentences,
   answerMs,
   dealing,
   listOpen,
   onStudy,
 }: {
   deck: Due | null;
+  sentences: SentenceCounts | null;
   answerMs: number | null;
   dealing: boolean;
   /** Opened from the Wordbook's PRACTISE N DUE (`/study?deck=due`): its exercise list opens at once. */
@@ -82,7 +90,11 @@ export function DueDeck({
       )}
       <StudyButton
         set="due"
-        words={n === null ? null : Math.min(n, STUDY.dueSession)}
+        deck={
+          n === null || !sentences
+            ? null
+            : deckWords(n, sentences, STUDY.dueSession)
+        }
         primary
         off={!has}
         offLabel={
@@ -101,16 +113,19 @@ export function DueDeck({
 /**
  * NEW WORDS: the pack's words at the chosen difficulty the account never
  * answered, the shared difficulty's switch, and STUDY. It is
- * the lit deck when nothing is due (`first`). `counts` is null when the
- * shelf didn't load.
+ * the lit deck when nothing is due (`first`). `sentences` counts, for each
+ * difficulty, the new words each sentence drill can ask. `counts` and
+ * `sentences` are null when the shelf didn't load.
  */
 export function NewDeck({
   counts,
+  sentences,
   first,
   dealing,
   onStudy,
 }: {
   counts: Record<Difficulty, number> | null;
+  sentences: Record<Difficulty, SentenceCounts> | null;
   first: boolean;
   dealing: boolean;
   onStudy: (exercise: StudyExercise) => void;
@@ -147,7 +162,11 @@ export function NewDeck({
       </span>
       <StudyButton
         set="new"
-        words={n === null ? null : Math.min(n, STUDY.newSession)}
+        deck={
+          n === null || !sentences
+            ? null
+            : deckWords(n, sentences[difficulty], STUDY.newSession)
+        }
         primary={first}
         off={none}
         offLabel={t("study.newNoneAria")}

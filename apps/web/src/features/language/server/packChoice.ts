@@ -1,5 +1,7 @@
 "use server";
 
+import { ARCADE_GAMES } from "@fluency-arcade/core/features/arcade/arcadeGames";
+import { gameHref } from "@fluency-arcade/core/game/gamePaths";
 import { listPacks } from "@fluency-arcade/core/packs/index";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
@@ -38,4 +40,15 @@ export async function choosePack(id: unknown): Promise<void> {
 export async function enterHub(id: unknown, search?: unknown): Promise<never> {
   await choosePack(id);
   redirect(hubPath(search));
+}
+
+/**
+ * A language game page's PLAY (#895): choose the pack and open the game at
+ * its ready screen.
+ */
+export async function enterGame(id: unknown, game: unknown): Promise<never> {
+  const arcadeGame = z.enum(ARCADE_GAMES).parse(game);
+
+  await choosePack(id);
+  redirect(gameHref(arcadeGame));
 }

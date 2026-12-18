@@ -57,7 +57,7 @@ export function StoryGame({
   onBack: () => void;
 }) {
   const minigame = MINIGAME_OF[difficulty];
-  const { state, fuseLit, start, submit, spoken } = useDuel(
+  const { state, fuseLit, beatsLeft, start, submit, spoken } = useDuel(
     pack,
     minigame,
     { direction: "toTarget", difficulty: DEFAULT_DIFFICULTY },
@@ -67,7 +67,7 @@ export function StoryGame({
   );
   const tip = useKeyboardTip(minigame, state.round.answerLang, start);
 
-  useSoloDuelSounds(state, fuseLit);
+  useSoloDuelSounds(state, fuseLit, beatsLeft);
   useEscape(onBack, { enabled: leavesOnEscape(state.phase) });
 
   // START was pressed on the scene's page: the game counts down at once.

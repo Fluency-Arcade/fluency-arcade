@@ -1,5 +1,6 @@
 "use client";
 
+import { printSound } from "@fluency-arcade/core/features/sound/arcadeDuelSounds";
 import {
   isOpenBox,
   NUMBER_DIGITS,
@@ -14,6 +15,7 @@ import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 
 import { TextInput } from "@/components/ui/TextInput";
+import { playSound } from "@/features/sound/sound";
 
 import g from "@/features/duel/game.module.css";
 
@@ -27,7 +29,7 @@ const PAIR = NUMBER_DIGITS / 2;
  * four boxes with the colon or slash between for a time or a date, or as one
  * open box for a sum, a price or a count, the same size whatever the answer
  * (round 63, `Tk63Tickets`). Digits fill left to right, the next box
- * outlined; Backspace steps back and Enter answers. Once the round is over the
+ * outlined, each with the printer's quiet tick; Backspace steps back and Enter answers. Once the round is over the
  * boxes turn green, or red with what was typed, struck through on a wrong
  * answer (round 68; the ticket says what it was), and a screen-reader-only line says which. The field stays mounted,
  * read-only between rounds, so it keeps focus and a phone keyboard stays open.
@@ -73,6 +75,13 @@ export function AnswerBoxes({
     field.value = clean;
     // Digits always go in at the end, where the outlined box is.
     field.setSelectionRange(clean.length, clean.length);
+
+    const sound = printSound(digits, clean);
+
+    if (sound) {
+      playSound(sound);
+    }
+
     setTyped({ roundNo, digits: clean });
   };
 

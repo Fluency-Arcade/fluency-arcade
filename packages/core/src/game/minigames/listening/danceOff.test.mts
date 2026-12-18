@@ -10,6 +10,7 @@ import { describe, it } from "node:test";
 import type { PlayedRound, Reason } from "../../types.ts";
 import {
   beatLoopRate,
+  beatsLeftAt,
   beatsPerMinute,
   bestCombo,
   comboLost,
@@ -77,5 +78,20 @@ describe("comboLost", () => {
     assert.equal(comboLost(played(["correct", "correct"])), 0);
     assert.equal(comboLost(played(["wrong", "wrong"])), 0);
     assert.equal(comboLost([]), 0);
+  });
+});
+
+describe("beatsLeftAt", () => {
+  it("counts the round's 16 beats down as its fuse runs", () => {
+    assert.equal(beatsLeftAt(16_000, 16_000), 16);
+    assert.equal(beatsLeftAt(15_999, 16_000), 16);
+    assert.equal(beatsLeftAt(4_000, 16_000), 4);
+    assert.equal(beatsLeftAt(3_999, 16_000), 4);
+    assert.equal(beatsLeftAt(1, 16_000), 1);
+  });
+
+  it("is none once the time is up", () => {
+    assert.equal(beatsLeftAt(0, 16_000), 0);
+    assert.equal(beatsLeftAt(-50, 16_000), 0);
   });
 });

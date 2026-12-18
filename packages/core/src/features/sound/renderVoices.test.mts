@@ -8,8 +8,9 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { DANCE_OFF } from "../../config/game.ts";
+import { DRUM_LOOP, DRUM_LOOP_MS } from "./drumLoop.ts";
 import { renderVoices, wavFile } from "./renderVoices.ts";
-import { DRUM_LOOP, DRUM_LOOP_MS, type Voice } from "./soundBank.ts";
+import type { Voice } from "./soundBank.ts";
 
 const RATE = 1_000;
 

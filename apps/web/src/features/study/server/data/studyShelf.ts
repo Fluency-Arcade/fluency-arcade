@@ -1,11 +1,11 @@
 import { DIFFICULTIES } from "@fluency-arcade/core/config/game";
+import { sentenceCounts } from "@fluency-arcade/core/features/study/studyExercises";
 import { newWordIds } from "@fluency-arcade/core/features/study/studySets";
 import {
   dueDecks,
   type StudyShelf,
 } from "@fluency-arcade/core/features/study/studyShelf";
 import { answerTimeMs } from "@fluency-arcade/core/features/wordbook/dueToday";
-import type { Difficulty } from "@fluency-arcade/core/game/types";
 import { isPackId, loadPack } from "@fluency-arcade/core/packs/index";
 import { cacheLife, cacheTag } from "next/cache";
 
@@ -35,16 +35,24 @@ export async function readStudyShelf(
     readAnsweredIds(userId, packId),
     loadPack(packId),
   ]);
-  const count = (d: Difficulty) => newWordIds(pack, answered, d).length;
   const now = new Date();
+  const due = dueDecks(rows, now);
+  const [easy, normal, hard] = DIFFICULTIES.map((d) =>
+    newWordIds(pack, answered, d),
+  );
 
   return {
-    due: dueDecks(rows, now),
+    due,
+    dueSentences: {
+      toTarget: sentenceCounts(pack, due.toTarget.due),
+      toBase: sentenceCounts(pack, due.toBase.due),
+    },
     answerMs: answerTimeMs(rows, now),
-    newWords: {
-      easy: count(DIFFICULTIES[0]),
-      normal: count(DIFFICULTIES[1]),
-      hard: count(DIFFICULTIES[2]),
+    newWords: { easy: easy.length, normal: normal.length, hard: hard.length },
+    newSentences: {
+      easy: sentenceCounts(pack, easy),
+      normal: sentenceCounts(pack, normal),
+      hard: sentenceCounts(pack, hard),
     },
   };
 }

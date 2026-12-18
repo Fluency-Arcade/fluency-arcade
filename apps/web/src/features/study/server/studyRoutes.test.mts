@@ -16,8 +16,10 @@ const SHELF = {
     toTarget: { due: ["gato.cat"], tomorrow: 1, cards: 3 },
     toBase: { due: [], tomorrow: 0, cards: 2 },
   },
+  dueSentences: { toTarget: { "gap-guard": 1 }, toBase: {} },
   answerMs: 4000,
   newWords: { easy: 10, normal: 20, hard: 30 },
+  newSentences: { easy: {}, normal: {}, hard: {} },
 };
 const CARDS = [{ itemId: "gato.cat", answers: [], note: null }];
 const ctx = (packId: string) => ({ params: Promise.resolve({ packId }) });

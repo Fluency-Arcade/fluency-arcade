@@ -5,6 +5,9 @@
  * sounds end before what they mark moves on, and its frequent ones stay short
  * and quiet. Wordbies' sounds end before what they mark comes again, its
  * frequent ones no louder than `right`, and its combo's coins climb.
+ * Dance-off's and Ticket office's sounds end before what they mark comes
+ * again, the printer's tick is as quiet as a UI sound, and PAID's coins climb
+ * with the combo as `right`'s do.
  *
  *   pnpm test
  */
@@ -19,11 +22,14 @@ import {
   WORDBIES,
 } from "../../config/game.ts";
 import { waveOf } from "../wordbies/wordbiesWaves.ts";
+import { COMBO_SEMITONES } from "./comboPitch.ts";
 import {
+  ARCADE_DUEL_SOUND_NAMES,
   AVALANCHE_SOUND_NAMES,
   DUEL_SOUND_NAMES,
   fillNoise,
-  KNOCKOUT_STEPS,
+  PAID_STEPS,
+  RIGHT_STEPS,
   SOUND_NAMES,
   soundLength,
   type SoundName,
@@ -37,6 +43,7 @@ import {
 type DuelSoundName = (typeof DUEL_SOUND_NAMES)[number];
 type AvalancheSoundName = (typeof AVALANCHE_SOUND_NAMES)[number];
 type WordbiesSoundName = (typeof WORDBIES_SOUND_NAMES)[number];
+type ArcadeDuelSoundName = (typeof ARCADE_DUEL_SOUND_NAMES)[number];
 
 /** The pause after each duel sound's event: the sound must end inside it. */
 const LIMITS: Record<DuelSoundName, number> = {
@@ -82,6 +89,19 @@ const WORDBIES_LIMITS: Record<WordbiesSoundName, number> = {
   rightLate: RULES.hitPauseMs,
   miss: WORDBIES.stunMs,
   groan: CLOSE_MS,
+};
+
+/** How long each of Dance-off's and Ticket office's sounds may last: until what it marks can come again. */
+const ARCADE_DUEL_LIMITS: Record<ArcadeDuelSoundName, number> = {
+  scratch: RULES.revealMs,
+  ding: RULES.hitPauseMs,
+  printTick: 40,
+  paid: RULES.hitPauseMs,
+  paidX2: RULES.hitPauseMs,
+  paidX3: RULES.hitPauseMs,
+  paidX4: RULES.hitPauseMs,
+  voided: RULES.revealMs,
+  rushHour: RULES.stageClearMs,
 };
 
 /** The longest each UI sound may last: one note, or a two-note blip. */
@@ -172,9 +192,9 @@ describe("SOUNDS", () => {
   });
 
   it("each knockout of a combo plays a higher coin than the one before", () => {
-    const pitches = KNOCKOUT_STEPS.map(pitch);
+    const pitches = RIGHT_STEPS.map(pitch);
 
-    assert.equal(KNOCKOUT_STEPS[0], "right");
+    assert.equal(RIGHT_STEPS[0], "right");
     assert.deepEqual(
       pitches,
       pitches.toSorted((a, b) => a - b),
@@ -182,12 +202,52 @@ describe("SOUNDS", () => {
     assert.equal(new Set(pitches).size, pitches.length);
   });
 
-  for (const name of KNOCKOUT_STEPS) {
+  for (const name of RIGHT_STEPS) {
     it(`${name} is right's coin, as long and as loud`, () => {
       assert.equal(soundLength(name), soundLength("right"));
       assert.deepEqual(levels([name]), levels(["right"]));
     });
   }
+
+  for (const name of ARCADE_DUEL_SOUND_NAMES) {
+    it(`${name} ends before what it marks comes again (${soundLength(name)} < ${ARCADE_DUEL_LIMITS[name]} ms)`, () => {
+      assert.ok(soundLength(name) < ARCADE_DUEL_LIMITS[name]);
+    });
+  }
+
+  it("printTick, heard every digit, is as short and quiet as a UI sound", () => {
+    assert.ok(soundLength("printTick") < shortestDuelSound);
+    assert.ok(Math.max(...levels(["printTick"])) <= UI_MAX_LEVEL);
+  });
+
+  it("each step of a combo is the next of its pitches", () => {
+    assert.equal(RIGHT_STEPS.length, COMBO_SEMITONES.length);
+    assert.equal(PAID_STEPS.length, COMBO_SEMITONES.length);
+
+    for (const steps of [RIGHT_STEPS, PAID_STEPS]) {
+      const coin = steps.map((n) =>
+        SOUNDS[n].flatMap((v) => (v.wave === "square" ? [v.freq] : [])),
+      );
+
+      COMBO_SEMITONES.forEach((semitones, i) => {
+        coin[i]?.forEach((freq, j) => {
+          assert.ok(
+            Math.abs(freq - (coin[0]?.[j] ?? 0) * 2 ** (semitones / 12)) < 0.01,
+          );
+        });
+      });
+    }
+  });
+
+  it("PAID is the stamp, then right's coin", () => {
+    const coin = SOUNDS.paid.filter((v) => v.wave === "square");
+
+    assert.deepEqual(
+      coin.map((v) => v.wave === "square" && v.freq),
+      SOUNDS.right.map((v) => v.wave === "square" && v.freq),
+    );
+    assert.ok(Math.min(...coin.map((v) => v.start)) > 0);
+  });
 
   for (const name of UI_SOUND_NAMES) {
     it(`${name} lasts at most ${UI_LIMITS[name]} ms, shorter than every duel sound`, () => {
