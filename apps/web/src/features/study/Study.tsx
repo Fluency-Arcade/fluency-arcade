@@ -1,10 +1,10 @@
 "use client";
-
 import {
   drillPractice,
   type StudyExercise,
 } from "@fluency-arcade/core/features/study/studyExercises";
 import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
+import type { StudyShelf } from "@fluency-arcade/core/features/study/studyShelf";
 import type { Direction } from "@fluency-arcade/core/game/types";
 import { useRouter } from "next/navigation";
 import { type ReactNode, useState, useTransition } from "react";
@@ -14,7 +14,6 @@ import { useSoloSettings } from "../arcade/soloSettings";
 import { newDuelId } from "../duel/history";
 import { FlashcardSession } from "./FlashcardSession";
 import { practiceHref, startPractice } from "./practiceLink";
-import type { StudyShelf } from "./server/data/studyShelf";
 import { Shelf } from "./Shelf";
 import { dealOrOffline, type LinkedSet, type StudyRun } from "./studyDealing";
 import { studyDirection } from "./studyDirection";

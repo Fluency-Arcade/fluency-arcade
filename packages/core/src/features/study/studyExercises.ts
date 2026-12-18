@@ -29,7 +29,7 @@ export const STUDY_EXERCISES = [
 export type StudyExercise = (typeof STUDY_EXERCISES)[number];
 
 /** The drills that ask a word through one of its gap sentences, so deal only words that have one. */
-const SENTENCE_DRILLS = [
+export const SENTENCE_DRILLS = [
   "gap-guard",
   "sentence-building",
 ] as const satisfies readonly StudyExercise[];

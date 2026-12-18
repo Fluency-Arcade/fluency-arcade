@@ -8,7 +8,8 @@ const PIPS = Array.from({ length: AVALANCHE.maxLead }, (_, i) => i);
 /**
  * Avalanche run's lead meter (#940): a pip for each word Stik is ahead of the
  * snow. Lit pips blink red while the snow is close; after a wrong word the
- * pip a right one would have lit flashes red.
+ * pip a right one would have lit flashes red. Pips only: the name is for
+ * screen readers (#962).
  */
 export function LeadMeter({
   pips,
@@ -31,7 +32,6 @@ export function LeadMeter({
       aria-label={t("race.leadAria", { n: pips, max: AVALANCHE.maxLead })}
       className={`${a.meter} ${danger ? a.danger : ""} ${className}`}
     >
-      <span className={a.meterLabel}>{t("race.lead")}</span>
       {PIPS.map((i) => (
         <span
           key={i}

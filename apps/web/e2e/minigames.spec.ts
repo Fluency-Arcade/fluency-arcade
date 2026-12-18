@@ -694,6 +694,8 @@ test("Avalanche run: the slope gets steeper, the lead meter empties, and the fir
 
   await openGame(page, en.modes["typing-race"]);
   await expectHydrated(start);
+  // No lead meter on the ready screen or through the countdown (#962).
+  await expect(meter(AVALANCHE.maxLead)).toBeHidden();
   // Paused before START, the run starts at a moment the test knows. The ready
   // screen runs no clock, so pausing a minute ahead jumps over nothing, and no
   // runner is slow enough for that minute to be past by the time it pauses.
@@ -708,11 +710,13 @@ test("Avalanche run: the slope gets steeper, the lead meter empties, and the fir
 
   await page.clock.fastForward(RULES.countdownBeatMs);
   await expect(beat(en.countdownGo)).toBeVisible();
+  await expect(meter(AVALANCHE.maxLead)).toBeHidden();
   await page.clock.fastForward(RULES.countdownGoMs);
   await expect(text).toBeVisible();
   await expectHydrated(input);
-  // Stik sets off with his whole lead.
+  // Stik sets off with his whole lead, shown by its pips alone.
   await expect(meter(AVALANCHE.maxLead)).toBeVisible();
+  await expect(meter(AVALANCHE.maxLead)).toHaveText("");
   // At a guest's set pace, three words typed right halfway to the first
   // checkpoint keep Stik ahead of the wave until it, and no further.
   const first = AVALANCHE.checkpointEveryMs;
