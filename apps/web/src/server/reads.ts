@@ -3,7 +3,7 @@
 /*
  * The account reads a screen makes after the player acts, with no page
  * render to carry them: at a duel's start and game over, in the practice
- * chooser, on the Wordbook's Anki export and on STUDY in study mode, and the
+ * chooser, on study mode's Anki export and STUDY, and the
  * word note game over's coach adds (pack content, for guests too). Every first-render read lives in
  * `src/server/data/` and comes from the page's Suspense hole instead. Each of
  * these is a public endpoint, so it reads the session itself and returns
