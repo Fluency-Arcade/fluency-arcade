@@ -9,6 +9,7 @@ import { useTranslations } from "use-intl";
 
 import { Screen } from "@/components/Screen";
 import { WordbiesChips } from "@/features/arcade/GameChips";
+import { ReadyLayer } from "@/features/arcade/ReadyLayer";
 import { saveWordbies } from "@/features/duel/accountSaves";
 import { DuelFrame } from "@/features/duel/DuelFrame";
 import { missedQuery } from "@/features/duel/duelReads";
@@ -85,13 +86,7 @@ export function Wordbies({
           <>
             <WordbiesScene
               state={state}
-              overlay={
-                <WordbiesOverlay
-                  state={state}
-                  onStart={start}
-                  settings={<WordbiesChips pack={pack} />}
-                />
-              }
+              overlay={<WordbiesOverlay state={state} />}
             />
             <WordbiesInput
               phase={phase}
@@ -100,6 +95,12 @@ export function Wordbies({
               answered={state.score + state.wrongKey}
               onAnswer={answer}
             />
+            {phase === "idle" && (
+              <ReadyLayer
+                onStart={start}
+                settings={<WordbiesChips pack={pack} />}
+              />
+            )}
           </>
         )}
       </DuelFrame>

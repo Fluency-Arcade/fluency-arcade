@@ -6,8 +6,8 @@ import { StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { Screen } from "@/components/Screen";
-import { PixelButton } from "@/components/ui/PixelButton";
 import { RaceChips } from "@/features/arcade/GameChips";
+import { ReadyLayer } from "@/features/arcade/ReadyLayer";
 import { DuelFrame } from "@/features/duel/DuelFrame";
 import { FuseBar } from "@/features/duel/FuseBar";
 import { useSettings } from "@/features/settings/SettingsProvider";
@@ -57,15 +57,10 @@ export function RaceScreen({
           <FuseBar lit={lit} />
         </View>
         {phase === "idle" ? (
-          <View style={styles.ready}>
-            <PixelButton
-              label={t("start")}
-              onPress={start}
-              style={styles.start}
-              labelStyle={styles.startLabel}
-            />
-            <RaceChips />
-          </View>
+          <>
+            <View style={styles.idle} />
+            <ReadyLayer onStart={start} settings={<RaceChips />} />
+          </>
         ) : phase === "gameOver" ? (
           <RaceGameOver state={state} pack={pack} onStart={start} />
         ) : (
@@ -84,14 +79,6 @@ export function RaceScreen({
 
 const styles = StyleSheet.create({
   timeBar: { alignItems: "center", paddingBottom: 6 },
-  ready: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 22,
-    paddingHorizontal: 16,
-  },
-  // Not full-width: the button is as wide as its word needs.
-  start: { minWidth: 180, minHeight: 60 },
-  startLabel: { fontSize: 28, letterSpacing: 3 },
+  // The board's room under the HUD, under the ready layer.
+  idle: { flex: 1 },
 });

@@ -5,52 +5,39 @@ import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
-import { PixelButton } from "@/components/ui/PixelButton";
 import { colors, fonts } from "@/theme/theme";
 
 import { Countdown } from "./Countdown";
 import { FeedbackBand } from "./FeedbackBand";
 import { FuseBar } from "./FuseBar";
+import { StartButton } from "./StartButton";
 
 /**
- * The middle of the board: START on the ready screen (over `ready`, when
- * given), then the countdown, then the prompt, its fuse and the feedback
- * band over it. A daily challenge's round has its PHRASE or WORD tag over
- * the prompt, and `beside` next to it (the daily quiz's speaker).
+ * The middle of the board: START on the ready screen (not an arcade
+ * game's: that is in `ReadyLayer`, so it gives no `onStart`), then the
+ * countdown, then the prompt, its fuse and the feedback band over it. A
+ * daily challenge's round has its PHRASE or WORD tag over the prompt, and
+ * `beside` next to it (the daily quiz's speaker).
  */
 export function PromptBoard({
   state,
   pack,
   fuseLit,
   onStart,
-  ready,
   beside,
 }: {
   state: DuelState;
   pack: PackShell;
   fuseLit: number;
-  onStart: () => void;
-  /** Under START on the ready screen: an arcade game's settings chips. */
-  ready?: ReactNode;
+  onStart?: () => void;
   beside?: ReactNode;
 }) {
-  const t = useTranslations();
   const { phase, count } = state;
   const fuseActive = phase === "playing" || phase === "resolving";
 
   return (
     <View style={styles.area}>
-      {phase === "idle" && (
-        <View style={styles.ready}>
-          <PixelButton
-            label={t("start")}
-            onPress={onStart}
-            style={styles.start}
-            labelStyle={styles.startLabel}
-          />
-          {ready}
-        </View>
-      )}
+      {phase === "idle" && onStart && <StartButton onPress={onStart} />}
       {phase === "countdown" && <Countdown count={count} />}
       {fuseActive && (
         <>
@@ -143,10 +130,6 @@ const styles = StyleSheet.create({
     paddingBottom: 60,
     overflow: "hidden",
   },
-  // Room between START and the chips under it.
-  ready: { alignItems: "center", gap: 22 },
-  start: { minWidth: 180, minHeight: 60 },
-  startLabel: { fontSize: 28, letterSpacing: 3 },
   prompt: {
     alignSelf: "stretch",
     fontSize: 40,

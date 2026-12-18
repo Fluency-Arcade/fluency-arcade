@@ -20,7 +20,7 @@ import { Knockout, Miss, type SceneSize, Walker } from "./WordbiesWalkers";
 /**
  * The graveyard (round 53, option A): Stik at the left, the Wordbies walking
  * in from the right with their words on paper tags, the ones just
- * knocked out and the ones that just reached Stik. `overlay` sits over it: START, the countdown or the WAVE
+ * knocked out and the ones that just reached Stik. `overlay` sits over it: the countdown or the WAVE
  * band. Everything stops while the run is paused. It takes the board's
  * room left over, so with the keyboard up it shrinks and stays in view.
  */
