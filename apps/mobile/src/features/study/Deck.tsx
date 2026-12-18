@@ -60,20 +60,22 @@ export function Deck({
   );
 }
 
-/** A deck's count and what it counts; a bar of the same size while it is read (`n` null). */
+/** A deck's count and what it counts; with `n` null, a bar of the same size while it is read (`waiting`), else the empty row. */
 export function Count({
   n,
   none,
   words,
+  waiting = true,
 }: {
   n: number | null;
   none: boolean;
   words: string;
+  waiting?: boolean;
 }) {
   return (
     <View style={s.count}>
       {n === null ? (
-        <View style={s.waiting} />
+        waiting && <View style={s.waiting} />
       ) : (
         <>
           <Text style={[s.countNumber, none && s.none]}>{n}</Text>

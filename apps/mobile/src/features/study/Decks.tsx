@@ -21,11 +21,14 @@ import { deckStyles as s } from "./deckStyles";
 export function DueDeck({
   deck,
   answerMs,
+  waiting,
   busy,
   onStudy,
 }: {
   deck: Due | null;
   answerMs: number | null;
+  /** False once the shelf couldn't be read: no count is coming. */
+  waiting: boolean;
   busy: boolean;
   onStudy: () => void;
 }) {
@@ -62,6 +65,7 @@ export function DueDeck({
         <Count
           n={n}
           none={!has}
+          waiting={waiting}
           words={has ? t("study.dueNow", { n: n ?? 0 }) : t("study.dueNone")}
         />
       )}
@@ -78,11 +82,14 @@ export function DueDeck({
 export function NewDeck({
   counts,
   first,
+  waiting,
   busy,
   onStudy,
 }: {
   counts: Record<Difficulty, number> | null;
   first: boolean;
+  /** False once the shelf couldn't be read: no count is coming. */
+  waiting: boolean;
   busy: boolean;
   onStudy: () => void;
 }) {
@@ -104,6 +111,7 @@ export function NewDeck({
       <Count
         n={n}
         none={none}
+        waiting={waiting}
         words={none ? t("study.newNone") : t("study.newCount", { n: n ?? 0 })}
       />
       <ToggleRow

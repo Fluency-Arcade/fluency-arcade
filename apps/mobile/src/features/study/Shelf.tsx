@@ -23,7 +23,8 @@ export type LinkedScene = { id: string; name: string; words: number };
  * switch and WORDBOOK, then DUE and NEW WORDS, and the scene's deck when
  * study mode was opened from one. While the shelf is read the decks stand
  * in their places with their names and STUDY, the counts waiting, so
- * nothing moves when they arrive. `busy` while a session is dealt or the
+ * nothing moves when they arrive; if they can't be read the bars go and
+ * the error shows, and STUDY still deals. `busy` while a session is dealt or the
  * last one is still being sent.
  */
 export function Shelf({
@@ -42,7 +43,7 @@ export function Shelf({
   const t = useTranslations();
   const router = useRouter();
   const { studyDirection } = useSettings();
-  const { data: shelf } = useQuery(studyShelfQuery(pack.meta.id));
+  const { data: shelf, isError } = useQuery(studyShelfQuery(pack.meta.id));
   const due = shelf?.due[studyDirection] ?? null;
 
   return (
@@ -64,7 +65,7 @@ export function Shelf({
           <Text style={styles.wordbookText}>{t("study.wordbook")}</Text>
           <PixelArt rows={CHEVRON_ROWS} px={2} color={colors.board} />
         </Pressable>
-        {failed && (
+        {(failed || isError) && (
           <Text accessibilityRole="alert" style={styles.failed}>
             {t("study.loadFailed")}
           </Text>
@@ -72,12 +73,14 @@ export function Shelf({
         <DueDeck
           deck={due}
           answerMs={shelf?.answerMs ?? null}
+          waiting={!isError}
           busy={busy}
           onStudy={() => onStudy("due")}
         />
         <NewDeck
           counts={shelf?.newWords ?? null}
           first={due !== null && due.due.length === 0}
+          waiting={!isError}
           busy={busy}
           onStudy={() => onStudy("new")}
         />
