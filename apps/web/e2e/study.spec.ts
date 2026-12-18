@@ -244,17 +244,19 @@ test("a DUE deck studied as Gap Guard deals only its words with a gap sentence, 
   await page.getByRole("button", { name: en.start }).click();
   await expect(page.getByText(en.practice.tag)).toBeVisible();
 
-  // The sentence with its gap, then its translation: one of the dealt words'.
-  const translation = page.getByRole("main").getByRole("paragraph").nth(1);
+  // The round shows one of the dealt words' gap sentences, by its translation.
+  const dealt = asked.filter((g) => sentenced.some((w) => w.id === g.tests));
+  const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-  await fastForwardTo(page, translation);
-  const shown = await translation.innerText();
-
-  expect(
-    asked.some(
-      (g) => g.translation === shown && sentenced.some((w) => w.id === g.tests),
-    ),
-  ).toBe(true);
+  await fastForwardTo(
+    page,
+    page
+      .getByRole("main")
+      .getByText(
+        new RegExp(`^(${dealt.map((g) => escape(g.translation)).join("|")})$`),
+      )
+      .first(),
+  );
 
   await page
     .getByRole("button", { name: en.nav.backAria, exact: true })
