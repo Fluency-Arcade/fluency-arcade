@@ -1,0 +1,105 @@
+import {
+  startSession,
+  type StudyAction,
+  type StudyCard,
+  studyReducer,
+  type StudySession,
+} from "@fluency-arcade/core/features/study/flashcards";
+import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
+import type { Direction } from "@fluency-arcade/core/game/types";
+import { useMutation } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
+import { BackHandler } from "react-native";
+
+import { useSaveGame } from "@/features/duel/useSaveGame";
+import { useSettings } from "@/features/settings/SettingsProvider";
+
+import { type Deal, dealStudy, saveStudy } from "./studyQueries";
+
+/** A session dealt: what it was dealt from, its cards, its state, and whether it is on screen (false once BACK left it for the shelf). */
+export type StudyRun = {
+  deal: Deal;
+  cards: StudyCard[];
+  session: StudySession;
+  open: boolean;
+};
+
+/**
+ * Study mode's sessions in one pack (#780): STUDY deals one from a study
+ * set (`deal`, the scene's with `sceneId`), its cards are flipped and rated
+ * (`act`), and BACK leaves it for the shelf (`close`), Android's back
+ * included. A session is sent once, as one duel, when it ends or is left
+ * (`useSaveGame`); `busy` holds STUDY back until it is in, so a card just
+ * rated isn't dealt again. `failed` when the last deal couldn't be read.
+ */
+export function useStudyRun(packId: string, sceneId: string | undefined) {
+  const { studyDirection, difficulty } = useSettings();
+  const [run, setRun] = useState<StudyRun | null>(null);
+  const dealing = useMutation({
+    mutationFn: (deal: Deal) => dealStudy(packId, deal),
+    // Nothing left to deal (all studied meanwhile): the shelf stays.
+    onSuccess: (cards, deal) => {
+      setRun(
+        cards.length > 0
+          ? {
+              deal,
+              cards,
+              session: startSession(
+                cards.map((c) => c.itemId),
+                Date.now(),
+              ),
+              open: true,
+            }
+          : null,
+      );
+    },
+  });
+  const played = (run?.session.ratings.length ?? 0) > 0;
+  const over = run != null && (run.session.queue.length === 0 || !run.open);
+  const kept = useSaveGame(
+    { startedAt: run?.session.startedAt ?? 0, played, over },
+    (queryClient) =>
+      run
+        ? saveStudy(
+            queryClient,
+            { packId, direction: run.deal.direction },
+            run.session,
+            Date.now(),
+          )
+        : Promise.resolve(false),
+  );
+  const open = run?.open ?? false;
+  const close = () => setRun((r) => r && { ...r, open: false });
+
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+
+    const sub = BackHandler.addEventListener("hardwareBackPress", () => {
+      setRun((r) => r && { ...r, open: false });
+
+      return true;
+    });
+
+    return () => sub.remove();
+  }, [open]);
+
+  return {
+    run,
+    busy: dealing.isPending || (played && over && kept === undefined),
+    failed: dealing.isError,
+    deal: (set: StudySet, direction: Direction = studyDirection) => {
+      dealing.mutate({
+        set,
+        direction,
+        difficulty,
+        ...(set === "scene" && sceneId != null && { sceneId }),
+      });
+    },
+    act: (action: StudyAction) => {
+      setRun((r) => r && { ...r, session: studyReducer(r.session, action) });
+    },
+    close,
+  };
+}

@@ -1,0 +1,152 @@
+import type {
+  StudyAction,
+  StudyCard,
+  StudySession,
+} from "@fluency-arcade/core/features/study/flashcards";
+import type { Direction } from "@fluency-arcade/core/game/types";
+import { findItem } from "@fluency-arcade/core/packs/index";
+import type { LanguagePack } from "@fluency-arcade/core/packs/types";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { useTranslations } from "use-intl";
+
+import { AreaHeader } from "@/components/AreaHeader";
+import { colors, fonts } from "@/theme/theme";
+
+import { Flashcard } from "./Flashcard";
+import { SessionEnd } from "./SessionEnd";
+
+/**
+ * A flashcard session (board St58APhone, card front, flipped, session
+ * end): its own top (BACK to the shelf, the card count, sound, STUDY · the
+ * set), the progress steps, then the card or the session end.
+ */
+export function FlashcardSession({
+  pack,
+  cards,
+  session,
+  setName,
+  direction,
+  tomorrow,
+  busy,
+  onAction,
+  onMore,
+  onBack,
+}: {
+  pack: LanguagePack;
+  cards: StudyCard[];
+  session: StudySession;
+  setName: string;
+  direction: Direction;
+  /** Cards due tomorrow in the session's direction, for the session end. */
+  tomorrow: number;
+  busy: boolean;
+  onAction: (action: StudyAction) => void;
+  onMore: () => void;
+  onBack: () => void;
+}) {
+  const t = useTranslations();
+  const total = cards.length;
+  const done = new Set(
+    session.ratings.filter((r) => r.rating !== "again").map((r) => r.itemId),
+  ).size;
+  const count = { n: Math.min(done + 1, total), total };
+  const itemId = session.queue.at(0);
+  const card = cards.find((c) => c.itemId === itemId);
+  const item = itemId === undefined ? undefined : findItem(pack, itemId);
+
+  return (
+    <>
+      <AreaHeader
+        title={t("study.sessionTitle", { set: setName })}
+        strip={colors.player}
+        onBack={onBack}
+        backLabel={t("study.backAria")}
+        status={item && <CardCount {...count} />}
+      />
+      {itemId === undefined ? (
+        <ScrollView contentContainerStyle={styles.end}>
+          <SessionEnd
+            session={session}
+            setName={setName}
+            tomorrow={tomorrow}
+            busy={busy}
+            onMore={onMore}
+            onBack={onBack}
+          />
+        </ScrollView>
+      ) : (
+        <>
+          <Steps done={done} total={total} />
+          {card && item && item.kind !== "grammar" && (
+            <Flashcard
+              key={`${card.itemId}:${session.ratings.length}`}
+              pack={pack}
+              card={card}
+              item={item}
+              session={session}
+              direction={direction}
+              setName={setName}
+              onAction={onAction}
+            />
+          )}
+        </>
+      )}
+    </>
+  );
+}
+
+/** The shown card's number of all, in the top bar. */
+function CardCount({ n, total }: { n: number; total: number }) {
+  const t = useTranslations();
+
+  return (
+    <Text
+      accessibilityLabel={t("study.countAria", { n, total })}
+      style={styles.count}
+    >
+      {t("study.count", { n, total })}
+    </Text>
+  );
+}
+
+/** The progress steps: one per card, done ones teal, the shown one gold. */
+function Steps({ done, total }: { done: number; total: number }) {
+  const t = useTranslations();
+
+  return (
+    <View
+      accessible
+      accessibilityLabel={t("study.stepsAria", {
+        n: Math.min(done + 1, total),
+        total,
+      })}
+      style={styles.steps}
+    >
+      {/* Index keys: the steps are fixed while shown. */}
+      {Array.from({ length: total }, (_, i) => (
+        <View
+          key={i}
+          style={[
+            styles.step,
+            i < done && styles.stepDone,
+            i === done && styles.stepNow,
+          ]}
+        />
+      ))}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  count: {
+    fontFamily: fonts.pixelBold,
+    fontSize: 18,
+    letterSpacing: 2,
+    color: colors.board,
+  },
+  steps: { flexDirection: "row", gap: 4, marginTop: 16, marginBottom: 20 },
+  step: { flex: 1, height: 8, backgroundColor: colors.muted },
+  stepDone: { backgroundColor: colors.player },
+  stepNow: { backgroundColor: colors.accent },
+  end: { paddingTop: 20, paddingRight: 8, paddingBottom: 16 },
+});

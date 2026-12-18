@@ -8,7 +8,7 @@ import { PixelArt } from "@/components/ui/PixelArt";
 import { AccountCorner } from "@/features/account/AccountCorner";
 import { DailyCard } from "@/features/daily/DailyCard";
 import { StoryHubCard } from "@/features/story/StoryHubCard";
-import { WordbookCard } from "@/features/wordbook/WordbookCard";
+import { StudyHubCard } from "@/features/study/StudyHubCard";
 import { colors } from "@/theme/theme";
 
 import logoBar from "../../../assets/brand/logoBar.png";
@@ -29,7 +29,7 @@ const PLAY_ROWS = [
 /**
  * The hub: the game's name, the corner's account menu (round 54, option B:
  * sound, the language step and the account), and a card per area the app has: STORY,
- * ARCADE, DAILY, then WORDBOOK. It starts no duel itself.
+ * ARCADE, DAILY, then STUDY. It starts no duel itself.
  */
 export function Hub({ packId }: { packId: string }) {
   const t = useTranslations();
@@ -56,7 +56,7 @@ export function Hub({ packId }: { packId: string }) {
           onPress={() => router.push("/arcade")}
         />
         <DailyCard packId={packId} />
-        <WordbookCard />
+        <StudyHubCard />
       </ScrollView>
     </Screen>
   );
