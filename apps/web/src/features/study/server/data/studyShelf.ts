@@ -24,21 +24,16 @@ export type StudyShelf = {
 };
 
 /**
- * The signed-in account's study screen in one pack (#764), for `/study`
- * and the hub's STUDY card. Null for a guest or a pack the server doesn't
- * know. Kept like the Wordbook (`WORDBOOK_TAG`), so a session recorded
- * brings the counts up to date.
+ * An account's study screen in one pack (#764), as `/study` and the hub's
+ * STUDY card show it and the mobile app reads it (`GET
+ * /api/packs/[packId]/study`, #780). Null for a pack the server doesn't
+ * know.
  */
-export async function loadStudyShelf(
+export async function readStudyShelf(
+  userId: string,
   packId: string,
 ): Promise<StudyShelf | null> {
-  "use cache: private";
-  cacheLife("minutes");
-  cacheTag(WORDBOOK_TAG);
-
-  const userId = await currentUserId();
-
-  if (!userId || !isPackId(packId)) {
+  if (!isPackId(packId)) {
     return null;
   }
 
@@ -59,4 +54,22 @@ export async function loadStudyShelf(
       hard: count(DIFFICULTIES[2]),
     },
   };
+}
+
+/**
+ * The signed-in account's study screen in one pack (`readStudyShelf`), for
+ * `/study`. Null for a guest or a pack the server doesn't know. Kept like
+ * the Wordbook (`WORDBOOK_TAG`), so a session recorded brings the counts up
+ * to date.
+ */
+export async function loadStudyShelf(
+  packId: string,
+): Promise<StudyShelf | null> {
+  "use cache: private";
+  cacheLife("minutes");
+  cacheTag(WORDBOOK_TAG);
+
+  const userId = await currentUserId();
+
+  return userId ? readStudyShelf(userId, packId) : null;
 }
