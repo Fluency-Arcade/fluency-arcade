@@ -405,8 +405,6 @@ export const en = {
     settings: "SETTINGS",
     /** The SETTINGS pop-up's button that closes it. */
     done: "DONE",
-    /** Under the phone app's chips, until its ready screen follows the website's (#881). */
-    hintTouch: "TAP A CHIP TO CHANGE IT",
     /** START's key tag on a desktop (#859). */
     enterKey: "ENTER",
     /** The SETTINGS pop-up's keys line on a desktop; `n` is how many rows it has. */

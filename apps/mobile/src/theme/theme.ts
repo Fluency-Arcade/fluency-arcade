@@ -71,3 +71,11 @@ export const GRID_CELL = 16;
 /** An unblurred offset shadow, the pixel style's only shadow. */
 export const pixelShadow = (offset: number, color: string = colors.shadow) =>
   `${offset}px ${offset}px 0 ${color}`;
+
+/**
+ * The arcade ready layer's insets from the board's edges (#881, the web's
+ * `.readyLayer`): the tallest HUD band of the app's arcade games at the top
+ * and their tallest answer area at the bottom, so START sits in the same
+ * spot in each.
+ */
+export const READY_INSET = { top: 92, bottom: 90 } as const;

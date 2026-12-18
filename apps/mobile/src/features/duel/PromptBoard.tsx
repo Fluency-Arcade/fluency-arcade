@@ -13,8 +13,8 @@ import { FeedbackBand } from "./FeedbackBand";
 import { FuseBar } from "./FuseBar";
 
 /**
- * The middle of the board: START on the ready screen (over `ready`, when
- * given), then the countdown, then the prompt, its fuse and the feedback
+ * The middle of the board: START on the ready screen (an arcade game's is
+ * in its ready layer, so it gives no `onStart`), then the countdown, then the prompt, its fuse and the feedback
  * band over it. A daily challenge's round has its PHRASE or WORD tag over
  * the prompt, and `beside` next to it (the daily quiz's speaker).
  */
@@ -23,15 +23,12 @@ export function PromptBoard({
   pack,
   fuseLit,
   onStart,
-  ready,
   beside,
 }: {
   state: DuelState;
   pack: PackShell;
   fuseLit: number;
-  onStart: () => void;
-  /** Under START on the ready screen: an arcade game's settings chips. */
-  ready?: ReactNode;
+  onStart?: () => void;
   beside?: ReactNode;
 }) {
   const t = useTranslations();
@@ -40,16 +37,13 @@ export function PromptBoard({
 
   return (
     <View style={styles.area}>
-      {phase === "idle" && (
-        <View style={styles.ready}>
-          <PixelButton
-            label={t("start")}
-            onPress={onStart}
-            style={styles.start}
-            labelStyle={styles.startLabel}
-          />
-          {ready}
-        </View>
+      {phase === "idle" && onStart && (
+        <PixelButton
+          label={t("start")}
+          onPress={onStart}
+          style={styles.start}
+          labelStyle={styles.startLabel}
+        />
       )}
       {phase === "countdown" && <Countdown count={count} />}
       {fuseActive && (
@@ -143,8 +137,6 @@ const styles = StyleSheet.create({
     paddingBottom: 60,
     overflow: "hidden",
   },
-  // Room between START and the chips under it.
-  ready: { alignItems: "center", gap: 22 },
   start: { minWidth: 180, minHeight: 60 },
   startLabel: { fontSize: 28, letterSpacing: 3 },
   prompt: {

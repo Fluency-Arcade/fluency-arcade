@@ -4,6 +4,10 @@ import {
   RACE_TEXTS,
 } from "@fluency-arcade/core/config/game";
 import { nextStep } from "@fluency-arcade/core/features/arcade/arcadeGames";
+import {
+  type SettingRow,
+  settingRow,
+} from "@fluency-arcade/core/features/arcade/settingRow";
 import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "use-intl";
@@ -13,73 +17,93 @@ import type { AppArcadeGame } from "@/game/minigames/mobileMinigames";
 
 import type { ChipIcon } from "./chipIcons";
 
-/** One setting's chip under START: its icon, its value and where that sits in its steps, and what a tap does. */
-export interface Chip {
+/**
+ * The difficulty chip under START (#881, the web's #859): every value's
+ * name, so the chip is as wide as the widest, and the chosen one's place.
+ */
+export interface DifficultyChip {
   /** The setting's name, for screen readers. */
   label: string;
-  icon: ChipIcon;
-  value: string;
+  names: readonly string[];
   at: number;
-  of: number;
-  /** Steps to the next value, round from the last to the first. */
+  /** Steps to the next difficulty, round from HARD to EASY. */
   onStep: () => void;
 }
 
-/** A setting's chip from its steps, its value and its setter. */
-const chipOf = <T>(
-  steps: readonly T[],
-  value: T,
-  set: (v: T) => void,
-  shown: Omit<Chip, "at" | "of" | "onStep">,
-): Chip => ({
-  ...shown,
-  at: steps.indexOf(value),
-  of: steps.length,
-  onStep: () => {
-    set(nextStep(steps, value));
-  },
-});
+/** One setting in a game's SETTINGS pop-up: its row, named, with its chip icon. */
+export type GameSetting = SettingRow & {
+  label: string;
+  icon: ChipIcon;
+};
 
 /** A game's own difficulty (#823). */
-export function useDifficultyChip(game: AppArcadeGame): Chip {
+export function useDifficultyChip(game: AppArcadeGame): DifficultyChip {
   const t = useTranslations();
   const { difficultyFor, setGameDifficulty } = useSettings();
   const value = difficultyFor(game);
 
-  return chipOf(DIFFICULTIES, value, (d) => setGameDifficulty(game, d), {
+  return {
     label: t("difficulty.label"),
-    icon: "bars",
-    value: t(`difficulty.names.${value}`),
-  });
+    names: DIFFICULTIES.map((d) => t(`difficulty.names.${d}`)),
+    at: DIFFICULTIES.indexOf(value),
+    onStep: () => {
+      setGameDifficulty(game, nextStep(DIFFICULTIES, value));
+    },
+  };
 }
 
-/** Typing race's or Listening's WORDS or SENTENCES; `label` names which. */
-export function textChip(
+/**
+ * Typing race's or Listening's WORDS or SENTENCES; `label` names which.
+ * `open` is the texts the game plays now: WORDS alone greys SENTENCES.
+ */
+export function textSetting(
   t: ReturnType<typeof useTranslations>,
   label: string,
-  value: RaceText,
-  set: (text: RaceText) => void,
-): Chip {
-  return chipOf(RACE_TEXTS, value, set, {
+  {
+    value,
+    set,
+    open,
+  }: {
+    value: RaceText;
+    set: (text: RaceText) => void;
+    open: readonly RaceText[];
+  },
+): GameSetting {
+  return {
     label,
     icon: "text",
-    value: t(`race.texts.${value}`),
-  });
+    ...settingRow({
+      values: RACE_TEXTS,
+      open,
+      value,
+      set,
+      name: (v) => t(`race.texts.${v}`),
+    }),
+  };
 }
 
 /** Wordbies' direction, Word Strike's: base → target or back, by the languages' codes. */
-export function useDirectionChip(pack: PackShell): Chip {
+export function useDirectionSetting(pack: PackShell): GameSetting {
   const t = useTranslations();
   const { direction, setDirection } = useSettings();
   const { base, target } = pack.meta;
-  const [from, to] = direction === "toTarget" ? [base, target] : [target, base];
 
-  return chipOf(DIRECTIONS, direction, setDirection, {
+  return {
     label: t("readyChips.directionLabel"),
     icon: "swap",
-    value: t("readyChips.direction", {
-      from: from.code.toUpperCase(),
-      to: to.code.toUpperCase(),
+    ...settingRow({
+      values: DIRECTIONS,
+      open: DIRECTIONS,
+      value: direction,
+      set: setDirection,
+      name: (v) => {
+        const [from, to] = v === "toTarget" ? [base, target] : [target, base];
+
+        return t("readyChips.direction", {
+          from: from.code.toUpperCase(),
+          to: to.code.toUpperCase(),
+        });
+      },
     }),
-  });
+  };
 }
