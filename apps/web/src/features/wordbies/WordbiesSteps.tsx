@@ -3,7 +3,7 @@ import {
   maskedAnswer,
 } from "@fluency-arcade/core/features/wordbies/wordbiesHints";
 import { wordStrikeRules } from "@fluency-arcade/core/game/minigames/word-strike/wordStrikeRounds";
-import type { Direction } from "@fluency-arcade/core/game/types";
+import type { AnswerBy, Direction } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 
@@ -21,15 +21,17 @@ const halfShown = (answer: string) =>
 /**
  * Wordbies' HOW TO PLAY steps, drawn with the run's own parts and the pack's
  * first word, as a run deals it (Word Strike's round, in the chosen
- * direction): a Wordbie walking in with its tag, the answer typed, and the
- * tag filling in a letter at a time.
+ * direction): a Wordbie walking in with its tag, the answer typed, and, with
+ * TYPE, the tag filling in a letter at a time (PICK's tags never do, #977).
  */
 export function WordbiesSteps({
   pack,
   direction,
+  answerBy,
 }: {
   pack: LanguagePack;
   direction: Direction;
+  answerBy: AnswerBy;
 }) {
   const t = useTranslations();
 
@@ -62,20 +64,22 @@ export function WordbiesSteps({
           </>
         }
       />
-      <HowToStep
-        n={3}
-        text={t("wordbies.howTo.steps.2")}
-        visual={
-          <span className={w.step} aria-hidden="true">
-            <span className={w.tag}>
-              <LangSpan t={prompt} />
-              <span lang={reveal.lang} dir={reveal.dir} className={w.hint}>
-                {halfShown(reveal.text)}
+      {answerBy === "type" && (
+        <HowToStep
+          n={3}
+          text={t("wordbies.howTo.steps.2")}
+          visual={
+            <span className={w.step} aria-hidden="true">
+              <span className={w.tag}>
+                <LangSpan t={prompt} />
+                <span lang={reveal.lang} dir={reveal.dir} className={w.hint}>
+                  {halfShown(reveal.text)}
+                </span>
               </span>
             </span>
-          </span>
-        }
-      />
+          }
+        />
+      )}
     </>
   );
 }

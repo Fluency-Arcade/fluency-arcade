@@ -10,6 +10,7 @@ import { type AnyMinigame, isRoundMinigame } from "@/game/types";
 
 import { FindMyLevel } from "../level-check/FindMyLevel";
 import { WordbiesSteps } from "../wordbies/WordbiesSteps";
+import { useAnswerBy } from "./answerSettings";
 import { useSoloSettings } from "./soloSettings";
 
 import tm from "../../components/title.module.css";
@@ -71,10 +72,13 @@ export function WordbiesHowTo({
 }) {
   const t = useTranslations();
   const { direction } = useSoloSettings();
+  const answerBy = useAnswerBy("wordbies", "words").value;
 
   return (
     <HowToBody
-      steps={<WordbiesSteps pack={pack} direction={direction} />}
+      steps={
+        <WordbiesSteps pack={pack} direction={direction} answerBy={answerBy} />
+      }
       rules={[t("wordbies.howTo.rule")]}
       findMyLevel={<FindMyLevel packId={pack.meta.id} signedIn={signedIn} />}
     />
