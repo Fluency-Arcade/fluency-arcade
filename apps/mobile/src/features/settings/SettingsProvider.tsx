@@ -21,6 +21,7 @@ interface Settings extends StoredSettings {
   /** Sets `game`'s own difficulty, from the chip on its ready screen. */
   setGameDifficulty: (game: AppArcadeGame, difficulty: Difficulty) => void;
   setDirection: (direction: Direction) => void;
+  setStudyDirection: (direction: Direction) => void;
   setRaceText: (raceText: RaceText) => void;
   setListeningText: (listeningText: RaceText) => void;
   setSoundOn: (on: boolean) => void;
@@ -67,6 +68,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
           void saveOwnDifficulty(game, difficulty);
         },
         setDirection: (direction) => set("direction", direction),
+        setStudyDirection: (direction) => set("studyDirection", direction),
         setRaceText: (raceText) => set("raceText", raceText),
         setListeningText: (listeningText) =>
           set("listeningText", listeningText),
