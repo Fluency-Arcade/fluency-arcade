@@ -18,7 +18,7 @@ export interface CountPrompt {
 }
 
 /** The most a count asks before and once rounds get harder (stage 3). */
-const COUNT_MAX = { early: 10, later: 30 };
+export const COUNT_MAX = { early: 10, later: 30 };
 
 const pick = (n: number, random: () => number) => Math.floor(random() * n);
 
