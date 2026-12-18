@@ -54,8 +54,9 @@ export function Hatch({
   const { round, phase, outcome, promptSpoken } = state;
   const { prompt } = round;
   const kind = numberKindOf(round);
+  // A sum is shown with + and − but said in the pack's words (#964).
   const { speaking, say, saySlower, voiceless } = useSpokenWord(
-    prompt,
+    round.said ?? prompt,
     onSpoken,
   );
   const live = phase === "playing";

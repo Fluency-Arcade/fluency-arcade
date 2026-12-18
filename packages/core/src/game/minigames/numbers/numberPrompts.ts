@@ -4,7 +4,7 @@
  * module writes each prompt out in words and says that (`./spelling.ts`, #878). Plain functions with no
  * `Intl` (Hermes lacks parts of it): the app says times, dates and prices with
  * its own formatting and hands back the words (ADR 0029); a sum is digits and
- * the pack's own words for plus and minus, a count digits and a counter
+ * the pack's own words for plus and minus, shown as + and − (#964), a count digits and a counter
  * (`./counters.ts`).
  */
 import { RULES } from "../../../config/game.ts";
@@ -20,7 +20,7 @@ import {
   type RoundDraw,
 } from "../../types.ts";
 import { type CountPrompt, drawCount, sayCount } from "./counters.ts";
-import { spellPrompt } from "./spelling.ts";
+import { spellPrompt, SUM_SYMBOLS, sumText, sumWords } from "./spelling.ts";
 
 type Currency = NonNullable<PackMeta["currency"]>;
 
@@ -331,23 +331,6 @@ export function numberKindOf(round: Round): NumberKind {
   return round.number;
 }
 
-/**
- * How a sum is said: its digits and the pack's words, "7 더하기 5". Only
- * drawn for a pack with the words, so their absence is a bug.
- */
-function saySum(
-  pack: LanguagePack,
-  { a, op, b }: Extract<NumberPrompt, { kind: "sum" }>,
-): SaidNumber {
-  const words = pack.meta.numbers;
-
-  if (!words) {
-    throw new Error(`Pack ${pack.meta.id} has no words for a sum`);
-  }
-
-  return { text: `${String(a)} ${words[op]} ${String(b)}`, twelveHour: false };
-}
-
 /** How a duel deals: at which difficulty, and whether its answers are picked from four (PICK, #839) or typed. */
 interface DealSettings {
   difficulty: Difficulty;
@@ -356,7 +339,7 @@ interface DealSettings {
 
 /**
  * The round for a prompt: said once before the fuse starts (written out
- * too, for a pack with a spelling module, #878), answered in digits, or with `choices` (PICK) picked from four of its kind drawn by
+ * too, for a pack with a spelling module, #878; a sum shown with + and −, #964), answered in digits, or with `choices` (PICK) picked from four of its kind drawn by
  * these settings. It plays at its ANSWER BY's time at the difficulty's (#867).
  */
 function numberRound(
@@ -367,15 +350,15 @@ function numberRound(
   choices?: DrawSettings,
 ): Round {
   const { target } = pack.meta;
-  const spelled = spellPrompt(pack, prompt);
-  const said =
+  const spelled = spellPrompt(pack, prompt, SUM_SYMBOLS);
+  const shown =
     spelled ??
     (prompt.kind === "sum"
-      ? saySum(pack, prompt)
+      ? { text: sumText(pack, prompt, SUM_SYMBOLS), twelveHour: false }
       : prompt.kind === "count"
         ? { text: sayCount(pack, prompt), twelveHour: false }
         : say(prompt));
-  const { digits, accepted } = numberAnswer(prompt, said.twelveHour);
+  const { digits, accepted } = numberAnswer(prompt, shown.twelveHour);
   const id = `numbers:${prompt.kind}:${digits}`;
 
   const round: Round = {
@@ -384,7 +367,10 @@ function numberRound(
     tier: 1,
     // Never recorded: Numbers keeps no word history. Listening's kind, as both hear the target and answer.
     promptKind: "toBase",
-    prompt: langText(target, said.text),
+    prompt: langText(target, shown.text),
+    ...(prompt.kind === "sum" && {
+      said: langText(target, sumText(pack, prompt, sumWords(pack))),
+    }),
     accepted,
     reveal: langText(target, shownAnswer(prompt.kind, digits)),
     answerLang: answerLang(target),
@@ -397,7 +383,7 @@ function numberRound(
   return choices
     ? {
         ...round,
-        options: numberChoices(pack, prompt, round, said.twelveHour, choices),
+        options: numberChoices(pack, prompt, round, shown.twelveHour, choices),
       }
     : round;
 }
