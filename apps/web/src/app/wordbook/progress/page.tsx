@@ -11,7 +11,6 @@ import { AreaFallback } from "@/components/ScreenFallbacks";
 import { shownPackId } from "@/features/language/packCookie";
 import { readChosenPack } from "@/features/language/server/chosenPack";
 import { BreakdownTable } from "@/features/progress-page/BreakdownTable";
-import { ProgressFailed } from "@/features/progress-page/ProgressFailed";
 import { ProgressScreen } from "@/features/progress-page/ProgressScreen";
 import {
   BreakdownSkeleton,
@@ -23,6 +22,7 @@ import {
   loadBreakdown,
   loadProgress,
 } from "@/features/progress-page/server/data/progressPage";
+import { PageFailed } from "@/features/wordbook/PageFailed";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();
@@ -108,7 +108,7 @@ async function Charts({
   const progress = await orFailed(loadProgress(packId, window));
 
   if (progress === "failed") {
-    return <ProgressFailed />;
+    return <PageFailed />;
   }
 
   // Null for a guest, who is asked to sign in instead.
@@ -138,7 +138,7 @@ async function Table({
   const rows = await orFailed(loadBreakdown(packId, window, by));
 
   if (rows === "failed") {
-    return <ProgressFailed />;
+    return <PageFailed />;
   }
 
   // Null for a guest, who is asked to sign in instead.

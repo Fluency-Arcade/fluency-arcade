@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 import { AreaScreen } from "../hub/AreaScreen";
-import { ProgressGate } from "./ProgressGate";
+import { AccountGate } from "../wordbook/AccountGate";
 
 import p from "./progress.module.css";
 
@@ -14,7 +14,7 @@ export function ProgressScreen({ children }: { children: ReactNode }) {
   return (
     <AreaScreen screen="progress">
       <main className={p.body}>
-        <ProgressGate>{children}</ProgressGate>
+        <AccountGate>{children}</AccountGate>
       </main>
     </AreaScreen>
   );
