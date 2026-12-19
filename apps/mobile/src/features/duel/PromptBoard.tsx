@@ -10,6 +10,7 @@ import { colors, fonts } from "@/theme/theme";
 import { Countdown } from "./Countdown";
 import { FeedbackBand } from "./FeedbackBand";
 import { FuseBar } from "./FuseBar";
+import { PromptFx } from "./PromptFx";
 import { StartButton } from "./StartButton";
 
 /**
@@ -50,7 +51,11 @@ export function PromptBoard({
   );
 }
 
-/** The round's prompt, coloured by whose heart broke, with its gap and its translation. */
+/**
+ * The round's prompt, coloured by whose heart broke and hopping (a hit) or
+ * shaking (a miss) as the answer lands, with its gap and its translation.
+ * Sparks burst off it on a comeback.
+ */
 function RoundPrompt({
   state,
   beside,
@@ -76,38 +81,50 @@ function RoundPrompt({
   return (
     <>
       {round.gap ? (
-        <Text
-          accessibilityLanguage={round.prompt.lang}
-          numberOfLines={3}
-          adjustsFontSizeToFit
-          minimumFontScale={0.5}
-          style={[
-            styles.prompt,
-            styles.sentence,
-            { writingDirection: round.prompt.dir },
-            tone,
-          ]}
+        <PromptFx
+          key={`${round.promptId}-${state.fxKey}`}
+          state={state}
+          em={styles.sentence.fontSize}
         >
-          {round.gap.before}
-          {/* A gap fills with the answer when the player gets it. */}
-          <Text style={[styles.blank, hit && styles.hit]}>
-            {hit ? round.reveal.text : " ".repeat(6)}
+          <Text
+            accessibilityLanguage={round.prompt.lang}
+            numberOfLines={3}
+            adjustsFontSizeToFit
+            minimumFontScale={0.5}
+            style={[
+              styles.prompt,
+              styles.sentence,
+              { writingDirection: round.prompt.dir },
+              tone,
+            ]}
+          >
+            {round.gap.before}
+            {/* A gap fills with the answer when the player gets it. */}
+            <Text style={[styles.blank, hit && styles.hit]}>
+              {hit ? round.reveal.text : " ".repeat(6)}
+            </Text>
+            {round.gap.after}
           </Text>
-          {round.gap.after}
-        </Text>
+        </PromptFx>
       ) : (
         <>
           {round.itemKind && (
             <Text style={styles.kind}>{t(`daily.kind.${round.itemKind}`)}</Text>
           )}
-          {beside == null ? (
-            prompt
-          ) : (
-            <View style={styles.promptRow}>
-              {prompt}
-              {beside}
-            </View>
-          )}
+          <PromptFx
+            key={`${round.promptId}-${state.fxKey}`}
+            state={state}
+            em={styles.prompt.fontSize}
+          >
+            {beside == null ? (
+              prompt
+            ) : (
+              <View style={styles.promptRow}>
+                {prompt}
+                {beside}
+              </View>
+            )}
+          </PromptFx>
         </>
       )}
       {round.translation && (
