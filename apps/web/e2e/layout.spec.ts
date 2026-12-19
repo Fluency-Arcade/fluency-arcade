@@ -177,7 +177,15 @@ async function writtenPrompt(
     );
   });
 
-  return { fits, height: (await line.boundingBox())?.height, replay };
+  const box = await line.boundingBox();
+
+  return {
+    fits,
+    height: box?.height,
+    // Over REPLAY, so it hides nobody under the bubble.
+    over: Boolean(box && replay && box.y + box.height <= replay.y),
+    replay,
+  };
 }
 
 test("Ticket office's written prompt fits the phone's scene, long or short, and REPLAY never moves", async ({
@@ -210,12 +218,9 @@ test.describe("Ticket office's written prompt in Spanish", () => {
   // A longer line wraps upwards over SLOWER, so its height isn't the short one's.
   for (const [where, size] of [
     ["the phone's scene", null],
-    [
-      "a short phone scene, hanging under the patience",
-      { width: 375, height: 667 },
-    ],
+    ["a short phone scene, its bubble smaller", { width: 375, height: 667 }],
   ] as const) {
-    test(`fits ${where}, longest or short, and REPLAY never moves`, async ({
+    test(`fits over SLOWER in ${where}, longest or short, and REPLAY never moves`, async ({
       page,
     }) => {
       if (size) {
@@ -227,6 +232,8 @@ test.describe("Ticket office's written prompt in Spanish", () => {
 
       expect(long.fits).toBe(true);
       expect(brief.fits).toBe(true);
+      expect(long.over).toBe(true);
+      expect(brief.over).toBe(true);
       expect(long.replay).toEqual(brief.replay);
     });
   }

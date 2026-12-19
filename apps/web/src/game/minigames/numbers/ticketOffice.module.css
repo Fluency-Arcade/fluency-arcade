@@ -947,16 +947,20 @@ button.say:hover:not([aria-disabled="true"]) {
     );
   }
 
-  /* A short phone scene has no room over SLOWER (#880): the line hangs under
-     the patience instead, as wide as the bubble, wrapping downwards, REPLAY
-     and the patience still where they always are. */
+  /* A short phone scene has no room over SLOWER for the line (#880): a
+     written round's whole bubble, the line, SLOWER, REPLAY and the
+     patience, is drawn smaller there, so the longest line fits over SLOWER
+     inside the scene and covers nobody. It is the same size every round,
+     so REPLAY and the patience still never move. */
   @container (height < 330px) {
     .written {
-      position: absolute;
-      inset: calc(100% + 6px * var(--s)) 0 auto;
+      position: static;
       width: auto;
       max-width: none;
-      min-height: 0;
+    }
+
+    .spelled {
+      --s: 0.5;
     }
   }
 
