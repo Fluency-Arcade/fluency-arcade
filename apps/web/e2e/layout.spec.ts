@@ -6,6 +6,7 @@ import { createTranslator } from "next-intl";
 
 import { PACK_COOKIE } from "../src/features/language/packCookie";
 import { setChip } from "./fixtures/chips";
+import { gameOver, hearts } from "./fixtures/duel";
 import { fakeSpeech, PACK as PRACTICE_PACK } from "./fixtures/guest";
 import { lastSaid } from "./fixtures/heard";
 import { expectHydrated } from "./fixtures/hydration";
@@ -363,6 +364,44 @@ test("on a tablet held upright, Dance-off's answer box and PICK's four take the 
     if (at) {
       expect(at.width).toBeGreaterThan(at.height);
     }
+  }
+});
+
+test("on a tablet held upright, game over stacks its header: Dance-off's result lines sit whole above START", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await page.addInitScript(() => {
+    localStorage.setItem("keyboardTip.ko", "1");
+  });
+  await page.goto("/arcade/dance-off");
+  await page.getByRole("button", { name: en.start }).click();
+  const box = page.getByRole("textbox", { name: en.listening.answerLabel });
+
+  // A wrong answer on every heart, up to game over.
+  for (let left = RULES.startHearts - 1; left >= 0; left--) {
+    await expect(box).toBeEditable();
+    await box.fill("zzz");
+    await box.press("Enter");
+    await expect(hearts(page, left)).toBeVisible();
+  }
+
+  const over = gameOver(page);
+  const beat = over.getByText(/^BEST COMBO/);
+  const start = over.getByRole("button", { name: en.start });
+
+  await expect(beat).toBeVisible();
+
+  const beatAt = await beat.boundingBox();
+  const startAt = await start.boundingBox();
+
+  expect(beatAt).not.toBeNull();
+  expect(startAt).not.toBeNull();
+
+  if (beatAt && startAt) {
+    // Under the result, not beside it, and the line keeps its words on one row.
+    expect(startAt.y).toBeGreaterThanOrEqual(beatAt.y + beatAt.height);
+    expect(beatAt.width).toBeGreaterThan(beatAt.height * 6);
   }
 });
 
