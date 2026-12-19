@@ -17,6 +17,7 @@ import { BackHandler } from "react-native";
 import { useSaveGame } from "@/features/duel/useSaveGame";
 import { useSettings } from "@/features/settings/SettingsProvider";
 
+import type { LinkedSet } from "./Decks";
 import { type AppExercise, drillRoute } from "./studyDrill";
 import { type Deal, dealStudy, saveStudy } from "./studyQueries";
 
@@ -30,7 +31,8 @@ export type StudyRun = {
 
 /**
  * Study mode's sessions in one pack (#780): STUDY deals one from a study
- * set (`deal`, the scene's with `sceneId`). A drill (#883) plays its
+ * set (`deal`; the linked deck's, a scene's or a game over's missed words,
+ * with its `linked` scene or items). A drill (#883) plays its
  * practice round on the dealt words, pushed over the shelf so BACK returns
  * to it; Flashcards, or a drill with too few words, deals a flashcard
  * session, whose cards are flipped and rated
@@ -39,7 +41,7 @@ export type StudyRun = {
  * (`useSaveGame`); `busy` holds STUDY back until it is in, so a card just
  * rated isn't dealt again. `failed` when the last deal couldn't be read.
  */
-export function useStudyRun(pack: LanguagePack, sceneId: string | undefined) {
+export function useStudyRun(pack: LanguagePack, linked: LinkedSet | null) {
   const packId = pack.meta.id;
   const router = useRouter();
   const { studyDirection, difficulty } = useSettings();
@@ -134,7 +136,10 @@ export function useStudyRun(pack: LanguagePack, sceneId: string | undefined) {
         set,
         direction,
         difficulty,
-        ...(set === "scene" && sceneId != null && { sceneId }),
+        ...(linked?.set === set &&
+          (linked.set === "scene"
+            ? { sceneId: linked.id }
+            : { missedIds: linked.itemIds })),
       };
 
       // The call's own callback: TanStack drops it once the shelf is left,

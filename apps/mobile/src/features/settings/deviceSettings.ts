@@ -1,13 +1,13 @@
 import { SETTING_KEYS } from "@fluency-arcade/core/config/game";
 import { gameSettingKey } from "@fluency-arcade/core/features/arcade/arcadeGames";
+import {
+  STUDY_SETS,
+  type StudySet,
+} from "@fluency-arcade/core/features/study/studySets";
 import type { Difficulty } from "@fluency-arcade/core/game/types";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-import {
-  APP_STUDY_SETS,
-  type AppExercise,
-  type AppStudySet,
-} from "@/features/study/studyDrill";
+import { type AppExercise } from "@/features/study/studyDrill";
 import {
   APP_ARCADE_GAMES,
   type AppArcadeGame,
@@ -42,7 +42,7 @@ const ownDifficultyKey = (game: AppArcadeGame) =>
   gameSettingKey(SETTING_KEYS.difficulty, game);
 
 /** Where a study deck keeps its exercise: the web's key for it (#883). */
-const studyExerciseKey = (set: AppStudySet) =>
+const studyExerciseKey = (set: StudySet) =>
   `${SETTING_KEYS.studyExercise}:${set}`;
 
 type Key = keyof typeof KEYS;
@@ -74,7 +74,7 @@ const NOTHING: StoredStrings = {
   levelCheck: null,
   levelNudges: null,
   ownDifficulty: { wordbies: null, "typing-race": null, listening: null },
-  studyExercise: { due: null, new: null, scene: null },
+  studyExercise: { due: null, new: null, scene: null, missed: null },
 };
 
 /** The remembered settings, read once as the app opens. */
@@ -88,9 +88,7 @@ export async function readSettings(): Promise<StoredSettings> {
         ),
       ),
       Promise.all(
-        APP_STUDY_SETS.map((set) =>
-          AsyncStorage.getItem(studyExerciseKey(set)),
-        ),
+        STUDY_SETS.map((set) => AsyncStorage.getItem(studyExerciseKey(set))),
       ),
     ]);
     const stored = {
@@ -105,7 +103,7 @@ export async function readSettings(): Promise<StoredSettings> {
     APP_ARCADE_GAMES.forEach((game, i) => {
       stored.ownDifficulty[game] = own[i] ?? null;
     });
-    APP_STUDY_SETS.forEach((set, i) => {
+    STUDY_SETS.forEach((set, i) => {
       stored.studyExercise[set] = exercises[i] ?? null;
     });
 
@@ -131,7 +129,7 @@ export async function saveOwnDifficulty(
 
 /** Remembers a study deck's exercise on the device. */
 export async function saveStudyExercise(
-  set: AppStudySet,
+  set: StudySet,
   exercise: AppExercise,
 ): Promise<void> {
   await save(studyExerciseKey(set), exercise);

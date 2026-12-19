@@ -1,10 +1,11 @@
 import { LEVEL_CHECK } from "@fluency-arcade/core/config/game";
 import type { StoryDifficulty } from "@fluency-arcade/core/features/story/storyRounds";
+import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
 import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
 import type { Difficulty, Direction } from "@fluency-arcade/core/game/types";
 import { createContext, type ReactNode, use, useState } from "react";
 
-import type { AppExercise, AppStudySet } from "@/features/study/studyDrill";
+import type { AppExercise } from "@/features/study/studyDrill";
 import type { AppArcadeGame } from "@/game/minigames/mobileMinigames";
 
 import {
@@ -27,7 +28,7 @@ interface Settings extends StoredSettings {
   setDirection: (direction: Direction) => void;
   setStudyDirection: (direction: Direction) => void;
   /** Sets a study deck's exercise, from its list on the shelf. */
-  setStudyExercise: (set: AppStudySet, exercise: AppExercise) => void;
+  setStudyExercise: (set: StudySet, exercise: AppExercise) => void;
   setRaceText: (raceText: RaceText) => void;
   setListeningText: (listeningText: RaceText) => void;
   setSoundOn: (on: boolean) => void;
