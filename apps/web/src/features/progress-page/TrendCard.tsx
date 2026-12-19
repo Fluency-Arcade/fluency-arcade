@@ -1,20 +1,7 @@
+import type { Plot } from "@fluency-arcade/core/features/progress-page/chartPlots";
 import type { ReactNode } from "react";
 
 import p from "./progress.module.css";
-
-/** A drawn chart: bar heights 0 to 1 oldest first, the axis ends and its name for screen readers. */
-export type Plot = {
-  heights: readonly number[];
-  /** SPEED's too slow squares, 0 to 1 of the right axis; null where nothing was answered. */
-  marks?: readonly (number | null)[];
-  yTop: string;
-  yBot: string;
-  /** The right axis's ends, for the squares. */
-  y2?: readonly [string, string];
-  xStart: string;
-  xEnd: string;
-  aria: string;
-};
 
 /** The bars, their axis ends and the dates under them. */
 export function Bars({ plot, speed }: { plot: Plot; speed: boolean }) {

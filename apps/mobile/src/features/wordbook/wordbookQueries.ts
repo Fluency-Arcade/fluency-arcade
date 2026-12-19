@@ -1,3 +1,8 @@
+import {
+  type Progress,
+  progressFromJson,
+} from "@fluency-arcade/core/features/progress-page/progressJson";
+import type { ProgressWindow } from "@fluency-arcade/core/features/progress-page/progressSeries";
 import type {
   AppWordbook,
   WordbookDetail,
@@ -49,5 +54,27 @@ export const wordStatsQuery = (packId: string, itemId: string) =>
       }
 
       return stats;
+    },
+  });
+
+/**
+ * The Progress page's charts and coverage in one pack and window, from the
+ * web's progress route. Read again when the app comes back to the front,
+ * as the Wordbook is.
+ */
+export const progressQuery = (packId: string, window: ProgressWindow) =>
+  queryOptions({
+    queryKey: ["progress", packId, window],
+    queryFn: async (): Promise<Progress> => {
+      const response = await api(
+        `/api/packs/${encodeURIComponent(packId)}/progress?window=${window}`,
+      );
+      const progress = progressFromJson(await response.json());
+
+      if (!progress) {
+        throw new Error("Not progress");
+      }
+
+      return progress;
     },
   });

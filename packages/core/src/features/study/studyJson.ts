@@ -6,7 +6,11 @@
  */
 import { type CardAnswer, RATINGS } from "../../game/fsrs/cardOf.ts";
 import type { StudyCard } from "./flashcards.ts";
-import { SENTENCE_DRILLS, type SentenceCounts } from "./studyExercises.ts";
+import {
+  type DeckWords,
+  SENTENCE_DRILLS,
+  type SentenceCounts,
+} from "./studyExercises.ts";
 import type { DueDeck, StudyShelf } from "./studyShelf.ts";
 
 const isRecord = (v: unknown): v is Record<string, unknown> =>
@@ -43,6 +47,17 @@ function sentenceCountsFromJson(v: unknown): SentenceCounts | null {
   return counts;
 }
 
+/** A deck's word count and sentence-drill counts (TROUBLE WORDS, LEARNING). */
+function deckWordsFromJson(v: unknown): DeckWords | null {
+  if (!isRecord(v) || !isCount(v.words)) {
+    return null;
+  }
+
+  const sentences = sentenceCountsFromJson(v.sentences);
+
+  return sentences ? { words: v.words, sentences } : null;
+}
+
 export function studyShelfFromJson(v: unknown): StudyShelf | null {
   if (
     !isRecord(v) ||
@@ -66,6 +81,8 @@ export function studyShelfFromJson(v: unknown): StudyShelf | null {
     normal: sentenceCountsFromJson(v.newSentences.normal),
     hard: sentenceCountsFromJson(v.newSentences.hard),
   };
+  const trouble = deckWordsFromJson(v.trouble);
+  const learning = deckWordsFromJson(v.learning);
 
   return isDueDeck(toTarget) &&
     isDueDeck(toBase) &&
@@ -77,7 +94,9 @@ export function studyShelfFromJson(v: unknown): StudyShelf | null {
     dueSentences.toBase &&
     newSentences.easy &&
     newSentences.normal &&
-    newSentences.hard
+    newSentences.hard &&
+    trouble &&
+    learning
     ? {
         due: { toTarget, toBase },
         items: v.items,
@@ -92,6 +111,8 @@ export function studyShelfFromJson(v: unknown): StudyShelf | null {
           normal: newSentences.normal,
           hard: newSentences.hard,
         },
+        trouble,
+        learning,
       }
     : null;
 }

@@ -21,6 +21,8 @@ const SHELF = {
   answerMs: 4000,
   newWords: { easy: 10, normal: 20, hard: 30 },
   newSentences: { easy: {}, normal: {}, hard: {} },
+  trouble: { words: 6, sentences: {} },
+  learning: { words: 2, sentences: {} },
 };
 const CARDS = [{ itemId: "gato.cat", answers: [], note: null }];
 const ctx = (packId: string) => ({ params: Promise.resolve({ packId }) });

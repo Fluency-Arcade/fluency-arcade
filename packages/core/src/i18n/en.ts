@@ -870,7 +870,14 @@ export const en = {
     ankiExportNone: "Export to Anki: no words yet",
     ankiExportError:
       "Couldn't make the Anki deck. Check your connection and try again.",
-    sets: { due: "DUE", new: "NEW WORDS", scene: "SCENE", missed: "MISSED" },
+    sets: {
+      due: "DUE",
+      new: "NEW WORDS",
+      trouble: "TROUBLE WORDS",
+      learning: "LEARNING",
+      scene: "SCENE",
+      missed: "MISSED",
+    },
     /** A scene's deck (story mode's STUDY step): its words, all in one session. */
     sceneWords:
       "{n, plural, one {word in this scene} other {words in this scene}}",
@@ -909,11 +916,23 @@ export const en = {
       "Study: nothing is due right now, {n, plural, =0 {none come due tomorrow} one {# card comes due tomorrow} other {# cards come due tomorrow}}",
     dueFreshAria: "Study: no cards yet",
     newNoneAria: "Study: no new words at this difficulty",
+    /** TROUBLE WORDS (#778): the Wordbook's trouble words, every one. */
+    troubleCount:
+      "{n, plural, one {word you keep missing} other {words you keep missing}}",
+    troubleNone: "No trouble words yet",
+    troubleNoneAria: "Study: no trouble words yet",
+    /** LEARNING (#778): the items the Wordbook labels LEARNING. */
+    learningCount:
+      "{n, plural, one {word you're still learning} other {words you're still learning}}",
+    learningNone: "Nothing in learning yet",
+    learningNoneAria: "Study: nothing in learning yet",
     guestTitle: "STUDY YOUR WORDS",
     guestBody:
       "Sign in to study the cards that are due and new words from the pack, as flashcards or as a game. You can still play as a guest.",
     guestDue: "The cards due for review",
     guestNew: "Pack words you've never answered",
+    guestTrouble: "The words you keep missing",
+    guestLearning: "The words you're still learning",
     signInToStudy: "SIGN IN TO STUDY",
     backAria: "Back to the study screen",
     loadFailed: "Couldn't load the cards. Check your connection and try again.",

@@ -1,16 +1,16 @@
-import type {
-  ProgressSeries,
-  ProgressWindow,
-} from "@fluency-arcade/core/features/progress-page/progressSeries";
-import { getTranslations } from "next-intl/server";
-
 import {
   type BuiltPlot,
   rightPlot,
   solidPlot,
   speedPlot,
   trendPlot,
-} from "./chartPlots";
+} from "@fluency-arcade/core/features/progress-page/chartPlots";
+import type {
+  ProgressSeries,
+  ProgressWindow,
+} from "@fluency-arcade/core/features/progress-page/progressSeries";
+import { getLocale, getTranslations } from "next-intl/server";
+
 import { Bars } from "./TrendCard";
 
 import b from "./breakdown.module.css";
@@ -80,22 +80,23 @@ export async function RowCharts({
   where: string;
 }) {
   const t = await getTranslations();
+  const lang = await getLocale();
   const per = t(`progressPage.per.${window}`);
   const named = t("progressPage.breakdown.per", { where, per });
   const plot = (build: Parameters<typeof trendPlot>[3]) =>
-    trendPlot(window, series, named, build);
+    trendPlot(window, series, named, build, t, lang);
 
   return (
     <div className={b.charts}>
       <MiniChart
         name={t("progressPage.solid.name")}
-        plot={await plot(solidPlot)}
+        plot={plot(solidPlot)}
         caption={t("progressPage.breakdown.solidCaption", { where, per })}
         meaning={t("progressPage.solid.meaning")}
       />
       <MiniChart
         name={t("progressPage.right.name")}
-        plot={await plot(rightPlot)}
+        plot={plot(rightPlot)}
         caption={`${t("progressPage.breakdown.rightCaption", { where, per })} ${t(`progressPage.right.gaps.${window}`)}`}
         meaning={t("progressPage.right.meaning", {
           typingRace: t("modes.typing-race"),
@@ -103,7 +104,7 @@ export async function RowCharts({
       />
       <MiniChart
         name={t("progressPage.speed.name")}
-        plot={await plot(speedPlot)}
+        plot={plot(speedPlot)}
         speed
         caption={t("progressPage.breakdown.speedCaption", { where, per })}
         meaning={t("progressPage.speed.meaning")}

@@ -1,13 +1,16 @@
 /**
  * Study sets (#764): the cards a flashcard session deals, as a list of pack
  * items. DUE is the account's due cards in one prompt kind (`dueIdsOf`);
- * NEW WORDS and MISSED are here; SCENE is a story mode scene's words
- * (`sceneWordIds`).
+ * NEW WORDS, MISSED, TROUBLE WORDS and LEARNING are here; SCENE is a story
+ * mode scene's words (`sceneWordIds`).
  */
 import { MAX_TIER } from "../../config/game.ts";
+import type { AnswerRow } from "../../game/fsrs/dueCards.ts";
 import type { Difficulty } from "../../game/types.ts";
 import { findItem, wordsUpToTier } from "../../packs/index.ts";
 import type { LanguagePack } from "../../packs/types.ts";
+import { troubleWords } from "../wordbook/troubleWords.ts";
+import { groupByLabel, labelItems } from "../wordbook/wordbookLabels.ts";
 
 /**
  * NEW WORDS: the pack's askable words in the difficulty's tiers that the
@@ -33,13 +36,46 @@ export const newWordIds = (
 export const missedStudyIds = (
   pack: LanguagePack,
   itemIds: readonly string[],
+): string[] => [...new Set(itemIds)].filter((id) => hasCard(pack, id));
+
+/** Whether a flashcard can show the item: the pack's words and phrases. */
+function hasCard(pack: LanguagePack, itemId: string) {
+  const kind = findItem(pack, itemId)?.kind;
+
+  return kind === "word" || kind === "phrase";
+}
+
+/**
+ * TROUBLE WORDS (#778): every item the Wordbook calls a trouble word
+ * (`troubleWords`, with no top-5 cap), worst first as FOCUS TODAY ranks
+ * them, kept to what a flashcard shows. In every prompt kind, so either
+ * direction deals them.
+ */
+export const troubleStudyIds = (
+  pack: LanguagePack,
+  rows: readonly AnswerRow[],
 ): string[] =>
-  [...new Set(itemIds)].filter((id) => {
-    const kind = findItem(pack, id)?.kind;
+  troubleWords(rows, Infinity)
+    .map((t) => t.itemId)
+    .filter((id) => hasCard(pack, id));
 
-    return kind === "word" || kind === "phrase";
-  });
+/**
+ * LEARNING (#778): every item whose Wordbook label is LEARNING as of `now`,
+ * soonest due first as the Wordbook orders them, kept to what a flashcard
+ * shows.
+ */
+export const learningStudyIds = (
+  pack: LanguagePack,
+  rows: readonly AnswerRow[],
+  now: Date,
+): string[] =>
+  groupByLabel(labelItems(rows, now))
+    .learning.map((i) => i.itemId)
+    .filter((id) => hasCard(pack, id));
 
-/** The study sets the study screen shows as decks, in its order. */
-export const STUDY_SETS = ["due", "new", "scene", "missed"] as const;
+/** The study shelf's own decks, in its order (#778). */
+export const SHELF_SETS = ["due", "new", "trouble", "learning"] as const;
+
+/** The study sets the study screen shows as decks, in its order: the shelf's own, then the linked deck's (a link's SCENE or MISSED). */
+export const STUDY_SETS = [...SHELF_SETS, "scene", "missed"] as const;
 export type StudySet = (typeof STUDY_SETS)[number];

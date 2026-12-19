@@ -74,7 +74,14 @@ const NOTHING: StoredStrings = {
   levelCheck: null,
   levelNudges: null,
   ownDifficulty: { wordbies: null, "typing-race": null, listening: null },
-  studyExercise: { due: null, new: null, scene: null, missed: null },
+  studyExercise: {
+    due: null,
+    new: null,
+    trouble: null,
+    learning: null,
+    scene: null,
+    missed: null,
+  },
 };
 
 /** The remembered settings, read once as the app opens. */

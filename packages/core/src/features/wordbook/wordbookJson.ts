@@ -1,6 +1,12 @@
 import { DIRECTIONS } from "../../config/game.ts";
 import { isPromptKind } from "../../game/minigames/shared/ids.ts";
 import type { Direction, Reason } from "../../game/types.ts";
+import {
+  dayOf,
+  isCount,
+  isRecord,
+  listFromJson,
+} from "../../lib/jsonGuards.ts";
 import type { GameRow } from "./gameRows.ts";
 import { byLabel, type ItemLabel } from "./itemLabel.ts";
 import type { ProgressWeek } from "./progressWeeks.ts";
@@ -15,24 +21,6 @@ import type {
   WordbookKind,
 } from "./wordbook.ts";
 import type { HistorySquare } from "./wordHistory.ts";
-
-/*
- * The mobile app reads the Wordbook routes' JSON with these guards rather
- * than zod, as the web reads its stats route: what came over the wire is
- * checked, and its days (strings in JSON) are dates again.
- */
-
-const isRecord = (v: unknown): v is Record<string, unknown> =>
-  typeof v === "object" && v !== null;
-
-const isCount = (v: unknown): v is number => typeof v === "number";
-
-/** A day sent as an ISO string, as a date; null for anything else. */
-function dayOf(v: unknown): Date | null {
-  const day = typeof v === "string" ? new Date(v) : null;
-
-  return day && !Number.isNaN(day.getTime()) ? day : null;
-}
 
 function kindFromJson(v: unknown): WordbookKind | null {
   if (
@@ -135,17 +123,6 @@ function groupedFromJson(v: unknown): GroupedEntry | null {
   return label && lastAt && nextDue
     ? { ...entry, label, lastAt, nextDue, studied: v.studied === true }
     : null;
-}
-
-/** Every item of `v` read by `read`; null when `v` isn't a list or one doesn't read. */
-function listFromJson<T>(v: unknown, read: (item: unknown) => T | null) {
-  if (!Array.isArray(v)) {
-    return null;
-  }
-
-  const items = v.map(read);
-
-  return items.some((i) => i === null) ? null : items.filter((i) => i !== null);
 }
 
 const countOf = (v: unknown) => (isCount(v) ? v : null);

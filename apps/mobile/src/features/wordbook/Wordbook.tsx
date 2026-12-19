@@ -7,17 +7,17 @@ import {
 } from "@fluency-arcade/core/features/wordbook/wordbookFilter";
 import { useRouter } from "expo-router";
 import { Suspense, useState } from "react";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { Screen } from "@/components/Screen";
 import { PixelButton } from "@/components/ui/PixelButton";
 import { goBack } from "@/lib/goBack";
-import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
 import { Book } from "./Book";
 import { useGroupJump } from "./useGroupJump";
 import { WordbookSkeleton } from "./WordbookSkeleton";
+import { wordbookStyles } from "./wordbookStyles";
 
 /** What the list shows: how many rows each label's group shows, and the search and filters. */
 export type WordbookPlace = { shown: Shown; filters: WordbookFilters };
@@ -42,17 +42,17 @@ export function Wordbook({ packId }: { packId: string }) {
   return (
     <Screen>
       <ScrollView ref={scroll} keyboardShouldPersistTaps="handled">
-        <View ref={content} style={styles.page}>
-          <View style={styles.bar}>
+        <View ref={content} style={wordbookStyles.page}>
+          <View style={wordbookStyles.bar}>
             <PixelButton
               variant="quiet"
               label="<"
               accessibilityLabel={t("nav.backAria")}
               onPress={() => goBack(router, "/")}
-              style={styles.back}
+              style={wordbookStyles.back}
             />
           </View>
-          <Text accessibilityRole="header" style={styles.title}>
+          <Text accessibilityRole="header" style={wordbookStyles.title}>
             {t("wordbook.title")}
           </Text>
           <Suspense fallback={<WordbookSkeleton />}>
@@ -77,23 +77,3 @@ export function Wordbook({ packId }: { packId: string }) {
     </Screen>
   );
 }
-
-const styles = StyleSheet.create({
-  page: { gap: 16, paddingBottom: 8 },
-  bar: { flexDirection: "row", marginRight: 8 },
-  back: { minWidth: 44, paddingHorizontal: 12 },
-  // The area's title on a strip in the Wordbook's teal, as the web's top bar names it.
-  title: {
-    marginRight: 8,
-    paddingVertical: 8,
-    fontFamily: fonts.pixelBold,
-    fontSize: 18,
-    letterSpacing: 5,
-    color: colors.ink,
-    textAlign: "center",
-    backgroundColor: colors.player,
-    borderWidth: BORDER,
-    borderColor: colors.player,
-    boxShadow: pixelShadow(6),
-  },
-});
