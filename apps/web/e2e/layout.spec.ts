@@ -286,8 +286,11 @@ test.describe("Ticket office heard only, in French", () => {
     await expect(page.getByText(en.numbers.void)).toBeVisible();
     await expect(said.first()).toBeVisible();
 
-    // Its left edge is REPLAY's, the bubble's, never out over the kiosk (#880).
-    expect((await said.first().boundingBox())?.x).toBe(replay?.x);
+    // Its left edge is REPLAY's, the bubble's, never out over the kiosk
+    // (#880), once the board's jolt at the miss has settled.
+    await expect
+      .poll(async () => (await said.first().boundingBox())?.x)
+      .toBe(replay?.x);
   });
 });
 
