@@ -104,6 +104,14 @@ _Avoid_: Single player, solo menu, minigames screen
 One game on the ARCADE page: its picture, name, one line, an account's BEST in the pack (WPM for Avalanche run), its settings in one line (difficulty, and direction or WORDS or SENTENCES; Ticket office's difficulty alone) and PLAY. On a device with no voice for the pack's language, Dance-off's and Ticket office's cards stay in place, dimmed, with a note saying so, and open nothing.
 _Avoid_: Door, minigame card
 
+**Locked game**:
+An **arcade card** whose game the player hasn't **unlocked** yet in this pack: it stays in its place, the same size, dimmed, with the story's padlock where its BEST would be. An account's line names the **scene** that unlocks it (CLEAR THE CAFÉ SCENE) and the card, or its number key, opens that scene; a guest's reads SIGN IN TO UNLOCK and opens sign-in. Its address, `/arcade/<slug>`, goes back to the ARCADE page, and the hub coach never names it. Only the ARCADE games lock; practice games never do (#793).
+_Avoid_: Disabled game, hidden game
+
+**Unlock**:
+What opens a **locked game** (#793): Wordbies is open from the start, and clearing the café, train and market **scenes** of a pack (at any difficulty) unlocks Dance-off, Ticket office and Avalanche run in that pack. A game the account already has a best in, in the pack, stays open. Worked out from the scenes cleared and the bests on each read, never stored; a guest keeps neither, so every game but Wordbies stays locked (`arcadeLocks` in `packages/core/src/features/arcade/arcadeUnlocks.ts`).
+_Avoid_: Unlock state, progression gate
+
 **Language game page**:
 A public page for one arcade game in one language, `/learn/<language>/<game>` (`/learn/korean/dance-off`, #895), for search: the language page's look, with the game's name, what it is in that language, its arcade card's picture, sample items from the pack (Ticket office: a few of the prompts travellers ask) and PLAY, which picks the language and opens the game's ready screen. One for each arcade game a pack deals, built at build time; its language page links to it.
 _Avoid_: Landing page, game landing page
