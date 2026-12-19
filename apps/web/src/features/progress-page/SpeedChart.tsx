@@ -1,10 +1,15 @@
+import {
+  points,
+  seconds,
+  speedPlot,
+  trendPlot,
+} from "@fluency-arcade/core/features/progress-page/chartPlots";
 import type {
   ProgressSeries,
   ProgressWindow,
 } from "@fluency-arcade/core/features/progress-page/progressSeries";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 
-import { points, seconds, speedPlot, trendPlot } from "./chartPlots";
 import { TrendCard } from "./TrendCard";
 import { Change, type Props } from "./TrendCharts";
 
@@ -88,7 +93,7 @@ export async function SpeedChart({ window, series }: Props) {
   const t = await getTranslations();
   const per = t(`progressPage.per.${window}`);
   const plot = series
-    ? await trendPlot(window, series, per, speedPlot)
+    ? trendPlot(window, series, per, speedPlot, t, await getLocale())
     : "loading";
 
   return (

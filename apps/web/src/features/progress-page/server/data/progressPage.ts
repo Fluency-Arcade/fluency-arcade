@@ -7,7 +7,7 @@ import { WORDBOOK_TAG } from "@/features/wordbook/server/wordbookPage";
 import { currentUserId } from "@/server/auth";
 
 import { readBreakdown } from "../breakdownRead";
-import { readProgress } from "../progressRead";
+import { readAppProgress } from "../progressRead";
 
 import "server-only";
 
@@ -24,9 +24,7 @@ export async function loadProgress(packId: string, window: ProgressWindow) {
 
   const userId = await currentUserId();
 
-  return userId && isPackId(packId)
-    ? readProgress(userId, packId, window)
-    : null;
+  return userId ? readAppProgress(userId, packId, window) : null;
 }
 
 /** The breakdown table for one pack, window and switch, kept like `loadProgress`. */

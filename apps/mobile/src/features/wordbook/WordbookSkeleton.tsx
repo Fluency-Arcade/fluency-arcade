@@ -4,6 +4,7 @@ import { useTranslations } from "use-intl";
 
 import { colors } from "@/theme/theme";
 
+import { AllProgress } from "./AllProgress";
 import { boardStyles } from "./boardStyles";
 import { LABEL_COLOR, LabelMeter } from "./LabelMeter";
 import { Panel } from "./Panel";
@@ -63,6 +64,7 @@ export function WordbookSkeleton() {
             ))}
           </View>
           <View style={[styles.block, styles.charts]} />
+          <AllProgress still />
         </View>
         <Panel>
           <View style={styles.tools}>

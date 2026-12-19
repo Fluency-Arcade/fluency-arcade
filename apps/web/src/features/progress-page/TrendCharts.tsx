@@ -1,10 +1,15 @@
+import {
+  points,
+  rightPlot,
+  solidPlot,
+  trendPlot,
+} from "@fluency-arcade/core/features/progress-page/chartPlots";
 import type {
   ProgressSeries,
   ProgressWindow,
 } from "@fluency-arcade/core/features/progress-page/progressSeries";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 
-import { points, rightPlot, solidPlot, trendPlot } from "./chartPlots";
 import { TrendCard } from "./TrendCard";
 
 import p from "./progress.module.css";
@@ -26,7 +31,7 @@ export async function SolidChart({ window, series }: Props) {
   const per = t(`progressPage.per.${window}`);
   const change = series?.solidChange ?? null;
   const plot = series
-    ? await trendPlot(window, series, per, solidPlot)
+    ? trendPlot(window, series, per, solidPlot, t, await getLocale())
     : "loading";
 
   return (
@@ -70,7 +75,7 @@ export async function RightChart({ window, series }: Props) {
   const now = points(series?.window.right ?? null);
   const then = points(series?.before?.right ?? null);
   const plot = series
-    ? await trendPlot(window, series, per, rightPlot)
+    ? trendPlot(window, series, per, rightPlot, t, await getLocale())
     : "loading";
 
   return (

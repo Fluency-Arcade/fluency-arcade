@@ -8,6 +8,7 @@ import { useTranslations } from "use-intl";
 
 import { colors, fonts } from "@/theme/theme";
 
+import { AllProgress } from "./AllProgress";
 import { boardStyles } from "./boardStyles";
 import { LABEL_COLOR, LabelMeter } from "./LabelMeter";
 import { ProgressCharts } from "./ProgressCharts";
@@ -16,7 +17,8 @@ import { ProgressCharts } from "./ProgressCharts";
  * PROGRESS (board Wb52Progress, narrow): one count per label in the list's
  * order, two to a row, each scrolling to its group (one with no items has
  * none), over the SOLID ITEMS and RIGHT ANSWERS charts. In the
- * account's first week, a line takes the charts' place.
+ * account's first week, a line takes the charts' place. ALL PROGRESS
+ * under them opens the Progress page.
  */
 export function ProgressBoard({
   counts,
@@ -85,6 +87,7 @@ export function ProgressBoard({
       ) : (
         <ProgressCharts weeks={weeks} />
       )}
+      <AllProgress />
     </View>
   );
 }
