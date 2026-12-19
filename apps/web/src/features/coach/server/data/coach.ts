@@ -2,9 +2,13 @@ import { createHash } from "node:crypto";
 
 import { COACH } from "@fluency-arcade/core/config/game";
 import { arcadeMinigamesDealt } from "@fluency-arcade/core/features/arcade/arcadeGames";
+import {
+  arcadeLocks,
+  isLocked,
+} from "@fluency-arcade/core/features/arcade/arcadeUnlocks";
 import { utcDay } from "@fluency-arcade/core/features/daily/daily";
 import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
-import { loadPack } from "@fluency-arcade/core/packs/index";
+import { loadPack, loadScenes } from "@fluency-arcade/core/packs/index";
 import {
   and,
   count,
@@ -33,7 +37,7 @@ import {
   weakerDirection,
 } from "@/features/hub/hubRules";
 
-import { BESTS_TAG } from "../../../../server/data/bests";
+import { BESTS_TAG, loadBests } from "../../../../server/data/bests";
 import { readWordNotes } from "../../../../server/data/notes";
 import { getDb } from "../../../../server/db";
 import {
@@ -45,6 +49,10 @@ import {
   roundResult,
 } from "../../../../server/schema";
 import { DAILY_TAG } from "../../../daily/server/data/daily";
+import {
+  loadStoryProgress,
+  STORY_TAG,
+} from "../../../story/server/data/storyProgress";
 import { WORDBOOK_TAG } from "../../../wordbook/server/wordbookPage";
 
 import "server-only";
@@ -157,9 +165,23 @@ function speedRows(userId: string, packId: string) {
     .groupBy(roundResult.itemId);
 }
 
-/** The ARCADE minigames this pack can deal, in the page's order. */
-const dealable = async (packId: string) =>
-  arcadeMinigamesDealt(await loadPack(packId));
+/**
+ * The ARCADE minigames this pack can deal, in the page's order, less those
+ * the account hasn't unlocked in it yet (#793): no tip names a locked game.
+ */
+async function dealable(userId: string, packId: string) {
+  const [pack, scenes, bests] = await Promise.all([
+    loadPack(packId),
+    loadScenes(packId),
+    loadBests(userId, packId),
+  ]);
+  const locks = arcadeLocks(
+    await loadStoryProgress(userId, packId, scenes),
+    bests,
+  );
+
+  return arcadeMinigamesDealt(pack).filter((game) => !isLocked(locks, game));
+}
 
 /** The best row read as the tip's game, which the query already limited to `BEST_TIP_GAMES`. */
 function bestTipOf(
@@ -215,7 +237,7 @@ async function hubStats(userId: string, packId: string): Promise<HubStats> {
       streakRows(userId, packId),
       directionTally(userId, packId),
       speedRows(userId, packId),
-      dealable(packId),
+      dealable(userId, packId),
     ]);
 
   return {
@@ -238,7 +260,8 @@ const rotationSeed = (userId: string) =>
  * Stik's tip on the hub: the guest tip for a guest (ADR 0008), or the one
  * picked from the account's stats in this pack, with the word note of a
  * word it names. Private, and updated with
- * any of the tags of the stats it reads (a duel, a daily run or a best).
+ * any of the tags of the stats it reads (a duel, a daily run, a best or a
+ * story game).
  * Its client stale time (5 minutes) is the coach bubble's cache window: a hub
  * restored from the browser's cache within it shows the tip at once, a hub
  * loaded after it plays the arrival again.
@@ -249,7 +272,7 @@ export async function loadHubTip(
 ): Promise<CoachTip> {
   "use cache: private";
   cacheLife("minutes");
-  cacheTag(WORDBOOK_TAG, DAILY_TAG, BESTS_TAG);
+  cacheTag(WORDBOOK_TAG, DAILY_TAG, BESTS_TAG, STORY_TAG);
 
   const today = utcDay(new Date());
 
