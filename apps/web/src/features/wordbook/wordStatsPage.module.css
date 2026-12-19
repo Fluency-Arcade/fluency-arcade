@@ -251,9 +251,10 @@
   border-bottom: 2px solid var(--line);
 }
 
+/* The last row keeps its rule's room, unseen, so a row is one height
+   wherever it falls and the skeleton's rows match the loaded ones. */
 .game:last-child {
-  padding-bottom: 0;
-  border-bottom: 0;
+  border-bottom-color: transparent;
 }
 
 .gameName {
