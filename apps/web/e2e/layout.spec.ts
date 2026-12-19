@@ -1,21 +1,17 @@
-import { WORDBIES } from "@fluency-arcade/core/config/game";
-import { en, type InterfaceText } from "@fluency-arcade/core/i18n/en";
+import { RULES } from "@fluency-arcade/core/config/game";
+import { en } from "@fluency-arcade/core/i18n/en";
 import japanesePhrases from "@fluency-arcade/core/packs/ja-en/phrases.json";
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { createTranslator } from "next-intl";
 
 import { PACK_COOKIE } from "../src/features/language/packCookie";
 import { setChip } from "./fixtures/chips";
-import { fastForwardTo, gameOver } from "./fixtures/duel";
+import { gameOver, playToGameOver } from "./fixtures/duel";
 import { fakeSpeech, PACK as PRACTICE_PACK } from "./fixtures/guest";
 import { lastSaid } from "./fixtures/heard";
 import { expectHydrated } from "./fixtures/hydration";
 import { choosePractice, seedPractice } from "./fixtures/practice";
 import { test as signedIn } from "./fixtures/signedIn";
 import { test as unlocked } from "./fixtures/unlocked";
-
-const messages: InterfaceText = en;
-const t = createTranslator({ locale: "en", messages });
 
 /**
  * The language the tests' guest has already picked, so `/` is the hub. Its
@@ -402,20 +398,20 @@ test("Stik's SIGN IN on the hub's strip opens sign-in", async ({ page }) => {
 test("Stik's strip at game over keeps the review list in place, and its SIGN IN opens sign-in", async ({
   page,
 }) => {
-  // A guest's game over, in Wordbies, the one game a guest can open (#793).
+  // A guest's game over in Word Strike, a practice game, which never locks
+  // (#793). PACK's one-time keyboard tip already seen, so START plays.
+  await page.addInitScript(() => {
+    localStorage.setItem("keyboardTip.ko", "1");
+  });
   await page.clock.install();
-  await page.goto("/arcade/wordbies");
+  await page.goto("/arcade/word-strike");
   const start = page.getByRole("button", { name: en.start });
 
   await expectHydrated(start);
   await start.click();
-  // PACK's one-time keyboard tip comes first.
-  await page.getByRole("button", { name: en.keyboardTip.done }).click();
-  // Every Wordbie walks through to Stik, a heart each, until none are left.
-  await fastForwardTo(page, gameOver(page));
-  const review = gameOver(page).getByText(
-    t("wordbies.gotThrough", { n: WORDBIES.hearts }),
-  );
+  // The fuse runs out on every heart.
+  await playToGameOver(page, RULES.startHearts);
+  const review = gameOver(page).getByText(en.toReview, { exact: true });
   // Its place in the layout: tapping the button may scroll the board.
   const top = () =>
     review.evaluate((e) =>

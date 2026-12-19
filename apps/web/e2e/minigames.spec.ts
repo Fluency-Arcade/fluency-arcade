@@ -386,7 +386,8 @@ test("Ticket office: a traveller served, the next out of patience, then NO TICKE
     }),
   ).toBeVisible();
   await expect(page.getByText(t("numbers.served", { n: 1 }))).toBeVisible();
-  await expect(page.getByText(/ · SERVED 1$/)).toBeVisible();
+  // The account's first best follows the result as NEW BEST.
+  await expect(page.getByText(/ · SERVED 1(?!\d)/)).toBeVisible();
 });
 
 test("Ticket office: SLOWER and S say it slower, Space again while the ticket is empty", async ({
@@ -700,6 +701,8 @@ test("Avalanche run: the slope gets steeper, the lead meter empties, and the fir
 
   await openGame(page, en.modes["typing-race"]);
   await expectHydrated(start);
+  // START waits for the account's Wordbook (WORDS FROM) before the clock pauses.
+  await expect(start).toBeEnabled();
   // No lead meter on the ready screen or through the countdown (#962).
   await expect(meter(AVALANCHE.maxLead)).toBeHidden();
   // Paused before START, the run starts at a moment the test knows. The ready

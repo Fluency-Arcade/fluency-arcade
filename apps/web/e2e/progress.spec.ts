@@ -9,8 +9,8 @@ import { meaningsOf } from "./fixtures/answers";
 import { hearts, playToGameOver, startDuel } from "./fixtures/duel";
 import { seedHistory, WORDS, wrong } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
-import { test } from "./fixtures/signedIn";
 import { t } from "./fixtures/text";
+import { test } from "./fixtures/unlocked";
 import { wordRow } from "./fixtures/wordbook";
 
 test("a game's misses go into the Wordbook", async ({ page, isMobile }) => {
