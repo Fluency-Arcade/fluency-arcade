@@ -9,6 +9,7 @@ import { spellNumber as spellSpanish } from "./es-en/numberWords.ts";
 import frEnFeedback from "./fr-en/feedback.json" with { type: "json" };
 import frEnMatching from "./fr-en/matching.json" with { type: "json" };
 import frEnMeta from "./fr-en/meta.json" with { type: "json" };
+import { spellNumber as spellFrench } from "./fr-en/numberWords.ts";
 import jaEnFeedback from "./ja-en/feedback.json" with { type: "json" };
 import jaEnMatching from "./ja-en/matching.json" with { type: "json" };
 import jaEnMeta from "./ja-en/meta.json" with { type: "json" };
@@ -91,6 +92,7 @@ const PACKS: Record<string, PackEntry> = {
     loadContent: async () => (await import("./fr-en/content.ts")).content,
     loadScenes: async () => (await import("./fr-en/story.ts")).story.scenes,
     loadMadeUp: async () => (await import("./fr-en/madeUp.ts")).madeUp,
+    spellNumber: spellFrench,
   },
   "pl-en": {
     shell: {

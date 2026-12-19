@@ -152,7 +152,11 @@ async function writtenPrompt(
   await page.getByRole("button", { name: en.start }).click();
   await expect(page.getByRole("textbox")).toBeEditable();
 
-  const line = page.getByText(await lastSaid(page), { exact: true });
+  // A sum is said in the pack's words but shown with + and − (#964).
+  const shown = (await lastSaid(page))
+    .replace(/ (plus|más) /, " + ")
+    .replace(/ (moins|menos) /, " − ");
+  const line = page.getByText(shown, { exact: true });
   const replay = await page
     .getByRole("button", { name: en.numbers.replayAria[kind] })
     .boundingBox();
@@ -200,64 +204,95 @@ test("Ticket office's written prompt fits the phone's scene, long or short, and 
   expect(long.replay).toEqual(short.replay);
 });
 
-test.describe("Ticket office's written prompt in Spanish", () => {
-  test.beforeEach(async ({ context }) => {
-    await context.addCookies([
-      { name: PACK_COOKIE, value: "es-en", domain: "localhost", path: "/" },
-    ]);
-    await context.addInitScript(fakeSpeech, "es-ES");
-  });
+/**
+ * Each pack that writes Ticket office's prompts out with a long line: its
+ * longest prompt, by Math.random's picks, and a short one, a date.
+ */
+const WRITTEN = [
+  {
+    language: "Spanish",
+    pack: "es-en",
+    voice: "es-ES",
+    // las cuatro y cincuenta y cuatro de la madrugada (#880)
+    longest: { picks: [0.1, 54.5 / 60, 4.5 / 24], kind: "time" },
+    // el diez de abril
+    short: [0.3],
+  },
+  {
+    language: "French",
+    pack: "fr-en",
+    voice: "fr-FR",
+    // A HARD sum, quatre-vingt-dix-sept − quatre-vingt-dix-sept (#988)
+    longest: { picks: [0.6, 0.6, 0.965, 0.995], kind: "sum" },
+    // le dix avril
+    short: [0.3],
+  },
+] as const;
 
-  /** The longest prompt Spanish writes, las cuatro y cincuenta y cuatro de la madrugada (#880). */
-  const longest = (page: Page) =>
-    writtenPrompt(page, [0.1, 54.5 / 60, 4.5 / 24], "time");
+for (const written of WRITTEN) {
+  test.describe(`Ticket office's written prompt in ${written.language}`, () => {
+    test.beforeEach(async ({ context }) => {
+      await context.addCookies([
+        {
+          name: PACK_COOKIE,
+          value: written.pack,
+          domain: "localhost",
+          path: "/",
+        },
+      ]);
+      await context.addInitScript(fakeSpeech, written.voice);
+    });
 
-  /** A short one, el diez de abril. */
-  const short = (page: Page) => writtenPrompt(page, [0.3], "date");
+    const longest = (page: Page) =>
+      writtenPrompt(page, [...written.longest.picks], written.longest.kind);
 
-  // A longer line wraps upwards over SLOWER, so its height isn't the short one's.
-  for (const [where, size] of [
-    ["the phone's scene", null],
-    ["a short phone scene, its bubble smaller", { width: 375, height: 667 }],
-  ] as const) {
-    test(`fits over SLOWER in ${where}, longest or short, and REPLAY never moves`, async ({
+    const short = (page: Page) =>
+      writtenPrompt(page, [...written.short], "date");
+
+    // A longer line wraps upwards over SLOWER, so its height isn't the short one's.
+    for (const [where, size] of [
+      ["the phone's scene", null],
+      ["a short phone scene, its bubble smaller", { width: 375, height: 667 }],
+    ] as const) {
+      test(`fits over SLOWER in ${where}, longest or short, and REPLAY never moves`, async ({
+        page,
+      }) => {
+        if (size) {
+          await page.setViewportSize(size);
+        }
+
+        const long = await longest(page);
+        const brief = await short(page);
+
+        expect(long.fits).toBe(true);
+        expect(brief.fits).toBe(true);
+        expect(long.over).toBe(true);
+        expect(brief.over).toBe(true);
+        expect(long.replay).toEqual(brief.replay);
+      });
+    }
+
+    test("fits a scene too short for the line over REPLAY, and REPLAY never moves", async ({
       page,
     }) => {
-      if (size) {
-        await page.setViewportSize(size);
-      }
+      await page.setViewportSize({ width: 1024, height: 640 });
 
       const long = await longest(page);
       const brief = await short(page);
 
       expect(long.fits).toBe(true);
       expect(brief.fits).toBe(true);
-      expect(long.over).toBe(true);
-      expect(brief.over).toBe(true);
       expect(long.replay).toEqual(brief.replay);
     });
-  }
-
-  test("fits a scene too short for the line over REPLAY, and REPLAY never moves", async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: 1024, height: 640 });
-
-    const long = await longest(page);
-    const brief = await short(page);
-
-    expect(long.fits).toBe(true);
-    expect(brief.fits).toBe(true);
-    expect(long.replay).toEqual(brief.replay);
   });
-});
+}
 
-test.describe("Ticket office heard only, in French", () => {
+test.describe("Ticket office heard only, in Polish", () => {
   test.beforeEach(async ({ context }) => {
     await context.addCookies([
-      { name: PACK_COOKIE, value: "fr-en", domain: "localhost", path: "/" },
+      { name: PACK_COOKIE, value: "pl-en", domain: "localhost", path: "/" },
     ]);
-    await context.addInitScript(fakeSpeech, "fr-FR");
+    await context.addInitScript(fakeSpeech, "pl-PL");
   });
 
   test("keeps what they said in the bubble over the traveller once the round is over", async ({
@@ -278,7 +313,7 @@ test.describe("Ticket office heard only, in French", () => {
       .getByRole("button", { name: en.numbers.replayAria.time })
       .boundingBox();
     const said = page
-      .locator('[lang^="fr"]')
+      .locator('[lang^="pl"]')
       .filter({ hasText: await lastSaid(page) });
 
     await box.fill("1111");
