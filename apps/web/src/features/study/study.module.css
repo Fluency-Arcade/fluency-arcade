@@ -393,7 +393,10 @@
   color: var(--rival);
 }
 
-@media (width <= 760px) {
+/* Phone and tablet portrait (layouts in globals.css): CHOOSE A DECK takes a
+   row of its own, as the row is too narrow for it beside a long direction
+   switch (#1027). */
+@media (width <= 760px), (760px < width < 1200px) and (orientation: portrait) {
   .headTitle {
     flex-basis: 100%;
   }
@@ -401,7 +404,9 @@
   .wordbookLink {
     margin-left: auto;
   }
+}
 
+@media (width <= 760px) {
   .shelf {
     grid-template-columns: minmax(0, 1fr);
     gap: calc(16px * var(--s));
