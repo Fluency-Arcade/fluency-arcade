@@ -564,6 +564,34 @@
 
 /* ---------- Smaller screens ---------- */
 
+/* Tablets held upright (the tablet portrait layout, globals.css): one row is
+   too narrow for REPLAY, SLOWER, the answer and ENTER, so the answer (the box
+   and ENTER, PICK's four or BUILD's sentence and CHECK) takes the row under
+   REPLAY and SLOWER, as on a phone, at the tablet's sizes (#1021). */
+@media (600px <= width < 1200px) and (orientation: portrait) {
+  .floor {
+    /* REPLAY's row, the answer's row, their margins and the note. */
+    --controls: calc(238px * var(--s));
+
+    grid-template:
+      "scene scene scene scene scene scene" minmax(0, 1fr)
+      ". replay slower . . ." auto
+      ". field field field enter ." auto
+      ". note note note note ." auto
+      / var(--strip-pad) auto auto minmax(0, 1fr) auto var(--strip-pad);
+  }
+
+  .floorBuild {
+    grid-template:
+      "scene scene scene scene scene scene" minmax(0, 1fr)
+      ". replay slower . . ." auto
+      ". field field field enter ." auto
+      ". tiles tiles tiles tiles ." auto
+      ". note note note note ." auto
+      / var(--strip-pad) auto auto minmax(0, 1fr) auto var(--strip-pad);
+  }
+}
+
 /* Phones: REPLAY and SLOWER in a compact row of their own above a full-width answer (round 66, option A, boards Ar66A*Phone), and the board's sizes are plain px. ENTER hides on phones, so the box spans the row. */
 @media (width < 600px) {
   /* The strip ends under the note, as the board's does; the floor gives way first on a short screen (the keyboard open), down to half its height. */
