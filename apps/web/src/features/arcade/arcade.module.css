@@ -31,6 +31,7 @@
   min-width: 0;
   padding: calc(18px * var(--s));
   color: var(--board);
+  text-align: start;
   text-decoration: none;
   background: #332c4e;
   border: 4px solid var(--edge);
@@ -103,12 +104,26 @@
   letter-spacing: 2px;
 }
 
+/*
+ * The line keeps its game's own line underneath what covers it (a locked
+ * game's, or the fallback's block), unseen, so the card is one size in
+ * every state (#793).
+ */
 .line {
+  display: grid;
   min-height: 2.7em;
   font-family: var(--font-words);
   font-size: calc(16px * var(--s));
   line-height: 1.35;
   color: var(--line);
+}
+
+.line > * {
+  grid-area: 1 / 1;
+}
+
+.covered {
+  visibility: hidden;
 }
 
 .foot {
@@ -136,6 +151,12 @@
   font-size: calc(11px * var(--s));
   color: var(--line);
   letter-spacing: 2px;
+}
+
+/* A locked game's padlock in its BEST's place (#793), three times its art pixels. */
+.lock svg {
+  width: calc(15px * var(--s));
+  height: calc(18px * var(--s));
 }
 
 .play {

@@ -429,6 +429,14 @@ export const en = {
     },
     /** The line of a spoken game's card when the device has no voice for the language; the card is dimmed. */
     noVoice: "No {language} voice on this device.",
+    /** A locked game's line for an account (#793), by the story scene whose clearing opens it. */
+    unlock: {
+      cafe: "CLEAR THE CAFÉ SCENE",
+      train: "CLEAR THE TRAIN SCENE",
+      market: "CLEAR THE MARKET SCENE",
+    },
+    /** A locked game's line for a guest, whose card opens sign-in. */
+    signInToUnlock: "SIGN IN TO UNLOCK",
     best: "BEST",
     bestWpm: "BEST WPM",
     play: "PLAY",
