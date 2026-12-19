@@ -6,6 +6,8 @@ import type { Outcome, Round } from "@fluency-arcade/core/game/types";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
+import { ComebackSparks } from "@/features/duel/ComebackSparks";
+import { useReduceMotion } from "@/lib/useReduceMotion";
 import { colors, fonts } from "@/theme/theme";
 
 /**
@@ -13,6 +15,7 @@ import { colors, fonts } from "@/theme/theme";
  * out. The sentence's opening and final punctuation sit fixed around the
  * words (the final one greyed until every word is placed), and the word
  * placed first shows a capital, as core's `builtSentence` checks it.
+ * Sparks burst off it on a comeback, as off a prompt.
  */
 export function BuiltSentence({
   round,
@@ -30,6 +33,7 @@ export function BuiltSentence({
   onTakeBack: (tile: number) => void;
 }) {
   const t = useTranslations();
+  const reduceMotion = useReduceMotion();
   const edges = round.edges ?? NO_EDGES;
   // The board's gap stands in for French's space before "?" and after "«"; a Text would show it twice.
   const [start, end] = [edges.start.trim(), edges.end.trim()];
@@ -65,6 +69,9 @@ export function BuiltSentence({
         <Text style={[styles.text, mark, !complete && styles.waiting]}>
           {end}
         </Text>
+      )}
+      {outcome?.comeback && !reduceMotion && (
+        <ComebackSparks em={styles.text.fontSize} />
       )}
     </View>
   );
