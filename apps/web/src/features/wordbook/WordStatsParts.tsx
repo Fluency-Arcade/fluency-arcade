@@ -1,0 +1,91 @@
+import {
+  langText,
+  mainMeaning,
+  targetText,
+} from "@fluency-arcade/core/game/types";
+import { dayDateText } from "@fluency-arcade/core/lib/dayText";
+import type { Item, PackShell } from "@fluency-arcade/core/packs/types";
+import { useLocale, useTranslations } from "next-intl";
+import type { ReactNode } from "react";
+
+import { LangSpan } from "../../components/LangSpan";
+import { MissCross } from "./GameMarker";
+import { LabelTag } from "./LabelTag";
+import type { WordStatsData } from "./server/data/wordStatsPage";
+
+import s from "./wordStatsPage.module.css";
+
+/** A word stats page's lavender frame and white card, as an opened Wordbook row's, with its head over `children`. */
+export function WordStatsFrame({
+  head,
+  children,
+}: {
+  head: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <div className={s.frame}>
+      <article className={s.card}>
+        {head}
+        {children}
+      </article>
+    </div>
+  );
+}
+
+/**
+ * The word, its meaning (two lines, all of it in its title) and its label,
+ * then its all-time counts and the day it was last answered.
+ */
+export function WordStatsHead({
+  pack,
+  item,
+  stats,
+}: {
+  pack: PackShell;
+  item: Item;
+  stats: WordStatsData;
+}) {
+  const t = useTranslations();
+  const lang = useLocale();
+  const meaning = mainMeaning(item);
+
+  return (
+    <>
+      <div className={s.head}>
+        <h2 className={s.word}>
+          <LangSpan t={targetText(pack.meta.target, item)} />
+        </h2>
+        <span className={s.meaning} title={meaning}>
+          <LangSpan t={langText(pack.meta.base, meaning)} />
+        </span>
+        {stats.label && <LabelTag label={stats.label.label} />}
+      </div>
+      <p className={s.score}>
+        {t("wordStats.score", {
+          right: stats.right,
+          total: stats.total,
+          day: dayDateText(stats.lastAt, lang, t, stats.at),
+        })}
+      </p>
+    </>
+  );
+}
+
+/** The charts' key: higher is slower, ✕ is a miss. */
+export function StatsKey() {
+  const t = useTranslations();
+
+  return (
+    <p className={s.key}>
+      <span className={s.keyItem}>
+        <span className={s.swatch} />
+        {t("wordStats.keySlower")}
+      </span>
+      <span className={s.keyItem}>
+        <MissCross />
+        {t("wordStats.keyMissed")}
+      </span>
+    </p>
+  );
+}

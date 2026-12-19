@@ -1,0 +1,524 @@
+/* A word stats page (round 72 v2, B · Speed lanes): a white card in the
+   lavender frame of an opened Wordbook row, with its time range switch,
+   compare chips and speed lanes charts. Breakpoints from the layouts in
+   globals.css. */
+
+.frame {
+  padding: 12px;
+  background: var(--track);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: calc(14px * var(--s));
+  min-width: 0;
+  padding: calc(18px * var(--s)) calc(20px * var(--s)) calc(20px * var(--s));
+  color: var(--ink);
+  background: #fff;
+  border: 2px solid var(--line);
+}
+
+/* ---------- The word, its meaning and label, its counts ---------- */
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  align-items: baseline;
+}
+
+.word {
+  margin: 0;
+  font-family: var(--font-words);
+  font-size: calc(28px * var(--s));
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.meaning {
+  display: -webkit-box;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  font-family: var(--font-words);
+  font-size: calc(17px * var(--s));
+  color: var(--muted);
+}
+
+.score {
+  margin: 0;
+  font-size: calc(13px * var(--s));
+  line-height: 1.3;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+/* ---------- The time range switch and the compare chips ---------- */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.switch {
+  display: inline-flex;
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.switchLink,
+.switchOn {
+  --focus-shadow: 0px;
+  --focus-border: 0px;
+
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  padding: 0 calc(14px * var(--s));
+  font-size: calc(13px * var(--s));
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 2px;
+  white-space: nowrap;
+  text-decoration: none;
+  background: var(--board);
+  border-right: 3px solid var(--ink);
+}
+
+.switchLink:last-child,
+.switchOn:last-child {
+  border-right: 0;
+}
+
+.switchOn {
+  color: var(--board);
+  background: var(--ink);
+}
+
+/* Always on their own row under the switch, as the skeleton's block. */
+.chips {
+  display: flex;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.chipOn,
+.chipOff {
+  --focus-border: 2px;
+
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 12px;
+  font-size: calc(12px * var(--s));
+  font-weight: 700;
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  text-decoration: none;
+  background: #fff;
+  border: 2px solid var(--line);
+}
+
+.chipOn {
+  --focus-shadow: 3px;
+
+  background: var(--board);
+  border-color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.chipOff {
+  color: var(--muted);
+}
+
+.chipMarker {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  overflow: visible;
+  fill: var(--game);
+  stroke: var(--game);
+  stroke-width: 2;
+}
+
+.chipOff .chipMarker {
+  opacity: 0.35;
+}
+
+/* ---------- TYPICAL SPEED and BY GAME ---------- */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sectionHead {
+  padding-top: 8px;
+  margin: 0;
+  font-size: calc(12px * var(--s));
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 2px;
+  border-top: 3px solid var(--ink);
+}
+
+.axis {
+  display: flex;
+  justify-content: space-between;
+  margin: -6px 30px 0 0;
+  font-size: calc(11px * var(--s));
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.games {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.game {
+  display: grid;
+  grid-template-columns: calc(200px * var(--s)) minmax(0, 1fr) calc(
+      84px * var(--s)
+    );
+  column-gap: 16px;
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--line);
+}
+
+.game:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.gameName {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.way {
+  font-family: var(--font-words);
+  font-size: calc(17px * var(--s));
+  line-height: 1.2;
+}
+
+.count,
+.countWeak {
+  font-family: var(--font-words);
+  font-size: calc(14px * var(--s));
+  line-height: 1.2;
+  color: var(--muted);
+}
+
+.countWeak {
+  color: var(--wrong-ink);
+}
+
+.typical {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: flex-end;
+}
+
+.typicalValue {
+  font-family: var(--font-words);
+  font-size: calc(20px * var(--s));
+  line-height: 1.2;
+}
+
+.typicalLabel {
+  font-size: calc(11px * var(--s));
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0;
+  font-size: calc(12px * var(--s));
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.keyItem {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.swatch {
+  width: 11px;
+  height: 11px;
+  background: var(--ink);
+}
+
+/* ---------- Speed lanes charts ---------- */
+
+/* The TYPICAL SPEED chart: its lanes' names in the gutter on the right. */
+.big,
+.mini {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+.big {
+  height: 200px;
+  padding: 8px 30px 6px 0;
+}
+
+/* A BY GAME row's chart: its misses in the row under the lanes. */
+.mini {
+  height: 72px;
+  padding: 8px 0 20px;
+}
+
+.plot {
+  position: relative;
+  height: 100%;
+}
+
+.lane {
+  position: absolute;
+  right: 0;
+  bottom: calc(var(--from) * 100%);
+  left: 0;
+  height: calc((var(--to) - var(--from)) * 100%);
+}
+
+.slow {
+  background: var(--wrong-pale);
+}
+
+.ok {
+  background: var(--track);
+}
+
+.fast {
+  background: #d9f5f0;
+}
+
+.laneName {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 4px);
+  font-size: calc(10px * var(--s));
+  color: var(--muted);
+  letter-spacing: 1px;
+  translate: 0 -50%;
+}
+
+.series {
+  position: absolute;
+  inset: 0;
+}
+
+.line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.line polyline {
+  fill: none;
+  stroke: var(--game);
+  stroke-width: 4px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.point {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: 16px;
+  height: 16px;
+  overflow: visible;
+  fill: #fff;
+  stroke: var(--game);
+  stroke-width: 2;
+  translate: -50% -50%;
+}
+
+.misses {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 14px;
+}
+
+.slotMisses {
+  position: absolute;
+  top: 4px;
+  left: var(--x);
+  display: flex;
+  gap: 3px;
+  translate: -50% 0;
+}
+
+.cross {
+  width: 7px;
+  height: 7px;
+  color: var(--wrong-ink);
+}
+
+/* The games' colours (round 72 v2), in the page's order of games. */
+.look0 {
+  --game: var(--player-ink);
+}
+
+.look1 {
+  --game: #7a4fd0;
+}
+
+.look2 {
+  --game: #d98a00;
+}
+
+.look3 {
+  --game: #2f6fd6;
+}
+
+/* ---------- Skeleton: flat blocks at the loaded page's sizes ---------- */
+
+/* A chart's block covers its lanes, not the room kept round them. */
+.block {
+  background: var(--track);
+  background-clip: content-box;
+}
+
+.wordBlock,
+.scoreBlock,
+.nameBlock,
+.countBlock,
+.typicalBlock {
+  display: block;
+  background: var(--track);
+}
+
+.wordBlock {
+  width: min(240px, 60%);
+  height: 1.1em;
+}
+
+.scoreBlock {
+  width: min(260px, 70%);
+  height: 1.3em;
+}
+
+.chipsBlock {
+  display: block;
+  flex-basis: 100%;
+  max-width: 420px;
+  height: 40px;
+  background: var(--track);
+}
+
+.nameBlock {
+  width: 80%;
+  height: 1.2em;
+}
+
+.countBlock {
+  width: 50%;
+  height: 1.2em;
+}
+
+.typicalBlock {
+  width: 3em;
+  height: 1.2em;
+}
+
+/* ---------- Phone ---------- */
+
+@media (width < 600px) {
+  .frame {
+    padding: 8px;
+  }
+
+  .card {
+    padding: 14px;
+    overflow: hidden;
+  }
+
+  .head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .word {
+    font-size: 24px;
+  }
+
+  .meaning {
+    font-size: 15px;
+  }
+
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+    min-width: 0;
+  }
+
+  .controls > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .switch {
+    display: flex;
+    margin-right: 4px;
+  }
+
+  .switchLink,
+  .switchOn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0 4px;
+    letter-spacing: 1px;
+  }
+
+  .chips {
+    flex-wrap: nowrap;
+    padding: 0 3px 6px 0;
+    overflow-x: auto;
+  }
+
+  .game {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 8px;
+  }
+
+  .game .mini {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+}

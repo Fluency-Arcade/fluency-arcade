@@ -1,13 +1,16 @@
 /**
  * The Wordbook's read for an opened row's details. Not a cached screen read like the
  * rest of `data/`: the word stats route (`/api/packs/[packId]/words/[itemId]/stats`)
- * serves it, and TanStack Query keeps it in the browser.
+ * serves it, and TanStack Query keeps it in the browser; the word stats page
+ * (`wordStatsPage.ts`) reads the round log behind it.
  */
 import { WORDBOOK } from "@fluency-arcade/core/config/game";
 import { gameRows } from "@fluency-arcade/core/features/wordbook/gameRows";
 import type { WordbookDetail } from "@fluency-arcade/core/features/wordbook/wordbook";
 import { itemRecall } from "@fluency-arcade/core/features/wordbook/wordbookLabels";
 import { rightRun } from "@fluency-arcade/core/features/wordbook/wordbookRun";
+import type { LoggedRound } from "@fluency-arcade/core/features/wordbook/wordHistory";
+import type { AnswerRow } from "@fluency-arcade/core/game/fsrs/dueCards";
 import { isPackId } from "@fluency-arcade/core/packs/index";
 import { and, desc, eq } from "drizzle-orm";
 
@@ -18,18 +21,22 @@ import { firstSeenAt, misses, right } from "./wordbookTotals";
 
 import "server-only";
 
+/** One round of an item's log with its duel's game and direction, and a flashcard's rating. */
+export type ItemRound = LoggedRound & Pick<AnswerRow, "rating">;
+
 /**
- * One item's details from the account's round log, each round with its
- * duel's game and direction, and its item stats: its STREAK, recall chance,
- * all-time counts, first answer and BY GAME rows, with the average answer
- * time and wrong answers the mobile app still shows (#601). Null for an item
- * never answered. The caller checks the account, pack and item first.
+ * One item's round log, newest first (up to `WORDBOOK.roundsRead` rounds),
+ * each round with its duel's game and direction, and its details: its
+ * STREAK, recall chance, all-time counts, first answer and BY GAME rows,
+ * with the average answer time and wrong answers the mobile app still shows
+ * (#601). Null for an item never answered. The caller checks the account,
+ * pack and item first.
  */
-async function loadItemDetail(
+async function readItem(
   userId: string,
   packId: string,
   itemId: string,
-): Promise<WordbookDetail | null> {
+): Promise<{ detail: WordbookDetail; rounds: ItemRound[] } | null> {
   // The round log and the item's totals don't depend on each other.
   const [rounds, totals] = await Promise.all([
     getDb()
@@ -41,6 +48,7 @@ async function loadItemDetail(
         outcome: roundResult.outcome,
         answerMs: roundResult.answerMs,
         given: roundResult.given,
+        rating: roundResult.rating,
       })
       .from(roundResult)
       .innerJoin(duel, eq(duel.id, roundResult.duelId))
@@ -76,28 +84,35 @@ async function loadItemDetail(
   }
 
   return {
-    rightInARow: rightRun(rounds.map((r) => r.outcome)),
-    recall: itemRecall(
-      rounds.map((r) => ({ promptKind: r.kind, outcome: r.outcome, at: r.at })),
-      new Date(),
-    ),
-    right: item.right,
-    total: item.right + item.misses,
-    firstSeenAt: item.firstSeenAt,
-    games: gameRows(rounds),
+    detail: {
+      rightInARow: rightRun(rounds.map((r) => r.outcome)),
+      recall: itemRecall(
+        rounds.map((r) => ({
+          promptKind: r.kind,
+          outcome: r.outcome,
+          at: r.at,
+        })),
+        new Date(),
+      ),
+      right: item.right,
+      total: item.right + item.misses,
+      firstSeenAt: item.firstSeenAt,
+      games: gameRows(rounds),
+    },
+    rounds,
   };
 }
 
 /**
- * One item's details from the account's round log. Null for an unknown pack,
+ * One item's details and round log (`readItem`). Null for an unknown pack,
  * an item that isn't in the pack or one never answered; the caller has read
  * the session.
  */
-export async function loadWordbookItem(
+export async function readWordbookItem(
   userId: string,
   packId: unknown,
   itemId: unknown,
-): Promise<WordbookDetail | null> {
+) {
   if (
     !isPackId(packId) ||
     typeof itemId !== "string" ||
@@ -106,5 +121,14 @@ export async function loadWordbookItem(
     return null;
   }
 
-  return loadItemDetail(userId, packId, itemId);
+  return readItem(userId, packId, itemId);
+}
+
+/** One item's details from the account's round log, for the word stats route; null as `readWordbookItem`. */
+export async function loadWordbookItem(
+  userId: string,
+  packId: unknown,
+  itemId: unknown,
+): Promise<WordbookDetail | null> {
+  return (await readWordbookItem(userId, packId, itemId))?.detail ?? null;
 }

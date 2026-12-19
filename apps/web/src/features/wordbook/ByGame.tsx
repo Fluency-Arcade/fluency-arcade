@@ -167,5 +167,7 @@ function DotChart({ strip }: { strip: HistorySquare[] }) {
 
 /** A right answer: a round pixel dot (its ink edge; the fill sits inside). */
 const DOT = "M1 0h3v1h1v3h-1v1h-3v-1h-1v-3h1z";
-const CROSS =
+
+/** A miss: a pixel ✕, here and on the word stats page. */
+export const CROSS =
   "M0 0h1v1h-1zM4 0h1v1h-1zM1 1h1v1h-1zM3 1h1v1h-1zM2 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM0 4h1v1h-1zM4 4h1v1h-1z";

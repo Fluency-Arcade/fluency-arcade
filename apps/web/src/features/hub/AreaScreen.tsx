@@ -22,7 +22,7 @@ export function AreaScreen({
   return (
     <MenuScreen
       frameClassName={
-        screen === "wordbook" || screen === "progress"
+        screen === "wordbook" || screen === "progress" || screen === "wordStats"
           ? n.wordbookFrame
           : undefined
       }
