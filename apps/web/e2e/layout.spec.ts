@@ -313,6 +313,59 @@ test("Dance-off's answer box spans the row under REPLAY and SLOWER, above the ph
   await expectAboveKeyboard(page, box);
 });
 
+test("on a tablet held upright, Dance-off's answer box and PICK's four take the row under REPLAY and SLOWER", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await page.addInitScript(() => {
+    localStorage.setItem("keyboardTip.ko", "1");
+  });
+  await page.goto("/arcade/dance-off");
+  await page.getByRole("button", { name: en.start }).click();
+  const box = page.getByRole("textbox", { name: en.listening.answerLabel });
+  const replay = page.getByRole("button", {
+    name: en.listening.replayAria,
+    exact: true,
+  });
+  const slower = page.getByRole("button", { name: en.listening.slowerAria });
+
+  await expect(box).toBeEditable();
+
+  const boxAt = await box.boundingBox();
+  const replayAt = await replay.boundingBox();
+  const slowerAt = await slower.boundingBox();
+
+  expect(boxAt).not.toBeNull();
+  expect(replayAt).not.toBeNull();
+  expect(slowerAt).not.toBeNull();
+
+  if (boxAt && replayAt && slowerAt) {
+    expect(boxAt.y).toBeGreaterThanOrEqual(slowerAt.y + slowerAt.height);
+    expect(boxAt.width).toBeGreaterThan(replayAt.width + slowerAt.width);
+  }
+
+  // PICK: each of the four answers keeps its word on one line.
+  await page.goto("/arcade/dance-off");
+  await setChip(page, en.readyChips.answerByLabel, en.readyChips.answerBy.pick);
+  await page.getByRole("button", { name: en.start }).click();
+  const answers = page
+    .getByRole("group", { name: en.listening.picksLabel })
+    .getByRole("button");
+
+  await expect(answers.first()).toBeEnabled();
+  await expect(answers).toHaveCount(4);
+
+  for (const answer of await answers.all()) {
+    const at = await answer.boundingBox();
+
+    expect(at).not.toBeNull();
+
+    if (at) {
+      expect(at.width).toBeGreaterThan(at.height);
+    }
+  }
+});
+
 /** The lines a piece of text is laid out on, from its line boxes' tops. */
 const textLines = (page: Page, selector: string) =>
   page.locator(selector).evaluate((el) => {
