@@ -74,7 +74,7 @@ export function BandStep({
               aria-pressed={on}
               lang={target.code}
               dir={target.dir}
-              // eslint-disable-next-line jsx-a11y/no-autofocus -- focus moves to each new band's first tile, as it does to each new prompt (docs/standards.md section 6).
+              // eslint-disable-next-line jsx-a11y/no-autofocus -- focus moves to each new band's first tile, as it does to each new prompt (docs/standards/ui-and-accessibility.md section 6).
               autoFocus={i === 0}
               onClick={() => onToggle(tile.id)}
             >

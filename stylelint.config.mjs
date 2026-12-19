@@ -1,4 +1,4 @@
-/** Stylelint for the CSS modules (docs/standards.md section 8). */
+/** Stylelint for the CSS modules (docs/standards/formatting-and-naming.md section 8). */
 const config = {
   extends: ["stylelint-config-standard", "stylelint-config-recess-order"],
   rules: {
@@ -17,7 +17,7 @@ const config = {
       "^[a-z][a-zA-Z0-9]*(_[a-z][a-zA-Z0-9]*)?$",
       {
         message:
-          "Class names are camelCase, as styles.someName reads them (docs/standards.md)",
+          "Class names are camelCase, as styles.someName reads them (docs/standards/formatting-and-naming.md)",
       },
     ],
     "keyframes-name-pattern": [

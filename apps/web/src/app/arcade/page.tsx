@@ -32,7 +32,7 @@ export default function ArcadePage() {
   );
 }
 
-/** The cards as they paint before the account is read: inert, with no BEST (docs/standards.md section 3). */
+/** The cards as they paint before the account is read: inert, with no BEST (docs/standards/loading-states.md section 3). */
 async function ArcadeSkeleton() {
   const t = await getTranslations();
 

@@ -12,7 +12,7 @@ export default defineConfig([
   ...base,
   typed(import.meta.dirname),
   ...componentSizes,
-  // The Next.js and React rules (docs/standards.md section 10).
+  // The Next.js and React rules (docs/standards/react-and-nextjs.md section 10).
   {
     files: [
       "src/**/*.{ts,tsx,mts}",
@@ -30,7 +30,7 @@ export default defineConfig([
             {
               name: "next/router",
               message:
-                "next/router is the Pages Router (docs/standards.md section 10): use next/navigation or Link.",
+                "next/router is the Pages Router (docs/standards/react-and-nextjs.md section 10): use next/navigation or Link.",
             },
           ],
         },
@@ -44,7 +44,7 @@ export default defineConfig([
       "react-hooks/static-components": "error",
     },
   },
-  // Server components by default (docs/standards.md section 10): no "use client" in hooks, stores or helpers.
+  // Server components by default (docs/standards/react-and-nextjs.md section 10): no "use client" in hooks, stores or helpers.
   {
     files: [
       "src/lib/**/*.{ts,tsx}",
@@ -63,7 +63,7 @@ export default defineConfig([
       ],
     },
   },
-  // Accessibility (docs/standards.md section 6): jsx-a11y's strict preset on top of eslint-config-next.
+  // Accessibility (docs/standards/ui-and-accessibility.md section 6): jsx-a11y's strict preset on top of eslint-config-next.
   { files: ["src/**/*.tsx"], rules: jsxA11y.flatConfigs.strict.rules },
   ...last,
   // Override default ignores of eslint-config-next.
