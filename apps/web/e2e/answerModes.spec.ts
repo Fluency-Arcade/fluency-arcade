@@ -3,7 +3,7 @@ import { en } from "@fluency-arcade/core/i18n/en";
 import { withoutClarifier } from "@fluency-arcade/core/lib/matching";
 import { expect, type Locator, type Page } from "@playwright/test";
 
-import { answersTo, meaningsOf } from "./fixtures/answers";
+import { answersTo, meaningsOf, wrongFillings } from "./fixtures/answers";
 import { expectSetting, setChip } from "./fixtures/chips";
 import { band, fastForwardTo, hearts, openGame } from "./fixtures/duel";
 import { test } from "./fixtures/guest";
@@ -104,6 +104,33 @@ test("Dance-off: ANSWER IN English, typed and picked", async ({ page }) => {
   const meanings = meaningsOf(await lastSaid(page)).map(withoutClarifier);
 
   await pick(page, row, (text) => meanings.includes(text));
+  await expect(band(page, en.danceOff.right)).toBeVisible();
+});
+
+test("Dance-off: PICK the sentence heard from four, the same sentence with one word changed", async ({
+  page,
+}) => {
+  await openGame(page, en.modes.listening);
+  await setChip(page, en.listening.textLabel, en.race.texts.sentences);
+  await setChip(page, en.readyChips.answerByLabel, en.readyChips.answerBy.pick);
+  await page.getByRole("button", { name: en.start }).click();
+
+  const row = page.getByRole("group", { name: en.listening.picksLabel });
+
+  await live(row);
+  const said = await lastSaid(page);
+  const options = (await row.getByRole("button").allInnerTexts()).map((s) =>
+    s.replace(/^\d\s*/, "").trim(),
+  );
+
+  // The gap's own wrong fillers, filled in, are among the four (#965).
+  expect(
+    wrongFillings(said).some((wrong) =>
+      wrong.every((w) => options.includes(w)),
+    ),
+    options.join(" / "),
+  ).toBe(true);
+  await pick(page, row, (text) => text === said);
   await expect(band(page, en.danceOff.right)).toBeVisible();
 });
 

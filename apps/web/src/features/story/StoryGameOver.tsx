@@ -94,7 +94,7 @@ export function StoryGameOver({
 }
 
 /**
- * Focus moves to the next action at game over (docs/standards.md section 6).
+ * Focus moves to the next action at game over (docs/standards/ui-and-accessibility.md section 6).
  * A callback ref, since React's `autoFocus` skips an `<a>`; defined once here
  * so a re-render doesn't pull focus back.
  */
@@ -132,7 +132,7 @@ function OverActions({
       <Button
         variant={next ? "outlined" : "primary"}
         className={`${next ? "" : game.goldButton} ${o.action}`}
-        // eslint-disable-next-line jsx-a11y/no-autofocus -- focus moves to the next action at game over (docs/standards.md section 6).
+        // eslint-disable-next-line jsx-a11y/no-autofocus -- focus moves to the next action at game over (docs/standards/ui-and-accessibility.md section 6).
         autoFocus={!next}
         onClick={onStart}
       >

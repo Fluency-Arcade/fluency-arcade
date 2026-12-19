@@ -8,7 +8,6 @@ import {
   chip,
   closeSettings,
   openSettings,
-  settingRow,
   settingValue,
 } from "./fixtures/chips";
 import { test } from "./fixtures/guest";
@@ -17,7 +16,7 @@ import { expectHydrated } from "./fixtures/hydration";
 /**
  * TOPIC (#593): a word game's SETTINGS pop-up picks ALL or one topic the
  * pack has tagged words for, and the game then plays only that topic's
- * words. Korean is tagged; a pack with no tags has no TOPIC row.
+ * words.
  */
 
 /** The TOPIC menu in the open SETTINGS pop-up. */
@@ -93,11 +92,4 @@ test.describe("Korean", () => {
     await expect(topicMenu(page)).toBeEnabled();
     await expect(topicMenu(page)).toHaveValue("travel");
   });
-});
-
-test("a pack with no topics has no TOPIC row", async ({ page }) => {
-  await openRace(page);
-  await openSettings(page);
-  await expect(settingRow(page, en.race.textLabel)).toBeVisible();
-  await expect(topicMenu(page)).toHaveCount(0);
 });

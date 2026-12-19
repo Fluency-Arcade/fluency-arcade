@@ -1,6 +1,6 @@
 # Code size, state and structure
 
-Agents wrote most of this code, and left huge components (the Wordbook screen grew past 900 lines), re-exports, a lot of state and hand-written solutions to problems the framework already solves (the Wordbook's own cache proved unusable). So the code standards gain a section, **Size, state and structure** (`docs/standards.md` section 5, #196), and a test-first rule, and ESLint enforces what it can so CI fails without a reviewer.
+Agents wrote most of this code, and left huge components (the Wordbook screen grew past 900 lines), re-exports, a lot of state and hand-written solutions to problems the framework already solves (the Wordbook's own cache proved unusable). So the code standards gain a section, **Size, state and structure** (`docs/standards/code-structure.md` section 5, #196), and a test-first rule, and ESLint enforces what it can so CI fails without a reviewer.
 
 **Size.** A component file stays at or under 200 lines, any other `.ts` file under `src/` at or under 300, and a component function at or under 80, blank lines and comments not counted (`max-lines`, `max-lines-per-function`). That is big enough for a real screen part and small enough that a 900-line screen can't come back. Data files (the interface text sets in `src/i18n/`, the database and pack schemas, pack JSON) are exempt. A file past the limit is split by what it does, not into a "utils" file.
 

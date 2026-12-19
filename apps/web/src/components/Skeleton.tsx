@@ -4,7 +4,7 @@ import type { CSSProperties, ReactNode } from "react";
 import s from "./skeleton.module.css";
 
 /**
- * A screen's skeleton while its page loads (docs/standards.md section 3):
+ * A screen's skeleton while its page loads (docs/standards/loading-states.md section 3):
  * `children` are the screen's parts in its real classes, flat blocks where
  * its data goes, so the screen replaces it without anything moving. Inert:
  * nothing in it can be focused or pressed, its fixed words show as the
