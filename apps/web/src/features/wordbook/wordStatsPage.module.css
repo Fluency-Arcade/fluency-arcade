@@ -24,12 +24,15 @@
 /* Top-aligned, the meaning's first line centred on the word's: the static
    shell doesn't have the pack's words font, so baselines would move on load. */
 
-/* One row beside each other on a desktop: a long word wraps in its own
-   room rather than pushing the label tag onto a line of its own. */
+/* On a desktop, one row in fixed columns: the word in its own column
+   (a long one wraps in it), the meaning, the label tag at the end. The
+   word's length never moves the meaning, so the skeleton's blocks sit
+   where the loaded texts do. */
 .head {
-  display: flex;
+  display: grid;
+  grid-template-columns: calc(240px * var(--s)) minmax(0, 1fr) auto;
   gap: 4px 14px;
-  align-items: flex-start;
+  align-items: start;
 }
 
 /* The streamed texts that can wrap (the word with its reading, a game's
@@ -59,7 +62,7 @@
 .meaning {
   display: -webkit-box;
   flex: 1;
-  min-width: 35%;
+  min-width: 0;
   min-height: calc(2 * 1.3em);
   margin-top: calc((28px * 1.1 - 17px * 1.3) * var(--s) / 2);
   overflow: hidden;
@@ -550,6 +553,7 @@
 
 @media (width < 800px) {
   .head {
+    display: flex;
     flex-direction: column;
     align-items: flex-start;
   }
