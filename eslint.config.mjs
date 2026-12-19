@@ -14,9 +14,9 @@ import promise from "eslint-plugin-promise";
 import simpleImportSort from "eslint-plugin-simple-import-sort";
 import tseslint from "typescript-eslint";
 
-// The size and structure rules are docs/standards.md section 5, "Size, state and structure" (ADR 0017).
+// The size and structure rules are docs/standards/code-structure.md section 5, "Size, state and structure" (ADR 0017).
 const reExportRule =
-  "No re-exports (docs/standards.md section 5): import from the file that defines the thing, and rename it there if it needs another name.";
+  "No re-exports (docs/standards/code-structure.md section 5): import from the file that defines the thing, and rename it there if it needs another name.";
 
 // `export { a as b }` renames at the export, and `import { a } …; export { a };` passes an import on.
 // ESLint selectors can't compare two names or see where a name comes from, so this one check is code.
@@ -41,7 +41,7 @@ const noReExport = {
   }),
 };
 
-// The Next.js and React rules are docs/standards.md section 10.
+// The Next.js and React rules are docs/standards/react-and-nextjs.md section 10.
 const isClientFile = (sourceCode) =>
   sourceCode.ast.body.some((node) => node.directive === "use client");
 
@@ -56,7 +56,7 @@ const noClientDirective = {
           context.report({
             node,
             message:
-              'No "use client" in hooks, stores or helpers (docs/standards.md section 10): only the component that starts the client subtree is marked.',
+              'No "use client" in hooks, stores or helpers (docs/standards/react-and-nextjs.md section 10): only the component that starts the client subtree is marked.',
           });
         }
       }
@@ -99,7 +99,7 @@ const noServerDataInClient = {
           context.report({
             node,
             message:
-              'A "use client" file never imports a server/data/ folder (docs/standards.md section 10): read it in a server component and pass the result as props.',
+              'A "use client" file never imports a server/data/ folder (docs/standards/react-and-nextjs.md section 10): read it in a server component and pass the result as props.',
           });
         }
       },
@@ -136,7 +136,7 @@ export const typed = (dirname) => ({
 
 /** The shared rules; a workspace puts its own after them. */
 export const base = [
-  // Strict, type-aware TypeScript rules (docs/standards.md section 2, ADR 0017).
+  // Strict, type-aware TypeScript rules (docs/standards/correctness-and-types.md section 2, ADR 0017).
   ...tseslint.configs.strictTypeChecked.map((config) => ({
     ...config,
     files: TYPED,
@@ -173,7 +173,7 @@ export const base = [
       ],
     },
   },
-  // async/await with try / catch / finally, never .then(), .catch() or .finally() (docs/standards.md section 1).
+  // async/await with try / catch / finally, never .then(), .catch() or .finally() (docs/standards/correctness-and-types.md section 1).
   {
     files: TYPED,
     plugins: { promise },
@@ -215,7 +215,7 @@ export const base = [
     },
   },
   {
-    // Data files: long by nature, exempt from the size limit (docs/standards.md section 5).
+    // Data files: long by nature, exempt from the size limit (docs/standards/code-structure.md section 5).
     files: [
       // Each interface language's text set (src/i18n/en.ts, ...).
       "src/i18n/??.ts",
@@ -224,7 +224,7 @@ export const base = [
     ],
     rules: { "max-lines": "off" },
   },
-  // Consistency (docs/standards.md section 8): one way to write each thing.
+  // Consistency (docs/standards/formatting-and-naming.md section 8): one way to write each thing.
   {
     plugins: { "simple-import-sort": simpleImportSort },
     rules: {
@@ -291,7 +291,7 @@ export const base = [
     files: ["scripts/**/*.{ts,mts}"],
     rules: { "no-console": "off" },
   },
-  // File names (docs/standards.md section 8): components PascalCase.tsx, other modules camelCase.ts,
+  // File names (docs/standards/formatting-and-naming.md section 8): components PascalCase.tsx, other modules camelCase.ts,
   // Next.js route files as Next.js names them.
   {
     files: TYPED,
@@ -312,7 +312,7 @@ export const base = [
   },
 ];
 
-/** The size limits of an app's components (docs/standards.md section 5), for the web and the mobile app. */
+/** The size limits of an app's components (docs/standards/code-structure.md section 5), for the web and the mobile app. */
 export const componentSizes = [
   {
     files: [
@@ -344,7 +344,7 @@ export const last = [
   prettier,
   // eslint-config-prettier turns curly off, but "all" never conflicts with Prettier (its docs say so).
   { rules: { curly: ["error", "all"] } },
-  // Blank lines between statements (docs/standards.md section 8): Prettier keeps them but never adds them.
+  // Blank lines between statements (docs/standards/formatting-and-naming.md section 8): Prettier keeps them but never adds them.
   {
     plugins: { "@stylistic": stylistic },
     rules: {

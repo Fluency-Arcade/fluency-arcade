@@ -1,7 +1,7 @@
 # The E2E tests (ADR 0021), each browser project split into 2 shards with Playwright's own
 # `--shard`, one check per shard. Each job starts its own throwaway
 # Postgres behind Neon's local HTTP proxy, migrates it and throws it away with the job: nothing
-# here talks to Neon's cloud. No retries: a flaky test is fixed or removed (docs/standards.md §9).
+# here talks to Neon's cloud. No retries: a flaky test is fixed or removed (docs/standards/testing.md §9).
 name: Browser tests
 
 on:

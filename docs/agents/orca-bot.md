@@ -50,7 +50,7 @@ For each product decision you take, pick the option you'd recommend and write it
 
 ## Never
 
-- Write to the production database, or run `pnpm db:migrate:prod`. The local `DATABASE_URL` is the `dev` branch of the Neon database: there you may run `pnpm db:migrate` and write test data. A PR's migrations reach prod automatically when Matt merges it: the Migration test tries them on a throwaway branch of prod, and the production build applies them (ADR 0014). They must work with the code that is live now (`docs/standards.md` §7).
+- Write to the production database, or run `pnpm db:migrate:prod`. The local `DATABASE_URL` is the `dev` branch of the Neon database: there you may run `pnpm db:migrate` and write test data. A PR's migrations reach prod automatically when Matt merges it: the Migration test tries them on a throwaway branch of prod, and the production build applies them (ADR 0014). They must work with the code that is live now (`docs/standards/architecture-and-data.md` §7).
 - Merge a PR, push to `main`, or force-push.
 - Build an issue that isn't `ready-for-agent`.
 - Open an issue for a new feature. You only open issues for bugs, small polish and pack content, labelled `found-by-bot`, with at most 2 of them open at once. Feature ideas go to Matt as suggestions (see Ideas).
@@ -109,7 +109,7 @@ Each run:
 - The issue's **Demo flow** is recorded at desktop and embedded in the PR (see Demo recording). Phone width too, only if the change is phone-specific UI. If the issue has no Demo flow, the worker records the shortest path from the title screen to the change.
 - Glossary terms are used in code, the PR and commits.
 - Every product decision the worker took is in the issue's **Decisions** as "bot (recommended)".
-- A migration in the PR is additive (`docs/standards.md` §7), passes the Migration test, and is never applied to prod by the worker: it reaches prod when Matt merges. The PR's **Decisions** says "Migration `00NN_…` applies to prod automatically on merge (tested on a Neon branch in Migration test)".
+- A migration in the PR is additive (`docs/standards/architecture-and-data.md` §7), passes the Migration test, and is never applied to prod by the worker: it reaches prod when Matt merges. The PR's **Decisions** says "Migration `00NN_…` applies to prod automatically on merge (tested on a Neon branch in Migration test)".
 - The PR body is short, for Matt to read in a minute:
   1. the demo GIF, with the MP4 link under it,
   2. `Closes #n`,
@@ -125,7 +125,7 @@ Each run:
 Every branch gets a review from a separate **reviewer worker** before its PR exists. Nothing about the review goes on GitHub: no review comments, no answer tables. The files stay in the issue's demo folder. You run each round from your `review-branch` skill.
 
 1. When the build worker says its branch is ready for review, start a reviewer in its worktree (`--worktree` set to it), with the issue number, the round number and these steps. Every round gets a fresh reviewer worker, never a reused one.
-2. The reviewer reads `docs/standards.md`, the issue's spec (its **Behaviour** and **Decisions**) and the local diff (`git diff origin/main...HEAD`), opening the files around each change. On any branch that adds or changes a page or its fallback, it checks the Loading states rule (`docs/standards.md` §3): the page loads throttled with no blank screen and nothing jumping or changing casing. It grades findings only on lines the branch changed; anything older can become a `found-by-bot` issue suggestion in its report to you.
+2. The reviewer reads `docs/standards.md`, the issue's spec (its **Behaviour** and **Decisions**) and the local diff (`git diff origin/main...HEAD`), opening the files around each change. On any branch that adds or changes a page or its fallback, it checks the Loading states rule (`docs/standards/loading-states.md` §3): the page loads throttled with no blank screen and nothing jumping or changing casing. It grades findings only on lines the branch changed; anything older can become a `found-by-bot` issue suggestion in its report to you.
 3. It hunts bugs by stress testing, not just reading. It runs the change: rapid taps, refresh or back mid-flow, guest and account, every pack the change touches, empty and very long content, the smallest phone and desktop widths, a slow network. For pure logic it writes throwaway tests with odd inputs, never committed. Each finding says how to show it.
 4. It writes the review to `~/word-duel-demos/issue-<n>-<slug>/review-<round>.md`, in this shape:
 
