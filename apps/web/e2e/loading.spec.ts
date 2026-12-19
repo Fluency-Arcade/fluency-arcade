@@ -303,7 +303,8 @@ signedIn(
  * counts and charts, and the key under them.
  */
 function wordStatsParts(page: Page, rows: 1 | 2, games = 0): Part[] {
-  const card = page.locator("article");
+  // The streamed card: the skeleton's may still sit hidden in the page.
+  const card = page.locator("article").filter({ visible: true });
   const text = ["x", "y", "height"] as const;
   const whole = ["x", "y", "width", "height"] as const;
   const byGame = card.locator("section").nth(1).getByRole("listitem");

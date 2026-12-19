@@ -70,8 +70,9 @@ test("MORE on an opened Wordbook row opens the word's stats over 30 days", async
   await expect(
     page.getByText(t("wordStats.score", { right: 9, total: 13 })),
   ).toBeVisible();
+  // The newest seeded answer is a day back, so LAST SEEN names its date.
   await expect(
-    page.getByText(t("wordStats.lastSeen", { day: en.days.today })),
+    page.getByText(new RegExp(`^${t("wordStats.lastSeen", { day: "" })}\\d+ `)),
   ).toBeVisible();
   await expect(gameRow(page, WORD_STRIKE)).toContainText(
     t("wordbook.card.gameCountWeak", { right: 6, total: 10 }),
