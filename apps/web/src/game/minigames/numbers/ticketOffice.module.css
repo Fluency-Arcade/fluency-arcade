@@ -411,9 +411,15 @@
   flex-direction: column;
   gap: calc(6px * var(--s));
   align-items: flex-start;
+  max-width: calc(108 * var(--art));
+}
 
-  /* As far as the scene's right edge, less 4 art pixels (#880). */
+/* A written round's bubble (#880) reaches as far as the scene's right edge,
+   less 4 art pixels, so its words fit, live or once the round is over; a
+   word too long for it is hyphenated. */
+.spelled {
   max-width: calc(100cqw - 100 * var(--art));
+  hyphens: auto;
 }
 
 .say {
@@ -926,31 +932,31 @@ button.say:hover:not([aria-disabled="true"]) {
   }
 
   /* The narrow platform has no room for a long prompt on one line (#878):
-     the words, and once the round is over what they said, span the scene
-     from 4 art pixels in on either side (#880). */
-  .bubble .words {
-    width: calc(100cqw - 8 * var(--art));
-    max-width: none;
-    margin-inline-start: calc(-92 * var(--art));
-  }
-
-  /* Over SLOWER the line wraps onto two, kept two high whatever it says, so
-     REPLAY and the patience never move. */
+     it wraps within the bubble, at least two lines high, growing upwards,
+     so REPLAY and the patience never move. */
   .written {
-    position: static;
-    height: calc(2lh + 8px * var(--s) + 8px);
+    min-height: calc(2lh + 8px * var(--s) + 8px);
   }
 
-  /* A short phone scene has no room over SLOWER: the line sits left of the
-     bubble instead, over the kiosk, from 4 art pixels in, level with the
-     bubble's foot (#880). */
+  /* A tall phone's bigger art pixels leave the bubble narrow: a written
+     round's words shrink with it, so the longest still fits (#880). */
+  .spelled .words {
+    font-size: min(
+      calc(18px * var(--s)),
+      calc((100cqw - 100 * var(--art)) / 8)
+    );
+  }
+
+  /* A short phone scene has no room over SLOWER (#880): the line hangs under
+     the patience instead, as wide as the bubble, wrapping downwards, REPLAY
+     and the patience still where they always are. */
   @container (height < 330px) {
-    .bubble .written {
+    .written {
       position: absolute;
-      inset: auto calc(100% + 8px * var(--s)) 0 auto;
-      width: calc(92 * var(--art) - 8px * var(--s));
-      height: auto;
-      margin: 0;
+      inset: calc(100% + 6px * var(--s)) 0 auto;
+      width: auto;
+      max-width: none;
+      min-height: 0;
     }
   }
 
