@@ -23,26 +23,43 @@
 
 /* Top-aligned, the meaning's first line centred on the word's: the static
    shell doesn't have the pack's words font, so baselines would move on load. */
+
+/* One row beside each other on a desktop: a long word wraps in its own
+   room rather than pushing the label tag onto a line of its own. */
 .head {
   display: flex;
-  flex-wrap: wrap;
   gap: 4px 14px;
   align-items: flex-start;
 }
 
+/* The streamed texts that can wrap (the word with its reading, a game's
+   name and its count) take two lines of room at every width, as the
+   meaning does, so the skeleton's blocks match them whatever their length;
+   a long one wraps anywhere rather than being cut off. */
 .word {
+  --word-size: calc(28px * var(--s));
+
+  min-width: 0;
+  min-height: calc(2 * 1.1 * var(--word-size));
   margin: 0;
   font-family: var(--font-words);
-  font-size: calc(28px * var(--s));
+  font-size: var(--word-size);
   font-weight: 400;
   line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+/* A long target (a grammar item's forms) a size smaller, so it fits the
+   same two lines on a phone. */
+.wordLong {
+  font-size: calc(0.75 * var(--word-size));
 }
 
 /* Two lines high however long the meaning: the skeleton can't know whether it wraps. */
 .meaning {
   display: -webkit-box;
   flex: 1;
-  min-width: 0;
+  min-width: 35%;
   min-height: calc(2 * 1.3em);
   margin-top: calc((28px * 1.1 - 17px * 1.3) * var(--s) / 2);
   overflow: hidden;
@@ -243,17 +260,21 @@
 }
 
 .way {
+  min-height: calc(2 * 1.2em);
   font-family: var(--font-words);
   font-size: calc(17px * var(--s));
   line-height: 1.2;
+  overflow-wrap: anywhere;
 }
 
 .count,
 .countWeak {
+  min-height: calc(2 * 1.2em);
   font-family: var(--font-words);
   font-size: calc(14px * var(--s));
   line-height: 1.2;
   color: var(--muted);
+  overflow-wrap: anywhere;
 }
 
 .countWeak {
@@ -450,16 +471,29 @@
   background-clip: content-box;
 }
 
-.wordBlock,
 .scoreBlock,
-.nameBlock,
-.countBlock,
 .typicalBlock {
   display: block;
   background: var(--track);
 }
 
+/* Their boxes are their texts' two lines; the block covers the first. */
+.wordBlock,
+.nameBlock,
+.countBlock {
+  display: block;
+  background: linear-gradient(var(--track), var(--track)) top / 100%
+    var(--first-line) no-repeat;
+}
+
+.nameBlock,
+.countBlock {
+  --first-line: 1.2em;
+}
+
 .wordBlock {
+  --first-line: 1.1em;
+
   width: min(200px, 40%);
   color: transparent;
 }
@@ -501,17 +535,32 @@
 
 .nameBlock {
   width: 80%;
-  height: 1.2em;
 }
 
 .countBlock {
   width: 50%;
-  height: 1.2em;
 }
 
 .typicalBlock {
   width: 3em;
   height: 1.2em;
+}
+
+/* ---------- Phone and narrow tablet: the word over its meaning and tag ---------- */
+
+@media (width < 800px) {
+  .head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .meaning {
+    margin-top: 0;
+  }
+
+  .tagBlock {
+    margin-left: 0;
+  }
 }
 
 /* ---------- Phone ---------- */
@@ -526,13 +575,8 @@
     overflow: hidden;
   }
 
-  .head {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
   .word {
-    font-size: 24px;
+    --word-size: 24px;
   }
 
   .score {
@@ -545,12 +589,7 @@
   }
 
   .meaning {
-    margin-top: 0;
     font-size: 15px;
-  }
-
-  .tagBlock {
-    margin-left: 0;
   }
 
   .controls {
