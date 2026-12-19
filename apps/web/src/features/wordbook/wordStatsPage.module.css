@@ -350,9 +350,11 @@
   translate: 0 -50%;
 }
 
+/* The lines and their ✕ sit half a marker in from the lanes' ends, so the
+   newest slot's marker never reaches the lane names. */
 .series {
   position: absolute;
-  inset: 0;
+  inset: 0 8px;
 }
 
 .line {
@@ -387,9 +389,9 @@
 
 .misses {
   position: absolute;
-  right: 0;
+  right: 8px;
   bottom: 0;
-  left: 0;
+  left: 8px;
   height: 14px;
 }
 
@@ -578,5 +580,10 @@
   .game .mini {
     grid-row: 2;
     grid-column: 1 / -1;
+  }
+
+  /* A slot is about 30px wide at 30 DAYS: its ✕ keep apart from the next slot's. */
+  .slotMisses {
+    gap: 1px;
   }
 }
