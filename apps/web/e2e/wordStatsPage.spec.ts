@@ -125,3 +125,22 @@ test("a word never answered is not found", async ({ page }) => {
 
   await expect(page.getByText(en.notFound.body)).toBeVisible();
 });
+
+test("BACK returns to the Wordbook list MORE was pressed in", async ({
+  page,
+}) => {
+  // Written as the Wordbook writes its own URL.
+  const search = `/wordbook?${new URLSearchParams({ q: WORD.target }).toString()}`;
+
+  await page.goto(search);
+  await expectHydrated(wordRow(page, WORD.target));
+  await wordRow(page, WORD.target).click();
+  await page.getByRole("link", { name: en.wordStats.moreAria }).click();
+  // The range keeps the list too.
+  await page.getByRole("link", { name: en.wordStats.ranges["7d"] }).click();
+  await expect(page).toHaveURL(/\?range=7d&list=/);
+
+  await page.getByRole("link", { name: en.wordStats.backAria }).click();
+
+  await expect(page).toHaveURL(search);
+});

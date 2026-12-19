@@ -8,6 +8,7 @@ import {
 } from "@playwright/test";
 
 import { test as guest } from "./fixtures/guest";
+import { right, seedHistory, WORDS } from "./fixtures/history";
 import { test as signedIn } from "./fixtures/signedIn";
 import { t } from "./fixtures/text";
 
@@ -260,5 +261,36 @@ signedIn(
     ).toBeVisible();
     await expect(shown(en.daily.learn.startQuiz)).toBeVisible();
     await shell.context().close();
+  },
+);
+
+signedIn(
+  "Word stats: the range switch and the charts don't move, with one game or two",
+  async ({ page, browser, signedIn: player }) => {
+    const [two, one] = [WORDS[30], WORDS[31]];
+
+    await seedHistory(player.id, [
+      { daysAgo: 2, rounds: [right(two), right(one)] },
+      {
+        daysAgo: 1,
+        minigameId: "matching-pairs",
+        rounds: [{ ...right(two), promptKind: "matchToTarget" as const }],
+      },
+    ]);
+
+    for (const word of [two, one]) {
+      const url = `/wordbook/words/${encodeURIComponent(word.id)}`;
+
+      await page.goto(url);
+      await expect(
+        page.getByRole("heading", { name: word.target }),
+      ).toBeVisible();
+
+      await expectNoShift(page, browser, url, [
+        page.getByRole("navigation", { name: en.wordStats.rangeLabel }),
+        // The TYPICAL SPEED chart, under the head and the chip row.
+        page.getByRole("img").first(),
+      ]);
+    }
   },
 );
