@@ -401,7 +401,7 @@
   color: var(--wrong-ink);
 }
 
-/* The games' colours (round 72 v2), in the page's order of games. */
+/* The games' colours (round 72 v2's four, then two more), in the page's order of games. */
 .look0 {
   --game: var(--player-ink);
 }
@@ -416,6 +416,14 @@
 
 .look3 {
   --game: #2f6fd6;
+}
+
+.look4 {
+  --game: #c2357f;
+}
+
+.look5 {
+  --game: #7a5a2b;
 }
 
 /* ---------- Skeleton: flat blocks at the loaded page's sizes ---------- */
