@@ -8,6 +8,7 @@ import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
 import { ChevronIcon } from "../../components/icons/ChevronIcon";
+import { Bar } from "../../components/Skeleton";
 import { LockIcon } from "../story/StoryGlyphs";
 import { CardSettings } from "./CardSettings";
 import { LockedCard } from "./LockedCard";
@@ -30,6 +31,7 @@ export function ArcadeCard({
   cover,
   best,
   lock,
+  skeleton = false,
 }: {
   game: ArcadeGame;
   head: ReactNode;
@@ -40,6 +42,8 @@ export function ArcadeCard({
   best: ReactNode;
   /** The scene that unlocks it; undefined once it is open, and in the page's fallback. */
   lock?: UnlockScene;
+  /** In the page's fallback: PLAY's place is a block, as the card may turn out locked. */
+  skeleton?: boolean;
 }) {
   const t = useTranslations();
   const { off, language } = useArcadeVoice();
@@ -67,8 +71,14 @@ export function ArcadeCard({
           <>
             {best}
             <span className={a.play}>
-              {t("arcadePage.play")}
-              <ChevronIcon className={a.chevron} />
+              {skeleton ? (
+                <Bar width={5} dim />
+              ) : (
+                <>
+                  {t("arcadePage.play")}
+                  <ChevronIcon className={a.chevron} />
+                </>
+              )}
             </span>
           </>
         )}

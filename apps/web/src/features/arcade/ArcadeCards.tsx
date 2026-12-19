@@ -85,7 +85,9 @@ export async function ArcadeCards({
           <span className={a.key} aria-hidden="true">
             {i + 1}
           </span>
-          <span className={`${a.art} ${ARCADE_ART[game]}`} />
+          <span
+            className={`${a.art} ${locks === undefined ? a.artSkeleton : ARCADE_ART[game]}`}
+          />
           <span className={a.name}>{name(game)}</span>
         </>
       }
@@ -93,6 +95,7 @@ export async function ArcadeCards({
       cover={cover(game)}
       best={best(game)}
       lock={locks?.[game]}
+      skeleton={locks === undefined}
     />
   ));
   const nav = { className: a.cards, "aria-label": t("arcadePage.listLabel") };

@@ -95,6 +95,12 @@
   background-position: 100% 0;
 }
 
+/* The art's place in the page's fallback, a flat block like the skeleton's (#793). */
+.artSkeleton {
+  background: var(--line);
+  opacity: 0.35;
+}
+
 .name {
   margin-top: calc(6px * var(--s));
   font-size: calc(18px * var(--s));
