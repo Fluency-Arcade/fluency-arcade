@@ -1,9 +1,12 @@
+import {
+  type MissedSet,
+  studyMissedHref,
+} from "@fluency-arcade/core/features/study/missedLink";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 import { BookIcon } from "../../components/icons/BookIcon";
 import { buttonClass } from "../../components/ui/Button";
-import { type MissedSet, studyMissedHref } from "./missedLink";
 
 import styles from "./studyMissed.module.css";
 
