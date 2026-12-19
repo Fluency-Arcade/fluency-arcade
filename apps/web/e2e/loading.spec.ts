@@ -266,9 +266,13 @@ signedIn(
 );
 
 signedIn(
-  "Word stats: the range switch and the charts don't move, with one game or two, and at 320px with hundreds of answers",
+  "Word stats: the range switch and the charts don't move, with one game or two, hundreds of answers or the longest meaning",
   async ({ page, browser, signedIn: player }) => {
     const [two, one, many] = [WORDS[30], WORDS[31], WORDS[32]];
+    // The pack's longest meaning, which wraps beside or under the word.
+    const [long] = WORDS.filter((w) => ![two, one, many].includes(w)).sort(
+      (a, b) => (b.base[0]?.length ?? 0) - (a.base[0]?.length ?? 0),
+    );
 
     await seedHistory(player.id, [
       { daysAgo: 2, rounds: [right(two), right(one)] },
@@ -279,12 +283,15 @@ signedIn(
       },
       // "120 OF 120 RIGHT · LAST SEEN YESTERDAY" is wider than a 320px phone.
       { daysAgo: 1, rounds: Array.from({ length: 120 }, () => right(many)) },
+      { daysAgo: 1, rounds: [right(long)] },
     ]);
 
     for (const [word, width] of [
       [two, null],
       [one, null],
       [many, 320],
+      [long, 320],
+      [long, 600],
     ] as const) {
       const url = `/wordbook/words/${encodeURIComponent(word.id)}`;
 

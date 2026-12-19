@@ -712,6 +712,13 @@ signedIn(
         .getByRole("listitem"),
     ).toHaveCount(6);
     expect(await scrollsSideways(page)).toBe(false);
+
+    // The row's scrollbar, where one is drawn, leaves the chips and their shadows whole.
+    const row = page.getByRole("list", { name: en.wordStats.gamesLabel });
+    const room = await row.evaluate((e) => e.clientHeight);
+    const chip = await row.getByRole("listitem").first().boundingBox();
+
+    expect(room).toBeGreaterThanOrEqual((chip?.height ?? Infinity) + 3);
   },
 );
 
