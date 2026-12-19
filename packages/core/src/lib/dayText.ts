@@ -1,15 +1,15 @@
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /**
- * Whole days between a date and today, by the player's local calendar.
+ * Whole days between a date and the day of `now`, by the player's local calendar.
  * Hand-written: the platform has no calendar-day difference until Temporal
  * ships in every browser, and plain ms / DAY_MS miscounts across midnight.
  */
-function daysSince(d: Date): number {
+function daysSince(d: Date, now = new Date()): number {
   const day = (x: Date) =>
     new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
 
-  return Math.max(0, Math.round((day(new Date()) - day(d)) / DAY_MS));
+  return Math.max(0, Math.round((day(now) - day(d)) / DAY_MS));
 }
 
 /** The day words' interface text: an app's translator (next-intl's on the web, use-intl's in the mobile app), which reads these keys. */
@@ -46,10 +46,17 @@ export function dateText(d: Date, lang: string, t: DayCopy): string {
 
 /**
  * TODAY, or the day before the short month ("21 NOV") whatever the interface
- * language `lang` puts first: the Wordbook card's dates read day first.
+ * language `lang` puts first: the Wordbook card's dates read day first. A
+ * server page passes `now`, the time its data was read, as Next.js won't
+ * prerender a fresh clock.
  */
-export function dayDateText(d: Date, lang: string, t: DayCopy): string {
-  if (daysSince(d) === 0) {
+export function dayDateText(
+  d: Date,
+  lang: string,
+  t: DayCopy,
+  now?: Date,
+): string {
+  if (daysSince(d, now) === 0) {
     return t("days.today");
   }
 

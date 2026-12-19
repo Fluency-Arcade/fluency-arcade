@@ -384,6 +384,9 @@ export const WORDBOOK = {
   /** The answer times at the bottom and top of a BY GAME dot chart; quicker and slower answers sit at its edges. */
   chartFastMs: 1_000,
   chartSlowMs: 4_000,
+  /** The word stats page's speed lanes: FAST under the first, SLOW over the second, OK between. */
+  laneOkFromMs: 2_000,
+  laneSlowOverMs: 3_000,
   /** An opened row's recall chance under this shows in red. */
   recallLowUnder: 0.6,
   /** Points of right rate a BY GAME row sits below the best row to trip the player up. */

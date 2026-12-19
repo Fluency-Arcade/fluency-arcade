@@ -19,7 +19,7 @@ const GUIDES_MS = [2000, 3000];
 /**
  * BY GAME: one row per game and direction with its count, a dot chart of its
  * latest answers (a right answer's dot as high as its time, misses as ✕ along
- * the top) and its typical speed, then the chart's key.
+ * the top) and its typical speed; the card's footer holds the key (`ByGameKey`).
  */
 export function ByGame({
   pack,
@@ -35,66 +35,72 @@ export function ByGame({
   const shown = times.length;
 
   return (
-    <>
-      <section className={c.byGame}>
-        <h3 className={c.byGameHead}>
-          <span>{t("wordbook.card.byGame")}</span>
-          {shown > 0 && (
-            <span className={c.span} aria-hidden="true">
-              <span>{dayDateText(new Date(Math.min(...times)), lang, t)}</span>
-              <span>{t("wordbook.card.lastAnswers", { n: shown })}</span>
-              <span>{dayDateText(new Date(Math.max(...times)), lang, t)}</span>
-            </span>
-          )}
-          <span className={c.typicalHead} aria-hidden="true">
-            {t("wordbook.card.typical")}
+    <section className={c.byGame}>
+      <h3 className={c.byGameHead}>
+        <span>{t("wordbook.card.byGame")}</span>
+        {shown > 0 && (
+          <span className={c.span} aria-hidden="true">
+            <span>{dayDateText(new Date(Math.min(...times)), lang, t)}</span>
+            <span>{t("wordbook.card.lastAnswers", { n: shown })}</span>
+            <span>{dayDateText(new Date(Math.max(...times)), lang, t)}</span>
           </span>
-        </h3>
-        <ul className={c.games}>
-          {games.map((g) => (
-            <li
-              key={`${g.minigame}:${g.direction ?? ""}`}
-              className={`${c.game} ${g.weak ? c.weak : ""}`}
-            >
-              <span className={c.gameName}>
-                <span className={c.way}>{gameWayText(t, pack.meta, g)}</span>
-                <span className={c.count}>
-                  {t(
-                    g.weak
-                      ? "wordbook.card.gameCountWeak"
-                      : "wordbook.card.gameCount",
-                    { right: g.right, total: g.total },
-                  )}
-                </span>
+        )}
+        <span className={c.typicalHead} aria-hidden="true">
+          {t("wordbook.card.typical")}
+        </span>
+      </h3>
+      <ul className={c.games}>
+        {games.map((g) => (
+          <li
+            key={`${g.minigame}:${g.direction ?? ""}`}
+            className={`${c.game} ${g.weak ? c.weak : ""}`}
+          >
+            <span className={c.gameName}>
+              <span className={c.way}>{gameWayText(t, pack.meta, g)}</span>
+              <span className={c.count}>
+                {t(
+                  g.weak
+                    ? "wordbook.card.gameCountWeak"
+                    : "wordbook.card.gameCount",
+                  { right: g.right, total: g.total },
+                )}
               </span>
-              <DotChart strip={g.strip} />
-              <span className={c.typical}>
-                <span className={c.typicalValue}>
-                  {secondsText(typicalMs(g.strip), t)}
-                </span>
-                <span className={c.typicalLabel}>
-                  {t("wordbook.card.typical")}
-                </span>
+            </span>
+            <DotChart strip={g.strip} />
+            <span className={c.typical}>
+              <span className={c.typicalValue}>
+                {secondsText(typicalMs(g.strip), t)}
               </span>
-            </li>
-          ))}
-        </ul>
-      </section>
-      <p className={c.key}>
-        <span className={c.keyItem}>
-          <span className={`${c.swatch} ${c.swatchRight}`} />
-          {t("wordbook.card.keyRight")}
-        </span>
-        <span className={c.keyItem}>
-          <span className={`${c.swatch} ${c.swatchWrong}`} />
-          {t("wordbook.outcomes.wrong")}
-        </span>
-        <span className={c.keyItem}>
-          <span className={`${c.swatch} ${c.swatchSlow}`} />
-          {t("wordbook.outcomes.timeout")}
-        </span>
-      </p>
-    </>
+              <span className={c.typicalLabel}>
+                {t("wordbook.card.typical")}
+              </span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** The BY GAME dot charts' key. */
+export function ByGameKey() {
+  const t = useTranslations();
+
+  return (
+    <p className={c.key}>
+      <span className={c.keyItem}>
+        <span className={`${c.swatch} ${c.swatchRight}`} />
+        {t("wordbook.card.keyRight")}
+      </span>
+      <span className={c.keyItem}>
+        <span className={`${c.swatch} ${c.swatchWrong}`} />
+        {t("wordbook.outcomes.wrong")}
+      </span>
+      <span className={c.keyItem}>
+        <span className={`${c.swatch} ${c.swatchSlow}`} />
+        {t("wordbook.outcomes.timeout")}
+      </span>
+    </p>
   );
 }
 
@@ -167,5 +173,7 @@ function DotChart({ strip }: { strip: HistorySquare[] }) {
 
 /** A right answer: a round pixel dot (its ink edge; the fill sits inside). */
 const DOT = "M1 0h3v1h1v3h-1v1h-3v-1h-1v-3h1z";
-const CROSS =
+
+/** A miss: a pixel ✕, here and on the word stats page. */
+export const CROSS =
   "M0 0h1v1h-1zM4 0h1v1h-1zM1 1h1v1h-1zM3 1h1v1h-1zM2 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM0 4h1v1h-1zM4 4h1v1h-1z";

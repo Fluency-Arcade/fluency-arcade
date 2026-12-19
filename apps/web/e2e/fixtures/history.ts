@@ -3,6 +3,8 @@ import { randomUUID } from "node:crypto";
 import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
 import type { PromptKind, Reason } from "@fluency-arcade/core/game/types";
 import gaps from "@fluency-arcade/core/packs/es-en/gaps.json";
+import grammar from "@fluency-arcade/core/packs/es-en/grammar.json";
+import phrases from "@fluency-arcade/core/packs/es-en/phrases.json";
 import words from "@fluency-arcade/core/packs/es-en/words.json";
 
 import { totalsByItem } from "../../src/features/wordbook/itemTotals";
@@ -61,11 +63,98 @@ export const wrongGap = (): Round => ({
   answerMs: 2500,
 });
 
+/** Gap Guard: a right answer to a gap sentence testing `itemId` (a grammar item or a word). */
+export const rightGap = (itemId: string): Round => {
+  const gap =
+    gaps.find((g) => g.tests === itemId && !("retired" in g && g.retired)) ??
+    GAP;
+
+  return {
+    itemId: gap.tests,
+    promptId: gap.id,
+    promptKind: "gap",
+    outcome: "correct",
+    given: gap.answer,
+    answerMs: 2000,
+  };
+};
+
+/** PACK's item with the longest target of all its words, phrases and grammar. */
+export const LONGEST = [...words, ...phrases, ...grammar]
+  .filter((item) => !("retired" in item && item.retired))
+  .map(({ id, kind, target }) => ({ id, kind, target }))
+  .sort((a, b) => b.target.length - a.target.length)[0];
+
+/**
+ * LONGEST answered in two games, right each time: Gap Guard and Sentence
+ * building for a grammar item (asked through its gap sentences), Word
+ * Strike both ways for a word or phrase.
+ */
+export function longestTwoGames(daysAgo = 1): SeedDuel[] {
+  if (LONGEST.kind === "grammar") {
+    return [
+      { daysAgo, minigameId: "gap-guard", rounds: [rightGap(LONGEST.id)] },
+      {
+        daysAgo,
+        minigameId: "sentence-building",
+        rounds: [rightGap(LONGEST.id)],
+      },
+    ];
+  }
+
+  const round = (promptKind: "toTarget" | "toBase"): Round => ({
+    itemId: LONGEST.id,
+    promptId: LONGEST.id,
+    promptKind,
+    outcome: "correct",
+    given: null,
+    answerMs: 2000,
+  });
+
+  return [
+    { daysAgo, rounds: [round("toTarget")] },
+    { daysAgo, direction: "toBase", rounds: [round("toBase")] },
+  ];
+}
+
 export type SeedDuel = {
   daysAgo: number;
   rounds: Round[];
   minigameId?: MinigameId;
+  /** Word Strike's direction (toTarget when left out); other minigames keep none. */
+  direction?: "toTarget" | "toBase";
 };
+
+/**
+ * A word's duels in all six games and directions a word can be answered in,
+ * a right answer in each, from `daysAgo` days back: the most a word stats
+ * page shows.
+ */
+export const sixWays = (
+  word: (typeof WORDS)[number],
+  daysAgo = 1,
+): SeedDuel[] => [
+  { daysAgo, rounds: [right(word)] },
+  {
+    daysAgo,
+    direction: "toBase",
+    rounds: [
+      { ...right(word), promptKind: "toBase", given: word.base[0] ?? null },
+    ],
+  },
+  { daysAgo, minigameId: "multiple-choice", rounds: [right(word)] },
+  {
+    daysAgo,
+    minigameId: "matching-pairs",
+    rounds: [{ ...right(word), promptKind: "matchToTarget" }],
+  },
+  {
+    daysAgo,
+    minigameId: "typing-race",
+    rounds: [{ ...right(word), promptKind: "typing" }],
+  },
+  { daysAgo, minigameId: "listening", rounds: [right(word)] },
+];
 
 /** Stores the duels, oldest first, with their rounds and the item stats they add up to. */
 export async function seedHistory(userId: string, duels: SeedDuel[]) {
@@ -94,7 +183,8 @@ export async function seedHistory(userId: string, duels: SeedDuel[]) {
         userId,
         packId: PACK,
         minigameId,
-        direction: minigameId === "word-strike" ? "toTarget" : null,
+        direction:
+          minigameId === "word-strike" ? (d.direction ?? "toTarget") : null,
         score: 0,
         stageReached: 1,
         rounds: d.rounds.length,

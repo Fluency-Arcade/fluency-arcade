@@ -9,13 +9,14 @@ import { TopBar } from "../../components/TopBar";
 
 import n from "../../components/nav.module.css";
 
-/** A screen under the shared top bar: the ARCADE page, study mode (the hub's Study card), story mode's scene list, the Wordbook and its Progress page, the account page, or a legal page (Credits among them). */
+/** A screen under the shared top bar: the ARCADE page, study mode (the hub's Study card), story mode's scene list, the Wordbook with its Progress page and word stats pages, the account page, or a legal page (Credits among them). */
 export type BarScreen =
   | "arcade"
   | "study"
   | "story"
   | "wordbook"
   | "progress"
+  | "wordStats"
   | "account"
   | "privacy"
   | "terms"
@@ -29,6 +30,7 @@ function screens(t: Translator) {
     story: { name: t("story.title"), strip: n.areaStory },
     wordbook: { name: t("wordbook.title"), strip: n.areaStudy },
     progress: { name: t("progressPage.title"), strip: n.areaStudy },
+    wordStats: { name: t("wordStats.title"), strip: n.areaStudy },
     account: {
       name: t("account.page.title"),
       strip: `${n.areaLegal} ${n.areaTitleInline}`,
@@ -63,31 +65,42 @@ function screens(t: Translator) {
 export async function AreaBar({
   screen,
   scene,
+  back: backTo,
   account,
 }: {
   screen: BarScreen;
   /** Opened from a story mode scene (#594): where BACK goes (null while a scene page's fallback waits), and on the scene's own pages its name, in story mode's strip. */
   scene?: { name?: string; back: string | null };
+  /** Where BACK goes when it isn't the screen's own place: a word stats page's Wordbook list. */
+  back?: string;
   /** The `AccountCorner`; undefined in a page's fallback, before the account is read; null on a page that reads no account. */
   account?: ReactNode;
 }) {
   const t = await getTranslations();
   const shown = screens(t)[screen];
   const { name, strip } = scene?.name ? { ...shown, name: scene.name } : shown;
-  const back = scene ? scene.back : screen === "progress" ? "/wordbook" : "/";
+  const inWordbook = screen === "progress" || screen === "wordStats";
+  const back = scene
+    ? scene.back
+    : (backTo ?? (inWordbook ? "/wordbook" : "/"));
+  // A word stats page's BACK names the Wordbook it goes back to.
+  const backLabel =
+    screen === "wordStats"
+      ? { text: t("wordbook.title"), aria: t("wordStats.backAria") }
+      : { text: t("nav.back"), aria: t("nav.backAria") };
 
   return (
     <TopBar
       lead={
         back === null ? (
           <span className={n.back} aria-hidden="true">
-            &lt;<span className={n.backLabel}> {t("nav.back")}</span>
+            &lt;<span className={n.backLabel}> {backLabel.text}</span>
           </span>
         ) : (
           <>
             <EscapeBack href={back} />
-            <Link href={back} className={n.back} aria-label={t("nav.backAria")}>
-              &lt;<span className={n.backLabel}> {t("nav.back")}</span>
+            <Link href={back} className={n.back} aria-label={backLabel.aria}>
+              &lt;<span className={n.backLabel}> {backLabel.text}</span>
             </Link>
           </>
         )

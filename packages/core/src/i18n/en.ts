@@ -1,4 +1,5 @@
 import type { Label } from "../features/wordbook/itemLabel.ts";
+import type { Lane, SpeedRange } from "../features/wordbook/speedLanes.ts";
 import type { MinigameId } from "../game/minigames/shared/ids.ts";
 import type { Reason } from "../game/types.ts";
 
@@ -1224,6 +1225,43 @@ export const en = {
     emptyBody:
       "Play a game and the words you answer show up here: the ones to practise, and the ones you know best.",
     play: "PLAY",
+  },
+  /** A word stats page (#647): one Wordbook item's speed in each game over a time range, opened from MORE › on its opened row. */
+  wordStats: {
+    pageTitle: "Word stats",
+    title: "WORD STATS",
+    backAria: "Back to the Wordbook",
+    /** The opened row's link to the page. */
+    more: "MORE",
+    moreAria: "More stats for this word",
+    /** The item's all-time counts, then its last answer's day ("TODAY", "20 NOV"): one line on a desktop, two on a phone. */
+    score: "{right} OF {total} RIGHT",
+    scoreDot: " · ",
+    lastSeen: "LAST SEEN {day}",
+    rangeLabel: "Time range",
+    ranges: {
+      "7d": "7 DAYS",
+      "30d": "30 DAYS",
+      all: "ALL TIME",
+    } satisfies Record<SpeedRange, string>,
+    /** The compare chips, and what screen readers hear after a chip's game, by whether it is on the chart. */
+    gamesLabel: "Games on the chart",
+    chipOn: ", on the chart",
+    chipOff: ", off the chart",
+    typicalSpeed: "TYPICAL SPEED",
+    lanes: { fast: "FAST", ok: "OK", slow: "SLOW" } satisfies Record<
+      Lane,
+      string
+    >,
+    /** A chart's name for screen readers: {points} lists each time slot's typical speed and lane, oldest first. */
+    chartAria: "{game}, typical speed from {from} to today: {points}",
+    chartEmpty: "{game}, no right answers from {from} to today",
+    point: "{time} {lane}",
+    /** A game's chart's misses in the range, read after its speeds. */
+    chartMissed: "{label}; {n} missed",
+    keySlower: "higher is slower",
+    keyMissed: "missed",
+    loading: "LOADING…",
   },
   /** The Progress page (#596): one pack's charts over a window, opened from the Wordbook's PROGRESS. */
   progressPage: {

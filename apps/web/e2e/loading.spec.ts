@@ -8,6 +8,15 @@ import {
 } from "@playwright/test";
 
 import { test as guest } from "./fixtures/guest";
+import {
+  LONGEST,
+  longestTwoGames,
+  right,
+  seedHistory,
+  sixWays,
+  WORDS,
+  wrong,
+} from "./fixtures/history";
 import { test as signedIn } from "./fixtures/signedIn";
 import { t } from "./fixtures/text";
 
@@ -39,7 +48,8 @@ async function staticShell(
     baseURL,
   } = guest.info().project.use;
   const context = await browser.newContext({
-    viewport,
+    // The page's own size, when a test narrows it.
+    viewport: page.viewportSize() ?? viewport,
     userAgent,
     deviceScaleFactor,
     isMobile,
@@ -63,8 +73,8 @@ async function staticShell(
   return shell;
 }
 
-/** The skeleton's element in `classes`: those of a loaded element that the skeleton uses too. */
-async function skeletonPart(shell: Page, classes: string) {
+/** The skeleton's `nth` element in `classes`: those of a loaded element that the skeleton uses too. */
+async function skeletonPart(shell: Page, classes: string, nth = 0) {
   const selector = await shell.evaluate((list) => {
     const used = new Set(
       [...document.querySelectorAll("[inert] *")].flatMap((el) => [
@@ -81,43 +91,63 @@ async function skeletonPart(shell: Page, classes: string) {
 
   expect(selector, `the skeleton has no part in "${classes}"`).not.toBe("");
 
-  return shell.locator(`[inert] ${selector}`).first();
+  return shell.locator(`[inert] ${selector}`).nth(nth);
 }
+
+type Side = "x" | "y" | "width" | "height";
+
+/**
+ * A loaded part to find in the skeleton: its `nth` part with the same
+ * classes, compared on `sides` (by default where it sits and how wide).
+ */
+type Part = { at: Locator; nth?: number; sides?: readonly Side[] };
 
 /**
  * Each of `frames` on the loaded page sits where its part sits in the
- * skeleton, as wide, to within a pixel. Heights are left out: a part may
- * grow downwards once its words arrive without moving anything above it.
+ * skeleton, as wide, to within a pixel. Heights are left out unless a
+ * part asks for them: a part may grow downwards once its words arrive
+ * without moving anything above it.
  */
 async function expectNoShift(
   page: Page,
   browser: Browser,
   url: string,
-  frames: Locator[],
+  frames: (Locator | Part)[],
 ) {
   const loaded = [];
 
   for (const frame of frames) {
-    await expect(frame).toBeVisible();
+    const {
+      at,
+      nth = 0,
+      sides = ["x", "y", "width"],
+    } = "at" in frame ? frame : { at: frame };
+
+    await expect(at).toBeVisible();
     loaded.push({
-      box: await frame.boundingBox(),
-      classes: (await frame.getAttribute("class")) ?? "",
+      box: await at.boundingBox(),
+      classes: (await at.getAttribute("class")) ?? "",
+      nth,
+      sides,
     });
   }
 
   const shell = await staticShell(page, browser, url);
 
-  for (const { box, classes } of loaded) {
-    const part = await skeletonPart(shell, classes);
+  for (const { box, classes, nth, sides } of loaded) {
+    const part = await skeletonPart(shell, classes, nth);
     const shown = await part.boundingBox();
 
     expect(box).not.toBeNull();
     expect(shown).not.toBeNull();
 
-    for (const side of ["x", "y", "width"] as const) {
+    for (const side of sides) {
       const moved = Math.abs((shown?.[side] ?? 0) - (box?.[side] ?? 0));
 
-      expect(moved, `${side} of "${classes}"`).toBeLessThanOrEqual(1);
+      expect(
+        moved,
+        `${side} of "${classes}" ${String(nth)}`,
+      ).toBeLessThanOrEqual(1);
     }
   }
 
@@ -262,5 +292,108 @@ signedIn(
     ).toBeVisible();
     await expect(shown(en.daily.learn.startQuiz)).toBeVisible();
     await shell.context().close();
+  },
+);
+
+/**
+ * Every part of a word stats page that streams in, for a word answered in
+ * `rows` games or more (`games` in all): the head's texts on their place
+ * and height (their blocks are narrower), the tag's line, the switch and
+ * chip row, TYPICAL SPEED, the first two BY GAME rows with their names,
+ * counts and charts, and the key under them.
+ */
+function wordStatsParts(page: Page, rows: 1 | 2, games = 0): Part[] {
+  // The streamed card: the skeleton's may still sit hidden in the page.
+  const card = page.locator("article").filter({ visible: true });
+  const text = ["x", "y", "height"] as const;
+  const whole = ["x", "y", "width", "height"] as const;
+  const byGame = card.locator("section").nth(1).getByRole("listitem");
+
+  return [
+    { at: card.locator("h2"), sides: text },
+    // The meaning, then the label tag, whose width is its label's.
+    { at: card.locator("h2 + span"), sides: text },
+    { at: card.locator("h2 ~ span").nth(1), sides: ["y"] },
+    { at: card.locator("p").first(), sides: text },
+    {
+      at: page
+        .getByRole("navigation", { name: en.wordStats.rangeLabel })
+        .locator(".."),
+      sides: whole,
+    },
+    { at: page.getByRole("img").first(), sides: whole },
+    ...Array.from({ length: rows }, (_, nth): Part[] => [
+      { at: byGame.nth(nth), nth, sides: whole },
+      { at: byGame.nth(nth).locator("> span").first(), nth, sides: text },
+      { at: byGame.nth(nth).getByRole("img"), nth, sides: whole },
+    ]).flat(),
+    // The skeleton draws two rows, so the key under them matches a word with two games.
+    ...(games === 2
+      ? [
+          {
+            at: card.locator("p").filter({ hasText: en.wordStats.keySlower }),
+            sides: whole,
+          },
+        ]
+      : []),
+  ];
+}
+
+signedIn(
+  "Word stats: nothing that streams in moves, at a phone's and a desktop's width, for long words, names and counts",
+  async ({ page, browser, signedIn: player }) => {
+    const [two, one, many] = [WORDS[30], WORDS[31], WORDS[32]];
+    // The pack's longest meaning, played in every game, weak in Multiple choice.
+    const [long] = WORDS.filter((w) => ![two, one, many].includes(w)).sort(
+      (a, b) => (b.base[0]?.length ?? 0) - (a.base[0]?.length ?? 0),
+    );
+
+    await seedHistory(player.id, [
+      { daysAgo: 2, rounds: [right(two), right(one)] },
+      {
+        daysAgo: 1,
+        minigameId: "matching-pairs",
+        rounds: [{ ...right(two), promptKind: "matchToTarget" as const }],
+      },
+      // "120 OF 120 RIGHT · LAST SEEN YESTERDAY" is wider than a 320px phone.
+      { daysAgo: 1, rounds: Array.from({ length: 120 }, () => right(many)) },
+      ...sixWays(long),
+      { daysAgo: 1, rounds: [right(long), right(long), right(long)] },
+      {
+        daysAgo: 1,
+        minigameId: "multiple-choice",
+        rounds: [wrong(long), wrong(long), wrong(long)],
+      },
+      // The pack's longest target, of its words, phrases and grammar.
+      ...longestTwoGames(),
+    ]);
+
+    for (const [word, width, rows, games] of [
+      [two, null, 2, 2],
+      [one, null, 1, 1],
+      [many, 320, 1, 1],
+      ...[320, 600, 1280].flatMap((w) => [
+        [long, w, 2, 6] as const,
+        [LONGEST, w, 2, 2] as const,
+      ]),
+    ] as const) {
+      const url = `/wordbook/words/${encodeURIComponent(word.id)}`;
+
+      if (width) {
+        await page.setViewportSize({ width, height: 700 });
+      }
+
+      await page.goto(url);
+      await expect(
+        page.getByRole("heading", { name: word.target }),
+      ).toBeVisible();
+
+      await expectNoShift(
+        page,
+        browser,
+        url,
+        wordStatsParts(page, rows, games),
+      );
+    }
   },
 );

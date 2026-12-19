@@ -9,26 +9,24 @@ import type {
 } from "@fluency-arcade/core/features/wordbook/wordbook";
 import { dayDateText } from "@fluency-arcade/core/lib/dayText";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 
-import { ByGame } from "./ByGame";
+import { ByGame, ByGameKey } from "./ByGame";
+import { LabelTag } from "./LabelTag";
 import { useRevealOpen } from "./useRevealOpen";
 import { clockIcon } from "./WordbookIcons";
+import { listOf, wordStatsPath } from "./wordStatsPageUrl";
 
 import w from "./wordbook.module.css";
 import c from "./wordCard.module.css";
 
-const TAG_CLASS = {
-  due: c.tagDue,
-  learning: c.tagLearning,
-  new: c.tagNew,
-  solid: c.tagSolid,
-} as const;
-
 /**
  * An opened row (round 55, M3 · final): a white card in the row's lavender
  * frame with its label, the chance it is answered right today and when it
- * comes back, four facts, then BY GAME. It opens once the round log's part
+ * comes back, four facts, then BY GAME, and MORE › to its word stats page
+ * in the footer beside the key. It opens once the round log's part
  * (`detail`) has arrived or failed, so it opens at its final height and never
  * grows.
  */
@@ -49,6 +47,8 @@ export function Details({
   const t = useTranslations();
   const lang = useLocale();
   const reveal = useRevealOpen();
+  // MORE › carries the list it was opened from, so the page's BACK returns to it.
+  const search = useSearchParams();
   const ready = detail === "failed" ? null : detail;
 
   // RIGHT, FIRST SEEN and LAST PLAYED are the row's own item stats, so they
@@ -97,6 +97,16 @@ export function Details({
           {ready && ready.games.length > 0 && (
             <ByGame pack={pack} games={ready.games} />
           )}
+          <div className={c.foot}>
+            {ready && ready.games.length > 0 && <ByGameKey />}
+            <Link
+              href={wordStatsPath(entry.itemId, listOf(search.toString()))}
+              className={c.more}
+              aria-label={t("wordStats.moreAria")}
+            >
+              {t("wordStats.more")} <span aria-hidden="true">›</span>
+            </Link>
+          </div>
         </div>
       </div>
     </div>
@@ -119,9 +129,7 @@ function Lead({
 
   return (
     <div className={c.lead}>
-      <span className={`${c.tag} ${TAG_CLASS[entry.label.label]}`}>
-        {t(`wordbook.labels.${entry.label.label}`)}
-      </span>
+      <LabelTag label={entry.label.label} />
       <span className={c.howWell}>{t("wordbook.card.howWell")}</span>
       <span className={`${c.hero} ${low ? c.low : ""}`}>
         {recall === null

@@ -9,6 +9,7 @@ import { setChip } from "./fixtures/chips";
 import { gameOver, hearts } from "./fixtures/duel";
 import { fakeSpeech, PACK as PRACTICE_PACK } from "./fixtures/guest";
 import { lastSaid } from "./fixtures/heard";
+import { seedHistory, sixWays, WORDS } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
 import { choosePractice, seedPractice } from "./fixtures/practice";
 import { test as signedIn } from "./fixtures/signedIn";
@@ -696,6 +697,39 @@ test("no screen scrolls sideways", async ({ page }) => {
   await startNumbers(page);
   expect(await scrollsSideways(page)).toBe(false);
 });
+
+// Six compare chips are wider than a phone or a desktop card: only their row scrolls.
+signedIn(
+  "a word stats page with six games doesn't scroll sideways",
+  async ({ page, signedIn: player }) => {
+    const word = WORDS[33];
+
+    await page.context().addCookies([
+      {
+        name: PACK_COOKIE,
+        value: PRACTICE_PACK,
+        domain: "localhost",
+        path: "/",
+      },
+    ]);
+    await seedHistory(player.id, sixWays(word));
+    await page.goto(`/wordbook/words/${encodeURIComponent(word.id)}`);
+
+    await expect(
+      page
+        .getByRole("list", { name: en.wordStats.gamesLabel })
+        .getByRole("listitem"),
+    ).toHaveCount(6);
+    expect(await scrollsSideways(page)).toBe(false);
+
+    // The row's scrollbar, where one is drawn, leaves the chips and their shadows whole.
+    const row = page.getByRole("list", { name: en.wordStats.gamesLabel });
+    const room = await row.evaluate((e) => e.clientHeight);
+    const chip = await row.getByRole("listitem").first().boundingBox();
+
+    expect(room).toBeGreaterThanOrEqual((chip?.height ?? Infinity) + 3);
+  },
+);
 
 // Which phrases today holds depends on the date, so the pack's longest is put in the first row.
 signedIn(

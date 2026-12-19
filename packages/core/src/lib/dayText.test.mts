@@ -58,4 +58,11 @@ describe("dayDateText", () => {
   it("keeps the interface language's month word", () => {
     assert.equal(dayDateText(new Date(2024, 10, 21, 12), "fr", t), "21 NOV.");
   });
+
+  it("counts TODAY from the moment given, for a page read at that time", () => {
+    const at = new Date(2024, 10, 21, 18);
+
+    assert.equal(dayDateText(new Date(2024, 10, 21, 9), "en", t, at), "TODAY");
+    assert.equal(dayDateText(new Date(2024, 10, 20, 9), "en", t, at), "20 NOV");
+  });
 });
