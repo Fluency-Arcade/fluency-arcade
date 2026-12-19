@@ -15,8 +15,14 @@ import type { WordStatsData } from "./server/data/wordStatsPage";
 
 import s from "./wordStatsPage.module.css";
 
-/** Targets longer than this (a grammar item's forms, "à/de/en/dans/…") are set a size smaller, to fit their two lines. */
-const LONG_TARGET = 30;
+/**
+ * Targets this long or longer (phrases, a grammar item's forms) are set a
+ * size smaller, to fit their two lines. Measured over every pack: the
+ * shortest that wraps to three lines at full size is 30 characters
+ * ("Hable más despacio, por favor." in the 240px column), and none does
+ * at the smaller size; 28 leaves room.
+ */
+const LONG_TARGET = 28;
 
 /** A word stats page's lavender frame and white card, as an opened Wordbook row's, with its head over `children`. */
 export function WordStatsFrame({
@@ -57,7 +63,7 @@ export function WordStatsHead({
       <div className={s.head}>
         <h2
           className={
-            item.target.length > LONG_TARGET
+            item.target.length >= LONG_TARGET
               ? `${s.word} ${s.wordLong}`
               : s.word
           }
