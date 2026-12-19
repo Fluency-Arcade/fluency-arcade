@@ -1,15 +1,84 @@
-# Fluency Arcade
+<p align="center">
+  <a href="https://www.fluencyarcade.com">
+    <img src="apps/web/public/brand/logo-card.png" alt="Fluency Arcade" width="460">
+  </a>
+</p>
 
-Fluency Arcade (the repo is still called word-duel) is a small pixel-art word duel for vocabulary practice. Everything works as a guest; signing in (OAuth) keeps best scores in an account. See ADR 0006.
+<p align="center">
+  <strong>Pixel-art arcade games for practising vocabulary in a new language.</strong>
+</p>
+
+<p align="center">
+  <a href="https://www.fluencyarcade.com"><strong>Play at fluencyarcade.com</strong></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/matthewalton/fluency-arcade/actions/workflows/checks.yml"><img src="https://github.com/matthewalton/fluency-arcade/actions/workflows/checks.yml/badge.svg?branch=main" alt="Checks"></a>
+</p>
+
+## What it is
+
+Fluency Arcade turns vocabulary practice into short arcade runs. You pick a language, then play against the clock: a right answer keeps you going, a miss breaks one of your pixel hearts.
+
+- **Arcade games:** Wordbies, Avalanche run (typing), Dance-off (listening) and Ticket office (numbers, times and prices).
+- **Practice games:** Word Strike, Gap Guard, Multiple choice, Sentence building and Matching pairs, played from the Wordbook, study mode, story mode and the daily challenge.
+- **Languages:** Korean, Spanish, French, Polish, Japanese and Chinese, learned from English.
+- **Learning that sticks:** the Wordbook tracks every word you meet, and spaced repetition brings back the ones you are about to forget.
+- **Guest first:** everything plays without an account. Signing in keeps your progress across devices.
+- **Web and mobile:** the web app is live; the iPhone and Android app shares the same rules, packs and account, and isn't in the stores yet.
+
+**Built with** TypeScript, Next.js (App Router), React, Expo, Better Auth, Drizzle and Postgres on Neon, in a pnpm workspace.
+
+## Repository
+
+| Path | What lives there |
+| --- | --- |
+| [`apps/web`](apps/web) | The web app (Next.js), deployed on Vercel |
+| [`apps/mobile`](apps/mobile) | The iPhone and Android app (Expo) |
+| [`packages/core`](packages/core) | `@fluency-arcade/core`: the game rules, language packs and interface text both apps share |
+| [`docs`](docs) | Standards, decisions (ADRs) and the design record |
+
+## Getting started
+
+Needs Node (the version in [`.nvmrc`](.nvmrc)) and pnpm. Run everything from the repo root.
 
 ```bash
-pnpm install  # also installs the git hooks (.husky/): format and lint-fix on commit, quick checks on push
-pnpm dev      # http://localhost:3000
+pnpm install   # dependencies, plus the git hooks
+pnpm dev       # the web app at http://localhost:3000
 ```
 
-The repo is a pnpm workspace (ADR 0025): the web app is `apps/web` (Next.js), and `packages/core` (`@fluency-arcade/core`) holds the game rules, packs and interface text the mobile app will share. Run commands from the repo root: its scripts run in every workspace (`pnpm lint`, `pnpm typecheck`, `pnpm test`) or pass on to the one that owns them (`pnpm dev`, `pnpm build`, `pnpm db:migrate`, `pnpm check:packs`). On Vercel the project's Root Directory is `apps/web`.
+Without `apps/web/.env.local` the game runs guest-only. To work on sign-in, see [Accounts](#accounts); for the phone app, see [Mobile app](#mobile-app).
 
-CI (`.github/workflows/checks.yml`) runs on every pull request and push to `main`, on the Node version in `.nvmrc`, as parallel checks named for what they check: **Formatting and lint** (Prettier, ESLint, Stylelint), **Types** (`pnpm typecheck`), **Unused code** (knip), **Unit tests** (`pnpm test`), **Pack content** (pack check) and **Production build** (`pnpm build`).
+Before committing, run the same checks CI runs:
+
+```bash
+pnpm check:packs && pnpm lint && pnpm lint:css && pnpm knip && pnpm typecheck && pnpm test
+pnpm test:e2e   # browser tests (needs Docker)
+```
+
+## Documentation
+
+| Read | For |
+| --- | --- |
+| [`AGENTS.md`](AGENTS.md) | How work is done here: running, checking, commits and pull requests |
+| [`GLOSSARY.md`](GLOSSARY.md) | The project's vocabulary |
+| [`docs/standards.md`](docs/standards.md) | Code standards, grouped in [`docs/standards/`](docs/standards) |
+| [`docs/adr/`](docs/adr) | Architecture decisions and why they were made |
+| [`docs/design.md`](docs/design.md) | How design rounds work and what was built |
+| [Developer reference](#developer-reference) | Code layout, pack content, adding a pack or a minigame, accounts, the mobile app, CI |
+| [Credits](#credits) | Where each language pack's words come from |
+
+Contact: [hello@fluencyarcade.com](mailto:hello@fluencyarcade.com)
+
+---
+
+## Developer reference
+
+The detail behind the sections above. Code comments and docs point here (for example "README: Accounts").
+
+### Checks and CI
+
+Run commands from the repo root: its scripts run in every workspace (`pnpm lint`, `pnpm typecheck`, `pnpm test`) or pass on to the one that owns them (`pnpm dev`, `pnpm build`, `pnpm db:migrate`, `pnpm check:packs`). `pnpm install` also installs the git hooks (`.husky/`): format and lint-fix on commit, quick checks on push. On Vercel the project's Root Directory is `apps/web`. Rename the game in `packages/core/src/config/game.ts` (`GAME_NAME`).
 
 **Mobile app builds** (`.github/workflows/mobile-builds.yml`) build the mobile app natively, unsigned, on pull requests that touch `apps/mobile/`, `packages/core/`, `pnpm-lock.yaml` or the workflow itself, as two checks: **iPhone app build** (macOS: `expo prebuild --platform ios`, `pod install` with the pods cached between runs, then a Debug build of the arm64 simulator slice only with `xcodebuild`) and **Android app build** (Ubuntu: `expo prebuild --platform android`, then `./gradlew assembleDebug`). The native folders are generated during the run and never committed. These checks aren't required, so web-only pull requests don't wait on them.
 
@@ -22,11 +91,7 @@ pnpm test:e2e --project=desktop e2e/daily.spec.ts    # Playwright's arguments pa
 
 It starts the database (`e2e/compose.yml`), migrates it, builds and serves the app on port 3387 (or reuses a server already there), runs the tests and removes the database again. Shared helpers live in `e2e/fixtures/`; a test signed in uses the `signedIn` fixture (`e2e/fixtures/signedIn.ts`); traces of failed tests are in `test-results/`.
 
-Rename the game in `packages/core/src/config/game.ts` (`GAME_NAME`).
-
-Without an `apps/web/.env.local` the game runs as guest-only; SIGN IN shows but can't complete. To work on accounts, see [Accounts](#accounts).
-
-## Layout
+### Layout
 
 Paths starting `src/`, `e2e/`, `scripts/` or `drizzle/` are the web app's, under `apps/web/`; the shared package's are written in full, and so are the mobile app's (`apps/mobile/…`).
 
@@ -57,7 +122,7 @@ Paths starting `src/`, `e2e/`, `scripts/` or `drizzle/` are the web app's, under
 | `src/server/data/` | Reads several areas share, made with each page in its Suspense hole: the current user, best scores, the screen's account data (ADR 0018) |
 | `drizzle/` | Generated SQL migrations |
 
-## Pack content
+### Pack content
 
 A pack's content is **items** (what the player learns) and **prompts** (one way of asking about an item); see ADR 0007. Every entry has an envelope (`id`, `kind`, and `tests` on prompts) and a payload for its kind, one entry per line:
 
@@ -77,7 +142,7 @@ A Word Strike round asks a word item directly; a gap tests the one item named by
 
 `pnpm check:packs` validates every pack against `packages/core/src/packs/schema.ts`: no unknown fields, ids unique across the pack, every `tests` pointing to an item, the answer among the options, exactly one `___` per sentence, and a flag whose rectangles lie on its grid.
 
-### Word notes
+#### Word notes
 
 A pack may have `notes.json`: a list of `{ "itemId": "<word or phrase item id>", "note": "<text>" }`, one entry per line. When Stik names a word the player keeps missing (the hub's missed-words tip, and the game over and daily result tips that name a word), its note follows as a second sentence in the same bubble. Notes are optional, on word and phrase items only; a pack that adds the file also adds its loader in `src/server/data/notes.ts` (notes load on the server with the tip, never in the pack shell). `pnpm check:packs` checks every `itemId` is a word or phrase item in the pack, no item has two notes, each note is 1 to 90 characters and no note has a `{` placeholder; `pnpm test` checks the loader is there.
 
@@ -93,7 +158,7 @@ A pack may have `scenes.json`, its story mode scenes (#594; Korean's, Spanish's,
 - At most 90 characters, in plain words of the pack's base language (English in the packs learned from English), one or two short clauses. Target-language words are written in the pack's script, as the pack shows them. Every form or meaning quoted must be correct; the reviewer checks each one.
 - Never contradict the item's accepted answers (`base`), and never give away a different item's answer as this item's meaning.
 
-## Adding a language pack
+### Adding a language pack
 
 1. Copy `packages/core/src/packs/ko-en/` to a new folder named after the pack id and replace the data (see Pack content). `content.ts` is copied as it is.
 2. Every pack's words font is Jua, declared once with `next/font` (`src/fonts/words.ts`, ADR 0003); interface text stays in the pixel font. Letters Jua lacks (accents, ¿ ¡, typographic quotes) are drawn by the self-hosted fill font, Nunito ExtraBold (`src/fonts/fill.ts`). If the pack's script has characters neither font draws (kana, kanji, Chinese characters), list system fonts for them in `meta.json` → `fonts.system`, by name, tried in turn (copy them from `ja-en` or `zh-en`).
@@ -102,11 +167,11 @@ A pack may have `scenes.json`, its story mode scenes (#594; Korean's, Spanish's,
 5. Register it in `packages/core/src/packs/index.ts`. The language step and the language pages (`/learn/<language>`) list it by itself unless it is `hidden`, and a minigame's card shows only if the pack has content for it. English is the only base language for now: a pack learned from another language stays `hidden` (ADR 0023).
 6. Run `pnpm check:packs`.
 
-## Adding a minigame
+### Adding a minigame
 
 Write a module that implements `Minigame` (`src/game/types.ts`): its rounds file, in `packages/core/src/game/minigames/<minigame>/`, builds `Round`s from the pack (reading entries through the registry, skipping retired ones via `askableWords`/`askableGaps`, and setting each round's `itemId`, `promptId`, `promptKind` and `tier`; set `usesDifficulty` if it draws by `opts.difficulty`) and the module, in the web app, renders its own controls and its three `HowTo` steps (shown in HOW TO PLAY on its ready screen). Hearts, scoring, fuse, banners and effects come from the shared duel. Put its files in their own folder, `src/game/minigames/<minigame>/` (kebab-case), and parts several minigames use in `src/game/minigames/shared/`. Then add it to `src/game/minigames/index.ts` (and, for a card on the ARCADE page, to `ARCADE_GAMES` in `packages/core/src/features/arcade/arcadeGames.ts`, with its chips in `src/features/arcade/GameChips.tsx`; ADR 0031), and give it a label in `modes` and a description and steps in `minigameInfo` in each interface text set (`packages/core/src/i18n/en.ts`, ...).
 
-## Accounts
+### Accounts
 
 Postgres (Neon, through the Vercel Marketplace) with Drizzle, and Better Auth for OAuth sign-in with Google, GitHub, Discord and Apple, and for email and password. Decisions are in ADR 0006.
 
@@ -157,7 +222,7 @@ Better Auth's four tables (user, session, account, verification) must keep its f
 
 Server actions (in `src/server/` and each feature's `server/` folder) check the session themselves; never trust a user id sent from the browser.
 
-## Mobile app
+### Mobile app
 
 `apps/mobile` is the Expo app for iPhone and Android (ADR 0025): solo play of Wordbies, Typing race and Listening from the ARCADE list, each with its difficulty, SETTINGS and ? under START on its ready screen (Word Strike, Gap Guard, Multiple choice, Sentence building and Matching pairs play from the Wordbook's practice and the daily challenge), with the web's sound effects and sound button, the daily challenge from the hub's DAILY card, study mode from its STUDY card (DUE, NEW WORDS and a story mode scene's deck, read from `GET /api/packs/[packId]/study`, each studied as Flashcards or as a Word Strike, Multiple choice or Matching pairs practice duel on its words), the Wordbook from study mode's WORDBOOK, the level check on the first screen for an account with no game yet (FIND MY LEVEL in each game's HOW TO PLAY retakes it; ADR 0032), story mode from its STORY card (the scene list, each scene's LISTEN with the device's voices, WORDS and its game at Easy, Medium or Hard; progress read from `GET /api/packs/[packId]/story`), all signed in to the player's account (the app has no guests: it opens on sign-in until a session is stored); with every rule, pack and message from `packages/core`. It needs Xcode (for the iOS Simulator) or Android Studio (for the emulator); there is no EAS build and it isn't in the stores.
 
@@ -169,7 +234,7 @@ pnpm android   # expo run:android: the same for a running Android emulator or de
 pnpm start     # Metro only, once the app is installed
 ```
 
-### Install on your iPhone
+#### Install on your iPhone
 
 A free Apple ID is enough: no paid developer account, EAS or TestFlight. The install is a Release build, so it runs without Metro and plays against the live site (`apps/mobile/.env.production`).
 
@@ -212,50 +277,41 @@ The first run makes the native projects in `apps/mobile/ios` and `apps/mobile/an
 
 Every route answers 401 to a guest. The server's address is `EXPO_PUBLIC_API_URL`: `apps/mobile/.env.development` points it at the local web app (`http://localhost:3000`, so run `pnpm dev` too), and `apps/mobile/.env.production` points a Release build at the live site, `https://www.fluencyarcade.com` (Expo CLI picks the file by the build configuration). The Android emulator reaches the Mac's `localhost` after `adb reverse tcp:3000 tcp:3000`. To run signed in without a real account, make the dev database's Demo Player (`pnpm db:demo-account`) and put the value of the cookie it prints in `apps/mobile/.env.development.local` as `EXPO_PUBLIC_DEV_SESSION=<value>`: a development build then starts signed in as Demo Player.
 
-## Credits (Korean pack)
+## Credits
+
+Each pack's credits are also in its `meta.json` and shown under the game screen.
+
+### Korean pack
 
 - Word selection: 국립국어원 (National Institute of Korean Language), *한국어 학습용 어휘 목록* (2003), nouns from grades A, B and C, which set their tiers 1, 2 and 3. KOGL Type 1 (attribution). <https://www.korean.go.kr/front_eng/down/down_02V.do?etc_seq=70>
 - English answers: hand-edited, using glosses from [kengdic](https://github.com/garfieldnate/kengdic) (Joe Speigle and contributors) as reference. LGPL 2.0 or later; the repo README also offers MPL 2.0, and its `datapackage.json` lists CC BY-SA 3.0.
 
-Credits are also in `packages/core/src/packs/ko-en/meta.json` and shown under the game screen.
-
-## Credits (English pack for Korean speakers)
+### English pack for Korean speakers
 
 - Word selection and tiers: [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (Hermit Dave), English, OpenSubtitles 2018. CC BY-SA 4.0. Korean meanings, notes and sentences were written by hand.
 
-Credits are also in `packages/core/src/packs/en-ko/meta.json` and shown under the game screen.
-
-## Credits (Spanish pack)
+### Spanish pack
 
 - Word selection and tiers: Hermit Dave, [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (Spanish, OpenSubtitles 2018): each word's most frequent form ranked in the top 1,000, 3,000 or 6,000 sets tiers 1, 2 and 3 (ADR 0009). CC BY-SA 4.0.
 - English answers: written by hand, with [English Wiktionary](https://en.wiktionary.org/) as reference. CC BY-SA 4.0.
 
-Credits are also in `packages/core/src/packs/es-en/meta.json` and shown under the game screen.
-
-## Credits (French pack)
+### French pack
 
 - Word selection and tiers: Hermit Dave, [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (French, OpenSubtitles 2018): each word's most frequent form ranked in the top 1,000, 3,000 or 6,000 sets tiers 1, 2 and 3 (ADR 0009). CC BY-SA 4.0.
 - English answers: written by hand, with [English Wiktionary](https://en.wiktionary.org/) as reference. CC BY-SA 4.0.
 
-Credits are also in `packages/core/src/packs/fr-en/meta.json` and shown under the game screen.
-
-## Credits (Polish pack)
+### Polish pack
 
 - Word selection and tiers: Hermit Dave, [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (Polish, OpenSubtitles 2018): each word's most frequent form ranked in the top 1,000, 3,000 or 6,000 sets tiers 1, 2 and 3 (ADR 0009). CC BY-SA 4.0.
 - English answers and gap sentences: written by hand, with [English Wiktionary](https://en.wiktionary.org/) as reference for meanings and inflection tables. CC BY-SA 4.0.
 
-Credits are also in `packages/core/src/packs/pl-en/meta.json` and shown under the game screen.
-
-## Credits (Japanese pack)
+### Japanese pack
 
 - Word selection and tiers: Jonathan Waller's [JLPT vocabulary lists](https://www.tanos.co.uk/jlpt/) (tanos.co.uk): N5, N4 and N3 words are tiers 1, 2 and 3 (ADR 0009). CC BY.
 - English answers and readings: written by hand, with [JMdict](https://www.edrdg.org/jmdict/j_jmdict.html) (Electronic Dictionary Research and Development Group) as reference. CC BY-SA 4.0.
 
-Credits are also in `packages/core/src/packs/ja-en/meta.json` and shown under the game screen.
-
-## Credits (Chinese pack)
+### Chinese pack
 
 - Word selection, tiers and pinyin readings: drkameleon's [Complete HSK Vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) (HSK 2.0 lists): HSK 1 and 2 words are tier 1, HSK 3 tier 2 and HSK 4 tier 3 (ADR 0009). MIT.
 - English answers and gap sentences: written by hand, with [CC-CEDICT](https://cc-cedict.org/wiki/) (MDBG) as reference for meanings and readings. CC BY-SA 4.0.
 
-Credits are also in `packages/core/src/packs/zh-en/meta.json` and shown under the game screen.
