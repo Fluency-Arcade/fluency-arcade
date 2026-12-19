@@ -473,9 +473,14 @@ button.say:hover:not([aria-disabled="true"]) {
   white-space: normal;
 }
 
-/* The prompt written out over REPLAY (#878): one line, as wide as REPLAY and
-   SLOWER, so the bubble is the same height whatever it says and REPLAY and
-   the patience never move. */
+/* The prompt written out over REPLAY (#878): one line, at least as wide as
+   REPLAY and SLOWER, so the bubble is the same height whatever it says and
+   REPLAY and the patience never move. A long line widens the bubble to the
+   right (#880). */
+.bubble:has(.written) {
+  max-width: none;
+}
+
 .written {
   align-self: stretch;
   padding-block: calc(4px * var(--s));
@@ -489,21 +494,24 @@ button.say:hover:not([aria-disabled="true"]) {
 }
 
 /* A scene too short for the line over REPLAY puts it beside SLOWER instead,
-   REPLAY and the patience still where they always are. */
+   REPLAY and the patience still where they always are. A line too long for
+   the scene wraps upwards (#880). */
 @container (height < 330px) {
   .bubble:has(.written) {
     display: grid;
-    grid-template-columns: auto auto;
+    grid-template-columns: auto minmax(0, max-content);
     align-items: start;
-    max-width: none;
+    max-width: calc(100cqw - 100 * var(--art));
   }
 
   .written {
     grid-area: 1 / 2;
+    white-space: normal;
   }
 
   .bubble:has(.written) .sayings {
     grid-area: 1 / 1;
+    align-self: end;
   }
 }
 
