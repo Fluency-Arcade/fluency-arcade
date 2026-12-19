@@ -99,6 +99,7 @@ function PointsTag({ label }: { label: string }) {
     easing: TAG_IN.easing,
     still,
     once: true,
+    rest: "end",
   });
   const { inputRange } = TAG_IN;
   const arriving = {
@@ -109,9 +110,7 @@ function PointsTag({ label }: { label: string }) {
   };
 
   return (
-    <Animated.Text style={[styles.points, !still && arriving]}>
-      {label}
-    </Animated.Text>
+    <Animated.Text style={[styles.points, arriving]}>{label}</Animated.Text>
   );
 }
 

@@ -145,6 +145,7 @@ function ShakeField({
     still: reduceMotion || shakes === 0,
     once: true,
     replay: shakes,
+    rest: "end",
   });
   const translateX = clock.interpolate({
     inputRange: SHAKE.inputRange,

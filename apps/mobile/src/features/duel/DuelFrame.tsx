@@ -65,6 +65,7 @@ export function DuelFrame({
     still: reduceMotion || jolt === 0,
     once: true,
     replay: jolt,
+    rest: "end",
   });
   const translateX = clock.interpolate({
     inputRange: JOLT.inputRange,

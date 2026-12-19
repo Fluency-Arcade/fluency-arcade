@@ -41,9 +41,7 @@ function NewBest({ label }: { label: string }) {
   });
 
   return (
-    <Animated.Text style={[styles.newBest, !still && { opacity }]}>
-      {label}
-    </Animated.Text>
+    <Animated.Text style={[styles.newBest, { opacity }]}>{label}</Animated.Text>
   );
 }
 

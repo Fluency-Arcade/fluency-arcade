@@ -171,12 +171,13 @@ function MatchTile({
     still: !marked,
     once: true,
     replay: state,
+    rest: "end",
   });
   const value = clock.interpolate({
     inputRange: motion.inputRange,
     outputRange: right ? POP_SCALE : SHAKE_X,
   });
-  const moving = marked && {
+  const moving = {
     transform: [right ? { scale: value } : { translateX: value }],
   };
   // One line for a lone word, so a long one shrinks to fit rather than breaking in two.

@@ -80,6 +80,7 @@ function SlideIn({ color, children }: { color: string; children: ReactNode }) {
     easing: BAND_IN.easing,
     still,
     once: true,
+    rest: "end",
   });
   const translateY = clock.interpolate({
     inputRange: BAND_IN.inputRange,
@@ -94,7 +95,7 @@ function SlideIn({ color, children }: { color: string; children: ReactNode }) {
       style={[
         styles.band,
         { backgroundColor: color },
-        !still && { transform: [{ translateY }] },
+        { transform: [{ translateY }] },
       ]}
     >
       {children}

@@ -45,6 +45,7 @@ export function PromptFx({
     easing: moving.easing,
     still,
     once: true,
+    rest: "end",
   });
   const offset = clock.interpolate({
     inputRange: moving.inputRange,
@@ -55,7 +56,7 @@ export function PromptFx({
     <Animated.View
       style={[
         styles.fx,
-        !still && {
+        {
           transform: [
             moving.axis === "translateY"
               ? { translateY: offset }

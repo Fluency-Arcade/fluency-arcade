@@ -51,6 +51,7 @@ function Beat({ children }: { children: ReactNode }) {
     easing: BEAT.easing,
     still,
     once: true,
+    rest: "end",
   });
   const scale = clock.interpolate({
     inputRange: BEAT.inputRange,
@@ -58,9 +59,7 @@ function Beat({ children }: { children: ReactNode }) {
   });
 
   return (
-    <Animated.View style={!still && { transform: [{ scale }] }}>
-      {children}
-    </Animated.View>
+    <Animated.View style={{ transform: [{ scale }] }}>{children}</Animated.View>
   );
 }
 

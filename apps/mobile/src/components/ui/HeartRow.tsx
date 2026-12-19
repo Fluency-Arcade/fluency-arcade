@@ -109,7 +109,7 @@ function PulsingHeart({
   });
 
   return (
-    <Animated.View style={!still && { transform: [{ scale }] }}>
+    <Animated.View style={{ transform: [{ scale }] }}>
       <Heart full={full} color={color} />
     </Animated.View>
   );
@@ -129,6 +129,7 @@ function BreakingHeart({ still }: { still: boolean }) {
     easing: JOLT.easing,
     still,
     once: true,
+    rest: "end",
   });
   const { inputRange } = JOLT;
   const jolt = {
@@ -147,7 +148,7 @@ function BreakingHeart({ still }: { still: boolean }) {
   });
 
   return (
-    <Animated.View style={!still && jolt}>
+    <Animated.View style={jolt}>
       <Heart full={false} color={colors.line} />
       <Animated.View style={[StyleSheet.absoluteFill, { opacity }]}>
         <PixelArt rows={HEART_ROWS} px={HEART_PX} color="#fff" />
