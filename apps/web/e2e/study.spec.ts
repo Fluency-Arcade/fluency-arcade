@@ -159,7 +159,7 @@ test("a DUE deck studied as Word Strike plays its practice duel, and BACK comes 
   await expect(study).toBeVisible();
 });
 
-test("TROUBLE WORDS and LEARNING are off with none, then deal the Wordbook's trouble words as flashcards and its LEARNING items as a drill", async ({
+test("TROUBLE WORDS and LEARNING are off with none, then count the Wordbook's trouble words and LEARNING items, and TROUBLE WORDS deals its own as flashcards", async ({
   page,
   signedIn,
 }) => {
@@ -179,14 +179,7 @@ test("TROUBLE WORDS and LEARNING are off with none, then deal the Wordbook's tro
   const missed = WORDS[0];
   const learnt = WORDS.slice(1, 1 + PRACTICE_MIN_MISSED);
 
-  // Missed four days running: a trouble word. Right on three days: LEARNING.
-  await seedHistory(signedIn.id, [
-    ...[4, 3, 2, 1].map((daysAgo) => ({ daysAgo, rounds: [wrong(missed)] })),
-    ...[3, 2, 1].map((daysAgo) => ({
-      daysAgo,
-      rounds: learnt.map((w) => right(w)),
-    })),
-  ]);
+  await seedTroubleAndLearning(signedIn.id, missed, learnt);
   await page.reload();
   await expect(trouble).toContainText(t("study.troubleCount", { n: 1 }));
   await expect(learning).toContainText(
@@ -202,13 +195,38 @@ test("TROUBLE WORDS and LEARNING are off with none, then deal the Wordbook's tro
     }),
   ).toBeVisible();
   await flipAndRate(page, missed.target, "3");
+  await expect(
+    page.getByRole("region", {
+      name: t("study.end.title", { set: en.study.sets.trouble }),
+    }),
+  ).toContainText(t("study.end.studied", { n: 1 }));
+});
 
-  const end = page.getByRole("region", {
-    name: t("study.end.title", { set: en.study.sets.trouble }),
-  });
+/** `missed` missed four days running: a trouble word; `learnt` right on three days: LEARNING. */
+async function seedTroubleAndLearning(
+  userId: string,
+  missed: (typeof WORDS)[number],
+  learnt: typeof WORDS,
+) {
+  await seedHistory(userId, [
+    ...[4, 3, 2, 1].map((daysAgo) => ({ daysAgo, rounds: [wrong(missed)] })),
+    ...[3, 2, 1].map((daysAgo) => ({
+      daysAgo,
+      rounds: learnt.map((w) => right(w)),
+    })),
+  ]);
+}
 
-  await expect(end).toContainText(t("study.end.studied", { n: 1 }));
-  await end.getByRole("button", { name: en.study.end.back }).click();
+test("a LEARNING deck studied as Word Strike plays its practice duel on its LEARNING items", async ({
+  page,
+  signedIn,
+}) => {
+  const learnt = WORDS.slice(1, 1 + PRACTICE_MIN_MISSED);
+
+  await seedTroubleAndLearning(signedIn.id, WORDS[0], learnt);
+  await dueShelf(page);
+
+  const learning = deck(page, en.study.sets.learning);
 
   await learning.getByRole("button", { name: en.study.chooseExercise }).click();
   await chooser(page).getByRole("radio", { name: "WORD STRIKE" }).click();
