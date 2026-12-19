@@ -36,3 +36,35 @@ export const stepRange = (steps: number, from: number, to: number) =>
   heldRange(
     Array.from({ length: steps }, (_, i) => from + ((to - from) * i) / steps),
   );
+
+/**
+ * One of the web's CSS keyframe animations, for an Animated clock running 0
+ * to 1: `at` is its keyframes' offsets (0 to 1, as the CSS's percentages,
+ * first 0 and last 1) and `steps` its `steps(n, end)`, which splits each span
+ * between two keyframes into `n` equal jumps. Time with `easing` and read
+ * the values with `{ inputRange, outputRange }`, one output per offset: the
+ * easing lands on the start of each step, so the values hold between jumps
+ * and end on the last keyframe.
+ */
+export function keyframes(
+  at: readonly number[],
+  steps = 1,
+): { inputRange: number[]; easing: (t: number) => number } {
+  return {
+    inputRange: [...at],
+    easing: (t) => {
+      const i = at.findLastIndex((offset) => offset <= t);
+
+      if (i >= at.length - 1) {
+        return at[at.length - 1];
+      }
+
+      const [from, to] = [at[i], at[i + 1]];
+
+      return (
+        from +
+        ((to - from) * Math.floor((steps * (t - from)) / (to - from))) / steps
+      );
+    },
+  };
+}

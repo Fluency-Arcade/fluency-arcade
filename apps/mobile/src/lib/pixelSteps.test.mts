@@ -6,7 +6,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { heldRange, stepRange } from "./pixelSteps.ts";
+import { heldRange, keyframes, stepRange } from "./pixelSteps.ts";
 
 /** The value a stepped range gives at `p`, read the way Animated's interpolation does (the first matching segment). */
 function at(range: ReturnType<typeof heldRange>, p: number): number {
@@ -66,5 +66,61 @@ describe("heldRange", () => {
       inputRange: [0, 1],
       outputRange: [2, 2],
     });
+  });
+});
+
+describe("keyframes", () => {
+  /** The value at `t` of the way through: the easing picks the step, the keyframes are read straight between their offsets. */
+  const play = (
+    frames: ReturnType<typeof keyframes>,
+    values: number[],
+    t: number,
+  ) =>
+    at(
+      { inputRange: frames.inputRange, outputRange: values },
+      frames.easing(t),
+    );
+
+  it("holds each keyframe until the next one, as CSS's steps(1, end) does", () => {
+    // The web's boardJolt: 0, -10px at 12%, 10px at 25% … 0 from 75%.
+    const jolt = keyframes([0, 0.12, 0.25, 0.37, 0.5, 0.62, 0.75, 1]);
+    const values = [0, -10, 10, -8, 8, -4, 0, 0];
+
+    assert.equal(play(jolt, values, 0.05), 0);
+    assert.equal(play(jolt, values, 0.12), -10);
+    assert.equal(play(jolt, values, 0.24), -10);
+    assert.equal(play(jolt, values, 0.3), 10);
+    assert.equal(play(jolt, values, 0.7), -4);
+    assert.equal(play(jolt, values, 0.9), 0);
+  });
+
+  it("splits each keyframe's span into equal steps (steps(n, end))", () => {
+    // The web's matchShake: 0, -6px at 25%, 6px at 75%, 0 at the end, in 4 steps each.
+    const shake = keyframes([0, 0.25, 0.75, 1], 4);
+    const values = [0, -6, 6, 0];
+
+    assert.equal(play(shake, values, 0.01), 0);
+    assert.equal(play(shake, values, 0.07), -1.5);
+    assert.equal(play(shake, values, 0.24), -4.5);
+    assert.equal(play(shake, values, 0.25), -6);
+    assert.equal(play(shake, values, 0.4), -3);
+    assert.equal(play(shake, values, 0.99), 1.5);
+  });
+
+  it("ends on the last keyframe, where the web's animation leaves it", () => {
+    // Like the web's countBeat (scale 1.5 to 1 in 3 steps), from 3 to 0: 3, 2, 1, then 0.
+    const beat = keyframes([0, 1], 3);
+
+    assert.equal(play(beat, [3, 0], 0.5), 2);
+    assert.equal(play(beat, [3, 0], 0.9), 1);
+    assert.equal(play(beat, [3, 0], 1), 0);
+  });
+
+  it("only ever moves forward through its input, as Animated asks", () => {
+    const { inputRange, easing } = keyframes([0, 0.6, 0.61, 1], 2);
+    const ts = Array.from({ length: 101 }, (_, i) => i / 100);
+
+    assert.deepEqual(inputRange, [0, 0.6, 0.61, 1]);
+    assert.ok(ts.every((t, i) => i === 0 || easing(t) >= easing(ts[i - 1])));
   });
 });
