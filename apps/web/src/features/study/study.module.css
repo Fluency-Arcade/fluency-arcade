@@ -393,9 +393,10 @@
   color: var(--rival);
 }
 
-/* Phone and tablet portrait: CHOOSE A DECK takes a row of its own, as the
-   row is too narrow for it beside a long direction switch (#1027). */
-@media (width <= 760px), (width < 1200px) and (orientation: portrait) {
+/* Phone and tablet portrait (layouts in globals.css): CHOOSE A DECK takes a
+   row of its own, as the row is too narrow for it beside a long direction
+   switch (#1027). */
+@media (width <= 760px), (760px < width < 1200px) and (orientation: portrait) {
   .headTitle {
     flex-basis: 100%;
   }
