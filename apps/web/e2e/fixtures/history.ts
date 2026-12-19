@@ -3,6 +3,8 @@ import { randomUUID } from "node:crypto";
 import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
 import type { PromptKind, Reason } from "@fluency-arcade/core/game/types";
 import gaps from "@fluency-arcade/core/packs/es-en/gaps.json";
+import grammar from "@fluency-arcade/core/packs/es-en/grammar.json";
+import phrases from "@fluency-arcade/core/packs/es-en/phrases.json";
 import words from "@fluency-arcade/core/packs/es-en/words.json";
 
 import { totalsByItem } from "../../src/features/wordbook/itemTotals";
@@ -76,6 +78,44 @@ export const rightGap = (itemId: string): Round => {
     answerMs: 2000,
   };
 };
+
+/** PACK's item with the longest target of all its words, phrases and grammar. */
+export const LONGEST = [...words, ...phrases, ...grammar]
+  .filter((item) => !("retired" in item && item.retired))
+  .map(({ id, kind, target }) => ({ id, kind, target }))
+  .sort((a, b) => b.target.length - a.target.length)[0];
+
+/**
+ * LONGEST answered in two games, right each time: Gap Guard and Sentence
+ * building for a grammar item (asked through its gap sentences), Word
+ * Strike both ways for a word or phrase.
+ */
+export function longestTwoGames(daysAgo = 1): SeedDuel[] {
+  if (LONGEST.kind === "grammar") {
+    return [
+      { daysAgo, minigameId: "gap-guard", rounds: [rightGap(LONGEST.id)] },
+      {
+        daysAgo,
+        minigameId: "sentence-building",
+        rounds: [rightGap(LONGEST.id)],
+      },
+    ];
+  }
+
+  const round = (promptKind: "toTarget" | "toBase"): Round => ({
+    itemId: LONGEST.id,
+    promptId: LONGEST.id,
+    promptKind,
+    outcome: "correct",
+    given: null,
+    answerMs: 2000,
+  });
+
+  return [
+    { daysAgo, rounds: [round("toTarget")] },
+    { daysAgo, direction: "toBase", rounds: [round("toBase")] },
+  ];
+}
 
 export type SeedDuel = {
   daysAgo: number;

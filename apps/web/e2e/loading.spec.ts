@@ -9,8 +9,9 @@ import {
 
 import { test as guest } from "./fixtures/guest";
 import {
+  LONGEST,
+  longestTwoGames,
   right,
-  rightGap,
   seedHistory,
   sixWays,
   WORDS,
@@ -343,11 +344,6 @@ signedIn(
     const [long] = WORDS.filter((w) => ![two, one, many].includes(w)).sort(
       (a, b) => (b.base[0]?.length ?? 0) - (a.base[0]?.length ?? 0),
     );
-    // The pack's longest target, a grammar item's forms, tested by gap sentences.
-    const grammar = {
-      id: "grammar.comparative",
-      target: "más/menos … que, tan … como",
-    };
 
     await seedHistory(player.id, [
       { daysAgo: 2, rounds: [right(two), right(one)] },
@@ -365,12 +361,8 @@ signedIn(
         minigameId: "multiple-choice",
         rounds: [wrong(long), wrong(long), wrong(long)],
       },
-      { daysAgo: 1, minigameId: "gap-guard", rounds: [rightGap(grammar.id)] },
-      {
-        daysAgo: 1,
-        minigameId: "sentence-building",
-        rounds: [rightGap(grammar.id)],
-      },
+      // The pack's longest target, of its words, phrases and grammar.
+      ...longestTwoGames(),
     ]);
 
     for (const [word, width, rows, games] of [
@@ -379,7 +371,7 @@ signedIn(
       [many, 320, 1, 1],
       ...[320, 600, 1280].flatMap((w) => [
         [long, w, 2, 6] as const,
-        [grammar, w, 2, 2] as const,
+        [LONGEST, w, 2, 2] as const,
       ]),
     ] as const) {
       const url = `/wordbook/words/${encodeURIComponent(word.id)}`;
