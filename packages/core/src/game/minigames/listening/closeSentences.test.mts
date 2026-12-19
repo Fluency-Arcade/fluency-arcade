@@ -43,12 +43,25 @@ function ownVariants(gap: GapPrompt): string[] {
     .filter((s) => !said.has(fold(s)));
 }
 
-/** The fillers of other gaps testing the same item, filled in, that aren't the sentence said or an own variant. */
+const startsUpper = (text: string) => /^\P{L}*\p{Lu}/u.test(text);
+const elided = (text: string) => /['’]$/u.test(text);
+
+/**
+ * The fillers of other gaps testing the same item, filled in, that aren't
+ * the sentence said or an own variant: elided only where the answer is, and
+ * capitalised only where the answer is.
+ */
 function siblingVariants(pack: LanguagePack, gap: GapPrompt): string[] {
   const taken = new Set([...saidKeys(gap), ...ownVariants(gap).map(fold)]);
   const fillers = askableGaps(pack)
     .filter((g) => g.tests === gap.tests && g.id !== gap.id)
-    .flatMap((g) => g.options);
+    .flatMap((g) => g.options)
+    .filter((f) => elided(f) === elided(gap.answer))
+    .map((f) =>
+      startsUpper(gap.answer)
+        ? f.charAt(0).toUpperCase() + f.slice(1)
+        : f.charAt(0).toLowerCase() + f.slice(1),
+    );
 
   return [...new Set(fillers.map((f) => filled(gap, f)))].filter(
     (s) => !taken.has(fold(s)),

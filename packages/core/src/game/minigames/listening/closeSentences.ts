@@ -29,6 +29,29 @@ const heardKey = (text: string): string => withoutUnheard(text).toLowerCase();
 const filledWith = (gap: GapPrompt, filler: string): string =>
   gap.sentence.replace(GAP_MARKER, () => filler);
 
+/** Whether a filler is elided onto the next word, as French's l' is. */
+const isElided = (filler: string): boolean => /['’]$/u.test(filler);
+
+/**
+ * Another gap's filler as it fits this gap: its first letter in the case the
+ * answer's has, as the start of a sentence or the middle of one, and none
+ * when it is elided where the answer isn't, or the other way round (l' chat,
+ * Laécole). A filler that shows where it came from gives the right option
+ * away by sight.
+ */
+function fittedFiller(gap: GapPrompt, filler: string): string[] {
+  if (isElided(filler) !== isElided(gap.answer)) {
+    return [];
+  }
+
+  const upper = gap.answer.charAt(0) !== gap.answer.charAt(0).toLowerCase();
+  const first = filler.charAt(0);
+
+  return [
+    (upper ? first.toUpperCase() : first.toLowerCase()) + filler.slice(1),
+  ];
+}
+
 /**
  * The pack's other sentences, closest first: most words shared with the
  * right one (as heard), then nearest tier, then at random by `random`.
@@ -74,9 +97,10 @@ function closeWrongSentences(
   const siblingFillers = askableGaps(pack)
     .filter((g) => g.tests === gap.tests && g.id !== gap.id)
     .flatMap((g) => g.options);
-  const siblings = shuffle([...new Set(siblingFillers)], random).map((f) =>
-    filledWith(gap, f),
-  );
+  const siblings = shuffle(
+    [...new Set(siblingFillers.flatMap((f) => fittedFiller(gap, f)))],
+    random,
+  ).map((f) => filledWith(gap, f));
   const taken = new Set(
     [fullSentence(gap), ...(gap.orders ?? [])].map((s) => heardKey(s)),
   );
