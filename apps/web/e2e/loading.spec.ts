@@ -10,6 +10,7 @@ import {
 import { test as guest } from "./fixtures/guest";
 import { test as signedIn } from "./fixtures/signedIn";
 import { t } from "./fixtures/text";
+import { test as unlocked } from "./fixtures/unlocked";
 
 /**
  * Loading states (docs/standards.md section 3, #458): each page's skeleton
@@ -206,7 +207,8 @@ guest(
 
     const arcade = await staticShell(page, browser, "/arcade");
 
-    await expectPainted(arcade, en.arcadePage.lines.wordbies);
+    // A card's line waits under a block, as a locked game's changes it (#793).
+    await expectPainted(arcade, en.wordbies.title);
     await arcade.context().close();
 
     const study = await staticShell(page, browser, "/study", {
@@ -224,7 +226,7 @@ guest(
   },
 );
 
-guest(
+unlocked(
   "an arcade game's skeleton has no name plate, as the loaded game (#903)",
   async ({ page, browser }) => {
     await page.goto("/");

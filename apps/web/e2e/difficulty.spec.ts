@@ -6,15 +6,16 @@ import { expect, type Page } from "@playwright/test";
 
 import { chip, chipName, setChip } from "./fixtures/chips";
 import { openGame } from "./fixtures/duel";
-import { test } from "./fixtures/guest";
 import { numberDigits } from "./fixtures/heard";
 import { expectHydrated } from "./fixtures/hydration";
 import { t } from "./fixtures/text";
+import { test } from "./fixtures/unlocked";
 
 /**
  * Difficulty sets time as well as words (#858): Dance-off's beat follows the
  * answer kind and the difficulty, on the ready screen and in the first round.
- * Ticket office's sets its prompts (#867). Played as a guest.
+ * Ticket office's sets its prompts (#867). Played by an account with every
+ * game unlocked (#793).
  */
 
 /** The BPM chip showing a round of `ms`. */

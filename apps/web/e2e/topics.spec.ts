@@ -11,8 +11,8 @@ import {
   settingRow,
   settingValue,
 } from "./fixtures/chips";
-import { test } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";
+import { test } from "./fixtures/unlocked";
 
 /**
  * TOPIC (#593): a word game's SETTINGS pop-up picks ALL or one topic the
@@ -40,7 +40,7 @@ test.describe("Korean", () => {
     });
   });
 
-  test("a guest's Avalanche run on FOOD AND DRINK deals only food words, and the topic is remembered", async ({
+  test("an Avalanche run on FOOD AND DRINK deals only food words, and the topic is remembered", async ({
     page,
   }) => {
     const pack = await loadPack("ko-en");

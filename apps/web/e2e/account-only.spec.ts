@@ -69,7 +69,7 @@ test("an old leaderboard link lands on the ARCADE page (#767, #823)", async ({
   await page.goto("/leaderboard");
   await expect(page).toHaveURL("/arcade");
   await expect(
-    page.getByRole("link", { name: new RegExp(en.modes["typing-race"], "i") }),
+    page.getByRole("link", { name: new RegExp(en.wordbies.title, "i") }),
   ).toBeVisible();
 });
 

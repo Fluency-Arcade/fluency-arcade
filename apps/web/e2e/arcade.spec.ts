@@ -1,13 +1,15 @@
 import { en } from "@fluency-arcade/core/i18n/en";
 import { expect, type Locator, type Page } from "@playwright/test";
 
-import { test } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";
 import { t } from "./fixtures/text";
+import { test } from "./fixtures/unlocked";
 
 /**
  * The ARCADE page (#823): every game as an equal card, Wordbies included,
- * opened from the hub; Single player's old addresses land on it.
+ * opened from the hub; Single player's old addresses land on it. Played by
+ * an account with every game unlocked (#793; `arcadeLocks.spec.ts` has the
+ * locks).
  */
 
 /** A game's card on the ARCADE page, which opens its ready screen. */

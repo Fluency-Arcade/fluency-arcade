@@ -9,14 +9,14 @@ import {
   settingsChip,
   settingValue,
 } from "./fixtures/chips";
-import { test } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";
+import { test } from "./fixtures/unlocked";
 
 /**
  * An arcade game's ready screen (#859): under START only the difficulty,
  * SETTINGS and ?, with the rest in a SETTINGS pop-up; nothing moves as a
- * setting changes, and START sits in one spot in all four games. Played as
- * a guest.
+ * setting changes, and START sits in one spot in all four games. Played by
+ * an account with every game unlocked (#793).
  */
 
 const start = (page: Page) => page.getByRole("button", { name: en.start });

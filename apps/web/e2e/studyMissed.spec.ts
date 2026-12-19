@@ -7,6 +7,7 @@ import { WORDS } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
 import { test as signedIn } from "./fixtures/signedIn";
 import { t } from "./fixtures/text";
+import { test as unlocked } from "./fixtures/unlocked";
 
 /**
  * STUDY MISSED (#925): a game over with misses opens study mode on just
@@ -45,7 +46,7 @@ guest(
   },
 );
 
-guest("a run with no misses shows no STUDY MISSED", async ({ page }) => {
+unlocked("a run with no misses shows no STUDY MISSED", async ({ page }) => {
   await page.goto("/arcade/avalanche-run");
   const start = page.getByRole("button", { name: en.start });
 

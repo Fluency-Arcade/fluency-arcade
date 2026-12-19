@@ -36,19 +36,20 @@ import {
   startAgain,
   startDuel,
 } from "./fixtures/duel";
-import { test } from "./fixtures/guest";
 import { lastSaid, numberDigits } from "./fixtures/heard";
 import { expectHydrated } from "./fixtures/hydration";
 import { macKoreanCalls, replayIme } from "./fixtures/macKorean";
 import { startPractice } from "./fixtures/practice";
 import { test as signedIn } from "./fixtures/signedIn";
 import { t } from "./fixtures/text";
+import { test } from "./fixtures/unlocked";
 
 /**
  * Each solo minigame from START to game over: one right answer, one wrong
  * one, the fuse running out on the hearts left, then START again. The games
- * on the ARCADE page are played as a guest; the practice games, off it, as
- * a practice duel from the hub's practice chooser (ADR 0031).
+ * on the ARCADE page are played by an account with every game unlocked
+ * (#793); the practice games, off it, as a practice duel from the hub's
+ * practice chooser (ADR 0031).
  */
 
 /** The round's prompt: the first paragraph on the board. */

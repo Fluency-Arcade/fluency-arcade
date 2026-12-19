@@ -4,6 +4,10 @@ import { expect, test } from "@playwright/test";
 
 import { PACK_COOKIE } from "../src/features/language/packCookie";
 import { learnContent, learnPath } from "../src/features/learn/learnPage";
+import { test as unlocked } from "./fixtures/unlocked";
+
+/** The `unlocked` tests play in Korean, by an account with every game unlocked there (#793). */
+unlocked.use({ guestPack: "ko-en" });
 
 /**
  * Each language's public page, on a first visit (no language picked yet):
@@ -57,27 +61,41 @@ test("the Spanish page groups its word count", async ({ page }) => {
  * the language and opens the game's ready screen. Avalanche run, as it
  * needs no voice on the test browsers.
  */
-test("a language page's game page leads into that game", async ({ page }) => {
-  const name = en.modes["typing-race"];
+unlocked(
+  "a language page's game page leads into that game",
+  async ({ page }) => {
+    const name = en.modes["typing-race"];
 
-  await page.goto(learnPath("Korean"));
-  await page.getByRole("link", { name: new RegExp(name, "i") }).click();
-  await expect(page).toHaveURL("/learn/korean/avalanche-run");
-  await expect(
-    page.getByRole("heading", { level: 1, name: name.toUpperCase() }),
-  ).toBeVisible();
-  await expect(page).toHaveTitle(new RegExp(`^${name}: a Korean typing game`));
-  const choice = page.waitForResponse(
-    async (r) =>
-      (await r.headerValue("set-cookie"))?.includes(`${PACK_COOKIE}=ko-en`) ===
-      true,
-  );
+    await page.goto(learnPath("Korean"));
+    await page.getByRole("link", { name: new RegExp(name, "i") }).click();
+    await expect(page).toHaveURL("/learn/korean/avalanche-run");
+    await expect(
+      page.getByRole("heading", { level: 1, name: name.toUpperCase() }),
+    ).toBeVisible();
+    await expect(page).toHaveTitle(
+      new RegExp(`^${name}: a Korean typing game`),
+    );
+    const choice = page.waitForResponse(
+      async (r) =>
+        (await r.headerValue("set-cookie"))?.includes(
+          `${PACK_COOKIE}=ko-en`,
+        ) === true,
+    );
 
-  // A form, so it works before hydration too.
+    // A form, so it works before hydration too.
+    await page.getByRole("button", { name: en.learn.play }).first().click();
+    await choice;
+    await expect(page).toHaveURL("/arcade/avalanche-run");
+    await expect(page.getByRole("button", { name: en.start })).toBeVisible();
+  },
+);
+
+// A guest has Avalanche run locked (#793): PLAY picks the language and lands on ARCADE.
+test("a locked game's PLAY lands a guest on ARCADE", async ({ page }) => {
+  await page.goto("/learn/korean/avalanche-run");
   await page.getByRole("button", { name: en.learn.play }).first().click();
-  await choice;
-  await expect(page).toHaveURL("/arcade/avalanche-run");
-  await expect(page.getByRole("button", { name: en.start })).toBeVisible();
+  await expect(page).toHaveURL("/arcade");
+  await expect(page.getByText(en.arcadePage.signInToUnlock)).toHaveCount(3);
 });
 
 test("Ticket office's page shows what travellers ask for", async ({ page }) => {

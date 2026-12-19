@@ -6,13 +6,14 @@ import { expect, type Locator, type Page } from "@playwright/test";
 import { answersTo, meaningsOf } from "./fixtures/answers";
 import { expectSetting, setChip } from "./fixtures/chips";
 import { band, fastForwardTo, hearts, openGame } from "./fixtures/duel";
-import { test } from "./fixtures/guest";
 import { lastSaid, numberDigits } from "./fixtures/heard";
+import { test } from "./fixtures/unlocked";
 
 /**
  * More ways to answer (#839): ANSWER BY's PICK and BUILD, and Dance-off's
  * ANSWER IN, each set with its chip on a game's ready screen and remembered
- * per game in this browser. Played as a guest in Spanish.
+ * per game in this browser. Played in Spanish by an account with every game
+ * unlocked (#793).
  */
 
 /** A phone-width page, where the answer rows have phone rules of their own (#860). */

@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 
+import { STORY_GAME_IDS } from "@fluency-arcade/core/config/game";
 import { en } from "@fluency-arcade/core/i18n/en";
 import type { Page } from "@playwright/test";
 import { expect } from "@playwright/test";
@@ -116,5 +117,48 @@ signedIn(
     await expect(
       page.getByRole("status").filter({ hasText: en.modes["word-strike"] }),
     ).toHaveCount(0);
+  },
+);
+
+const untriedLine = (game: string) => en.coach.untried.replace("{game}", game);
+
+signedIn(
+  "the hub's not-tried-yet tip skips a locked game, and names it once its scene is cleared (#793)",
+  async ({ page, signedIn: player }) => {
+    const at = new Date();
+    const played = {
+      userId: player.id,
+      packId: PACK,
+      score: 1,
+      stageReached: 1,
+      rounds: 1,
+      startedAt: at,
+      endedAt: at,
+    };
+
+    // Played, but only a practice game: every ARCADE game is untried, and all three locked.
+    await testDb
+      .insert(schema.duel)
+      .values({ ...played, id: randomUUID(), minigameId: "word-strike" });
+    await page.goto("/");
+    await expect(
+      page.getByRole("status").filter({ hasText: en.coach.nudge }),
+    ).toBeAttached();
+
+    // The café scene cleared on EASY unlocks Dance-off, the first untried game open.
+    await testDb.insert(schema.duel).values({
+      ...played,
+      id: randomUUID(),
+      minigameId: STORY_GAME_IDS.easy,
+      mode: "story",
+      sceneId: "cafe",
+      stageReached: 99,
+    });
+    await page.reload();
+    await expect(
+      page
+        .getByRole("status")
+        .filter({ hasText: untriedLine(en.modes.listening) }),
+    ).toBeAttached();
   },
 );

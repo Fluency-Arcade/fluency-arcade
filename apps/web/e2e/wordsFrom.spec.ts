@@ -13,7 +13,7 @@ import {
 import { test as guest } from "./fixtures/guest";
 import { right, seedHistory, WORDS } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
-import { test as signedIn } from "./fixtures/signedIn";
+import { test as signedIn } from "./fixtures/unlocked";
 
 /**
  * WORDS FROM (#771): a signed-in player sets how much of a game comes from
@@ -27,10 +27,12 @@ async function openRace(page: Page) {
   await expectHydrated(chip(page, en.difficulty.label));
 }
 
+// Wordbies, the one game a guest can open (#793).
 guest("a guest has no WORDS FROM setting", async ({ page }) => {
-  await openRace(page);
+  await page.goto("/arcade/wordbies");
+  await expectHydrated(chip(page, en.difficulty.label));
   await openSettings(page);
-  await expect(settingRow(page, en.race.textLabel)).toBeVisible();
+  await expect(settingRow(page, en.readyChips.answerByLabel)).toBeVisible();
   await expect(settingRow(page, en.wordsFrom.label)).toHaveCount(0);
 });
 

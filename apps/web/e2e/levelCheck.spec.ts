@@ -8,8 +8,8 @@ import { LEVEL_CHECK_COOKIE } from "../src/features/level-check/levelCheckCookie
 import { chip, chipName, howToChip } from "./fixtures/chips";
 import { fastForwardTo, openGameFromHub } from "./fixtures/duel";
 import { expectHydrated } from "./fixtures/hydration";
-import { test } from "./fixtures/signedIn";
 import { t } from "./fixtures/text";
+import { test } from "./fixtures/unlocked";
 
 /**
  * The level check (#769): a new account on a pack with made-up words sees it

@@ -1,4 +1,4 @@
-import { RULES } from "@fluency-arcade/core/config/game";
+import { WORDBIES } from "@fluency-arcade/core/config/game";
 import { en, type InterfaceText } from "@fluency-arcade/core/i18n/en";
 import japanesePhrases from "@fluency-arcade/core/packs/ja-en/phrases.json";
 import { expect, type Locator, type Page, test } from "@playwright/test";
@@ -6,11 +6,13 @@ import { createTranslator } from "next-intl";
 
 import { PACK_COOKIE } from "../src/features/language/packCookie";
 import { setChip } from "./fixtures/chips";
+import { fastForwardTo, gameOver } from "./fixtures/duel";
 import { fakeSpeech, PACK as PRACTICE_PACK } from "./fixtures/guest";
 import { lastSaid } from "./fixtures/heard";
 import { expectHydrated } from "./fixtures/hydration";
 import { choosePractice, seedPractice } from "./fixtures/practice";
 import { test as signedIn } from "./fixtures/signedIn";
+import { test as unlocked } from "./fixtures/unlocked";
 
 const messages: InterfaceText = en;
 const t = createTranslator({ locale: "en", messages });
@@ -22,6 +24,9 @@ const t = createTranslator({ locale: "en", messages });
  * so Ticket office (Numbers), a duel typed in digits, is on the ARCADE page.
  */
 const PACK = "ko-en";
+
+/** The games a guest can't open (#793) are played by an account with them unlocked, in PACK. */
+unlocked.use({ guestPack: PACK, voiceLang: "ko-KR" });
 
 test.beforeEach(async ({ context }) => {
   await context.addCookies([
@@ -118,17 +123,21 @@ test("a phone's corner menu turns sound off, and a duel's sound button shows it"
   // The menu stays open, showing the change.
   await expect(sound).not.toBeChecked();
 
-  await startNumbers(page);
+  await page.goto("/arcade/wordbies");
+  await expectHydrated(soundButton);
   await expect(soundButton).toHaveAttribute("aria-pressed", "false");
   await soundButton.click();
   await expect(soundButton).toHaveAttribute("aria-pressed", "true");
 });
 
-test("a duel's answer box fits above the phone keyboard", async ({ page }) => {
-  await startNumbers(page);
-  await moveViewport(page, KEYBOARD_UP);
-  await expectAboveKeyboard(page, page.getByRole("textbox"));
-});
+unlocked(
+  "a duel's answer box fits above the phone keyboard",
+  async ({ page }) => {
+    await startNumbers(page);
+    await moveViewport(page, KEYBOARD_UP);
+    await expectAboveKeyboard(page, page.getByRole("textbox"));
+  },
+);
 
 /**
  * Ticket office's written prompt (#878) on HARD with every random pick at
@@ -172,43 +181,45 @@ async function writtenPrompt(page: Page, random: number) {
   return { fits, height: (await line.boundingBox())?.height, replay };
 }
 
-test("Ticket office's written prompt fits the phone's scene, long or short, and REPLAY never moves", async ({
-  page,
-}) => {
-  const long = await writtenPrompt(page, 0.8);
-  const short = await writtenPrompt(page, 0.97);
+unlocked(
+  "Ticket office's written prompt fits the phone's scene, long or short, and REPLAY never moves",
+  async ({ page }) => {
+    const long = await writtenPrompt(page, 0.8);
+    const short = await writtenPrompt(page, 0.97);
 
-  expect(long.fits).toBe(true);
-  expect(short.fits).toBe(true);
-  expect(long.height).toBe(short.height);
-  expect(long.replay).toEqual(short.replay);
-});
+    expect(long.fits).toBe(true);
+    expect(short.fits).toBe(true);
+    expect(long.height).toBe(short.height);
+    expect(long.replay).toEqual(short.replay);
+  },
+);
 
-test("A duel stays put when Safari bounces with no keyboard", async ({
-  page,
-}) => {
-  const modeBar = page
-    .getByRole("button", { name: en.nav.backAria, exact: true })
-    .locator("..");
+unlocked(
+  "A duel stays put when Safari bounces with no keyboard",
+  async ({ page }) => {
+    const modeBar = page
+      .getByRole("button", { name: en.nav.backAria, exact: true })
+      .locator("..");
 
-  await startNumbers(page);
+    await startNumbers(page);
 
-  await expect(modeBar).toBeVisible();
+    await expect(modeBar).toBeVisible();
 
-  const before = (await modeBar.boundingBox())?.y;
+    const before = (await modeBar.boundingBox())?.y;
 
-  expect(before).toBeDefined();
+    expect(before).toBeDefined();
 
-  await moveViewport(page, BOUNCE);
-  // Give the page a render to follow the bounce, as it did before #424.
-  await page.evaluate(
-    () =>
-      new Promise((done) =>
-        requestAnimationFrame(() => requestAnimationFrame(done)),
-      ),
-  );
-  expect((await modeBar.boundingBox())?.y).toBe(before);
-});
+    await moveViewport(page, BOUNCE);
+    // Give the page a render to follow the bounce, as it did before #424.
+    await page.evaluate(
+      () =>
+        new Promise((done) =>
+          requestAnimationFrame(() => requestAnimationFrame(done)),
+        ),
+    );
+    expect((await modeBar.boundingBox())?.y).toBe(before);
+  },
+);
 
 /** The longest meaning in the packs (ja-en): it wraps to two lines on a phone (#658). */
 const LONGEST_MEANING = "thanks for the food (before eating)";
@@ -267,51 +278,55 @@ test("Wordbies' close word tags stay apart and in the scene above the phone keyb
     .toBe(true);
 });
 
-test("Typing race's text fits above the phone keyboard", async ({ page }) => {
-  await page.goto("/arcade/avalanche-run");
-  await page.getByRole("button", { name: en.start }).click();
-  await page.getByRole("button", { name: en.keyboardTip.done }).click();
-  await expect(
-    page.getByRole("textbox", { name: en.race.inputLabel }),
-  ).toBeEditable();
-  await moveViewport(page, KEYBOARD_UP);
-  // The text board ends where the play area does: the last line shown.
-  await expectAboveKeyboard(
-    page,
-    page.locator("label").filter({ hasText: en.race.textLabel }),
-  );
-});
+unlocked(
+  "Typing race's text fits above the phone keyboard",
+  async ({ page }) => {
+    await page.goto("/arcade/avalanche-run");
+    await page.getByRole("button", { name: en.start }).click();
+    await page.getByRole("button", { name: en.keyboardTip.done }).click();
+    await expect(
+      page.getByRole("textbox", { name: en.race.inputLabel }),
+    ).toBeEditable();
+    await moveViewport(page, KEYBOARD_UP);
+    // The text board ends where the play area does: the last line shown.
+    await expectAboveKeyboard(
+      page,
+      page.locator("label").filter({ hasText: en.race.textLabel }),
+    );
+  },
+);
 
-test("Dance-off's answer box spans the row under REPLAY and SLOWER, above the phone keyboard", async ({
-  page,
-}) => {
-  // PACK's one-time keyboard tip already seen, so START goes straight to play.
-  await page.addInitScript(() => {
-    localStorage.setItem("keyboardTip.ko", "1");
-  });
-  await page.goto("/arcade/dance-off");
-  await page.getByRole("button", { name: en.start }).click();
-  const box = page.getByRole("textbox", { name: en.listening.answerLabel });
-  const slower = page.getByRole("button", { name: en.listening.slowerAria });
+unlocked(
+  "Dance-off's answer box spans the row under REPLAY and SLOWER, above the phone keyboard",
+  async ({ page }) => {
+    // PACK's one-time keyboard tip already seen, so START goes straight to play.
+    await page.addInitScript(() => {
+      localStorage.setItem("keyboardTip.ko", "1");
+    });
+    await page.goto("/arcade/dance-off");
+    await page.getByRole("button", { name: en.start }).click();
+    const box = page.getByRole("textbox", { name: en.listening.answerLabel });
+    const slower = page.getByRole("button", { name: en.listening.slowerAria });
 
-  await expect(box).toBeEditable();
+    await expect(box).toBeEditable();
 
-  // REPLAY and SLOWER have a row of their own, so the box keeps the row's width.
-  const boxAt = await box.boundingBox();
-  const slowerAt = await slower.boundingBox();
-  const width = page.viewportSize()?.width ?? 0;
+    // REPLAY and SLOWER have a row of their own, so the box keeps the row's width.
+    const boxAt = await box.boundingBox();
+    const slowerAt = await slower.boundingBox();
+    const width = page.viewportSize()?.width ?? 0;
 
-  expect(boxAt).not.toBeNull();
-  expect(slowerAt).not.toBeNull();
+    expect(boxAt).not.toBeNull();
+    expect(slowerAt).not.toBeNull();
 
-  if (boxAt && slowerAt) {
-    expect(boxAt.y).toBeGreaterThanOrEqual(slowerAt.y + slowerAt.height);
-    expect(boxAt.width).toBeGreaterThan(width * 0.8);
-  }
+    if (boxAt && slowerAt) {
+      expect(boxAt.y).toBeGreaterThanOrEqual(slowerAt.y + slowerAt.height);
+      expect(boxAt.width).toBeGreaterThan(width * 0.8);
+    }
 
-  await moveViewport(page, KEYBOARD_UP);
-  await expectAboveKeyboard(page, box);
-});
+    await moveViewport(page, KEYBOARD_UP);
+    await expectAboveKeyboard(page, box);
+  },
+);
 
 /** The lines a piece of text is laid out on, from its line boxes' tops. */
 const textLines = (page: Page, selector: string) =>
@@ -384,40 +399,23 @@ test("Stik's SIGN IN on the hub's strip opens sign-in", async ({ page }) => {
   ).toBeVisible();
 });
 
-/** Game over's review heading after a Ticket office duel lost with no traveller served. */
-const noTicket = t("numbers.noTicket", { n: RULES.startHearts });
-
-/** Loses a Ticket office duel with a wrong answer for each heart, up to game over. */
-async function loseNumbers(page: Page) {
-  await startNumbers(page);
-  const input = page.getByRole("textbox");
-
-  for (let left = RULES.startHearts - 1; left >= 0; left--) {
-    // The box is live once the round is: typing before it is cleared.
-    await expect(input).toBeEditable();
-    // No time or date is written 99:99, no sum makes 9999 and no price costs it.
-    await input.fill("9999");
-    await input.press("Enter");
-    // The next answer waits for this one's heart to break.
-    await expect(
-      page.getByRole("img", {
-        name: t("heartsAria", {
-          who: en.you,
-          n: left,
-          max: RULES.startHearts,
-        }),
-      }),
-    ).toBeVisible();
-  }
-
-  await expect(page.getByText(noTicket)).toBeVisible();
-}
-
 test("Stik's strip at game over keeps the review list in place, and its SIGN IN opens sign-in", async ({
   page,
 }) => {
-  await loseNumbers(page);
-  const review = page.getByText(noTicket);
+  // A guest's game over, in Wordbies, the one game a guest can open (#793).
+  await page.clock.install();
+  await page.goto("/arcade/wordbies");
+  const start = page.getByRole("button", { name: en.start });
+
+  await expectHydrated(start);
+  await start.click();
+  // PACK's one-time keyboard tip comes first.
+  await page.getByRole("button", { name: en.keyboardTip.done }).click();
+  // Every Wordbie walks through to Stik, a heart each, until none are left.
+  await fastForwardTo(page, gameOver(page));
+  const review = gameOver(page).getByText(
+    t("wordbies.gotThrough", { n: WORDBIES.hearts }),
+  );
   // Its place in the layout: tapping the button may scroll the board.
   const top = () =>
     review.evaluate((e) =>
@@ -434,7 +432,7 @@ test("Stik's strip at game over keeps the review list in place, and its SIGN IN 
   expect(await top()).toBe(before);
 });
 
-test("no screen scrolls sideways", async ({ page }) => {
+unlocked("no screen scrolls sideways", async ({ page }) => {
   await page.goto("/");
   await expect(
     page.getByRole("link", { name: new RegExp(en.nav.arcade) }),
