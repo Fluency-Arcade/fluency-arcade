@@ -61,6 +61,22 @@ export const wrongGap = (): Round => ({
   answerMs: 2500,
 });
 
+/** Gap Guard: a right answer to a gap sentence testing `itemId` (a grammar item or a word). */
+export const rightGap = (itemId: string): Round => {
+  const gap =
+    gaps.find((g) => g.tests === itemId && !("retired" in g && g.retired)) ??
+    GAP;
+
+  return {
+    itemId: gap.tests,
+    promptId: gap.id,
+    promptKind: "gap",
+    outcome: "correct",
+    given: gap.answer,
+    answerMs: 2000,
+  };
+};
+
 export type SeedDuel = {
   daysAgo: number;
   rounds: Round[];
