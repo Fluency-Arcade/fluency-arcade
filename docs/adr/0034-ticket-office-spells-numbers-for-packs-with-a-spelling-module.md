@@ -6,7 +6,9 @@
 
 **Korean** is the first (#878): native hours (세 시) and counts in the form before a counter (한, 두, 스무, 스물한 개), Sino-Korean minutes, dates, sums and prices, 유월 and 시월, no 일 before 십, 백, 천 or 만 (천 원, 만 원), prices spaced by 만 units (삼만 이천오백 원). Unit tests list native-checked examples of every kind and the edge numbers.
 
-**On screen.** For a written round Ticket office's speech bubble shows the text from the start of the round, over REPLAY and SLOWER, and beside SLOWER when the scene is too short; once the round is over it shows the same text, green or red. No chip turns it off: the ready screen already has too many options (#859). A pack without a module is heard only, as before; Spanish, French, Polish, Japanese and Chinese follow in #880.
+**Spanish** is next (#880): 12-hour times as Spanish says them, la una, las tres y cuarenta y cinco, y cuarto, y media and en punto, then the part of day (de la madrugada 1:00–5:59, de la mañana, del mediodía 12:00–12:59, de la tarde 13:00–20:59, de la noche 21:00–0:59), with no menos forms, which would change the hour said; dates el catorce de diciembre, with uno for the first (el uno de enero); un, veintiún and treinta y un before euros (un euro, veintiún euros, cien euros). Unit tests list examples of every kind and the edge numbers.
+
+**On screen.** For a written round Ticket office's speech bubble shows the text from the start of the round, over REPLAY and SLOWER, and beside SLOWER when the scene is too short; once the round is over it shows the same text, green or red. No chip turns it off: the ready screen already has too many options (#859). A pack without a module is heard only, as before; French, Polish, Japanese and Chinese follow, one PR each (#988–#991).
 
 ## Considered options
 
