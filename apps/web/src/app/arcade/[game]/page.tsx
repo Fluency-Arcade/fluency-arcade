@@ -1,19 +1,24 @@
 import { WORDBIES_ID } from "@fluency-arcade/core/config/game";
 import { ARCADE_GAMES } from "@fluency-arcade/core/features/arcade/arcadeGames";
 import {
+  arcadeLocks,
+  isLocked,
+} from "@fluency-arcade/core/features/arcade/arcadeUnlocks";
+import {
   GAME_SLUGS,
   type GameId,
   gameOfSlug,
 } from "@fluency-arcade/core/game/gamePaths";
 import { modeName } from "@fluency-arcade/core/game/modeName";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
 import { ScreenProvider } from "@/components/ScreenAccount";
 import { SoloScreen } from "@/features/arcade/SoloScreen";
 import { DuelSkeleton } from "@/features/duel/DuelSkeleton";
+import { loadStory } from "@/features/story/server/data/story";
 import { loadChosenMissedLists } from "@/features/study/server/data/missed";
 import { WordbiesScreen } from "@/features/wordbies/WordbiesScreen";
 import { WordbiesSkeleton } from "@/features/wordbies/WordbiesSkeleton";
@@ -119,13 +124,19 @@ async function WordbiesRun() {
 /**
  * A minigame, the account's missed items read alongside the account so they
  * arrive together: a practice duel from the Wordbook deals the missed
- * items from its first START.
+ * items from its first START. An ARCADE game still locked in the pack
+ * (#793) goes back to the ARCADE page, which says what unlocks it.
  */
 async function Game({ game }: { game: Exclude<GameId, typeof WORDBIES_ID> }) {
-  const [screen, missed] = await Promise.all([
+  const [screen, missed, story] = await Promise.all([
     loadScreen(),
     loadChosenMissedLists(),
+    loadStory(),
   ]);
+
+  if (isLocked(arcadeLocks(story.progress, screen.account.bests), game)) {
+    redirect("/arcade");
+  }
 
   return (
     <ScreenProvider {...screen}>
