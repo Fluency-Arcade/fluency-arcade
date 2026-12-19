@@ -4,6 +4,10 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { usePlaySound } from "@/features/sound/usePlaySound";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
+/** A tile's height and the gap between tiles; CAN YOU READ …? keeps two rows' room from them. */
+export const TILE_HEIGHT = 176;
+export const TILE_GAP = 14;
+
 /** The bars' heights, rising, of which a tile shows the first `bars`. */
 const BAR_HEIGHTS = ["18%", "41%", "68%", "100%"] as const;
 
@@ -59,7 +63,7 @@ export const tileStyles = StyleSheet.create({
     flexDirection: "row",
     flexWrap: "wrap",
     alignContent: "flex-start",
-    gap: 14,
+    gap: TILE_GAP,
     // Room for the right column's shadow.
     paddingRight: 8,
   },
@@ -71,7 +75,7 @@ const styles = StyleSheet.create({
     // Two to a row: half the row, less half the gap.
     width: "47.5%",
     flexGrow: 1,
-    height: 176,
+    height: TILE_HEIGHT,
     justifyContent: "flex-end",
     gap: 6,
     padding: 14,

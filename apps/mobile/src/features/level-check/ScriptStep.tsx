@@ -13,7 +13,7 @@ import { useTranslations } from "use-intl";
 import { LangText } from "@/components/LangText";
 import { PixelButton } from "@/components/ui/PixelButton";
 
-import { AnswerTile, tileStyles } from "./AnswerTile";
+import { AnswerTile, TILE_GAP, TILE_HEIGHT, tileStyles } from "./AnswerTile";
 import { levelStyles } from "./levelStyles";
 
 const ANSWERS = Object.keys(SCRIPT_ANSWERS) as ScriptAnswer[];
@@ -77,5 +77,5 @@ export function ScriptStep({
 
 const styles = StyleSheet.create({
   // Two rows' height, so CONTINUE sits where it does on WHERE ARE YOU?.
-  pair: { height: 2 * 176 + 14 },
+  pair: { height: 2 * TILE_HEIGHT + TILE_GAP },
 });
