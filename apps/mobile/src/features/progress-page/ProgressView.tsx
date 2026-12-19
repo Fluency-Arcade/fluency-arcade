@@ -27,13 +27,17 @@ function Since({ series }: { series: ProgressSeries | null }) {
   const { since } = series;
 
   if (!since) {
-    return <Text style={styles.since}>{t("progressPage.firstWeek")}</Text>;
+    return (
+      <Text numberOfLines={1} style={styles.since}>
+        {t("progressPage.firstWeek")}
+      </Text>
+    );
   }
 
   const date = dayText(since, series.points.at(-1)?.end ?? since, lang);
 
   return (
-    <Text style={styles.since}>
+    <Text numberOfLines={1} style={styles.since}>
       {series.firstWeek
         ? t("progressPage.firstWeekSince", { date })
         : t("progressPage.since", { date })}
@@ -80,17 +84,15 @@ export function ProgressView({
   );
 }
 
+/** The since line's height, which its loading block takes. */
+const SINCE_LINE = 16;
+
 const styles = StyleSheet.create({
   view: { gap: 22 },
   head: { gap: 12, marginRight: 8 },
-  // Centred, not on the baseline, so the loading block keeps the line's height.
-  pack: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    alignItems: "center",
-    columnGap: 12,
-    rowGap: 4,
-  },
+  // One line, centred rather than on the baseline, so the loading block keeps
+  // its height; a since line too long for a narrow phone ends in an ellipsis.
+  pack: { flexDirection: "row", alignItems: "center", columnGap: 12 },
   lang: {
     fontFamily: fonts.pixelBold,
     fontSize: 16,
@@ -100,15 +102,16 @@ const styles = StyleSheet.create({
   },
   since: {
     fontFamily: fonts.pixel,
+    flexShrink: 1,
     fontSize: 13,
-    lineHeight: 16,
+    lineHeight: SINCE_LINE,
     letterSpacing: 1,
     color: colors.line,
   },
   // A light block on the dark grid.
   sinceBlock: {
     width: 160,
-    height: 16,
+    height: SINCE_LINE,
     backgroundColor: "rgba(214, 201, 221, 0.22)",
   },
   cards: { gap: 28, paddingBottom: 8 },

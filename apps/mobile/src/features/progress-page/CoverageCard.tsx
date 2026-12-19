@@ -119,6 +119,10 @@ export function CoverageCard({
   );
 }
 
+/** A difficulty's figures line and its bar, whose heights its loading blocks take. */
+const STAT_LINE = 16;
+const BAR_H = 22;
+
 const styles = StyleSheet.create({
   tiers: { gap: 12 },
   tier: { gap: 5 },
@@ -133,19 +137,19 @@ const styles = StyleSheet.create({
   stat: {
     fontFamily: fonts.pixel,
     fontSize: 12,
-    lineHeight: 16,
+    lineHeight: STAT_LINE,
     letterSpacing: 1,
     color: colors.softInk,
   },
-  statBlock: { width: 180, height: 16 },
+  statBlock: { width: 180, height: STAT_LINE },
   bar: {
     flexDirection: "row",
-    height: 22,
+    height: BAR_H,
     backgroundColor: colors.white,
     borderWidth: 3,
     borderColor: colors.ink,
   },
-  barBlock: { height: 22 },
+  barBlock: { height: BAR_H },
   solid: { backgroundColor: colors.ink },
   seen: { backgroundColor: colors.player },
   swatch: { width: 10, height: 10 },
