@@ -65,7 +65,40 @@ export type SeedDuel = {
   daysAgo: number;
   rounds: Round[];
   minigameId?: MinigameId;
+  /** Word Strike's direction (toTarget when left out); other minigames keep none. */
+  direction?: "toTarget" | "toBase";
 };
+
+/**
+ * A word's duels in all six games and directions a word can be answered in,
+ * a right answer in each, from `daysAgo` days back: the most a word stats
+ * page shows.
+ */
+export const sixWays = (
+  word: (typeof WORDS)[number],
+  daysAgo = 1,
+): SeedDuel[] => [
+  { daysAgo, rounds: [right(word)] },
+  {
+    daysAgo,
+    direction: "toBase",
+    rounds: [
+      { ...right(word), promptKind: "toBase", given: word.base[0] ?? null },
+    ],
+  },
+  { daysAgo, minigameId: "multiple-choice", rounds: [right(word)] },
+  {
+    daysAgo,
+    minigameId: "matching-pairs",
+    rounds: [{ ...right(word), promptKind: "matchToTarget" }],
+  },
+  {
+    daysAgo,
+    minigameId: "typing-race",
+    rounds: [{ ...right(word), promptKind: "typing" }],
+  },
+  { daysAgo, minigameId: "listening", rounds: [right(word)] },
+];
 
 /** Stores the duels, oldest first, with their rounds and the item stats they add up to. */
 export async function seedHistory(userId: string, duels: SeedDuel[]) {
@@ -94,7 +127,8 @@ export async function seedHistory(userId: string, duels: SeedDuel[]) {
         userId,
         packId: PACK,
         minigameId,
-        direction: minigameId === "word-strike" ? "toTarget" : null,
+        direction:
+          minigameId === "word-strike" ? (d.direction ?? "toTarget") : null,
         score: 0,
         stageReached: 1,
         rounds: d.rounds.length,

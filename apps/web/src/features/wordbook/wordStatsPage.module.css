@@ -113,6 +113,8 @@
 }
 
 .chips {
+  /* Holds the chips' screen-reader words, which would widen the page. */
+  position: relative;
   display: flex;
   gap: 8px;
   align-items: flex-start;
