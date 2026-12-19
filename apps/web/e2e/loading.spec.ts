@@ -318,8 +318,12 @@ function wordStatsParts(page: Page, rows: 1 | 2): Part[] {
     },
     { at: page.getByRole("img").first(), sides: whole },
     ...Array.from({ length: rows }, (_, nth): Part[] => [
-      // The last row has no rule under it, so only the first's height counts.
-      { at: games.nth(nth), nth, sides: nth === 0 ? whole : ["x", "y"] },
+      // The last row has no rule under it, so only a first row with one under it has its height counted.
+      {
+        at: games.nth(nth),
+        nth,
+        sides: nth < rows - 1 ? whole : ["x", "y"],
+      },
       { at: games.nth(nth).locator("> span").first(), nth, sides: text },
       { at: games.nth(nth).getByRole("img"), nth, sides: whole },
     ]).flat(),
