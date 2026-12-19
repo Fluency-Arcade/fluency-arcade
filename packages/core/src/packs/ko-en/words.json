@@ -567,7 +567,8 @@
       "country",
       "nation"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["travel"]
   },
   {
     "id": "학생.student",
@@ -2786,7 +2787,8 @@
       "clock",
       "watch"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "잎.leaf",
@@ -2878,7 +2880,8 @@
       "underground",
       "basement"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["town"]
   },
   {
     "id": "지하철.subway",
@@ -2891,7 +2894,8 @@
       "tube"
     ],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["town","travel"]
   },
   {
     "id": "사무실.office",
@@ -3478,7 +3482,8 @@
       "schoolyard",
       "sports ground"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["town"]
   },
   {
     "id": "동쪽.east",
@@ -4156,7 +4161,8 @@
     "base": [
       "address"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["town"]
   },
   {
     "id": "파티.party",
@@ -4256,7 +4262,8 @@
     "base": [
       "calendar"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "소풍.picnic",
@@ -5769,7 +5776,8 @@
       "direction",
       "way"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["travel"]
   },
   {
     "id": "대회.competition",
@@ -6762,7 +6770,8 @@
       "bottom",
       "ground"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "서비스.service",
@@ -7540,7 +7549,8 @@
       "way in"
     ],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["town"]
   },
   {
     "id": "배우.actor",
@@ -8095,7 +8105,8 @@
       "inhabitant",
       "inhabitants"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["town"]
   },
   {
     "id": "존재.existence",
@@ -8884,7 +8895,8 @@
       "capital (city)",
       "capital city"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["town"]
   },
   {
     "id": "지도자.leader",
@@ -9527,7 +9539,8 @@
     "base": [
       "continent"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "범인.criminal",
@@ -9788,7 +9801,8 @@
     "base": [
       "compass"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "농부.farmer",
@@ -10240,7 +10254,8 @@
     "base": [
       "to wash"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "쉬다.rest",
@@ -10324,7 +10339,8 @@
       "to come down",
       "to fall"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["travel"]
   },
   {
     "id": "보내다.send",
@@ -10536,7 +10552,8 @@
     "base": [
       "to fly"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["travel"]
   },
   {
     "id": "켜다.turn-on",
@@ -10858,7 +10875,8 @@
     "base": [
       "to cross"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "방문하다.visit",
@@ -11213,7 +11231,8 @@
     "base": [
       "clean"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "비싸다.expensive",
@@ -11446,7 +11465,8 @@
       "dirty",
       "filthy"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "외롭다.lonely",
@@ -11565,7 +11585,8 @@
     "base": [
       "seat"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["travel"]
   },
   {
     "id": "여기.here",
@@ -11812,6 +11833,292 @@
       "way out"
     ],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["town","travel"]
+  },
+  {
+    "id": "횡단보도.crosswalk",
+    "kind": "word",
+    "target": "횡단보도",
+    "base": [
+      "crosswalk",
+      "pedestrian crossing",
+      "zebra crossing"
+    ],
+    "tier": 2,
+    "topics": [
+      "town"
+    ]
+  },
+  {
+    "id": "신호등.traffic-light",
+    "kind": "word",
+    "target": "신호등",
+    "base": [
+      "traffic light",
+      "traffic signal",
+      "stoplight"
+    ],
+    "tier": 2,
+    "topics": [
+      "town"
+    ]
+  },
+  {
+    "id": "사거리.intersection",
+    "kind": "word",
+    "target": "사거리",
+    "base": [
+      "intersection",
+      "crossroads"
+    ],
+    "tier": 2,
+    "topics": [
+      "town"
+    ]
+  },
+  {
+    "id": "골목.alley",
+    "kind": "word",
+    "target": "골목",
+    "base": [
+      "alley",
+      "side street",
+      "lane"
+    ],
+    "tier": 3,
+    "topics": [
+      "town"
+    ]
+  },
+  {
+    "id": "편의점.convenience-store",
+    "kind": "word",
+    "target": "편의점",
+    "base": [
+      "convenience store"
+    ],
+    "tier": 2,
+    "topics": [
+      "town",
+      "shopping"
+    ]
+  },
+  {
+    "id": "빵집.bakery",
+    "kind": "word",
+    "target": "빵집",
+    "base": [
+      "bakery"
+    ],
+    "tier": 2,
+    "topics": [
+      "food",
+      "town"
+    ]
+  },
+  {
+    "id": "미용실.hair-salon",
+    "kind": "word",
+    "target": "미용실",
+    "base": [
+      "hair salon",
+      "beauty salon",
+      "hairdresser's"
+    ],
+    "tier": 2,
+    "topics": [
+      "town"
+    ]
+  },
+  {
+    "id": "시청.city-hall",
+    "kind": "word",
+    "target": "시청",
+    "base": [
+      "city hall",
+      "town hall"
+    ],
+    "tier": 3,
+    "topics": [
+      "town"
+    ]
+  },
+  {
+    "id": "주차장.parking-lot",
+    "kind": "word",
+    "target": "주차장",
+    "base": [
+      "parking lot",
+      "car park"
+    ],
+    "tier": 2,
+    "topics": [
+      "town",
+      "travel"
+    ]
+  },
+  {
+    "id": "광장.square",
+    "kind": "word",
+    "target": "광장",
+    "base": [
+      "square (plaza)",
+      "plaza",
+      "square"
+    ],
+    "tier": 3,
+    "topics": [
+      "town"
+    ]
+  },
+  {
+    "id": "항구.harbour",
+    "kind": "word",
+    "target": "항구",
+    "base": [
+      "harbour",
+      "harbor",
+      "port"
+    ],
+    "tier": 3,
+    "topics": [
+      "travel",
+      "town"
+    ]
+  },
+  {
+    "id": "고속도로.highway",
+    "kind": "word",
+    "target": "고속도로",
+    "base": [
+      "highway",
+      "motorway",
+      "expressway",
+      "freeway"
+    ],
+    "tier": 3,
+    "topics": [
+      "travel",
+      "town"
+    ]
+  },
+  {
+    "id": "출발.departure",
+    "kind": "word",
+    "target": "출발",
+    "base": [
+      "departure",
+      "setting off"
+    ],
+    "tier": 2,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "예약하다.book",
+    "kind": "word",
+    "target": "예약하다",
+    "base": [
+      "to book (a room)",
+      "to reserve",
+      "to book"
+    ],
+    "tier": 2,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "숙소.accommodation",
+    "kind": "word",
+    "target": "숙소",
+    "base": [
+      "accommodation",
+      "lodging",
+      "place to stay"
+    ],
+    "tier": 3,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "비자.visa",
+    "kind": "word",
+    "target": "비자",
+    "base": [
+      "visa"
+    ],
+    "tier": 3,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "승객.passenger",
+    "kind": "word",
+    "target": "승객",
+    "base": [
+      "passenger"
+    ],
+    "tier": 3,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "왕복.round-trip",
+    "kind": "word",
+    "target": "왕복",
+    "base": [
+      "round trip",
+      "return trip"
+    ],
+    "tier": 3,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "편도.one-way",
+    "kind": "word",
+    "target": "편도",
+    "base": [
+      "one-way (trip)",
+      "one-way",
+      "single (trip)"
+    ],
+    "tier": 3,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "환승하다.transfer",
+    "kind": "word",
+    "target": "환승하다",
+    "base": [
+      "to transfer (between trains or buses)",
+      "to transfer",
+      "to change (trains or buses)"
+    ],
+    "tier": 3,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "여행사.travel-agency",
+    "kind": "word",
+    "target": "여행사",
+    "base": [
+      "travel agency"
+    ],
+    "tier": 3,
+    "topics": [
+      "travel"
+    ]
   }
 ]

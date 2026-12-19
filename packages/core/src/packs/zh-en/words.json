@@ -21,7 +21,8 @@
     "target": "爸爸",
     "reading": "bàba",
     "base": ["dad", "father", "daddy"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "杯子.cup",
@@ -30,7 +31,8 @@
     "reading": "bēizi",
     "base": ["cup", "glass"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["food"]
   },
   {
     "id": "北京.beijing",
@@ -62,7 +64,8 @@
     "target": "菜",
     "reading": "cài",
     "base": ["dish (food)", "dish", "vegetable"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "茶.tea",
@@ -71,7 +74,8 @@
     "reading": "chá",
     "base": ["tea"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["food"]
   },
   {
     "id": "吃.to-eat",
@@ -79,7 +83,8 @@
     "target": "吃",
     "reading": "chī",
     "base": ["to eat"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "出租车.taxi",
@@ -88,7 +93,8 @@
     "reading": "chūzūchē",
     "base": ["taxi", "cab"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel"]
   },
   {
     "id": "打电话.to-make-a-phone-call",
@@ -120,7 +126,8 @@
     "target": "电脑",
     "reading": "diànnǎo",
     "base": ["computer"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "电视.television",
@@ -128,7 +135,8 @@
     "target": "电视",
     "reading": "diànshì",
     "base": ["television", "TV"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "电影.film",
@@ -136,7 +144,8 @@
     "target": "电影",
     "reading": "diànyǐng",
     "base": ["film", "movie"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "东西.thing",
@@ -192,7 +201,8 @@
     "target": "儿子",
     "reading": "érzi",
     "base": ["son"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "二.two-number",
@@ -209,7 +219,8 @@
     "reading": "fànguǎn",
     "base": ["restaurant"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["food","town"]
   },
   {
     "id": "飞机.plane",
@@ -217,7 +228,8 @@
     "target": "飞机",
     "reading": "fēijī",
     "base": ["plane", "aeroplane", "airplane"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["travel"]
   },
   {
     "id": "分钟.minute",
@@ -241,7 +253,8 @@
     "target": "工作",
     "reading": "gōngzuò",
     "base": ["work", "job", "to work"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "狗.dog",
@@ -249,7 +262,8 @@
     "target": "狗",
     "reading": "gǒu",
     "base": ["dog"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "汉语.chinese-language",
@@ -273,7 +287,8 @@
     "target": "喝",
     "reading": "hē",
     "base": ["to drink"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "和.and",
@@ -322,7 +337,8 @@
     "reading": "huǒchēzhàn",
     "base": ["train station", "railway station", "station"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel","town"]
   },
   {
     "id": "几.how-many-small-number",
@@ -338,7 +354,8 @@
     "target": "家",
     "reading": "jiā",
     "base": ["home", "family", "house"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "叫.to-be-called",
@@ -402,7 +419,8 @@
     "target": "老师",
     "reading": "lǎoshī",
     "base": ["teacher"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "冷.cold-temperature",
@@ -442,7 +460,8 @@
     "target": "妈妈",
     "reading": "māma",
     "base": ["mum", "mom", "mother", "mummy", "mommy"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "买.to-buy",
@@ -450,7 +469,8 @@
     "target": "买",
     "reading": "mǎi",
     "base": ["to buy"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["shopping"]
   },
   {
     "id": "猫.cat",
@@ -458,7 +478,8 @@
     "target": "猫",
     "reading": "māo",
     "base": ["cat"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "没.not-have-not",
@@ -482,7 +503,8 @@
     "target": "米饭",
     "reading": "mǐfàn",
     "base": ["rice (cooked)", "rice"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "名字.name",
@@ -490,7 +512,8 @@
     "target": "名字",
     "reading": "míngzi",
     "base": ["name"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "明天.tomorrow",
@@ -546,7 +569,8 @@
     "target": "女儿",
     "reading": "nǚ'ér",
     "base": ["daughter"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "朋友.friend",
@@ -554,7 +578,8 @@
     "target": "朋友",
     "reading": "péngyou",
     "base": ["friend"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "漂亮.pretty",
@@ -570,7 +595,8 @@
     "target": "苹果",
     "reading": "píngguǒ",
     "base": ["apple"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "七.seven",
@@ -595,7 +621,8 @@
     "reading": "qián",
     "base": ["money"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "请.please",
@@ -627,7 +654,8 @@
     "target": "人",
     "reading": "rén",
     "base": ["person", "people"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "认识.to-know-a-person",
@@ -666,7 +694,8 @@
     "reading": "shāngdiàn",
     "base": ["shop", "store"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["town","shopping"]
   },
   {
     "id": "上.up",
@@ -730,7 +759,8 @@
     "target": "书",
     "reading": "shū",
     "base": ["book"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "谁.who",
@@ -755,7 +785,8 @@
     "target": "水果",
     "reading": "shuǐguǒ",
     "base": ["fruit"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "睡觉.to-sleep",
@@ -763,7 +794,8 @@
     "target": "睡觉",
     "reading": "shuìjiào",
     "base": ["to sleep", "to go to bed"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "说话.to-speak",
@@ -819,7 +851,8 @@
     "target": "天气",
     "reading": "tiānqì",
     "base": ["weather"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "听.to-listen",
@@ -835,7 +868,8 @@
     "target": "同学",
     "reading": "tóngxué",
     "base": ["classmate", "schoolmate"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "喂.hello-on-the-phone",
@@ -899,7 +933,8 @@
     "target": "下雨",
     "reading": "xiàyǔ",
     "base": ["to rain", "rain"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "先生.mr",
@@ -907,7 +942,8 @@
     "target": "先生",
     "reading": "xiānsheng",
     "base": ["Mr", "mister", "sir", "gentleman", "husband"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "现在.now",
@@ -939,7 +975,8 @@
     "target": "小姐",
     "reading": "xiǎojie",
     "base": ["miss", "young lady"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "写.to-write",
@@ -971,7 +1008,8 @@
     "target": "学生",
     "reading": "xuésheng",
     "base": ["student", "pupil"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "学习.to-study",
@@ -987,7 +1025,8 @@
     "target": "学校",
     "reading": "xuéxiào",
     "base": ["school"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "一.one",
@@ -1003,7 +1042,8 @@
     "target": "衣服",
     "reading": "yīfu",
     "base": ["clothes", "clothing"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["shopping"]
   },
   {
     "id": "医生.doctor-physician",
@@ -1011,7 +1051,8 @@
     "target": "医生",
     "reading": "yīshēng",
     "base": ["doctor (physician)", "doctor", "physician"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "医院.hospital",
@@ -1020,7 +1061,8 @@
     "reading": "yīyuàn",
     "base": ["hospital"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["body","town"]
   },
   {
     "id": "椅子.chair",
@@ -1028,7 +1070,8 @@
     "target": "椅子",
     "reading": "yǐzi",
     "base": ["chair"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "有.to-have",
@@ -1116,7 +1159,8 @@
     "target": "桌子",
     "reading": "zhuōzi",
     "base": ["table (furniture)", "desk"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "字.character-written",
@@ -1180,7 +1224,8 @@
     "target": "报纸",
     "reading": "bàozhǐ",
     "base": ["newspaper", "paper"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "比.than",
@@ -1196,7 +1241,8 @@
     "target": "便宜",
     "reading": "piányi",
     "base": ["cheap", "inexpensive"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["shopping"]
   },
   {
     "id": "别.don-t",
@@ -1212,7 +1258,8 @@
     "target": "唱歌",
     "reading": "chànggē",
     "base": ["to sing", "to sing a song"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "出.to-go-out",
@@ -1228,7 +1275,8 @@
     "target": "穿",
     "reading": "chuān",
     "base": ["to wear (clothes)", "to wear", "to put on"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["shopping"]
   },
   {
     "id": "船.boat",
@@ -1236,7 +1284,8 @@
     "target": "船",
     "reading": "chuán",
     "base": ["boat", "ship"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["travel"]
   },
   {
     "id": "从.from",
@@ -1260,7 +1309,8 @@
     "target": "打篮球",
     "reading": "dǎ lánqiú",
     "base": ["to play basketball", "basketball"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "大家.everyone",
@@ -1292,7 +1342,8 @@
     "target": "弟弟",
     "reading": "dìdi",
     "base": ["younger brother", "little brother", "brother"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "第一.first",
@@ -1316,7 +1367,8 @@
     "target": "房间",
     "reading": "fángjiān",
     "base": ["room"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "非常.very",
@@ -1332,7 +1384,8 @@
     "target": "服务员",
     "reading": "fúwùyuán",
     "base": ["waiter", "waitress", "attendant"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "高.tall",
@@ -1356,7 +1409,8 @@
     "target": "哥哥",
     "reading": "gēge",
     "base": ["older brother", "big brother", "brother"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "给.to-give-hand-over",
@@ -1373,7 +1427,8 @@
     "reading": "gōnggòng qìchē",
     "base": ["bus"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel"]
   },
   {
     "id": "公斤.kilogram",
@@ -1381,7 +1436,8 @@
     "target": "公斤",
     "reading": "gōngjīn",
     "base": ["kilogram", "kilo", "kg"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["shopping"]
   },
   {
     "id": "公司.company",
@@ -1389,7 +1445,8 @@
     "target": "公司",
     "reading": "gōngsī",
     "base": ["company", "firm"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "贵.expensive",
@@ -1397,7 +1454,8 @@
     "target": "贵",
     "reading": "guì",
     "base": ["expensive", "costly"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["shopping"]
   },
   {
     "id": "还.still",
@@ -1413,7 +1471,8 @@
     "target": "孩子",
     "reading": "háizi",
     "base": ["child (general)", "kid", "children"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "好吃.tasty",
@@ -1421,7 +1480,8 @@
     "target": "好吃",
     "reading": "hǎochī",
     "base": ["tasty", "delicious"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "号.number-in-a-series",
@@ -1470,7 +1530,8 @@
     "reading": "jīchǎng",
     "base": ["airport"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel"]
   },
   {
     "id": "鸡蛋.egg",
@@ -1478,7 +1539,8 @@
     "target": "鸡蛋",
     "reading": "jīdàn",
     "base": ["egg", "chicken egg"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "教室.classroom",
@@ -1486,7 +1548,8 @@
     "target": "教室",
     "reading": "jiàoshì",
     "base": ["classroom"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "介绍.to-introduce",
@@ -1502,7 +1565,8 @@
     "target": "姐姐",
     "reading": "jiějie",
     "base": ["older sister", "big sister", "sister"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "近.near",
@@ -1535,7 +1599,8 @@
     "reading": "kāfēi",
     "base": ["coffee"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["food"]
   },
   {
     "id": "开始.to-begin",
@@ -1551,7 +1616,8 @@
     "target": "考试",
     "reading": "kǎoshì",
     "base": ["exam", "test", "to take an exam"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "可能.maybe",
@@ -1575,7 +1641,8 @@
     "target": "课",
     "reading": "kè",
     "base": ["lesson", "class"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "快.fast",
@@ -1599,7 +1666,8 @@
     "target": "累",
     "reading": "lèi",
     "base": ["tired"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "离.away-from",
@@ -1623,7 +1691,8 @@
     "target": "路",
     "reading": "lù",
     "base": ["road", "path", "way"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["travel","town"]
   },
   {
     "id": "旅游.to-travel",
@@ -1631,7 +1700,8 @@
     "target": "旅游",
     "reading": "lǚyóu",
     "base": ["to travel", "tourism", "trip"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["travel"]
   },
   {
     "id": "卖.to-sell",
@@ -1639,7 +1709,8 @@
     "target": "卖",
     "reading": "mài",
     "base": ["to sell"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["shopping"]
   },
   {
     "id": "慢.slow",
@@ -1671,7 +1742,8 @@
     "target": "妹妹",
     "reading": "mèimei",
     "base": ["younger sister", "little sister", "sister"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "门.door",
@@ -1679,7 +1751,8 @@
     "target": "门",
     "reading": "mén",
     "base": ["door", "gate"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "男人.man",
@@ -1687,7 +1760,8 @@
     "target": "男人",
     "reading": "nánrén",
     "base": ["man", "men"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "您.you-polite",
@@ -1704,7 +1778,8 @@
     "reading": "niúnǎi",
     "base": ["milk"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["food"]
   },
   {
     "id": "女人.woman",
@@ -1712,7 +1787,8 @@
     "target": "女人",
     "reading": "nǚrén",
     "base": ["woman", "women"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "旁边.beside",
@@ -1728,7 +1804,8 @@
     "target": "跑步",
     "reading": "pǎobù",
     "base": ["to run", "to jog", "running"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "票.ticket",
@@ -1737,7 +1814,8 @@
     "reading": "piào",
     "base": ["ticket"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel"]
   },
   {
     "id": "妻子.wife",
@@ -1745,7 +1823,8 @@
     "target": "妻子",
     "reading": "qīzi",
     "base": ["wife"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "起床.to-get-up",
@@ -1769,7 +1848,8 @@
     "target": "晴",
     "reading": "qíng",
     "base": ["sunny", "clear (weather)"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "去年.last-year",
@@ -1793,7 +1873,8 @@
     "target": "上班",
     "reading": "shàngbān",
     "base": ["to go to work", "to work"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "身体.body",
@@ -1801,7 +1882,8 @@
     "target": "身体",
     "reading": "shēntǐ",
     "base": ["body", "health"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "生病.to-be-ill",
@@ -1809,7 +1891,8 @@
     "target": "生病",
     "reading": "shēngbìng",
     "base": ["to be ill", "to get sick", "ill", "sick"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "生日.birthday",
@@ -1817,7 +1900,8 @@
     "target": "生日",
     "reading": "shēngrì",
     "base": ["birthday"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "时间.time-duration",
@@ -1858,7 +1942,8 @@
     "target": "送",
     "reading": "sòng",
     "base": ["to give (as a gift)", "to send", "to deliver", "to see off"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["shopping"]
   },
   {
     "id": "所以.so",
@@ -1882,7 +1967,8 @@
     "target": "踢",
     "reading": "tī",
     "base": ["to kick", "to play (football)"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "题.question-exam",
@@ -1898,7 +1984,8 @@
     "target": "跳舞",
     "reading": "tiàowǔ",
     "base": ["to dance"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "外.outside",
@@ -1922,7 +2009,8 @@
     "target": "玩",
     "reading": "wán",
     "base": ["to play (have fun)", "to play", "to have fun"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "晚上.evening",
@@ -1970,7 +2058,8 @@
     "target": "洗",
     "reading": "xǐ",
     "base": ["to wash"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "西瓜.watermelon",
@@ -1978,7 +2067,8 @@
     "target": "西瓜",
     "reading": "xīguā",
     "base": ["watermelon"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "向.towards",
@@ -2018,7 +2108,8 @@
     "target": "姓",
     "reading": "xìng",
     "base": ["surname", "family name", "to be surnamed"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "休息.to-rest",
@@ -2034,7 +2125,8 @@
     "target": "雪",
     "reading": "xuě",
     "base": ["snow"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "颜色.colour",
@@ -2050,7 +2142,8 @@
     "target": "眼睛",
     "reading": "yǎnjing",
     "base": ["eye", "eyes"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "羊肉.mutton",
@@ -2058,7 +2151,8 @@
     "target": "羊肉",
     "reading": "yángròu",
     "base": ["mutton", "lamb"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "药.medicine",
@@ -2067,7 +2161,8 @@
     "reading": "yào",
     "base": ["medicine", "drug"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["body"]
   },
   {
     "id": "要.to-want",
@@ -2123,7 +2218,8 @@
     "target": "阴",
     "reading": "yīn",
     "base": ["cloudy", "overcast"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "游泳.to-swim",
@@ -2131,7 +2227,8 @@
     "target": "游泳",
     "reading": "yóuyǒng",
     "base": ["to swim", "swimming"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "右边.right-side",
@@ -2147,7 +2244,8 @@
     "target": "鱼",
     "reading": "yú",
     "base": ["fish"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "元.yuan",
@@ -2155,7 +2253,8 @@
     "target": "元",
     "reading": "yuán",
     "base": ["yuan", "dollar"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["shopping"]
   },
   {
     "id": "远.far",
@@ -2171,7 +2270,8 @@
     "target": "运动",
     "reading": "yùndòng",
     "base": ["sport (exercise)", "sport", "exercise", "movement"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "再.again",
@@ -2203,7 +2303,8 @@
     "target": "丈夫",
     "reading": "zhàngfu",
     "base": ["husband"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "找.to-look-for",
@@ -2243,7 +2344,8 @@
     "target": "自行车",
     "reading": "zìxíngchē",
     "base": ["bicycle", "bike"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["travel"]
   },
   {
     "id": "走.to-walk",
@@ -2275,7 +2377,8 @@
     "target": "阿姨",
     "reading": "āyí",
     "base": ["aunt", "auntie"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "矮.short-height",
@@ -2291,7 +2394,8 @@
     "target": "爱好",
     "reading": "àihào",
     "base": ["hobby", "interest"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "安静.quiet",
@@ -2307,7 +2411,8 @@
     "target": "班",
     "reading": "bān",
     "base": ["class (group)", "class", "shift"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "搬.to-move-house",
@@ -2315,7 +2420,8 @@
     "target": "搬",
     "reading": "bān",
     "base": ["to move (house)", "to move", "to carry"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "办法.way",
@@ -2331,7 +2437,8 @@
     "target": "办公室",
     "reading": "bàngōngshì",
     "base": ["office"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "半.half",
@@ -2356,7 +2463,8 @@
     "reading": "bāo",
     "base": ["bag", "package", "to wrap"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "饱.full-after-eating",
@@ -2364,7 +2472,8 @@
     "target": "饱",
     "reading": "bǎo",
     "base": ["full (after eating)", "full"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "北方.the-north",
@@ -2380,7 +2489,8 @@
     "target": "鼻子",
     "reading": "bízi",
     "base": ["nose"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "比较.relatively",
@@ -2396,7 +2506,8 @@
     "target": "比赛",
     "reading": "bǐsài",
     "base": ["match (a game)", "competition", "game", "contest"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "必须.must",
@@ -2428,7 +2539,8 @@
     "target": "表演",
     "reading": "biǎoyǎn",
     "base": ["performance (act)", "performance", "to perform", "show"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "别人.other-people",
@@ -2436,7 +2548,8 @@
     "target": "别人",
     "reading": "biéren",
     "base": ["other people", "others"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "宾馆.hotel",
@@ -2445,7 +2558,8 @@
     "reading": "bīnguǎn",
     "base": ["hotel", "guesthouse"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel"]
   },
   {
     "id": "冰箱.fridge",
@@ -2453,7 +2567,8 @@
     "target": "冰箱",
     "reading": "bīngxiāng",
     "base": ["fridge", "refrigerator"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "菜单.menu",
@@ -2462,7 +2577,8 @@
     "reading": "càidān",
     "base": ["menu"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["food"]
   },
   {
     "id": "参加.to-take-part",
@@ -2478,7 +2594,8 @@
     "target": "草",
     "reading": "cǎo",
     "base": ["grass"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "差.bad",
@@ -2495,7 +2612,8 @@
     "reading": "chāoshì",
     "base": ["supermarket"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["town","shopping"]
   },
   {
     "id": "衬衫.shirt",
@@ -2503,7 +2621,8 @@
     "target": "衬衫",
     "reading": "chènshān",
     "base": ["shirt"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "成绩.results-marks",
@@ -2511,7 +2630,8 @@
     "target": "成绩",
     "reading": "chéngjì",
     "base": ["results (marks)", "results", "grade", "score"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "城市.city",
@@ -2519,7 +2639,8 @@
     "target": "城市",
     "reading": "chéngshì",
     "base": ["city", "town"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "迟到.to-be-late",
@@ -2551,7 +2672,8 @@
     "target": "厨房",
     "reading": "chúfáng",
     "base": ["kitchen"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "春.spring-season",
@@ -2559,7 +2681,8 @@
     "target": "春",
     "reading": "chūn",
     "base": ["spring (season)", "spring"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "词语.expression",
@@ -2583,7 +2706,8 @@
     "target": "打扫",
     "reading": "dǎsǎo",
     "base": ["to clean", "to sweep"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "打算.to-plan",
@@ -2615,7 +2739,8 @@
     "target": "蛋糕",
     "reading": "dàngāo",
     "base": ["cake"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "当然.of-course",
@@ -2631,7 +2756,8 @@
     "target": "地",
     "reading": "dì",
     "base": ["ground", "earth", "land"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "地方.place",
@@ -2648,7 +2774,8 @@
     "reading": "dìtiě",
     "base": ["underground", "subway", "metro", "tube"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel","town"]
   },
   {
     "id": "地图.map",
@@ -2657,7 +2784,8 @@
     "reading": "dìtú",
     "base": ["map"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel"]
   },
   {
     "id": "灯.lamp",
@@ -2665,7 +2793,8 @@
     "target": "灯",
     "reading": "dēng",
     "base": ["lamp", "light"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "低.low",
@@ -2682,7 +2811,8 @@
     "reading": "diàntī",
     "base": ["lift", "elevator"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["home"]
   },
   {
     "id": "电子.electronic",
@@ -2706,7 +2836,8 @@
     "target": "冬",
     "reading": "dōng",
     "base": ["winter"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "动物.animal",
@@ -2714,7 +2845,8 @@
     "target": "动物",
     "reading": "dòngwù",
     "base": ["animal"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "短.short-length",
@@ -2730,7 +2862,8 @@
     "target": "锻炼",
     "reading": "duànliàn",
     "base": ["to exercise", "to work out", "to train"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "多么.how-exclamation",
@@ -2746,7 +2879,8 @@
     "target": "饿",
     "reading": "è",
     "base": ["hungry"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "而且.moreover",
@@ -2762,7 +2896,8 @@
     "target": "耳朵",
     "reading": "ěrduo",
     "base": ["ear", "ears"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "发烧.to-have-a-fever",
@@ -2770,7 +2905,8 @@
     "target": "发烧",
     "reading": "fāshāo",
     "base": ["to have a fever", "fever"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "发现.to-discover",
@@ -2810,7 +2946,8 @@
     "target": "附近",
     "reading": "fùjìn",
     "base": ["nearby", "near", "vicinity"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "复习.to-revise",
@@ -2834,7 +2971,8 @@
     "target": "感冒",
     "reading": "gǎnmào",
     "base": ["cold (illness)", "to catch a cold", "flu"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "干净.clean",
@@ -2842,7 +2980,8 @@
     "target": "干净",
     "reading": "gānjìng",
     "base": ["clean"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "刚才.just-now",
@@ -2882,7 +3021,8 @@
     "target": "公园",
     "reading": "gōngyuán",
     "base": ["park"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "故事.story",
@@ -2898,7 +3038,8 @@
     "target": "刮",
     "reading": "guā",
     "base": ["to blow (wind)", "to scrape", "to shave"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "关.to-close",
@@ -2946,7 +3087,8 @@
     "target": "果汁",
     "reading": "guǒzhī",
     "base": ["juice", "fruit juice"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "过去.the-past",
@@ -2978,7 +3120,8 @@
     "target": "河",
     "reading": "hé",
     "base": ["river"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "黑板.blackboard",
@@ -2986,7 +3129,8 @@
     "target": "黑板",
     "reading": "hēibǎn",
     "base": ["blackboard"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "护照.passport",
@@ -2995,7 +3139,8 @@
     "reading": "hùzhào",
     "base": ["passport"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel"]
   },
   {
     "id": "花.flower",
@@ -3003,7 +3148,8 @@
     "target": "花",
     "reading": "huā",
     "base": ["flower", "to spend"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "花园.garden",
@@ -3011,7 +3157,8 @@
     "target": "花园",
     "reading": "huāyuán",
     "base": ["garden"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "画.to-draw",
@@ -3019,7 +3166,8 @@
     "target": "画",
     "reading": "huà",
     "base": ["to draw", "to paint", "painting", "picture"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "坏.bad",
@@ -3035,7 +3183,8 @@
     "target": "环境",
     "reading": "huánjìng",
     "base": ["environment", "surroundings"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "换.to-change",
@@ -3059,7 +3208,8 @@
     "target": "会议",
     "reading": "huìyì",
     "base": ["meeting", "conference"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "或者.or-in-statements",
@@ -3099,7 +3249,8 @@
     "target": "季节",
     "reading": "jìjié",
     "base": ["season"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "检查.to-check",
@@ -3131,7 +3282,8 @@
     "target": "健康",
     "reading": "jiànkāng",
     "base": ["healthy", "health"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "讲.to-speak",
@@ -3147,7 +3299,8 @@
     "target": "角",
     "reading": "jiǎo",
     "base": ["corner", "horn", "angle"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "脚.foot",
@@ -3155,7 +3308,8 @@
     "target": "脚",
     "reading": "jiǎo",
     "base": ["foot", "feet"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "教.to-teach",
@@ -3184,7 +3338,8 @@
     "target": "街道",
     "reading": "jiēdào",
     "base": ["street"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "节目.programme",
@@ -3192,7 +3347,8 @@
     "target": "节目",
     "reading": "jiémù",
     "base": ["programme", "program", "show"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "节日.festival",
@@ -3200,7 +3356,8 @@
     "target": "节日",
     "reading": "jiérì",
     "base": ["festival", "holiday"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "结婚.to-marry",
@@ -3208,7 +3365,8 @@
     "target": "结婚",
     "reading": "jiéhūn",
     "base": ["to marry", "to get married"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "结束.to-end",
@@ -3232,7 +3390,8 @@
     "target": "借",
     "reading": "jiè",
     "base": ["to borrow", "to lend"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "经常.often",
@@ -3256,7 +3415,8 @@
     "target": "经理",
     "reading": "jīnglǐ",
     "base": ["manager"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "久.long-time",
@@ -3312,7 +3472,8 @@
     "target": "渴",
     "reading": "kě",
     "base": ["thirsty"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "刻.quarter-of-an-hour",
@@ -3328,7 +3489,8 @@
     "target": "客人",
     "reading": "kèrén",
     "base": ["guest", "visitor", "customer"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "空调.air-conditioning",
@@ -3336,7 +3498,8 @@
     "target": "空调",
     "reading": "kōngtiáo",
     "base": ["air conditioning", "air conditioner", "AC"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "口.mouth-opening",
@@ -3344,7 +3507,8 @@
     "target": "口",
     "reading": "kǒu",
     "base": ["mouth (opening)", "mouth", "opening"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "哭.to-cry",
@@ -3360,7 +3524,8 @@
     "target": "裤子",
     "reading": "kùzi",
     "base": ["trousers", "pants"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "筷子.chopsticks",
@@ -3369,7 +3534,8 @@
     "reading": "kuàizi",
     "base": ["chopsticks", "chopstick"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["food"]
   },
   {
     "id": "蓝.blue",
@@ -3409,7 +3575,8 @@
     "target": "礼物",
     "reading": "lǐwù",
     "base": ["gift", "present"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "历史.history",
@@ -3425,7 +3592,8 @@
     "target": "脸",
     "reading": "liǎn",
     "base": ["face"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "练习.to-practise",
@@ -3441,7 +3609,8 @@
     "target": "邻居",
     "reading": "línjū",
     "base": ["neighbour", "neighbor"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "楼.building",
@@ -3449,7 +3618,8 @@
     "target": "楼",
     "reading": "lóu",
     "base": ["building", "floor (storey)", "floor"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "绿.green",
@@ -3465,7 +3635,8 @@
     "target": "马",
     "reading": "mǎ",
     "base": ["horse"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "马上.at-once",
@@ -3489,7 +3660,8 @@
     "target": "帽子",
     "reading": "màozi",
     "base": ["hat", "cap"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "米.metre",
@@ -3506,7 +3678,8 @@
     "reading": "miànbāo",
     "base": ["bread"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["food"]
   },
   {
     "id": "面条.noodles",
@@ -3514,7 +3687,8 @@
     "target": "面条",
     "reading": "miàntiáo",
     "base": ["noodles"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "明白.to-understand",
@@ -3538,7 +3712,8 @@
     "target": "奶奶",
     "reading": "nǎinai",
     "base": ["grandma (father's mother)", "grandma", "grandmother"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "南.south",
@@ -3570,7 +3745,8 @@
     "target": "年级",
     "reading": "niánjí",
     "base": ["grade (school year)", "grade", "year"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "年轻.young",
@@ -3586,7 +3762,8 @@
     "target": "鸟",
     "reading": "niǎo",
     "base": ["bird"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "努力.to-work-hard",
@@ -3602,7 +3779,8 @@
     "target": "爬山",
     "reading": "páshān",
     "base": ["to climb a mountain", "to go hiking", "mountain climbing"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "盘子.plate",
@@ -3610,7 +3788,8 @@
     "target": "盘子",
     "reading": "pánzi",
     "base": ["plate", "dish"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "胖.fat",
@@ -3618,7 +3797,8 @@
     "target": "胖",
     "reading": "pàng",
     "base": ["fat", "plump"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "啤酒.beer",
@@ -3626,7 +3806,8 @@
     "target": "啤酒",
     "reading": "píjiǔ",
     "base": ["beer"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "葡萄.grape",
@@ -3634,7 +3815,8 @@
     "target": "葡萄",
     "reading": "pútao",
     "base": ["grape", "grapes"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "普通话.mandarin",
@@ -3674,7 +3856,8 @@
     "target": "骑",
     "reading": "qí",
     "base": ["to ride"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["travel"]
   },
   {
     "id": "铅笔.pencil",
@@ -3682,7 +3865,8 @@
     "target": "铅笔",
     "reading": "qiānbǐ",
     "base": ["pencil"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "清楚.clear",
@@ -3698,7 +3882,8 @@
     "target": "秋",
     "reading": "qiū",
     "base": ["autumn", "fall"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "裙子.skirt",
@@ -3706,7 +3891,8 @@
     "target": "裙子",
     "reading": "qúnzi",
     "base": ["skirt", "dress"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "然后.then",
@@ -3771,7 +3957,8 @@
     "target": "上网",
     "reading": "shàngwǎng",
     "base": ["to go online", "to surf the internet"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "生气.angry",
@@ -3803,7 +3990,8 @@
     "target": "瘦",
     "reading": "shòu",
     "base": ["thin", "slim"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "叔叔.uncle-father-s-younger-brother",
@@ -3811,7 +3999,8 @@
     "target": "叔叔",
     "reading": "shūshu",
     "base": ["uncle (father's younger brother)", "uncle"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "舒服.comfortable",
@@ -3827,7 +4016,8 @@
     "target": "树",
     "reading": "shù",
     "base": ["tree"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "数学.maths",
@@ -3835,7 +4025,8 @@
     "target": "数学",
     "reading": "shùxué",
     "base": ["maths", "mathematics", "math"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "刷.to-brush",
@@ -3843,7 +4034,8 @@
     "target": "刷",
     "reading": "shuā",
     "base": ["to brush", "brush"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "水平.level",
@@ -3859,7 +4051,8 @@
     "target": "司机",
     "reading": "sījī",
     "base": ["driver", "chauffeur"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["travel","work"]
   },
   {
     "id": "虽然.although",
@@ -3875,7 +4068,8 @@
     "target": "太阳",
     "reading": "tàiyáng",
     "base": ["sun"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "糖.sugar",
@@ -3883,7 +4077,8 @@
     "target": "糖",
     "reading": "táng",
     "base": ["sugar", "sweets", "candy"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "特别.especially",
@@ -3899,7 +4094,8 @@
     "target": "疼",
     "reading": "téng",
     "base": ["painful", "to hurt", "sore"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "提高.to-improve",
@@ -3915,7 +4111,8 @@
     "target": "体育",
     "reading": "tǐyù",
     "base": ["sport (school subject)", "PE", "physical education", "sport"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "甜.sweet",
@@ -3923,7 +4120,8 @@
     "target": "甜",
     "reading": "tián",
     "base": ["sweet"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "同事.colleague",
@@ -3931,7 +4129,8 @@
     "target": "同事",
     "reading": "tóngshì",
     "base": ["colleague", "co-worker"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "同意.to-agree",
@@ -3947,7 +4146,8 @@
     "target": "头发",
     "reading": "tóufa",
     "base": ["hair"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "突然.suddenly-abrupt",
@@ -3963,7 +4163,8 @@
     "target": "图书馆",
     "reading": "túshūguǎn",
     "base": ["library"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "腿.leg",
@@ -3971,7 +4172,8 @@
     "target": "腿",
     "reading": "tuǐ",
     "base": ["leg"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "完成.to-complete",
@@ -3987,7 +4189,8 @@
     "target": "碗",
     "reading": "wǎn",
     "base": ["bowl"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "万.ten-thousand",
@@ -4052,7 +4255,8 @@
     "target": "洗澡",
     "reading": "xǐzǎo",
     "base": ["to take a bath", "to have a shower", "to bathe"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "西.west",
@@ -4068,7 +4272,8 @@
     "target": "夏",
     "reading": "xià",
     "base": ["summer"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "先.first",
@@ -4100,7 +4305,8 @@
     "target": "香蕉",
     "reading": "xiāngjiāo",
     "base": ["banana"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "像.to-resemble",
@@ -4124,7 +4330,8 @@
     "target": "校长",
     "reading": "xiàozhǎng",
     "base": ["head teacher", "headteacher", "principal"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "鞋.shoe",
@@ -4132,7 +4339,8 @@
     "target": "鞋",
     "reading": "xié",
     "base": ["shoe", "shoes"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "新闻.news-reports",
@@ -4148,7 +4356,8 @@
     "target": "新鲜",
     "reading": "xīnxiān",
     "base": ["fresh"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "信.letter-mail",
@@ -4165,7 +4374,8 @@
     "reading": "xínglixiāng",
     "base": ["suitcase", "luggage"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel"]
   },
   {
     "id": "兴趣.interest",
@@ -4173,7 +4383,8 @@
     "target": "兴趣",
     "reading": "xìngqù",
     "base": ["interest"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "熊猫.panda",
@@ -4181,7 +4392,8 @@
     "target": "熊猫",
     "reading": "xióngmāo",
     "base": ["panda"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "需要.to-need",
@@ -4205,7 +4417,8 @@
     "target": "眼镜",
     "reading": "yǎnjìng",
     "base": ["glasses", "spectacles"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "要求.to-require",
@@ -4221,7 +4434,8 @@
     "target": "爷爷",
     "reading": "yéye",
     "base": ["grandpa (father's father)", "grandpa", "grandfather"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "一般.usually",
@@ -4309,7 +4523,8 @@
     "target": "音乐",
     "reading": "yīnyuè",
     "base": ["music"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "银行.bank",
@@ -4318,7 +4533,8 @@
     "reading": "yínháng",
     "base": ["bank (money)"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["town","shopping"]
   },
   {
     "id": "应该.should",
@@ -4350,7 +4566,8 @@
     "target": "游戏",
     "reading": "yóuxì",
     "base": ["game"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "有名.famous",
@@ -4390,7 +4607,8 @@
     "target": "月亮",
     "reading": "yuèliang",
     "base": ["moon (in the sky)", "moon"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "云.cloud",
@@ -4398,7 +4616,8 @@
     "target": "云",
     "reading": "yún",
     "base": ["cloud"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "站.to-stand",
@@ -4422,7 +4641,8 @@
     "target": "照片",
     "reading": "zhàopiàn",
     "base": ["photo", "photograph", "picture"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "照相机.camera",
@@ -4430,7 +4650,8 @@
     "target": "照相机",
     "reading": "zhàoxiàngjī",
     "base": ["camera"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "着急.worried",
@@ -4486,7 +4707,8 @@
     "target": "周末",
     "reading": "zhōumò",
     "base": ["weekend"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "主要.main",
@@ -4518,7 +4740,8 @@
     "target": "字典",
     "reading": "zìdiǎn",
     "base": ["dictionary (of characters)", "dictionary"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "自己.oneself",
@@ -4550,7 +4773,8 @@
     "target": "作业",
     "reading": "zuòyè",
     "base": ["homework", "assignment"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "作用.effect",
@@ -4686,7 +4910,8 @@
     "target": "笔记本",
     "reading": "bǐjìběn",
     "base": ["notebook", "laptop"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "毕业.to-graduate",
@@ -4694,7 +4919,8 @@
     "target": "毕业",
     "reading": "bìyè",
     "base": ["to graduate", "graduation"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "标准.standard",
@@ -4734,7 +4960,8 @@
     "target": "饼干",
     "reading": "bǐnggān",
     "base": ["biscuit", "cookie", "cracker"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "并且.and-also",
@@ -4750,7 +4977,8 @@
     "target": "博士",
     "reading": "bóshì",
     "base": ["doctor (PhD)", "PhD", "doctorate"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "不但.not-only-but-also",
@@ -4798,7 +5026,8 @@
     "target": "擦",
     "reading": "cā",
     "base": ["to wipe", "to rub", "to erase"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "猜.to-guess",
@@ -4822,7 +5051,8 @@
     "target": "参观",
     "reading": "cānguān",
     "base": ["to visit (a place)", "to visit", "to tour"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "差不多.almost",
@@ -4838,7 +5068,8 @@
     "target": "尝",
     "reading": "cháng",
     "base": ["to taste", "to try"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "超过.to-exceed",
@@ -4894,7 +5125,8 @@
     "target": "乘坐",
     "reading": "chéngzuò",
     "base": ["to travel by", "to ride", "to take (transport)"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "吃惊.surprised",
@@ -4918,7 +5150,8 @@
     "target": "出差",
     "reading": "chūchāi",
     "base": ["to go on a business trip", "business trip"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "出发.to-set-off",
@@ -4926,7 +5159,8 @@
     "target": "出发",
     "reading": "chūfā",
     "base": ["to set off", "to depart", "to start out"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "出生.to-be-born",
@@ -4950,7 +5184,8 @@
     "target": "窗户",
     "reading": "chuānghu",
     "base": ["window"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "词典.dictionary-of-words",
@@ -4958,7 +5193,8 @@
     "target": "词典",
     "reading": "cídiǎn",
     "base": ["dictionary (of words)", "dictionary"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "从来.always-up-to-now",
@@ -5014,7 +5250,8 @@
     "target": "打折",
     "reading": "dǎzhé",
     "base": ["to give a discount", "discount", "on sale"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "打针.to-give-an-injection",
@@ -5022,7 +5259,8 @@
     "target": "打针",
     "reading": "dǎzhēn",
     "base": ["to give an injection", "to have an injection", "injection"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "大夫.doctor-medical",
@@ -5030,7 +5268,8 @@
     "target": "大夫",
     "reading": "dàifu",
     "base": ["doctor (medical)", "doctor"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "大概.probably",
@@ -5046,7 +5285,8 @@
     "target": "大使馆",
     "reading": "dàshǐguǎn",
     "base": ["embassy"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel","town"]
   },
   {
     "id": "大约.about",
@@ -5078,7 +5318,8 @@
     "target": "戴",
     "reading": "dài",
     "base": ["to wear (glasses, a hat)", "to wear", "to put on"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "弹.to-play-an-instrument",
@@ -5086,7 +5327,8 @@
     "target": "弹",
     "reading": "tán",
     "base": ["to play (an instrument)", "to pluck"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "当地.local",
@@ -5110,7 +5352,8 @@
     "target": "刀",
     "reading": "dāo",
     "base": ["knife", "blade"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "导游.tour-guide",
@@ -5118,7 +5361,8 @@
     "target": "导游",
     "reading": "dǎoyóu",
     "base": ["tour guide", "guide"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel","work"]
   },
   {
     "id": "到处.everywhere",
@@ -5150,7 +5394,8 @@
     "target": "地球",
     "reading": "dìqiú",
     "base": ["the earth", "earth", "globe"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "地址.address",
@@ -5158,7 +5403,8 @@
     "target": "地址",
     "reading": "dìzhǐ",
     "base": ["address"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["town"]
   },
   {
     "id": "得意.pleased-with-oneself",
@@ -5222,7 +5468,8 @@
     "target": "堵车",
     "reading": "dǔchē",
     "base": ["traffic jam", "congestion"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "肚子.belly",
@@ -5230,7 +5477,8 @@
     "target": "肚子",
     "reading": "dùzi",
     "base": ["belly", "stomach", "tummy"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "断.to-break",
@@ -5270,7 +5518,8 @@
     "target": "儿童",
     "reading": "értóng",
     "base": ["child (formal)", "children"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "发.to-send",
@@ -5358,7 +5607,8 @@
     "target": "方向",
     "reading": "fāngxiàng",
     "base": ["direction"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "访问.to-visit-a-person",
@@ -5382,7 +5632,8 @@
     "target": "放暑假",
     "reading": "fàng shǔjià",
     "base": ["to have summer holidays", "summer holidays", "summer vacation"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "丰富.rich",
@@ -5398,7 +5649,8 @@
     "target": "风景",
     "reading": "fēngjǐng",
     "base": ["scenery", "landscape", "view"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "否则.otherwise",
@@ -5422,7 +5674,8 @@
     "target": "父亲",
     "reading": "fùqīn",
     "base": ["father (formal)", "father"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "负责.to-be-responsible-for",
@@ -5510,7 +5763,8 @@
     "target": "干杯",
     "reading": "gānbēi",
     "base": ["cheers", "to drink a toast"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "干燥.dry",
@@ -5566,7 +5820,8 @@
     "target": "工资",
     "reading": "gōngzī",
     "base": ["wage", "salary", "pay"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "公里.kilometre",
@@ -5590,7 +5845,8 @@
     "target": "购物",
     "reading": "gòuwù",
     "base": ["to shop", "shopping"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "够.enough",
@@ -5646,7 +5902,8 @@
     "target": "顾客",
     "reading": "gùkè",
     "base": ["customer", "client"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "挂.to-hang",
@@ -5670,7 +5927,8 @@
     "target": "观众",
     "reading": "guānzhòng",
     "base": ["audience", "spectators", "viewers"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "管理.to-manage",
@@ -5710,7 +5968,8 @@
     "target": "逛",
     "reading": "guàng",
     "base": ["to stroll", "to wander", "to go window-shopping"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["town","free-time"]
   },
   {
     "id": "规定.rule",
@@ -5758,7 +6017,8 @@
     "target": "咳嗽",
     "reading": "késou",
     "base": ["to cough", "cough"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "海洋.ocean",
@@ -5766,7 +6026,8 @@
     "target": "海洋",
     "reading": "hǎiyáng",
     "base": ["ocean", "sea"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "害羞.shy",
@@ -5782,7 +6043,8 @@
     "target": "寒假",
     "reading": "hánjià",
     "base": ["winter holiday", "winter vacation"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "汗.sweat",
@@ -5790,7 +6052,8 @@
     "target": "汗",
     "reading": "hàn",
     "base": ["sweat", "perspiration"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "航班.flight",
@@ -5798,7 +6061,8 @@
     "target": "航班",
     "reading": "hángbān",
     "base": ["flight"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "好处.benefit",
@@ -5854,7 +6118,8 @@
     "target": "猴子",
     "reading": "hóuzi",
     "base": ["monkey"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "后悔.to-regret",
@@ -5902,7 +6167,8 @@
     "target": "护士",
     "reading": "hùshi",
     "base": ["nurse"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body","work"]
   },
   {
     "id": "怀疑.to-doubt",
@@ -5942,7 +6208,8 @@
     "target": "火",
     "reading": "huǒ",
     "base": ["fire"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "获得.to-obtain",
@@ -6030,7 +6297,8 @@
     "target": "记者",
     "reading": "jìzhě",
     "base": ["reporter", "journalist"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "技术.technology",
@@ -6070,7 +6338,8 @@
     "target": "加班",
     "reading": "jiābān",
     "base": ["to work overtime", "overtime"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "加油站.petrol-station",
@@ -6078,7 +6347,8 @@
     "target": "加油站",
     "reading": "jiāyóuzhàn",
     "base": ["petrol station", "gas station", "filling station"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel","town"]
   },
   {
     "id": "家具.furniture",
@@ -6086,7 +6356,8 @@
     "target": "家具",
     "reading": "jiājù",
     "base": ["furniture"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "假.fake",
@@ -6103,7 +6374,8 @@
     "reading": "jiàgé",
     "base": ["price"],
     "tier": 3,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "坚持.to-persist",
@@ -6143,7 +6415,8 @@
     "target": "奖金",
     "reading": "jiǎngjīn",
     "base": ["bonus", "prize money"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "降低.to-lower",
@@ -6159,7 +6432,8 @@
     "target": "交",
     "reading": "jiāo",
     "base": ["to hand in", "to pay", "to make (friends)"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "交流.to-communicate",
@@ -6175,7 +6449,8 @@
     "target": "交通",
     "reading": "jiāotōng",
     "base": ["traffic", "transport", "transportation"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "骄傲.proud",
@@ -6191,7 +6466,8 @@
     "target": "饺子",
     "reading": "jiǎozi",
     "base": ["dumplings", "dumpling", "jiaozi"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "教授.professor",
@@ -6199,7 +6475,8 @@
     "target": "教授",
     "reading": "jiàoshòu",
     "base": ["professor"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "教育.education",
@@ -6223,7 +6500,8 @@
     "target": "节约",
     "reading": "jiéyuē",
     "base": ["to save", "to economise", "to economize"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "结果.result",
@@ -6279,7 +6557,8 @@
     "target": "京剧",
     "reading": "jīngjù",
     "base": ["Peking opera", "Beijing opera"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "经济.economy",
@@ -6327,7 +6606,8 @@
     "target": "警察",
     "reading": "jǐngchá",
     "base": ["police officer", "police", "policeman"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["town"]
   },
   {
     "id": "竞争.competition",
@@ -6351,7 +6631,8 @@
     "target": "镜子",
     "reading": "jìngzi",
     "base": ["mirror"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "究竟.actually",
@@ -6391,7 +6672,8 @@
     "target": "开玩笑",
     "reading": "kāiwánxiào",
     "base": ["to joke", "to make fun of", "to kid"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "看法.view",
@@ -6455,7 +6737,8 @@
     "target": "空气",
     "reading": "kōngqì",
     "base": ["air"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "恐怕.i-m-afraid",
@@ -6487,7 +6770,8 @@
     "target": "困",
     "reading": "kùn",
     "base": ["sleepy", "tired"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "困难.difficulty",
@@ -6511,7 +6795,8 @@
     "target": "垃圾桶",
     "reading": "lājītǒng",
     "base": ["rubbish bin", "bin", "trash can", "dustbin"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "拉.to-pull",
@@ -6527,7 +6812,8 @@
     "target": "辣",
     "reading": "là",
     "base": ["spicy", "hot (spicy)"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "来不及.too-late",
@@ -6579,7 +6865,8 @@
     "target": "老虎",
     "reading": "lǎohǔ",
     "base": ["tiger"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "冷静.calm",
@@ -6683,7 +6970,8 @@
     "target": "聊天",
     "reading": "liáotiān",
     "base": ["to chat", "chat"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "另外.in-addition",
@@ -6739,7 +7027,8 @@
     "target": "律师",
     "reading": "lǜshī",
     "base": ["lawyer", "solicitor", "attorney"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "乱.messy",
@@ -6780,7 +7069,8 @@
     "reading": "máojīn",
     "base": ["towel"],
     "tier": 3,
-    "everyday": true
+    "everyday": true,
+    "topics": ["home"]
   },
   {
     "id": "美丽.beautiful",
@@ -6813,7 +7103,8 @@
     "target": "免费",
     "reading": "miǎnfèi",
     "base": ["free (of charge)", "free", "free of charge"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "民族.ethnic-group",
@@ -6829,7 +7120,8 @@
     "target": "母亲",
     "reading": "mǔqīn",
     "base": ["mother (formal)", "mother"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "目的.purpose",
@@ -6901,7 +7193,8 @@
     "target": "农村",
     "reading": "nóngcūn",
     "base": ["countryside", "village", "rural area"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["town"]
   },
   {
     "id": "弄.to-do-handle",
@@ -6957,7 +7250,8 @@
     "target": "皮肤",
     "reading": "pífū",
     "base": ["skin"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "脾气.temper",
@@ -6981,7 +7275,8 @@
     "target": "乒乓球",
     "reading": "pīngpāngqiú",
     "base": ["table tennis", "ping-pong"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "平时.usually",
@@ -7037,7 +7332,8 @@
     "target": "起飞",
     "reading": "qǐfēi",
     "base": ["to take off (plane)", "to take off", "take-off"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "起来.to-get-up",
@@ -7053,7 +7349,8 @@
     "target": "气候",
     "reading": "qìhòu",
     "base": ["climate"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "千万.be-sure-to",
@@ -7069,7 +7366,8 @@
     "target": "签证",
     "reading": "qiānzhèng",
     "base": ["visa"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "墙.wall",
@@ -7077,7 +7375,8 @@
     "target": "墙",
     "reading": "qiáng",
     "base": ["wall"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "敲.to-knock",
@@ -7093,7 +7392,8 @@
     "target": "桥",
     "reading": "qiáo",
     "base": ["bridge"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["town"]
   },
   {
     "id": "巧克力.chocolate",
@@ -7101,7 +7401,8 @@
     "target": "巧克力",
     "reading": "qiǎokèlì",
     "base": ["chocolate"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "亲戚.relative",
@@ -7109,7 +7410,8 @@
     "target": "亲戚",
     "reading": "qīnqi",
     "base": ["relative", "relatives", "relation"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "轻.light-weight",
@@ -7141,7 +7443,8 @@
     "target": "请假",
     "reading": "qǐngjià",
     "base": ["to ask for leave", "to take time off"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "请客.to-treat-someone",
@@ -7237,7 +7540,8 @@
     "target": "人民币",
     "reading": "rénmínbì",
     "base": ["renminbi", "RMB", "yuan"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "任何.any",
@@ -7253,7 +7557,8 @@
     "target": "任务",
     "reading": "rènwu",
     "base": ["task", "mission", "assignment"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "扔.to-throw",
@@ -7302,7 +7607,8 @@
     "target": "散步",
     "reading": "sànbù",
     "base": ["to go for a walk", "to take a walk", "to stroll"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "森林.forest",
@@ -7310,7 +7616,8 @@
     "target": "森林",
     "reading": "sēnlín",
     "base": ["forest"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "沙发.sofa",
@@ -7318,7 +7625,8 @@
     "target": "沙发",
     "reading": "shāfā",
     "base": ["sofa", "couch"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "伤心.sad",
@@ -7358,7 +7666,8 @@
     "target": "申请",
     "reading": "shēnqǐng",
     "base": ["to apply", "application"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "深.deep",
@@ -7438,7 +7747,8 @@
     "target": "狮子",
     "reading": "shīzi",
     "base": ["lion"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "湿润.moist",
@@ -7478,7 +7788,8 @@
     "target": "食品",
     "reading": "shípǐn",
     "base": ["food", "foodstuff"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "使用.to-use",
@@ -7502,7 +7813,8 @@
     "target": "市场",
     "reading": "shìchǎng",
     "base": ["market"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["town","shopping"]
   },
   {
     "id": "试.to-try",
@@ -7542,7 +7854,8 @@
     "target": "收入",
     "reading": "shōurù",
     "base": ["income", "earnings"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "收拾.to-tidy-up",
@@ -7550,7 +7863,8 @@
     "target": "收拾",
     "reading": "shōushi",
     "base": ["to tidy up (pack away)", "to pack", "to put in order"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "首都.capital-city",
@@ -7590,7 +7904,8 @@
     "target": "售货员",
     "reading": "shòuhuòyuán",
     "base": ["shop assistant", "salesperson", "sales clerk"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work","shopping"]
   },
   {
     "id": "输.to-lose-a-game",
@@ -7670,7 +7985,8 @@
     "target": "硕士",
     "reading": "shuòshì",
     "base": ["master's degree", "master (degree)"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "死.to-die",
@@ -7694,7 +8010,8 @@
     "target": "塑料袋",
     "reading": "sùliàodài",
     "base": ["plastic bag"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "酸.sour",
@@ -7702,7 +8019,8 @@
     "target": "酸",
     "reading": "suān",
     "base": ["sour", "acid"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "算.to-calculate",
@@ -7734,7 +8052,8 @@
     "target": "孙子",
     "reading": "sūnzi",
     "base": ["grandson"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "所有.all",
@@ -7774,7 +8093,8 @@
     "target": "汤",
     "reading": "tāng",
     "base": ["soup"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "躺.to-lie-down",
@@ -7918,7 +8238,8 @@
     "target": "袜子",
     "reading": "wàzi",
     "base": ["socks", "sock"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "完全.completely",
@@ -7934,7 +8255,8 @@
     "target": "网球",
     "reading": "wǎngqiú",
     "base": ["tennis"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "网站.website",
@@ -7974,7 +8296,8 @@
     "target": "味道",
     "reading": "wèidao",
     "base": ["taste", "flavour", "flavor", "smell"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "温度.temperature",
@@ -7982,7 +8305,8 @@
     "target": "温度",
     "reading": "wēndù",
     "base": ["temperature"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "文章.article",
@@ -8006,7 +8330,8 @@
     "target": "污染",
     "reading": "wūrǎn",
     "base": ["pollution", "to pollute"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "无聊.boring",
@@ -8046,7 +8371,8 @@
     "target": "洗衣机",
     "reading": "xǐyījī",
     "base": ["washing machine"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "西红柿.tomato",
@@ -8054,7 +8380,8 @@
     "target": "西红柿",
     "reading": "xīhóngshì",
     "base": ["tomato"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "咸.salty",
@@ -8062,7 +8389,8 @@
     "target": "咸",
     "reading": "xián",
     "base": ["salty"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "现代.modern",
@@ -8134,7 +8462,8 @@
     "target": "小说",
     "reading": "xiǎoshuō",
     "base": ["novel", "fiction"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "效果.effect",
@@ -8150,7 +8479,8 @@
     "target": "笑话",
     "reading": "xiàohua",
     "base": ["joke", "to laugh at"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "心情.mood",
@@ -8190,7 +8520,8 @@
     "target": "信用卡",
     "reading": "xìnyòngkǎ",
     "base": ["credit card"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "行.ok",
@@ -8262,7 +8593,8 @@
     "target": "血",
     "reading": "xuè",
     "base": ["blood"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "压力.pressure",
@@ -8278,7 +8610,8 @@
     "target": "牙膏",
     "reading": "yágāo",
     "base": ["toothpaste"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "亚洲.asia",
@@ -8310,7 +8643,8 @@
     "target": "研究生",
     "reading": "yánjiūshēng",
     "base": ["postgraduate", "graduate student"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "盐.salt",
@@ -8318,7 +8652,8 @@
     "target": "盐",
     "reading": "yán",
     "base": ["salt"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "演出.performance-show",
@@ -8326,7 +8661,8 @@
     "target": "演出",
     "reading": "yǎnchū",
     "base": ["performance (show)", "performance", "show", "to perform"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "演员.actor",
@@ -8334,7 +8670,8 @@
     "target": "演员",
     "reading": "yǎnyuán",
     "base": ["actor", "actress", "performer"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "阳光.sunlight",
@@ -8342,7 +8679,8 @@
     "target": "阳光",
     "reading": "yángguāng",
     "base": ["sunlight", "sunshine"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "养成.to-form-a-habit",
@@ -8375,7 +8713,8 @@
     "reading": "yàoshi",
     "base": ["key (for a lock)", "key"],
     "tier": 3,
-    "everyday": true
+    "everyday": true,
+    "topics": ["home"]
   },
   {
     "id": "也许.perhaps",
@@ -8391,7 +8730,8 @@
     "target": "叶子",
     "reading": "yèzi",
     "base": ["leaf", "leaves"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "页.page",
@@ -8423,7 +8763,8 @@
     "target": "艺术",
     "reading": "yìshù",
     "base": ["art"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "意见.opinion",
@@ -8455,7 +8796,8 @@
     "target": "饮料",
     "reading": "yǐnliào",
     "base": ["drink", "beverage"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "印象.impression",
@@ -8559,7 +8901,8 @@
     "target": "友谊",
     "reading": "yǒuyì",
     "base": ["friendship"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "于是.so",
@@ -8583,7 +8926,8 @@
     "target": "羽毛球",
     "reading": "yǔmáoqiú",
     "base": ["badminton", "shuttlecock"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "语法.grammar",
@@ -8647,7 +8991,8 @@
     "target": "约会",
     "reading": "yuēhuì",
     "base": ["date (romantic)", "date", "appointment", "to date"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "阅读.to-read",
@@ -8655,7 +9000,8 @@
     "target": "阅读",
     "reading": "yuèdú",
     "base": ["to read", "reading"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "允许.to-allow",
@@ -8671,7 +9017,8 @@
     "target": "杂志",
     "reading": "zázhì",
     "base": ["magazine"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "咱们.we-including-you",
@@ -8743,7 +9090,8 @@
     "target": "长江",
     "reading": "Cháng Jiāng",
     "base": ["the Yangtze River", "Yangtze", "Yangtze River"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "招聘.to-recruit",
@@ -8751,7 +9099,8 @@
     "target": "招聘",
     "reading": "zhāopìn",
     "base": ["to recruit", "to hire", "recruitment"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "著名.famous",
@@ -8775,7 +9124,8 @@
     "target": "整理",
     "reading": "zhěnglǐ",
     "base": ["to tidy up (sort out)", "to sort out", "to arrange"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "整齐.neat",
@@ -8863,7 +9213,8 @@
     "target": "职业",
     "reading": "zhíyè",
     "base": ["occupation", "profession", "career", "job"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "植物.plant",
@@ -8871,7 +9222,8 @@
     "target": "植物",
     "reading": "zhíwù",
     "base": ["plant"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "只好.to-have-to",
@@ -8967,7 +9319,8 @@
     "target": "猪",
     "reading": "zhū",
     "base": ["pig"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "逐渐.gradually",
@@ -9015,7 +9368,8 @@
     "target": "专业",
     "reading": "zhuānyè",
     "base": ["major (subject)", "major", "speciality", "professional"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "赚.to-earn",
@@ -9023,7 +9377,8 @@
     "target": "赚",
     "reading": "zhuàn",
     "base": ["to earn", "to make money"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "撞.to-hit",
@@ -9063,7 +9418,8 @@
     "target": "自然",
     "reading": "zìrán",
     "base": ["nature", "natural", "naturally"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "总结.to-sum-up",
@@ -9079,7 +9435,8 @@
     "target": "租",
     "reading": "zū",
     "base": ["to rent", "to hire", "rent"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "组成.to-make-up",
@@ -9103,7 +9460,8 @@
     "target": "嘴",
     "reading": "zuǐ",
     "base": ["mouth (body part)", "mouth"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "最好.best",
@@ -9135,7 +9493,8 @@
     "target": "作者",
     "reading": "zuòzhě",
     "base": ["author", "writer"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "座位.seat",
@@ -9143,7 +9502,8 @@
     "target": "座位",
     "reading": "zuòwèi",
     "base": ["seat"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "做生意.to-do-business",
@@ -9151,7 +9511,8 @@
     "target": "做生意",
     "reading": "zuò shēngyi",
     "base": ["to do business", "to run a business"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "雨.rain-noun",
@@ -9159,7 +9520,8 @@
     "target": "雨",
     "reading": "yǔ",
     "base": ["rain (noun)", "the rain"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "风.wind",
@@ -9167,7 +9529,8 @@
     "target": "风",
     "reading": "fēng",
     "base": ["wind"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "山.mountain",
@@ -9175,7 +9538,8 @@
     "target": "山",
     "reading": "shān",
     "base": ["mountain"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "手.hand",
@@ -9183,7 +9547,8 @@
     "target": "手",
     "reading": "shǒu",
     "base": ["hand"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "头.head",
@@ -9191,7 +9556,8 @@
     "target": "头",
     "reading": "tóu",
     "base": ["head"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "床.bed",
@@ -9199,7 +9565,8 @@
     "target": "床",
     "reading": "chuáng",
     "base": ["bed"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "肉.meat",
@@ -9207,7 +9574,8 @@
     "target": "肉",
     "reading": "ròu",
     "base": ["meat"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "鸡.chicken",
@@ -9215,7 +9583,8 @@
     "target": "鸡",
     "reading": "jī",
     "base": ["chicken"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "电话.telephone",
@@ -9231,7 +9600,8 @@
     "target": "早饭",
     "reading": "zǎofàn",
     "base": ["breakfast"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "午饭.lunch",
@@ -9239,7 +9609,8 @@
     "target": "午饭",
     "reading": "wǔfàn",
     "base": ["lunch"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "晚饭.dinner",
@@ -9247,7 +9618,8 @@
     "target": "晚饭",
     "reading": "wǎnfàn",
     "base": ["dinner"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "牙.tooth",
@@ -9255,7 +9627,8 @@
     "target": "牙",
     "reading": "yá",
     "base": ["tooth"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "湖.lake",
@@ -9263,7 +9636,8 @@
     "target": "湖",
     "reading": "hú",
     "base": ["lake"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "猪肉.pork",
@@ -9271,7 +9645,8 @@
     "target": "猪肉",
     "reading": "zhūròu",
     "base": ["pork"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "牛肉.beef",
@@ -9279,7 +9654,8 @@
     "target": "牛肉",
     "reading": "niúròu",
     "base": ["beef"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "邮局.post-office",
@@ -9287,7 +9663,8 @@
     "target": "邮局",
     "reading": "yóujú",
     "base": ["post office"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "老板.boss",
@@ -9295,7 +9672,8 @@
     "target": "老板",
     "reading": "lǎobǎn",
     "base": ["boss"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "大学.university",
@@ -9303,7 +9681,8 @@
     "target": "大学",
     "reading": "dàxué",
     "base": ["university"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "刷牙.to-brush-teeth",
@@ -9311,7 +9690,8 @@
     "target": "刷牙",
     "reading": "shuāyá",
     "base": ["to brush your teeth", "to brush teeth", "brush teeth"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "开车.to-drive",
@@ -9319,7 +9699,8 @@
     "target": "开车",
     "reading": "kāichē",
     "base": ["to drive a car", "to drive (a car)", "drive a car"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["travel"]
   },
   {
     "id": "上车.to-get-on-vehicle",
@@ -9327,7 +9708,8 @@
     "target": "上车",
     "reading": "shàngchē",
     "base": ["to get on (a bus or car)", "to get on", "to board"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["travel"]
   },
   {
     "id": "下车.to-get-off-vehicle",
@@ -9335,7 +9717,8 @@
     "target": "下车",
     "reading": "xiàchē",
     "base": ["to get off (a bus or car)", "to get off"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["travel"]
   },
   {
     "id": "外套.coat",
@@ -9343,7 +9726,8 @@
     "target": "外套",
     "reading": "wàitào",
     "base": ["coat"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "豆腐.tofu",
@@ -9351,7 +9735,8 @@
     "target": "豆腐",
     "reading": "dòufu",
     "base": ["tofu"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "土豆.potato",
@@ -9359,7 +9744,8 @@
     "target": "土豆",
     "reading": "tǔdòu",
     "base": ["potato"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "客厅.living-room",
@@ -9367,7 +9753,8 @@
     "target": "客厅",
     "reading": "kètīng",
     "base": ["living room"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "红绿灯.traffic-lights",
@@ -9375,7 +9762,8 @@
     "target": "红绿灯",
     "reading": "hónglǜdēng",
     "base": ["traffic lights", "traffic light", "stoplight"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["travel","town"]
   },
   {
     "id": "迷路.to-get-lost",
@@ -9383,7 +9771,8 @@
     "target": "迷路",
     "reading": "mílù",
     "base": ["to get lost", "to lose your way"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "围巾.scarf",
@@ -9391,7 +9780,8 @@
     "target": "围巾",
     "reading": "wéijīn",
     "base": ["scarf"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "现金.cash",
@@ -9400,7 +9790,8 @@
     "reading": "xiànjīn",
     "base": ["cash"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "银行卡.bank-card",
@@ -9409,7 +9800,8 @@
     "reading": "yínhángkǎ",
     "base": ["bank card"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "收据.receipt",
@@ -9418,7 +9810,8 @@
     "reading": "shōujù",
     "base": ["receipt"],
     "tier": 3,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "钱包.wallet",
@@ -9427,7 +9820,8 @@
     "reading": "qiánbāo",
     "base": ["wallet", "purse"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "出口.exit",
@@ -9445,7 +9839,8 @@
     "reading": "yàodiàn",
     "base": ["pharmacy", "chemist"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["body","town"]
   },
   {
     "id": "楼梯.stairs",
@@ -9454,7 +9849,8 @@
     "reading": "lóutī",
     "base": ["stairs"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["home"]
   },
   {
     "id": "冰.ice",
@@ -9462,7 +9858,8 @@
     "target": "冰",
     "reading": "bīng",
     "base": ["iced", "ice"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "哪里.where",
@@ -9478,7 +9875,8 @@
     "target": "块",
     "reading": "kuài",
     "base": ["kuai (spoken yuan)", "kuai"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["shopping"]
   },
   {
     "id": "慢用.enjoy-your-meal",
@@ -9486,7 +9884,8 @@
     "target": "慢用",
     "reading": "mànyòng",
     "base": ["enjoy your meal"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "车.vehicle",
@@ -9494,7 +9893,8 @@
     "target": "车",
     "reading": "chē",
     "base": ["vehicle", "car"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["travel"]
   },
   {
     "id": "付.to-pay",
@@ -9502,6 +9902,7 @@
     "target": "付",
     "reading": "fù",
     "base": ["to pay", "pay"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   }
 ]
