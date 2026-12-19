@@ -172,6 +172,7 @@ async function writtenPrompt(
       box.left >= edge.left &&
       box.right <= edge.right &&
       box.top >= edge.top &&
+      box.bottom <= edge.bottom &&
       el.scrollWidth <= el.clientWidth,
     );
   });
@@ -206,17 +207,29 @@ test.describe("Ticket office's written prompt in Spanish", () => {
   /** A short one, el diez de abril. */
   const short = (page: Page) => writtenPrompt(page, [0.3], "date");
 
-  test("fits the phone's scene, longest or short, and REPLAY never moves", async ({
-    page,
-  }) => {
-    const long = await longest(page);
-    const brief = await short(page);
+  // A longer line wraps upwards over SLOWER, so its height isn't the short one's.
+  for (const [where, size] of [
+    ["the phone's scene", null],
+    [
+      "a short phone scene, hanging under the patience",
+      { width: 375, height: 667 },
+    ],
+  ] as const) {
+    test(`fits ${where}, longest or short, and REPLAY never moves`, async ({
+      page,
+    }) => {
+      if (size) {
+        await page.setViewportSize(size);
+      }
 
-    expect(long.fits).toBe(true);
-    expect(brief.fits).toBe(true);
-    expect(long.height).toBe(brief.height);
-    expect(long.replay).toEqual(brief.replay);
-  });
+      const long = await longest(page);
+      const brief = await short(page);
+
+      expect(long.fits).toBe(true);
+      expect(brief.fits).toBe(true);
+      expect(long.replay).toEqual(brief.replay);
+    });
+  }
 
   test("fits a scene too short for the line over REPLAY, and REPLAY never moves", async ({
     page,
@@ -229,6 +242,45 @@ test.describe("Ticket office's written prompt in Spanish", () => {
     expect(long.fits).toBe(true);
     expect(brief.fits).toBe(true);
     expect(long.replay).toEqual(brief.replay);
+  });
+});
+
+test.describe("Ticket office heard only, in French", () => {
+  test.beforeEach(async ({ context }) => {
+    await context.addCookies([
+      { name: PACK_COOKIE, value: "fr-en", domain: "localhost", path: "/" },
+    ]);
+    await context.addInitScript(fakeSpeech, "fr-FR");
+  });
+
+  test("keeps what they said in the bubble over the traveller once the round is over", async ({
+    page,
+  }) => {
+    await page.goto("/play?game=numbers");
+    // Every random pick 0.1: a time.
+    await page.evaluate(() => {
+      Math.random = () => 0.1;
+    });
+    await page.getByRole("button", { name: en.start }).click();
+
+    const box = page.getByRole("textbox");
+
+    await expect(box).toBeEditable();
+
+    const replay = await page
+      .getByRole("button", { name: en.numbers.replayAria.time })
+      .boundingBox();
+    const said = page
+      .locator('[lang^="fr"]')
+      .filter({ hasText: await lastSaid(page) });
+
+    await box.fill("1111");
+    await box.press("Enter");
+    await expect(page.getByText(en.numbers.void)).toBeVisible();
+    await expect(said.first()).toBeVisible();
+
+    // Its left edge is REPLAY's, the bubble's, never out over the kiosk (#880).
+    expect((await said.first().boundingBox())?.x).toBe(replay?.x);
   });
 });
 
