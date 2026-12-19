@@ -12,6 +12,7 @@ Part of the code standards; [`docs/standards.md`](../standards.md) is the index.
 - **Don't swallow errors silently.** A `catch` either shows the player something or carries a comment saying what happens instead (`// Offline: no comebacks this time.`). Server code throws or logs; it never returns success it didn't have. Why: an empty catch hides the bug and the reader can't tell it was meant.
 - **The server checks everything the browser sends.** Server actions take `unknown`, parse with a strict zod schema and check ids against the pack (`duelSchema` and `isValidRound` in `src/server/history.ts`). Why: anyone can call a server action.
 - **An "is it empty?" check (to disable or hide a control) counts every kind of item it stands for**: for the Wordbook, word, gap and match items alike, not just one kind.
+- **A day word (TODAY, YESTERDAY, a date) names the calendar it is counted in, and one fact shows the same day on every screen.** Code that runs only on the server counts in the server's time zone (UTC on Vercel), so a day the player sees elsewhere in their own calendar is worked out in the browser too: the word stats page's LAST SEEN and chart dates use `usePlayerDay`, as the opened Wordbook row does. A screen that counts in UTC on purpose says so (`progressText.ts`). Why: LAST SEEN said 18 DEC on the word stats page while the row said TODAY for a player away from UTC (#647).
 
 ## TypeScript (§2)
 
