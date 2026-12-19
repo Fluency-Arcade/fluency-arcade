@@ -1,5 +1,6 @@
 import { WORDBIES } from "@fluency-arcade/core/config/game";
 import { type WordbiesState } from "@fluency-arcade/core/features/wordbies/wordbies";
+import { inDanger } from "@fluency-arcade/core/features/wordbies/wordbiesDanger";
 import { waveSize } from "@fluency-arcade/core/features/wordbies/wordbiesWaves";
 import { padScore } from "@fluency-arcade/core/game/duel";
 import { StyleSheet, Text, View } from "react-native";
@@ -11,7 +12,7 @@ import { colors, fonts } from "@/theme/theme";
 /** Top of the Wordbies board (`Wd53AApp`): your hearts, the wave and an account's best over the score, then the wave bar. */
 export function WordbiesHud({ state }: { state: WordbiesState }) {
   const t = useTranslations();
-  const { hearts, wave, knocked, best, score } = state;
+  const { hearts, wave, knocked, best, score, hurtKey } = state;
   const size = waveSize(wave);
 
   return (
@@ -21,6 +22,9 @@ export function WordbiesHud({ state }: { state: WordbiesState }) {
         <HeartRow
           count={hearts}
           max={WORDBIES.hearts}
+          breakingIndex={hurtKey ? hearts : null}
+          fxKey={hurtKey}
+          pulseIndex={inDanger(state) ? hearts - 1 : null}
           label={t("heartsAria", {
             who: t("you"),
             n: hearts,

@@ -1,11 +1,20 @@
 import { isWrongScript } from "@fluency-arcade/core/lib/script";
-import { type ComponentRef, useEffect, useRef, useState } from "react";
-import { StyleSheet, Text, TextInput, View } from "react-native";
+import {
+  type ComponentRef,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import { Animated, StyleSheet, Text, TextInput, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { PixelButton } from "@/components/ui/PixelButton";
 import type { ControlsProps } from "@/game/controlsProps";
+import { keyframes } from "@/lib/pixelSteps";
 import { useAnnounce } from "@/lib/useAnnounce";
+import { useReduceMotion } from "@/lib/useReduceMotion";
+import { useSpriteClock } from "@/lib/useSpriteClock";
 import { BORDER, colors, fonts } from "@/theme/theme";
 
 /** An answer is typed as it is: nothing capitalised, corrected or filled in. */
@@ -17,7 +26,14 @@ const PLAIN_TEXT = {
   returnKeyType: "go",
 } as const;
 
-/** Word Strike's answer input and GO, with the wrong-keyboard hint under them. */
+/** The web keyboard's `shake`: 300 ms side to side, settled from 83%. */
+const SHAKE = {
+  ms: 300,
+  ...keyframes([0, 0.17, 0.33, 0.5, 0.67, 0.83, 1]),
+};
+const SHAKE_X = [0, -6, 6, -4, 4, 0, 0];
+
+/** Word Strike's answer input and GO, with the wrong-keyboard hint under them. The input shakes on each answer caught on the wrong keyboard. */
 export function WordStrikeControls({ round, phase, onSubmit }: ControlsProps) {
   const t = useTranslations();
   const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
@@ -78,23 +94,25 @@ export function WordStrikeControls({ round, phase, onSubmit }: ControlsProps) {
   return (
     <View>
       <View style={styles.row}>
-        <TextInput
-          ref={inputRef}
-          accessibilityLabel={t("inputLabel")}
-          accessibilityLanguage={code}
-          value={text}
-          onChangeText={type}
-          // The keyboard's own text: a fast typist's Enter can land before the last letter is in state.
-          onSubmitEditing={(e) => submit(e.nativeEvent.text)}
-          // Enter sends the answer and the keyboard stays up for the next prompt.
-          submitBehavior="submit"
-          placeholder={t("hintTypeIn", { language })}
-          placeholderTextColor={colors.muted}
-          // START AGAIN mounts the input mid-game: the native prop opens the keyboard with it.
-          autoFocus={inGame}
-          {...PLAIN_TEXT}
-          style={[styles.input, { writingDirection: dir }]}
-        />
+        <ShakeField shakes={hint ? tries : 0}>
+          <TextInput
+            ref={inputRef}
+            accessibilityLabel={t("inputLabel")}
+            accessibilityLanguage={code}
+            value={text}
+            onChangeText={type}
+            // The keyboard's own text: a fast typist's Enter can land before the last letter is in state.
+            onSubmitEditing={(e) => submit(e.nativeEvent.text)}
+            // Enter sends the answer and the keyboard stays up for the next prompt.
+            submitBehavior="submit"
+            placeholder={t("hintTypeIn", { language })}
+            placeholderTextColor={colors.muted}
+            // START AGAIN mounts the input mid-game: the native prop opens the keyboard with it.
+            autoFocus={inGame}
+            {...PLAIN_TEXT}
+            style={[styles.input, { writingDirection: dir }]}
+          />
+        </ShakeField>
         {/* The answer's own keyboard key also sends it; GO is for a thumb already on the board. */}
         <PixelButton
           label={t("go")}
@@ -112,11 +130,40 @@ export function WordStrikeControls({ round, phase, onSubmit }: ControlsProps) {
   );
 }
 
+/** The answer input's room in the row, shaking on each new `shakes` above 0; still with Reduce Motion. */
+function ShakeField({
+  shakes,
+  children,
+}: {
+  shakes: number;
+  children: ReactNode;
+}) {
+  const reduceMotion = useReduceMotion();
+  const clock = useSpriteClock({
+    ms: SHAKE.ms,
+    easing: SHAKE.easing,
+    still: reduceMotion || shakes === 0,
+    once: true,
+    replay: shakes,
+    rest: "end",
+  });
+  const translateX = clock.interpolate({
+    inputRange: SHAKE.inputRange,
+    outputRange: SHAKE_X,
+  });
+
+  return (
+    <Animated.View style={[styles.field, { transform: [{ translateX }] }]}>
+      {children}
+    </Animated.View>
+  );
+}
+
 const styles = StyleSheet.create({
   row: { flexDirection: "row", gap: 10 },
+  field: { flex: 1, minWidth: 0 },
   input: {
     flex: 1,
-    minWidth: 0,
     paddingHorizontal: 14,
     paddingVertical: 8,
     fontFamily: fonts.words,

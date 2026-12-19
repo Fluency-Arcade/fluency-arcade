@@ -18,7 +18,6 @@ import {
   type MobileRoundMinigameId,
 } from "@/game/minigames/mobileMinigames";
 import { useSoloDuel } from "@/game/useSoloDuel";
-import { useReduceMotion } from "@/lib/useReduceMotion";
 import { colors, fonts } from "@/theme/theme";
 
 import { LineSquares } from "./LineSquares";
@@ -59,7 +58,6 @@ export function StoryGame({
   onScene: (sceneId: string) => void;
 }) {
   const t = useTranslations();
-  const reduceMotion = useReduceMotion();
   const minigameId = MINIGAME_OF[difficulty];
   const { state, fuseLit, start, submit, spoken } = useSoloDuel(
     pack,
@@ -80,6 +78,7 @@ export function StoryGame({
   return (
     <Screen>
       <DuelFrame
+        jolt={state.hurtKey}
         name={scene.name}
         onBack={onBack}
         backLabel={t("nav.backAria")}
@@ -107,7 +106,7 @@ export function StoryGame({
           />
         )}
       </DuelFrame>
-      {state.hurtKey > 0 && !reduceMotion && <HurtFlash key={state.hurtKey} />}
+      {state.hurtKey > 0 && <HurtFlash key={state.hurtKey} />}
     </Screen>
   );
 }

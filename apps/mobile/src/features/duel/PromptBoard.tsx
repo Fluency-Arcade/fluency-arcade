@@ -10,6 +10,7 @@ import { colors, fonts } from "@/theme/theme";
 import { Countdown } from "./Countdown";
 import { FeedbackBand } from "./FeedbackBand";
 import { FuseBar } from "./FuseBar";
+import { PromptFx, useFittedSize } from "./PromptFx";
 import { StartButton } from "./StartButton";
 
 /**
@@ -50,7 +51,11 @@ export function PromptBoard({
   );
 }
 
-/** The round's prompt, coloured by whose heart broke, with its gap and its translation. */
+/**
+ * The round's prompt, coloured by whose heart broke and hopping (a hit) or
+ * shaking (a miss) as the answer lands, with its gap and its translation.
+ * Sparks burst off it on a comeback.
+ */
 function RoundPrompt({
   state,
   beside,
@@ -63,48 +68,60 @@ function RoundPrompt({
   const hit = outcome?.loser === "rival";
   const lost = outcome?.loser === "you";
   const tone = hit ? styles.hit : lost ? styles.miss : null;
+  const size = round.gap ? styles.sentence.fontSize : styles.prompt.fontSize;
+  const { fitted, onTextLayout } = useFittedSize(size);
+  const fxKey = `${round.promptId}-${state.fxKey}`;
   const prompt = (
     <LangText
       t={round.prompt}
+      onTextLayout={onTextLayout}
       numberOfLines={round.prompt.reading == null ? 2 : 3}
       adjustsFontSizeToFit
       minimumFontScale={0.4}
-      style={[styles.prompt, beside != null && styles.besideIt, tone]}
+      style={[styles.prompt, tone]}
     />
   );
 
   return (
     <>
       {round.gap ? (
-        <Text
-          accessibilityLanguage={round.prompt.lang}
-          numberOfLines={3}
-          adjustsFontSizeToFit
-          minimumFontScale={0.5}
-          style={[
-            styles.prompt,
-            styles.sentence,
-            { writingDirection: round.prompt.dir },
-            tone,
-          ]}
-        >
-          {round.gap.before}
-          {/* A gap fills with the answer when the player gets it. */}
-          <Text style={[styles.blank, hit && styles.hit]}>
-            {hit ? round.reveal.text : " ".repeat(6)}
+        <PromptFx key={fxKey} state={state} em={fitted}>
+          <Text
+            accessibilityLanguage={round.prompt.lang}
+            onTextLayout={onTextLayout}
+            numberOfLines={3}
+            adjustsFontSizeToFit
+            minimumFontScale={0.5}
+            style={[
+              styles.prompt,
+              styles.sentence,
+              { writingDirection: round.prompt.dir },
+              tone,
+            ]}
+          >
+            {round.gap.before}
+            {/* A gap fills with the answer when the player gets it. */}
+            <Text style={[styles.blank, hit && styles.hit]}>
+              {hit ? round.reveal.text : " ".repeat(6)}
+            </Text>
+            {round.gap.after}
           </Text>
-          {round.gap.after}
-        </Text>
+        </PromptFx>
       ) : (
         <>
           {round.itemKind && (
             <Text style={styles.kind}>{t(`daily.kind.${round.itemKind}`)}</Text>
           )}
           {beside == null ? (
-            prompt
-          ) : (
-            <View style={styles.promptRow}>
+            <PromptFx key={fxKey} state={state} em={fitted}>
               {prompt}
+            </PromptFx>
+          ) : (
+            // Only the prompt animates; the speaker, keyed by the round, stays put.
+            <View style={styles.promptRow}>
+              <PromptFx key={fxKey} state={state} em={fitted} besideIt>
+                {prompt}
+              </PromptFx>
               {beside}
             </View>
           )}
@@ -142,8 +159,6 @@ const styles = StyleSheet.create({
     alignSelf: "stretch",
     gap: 12,
   },
-  // Beside a speaker the prompt takes what is left of the row.
-  besideIt: { flex: 1 },
   kind: {
     fontFamily: fonts.pixel,
     fontSize: 12,

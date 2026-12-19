@@ -1,12 +1,17 @@
 import { RULES } from "@fluency-arcade/core/config/game";
 import { type DuelState, padScore } from "@fluency-arcade/core/game/duel";
 import type { ReactNode } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { Animated, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { HeartRow } from "@/components/ui/HeartRow";
 import { DailyProgress } from "@/features/daily/DailySquares";
+import { keyframes } from "@/lib/pixelSteps";
+import { useReduceMotion } from "@/lib/useReduceMotion";
+import { useSpriteClock } from "@/lib/useSpriteClock";
 import { colors, fonts } from "@/theme/theme";
+
+import { StageProgress } from "./StageProgress";
 
 /** Top of the board: your hearts, the score, and stage progress underneath (a daily challenge's squares, or `progress`, instead). */
 export function Hud({
@@ -18,7 +23,7 @@ export function Hud({
   progress?: ReactNode;
 }) {
   const t = useTranslations();
-  const { hearts, maxHearts, outcome, phase, score } = state;
+  const { hearts, maxHearts, outcome, phase, score, hurtKey, fxKey } = state;
   const daily = state.dailyTotal != null;
   // The points just scored, shown beside the score while the outcome holds.
   const scored =
@@ -36,6 +41,9 @@ export function Hud({
             <HeartRow
               count={hearts.you}
               max={maxHearts}
+              // The heart that just broke is the first empty one of your row.
+              breakingIndex={hurtKey ? hearts.you : null}
+              fxKey={hurtKey}
               label={t("heartsAria", {
                 who: t("you"),
                 n: hearts.you,
@@ -56,9 +64,10 @@ export function Hud({
           )}
           <View style={styles.scoreRow}>
             {scored != null && (
-              <Text style={styles.points}>
-                {t("pointsLabel", { points: scored })}
-              </Text>
+              <PointsTag
+                key={fxKey}
+                label={t("pointsLabel", { points: scored })}
+              />
             )}
             <Text
               accessibilityLabel={`${t("score")} ${score}`}
@@ -79,29 +88,29 @@ export function Hud({
   );
 }
 
-/** Right answers so far this stage: each is one of the CPU rival's hearts (ADR 0005). */
-function StageProgress({ state }: { state: DuelState }) {
-  const t = useTranslations();
-  const { hearts, maxHearts, stage } = state;
-  const done = maxHearts - hearts.rival;
+/** The web's `tagIn`: 240 ms, rising 8 points into view in 3 steps. */
+const TAG_IN = { ms: 240, ...keyframes([0, 1], 3) };
+
+/** The points just scored, arriving beside the score; mounted afresh for each outcome. */
+function PointsTag({ label }: { label: string }) {
+  const still = useReduceMotion();
+  const clock = useSpriteClock({
+    ms: TAG_IN.ms,
+    easing: TAG_IN.easing,
+    still,
+    once: true,
+    rest: "end",
+  });
+  const { inputRange } = TAG_IN;
+  const arriving = {
+    opacity: clock.interpolate({ inputRange, outputRange: [0, 1] }),
+    transform: [
+      { translateY: clock.interpolate({ inputRange, outputRange: [8, 0] }) },
+    ],
+  };
 
   return (
-    <View
-      accessible
-      accessibilityRole="progressbar"
-      accessibilityLabel={t("stageProgressAria", {
-        stage,
-        n: done,
-        max: maxHearts,
-      })}
-      accessibilityValue={{ min: 0, max: maxHearts, now: done }}
-      style={styles.stage}
-    >
-      {/* Index keys: the chunks are fixed while shown. */}
-      {Array.from({ length: maxHearts }, (_, i) => (
-        <View key={i} style={[styles.chunk, i < done && styles.chunkOn]} />
-      ))}
-    </View>
+    <Animated.Text style={[styles.points, arriving]}>{label}</Animated.Text>
   );
 }
 
@@ -144,7 +153,4 @@ const styles = StyleSheet.create({
     fontVariant: ["tabular-nums"],
     color: colors.ink,
   },
-  stage: { flexDirection: "row", gap: 4, height: 6 },
-  chunk: { flex: 1, backgroundColor: colors.track },
-  chunkOn: { backgroundColor: colors.accent },
 });

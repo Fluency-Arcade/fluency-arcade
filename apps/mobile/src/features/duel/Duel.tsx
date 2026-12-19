@@ -17,7 +17,6 @@ import {
   phonePromptKinds,
 } from "@/game/minigames/mobileMinigames";
 import { useSoloDuel } from "@/game/useSoloDuel";
-import { useReduceMotion } from "@/lib/useReduceMotion";
 
 import { bestQuery } from "./accountSaves";
 import { DuelBoard } from "./DuelBoard";
@@ -52,7 +51,6 @@ export function Duel({
   practice?: readonly string[] | null;
 }) {
   const t = useTranslations();
-  const reduceMotion = useReduceMotion();
   const packId = pack.meta.id;
   // A practice duel has no best, and deals only its items, already counted as missed.
   const enabled = !practice;
@@ -84,7 +82,11 @@ export function Duel({
 
   return (
     <Screen>
-      <DuelFrame name={minigameName(t, minigameId)} onBack={onBack}>
+      <DuelFrame
+        name={minigameName(t, minigameId)}
+        onBack={onBack}
+        jolt={state.hurtKey}
+      >
         <Hud state={state} />
         {state.phase === "gameOver" ? (
           <GameOverPanel
@@ -115,7 +117,7 @@ export function Duel({
           />
         )}
       </DuelFrame>
-      {state.hurtKey > 0 && !reduceMotion && <HurtFlash key={state.hurtKey} />}
+      {state.hurtKey > 0 && <HurtFlash key={state.hurtKey} />}
     </Screen>
   );
 }

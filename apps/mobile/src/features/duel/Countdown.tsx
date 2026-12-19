@@ -1,13 +1,17 @@
-import { StyleSheet, Text } from "react-native";
+import type { ReactNode } from "react";
+import { Animated, StyleSheet, Text } from "react-native";
 import { useTranslations } from "use-intl";
 
+import { keyframes } from "@/lib/pixelSteps";
 import { useAnnounce } from "@/lib/useAnnounce";
+import { useReduceMotion } from "@/lib/useReduceMotion";
+import { useSpriteClock } from "@/lib/useSpriteClock";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
 /**
  * 3, 2, 1, GO in the board's middle, as every game counts down. `light`
  * draws the numbers over a dark scene (Wordbies' night): light, with the
- * night's pixel shadow.
+ * night's pixel shadow. Each count beats in (the web's `countBeat`).
  */
 export function Countdown({
   count,
@@ -22,12 +26,40 @@ export function Countdown({
   useAnnounce(counting);
 
   return (
-    <Text
-      accessibilityLiveRegion="assertive"
-      style={count > 0 ? [styles.count, light && styles.countLight] : styles.go}
-    >
-      {counting}
-    </Text>
+    <Beat key={count}>
+      <Text
+        accessibilityLiveRegion="assertive"
+        style={
+          count > 0 ? [styles.count, light && styles.countLight] : styles.go
+        }
+      >
+        {counting}
+      </Text>
+    </Beat>
+  );
+}
+
+/** The web's `countBeat`: 240 ms, from 1.5 times the size to its own in 3 steps. */
+const BEAT = { ms: 240, ...keyframes([0, 1], 3) };
+const BEAT_SCALE = [1.5, 1];
+
+/** One count's beat, mounted afresh for each; still with Reduce Motion. */
+function Beat({ children }: { children: ReactNode }) {
+  const still = useReduceMotion();
+  const clock = useSpriteClock({
+    ms: BEAT.ms,
+    easing: BEAT.easing,
+    still,
+    once: true,
+    rest: "end",
+  });
+  const scale = clock.interpolate({
+    inputRange: BEAT.inputRange,
+    outputRange: BEAT_SCALE,
+  });
+
+  return (
+    <Animated.View style={{ transform: [{ scale }] }}>{children}</Animated.View>
   );
 }
 

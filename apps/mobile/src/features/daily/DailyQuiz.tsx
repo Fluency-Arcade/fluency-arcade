@@ -17,7 +17,6 @@ import { useSaveDuel } from "@/features/duel/useSaveGame";
 import type { ControlsProps } from "@/game/controlsProps";
 import { ChoiceControls } from "@/game/minigames/shared/ChoiceControls";
 import { useSoloDuel } from "@/game/useSoloDuel";
-import { useReduceMotion } from "@/lib/useReduceMotion";
 import { BORDER, colors, fonts } from "@/theme/theme";
 
 import { DailyDone } from "./DailyDone";
@@ -46,7 +45,6 @@ export function DailyQuiz({
   onDone: () => void;
 }) {
   const t = useTranslations();
-  const reduceMotion = useReduceMotion();
   const packId = pack.meta.id;
   const daily = { day };
   const { state, fuseLit, start, submit } = useSoloDuel(
@@ -77,6 +75,7 @@ export function DailyQuiz({
   return (
     <Screen>
       <DuelFrame
+        jolt={state.hurtKey}
         name={t("daily.tag")}
         onBack={over ? onDone : onBack}
         status={!over && <ItemCount state={state} />}
@@ -110,7 +109,7 @@ export function DailyQuiz({
           </>
         )}
       </DuelFrame>
-      {state.hurtKey > 0 && !reduceMotion && <HurtFlash key={state.hurtKey} />}
+      {state.hurtKey > 0 && <HurtFlash key={state.hurtKey} />}
     </Screen>
   );
 }

@@ -18,6 +18,7 @@ import { IntlProvider } from "use-intl";
 import { authClient } from "@/features/account/authClient";
 import { SettingsProvider } from "@/features/settings/SettingsProvider";
 import { StoryStepsProvider } from "@/features/story/StoryStepsProvider";
+import { ReduceMotionProvider } from "@/lib/ReduceMotionProvider";
 import { colors } from "@/theme/theme";
 
 // Hermes has no Intl.PluralRules, which use-intl needs for the shared ICU
@@ -138,7 +139,9 @@ export default function RootLayout() {
         <QueryClientProvider client={queryClient}>
           <SettingsProvider>
             <StoryStepsProvider>
-              <Screens />
+              <ReduceMotionProvider>
+                <Screens />
+              </ReduceMotionProvider>
             </StoryStepsProvider>
           </SettingsProvider>
         </QueryClientProvider>

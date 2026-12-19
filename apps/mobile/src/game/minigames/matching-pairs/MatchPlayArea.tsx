@@ -13,13 +13,22 @@ import type {
   MatchBoard,
 } from "@fluency-arcade/core/game/types";
 import { useState } from "react";
-import { Pressable, StyleSheet, View, type ViewStyle } from "react-native";
+import {
+  Animated,
+  Pressable,
+  StyleSheet,
+  View,
+  type ViewStyle,
+} from "react-native";
 import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
 import { FeedbackBand } from "@/features/duel/FeedbackBand";
 import { FuseBar } from "@/features/duel/FuseBar";
 import type { PlayAreaProps } from "@/game/controlsProps";
+import { keyframes } from "@/lib/pixelSteps";
+import { useReduceMotion } from "@/lib/useReduceMotion";
+import { useSpriteClock } from "@/lib/useSpriteClock";
 import { BORDER, colors, pixelShadow } from "@/theme/theme";
 
 /** Tiles to a row: a full board is four rows of three. */
@@ -37,6 +46,7 @@ export function MatchPlayArea({
 }: PlayAreaProps) {
   const t = useTranslations();
   const { round, phase, outcome, animating } = state;
+  const still = useReduceMotion();
   const board = round.board;
   // The tile picked first, kept while its board is on: a new board has new tiles.
   const [picked, setPicked] = useState<
@@ -98,6 +108,7 @@ export function MatchPlayArea({
                   state={tile}
                   selected={selectedId === id}
                   pickable={phase === "playing" && tile === "free"}
+                  still={still}
                   onPick={() => pick(itemId, side)}
                 />
               );
@@ -121,39 +132,75 @@ const MARK: Partial<Record<TileState, ViewStyle>> = {
   },
 };
 
-/** One tile on the board: a pair's word or its meaning. Every tile is the same white; the player tells them apart. */
+/** The web's `matchPop`: 240 ms, from 1.12 times the size to its own in 3 steps. */
+const POP = { ms: 240, ...keyframes([0, 1], 3) };
+const POP_SCALE = [1.12, 1];
+/** The web's `matchShake` played twice: 280 ms each, out to the left at 25% and the right at 75%, in 4 steps. */
+const SHAKE = {
+  ms: 560,
+  ...keyframes([0, 0.125, 0.375, 0.5, 0.625, 0.875, 1], 4),
+};
+const SHAKE_X = [0, -6, 6, 0, -6, 6, 0];
+
+/**
+ * One tile on the board: a pair's word or its meaning. Every tile is the
+ * same white; the player tells them apart. A right pair's tiles pop and a
+ * wrong one's shake, unless `still` (Reduce Motion).
+ */
 function MatchTile({
   text,
   state,
   selected,
   pickable,
+  still,
   onPick,
 }: {
   text: LangTextValue;
   state: TileState;
   selected: boolean;
   pickable: boolean;
+  still: boolean;
   onPick: () => void;
 }) {
+  const right = state === "right";
+  const marked = !still && (right || state === "wrong");
+  const motion = right ? POP : SHAKE;
+  const clock = useSpriteClock({
+    ms: motion.ms,
+    easing: motion.easing,
+    still: !marked,
+    once: true,
+    replay: state,
+    rest: "end",
+  });
+  const value = clock.interpolate({
+    inputRange: motion.inputRange,
+    outputRange: right ? POP_SCALE : SHAKE_X,
+  });
+  const moving = {
+    transform: [right ? { scale: value } : { translateX: value }],
+  };
   // One line for a lone word, so a long one shrinks to fit rather than breaking in two.
   const lines = (text.text.includes(" ") ? 2 : 1) + (text.reading ? 1 : 0);
 
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityState={{ selected, disabled: !pickable }}
-      disabled={!pickable}
-      onPress={onPick}
-      style={[styles.tile, selected && styles.selected, MARK[state]]}
-    >
-      <LangText
-        t={text}
-        numberOfLines={lines}
-        adjustsFontSizeToFit
-        minimumFontScale={0.6}
-        style={[styles.text, state === "dead" && styles.deadText]}
-      />
-    </Pressable>
+    <Animated.View style={[styles.tileSlot, moving]}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityState={{ selected, disabled: !pickable }}
+        disabled={!pickable}
+        onPress={onPick}
+        style={[styles.tile, selected && styles.selected, MARK[state]]}
+      >
+        <LangText
+          t={text}
+          numberOfLines={lines}
+          adjustsFontSizeToFit
+          minimumFontScale={0.6}
+          style={[styles.text, state === "dead" && styles.deadText]}
+        />
+      </Pressable>
+    </Animated.View>
   );
 }
 
@@ -168,6 +215,7 @@ const styles = StyleSheet.create({
   },
   grid: { flex: 1, alignSelf: "stretch", gap: 10 },
   row: { flex: 1, flexDirection: "row", gap: 10 },
+  tileSlot: { flex: 1 },
   tile: {
     flex: 1,
     alignItems: "center",

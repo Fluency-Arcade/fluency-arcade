@@ -15,7 +15,6 @@ import { DuelFrame } from "@/features/duel/DuelFrame";
 import { missedQuery } from "@/features/duel/duelReads";
 import { HurtFlash } from "@/features/duel/HurtFlash";
 import { useSaveGame } from "@/features/duel/useSaveGame";
-import { useReduceMotion } from "@/lib/useReduceMotion";
 
 import { useWordbies } from "./useWordbies";
 import { WordbiesGameOver } from "./WordbiesGameOver";
@@ -47,7 +46,6 @@ export function Wordbies({
   onBack: () => void;
 }) {
   const t = useTranslations();
-  const reduceMotion = useReduceMotion();
   const packId = pack.meta.id;
   const { data: missed } = useQuery(missedQuery(packId, [direction]));
   const { state, start, answer } = useWordbies(
@@ -75,6 +73,7 @@ export function Wordbies({
   return (
     <Screen>
       <DuelFrame
+        jolt={hurtKey}
         name={t("wordbies.name")}
         onBack={onBack}
         backLabel={t("wordbies.backAria")}
@@ -104,7 +103,7 @@ export function Wordbies({
           </>
         )}
       </DuelFrame>
-      {hurtKey > 0 && !reduceMotion && <HurtFlash key={hurtKey} />}
+      {hurtKey > 0 && <HurtFlash key={hurtKey} />}
     </Screen>
   );
 }
