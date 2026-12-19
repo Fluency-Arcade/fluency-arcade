@@ -112,6 +112,9 @@
   gap: calc(10px * var(--s));
   min-height: calc(380px * var(--s));
   padding: calc(24px * var(--s));
+
+  /* The deck name's size follows the deck's width (`.deckName`). */
+  container-type: inline-size;
   color: var(--ink);
   background: var(--board);
   border: 4px solid var(--player);
@@ -136,20 +139,23 @@
   box-shadow: none;
 }
 
-/* Where story mode's scene sets will go: an empty place on the shelf. */
+/* The linked deck's place (a scene's or a game over's MISSED): empty without one. */
 .slot {
   min-height: calc(380px * var(--s));
   border: 4px dashed rgb(214 201 221 / 22%);
 }
 
+/* One line on every deck, TROUBLE WORDS too, so the counts in a row line up:
+   the name shrinks with a narrow deck. */
 .deckName {
   display: flex;
   gap: calc(12px * var(--s));
   align-items: center;
   margin: 0;
-  font-size: calc(24px * var(--s));
+  font-size: min(calc(24px * var(--s)), 7.5cqi);
   font-weight: 700;
-  letter-spacing: 4px;
+  letter-spacing: calc(2px * var(--s));
+  white-space: nowrap;
 }
 
 .deckIcon {
@@ -159,6 +165,7 @@
 }
 
 .lock {
+  flex: none;
   width: calc(15px * var(--s));
   height: calc(18px * var(--s));
   margin-left: auto;
@@ -260,6 +267,14 @@
 
 .anchorNew {
   --study-anchor: --study-new;
+}
+
+.anchorTrouble {
+  --study-anchor: --study-trouble;
+}
+
+.anchorLearning {
+  --study-anchor: --study-learning;
 }
 
 .anchorScene {
@@ -441,9 +456,10 @@
 }
 
 /* Tablet portrait (layouts in globals.css): at its bigger size step three
-   decks don't fit side by side, so DUE and NEW WORDS take two columns at
-   their desktop size, a guest's locked ones too, and the empty place (or
-   the linked deck in it) wraps to a second row, as in the skeleton (#1016). */
+   decks don't fit side by side, so the decks take two columns at their
+   desktop size, a guest's locked ones too, and the empty place (or the
+   linked deck in it) wraps to the row after LEARNING, as in the skeleton
+   (#1016). */
 @media (760px < width < 1200px) and (orientation: portrait) {
   .shelf {
     grid-template-columns: repeat(2, minmax(0, 1fr));

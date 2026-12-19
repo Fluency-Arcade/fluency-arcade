@@ -22,6 +22,8 @@ const stored = (set: StudySet) =>
 export const deckExercise: Record<StudySet, ReturnType<typeof stored>> = {
   due: stored("due"),
   new: stored("new"),
+  trouble: stored("trouble"),
+  learning: stored("learning"),
   scene: stored("scene"),
   missed: stored("missed"),
 };

@@ -36,12 +36,16 @@ function tally(itemId: string, answers: readonly AnswerRow[]): Ranked {
 }
 
 /**
- * Up to `WORDBOOK.troubleWords` items among `rows` answered
+ * Up to `max` items (FOCUS TODAY's `WORDBOOK.troubleWords`; every one for
+ * study mode's TROUBLE WORDS) among `rows` answered
  * `WORDBOOK.troubleAnswers` times or more (Typing race aside) with
  * `WORDBOOK.troubleRight` of them or fewer right: the worst share right
  * first, then the latest miss, then item id.
  */
-export function troubleWords(rows: readonly AnswerRow[]): TroubleWord[] {
+export function troubleWords(
+  rows: readonly AnswerRow[],
+  max: number = WORDBOOK.troubleWords,
+): TroubleWord[] {
   const byItem = new Map<string, AnswerRow[]>();
 
   for (const row of rows) {
@@ -69,12 +73,10 @@ export function troubleWords(rows: readonly AnswerRow[]): TroubleWord[] {
         a.itemId.localeCompare(b.itemId),
     );
 
-  return ranked
-    .slice(0, WORDBOOK.troubleWords)
-    .map(({ itemId, right, total, missedLast }) => ({
-      itemId,
-      right,
-      total,
-      missedLast,
-    }));
+  return ranked.slice(0, max).map(({ itemId, right, total, missedLast }) => ({
+    itemId,
+    right,
+    total,
+    missedLast,
+  }));
 }

@@ -181,6 +181,8 @@ export function NewDeck({
 const GUEST_TEXT = {
   due: "study.guestDue",
   new: "study.guestNew",
+  trouble: "study.guestTrouble",
+  learning: "study.guestLearning",
   scene: "study.guestScene",
   missed: "study.guestMissed",
 } as const satisfies Record<StudySet, `study.guest${string}`>;

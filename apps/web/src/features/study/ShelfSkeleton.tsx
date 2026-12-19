@@ -1,3 +1,4 @@
+import { SHELF_SETS } from "@fluency-arcade/core/features/study/studySets";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
@@ -11,9 +12,10 @@ import s from "./study.module.css";
  * The deck shelf while the pack and the account are read: the same head
  * (CARDS with an empty switch frame, WORDBOOK, which needs neither, and the
  * Anki export's frame, dim) and
- * deck frames with their names and split STUDY, DUE and NEW WORDS as the shelf shows them,
- * dim as the account isn't known yet, and the empty place for SCENE's, so
- * nothing moves when the decks arrive.
+ * deck frames with their names and split STUDY, the shelf's own decks
+ * (`SHELF_SETS`) as it shows them, dim as the account isn't known yet, and
+ * the empty place for the linked deck's, so nothing moves when the decks
+ * arrive.
  */
 export async function ShelfSkeleton() {
   const t = await getTranslations();
@@ -40,7 +42,7 @@ export async function ShelfSkeleton() {
         </span>
       </div>
       <div className={s.shelf}>
-        {(["due", "new"] as const).map((set) => (
+        {SHELF_SETS.map((set) => (
           <div key={set} className={`${s.deck} ${s.deckDim}`}>
             <h2 className={s.deckName}>
               <DeckIcon set={set} lit={false} />

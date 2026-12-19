@@ -21,6 +21,8 @@ import s from "./study.module.css";
 const ANCHORS: Record<StudySet, string | undefined> = {
   due: s.anchorDue,
   new: s.anchorNew,
+  trouble: s.anchorTrouble,
+  learning: s.anchorLearning,
   scene: s.anchorScene,
   // MISSED takes SCENE's place on the shelf; the two are never shown together.
   missed: s.anchorScene,

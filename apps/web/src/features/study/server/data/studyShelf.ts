@@ -1,6 +1,10 @@
 import { DIFFICULTIES } from "@fluency-arcade/core/config/game";
 import { sentenceCounts } from "@fluency-arcade/core/features/study/studyExercises";
-import { newWordIds } from "@fluency-arcade/core/features/study/studySets";
+import {
+  learningStudyIds,
+  newWordIds,
+  troubleStudyIds,
+} from "@fluency-arcade/core/features/study/studySets";
 import {
   dueDecks,
   type StudyShelf,
@@ -41,6 +45,10 @@ export async function readStudyShelf(
   const [easy, normal, hard] = DIFFICULTIES.map((d) =>
     newWordIds(pack, answered, d),
   );
+  const deckOf = (ids: readonly string[]) => ({
+    words: ids.length,
+    sentences: sentenceCounts(pack, ids),
+  });
 
   return {
     due,
@@ -56,6 +64,8 @@ export async function readStudyShelf(
       normal: sentenceCounts(pack, normal),
       hard: sentenceCounts(pack, hard),
     },
+    trouble: deckOf(troubleStudyIds(pack, rows)),
+    learning: deckOf(learningStudyIds(pack, rows, now)),
   };
 }
 

@@ -26,6 +26,8 @@ const SHELF = {
     normal: { "gap-guard": 8 },
     hard: { "gap-guard": 12 },
   },
+  trouble: { words: 6, sentences: { "gap-guard": 2 } },
+  learning: { words: 0, sentences: {} },
 };
 
 describe("studyShelfFromJson", () => {
@@ -61,6 +63,11 @@ describe("studyShelfFromJson", () => {
       },
     ],
     ["no due sentence counts", { ...SHELF, dueSentences: undefined }],
+    ["no TROUBLE WORDS deck", { ...SHELF, trouble: undefined }],
+    [
+      "a LEARNING deck with no word count",
+      { ...SHELF, learning: { sentences: {} } },
+    ],
   ] as const) {
     it(`is null for ${name}`, () => {
       assert.equal(studyShelfFromJson(bad), null);

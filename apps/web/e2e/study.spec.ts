@@ -4,7 +4,7 @@ import gaps from "@fluency-arcade/core/packs/es-en/gaps.json";
 import { expect, type Page } from "@playwright/test";
 
 import { fastForwardTo, prompt } from "./fixtures/duel";
-import { seedHistory, WORDS, wrong } from "./fixtures/history";
+import { right, seedHistory, WORDS, wrong } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
 import { test } from "./fixtures/signedIn";
 import { t } from "./fixtures/text";
@@ -15,7 +15,9 @@ import { duePractise, openWordbook } from "./fixtures/wordbook";
  * it, an AGAIN card comes back in the session, and the session's ratings
  * go to word history, so the DUE deck empties. A deck studied as a drill
  * (#786) plays that game's practice duel on its words; as Gap Guard or
- * Sentence building (#882), on its words with a sentence. The guest's sign-in
+ * Sentence building (#882), on its words with a sentence. TROUBLE WORDS and
+ * LEARNING (#778) deal the Wordbook's trouble words and LEARNING items. The
+ * guest's sign-in
  * ask is in `account-only.spec.ts`.
  */
 
@@ -155,6 +157,94 @@ test("a DUE deck studied as Word Strike plays its practice duel, and BACK comes 
     .click();
   await expect(page).toHaveURL("/study");
   await expect(study).toBeVisible();
+});
+
+test("TROUBLE WORDS and LEARNING are off with none, then count the Wordbook's trouble words and LEARNING items, and TROUBLE WORDS deals its own as flashcards", async ({
+  page,
+  signedIn,
+}) => {
+  const trouble = deck(page, en.study.sets.trouble);
+  const learning = deck(page, en.study.sets.learning);
+
+  await dueShelf(page);
+  await expect(trouble).toContainText(en.study.troubleNone);
+  await expect(
+    trouble.getByRole("button", { name: en.study.troubleNoneAria }),
+  ).toBeDisabled();
+  await expect(learning).toContainText(en.study.learningNone);
+  await expect(
+    learning.getByRole("button", { name: en.study.learningNoneAria }),
+  ).toBeDisabled();
+
+  const missed = WORDS[0];
+  const learnt = WORDS.slice(1, 1 + PRACTICE_MIN_MISSED);
+
+  await seedTroubleAndLearning(signedIn.id, missed, learnt);
+  await page.reload();
+  await expect(trouble).toContainText(t("study.troubleCount", { n: 1 }));
+  await expect(learning).toContainText(
+    t("study.learningCount", { n: learnt.length }),
+  );
+
+  await trouble
+    .getByRole("button", { name: t("study.studyCount", { n: 1 }) })
+    .click();
+  await expect(
+    page.getByRole("heading", {
+      name: t("study.sessionTitle", { set: en.study.sets.trouble }),
+    }),
+  ).toBeVisible();
+  await flipAndRate(page, missed.target, "3");
+  await expect(
+    page.getByRole("region", {
+      name: t("study.end.title", { set: en.study.sets.trouble }),
+    }),
+  ).toContainText(t("study.end.studied", { n: 1 }));
+});
+
+/** `missed` missed four days running: a trouble word; `learnt` right on three days: LEARNING. */
+async function seedTroubleAndLearning(
+  userId: string,
+  missed: (typeof WORDS)[number],
+  learnt: typeof WORDS,
+) {
+  await seedHistory(userId, [
+    ...[4, 3, 2, 1].map((daysAgo) => ({ daysAgo, rounds: [wrong(missed)] })),
+    ...[3, 2, 1].map((daysAgo) => ({
+      daysAgo,
+      rounds: learnt.map((w) => right(w)),
+    })),
+  ]);
+}
+
+test("a LEARNING deck studied as Word Strike plays its practice duel on its LEARNING items", async ({
+  page,
+  signedIn,
+}) => {
+  const learnt = WORDS.slice(1, 1 + PRACTICE_MIN_MISSED);
+
+  await seedTroubleAndLearning(signedIn.id, WORDS[0], learnt);
+  await dueShelf(page);
+
+  const learning = deck(page, en.study.sets.learning);
+
+  await learning.getByRole("button", { name: en.study.chooseExercise }).click();
+  await chooser(page).getByRole("radio", { name: "WORD STRIKE" }).click();
+  await learning
+    .getByRole("button", {
+      name: t("study.studyAria", {
+        study: t("study.studyCount", { n: learnt.length }),
+        exercise: "WORD STRIKE",
+      }),
+    })
+    .click();
+  await expect(page).toHaveURL("/arcade/word-strike");
+  await page.getByRole("button", { name: en.start }).click();
+  await expect(page.getByText(en.practice.tag)).toBeVisible();
+  await fastForwardTo(page, prompt(page));
+  expect(learnt.flatMap((w) => w.base)).toContain(
+    await prompt(page).innerText(),
+  );
 });
 
 test("a drill a deck has too few words for is disabled with the reason", async ({
