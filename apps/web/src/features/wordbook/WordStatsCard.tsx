@@ -30,6 +30,7 @@ export function WordStatsCard({
   stats,
   range,
   games: named,
+  list,
 }: {
   pack: PackShell;
   item: Item;
@@ -37,6 +38,8 @@ export function WordStatsCard({
   range: SpeedRange;
   /** The URL's `?games=`. */
   games: string | string[] | undefined;
+  /** The Wordbook list the page was opened from (`readList`), which its links keep. */
+  list: string;
 }) {
   const t = useTranslations();
   const lang = useLocale();
@@ -57,13 +60,14 @@ export function WordStatsCard({
       head={<WordStatsHead pack={pack} item={item} stats={stats} />}
     >
       <div className={s.controls}>
-        <RangeSwitch range={range} place={{ itemId, chosen, keys }} />
+        <RangeSwitch range={range} place={{ itemId, chosen, keys, list }} />
         {rows.length > 1 && (
           <CompareChips
             itemId={itemId}
             range={range}
             chosen={chosen}
             games={rows}
+            list={list}
           />
         )}
       </div>

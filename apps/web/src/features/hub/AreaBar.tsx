@@ -65,11 +65,14 @@ function screens(t: Translator) {
 export async function AreaBar({
   screen,
   scene,
+  back: backTo,
   account,
 }: {
   screen: BarScreen;
   /** Opened from a story mode scene (#594): where BACK goes (null while a scene page's fallback waits), and on the scene's own pages its name, in story mode's strip. */
   scene?: { name?: string; back: string | null };
+  /** Where BACK goes when it isn't the screen's own place: a word stats page's Wordbook list. */
+  back?: string;
   /** The `AccountCorner`; undefined in a page's fallback, before the account is read; null on a page that reads no account. */
   account?: ReactNode;
 }) {
@@ -77,7 +80,9 @@ export async function AreaBar({
   const shown = screens(t)[screen];
   const { name, strip } = scene?.name ? { ...shown, name: scene.name } : shown;
   const inWordbook = screen === "progress" || screen === "wordStats";
-  const back = scene ? scene.back : inWordbook ? "/wordbook" : "/";
+  const back = scene
+    ? scene.back
+    : (backTo ?? (inWordbook ? "/wordbook" : "/"));
   // A word stats page's BACK names the Wordbook it goes back to.
   const backLabel =
     screen === "wordStats"

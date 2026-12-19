@@ -14,9 +14,12 @@ import n from "../../components/nav.module.css";
  */
 export function AreaScreen({
   screen,
+  back,
   children,
 }: {
   screen: BarScreen;
+  /** Where BACK goes instead of the screen's own place (`AreaBar`). */
+  back?: string;
   children: ReactNode;
 }) {
   return (
@@ -27,7 +30,7 @@ export function AreaScreen({
           : undefined
       }
     >
-      <AreaBar screen={screen} account={<MenuAccountCorner />} />
+      <AreaBar screen={screen} back={back} account={<MenuAccountCorner />} />
       {children}
     </MenuScreen>
   );

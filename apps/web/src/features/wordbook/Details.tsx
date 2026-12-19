@@ -10,13 +10,14 @@ import type {
 import { dayDateText } from "@fluency-arcade/core/lib/dayText";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 
 import { ByGame, ByGameKey } from "./ByGame";
 import { LabelTag } from "./LabelTag";
 import { useRevealOpen } from "./useRevealOpen";
 import { clockIcon } from "./WordbookIcons";
-import { wordStatsPath } from "./wordStatsPageUrl";
+import { listOf, wordStatsPath } from "./wordStatsPageUrl";
 
 import w from "./wordbook.module.css";
 import c from "./wordCard.module.css";
@@ -46,6 +47,8 @@ export function Details({
   const t = useTranslations();
   const lang = useLocale();
   const reveal = useRevealOpen();
+  // MORE › carries the list it was opened from, so the page's BACK returns to it.
+  const search = useSearchParams();
   const ready = detail === "failed" ? null : detail;
 
   // RIGHT, FIRST SEEN and LAST PLAYED are the row's own item stats, so they
@@ -97,7 +100,7 @@ export function Details({
           <div className={c.foot}>
             {ready && ready.games.length > 0 && <ByGameKey />}
             <Link
-              href={wordStatsPath(entry.itemId)}
+              href={wordStatsPath(entry.itemId, listOf(search.toString()))}
               className={c.more}
               aria-label={t("wordStats.moreAria")}
             >

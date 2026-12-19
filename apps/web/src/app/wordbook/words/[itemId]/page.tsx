@@ -6,7 +6,7 @@ import {
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { Suspense } from "react";
+import { type ReactNode, Suspense } from "react";
 
 import { InScreen } from "@/components/InScreen";
 import { AreaFallback } from "@/components/ScreenFallbacks";
@@ -15,7 +15,12 @@ import { readChosenPack } from "@/features/language/server/chosenPack";
 import { PageFailed } from "@/features/wordbook/PageFailed";
 import { loadWordStats } from "@/features/wordbook/server/data/wordStatsPage";
 import { WordStatsCard } from "@/features/wordbook/WordStatsCard";
-import { readItemId, readRange } from "@/features/wordbook/wordStatsPageUrl";
+import {
+  listBack,
+  readItemId,
+  readList,
+  readRange,
+} from "@/features/wordbook/wordStatsPageUrl";
 import { WordStatsScreen } from "@/features/wordbook/WordStatsScreen";
 import { WordStatsSkeleton } from "@/features/wordbook/WordStatsSkeleton";
 
@@ -49,11 +54,25 @@ export default function WordStatsPage({
       }
     >
       <InScreen>
-        <WordStatsScreen>
+        <Screen searchParams={searchParams}>
           <Page params={params} searchParams={searchParams} />
-        </WordStatsScreen>
+        </Screen>
       </InScreen>
     </Suspense>
+  );
+}
+
+/** The screen, its BACK going to the Wordbook list the URL names. */
+async function Screen({
+  searchParams,
+  children,
+}: Pick<PageProps<"/wordbook/words/[itemId]">, "searchParams"> & {
+  children: ReactNode;
+}) {
+  return (
+    <WordStatsScreen back={listBack(readList(await searchParams))}>
+      {children}
+    </WordStatsScreen>
   );
 }
 
@@ -99,6 +118,7 @@ async function Page({
       stats={stats}
       range={readRange(query)}
       games={query.games}
+      list={readList(query)}
     />
   );
 }

@@ -16,6 +16,7 @@ type Place = {
   itemId: string;
   chosen: readonly string[];
   keys: readonly string[];
+  list: string;
 };
 
 /**
@@ -45,7 +46,13 @@ export function RangeSwitch({
         ) : (
           <Link
             key={r}
-            href={wordStatsHref(place.itemId, r, place.chosen, place.keys)}
+            href={wordStatsHref(
+              place.itemId,
+              r,
+              place.chosen,
+              place.keys,
+              place.list,
+            )}
             scroll={false}
             aria-current={r === range ? "page" : undefined}
             className={className}
@@ -68,11 +75,13 @@ export function CompareChips({
   range,
   chosen,
   games,
+  list,
 }: {
   itemId: string;
   range: SpeedRange;
   chosen: readonly string[];
   games: { key: string; look: number; name: string }[];
+  list: string;
 }) {
   const t = useTranslations();
   const keys = games.map((g) => g.key);
@@ -81,7 +90,7 @@ export function CompareChips({
     <ul aria-label={t("wordStats.gamesLabel")} className={s.chips}>
       {games.map((g) => {
         const on = chosen.includes(g.key);
-        const href = chipHref(itemId, range, chosen, keys, g.key);
+        const href = chipHref(itemId, range, chosen, keys, g.key, list);
         const className = `${on ? s.chipOn : s.chipOff} ${gameClass(g.look)}`;
         const inside = (
           <>
