@@ -61,18 +61,14 @@ export function WordStatsCard({
     >
       <div className={s.controls}>
         <RangeSwitch range={range} place={{ itemId, chosen, keys, list }} />
-        {rows.length > 1 ? (
-          <CompareChips
-            itemId={itemId}
-            range={range}
-            chosen={chosen}
-            games={rows}
-            list={list}
-          />
-        ) : (
-          // One game has no chips, but keeps their row so nothing moves when the page loads.
-          <span className={s.chipsSpace} />
-        )}
+        {/* One game keeps its one chip, the chart line's key, so the row is always there. */}
+        <CompareChips
+          itemId={itemId}
+          range={range}
+          chosen={chosen}
+          games={rows}
+          list={list}
+        />
       </div>
       <section className={s.section}>
         <h3 className={s.sectionHead}>{t("wordStats.typicalSpeed")}</h3>

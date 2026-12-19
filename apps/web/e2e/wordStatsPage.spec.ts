@@ -120,6 +120,21 @@ test("a compare chip takes its game off the chart, and the last one stays on", a
   ).toContainText(WORD_STRIKE);
 });
 
+test("a word played in one game shows its one chip, on and fixed", async ({
+  page,
+  signedIn,
+}) => {
+  await seedHistory(signedIn.id, [{ daysAgo: 1, rounds: [right(WORDS[32])] }]);
+
+  await page.goto(`/wordbook/words/${encodeURIComponent(WORDS[32].id)}`);
+
+  const chips = page.getByRole("list", { name: en.wordStats.gamesLabel });
+
+  await expect(chips.getByRole("listitem")).toHaveCount(1);
+  await expect(chips).toContainText(WORD_STRIKE);
+  await expect(page.getByRole("link", { name: WORD_STRIKE })).toHaveCount(0);
+});
+
 test("a word never answered is not found", async ({ page }) => {
   await page.goto(`/wordbook/words/${encodeURIComponent(WORDS[31].id)}`);
 

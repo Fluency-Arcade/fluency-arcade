@@ -104,10 +104,9 @@
 
 /* The chip row: one line of one height at every width, on its own row
    under the switch, scrolling sideways when the chips don't fit, so the
-   skeleton's block (and a one-game word's empty row) can match it. */
+   skeleton's block can match it. */
 .chips,
-.chipsBlock,
-.chipsSpace {
+.chipsBlock {
   flex: none;
   width: 100%;
   height: 46px;
