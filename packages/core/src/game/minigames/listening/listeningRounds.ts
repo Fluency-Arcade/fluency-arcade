@@ -111,7 +111,7 @@ function sentenceDistractors(
 }
 
 /** A sentence's right option, as `shown` shows it, and its wrong ones, shuffled by `random`. */
-export const sentenceChoices = (
+const sentenceChoices = (
   pack: LanguagePack,
   gap: GapPrompt,
   random: () => number,
