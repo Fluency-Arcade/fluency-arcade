@@ -36,7 +36,8 @@
     "target": "人",
     "reading": "ひと",
     "base": ["person", "people"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "男.man",
@@ -44,7 +45,8 @@
     "target": "男",
     "reading": "おとこ",
     "base": ["man", "male"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "女.woman",
@@ -52,7 +54,8 @@
     "target": "女",
     "reading": "おんな",
     "base": ["woman", "female"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "男の子.boy",
@@ -60,7 +63,8 @@
     "target": "男の子",
     "reading": "おとこのこ",
     "base": ["boy"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "女の子.girl",
@@ -68,7 +72,8 @@
     "target": "女の子",
     "reading": "おんなのこ",
     "base": ["girl"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "子供.child",
@@ -76,7 +81,8 @@
     "target": "子供",
     "reading": "こども",
     "base": ["child", "children", "kid"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "大人.adult",
@@ -84,7 +90,8 @@
     "target": "大人",
     "reading": "おとな",
     "base": ["adult", "grown-up"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "友達.friend",
@@ -92,7 +99,8 @@
     "target": "友達",
     "reading": "ともだち",
     "base": ["friend"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "家族.family",
@@ -100,7 +108,8 @@
     "target": "家族",
     "reading": "かぞく",
     "base": ["family"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "父.father-my-own",
@@ -108,7 +117,8 @@
     "target": "父",
     "reading": "ちち",
     "base": ["father (my own)", "father", "dad"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "母.mother-my-own",
@@ -116,7 +126,8 @@
     "target": "母",
     "reading": "はは",
     "base": ["mother (my own)", "mother", "mum", "mom"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "お父さん.father-someones",
@@ -124,7 +135,8 @@
     "target": "お父さん",
     "reading": "おとうさん",
     "base": ["father (someone's)", "father", "dad"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "お母さん.mother-someones",
@@ -132,7 +144,8 @@
     "target": "お母さん",
     "reading": "おかあさん",
     "base": ["mother (someone's)", "mother", "mum", "mom"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "兄.older-brother",
@@ -140,7 +153,8 @@
     "target": "兄",
     "reading": "あに",
     "base": ["older brother", "big brother"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "姉.older-sister",
@@ -148,7 +162,8 @@
     "target": "姉",
     "reading": "あね",
     "base": ["older sister", "big sister"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "弟.younger-brother",
@@ -156,7 +171,8 @@
     "target": "弟",
     "reading": "おとうと",
     "base": ["younger brother", "little brother"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "妹.younger-sister",
@@ -164,7 +180,8 @@
     "target": "妹",
     "reading": "いもうと",
     "base": ["younger sister", "little sister"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "兄弟.siblings",
@@ -172,7 +189,8 @@
     "target": "兄弟",
     "reading": "きょうだい",
     "base": ["siblings", "brothers"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "両親.parents",
@@ -180,7 +198,8 @@
     "target": "両親",
     "reading": "りょうしん",
     "base": ["parents"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "祖父.grandfather-my-own",
@@ -188,7 +207,8 @@
     "target": "祖父",
     "reading": "そふ",
     "base": ["grandfather (my own)", "grandfather", "grandpa"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "祖母.grandmother-my-own",
@@ -196,35 +216,40 @@
     "target": "祖母",
     "reading": "そぼ",
     "base": ["grandmother (my own)", "grandmother", "grandma"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "おじいさん.grandfather-someones",
     "kind": "word",
     "target": "おじいさん",
     "base": ["grandfather (someone's)", "old man", "grandpa"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "おばあさん.grandmother-someones",
     "kind": "word",
     "target": "おばあさん",
     "base": ["grandmother (someone's)", "old woman", "grandma"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "おじさん.uncle",
     "kind": "word",
     "target": "おじさん",
     "base": ["uncle", "middle-aged man"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "おばさん.aunt",
     "kind": "word",
     "target": "おばさん",
     "base": ["aunt", "middle-aged woman"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "先生.teacher",
@@ -232,7 +257,8 @@
     "target": "先生",
     "reading": "せんせい",
     "base": ["teacher", "doctor (as a title)"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "学生.student",
@@ -240,7 +266,8 @@
     "target": "学生",
     "reading": "がくせい",
     "base": ["student"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "生徒.pupil",
@@ -248,7 +275,8 @@
     "target": "生徒",
     "reading": "せいと",
     "base": ["pupil", "student (school)"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "医者.doctor-physician",
@@ -256,7 +284,8 @@
     "target": "医者",
     "reading": "いしゃ",
     "base": ["doctor (physician)", "doctor", "physician"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body","work"]
   },
   {
     "id": "警官.police-officer",
@@ -264,7 +293,8 @@
     "target": "警官",
     "reading": "けいかん",
     "base": ["police officer", "policeman"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["town"]
   },
   {
     "id": "名前.name",
@@ -272,7 +302,8 @@
     "target": "名前",
     "reading": "なまえ",
     "base": ["name"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "猫.cat",
@@ -280,7 +311,8 @@
     "target": "猫",
     "reading": "ねこ",
     "base": ["cat"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "犬.dog",
@@ -288,7 +320,8 @@
     "target": "犬",
     "reading": "いぬ",
     "base": ["dog"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "鳥.bird",
@@ -296,7 +329,8 @@
     "target": "鳥",
     "reading": "とり",
     "base": ["bird"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "魚.fish",
@@ -304,7 +338,8 @@
     "target": "魚",
     "reading": "さかな",
     "base": ["fish"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "動物.animal",
@@ -312,7 +347,8 @@
     "target": "動物",
     "reading": "どうぶつ",
     "base": ["animal"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "牛.cow",
@@ -320,7 +356,8 @@
     "target": "牛",
     "reading": "うし",
     "base": ["cow", "cattle"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "馬.horse",
@@ -328,7 +365,8 @@
     "target": "馬",
     "reading": "うま",
     "base": ["horse"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "花.flower",
@@ -336,7 +374,8 @@
     "target": "花",
     "reading": "はな",
     "base": ["flower"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "木.tree",
@@ -344,7 +383,8 @@
     "target": "木",
     "reading": "き",
     "base": ["tree", "wood"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "山.mountain",
@@ -352,7 +392,8 @@
     "target": "山",
     "reading": "やま",
     "base": ["mountain"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "川.river",
@@ -360,7 +401,8 @@
     "target": "川",
     "reading": "かわ",
     "base": ["river"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "海.sea",
@@ -368,7 +410,8 @@
     "target": "海",
     "reading": "うみ",
     "base": ["sea", "ocean"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "空.sky",
@@ -376,7 +419,8 @@
     "target": "空",
     "reading": "そら",
     "base": ["sky"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "雨.rain",
@@ -384,7 +428,8 @@
     "target": "雨",
     "reading": "あめ",
     "base": ["rain"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "雪.snow",
@@ -392,7 +437,8 @@
     "target": "雪",
     "reading": "ゆき",
     "base": ["snow"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "風.wind",
@@ -400,7 +446,8 @@
     "target": "風",
     "reading": "かぜ",
     "base": ["wind"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "天気.weather",
@@ -408,7 +455,8 @@
     "target": "天気",
     "reading": "てんき",
     "base": ["weather"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "水.water",
@@ -417,7 +465,8 @@
     "reading": "みず",
     "base": ["water"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["food"]
   },
   {
     "id": "お茶.tea",
@@ -426,7 +475,8 @@
     "reading": "おちゃ",
     "base": ["tea", "green tea"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["food"]
   },
   {
     "id": "ご飯.rice-cooked",
@@ -434,7 +484,8 @@
     "target": "ご飯",
     "reading": "ごはん",
     "base": ["rice (cooked)", "meal"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "朝ご飯.breakfast",
@@ -442,7 +493,8 @@
     "target": "朝ご飯",
     "reading": "あさごはん",
     "base": ["breakfast"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "昼ご飯.lunch",
@@ -450,7 +502,8 @@
     "target": "昼ご飯",
     "reading": "ひるごはん",
     "base": ["lunch"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "晩ご飯.dinner",
@@ -458,7 +511,8 @@
     "target": "晩ご飯",
     "reading": "ばんごはん",
     "base": ["dinner", "supper"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "食べ物.food",
@@ -466,7 +520,8 @@
     "target": "食べ物",
     "reading": "たべもの",
     "base": ["food"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "飲み物.drink",
@@ -474,7 +529,8 @@
     "target": "飲み物",
     "reading": "のみもの",
     "base": ["drink", "beverage"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "肉.meat",
@@ -482,7 +538,8 @@
     "target": "肉",
     "reading": "にく",
     "base": ["meat"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "野菜.vegetable",
@@ -490,7 +547,8 @@
     "target": "野菜",
     "reading": "やさい",
     "base": ["vegetable", "vegetables"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "果物.fruit",
@@ -498,7 +556,8 @@
     "target": "果物",
     "reading": "くだもの",
     "base": ["fruit"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "卵.egg",
@@ -506,7 +565,8 @@
     "target": "卵",
     "reading": "たまご",
     "base": ["egg"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "パン.bread",
@@ -514,7 +574,8 @@
     "target": "パン",
     "base": ["bread"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["food"]
   },
   {
     "id": "牛乳.milk",
@@ -523,7 +584,8 @@
     "reading": "ぎゅうにゅう",
     "base": ["milk"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["food"]
   },
   {
     "id": "コーヒー.coffee",
@@ -531,7 +593,8 @@
     "target": "コーヒー",
     "base": ["coffee"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["food"]
   },
   {
     "id": "お酒.alcohol",
@@ -539,7 +602,8 @@
     "target": "お酒",
     "reading": "おさけ",
     "base": ["alcohol", "sake"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "お菓子.sweets",
@@ -547,7 +611,8 @@
     "target": "お菓子",
     "reading": "おかし",
     "base": ["sweets", "snacks", "candy"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "料理.cooking",
@@ -555,7 +620,8 @@
     "target": "料理",
     "reading": "りょうり",
     "base": ["cooking", "dish (food)", "cuisine"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "砂糖.sugar",
@@ -563,7 +629,8 @@
     "target": "砂糖",
     "reading": "さとう",
     "base": ["sugar"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "塩.salt",
@@ -571,7 +638,8 @@
     "target": "塩",
     "reading": "しお",
     "base": ["salt"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "家.house",
@@ -579,7 +647,8 @@
     "target": "家",
     "reading": "いえ",
     "base": ["house", "home"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "部屋.room",
@@ -587,7 +656,8 @@
     "target": "部屋",
     "reading": "へや",
     "base": ["room"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "台所.kitchen",
@@ -595,7 +665,8 @@
     "target": "台所",
     "reading": "だいどころ",
     "base": ["kitchen"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "トイレ.toilet",
@@ -603,7 +674,8 @@
     "target": "トイレ",
     "base": ["toilet", "bathroom"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["home"]
   },
   {
     "id": "お風呂.bath",
@@ -611,7 +683,8 @@
     "target": "お風呂",
     "reading": "おふろ",
     "base": ["bath"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "窓.window",
@@ -619,14 +692,16 @@
     "target": "窓",
     "reading": "まど",
     "base": ["window"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "ドア.door",
     "kind": "word",
     "target": "ドア",
     "base": ["door"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "机.desk",
@@ -634,7 +709,8 @@
     "target": "机",
     "reading": "つくえ",
     "base": ["desk"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "椅子.chair",
@@ -642,21 +718,24 @@
     "target": "椅子",
     "reading": "いす",
     "base": ["chair"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "ベッド.bed",
     "kind": "word",
     "target": "ベッド",
     "base": ["bed"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "テーブル.table",
     "kind": "word",
     "target": "テーブル",
     "base": ["table"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "電気.electricity",
@@ -664,14 +743,16 @@
     "target": "電気",
     "reading": "でんき",
     "base": ["electricity", "light (electric)"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "テレビ.television",
     "kind": "word",
     "target": "テレビ",
     "base": ["television", "TV"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "電話.telephone",
@@ -687,7 +768,8 @@
     "target": "本",
     "reading": "ほん",
     "base": ["book"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "新聞.newspaper",
@@ -695,7 +777,8 @@
     "target": "新聞",
     "reading": "しんぶん",
     "base": ["newspaper"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "雑誌.magazine",
@@ -703,7 +786,8 @@
     "target": "雑誌",
     "reading": "ざっし",
     "base": ["magazine"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "辞書.dictionary",
@@ -711,7 +795,8 @@
     "target": "辞書",
     "reading": "じしょ",
     "base": ["dictionary"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "手紙.letter-mail",
@@ -735,14 +820,16 @@
     "target": "鉛筆",
     "reading": "えんぴつ",
     "base": ["pencil"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "ペン.pen",
     "kind": "word",
     "target": "ペン",
     "base": ["pen"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "かばん.bag",
@@ -750,7 +837,8 @@
     "target": "かばん",
     "base": ["bag"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "傘.umbrella",
@@ -775,7 +863,8 @@
     "target": "眼鏡",
     "reading": "めがね",
     "base": ["glasses", "spectacles"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["shopping"]
   },
   {
     "id": "靴.shoes",
@@ -783,7 +872,8 @@
     "target": "靴",
     "reading": "くつ",
     "base": ["shoes"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["shopping"]
   },
   {
     "id": "服.clothes",
@@ -791,7 +881,8 @@
     "target": "服",
     "reading": "ふく",
     "base": ["clothes"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["shopping"]
   },
   {
     "id": "帽子.hat",
@@ -799,7 +890,8 @@
     "target": "帽子",
     "reading": "ぼうし",
     "base": ["hat", "cap"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["shopping"]
   },
   {
     "id": "お金.money",
@@ -808,7 +900,8 @@
     "reading": "おかね",
     "base": ["money"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "財布.wallet",
@@ -817,7 +910,8 @@
     "reading": "さいふ",
     "base": ["wallet", "purse"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "切符.ticket",
@@ -826,7 +920,8 @@
     "reading": "きっぷ",
     "base": ["ticket"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel"]
   },
   {
     "id": "写真.photo",
@@ -834,7 +929,8 @@
     "target": "写真",
     "reading": "しゃしん",
     "base": ["photo", "photograph"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "映画.movie",
@@ -842,7 +938,8 @@
     "target": "映画",
     "reading": "えいが",
     "base": ["movie", "film"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "音楽.music",
@@ -850,7 +947,8 @@
     "target": "音楽",
     "reading": "おんがく",
     "base": ["music"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "歌.song",
@@ -858,7 +956,8 @@
     "target": "歌",
     "reading": "うた",
     "base": ["song"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "学校.school",
@@ -866,7 +965,8 @@
     "target": "学校",
     "reading": "がっこう",
     "base": ["school"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "大学.university",
@@ -874,7 +974,8 @@
     "target": "大学",
     "reading": "だいがく",
     "base": ["university", "college"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "教室.classroom",
@@ -882,7 +983,8 @@
     "target": "教室",
     "reading": "きょうしつ",
     "base": ["classroom"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "授業.class-lesson",
@@ -890,7 +992,8 @@
     "target": "授業",
     "reading": "じゅぎょう",
     "base": ["class (lesson)", "lesson"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "宿題.homework",
@@ -898,7 +1001,8 @@
     "target": "宿題",
     "reading": "しゅくだい",
     "base": ["homework"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "試験.exam",
@@ -906,7 +1010,8 @@
     "target": "試験",
     "reading": "しけん",
     "base": ["exam", "test"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "質問.question",
@@ -954,7 +1059,8 @@
     "target": "会社",
     "reading": "かいしゃ",
     "base": ["company", "office (firm)"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "仕事.work",
@@ -962,7 +1068,8 @@
     "target": "仕事",
     "reading": "しごと",
     "base": ["work", "job"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "駅.station-train",
@@ -971,7 +1078,8 @@
     "reading": "えき",
     "base": ["station (train)", "station"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel","town"]
   },
   {
     "id": "電車.train",
@@ -980,7 +1088,8 @@
     "reading": "でんしゃ",
     "base": ["train"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel"]
   },
   {
     "id": "車.car",
@@ -988,7 +1097,8 @@
     "target": "車",
     "reading": "くるま",
     "base": ["car"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["travel"]
   },
   {
     "id": "自転車.bicycle",
@@ -996,7 +1106,8 @@
     "target": "自転車",
     "reading": "じてんしゃ",
     "base": ["bicycle", "bike"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["travel"]
   },
   {
     "id": "バス.bus",
@@ -1004,7 +1115,8 @@
     "target": "バス",
     "base": ["bus"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel"]
   },
   {
     "id": "飛行機.airplane",
@@ -1012,7 +1124,8 @@
     "target": "飛行機",
     "reading": "ひこうき",
     "base": ["airplane", "plane"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["travel"]
   },
   {
     "id": "道.road",
@@ -1020,7 +1133,8 @@
     "target": "道",
     "reading": "みち",
     "base": ["road", "way", "street"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["travel","town"]
   },
   {
     "id": "店.shop",
@@ -1029,7 +1143,8 @@
     "reading": "みせ",
     "base": ["shop", "store"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["town","shopping"]
   },
   {
     "id": "銀行.bank",
@@ -1038,7 +1153,8 @@
     "reading": "ぎんこう",
     "base": ["bank (money)"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["town","shopping"]
   },
   {
     "id": "病院.hospital",
@@ -1047,7 +1163,8 @@
     "reading": "びょういん",
     "base": ["hospital"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["town"]
   },
   {
     "id": "図書館.library",
@@ -1055,7 +1172,8 @@
     "target": "図書館",
     "reading": "としょかん",
     "base": ["library"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["town"]
   },
   {
     "id": "郵便局.post-office",
@@ -1064,7 +1182,8 @@
     "reading": "ゆうびんきょく",
     "base": ["post office"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["town"]
   },
   {
     "id": "公園.park",
@@ -1072,7 +1191,8 @@
     "target": "公園",
     "reading": "こうえん",
     "base": ["park"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["town"]
   },
   {
     "id": "町.town",
@@ -1080,7 +1200,8 @@
     "target": "町",
     "reading": "まち",
     "base": ["town"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["town"]
   },
   {
     "id": "国.country",
@@ -1088,7 +1209,8 @@
     "target": "国",
     "reading": "くに",
     "base": ["country", "nation"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["travel"]
   },
   {
     "id": "外国.foreign-country",
@@ -1096,7 +1218,8 @@
     "target": "外国",
     "reading": "がいこく",
     "base": ["foreign country", "abroad"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["travel"]
   },
   {
     "id": "日本.japan",
@@ -1248,7 +1371,8 @@
     "target": "体",
     "reading": "からだ",
     "base": ["body"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "頭.head",
@@ -1256,7 +1380,8 @@
     "target": "頭",
     "reading": "あたま",
     "base": ["head"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "顔.face",
@@ -1264,7 +1389,8 @@
     "target": "顔",
     "reading": "かお",
     "base": ["face"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "目.eye",
@@ -1272,7 +1398,8 @@
     "target": "目",
     "reading": "め",
     "base": ["eye", "eyes"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "耳.ear",
@@ -1280,7 +1407,8 @@
     "target": "耳",
     "reading": "みみ",
     "base": ["ear", "ears"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "鼻.nose",
@@ -1288,7 +1416,8 @@
     "target": "鼻",
     "reading": "はな",
     "base": ["nose"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "口.mouth",
@@ -1296,7 +1425,8 @@
     "target": "口",
     "reading": "くち",
     "base": ["mouth"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "歯.tooth",
@@ -1304,7 +1434,8 @@
     "target": "歯",
     "reading": "は",
     "base": ["tooth", "teeth"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "手.hand",
@@ -1312,7 +1443,8 @@
     "target": "手",
     "reading": "て",
     "base": ["hand"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "足.foot",
@@ -1320,7 +1452,8 @@
     "target": "足",
     "reading": "あし",
     "base": ["foot", "leg"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "お腹.stomach",
@@ -1328,7 +1461,8 @@
     "target": "お腹",
     "reading": "おなか",
     "base": ["stomach", "belly"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "病気.illness",
@@ -1336,7 +1470,8 @@
     "target": "病気",
     "reading": "びょうき",
     "base": ["illness", "sickness", "disease"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "薬.medicine",
@@ -1345,7 +1480,8 @@
     "reading": "くすり",
     "base": ["medicine", "drug"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["body"]
   },
   {
     "id": "今日.today",
@@ -1545,7 +1681,8 @@
     "target": "週末",
     "reading": "しゅうまつ",
     "base": ["weekend"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "休み.holiday",
@@ -1553,7 +1690,8 @@
     "target": "休み",
     "reading": "やすみ",
     "base": ["holiday", "break", "day off"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "誕生日.birthday",
@@ -1561,7 +1699,8 @@
     "target": "誕生日",
     "reading": "たんじょうび",
     "base": ["birthday"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "春.spring-season",
@@ -1569,7 +1708,8 @@
     "target": "春",
     "reading": "はる",
     "base": ["spring (season)", "spring"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "夏.summer",
@@ -1577,7 +1717,8 @@
     "target": "夏",
     "reading": "なつ",
     "base": ["summer"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "秋.autumn",
@@ -1585,7 +1726,8 @@
     "target": "秋",
     "reading": "あき",
     "base": ["autumn", "fall (season)"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "冬.winter",
@@ -1593,7 +1735,8 @@
     "target": "冬",
     "reading": "ふゆ",
     "base": ["winter"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "月曜日.monday",
@@ -2001,14 +2144,16 @@
     "kind": "word",
     "target": "いただきます",
     "base": ["thanks for the food (before eating)"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "ごちそうさま.thanks-for-the-meal-after-eating",
     "kind": "word",
     "target": "ごちそうさま",
     "base": ["thanks for the meal (after eating)"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "お願いします.please",
@@ -2184,7 +2329,8 @@
     "target": "食べる",
     "reading": "たべる",
     "base": ["to eat"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "飲む.to-drink",
@@ -2192,7 +2338,8 @@
     "target": "飲む",
     "reading": "のむ",
     "base": ["to drink"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "見る.to-see",
@@ -2295,7 +2442,8 @@
     "target": "買う",
     "reading": "かう",
     "base": ["to buy"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["shopping"]
   },
   {
     "id": "売る.to-sell",
@@ -2303,7 +2451,8 @@
     "target": "売る",
     "reading": "うる",
     "base": ["to sell"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["shopping"]
   },
   {
     "id": "会う.to-meet-someone",
@@ -2439,7 +2588,8 @@
     "target": "働く",
     "reading": "はたらく",
     "base": ["to work (at a job)"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "勉強する.to-study",
@@ -2447,7 +2597,8 @@
     "target": "勉強する",
     "reading": "べんきょうする",
     "base": ["to study"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "教える.to-teach",
@@ -2455,7 +2606,8 @@
     "target": "教える",
     "reading": "おしえる",
     "base": ["to teach", "to tell (inform)"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "習う.to-learn-from-someone",
@@ -2463,7 +2615,8 @@
     "target": "習う",
     "reading": "ならう",
     "base": ["to learn (from someone)", "to take lessons"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "歩く.to-walk",
@@ -2487,7 +2640,8 @@
     "target": "泳ぐ",
     "reading": "およぐ",
     "base": ["to swim"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "遊ぶ.to-play",
@@ -2495,7 +2649,8 @@
     "target": "遊ぶ",
     "reading": "あそぶ",
     "base": ["to play (have fun)", "to have fun", "to play"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "歌う.to-sing",
@@ -2503,7 +2658,8 @@
     "target": "歌う",
     "reading": "うたう",
     "base": ["to sing"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "立つ.to-stand",
@@ -2535,7 +2691,8 @@
     "target": "着る",
     "reading": "きる",
     "base": ["to wear (on the body)", "to put on (a shirt or coat)"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["shopping"]
   },
   {
     "id": "履く.to-wear-shoes-or-trousers",
@@ -2543,7 +2700,8 @@
     "target": "履く",
     "reading": "はく",
     "base": ["to wear (shoes or trousers)", "to put on (shoes)"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["shopping"]
   },
   {
     "id": "脱ぐ.to-take-off-clothes",
@@ -2551,7 +2709,8 @@
     "target": "脱ぐ",
     "reading": "ぬぐ",
     "base": ["to take off (clothes)"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["shopping"]
   },
   {
     "id": "洗う.to-wash",
@@ -2559,7 +2718,8 @@
     "target": "洗う",
     "reading": "あらう",
     "base": ["to wash"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "浴びる.to-take-a-shower",
@@ -2567,7 +2727,8 @@
     "target": "浴びる",
     "reading": "あびる",
     "base": ["to take (a shower)", "to bathe in"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "乗る.to-ride",
@@ -2575,7 +2736,8 @@
     "target": "乗る",
     "reading": "のる",
     "base": ["to ride", "to get on"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["travel"]
   },
   {
     "id": "降りる.to-get-off",
@@ -2583,7 +2745,8 @@
     "target": "降りる",
     "reading": "おりる",
     "base": ["to get off", "to go down"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["travel"]
   },
   {
     "id": "降る.to-fall-rain-or-snow",
@@ -2591,7 +2754,8 @@
     "target": "降る",
     "reading": "ふる",
     "base": ["to fall (rain or snow)"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "吹く.to-blow",
@@ -2599,7 +2763,8 @@
     "target": "吹く",
     "reading": "ふく",
     "base": ["to blow"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "掛ける.to-hang",
@@ -2615,7 +2780,8 @@
     "target": "貸す",
     "reading": "かす",
     "base": ["to lend"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["shopping"]
   },
   {
     "id": "借りる.to-borrow",
@@ -2623,7 +2789,8 @@
     "target": "借りる",
     "reading": "かりる",
     "base": ["to borrow", "to rent"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["shopping"]
   },
   {
     "id": "返す.to-return-something",
@@ -2631,7 +2798,8 @@
     "target": "返す",
     "reading": "かえす",
     "base": ["to return (something)", "to give back"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["shopping"]
   },
   {
     "id": "あげる.to-give-to-someone",
@@ -2660,7 +2828,8 @@
     "target": "撮る",
     "reading": "とる",
     "base": ["to take (a photo)"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "取る.to-take-in-hand",
@@ -2748,7 +2917,8 @@
     "target": "生まれる",
     "reading": "うまれる",
     "base": ["to be born"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "ある.to-be-things",
@@ -2810,7 +2980,8 @@
     "target": "高い",
     "reading": "たかい",
     "base": ["expensive", "tall", "high"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["shopping"]
   },
   {
     "id": "安い.cheap",
@@ -2818,7 +2989,8 @@
     "target": "安い",
     "reading": "やすい",
     "base": ["cheap", "inexpensive"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["shopping"]
   },
   {
     "id": "低い.low",
@@ -3106,14 +3278,16 @@
     "target": "美味しい",
     "reading": "おいしい",
     "base": ["delicious", "tasty"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "まずい.bad-tasting",
     "kind": "word",
     "target": "まずい",
     "base": ["bad-tasting", "awful (taste)"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "甘い.sweet",
@@ -3121,7 +3295,8 @@
     "target": "甘い",
     "reading": "あまい",
     "base": ["sweet"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "辛い.spicy",
@@ -3129,7 +3304,8 @@
     "target": "辛い",
     "reading": "からい",
     "base": ["spicy", "hot (spicy)"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "痛い.painful",
@@ -3137,7 +3313,8 @@
     "target": "痛い",
     "reading": "いたい",
     "base": ["painful", "sore", "it hurts"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "可愛い.cute",
@@ -3249,7 +3426,8 @@
     "target": "元気",
     "reading": "げんき",
     "base": ["healthy", "well", "energetic"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "好き.to-like",
@@ -3321,7 +3499,8 @@
     "target": "暇",
     "reading": "ひま",
     "base": ["free (time)", "not busy"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "色.colour",
@@ -3345,7 +3524,8 @@
     "target": "会議",
     "reading": "かいぎ",
     "base": ["meeting", "conference"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "社長.company-president",
@@ -3353,7 +3533,8 @@
     "target": "社長",
     "reading": "しゃちょう",
     "base": ["company president", "boss"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "店員.shop-assistant",
@@ -3361,7 +3542,8 @@
     "target": "店員",
     "reading": "てんいん",
     "base": ["shop assistant", "clerk"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work","shopping"]
   },
   {
     "id": "客.customer",
@@ -3369,7 +3551,8 @@
     "target": "客",
     "reading": "きゃく",
     "base": ["customer", "guest"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work","shopping"]
   },
   {
     "id": "会社員.office-worker",
@@ -3377,7 +3560,8 @@
     "target": "会社員",
     "reading": "かいしゃいん",
     "base": ["office worker", "company employee"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "看護師.nurse",
@@ -3385,7 +3569,8 @@
     "target": "看護師",
     "reading": "かんごし",
     "base": ["nurse"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body","work"]
   },
   {
     "id": "歯医者.dentist",
@@ -3393,7 +3578,8 @@
     "target": "歯医者",
     "reading": "はいしゃ",
     "base": ["dentist"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body","work"]
   },
   {
     "id": "運転手.driver",
@@ -3401,7 +3587,8 @@
     "target": "運転手",
     "reading": "うんてんしゅ",
     "base": ["driver"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "選手.player-sports",
@@ -3409,7 +3596,8 @@
     "target": "選手",
     "reading": "せんしゅ",
     "base": ["player (sports)", "athlete"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "赤ちゃん.baby",
@@ -3417,7 +3605,8 @@
     "target": "赤ちゃん",
     "reading": "あかちゃん",
     "base": ["baby"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "夫.husband",
@@ -3425,7 +3614,8 @@
     "target": "夫",
     "reading": "おっと",
     "base": ["husband"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "妻.wife",
@@ -3433,7 +3623,8 @@
     "target": "妻",
     "reading": "つま",
     "base": ["wife"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "主人.master-of-a-house",
@@ -3449,7 +3640,8 @@
     "target": "息子",
     "reading": "むすこ",
     "base": ["son"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "娘.daughter",
@@ -3457,7 +3649,8 @@
     "target": "娘",
     "reading": "むすめ",
     "base": ["daughter"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "親.parent",
@@ -3465,7 +3658,8 @@
     "target": "親",
     "reading": "おや",
     "base": ["parent"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "彼ら.they",
@@ -3505,7 +3699,8 @@
     "target": "虫",
     "reading": "むし",
     "base": ["insect", "bug"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "草.grass",
@@ -3513,7 +3708,8 @@
     "target": "草",
     "reading": "くさ",
     "base": ["grass"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "林.grove",
@@ -3521,7 +3717,8 @@
     "target": "林",
     "reading": "はやし",
     "base": ["grove", "woods"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "森.forest",
@@ -3529,7 +3726,8 @@
     "target": "森",
     "reading": "もり",
     "base": ["forest"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "池.pond",
@@ -3537,7 +3735,8 @@
     "target": "池",
     "reading": "いけ",
     "base": ["pond"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "島.island",
@@ -3545,7 +3744,8 @@
     "target": "島",
     "reading": "しま",
     "base": ["island"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "石.stone",
@@ -3553,7 +3753,8 @@
     "target": "石",
     "reading": "いし",
     "base": ["stone", "rock"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "砂.sand",
@@ -3561,7 +3762,8 @@
     "target": "砂",
     "reading": "すな",
     "base": ["sand"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "空気.air",
@@ -3569,7 +3771,8 @@
     "target": "空気",
     "reading": "くうき",
     "base": ["air"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "火.fire-flame",
@@ -3577,7 +3780,8 @@
     "target": "火",
     "reading": "ひ",
     "base": ["fire (flame)", "fire"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "光.light-glow",
@@ -3593,7 +3797,8 @@
     "target": "月",
     "reading": "つき",
     "base": ["moon"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "星.star",
@@ -3601,7 +3806,8 @@
     "target": "星",
     "reading": "ほし",
     "base": ["star"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "地震.earthquake",
@@ -3609,7 +3815,8 @@
     "target": "地震",
     "reading": "じしん",
     "base": ["earthquake"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "台風.typhoon",
@@ -3617,7 +3824,8 @@
     "target": "台風",
     "reading": "たいふう",
     "base": ["typhoon"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "景色.scenery",
@@ -3625,7 +3833,8 @@
     "target": "景色",
     "reading": "けしき",
     "base": ["scenery", "view"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "自然.nature",
@@ -3633,7 +3842,8 @@
     "target": "自然",
     "reading": "しぜん",
     "base": ["nature"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "世界.world",
@@ -3737,7 +3947,8 @@
     "target": "趣味",
     "reading": "しゅみ",
     "base": ["hobby"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "興味.interest-curiosity",
@@ -3929,7 +4140,8 @@
     "target": "研究",
     "reading": "けんきゅう",
     "base": ["research"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "専門.speciality",
@@ -3937,7 +4149,8 @@
     "target": "専門",
     "reading": "せんもん",
     "base": ["speciality", "major (subject)"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "留学.studying-abroad",
@@ -3953,7 +4166,8 @@
     "target": "入学",
     "reading": "にゅうがく",
     "base": ["entering school"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "卒業.graduation",
@@ -3961,7 +4175,8 @@
     "target": "卒業",
     "reading": "そつぎょう",
     "base": ["graduation"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "教育.education",
@@ -3969,7 +4184,8 @@
     "target": "教育",
     "reading": "きょういく",
     "base": ["education"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "小学校.elementary-school",
@@ -3977,7 +4193,8 @@
     "target": "小学校",
     "reading": "しょうがっこう",
     "base": ["elementary school", "primary school"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "中学校.junior-high-school",
@@ -3985,7 +4202,8 @@
     "target": "中学校",
     "reading": "ちゅうがっこう",
     "base": ["junior high school", "middle school"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "高校.high-school",
@@ -3993,7 +4211,8 @@
     "target": "高校",
     "reading": "こうこう",
     "base": ["high school"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "講義.lecture",
@@ -4001,7 +4220,8 @@
     "target": "講義",
     "reading": "こうぎ",
     "base": ["lecture"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "復習.review-of-lessons",
@@ -4009,7 +4229,8 @@
     "target": "復習",
     "reading": "ふくしゅう",
     "base": ["review (of lessons)", "revision"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "予習.preparing-for-a-lesson",
@@ -4017,7 +4238,8 @@
     "target": "予習",
     "reading": "よしゅう",
     "base": ["preparing for a lesson"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "文法.grammar",
@@ -4025,7 +4247,8 @@
     "target": "文法",
     "reading": "ぶんぽう",
     "base": ["grammar"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "発音.pronunciation",
@@ -4049,7 +4272,8 @@
     "target": "小説",
     "reading": "しょうせつ",
     "base": ["novel"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "地図.map",
@@ -4058,7 +4282,8 @@
     "reading": "ちず",
     "base": ["map"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel"]
   },
   {
     "id": "空港.airport",
@@ -4067,7 +4292,8 @@
     "reading": "くうこう",
     "base": ["airport"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel","town"]
   },
   {
     "id": "港.harbour",
@@ -4075,7 +4301,8 @@
     "target": "港",
     "reading": "みなと",
     "base": ["harbour", "port"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["travel","town"]
   },
   {
     "id": "交通.traffic",
@@ -4083,7 +4310,8 @@
     "target": "交通",
     "reading": "こうつう",
     "base": ["traffic", "transport"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["travel"]
   },
   {
     "id": "信号.traffic-light",
@@ -4091,7 +4319,8 @@
     "target": "信号",
     "reading": "しんごう",
     "base": ["traffic light", "signal"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "交差点.intersection",
@@ -4099,7 +4328,8 @@
     "target": "交差点",
     "reading": "こうさてん",
     "base": ["intersection", "crossroads"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "橋.bridge",
@@ -4107,7 +4337,8 @@
     "target": "橋",
     "reading": "はし",
     "base": ["bridge"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "箸.chopsticks",
@@ -4116,7 +4347,8 @@
     "reading": "はし",
     "base": ["chopsticks"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["food"]
   },
   {
     "id": "角.corner",
@@ -4124,7 +4356,8 @@
     "target": "角",
     "reading": "かど",
     "base": ["corner"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "建物.building",
@@ -4132,7 +4365,8 @@
     "target": "建物",
     "reading": "たてもの",
     "base": ["building"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "工場.factory",
@@ -4140,7 +4374,8 @@
     "target": "工場",
     "reading": "こうじょう",
     "base": ["factory"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "神社.shrine",
@@ -4148,7 +4383,8 @@
     "target": "神社",
     "reading": "じんじゃ",
     "base": ["shrine", "Shinto shrine"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "寺.temple",
@@ -4156,7 +4392,8 @@
     "target": "寺",
     "reading": "てら",
     "base": ["temple", "Buddhist temple"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "教会.church",
@@ -4164,7 +4401,8 @@
     "target": "教会",
     "reading": "きょうかい",
     "base": ["church"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "美術館.art-museum",
@@ -4172,7 +4410,8 @@
     "target": "美術館",
     "reading": "びじゅつかん",
     "base": ["art museum", "art gallery"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "博物館.museum",
@@ -4180,7 +4419,8 @@
     "target": "博物館",
     "reading": "はくぶつかん",
     "base": ["museum"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "動物園.zoo",
@@ -4188,7 +4428,8 @@
     "target": "動物園",
     "reading": "どうぶつえん",
     "base": ["zoo"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "旅館.japanese-inn",
@@ -4196,7 +4437,8 @@
     "target": "旅館",
     "reading": "りょかん",
     "base": ["Japanese inn", "inn"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["travel"]
   },
   {
     "id": "ホテル.hotel",
@@ -4204,7 +4446,8 @@
     "target": "ホテル",
     "base": ["hotel"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel"]
   },
   {
     "id": "旅行.trip",
@@ -4212,7 +4455,8 @@
     "target": "旅行",
     "reading": "りょこう",
     "base": ["trip", "travel"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["travel"]
   },
   {
     "id": "お土産.souvenir",
@@ -4220,7 +4464,8 @@
     "target": "お土産",
     "reading": "おみやげ",
     "base": ["souvenir"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["travel"]
   },
   {
     "id": "荷物.luggage",
@@ -4229,7 +4474,8 @@
     "reading": "にもつ",
     "base": ["luggage", "baggage"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel"]
   },
   {
     "id": "住所.address",
@@ -4238,7 +4484,8 @@
     "reading": "じゅうしょ",
     "base": ["address"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["town"]
   },
   {
     "id": "田舎.countryside",
@@ -4246,7 +4493,8 @@
     "target": "田舎",
     "reading": "いなか",
     "base": ["countryside"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "近所.neighbourhood",
@@ -4254,7 +4502,8 @@
     "target": "近所",
     "reading": "きんじょ",
     "base": ["neighbourhood"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "市.city",
@@ -4262,7 +4511,8 @@
     "target": "市",
     "reading": "し",
     "base": ["city"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "村.village",
@@ -4270,7 +4520,8 @@
     "target": "村",
     "reading": "むら",
     "base": ["village"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "県.prefecture",
@@ -4294,7 +4545,8 @@
     "target": "売り場",
     "reading": "うりば",
     "base": ["sales floor", "counter (in a shop)"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "受付.reception-desk",
@@ -4329,7 +4581,8 @@
     "reading": "かいだん",
     "base": ["stairs"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["home"]
   },
   {
     "id": "屋上.rooftop",
@@ -4345,7 +4598,8 @@
     "target": "庭",
     "reading": "にわ",
     "base": ["garden", "yard"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "壁.wall",
@@ -4353,7 +4607,8 @@
     "target": "壁",
     "reading": "かべ",
     "base": ["wall"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "床.floor",
@@ -4361,7 +4616,8 @@
     "target": "床",
     "reading": "ゆか",
     "base": ["floor"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "天井.ceiling",
@@ -4369,7 +4625,8 @@
     "target": "天井",
     "reading": "てんじょう",
     "base": ["ceiling"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "鏡.mirror",
@@ -4377,7 +4634,8 @@
     "target": "鏡",
     "reading": "かがみ",
     "base": ["mirror"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "棚.shelf",
@@ -4385,7 +4643,8 @@
     "target": "棚",
     "reading": "たな",
     "base": ["shelf"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "引き出し.drawer",
@@ -4393,7 +4652,8 @@
     "target": "引き出し",
     "reading": "ひきだし",
     "base": ["drawer"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "布団.futon",
@@ -4401,7 +4661,8 @@
     "target": "布団",
     "reading": "ふとん",
     "base": ["futon", "bedding"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "畳.tatami-mat",
@@ -4409,7 +4670,8 @@
     "target": "畳",
     "reading": "たたみ",
     "base": ["tatami mat"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "冷蔵庫.refrigerator",
@@ -4417,7 +4679,8 @@
     "target": "冷蔵庫",
     "reading": "れいぞうこ",
     "base": ["refrigerator", "fridge"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "洗濯.laundry",
@@ -4425,7 +4688,8 @@
     "target": "洗濯",
     "reading": "せんたく",
     "base": ["laundry", "washing (clothes)"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "掃除.cleaning",
@@ -4433,7 +4697,8 @@
     "target": "掃除",
     "reading": "そうじ",
     "base": ["cleaning"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "道具.tool",
@@ -4457,7 +4722,8 @@
     "target": "着物",
     "reading": "きもの",
     "base": ["kimono"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "下着.underwear",
@@ -4465,7 +4731,8 @@
     "target": "下着",
     "reading": "したぎ",
     "base": ["underwear"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "手袋.gloves",
@@ -4473,7 +4740,8 @@
     "target": "手袋",
     "reading": "てぶくろ",
     "base": ["gloves"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "指輪.ring-jewellery",
@@ -4481,7 +4749,8 @@
     "target": "指輪",
     "reading": "ゆびわ",
     "base": ["ring (jewellery)", "ring"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "人形.doll",
@@ -4489,7 +4758,8 @@
     "target": "人形",
     "reading": "にんぎょう",
     "base": ["doll"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "玩具.toy",
@@ -4497,7 +4767,8 @@
     "target": "玩具",
     "reading": "おもちゃ",
     "base": ["toy"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "絵.picture",
@@ -4505,7 +4776,8 @@
     "target": "絵",
     "reading": "え",
     "base": ["picture", "painting"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "漫画.manga",
@@ -4513,7 +4785,8 @@
     "target": "漫画",
     "reading": "まんが",
     "base": ["manga", "comic"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "番組.programme-tv",
@@ -4521,7 +4794,8 @@
     "target": "番組",
     "reading": "ばんぐみ",
     "base": ["programme (TV)", "show (TV)"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "ニュース.news",
@@ -4536,7 +4810,8 @@
     "target": "試合",
     "reading": "しあい",
     "base": ["match (game)", "game (sport)"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "競争.competition",
@@ -4544,7 +4819,8 @@
     "target": "競争",
     "reading": "きょうそう",
     "base": ["competition", "race (contest)"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "運動.exercise",
@@ -4552,7 +4828,8 @@
     "target": "運動",
     "reading": "うんどう",
     "base": ["exercise", "sport"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "水泳.swimming",
@@ -4560,7 +4837,8 @@
     "target": "水泳",
     "reading": "すいえい",
     "base": ["swimming"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "野球.baseball",
@@ -4568,7 +4846,8 @@
     "target": "野球",
     "reading": "やきゅう",
     "base": ["baseball"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "柔道.judo",
@@ -4576,7 +4855,8 @@
     "target": "柔道",
     "reading": "じゅうどう",
     "base": ["judo"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "お祭り.festival",
@@ -4584,7 +4864,8 @@
     "target": "お祭り",
     "reading": "おまつり",
     "base": ["festival"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "花見.cherry-blossom-viewing",
@@ -4592,7 +4873,8 @@
     "target": "花見",
     "reading": "はなみ",
     "base": ["cherry-blossom viewing"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "お正月.new-year",
@@ -4600,7 +4882,8 @@
     "target": "お正月",
     "reading": "おしょうがつ",
     "base": ["New Year"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "結婚.marriage",
@@ -4608,7 +4891,8 @@
     "target": "結婚",
     "reading": "けっこん",
     "base": ["marriage"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "葬式.funeral",
@@ -4624,7 +4908,8 @@
     "target": "お祝い",
     "reading": "おいわい",
     "base": ["celebration", "gift (congratulatory)"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "贈り物.present",
@@ -4632,7 +4917,8 @@
     "target": "贈り物",
     "reading": "おくりもの",
     "base": ["present (gift)", "gift"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "招待.invitation",
@@ -4640,7 +4926,8 @@
     "target": "招待",
     "reading": "しょうたい",
     "base": ["invitation"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "挨拶.greeting",
@@ -4737,7 +5024,8 @@
     "reading": "けいさつ",
     "base": ["police"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["town"]
   },
   {
     "id": "安全.safety",
@@ -4761,7 +5049,8 @@
     "target": "怪我",
     "reading": "けが",
     "base": ["injury"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "熱.fever",
@@ -4769,7 +5058,8 @@
     "target": "熱",
     "reading": "ねつ",
     "base": ["fever"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "風邪.cold-illness",
@@ -4777,7 +5067,8 @@
     "target": "風邪",
     "reading": "かぜ",
     "base": ["cold (illness)"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "注射.injection",
@@ -4785,7 +5076,8 @@
     "target": "注射",
     "reading": "ちゅうしゃ",
     "base": ["injection", "shot (medical)"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "入院.hospitalisation",
@@ -4793,7 +5085,8 @@
     "target": "入院",
     "reading": "にゅういん",
     "base": ["hospitalisation", "going into hospital"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "退院.leaving-hospital",
@@ -4801,7 +5094,8 @@
     "target": "退院",
     "reading": "たいいん",
     "base": ["leaving hospital"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "血.blood",
@@ -4809,7 +5103,8 @@
     "target": "血",
     "reading": "ち",
     "base": ["blood"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "髪.hair",
@@ -4817,7 +5112,8 @@
     "target": "髪",
     "reading": "かみ",
     "base": ["hair"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "首.neck",
@@ -4825,7 +5121,8 @@
     "target": "首",
     "reading": "くび",
     "base": ["neck"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "背中.back-body",
@@ -4833,7 +5130,8 @@
     "target": "背中",
     "reading": "せなか",
     "base": ["back (body)"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "腕.arm",
@@ -4841,7 +5139,8 @@
     "target": "腕",
     "reading": "うで",
     "base": ["arm"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "指.finger",
@@ -4849,7 +5148,8 @@
     "target": "指",
     "reading": "ゆび",
     "base": ["finger"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "胸.chest",
@@ -4857,7 +5157,8 @@
     "target": "胸",
     "reading": "むね",
     "base": ["chest", "breast"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "心配.worry",
@@ -5001,7 +5302,8 @@
     "target": "泊まる",
     "reading": "とまる",
     "base": ["to stay (overnight)"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["travel"]
   },
   {
     "id": "変える.to-change-something",
@@ -5065,7 +5367,8 @@
     "target": "着く",
     "reading": "つく",
     "base": ["to arrive"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["travel"]
   },
   {
     "id": "付ける.to-attach",
@@ -5169,7 +5472,8 @@
     "target": "治る",
     "reading": "なおる",
     "base": ["to get better (illness)", "to heal"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "倒れる.to-fall-over",
@@ -5489,7 +5793,8 @@
     "target": "踊る",
     "reading": "おどる",
     "base": ["to dance"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "登る.to-climb",
@@ -5497,7 +5802,8 @@
     "target": "登る",
     "reading": "のぼる",
     "base": ["to climb"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "渡る.to-cross-a-road-or-river",
@@ -5537,7 +5843,8 @@
     "target": "引っ越す",
     "reading": "ひっこす",
     "base": ["to move (house)"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "片付ける.to-tidy-up",
@@ -5545,7 +5852,8 @@
     "target": "片付ける",
     "reading": "かたづける",
     "base": ["to tidy up"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "飾る.to-decorate",
@@ -5569,7 +5877,8 @@
     "target": "焼く",
     "reading": "やく",
     "base": ["to grill", "to bake"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "煮る.to-simmer",
@@ -5577,7 +5886,8 @@
     "target": "煮る",
     "reading": "にる",
     "base": ["to simmer", "to boil (food)"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "切る.to-cut",
@@ -5601,7 +5911,8 @@
     "target": "植える",
     "reading": "うえる",
     "base": ["to plant"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "咲く.to-bloom",
@@ -5609,7 +5920,8 @@
     "target": "咲く",
     "reading": "さく",
     "base": ["to bloom"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "光る.to-shine",
@@ -5625,7 +5937,8 @@
     "target": "晴れる",
     "reading": "はれる",
     "base": ["to clear up (weather)"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "曇る.to-get-cloudy",
@@ -5633,7 +5946,8 @@
     "target": "曇る",
     "reading": "くもる",
     "base": ["to get cloudy"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "冷える.to-get-cold",
@@ -5745,7 +6059,8 @@
     "target": "貯める",
     "reading": "ためる",
     "base": ["to save (money)"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "払う.to-pay",
@@ -5753,7 +6068,8 @@
     "target": "払う",
     "reading": "はらう",
     "base": ["to pay"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "数える.to-count",
@@ -5777,7 +6093,8 @@
     "target": "練習する",
     "reading": "れんしゅうする",
     "base": ["to practise"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "運転する.to-drive",
@@ -5785,7 +6102,8 @@
     "target": "運転する",
     "reading": "うんてんする",
     "base": ["to drive"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["travel"]
   },
   {
     "id": "予約する.to-reserve",
@@ -5793,7 +6111,8 @@
     "target": "予約する",
     "reading": "よやくする",
     "base": ["to reserve", "to book"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["travel"]
   },
   {
     "id": "説明する.to-explain",
@@ -5825,7 +6144,8 @@
     "target": "出発する",
     "reading": "しゅっぱつする",
     "base": ["to depart", "to set off"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["travel"]
   },
   {
     "id": "美しい.beautiful",
@@ -6442,7 +6762,8 @@
     "target": "仲間",
     "reading": "なかま",
     "base": ["companion", "fellow", "mate"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "恋人.lover",
@@ -6450,7 +6771,8 @@
     "target": "恋人",
     "reading": "こいびと",
     "base": ["lover", "sweetheart"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "夫婦.married-couple",
@@ -6458,7 +6780,8 @@
     "target": "夫婦",
     "reading": "ふうふ",
     "base": ["married couple", "husband and wife"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "親戚.relative-family",
@@ -6466,7 +6789,8 @@
     "target": "親戚",
     "reading": "しんせき",
     "base": ["relative (family)", "relatives"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "先輩.senior-at-school-or-work",
@@ -6474,7 +6798,8 @@
     "target": "先輩",
     "reading": "せんぱい",
     "base": ["senior (at school or work)"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "後輩.junior-at-school-or-work",
@@ -6482,7 +6807,8 @@
     "target": "後輩",
     "reading": "こうはい",
     "base": ["junior (at school or work)"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "上司.boss-superior",
@@ -6490,7 +6816,8 @@
     "target": "上司",
     "reading": "じょうし",
     "base": ["boss (superior)", "superior (at work)"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "部下.subordinate",
@@ -6498,7 +6825,8 @@
     "target": "部下",
     "reading": "ぶか",
     "base": ["subordinate"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "同僚.colleague",
@@ -6506,7 +6834,8 @@
     "target": "同僚",
     "reading": "どうりょう",
     "base": ["colleague", "co-worker"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "他人.stranger",
@@ -6514,7 +6843,8 @@
     "target": "他人",
     "reading": "たにん",
     "base": ["stranger", "other people"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "若者.young-people",
@@ -6522,7 +6852,8 @@
     "target": "若者",
     "reading": "わかもの",
     "base": ["young people", "youth"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "老人.elderly-person",
@@ -6530,7 +6861,8 @@
     "target": "老人",
     "reading": "ろうじん",
     "base": ["elderly person", "old person"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "人口.population",
@@ -6570,7 +6902,8 @@
     "target": "健康",
     "reading": "けんこう",
     "base": ["health"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "運命.fate",
@@ -6850,7 +7183,8 @@
     "target": "材料",
     "reading": "ざいりょう",
     "base": ["ingredients", "materials"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "品物.goods",
@@ -6858,7 +7192,8 @@
     "target": "品物",
     "reading": "しなもの",
     "base": ["goods", "article (item)"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "商品.product",
@@ -6866,7 +7201,8 @@
     "target": "商品",
     "reading": "しょうひん",
     "base": ["product", "merchandise"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "値段.price",
@@ -6875,7 +7211,8 @@
     "reading": "ねだん",
     "base": ["price"],
     "tier": 3,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "料金.fee",
@@ -6883,7 +7220,8 @@
     "target": "料金",
     "reading": "りょうきん",
     "base": ["fee", "charge"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "給料.salary",
@@ -6891,7 +7229,8 @@
     "target": "給料",
     "reading": "きゅうりょう",
     "base": ["salary", "pay"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "税金.tax",
@@ -6899,7 +7238,8 @@
     "target": "税金",
     "reading": "ぜいきん",
     "base": ["tax"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "貯金.savings",
@@ -6907,7 +7247,8 @@
     "target": "貯金",
     "reading": "ちょきん",
     "base": ["savings"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "借金.debt",
@@ -6915,7 +7256,8 @@
     "target": "借金",
     "reading": "しゃっきん",
     "base": ["debt", "loan"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "景気.business-conditions",
@@ -6931,7 +7273,8 @@
     "target": "貿易",
     "reading": "ぼうえき",
     "base": ["trade (international)"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "輸出.export",
@@ -6939,7 +7282,8 @@
     "target": "輸出",
     "reading": "ゆしゅつ",
     "base": ["export"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "輸入.import",
@@ -6947,7 +7291,8 @@
     "target": "輸入",
     "reading": "ゆにゅう",
     "base": ["import"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "産業.industry",
@@ -6955,7 +7300,8 @@
     "target": "産業",
     "reading": "さんぎょう",
     "base": ["industry"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "農業.agriculture",
@@ -6963,7 +7309,8 @@
     "target": "農業",
     "reading": "のうぎょう",
     "base": ["agriculture", "farming"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "技術.technology",
@@ -6971,7 +7318,8 @@
     "target": "技術",
     "reading": "ぎじゅつ",
     "base": ["technology", "technique"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "製品.manufactured-product",
@@ -6979,7 +7327,8 @@
     "target": "製品",
     "reading": "せいひん",
     "base": ["manufactured product", "product (made)"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "計画.plan",
@@ -6987,7 +7336,8 @@
     "target": "計画",
     "reading": "けいかく",
     "base": ["plan (project)", "project"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "企画.planning",
@@ -6995,7 +7345,8 @@
     "target": "企画",
     "reading": "きかく",
     "base": ["planning", "project (proposal)"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "会計.bill-at-a-restaurant",
@@ -7004,7 +7355,8 @@
     "reading": "かいけい",
     "base": ["bill (at a restaurant)", "accounting"],
     "tier": 3,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "書類.documents",
@@ -7012,7 +7364,8 @@
     "target": "書類",
     "reading": "しょるい",
     "base": ["documents", "paperwork"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "申し込み.application",
@@ -7020,7 +7373,8 @@
     "target": "申し込み",
     "reading": "もうしこみ",
     "base": ["application"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "許可.permission",
@@ -7036,7 +7390,8 @@
     "target": "契約",
     "reading": "けいやく",
     "base": ["contract"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "責任.responsibility",
@@ -7076,7 +7431,8 @@
     "target": "環境",
     "reading": "かんきょう",
     "base": ["environment"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "地球.the-earth",
@@ -7084,7 +7440,8 @@
     "target": "地球",
     "reading": "ちきゅう",
     "base": ["the earth", "globe"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "宇宙.space-outer",
@@ -7092,7 +7449,8 @@
     "target": "宇宙",
     "reading": "うちゅう",
     "base": ["space (outer)", "universe"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "太陽.sun",
@@ -7100,7 +7458,8 @@
     "target": "太陽",
     "reading": "たいよう",
     "base": ["sun"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "気温.temperature-air",
@@ -7108,7 +7467,8 @@
     "target": "気温",
     "reading": "きおん",
     "base": ["temperature (air)"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "温度.temperature-in-general",
@@ -7116,7 +7476,8 @@
     "target": "温度",
     "reading": "おんど",
     "base": ["temperature (in general)", "temperature"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "湿度.humidity",
@@ -7124,7 +7485,8 @@
     "target": "湿度",
     "reading": "しつど",
     "base": ["humidity"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "季節.season",
@@ -7132,7 +7494,8 @@
     "target": "季節",
     "reading": "きせつ",
     "base": ["season"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "波.wave",
@@ -7140,7 +7503,8 @@
     "target": "波",
     "reading": "なみ",
     "base": ["wave"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "岩.rock-boulder",
@@ -7148,7 +7512,8 @@
     "target": "岩",
     "reading": "いわ",
     "base": ["rock (boulder)", "boulder"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "坂.slope",
@@ -7156,7 +7521,8 @@
     "target": "坂",
     "reading": "さか",
     "base": ["slope", "hill"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "畑.field-for-crops",
@@ -7164,7 +7530,8 @@
     "target": "畑",
     "reading": "はたけ",
     "base": ["field (for crops)"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "田んぼ.rice-field",
@@ -7172,7 +7539,8 @@
     "target": "田んぼ",
     "reading": "たんぼ",
     "base": ["rice field", "paddy"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "煙.smoke",
@@ -7180,7 +7548,8 @@
     "target": "煙",
     "reading": "けむり",
     "base": ["smoke"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "葉.leaf",
@@ -7188,7 +7557,8 @@
     "target": "葉",
     "reading": "は",
     "base": ["leaf"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "枝.branch-of-a-tree",
@@ -7196,7 +7566,8 @@
     "target": "枝",
     "reading": "えだ",
     "base": ["branch (of a tree)"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "根.root",
@@ -7204,7 +7575,8 @@
     "target": "根",
     "reading": "ね",
     "base": ["root"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "種.seed",
@@ -7212,7 +7584,8 @@
     "target": "種",
     "reading": "たね",
     "base": ["seed"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "羽.feather",
@@ -7220,7 +7593,8 @@
     "target": "羽",
     "reading": "はね",
     "base": ["feather", "wing"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "尻尾.tail",
@@ -7228,7 +7602,8 @@
     "target": "尻尾",
     "reading": "しっぽ",
     "base": ["tail"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "骨.bone",
@@ -7236,7 +7611,8 @@
     "target": "骨",
     "reading": "ほね",
     "base": ["bone"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "肌.skin",
@@ -7244,7 +7620,8 @@
     "target": "肌",
     "reading": "はだ",
     "base": ["skin"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "汗.sweat",
@@ -7252,7 +7629,8 @@
     "target": "汗",
     "reading": "あせ",
     "base": ["sweat"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "涙.tears",
@@ -7260,7 +7638,8 @@
     "target": "涙",
     "reading": "なみだ",
     "base": ["tears", "teardrop"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "息.breath",
@@ -7268,7 +7647,8 @@
     "target": "息",
     "reading": "いき",
     "base": ["breath"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "命令.order-command",
@@ -7780,7 +8160,8 @@
     "target": "溶ける",
     "reading": "とける",
     "base": ["to melt", "to dissolve"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "燃える.to-burn",
@@ -7788,7 +8169,8 @@
     "target": "燃える",
     "reading": "もえる",
     "base": ["to burn"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "冷やす.to-chill",
@@ -8095,7 +8477,8 @@
     "reading": "さら",
     "targetAlt": ["お皿", "おさら"],
     "base": ["plate", "dish (plate)"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "鍵.key",
@@ -8105,7 +8488,8 @@
     "targetAlt": ["カギ"],
     "base": ["key", "lock"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["home"]
   },
   {
     "id": "タオル.towel",
@@ -8113,7 +8497,8 @@
     "target": "タオル",
     "base": ["towel"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["home"]
   },
   {
     "id": "靴下.socks",
@@ -8122,7 +8507,8 @@
     "reading": "くつした",
     "targetAlt": ["くつ下"],
     "base": ["socks", "sock"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["shopping"]
   },
   {
     "id": "ゴミ.rubbish",
@@ -8130,7 +8516,8 @@
     "target": "ゴミ",
     "targetAlt": ["ごみ"],
     "base": ["rubbish", "garbage", "trash"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "お湯.hot-water",
@@ -8146,7 +8533,8 @@
     "target": "氷",
     "reading": "こおり",
     "base": ["ice"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "雲.cloud",
@@ -8154,7 +8542,8 @@
     "target": "雲",
     "reading": "くも",
     "base": ["cloud"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "切手.stamp-postage",
@@ -8169,7 +8558,8 @@
     "kind": "word",
     "target": "ポケット",
     "base": ["pocket"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["shopping"]
   },
   {
     "id": "肩.shoulder",
@@ -8177,7 +8567,8 @@
     "target": "肩",
     "reading": "かた",
     "base": ["shoulder"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "喉.throat",
@@ -8185,7 +8576,8 @@
     "target": "喉",
     "reading": "のど",
     "base": ["throat"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "湖.lake",
@@ -8193,7 +8585,8 @@
     "target": "湖",
     "reading": "みずうみ",
     "base": ["lake"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "醤油.soy-sauce",
@@ -8202,7 +8595,8 @@
     "reading": "しょうゆ",
     "targetAlt": ["しょう油"],
     "base": ["soy sauce"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "油.oil-cooking",
@@ -8210,7 +8604,8 @@
     "target": "油",
     "reading": "あぶら",
     "base": ["oil (for cooking)", "oil"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "お釣り.change-money",
@@ -8219,7 +8614,8 @@
     "reading": "おつり",
     "targetAlt": ["釣り"],
     "base": ["change (money given back)", "change"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "封筒.envelope",
@@ -8259,7 +8655,8 @@
     "target": "拭く",
     "reading": "ふく",
     "base": ["to wipe"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "咳.cough",
@@ -8267,7 +8664,8 @@
     "target": "咳",
     "reading": "せき",
     "base": ["cough", "a cough"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "うるさい.noisy",
@@ -8283,7 +8681,8 @@
     "reading": "しめきり",
     "targetAlt": ["締切", "締切り"],
     "base": ["deadline"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "残業.overtime",
@@ -8291,7 +8690,8 @@
     "target": "残業",
     "reading": "ざんぎょう",
     "base": ["overtime (extra work)", "overtime"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "渋滞.traffic-jam",
@@ -8299,7 +8699,8 @@
     "target": "渋滞",
     "reading": "じゅうたい",
     "base": ["traffic jam", "congestion"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "眩しい.dazzling",
@@ -8380,14 +8781,16 @@
     "target": "スーパー",
     "base": ["supermarket"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["town","shopping"]
   },
   {
     "id": "コンビニ.convenience-store",
     "kind": "word",
     "target": "コンビニ",
     "base": ["convenience store"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["town","shopping"]
   },
   {
     "id": "お弁当.bento",
@@ -8395,7 +8798,8 @@
     "target": "お弁当",
     "reading": "おべんとう",
     "base": ["boxed lunch", "bento"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "牛肉.beef",
@@ -8403,7 +8807,8 @@
     "target": "牛肉",
     "reading": "ぎゅうにく",
     "base": ["beef"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "豚肉.pork",
@@ -8411,7 +8816,8 @@
     "target": "豚肉",
     "reading": "ぶたにく",
     "base": ["pork"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "石鹸.soap",
@@ -8419,7 +8825,8 @@
     "target": "石鹸",
     "reading": "せっけん",
     "base": ["soap"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "厚い.thick-flat",
@@ -8435,7 +8842,8 @@
     "target": "被る",
     "reading": "かぶる",
     "base": ["to wear (a hat)", "to put on (a hat)"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "邪魔.in-the-way",
@@ -8476,7 +8884,8 @@
     "reading": "わりびき",
     "base": ["discount"],
     "tier": 3,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "領収書.receipt",
@@ -8485,7 +8894,8 @@
     "reading": "りょうしゅうしょ",
     "base": ["receipt (for payment)"],
     "tier": 3,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "予算.budget",
@@ -8493,7 +8903,8 @@
     "target": "予算",
     "reading": "よさん",
     "base": ["budget"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "都合.convenience",
@@ -8525,7 +8936,8 @@
     "target": "昼寝",
     "reading": "ひるね",
     "base": ["nap"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "遅刻.tardiness",
@@ -8581,7 +8993,8 @@
     "target": "誘う",
     "reading": "さそう",
     "base": ["to invite (someone out)", "to ask (someone) to join"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "畳む.to-fold-clothes",
@@ -8597,7 +9010,8 @@
     "target": "干す",
     "reading": "ほす",
     "base": ["to hang out to dry", "to air-dry"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "乗り換える.to-change-trains",
@@ -8605,7 +9019,8 @@
     "target": "乗り換える",
     "reading": "のりかえる",
     "base": ["to change (trains)", "to transfer (trains)"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "現金.cash",
@@ -8614,7 +9029,8 @@
     "reading": "げんきん",
     "base": ["cash"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "カード.card",
@@ -8622,7 +9038,8 @@
     "target": "カード",
     "base": ["card"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "パスポート.passport",
@@ -8630,7 +9047,8 @@
     "target": "パスポート",
     "base": ["passport"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel"]
   },
   {
     "id": "メニュー.menu",
@@ -8638,7 +9056,8 @@
     "target": "メニュー",
     "base": ["menu"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["food"]
   },
   {
     "id": "レストラン.restaurant",
@@ -8646,7 +9065,8 @@
     "target": "レストラン",
     "base": ["restaurant"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["food","town"]
   },
   {
     "id": "タクシー.taxi",
@@ -8654,7 +9074,8 @@
     "target": "タクシー",
     "base": ["taxi"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel"]
   },
   {
     "id": "地下鉄.subway",
@@ -8663,7 +9084,8 @@
     "reading": "ちかてつ",
     "base": ["subway", "underground"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel"]
   },
   {
     "id": "薬局.pharmacy",
@@ -8672,7 +9094,8 @@
     "reading": "やっきょく",
     "base": ["pharmacy", "chemist"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["town","shopping"]
   },
   {
     "id": "ください.please-give-me",
@@ -8680,7 +9103,8 @@
     "target": "ください",
     "base": ["please give me"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "いらっしゃいませ.welcome-shop",
@@ -8688,14 +9112,16 @@
     "target": "いらっしゃいませ",
     "base": ["welcome (in a shop)"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "ミルク.milk-in-drinks",
     "kind": "word",
     "target": "ミルク",
     "base": ["milk for coffee or tea"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "席.seat",
@@ -8720,14 +9146,16 @@
     "target": "りんご",
     "base": ["apple"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["food"]
   },
   {
     "id": "バナナ.banana",
     "kind": "word",
     "target": "バナナ",
     "base": ["banana"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "円.yen",
@@ -8736,7 +9164,8 @@
     "reading": "えん",
     "base": ["yen"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "分.minute",
@@ -8758,7 +9187,8 @@
     "kind": "word",
     "target": "ラーメン",
     "base": ["ramen"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "餃子.gyoza",
@@ -8766,7 +9196,8 @@
     "target": "餃子",
     "reading": "ぎょうざ",
     "base": ["gyoza", "dumplings"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "買い物.shopping",
@@ -8774,7 +9205,8 @@
     "target": "買い物",
     "reading": "かいもの",
     "base": ["shopping"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["shopping"]
   },
   {
     "id": "後で.later",
@@ -8789,7 +9221,8 @@
     "kind": "word",
     "target": "ノート",
     "base": ["notebook"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "歯ブラシ.toothbrush",
@@ -8797,7 +9230,8 @@
     "target": "歯ブラシ",
     "reading": "はブラシ",
     "base": ["toothbrush"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "頭痛.headache",
@@ -8805,7 +9239,8 @@
     "target": "頭痛",
     "reading": "ずつう",
     "base": ["headache"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "晴れ.sunny-weather",
@@ -8813,7 +9248,8 @@
     "target": "晴れ",
     "reading": "はれ",
     "base": ["sunny weather", "clear sky"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "天気予報.weather-forecast",
@@ -8821,7 +9257,8 @@
     "target": "天気予報",
     "reading": "てんきよほう",
     "base": ["weather forecast"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "さっき.a-moment-ago",
@@ -8836,7 +9273,8 @@
     "target": "乾杯",
     "reading": "かんぱい",
     "base": ["cheers (a toast)"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food","free-time"]
   },
   {
     "id": "注文.order-at-restaurant",
@@ -8844,7 +9282,8 @@
     "target": "注文",
     "reading": "ちゅうもん",
     "base": ["order (at a restaurant)"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "駐車場.parking-lot",
@@ -8852,14 +9291,16 @@
     "target": "駐車場",
     "reading": "ちゅうしゃじょう",
     "base": ["parking lot"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "ハンカチ.handkerchief",
     "kind": "word",
     "target": "ハンカチ",
     "base": ["handkerchief"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "消しゴム.eraser",
@@ -8867,7 +9308,8 @@
     "target": "消しゴム",
     "reading": "けしゴム",
     "base": ["eraser"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "電池.battery",
@@ -8883,7 +9325,8 @@
     "target": "小銭",
     "reading": "こぜに",
     "base": ["coins (small change)"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "掃除機.vacuum-cleaner",
@@ -8891,7 +9334,8 @@
     "target": "掃除機",
     "reading": "そうじき",
     "base": ["vacuum cleaner"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "電子レンジ.microwave",
@@ -8899,7 +9343,8 @@
     "target": "電子レンジ",
     "reading": "でんしレンジ",
     "base": ["microwave oven"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "両替.currency-exchange",
@@ -8907,7 +9352,8 @@
     "target": "両替",
     "reading": "りょうがえ",
     "base": ["currency exchange"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel","shopping"]
   },
   {
     "id": "目覚まし時計.alarm-clock",
@@ -8915,7 +9361,8 @@
     "target": "目覚まし時計",
     "reading": "めざましどけい",
     "base": ["alarm clock"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "体温.body-temperature",
@@ -8923,7 +9370,8 @@
     "target": "体温",
     "reading": "たいおん",
     "base": ["body temperature"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "虹.rainbow",
@@ -8931,7 +9379,8 @@
     "target": "虹",
     "reading": "にじ",
     "base": ["rainbow"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "雷.thunder",
@@ -8939,7 +9388,8 @@
     "target": "雷",
     "reading": "かみなり",
     "base": ["thunder", "lightning"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "梅雨.rainy-season",
@@ -8947,7 +9397,8 @@
     "target": "梅雨",
     "reading": "つゆ",
     "base": ["rainy season"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "それに.besides",
@@ -8978,7 +9429,8 @@
     "target": "片道",
     "reading": "かたみち",
     "base": ["one-way (trip)"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "往復.round-trip",
@@ -8986,7 +9438,8 @@
     "target": "往復",
     "reading": "おうふく",
     "base": ["round trip"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "洗剤.detergent",
@@ -8994,7 +9447,8 @@
     "target": "洗剤",
     "reading": "せんざい",
     "base": ["detergent"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "暖房.heating",
@@ -9002,6 +9456,7 @@
     "target": "暖房",
     "reading": "だんぼう",
     "base": ["heating (of a room)"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   }
 ]
