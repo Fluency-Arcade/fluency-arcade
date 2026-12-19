@@ -17,7 +17,10 @@ import type { LinkedSet } from "@/features/study/Decks";
 import { Study } from "@/features/study/Study";
 import { minigameName } from "@/game/minigames/minigameName";
 
-type Params = ReturnType<typeof useLocalSearchParams>;
+/** The links study mode reads: a scene's STUDY step, or STUDY MISSED's items and game. */
+type Params = Partial<
+  Record<"scene" | "missed" | "from", string | string[] | undefined>
+>;
 
 /**
  * Study mode (#780), with a linked deck when a link opened it on one: a
@@ -25,7 +28,7 @@ type Params = ReturnType<typeof useLocalSearchParams>;
  * scene's STUDY step (`?scene=`).
  */
 export default function StudyPage() {
-  const params = useLocalSearchParams();
+  const params = useLocalSearchParams<Params>();
   const { packId } = useSettings();
 
   // No language chosen yet: back to the first screen, which asks for one.
