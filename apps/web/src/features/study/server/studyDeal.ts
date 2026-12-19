@@ -10,9 +10,11 @@ import {
   STUDY_EXERCISES,
 } from "@fluency-arcade/core/features/study/studyExercises";
 import {
+  learningStudyIds,
   missedStudyIds,
   newWordIds,
   STUDY_SETS,
+  troubleStudyIds,
 } from "@fluency-arcade/core/features/study/studySets";
 import {
   cardAnswerOf,
@@ -72,6 +74,12 @@ async function dealtIds(
         STUDY.newSession,
       );
 
+    case "trouble":
+      return dealOf(troubleStudyIds(pack, rows), STUDY.dueSession);
+
+    case "learning":
+      return dealOf(learningStudyIds(pack, rows, new Date()), STUDY.dueSession);
+
     case "scene": {
       const scene = (await loadScenes(packId)).find((x) => x.id === sceneId);
 
@@ -95,7 +103,9 @@ async function dealtIds(
  * A session's cards from one study set (#764): DUE deals its due cards in
  * the direction's prompt kind, most at risk first, up to `STUDY.dueSession`;
  * NEW WORDS deals `STUDY.newSession` never-answered words of the difficulty,
- * shuffled; SCENE deals all of a scene's words, and MISSED every missed
+ * shuffled; TROUBLE WORDS deals the worst trouble words and LEARNING the
+ * soonest due LEARNING items, each up to `STUDY.dueSession` and in either
+ * direction; SCENE deals all of a scene's words, and MISSED every missed
  * word it is handed that the pack has, shuffled. Gap Guard and Sentence
  * building deal the same way from the set's words they can ask (#882).
  * Null for a request that doesn't read.

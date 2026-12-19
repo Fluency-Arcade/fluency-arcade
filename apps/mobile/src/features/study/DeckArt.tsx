@@ -61,6 +61,8 @@ export const CARET_ROWS = ["11111", "01110", "00100"] as const;
 const FRONT = {
   due: colors.accent,
   new: colors.player,
+  trouble: colors.rival,
+  learning: colors.accentPale,
   scene: colors.rival,
   missed: colors.rival,
 } as const satisfies Record<StudySet, string>;
