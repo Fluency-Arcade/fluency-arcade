@@ -435,6 +435,20 @@
   }
 }
 
+/* Tablet portrait (layouts in globals.css): at its bigger size step three
+   decks don't fit side by side, so DUE and NEW WORDS take two columns at
+   their desktop size, a guest's locked ones too, and the empty place (or
+   the linked deck in it) wraps to a second row, as in the skeleton (#1016). */
+@media (760px < width < 1200px) and (orientation: portrait) {
+  .shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .deckLocked {
+    min-height: calc(380px * var(--s));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .wordbookLink {
     transition: none;
