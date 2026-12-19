@@ -45,6 +45,7 @@
   -webkit-box-orient: vertical;
   font-family: var(--font-words);
   font-size: calc(17px * var(--s));
+  line-height: 1.3;
   color: var(--muted);
 }
 
@@ -101,15 +102,24 @@
   background: var(--ink);
 }
 
-/* Always on their own row under the switch, as the skeleton's block. */
+/* The chip row: one line of one height at every width, on its own row
+   under the switch, scrolling sideways when the chips don't fit, so the
+   skeleton's block (and a one-game word's empty row) can match it. */
+.chips,
+.chipsBlock,
+.chipsSpace {
+  flex: none;
+  width: 100%;
+  height: 46px;
+}
+
 .chips {
   display: flex;
-  flex-basis: 100%;
-  flex-wrap: wrap;
   gap: 8px;
-  align-items: center;
-  padding: 0;
+  align-items: flex-start;
+  padding: 0 3px 6px 0;
   margin: 0;
+  overflow: auto hidden;
   list-style: none;
 }
 
@@ -424,22 +434,47 @@
   background: var(--track);
 }
 
+/* The head's blocks hold a line of their text, so they take its height;
+   top-aligned, the row is the word's height, as when loaded. */
+.headBlock {
+  align-items: flex-start;
+}
+
 .wordBlock {
-  width: min(240px, 60%);
-  height: 1.1em;
+  width: min(200px, 40%);
+  color: transparent;
+}
+
+.scoreBlock,
+.axisBlock {
+  color: transparent;
 }
 
 .scoreBlock {
   width: min(260px, 70%);
-  height: 1.3em;
 }
 
 .chipsBlock {
   display: block;
-  flex-basis: 100%;
-  max-width: 420px;
-  height: 40px;
+  padding-bottom: 6px;
   background: var(--track);
+  background-clip: content-box;
+}
+
+.meaningBlock {
+  flex: none;
+  width: min(100px, 20%);
+  color: transparent;
+  background: var(--track);
+}
+
+/* The label tag's box, empty. */
+.tagBlock {
+  width: 7em;
+  margin-left: auto;
+  color: transparent;
+  background: var(--track);
+  border-color: var(--track);
 }
 
 .nameBlock {
@@ -482,6 +517,10 @@
     font-size: 15px;
   }
 
+  .tagBlock {
+    margin-left: 0;
+  }
+
   .controls {
     flex-direction: column;
     align-items: stretch;
@@ -504,12 +543,6 @@
     min-width: 0;
     padding: 0 4px;
     letter-spacing: 1px;
-  }
-
-  .chips {
-    flex-wrap: nowrap;
-    padding: 0 3px 6px 0;
-    overflow-x: auto;
   }
 
   .game {

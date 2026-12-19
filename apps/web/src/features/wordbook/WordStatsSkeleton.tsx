@@ -5,7 +5,11 @@ import { RangeSwitch } from "./WordStatsSwitches";
 
 import d from "../duel/game.module.css";
 import w from "./wordbook.module.css";
+import c from "./wordCard.module.css";
 import s from "./wordStatsPage.module.css";
+
+/** A head block's text: one letter, drawn in the block's colour, so the block takes its line's height in the loaded text's font. */
+const BLANK = "x";
 
 /** BY GAME rows the skeleton holds room for. */
 const ROWS = 2;
@@ -27,10 +31,14 @@ export function WordStatsSkeleton({ shell = false }: { shell?: boolean }) {
         <WordStatsFrame
           head={
             <>
-              <div className={s.head}>
-                <span className={`${s.word} ${s.wordBlock}`} />
+              <div className={`${s.head} ${s.headBlock}`}>
+                <h2 className={`${s.word} ${s.wordBlock}`}>{BLANK}</h2>
+                <span className={`${s.meaning} ${s.meaningBlock}`}>
+                  {BLANK}
+                </span>
+                <span className={`${c.tag} ${s.tagBlock}`}>{BLANK}</span>
               </div>
-              <p className={`${s.score} ${s.scoreBlock}`} />
+              <p className={`${s.score} ${s.scoreBlock}`}>{BLANK}</p>
             </>
           }
         >
@@ -41,7 +49,7 @@ export function WordStatsSkeleton({ shell = false }: { shell?: boolean }) {
           <section className={s.section}>
             <h3 className={s.sectionHead}>{t("wordStats.typicalSpeed")}</h3>
             <span className={`${s.big} ${s.block}`} />
-            <p className={s.axis}>&nbsp;</p>
+            <p className={`${s.axis} ${s.axisBlock}`}>{BLANK}</p>
           </section>
           <section className={s.section}>
             <h3 className={s.sectionHead}>{t("wordbook.card.byGame")}</h3>

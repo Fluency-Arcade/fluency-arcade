@@ -61,7 +61,7 @@ export function WordStatsCard({
     >
       <div className={s.controls}>
         <RangeSwitch range={range} place={{ itemId, chosen, keys, list }} />
-        {rows.length > 1 && (
+        {rows.length > 1 ? (
           <CompareChips
             itemId={itemId}
             range={range}
@@ -69,6 +69,9 @@ export function WordStatsCard({
             games={rows}
             list={list}
           />
+        ) : (
+          // One game has no chips, but keeps their row so nothing moves when the page loads.
+          <span className={s.chipsSpace} />
         )}
       </div>
       <section className={s.section}>
