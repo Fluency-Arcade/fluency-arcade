@@ -95,6 +95,8 @@ const styles = StyleSheet.create({
     backgroundColor: colors.strip,
     borderTopWidth: BORDER,
     borderColor: colors.ink,
+    // The feedback band slides up from below it, as the web's `.strip` clips it.
+    overflow: "hidden",
   },
   // Not full-width: the button is as wide as its word needs.
   check: { alignSelf: "center", minWidth: 160, minHeight: 52 },
