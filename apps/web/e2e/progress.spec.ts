@@ -9,12 +9,14 @@ import { meaningsOf } from "./fixtures/answers";
 import { hearts, playToGameOver, startDuel } from "./fixtures/duel";
 import { seedHistory, WORDS, wrong } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
+import { test } from "./fixtures/signedIn";
 import { t } from "./fixtures/text";
-import { test } from "./fixtures/unlocked";
+import { test as unlocked } from "./fixtures/unlocked";
 import { wordRow } from "./fixtures/wordbook";
 
-test("a game's misses go into the Wordbook", async ({ page, isMobile }) => {
-  test.slow(
+// Dance-off, unlocked for the account (#793).
+unlocked("a game's misses go into the Wordbook", async ({ page, isMobile }) => {
+  unlocked.slow(
     isMobile,
     "A whole game, then the Wordbook and an opened row: past 30s on a CI phone",
   );
