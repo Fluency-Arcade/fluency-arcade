@@ -294,15 +294,16 @@ signedIn(
 
 /**
  * Every part of a word stats page that streams in, for a word answered in
- * `rows` games or more: the head's texts on their place and height (their
- * blocks are narrower), the tag's line, the switch and chip row, TYPICAL
- * SPEED, and the first two BY GAME rows with their names, counts and charts.
+ * `rows` games or more (`games` in all): the head's texts on their place
+ * and height (their blocks are narrower), the tag's line, the switch and
+ * chip row, TYPICAL SPEED, the first two BY GAME rows with their names,
+ * counts and charts, and the key under them.
  */
-function wordStatsParts(page: Page, rows: 1 | 2): Part[] {
+function wordStatsParts(page: Page, rows: 1 | 2, games = 0): Part[] {
   const card = page.locator("article");
   const text = ["x", "y", "height"] as const;
   const whole = ["x", "y", "width", "height"] as const;
-  const games = card.locator("section").nth(1).getByRole("listitem");
+  const byGame = card.locator("section").nth(1).getByRole("listitem");
 
   return [
     { at: card.locator("h2"), sides: text },
@@ -318,15 +319,19 @@ function wordStatsParts(page: Page, rows: 1 | 2): Part[] {
     },
     { at: page.getByRole("img").first(), sides: whole },
     ...Array.from({ length: rows }, (_, nth): Part[] => [
-      // The last row has no rule under it, so only a first row with one under it has its height counted.
-      {
-        at: games.nth(nth),
-        nth,
-        sides: nth < rows - 1 ? whole : ["x", "y"],
-      },
-      { at: games.nth(nth).locator("> span").first(), nth, sides: text },
-      { at: games.nth(nth).getByRole("img"), nth, sides: whole },
+      { at: byGame.nth(nth), nth, sides: whole },
+      { at: byGame.nth(nth).locator("> span").first(), nth, sides: text },
+      { at: byGame.nth(nth).getByRole("img"), nth, sides: whole },
     ]).flat(),
+    // The skeleton draws two rows, so the key under them matches a word with two games.
+    ...(games === 2
+      ? [
+          {
+            at: card.locator("p").filter({ hasText: en.wordStats.keySlower }),
+            sides: whole,
+          },
+        ]
+      : []),
   ];
 }
 
@@ -368,13 +373,13 @@ signedIn(
       },
     ]);
 
-    for (const [word, width, rows] of [
-      [two, null, 2],
-      [one, null, 1],
-      [many, 320, 1],
+    for (const [word, width, rows, games] of [
+      [two, null, 2, 2],
+      [one, null, 1, 1],
+      [many, 320, 1, 1],
       ...[320, 600, 1280].flatMap((w) => [
-        [long, w, 2] as const,
-        [grammar, w, 2] as const,
+        [long, w, 2, 6] as const,
+        [grammar, w, 2, 2] as const,
       ]),
     ] as const) {
       const url = `/wordbook/words/${encodeURIComponent(word.id)}`;
@@ -388,7 +393,12 @@ signedIn(
         page.getByRole("heading", { name: word.target }),
       ).toBeVisible();
 
-      await expectNoShift(page, browser, url, wordStatsParts(page, rows));
+      await expectNoShift(
+        page,
+        browser,
+        url,
+        wordStatsParts(page, rows, games),
+      );
     }
   },
 );
