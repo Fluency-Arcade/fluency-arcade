@@ -411,7 +411,9 @@
   flex-direction: column;
   gap: calc(6px * var(--s));
   align-items: flex-start;
-  max-width: calc(108 * var(--art));
+
+  /* As far as the scene's right edge, less 4 art pixels (#880). */
+  max-width: calc(100cqw - 100 * var(--art));
 }
 
 .say {
@@ -473,19 +475,13 @@ button.say:hover:not([aria-disabled="true"]) {
   white-space: normal;
 }
 
-/* The prompt written out over REPLAY (#878): one line, at least as wide as
-   REPLAY and SLOWER, so the bubble is the same height whatever it says and
-   REPLAY and the patience never move. A long line widens the bubble to the
-   right (#880). */
-.bubble:has(.written) {
-  max-width: none;
-}
-
+/* The prompt written out over REPLAY (#878), so REPLAY and the patience
+   never move: one line, at least as wide as REPLAY and SLOWER, widening the
+   bubble (#880) and wrapping upwards only past the scene's right edge. */
 .written {
   align-self: stretch;
   padding-block: calc(4px * var(--s));
   font-size: calc(18px * var(--s));
-  white-space: nowrap;
 }
 
 /* Only REPLAY under it has the tail. */
@@ -494,24 +490,16 @@ button.say:hover:not([aria-disabled="true"]) {
 }
 
 /* A scene too short for the line over REPLAY puts it beside SLOWER instead,
-   REPLAY and the patience still where they always are. A line too long for
-   the scene wraps upwards (#880). */
+   as far as the scene's right edge, wrapping downwards over the platform
+   and out of the bubble's flow, so REPLAY and the patience still never move
+   and nothing rises past the scene's top (#880). */
 @container (height < 330px) {
-  .bubble:has(.written) {
-    display: grid;
-    grid-template-columns: auto minmax(0, max-content);
-    align-items: start;
-    max-width: calc(100cqw - 100 * var(--art));
-  }
-
   .written {
-    grid-area: 1 / 2;
-    white-space: normal;
-  }
-
-  .bubble:has(.written) .sayings {
-    grid-area: 1 / 1;
-    align-self: end;
+    position: absolute;
+    top: 0;
+    left: calc(100% + 8px * var(--s));
+    width: max-content;
+    max-width: calc(100cqw - 100 * var(--art) - 100% - 8px * var(--s));
   }
 }
 
@@ -938,15 +926,32 @@ button.say:hover:not([aria-disabled="true"]) {
   }
 
   /* The narrow platform has no room for a long prompt on one line (#878):
-     it wraps onto two, the line kept two high whatever it says, so REPLAY
-     and the patience never move. */
-  .bubble:has(.written) {
-    max-width: calc(100cqw - 100 * var(--art));
+     the words, and once the round is over what they said, span the scene
+     from 4 art pixels in on either side (#880). */
+  .bubble .words {
+    width: calc(100cqw - 8 * var(--art));
+    max-width: none;
+    margin-inline-start: calc(-92 * var(--art));
   }
 
+  /* Over SLOWER the line wraps onto two, kept two high whatever it says, so
+     REPLAY and the patience never move. */
   .written {
-    min-height: calc(2lh + 8px * var(--s) + 8px);
-    white-space: normal;
+    position: static;
+    height: calc(2lh + 8px * var(--s) + 8px);
+  }
+
+  /* A short phone scene has no room over SLOWER: the line sits left of the
+     bubble instead, over the kiosk, from 4 art pixels in, level with the
+     bubble's foot (#880). */
+  @container (height < 330px) {
+    .bubble .written {
+      position: absolute;
+      inset: auto calc(100% + 8px * var(--s)) 0 auto;
+      width: calc(92 * var(--art) - 8px * var(--s));
+      height: auto;
+      margin: 0;
+    }
   }
 
   /* The platform is cropped at the right: SLOWER stacks over REPLAY. */
