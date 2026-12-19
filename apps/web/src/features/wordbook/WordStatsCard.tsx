@@ -6,11 +6,11 @@ import {
   wordSpeed,
 } from "@fluency-arcade/core/features/wordbook/speedLanes";
 import { gameWayText } from "@fluency-arcade/core/features/wordbook/wayText";
-import { dayDateText } from "@fluency-arcade/core/lib/dayText";
 import type { Item, PackShell } from "@fluency-arcade/core/packs/types";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 
 import { LaneChart, type LaneSeries } from "./LaneChart";
+import { PlayerDay, type ServerDay } from "./PlayerDay";
 import type { WordStatsData } from "./server/data/wordStatsPage";
 import { readChosen } from "./wordStatsPageUrl";
 import { StatsKey, WordStatsFrame, WordStatsHead } from "./WordStatsParts";
@@ -42,12 +42,11 @@ export function WordStatsCard({
   list: string;
 }) {
   const t = useTranslations();
-  const lang = useLocale();
   const itemId = item.id;
   const { slots, games } = wordSpeed(stats.rounds, range, stats.at);
   const keys = games.map(gameKey);
   const chosen = readChosen({ games: named }, keys);
-  const from = dayDateText(slots.firstDay, lang, t, stats.at);
+  const from = { at: slots.firstDay.getTime(), serverNow: stats.at.getTime() };
   const rows = games.map((g, look) => ({
     ...g,
     key: gameKey(g),
@@ -77,7 +76,9 @@ export function WordStatsCard({
           from={from}
         />
         <p className={s.axis} aria-hidden="true">
-          <span>{from}</span>
+          <span>
+            <PlayerDay day={from} />
+          </span>
           <span>{t("days.today")}</span>
         </p>
       </section>
@@ -96,7 +97,7 @@ function GameLanes({
   from,
 }: {
   rows: (SpeedGame & LaneSeries & { key: string })[];
-  from: string;
+  from: ServerDay;
 }) {
   const t = useTranslations();
 

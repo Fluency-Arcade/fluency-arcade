@@ -38,7 +38,11 @@ export function WordStatsSkeleton({ shell = false }: { shell?: boolean }) {
                 </span>
                 <span className={`${c.tag} ${s.tagBlock}`}>{BLANK}</span>
               </div>
-              <p className={`${s.score} ${s.scoreBlock}`}>{BLANK}</p>
+              <p className={`${s.score} ${s.scoreBlock}`}>
+                {/* The counts, then LAST SEEN: a line each on a phone. */}
+                <span>{BLANK}</span>
+                <span>{BLANK}</span>
+              </p>
             </>
           }
         >

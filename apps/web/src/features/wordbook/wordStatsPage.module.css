@@ -55,6 +55,13 @@
   line-height: 1.3;
   color: var(--muted);
   letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+/* The counts and LAST SEEN: one line on a desktop, a line each on a phone,
+   so the line never wraps on some words and not others. */
+.scorePart {
+  white-space: nowrap;
 }
 
 /* ---------- The time range switch and the compare chips ---------- */
@@ -520,6 +527,15 @@
 
   .word {
     font-size: 24px;
+  }
+
+  .score {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .scoreDot {
+    display: none;
   }
 
   .meaning {

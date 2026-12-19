@@ -1,3 +1,5 @@
+"use client";
+
 import { answerHeight } from "@fluency-arcade/core/features/wordbook/gameRows";
 import { secondsText } from "@fluency-arcade/core/features/wordbook/rowText";
 import {
@@ -9,6 +11,7 @@ import { useLocale, useTranslations } from "next-intl";
 import type { CSSProperties } from "react";
 
 import { gameClass, GameMarker, MissCross } from "./GameMarker";
+import { type ServerDay, usePlayerDay } from "./PlayerDay";
 
 import s from "./wordStatsPage.module.css";
 
@@ -34,12 +37,13 @@ export function LaneChart({
   mini = false,
 }: {
   series: LaneSeries[];
-  /** The first day under the chart, as shown ("20 NOV"), for its name. */
-  from: string;
+  /** The first day under the chart, for its name ("from 20 NOV"). */
+  from: ServerDay;
   mini?: boolean;
 }) {
   const t = useTranslations();
   const lang = useLocale();
+  const fromDay = usePlayerDay(from);
   const list = new Intl.ListFormat(lang, { type: "unit" });
   const nameOf = (line: LaneSeries) => {
     const points = line.slots.flatMap(({ typicalMs: ms }) =>
@@ -56,10 +60,10 @@ export function LaneChart({
       points.length > 0
         ? t("wordStats.chartAria", {
             game: line.name,
-            from,
+            from: fromDay,
             points: list.format(points),
           })
-        : t("wordStats.chartEmpty", { game: line.name, from });
+        : t("wordStats.chartEmpty", { game: line.name, from: fromDay });
     const missed = line.slots.reduce((n, slot) => n + slot.misses, 0);
 
     return mini && missed > 0

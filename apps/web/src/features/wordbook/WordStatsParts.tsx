@@ -3,14 +3,14 @@ import {
   mainMeaning,
   targetText,
 } from "@fluency-arcade/core/game/types";
-import { dayDateText } from "@fluency-arcade/core/lib/dayText";
 import type { Item, PackShell } from "@fluency-arcade/core/packs/types";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
 import { LangSpan } from "../../components/LangSpan";
 import { MissCross } from "./GameMarker";
 import { LabelTag } from "./LabelTag";
+import { LastSeen } from "./PlayerDay";
 import type { WordStatsData } from "./server/data/wordStatsPage";
 
 import s from "./wordStatsPage.module.css";
@@ -47,7 +47,6 @@ export function WordStatsHead({
   stats: WordStatsData;
 }) {
   const t = useTranslations();
-  const lang = useLocale();
   const meaning = mainMeaning(item);
 
   return (
@@ -62,11 +61,13 @@ export function WordStatsHead({
         {stats.label && <LabelTag label={stats.label.label} />}
       </div>
       <p className={s.score}>
-        {t("wordStats.score", {
-          right: stats.right,
-          total: stats.total,
-          day: dayDateText(stats.lastAt, lang, t, stats.at),
-        })}
+        <span className={s.scorePart}>
+          {t("wordStats.score", { right: stats.right, total: stats.total })}
+        </span>
+        <span className={s.scoreDot}>{t("wordStats.scoreDot")}</span>
+        <LastSeen
+          day={{ at: stats.lastAt.getTime(), serverNow: stats.at.getTime() }}
+        />
       </p>
     </>
   );

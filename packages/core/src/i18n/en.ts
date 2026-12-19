@@ -1215,8 +1215,10 @@ export const en = {
     /** The opened row's link to the page. */
     more: "MORE",
     moreAria: "More stats for this word",
-    /** The item's all-time counts and its last answer's day ("TODAY", "20 NOV"). */
-    score: "{right} OF {total} RIGHT · LAST SEEN {day}",
+    /** The item's all-time counts, then its last answer's day ("TODAY", "20 NOV"): one line on a desktop, two on a phone. */
+    score: "{right} OF {total} RIGHT",
+    scoreDot: " · ",
+    lastSeen: "LAST SEEN {day}",
     rangeLabel: "Time range",
     ranges: {
       "7d": "7 DAYS",

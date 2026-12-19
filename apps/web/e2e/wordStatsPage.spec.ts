@@ -68,9 +68,10 @@ test("MORE on an opened Wordbook row opens the word's stats over 30 days", async
   await expect(page).toHaveURL(/\/wordbook\/words\/[^?]+$/);
   await expect(page.getByRole("heading", { name: WORD.target })).toBeVisible();
   await expect(
-    page.getByText(
-      t("wordStats.score", { right: 9, total: 13, day: en.days.today }),
-    ),
+    page.getByText(t("wordStats.score", { right: 9, total: 13 })),
+  ).toBeVisible();
+  await expect(
+    page.getByText(t("wordStats.lastSeen", { day: en.days.today })),
   ).toBeVisible();
   await expect(gameRow(page, WORD_STRIKE)).toContainText(
     t("wordbook.card.gameCountWeak", { right: 6, total: 10 }),
