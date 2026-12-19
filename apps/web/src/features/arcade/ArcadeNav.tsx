@@ -9,8 +9,8 @@ import { type ComponentProps, useEffect, useEffectEvent } from "react";
 import { keyOwnedElsewhere, numberKey } from "@/lib/keys";
 
 import { ArrowNav } from "../../components/ArrowNav";
-import { useMenuScreen } from "../../components/MenuScreen";
 import { useArcadeVoice } from "./useArcadeVoice";
+import { useLockedOpens } from "./useLockedOpens";
 
 /**
  * The ARCADE page's list of cards once the pack and the account are read:
@@ -25,7 +25,7 @@ export function ArcadeNav({
 }: ComponentProps<"nav"> & { locks: ArcadeLocks }) {
   const router = useRouter();
   const { off } = useArcadeVoice();
-  const { account, openSignIn } = useMenuScreen();
+  const lockedOpens = useLockedOpens();
   const openFromEffect = useEffectEvent((n: number) => {
     const game = ARCADE_GAMES[n - 1];
     const scene = locks[game];
@@ -34,10 +34,16 @@ export function ArcadeNav({
       if (!off(game)) {
         router.push(gameHref(game));
       }
-    } else if (account.user) {
-      router.push(`/story/${scene}`);
+
+      return;
+    }
+
+    const opens = lockedOpens(scene);
+
+    if ("href" in opens) {
+      router.push(opens.href);
     } else {
-      openSignIn();
+      opens.onOpen();
     }
   });
 
