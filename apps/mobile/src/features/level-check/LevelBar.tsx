@@ -12,9 +12,6 @@ import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 /** Where the check is taken: the first screen (SKIP), or a retake from a game's HOW TO PLAY (BACK). */
 export type LevelPlace = "first" | "retake";
 
-/** The mobile app's check doesn't ask about the script yet (#994). */
-const SCRIPT_ASKED = false;
-
 /**
  * The level check's top bar (boards Lv59Kit, Lv59BPhone): BACK on a retake
  * only, the FIND YOUR LEVEL strip, the step, and SKIP on a first visit
@@ -22,17 +19,20 @@ const SCRIPT_ASKED = false;
  */
 export function LevelBar({
   step,
+  scriptAsked,
   place,
   onBack,
 }: {
   step: LevelCheckState["step"];
+  /** Whether CAN YOU READ …? is asked, which counts one more step. */
+  scriptAsked: boolean;
   place: LevelPlace;
   /** BACK on a retake, SKIP on a first visit. */
   onBack: () => void;
 }) {
   const t = useTranslations();
-  const number = stepNumber(step, SCRIPT_ASKED);
-  const of = stepCount(SCRIPT_ASKED);
+  const number = stepNumber(step, scriptAsked);
+  const of = stepCount(scriptAsked);
 
   return (
     <>
