@@ -1,3 +1,4 @@
+import { missedStudyIds } from "@fluency-arcade/core/features/study/studySets";
 import {
   raceScore,
   type RaceState,
@@ -10,8 +11,8 @@ import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
-import { PixelButton } from "@/components/ui/PixelButton";
 import { GameOverCoach } from "@/features/coach/GameOverCoach";
+import { GameOverStart } from "@/features/duel/GameOverStart";
 import { ScoreRow } from "@/features/duel/ScoreRow";
 import { LevelNudge } from "@/features/level-check/LevelNudge";
 import { useAnnounce } from "@/lib/useAnnounce";
@@ -22,7 +23,7 @@ import { RaceReview } from "./RaceReview";
 /**
  * A run's game over, in the board's place: TIME'S UP with the WPM and
  * accuracy (with NEW BEST for an account that beat its best), the words
- * typed and the account's best, START AGAIN, the level check's nudge,
+ * typed and the account's best, START with STUDY MISSED under it, the level check's nudge,
  * Stik's tip, then the mistyped
  * words to review.
  */
@@ -63,10 +64,15 @@ export function RaceGameOver({
             !state.newBest &&
             ` · ${t("race.best", { n: state.best })}`}
         </Text>
-        <PixelButton
-          label={t("start")}
-          onPress={onStart}
-          style={styles.start}
+        <GameOverStart
+          missed={{
+            itemIds: missedStudyIds(
+              pack,
+              misses.map((m) => m.piece.itemId),
+            ),
+            from: "typing-race",
+          }}
+          onStart={onStart}
         />
       </View>
       <LevelNudge
@@ -104,6 +110,4 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
     color: colors.muted,
   },
-  // Not full-width: the button is as wide as its words need.
-  start: { alignSelf: "center", minHeight: 52, marginTop: 10 },
 });

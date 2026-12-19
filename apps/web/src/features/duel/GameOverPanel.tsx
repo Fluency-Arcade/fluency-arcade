@@ -1,10 +1,10 @@
+import type { MissedSet } from "@fluency-arcade/core/features/study/missedLink";
 import { type DuelState, missesOf } from "@fluency-arcade/core/game/duel";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
 import { Button } from "../../components/ui/Button";
-import type { MissedSet } from "../study/missedLink";
 import { StudyMissedLink } from "../study/StudyMissedLink";
 import { ReviewList } from "./ReviewList";
 

@@ -132,33 +132,38 @@ export function NewDeck({
   );
 }
 
-/** A story mode scene's deck (its STUDY step): all its words in one session, the lit deck. */
-export function SceneDeck({
-  scene,
+/**
+ * The deck a link opened study mode on, as on the web: SCENE, a story mode
+ * scene's words (its STUDY step), or MISSED, a game over's missed words
+ * (STUDY MISSED, #966). Its name, and how many words it deals.
+ */
+export type LinkedSet = { name: string; words: number } & (
+  { set: "scene"; id: string } | { set: "missed"; itemIds: readonly string[] }
+);
+
+/** The linked deck, in the shelf's third place: all its words in one session, the lit deck. */
+export function LinkedDeck({
+  linked,
   busy,
   onStudy,
 }: {
-  scene: { name: string; words: number };
+  linked: LinkedSet;
   busy: boolean;
   onStudy: (exercise: AppExercise) => void;
 }) {
   const t = useTranslations();
+  const { set, words, name } = linked;
 
   return (
-    <Deck
-      set="scene"
-      lit
-      off={false}
-      words={scene.words}
-      busy={busy}
-      onStudy={onStudy}
-    >
+    <Deck set={set} lit off={false} words={words} busy={busy} onStudy={onStudy}>
       <Count
-        n={scene.words}
+        n={words}
         none={false}
-        words={t("study.sceneWords", { n: scene.words })}
+        words={t(set === "scene" ? "study.sceneWords" : "study.missedWords", {
+          n: words,
+        })}
       />
-      <Text style={s.small}>{scene.name.toUpperCase()}</Text>
+      <Text style={s.small}>{name.toUpperCase()}</Text>
     </Deck>
   );
 }

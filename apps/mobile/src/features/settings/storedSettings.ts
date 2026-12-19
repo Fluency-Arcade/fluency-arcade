@@ -8,6 +8,7 @@ import {
   STORY_DIFFICULTIES,
 } from "@fluency-arcade/core/config/game";
 import type { StoryDifficulty } from "@fluency-arcade/core/features/story/storyRounds";
+import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
 import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
 import type { Difficulty, Direction } from "@fluency-arcade/core/game/types";
 import { listPacks } from "@fluency-arcade/core/packs/index";
@@ -16,11 +17,7 @@ import {
   APP_ARCADE_GAMES,
   type AppArcadeGame,
 } from "../../game/minigames/mobileMinigames.ts";
-import {
-  APP_EXERCISES,
-  type AppExercise,
-  type AppStudySet,
-} from "../study/studyDrill.ts";
+import { APP_EXERCISES, type AppExercise } from "../study/studyDrill.ts";
 
 /** What the device remembers: the language, the game settings, sound and the level check's, nothing else. */
 export interface StoredSettings {
@@ -46,7 +43,7 @@ export interface StoredSettings {
   /** Each arcade game's own difficulty, once the player has changed it on its ready screen; until then it plays `difficulty`. */
   ownDifficulty: Partial<Record<AppArcadeGame, Difficulty>>;
   /** Each study deck's exercise (#883), Flashcards until picked in its list. SCENE keeps one for every scene. */
-  studyExercise: Record<AppStudySet, AppExercise>;
+  studyExercise: Record<StudySet, AppExercise>;
 }
 
 /** The settings as the device keeps them: strings, or null for one never stored. */
@@ -55,7 +52,7 @@ export type StoredStrings = Record<
   string | null
 > & {
   ownDifficulty: Record<AppArcadeGame, string | null>;
-  studyExercise: Record<AppStudySet, string | null>;
+  studyExercise: Record<StudySet, string | null>;
 };
 
 /** The difficulty a game plays at: its own once set there, else the shared one. */
@@ -113,6 +110,7 @@ export function parseSettings(stored: StoredStrings): StoredSettings {
       due: exerciseOf(stored.studyExercise.due),
       new: exerciseOf(stored.studyExercise.new),
       scene: exerciseOf(stored.studyExercise.scene),
+      missed: exerciseOf(stored.studyExercise.missed),
     },
   };
 }

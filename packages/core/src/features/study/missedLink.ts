@@ -1,9 +1,10 @@
-import { STUDY } from "@fluency-arcade/core/config/game";
-import {
-  GAME_SLUGS,
-  type GameId,
-  gameOfSlug,
-} from "@fluency-arcade/core/game/gamePaths";
+/**
+ * STUDY MISSED's address (#925): a game over's missed items as
+ * `/study?missed=&from=`, and study mode reading them back, on the web and
+ * in the phone app.
+ */
+import { STUDY } from "../../config/game.ts";
+import { GAME_SLUGS, type GameId, gameOfSlug } from "../../game/gamePaths.ts";
 
 /** The game a MISSED set came from: Wordbies, a minigame, or the daily challenge. */
 export type MissedFrom = GameId | "daily";
@@ -14,16 +15,14 @@ export type MissedSet = { itemIds: readonly string[]; from: MissedFrom };
 /**
  * STUDY MISSED's address: study mode with MISSED's deck on these items.
  * The game is named by its address slug (`avalanche-run`), as in its own
- * address.
+ * address. Built with `encodeURIComponent`, not `URLSearchParams`, which
+ * React Native only partly polyfills on Hermes.
  */
 export const studyMissedHref = (
   itemIds: readonly string[],
   from: MissedFrom,
 ): `/study?${string}` =>
-  `/study?${new URLSearchParams({
-    missed: itemIds.join(","),
-    from: from === "daily" ? from : GAME_SLUGS[from],
-  }).toString()}`;
+  `/study?missed=${encodeURIComponent(itemIds.join(","))}&from=${encodeURIComponent(from === "daily" ? from : GAME_SLUGS[from])}`;
 
 /** `/study?missed=&from=` read back: null without items or a known game. */
 export function missedOfParams(

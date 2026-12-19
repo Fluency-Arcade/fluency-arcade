@@ -5,8 +5,9 @@ import { useTranslations } from "use-intl";
 
 import { Screen } from "@/components/Screen";
 
+import type { LinkedSet } from "./Decks";
 import { FlashcardSession } from "./FlashcardSession";
-import { type LinkedScene, Shelf } from "./Shelf";
+import { Shelf } from "./Shelf";
 import { studyShelfQuery } from "./studyQueries";
 import { useStudyRun } from "./useStudyRun";
 
@@ -17,14 +18,14 @@ import { useStudyRun } from "./useStudyRun";
  */
 export function Study({
   pack,
-  scene,
+  linked,
 }: {
   pack: LanguagePack;
-  scene: LinkedScene | null;
+  linked: LinkedSet | null;
 }) {
   const t = useTranslations();
   const { data: shelf } = useQuery(studyShelfQuery(pack.meta.id));
-  const { run, busy, failed, deal, act, close } = useStudyRun(pack, scene?.id);
+  const { run, busy, failed, deal, act, close } = useStudyRun(pack, linked);
 
   return (
     <Screen>
@@ -35,8 +36,8 @@ export function Study({
           cards={run.cards}
           session={run.session}
           setName={
-            run.deal.set === "scene" && scene
-              ? scene.name.toUpperCase()
+            run.deal.set === linked?.set
+              ? linked.name.toUpperCase()
               : t(`study.sets.${run.deal.set}`)
           }
           direction={run.deal.direction}
@@ -49,7 +50,7 @@ export function Study({
       ) : (
         <Shelf
           pack={pack}
-          scene={scene}
+          linked={linked}
           busy={busy}
           failed={failed}
           onStudy={deal}

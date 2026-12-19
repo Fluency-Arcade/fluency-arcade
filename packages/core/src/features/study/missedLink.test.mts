@@ -7,6 +7,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { STUDY } from "../../config/game.ts";
 import { missedOfParams, studyMissedHref } from "./missedLink.ts";
 
 const paramsOf = (href: string) =>
@@ -32,6 +33,18 @@ describe("studyMissedHref", () => {
   });
 });
 
+describe("studyMissedHref and missedOfParams", () => {
+  it("round-trip item ids with characters an address escapes", () => {
+    const itemIds = ["word.a&b", "phrase.x=y", "w.ü"];
+    const href = studyMissedHref(itemIds, "typing-race");
+
+    assert.deepEqual(missedOfParams(paramsOf(href)), {
+      itemIds,
+      from: "typing-race",
+    });
+  });
+});
+
 describe("missedOfParams", () => {
   it("is null without missed items or a known game", () => {
     assert.equal(missedOfParams({}), null);
@@ -44,10 +57,20 @@ describe("missedOfParams", () => {
     assert.equal(missedOfParams({ missed: ["a", "b"], from: "daily" }), null);
   });
 
-  it("keeps at most MISSED_MAX items", () => {
-    const many = Array.from({ length: 150 }, (_, i) => `w${String(i)}`);
+  it("keeps at most STUDY.missedMax items, the first ones", () => {
+    const many = Array.from(
+      { length: STUDY.missedMax + 50 },
+      (_, i) => `w${String(i)}`,
+    );
     const read = missedOfParams({ missed: many.join(","), from: "wordbies" });
 
-    assert.equal(read?.itemIds.length, 100);
+    assert.deepEqual(read?.itemIds, many.slice(0, STUDY.missedMax));
+  });
+
+  it("skips empty items between commas", () => {
+    assert.deepEqual(missedOfParams({ missed: "a,,b,", from: "daily" }), {
+      itemIds: ["a", "b"],
+      from: "daily",
+    });
   });
 });

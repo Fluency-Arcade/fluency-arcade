@@ -1,3 +1,4 @@
+import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
 import type { ReactNode } from "react";
 import { Text, View } from "react-native";
 import { useTranslations } from "use-intl";
@@ -5,7 +6,7 @@ import { useTranslations } from "use-intl";
 import { DeckArt } from "./DeckArt";
 import { deckStyles as s } from "./deckStyles";
 import { StudyButton } from "./StudyButton";
-import type { AppExercise, AppStudySet } from "./studyDrill";
+import type { AppExercise } from "./studyDrill";
 
 /**
  * One deck: its pixel cards and name, what it holds (`children`), and
@@ -24,7 +25,7 @@ export function Deck({
   onStudy,
   children,
 }: {
-  set: AppStudySet;
+  set: StudySet;
   lit: boolean;
   off: boolean;
   offLabel?: string;
