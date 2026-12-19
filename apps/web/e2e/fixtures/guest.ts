@@ -60,9 +60,14 @@ export function fakeSpeech(lang: string) {
     e2eRates: rates,
     e2eVoices: voices,
   });
-  Object.defineProperty(window, "speechSynthesis", { value: synth });
+  // Configurable, so a test's own voice can replace a whole file's.
+  Object.defineProperty(window, "speechSynthesis", {
+    value: synth,
+    configurable: true,
+  });
   Object.defineProperty(window, "SpeechSynthesisUtterance", {
     value: Utterance,
+    configurable: true,
   });
 }
 

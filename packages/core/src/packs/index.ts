@@ -5,6 +5,7 @@ import enKoMeta from "./en-ko/meta.json" with { type: "json" };
 import esEnFeedback from "./es-en/feedback.json" with { type: "json" };
 import esEnMatching from "./es-en/matching.json" with { type: "json" };
 import esEnMeta from "./es-en/meta.json" with { type: "json" };
+import { spellNumber as spellSpanish } from "./es-en/numberWords.ts";
 import frEnFeedback from "./fr-en/feedback.json" with { type: "json" };
 import frEnMatching from "./fr-en/matching.json" with { type: "json" };
 import frEnMeta from "./fr-en/meta.json" with { type: "json" };
@@ -79,6 +80,7 @@ const PACKS: Record<string, PackEntry> = {
     loadContent: async () => (await import("./es-en/content.ts")).content,
     loadScenes: async () => (await import("./es-en/story.ts")).story.scenes,
     loadMadeUp: async () => (await import("./es-en/madeUp.ts")).madeUp,
+    spellNumber: spellSpanish,
   },
   "fr-en": {
     shell: {
