@@ -1,0 +1,20 @@
+# UI and accessibility
+
+Part of the code standards; [`docs/standards.md`](../standards.md) is the index. Section numbers (§N) are the ones PRs, specs and code comments cite.
+
+## Accessibility (§6)
+
+- **Real elements, through the shared set**: `Button` from `src/components/ui/` for actions (it renders `<button type="button">`), `<a>`/`Link` for navigation, `<input>` with a label, and the shared `Dialog` (Radix Dialog) for modals, `Menu` for menus, `ToggleGroup` for a one-of-several switch (`MinigameCards`, `LanguageStep`, ADR 0013). No clickable `div`, no hand-built open state or key handling for a menu or dialog. Why: keyboard, focus and screen readers come for free, and every control shares one focus style.
+- **Keyboard focus is the shared pixel corners.** `:focus-visible` draws four teal corners with an ink edge just outside the control and its shadow, from the one rule in `src/app/globals.css`; never add an `outline` or another focus style. A control with an offset shadow sets `--focus-shadow` to the offset, one without the usual 4px border sets `--focus-border`, and an `<input>` or `<select>` sits in a `data-focus-field` wrapper (it can't draw `::after`). Why: one style that reads on the dark grid and the white board (round 36, option C) and never moves anything.
+- **Playable by keyboard**: focus moves to the answer input on each new prompt and to the next action at game over (`WordStrike.tsx`), Enter submits, Escape closes a dialog. Text input never submits during IME composition (check `isComposing` and `keyCode 229`, as in `WordStrike.tsx`). Why: Korean, Japanese and Chinese typists would submit half a word.
+- **`lang` and `dir` on every target- or base-language text**, taken from the pack (`LangSpan`, `FeedbackBand`). Why: screen readers and line breaking pick the right language; ADR 0001.
+- **Contrast and size**: text keeps at least 4.5:1 on the dark grid, and sizes scale with `--s`. Hearts and icons that carry meaning have a text label or `aria-label`; decorative ones are `aria-hidden`. Why: the game is read fast, under a fuse.
+- **Respect `prefers-reduced-motion`**: each CSS module ends with a `@media (prefers-reduced-motion: reduce)` block that stops shakes, sparks and flashes. Why: motion sensitivity.
+
+## Fonts, pixel style and screens (from §7)
+
+- **Two fonts**: Pixelify Sans for short game text (titles, minigame names, buttons, scores, labels); the smooth rounded words font (Jua, `src/fonts/words.ts`, reached through `--font-words`) for every target- or base-language word and anything read as sentences (descriptions, how-to steps, credits). The one exception: on the **language step**, a native name in a script the words font's latin subset lacks (Korean, Japanese, Chinese) uses its pack's system fonts (`nativeNameFontStack`, Matt #559), so `/` never fetches Jua's CJK slices. Pixelated prompt text and pixel body text were rejected.
+- **Pixel style everywhere**: hard square edges, 4px borders, unblurred offset shadows, `steps()` motion only. The one soft edge is the light blur of the page behind a dialog (ADR 0013). Sizing steps through `--s` and `--px` in `src/app/globals.css`; the dark grid covers the whole page.
+- **New screens follow the agreed design round named in their spec**: its option, slider values and PNGs (`docs/design.md`). Older screens' boards stay on the design canvases.
+- **No visible explanatory notes beside controls** (#944). No caption or hint that says why an option is disabled, locked or forced, or what a control does ("BUILD: sentences only"); the disabled, dimmed or selected state speaks for itself, and an accessible name may explain it. Error messages, empty states, HOW TO PLAY and a note that a game can't be played (ARCADE's no-voice line) aren't such notes. Why: the game is self-explanatory, and every note takes room, on a phone most of all.
+- **A button that moves a flow to its next step (CONTINUE, NEXT, START) ignores the repeat clicks of one press**: a double-click must not also press the control that appears in its place.
