@@ -1,9 +1,16 @@
-import { StyleSheet, Text, View } from "react-native";
+import { Animated, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
+import { keyframes } from "@/lib/pixelSteps";
+import { useReduceMotion } from "@/lib/useReduceMotion";
+import { useSpriteClock } from "@/lib/useSpriteClock";
 import { colors, fonts } from "@/theme/theme";
 
-/** Game over's score, with a tag (a practice duel's PRACTICE) and NEW BEST for an account that beat its best beside it. */
+/** The web's game over `blink`: 900 ms on a loop, full until 60% and faint from 61%. */
+const BLINK = { ms: 900, ...keyframes([0, 0.6, 0.61, 1]) };
+const BLINK_OPACITY = [1, 1, 0.25, 0.25];
+
+/** Game over's score, with a tag (a practice duel's PRACTICE) and NEW BEST, blinking, for an account that beat its best beside it. */
 export function ScoreRow({
   score,
   tag,
@@ -19,8 +26,24 @@ export function ScoreRow({
     <View style={styles.row}>
       <Text style={styles.score}>{score}</Text>
       {tag != null && <Text style={styles.tag}>{tag}</Text>}
-      {newBest && <Text style={styles.newBest}>{t("newBest")}</Text>}
+      {newBest && <NewBest label={t("newBest")} />}
     </View>
+  );
+}
+
+/** NEW BEST, blinking; steady with Reduce Motion. */
+function NewBest({ label }: { label: string }) {
+  const still = useReduceMotion();
+  const clock = useSpriteClock({ ms: BLINK.ms, easing: BLINK.easing, still });
+  const opacity = clock.interpolate({
+    inputRange: BLINK.inputRange,
+    outputRange: BLINK_OPACITY,
+  });
+
+  return (
+    <Animated.Text style={[styles.newBest, !still && { opacity }]}>
+      {label}
+    </Animated.Text>
   );
 }
 
