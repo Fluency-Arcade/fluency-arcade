@@ -12,7 +12,7 @@ import { test as signedIn } from "./fixtures/signedIn";
 import { t } from "./fixtures/text";
 
 /**
- * Loading states (docs/standards.md section 3, #458): each page's skeleton
+ * Loading states (docs/standards/loading-states.md section 3, #458): each page's skeleton
  * puts the screen's main frame where the loaded screen has it, so nothing
  * moves when the pack and the account arrive. The skeleton is the page's
  * static shell; with JavaScript off React never swaps the streamed screen

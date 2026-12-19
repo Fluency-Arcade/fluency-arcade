@@ -67,7 +67,7 @@ export function ResultStep({
         variant="primary"
         className={l.go}
         aria-disabled={busy}
-        // eslint-disable-next-line jsx-a11y/no-autofocus -- focus moves to the next action at the end, as at game over (docs/standards.md section 6).
+        // eslint-disable-next-line jsx-a11y/no-autofocus -- focus moves to the next action at the end, as at game over (docs/standards/ui-and-accessibility.md section 6).
         autoFocus
         onClick={() => onStart(difficulty)}
       >

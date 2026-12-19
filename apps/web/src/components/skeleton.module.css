@@ -1,5 +1,5 @@
 /*
- * A screen's skeleton while its page loads (docs/standards.md section 3):
+ * A screen's skeleton while its page loads (docs/standards/loading-states.md section 3):
  * the real layout's classes around flat blocks, no spinner or shimmer.
  */
 

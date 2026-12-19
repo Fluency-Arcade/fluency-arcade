@@ -73,17 +73,15 @@ export function buildListeningRound(
 }
 
 /**
- * The wrong options for a sentence, as `shown` shows a sentence (its
- * translation, or the sentence itself): other gap sentences', nearest tier
+ * The wrong translations for a sentence: other gap sentences', nearest tier
  * first, random within a tier by `random`. Never the right one again, a
  * sentence that sounds the same or is one of its other word orders (right
- * by ear), or the same text twice.
+ * by ear), or the same translation twice.
  */
 function sentenceDistractors(
   pack: LanguagePack,
   gap: GapPrompt,
   random: () => number,
-  shown: (g: GapPrompt) => string,
 ): string[] {
   const said = [fullSentence(gap), ...(gap.orders ?? [])];
   const tier = itemTier(pack, gap.tests);
@@ -95,32 +93,28 @@ function sentenceDistractors(
       Math.abs(itemTier(pack, a.tests) - tier) -
       Math.abs(itemTier(pack, b.tests) - tier),
   );
-  const picked = new Set([shown(gap)]);
+  const picked = new Set([gap.translation]);
 
   for (const candidate of near) {
     if (picked.size === RULES.choiceOptions) {
       break;
     }
 
-    picked.add(shown(candidate));
+    picked.add(candidate.translation);
   }
 
-  picked.delete(shown(gap));
+  picked.delete(gap.translation);
 
   return [...picked];
 }
 
-/** A sentence's right option, as `shown` shows it, and its wrong ones, shuffled by `random`. */
-export const sentenceChoices = (
+/** A sentence's right translation and its wrong ones, shuffled by `random`. */
+const sentenceChoices = (
   pack: LanguagePack,
   gap: GapPrompt,
   random: () => number,
-  shown: (g: GapPrompt) => string,
 ): string[] =>
-  shuffle(
-    [shown(gap), ...sentenceDistractors(pack, gap, random, shown)],
-    random,
-  );
+  shuffle([gap.translation, ...sentenceDistractors(pack, gap, random)], random);
 
 /**
  * A gap sentence as Listening's SENTENCES asks it: the sentence spoken with
@@ -143,7 +137,7 @@ export function buildListeningSentenceRound(
     accepted: [gap.translation],
     reveal: langText(base, gap.translation),
     answerLang: answerLang(base),
-    options: sentenceChoices(pack, gap, random, (g) => g.translation),
+    options: sentenceChoices(pack, gap, random),
     spoken: true,
   };
 }
