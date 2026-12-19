@@ -498,9 +498,7 @@ describe("startTypedListeningDraw: round time", () => {
 
 describe("startTypedListeningDraw: SENTENCES", () => {
   for (const pack of packs.filter((p) => hasListeningSentences(p))) {
-    const sentences = new Set(askableGaps(pack).map(fullSentence));
-
-    it(`${pack.meta.id}: PICK shows four of the pack's sentences, the one said right and the others wrong`, () => {
+    it(`${pack.meta.id}: PICK shows four sentences, the one said right and the others wrong`, () => {
       const draw = startTypedListeningDraw(pack, {
         direction: "toTarget",
         difficulty: "hard",
@@ -517,10 +515,7 @@ describe("startTypedListeningDraw: SENTENCES", () => {
         assert.equal(round.answerLang.code, pack.meta.target.code);
         assert.equal(options.length, 4, round.promptId);
         assert.equal(new Set(options).size, 4, round.promptId);
-        assert.ok(
-          options.every((o) => sentences.has(o)),
-          round.promptId,
-        );
+        assert.ok(options.includes(round.prompt.text), round.promptId);
         assert.ok(isRightAnswer(pack, round, round.prompt.text));
         assert.equal(
           options.filter((o) => isRightAnswer(pack, round, o)).length,

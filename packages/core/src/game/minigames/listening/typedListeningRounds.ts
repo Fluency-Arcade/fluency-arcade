@@ -33,12 +33,12 @@ import {
   isBuildable,
 } from "../sentence-building/sentenceBuildingRounds.ts";
 import { drawWords } from "../shared/wordMix.ts";
+import { closeSentenceChoices } from "./closeSentences.ts";
 import {
   hasListeningSentences,
   heardBases,
   PREVIEW_MAX_CHARS,
   saidForms,
-  sentenceChoices,
   withFuse,
 } from "./listeningRounds.ts";
 
@@ -160,10 +160,10 @@ function buildListeningTilesRound(pack: LanguagePack, gap: GapPrompt): Round {
   };
 }
 
-/** A sentence as Dance-off's PICK asks it (#839): spoken, then picked from four of the pack's sentences. */
+/** A sentence as Dance-off's PICK asks it (#839): spoken, then picked from four, its wrong ones the same sentence with one word changed (#965). */
 const pickedSentenceRound = (pack: LanguagePack, gap: GapPrompt): Round => ({
   ...buildTypedListeningSentenceRound(pack, gap),
-  options: sentenceChoices(pack, gap, Math.random, fullSentence),
+  options: closeSentenceChoices(pack, gap, Math.random),
 });
 
 /** The card's and how-to's sample word: the pack's first short enough to fit the sample box, or its first. */
