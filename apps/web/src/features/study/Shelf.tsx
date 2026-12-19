@@ -1,6 +1,9 @@
 "use client";
 import type { StudyExercise } from "@fluency-arcade/core/features/study/studyExercises";
-import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
+import {
+  SHELF_SETS,
+  type StudySet,
+} from "@fluency-arcade/core/features/study/studySets";
 import type { StudyShelf } from "@fluency-arcade/core/features/study/studyShelf";
 import type { Direction } from "@fluency-arcade/core/game/types";
 import Link from "next/link";
@@ -16,6 +19,7 @@ import { DueDeck, LockedDeck, NewDeck } from "./Decks";
 import { LinkedDeck } from "./LinkedDeck";
 import type { LinkedSet } from "./studyDealing";
 import { studyDirection } from "./studyDirection";
+import { WordbookDeck } from "./WordbookDeck";
 
 import tm from "../../components/title.module.css";
 import s from "./study.module.css";
@@ -146,7 +150,7 @@ function ShelfHead({
   );
 }
 
-/** The decks: DUE and NEW WORDS (locked for a guest), then the linked deck (locked too) or the empty place for one. */
+/** The decks: DUE, NEW WORDS, TROUBLE WORDS and LEARNING (locked for a guest), then the linked deck (locked too) or the empty place for one. */
 function ShelfDecks({
   shelf,
   linked,
@@ -183,12 +187,18 @@ function ShelfDecks({
             dealing={dealing}
             onStudy={(exercise) => onStudy("new", exercise)}
           />
+          {(["trouble", "learning"] as const).map((set) => (
+            <WordbookDeck
+              key={set}
+              set={set}
+              deck={shelf?.[set] ?? null}
+              dealing={dealing}
+              onStudy={(exercise) => onStudy(set, exercise)}
+            />
+          ))}
         </>
       ) : (
-        <>
-          <LockedDeck set="due" />
-          <LockedDeck set="new" />
-        </>
+        SHELF_SETS.map((set) => <LockedDeck key={set} set={set} />)
       )}
       {linked ? (
         signedIn ? (

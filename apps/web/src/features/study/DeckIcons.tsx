@@ -3,15 +3,26 @@ import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
 
 import s from "./study.module.css";
 
-/** A deck's pixel icon (board St58Kit): two stacked cards, NEW WORDS' with a mark, SCENE's in story mode's red and MISSED's in the same red; dim on a guest's or an empty deck. */
+/** Each set's front card: DUE's in its yellow, NEW WORDS' in teal, LEARNING's in the Wordbook's LEARNING yellow, the missed ones' (TROUBLE WORDS, SCENE in story mode's red, MISSED) in red. */
+const FRONT: Record<StudySet, string> = {
+  due: "var(--accent)",
+  new: "var(--player)",
+  trouble: "var(--rival)",
+  learning: "var(--accent-pale)",
+  scene: "var(--rival)",
+  missed: "var(--rival)",
+};
+
+/** The mark on a front card: NEW WORDS' dash, TROUBLE WORDS' "!", LEARNING's two of the Wordbook meter's three squares (#778). */
+const MARK: Partial<Record<StudySet, string>> = {
+  new: "M2 3h2v1h-2z",
+  trouble: "M2 3h1v2h-1zM2 6h1v1h-1z",
+  learning: "M1 4h1v1h-1zM3 4h1v1h-1z",
+};
+
+/** A deck's pixel icon (board St58Kit): two stacked cards, the front one in its set's colour (`FRONT`) with its mark; dim on a guest's or an empty deck. */
 export function DeckIcon({ set, lit }: { set: StudySet; lit: boolean }) {
-  const front = !lit
-    ? "var(--muted)"
-    : set === "due"
-      ? "var(--accent)"
-      : set === "new"
-        ? "var(--player)"
-        : "var(--rival)";
+  const mark = MARK[set];
 
   return (
     <svg
@@ -21,8 +32,8 @@ export function DeckIcon({ set, lit }: { set: StudySet; lit: boolean }) {
       aria-hidden="true"
     >
       <path fill={lit ? "var(--ink)" : "#4e4670"} d="M2 0h6v5h-6z" />
-      <path fill={front} d="M0 2h6v5h-6z" />
-      {set === "new" && <path fill="var(--ink)" d="M2 3h2v1h-2z" />}
+      <path fill={lit ? FRONT[set] : "var(--muted)"} d="M0 2h6v5h-6z" />
+      {mark && <path fill="var(--ink)" d={mark} />}
     </svg>
   );
 }
