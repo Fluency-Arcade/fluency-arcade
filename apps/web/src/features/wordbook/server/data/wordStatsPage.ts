@@ -9,10 +9,11 @@ import "server-only";
 
 /**
  * One item's word stats page (#647) for the signed-in account: its round
- * log (newest first), all-time counts, label (null for an item only typed
- * in Typing race, which has none) and when it was last answered, as of
- * `at`. Null for a guest, who is asked to sign in; "unknown" for an unknown
- * pack or item, or one the account never answered, which is not found.
+ * log (newest first), all-time counts, label and when it was last
+ * answered, as of `at`. Null for a guest, who is asked to sign in;
+ * "unknown" for an unknown pack or item, or one the account never answered
+ * or only typed in Typing race (which has no label, so the Wordbook leaves
+ * it out), which is not found.
  * Kept like the Wordbook's page reads: the range and chosen games are cut
  * from it on each render, so switching them reads nothing again.
  */
@@ -43,11 +44,17 @@ export async function loadWordStats(packId: string, itemId: string) {
     rating: r.rating,
   }));
 
+  const label = labelItems(answers, at).at(0)?.label;
+
+  if (!label) {
+    return "unknown" as const;
+  }
+
   return {
     rounds: read.rounds,
     right: read.detail.right,
     total: read.detail.total,
-    label: labelItems(answers, at).at(0)?.label ?? null,
+    label,
     lastAt: last.at,
     at,
   };

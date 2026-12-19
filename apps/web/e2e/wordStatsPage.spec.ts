@@ -136,8 +136,23 @@ test("a word played in one game shows its one chip, on and fixed", async ({
   await expect(page.getByRole("link", { name: WORD_STRIKE })).toHaveCount(0);
 });
 
-test("a word never answered is not found", async ({ page }) => {
+test("a word never answered, or only typed in Typing race, is not found", async ({
+  page,
+  signedIn,
+}) => {
   await page.goto(`/wordbook/words/${encodeURIComponent(WORDS[31].id)}`);
+
+  await expect(page.getByText(en.notFound.body)).toBeVisible();
+
+  // Typing race copies a shown word: the Wordbook leaves it out, so has no stats page for it.
+  await seedHistory(signedIn.id, [
+    {
+      daysAgo: 1,
+      minigameId: "typing-race",
+      rounds: [{ ...right(WORDS[34]), promptKind: "typing" }],
+    },
+  ]);
+  await page.goto(`/wordbook/words/${encodeURIComponent(WORDS[34].id)}`);
 
   await expect(page.getByText(en.notFound.body)).toBeVisible();
 });
