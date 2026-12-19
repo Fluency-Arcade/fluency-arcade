@@ -5,7 +5,12 @@ import { StyleSheet, Text, View } from "react-native";
 import { colors, fonts } from "@/theme/theme";
 
 import { axisWidths, Bars, XAxis } from "./Bars";
-import { PLOT_H, progressStyles as p } from "./progressStyles";
+import {
+  FIGURES_H,
+  FIGURES_WIDE_H,
+  PLOT_H,
+  progressStyles as p,
+} from "./progressStyles";
 
 /** SOLID ITEMS's three filled squares, its label's meter. */
 function SolidMark() {
@@ -118,8 +123,8 @@ const styles = StyleSheet.create({
   nameRow: { flexDirection: "row", alignItems: "center", gap: 8 },
   solidMark: { flexDirection: "row", gap: 2 },
   solidSquare: { width: 8, height: 8, backgroundColor: colors.ink },
-  figures: { width: 150, height: 26 },
-  figuresWide: { width: 220, height: 44 },
+  figures: { width: 150, height: FIGURES_H },
+  figuresWide: { width: 220, height: FIGURES_WIDE_H },
   plot: { gap: 6 },
   stand: { height: PLOT_H },
   fill: { flex: 1 },
