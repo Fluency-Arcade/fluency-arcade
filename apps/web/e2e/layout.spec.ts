@@ -131,24 +131,30 @@ test("a duel's answer box fits above the phone keyboard", async ({ page }) => {
 });
 
 /**
- * Ticket office's written prompt (#878) on HARD with every random pick at
- * `random`: 0.8 deals a COUNT of 25 of the puppy, a long line (강아지 스물다섯
- * 마리), and 0.97 a COUNT of 30 of the book, a short one (책 서른 권). Returns
- * whether its line sits inside the scene that crops it, the line's height and
- * where REPLAY is.
+ * Ticket office's written prompt (#878) on HARD, Math.random dealing `picks`
+ * over and over: Korean's [0.8] deals a COUNT of 25 of the puppy, a long
+ * line (강아지 스물다섯 마리), and [0.97] a COUNT of 30 of the book, a short
+ * one (책 서른 권). Returns whether its line sits inside the scene that crops
+ * it, the line's height and where REPLAY is.
  */
-async function writtenPrompt(page: Page, random: number) {
+async function writtenPrompt(
+  page: Page,
+  picks: number[],
+  kind: keyof typeof en.numbers.replayAria = "count",
+) {
   await page.goto("/play?game=numbers");
   await setChip(page, en.difficulty.label, en.difficulty.names.hard);
-  await page.evaluate((r) => {
-    Math.random = () => r;
-  }, random);
+  await page.evaluate((p) => {
+    let i = 0;
+
+    Math.random = () => p[i++ % p.length];
+  }, picks);
   await page.getByRole("button", { name: en.start }).click();
   await expect(page.getByRole("textbox")).toBeEditable();
 
   const line = page.getByText(await lastSaid(page), { exact: true });
   const replay = await page
-    .getByRole("button", { name: en.numbers.replayAria.count })
+    .getByRole("button", { name: en.numbers.replayAria[kind] })
     .boundingBox();
   const fits = await line.evaluate((el) => {
     // The scene is the nearest box that hides what spills out of it.
@@ -165,7 +171,8 @@ async function writtenPrompt(page: Page, random: number) {
       edge &&
       box.left >= edge.left &&
       box.right <= edge.right &&
-      box.top >= edge.top,
+      box.top >= edge.top &&
+      el.scrollWidth <= el.clientWidth,
     );
   });
 
@@ -175,13 +182,54 @@ async function writtenPrompt(page: Page, random: number) {
 test("Ticket office's written prompt fits the phone's scene, long or short, and REPLAY never moves", async ({
   page,
 }) => {
-  const long = await writtenPrompt(page, 0.8);
-  const short = await writtenPrompt(page, 0.97);
+  const long = await writtenPrompt(page, [0.8]);
+  const short = await writtenPrompt(page, [0.97]);
 
   expect(long.fits).toBe(true);
   expect(short.fits).toBe(true);
   expect(long.height).toBe(short.height);
   expect(long.replay).toEqual(short.replay);
+});
+
+test.describe("Ticket office's written prompt in Spanish", () => {
+  test.beforeEach(async ({ context }) => {
+    await context.addCookies([
+      { name: PACK_COOKIE, value: "es-en", domain: "localhost", path: "/" },
+    ]);
+    await context.addInitScript(fakeSpeech, "es-ES");
+  });
+
+  /** The longest prompt Spanish writes, las cuatro y cincuenta y cuatro de la madrugada (#880). */
+  const longest = (page: Page) =>
+    writtenPrompt(page, [0.1, 54.5 / 60, 4.5 / 24], "time");
+
+  /** A short one, el diez de abril. */
+  const short = (page: Page) => writtenPrompt(page, [0.3], "date");
+
+  test("fits the phone's scene, longest or short, and REPLAY never moves", async ({
+    page,
+  }) => {
+    const long = await longest(page);
+    const brief = await short(page);
+
+    expect(long.fits).toBe(true);
+    expect(brief.fits).toBe(true);
+    expect(long.height).toBe(brief.height);
+    expect(long.replay).toEqual(brief.replay);
+  });
+
+  test("fits a scene too short for the line over REPLAY, and REPLAY never moves", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1024, height: 640 });
+
+    const long = await longest(page);
+    const brief = await short(page);
+
+    expect(long.fits).toBe(true);
+    expect(brief.fits).toBe(true);
+    expect(long.replay).toEqual(brief.replay);
+  });
 });
 
 test("A duel stays put when Safari bounces with no keyboard", async ({
