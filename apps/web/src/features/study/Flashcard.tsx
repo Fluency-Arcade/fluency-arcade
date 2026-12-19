@@ -129,7 +129,7 @@ function Front({
       <Button
         className={c.card}
         aria-label={t("study.flipAria", { prompt })}
-        // eslint-disable-next-line jsx-a11y/no-autofocus -- focus moves to the next action (docs/standards.md section 6): each new card's front.
+        // eslint-disable-next-line jsx-a11y/no-autofocus -- focus moves to the next action (docs/standards/ui-and-accessibility.md section 6): each new card's front.
         autoFocus
         onClick={onFlip}
       >
