@@ -411,7 +411,9 @@ test("Stik's strip at game over keeps the review list in place, and its SIGN IN 
   await start.click();
   // The fuse runs out on every heart.
   await playToGameOver(page, RULES.startHearts);
-  const review = gameOver(page).getByText(en.toReview, { exact: true });
+  // By its text, not its role: the sign-in dialog hides the game over from roles.
+  await expect(gameOver(page)).toBeVisible();
+  const review = page.getByText(en.toReview, { exact: true });
   // Its place in the layout: tapping the button may scroll the board.
   const top = () =>
     review.evaluate((e) =>
