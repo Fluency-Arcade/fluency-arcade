@@ -1,28 +1,29 @@
-import { useEffect, useState } from "react";
 import { Animated, StyleSheet } from "react-native";
 
+import { keyframes } from "@/lib/pixelSteps";
+import { useReduceMotion } from "@/lib/useReduceMotion";
+import { useSpriteClock } from "@/lib/useSpriteClock";
 import { colors } from "@/theme/theme";
 
-/** The red frame that flashes twice when a heart of yours breaks. */
+/** The web's `hurtFlash`: 480 ms, on at 0% and 50%, off at 25%, 75% and the end. */
+const FLASH = { ms: 480, ...keyframes([0, 0.25, 0.5, 0.75, 1]) };
+const FLASH_OPACITY = [1, 0, 1, 0, 0];
+/** Reduce Motion: the web's `steadyFlash`, on for the same 480 ms. */
+const STEADY = { ms: 480, ...keyframes([0, 1]) };
+const STEADY_OPACITY = [1, 0];
+
+/**
+ * The red frame that flashes twice when a heart of yours breaks, mounted
+ * afresh for each (keyed on `hurtKey`); one steady flash with Reduce Motion.
+ */
 export function HurtFlash() {
-  const [opacity] = useState(() => new Animated.Value(1));
-
-  useEffect(() => {
-    const flash = Animated.sequence(
-      [0, 1, 0].map((toValue) =>
-        Animated.timing(opacity, {
-          toValue,
-          delay: 120,
-          duration: 0,
-          useNativeDriver: true,
-        }),
-      ),
-    );
-
-    flash.start();
-
-    return () => flash.stop();
-  }, [opacity]);
+  const steady = useReduceMotion();
+  const { ms, easing, inputRange } = steady ? STEADY : FLASH;
+  const clock = useSpriteClock({ ms, easing, still: false, once: true });
+  const opacity = clock.interpolate({
+    inputRange,
+    outputRange: steady ? STEADY_OPACITY : FLASH_OPACITY,
+  });
 
   return (
     <Animated.View pointerEvents="none" style={[styles.hurt, { opacity }]} />
