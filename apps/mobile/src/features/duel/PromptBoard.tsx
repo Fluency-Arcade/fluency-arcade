@@ -10,7 +10,7 @@ import { colors, fonts } from "@/theme/theme";
 import { Countdown } from "./Countdown";
 import { FeedbackBand } from "./FeedbackBand";
 import { FuseBar } from "./FuseBar";
-import { PromptFx } from "./PromptFx";
+import { PromptFx, useFittedSize } from "./PromptFx";
 import { StartButton } from "./StartButton";
 
 /**
@@ -68,9 +68,12 @@ function RoundPrompt({
   const hit = outcome?.loser === "rival";
   const lost = outcome?.loser === "you";
   const tone = hit ? styles.hit : lost ? styles.miss : null;
+  const size = round.gap ? styles.sentence.fontSize : styles.prompt.fontSize;
+  const { fitted, onTextLayout } = useFittedSize(size);
   const prompt = (
     <LangText
       t={round.prompt}
+      onTextLayout={onTextLayout}
       numberOfLines={round.prompt.reading == null ? 2 : 3}
       adjustsFontSizeToFit
       minimumFontScale={0.4}
@@ -84,10 +87,11 @@ function RoundPrompt({
         <PromptFx
           key={`${round.promptId}-${state.fxKey}`}
           state={state}
-          em={styles.sentence.fontSize}
+          em={fitted}
         >
           <Text
             accessibilityLanguage={round.prompt.lang}
+            onTextLayout={onTextLayout}
             numberOfLines={3}
             adjustsFontSizeToFit
             minimumFontScale={0.5}
@@ -114,7 +118,7 @@ function RoundPrompt({
           <PromptFx
             key={`${round.promptId}-${state.fxKey}`}
             state={state}
-            em={styles.prompt.fontSize}
+            em={fitted}
           >
             {beside == null ? (
               prompt

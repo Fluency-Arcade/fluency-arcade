@@ -1,6 +1,6 @@
 import type { DuelState } from "@fluency-arcade/core/game/duel";
-import type { ReactNode } from "react";
-import { Animated, StyleSheet } from "react-native";
+import { type ReactNode, useState } from "react";
+import { Animated, StyleSheet, type TextLayoutEvent } from "react-native";
 
 import { keyframes } from "@/lib/pixelSteps";
 import { useReduceMotion } from "@/lib/useReduceMotion";
@@ -69,6 +69,25 @@ export function PromptFx({
       {comeback && !reduceMotion && <ComebackSparks em={em} />}
     </Animated.View>
   );
+}
+
+/**
+ * The size a prompt drawn at `size` with `adjustsFontSizeToFit` ended up at,
+ * from its first line's ascender and descender (the font's height, about
+ * its size), never above `size`; for its sparks, which the web spreads in
+ * ems of the fitted prompt. Give `onTextLayout` to the prompt's text.
+ */
+export function useFittedSize(size: number) {
+  const [fitted, setFitted] = useState(size);
+  const onTextLayout = ({ nativeEvent: { lines } }: TextLayoutEvent) => {
+    const line = lines.at(0);
+
+    if (line) {
+      setFitted(Math.min(size, line.ascender + Math.abs(line.descender)));
+    }
+  };
+
+  return { fitted, onTextLayout };
 }
 
 const styles = StyleSheet.create({
