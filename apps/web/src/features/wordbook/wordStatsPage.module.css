@@ -21,11 +21,13 @@
 
 /* ---------- The word, its meaning and label, its counts ---------- */
 
+/* Top-aligned, the meaning's first line centred on the word's: the static
+   shell doesn't have the pack's words font, so baselines would move on load. */
 .head {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 14px;
-  align-items: baseline;
+  align-items: flex-start;
 }
 
 .word {
@@ -36,10 +38,13 @@
   line-height: 1.1;
 }
 
+/* Two lines high however long the meaning: the skeleton can't know whether it wraps. */
 .meaning {
   display: -webkit-box;
   flex: 1;
   min-width: 0;
+  min-height: calc(2 * 1.3em);
+  margin-top: calc((28px * 1.1 - 17px * 1.3) * var(--s) / 2);
   overflow: hidden;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -111,12 +116,13 @@
 
 /* The chip row: one line of one height at every width, on its own row
    under the switch, scrolling sideways when the chips don't fit, so the
-   skeleton's block can match it. */
+   skeleton's block can match it. Under the 40px chips and their shadow it
+   keeps 13px for a thin scrollbar, so one drawn never covers their edges. */
 .chips,
 .chipsBlock {
   flex: none;
   width: 100%;
-  height: 46px;
+  height: 56px;
 }
 
 .chips {
@@ -125,10 +131,11 @@
   display: flex;
   gap: 8px;
   align-items: flex-start;
-  padding: 0 3px 6px 0;
+  padding: 0 3px 0 0;
   margin: 0;
   overflow: auto hidden;
   list-style: none;
+  scrollbar-width: thin;
 }
 
 .chipOn,
@@ -452,12 +459,6 @@
   background: var(--track);
 }
 
-/* The head's blocks hold a line of their text, so they take its height;
-   top-aligned, the row is the word's height, as when loaded. */
-.headBlock {
-  align-items: flex-start;
-}
-
 .wordBlock {
   width: min(200px, 40%);
   color: transparent;
@@ -474,7 +475,7 @@
 
 .chipsBlock {
   display: block;
-  padding-bottom: 6px;
+  padding-bottom: 16px;
   background: var(--track);
   background-clip: content-box;
 }
@@ -483,7 +484,10 @@
   flex: none;
   width: min(100px, 20%);
   color: transparent;
-  background: var(--track);
+
+  /* Its box is the meaning's two lines; the block covers the first. */
+  background: linear-gradient(var(--track), var(--track)) top / 100% 1.3em
+    no-repeat;
 }
 
 /* The label tag's box, empty. */
@@ -541,6 +545,7 @@
   }
 
   .meaning {
+    margin-top: 0;
     font-size: 15px;
   }
 

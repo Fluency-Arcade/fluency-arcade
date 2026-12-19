@@ -31,7 +31,7 @@ export function WordStatsSkeleton({ shell = false }: { shell?: boolean }) {
         <WordStatsFrame
           head={
             <>
-              <div className={`${s.head} ${s.headBlock}`}>
+              <div className={s.head}>
                 <h2 className={`${s.word} ${s.wordBlock}`}>{BLANK}</h2>
                 <span className={`${s.meaning} ${s.meaningBlock}`}>
                   {BLANK}
