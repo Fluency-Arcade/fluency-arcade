@@ -1,8 +1,13 @@
 import type { BreakdownRow } from "@fluency-arcade/core/features/progress-page/breakdown";
+import {
+  points,
+  seconds,
+} from "@fluency-arcade/core/features/progress-page/chartPlots";
+import {
+  barHeights,
+  roundUp,
+} from "@fluency-arcade/core/features/progress-page/chartScale";
 import { getTranslations } from "next-intl/server";
-
-import { points, seconds } from "./chartPlots";
-import { barHeights, roundUp } from "./chartScale";
 
 import b from "./breakdown.module.css";
 import p from "./progress.module.css";

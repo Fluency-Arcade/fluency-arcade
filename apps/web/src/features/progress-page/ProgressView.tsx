@@ -1,13 +1,13 @@
 import type { Breakdown } from "@fluency-arcade/core/features/progress-page/breakdown";
+import type { Progress } from "@fluency-arcade/core/features/progress-page/progressJson";
 import type {
   ProgressSeries,
   ProgressWindow,
 } from "@fluency-arcade/core/features/progress-page/progressSeries";
+import { dayText } from "@fluency-arcade/core/features/progress-page/progressText";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { CoverageCard } from "./CoverageCard";
-import { dayText } from "./progressText";
-import type { Progress } from "./server/progressRead";
 import { SpeedChart } from "./SpeedChart";
 import { RightChart, SolidChart } from "./TrendCharts";
 import { WindowSwitch } from "./WindowSwitch";

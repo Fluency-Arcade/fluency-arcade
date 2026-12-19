@@ -1,12 +1,37 @@
-import type {
-  ProgressSeries,
-  ProgressWindow,
-} from "@fluency-arcade/core/features/progress-page/progressSeries";
-import { getLocale, getTranslations } from "next-intl/server";
+/**
+ * The Progress page's plots (board Pg53DChart): what each trend chart draws
+ * from a series, in both apps' words.
+ */
+import { barHeights, rightLow, roundUp } from "./chartScale.ts";
+import type { ProgressSeries, ProgressWindow } from "./progressSeries.ts";
+import { dayText, monthText } from "./progressText.ts";
 
-import { barHeights, rightLow, roundUp } from "./chartScale";
-import { dayText, monthText } from "./progressText";
-import type { Plot } from "./TrendCard";
+/** The plots' interface text: an app's translator (next-intl's on the web, use-intl's in the mobile app), which reads these keys. */
+export type PlotCopy = (
+  key: `progressPage.${
+    | "count"
+    | "percent"
+    | "seconds"
+    | "axisSeconds"
+    | "noAnswers"
+    | `${"solid" | "right" | "speed"}.aria`
+    | `now.${ProgressWindow}`}`,
+  values?: Record<string, string | number>,
+) => string;
+
+/** A drawn chart: bar heights 0 to 1 oldest first, the axis ends and its name for screen readers. */
+export type Plot = {
+  heights: readonly number[];
+  /** SPEED's too slow squares, 0 to 1 of the right axis; null where nothing was answered. */
+  marks?: readonly (number | null)[];
+  yTop: string;
+  yBot: string;
+  /** The right axis's ends, for the squares. */
+  y2?: readonly [string, string];
+  xStart: string;
+  xEnd: string;
+  aria: string;
+};
 
 /** The dates under a plot. */
 type Frame = { xStart: string; xEnd: string };
@@ -26,12 +51,12 @@ const firstShown = <T>(values: readonly (T | null)[]) =>
   values.find((v) => v !== null) ?? null;
 
 /** SOLID ITEMS' plot: the items SOLID at each point. `per` names the points in its aria label. */
-export async function solidPlot(
+export function solidPlot(
   series: ProgressSeries,
   frame: Frame,
   per: string,
-): Promise<BuiltPlot> {
-  const t = await getTranslations();
+  t: PlotCopy,
+): BuiltPlot {
   const values = series.points.map((pt) => pt.solid);
   const high = roundUp(values, 1);
   const from = t("progressPage.count", { n: values.at(0) ?? 0 });
@@ -49,12 +74,12 @@ export async function solidPlot(
 }
 
 /** RIGHT ANSWERS' plot: the share right at each point, none where nothing was answered. */
-export async function rightPlot(
+export function rightPlot(
   series: ProgressSeries,
   frame: Frame,
   per: string,
-): Promise<BuiltPlot> {
-  const t = await getTranslations();
+  t: PlotCopy,
+): BuiltPlot {
   const values = series.points.map((pt) => points(pt.right));
   const low = rightLow(values);
   const pct = (n: number | null) =>
@@ -74,12 +99,12 @@ export async function rightPlot(
 }
 
 /** SPEED's plot: the average time of right answers (bars) and the share too slow (squares) at each point. */
-export async function speedPlot(
+export function speedPlot(
   series: ProgressSeries,
   frame: Frame,
   per: string,
-): Promise<BuiltPlot> {
-  const t = await getTranslations();
+  t: PlotCopy,
+): BuiltPlot {
   const secs = series.points.map((pt) => seconds(pt.speedMs));
   const slow = series.points.map((pt) => points(pt.tooSlow));
   const high = roundUp(secs, 1);
@@ -115,18 +140,22 @@ export async function speedPlot(
 
 /**
  * A trend chart's plot for `window`: "firstWeek" in its first week, else
- * `build`'s plot over the dates under it. `per` names the points in its
- * aria label.
+ * `build`'s plot over the dates under it, in the interface language
+ * `lang`. `per` names the points in its aria label.
  */
-export async function trendPlot(
+export function trendPlot(
   window: ProgressWindow,
   series: ProgressSeries,
   per: string,
-  build: (s: ProgressSeries, frame: Frame, per: string) => Promise<BuiltPlot>,
+  build: (
+    s: ProgressSeries,
+    frame: Frame,
+    per: string,
+    t: PlotCopy,
+  ) => BuiltPlot,
+  t: PlotCopy,
+  lang: string,
 ) {
-  const t = await getTranslations();
-  const lang = await getLocale();
-
   if (series.firstWeek) {
     return "firstWeek" as const;
   }
@@ -144,5 +173,6 @@ export async function trendPlot(
       xEnd: t(`progressPage.now.${window}`),
     },
     per,
+    t,
   );
 }

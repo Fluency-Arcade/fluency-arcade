@@ -1,4 +1,8 @@
 import type { Breakdown } from "@fluency-arcade/core/features/progress-page/breakdown";
+import {
+  readBy,
+  readWindow,
+} from "@fluency-arcade/core/features/progress-page/progressParams";
 import type { ProgressWindow } from "@fluency-arcade/core/features/progress-page/progressSeries";
 import { getPackShell } from "@fluency-arcade/core/packs/index";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
@@ -17,7 +21,6 @@ import {
   BreakdownSkeleton,
   ProgressSkeleton,
 } from "@/features/progress-page/ProgressSkeleton";
-import { readBy, readWindow } from "@/features/progress-page/progressUrl";
 import { ProgressView } from "@/features/progress-page/ProgressView";
 import {
   loadBreakdown,
