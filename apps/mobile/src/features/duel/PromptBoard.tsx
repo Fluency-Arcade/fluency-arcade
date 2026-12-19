@@ -70,6 +70,7 @@ function RoundPrompt({
   const tone = hit ? styles.hit : lost ? styles.miss : null;
   const size = round.gap ? styles.sentence.fontSize : styles.prompt.fontSize;
   const { fitted, onTextLayout } = useFittedSize(size);
+  const fxKey = `${round.promptId}-${state.fxKey}`;
   const prompt = (
     <LangText
       t={round.prompt}
@@ -77,18 +78,14 @@ function RoundPrompt({
       numberOfLines={round.prompt.reading == null ? 2 : 3}
       adjustsFontSizeToFit
       minimumFontScale={0.4}
-      style={[styles.prompt, beside != null && styles.besideIt, tone]}
+      style={[styles.prompt, tone]}
     />
   );
 
   return (
     <>
       {round.gap ? (
-        <PromptFx
-          key={`${round.promptId}-${state.fxKey}`}
-          state={state}
-          em={fitted}
-        >
+        <PromptFx key={fxKey} state={state} em={fitted}>
           <Text
             accessibilityLanguage={round.prompt.lang}
             onTextLayout={onTextLayout}
@@ -115,20 +112,19 @@ function RoundPrompt({
           {round.itemKind && (
             <Text style={styles.kind}>{t(`daily.kind.${round.itemKind}`)}</Text>
           )}
-          <PromptFx
-            key={`${round.promptId}-${state.fxKey}`}
-            state={state}
-            em={fitted}
-          >
-            {beside == null ? (
-              prompt
-            ) : (
-              <View style={styles.promptRow}>
+          {beside == null ? (
+            <PromptFx key={fxKey} state={state} em={fitted}>
+              {prompt}
+            </PromptFx>
+          ) : (
+            // Only the prompt animates; the speaker, keyed by the round, stays put.
+            <View style={styles.promptRow}>
+              <PromptFx key={fxKey} state={state} em={fitted} besideIt>
                 {prompt}
-                {beside}
-              </View>
-            )}
-          </PromptFx>
+              </PromptFx>
+              {beside}
+            </View>
+          )}
         </>
       )}
       {round.translation && (
@@ -163,8 +159,6 @@ const styles = StyleSheet.create({
     alignSelf: "stretch",
     gap: 12,
   },
-  // Beside a speaker the prompt takes what is left of the row.
-  besideIt: { flex: 1 },
   kind: {
     fontFamily: fonts.pixel,
     fontSize: 12,

@@ -23,14 +23,16 @@ const MISS = {
   values: [0, -6, 6, -5, 5, 0, 0],
 } as const;
 
-/** Around the prompt, mounted afresh for each outcome (keyed on `fxKey`): its hit or miss, and a comeback's sparks `em` apart. Still, with no sparks, with Reduce Motion. */
+/** Around the prompt, mounted afresh for each outcome (keyed on `fxKey`): its hit or miss, and a comeback's sparks `em` apart. Still, with no sparks, with Reduce Motion. `besideIt` takes what is left of a row beside a speaker. */
 export function PromptFx({
   state: { outcome, phase },
   em,
+  besideIt = false,
   children,
 }: {
   state: DuelState;
   em: number;
+  besideIt?: boolean;
   children: ReactNode;
 }) {
   const reduceMotion = useReduceMotion();
@@ -56,6 +58,7 @@ export function PromptFx({
     <Animated.View
       style={[
         styles.fx,
+        besideIt && styles.besideIt,
         {
           transform: [
             moving.axis === "translateY"
@@ -92,4 +95,5 @@ export function useFittedSize(size: number) {
 
 const styles = StyleSheet.create({
   fx: { alignSelf: "stretch" },
+  besideIt: { flex: 1 },
 });
