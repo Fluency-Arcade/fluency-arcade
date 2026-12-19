@@ -245,14 +245,16 @@
     "kind": "word",
     "target": "pan",
     "base": ["sir", "Mr", "gentleman", "you (formal)"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "pani.madam",
     "kind": "word",
     "target": "pani",
     "base": ["madam", "Mrs", "lady", "you (formal)"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "wszystko.everything",
@@ -507,7 +509,8 @@
     "kind": "word",
     "target": "dom",
     "base": ["house", "home"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "prawda.truth",
@@ -704,7 +707,8 @@
     "kind": "word",
     "target": "ludzie",
     "base": ["people"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "dalej.further",
@@ -963,7 +967,8 @@
     "kind": "word",
     "target": "dziecko",
     "base": ["child", "kid", "baby"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "przykro.sorry",
@@ -1005,7 +1010,8 @@
     "kind": "word",
     "target": "praca",
     "base": ["work", "job"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "tyle.so-much",
@@ -1105,7 +1111,8 @@
     "kind": "word",
     "target": "ojciec",
     "base": ["father"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "ani.nor",
@@ -1148,7 +1155,8 @@
     "kind": "word",
     "target": "mama",
     "base": ["mum", "mom", "mother", "mama"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "kiedyś.someday",
@@ -1213,7 +1221,8 @@
     "kind": "word",
     "target": "tata",
     "base": ["dad", "father"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "potrzebować.to-need",
@@ -1273,7 +1282,8 @@
     "target": "pieniądze",
     "base": ["money"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "słuchać.to-listen",
@@ -1355,7 +1365,8 @@
     "kind": "word",
     "target": "imię",
     "base": ["first name", "name"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "lub.or",
@@ -1390,7 +1401,8 @@
     "kind": "word",
     "target": "drzwi",
     "base": ["door", "doors"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "powód.reason",
@@ -1455,7 +1467,8 @@
     "kind": "word",
     "target": "człowiek",
     "base": ["human (a person)", "person", "man", "human being"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "jednak.however",
@@ -1519,7 +1532,8 @@
     "kind": "word",
     "target": "facet",
     "base": ["guy", "bloke", "man"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "podobać-się.to-appeal-to",
@@ -1556,7 +1570,8 @@
     "kind": "word",
     "target": "pokój",
     "base": ["room", "peace"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "również.also",
@@ -1606,7 +1621,8 @@
     "kind": "word",
     "target": "oko",
     "base": ["eye"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "rano.in-the-morning",
@@ -1643,14 +1659,16 @@
     "kind": "word",
     "target": "matka",
     "base": ["mother"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "samochód.car",
     "kind": "word",
     "target": "samochód",
     "base": ["car"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["travel"]
   },
   {
     "id": "świat.world",
@@ -1680,7 +1698,8 @@
     "target": "wracać",
     "targetAlt": ["wrócić"],
     "base": ["to return", "to come back", "to go back"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["travel"]
   },
   {
     "id": "między.between",
@@ -1736,7 +1755,8 @@
     "kind": "word",
     "target": "dziewczyna",
     "base": ["girl", "girlfriend"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "najpierw.first-of-all",
@@ -1793,14 +1813,16 @@
     "kind": "word",
     "target": "kobieta",
     "base": ["woman"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "ręka.hand",
     "kind": "word",
     "target": "ręka",
     "base": ["hand", "arm"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "miłość.love",
@@ -1821,7 +1843,8 @@
     "kind": "word",
     "target": "gra",
     "base": ["game", "play", "acting"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "prawo.law",
@@ -1851,7 +1874,8 @@
     "kind": "word",
     "target": "żona",
     "base": ["wife"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "działać.to-function",
@@ -1874,14 +1898,16 @@
     "kind": "word",
     "target": "droga",
     "base": ["road", "way", "path"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["travel","town"]
   },
   {
     "id": "serce.heart",
     "kind": "word",
     "target": "serce",
     "base": ["heart"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "poznawać.to-get-to-know",
@@ -1960,7 +1986,8 @@
     "kind": "word",
     "target": "ciało",
     "base": ["body"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "słowo.word",
@@ -2049,7 +2076,8 @@
     "kind": "word",
     "target": "ziemia",
     "base": ["earth", "ground", "land", "soil"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "nazywać-się.to-be-called",
@@ -2070,7 +2098,8 @@
     "kind": "word",
     "target": "syn",
     "base": ["son"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "wychodzić.to-go-out",
@@ -2085,14 +2114,16 @@
     "kind": "word",
     "target": "krew",
     "base": ["blood"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "szkoła.school",
     "kind": "word",
     "target": "szkoła",
     "base": ["school"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "natychmiast.immediately",
@@ -2107,7 +2138,8 @@
     "target": "policja",
     "base": ["police"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["town"]
   },
   {
     "id": "gotowy.ready",
@@ -2150,14 +2182,16 @@
     "kind": "word",
     "target": "głowa",
     "base": ["head"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "brat.brother",
     "kind": "word",
     "target": "brat",
     "base": ["brother"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "blisko.close",
@@ -2186,14 +2220,16 @@
     "kind": "word",
     "target": "dolar",
     "base": ["dollar"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["shopping"]
   },
   {
     "id": "twarz.face",
     "kind": "word",
     "target": "twarz",
     "base": ["face"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "środek.middle",
@@ -2207,7 +2243,8 @@
     "kind": "word",
     "target": "spotkanie",
     "base": ["meeting", "appointment"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "temat.topic",
@@ -2257,7 +2294,8 @@
     "kind": "word",
     "target": "miasto",
     "base": ["city", "town"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["town"]
   },
   {
     "id": "zależeć.to-depend",
@@ -2314,21 +2352,24 @@
     "kind": "word",
     "target": "chłopak",
     "base": ["boyfriend", "guy", "lad", "boy"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "chłopiec.boy",
     "kind": "word",
     "target": "chłopiec",
     "base": ["boy"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "pracować.to-work",
     "kind": "word",
     "target": "pracować",
     "base": ["to work"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "woda.water",
@@ -2336,7 +2377,8 @@
     "target": "woda",
     "base": ["water"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["food"]
   },
   {
     "id": "według.according-to",
@@ -2367,7 +2409,8 @@
     "target": "jechać",
     "targetAlt": ["pojechać"],
     "base": ["to drive", "to ride", "to go (by vehicle)"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["travel"]
   },
   {
     "id": "prawdopodobnie.probably",
@@ -2381,21 +2424,24 @@
     "kind": "word",
     "target": "doktor",
     "base": ["doctor"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body","work"]
   },
   {
     "id": "spać.to-sleep",
     "kind": "word",
     "target": "spać",
     "base": ["to sleep"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "zdjęcie.photo",
     "kind": "word",
     "target": "zdjęcie",
     "base": ["photo", "picture", "photograph"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "uwaga.attention",
@@ -2409,7 +2455,8 @@
     "kind": "word",
     "target": "film",
     "base": ["film", "movie"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "brak.lack",
@@ -2430,7 +2477,8 @@
     "kind": "word",
     "target": "koleś",
     "base": ["dude", "mate", "buddy"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "wkrótce.soon",
@@ -2444,14 +2492,16 @@
     "kind": "word",
     "target": "góra",
     "base": ["mountain", "top", "up"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "nazwisko.surname",
     "kind": "word",
     "target": "nazwisko",
     "base": ["surname", "last name", "name"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "zatrzymywać.to-stop-halt",
@@ -2497,7 +2547,8 @@
     "kind": "word",
     "target": "rodzice",
     "base": ["parents"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "początek.beginning",
@@ -2526,7 +2577,8 @@
     "kind": "word",
     "target": "przyjaciel",
     "base": ["friend"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "często.often",
@@ -2569,7 +2621,8 @@
     "kind": "word",
     "target": "córka",
     "base": ["daughter"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "szkoda.pity",
@@ -2583,7 +2636,8 @@
     "kind": "word",
     "target": "siostra",
     "base": ["sister"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "zapominać.to-forget",
@@ -2627,7 +2681,8 @@
     "kind": "word",
     "target": "osoba",
     "base": ["person", "individual"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "niestety.unfortunately",
@@ -2657,7 +2712,8 @@
     "kind": "word",
     "target": "kraj",
     "base": ["country"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["travel"]
   },
   {
     "id": "historia.history",
@@ -2729,7 +2785,8 @@
     "kind": "word",
     "target": "szef",
     "base": ["boss", "chief"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "okazja.opportunity",
@@ -2759,7 +2816,8 @@
     "target": "kupować",
     "targetAlt": ["kupić"],
     "base": ["to buy"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["shopping"]
   },
   {
     "id": "sześć.six",
@@ -2773,7 +2831,8 @@
     "kind": "word",
     "target": "gość",
     "base": ["guest", "visitor", "guy"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "cicho.quietly",
@@ -2808,7 +2867,8 @@
     "kind": "word",
     "target": "mężczyzna",
     "base": ["man"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "głos.voice",
@@ -2829,7 +2889,8 @@
     "kind": "word",
     "target": "mąż",
     "base": ["husband"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "diabeł.devil",
@@ -3133,7 +3194,8 @@
     "target": "boleć",
     "targetAlt": ["zaboleć"],
     "base": ["to hurt", "to ache"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "zwykle.usually",
@@ -3163,7 +3225,8 @@
     "target": "lecieć",
     "targetAlt": ["polecieć"],
     "base": ["to fly"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["travel"]
   },
   {
     "id": "szczerze.honestly",
@@ -3178,7 +3241,8 @@
     "target": "szpital",
     "base": ["hospital"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["body","town"]
   },
   {
     "id": "myśl.thought",
@@ -3192,7 +3256,8 @@
     "kind": "word",
     "target": "statek",
     "base": ["ship"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["travel"]
   },
   {
     "id": "kolejny.another",
@@ -3214,7 +3279,8 @@
     "kind": "word",
     "target": "jedzenie",
     "base": ["food"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "nienawidzić.to-hate",
@@ -3245,7 +3311,8 @@
     "kind": "word",
     "target": "ulica",
     "base": ["street"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "nigdzie.nowhere",
@@ -3259,7 +3326,8 @@
     "kind": "word",
     "target": "włosy",
     "base": ["hair"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "tysiąc.thousand",
@@ -3281,7 +3349,8 @@
     "kind": "word",
     "target": "kolacja",
     "base": ["dinner", "supper"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "stan.state",
@@ -3303,7 +3372,8 @@
     "kind": "word",
     "target": "noga",
     "base": ["leg", "foot"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "grać.to-play",
@@ -3311,7 +3381,8 @@
     "target": "grać",
     "targetAlt": ["zagrać"],
     "base": ["to play (a game, music)"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "uwielbiać.to-adore",
@@ -3355,7 +3426,8 @@
     "kind": "word",
     "target": "biuro",
     "base": ["office"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "świetny.great",
@@ -3475,7 +3547,8 @@
     "kind": "word",
     "target": "więzienie",
     "base": ["prison", "jail"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "hotel.hotel",
@@ -3483,7 +3556,8 @@
     "target": "hotel",
     "base": ["hotel"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel"]
   },
   {
     "id": "lepszy.better",
@@ -3505,14 +3579,16 @@
     "kind": "word",
     "target": "ból",
     "base": ["pain", "ache"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "ślub.wedding",
     "kind": "word",
     "target": "ślub",
     "base": ["wedding", "marriage"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "duży.big",
@@ -3541,7 +3617,8 @@
     "kind": "word",
     "target": "łóżko",
     "base": ["bed"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "przyszłość.future",
@@ -3563,7 +3640,8 @@
     "kind": "word",
     "target": "prezent",
     "base": ["present (a gift)", "gift"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "moc.power",
@@ -3629,7 +3707,8 @@
     "kind": "word",
     "target": "obiad",
     "base": ["lunch", "dinner"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "zdanie.sentence",
@@ -3660,7 +3739,8 @@
     "target": "jeść",
     "targetAlt": ["zjeść"],
     "base": ["to eat"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "wokół.around",
@@ -3706,21 +3786,24 @@
     "kind": "word",
     "target": "ogień",
     "base": ["fire"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "sen.sleep",
     "kind": "word",
     "target": "sen",
     "base": ["sleep", "dream"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "pies.dog",
     "kind": "word",
     "target": "pies",
     "base": ["dog"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "wcześnie.early",
@@ -3742,7 +3825,8 @@
     "kind": "word",
     "target": "firma",
     "base": ["company", "firm", "business"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "wstawać.to-get-up",
@@ -3757,7 +3841,8 @@
     "kind": "word",
     "target": "adres",
     "base": ["address"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "wyjaśniać.to-explain",
@@ -3772,7 +3857,8 @@
     "kind": "word",
     "target": "but",
     "base": ["shoe"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "dziesięć.ten",
@@ -3801,7 +3887,8 @@
     "kind": "word",
     "target": "mózg",
     "base": ["brain"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "codziennie.every-day",
@@ -3816,7 +3903,8 @@
     "target": "klucz",
     "base": ["key"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["home"]
   },
   {
     "id": "prowadzić.to-lead",
@@ -3831,7 +3919,8 @@
     "kind": "word",
     "target": "mieszkanie",
     "base": ["flat", "apartment"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "woleć.to-prefer",
@@ -3853,7 +3942,8 @@
     "target": "uczyć",
     "targetAlt": ["nauczyć"],
     "base": ["to teach", "to learn"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "łapać.to-catch",
@@ -3868,7 +3958,8 @@
     "kind": "word",
     "target": "piwo",
     "base": ["beer"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "siedem.seven",
@@ -3890,7 +3981,8 @@
     "kind": "word",
     "target": "budynek",
     "base": ["building"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "zajęty.busy",
@@ -3920,7 +4012,8 @@
     "kind": "word",
     "target": "książka",
     "base": ["book"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "kawa.coffee",
@@ -3928,21 +4021,24 @@
     "target": "kawa",
     "base": ["coffee"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["food"]
   },
   {
     "id": "lekarz.physician",
     "kind": "word",
     "target": "lekarz",
     "base": ["physician", "doctor"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body","work"]
   },
   {
     "id": "urodziny.birthday",
     "kind": "word",
     "target": "urodziny",
     "base": ["birthday"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "król.king",
@@ -3971,21 +4067,24 @@
     "kind": "word",
     "target": "samolot",
     "base": ["plane", "aeroplane", "airplane"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["travel"]
   },
   {
     "id": "weekend.weekend",
     "kind": "word",
     "target": "weekend",
     "base": ["weekend"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "kuchnia.kitchen",
     "kind": "word",
     "target": "kuchnia",
     "base": ["kitchen", "cuisine"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "zwłaszcza.especially",
@@ -4000,7 +4099,8 @@
     "target": "chory",
     "targetAlt": ["chora"],
     "base": ["ill", "sick"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "przygotowywać.to-prepare",
@@ -4015,7 +4115,8 @@
     "kind": "word",
     "target": "zadanie",
     "base": ["task", "assignment", "homework"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "różny.various",
@@ -4030,7 +4131,8 @@
     "kind": "word",
     "target": "rana",
     "base": ["wound", "injury"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "krok.step",
@@ -4052,14 +4154,16 @@
     "kind": "word",
     "target": "podróż",
     "base": ["journey", "trip", "travel"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["travel"]
   },
   {
     "id": "śniadanie.breakfast",
     "kind": "word",
     "target": "śniadanie",
     "base": ["breakfast"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "grupa.group",
@@ -4081,7 +4185,8 @@
     "target": "płacić",
     "targetAlt": ["zapłacić"],
     "base": ["to pay"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "dumny.proud",
@@ -4097,7 +4202,8 @@
     "target": "karta",
     "base": ["card"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "lista.list",
@@ -4118,7 +4224,8 @@
     "kind": "word",
     "target": "słońce",
     "base": ["sun"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "żart.joke",
@@ -4148,7 +4255,8 @@
     "kind": "word",
     "target": "okno",
     "base": ["window"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "leżeć.to-lie-down",
@@ -4170,7 +4278,8 @@
     "kind": "word",
     "target": "zdrowie",
     "base": ["health"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "zimny.cold",
@@ -4208,7 +4317,8 @@
     "kind": "word",
     "target": "dziewczynka",
     "base": ["little girl", "girl"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "zmiana.change",
@@ -4223,7 +4333,8 @@
     "target": "oglądać",
     "targetAlt": ["obejrzeć"],
     "base": ["to watch", "to look at"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "przynosić.to-bring",
@@ -4260,14 +4371,16 @@
     "target": "wyjście",
     "base": ["exit", "way out"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel"]
   },
   {
     "id": "małżeństwo.marriage",
     "kind": "word",
     "target": "małżeństwo",
     "base": ["marriage", "married couple"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "długi.long",
@@ -4291,14 +4404,16 @@
     "target": "bank",
     "base": ["bank (money)"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["town","shopping"]
   },
   {
     "id": "telewizja.television",
     "kind": "word",
     "target": "telewizja",
     "base": ["television", "TV"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "głodny.hungry",
@@ -4306,35 +4421,40 @@
     "target": "głodny",
     "targetAlt": ["głodna"],
     "base": ["hungry"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "kierunek.direction",
     "kind": "word",
     "target": "kierunek",
     "base": ["direction"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["travel"]
   },
   {
     "id": "randka.date-romantic",
     "kind": "word",
     "target": "randka",
     "base": ["date (romantic)", "date"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "klasa.class",
     "kind": "word",
     "target": "klasa",
     "base": ["class", "classroom", "grade"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "impreza.party",
     "kind": "word",
     "target": "impreza",
     "base": ["party"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "lewy.left",
@@ -4349,7 +4469,8 @@
     "kind": "word",
     "target": "muzyka",
     "base": ["music"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "okropny.awful",
@@ -4364,7 +4485,8 @@
     "kind": "word",
     "target": "liceum",
     "base": ["high school", "secondary school"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "różnica.difference",
@@ -4378,14 +4500,16 @@
     "kind": "word",
     "target": "nóż",
     "base": ["knife"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "mecz.match",
     "kind": "word",
     "target": "mecz",
     "base": ["match (a game)", "game"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "bawić-się.to-have-fun",
@@ -4393,14 +4517,16 @@
     "target": "bawić się",
     "targetAlt": ["pobawić się"],
     "base": ["to have fun", "to play"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "ubranie.clothes",
     "kind": "word",
     "target": "ubranie",
     "base": ["clothes", "clothing", "outfit"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "pełny.full",
@@ -4423,7 +4549,8 @@
     "kind": "word",
     "target": "usta",
     "base": ["mouth", "lips"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "sklep.shop",
@@ -4431,7 +4558,8 @@
     "target": "sklep",
     "base": ["shop", "store"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["town","shopping"]
   },
   {
     "id": "sprzedawać.to-sell",
@@ -4439,14 +4567,16 @@
     "target": "sprzedawać",
     "targetAlt": ["sprzedać"],
     "base": ["to sell"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "wujek.uncle",
     "kind": "word",
     "target": "wujek",
     "base": ["uncle"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "biały.white",
@@ -4461,14 +4591,16 @@
     "kind": "word",
     "target": "powietrze",
     "base": ["air"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "niebo.sky",
     "kind": "word",
     "target": "niebo",
     "base": ["sky", "heaven"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "restauracja.restaurant",
@@ -4476,14 +4608,16 @@
     "target": "restauracja",
     "base": ["restaurant"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["town"]
   },
   {
     "id": "łódź.boat",
     "kind": "word",
     "target": "łódź",
     "base": ["boat"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["travel"]
   },
   {
     "id": "łatwy.easy",
@@ -4507,35 +4641,40 @@
     "target": "stacja",
     "base": ["station"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel","town"]
   },
   {
     "id": "język.language",
     "kind": "word",
     "target": "język",
     "base": ["language", "tongue"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "park.park",
     "kind": "word",
     "target": "park",
     "base": ["park"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "kwiat.flower",
     "kind": "word",
     "target": "kwiat",
     "base": ["flower"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "babcia.grandma",
     "kind": "word",
     "target": "babcia",
     "base": ["grandma", "grandmother"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "bezpieczny.safe",
@@ -4573,7 +4712,8 @@
     "target": "cena",
     "base": ["price"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "opowiadać.to-tell-a-story",
@@ -4588,7 +4728,8 @@
     "kind": "word",
     "target": "koń",
     "base": ["horse"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "budzić.to-wake-up",
@@ -4604,7 +4745,8 @@
     "target": "pisać",
     "targetAlt": ["napisać"],
     "base": ["to write"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "strach.fear",
@@ -4634,7 +4776,8 @@
     "kind": "word",
     "target": "komputer",
     "base": ["computer"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "pociąg.train",
@@ -4642,7 +4785,8 @@
     "target": "pociąg",
     "base": ["train"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel"]
   },
   {
     "id": "zapach.smell",
@@ -4656,7 +4800,8 @@
     "kind": "word",
     "target": "gwiazda",
     "base": ["star"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "ukrywać.to-hide",
@@ -4672,14 +4817,16 @@
     "target": "czytać",
     "targetAlt": ["przeczytać"],
     "base": ["to read"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work","free-time"]
   },
   {
     "id": "śmieci.rubbish",
     "kind": "word",
     "target": "śmieci",
     "base": ["rubbish", "trash", "garbage"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "rozmowa.conversation",
@@ -4700,7 +4847,8 @@
     "kind": "word",
     "target": "dziadek",
     "base": ["grandpa", "grandfather"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "tęsknić.to-miss-someone",
@@ -4754,7 +4902,8 @@
     "target": "słodki",
     "targetAlt": ["słodka"],
     "base": ["sweet", "cute"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "gorący.hot",
@@ -4776,14 +4925,16 @@
     "kind": "word",
     "target": "wino",
     "base": ["wine"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "stopa.foot",
     "kind": "word",
     "target": "stopa",
     "base": ["foot"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "trzeci.third",
@@ -4798,7 +4949,8 @@
     "kind": "word",
     "target": "ząb",
     "base": ["tooth"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "czysty.clean",
@@ -4820,7 +4972,8 @@
     "kind": "word",
     "target": "stół",
     "base": ["table"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "kraść.to-steal",
@@ -4835,49 +4988,56 @@
     "kind": "word",
     "target": "kieszeń",
     "base": ["pocket"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "piłka.ball",
     "kind": "word",
     "target": "piłka",
     "base": ["ball"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "spodnie.trousers",
     "kind": "word",
     "target": "spodnie",
     "base": ["trousers", "pants"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "nosić.to-wear",
     "kind": "word",
     "target": "nosić",
     "base": ["to wear", "to carry"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "nos.nose",
     "kind": "word",
     "target": "nos",
     "base": ["nose"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "pole.field",
     "kind": "word",
     "target": "pole",
     "base": ["field"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "piosenka.song",
     "kind": "word",
     "target": "piosenka",
     "base": ["song"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "kłamstwo.lie-falsehood",
@@ -4899,7 +5059,8 @@
     "kind": "word",
     "target": "kościół",
     "base": ["church"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "pijany.drunk",
@@ -4914,7 +5075,8 @@
     "kind": "word",
     "target": "zwierzę",
     "base": ["animal"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "kolor.colour",
@@ -4936,14 +5098,16 @@
     "kind": "word",
     "target": "plaża",
     "base": ["beach"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["travel","nature"]
   },
   {
     "id": "lot.flight",
     "kind": "word",
     "target": "lot",
     "base": ["flight"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["travel"]
   },
   {
     "id": "bilet.ticket",
@@ -4951,14 +5115,16 @@
     "target": "bilet",
     "base": ["ticket"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel"]
   },
   {
     "id": "radio.radio",
     "kind": "word",
     "target": "radio",
     "base": ["radio"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "rzucać.to-throw",
@@ -4973,7 +5139,8 @@
     "kind": "word",
     "target": "oddech",
     "base": ["breath"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "kłaść.to-put-down",
@@ -4988,7 +5155,8 @@
     "kind": "word",
     "target": "plecy",
     "base": ["back (body)", "back"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "brawo.bravo",
@@ -5002,7 +5170,8 @@
     "kind": "word",
     "target": "wiatr",
     "base": ["wind"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "bohater.hero",
@@ -5016,14 +5185,16 @@
     "kind": "word",
     "target": "biegać",
     "base": ["to run (on foot)", "to jog"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "przerwa.break",
     "kind": "word",
     "target": "przerwa",
     "base": ["break", "pause", "interval"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "czerwony.red",
@@ -5046,7 +5217,8 @@
     "target": "wsiadać",
     "targetAlt": ["wsiąść"],
     "base": ["to get in", "to board", "to get on"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["travel"]
   },
   {
     "id": "zauważać.to-notice",
@@ -5061,7 +5233,8 @@
     "kind": "word",
     "target": "bar",
     "base": ["bar"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "życzyć.to-wish",
@@ -5090,7 +5263,8 @@
     "kind": "word",
     "target": "wakacje",
     "base": ["holidays", "vacation", "holiday"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["travel"]
   },
   {
     "id": "tajemnica.mystery",
@@ -5112,14 +5286,16 @@
     "target": "odpoczywać",
     "targetAlt": ["odpocząć"],
     "base": ["to rest"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "ramię.shoulder",
     "kind": "word",
     "target": "ramię",
     "base": ["shoulder", "arm"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "przeżywać.to-survive",
@@ -5142,21 +5318,24 @@
     "kind": "word",
     "target": "prysznic",
     "base": ["shower"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "zakupy.shopping",
     "kind": "word",
     "target": "zakupy",
     "base": ["shopping"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "sędzia.judge",
     "kind": "word",
     "target": "sędzia",
     "base": ["judge", "referee"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "wróg.enemy",
@@ -5234,7 +5413,8 @@
     "kind": "word",
     "target": "sypialnia",
     "base": ["bedroom"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "cudowny.wonderful",
@@ -5265,7 +5445,8 @@
     "kind": "word",
     "target": "pierś",
     "base": ["breast", "chest"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "starszy.older",
@@ -5310,7 +5491,8 @@
     "kind": "word",
     "target": "łazienka",
     "base": ["bathroom"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "herbata.tea",
@@ -5318,14 +5500,16 @@
     "target": "herbata",
     "base": ["tea"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["food"]
   },
   {
     "id": "kamień.stone",
     "kind": "word",
     "target": "kamień",
     "base": ["stone", "rock"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "złoty.golden",
@@ -5340,7 +5524,8 @@
     "kind": "word",
     "target": "pacjent",
     "base": ["patient"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "szczegół.detail",
@@ -5354,7 +5539,8 @@
     "kind": "word",
     "target": "kolano",
     "base": ["knee"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "marzenie.dream-wish",
@@ -5391,7 +5577,8 @@
     "kind": "word",
     "target": "żonaty",
     "base": ["married (man)", "married"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "skupiać-się.to-focus",
@@ -5406,21 +5593,24 @@
     "kind": "word",
     "target": "dyrektor",
     "base": ["director", "headmaster", "manager"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "las.forest",
     "kind": "word",
     "target": "las",
     "base": ["forest", "woods"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "drzewo.tree",
     "kind": "word",
     "target": "drzewo",
     "base": ["tree"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "wdzięczny.grateful",
@@ -5457,7 +5647,8 @@
     "kind": "word",
     "target": "palec",
     "base": ["finger", "toe"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "święty.holy",
@@ -5494,7 +5685,8 @@
     "kind": "word",
     "target": "dach",
     "base": ["roof"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "zegarek.watch-clock",
@@ -5509,7 +5701,8 @@
     "target": "tańczyć",
     "targetAlt": ["zatańczyć"],
     "base": ["to dance"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "posiadać.to-own",
@@ -5523,7 +5716,8 @@
     "kind": "word",
     "target": "rzeka",
     "base": ["river"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "zdejmować.to-take-off",
@@ -5531,7 +5725,8 @@
     "target": "zdejmować",
     "targetAlt": ["zdjąć"],
     "base": ["to take off", "to remove"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "autobus.bus",
@@ -5539,14 +5734,16 @@
     "target": "autobus",
     "base": ["bus"],
     "tier": 3,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel"]
   },
   {
     "id": "taniec.dance",
     "kind": "word",
     "target": "taniec",
     "base": ["dance"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "zainteresowany.interested",
@@ -5569,7 +5766,8 @@
     "kind": "word",
     "target": "oddychać",
     "base": ["to breathe"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "ciemność.darkness",
@@ -5598,14 +5796,16 @@
     "kind": "word",
     "target": "ucho",
     "base": ["ear"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "ściana.wall",
     "kind": "word",
     "target": "ściana",
     "base": ["wall"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "idealny.ideal",
@@ -5621,7 +5821,8 @@
     "target": "przyjeżdżać",
     "targetAlt": ["przyjechać"],
     "base": ["to arrive", "to come (by vehicle)"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "poważny.serious",
@@ -5651,7 +5852,8 @@
     "kind": "word",
     "target": "kosztować",
     "base": ["to cost"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "słaby.weak",
@@ -5666,7 +5868,8 @@
     "kind": "word",
     "target": "ciasto",
     "base": ["cake", "dough", "pastry"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "smutny.sad",
@@ -5689,7 +5892,8 @@
     "kind": "word",
     "target": "księżyc",
     "base": ["moon"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "pogrzeb.funeral",
@@ -5742,7 +5946,8 @@
     "kind": "word",
     "target": "papier",
     "base": ["paper"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "sobota.saturday",
@@ -5757,42 +5962,48 @@
     "target": "torba",
     "base": ["bag"],
     "tier": 3,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "prawnik.lawyer",
     "kind": "word",
     "target": "prawnik",
     "base": ["lawyer"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "deszcz.rain",
     "kind": "word",
     "target": "deszcz",
     "base": ["rain"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "wyspa.island",
     "kind": "word",
     "target": "wyspa",
     "base": ["island"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "spacer.walk",
     "kind": "word",
     "target": "spacer",
     "base": ["walk", "stroll"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "skóra.skin",
     "kind": "word",
     "target": "skóra",
     "base": ["skin", "leather"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "zachód.west",
@@ -5806,7 +6017,8 @@
     "kind": "word",
     "target": "podłoga",
     "base": ["floor"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "rzadko.rarely",
@@ -5820,7 +6032,8 @@
     "kind": "word",
     "target": "dłoń",
     "base": ["palm (of the hand)", "hand"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "płakać.to-cry",
@@ -5858,14 +6071,16 @@
     "target": "pożyczać",
     "targetAlt": ["pożyczyć"],
     "base": ["to borrow", "to lend"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "lody.ice-cream",
     "kind": "word",
     "target": "lody",
     "base": ["ice cream"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "specjalny.special",
@@ -5881,7 +6096,8 @@
     "target": "mleko",
     "base": ["milk"],
     "tier": 3,
-    "everyday": true
+    "everyday": true,
+    "topics": ["food"]
   },
   {
     "id": "szybki.fast",
@@ -5896,21 +6112,24 @@
     "kind": "word",
     "target": "pierścionek",
     "base": ["ring (on a finger)"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "mięso.meat",
     "kind": "word",
     "target": "mięso",
     "base": ["meat"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "kot.cat",
     "kind": "word",
     "target": "kot",
     "base": ["cat"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "pachnieć.to-smell",
@@ -5924,7 +6143,8 @@
     "kind": "word",
     "target": "gazeta",
     "base": ["newspaper"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "wynik.result",
@@ -5939,7 +6159,8 @@
     "target": "śpiewać",
     "targetAlt": ["zaśpiewać"],
     "base": ["to sing"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "dwadzieścia.twenty",
@@ -5954,21 +6175,24 @@
     "target": "lotnisko",
     "base": ["airport"],
     "tier": 3,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel","town"]
   },
   {
     "id": "choroba.illness",
     "kind": "word",
     "target": "choroba",
     "base": ["illness", "disease", "sickness"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "muzeum.museum",
     "kind": "word",
     "target": "muzeum",
     "base": ["museum"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["town"]
   },
   {
     "id": "przemoc.violence",
@@ -5990,7 +6214,8 @@
     "kind": "word",
     "target": "okulary",
     "base": ["glasses", "spectacles"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "wizyta.visit",
@@ -6004,14 +6229,16 @@
     "kind": "word",
     "target": "lekcja",
     "base": ["lesson"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "granica.border",
     "kind": "word",
     "target": "granica",
     "base": ["border", "limit"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "ulubiony.favourite",
@@ -6026,7 +6253,8 @@
     "kind": "word",
     "target": "jajko",
     "base": ["egg"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "zazdrosny.jealous",
@@ -6057,7 +6285,8 @@
     "target": "zarabiać",
     "targetAlt": ["zarobić"],
     "base": ["to earn"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "wschód.east",
@@ -6071,14 +6300,16 @@
     "kind": "word",
     "target": "koncert",
     "base": ["concert"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "szyja.neck",
     "kind": "word",
     "target": "szyja",
     "base": ["neck"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "zamknięty.closed",
@@ -6122,21 +6353,24 @@
     "kind": "word",
     "target": "róg",
     "base": ["corner", "horn"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["town"]
   },
   {
     "id": "zamek.castle",
     "kind": "word",
     "target": "zamek",
     "base": ["castle", "lock"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["town"]
   },
   {
     "id": "kurczak.chicken",
     "kind": "word",
     "target": "kurczak",
     "base": ["chicken"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "toaleta.toilet",
@@ -6144,7 +6378,8 @@
     "target": "toaleta",
     "base": ["toilet", "restroom"],
     "tier": 3,
-    "everyday": true
+    "everyday": true,
+    "topics": ["home"]
   },
   {
     "id": "kara.punishment",
@@ -6166,7 +6401,8 @@
     "kind": "word",
     "target": "morze",
     "base": ["sea"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "wiedza.knowledge",
@@ -6180,7 +6416,8 @@
     "kind": "word",
     "target": "garaż",
     "base": ["garage"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "żywy.alive",
@@ -6219,7 +6456,8 @@
     "kind": "word",
     "target": "alkohol",
     "base": ["alcohol"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "krótki.short",
@@ -6241,14 +6479,16 @@
     "kind": "word",
     "target": "przyjaźń",
     "base": ["friendship"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "płaszcz.coat",
     "kind": "word",
     "target": "płaszcz",
     "base": ["coat"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "niebieski.blue",
@@ -6277,7 +6517,8 @@
     "kind": "word",
     "target": "kapelusz",
     "base": ["hat"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "niedziela.sunday",
@@ -6313,7 +6554,8 @@
     "kind": "word",
     "target": "kierowca",
     "base": ["driver"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel","work"]
   },
   {
     "id": "dodawać.to-add",
@@ -6328,7 +6570,8 @@
     "kind": "word",
     "target": "kino",
     "base": ["cinema", "movies"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["town","free-time"]
   },
   {
     "id": "wtorek.tuesday",
@@ -6342,7 +6585,8 @@
     "kind": "word",
     "target": "lato",
     "base": ["summer"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "ksiądz.priest",
@@ -6363,7 +6607,8 @@
     "kind": "word",
     "target": "policjant",
     "base": ["police officer", "policeman"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["town"]
   },
   {
     "id": "pusty.empty",
@@ -6378,7 +6623,8 @@
     "kind": "word",
     "target": "most",
     "base": ["bridge"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["town"]
   },
   {
     "id": "twardy.hard",
@@ -6415,7 +6661,8 @@
     "kind": "word",
     "target": "dług",
     "base": ["debt"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "radość.joy",
@@ -6436,14 +6683,16 @@
     "kind": "word",
     "target": "wioska",
     "base": ["village"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["town"]
   },
   {
     "id": "kuzyn.cousin",
     "kind": "word",
     "target": "kuzyn",
     "base": ["cousin"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "portfel.wallet",
@@ -6451,7 +6700,8 @@
     "target": "portfel",
     "base": ["wallet"],
     "tier": 3,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "liczba.number",
@@ -6472,7 +6722,8 @@
     "kind": "word",
     "target": "święto",
     "base": ["holiday", "festival"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "pudełko.box",
@@ -6487,7 +6738,8 @@
     "target": "zakochany",
     "targetAlt": ["zakochana"],
     "base": ["in love"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "dzisiejszy.today-s",
@@ -6509,7 +6761,8 @@
     "kind": "word",
     "target": "lód",
     "base": ["ice"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "decydować.to-decide",
@@ -6525,7 +6778,8 @@
     "target": "taksówka",
     "base": ["taxi", "cab"],
     "tier": 3,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel"]
   },
   {
     "id": "zasypiać.to-fall-asleep",
@@ -6548,7 +6802,8 @@
     "kind": "word",
     "target": "brzuch",
     "base": ["belly", "stomach"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "otwarty.open",
@@ -6594,14 +6849,16 @@
     "target": "zdrowy",
     "targetAlt": ["zdrowa"],
     "base": ["healthy"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "posiłek.meal",
     "kind": "word",
     "target": "posiłek",
     "base": ["meal"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "pocałunek.kiss",
@@ -6615,14 +6872,16 @@
     "kind": "word",
     "target": "nauka",
     "base": ["science", "learning"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "rozmiar.size",
     "kind": "word",
     "target": "rozmiar",
     "base": ["size"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "świeży.fresh",
@@ -6630,21 +6889,24 @@
     "target": "świeży",
     "targetAlt": ["świeża"],
     "base": ["fresh"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "burza.storm",
     "kind": "word",
     "target": "burza",
     "base": ["storm"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "aparat.camera",
     "kind": "word",
     "target": "aparat",
     "base": ["camera"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "prędkość.speed",
@@ -6665,14 +6927,16 @@
     "kind": "word",
     "target": "wesele",
     "base": ["wedding reception", "wedding"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "ciężarówka.truck",
     "kind": "word",
     "target": "ciężarówka",
     "base": ["truck", "lorry"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "nagroda.reward",
@@ -6694,7 +6958,8 @@
     "kind": "word",
     "target": "ciocia",
     "base": ["auntie", "aunt"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "hałas.noise",
@@ -6708,14 +6973,16 @@
     "kind": "word",
     "target": "nauczyciel",
     "base": ["teacher"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "narzędzie.tool",
     "kind": "word",
     "target": "narzędzie",
     "base": ["tool"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "śmiać-się.to-laugh",
@@ -6730,14 +6997,16 @@
     "kind": "word",
     "target": "śnieg",
     "base": ["snow"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "trener.coach",
     "kind": "word",
     "target": "trener",
     "base": ["coach", "trainer"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "spokojny.calm",
@@ -6752,7 +7021,8 @@
     "kind": "word",
     "target": "ryba",
     "base": ["fish"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food","nature"]
   },
   {
     "id": "zielony.green",
@@ -6768,7 +7038,8 @@
     "target": "chleb",
     "base": ["bread"],
     "tier": 3,
-    "everyday": true
+    "everyday": true,
+    "topics": ["food"]
   },
   {
     "id": "fałszywy.false",
@@ -6821,14 +7092,16 @@
     "kind": "word",
     "target": "tabletka",
     "base": ["pill", "tablet"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "kanapa.sofa",
     "kind": "word",
     "target": "kanapa",
     "base": ["sofa", "couch"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "skarb.treasure",
@@ -6850,14 +7123,16 @@
     "kind": "word",
     "target": "koszula",
     "base": ["shirt"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "pałac.palace",
     "kind": "word",
     "target": "pałac",
     "base": ["palace"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["town"]
   },
   {
     "id": "wygodny.comfortable",
@@ -6879,7 +7154,8 @@
     "kind": "word",
     "target": "ptak",
     "base": ["bird"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "młodszy.younger",
@@ -6909,14 +7185,16 @@
     "kind": "word",
     "target": "pizza",
     "base": ["pizza"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "naszyjnik.necklace",
     "kind": "word",
     "target": "naszyjnik",
     "base": ["necklace"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "zegar.clock",
@@ -6938,7 +7216,8 @@
     "kind": "word",
     "target": "smak",
     "base": ["taste", "flavour", "flavor"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "opisywać.to-describe",
@@ -6953,21 +7232,24 @@
     "kind": "word",
     "target": "rozwód",
     "base": ["divorce"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "tunel.tunnel",
     "kind": "word",
     "target": "tunel",
     "base": ["tunnel"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel","town"]
   },
   {
     "id": "pogoda.weather",
     "kind": "word",
     "target": "pogoda",
     "base": ["weather"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "scena.scene",
@@ -6988,7 +7270,8 @@
     "kind": "word",
     "target": "uczeń",
     "base": ["pupil (student)", "student"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "papieros.cigarette",
@@ -7002,21 +7285,24 @@
     "kind": "word",
     "target": "domek",
     "base": ["cottage", "little house"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "ocean.ocean",
     "kind": "word",
     "target": "ocean",
     "base": ["ocean"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "pranie.laundry",
     "kind": "word",
     "target": "pranie",
     "base": ["laundry", "washing"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "gruby.fat",
@@ -7031,7 +7317,8 @@
     "kind": "word",
     "target": "sąsiad",
     "base": ["neighbour", "neighbor"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "mapa.map",
@@ -7039,28 +7326,32 @@
     "target": "mapa",
     "base": ["map"],
     "tier": 3,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel"]
   },
   {
     "id": "cukier.sugar",
     "kind": "word",
     "target": "cukier",
     "base": ["sugar"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "rower.bicycle",
     "kind": "word",
     "target": "rower",
     "base": ["bicycle", "bike"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "ciasteczko.cookie",
     "kind": "word",
     "target": "ciasteczko",
     "base": ["cookie", "biscuit"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "ostry.sharp",
@@ -7082,35 +7373,40 @@
     "kind": "word",
     "target": "ćwiczenie",
     "base": ["exercise"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work","free-time"]
   },
   {
     "id": "konkurs.competition",
     "kind": "word",
     "target": "konkurs",
     "base": ["competition", "contest"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "dzieciństwo.childhood",
     "kind": "word",
     "target": "dzieciństwo",
     "base": ["childhood"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "świętować.to-celebrate",
     "kind": "word",
     "target": "świętować",
     "base": ["to celebrate"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "dziennik.diary",
     "kind": "word",
     "target": "dziennik",
     "base": ["diary", "journal"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "grzech.sin",
@@ -7125,7 +7421,8 @@
     "target": "schody",
     "base": ["stairs", "staircase"],
     "tier": 3,
-    "everyday": true
+    "everyday": true,
+    "topics": ["home"]
   },
   {
     "id": "nisko.low",
@@ -7140,7 +7437,8 @@
     "target": "rynek",
     "base": ["market", "market square"],
     "tier": 3,
-    "everyday": true
+    "everyday": true,
+    "topics": ["town","shopping"]
   },
   {
     "id": "odległość.distance",
@@ -7162,21 +7460,24 @@
     "kind": "word",
     "target": "temperatura",
     "base": ["temperature"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "kanapka.sandwich",
     "kind": "word",
     "target": "kanapka",
     "base": ["sandwich"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "pływać.to-swim",
     "kind": "word",
     "target": "pływać",
     "base": ["to swim", "to sail", "to float"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "gotować.to-cook",
@@ -7184,7 +7485,8 @@
     "target": "gotować",
     "targetAlt": ["ugotować"],
     "base": ["to cook", "to boil"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "poprawiać.to-correct",
@@ -7207,49 +7509,56 @@
     "kind": "word",
     "target": "lustro",
     "base": ["mirror"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "świnia.pig",
     "kind": "word",
     "target": "świnia",
     "base": ["pig"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "korytarz.corridor",
     "kind": "word",
     "target": "korytarz",
     "base": ["corridor", "hallway"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "wieża.tower",
     "kind": "word",
     "target": "wieża",
     "base": ["tower"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["town"]
   },
   {
     "id": "tort.layer-cake",
     "kind": "word",
     "target": "tort",
     "base": ["layer cake", "cake"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "kąpiel.bath",
     "kind": "word",
     "target": "kąpiel",
     "base": ["bath"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "grób.grave",
     "kind": "word",
     "target": "grób",
     "base": ["grave", "tomb"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["town"]
   },
   {
     "id": "złodziej.thief",
@@ -7270,28 +7579,32 @@
     "kind": "word",
     "target": "internet",
     "base": ["internet"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work","free-time"]
   },
   {
     "id": "szczur.rat",
     "kind": "word",
     "target": "szczur",
     "base": ["rat"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "kurtka.jacket",
     "kind": "word",
     "target": "kurtka",
     "base": ["jacket"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "deser.dessert",
     "kind": "word",
     "target": "deser",
     "base": ["dessert"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "menu.menu",
@@ -7299,21 +7612,24 @@
     "target": "menu",
     "base": ["menu"],
     "tier": 3,
-    "everyday": true
+    "everyday": true,
+    "topics": ["food"]
   },
   {
     "id": "jaskinia.cave",
     "kind": "word",
     "target": "jaskinia",
     "base": ["cave"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "sukienka.dress",
     "kind": "word",
     "target": "sukienka",
     "base": ["dress"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "angielski.english",
@@ -7321,7 +7637,8 @@
     "target": "angielski",
     "targetAlt": ["angielska"],
     "base": ["English"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "dziura.hole",
@@ -7336,28 +7653,32 @@
     "target": "łyżka",
     "base": ["spoon"],
     "tier": 3,
-    "everyday": true
+    "everyday": true,
+    "topics": ["food"]
   },
   {
     "id": "talerz.plate",
     "kind": "word",
     "target": "talerz",
     "base": ["plate"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "masło.butter",
     "kind": "word",
     "target": "masło",
     "base": ["butter"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "sól.salt",
     "kind": "word",
     "target": "sól",
     "base": ["salt"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "myć.to-wash",
@@ -7365,7 +7686,8 @@
     "target": "myć",
     "targetAlt": ["umyć"],
     "base": ["to wash"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "widelec.fork",
@@ -7373,21 +7695,24 @@
     "target": "widelec",
     "base": ["fork"],
     "tier": 3,
-    "everyday": true
+    "everyday": true,
+    "topics": ["food"]
   },
   {
     "id": "szklanka.glass-for-drinking",
     "kind": "word",
     "target": "szklanka",
     "base": ["glass (for drinking)"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "walizka.suitcase",
     "kind": "word",
     "target": "walizka",
     "base": ["suitcase"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "paszport.passport",
@@ -7395,7 +7720,8 @@
     "target": "paszport",
     "base": ["passport"],
     "tier": 3,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel"]
   },
   {
     "id": "przystanek.stop-bus-or-tram",
@@ -7403,7 +7729,8 @@
     "target": "przystanek",
     "base": ["stop (bus or tram)", "bus stop"],
     "tier": 3,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel","town"]
   },
   {
     "id": "rachunek.bill-to-pay",
@@ -7411,7 +7738,8 @@
     "target": "rachunek",
     "base": ["bill (to pay)"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "apteka.pharmacy",
@@ -7419,7 +7747,8 @@
     "target": "apteka",
     "base": ["pharmacy", "chemist's"],
     "tier": 3,
-    "everyday": true
+    "everyday": true,
+    "topics": ["body","town"]
   },
   {
     "id": "sprzątać.to-tidy-up",
@@ -7427,7 +7756,8 @@
     "target": "sprzątać",
     "targetAlt": ["posprzątać"],
     "base": ["to tidy up", "to clean"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "gubić.to-lose-an-item",
@@ -7450,28 +7780,32 @@
     "kind": "word",
     "target": "cebula",
     "base": ["onion"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "kubek.mug",
     "kind": "word",
     "target": "kubek",
     "base": ["mug"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "poduszka.pillow",
     "kind": "word",
     "target": "poduszka",
     "base": ["pillow"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "koc.blanket",
     "kind": "word",
     "target": "koc",
     "base": ["blanket"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "ręcznik.towel",
@@ -7479,28 +7813,32 @@
     "target": "ręcznik",
     "base": ["towel"],
     "tier": 3,
-    "everyday": true
+    "everyday": true,
+    "topics": ["home"]
   },
   {
     "id": "mydło.soap",
     "kind": "word",
     "target": "mydło",
     "base": ["soap"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "gorączka.fever",
     "kind": "word",
     "target": "gorączka",
     "base": ["fever"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "kaszel.cough",
     "kind": "word",
     "target": "kaszel",
     "base": ["cough"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "zmywać.to-wash-up",
@@ -7508,7 +7846,8 @@
     "target": "zmywać",
     "targetAlt": ["pozmywać", "zmyć"],
     "base": ["to wash up", "to wash the dishes"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "kroić.to-cut-with-a-knife",
@@ -7516,7 +7855,8 @@
     "target": "kroić",
     "targetAlt": ["pokroić"],
     "base": ["to cut (with a knife)", "to slice"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "przegrywać.to-lose-a-game",
@@ -7532,7 +7872,8 @@
     "target": "winda",
     "base": ["lift", "elevator"],
     "tier": 3,
-    "everyday": true
+    "everyday": true,
+    "topics": ["home"]
   },
   {
     "id": "ładowarka.charger",
@@ -7554,7 +7895,8 @@
     "target": "przymierzać",
     "targetAlt": ["przymierzyć"],
     "base": ["to try on"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "gotówka.cash",
@@ -7562,7 +7904,8 @@
     "target": "gotówka",
     "base": ["cash"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "paragon.receipt",
@@ -7570,7 +7913,8 @@
     "target": "paragon",
     "base": ["receipt"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "zniżka.discount",
@@ -7578,7 +7922,8 @@
     "target": "zniżka",
     "base": ["discount"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "wejście.entrance",
@@ -7586,7 +7931,8 @@
     "target": "wejście",
     "base": ["entrance"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel"]
   },
   {
     "id": "supermarket.supermarket",
@@ -7594,35 +7940,40 @@
     "target": "supermarket",
     "base": ["supermarket"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["town","shopping"]
   },
   {
     "id": "lodówka.fridge",
     "kind": "word",
     "target": "lodówka",
     "base": ["fridge", "refrigerator"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "chmura.cloud",
     "kind": "word",
     "target": "chmura",
     "base": ["cloud"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "szafa.wardrobe",
     "kind": "word",
     "target": "szafa",
     "base": ["wardrobe", "closet"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "półka.shelf",
     "kind": "word",
     "target": "półka",
     "base": ["shelf"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "parasol.umbrella",
@@ -7643,35 +7994,40 @@
     "kind": "word",
     "target": "pralka",
     "base": ["washing machine"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "piekarnik.oven",
     "kind": "word",
     "target": "piekarnik",
     "base": ["oven"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "czajnik.kettle",
     "kind": "word",
     "target": "czajnik",
     "base": ["kettle"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "dywan.carpet",
     "kind": "word",
     "target": "dywan",
     "base": ["carpet", "rug"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "mgła.fog",
     "kind": "word",
     "target": "mgła",
     "base": ["fog"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "pojutrze.the-day-after-tomorrow",
@@ -7692,7 +8048,8 @@
     "kind": "word",
     "target": "pakować",
     "base": ["to pack (a bag)", "to pack"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["travel"]
   },
   {
     "id": "narzekać.to-complain",
@@ -7721,56 +8078,64 @@
     "kind": "word",
     "target": "zasłona",
     "base": ["curtain"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "patelnia.frying-pan",
     "kind": "word",
     "target": "patelnia",
     "base": ["frying pan"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "kołdra.duvet",
     "kind": "word",
     "target": "kołdra",
     "base": ["duvet", "quilt"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "szuflada.drawer",
     "kind": "word",
     "target": "szuflada",
     "base": ["drawer"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "wiadro.bucket",
     "kind": "word",
     "target": "wiadro",
     "base": ["bucket"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "kałuża.puddle",
     "kind": "word",
     "target": "kałuża",
     "base": ["puddle"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "upał.heatwave",
     "kind": "word",
     "target": "upał",
     "base": ["heatwave", "heat wave", "scorching heat"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "tęcza.rainbow",
     "kind": "word",
     "target": "tęcza",
     "base": ["rainbow"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "kwadrans.quarter-of-an-hour",
@@ -7784,28 +8149,32 @@
     "kind": "word",
     "target": "prasować",
     "base": ["to iron (clothes)", "to iron"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "odkurzać.to-vacuum",
     "kind": "word",
     "target": "odkurzać",
     "base": ["to vacuum", "to hoover"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "podlewać.to-water-plants",
     "kind": "word",
     "target": "podlewać",
     "base": ["to water (plants)", "to water"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "wieszać.to-hang-up",
     "kind": "word",
     "target": "wieszać",
     "base": ["to hang up (clothes)", "to hang up"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "wstydzić-się.to-be-ashamed",
@@ -7820,7 +8189,8 @@
     "target": "mrożony",
     "targetAlt": ["mrożona"],
     "base": ["iced", "frozen"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "miły.pleasant",
@@ -7836,7 +8206,8 @@
     "target": "jabłko",
     "base": ["apple"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["food"]
   },
   {
     "id": "złoty.zloty",
@@ -7844,7 +8215,8 @@
     "target": "złoty",
     "base": ["zloty"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "kilogram.kilogram",
@@ -7853,7 +8225,8 @@
     "targetAlt": ["kilo"],
     "base": ["kilogram", "kilo"],
     "tier": 3,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "drogi.expensive",
@@ -7861,7 +8234,8 @@
     "target": "drogi",
     "targetAlt": ["droga"],
     "base": ["expensive"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "tani.cheap",
@@ -7869,7 +8243,8 @@
     "target": "tani",
     "targetAlt": ["tania"],
     "base": ["cheap"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "banan.banana",
@@ -7877,7 +8252,8 @@
     "target": "banan",
     "base": ["banana"],
     "tier": 3,
-    "everyday": true
+    "everyday": true,
+    "topics": ["food"]
   },
   {
     "id": "pierogi.dumplings",
@@ -7885,14 +8261,16 @@
     "target": "pierogi",
     "base": ["dumplings", "pierogi"],
     "tier": 3,
-    "everyday": true
+    "everyday": true,
+    "topics": ["food"]
   },
   {
     "id": "żurek.sour-rye-soup",
     "kind": "word",
     "target": "żurek",
     "base": ["sour rye soup"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "podawać.to-serve",
@@ -7900,7 +8278,8 @@
     "target": "podawać",
     "targetAlt": ["podać"],
     "base": ["to serve", "to hand"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "kwaśny.sour",
@@ -7908,7 +8287,8 @@
     "target": "kwaśny",
     "targetAlt": ["kwaśna"],
     "base": ["sour"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "smaczny.tasty",
@@ -7916,13 +8296,15 @@
     "target": "smaczny",
     "targetAlt": ["smaczna"],
     "base": ["tasty"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "smacznego.enjoy-your-meal",
     "kind": "word",
     "target": "smacznego",
     "base": ["enjoy your meal"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   }
 ]

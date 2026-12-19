@@ -5,7 +5,8 @@
     "target": "el agua",
     "base": ["water"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["food"]
   },
   {
     "id": "la-verdad.truth",
@@ -19,7 +20,8 @@
     "kind": "word",
     "target": "la casa",
     "base": ["house", "home"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "el-tiempo.time",
@@ -33,7 +35,8 @@
     "kind": "word",
     "target": "el señor",
     "base": ["sir", "mister", "Mr", "gentleman", "Mr.", "lord"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "el-dios.god",
@@ -47,7 +50,8 @@
     "kind": "word",
     "target": "el hombre",
     "base": ["man"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "la-vida.life",
@@ -75,21 +79,24 @@
     "kind": "word",
     "target": "el trabajo",
     "base": ["work", "job", "labour", "labor"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "la-gente.people",
     "kind": "word",
     "target": "la gente",
     "base": ["people"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "el-padre.father",
     "kind": "word",
     "target": "el padre",
     "base": ["father"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "el-padre.priest",
@@ -104,7 +111,8 @@
     "target": "el dinero",
     "base": ["money"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "el-mundo.world",
@@ -125,7 +133,8 @@
     "kind": "word",
     "target": "la madre",
     "base": ["mother"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "el-lugar.place",
@@ -146,21 +155,24 @@
     "kind": "word",
     "target": "el hijo",
     "base": ["son"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "el-amigo.friend",
     "kind": "word",
     "target": "el amigo",
     "base": ["friend"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "la-mujer.woman",
     "kind": "word",
     "target": "la mujer",
     "base": ["woman", "wife"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "la-parte.part",
@@ -174,7 +186,8 @@
     "kind": "word",
     "target": "el nombre",
     "base": ["name", "first name"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "la-razón.reason",
@@ -223,7 +236,8 @@
     "kind": "word",
     "target": "la familia",
     "base": ["family"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "la-policía.police",
@@ -231,49 +245,56 @@
     "target": "la policía",
     "base": ["police", "police force"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["town"]
   },
   {
     "id": "el-policía.police-officer",
     "kind": "word",
     "target": "el policía",
     "base": ["police officer", "policeman", "officer", "cop"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["town"]
   },
   {
     "id": "el-hermano.brother",
     "kind": "word",
     "target": "el hermano",
     "base": ["brother"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "la-cabeza.head",
     "kind": "word",
     "target": "la cabeza",
     "base": ["head"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "la-persona.person",
     "kind": "word",
     "target": "la persona",
     "base": ["person"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "la-señora.lady",
     "kind": "word",
     "target": "la señora",
     "base": ["lady", "madam", "Mrs", "Mrs.", "ma'am", "madame"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "el-camino.road",
     "kind": "word",
     "target": "el camino",
     "base": ["road (a path, a way)", "path", "way", "route"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["travel","town"]
   },
   {
     "id": "la-ayuda.help",
@@ -294,7 +315,8 @@
     "kind": "word",
     "target": "la puerta",
     "base": ["door"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "la-semana.week",
@@ -315,7 +337,8 @@
     "kind": "word",
     "target": "el niño",
     "base": ["child", "boy", "kid", "little boy"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "la-suerte.luck",
@@ -329,14 +352,16 @@
     "kind": "word",
     "target": "la ciudad",
     "base": ["city"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["town"]
   },
   {
     "id": "la-hija.daughter",
     "kind": "word",
     "target": "la hija",
     "base": ["daughter"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "el-minuto.minute",
@@ -357,7 +382,8 @@
     "kind": "word",
     "target": "el corazón",
     "base": ["heart"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "el-miedo.fear",
@@ -371,28 +397,32 @@
     "kind": "word",
     "target": "el jefe",
     "base": ["boss", "chief"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "la-mano.hand",
     "kind": "word",
     "target": "la mano",
     "base": ["hand"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "el-ojo.eye",
     "kind": "word",
     "target": "el ojo",
     "base": ["eye"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "la-cara.face",
     "kind": "word",
     "target": "la cara",
     "base": ["face"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "el-equipo.team",
@@ -406,7 +436,8 @@
     "kind": "word",
     "target": "el doctor",
     "base": ["doctor", "Dr", "Dr.", "physician"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body","work"]
   },
   {
     "id": "el-coche.car",
@@ -414,21 +445,24 @@
     "target": "el coche",
     "targetAlt": ["el carro", "el auto"],
     "base": ["car", "automobile", "auto"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["travel"]
   },
   {
     "id": "la-clase.class",
     "kind": "word",
     "target": "la clase",
     "base": ["class", "lesson"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "la-tierra.earth",
     "kind": "word",
     "target": "la tierra",
     "base": ["earth", "land", "ground", "soil", "dirt"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "la-guerra.war",
@@ -442,21 +476,24 @@
     "kind": "word",
     "target": "la sangre",
     "base": ["blood"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "el-juego.game",
     "kind": "word",
     "target": "el juego",
     "base": ["game"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "el-cuerpo.body",
     "kind": "word",
     "target": "el cuerpo",
     "base": ["body"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "la-oportunidad.opportunity",
@@ -485,14 +522,16 @@
     "kind": "word",
     "target": "la fiesta",
     "base": ["party", "celebration"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "la-hermana.sister",
     "kind": "word",
     "target": "la hermana",
     "base": ["sister"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "el-número.number",
@@ -506,7 +545,8 @@
     "kind": "word",
     "target": "la escuela",
     "base": ["school"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "la-pregunta.question",
@@ -520,21 +560,24 @@
     "kind": "word",
     "target": "el bebé",
     "base": ["baby"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "la-comida.food",
     "kind": "word",
     "target": "la comida",
     "base": ["food", "meal"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "el-vino.wine",
     "kind": "word",
     "target": "el vino",
     "base": ["wine"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "el-arma.weapon",
@@ -555,14 +598,16 @@
     "kind": "word",
     "target": "la oficina",
     "base": ["office"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "la-cama.bed",
     "kind": "word",
     "target": "la cama",
     "base": ["bed"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "la-luz.light",
@@ -583,21 +628,24 @@
     "kind": "word",
     "target": "el pueblo",
     "base": ["town", "village", "people"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["town"]
   },
   {
     "id": "la-música.music",
     "kind": "word",
     "target": "la música",
     "base": ["music"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "el-país.country",
     "kind": "word",
     "target": "el país",
     "base": ["country"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["travel"]
   },
   {
     "id": "el-rey.king",
@@ -618,7 +666,8 @@
     "kind": "word",
     "target": "la niña",
     "base": ["girl (a child)", "child", "little girl", "kid"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "el-hospital.hospital",
@@ -626,7 +675,8 @@
     "target": "el hospital",
     "base": ["hospital"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["body","town"]
   },
   {
     "id": "el-fuego.fire",
@@ -640,14 +690,16 @@
     "kind": "word",
     "target": "la calle",
     "base": ["street"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["town"]
   },
   {
     "id": "el-libro.book",
     "kind": "word",
     "target": "el libro",
     "base": ["book"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "el-café.coffee",
@@ -655,28 +707,32 @@
     "target": "el café",
     "base": ["coffee", "café"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["food"]
   },
   {
     "id": "el-perro.dog",
     "kind": "word",
     "target": "el perro",
     "base": ["dog"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "el-cielo.sky",
     "kind": "word",
     "target": "el cielo",
     "base": ["sky", "heaven"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "el-viaje.trip",
     "kind": "word",
     "target": "el viaje",
     "base": ["trip", "journey", "voyage"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["travel"]
   },
   {
     "id": "el-cuarto.room",
@@ -684,7 +740,8 @@
     "target": "el cuarto",
     "targetAlt": ["la habitación"],
     "base": ["room", "bedroom"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "el-cuarto.quarter",
@@ -698,14 +755,16 @@
     "kind": "word",
     "target": "la película",
     "base": ["film", "movie"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "la-ropa.clothes",
     "kind": "word",
     "target": "la ropa",
     "base": ["clothes", "clothing"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["shopping"]
   },
   {
     "id": "la-noticia.news",
@@ -726,14 +785,16 @@
     "kind": "word",
     "target": "el médico",
     "base": ["doctor", "physician", "Dr", "Dr."],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "la-boca.mouth",
     "kind": "word",
     "target": "la boca",
     "base": ["mouth"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "el-error.mistake",
@@ -762,14 +823,16 @@
     "target": "el baño",
     "base": ["bathroom", "bath", "toilet", "restroom", "washroom", "loo"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["home"]
   },
   {
     "id": "la-novia.girlfriend",
     "kind": "word",
     "target": "la novia",
     "base": ["girlfriend", "bride", "fiancée"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "el-sueño.dream",
@@ -790,28 +853,32 @@
     "kind": "word",
     "target": "el dolor",
     "base": ["pain", "ache"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "el-pie.foot",
     "kind": "word",
     "target": "el pie",
     "base": ["foot"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "el-aire.air",
     "kind": "word",
     "target": "el aire",
     "base": ["air"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "el-campo.field",
     "kind": "word",
     "target": "el campo",
     "base": ["field", "countryside"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "el-hotel.hotel",
@@ -819,7 +886,8 @@
     "target": "el hotel",
     "base": ["hotel"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel"]
   },
   {
     "id": "la-foto.photo",
@@ -827,14 +895,16 @@
     "target": "la foto",
     "targetAlt": ["la fotografía"],
     "base": ["photo", "photograph", "picture"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "el-abogado.lawyer",
     "kind": "word",
     "target": "el abogado",
     "base": ["lawyer", "attorney", "solicitor"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "el-pelo.hair",
@@ -842,14 +912,16 @@
     "target": "el pelo",
     "targetAlt": ["el cabello"],
     "base": ["hair"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "la-cena.dinner",
     "kind": "word",
     "target": "la cena",
     "base": ["dinner", "supper"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "la-caja.box",
@@ -864,7 +936,8 @@
     "target": "la tienda",
     "base": ["shop", "store", "tent"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["town","shopping"]
   },
   {
     "id": "el-mes.month",
@@ -878,21 +951,24 @@
     "kind": "word",
     "target": "el sol",
     "base": ["sun"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "el-hambre.hunger",
     "kind": "word",
     "target": "el hambre",
     "base": ["hunger"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "la-mesa.table",
     "kind": "word",
     "target": "la mesa",
     "base": ["table"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "la-respuesta.answer",
@@ -914,70 +990,80 @@
     "target": "la carta",
     "base": ["menu"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["food"]
   },
   {
     "id": "el-novio.boyfriend",
     "kind": "word",
     "target": "el novio",
     "base": ["boyfriend", "groom", "fiancé", "bridegroom"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "el-barco.ship",
     "kind": "word",
     "target": "el barco",
     "base": ["ship", "boat", "vessel"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["travel"]
   },
   {
     "id": "el-profesor.teacher",
     "kind": "word",
     "target": "el profesor",
     "base": ["teacher", "professor", "lecturer"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "el-cumpleaños.birthday",
     "kind": "word",
     "target": "el cumpleaños",
     "base": ["birthday"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "la-canción.song",
     "kind": "word",
     "target": "la canción",
     "base": ["song"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "la-boda.wedding",
     "kind": "word",
     "target": "la boda",
     "base": ["wedding"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "la-abuela.grandmother",
     "kind": "word",
     "target": "la abuela",
     "base": ["grandmother", "grandma", "granny", "gran", "nan", "nana"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "el-regalo.gift",
     "kind": "word",
     "target": "el regalo",
     "base": ["gift", "present"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["shopping"]
   },
   {
     "id": "el-avión.plane",
     "kind": "word",
     "target": "el avión",
     "base": ["plane", "airplane", "aeroplane", "aircraft"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["travel"]
   },
   {
     "id": "el-tren.train",
@@ -985,7 +1071,8 @@
     "target": "el tren",
     "base": ["train"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel"]
   },
   {
     "id": "el-momento.moment",
@@ -999,28 +1086,32 @@
     "kind": "word",
     "target": "la mamá",
     "base": ["mom", "mum", "mommy", "mummy", "mama"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "el-papá.dad",
     "kind": "word",
     "target": "el papá",
     "base": ["dad", "daddy", "papa"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "la-chica.girl",
     "kind": "word",
     "target": "la chica",
     "base": ["girl (young woman)"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "el-chico.boy",
     "kind": "word",
     "target": "el chico",
     "base": ["boy", "guy", "kid", "lad"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "la-forma.way",
@@ -1055,7 +1146,8 @@
     "kind": "word",
     "target": "el tío",
     "base": ["uncle", "guy", "dude"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "la-realidad.reality",
@@ -1069,7 +1161,8 @@
     "kind": "word",
     "target": "la esposa",
     "base": ["wife"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "el-punto.point",
@@ -1090,14 +1183,16 @@
     "kind": "word",
     "target": "el capitán",
     "base": ["captain"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "el-dólar.dollar",
     "kind": "word",
     "target": "el dólar",
     "base": ["dollar"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["shopping"]
   },
   {
     "id": "la-seguridad.security",
@@ -1111,7 +1206,8 @@
     "kind": "word",
     "target": "el marido",
     "base": ["husband"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "el-asesino.murderer",
@@ -1153,7 +1249,8 @@
     "kind": "word",
     "target": "el negocio",
     "base": ["business"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "la-mitad.half",
@@ -1181,14 +1278,16 @@
     "kind": "word",
     "target": "la dirección",
     "base": ["address", "direction"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["town"]
   },
   {
     "id": "la-reunión.meeting",
     "kind": "word",
     "target": "la reunión",
     "base": ["meeting", "gathering"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "la-ley.law",
@@ -1202,14 +1301,16 @@
     "kind": "word",
     "target": "la universidad",
     "base": ["university", "college", "uni"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "la-cárcel.jail",
     "kind": "word",
     "target": "la cárcel",
     "base": ["jail", "prison"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["town"]
   },
   {
     "id": "el-silencio.silence",
@@ -1230,7 +1331,8 @@
     "kind": "word",
     "target": "la cámara",
     "base": ["camera"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "el-ejército.army",
@@ -1265,14 +1367,16 @@
     "kind": "word",
     "target": "el abuelo",
     "base": ["grandfather", "grandpa", "granddad", "grandad"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "la-salud.health",
     "kind": "word",
     "target": "la salud",
     "base": ["health"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "la-sorpresa.surprise",
@@ -1286,14 +1390,16 @@
     "kind": "word",
     "target": "la tía",
     "base": ["aunt", "auntie", "aunty"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "la-iglesia.church",
     "kind": "word",
     "target": "la iglesia",
     "base": ["church"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["town"]
   },
   {
     "id": "el-consejo.advice",
@@ -1502,14 +1608,16 @@
     "kind": "word",
     "target": "llegar",
     "base": ["to arrive", "to reach"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["travel"]
   },
   {
     "id": "trabajar.to-work",
     "kind": "word",
     "target": "trabajar",
     "base": ["to work (a job)"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "entrar.to-enter",
@@ -1544,7 +1652,8 @@
     "kind": "word",
     "target": "comer",
     "base": ["to eat"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "creer.to-believe",
@@ -1594,7 +1703,8 @@
     "kind": "word",
     "target": "dormir",
     "base": ["to sleep"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "ayudar.to-help",
@@ -1643,7 +1753,8 @@
     "kind": "word",
     "target": "jugar",
     "base": ["to play (a game, a sport)"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "perder.to-lose",
@@ -1706,7 +1817,8 @@
     "kind": "word",
     "target": "pagar",
     "base": ["to pay"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["shopping"]
   },
   {
     "id": "ocurrir.to-happen",
@@ -1720,7 +1832,8 @@
     "kind": "word",
     "target": "comprar",
     "base": ["to buy", "to purchase"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["shopping"]
   },
   {
     "id": "traer.to-bring",
@@ -2334,7 +2447,8 @@
     "target": "divertido",
     "targetAlt": ["divertida"],
     "base": ["fun", "funny", "amusing"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "propio.own",
@@ -2482,14 +2596,16 @@
     "kind": "word",
     "target": "el presidente",
     "base": ["president"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "el-agente.agent",
     "kind": "word",
     "target": "el agente",
     "base": ["agent", "officer"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "la-información.information",
@@ -2594,7 +2710,8 @@
     "kind": "word",
     "target": "la compañía",
     "base": ["company", "companionship", "firm"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "el-montón.pile",
@@ -2615,7 +2732,8 @@
     "kind": "word",
     "target": "el caballero",
     "base": ["gentleman", "knight"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "el-centro.centre",
@@ -2650,7 +2768,8 @@
     "kind": "word",
     "target": "el muchacho",
     "base": ["lad", "boy", "young man", "kid"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "el-programa.programme",
@@ -2692,7 +2811,8 @@
     "kind": "word",
     "target": "el detective",
     "base": ["detective"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "horrible.horrible",
@@ -2748,7 +2868,8 @@
     "kind": "word",
     "target": "la basura",
     "base": ["rubbish", "trash", "garbage", "junk"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "el-contacto.contact",
@@ -2762,7 +2883,8 @@
     "kind": "word",
     "target": "el matrimonio",
     "base": ["marriage", "matrimony", "married couple"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "la-locura.madness",
@@ -2790,7 +2912,8 @@
     "kind": "word",
     "target": "el director",
     "base": ["director", "head teacher", "headmaster", "principal", "manager"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "el-espacio.space",
@@ -2811,7 +2934,8 @@
     "kind": "word",
     "target": "el maestro",
     "base": ["master", "teacher"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "el-infierno.hell",
@@ -2881,7 +3005,8 @@
     "kind": "word",
     "target": "la señorita",
     "base": ["miss", "young lady"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "la-mente.mind",
@@ -2895,77 +3020,88 @@
     "kind": "word",
     "target": "el cerebro",
     "base": ["brain"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "la-cocina.kitchen",
     "kind": "word",
     "target": "la cocina",
     "base": ["kitchen"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "la-cocina.cooking",
     "kind": "word",
     "target": "la cocina",
     "base": ["cooking", "cuisine"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "el-vestido.dress",
     "kind": "word",
     "target": "el vestido",
     "base": ["dress", "gown", "frock"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "el-caballo.horse",
     "kind": "word",
     "target": "el caballo",
     "base": ["horse"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "la-carne.meat",
     "kind": "word",
     "target": "la carne",
     "base": ["meat", "flesh"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "el-mar.sea",
     "kind": "word",
     "target": "el mar",
     "base": ["sea"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "el-edificio.building",
     "kind": "word",
     "target": "el edificio",
     "base": ["building"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "la-luna.moon",
     "kind": "word",
     "target": "la luna",
     "base": ["moon"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "el-baile.dance",
     "kind": "word",
     "target": "el baile",
     "base": ["dance", "dancing"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "la-cerveza.beer",
     "kind": "word",
     "target": "la cerveza",
     "base": ["beer"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "la-reina.queen",
@@ -2984,7 +3120,8 @@
       "classmate",
       "colleague"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people","work"]
   },
   {
     "id": "el-banco.bank",
@@ -2992,7 +3129,8 @@
     "target": "el banco",
     "base": ["bank", "bench"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["town","shopping"]
   },
   {
     "id": "el-norte.north",
@@ -3007,7 +3145,8 @@
     "target": "el té",
     "base": ["tea"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["food"]
   },
   {
     "id": "la-llave.key",
@@ -3015,28 +3154,32 @@
     "target": "la llave",
     "base": ["key (for a lock)"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["home"]
   },
   {
     "id": "la-espalda.back",
     "kind": "word",
     "target": "la espalda",
     "base": ["back (body)"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "la-ventana.window",
     "kind": "word",
     "target": "la ventana",
     "base": ["window"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "la-radio.radio",
     "kind": "word",
     "target": "la radio",
     "base": ["radio"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "el-planeta.planet",
@@ -3051,21 +3194,24 @@
     "target": "la estación",
     "base": ["station", "season"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel"]
   },
   {
     "id": "la-estrella.star",
     "kind": "word",
     "target": "la estrella",
     "base": ["star"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "el-zapato.shoe",
     "kind": "word",
     "target": "el zapato",
     "base": ["shoe"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "el-color.color",
@@ -3080,14 +3226,16 @@
     "target": "la bolsa",
     "base": ["bag"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "el-arte.art",
     "kind": "word",
     "target": "el arte",
     "base": ["art"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "el-sur.south",
@@ -3102,14 +3250,16 @@
     "target": "el precio",
     "base": ["price"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "el-río.river",
     "kind": "word",
     "target": "el río",
     "base": ["river"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "la-máquina.machine",
@@ -3123,21 +3273,24 @@
     "kind": "word",
     "target": "el cuello",
     "base": ["neck"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "el-animal.animal",
     "kind": "word",
     "target": "el animal",
     "base": ["animal"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "el-verano.summer",
     "kind": "word",
     "target": "el verano",
     "base": ["summer", "summertime"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "la-mentira.lie",
@@ -3151,21 +3304,24 @@
     "kind": "word",
     "target": "la flor",
     "base": ["flower"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "la-isla.island",
     "kind": "word",
     "target": "la isla",
     "base": ["island"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "la-piel.skin",
     "kind": "word",
     "target": "la piel",
     "base": ["skin"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "el-enemigo.enemy",
@@ -3179,42 +3335,48 @@
     "kind": "word",
     "target": "el calor",
     "base": ["heat", "warmth"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "el-brazo.arm",
     "kind": "word",
     "target": "el brazo",
     "base": ["arm"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "el-bosque.forest",
     "kind": "word",
     "target": "el bosque",
     "base": ["forest", "woods"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "la-pierna.leg",
     "kind": "word",
     "target": "la pierna",
     "base": ["leg"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "el-cine.cinema",
     "kind": "word",
     "target": "el cine",
     "base": ["cinema", "movies", "movie theater", "movie theatre"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town","free-time"]
   },
   {
     "id": "el-soldado.soldier",
     "kind": "word",
     "target": "el soldado",
     "base": ["soldier"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "el-beso.kiss",
@@ -3229,7 +3391,8 @@
     "target": "el restaurante",
     "base": ["restaurant"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["food","town"]
   },
   {
     "id": "la-leche.milk",
@@ -3237,7 +3400,8 @@
     "target": "la leche",
     "base": ["milk"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["food"]
   },
   {
     "id": "el-anillo.ring",
@@ -3258,14 +3422,16 @@
     "kind": "word",
     "target": "el árbol",
     "base": ["tree"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "el-diente.tooth",
     "kind": "word",
     "target": "el diente",
     "base": ["tooth"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "el-ruido.noise",
@@ -3286,7 +3452,8 @@
     "kind": "word",
     "target": "el gato",
     "base": ["cat"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "el-sonido.sound",
@@ -3300,7 +3467,8 @@
     "kind": "word",
     "target": "la imagen",
     "base": ["image", "picture"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "el-pan.bread",
@@ -3308,14 +3476,16 @@
     "target": "el pan",
     "base": ["bread"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["food"]
   },
   {
     "id": "el-hielo.ice",
     "kind": "word",
     "target": "el hielo",
     "base": ["ice"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "la-televisión.television",
@@ -3323,28 +3493,32 @@
     "target": "la televisión",
     "targetAlt": ["la tele"],
     "base": ["television", "TV", "telly"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "la-pared.wall",
     "kind": "word",
     "target": "la pared",
     "base": ["wall"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "la-silla.chair",
     "kind": "word",
     "target": "la silla",
     "base": ["chair"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "la-enfermedad.illness",
     "kind": "word",
     "target": "la enfermedad",
     "base": ["illness", "disease", "sickness"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "el-príncipe.prince",
@@ -3358,7 +3532,8 @@
     "kind": "word",
     "target": "la playa",
     "base": ["beach"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature","free-time"]
   },
   {
     "id": "el-cuchillo.knife",
@@ -3372,7 +3547,8 @@
     "kind": "word",
     "target": "el parque",
     "base": ["park"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "la-botella.bottle",
@@ -3386,14 +3562,16 @@
     "kind": "word",
     "target": "el viento",
     "base": ["wind"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "el-puente.bridge",
     "kind": "word",
     "target": "el puente",
     "base": ["bridge"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "la-magia.magic",
@@ -3407,7 +3585,8 @@
     "kind": "word",
     "target": "la nariz",
     "base": ["nose"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "el-monstruo.monster",
@@ -3430,14 +3609,16 @@
     "targetAlt": ["el bus"],
     "base": ["bus"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel"]
   },
   {
     "id": "el-huevo.egg",
     "kind": "word",
     "target": "el huevo",
     "base": ["egg"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "el-viernes.friday",
@@ -3451,7 +3632,8 @@
     "kind": "word",
     "target": "el dedo",
     "base": ["finger", "toe"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "el-oeste.west",
@@ -3466,7 +3648,8 @@
     "target": "el mercado",
     "base": ["market", "marketplace"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["town","shopping"]
   },
   {
     "id": "el-cerdo.pig",
@@ -3474,14 +3657,16 @@
     "target": "el cerdo",
     "targetAlt": ["el puerco"],
     "base": ["pig"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "la-piedra.stone",
     "kind": "word",
     "target": "la piedra",
     "base": ["stone", "rock", "rock (stone)"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "el-ángel.angel",
@@ -3495,42 +3680,48 @@
     "kind": "word",
     "target": "el jardín",
     "base": ["garden", "yard"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "la-medicina.medicine",
     "kind": "word",
     "target": "la medicina",
     "base": ["medicine", "medication"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "el-rayo.lightning",
     "kind": "word",
     "target": "el rayo",
     "base": ["lightning", "ray"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "el-pollo.chicken",
     "kind": "word",
     "target": "el pollo",
     "base": ["chicken (as food)"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "el-almuerzo.lunch",
     "kind": "word",
     "target": "el almuerzo",
     "base": ["lunch"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "el-desayuno.breakfast",
     "kind": "word",
     "target": "el desayuno",
     "base": ["breakfast"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "el-domingo.sunday",
@@ -3544,42 +3735,48 @@
     "kind": "word",
     "target": "la montaña",
     "base": ["mountain"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "el-queso.cheese",
     "kind": "word",
     "target": "el queso",
     "base": ["cheese"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "la-lluvia.rain",
     "kind": "word",
     "target": "la lluvia",
     "base": ["rain"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "la-nieve.snow",
     "kind": "word",
     "target": "la nieve",
     "base": ["snow"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "el-invierno.winter",
     "kind": "word",
     "target": "el invierno",
     "base": ["winter"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "el-piso.floor",
     "kind": "word",
     "target": "el piso",
     "base": ["floor", "flat", "apartment", "storey", "story (floor)"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "la-duda.doubt",
@@ -3600,7 +3797,8 @@
     "kind": "word",
     "target": "el hogar",
     "base": ["home"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "la-salida.exit",
@@ -3608,7 +3806,8 @@
     "target": "la salida",
     "base": ["exit", "way out", "departure"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel"]
   },
   {
     "id": "la-esperanza.hope",
@@ -3629,14 +3828,16 @@
     "kind": "word",
     "target": "el vuelo",
     "base": ["flight"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["travel"]
   },
   {
     "id": "la-pareja.couple",
     "kind": "word",
     "target": "la pareja",
     "base": ["couple", "partner", "pair"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "la-tarjeta.card",
@@ -3644,35 +3845,40 @@
     "target": "la tarjeta",
     "base": ["card"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "las-vacaciones.holiday",
     "kind": "word",
     "target": "las vacaciones",
     "base": ["holiday", "holidays", "vacation", "vacations"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["travel","free-time"]
   },
   {
     "id": "el-camión.truck",
     "kind": "word",
     "target": "el camión",
     "base": ["truck", "lorry"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["travel"]
   },
   {
     "id": "el-asiento.seat",
     "kind": "word",
     "target": "el asiento",
     "base": ["seat"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["travel"]
   },
   {
     "id": "la-herida.wound",
     "kind": "word",
     "target": "la herida",
     "base": ["wound", "injury"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "el-fantasma.ghost",
@@ -3693,7 +3899,8 @@
     "kind": "word",
     "target": "el sombrero",
     "base": ["hat"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "el-pastel.cake",
@@ -3701,35 +3908,40 @@
     "target": "el pastel",
     "targetAlt": ["la tarta", "la torta"],
     "base": ["cake", "pie", "pastry"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "la-enfermera.nurse",
     "kind": "word",
     "target": "la enfermera",
     "base": ["nurse"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "la-carretera.road",
     "kind": "word",
     "target": "la carretera",
     "base": ["road (a highway)", "highway", "main road"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["travel","town"]
   },
   {
     "id": "el-periódico.newspaper",
     "kind": "word",
     "target": "el periódico",
     "base": ["newspaper"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "el-primo.cousin",
     "kind": "word",
     "target": "el primo",
     "base": ["cousin"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "el-ladrón.thief",
@@ -3743,7 +3955,8 @@
     "kind": "word",
     "target": "el examen",
     "base": ["exam", "test", "examination"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "el-sábado.saturday",
@@ -3758,35 +3971,40 @@
     "target": "el aeropuerto",
     "base": ["airport"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel"]
   },
   {
     "id": "el-techo.roof",
     "kind": "word",
     "target": "el techo",
     "base": ["roof", "ceiling"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "la-camisa.shirt",
     "kind": "word",
     "target": "la camisa",
     "base": ["shirt"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "la-tormenta.storm",
     "kind": "word",
     "target": "la tormenta",
     "base": ["storm"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "el-lago.lake",
     "kind": "word",
     "target": "el lago",
     "base": ["lake"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "el-lunes.monday",
@@ -3800,7 +4018,8 @@
     "kind": "word",
     "target": "el helado",
     "base": ["ice cream", "ice-cream", "icecream"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "el-mapa.map",
@@ -3808,56 +4027,64 @@
     "target": "el mapa",
     "base": ["map"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel"]
   },
   {
     "id": "el-plato.plate",
     "kind": "word",
     "target": "el plato",
     "base": ["plate", "dish"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "el-estómago.stomach",
     "kind": "word",
     "target": "el estómago",
     "base": ["stomach", "tummy"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "el-mono.monkey",
     "kind": "word",
     "target": "el mono",
     "base": ["monkey"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "el-bolsillo.pocket",
     "kind": "word",
     "target": "el bolsillo",
     "base": ["pocket"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "la-taza.cup",
     "kind": "word",
     "target": "la taza",
     "base": ["cup", "mug"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "la-chaqueta.jacket",
     "kind": "word",
     "target": "la chaqueta",
     "base": ["jacket"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "el-abrigo.coat",
     "kind": "word",
     "target": "el abrigo",
     "base": ["coat", "overcoat"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "la-sonrisa.smile",
@@ -3871,42 +4098,48 @@
     "kind": "word",
     "target": "el vaso",
     "base": ["glass (for drinking)"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "el-lobo.wolf",
     "kind": "word",
     "target": "el lobo",
     "base": ["wolf"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "el-espejo.mirror",
     "kind": "word",
     "target": "el espejo",
     "base": ["mirror"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "el-azúcar.sugar",
     "kind": "word",
     "target": "el azúcar",
     "base": ["sugar"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "la-sopa.soup",
     "kind": "word",
     "target": "la sopa",
     "base": ["soup"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "la-miel.honey",
     "kind": "word",
     "target": "la miel",
     "base": ["honey"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "la-piscina.swimming-pool",
@@ -3914,42 +4147,48 @@
     "target": "la piscina",
     "targetAlt": ["la alberca", "la pileta"],
     "base": ["swimming pool", "pool"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town","free-time"]
   },
   {
     "id": "el-oso.bear",
     "kind": "word",
     "target": "el oso",
     "base": ["bear"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "el-pez.fish",
     "kind": "word",
     "target": "el pez",
     "base": ["fish (alive)"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "la-rodilla.knee",
     "kind": "word",
     "target": "la rodilla",
     "base": ["knee"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "el-pájaro.bird",
     "kind": "word",
     "target": "el pájaro",
     "base": ["bird"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "la-ducha.shower",
     "kind": "word",
     "target": "la ducha",
     "base": ["shower"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "el-jueves.thursday",
@@ -3963,14 +4202,16 @@
     "kind": "word",
     "target": "la garganta",
     "base": ["throat"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "la-primavera.spring",
     "kind": "word",
     "target": "la primavera",
     "base": ["spring (season)", "springtime"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "el-martes.tuesday",
@@ -3984,7 +4225,8 @@
     "kind": "word",
     "target": "la biblioteca",
     "base": ["library"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "abrir.to-open",
@@ -4012,7 +4254,8 @@
     "kind": "word",
     "target": "beber",
     "base": ["to drink"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "salvar.to-save",
@@ -4033,7 +4276,8 @@
     "kind": "word",
     "target": "leer",
     "base": ["to read"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "escribir.to-write",
@@ -4054,14 +4298,16 @@
     "kind": "word",
     "target": "bailar",
     "base": ["to dance"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "aprender.to-learn",
     "kind": "word",
     "target": "aprender",
     "base": ["to learn"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "tocar.to-touch",
@@ -4148,7 +4394,8 @@
     "kind": "word",
     "target": "vender",
     "base": ["to sell"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "luchar.to-fight",
@@ -4197,7 +4444,8 @@
     "kind": "word",
     "target": "cantar",
     "base": ["to sing"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "permitir.to-allow",
@@ -4233,7 +4481,8 @@
     "target": "conducir",
     "targetAlt": ["manejar"],
     "base": ["to drive"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["travel"]
   },
   {
     "id": "aceptar.to-accept",
@@ -4304,7 +4553,8 @@
     "kind": "word",
     "target": "regresar",
     "base": ["to return (go back)", "to go back", "to come back"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["travel"]
   },
   {
     "id": "sacar.to-take-out",
@@ -4318,7 +4568,8 @@
     "kind": "word",
     "target": "cenar",
     "base": ["to have dinner", "to dine", "to have supper", "to eat dinner"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "existir.to-exist",
@@ -4346,7 +4597,8 @@
     "kind": "word",
     "target": "doler",
     "base": ["to hurt", "to ache"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "molestar.to-bother",
@@ -4382,7 +4634,8 @@
     "kind": "word",
     "target": "costar",
     "base": ["to cost"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "oler.to-smell",
@@ -4396,14 +4649,16 @@
     "kind": "word",
     "target": "descansar",
     "base": ["to rest"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "limpiar.to-clean",
     "kind": "word",
     "target": "limpiar",
     "base": ["to clean"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "explicar.to-explain",
@@ -4466,7 +4721,8 @@
     "kind": "word",
     "target": "respirar",
     "base": ["to breathe"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "odiar.to-hate",
@@ -4481,21 +4737,24 @@
     "target": "casar",
     "targetAlt": ["casarse"],
     "base": ["to marry", "to get married"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "estudiar.to-study",
     "kind": "word",
     "target": "estudiar",
     "base": ["to study"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "viajar.to-travel",
     "kind": "word",
     "target": "viajar",
     "base": ["to travel"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["travel"]
   },
   {
     "id": "inteligente.intelligent",
@@ -4541,7 +4800,8 @@
     "target": "enfermo",
     "targetAlt": ["enferma"],
     "base": ["sick", "ill", "unwell"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "ocupado.busy",
@@ -5024,7 +5284,8 @@
     "kind": "word",
     "target": "el cliente",
     "base": ["customer", "client"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work","shopping"]
   },
   {
     "id": "el-éxito.success",
@@ -5074,7 +5335,8 @@
     "target": "los pantalones",
     "targetAlt": ["el pantalón"],
     "base": ["trousers", "pants"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "la-conversación.conversation",
@@ -5096,14 +5358,16 @@
     "target": "el taxi",
     "base": ["taxi", "cab"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel"]
   },
   {
     "id": "la-naturaleza.nature",
     "kind": "word",
     "target": "la naturaleza",
     "base": ["nature"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "el-peso.weight",
@@ -5131,7 +5395,8 @@
     "kind": "word",
     "target": "el teatro",
     "base": ["theatre", "theater", "drama"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town","free-time"]
   },
   {
     "id": "el-agujero.hole",
@@ -5145,7 +5410,8 @@
     "kind": "word",
     "target": "el pecho",
     "base": ["chest", "breast", "bosom"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "el-premio.prize",
@@ -5159,7 +5425,8 @@
     "kind": "word",
     "target": "el fútbol",
     "base": ["football", "soccer"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "el-tamaño.size",
@@ -5173,14 +5440,16 @@
     "kind": "word",
     "target": "la esquina",
     "base": ["corner"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "el-chocolate.chocolate",
     "kind": "word",
     "target": "el chocolate",
     "base": ["chocolate"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "el-olor.smell",
@@ -5194,7 +5463,8 @@
     "kind": "word",
     "target": "la ciencia",
     "base": ["science"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "la-pintura.paint",
@@ -5208,14 +5478,16 @@
     "kind": "word",
     "target": "la tarea",
     "base": ["task", "homework", "job", "chore"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "el-estudiante.student",
     "kind": "word",
     "target": "el estudiante",
     "base": ["student"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "la-fecha.date-calendar",
@@ -5229,49 +5501,56 @@
     "kind": "word",
     "target": "el barrio",
     "base": ["neighbourhood", "neighborhood", "district", "area"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "la-granja.farm",
     "kind": "word",
     "target": "la granja",
     "base": ["farm"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "el-hueso.bone",
     "kind": "word",
     "target": "el hueso",
     "base": ["bone"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "la-planta.plant",
     "kind": "word",
     "target": "la planta",
     "base": ["plant (a living thing)", "floor", "storey", "story (floor)"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "la-página.page",
     "kind": "word",
     "target": "la página",
     "base": ["page"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "el-castillo.castle",
     "kind": "word",
     "target": "el castillo",
     "base": ["castle"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "la-madera.wood",
     "kind": "word",
     "target": "la madera",
     "base": ["wood", "timber"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "la-escalera.stairs",
@@ -5279,7 +5558,8 @@
     "target": "la escalera",
     "base": ["stairs", "staircase", "ladder", "steps"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["home"]
   },
   {
     "id": "la-sombra.shadow",
@@ -5293,7 +5573,8 @@
     "kind": "word",
     "target": "el sofá",
     "base": ["sofa", "couch", "settee"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "el-humo.smoke",
@@ -5335,14 +5616,16 @@
     "kind": "word",
     "target": "nacer",
     "base": ["to be born"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "el-vecino.neighbour",
     "kind": "word",
     "target": "el vecino",
     "base": ["neighbour", "neighbor"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "la-lágrima.tear",
@@ -5356,7 +5639,8 @@
     "kind": "word",
     "target": "la roca",
     "base": ["rock (stone)"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "la-hierba.grass",
@@ -5364,35 +5648,40 @@
     "target": "la hierba",
     "targetAlt": ["el pasto", "el césped"],
     "base": ["grass", "herb"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "la-fiebre.fever",
     "kind": "word",
     "target": "la fiebre",
     "base": ["fever"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "el-templo.temple",
     "kind": "word",
     "target": "el templo",
     "base": ["temple"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["town"]
   },
   {
     "id": "la-galleta.cookie",
     "kind": "word",
     "target": "la galleta",
     "base": ["cookie", "biscuit", "cracker"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "el-museo.museum",
     "kind": "word",
     "target": "el museo",
     "base": ["museum"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["town"]
   },
   {
     "id": "la-rueda.wheel",
@@ -5406,7 +5695,8 @@
     "kind": "word",
     "target": "la maleta",
     "base": ["suitcase"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "el-collar.necklace",
@@ -5420,14 +5710,16 @@
     "kind": "word",
     "target": "el hombro",
     "base": ["shoulder"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "la-serpiente.snake",
     "kind": "word",
     "target": "la serpiente",
     "base": ["snake", "serpent"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "la-bicicleta.bicycle",
@@ -5435,14 +5727,16 @@
     "target": "la bicicleta",
     "targetAlt": ["la bici"],
     "base": ["bicycle", "bike"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "el-aceite.oil",
     "kind": "word",
     "target": "el aceite",
     "base": ["oil"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "el-chiste.joke",
@@ -5457,14 +5751,16 @@
     "kind": "word",
     "target": "la vaca",
     "base": ["cow"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "la-manzana.apple",
     "kind": "word",
     "target": "la manzana",
     "base": ["apple"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "la-manzana.block",
@@ -5478,14 +5774,16 @@
     "kind": "word",
     "target": "la sed",
     "base": ["thirst"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "el-arroz.rice",
     "kind": "word",
     "target": "el arroz",
     "base": ["rice"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "la-bandera.flag",
@@ -5499,7 +5797,8 @@
     "kind": "word",
     "target": "la plaza",
     "base": ["square (town)", "plaza", "town square"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["town"]
   },
   {
     "id": "el-grito.scream",
@@ -5513,14 +5812,16 @@
     "kind": "word",
     "target": "el león",
     "base": ["lion"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "el-escritor.writer",
     "kind": "word",
     "target": "el escritor",
     "base": ["writer", "author"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "el-abrazo.hug",
@@ -5541,7 +5842,8 @@
     "kind": "word",
     "target": "la moneda",
     "base": ["coin", "currency"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "la-risa.laughter",
@@ -5562,7 +5864,8 @@
     "kind": "word",
     "target": "el cantante",
     "base": ["singer"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "el-billete.ticket",
@@ -5571,28 +5874,32 @@
     "targetAlt": ["el boleto"],
     "base": ["ticket (for travel)", "banknote", "bill", "note", "bank note"],
     "tier": 3,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel"]
   },
   {
     "id": "el-conejo.rabbit",
     "kind": "word",
     "target": "el conejo",
     "base": ["rabbit", "bunny"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "la-nube.cloud",
     "kind": "word",
     "target": "la nube",
     "base": ["cloud"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "la-naranja.orange",
     "kind": "word",
     "target": "la naranja",
     "base": ["orange"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "el-pasaporte.passport",
@@ -5600,7 +5907,8 @@
     "target": "el pasaporte",
     "base": ["passport"],
     "tier": 3,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel"]
   },
   {
     "id": "el-plástico.plastic",
@@ -5614,21 +5922,24 @@
     "kind": "word",
     "target": "la hoja",
     "base": ["leaf", "sheet"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "la-mantequilla.butter",
     "kind": "word",
     "target": "la mantequilla",
     "base": ["butter"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "la-ensalada.salad",
     "kind": "word",
     "target": "la ensalada",
     "base": ["salad"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "el-jugo.juice",
@@ -5636,14 +5947,16 @@
     "target": "el jugo",
     "targetAlt": ["el zumo"],
     "base": ["juice"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "la-cueva.cave",
     "kind": "word",
     "target": "la cueva",
     "base": ["cave", "cavern"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "el-camarero.waiter",
@@ -5651,35 +5964,40 @@
     "target": "el camarero",
     "targetAlt": ["el mesero"],
     "base": ["waiter", "server"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "el-deporte.sport",
     "kind": "word",
     "target": "el deporte",
     "base": ["sport"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "la-oreja.ear",
     "kind": "word",
     "target": "la oreja",
     "base": ["ear"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "el-tigre.tiger",
     "kind": "word",
     "target": "el tigre",
     "base": ["tiger"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "el-juguete.toy",
     "kind": "word",
     "target": "el juguete",
     "base": ["toy"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "la-vela.candle",
@@ -5700,7 +6018,8 @@
     "kind": "word",
     "target": "la gallina",
     "base": ["hen", "chicken"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "el-idioma.language",
@@ -5715,14 +6034,16 @@
     "kind": "word",
     "target": "la fruta",
     "base": ["fruit"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "el-dibujo.drawing",
     "kind": "word",
     "target": "el dibujo",
     "base": ["drawing", "sketch"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "el-ratón.mouse",
@@ -5736,28 +6057,32 @@
     "kind": "word",
     "target": "el pato",
     "base": ["duck (bird)"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "la-selva.jungle",
     "kind": "word",
     "target": "la selva",
     "base": ["jungle", "rainforest"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "la-raíz.root",
     "kind": "word",
     "target": "la raíz",
     "base": ["root"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "el-otoño.autumn",
     "kind": "word",
     "target": "el otoño",
     "base": ["autumn", "fall"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "el-cuero.leather",
@@ -5778,7 +6103,8 @@
     "kind": "word",
     "target": "el tiburón",
     "base": ["shark"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "la-toalla.towel",
@@ -5786,7 +6112,8 @@
     "target": "la toalla",
     "base": ["towel"],
     "tier": 3,
-    "everyday": true
+    "everyday": true,
+    "topics": ["home"]
   },
   {
     "id": "el-vidrio.glass",
@@ -5801,21 +6128,24 @@
     "kind": "word",
     "target": "la araña",
     "base": ["spider"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "el-martillo.hammer",
     "kind": "word",
     "target": "el martillo",
     "base": ["hammer"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "la-ola.wave",
     "kind": "word",
     "target": "la ola",
     "base": ["wave (at sea)"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "la-seda.silk",
@@ -5829,56 +6159,64 @@
     "kind": "word",
     "target": "el globo",
     "base": ["balloon", "globe"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "la-almohada.pillow",
     "kind": "word",
     "target": "la almohada",
     "base": ["pillow"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "el-elefante.elephant",
     "kind": "word",
     "target": "el elefante",
     "base": ["elephant"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "la-lámpara.lamp",
     "kind": "word",
     "target": "la lámpara",
     "base": ["lamp"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "el-océano.ocean",
     "kind": "word",
     "target": "el océano",
     "base": ["ocean"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "la-deuda.debt",
     "kind": "word",
     "target": "la deuda",
     "base": ["debt"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "el-piano.piano",
     "kind": "word",
     "target": "el piano",
     "base": ["piano"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "la-gasolina.petrol",
     "kind": "word",
     "target": "la gasolina",
     "base": ["petrol", "gasoline", "gas"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "el-alquiler.rent",
@@ -5886,14 +6224,16 @@
     "target": "el alquiler",
     "targetAlt": ["la renta"],
     "base": ["rent", "rental"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "la-moto.motorbike",
     "kind": "word",
     "target": "la moto",
     "base": ["motorbike", "motorcycle"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "el-botón.button",
@@ -5907,7 +6247,8 @@
     "kind": "word",
     "target": "la bota",
     "base": ["boot"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "la-rata.rat",
@@ -5928,14 +6269,16 @@
     "kind": "word",
     "target": "el cinturón",
     "base": ["belt"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "el-apellido.surname",
     "kind": "word",
     "target": "el apellido",
     "base": ["surname", "last name", "family name"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "el-ascensor.lift",
@@ -5944,7 +6287,8 @@
     "targetAlt": ["el elevador"],
     "base": ["lift", "elevator"],
     "tier": 3,
-    "everyday": true
+    "everyday": true,
+    "topics": ["home"]
   },
   {
     "id": "el-ala.wing",
@@ -5972,14 +6316,16 @@
     "kind": "word",
     "target": "el gimnasio",
     "base": ["gym", "gymnasium"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["town","free-time"]
   },
   {
     "id": "el-garaje.garage",
     "kind": "word",
     "target": "el garaje",
     "base": ["garage"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "el-dragón.dragon",
@@ -5994,28 +6340,32 @@
     "target": "las gafas",
     "targetAlt": ["los lentes", "los anteojos"],
     "base": ["glasses", "spectacles", "eyeglasses", "specs"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "el-sobrino.nephew",
     "kind": "word",
     "target": "el sobrino",
     "base": ["nephew"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "la-guitarra.guitar",
     "kind": "word",
     "target": "la guitarra",
     "base": ["guitar"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "el-túnel.tunnel",
     "kind": "word",
     "target": "el túnel",
     "base": ["tunnel"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["town"]
   },
   {
     "id": "la-camiseta.t-shirt",
@@ -6023,70 +6373,80 @@
     "target": "la camiseta",
     "targetAlt": ["la playera", "la remera"],
     "base": ["T-shirt", "t shirt", "tshirt", "tee shirt", "tee-shirt", "tee"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "el-equipaje.luggage",
     "kind": "word",
     "target": "el equipaje",
     "base": ["luggage", "baggage"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "la-aldea.village",
     "kind": "word",
     "target": "la aldea",
     "base": ["village", "hamlet"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["town"]
   },
   {
     "id": "la-uña.fingernail",
     "kind": "word",
     "target": "la uña",
     "base": ["fingernail", "nail", "toenail"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "la-barba.beard",
     "kind": "word",
     "target": "la barba",
     "base": ["beard"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "el-guante.glove",
     "kind": "word",
     "target": "el guante",
     "base": ["glove"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "la-herramienta.tool",
     "kind": "word",
     "target": "la herramienta",
     "base": ["tool"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "la-corbata.tie",
     "kind": "word",
     "target": "la corbata",
     "base": ["tie (necktie)", "necktie"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "la-alfombra.carpet",
     "kind": "word",
     "target": "la alfombra",
     "base": ["carpet", "rug"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "el-postre.dessert",
     "kind": "word",
     "target": "el postre",
     "base": ["dessert", "pudding"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "el-tatuaje.tattoo",
@@ -6100,21 +6460,24 @@
     "kind": "word",
     "target": "el nieto",
     "base": ["grandson", "grandchild"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "el-horno.oven",
     "kind": "word",
     "target": "el horno",
     "base": ["oven"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "el-lápiz.pencil",
     "kind": "word",
     "target": "el lápiz",
     "base": ["pencil"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "el-toro.bull",
@@ -6128,7 +6491,8 @@
     "kind": "word",
     "target": "el pulmón",
     "base": ["lung"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "la-tristeza.sadness",
@@ -6149,7 +6513,8 @@
     "kind": "word",
     "target": "la hamburguesa",
     "base": ["hamburger", "burger"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "la-manta.blanket",
@@ -6157,21 +6522,24 @@
     "target": "la manta",
     "targetAlt": ["la cobija", "la frazada"],
     "base": ["blanket"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "el-calcetín.sock",
     "kind": "word",
     "target": "el calcetín",
     "base": ["sock"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "el-ajedrez.chess",
     "kind": "word",
     "target": "el ajedrez",
     "base": ["chess"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "la-mascota.pet",
@@ -6185,7 +6553,8 @@
     "kind": "word",
     "target": "enseñar",
     "base": ["to teach", "to show"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "crecer.to-grow",
@@ -6206,14 +6575,16 @@
     "kind": "word",
     "target": "cocinar",
     "base": ["to cook"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "nadar.to-swim",
     "kind": "word",
     "target": "nadar",
     "base": ["to swim"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "atacar.to-attack",
@@ -6298,7 +6669,8 @@
     "kind": "word",
     "target": "pescar",
     "base": ["to fish", "to go fishing"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "defender.to-defend",
@@ -6326,14 +6698,16 @@
     "kind": "word",
     "target": "lavar",
     "base": ["to wash"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "pintar.to-paint",
     "kind": "word",
     "target": "pintar",
     "base": ["to paint"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "admitir.to-admit",
@@ -6361,7 +6735,8 @@
     "kind": "word",
     "target": "disfrutar",
     "base": ["to enjoy"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "fingir.to-pretend",
@@ -6375,7 +6750,8 @@
     "kind": "word",
     "target": "almorzar",
     "base": ["to have lunch", "to eat lunch"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "lanzar.to-throw",
@@ -6396,21 +6772,24 @@
     "kind": "word",
     "target": "practicar",
     "base": ["to practise", "to practice"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "desayunar.to-have-breakfast",
     "kind": "word",
     "target": "desayunar",
     "base": ["to have breakfast", "to eat breakfast"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "gastar.to-spend",
     "kind": "word",
     "target": "gastar",
     "base": ["to spend"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "quemar.to-burn",
@@ -6439,7 +6818,8 @@
     "kind": "word",
     "target": "grabar",
     "base": ["to record"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "saludar.to-greet",
@@ -6478,7 +6858,8 @@
     "target": "barato",
     "targetAlt": ["barata"],
     "base": ["cheap", "inexpensive"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "alegre.cheerful",
@@ -6493,7 +6874,8 @@
     "target": "sano",
     "targetAlt": ["sana"],
     "base": ["healthy"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "amarillo.yellow",
@@ -6517,7 +6899,8 @@
     "target": "caro",
     "targetAlt": ["cara"],
     "base": ["expensive", "dear", "costly", "pricey"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "curioso.curious",
@@ -6533,7 +6916,8 @@
     "target": "extranjero",
     "targetAlt": ["extranjera"],
     "base": ["foreign", "foreigner"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "delicioso.delicious",
@@ -6541,7 +6925,8 @@
     "target": "delicioso",
     "targetAlt": ["deliciosa"],
     "base": ["delicious", "tasty", "yummy"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "afortunado.lucky",
@@ -6610,7 +6995,8 @@
     "target": "hambriento",
     "targetAlt": ["hambrienta"],
     "base": ["hungry"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "faltar.to-be-missing",
@@ -6638,7 +7024,8 @@
     "kind": "word",
     "target": "montar",
     "base": ["to ride", "to mount", "to set up", "to assemble"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "entregar.to-deliver",
@@ -6743,14 +7130,16 @@
     "kind": "word",
     "target": "contratar",
     "base": ["to hire (a person)", "to employ", "to contract"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "pasear.to-stroll",
     "kind": "word",
     "target": "pasear",
     "base": ["to stroll", "to walk", "to go for a walk"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "vencer.to-defeat",
@@ -6785,7 +7174,8 @@
     "kind": "word",
     "target": "invitar",
     "base": ["to invite", "to treat"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "vigilar.to-watch",
@@ -6799,7 +7189,8 @@
     "kind": "word",
     "target": "curar",
     "base": ["to cure", "to heal", "to treat"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "avisar.to-warn",
@@ -6813,7 +7204,8 @@
     "kind": "word",
     "target": "aterrizar",
     "base": ["to land"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "girar.to-turn",
@@ -6938,14 +7330,16 @@
     "kind": "word",
     "target": "el dormitorio",
     "base": ["bedroom", "dormitory"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "el-comedor.dining-room",
     "kind": "word",
     "target": "el comedor",
     "base": ["dining room", "canteen", "cafeteria", "dining hall"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "la-cabaña.cabin",
@@ -6966,21 +7360,24 @@
     "kind": "word",
     "target": "el nacimiento",
     "base": ["birth"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "la-infancia.childhood",
     "kind": "word",
     "target": "la infancia",
     "base": ["childhood", "infancy"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "el-ejercicio.exercise",
     "kind": "word",
     "target": "el ejercicio",
     "base": ["exercise", "workout"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "la-crema.cream",
@@ -7001,21 +7398,24 @@
     "kind": "word",
     "target": "la colina",
     "base": ["hill"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "el-nido.nest",
     "kind": "word",
     "target": "el nido",
     "base": ["nest"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "el-gusano.worm",
     "kind": "word",
     "target": "el gusano",
     "base": ["worm", "maggot"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "el-hada.fairy",
@@ -7043,7 +7443,8 @@
     "kind": "word",
     "target": "el circo",
     "base": ["circus"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "el-casco.helmet",
@@ -7057,49 +7458,56 @@
     "kind": "word",
     "target": "la receta",
     "base": ["recipe", "prescription"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "el-hígado.liver",
     "kind": "word",
     "target": "el hígado",
     "base": ["liver"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "el-cráneo.skull",
     "kind": "word",
     "target": "el cráneo",
     "base": ["skull"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "el-maíz.corn",
     "kind": "word",
     "target": "el maíz",
     "base": ["corn", "maize"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "el-cordero.lamb",
     "kind": "word",
     "target": "el cordero",
     "base": ["lamb"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "el-sándwich.sandwich",
     "kind": "word",
     "target": "el sándwich",
     "base": ["sandwich"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "la-siesta.nap",
     "kind": "word",
     "target": "la siesta",
     "base": ["nap", "siesta"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "el-susto.fright",
@@ -7120,7 +7528,8 @@
     "kind": "word",
     "target": "la ceniza",
     "base": ["ash", "ashes"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "la-gota.drop",
@@ -7148,14 +7557,16 @@
     "kind": "word",
     "target": "el timbre",
     "base": ["doorbell", "bell (doorbell)", "buzzer"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "la-pluma.feather",
     "kind": "word",
     "target": "la pluma",
     "base": ["feather", "pen"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "la-estatua.statue",
@@ -7169,49 +7580,56 @@
     "kind": "word",
     "target": "el poema",
     "base": ["poem"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "el-dentista.dentist",
     "kind": "word",
     "target": "el dentista",
     "base": ["dentist"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body","work"]
   },
   {
     "id": "el-bombero.firefighter",
     "kind": "word",
     "target": "el bombero",
     "base": ["firefighter", "fireman"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "el-periodista.journalist",
     "kind": "word",
     "target": "el periodista",
     "base": ["journalist", "reporter"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "el-ingeniero.engineer",
     "kind": "word",
     "target": "el ingeniero",
     "base": ["engineer"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "el-científico.scientist",
     "kind": "word",
     "target": "el científico",
     "base": ["scientist"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "la-invitación.invitation",
     "kind": "word",
     "target": "la invitación",
     "base": ["invitation"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "la-despedida.farewell",
@@ -7225,7 +7643,8 @@
     "kind": "word",
     "target": "el festival",
     "base": ["festival"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "el-maquillaje.make-up",
@@ -7246,7 +7665,8 @@
     "kind": "word",
     "target": "el tenis",
     "base": ["tennis"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "el-micrófono.microphone",
@@ -7261,7 +7681,8 @@
     "target": "el ordenador",
     "targetAlt": ["la computadora"],
     "base": ["computer"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "el-fin-de-semana.weekend",
@@ -7269,7 +7690,8 @@
     "target": "el fin de semana",
     "targetAlt": ["el finde"],
     "base": ["weekend"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "la-cuenta.bill",
@@ -7277,7 +7699,8 @@
     "target": "la cuenta",
     "base": ["bill (in a restaurant)", "check (in a restaurant)", "account"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "la-prueba.proof",
@@ -7319,7 +7742,8 @@
     "kind": "word",
     "target": "el pescado",
     "base": ["fish (as food)"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "el-sentido.sense",
@@ -7341,7 +7765,8 @@
     "kind": "word",
     "target": "el recuerdo",
     "base": ["souvenir", "keepsake", "memory (of a past event)"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["travel"]
   },
   {
     "id": "el-trato.deal",
@@ -7370,7 +7795,8 @@
     "target": "la nevera",
     "targetAlt": ["el refrigerador", "el frigorífico", "la heladera"],
     "base": ["fridge", "refrigerator"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "el-paraguas.umbrella",
@@ -7386,14 +7812,16 @@
     "targetAlt": ["la billetera"],
     "base": ["wallet", "billfold"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "la-sal.salt",
     "kind": "word",
     "target": "la sal",
     "base": ["salt"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "alquilar.to-rent",
@@ -7401,21 +7829,24 @@
     "target": "alquilar",
     "targetAlt": ["rentar", "arrendar"],
     "base": ["to rent", "to hire (a car, a bike)"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "ahorrar.to-save",
     "kind": "word",
     "target": "ahorrar",
     "base": ["to save (money, time)", "to save up"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "prestar.to-lend",
     "kind": "word",
     "target": "prestar",
     "base": ["to lend", "to loan"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "tímido.shy",
@@ -7430,21 +7861,24 @@
     "kind": "word",
     "target": "la fábrica",
     "base": ["factory", "plant (a factory)"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town","work"]
   },
   {
     "id": "la-librería.bookshop",
     "kind": "word",
     "target": "la librería",
     "base": ["bookshop", "bookstore"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["town","shopping"]
   },
   {
     "id": "la-carpeta.folder",
     "kind": "word",
     "target": "la carpeta",
     "base": ["folder"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "el-resfriado.cold",
@@ -7452,14 +7886,16 @@
     "target": "el resfriado",
     "targetAlt": ["el catarro", "el resfrío"],
     "base": ["cold (illness)", "head cold"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "el-jabón.soap",
     "kind": "word",
     "target": "el jabón",
     "base": ["soap"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "el-tenedor.fork",
@@ -7467,7 +7903,8 @@
     "target": "el tenedor",
     "base": ["fork (for eating)"],
     "tier": 3,
-    "everyday": true
+    "everyday": true,
+    "topics": ["food"]
   },
   {
     "id": "la-verdura.vegetable",
@@ -7475,7 +7912,8 @@
     "target": "la verdura",
     "targetAlt": ["las verduras", "el vegetal"],
     "base": ["vegetable", "vegetables", "greens"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "sensible.sensitive",
@@ -7504,7 +7942,8 @@
     "base": [
       "size (of clothes)"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["shopping"]
   },
   {
     "id": "la-cola.queue",
@@ -7547,7 +7986,8 @@
     "base": [
       "drawer"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "la-estantería.bookcase",
@@ -7559,7 +7999,8 @@
       "shelves",
       "shelving unit"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "la-sartén.frying-pan",
@@ -7569,7 +8010,8 @@
       "frying pan",
       "pan (for frying)"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "la-olla.cooking-pot",
@@ -7579,7 +8021,8 @@
       "pot (for cooking)",
       "saucepan"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "la-escoba.broom",
@@ -7588,7 +8031,8 @@
     "base": [
       "broom"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "el-recibo.receipt",
@@ -7598,7 +8042,8 @@
       "receipt"
     ],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "la-tos.cough",
@@ -7607,7 +8052,8 @@
     "base": [
       "cough"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "aparcar.to-park",
@@ -7619,7 +8065,8 @@
     "base": [
       "to park"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["travel"]
   },
   {
     "id": "barrer.to-sweep",
@@ -7628,7 +8075,8 @@
     "base": [
       "to sweep"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "el-enchufe.socket",
@@ -7639,7 +8087,8 @@
       "plug socket",
       "plug (electrical)"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "la-bombilla.light-bulb",
@@ -7649,7 +8098,8 @@
       "light bulb",
       "bulb (light)"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "el-atasco.traffic-jam",
@@ -7661,7 +8111,8 @@
     "base": [
       "traffic jam"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel","town"]
   },
   {
     "id": "el-andén.platform",
@@ -7670,7 +8121,8 @@
     "base": [
       "platform (at a station)"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "el-probador.fitting-room",
@@ -7680,7 +8132,8 @@
       "fitting room",
       "changing room (in a shop)"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "la-cremallera.zip",
@@ -7690,7 +8143,8 @@
       "zip",
       "zipper"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "la-manga.sleeve",
@@ -7699,7 +8153,8 @@
     "base": [
       "sleeve"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "la-tirita.plaster",
@@ -7713,7 +8168,8 @@
       "sticking plaster",
       "band-aid"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "el-plazo.deadline",
@@ -7723,7 +8179,8 @@
       "deadline",
       "time limit"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "estornudar.to-sneeze",
@@ -7732,7 +8189,8 @@
     "base": [
       "to sneeze"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "resbalar.to-slip",
@@ -7781,7 +8239,8 @@
     "base": [
       "to iron"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "despistado.absent-minded",
@@ -7836,7 +8295,8 @@
     "base": [
       "tight (of clothes)"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "el-efectivo.cash",
@@ -7844,7 +8304,8 @@
     "target": "el efectivo",
     "base": ["cash"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "el-descuento.discount",
@@ -7852,7 +8313,8 @@
     "target": "el descuento",
     "base": ["discount"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "la-farmacia.pharmacy",
@@ -7860,7 +8322,8 @@
     "target": "la farmacia",
     "base": ["pharmacy", "chemist"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["town","shopping"]
   },
   {
     "id": "el-supermercado.supermarket",
@@ -7868,7 +8331,8 @@
     "target": "el supermercado",
     "base": ["supermarket"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["town","shopping"]
   },
   {
     "id": "la-cuchara.spoon",
@@ -7876,7 +8340,8 @@
     "target": "la cuchara",
     "base": ["spoon"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["food"]
   },
   {
     "id": "el-metro.underground",
@@ -7884,7 +8349,8 @@
     "target": "el metro",
     "base": ["underground (train)", "subway", "metro"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel"]
   },
   {
     "id": "la-parada.stop",
@@ -7892,7 +8358,8 @@
     "target": "la parada",
     "base": ["stop (for a bus or train)", "bus stop"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel"]
   },
   {
     "id": "el-plátano.banana",
@@ -7901,7 +8368,8 @@
     "targetAlt": ["la banana"],
     "base": ["banana", "plantain"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["food"]
   },
   {
     "id": "el-euro.euro",
@@ -7909,7 +8377,8 @@
     "target": "el euro",
     "base": ["euro"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "picante.spicy",
@@ -7917,7 +8386,8 @@
     "target": "picante",
     "base": ["spicy"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["food"]
   },
   {
     "id": "aquí.here",
@@ -7970,7 +8440,8 @@
     "kind": "word",
     "target": "perderse",
     "base": ["to get lost"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["travel"]
   },
   {
     "id": "enterarse.to-hear-about",
@@ -8058,91 +8529,104 @@
     "kind": "word",
     "target": "el microondas",
     "base": ["microwave"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "la-lavadora.washing-machine",
     "kind": "word",
     "target": "la lavadora",
     "base": ["washing machine"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "el-grifo.tap",
     "kind": "word",
     "target": "el grifo",
     "base": ["tap"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "el-fregadero.sink",
     "kind": "word",
     "target": "el fregadero",
     "base": ["sink"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "la-servilleta.napkin",
     "kind": "word",
     "target": "la servilleta",
     "base": ["napkin"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "el-pasillo.hallway",
     "kind": "word",
     "target": "el pasillo",
     "base": ["hallway"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "la-propina.tip",
     "kind": "word",
     "target": "la propina",
     "base": ["tip (money)"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "el-sueldo.salary",
     "kind": "word",
     "target": "el sueldo",
     "base": ["salary"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "la-rebaja.sale",
     "kind": "word",
     "target": "la rebaja",
     "base": ["sale (reduced prices)"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "la-pastilla.pill",
     "kind": "word",
     "target": "la pastilla",
     "base": ["pill"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "el-tobillo.ankle",
     "kind": "word",
     "target": "el tobillo",
     "base": ["ankle"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "la-muñeca.wrist",
     "kind": "word",
     "target": "la muñeca",
     "base": ["wrist"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "el-codo.elbow",
     "kind": "word",
     "target": "el codo",
     "base": ["elbow"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "adelgazar.to-lose-weight",
