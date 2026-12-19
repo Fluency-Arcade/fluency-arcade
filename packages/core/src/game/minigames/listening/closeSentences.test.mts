@@ -101,6 +101,28 @@ describe("closeSentenceChoices", () => {
       }
     });
 
+    it(`${pack.meta.id}: no option beyond the gap's own fillers gives itself away by sight: its first letter's case and its elision are the right one's`, () => {
+      const elidedBeforeSpace = (text: string) => /['’] /u.test(text);
+
+      for (const gap of gaps) {
+        const right = fullSentence(gap);
+        const own = ownVariants(gap);
+        const options = closeSentenceChoices(pack, gap, seededRandom(gap.id));
+
+        for (const option of options.filter((o) => !own.includes(o))) {
+          assert.equal(
+            startsUpper(option),
+            startsUpper(right),
+            `${gap.id}: ${option}`,
+          );
+          assert.ok(
+            !elidedBeforeSpace(option) || elidedBeforeSpace(right),
+            `${gap.id}: ${option}`,
+          );
+        }
+      }
+    });
+
     it(`${pack.meta.id}: a gap's own wrong fillers come first, filled in`, () => {
       for (const gap of gaps) {
         const options = closeSentenceChoices(pack, gap, seededRandom(gap.id));
