@@ -1,3 +1,4 @@
+import { missedStudyIds } from "@fluency-arcade/core/features/study/studySets";
 import { type DuelState, missesOf } from "@fluency-arcade/core/game/duel";
 import { langText } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
@@ -6,18 +7,18 @@ import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
-import { PixelButton } from "@/components/ui/PixelButton";
 import { GameOverCoach } from "@/features/coach/GameOverCoach";
 import { coachRounds } from "@/features/duel/accountSaves";
 import { useAnnounce } from "@/lib/useAnnounce";
 import { colors, fonts } from "@/theme/theme";
 
+import { GameOverStart } from "./GameOverStart";
 import { ReviewList } from "./ReviewList";
 import { ScoreRow } from "./ScoreRow";
 
 /**
  * Game over, in the board's place: the score (with NEW BEST for an account
- * that beat its best, or a practice duel's PRACTICE), the pack's game-over phrase, START, the
+ * that beat its best, or a practice duel's PRACTICE), the pack's game-over phrase, START with STUDY MISSED under it, the
  * level check's `nudge` (an arcade game's), Stik's
  * tip, then every round lost as one list to review.
  */
@@ -62,10 +63,15 @@ export function GameOverPanel({
             style={styles.phrase}
           />
         )}
-        <PixelButton
-          label={t("start")}
-          onPress={onStart}
-          style={styles.start}
+        <GameOverStart
+          missed={{
+            itemIds: missedStudyIds(
+              pack,
+              misses.map((m) => m.round.itemId),
+            ),
+            from: state.minigame,
+          }}
+          onStart={onStart}
         />
       </View>
       {nudge}
@@ -94,6 +100,4 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   phrase: { fontSize: 18, color: colors.muted, textAlign: "center" },
-  // Not full-width: the button is as wide as its words need.
-  start: { alignSelf: "center", minHeight: 52, marginTop: 10 },
 });

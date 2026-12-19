@@ -305,19 +305,19 @@ for (const [kind, random] of [
       page.getByText(en.numbers.kinds[kind], { exact: true }),
     ).toBeVisible();
     await expect(boxes).toBeEditable();
-    // Spanish has no number spelling: heard only, never written while live.
-    await expect(
-      page.getByText(await lastSaid(page), { exact: true }),
-    ).toHaveCount(0);
+    // Spanish writes its prompts out in words, as said (#880); a sum said "siete más cinco" is shown "siete + cinco" (#964).
+    const written = page.getByText(
+      (await lastSaid(page)).replace(" más ", " + ").replace(" menos ", " − "),
+      { exact: true },
+    );
+
+    await expect(written).toBeVisible();
     await boxes.fill(await numberDigits(page));
     await boxes.press("Enter");
     await expect(band(page, en.numbers.right)).toBeVisible();
     await expect(page.getByText(en.numbers.paid)).toBeVisible();
-
-    if (kind === "sum") {
-      // Said "7 más 5", shown with the symbol once the round is over (#964).
-      await expect(page.getByText(/^\d+ [+−] \d+$/)).toBeVisible();
-    }
+    // Once the round is over the bubble still shows what was said.
+    await expect(written).toBeVisible();
 
     // No time or date is written 99:99, no sum makes 9999 and no price in euros costs it.
     await expect(boxes).toBeEditable();

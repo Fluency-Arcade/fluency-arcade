@@ -24,7 +24,7 @@ const NONE = {
   levelCheck: null,
   levelNudges: null,
   ownDifficulty: { wordbies: null, "typing-race": null, listening: null },
-  studyExercise: { due: null, new: null, scene: null },
+  studyExercise: { due: null, new: null, scene: null, missed: null },
 };
 
 describe("parseSettings", () => {
@@ -45,6 +45,7 @@ describe("parseSettings", () => {
         due: "flashcards",
         new: "flashcards",
         scene: "flashcards",
+        missed: "flashcards",
       },
     });
   });
@@ -65,6 +66,7 @@ describe("parseSettings", () => {
         due: "word-strike",
         new: "matching-pairs",
         scene: "multiple-choice",
+        missed: "matching-pairs",
       },
     };
 
@@ -148,9 +150,19 @@ describe("parseSettings", () => {
     assert.deepEqual(
       parseSettings({
         ...NONE,
-        studyExercise: { due: "gap-guard", new: "juggling", scene: null },
+        studyExercise: {
+          due: "gap-guard",
+          new: "juggling",
+          scene: null,
+          missed: "gap-guard",
+        },
       }).studyExercise,
-      { due: "flashcards", new: "flashcards", scene: "flashcards" },
+      {
+        due: "flashcards",
+        new: "flashcards",
+        scene: "flashcards",
+        missed: "flashcards",
+      },
     );
   });
 });

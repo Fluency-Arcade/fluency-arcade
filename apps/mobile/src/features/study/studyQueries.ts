@@ -45,12 +45,13 @@ export const studyShelfQuery = (packId: string) =>
     },
   });
 
-/** What a session is dealt from: its study set, direction and difficulty, and SCENE's scene. */
+/** What a session is dealt from: its study set, direction and difficulty, SCENE's scene and MISSED's items. */
 export type Deal = {
   set: StudySet;
   direction: Direction;
   difficulty: Difficulty;
   sceneId?: string;
+  missedIds?: readonly string[];
 };
 
 /**

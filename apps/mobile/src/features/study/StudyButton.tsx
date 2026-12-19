@@ -1,4 +1,5 @@
 import { playedExercise } from "@fluency-arcade/core/features/study/studyExercises";
+import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
 import { modeName } from "@fluency-arcade/core/game/modeName";
 import { type ComponentRef, useRef, useState } from "react";
 import { View } from "react-native";
@@ -12,11 +13,7 @@ import { colors } from "@/theme/theme";
 import { CARET_ROWS, EXERCISE_ROWS } from "./DeckArt";
 import { deckStyles as s } from "./deckStyles";
 import { type Anchor, ExerciseMenu } from "./ExerciseList";
-import {
-  APP_EXERCISES,
-  type AppExercise,
-  type AppStudySet,
-} from "./studyDrill";
+import { APP_EXERCISES, type AppExercise } from "./studyDrill";
 
 /**
  * A deck's STUDY with its exercise list beside it (boards Ex67CShelfPhone,
@@ -36,7 +33,7 @@ export function StudyButton({
   busy,
   onStudy,
 }: {
-  set: AppStudySet;
+  set: StudySet;
   words: number | null;
   lit: boolean;
   off: boolean;

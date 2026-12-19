@@ -6,7 +6,6 @@ import {
   STUDY_EXERCISES,
   type StudyExercise,
 } from "@fluency-arcade/core/features/study/studyExercises";
-import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
 import type { Direction } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 
@@ -20,15 +19,6 @@ export type AppExercise = Exclude<
 export const APP_EXERCISES = STUDY_EXERCISES.filter(
   (e): e is AppExercise => !isSentenceDrill(e),
 );
-
-/** The decks on the app's shelf: MISSED is the web's only (#925). */
-export const APP_STUDY_SETS = [
-  "due",
-  "new",
-  "scene",
-] as const satisfies readonly StudySet[];
-
-export type AppStudySet = (typeof APP_STUDY_SETS)[number];
 
 /**
  * Where STUDY goes for a drill (#883): its practice round on the play

@@ -83,7 +83,7 @@ export function DailyQuiz({
       >
         <Hud state={state} />
         {over ? (
-          <DailyDone state={state} load={load} onBack={onDone} />
+          <DailyDone state={state} pack={pack} load={load} onBack={onDone} />
         ) : (
           <>
             <PromptBoard

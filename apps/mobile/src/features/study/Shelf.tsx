@@ -1,3 +1,4 @@
+import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
 import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
@@ -10,18 +11,15 @@ import { useSettings } from "@/features/settings/SettingsProvider";
 import { colors, fonts } from "@/theme/theme";
 
 import { CHEVRON_ROWS } from "./DeckArt";
-import { DueDeck, NewDeck, SceneDeck } from "./Decks";
+import { DueDeck, LinkedDeck, type LinkedSet, NewDeck } from "./Decks";
 import { DirectionSwitch } from "./DirectionSwitch";
-import type { AppExercise, AppStudySet } from "./studyDrill";
+import type { AppExercise } from "./studyDrill";
 import { studyShelfQuery } from "./studyQueries";
-
-/** A story mode scene's deck, when study mode was opened from the scene: its name and how many words it deals. */
-export type LinkedScene = { id: string; name: string; words: number };
 
 /**
  * The deck shelf (board St58APhone): CHOOSE A DECK with the direction
- * switch and WORDBOOK, then DUE and NEW WORDS, and the scene's deck when
- * study mode was opened from one. While the shelf is read the decks stand
+ * switch and WORDBOOK, then DUE and NEW WORDS, and the linked deck when
+ * a link opened study mode on one (a scene's STUDY step, STUDY MISSED). While the shelf is read the decks stand
  * in their places with their names and STUDY, the counts waiting, so
  * nothing moves when they arrive; if they can't be read the bars go and
  * the error shows, and STUDY still deals. `busy` while a session is dealt or the
@@ -29,16 +27,16 @@ export type LinkedScene = { id: string; name: string; words: number };
  */
 export function Shelf({
   pack,
-  scene,
+  linked,
   busy,
   failed,
   onStudy,
 }: {
   pack: PackShell;
-  scene: LinkedScene | null;
+  linked: LinkedSet | null;
   busy: boolean;
   failed: boolean;
-  onStudy: (set: AppStudySet, exercise: AppExercise) => void;
+  onStudy: (set: StudySet, exercise: AppExercise) => void;
 }) {
   const t = useTranslations();
   const router = useRouter();
@@ -84,11 +82,11 @@ export function Shelf({
           busy={busy}
           onStudy={(exercise) => onStudy("new", exercise)}
         />
-        {scene && (
-          <SceneDeck
-            scene={scene}
+        {linked && (
+          <LinkedDeck
+            linked={linked}
             busy={busy}
-            onStudy={(exercise) => onStudy("scene", exercise)}
+            onStudy={(exercise) => onStudy(linked.set, exercise)}
           />
         )}
       </ScrollView>

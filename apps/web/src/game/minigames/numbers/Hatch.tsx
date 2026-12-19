@@ -80,7 +80,9 @@ export function Hatch({
           <TravellerSprite who={who} face={face} />
         </span>
       )}
-      <div className={styles.bubble}>
+      <div
+        className={`${styles.bubble} ${round.written ? styles.spelled : ""}`}
+      >
         {said ? (
           <LangSpan
             t={prompt}

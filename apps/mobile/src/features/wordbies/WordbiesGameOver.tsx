@@ -1,3 +1,5 @@
+import { WORDBIES_ID } from "@fluency-arcade/core/config/game";
+import { missedStudyIds } from "@fluency-arcade/core/features/study/studySets";
 import type { WordbiesState } from "@fluency-arcade/core/features/wordbies/wordbies";
 import { missesOf, padScore } from "@fluency-arcade/core/game/duel";
 import { langText } from "@fluency-arcade/core/game/types";
@@ -6,8 +8,8 @@ import { Image, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
-import { PixelButton } from "@/components/ui/PixelButton";
 import { Stik } from "@/features/coach/Stik";
+import { GameOverStart } from "@/features/duel/GameOverStart";
 import { ScoreRow } from "@/features/duel/ScoreRow";
 import { LevelNudge } from "@/features/level-check/LevelNudge";
 import { ART } from "@/lib/pixelSteps";
@@ -26,7 +28,7 @@ const MOB = 3;
 /**
  * A Wordbies run's game over (`Wd53AApp`): Stik wincing with Wordbies at
  * the door, then the solo game over with the wave reached, the pack's
- * phrase, START to play again, the level check's nudge, GOT THROUGH and
+ * phrase, START to play again with STUDY MISSED under it, the level check's nudge, GOT THROUGH and
  * KNOCKED OUT.
  */
 export function WordbiesGameOver({
@@ -40,6 +42,7 @@ export function WordbiesGameOver({
 }) {
   const t = useTranslations();
   const reduceMotion = useReduceMotion();
+  const misses = missesOf(state.rounds);
   const phrase = pack.feedback.gameOver;
   const score = t("wordbies.result", {
     score: padScore(state.score),
@@ -79,16 +82,21 @@ export function WordbiesGameOver({
               style={styles.phrase}
             />
           )}
-          <PixelButton
-            label={t("start")}
-            onPress={onStart}
-            style={styles.start}
+          <GameOverStart
+            missed={{
+              itemIds: missedStudyIds(
+                pack,
+                misses.map((m) => m.round.itemId),
+              ),
+              from: WORDBIES_ID,
+            }}
+            onStart={onStart}
           />
         </View>
         <LevelNudge
           game="wordbies"
           rounds={state.rounds.length}
-          right={state.rounds.length - missesOf(state.rounds).length}
+          right={state.rounds.length - misses.length}
         />
         {state.rounds.length > 0 && <WordbiesReview state={state} />}
       </ScrollView>
@@ -124,5 +132,4 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   phrase: { fontSize: 18, color: colors.muted, textAlign: "center" },
-  start: { alignSelf: "center", minHeight: 52, marginTop: 10 },
 });

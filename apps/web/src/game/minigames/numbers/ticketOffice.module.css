@@ -414,6 +414,14 @@
   max-width: calc(108 * var(--art));
 }
 
+/* A written round's bubble (#880) reaches as far as the scene's right edge,
+   less 4 art pixels, so its words fit, live or once the round is over; a
+   word too long for it is hyphenated. */
+.spelled {
+  max-width: calc(100cqw - 100 * var(--art));
+  hyphens: auto;
+}
+
 .say {
   --focus-shadow: 4px;
 
@@ -473,14 +481,13 @@ button.say:hover:not([aria-disabled="true"]) {
   white-space: normal;
 }
 
-/* The prompt written out over REPLAY (#878): one line, as wide as REPLAY and
-   SLOWER, so the bubble is the same height whatever it says and REPLAY and
-   the patience never move. */
+/* The prompt written out over REPLAY (#878), so REPLAY and the patience
+   never move: one line, at least as wide as REPLAY and SLOWER, widening the
+   bubble (#880) and wrapping upwards only past the scene's right edge. */
 .written {
   align-self: stretch;
   padding-block: calc(4px * var(--s));
   font-size: calc(18px * var(--s));
-  white-space: nowrap;
 }
 
 /* Only REPLAY under it has the tail. */
@@ -489,21 +496,16 @@ button.say:hover:not([aria-disabled="true"]) {
 }
 
 /* A scene too short for the line over REPLAY puts it beside SLOWER instead,
-   REPLAY and the patience still where they always are. */
+   as far as the scene's right edge, wrapping downwards over the platform
+   and out of the bubble's flow, so REPLAY and the patience still never move
+   and nothing rises past the scene's top (#880). */
 @container (height < 330px) {
-  .bubble:has(.written) {
-    display: grid;
-    grid-template-columns: auto auto;
-    align-items: start;
-    max-width: none;
-  }
-
   .written {
-    grid-area: 1 / 2;
-  }
-
-  .bubble:has(.written) .sayings {
-    grid-area: 1 / 1;
+    position: absolute;
+    top: 0;
+    left: calc(100% + 8px * var(--s));
+    width: max-content;
+    max-width: calc(100cqw - 100 * var(--art) - 100% - 8px * var(--s));
   }
 }
 
@@ -930,15 +932,36 @@ button.say:hover:not([aria-disabled="true"]) {
   }
 
   /* The narrow platform has no room for a long prompt on one line (#878):
-     it wraps onto two, the line kept two high whatever it says, so REPLAY
-     and the patience never move. */
-  .bubble:has(.written) {
-    max-width: calc(100cqw - 100 * var(--art));
-  }
-
+     it wraps within the bubble, at least two lines high, growing upwards,
+     so REPLAY and the patience never move. */
   .written {
     min-height: calc(2lh + 8px * var(--s) + 8px);
-    white-space: normal;
+  }
+
+  /* A tall phone's bigger art pixels leave the bubble narrow: a written
+     round's words shrink with it, so the longest still fits (#880). */
+  .spelled .words {
+    font-size: min(
+      calc(18px * var(--s)),
+      calc((100cqw - 100 * var(--art)) / 8)
+    );
+  }
+
+  /* A short phone scene has no room over SLOWER for the line (#880): a
+     written round's whole bubble, the line, SLOWER, REPLAY and the
+     patience, is drawn smaller there, so the longest line fits over SLOWER
+     inside the scene and covers nobody. It is the same size every round,
+     so REPLAY and the patience still never move. */
+  @container (height < 330px) {
+    .written {
+      position: static;
+      width: auto;
+      max-width: none;
+    }
+
+    .spelled {
+      --s: 0.5;
+    }
   }
 
   /* The platform is cropped at the right: SLOWER stacks over REPLAY. */

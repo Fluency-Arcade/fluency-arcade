@@ -1,10 +1,10 @@
+import type { MissedSet } from "@fluency-arcade/core/features/study/missedLink";
 import { type DuelState, missesOf } from "@fluency-arcade/core/game/duel";
 import { useTranslations } from "next-intl";
 
 import type { DailyLoad } from "@/features/daily/useDailyStatus";
 
 import { Button } from "../../components/ui/Button";
-import type { MissedSet } from "../study/missedLink";
 import { StudyMissedLink } from "../study/StudyMissedLink";
 import { DailyResult } from "./DailyResult";
 import { DailyReview } from "./DailyReview";
