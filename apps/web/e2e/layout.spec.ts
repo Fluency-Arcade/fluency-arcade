@@ -152,7 +152,11 @@ async function writtenPrompt(
   await page.getByRole("button", { name: en.start }).click();
   await expect(page.getByRole("textbox")).toBeEditable();
 
-  const line = page.getByText(await lastSaid(page), { exact: true });
+  // A sum is said in the pack's words but shown with + and − (#964).
+  const shown = (await lastSaid(page))
+    .replace(/ (plus|más) /, " + ")
+    .replace(/ (moins|menos) /, " − ");
+  const line = page.getByText(shown, { exact: true });
   const replay = await page
     .getByRole("button", { name: en.numbers.replayAria[kind] })
     .boundingBox();
@@ -210,7 +214,7 @@ const WRITTEN = [
     pack: "es-en",
     voice: "es-ES",
     // las cuatro y cincuenta y cuatro de la madrugada (#880)
-    longest: [0.1, 54.5 / 60, 4.5 / 24],
+    longest: { picks: [0.1, 54.5 / 60, 4.5 / 24], kind: "time" },
     // el diez de abril
     short: [0.3],
   },
@@ -218,8 +222,8 @@ const WRITTEN = [
     language: "French",
     pack: "fr-en",
     voice: "fr-FR",
-    // vingt et une heures cinquante et une (#988)
-    longest: [0.1, 51.5 / 60, 21.5 / 24],
+    // A HARD sum, quatre-vingt-dix-sept − quatre-vingt-dix-sept (#988)
+    longest: { picks: [0.6, 0.6, 0.965, 0.995], kind: "sum" },
     // le dix avril
     short: [0.3],
   },
@@ -240,7 +244,7 @@ for (const written of WRITTEN) {
     });
 
     const longest = (page: Page) =>
-      writtenPrompt(page, [...written.longest], "time");
+      writtenPrompt(page, [...written.longest.picks], written.longest.kind);
 
     const short = (page: Page) =>
       writtenPrompt(page, [...written.short], "date");
