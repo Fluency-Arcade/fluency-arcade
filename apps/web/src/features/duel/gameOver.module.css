@@ -195,6 +195,27 @@
   letter-spacing: 1px;
 }
 
+/* Phones and tablets held upright (the tablet portrait layout, globals.css):
+   one row is too narrow for GAME OVER, the score and START, so the header
+   stacks, centred (#1025). */
+@media (width < 600px), (width < 1200px) and (orientation: portrait) {
+  .header {
+    flex-direction: column;
+    gap: calc(8px * var(--s));
+    text-align: center;
+  }
+
+  .summary,
+  .score {
+    align-items: center;
+    justify-content: center;
+  }
+
+  .action {
+    margin: calc(4px * var(--s)) 0 0;
+  }
+}
+
 @media (width < 600px) {
   .panel {
     padding: 14px;
@@ -204,20 +225,8 @@
     gap: 16px;
   }
 
-  .header {
-    flex-direction: column;
-    gap: 8px;
-    text-align: center;
-  }
-
   .header .title {
     font-size: 34px;
-  }
-
-  .summary,
-  .score {
-    align-items: center;
-    justify-content: center;
   }
 
   .score {
@@ -226,10 +235,6 @@
 
   .phrase {
     font-size: 17px;
-  }
-
-  .action {
-    margin: 4px 0 0;
   }
 
   .start {
