@@ -40,7 +40,8 @@ async function staticShell(
     baseURL,
   } = guest.info().project.use;
   const context = await browser.newContext({
-    viewport,
+    // The page's own size, when a test narrows it.
+    viewport: page.viewportSize() ?? viewport,
     userAgent,
     deviceScaleFactor,
     isMobile,
@@ -265,9 +266,9 @@ signedIn(
 );
 
 signedIn(
-  "Word stats: the range switch and the charts don't move, with one game or two",
+  "Word stats: the range switch and the charts don't move, with one game or two, and at 320px with hundreds of answers",
   async ({ page, browser, signedIn: player }) => {
-    const [two, one] = [WORDS[30], WORDS[31]];
+    const [two, one, many] = [WORDS[30], WORDS[31], WORDS[32]];
 
     await seedHistory(player.id, [
       { daysAgo: 2, rounds: [right(two), right(one)] },
@@ -276,10 +277,20 @@ signedIn(
         minigameId: "matching-pairs",
         rounds: [{ ...right(two), promptKind: "matchToTarget" as const }],
       },
+      // "120 OF 120 RIGHT · LAST SEEN YESTERDAY" is wider than a 320px phone.
+      { daysAgo: 1, rounds: Array.from({ length: 120 }, () => right(many)) },
     ]);
 
-    for (const word of [two, one]) {
+    for (const [word, width] of [
+      [two, null],
+      [one, null],
+      [many, 320],
+    ] as const) {
       const url = `/wordbook/words/${encodeURIComponent(word.id)}`;
+
+      if (width) {
+        await page.setViewportSize({ width, height: 700 });
+      }
 
       await page.goto(url);
       await expect(
