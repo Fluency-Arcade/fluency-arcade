@@ -20,6 +20,7 @@ import { spellNumber as spellKorean } from "./ko-en/numberWords.ts";
 import plEnFeedback from "./pl-en/feedback.json" with { type: "json" };
 import plEnMatching from "./pl-en/matching.json" with { type: "json" };
 import plEnMeta from "./pl-en/meta.json" with { type: "json" };
+import { spellNumber as spellPolish } from "./pl-en/numberWords.ts";
 import type {
   GapPrompt,
   Item,
@@ -102,6 +103,7 @@ const PACKS: Record<string, PackEntry> = {
     },
     loadContent: async () => (await import("./pl-en/content.ts")).content,
     loadScenes: async () => (await import("./pl-en/story.ts")).story.scenes,
+    spellNumber: spellPolish,
   },
   "ja-en": {
     shell: {

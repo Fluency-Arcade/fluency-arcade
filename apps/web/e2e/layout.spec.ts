@@ -156,7 +156,7 @@ async function writtenPrompt(
   // A sum is said in the pack's words but shown with + and − (#964).
   const shown = (await lastSaid(page))
     .replace(/ (plus|más) /, " + ")
-    .replace(/ (moins|menos) /, " − ");
+    .replace(/ (moins|menos|minus) /, " − ");
   const line = page.getByText(shown, { exact: true });
   const replay = await page
     .getByRole("button", { name: en.numbers.replayAria[kind] })
@@ -228,6 +228,15 @@ const WRITTEN = [
     // le dix avril
     short: [0.3],
   },
+  {
+    language: "Polish",
+    pack: "pl-en",
+    voice: "pl-PL",
+    // A HARD sum, dziewięćdziesiąt dziewięć − dziewięćdziesiąt dziewięć (#989)
+    longest: { picks: [0.6, 0.6, 0.985, 0.995], kind: "sum" },
+    // dziesiąty kwietnia
+    short: [0.3],
+  },
 ] as const;
 
 for (const written of WRITTEN) {
@@ -288,12 +297,12 @@ for (const written of WRITTEN) {
   });
 }
 
-test.describe("Ticket office heard only, in Polish", () => {
+test.describe("Ticket office heard only, in Japanese", () => {
   test.beforeEach(async ({ context }) => {
     await context.addCookies([
-      { name: PACK_COOKIE, value: "pl-en", domain: "localhost", path: "/" },
+      { name: PACK_COOKIE, value: "ja-en", domain: "localhost", path: "/" },
     ]);
-    await context.addInitScript(fakeSpeech, "pl-PL");
+    await context.addInitScript(fakeSpeech, "ja-JP");
   });
 
   test("keeps what they said in the bubble over the traveller once the round is over", async ({
@@ -314,7 +323,7 @@ test.describe("Ticket office heard only, in Polish", () => {
       .getByRole("button", { name: en.numbers.replayAria.time })
       .boundingBox();
     const said = page
-      .locator('[lang^="pl"]')
+      .locator('[lang^="ja"]')
       .filter({ hasText: await lastSaid(page) });
 
     await box.fill("1111");
