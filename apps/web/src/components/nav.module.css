@@ -605,6 +605,12 @@
   container-type: inline-size;
 }
 
+/* STORY's room on the hub of a course without story mode (#1059): the
+   hub's fallback can't know the course, so every hub keeps four slots. */
+.cardSlot {
+  grid-row: span 4;
+}
+
 .card {
   --focus-shadow: calc(10px * var(--s));
 
@@ -770,10 +776,14 @@
   }
 
   /* Icon, name, chevron on the right. The name is centred in the row. */
+  .card,
+  .cardSlot {
+    grid-row: auto;
+  }
+
   .card {
     grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
     grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-row: auto;
     column-gap: calc(20px * var(--s));
 
     /* The name shrinks to fit the row (phone, below). */
