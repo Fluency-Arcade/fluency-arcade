@@ -19,6 +19,7 @@ import { IntlProvider } from "use-intl";
 import { authClient } from "@/features/account/authClient";
 import { SettingsProvider } from "@/features/settings/SettingsProvider";
 import { StoryStepsProvider } from "@/features/story/StoryStepsProvider";
+import { breadcrumbWithoutQuery } from "@/lib/breadcrumbWithoutQuery";
 import { envText } from "@/lib/envText";
 import { ReduceMotionProvider } from "@/lib/ReduceMotionProvider";
 import { colors } from "@/theme/theme";
@@ -34,11 +35,13 @@ import "@formatjs/intl-pluralrules/locale-data/en.js";
 // `apps/web/src/config/sentry.ts`): with no EXPO_PUBLIC_SENTRY_DSN (a
 // development build) Sentry is off and sends nothing. No tracing, replay,
 // feedback or logs. Of the player, only the account id (`Sentry.setUser` in
-// `Screens`): no default PII, so no IP address, and no typed answer.
+// `Screens`): no default PII, so no IP address, and no typed answer, and
+// requests' breadcrumbs keep no query string.
 Sentry.init({
   dsn: envText(process.env.EXPO_PUBLIC_SENTRY_DSN, ""),
   // eslint-disable-next-line @typescript-eslint/no-deprecated -- core deprecates it for `dataCollection`, which the React Native SDK's options leave out: this is still its switch.
   sendDefaultPii: false,
+  beforeBreadcrumb: breadcrumbWithoutQuery,
 });
 
 // The splash screen stays up until the fonts, the remembered settings and the stored session are in.
