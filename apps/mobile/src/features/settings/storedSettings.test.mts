@@ -29,6 +29,7 @@ const NONE = {
     listening: null,
     numbers: null,
   },
+  topic: { wordbies: null, "typing-race": null, listening: null },
   studyExercise: {
     due: null,
     new: null,
@@ -55,6 +56,7 @@ describe("parseSettings", () => {
       levelCheck: null,
       levelNudges: 0,
       ownDifficulty: {},
+      topic: { wordbies: "all", "typing-race": "all", listening: "all" },
       studyExercise: {
         due: "flashcards",
         new: "flashcards",
@@ -80,6 +82,7 @@ describe("parseSettings", () => {
       sound: "off",
       storyDifficulty: "hard",
       ownDifficulty: { wordbies: "easy", "typing-race": "hard" },
+      topic: { wordbies: "body", "typing-race": "food", listening: "all" },
       studyExercise: {
         due: "word-strike",
         new: "matching-pairs",
@@ -168,6 +171,16 @@ describe("parseSettings", () => {
         ownDifficulty: { ...NONE.ownDifficulty, listening: "brutal" },
       }).ownDifficulty,
       {},
+    );
+  });
+
+  it("plays ALL for a game's topic it doesn't know", () => {
+    assert.deepEqual(
+      parseSettings({
+        ...NONE,
+        topic: { wordbies: "dragons", "typing-race": "", listening: "travel" },
+      }).topic,
+      { wordbies: "all", "typing-race": "all", listening: "travel" },
     );
   });
 
