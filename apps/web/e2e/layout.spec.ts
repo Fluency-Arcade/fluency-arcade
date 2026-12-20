@@ -9,7 +9,7 @@ import { setChip } from "./fixtures/chips";
 import { gameOver, hearts } from "./fixtures/duel";
 import { fakeSpeech, PACK as PRACTICE_PACK } from "./fixtures/guest";
 import { lastSaid } from "./fixtures/heard";
-import { seedHistory, sixWays, WORDS } from "./fixtures/history";
+import { right, seedHistory, sixWays, WORDS } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
 import { choosePractice, seedPractice } from "./fixtures/practice";
 import { test as signedIn } from "./fixtures/signedIn";
@@ -807,6 +807,148 @@ signedIn(
     }, longest);
 
     expect(await scrollsSideways(page)).toBe(false);
+  },
+);
+
+// Four names (TOPIC, #1003) once overran the card between its 600px and 768px layouts.
+signedIn(
+  "the Progress page's BREAKDOWN switch stays inside its card at every layout",
+  async ({ page }) => {
+    await page.goto("/wordbook/progress");
+    const table = page.getByRole("region", {
+      name: en.progressPage.breakdown.name,
+    });
+    const name = table.getByRole("heading", {
+      name: en.progressPage.breakdown.name,
+    });
+    const nav = table.getByRole("navigation", {
+      name: en.progressPage.breakdown.switchLabel,
+    });
+
+    await expect(nav.getByRole("link")).toHaveCount(4);
+
+    for (const width of [390, 600, 768, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      const [card, head, box] = await Promise.all(
+        [table, name, nav].map((l) => l.boundingBox()),
+      );
+      // The card's content edge: as far in from its right as BREAKDOWN is from its left.
+      const edge =
+        (card?.x ?? NaN) * 2 + (card?.width ?? NaN) - (head?.x ?? NaN);
+
+      expect((box?.x ?? NaN) + (box?.width ?? NaN)).toBeLessThanOrEqual(
+        edge + 0.5,
+      );
+      expect(await scrollsSideways(page)).toBe(false);
+    }
+  },
+);
+
+/** Four words played over two months, in the history fixture's pack (not this file's), which the page then shows. */
+async function seedPlayed(page: Page, userId: string) {
+  await page.context().addCookies([
+    {
+      name: PACK_COOKIE,
+      value: PRACTICE_PACK,
+      domain: "localhost",
+      path: "/",
+    },
+  ]);
+  await seedHistory(
+    userId,
+    [60, 30, 10, 1].map((daysAgo) => ({
+      daysAgo,
+      rounds: WORDS.slice(0, 4).map((w) => right(w)),
+    })),
+  );
+}
+
+// Two-digit counts once wrapped a topic row's SOLID onto two lines between 768 and 1199px (#1003).
+signedIn(
+  "a topic row's SOLID stays on one line with the widest figure, at every layout",
+  async ({ page, signedIn: player }) => {
+    await seedPlayed(page, player.id);
+    await page.goto("/wordbook/progress?by=topic");
+    const solid = page
+      .getByRole("region", { name: en.progressPage.breakdown.name })
+      .getByLabel(/ words solid, /)
+      .first();
+
+    await expect(solid).toBeVisible();
+    // The widest a topic under 100 words can show.
+    await solid.evaluate((el) => {
+      el.textContent = "99 OF 99 · 100%";
+
+      if (el.nextElementSibling) {
+        el.nextElementSibling.textContent = "+99";
+      }
+    });
+
+    for (const width of [360, 390, 600, 768, 1024, 1199, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      const [value, figure] = await Promise.all([
+        solid.boundingBox(),
+        solid.locator("..").boundingBox(),
+      ]);
+
+      // The value and its week change on one line.
+      expect(figure?.height ?? Infinity).toBeLessThan(
+        1.5 * (value?.height ?? 0),
+      );
+      expect(await scrollsSideways(page)).toBe(false);
+    }
+  },
+);
+
+// The skeleton's rows were shorter than the loaded ones below 768px, so the table grew when it loaded (#1003).
+signedIn(
+  "the BREAKDOWN skeleton's rows are as tall as the loaded rows, at every layout",
+  async ({ page, signedIn: player }) => {
+    await seedPlayed(page, player.id);
+
+    for (const by of ["game", "topic"]) {
+      const url = `/wordbook/progress?by=${by}`;
+
+      await page.goto(url);
+      // The page's own streamed skeleton (the shell's), set beside the
+      // loaded table in its view's classes: the first row of each is played.
+      const html = await (await page.request.get(url)).text();
+
+      await page.evaluate((source) => {
+        const live = document.querySelector(
+          "main section[aria-labelledby=breakdown-name]",
+        );
+        const skeleton = new DOMParser()
+          .parseFromString(source, "text/html")
+          .querySelector("[inert] section[aria-labelledby=breakdown-name]");
+
+        if (live && skeleton) {
+          const copy = document.importNode(skeleton, true);
+          const holder = document.createElement("div");
+
+          copy.className = live.className;
+          holder.inert = true;
+          holder.dataset.skeleton = "";
+          holder.append(copy);
+          live.after(holder);
+        }
+      }, html);
+
+      const row = (scope: string) =>
+        page
+          .locator(`${scope} section[aria-labelledby=breakdown-name] li`)
+          .first();
+
+      for (const width of [390, 700, 768, 1280]) {
+        await page.setViewportSize({ width, height: 900 });
+        const [loaded, skeleton] = await Promise.all([
+          row("main").boundingBox(),
+          row("[data-skeleton]").boundingBox(),
+        ]);
+
+        expect(skeleton?.height).toBe(loaded?.height);
+      }
+    }
   },
 );
 

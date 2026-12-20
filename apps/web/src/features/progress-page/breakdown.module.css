@@ -1,14 +1,18 @@
 /*
  * The Progress page's breakdown table (round 53, option D, board
  * Pg53DTable): one white card under the charts, a row per game, difficulty
- * or prompt kind. A tablet and desktop give each figure and the small chart
- * a column under the heads; a phone puts the small chart on the name line
- * and the figures under it, each with its own label.
+ * prompt kind or topic. From 768px each figure and the small chart get a
+ * column under the heads, one grid the heads and every row share
+ * (subgrid), so a topic table's SOLID column takes its widest figure;
+ * narrower, the small chart sits on the name line and the figures under
+ * it, each with its own label.
  * Pixel rules: 4px borders, square corners, unblurred shadows, no motion.
- * Breakpoints from the layouts in globals.css.
+ * Breakpoints from the layouts in globals.css, but the columns wait for
+ * 768px: from 600 the name column had no room left.
  */
 
 .table {
+  --solid: 84px;
   --cols: minmax(0, 1fr) 84px 28px;
   --pad: 16px;
 
@@ -29,14 +33,18 @@
   padding: 16px var(--pad) 10px;
 }
 
+/* Up to four names, each as wide as it needs; a row too narrow for them wraps, each line filled. */
 .top > .switch {
+  display: flex;
   flex: 1 1 100%;
+  flex-wrap: wrap;
   background: var(--ink);
   border-color: var(--ink);
 }
 
-/* A phone fits all three names across the card. */
+/* A phone fits all four names across the card. */
 .top > .switch > a {
+  flex: 1 1 auto;
   padding: 0 4px;
 }
 
@@ -162,6 +170,22 @@
   grid-column: 1 / -1;
 }
 
+/*
+ * A topic row's SOLID (`31 OF 44 · 70% +3`) stays on one line whatever its
+ * numbers; from 768px its column is as wide as the widest figure, and never
+ * narrower than the widest a topic under 100 words can show
+ * (`99 OF 99 · 100% +99` at the 19px value size), so the skeleton's
+ * columns sit where the loaded ones do.
+ */
+.table.byTopic {
+  --solid: minmax(168px, max-content);
+}
+
+.byTopic .solid > .figure {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
 .notPlayed {
   grid-row: 2;
   grid-column: 1 / -1;
@@ -205,14 +229,18 @@
   white-space: nowrap;
 }
 
+/* A value while loading: a no-break space in the value's type gives it the value's line. */
 .cellBlock {
   width: 64px;
-  height: 36px;
 }
 
 .speedBlock {
-  width: 96px;
-  height: 21px;
+  width: 40px;
+}
+
+/* Takes the room of the change beside a value while loading, unseen. */
+.unseen {
+  visibility: hidden;
 }
 
 /* The small chart: on the name line on a phone. */
@@ -312,22 +340,50 @@
 
 /* ---------- Tablet and up: a column each ---------- */
 
-@media (width >= 600px) {
+/* A phone's topic row gives SOLID the whole line, RIGHT and SPEED the next. */
+@media (width < 768px) {
+  .byTopic .solid {
+    grid-column: 1 / -1;
+  }
+
+  .byTopic .right {
+    grid-row: 3;
+    grid-column: 1;
+  }
+
+  .byTopic .speed {
+    grid-row: 3;
+    grid-column: 2 / -1;
+  }
+}
+
+@media (width >= 768px) {
   .table {
-    --cols: minmax(0, 1fr) 84px 84px 92px 104px 28px;
+    --cols: minmax(0, 1fr) var(--solid) 84px 92px 104px 28px;
     --pad: 24px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: var(--cols);
+    column-gap: 10px;
+  }
+
+  .heads,
+  .rows,
+  .row,
+  .row > * {
+    grid-column: 1 / -1;
+  }
+
+  .rows,
+  .row {
+    display: grid;
+    grid-template-columns: subgrid;
   }
 
   .top {
     padding-top: 18px;
-  }
-
-  .top > .switch {
-    flex: 0 0 auto;
-  }
-
-  .top > .switch > a {
-    padding: 0 14px;
   }
 
   .caption {
@@ -336,7 +392,7 @@
 
   .heads {
     display: grid;
-    grid-template-columns: var(--cols);
+    grid-template-columns: subgrid;
     gap: 10px;
     align-items: end;
     padding: 10px var(--pad) 8px;
@@ -353,6 +409,7 @@
   }
 
   .head {
+    grid-template-columns: subgrid;
     gap: 10px;
     min-height: 64px;
   }
@@ -402,11 +459,6 @@
     font-size: 19px;
   }
 
-  .cellBlock,
-  .speedBlock {
-    height: 22px;
-  }
-
   .charts {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -414,9 +466,28 @@
 
 /* ---------- Desktop: wider columns, figures on one line ---------- */
 
+/* Four equal cells beside BREAKDOWN only once the card has room for them; narrower, the switch wraps under it as on a phone. */
+@media (width >= 768px) {
+  .top > .switch {
+    display: grid;
+    flex: 0 0 auto;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+  }
+
+  .top > .switch > a {
+    padding: 0 14px;
+  }
+}
+
 @media (width >= 1200px) {
   .table {
-    --cols: minmax(0, 1fr) 140px 140px 150px 160px 32px;
+    --solid: 140px;
+    --cols: minmax(0, 1fr) var(--solid) 140px 150px 160px 32px;
+  }
+
+  .grid {
+    column-gap: 14px;
   }
 
   .heads,
