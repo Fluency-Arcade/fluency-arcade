@@ -12,9 +12,14 @@
   background: var(--player);
 }
 
-/* On a phone the strip stays in the bar, beside the step and SKIP (board Lv59BPhone). */
+/*
+ * On a phone the strip stays in the bar, beside the step and SKIP (board
+ * Lv59BPhone). Two classes, so it wins over the bar's own phone rule for
+ * the strip whichever module loads first (the script lesson loads this one
+ * before the bar's).
+ */
 @container bar (width < 720px) {
-  .strip {
+  .bar .strip {
     grid-row: 1;
     grid-column: 2;
     justify-content: flex-start;

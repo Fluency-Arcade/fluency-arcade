@@ -529,3 +529,14 @@ export const LEVEL_CHECK = {
   nudgeUpShare: 0.9,
   nudgeDownShare: 0.4,
 } as const;
+
+/** The script lesson (#995, round 71 option D). */
+export const SCRIPT_LESSON = {
+  /** A group's drill rounds; each of its letters is asked at least once. */
+  drillRounds: 8,
+  /** A drill round's answers: the letter's sound and three wrong ones. */
+  answers: 4,
+  /** How long a right pick shows before the next round, and a wrong one (long enough to hear the letter said). */
+  rightBeatMs: 700,
+  wrongBeatMs: 1_500,
+} as const;

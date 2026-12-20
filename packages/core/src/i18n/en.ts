@@ -165,6 +165,30 @@ export const en = {
     /** The link to take the check again. */
     findMyLevel: "FIND MY LEVEL",
   },
+  /** The script lesson at `/read` (#995, round 71 option D), opened by NOT YET on the level check. */
+  script: {
+    pageTitle: "Learn to read",
+    group: "GROUP {n} OF {of}",
+    groupShort: "{n}/{of}",
+    skip: "SKIP",
+    /** The chart strip's name for screen readers. */
+    chart: "{done} of {total} letters learnt",
+    meet: "MEET {n} LETTERS",
+    meetLabel: "Letters to meet",
+    /** A letter tile's or the drilled letter's name: the letter and its sound. */
+    letter: "{letter}, {sound}",
+    sayLetter: "{letter}: hear it",
+    practise: "PRACTISE",
+    progress: "Round {n} of {of}",
+    sounds: "Sounds",
+    count: "{n} LETTERS",
+    again: "AGAIN",
+    play: "PLAY",
+    /** By the pack's script: the bar's strip and the end's heading. */
+    hangul: { title: "LEARN HANGUL", done: "HANGUL DONE" },
+    japanese: { title: "LEARN HIRAGANA", done: "HIRAGANA DONE" },
+    han: { title: "LEARN CHINESE", done: "CHINESE DONE" },
+  },
   /** A solo game over's offer to move the difficulty, in the games after a level check (board Lv59Adjust). */
   levelNudge: {
     upTitle: "TOO EASY?",

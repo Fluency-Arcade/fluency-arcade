@@ -396,3 +396,21 @@ export const madeUpSchema = z.array(text);
 export const wordNotesSchema = z.array(
   z.strictObject({ itemId: z.string(), note: z.string() }),
 );
+
+/**
+ * A pack's optional script lesson letters (`script.json`, #995): the chart in
+ * its order, each letter with its sound (the romanisation shown under it and
+ * picked in the drill), the syllable the voice says for it (a lone letter
+ * would be read out by its name) and its group, numbered from 1. The checks
+ * beyond shape are `scriptProblems` in `src/features/script/scriptLesson.ts`.
+ */
+export const scriptLettersSchema = z
+  .array(
+    z.strictObject({
+      letter: text,
+      sound: text,
+      say: text,
+      group: z.number().int().min(1),
+    }),
+  )
+  .min(1);

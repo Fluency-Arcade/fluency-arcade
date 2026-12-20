@@ -17,6 +17,7 @@ import type {
   packMetaSchema,
   phraseItemSchema,
   scenesSchema,
+  scriptLettersSchema,
   wordItemSchema,
   wordNotesSchema,
 } from "./schema.ts";
@@ -49,6 +50,9 @@ export type LanguagePack = z.infer<typeof languagePackSchema>;
 /** A story mode scene (#594) and one of its lines. */
 export type Scene = z.infer<typeof scenesSchema>[number];
 export type SceneLine = Scene["lines"][number];
+
+/** One letter of a pack's script lesson (#995). */
+export type ScriptLetter = z.infer<typeof scriptLettersSchema>[number];
 
 export type WordNote = z.infer<typeof wordNotesSchema>[number];
 
