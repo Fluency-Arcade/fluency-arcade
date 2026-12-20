@@ -14,7 +14,10 @@ import {
   wordbiesRecord,
 } from "@fluency-arcade/core/features/wordbies/wordbiesRecord";
 import type { DuelState } from "@fluency-arcade/core/game/duel";
-import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
+import {
+  keepsHistory,
+  type MinigameId,
+} from "@fluency-arcade/core/game/minigames/shared/ids";
 import {
   raceScore,
   type RaceState,
@@ -130,11 +133,13 @@ type GameSave = {
   score: number;
   readFirst: readonly string[];
   offerBest: boolean;
+  /** Null for a game that keeps no word history (Ticket office): only its best is sent. */
   record:
     | ReturnType<typeof duelRecordOf>
     | ReturnType<typeof raceRecord>
     | ReturnType<typeof storyRecordOf>
-    | ReturnType<typeof studyRecordOf>;
+    | ReturnType<typeof studyRecordOf>
+    | null;
 };
 
 /**
@@ -164,10 +169,12 @@ export async function saveGame(
       );
     }
 
-    await api("/api/duels", {
-      method: "POST",
-      body: JSON.stringify(game.record),
-    });
+    if (game.record) {
+      await api("/api/duels", {
+        method: "POST",
+        body: JSON.stringify(game.record),
+      });
+    }
 
     if (meta.daily) {
       await queryClient.invalidateQueries({
@@ -207,20 +214,39 @@ export async function saveGame(
   }
 }
 
-/** The account's finished or abandoned solo duel, sent as `saveGame` says. */
+/**
+ * The account's finished or abandoned solo duel, sent as `saveGame` says.
+ * Ticket office's number prompts aren't pack items: only its best is sent,
+ * as on the web.
+ */
 export const saveDuel = (
   queryClient: QueryClient,
   meta: DuelMeta,
   state: DuelState,
   endedAt: number,
-) =>
-  saveGame(queryClient, meta, {
-    ...duelSave(state),
-    startedAt: state.startedAt,
-    score: state.score,
-    // The id keeps a duel sent twice to one row.
-    record: duelRecordOf(randomUUID(), meta, state, endedAt),
-  });
+) => {
+  const save = duelSave(state);
+
+  return saveGame(
+    queryClient,
+    meta,
+    keepsHistory(meta.minigameId)
+      ? {
+          ...save,
+          startedAt: state.startedAt,
+          score: state.score,
+          // The id keeps a duel sent twice to one row.
+          record: duelRecordOf(randomUUID(), meta, state, endedAt),
+        }
+      : {
+          readFirst: [],
+          offerBest: save.offerBest,
+          startedAt: state.startedAt,
+          score: state.score,
+          record: null,
+        },
+  );
+};
 
 /** The account's finished or abandoned Typing race run, scored by its WPM. */
 export const saveRace = (

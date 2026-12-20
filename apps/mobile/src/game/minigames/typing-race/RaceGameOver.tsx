@@ -82,6 +82,7 @@ export function RaceGameOver({
       />
       <GameOverCoach
         game={{
+          minigame: "typing-race",
           startedAt: state.startedAt,
           rounds,
           newBest: state.newBest,

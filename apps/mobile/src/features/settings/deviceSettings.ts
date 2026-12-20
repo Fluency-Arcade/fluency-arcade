@@ -73,7 +73,12 @@ const NOTHING: StoredStrings = {
   storyDifficulty: null,
   levelCheck: null,
   levelNudges: null,
-  ownDifficulty: { wordbies: null, "typing-race": null, listening: null },
+  ownDifficulty: {
+    wordbies: null,
+    "typing-race": null,
+    listening: null,
+    numbers: null,
+  },
   studyExercise: {
     due: null,
     new: null,

@@ -4,6 +4,7 @@ import type { CoachGame } from "@/features/coach/GameOverCoach";
 
 /** A solo duel as Stik's game over tip reads it. */
 export const duelCoachGame = (state: DuelState): CoachGame => ({
+  minigame: state.minigame,
   startedAt: state.startedAt,
   rounds: state.rounds.map((r) => ({
     itemId: r.round.itemId,
