@@ -4,13 +4,16 @@
  * /api/packs/[packId]/study/deal`), each checked, with times back as dates.
  * Null for anything else.
  */
+import { DIFFICULTIES, DIRECTIONS } from "../../config/game.ts";
 import { type CardAnswer, RATINGS } from "../../game/fsrs/cardOf.ts";
+import type { Difficulty } from "../../game/types.ts";
 import type { StudyCard } from "./flashcards.ts";
 import {
-  type DeckWords,
   SENTENCE_DRILLS,
   type SentenceCounts,
+  type StudyDeck,
 } from "./studyExercises.ts";
+import { STUDY_DIRECTIONS, type StudyDirection } from "./studyOptions.ts";
 import type { DueDeck, StudyShelf } from "./studyShelf.ts";
 
 const isRecord = (v: unknown): v is Record<string, unknown> =>
@@ -47,15 +50,82 @@ function sentenceCountsFromJson(v: unknown): SentenceCounts | null {
   return counts;
 }
 
-/** A deck's word count and sentence-drill counts (TROUBLE WORDS, LEARNING, JUST MET, SOLID). */
-function deckWordsFromJson(v: unknown): DeckWords | null {
+/** What a deck's first cards are kept by: Flashcards and the word drills, and each sentence drill. */
+const FIRST_KEYS = ["words", ...SENTENCE_DRILLS] as const;
+
+/** A deck's first card for each exercise that deals one: only exercises it knows, each an id. */
+function firstFromJson(v: unknown): StudyDeck["first"] | null {
+  if (!isRecord(v)) {
+    return null;
+  }
+
+  const first: StudyDeck["first"] = {};
+
+  for (const [key, id] of Object.entries(v)) {
+    const exercise = FIRST_KEYS.find((k) => k === key);
+
+    if (!exercise || typeof id !== "string") {
+      return null;
+    }
+
+    first[exercise] = id;
+  }
+
+  return first;
+}
+
+/** A deck's word count, sentence-drill counts and first cards (TROUBLE WORDS, LEARNING, JUST MET, SOLID, and the options board's DUE, NEW WORDS and LAST GAME, #1090). */
+function studyDeckFromJson(v: unknown): StudyDeck | null {
   if (!isRecord(v) || !isCount(v.words)) {
     return null;
   }
 
   const sentences = sentenceCountsFromJson(v.sentences);
+  const first = firstFromJson(v.first);
 
-  return sentences ? { words: v.words, sentences } : null;
+  return sentences && first ? { words: v.words, sentences, first } : null;
+}
+
+/** One deck for each of `keys`, or null when any is missing or isn't one. */
+function decksFromJson<K extends string>(
+  v: unknown,
+  keys: readonly K[],
+): Record<K, StudyDeck> | null {
+  if (!isRecord(v)) {
+    return null;
+  }
+
+  const decks: Partial<Record<K, StudyDeck>> = {};
+
+  for (const key of keys) {
+    const deck = studyDeckFromJson(v[key]);
+
+    if (!deck) {
+      return null;
+    }
+
+    decks[key] = deck;
+  }
+
+  return isEvery(decks, keys) ? decks : null;
+}
+
+const isEvery = <K extends string>(
+  decks: Partial<Record<K, StudyDeck>>,
+  keys: readonly K[],
+): decks is Record<K, StudyDeck> => keys.every((k) => decks[k] !== undefined);
+
+/** LAST GAME: null before the account's first game, else its deck and the game's id. */
+function lastGameFromJson(v: unknown): StudyShelf["lastGame"] | undefined {
+  if (v === null) {
+    return null;
+  }
+
+  const deck = studyDeckFromJson(v);
+
+  return deck && isRecord(v) && typeof v.from === "string"
+    ? { ...deck, from: v.from }
+    : undefined;
 }
 
 export function studyShelfFromJson(v: unknown): StudyShelf | null {
@@ -81,10 +151,13 @@ export function studyShelfFromJson(v: unknown): StudyShelf | null {
     normal: sentenceCountsFromJson(v.newSentences.normal),
     hard: sentenceCountsFromJson(v.newSentences.hard),
   };
-  const trouble = deckWordsFromJson(v.trouble);
-  const learning = deckWordsFromJson(v.learning);
-  const justMet = deckWordsFromJson(v.justMet);
-  const solid = deckWordsFromJson(v.solid);
+  const trouble = studyDeckFromJson(v.trouble);
+  const learning = studyDeckFromJson(v.learning);
+  const justMet = studyDeckFromJson(v.justMet);
+  const solid = studyDeckFromJson(v.solid);
+  const dueDecks = decksFromJson<StudyDirection>(v.dueDecks, STUDY_DIRECTIONS);
+  const newDecks = decksFromJson<Difficulty>(v.newDecks, DIFFICULTIES);
+  const lastGame = lastGameFromJson(v.lastGame);
 
   return isDueDeck(toTarget) &&
     isDueDeck(toBase) &&
@@ -100,7 +173,10 @@ export function studyShelfFromJson(v: unknown): StudyShelf | null {
     trouble &&
     learning &&
     justMet &&
-    solid
+    solid &&
+    dueDecks &&
+    newDecks &&
+    lastGame !== undefined
     ? {
         due: { toTarget, toBase },
         items: v.items,
@@ -119,6 +195,9 @@ export function studyShelfFromJson(v: unknown): StudyShelf | null {
         learning,
         justMet,
         solid,
+        dueDecks,
+        newDecks,
+        lastGame,
       }
     : null;
 }
@@ -152,9 +231,10 @@ function cardFromJson(v: unknown): StudyCard | null {
   }
 
   const answers = v.answers.map(answerFromJson);
+  const direction = DIRECTIONS.find((d) => d === v.direction);
 
-  return answers.every((a) => a !== null)
-    ? { itemId: v.itemId, answers, note: v.note }
+  return direction && answers.every((a) => a !== null)
+    ? { itemId: v.itemId, direction, answers, note: v.note }
     : null;
 }
 

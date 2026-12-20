@@ -199,7 +199,7 @@ describe("flashcardAsks", () => {
   });
 
   it("never asks another prompt kind", () => {
-    assert.equal(flashcardAsks(null, "listen"), false);
+    assert.equal(flashcardAsks(null, "matchToBase"), false);
     assert.equal(flashcardAsks(null, "gap"), false);
   });
 });
@@ -247,7 +247,12 @@ describe("ratingFits", () => {
 
 describe("sessionComeBackTimes", () => {
   const before = { at: new Date(Date.UTC(2026, 11, 1)), right: true };
-  const card = { itemId: "a", answers: [before], note: null };
+  const card = {
+    itemId: "a",
+    direction: "toBase" as const,
+    answers: [before],
+    note: null,
+  };
   const start = Date.UTC(2026, 11, 18, 10);
 
   it("previews from the card's answers when it wasn't rated this session", () => {

@@ -26,10 +26,34 @@ const SHELF = {
     normal: { "gap-guard": 8 },
     hard: { "gap-guard": 12 },
   },
-  trouble: { words: 6, sentences: { "gap-guard": 2 } },
-  learning: { words: 0, sentences: {} },
-  justMet: { words: 3, sentences: { "sentence-building": 1 } },
-  solid: { words: 0, sentences: {} },
+  trouble: {
+    words: 6,
+    sentences: { "gap-guard": 2 },
+    first: { words: "gato.cat", "gap-guard": "perro.dog" },
+  },
+  learning: { words: 0, sentences: {}, first: {} },
+  justMet: {
+    words: 3,
+    sentences: { "sentence-building": 1 },
+    first: { words: "gato.cat", "sentence-building": "gato.cat" },
+  },
+  solid: { words: 0, sentences: {}, first: {} },
+  dueDecks: {
+    toTarget: { words: 1, sentences: {}, first: { words: "gato.cat" } },
+    toBase: { words: 0, sentences: {}, first: {} },
+    both: { words: 1, sentences: {}, first: { words: "gato.cat" } },
+  },
+  newDecks: {
+    easy: { words: 10, sentences: {}, first: { words: "perro.dog" } },
+    normal: { words: 20, sentences: {}, first: { words: "perro.dog" } },
+    hard: { words: 30, sentences: {}, first: { words: "perro.dog" } },
+  },
+  lastGame: {
+    words: 1,
+    sentences: {},
+    first: { words: "gato.cat" },
+    from: "dance-off",
+  },
 };
 
 describe("studyShelfFromJson", () => {
@@ -38,6 +62,12 @@ describe("studyShelfFromJson", () => {
       studyShelfFromJson(JSON.parse(JSON.stringify(SHELF))),
       SHELF,
     );
+  });
+
+  it("reads an account with no game yet: no LAST GAME", () => {
+    const shelf = { ...SHELF, lastGame: null };
+
+    assert.deepEqual(studyShelfFromJson(shelf), shelf);
   });
 
   for (const [name, bad] of [
@@ -72,6 +102,22 @@ describe("studyShelfFromJson", () => {
     ],
     ["no JUST MET deck", { ...SHELF, justMet: undefined }],
     ["a SOLID deck with no sentence counts", { ...SHELF, solid: { words: 2 } }],
+    [
+      "a first card for an exercise it doesn't know",
+      {
+        ...SHELF,
+        solid: { words: 2, sentences: {}, first: { matching: "a" } },
+      },
+    ],
+    [
+      "no BOTH DUE deck",
+      { ...SHELF, dueDecks: { ...SHELF.dueDecks, both: undefined } },
+    ],
+    ["no NEW WORDS decks", { ...SHELF, newDecks: undefined }],
+    [
+      "a LAST GAME with no game",
+      { ...SHELF, lastGame: { ...SHELF.lastGame, from: 3 } },
+    ],
   ] as const) {
     it(`is null for ${name}`, () => {
       assert.equal(studyShelfFromJson(bad), null);
@@ -91,8 +137,9 @@ describe("studyCardsFromJson", () => {
             { at: "2026-12-03T10:00:00.000Z", right: true },
           ],
           note: "A pet.",
+          direction: "toTarget",
         },
-        { itemId: "perro.dog", answers: [], note: null },
+        { itemId: "perro.dog", direction: "toBase", answers: [], note: null },
       ]),
       [
         {
@@ -115,8 +162,9 @@ describe("studyCardsFromJson", () => {
             },
           ],
           note: "A pet.",
+          direction: "toTarget",
         },
-        { itemId: "perro.dog", answers: [], note: null },
+        { itemId: "perro.dog", direction: "toBase", answers: [], note: null },
       ],
     );
   });
@@ -141,7 +189,11 @@ describe("studyCardsFromJson", () => {
         },
       ],
     ],
-    ["a note that isn't text", [{ itemId: "a", answers: [], note: 3 }]],
+    [
+      "a note that isn't text",
+      [{ itemId: "a", direction: "toBase", answers: [], note: 3 }],
+    ],
+    ["a card with no direction", [{ itemId: "a", answers: [], note: null }]],
   ] as const) {
     it(`is null for ${name}`, () => {
       assert.equal(studyCardsFromJson(bad), null);

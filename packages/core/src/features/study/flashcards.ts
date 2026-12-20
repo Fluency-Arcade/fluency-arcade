@@ -17,9 +17,10 @@ import {
 } from "../../game/fsrs/cardOf.ts";
 import type { Direction, PromptKind, Reason } from "../../game/types.ts";
 
-/** One dealt flashcard: its item, the card's answers so far (for its come-back times) and its pack note. */
+/** One dealt flashcard: its item, the direction it is asked in (its own under BOTH, #1090), the card's answers so far in that direction (for its come-back times) and its pack note. */
 export type StudyCard = {
   itemId: string;
+  direction: Direction;
   answers: CardAnswer[];
   note: string | null;
 };

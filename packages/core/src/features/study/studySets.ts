@@ -6,7 +6,7 @@
  */
 import { MAX_TIER } from "../../config/game.ts";
 import type { AnswerRow } from "../../game/fsrs/dueCards.ts";
-import type { Difficulty } from "../../game/types.ts";
+import type { Difficulty, Reason } from "../../game/types.ts";
 import { findItem, wordsUpToTier } from "../../packs/index.ts";
 import type { LanguagePack } from "../../packs/types.ts";
 import type { Label } from "../wordbook/itemLabel.ts";
@@ -38,6 +38,20 @@ export const missedStudyIds = (
   pack: LanguagePack,
   itemIds: readonly string[],
 ): string[] => [...new Set(itemIds)].filter((id) => hasCard(pack, id));
+
+/**
+ * LAST GAME (#1090): the items the account's last game missed (answered
+ * wrong or timed out), as `missedStudyIds` keeps a game over's, from its
+ * rounds in the order played.
+ */
+export const lastGameStudyIds = (
+  pack: LanguagePack,
+  rounds: readonly { itemId: string; outcome: Reason }[],
+): string[] =>
+  missedStudyIds(
+    pack,
+    rounds.filter((r) => r.outcome !== "correct").map((r) => r.itemId),
+  );
 
 /** Whether a flashcard can show the item: the pack's words and phrases. */
 function hasCard(pack: LanguagePack, itemId: string) {

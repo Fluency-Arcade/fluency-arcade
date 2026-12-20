@@ -475,6 +475,8 @@ export const STUDY = {
   dueSession: 20,
   /** The cards a NEW WORDS session deals. */
   newSession: 10,
+  /** The study screen's SIZE as it opens (#1090), cut to the deck's count. */
+  size: 10,
   /** The other cards shown before a card rated AGAIN comes back. */
   againGap: 3,
   /** The most items a MISSED set takes from a game over's address (#925): more than any run misses, and the address stays short. */

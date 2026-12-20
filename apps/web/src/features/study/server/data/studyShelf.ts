@@ -1,7 +1,11 @@
-import { DIFFICULTIES } from "@fluency-arcade/core/config/game";
-import { sentenceCounts } from "@fluency-arcade/core/features/study/studyExercises";
+import { DIFFICULTIES, DIRECTIONS } from "@fluency-arcade/core/config/game";
+import {
+  sentenceCounts,
+  studyDeckOf,
+} from "@fluency-arcade/core/features/study/studyExercises";
 import {
   justMetStudyIds,
+  lastGameStudyIds,
   learningStudyIds,
   newWordIds,
   solidStudyIds,
@@ -13,6 +17,7 @@ import {
   wordbookItemCount,
 } from "@fluency-arcade/core/features/study/studyShelf";
 import { answerTimeMs } from "@fluency-arcade/core/features/wordbook/dueToday";
+import { dueCards, dueIdsOf } from "@fluency-arcade/core/game/fsrs/dueCards";
 import { isPackId, loadPack } from "@fluency-arcade/core/packs/index";
 import { cacheLife, cacheTag } from "next/cache";
 
@@ -20,6 +25,7 @@ import { currentUserId } from "../../../../server/auth";
 import { WORDBOOK_TAG } from "../../../wordbook/server/wordbookPage";
 import { readAnsweredIds } from "./answered";
 import { readAnswerRows } from "./due";
+import { readLastGame } from "./lastGame";
 
 import "server-only";
 
@@ -37,20 +43,18 @@ export async function readStudyShelf(
     return null;
   }
 
-  const [rows, answered, pack] = await Promise.all([
+  const [rows, answered, pack, lastGame] = await Promise.all([
     readAnswerRows(userId, packId),
     readAnsweredIds(userId, packId),
     loadPack(packId),
+    readLastGame(userId, packId),
   ]);
   const now = new Date();
   const due = dueDecks(rows, now);
   const [easy, normal, hard] = DIFFICULTIES.map((d) =>
     newWordIds(pack, answered, d),
   );
-  const deckOf = (ids: readonly string[]) => ({
-    words: ids.length,
-    sentences: sentenceCounts(pack, ids),
-  });
+  const deckOf = (ids: readonly string[]) => studyDeckOf(pack, ids);
 
   return {
     due,
@@ -70,6 +74,20 @@ export async function readStudyShelf(
     learning: deckOf(learningStudyIds(pack, rows, now)),
     justMet: deckOf(justMetStudyIds(pack, rows, now)),
     solid: deckOf(solidStudyIds(pack, rows, now)),
+    dueDecks: {
+      toTarget: deckOf(due.toTarget.due),
+      toBase: deckOf(due.toBase.due),
+      both: deckOf(dueIdsOf(dueCards(rows, now), DIRECTIONS)),
+    },
+    newDecks: {
+      easy: deckOf(easy),
+      normal: deckOf(normal),
+      hard: deckOf(hard),
+    },
+    lastGame: lastGame && {
+      ...deckOf(lastGameStudyIds(pack, lastGame.rounds)),
+      from: lastGame.minigameId,
+    },
   };
 }
 
