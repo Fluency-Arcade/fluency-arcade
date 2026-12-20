@@ -287,6 +287,8 @@ guest(
     await expectPainted(study, en.study.sets.new);
     await expectPainted(study, en.study.sets.trouble);
     await expectPainted(study, en.study.sets.learning);
+    await expectPainted(study, en.study.sets.justMet);
+    await expectPainted(study, en.study.sets.solid);
     await study.context().close();
 
     const wordbies = await staticShell(page, browser, "/arcade/wordbies");

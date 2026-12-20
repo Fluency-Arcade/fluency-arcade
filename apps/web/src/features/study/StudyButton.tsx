@@ -23,6 +23,8 @@ const ANCHORS: Record<StudySet, string | undefined> = {
   new: s.anchorNew,
   trouble: s.anchorTrouble,
   learning: s.anchorLearning,
+  justMet: s.anchorJustMet,
+  solid: s.anchorSolid,
   scene: s.anchorScene,
   // MISSED takes SCENE's place on the shelf; the two are never shown together.
   missed: s.anchorScene,

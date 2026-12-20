@@ -25,11 +25,22 @@ const TEXT = {
     none: "study.learningNone",
     noneAria: "study.learningNoneAria",
   },
+  justMet: {
+    count: "study.justMetCount",
+    none: "study.justMetNone",
+    noneAria: "study.justMetNoneAria",
+  },
+  solid: {
+    count: "study.solidCount",
+    none: "study.solidNone",
+    noneAria: "study.solidNoneAria",
+  },
 } as const;
 
 /**
- * A deck from the Wordbook (#778): TROUBLE WORDS, every trouble word, or
- * LEARNING, every item labelled LEARNING, with its count, `STUDY.dueSession`
+ * A deck from the Wordbook: TROUBLE WORDS, every trouble word, LEARNING
+ * (#778), JUST MET or SOLID (#1040), every item with that label (JUST MET
+ * is the NEW label's), with its count, `STUDY.dueSession`
  * a session and STUDY. With none it is dimmed and STUDY is off with the
  * reason. `deck` is every word it holds, uncut; null when the shelf didn't
  * load: STUDY still deals.

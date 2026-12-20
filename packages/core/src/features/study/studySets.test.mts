@@ -1,6 +1,6 @@
 /**
  * Unit tests for study mode's NEW WORDS (#764), MISSED (#925), TROUBLE
- * WORDS and LEARNING (#778) sets.
+ * WORDS and LEARNING (#778), JUST MET and SOLID (#1040) sets.
  *
  *   pnpm test
  */
@@ -11,9 +11,11 @@ import type { AnswerRow } from "../../game/fsrs/dueCards.ts";
 import type { Reason } from "../../game/types.ts";
 import type { LanguagePack } from "../../packs/types.ts";
 import {
+  justMetStudyIds,
   learningStudyIds,
   missedStudyIds,
   newWordIds,
+  solidStudyIds,
   troubleStudyIds,
 } from "./studySets.ts";
 
@@ -155,5 +157,77 @@ describe("learningStudyIds", () => {
 
   it("is empty with nothing in learning", () => {
     assert.deepEqual(learningStudyIds(pack, [], NOW), []);
+  });
+});
+
+describe("justMetStudyIds", () => {
+  it("is the items the Wordbook labels NEW, most recently answered first", () => {
+    const rows = [
+      // NEW: answered once or twice.
+      ...answers("a", [R], 5),
+      ...answers("p1", [R, R], 2),
+      ...answers("e", [R], 9),
+      // LEARNING: right three times.
+      ...answers("b", [R, R, R]),
+      // DUE: missed a month ago.
+      ...answers("c", [W], 24 * 30),
+    ];
+
+    assert.deepEqual(justMetStudyIds(pack, rows, NOW), ["p1", "a", "e"]);
+  });
+
+  it("leaves out what a flashcard can't show", () => {
+    const rows = [
+      ...answers("gr1", [R]),
+      ...answers("n-1545", [R]),
+      ...answers("e", [R]),
+    ];
+
+    assert.deepEqual(justMetStudyIds(pack, rows, NOW), ["e"]);
+  });
+
+  it("is empty with nothing met once or twice", () => {
+    assert.deepEqual(justMetStudyIds(pack, [], NOW), []);
+  });
+});
+
+const DAY = 24 * HOUR;
+
+/** Right answers in Word Strike, one at each of `daysAgo` (oldest first): spaced out, they make a card SOLID. */
+const spaced = (itemId: string, daysAgo: readonly number[]): AnswerRow[] =>
+  daysAgo.map((d) => ({
+    itemId,
+    promptKind: "toBase",
+    outcome: R,
+    at: new Date(NOW.getTime() - d * DAY),
+  }));
+
+describe("solidStudyIds", () => {
+  it("is the items the Wordbook labels SOLID, most recently answered first", () => {
+    const rows = [
+      ...spaced("a", [60, 50, 30, 3]),
+      ...spaced("p1", [60, 50, 30, 1]),
+      ...spaced("e", [60, 50, 30, 5]),
+      // LEARNING: right three times this week.
+      ...answers("b", [R, R, R]),
+      // NEW: answered once.
+      ...answers("c", [R]),
+    ];
+
+    assert.deepEqual(solidStudyIds(pack, rows, NOW), ["p1", "a", "e"]);
+  });
+
+  it("leaves out what a flashcard can't show", () => {
+    const rows = [
+      ...spaced("gr1", [60, 50, 30, 1]),
+      ...spaced("n-1545", [60, 50, 30, 1]),
+      ...spaced("e", [60, 50, 30, 1]),
+    ];
+
+    assert.deepEqual(solidStudyIds(pack, rows, NOW), ["e"]);
+  });
+
+  it("is empty with nothing solid", () => {
+    assert.deepEqual(solidStudyIds(pack, answers("a", [R, R, R]), NOW), []);
   });
 });

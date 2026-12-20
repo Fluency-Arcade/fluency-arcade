@@ -1,8 +1,10 @@
 import { DIFFICULTIES } from "@fluency-arcade/core/config/game";
 import { sentenceCounts } from "@fluency-arcade/core/features/study/studyExercises";
 import {
+  justMetStudyIds,
   learningStudyIds,
   newWordIds,
+  solidStudyIds,
   troubleStudyIds,
 } from "@fluency-arcade/core/features/study/studySets";
 import {
@@ -66,6 +68,8 @@ export async function readStudyShelf(
     },
     trouble: deckOf(troubleStudyIds(pack, rows)),
     learning: deckOf(learningStudyIds(pack, rows, now)),
+    justMet: deckOf(justMetStudyIds(pack, rows, now)),
+    solid: deckOf(solidStudyIds(pack, rows, now)),
   };
 }
 

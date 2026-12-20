@@ -47,7 +47,7 @@ function sentenceCountsFromJson(v: unknown): SentenceCounts | null {
   return counts;
 }
 
-/** A deck's word count and sentence-drill counts (TROUBLE WORDS, LEARNING). */
+/** A deck's word count and sentence-drill counts (TROUBLE WORDS, LEARNING, JUST MET, SOLID). */
 function deckWordsFromJson(v: unknown): DeckWords | null {
   if (!isRecord(v) || !isCount(v.words)) {
     return null;
@@ -83,6 +83,8 @@ export function studyShelfFromJson(v: unknown): StudyShelf | null {
   };
   const trouble = deckWordsFromJson(v.trouble);
   const learning = deckWordsFromJson(v.learning);
+  const justMet = deckWordsFromJson(v.justMet);
+  const solid = deckWordsFromJson(v.solid);
 
   return isDueDeck(toTarget) &&
     isDueDeck(toBase) &&
@@ -96,7 +98,9 @@ export function studyShelfFromJson(v: unknown): StudyShelf | null {
     newSentences.normal &&
     newSentences.hard &&
     trouble &&
-    learning
+    learning &&
+    justMet &&
+    solid
     ? {
         due: { toTarget, toBase },
         items: v.items,
@@ -113,6 +117,8 @@ export function studyShelfFromJson(v: unknown): StudyShelf | null {
         },
         trouble,
         learning,
+        justMet,
+        solid,
       }
     : null;
 }

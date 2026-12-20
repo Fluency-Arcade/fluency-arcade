@@ -23,6 +23,8 @@ const SHELF = {
   newSentences: { easy: {}, normal: {}, hard: {} },
   trouble: { words: 6, sentences: {} },
   learning: { words: 2, sentences: {} },
+  justMet: { words: 3, sentences: {} },
+  solid: { words: 0, sentences: {} },
 };
 const CARDS = [{ itemId: "gato.cat", answers: [], note: null }];
 const ctx = (packId: string) => ({ params: Promise.resolve({ packId }) });
