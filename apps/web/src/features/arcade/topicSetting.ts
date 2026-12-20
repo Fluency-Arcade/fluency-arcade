@@ -26,9 +26,10 @@ const TOPIC_SETTINGS = {
 } satisfies Record<WordMixGame, unknown>;
 
 /**
- * A word game's TOPIC with this text: the topics the pack offers and the
- * one the game plays, the remembered one where the pack offers it, else
- * undefined (ALL). SENTENCES have no topics, so they always play ALL.
+ * A word game's TOPIC with this text: the topics the pack offers for each
+ * text (#1004) and the one the game plays, the remembered one where the
+ * pack offers it for this text, else undefined (ALL). The remembered one is
+ * kept either way, so switching back finds it again.
  */
 export function useTopic(
   game: WordMixGame,
@@ -39,8 +40,11 @@ export function useTopic(
   const stored = setting.useValue();
 
   return {
-    offered: offeredTopics(pack),
-    played: text === "words" ? playedTopic(pack, stored) : undefined,
+    offered: {
+      words: offeredTopics(pack, "words"),
+      sentences: offeredTopics(pack, "sentences"),
+    },
+    played: playedTopic(pack, stored, text),
     set: setting.set,
   };
 }

@@ -13,12 +13,12 @@ import {
 import type { Difficulty } from "../../game/types.ts";
 import type { Topic } from "../../packs/topics.ts";
 import type { LanguagePack } from "../../packs/types.ts";
-import type { Label } from "../wordbook/itemLabel.ts";
 import {
   FOCUS_KINDS,
   type FocusKind,
   focusKindOf,
-} from "../wordbook/weakSpot.ts";
+} from "../wordbook/focusKinds.ts";
+import type { Label } from "../wordbook/itemLabel.ts";
 import { labelTimeline } from "../wordbook/wordbookLabels.ts";
 import {
   type ProgressSeries,

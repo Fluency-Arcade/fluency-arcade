@@ -1,10 +1,15 @@
+import { bookForecast } from "@fluency-arcade/core/features/wordbook/dueForecast";
+import { dueNow } from "@fluency-arcade/core/features/wordbook/dueToday";
 import { itemFacts } from "@fluency-arcade/core/features/wordbook/itemFacts";
 import {
   type Label,
   LABELS,
 } from "@fluency-arcade/core/features/wordbook/itemLabel";
 import { shownGroups } from "@fluency-arcade/core/features/wordbook/shownGroups";
-import type { AppWordbook } from "@fluency-arcade/core/features/wordbook/wordbook";
+import type {
+  AppWordbook,
+  GroupedEntry,
+} from "@fluency-arcade/core/features/wordbook/wordbook";
 import {
   NO_FILTERS,
   packTiers,
@@ -62,12 +67,11 @@ export function Book({
   }
 
   const { book } = data;
-  const top = <Boards pack={pack} data={data} onJump={jump.jump} />;
 
   if (LABELS.every((label) => book.counts[label] === 0)) {
     return (
       <>
-        {top}
+        <Boards pack={pack} data={data} matches={null} onJump={jump.jump} />
         <Panel>
           <Empty />
         </Panel>
@@ -84,7 +88,7 @@ export function Book({
 
   return (
     <>
-      {top}
+      <Boards pack={pack} data={data} matches={matches} onJump={jump.jump} />
       <Panel>
         <WordbookTools
           filters={filters}
@@ -114,19 +118,31 @@ export function Book({
   );
 }
 
-/** FOCUS TODAY over PROGRESS, whose counts jump to their groups. */
+/**
+ * FOCUS TODAY over PROGRESS, whose counts jump to their groups. DUE TODAY
+ * follows the search and filters (`matches`, null while they're off); the
+ * trouble words and PROGRESS don't.
+ */
 function Boards({
   pack,
   data: { book, boards },
+  matches,
   onJump,
 }: {
   pack: LanguagePack;
   data: AppWordbook;
+  matches: GroupedEntry[] | null;
   onJump: (label: Label) => void;
 }) {
+  const { today } = boards;
+
   return (
     <>
-      <FocusBoard pack={pack} focus={boards.focus} weak={boards.weak} />
+      <FocusBoard
+        pack={pack}
+        today={today}
+        due={today && dueNow(today.due, bookForecast(book, matches), matches)}
+      />
       <ProgressBoard
         counts={book.counts}
         weeks={boards.weeks}

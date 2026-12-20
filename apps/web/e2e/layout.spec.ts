@@ -902,3 +902,22 @@ signedIn(
     }
   },
 );
+
+test("the script lesson's letter tiles share one row on a phone, with no sideways scroll", async ({
+  page,
+}) => {
+  await page.goto("/read");
+
+  const tiles = page
+    .getByRole("group", { name: en.script.meetLabel })
+    .getByRole("button");
+
+  await expect(tiles).toHaveCount(5);
+
+  const tops = await Promise.all(
+    (await tiles.all()).map(async (tile) => (await tile.boundingBox())?.y),
+  );
+
+  expect(new Set(tops).size).toBe(1);
+  expect(await scrollsSideways(page)).toBe(false);
+});

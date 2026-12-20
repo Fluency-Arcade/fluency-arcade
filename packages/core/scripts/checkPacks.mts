@@ -21,23 +21,32 @@
  *   (`src/features/story/scenes.ts`), and the registry loads it;
  * - an optional `madeUp.json` (the level check's made-up words) passes
  *   `madeUpProblems` (`src/packs/madeUp.ts`), and the registry loads it;
+ * - an optional `script.json` (the script lesson's letters) passes
+ *   `scriptProblems` (`src/features/script/scriptLesson.ts`), and the
+ *   registry loads it;
  * - a word's `topics` are one or two real topic ids, none twice (the schema),
- *   and each pack's askable word count per topic is printed (#593).
+ *   and each pack's askable word count per topic is printed (#593); the
+ *   same for a gap sentence's `topics`, with its count per topic (#1004).
  *
  *   pnpm check:packs
  */
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
+import { scriptProblems } from "../src/features/script/scriptLesson.ts";
 import { sceneProblems } from "../src/features/story/scenes.ts";
 import { counterProblems } from "../src/game/minigames/numbers/counters.ts";
 import { sentenceProblems } from "../src/game/minigames/sentence-building/sentenceBuildingRounds.ts";
-import { topicWords } from "../src/game/minigames/shared/topicWords.ts";
+import {
+  topicGaps,
+  topicWords,
+} from "../src/game/minigames/shared/topicWords.ts";
 import { normalizeAnswer, withoutClarifier } from "../src/lib/matching.ts";
 import {
   askableWords,
   loadMadeUp,
   loadScenes,
+  loadScriptLetters,
   packItems,
 } from "../src/packs/index.ts";
 import { madeUpProblems } from "../src/packs/madeUp.ts";
@@ -46,9 +55,10 @@ import {
   languagePackSchema,
   madeUpSchema,
   scenesSchema,
+  scriptLettersSchema,
   wordNotesSchema,
 } from "../src/packs/schema.ts";
-import { TOPICS } from "../src/packs/topics.ts";
+import { type Topic, TOPICS } from "../src/packs/topics.ts";
 import type { WordItem } from "../src/packs/types.ts";
 import { PACKS_DIR, readJson } from "./packJson.mts";
 
@@ -263,20 +273,44 @@ for (const dir of readdirSync(PACKS_DIR, { withFileTypes: true }).filter((d) =>
     }
   }
 
+  const scriptPath = join(PACKS_DIR, name, "script.json");
+  const script = existsSync(scriptPath)
+    ? scriptLettersSchema.safeParse(readJson(scriptPath))
+    : null;
+
+  if (script && !script.success) {
+    for (const issue of script.error.issues) {
+      fail(name, `script.json ${issue.path.join(" ")}: ${issue.message}`);
+    }
+  } else if (script) {
+    for (const problem of scriptProblems(script.data)) {
+      fail(name, problem);
+    }
+
+    if ((await loadScriptLetters(name)).length !== script.data.length) {
+      fail(name, "script.json has no loader in src/packs/index.ts");
+    }
+  }
+
   if (failures === 0) {
     console.log(
-      `✓ ${name}: ${pack.words.length} words, ${pack.grammar.length} grammar items, ${pack.phrases.length} phrases, ${pack.gaps.length} gaps, ${notes?.data?.length ?? 0} notes, ${scenes?.data?.length ?? 0} scenes, ${madeUp?.data?.length ?? 0} made-up words`,
+      `✓ ${name}: ${pack.words.length} words, ${pack.grammar.length} grammar items, ${pack.phrases.length} phrases, ${pack.gaps.length} gaps, ${notes?.data?.length ?? 0} notes, ${scenes?.data?.length ?? 0} scenes, ${madeUp?.data?.length ?? 0} made-up words, ${script?.data?.length ?? 0} script letters`,
     );
 
-    // Askable words per topic (#593): a topic is offered from TOPIC_MIN_WORDS.
-    const perTopic = TOPICS.map(
-      (topic) => `${topic} ${String(topicWords(pack, topic).length)}`,
-    );
+    // Askable words and gap sentences per topic (#593, #1004): a topic is
+    // offered for each text from TOPIC_MIN_WORDS.
+    const perTopic = (count: (topic: Topic) => number) =>
+      TOPICS.map((topic) => `${topic} ${String(count(topic))}`).join(", ");
 
     console.log(
       words.some((w) => w.topics)
-        ? `  topics: ${perTopic.join(", ")}`
+        ? `  topics: ${perTopic((t) => topicWords(pack, t).length)}`
         : "  topics: none tagged yet",
+    );
+    console.log(
+      pack.gaps.some((g) => g.topics)
+        ? `  sentence topics: ${perTopic((t) => topicGaps(pack, t).length)}`
+        : "  sentence topics: none tagged yet",
     );
   }
 }

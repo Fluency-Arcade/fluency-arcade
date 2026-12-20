@@ -1,7 +1,11 @@
 "use client";
 
 import { askedScript } from "@fluency-arcade/core/features/level-check/levelCheck";
-import { getPackShell, loadPack } from "@fluency-arcade/core/packs/index";
+import {
+  getPackShell,
+  hasScriptLesson,
+  loadPack,
+} from "@fluency-arcade/core/packs/index";
 import { use } from "react";
 
 import { packVars } from "../../components/packVars";
@@ -44,6 +48,7 @@ export function LevelCheck({
   const { state, dispatch, leaving, finish, begin, readScript } = useLevelCheck(
     { pack, madeUp },
     place,
+    hasScriptLesson(packId),
   );
 
   return (

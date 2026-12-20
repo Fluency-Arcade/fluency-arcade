@@ -8,6 +8,7 @@ import {
 } from "@fluency-arcade/core/features/wordbook/wordbookFilter";
 import { useTranslations } from "next-intl";
 
+import { Select } from "../../components/ui/Select";
 import { ToggleGroup } from "../../components/ui/ToggleGroup";
 import type { WordbookNav } from "./useWordbookNav";
 import { WordbookLink } from "./WordbookLink";
@@ -48,8 +49,10 @@ function Group<T extends string>({
 }
 
 /**
- * The Game and Difficulty filters, and CLEAR FILTERS while the list is
- * searched or filtered, in FILTER's dialog.
+ * The Game, Difficulty and Topic filters, and CLEAR FILTERS while the list
+ * is searched or filtered, in FILTER's dialog. Topic is a native menu, as in
+ * a word game's SETTINGS: its ten don't fit a row of toggles. A pack with no
+ * topics has no Topic group.
  */
 export function FilterFields({
   nav,
@@ -62,7 +65,7 @@ export function FilterFields({
   const t = useTranslations();
 
   const { filters } = nav.asked;
-  const { tiers, refine } = nav;
+  const { tiers, topics, refine } = nav;
   const tierOptions = ["all", ...tiers.map(String)];
 
   return (
@@ -90,6 +93,30 @@ export function FilterFields({
           v === "all" ? t("wordbook.filterAll") : tierName(Number(v), t)
         }
       />
+      {topics.length > 0 && (
+        <div className={w.field}>
+          <span className={w.fieldLabel} aria-hidden="true">
+            {t("topics.label").toUpperCase()}
+          </span>
+          <Select
+            aria-label={t("topics.label")}
+            value={filters.topic}
+            onChange={(e) => {
+              refine({
+                ...filters,
+                topic: topics.find((v) => v === e.target.value) ?? "all",
+              });
+            }}
+          >
+            <option value="all">{t("topics.all")}</option>
+            {topics.map((v) => (
+              <option key={v} value={v}>
+                {t(`topics.names.${v}`)}
+              </option>
+            ))}
+          </Select>
+        </div>
+      )}
       {isFiltering(filters) && (
         <WordbookLink
           href={nav.clearHref}

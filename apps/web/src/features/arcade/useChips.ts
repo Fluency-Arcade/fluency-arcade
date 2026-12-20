@@ -195,9 +195,9 @@ export function useAnswerInSetting(
 }
 
 /**
- * A word game's TOPIC (#593): ALL, then each topic the pack offers. None
- * (null) in a pack with no tags yet. With SENTENCES, which have no topics,
- * the row stays in place, greyed at ALL.
+ * A word game's TOPIC (#593): ALL, then each topic the pack offers for this
+ * text (#1004). None (null) in a pack with no tags yet. With a text that
+ * has none, the row stays in place, greyed at ALL.
  */
 export function useTopicSetting(
   game: WordMixGame,
@@ -206,9 +206,9 @@ export function useTopicSetting(
 ): GameSetting | null {
   const t = useTranslations();
   const { offered, played, set } = useTopic(game, pack, text);
-  const values = ["all", ...offered] as const;
+  const values = ["all", ...offered[text]] as const;
 
-  if (offered.length === 0) {
+  if (offered.words.length === 0 && offered.sentences.length === 0) {
     return null;
   }
 
@@ -218,7 +218,7 @@ export function useTopicSetting(
     menu: true,
     ...settingRow({
       values,
-      open: text === "words" ? values : [],
+      open: offered[text].length > 0 ? values : [],
       value: played ?? "all",
       set,
       name: (v) => (v === "all" ? t("topics.all") : t(`topics.names.${v}`)),
