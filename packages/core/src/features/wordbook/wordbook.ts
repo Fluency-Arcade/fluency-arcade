@@ -89,4 +89,13 @@ export type WordbookBoards = {
   today: FocusToday | null;
 };
 
-export type AppWordbook = { book: WordbookGroups; boards: WordbookBoards };
+export type AppWordbook = {
+  book: WordbookGroups;
+  boards: WordbookBoards;
+  /**
+   * Items missed at least once in any prompt kind, Typing race's too: the
+   * account menu's WORDBOOK count, as the web's (`readMissedCount`). Null
+   * from an older server that didn't send it.
+   */
+  missed: number | null;
+};

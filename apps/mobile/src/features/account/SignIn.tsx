@@ -12,11 +12,7 @@ import { BORDER, colors, fonts } from "@/theme/theme";
 
 import { API_URL, authClient } from "./authClient";
 import { EmailSignIn } from "./EmailSignIn";
-import {
-  GOOGLE_IOS_CLIENT_ID,
-  signInWithApple,
-  signInWithGoogle,
-} from "./nativeSignIn";
+import { GOOGLE_IOS_CLIENT_ID, signInNatively } from "./nativeSignIn";
 import { signInButtons } from "./signInButtons";
 
 const BUTTONS = signInButtons(
@@ -87,7 +83,7 @@ function ProviderButton({
         buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.BLACK}
         cornerRadius={0}
         style={styles.apple}
-        onPress={() => onChoose(signInWithApple)}
+        onPress={() => onChoose(() => signInNatively("apple"))}
       />
     );
   }
@@ -99,7 +95,7 @@ function ProviderButton({
         color="dark"
         disabled={disabled}
         style={styles.google}
-        onPress={() => onChoose(signInWithGoogle)}
+        onPress={() => onChoose(() => signInNatively("google"))}
       />
     );
   }

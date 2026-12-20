@@ -60,6 +60,7 @@ const answer = (over: Record<string, unknown> = {}) => ({
       weakTopic: { topic: "food", solid: 31, total: 44 },
     },
   },
+  missed: 12,
   ...over,
 });
 
@@ -91,6 +92,7 @@ describe("appWordbookFromJson", () => {
       due: new Date("2026-12-10T10:00:00.000Z"),
     });
     assert.deepEqual(read.boards.weeks.at(0), { solid: 1, right: null });
+    assert.equal(read.missed, 12);
     assert.ok(read.boards.today);
     assert.deepEqual(read.boards.today.due.at(1), {
       itemId: "d2",
@@ -129,6 +131,14 @@ describe("appWordbookFromJson", () => {
       missedAt: null,
     });
     assert.equal(read.boards.today, null);
+  });
+
+  it("reads no missed count from an older server's answer", () => {
+    const older: Record<string, unknown> = answer();
+
+    delete older.missed;
+
+    assert.equal(appWordbookFromJson(older)?.missed, null);
   });
 
   it("refuses an answer whose groups or boards don't read", () => {

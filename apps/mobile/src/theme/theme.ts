@@ -44,6 +44,8 @@ export const colors = {
   softInk: "#4a4060",
   goodInk: "#1f7a6c",
   badInk: "#a31f3a",
+  /** The account page's DELETE ACCOUNT, a lighter red to read on the dark grid (`accountPage.module.css`). */
+  deleteInk: "#ff7a93",
   /** The night sky behind the Wordbies graveyard, and the ink of its paper tags (`--night`). */
   night: "#14101f",
 } as const;

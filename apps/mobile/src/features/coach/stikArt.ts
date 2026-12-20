@@ -8,8 +8,8 @@ import type { TapPose } from "@fluency-arcade/core/features/coach/stikTap";
 
 import { ART } from "../../lib/pixelSteps.ts";
 
-/** The poses the app draws: idling, waiting for the coach's tip, and every reaction a tap can play. */
-export type StikPose = "idle" | "wait" | TapPose;
+/** The poses the app draws: idling, waiting for the coach's tip, wincing, and every reaction a tap can play. */
+export type StikPose = "idle" | "wait" | "wince" | TapPose;
 
 /** A cell of the sheet: its column and row. */
 type Cell = readonly [column: number, row: number];
@@ -35,6 +35,8 @@ export const STIK_ART: Record<StikPose, PoseArt> = {
   wait: { cells: row(0, 6), ms: 1140 },
   right: { cells: row(1, 8), once: true },
   miss: { cells: row(2, 8), once: true },
+  // One held frame of the miss row, as the web's delete dialog (`.deleteStik`).
+  wince: { cells: [[3, 2]], ms: 1000 },
   wave: {
     cells: [
       [5, 1],

@@ -1,4 +1,8 @@
 import {
+  type FreshSessionFailure,
+  freshSessionFailureOf,
+} from "@fluency-arcade/core/features/account/freshSession";
+import {
   type ProviderId,
   PROVIDERS,
 } from "@fluency-arcade/core/features/account/providers";
@@ -10,10 +14,6 @@ import type { AccountUser } from "@/server/data/user";
 import { renderAccountAgain } from "@/server/session";
 
 import { authClient } from "./authClient";
-import {
-  type FreshSessionFailure,
-  freshSessionFailureOf,
-} from "./deleteAccount";
 
 /** How a provider link went, read from the URL the link redirect returns to. */
 export type LinkResult = {

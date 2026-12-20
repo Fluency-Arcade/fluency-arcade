@@ -3,6 +3,7 @@ import { isPackId } from "@fluency-arcade/core/packs/index";
 
 import { readAnswerRows } from "@/features/study/server/data/due";
 
+import { readMissedCount } from "./data/wordbookItems";
 import { readWordbookBoards } from "./wordbookBoards";
 import { readWordbookGroups } from "./wordbookGroups";
 
@@ -13,7 +14,7 @@ import "server-only";
  * mix: every item grouped by label, whole (the app shows each group's first
  * rows and applies the search and filters itself, as the web does while
  * filtering), with FOCUS TODAY and PROGRESS, both from one read of its round
- * log. Null for a pack the server doesn't know. The caller has read the
+ * log, and the account menu's missed count. Null for a pack the server doesn't know. The caller has read the
  * session: the Wordbook route.
  */
 export async function readAppWordbook(
@@ -25,10 +26,11 @@ export async function readAppWordbook(
   }
 
   const rows = readAnswerRows(userId, packId);
-  const [book, boards] = await Promise.all([
+  const [book, boards, missed] = await Promise.all([
     readWordbookGroups(userId, packId, rows),
     readWordbookBoards(userId, packId, rows),
+    readMissedCount(userId, packId),
   ]);
 
-  return { book, boards };
+  return { book, boards, missed };
 }
