@@ -1,7 +1,7 @@
 import { RULES, SCRIPT_LESSON } from "@fluency-arcade/core/config/game";
 import { offeredGrammar } from "@fluency-arcade/core/game/minigames/shared/grammarGaps";
 import { en, type InterfaceText } from "@fluency-arcade/core/i18n/en";
-import { listPacks, loadPack } from "@fluency-arcade/core/packs/index";
+import { loadPack } from "@fluency-arcade/core/packs/index";
 import japanesePhrases from "@fluency-arcade/core/packs/ja-en/phrases.json";
 import kana from "@fluency-arcade/core/packs/ja-en/script.json";
 import hangul from "@fluency-arcade/core/packs/ko-en/script.json";
@@ -9,6 +9,7 @@ import { expect, type Locator, type Page, test } from "@playwright/test";
 import { createTranslator } from "next-intl";
 
 import { PACK_COOKIE } from "../src/features/language/packCookie";
+import { learnCourses } from "../src/features/learn/learnPage";
 import { setChip } from "./fixtures/chips";
 import { gameOver, hearts } from "./fixtures/duel";
 import { fakeSpeech, PACK as PRACTICE_PACK } from "./fixtures/guest";
@@ -1302,10 +1303,11 @@ for (const { pack, voice, script, groups, letters } of [
 
 /**
  * A Learn page's grammar point on Avalanche run's ready screen (#1031):
- * each pack's longest one keeps its chip and × on a 320px phone and the
- * test phone, with no sideways scroll.
+ * each Learn page's pack's longest one keeps its chip and × on a 320px
+ * phone and the test phone, with no sideways scroll. Learn pages are the
+ * courses learned from English (#1067).
  */
-for (const meta of listPacks()) {
+for (const meta of learnCourses()) {
   test(`Avalanche run's grammar point chip fits a phone in ${meta.target.name}, its longest point too`, async ({
     page,
     context,
