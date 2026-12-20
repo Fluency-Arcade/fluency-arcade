@@ -12,8 +12,8 @@ import type { Topic } from "@fluency-arcade/core/packs/topics";
 import type { GrammarItem, PackShell } from "@fluency-arcade/core/packs/types";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { Fragment } from "react";
 
+import { GrammarForm } from "@/components/GrammarForm";
 import { LangSpan } from "@/components/LangSpan";
 
 import { BreakdownList } from "./BreakdownList";
@@ -36,7 +36,7 @@ const offeredIds = ({ topics, grammar }: OfferedRows) => ({
   grammar: grammar.map((g) => g.id),
 });
 
-/** A grammar row's name: its form and its meaning in capitals (`은/는 TOPIC PARTICLE`), each in its own language; in words "Topic particle 은/는". */
+/** A grammar row's name: its form and its meaning in capitals (`은/는 TOPIC PARTICLE`), each in its own language and the words font; in words "Topic particle 은/는". */
 function grammarName(point: GrammarItem | undefined, pack: PackShell) {
   const { target, base } = pack.meta;
 
@@ -44,21 +44,14 @@ function grammarName(point: GrammarItem | undefined, pack: PackShell) {
     ? {
         name: (
           <>
-            {/* A line may break after each form's slash: `mon/ma/mes/…` is one long word. */}
-            <span lang={target.code} dir={target.dir}>
-              {point.target.split("/").map((form, i) => (
-                // Fixed while shown: the forms in their order.
-                <Fragment key={i}>
-                  {i > 0 && (
-                    <>
-                      /<wbr />
-                    </>
-                  )}
-                  {form}
-                </Fragment>
-              ))}
-            </span>{" "}
-            <LangSpan t={langText(base, point.base.toUpperCase())} />
+            <GrammarForm
+              t={langText(target, point.target)}
+              className={b.words}
+            />{" "}
+            <LangSpan
+              t={langText(base, point.base.toUpperCase())}
+              className={b.words}
+            />
           </>
         ),
         spoken: `${point.base.charAt(0).toUpperCase()}${point.base.slice(1)} ${point.target}`,

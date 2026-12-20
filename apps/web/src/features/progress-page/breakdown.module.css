@@ -111,6 +111,11 @@
   overflow-wrap: anywhere;
 }
 
+/* A grammar row's form and meaning are words: the words font, as the Learn page and the grammar chip draw them. */
+.words {
+  font-family: var(--font-words);
+}
+
 .cardUnplayed .name {
   font-weight: 400;
 }
