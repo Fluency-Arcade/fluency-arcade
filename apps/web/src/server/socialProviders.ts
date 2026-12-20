@@ -8,8 +8,6 @@ import "server-only";
 
 const ENV_PREFIX: Record<ProviderId, string> = {
   google: "GOOGLE",
-  github: "GITHUB",
-  discord: "DISCORD",
   // A Services ID, and a client secret JWT signed with the Apple key, which
   // Apple caps at 6 months (README: Accounts, ADR 0006).
   apple: "APPLE",
