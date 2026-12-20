@@ -248,7 +248,7 @@ The first time, with a cable:
 1. In Xcode, open **Settings → Accounts** and sign in with your Apple ID.
 2. Plug the iPhone into the Mac, unlock it and tap **Trust** when it asks about this computer.
 3. On the iPhone, turn on **Settings → Privacy & Security → Developer Mode** and restart when it asks (the switch shows up once Xcode has seen the phone).
-4. Run `pnpm --filter @fluency-arcade/mobile ios --device --configuration Release` from the repo root and pick your iPhone. The first run makes `apps/mobile/ios`. A Release build uploads its source maps to Sentry, so export `SENTRY_AUTH_TOKEN` in the shell first (or add `SENTRY_DISABLE_AUTO_UPLOAD=true` to build without uploading; see **Crash reports** below).
+4. If `app.json` changed since `apps/mobile/ios` was made, run `npx expo prebuild --clean` in `apps/mobile` first (see **Updates** below; then do step 5 as well). Run `pnpm --filter @fluency-arcade/mobile ios --device --configuration Release` from the repo root and pick your iPhone. A Release build uploads its source maps to Sentry, so export `SENTRY_AUTH_TOKEN` in the shell first (or add `SENTRY_DISABLE_AUTO_UPLOAD=true` to build without uploading; see **Crash reports** below).
 5. If the build stops on signing, open `apps/mobile/ios/FluencyArcade.xcworkspace`, select the **FluencyArcade** target, and under **Signing & Capabilities** pick your **(Personal Team)**. If Xcode says the bundle identifier is taken, set `ios.bundleIdentifier` in `app.json` to one of your own (for example `com.yourname.fluencyarcade`), but don't commit it. Then run step 4 again.
 6. The first launch is blocked until you trust yourself: on the iPhone, open **Settings → General → VPN & Device Management**, tap your Apple ID under Developer App and tap **Trust**.
 
@@ -272,6 +272,8 @@ npx eas-cli update --channel production --environment production --message "<PR 
 ```
 
 The update's bundle reads its `EXPO_PUBLIC_` values (the API URL, the Google client ids and the Sentry DSN) from the Expo project's `production` environment, not from `.env.production`: with `--environment`, `eas update` ignores the `.env` files. That environment holds a copy of `.env.production`; after changing that file, copy it again with `npx eas-cli env:push production --path .env.production --force`, and check it with `npx eas-cli env:list production`.
+
+A Release build only gets updates when its native project was made from the current `app.json`: `expo run` makes `apps/mobile/ios` and `apps/mobile/android` only when they are missing, and a folder made before updates were on keeps them off with no warning. So after any change to `app.json` (updates came on with #1104), run `npx expo prebuild --clean` from `apps/mobile` before the next Release build (it remakes both folders, so redo the signing step of **Install on your iPhone**), then check that `ios/FluencyArcade/Supporting/Expo.plist` has `EXUpdatesEnabled` true and the `u.expo.dev` URL (Android: `expo.modules.updates.EXPO_UPDATE_URL` in `android/app/src/main/AndroidManifest.xml`).
 
 A native change needs a new store build instead of an update: a new native library, a config plugin, or a native setting in `app.json` (icons, permissions, the splash screen). Each of those bumps `version` in `app.json`, which also cuts updates off from builds with the old version: publish their updates from the commit that has their `version`.
 
