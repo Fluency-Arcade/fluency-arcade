@@ -14,7 +14,7 @@ import { useReduceMotion } from "@/lib/useReduceMotion";
 import { colors } from "@/theme/theme";
 
 import graveyard from "../../../assets/brand/wordbies/graveyard.png";
-import { GROUND, STIK_LEFT } from "./wordbiesLayout";
+import { GROUND, STIK_LEFT, STOP, TAG, WORDBIE_SIZE } from "./wordbiesLayout";
 import { Knockout, Miss, type SceneSize, Walker } from "./WordbiesWalkers";
 
 /**
@@ -22,14 +22,18 @@ import { Knockout, Miss, type SceneSize, Walker } from "./WordbiesWalkers";
  * in from the right with their words on paper tags, the ones just
  * knocked out and the ones that just reached Stik. `overlay` sits over it: the countdown or the WAVE
  * band. Everything stops while the run is paused. It takes the board's
- * room left over, so with the keyboard up it shrinks and stays in view.
+ * room left over, so with the keyboard up it shrinks and stays in view, and
+ * sends its walk and widest tag (`onRoom`) so Wordbies and tags never
+ * overlap on a narrow phone (#1115).
  */
 export function WordbiesScene({
   state,
   overlay,
+  onRoom,
 }: {
   state: WordbiesState;
   overlay: ReactNode;
+  onRoom: (walk: number, wordbie: number, tag: number) => void;
 }) {
   const reduceMotion = useReduceMotion();
   const [scene, setScene] = useState<SceneSize | null>(null);
@@ -47,6 +51,7 @@ export function WordbiesScene({
         const { width, height } = e.nativeEvent.layout;
 
         setScene({ width, height });
+        onRoom(width - STOP, WORDBIE_SIZE.width, TAG.maxWidth);
       }}
       style={styles.scene}
     >
