@@ -539,6 +539,11 @@
   text-align: start;
 }
 
+/* SEND FEEDBACK has no icon: its name starts where the others' do, after a 16.8px icon and the gap. */
+.menuRowNoIcon {
+  padding-inline-start: calc(24px + 16.8px * var(--s));
+}
+
 /* SOUND's speaker: ink, with its waves in the darker teal that reads on the white row (board R54Kit). */
 .soundIcon {
   --accent: var(--player-ink);
@@ -615,6 +620,10 @@
 
   .menuRowValue {
     font-size: 14px;
+  }
+
+  .menuRowNoIcon {
+    padding-inline-start: 45px;
   }
 
   .menuRow .wordbookIcon,

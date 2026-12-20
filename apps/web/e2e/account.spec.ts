@@ -113,6 +113,11 @@ test("the account menu's shortcuts lead to the account page, where the username 
     await expect(menu.getByRole("menuitem", { name })).toBeVisible();
   }
 
+  // The build has no Sentry DSN, so SEND FEEDBACK would have nowhere to send.
+  await expect(
+    menu.getByRole("menuitem", { name: en.account.menu.feedback }),
+  ).toHaveCount(0);
+
   await menu.getByRole("menuitem", { name: en.account.menu.account }).click();
   await expect(page).toHaveURL("/account");
   await expect(

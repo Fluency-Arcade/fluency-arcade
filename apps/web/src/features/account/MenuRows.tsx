@@ -2,6 +2,7 @@ import {
   type DailyStatus,
   menuDaily,
 } from "@fluency-arcade/core/features/daily/daily";
+import * as Sentry from "@sentry/nextjs";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
@@ -105,5 +106,41 @@ export function AccountRow() {
       icon={<AccountIcon className={a.accountIcon} />}
       name={t("account.menu.account")}
     />
+  );
+}
+
+/** Opens Sentry's feedback form, removed again once it closes (Sentry's own-button example). */
+async function openFeedback(
+  feedback: NonNullable<ReturnType<typeof Sentry.getFeedback>>,
+) {
+  const form = await feedback.createForm({
+    onFormClose: () => form.removeFromDom(),
+    onFormSubmitted: () => form.removeFromDom(),
+  });
+
+  form.appendToDom();
+  form.open();
+}
+
+/**
+ * SEND FEEDBACK: Sentry's User Feedback form (ADR 0020). Not there when
+ * Sentry is off (no DSN), as it would have nowhere to send.
+ */
+export function FeedbackRow() {
+  const t = useTranslations();
+  const feedback = Sentry.getFeedback();
+
+  if (!feedback) {
+    return null;
+  }
+
+  return (
+    <MenuItem
+      className={`${a.menuRow} ${a.menuRowNoIcon}`}
+      onSelect={() => void openFeedback(feedback)}
+    >
+      <span className={a.menuRowName}>{t("account.menu.feedback")}</span>
+      <span aria-hidden="true">&gt;</span>
+    </MenuItem>
   );
 }

@@ -5,7 +5,7 @@ import { Button } from "../../components/ui/Button";
 import { MenuItem } from "../../components/ui/Menu";
 import { WordbookRow } from "../wordbook/WordbookRow";
 import { AccountInitial } from "./AccountInitial";
-import { AccountRow, DailyRow, LanguageRow } from "./MenuRows";
+import { AccountRow, DailyRow, FeedbackRow, LanguageRow } from "./MenuRows";
 import { SoundMenuRow } from "./SoundMenuRow";
 
 import a from "./account.module.css";
@@ -14,7 +14,7 @@ import a from "./account.module.css";
  * The account menu's contents (round 47, AcFinalMenu): the account's name,
  * on a phone the SOUND setting (round 54), then shortcuts to the
  * Wordbook, the daily challenge, the language step and
- * the account page, then SIGN OUT. Everything in it is read with the page,
+ * the account page, SEND FEEDBACK (#1109), then SIGN OUT. Everything in it is read with the page,
  * so it is complete the moment it opens.
  */
 export function AccountMenu({
@@ -49,6 +49,7 @@ export function AccountMenu({
       {daily && <DailyRow status={daily} />}
       <LanguageRow />
       <AccountRow />
+      <FeedbackRow />
       {signOutFailed && (
         <p className={a.linkError} role="alert">
           {t("account.signOutFailed")}
