@@ -22,18 +22,31 @@
  * - an optional `madeUp.json` (the level check's made-up words) passes
  *   `madeUpProblems` (`src/packs/madeUp.ts`), and the registry loads it;
  * - a word's `topics` are one or two real topic ids, none twice (the schema),
- *   and each pack's askable word count per topic is printed (#593).
+ *   and each pack's askable word count per topic is printed (#593);
+ * - a shared course (`en/`, #402) matches its schemas, and each of its
+ *   translation layers (`en-<base>/`) matches its own and passes
+ *   `layerProblems` (`src/packs/course.ts`): no entry, scene, line or
+ *   breakdown part left untranslated (a retired entry needs none), and no id
+ *   the course doesn't have. The joined pack is then checked like any other.
  *
  *   pnpm check:packs
  */
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
+import type { z } from "zod";
+
 import { sceneProblems } from "../src/features/story/scenes.ts";
 import { counterProblems } from "../src/game/minigames/numbers/counters.ts";
 import { sentenceProblems } from "../src/game/minigames/sentence-building/sentenceBuildingRounds.ts";
 import { topicWords } from "../src/game/minigames/shared/topicWords.ts";
 import { normalizeAnswer, withoutClarifier } from "../src/lib/matching.ts";
+import {
+  joinContent,
+  joinScenes,
+  joinShell,
+  layerProblems,
+} from "../src/packs/course.ts";
 import {
   askableWords,
   loadMadeUp,
@@ -43,13 +56,16 @@ import {
 import { madeUpProblems } from "../src/packs/madeUp.ts";
 import { noteProblems } from "../src/packs/notes.ts";
 import {
+  courseScenesSchema,
+  courseSchema,
   languagePackSchema,
+  layerSchema,
   madeUpSchema,
   scenesSchema,
   wordNotesSchema,
 } from "../src/packs/schema.ts";
 import { TOPICS } from "../src/packs/topics.ts";
-import type { WordItem } from "../src/packs/types.ts";
+import type { Course, CourseScene, WordItem } from "../src/packs/types.ts";
 import { PACKS_DIR, readJson } from "./packJson.mts";
 
 const FILES = [
@@ -62,6 +78,25 @@ const FILES = [
   "matching",
 ] as const;
 
+/** A shared course's files, and the optional ones a translation layer adds. */
+const COURSE_FILES = [
+  "meta",
+  "words",
+  "grammar",
+  "phrases",
+  "gaps",
+  "matching",
+] as const;
+const LAYER_FILES = [
+  "meta",
+  "feedback",
+  "words",
+  "grammar",
+  "phrases",
+  "gaps",
+  "scenes",
+] as const;
+
 // A count, not a flag: TypeScript would read a flag set inside `fail` as never changing.
 let failures = 0;
 const fail = (pack: string, message: string) => {
@@ -69,44 +104,159 @@ const fail = (pack: string, message: string) => {
   console.error(`✗ ${pack}: ${message}`);
 };
 
-for (const dir of readdirSync(PACKS_DIR, { withFileTypes: true }).filter((d) =>
-  d.isDirectory(),
-)) {
-  const name = dir.name;
+/** The folder's JSON files by name, each one missing failed (an optional one only read). */
+function readFiles(
+  name: string,
+  files: readonly string[],
+  optional: readonly string[] = [],
+): Record<string, unknown> {
   const raw: Record<string, unknown> = {};
 
-  for (const file of FILES) {
+  for (const file of [...files, ...optional]) {
     const path = join(PACKS_DIR, name, `${file}.json`);
 
     if (existsSync(path)) {
       raw[file] = readJson(path);
-    } else {
+    } else if (files.includes(file)) {
       fail(name, `missing ${file}.json`);
     }
   }
 
+  return raw;
+}
+
+/** Each schema issue as a failure, naming the file, the entry and its id. */
+function reportIssues(
+  name: string,
+  issues: z.core.$ZodIssue[],
+  raw: Record<string, unknown>,
+) {
+  for (const issue of issues) {
+    // A short path leaves `index` undefined.
+    const [file, index, ...rest]: (PropertyKey | undefined)[] = issue.path;
+    const entry =
+      typeof index === "number"
+        ? (raw[file as string] as { id?: string }[])[index]
+        : undefined;
+    const where = [
+      `${String(file)}.json`,
+      typeof index === "number"
+        ? `[${index}]${entry?.id ? ` ${entry.id}` : ""}`
+        : index,
+      ...rest,
+    ]
+      .filter((p) => p !== undefined)
+      .join(" ");
+
+    fail(name, `${where}: ${issue.message}`);
+  }
+}
+
+const dirs = readdirSync(PACKS_DIR, { withFileTypes: true })
+  .filter((d) => d.isDirectory())
+  .map((d) => d.name);
+
+/** Shared courses are named by their language alone (`en`); a layer by the course and its base (`en-ko`). */
+const courses = new Map<
+  string,
+  { course: Course; scenes: CourseScene[] } | null
+>();
+
+for (const name of dirs.filter((d) => !d.includes("-"))) {
+  const raw = readFiles(name, COURSE_FILES);
+  const course = courseSchema.safeParse(raw);
+  const scenes = courseScenesSchema.safeParse(
+    readJson(join(PACKS_DIR, name, "scenes.json")),
+  );
+
+  if (!course.success) {
+    reportIssues(name, course.error.issues, raw);
+  }
+
+  if (!scenes.success) {
+    for (const issue of scenes.error.issues) {
+      fail(name, `scenes.json ${issue.path.join(" ")}: ${issue.message}`);
+    }
+  }
+
+  courses.set(
+    name,
+    course.success && scenes.success
+      ? { course: course.data, scenes: scenes.data }
+      : null,
+  );
+
+  if (course.success && scenes.success) {
+    console.log(
+      `✓ ${name}: shared course, ${course.data.words.length} words, ${course.data.gaps.length} gaps, ${scenes.data.length} scenes`,
+    );
+  }
+}
+
+/**
+ * A layer's pack: its files checked and joined with the shared course's, or
+ * nothing if either fails. The joined scenes come with it.
+ */
+function joinedPack(name: string, courseName: string) {
+  const shared = courses.get(courseName);
+  const raw = readFiles(name, LAYER_FILES, ["matching"]);
+  const layer = layerSchema.safeParse(raw);
+
+  if (!layer.success) {
+    reportIssues(name, layer.error.issues, raw);
+
+    return null;
+  }
+
+  if (!shared) {
+    fail(name, `its shared course ${courseName}/ has failures`);
+
+    return null;
+  }
+
+  const problems = layerProblems(
+    { ...shared.course, scenes: shared.scenes },
+    layer.data,
+  );
+
+  for (const problem of problems) {
+    fail(name, problem);
+  }
+
+  if (problems.length > 0) {
+    return null;
+  }
+
+  return {
+    raw: {
+      ...joinShell(shared.course, layer.data),
+      ...joinContent(shared.course, layer.data),
+    },
+    scenes: joinScenes(shared.scenes, layer.data.scenes),
+  };
+}
+
+/** A folder's optional JSON file, if it has one. */
+const optionalJson = (name: string, file: string) => {
+  const path = join(PACKS_DIR, name, file);
+
+  return existsSync(path) ? readJson(path) : undefined;
+};
+
+for (const name of dirs.filter((d) => d.includes("-"))) {
+  const courseName = name.split("-")[0];
+  const isLayer = courses.has(courseName);
+  const layered = isLayer ? joinedPack(name, courseName) : null;
+
+  if (isLayer && !layered) {
+    continue;
+  }
+
+  const raw = layered?.raw ?? readFiles(name, FILES);
   const parsed = languagePackSchema.safeParse(raw);
 
   if (!parsed.success) {
-    for (const issue of parsed.error.issues) {
-      // A short path leaves `index` undefined.
-      const [file, index, ...rest]: (PropertyKey | undefined)[] = issue.path;
-      const entry =
-        typeof index === "number"
-          ? (raw[file as string] as { id?: string }[])[index]
-          : undefined;
-      const where = [
-        `${String(file)}.json`,
-        typeof index === "number"
-          ? `[${index}]${entry?.id ? ` ${entry.id}` : ""}`
-          : index,
-        ...rest,
-      ]
-        .filter((p) => p !== undefined)
-        .join(" ");
-
-      fail(name, `${where}: ${issue.message}`);
-    }
+    reportIssues(name, parsed.error.issues, raw);
 
     continue;
   }
@@ -219,10 +369,9 @@ for (const dir of readdirSync(PACKS_DIR, { withFileTypes: true }).filter((d) =>
     }
   }
 
-  const scenesPath = join(PACKS_DIR, name, "scenes.json");
-  const scenes = existsSync(scenesPath)
-    ? scenesSchema.safeParse(readJson(scenesPath))
-    : null;
+  const scenesJson = layered?.scenes ?? optionalJson(name, "scenes.json");
+  const scenes =
+    scenesJson === undefined ? null : scenesSchema.safeParse(scenesJson);
 
   if (scenes && !scenes.success) {
     for (const issue of scenes.error.issues) {
@@ -241,10 +390,10 @@ for (const dir of readdirSync(PACKS_DIR, { withFileTypes: true }).filter((d) =>
     }
   }
 
-  const madeUpPath = join(PACKS_DIR, name, "madeUp.json");
-  const madeUp = existsSync(madeUpPath)
-    ? madeUpSchema.safeParse(readJson(madeUpPath))
-    : null;
+  // A layer's made-up words are its shared course's: they are all in the language taught.
+  const madeUpJson = optionalJson(isLayer ? courseName : name, "madeUp.json");
+  const madeUp =
+    madeUpJson === undefined ? null : madeUpSchema.safeParse(madeUpJson);
 
   if (madeUp && !madeUp.success) {
     for (const issue of madeUp.error.issues) {

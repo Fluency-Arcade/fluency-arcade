@@ -8,8 +8,10 @@
  *
  * Word ids are `<target>.<first base answer>` (눈.eye, 눈.snow), with spaces in
  * the target as hyphens (el-gato.cat); gap ids are
- * `gap.<key words of the translation>` (gap.cat-sleeping). A clash gets a
- * numeric suffix.
+ * `gap.<key words of the translation>` (gap.cat-sleeping). A shared course's
+ * entries have no base side (#402), so theirs are the target alone (water,
+ * gap.<key words of the sentence>); its translation layers, keyed by those
+ * ids, are left alone. A clash gets a numeric suffix.
  */
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
@@ -47,19 +49,24 @@ const files: { name: string; kind: string; makeId: (e: Entry) => string }[] = [
     name: "words.json",
     kind: "word",
     makeId: (e) =>
-      `${String(e.target).replace(/\s+/g, "-")}.${slug([(e.base as string[])[0]])}`,
+      [
+        String(e.target).replace(/\s+/g, "-"),
+        ...(e.base ? [slug([(e.base as string[])[0]])] : []),
+      ].join("."),
   },
   {
     name: "grammar.json",
     kind: "grammar",
-    makeId: (e) => `grammar.${slug([e.base as string])}`,
+    makeId: (e) => `grammar.${slug([String(e.base ?? e.target)])}`,
   },
   {
     name: "gaps.json",
     kind: "gap",
     makeId: (e) => {
       const words =
-        (e.translation as string).toLowerCase().match(/[\p{L}\p{N}']+/gu) ?? [];
+        String(e.translation ?? e.sentence)
+          .toLowerCase()
+          .match(/[\p{L}\p{N}']+/gu) ?? [];
 
       return `gap.${slug(words.filter((w) => !STOPWORDS.has(w)))}`;
     },
@@ -72,7 +79,11 @@ for (const pack of readdirSync(PACKS_DIR, { withFileTypes: true }).filter((d) =>
   const loaded = files
     .map((f) => ({ ...f, path: join(PACKS_DIR, pack.name, f.name) }))
     .filter((f) => existsSync(f.path))
-    .map((f) => ({ ...f, entries: readJson(f.path) as Entry[] }));
+    .map((f) => ({ ...f, entries: readJson(f.path) }))
+    // A translation layer's files are keyed by id, not lists of entries.
+    .filter((f): f is typeof f & { entries: Entry[] } =>
+      Array.isArray(f.entries),
+    );
 
   const taken = new Set(
     loaded.flatMap((f) => f.entries.map((e) => e.id).filter(Boolean)),
