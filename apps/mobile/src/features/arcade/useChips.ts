@@ -8,16 +8,15 @@ import {
   type SettingRow,
   settingRow,
 } from "@fluency-arcade/core/features/arcade/settingRow";
-import {
-  offeredTopics,
-  playedTopic,
-} from "@fluency-arcade/core/game/minigames/shared/topicWords";
+import { topicChoice } from "@fluency-arcade/core/features/arcade/topicChoice";
+import { offeredTopics } from "@fluency-arcade/core/game/minigames/shared/topicWords";
 import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
 import { type Topic, TOPICS } from "@fluency-arcade/core/packs/topics";
 import type { LanguagePack, PackShell } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "use-intl";
 
 import { useSettings } from "@/features/settings/SettingsProvider";
+import { storedTopic } from "@/features/settings/storedSettings";
 import type {
   AppArcadeGame,
   AppWordGame,
@@ -118,15 +117,15 @@ export function useDirectionSetting(pack: PackShell): GameSetting {
   };
 }
 
-/** The topic a word game plays with this text: its stored TOPIC where the pack offers it for the text, else undefined (ALL). */
+/** The topic a word game plays with this text: the TOPIC stored for that text where the pack offers it for the text, else undefined (ALL). Themes only: the app's TOPIC has no grammar points. */
 export function usePlayedTopic(
   game: AppWordGame,
   pack: LanguagePack,
   text: RaceText,
 ): Topic | undefined {
-  const { topic } = useSettings();
+  const settings = useSettings();
 
-  return playedTopic(pack, topic[game], text);
+  return topicChoice(pack, text, storedTopic(settings, game, text)).topic;
 }
 
 /**
@@ -168,7 +167,7 @@ export function useTopicSetting(
       values,
       open: offered[text].length > 0 ? ["all", ...offered[text]] : [],
       value: played ?? "all",
-      set: (topic) => setTopic(game, topic),
+      set: (topic) => setTopic(game, text, topic),
       name: (v) => (v === "all" ? t("topics.all") : t(`topics.names.${v}`)),
     }),
   };

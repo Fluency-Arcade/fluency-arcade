@@ -97,6 +97,14 @@ export const APP_WORD_GAMES = [
 
 export type AppWordGame = (typeof APP_WORD_GAMES)[number];
 
+/** The word games that also play SENTENCES, each with a TOPIC of its own for them (#1005). */
+export const APP_SENTENCE_GAMES = [
+  "typing-race",
+  "listening",
+] as const satisfies readonly AppWordGame[];
+
+export type AppSentenceGame = (typeof APP_SENTENCE_GAMES)[number];
+
 /**
  * Whether a game's ARCADE card is dimmed, opening nothing: Listening or
  * Ticket office with no voice on the device that `speaks` the language, or a minigame the

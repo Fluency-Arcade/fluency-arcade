@@ -30,8 +30,8 @@ interface Settings extends StoredSettings {
   difficultyFor: (game: AppArcadeGame) => Difficulty;
   /** Sets `game`'s own difficulty, from the chip on its ready screen. */
   setGameDifficulty: (game: AppArcadeGame, difficulty: Difficulty) => void;
-  /** Sets a word game's TOPIC, from its SETTINGS pop-up. */
-  setTopic: (game: AppWordGame, topic: Topic | "all") => void;
+  /** Sets a word game's TOPIC for this text, from its SETTINGS pop-up: under SENTENCES its own (#1005). */
+  setTopic: (game: AppWordGame, text: RaceText, topic: Topic | "all") => void;
   setDirection: (direction: Direction) => void;
   setStudyDirection: (direction: Direction) => void;
   /** Sets a study deck's exercise, from its list on the shelf. */
@@ -63,7 +63,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   const set = <
     K extends Exclude<
       keyof StoredSettings,
-      "ownDifficulty" | "topic" | "studyExercise"
+      "ownDifficulty" | "topic" | "sentenceTopic" | "studyExercise"
     >,
   >(
     setting: K,
@@ -87,9 +87,13 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
           }));
           void saveOwnDifficulty(game, difficulty);
         },
-        setTopic: (game, topic) => {
-          setSettings((s) => ({ ...s, topic: { ...s.topic, [game]: topic } }));
-          void saveTopic(game, topic);
+        setTopic: (game, text, topic) => {
+          setSettings((s) =>
+            text === "sentences" && game !== "wordbies"
+              ? { ...s, sentenceTopic: { ...s.sentenceTopic, [game]: topic } }
+              : { ...s, topic: { ...s.topic, [game]: topic } },
+          );
+          void saveTopic(game, text, topic);
         },
         setDirection: (direction) => set("direction", direction),
         setStudyDirection: (direction) => set("studyDirection", direction),
