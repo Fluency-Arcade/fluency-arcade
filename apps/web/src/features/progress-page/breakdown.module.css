@@ -428,6 +428,22 @@
   .line:last-child {
     grid-column: 1 / -1;
   }
+
+  /* A grammar card: RIGHT beside the ring, then SPEED's line and its label's, each across the card (same specificity as the rules above, so these come after them). */
+  .pointBody {
+    min-height: calc(
+      var(--ring-size) + 2 * (var(--figure-gap) + var(--figure-line))
+    );
+  }
+
+  .pointBody .line:last-child {
+    grid-row: 3;
+    grid-column: 1 / -1;
+  }
+
+  .pointBody .line:nth-child(2) {
+    grid-row: 4;
+  }
 }
 
 /* ---------- Under 340px: an opened card's charts one across ---------- */
