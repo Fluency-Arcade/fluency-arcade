@@ -165,7 +165,6 @@ export const en = {
     /** The link to take the check again. */
     findMyLevel: "FIND MY LEVEL",
   },
-  /** A solo game over's offer to move the difficulty, in the games after a level check (board Lv59Adjust). */
   /** The script lesson at `/read` (#995, round 71 option D), opened by NOT YET on the level check. */
   script: {
     pageTitle: "Learn to read",
@@ -190,6 +189,7 @@ export const en = {
     japanese: { title: "LEARN HIRAGANA", done: "HIRAGANA DONE" },
     han: { title: "LEARN CHINESE", done: "CHINESE DONE" },
   },
+  /** A solo game over's offer to move the difficulty, in the games after a level check (board Lv59Adjust). */
   levelNudge: {
     upTitle: "TOO EASY?",
     upLine:
