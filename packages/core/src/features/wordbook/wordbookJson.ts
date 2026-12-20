@@ -230,7 +230,13 @@ export function appWordbookFromJson(v: unknown): AppWordbook | null {
 
   const book = groupsFromJson(v.book);
 
-  return book && { book, boards: v.boards };
+  return (
+    book && {
+      book,
+      boards: v.boards,
+      missed: isCount(v.missed) ? v.missed : null,
+    }
+  );
 }
 
 const REASONS = [

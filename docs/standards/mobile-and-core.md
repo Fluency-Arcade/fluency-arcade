@@ -12,6 +12,7 @@ The **mobile app** (`apps/mobile`) follows the same rules wherever they aren't a
 - **A text column beside an icon in a row has `flexShrink: 1`.** Yoga doesn't shrink a row's children by default, so text in a column beside an icon keeps its widest line and runs past its container instead of wrapping. Why: PRACTISE N DUE's ABOUT N MIN line ran over the button's border on a 320dp-wide phone.
 
 - **A `TextInput` drawn as something else pins its caret to the end.** A field hidden under boxes or cells (`opacity: 0`, `caretHidden`) passes `selection={{ start: value.length, end: value.length }}`, as the web's field keeps its caret at the end. Why: Android still moves the hidden caret to wherever the player taps, so the next character lands in the middle of the answer and the outlined next box no longer marks where it goes (Ticket office's boxes, #777).
+- **A control that starts a request ignores presses while one is in flight**, through a guard set at once (`useInFlight` in `apps/mobile/src/lib`, a ref), not only a `disabled` driven by state. Why: React Native can hand over a double tap's second press before the re-render that disables the button, so UNLINK sent two unlinks and showed "didn't work" under a method that was gone; the web's DOM button is already disabled by the next click (#1101).
 
 ## Core (from §7)
 

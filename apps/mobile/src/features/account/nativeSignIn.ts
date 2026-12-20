@@ -5,6 +5,8 @@ import * as Crypto from "expo-crypto";
 import { envText } from "@/lib/envText";
 
 import { authClient } from "./authClient";
+import { type LinkFailure, linkFailureOf } from "./linkFailure";
+import type { NativeProvider } from "./signInButtons";
 
 /**
  * Google's iOS client id, empty until one is set up; without it, Google on
@@ -22,12 +24,19 @@ GoogleSignin.configure({
   iosClientId: GOOGLE_IOS_CLIENT_ID,
 });
 
+/** A provider's ID token from its native sheet, which Better Auth signs in or links with. */
+type IdToken = {
+  token: string;
+  nonce?: string;
+  user?: { name: { firstName?: string; lastName?: string } };
+};
+
 /**
  * Apple's native sheet, with the name and email scopes and a nonce Apple puts
  * in the identity token hashed (SHA-256), which the server checks against the
- * raw one. Resolves true when sign-in failed; closing the sheet is no error.
+ * raw one. Null when the player closed the sheet; throws when it failed.
  */
-export async function signInWithApple(): Promise<boolean> {
+async function appleIdToken(): Promise<IdToken | null> {
   const nonce = Crypto.randomUUID();
   const hashed = await Crypto.digestStringAsync(
     Crypto.CryptoDigestAlgorithm.SHA256,
@@ -50,46 +59,42 @@ export async function signInWithApple(): Promise<boolean> {
       "code" in e &&
       e.code === "ERR_REQUEST_CANCELED"
     ) {
-      return false;
+      return null;
     }
 
     throw e;
   }
 
   if (credential.identityToken == null) {
-    return true;
+    throw new Error("Apple gave no identity token");
   }
 
   // Apple gives the name only here, at the first sign-in, never in the token.
   const { givenName, familyName } = credential.fullName ?? {};
-  const { error } = await authClient.signIn.social({
-    provider: "apple",
-    idToken: {
-      token: credential.identityToken,
-      nonce,
-      user: {
-        name: {
-          firstName: givenName ?? undefined,
-          lastName: familyName ?? undefined,
-        },
+
+  return {
+    token: credential.identityToken,
+    nonce,
+    user: {
+      name: {
+        firstName: givenName ?? undefined,
+        lastName: familyName ?? undefined,
       },
     },
-  });
-
-  return error != null;
+  };
 }
 
 /**
- * Google's native account picker. Resolves true when sign-in failed; closing
- * the picker is no error.
+ * Google's native account picker. Null when the player closed it; throws
+ * when it failed.
  */
-export async function signInWithGoogle(): Promise<boolean> {
+async function googleIdToken(): Promise<IdToken | null> {
   await GoogleSignin.hasPlayServices();
 
   const response = await GoogleSignin.signIn();
 
   if (response.type === "cancelled") {
-    return false;
+    return null;
   }
 
   // The app keeps its own session, never Google's: forgetting the account
@@ -98,15 +103,55 @@ export async function signInWithGoogle(): Promise<boolean> {
   await signOutOfGoogle();
 
   if (response.data.idToken == null) {
-    return true;
+    throw new Error("Google gave no ID token");
   }
 
-  const { error } = await authClient.signIn.social({
-    provider: "google",
-    idToken: { token: response.data.idToken },
-  });
+  return { token: response.data.idToken };
+}
+
+/** The provider's native sheet; null when the player closed it, and throws when it failed. */
+const nativeIdToken = (provider: NativeProvider) =>
+  provider === "apple" ? appleIdToken() : googleIdToken();
+
+/**
+ * Signs in through the provider's native sheet. Resolves true when sign-in
+ * failed; closing the sheet is no error.
+ */
+export async function signInNatively(
+  provider: NativeProvider,
+): Promise<boolean> {
+  const idToken = await nativeIdToken(provider);
+
+  if (!idToken) {
+    return false;
+  }
+
+  const { error } = await authClient.signIn.social({ provider, idToken });
 
   return error != null;
+}
+
+/**
+ * Links the provider to the signed-in account through its native sheet
+ * (the account page's LINK). Null once linked or when the player closed the
+ * sheet, else why it wasn't; throws when the sheet failed.
+ */
+export async function linkNatively(
+  provider: NativeProvider,
+): Promise<LinkFailure | null> {
+  const idToken = await nativeIdToken(provider);
+
+  if (!idToken) {
+    return null;
+  }
+
+  // Apple's name is for a new account only; linking keeps the account's own.
+  const { error } = await authClient.linkSocial({
+    provider,
+    idToken: { token: idToken.token, nonce: idToken.nonce },
+  });
+
+  return error ? linkFailureOf(error.code) : null;
 }
 
 /**

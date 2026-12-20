@@ -11,11 +11,7 @@ import { BORDER, colors, fonts } from "@/theme/theme";
 import { API_URL, authClient } from "./authClient";
 import { BRAND_BUTTON, BrandButton } from "./BrandButton";
 import { EmailSignIn } from "./EmailSignIn";
-import {
-  GOOGLE_IOS_CLIENT_ID,
-  signInWithApple,
-  signInWithGoogle,
-} from "./nativeSignIn";
+import { GOOGLE_IOS_CLIENT_ID, signInNatively } from "./nativeSignIn";
 import { signInButtons } from "./signInButtons";
 
 const BUTTONS = signInButtons(
@@ -85,18 +81,19 @@ function ProviderButton({
         buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.BLACK}
         cornerRadius={BRAND_BUTTON.cornerRadius}
         style={styles.apple}
-        onPress={() => onChoose(signInWithApple)}
+        onPress={() => onChoose(() => signInNatively("apple"))}
       />
     );
   }
 
-  // Apple's native sign-in returned above, so a native one here is Google's.
   return (
     <BrandButton
       provider={provider}
       disabled={disabled}
       onPress={() =>
-        onChoose(native ? signInWithGoogle : () => signInInBrowser(provider))
+        onChoose(() =>
+          native ? signInNatively(provider) : signInInBrowser(provider),
+        )
       }
     />
   );
