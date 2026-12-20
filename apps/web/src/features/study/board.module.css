@@ -82,10 +82,14 @@
 }
 
 .cycle {
+  /* The value's width, between ◂ and ▸, for its font size below. */
+  --value-width: calc(100cqi - 2 * var(--arrow) - 16px);
+
   display: grid;
   grid-template-columns: var(--arrow) 1fr var(--arrow);
   gap: 8px;
   align-items: center;
+  container-type: inline-size;
 }
 
 .arrow {
@@ -134,14 +138,18 @@
   text-align: center;
 }
 
+/* One line at every width, so a row's height and its ▸ never move as it is stepped. */
 .valueName {
   display: inline-flex;
-  flex-wrap: wrap;
   gap: 0 8px;
   justify-content: center;
-  font-size: calc(20px * var(--s));
+
+  /* Smaller where the row is narrow, so the longest (SENTENCE BUILDING,
+     TROUBLE WORDS and a count) still fits: about 11.5em at this spacing. */
+  font-size: min(calc(20px * var(--s)), var(--value-width) / 11.5);
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
 }
 
 .valueMissed {
@@ -157,9 +165,12 @@
 
 .line {
   font-family: var(--font-words);
-  font-size: calc(14px * var(--s));
+
+  /* The longest line ("missed in your last game") is about 12.5em. */
+  font-size: min(calc(14px * var(--s)), var(--value-width) / 12.5);
   line-height: 1.2;
   color: var(--muted);
+  white-space: nowrap;
 }
 
 /* The dot strip: where the value sits in its list. */
@@ -429,9 +440,14 @@
 
 /* A phone: label over control, and the panel becomes a line over START, pinned to the bottom. */
 @media (width < 600px) {
+  .layout {
+    padding-right: 0;
+  }
+
   .board {
     flex: 1;
     justify-content: space-around;
+    padding-right: 8px;
     padding-left: 14px;
     box-shadow: none;
   }

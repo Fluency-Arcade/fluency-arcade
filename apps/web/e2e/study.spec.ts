@@ -431,6 +431,33 @@ test("a BOTH session asks each card in the way it's due, and empties DUE both wa
   await expect(page.getByText(en.study.board.nothing)).toBeVisible();
 });
 
+test("stepping DECK and TYPE on a 320px phone moves no row and no ▸", async ({
+  page,
+  signedIn,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await seedHistory(signedIn.id, [
+    {
+      daysAgo: 1,
+      rounds: WORDS.slice(0, PRACTICE_MIN_MISSED).map((w) => wrong(w)),
+    },
+  ]);
+  await openStudy(page);
+
+  for (const label of [deck, type]) {
+    const next = option(page, label).getByRole("button", {
+      name: t("study.board.next", { option: label }),
+    });
+    const first = await next.boundingBox();
+
+    // Round every value the row can take (LAST GAME, SENTENCE BUILDING…).
+    for (let i = 0; i < 7; i++) {
+      await next.click();
+      expect(await next.boundingBox()).toEqual(first);
+    }
+  }
+});
+
 test("SIZE's slider deals fewer cards", async ({ page, signedIn }) => {
   const missed = WORDS.slice(0, PRACTICE_MIN_MISSED);
 
