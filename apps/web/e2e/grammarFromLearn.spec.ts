@@ -1,0 +1,117 @@
+import { fullSentence } from "@fluency-arcade/core/game/minigames/sentence-building/sentenceBuildingRounds";
+import { en } from "@fluency-arcade/core/i18n/en";
+import { askableGaps, loadPack } from "@fluency-arcade/core/packs/index";
+import { expect, type Page } from "@playwright/test";
+
+import { learnContent, learnPath } from "../src/features/learn/learnPage";
+import { closeSettings, openSettings, settingValue } from "./fixtures/chips";
+import { test } from "./fixtures/guest";
+import { expectHydrated } from "./fixtures/hydration";
+import { t } from "./fixtures/text";
+
+/**
+ * A grammar point on a language's Learn page (#1031): pressing it picks
+ * the pack and opens Avalanche run on SENTENCES with only that point's gap
+ * sentences, shown as a chip whose × goes back to the player's own
+ * settings. The guest starts in Spanish, so the press must pick Korean.
+ */
+
+/** The TOPIC menu in the open SETTINGS pop-up. */
+const topicMenu = (page: Page) =>
+  page.getByRole("dialog").getByRole("combobox", { name: en.topics.label });
+
+/** Each word of the run's text: every one is its own span. */
+const raceText = (page: Page) =>
+  page
+    .locator("label")
+    .filter({ hasText: en.race.textLabel })
+    .locator("[lang='ko'] > span");
+
+test.beforeEach(async ({ page }) => {
+  // The one-time keyboard tip already seen, so START goes straight to play.
+  await page.addInitScript(() => {
+    localStorage.setItem("keyboardTip.ko", "1");
+  });
+});
+
+test("a guest presses a Korean grammar point on its Learn page and plays only its sentences", async ({
+  page,
+}) => {
+  const pack = await loadPack("ko-en");
+  const point = learnContent(pack).grammar.at(0);
+
+  if (!point) {
+    throw new Error("No grammar point on the Korean Learn page");
+  }
+
+  // A sentence is typed word by word, its gap filled, split at any space.
+  const words = new Set(
+    askableGaps(pack)
+      .filter((g) => g.tests === point.id)
+      .flatMap((g) => fullSentence(g).split(/\s+/u)),
+  );
+  const clear = page.getByRole("button", {
+    name: t("readyChips.grammarClear", {
+      form: point.form.text,
+      name: point.meaning.text,
+    }),
+  });
+
+  await page.goto(learnPath("Korean"));
+  // A form, so it works before hydration too.
+  await page
+    .locator("section[aria-labelledby='learn-grammar']")
+    .getByRole("button")
+    .filter({ hasText: point.form.text })
+    .click();
+  await expect(page).toHaveURL(
+    `/arcade/avalanche-run?grammar=${encodeURIComponent(point.id)}`,
+  );
+  await expectHydrated(clear);
+
+  // WORDS and TOPIC don't apply: greyed at what plays.
+  await openSettings(page);
+  await expect(
+    settingValue(page, en.race.textLabel, en.race.texts.sentences),
+  ).toBeChecked();
+  await expect(
+    settingValue(page, en.race.textLabel, en.race.texts.words),
+  ).toBeDisabled();
+  await expect(topicMenu(page)).toBeDisabled();
+  await closeSettings(page);
+
+  await page.getByRole("button", { name: en.start }).click();
+
+  const text = raceText(page);
+
+  await expect(text.first()).toBeVisible();
+
+  for (const word of await text.allInnerTexts()) {
+    expect(words).toContain(word);
+  }
+
+  // A reload keeps it; the × goes back to the player's own settings.
+  await page.reload();
+  await expectHydrated(clear);
+  await clear.click();
+  await expect(page).toHaveURL("/arcade/avalanche-run");
+  await expect(clear).toHaveCount(0);
+  await expect(page.getByRole("button", { name: en.start })).toBeFocused();
+  await openSettings(page);
+  await expect(
+    settingValue(page, en.race.textLabel, en.race.texts.words),
+  ).toBeChecked();
+  await expect(topicMenu(page)).toBeEnabled();
+});
+
+test("an unknown grammar point is ignored", async ({ page }) => {
+  await page.goto("/arcade/avalanche-run?grammar=grammar.made-up");
+  await openSettings(page);
+  await expect(
+    settingValue(page, en.race.textLabel, en.race.texts.words),
+  ).toBeEnabled();
+  await closeSettings(page);
+  await expect(
+    page.getByRole("button", { name: /^Stop playing only / }),
+  ).toHaveCount(0);
+});
