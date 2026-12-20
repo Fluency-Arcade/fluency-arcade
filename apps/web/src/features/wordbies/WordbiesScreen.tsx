@@ -41,7 +41,7 @@ export function WordbiesScreen() {
   const { user, bests } = useScreenAccount();
   const wordsFrom = useWordsFrom("wordbies", shell.meta.id, pack, user != null);
   const answerBy = useAnswerBy("wordbies", "words").value;
-  const topic = useTopic("wordbies", pack, "words").played;
+  const topic = useTopic("wordbies", pack, "words").topic;
 
   return (
     <PortalRoot

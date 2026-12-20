@@ -44,13 +44,14 @@ export function RaceScreen({
   settings,
 }: MinigameScreenProps) {
   const text = raceTextSetting.useValue();
-  const topic = useTopic("typing-race", pack, text).played;
+  const { topic, grammar } = useTopic("typing-race", pack, text);
   const { state, now, secondsSurvived, start, type, enter } = useRace(
     pack,
     difficulty,
     text,
     mix,
     topic,
+    grammar,
   );
   const tip = useKeyboardTip(
     TYPES_ANSWERS,
