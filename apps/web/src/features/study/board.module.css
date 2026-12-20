@@ -138,7 +138,9 @@
   text-align: center;
 }
 
-/* One line at every width, so a row's height and its ▸ never move as it is stepped. */
+/* One line at every width, so a row's height and its ▸ never move as it is
+   stepped. Its height is set, not its text's: the count (in the pack's words
+   font) and the skeleton's blocks are as tall as the name. */
 .valueName {
   display: inline-flex;
   gap: 0 8px;
@@ -146,8 +148,10 @@
 
   /* Smaller where the row is narrow, so the longest (SENTENCE BUILDING,
      TROUBLE WORDS and a count) still fits: about 11.5em at this spacing. */
+  height: 1.2em;
   font-size: min(calc(20px * var(--s)), var(--value-width) / 11.5);
   font-weight: 700;
+  line-height: 1.2;
   letter-spacing: 0.1em;
   white-space: nowrap;
 }
