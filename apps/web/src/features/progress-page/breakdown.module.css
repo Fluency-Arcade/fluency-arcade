@@ -326,18 +326,6 @@
     padding-top: 18px;
   }
 
-  /* Equal cells, one per name, as the window switch has. */
-  .top > .switch {
-    display: grid;
-    flex: 0 0 auto;
-    grid-auto-columns: minmax(0, 1fr);
-    grid-auto-flow: column;
-  }
-
-  .top > .switch > a {
-    padding: 0 14px;
-  }
-
   .caption {
     padding-bottom: 16px;
   }
@@ -421,6 +409,20 @@
 }
 
 /* ---------- Desktop: wider columns, figures on one line ---------- */
+
+/* Four equal cells beside BREAKDOWN only once the card has room for them; narrower, the switch wraps under it as on a phone. */
+@media (width >= 768px) {
+  .top > .switch {
+    display: grid;
+    flex: 0 0 auto;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+  }
+
+  .top > .switch > a {
+    padding: 0 14px;
+  }
+}
 
 @media (width >= 1200px) {
   .table {
