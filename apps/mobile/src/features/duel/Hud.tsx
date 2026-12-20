@@ -13,14 +13,21 @@ import { colors, fonts } from "@/theme/theme";
 
 import { StageProgress } from "./StageProgress";
 
-/** Top of the board: your hearts, the score, and stage progress underneath (a daily challenge's squares, or `progress`, instead). */
+/**
+ * Top of the board: your hearts, the score, and stage progress underneath (a
+ * daily challenge's squares, or `progress`, instead). An `arcade` game with
+ * a scene (Ticket office) has no stage bar: its stage is named over the
+ * score, and its combo stands beside it, its points shown in the scene.
+ */
 export function Hud({
   state,
   progress,
+  arcade = false,
 }: {
   state: DuelState;
   /** In the stage bar's place: a story game's line squares. */
   progress?: ReactNode;
+  arcade?: boolean;
 }) {
   const t = useTranslations();
   const { hearts, maxHearts, outcome, phase, score, hurtKey, fxKey } = state;
@@ -57,13 +64,17 @@ export function Hud({
           {state.practice && (
             <Text style={styles.best}>{t("practice.tag")}</Text>
           )}
-          {state.best != null && (
-            <Text style={styles.best}>
-              {t("best", { score: padScore(state.best) })}
-            </Text>
-          )}
+          <BestLine state={state} arcade={arcade} />
           <View style={styles.scoreRow}>
-            {scored != null && (
+            {arcade && state.combo > 1 && (
+              <Text
+                accessibilityLabel={t("arcade.comboAria", { n: state.combo })}
+                style={styles.combo}
+              >
+                {t("arcade.combo", { n: state.combo })}
+              </Text>
+            )}
+            {!arcade && scored != null && (
               <PointsTag
                 key={fxKey}
                 label={t("pointsLabel", { points: scored })}
@@ -78,14 +89,32 @@ export function Hud({
           </View>
         </View>
       </View>
-      {progress ??
-        (daily ? (
-          <DailyProgress state={state} />
-        ) : (
-          <StageProgress state={state} />
-        ))}
+      {!arcade &&
+        (progress ??
+          (daily ? (
+            <DailyProgress state={state} />
+          ) : (
+            <StageProgress state={state} />
+          )))}
     </>
   );
+}
+
+/** Over the score: the account's best once read, an arcade game's stage before it. */
+function BestLine({ state, arcade }: { state: DuelState; arcade: boolean }) {
+  const t = useTranslations();
+  const best = state.best != null && t("best", { score: padScore(state.best) });
+
+  if (arcade) {
+    return (
+      <Text style={styles.best}>
+        {t("arcade.stage", { stage: state.stage })}
+        {best && ` · ${best}`}
+      </Text>
+    );
+  }
+
+  return best && <Text style={styles.best}>{best}</Text>;
 }
 
 /** The web's `tagIn`: 240 ms, rising 8 points into view in 3 steps. */
@@ -145,6 +174,15 @@ const styles = StyleSheet.create({
     fontSize: 20,
     color: colors.ink,
     backgroundColor: colors.player,
+  },
+  // An arcade game's combo beside the score, from two right in a row.
+  combo: {
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    fontFamily: fonts.pixelBold,
+    fontSize: 14,
+    color: colors.ink,
+    backgroundColor: colors.accent,
   },
   score: {
     fontFamily: fonts.pixelBold,

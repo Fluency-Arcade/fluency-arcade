@@ -27,17 +27,20 @@ export function GameOverPanel({
   pack,
   onStart,
   nudge,
+  result,
 }: {
   state: DuelState;
   pack: LanguagePack;
   onStart: () => void;
   nudge: ReactNode;
+  /** In the score's place: a game's own result (Ticket office's SCORE · SERVED). */
+  result?: string;
 }) {
   const t = useTranslations();
   const misses = missesOf(state.rounds);
   const phrase = pack.feedback.gameOver;
 
-  const score = t("finalScore", { score: state.score });
+  const score = result ?? t("finalScore", { score: state.score });
 
   useAnnounce(
     `${t("gameOver")}. ${score}${state.newBest ? `. ${t("newBest")}` : ""}`,
