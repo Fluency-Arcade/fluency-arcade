@@ -13,6 +13,7 @@ import {
   startStudy,
   stepOnce,
   stepTo,
+  studyBoard,
   TO_BASE,
   TO_TARGET,
 } from "./fixtures/study";
@@ -448,12 +449,21 @@ test("stepping DECK and TYPE on a 320px phone moves no row and no ▸", async ({
     const next = option(page, label).getByRole("button", {
       name: t("study.board.next", { option: label }),
     });
-    const first = await next.boundingBox();
+    // ▸'s place on the board: a click may scroll the page, under START.
+    const place = async () => {
+      const [at, board] = await Promise.all([
+        next.boundingBox(),
+        studyBoard(page).boundingBox(),
+      ]);
+
+      return at && board && { ...at, x: at.x - board.x, y: at.y - board.y };
+    };
+    const first = await place();
 
     // Round every value the row can take (LAST GAME, SENTENCE BUILDING…).
     for (let i = 0; i < 7; i++) {
       await next.click();
-      expect(await next.boundingBox()).toEqual(first);
+      expect(await place()).toEqual(first);
     }
   }
 });

@@ -41,7 +41,9 @@ guest(
       en.study.sets.missed,
     );
     await expect(studyBoard(page)).toContainText(en.study.guestTitle);
-    await expect(page.getByText(en.study.signInToStudy)).toBeVisible();
+    await expect(
+      page.getByText(en.study.signInToStudy, { exact: true }),
+    ).toBeVisible();
     await expect(
       option(page, en.study.board.type).getByRole("button").first(),
     ).toHaveAttribute("aria-disabled", "true");
@@ -70,7 +72,7 @@ guest(
   async ({ page }) => {
     await openStudy(page, "/study?missed=nope.nope&from=avalanche-run");
     await expect(option(page, en.study.board.deck)).toContainText(
-      en.study.sets.new,
+      en.study.sets.due,
     );
   },
 );

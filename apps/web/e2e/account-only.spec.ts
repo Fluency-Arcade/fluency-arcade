@@ -113,7 +113,9 @@ test("Enter on study mode's SIZE starts nothing for a guest", async ({
   await page.keyboard.press("Enter");
   await page.waitForLoadState("networkidle");
   await expect(page.getByText(en.study.loadFailed)).toHaveCount(0);
-  await expect(page.getByText(en.study.signInToStudy)).toBeVisible();
+  await expect(
+    page.getByText(en.study.signInToStudy, { exact: true }),
+  ).toBeVisible();
 });
 
 test("the Wordbook asks a guest to sign in", async ({ page }) => {

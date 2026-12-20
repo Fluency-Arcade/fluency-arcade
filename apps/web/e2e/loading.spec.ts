@@ -320,6 +320,8 @@ guest(
     await arcade.context().close();
 
     const study = await staticShell(page, browser, "/study");
+    // A phone shows YOUR SESSION as a line over START, without its label.
+    const phone = (page.viewportSize()?.width ?? 0) < 600;
 
     for (const label of [
       en.study.board.deck,
@@ -327,7 +329,7 @@ guest(
       en.study.board.direction,
       en.study.board.size,
       en.study.board.type,
-      en.study.board.session,
+      ...(phone ? [] : [en.study.board.session]),
     ]) {
       await expectPainted(study, label);
     }
