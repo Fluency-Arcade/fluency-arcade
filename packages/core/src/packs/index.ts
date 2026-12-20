@@ -117,6 +117,7 @@ const PACKS: Record<string, PackEntry> = {
     },
     loadContent: async () => (await import("./pl-en/content.ts")).content,
     loadScenes: async () => (await import("./pl-en/story.ts")).story.scenes,
+    loadMadeUp: async () => (await import("./pl-en/madeUp.ts")).madeUp,
     spellNumber: spellPolish,
   },
   "ja-en": {

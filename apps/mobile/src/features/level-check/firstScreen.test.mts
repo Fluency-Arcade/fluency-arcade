@@ -34,7 +34,7 @@ describe("firstScreen", () => {
   });
 
   it("is the hub on a pack with no made-up words", () => {
-    assert.equal(firstScreen({ ...NEW, packId: "pl-en" }), "hub");
+    assert.equal(firstScreen({ ...NEW, packId: "en-ko" }), "hub");
   });
 
   it("waits while it asks whether the account has played", () => {
@@ -51,6 +51,6 @@ describe("asksPlayed", () => {
     assert.equal(asksPlayed(NEW), true);
     assert.equal(asksPlayed({ ...NEW, packId: null }), false);
     assert.equal(asksPlayed({ ...NEW, levelCheck: "done" }), false);
-    assert.equal(asksPlayed({ ...NEW, packId: "pl-en" }), false);
+    assert.equal(asksPlayed({ ...NEW, packId: "en-ko" }), false);
   });
 });
