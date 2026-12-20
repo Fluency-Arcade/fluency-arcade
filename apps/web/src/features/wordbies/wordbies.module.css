@@ -92,7 +92,35 @@
   }
 }
 
+/*
+ * The scene's room (#1115), as lengths the scene reads to space its
+ * Wordbies and tags: the walk, a Wordbie and the widest tag. Registered so
+ * they compute to pixels, here in the scene where its container units
+ * apply.
+ */
+@property --room-walk {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --room-wordbie {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --room-tag {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+
 .walkers {
+  --room-walk: calc(100cqw - var(--stop));
+  --room-wordbie: calc(32 * var(--art));
+  --room-tag: var(--tag-max);
+
   position: absolute;
   inset: 0;
   padding: 0;
