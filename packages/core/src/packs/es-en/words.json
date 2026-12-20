@@ -932,7 +932,8 @@
     "kind": "word",
     "target": "la caja",
     "base": ["box"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "la-tienda.shop",
@@ -2716,7 +2717,8 @@
     "kind": "word",
     "target": "el oficial",
     "base": ["officer (military)", "official"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "la-compañía.company",
@@ -2971,7 +2973,8 @@
     "kind": "word",
     "target": "el teniente",
     "base": ["lieutenant"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "el-asesinato.murder",
@@ -3283,7 +3286,8 @@
     "kind": "word",
     "target": "la máquina",
     "base": ["machine"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "el-cuello.neck",
@@ -3345,7 +3349,8 @@
     "kind": "word",
     "target": "el enemigo",
     "base": ["enemy", "foe"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "el-calor.heat",
@@ -3426,14 +3431,16 @@
     "kind": "word",
     "target": "el anillo",
     "base": ["ring (jewellery)"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "el-héroe.hero",
     "kind": "word",
     "target": "el héroe",
     "base": ["hero"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "el-árbol.tree",
@@ -3463,7 +3470,8 @@
     "kind": "word",
     "target": "el reloj",
     "base": ["clock", "watch", "wristwatch"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "el-gato.cat",
@@ -3543,7 +3551,8 @@
     "kind": "word",
     "target": "el príncipe",
     "base": ["prince"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "la-playa.beach",
@@ -3620,7 +3629,8 @@
     "kind": "word",
     "target": "la princesa",
     "base": ["princess"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "el-autobús.bus",
@@ -3968,7 +3978,8 @@
     "kind": "word",
     "target": "el ladrón",
     "base": ["thief", "robber", "burglar"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "el-examen.exam",
@@ -5405,7 +5416,8 @@
     "kind": "word",
     "target": "el dueño",
     "base": ["owner", "master (owner)", "landlord"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "la-felicidad.happiness",
@@ -5590,7 +5602,8 @@
     "kind": "word",
     "target": "la sombra",
     "base": ["shadow", "shade"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "el-sofá.sofa",
@@ -5605,7 +5618,8 @@
     "kind": "word",
     "target": "el humo",
     "base": ["smoke", "fumes"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "la-medianoche.midnight",
@@ -5728,7 +5742,8 @@
     "kind": "word",
     "target": "el collar",
     "base": ["necklace", "collar"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "el-hombro.shoulder",
@@ -5861,7 +5876,8 @@
     "kind": "word",
     "target": "la actriz",
     "base": ["actress"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "la-moneda.coin",
@@ -6038,7 +6054,8 @@
     "kind": "word",
     "target": "la lana",
     "base": ["wool"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "la-gallina.hen",
@@ -6077,7 +6094,8 @@
     "kind": "word",
     "target": "el ratón",
     "base": ["mouse"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "el-pato.duck",
@@ -6116,7 +6134,8 @@
     "kind": "word",
     "target": "el cuero",
     "base": ["leather"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "la-aguja.needle",
@@ -6179,7 +6198,8 @@
     "kind": "word",
     "target": "la seda",
     "base": ["silk"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "el-globo.balloon",
@@ -6267,7 +6287,8 @@
     "kind": "word",
     "target": "el botón",
     "base": ["button"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "la-bota.boot",
@@ -6324,7 +6345,8 @@
     "kind": "word",
     "target": "el ala",
     "base": ["wing"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "el-diamante.diamond",
@@ -7381,7 +7403,8 @@
     "kind": "word",
     "target": "la cabaña",
     "base": ["cabin", "hut", "cottage"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "el-amanecer.dawn",
@@ -7420,7 +7443,8 @@
     "kind": "word",
     "target": "la crema",
     "base": ["cream"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "el-metal.metal",
@@ -7841,7 +7865,8 @@
     "kind": "word",
     "target": "el paraguas",
     "base": ["umbrella", "brolly"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "la-cartera.wallet",

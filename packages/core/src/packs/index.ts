@@ -13,6 +13,7 @@ import { spellNumber as spellFrench } from "./fr-en/numberWords.ts";
 import jaEnFeedback from "./ja-en/feedback.json" with { type: "json" };
 import jaEnMatching from "./ja-en/matching.json" with { type: "json" };
 import jaEnMeta from "./ja-en/meta.json" with { type: "json" };
+import { spellNumber as spellJapanese } from "./ja-en/numberWords.ts";
 import koEnFeedback from "./ko-en/feedback.json" with { type: "json" };
 import koEnMatching from "./ko-en/matching.json" with { type: "json" };
 import koEnMeta from "./ko-en/meta.json" with { type: "json" };
@@ -31,6 +32,7 @@ import type {
   PackShell,
   PhraseItem,
   Scene,
+  ScriptLetter,
   WordItem,
 } from "./types.ts";
 import zhEnFeedback from "./zh-en/feedback.json" with { type: "json" };
@@ -56,6 +58,8 @@ type PackEntry = {
   loadScenes?: () => Promise<Scene[]>;
   /** The level check's made-up words (`<id>/madeUp.json`, #769); a pack without any has no level check. */
   loadMadeUp?: () => Promise<string[]>;
+  /** The script lesson's letters (`<id>/script.json`, #995); a pack without them has no script lesson. */
+  loadScriptLetters?: () => Promise<ScriptLetter[]>;
   /** Numbers' spelling module (`<id>/numberWords.ts`, #878): a pack with one writes its number prompts out in words. */
   spellNumber?: SpellNumber;
   hidden?: true;
@@ -71,6 +75,8 @@ const PACKS: Record<string, PackEntry> = {
     loadContent: async () => (await import("./ko-en/content.ts")).content,
     loadScenes: async () => (await import("./ko-en/story.ts")).story.scenes,
     loadMadeUp: async () => (await import("./ko-en/story.ts")).story.madeUp,
+    loadScriptLetters: async () =>
+      (await import("./ko-en/script.ts")).scriptLetters,
     spellNumber: spellKorean,
   },
   "es-en": {
@@ -114,6 +120,7 @@ const PACKS: Record<string, PackEntry> = {
     loadContent: async () => (await import("./ja-en/content.ts")).content,
     loadScenes: async () => (await import("./ja-en/story.ts")).story.scenes,
     loadMadeUp: async () => (await import("./ja-en/madeUp.ts")).madeUp,
+    spellNumber: spellJapanese,
   },
   "zh-en": {
     shell: {
@@ -173,6 +180,15 @@ export const hasMadeUp = (id: string): boolean =>
 /** The pack's made-up words for the level check; none for a pack without any. Throws for an unknown id. */
 export async function loadMadeUp(id: string): Promise<string[]> {
   return (await packEntry(id).loadMadeUp?.()) ?? [];
+}
+
+/** Whether the pack has a script lesson, which NOT YET on the level check opens (#995). Throws for an unknown id. */
+export const hasScriptLesson = (id: string): boolean =>
+  packEntry(id).loadScriptLetters != null;
+
+/** The pack's script lesson letters in chart order; none for a pack without a lesson. Throws for an unknown id. */
+export async function loadScriptLetters(id: string): Promise<ScriptLetter[]> {
+  return (await packEntry(id).loadScriptLetters?.()) ?? [];
 }
 
 /** The pack's number spelling, or nothing for a pack whose number prompts are heard only (#878). Throws for an unknown id. */

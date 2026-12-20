@@ -1,5 +1,6 @@
 "use client";
 
+import { stikReaction } from "@fluency-arcade/core/features/coach/stik";
 import { type DuelState, scoredPoints } from "@fluency-arcade/core/game/duel";
 import {
   queueAt,
@@ -8,7 +9,6 @@ import {
 } from "@fluency-arcade/core/game/minigames/numbers/ticketOffice";
 import { useTranslations } from "next-intl";
 
-import { stikReaction } from "@/features/coach/stik";
 import { Stik } from "@/features/coach/Stik.tsx";
 
 import type { PlayAreaProps } from "../../types";

@@ -14,7 +14,8 @@ import type { DifficultyChip, GameSetting } from "./useChips";
 /**
  * A game's row under START (#881, the web's #859, round 65 option A,
  * boards Rd65AU*Phone): the difficulty chip, which a tap steps, SETTINGS,
- * which opens the game's other settings in a pop-up, and ? for HOW TO PLAY
+ * which opens the game's other settings in a pop-up (none for a game with
+ * no other settings, as Ticket office's `Rd65ATicketPhone`), and ? for HOW TO PLAY
  * (`steps` and `rules`). Nothing in the row changes size as the settings
  * change: the difficulty chip is as wide as its widest value, with dots
  * for where it sits.
@@ -45,15 +46,21 @@ export function ReadyChips({
       style={styles.chips}
     >
       <Difficulty chip={difficulty} onPress={press(difficulty.onStep)} />
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={t("readyChips.settings")}
-        onPress={press(() => setOpen("settings"))}
-        style={({ pressed }) => [styles.chip, pressed && styles.pressed]}
-      >
-        <PixelArt rows={CHIP_ICONS.settings} px={ICON_PX} color={colors.ink} />
-        <Text style={styles.value}>{t("readyChips.settings")}</Text>
-      </Pressable>
+      {settings.length > 0 && (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t("readyChips.settings")}
+          onPress={press(() => setOpen("settings"))}
+          style={({ pressed }) => [styles.chip, pressed && styles.pressed]}
+        >
+          <PixelArt
+            rows={CHIP_ICONS.settings}
+            px={ICON_PX}
+            color={colors.ink}
+          />
+          <Text style={styles.value}>{t("readyChips.settings")}</Text>
+        </Pressable>
+      )}
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={t("readyChips.howToAria")}

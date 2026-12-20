@@ -10,7 +10,7 @@ import { describe, it } from "node:test";
 import { FIRST_SHOWN } from "@fluency-arcade/core/features/wordbook/shownGroups";
 import { NO_FILTERS } from "@fluency-arcade/core/features/wordbook/wordbookFilter";
 
-import { readWordbookUrl, wordbookHref } from "./wordbookUrl.ts";
+import { inPack, readWordbookUrl, wordbookHref } from "./wordbookUrl.ts";
 
 const paramsOf = (href: string) =>
   Object.fromEntries(new URL(href, "http://x").searchParams);
@@ -27,10 +27,16 @@ describe("wordbookHref", () => {
       paramsOf(
         wordbookHref({
           shown: { ...FIRST_SHOWN, learning: 25 },
-          filters: { ...NO_FILTERS, text: "café", game: "gap", tier: 2 },
+          filters: {
+            ...NO_FILTERS,
+            text: "café",
+            game: "gap",
+            tier: 2,
+            topic: "food",
+          },
         }),
       ),
-      { learning: "25", q: "café", game: "gap", tier: "2" },
+      { learning: "25", q: "café", game: "gap", tier: "2", topic: "food" },
     );
   });
 });
@@ -39,7 +45,13 @@ describe("readWordbookUrl", () => {
   it("reads what wordbookHref wrote", () => {
     const place = {
       shown: { ...FIRST_SHOWN, due: 25, solid: 45 },
-      filters: { ...NO_FILTERS, text: "gato", game: "match" as const, tier: 3 },
+      filters: {
+        ...NO_FILTERS,
+        text: "gato",
+        game: "match" as const,
+        tier: 3,
+        topic: "free-time" as const,
+      },
     };
 
     assert.deepEqual(readWordbookUrl(paramsOf(wordbookHref(place))), place);
@@ -75,5 +87,27 @@ describe("readWordbookUrl", () => {
     assert.equal(filters.game, "typing");
     assert.equal(readWordbookUrl({ game: "chess" }).filters.game, "all");
     assert.equal(filters.text.length, 100);
+  });
+
+  it("reads a known topic and ignores an unknown one", () => {
+    assert.equal(readWordbookUrl({ topic: "home" }).filters.topic, "home");
+    assert.equal(readWordbookUrl({ topic: "space" }).filters.topic, "all");
+  });
+});
+
+describe("inPack", () => {
+  const offer = { tiers: [1, 2], topics: ["food", "home"] as const };
+
+  it("keeps a tier and a topic the pack offers", () => {
+    const filters = { ...NO_FILTERS, tier: 2, topic: "home" as const };
+
+    assert.deepEqual(inPack(filters, offer), filters);
+  });
+
+  it("reads a tier or a topic the pack doesn't offer as ALL", () => {
+    assert.deepEqual(
+      inPack({ ...NO_FILTERS, game: "gap", tier: 9, topic: "travel" }, offer),
+      { ...NO_FILTERS, game: "gap" },
+    );
   });
 });

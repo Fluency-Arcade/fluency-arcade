@@ -64,6 +64,27 @@ export function ListeningChips({ pack }: { pack: LanguagePack }) {
   );
 }
 
+/**
+ * Ticket office's row: difficulty and ? alone, as there is no ANSWER BY on
+ * the app yet (#1038). Its HOW TO PLAY is the web's, answers only typed.
+ */
+export function NumbersChips() {
+  const t = useTranslations();
+
+  return (
+    <ReadyChips
+      difficulty={useDifficultyChip("numbers")}
+      settings={[]}
+      steps={STEP_INDEXES.map((i) =>
+        i === 1
+          ? t("numbers.appTypeStep")
+          : t(`minigameInfo.numbers.steps.${i}`),
+      )}
+      rules={[t("numbers.appRule")]}
+    />
+  );
+}
+
 /** Wordbies' row: difficulty, and direction in SETTINGS. */
 export function WordbiesChips({ pack }: { pack: LanguagePack }) {
   const t = useTranslations();

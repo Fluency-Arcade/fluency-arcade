@@ -50,13 +50,13 @@ const answer = (over: Record<string, unknown> = {}) => ({
       { solid: 1, right: null },
       { solid: 2, right: 0.8 },
     ],
-    weak: { kind: "gap", right: 0.5, rest: 0.9 },
-    focus: {
-      kind: "gap",
-      items: [
-        { itemId: "d1", label: "due" },
-        { itemId: "l1", label: "learning" },
+    today: {
+      due: [
+        { itemId: "d1", recall: 0.6, missKind: "gap" },
+        { itemId: "d2", recall: 0.7, missKind: null },
       ],
+      answerMs: 2400,
+      trouble: [{ itemId: "t1", right: 2, total: 9, missedLast: 3 }],
     },
   },
   ...over,
@@ -90,14 +90,19 @@ describe("appWordbookFromJson", () => {
       due: new Date("2026-12-10T10:00:00.000Z"),
     });
     assert.deepEqual(read.boards.weeks.at(0), { solid: 1, right: null });
-    assert.equal(read.boards.weak?.kind, "gap");
-    assert.deepEqual(read.boards.focus?.items.at(1), {
-      itemId: "l1",
-      label: "learning",
+    assert.ok(read.boards.today);
+    assert.deepEqual(read.boards.today.due.at(1), {
+      itemId: "d2",
+      recall: 0.7,
+      missKind: null,
     });
+    assert.equal(read.boards.today.answerMs, 2400);
+    assert.deepEqual(read.boards.today.trouble, [
+      { itemId: "t1", right: 2, total: 9, missedLast: 3 },
+    ]);
   });
 
-  it("keeps a DUE item never missed, and boards with no weak spot or focus", () => {
+  it("keeps a DUE item never missed, and boards for a new account", () => {
     const base = answer();
     const read = appWordbookFromJson({
       ...base,
@@ -108,7 +113,7 @@ describe("appWordbookFromJson", () => {
           due: [grouped("d1", { label: "due", recall: 0.6, missedAt: null })],
         },
       },
-      boards: { weeks: [], weak: null, focus: null },
+      boards: { weeks: [], today: null },
     });
 
     assert.ok(read);
@@ -117,8 +122,7 @@ describe("appWordbookFromJson", () => {
       recall: 0.6,
       missedAt: null,
     });
-    assert.equal(read.boards.weak, null);
-    assert.equal(read.boards.focus, null);
+    assert.equal(read.boards.today, null);
   });
 
   it("refuses an answer whose groups or boards don't read", () => {
@@ -162,7 +166,13 @@ describe("appWordbookFromJson", () => {
     assert.equal(
       appWordbookFromJson({
         ...base,
-        boards: { ...base.boards, weak: { kind: "typing", right: 1, rest: 1 } },
+        boards: {
+          ...base.boards,
+          today: {
+            ...base.boards.today,
+            due: [{ itemId: "d1", recall: 0.6, missKind: "typing" }],
+          },
+        },
       }),
       null,
     );
@@ -171,8 +181,26 @@ describe("appWordbookFromJson", () => {
         ...base,
         boards: {
           ...base.boards,
-          focus: { kind: "gap", items: [{ itemId: "s1", label: "solid" }] },
+          today: {
+            ...base.boards.today,
+            trouble: [{ itemId: "t1", right: 2, total: "9", missedLast: 3 }],
+          },
         },
+      }),
+      null,
+    );
+    assert.equal(
+      appWordbookFromJson({
+        ...base,
+        boards: { ...base.boards, today: { due: [], trouble: [] } },
+      }),
+      null,
+    );
+    // An older server's focus and weak spot, with no `today`.
+    assert.equal(
+      appWordbookFromJson({
+        ...base,
+        boards: { weeks: [], weak: null, focus: null },
       }),
       null,
     );

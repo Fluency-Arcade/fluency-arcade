@@ -11,6 +11,7 @@ import { numberKey } from "@/lib/keys";
 
 import { Button } from "../../components/ui/Button";
 import { Dialog } from "../../components/ui/Dialog";
+import { Select } from "../../components/ui/Select";
 import { ToggleGroup } from "../../components/ui/ToggleGroup";
 import type { ChipIcon, GameSetting } from "./useChips";
 
@@ -144,23 +145,20 @@ function SettingMenu({ setting }: { setting: GameSetting }) {
   };
 
   return (
-    <span data-focus-field className={c.settingMenu}>
-      <select
-        aria-label={setting.label}
-        className={c.settingSelect}
-        value={setting.value}
-        disabled={setting.grey}
-        onKeyDown={onKeyDown}
-        onChange={(e) => {
-          setting.pick(e.target.value);
-        }}
-      >
-        {setting.options.map((o) => (
-          <option key={o.id} value={o.id} disabled={o.off}>
-            {o.name}
-          </option>
-        ))}
-      </select>
-    </span>
+    <Select
+      aria-label={setting.label}
+      value={setting.value}
+      disabled={setting.grey}
+      onKeyDown={onKeyDown}
+      onChange={(e) => {
+        setting.pick(e.target.value);
+      }}
+    >
+      {setting.options.map((o) => (
+        <option key={o.id} value={o.id} disabled={o.off}>
+          {o.name}
+        </option>
+      ))}
+    </Select>
   );
 }

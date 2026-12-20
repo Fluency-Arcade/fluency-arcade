@@ -94,7 +94,7 @@ test("STUDY opens study mode, which asks a guest to sign in and has no Anki expo
   await expect(page.getByText(en.study.guestTitle)).toBeVisible();
   await expect(
     page.getByText(en.study.signInToStudy, { exact: true }),
-  ).toHaveCount(4);
+  ).toHaveCount(6);
   await expect(
     page.getByRole("button", { name: en.study.ankiExport }),
   ).toHaveCount(0);

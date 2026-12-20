@@ -6,7 +6,8 @@
     "sentence": "고양이___ 자요.",
     "translation": "The cat is sleeping.",
     "answer": "가",
-    "options": ["가", "이", "를"]
+    "options": ["가", "이", "를"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.sky-blue",
@@ -15,7 +16,8 @@
     "sentence": "하늘___ 파래요.",
     "translation": "The sky is blue.",
     "answer": "이",
-    "options": ["이", "가", "을"]
+    "options": ["이", "가", "을"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.eat-apple",
@@ -24,7 +26,8 @@
     "sentence": "저는 사과___ 먹어요.",
     "translation": "I eat an apple.",
     "answer": "를",
-    "options": ["를", "을", "가"]
+    "options": ["를", "을", "가"],
+    "topics": ["food"]
   },
   {
     "id": "gap.eat-rice",
@@ -33,7 +36,8 @@
     "sentence": "저는 밥___ 먹어요.",
     "translation": "I eat rice.",
     "answer": "을",
-    "options": ["을", "를", "이"]
+    "options": ["을", "를", "이"],
+    "topics": ["food"]
   },
   {
     "id": "gap.go-school",
@@ -42,7 +46,8 @@
     "sentence": "저는 학교___ 가요.",
     "translation": "I go to school.",
     "answer": "에",
-    "options": ["에", "에서", "를"]
+    "options": ["에", "에서", "를"],
+    "topics": ["work"]
   },
   {
     "id": "gap.read-book-library",
@@ -52,7 +57,8 @@
     "translation": "I read a book at the library.",
     "answer": "에서",
     "options": ["에서", "에", "와"],
-    "orders": ["책을 도서관에서 읽어요."]
+    "orders": ["책을 도서관에서 읽어요."],
+    "topics": ["town"]
   },
   {
     "id": "gap.go-school-friend",
@@ -62,7 +68,8 @@
     "translation": "I go to school with a friend.",
     "answer": "와",
     "options": ["와", "과", "를"],
-    "orders": ["학교에 친구와 같이 가요."]
+    "orders": ["학교에 친구와 같이 가요."],
+    "topics": ["work"]
   },
   {
     "id": "gap.book-milk-bag",
@@ -80,7 +87,8 @@
     "sentence": "이건 우유___.",
     "translation": "This is milk.",
     "answer": "예요",
-    "options": ["예요", "이에요", "에요"]
+    "options": ["예요", "이에요", "에요"],
+    "topics": ["food"]
   },
   {
     "id": "gap.student",
@@ -89,7 +97,8 @@
     "sentence": "저는 학생___.",
     "translation": "I am a student.",
     "answer": "이에요",
-    "options": ["이에요", "예요", "에요"]
+    "options": ["이에요", "예요", "에요"],
+    "topics": ["work"]
   },
   {
     "id": "gap.friend-coming",
@@ -98,7 +107,8 @@
     "sentence": "친구___ 와요.",
     "translation": "My friend is coming.",
     "answer": "가",
-    "options": ["가", "이", "를"]
+    "options": ["가", "이", "를"],
+    "topics": ["people"]
   },
   {
     "id": "gap.weather-nice",
@@ -107,7 +117,8 @@
     "sentence": "날씨___ 좋아요.",
     "translation": "The weather is nice.",
     "answer": "가",
-    "options": ["가", "이", "를"]
+    "options": ["가", "이", "를"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.no-money",
@@ -116,7 +127,8 @@
     "sentence": "돈___ 없어요.",
     "translation": "I have no money.",
     "answer": "이",
-    "options": ["이", "가", "을"]
+    "options": ["이", "가", "을"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.flower-pretty",
@@ -125,7 +137,8 @@
     "sentence": "꽃___ 예뻐요.",
     "translation": "The flower is pretty.",
     "answer": "이",
-    "options": ["이", "가", "을"]
+    "options": ["이", "가", "을"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.drink-coffee",
@@ -134,7 +147,8 @@
     "sentence": "저는 커피___ 마셔요.",
     "translation": "I drink coffee.",
     "answer": "를",
-    "options": ["를", "을", "가"]
+    "options": ["를", "을", "가"],
+    "topics": ["food"]
   },
   {
     "id": "gap.watch-movie",
@@ -143,7 +157,8 @@
     "sentence": "영화___ 봐요.",
     "translation": "I watch a movie.",
     "answer": "를",
-    "options": ["를", "을", "가"]
+    "options": ["를", "을", "가"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.buy-bag",
@@ -152,7 +167,8 @@
     "sentence": "가방___ 사요.",
     "translation": "I buy a bag.",
     "answer": "을",
-    "options": ["을", "를", "이"]
+    "options": ["을", "를", "이"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.listen-music",
@@ -161,7 +177,8 @@
     "sentence": "음악___ 들어요.",
     "translation": "I listen to music.",
     "answer": "을",
-    "options": ["을", "를", "이"]
+    "options": ["을", "를", "이"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.eat-restaurant",
@@ -171,7 +188,8 @@
     "translation": "I eat at a restaurant.",
     "answer": "에서",
     "options": ["에서", "에", "을"],
-    "orders": ["밥을 식당에서 먹어요."]
+    "orders": ["밥을 식당에서 먹어요."],
+    "topics": ["food", "town"]
   },
   {
     "id": "gap.go-home",
@@ -180,7 +198,8 @@
     "sentence": "집___ 가요.",
     "translation": "I go home.",
     "answer": "에",
-    "options": ["에", "에서", "을"]
+    "options": ["에", "에서", "을"],
+    "topics": ["home"]
   },
   {
     "id": "gap.cat-in-room",
@@ -189,7 +208,8 @@
     "sentence": "고양이가 방___ 있어요.",
     "translation": "The cat is in the room.",
     "answer": "에",
-    "options": ["에", "에서", "을"]
+    "options": ["에", "에서", "을"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.swim-pool",
@@ -198,7 +218,8 @@
     "sentence": "수영장___ 수영해요.",
     "translation": "I swim at the swimming pool.",
     "answer": "에서",
-    "options": ["에서", "에", "이"]
+    "options": ["에서", "에", "이"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.bread-and-milk",
@@ -207,7 +228,8 @@
     "sentence": "빵___ 우유를 사요.",
     "translation": "I buy bread and milk.",
     "answer": "과",
-    "options": ["과", "와", "을"]
+    "options": ["과", "와", "을"],
+    "topics": ["food", "shopping"]
   },
   {
     "id": "gap.apples-and-bananas",
@@ -216,7 +238,8 @@
     "sentence": "사과___ 바나나를 사요.",
     "translation": "I buy apples and bananas.",
     "answer": "와",
-    "options": ["와", "과", "를"]
+    "options": ["와", "과", "를"],
+    "topics": ["food", "shopping"]
   },
   {
     "id": "gap.market-with-mom",
@@ -226,7 +249,8 @@
     "translation": "I go to the market with Mom.",
     "answer": "와",
     "options": ["와", "과", "를"],
-    "orders": ["시장에 엄마와 같이 가요."]
+    "orders": ["시장에 엄마와 같이 가요."],
+    "topics": ["shopping", "people"]
   },
   {
     "id": "gap.desk-and-chair",
@@ -235,7 +259,8 @@
     "sentence": "방에 책상___ 의자가 있어요.",
     "translation": "There is a desk and a chair in the room.",
     "answer": "과",
-    "options": ["과", "와", "을"]
+    "options": ["과", "와", "을"],
+    "topics": ["home"]
   },
   {
     "id": "gap.teacher",
@@ -244,7 +269,8 @@
     "sentence": "저는 선생님___.",
     "translation": "I am a teacher.",
     "answer": "이에요",
-    "options": ["이에요", "예요", "에요"]
+    "options": ["이에요", "예요", "에요"],
+    "topics": ["work"]
   },
   {
     "id": "gap.my-friend",
@@ -253,7 +279,8 @@
     "sentence": "이 사람은 제 친구___.",
     "translation": "This person is my friend.",
     "answer": "예요",
-    "options": ["예요", "이에요", "에요"]
+    "options": ["예요", "이에요", "에요"],
+    "topics": ["people"]
   },
   {
     "id": "gap.water",
@@ -262,7 +289,8 @@
     "sentence": "이건 물___.",
     "translation": "This is water.",
     "answer": "이에요",
-    "options": ["이에요", "예요", "에요"]
+    "options": ["이에요", "예요", "에요"],
+    "topics": ["food"]
   },
   {
     "id": "gap.coffee",
@@ -271,7 +299,8 @@
     "sentence": "이건 커피___.",
     "translation": "This is coffee.",
     "answer": "예요",
-    "options": ["예요", "이에요", "에요"]
+    "options": ["예요", "이에요", "에요"],
+    "topics": ["food"]
   },
   {
     "id": "gap.topic-doctor",
@@ -280,7 +309,8 @@
     "sentence": "저___ 의사예요.",
     "translation": "I am a doctor.",
     "answer": "는",
-    "options": ["는", "은", "를"]
+    "options": ["는", "은", "를"],
+    "topics": ["work"]
   },
   {
     "id": "gap.topic-sunday",
@@ -298,7 +328,8 @@
     "sentence": "제 동생___ 고등학생이에요.",
     "translation": "My younger sibling is a high school student.",
     "answer": "은",
-    "options": ["은", "는", "을"]
+    "options": ["은", "는", "을"],
+    "topics": ["people", "work"]
   },
   {
     "id": "gap.topic-korean-fun",
@@ -307,7 +338,8 @@
     "sentence": "한국어___ 재미있어요.",
     "translation": "Korean is fun.",
     "answer": "는",
-    "options": ["는", "은", "를"]
+    "options": ["는", "은", "를"],
+    "topics": ["work"]
   },
   {
     "id": "gap.topic-father-police",
@@ -316,7 +348,8 @@
     "sentence": "우리 아버지___ 경찰이에요.",
     "translation": "My father is a police officer.",
     "answer": "는",
-    "options": ["는", "은", "를"]
+    "options": ["는", "은", "를"],
+    "topics": ["people", "work"]
   },
   {
     "id": "gap.topic-house-big",
@@ -325,7 +358,8 @@
     "sentence": "우리 집___ 커요.",
     "translation": "Our house is big.",
     "answer": "은",
-    "options": ["은", "는", "을"]
+    "options": ["은", "는", "을"],
+    "topics": ["home"]
   },
   {
     "id": "gap.also-student",
@@ -334,7 +368,8 @@
     "sentence": "저___ 학생이에요.",
     "translation": "I am a student too.",
     "answer": "도",
-    "options": ["도", "를", "에서"]
+    "options": ["도", "를", "에서"],
+    "topics": ["work"]
   },
   {
     "id": "gap.also-grapes",
@@ -343,7 +378,8 @@
     "sentence": "저는 포도___ 좋아해요.",
     "translation": "I like grapes too.",
     "answer": "도",
-    "options": ["도", "에서", "에게"]
+    "options": ["도", "에서", "에게"],
+    "topics": ["food"]
   },
   {
     "id": "gap.also-puppy",
@@ -352,7 +388,8 @@
     "sentence": "강아지___ 있어요.",
     "translation": "I have a puppy too.",
     "answer": "도",
-    "options": ["도", "를", "에서"]
+    "options": ["도", "를", "에서"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.also-rain-tomorrow",
@@ -361,7 +398,8 @@
     "sentence": "내일___ 비가 와요.",
     "translation": "It will rain tomorrow too.",
     "answer": "도",
-    "options": ["도", "을", "과"]
+    "options": ["도", "을", "과"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.also-sibling-school",
@@ -370,7 +408,8 @@
     "sentence": "동생___ 학교에 가요.",
     "translation": "My younger sibling goes to school too.",
     "answer": "도",
-    "options": ["도", "을", "에서"]
+    "options": ["도", "을", "에서"],
+    "topics": ["people", "work"]
   },
   {
     "id": "gap.also-weekends",
@@ -379,7 +418,8 @@
     "sentence": "주말에___ 일해요.",
     "translation": "I work on weekends too.",
     "answer": "도",
-    "options": ["도", "를", "가"]
+    "options": ["도", "를", "가"],
+    "topics": ["work"]
   },
   {
     "id": "gap.letter-to-friend",
@@ -389,7 +429,8 @@
     "translation": "I write a letter to my friend.",
     "answer": "에게",
     "options": ["에게", "에서", "를"],
-    "orders": ["편지를 친구에게 써요."]
+    "orders": ["편지를 친구에게 써요."],
+    "topics": ["people"]
   },
   {
     "id": "gap.call-mom",
@@ -398,7 +439,8 @@
     "sentence": "엄마___ 전화해요.",
     "translation": "I call Mom.",
     "answer": "한테",
-    "options": ["한테", "에서", "로"]
+    "options": ["한테", "에서", "로"],
+    "topics": ["people"]
   },
   {
     "id": "gap.ask-friend",
@@ -407,7 +449,8 @@
     "sentence": "친구___ 질문해요.",
     "translation": "I ask my friend a question.",
     "answer": "에게",
-    "options": ["에게", "을", "에서"]
+    "options": ["에게", "을", "에서"],
+    "topics": ["people"]
   },
   {
     "id": "gap.water-to-puppy",
@@ -417,7 +460,8 @@
     "translation": "I give the puppy water.",
     "answer": "한테",
     "options": ["한테", "에서", "를"],
-    "orders": ["물을 강아지한테 줘요."]
+    "orders": ["물을 강아지한테 줘요."],
+    "topics": ["nature"]
   },
   {
     "id": "gap.gift-to-sister",
@@ -427,7 +471,8 @@
     "translation": "I gave my older sister a gift.",
     "answer": "에게",
     "options": ["에게", "에서", "를"],
-    "orders": ["선물을 언니에게 줬어요."]
+    "orders": ["선물을 언니에게 줬어요."],
+    "topics": ["people"]
   },
   {
     "id": "gap.talk-to-dad",
@@ -436,7 +481,8 @@
     "sentence": "아빠___ 이야기해요.",
     "translation": "I talk to Dad.",
     "answer": "한테",
-    "options": ["한테", "에", "로"]
+    "options": ["한테", "에", "로"],
+    "topics": ["people"]
   },
   {
     "id": "gap.by-bus",
@@ -446,7 +492,8 @@
     "translation": "I go to school by bus.",
     "answer": "로",
     "options": ["로", "으로", "를"],
-    "orders": ["학교에 버스로 가요."]
+    "orders": ["학교에 버스로 가요."],
+    "topics": ["travel"]
   },
   {
     "id": "gap.with-hands",
@@ -456,7 +503,8 @@
     "translation": "I eat rice with my hands.",
     "answer": "으로",
     "options": ["으로", "로", "이"],
-    "orders": ["밥을 손으로 먹어요."]
+    "orders": ["밥을 손으로 먹어요."],
+    "topics": ["food"]
   },
   {
     "id": "gap.by-subway",
@@ -466,7 +514,8 @@
     "translation": "I go to work by subway.",
     "answer": "로",
     "options": ["로", "으로", "을"],
-    "orders": ["회사에 지하철로 가요."]
+    "orders": ["회사에 지하철로 가요."],
+    "topics": ["travel"]
   },
   {
     "id": "gap.write-with-pencil",
@@ -476,7 +525,8 @@
     "translation": "I write my name with a pencil.",
     "answer": "로",
     "options": ["로", "으로", "을"],
-    "orders": ["이름을 연필로 써요."]
+    "orders": ["이름을 연필로 써요."],
+    "topics": ["work"]
   },
   {
     "id": "gap.with-chopsticks",
@@ -486,7 +536,8 @@
     "translation": "I eat ramen with chopsticks.",
     "answer": "으로",
     "options": ["으로", "로", "이"],
-    "orders": ["라면을 젓가락으로 먹어요."]
+    "orders": ["라면을 젓가락으로 먹어요."],
+    "topics": ["food"]
   },
   {
     "id": "gap.go-right",
@@ -495,7 +546,8 @@
     "sentence": "오른쪽___ 가요.",
     "translation": "Go to the right.",
     "answer": "으로",
-    "options": ["으로", "로", "이"]
+    "options": ["으로", "로", "이"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.train-fast",
@@ -504,7 +556,8 @@
     "sentence": "기차___ 빨라요.",
     "translation": "The train is fast.",
     "answer": "가",
-    "options": ["가", "이", "를"]
+    "options": ["가", "이", "를"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.chair-heavy",
@@ -513,7 +566,8 @@
     "sentence": "의자___ 무거워요.",
     "translation": "The chair is heavy.",
     "answer": "가",
-    "options": ["가", "이", "를"]
+    "options": ["가", "이", "를"],
+    "topics": ["home"]
   },
   {
     "id": "gap.room-clean",
@@ -522,7 +576,8 @@
     "sentence": "방___ 깨끗해요.",
     "translation": "The room is clean.",
     "answer": "이",
-    "options": ["이", "가", "을"]
+    "options": ["이", "가", "을"],
+    "topics": ["home"]
   },
   {
     "id": "gap.factory-noisy",
@@ -531,7 +586,8 @@
     "sentence": "공장___ 시끄러워요.",
     "translation": "The factory is noisy.",
     "answer": "이",
-    "options": ["이", "가", "을"]
+    "options": ["이", "가", "을"],
+    "topics": ["work"]
   },
   {
     "id": "gap.read-newspaper",
@@ -540,7 +596,8 @@
     "sentence": "아버지는 신문___ 읽어요.",
     "translation": "My father reads the newspaper.",
     "answer": "을",
-    "options": ["을", "를", "이"]
+    "options": ["을", "를", "이"],
+    "topics": ["people"]
   },
   {
     "id": "gap.boil-ramen",
@@ -549,7 +606,8 @@
     "sentence": "라면___ 끓여요.",
     "translation": "I boil ramen.",
     "answer": "을",
-    "options": ["을", "를", "이"]
+    "options": ["을", "를", "이"],
+    "topics": ["food"]
   },
   {
     "id": "gap.fix-computer",
@@ -567,7 +625,8 @@
     "sentence": "나무___ 그려요.",
     "translation": "I draw a tree.",
     "answer": "를",
-    "options": ["를", "을", "가"]
+    "options": ["를", "을", "가"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.want-go-island",
@@ -576,7 +635,8 @@
     "sentence": "섬___ 가고 싶어요.",
     "translation": "I want to go to the island.",
     "answer": "에",
-    "options": ["에", "에서", "를"]
+    "options": ["에", "에서", "를"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.dad-works-office",
@@ -585,7 +645,8 @@
     "sentence": "아빠는 사무실___ 일해요.",
     "translation": "Dad works in the office.",
     "answer": "에서",
-    "options": ["에서", "에", "를"]
+    "options": ["에서", "에", "를"],
+    "topics": ["work", "people"]
   },
   {
     "id": "gap.buy-clothes-department-store",
@@ -595,7 +656,8 @@
     "translation": "I buy clothes at the department store.",
     "answer": "에서",
     "options": ["에서", "에", "가"],
-    "orders": ["옷을 백화점에서 사요."]
+    "orders": ["옷을 백화점에서 사요."],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.trees-in-park",
@@ -604,7 +666,8 @@
     "sentence": "공원___ 나무가 많아요.",
     "translation": "There are many trees in the park.",
     "answer": "에",
-    "options": ["에", "에서", "을"]
+    "options": ["에", "에서", "을"],
+    "topics": ["nature", "town"]
   },
   {
     "id": "gap.mix-salt-sugar",
@@ -613,7 +676,8 @@
     "sentence": "소금___ 설탕을 섞어요.",
     "translation": "I mix salt and sugar.",
     "answer": "과",
-    "options": ["과", "와", "을"]
+    "options": ["과", "와", "을"],
+    "topics": ["food"]
   },
   {
     "id": "gap.cat-and-puppy-play",
@@ -622,7 +686,8 @@
     "sentence": "고양이___ 강아지가 놀아요.",
     "translation": "The cat and the puppy are playing.",
     "answer": "와",
-    "options": ["와", "과", "를"]
+    "options": ["와", "과", "를"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.lunch-with-teacher",
@@ -632,7 +697,8 @@
     "translation": "I eat lunch with the teacher.",
     "answer": "과",
     "options": ["과", "와", "을"],
-    "orders": ["점심을 선생님과 같이 먹어요."]
+    "orders": ["점심을 선생님과 같이 먹어요."],
+    "topics": ["food"]
   },
   {
     "id": "gap.cut-onion-garlic",
@@ -641,7 +707,8 @@
     "sentence": "양파___ 마늘을 잘라요.",
     "translation": "I cut onions and garlic.",
     "answer": "와",
-    "options": ["와", "과", "를"]
+    "options": ["와", "과", "를"],
+    "topics": ["food"]
   },
   {
     "id": "gap.sister-writer",
@@ -650,7 +717,8 @@
     "sentence": "우리 언니는 작가___.",
     "translation": "My older sister is a writer.",
     "answer": "예요",
-    "options": ["예요", "이에요", "에요"]
+    "options": ["예요", "이에요", "에요"],
+    "topics": ["people", "work"]
   },
   {
     "id": "gap.city-hometown",
@@ -659,7 +727,8 @@
     "sentence": "이 도시는 제 고향___.",
     "translation": "This city is my hometown.",
     "answer": "이에요",
-    "options": ["이에요", "예요", "에요"]
+    "options": ["이에요", "예요", "에요"],
+    "topics": ["town"]
   },
   {
     "id": "gap.birthday-sunday",
@@ -668,7 +737,8 @@
     "sentence": "제 생일은 일요일___.",
     "translation": "My birthday is on Sunday.",
     "answer": "이에요",
-    "options": ["이에요", "예요", "에요"]
+    "options": ["이에요", "예요", "에요"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.dream-singer",
@@ -686,7 +756,8 @@
     "sentence": "겨울___ 추워요.",
     "translation": "Winter is cold.",
     "answer": "은",
-    "options": ["은", "는", "을"]
+    "options": ["은", "는", "을"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.topic-shoes-small",
@@ -695,7 +766,8 @@
     "sentence": "이 신발___ 작아요.",
     "translation": "These shoes are small.",
     "answer": "은",
-    "options": ["은", "는", "을"]
+    "options": ["은", "는", "을"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.topic-sister-nurse",
@@ -704,7 +776,8 @@
     "sentence": "우리 누나___ 간호사예요.",
     "translation": "My older sister is a nurse.",
     "answer": "는",
-    "options": ["는", "은", "를"]
+    "options": ["는", "은", "를"],
+    "topics": ["people", "work"]
   },
   {
     "id": "gap.topic-friend-smart",
@@ -713,7 +786,8 @@
     "sentence": "제 친구___ 똑똑해요.",
     "translation": "My friend is smart.",
     "answer": "는",
-    "options": ["는", "은", "를"]
+    "options": ["는", "은", "를"],
+    "topics": ["people"]
   },
   {
     "id": "gap.also-kimchi-delicious",
@@ -722,7 +796,8 @@
     "sentence": "김치___ 맛있어요.",
     "translation": "The kimchi is delicious too.",
     "answer": "도",
-    "options": ["도", "를", "에서"]
+    "options": ["도", "를", "에서"],
+    "topics": ["food"]
   },
   {
     "id": "gap.also-dad-busy",
@@ -731,7 +806,8 @@
     "sentence": "아빠___ 바빠요.",
     "translation": "Dad is busy too.",
     "answer": "도",
-    "options": ["도", "를", "에게"]
+    "options": ["도", "를", "에게"],
+    "topics": ["people"]
   },
   {
     "id": "gap.also-cat-water",
@@ -740,7 +816,8 @@
     "sentence": "고양이___ 물을 마셔요.",
     "translation": "The cat drinks water too.",
     "answer": "도",
-    "options": ["도", "에서", "를"]
+    "options": ["도", "에서", "를"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.also-read-novels",
@@ -749,7 +826,8 @@
     "sentence": "저는 소설___ 읽어요.",
     "translation": "I read novels too.",
     "answer": "도",
-    "options": ["도", "에서", "에게"]
+    "options": ["도", "에서", "에게"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.send-photo-friend",
@@ -759,7 +837,8 @@
     "translation": "I send a photo to my friend.",
     "answer": "한테",
     "options": ["한테", "에서", "를"],
-    "orders": ["사진을 친구한테 보내요."]
+    "orders": ["사진을 친구한테 보내요."],
+    "topics": ["people"]
   },
   {
     "id": "gap.teach-english-child",
@@ -769,7 +848,8 @@
     "translation": "I teach English to a child.",
     "answer": "에게",
     "options": ["에게", "에서", "을"],
-    "orders": ["영어를 아이에게 가르쳐요."]
+    "orders": ["영어를 아이에게 가르쳐요."],
+    "topics": ["work"]
   },
   {
     "id": "gap.greet-neighbor",
@@ -778,7 +858,8 @@
     "sentence": "이웃___ 인사해요.",
     "translation": "I say hello to my neighbor.",
     "answer": "에게",
-    "options": ["에게", "을", "에서"]
+    "options": ["에게", "을", "에서"],
+    "topics": ["people"]
   },
   {
     "id": "gap.snack-to-sibling",
@@ -788,7 +869,8 @@
     "translation": "I gave my younger sibling a snack.",
     "answer": "한테",
     "options": ["한테", "에", "로"],
-    "orders": ["과자를 동생한테 줬어요."]
+    "orders": ["과자를 동생한테 줬어요."],
+    "topics": ["people", "food"]
   },
   {
     "id": "gap.wash-face-soap",
@@ -798,7 +880,8 @@
     "translation": "I wash my face with soap.",
     "answer": "로",
     "options": ["로", "으로", "를"],
-    "orders": ["얼굴을 비누로 씻어요."]
+    "orders": ["얼굴을 비누로 씻어요."],
+    "topics": ["body"]
   },
   {
     "id": "gap.rice-cake-from-rice",
@@ -808,7 +891,8 @@
     "translation": "I make rice cakes from rice.",
     "answer": "로",
     "options": ["로", "으로", "이"],
-    "orders": ["떡을 쌀로 만들어요."]
+    "orders": ["떡을 쌀로 만들어요."],
+    "topics": ["food"]
   },
   {
     "id": "gap.birds-go-south",
@@ -817,7 +901,8 @@
     "sentence": "새가 남쪽___ 가요.",
     "translation": "The birds go south.",
     "answer": "으로",
-    "options": ["으로", "로", "을"]
+    "options": ["으로", "로", "을"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.go-into-room",
@@ -826,7 +911,8 @@
     "sentence": "동생이 방___ 들어가요.",
     "translation": "My younger sibling goes into the room.",
     "answer": "으로",
-    "options": ["으로", "로", "를"]
+    "options": ["으로", "로", "를"],
+    "topics": ["home"]
   },
   {
     "id": "gap.drink-water",
@@ -835,7 +921,8 @@
     "sentence": "___을 마셔요.",
     "translation": "I drink water.",
     "answer": "물",
-    "options": ["물", "밥", "책"]
+    "options": ["물", "밥", "책"],
+    "topics": ["food"]
   },
   {
     "id": "gap.like-cats",
@@ -844,7 +931,8 @@
     "sentence": "저는 ___를 좋아해요.",
     "translation": "I like cats.",
     "answer": "고양이",
-    "options": ["고양이", "강아지", "바나나"]
+    "options": ["고양이", "강아지", "바나나"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.library-every-day",
@@ -854,7 +942,8 @@
     "translation": "I go to the library every day.",
     "answer": "도서관",
     "options": ["도서관", "병원", "공원"],
-    "orders": ["매일 저는 도서관에 가요.", "저는 도서관에 매일 가요."]
+    "orders": ["매일 저는 도서관에 가요.", "저는 도서관에 매일 가요."],
+    "topics": ["town"]
   },
   {
     "id": "gap.eyes-hurt",
@@ -863,7 +952,8 @@
     "sentence": "___이 아파요.",
     "translation": "My eyes hurt.",
     "answer": "눈",
-    "options": ["눈", "손", "발"]
+    "options": ["눈", "손", "발"],
+    "topics": ["body"]
   },
   {
     "id": "gap.snow-in-winter",
@@ -872,7 +962,8 @@
     "sentence": "겨울에는 ___이 많이 와요.",
     "translation": "It snows a lot in winter.",
     "answer": "눈",
-    "options": ["눈", "별", "물"]
+    "options": ["눈", "별", "물"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.stomach-hurts",
@@ -881,7 +972,8 @@
     "sentence": "___가 아파요.",
     "translation": "My stomach hurts.",
     "answer": "배",
-    "options": ["배", "머리", "허리"]
+    "options": ["배", "머리", "허리"],
+    "topics": ["body"]
   },
   {
     "id": "gap.take-boat",
@@ -890,7 +982,8 @@
     "sentence": "___를 타요.",
     "translation": "I take a boat.",
     "answer": "배",
-    "options": ["배", "버스", "기차"]
+    "options": ["배", "버스", "기차"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.tea-in-morning",
@@ -900,7 +993,8 @@
     "translation": "I drink tea in the morning.",
     "answer": "차",
     "options": ["차", "우유", "주스"],
-    "orders": ["아침에 저는 차를 마셔요.", "저는 차를 아침에 마셔요."]
+    "orders": ["아침에 저는 차를 마셔요.", "저는 차를 아침에 마셔요."],
+    "topics": ["food"]
   },
   {
     "id": "gap.drive-car",
@@ -909,7 +1003,8 @@
     "sentence": "___를 운전해요.",
     "translation": "I drive a car.",
     "answer": "차",
-    "options": ["차", "버스", "택시"]
+    "options": ["차", "버스", "택시"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.bridge-over-river",
@@ -918,7 +1013,8 @@
     "sentence": "강 위에 ___가 있어요.",
     "translation": "There is a bridge over the river.",
     "answer": "다리",
-    "options": ["다리", "나무", "의자"]
+    "options": ["다리", "나무", "의자"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.leg-hurts",
@@ -927,7 +1023,8 @@
     "sentence": "오래 걸어서 ___가 아파요.",
     "translation": "My legs hurt from walking a long time.",
     "answer": "다리",
-    "options": ["다리", "코", "머리"]
+    "options": ["다리", "코", "머리"],
+    "topics": ["body"]
   },
   {
     "id": "gap.no-coffee",
@@ -936,7 +1033,8 @@
     "sentence": "저는 ___를 안 마셔요.",
     "translation": "I don't drink coffee.",
     "answer": "커피",
-    "options": ["커피", "우유", "주스"]
+    "options": ["커피", "우유", "주스"],
+    "topics": ["food"]
   },
   {
     "id": "gap.borrow-book",
@@ -946,7 +1044,8 @@
     "translation": "I borrow a book from the library.",
     "answer": "책",
     "options": ["책", "옷", "빵"],
-    "orders": ["책을 도서관에서 빌려요."]
+    "orders": ["책을 도서관에서 빌려요."],
+    "topics": ["town"]
   },
   {
     "id": "gap.buy-apples-market",
@@ -956,7 +1055,8 @@
     "translation": "I buy apples at the market.",
     "answer": "사과",
     "options": ["사과", "포도", "바나나"],
-    "orders": ["사과를 시장에서 사요."]
+    "orders": ["사과를 시장에서 사요."],
+    "topics": ["food", "shopping"]
   },
   {
     "id": "gap.nice-weather-today",
@@ -965,7 +1065,8 @@
     "sentence": "오늘 ___가 좋아요.",
     "translation": "The weather is nice today.",
     "answer": "날씨",
-    "options": ["날씨", "노래", "영화"]
+    "options": ["날씨", "노래", "영화"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.teacher-teaches",
@@ -974,7 +1075,8 @@
     "sentence": "___이 학생들을 가르쳐요.",
     "translation": "The teacher teaches the students.",
     "answer": "선생님",
-    "options": ["선생님", "경찰관", "손님"]
+    "options": ["선생님", "경찰관", "손님"],
+    "topics": ["work"]
   },
   {
     "id": "gap.sick-hospital",
@@ -983,7 +1085,8 @@
     "sentence": "몸이 아파서 ___에 가요.",
     "translation": "I'm sick, so I'm going to the hospital.",
     "answer": "병원",
-    "options": ["병원", "은행", "극장"]
+    "options": ["병원", "은행", "극장"],
+    "topics": ["body", "town"]
   },
   {
     "id": "gap.money-at-bank",
@@ -993,7 +1096,8 @@
     "translation": "I take out money at the bank.",
     "answer": "은행",
     "options": ["은행", "식당", "학교"],
-    "orders": ["돈을 은행에서 찾아요."]
+    "orders": ["돈을 은행에서 찾아요."],
+    "topics": ["town", "shopping"]
   },
   {
     "id": "gap.letter-post-office",
@@ -1003,7 +1107,8 @@
     "translation": "I send a letter at the post office.",
     "answer": "우체국",
     "options": ["우체국", "약국", "서점"],
-    "orders": ["편지를 우체국에서 보내요."]
+    "orders": ["편지를 우체국에서 보내요."],
+    "topics": ["town"]
   },
   {
     "id": "gap.medicine-pharmacy",
@@ -1013,7 +1118,8 @@
     "translation": "I buy medicine at the pharmacy.",
     "answer": "약국",
     "options": ["약국", "공항", "교회"],
-    "orders": ["약을 약국에서 사요."]
+    "orders": ["약을 약국에서 사요."],
+    "topics": ["body", "town"]
   },
   {
     "id": "gap.book-bookstore",
@@ -1023,7 +1129,8 @@
     "translation": "I buy a book at the bookstore.",
     "answer": "서점",
     "options": ["서점", "약국", "공항"],
-    "orders": ["책을 서점에서 사요."]
+    "orders": ["책을 서점에서 사요."],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.plane-airport",
@@ -1033,7 +1140,8 @@
     "translation": "I take a plane at the airport.",
     "answer": "공항",
     "options": ["공항", "역", "시장"],
-    "orders": ["비행기를 공항에서 타요."]
+    "orders": ["비행기를 공항에서 타요."],
+    "topics": ["travel"]
   },
   {
     "id": "gap.my-birthday",
@@ -1042,7 +1150,8 @@
     "sentence": "오늘은 제 ___이에요.",
     "translation": "Today is my birthday.",
     "answer": "생일",
-    "options": ["생일", "결혼식", "졸업"]
+    "options": ["생일", "결혼식", "졸업"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.whats-your-name",
@@ -1051,7 +1160,8 @@
     "sentence": "___이 뭐예요?",
     "translation": "What is your name?",
     "answer": "이름",
-    "options": ["이름", "직업", "생일"]
+    "options": ["이름", "직업", "생일"],
+    "topics": ["people"]
   },
   {
     "id": "gap.hobby-swimming",
@@ -1060,7 +1170,8 @@
     "sentence": "제 ___는 수영이에요.",
     "translation": "My hobby is swimming.",
     "answer": "취미",
-    "options": ["취미", "주소", "나이"]
+    "options": ["취미", "주소", "나이"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.clock-on-wall",
@@ -1069,7 +1180,8 @@
     "sentence": "벽에 ___가 있어요.",
     "translation": "There is a clock on the wall.",
     "answer": "시계",
-    "options": ["시계", "지도", "의자"]
+    "options": ["시계", "지도", "의자"],
+    "topics": ["home"]
   },
   {
     "id": "gap.look-mirror",
@@ -1078,7 +1190,8 @@
     "sentence": "___을 봐요.",
     "translation": "I look in the mirror.",
     "answer": "거울",
-    "options": ["거울", "창문", "칠판"]
+    "options": ["거울", "창문", "칠판"],
+    "topics": ["home"]
   },
   {
     "id": "gap.wear-glasses",
@@ -1105,7 +1218,8 @@
     "sentence": "___에 김치가 있어요.",
     "translation": "There is kimchi in the refrigerator.",
     "answer": "냉장고",
-    "options": ["냉장고", "세탁기", "화장실"]
+    "options": ["냉장고", "세탁기", "화장실"],
+    "topics": ["food", "home"]
   },
   {
     "id": "gap.raining-today",
@@ -1114,7 +1228,8 @@
     "sentence": "오늘 ___가 와요.",
     "translation": "It's raining today.",
     "answer": "비",
-    "options": ["비", "버스", "배"]
+    "options": ["비", "버스", "배"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.sea-in-vacation",
@@ -1123,7 +1238,8 @@
     "sentence": "방학에 ___에 가요.",
     "translation": "I go to the sea during the school vacation.",
     "answer": "바다",
-    "options": ["바다", "산", "도시"]
+    "options": ["바다", "산", "도시"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.climb-mountain",
@@ -1132,7 +1248,8 @@
     "sentence": "주말에 ___에 올라가요.",
     "translation": "I climb a mountain on the weekend.",
     "answer": "산",
-    "options": ["산", "바다", "강"]
+    "options": ["산", "바다", "강"],
+    "topics": ["free-time", "nature"]
   },
   {
     "id": "gap.moon-bright",
@@ -1141,7 +1258,8 @@
     "sentence": "밤에 ___이 밝아요.",
     "translation": "The moon is bright at night.",
     "answer": "달",
-    "options": ["달", "별", "꽃"]
+    "options": ["달", "별", "꽃"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.watch-movie-friend",
@@ -1151,7 +1269,8 @@
     "translation": "I watch a movie with a friend.",
     "answer": "영화",
     "options": ["영화", "노래", "뉴스"],
-    "orders": ["영화를 친구와 봐요."]
+    "orders": ["영화를 친구와 봐요."],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.sing-song",
@@ -1160,7 +1279,8 @@
     "sentence": "___를 불러요.",
     "translation": "I sing a song.",
     "answer": "노래",
-    "options": ["노래", "영화", "피아노"]
+    "options": ["노래", "영화", "피아노"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.play-piano",
@@ -1169,7 +1289,8 @@
     "sentence": "___를 쳐요.",
     "translation": "I play the piano.",
     "answer": "피아노",
-    "options": ["피아노", "노래", "커피"]
+    "options": ["피아노", "노래", "커피"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.play-soccer",
@@ -1179,7 +1300,8 @@
     "translation": "I play soccer with my friends.",
     "answer": "축구",
     "options": ["축구", "야구", "테니스"],
-    "orders": ["축구를 친구들과 해요."]
+    "orders": ["축구를 친구들과 해요."],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.brother-doctor",
@@ -1188,7 +1310,8 @@
     "sentence": "제 형은 ___예요.",
     "translation": "My older brother is a doctor.",
     "answer": "의사",
-    "options": ["의사", "가수", "교수"]
+    "options": ["의사", "가수", "교수"],
+    "topics": ["people"]
   },
   {
     "id": "gap.famous-singer",
@@ -1215,7 +1338,8 @@
     "sentence": "___에는 바다에서 수영해요.",
     "translation": "I swim in the sea in summer.",
     "answer": "여름",
-    "options": ["여름", "겨울", "가을"]
+    "options": ["여름", "겨울", "가을"],
+    "topics": ["free-time", "nature"]
   },
   {
     "id": "gap.exercise-morning",
@@ -1225,7 +1349,8 @@
     "translation": "I exercise in the morning.",
     "answer": "아침",
     "options": ["아침", "저녁", "밤"],
-    "orders": ["아침에 저는 운동해요."]
+    "orders": ["아침에 저는 운동해요."],
+    "topics": ["body"]
   },
   {
     "id": "gap.met-friend-yesterday",
@@ -1235,7 +1360,8 @@
     "translation": "I met a friend yesterday.",
     "answer": "어제",
     "options": ["어제", "내일", "내년"],
-    "orders": ["친구를 어제 만났어요."]
+    "orders": ["친구를 어제 만났어요."],
+    "topics": ["people"]
   },
   {
     "id": "gap.movie-tomorrow",
@@ -1245,7 +1371,8 @@
     "translation": "I'm going to watch a movie tomorrow.",
     "answer": "내일",
     "options": ["내일", "어제", "작년"],
-    "orders": ["영화를 내일 볼 거예요."]
+    "orders": ["영화를 내일 볼 거예요."],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.mom-cooking",
@@ -1254,7 +1381,8 @@
     "sentence": "___가 요리를 해요.",
     "translation": "Mom is cooking.",
     "answer": "엄마",
-    "options": ["엄마", "아빠", "누나"]
+    "options": ["엄마", "아빠", "누나"],
+    "topics": ["food", "people"]
   },
   {
     "id": "gap.grandmother-countryside",
@@ -1263,7 +1391,8 @@
     "sentence": "우리 ___는 시골에 사세요.",
     "translation": "My grandmother lives in the countryside.",
     "answer": "할머니",
-    "options": ["할머니", "할아버지", "아버지"]
+    "options": ["할머니", "할아버지", "아버지"],
+    "topics": ["people"]
   },
   {
     "id": "gap.no-meat",
@@ -1272,7 +1401,8 @@
     "sentence": "저는 ___를 안 먹어요.",
     "translation": "I don't eat meat.",
     "answer": "고기",
-    "options": ["고기", "과자", "피자"]
+    "options": ["고기", "과자", "피자"],
+    "topics": ["food"]
   },
   {
     "id": "gap.empty-bottle",
@@ -1281,7 +1411,8 @@
     "sentence": "빈 ___을 버려요.",
     "translation": "I throw away the empty bottle.",
     "answer": "병",
-    "options": ["병", "컵", "공"]
+    "options": ["병", "컵", "공"],
+    "topics": ["home"]
   },
   {
     "id": "gap.wallet-no-money",
@@ -1290,7 +1421,8 @@
     "sentence": "___에 돈이 없어요.",
     "translation": "There is no money in my wallet.",
     "answer": "지갑",
-    "options": ["지갑", "냉장고", "책상"]
+    "options": ["지갑", "냉장고", "책상"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.coffee-every-day",
@@ -1300,7 +1432,8 @@
     "translation": "I drink coffee every day.",
     "answer": "마셔요",
     "options": ["마셔요", "마셨어요", "마시고 싶어요"],
-    "orders": ["매일 저는 커피를 마셔요.", "저는 커피를 매일 마셔요."]
+    "orders": ["매일 저는 커피를 마셔요.", "저는 커피를 매일 마셔요."],
+    "topics": ["food"]
   },
   {
     "id": "gap.reading-now",
@@ -1310,7 +1443,8 @@
     "translation": "I'm reading a book now.",
     "answer": "읽어요",
     "options": ["읽어요", "읽었어요", "읽지 않아요"],
-    "orders": ["책을 지금 읽어요."]
+    "orders": ["책을 지금 읽어요."],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.sibling-goes-school",
@@ -1320,7 +1454,8 @@
     "translation": "My younger sibling goes to school every day.",
     "answer": "가요",
     "options": ["가요", "갔어요", "가지 않아요"],
-    "orders": ["매일 동생은 학교에 가요.", "동생은 학교에 매일 가요."]
+    "orders": ["매일 동생은 학교에 가요.", "동생은 학교에 매일 가요."],
+    "topics": ["people", "work"]
   },
   {
     "id": "gap.live-countryside",
@@ -1339,7 +1474,8 @@
     "translation": "The cat is sleeping now.",
     "answer": "자요",
     "options": ["자요", "잤어요", "자고 싶어요"],
-    "orders": ["지금 고양이가 자요."]
+    "orders": ["지금 고양이가 자요."],
+    "topics": ["nature"]
   },
   {
     "id": "gap.meet-friends-weekends",
@@ -1349,7 +1485,8 @@
     "translation": "I meet my friends every weekend.",
     "answer": "만나요",
     "options": ["만나요", "만났어요", "만나지 않아요"],
-    "orders": ["주말마다 저는 친구를 만나요.", "저는 친구를 주말마다 만나요."]
+    "orders": ["주말마다 저는 친구를 만나요.", "저는 친구를 주말마다 만나요."],
+    "topics": ["people"]
   },
   {
     "id": "gap.exercise-every-morning",
@@ -1359,7 +1496,8 @@
     "translation": "I exercise every morning.",
     "answer": "해요",
     "options": ["해요", "했어요", "하고 싶어요"],
-    "orders": ["운동을 아침마다 해요."]
+    "orders": ["운동을 아침마다 해요."],
+    "topics": ["body"]
   },
   {
     "id": "gap.listening-music-now",
@@ -1369,7 +1507,8 @@
     "translation": "I'm listening to music now.",
     "answer": "들어요",
     "options": ["들어요", "들었어요", "듣지 않아요"],
-    "orders": ["음악을 지금 들어요."]
+    "orders": ["음악을 지금 들어요."],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.study-korean-every-day",
@@ -1379,7 +1518,8 @@
     "translation": "I study Korean every day.",
     "answer": "공부해요",
     "options": ["공부해요", "공부했어요", "공부하고 싶어요"],
-    "orders": ["매일 저는 한국어를 공부해요.", "저는 한국어를 매일 공부해요."]
+    "orders": ["매일 저는 한국어를 공부해요.", "저는 한국어를 매일 공부해요."],
+    "topics": ["work"]
   },
   {
     "id": "gap.apple-delicious",
@@ -1388,7 +1528,8 @@
     "sentence": "이 사과는 정말 ___.",
     "translation": "This apple is really delicious.",
     "answer": "맛있어요",
-    "options": ["맛있어요", "맛있었어요", "맛있을 거예요"]
+    "options": ["맛있어요", "맛있었어요", "맛있을 거예요"],
+    "topics": ["food"]
   },
   {
     "id": "gap.watched-movie-yesterday",
@@ -1398,7 +1539,8 @@
     "translation": "I watched a movie yesterday.",
     "answer": "봤어요",
     "options": ["봤어요", "봐요", "볼 거예요"],
-    "orders": ["영화를 어제 봤어요."]
+    "orders": ["영화를 어제 봤어요."],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.met-friend",
@@ -1408,7 +1550,8 @@
     "translation": "I met a friend yesterday.",
     "answer": "만났어요",
     "options": ["만났어요", "만나요", "만날 거예요"],
-    "orders": ["친구를 어제 만났어요."]
+    "orders": ["친구를 어제 만났어요."],
+    "topics": ["people"]
   },
   {
     "id": "gap.went-market",
@@ -1417,7 +1560,8 @@
     "sentence": "지난주에 시장에 ___.",
     "translation": "I went to the market last week.",
     "answer": "갔어요",
-    "options": ["갔어요", "가요", "갈 거예요"]
+    "options": ["갔어요", "가요", "갈 거예요"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.ate-bread-lunch",
@@ -1427,7 +1571,8 @@
     "translation": "I ate bread for lunch yesterday.",
     "answer": "먹었어요",
     "options": ["먹었어요", "먹어요", "먹을 거예요"],
-    "orders": ["빵을 어제 점심에 먹었어요."]
+    "orders": ["빵을 어제 점심에 먹었어요."],
+    "topics": ["food"]
   },
   {
     "id": "gap.lived-abroad",
@@ -1436,7 +1581,8 @@
     "sentence": "작년에 외국에서 ___.",
     "translation": "I lived abroad last year.",
     "answer": "살았어요",
-    "options": ["살았어요", "살아요", "살 거예요"]
+    "options": ["살았어요", "살아요", "살 거예요"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.rained-yesterday",
@@ -1445,7 +1591,8 @@
     "sentence": "어제 비가 많이 ___.",
     "translation": "It rained a lot yesterday.",
     "answer": "왔어요",
-    "options": ["왔어요", "와요", "올 거예요"]
+    "options": ["왔어요", "와요", "올 거예요"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.cleaned-room",
@@ -1455,7 +1602,8 @@
     "translation": "I cleaned my room last week.",
     "answer": "청소했어요",
     "options": ["청소했어요", "청소해요", "청소할 거예요"],
-    "orders": ["방을 지난주에 청소했어요."]
+    "orders": ["방을 지난주에 청소했어요."],
+    "topics": ["home"]
   },
   {
     "id": "gap.did-homework",
@@ -1465,7 +1613,8 @@
     "translation": "I did my homework yesterday.",
     "answer": "했어요",
     "options": ["했어요", "해요", "할 거예요"],
-    "orders": ["숙제를 어제 했어요."]
+    "orders": ["숙제를 어제 했어요."],
+    "topics": ["work"]
   },
   {
     "id": "gap.wrote-letter",
@@ -1484,7 +1633,8 @@
     "sentence": "어제 저녁에 일찍 ___.",
     "translation": "I went to bed early last night.",
     "answer": "잤어요",
-    "options": ["잤어요", "자요", "잘 거예요"]
+    "options": ["잤어요", "자요", "잘 거예요"],
+    "topics": ["home"]
   },
   {
     "id": "gap.want-bibimbap",
@@ -1493,7 +1643,8 @@
     "sentence": "저는 비빔밥을 ___.",
     "translation": "I want to eat bibimbap.",
     "answer": "먹고 싶어요",
-    "options": ["먹고 싶어요", "먹어요", "먹었어요"]
+    "options": ["먹고 싶어요", "먹어요", "먹었어요"],
+    "topics": ["food"]
   },
   {
     "id": "gap.want-go-sea",
@@ -1502,7 +1653,8 @@
     "sentence": "주말에 바다에 ___.",
     "translation": "I want to go to the sea this weekend.",
     "answer": "가고 싶어요",
-    "options": ["가고 싶어요", "가요", "갔어요"]
+    "options": ["가고 싶어요", "가요", "갔어요"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.want-new-phone",
@@ -1511,7 +1663,8 @@
     "sentence": "새 핸드폰을 ___.",
     "translation": "I want to buy a new phone.",
     "answer": "사고 싶어요",
-    "options": ["사고 싶어요", "사요", "샀어요"]
+    "options": ["사고 싶어요", "사요", "샀어요"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.want-rest-home",
@@ -1520,7 +1673,8 @@
     "sentence": "오늘은 집에서 ___.",
     "translation": "Today I want to rest at home.",
     "answer": "쉬고 싶어요",
-    "options": ["쉬고 싶어요", "쉬어요", "쉬었어요"]
+    "options": ["쉬고 싶어요", "쉬어요", "쉬었어요"],
+    "topics": ["home"]
   },
   {
     "id": "gap.want-learn-piano",
@@ -1529,7 +1683,8 @@
     "sentence": "저는 피아노를 ___.",
     "translation": "I want to learn the piano.",
     "answer": "배우고 싶어요",
-    "options": ["배우고 싶어요", "배워요", "배웠어요"]
+    "options": ["배우고 싶어요", "배워요", "배웠어요"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.want-see-friend",
@@ -1538,7 +1693,8 @@
     "sentence": "친구를 ___.",
     "translation": "I want to see my friend.",
     "answer": "보고 싶어요",
-    "options": ["보고 싶어요", "봐요", "봤어요"]
+    "options": ["보고 싶어요", "봐요", "봤어요"],
+    "topics": ["people"]
   },
   {
     "id": "gap.want-cold-water",
@@ -1547,7 +1703,8 @@
     "sentence": "시원한 물을 ___.",
     "translation": "I want to drink cold water.",
     "answer": "마시고 싶어요",
-    "options": ["마시고 싶어요", "마셔요", "마셨어요"]
+    "options": ["마시고 싶어요", "마셔요", "마셨어요"],
+    "topics": ["food"]
   },
   {
     "id": "gap.want-travel-abroad",
@@ -1557,7 +1714,8 @@
     "translation": "I want to travel abroad next year.",
     "answer": "여행하고 싶어요",
     "options": ["여행하고 싶어요", "여행했어요", "여행하지 않아요"],
-    "orders": ["외국을 내년에 여행하고 싶어요."]
+    "orders": ["외국을 내년에 여행하고 싶어요."],
+    "topics": ["travel"]
   },
   {
     "id": "gap.want-be-singer",
@@ -1575,7 +1733,8 @@
     "sentence": "오늘은 일찍 ___.",
     "translation": "Today I want to go to bed early.",
     "answer": "자고 싶어요",
-    "options": ["자고 싶어요", "자요", "잤어요"]
+    "options": ["자고 싶어요", "자요", "잤어요"],
+    "topics": ["home"]
   },
   {
     "id": "gap.will-meet-friend",
@@ -1585,7 +1744,8 @@
     "translation": "I will meet a friend tomorrow.",
     "answer": "만날 거예요",
     "options": ["만날 거예요", "만났어요", "만나고 싶어요"],
-    "orders": ["친구를 내일 만날 거예요."]
+    "orders": ["친구를 내일 만날 거예요."],
+    "topics": ["people"]
   },
   {
     "id": "gap.will-go-university",
@@ -1594,7 +1754,8 @@
     "sentence": "내년에 대학교에 ___.",
     "translation": "I will go to university next year.",
     "answer": "갈 거예요",
-    "options": ["갈 거예요", "갔어요", "가고 싶어요"]
+    "options": ["갈 거예요", "갔어요", "가고 싶어요"],
+    "topics": ["work"]
   },
   {
     "id": "gap.will-rain-tomorrow",
@@ -1603,7 +1764,8 @@
     "sentence": "내일 비가 ___.",
     "translation": "It will rain tomorrow.",
     "answer": "올 거예요",
-    "options": ["올 거예요", "왔어요", "오지 않아요"]
+    "options": ["올 거예요", "왔어요", "오지 않아요"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.will-clean-room",
@@ -1613,7 +1775,8 @@
     "translation": "I will clean my room this weekend.",
     "answer": "청소할 거예요",
     "options": ["청소할 거예요", "청소했어요", "청소하지 않아요"],
-    "orders": ["방을 이번 주말에 청소할 거예요."]
+    "orders": ["방을 이번 주말에 청소할 거예요."],
+    "topics": ["home"]
   },
   {
     "id": "gap.will-eat-bread",
@@ -1623,7 +1786,8 @@
     "translation": "I will eat bread tomorrow morning.",
     "answer": "먹을 거예요",
     "options": ["먹을 거예요", "먹었어요", "먹고 싶어요"],
-    "orders": ["빵을 내일 아침에 먹을 거예요."]
+    "orders": ["빵을 내일 아침에 먹을 거예요."],
+    "topics": ["food"]
   },
   {
     "id": "gap.will-write-letter",
@@ -1642,7 +1806,8 @@
     "sentence": "내일 공원에서 ___.",
     "translation": "I will take a walk in the park tomorrow.",
     "answer": "산책할 거예요",
-    "options": ["산책할 거예요", "산책했어요", "산책하고 싶어요"]
+    "options": ["산책할 거예요", "산책했어요", "산책하고 싶어요"],
+    "topics": ["town", "free-time"]
   },
   {
     "id": "gap.will-listen-music",
@@ -1652,7 +1817,8 @@
     "translation": "I will listen to music tomorrow evening.",
     "answer": "들을 거예요",
     "options": ["들을 거예요", "들었어요", "듣고 싶어요"],
-    "orders": ["음악을 내일 저녁에 들을 거예요."]
+    "orders": ["음악을 내일 저녁에 들을 거예요."],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.will-learn-korean",
@@ -1662,7 +1828,8 @@
     "translation": "I will learn Korean next year.",
     "answer": "배울 거예요",
     "options": ["배울 거예요", "배웠어요", "배우고 싶어요"],
-    "orders": ["한국어를 내년에 배울 거예요."]
+    "orders": ["한국어를 내년에 배울 거예요."],
+    "topics": ["work"]
   },
   {
     "id": "gap.will-take-photos",
@@ -1672,7 +1839,8 @@
     "translation": "I will take a lot of photos tomorrow.",
     "answer": "찍을 거예요",
     "options": ["찍을 거예요", "찍었어요", "찍고 싶어요"],
-    "orders": ["사진을 내일 많이 찍을 거예요."]
+    "orders": ["사진을 내일 많이 찍을 거예요."],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.no-coffee-drink",
@@ -1681,7 +1849,8 @@
     "sentence": "저는 커피를 ___.",
     "translation": "I don't drink coffee.",
     "answer": "마시지 않아요",
-    "options": ["마시지 않아요", "마셔요", "마셨어요"]
+    "options": ["마시지 않아요", "마셔요", "마셨어요"],
+    "topics": ["food"]
   },
   {
     "id": "gap.sibling-no-kimchi",
@@ -1690,7 +1859,8 @@
     "sentence": "동생은 김치를 ___.",
     "translation": "My younger sibling doesn't eat kimchi.",
     "answer": "먹지 않아요",
-    "options": ["먹지 않아요", "먹어요", "먹었어요"]
+    "options": ["먹지 않아요", "먹어요", "먹었어요"],
+    "topics": ["food", "people"]
   },
   {
     "id": "gap.not-cold-today",
@@ -1699,7 +1869,8 @@
     "sentence": "오늘은 날씨가 ___.",
     "translation": "The weather isn't cold today.",
     "answer": "춥지 않아요",
-    "options": ["춥지 않아요", "추워요", "추웠어요"]
+    "options": ["춥지 않아요", "추워요", "추웠어요"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.bag-not-expensive",
@@ -1708,7 +1879,8 @@
     "sentence": "이 가방은 ___.",
     "translation": "This bag isn't expensive.",
     "answer": "비싸지 않아요",
-    "options": ["비싸지 않아요", "비싸요", "비쌌어요"]
+    "options": ["비싸지 않아요", "비싸요", "비쌌어요"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.no-work-weekends",
@@ -1717,7 +1889,8 @@
     "sentence": "주말에는 회사에 ___.",
     "translation": "I don't go to work on weekends.",
     "answer": "가지 않아요",
-    "options": ["가지 않아요", "가요", "갔어요"]
+    "options": ["가지 않아요", "가요", "갔어요"],
+    "topics": ["work"]
   },
   {
     "id": "gap.no-television",
@@ -1726,7 +1899,8 @@
     "sentence": "저는 텔레비전을 ___.",
     "translation": "I don't watch television.",
     "answer": "보지 않아요",
-    "options": ["보지 않아요", "봐요", "봤어요"]
+    "options": ["보지 않아요", "봐요", "봤어요"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.restaurant-not-far",
@@ -1735,7 +1909,8 @@
     "sentence": "그 식당은 ___.",
     "translation": "That restaurant isn't far.",
     "answer": "멀지 않아요",
-    "options": ["멀지 않아요", "멀어요", "멀었어요"]
+    "options": ["멀지 않아요", "멀어요", "멀었어요"],
+    "topics": ["town"]
   },
   {
     "id": "gap.problem-not-hard",
@@ -1753,7 +1928,8 @@
     "sentence": "우리 집은 ___.",
     "translation": "Our house isn't big.",
     "answer": "크지 않아요",
-    "options": ["크지 않아요", "커요", "컸어요"]
+    "options": ["크지 않아요", "커요", "컸어요"],
+    "topics": ["home"]
   },
   {
     "id": "gap.no-smoking",
@@ -1762,7 +1938,8 @@
     "sentence": "저는 담배를 ___.",
     "translation": "I don't smoke.",
     "answer": "피우지 않아요",
-    "options": ["피우지 않아요", "피워요", "피웠어요"]
+    "options": ["피우지 않아요", "피워요", "피웠어요"],
+    "topics": ["body"]
   },
   {
     "id": "gap.three-apples",
@@ -1771,7 +1948,8 @@
     "sentence": "사과 세 ___ 주세요.",
     "translation": "Three apples, please.",
     "answer": "개",
-    "options": ["개", "명", "마리"]
+    "options": ["개", "명", "마리"],
+    "topics": ["food", "shopping"]
   },
   {
     "id": "gap.two-pencils",
@@ -1780,7 +1958,8 @@
     "sentence": "가방에 연필이 두 ___ 있어요.",
     "translation": "There are two pencils in the bag.",
     "answer": "개",
-    "options": ["개", "명", "살"]
+    "options": ["개", "명", "살"],
+    "topics": ["work"]
   },
   {
     "id": "gap.five-eggs",
@@ -1789,7 +1968,8 @@
     "sentence": "계란을 다섯 ___ 샀어요.",
     "translation": "I bought five eggs.",
     "answer": "개",
-    "options": ["개", "명", "살"]
+    "options": ["개", "명", "살"],
+    "topics": ["food", "shopping"]
   },
   {
     "id": "gap.four-chairs",
@@ -1798,7 +1978,8 @@
     "sentence": "방에 의자가 네 ___ 있어요.",
     "translation": "There are four chairs in the room.",
     "answer": "개",
-    "options": ["개", "명", "마리"]
+    "options": ["개", "명", "마리"],
+    "topics": ["home"]
   },
   {
     "id": "gap.two-bananas",
@@ -1807,7 +1988,8 @@
     "sentence": "바나나를 두 ___ 먹었어요.",
     "translation": "I ate two bananas.",
     "answer": "개",
-    "options": ["개", "명", "살"]
+    "options": ["개", "명", "살"],
+    "topics": ["food"]
   },
   {
     "id": "gap.three-bags",
@@ -1825,7 +2007,8 @@
     "sentence": "지우개를 한 ___ 샀어요.",
     "translation": "I bought one eraser.",
     "answer": "개",
-    "options": ["개", "명", "살"]
+    "options": ["개", "명", "살"],
+    "topics": ["shopping", "work"]
   },
   {
     "id": "gap.six-candies-sibling",
@@ -1838,7 +2021,8 @@
     "orders": [
       "사탕을 동생에게 여섯 개 줬어요.",
       "사탕을 여섯 개 동생에게 줬어요."
-    ]
+    ],
+    "topics": ["people", "food"]
   },
   {
     "id": "gap.two-keys-pocket",
@@ -1856,7 +2040,8 @@
     "sentence": "아이스크림 한 ___ 먹고 싶어요.",
     "translation": "I want to eat one ice cream.",
     "answer": "개",
-    "options": ["개", "명", "장"]
+    "options": ["개", "명", "장"],
+    "topics": ["food"]
   },
   {
     "id": "gap.five-students",
@@ -1865,7 +2050,8 @@
     "sentence": "교실에 학생이 다섯 ___ 있어요.",
     "translation": "There are five students in the classroom.",
     "answer": "명",
-    "options": ["명", "마리", "권"]
+    "options": ["명", "마리", "권"],
+    "topics": ["work"]
   },
   {
     "id": "gap.two-older-brothers",
@@ -1874,7 +2060,8 @@
     "sentence": "저는 형이 두 ___ 있어요.",
     "translation": "I have two older brothers.",
     "answer": "명",
-    "options": ["명", "마리", "장"]
+    "options": ["명", "마리", "장"],
+    "topics": ["people"]
   },
   {
     "id": "gap.three-guests",
@@ -1883,7 +2070,8 @@
     "sentence": "식당에 손님이 세 ___ 있어요.",
     "translation": "There are three customers in the restaurant.",
     "answer": "명",
-    "options": ["명", "권", "마리"]
+    "options": ["명", "권", "마리"],
+    "topics": ["town"]
   },
   {
     "id": "gap.met-six-friends",
@@ -1893,7 +2081,8 @@
     "translation": "I met six friends yesterday.",
     "answer": "명",
     "options": ["명", "장", "권"],
-    "orders": ["친구를 어제 여섯 명 만났어요.", "친구를 여섯 명 어제 만났어요."]
+    "orders": ["친구를 어제 여섯 명 만났어요.", "친구를 여섯 명 어제 만났어요."],
+    "topics": ["people"]
   },
   {
     "id": "gap.ten-people-bus",
@@ -1902,7 +2091,8 @@
     "sentence": "버스에 사람이 열 ___ 있어요.",
     "translation": "There are ten people on the bus.",
     "answer": "명",
-    "options": ["명", "마리", "장"]
+    "options": ["명", "마리", "장"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.one-child",
@@ -1911,7 +2101,8 @@
     "sentence": "저는 아이가 한 ___ 있어요.",
     "translation": "I have one child.",
     "answer": "명",
-    "options": ["명", "권", "장"]
+    "options": ["명", "권", "장"],
+    "topics": ["people"]
   },
   {
     "id": "gap.three-doctors",
@@ -1920,7 +2111,8 @@
     "sentence": "이 병원에는 의사가 세 ___ 있어요.",
     "translation": "There are three doctors at this hospital.",
     "answer": "명",
-    "options": ["명", "마리", "병"]
+    "options": ["명", "마리", "병"],
+    "topics": ["body", "town"]
   },
   {
     "id": "gap.family-of-five",
@@ -1929,7 +2121,8 @@
     "sentence": "우리 가족은 다섯 ___이에요.",
     "translation": "There are five people in my family.",
     "answer": "명",
-    "options": ["명", "권", "장"]
+    "options": ["명", "권", "장"],
+    "topics": ["people"]
   },
   {
     "id": "gap.invited-seven-friends",
@@ -1938,7 +2131,8 @@
     "sentence": "파티에 친구를 일곱 ___ 불렀어요.",
     "translation": "I invited seven friends to the party.",
     "answer": "명",
-    "options": ["명", "장", "개"]
+    "options": ["명", "장", "개"],
+    "topics": ["free-time", "people"]
   },
   {
     "id": "gap.four-nurses-waiting",
@@ -1947,7 +2141,8 @@
     "sentence": "간호사 네 ___이 환자를 기다려요.",
     "translation": "Four nurses are waiting for the patient.",
     "answer": "명",
-    "options": ["명", "권", "장"]
+    "options": ["명", "권", "장"],
+    "topics": ["body"]
   },
   {
     "id": "gap.two-cats",
@@ -1956,7 +2151,8 @@
     "sentence": "고양이 두 ___ 있어요.",
     "translation": "There are two cats.",
     "answer": "마리",
-    "options": ["마리", "명", "권"]
+    "options": ["마리", "명", "권"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.one-puppy",
@@ -1965,7 +2161,8 @@
     "sentence": "저는 강아지가 한 ___ 있어요.",
     "translation": "I have one puppy.",
     "answer": "마리",
-    "options": ["마리", "명", "장"]
+    "options": ["마리", "명", "장"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.five-birds",
@@ -1974,7 +2171,8 @@
     "sentence": "공원에 새가 다섯 ___ 있어요.",
     "translation": "There are five birds in the park.",
     "answer": "마리",
-    "options": ["마리", "잔", "권"]
+    "options": ["마리", "잔", "권"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.three-fish",
@@ -1987,7 +2185,8 @@
     "orders": [
       "생선을 시장에서 세 마리 샀어요.",
       "생선을 세 마리 시장에서 샀어요."
-    ]
+    ],
+    "topics": ["food", "shopping"]
   },
   {
     "id": "gap.ten-chickens",
@@ -1996,7 +2195,8 @@
     "sentence": "닭이 열 ___ 있어요.",
     "translation": "There are ten chickens.",
     "answer": "마리",
-    "options": ["마리", "명", "병"]
+    "options": ["마리", "명", "병"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.four-pigs",
@@ -2005,7 +2205,8 @@
     "sentence": "할아버지 집에 돼지가 네 ___ 있어요.",
     "translation": "There are four pigs at my grandfather's house.",
     "answer": "마리",
-    "options": ["마리", "명", "권"]
+    "options": ["마리", "명", "권"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.one-tiger",
@@ -2014,7 +2215,8 @@
     "sentence": "산에 호랑이가 한 ___ 있어요.",
     "translation": "There is a tiger on the mountain.",
     "answer": "마리",
-    "options": ["마리", "명", "잔"]
+    "options": ["마리", "명", "잔"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.six-sparrows-tree",
@@ -2023,7 +2225,8 @@
     "sentence": "나무에 참새가 여섯 ___ 있어요.",
     "translation": "There are six sparrows in the tree.",
     "answer": "마리",
-    "options": ["마리", "명", "권"]
+    "options": ["마리", "명", "권"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.ate-two-squid",
@@ -2036,7 +2239,8 @@
     "orders": [
       "오징어를 저녁에 두 마리 먹었어요.",
       "오징어를 두 마리 저녁에 먹었어요."
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.saw-three-puppies",
@@ -2049,7 +2253,8 @@
     "orders": [
       "강아지를 공원에서 세 마리 봤어요.",
       "강아지를 세 마리 공원에서 봤어요."
-    ]
+    ],
+    "topics": ["nature"]
   },
   {
     "id": "gap.two-bottles-water",
@@ -2058,7 +2263,8 @@
     "sentence": "물 두 ___ 주세요.",
     "translation": "Two bottles of water, please.",
     "answer": "병",
-    "options": ["병", "장", "명"]
+    "options": ["병", "장", "명"],
+    "topics": ["food"]
   },
   {
     "id": "gap.three-bottles-beer",
@@ -2067,7 +2273,8 @@
     "sentence": "맥주를 세 ___ 샀어요.",
     "translation": "I bought three bottles of beer.",
     "answer": "병",
-    "options": ["병", "권", "마리"]
+    "options": ["병", "권", "마리"],
+    "topics": ["food", "shopping"]
   },
   {
     "id": "gap.bottle-milk-fridge",
@@ -2076,7 +2283,8 @@
     "sentence": "냉장고에 우유가 한 ___ 있어요.",
     "translation": "There is a bottle of milk in the fridge.",
     "answer": "병",
-    "options": ["병", "명", "장"]
+    "options": ["병", "명", "장"],
+    "topics": ["food"]
   },
   {
     "id": "gap.four-bottles-cola",
@@ -2085,7 +2293,8 @@
     "sentence": "콜라 네 ___ 주세요.",
     "translation": "Four bottles of cola, please.",
     "answer": "병",
-    "options": ["병", "권", "명"]
+    "options": ["병", "권", "명"],
+    "topics": ["food"]
   },
   {
     "id": "gap.two-bottles-juice",
@@ -2094,7 +2303,8 @@
     "sentence": "주스를 두 ___ 마셨어요.",
     "translation": "I drank two bottles of juice.",
     "answer": "병",
-    "options": ["병", "장", "마리"]
+    "options": ["병", "장", "마리"],
+    "topics": ["food"]
   },
   {
     "id": "gap.bottle-oil",
@@ -2103,7 +2313,8 @@
     "sentence": "기름을 한 ___ 샀어요.",
     "translation": "I bought a bottle of oil.",
     "answer": "병",
-    "options": ["병", "명", "권"]
+    "options": ["병", "명", "권"],
+    "topics": ["food", "shopping"]
   },
   {
     "id": "gap.five-bottles-bag",
@@ -2112,7 +2323,8 @@
     "sentence": "가방에 물이 다섯 ___ 있어요.",
     "translation": "There are five bottles of water in the bag.",
     "answer": "병",
-    "options": ["병", "마리", "권"]
+    "options": ["병", "마리", "권"],
+    "topics": ["food"]
   },
   {
     "id": "gap.drank-three-bottles-alcohol",
@@ -2122,7 +2334,8 @@
     "translation": "My friend and I drank three bottles of alcohol.",
     "answer": "병",
     "options": ["병", "권", "마리"],
-    "orders": ["술을 친구와 세 병 마셨어요.", "술을 세 병 친구와 마셨어요."]
+    "orders": ["술을 친구와 세 병 마셨어요.", "술을 세 병 친구와 마셨어요."],
+    "topics": ["food"]
   },
   {
     "id": "gap.baby-two-bottles-milk",
@@ -2135,7 +2348,8 @@
     "orders": [
       "오늘 아기가 우유를 두 병 마셨어요.",
       "아기가 우유를 오늘 두 병 마셨어요."
-    ]
+    ],
+    "topics": ["food", "people"]
   },
   {
     "id": "gap.bottle-juice-expensive",
@@ -2144,7 +2358,8 @@
     "sentence": "주스 한 ___이 너무 비싸요.",
     "translation": "One bottle of juice is too expensive.",
     "answer": "병",
-    "options": ["병", "권", "장"]
+    "options": ["병", "권", "장"],
+    "topics": ["food", "shopping"]
   },
   {
     "id": "gap.cup-of-coffee",
@@ -2153,7 +2368,8 @@
     "sentence": "커피 한 ___ 주세요.",
     "translation": "A cup of coffee, please.",
     "answer": "잔",
-    "options": ["잔", "권", "명"]
+    "options": ["잔", "권", "명"],
+    "topics": ["food"]
   },
   {
     "id": "gap.eight-glasses-water",
@@ -2166,7 +2382,8 @@
     "orders": [
       "매일 저는 물을 여덟 잔 마셔요.",
       "저는 물을 매일 여덟 잔 마셔요."
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.two-cups-tea",
@@ -2175,7 +2392,8 @@
     "sentence": "차를 두 ___ 마셨어요.",
     "translation": "I drank two cups of tea.",
     "answer": "잔",
-    "options": ["잔", "권", "명"]
+    "options": ["잔", "권", "명"],
+    "topics": ["food"]
   },
   {
     "id": "gap.glass-of-beer",
@@ -2184,7 +2402,8 @@
     "sentence": "맥주를 한 ___ 마셨어요.",
     "translation": "I drank a glass of beer.",
     "answer": "잔",
-    "options": ["잔", "장", "명"]
+    "options": ["잔", "장", "명"],
+    "topics": ["food"]
   },
   {
     "id": "gap.glass-of-milk",
@@ -2194,7 +2413,8 @@
     "translation": "I drink a glass of milk every morning.",
     "answer": "잔",
     "options": ["잔", "마리", "권"],
-    "orders": ["우유를 아침마다 한 잔 마셔요."]
+    "orders": ["우유를 아침마다 한 잔 마셔요."],
+    "topics": ["food"]
   },
   {
     "id": "gap.three-glasses-juice",
@@ -2203,7 +2423,8 @@
     "sentence": "주스 세 ___ 주세요.",
     "translation": "Three glasses of juice, please.",
     "answer": "잔",
-    "options": ["잔", "명", "장"]
+    "options": ["잔", "명", "장"],
+    "topics": ["food"]
   },
   {
     "id": "gap.two-cups-coffee-morning",
@@ -2216,7 +2437,8 @@
     "orders": [
       "커피를 오늘 아침에 두 잔 마셨어요.",
       "커피를 두 잔 오늘 아침에 마셨어요."
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.want-cup-coffee-friend",
@@ -2229,7 +2451,8 @@
     "orders": [
       "커피를 친구와 한 잔 마시고 싶어요.",
       "커피를 한 잔 친구와 마시고 싶어요."
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.grandmother-three-cups-tea",
@@ -2242,7 +2465,8 @@
     "orders": [
       "매일 할머니는 차를 세 잔 마셔요.",
       "할머니는 차를 매일 세 잔 마셔요."
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.five-glasses-cola-party",
@@ -2255,7 +2479,8 @@
     "orders": [
       "콜라를 생일 파티에서 다섯 잔 마셨어요.",
       "콜라를 다섯 잔 생일 파티에서 마셨어요."
-    ]
+    ],
+    "topics": ["food", "free-time"]
   },
   {
     "id": "gap.three-books",
@@ -2264,7 +2489,8 @@
     "sentence": "책을 세 ___ 샀어요.",
     "translation": "I bought three books.",
     "answer": "권",
-    "options": ["권", "마리", "잔"]
+    "options": ["권", "마리", "잔"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.borrowed-two-books",
@@ -2277,7 +2503,8 @@
     "orders": [
       "책을 도서관에서 두 권 빌렸어요.",
       "책을 두 권 도서관에서 빌렸어요."
-    ]
+    ],
+    "topics": ["town"]
   },
   {
     "id": "gap.five-notebooks",
@@ -2286,7 +2513,8 @@
     "sentence": "가방에 공책이 다섯 ___ 있어요.",
     "translation": "There are five notebooks in the bag.",
     "answer": "권",
-    "options": ["권", "명", "잔"]
+    "options": ["권", "명", "잔"],
+    "topics": ["work"]
   },
   {
     "id": "gap.one-magazine",
@@ -2295,7 +2523,8 @@
     "sentence": "잡지를 한 ___ 읽었어요.",
     "translation": "I read one magazine.",
     "answer": "권",
-    "options": ["권", "마리", "병"]
+    "options": ["권", "마리", "병"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.two-dictionaries",
@@ -2304,7 +2533,8 @@
     "sentence": "저는 사전이 두 ___ 있어요.",
     "translation": "I have two dictionaries.",
     "answer": "권",
-    "options": ["권", "명", "잔"]
+    "options": ["권", "명", "잔"],
+    "topics": ["work"]
   },
   {
     "id": "gap.four-textbooks",
@@ -2313,7 +2543,8 @@
     "sentence": "저는 교과서가 네 ___ 있어요.",
     "translation": "I have four textbooks.",
     "answer": "권",
-    "options": ["권", "마리", "병"]
+    "options": ["권", "마리", "병"],
+    "topics": ["work"]
   },
   {
     "id": "gap.six-novels",
@@ -2326,7 +2557,8 @@
     "orders": [
       "소설을 이번 달에 여섯 권 읽었어요.",
       "소설을 여섯 권 이번 달에 읽었어요."
-    ]
+    ],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.brother-reads-comic",
@@ -2339,7 +2571,8 @@
     "orders": [
       "매일 형은 만화를 한 권 읽어요.",
       "형은 만화를 매일 한 권 읽어요."
-    ]
+    ],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.will-read-two-novels",
@@ -2352,7 +2585,8 @@
     "orders": [
       "소설을 주말에 두 권 읽을 거예요.",
       "소설을 두 권 주말에 읽을 거예요."
-    ]
+    ],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.dictionary-from-bookstore",
@@ -2362,7 +2596,8 @@
     "translation": "I bought a dictionary at the bookstore.",
     "answer": "권",
     "options": ["권", "마리", "잔"],
-    "orders": ["사전을 서점에서 한 권 샀어요.", "사전을 한 권 서점에서 샀어요."]
+    "orders": ["사전을 서점에서 한 권 샀어요.", "사전을 한 권 서점에서 샀어요."],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.sheet-of-paper",
@@ -2380,7 +2615,8 @@
     "sentence": "사진을 열 ___ 찍었어요.",
     "translation": "I took ten photos.",
     "answer": "장",
-    "options": ["장", "권", "잔"]
+    "options": ["장", "권", "잔"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.three-cards",
@@ -2389,7 +2625,8 @@
     "sentence": "카드를 세 ___ 샀어요.",
     "translation": "I bought three cards.",
     "answer": "장",
-    "options": ["장", "명", "병"]
+    "options": ["장", "명", "병"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.two-towels",
@@ -2398,7 +2635,8 @@
     "sentence": "화장실에 수건이 두 ___ 있어요.",
     "translation": "There are two towels in the bathroom.",
     "answer": "장",
-    "options": ["장", "권", "마리"]
+    "options": ["장", "권", "마리"],
+    "topics": ["home"]
   },
   {
     "id": "gap.one-tissue",
@@ -2416,7 +2654,8 @@
     "sentence": "그림을 세 ___ 그렸어요.",
     "translation": "I drew three pictures.",
     "answer": "장",
-    "options": ["장", "권", "병"]
+    "options": ["장", "권", "병"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.one-map",
@@ -2425,7 +2664,8 @@
     "sentence": "지도를 한 ___ 샀어요.",
     "translation": "I bought a map.",
     "answer": "장",
-    "options": ["장", "명", "마리"]
+    "options": ["장", "명", "마리"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.sent-two-photos",
@@ -2438,7 +2678,8 @@
     "orders": [
       "사진을 친구에게 두 장 보냈어요.",
       "사진을 두 장 친구에게 보냈어요."
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.eight-sheets-desk",
@@ -2460,7 +2701,8 @@
     "orders": [
       "수건을 호텔에서 세 장 받았어요.",
       "수건을 세 장 호텔에서 받았어요."
-    ]
+    ],
+    "topics": ["travel"]
   },
   {
     "id": "gap.twenty-years-old",
@@ -2469,7 +2711,8 @@
     "sentence": "저는 스무 ___이에요.",
     "translation": "I am twenty years old.",
     "answer": "살",
-    "options": ["살", "명", "권"]
+    "options": ["살", "명", "권"],
+    "topics": ["people"]
   },
   {
     "id": "gap.sibling-ten",
@@ -2478,7 +2721,8 @@
     "sentence": "제 동생은 열 ___이에요.",
     "translation": "My younger sibling is ten years old.",
     "answer": "살",
-    "options": ["살", "장", "명"]
+    "options": ["살", "장", "명"],
+    "topics": ["people"]
   },
   {
     "id": "gap.puppy-three",
@@ -2487,7 +2731,8 @@
     "sentence": "우리 강아지는 세 ___이에요.",
     "translation": "Our puppy is three years old.",
     "answer": "살",
-    "options": ["살", "권", "잔"]
+    "options": ["살", "권", "잔"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.baby-one",
@@ -2496,7 +2741,8 @@
     "sentence": "아기가 한 ___이에요.",
     "translation": "The baby is one year old.",
     "answer": "살",
-    "options": ["살", "명", "장"]
+    "options": ["살", "명", "장"],
+    "topics": ["people"]
   },
   {
     "id": "gap.father-fifty",
@@ -2505,7 +2751,8 @@
     "sentence": "우리 아버지는 쉰 ___이에요.",
     "translation": "My father is fifty years old.",
     "answer": "살",
-    "options": ["살", "권", "병"]
+    "options": ["살", "권", "병"],
+    "topics": ["people"]
   },
   {
     "id": "gap.child-five",
@@ -2514,7 +2761,8 @@
     "sentence": "그 아이는 다섯 ___이에요.",
     "translation": "That child is five years old.",
     "answer": "살",
-    "options": ["살", "명", "잔"]
+    "options": ["살", "명", "잔"],
+    "topics": ["people"]
   },
   {
     "id": "gap.brother-twenty-five",
@@ -2523,7 +2771,8 @@
     "sentence": "형은 스물다섯 ___이에요.",
     "translation": "My older brother is twenty-five years old.",
     "answer": "살",
-    "options": ["살", "장", "권"]
+    "options": ["살", "장", "권"],
+    "topics": ["people"]
   },
   {
     "id": "gap.university-at-eighteen",
@@ -2532,7 +2781,8 @@
     "sentence": "열여덟 ___에 대학에 갔어요.",
     "translation": "I went to university at eighteen.",
     "answer": "살",
-    "options": ["살", "명", "장"]
+    "options": ["살", "명", "장"],
+    "topics": ["work"]
   },
   {
     "id": "gap.seven-year-old-piano",
@@ -2541,7 +2791,8 @@
     "sentence": "일곱 ___ 아이가 피아노를 쳐요.",
     "translation": "A seven-year-old child is playing the piano.",
     "answer": "살",
-    "options": ["살", "명", "권"]
+    "options": ["살", "명", "권"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.grandmother-eighty",
@@ -2551,7 +2802,8 @@
     "translation": "My grandmother is eighty this year.",
     "answer": "살",
     "options": ["살", "잔", "권"],
-    "orders": ["올해 할머니는 여든 살이에요."]
+    "orders": ["올해 할머니는 여든 살이에요."],
+    "topics": ["people"]
   },
   {
     "id": "gap.eat-bread-every-morning",
@@ -2561,7 +2813,8 @@
     "translation": "I eat bread every morning.",
     "answer": "먹어요",
     "options": ["먹어요", "마셔요", "입어요"],
-    "orders": ["매일 아침 저는 빵을 먹어요.", "저는 빵을 매일 아침 먹어요."]
+    "orders": ["매일 아침 저는 빵을 먹어요.", "저는 빵을 매일 아침 먹어요."],
+    "topics": ["food"]
   },
   {
     "id": "gap.drink-coffee-at-lunch",
@@ -2571,7 +2824,8 @@
     "translation": "I drink coffee at lunchtime.",
     "answer": "마셔요",
     "options": ["마셔요", "읽어요", "앉아요"],
-    "orders": ["점심에 저는 커피를 마셔요.", "저는 커피를 점심에 마셔요."]
+    "orders": ["점심에 저는 커피를 마셔요.", "저는 커피를 점심에 마셔요."],
+    "topics": ["food"]
   },
   {
     "id": "gap.sleep-at-eleven",
@@ -2581,7 +2835,8 @@
     "translation": "I go to sleep at eleven at night.",
     "answer": "자요",
     "options": ["자요", "와요", "사요"],
-    "orders": ["밤 열한 시에 저는 자요."]
+    "orders": ["밤 열한 시에 저는 자요."],
+    "topics": ["home"]
   },
   {
     "id": "gap.read-books-at-home",
@@ -2591,7 +2846,8 @@
     "translation": "I read books at home.",
     "answer": "읽어요",
     "options": ["읽어요", "닫아요", "기다려요"],
-    "orders": ["저는 책을 집에서 읽어요."]
+    "orders": ["저는 책을 집에서 읽어요."],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.write-letter-to-friend",
@@ -2601,7 +2857,8 @@
     "translation": "I write a letter to my friend.",
     "answer": "써요",
     "options": ["써요", "열어요", "팔아요"],
-    "orders": ["편지를 친구에게 써요."]
+    "orders": ["편지를 친구에게 써요."],
+    "topics": ["people"]
   },
   {
     "id": "gap.listen-music-in-room",
@@ -2611,7 +2868,8 @@
     "translation": "I listen to music in my room.",
     "answer": "들어요",
     "options": ["들어요", "먹어요", "닫아요"],
-    "orders": ["저는 음악을 방에서 들어요."]
+    "orders": ["저는 음악을 방에서 들어요."],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.meet-friend-weekend",
@@ -2621,7 +2879,8 @@
     "translation": "I meet a friend at the weekend.",
     "answer": "만나요",
     "options": ["만나요", "닫아요", "벗어요"],
-    "orders": ["친구를 주말에 만나요."]
+    "orders": ["친구를 주말에 만나요."],
+    "topics": ["people"]
   },
   {
     "id": "gap.buy-apples-at-market",
@@ -2631,7 +2890,8 @@
     "translation": "I buy apples at the market.",
     "answer": "사요",
     "options": ["사요", "써요", "닫아요"],
-    "orders": ["사과를 시장에서 사요."]
+    "orders": ["사과를 시장에서 사요."],
+    "topics": ["food", "shopping"]
   },
   {
     "id": "gap.sell-fruit-in-shop",
@@ -2641,7 +2901,8 @@
     "translation": "I sell fruit in my shop.",
     "answer": "팔아요",
     "options": ["팔아요", "입어요", "배워요"],
-    "orders": ["저는 과일을 가게에서 팔아요."]
+    "orders": ["저는 과일을 가게에서 팔아요."],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.sit-on-chair",
@@ -2650,7 +2911,8 @@
     "sentence": "의자에 ___.",
     "translation": "I sit on the chair.",
     "answer": "앉아요",
-    "options": ["앉아요", "울어요", "놀아요"]
+    "options": ["앉아요", "울어요", "놀아요"],
+    "topics": ["home"]
   },
   {
     "id": "gap.close-window-cold",
@@ -2659,7 +2921,8 @@
     "sentence": "추워요. 창문을 ___.",
     "translation": "It's cold. I close the window.",
     "answer": "닫아요",
-    "options": ["닫아요", "열어요", "써요"]
+    "options": ["닫아요", "열어요", "써요"],
+    "topics": ["home"]
   },
   {
     "id": "gap.wear-skirt-today",
@@ -2678,7 +2941,8 @@
     "translation": "I take off my shoes at home.",
     "answer": "벗어요",
     "options": ["벗어요", "만나요", "팔아요"],
-    "orders": ["신발을 집에서 벗어요."]
+    "orders": ["신발을 집에서 벗어요."],
+    "topics": ["home"]
   },
   {
     "id": "gap.laugh-at-funny-film",
@@ -2687,7 +2951,8 @@
     "sentence": "영화가 재미있어요. 그래서 많이 ___.",
     "translation": "The film is funny, so I laugh a lot.",
     "answer": "웃어요",
-    "options": ["웃어요", "울어요", "자요"]
+    "options": ["웃어요", "울어요", "자요"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.cry-at-sad-film",
@@ -2696,7 +2961,8 @@
     "sentence": "영화가 너무 슬퍼요. 그래서 ___.",
     "translation": "The film is so sad that I cry.",
     "answer": "울어요",
-    "options": ["울어요", "웃어요", "먹어요"]
+    "options": ["울어요", "웃어요", "먹어요"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.walk-in-park",
@@ -2706,7 +2972,8 @@
     "translation": "I walk in the park every day.",
     "answer": "걸어요",
     "options": ["걸어요", "읽어요", "팔아요"],
-    "orders": ["매일 저는 공원에서 걸어요.", "저는 공원에서 매일 걸어요."]
+    "orders": ["매일 저는 공원에서 걸어요.", "저는 공원에서 매일 걸어요."],
+    "topics": ["town", "free-time"]
   },
   {
     "id": "gap.learn-korean-at-school",
@@ -2716,7 +2983,8 @@
     "translation": "I learn Korean at school.",
     "answer": "배워요",
     "options": ["배워요", "가르쳐요", "벗어요"],
-    "orders": ["저는 한국어를 학교에서 배워요."]
+    "orders": ["저는 한국어를 학교에서 배워요."],
+    "topics": ["work"]
   },
   {
     "id": "gap.brother-teaches-english",
@@ -2726,7 +2994,8 @@
     "translation": "My older brother teaches English at a high school.",
     "answer": "가르쳐요",
     "options": ["가르쳐요", "배워요", "팔아요"],
-    "orders": ["형은 영어를 고등학교에서 가르쳐요."]
+    "orders": ["형은 영어를 고등학교에서 가르쳐요."],
+    "topics": ["work", "people"]
   },
   {
     "id": "gap.wait-for-bus",
@@ -2736,7 +3005,8 @@
     "translation": "I wait for the bus at the bus stop.",
     "answer": "기다려요",
     "options": ["기다려요", "벗어요", "배워요"],
-    "orders": ["버스를 정류장에서 기다려요."]
+    "orders": ["버스를 정류장에서 기다려요."],
+    "topics": ["travel"]
   },
   {
     "id": "gap.sister-lives-countryside",
@@ -2745,7 +3015,8 @@
     "sentence": "언니는 시골에 ___.",
     "translation": "My older sister lives in the countryside.",
     "answer": "살아요",
-    "options": ["살아요", "앉아요", "닫아요"]
+    "options": ["살아요", "앉아요", "닫아요"],
+    "topics": ["people"]
   },
   {
     "id": "gap.get-up-at-seven",
@@ -2755,7 +3026,8 @@
     "translation": "I get up at seven in the morning.",
     "answer": "일어나요",
     "options": ["일어나요", "자요", "입어요"],
-    "orders": ["아침 일곱 시에 저는 일어나요."]
+    "orders": ["아침 일곱 시에 저는 일어나요."],
+    "topics": ["home"]
   },
   {
     "id": "gap.wash-hands",
@@ -2765,7 +3037,8 @@
     "translation": "I wash my hands in the bathroom.",
     "answer": "씻어요",
     "options": ["씻어요", "만나요", "배워요"],
-    "orders": ["손을 화장실에서 씻어요."]
+    "orders": ["손을 화장실에서 씻어요."],
+    "topics": ["home"]
   },
   {
     "id": "gap.rest-at-home-tired",
@@ -2774,7 +3047,8 @@
     "sentence": "피곤해요. 집에서 ___.",
     "translation": "I'm tired. I rest at home.",
     "answer": "쉬어요",
-    "options": ["쉬어요", "싸워요", "뛰어요"]
+    "options": ["쉬어요", "싸워요", "뛰어요"],
+    "topics": ["home"]
   },
   {
     "id": "gap.take-bus-every-day",
@@ -2784,7 +3058,8 @@
     "translation": "I take the bus every day.",
     "answer": "타요",
     "options": ["타요", "써요", "그려요"],
-    "orders": ["매일 저는 버스를 타요.", "저는 버스를 매일 타요."]
+    "orders": ["매일 저는 버스를 타요.", "저는 버스를 매일 타요."],
+    "topics": ["travel"]
   },
   {
     "id": "gap.get-off-next-station",
@@ -2793,7 +3068,8 @@
     "sentence": "다음 역에서 ___.",
     "translation": "I get off at the next station.",
     "answer": "내려요",
-    "options": ["내려요", "타요", "자요"]
+    "options": ["내려요", "타요", "자요"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.watch-film-evening",
@@ -2803,7 +3079,8 @@
     "translation": "I watch a film in the evening.",
     "answer": "봐요",
     "options": ["봐요", "벗어요", "앉아요"],
-    "orders": ["영화를 저녁에 봐요."]
+    "orders": ["영화를 저녁에 봐요."],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.give-candy-to-sibling",
@@ -2813,7 +3090,8 @@
     "translation": "I give candy to my younger sibling.",
     "answer": "줘요",
     "options": ["줘요", "받아요", "앉아요"],
-    "orders": ["사탕을 동생에게 줘요."]
+    "orders": ["사탕을 동생에게 줘요."],
+    "topics": ["people", "food"]
   },
   {
     "id": "gap.get-birthday-present",
@@ -2823,7 +3101,8 @@
     "translation": "I get a present from a friend on my birthday.",
     "answer": "받아요",
     "options": ["받아요", "기다려요", "씻어요"],
-    "orders": ["친구한테서 생일에 선물을 받아요."]
+    "orders": ["친구한테서 생일에 선물을 받아요."],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.ask-police-the-way",
@@ -2833,7 +3112,8 @@
     "translation": "I ask a police officer the way.",
     "answer": "물어요",
     "options": ["물어요", "씻어요", "앉아요"],
-    "orders": ["길을 경찰관에게 물어요."]
+    "orders": ["길을 경찰관에게 물어요."],
+    "topics": ["town"]
   },
   {
     "id": "gap.throw-ball-in-park",
@@ -2843,7 +3123,8 @@
     "translation": "I throw a ball in the park.",
     "answer": "던져요",
     "options": ["던져요", "마셔요", "읽어요"],
-    "orders": ["공을 공원에서 던져요."]
+    "orders": ["공을 공원에서 던져요."],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.throw-rubbish-in-bin",
@@ -2853,7 +3134,8 @@
     "translation": "I throw the rubbish away in the bin.",
     "answer": "버려요",
     "options": ["버려요", "배워요", "입어요"],
-    "orders": ["휴지통에 쓰레기를 버려요."]
+    "orders": ["휴지통에 쓰레기를 버려요."],
+    "topics": ["home"]
   },
   {
     "id": "gap.borrow-money-from-friend",
@@ -2863,7 +3145,8 @@
     "translation": "I borrow money from a friend.",
     "answer": "빌려요",
     "options": ["빌려요", "입어요", "씻어요"],
-    "orders": ["돈을 친구한테서 빌려요."]
+    "orders": ["돈을 친구한테서 빌려요."],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.cut-bread-with-knife",
@@ -2873,7 +3156,8 @@
     "translation": "I cut the bread with a knife.",
     "answer": "잘라요",
     "options": ["잘라요", "마셔요", "벗어요"],
-    "orders": ["빵을 칼로 잘라요."]
+    "orders": ["빵을 칼로 잘라요."],
+    "topics": ["food"]
   },
   {
     "id": "gap.trust-sibling",
@@ -2882,7 +3166,8 @@
     "sentence": "저는 동생을 ___.",
     "translation": "I trust my younger sibling.",
     "answer": "믿어요",
-    "options": ["믿어요", "마셔요", "팔아요"]
+    "options": ["믿어요", "마셔요", "팔아요"],
+    "topics": ["people"]
   },
   {
     "id": "gap.team-won-yesterday",
@@ -2892,7 +3177,8 @@
     "translation": "Our team won yesterday.",
     "answer": "이겼어요",
     "options": ["이겼어요", "마셨어요", "입었어요"],
-    "orders": ["우리 팀이 어제 이겼어요."]
+    "orders": ["우리 팀이 어제 이겼어요."],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.big-house",
@@ -2901,7 +3187,8 @@
     "sentence": "이 집은 아주 ___.",
     "translation": "This house is very big.",
     "answer": "커요",
-    "options": ["커요", "작아요", "바빠요"]
+    "options": ["커요", "작아요", "바빠요"],
+    "topics": ["home"]
   },
   {
     "id": "gap.spicy-kimchi",
@@ -2910,7 +3197,8 @@
     "sentence": "이 김치는 너무 ___.",
     "translation": "This kimchi is too spicy.",
     "answer": "매워요",
-    "options": ["매워요", "무거워요", "바빠요"]
+    "options": ["매워요", "무거워요", "바빠요"],
+    "topics": ["food"]
   },
   {
     "id": "gap.cold-weather-today",
@@ -2919,7 +3207,8 @@
     "sentence": "오늘 날씨가 너무 ___.",
     "translation": "The weather is very cold today.",
     "answer": "추워요",
-    "options": ["추워요", "따뜻해요", "비싸요"]
+    "options": ["추워요", "따뜻해요", "비싸요"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.hot-coffee",
@@ -2928,7 +3217,8 @@
     "sentence": "커피가 너무 ___.",
     "translation": "The coffee is too hot.",
     "answer": "뜨거워요",
-    "options": ["뜨거워요", "귀여워요", "길어요"]
+    "options": ["뜨거워요", "귀여워요", "길어요"],
+    "topics": ["food"]
   },
   {
     "id": "gap.heavy-bag",
@@ -2946,7 +3236,8 @@
     "sentence": "이 시계는 아주 ___.",
     "translation": "This watch is very expensive.",
     "answer": "비싸요",
-    "options": ["비싸요", "싸요", "추워요"]
+    "options": ["비싸요", "싸요", "추워요"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.busy-these-days",
@@ -2974,7 +3265,8 @@
     "sentence": "언니는 머리가 아주 ___.",
     "translation": "My older sister's hair is very long.",
     "answer": "길어요",
-    "options": ["길어요", "짧아요", "어두워요"]
+    "options": ["길어요", "짧아요", "어두워요"],
+    "topics": ["people"]
   },
   {
     "id": "gap.delicious-restaurant-food",
@@ -2983,7 +3275,8 @@
     "sentence": "이 식당 음식이 정말 ___.",
     "translation": "The food at this restaurant is really delicious.",
     "answer": "맛있어요",
-    "options": ["맛있어요", "바빠요", "슬퍼요"]
+    "options": ["맛있어요", "바빠요", "슬퍼요"],
+    "topics": ["food", "town"]
   },
   {
     "id": "gap.head-hurts-today",
@@ -2992,7 +3285,8 @@
     "sentence": "오늘 머리가 너무 ___.",
     "translation": "My head hurts a lot today.",
     "answer": "아파요",
-    "options": ["아파요", "깊어요", "싸요"]
+    "options": ["아파요", "깊어요", "싸요"],
+    "topics": ["body"]
   },
   {
     "id": "gap.house-near-school",
@@ -3001,7 +3295,8 @@
     "sentence": "우리 집은 학교에서 ___.",
     "translation": "My house is close to the school.",
     "answer": "가까워요",
-    "options": ["가까워요", "멀어요", "귀여워요"]
+    "options": ["가까워요", "멀어요", "귀여워요"],
+    "topics": ["home"]
   },
   {
     "id": "gap.cute-puppy",
@@ -3010,7 +3305,8 @@
     "sentence": "강아지가 정말 ___.",
     "translation": "The puppy is really cute.",
     "answer": "귀여워요",
-    "options": ["귀여워요", "매워요", "어려워요"]
+    "options": ["귀여워요", "매워요", "어려워요"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.dark-road-at-night",
@@ -3019,7 +3315,8 @@
     "sentence": "밤에는 길이 ___.",
     "translation": "The road is dark at night.",
     "answer": "어두워요",
-    "options": ["어두워요", "매워요", "바빠요"]
+    "options": ["어두워요", "매워요", "바빠요"],
+    "topics": ["town"]
   },
   {
     "id": "gap.slow-computer",
@@ -3037,7 +3334,8 @@
     "sentence": "도서관은 아주 ___.",
     "translation": "The library is very quiet.",
     "answer": "조용해요",
-    "options": ["조용해요", "시끄러워요", "짧아요"]
+    "options": ["조용해요", "시끄러워요", "짧아요"],
+    "topics": ["town"]
   },
   {
     "id": "gap.if-rain-stay-home",
@@ -3046,7 +3344,8 @@
     "sentence": "비가 ___ 집에 있을 거예요.",
     "translation": "If it rains, I'll stay home.",
     "answer": "오면",
-    "options": ["오면", "와서", "올 거예요"]
+    "options": ["오면", "와서", "올 거예요"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.when-tired-rest-home",
@@ -3055,7 +3354,8 @@
     "sentence": "___ 집에서 쉬어요.",
     "translation": "When I'm tired, I rest at home.",
     "answer": "피곤하면",
-    "options": ["피곤하면", "피곤해서", "피곤했어요"]
+    "options": ["피곤하면", "피곤해서", "피곤했어요"],
+    "topics": ["home"]
   },
   {
     "id": "gap.if-bag-cheap-buy",
@@ -3064,7 +3364,8 @@
     "sentence": "가방이 ___ 살 거예요.",
     "translation": "If the bag is cheap, I'll buy it.",
     "answer": "싸면",
-    "options": ["싸면", "싸서", "쌌어요"]
+    "options": ["싸면", "싸서", "쌌어요"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.if-time-meet-friend",
@@ -3073,7 +3374,8 @@
     "sentence": "내일 시간이 ___ 친구를 만날 거예요.",
     "translation": "If I have time tomorrow, I'll meet a friend.",
     "answer": "있으면",
-    "options": ["있으면", "있어서", "있었어요"]
+    "options": ["있으면", "있어서", "있었어요"],
+    "topics": ["people"]
   },
   {
     "id": "gap.when-spring-flowers-park",
@@ -3082,7 +3384,8 @@
     "sentence": "봄이 ___ 공원에 꽃이 많아요.",
     "translation": "When spring comes, there are lots of flowers in the park.",
     "answer": "오면",
-    "options": ["오면", "와서", "왔어요"]
+    "options": ["오면", "와서", "왔어요"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.when-sad-listen-music",
@@ -3091,7 +3394,8 @@
     "sentence": "___ 저는 음악을 들어요.",
     "translation": "When I'm sad, I listen to music.",
     "answer": "슬프면",
-    "options": ["슬프면", "슬퍼서", "슬플 거예요"]
+    "options": ["슬프면", "슬퍼서", "슬플 거예요"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.if-snow-no-school",
@@ -3100,7 +3404,8 @@
     "sentence": "내일 눈이 ___ 학교에 안 갈 거예요.",
     "translation": "If it snows tomorrow, I won't go to school.",
     "answer": "오면",
-    "options": ["오면", "와서", "왔어요"]
+    "options": ["오면", "와서", "왔어요"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.if-take-medicine-head",
@@ -3109,7 +3414,8 @@
     "sentence": "이 약을 ___ 머리가 안 아플 거예요.",
     "translation": "If you take this medicine, your head won't hurt.",
     "answer": "먹으면",
-    "options": ["먹으면", "먹어서", "먹었어요"]
+    "options": ["먹으면", "먹어서", "먹었어요"],
+    "topics": ["body"]
   },
   {
     "id": "gap.if-weather-good-hike",
@@ -3118,7 +3424,8 @@
     "sentence": "내일 날씨가 ___ 등산을 할 거예요.",
     "translation": "If the weather is good tomorrow, I'll go hiking.",
     "answer": "좋으면",
-    "options": ["좋으면", "좋아서", "좋았어요"]
+    "options": ["좋으면", "좋아서", "좋았어요"],
+    "topics": ["nature", "free-time"]
   },
   {
     "id": "gap.if-drink-coffee-no-sleep",
@@ -3127,7 +3434,8 @@
     "sentence": "커피를 ___ 잠이 안 와요.",
     "translation": "If I drink coffee, I can't sleep.",
     "answer": "마시면",
-    "options": ["마시면", "마셔서", "마셨어요"]
+    "options": ["마시면", "마셔서", "마셨어요"],
+    "topics": ["food"]
   },
   {
     "id": "gap.head-hurt-took-medicine",
@@ -3136,7 +3444,8 @@
     "sentence": "머리가 ___ 약을 먹었어요.",
     "translation": "My head hurt, so I took some medicine.",
     "answer": "아파서",
-    "options": ["아파서", "아프면", "아플 거예요"]
+    "options": ["아파서", "아프면", "아플 거예요"],
+    "topics": ["body"]
   },
   {
     "id": "gap.busy-no-exercise",
@@ -3145,7 +3454,8 @@
     "sentence": "어제는 ___ 운동을 안 했어요.",
     "translation": "I was busy yesterday, so I didn't exercise.",
     "answer": "바빠서",
-    "options": ["바빠서", "바쁘면", "바빴어요"]
+    "options": ["바빠서", "바쁘면", "바빴어요"],
+    "topics": ["body"]
   },
   {
     "id": "gap.went-market-bought-apples",
@@ -3154,7 +3464,8 @@
     "sentence": "시장에 ___ 사과를 샀어요.",
     "translation": "I went to the market and bought apples.",
     "answer": "가서",
-    "options": ["가서", "가면", "가러"]
+    "options": ["가서", "가면", "가러"],
+    "topics": ["shopping", "food"]
   },
   {
     "id": "gap.met-friend-watched-film",
@@ -3163,7 +3474,8 @@
     "sentence": "친구를 ___ 영화를 봤어요.",
     "translation": "I met a friend and then we watched a film.",
     "answer": "만나서",
-    "options": ["만나서", "만나면", "만나러"]
+    "options": ["만나서", "만나면", "만나러"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.cold-closed-window",
@@ -3172,7 +3484,8 @@
     "sentence": "날씨가 ___ 창문을 닫았어요.",
     "translation": "The weather was cold, so I closed the window.",
     "answer": "추워서",
-    "options": ["추워서", "추우면", "추울 거예요"]
+    "options": ["추워서", "추우면", "추울 거예요"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.went-airport-got-on-plane",
@@ -3181,7 +3494,8 @@
     "sentence": "공항에 ___ 비행기를 탔어요.",
     "translation": "I went to the airport and got on the plane.",
     "answer": "가서",
-    "options": ["가서", "가면", "갈 거예요"]
+    "options": ["가서", "가면", "갈 거예요"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.sat-chair-read-book",
@@ -3199,7 +3513,8 @@
     "sentence": "영화가 너무 ___ 많이 울었어요.",
     "translation": "The film was so sad that I cried a lot.",
     "answer": "슬퍼서",
-    "options": ["슬퍼서", "슬프면", "슬펐어요"]
+    "options": ["슬퍼서", "슬프면", "슬펐어요"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.hungry-ate-a-lot",
@@ -3208,7 +3523,8 @@
     "sentence": "___ 밥을 많이 먹었어요.",
     "translation": "I was hungry, so I ate a lot.",
     "answer": "배고파서",
-    "options": ["배고파서", "배고프면", "배고플 거예요"]
+    "options": ["배고파서", "배고프면", "배고플 거예요"],
+    "topics": ["food"]
   },
   {
     "id": "gap.got-up-took-shower",
@@ -3217,7 +3533,8 @@
     "sentence": "아침에 ___ 샤워를 했어요.",
     "translation": "I got up in the morning and took a shower.",
     "answer": "일어나서",
-    "options": ["일어나서", "일어나면", "일어나러"]
+    "options": ["일어나서", "일어나면", "일어나러"],
+    "topics": ["home"]
   },
   {
     "id": "gap.raining-no-park",
@@ -3226,7 +3543,8 @@
     "sentence": "비가 ___ 공원에 안 가요.",
     "translation": "It's raining, so I'm not going to the park.",
     "answer": "오니까",
-    "options": ["오니까", "오면", "올 거예요"]
+    "options": ["오니까", "오면", "올 거예요"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.no-time-take-taxi",
@@ -3235,7 +3553,8 @@
     "sentence": "시간이 ___ 택시를 타요.",
     "translation": "I don't have time, so I'm taking a taxi.",
     "answer": "없으니까",
-    "options": ["없으니까", "없으면", "없었어요"]
+    "options": ["없으니까", "없으면", "없었어요"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.free-weekend-watch-film",
@@ -3244,7 +3563,8 @@
     "sentence": "주말에는 시간이 ___ 같이 영화를 봐요.",
     "translation": "I have time at the weekend, so let's watch a film together.",
     "answer": "있으니까",
-    "options": ["있으니까", "있으면", "있었어요"]
+    "options": ["있으니까", "있으면", "있었어요"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.cold-wear-warm-clothes",
@@ -3253,7 +3573,8 @@
     "sentence": "날씨가 ___ 따뜻한 옷을 입어요.",
     "translation": "It's cold, so I'm wearing warm clothes.",
     "answer": "추우니까",
-    "options": ["추우니까", "추우면", "추웠어요"]
+    "options": ["추우니까", "추우면", "추웠어요"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.shop-closed-go-tomorrow",
@@ -3262,7 +3583,8 @@
     "sentence": "가게가 문을 ___ 내일 가요.",
     "translation": "The shop has closed, so let's go tomorrow.",
     "answer": "닫았으니까",
-    "options": ["닫았으니까", "닫으면", "닫을 거예요"]
+    "options": ["닫았으니까", "닫으면", "닫을 거예요"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.kimchi-spicy-drink-water",
@@ -3271,7 +3593,8 @@
     "sentence": "김치가 ___ 물을 많이 마셔요.",
     "translation": "The kimchi is spicy, so I drink a lot of water.",
     "answer": "매우니까",
-    "options": ["매우니까", "매우면", "매웠어요"]
+    "options": ["매우니까", "매우면", "매웠어요"],
+    "topics": ["food"]
   },
   {
     "id": "gap.baby-sleeping-no-music",
@@ -3289,7 +3612,8 @@
     "sentence": "내일 시험이 ___ 오늘 공부해요.",
     "translation": "I have a test tomorrow, so I'm studying today.",
     "answer": "있으니까",
-    "options": ["있으니까", "있으면", "있었어요"]
+    "options": ["있으니까", "있으면", "있었어요"],
+    "topics": ["work"]
   },
   {
     "id": "gap.busy-today-meet-tomorrow",
@@ -3307,7 +3631,8 @@
     "sentence": "숙제가 ___ 오늘은 놀지 않아요.",
     "translation": "I have a lot of homework, so I'm not playing today.",
     "answer": "많으니까",
-    "options": ["많으니까", "많으면", "많았어요"]
+    "options": ["많으니까", "많으면", "많았어요"],
+    "topics": ["work"]
   },
   {
     "id": "gap.have-to-do-homework",
@@ -3317,7 +3642,8 @@
     "translation": "I have to do my homework today.",
     "answer": "해야 해요",
     "options": ["해야 해요", "할 수 있어요", "하고 싶어요"],
-    "orders": ["숙제를 오늘 해야 해요."]
+    "orders": ["숙제를 오늘 해야 해요."],
+    "topics": ["work"]
   },
   {
     "id": "gap.have-to-get-up-early",
@@ -3336,7 +3662,8 @@
     "translation": "I have to take medicine every morning.",
     "answer": "먹어야 해요",
     "options": ["먹어야 해요", "먹을 수 있어요", "먹지 않아요"],
-    "orders": ["약을 아침마다 먹어야 해요."]
+    "orders": ["약을 아침마다 먹어야 해요."],
+    "topics": ["body"]
   },
   {
     "id": "gap.have-to-wait-for-bus",
@@ -3345,7 +3672,8 @@
     "sentence": "버스를 오래 ___.",
     "translation": "I have to wait a long time for the bus.",
     "answer": "기다려야 해요",
-    "options": ["기다려야 해요", "기다렸어요", "기다리고 싶어요"]
+    "options": ["기다려야 해요", "기다렸어요", "기다리고 싶어요"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.have-to-clean-room",
@@ -3355,7 +3683,8 @@
     "translation": "I have to clean my room at the weekend.",
     "answer": "청소해야 해요",
     "options": ["청소해야 해요", "청소할 수 있어요", "청소하고 싶어요"],
-    "orders": ["방을 주말에 청소해야 해요."]
+    "orders": ["방을 주말에 청소해야 해요."],
+    "topics": ["home"]
   },
   {
     "id": "gap.have-to-wash-hands",
@@ -3364,7 +3693,8 @@
     "sentence": "집에 오면 손을 ___.",
     "translation": "When I get home, I have to wash my hands.",
     "answer": "씻어야 해요",
-    "options": ["씻어야 해요", "씻었어요", "씻지 않아요"]
+    "options": ["씻어야 해요", "씻었어요", "씻지 않아요"],
+    "topics": ["home"]
   },
   {
     "id": "gap.have-to-take-off-shoes",
@@ -3373,7 +3703,8 @@
     "sentence": "집에서는 신발을 ___.",
     "translation": "You have to take off your shoes in the house.",
     "answer": "벗어야 해요",
-    "options": ["벗어야 해요", "벗을 수 있어요", "벗고 싶어요"]
+    "options": ["벗어야 해요", "벗을 수 있어요", "벗고 싶어요"],
+    "topics": ["home"]
   },
   {
     "id": "gap.have-to-study-korean",
@@ -3382,7 +3713,8 @@
     "sentence": "시험이 있어서 한국어를 ___.",
     "translation": "I have a test, so I have to study Korean.",
     "answer": "공부해야 해요",
-    "options": ["공부해야 해요", "공부했어요", "공부하지 않아요"]
+    "options": ["공부해야 해요", "공부했어요", "공부하지 않아요"],
+    "topics": ["work"]
   },
   {
     "id": "gap.no-bus-have-to-walk",
@@ -3391,7 +3723,8 @@
     "sentence": "버스가 없어서 ___.",
     "translation": "There's no bus, so I have to walk.",
     "answer": "걸어야 해요",
-    "options": ["걸어야 해요", "걸을 수 있어요", "걷고 싶어요"]
+    "options": ["걸어야 해요", "걸을 수 있어요", "걷고 싶어요"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.have-to-buy-present",
@@ -3400,7 +3733,8 @@
     "sentence": "내일 할머니 생일이에요. 선물을 ___.",
     "translation": "It's my grandmother's birthday tomorrow. I have to buy a present.",
     "answer": "사야 해요",
-    "options": ["사야 해요", "살 수 있어요", "사고 싶어요"]
+    "options": ["사야 해요", "살 수 있어요", "사고 싶어요"],
+    "topics": ["people", "shopping"]
   },
   {
     "id": "gap.can-swim-in-sea",
@@ -3409,7 +3743,8 @@
     "sentence": "저는 바다에서 ___.",
     "translation": "I can swim in the sea.",
     "answer": "수영할 수 있어요",
-    "options": ["수영할 수 있어요", "수영해야 해요", "수영하고 싶어요"]
+    "options": ["수영할 수 있어요", "수영해야 해요", "수영하고 싶어요"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.can-speak-korean",
@@ -3418,7 +3753,8 @@
     "sentence": "저는 한국어를 ___.",
     "translation": "I can speak Korean.",
     "answer": "할 수 있어요",
-    "options": ["할 수 있어요", "해야 해요", "했어요"]
+    "options": ["할 수 있어요", "해야 해요", "했어요"],
+    "topics": ["work"]
   },
   {
     "id": "gap.can-play-piano",
@@ -3427,7 +3763,8 @@
     "sentence": "동생은 피아노를 ___.",
     "translation": "My younger sibling can play the piano.",
     "answer": "칠 수 있어요",
-    "options": ["칠 수 있어요", "쳐야 해요", "치고 싶어요"]
+    "options": ["칠 수 있어요", "쳐야 해요", "치고 싶어요"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.can-read-korean-books",
@@ -3436,7 +3773,8 @@
     "sentence": "저는 한국어 책을 ___.",
     "translation": "I can read Korean books.",
     "answer": "읽을 수 있어요",
-    "options": ["읽을 수 있어요", "읽어야 해요", "읽지 않아요"]
+    "options": ["읽을 수 있어요", "읽어야 해요", "읽지 않아요"],
+    "topics": ["work"]
   },
   {
     "id": "gap.can-drive-car",
@@ -3445,7 +3783,8 @@
     "sentence": "저는 차를 ___.",
     "translation": "I can drive a car.",
     "answer": "운전할 수 있어요",
-    "options": ["운전할 수 있어요", "운전해야 해요", "운전하지 않아요"]
+    "options": ["운전할 수 있어요", "운전해야 해요", "운전하지 않아요"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.can-make-kimchi",
@@ -3454,7 +3793,8 @@
     "sentence": "저는 김치를 ___.",
     "translation": "I can make kimchi.",
     "answer": "만들 수 있어요",
-    "options": ["만들 수 있어요", "만들었어요", "만들고 싶어요"]
+    "options": ["만들 수 있어요", "만들었어요", "만들고 싶어요"],
+    "topics": ["food"]
   },
   {
     "id": "gap.can-go-to-party",
@@ -3463,7 +3803,8 @@
     "sentence": "내일 파티에 ___.",
     "translation": "I can go to the party tomorrow.",
     "answer": "갈 수 있어요",
-    "options": ["갈 수 있어요", "가야 해요", "갔어요"]
+    "options": ["갈 수 있어요", "가야 해요", "갔어요"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.can-sleep-now",
@@ -3472,7 +3813,8 @@
     "sentence": "숙제를 했어요. 그래서 지금 ___.",
     "translation": "I did my homework, so now I can sleep.",
     "answer": "잘 수 있어요",
-    "options": ["잘 수 있어요", "자야 해요", "잤어요"]
+    "options": ["잘 수 있어요", "자야 해요", "잤어요"],
+    "topics": ["work"]
   },
   {
     "id": "gap.can-eat-spicy-food",
@@ -3481,7 +3823,8 @@
     "sentence": "저는 매운 음식을 ___.",
     "translation": "I can eat spicy food.",
     "answer": "먹을 수 있어요",
-    "options": ["먹을 수 있어요", "먹어야 해요", "먹고 싶어요"]
+    "options": ["먹을 수 있어요", "먹어야 해요", "먹고 싶어요"],
+    "topics": ["food"]
   },
   {
     "id": "gap.can-ride-bicycle",
@@ -3490,7 +3833,8 @@
     "sentence": "형은 자전거를 ___.",
     "translation": "My older brother can ride a bicycle.",
     "answer": "탈 수 있어요",
-    "options": ["탈 수 있어요", "타야 해요", "탔어요"]
+    "options": ["탈 수 있어요", "타야 해요", "탔어요"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.go-library-borrow-books",
@@ -3500,7 +3844,8 @@
     "translation": "I go to the library to borrow books.",
     "answer": "빌리러 가요",
     "options": ["빌리러 가요", "빌려야 해요", "빌리고 싶어요"],
-    "orders": ["책을 빌리러 도서관에 가요."]
+    "orders": ["책을 빌리러 도서관에 가요."],
+    "topics": ["town"]
   },
   {
     "id": "gap.go-market-buy-fruit",
@@ -3510,7 +3855,8 @@
     "translation": "I go to the market to buy fruit.",
     "answer": "사러 가요",
     "options": ["사러 가요", "샀어요", "살 수 있어요"],
-    "orders": ["과일을 사러 시장에 가요."]
+    "orders": ["과일을 사러 시장에 가요."],
+    "topics": ["shopping", "food"]
   },
   {
     "id": "gap.go-restaurant-eat-friend",
@@ -3523,7 +3869,8 @@
     "orders": [
       "식당에 친구와 밥을 먹으러 가요.",
       "친구와 밥을 먹으러 식당에 가요."
-    ]
+    ],
+    "topics": ["food", "town"]
   },
   {
     "id": "gap.go-park-take-walk",
@@ -3533,7 +3880,8 @@
     "translation": "I go to the park to take a walk.",
     "answer": "산책하러 가요",
     "options": ["산책하러 가요", "산책할 수 있어요", "산책했어요"],
-    "orders": ["산책하러 공원에 가요."]
+    "orders": ["산책하러 공원에 가요."],
+    "topics": ["town", "free-time"]
   },
   {
     "id": "gap.go-cinema-see-film",
@@ -3543,7 +3891,8 @@
     "translation": "I go to the cinema to see a film.",
     "answer": "보러 가요",
     "options": ["보러 가요", "봐야 해요", "보고 싶어요"],
-    "orders": ["영화를 보러 극장에 가요."]
+    "orders": ["영화를 보러 극장에 가요."],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.go-sea-swim-summer",
@@ -3553,7 +3902,8 @@
     "translation": "In summer I go to the sea to swim.",
     "answer": "수영하러 가요",
     "options": ["수영하러 가요", "수영할 수 있어요", "수영하지 않아요"],
-    "orders": ["여름에 수영하러 바다에 가요."]
+    "orders": ["여름에 수영하러 바다에 가요."],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.go-bank-take-out-money",
@@ -3563,7 +3913,8 @@
     "translation": "I go to the bank to take out money.",
     "answer": "찾으러 가요",
     "options": ["찾으러 가요", "찾았어요", "찾아야 해요"],
-    "orders": ["돈을 찾으러 은행에 가요."]
+    "orders": ["돈을 찾으러 은행에 가요."],
+    "topics": ["town", "shopping"]
   },
   {
     "id": "gap.go-friend-house-play",
@@ -3573,7 +3924,8 @@
     "translation": "I go to my friend's house to play.",
     "answer": "놀러 가요",
     "options": ["놀러 가요", "놀 수 있어요", "놀았어요"],
-    "orders": ["놀러 친구 집에 가요."]
+    "orders": ["놀러 친구 집에 가요."],
+    "topics": ["people"]
   },
   {
     "id": "gap.go-post-office-send-letter",
@@ -3583,7 +3935,8 @@
     "translation": "I go to the post office to send a letter.",
     "answer": "보내러 가요",
     "options": ["보내러 가요", "보내야 해요", "보냈어요"],
-    "orders": ["편지를 보내러 우체국에 가요."]
+    "orders": ["편지를 보내러 우체국에 가요."],
+    "topics": ["town"]
   },
   {
     "id": "gap.go-mountain-hike",
@@ -3593,7 +3946,8 @@
     "translation": "At the weekend I go to the mountains to hike.",
     "answer": "등산하러 가요",
     "options": ["등산하러 가요", "등산할 수 있어요", "등산하고 싶어요"],
-    "orders": ["주말에 등산하러 산에 가요."]
+    "orders": ["주말에 등산하러 산에 가요."],
+    "topics": ["free-time", "nature"]
   },
   {
     "id": "gap.whats-the-reason",
@@ -3611,7 +3965,8 @@
     "sentence": "이 가방은 ___이 비싸요.",
     "translation": "The price of this bag is high.",
     "answer": "가격",
-    "options": ["가격", "모양", "이름"]
+    "options": ["가격", "모양", "이름"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.neighbours-quiet",
@@ -3620,7 +3975,8 @@
     "sentence": "우리 ___은 아주 조용해요.",
     "translation": "Our neighbours are very quiet.",
     "answer": "이웃",
-    "options": ["이웃", "손님", "선생님"]
+    "options": ["이웃", "손님", "선생님"],
+    "topics": ["people"]
   },
   {
     "id": "gap.climb-stairs-every-day",
@@ -3639,7 +3995,8 @@
     "sentence": "여름 ___에 바다에 갈 거예요.",
     "translation": "I'll go to the sea on my summer holiday.",
     "answer": "휴가",
-    "options": ["휴가", "시험", "수업"]
+    "options": ["휴가", "시험", "수업"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.luggage-at-airport",
@@ -3649,7 +4006,8 @@
     "translation": "I collect my luggage at the airport.",
     "answer": "짐",
     "options": ["짐", "돈", "옷"],
-    "orders": ["짐을 공항에서 찾아요."]
+    "orders": ["짐을 공항에서 찾아요."],
+    "topics": ["travel"]
   },
   {
     "id": "gap.mom-pocket-money",
@@ -3658,7 +4016,8 @@
     "sentence": "엄마가 ___을 줘요.",
     "translation": "Mom gives me pocket money.",
     "answer": "용돈",
-    "options": ["용돈", "선물", "사진"]
+    "options": ["용돈", "선물", "사진"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.exercise-good-habit",
@@ -3667,7 +4026,8 @@
     "sentence": "운동은 좋은 ___이에요.",
     "translation": "Exercise is a good habit.",
     "answer": "습관",
-    "options": ["습관", "음식", "선물"]
+    "options": ["습관", "음식", "선물"],
+    "topics": ["body"]
   },
   {
     "id": "gap.mistake-on-test",
@@ -3677,7 +4037,8 @@
     "translation": "I made a mistake on the test.",
     "answer": "실수",
     "options": ["실수", "숙제", "요리"],
-    "orders": ["실수를 시험에서 했어요."]
+    "orders": ["실수를 시험에서 했어요."],
+    "topics": ["work"]
   },
   {
     "id": "gap.sweat-after-exercise",
@@ -3686,7 +4047,8 @@
     "sentence": "운동을 해서 ___이 많이 나요.",
     "translation": "I exercised, so I'm sweating a lot.",
     "answer": "땀",
-    "options": ["땀", "눈물", "침"]
+    "options": ["땀", "눈물", "침"],
+    "topics": ["body"]
   },
   {
     "id": "gap.birds-have-wings",
@@ -3695,7 +4057,8 @@
     "sentence": "새는 ___가 있어요.",
     "translation": "Birds have wings.",
     "answer": "날개",
-    "options": ["날개", "뿌리", "파도"]
+    "options": ["날개", "뿌리", "파도"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.tiger-in-mountains",
@@ -3704,7 +4067,8 @@
     "sentence": "산에 ___가 살아요.",
     "translation": "A tiger lives in the mountains.",
     "answer": "호랑이",
-    "options": ["호랑이", "오징어", "참새"]
+    "options": ["호랑이", "오징어", "참새"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.boat-to-island",
@@ -3714,7 +4078,8 @@
     "translation": "I take a boat to the island.",
     "answer": "섬",
     "options": ["섬", "공장", "시골"],
-    "orders": ["섬에 배를 타고 가요."]
+    "orders": ["섬에 배를 타고 가요."],
+    "topics": ["travel"]
   },
   {
     "id": "gap.temperature-high-today",
@@ -3723,7 +4088,8 @@
     "sentence": "오늘 ___가 높아요.",
     "translation": "The temperature is high today.",
     "answer": "온도",
-    "options": ["온도", "무게", "휴가"]
+    "options": ["온도", "무게", "휴가"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.countryside-air-good",
@@ -3732,7 +4098,8 @@
     "sentence": "시골은 ___가 좋아요.",
     "translation": "The air is good in the countryside.",
     "answer": "공기",
-    "options": ["공기", "피부", "무게"]
+    "options": ["공기", "피부", "무게"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.key-in-pocket",
@@ -3751,7 +4118,8 @@
     "sentence": "제 어머니는 ___예요.",
     "translation": "My mother is a teacher.",
     "answer": "교사",
-    "options": ["교사", "기자", "배우"]
+    "options": ["교사", "기자", "배우"],
+    "topics": ["people", "work"]
   },
   {
     "id": "gap.room-ceiling-high",
@@ -3760,7 +4128,8 @@
     "sentence": "방 ___이 높아요.",
     "translation": "The ceiling in my room is high.",
     "answer": "천장",
-    "options": ["천장", "바닥", "창문"]
+    "options": ["천장", "바닥", "창문"],
+    "topics": ["home"]
   },
   {
     "id": "gap.cat-tail-long",
@@ -3769,7 +4138,8 @@
     "sentence": "고양이 ___가 길어요.",
     "translation": "The cat's tail is long.",
     "answer": "꼬리",
-    "options": ["꼬리", "이마", "혀"]
+    "options": ["꼬리", "이마", "혀"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.bird-nest-in-tree",
@@ -3778,7 +4148,8 @@
     "sentence": "나무 위에 새 ___가 있어요.",
     "translation": "There is a bird's nest in the tree.",
     "answer": "둥지",
-    "options": ["둥지", "날개", "의자"]
+    "options": ["둥지", "날개", "의자"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.sparrows-in-park",
@@ -3787,7 +4158,8 @@
     "sentence": "공원에 ___가 많아요.",
     "translation": "There are lots of sparrows in the park.",
     "answer": "참새",
-    "options": ["참새", "오징어", "호랑이"]
+    "options": ["참새", "오징어", "호랑이"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.chair-in-corner",
@@ -3796,7 +4168,8 @@
     "sentence": "방 ___에 의자가 있어요.",
     "translation": "There is a chair in the corner of the room.",
     "answer": "구석",
-    "options": ["구석", "천장", "지붕"]
+    "options": ["구석", "천장", "지붕"],
+    "topics": ["home"]
   },
   {
     "id": "gap.type-on-keyboard",
@@ -3805,7 +4178,8 @@
     "sentence": "컴퓨터 ___을 쳐요.",
     "translation": "I type on the computer keyboard.",
     "answer": "자판",
-    "options": ["자판", "화면", "천장"]
+    "options": ["자판", "화면", "천장"],
+    "topics": ["work"]
   },
   {
     "id": "gap.lecture-at-university",
@@ -3815,7 +4189,8 @@
     "translation": "I listened to a lecture at the university today.",
     "answer": "강의",
     "options": ["강의", "체조", "신화"],
-    "orders": ["오늘 강의를 대학교에서 들었어요."]
+    "orders": ["오늘 강의를 대학교에서 들었어요."],
+    "topics": ["work"]
   },
   {
     "id": "gap.break-time-short",
@@ -3824,7 +4199,8 @@
     "sentence": "회사에서 ___ 시간이 짧아요.",
     "translation": "The break time at work is short.",
     "answer": "휴식",
-    "options": ["휴식", "시험", "수업"]
+    "options": ["휴식", "시험", "수업"],
+    "topics": ["work"]
   },
   {
     "id": "gap.country-climate-warm",
@@ -3833,7 +4209,8 @@
     "sentence": "이 나라는 ___가 따뜻해요.",
     "translation": "This country's climate is warm.",
     "answer": "기후",
-    "options": ["기후", "가치", "세대"]
+    "options": ["기후", "가치", "세대"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.stamina-weak",
@@ -3842,7 +4219,8 @@
     "sentence": "저는 ___이 약해요.",
     "translation": "My stamina is weak.",
     "answer": "체력",
-    "options": ["체력", "지식", "소득"]
+    "options": ["체력", "지식", "소득"],
+    "topics": ["body"]
   },
   {
     "id": "gap.swim-in-valley",
@@ -3851,7 +4229,8 @@
     "sentence": "여름에 ___에서 수영해요.",
     "translation": "In summer I swim in the valley.",
     "answer": "계곡",
-    "options": ["계곡", "은행", "서점"]
+    "options": ["계곡", "은행", "서점"],
+    "topics": ["free-time", "nature"]
   },
   {
     "id": "gap.scared-heart-pounding",
@@ -3870,7 +4249,8 @@
     "translation": "The singer sings on stage.",
     "answer": "무대",
     "options": ["무대", "천장", "지붕"],
-    "orders": ["가수가 노래를 무대에서 불러요."]
+    "orders": ["가수가 노래를 무대에서 불러요."],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.lunch-with-colleague",
@@ -3880,7 +4260,8 @@
     "translation": "I have lunch with a colleague from work.",
     "answer": "동료",
     "options": ["동료", "제자", "형사"],
-    "orders": ["점심을 회사 동료와 먹어요."]
+    "orders": ["점심을 회사 동료와 먹어요."],
+    "topics": ["work", "food"]
   },
   {
     "id": "gap.wind-cool",
@@ -3889,7 +4270,8 @@
     "sentence": "바람___ 시원해요.",
     "translation": "The wind is cool.",
     "answer": "이",
-    "options": ["이", "가", "을"]
+    "options": ["이", "가", "을"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.baby-crying",
@@ -3898,7 +4280,8 @@
     "sentence": "아기___ 울어요.",
     "translation": "The baby is crying.",
     "answer": "가",
-    "options": ["가", "이", "를"]
+    "options": ["가", "이", "를"],
+    "topics": ["people"]
   },
   {
     "id": "gap.coffee-hot",
@@ -3907,7 +4290,8 @@
     "sentence": "커피___ 뜨거워요.",
     "translation": "The coffee is hot.",
     "answer": "가",
-    "options": ["가", "이", "를"]
+    "options": ["가", "이", "를"],
+    "topics": ["food"]
   },
   {
     "id": "gap.test-difficult",
@@ -3916,7 +4300,8 @@
     "sentence": "시험___ 어려워요.",
     "translation": "The test is difficult.",
     "answer": "이",
-    "options": ["이", "가", "을"]
+    "options": ["이", "가", "을"],
+    "topics": ["work"]
   },
   {
     "id": "gap.food-delicious",
@@ -3925,7 +4310,8 @@
     "sentence": "음식___ 맛있어요.",
     "translation": "The food is delicious.",
     "answer": "이",
-    "options": ["이", "가", "을"]
+    "options": ["이", "가", "을"],
+    "topics": ["food"]
   },
   {
     "id": "gap.wait-for-my-friend",
@@ -3934,7 +4320,8 @@
     "sentence": "저는 친구___ 기다려요.",
     "translation": "I wait for my friend.",
     "answer": "를",
-    "options": ["를", "을", "가"]
+    "options": ["를", "을", "가"],
+    "topics": ["people"]
   },
   {
     "id": "gap.learn-korean",
@@ -3943,7 +4330,8 @@
     "sentence": "저는 한국어___ 배워요.",
     "translation": "I learn Korean.",
     "answer": "를",
-    "options": ["를", "을", "이"]
+    "options": ["를", "을", "이"],
+    "topics": ["work"]
   },
   {
     "id": "gap.write-letter",
@@ -3961,7 +4349,8 @@
     "sentence": "창문___ 닫아요.",
     "translation": "I close the window.",
     "answer": "을",
-    "options": ["을", "를", "이"]
+    "options": ["을", "를", "이"],
+    "topics": ["home"]
   },
   {
     "id": "gap.take-photo",
@@ -3970,7 +4359,8 @@
     "sentence": "사진___ 찍어요.",
     "translation": "I take a photo.",
     "answer": "을",
-    "options": ["을", "를", "가"]
+    "options": ["을", "를", "가"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.work-bank",
@@ -3979,7 +4369,8 @@
     "sentence": "저는 은행___ 일해요.",
     "translation": "I work at the bank.",
     "answer": "에서",
-    "options": ["에서", "에", "를"]
+    "options": ["에서", "에", "를"],
+    "topics": ["work"]
   },
   {
     "id": "gap.go-airport-tomorrow",
@@ -3988,7 +4379,8 @@
     "sentence": "내일 공항___ 가요.",
     "translation": "I go to the airport tomorrow.",
     "answer": "에",
-    "options": ["에", "에서", "을"]
+    "options": ["에", "에서", "을"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.book-on-desk",
@@ -4007,7 +4399,8 @@
     "translation": "I watch a movie at the cinema.",
     "answer": "에서",
     "options": ["에서", "에", "와"],
-    "orders": ["영화를 극장에서 봐요."]
+    "orders": ["영화를 극장에서 봐요."],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.cook-kitchen",
@@ -4016,7 +4409,8 @@
     "sentence": "저는 부엌___ 요리해요.",
     "translation": "I cook in the kitchen.",
     "answer": "에서",
-    "options": ["에서", "에", "를"]
+    "options": ["에서", "에", "를"],
+    "topics": ["food", "home"]
   },
   {
     "id": "gap.go-park-my-younger-sibling",
@@ -4026,7 +4420,8 @@
     "translation": "I go to the park with my younger sibling.",
     "answer": "과",
     "options": ["과", "와", "를"],
-    "orders": ["공원에 동생과 같이 가요."]
+    "orders": ["공원에 동생과 같이 가요."],
+    "topics": ["town", "people"]
   },
   {
     "id": "gap.drink-coffee-juice",
@@ -4035,7 +4430,8 @@
     "sentence": "커피___ 주스를 마셔요.",
     "translation": "I drink coffee and juice.",
     "answer": "와",
-    "options": ["와", "과", "를"]
+    "options": ["와", "과", "를"],
+    "topics": ["food"]
   },
   {
     "id": "gap.play-soccer-my-older-brother",
@@ -4045,7 +4441,8 @@
     "translation": "I play soccer with my older brother.",
     "answer": "과",
     "options": ["과", "와", "를"],
-    "orders": ["축구를 형과 같이 해요."]
+    "orders": ["축구를 형과 같이 해요."],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.eraser-pencil-on-desk",
@@ -4054,7 +4451,8 @@
     "sentence": "책상에 지우개___ 연필이 있어요.",
     "translation": "There is an eraser and a pencil on the desk.",
     "answer": "와",
-    "options": ["와", "과", "을"]
+    "options": ["와", "과", "을"],
+    "topics": ["work"]
   },
   {
     "id": "gap.my-father-mother-doctors",
@@ -4063,7 +4461,8 @@
     "sentence": "아버지___ 어머니는 의사예요.",
     "translation": "My father and mother are doctors.",
     "answer": "와",
-    "options": ["와", "과", "가"]
+    "options": ["와", "과", "가"],
+    "topics": ["people"]
   },
   {
     "id": "gap.book",
@@ -4081,7 +4480,8 @@
     "sentence": "이분은 우리 어머니___.",
     "translation": "This is my mother.",
     "answer": "예요",
-    "options": ["예요", "이에요", "에요"]
+    "options": ["예요", "이에요", "에요"],
+    "topics": ["people"]
   },
   {
     "id": "gap.university-student",
@@ -4090,7 +4490,8 @@
     "sentence": "저는 대학생___.",
     "translation": "I am a university student.",
     "answer": "이에요",
-    "options": ["이에요", "예요", "에요"]
+    "options": ["이에요", "예요", "에요"],
+    "topics": ["work"]
   },
   {
     "id": "gap.my-father-soldier",
@@ -4099,7 +4500,8 @@
     "sentence": "우리 아버지는 군인___.",
     "translation": "My father is a soldier.",
     "answer": "이에요",
-    "options": ["이에요", "예요", "에요"]
+    "options": ["이에요", "예요", "에요"],
+    "topics": ["people"]
   },
   {
     "id": "gap.my-hat",
@@ -4117,7 +4519,8 @@
     "sentence": "어머니___ 선생님이에요.",
     "translation": "My mother is a teacher.",
     "answer": "는",
-    "options": ["는", "은", "를"]
+    "options": ["는", "은", "를"],
+    "topics": ["people", "work"]
   },
   {
     "id": "gap.summer-long",
@@ -4126,7 +4529,8 @@
     "sentence": "여름___ 길어요.",
     "translation": "Summer is long.",
     "answer": "은",
-    "options": ["은", "는", "을"]
+    "options": ["은", "는", "을"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.book-fun",
@@ -4135,7 +4539,8 @@
     "sentence": "이 책___ 재미있어요.",
     "translation": "This book is fun.",
     "answer": "은",
-    "options": ["은", "는", "을"]
+    "options": ["은", "는", "을"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.that-shop-expensive",
@@ -4144,7 +4549,8 @@
     "sentence": "저 가게___ 비싸요.",
     "translation": "That shop is expensive.",
     "answer": "는",
-    "options": ["는", "은", "를"]
+    "options": ["는", "은", "를"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.my-room-small",
@@ -4153,7 +4559,8 @@
     "sentence": "제 방___ 작아요.",
     "translation": "My room is small.",
     "answer": "은",
-    "options": ["은", "는", "을"]
+    "options": ["은", "는", "을"],
+    "topics": ["home"]
   },
   {
     "id": "gap.my-older-brother-doctor-too",
@@ -4162,7 +4569,8 @@
     "sentence": "오빠___ 의사예요.",
     "translation": "My older brother is a doctor too.",
     "answer": "도",
-    "options": ["도", "를", "에서"]
+    "options": ["도", "를", "에서"],
+    "topics": ["people"]
   },
   {
     "id": "gap.watermelon-sweet-too",
@@ -4171,7 +4579,8 @@
     "sentence": "이 수박___ 달아요.",
     "translation": "This watermelon is sweet too.",
     "answer": "도",
-    "options": ["도", "에서", "에게"]
+    "options": ["도", "에서", "에게"],
+    "topics": ["food"]
   },
   {
     "id": "gap.have-exam-tomorrow-too",
@@ -4181,7 +4590,8 @@
     "translation": "I have an exam tomorrow too.",
     "answer": "도",
     "options": ["도", "을", "에서"],
-    "orders": ["내일도 저는 시험이 있어요."]
+    "orders": ["내일도 저는 시험이 있어요."],
+    "topics": ["work"]
   },
   {
     "id": "gap.my-younger-sister-plays-piano-too",
@@ -4190,7 +4600,8 @@
     "sentence": "여동생___ 피아노를 쳐요.",
     "translation": "My younger sister plays the piano too.",
     "answer": "도",
-    "options": ["도", "에서", "를"]
+    "options": ["도", "에서", "를"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.bread-delicious-too",
@@ -4199,7 +4610,8 @@
     "sentence": "이 빵___ 맛있어요.",
     "translation": "This bread is delicious too.",
     "answer": "도",
-    "options": ["도", "에서", "를"]
+    "options": ["도", "에서", "를"],
+    "topics": ["food"]
   },
   {
     "id": "gap.send-letter-my-teacher",
@@ -4219,7 +4631,8 @@
     "translation": "I give my older brother a book.",
     "answer": "한테",
     "options": ["한테", "에서", "로"],
-    "orders": ["책을 형한테 줘요."]
+    "orders": ["책을 형한테 줘요."],
+    "topics": ["people"]
   },
   {
     "id": "gap.sing-song-my-friend",
@@ -4229,7 +4642,8 @@
     "translation": "I sing a song to my friend.",
     "answer": "에게",
     "options": ["에게", "에서", "를"],
-    "orders": ["노래를 친구에게 불러요."]
+    "orders": ["노래를 친구에게 불러요."],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.give-baby-milk",
@@ -4239,7 +4653,8 @@
     "translation": "I give the baby milk.",
     "answer": "한테",
     "options": ["한테", "에서", "을"],
-    "orders": ["우유를 아기한테 줘요."]
+    "orders": ["우유를 아기한테 줘요."],
+    "topics": ["people", "food"]
   },
   {
     "id": "gap.teacher-gives-student-homework",
@@ -4249,7 +4664,8 @@
     "translation": "The teacher gives the student homework.",
     "answer": "에게",
     "options": ["에게", "에서", "가"],
-    "orders": ["선생님은 숙제를 학생에게 줘요."]
+    "orders": ["선생님은 숙제를 학생에게 줘요."],
+    "topics": ["work"]
   },
   {
     "id": "gap.weekend-go-park-by-bicycle",
@@ -4259,7 +4675,8 @@
     "translation": "At the weekend I go to the park by bicycle.",
     "answer": "로",
     "options": ["로", "으로", "를"],
-    "orders": ["주말에는 공원에 자전거로 가요."]
+    "orders": ["주말에는 공원에 자전거로 가요."],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.travel-by-train",
@@ -4268,7 +4685,8 @@
     "sentence": "기차___ 여행해요.",
     "translation": "I travel by train.",
     "answer": "로",
-    "options": ["로", "으로", "를"]
+    "options": ["로", "으로", "를"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.cut-meat-knife",
@@ -4278,7 +4696,8 @@
     "translation": "I cut meat with a knife.",
     "answer": "로",
     "options": ["로", "으로", "를"],
-    "orders": ["고기를 칼로 잘라요."]
+    "orders": ["고기를 칼로 잘라요."],
+    "topics": ["food"]
   },
   {
     "id": "gap.eat-stew-spoon",
@@ -4288,7 +4707,8 @@
     "translation": "I eat stew with a spoon.",
     "answer": "으로",
     "options": ["으로", "로", "이"],
-    "orders": ["찌개를 숟가락으로 먹어요."]
+    "orders": ["찌개를 숟가락으로 먹어요."],
+    "topics": ["food"]
   },
   {
     "id": "gap.go-outside",
@@ -4306,7 +4726,8 @@
     "sentence": "아이가 공원에서 ___.",
     "translation": "The child is playing in the park.",
     "answer": "놀아요",
-    "options": ["놀아요", "놀았어요", "놀 거예요"]
+    "options": ["놀아요", "놀았어요", "놀 거예요"],
+    "topics": ["town"]
   },
   {
     "id": "gap.get-up-every-morning",
@@ -4326,7 +4747,8 @@
     "translation": "My older sister is singing a song now.",
     "answer": "불러요",
     "options": ["불러요", "불렀어요", "부르고 싶어요"],
-    "orders": ["지금 언니는 노래를 불러요.", "언니는 노래를 지금 불러요."]
+    "orders": ["지금 언니는 노래를 불러요.", "언니는 노래를 지금 불러요."],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.i-m-boiling-ramen-kitchen-now",
@@ -4339,7 +4761,8 @@
     "orders": [
       "지금 저는 부엌에서 라면을 끓여요.",
       "저는 지금 라면을 부엌에서 끓여요."
-    ]
+    ],
+    "topics": ["food", "home"]
   },
   {
     "id": "gap.song-really-good",
@@ -4348,7 +4771,8 @@
     "sentence": "이 노래는 정말 ___.",
     "translation": "This song is really good.",
     "answer": "좋아요",
-    "options": ["좋아요", "좋았어요", "좋을 거예요"]
+    "options": ["좋아요", "좋았어요", "좋을 거예요"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.played-friend-yesterday",
@@ -4357,7 +4781,8 @@
     "sentence": "어제 친구와 ___.",
     "translation": "I played with a friend yesterday.",
     "answer": "놀았어요",
-    "options": ["놀았어요", "놀아요", "놀 거예요"]
+    "options": ["놀았어요", "놀아요", "놀 거예요"],
+    "topics": ["people"]
   },
   {
     "id": "gap.bought-book-last-week",
@@ -4367,7 +4792,8 @@
     "translation": "I bought a book last week.",
     "answer": "샀어요",
     "options": ["샀어요", "사요", "살 거예요"],
-    "orders": ["책을 지난주에 샀어요."]
+    "orders": ["책을 지난주에 샀어요."],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.drank-beer-yesterday-evening",
@@ -4377,7 +4803,8 @@
     "translation": "I drank beer yesterday evening.",
     "answer": "마셨어요",
     "options": ["마셨어요", "마셔요", "마실 거예요"],
-    "orders": ["맥주를 어제 저녁에 마셨어요."]
+    "orders": ["맥주를 어제 저녁에 마셨어요."],
+    "topics": ["food"]
   },
   {
     "id": "gap.learned-piano-last-year",
@@ -4387,7 +4814,8 @@
     "translation": "I learned the piano last year.",
     "answer": "배웠어요",
     "options": ["배웠어요", "배워요", "배울 거예요"],
-    "orders": ["피아노를 작년에 배웠어요."]
+    "orders": ["피아노를 작년에 배웠어요."],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.walked-park-yesterday",
@@ -4396,7 +4824,8 @@
     "sentence": "어제 공원에서 ___.",
     "translation": "I walked in the park yesterday.",
     "answer": "걸었어요",
-    "options": ["걸었어요", "걸어요", "걸을 거예요"]
+    "options": ["걸었어요", "걸어요", "걸을 거예요"],
+    "topics": ["town", "free-time"]
   },
   {
     "id": "gap.want-watch-movie-today",
@@ -4405,7 +4834,8 @@
     "sentence": "오늘은 영화를 ___.",
     "translation": "I want to watch a movie today.",
     "answer": "보고 싶어요",
-    "options": ["보고 싶어요", "봐요", "봤어요"]
+    "options": ["보고 싶어요", "봐요", "봤어요"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.want-ride-bicycle",
@@ -4414,7 +4844,8 @@
     "sentence": "저는 자전거를 ___.",
     "translation": "I want to ride a bicycle.",
     "answer": "타고 싶어요",
-    "options": ["타고 싶어요", "타요", "탔어요"]
+    "options": ["타고 싶어요", "타요", "탔어요"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.want-meet-my-grandmother",
@@ -4423,7 +4854,8 @@
     "sentence": "할머니를 ___.",
     "translation": "I want to meet my grandmother.",
     "answer": "만나고 싶어요",
-    "options": ["만나고 싶어요", "만나요", "만났어요"]
+    "options": ["만나고 싶어요", "만나요", "만났어요"],
+    "topics": ["people"]
   },
   {
     "id": "gap.want-study-japanese-next-year",
@@ -4433,7 +4865,8 @@
     "translation": "I want to study Japanese next year.",
     "answer": "공부하고 싶어요",
     "options": ["공부하고 싶어요", "공부해요", "공부했어요"],
-    "orders": ["일본어를 내년에 공부하고 싶어요."]
+    "orders": ["일본어를 내년에 공부하고 싶어요."],
+    "topics": ["work"]
   },
   {
     "id": "gap.want-sing-song-now",
@@ -4443,7 +4876,8 @@
     "translation": "I want to sing a song now.",
     "answer": "부르고 싶어요",
     "options": ["부르고 싶어요", "불러요", "불렀어요"],
-    "orders": ["노래를 지금 부르고 싶어요."]
+    "orders": ["노래를 지금 부르고 싶어요."],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.will-read-book-library-tomorrow",
@@ -4453,7 +4887,8 @@
     "translation": "I will read a book at the library tomorrow.",
     "answer": "읽을 거예요",
     "options": ["읽을 거예요", "읽었어요", "읽고 싶어요"],
-    "orders": ["내일 책을 도서관에서 읽을 거예요."]
+    "orders": ["내일 책을 도서관에서 읽을 거예요."],
+    "topics": ["town"]
   },
   {
     "id": "gap.will-travel-my-family-weekend",
@@ -4463,7 +4898,8 @@
     "translation": "I will travel with my family this weekend.",
     "answer": "여행할 거예요",
     "options": ["여행할 거예요", "여행했어요", "여행하고 싶어요"],
-    "orders": ["가족과 이번 주말에 여행할 거예요."]
+    "orders": ["가족과 이번 주말에 여행할 거예요."],
+    "topics": ["travel", "people"]
   },
   {
     "id": "gap.will-cook-evening",
@@ -4472,7 +4908,8 @@
     "sentence": "오늘 저녁에 ___.",
     "translation": "I will cook this evening.",
     "answer": "요리할 거예요",
-    "options": ["요리할 거예요", "요리했어요", "요리하고 싶어요"]
+    "options": ["요리할 거예요", "요리했어요", "요리하고 싶어요"],
+    "topics": ["food"]
   },
   {
     "id": "gap.will-get-up-early-tomorrow-morning",
@@ -4491,7 +4928,8 @@
     "translation": "I will help my friend next week.",
     "answer": "도울 거예요",
     "options": ["도울 거예요", "도왔어요", "돕고 싶어요"],
-    "orders": ["친구를 다음 주에 도울 거예요."]
+    "orders": ["친구를 다음 주에 도울 거예요."],
+    "topics": ["people"]
   },
   {
     "id": "gap.don-t-eat-meat",
@@ -4500,7 +4938,8 @@
     "sentence": "저는 고기를 ___.",
     "translation": "I don't eat meat.",
     "answer": "먹지 않아요",
-    "options": ["먹지 않아요", "먹어요", "먹었어요"]
+    "options": ["먹지 않아요", "먹어요", "먹었어요"],
+    "topics": ["food"]
   },
   {
     "id": "gap.i-m-not-busy-today",
@@ -4527,7 +4966,8 @@
     "sentence": "저는 술을 ___.",
     "translation": "I don't drink alcohol.",
     "answer": "마시지 않아요",
-    "options": ["마시지 않아요", "마셔요", "마셨어요"]
+    "options": ["마시지 않아요", "마셔요", "마셨어요"],
+    "topics": ["food"]
   },
   {
     "id": "gap.my-father-doesn-t-exercise",
@@ -4536,7 +4976,8 @@
     "sentence": "우리 아버지는 운동을 ___.",
     "translation": "My father doesn't exercise.",
     "answer": "하지 않아요",
-    "options": ["하지 않아요", "해요", "했어요"]
+    "options": ["하지 않아요", "해요", "했어요"],
+    "topics": ["body"]
   },
   {
     "id": "gap.three-cups-on-desk",
@@ -4558,7 +4999,8 @@
     "orders": [
       "오렌지를 시장에서 네 개 샀어요.",
       "오렌지를 네 개 시장에서 샀어요."
-    ]
+    ],
+    "topics": ["food", "shopping"]
   },
   {
     "id": "gap.ate-five-sweets",
@@ -4567,7 +5009,8 @@
     "sentence": "저는 사탕을 다섯 ___ 먹었어요.",
     "translation": "I ate five sweets.",
     "answer": "개",
-    "options": ["개", "명", "잔"]
+    "options": ["개", "명", "잔"],
+    "topics": ["food"]
   },
   {
     "id": "gap.six-eggs-fridge",
@@ -4576,7 +5019,8 @@
     "sentence": "냉장고에 계란이 여섯 ___ 있어요.",
     "translation": "There are six eggs in the fridge.",
     "answer": "개",
-    "options": ["개", "마리", "장"]
+    "options": ["개", "마리", "장"],
+    "topics": ["food"]
   },
   {
     "id": "gap.two-clocks-on-wall",
@@ -4585,7 +5029,8 @@
     "sentence": "벽에 시계가 두 ___ 있어요.",
     "translation": "There are two clocks on the wall.",
     "answer": "개",
-    "options": ["개", "명", "권"]
+    "options": ["개", "명", "권"],
+    "topics": ["home"]
   },
   {
     "id": "gap.ten-teachers-school",
@@ -4594,7 +5039,8 @@
     "sentence": "학교에 선생님이 열 ___ 있어요.",
     "translation": "There are ten teachers at the school.",
     "answer": "명",
-    "options": ["명", "마리", "권"]
+    "options": ["명", "마리", "권"],
+    "topics": ["work"]
   },
   {
     "id": "gap.two-teachers-came-party-yesterday",
@@ -4604,7 +5050,8 @@
     "translation": "Two teachers came to the party yesterday.",
     "answer": "명",
     "options": ["명", "권", "장"],
-    "orders": ["어제 선생님 두 명이 파티에 왔어요."]
+    "orders": ["어제 선생님 두 명이 파티에 왔어요."],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.two-customers-waiting-restaurant",
@@ -4614,7 +5061,8 @@
     "translation": "Two customers are waiting at the restaurant.",
     "answer": "명",
     "options": ["명", "권", "장"],
-    "orders": ["손님 두 명이 식당에서 기다려요."]
+    "orders": ["손님 두 명이 식당에서 기다려요."],
+    "topics": ["town"]
   },
   {
     "id": "gap.seven-children-park",
@@ -4623,7 +5071,8 @@
     "sentence": "공원에 아이가 일곱 ___ 있어요.",
     "translation": "There are seven children in the park.",
     "answer": "명",
-    "options": ["명", "마리", "잔"]
+    "options": ["명", "마리", "잔"],
+    "topics": ["town"]
   },
   {
     "id": "gap.saw-three-police-officers-yesterday",
@@ -4642,7 +5091,8 @@
     "sentence": "우리 집에 개가 두 ___ 있어요.",
     "translation": "We have two dogs at home.",
     "answer": "마리",
-    "options": ["마리", "명", "권"]
+    "options": ["마리", "명", "권"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.two-birds-flying-sky",
@@ -4651,7 +5101,8 @@
     "sentence": "하늘에 새가 두 ___ 날아요.",
     "translation": "Two birds are flying in the sky.",
     "answer": "마리",
-    "options": ["마리", "명", "장"]
+    "options": ["마리", "명", "장"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.cat-on-bed",
@@ -4660,7 +5111,8 @@
     "sentence": "침대에 고양이가 한 ___ 있어요.",
     "translation": "There is a cat on the bed.",
     "answer": "마리",
-    "options": ["마리", "명", "권"]
+    "options": ["마리", "명", "권"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.saw-puppy-on-street-yesterday",
@@ -4670,7 +5122,8 @@
     "translation": "I saw a puppy on the street yesterday.",
     "answer": "마리",
     "options": ["마리", "명", "병"],
-    "orders": ["어제 강아지를 길에서 한 마리 봤어요."]
+    "orders": ["어제 강아지를 길에서 한 마리 봤어요."],
+    "topics": ["nature"]
   },
   {
     "id": "gap.three-cats-drinking-milk",
@@ -4679,7 +5132,8 @@
     "sentence": "고양이가 세 ___ 우유를 마셔요.",
     "translation": "Three cats are drinking milk.",
     "answer": "마리",
-    "options": ["마리", "명", "병"]
+    "options": ["마리", "명", "병"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.four-bottles-of-beer-on-table",
@@ -4688,7 +5142,8 @@
     "sentence": "식탁에 맥주가 네 ___ 있어요.",
     "translation": "There are four bottles of beer on the table.",
     "answer": "병",
-    "options": ["병", "장", "명"]
+    "options": ["병", "장", "명"],
+    "topics": ["food"]
   },
   {
     "id": "gap.bought-two-bottles-of-milk-supermarket",
@@ -4701,7 +5156,8 @@
     "orders": [
       "우유를 슈퍼마켓에서 두 병 샀어요.",
       "우유를 두 병 슈퍼마켓에서 샀어요."
-    ]
+    ],
+    "topics": ["food", "shopping"]
   },
   {
     "id": "gap.dad-drank-bottle-of-cola",
@@ -4710,7 +5166,8 @@
     "sentence": "아빠는 콜라를 한 ___ 마셨어요.",
     "translation": "Dad drank a bottle of cola.",
     "answer": "병",
-    "options": ["병", "잔", "명"]
+    "options": ["병", "잔", "명"],
+    "topics": ["food"]
   },
   {
     "id": "gap.three-bottles-of-water-fridge",
@@ -4719,7 +5176,8 @@
     "sentence": "냉장고에 물이 세 ___ 있어요.",
     "translation": "There are three bottles of water in the fridge.",
     "answer": "병",
-    "options": ["병", "장", "마리"]
+    "options": ["병", "장", "마리"],
+    "topics": ["food"]
   },
   {
     "id": "gap.bought-ten-bottles-of-cola-for-party",
@@ -4728,7 +5186,8 @@
     "sentence": "파티를 위해 콜라를 열 ___ 샀어요.",
     "translation": "I bought ten bottles of cola for the party.",
     "answer": "병",
-    "options": ["병", "명", "마리"]
+    "options": ["병", "명", "마리"],
+    "topics": ["food", "free-time"]
   },
   {
     "id": "gap.drink-cup-of-tea-evening",
@@ -4738,7 +5197,8 @@
     "translation": "I drink a cup of tea in the evening.",
     "answer": "잔",
     "options": ["잔", "권", "마리"],
-    "orders": ["차를 저녁에 한 잔 마셔요."]
+    "orders": ["차를 저녁에 한 잔 마셔요."],
+    "topics": ["food"]
   },
   {
     "id": "gap.drank-two-glasses-of-juice-morning",
@@ -4748,7 +5208,8 @@
     "translation": "I drank two glasses of juice in the morning.",
     "answer": "잔",
     "options": ["잔", "명", "장"],
-    "orders": ["주스를 아침에 두 잔 마셨어요.", "주스를 두 잔 아침에 마셨어요."]
+    "orders": ["주스를 아침에 두 잔 마셨어요.", "주스를 두 잔 아침에 마셨어요."],
+    "topics": ["food"]
   },
   {
     "id": "gap.drank-glass-of-water-restaurant",
@@ -4758,7 +5219,8 @@
     "translation": "I drank a glass of water at the restaurant.",
     "answer": "잔",
     "options": ["잔", "병", "마리"],
-    "orders": ["물을 식당에서 한 잔 마셨어요.", "물을 한 잔 식당에서 마셨어요."]
+    "orders": ["물을 식당에서 한 잔 마셨어요.", "물을 한 잔 식당에서 마셨어요."],
+    "topics": ["food"]
   },
   {
     "id": "gap.drank-four-glasses-of-milk-today",
@@ -4768,7 +5230,8 @@
     "translation": "I drank four glasses of milk today.",
     "answer": "잔",
     "options": ["잔", "권", "장"],
-    "orders": ["우유를 오늘 네 잔 마셨어요.", "우유를 네 잔 오늘 마셨어요."]
+    "orders": ["우유를 오늘 네 잔 마셨어요.", "우유를 네 잔 오늘 마셨어요."],
+    "topics": ["food"]
   },
   {
     "id": "gap.my-father-drinks-glass-of-beer-evening",
@@ -4781,7 +5244,8 @@
     "orders": [
       "저녁에 아버지는 맥주를 한 잔 마셔요.",
       "아버지는 맥주를 저녁에 한 잔 마셔요."
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.four-books-on-desk",
@@ -4800,7 +5264,8 @@
     "translation": "I bought two textbooks yesterday.",
     "answer": "권",
     "options": ["권", "명", "병"],
-    "orders": ["교과서를 어제 두 권 샀어요.", "교과서를 두 권 어제 샀어요."]
+    "orders": ["교과서를 어제 두 권 샀어요.", "교과서를 두 권 어제 샀어요."],
+    "topics": ["work"]
   },
   {
     "id": "gap.read-three-magazines-library",
@@ -4813,7 +5278,8 @@
     "orders": [
       "잡지를 도서관에서 세 권 읽었어요.",
       "잡지를 세 권 도서관에서 읽었어요."
-    ]
+    ],
+    "topics": ["town"]
   },
   {
     "id": "gap.one-dictionary-bag",
@@ -4822,7 +5288,8 @@
     "sentence": "가방에 사전이 한 ___ 있어요.",
     "translation": "There is one dictionary in the bag.",
     "answer": "권",
-    "options": ["권", "명", "마리"]
+    "options": ["권", "명", "마리"],
+    "topics": ["work"]
   },
   {
     "id": "gap.read-ten-books-month",
@@ -4835,7 +5302,8 @@
     "orders": [
       "한 달에 저는 책을 열 권 읽어요.",
       "저는 책을 한 달에 열 권 읽어요."
-    ]
+    ],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.sent-two-cards-post-office",
@@ -4848,7 +5316,8 @@
     "orders": [
       "카드를 우체국에서 두 장 보냈어요.",
       "카드를 두 장 우체국에서 보냈어요."
-    ]
+    ],
+    "topics": ["town"]
   },
   {
     "id": "gap.two-maps-bag",
@@ -4857,7 +5326,8 @@
     "sentence": "가방에 지도가 두 ___ 있어요.",
     "translation": "There are two maps in the bag.",
     "answer": "장",
-    "options": ["장", "마리", "병"]
+    "options": ["장", "마리", "병"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.bought-five-sheets-of-paper",
@@ -4866,7 +5336,8 @@
     "sentence": "저는 종이를 다섯 ___ 샀어요.",
     "translation": "I bought five sheets of paper.",
     "answer": "장",
-    "options": ["장", "권", "병"]
+    "options": ["장", "권", "병"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.four-cards-my-wallet",
@@ -4875,7 +5346,8 @@
     "sentence": "지갑에 카드가 네 ___ 있어요.",
     "translation": "There are four cards in my wallet.",
     "answer": "장",
-    "options": ["장", "명", "마리"]
+    "options": ["장", "명", "마리"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.three-pictures-book",
@@ -4893,7 +5365,8 @@
     "sentence": "제 여동생은 열두 ___이에요.",
     "translation": "My younger sister is twelve years old.",
     "answer": "살",
-    "options": ["살", "명", "장"]
+    "options": ["살", "명", "장"],
+    "topics": ["people"]
   },
   {
     "id": "gap.my-mother-forty-years-old",
@@ -4902,7 +5375,8 @@
     "sentence": "우리 어머니는 마흔 ___이에요.",
     "translation": "My mother is forty years old.",
     "answer": "살",
-    "options": ["살", "권", "잔"]
+    "options": ["살", "권", "잔"],
+    "topics": ["people"]
   },
   {
     "id": "gap.my-son-six-years-old",
@@ -4911,7 +5385,8 @@
     "sentence": "아들이 여섯 ___이에요.",
     "translation": "My son is six years old.",
     "answer": "살",
-    "options": ["살", "병", "명"]
+    "options": ["살", "병", "명"],
+    "topics": ["people"]
   },
   {
     "id": "gap.my-older-sister-thirty-years-old",
@@ -4920,7 +5395,8 @@
     "sentence": "제 언니는 서른 ___이에요.",
     "translation": "My older sister is thirty years old.",
     "answer": "살",
-    "options": ["살", "장", "권"]
+    "options": ["살", "장", "권"],
+    "topics": ["people"]
   },
   {
     "id": "gap.my-grandfather-seventy-year",
@@ -4930,7 +5406,8 @@
     "translation": "My grandfather is seventy this year.",
     "answer": "살",
     "options": ["살", "명", "병"],
-    "orders": ["올해 할아버지는 일흔 살이에요."]
+    "orders": ["올해 할아버지는 일흔 살이에요."],
+    "topics": ["people"]
   },
   {
     "id": "gap.if-have-lot-of-money-i-ll-travel",
@@ -4939,7 +5416,8 @@
     "sentence": "돈이 ___ 여행을 할 거예요.",
     "translation": "If I have a lot of money, I'll travel.",
     "answer": "많으면",
-    "options": ["많으면", "많아서", "많았어요"]
+    "options": ["많으면", "많아서", "많았어요"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.when-i-m-hungry-eat-bread",
@@ -4948,7 +5426,8 @@
     "sentence": "___ 빵을 먹어요.",
     "translation": "When I'm hungry, I eat bread.",
     "answer": "배고프면",
-    "options": ["배고프면", "배고팠어요", "배고플 거예요"]
+    "options": ["배고프면", "배고팠어요", "배고플 거예요"],
+    "topics": ["food"]
   },
   {
     "id": "gap.if-weather-warm-weekend-i-ll-go-park",
@@ -4957,7 +5436,8 @@
     "sentence": "주말에 날씨가 ___ 공원에 갈 거예요.",
     "translation": "If the weather is warm at the weekend, I'll go to the park.",
     "answer": "따뜻하면",
-    "options": ["따뜻하면", "따뜻해서", "따뜻했어요"]
+    "options": ["따뜻하면", "따뜻해서", "따뜻했어요"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.if-do-my-homework-i-ll-watch-television",
@@ -4966,7 +5446,8 @@
     "sentence": "숙제를 ___ 텔레비전을 볼 거예요.",
     "translation": "If I do my homework, I'll watch television.",
     "answer": "하면",
-    "options": ["하면", "해서", "했어요"]
+    "options": ["하면", "해서", "했어요"],
+    "topics": ["work"]
   },
   {
     "id": "gap.when-exam-over-i-ll-go-on-trip",
@@ -4975,7 +5456,8 @@
     "sentence": "시험이 ___ 여행을 갈 거예요.",
     "translation": "When the exam is over, I'll go on a trip.",
     "answer": "끝나면",
-    "options": ["끝나면", "끝났어요", "끝날 거예요"]
+    "options": ["끝나면", "끝났어요", "끝날 거예요"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.was-tired-so-went-bed-early",
@@ -4984,7 +5466,8 @@
     "sentence": "___ 일찍 잤어요.",
     "translation": "I was tired, so I went to bed early.",
     "answer": "피곤해서",
-    "options": ["피곤해서", "피곤하면", "피곤할 거예요"]
+    "options": ["피곤해서", "피곤하면", "피곤할 거예요"],
+    "topics": ["home"]
   },
   {
     "id": "gap.had-appointment-so-left-early",
@@ -5002,7 +5485,8 @@
     "sentence": "집에 ___ 손을 씻었어요.",
     "translation": "I came home and washed my hands.",
     "answer": "와서",
-    "options": ["와서", "오면", "왔어요"]
+    "options": ["와서", "오면", "왔어요"],
+    "topics": ["home"]
   },
   {
     "id": "gap.problem-was-difficult-so-asked-teacher",
@@ -5011,7 +5495,8 @@
     "sentence": "문제가 ___ 선생님에게 물었어요.",
     "translation": "The problem was difficult, so I asked the teacher.",
     "answer": "어려워서",
-    "options": ["어려워서", "어려우면", "어려울 거예요"]
+    "options": ["어려워서", "어려우면", "어려울 거예요"],
+    "topics": ["work"]
   },
   {
     "id": "gap.bag-was-heavy-so-took-taxi",
@@ -5020,7 +5505,8 @@
     "sentence": "가방이 ___ 택시를 탔어요.",
     "translation": "The bag was heavy, so I took a taxi.",
     "answer": "무거워서",
-    "options": ["무거워서", "무거우면", "무거울 거예요"]
+    "options": ["무거워서", "무거우면", "무거울 거예요"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.i-m-tired-today-so-i-m-going-bed-early",
@@ -5029,7 +5515,8 @@
     "sentence": "오늘은 ___ 일찍 자요.",
     "translation": "I'm tired today, so I'm going to bed early.",
     "answer": "피곤하니까",
-    "options": ["피곤하니까", "피곤하면", "피곤했어요"]
+    "options": ["피곤하니까", "피곤하면", "피곤했어요"],
+    "topics": ["home"]
   },
   {
     "id": "gap.my-office-far-so-take-subway",
@@ -5038,7 +5525,8 @@
     "sentence": "회사가 ___ 지하철을 타요.",
     "translation": "My office is far, so I take the subway.",
     "answer": "머니까",
-    "options": ["머니까", "멀면", "멀었어요"]
+    "options": ["머니까", "멀면", "멀었어요"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.bag-expensive-so-i-m-not-buying-it",
@@ -5047,7 +5535,8 @@
     "sentence": "이 가방은 ___ 사지 않아요.",
     "translation": "This bag is expensive, so I'm not buying it.",
     "answer": "비싸니까",
-    "options": ["비싸니까", "비싸면", "비쌌어요"]
+    "options": ["비싸니까", "비싸면", "비쌌어요"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.test-difficult-so-let-s-study-together",
@@ -5056,7 +5545,8 @@
     "sentence": "시험이 ___ 같이 공부해요.",
     "translation": "The test is difficult, so let's study together.",
     "answer": "어려우니까",
-    "options": ["어려우니까", "어려우면", "어려웠어요"]
+    "options": ["어려우니까", "어려우면", "어려웠어요"],
+    "topics": ["work"]
   },
   {
     "id": "gap.child-sick-so-we-re-going-hospital",
@@ -5065,7 +5555,8 @@
     "sentence": "아이가 ___ 병원에 가요.",
     "translation": "The child is sick, so we're going to the hospital.",
     "answer": "아프니까",
-    "options": ["아프니까", "아프면", "아팠어요"]
+    "options": ["아프니까", "아프면", "아팠어요"],
+    "topics": ["body"]
   },
   {
     "id": "gap.have-exercise-every-day",
@@ -5075,7 +5566,8 @@
     "translation": "I have to exercise every day.",
     "answer": "운동해야 해요",
     "options": ["운동해야 해요", "운동했어요", "운동하고 싶어요"],
-    "orders": ["매일 저는 운동해야 해요."]
+    "orders": ["매일 저는 운동해야 해요."],
+    "topics": ["body"]
   },
   {
     "id": "gap.have-go-out-now",
@@ -5093,7 +5585,8 @@
     "sentence": "오늘 밤에 일찍 ___.",
     "translation": "I have to go to bed early tonight.",
     "answer": "자야 해요",
-    "options": ["자야 해요", "잤어요", "자고 싶어요"]
+    "options": ["자야 해요", "잤어요", "자고 싶어요"],
+    "topics": ["home"]
   },
   {
     "id": "gap.have-take-out-money-bank",
@@ -5103,7 +5596,8 @@
     "translation": "I have to take out money at the bank.",
     "answer": "찾아야 해요",
     "options": ["찾아야 해요", "찾을 수 있어요", "찾고 싶어요"],
-    "orders": ["돈을 은행에서 찾아야 해요."]
+    "orders": ["돈을 은행에서 찾아야 해요."],
+    "topics": ["town", "shopping"]
   },
   {
     "id": "gap.have-get-passport-made",
@@ -5112,7 +5606,8 @@
     "sentence": "여권을 ___.",
     "translation": "I have to get a passport made.",
     "answer": "만들어야 해요",
-    "options": ["만들어야 해요", "만들 수 있어요", "만들고 싶어요"]
+    "options": ["만들어야 해요", "만들 수 있어요", "만들고 싶어요"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.can-sing",
@@ -5121,7 +5616,8 @@
     "sentence": "저는 노래를 ___.",
     "translation": "I can sing.",
     "answer": "부를 수 있어요",
-    "options": ["부를 수 있어요", "불러야 해요", "불렀어요"]
+    "options": ["부를 수 있어요", "불러야 해요", "불렀어요"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.can-speak-japanese",
@@ -5130,7 +5626,8 @@
     "sentence": "저는 일본어를 ___.",
     "translation": "I can speak Japanese.",
     "answer": "말할 수 있어요",
-    "options": ["말할 수 있어요", "말해야 해요", "말하고 싶어요"]
+    "options": ["말할 수 있어요", "말해야 해요", "말하고 싶어요"],
+    "topics": ["work"]
   },
   {
     "id": "gap.can-meet-friend-weekend",
@@ -5140,7 +5637,8 @@
     "translation": "I can meet a friend at the weekend.",
     "answer": "만날 수 있어요",
     "options": ["만날 수 있어요", "만나야 해요", "만났어요"],
-    "orders": ["친구를 주말에 만날 수 있어요."]
+    "orders": ["친구를 주말에 만날 수 있어요."],
+    "topics": ["people"]
   },
   {
     "id": "gap.can-boil-ramen",
@@ -5149,7 +5647,8 @@
     "sentence": "저는 라면을 ___.",
     "translation": "I can boil ramen.",
     "answer": "끓일 수 있어요",
-    "options": ["끓일 수 있어요", "끓여야 해요", "끓였어요"]
+    "options": ["끓일 수 있어요", "끓여야 해요", "끓였어요"],
+    "topics": ["food"]
   },
   {
     "id": "gap.dad-can-cook",
@@ -5158,7 +5657,8 @@
     "sentence": "아빠는 요리를 ___.",
     "translation": "Dad can cook.",
     "answer": "할 수 있어요",
-    "options": ["할 수 있어요", "해야 해요", "했어요"]
+    "options": ["할 수 있어요", "해야 해요", "했어요"],
+    "topics": ["food"]
   },
   {
     "id": "gap.go-school-meet-friend",
@@ -5168,7 +5668,8 @@
     "translation": "I go to school to meet a friend.",
     "answer": "만나러 가요",
     "options": ["만나러 가요", "만났어요", "만날 수 있어요"],
-    "orders": ["친구를 만나러 학교에 가요."]
+    "orders": ["친구를 만나러 학교에 가요."],
+    "topics": ["work"]
   },
   {
     "id": "gap.go-kitchen-drink-water",
@@ -5178,7 +5679,8 @@
     "translation": "I go to the kitchen to drink water.",
     "answer": "마시러 가요",
     "options": ["마시러 가요", "마셨어요", "마실 수 있어요"],
-    "orders": ["물을 마시러 부엌에 가요."]
+    "orders": ["물을 마시러 부엌에 가요."],
+    "topics": ["home"]
   },
   {
     "id": "gap.go-playground-exercise",
@@ -5188,7 +5690,8 @@
     "translation": "I go to the playground to exercise.",
     "answer": "운동하러 가요",
     "options": ["운동하러 가요", "운동했어요", "운동할 수 있어요"],
-    "orders": ["운동하러 운동장에 가요."]
+    "orders": ["운동하러 운동장에 가요."],
+    "topics": ["body"]
   },
   {
     "id": "gap.go-school-learn-korean",
@@ -5198,7 +5701,8 @@
     "translation": "I go to school to learn Korean.",
     "answer": "배우러 가요",
     "options": ["배우러 가요", "배웠어요", "배울 수 있어요"],
-    "orders": ["한국어를 배우러 학교에 가요."]
+    "orders": ["한국어를 배우러 학교에 가요."],
+    "topics": ["work"]
   },
   {
     "id": "gap.go-park-ride-bicycle",
@@ -5208,7 +5712,8 @@
     "translation": "I go to the park to ride a bicycle.",
     "answer": "타러 가요",
     "options": ["타러 가요", "탔어요", "탈 수 있어요"],
-    "orders": ["자전거를 타러 공원에 가요."]
+    "orders": ["자전거를 타러 공원에 가요."],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.that-singer-has-beautiful-voice",
@@ -5217,7 +5722,8 @@
     "sentence": "저 가수는 ___가 아름다워요.",
     "translation": "That singer has a beautiful voice.",
     "answer": "목소리",
-    "options": ["목소리", "이마", "그림자"]
+    "options": ["목소리", "이마", "그림자"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.lot-of-garlic-stew",
@@ -5226,7 +5732,8 @@
     "sentence": "이 찌개에는 ___이 많아요.",
     "translation": "There is a lot of garlic in this stew.",
     "answer": "마늘",
-    "options": ["마늘", "콩", "설탕"]
+    "options": ["마늘", "콩", "설탕"],
+    "topics": ["food"]
   },
   {
     "id": "gap.lot-of-snow-on-roof",
@@ -5235,7 +5742,8 @@
     "sentence": "___ 위에 눈이 많아요.",
     "translation": "There is a lot of snow on the roof.",
     "answer": "지붕",
-    "options": ["지붕", "바닥", "바위"]
+    "options": ["지붕", "바닥", "바위"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.my-father-goes-fishing-sea",
@@ -5245,7 +5753,8 @@
     "translation": "My father goes fishing at sea.",
     "answer": "낚시",
     "options": ["낚시", "공부", "요리"],
-    "orders": ["아버지는 낚시를 바다에서 해요."]
+    "orders": ["아버지는 낚시를 바다에서 해요."],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.what-title-of-that-movie",
@@ -5254,7 +5763,8 @@
     "sentence": "그 영화 ___이 뭐예요?",
     "translation": "What is the title of that movie?",
     "answer": "제목",
-    "options": ["제목", "내용", "가격"]
+    "options": ["제목", "내용", "가격"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.wait-for-my-friend-museum-entrance",
@@ -5264,7 +5774,8 @@
     "translation": "I'm waiting for my friend at the museum entrance.",
     "answer": "입구",
     "options": ["입구", "지하", "교실"],
-    "orders": ["친구를 박물관 입구에서 기다려요."]
+    "orders": ["친구를 박물관 입구에서 기다려요."],
+    "topics": ["town"]
   },
   {
     "id": "gap.got-cash-from-bank",
@@ -5274,7 +5785,8 @@
     "translation": "I got cash from the bank.",
     "answer": "현금",
     "options": ["현금", "선물", "달력"],
-    "orders": ["현금을 은행에서 받았어요."]
+    "orders": ["현금을 은행에서 받았어요."],
+    "topics": ["town", "shopping"]
   },
   {
     "id": "gap.cut-onion-so-my-eyes-watering",
@@ -5283,7 +5795,8 @@
     "sentence": "___를 잘라서 눈물이 나요.",
     "translation": "I cut an onion, so my eyes are watering.",
     "answer": "양파",
-    "options": ["양파", "치즈", "소나무"]
+    "options": ["양파", "치즈", "소나무"],
+    "topics": ["food"]
   },
   {
     "id": "gap.students-memorise-words-classroom",
@@ -5293,7 +5806,8 @@
     "translation": "The students memorise words in the classroom.",
     "answer": "외워요",
     "options": ["외워요", "씻어요", "입어요"],
-    "orders": ["학생들이 단어를 교실에서 외워요."]
+    "orders": ["학생들이 단어를 교실에서 외워요."],
+    "topics": ["work"]
   },
   {
     "id": "gap.get-off-bus-cross-road",
@@ -5302,7 +5816,8 @@
     "sentence": "버스에서 내려서 길을 ___.",
     "translation": "I get off the bus and cross the road.",
     "answer": "건너요",
-    "options": ["건너요", "벗어요", "불러요"]
+    "options": ["건너요", "벗어요", "불러요"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.my-father-repairing-car",
@@ -5311,7 +5826,8 @@
     "sentence": "아버지가 자동차를 ___.",
     "translation": "My father is repairing the car.",
     "answer": "고쳐요",
-    "options": ["고쳐요", "읽어요", "입어요"]
+    "options": ["고쳐요", "읽어요", "입어요"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.fell-over-hurt-my-knee",
@@ -5320,7 +5836,8 @@
     "sentence": "넘어져서 무릎을 ___.",
     "translation": "I fell over and hurt my knee.",
     "answer": "다쳤어요",
-    "options": ["다쳤어요", "팔았어요", "배웠어요"]
+    "options": ["다쳤어요", "팔았어요", "배웠어요"],
+    "topics": ["body"]
   },
   {
     "id": "gap.lots-of-people-market-so-it-s-noisy",
@@ -5329,7 +5846,8 @@
     "sentence": "시장에 사람이 많아서 ___.",
     "translation": "There are lots of people at the market, so it's noisy.",
     "answer": "시끄러워요",
-    "options": ["시끄러워요", "얇아요", "짧아요"]
+    "options": ["시끄러워요", "얇아요", "짧아요"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.water-pool-very-deep",
@@ -5338,7 +5856,8 @@
     "sentence": "수영장 물이 아주 ___.",
     "translation": "The water in the pool is very deep.",
     "answer": "깊어요",
-    "options": ["깊어요", "바빠요", "어려워요"]
+    "options": ["깊어요", "바빠요", "어려워요"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.push-door-my-hand",
@@ -5375,7 +5894,8 @@
     "sentence": "그 영화 ___을 만나고 싶어요.",
     "translation": "I want to meet the director of that movie.",
     "answer": "감독",
-    "options": ["감독", "주인공", "선생님"]
+    "options": ["감독", "주인공", "선생님"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.child-learns-language-from-parents",
@@ -5385,7 +5905,8 @@
     "translation": "A child learns language from their parents.",
     "answer": "언어",
     "options": ["언어", "요리", "노래"],
-    "orders": ["아이는 언어를 부모님한테서 배워요."]
+    "orders": ["아이는 언어를 부모님한테서 배워요."],
+    "topics": ["people"]
   },
   {
     "id": "gap.phone-screen-clean",
@@ -5403,7 +5924,8 @@
     "sentence": "길을 잃어서 ___을 봤어요.",
     "translation": "I got lost, so I looked at a compass.",
     "answer": "나침반",
-    "options": ["나침반", "신문", "달력"]
+    "options": ["나침반", "신문", "달력"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.farmer-goes-field",
@@ -5467,7 +5989,8 @@
     "sentence": "운동을 많이 해서 ___이 아파요.",
     "translation": "I exercised a lot, so my muscles hurt.",
     "answer": "근육",
-    "options": ["근육", "심장", "입술"]
+    "options": ["근육", "심장", "입술"],
+    "topics": ["body"]
   },
   {
     "id": "gap.rode-my-bike-lot-so-my-bottom-hurts",
@@ -5476,7 +5999,8 @@
     "sentence": "자전거를 많이 타서 ___가 아파요.",
     "translation": "I rode my bike a lot, so my bottom hurts.",
     "answer": "엉덩이",
-    "options": ["엉덩이", "이마", "혀"]
+    "options": ["엉덩이", "이마", "혀"],
+    "topics": ["body"]
   },
   {
     "id": "gap.hiking-gear-too-heavy",
@@ -5485,7 +6009,8 @@
     "sentence": "등산 ___가 너무 무거워요.",
     "translation": "The hiking gear is too heavy.",
     "answer": "장비",
-    "options": ["장비", "모자", "의자"]
+    "options": ["장비", "모자", "의자"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.bought-school-supplies-shop",
@@ -5495,7 +6020,8 @@
     "translation": "I bought school supplies at the shop.",
     "answer": "학용품",
     "options": ["학용품", "과일", "신발"],
-    "orders": ["학용품을 가게에서 샀어요."]
+    "orders": ["학용품을 가게에서 샀어요."],
+    "topics": ["shopping", "work"]
   },
   {
     "id": "gap.if-you-wash-your-hands-you-can-avoid-disease",
@@ -5504,7 +6030,8 @@
     "sentence": "손을 씻으면 ___을 피할 수 있어요.",
     "translation": "If you wash your hands, you can avoid disease.",
     "answer": "질병",
-    "options": ["질병", "시험", "전쟁"]
+    "options": ["질병", "시험", "전쟁"],
+    "topics": ["body"]
   },
   {
     "id": "gap.children-full-of-curiosity",
@@ -5513,7 +6040,8 @@
     "sentence": "아이들은 ___이 많아요.",
     "translation": "Children are full of curiosity.",
     "answer": "호기심",
-    "options": ["호기심", "눈물", "걱정"]
+    "options": ["호기심", "눈물", "걱정"],
+    "topics": ["people"]
   },
   {
     "id": "gap.saw-play-theatre",
@@ -5523,7 +6051,8 @@
     "translation": "I saw a play at the theatre.",
     "answer": "연극",
     "options": ["연극", "신문", "동물"],
-    "orders": ["연극을 극장에서 봤어요."]
+    "orders": ["연극을 극장에서 봤어요."],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.study-philosophy-university",
@@ -5533,7 +6062,8 @@
     "translation": "I study philosophy at university.",
     "answer": "철학",
     "options": ["철학", "화학", "의학"],
-    "orders": ["철학을 대학교에서 공부해요."]
+    "orders": ["철학을 대학교에서 공부해요."],
+    "topics": ["work"]
   },
   {
     "id": "gap.criminal-stole-my-wallet",
@@ -5551,7 +6081,8 @@
     "sentence": "숙제를 내일로 ___.",
     "translation": "I put off my homework until tomorrow.",
     "answer": "미뤘어요",
-    "options": ["미뤘어요", "입었어요", "씻었어요"]
+    "options": ["미뤘어요", "입었어요", "씻었어요"],
+    "topics": ["work"]
   },
   {
     "id": "gap.realised-my-mistake",
@@ -5569,7 +6100,8 @@
     "sentence": "호랑이는 이가 아주 ___.",
     "translation": "A tiger's teeth are very sharp.",
     "answer": "날카로워요",
-    "options": ["날카로워요", "슬퍼요", "조용해요"]
+    "options": ["날카로워요", "슬퍼요", "조용해요"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.that-class-too-boring",
@@ -5578,7 +6110,8 @@
     "sentence": "그 수업은 너무 ___.",
     "translation": "That class is too boring.",
     "answer": "지루해요",
-    "options": ["지루해요", "매워요", "달아요"]
+    "options": ["지루해요", "매워요", "달아요"],
+    "topics": ["work"]
   },
   {
     "id": "gap.cross-road-at-crosswalk",
@@ -5594,7 +6127,8 @@
     ],
     "orders": [
       "횡단보도에서 저는 길을 건너요."
-    ]
+    ],
+    "topics": ["town"]
   },
   {
     "id": "gap.traffic-light-red-so-wait",
@@ -5607,7 +6141,8 @@
       "신호등",
       "지하철",
       "우체국"
-    ]
+    ],
+    "topics": ["town"]
   },
   {
     "id": "gap.turn-right-at-intersection",
@@ -5620,7 +6155,8 @@
       "사거리",
       "시계",
       "모자"
-    ]
+    ],
+    "topics": ["travel", "town"]
   },
   {
     "id": "gap.bought-water-at-convenience-store",
@@ -5636,7 +6172,8 @@
     ],
     "orders": [
       "물을 편의점에서 샀어요."
-    ]
+    ],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.buy-bread-at-bakery",
@@ -5652,7 +6189,8 @@
     ],
     "orders": [
       "빵을 빵집에서 사요."
-    ]
+    ],
+    "topics": ["shopping", "food"]
   },
   {
     "id": "gap.get-haircut-at-hair-salon",
@@ -5668,7 +6206,8 @@
     ],
     "orders": [
       "머리를 미용실에서 잘라요."
-    ]
+    ],
+    "topics": ["town"]
   },
   {
     "id": "gap.park-car-in-parking-lot",
@@ -5684,7 +6223,8 @@
     ],
     "orders": [
       "주차장에 차를 세워요."
-    ]
+    ],
+    "topics": ["travel"]
   },
   {
     "id": "gap.book-hotel-room",
@@ -5700,7 +6240,8 @@
     ],
     "orders": [
       "호텔 방을 저는 예약해요."
-    ]
+    ],
+    "topics": ["travel"]
   },
   {
     "id": "gap.plane-departs-at-nine",
@@ -5713,7 +6254,8 @@
       "출발",
       "청소",
       "요리"
-    ]
+    ],
+    "topics": ["travel"]
   },
   {
     "id": "gap.applied-for-a-visa",
@@ -5726,7 +6268,8 @@
       "비자",
       "의자",
       "모자"
-    ]
+    ],
+    "topics": ["travel"]
   },
   {
     "id": "gap.accommodation-near-the-sea",
@@ -5739,6 +6282,7 @@
       "숙소",
       "의자",
       "우유"
-    ]
+    ],
+    "topics": ["travel"]
   }
 ]

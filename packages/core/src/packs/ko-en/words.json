@@ -5944,7 +5944,8 @@
       "broadcast",
       "broadcasting"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "과거.past",
@@ -6043,7 +6044,8 @@
     "base": [
       "citizen"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "기자.reporter",
@@ -6398,7 +6400,8 @@
     "base": [
       "poet"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "위치.location",
@@ -6611,7 +6614,8 @@
       "senior colleague",
       "senior student"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "숨.breath",
@@ -6736,7 +6740,8 @@
     "base": [
       "general (army)"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "무역.trade",
@@ -6798,7 +6803,8 @@
       "heroine",
       "lead"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "바닥.floor",
@@ -6961,7 +6967,8 @@
     "base": [
       "shadow"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "제목.title",
@@ -6992,7 +6999,8 @@
       "armed forces",
       "troops"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "시골.countryside",
@@ -7311,7 +7319,8 @@
       "spectators",
       "spectator"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "숫자.number",
@@ -7776,7 +7785,8 @@
       "pocket",
       "pouch"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "계약.contract",
@@ -7919,7 +7929,8 @@
     "base": [
       "needle"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "짐.luggage",
@@ -7961,7 +7972,8 @@
       "web",
       "net"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "정부.government",
@@ -8023,7 +8035,8 @@
       "works",
       "work of art"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "상황.situation",
@@ -8231,7 +8244,8 @@
       "cosmos",
       "outer space"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "생산.production",
@@ -8287,7 +8301,8 @@
       "film director",
       "manager"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "조직.organization",
@@ -8317,7 +8332,8 @@
     "base": [
       "stage (theatre)"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "주장.claim",
@@ -8970,7 +8986,8 @@
       "screen",
       "display"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "진리.truth",
@@ -9228,7 +9245,8 @@
       "pupil",
       "disciple"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "회복.recovery",
@@ -9375,7 +9393,8 @@
       "detective",
       "police detective"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "명예.honor",
@@ -9404,7 +9423,8 @@
       "corner",
       "nook"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "둥지.nest",
@@ -9555,7 +9575,8 @@
       "equipment",
       "gear"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "살인.murder",
@@ -9575,7 +9596,8 @@
     "base": [
       "keyboard"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "대륙.continent",
@@ -9597,7 +9619,8 @@
       "offender",
       "perpetrator"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "손해.loss",

@@ -44,8 +44,11 @@ const WORDBOOK: AppWordbook = {
   },
   boards: {
     weeks: [{ solid: 0, right: 0.3 }],
-    weak: null,
-    focus: { kind: "toTarget", items: [{ itemId: "w1", label: "due" }] },
+    today: {
+      due: [{ itemId: "w1", recall: 0.5, missKind: "toTarget" }],
+      answerMs: 2400,
+      trouble: [],
+    },
   },
 };
 const ctx = (packId: string) => ({ params: Promise.resolve({ packId }) });

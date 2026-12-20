@@ -2,7 +2,10 @@ import { FIRST_SHOWN } from "@fluency-arcade/core/features/wordbook/shownGroups"
 import { useSyncExternalStore } from "react";
 
 import { parseMemory, storedMemory } from "@/features/wordbook/wordbookMemory";
-import { type WordbookPlace } from "@/features/wordbook/wordbookUrl";
+import {
+  type PackOffer,
+  type WordbookPlace,
+} from "@/features/wordbook/wordbookUrl";
 
 const onStorage = (changed: () => void) => {
   window.addEventListener("storage", changed);
@@ -17,7 +20,7 @@ const onStorage = (changed: () => void) => {
  */
 export function useWordbookMemory(
   packId: string,
-  tiers: readonly number[],
+  offer: PackOffer,
 ): WordbookPlace {
   const stored = useSyncExternalStore(
     onStorage,
@@ -25,5 +28,5 @@ export function useWordbookMemory(
     () => null,
   );
 
-  return { shown: FIRST_SHOWN, filters: parseMemory(stored, tiers) };
+  return { shown: FIRST_SHOWN, filters: parseMemory(stored, offer) };
 }

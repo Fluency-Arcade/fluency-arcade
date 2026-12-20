@@ -6,6 +6,7 @@ import {
   gameOverTip,
   missedIds,
 } from "@fluency-arcade/core/features/coach/gameOverTip";
+import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
@@ -26,6 +27,8 @@ import c from "./coach.module.css";
 
 /** The game just played, as Stik's tip reads it: a duel or a Typing race run. */
 export interface CoachGame {
+  /** Which minigame it was: Ticket office keeps no word history, so its tip names no word. */
+  minigame: MinigameId;
   /** Tells games apart, so each game's tip plays in: when it started. */
   startedAt: number;
   /** Each round played, in order: the item it asked and whether it was right. */
@@ -63,7 +66,7 @@ export function GameOverCoach({
 
   const game = played.startedAt;
   const packId = pack.meta.id;
-  const { rounds, newBest, dailyDone } = played;
+  const { minigame, rounds, newBest, dailyDone } = played;
   // Usually read while the last answer's band played (usePrefetchGameOverTip).
   const missed = missedIds(rounds);
   const { data } = useQuery(gameOverReadsQuery(packId, missed, game));
@@ -84,6 +87,7 @@ export function GameOverCoach({
   // challenge that counted) holds the strip's size.
   const tip = gameOverTip(
     {
+      minigame,
       rounds,
       newBest,
       daily:
@@ -100,7 +104,8 @@ export function GameOverCoach({
   const line = known ? reserve : null;
   const wordbookHref = useWordbookHref(packId);
   // A good game's tip has no button, so its bubble is shorter on desktop.
-  const quiet = tip.kind === "best" || tip.kind === "daily";
+  const quiet =
+    tip.kind === "best" || tip.kind === "daily" || tip.kind === "unkept";
 
   return (
     <CoachBubble
@@ -140,6 +145,7 @@ function actionFor(
       );
     case "best":
     case "daily":
+    case "unkept":
       return null;
   }
 }

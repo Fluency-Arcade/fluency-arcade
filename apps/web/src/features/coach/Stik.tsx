@@ -1,13 +1,12 @@
 "use client";
 
 import { RULES } from "@fluency-arcade/core/config/game";
+import type { StikPose } from "@fluency-arcade/core/features/coach/stik";
 import {
   type TapPose,
   tapReaction,
 } from "@fluency-arcade/core/features/coach/stikTap";
 import { type CSSProperties, useEffect, useState } from "react";
-
-import type { StikPose } from "@/features/coach/stik";
 
 import styles from "./stik.module.css";
 

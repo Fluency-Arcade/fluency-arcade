@@ -1,10 +1,15 @@
 "use client";
 
+import {
+  type ArcadeGame,
+  isSpoken,
+} from "@fluency-arcade/core/features/arcade/arcadeGames";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useEffect, useEffectEvent, useState } from "react";
 
 import { keyOwnedElsewhere, numberKey } from "@/lib/keys";
 
+import { HeadphonesIcon } from "../../components/icons/HeadphonesIcon";
 import { Button } from "../../components/ui/Button";
 import { Dialog } from "../../components/ui/Dialog";
 import { KeyTag } from "../duel/ReadyStart";
@@ -20,14 +25,17 @@ const SETTINGS_KEY = 2;
  * A game's row under START (#859, round 65 option A, boards Rd65AU*): the
  * difficulty chip (key 1), which a tap steps, SETTINGS (the next key), which
  * opens the game's other settings in a pop-up, and ? for HOW TO PLAY
- * (`howTo`). Nothing in the row changes size as the settings change: the
- * difficulty chip is as wide as its widest value.
+ * (`howTo`), then a spoken game's headphones mark (#1036). Nothing in the
+ * row changes size as the settings change: the difficulty chip is as wide
+ * as its widest value.
  */
 export function ReadyChips({
+  game,
   difficulty,
   settings,
   howTo,
 }: {
+  game: ArcadeGame;
   difficulty: DifficultyChip;
   settings: readonly GameSetting[];
   howTo: ReactNode;
@@ -81,6 +89,12 @@ export function ReadyChips({
         >
           <i className={`${c.icon} ${c.iconHelp}`} aria-hidden="true" />
         </Button>
+        {isSpoken(game) && (
+          <HeadphonesIcon
+            label={t("arcadePage.needsSound")}
+            className={c.spoken}
+          />
+        )}
       </div>
       {open === "settings" && (
         <SettingsDialog settings={settings} onClose={() => setOpen(null)} />
