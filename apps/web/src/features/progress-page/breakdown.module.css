@@ -1,14 +1,18 @@
 /*
  * The Progress page's breakdown table (round 53, option D, board
  * Pg53DTable): one white card under the charts, a row per game, difficulty
- * or prompt kind. A tablet and desktop give each figure and the small chart
- * a column under the heads; a phone puts the small chart on the name line
- * and the figures under it, each with its own label.
+ * prompt kind or topic. From 768px each figure and the small chart get a
+ * column under the heads, one grid the heads and every row share
+ * (subgrid), so a topic table's SOLID column takes its widest figure;
+ * narrower, the small chart sits on the name line and the figures under
+ * it, each with its own label.
  * Pixel rules: 4px borders, square corners, unblurred shadows, no motion.
- * Breakpoints from the layouts in globals.css.
+ * Breakpoints from the layouts in globals.css, but the columns wait for
+ * 768px: from 600 the name column had no room left.
  */
 
 .table {
+  --solid: 84px;
   --cols: minmax(0, 1fr) 84px 28px;
   --pad: 16px;
 
@@ -166,6 +170,22 @@
   grid-column: 1 / -1;
 }
 
+/*
+ * A topic row's SOLID (`31 OF 44 · 70% +3`) stays on one line whatever its
+ * numbers; from 768px its column is as wide as the widest figure, and never
+ * narrower than the widest a topic under 100 words can show
+ * (`99 OF 99 · 100% +99` at the 19px value size), so the skeleton's
+ * columns sit where the loaded ones do.
+ */
+.table.byTopic {
+  --solid: minmax(168px, max-content);
+}
+
+.byTopic .solid > .figure {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
 .notPlayed {
   grid-row: 2;
   grid-column: 1 / -1;
@@ -316,10 +336,46 @@
 
 /* ---------- Tablet and up: a column each ---------- */
 
-@media (width >= 600px) {
+/* A phone's topic row gives SOLID the whole line, RIGHT and SPEED the next. */
+@media (width < 768px) {
+  .byTopic .solid {
+    grid-column: 1 / -1;
+  }
+
+  .byTopic .right {
+    grid-row: 3;
+    grid-column: 1;
+  }
+
+  .byTopic .speed {
+    grid-row: 3;
+    grid-column: 2 / -1;
+  }
+}
+
+@media (width >= 768px) {
   .table {
-    --cols: minmax(0, 1fr) 84px 84px 92px 104px 28px;
+    --cols: minmax(0, 1fr) var(--solid) 84px 92px 104px 28px;
     --pad: 24px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: var(--cols);
+    column-gap: 10px;
+  }
+
+  .heads,
+  .rows,
+  .row,
+  .row > * {
+    grid-column: 1 / -1;
+  }
+
+  .rows,
+  .row {
+    display: grid;
+    grid-template-columns: subgrid;
   }
 
   .top {
@@ -332,7 +388,7 @@
 
   .heads {
     display: grid;
-    grid-template-columns: var(--cols);
+    grid-template-columns: subgrid;
     gap: 10px;
     align-items: end;
     padding: 10px var(--pad) 8px;
@@ -349,6 +405,7 @@
   }
 
   .head {
+    grid-template-columns: subgrid;
     gap: 10px;
     min-height: 64px;
   }
@@ -424,16 +481,14 @@
   }
 }
 
-/* A topic row's SOLID (`31 OF 44 · 70%`) needs a wider column than a count to stay on one line. */
-@media (768px <= width < 1200px) {
-  .byTopic {
-    --cols: minmax(0, 1fr) 124px 84px 92px 104px 28px;
-  }
-}
-
 @media (width >= 1200px) {
   .table {
-    --cols: minmax(0, 1fr) 140px 140px 150px 160px 32px;
+    --solid: 140px;
+    --cols: minmax(0, 1fr) var(--solid) 140px 150px 160px 32px;
+  }
+
+  .grid {
+    column-gap: 14px;
   }
 
   .heads,

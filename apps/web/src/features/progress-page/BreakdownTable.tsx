@@ -159,25 +159,27 @@ export async function BreakdownTable({
           per: t(`progressPage.per.${window}`),
         })}
       </p>
-      <div className={b.heads} aria-hidden="true">
-        <span>{t(`progressPage.breakdown.by.${by}`)}</span>
-        <span className={b.solidHead}>
-          <span className={p.solidMark}>
-            <span />
-            <span />
-            <span />
+      <div className={b.grid}>
+        <div className={b.heads} aria-hidden="true">
+          <span>{t(`progressPage.breakdown.by.${by}`)}</span>
+          <span className={b.solidHead}>
+            <span className={p.solidMark}>
+              <span />
+              <span />
+              <span />
+            </span>
+            {t("progressPage.breakdown.solidHead")}
           </span>
-          {t("progressPage.breakdown.solidHead")}
-        </span>
-        <span>
-          {t("progressPage.breakdown.rightHead", { window: windowName })}
-        </span>
-        <span>
-          {t("progressPage.breakdown.speedHead", { window: windowName })}
-        </span>
-        <span>{t(`progressPage.breakdown.sparkHead.${window}`)}</span>
+          <span>
+            {t("progressPage.breakdown.rightHead", { window: windowName })}
+          </span>
+          <span>
+            {t("progressPage.breakdown.speedHead", { window: windowName })}
+          </span>
+          <span>{t(`progressPage.breakdown.sparkHead.${window}`)}</span>
+        </div>
+        <BreakdownList rows={listRows} />
       </div>
-      <BreakdownList rows={listRows} />
       <p className={b.foot}>
         {t(`progressPage.breakdown.foot.${by}`, {
           listening: focusKindName("toTarget", pack, t),
