@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 
 import { EscapeBack } from "../../components/EscapeBack";
 import { buttonClass } from "../../components/ui/Button";
+import { ScriptBarWords } from "./ScriptBarWords";
 
 import n from "../../components/nav.module.css";
 import l from "../level-check/level.module.css";
@@ -37,25 +38,19 @@ export function ScriptBar({
           &lt;<span className={n.backLabel}> {t("nav.back")}</span>
         </Link>
       </div>
-      <h1 className={`${n.areaTitle} ${l.strip}`}>
-        {t(`script.${script}.title`)}
-      </h1>
-      <div className={n.barCorner}>
-        <span className={l.stepText}>
-          <span className={l.wide}>
-            {t("script.group", { n: group + 1, of })}
-          </span>
-          <span className={l.narrow}>
-            {t("script.groupShort", { n: group + 1, of })}
-          </span>
-        </span>
-        <Link
-          href={leave}
-          className={buttonClass(`${l.skip} ${s.link}`, "outlined")}
-        >
-          {t("script.skip")}
-        </Link>
-      </div>
+      <ScriptBarWords
+        script={script}
+        group={group}
+        of={of}
+        skip={
+          <Link
+            href={leave}
+            className={buttonClass(`${l.skip} ${s.link}`, "outlined")}
+          >
+            {t("script.skip")}
+          </Link>
+        }
+      />
     </header>
   );
 }
