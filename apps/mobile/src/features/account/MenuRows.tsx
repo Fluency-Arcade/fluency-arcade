@@ -30,7 +30,7 @@ const PERSON_ROWS = [
 const FACE_ROWS = ["000000", "011110", "011110"] as const;
 
 /** One of the account menu's shortcuts: its mark, name and an optional value; a tap closes the menu and opens its screen. */
-function MenuRow({
+export function MenuRow({
   mark,
   name,
   value,
