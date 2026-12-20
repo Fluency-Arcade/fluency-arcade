@@ -826,6 +826,10 @@ signedIn(
     });
 
     await expect(nav.getByRole("link")).toHaveCount(4);
+    // The skeleton has the same switch, so measure only once the loaded table has replaced it.
+    await expect(
+      page.locator("[inert] section[aria-labelledby=breakdown-name]"),
+    ).toHaveCount(0);
 
     for (const width of [390, 600, 768, 1280]) {
       await page.setViewportSize({ width, height: 900 });

@@ -20,7 +20,6 @@ import {
   firstStep,
   levelCheck,
   type LevelCheckState,
-  levelNudge,
   nextBand,
   SCRIPT_ANSWERS,
   stepCount,
@@ -82,17 +81,24 @@ describe("the level check's steps", () => {
   });
 
   it("numbers the steps one on when the script is asked", () => {
-    const steps = ["script", "where", "band", "quick", "result"] as const;
+    const steps = [
+      "script",
+      "where",
+      "band",
+      "quick",
+      "result",
+      "topics",
+    ] as const;
 
     assert.equal(stepCount(true), 4);
     assert.deepEqual(
       steps.map((s) => stepNumber(s, true)),
-      [1, 2, 3, 4, null],
+      [1, 2, 3, 4, null, null],
     );
     assert.equal(stepCount(false), 3);
     assert.deepEqual(
       steps.slice(1).map((s) => stepNumber(s, false)),
-      [1, 2, 3, null],
+      [1, 2, 3, null, null],
     );
   });
 });
@@ -300,28 +306,18 @@ describe("levelCheck", () => {
     assert.deepEqual(result.step === "result" && result.quick, null);
     assert.equal(result.step === "result" && result.level, 0);
   });
-});
 
-describe("levelNudge", () => {
-  it("offers a move up at 90% or more right over 10 or more rounds", () => {
-    assert.deepEqual(levelNudge(10, 9, "normal"), { move: "up", to: "hard" });
-    assert.deepEqual(levelNudge(20, 19, "easy"), { move: "up", to: "normal" });
-  });
+  it("opens TOPICS YOU KNOW? from the result, at the difficulty it set", () => {
+    const quick = levelCheck(deck, tap(begin(3), 8, 0), { type: "next" });
+    const result = [true, true, true, true, true].reduce<LevelCheckState>(
+      answer,
+      quick,
+    );
 
-  it("offers a move down at 40% or fewer right", () => {
-    assert.deepEqual(levelNudge(20, 7, "normal"), {
-      move: "down",
-      to: "easy",
+    assert.deepEqual(levelCheck(deck, result, { type: "topics" }), {
+      step: "topics",
+      difficulty: "hard",
     });
-    assert.deepEqual(levelNudge(10, 4, "hard"), { move: "down", to: "normal" });
-  });
-
-  it("offers nothing in between, under 10 rounds, or past the ends", () => {
-    assert.equal(levelNudge(10, 8, "normal"), null);
-    assert.equal(levelNudge(10, 5, "normal"), null);
-    assert.equal(levelNudge(9, 9, "normal"), null);
-    assert.equal(levelNudge(9, 0, "normal"), null);
-    assert.equal(levelNudge(10, 10, "hard"), null);
-    assert.equal(levelNudge(10, 0, "easy"), null);
+    assert.equal(levelCheck(deck, quick, { type: "topics" }), quick);
   });
 });

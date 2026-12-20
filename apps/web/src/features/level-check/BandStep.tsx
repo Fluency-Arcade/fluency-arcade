@@ -1,6 +1,6 @@
 "use client";
 
-import type { LevelCheckState } from "@fluency-arcade/core/features/level-check/levelCheck";
+import type { Tile } from "@fluency-arcade/core/features/level-check/levelCheck";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 import { useId } from "react";
@@ -10,7 +10,7 @@ import { Button } from "../../components/ui/Button";
 import l from "./level.module.css";
 
 /** The tick on a tapped tile (board Lv59Kit), on a 6 × 5 pixel grid. */
-function Tick() {
+export function Tick() {
   return (
     <svg
       className={l.tick}
@@ -27,18 +27,27 @@ function Tick() {
 }
 
 /**
- * A word band (board Lv59BDesk, second screen): 15 tiles of the band's tier
- * and made-up words, five columns on a desktop and three on a phone, each a
- * toggle button tapped as known; the count tapped beside NEXT.
+ * A word band (board Lv59BDesk, second screen), a level band or a topic
+ * band (#996) under its `name`: 15 tiles of its words and made-up words,
+ * five columns on a desktop and three on a phone, each a toggle button
+ * tapped as known; the count tapped beside NEXT.
  */
 export function BandStep({
   pack,
-  state,
+  name,
+  wordsLabel,
+  tiles,
+  tapped,
   onToggle,
   onNext,
 }: {
   pack: LanguagePack;
-  state: Extract<LevelCheckState, { step: "band" }>;
+  name: string;
+  /** The tile group's accessible name. */
+  wordsLabel: string;
+  tiles: readonly Tile[];
+  /** The ids of the tiles tapped as known. */
+  tapped: readonly string[];
   onToggle: (id: string) => void;
   onNext: () => void;
 }) {
@@ -56,16 +65,12 @@ export function BandStep({
         <h2 id={headingId} className={l.heading}>
           {t("levelCheck.bandHeading")}
         </h2>
-        <span className={l.label}>{t(`levelCheck.bands.${state.band}`)}</span>
+        <span className={l.label}>{name}</span>
       </span>
       <p className={l.line}>{t("levelCheck.bandLine")}</p>
-      <div
-        role="group"
-        aria-label={t("levelCheck.bandWords", { n: state.band })}
-        className={l.bandGrid}
-      >
-        {state.tiles.map((tile, i) => {
-          const on = state.tapped.includes(tile.id);
+      <div role="group" aria-label={wordsLabel} className={l.bandGrid}>
+        {tiles.map((tile, i) => {
+          const on = tapped.includes(tile.id);
 
           return (
             <Button
@@ -86,9 +91,20 @@ export function BandStep({
       </div>
       <span className={l.panelFoot}>
         <span className={l.count}>
-          {t("levelCheck.tapped", { n: state.tapped.length })}
+          {t("levelCheck.tapped", { n: tapped.length })}
         </span>
-        <Button variant="primary" className={l.go} onClick={onNext}>
+        <Button
+          variant="primary"
+          className={l.go}
+          onClick={(e) => {
+            // The next band's NEXT opens in this one's place: a double-click's second click must not end that band unseen.
+            if (e.detail > 1) {
+              return;
+            }
+
+            onNext();
+          }}
+        >
           {t("levelCheck.next")}
         </Button>
       </span>

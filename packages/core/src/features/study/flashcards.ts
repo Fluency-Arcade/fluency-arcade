@@ -204,3 +204,29 @@ export function ratingFits(
     ? false
     : round.outcome === (round.rating === "again" ? "wrong" : "correct");
 }
+
+/**
+ * Whether a round has a given answer and its time exactly when it didn't
+ * time out, as the server checks it. A flashcard has no given answer, and
+ * one rated EASY may have no time: a word the level check's topic bands
+ * proved known before any card showed it (#996).
+ */
+export function answerFits(
+  minigameId: string,
+  round: {
+    outcome: Reason;
+    given: string | null;
+    answerMs: number | null;
+    rating?: CardRating | null;
+  },
+): boolean {
+  const unanswered = round.given === null && round.answerMs === null;
+
+  return (
+    (round.outcome === "timeout") === unanswered ||
+    (minigameId === FLASHCARDS_ID &&
+      round.rating === "easy" &&
+      round.outcome === "correct" &&
+      unanswered)
+  );
+}
