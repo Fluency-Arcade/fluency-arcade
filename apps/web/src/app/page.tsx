@@ -3,13 +3,12 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { Brand } from "@/components/Brand";
-import { ScreenProvider } from "@/components/ScreenAccount";
+import { CourseScreen } from "@/components/CourseScreen";
 import { HubFallback } from "@/components/ScreenFallbacks";
 import { siteCopy } from "@/config/site";
 import { HubScreen } from "@/features/hub/Hub";
 import { loadHub } from "@/features/hub/server/data/hub";
-import { ChosenPackProvider } from "@/features/language/ChosenPack";
-import { LanguageStep } from "@/features/language/LanguageStep";
+import { LanguageStepScreen } from "@/features/language/LanguageStepScreen";
 import {
   currentUtcDay,
   hasDailySet,
@@ -47,14 +46,7 @@ async function Entry() {
   const packId = await readChosenPack();
 
   if (packId == null) {
-    return (
-      <ChosenPackProvider packId={null}>
-        <LanguageStep
-          brand={<Brand place="languageStep" />}
-          legalLinks={<LegalLinks />}
-        />
-      </ChosenPackProvider>
-    );
+    return <LanguageStepScreen packId={null} />;
   }
 
   // The made-up words load with the rest: none for most packs, and a
@@ -69,21 +61,21 @@ async function Entry() {
 
   if (levelCheck) {
     return (
-      <ScreenProvider {...screen}>
+      <CourseScreen screen={screen}>
         <LevelCheck packId={packId} madeUp={madeUp} place="first" />
-      </ScreenProvider>
+      </CourseScreen>
     );
   }
 
   return (
-    <ScreenProvider {...screen}>
+    <CourseScreen screen={screen}>
       <HubScreen
         hasDaily={hasDaily}
         hub={hub}
         brand={<Brand place="topBar" />}
         legalLinks={<LegalLinks />}
       />
-    </ScreenProvider>
+    </CourseScreen>
   );
 }
 

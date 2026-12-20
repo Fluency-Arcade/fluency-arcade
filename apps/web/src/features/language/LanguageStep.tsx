@@ -1,6 +1,6 @@
 "use client";
 
-import { getPackShell, listPacks } from "@fluency-arcade/core/packs/index";
+import { getPackShell } from "@fluency-arcade/core/packs/index";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -64,19 +64,27 @@ function useTileKeys(mainRef: RefObject<HTMLElement | null>, go: () => void) {
  * The language step (boards LangPickC*, round 35): the first screen at `/`
  * until a language is chosen, and the only place to choose another one
  * (`/language`, from the hub's logo, with `< BACK` to the hub; board
- * LangPickCBack*). One flag tile per pack, the chosen one picked at first;
- * CONTINUE remembers the picked pack in its cookie and opens the hub. The
+ * LangPickCBack*). One flag tile per course for the player language (ADR
+ * 0037), in its words; the chosen course picked at first if it is one of
+ * them, else the first. CONTINUE remembers the picked pack in its cookie and
+ * opens the hub. The
  * Privacy, Terms and Credits links sit under CONTINUE: this is what `/`
  * renders for a first visit, so a signed-out visitor and Google's OAuth check
  * find them in its HTML. `brand` and `legalLinks` are the server's `Brand`
- * and `LegalLinks`.
+ * and `LegalLinks`. `shell` is the page's fallback, before the player
+ * language is known: its words hold their place unseen.
  */
 export function LanguageStep({
   withBack = false,
+  shell = false,
+  courses,
   brand,
   legalLinks,
 }: {
   withBack?: boolean;
+  shell?: boolean;
+  /** The courses for the player language, by pack id (`coursesFor`). */
+  courses: string[];
   brand: ReactNode;
   legalLinks: ReactNode;
 }) {
@@ -84,12 +92,14 @@ export function LanguageStep({
 
   // Null in the page's fallback, before the pack is read: no tile is picked yet.
   const chosen = useChosenPackId();
-  // Only the player's own pick is state; until then the chosen pack is picked,
-  // which follows a pack carried over from old storage after the first render.
+  // Only the player's own pick is state; until then the chosen pack is picked
+  // if it is one of the courses, else the first (which follows a pack carried
+  // over from old storage after the first render).
   const [picked, setPicked] = useState<string | null>(null);
-  const value = picked ?? chosen;
+  const shown =
+    chosen != null && courses.includes(chosen) ? chosen : courses.at(0);
+  const value = picked ?? (chosen == null ? null : (shown ?? null));
   const [entering, startEntering] = useTransition();
-  const packs = listPacks().map((p) => p.id);
   const mainRef = useRef<HTMLElement>(null);
   const router = useRouter();
 
@@ -118,7 +128,7 @@ export function LanguageStep({
 
   return (
     <PortalRoot
-      className={`${styles.page} ${n.menuScale}`}
+      className={`${styles.page} ${n.menuScale} ${shell ? n.shellText : ""}`}
       style={chosen == null ? undefined : packVars(getPackShell(chosen))}
     >
       <main ref={mainRef} className={n.languageStep}>
@@ -135,10 +145,10 @@ export function LanguageStep({
         <h1 className={n.languageTitle}>{t("nav.languageHeading")}</h1>
         <ToggleGroup
           label={t("nav.languagesLabel")}
-          options={packs}
+          options={courses}
           value={value ?? ""}
           onValueChange={setPicked}
-          className={`${n.tiles} ${packs.length > TILES_FULL_SIZE ? n.tilesMany : ""}`}
+          className={`${n.tiles} ${courses.length > TILES_FULL_SIZE ? n.tilesMany : ""}`}
           optionClassName={() => n.tile}
           renderOption={(id) => <PackTile id={id} />}
         />
@@ -159,7 +169,8 @@ export function LanguageStep({
 /**
  * One pack's tile (boards LangPickC*): its flag fills the top at 3:2, crisp on
  * the flag's grid, dimmed unless picked; under it a plate with the target
- * language's own name, in its own words and font, and its name in English.
+ * language's own name, in its own words and font, and its name in the
+ * course's base language, the player language.
  */
 function PackTile({ id }: { id: string }) {
   const pack = getPackShell(id);
