@@ -1,7 +1,7 @@
 import { fullSentence } from "@fluency-arcade/core/game/minigames/sentence-building/sentenceBuildingRounds";
 import { en } from "@fluency-arcade/core/i18n/en";
 import { askableGaps, loadPack } from "@fluency-arcade/core/packs/index";
-import { expect, type Page } from "@playwright/test";
+import { expect, type Page, test as base } from "@playwright/test";
 
 import { learnContent, learnPath } from "../src/features/learn/learnPage";
 import { closeSettings, openSettings, settingValue } from "./fixtures/chips";
@@ -58,7 +58,6 @@ test("a guest presses a Korean grammar point on its Learn page and plays only it
   });
 
   await page.goto(learnPath("Korean"));
-  // A form, so it works before hydration too.
   await page
     .locator("section[aria-labelledby='learn-grammar']")
     .getByRole("button")
@@ -114,4 +113,29 @@ test("an unknown grammar point is ignored", async ({ page }) => {
   await expect(
     page.getByRole("button", { name: /^Stop playing only / }),
   ).toHaveCount(0);
+});
+
+base.describe("before hydration", () => {
+  base.use({ javaScriptEnabled: false });
+
+  base(
+    "a Learn page's grammar point is a form, so a press with no JavaScript opens Avalanche run on it",
+    async ({ page }) => {
+      const point = learnContent(await loadPack("es-en")).grammar.at(0);
+
+      if (!point) {
+        throw new Error("No grammar point on the Spanish Learn page");
+      }
+
+      await page.goto(learnPath("Spanish"));
+      await page
+        .locator("section[aria-labelledby='learn-grammar']")
+        .getByRole("button")
+        .filter({ hasText: point.form.text })
+        .click();
+      await expect(page).toHaveURL(
+        `/arcade/avalanche-run?grammar=${encodeURIComponent(point.id)}`,
+      );
+    },
+  );
 });
