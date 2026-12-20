@@ -1,3 +1,5 @@
+"use client";
+
 import {
   SPEED_RANGES,
   type SpeedRange,

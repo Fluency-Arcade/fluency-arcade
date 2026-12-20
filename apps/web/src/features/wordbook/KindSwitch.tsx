@@ -1,3 +1,5 @@
+"use client";
+
 import {
   BOOK_KINDS,
   type BookKind,
