@@ -12,6 +12,7 @@ import { colors, fonts } from "@/theme/theme";
 import { AccountInitial } from "./AccountInitial";
 import { authClient } from "./authClient";
 import { menuStyles } from "./menuStyles";
+import { signOutOfGoogle } from "./nativeSignIn";
 import { SoundMenuRow } from "./SoundMenuRow";
 
 /**
@@ -51,6 +52,7 @@ export function AccountMenu({
         // open sign-in and drop the hub from the back stack.
         queryClient.clear();
         onClose();
+        await signOutOfGoogle();
       }
     } catch {
       // Offline: still signed in, and the menu says so.

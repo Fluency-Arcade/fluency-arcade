@@ -9,7 +9,8 @@
     "userInterfaceStyle": "dark",
     "backgroundColor": "#2a2440",
     "ios": {
-      "bundleIdentifier": "com.fluencyarcade.app"
+      "bundleIdentifier": "com.fluencyarcade.app",
+      "usesAppleSignIn": true
     },
     "android": {
       "package": "com.fluencyarcade.app",
@@ -34,6 +35,7 @@
       ],
       "expo-secure-store",
       "expo-web-browser",
+      "expo-apple-authentication",
       [
         "expo-audio",
         {
@@ -41,7 +43,8 @@
           "recordAudioAndroid": false,
           "enableBackgroundPlayback": false
         }
-      ]
+      ],
+      "@react-native-google-signin/google-signin"
     ],
     "experiments": {
       "typedRoutes": true,

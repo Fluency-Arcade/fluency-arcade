@@ -4,7 +4,7 @@ import { createAuthClient } from "better-auth/react";
 import * as SecureStore from "expo-secure-store";
 
 /** An env value Expo set at build time, or `fallback` when it didn't. */
-function envText(value: unknown, fallback: string): string {
+export function envText(value: unknown, fallback: string): string {
   return typeof value === "string" && value !== "" ? value : fallback;
 }
 
