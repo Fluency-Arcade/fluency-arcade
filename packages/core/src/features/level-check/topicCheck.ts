@@ -50,6 +50,7 @@ export function dealTopicBand(
     oncePerText(topicWords(deck.pack, topic)),
     top,
     LEVEL_CHECK.realTiles,
+    (w) => w.tier,
   );
 
   return dealTiles(

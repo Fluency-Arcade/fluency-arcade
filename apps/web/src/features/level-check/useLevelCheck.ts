@@ -82,7 +82,7 @@ export function useLevelCheck(
 
     setDifficulty(difficulty);
 
-    if (offeredTopics(deck.pack).length > 0) {
+    if (offeredTopics(deck.pack, "words").length > 0) {
       dispatch({ type: "topics" });
     } else {
       leave([]);

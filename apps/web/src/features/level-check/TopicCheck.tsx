@@ -47,7 +47,7 @@ export function TopicCheck({
     case "pick":
       return (
         <TopicsStep
-          offered={offeredTopics(pack)}
+          offered={offeredTopics(pack, "words")}
           picked={state.picked}
           busy={busy}
           onPick={(topic) => dispatch({ type: "pick", topic })}
