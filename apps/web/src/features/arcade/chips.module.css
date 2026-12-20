@@ -6,6 +6,7 @@
  */
 
 .chips {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: calc(10px * var(--s));
@@ -82,6 +83,27 @@
   background-position: calc(-48 * var(--ip)) 0;
 }
 
+/*
+ * A spoken game's headphones mark just past the row's end (#1036): two art
+ * pixels a pixel, like the chips' icons, light on a small ink tag, like the
+ * keys', so it reads over any part of the scene. It hangs outside the row,
+ * so the chips and START sit where they do in every other game.
+ */
+.spoken {
+  --ip: calc(2px * var(--s));
+
+  position: absolute;
+  inset-block: 0;
+  left: 100%;
+  box-sizing: content-box;
+  width: calc(12 * var(--ip));
+  height: calc(10 * var(--ip));
+  padding: calc(3 * var(--ip));
+  margin: auto 0 auto calc(10px * var(--s));
+  color: var(--board);
+  background: var(--ink);
+}
+
 .value {
   display: flex;
   flex-direction: column;
@@ -143,7 +165,8 @@
     width: 44px;
   }
 
-  .icon {
+  .icon,
+  .spoken {
     --ip: 1.5px;
   }
 
@@ -154,6 +177,21 @@
   .dots b {
     width: 4px;
     height: 4px;
+  }
+}
+
+/* The smallest phones: no room past the row's end, so a spoken game's mark joins the row, with closer chips and a slimmer tag (#1036). */
+@media (width < 360px) {
+  .chips {
+    gap: 4px;
+  }
+
+  .spoken {
+    position: static;
+    flex: none;
+    align-self: center;
+    padding: var(--ip);
+    margin: 0;
   }
 }
 

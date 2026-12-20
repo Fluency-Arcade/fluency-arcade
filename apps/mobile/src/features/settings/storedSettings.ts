@@ -111,6 +111,8 @@ export function parseSettings(stored: StoredStrings): StoredSettings {
       new: exerciseOf(stored.studyExercise.new),
       trouble: exerciseOf(stored.studyExercise.trouble),
       learning: exerciseOf(stored.studyExercise.learning),
+      justMet: exerciseOf(stored.studyExercise.justMet),
+      solid: exerciseOf(stored.studyExercise.solid),
       scene: exerciseOf(stored.studyExercise.scene),
       missed: exerciseOf(stored.studyExercise.missed),
     },

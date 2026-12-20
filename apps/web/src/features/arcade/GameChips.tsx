@@ -45,6 +45,7 @@ export function RaceChips({ pack, signedIn }: ChipsProps) {
 
   return (
     <ReadyChips
+      game="typing-race"
       difficulty={difficulty.chip}
       settings={shown([text, wordsFrom, topic])}
       howTo={
@@ -81,6 +82,7 @@ export function DanceChips({ pack, signedIn }: ChipsProps) {
 
   return (
     <ReadyChips
+      game="listening"
       difficulty={difficulty.chip}
       settings={shown([
         hasListeningSentences(pack) ? text : null,
@@ -108,6 +110,7 @@ export function TicketChips({ pack, signedIn }: ChipsProps) {
 
   return (
     <ReadyChips
+      game="numbers"
       difficulty={difficulty.chip}
       settings={[answerBy]}
       howTo={
@@ -132,6 +135,7 @@ export function WordbiesChips({ pack, signedIn }: ChipsProps) {
 
   return (
     <ReadyChips
+      game="wordbies"
       difficulty={difficulty.chip}
       settings={shown([direction, answerBy, wordsFrom, topic])}
       howTo={<WordbiesHowTo pack={pack} signedIn={signedIn} />}
