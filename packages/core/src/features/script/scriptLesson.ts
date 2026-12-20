@@ -19,7 +19,8 @@ export function scriptGroups(
  * What is wrong with a pack's script lesson letters, for `pnpm check:packs`:
  * a letter or a sound listed twice (the drill's answers would repeat), a
  * group that isn't the one before or the next (groups run 1, 2, 3… in chart
- * order), or a first group with too few letters to make four answers.
+ * order), a group with more letters than its drill has rounds, or a first
+ * group with too few letters to make four answers.
  */
 export function scriptProblems(letters: readonly ScriptLetter[]): string[] {
   const problems: string[] = [];
@@ -49,7 +50,17 @@ export function scriptProblems(letters: readonly ScriptLetter[]): string[] {
     group = l.group;
   }
 
-  const first = scriptGroups(letters).at(0)?.length ?? 0;
+  const groups = scriptGroups(letters);
+
+  groups.forEach((g, i) => {
+    if (g.length > SCRIPT_LESSON.drillRounds) {
+      problems.push(
+        `script.json: group ${String(i + 1)} has ${String(g.length)} letters, at most ${String(SCRIPT_LESSON.drillRounds)} fit its drill`,
+      );
+    }
+  });
+
+  const first = groups.at(0)?.length ?? 0;
 
   if (first < SCRIPT_LESSON.answers) {
     problems.push(
@@ -67,10 +78,11 @@ export interface DrillRound {
 }
 
 /**
- * Group `group`'s drill (0-based): `SCRIPT_LESSON.drillRounds` rounds, each
- * of its letters once in a shuffled order and then others of it, never the
- * same letter twice running. Each round's wrong answers are other sounds from
- * this group and the earlier ones. The same seed deals the same rounds.
+ * Group `group`'s drill (0-based): `SCRIPT_LESSON.drillRounds` rounds, its
+ * letters in shuffled passes, so each is asked at least once and none twice
+ * running (but in a group of one). Each round's wrong answers are other
+ * sounds from this group and the earlier ones. The same seed deals the same
+ * rounds.
  */
 export function drillRounds(
   groups: readonly ScriptLetter[][],
@@ -79,16 +91,22 @@ export function drillRounds(
 ): DrillRound[] {
   const random = seededRandom(seed);
   const letters = groups.at(group) ?? [];
-  const once = shuffle(letters, random);
-  const extra = SCRIPT_LESSON.drillRounds - once.length;
-  // The repeats leave out the last letter asked once, so none follows itself.
-  const again = shuffle(
-    letters.filter((l) => l !== once.at(-1)),
-    random,
-  ).slice(0, extra);
+  const asked: ScriptLetter[] = [];
+
+  while (letters.length > 0 && asked.length < SCRIPT_LESSON.drillRounds) {
+    const pass = shuffle(letters, random);
+
+    // A pass that would open on the letter just asked starts one later.
+    if (letters.length > 1 && pass[0] === asked.at(-1)) {
+      pass.push(...pass.splice(0, 1));
+    }
+
+    asked.push(...pass);
+  }
+
   const known = groups.slice(0, group + 1).flat();
 
-  return [...once, ...again].map((letter) => {
+  return asked.slice(0, SCRIPT_LESSON.drillRounds).map((letter) => {
     const wrong = shuffle(
       known.filter((l) => l.sound !== letter.sound),
       random,

@@ -124,6 +124,14 @@ describe("scriptProblems", () => {
     );
   });
 
+  it("names a group too big for its drill to ask every letter", () => {
+    const nine = "abcdefghi".split("").map((l) => letter(l, l, 1));
+
+    assert.deepEqual(scriptProblems(nine), [
+      "script.json: group 1 has 9 letters, at most 8 fit its drill",
+    ]);
+  });
+
   it("needs four sounds in the first group, so its drill has four answers", () => {
     assert.deepEqual(scriptProblems(firstGroup.slice(0, 3)), [
       "script.json: group 1 has 3 letters, at least 4 needed",
@@ -175,6 +183,33 @@ describe("drillRounds", () => {
       assert.equal(new Set(round.options).size, 4);
     }
   });
+
+  // Other scripts' charts won't split evenly: a last group of 1 (46 hiragana in fives), or groups up to the drill's length.
+  for (const size of [1, 2, 3, 4, 8]) {
+    it(`deals 8 rounds to a group of ${String(size)}, each letter at least once, one twice running only when it is alone`, () => {
+      const letter = (n: number, group: number) => ({
+        letter: `L${String(group)}-${String(n)}`,
+        sound: `s${String(group)}-${String(n)}`,
+        say: "x",
+        group,
+      });
+      const odd = [
+        [1, 2, 3, 4, 5].map((n) => letter(n, 1)),
+        Array.from({ length: size }, (_, n) => letter(n, 2)),
+      ];
+
+      for (const seed of seeds) {
+        const asked = drillRounds(odd, 1, seed).map((r) => r.letter.letter);
+
+        assert.equal(asked.length, 8, seed);
+        assert.equal(new Set(asked).size, size, seed);
+
+        if (size > 1) {
+          asked.forEach((l, i) => assert.notEqual(l, asked[i - 1], seed));
+        }
+      }
+    });
+  }
 
   it("deals the same rounds from the same seed", () => {
     assert.deepEqual(drillRounds(groups, 4, "x"), drillRounds(groups, 4, "x"));
