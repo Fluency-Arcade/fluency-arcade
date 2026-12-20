@@ -17,6 +17,7 @@ import {
 } from "../../../packs/index.ts";
 import type { MinigameOptions } from "../../types.ts";
 import { fullSentence } from "../sentence-building/sentenceBuildingRounds.ts";
+import { offeredGrammar } from "../shared/grammarGaps.ts";
 import {
   buildListeningRound,
   buildListeningSentenceRound,
@@ -208,6 +209,21 @@ describe("startListeningDraw for SENTENCES", () => {
     const first = Array.from({ length: 6 }, () => draw.next().itemId);
 
     assert.ok(due.every((id) => first.includes(id)));
+  });
+
+  it("deals only a grammar point's sentences with one (#1005), its tier aside", () => {
+    for (const point of offeredGrammar(pack)) {
+      const draw = startListeningDraw(pack, {
+        ...sentences,
+        grammar: point.id,
+      });
+      const dealt = Array.from({ length: 10 }, () => draw.next());
+
+      assert.ok(
+        dealt.every((r) => r.itemId === point.id),
+        point.id,
+      );
+    }
   });
 
   it("deals words when the difficulty has no gap sentences", () => {

@@ -45,7 +45,7 @@ export function WordbiesScreen() {
   const { user, bests } = useScreenAccount();
   const wordsFrom = useWordsFrom("wordbies", shell.meta.id, pack, user != null);
   const answerBy = useAnswerBy("wordbies", "words").value;
-  const { played: topic, set: setTopic } = useTopic("wordbies", pack, "words");
+  const { topic, set: setTopic } = useTopic("wordbies", pack, "words");
   const asked = useSearchParams().get("topic");
 
   // The param then leaves the address, so a reload or a shared link doesn't

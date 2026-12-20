@@ -26,7 +26,7 @@ import {
   choiceRound,
 } from "../multiple-choice/multipleChoiceRounds.ts";
 import { fullSentence } from "../sentence-building/sentenceBuildingRounds.ts";
-import { drawGaps } from "../shared/topicWords.ts";
+import { sentencePool } from "../shared/grammarGaps.ts";
 import { drawWords } from "../shared/wordMix.ts";
 
 /**
@@ -173,10 +173,10 @@ export const hasListeningSentences = (pack: LanguagePack): boolean =>
   new Set(askableGaps(pack).map((g) => g.translation)).size >=
   RULES.choiceOptions;
 
-/** The gap sentences SENTENCES deals at the difficulty, only the topic's with one (#1004): none with WORDS, or when the pack has too few. */
+/** The gap sentences SENTENCES deals at the difficulty, only the topic's with one (#1004) or the grammar point's (#1005): none with WORDS, or when the pack has too few. */
 const sentencesOf = (pack: LanguagePack, opts: MinigameOptions) =>
   opts.text === "sentences" && hasListeningSentences(pack)
-    ? drawGaps(pack, opts.difficulty, opts.topic)
+    ? sentencePool(pack, opts.difficulty, opts.topic, opts.grammar)
     : [];
 
 /**

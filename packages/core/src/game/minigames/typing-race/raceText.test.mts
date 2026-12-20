@@ -16,6 +16,7 @@ import {
   loadPack,
 } from "../../../packs/index.ts";
 import { GAP_MARKER } from "../../../packs/types.ts";
+import { offeredGrammar } from "../shared/grammarGaps.ts";
 import { offeredTopics, topicGaps } from "../shared/topicWords.ts";
 import { dealAhead, racePool, startRaceDraw, wordPiece } from "./raceText.ts";
 
@@ -108,6 +109,31 @@ describe("the SENTENCES text", () => {
           pool.every((piece) => ids.has(piece.promptId)),
           topic,
         );
+      }
+    }
+  });
+
+  it("deals only a grammar point's sentences with one (#1005), at every difficulty", () => {
+    for (const pack of sentencePacks) {
+      assert.ok(offeredGrammar(pack).length > 0, pack.meta.id);
+
+      for (const point of offeredGrammar(pack)) {
+        for (const difficulty of ["easy", "normal", "hard"] as const) {
+          const pool = racePool(
+            pack,
+            "sentences",
+            difficulty,
+            undefined,
+            "food",
+            point.id,
+          );
+
+          assert.ok(pool.length >= 5, point.id);
+          assert.ok(
+            pool.every((piece) => piece.itemId === point.id),
+            point.id,
+          );
+        }
       }
     }
   });

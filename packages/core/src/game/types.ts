@@ -172,6 +172,8 @@ export interface MinigameOptions {
   mix?: WordMixChoice;
   /** The word games' TOPIC (#593): only its words are drawn; left out, ALL. */
   topic?: Topic;
+  /** Avalanche run's and Dance-off's grammar point under SENTENCES (#1005), a grammar item's id: only the gap sentences testing it are dealt, over `topic`; left out, ALL. */
+  grammar?: string;
 }
 
 /** How an arcade game is answered: TYPE, PICK or BUILD. */

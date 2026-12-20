@@ -32,7 +32,7 @@ import {
   fullSentence,
   isBuildable,
 } from "../sentence-building/sentenceBuildingRounds.ts";
-import { drawGaps } from "../shared/topicWords.ts";
+import { sentencePool } from "../shared/grammarGaps.ts";
 import { drawWords } from "../shared/wordMix.ts";
 import { closeSentenceChoices } from "./closeSentences.ts";
 import {
@@ -180,7 +180,8 @@ export const sampleTypedListeningRound = (pack: LanguagePack): Round =>
 
 /**
  * What Dance-off deals for these settings (#839): with SENTENCES the
- * difficulty's gap sentences, only the topic's with one (#1004), and only
+ * difficulty's gap sentences, only the topic's or grammar point's with one
+ * (#1004, #1005), and only
  * those short enough to build with BUILD (all of them when none are); none
  * when the pack has too few; and the time
  * each answer plays at (#858). A sentence picked from four reads four
@@ -188,11 +189,11 @@ export const sampleTypedListeningRound = (pack: LanguagePack): Round =>
  */
 function dealOf(
   pack: LanguagePack,
-  { text, answerBy, difficulty, topic }: MinigameOptions,
+  { text, answerBy, difficulty, topic, grammar }: MinigameOptions,
 ): { sentences: GapPrompt[]; fuse: DanceFuse } {
   const sentences =
     text === "sentences" && hasListeningSentences(pack)
-      ? drawGaps(pack, difficulty, topic)
+      ? sentencePool(pack, difficulty, topic, grammar)
       : [];
   const buildable = sentences.filter(isBuildable);
 

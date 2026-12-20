@@ -45,6 +45,8 @@ export type GameSetting = SettingRow & {
   icon: ChipIcon;
   /** Picked from a native menu, not a row of values: TOPIC's ten don't fit one row (#593). */
   menu?: true;
+  /** A menu's options in named groups, by id (TOPIC's topics and grammar points under SENTENCES, #1005); options in none come first. */
+  groups?: readonly { label: string; ids: readonly string[] }[];
 };
 
 /** A game's own difficulty (#823), its chip, and the value its HOW TO PLAY shows. */
@@ -196,8 +198,10 @@ export function useAnswerInSetting(
 
 /**
  * A word game's TOPIC (#593): ALL, then each topic the pack offers for this
- * text (#1004). None (null) in a pack with no tags yet. With a text that
- * has none, the row stays in place, greyed at ALL.
+ * text (#1004), and with SENTENCES each grammar point it offers (#1005),
+ * the two kinds in their own groups of the menu. None (null) in a pack
+ * with nothing to offer. With a text that has none, the row stays in
+ * place, greyed at ALL. Each text keeps its own choice (`useTopic`).
  */
 export function useTopicSetting(
   game: WordMixGame,
@@ -205,10 +209,27 @@ export function useTopicSetting(
   text: RaceText,
 ): GameSetting | null {
   const t = useTranslations();
-  const { offered, played, set } = useTopic(game, pack, text);
-  const values = ["all", ...offered[text]] as const;
+  const { offered, value, set } = useTopic(game, pack, text);
+  const topics = offered[text];
+  const points = text === "sentences" ? offered.grammar : [];
+  const names = new Map<string, string>([
+    ["all", t("topics.all")],
+    ...topics.map((v) => [v, t(`topics.names.${v}`)] as const),
+    ...points.map(
+      (p) => [p.id, `${p.target} ${p.base.toUpperCase()}`] as const,
+    ),
+  ]);
+  const values = [...names.keys()];
+  const groups = [
+    { label: t("topics.groups.topics"), ids: topics },
+    { label: t("topics.groups.grammar"), ids: points.map((p) => p.id) },
+  ].filter((g) => g.ids.length > 0);
 
-  if (offered.words.length === 0 && offered.sentences.length === 0) {
+  if (
+    offered.words.length === 0 &&
+    offered.sentences.length === 0 &&
+    offered.grammar.length === 0
+  ) {
     return null;
   }
 
@@ -216,12 +237,13 @@ export function useTopicSetting(
     label: t("topics.label"),
     icon: "tag",
     menu: true,
+    ...(points.length > 0 ? { groups } : {}),
     ...settingRow({
       values,
-      open: offered[text].length > 0 ? values : [],
-      value: played ?? "all",
+      open: values.length > 1 ? values : [],
+      value,
       set,
-      name: (v) => (v === "all" ? t("topics.all") : t(`topics.names.${v}`)),
+      name: (v) => names.get(v) ?? v,
     }),
   };
 }
