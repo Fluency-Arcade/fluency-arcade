@@ -20,8 +20,14 @@
       },
       "predictiveBackGestureEnabled": false
     },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
     "updates": {
-      "enabled": false
+      "url": "https://u.expo.dev/4e2f0989-0cad-42cb-bf6b-930a98f6ed3b",
+      "requestHeaders": {
+        "expo-channel-name": "production"
+      }
     },
     "plugins": [
       "expo-router",
@@ -55,6 +61,12 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "4e2f0989-0cad-42cb-bf6b-930a98f6ed3b"
+      }
+    },
+    "owner": "malton108"
   }
 }
