@@ -5,12 +5,12 @@ import type {
   ScriptLetter,
 } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
-import { type CSSProperties, useState } from "react";
+import { type CSSProperties, useRef, useState } from "react";
 
 import { SpeakerIcon } from "../../components/icons/SpeakerIcon";
 import { Button } from "../../components/ui/Button";
+import { useFocusIfLost } from "./useFocusIfLost";
 
-import l from "../level-check/level.module.css";
 import s from "./script.module.css";
 
 /**
@@ -34,11 +34,14 @@ export function MeetStep({
 }) {
   const t = useTranslations();
 
+  const practise = useRef<HTMLButtonElement>(null);
   const [picked, setPicked] = useState(letters.at(0)?.letter);
+
+  useFocusIfLost(practise);
 
   return (
     <>
-      <h2 className={l.heading}>{t("script.meet", { n: letters.length })}</h2>
+      <h2 className={s.heading}>{t("script.meet", { n: letters.length })}</h2>
       <div
         role="group"
         aria-label={t("script.meetLabel")}
@@ -71,7 +74,12 @@ export function MeetStep({
           </Button>
         ))}
       </div>
-      <Button variant="primary" className={s.practise} onClick={onPractise}>
+      <Button
+        ref={practise}
+        variant="primary"
+        className={s.practise}
+        onClick={onPractise}
+      >
         {t("script.practise")}
       </Button>
     </>

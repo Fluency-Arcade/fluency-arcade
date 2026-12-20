@@ -169,7 +169,6 @@ export const en = {
   /** The script lesson at `/read` (#995, round 71 option D), opened by NOT YET on the level check. */
   script: {
     pageTitle: "Learn to read",
-    loading: "Loading the lesson",
     group: "GROUP {n} OF {of}",
     groupShort: "{n}/{of}",
     skip: "SKIP",

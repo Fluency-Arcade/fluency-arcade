@@ -1,8 +1,23 @@
 /* The script lesson (#995, round 71 option D: letter tiles 96px, drilled letter 128px, tile gap 16px). */
 
+/* The lesson under the bar, centred as on every board (phone too, unlike the level check). */
 .main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: calc(20px * var(--s));
+  align-items: center;
+  justify-content: center;
   width: 100%;
   container: lesson / inline-size;
+}
+
+.heading {
+  margin: 0;
+  font-size: calc(18px * var(--s));
+  font-weight: 700;
+  color: var(--board);
+  letter-spacing: 3px;
 }
 
 /* SKIP and PLAY are links that look like the level check's buttons: their text centred the same way. */
@@ -256,6 +271,16 @@
   gap: calc(14px * var(--s));
   align-items: center;
   justify-content: center;
+}
+
+@media (width < 720px) {
+  .main {
+    gap: 14px;
+  }
+
+  .heading {
+    font-size: 15px;
+  }
 }
 
 @container lesson (width < 600px) {

@@ -7,9 +7,11 @@ import type {
 } from "@fluency-arcade/core/packs/types";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { useRef } from "react";
 
 import { Button, buttonClass } from "../../components/ui/Button";
 import { ChartStrip } from "./ChartStrip";
+import { useFocusIfLost } from "./useFocusIfLost";
 
 import l from "../level-check/level.module.css";
 import s from "./script.module.css";
@@ -31,6 +33,10 @@ export function DoneStep({
   onAgain: () => void;
 }) {
   const t = useTranslations();
+
+  const play = useRef<HTMLAnchorElement>(null);
+
+  useFocusIfLost(play);
 
   return (
     <>

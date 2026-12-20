@@ -49,7 +49,7 @@ export function ScriptLesson({
           of={groups.length}
           leave={leave}
         />
-        <main className={`${l.main} ${s.main}`}>
+        <main className={s.main}>
           {state.step !== "done" && (
             <ChartStrip letters={letters} state={state} language={language} />
           )}
