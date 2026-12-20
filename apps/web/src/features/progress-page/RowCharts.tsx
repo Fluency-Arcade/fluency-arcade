@@ -1,6 +1,7 @@
 import {
   type BuiltPlot,
   rightPlot,
+  slowPlot,
   solidPlot,
   speedPlot,
   trendPlot,
@@ -11,24 +12,34 @@ import type {
 } from "@fluency-arcade/core/features/progress-page/progressSeries";
 import { getLocale, getTranslations } from "next-intl/server";
 
-import { Bars } from "./TrendCard";
+import { Bars } from "./Bars";
+import { pointText } from "./figureText";
+import { WeekSquares } from "./WeekSquares";
 
 import b from "./breakdown.module.css";
-import p from "./progress.module.css";
+import c from "./charts.module.css";
 
-/** One of an opened row's charts: its name and first → last value, the plot (or the first week's line), then its caption and what it means. */
+/** An opened row's charts, in order, each with the plot it draws. */
+const CHARTS = [
+  { kind: "solid", build: solidPlot },
+  { kind: "right", build: rightPlot },
+  { kind: "speed", build: speedPlot },
+  { kind: "slow", build: slowPlot },
+] as const;
+
+/** One chart: its name and first → last value, the bars with the newest one's value on it and the first and last dates; the first week's squares in their place. */
 async function MiniChart({
   name,
+  kind,
   plot,
-  speed = false,
-  caption,
-  meaning,
+  newest,
+  series,
 }: {
   name: string;
+  kind: (typeof CHARTS)[number]["kind"];
   plot: BuiltPlot | "firstWeek";
-  speed?: boolean;
-  caption: string;
-  meaning: string;
+  newest: string | null;
+  series: ProgressSeries;
 }) {
   const t = await getTranslations();
 
@@ -46,29 +57,30 @@ async function MiniChart({
         )}
       </span>
       {plot === "firstWeek" ? (
-        <p className={b.miniFirstWeek}>
-          {t("progressPage.breakdown.firstWeek")}
-        </p>
+        <WeekSquares series={series} className={b.miniWeek} />
       ) : (
-        <div
-          className={`${p.plot} ${speed ? p.plotTwoAxes : ""} ${b.miniPlot}`}
-        >
-          <Bars plot={plot} speed={speed} />
-        </div>
+        <>
+          <Bars
+            heights={plot.heights}
+            kind={kind}
+            newest={newest}
+            aria={plot.aria}
+            className={b.miniBars}
+          />
+          <span className={c.dates} aria-hidden="true">
+            <span>{plot.xStart}</span>
+            <span>{plot.xEnd}</span>
+          </span>
+        </>
       )}
-      <figcaption className={`${p.caption} ${b.miniCaption}`}>
-        <span>{caption}</span>
-        <span className={p.meaning}>{meaning}</span>
-      </figcaption>
     </figure>
   );
 }
 
 /**
- * An opened row's three charts (board Pg53DTable): SOLID ITEMS, RIGHT
- * ANSWERS and SPEED with its too slow squares, each over the page's window
- * for the row alone, captioned with what it shows and what it means.
- * `where` names the row in the captions ("in Word Strike").
+ * An opened row's four charts (round 73, option B): SOLID, RIGHT, SPEED
+ * and TOO SLOW over the page's window for the row alone. `where` names the
+ * row in their aria labels ("in Word Strike").
  */
 export async function RowCharts({
   window,
@@ -81,34 +93,38 @@ export async function RowCharts({
 }) {
   const t = await getTranslations();
   const lang = await getLocale();
-  const per = t(`progressPage.per.${window}`);
-  const named = t("progressPage.breakdown.per", { where, per });
-  const plot = (build: Parameters<typeof trendPlot>[3]) =>
-    trendPlot(window, series, named, build, t, lang);
+  const named = t("progressPage.breakdown.per", {
+    where,
+    per: t(`progressPage.per.${window}`),
+  });
+  const names = {
+    solid: t("progressPage.names.solid"),
+    right: t("progressPage.names.right"),
+    speed: t("progressPage.speed.name"),
+    slow: t("progressPage.names.tooSlow"),
+  };
+  const last = series.points.at(-1);
+  const newest = last ? pointText(t, last) : null;
+  // A point without play has no bar to label.
+  const shown = {
+    solid: true,
+    right: last?.right != null,
+    speed: last?.speedMs != null,
+    slow: last?.tooSlow != null,
+  };
 
   return (
     <div className={b.charts}>
-      <MiniChart
-        name={t("progressPage.solid.name")}
-        plot={plot(solidPlot)}
-        caption={t("progressPage.breakdown.solidCaption", { where, per })}
-        meaning={t("progressPage.solid.meaning")}
-      />
-      <MiniChart
-        name={t("progressPage.right.name")}
-        plot={plot(rightPlot)}
-        caption={`${t("progressPage.breakdown.rightCaption", { where, per })} ${t(`progressPage.right.gaps.${window}`)}`}
-        meaning={t("progressPage.right.meaning", {
-          typingRace: t("modes.typing-race"),
-        })}
-      />
-      <MiniChart
-        name={t("progressPage.speed.name")}
-        plot={plot(speedPlot)}
-        speed
-        caption={t("progressPage.breakdown.speedCaption", { where, per })}
-        meaning={t("progressPage.speed.meaning")}
-      />
+      {CHARTS.map(({ kind, build }) => (
+        <MiniChart
+          key={kind}
+          name={names[kind]}
+          kind={kind}
+          plot={trendPlot(window, series, named, build, t, lang)}
+          newest={newest && shown[kind] ? newest[kind] : null}
+          series={series}
+        />
+      ))}
     </div>
   );
 }

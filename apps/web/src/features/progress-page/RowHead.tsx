@@ -1,129 +1,64 @@
 import type { BreakdownRow } from "@fluency-arcade/core/features/progress-page/breakdown";
-import {
-  points,
-  seconds,
-} from "@fluency-arcade/core/features/progress-page/chartPlots";
+import { points } from "@fluency-arcade/core/features/progress-page/chartPlots";
 import {
   barHeights,
   roundUp,
 } from "@fluency-arcade/core/features/progress-page/chartScale";
+import { slowPips } from "@fluency-arcade/core/features/progress-page/ring";
 import { getTranslations } from "next-intl/server";
+import type { ReactNode } from "react";
 
 import { chevron } from "../wordbook/WordbookIcons";
+import { Chip } from "./Chip";
+import { percentText, secondsText } from "./figureText";
+import { Ring } from "./Ring";
 
 import b from "./breakdown.module.css";
 import p from "./progress.module.css";
 
-/** A change this week, green up and red down; the dash when there is none yet. */
-async function WeekChange({ n }: { n: number | null }) {
+/** A change this week, read out in words; nothing in the row's first week. */
+async function WeekChip({ n, first }: { n: number | null; first: boolean }) {
   const t = await getTranslations();
 
-  if (n === null) {
-    return (
-      <span className={b.noChange}>{t("progressPage.breakdown.noChange")}</span>
-    );
+  if (first) {
+    return null;
   }
 
-  const text = t("progressPage.breakdown.change", { n });
-
   return (
-    <span
-      className={n > 0 ? p.change : n < 0 ? p.changeDown : b.noChange}
-      aria-label={t("progressPage.breakdown.changeAria", { change: text })}
-    >
-      {text}
-    </span>
+    <Chip
+      n={n}
+      unit={(abs) => t("progressPage.count", { n: abs })}
+      aria={
+        n === null
+          ? null
+          : t("progressPage.breakdown.changeAria", {
+              change: t("progressPage.breakdown.change", { n }),
+            })
+      }
+    />
   );
 }
 
-/** SOLID now with this week's change; on a topic row (`words` not null), out of all its words, with the share in whole percent. */
-async function SolidCell({
-  name,
-  solid,
-  words,
-  change,
-}: {
-  name: string;
-  solid: number;
-  words: number | null;
-  change: number | null;
-}) {
-  const t = await getTranslations();
-  // An offered topic has at least TOPIC_MIN_WORDS words, so never 0.
-  const values =
-    words === null
-      ? null
-      : { solid, words, share: Math.round((100 * solid) / words) };
-
+/** A label and its figures on one line; a flat block for the figures while loading. */
+function Line({ label, children }: { label: string; children?: ReactNode }) {
   return (
-    <span className={b.solid}>
-      <span className={b.cellLabel}>
-        {t("progressPage.breakdown.solidHead")}
-      </span>
-      <span className={b.figure}>
-        {values === null ? (
-          <span className={b.value}>
-            {t("progressPage.count", { n: solid })}
-          </span>
-        ) : (
-          <span
-            className={b.value}
-            aria-label={t("progressPage.breakdown.topicSolidAria", {
-              ...values,
-              name: name.toLowerCase(),
-            })}
-          >
-            {t("progressPage.breakdown.topicSolid", values)}
-          </span>
-        )}
-        <WeekChange n={change} />
+    <span className={b.line}>
+      <span className={b.label}>{label}</span>
+      <span className={b.figures}>
+        {children ?? <span className={`${p.block} ${b.lineBlock}`} />}
       </span>
     </span>
   );
 }
 
-/**
- * A figure cell while loading: the loaded cell's own label and figure line,
- * the value a flat block in the value's type and the change (or share too
- * slow) beside it unseen, so the row is as tall as the loaded one at every
- * width.
- */
-async function CellSkeleton({ cell }: { cell: "solid" | "right" | "speed" }) {
-  const t = await getTranslations();
-  const label = {
-    solid: t("progressPage.breakdown.solidHead"),
-    right: t("progressPage.breakdown.rightLabel"),
-    speed: t("progressPage.speed.name"),
-  }[cell];
-  const speed = cell === "speed";
-
-  return (
-    <span className={b[cell]}>
-      <span className={b.cellLabel}>{label}</span>
-      <span className={b.figure}>
-        <span
-          className={`${b.value} ${p.block} ${speed ? b.speedBlock : b.cellBlock}`}
-        >
-          &nbsp;
-        </span>
-        <span className={`${speed ? b.slow : b.noChange} ${b.unseen}`}>
-          {speed
-            ? t("progressPage.breakdown.slow", { n: 0 })
-            : t("progressPage.breakdown.noChange")}
-        </span>
-      </span>
-    </span>
-  );
-}
-
-/** The row's small chart: SOLID items at each point of the window, dashed in its first week. */
+/** The row's small chart: SOLID items at each point of the window; a dashed line in its first week or never played. */
 function Spark({ row }: { row: BreakdownRow | null }) {
-  if (!row?.series) {
-    return <span className={row ? b.sparkNone : `${b.spark} ${p.block}`} />;
+  if (!row) {
+    return <span className={`${b.sparkBlock} ${p.block}`} />;
   }
 
-  if (row.series.firstWeek) {
-    return <span className={b.sparkFirstWeek} />;
+  if (!row.series || row.series.firstWeek) {
+    return <span className={b.sparkNone} />;
   }
 
   const values = row.series.points.map((pt) => pt.solid);
@@ -144,11 +79,89 @@ function Spark({ row }: { row: BreakdownRow | null }) {
   );
 }
 
+/** RIGHT's change this week, SOLID now with its change and SPEED with its too-slow pips and share; flat blocks while loading (`row` null). */
+async function Lines({
+  name,
+  row,
+}: {
+  name: string;
+  row: BreakdownRow | null;
+}) {
+  const t = await getTranslations();
+  const series = row?.series ?? null;
+  const week = row?.week ?? null;
+  const first = series?.firstWeek ?? false;
+  const slow = points(series?.window.tooSlow ?? null);
+  // In whole points, as the share right reads.
+  const rightChange =
+    week?.right == null || week.before === null
+      ? null
+      : Math.round(100 * week.right) - Math.round(100 * week.before);
+  const words = row?.words ?? null;
+
+  return (
+    <span className={b.lines}>
+      <Line label={t("progressPage.names.right")}>
+        {series && <WeekChip n={rightChange} first={first} />}
+      </Line>
+      <Line label={t("progressPage.names.solid")}>
+        {series && (
+          <>
+            <span
+              className={b.value}
+              aria-label={
+                words === null
+                  ? undefined
+                  : t("progressPage.breakdown.topicSolidAria", {
+                      solid: series.solid,
+                      words,
+                      share: Math.round((100 * series.solid) / words),
+                      name: name.toLowerCase(),
+                    })
+              }
+            >
+              {words === null
+                ? t("progressPage.count", { n: series.solid })
+                : t("progressPage.breakdown.topicSolid", {
+                    solid: series.solid,
+                    words,
+                  })}
+            </span>
+            <WeekChip n={week?.solidChange ?? null} first={first} />
+          </>
+        )}
+      </Line>
+      <Line label={t("progressPage.speed.name")}>
+        {series && (
+          <>
+            <span className={b.value}>
+              {secondsText(t, series.window.speedMs)}
+            </span>
+            <span className={b.pips} aria-hidden="true">
+              {[1, 2, 3, 4, 5].map((k) => (
+                <span
+                  key={k}
+                  className={k <= slowPips(slow ?? 0) ? b.pipOn : b.pip}
+                />
+              ))}
+            </span>
+            <span className={b.slow}>
+              {percentText(t, series.window.tooSlow)}
+            </span>
+          </>
+        )}
+      </Line>
+    </span>
+  );
+}
+
 /**
- * One row's line (board Pg53DTable): its name, SOLID now with this week's
- * change, RIGHT over the window with this week's change, SPEED with the
- * share too slow, and its small chart. While loading (`row` null) the
- * numbers and chart are flat blocks; a row never played reads NOT PLAYED YET.
+ * One row's card (round 73, option B): its name and the chevron, a RIGHT
+ * ring with the share in it beside RIGHT's change this week, SOLID now
+ * (a topic row's out of its words) with its change this week and SPEED
+ * with five too-slow pips and the share, then the small SOLID chart. While
+ * loading (`row` null) the figures are flat blocks and the ring a track; a
+ * row never played has an empty dashed ring and NOT PLAYED YET.
  */
 export async function RowHead({
   name,
@@ -160,73 +173,43 @@ export async function RowHead({
 }) {
   const t = await getTranslations();
   const series = row?.series ?? null;
-  const week = row?.week ?? null;
   const right = points(series?.window.right ?? null);
-  const speed = seconds(series?.window.speedMs ?? null);
-  const slow = points(series?.window.tooSlow ?? null);
-  const none = t("progressPage.none");
-  // In whole points, as the share right reads.
-  const rightChange =
-    week?.right == null || week.before === null
-      ? null
-      : Math.round(100 * week.right) - Math.round(100 * week.before);
+  const unplayed = row !== null && series === null;
 
   return (
     <>
-      <span className={row && !series ? b.nameUnplayed : b.name}>{name}</span>
-      {!row && (
-        <>
-          <CellSkeleton cell="solid" />
-          <CellSkeleton cell="right" />
-          <CellSkeleton cell="speed" />
-        </>
-      )}
-      {row && !series && (
-        <span className={b.notPlayed}>
-          {t("progressPage.breakdown.notPlayed")}
-        </span>
-      )}
-      {series && (
-        <>
-          <SolidCell
-            name={name}
-            solid={series.solid}
-            words={row?.words ?? null}
-            change={week?.solidChange ?? null}
-          />
-          <span className={b.right}>
-            <span className={b.cellLabel}>
-              {t("progressPage.breakdown.rightLabel")}
+      <span className={b.nameLine}>
+        <span className={b.name}>{name}</span>
+        {!unplayed && chevron}
+      </span>
+      <span className={b.body}>
+        <Ring
+          size={72}
+          thick={0.14}
+          shares={[series?.window.right ?? null]}
+          label={
+            series &&
+            (right === null
+              ? t("progressPage.rings.none")
+              : t("progressPage.breakdown.rightAria", { n: right }))
+          }
+          className={b.ring}
+        >
+          {(series || unplayed) && (
+            <span className={b.ringFigure}>
+              {percentText(t, series?.window.right ?? null)}
             </span>
-            <span className={b.figure}>
-              <span className={b.value}>
-                {right === null
-                  ? none
-                  : t("progressPage.percent", { n: right })}
-              </span>
-              <WeekChange n={rightChange} />
-            </span>
+          )}
+        </Ring>
+        {unplayed ? (
+          <span className={b.notPlayed}>
+            {t("progressPage.breakdown.notPlayed")}
           </span>
-          <span className={b.speed}>
-            <span className={b.cellLabel}>{t("progressPage.speed.name")}</span>
-            <span className={b.figure}>
-              <span className={b.value}>
-                {speed === null
-                  ? none
-                  : t("progressPage.seconds", { n: speed })}
-              </span>
-              <span className={b.slow}>
-                {slow === null
-                  ? none
-                  : t("progressPage.breakdown.slow", { n: slow })}
-              </span>
-            </span>
-          </span>
-        </>
-      )}
+        ) : (
+          <Lines name={name} row={row} />
+        )}
+      </span>
       <Spark row={row} />
-      {/* The loaded row's chevron, so the name line is as tall. */}
-      {!row && chevron}
     </>
   );
 }

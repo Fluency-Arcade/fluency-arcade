@@ -1,0 +1,201 @@
+/*
+ * The Progress page's chart parts (round 73, option B): rings, lanes of
+ * bars, change chips and the first week's squares, shared by the figures,
+ * PACK COVERAGE and BREAKDOWN. Pixel rules: square edges, no motion.
+ */
+
+/* ---------- Rings ---------- */
+
+.ring {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+}
+
+.ring > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.track {
+  stroke: var(--track);
+}
+
+.arc {
+  stroke: var(--player);
+}
+
+.arcInner {
+  stroke: var(--ink);
+}
+
+/* The white gaps that cut a track into 40 segments. */
+.ticks {
+  stroke: #fff;
+}
+
+/* SPEED's ring: a dashed circle with no arc. */
+.dashed {
+  stroke: var(--ink);
+  stroke-width: 3px;
+  stroke-dasharray: 4 4;
+}
+
+.middle {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+}
+
+/* ---------- Bars ---------- */
+
+.bars {
+  display: flex;
+  gap: 2px;
+  align-items: flex-end;
+  border-bottom: 3px solid var(--ink);
+}
+
+.slot {
+  display: flex;
+  flex: 1 1 0;
+  align-items: flex-end;
+  min-width: 0;
+  height: 100%;
+}
+
+.bar,
+.barSpeed,
+.barSlow {
+  position: relative;
+  width: 100%;
+  background: var(--line);
+}
+
+.barSpeed {
+  background: #9a8fb0;
+}
+
+.barSlow {
+  background: var(--wrong-ink);
+}
+
+.now {
+  background: var(--player);
+}
+
+.barSlow.now {
+  background: var(--wrong-ink);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+/* The newest bar's value, over it and kept inside the chart's right edge. */
+.newest {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  margin-bottom: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 14px;
+  white-space: nowrap;
+}
+
+.dates {
+  display: flex;
+  justify-content: space-between;
+  height: 14px;
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+/* ---------- Change chips ---------- */
+
+.chipGood,
+.chipBad,
+.chipFlat,
+.tag {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 22px;
+  padding: 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.chipGood {
+  color: #1f7a6c;
+  background: #e1f7f3;
+}
+
+.chipBad {
+  color: var(--wrong-ink);
+  background: var(--wrong-pale);
+}
+
+.chipFlat {
+  color: var(--muted);
+  background: var(--track);
+}
+
+.tag {
+  padding: 0 8px;
+  font-size: 12px;
+  color: var(--ink);
+  letter-spacing: 2px;
+  background: var(--accent);
+}
+
+.chipBlock {
+  width: 64px;
+  height: 22px;
+}
+
+/* ---------- The first week's squares ---------- */
+
+.week {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+
+.squares {
+  display: flex;
+  gap: var(--square-gap, 6px);
+}
+
+.square,
+.squareOn {
+  width: var(--square, 18px);
+  height: var(--square, 18px);
+  background: #fff;
+  border: 3px solid var(--ink);
+}
+
+.squareOn {
+  background: var(--player);
+}
+
+.day {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 14px;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Nothing here moves. */
+}

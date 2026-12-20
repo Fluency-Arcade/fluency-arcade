@@ -102,11 +102,11 @@ async function BreakdownSwitch({
 }
 
 /**
- * BREAKDOWN, under the charts (round 53, option D, board Pg53DTable): the
- * switch, a caption, the column heads on a tablet and desktop, then every
- * row of the breakdown the URL names, each opening to its own three
- * charts, and a line on what counts. While `rows` loads (null) every name,
- * head and caption is in place and the figures are flat blocks.
+ * BREAKDOWN, under the figures (round 73, option B): the switch, then a
+ * card for every row of the breakdown the URL names, each opening to its
+ * own four charts; what each breakdown counts is in the ? dialog. While
+ * `rows` loads (null) every name is in place and the figures are flat
+ * blocks.
  */
 export async function BreakdownTable({
   window,
@@ -124,7 +124,6 @@ export async function BreakdownTable({
   rows: BreakdownRow[] | null;
 }) {
   const t = await getTranslations();
-  const windowName = t(`progressPage.windows.${window}`);
   const entries: { k: RowKey; row: BreakdownRow | null }[] = rows
     ? rows.map((row) => ({ k: row, row }))
     : rowKeys(by, topics).map((k) => ({ k, row: null }));
@@ -135,6 +134,7 @@ export async function BreakdownTable({
       return {
         id: k.key,
         head: <RowHead name={name} row={row} />,
+        unplayed: row !== null && row.series === null,
         charts: row?.series ? (
           <RowCharts window={window} series={row.series} where={where} />
         ) : null,
@@ -143,49 +143,14 @@ export async function BreakdownTable({
   );
 
   return (
-    <section
-      aria-labelledby="breakdown-name"
-      className={by === "topic" ? `${b.table} ${b.byTopic}` : b.table}
-    >
+    <section aria-labelledby="breakdown-name" className={b.table}>
       <div className={b.top}>
         <h2 id="breakdown-name" className={p.name}>
           {t("progressPage.breakdown.name")}
         </h2>
         <BreakdownSwitch window={window} by={by} topics={topics} />
       </div>
-      <p className={b.caption}>
-        {t("progressPage.breakdown.caption", {
-          window: t(`progressPage.breakdown.windowText.${window}`),
-          per: t(`progressPage.per.${window}`),
-        })}
-      </p>
-      <div className={b.grid}>
-        <div className={b.heads} aria-hidden="true">
-          <span>{t(`progressPage.breakdown.by.${by}`)}</span>
-          <span className={b.solidHead}>
-            <span className={p.solidMark}>
-              <span />
-              <span />
-              <span />
-            </span>
-            {t("progressPage.breakdown.solidHead")}
-          </span>
-          <span>
-            {t("progressPage.breakdown.rightHead", { window: windowName })}
-          </span>
-          <span>
-            {t("progressPage.breakdown.speedHead", { window: windowName })}
-          </span>
-          <span>{t(`progressPage.breakdown.sparkHead.${window}`)}</span>
-        </div>
-        <BreakdownList rows={listRows} />
-      </div>
-      <p className={b.foot}>
-        {t(`progressPage.breakdown.foot.${by}`, {
-          listening: focusKindName("toTarget", pack, t),
-          typingRace: t("modes.typing-race"),
-        })}
-      </p>
+      <BreakdownList rows={listRows} />
     </section>
   );
 }
