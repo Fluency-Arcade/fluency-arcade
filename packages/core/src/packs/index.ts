@@ -1,5 +1,5 @@
 import type { SpellNumber } from "../game/minigames/numbers/spelling.ts";
-import { joinShell } from "./course.ts";
+import { joinContent, joinScenes, joinShell } from "./course.ts";
 import enMatching from "./en/matching.json" with { type: "json" };
 import enMeta from "./en/meta.json" with { type: "json" };
 import { spellNumber as spellEnglish } from "./en/numberWords.ts";
@@ -150,8 +150,18 @@ const PACKS: Record<string, PackEntry> = {
       },
       { meta: enKoMeta as Layer["meta"], feedback: enKoFeedback },
     ),
-    loadContent: async () => (await import("./en-ko/content.ts")).content,
-    loadScenes: async () => (await import("./en-ko/story.ts")).story.scenes,
+    // The registry joins the course with the layer (ADR 0036): the layer's
+    // modules hold only its side.
+    loadContent: async () =>
+      joinContent(
+        (await import("./en/course.ts")).course,
+        (await import("./en-ko/content.ts")).layer,
+      ),
+    loadScenes: async () =>
+      joinScenes(
+        (await import("./en/story.ts")).courseScenes,
+        (await import("./en-ko/story.ts")).layerScenes,
+      ),
     spellNumber: spellEnglish,
   },
 };
