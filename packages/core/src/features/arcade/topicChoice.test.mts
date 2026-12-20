@@ -1,7 +1,7 @@
 /**
  * Unit tests for what the TOPIC row shows and plays (#1005): WORDS and
- * SENTENCES each keep their own stored choice, and the row always shows
- * what plays.
+ * SENTENCES each keep their own stored topic, and the row always shows
+ * what plays. Grammar points are never topics (#1099).
  *
  *   pnpm test
  */
@@ -71,18 +71,16 @@ describe("topicChoice", () => {
     });
   });
 
-  it("plays and shows a stored grammar point under SENTENCES only", () => {
-    assert.deepEqual(topicChoice(pack, "sentences", "grammar.topic"), {
-      value: "grammar.topic",
-      grammar: "grammar.topic",
-    });
-    assert.deepEqual(topicChoice(pack, "words", "grammar.topic"), {
-      value: "all",
-    });
+  it("ignores a stored grammar point: a grammar point is not a topic (#1099)", () => {
+    for (const text of ["words", "sentences"] as const) {
+      assert.deepEqual(topicChoice(pack, text, "grammar.topic"), {
+        value: "all",
+      });
+    }
   });
 
   it("shows ALL under SENTENCES when ALL is stored there, whatever WORDS keeps (each text its own choice)", () => {
-    // WORDS keeps FOOD AND DRINK; SENTENCES left a grammar point for ALL.
+    // WORDS keeps FOOD AND DRINK; SENTENCES keeps ALL.
     const stored = { words: "food", sentences: "all" };
 
     assert.deepEqual(topicChoice(pack, "sentences", stored.sentences), {
