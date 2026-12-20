@@ -1,3 +1,5 @@
+"use client";
+
 import { WORDBIES } from "@fluency-arcade/core/config/game";
 import {
   arrivesAt,
@@ -14,7 +16,13 @@ import {
   knockoutPoints,
   maskedAnswer,
 } from "@fluency-arcade/core/features/wordbies/wordbiesHints";
-import type { CSSProperties, ReactNode } from "react";
+import {
+  type CSSProperties,
+  type ReactNode,
+  useEffect,
+  useEffectEvent,
+  useRef,
+} from "react";
 
 import { LangSpan } from "../../components/LangSpan";
 import { Stik } from "../coach/Stik.tsx";
@@ -77,6 +85,10 @@ function Walker({
   );
 }
 
+/** One of the room lengths the walkers' list computes (`--room-walk`, ...), in pixels. */
+const roomPx = (style: CSSStyleDeclaration, name: string) =>
+  Number.parseFloat(style.getPropertyValue(name));
+
 /** The masked answer a walking Wordbie's tag shows at `at`; null before its first letter. */
 function hintAt(wordbie: Wordbie, at: number): string | null {
   const shown = hintLetters(wordbie, at);
@@ -125,16 +137,46 @@ function Miss({ reached: { wordbie, at } }: { reached: Reached }) {
  * in from the right with their words on paper tags (the closest one's edged
  * red), the ones just knocked out and the ones that just reached Stik. `overlay` sits over it: the
  * countdown or the WAVE band. Everything stops while the run is paused.
+ * Whenever its size changes it sends its walk, a Wordbie and its widest tag
+ * (`onRoom`), so they never overlap on a narrow phone (#1115).
  */
 export function WordbiesScene({
   state,
   label,
   overlay,
+  onRoom,
 }: {
   state: WordbiesState;
   label: string;
   overlay?: ReactNode;
+  /** None in the skeleton, which plays no run. */
+  onRoom?: (walk: number, wordbie: number, tag: number) => void;
 }) {
+  const walkersRef = useRef<HTMLUListElement>(null);
+  const sendRoom = useEffectEvent((walkers: HTMLUListElement) => {
+    const style = getComputedStyle(walkers);
+
+    onRoom?.(
+      roomPx(style, "--room-walk"),
+      roomPx(style, "--room-wordbie"),
+      roomPx(style, "--room-tag"),
+    );
+  });
+
+  useEffect(() => {
+    const walkers = walkersRef.current;
+
+    if (!walkers) {
+      return;
+    }
+
+    const observer = new ResizeObserver(() => sendRoom(walkers));
+
+    observer.observe(walkers);
+
+    return () => observer.disconnect();
+  }, []);
+
   const closest = state.walking
     .toSorted((a, b) => arrivesAt(a) - arrivesAt(b))
     .at(0);
@@ -149,7 +191,7 @@ export function WordbiesScene({
           pose={banded ? "right" : state.hurtKey > 0 ? "miss" : "idle"}
         />
       </span>
-      <ul className={w.walkers} aria-label={label}>
+      <ul ref={walkersRef} className={w.walkers} aria-label={label}>
         {state.fallen.map((f) => (
           <Knockout key={`ko-${f.wordbie.id}`} fallen={f} />
         ))}

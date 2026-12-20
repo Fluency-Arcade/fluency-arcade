@@ -241,5 +241,9 @@ export function useWordbies(
     return true;
   };
 
-  return { state, start, answer };
+  /** The scene's size changed: its walk, a Wordbie and its widest tag, in pixels, so they never overlap (#1115). */
+  const room = (walk: number, wordbie: number, tag: number) =>
+    dispatch({ type: "room", walk, wordbie, tag });
+
+  return { state, start, answer, room };
 }

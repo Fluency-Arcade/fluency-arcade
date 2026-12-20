@@ -72,7 +72,7 @@ export function Wordbies({
 }) {
   const t = useTranslations();
 
-  const { state, start, answer } = useWordbies(
+  const { state, start, answer, room } = useWordbies(
     pack,
     difficulty,
     direction,
@@ -110,6 +110,7 @@ export function Wordbies({
               state={state}
               label={t("wordbies.sceneAria")}
               overlay={<WordbiesOverlay state={state} />}
+              onRoom={room}
             />
             <WordbiesAnswer
               answerBy={answerBy}
