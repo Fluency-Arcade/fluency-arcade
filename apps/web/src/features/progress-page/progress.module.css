@@ -414,6 +414,18 @@
 /* ---------- Phone: the smaller sizes ---------- */
 
 @media (width < 600px) {
+  /* Each meaning under its name, so the lines have the dialog's width. */
+  .helpLines {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .helpLines > div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
   .card {
     padding: 12px;
     border-width: 3px;

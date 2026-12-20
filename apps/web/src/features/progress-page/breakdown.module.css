@@ -138,6 +138,7 @@
 .body {
   --figure-line: 22px;
   --figure-gap: 6px;
+  --ring-size: 72px;
 
   display: flex;
   gap: 12px;
@@ -148,8 +149,8 @@
 }
 
 .ring {
-  width: 72px;
-  height: 72px;
+  width: var(--ring-size);
+  height: var(--ring-size);
 }
 
 .ringFigure {
@@ -271,16 +272,18 @@
   display: grid;
 
   /* Its name, the bars with room over them for the newest value, the dates. */
-  grid-template-rows: 14px 67px 14px;
+  grid-template-rows: var(--mini-head, 14px) 67px 14px;
   gap: 6px;
   min-width: 0;
   margin: 0;
 }
 
+/* The name, then first → last, on the line under it when the chart is too narrow for both. */
 .miniHead {
   display: flex;
-  gap: 6px;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  place-content: flex-start space-between;
   font-size: 11px;
   font-weight: 700;
   line-height: 14px;
@@ -292,6 +295,7 @@
 }
 
 .ends {
+  margin-inline-start: auto;
   font-weight: 400;
   color: var(--muted);
   white-space: nowrap;
@@ -329,7 +333,43 @@
 
 @container progress (width < 1040px) {
   .charts {
+    --mini-head: 30px;
+
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Under 400px: SPEED's line across the card, under the ring ---------- */
+
+@container progress (width < 400px) {
+  .body {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--figure-gap) 12px;
+
+    /* The ring beside RIGHT and SOLID, then SPEED's line, so a card never played is as tall as a played one. */
+    min-height: calc(var(--ring-size) + var(--figure-gap) + var(--figure-line));
+  }
+
+  .ring,
+  .notPlayed {
+    grid-row: 1 / 3;
+  }
+
+  .lines {
+    display: contents;
+  }
+
+  .line:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Under 340px: an opened card's charts one across ---------- */
+
+@container progress (width < 340px) {
+  .charts {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -358,9 +398,8 @@
     box-shadow: 6px 6px 0 #000;
   }
 
-  .ring {
-    width: 64px;
-    height: 64px;
+  .body {
+    --ring-size: 64px;
   }
 }
 
