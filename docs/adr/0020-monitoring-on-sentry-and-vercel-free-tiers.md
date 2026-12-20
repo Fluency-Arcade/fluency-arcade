@@ -14,6 +14,10 @@ Errors, real players' speed and uptime are watched on free plans only (#354). Da
 
 **Speed and traffic: Vercel (Hobby).** `@vercel/speed-insights` reports real players' web vitals per page and `@vercel/analytics` counts page views; both are cookieless, so there is still no cookie banner. If Speed Insights nears its free cap, its `sampleRate` is lowered rather than paying.
 
+## Update (2026-12-20, #1103): the mobile app reports to its own project
+
+The mobile app reports crashes and errors with the official `@sentry/react-native` SDK, set up as Sentry's Expo guide says, to its own React Native project in the same Sentry organization, on the same free plan, so app crashes don't mix with web errors. The same data rules: the account id only (`Sentry.setUser` from the session, cleared when it ends), no default PII, no tracing, replay, feedback or logs, and off with no `EXPO_PUBLIC_SENTRY_DSN` (a development build). Release builds are made locally, so their source maps upload from the build when `SENTRY_AUTH_TOKEN` is set in the shell.
+
 ## Considered options
 
 - **Hand-rolled reporting** (a route handler that logs errors, or a fetch to Sentry's API). Rejected: the SDK handles uncaught errors, rejections, stack traces, source maps and Next's request errors, all tested by Sentry.
