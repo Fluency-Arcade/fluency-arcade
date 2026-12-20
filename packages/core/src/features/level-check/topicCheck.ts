@@ -26,8 +26,8 @@ import {
 function oncePerText(words: readonly WordItem[]): WordItem[] {
   const seen = new Set<string>();
 
-  return words
-    .toSorted((a, b) => a.tier - b.tier)
+  return [...words]
+    .sort((a, b) => a.tier - b.tier)
     .filter((w) => !seen.has(w.target) && seen.add(w.target));
 }
 
@@ -54,7 +54,7 @@ export function dealTopicBand(
 
   return dealTiles(
     deck,
-    shuffle(words, random).toSorted((a, b) => rank(a) - rank(b)),
+    shuffle(words, random).sort((a, b) => rank(a) - rank(b)),
     random,
   );
 }
