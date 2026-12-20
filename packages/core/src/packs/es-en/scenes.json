@@ -108,7 +108,9 @@
         "speaker": "you",
         "target": "No, un café con hielo, por favor.",
         "base": "No, an iced coffee, please.",
-        "accepted": ["No, un café frío, por favor."],
+        "accepted": [
+          "No, un café frío, por favor."
+        ],
         "items": [
           {
             "id": "el-café.coffee",
@@ -177,7 +179,9 @@
         "speaker": "you",
         "target": "Solo leche, por favor. Y un pastel también.",
         "base": "Just milk, please. And a cake too.",
-        "accepted": ["Solo leche, por favor. Y también un pastel."],
+        "accepted": [
+          "Solo leche, por favor. Y también un pastel."
+        ],
         "items": [
           {
             "id": "la-leche.milk",
@@ -262,7 +266,9 @@
         "speaker": "you",
         "target": "Con tarjeta. ¡Muchas gracias!",
         "base": "By card. Thank you very much!",
-        "accepted": ["Con la tarjeta. ¡Muchas gracias!"],
+        "accepted": [
+          "Con la tarjeta. ¡Muchas gracias!"
+        ],
         "items": [
           {
             "id": "la-tarjeta.card",
@@ -323,7 +329,9 @@
         "speaker": "you",
         "target": "Sí, aquí está.",
         "base": "Yes, here it is.",
-        "accepted": ["Sí, aquí tiene."],
+        "accepted": [
+          "Sí, aquí tiene."
+        ],
         "items": [
           {
             "id": "aquí.here"
@@ -385,7 +393,10 @@
         "speaker": "you",
         "target": "¿Dónde está el baño?",
         "base": "Where is the toilet?",
-        "accepted": ["¿Dónde está el aseo?", "¿Dónde queda el baño?"],
+        "accepted": [
+          "¿Dónde está el aseo?",
+          "¿Dónde queda el baño?"
+        ],
         "items": [
           {
             "id": "estar.to-be",
@@ -450,7 +461,9 @@
         "speaker": "you",
         "target": "¿A qué hora llega el tren a Sevilla?",
         "base": "What time does the train get to Seville?",
-        "accepted": ["¿A qué hora llegamos a Sevilla?"],
+        "accepted": [
+          "¿A qué hora llegamos a Sevilla?"
+        ],
         "items": [
           {
             "id": "la-hora.hour",
@@ -514,7 +527,9 @@
         "speaker": "you",
         "target": "Muchas gracias. Que tenga un buen día.",
         "base": "Thank you very much. Have a nice day.",
-        "accepted": ["Gracias, que tenga un buen día."],
+        "accepted": [
+          "Gracias, que tenga un buen día."
+        ],
         "items": [
           {
             "id": "tener.to-have",
@@ -656,7 +671,9 @@
         "speaker": "you",
         "target": "Es un poco caro. ¿Me hace un descuento?",
         "base": "That’s a bit expensive. Can you give me a discount?",
-        "accepted": ["Es un poco caro. ¿Me hace una rebaja?"],
+        "accepted": [
+          "Es un poco caro. ¿Me hace una rebaja?"
+        ],
         "items": [
           {
             "id": "caro.expensive"
@@ -1009,7 +1026,9 @@
         "speaker": "you",
         "target": "¿Cuánto se tarda hasta el parque?",
         "base": "How long does it take to get to the park?",
-        "accepted": ["¿Cuánto se tarda al parque?"],
+        "accepted": [
+          "¿Cuánto se tarda al parque?"
+        ],
         "items": [
           {
             "id": "tardar.to-take-time",
@@ -1072,7 +1091,9 @@
         "speaker": "you",
         "target": "Vale, entiendo. Muchas gracias.",
         "base": "Okay, I understand. Thank you very much.",
-        "accepted": ["Vale, lo entiendo. Muchas gracias."],
+        "accepted": [
+          "Vale, lo entiendo. Muchas gracias."
+        ],
         "items": [
           {
             "id": "entender.to-understand",
@@ -1216,7 +1237,9 @@
         "speaker": "you",
         "target": "Una sopa y un pollo con arroz, por favor.",
         "base": "One soup and one chicken with rice, please.",
-        "accepted": ["Un pollo con arroz y una sopa, por favor."],
+        "accepted": [
+          "Un pollo con arroz y una sopa, por favor."
+        ],
         "items": [
           {
             "id": "la-sopa.soup",
@@ -1298,7 +1321,9 @@
         "speaker": "you",
         "target": "Sí, está bien. También agua, por favor.",
         "base": "Yes, that’s fine. Water too, please.",
-        "accepted": ["Sí, está bien. Agua también, por favor."],
+        "accepted": [
+          "Sí, está bien. Agua también, por favor."
+        ],
         "items": [
           {
             "id": "estar.to-be",
@@ -1367,7 +1392,9 @@
         "speaker": "you",
         "target": "Estaba todo muy rico. La cuenta, por favor.",
         "base": "That was all delicious. The bill, please.",
-        "accepted": ["Todo estaba muy rico. La cuenta, por favor."],
+        "accepted": [
+          "Todo estaba muy rico. La cuenta, por favor."
+        ],
         "items": [
           {
             "id": "rico.rich",

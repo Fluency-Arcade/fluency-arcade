@@ -220,7 +220,7 @@
     "base": ["restaurant"],
     "tier": 1,
     "everyday": true,
-    "topics": ["food", "town"]
+    "topics": ["food","town"]
   },
   {
     "id": "飞机.plane",
@@ -338,7 +338,7 @@
     "base": ["train station", "railway station", "station"],
     "tier": 1,
     "everyday": true,
-    "topics": ["travel", "town"]
+    "topics": ["travel","town"]
   },
   {
     "id": "几.how-many-small-number",
@@ -695,7 +695,7 @@
     "base": ["shop", "store"],
     "tier": 1,
     "everyday": true,
-    "topics": ["town", "shopping"]
+    "topics": ["town","shopping"]
   },
   {
     "id": "上.up",
@@ -1062,7 +1062,7 @@
     "base": ["hospital"],
     "tier": 1,
     "everyday": true,
-    "topics": ["body", "town"]
+    "topics": ["body","town"]
   },
   {
     "id": "椅子.chair",
@@ -1692,7 +1692,7 @@
     "reading": "lù",
     "base": ["road", "path", "way"],
     "tier": 1,
-    "topics": ["travel", "town"]
+    "topics": ["travel","town"]
   },
   {
     "id": "旅游.to-travel",
@@ -2613,7 +2613,7 @@
     "base": ["supermarket"],
     "tier": 2,
     "everyday": true,
-    "topics": ["town", "shopping"]
+    "topics": ["town","shopping"]
   },
   {
     "id": "衬衫.shirt",
@@ -2775,7 +2775,7 @@
     "base": ["underground", "subway", "metro", "tube"],
     "tier": 2,
     "everyday": true,
-    "topics": ["travel", "town"]
+    "topics": ["travel","town"]
   },
   {
     "id": "地图.map",
@@ -4052,7 +4052,7 @@
     "reading": "sījī",
     "base": ["driver", "chauffeur"],
     "tier": 2,
-    "topics": ["travel", "work"]
+    "topics": ["travel","work"]
   },
   {
     "id": "虽然.although",
@@ -4534,7 +4534,7 @@
     "base": ["bank (money)"],
     "tier": 2,
     "everyday": true,
-    "topics": ["town", "shopping"]
+    "topics": ["town","shopping"]
   },
   {
     "id": "应该.should",
@@ -5287,7 +5287,7 @@
     "reading": "dàshǐguǎn",
     "base": ["embassy"],
     "tier": 3,
-    "topics": ["travel", "town"]
+    "topics": ["travel","town"]
   },
   {
     "id": "大约.about",
@@ -5363,7 +5363,7 @@
     "reading": "dǎoyóu",
     "base": ["tour guide", "guide"],
     "tier": 3,
-    "topics": ["travel", "work"]
+    "topics": ["travel","work"]
   },
   {
     "id": "到处.everywhere",
@@ -5972,7 +5972,7 @@
     "reading": "guàng",
     "base": ["to stroll", "to wander", "to go window-shopping"],
     "tier": 3,
-    "topics": ["town", "free-time"]
+    "topics": ["town","free-time"]
   },
   {
     "id": "规定.rule",
@@ -6171,7 +6171,7 @@
     "reading": "hùshi",
     "base": ["nurse"],
     "tier": 3,
-    "topics": ["body", "work"]
+    "topics": ["body","work"]
   },
   {
     "id": "怀疑.to-doubt",
@@ -6351,7 +6351,7 @@
     "reading": "jiāyóuzhàn",
     "base": ["petrol station", "gas station", "filling station"],
     "tier": 3,
-    "topics": ["travel", "town"]
+    "topics": ["travel","town"]
   },
   {
     "id": "家具.furniture",
@@ -7825,7 +7825,7 @@
     "reading": "shìchǎng",
     "base": ["market"],
     "tier": 3,
-    "topics": ["town", "shopping"]
+    "topics": ["town","shopping"]
   },
   {
     "id": "试.to-try",
@@ -7917,7 +7917,7 @@
     "reading": "shòuhuòyuán",
     "base": ["shop assistant", "salesperson", "sales clerk"],
     "tier": 3,
-    "topics": ["work", "shopping"]
+    "topics": ["work","shopping"]
   },
   {
     "id": "输.to-lose-a-game",
@@ -9784,7 +9784,7 @@
     "reading": "hónglǜdēng",
     "base": ["traffic lights", "traffic light", "stoplight"],
     "tier": 2,
-    "topics": ["travel", "town"]
+    "topics": ["travel","town"]
   },
   {
     "id": "迷路.to-get-lost",
@@ -9862,7 +9862,7 @@
     "base": ["pharmacy", "chemist"],
     "tier": 2,
     "everyday": true,
-    "topics": ["body", "town"]
+    "topics": ["body","town"]
   },
   {
     "id": "楼梯.stairs",

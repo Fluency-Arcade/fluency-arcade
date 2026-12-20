@@ -5587,8 +5587,14 @@
     "sentence": "저는 ___에서 길을 건너요.",
     "translation": "I cross the road at the crosswalk.",
     "answer": "횡단보도",
-    "options": ["횡단보도", "정류장", "우체국"],
-    "orders": ["횡단보도에서 저는 길을 건너요."]
+    "options": [
+      "횡단보도",
+      "정류장",
+      "우체국"
+    ],
+    "orders": [
+      "횡단보도에서 저는 길을 건너요."
+    ]
   },
   {
     "id": "gap.traffic-light-red-so-wait",
@@ -5597,7 +5603,11 @@
     "sentence": "___이 빨개서 기다려요.",
     "translation": "The traffic light is red, so I wait.",
     "answer": "신호등",
-    "options": ["신호등", "지하철", "우체국"]
+    "options": [
+      "신호등",
+      "지하철",
+      "우체국"
+    ]
   },
   {
     "id": "gap.turn-right-at-intersection",
@@ -5606,7 +5616,11 @@
     "sentence": "___에서 오른쪽으로 돌아요.",
     "translation": "I turn right at the intersection.",
     "answer": "사거리",
-    "options": ["사거리", "시계", "모자"]
+    "options": [
+      "사거리",
+      "시계",
+      "모자"
+    ]
   },
   {
     "id": "gap.bought-water-at-convenience-store",
@@ -5615,8 +5629,14 @@
     "sentence": "___에서 물을 샀어요.",
     "translation": "I bought water at the convenience store.",
     "answer": "편의점",
-    "options": ["편의점", "도서관", "우체국"],
-    "orders": ["물을 편의점에서 샀어요."]
+    "options": [
+      "편의점",
+      "도서관",
+      "우체국"
+    ],
+    "orders": [
+      "물을 편의점에서 샀어요."
+    ]
   },
   {
     "id": "gap.buy-bread-at-bakery",
@@ -5625,8 +5645,14 @@
     "sentence": "___에서 빵을 사요.",
     "translation": "I buy bread at the bakery.",
     "answer": "빵집",
-    "options": ["빵집", "도서관", "경찰서"],
-    "orders": ["빵을 빵집에서 사요."]
+    "options": [
+      "빵집",
+      "도서관",
+      "경찰서"
+    ],
+    "orders": [
+      "빵을 빵집에서 사요."
+    ]
   },
   {
     "id": "gap.get-haircut-at-hair-salon",
@@ -5635,8 +5661,14 @@
     "sentence": "___에서 머리를 잘라요.",
     "translation": "I get my hair cut at the hair salon.",
     "answer": "미용실",
-    "options": ["미용실", "은행", "박물관"],
-    "orders": ["머리를 미용실에서 잘라요."]
+    "options": [
+      "미용실",
+      "은행",
+      "박물관"
+    ],
+    "orders": [
+      "머리를 미용실에서 잘라요."
+    ]
   },
   {
     "id": "gap.park-car-in-parking-lot",
@@ -5645,8 +5677,14 @@
     "sentence": "차를 ___에 세워요.",
     "translation": "I park the car in the parking lot.",
     "answer": "주차장",
-    "options": ["주차장", "부엌", "하늘"],
-    "orders": ["주차장에 차를 세워요."]
+    "options": [
+      "주차장",
+      "부엌",
+      "하늘"
+    ],
+    "orders": [
+      "주차장에 차를 세워요."
+    ]
   },
   {
     "id": "gap.book-hotel-room",
@@ -5655,8 +5693,14 @@
     "sentence": "저는 호텔 방을 ___.",
     "translation": "I book a hotel room.",
     "answer": "예약해요",
-    "options": ["예약해요", "마셔요", "먹어요"],
-    "orders": ["호텔 방을 저는 예약해요."]
+    "options": [
+      "예약해요",
+      "마셔요",
+      "먹어요"
+    ],
+    "orders": [
+      "호텔 방을 저는 예약해요."
+    ]
   },
   {
     "id": "gap.plane-departs-at-nine",
@@ -5665,7 +5709,11 @@
     "sentence": "비행기가 오전 아홉 시에 ___해요.",
     "translation": "The plane departs at nine in the morning.",
     "answer": "출발",
-    "options": ["출발", "청소", "요리"]
+    "options": [
+      "출발",
+      "청소",
+      "요리"
+    ]
   },
   {
     "id": "gap.applied-for-a-visa",
@@ -5674,7 +5722,11 @@
     "sentence": "저는 ___를 신청했어요.",
     "translation": "I applied for a visa.",
     "answer": "비자",
-    "options": ["비자", "의자", "모자"]
+    "options": [
+      "비자",
+      "의자",
+      "모자"
+    ]
   },
   {
     "id": "gap.accommodation-near-the-sea",
@@ -5683,6 +5735,10 @@
     "sentence": "___는 바다 근처에 있어요.",
     "translation": "The accommodation is near the sea.",
     "answer": "숙소",
-    "options": ["숙소", "의자", "우유"]
+    "options": [
+      "숙소",
+      "의자",
+      "우유"
+    ]
   }
 ]

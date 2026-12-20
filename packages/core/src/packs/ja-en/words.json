@@ -287,7 +287,7 @@
     "reading": "いしゃ",
     "base": ["doctor (physician)", "doctor", "physician"],
     "tier": 1,
-    "topics": ["body", "work"]
+    "topics": ["body","work"]
   },
   {
     "id": "警官.police-officer",
@@ -1087,7 +1087,7 @@
     "base": ["station (train)", "station"],
     "tier": 1,
     "everyday": true,
-    "topics": ["travel", "town"]
+    "topics": ["travel","town"]
   },
   {
     "id": "電車.train",
@@ -1142,7 +1142,7 @@
     "reading": "みち",
     "base": ["road", "way", "street"],
     "tier": 1,
-    "topics": ["travel", "town"]
+    "topics": ["travel","town"]
   },
   {
     "id": "店.shop",
@@ -1152,7 +1152,7 @@
     "base": ["shop", "store"],
     "tier": 1,
     "everyday": true,
-    "topics": ["town", "shopping"]
+    "topics": ["town","shopping"]
   },
   {
     "id": "銀行.bank",
@@ -1162,7 +1162,7 @@
     "base": ["bank (money)"],
     "tier": 1,
     "everyday": true,
-    "topics": ["town", "shopping"]
+    "topics": ["town","shopping"]
   },
   {
     "id": "病院.hospital",
@@ -3567,7 +3567,7 @@
     "reading": "てんいん",
     "base": ["shop assistant", "clerk"],
     "tier": 2,
-    "topics": ["work", "shopping"]
+    "topics": ["work","shopping"]
   },
   {
     "id": "客.customer",
@@ -3576,7 +3576,7 @@
     "reading": "きゃく",
     "base": ["customer", "guest"],
     "tier": 2,
-    "topics": ["work", "shopping"]
+    "topics": ["work","shopping"]
   },
   {
     "id": "会社員.office-worker",
@@ -3594,7 +3594,7 @@
     "reading": "かんごし",
     "base": ["nurse"],
     "tier": 2,
-    "topics": ["body", "work"]
+    "topics": ["body","work"]
   },
   {
     "id": "歯医者.dentist",
@@ -3603,7 +3603,7 @@
     "reading": "はいしゃ",
     "base": ["dentist"],
     "tier": 2,
-    "topics": ["body", "work"]
+    "topics": ["body","work"]
   },
   {
     "id": "運転手.driver",
@@ -4324,7 +4324,7 @@
     "base": ["airport"],
     "tier": 2,
     "everyday": true,
-    "topics": ["travel", "town"]
+    "topics": ["travel","town"]
   },
   {
     "id": "港.harbour",
@@ -4333,7 +4333,7 @@
     "reading": "みなと",
     "base": ["harbour", "port"],
     "tier": 2,
-    "topics": ["travel", "town"]
+    "topics": ["travel","town"]
   },
   {
     "id": "交通.traffic",
@@ -8826,7 +8826,7 @@
     "base": ["supermarket"],
     "tier": 1,
     "everyday": true,
-    "topics": ["town", "shopping"]
+    "topics": ["town","shopping"]
   },
   {
     "id": "コンビニ.convenience-store",
@@ -8834,7 +8834,7 @@
     "target": "コンビニ",
     "base": ["convenience store"],
     "tier": 1,
-    "topics": ["town", "shopping"]
+    "topics": ["town","shopping"]
   },
   {
     "id": "お弁当.bento",
@@ -9110,7 +9110,7 @@
     "base": ["restaurant"],
     "tier": 1,
     "everyday": true,
-    "topics": ["food", "town"]
+    "topics": ["food","town"]
   },
   {
     "id": "タクシー.taxi",
@@ -9139,7 +9139,7 @@
     "base": ["pharmacy", "chemist"],
     "tier": 2,
     "everyday": true,
-    "topics": ["town", "shopping"]
+    "topics": ["town","shopping"]
   },
   {
     "id": "ください.please-give-me",
@@ -9319,7 +9319,7 @@
     "reading": "かんぱい",
     "base": ["cheers (a toast)"],
     "tier": 2,
-    "topics": ["food", "free-time"]
+    "topics": ["food","free-time"]
   },
   {
     "id": "注文.order-at-restaurant",
@@ -9398,7 +9398,7 @@
     "reading": "りょうがえ",
     "base": ["currency exchange"],
     "tier": 3,
-    "topics": ["travel", "shopping"]
+    "topics": ["travel","shopping"]
   },
   {
     "id": "目覚まし時計.alarm-clock",
