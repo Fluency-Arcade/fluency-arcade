@@ -17,7 +17,7 @@ const toGo = (w: Walk, at: number) => 1 - (at - w.spawnAt) / w.walkMs;
  * pace, so they are closest when the second sets off or when the first
  * arrives, unless one overtakes the other in between.
  */
-function comeClose(a: Walk, b: Walk): boolean {
+function comeClose(a: Walk, b: Walk, near: number): boolean {
   const gaps = [
     Math.max(a.spawnAt, b.spawnAt),
     Math.min(a.spawnAt + a.walkMs, b.spawnAt + b.walkMs),
@@ -26,23 +26,27 @@ function comeClose(a: Walk, b: Walk): boolean {
 
   return (
     Math.sign(first) !== Math.sign(last) ||
-    Math.min(...gaps.map(Math.abs)) < WORDBIES.tagNear
+    Math.min(...gaps.map(Math.abs)) < near
   );
 }
 
 /**
  * The tag level for a Wordbie setting off at `spawnAt`: the lowest that no
- * Wordbie it comes close to has, or the top one when all are taken. It keeps
- * it for its whole walk, so tags don't jump as others are knocked out.
+ * Wordbie it comes close to has, or the top one when all are taken. Close is
+ * within `tagNear` of the walk, or the scene's `tagShare` when its tags are
+ * wider than that (#1115). It keeps it for its whole walk, so tags don't
+ * jump as others are knocked out.
  */
 export function tagLevelAt(
   walking: readonly Wordbie[],
   spawnAt: number,
   walkMs: number,
+  tagShare: number,
 ): number {
+  const near = Math.max(WORDBIES.tagNear, tagShare);
   const taken = new Set(
     walking
-      .filter((w) => comeClose(w, { spawnAt, walkMs }))
+      .filter((w) => comeClose(w, { spawnAt, walkMs }, near))
       .map((w) => w.tagLevel),
   );
   const free = Array.from({ length: WORDBIES.tagLevels }, (_, i) => i).find(

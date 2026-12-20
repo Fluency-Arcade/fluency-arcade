@@ -57,7 +57,7 @@ describe("tag levels", () => {
   });
 
   it("puts the first Wordbie's tag on the lowest level", () => {
-    assert.equal(tagLevelAt([], 0, 14_000), 0);
+    assert.equal(tagLevelAt([], 0, 14_000, WORDBIES.tagNear), 0);
     assert.equal(play(...started, spawn("night", 0)).walking[0]?.tagLevel, 0);
   });
 
@@ -77,7 +77,12 @@ describe("tag levels", () => {
 
   it("steps up once more when it would still meet a third tag", () => {
     assert.equal(
-      tagLevelAt([walker(1, 0, 0), walker(2, 1_000, 1)], 2_000, 14_000),
+      tagLevelAt(
+        [walker(1, 0, 0), walker(2, 1_000, 1)],
+        2_000,
+        14_000,
+        WORDBIES.tagNear,
+      ),
       2,
     );
   });
@@ -85,14 +90,23 @@ describe("tag levels", () => {
   it("never goes above the top level", () => {
     const close = [walker(1, 0, 0), walker(2, 500, 1), walker(3, 1_000, 2)];
 
-    assert.equal(tagLevelAt(close, 1_500, 14_000), WORDBIES.tagLevels - 1);
+    assert.equal(
+      tagLevelAt(close, 1_500, 14_000, WORDBIES.tagNear),
+      WORDBIES.tagLevels - 1,
+    );
   });
 
   it("stays on the lowest level when no neighbour comes close", () => {
-    assert.equal(tagLevelAt([walker(1, 0, 0)], 6_000, 14_000), 0);
+    assert.equal(
+      tagLevelAt([walker(1, 0, 0)], 6_000, 14_000, WORDBIES.tagNear),
+      0,
+    );
   });
 
   it("steps up from a slower Wordbie it will catch up with", () => {
-    assert.equal(tagLevelAt([walker(1, 0, 0, 14_000)], 6_000, 6_000), 1);
+    assert.equal(
+      tagLevelAt([walker(1, 0, 0, 14_000)], 6_000, 6_000, WORDBIES.tagNear),
+      1,
+    );
   });
 });
