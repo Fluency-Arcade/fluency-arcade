@@ -1,8 +1,7 @@
-import type { Course, CourseScene } from "../types.ts";
+import type { Course } from "../types.ts";
 import gaps from "./gaps.json" with { type: "json" };
 import grammar from "./grammar.json" with { type: "json" };
 import phrases from "./phrases.json" with { type: "json" };
-import scenes from "./scenes.json" with { type: "json" };
 import words from "./words.json" with { type: "json" };
 
 /**
@@ -17,6 +16,3 @@ export const course = {
   grammar: grammar as Course["grammar"],
   phrases: phrases as Course["phrases"],
 };
-
-/** Its story mode scenes (#594), loaded only when asked, as a pack's `story.ts` is. */
-export const courseScenes = scenes as CourseScene[];

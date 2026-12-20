@@ -1,5 +1,5 @@
 import { joinScenes } from "../course.ts";
-import { courseScenes } from "../en/course.ts";
+import { courseScenes } from "../en/story.ts";
 import type { Scene } from "../types.ts";
 import scenes from "./scenes.json" with { type: "json" };
 
