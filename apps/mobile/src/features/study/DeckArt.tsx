@@ -63,6 +63,8 @@ const FRONT = {
   new: colors.player,
   trouble: colors.rival,
   learning: colors.accentPale,
+  justMet: colors.track,
+  solid: colors.playerPale,
   scene: colors.rival,
   missed: colors.rival,
 } as const satisfies Record<StudySet, string>;

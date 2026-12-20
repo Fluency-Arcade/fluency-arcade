@@ -875,6 +875,8 @@ export const en = {
       new: "NEW WORDS",
       trouble: "TROUBLE WORDS",
       learning: "LEARNING",
+      justMet: "JUST MET",
+      solid: "SOLID",
       scene: "SCENE",
       missed: "MISSED",
     },
@@ -926,6 +928,16 @@ export const en = {
       "{n, plural, one {word you're still learning} other {words you're still learning}}",
     learningNone: "Nothing in learning yet",
     learningNoneAria: "Study: nothing in learning yet",
+    /** JUST MET (#1040): the items the Wordbook labels NEW, answered once or twice. */
+    justMetCount:
+      "{n, plural, one {word you've met once or twice} other {words you've met once or twice}}",
+    justMetNone: "No words met once or twice yet",
+    justMetNoneAria: "Study: no words met once or twice yet",
+    /** SOLID (#1040): the items the Wordbook labels SOLID. */
+    solidCount:
+      "{n, plural, one {word you know well} other {words you know well}}",
+    solidNone: "Nothing solid yet",
+    solidNoneAria: "Study: nothing solid yet",
     guestTitle: "STUDY YOUR WORDS",
     guestBody:
       "Sign in to study the cards that are due and new words from the pack, as flashcards or as a game. You can still play as a guest.",
@@ -933,6 +945,8 @@ export const en = {
     guestNew: "Pack words you've never answered",
     guestTrouble: "The words you keep missing",
     guestLearning: "The words you're still learning",
+    guestJustMet: "The words you've met once or twice",
+    guestSolid: "The words you know well",
     signInToStudy: "SIGN IN TO STUDY",
     backAria: "Back to the study screen",
     loadFailed: "Couldn't load the cards. Check your connection and try again.",

@@ -3,21 +3,25 @@ import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
 
 import s from "./study.module.css";
 
-/** Each set's front card: DUE's in its yellow, NEW WORDS' in teal, LEARNING's in the Wordbook's LEARNING yellow, the missed ones' (TROUBLE WORDS, SCENE in story mode's red, MISSED) in red. */
+/** Each set's front card: DUE's in its yellow, NEW WORDS' in teal, LEARNING's, JUST MET's and SOLID's in their Wordbook label's colour, the missed ones' (TROUBLE WORDS, SCENE in story mode's red, MISSED) in red. */
 const FRONT: Record<StudySet, string> = {
   due: "var(--accent)",
   new: "var(--player)",
   trouble: "var(--rival)",
   learning: "var(--accent-pale)",
+  justMet: "var(--track)",
+  solid: "var(--player-pale)",
   scene: "var(--rival)",
   missed: "var(--rival)",
 };
 
-/** The mark on a front card: NEW WORDS' dash, TROUBLE WORDS' "!", LEARNING's two of the Wordbook meter's three squares (#778). */
+/** The mark on a front card: NEW WORDS' dash, TROUBLE WORDS' "!", LEARNING's two of the Wordbook meter's three squares (#778), JUST MET's one and SOLID's tick (#1040). */
 const MARK: Partial<Record<StudySet, string>> = {
   new: "M2 3h2v1h-2z",
   trouble: "M2 3h1v2h-1zM2 6h1v1h-1z",
   learning: "M1 4h1v1h-1zM3 4h1v1h-1z",
+  justMet: "M1 4h1v1h-1z",
+  solid: "M1 4h1v1h-1zM2 5h1v1h-1zM3 4h1v1h-1zM4 3h1v1h-1z",
 };
 
 /** A deck's pixel icon (board St58Kit): two stacked cards, the front one in its set's colour (`FRONT`) with its mark; dim on a guest's or an empty deck. */

@@ -183,6 +183,8 @@ const GUEST_TEXT = {
   new: "study.guestNew",
   trouble: "study.guestTrouble",
   learning: "study.guestLearning",
+  justMet: "study.guestJustMet",
+  solid: "study.guestSolid",
   scene: "study.guestScene",
   missed: "study.guestMissed",
 } as const satisfies Record<StudySet, `study.guest${string}`>;

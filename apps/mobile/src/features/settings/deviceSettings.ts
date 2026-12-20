@@ -79,6 +79,8 @@ const NOTHING: StoredStrings = {
     new: null,
     trouble: null,
     learning: null,
+    justMet: null,
+    solid: null,
     scene: null,
     missed: null,
   },
