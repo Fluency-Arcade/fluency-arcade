@@ -29,14 +29,18 @@
   padding: 16px var(--pad) 10px;
 }
 
+/* Up to four names, each as wide as it needs; a row too narrow for them wraps, each line filled. */
 .top > .switch {
+  display: flex;
   flex: 1 1 100%;
+  flex-wrap: wrap;
   background: var(--ink);
   border-color: var(--ink);
 }
 
-/* A phone fits all three names across the card. */
+/* A phone fits all four names across the card. */
 .top > .switch > a {
+  flex: 1 1 auto;
   padding: 0 4px;
 }
 
@@ -322,8 +326,12 @@
     padding-top: 18px;
   }
 
+  /* Equal cells, one per name, as the window switch has. */
   .top > .switch {
+    display: grid;
     flex: 0 0 auto;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
   }
 
   .top > .switch > a {
