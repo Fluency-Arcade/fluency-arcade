@@ -104,17 +104,20 @@ describe("offeredGrammar", () => {
 
 describe("playedGrammar", () => {
   const pack = packOf(
-    [point("topic", 1), point("four", 1)],
-    [...gapsFor("topic", 5), ...gapsFor("four", 4)],
+    [point("topic", 1), point("four", 1), point("gone", 1, true)],
+    [...gapsFor("topic", 5), ...gapsFor("four", 4), ...gapsFor("gone", 5)],
   );
 
-  it("plays a stored point the pack offers", () => {
-    assert.equal(playedGrammar(pack, "topic"), "topic");
+  it("plays a chosen point the pack offers, as the pack's grammar item", () => {
+    assert.equal(playedGrammar(pack, "topic")?.target, "t-topic");
   });
 
-  it("plays ALL (undefined) for ALL, an unknown point or one under 5 sentences", () => {
+  it("plays ALL (undefined) for ALL, no choice, an unknown, retired or under-5 point", () => {
     assert.equal(playedGrammar(pack, "all"), undefined);
+    assert.equal(playedGrammar(pack, null), undefined);
+    assert.equal(playedGrammar(pack, ""), undefined);
     assert.equal(playedGrammar(pack, "grammar.elsewhere"), undefined);
+    assert.equal(playedGrammar(pack, "gone"), undefined);
     assert.equal(playedGrammar(pack, "four"), undefined);
   });
 });
