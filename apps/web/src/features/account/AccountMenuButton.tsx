@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import type { Account } from "@/features/account/useAccount";
 
@@ -27,6 +27,7 @@ export function AccountMenuButton({
   const t = useTranslations();
 
   const [signOutFailed, setSignOutFailed] = useState(false);
+  const chip = useRef<HTMLButtonElement>(null);
   const { missedCount: missed, daily } = useScreenAccount();
   const wordbookHref = useWordbookHref(packId);
   const accountAria = t("account.accountAria", { name });
@@ -41,7 +42,7 @@ export function AccountMenuButton({
         }
       }}
       className={a.menu}
-      trigger={<AccountChip name={name} aria-label={accountAria} />}
+      trigger={<AccountChip ref={chip} name={name} aria-label={accountAria} />}
     >
       <AccountMenu
         name={name}
@@ -49,6 +50,8 @@ export function AccountMenuButton({
         wordbookHref={wordbookHref}
         daily={daily}
         signOutFailed={signOutFailed}
+        // Sentry's form opens outside React, after the menu item is gone.
+        onFeedbackClose={() => chip.current?.focus()}
         onSignOut={async () => {
           // Signed out, the page renders again as a guest's; otherwise the menu says so.
           setSignOutFailed(!(await account.signOut()));

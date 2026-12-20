@@ -5,6 +5,8 @@ packages:
 allowBuilds:
   # next-intl's message extractor needs these; it is not used, so their install scripts are not needed.
   "@parcel/watcher": false
+  # The Sentry CLI that uploads the mobile app's source maps comes as a prebuilt binary package; its install script is not needed.
+  "@sentry/cli": false
   "@swc/core": false
   # drizzle-kit works with esbuild's prebuilt binary; its install script is not needed.
   esbuild: false

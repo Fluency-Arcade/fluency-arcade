@@ -2,7 +2,9 @@ import { GoogleSignin } from "@react-native-google-signin/google-signin";
 import * as AppleAuthentication from "expo-apple-authentication";
 import * as Crypto from "expo-crypto";
 
-import { authClient, envText } from "./authClient";
+import { envText } from "@/lib/envText";
+
+import { authClient } from "./authClient";
 
 /**
  * Google's iOS client id, empty until one is set up; without it, Google on

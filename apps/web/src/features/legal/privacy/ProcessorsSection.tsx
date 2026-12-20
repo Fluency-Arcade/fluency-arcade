@@ -17,7 +17,9 @@ export function ProcessorsSection() {
           <strong>Sentry</strong> receives a report when the game hits an error:
           what went wrong, the page and your browser. If you are signed in, the
           report carries your account&apos;s id and no other personal data: no
-          IP address, name, email or anything you typed.
+          IP address, name, email or anything you typed. Feedback you send from
+          the account menu goes to Sentry too: your message, a screenshot if you
+          add one, the page and your account&apos;s id.
         </li>
         <li>
           <strong>Neon</strong> hosts the database that holds everything listed

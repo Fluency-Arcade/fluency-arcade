@@ -98,6 +98,54 @@ test("deleting the account removes it", async ({
   await expect(signInButton(page)).toBeVisible();
 });
 
+test("SEND FEEDBACK opens Sentry's form, which closes back to the account chip and sends", async ({
+  page,
+}) => {
+  // The build's dummy DSN (playwright.config.ts): Sentry's reply, stubbed.
+  await page.route("https://127.0.0.1:59999/**", (route) =>
+    route.fulfill({ status: 200, body: "{}" }),
+  );
+  await page.clock.install();
+  await page.goto("/");
+
+  const openForm = async () => {
+    const menu = await openAccountMenu(page);
+
+    await menu
+      .getByRole("menuitem", { name: en.account.menu.feedback })
+      .click();
+
+    const form = page.getByRole("dialog", { name: en.feedback.formTitle });
+
+    await expect(form).toBeVisible();
+
+    return form;
+  };
+
+  const form = await openForm();
+
+  await form.getByRole("button", { name: en.feedback.cancel }).click();
+  await expect(form).toBeHidden();
+  await expect(accountChip(page)).toBeFocused();
+
+  const again = await openForm();
+
+  await again.getByRole("textbox").fill("The menu could use a dark mode.");
+  await again.getByRole("button", { name: en.feedback.submit }).click();
+  await expect(again).toBeHidden();
+
+  // The player moves on while the thanks message shows; when it goes, focus stays.
+  const thanks = page.getByText(en.feedback.success);
+  const arcade = page.getByRole("link", { name: new RegExp(en.nav.arcade) });
+
+  await expect(thanks).toBeVisible();
+  await arcade.focus();
+  // Sentry's thanks message stays 5s (SUCCESS_MESSAGE_TIMEOUT in @sentry/feedback).
+  await page.clock.fastForward(5000);
+  await expect(thanks).toBeHidden();
+  await expect(arcade).toBeFocused();
+});
+
 test("the account menu's shortcuts lead to the account page, where the username changes", async ({
   page,
 }) => {
