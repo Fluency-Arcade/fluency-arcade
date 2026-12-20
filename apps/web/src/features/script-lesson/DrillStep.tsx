@@ -12,6 +12,7 @@ import { SpeakerIcon } from "../../components/icons/SpeakerIcon";
 import { Button } from "../../components/ui/Button";
 import { ChoiceButton } from "../../components/ui/ChoiceButton";
 import { useChoiceKeys } from "../../game/minigames/shared/ChoiceControls";
+import { useFocusIfLost } from "./useFocusIfLost";
 
 import s from "./script.module.css";
 
@@ -42,6 +43,10 @@ export function DrillStep({
   const pick = state.picks.at(state.round);
   const options = round?.options ?? NO_OPTIONS;
 
+  // The row itself takes focus as the drill opens (before `useChoiceKeys`
+  // would give it to the first answer), so a second Enter on PRACTISE
+  // answers nothing unseen; keys 1 to 4 still pick.
+  useFocusIfLost(rowRef);
   useChoiceKeys(rowRef, round != null && pick == null, options, onAnswer);
 
   if (!round) {
@@ -85,6 +90,7 @@ export function DrillStep({
       </div>
       <div
         ref={rowRef}
+        tabIndex={-1}
         role="group"
         aria-label={t("script.sounds")}
         className={s.picks}
