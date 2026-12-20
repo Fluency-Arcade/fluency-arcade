@@ -140,3 +140,38 @@ export function bubbleScale(
 
 /** Where a served traveller's points rise, from the ground line. */
 export const POINTS = { top: -36, left: 64 } as const;
+
+/**
+ * How big the ticket's boxes (`natural` points wide) are drawn in a body
+ * `room` points wide: full size when they fit, smaller on a narrow phone, as
+ * the web's size step shrinks them. Full size until both are measured.
+ */
+export const fitScale = (room: number, natural: number): number =>
+  room > 0 && natural > room ? room / natural : 1;
+
+/**
+ * How wide the bubble may grow in a scene `width` points wide: a written
+ * round's words reach the scene's right edge, less 4 art pixels, but never
+ * narrower than a heard round's bubble (the board's 108), and never wider
+ * than the scene less 4 art pixels each side. A heard one's until measured.
+ */
+export function bubbleMaxWidth(width: number, written: boolean): number {
+  const heard = pt(BUBBLE.maxWidth);
+
+  if (!written || width <= 0) {
+    return heard;
+  }
+
+  return Math.min(Math.max(heard, width - pt(BUBBLE.left + 4)), width - pt(8));
+}
+
+/**
+ * Where the bubble's left edge sits in a scene `width` points wide when it
+ * is drawn `drawn` points wide: by the traveller's head when it fits; on a
+ * narrow phone further left, so it ends 4 art pixels from the right edge,
+ * but never past the scene's left. By the head until both are measured.
+ */
+export const bubbleLeft = (width: number, drawn: number): number =>
+  width > 0 && drawn > 0
+    ? Math.max(0, Math.min(pt(BUBBLE.left), width - pt(4) - drawn))
+    : pt(BUBBLE.left);

@@ -9,7 +9,16 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { ART } from "../../../lib/pixelSteps.ts";
-import { bubbleScale, FLOOR, openFloor } from "./sceneLayout.ts";
+import {
+  BUBBLE,
+  bubbleLeft,
+  bubbleMaxWidth,
+  bubbleScale,
+  fitScale,
+  FLOOR,
+  openFloor,
+  pt,
+} from "./sceneLayout.ts";
 
 describe("openFloor", () => {
   it("stands the queue where the board does in a tall scene", () => {
@@ -42,5 +51,53 @@ describe("bubbleScale", () => {
 
   it("draws it full size before it is measured", () => {
     assert.equal(bubbleScale(100 * ART, 4, 0), 1);
+  });
+});
+
+describe("fitScale", () => {
+  it("keeps the ticket's boxes full size when they fit", () => {
+    assert.equal(fitScale(300, 230), 1);
+    assert.equal(fitScale(230, 230), 1);
+  });
+
+  it("shrinks them to the room a narrow phone's ticket has", () => {
+    assert.equal(fitScale(115, 230), 0.5);
+  });
+
+  it("keeps them full size until both widths are measured", () => {
+    assert.equal(fitScale(0, 230), 1);
+    assert.equal(fitScale(115, 0), 1);
+  });
+});
+
+describe("bubbleLeft", () => {
+  it("puts the bubble by the traveller's head when it fits", () => {
+    assert.equal(bubbleLeft(400, 120), pt(BUBBLE.left));
+  });
+
+  it("moves it left on a narrow phone, so it ends 4 art pixels from the right edge", () => {
+    assert.equal(bubbleLeft(240, 120), 240 - pt(4) - 120);
+  });
+
+  it("never past the scene's left edge, and by the head until measured", () => {
+    assert.equal(bubbleLeft(240, 300), 0);
+    assert.equal(bubbleLeft(0, 120), pt(BUBBLE.left));
+    assert.equal(bubbleLeft(240, 0), pt(BUBBLE.left));
+  });
+});
+
+describe("bubbleMaxWidth", () => {
+  it("lets written words reach the scene's right edge, less 4 art pixels", () => {
+    assert.equal(bubbleMaxWidth(500, true), 500 - pt(BUBBLE.left + 4));
+  });
+
+  it("keeps a written bubble at least as wide as a heard one, within the scene", () => {
+    assert.equal(bubbleMaxWidth(240, true), pt(BUBBLE.maxWidth));
+    assert.equal(bubbleMaxWidth(200, true), 200 - pt(8));
+  });
+
+  it("keeps a heard bubble to the board's width, and any bubble until measured", () => {
+    assert.equal(bubbleMaxWidth(500, false), pt(BUBBLE.maxWidth));
+    assert.equal(bubbleMaxWidth(0, true), pt(BUBBLE.maxWidth));
   });
 });

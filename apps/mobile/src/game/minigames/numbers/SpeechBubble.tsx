@@ -17,7 +17,7 @@ import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
 import { ListenIcon } from "../listening/ListenIcon";
 import type { useSpokenWord } from "../listening/useSpokenWord";
-import { pt } from "./sceneLayout";
+import { bubbleMaxWidth } from "./sceneLayout";
 
 /** REPLAY's tail, down to the traveller: its ink edge, and the bubble's fill inside. */
 const TAIL = {
@@ -52,7 +52,7 @@ export function SpeechBubble({
   const { prompt } = round;
   const live = phase === "playing";
   const { voiceless } = spoken;
-  const wordsSize = Math.min(WORDS_SIZE, (sceneWidth - pt(100)) / 8);
+  const wordsSize = Math.min(WORDS_SIZE, bubbleMaxWidth(sceneWidth, true) / 8);
 
   if (outcome && !live) {
     return (

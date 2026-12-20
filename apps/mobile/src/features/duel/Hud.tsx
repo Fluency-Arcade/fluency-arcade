@@ -1,6 +1,6 @@
 import { RULES } from "@fluency-arcade/core/config/game";
 import { type DuelState, padScore } from "@fluency-arcade/core/game/duel";
-import type { ReactNode } from "react";
+import { type ReactNode, useState } from "react";
 import { Animated, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
@@ -103,12 +103,31 @@ export function Hud({
 /** Over the score: the account's best once read, an arcade game's stage before it. */
 function BestLine({ state, arcade }: { state: DuelState; arcade: boolean }) {
   const t = useTranslations();
+  // A narrow phone has no room for STAGE and BEST on one line: once it wraps, each gets its own.
+  const [stacked, setStacked] = useState(false);
   const best = state.best != null && t("best", { score: padScore(state.best) });
+  const stage = t("arcade.stage", { stage: state.stage });
+
+  if (arcade && stacked) {
+    return (
+      <>
+        <Text style={styles.best}>{stage}</Text>
+        {best && <Text style={styles.best}>{best}</Text>}
+      </>
+    );
+  }
 
   if (arcade) {
     return (
-      <Text style={styles.best}>
-        {t("arcade.stage", { stage: state.stage })}
+      <Text
+        style={styles.best}
+        onTextLayout={(e) => {
+          if (e.nativeEvent.lines.length > 1) {
+            setStacked(true);
+          }
+        }}
+      >
+        {stage}
         {best && ` · ${best}`}
       </Text>
     );
@@ -158,7 +177,12 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
     color: colors.playerInk,
   },
-  scoreBox: { alignItems: "flex-end", marginLeft: "auto" },
+  scoreBox: {
+    flexShrink: 1,
+    minWidth: 0,
+    alignItems: "flex-end",
+    marginLeft: "auto",
+  },
   // The account's best score, over the score, once read.
   best: {
     fontFamily: fonts.pixel,

@@ -3,6 +3,8 @@ import { StyleSheet, Text, View } from "react-native";
 
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
+import { FitWidth } from "./FitWidth";
+
 /** The perforation's dashes down the stub's edge: 4 points of ink, then 5 of gap. */
 const PERF_DASHES = 12;
 
@@ -42,7 +44,7 @@ export function TicketFrame({
       </View>
       <View style={styles.body}>
         <Text style={[styles.ask, blank && styles.hidden]}>{ask}</Text>
-        {children}
+        <FitWidth>{children}</FitWidth>
       </View>
       <View style={styles.barcode}>
         {/* Index keys: the bars are fixed. */}

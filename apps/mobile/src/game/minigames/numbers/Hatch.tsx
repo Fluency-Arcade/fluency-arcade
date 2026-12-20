@@ -13,7 +13,15 @@ import { useReduceMotion } from "@/lib/useReduceMotion";
 import { colors } from "@/theme/theme";
 
 import { useSpokenWord } from "../listening/useSpokenWord";
-import { BUBBLE, bubbleScale, pt, standing, WINDOW_X } from "./sceneLayout";
+import {
+  BUBBLE,
+  bubbleLeft,
+  bubbleMaxWidth,
+  bubbleScale,
+  pt,
+  standing,
+  WINDOW_X,
+} from "./sceneLayout";
 import { SpeechBubble } from "./SpeechBubble";
 import { Stepping } from "./Stepping";
 import { TravellerSprite } from "./TravellerSprite";
@@ -66,9 +74,9 @@ export function Hatch({
   const still = useReduceMotion();
   // Walking up from the queue until they reach the window.
   const [walking, setWalking] = useState(walkUp);
-  // The bubble's height as laid out: a short scene draws it smaller to fit.
-  const [bubbleHeight, setBubbleHeight] = useState(0);
-  const scale = bubbleScale(scene.height, floor, bubbleHeight);
+  // The bubble's size as laid out: a short scene draws it smaller to fit, a narrow one further left.
+  const [bubble, setBubble] = useState({ width: 0, height: 0 });
+  const scale = bubbleScale(scene.height, floor, bubble.height);
   const shown = walking && !still ? "walk" : face;
   const atWindow = { ...standing(WINDOW_X), zIndex: 7 };
   // Keyed by face, so a hop or a fume plays from its start.
@@ -90,13 +98,16 @@ export function Hatch({
         <View style={atWindow}>{sprite}</View>
       )}
       <View
-        onLayout={(e) => setBubbleHeight(e.nativeEvent.layout.height)}
+        onLayout={(e) => {
+          const { width, height } = e.nativeEvent.layout;
+
+          setBubble({ width, height });
+        }}
         style={[
           styles.bubble,
           {
-            maxWidth: round.written
-              ? (scene.width - pt(BUBBLE.left + 4)) / scale
-              : pt(BUBBLE.maxWidth),
+            left: bubbleLeft(scene.width, bubble.width * scale),
+            maxWidth: bubbleMaxWidth(scene.width, !!round.written) / scale,
             transform: [{ scale }],
           },
         ]}
@@ -144,7 +155,6 @@ const styles = StyleSheet.create({
   bubble: {
     position: "absolute",
     bottom: pt(60 + BUBBLE.feet),
-    left: pt(BUBBLE.left),
     zIndex: 11,
     alignItems: "flex-start",
     gap: 6,
