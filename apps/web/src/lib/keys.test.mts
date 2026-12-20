@@ -24,9 +24,15 @@ describe("numberKey", () => {
     assert.equal(numberKey(press("4"), 4), 4);
   });
 
-  it("ignores numbers past the last option, 0 and other keys", () => {
+  it("reads 0 as the tenth, where there are ten or more", () => {
+    assert.equal(numberKey(press("0"), 10), 10);
+    assert.equal(numberKey(press("0"), 12), 10);
+  });
+
+  it("ignores numbers past the last option, 0 under ten options and other keys", () => {
     assert.equal(numberKey(press("5"), 4), undefined);
     assert.equal(numberKey(press("0"), 4), undefined);
+    assert.equal(numberKey(press("0"), 9), undefined);
     assert.equal(numberKey(press("a"), 4), undefined);
     assert.equal(numberKey(press("12"), 20), undefined);
   });

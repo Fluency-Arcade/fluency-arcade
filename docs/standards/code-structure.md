@@ -6,7 +6,7 @@ Part of the code standards; [`docs/standards.md`](../standards.md) is the index.
 
 - **The smallest change that does the job.** No options, props or config nobody asked for; no abstraction for one caller. Why: every knob is code to read and test.
 - **Reuse before adding**: `isAcceptedAnswer` for any answer check, `LangSpan`/`Template` for tagged text, the registry helpers for pack content, `RULES`/`FUSE` in `packages/core/src/config/game.ts` for numbers, the interface text in `src/i18n/` for copy, the shared controls in `src/components/ui/` (ADR 0013), the existing CSS modules and `--s`/`--px` for sizing. Why: two copies drift.
-- **No dead code**: remove what the change made unused, and no commented-out code. `pnpm knip` fails CI on an unused file, export or dependency; an export only its own file uses isn't exported. A real false positive goes in `knip.json` with a comment saying why. Why: it misleads the next reader.
+- **No dead code**: remove what the change made unused, and no commented-out code. `pnpm knip` fails CI on an unused file, export or dependency; an export only its own file uses isn't exported. A real false positive goes in `knip.json` with a comment saying why. knip doesn't see interface text, so a key in `packages/core/src/i18n/en.ts` the change stopped using (or never used) is removed by hand. Why: it misleads the next reader.
 - **Comments say why or what a value means, in glossary terms**, not what the next line does. Name things with **glossary** words (`round`, `fuse`, `missed item`, never `question`, `timer`, `weak word`). Why: one vocabulary in code, issues and the game.
 
 ## Size, state and structure (§5)

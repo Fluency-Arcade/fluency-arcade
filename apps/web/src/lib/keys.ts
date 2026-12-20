@@ -31,8 +31,9 @@ type KeyPress = Pick<
 >;
 
 /**
- * The number key pressed, 1 to `count`, for picking an answer option, an
- * ARCADE card or a settings chip; undefined for any other key. A number with Alt, Ctrl
+ * The number key pressed, 1 to `count` (0 is the tenth), for picking an
+ * answer option, an ARCADE card, a settings chip or a level check topic;
+ * undefined for any other key. A number with Alt, Ctrl
  * or Meta held belongs to the browser (Cmd+1 switches tabs), and a held
  * key's repeats would pick again.
  */
@@ -42,12 +43,12 @@ export function numberKey(e: KeyPress, count: number): number | undefined {
     e.ctrlKey ||
     e.metaKey ||
     e.repeat ||
-    !/^[1-9]$/.test(e.key)
+    !/^[0-9]$/.test(e.key)
   ) {
     return undefined;
   }
 
-  const n = Number(e.key);
+  const n = e.key === "0" ? 10 : Number(e.key);
 
   return n <= count ? n : undefined;
 }

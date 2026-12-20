@@ -32,6 +32,64 @@ function statusOf(band: Band, level: number, result: BandResult | undefined) {
   return result ? "failed" : "unchecked";
 }
 
+/** A text of a result's row: one, or a longer one and a phone's shorter one. */
+type RowText = string | { wide: string; narrow: string };
+
+function Texts({ text }: { text: RowText }) {
+  return typeof text === "string" ? (
+    text
+  ) : (
+    <>
+      <span className={l.wide}>{text.wide}</span>
+      <span className={l.narrow}>{text.narrow}</span>
+    </>
+  );
+}
+
+/** One row of a result's list (board Lv59BDesk): its dot, its name and its score. */
+export function ResultRow({
+  dot,
+  name,
+  stat,
+  muted = false,
+}: {
+  dot: string;
+  name: RowText;
+  stat: RowText;
+  /** A score set back, as a band not checked. */
+  muted?: boolean;
+}) {
+  return (
+    <li className={l.bandRow}>
+      <span className={`${l.dot} ${dot}`} aria-hidden="true" />
+      <span className={l.bandName}>
+        <Texts text={name} />
+      </span>
+      <span className={`${l.bandStat} ${muted ? l.bandStatMuted : ""}`}>
+        <Texts text={stat} />
+      </span>
+    </li>
+  );
+}
+
+/** The quick check's row of a result's list: its words right, of how many asked. */
+export function QuickRow({ quick }: { quick: { right: number; of: number } }) {
+  const t = useTranslations();
+
+  const counts = { n: quick.right, of: quick.of };
+
+  return (
+    <ResultRow
+      dot={l.dotPassed}
+      name={t("levelCheck.quickHeading")}
+      stat={{
+        wide: t("levelCheck.quickRight", counts),
+        narrow: t("levelCheck.quickRightShort", counts),
+      }}
+    />
+  );
+}
+
 /**
  * The result's list (board Lv59BDesk): each band, passed, at your level or
  * not checked, with the real words tapped, and the quick check's score;
@@ -82,40 +140,22 @@ export function BandRows({
         const status = statusOf(band, level, r);
 
         return (
-          <li key={band} className={l.bandRow}>
-            <span className={`${l.dot} ${DOT[status]}`} aria-hidden="true" />
-            <span className={l.bandName}>
-              <span className={l.wide}>{t(`levelCheck.bands.${band}`)}</span>
-              <span className={l.narrow}>
-                {t(`levelCheck.bandsShort.${band}`)}
-              </span>
-            </span>
-            <span
-              className={`${l.bandStat} ${status === "unchecked" ? l.bandStatMuted : ""}`}
-            >
-              <span className={l.wide}>{statText(status, r, false)}</span>
-              <span className={l.narrow}>{statText(status, r, true)}</span>
-            </span>
-          </li>
+          <ResultRow
+            key={band}
+            dot={DOT[status]}
+            name={{
+              wide: t(`levelCheck.bands.${band}`),
+              narrow: t(`levelCheck.bandsShort.${band}`),
+            }}
+            stat={{
+              wide: statText(status, r, false),
+              narrow: statText(status, r, true),
+            }}
+            muted={status === "unchecked"}
+          />
         );
       })}
-      {quick && (
-        <li className={l.bandRow}>
-          <span className={`${l.dot} ${l.dotPassed}`} aria-hidden="true" />
-          <span className={l.bandName}>{t("levelCheck.quickHeading")}</span>
-          <span className={l.bandStat}>
-            <span className={l.wide}>
-              {t("levelCheck.quickRight", { n: quick.right, of: quick.of })}
-            </span>
-            <span className={l.narrow}>
-              {t("levelCheck.quickRightShort", {
-                n: quick.right,
-                of: quick.of,
-              })}
-            </span>
-          </span>
-        </li>
-      )}
+      {quick && <QuickRow quick={quick} />}
     </ul>
   );
 }

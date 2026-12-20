@@ -143,8 +143,6 @@ export function groupByLabel<E extends LabelledItem>(
   return byLabel((label) =>
     items
       .filter((i) => i.label.label === label)
-      .toSorted(
-        (a, b) => sameLabelOrder(a, b) || a.itemId.localeCompare(b.itemId),
-      ),
+      .sort((a, b) => sameLabelOrder(a, b) || a.itemId.localeCompare(b.itemId)),
   );
 }

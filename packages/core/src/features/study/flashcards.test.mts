@@ -13,6 +13,7 @@ import {
   RATINGS,
 } from "../../game/fsrs/cardOf.ts";
 import {
+  answerFits,
   firstRatings,
   ratingFits,
   sessionComeBackTimes,
@@ -227,6 +228,51 @@ describe("sessionComeBackTimes", () => {
         [before, { at: new Date(start + 2000), right: false, rating: "again" }],
         now,
       ),
+    );
+  });
+});
+
+describe("answerFits", () => {
+  it("has an answer and its time exactly when the round didn't time out", () => {
+    const at = { given: "x", answerMs: 900 };
+    const none = { given: null, answerMs: null };
+
+    assert.equal(
+      answerFits("word-strike", { outcome: "correct", ...at }),
+      true,
+    );
+    assert.equal(
+      answerFits("word-strike", { outcome: "timeout", ...none }),
+      true,
+    );
+    assert.equal(
+      answerFits("word-strike", { outcome: "timeout", ...at }),
+      false,
+    );
+    assert.equal(
+      answerFits("word-strike", { outcome: "correct", ...none }),
+      false,
+    );
+  });
+
+  it("lets a flashcard rated EASY have no time: a word known before it was shown (#996)", () => {
+    const card = { outcome: "correct", given: null } as const;
+
+    assert.equal(
+      answerFits("flashcards", { ...card, answerMs: 1200, rating: "good" }),
+      true,
+    );
+    assert.equal(
+      answerFits("flashcards", { ...card, answerMs: null, rating: "easy" }),
+      true,
+    );
+    assert.equal(
+      answerFits("flashcards", { ...card, answerMs: null, rating: "good" }),
+      false,
+    );
+    assert.equal(
+      answerFits("word-strike", { ...card, answerMs: null, rating: "easy" }),
+      false,
     );
   });
 });
