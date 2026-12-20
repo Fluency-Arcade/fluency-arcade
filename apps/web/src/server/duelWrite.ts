@@ -14,6 +14,7 @@ import {
 } from "@fluency-arcade/core/features/story/storyRecord";
 import {
   answerFits,
+  flashcardAsks,
   ratingFits,
 } from "@fluency-arcade/core/features/study/flashcards";
 import { RATINGS } from "@fluency-arcade/core/game/fsrs/cardOf";
@@ -122,11 +123,11 @@ function lookup(pack: LanguagePack): PackPrompts {
 /**
  * Whether the round's prompt kind is one the duel asks: a minigame with a
  * direction asks every round that way, one without never does, and a
- * flashcard session asks its direction's word kind.
+ * flashcard session asks its direction's word kind, or either under BOTH.
  */
 function asksKind(d: MinigameDuel, r: RoundRecord): boolean {
   if (d.minigameId === FLASHCARDS_ID) {
-    return d.direction !== null && r.promptKind === d.direction;
+    return flashcardAsks(d.direction, r.promptKind);
   }
 
   const kinds: readonly string[] = MINIGAME_PROMPT_KINDS[d.minigameId];

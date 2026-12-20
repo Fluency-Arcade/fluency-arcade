@@ -22,7 +22,7 @@ const LONG_PROMPT = 8;
 
 /**
  * One flashcard (board St58A*, card front and flipped): the prompt on its
- * front, in the direction's prompt kind (the target word, or its main
+ * front, in its direction's prompt kind (the target word, or its main
  * meaning), which a click, Space or Enter flips; then the answer (the target
  * word, its meanings and its pack note) over the four ratings.
  */
@@ -46,7 +46,7 @@ export function Flashcard({
 }) {
   const t = useTranslations();
   const { target, base } = run.pack.meta;
-  const asksTarget = run.direction === "toBase";
+  const asksTarget = card.direction === "toBase";
   const prompt = asksTarget ? item.target : item.base[0];
 
   if (session.flippedAt === null) {

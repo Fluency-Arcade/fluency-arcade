@@ -4,8 +4,8 @@ export function AccountDataSection() {
     <>
       <h2>What we keep when you sign in</h2>
       <p>
-        Signing in is optional. When you sign in with Google, GitHub, Discord or
-        Apple, or with an email and password, we keep:
+        Signing in is optional. When you sign in with Google or Apple, or with
+        an email and password, we keep:
       </p>
       <ul>
         <li>

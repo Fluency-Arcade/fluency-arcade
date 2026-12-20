@@ -30,8 +30,12 @@ export const SETTING_KEYS = {
   listeningText: "word-duel:listening-text",
   /** Study mode's direction switch (#764), apart from the minigames' direction. */
   studyDirection: "word-duel:study-direction",
-  /** Each study deck's exercise (#786), under `word-duel:study-exercise:<study set>`. */
+  /** Each study deck's exercise (#786), under `word-duel:study-exercise:<study set>`; the mobile app's until #1094. */
   studyExercise: "word-duel:study-exercise",
+  /** The study screen's TYPE (#1090), one for every deck. */
+  studyType: "word-duel:study-type",
+  /** Whether the study screen's DIRECTION is on BOTH (#1090); `studyDirection` keeps the last single direction. */
+  studyBoth: "word-duel:study-both",
   /** Story mode's difficulty, the one last picked on a scene page (#594). */
   storyDifficulty: "word-duel:story-difficulty",
   /** WORDS FROM, the Wordbook's share of a word mix (#771); unset until the player first moves it. */
@@ -40,7 +44,7 @@ export const SETTING_KEYS = {
   levelNudges: "word-duel:level-nudges",
   /** Each word game's TOPIC with WORDS (#593), under `gameSettingKey`: a topic id, or `all`. */
   topic: "word-duel:topic",
-  /** Avalanche run's and Dance-off's TOPIC under SENTENCES (#1005), kept apart from WORDS' under `gameSettingKey`: a topic id, a grammar item's id, or `all`. */
+  /** Avalanche run's and Dance-off's TOPIC under SENTENCES (#1005), kept apart from WORDS' under `gameSettingKey`: a topic id, or `all`. */
   sentenceTopic: "word-duel:sentence-topic",
 } as const;
 
@@ -475,6 +479,8 @@ export const STUDY = {
   dueSession: 20,
   /** The cards a NEW WORDS session deals. */
   newSession: 10,
+  /** The study screen's SIZE as it opens (#1090), cut to the deck's count. */
+  size: 10,
   /** The other cards shown before a card rated AGAIN comes back. */
   againGap: 3,
   /** The most items a MISSED set takes from a game over's address (#925): more than any run misses, and the address stays short. */

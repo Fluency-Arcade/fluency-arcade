@@ -182,13 +182,13 @@ Postgres (Neon, through the Vercel Marketplace) with Drizzle, and Better Auth fo
 
 **Local setup**
 
-1. Copy `.env.example` to `.env.local`; each value's comment says where its dev value comes from. `vercel link` to the Word Duel project and `vercel env pull .env.local` fills most of them from the Development environment (`BETTER_AUTH_URL=http://localhost:3000`, the dev GitHub app), but the Neon integration gives it prod's database: replace `DATABASE_URL` and `DATABASE_URL_UNPOOLED` with the `dev` branch's connection strings and delete the `PG*` and `POSTGRES_*` lines. Put local-only overrides in `.env.development.local`, which the pull doesn't touch.
+1. Copy `.env.example` to `.env.local`; each value's comment says where its dev value comes from. `vercel link` to the Word Duel project and `vercel env pull .env.local` fills most of them from the Development environment (`BETTER_AUTH_URL=http://localhost:3000`), but the Neon integration gives it prod's database: replace `DATABASE_URL` and `DATABASE_URL_UNPOOLED` with the `dev` branch's connection strings and delete the `PG*` and `POSTGRES_*` lines. Put local-only overrides in `.env.development.local`, which the pull doesn't touch.
 2. Without Vercel access, fill `.env.local` by hand: a Postgres `DATABASE_URL`, `BETTER_AUTH_SECRET` (`openssl rand -base64 32`), `BETTER_AUTH_URL=http://localhost:3000`, and a client id and secret for each provider. A provider without both is left out. `OPERATOR_NAME` and `OPERATOR_EMAIL` name the operator on the Privacy Policy and Terms of Service; without them local builds and previews show placeholders, and a production build fails.
 3. `pnpm db:migrate` to create the tables. It names the host it migrates: check that it's the dev branch.
 
-In Vercel, `BETTER_AUTH_URL`, `BETTER_AUTH_SECRET` and the GitHub id and secret have different values for Production and Development. Google and Discord use one app for both. `OPERATOR_NAME` and `OPERATOR_EMAIL` must be set for Production; they're read at build time, so a change needs a redeploy.
+In Vercel, `BETTER_AUTH_URL` and `BETTER_AUTH_SECRET` have different values for Production and Development. Google uses one app for both. `OPERATOR_NAME` and `OPERATOR_EMAIL` must be set for Production; they're read at build time, so a change needs a redeploy.
 
-**OAuth apps**: each provider needs the callback `<BETTER_AUTH_URL>/api/auth/callback/<google|github|discord|apple>`, once for `http://localhost:3000` and once for production. GitHub allows one callback per app, so make a dev app and a production app. Apple accepts only HTTPS return URLs, so it is set up for production only; without its keys the Apple button doesn't show.
+**OAuth apps**: each provider needs the callback `<BETTER_AUTH_URL>/api/auth/callback/<google|apple>`, once for `http://localhost:3000` and once for production. Apple accepts only HTTPS return URLs, so it is set up for production only; without its keys the Apple button doesn't show.
 
 **Sign in with Apple** (needs the Apple Developer Program, $99 a year):
 
@@ -213,6 +213,8 @@ In Vercel, `BETTER_AUTH_URL`, `BETTER_AUTH_SECRET` and the GitHub id and secret 
 
 1. Make a Resend account (the free tier sends 3,000 emails a month, 100 a day) and add the domain `fluencyarcade.com`. Add the DNS records it gives at 123reg; they don't touch the existing hello@ forwarding.
 2. Once Resend shows the domain verified, make an API key with sending access and set it as `RESEND_API_KEY` in Vercel's Production environment, then redeploy.
+
+**Feedback**: the account menu's SEND FEEDBACK opens Sentry's User Feedback form, which sends to the web Sentry project (ADR 0020). It shows only when `NEXT_PUBLIC_SENTRY_DSN` is set, so locally it needs that line in `.env.local`. The email to Matt for each new one is a Sentry issue alert on the User Feedback category, set in Sentry's dashboard.
 
 **Schema changes** (ADR 0014): edit `src/server/schema.ts`, run `pnpm db:generate` and commit the new file in `drizzle/`, then `pnpm db:migrate` to apply it to dev. Never edit a migration that is already on `main`; add a new one.
 
@@ -246,7 +248,7 @@ The first time, with a cable:
 1. In Xcode, open **Settings → Accounts** and sign in with your Apple ID.
 2. Plug the iPhone into the Mac, unlock it and tap **Trust** when it asks about this computer.
 3. On the iPhone, turn on **Settings → Privacy & Security → Developer Mode** and restart when it asks (the switch shows up once Xcode has seen the phone).
-4. Run `pnpm --filter @fluency-arcade/mobile ios --device --configuration Release` from the repo root and pick your iPhone. The first run makes `apps/mobile/ios`.
+4. Run `pnpm --filter @fluency-arcade/mobile ios --device --configuration Release` from the repo root and pick your iPhone. The first run makes `apps/mobile/ios`. A Release build uploads its source maps to Sentry, so export `SENTRY_AUTH_TOKEN` in the shell first (or add `SENTRY_DISABLE_AUTO_UPLOAD=true` to build without uploading; see **Crash reports** below).
 5. If the build stops on signing, open `apps/mobile/ios/FluencyArcade.xcworkspace`, select the **FluencyArcade** target, and under **Signing & Capabilities** pick your **(Personal Team)**. If Xcode says the bundle identifier is taken, set `ios.bundleIdentifier` in `app.json` to one of your own (for example `com.yourname.fluencyarcade`), but don't commit it. Then run step 4 again.
 6. The first launch is blocked until you trust yourself: on the iPhone, open **Settings → General → VPN & Device Management**, tap your Apple ID under Developer App and tap **Trust**.
 
@@ -261,7 +263,9 @@ An app signed by a free Apple ID stops opening after 7 days. Run step 4 again to
 
 The first run makes the native projects in `apps/mobile/ios` and `apps/mobile/android` (not committed; configure them in `app.json`, never by hand). Add a package with `pnpm exec expo install <package>`, which picks the version the Expo SDK needs. The app's checks (`lint`, `typecheck`, `test`, knip, formatting) run with the root ones; native builds don't run on CI yet (#507).
 
-**Signing in and saving.** The app signs in through Better Auth's Expo plugin (ADR 0006): the provider's page opens in the system browser sheet and returns to the app's `fluencyarcade://` scheme, and the session's cookie is kept in the device's secure store. The app can't call server actions, so it uses API routes in `apps/web/src/app/api`, each a thin wrapper around the function the web's server action calls:
+**Crash reports.** A Release build reports crashes and errors to the app's own Sentry project (ADR 0020), with `@sentry/react-native` set up as Sentry's Expo guide says (the config plugin in `app.json`, `metro.config.js`, `Sentry.init` and `Sentry.wrap` in `src/app/_layout.tsx`). Its DSN is `EXPO_PUBLIC_SENTRY_DSN` in `apps/mobile/.env.production`; `.env.development` has none, so a development build sends nothing. A report carries the account id and nothing else about the player. A Release build uploads its source maps and debug files so a report's stack trace is readable, which needs a Sentry auth token in the shell that runs the build: `export SENTRY_AUTH_TOKEN=<token>` (from Sentry's **Settings → Auth Tokens**), never in a committed file. Without it the upload step fails the build; to build without uploading (the reports' stack traces are then minified), run it with `SENTRY_DISABLE_AUTO_UPLOAD=true`.
+
+**Signing in and saving.** The app signs in through Better Auth's Expo plugin (ADR 0006): Apple on iPhone and Google sign in natively, sending the provider's ID token to the server. Google's client ids are `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` and `EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID` in `apps/mobile/.env.development` and `.env.production`; the iOS one is empty until Google's iOS client is set up, and until then iPhone signs in to Google in the browser sheet. `apps/mobile/app.config.ts` adds the Google plugin, with the iOS client id reversed as its `iosUrlScheme` once it is set. The other providers' pages open in the system browser sheet and return to the app's `fluencyarcade://` scheme. The session's cookie is kept in the device's secure store. The app can't call server actions, so it uses API routes in `apps/web/src/app/api`, each a thin wrapper around the function the web's server action calls:
 
 | Route | What it does | Server action it matches |
 | --- | --- | --- |
@@ -274,7 +278,7 @@ The first run makes the native projects in `apps/mobile/ios` and `apps/mobile/an
 | `GET /api/packs/[packId]/game-over?item=…` | Game over's reads: miss totals and word notes for the items one game missed | `loadGameOverReads` |
 | `GET /api/packs/[packId]/daily` | Where the account stands today in the pack's daily challenge: the day, the streak, whether it is done. A daily run itself is recorded by `POST /api/duels`, with its `daily.day` | `loadDaily` |
 | `GET /api/packs/[packId]/wordbook` | Every item of the account's Wordbook grouped by label, with FOCUS TODAY and PROGRESS; the app searches, filters and shows each group's first rows with core's rules | (the web reads it with the page) |
-| `GET /api/packs/[packId]/study` | Study mode's shelf: each direction's DUE deck, the average answer time and the NEW WORDS at each difficulty | (the web reads it with `/study`) |
+| `GET /api/packs/[packId]/study` | Study mode's decks: DUE each way and both, NEW WORDS at each difficulty, TROUBLE WORDS, LEARNING, JUST MET, SOLID and LAST GAME, each with its count and first card, and the average answer time | (the web reads it with `/study`) |
 | `POST /api/packs/[packId]/study/deal` | A flashcard session's cards from one study set (`{ set, direction, difficulty, sceneId?, missedIds? }`); the session itself is recorded by `POST /api/duels`, with each round's `rating` | `loadStudyDeal` |
 | `GET /api/packs/[packId]/words/[itemId]/stats` | An opened Wordbook row's stats (the web's own route) | (the web fetches it too) |
 

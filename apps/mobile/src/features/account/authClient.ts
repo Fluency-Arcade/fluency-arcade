@@ -3,10 +3,7 @@ import { inferAdditionalFields } from "better-auth/client/plugins";
 import { createAuthClient } from "better-auth/react";
 import * as SecureStore from "expo-secure-store";
 
-/** An env value Expo set at build time, or `fallback` when it didn't. */
-function envText(value: unknown, fallback: string): string {
-  return typeof value === "string" && value !== "" ? value : fallback;
-}
+import { envText } from "@/lib/envText";
 
 /**
  * The server the app signs in to and saves games on: the local web app in

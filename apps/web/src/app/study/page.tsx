@@ -3,14 +3,10 @@ import {
   missedOfParams,
   studyMissedHref,
 } from "@fluency-arcade/core/features/study/missedLink";
-import {
-  deckWords,
-  sentenceCounts,
-} from "@fluency-arcade/core/features/study/studyExercises";
+import { studyDeckOf } from "@fluency-arcade/core/features/study/studyExercises";
 import { missedStudyIds } from "@fluency-arcade/core/features/study/studySets";
 import { modeName } from "@fluency-arcade/core/game/modeName";
 import { loadPack, loadScenes } from "@fluency-arcade/core/packs/index";
-import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
@@ -20,9 +16,12 @@ import { AreaFallback } from "@/components/ScreenFallbacks";
 import { shownPackId } from "@/features/language/packCookie";
 import { readChosenPack } from "@/features/language/server/chosenPack";
 import { loadStudyShelf } from "@/features/study/server/data/studyShelf";
-import { ShelfSkeleton } from "@/features/study/ShelfSkeleton";
 import type { LinkedSet } from "@/features/study/studyDealing";
 import { StudyScreen } from "@/features/study/StudyScreen";
+import {
+  StudyBarSkeleton,
+  StudySkeleton,
+} from "@/features/study/StudySkeleton";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();
@@ -35,16 +34,16 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * Study mode (#764): the shell is static, the top bar over the deck shelf's
- * skeleton; the screen streams in once the chosen pack, the account and
- * its decks are read (ADR 0018).
+ * Study mode (#764, #1090): the shell is static, the top bar over the
+ * options board's skeleton; the screen streams in once the chosen pack,
+ * the account and its decks are read (ADR 0018).
  */
 export default function StudyPage({ searchParams }: PageProps<"/study">) {
   return (
     <Suspense
       fallback={
-        <AreaFallback screen="study">
-          <ShelfSkeleton />
+        <AreaFallback screen="study" status={<StudyBarSkeleton />}>
+          <StudySkeleton />
         </AreaFallback>
       }
     >
@@ -66,12 +65,12 @@ async function Shelf({
     linkedSet(packId, params),
   ]);
 
-  // `?deck=due`, from the Wordbook's PRACTISE N DUE (#786): DUE's exercise list opens.
+  // `?deck=due`, from the Wordbook's PRACTISE N DUE (#786): DECK opens on DUE.
   return (
     <StudyScreen
       shelf={shelf}
       linked={linked}
-      dueOpen={params.deck === "due"}
+      opening={linked ? linked.set : params.deck === "due" ? "due" : null}
     />
   );
 }
@@ -101,7 +100,7 @@ async function linkedSet(
           set: "missed",
           itemIds,
           name: t("study.missedIn", { game }),
-          words: wordsOf(pack, itemIds),
+          deck: studyDeckOf(pack, itemIds),
           href: studyMissedHref(itemIds, missed.from),
         }
       : null;
@@ -118,15 +117,11 @@ async function linkedSet(
         set: "scene",
         id: scene.id,
         name: scene.name,
-        words: wordsOf(pack, sceneWordIds(scene)),
+        deck: studyDeckOf(pack, sceneWordIds(scene)),
         href: `/study?scene=${scene.id}`,
       }
     : null;
 }
-
-/** A linked deck's counts: it deals all its words, as every exercise. */
-const wordsOf = (pack: LanguagePack, itemIds: readonly string[]) =>
-  deckWords(itemIds.length, sentenceCounts(pack, itemIds), Infinity);
 
 async function readShelf(packId: string) {
   try {

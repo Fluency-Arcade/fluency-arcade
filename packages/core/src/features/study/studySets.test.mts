@@ -12,6 +12,7 @@ import type { Reason } from "../../game/types.ts";
 import type { LanguagePack } from "../../packs/types.ts";
 import {
   justMetStudyIds,
+  lastGameStudyIds,
   learningStudyIds,
   missedStudyIds,
   newWordIds,
@@ -50,6 +51,28 @@ describe("newWordIds", () => {
   it("takes every tier at HARD and the first at EASY", () => {
     assert.deepEqual(newWordIds(pack, new Set(), "hard"), ["a", "b", "c", "e"]);
     assert.deepEqual(newWordIds(pack, new Set(), "easy"), ["a", "e"]);
+  });
+});
+
+describe("lastGameStudyIds", () => {
+  it("is the words the game missed, wrong or timed out, in the order first missed", () => {
+    assert.deepEqual(
+      lastGameStudyIds(pack, [
+        { itemId: "a", outcome: "correct" },
+        { itemId: "c", outcome: "timeout" },
+        { itemId: "e", outcome: "wrong" },
+        { itemId: "c", outcome: "wrong" },
+        { itemId: "gr1", outcome: "wrong" },
+      ]),
+      ["c", "e"],
+    );
+  });
+
+  it("is empty for a game with nothing missed", () => {
+    assert.deepEqual(
+      lastGameStudyIds(pack, [{ itemId: "a", outcome: "correct" }]),
+      [],
+    );
   });
 });
 

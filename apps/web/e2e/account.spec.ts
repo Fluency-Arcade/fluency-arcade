@@ -98,6 +98,54 @@ test("deleting the account removes it", async ({
   await expect(signInButton(page)).toBeVisible();
 });
 
+test("SEND FEEDBACK opens Sentry's form, which closes back to the account chip and sends", async ({
+  page,
+}) => {
+  // The build's dummy DSN (playwright.config.ts): Sentry's reply, stubbed.
+  await page.route("https://127.0.0.1:59999/**", (route) =>
+    route.fulfill({ status: 200, body: "{}" }),
+  );
+  await page.clock.install();
+  await page.goto("/");
+
+  const openForm = async () => {
+    const menu = await openAccountMenu(page);
+
+    await menu
+      .getByRole("menuitem", { name: en.account.menu.feedback })
+      .click();
+
+    const form = page.getByRole("dialog", { name: en.feedback.formTitle });
+
+    await expect(form).toBeVisible();
+
+    return form;
+  };
+
+  const form = await openForm();
+
+  await form.getByRole("button", { name: en.feedback.cancel }).click();
+  await expect(form).toBeHidden();
+  await expect(accountChip(page)).toBeFocused();
+
+  const again = await openForm();
+
+  await again.getByRole("textbox").fill("The menu could use a dark mode.");
+  await again.getByRole("button", { name: en.feedback.submit }).click();
+  await expect(again).toBeHidden();
+
+  // The player moves on while the thanks message shows; when it goes, focus stays.
+  const thanks = page.getByText(en.feedback.success);
+  const arcade = page.getByRole("link", { name: new RegExp(en.nav.arcade) });
+
+  await expect(thanks).toBeVisible();
+  await arcade.focus();
+  // Sentry's thanks message stays 5s (SUCCESS_MESSAGE_TIMEOUT in @sentry/feedback).
+  await page.clock.fastForward(5000);
+  await expect(thanks).toBeHidden();
+  await expect(arcade).toBeFocused();
+});
+
 test("the account menu's shortcuts lead to the account page, where the username changes", async ({
   page,
 }) => {
@@ -163,7 +211,7 @@ test("a sign-in method unlinks, and the last one can't be", async ({
   signedIn,
 }) => {
   await testDb.insert(schema.account).values(
-    (["google", "github"] as const).map((providerId) => ({
+    (["google", "credential"] as const).map((providerId) => ({
       id: randomUUID(),
       accountId: randomUUID(),
       providerId,
@@ -172,31 +220,31 @@ test("a sign-in method unlinks, and the last one can't be", async ({
   );
   await page.goto("/account");
 
-  const unlink = (provider: "google" | "github") =>
+  const unlink = (provider: string) =>
     page.getByRole("button", {
-      name: t("account.unlinkAria", {
-        provider: en.account.providers[provider],
-      }),
+      name: t("account.unlinkAria", { provider }),
     });
+  const google = en.account.providers.google;
+  const email = en.account.email.methodName;
 
-  await expect(unlink("google")).toBeVisible();
+  await expect(unlink(email)).toBeVisible();
   // Apple isn't set up in the tests, so it isn't offered as a method.
   await expect(
     page.getByRole("button", {
       name: t("account.linkAria", { provider: en.account.providers.apple }),
     }),
   ).toBeHidden();
-  await expectHydrated(unlink("github"));
-  await unlink("github").click();
-  // Exact: "Link GitHub" is also inside "Unlink GitHub".
+  await expectHydrated(unlink(google));
+  await unlink(google).click();
+  // Exact: "Link Google" is also inside "Unlink Google".
   await expect(
     page.getByRole("button", {
-      name: t("account.linkAria", { provider: en.account.providers.github }),
+      name: t("account.linkAria", { provider: google }),
       exact: true,
     }),
   ).toBeVisible();
-  // Google is the last method left: no UNLINK, so the account keeps a way in.
-  await expect(unlink("google")).toBeHidden();
+  // Email is the last method left: no UNLINK, so the account keeps a way in.
+  await expect(unlink(email)).toBeHidden();
   await expect
     .poll(() =>
       testDb.$count(schema.account, eq(schema.account.userId, signedIn.id)),

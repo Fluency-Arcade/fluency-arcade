@@ -19,7 +19,7 @@ export default function TermsPage() {
   const mail = <a href={`mailto:${OPERATOR.email}`}>{OPERATOR.email}</a>;
 
   return (
-    <LegalScreen screen="terms" updated="14 December 2026">
+    <LegalScreen screen="terms" updated="20 December 2026">
       <PlayingTerms mail={mail} />
       <ServiceTerms mail={mail} />
     </LegalScreen>
@@ -48,11 +48,11 @@ async function PlayingTerms({ mail }: { mail: ReactNode }) {
       <h2>Accounts</h2>
       <p>
         An account is optional and keeps your scores and word history. You sign
-        in with Google, GitHub, Discord or Apple, or with an email and password.
-        With a provider, we never see your password there; with an email and
-        password, we keep the password only as a salted hash. Keep access to
-        your sign-in accounts and your password safe, since anyone who has them
-        can use your {GAME_NAME} account. What we keep and why is in the{" "}
+        in with Google or Apple, or with an email and password. With a provider,
+        we never see your password there; with an email and password, we keep
+        the password only as a salted hash. Keep access to your sign-in accounts
+        and your password safe, since anyone who has them can use your{" "}
+        {GAME_NAME} account. What we keep and why is in the{" "}
         <Link href="/privacy">{t("legal.privacyTitle")}</Link>.
       </p>
 

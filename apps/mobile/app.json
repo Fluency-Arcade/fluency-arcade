@@ -9,7 +9,8 @@
     "userInterfaceStyle": "dark",
     "backgroundColor": "#2a2440",
     "ios": {
-      "bundleIdentifier": "com.fluencyarcade.app"
+      "bundleIdentifier": "com.fluencyarcade.app",
+      "usesAppleSignIn": true
     },
     "android": {
       "package": "com.fluencyarcade.app",
@@ -34,12 +35,20 @@
       ],
       "expo-secure-store",
       "expo-web-browser",
+      "expo-apple-authentication",
       [
         "expo-audio",
         {
           "microphonePermission": false,
           "recordAudioAndroid": false,
           "enableBackgroundPlayback": false
+        }
+      ],
+      [
+        "@sentry/react-native/expo",
+        {
+          "organization": "fluency-arcade",
+          "project": "fluency-arcade-mobile"
         }
       ]
     ],

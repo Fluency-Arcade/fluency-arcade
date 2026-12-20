@@ -1,16 +1,23 @@
 import {
   DIFFICULTIES,
   DIRECTIONS,
+  HISTORY_LIMITS,
   STUDY,
 } from "@fluency-arcade/core/config/game";
 import { sceneWordIds } from "@fluency-arcade/core/features/story/scenes";
 import type { StudyCard } from "@fluency-arcade/core/features/study/flashcards";
 import {
+  cardDirections,
+  firstThenShuffled,
+} from "@fluency-arcade/core/features/study/studyDeal";
+import {
   exerciseDeal,
   STUDY_EXERCISES,
 } from "@fluency-arcade/core/features/study/studyExercises";
+import { STUDY_DIRECTIONS } from "@fluency-arcade/core/features/study/studyOptions";
 import {
   justMetStudyIds,
+  lastGameStudyIds,
   learningStudyIds,
   missedStudyIds,
   newWordIds,
@@ -20,10 +27,10 @@ import {
 } from "@fluency-arcade/core/features/study/studySets";
 import {
   cardAnswerOf,
+  type DueCard,
   dueCards,
   dueIdsOf,
 } from "@fluency-arcade/core/game/fsrs/dueCards";
-import { shuffle } from "@fluency-arcade/core/lib/random";
 import {
   isPackId,
   loadPack,
@@ -34,70 +41,91 @@ import { z } from "zod";
 import { readWordNotes } from "../../../server/data/notes";
 import { readAnsweredIds } from "./data/answered";
 import { readAnswerRows } from "./data/due";
+import { readLastGame } from "./data/lastGame";
 
 import "server-only";
 
-const dealSchema = z.strictObject({
-  packId: z.string().refine(isPackId),
-  set: z.enum(STUDY_SETS),
-  direction: z.enum(DIRECTIONS),
-  difficulty: z.enum(DIFFICULTIES),
-  /** SCENE's scene. */
-  sceneId: z.string().max(64).optional(),
-  /** MISSED's items, from a game over's STUDY MISSED. */
-  missedIds: z.array(z.string().max(64)).max(STUDY.missedMax).optional(),
-  /** The exercise STUDY plays; Flashcards when left out. A sentence drill deals only the words it can ask (#882). */
-  exercise: z.enum(STUDY_EXERCISES).optional(),
-});
+const dealSchema = z
+  .strictObject({
+    packId: z.string().refine(isPackId),
+    set: z.enum(STUDY_SETS),
+    /** BOTH (#1090) asks each card one way or the other, in Flashcards only. */
+    direction: z.enum(STUDY_DIRECTIONS),
+    difficulty: z.enum(DIFFICULTIES),
+    /** SCENE's scene. */
+    sceneId: z.string().max(64).optional(),
+    /** MISSED's items, from a game over's STUDY MISSED; left out, LAST GAME's (#1090). */
+    missedIds: z.array(z.string().max(64)).max(STUDY.missedMax).optional(),
+    /** The exercise STUDY plays; Flashcards when left out. A sentence drill deals only the words it can ask (#882). */
+    exercise: z.enum(STUDY_EXERCISES).optional(),
+    /** The study screen's SIZE (#1090); left out (the mobile app's deal), each set's own session size. */
+    size: z.int().min(1).max(HISTORY_LIMITS.maxRounds).optional(),
+  })
+  .refine(
+    (d) =>
+      d.direction !== "both" ||
+      d.exercise === undefined ||
+      d.exercise === "flashcards",
+  );
 
-/** The ids a study set deals as its exercise, before the cards are made. */
-async function dealtIds(
+type Deal = z.infer<typeof dealSchema>;
+
+/** The ids a study set deals as its exercise, in its order (shuffled, its first kept first), before the session's size cuts them. Null for a scene the pack doesn't have. */
+async function setIds(
   userId: string,
-  deal: z.infer<typeof dealSchema>,
+  deal: Deal,
   rows: Awaited<ReturnType<typeof readAnswerRows>>,
+  due: readonly DueCard[],
 ): Promise<string[] | null> {
   const { packId, set, direction, difficulty, sceneId, missedIds } = deal;
   const pack = await loadPack(packId);
-  const dealOf = (ids: readonly string[], size?: number) =>
-    exerciseDeal(deal.exercise ?? "flashcards", pack, ids, size);
+  const dealOf = (ids: readonly string[]) =>
+    exerciseDeal(deal.exercise ?? "flashcards", pack, ids);
 
   switch (set) {
     case "due":
       return dealOf(
-        dueIdsOf(dueCards(rows, new Date()), [direction]),
-        STUDY.dueSession,
+        dueIdsOf(due, direction === "both" ? DIRECTIONS : [direction]),
       );
 
     case "new":
-      return dealOf(
-        shuffle(
+      return firstThenShuffled(
+        dealOf(
           newWordIds(pack, await readAnsweredIds(userId, packId), difficulty),
         ),
-        STUDY.newSession,
       );
 
     case "trouble":
-      return dealOf(troubleStudyIds(pack, rows), STUDY.dueSession);
+      return dealOf(troubleStudyIds(pack, rows));
 
     case "learning":
-      return dealOf(learningStudyIds(pack, rows, new Date()), STUDY.dueSession);
+      return dealOf(learningStudyIds(pack, rows, new Date()));
 
     case "justMet":
-      return dealOf(justMetStudyIds(pack, rows, new Date()), STUDY.dueSession);
+      return dealOf(justMetStudyIds(pack, rows, new Date()));
 
     case "solid":
-      return dealOf(solidStudyIds(pack, rows, new Date()), STUDY.dueSession);
+      return dealOf(solidStudyIds(pack, rows, new Date()));
 
     case "scene": {
       const scene = (await loadScenes(packId)).find((x) => x.id === sceneId);
 
-      return scene ? dealOf(shuffle(sceneWordIds(scene))) : null;
+      return scene ? firstThenShuffled(dealOf(sceneWordIds(scene))) : null;
     }
 
-    case "missed":
-      return missedIds
-        ? dealOf(shuffle(missedStudyIds(pack, missedIds)))
-        : null;
+    case "missed": {
+      const last = missedIds ? null : await readLastGame(userId, packId);
+
+      return firstThenShuffled(
+        dealOf(
+          missedIds
+            ? missedStudyIds(pack, missedIds)
+            : last
+              ? lastGameStudyIds(pack, last)
+              : [],
+        ),
+      );
+    }
 
     default: {
       const unhandled: never = set;
@@ -107,17 +135,32 @@ async function dealtIds(
   }
 }
 
+/** Each set's session size when the deal names none (the mobile app's): DUE and the Wordbook's decks `STUDY.dueSession`, NEW WORDS `STUDY.newSession`, a scene and MISSED all of theirs. */
+const SET_SIZES = {
+  due: STUDY.dueSession,
+  new: STUDY.newSession,
+  trouble: STUDY.dueSession,
+  learning: STUDY.dueSession,
+  justMet: STUDY.dueSession,
+  solid: STUDY.dueSession,
+  scene: Infinity,
+  missed: Infinity,
+} as const satisfies Record<Deal["set"], number>;
+
 /**
  * A session's cards from one study set (#764): DUE deals its due cards in
- * the direction's prompt kind, most at risk first, up to `STUDY.dueSession`;
- * NEW WORDS deals `STUDY.newSession` never-answered words of the difficulty,
- * shuffled; TROUBLE WORDS deals the worst trouble words and LEARNING the
- * soonest due LEARNING items, JUST MET (the NEW label's) and SOLID the most
- * recently answered of theirs, each up to `STUDY.dueSession` and in either
- * direction; SCENE deals all of a scene's words, and MISSED every missed
- * word it is handed that the pack has, shuffled. Gap Guard and Sentence
- * building deal the same way from the set's words they can ask (#882).
- * Null for a request that doesn't read.
+ * the direction's prompt kind (in either under BOTH, #1090), most at risk
+ * first; NEW WORDS deals never-answered words of the difficulty, shuffled;
+ * TROUBLE WORDS deals the worst trouble words and LEARNING the soonest due
+ * LEARNING items, JUST MET (the NEW label's) and SOLID the most recently
+ * answered of theirs, in either direction; SCENE deals a scene's words and
+ * MISSED the missed words it is handed (or, with none, LAST GAME's), the
+ * pack has, shuffled. A shuffled set keeps its first card first, the one
+ * the study screen previews. Each deals the session's `size` (#1090), or
+ * its own size (`SET_SIZES`). Gap Guard and Sentence building deal the
+ * same way from the set's words they can ask (#882). Under BOTH each card
+ * is asked in the direction it is most at risk in when due, else a random
+ * one. Null for a request that doesn't read.
  */
 export async function readStudyDeal(
   userId: string,
@@ -129,25 +172,34 @@ export async function readStudyDeal(
     return null;
   }
 
-  const { packId, direction } = parsed.data;
+  const { packId, set, direction, size } = parsed.data;
   const [rows, notes] = await Promise.all([
     readAnswerRows(userId, packId),
     readWordNotes(packId),
   ]);
-  const ids = await dealtIds(userId, parsed.data, rows);
+  const due = dueCards(rows, new Date());
+  const ids = await setIds(userId, parsed.data, rows, due);
 
   if (!ids) {
     return null;
   }
 
-  const byCard = Map.groupBy(
-    rows.filter((r) => r.promptKind === direction),
-    (r) => r.itemId,
-  );
+  const dealt = ids.slice(0, size ?? SET_SIZES[set]);
+  const directions = cardDirections(dealt, direction, due);
+  const byCard = Map.groupBy(rows, (r) => `${r.itemId}:${r.promptKind}`);
 
-  return ids.map((itemId) => ({
-    itemId,
-    answers: (byCard.get(itemId) ?? []).map(cardAnswerOf),
-    note: notes.get(itemId) ?? null,
-  }));
+  return dealt.flatMap((itemId) => {
+    const way = directions.get(itemId);
+
+    return way
+      ? [
+          {
+            itemId,
+            direction: way,
+            answers: (byCard.get(`${itemId}:${way}`) ?? []).map(cardAnswerOf),
+            note: notes.get(itemId) ?? null,
+          },
+        ]
+      : [];
+  });
 }
