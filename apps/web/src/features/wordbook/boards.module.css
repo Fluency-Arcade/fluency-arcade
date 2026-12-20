@@ -253,10 +253,14 @@
   min-width: 0;
 }
 
+/* One line, as the skeleton's, so a long name on a narrow phone doesn't grow the row. */
 .weakName {
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-size: calc(16px * var(--s));
   font-weight: 700;
   letter-spacing: 1px;
+  white-space: nowrap;
 }
 
 .weakSolid {

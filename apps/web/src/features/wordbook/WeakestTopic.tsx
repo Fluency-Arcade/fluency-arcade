@@ -1,4 +1,6 @@
+import { WORDBIES_ID } from "@fluency-arcade/core/config/game";
 import type { WeakTopic } from "@fluency-arcade/core/features/wordbook/weakestTopic";
+import { gameHref } from "@fluency-arcade/core/game/gamePaths";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useId } from "react";
@@ -29,7 +31,7 @@ export function WeakestTopic({
           </span>
         </span>
         <Link
-          href={`/arcade/wordbies?topic=${topic}`}
+          href={`${gameHref(WORDBIES_ID)}?topic=${topic}`}
           aria-label={t("wordbook.focus.weakTopicPlayAria", {
             name: name.toLowerCase(),
           })}
