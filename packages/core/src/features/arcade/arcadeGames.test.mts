@@ -17,6 +17,7 @@ import {
   arcadeBest,
   arcadeMinigamesDealt,
   gameSettingKey,
+  isSpoken,
   nextStep,
   ownOrShared,
   voiceless,
@@ -85,6 +86,12 @@ describe("arcadeBest", () => {
 });
 
 const voice = (lang: string) => ({ lang, localService: true, name: lang });
+
+describe("isSpoken", () => {
+  it("is true for the games whose prompts are said aloud", () => {
+    assert.deepEqual(ARCADE_GAMES.filter(isSpoken), ["listening", "numbers"]);
+  });
+});
 
 describe("voiceless", () => {
   it("dims Dance-off and Ticket office with no voice for the language", () => {

@@ -430,6 +430,8 @@ export const en = {
     },
     /** The line of a spoken game's card when the device has no voice for the language; the card is dimmed. */
     noVoice: "No {language} voice on this device.",
+    /** The headphones mark's name for screen readers, on a spoken game's card and ready screen (#1036). */
+    needsSound: "Needs sound",
     best: "BEST",
     bestWpm: "BEST WPM",
     play: "PLAY",

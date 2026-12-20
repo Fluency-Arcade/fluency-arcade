@@ -63,6 +63,9 @@ export const arcadeBest = (
 /** The games whose prompts are spoken by the device's voice. */
 const SPOKEN: readonly ArcadeGame[] = ["listening", "numbers"];
 
+/** Whether a game's prompts are spoken: its card and ready screen show the headphones mark (#1036). */
+export const isSpoken = (game: ArcadeGame): boolean => SPOKEN.includes(game);
+
 /**
  * Whether a game's card is dimmed: it is spoken, and the device's voices
  * are known (`voices` is null until then) with none for the language.
@@ -73,7 +76,5 @@ export function voiceless(
   voices: readonly VoiceLike[] | null,
   code: string,
 ): boolean {
-  return (
-    SPOKEN.includes(game) && voices != null && !speaksLanguage(voices, code)
-  );
+  return isSpoken(game) && voices != null && !speaksLanguage(voices, code);
 }
