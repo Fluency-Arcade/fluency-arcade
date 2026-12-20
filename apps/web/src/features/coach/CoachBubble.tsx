@@ -2,6 +2,7 @@
 
 import { COACH } from "@fluency-arcade/core/config/game";
 import type { CoachPart } from "@fluency-arcade/core/features/coach/coachParts";
+import { charMs } from "@fluency-arcade/core/features/coach/coachPhase";
 import type { CSSProperties, ReactNode } from "react";
 
 import { type CoachTip, fitsBeside, tipKey } from "@/features/coach/coachTip";
@@ -9,7 +10,7 @@ import type { StikPose } from "@/features/coach/stik";
 
 import { LangSpan, wordBreakStyle } from "../../components/LangSpan";
 import { Stik } from "./Stik.tsx";
-import { charMs, useCoachPhase } from "./useCoachPhase";
+import { useCoachPhase } from "./useCoachPhase";
 
 import c from "./coach.module.css";
 
