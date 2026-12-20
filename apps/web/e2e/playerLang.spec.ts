@@ -63,26 +63,48 @@ signedIn(
       name: t("account.accountAria", { name: PLAYER_NAME }),
     });
 
-    await expectHydrated(chip);
-    await chip.click();
-    await page
-      .getByRole("menu")
-      .getByRole("menuitem", {
-        name: t("account.menu.playerLangAria", { language: "English" }),
-      })
-      .click();
-
     const dialog = page.getByRole("dialog", {
       name: en.account.playerLang.title,
     });
+    const openPlayerLang = async () => {
+      await chip.click();
+      await page
+        .getByRole("menu")
+        .getByRole("menuitem", {
+          name: t("account.menu.playerLangAria", { language: "English" }),
+        })
+        .click();
+      await expect(dialog).toBeVisible();
+    };
 
+    await expectHydrated(chip);
+
+    // The menu item that opened it is gone: closing hands focus to the chip,
+    // the second time too, once the dialog's code is loaded.
+    for (let i = 0; i < 2; i++) {
+      await openPlayerLang();
+      await dialog
+        .getByRole("button", { name: en.account.playerLang.cancel })
+        .press("Enter");
+      await expect(dialog).toBeHidden();
+      await expect(chip).toBeFocused();
+    }
+
+    await openPlayerLang();
     await dialog.getByRole("radio", { name: "한국어" }).click();
     await dialog
       .getByRole("button", { name: en.account.playerLang.save })
       .click();
 
-    // The chosen Spanish course isn't for Korean speakers: the language step.
+    // The chosen Spanish course isn't for Korean speakers: the language step,
+    // with the dialog closed and no failure shown, here or on the hub behind.
     await expect(page).toHaveURL("/language");
+    await expect(dialog).toBeHidden();
+    await expect(page.getByText(en.account.playerLang.failed)).toHaveCount(0);
+    await page.getByRole("link", { name: ko.nav.backAria }).click();
+    await expect(page).toHaveURL("/");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await page.goto("/language");
     await expect(
       page.getByRole("heading", { name: ko.nav.languageHeading }),
     ).toBeVisible();
