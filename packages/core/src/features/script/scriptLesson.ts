@@ -17,26 +17,19 @@ export function scriptGroups(
 
 /**
  * What is wrong with a pack's script lesson letters, for `pnpm check:packs`:
- * a letter or a sound listed twice (the drill's answers would repeat), a
- * group that isn't the one before or the next (groups run 1, 2, 3… in chart
- * order), a group with more letters than its drill has rounds, or a first
- * group with too few letters to make four answers.
+ * a letter listed twice, a group that isn't the one before or the next
+ * (groups run 1, 2, 3… in chart order), a group with more letters than its
+ * drill has rounds, or a first group with too few sounds to make four
+ * answers. Two letters may share a sound (お and を are both o).
  */
 export function scriptProblems(letters: readonly ScriptLetter[]): string[] {
   const problems: string[] = [];
   const seenLetters = new Set<string>();
-  const seenSounds = new Set<string>();
   let group = 0;
 
   for (const l of letters) {
     if (seenLetters.has(l.letter)) {
       problems.push(`script.json "${l.letter}": letter listed twice`);
-    }
-
-    if (seenSounds.has(l.sound)) {
-      problems.push(
-        `script.json "${l.letter}": sound "${l.sound}" listed twice`,
-      );
     }
 
     if (l.group !== group && l.group !== group + 1) {
@@ -46,7 +39,6 @@ export function scriptProblems(letters: readonly ScriptLetter[]): string[] {
     }
 
     seenLetters.add(l.letter);
-    seenSounds.add(l.sound);
     group = l.group;
   }
 
@@ -60,11 +52,11 @@ export function scriptProblems(letters: readonly ScriptLetter[]): string[] {
     }
   });
 
-  const first = groups.at(0)?.length ?? 0;
+  const first = new Set(groups.at(0)?.map((l) => l.sound)).size;
 
   if (first < SCRIPT_LESSON.answers) {
     problems.push(
-      `script.json: group 1 has ${String(first)} letters, at least ${String(SCRIPT_LESSON.answers)} needed`,
+      `script.json: group 1 has ${String(first)} sounds, at least ${String(SCRIPT_LESSON.answers)} needed`,
     );
   }
 
@@ -81,8 +73,8 @@ export interface DrillRound {
  * Group `group`'s drill (0-based): `SCRIPT_LESSON.drillRounds` rounds, its
  * letters in shuffled passes, so each is asked at least once and none twice
  * running (but in a group of one). Each round's wrong answers are other
- * sounds from this group and the earlier ones. The same seed deals the same
- * rounds.
+ * sounds from this group and the earlier ones, each offered once. The same
+ * seed deals the same rounds.
  */
 export function drillRounds(
   groups: readonly ScriptLetter[][],
@@ -108,14 +100,11 @@ export function drillRounds(
 
   return asked.slice(0, SCRIPT_LESSON.drillRounds).map((letter) => {
     const wrong = shuffle(
-      known.filter((l) => l.sound !== letter.sound),
+      [...new Set(known.map((l) => l.sound))].filter((s) => s !== letter.sound),
       random,
     ).slice(0, SCRIPT_LESSON.answers - 1);
 
-    return {
-      letter,
-      options: shuffle([letter, ...wrong], random).map((l) => l.sound),
-    };
+    return { letter, options: shuffle([letter.sound, ...wrong], random) };
   });
 }
 
