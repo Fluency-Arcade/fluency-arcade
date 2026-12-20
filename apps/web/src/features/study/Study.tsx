@@ -1,91 +1,54 @@
 "use client";
-import {
-  drillPractice,
-  type StudyExercise,
-} from "@fluency-arcade/core/features/study/studyExercises";
+import type { StudyDirection } from "@fluency-arcade/core/features/study/studyOptions";
 import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
 import type { StudyShelf } from "@fluency-arcade/core/features/study/studyShelf";
-import type { Direction } from "@fluency-arcade/core/game/types";
-import { useRouter } from "next/navigation";
-import { type ReactNode, useState, useTransition } from "react";
+import type { PackShell } from "@fluency-arcade/core/packs/types";
+import { useTranslations } from "next-intl";
+import { type ReactNode, useRef } from "react";
 
 import { useMenuScreen } from "../../components/MenuScreen";
-import { useSoloSettings } from "../arcade/soloSettings";
-import { newDuelId } from "../duel/history";
 import { FlashcardSession } from "./FlashcardSession";
-import { practiceHref, startPractice } from "./practiceLink";
-import { Shelf } from "./Shelf";
-import { dealOrOffline, type LinkedSet, type StudyRun } from "./studyDealing";
-import { studyDirection } from "./studyDirection";
+import { OptionsBoard } from "./OptionsBoard";
+import { SessionPanel } from "./SessionPanel";
+import type { LinkedSet } from "./studyDealing";
+import { useStudyBoard } from "./useStudyBoard";
+import { useStudyDeal } from "./useStudyDeal";
 
+import b from "./board.module.css";
 import s from "./study.module.css";
 
 /**
- * Study mode's screen: the deck shelf under `bar`, or a flashcard session
- * once STUDY deals one; a deck's drill opens its practice duel on the game
- * page instead, on the same words (#786). The difficulty is the shared one; the
- * direction is study mode's own. A session's `id` keys it, so STUDY MORE
- * starts the next one fresh.
+ * Study mode's screen (#1090): the options board and YOUR SESSION under
+ * `bar`, or a flashcard session once START deals one; a drill opens its
+ * practice duel on the game page instead, on the same words (#786). A
+ * session's `id` keys it, so STUDY MORE deals the same choice again fresh.
  */
 export function Study({
   shelf,
   linked,
-  dueOpen,
+  opening,
   bar,
 }: {
   shelf: StudyShelf | null;
   /** The deck a link opened study mode on (`/study?scene=`, `/study?missed=`); null for none. */
   linked: LinkedSet | null;
-  /** Opened from the Wordbook's PRACTISE N DUE (`/study?deck=due`): DUE's exercise list opens at once. */
-  dueOpen: boolean;
+  /** The deck a link asks DECK to open on; null for DUE when anything is due, else NEW WORDS. */
+  opening: StudySet | null;
   bar: ReactNode;
 }) {
-  const router = useRouter();
-  const { pack } = useMenuScreen();
-  const direction = studyDirection.useValue();
-  const { difficulty } = useSoloSettings();
-  const [run, setRun] = useState<(StudyRun & { id: string }) | null>(null);
-  const [failed, setFailed] = useState(false);
-  const [dealing, startDeal] = useTransition();
-
-  const deal = (set: StudySet, way: Direction, exercise: StudyExercise) => {
-    const ownLinked = linked?.set === set ? linked : null;
-
-    startDeal(async () => {
-      const dealt = await dealOrOffline(
-        pack.meta.id,
-        set,
-        way,
-        difficulty,
-        ownLinked,
-        exercise,
-      );
-      const drill =
-        dealt &&
-        drillPractice(
-          exercise,
-          dealt.pack,
-          dealt.cards.map((c) => c.itemId),
-          way,
-        );
-
-      setFailed(!dealt);
-
-      // A drill: its practice duel on the game page, on the words dealt.
-      if (drill) {
-        startPractice(drill.kind, drill.itemIds, ownLinked?.href ?? "/study");
-        router.push(practiceHref(drill.kind));
-
-        return;
-      }
-
-      // Flashcards, or a drill with too few words it can ask. Nothing left
-      // to deal (all studied meanwhile): back to the shelf.
-      setRun(
-        dealt && dealt.cards.length > 0 ? { ...dealt, id: newDuelId() } : null,
-      );
-    });
-  };
+  const t = useTranslations();
+  const { pack, account } = useMenuScreen();
+  const { run, failed, dealing, deal, close } = useStudyDeal(linked);
+  const boardRef = useRef<HTMLElement>(null);
+  const board = useStudyBoard({
+    shelf,
+    linked,
+    opening,
+    keysOn: run === null && !dealing && account.user != null,
+    boardRef,
+    onStart: deal,
+  });
+  const { choice } = board;
 
   if (run) {
     return (
@@ -93,28 +56,76 @@ export function Study({
         key={run.id}
         id={run.id}
         run={run}
-        tomorrow={shelf?.due[run.direction].tomorrow ?? 0}
+        tomorrow={dueTomorrow(shelf, run.direction)}
         dealing={dealing}
-        onMore={() => deal(run.set, run.direction, "flashcards")}
-        onBack={() => setRun(null)}
+        onMore={() =>
+          deal({
+            set: run.set,
+            direction: run.direction,
+            type: "flashcards",
+            size: run.size,
+          })
+        }
+        onBack={close}
       />
     );
   }
+
+  const direction =
+    choice.direction === "both"
+      ? t("study.board.both")
+      : t("study.board.way", wayCodes(pack.meta, choice.direction));
 
   return (
     <>
       {bar}
       <main className={s.body}>
-        <Shelf
-          shelf={shelf}
-          linked={linked}
-          direction={direction}
-          dealing={dealing}
-          failed={failed}
-          dueOpen={dueOpen}
-          onStudy={(set, exercise) => deal(set, direction, exercise)}
-        />
+        <div className={b.layout}>
+          <OptionsBoard
+            board={board}
+            boardRef={boardRef}
+            linked={linked}
+            lastGame={shelf?.lastGame?.from ?? null}
+            direction={direction}
+            failed={failed}
+            onStart={() => deal(choice)}
+          />
+          <SessionPanel
+            choice={choice}
+            deck={board.deck}
+            direction={direction}
+            answerMs={shelf?.answerMs ?? null}
+            dealing={dealing}
+            onStart={() => deal(choice)}
+          />
+        </div>
       </main>
     </>
   );
 }
+
+/** The cards due tomorrow in a session's direction (both of them under BOTH), for its session end. */
+function dueTomorrow(shelf: StudyShelf | null, direction: StudyDirection) {
+  if (!shelf) {
+    return 0;
+  }
+
+  const { toTarget, toBase } = shelf.due;
+
+  return direction === "both"
+    ? toTarget.tomorrow + toBase.tomorrow
+    : shelf.due[direction].tomorrow;
+}
+
+/** A single direction's language codes, as DIRECTION shows it: KO → EN. */
+const wayCodes = (
+  meta: PackShell["meta"],
+  direction: "toTarget" | "toBase",
+) => {
+  const [from, to] =
+    direction === "toBase"
+      ? [meta.target, meta.base]
+      : [meta.base, meta.target];
+
+  return { from: from.code.toUpperCase(), to: to.code.toUpperCase() };
+};

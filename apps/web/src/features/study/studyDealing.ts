@@ -1,10 +1,11 @@
 import type { StudyCard } from "@fluency-arcade/core/features/study/flashcards";
 import type {
-  DeckWords,
+  StudyDeck,
   StudyExercise,
 } from "@fluency-arcade/core/features/study/studyExercises";
+import type { StudyDirection } from "@fluency-arcade/core/features/study/studyOptions";
 import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
-import type { Difficulty, Direction } from "@fluency-arcade/core/game/types";
+import type { Difficulty } from "@fluency-arcade/core/game/types";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 
@@ -13,25 +14,27 @@ import { loadStudyDeal } from "@/server/reads";
 import { duelsSent } from "../duel/history";
 
 /**
- * The deck a link opens study mode on, in the shelf's third place: a story
- * mode scene's (its STUDY step, `?scene=`) or a game over's missed items
- * (STUDY MISSED, `?missed=`, #925). `name` is the set's name, `words` how
- * many it deals as each exercise, and `href` the address that opens it,
- * where a drill's BACK returns.
+ * The deck a link opens study mode on: a story mode scene's (its STUDY
+ * step, `?scene=`), first on DECK, or a game over's missed items (STUDY
+ * MISSED, `?missed=`, #925), LAST GAME's in place of the shelf's (#1090).
+ * `name` is the set's name (the scene's, or where the words were missed),
+ * `deck` what it deals as each exercise, and `href` the address that opens
+ * it, where a drill's BACK returns.
  */
 export type LinkedSet = {
   name: string;
-  words: DeckWords;
+  deck: StudyDeck;
   href: `/study?${string}`;
 } & (
   { set: "scene"; id: string } | { set: "missed"; itemIds: readonly string[] }
 );
 
-/** A session dealt: its study set (and the linked deck it is, if any) and direction, the pack's words and its cards. */
+/** A session dealt: its study set (and the linked deck it is, if any), direction and size, the pack's words and its cards. */
 export type StudyRun = {
   set: StudySet;
   linked: LinkedSet | null;
-  direction: Direction;
+  direction: StudyDirection;
+  size: number;
   pack: LanguagePack;
   cards: StudyCard[];
 };
@@ -45,11 +48,12 @@ export type StudyRun = {
 export async function dealOrOffline(
   packId: string,
   set: StudySet,
-  direction: Direction,
+  direction: StudyDirection,
   difficulty: Difficulty,
   /** The linked deck, when `set` is its set. */
   linked: LinkedSet | null,
   exercise: StudyExercise,
+  size: number,
 ): Promise<StudyRun | undefined> {
   try {
     await duelsSent();
@@ -61,13 +65,14 @@ export async function dealOrOffline(
         direction,
         difficulty,
         exercise,
+        size,
         ...(linked?.set === "scene" && { sceneId: linked.id }),
         ...(linked?.set === "missed" && { missedIds: linked.itemIds }),
       }),
       loadPack(packId),
     ]);
 
-    return cards ? { set, linked, direction, pack, cards } : undefined;
+    return cards ? { set, linked, direction, size, pack, cards } : undefined;
   } catch {
     return undefined;
   }

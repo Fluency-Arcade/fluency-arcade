@@ -901,8 +901,6 @@ export const en = {
     flashcards: "Flashcards",
     chooseDeck: "CHOOSE A DECK",
     cards: "CARDS",
-    /** {from} and {to} are language names. */
-    directionAria: "Swap direction, now {from} to {to}",
     wordbook: "WORDBOOK",
     /** The icon button after WORDBOOK that downloads every Wordbook item as an Anki deck (.apkg): its name and tooltip. */
     ankiExport: "Export to Anki",
@@ -920,18 +918,52 @@ export const en = {
       justMet: "JUST MET",
       solid: "SOLID",
       scene: "SCENE",
-      missed: "MISSED",
+      missed: "LAST GAME",
+    },
+    /** The options board (#1090, round 72 option A): a row per choice, and YOUR SESSION beside it. */
+    board: {
+      title: "Study options",
+      deck: "DECK",
+      level: "LEVEL",
+      direction: "DIRECTION",
+      size: "SIZE",
+      type: "TYPE",
+      /** A row's ◂ and ▸: {option} is its label (DECK). */
+      previous: "Previous {option}",
+      next: "Next {option}",
+      /** DIRECTION's single ways: {from} and {to} are language codes (KO → EN). */
+      way: "{from} → {to}",
+      both: "BOTH",
+      /** The short line under each deck's name. */
+      lines: {
+        due: "due now",
+        new: "never played",
+        trouble: "missed most",
+        learning: "still sticking",
+        justMet: "seen once or twice",
+        solid: "you know these",
+      },
+      /** LAST GAME before the account's first game. */
+      noGame: "Play a game first",
+      /** LAST GAME when its game missed nothing: {game} is the game. */
+      noneMissed: "Nothing missed in {game}",
+      session: "YOUR SESSION",
+      /** {deck} · {type} · {direction}: the deck, the exercise and the direction chosen. */
+      summary: "{deck} · {type} · {direction}",
+      /** About how long the session takes at the account's average answer time. */
+      minutes: "ABOUT {min, number} MIN",
+      /** The phone's one line over START: the summary and the minutes. */
+      summaryMinutes: "{summary} · ~{min, number} MIN",
+      nothing: "NOTHING TO STUDY",
     },
     /** A scene's deck (story mode's STUDY step): its words, all in one session. */
     sceneWords:
       "{n, plural, one {word in this scene} other {words in this scene}}",
-    guestScene: "The words of a story mode scene",
     /** A game over's deck (its STUDY MISSED, #925): the words missed in that run, all in one session. */
     missedWords: "{n, plural, one {word you missed} other {words you missed}}",
     /** MISSED's set name: {game} is the game the words were missed in (Avalanche run, the daily challenge). */
     missedIn: "Missed in {game}",
     missedInDaily: "the daily challenge",
-    guestMissed: "The words you missed in a game",
     dueNow: "{n, plural, one {card due now} other {cards due now}}",
     dueNone: "Nothing due right now",
     dueFresh:
@@ -953,42 +985,13 @@ export const en = {
     /** A drill in a deck's exercise list with fewer words than its practice duel needs, read out with why. */
     exerciseOffAria:
       "{exercise}: this deck has {n, plural, one {# word} other {# words}}, needs {need}",
-    /** The same for Gap Guard or Sentence building, which ask only the deck's words with a sentence. */
-    exerciseOffSentencesAria:
-      "{exercise}: this deck has {n, plural, one {# word} other {# words}} with a sentence, needs {need}",
     dueNoneAria:
       "Study: nothing is due right now, {n, plural, =0 {none come due tomorrow} one {# card comes due tomorrow} other {# cards come due tomorrow}}",
     dueFreshAria: "Study: no cards yet",
     newNoneAria: "Study: no new words at this difficulty",
-    /** TROUBLE WORDS (#778): the Wordbook's trouble words, every one. */
-    troubleCount:
-      "{n, plural, one {word you keep missing} other {words you keep missing}}",
-    troubleNone: "No trouble words yet",
-    troubleNoneAria: "Study: no trouble words yet",
-    /** LEARNING (#778): the items the Wordbook labels LEARNING. */
-    learningCount:
-      "{n, plural, one {word you're still learning} other {words you're still learning}}",
-    learningNone: "Nothing in learning yet",
-    learningNoneAria: "Study: nothing in learning yet",
-    /** JUST MET (#1040): the items the Wordbook labels NEW, answered once or twice. */
-    justMetCount:
-      "{n, plural, one {word you've met once or twice} other {words you've met once or twice}}",
-    justMetNone: "No words met once or twice yet",
-    justMetNoneAria: "Study: no words met once or twice yet",
-    /** SOLID (#1040): the items the Wordbook labels SOLID. */
-    solidCount:
-      "{n, plural, one {word you know well} other {words you know well}}",
-    solidNone: "Nothing solid yet",
-    solidNoneAria: "Study: nothing solid yet",
     guestTitle: "STUDY YOUR WORDS",
     guestBody:
       "Sign in to study the cards that are due and new words from the pack, as flashcards or as a game. You can still play as a guest.",
-    guestDue: "The cards due for review",
-    guestNew: "Pack words you've never answered",
-    guestTrouble: "The words you keep missing",
-    guestLearning: "The words you're still learning",
-    guestJustMet: "The words you've met once or twice",
-    guestSolid: "The words you know well",
     signInToStudy: "SIGN IN TO STUDY",
     backAria: "Back to the study screen",
     loadFailed: "Couldn't load the cards. Check your connection and try again.",

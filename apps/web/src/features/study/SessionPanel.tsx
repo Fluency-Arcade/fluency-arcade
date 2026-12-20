@@ -1,0 +1,134 @@
+"use client";
+
+import {
+  exerciseFirst,
+  type StudyDeck,
+} from "@fluency-arcade/core/features/study/studyExercises";
+import { practiceMinutes } from "@fluency-arcade/core/features/wordbook/dueToday";
+import { modeName } from "@fluency-arcade/core/game/modeName";
+import { findItem, loadPack } from "@fluency-arcade/core/packs/index";
+import { useTranslations } from "next-intl";
+import { use, useId } from "react";
+
+import { WordWithReading } from "../../components/LangSpan";
+import { useMenuScreen } from "../../components/MenuScreen";
+import { Button } from "../../components/ui/Button";
+import type { StudyChoice } from "./useStudyBoard";
+
+import u from "../../components/ui/ui.module.css";
+import b from "./board.module.css";
+
+/**
+ * YOUR SESSION (board round 72, option A): the size in big numbers, DECK ·
+ * TYPE · DIRECTION, the first card's front, about how many minutes at the
+ * account's average answer time (`answerMs`; null when unknown), and START
+ * as STUDY N. On a phone it is one line over START, pinned to the bottom.
+ * A guest's START is SIGN IN TO STUDY, locked.
+ */
+export function SessionPanel({
+  choice,
+  deck,
+  direction,
+  answerMs,
+  dealing,
+  onStart,
+}: {
+  choice: StudyChoice;
+  /** Null while unknown (the shelf didn't load): START still deals. */
+  deck: StudyDeck | null;
+  /** DIRECTION as the board shows it. */
+  direction: string;
+  answerMs: number | null;
+  dealing: boolean;
+  onStart: () => void;
+}) {
+  const t = useTranslations();
+  const { account } = useMenuScreen();
+  const labelId = useId();
+  const locked = account.user == null;
+  const empty = deck?.words === 0;
+  const summary = t("study.board.summary", {
+    deck: t(`study.sets.${choice.set}`),
+    type: modeName(t, choice.type).toUpperCase(),
+    direction,
+  });
+  const min =
+    answerMs === null || empty ? null : practiceMinutes(choice.size, answerMs);
+
+  return (
+    <section className={b.session} aria-labelledby={labelId}>
+      <h2 id={labelId} className={b.sessionLabel}>
+        {t("study.board.session")}
+      </h2>
+      <span className={b.big}>{locked || empty ? "–" : choice.size}</span>
+      <span className={b.meta}>{summary}</span>
+      <span className={b.preview}>
+        {!locked && deck && <Preview deck={deck} choice={choice} />}
+      </span>
+      <span className={b.meta}>
+        {min !== null && t("study.board.minutes", { min })}
+      </span>
+      <span className={b.metaPhone}>
+        {min === null
+          ? summary
+          : t("study.board.summaryMinutes", { summary, min })}
+      </span>
+      {locked ? (
+        <span className={`${u.button} ${b.start} ${b.startOff}`}>
+          {t("study.signInToStudy")}
+        </span>
+      ) : (
+        <Button
+          variant="primary"
+          className={`${b.start} ${empty ? b.startOff : ""}`}
+          aria-disabled={empty || dealing}
+          onClick={() => {
+            if (!empty && !dealing) {
+              onStart();
+            }
+          }}
+        >
+          {empty ? (
+            t("study.board.nothing")
+          ) : (
+            <>
+              <span className={b.play} aria-hidden="true" />
+              {t("study.studyCount", { n: choice.size })}
+            </>
+          )}
+        </Button>
+      )}
+    </section>
+  );
+}
+
+/**
+ * The first card's front, in its direction: the target word under target
+ * → base and BOTH (whose first card's way is dealt), else its meaning.
+ * Waits for the pack's words, inside the screen's one Suspense.
+ */
+function Preview({ deck, choice }: { deck: StudyDeck; choice: StudyChoice }) {
+  const { pack } = useMenuScreen();
+  const full = use(loadPack(pack.meta.id));
+  const id = exerciseFirst(choice.type, deck);
+  const item = id === undefined ? undefined : findItem(full, id);
+
+  if (!item || (item.kind !== "word" && item.kind !== "phrase")) {
+    return null;
+  }
+
+  const { target, base } = full.meta;
+
+  return choice.direction === "toTarget" ? (
+    <span lang={base.code} dir={base.dir}>
+      {item.base[0]}
+    </span>
+  ) : (
+    <span lang={target.code} dir={target.dir}>
+      <WordWithReading
+        text={item.target}
+        reading={item.kind === "word" ? item.reading : undefined}
+      />
+    </span>
+  );
+}

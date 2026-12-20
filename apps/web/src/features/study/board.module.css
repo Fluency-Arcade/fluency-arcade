@@ -1,0 +1,466 @@
+/*
+ * The study screen (#1090, round 72 option A · Arcade menu): the options
+ * board, a row per choice, and YOUR SESSION beside it (under it on a
+ * portrait tablet; a summary line over START pinned to the bottom on a
+ * phone). Arrows 36px, rows 56px, gaps 14px, labels 13px, START 60px.
+ */
+
+.layout {
+  --arrow: calc(36px * var(--s));
+  --row: calc(56px * var(--s));
+  --gap: calc(14px * var(--s));
+  --label: calc(13px * var(--s));
+  --start: calc(60px * var(--s));
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: calc(var(--gap) * 1.6);
+  min-height: 0;
+  padding-right: 8px;
+}
+
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--gap) * 0.5);
+  min-width: 0;
+  padding: calc(var(--gap) * 1.2) calc(var(--gap) * 1.2) calc(var(--gap) * 1.2)
+    calc(var(--gap) * 2);
+  color: var(--ink);
+  background: var(--board);
+  border: var(--border);
+  box-shadow: 8px 8px 0 var(--player);
+}
+
+.failed {
+  margin: 0;
+  font-family: var(--font-words);
+  font-size: calc(16px * var(--s));
+  color: var(--rival-ink);
+}
+
+/* ---------- A row ---------- */
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(110px * var(--s)) 1fr;
+  gap: 12px;
+  align-items: center;
+  min-height: var(--row);
+  padding: 6px 10px;
+  border: 3px solid transparent;
+}
+
+.rowCurrent {
+  background: var(--accent-pale);
+  border-color: var(--ink);
+}
+
+/* The ▶ cursor on the current row, in the board's left margin. */
+.rowCurrent::before {
+  position: absolute;
+  top: 50%;
+  left: -16px;
+  margin-top: -7px;
+  content: "";
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  border-left: 10px solid var(--ink);
+}
+
+.rowGreyed {
+  opacity: 0.38;
+}
+
+.label {
+  font-size: var(--label);
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 3px;
+}
+
+.cycle {
+  display: grid;
+  grid-template-columns: var(--arrow) 1fr var(--arrow);
+  gap: 8px;
+  align-items: center;
+}
+
+.arrow {
+  --focus-shadow: 0px;
+
+  display: grid;
+  place-items: center;
+  width: var(--arrow);
+  height: var(--arrow);
+  padding: 0;
+  color: var(--ink);
+  background: var(--board);
+  border: 3px solid var(--ink);
+}
+
+.arrow:active:not([aria-disabled="true"]) {
+  background: var(--player);
+}
+
+.arrow[aria-disabled="true"] {
+  cursor: default;
+}
+
+/* ◂ and ▸, drawn as pixel triangles. */
+.arrowGlyph {
+  width: 0;
+  height: 0;
+  border-top: calc(var(--arrow) * 0.14) solid transparent;
+  border-bottom: calc(var(--arrow) * 0.14) solid transparent;
+}
+
+.arrowLeft {
+  border-right: calc(var(--arrow) * 0.16) solid currentcolor;
+}
+
+.arrowRight {
+  border-left: calc(var(--arrow) * 0.16) solid currentcolor;
+}
+
+.value {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+  min-width: 0;
+  text-align: center;
+}
+
+.valueName {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  justify-content: center;
+  font-size: calc(20px * var(--s));
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.valueMissed {
+  color: var(--rival-ink);
+}
+
+.count {
+  font-family: var(--font-words);
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+
+.line {
+  font-family: var(--font-words);
+  font-size: calc(14px * var(--s));
+  line-height: 1.2;
+  color: var(--muted);
+}
+
+/* The dot strip: where the value sits in its list. */
+.dots {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  background: var(--track-edge);
+}
+
+.dotOn {
+  background: var(--ink);
+}
+
+/* A value the row skips now (an empty deck, BOTH under a drill). */
+.dotOff {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--track-edge);
+}
+
+/* ---------- SIZE ---------- */
+
+.size {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-width: 0;
+}
+
+.sliderField {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.slider {
+  flex: 1;
+  min-width: 0;
+  height: 14px;
+  margin: 0;
+  appearance: none;
+  outline: none;
+  background: var(--track);
+  border: 3px solid var(--ink);
+}
+
+.slider::-webkit-slider-thumb {
+  width: calc(var(--row) * 0.34);
+  height: calc(var(--row) * 0.34);
+  appearance: none;
+  cursor: pointer;
+  background: var(--player);
+  border: 3px solid var(--ink);
+  border-radius: 0;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.slider::-moz-range-thumb {
+  width: calc(var(--row) * 0.34);
+  height: calc(var(--row) * 0.34);
+  cursor: pointer;
+  background: var(--player);
+  border: 3px solid var(--ink);
+  border-radius: 0;
+}
+
+.slider[aria-disabled="true"]::-webkit-slider-thumb {
+  cursor: default;
+}
+
+.sizeValue {
+  min-width: calc(64px * var(--s));
+  font-size: calc(22px * var(--s));
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.sizeOf {
+  margin-left: 4px;
+  font-size: calc(12px * var(--s));
+  color: var(--muted);
+}
+
+/* ---------- The guest's sign-in ask ---------- */
+
+.guest {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(14px * var(--s));
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(14px * var(--s));
+  margin-bottom: calc(var(--gap) * 0.5);
+  color: var(--line);
+  background: var(--screen);
+  border: 4px solid var(--muted);
+}
+
+.guestText {
+  display: flex;
+  flex: 1 1 calc(220px * var(--s));
+  flex-direction: column;
+  gap: 4px;
+}
+
+.guestTitle {
+  margin: 0;
+  font-size: calc(16px * var(--s));
+  font-weight: 700;
+  color: var(--board);
+  letter-spacing: 2px;
+}
+
+.guestBody {
+  font-family: var(--font-words);
+  font-size: calc(15px * var(--s));
+}
+
+.guestSignIn {
+  flex: none;
+  min-height: 44px;
+  padding: 0 calc(16px * var(--s));
+  font-size: calc(16px * var(--s));
+}
+
+/* ---------- YOUR SESSION ---------- */
+
+.session {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: calc(var(--gap) * 1.2);
+  color: var(--ink);
+  background: var(--board);
+  border: var(--border);
+  box-shadow: 8px 8px 0 var(--accent);
+}
+
+.sessionLabel {
+  margin: 0;
+  font-size: var(--label);
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 3px;
+}
+
+.big {
+  font-size: calc(64px * var(--s));
+  font-weight: 700;
+  line-height: 1;
+}
+
+.meta {
+  font-size: calc(13px * var(--s));
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+/* The phone's one line over START, in place of the panel. */
+.metaPhone {
+  display: none;
+}
+
+.preview {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: calc(110px * var(--s));
+  padding: 8px;
+  font-family: var(--font-words);
+  font-size: calc(48px * var(--s));
+  color: var(--ink);
+  text-align: center;
+  overflow-wrap: anywhere;
+  background: #fff;
+  border: var(--border);
+  box-shadow: 6px 6px 0 var(--line);
+}
+
+.start {
+  --focus-shadow: 6px;
+
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--start);
+  padding: 0 24px;
+  font-size: calc(20px * var(--s));
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+/* START with nothing to deal, and a guest's SIGN IN TO STUDY. */
+.startOff {
+  color: var(--muted);
+  cursor: default;
+  background: var(--track);
+  border: 4px dashed var(--track-edge);
+  box-shadow: none;
+}
+
+.play {
+  width: 0;
+  height: 0;
+  border-top: calc(8px * var(--s)) solid transparent;
+  border-bottom: calc(8px * var(--s)) solid transparent;
+  border-left: calc(12px * var(--s)) solid currentcolor;
+}
+
+/* ---------- Skeleton ---------- */
+
+/* A value not known yet: its text hidden in a flat block, so the block is exactly its size. */
+.block {
+  color: transparent;
+  background: var(--track);
+}
+
+/* ---------- Layouts ---------- */
+
+/* Desktop and a landscape tablet: YOUR SESSION beside the board. */
+@media (width >= 900px) {
+  .layout {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .board {
+    flex: 1;
+  }
+
+  .session {
+    flex: none;
+    width: calc(320px * var(--s));
+  }
+}
+
+@media (width >= 1200px) {
+  .session {
+    width: calc(370px * var(--s));
+  }
+}
+
+/* A phone: label over control, and the panel becomes a line over START, pinned to the bottom. */
+@media (width < 600px) {
+  .board {
+    flex: 1;
+    justify-content: space-around;
+    padding-left: 14px;
+    box-shadow: none;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .rowCurrent::before {
+    left: -14px;
+  }
+
+  .session {
+    position: sticky;
+    bottom: 0;
+    gap: 6px;
+    padding: 10px 0 0;
+    color: var(--line);
+    background: var(--screen);
+    border: 0;
+    box-shadow: none;
+  }
+
+  .sessionLabel,
+  .big,
+  .meta,
+  .preview {
+    display: none;
+  }
+
+  .metaPhone {
+    display: block;
+    font-size: calc(13px * var(--s));
+    letter-spacing: 1px;
+  }
+
+  .sizeValue {
+    min-width: calc(52px * var(--s));
+    font-size: calc(18px * var(--s));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow:active:not([aria-disabled="true"]) {
+    background: var(--board);
+  }
+}
