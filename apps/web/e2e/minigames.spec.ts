@@ -438,7 +438,8 @@ test.describe("Ticket office in Japanese", () => {
     // Japanese writes its prompts out in kanji numerals (#990).
     const said = await lastSaid(page);
 
-    expect(said).toMatch(/^午[前後]\D+時\D*$/);
+    // Read without the joiners that hold each unit on one line.
+    expect(said.replaceAll("\u2060", "")).toMatch(/^午[前後]\D+時\D*$/);
     await expect(page.getByText(said, { exact: true })).toBeVisible();
 
     const digits = await numberDigits(page);
