@@ -13,11 +13,18 @@ export const BRAND_BUTTON = { height: 48, cornerRadius: 6 };
  * Interface Guidelines), and Google's blue one with the G on its white tile
  * (Google's Sign-In branding guidelines), both from the brands' own artwork.
  * Apple's logo-only art has its black square made transparent, so a dimmed
- * button shows no square behind the logo.
+ * button shows no square behind the logo, and keeps its padding: the margins
+ * take it off and move the logo onto the text's centre line, as on Apple's
+ * native button.
  */
 const BRANDS = {
-  apple: { logo: apple, logoSize: 44, background: "#000000" },
-  google: { logo: google, logoSize: 40, background: "#4285F4" },
+  apple: {
+    logo: apple,
+    logoSize: 44,
+    logoMargin: { marginHorizontal: -14, marginTop: 6 },
+    background: "#000000",
+  },
+  google: { logo: google, logoSize: 40, logoMargin: {}, background: "#4285F4" },
 } as const;
 
 /**
@@ -37,7 +44,7 @@ export function BrandButton({
   onPress: () => void;
 }) {
   const t = useTranslations();
-  const { logo, logoSize, background } = BRANDS[provider];
+  const { logo, logoSize, logoMargin, background } = BRANDS[provider];
   const label = t("account.signInWith", {
     provider: t(`account.providers.${provider}`),
   });
@@ -57,7 +64,7 @@ export function BrandButton({
     >
       <Image
         source={logo}
-        style={{ width: logoSize, height: logoSize }}
+        style={[{ width: logoSize, height: logoSize }, logoMargin]}
         accessibilityIgnoresInvertColors
       />
       <Text style={styles.label} numberOfLines={1} adjustsFontSizeToFit>
