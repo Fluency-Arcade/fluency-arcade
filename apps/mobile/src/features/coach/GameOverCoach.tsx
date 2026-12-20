@@ -1,3 +1,4 @@
+import { tipChars } from "@fluency-arcade/core/features/coach/coachPhase";
 import { lineFor } from "@fluency-arcade/core/features/coach/gameOverLine";
 import {
   type GameOverGame,
@@ -6,21 +7,25 @@ import {
 } from "@fluency-arcade/core/features/coach/gameOverTip";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useQuery } from "@tanstack/react-query";
-import { StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 
-import { LangText } from "@/components/LangText";
 import { gameOverReadsQuery } from "@/features/duel/accountSaves";
 import { useReduceMotion } from "@/lib/useReduceMotion";
-import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
+import { BORDER, colors, pixelShadow } from "@/theme/theme";
 
+import { CoachDots } from "./CoachDots";
 import { Stik } from "./Stik";
+import { TypedTip } from "./TypedTip";
+import { useCoachPhase } from "./useCoachPhase";
 
 /**
  * Stik's coach row at game over, one framed panel as on the web: one tip about the game just played, under
  * the result, as on the web. An account's tip names a word it missed (again)
  * or cheers a new best. Laid out at the tip's own
  * size before the account's misses arrive, so the review list never moves.
+ * It arrives as on the web: typing dots while Stik waits, then the tip types
+ * in and Stik takes its pose; a tap shows the whole tip at once.
  */
 export function GameOverCoach({
   game,
@@ -43,31 +48,27 @@ export function GameOverCoach({
   const tip = gameOverTip({ minigame, rounds, newBest, daily: null }, totals);
   const note = "itemId" in tip ? (data?.notes[tip.itemId] ?? null) : null;
   const line = lineFor(tip, pack, startedAt, note, t);
+  const key = known ? JSON.stringify(line.tip) : null;
+  const { phase, skip } = useCoachPhase(key, tipChars(line.text));
+  const talking = phase === "typing" || phase === "done";
 
   return (
     <View style={styles.row}>
-      <Stik pose="idle" still={reduceMotion} />
-      <View
+      <Stik pose={talking ? line.pose : "wait"} />
+      <Pressable
+        // A touch shortcut only: screen readers get the whole tip from the start.
+        accessible={false}
         // The tip that holds the row's size isn't read out before the real one is in.
         accessibilityElementsHidden={!known}
         importantForAccessibility={known ? "auto" : "no-hide-descendants"}
-        style={[styles.bubble, !known && styles.unseen]}
+        onPress={skip}
+        style={styles.bubble}
       >
-        <Text style={styles.text}>
-          {/* Index keys: the tip's pieces are fixed while shown. */}
-          {line.text.map((part, i) =>
-            typeof part === "string" ? (
-              part
-            ) : (
-              <LangText
-                key={i}
-                t={part}
-                style={part.good ? styles.good : styles.missed}
-              />
-            ),
-          )}
-        </Text>
-      </View>
+        <TypedTip key={key} text={line.text} phase={phase} />
+        {(phase === "dots" || phase === "hold") && (
+          <CoachDots still={reduceMotion} />
+        )}
+      </Pressable>
     </View>
   );
 }
@@ -87,8 +88,4 @@ const styles = StyleSheet.create({
     boxShadow: pixelShadow(6, colors.line),
   },
   bubble: { flex: 1 },
-  unseen: { opacity: 0 },
-  text: { fontFamily: fonts.words, fontSize: 16, color: colors.ink },
-  missed: { color: colors.wrongInk },
-  good: { color: colors.playerInk },
 });
