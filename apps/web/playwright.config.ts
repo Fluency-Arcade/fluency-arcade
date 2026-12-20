@@ -48,6 +48,9 @@ export default defineConfig({
       DATABASE_URL: TEST_DATABASE_URL,
       DATABASE_URL_UNPOOLED: TEST_DATABASE_URL,
       BETTER_AUTH_URL: `http://localhost:${port}`,
+      // Sentry on, so SEND FEEDBACK shows, but sending to a closed port:
+      // nothing reaches Sentry, and the feedback test stubs this host.
+      NEXT_PUBLIC_SENTRY_DSN: "https://public@127.0.0.1:9/0",
     },
   },
 });
