@@ -1,6 +1,7 @@
 import { playedExercise } from "@fluency-arcade/core/features/study/studyExercises";
 import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
 import { modeName } from "@fluency-arcade/core/game/modeName";
+import { useRouter } from "expo-router";
 import { type ComponentRef, useRef, useState } from "react";
 import { View } from "react-native";
 import { useTranslations } from "use-intl";
@@ -22,7 +23,8 @@ import { APP_EXERCISES, type AppExercise } from "./studyDrill";
  * exercise, or Flashcards while that drill has too few words (`words`, the
  * session's size; null while the shelf is read, so the deal decides). An
  * `off` deck has nothing to study: both parts are disabled, and `offLabel`
- * says why.
+ * says why. `listOpen` opens the list at once (from the Wordbook's
+ * PRACTISE N DUE).
  */
 export function StudyButton({
   set,
@@ -30,6 +32,7 @@ export function StudyButton({
   lit,
   off,
   offLabel,
+  listOpen = false,
   busy,
   onStudy,
 }: {
@@ -38,14 +41,15 @@ export function StudyButton({
   lit: boolean;
   off: boolean;
   offLabel?: string;
+  listOpen?: boolean;
   busy: boolean;
   onStudy: (exercise: AppExercise) => void;
 }) {
   const t = useTranslations();
   const { studyExercise, setStudyExercise } = useSettings();
-  const split = useRef<ComponentRef<typeof View>>(null);
-  // Where the list opens, measured from STUDY; null while closed.
-  const [at, setAt] = useState<Anchor | null>(null);
+  const { split, at, open, close, onLayout } = useExerciseMenu(
+    listOpen && !off,
+  );
   const deck = words === null ? null : { words, sentences: {} };
   const chosen = playedExercise(studyExercise[set], deck);
   // Flashcards or the deck's own choice, so always one the app offers.
@@ -55,10 +59,9 @@ export function StudyButton({
       ? t("study.studyCount", { n: words })
       : t("study.study");
   const look = [s.splitPart, !lit && s.outlined];
-  const close = () => setAt(null);
 
   return (
-    <View ref={split} style={s.split}>
+    <View ref={split} style={s.split} onLayout={onLayout}>
       <PixelButton
         label={study}
         icon={
@@ -84,9 +87,7 @@ export function StudyButton({
         accessibilityLabel={t("study.chooseExercise")}
         expanded={at != null}
         disabled={off || busy}
-        onPress={() =>
-          split.current?.measureInWindow((x, y, _w, h) => setAt({ x, y, h }))
-        }
+        onPress={open}
         style={[look, s.more]}
       />
       <ExerciseMenu
@@ -101,4 +102,31 @@ export function StudyButton({
       />
     </View>
   );
+}
+
+/**
+ * Where the exercise list opens (`at`, measured from STUDY; null while
+ * closed). With `openAtOnce` it opens once STUDY is laid out, then drops
+ * `deck` from the link, so the shelf shown again after a session doesn't
+ * open it a second time.
+ */
+function useExerciseMenu(openAtOnce: boolean) {
+  const router = useRouter();
+  const split = useRef<ComponentRef<typeof View>>(null);
+  const [at, setAt] = useState<Anchor | null>(null);
+  const open = () =>
+    split.current?.measureInWindow((x, y, _w, h) => setAt({ x, y, h }));
+
+  return {
+    split,
+    at,
+    open,
+    close: () => setAt(null),
+    onLayout: () => {
+      if (openAtOnce) {
+        open();
+        router.setParams({ deck: undefined });
+      }
+    },
+  };
 }

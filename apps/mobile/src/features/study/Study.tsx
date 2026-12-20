@@ -19,9 +19,12 @@ import { useStudyRun } from "./useStudyRun";
 export function Study({
   pack,
   linked,
+  dueOpen,
 }: {
   pack: LanguagePack;
   linked: LinkedSet | null;
+  /** Opened from the Wordbook's PRACTISE N DUE (`/study?deck=due`): DUE's exercise list opens at once. */
+  dueOpen: boolean;
 }) {
   const t = useTranslations();
   const { data: shelf } = useQuery(studyShelfQuery(pack.meta.id));
@@ -51,6 +54,7 @@ export function Study({
         <Shelf
           pack={pack}
           linked={linked}
+          dueOpen={dueOpen}
           busy={busy}
           failed={failed}
           onStudy={deal}

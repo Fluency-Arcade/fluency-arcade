@@ -28,12 +28,15 @@ import { studyShelfQuery } from "./studyQueries";
 export function Shelf({
   pack,
   linked,
+  dueOpen,
   busy,
   failed,
   onStudy,
 }: {
   pack: PackShell;
   linked: LinkedSet | null;
+  /** Opened from the Wordbook's PRACTISE N DUE: DUE's exercise list opens at once. */
+  dueOpen: boolean;
   busy: boolean;
   failed: boolean;
   onStudy: (set: StudySet, exercise: AppExercise) => void;
@@ -72,6 +75,7 @@ export function Shelf({
           deck={due}
           answerMs={shelf?.answerMs ?? null}
           waiting={!isError}
+          listOpen={dueOpen}
           busy={busy}
           onStudy={(exercise) => onStudy("due", exercise)}
         />
