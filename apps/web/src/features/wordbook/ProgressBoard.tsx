@@ -30,8 +30,8 @@ export function ProgressBoard({
   weeks,
 }: {
   counts: Record<Label, number>;
-  /** Where a label's count leads: its group, on this list or the other kind's. */
-  countHref: (label: Label) => string;
+  /** Where a label's count leads: its group, on this list or the other kind's; null while the search or filters hide it. */
+  countHref: (label: Label) => string | null;
   /** Items coming due tomorrow, following the search and filters; null while they load. */
   tomorrow: number | null;
   weeks: WordbookBoards["weeks"];
@@ -79,7 +79,7 @@ export function ProgressBoard({
 }
 
 /**
- * One label's count, a link to its group while it has items. DUE's always
+ * One label's count, a link to its group while it has items and the group is listed. DUE's always
  * keeps the line under it, so nothing moves: "+n TOMORROW", empty at 0, a
  * block while `tomorrow` loads (null). Other labels leave `tomorrow` unused.
  */
@@ -91,7 +91,7 @@ function LabelCount({
 }: {
   label: Label;
   n: number;
-  href: string;
+  href: string | null;
   tomorrow: number | null;
 }) {
   const t = useTranslations();
@@ -117,8 +117,8 @@ function LabelCount({
     </>
   );
 
-  // A label with no items has no group to jump to.
-  if (n === 0) {
+  // A label with no items, or whose group the search or filters hide, has no group to jump to.
+  if (n === 0 || href === null) {
     return <span className={className}>{inner}</span>;
   }
 

@@ -71,12 +71,20 @@ export function kindList<E extends { itemId: string }>(
 
 /**
  * Where PROGRESS's count for a label leads, from the chosen kind's group for
- * it: the group on screen, or, when the chosen kind has none of the label,
- * the other kind's list, which holds them all.
+ * it: the group on screen; when the chosen kind has none of the label, the
+ * other kind's list, which holds them all; or nowhere (null) while the
+ * search or filters hide the group, NO MATCHES among them.
  */
-export const countTarget = ({
+export function countTarget({
   total,
+  matched,
 }: {
   total: number;
   matched: number | null;
-}): "here" | "other" => (total === 0 ? "other" : "here");
+}): "here" | "other" | null {
+  if (matched !== null) {
+    return matched > 0 ? "here" : null;
+  }
+
+  return total > 0 ? "here" : "other";
+}

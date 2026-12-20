@@ -146,11 +146,16 @@ export function Book({
     isFiltering(filters) && !nav.listed
       ? "loading"
       : shownGroups(book, asked).matches;
-  // A label the chosen kind lacks is all the other kind's: its count leads there.
-  const countHref = (label: Label) =>
-    countTarget(groups[label]) === "here"
-      ? anchorOf(label)
-      : `${nav.kindHref(kind === "words" ? "phrases" : "words")}${anchorOf(label)}`;
+  // A label the chosen kind lacks is all the other kind's: its count leads
+  // there. One the search or filters hide leads nowhere.
+  const countHref = (label: Label) => {
+    const target = countTarget(groups[label]);
+    const other = kind === "words" ? "phrases" : "words";
+
+    return target === "other"
+      ? `${nav.kindHref(other)}${anchorOf(label)}`
+      : target && anchorOf(label);
+  };
 
   return (
     <>

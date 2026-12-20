@@ -101,4 +101,9 @@ describe("countTarget", () => {
   it("leads to the other kind's list when the chosen kind has none of the label", () => {
     assert.equal(countTarget({ total: 0, matched: null }), "other");
   });
+
+  it("leads nowhere while the search or filters hide its group (NO MATCHES among them)", () => {
+    assert.equal(countTarget({ total: 3, matched: 0 }), null);
+    assert.equal(countTarget({ total: 0, matched: 0 }), null);
+  });
 });

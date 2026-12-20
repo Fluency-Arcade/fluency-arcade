@@ -37,7 +37,7 @@ export function Boards({
   /** Every item's label counts, both kinds. */
   counts: Record<Label, number>;
   /** Where PROGRESS's count for a label leads. */
-  countHref: (label: Label) => string;
+  countHref: (label: Label) => string | null;
   /** DUE now and due tomorrow, following the search and filters; null while they load. */
   forecast: DueForecast | null;
   /** The rows the search and filters match; null when neither is on. */

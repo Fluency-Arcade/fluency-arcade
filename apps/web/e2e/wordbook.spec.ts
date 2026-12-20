@@ -204,6 +204,12 @@ test("search and filters count the matches in each group", async ({ page }) => {
 
   await page.getByRole("searchbox", { name: en.wordbook.search }).fill("zzzz");
   await expect(page.getByText(en.wordbook.noMatchesTitle)).toBeVisible();
+  // No group on screen: PROGRESS's counts aren't links.
+  await expect(
+    page.getByRole("link", {
+      name: t("wordbook.progress.countAria", { n: 1, label: "solid" }),
+    }),
+  ).toHaveCount(0);
   await page.getByRole("link", { name: en.wordbook.clearFilters }).click();
   await expect(page).toHaveURL("/wordbook");
   await expectCount(page, "due", DUE_COUNT);
