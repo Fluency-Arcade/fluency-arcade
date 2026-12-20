@@ -84,7 +84,8 @@ export function ToggleRow<T extends string>({
                       ? [
                           styles.small,
                           on && styles.smallOn,
-                          option.off && styles.labelOff,
+                          // The chosen one keeps its ink when greyed, so a greyed row still shows its value.
+                          option.off && !on && styles.labelOff,
                         ]
                       : [
                           styles.label,
