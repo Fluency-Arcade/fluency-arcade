@@ -5242,7 +5242,8 @@
     "target": "打印",
     "reading": "dǎyìn",
     "base": ["to print"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "打折.to-give-a-discount",
@@ -5559,7 +5560,8 @@
     "target": "翻译",
     "reading": "fānyì",
     "base": ["to translate", "translator", "translation"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "烦恼.worry",
@@ -5691,7 +5693,8 @@
     "target": "复印",
     "reading": "fùyìn",
     "base": ["to photocopy", "to copy"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "复杂.complicated",
@@ -6391,7 +6394,8 @@
     "target": "减肥",
     "reading": "jiǎnféi",
     "base": ["to lose weight", "to diet"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "减少.to-reduce",
@@ -6484,7 +6488,8 @@
     "target": "教育",
     "reading": "jiàoyù",
     "base": ["education", "to educate"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "接受.to-accept",
@@ -6697,7 +6702,8 @@
     "target": "科学",
     "reading": "kēxué",
     "base": ["science", "scientific"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "可怜.pitiful",
@@ -6954,7 +6960,8 @@
     "target": "凉快",
     "reading": "liángkuai",
     "base": ["cool (pleasant)", "cool"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "亮.bright",
@@ -7210,7 +7217,8 @@
     "target": "暖和",
     "reading": "nuǎnhuo",
     "base": ["warm (weather)", "warm"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "偶尔.occasionally",
@@ -7292,7 +7300,8 @@
     "target": "瓶子",
     "reading": "píngzi",
     "base": ["bottle"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "破.broken",
@@ -7582,7 +7591,8 @@
     "target": "日记",
     "reading": "rìjì",
     "base": ["diary", "journal"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "入口.entrance",
@@ -7591,7 +7601,8 @@
     "reading": "rùkǒu",
     "base": ["entrance", "entry"],
     "tier": 3,
-    "everyday": true
+    "everyday": true,
+    "topics": ["town"]
   },
   {
     "id": "软.soft",
@@ -7872,7 +7883,8 @@
     "target": "首都",
     "reading": "shǒudū",
     "base": ["capital (city)", "capital"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["town"]
   },
   {
     "id": "首先.first-of-all",
@@ -8102,7 +8114,8 @@
     "target": "躺",
     "reading": "tǎng",
     "base": ["to lie down", "to lie"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "讨论.to-discuss",
@@ -8537,7 +8550,8 @@
     "target": "醒",
     "reading": "xǐng",
     "base": ["to wake up", "awake"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "兴奋.excited",
@@ -8619,7 +8633,8 @@
     "target": "亚洲",
     "reading": "Yàzhōu",
     "base": ["Asia"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "严格.strict",
@@ -8935,7 +8950,8 @@
     "target": "语法",
     "reading": "yǔfǎ",
     "base": ["grammar"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "语言.language",
@@ -8943,7 +8959,8 @@
     "target": "语言",
     "reading": "yǔyán",
     "base": ["language"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "预习.to-prepare-a-lesson",
@@ -8951,7 +8968,8 @@
     "target": "预习",
     "reading": "yùxí",
     "base": ["to prepare (a lesson)", "to preview", "to prepare"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "原来.originally",
@@ -9042,7 +9060,8 @@
     "target": "脏",
     "reading": "zāng",
     "base": ["dirty"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "责任.responsibility",
@@ -9082,7 +9101,8 @@
     "target": "长城",
     "reading": "Chángchéng",
     "base": ["the Great Wall", "Great Wall"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "长江.the-yangtze-river",
@@ -9279,7 +9299,8 @@
     "target": "中文",
     "reading": "Zhōngwén",
     "base": ["Chinese (written language)", "Chinese"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "重点.key-point",
@@ -9830,7 +9851,8 @@
     "reading": "chūkǒu",
     "base": ["exit"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["town"]
   },
   {
     "id": "药店.pharmacy",

@@ -2353,7 +2353,8 @@
     "kind": "word",
     "target": "wypadek",
     "base": ["accident"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["town"]
   },
   {
     "id": "tydzień.week",
@@ -3093,7 +3094,8 @@
     "kind": "word",
     "target": "kapitan",
     "base": ["captain"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "dół.bottom",
@@ -4061,7 +4063,8 @@
     "kind": "word",
     "target": "król",
     "base": ["king"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "straszny.terrible",
@@ -4785,7 +4788,8 @@
     "target": "zmęczony",
     "targetAlt": ["zmęczona"],
     "base": ["tired"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "komputer.computer",
@@ -4974,7 +4978,8 @@
     "target": "czysty",
     "targetAlt": ["czysta"],
     "base": ["clean", "pure"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "południe.noon",
@@ -5264,7 +5269,8 @@
     "kind": "word",
     "target": "książę",
     "base": ["prince"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "biedny.poor",
@@ -5401,7 +5407,8 @@
     "kind": "word",
     "target": "planeta",
     "base": ["planet"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "morderca.murderer",
@@ -5570,7 +5577,8 @@
     "kind": "word",
     "target": "królowa",
     "base": ["queen"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "odwiedzać.to-visit",
@@ -5916,7 +5924,8 @@
     "kind": "word",
     "target": "pogrzeb",
     "base": ["funeral"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "tłumaczyć.to-translate",
@@ -5947,7 +5956,8 @@
     "kind": "word",
     "target": "butelka",
     "base": ["bottle"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "znany.famous",
@@ -6457,7 +6467,8 @@
     "target": "całować",
     "targetAlt": ["pocałować"],
     "base": ["to kiss"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "powtarzać.to-repeat",
@@ -6803,7 +6814,8 @@
     "target": "zasypiać",
     "targetAlt": ["zasnąć"],
     "base": ["to fall asleep"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "podobny.similar",
@@ -6881,7 +6893,8 @@
     "kind": "word",
     "target": "pocałunek",
     "base": ["kiss"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "nauka.science",
@@ -7101,7 +7114,8 @@
     "kind": "word",
     "target": "księżniczka",
     "base": ["princess"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "tabletka.pill",
@@ -7163,7 +7177,8 @@
     "kind": "word",
     "target": "tatuaż",
     "base": ["tattoo"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "ptak.bird",
@@ -7326,7 +7341,8 @@
     "target": "gruby",
     "targetAlt": ["gruba"],
     "base": ["fat", "thick"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "sąsiad.neighbour",
@@ -7581,7 +7597,8 @@
     "kind": "word",
     "target": "złodziej",
     "base": ["thief"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["town"]
   },
   {
     "id": "worek.sack",
