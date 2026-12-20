@@ -9,20 +9,33 @@ import { describe, it } from "node:test";
 
 import { spellNumber } from "./numberWords.ts";
 
-const time = (hour: number, minute: number) =>
-  spellNumber({ kind: "time", hour, minute });
+/** U+2060 WORD JOINER: holds a unit's characters together on one line. */
+const JOIN = "\u2060";
+
+/** The text as read, without the joiners. */
+const read = (text: string) => text.replaceAll(JOIN, "");
+
+/** Units as written: each held together, a line free to break only between them. */
+const units = (...parts: string[]) =>
+  parts.map((part) => Array.from(part).join(JOIN)).join("");
+
+const time = (hour: number, minute: number) => {
+  const said = spellNumber({ kind: "time", hour, minute });
+
+  return { ...said, text: read(said.text) };
+};
 
 const date = (month: number, day: number) =>
-  spellNumber({ kind: "date", month, day }).text;
+  read(spellNumber({ kind: "date", month, day }).text);
 
 const sum = (a: number, op: string, b: number) =>
-  spellNumber({ kind: "sum", a, opWord: op, b }).text;
+  read(spellNumber({ kind: "sum", a, opWord: op, b }).text);
 
 const price = (amount: number) =>
-  spellNumber({ kind: "price", amount, currency: "JPY" }).text;
+  read(spellNumber({ kind: "price", amount, currency: "JPY" }).text);
 
 const count = (n: number, word: string, counter: string) =>
-  spellNumber({ kind: "count", count: n, word, counter }).text;
+  read(spellNumber({ kind: "count", count: n, word, counter }).text);
 
 describe("spellNumber for a number", () => {
   it("writes 1 to 10 each as its own kanji", () => {
@@ -113,5 +126,33 @@ describe("spellNumber for a count", () => {
     assert.equal(count(10, "本", "冊"), "本十冊");
     assert.equal(count(21, "学生", "人"), "学生二十一人");
     assert.equal(count(30, "卵", "個"), "卵三十個");
+  });
+});
+
+describe("spellNumber's line breaks", () => {
+  it("holds each unit together, so a line never breaks inside a number", () => {
+    const spell = (prompt: Parameters<typeof spellNumber>[0]) =>
+      spellNumber(prompt).text;
+
+    assert.equal(
+      spell({ kind: "time", hour: 23, minute: 59 }),
+      units("午後", "十一時", "五十九分"),
+    );
+    assert.equal(
+      spell({ kind: "date", month: 12, day: 14 }),
+      units("十二月", "十四日"),
+    );
+    assert.equal(
+      spell({ kind: "price", amount: 9_990, currency: "JPY" }),
+      units("九千九百九十円"),
+    );
+    assert.equal(
+      spell({ kind: "sum", a: 51, opWord: "ひく", b: 26 }),
+      `${units("五十一")} ひく ${units("二十六")}`,
+    );
+    assert.equal(
+      spell({ kind: "count", count: 21, word: "学生", counter: "人" }),
+      units("学生", "二十一人"),
+    );
   });
 });

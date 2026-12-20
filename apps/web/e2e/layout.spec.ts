@@ -183,10 +183,49 @@ async function writtenPrompt(
     );
   });
 
+  // No line ends inside a unit the spelling holds together with U+2060 (#990).
+  const keepsUnits = await line.evaluate((el) => {
+    const text = el.textContent;
+    const range = document.createRange();
+    const node = el.firstChild;
+    let lastTop: number | undefined;
+    let joined = false;
+
+    if (!node) {
+      return true;
+    }
+
+    for (let i = 0; i < text.length; i++) {
+      if (text[i] === "\u2060") {
+        joined = true;
+        continue;
+      }
+
+      range.setStart(node, i);
+      range.setEnd(node, i + 1);
+
+      const top = range.getBoundingClientRect().top;
+
+      if (text[i].trim() && lastTop !== undefined && top > lastTop + 1) {
+        if (joined) {
+          return false;
+        }
+      }
+
+      if (text[i].trim()) {
+        lastTop = top;
+      }
+
+      joined = false;
+    }
+
+    return true;
+  });
   const box = await line.boundingBox();
 
   return {
     fits,
+    keepsUnits,
     height: box?.height,
     // Over REPLAY, so it hides nobody under the bubble.
     over: Boolean(box && replay && box.y + box.height <= replay.y),
@@ -286,6 +325,7 @@ for (const written of WRITTEN) {
 
         expect(long.fits).toBe(true);
         expect(brief.fits).toBe(true);
+        expect(long.keepsUnits).toBe(true);
         expect(long.over).toBe(true);
         expect(brief.over).toBe(true);
         expect(long.replay).toEqual(brief.replay);

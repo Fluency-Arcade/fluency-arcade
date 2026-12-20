@@ -39,6 +39,14 @@ function kanji(n: number): string {
   return (man === 0 ? "" : `${group(man)}万`) + (rest === 0 ? "" : group(rest));
 }
 
+/**
+ * A unit held together on one line (午後, 十一時, 五十九分), U+2060 WORD
+ * JOINER between its characters: Japanese breaks a line between any two
+ * kanji, and a line ending inside a number misreads it (午後十一時五十 / 九分).
+ * The voice skips the joiner.
+ */
+const unit = (text: string) => Array.from(text).join("\u2060");
+
 function spell(prompt: SpellablePrompt): string {
   switch (prompt.kind) {
     case "time": {
@@ -46,21 +54,25 @@ function spell(prompt: SpellablePrompt): string {
       const halfDay = hour < 12 ? "午前" : "午後";
       // Hours 0 and 12 are 零時, as timetables write them.
       const hourOnClock = hour % 12;
-      const said = `${halfDay}${hourOnClock === 0 ? "零" : kanji(hourOnClock)}時`;
+      const said =
+        unit(halfDay) +
+        unit(`${hourOnClock === 0 ? "零" : kanji(hourOnClock)}時`);
 
-      return minute === 0 ? said : `${said}${kanji(minute)}分`;
+      return minute === 0 ? said : said + unit(`${kanji(minute)}分`);
     }
 
     case "date":
-      return `${kanji(prompt.month)}月${kanji(prompt.day)}日`;
+      return unit(`${kanji(prompt.month)}月`) + unit(`${kanji(prompt.day)}日`);
     case "sum":
       // Spaced, so the screen's − never reads as part of a number: 二十 − 十一, not 二十−十一.
-      return `${kanji(prompt.a)} ${prompt.opWord} ${kanji(prompt.b)}`;
+      return `${unit(kanji(prompt.a))} ${prompt.opWord} ${unit(kanji(prompt.b))}`;
     case "price":
       // The pack's currency is yen.
-      return `${kanji(prompt.amount)}円`;
+      return unit(`${kanji(prompt.amount)}円`);
     case "count":
-      return `${prompt.word}${kanji(prompt.count)}${prompt.counter}`;
+      return (
+        unit(prompt.word) + unit(`${kanji(prompt.count)}${prompt.counter}`)
+      );
   }
 }
 
