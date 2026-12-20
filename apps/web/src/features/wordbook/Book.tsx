@@ -1,6 +1,11 @@
 "use client";
 
 import {
+  type KindBook,
+  kindList,
+  kindOfItem,
+} from "@fluency-arcade/core/features/wordbook/bookKinds";
+import {
   bookForecast,
   type DueForecast,
 } from "@fluency-arcade/core/features/wordbook/dueForecast";
@@ -13,6 +18,7 @@ import type {
   WordbookGroups,
 } from "@fluency-arcade/core/features/wordbook/wordbook";
 import { isFiltering } from "@fluency-arcade/core/features/wordbook/wordbookFilter";
+import { findItem } from "@fluency-arcade/core/packs/index";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 
@@ -89,17 +95,17 @@ function NoMatches({ nav }: { nav: WordbookNav }) {
 /**
  * One account's Wordbook in one pack, as the URL names it (`wordbookHref`),
  * streamed in from the server: FOCUS TODAY and PROGRESS over one panel, the
- * search and FILTER over the items grouped by label. Every
- * change is the URL (`useWordbookNav`); the rows are the server's, or the
- * browser's matches of every item through the search and filters
- * (`shownGroups`).
+ * WORDS / PHRASES switch, search and FILTER over the chosen kind's items
+ * grouped by label (`kindList`). Every change is the URL (`useWordbookNav`);
+ * the rows are the server's, or the browser's matches of every item through
+ * the search and filters (`shownGroups`). The boards cover both kinds.
  */
 export function Book({
   book,
   boards,
 }: {
   /** Null for a failed read. */
-  book: WordbookGroups | null;
+  book: KindBook | null;
   /** FOCUS TODAY and PROGRESS; null for a failed read, which leaves them out. */
   boards: WordbookBoards | null;
 }) {
@@ -119,15 +125,18 @@ export function Book({
     return <NoWords book={book} boards={boards} />;
   }
 
-  const { filters, shown } = nav.asked;
-  const { groups, matches: found } = shownGroups(book, {
-    filters,
-    shown,
-    facts: itemFacts(pack),
-  });
-  // Every match, for the boards: null when not filtering,
+  const { filters, shown, kind } = nav.asked;
+  const asked = { filters, shown, facts: itemFacts(pack) };
+  const list = kindList(book, kind, (itemId) =>
+    kindOfItem(findItem(pack, itemId)),
+  );
+  const { groups, matches: found } = shownGroups(list, asked);
+  // Every match of both kinds, for the boards: null when not filtering,
   // "loading" until every item has arrived to filter.
-  const matches = isFiltering(filters) && !nav.listed ? "loading" : found;
+  const matches =
+    isFiltering(filters) && !nav.listed
+      ? "loading"
+      : shownGroups(book, asked).matches;
 
   return (
     <>
@@ -141,7 +150,9 @@ export function Book({
       )}
       <div className={w.panel}>
         <ListHead nav={nav} />
-        {found?.length === 0 ? (
+        {LABELS.every((label) => list.counts[label] === 0) ? (
+          <Empty play={!boards} />
+        ) : found?.length === 0 ? (
           <NoMatches nav={nav} />
         ) : (
           <Groups book={book} groups={groups} nav={nav} />
