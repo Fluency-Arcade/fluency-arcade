@@ -8,6 +8,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { BREAKDOWNS } from "./breakdown.ts";
 import { readBy, readWindow } from "./progressParams.ts";
 
 describe("readWindow", () => {
@@ -21,9 +22,17 @@ describe("readWindow", () => {
 
 describe("readBy", () => {
   it("reads the breakdown, GAME when missing or unknown", () => {
-    assert.equal(readBy({ by: "difficulty" }), "difficulty");
-    assert.equal(readBy({ by: ["prompt", "game"] }), "prompt");
-    assert.equal(readBy({}), "game");
-    assert.equal(readBy({ by: "tier" }), "game");
+    assert.equal(readBy({ by: "difficulty" }, BREAKDOWNS), "difficulty");
+    assert.equal(readBy({ by: ["prompt", "game"] }, BREAKDOWNS), "prompt");
+    assert.equal(readBy({ by: "topic" }, BREAKDOWNS), "topic");
+    assert.equal(readBy({}, BREAKDOWNS), "game");
+    assert.equal(readBy({ by: "tier" }, BREAKDOWNS), "game");
+  });
+
+  it("falls back to GAME for a switch the pack doesn't offer, TOPIC in a pack with no offered topics", () => {
+    assert.equal(
+      readBy({ by: "topic" }, ["game", "difficulty", "prompt"]),
+      "game",
+    );
   });
 });

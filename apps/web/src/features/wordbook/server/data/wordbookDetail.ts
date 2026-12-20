@@ -6,6 +6,7 @@
  */
 import { WORDBOOK } from "@fluency-arcade/core/config/game";
 import { gameRows } from "@fluency-arcade/core/features/wordbook/gameRows";
+import { wordLanes } from "@fluency-arcade/core/features/wordbook/speedLanes";
 import type { WordbookDetail } from "@fluency-arcade/core/features/wordbook/wordbook";
 import { itemRecall } from "@fluency-arcade/core/features/wordbook/wordbookLabels";
 import { rightRun } from "@fluency-arcade/core/features/wordbook/wordbookRun";
@@ -27,7 +28,7 @@ export type ItemRound = LoggedRound & Pick<AnswerRow, "rating">;
 /**
  * One item's round log, newest first (up to `WORDBOOK.roundsRead` rounds),
  * each round with its duel's game and direction, and its details: its
- * STREAK, recall chance, all-time counts, first answer and BY GAME rows,
+ * STREAK, recall chance, all-time counts, first answer, BY GAME rows and speed lanes,
  * with the average answer time and wrong answers the mobile app still shows
  * (#601). Null for an item never answered. The caller checks the account,
  * pack and item first.
@@ -83,6 +84,8 @@ async function readItem(
     return null;
   }
 
+  const now = new Date();
+
   return {
     detail: {
       rightInARow: rightRun(rounds.map((r) => r.outcome)),
@@ -92,12 +95,13 @@ async function readItem(
           outcome: r.outcome,
           at: r.at,
         })),
-        new Date(),
+        now,
       ),
       right: item.right,
       total: item.right + item.misses,
       firstSeenAt: item.firstSeenAt,
       games: gameRows(rounds),
+      lanes: wordLanes(rounds, now),
     },
     rounds,
   };

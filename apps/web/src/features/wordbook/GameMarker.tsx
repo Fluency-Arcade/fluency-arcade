@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
 
-import { CROSS } from "./ByGame";
 import { lookOf } from "./gameLooks";
 
 import s from "./wordStatsPage.module.css";
@@ -47,7 +46,11 @@ export function GameMarker({
   );
 }
 
-/** A miss: a small pixel ✕, as on the opened row's dot charts. */
+/** A miss: a small pixel ✕. */
+const CROSS =
+  "M0 0h1v1h-1zM4 0h1v1h-1zM1 1h1v1h-1zM3 1h1v1h-1zM2 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM0 4h1v1h-1zM4 4h1v1h-1z";
+
+/** A miss: a small pixel ✕ under a speed lanes chart and in its key. */
 export function MissCross() {
   return (
     <svg

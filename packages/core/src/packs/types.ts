@@ -10,9 +10,12 @@
 import type { z } from "zod";
 
 import type {
+  courseScenesSchema,
+  courseSchema,
   gapPromptSchema,
   grammarItemSchema,
   languagePackSchema,
+  layerSchema,
   matchingSettingsSchema,
   packMetaSchema,
   phraseItemSchema,
@@ -59,3 +62,8 @@ export type WordNote = z.infer<typeof wordNotesSchema>[number];
 type ContentKey = "words" | "gaps" | "grammar" | "phrases";
 export type PackShell = Omit<LanguagePack, ContentKey>;
 export type PackContent = Pick<LanguagePack, ContentKey>;
+
+/** A shared course and a translation layer (#402), joined by the registry into a pack (`./course.ts`). */
+export type Course = z.infer<typeof courseSchema>;
+export type CourseScene = z.infer<typeof courseScenesSchema>[number];
+export type Layer = z.infer<typeof layerSchema>;

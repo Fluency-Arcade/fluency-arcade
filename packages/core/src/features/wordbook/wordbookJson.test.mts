@@ -214,6 +214,18 @@ const SQUARE = {
   outcome: "correct",
   answerMs: 1600,
 };
+const LANE_GAME = {
+  minigame: "word-strike",
+  direction: "toBase",
+  right: 8,
+  total: 10,
+  weak: false,
+  typicalMs: 1750.5,
+  slots: [
+    { typicalMs: null, misses: 2 },
+    { typicalMs: 1600, misses: 0 },
+  ],
+};
 const stats = (more: Record<string, unknown> = {}) => ({
   rightInARow: 2,
   recall: 0.52,
@@ -238,6 +250,11 @@ const stats = (more: Record<string, unknown> = {}) => ({
       strip: [],
     },
   ],
+  lanes: {
+    at: "2026-12-08T10:00:00.000Z",
+    firstDay: "2026-11-18T10:00:00.000Z",
+    games: [LANE_GAME],
+  },
   ...more,
 });
 
@@ -255,6 +272,11 @@ describe("wordStatsFromJson", () => {
       { ...SQUARE, at: new Date("2026-12-04T10:00:00.000Z") },
     ]);
     assert.equal(read.games.at(1)?.weak, true);
+    assert.deepEqual(read.lanes, {
+      at: new Date("2026-12-08T10:00:00.000Z"),
+      firstDay: new Date("2026-11-18T10:00:00.000Z"),
+      games: [LANE_GAME],
+    });
   });
 
   it("takes stats with no recall, times or games", () => {
@@ -283,6 +305,8 @@ describe("wordStatsFromJson", () => {
     const row = stats().games[0];
     const withSquare = (square: Record<string, unknown>) =>
       stats({ games: [{ ...row, strip: [square] }] });
+    const withLanes = (lanes: Record<string, unknown>) =>
+      stats({ lanes: { ...stats().lanes, ...lanes } });
 
     for (const v of [
       null,
@@ -298,6 +322,11 @@ describe("wordStatsFromJson", () => {
       withSquare({ ...SQUARE, minigame: 7 }),
       withSquare({ ...SQUARE, outcome: "maybe" }),
       withSquare({ ...SQUARE, answerMs: "quick" }),
+      stats({ lanes: null }),
+      withLanes({ firstDay: "not a day" }),
+      withLanes({ games: [{ ...LANE_GAME, typicalMs: "quick" }] }),
+      withLanes({ games: [{ ...LANE_GAME, weak: 1 }] }),
+      withLanes({ games: [{ ...LANE_GAME, slots: [{ typicalMs: null }] }] }),
     ]) {
       assert.equal(wordStatsFromJson(v), null);
     }

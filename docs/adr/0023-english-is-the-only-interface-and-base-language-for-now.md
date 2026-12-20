@@ -8,6 +8,10 @@ English for Korean speakers (`en-ko`, learned from Korean) was the one pack with
 
 Bringing a base language back means restoring these from git history (this ADR's PR) and removing the pack's `hidden` flag.
 
+## Update (2026-12-19, #402)
+
+English for Korean speakers is now built from the shared English course and its Korean translation layer (`packages/core/src/packs/en/` and `en-ko/`, ADR 0036), with the same ids and content. It stays `hidden` until #1059.
+
 ## Considered options
 
 - **Delete the pack.** Rejected: its words, meanings and notes were written by hand and may come back; history ids must keep resolving.

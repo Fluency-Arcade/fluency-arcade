@@ -127,7 +127,18 @@ export function wordSpeed(
   const games = whereLines(roundsNewestFirst).lines.map((line) => {
     const key = gameKey(line);
     const rounds = inRange.filter((r) => gameKey(r) === key);
-    const bySlot = Map.groupBy(rounds, slotOf);
+    // React Native's Hermes has no `Map.groupBy`: a loop instead.
+    const bySlot = new Map<number, LoggedRound[]>();
+
+    for (const r of rounds) {
+      const slot = bySlot.get(slotOf(r));
+
+      if (slot) {
+        slot.push(r);
+      } else {
+        bySlot.set(slotOf(r), [r]);
+      }
+    }
 
     return {
       minigame: line.minigame,
@@ -148,4 +159,29 @@ export function wordSpeed(
   });
 
   return { slots, games };
+}
+
+/**
+ * An opened Wordbook row's BY GAME speed lanes: the word's games over ALL
+ * TIME as of `at`, and the first day under their charts, which the section
+ * head spans to today.
+ */
+export type WordLanes = {
+  at: Date;
+  firstDay: Date;
+  games: SpeedGame[];
+};
+
+/** The word's ALL TIME speed lanes (`wordSpeed`) for its opened Wordbook row. */
+export function wordLanes(
+  roundsNewestFirst: readonly LoggedRound[],
+  now: Date,
+): WordLanes {
+  const { slots, games } = wordSpeed(roundsNewestFirst, "all", now);
+
+  return {
+    at: now,
+    firstDay: slots.firstDay,
+    games,
+  };
 }

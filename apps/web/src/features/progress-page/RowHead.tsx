@@ -9,6 +9,8 @@ import {
 } from "@fluency-arcade/core/features/progress-page/chartScale";
 import { getTranslations } from "next-intl/server";
 
+import { chevron } from "../wordbook/WordbookIcons";
+
 import b from "./breakdown.module.css";
 import p from "./progress.module.css";
 
@@ -30,6 +32,86 @@ async function WeekChange({ n }: { n: number | null }) {
       aria-label={t("progressPage.breakdown.changeAria", { change: text })}
     >
       {text}
+    </span>
+  );
+}
+
+/** SOLID now with this week's change; on a topic row (`words` not null), out of all its words, with the share in whole percent. */
+async function SolidCell({
+  name,
+  solid,
+  words,
+  change,
+}: {
+  name: string;
+  solid: number;
+  words: number | null;
+  change: number | null;
+}) {
+  const t = await getTranslations();
+  // An offered topic has at least TOPIC_MIN_WORDS words, so never 0.
+  const values =
+    words === null
+      ? null
+      : { solid, words, share: Math.round((100 * solid) / words) };
+
+  return (
+    <span className={b.solid}>
+      <span className={b.cellLabel}>
+        {t("progressPage.breakdown.solidHead")}
+      </span>
+      <span className={b.figure}>
+        {values === null ? (
+          <span className={b.value}>
+            {t("progressPage.count", { n: solid })}
+          </span>
+        ) : (
+          <span
+            className={b.value}
+            aria-label={t("progressPage.breakdown.topicSolidAria", {
+              ...values,
+              name: name.toLowerCase(),
+            })}
+          >
+            {t("progressPage.breakdown.topicSolid", values)}
+          </span>
+        )}
+        <WeekChange n={change} />
+      </span>
+    </span>
+  );
+}
+
+/**
+ * A figure cell while loading: the loaded cell's own label and figure line,
+ * the value a flat block in the value's type and the change (or share too
+ * slow) beside it unseen, so the row is as tall as the loaded one at every
+ * width.
+ */
+async function CellSkeleton({ cell }: { cell: "solid" | "right" | "speed" }) {
+  const t = await getTranslations();
+  const label = {
+    solid: t("progressPage.breakdown.solidHead"),
+    right: t("progressPage.breakdown.rightLabel"),
+    speed: t("progressPage.speed.name"),
+  }[cell];
+  const speed = cell === "speed";
+
+  return (
+    <span className={b[cell]}>
+      <span className={b.cellLabel}>{label}</span>
+      <span className={b.figure}>
+        <span
+          className={`${b.value} ${p.block} ${speed ? b.speedBlock : b.cellBlock}`}
+        >
+          &nbsp;
+        </span>
+        <span className={`${speed ? b.slow : b.noChange} ${b.unseen}`}>
+          {speed
+            ? t("progressPage.breakdown.slow", { n: 0 })
+            : t("progressPage.breakdown.noChange")}
+        </span>
+      </span>
     </span>
   );
 }
@@ -94,9 +176,9 @@ export async function RowHead({
       <span className={row && !series ? b.nameUnplayed : b.name}>{name}</span>
       {!row && (
         <>
-          <span className={`${b.solid} ${p.block} ${b.cellBlock}`} />
-          <span className={`${b.right} ${p.block} ${b.cellBlock}`} />
-          <span className={`${b.speed} ${p.block} ${b.speedBlock}`} />
+          <CellSkeleton cell="solid" />
+          <CellSkeleton cell="right" />
+          <CellSkeleton cell="speed" />
         </>
       )}
       {row && !series && (
@@ -106,17 +188,12 @@ export async function RowHead({
       )}
       {series && (
         <>
-          <span className={b.solid}>
-            <span className={b.cellLabel}>
-              {t("progressPage.breakdown.solidHead")}
-            </span>
-            <span className={b.figure}>
-              <span className={b.value}>
-                {t("progressPage.count", { n: series.solid })}
-              </span>
-              <WeekChange n={week?.solidChange ?? null} />
-            </span>
-          </span>
+          <SolidCell
+            name={name}
+            solid={series.solid}
+            words={row?.words ?? null}
+            change={week?.solidChange ?? null}
+          />
           <span className={b.right}>
             <span className={b.cellLabel}>
               {t("progressPage.breakdown.rightLabel")}
@@ -148,6 +225,8 @@ export async function RowHead({
         </>
       )}
       <Spark row={row} />
+      {/* The loaded row's chevron, so the name line is as tall. */}
+      {!row && chevron}
     </>
   );
 }

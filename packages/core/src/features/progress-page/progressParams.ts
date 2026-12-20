@@ -1,5 +1,5 @@
 /** The Progress page's switches as an address names them: the web's `?window=` and `?by=`, the app's route params. */
-import { type Breakdown, BREAKDOWNS } from "./breakdown.ts";
+import type { Breakdown } from "./breakdown.ts";
 import { type ProgressWindow, WINDOWS } from "./progressSeries.ts";
 
 type Params = Record<string, string | string[] | undefined>;
@@ -13,9 +13,12 @@ export function readWindow(params: Params): ProgressWindow {
   return WINDOWS.find((w) => w === v) ?? "4w";
 }
 
-/** The breakdown table's switch the address names (`by=prompt`); GAME when missing or unknown. */
-export function readBy(params: Params): Breakdown {
+/** The breakdown table's switch the address names (`by=prompt`), one of those the pack `offers`; GAME when missing, unknown or not offered. */
+export function readBy(
+  params: Params,
+  offers: readonly Breakdown[],
+): Breakdown {
   const v = first(params.by);
 
-  return BREAKDOWNS.find((b) => b === v) ?? "game";
+  return offers.find((b) => b === v) ?? "game";
 }

@@ -7,6 +7,7 @@ import { colors } from "@/theme/theme";
 import stikSheet from "../../../assets/brand/wordbies/stikSheet.png";
 import {
   HOP,
+  LOOK,
   ORBIT,
   STIK_ART,
   STIK_SIZE,
@@ -23,7 +24,14 @@ const degrees = ({
   outputRange: outputRange.map((d) => `${String(d)}deg`),
 });
 
-/** One pose drawn from the sheet, with cheer's hop and dizzy's wobble and stars. */
+/** The web's reduced-motion frame: the first idle frame, whatever the pose. */
+const STILL_CELLS = [[0, 0]] as const;
+
+/**
+ * One pose drawn from the sheet, with wait's look around, cheer's hop and
+ * dizzy's wobble and stars. `still` holds the first idle frame, facing
+ * right, as the web's reduced motion does.
+ */
 export function StikDrawing({
   pose,
   ms,
@@ -45,6 +53,11 @@ export function StikDrawing({
     ms: hops ? HOP.ms : WOBBLE.ms,
     still: !(hops || dizzy) || still,
   });
+  const look = useSpriteClock({
+    ms: LOOK.ms,
+    still: pose !== "wait" || still,
+  });
+  const cells = still ? STILL_CELLS : art.cells;
   const at = (values: readonly number[]) =>
     frames.interpolate(heldRange(values));
 
@@ -60,6 +73,12 @@ export function StikDrawing({
               : 0,
           },
           {
+            scaleX:
+              pose === "wait" && !still
+                ? look.interpolate(heldRange(LOOK.scaleX))
+                : 1,
+          },
+          {
             rotate:
               dizzy && !still
                 ? sway.interpolate(degrees(heldRange(WOBBLE.deg)))
@@ -71,17 +90,17 @@ export function StikDrawing({
       <View style={styles.frame}>
         <Animated.Image
           source={stikSheet}
+          // Android fades a new image in over 300 ms; Stik shows at once.
+          fadeDuration={0}
           style={[
             styles.sheet,
             {
               transform: [
                 {
-                  translateX: at(art.cells.map(([c]) => -c * STIK_SIZE.width)),
+                  translateX: at(cells.map(([c]) => -c * STIK_SIZE.width)),
                 },
                 {
-                  translateY: at(
-                    art.cells.map(([, r]) => -r * STIK_SIZE.height),
-                  ),
+                  translateY: at(cells.map(([, r]) => -r * STIK_SIZE.height)),
                 },
               ],
             },
@@ -93,14 +112,19 @@ export function StikDrawing({
   );
 }
 
-/** Dizzy's two stars circling his head, half a circle apart. */
+/**
+ * Dizzy's two stars circling his head, half a circle apart. Still, both sit
+ * over the middle of his head, as on the web with its orbit stopped.
+ */
 function DizzyStars({ still }: { still: boolean }) {
   const orbit = useSpriteClock({ ms: ORBIT.ms, still });
   // Where a star is on its circle, `ahead` quarters on from the first.
   const orbitAt = (path: readonly number[], ahead: number) =>
-    orbit.interpolate(
-      heldRange(path.map((_, i) => path[(i + ahead) % path.length] * ART)),
-    );
+    still
+      ? 0
+      : orbit.interpolate(
+          heldRange(path.map((_, i) => path[(i + ahead) % path.length] * ART)),
+        );
   const star = (ahead: number) => [
     styles.star,
     {

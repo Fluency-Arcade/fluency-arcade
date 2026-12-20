@@ -1,4 +1,5 @@
 import { en } from "@fluency-arcade/core/i18n/en";
+import { TOPICS } from "@fluency-arcade/core/packs/topics";
 import { expect, type Page } from "@playwright/test";
 
 import { right, seedHistory, WORDS, wrong } from "./fixtures/history";
@@ -151,4 +152,62 @@ test("the breakdown table switches GAME, DIFFICULTY and PROMPT by URL, and a row
   await expect(
     table.getByText(en.progressPage.breakdown.notPlayed),
   ).toHaveCount(3);
+});
+
+test("TOPIC breaks the table down by topic, each out of its words, and a row opens to its charts", async ({
+  page,
+  signedIn,
+}) => {
+  const played = WORDS.slice(0, 4);
+
+  await seedHistory(
+    signedIn.id,
+    [60, 30, 10, 1].map((daysAgo) => ({
+      daysAgo,
+      rounds: played.map((w) => right(w)),
+    })),
+  );
+  await page.goto("/wordbook/progress");
+
+  const topicOf = (w: (typeof WORDS)[number]) =>
+    "topics" in w ? (w.topics ?? []) : [];
+  const [topic] = TOPICS.filter((k) =>
+    played.some((w) => topicOf(w).includes(k)),
+  );
+  const unplayed = TOPICS.filter(
+    (k) => !played.some((w) => topicOf(w).includes(k)),
+  );
+  const words = WORDS.filter((w) => topicOf(w).includes(topic)).length;
+  const name = en.topics.names[topic];
+
+  await expectHydrated(byLink(page, "topic"));
+  await byLink(page, "topic").click();
+  await expect(page).toHaveURL(/\?by=topic$/);
+  await expect(byLink(page, "topic")).toHaveAttribute("aria-current", "page");
+
+  const table = breakdown(page);
+  const row = table.getByRole("button", {
+    name: new RegExp(`^${escapeRegExp(name)}`),
+  });
+
+  await expect(row).toContainText(
+    new RegExp(`\\d+ OF ${String(words)} · \\d+%`),
+  );
+  await expect(
+    table.getByText(en.progressPage.breakdown.notPlayed),
+  ).toHaveCount(unplayed.length);
+
+  await expectHydrated(row);
+  await row.click();
+  await expect(row).toHaveAttribute("aria-expanded", "true");
+  await expect(
+    chart(
+      page,
+      "Solid items",
+      `in ${name.toLowerCase()}, ${en.progressPage.per["4w"]}`,
+    ),
+  ).toBeVisible();
+
+  await page.reload();
+  await expect(byLink(page, "topic")).toHaveAttribute("aria-current", "page");
 });

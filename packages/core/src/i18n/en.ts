@@ -1237,14 +1237,10 @@ export const en = {
       inARow: "in a row",
       lastPlayed: "LAST PLAYED",
       byGame: "BY GAME",
-      lastAnswers: "LAST {n, plural, one {ANSWER} other {# ANSWERS}}",
       typical: "TYPICAL",
       /** A BY GAME row's count, and the count of the row that trips the player up. */
       gameCount: "{right} of {total} right",
       gameCountWeak: "{right} of {total} right · trips you up",
-      /** A dot chart's name for screen readers: {answers} lists each answer, oldest first. */
-      chartAria:
-        "Last {n, plural, one {answer} other {# answers}}, oldest first: {answers}",
       /** A right answer's dot, named by its time ("1.7s"). */
       dotRight: "right in {time}",
       /** A dot's details, shown on a long press in the mobile app and read as its name: "21 NOV, Word Strike to Korean: right in 1.7s". */
@@ -1394,7 +1390,12 @@ export const en = {
     breakdown: {
       name: "BREAKDOWN",
       switchLabel: "Break down by",
-      by: { game: "GAME", difficulty: "DIFFICULTY", prompt: "PROMPT" },
+      by: {
+        game: "GAME",
+        difficulty: "DIFFICULTY",
+        prompt: "PROMPT",
+        topic: "TOPIC",
+      },
       /** {window} is `windowText`'s; {per} is `per`'s. */
       caption:
         "Solid items now, with the change this week; right answers (and their change this week) and speed over {window}. Each small chart is solid items, {per}. Open a row for its charts with captions.",
@@ -1422,6 +1423,11 @@ export const en = {
       inGame: "in {name}",
       inDifficulty: "in {name} items",
       inPrompt: "in {name} prompts",
+      inTopic: "in {name}",
+      /** A topic row's SOLID (#1003): its SOLID words out of all its words, and the share. */
+      topicSolid: "{solid} OF {words} · {share}%",
+      /** {name} is the topic's, in lower case. */
+      topicSolidAria: "{solid} of {words} {name} words solid, {share}%",
       /** {per} is `per`'s, after `inGame` and the like. */
       per: "{where}, {per}",
       ends: "{first} → {last}",
@@ -1438,6 +1444,8 @@ export const en = {
         /** {listening} is the base to target prompt kind, "English to Korean". */
         prompt:
           "Dance-off's words count under {listening} on the web (in the phone app, under the other way until it types too); its sentences and Sentence building under gap sentences. A prompt row counts SOLID cards: one item can be solid one way and not another.",
+        topic:
+          "A topic row counts all its words in this pack, played or not, as the TOPIC setting offers them; a word in two topics counts in both.",
       },
     },
     firstWeekChart: "This chart starts once you have played for a week.",

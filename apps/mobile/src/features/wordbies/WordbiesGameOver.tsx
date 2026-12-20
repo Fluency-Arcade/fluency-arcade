@@ -57,7 +57,7 @@ export function WordbiesGameOver({
     <>
       <View style={styles.strip}>
         <Image source={graveyard} style={styles.graveyard} />
-        <Stik pose="miss" still={reduceMotion} style={styles.stik} />
+        <Stik pose="miss" style={styles.stik} />
         {Array.from({ length: MOB }, (_, i) => (
           <WordbieSprite
             key={i}

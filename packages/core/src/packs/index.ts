@@ -1,6 +1,9 @@
 import type { SpellNumber } from "../game/minigames/numbers/spelling.ts";
+import { joinShell } from "./course.ts";
+import enMatching from "./en/matching.json" with { type: "json" };
+import enMeta from "./en/meta.json" with { type: "json" };
+import { spellNumber as spellEnglish } from "./en/numberWords.ts";
 import enKoFeedback from "./en-ko/feedback.json" with { type: "json" };
-import enKoMatching from "./en-ko/matching.json" with { type: "json" };
 import enKoMeta from "./en-ko/meta.json" with { type: "json" };
 import esEnFeedback from "./es-en/feedback.json" with { type: "json" };
 import esEnMatching from "./es-en/matching.json" with { type: "json" };
@@ -23,9 +26,11 @@ import plEnMatching from "./pl-en/matching.json" with { type: "json" };
 import plEnMeta from "./pl-en/meta.json" with { type: "json" };
 import { spellNumber as spellPolish } from "./pl-en/numberWords.ts";
 import type {
+  Course,
   GapPrompt,
   Item,
   LanguagePack,
+  Layer,
   MatchingSettings,
   PackContent,
   PackMeta,
@@ -42,7 +47,9 @@ import zhEnMeta from "./zh-en/meta.json" with { type: "json" };
 /**
  * Pack registry: game code reads pack content only through here. To add a
  * language: create a folder with the same seven JSON files and `content.ts`,
- * and add one entry here. Nothing else in the game needs to change. The JSON is cast, not
+ * and add one entry here. A course that teaches English is the shared course
+ * (`en/`) and a translation layer (`en-<base>/`), joined in its loaders
+ * (`./course.ts`, #402), so it gives the same shapes. Nothing else in the game needs to change. The JSON is cast, not
  * parsed: `pnpm check:packs` validates it against `./schema.ts` instead, so
  * zod stays out of the browser.
  *
@@ -135,12 +142,16 @@ const PACKS: Record<string, PackEntry> = {
   "en-ko": {
     // English is the only base language for now (ADR 0023).
     hidden: true,
-    shell: {
-      meta: enKoMeta as PackMeta,
-      feedback: enKoFeedback,
-      matching: enKoMatching as MatchingSettings,
-    },
+    shell: joinShell(
+      {
+        meta: enMeta as Course["meta"],
+        matching: enMatching as MatchingSettings,
+      },
+      { meta: enKoMeta as Layer["meta"], feedback: enKoFeedback },
+    ),
     loadContent: async () => (await import("./en-ko/content.ts")).content,
+    loadScenes: async () => (await import("./en-ko/story.ts")).story.scenes,
+    spellNumber: spellEnglish,
   },
 };
 

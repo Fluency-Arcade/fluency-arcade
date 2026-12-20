@@ -99,53 +99,67 @@ export const grammarItemSchema = z.strictObject({
   tier,
 });
 
-export const gapPromptSchema = z
-  .strictObject({
-    ...envelope,
-    kind: z.literal("gap"),
-    /** Id of the one item this prompt tests. */
-    tests: entryId,
-    /** Target-language sentence containing exactly one GAP_MARKER. */
-    sentence: text.refine((s) => s.split(GAP_MARKER).length === 2, {
-      message: `must contain exactly one ${GAP_MARKER}`,
-    }),
+/** A gap prompt's fields but its base-language translation, which a shared course leaves to its layers (#402). */
+const gapFields = {
+  ...envelope,
+  kind: z.literal("gap"),
+  /** Id of the one item this prompt tests. */
+  tests: entryId,
+  /** Target-language sentence containing exactly one GAP_MARKER. */
+  sentence: text.refine((s) => s.split(GAP_MARKER).length === 2, {
+    message: `must contain exactly one ${GAP_MARKER}`,
+  }),
+  answer: text,
+  /** The one or two topics the whole sentence (and its translation) is about, not its tested item's (#1004, ADR 0035); a sentence that fits none plays only under ALL. */
+  topics,
+  /** Exactly three answer options including the correct one (the 1, 2, 3 keys and the how-to assume three). */
+  options: z.array(text).length(3),
+  /**
+   * Other word orders Sentence building also accepts: full sentences (the
+   * gap filled) with exactly the same words, capitals and opening and
+   * final punctuation following the main sentence. Listed by hand; `pnpm
+   * check:packs` checks them (`sentenceProblems`).
+   */
+  orders: z.array(text).optional(),
+  /**
+   * The filled sentence split into word tiles by hand, for a sentence
+   * written without spaces: Sentence building deals these instead of
+   * splitting on spaces, and joins them without spaces. Punctuation stays
+   * on its tile. `pnpm check:packs` checks they join to the sentence and
+   * that each order is made of them (`sentenceProblems`).
+   */
+  tiles: z.array(text).min(1).optional(),
+  /**
+   * The sentence starts with a name ("Ana come…"), so Sentence building's
+   * first tile keeps its capital; without it the tile is lower-case, so the
+   * capital doesn't give the first word away.
+   */
+  keepCapital: z.literal(true).optional(),
+};
+
+/** The answer is one of the options, and the options are all different. */
+const checkOptions = <
+  T extends z.ZodType<{ answer: string; options: string[] }>,
+>(
+  schema: T,
+) =>
+  schema
+    .refine((g) => g.options.includes(g.answer), {
+      message: "answer must be one of the options",
+      path: ["answer"],
+    })
+    .refine((g) => new Set(g.options).size === g.options.length, {
+      message: "options must be different",
+      path: ["options"],
+    });
+
+export const gapPromptSchema = checkOptions(
+  z.strictObject({
+    ...gapFields,
     /** Base-language translation. */
     translation: text,
-    answer: text,
-    /** The one or two topics the whole sentence (and its translation) is about, not its tested item's (#1004, ADR 0035); a sentence that fits none plays only under ALL. */
-    topics,
-    /** Exactly three answer options including the correct one (the 1, 2, 3 keys and the how-to assume three). */
-    options: z.array(text).length(3),
-    /**
-     * Other word orders Sentence building also accepts: full sentences (the
-     * gap filled) with exactly the same words, capitals and opening and
-     * final punctuation following the main sentence. Listed by hand; `pnpm
-     * check:packs` checks them (`sentenceProblems`).
-     */
-    orders: z.array(text).optional(),
-    /**
-     * The filled sentence split into word tiles by hand, for a sentence
-     * written without spaces: Sentence building deals these instead of
-     * splitting on spaces, and joins them without spaces. Punctuation stays
-     * on its tile. `pnpm check:packs` checks they join to the sentence and
-     * that each order is made of them (`sentenceProblems`).
-     */
-    tiles: z.array(text).min(1).optional(),
-    /**
-     * The sentence starts with a name ("Ana come…"), so Sentence building's
-     * first tile keeps its capital; without it the tile is lower-case, so the
-     * capital doesn't give the first word away.
-     */
-    keepCapital: z.literal(true).optional(),
-  })
-  .refine((g) => g.options.includes(g.answer), {
-    message: "answer must be one of the options",
-    path: ["answer"],
-  })
-  .refine((g) => new Set(g.options).size === g.options.length, {
-    message: "options must be different",
-    path: ["options"],
-  });
+  }),
+);
 
 const languageInfoSchema = z.strictObject({
   /** Display name in the interface language, e.g. "Korean". */
@@ -334,18 +348,51 @@ const sceneItemSchema = z.strictObject({
 
 /**
  * One part of a scene line's breakdown (#783): a word or chunk as the line
- * says it, what it means there, and the grammar it shows.
+ * says it, what it means there, and the grammar it shows. Its target side
+ * first, its base side after: a shared course keeps one, its layers the
+ * other (#402).
  */
-const breakdownPartSchema = z.strictObject({
+const breakdownTarget = {
   /** The part as said in the line, e.g. "주세요". */
   text,
-  /** Its meaning in the base language, for this line only. */
-  base: text,
   /** The id of the pack's grammar point it uses, e.g. "grammar.counter-cups". */
   grammar: entryId.optional(),
+};
+const breakdownBase = {
+  /** Its meaning in the base language, for this line only. */
+  base: text,
   /** One short line on its grammar or usage. */
   note: text.optional(),
-});
+};
+
+const lineTarget = {
+  /** STAFF lines are heard; the player plays the YOU lines. */
+  speaker: z.enum(["staff", "you"]),
+  target: text,
+  /** Other ways of typing a YOU line that are also right at Hard. */
+  accepted: z.array(text).optional(),
+  /**
+   * The line split into word tiles by hand, for a line written
+   * without spaces, as a gap prompt's `tiles` are: Easy's Sentence
+   * building round deals these. `sceneProblems` checks they join
+   * back into the line.
+   */
+  tiles: z.array(text).min(1).optional(),
+  /** The pack items the line uses, in the order they appear. */
+  items: z.array(sceneItemSchema),
+};
+const lineBase = { base: text };
+
+const sceneTarget = {
+  id: entryId,
+  /** The scene's name in the target language, e.g. "카페에서". */
+  target: text,
+  icon: z.enum(SCENE_ICONS),
+};
+const sceneBase = {
+  /** The scene's name in the base language, e.g. "At the café". */
+  name: text,
+};
 
 /**
  * A pack's optional scenes (`scenes.json`, story mode, #594): short spoken
@@ -354,32 +401,17 @@ const breakdownPartSchema = z.strictObject({
  */
 export const scenesSchema = z.array(
   z.strictObject({
-    id: entryId,
-    /** The scene's name in the base language, e.g. "At the café". */
-    name: text,
-    /** The scene's name in the target language, e.g. "카페에서". */
-    target: text,
-    icon: z.enum(SCENE_ICONS),
+    ...sceneTarget,
+    ...sceneBase,
     lines: z
       .array(
         z.strictObject({
-          /** STAFF lines are heard; the player plays the YOU lines. */
-          speaker: z.enum(["staff", "you"]),
-          target: text,
-          base: text,
-          /** Other ways of typing a YOU line that are also right at Hard. */
-          accepted: z.array(text).optional(),
-          /**
-           * The line split into word tiles by hand, for a line written
-           * without spaces, as a gap prompt's `tiles` are: Easy's Sentence
-           * building round deals these. `sceneProblems` checks they join
-           * back into the line.
-           */
-          tiles: z.array(text).min(1).optional(),
-          /** The pack items the line uses, in the order they appear. */
-          items: z.array(sceneItemSchema),
+          ...lineTarget,
+          ...lineBase,
           /** The line's parts in order, shown under it on LISTEN (#783). */
-          breakdown: z.array(breakdownPartSchema).min(1),
+          breakdown: z
+            .array(z.strictObject({ ...breakdownTarget, ...breakdownBase }))
+            .min(1),
         }),
       )
       .min(1),
@@ -401,6 +433,83 @@ export const madeUpSchema = z.array(text);
 export const wordNotesSchema = z.array(
   z.strictObject({ itemId: z.string(), note: z.string() }),
 );
+
+/*
+ * A shared course (`<target>/`, e.g. `en/`, #402): one language's side of
+ * every course that teaches it, with no base-language text. Each base
+ * language adds a translation layer (`<target>-<base>/`), and the registry
+ * joins the two into a pack (`./course.ts`).
+ */
+
+/** The shared course's `meta.json`: the language taught, its flag and Numbers' words. */
+const courseMetaSchema = packMetaSchema.pick({
+  target: true,
+  flag: true,
+  numbers: true,
+  currency: true,
+  counters: true,
+});
+
+export const courseSchema = z.strictObject({
+  meta: courseMetaSchema,
+  words: z.array(wordItemSchema.omit({ base: true })),
+  grammar: z.array(grammarItemSchema.omit({ base: true })),
+  phrases: z.array(phraseItemSchema.omit({ base: true })),
+  gaps: z.array(checkOptions(z.strictObject(gapFields))),
+  matching: matchingSettingsSchema,
+});
+
+export const courseScenesSchema = z.array(
+  z.strictObject({
+    ...sceneTarget,
+    lines: z
+      .array(
+        z.strictObject({
+          ...lineTarget,
+          breakdown: z.array(z.strictObject(breakdownTarget)).min(1),
+        }),
+      )
+      .min(1),
+  }),
+);
+
+/** Base-language answers, the first the main one, as on a word or phrase. */
+const answers = z.array(text).min(1);
+
+/**
+ * A translation layer: only what is in the base language, each file keyed by
+ * the shared entry's id. Its `meta.json` names the pack and its base language.
+ * A scene's lines and their breakdown parts are in the shared course's order.
+ */
+export const layerSchema = z.strictObject({
+  meta: packMetaSchema.pick({
+    id: true,
+    base: true,
+    fonts: true,
+    credits: true,
+  }),
+  feedback: feedbackPhrasesSchema,
+  words: z.record(entryId, answers),
+  phrases: z.record(entryId, answers),
+  grammar: z.record(entryId, text),
+  gaps: z.record(entryId, text),
+  scenes: z.record(
+    entryId,
+    z.strictObject({
+      ...sceneBase,
+      lines: z
+        .array(
+          z.strictObject({
+            ...lineBase,
+            breakdown: z.array(z.strictObject(breakdownBase)).min(1),
+          }),
+        )
+        .min(1),
+    }),
+  ),
+  /** How typed base-language answers are matched, where the shared course's settings don't cover them; joined over them. */
+  matching: matchingSettingsSchema.optional(),
+});
 
 /**
  * A pack's optional script lesson letters (`script.json`, #995): the chart in

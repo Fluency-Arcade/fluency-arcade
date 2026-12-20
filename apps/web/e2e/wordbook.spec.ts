@@ -11,11 +11,11 @@ import {
   wrongGap,
 } from "./fixtures/history";
 import { test } from "./fixtures/signedIn";
-import { t } from "./fixtures/text";
+import { escapeRegExp, t } from "./fixtures/text";
 import {
-  answersChart,
   group,
   groupRows,
+  laneChart,
   openWordbook,
   wordRow,
 } from "./fixtures/wordbook";
@@ -151,7 +151,15 @@ test("a word opened to its card: DUE, its facts and its game", async ({
       exact: true,
     }),
   ).toBeVisible();
-  await expect(answersChart(page, 1, /wrong$/)).toBeVisible();
+  // Its one answer was wrong: no right answers on its chart, one ✕.
+  await expect(
+    laneChart(
+      page,
+      new RegExp(
+        `${escapeRegExp(t("wordStats.chartMissed", { label: "", n: 1 }))}$`,
+      ),
+    ),
+  ).toBeVisible();
 });
 
 test("TOPIC keeps only its words, stays on reload and clears", async ({

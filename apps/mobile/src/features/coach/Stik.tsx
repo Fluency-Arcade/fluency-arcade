@@ -6,6 +6,8 @@ import {
 import { useEffect, useState } from "react";
 import { Pressable, type StyleProp, type ViewStyle } from "react-native";
 
+import { useReduceMotion } from "@/lib/useReduceMotion";
+
 import { STIK_ART, type StikPose } from "./stikArt";
 import { StikDrawing } from "./StikDrawing";
 
@@ -23,21 +25,23 @@ interface Tap {
  * long) and goes back to idling. Key it by the event, so the same reaction
  * twice plays twice. A tap plays a random reaction, as on the web (#626);
  * the placement's own pose changing (a game's reaction) replaces it at once.
- * `still` holds his first frame (reduced motion, or a paused run), though a
- * game's reaction plays: it is the game's news. Decorative: what it shows
- * is said around it.
+ * `still` holds his first frame (a paused run), though a game's reaction
+ * plays: it is the game's news. Reduce Motion holds it for every pose, as
+ * the web's reduced motion does. Decorative: what it shows is said around
+ * it.
  */
 export function Stik({
   pose,
   reactMs = RULES.hitPauseMs,
-  still,
+  still = false,
   style,
 }: {
   pose: StikPose;
   reactMs?: number;
-  still: boolean;
+  still?: boolean;
   style?: StyleProp<ViewStyle>;
 }) {
+  const reduceMotion = useReduceMotion();
   const [tap, setTap] = useState<Tap | null>(null);
   const [reacted, setReacted] = useState(false);
 
@@ -89,7 +93,7 @@ export function Stik({
         key={`${String(tap?.n ?? 0)}-${shown}`}
         pose={shown}
         ms={tapping ? RULES.hitPauseMs : reactMs}
-        still={still && !gameReaction}
+        still={reduceMotion || (still && !gameReaction)}
         onEnd={
           gameReaction
             ? () => {

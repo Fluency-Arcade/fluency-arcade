@@ -4,6 +4,7 @@
  *   pnpm test
  */
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { describe, it } from "node:test";
 
 import {
@@ -60,6 +61,52 @@ describe("listPacks", () => {
     assert.ok(!listPacks().some((p) => p.id === "en-ko"));
     assert.equal(getPackShell("en-ko").meta.base.code, "ko");
     assert.ok((await loadPack("en-ko")).words.length >= 600);
+  });
+});
+
+describe("a course from the shared English course and a layer (#402)", () => {
+  /** A digest of the content, its keys sorted, so two packs can be compared whole. */
+  const digest = (content: object) =>
+    createHash("sha256")
+      .update(
+        JSON.stringify(content, (_key, value: unknown) =>
+          value && typeof value === "object" && !Array.isArray(value)
+            ? Object.fromEntries(
+                Object.entries(value).sort(([a], [b]) => (a < b ? -1 : 1)),
+              )
+            : value,
+        ),
+      )
+      .digest("hex");
+
+  it("loads English for Korean speakers exactly as its hand-written pack had it", async () => {
+    const { words, gaps, grammar, phrases } = await loadPack("en-ko");
+
+    assert.equal(words.length, 624);
+    assert.equal(gaps.length, 119);
+    // The hand-written pack's words, gaps, grammar and phrases before the move; a content change updates it.
+    assert.equal(
+      digest({ words, gaps, grammar, phrases }),
+      "e26b5d2a895b56c0363c08e59feaef76abaebae33adb7750570dd2ab8ad558a2",
+    );
+    assert.deepEqual(findItem(await loadPack("en-ko"), "time.시간-때"), {
+      id: "time.시간-때",
+      kind: "word",
+      target: "time (clock)",
+      base: ["시간 (때)", "시간"],
+      tier: 1,
+    });
+  });
+
+  it("takes English from the shared course and Korean from the layer", () => {
+    const { meta, feedback, matching } = getPackShell("en-ko");
+
+    assert.equal(meta.id, "en-ko");
+    assert.equal(meta.target.code, "en");
+    assert.equal(meta.base.code, "ko");
+    assert.ok(meta.flag.length > 0);
+    assert.equal(feedback.correct, "Nice!");
+    assert.deepEqual(matching.ignoreLeadingWords, { en: ["a", "an", "the"] });
   });
 });
 
