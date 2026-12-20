@@ -832,6 +832,8 @@ export const en = {
       dailyDoneAria: "Daily: done for today",
       language: "LANGUAGE",
       account: "ACCOUNT",
+      /** The mobile app's ABOUT: the version, and links to the web's Credits, Privacy Policy and Terms. */
+      about: "ABOUT",
       /** Opens the feedback form (`feedback`). */
       feedback: "SEND FEEDBACK",
     },
@@ -841,6 +843,14 @@ export const en = {
       /** The browser tab's title. */
       pageTitle: "Account",
       settingsAria: "Account settings",
+    },
+    /** The mobile app's ABOUT dialog; {version} is the app's version. */
+    about: {
+      version: "VERSION {version}",
+      credits: "CREDITS",
+      privacy: "PRIVACY POLICY",
+      terms: "TERMS",
+      close: "CLOSE",
     },
     signOut: "SIGN OUT",
     signOutFailed: "Signing out didn't work. Try again.",
