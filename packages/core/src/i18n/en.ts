@@ -162,6 +162,13 @@ export const en = {
     keepChecking:
       "Your first 5 games keep checking. Take it again any time with FIND MY LEVEL in a game's HOW TO PLAY.",
     start: "START PLAYING",
+    /** TOPICS YOU KNOW? (#996), after START PLAYING: up to 3 topic tiles, each checked in a topic band. */
+    topicsHeading: "TOPICS YOU KNOW?",
+    topicsLabel: "Topics you know",
+    check: "CHECK",
+    topicWords: "{topic} words",
+    topicsResultHeading: "YOUR TOPICS",
+    saved: "{n, plural, one {# WORD SAVED} other {# WORDS SAVED}}",
     /** The link to take the check again. */
     findMyLevel: "FIND MY LEVEL",
   },

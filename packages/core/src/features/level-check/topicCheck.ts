@@ -63,7 +63,7 @@ export function dealTopicBand(
 export type TopicDeck = LevelDeck & { difficulty: Difficulty };
 
 /** One topic band as checked, as `BandResult` keeps a level band. */
-export interface TopicResult {
+interface TopicResult {
   topic: Topic;
   /** The ids of the real words tapped. */
   known: string[];
@@ -78,8 +78,10 @@ export type TopicCheckState =
   | {
       step: "band";
       seed: string;
-      /** The topics picked, in the order picked; the band shown is the first not yet checked. */
+      /** The topics picked, in the order picked. */
       topics: Topic[];
+      /** The band shown: the first topic not yet checked. */
+      topic: Topic;
       tiles: Tile[];
       tapped: string[];
       checked: TopicResult[];
@@ -135,6 +137,7 @@ function nextTopic(
       step: "band",
       seed,
       topics,
+      topic,
       tiles: dealTopicBand(deck, deck.difficulty, topic, seed),
       tapped: [],
       checked,

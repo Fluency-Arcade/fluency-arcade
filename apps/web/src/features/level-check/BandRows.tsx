@@ -32,6 +32,26 @@ function statusOf(band: Band, level: number, result: BandResult | undefined) {
   return result ? "failed" : "unchecked";
 }
 
+/** The quick check's row of a result's list: its words right, of how many asked. */
+export function QuickRow({ quick }: { quick: { right: number; of: number } }) {
+  const t = useTranslations();
+
+  return (
+    <li className={l.bandRow}>
+      <span className={`${l.dot} ${l.dotPassed}`} aria-hidden="true" />
+      <span className={l.bandName}>{t("levelCheck.quickHeading")}</span>
+      <span className={l.bandStat}>
+        <span className={l.wide}>
+          {t("levelCheck.quickRight", { n: quick.right, of: quick.of })}
+        </span>
+        <span className={l.narrow}>
+          {t("levelCheck.quickRightShort", { n: quick.right, of: quick.of })}
+        </span>
+      </span>
+    </li>
+  );
+}
+
 /**
  * The result's list (board Lv59BDesk): each band, passed, at your level or
  * not checked, with the real words tapped, and the quick check's score;
@@ -99,23 +119,7 @@ export function BandRows({
           </li>
         );
       })}
-      {quick && (
-        <li className={l.bandRow}>
-          <span className={`${l.dot} ${l.dotPassed}`} aria-hidden="true" />
-          <span className={l.bandName}>{t("levelCheck.quickHeading")}</span>
-          <span className={l.bandStat}>
-            <span className={l.wide}>
-              {t("levelCheck.quickRight", { n: quick.right, of: quick.of })}
-            </span>
-            <span className={l.narrow}>
-              {t("levelCheck.quickRightShort", {
-                n: quick.right,
-                of: quick.of,
-              })}
-            </span>
-          </span>
-        </li>
-      )}
+      {quick && <QuickRow quick={quick} />}
     </ul>
   );
 }

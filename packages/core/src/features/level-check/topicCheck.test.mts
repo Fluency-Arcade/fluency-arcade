@@ -238,6 +238,7 @@ describe("what is saved", () => {
           step: "band",
           seed: "s",
           topics: ["food", "travel"],
+          topic: "travel",
           tiles,
           tapped: ids,
           checked: [{ topic: "food", known: ids, real: 10, passed: true }],
