@@ -484,7 +484,7 @@ test.describe("Ticket office in Japanese", () => {
 });
 
 test.describe("Ticket office in Korean", () => {
-  // Counters are in the Korean, Japanese and Chinese packs only, and Korean and Japanese write their prompts out (#878, #990).
+  // Counters are in the Korean, Japanese and Chinese packs only, and every pack writes its prompts out (#878, #991).
   test.use({ guestPack: "ko-en", voiceLang: "ko-KR" });
 
   /**
