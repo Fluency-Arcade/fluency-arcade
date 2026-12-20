@@ -94,5 +94,7 @@ const styles = StyleSheet.create({
   text: { fontFamily: fonts.words, fontSize: 16, color: colors.ink },
   missed: { color: colors.wrongInk },
   good: { color: colors.playerInk },
-  unseen: { color: "transparent" },
+  // In the panel's own colour: Android drops a transparent colour on a
+  // nested Text, so the rest would show.
+  unseen: { color: colors.board },
 });
