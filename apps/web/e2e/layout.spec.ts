@@ -485,6 +485,32 @@ test("Wordbies' close word tags stay apart and in the scene above the phone keyb
     .toBe(true);
 });
 
+/** The room between each two neighbouring Wordbies on screen, left to right, in pixels; negative where they overlap. */
+const wordbieGaps = (page: Page) =>
+  page.getByRole("list", { name: en.wordbies.sceneAria }).evaluate((scene) => {
+    const boxes = [...scene.children]
+      .map((walker) => walker.getBoundingClientRect())
+      .sort((a, b) => a.left - b.left);
+
+    return boxes
+      .slice(1)
+      .map((box, i) => box.left - (boxes[i]?.right ?? -Infinity));
+  });
+
+test("Wordbies set off clear of each other on a phone (#1115)", async ({
+  page,
+}) => {
+  await page.goto("/arcade/wordbies");
+  await page.getByRole("button", { name: en.start }).click();
+  await page.getByRole("button", { name: en.keyboardTip.done }).click();
+
+  // The third sets off once the second has walked clear of the scene's edge.
+  await expect
+    .poll(async () => (await wordbieGaps(page)).length, { timeout: 20_000 })
+    .toBeGreaterThanOrEqual(2);
+  expect(Math.min(...(await wordbieGaps(page)))).toBeGreaterThanOrEqual(0);
+});
+
 test("Typing race's text fits above the phone keyboard", async ({ page }) => {
   await page.goto("/arcade/avalanche-run");
   await page.getByRole("button", { name: en.start }).click();
