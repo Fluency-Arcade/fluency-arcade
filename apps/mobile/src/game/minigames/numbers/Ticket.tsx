@@ -1,9 +1,11 @@
+import { CLOCK_ROWS, TICK_ROWS } from "@fluency-arcade/core/config/pixelArt";
 import { numberKindOf } from "@fluency-arcade/core/game/minigames/numbers/numberPrompts";
 import type { Outcome, Phase, Round } from "@fluency-arcade/core/game/types";
 import { type ReactNode, useState } from "react";
 import { Animated, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
+import { PixelArt } from "@/components/ui/PixelArt";
 import { stepRange } from "@/lib/pixelSteps";
 import { useAnnounce } from "@/lib/useAnnounce";
 import { useReduceMotion } from "@/lib/useReduceMotion";
@@ -12,6 +14,9 @@ import { BORDER, colors, fonts } from "@/theme/theme";
 
 import { AnswerBoxes, Cells } from "./AnswerBoxes";
 import { TicketFrame } from "./TicketFrame";
+
+/** The VOID line's clock and tick: 16 points, as the web's. */
+const ICON_PX = 2;
 
 /** A ticket's number: the round's, from 01. */
 const ticketNo = (roundNo: number) => String(roundNo + 1).padStart(2, "0");
@@ -98,17 +103,25 @@ export function Ticket({
         </TicketFrame>
       </Lift>
       {paid === false && (
-        <Text
+        <View
           accessibilityElementsHidden
-          importantForAccessibility="no"
+          importantForAccessibility="no-hide-descendants"
           style={styles.itWas}
         >
-          {outcome?.reason === "timeout" && `${t("tooSlowShort")}  `}
-          {t.rich("numbers.itWas", {
-            answer: round.reveal.text,
-            b: (chunks) => <Text style={styles.answer}>{chunks}</Text>,
-          })}
-        </Text>
+          {outcome?.reason === "timeout" && (
+            <View style={styles.tooSlow}>
+              <PixelArt rows={CLOCK_ROWS} px={ICON_PX} color={colors.muted} />
+              <Text style={styles.itWasText}>{t("tooSlowShort")}</Text>
+            </View>
+          )}
+          <PixelArt rows={TICK_ROWS} px={ICON_PX} color={colors.muted} />
+          <Text style={styles.itWasText}>
+            {t.rich("numbers.itWas", {
+              answer: round.reveal.text,
+              b: (chunks) => <Text style={styles.answer}>{chunks}</Text>,
+            })}
+          </Text>
+        </View>
       )}
     </View>
   );
@@ -167,17 +180,29 @@ const styles = StyleSheet.create({
     color: colors.playerInk,
   },
   voidText: { color: colors.rivalInk },
+  // TOO SLOW with its clock, then the tick and IT WAS, as on the web.
   itWas: {
     position: "absolute",
     top: "100%",
     right: 0,
     left: 0,
     marginTop: 10,
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+    gap: 8,
+  },
+  tooSlow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    marginRight: 8,
+  },
+  itWasText: {
     fontFamily: fonts.pixelBold,
     fontSize: 14,
     letterSpacing: 1,
     color: colors.muted,
-    textAlign: "center",
   },
   // The right answer in green, in the words font (round 68).
   answer: {
