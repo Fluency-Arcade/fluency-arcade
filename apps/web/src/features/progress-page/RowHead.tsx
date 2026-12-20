@@ -26,7 +26,7 @@ const toggle = (
   </span>
 );
 
-/** The row's small chart: SOLID items at each point of the window (a grammar row's share right, being one item); a dashed line in its first week or never played. */
+/** The row's small chart: SOLID items at each point of the window (a grammar row's share right, being one item: a point without answers an empty slot, a 0% one a 1px bar); a dashed line in its first week or never played. */
 function Spark({ row }: { row: BreakdownRow | null }) {
   if (!row) {
     return <span className={`${b.sparkBlock} ${p.block}`} />;
@@ -37,26 +37,27 @@ function Spark({ row }: { row: BreakdownRow | null }) {
   }
 
   const solid = row.series.points.map((pt) => pt.solid);
+  const right = row.series.points.map((pt) => pt.right);
   const heights =
     row.by === "grammar"
-      ? barHeights(
-          row.series.points.map((pt) => pt.right),
-          0,
-          1,
-        )
+      ? barHeights(right, 0, 1).map((h, i) => (right[i] === null ? null : h))
       : barHeights(solid, 0, roundUp(solid, 1));
   const last = heights.length - 1;
 
   return (
     <span className={b.spark} aria-hidden="true">
-      {heights.map((h, i) => (
+      {heights.map((h, i) =>
         // Fixed while shown: one bar per point, oldest first.
-        <span
-          key={i}
-          className={i === last ? b.sparkNow : b.sparkBar}
-          style={{ height: `${String(100 * h)}%` }}
-        />
-      ))}
+        h === null ? (
+          <span key={i} className={b.sparkGap} />
+        ) : (
+          <span
+            key={i}
+            className={i === last ? b.sparkNow : b.sparkBar}
+            style={{ height: `max(1px, ${String(100 * h)}%)` }}
+          />
+        ),
+      )}
     </span>
   );
 }

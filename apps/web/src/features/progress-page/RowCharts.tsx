@@ -125,7 +125,7 @@ export async function RowCharts({
   };
 
   return (
-    <div className={b.charts}>
+    <div className={solid ? b.charts : `${b.charts} ${b.chartsThree}`}>
       {CHARTS.filter(({ kind }) => solid || kind !== "solid").map(
         ({ kind, build }) => (
           <MiniChart

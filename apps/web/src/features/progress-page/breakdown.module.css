@@ -281,13 +281,19 @@
 }
 
 .sparkBar,
-.sparkNow {
+.sparkNow,
+.sparkGap {
   flex: 1 1 0;
   background: var(--line);
 }
 
 .sparkNow {
   background: var(--player);
+}
+
+/* A grammar row's point without answers: its slot left empty, so it never reads as 0% right. */
+.sparkGap {
+  background: none;
 }
 
 /* ---------- An opened card's charts ---------- */
@@ -302,6 +308,11 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
+}
+
+/* A grammar row's three charts (no SOLID) fill the row. */
+.chartsThree {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .mini {
@@ -386,6 +397,11 @@
 
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  /* Two by two, the third of three takes the whole row. */
+  .chartsThree > :last-child {
+    grid-column: 1 / -1;
+  }
 }
 
 /* ---------- Under 400px: SPEED's line across the card, under the ring ---------- */
@@ -420,9 +436,17 @@
   .charts {
     grid-template-columns: minmax(0, 1fr);
   }
+}
 
-  /* The label's meter only repeats its name: left out where the line has no room for it. */
-  .labelValue > :first-child {
+/* ---------- Under 320px: a grammar row's label line without its caption ---------- */
+
+@container progress (width < 320px) {
+  /* The label and the one before it need the whole line; the meter and the label name it. */
+  .pointBody .line:nth-child(2) {
+    justify-content: flex-end;
+  }
+
+  .pointBody .line:nth-child(2) > .label {
     display: none;
   }
 }
