@@ -295,8 +295,9 @@ export const WORD_MIX = {
 
 /**
  * A topic is offered in a pack once it has this many askable words (#593),
- * and a draw that has fewer of the topic's words at its difficulty is
- * topped up to this many from the topic's higher tiers.
+ * or for SENTENCES this many askable gap sentences (#1004), and a draw that
+ * has fewer of the topic's at its difficulty is topped up to this many from
+ * the topic's higher tiers.
  */
 export const TOPIC_MIN_WORDS = 20;
 
