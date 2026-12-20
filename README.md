@@ -259,6 +259,22 @@ Later installs over Wi-Fi:
 
 An app signed by a free Apple ID stops opening after 7 days. Run step 4 again to install it for another 7 days; your games and sign-in stay.
 
+#### Updates
+
+Pack content and other JavaScript-only changes reach installed apps through Expo Updates (`expo-updates` with EAS Update, Expo's free plan), without a store release; release builds stay local, with no EAS Build. A Release build asks for an update on the `production` channel at launch and, when one is there, downloads it and runs it from the next launch (Expo's default: no prompt). `app.json` sets this up: `updates.url` and `extra.eas.projectId` (the Expo project `@malton108/fluency-arcade`), the channel in `updates.requestHeaders`, and `runtimeVersion` with the `appVersion` policy, so an update only reaches builds with the same `version`. A development build always runs Metro's bundle.
+
+Once, already done: the Expo account and project, `npx eas-cli login`, `npx eas-cli update:configure` and `npx eas-cli channel:create production`, all from `apps/mobile`.
+
+After a content PR merges, from an up-to-date `main`, in `apps/mobile`:
+
+```sh
+npx eas-cli update --channel production --environment production --message "<PR title>"
+```
+
+The update's bundle reads its `EXPO_PUBLIC_` values (the API URL, the Google client ids and the Sentry DSN) from the Expo project's `production` environment, not from `.env.production`: with `--environment`, `eas update` ignores the `.env` files. That environment holds a copy of `.env.production`; after changing that file, copy it again with `npx eas-cli env:push production --path .env.production --force`, and check it with `npx eas-cli env:list production`.
+
+A native change needs a new store build instead of an update: a new native library, a config plugin, or a native setting in `app.json` (icons, permissions, the splash screen). Each of those bumps `version` in `app.json`, which also cuts updates off from builds with the old version: publish their updates from the commit that has their `version`.
+
 **Sound and speech.** The sound effects are WAV files in `apps/mobile/assets/sounds/`, rendered from core's note table (ADR 0016). After changing the table, run `pnpm --filter @fluency-arcade/mobile sounds` and commit the files; `pnpm test` fails while a sound has no file or a stale one. Listening says its word with `expo-speech`, the device's own Apple or Google voices, picked by core's voice rules (`packages/core/src/features/sound/voices.ts`); its card shows only when a voice speaks the language.
 
 The first run makes the native projects in `apps/mobile/ios` and `apps/mobile/android` (not committed; configure them in `app.json`, never by hand). Add a package with `pnpm exec expo install <package>`, which picks the version the Expo SDK needs. The app's checks (`lint`, `typecheck`, `test`, knip, formatting) run with the root ones; native builds don't run on CI yet (#507).
