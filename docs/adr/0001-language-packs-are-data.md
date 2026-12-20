@@ -4,7 +4,7 @@ Korean is the only language shipped, but more are planned, so everything languag
 
 ## Update (2026-12-20, #1059): interface text follows the course again
 
-ADR 0037 brings back the update of 2026-12-04 below, with a Korean interface: the request config takes the locale from the chosen course's base language, and the static shell stays English with its words held unseen. Which courses a player is offered follows their **player language** (I SPEAK on the account, else the browser's languages).
+ADR 0037 brings back the update of 2026-12-04 below, with a Korean interface: the request config takes the locale from the chosen course's base language, and the static shell stays English. Which courses a player is offered follows their **player language** (I SPEAK on the account, else the browser's languages).
 
 ## Update (2026-12-19, #402): an English course is a shared course and a layer
 
