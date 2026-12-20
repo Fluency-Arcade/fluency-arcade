@@ -8,11 +8,14 @@ import {
   packTiers,
   type WordbookFilters,
 } from "@fluency-arcade/core/features/wordbook/wordbookFilter";
+import { offeredTopics } from "@fluency-arcade/core/game/minigames/shared/topicWords";
 import { useRouter, useSearchParams } from "next/navigation";
 import { type MouseEvent, useOptimistic, useState, useTransition } from "react";
 
 import { writeMemory } from "@/features/wordbook/wordbookMemory";
 import {
+  inPack,
+  type PackOffer,
   readWordbookUrl,
   wordbookHref,
   type WordbookPlace,
@@ -21,18 +24,11 @@ import { useEscape } from "@/lib/useEscape";
 
 import { useBook } from "./useBook";
 
-/** The URL's place, with a Difficulty the pack doesn't have read as ALL. */
-function placeOf(params: URLSearchParams, tiers: number[]): WordbookPlace {
+/** The URL's place, with a Difficulty or Topic the pack doesn't offer read as ALL. */
+function placeOf(params: URLSearchParams, offer: PackOffer): WordbookPlace {
   const { shown, filters } = readWordbookUrl(Object.fromEntries(params));
-  const { tier } = filters;
 
-  return {
-    shown,
-    filters:
-      tier === "all" || tiers.includes(tier)
-        ? filters
-        : { ...filters, tier: "all" },
-  };
+  return { shown, filters: inPack(filters, offer) };
 }
 
 /**
@@ -52,8 +48,11 @@ export function useWordbookNav({ book }: { book: WordbookGroups | null }) {
   const { pack } = useBook();
   const router = useRouter();
   const tiers = packTiers(pack);
+  const topics = offeredTopics(pack);
   const [loading, startLoading] = useTransition();
-  const [asked, setAsked] = useOptimistic(placeOf(useSearchParams(), tiers));
+  const [asked, setAsked] = useOptimistic(
+    placeOf(useSearchParams(), { tiers, topics }),
+  );
   const id = pack.meta.id;
   /** Whether the server sent every item, so the browser filters and shows more of them itself. */
   const listed = book?.whole === true;
@@ -106,6 +105,8 @@ export function useWordbookNav({ book }: { book: WordbookGroups | null }) {
     /** A search or filter change is loading (a link's own load dims its group through CSS). */
     loading,
     tiers,
+    /** The Topic filter's choices after ALL: the topics the pack offers; none in a pack with no tags. */
+    topics,
     /** Whether the rows on screen come from every item, filtered in the browser. */
     listed,
     // Typing and filter toggles replace the URL, so Back doesn't step through each one.

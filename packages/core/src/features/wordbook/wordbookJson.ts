@@ -7,14 +7,17 @@ import {
   isRecord,
   listFromJson,
 } from "../../lib/jsonGuards.ts";
+import type { DueItem } from "./dueToday.ts";
+import { FOCUS_KINDS, type FocusKind } from "./focusKinds.ts";
 import type { GameRow } from "./gameRows.ts";
 import { byLabel, type ItemLabel } from "./itemLabel.ts";
 import type { ProgressWeek } from "./progressWeeks.ts";
-import { FOCUS_KINDS, type FocusKind, type WeakSpot } from "./weakSpot.ts";
+import type { TroubleWord } from "./troubleWords.ts";
 import type {
-  AppBoards,
   AppWordbook,
+  FocusToday,
   GroupedEntry,
+  WordbookBoards,
   WordbookDetail,
   WordbookEntry,
   WordbookGroups,
@@ -182,26 +185,32 @@ const isFocusKind = (v: unknown): v is FocusKind =>
 const isWeek = (v: unknown): v is ProgressWeek =>
   isRecord(v) && isCount(v.solid) && (v.right === null || isCount(v.right));
 
-const isWeak = (v: unknown): v is WeakSpot =>
-  isRecord(v) && isFocusKind(v.kind) && isCount(v.right) && isCount(v.rest);
-
-const isFocusItem = (v: unknown) =>
+const isDueItem = (v: unknown): v is DueItem =>
   isRecord(v) &&
   typeof v.itemId === "string" &&
-  (v.label === "due" || v.label === "learning");
+  typeof v.recall === "number" &&
+  (v.missKind === null || isFocusKind(v.missKind));
 
-const isFocus = (v: unknown): v is NonNullable<AppBoards["focus"]> =>
+const isTroubleWord = (v: unknown): v is TroubleWord =>
   isRecord(v) &&
-  isFocusKind(v.kind) &&
-  Array.isArray(v.items) &&
-  v.items.every(isFocusItem);
+  typeof v.itemId === "string" &&
+  isCount(v.right) &&
+  isCount(v.total) &&
+  isCount(v.missedLast);
 
-const isBoards = (v: unknown): v is AppBoards =>
+const isToday = (v: unknown): v is FocusToday =>
+  isRecord(v) &&
+  Array.isArray(v.due) &&
+  v.due.every(isDueItem) &&
+  isCount(v.answerMs) &&
+  Array.isArray(v.trouble) &&
+  v.trouble.every(isTroubleWord);
+
+const isBoards = (v: unknown): v is WordbookBoards =>
   isRecord(v) &&
   Array.isArray(v.weeks) &&
   v.weeks.every(isWeek) &&
-  (v.weak === null || isWeak(v.weak)) &&
-  (v.focus === null || isFocus(v.focus));
+  (v.today === null || isToday(v.today));
 
 /** The mobile app's Wordbook route's answer, the groups' days back as dates; null when it doesn't read. */
 export function appWordbookFromJson(v: unknown): AppWordbook | null {

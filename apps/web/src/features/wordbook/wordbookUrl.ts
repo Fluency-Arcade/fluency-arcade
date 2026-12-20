@@ -10,6 +10,7 @@ import {
   NO_FILTERS,
   type WordbookFilters,
 } from "@fluency-arcade/core/features/wordbook/wordbookFilter";
+import { type Topic, TOPICS } from "@fluency-arcade/core/packs/topics";
 
 /**
  * What a Wordbook URL names: how many rows each label's group shows, which
@@ -37,6 +38,25 @@ const pick = <T extends string>(
   fallback: T,
 ): T => values.find((x) => x === v) ?? fallback;
 
+/** The Difficulty and Topic choices a pack offers. */
+export type PackOffer = {
+  tiers: readonly number[];
+  topics: readonly Topic[];
+};
+
+/** The filters with a Difficulty or Topic the pack doesn't offer (after switching pack) read as ALL. */
+export const inPack = (
+  filters: WordbookFilters,
+  { tiers, topics }: PackOffer,
+): WordbookFilters => ({
+  ...filters,
+  tier:
+    filters.tier !== "all" && tiers.includes(filters.tier)
+      ? filters.tier
+      : "all",
+  topic: pick(filters.topic, topics, "all"),
+});
+
 /** A whole number from 1 up, or undefined. */
 const counting = (v: string | undefined): number | undefined => {
   const n = Number(v);
@@ -45,7 +65,7 @@ const counting = (v: string | undefined): number | undefined => {
 };
 
 /**
- * The Wordbook's URL for one place: `/wordbook?learning=25&q=gato&tier=2`,
+ * The Wordbook's URL for one place: `/wordbook?learning=25&q=gato&tier=2&topic=food`,
  * leaving out each group at its first rows and every filter that is unset.
  * It is a URL so the router's own cache and prefetch serve what was already
  * seen, and Back and reload keep it.
@@ -65,6 +85,7 @@ export function wordbookHref({ shown, filters }: WordbookPlace): string {
   set("q", filters.text, NO_FILTERS.text);
   set("game", filters.game, NO_FILTERS.game);
   set("tier", String(filters.tier), String(NO_FILTERS.tier));
+  set("topic", filters.topic, NO_FILTERS.topic);
 
   const search = params.toString();
 
@@ -89,6 +110,7 @@ export function readWordbookUrl(params: Params): WordbookPlace {
       text: (first(params.q) ?? "").slice(0, WORDBOOK.searchMax),
       game: pick(first(params.game), GAMES, NO_FILTERS.game),
       tier: counting(first(params.tier)) ?? NO_FILTERS.tier,
+      topic: pick(first(params.topic), TOPICS, NO_FILTERS.topic),
     },
   };
 }

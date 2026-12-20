@@ -54,7 +54,8 @@ export function askedScript(pack: PackShell): AskedScript | null {
 /**
  * The answers to CAN YOU READ …?, in the order its tiles show, each with the
  * WHERE ARE YOU? answer it gives: YES none, so WHERE ARE YOU? is asked next;
- * NOT YET is BRAND NEW, since nothing teaches the script yet.
+ * NOT YET is BRAND NEW (Easy), and then opens the script lesson on a pack
+ * that has one (#995).
  */
 export const SCRIPT_ANSWERS = {
   yes: null,

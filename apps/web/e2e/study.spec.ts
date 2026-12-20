@@ -16,8 +16,8 @@ import { duePractise, openWordbook } from "./fixtures/wordbook";
  * go to word history, so the DUE deck empties. A deck studied as a drill
  * (#786) plays that game's practice duel on its words; as Gap Guard or
  * Sentence building (#882), on its words with a sentence. TROUBLE WORDS and
- * LEARNING (#778) deal the Wordbook's trouble words and LEARNING items. The
- * guest's sign-in
+ * LEARNING (#778) deal the Wordbook's trouble words and LEARNING items, JUST
+ * MET and SOLID (#1040) its NEW and SOLID items. The guest's sign-in
  * ask is in `account-only.spec.ts`.
  */
 
@@ -243,6 +243,92 @@ test("a LEARNING deck studied as Word Strike plays its practice duel on its LEAR
   await expect(page.getByText(en.practice.tag)).toBeVisible();
   await fastForwardTo(page, prompt(page));
   expect(learnt.flatMap((w) => w.base)).toContain(
+    await prompt(page).innerText(),
+  );
+});
+
+/** `met` right once yesterday: NEW, so JUST MET; `solid` right on spaced days over two months: SOLID. */
+async function seedJustMetAndSolid(
+  userId: string,
+  met: typeof WORDS,
+  solid: typeof WORDS,
+) {
+  await seedHistory(userId, [
+    { daysAgo: 1, rounds: met.map((w) => right(w)) },
+    ...[60, 50, 30, 2].map((daysAgo) => ({
+      daysAgo,
+      rounds: solid.map((w) => right(w)),
+    })),
+  ]);
+}
+
+test("JUST MET and SOLID are off with none, then count the Wordbook's NEW and SOLID items, and JUST MET deals its own as flashcards", async ({
+  page,
+  signedIn,
+}) => {
+  const justMet = deck(page, en.study.sets.justMet);
+  const solid = deck(page, en.study.sets.solid);
+
+  await dueShelf(page);
+  await expect(justMet).toContainText(en.study.justMetNone);
+  await expect(
+    justMet.getByRole("button", { name: en.study.justMetNoneAria }),
+  ).toBeDisabled();
+  await expect(solid).toContainText(en.study.solidNone);
+  await expect(
+    solid.getByRole("button", { name: en.study.solidNoneAria }),
+  ).toBeDisabled();
+
+  const met = WORDS.slice(0, 1);
+  const known = WORDS.slice(1, 1 + PRACTICE_MIN_MISSED);
+
+  await seedJustMetAndSolid(signedIn.id, met, known);
+  await page.reload();
+  await expect(justMet).toContainText(t("study.justMetCount", { n: 1 }));
+  await expect(solid).toContainText(t("study.solidCount", { n: known.length }));
+
+  await justMet
+    .getByRole("button", { name: t("study.studyCount", { n: 1 }) })
+    .click();
+  await expect(
+    page.getByRole("heading", {
+      name: t("study.sessionTitle", { set: en.study.sets.justMet }),
+    }),
+  ).toBeVisible();
+  await flipAndRate(page, met[0].target, "3");
+  await expect(
+    page.getByRole("region", {
+      name: t("study.end.title", { set: en.study.sets.justMet }),
+    }),
+  ).toContainText(t("study.end.studied", { n: 1 }));
+});
+
+test("a SOLID deck studied as Word Strike plays its practice duel on its SOLID items", async ({
+  page,
+  signedIn,
+}) => {
+  const known = WORDS.slice(1, 1 + PRACTICE_MIN_MISSED);
+
+  await seedJustMetAndSolid(signedIn.id, WORDS.slice(0, 1), known);
+  await dueShelf(page);
+
+  const solid = deck(page, en.study.sets.solid);
+
+  await solid.getByRole("button", { name: en.study.chooseExercise }).click();
+  await chooser(page).getByRole("radio", { name: "WORD STRIKE" }).click();
+  await solid
+    .getByRole("button", {
+      name: t("study.studyAria", {
+        study: t("study.studyCount", { n: known.length }),
+        exercise: "WORD STRIKE",
+      }),
+    })
+    .click();
+  await expect(page).toHaveURL("/arcade/word-strike");
+  await page.getByRole("button", { name: en.start }).click();
+  await expect(page.getByText(en.practice.tag)).toBeVisible();
+  await fastForwardTo(page, prompt(page));
+  expect(known.flatMap((w) => w.base)).toContain(
     await prompt(page).innerText(),
   );
 });

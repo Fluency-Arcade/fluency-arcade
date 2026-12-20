@@ -150,7 +150,7 @@ function ShelfHead({
   );
 }
 
-/** The decks: DUE, NEW WORDS, TROUBLE WORDS and LEARNING (locked for a guest), then the linked deck (locked too) or the empty place for one. */
+/** The decks: DUE, NEW WORDS, TROUBLE WORDS, LEARNING, JUST MET and SOLID (locked for a guest), then the linked deck (locked too) or the empty place for one. */
 function ShelfDecks({
   shelf,
   linked,
@@ -187,7 +187,7 @@ function ShelfDecks({
             dealing={dealing}
             onStudy={(exercise) => onStudy("new", exercise)}
           />
-          {(["trouble", "learning"] as const).map((set) => (
+          {(["trouble", "learning", "justMet", "solid"] as const).map((set) => (
             <WordbookDeck
               key={set}
               set={set}

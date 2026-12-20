@@ -171,6 +171,30 @@ export const en = {
     /** The link to take the check again. */
     findMyLevel: "FIND MY LEVEL",
   },
+  /** The script lesson at `/read` (#995, round 71 option D), opened by NOT YET on the level check. */
+  script: {
+    pageTitle: "Learn to read",
+    group: "GROUP {n} OF {of}",
+    groupShort: "{n}/{of}",
+    skip: "SKIP",
+    /** The chart strip's name for screen readers. */
+    chart: "{done} of {total} letters learnt",
+    meet: "MEET {n} LETTERS",
+    meetLabel: "Letters to meet",
+    /** A letter tile's or the drilled letter's name: the letter and its sound. */
+    letter: "{letter}, {sound}",
+    sayLetter: "{letter}: hear it",
+    practise: "PRACTISE",
+    progress: "Round {n} of {of}",
+    sounds: "Sounds",
+    count: "{n} LETTERS",
+    again: "AGAIN",
+    play: "PLAY",
+    /** By the pack's script: the bar's strip and the end's heading. */
+    hangul: { title: "LEARN HANGUL", done: "HANGUL DONE" },
+    japanese: { title: "LEARN HIRAGANA", done: "HIRAGANA DONE" },
+    han: { title: "LEARN CHINESE", done: "CHINESE DONE" },
+  },
   /** A solo game over's offer to move the difficulty, in the games after a level check (board Lv59Adjust). */
   levelNudge: {
     upTitle: "TOO EASY?",
@@ -309,6 +333,12 @@ export const en = {
     result: "SCORE {score} · SERVED {served}",
     noTicket: "NO TICKET · {n}",
     served: "SERVED · {n}",
+    /** The phone app's HOW TO PLAY, where answers are only typed (no ANSWER BY yet, #1038): its second step, in place of `minigameInfo.numbers.steps.1`, and its rule, with no keys. */
+    appTypeStep: "Type its digits onto the ticket",
+    /** The iPhone's key under the answer boxes, as its number pad has no return key: it answers. */
+    appDone: "DONE",
+    appRule:
+      "Times take either clock: 3:45 in the afternoon is 03:45 or 15:45. Dates take either order: 4 December is 04/12 or 12/04. A sum, a price or a count is one whole number. Press REPLAY to hear it again and SLOWER to hear it slower.",
   },
   /** An arcade game's HUD (#821): the stage over the score, in the stage bar's place, and Ticket office's combo beside it. */
   arcade: {
@@ -436,6 +466,8 @@ export const en = {
     },
     /** The line of a spoken game's card when the device has no voice for the language; the card is dimmed. */
     noVoice: "No {language} voice on this device.",
+    /** The headphones mark's name for screen readers, on a spoken game's card and ready screen (#1036). */
+    needsSound: "Needs sound",
     best: "BEST",
     bestWpm: "BEST WPM",
     play: "PLAY",
@@ -594,6 +626,8 @@ export const en = {
     overMissedAgain: "{word} tripped you up again. It's in your practice list.",
     overMissed: "{word} got away this time. It's in your practice list now.",
     overGeneral: "Every round you play is saved in your Wordbook.",
+    /** A game that keeps no word history (Ticket office): nothing goes to the Wordbook. */
+    overUnkept: "Play again to beat your best.",
     overGuestMissed:
       "{word} got away this time. Sign in and I'll keep it in your practice list.",
   },
@@ -881,6 +915,8 @@ export const en = {
       new: "NEW WORDS",
       trouble: "TROUBLE WORDS",
       learning: "LEARNING",
+      justMet: "JUST MET",
+      solid: "SOLID",
       scene: "SCENE",
       missed: "MISSED",
     },
@@ -932,6 +968,16 @@ export const en = {
       "{n, plural, one {word you're still learning} other {words you're still learning}}",
     learningNone: "Nothing in learning yet",
     learningNoneAria: "Study: nothing in learning yet",
+    /** JUST MET (#1040): the items the Wordbook labels NEW, answered once or twice. */
+    justMetCount:
+      "{n, plural, one {word you've met once or twice} other {words you've met once or twice}}",
+    justMetNone: "No words met once or twice yet",
+    justMetNoneAria: "Study: no words met once or twice yet",
+    /** SOLID (#1040): the items the Wordbook labels SOLID. */
+    solidCount:
+      "{n, plural, one {word you know well} other {words you know well}}",
+    solidNone: "Nothing solid yet",
+    solidNoneAria: "Study: nothing solid yet",
     guestTitle: "STUDY YOUR WORDS",
     guestBody:
       "Sign in to study the cards that are due and new words from the pack, as flashcards or as a game. You can still play as a guest.",
@@ -939,6 +985,8 @@ export const en = {
     guestNew: "Pack words you've never answered",
     guestTrouble: "The words you keep missing",
     guestLearning: "The words you're still learning",
+    guestJustMet: "The words you've met once or twice",
+    guestSolid: "The words you know well",
     signInToStudy: "SIGN IN TO STUDY",
     backAria: "Back to the study screen",
     loadFailed: "Couldn't load the cards. Check your connection and try again.",
@@ -1052,21 +1100,12 @@ export const en = {
   wordbook: {
     title: "WORDBOOK",
     pageTitle: "Wordbook",
-    /** FOCUS TODAY, over the list (board Wb52Focus): the focus items, the weak spot and PRACTISE. */
+    /** FOCUS TODAY, over the list (board Wb56F): DUE TODAY's PRACTISE and the trouble words. */
     focus: {
       title: "FOCUS TODAY",
-      count: "{n, plural, one {# ITEM} other {# ITEMS}}",
-      itemsLabel: "Items to practise",
-      weakTitle: "WEAK SPOT",
-      /** {kind} is a prompt kind as players see it (`kinds`, or "Korean to English"); {right} and {rest} are whole percents. */
-      weakLine:
-        "{kind}: {right}% right this week, against {rest}% for your other prompts.",
+      /** A prompt kind as players see it, where it isn't a direction ("Korean to English"). */
       kinds: { gap: "Gap sentences", matching: "Matching pairs" },
       practise: "PRACTISE",
-      practiseAria: "Practise these {n} items",
-      /** The disabled PRACTISE's name: a practice duel needs {n} items. */
-      practiseTooFew:
-        "PRACTISE needs {n} items to practise, and there {count, plural, one {is #} other {are #}}",
       nothing:
         "Nothing to practise yet. Play a few games and the items worth practising show up here each day.",
       /** DUE TODAY (board Wb56F): one button over the DUE items. */
@@ -1126,7 +1165,7 @@ export const en = {
     missedRowAria: "Wordbook: {n} missed words",
     missedRowAriaOne: "Wordbook: 1 missed word",
     gameOverLink: "OPEN WORDBOOK",
-    /** The search box and the Game, Difficulty, When and Run filters; each group has a visible label. */
+    /** The search box and the Game, Difficulty, When and Run filters (Topic's name is `topics.label`); each group has a visible label. */
     search: "Search words",
     gameFilter: "Game",
     difficultyFilter: "Difficulty",
@@ -1134,7 +1173,7 @@ export const en = {
     filterButton: "FILTER",
     /** FILTER's name for screen readers while filters are on. */
     filterOn: "FILTER: {n} on",
-    /** The web's filters dialog: Game and Difficulty. */
+    /** The web's filters dialog: Game, Difficulty and Topic. */
     filterTitle: "FILTERS",
     /** The row holding the search and FILTER, named for screen readers. */
     toolsLabel: "Search and filters",

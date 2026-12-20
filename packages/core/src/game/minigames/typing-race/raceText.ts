@@ -14,8 +14,8 @@ import type {
   WordItem,
 } from "../../../packs/types.ts";
 import type { Difficulty, WordMixChoice } from "../../types.ts";
-import { gapPool } from "../gap-guard/gapGuardRounds.ts";
 import { fullSentence } from "../sentence-building/sentenceBuildingRounds.ts";
+import { drawGaps } from "../shared/topicWords.ts";
 import { drawWords } from "../shared/wordMix.ts";
 
 /** WORDS or SENTENCES, picked before START. */
@@ -56,7 +56,7 @@ const gapPiece = (gap: GapPrompt): RacePiece => ({
 /**
  * Everything the run can deal for this text and difficulty: WORDS from the
  * word mix with `mix` (a signed-in player's WORDS FROM), and only the
- * `topic`'s words with one (#593). A difficulty
+ * `topic`'s words or sentences with one (#593, #1004). A difficulty
  * with no sentences deals every word instead, so a run never has nothing to
  * type (`hasContent` asks for words).
  */
@@ -70,7 +70,7 @@ export function racePool(
   const pool =
     text === "words"
       ? drawWords(pack, difficulty, mix, topic).map(wordPiece)
-      : gapPool(pack, difficulty).map(gapPiece);
+      : drawGaps(pack, difficulty, topic).map(gapPiece);
 
   return pool.length > 0 ? pool : askableWords(pack).map(wordPiece);
 }

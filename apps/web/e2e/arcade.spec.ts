@@ -42,6 +42,31 @@ test("the hub's ARCADE opens one list of every game", async ({ page }) => {
   await expect(page.getByRole("button", { name: en.start })).toBeVisible();
 });
 
+test("the spoken games show the headphones mark on their card and ready screen, the others don't (#1036)", async ({
+  page,
+}) => {
+  const mark = (scope: Page | Locator) =>
+    scope.getByRole("img", { name: en.arcadePage.needsSound });
+  const spoken = {
+    [en.wordbies.title]: ["/arcade/wordbies", false],
+    [en.modes["typing-race"]]: ["/arcade/avalanche-run", false],
+    [en.modes.listening]: ["/arcade/dance-off", true],
+    [en.modes.numbers]: ["/arcade/ticket-office", true],
+  } as const;
+
+  await page.goto("/arcade");
+
+  for (const [name, [, shows]] of Object.entries(spoken)) {
+    await expect(mark(card(page, name))).toHaveCount(shows ? 1 : 0);
+  }
+
+  for (const [url, shows] of Object.values(spoken)) {
+    await page.goto(url);
+    await expectHydrated(page.getByRole("button", { name: en.start }));
+    await expect(mark(page)).toHaveCount(shows ? 1 : 0);
+  }
+});
+
 test("Single player's old addresses land on the ARCADE page", async ({
   page,
 }) => {

@@ -21,7 +21,8 @@ export type DueDeck = { due: string[]; tomorrow: number; cards: number };
  * What the study screen's decks show: each direction's DUE deck, the
  * account's average answer time for its ABOUT N MIN, how many items its
  * Wordbook holds, how many NEW WORDS each difficulty has, and the TROUBLE
- * WORDS and LEARNING decks (#778, in either direction); and for each, how
+ * WORDS, LEARNING (#778), JUST MET and SOLID (#1040) decks, in either
+ * direction; and for each, how
  * many of those words each sentence drill can ask (#882), the counts its
  * deal goes by.
  */
@@ -37,6 +38,10 @@ export type StudyShelf = {
   trouble: DeckWords;
   /** Every LEARNING item, uncut. */
   learning: DeckWords;
+  /** Every item labelled NEW (answered once or twice), uncut. */
+  justMet: DeckWords;
+  /** Every SOLID item, uncut. */
+  solid: DeckWords;
 };
 
 const HOUR_MS = 3_600_000;

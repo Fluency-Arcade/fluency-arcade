@@ -14,6 +14,7 @@ type GameOverCopy = (
     | "overMissed"
     | "overGuestMissed"
     | "overGeneral"
+    | "overUnkept"
     | "guest"}`,
   values?: Record<string, string | number>,
 ) => string;
@@ -90,6 +91,8 @@ export function lineFor(
 
     case "general":
       return said("idle", [t("coach.overGeneral")]);
+    case "unkept":
+      return said("idle", [t("coach.overUnkept")]);
     case "guest":
       return said("wave", [t("coach.guest")]);
   }

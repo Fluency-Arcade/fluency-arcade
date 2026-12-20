@@ -4,6 +4,7 @@ import type { AppArcadeGame } from "@/game/minigames/mobileMinigames";
 import { colors } from "@/theme/theme";
 
 import listening from "../../../assets/brand/arcade/listening.png";
+import numbers from "../../../assets/brand/arcade/numbers.png";
 import typingRace from "../../../assets/brand/arcade/typing-race.png";
 import wordbies from "../../../assets/brand/arcade/wordbies.png";
 
@@ -16,6 +17,7 @@ const ART = {
   wordbies,
   "typing-race": typingRace,
   listening,
+  numbers,
 } satisfies Record<AppArcadeGame, number>;
 
 /** An ARCADE card's picture: the game's scene, as wide as the card. */

@@ -2,9 +2,15 @@
  * Stik the stats coach at game over: which tip the coach gives about the
  * game just played. Pure, so the tests share it.
  */
+import {
+  keepsHistory,
+  type MinigameId,
+} from "../../game/minigames/shared/ids.ts";
 
 /** The game just played, as the game over coach reads it. */
 export type GameOverGame = {
+  /** Which minigame it was: one that keeps no word history never names a word or the Wordbook. */
+  minigame: MinigameId;
   /** Each round's item and whether it was answered right, oldest first. */
   rounds: readonly { itemId: string; right: boolean }[];
   newBest: boolean;
@@ -19,6 +25,7 @@ export type GameOverTip =
   | { kind: "missedAgain"; itemId: string }
   | { kind: "missed"; itemId: string }
   | { kind: "general" }
+  | { kind: "unkept" }
   | { kind: "guestMissed"; itemId: string }
   | { kind: "guest" };
 
@@ -67,6 +74,9 @@ function missedAgain(
 /**
  * The one tip after a game: a new best, then a daily challenge that counted,
  * then a word missed again, then the word missed last, then a general tip.
+ * A game that keeps no word history (Ticket office) has no word to name and
+ * no practice list: an account gets a new best or a plain tip, a guest the
+ * sign-in tip.
  * Null `missTotals` is a guest, whose tip comes from this game's rounds only
  * (ADR 0008); otherwise it is the account's misses per item before this
  * game, read before the game is saved (an item not in it counts as never
@@ -76,7 +86,8 @@ export function gameOverTip(
   game: GameOverGame,
   missTotals: Partial<Record<string, number>> | null,
 ): GameOverTip {
-  const last = game.rounds.findLast((r) => !r.right);
+  const kept = keepsHistory(game.minigame);
+  const last = kept ? game.rounds.findLast((r) => !r.right) : undefined;
 
   if (!missTotals) {
     return last
@@ -94,6 +105,10 @@ export function gameOverTip(
       right: game.rounds.filter((r) => r.right).length,
       ...game.daily,
     };
+  }
+
+  if (!kept) {
+    return { kind: "unkept" };
   }
 
   const again = missedAgain(game.rounds, missTotals);

@@ -202,8 +202,10 @@ test("A new account can SKIP the level check, and then gets the hub", async ({
   await expect(hubLink(page)).toBeVisible();
 });
 
-test("NOT YET on CAN YOU READ HANGUL? sets EASY and opens the hub, as BRAND NEW does", async ({
+test("NOT YET on CAN YOU READ HANGUL? sets EASY and opens LEARN HANGUL, whose SKIP opens the hub", async ({
   page,
+  context,
+  baseURL,
   isMobile,
 }) => {
   await page.goto("/");
@@ -217,6 +219,16 @@ test("NOT YET on CAN YOU READ HANGUL? sets EASY and opens the hub, as BRAND NEW 
     ),
   ).toBeVisible();
   await readsScript(page, "notYet");
+  await expect(page).toHaveURL("/read");
+  await expect(
+    page.getByRole("heading", { name: en.script.hangul.title }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("group", { name: en.script.meetLabel }).getByRole("button"),
+  ).toHaveCount(5);
+
+  await keepCookie(context, baseURL);
+  await page.getByRole("link", { name: en.script.skip }).click();
   await expect(hubLink(page)).toBeVisible();
 
   await openDifficulty(page);

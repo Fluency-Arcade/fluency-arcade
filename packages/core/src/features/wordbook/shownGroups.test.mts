@@ -15,7 +15,7 @@ const entry = (itemId: string) => ({
   kinds: [{ kind: "toBase" as const, run: 0 }],
   lastMissedAt: null,
 });
-const facts = (itemId: string) => ({ tier: 1, words: [itemId] });
+const facts = (itemId: string) => ({ tier: 1, words: [itemId], topics: [] });
 const ids = (rows: { itemId: string }[]) => rows.map((r) => r.itemId);
 const many = (prefix: string, n: number) =>
   Array.from({ length: n }, (_, i) => entry(`${prefix}${String(i)}`));

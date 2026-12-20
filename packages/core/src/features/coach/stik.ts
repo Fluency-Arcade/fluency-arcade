@@ -3,13 +3,13 @@
  * scene (Ticket office's platform). Pure, so Stik follows the reducer's state and adds no game
  * state or timers of its own.
  */
-import { FUSE_TICK_FROM, RULES } from "@fluency-arcade/core/config/game";
-import type { DuelState } from "@fluency-arcade/core/game/duel";
-import { holdMs } from "@fluency-arcade/core/game/roundClock";
-import type { Round } from "@fluency-arcade/core/game/types";
+import { FUSE_TICK_FROM, RULES } from "../../config/game.ts";
+import type { DuelState } from "../../game/duel.ts";
+import { holdMs } from "../../game/roundClock.ts";
+import type { Round } from "../../game/types.ts";
 
 /**
- * A pose: a row of Stik's sprite sheet (`public/brand/stik/stik.png`), or one
+ * A pose: a row of Stik's sprite sheet (`apps/web/public/brand/stik/stik.png`), or one
  * of the coach's poses made from its frames (design round 33).
  */
 export type StikPose =

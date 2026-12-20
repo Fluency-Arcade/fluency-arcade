@@ -14,6 +14,7 @@ describe("arcadeRoute", () => {
     assert.equal(arcadeRoute("wordbies"), "/wordbies");
     assert.equal(arcadeRoute("typing-race"), "/play/typing-race");
     assert.equal(arcadeRoute("listening"), "/play/listening");
+    assert.equal(arcadeRoute("numbers"), "/play/numbers");
   });
 });
 
@@ -28,6 +29,7 @@ describe("bestPlate", () => {
       wpm: false,
     });
     assert.deepEqual(bestPlate("listening", 0), { score: "0000", wpm: false });
+    assert.deepEqual(bestPlate("numbers", 480), { score: "0480", wpm: false });
   });
 
   it("shows Typing race's best as its words per minute", () => {

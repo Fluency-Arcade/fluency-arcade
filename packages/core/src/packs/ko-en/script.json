@@ -1,0 +1,242 @@
+[
+  {
+    "letter": "ㅏ",
+    "sound": "a",
+    "say": "아",
+    "group": 1
+  },
+  {
+    "letter": "ㅓ",
+    "sound": "eo",
+    "say": "어",
+    "group": 1
+  },
+  {
+    "letter": "ㅗ",
+    "sound": "o",
+    "say": "오",
+    "group": 1
+  },
+  {
+    "letter": "ㅜ",
+    "sound": "u",
+    "say": "우",
+    "group": 1
+  },
+  {
+    "letter": "ㅡ",
+    "sound": "eu",
+    "say": "으",
+    "group": 1
+  },
+  {
+    "letter": "ㅣ",
+    "sound": "i",
+    "say": "이",
+    "group": 2
+  },
+  {
+    "letter": "ㅐ",
+    "sound": "ae",
+    "say": "애",
+    "group": 2
+  },
+  {
+    "letter": "ㅔ",
+    "sound": "e",
+    "say": "에",
+    "group": 2
+  },
+  {
+    "letter": "ㄱ",
+    "sound": "g",
+    "say": "가",
+    "group": 2
+  },
+  {
+    "letter": "ㄴ",
+    "sound": "n",
+    "say": "나",
+    "group": 2
+  },
+  {
+    "letter": "ㄷ",
+    "sound": "d",
+    "say": "다",
+    "group": 3
+  },
+  {
+    "letter": "ㄹ",
+    "sound": "r / l",
+    "say": "라",
+    "group": 3
+  },
+  {
+    "letter": "ㅁ",
+    "sound": "m",
+    "say": "마",
+    "group": 3
+  },
+  {
+    "letter": "ㅂ",
+    "sound": "b",
+    "say": "바",
+    "group": 3
+  },
+  {
+    "letter": "ㅅ",
+    "sound": "s",
+    "say": "사",
+    "group": 3
+  },
+  {
+    "letter": "ㅇ",
+    "sound": "ng",
+    "say": "앙",
+    "group": 4
+  },
+  {
+    "letter": "ㅈ",
+    "sound": "j",
+    "say": "자",
+    "group": 4
+  },
+  {
+    "letter": "ㅎ",
+    "sound": "h",
+    "say": "하",
+    "group": 4
+  },
+  {
+    "letter": "ㅊ",
+    "sound": "ch",
+    "say": "차",
+    "group": 4
+  },
+  {
+    "letter": "ㅋ",
+    "sound": "k",
+    "say": "카",
+    "group": 4
+  },
+  {
+    "letter": "ㅌ",
+    "sound": "t",
+    "say": "타",
+    "group": 5
+  },
+  {
+    "letter": "ㅍ",
+    "sound": "p",
+    "say": "파",
+    "group": 5
+  },
+  {
+    "letter": "ㄲ",
+    "sound": "kk",
+    "say": "까",
+    "group": 5
+  },
+  {
+    "letter": "ㄸ",
+    "sound": "tt",
+    "say": "따",
+    "group": 5
+  },
+  {
+    "letter": "ㅃ",
+    "sound": "pp",
+    "say": "빠",
+    "group": 5
+  },
+  {
+    "letter": "ㅆ",
+    "sound": "ss",
+    "say": "싸",
+    "group": 6
+  },
+  {
+    "letter": "ㅉ",
+    "sound": "jj",
+    "say": "짜",
+    "group": 6
+  },
+  {
+    "letter": "ㅑ",
+    "sound": "ya",
+    "say": "야",
+    "group": 6
+  },
+  {
+    "letter": "ㅕ",
+    "sound": "yeo",
+    "say": "여",
+    "group": 6
+  },
+  {
+    "letter": "ㅛ",
+    "sound": "yo",
+    "say": "요",
+    "group": 6
+  },
+  {
+    "letter": "ㅠ",
+    "sound": "yu",
+    "say": "유",
+    "group": 7
+  },
+  {
+    "letter": "ㅒ",
+    "sound": "yae",
+    "say": "얘",
+    "group": 7
+  },
+  {
+    "letter": "ㅖ",
+    "sound": "ye",
+    "say": "예",
+    "group": 7
+  },
+  {
+    "letter": "ㅘ",
+    "sound": "wa",
+    "say": "와",
+    "group": 7
+  },
+  {
+    "letter": "ㅝ",
+    "sound": "wo",
+    "say": "워",
+    "group": 7
+  },
+  {
+    "letter": "ㅢ",
+    "sound": "ui",
+    "say": "의",
+    "group": 8
+  },
+  {
+    "letter": "ㅚ",
+    "sound": "oe",
+    "say": "외",
+    "group": 8
+  },
+  {
+    "letter": "ㅟ",
+    "sound": "wi",
+    "say": "위",
+    "group": 8
+  },
+  {
+    "letter": "ㅙ",
+    "sound": "wae",
+    "say": "왜",
+    "group": 8
+  },
+  {
+    "letter": "ㅞ",
+    "sound": "we",
+    "say": "웨",
+    "group": 8
+  }
+]
