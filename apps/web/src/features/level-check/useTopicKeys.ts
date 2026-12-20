@@ -5,8 +5,18 @@ import { keyOwnedElsewhere, numberKey } from "@/lib/keys";
 import { useEscape } from "@/lib/useEscape";
 
 /**
+ * Whether Enter belongs to the focused control (SKIP, CHECK, a retake's
+ * BACK), which then does its own thing; on a topic tile (in the group
+ * marked `data-topic-tiles`) or nothing it is CHECK.
+ */
+const enterOwnedElsewhere = (e: KeyboardEvent) =>
+  e.target instanceof Element &&
+  e.target.closest("a, button") !== null &&
+  e.target.closest("[data-topic-tiles]") === null;
+
+/**
  * TOPICS YOU KNOW?'s keys (#996): number keys pick the offered topics' tiles
- * (those `canPick` allows), Enter is CHECK and Escape is SKIP.
+ * (those `canPick` allows; 0 is the tenth), Enter is CHECK and Escape is SKIP.
  */
 export function useTopicKeys(
   offered: readonly Topic[],
@@ -25,7 +35,7 @@ export function useTopicKeys(
 
     if (topic && canPick(topic)) {
       onPick(topic);
-    } else if (e.key === "Enter" && !e.repeat) {
+    } else if (e.key === "Enter" && !e.repeat && !enterOwnedElsewhere(e)) {
       // Enter on a focused tile is CHECK too, not a tap.
       e.preventDefault();
       onCheck();

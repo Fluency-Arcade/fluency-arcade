@@ -54,6 +54,7 @@ export function TopicsStep({
       <div
         role="group"
         aria-labelledby={headingId}
+        data-topic-tiles=""
         className={`${l.whereTiles} ${l.topicTiles}`}
       >
         {offered.map((topic, i) => {

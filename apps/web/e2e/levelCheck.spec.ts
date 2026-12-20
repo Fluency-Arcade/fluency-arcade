@@ -287,7 +287,13 @@ test("A new account finds its level: band 2 fails, band 1 passes, 4 of 5 in the 
   await expect(
     page.getByRole("heading", { name: en.levelCheck.topicsHeading }),
   ).toBeVisible();
-  await page.getByRole("button", { name: en.levelCheck.skip }).click();
+  // Key 1 picks FOOD AND DRINK, yet Enter on a focused SKIP is still SKIP.
+  await page.keyboard.press("1");
+  await expect(
+    page.getByRole("button", { name: en.topics.names.food, exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: en.levelCheck.skip }).focus();
+  await page.keyboard.press("Enter");
   await expect(hubLink(page)).toBeVisible();
 
   // Each game plays at NORMAL now, with FIND MY LEVEL in its HOW TO PLAY.
