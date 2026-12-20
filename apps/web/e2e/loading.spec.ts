@@ -167,6 +167,31 @@ guest("ARCADE: the cards don't move", async ({ page, browser }) => {
   await expectNoShift(page, browser, "/arcade", [list]);
 });
 
+guest.describe("on the Korean pack", () => {
+  guest.use({ guestPack: "ko-en", voiceLang: "ko-KR" });
+
+  guest(
+    "LEARN HANGUL: the chart strip, MEET's heading, its tiles and PRACTISE don't move",
+    async ({ page, browser }) => {
+      await page.goto("/read");
+      const tiles = page.getByRole("group", { name: en.script.meetLabel });
+
+      await expect(tiles.getByRole("button")).toHaveCount(5);
+      await expect(page.locator("[inert]")).toHaveCount(0);
+
+      const all = ["x", "y", "width", "height"] as const;
+
+      await expectNoShift(page, browser, "/read", [
+        { at: page.getByRole("list", { name: /letters learnt/ }), sides: all },
+        page.getByRole("heading", { name: t("script.meet", { n: 5 }) }),
+        { at: tiles, sides: all },
+        { at: tiles.getByRole("button").first(), sides: all },
+        page.getByRole("button", { name: en.script.practise }),
+      ]);
+    },
+  );
+});
+
 signedIn(
   "Daily: BACK, the heading and START QUIZ don't move",
   async ({ page, browser }) => {
