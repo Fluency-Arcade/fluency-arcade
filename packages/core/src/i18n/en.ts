@@ -1144,7 +1144,7 @@ export const en = {
     missedRowAria: "Wordbook: {n} missed words",
     missedRowAriaOne: "Wordbook: 1 missed word",
     gameOverLink: "OPEN WORDBOOK",
-    /** The search box and the Game, Difficulty, When and Run filters; each group has a visible label. */
+    /** The search box and the Game, Difficulty, When and Run filters (Topic's name is `topics.label`); each group has a visible label. */
     search: "Search words",
     gameFilter: "Game",
     difficultyFilter: "Difficulty",
@@ -1152,7 +1152,7 @@ export const en = {
     filterButton: "FILTER",
     /** FILTER's name for screen readers while filters are on. */
     filterOn: "FILTER: {n} on",
-    /** The web's filters dialog: Game and Difficulty. */
+    /** The web's filters dialog: Game, Difficulty and Topic. */
     filterTitle: "FILTERS",
     /** The row holding the search and FILTER, named for screen readers. */
     toolsLabel: "Search and filters",

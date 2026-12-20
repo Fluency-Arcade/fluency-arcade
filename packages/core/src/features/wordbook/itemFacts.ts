@@ -2,7 +2,7 @@ import { findItem } from "../../packs/index.ts";
 import type { LanguagePack } from "../../packs/types.ts";
 import type { ItemFacts } from "./wordbookFilter.ts";
 
-/** What the search and filters read from an item: its tier and every word that names it. */
+/** What the search and filters read from an item: its tier, every word that names it and a word's topics. */
 export function itemFacts(
   pack: LanguagePack,
 ): (itemId: string) => ItemFacts | undefined {
@@ -25,6 +25,10 @@ export function itemFacts(
           ? [item.target, ...item.base]
           : [item.target, item.base];
 
-    return { tier: item.tier, words };
+    return {
+      tier: item.tier,
+      words,
+      topics: item.kind === "word" ? (item.topics ?? []) : [],
+    };
   };
 }
