@@ -1,6 +1,5 @@
-import { getTranslations } from "next-intl/server";
-
 import type { TicketSample } from "@/features/learn/learnGamePage";
+import { getShellTranslations } from "@/i18n/shellTranslations";
 
 import { LangSpan } from "../../components/LangSpan";
 
@@ -9,7 +8,7 @@ import g from "./learnGame.module.css";
 
 /** Ticket office's page sample: prompts as travellers say them, each with the ticket's answer. */
 export async function LearnTickets({ samples }: { samples: TicketSample[] }) {
-  const t = await getTranslations();
+  const t = await getShellTranslations();
 
   return (
     <section

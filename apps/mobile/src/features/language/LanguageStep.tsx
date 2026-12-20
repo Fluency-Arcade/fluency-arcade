@@ -1,5 +1,5 @@
 import { GAME_NAME } from "@fluency-arcade/core/config/game";
-import { getPackShell, listPacks } from "@fluency-arcade/core/packs/index";
+import { coursesFor, getPackShell } from "@fluency-arcade/core/packs/index";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import {
@@ -80,7 +80,8 @@ export function LanguageStep({ withBack = false }: { withBack?: boolean }) {
           accessibilityLabel={t("nav.languagesLabel")}
           style={styles.tiles}
         >
-          {listPacks().map((pack) => (
+          {/* The app is in English until #1060: the courses learned from it. */}
+          {coursesFor("en").map((pack) => (
             <PackTile
               key={pack.id}
               id={pack.id}

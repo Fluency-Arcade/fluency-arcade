@@ -64,6 +64,8 @@ export const user = pgTable(
      * case. Null only until an account made before usernames first reads it.
      */
     username: text("username"),
+    /** The **player language** the account set in I SPEAK (#1059); null follows the browser's language. */
+    playerLang: text("player_lang"),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
   },

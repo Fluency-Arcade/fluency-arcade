@@ -1,18 +1,19 @@
+import { DEFAULT_INTERFACE_LANG } from "@fluency-arcade/core/i18n/interfaceLangs";
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
-import { ScreenProvider } from "@/components/ScreenAccount";
+import { CourseScreen } from "@/components/CourseScreen";
 import { AreaFallback } from "@/components/ScreenFallbacks";
 import { Skeleton } from "@/components/Skeleton";
 import { siteCopy } from "@/config/site";
 import { ArcadeCards } from "@/features/arcade/ArcadeCards";
 import { AreaScreen } from "@/features/hub/AreaScreen";
+import { getShellTranslations } from "@/i18n/shellTranslations";
 import { indexedMetadata } from "@/lib/seo";
 import { loadScreen } from "@/server/data/screen";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations();
+  const t = await getShellTranslations();
 
   return indexedMetadata(await siteCopy(), "/arcade", t("nav.arcadeTitle"));
 }
@@ -34,11 +35,11 @@ export default function ArcadePage() {
 
 /** The cards as they paint before the account is read: inert, with no BEST (docs/standards/loading-states.md section 3). */
 async function ArcadeSkeleton() {
-  const t = await getTranslations();
+  const t = await getShellTranslations();
 
   return (
     <Skeleton status={t("nav.loading")}>
-      <ArcadeCards />
+      <ArcadeCards locale={DEFAULT_INTERFACE_LANG} />
     </Skeleton>
   );
 }
@@ -48,10 +49,10 @@ async function Area() {
   const screen = await loadScreen();
 
   return (
-    <ScreenProvider {...screen}>
+    <CourseScreen screen={screen}>
       <AreaScreen screen="arcade">
         <ArcadeCards bests={screen.account.bests} />
       </AreaScreen>
-    </ScreenProvider>
+    </CourseScreen>
   );
 }

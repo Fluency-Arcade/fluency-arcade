@@ -1,7 +1,7 @@
 import type { Difficulty } from "@fluency-arcade/core/game/types";
-import { getTranslations } from "next-intl/server";
 
 import type { LearnContent } from "@/features/learn/learnPage";
+import { getShellTranslations } from "@/i18n/shellTranslations";
 
 import { LangSpan } from "../../components/LangSpan";
 
@@ -23,7 +23,7 @@ export async function LearnWords({
 }: {
   difficulties: LearnContent["difficulties"];
 }) {
-  const t = await getTranslations();
+  const t = await getShellTranslations();
 
   return (
     <section

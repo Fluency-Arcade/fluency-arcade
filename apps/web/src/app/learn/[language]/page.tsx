@@ -1,8 +1,4 @@
-import {
-  getPackShell,
-  listPacks,
-  loadPack,
-} from "@fluency-arcade/core/packs/index";
+import { getPackShell, loadPack } from "@fluency-arcade/core/packs/index";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -11,6 +7,7 @@ import { siteCopy } from "@/config/site";
 import { learnGames } from "@/features/learn/learnGamePage";
 import {
   learnContent,
+  learnCourses,
   learnPath,
   learnSlug,
   packIdForSlug,
@@ -18,9 +15,9 @@ import {
 import { LearnScreen } from "@/features/learn/LearnScreen";
 import { learnMetadata } from "@/lib/seo";
 
-/** One static page per pack, built at build time; any other slug is a 404 (`packFor`). */
+/** One static page per course learned from English, built at build time; any other slug is a 404 (`packFor`). */
 export function generateStaticParams() {
-  return listPacks().map((p) => ({ language: learnSlug(p.target.name) }));
+  return learnCourses().map((p) => ({ language: learnSlug(p.target.name) }));
 }
 
 /** The pack this page's slug names; a 404 for none. */

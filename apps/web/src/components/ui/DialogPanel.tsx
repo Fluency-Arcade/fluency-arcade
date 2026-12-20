@@ -15,7 +15,8 @@ import u from "./ui.module.css";
  * module on first open). Escape, a click outside and the ×
  * button call onClose; focus starts on `initialFocus` (else the first
  * control, the ×), stays inside while it is open and goes back to the
- * control that opened it. Mounting plays the open UI sound and unmounting
+ * control that opened it, or to `returnFocus` when that control is gone (a
+ * menu item: the menu closes as the dialog opens). Mounting plays the open UI sound and unmounting
  * the close one, in place of the click of the press that did it.
  */
 export function DialogPanel({
@@ -25,6 +26,7 @@ export function DialogPanel({
   onClose,
   className,
   initialFocus,
+  returnFocus,
   children,
 }: {
   title: string;
@@ -37,6 +39,8 @@ export function DialogPanel({
   className?: string;
   /** The control focus starts on, such as the sign-in dialog's first provider. */
   initialFocus?: RefObject<HTMLElement | null>;
+  /** Where focus goes on close in place of the opener, such as a menu's trigger. */
+  returnFocus?: RefObject<HTMLElement | null>;
   children: ReactNode;
 }) {
   const container = usePortalContainer();
@@ -78,7 +82,7 @@ export function DialogPanel({
             }}
             onCloseAutoFocus={(e) => {
               e.preventDefault();
-              opener.current?.focus();
+              (returnFocus?.current ?? opener.current)?.focus();
             }}
           >
             <div className={u.dialogHead}>

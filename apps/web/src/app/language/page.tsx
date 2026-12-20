@@ -1,14 +1,16 @@
+import { DEFAULT_INTERFACE_LANG } from "@fluency-arcade/core/i18n/interfaceLangs";
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
 import { Brand } from "@/components/Brand";
-import { InChosenPack } from "@/features/language/InChosenPack";
 import { LanguageStep } from "@/features/language/LanguageStep";
+import { LanguageStepScreen } from "@/features/language/LanguageStepScreen";
+import { readChosenPack } from "@/features/language/server/chosenPack";
 import { LegalLinks } from "@/features/legal/LegalLinks";
+import { getShellTranslations } from "@/i18n/shellTranslations";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations();
+  const t = await getShellTranslations();
 
   return {
     title: t("nav.languagePageTitle"),
@@ -18,9 +20,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * The shell is static; the screen streams in once the chosen pack is read
- * (ADR 0011). Outside the pack's interface language: the language step is
- * always in the default one, so a player can find their way back from any.
+ * The shell is static; the screen streams in once the chosen pack and the
+ * player language are read (ADR 0011, ADR 0037). Outside the course's
+ * interface language: the step is in the player language, so a player can
+ * find their way back from any course. The shell holds the tiles' room
+ * empty and its words unseen until the player language is known.
  */
 export default function LanguagePage() {
   return (
@@ -28,18 +32,18 @@ export default function LanguagePage() {
       fallback={
         <LanguageStep
           withBack
+          shell
+          courses={[]}
           brand={<Brand place="languageStep" />}
-          legalLinks={<LegalLinks />}
+          legalLinks={<LegalLinks locale={DEFAULT_INTERFACE_LANG} />}
         />
       }
     >
-      <InChosenPack>
-        <LanguageStep
-          withBack
-          brand={<Brand place="languageStep" />}
-          legalLinks={<LegalLinks />}
-        />
-      </InChosenPack>
+      <Step />
     </Suspense>
   );
+}
+
+async function Step() {
+  return <LanguageStepScreen packId={await readChosenPack()} withBack />;
 }

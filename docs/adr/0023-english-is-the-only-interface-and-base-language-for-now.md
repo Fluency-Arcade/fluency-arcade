@@ -1,5 +1,7 @@
 # English is the only interface and base language for now
 
+**Superseded by ADR 0037** (#1059, 2026-12-20): English for Korean speakers is shown to Korean speakers, with a Korean interface.
+
 English for Korean speakers (`en-ko`, learned from Korean) was the one pack with a base language other than English, and Korean the one interface language besides English (ADR 0001's 2026-12-04 update). Every base language needs its own accepted answers, meanings, notes, feedback phrases and hints written and checked in that language, and its own interface text kept in step with English. That is too much work to keep right for one pack, so every course is learned from English and the interface is English only, for now (decision: Matt, 2026-12-05). The player still picks which language to learn on the language step; there is no choice of their own language.
 
 **The pack stays in the repo, hidden.** Its registry entry in `src/packs/index.ts` carries `hidden: true`, and `listPacks` leaves it out. Everything that lets a player choose or play a pack reads `listPacks`: the language step, the pack cookie (`readChosenPack`), the old browser storage carried over, the language pages, server actions (choosing a pack, duels, versus rooms, gauntlet runs, best scores) and the credits. A `wd-pack` cookie still naming `en-ko` is an unknown pack, so that player is sent back to the language step to pick a course. The pack's content is still checked by `pnpm check:packs`, and accounts' word history in it still resolves (ADR 0007).

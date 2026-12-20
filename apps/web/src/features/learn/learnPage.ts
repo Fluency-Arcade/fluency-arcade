@@ -12,10 +12,11 @@ import {
   type LangText,
   langText,
 } from "@fluency-arcade/core/game/types";
+import { DEFAULT_INTERFACE_LANG } from "@fluency-arcade/core/i18n/interfaceLangs";
 import {
   askableGaps,
   askableWords,
-  listPacks,
+  coursesFor,
   wordsUpToTier,
 } from "@fluency-arcade/core/packs/index";
 import {
@@ -41,13 +42,21 @@ export function learnSlug(languageName: string): string {
 export const learnPath = (languageName: string) =>
   `/learn/${learnSlug(languageName)}`;
 
+/**
+ * The courses with a language page: those learned from English, the public
+ * pages' language (the other courses' pages are #1067).
+ */
+export const learnCourses = () => coursesFor(DEFAULT_INTERFACE_LANG);
+
 /** Every language page, in registry order. */
 export const learnPaths = () =>
-  listPacks().map((p) => learnPath(p.target.name));
+  learnCourses().map((p) => learnPath(p.target.name));
 
 /** The pack whose page this slug names, or null for none. */
 export function packIdForSlug(slug: string): string | null {
-  return listPacks().find((p) => learnSlug(p.target.name) === slug)?.id ?? null;
+  return (
+    learnCourses().find((p) => learnSlug(p.target.name) === slug)?.id ?? null
+  );
 }
 
 /** A word and its meaning, each tagged with its language. */

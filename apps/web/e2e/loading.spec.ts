@@ -1,5 +1,6 @@
 import { DAILY_ITEMS, STUDY } from "@fluency-arcade/core/config/game";
 import { en } from "@fluency-arcade/core/i18n/en";
+import { ko } from "@fluency-arcade/core/i18n/ko";
 import {
   type Browser,
   expect,
@@ -75,25 +76,38 @@ async function staticShell(
   return shell;
 }
 
-/** The skeleton's `nth` element in `classes`: those of a loaded element that the skeleton uses too. */
-async function skeletonPart(shell: Page, classes: string, nth = 0) {
-  const selector = await shell.evaluate((list) => {
-    const used = new Set(
-      [...document.querySelectorAll("[inert] *")].flatMap((el) => [
-        ...el.classList,
-      ]),
-    );
+/**
+ * The skeleton's `nth` element in `classes`: those of a loaded element that
+ * the skeleton uses too. `scope` is where the skeleton is: an `inert` part,
+ * or the whole page for a fallback that is the screen with no words yet (the
+ * language step's).
+ */
+async function skeletonPart(
+  shell: Page,
+  classes: string,
+  nth = 0,
+  scope = "[inert]",
+) {
+  const selector = await shell.evaluate(
+    ([list, root]) => {
+      const used = new Set(
+        [...document.querySelectorAll(`${root} *`)].flatMap((el) => [
+          ...el.classList,
+        ]),
+      );
 
-    return list
-      .split(/\s+/)
-      .filter((c) => used.has(c))
-      .map((c) => `.${CSS.escape(c)}`)
-      .join("");
-  }, classes);
+      return list
+        .split(/\s+/)
+        .filter((c) => used.has(c))
+        .map((c) => `.${CSS.escape(c)}`)
+        .join("");
+    },
+    [classes, scope],
+  );
 
   expect(selector, `the skeleton has no part in "${classes}"`).not.toBe("");
 
-  return shell.locator(`[inert] ${selector}`).nth(nth);
+  return shell.locator(`${scope} ${selector}`).nth(nth);
 }
 
 type Side = "x" | "y" | "width" | "height";
@@ -115,6 +129,7 @@ async function expectNoShift(
   browser: Browser,
   url: string,
   frames: (Locator | Part)[],
+  { status = true, scope = "[inert]" } = {},
 ) {
   const loaded = [];
 
@@ -134,10 +149,10 @@ async function expectNoShift(
     });
   }
 
-  const shell = await staticShell(page, browser, url);
+  const shell = await staticShell(page, browser, url, { status });
 
   for (const { box, classes, nth, sides } of loaded) {
-    const part = await skeletonPart(shell, classes, nth);
+    const part = await skeletonPart(shell, classes, nth, scope);
     const shown = await part.boundingBox();
 
     expect(box).not.toBeNull();
@@ -168,6 +183,48 @@ guest("ARCADE: the cards don't move", async ({ page, browser }) => {
 
   await expectNoShift(page, browser, "/arcade", [list]);
 });
+
+const ALL_SIDES = ["x", "y", "width", "height"] as const;
+
+// The language step's shell can't know the player language: its tile area
+// and heading take the same room for every one (#1059). CONTINUE's width
+// follows its word, a follow-up; where it sits doesn't.
+for (const { speaks, heading } of [
+  { speaks: "ko-KR", heading: ko.nav.languageHeading },
+  { speaks: "en-GB", heading: en.nav.languageHeading },
+] as const) {
+  guest.describe(`for a browser asking for ${speaks}`, () => {
+    // The browser's languages, sent as Accept-Language.
+    guest.use({ locale: speaks });
+
+    guest(
+      "the language step's heading, tiles and CONTINUE don't move",
+      async ({ page, browser }) => {
+        await page.goto("/language");
+        const title = page.getByRole("heading", { name: heading });
+
+        await expect(page.getByRole("radio").first()).toBeVisible();
+        await expectNoShift(
+          page,
+          browser,
+          "/language",
+          [
+            { at: title, sides: ALL_SIDES },
+            {
+              at: page.getByRole("radiogroup").locator(".."),
+              sides: ALL_SIDES,
+            },
+            {
+              at: page.getByRole("button", { name: /CONTINUE|계속/ }),
+              sides: ["y", "height"],
+            },
+          ],
+          { status: false, scope: "body" },
+        );
+      },
+    );
+  });
+}
 
 // The static shell can't know the pack, so `/read`'s skeleton is only what every lesson shares (#1044).
 for (const { pack, voice, script } of [

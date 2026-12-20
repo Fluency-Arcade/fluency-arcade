@@ -1,3 +1,5 @@
+"use client";
+
 import { useTranslations } from "next-intl";
 
 import { StatsKey, WordStatsFrame } from "./WordStatsParts";

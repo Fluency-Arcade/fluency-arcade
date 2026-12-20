@@ -834,6 +834,18 @@ export const en = {
       account: "ACCOUNT",
       /** Opens the feedback form (`feedback`). */
       feedback: "SEND FEEDBACK",
+      /** The player language row (#1059); its value is the language's own name. */
+      playerLang: "I SPEAK",
+      playerLangAria: "I speak: {language}. Change",
+    },
+    /** I SPEAK's dialog: the language the player speaks, which their courses are for. */
+    playerLang: {
+      title: "I SPEAK",
+      label: "The language you speak",
+      cancel: "CANCEL",
+      save: "SAVE",
+      saving: "SAVING…",
+      failed: "Your language wasn't saved. Try again.",
     },
     /** The account page, `/account`. */
     page: {
@@ -905,7 +917,7 @@ export const en = {
         "Your feedback couldn't be sent. Check your connection, or turn off an ad blocker, and try again.",
     },
   },
-  /** The emails the server sends (plain text, English only, ADR 0023). */
+  /** The emails the server sends (plain text, English only, ADR 0037). */
   emails: {
     confirm: {
       subject: "Confirm your email for {game}",
@@ -1595,6 +1607,8 @@ export const en = {
     creditsThanks:
       "{game} is built on the work of the people and projects below. Thank you.",
     creditsPacks: "LANGUAGE PACKS",
+    /** A course learned from another language than this page's, by the two languages' names. */
+    creditsCourseFor: "{target} for {base} speakers",
     creditsLibraries: "LIBRARIES",
     creditsFonts: "FONTS",
     /** A pack source on the Credits page; <link> links to it. */

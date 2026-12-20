@@ -4,8 +4,10 @@ import {
   barHeights,
   roundUp,
 } from "@fluency-arcade/core/features/progress-page/chartScale";
-import { getTranslations } from "next-intl/server";
+import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
 import type { ReactNode } from "react";
+
+import { getTranslationsIn } from "@/i18n/shellTranslations";
 
 import { percentText } from "./figureText";
 import { Ring } from "./Ring";
@@ -76,6 +78,7 @@ export async function RowHead({
   spoken,
   point,
   row,
+  locale,
 }: {
   /** A grammar row's: its label line under RIGHT and SPEED, across the card. */
   point: boolean;
@@ -84,8 +87,10 @@ export async function RowHead({
   spoken: string;
   /** Null while loading. */
   row: BreakdownRow | null;
+  /** The static shell's language, in the page's fallback; none is the course's. */
+  locale?: InterfaceLang | undefined;
 }) {
-  const t = await getTranslations();
+  const t = await getTranslationsIn(locale);
   const series = row?.series ?? null;
   const right = points(series?.window.right ?? null);
   const unplayed = row !== null && series === null;
@@ -120,7 +125,7 @@ export async function RowHead({
             {t("progressPage.breakdown.notPlayed")}
           </span>
         ) : (
-          <RowLines spoken={spoken} row={row} />
+          <RowLines spoken={spoken} row={row} locale={locale} />
         )}
       </span>
       <Spark row={row} />

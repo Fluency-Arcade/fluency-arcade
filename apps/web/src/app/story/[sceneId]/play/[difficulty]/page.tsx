@@ -2,18 +2,18 @@ import { STORY_DIFFICULTIES } from "@fluency-arcade/core/config/game";
 import { nextScene } from "@fluency-arcade/core/features/story/sceneList";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
 import { InScreen } from "@/components/InScreen";
 import { DuelSkeleton } from "@/features/duel/DuelSkeleton";
 import { loadScene } from "@/features/story/server/data/story";
 import { StoryGameScreen } from "@/features/story/StoryGameScreen";
+import { getShellTranslations } from "@/i18n/shellTranslations";
 
 import styles from "@/features/duel/game.module.css";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations();
+  const t = await getShellTranslations();
 
   return { title: t("story.pageTitle"), robots: { index: false } };
 }
@@ -32,7 +32,7 @@ export default function StoryPlayPage({
 }
 
 async function Fallback() {
-  const t = await getTranslations();
+  const t = await getShellTranslations();
 
   return (
     <div className={styles.page}>

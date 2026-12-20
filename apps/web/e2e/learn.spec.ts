@@ -3,13 +3,18 @@ import { listPacks, loadPack } from "@fluency-arcade/core/packs/index";
 import { expect, test } from "@playwright/test";
 
 import { PACK_COOKIE } from "../src/features/language/packCookie";
-import { learnContent, learnPath } from "../src/features/learn/learnPage";
+import {
+  learnContent,
+  learnCourses,
+  learnPath,
+} from "../src/features/learn/learnPage";
 
 /**
  * Each language's public page, on a first visit (no language picked yet):
- * it shows the language, and PLAY picks its pack and opens the hub.
+ * it shows the language, and PLAY picks its pack and opens the hub. Only
+ * the courses learned from English have one (#1067).
  */
-for (const pack of listPacks()) {
+for (const pack of learnCourses()) {
   test(`the ${pack.target.name} page leads into play`, async ({ page }) => {
     await page.goto(learnPath(pack.target.name));
     await expect(

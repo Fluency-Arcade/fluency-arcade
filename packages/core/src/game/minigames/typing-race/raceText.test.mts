@@ -114,9 +114,14 @@ describe("the SENTENCES text", () => {
   });
 
   it("deals only a grammar point's sentences with one (#1005), at every difficulty", () => {
-    for (const pack of sentencePacks) {
-      assert.ok(offeredGrammar(pack).length > 0, pack.meta.id);
+    // English for Korean speakers has no grammar points yet.
+    const withGrammar = sentencePacks.filter(
+      (pack) => offeredGrammar(pack).length > 0,
+    );
 
+    assert.ok(withGrammar.length > 0);
+
+    for (const pack of withGrammar) {
       for (const point of offeredGrammar(pack)) {
         for (const difficulty of ["easy", "normal", "hard"] as const) {
           const pool = racePool(

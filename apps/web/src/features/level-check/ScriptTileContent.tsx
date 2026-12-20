@@ -1,3 +1,5 @@
+"use client";
+
 import {
   type AskedScript,
   SCRIPT_ANSWERS,

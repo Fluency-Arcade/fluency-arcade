@@ -1,11 +1,13 @@
 import type { ProviderId } from "@fluency-arcade/core/features/account/providers";
 import type { DailyStatus } from "@fluency-arcade/core/features/daily/daily";
+import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
 import { cacheLife, cacheTag } from "next/cache";
 
 import { shownPackId } from "@/features/language/packCookie";
 
 import { loadDailyStatus } from "../../features/daily/server/data/daily";
 import { readChosenPack } from "../../features/language/server/chosenPack";
+import { readPlayerLang } from "../../features/language/server/playerLang";
 import { readMissedCount } from "../../features/wordbook/server/data/wordbookItems";
 import { WORDBOOK_TAG } from "../../features/wordbook/server/wordbookPage";
 import { readShownProviders } from "../socialProviders";
@@ -26,6 +28,8 @@ export type ScreenAccount = {
   daily: DailyStatus | null;
   /** The sign-in providers shown on the sign-in panel and the account page's methods, in order. */
   shownProviders: ProviderId[];
+  /** The player language, for the account menu's I SPEAK; null for a guest, who can't change it. */
+  playerLang: InterfaceLang | null;
 };
 
 /** What a page's Suspense hole reads for its screen: the chosen pack and the account. */
@@ -62,19 +66,21 @@ export async function loadScreen(): Promise<Screen> {
         missedCount: null,
         daily: null,
         shownProviders,
+        playerLang: null,
       },
     };
   }
 
   const shown = shownPackId(packId);
-  const [bests, missedCount, daily] = await Promise.all([
+  const [bests, missedCount, daily, playerLang] = await Promise.all([
     loadBests(user.id, shown),
     loadMissedCount(user.id, shown),
     loadDailyStatus(user.id, shown),
+    readPlayerLang(user),
   ]);
 
   return {
     packId,
-    account: { user, bests, missedCount, daily, shownProviders },
+    account: { user, bests, missedCount, daily, shownProviders, playerLang },
   };
 }

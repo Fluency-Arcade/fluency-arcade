@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
-import { ScreenProvider } from "@/components/ScreenAccount";
+import { CourseScreen } from "@/components/CourseScreen";
 import { DailyScreen } from "@/features/daily/DailyScreen";
 import { DailySkeleton } from "@/features/daily/DailySkeleton";
 import { dailyGate } from "@/features/daily/server/dailyGate";
+import { getShellTranslations } from "@/i18n/shellTranslations";
 
 import styles from "@/features/duel/game.module.css";
 
 /** Accounts only, so it is not indexed. */
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations();
+  const t = await getShellTranslations();
 
   return {
     title: t("daily.title"),
@@ -34,7 +34,7 @@ export default function DailyQuizPage() {
 
 /** The static shell's skeleton: the quiz's frame. */
 async function Fallback() {
-  const t = await getTranslations();
+  const t = await getShellTranslations();
 
   return (
     <div className={styles.page}>
@@ -48,8 +48,8 @@ async function DailyQuiz() {
   const { screen, status } = await dailyGate();
 
   return (
-    <ScreenProvider {...screen}>
+    <CourseScreen screen={screen}>
       <DailyScreen day={status.day} />
-    </ScreenProvider>
+    </CourseScreen>
   );
 }

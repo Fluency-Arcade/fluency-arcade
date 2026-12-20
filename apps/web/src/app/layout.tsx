@@ -1,15 +1,16 @@
 import { GAME_NAME } from "@fluency-arcade/core/config/game";
+import { DEFAULT_INTERFACE_LANG } from "@fluency-arcade/core/i18n/interfaceLangs";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
-import { NextIntlClientProvider } from "next-intl";
+import { getMessages } from "next-intl/server";
 
 import { QueryProvider } from "@/components/QueryProvider";
 import { siteCopy, siteUrl } from "@/config/site";
 import { fill } from "@/fonts/fill";
 import { pixel } from "@/fonts/pixel";
 import { words } from "@/fonts/words";
-import { DEFAULT_INTERFACE_LANG } from "@/i18n/interfaceLang";
+import { ShellInterfaceText } from "@/i18n/ShellInterfaceText";
 import { SHARE_CARD } from "@/lib/seo";
 
 import "./globals.css";
@@ -48,17 +49,23 @@ export const viewport: Viewport = {
   themeColor: "#2A2440",
 };
 
-/** next-intl's provider takes the locale, messages and time zone from the request config (`src/i18n/request.ts`). */
-export default function RootLayout({ children }: LayoutProps<"/">) {
+/**
+ * The static shell's interface text is the default language's, asked for by
+ * name so no cookie is read (ADR 0037); a screen in another language puts
+ * its own over it (`InterfaceText`).
+ */
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const messages = await getMessages({ locale: DEFAULT_INTERFACE_LANG });
+
   return (
     <html
       lang={DEFAULT_INTERFACE_LANG}
       className={`${pixel.variable} ${fill.variable} ${words.variable}`}
     >
       <body>
-        <NextIntlClientProvider>
+        <ShellInterfaceText messages={messages}>
           <QueryProvider>{children}</QueryProvider>
-        </NextIntlClientProvider>
+        </ShellInterfaceText>
         {/* Real players' web vitals and page views, cookieless (ADR 0020). */}
         <SpeedInsights />
         <Analytics />

@@ -1,7 +1,6 @@
-import { getTranslations } from "next-intl/server";
-
 import { enterGrammar } from "@/features/language/server/packChoice";
 import type { LearnContent } from "@/features/learn/learnPage";
+import { getShellTranslations } from "@/i18n/shellTranslations";
 
 import { LangSpan } from "../../components/LangSpan";
 
@@ -25,7 +24,7 @@ export async function LearnGrammar({
   grammar: LearnContent["grammar"];
   count: number;
 }) {
-  const t = await getTranslations();
+  const t = await getShellTranslations();
 
   if (grammar.length === 0) {
     return null;

@@ -1,8 +1,8 @@
 import type { ArcadeGame } from "@fluency-arcade/core/features/arcade/arcadeGames";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
-import { getTranslations } from "next-intl/server";
 
 import type { LearnContent } from "@/features/learn/learnPage";
+import { getShellTranslations } from "@/i18n/shellTranslations";
 
 import { Brand } from "../../components/Brand";
 import { packVars } from "../../components/packVars";
@@ -34,7 +34,7 @@ export async function LearnScreen({
   content: LearnContent;
   arcade: readonly ArcadeGame[];
 }) {
-  const t = await getTranslations();
+  const t = await getShellTranslations();
 
   return (
     <div className={l.page} style={packVars(pack)}>

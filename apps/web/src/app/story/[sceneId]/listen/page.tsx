@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
 import { InScreen } from "@/components/InScreen";
@@ -7,11 +6,12 @@ import { ListenScreen } from "@/features/story/ListenScreen";
 import { ListenSkeleton } from "@/features/story/ListenSkeleton";
 import { loadBreakdownGrammar } from "@/features/story/server/data/breakdownGrammar";
 import { loadScene } from "@/features/story/server/data/story";
+import { getShellTranslations } from "@/i18n/shellTranslations";
 
 import styles from "@/features/duel/game.module.css";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations();
+  const t = await getShellTranslations();
 
   return { title: t("story.pageTitle"), robots: { index: false } };
 }
@@ -30,7 +30,7 @@ export default function ListenPage({
 }
 
 async function Fallback() {
-  const t = await getTranslations();
+  const t = await getShellTranslations();
 
   return (
     <div className={styles.page}>

@@ -1,6 +1,8 @@
 import { WORDBOOK } from "@fluency-arcade/core/config/game";
 import { LABELS } from "@fluency-arcade/core/features/wordbook/itemLabel";
-import { getTranslations } from "next-intl/server";
+import { DEFAULT_INTERFACE_LANG } from "@fluency-arcade/core/i18n/interfaceLangs";
+
+import { getTranslationsIn } from "@/i18n/shellTranslations";
 
 import { BoardsSkeleton } from "./BoardsSkeleton";
 import { GroupHead, LABEL_CLASS } from "./GroupHead";
@@ -62,7 +64,9 @@ function SkeletonRow({ bars }: { bars: (typeof BARS)[number] }) {
  * Without it, it fills the Wordbook's `<main>` once the pack is read.
  */
 export async function BookSkeleton({ shell = false }: { shell?: boolean }) {
-  const t = await getTranslations();
+  // The static shell reads no cookie: its words are the default language's.
+  const locale = shell ? DEFAULT_INTERFACE_LANG : undefined;
+  const t = await getTranslationsIn(locale);
 
   const skeleton = (
     <>
@@ -70,7 +74,7 @@ export async function BookSkeleton({ shell = false }: { shell?: boolean }) {
         {t("wordbook.loading")}
       </p>
       <div className={w.skeleton} inert>
-        <BoardsSkeleton />
+        <BoardsSkeleton locale={locale} />
         <div className={w.panel}>
           <div className={w.listHead}>
             <KindSwitch />

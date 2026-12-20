@@ -130,7 +130,7 @@ describe("parseSettings", () => {
 
   it("asks for the language again when the remembered one is unknown or can't be chosen", () => {
     assert.equal(parseSettings({ ...NONE, packId: "xx-en" }).packId, null);
-    // A hidden pack (ADR 0023).
+    // A course for Korean speakers: the app is in English until #1060.
     assert.equal(parseSettings({ ...NONE, packId: "en-ko" }).packId, null);
   });
 

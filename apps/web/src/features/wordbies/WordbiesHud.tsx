@@ -1,3 +1,5 @@
+"use client";
+
 import { WORDBIES } from "@fluency-arcade/core/config/game";
 import { type WordbiesState } from "@fluency-arcade/core/features/wordbies/wordbies";
 import { inDanger } from "@fluency-arcade/core/features/wordbies/wordbiesDanger";

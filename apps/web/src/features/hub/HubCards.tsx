@@ -1,5 +1,7 @@
-import { getTranslations } from "next-intl/server";
+import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
 import type { ReactNode } from "react";
+
+import { getTranslationsIn } from "@/i18n/shellTranslations";
 
 import { ArrowNav } from "../../components/ArrowNav";
 import { BookIcon } from "../../components/icons/BookIcon";
@@ -28,12 +30,15 @@ const PLAY_PATH = "M0 0h1v8h-1zM1 1h1v6h-1zM2 2h1v4h-1zM3 3h1v2h-1z";
 export async function HubCards({
   daily,
   hub,
+  locale,
 }: {
   daily: ReactNode;
+  /** The fallback's language, the static shell's; none is the course's. */
+  locale?: InterfaceLang;
   /** Story mode (null for a pack without it); none in the fallback. */
   hub?: { story: StoryHub | null };
 }) {
-  const t = await getTranslations();
+  const t = await getTranslationsIn(locale);
   const study = {
     className: n.cardStudy,
     name: t("nav.study"),

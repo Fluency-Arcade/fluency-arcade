@@ -7,16 +7,15 @@ import {
 } from "@fluency-arcade/core/features/progress-page/breakdown";
 import type { ProgressWindow } from "@fluency-arcade/core/features/progress-page/progressSeries";
 import { focusKindName } from "@fluency-arcade/core/features/wordbook/focusKindName";
-import { langText } from "@fluency-arcade/core/game/types";
+import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
 import type { Topic } from "@fluency-arcade/core/packs/topics";
 import type { GrammarItem, PackShell } from "@fluency-arcade/core/packs/types";
 import Link from "next/link";
-import { getTranslations } from "next-intl/server";
 
-import { GrammarForm } from "@/components/GrammarForm";
-import { LangSpan } from "@/components/LangSpan";
+import { getTranslationsIn } from "@/i18n/shellTranslations";
 
 import { BreakdownList } from "./BreakdownList";
+import { grammarName } from "./GrammarName";
 import { progressHref } from "./progressUrl";
 import { RowCharts } from "./RowCharts";
 import { RowHead } from "./RowHead";
@@ -36,33 +35,14 @@ const offeredIds = ({ topics, grammar }: OfferedRows) => ({
   grammar: grammar.map((g) => g.id),
 });
 
-/** A grammar row's name: its form and its meaning in capitals (`은/는 TOPIC PARTICLE`), each in its own language and the words font; in words "Topic particle 은/는". */
-function grammarName(point: GrammarItem | undefined, pack: PackShell) {
-  const { target, base } = pack.meta;
-
-  return point
-    ? {
-        name: (
-          <>
-            <GrammarForm
-              t={langText(target, point.target)}
-              className={b.words}
-            />{" "}
-            <LangSpan
-              t={langText(base, point.base.toUpperCase())}
-              className={b.words}
-            />
-          </>
-        ),
-        spoken: `${point.base.charAt(0).toUpperCase()}${point.base.slice(1)} ${point.target}`,
-        form: point.target,
-      }
-    : { name: null, spoken: "", form: "" };
-}
-
 /** A row's name, in words for aria labels (`spoken`), and how its charts' captions name it ("in Word Strike"). */
-async function rowName(k: RowKey, pack: PackShell, offered: OfferedRows) {
-  const t = await getTranslations();
+async function rowName(
+  k: RowKey,
+  pack: PackShell,
+  offered: OfferedRows,
+  locale: InterfaceLang | undefined,
+) {
+  const t = await getTranslationsIn(locale);
 
   switch (k.by) {
     case "game":
@@ -131,12 +111,15 @@ async function BreakdownSwitch({
   window,
   by,
   offered,
+  locale,
 }: {
   window: ProgressWindow;
   by: Breakdown;
   offered: OfferedRows;
+  /** The static shell's language, in the page's fallback; none is the course's. */
+  locale?: InterfaceLang | undefined;
 }) {
-  const t = await getTranslations();
+  const t = await getTranslationsIn(locale);
 
   return (
     <nav
@@ -171,6 +154,7 @@ export async function BreakdownTable({
   pack,
   offered,
   rows,
+  locale,
 }: {
   window: ProgressWindow;
   by: Breakdown;
@@ -179,14 +163,16 @@ export async function BreakdownTable({
   offered: OfferedRows;
   /** Null while loading. */
   rows: BreakdownRow[] | null;
+  /** The static shell's language, in the page's fallback; none is the course's. */
+  locale?: InterfaceLang | undefined;
 }) {
-  const t = await getTranslations();
+  const t = await getTranslationsIn(locale);
   const entries: { k: RowKey; row: BreakdownRow | null }[] = rows
     ? rows.map((row) => ({ k: row, row }))
     : rowKeys(by, offeredIds(offered)).map((k) => ({ k, row: null }));
   const listRows = await Promise.all(
     entries.map(async ({ k, row }) => {
-      const { name, spoken, where } = await rowName(k, pack, offered);
+      const { name, spoken, where } = await rowName(k, pack, offered, locale);
 
       return {
         id: k.key,
@@ -196,6 +182,7 @@ export async function BreakdownTable({
             spoken={spoken}
             point={k.by === "grammar"}
             row={row}
+            locale={locale}
           />
         ),
         unplayed: row !== null && row.series === null,
@@ -217,7 +204,12 @@ export async function BreakdownTable({
         <h2 id="breakdown-name" className={p.name}>
           {t("progressPage.breakdown.name")}
         </h2>
-        <BreakdownSwitch window={window} by={by} offered={offered} />
+        <BreakdownSwitch
+          window={window}
+          by={by}
+          offered={offered}
+          locale={locale}
+        />
       </div>
       <BreakdownList rows={listRows} />
     </section>

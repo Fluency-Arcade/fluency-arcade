@@ -7,7 +7,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { listPacks, loadPack } from "@fluency-arcade/core/packs/index";
+import { loadPack } from "@fluency-arcade/core/packs/index";
 
 import {
   learnGameFor,
@@ -17,6 +17,7 @@ import {
   learnGames,
   ticketSamples,
 } from "./learnGamePage.ts";
+import { learnCourses } from "./learnPage.ts";
 
 const pack = await loadPack("ko-en");
 
@@ -59,7 +60,7 @@ describe("learnGameParams and learnGamePaths", () => {
     const params = await learnGameParams();
     const paths = await learnGamePaths();
 
-    assert.equal(params.length, listPacks().length * 4);
+    assert.equal(params.length, learnCourses().length * 4);
     assert.deepEqual(params.slice(0, 4), [
       { language: "korean", game: "wordbies" },
       { language: "korean", game: "avalanche-run" },

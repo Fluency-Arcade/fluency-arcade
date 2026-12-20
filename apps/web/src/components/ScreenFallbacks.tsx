@@ -1,3 +1,4 @@
+import { DEFAULT_INTERFACE_LANG } from "@fluency-arcade/core/i18n/interfaceLangs";
 import type { ReactNode } from "react";
 
 import { CoachBubble } from "../features/coach/CoachBubble";
@@ -25,10 +26,12 @@ export function HubFallback() {
   return (
     <div className={`${styles.page} ${n.menuScale}`}>
       <div className={n.screen}>
-        <TopBar lead={<Brand place="topBar" />} />
+        <TopBar
+          lead={<Brand place="topBar" locale={DEFAULT_INTERFACE_LANG} />}
+        />
         <CoachBubble line={null} className={c.strip} />
-        <HubCards daily={<DailyCardFrame />} />
-        <LegalLinks />
+        <HubCards daily={<DailyCardFrame />} locale={DEFAULT_INTERFACE_LANG} />
+        <LegalLinks locale={DEFAULT_INTERFACE_LANG} />
       </div>
     </div>
   );
@@ -68,6 +71,7 @@ export function AreaFallback({
           screen={screen}
           scene={scene ? { name: "\u00a0", back: null } : undefined}
           status={status}
+          locale={DEFAULT_INTERFACE_LANG}
         />
         {children}
       </div>

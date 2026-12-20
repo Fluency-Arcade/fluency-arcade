@@ -9,6 +9,7 @@ import { describe, it } from "node:test";
 
 import {
   askablePhrases,
+  coursesFor,
   findItem,
   getPackShell,
   itemTier,
@@ -49,16 +50,8 @@ describe("loadPack", () => {
 });
 
 describe("listPacks", () => {
-  it("lists only packs learned from English, for now (ADR 0023)", () => {
-    assert.ok(listPacks().length > 0);
-
-    for (const p of listPacks()) {
-      assert.equal(p.base.code, "en", p.id);
-    }
-  });
-
-  it("hides English for Korean speakers but keeps its content", async () => {
-    assert.ok(!listPacks().some((p) => p.id === "en-ko"));
+  it("lists every course, English for Korean speakers with its content", async () => {
+    assert.ok(listPacks().some((p) => p.id === "en-ko"));
     assert.equal(getPackShell("en-ko").meta.base.code, "ko");
     assert.ok((await loadPack("en-ko")).words.length >= 600);
   });
@@ -139,6 +132,19 @@ describe("phrases", () => {
     assert.deepEqual(
       askablePhrases(pack).map((p) => p.id),
       ["p"],
+    );
+  });
+});
+
+describe("coursesFor", () => {
+  it("lists the courses learned from a player language, in registry order", () => {
+    assert.deepEqual(
+      coursesFor("en").map((p) => p.id),
+      ["ko-en", "es-en", "fr-en", "pl-en", "ja-en", "zh-en"],
+    );
+    assert.deepEqual(
+      coursesFor("ko").map((p) => p.id),
+      ["en-ko"],
     );
   });
 });

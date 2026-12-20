@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
 import { InScreen } from "@/components/InScreen";
@@ -7,9 +6,10 @@ import { AreaFallback } from "@/components/ScreenFallbacks";
 import { loadSceneWords } from "@/features/story/server/data/sceneWords";
 import { loadScene } from "@/features/story/server/data/story";
 import { WordsScreen } from "@/features/story/WordsScreen";
+import { getShellTranslations } from "@/i18n/shellTranslations";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations();
+  const t = await getShellTranslations();
 
   return { title: t("story.pageTitle"), robots: { index: false } };
 }

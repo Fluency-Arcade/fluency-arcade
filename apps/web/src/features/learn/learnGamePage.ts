@@ -8,11 +8,16 @@ import { GAME_SLUGS } from "@fluency-arcade/core/game/gamePaths";
 import { startNumberDraw } from "@fluency-arcade/core/game/minigames/numbers/numberPrompts";
 import type { LangText } from "@fluency-arcade/core/game/types";
 import { seededRandom } from "@fluency-arcade/core/lib/random";
-import { listPacks, loadPack } from "@fluency-arcade/core/packs/index";
+import { loadPack } from "@fluency-arcade/core/packs/index";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 
 import { numberSayer } from "../../game/minigames/numbers/sayNumber.ts";
-import { learnPath, learnSlug, packIdForSlug } from "./learnPage.ts";
+import {
+  learnCourses,
+  learnPath,
+  learnSlug,
+  packIdForSlug,
+} from "./learnPage.ts";
 
 /**
  * The language game pages (`/learn/korean/dance-off`, #895): one public
@@ -32,7 +37,7 @@ export const learnGamePath = (languageName: string, game: ArcadeGame) =>
 
 /** Every language game page's slugs, pack by pack in registry order. */
 export async function learnGameParams() {
-  const packs = await Promise.all(listPacks().map((p) => loadPack(p.id)));
+  const packs = await Promise.all(learnCourses().map((p) => loadPack(p.id)));
 
   return packs.flatMap((pack) =>
     learnGames(pack).map((game) => ({

@@ -1,8 +1,13 @@
 import type { Breakdown } from "@fluency-arcade/core/features/progress-page/breakdown";
 import type { ProgressWindow } from "@fluency-arcade/core/features/progress-page/progressSeries";
+import {
+  DEFAULT_INTERFACE_LANG,
+  type InterfaceLang,
+} from "@fluency-arcade/core/i18n/interfaceLangs";
 import { getPackShell, loadPack } from "@fluency-arcade/core/packs/index";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
-import { getTranslations } from "next-intl/server";
+
+import { getTranslationsIn } from "@/i18n/shellTranslations";
 
 import { shownPackId } from "../language/packCookie";
 import { BreakdownTable, type OfferedRows } from "./BreakdownTable";
@@ -22,6 +27,7 @@ export async function BreakdownSkeleton({
   pack,
   offered,
   status = true,
+  locale,
 }: {
   window: ProgressWindow;
   by: Breakdown;
@@ -29,8 +35,10 @@ export async function BreakdownSkeleton({
   /** The pack's offered topics and grammar points, as the loaded table has them. */
   offered: OfferedRows;
   status?: boolean;
+  /** The static shell's language, in the page's fallback; none is the course's. */
+  locale?: InterfaceLang | undefined;
 }) {
-  const t = await getTranslations();
+  const t = await getTranslationsIn(locale);
 
   return (
     <>
@@ -46,6 +54,7 @@ export async function BreakdownSkeleton({
           pack={pack}
           offered={offered}
           rows={null}
+          locale={locale}
         />
       </div>
     </>
@@ -73,7 +82,9 @@ export async function ProgressSkeleton({
   by?: Breakdown;
   shell?: boolean;
 }) {
-  const t = await getTranslations();
+  // The static shell reads no cookie: its words are the default language's.
+  const locale = shell ? DEFAULT_INTERFACE_LANG : undefined;
+  const t = await getTranslationsIn(locale);
 
   const skeleton = (
     <>
@@ -87,6 +98,7 @@ export async function ProgressSkeleton({
           window={window}
           by={by}
           progress={null}
+          locale={locale}
         />
       </div>
     </>
@@ -105,6 +117,7 @@ export async function ProgressSkeleton({
         pack={pack}
         offered={offeredRows(await loadPack(shownPackId(null)))}
         status={false}
+        locale={locale}
       />
     </main>
   );

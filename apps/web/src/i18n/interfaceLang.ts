@@ -1,11 +1,12 @@
-/**
- * The **interface language**: English, the only one for now (ADR 0023). Every
- * course is learned from English, so the interface text, `<html lang>` and
- * date formats are English on every page.
- */
-export type InterfaceLang = "en";
+import {
+  type InterfaceLang,
+  interfaceLangOf,
+} from "@fluency-arcade/core/i18n/interfaceLangs";
+import { getPackShell } from "@fluency-arcade/core/packs/index";
 
-export const DEFAULT_INTERFACE_LANG: InterfaceLang = "en";
+/** A course's interface language: its base language (ADR 0001); the default before one is chosen. */
+export const courseLang = (packId: string | null): InterfaceLang =>
+  interfaceLangOf(packId == null ? null : getPackShell(packId).meta.base.code);
 
 /**
  * The time zone next-intl is told, the same on the server and the client.

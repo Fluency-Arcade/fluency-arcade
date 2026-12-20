@@ -22,9 +22,10 @@ import {
   StudyBarSkeleton,
   StudySkeleton,
 } from "@/features/study/StudySkeleton";
+import { getShellTranslations } from "@/i18n/shellTranslations";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations();
+  const t = await getShellTranslations();
 
   return {
     title: t("study.pageTitle"),

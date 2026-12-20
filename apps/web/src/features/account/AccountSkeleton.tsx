@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getShellTranslations } from "@/i18n/shellTranslations";
 
 import { ProviderMark } from "../../components/icons/ProviderMark";
 import { Bar, Skeleton } from "../../components/Skeleton";
@@ -12,7 +12,7 @@ import p from "./accountPage.module.css";
  * stand, with flat blocks where the username and each method's state go.
  */
 export async function AccountSkeleton() {
-  const t = await getTranslations();
+  const t = await getShellTranslations();
 
   return (
     <Skeleton status={t("nav.loading")}>
