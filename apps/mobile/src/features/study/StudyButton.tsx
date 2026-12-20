@@ -23,8 +23,9 @@ import { APP_EXERCISES, type AppExercise } from "./studyDrill";
  * exercise, or Flashcards while that drill has too few words (`words`, the
  * session's size; null while the shelf is read, so the deal decides). An
  * `off` deck has nothing to study: both parts are disabled, and `offLabel`
- * says why. `listOpen` opens the list at once (from the Wordbook's
- * PRACTISE N DUE).
+ * says why, and has no list, as on the web. `listOpen` opens the list at
+ * once (from the Wordbook's PRACTISE N DUE), once the deck has read and
+ * isn't `off`.
  */
 export function StudyButton({
   set,
@@ -47,8 +48,9 @@ export function StudyButton({
 }) {
   const t = useTranslations();
   const { studyExercise, setStudyExercise } = useSettings();
+  // Opens once the deck has read: STUDY then reads STUDY N, so it is laid out again.
   const { split, at, open, close, onLayout } = useExerciseMenu(
-    listOpen && !off,
+    listOpen && words !== null && !off,
   );
   const deck = words === null ? null : { words, sentences: {} };
   const chosen = playedExercise(studyExercise[set], deck);
@@ -85,21 +87,23 @@ export function StudyButton({
       <PixelButton
         icon={<PixelArt rows={CARET_ROWS} px={3} color={colors.ink} />}
         accessibilityLabel={t("study.chooseExercise")}
-        expanded={at != null}
+        expanded={!off && at != null}
         disabled={off || busy}
         onPress={open}
         style={[look, s.more]}
       />
-      <ExerciseMenu
-        at={at}
-        words={words}
-        played={played}
-        onPick={(exercise) => {
-          setStudyExercise(set, exercise);
-          close();
-        }}
-        onClose={close}
-      />
+      {!off && (
+        <ExerciseMenu
+          at={at}
+          words={words}
+          played={played}
+          onPick={(exercise) => {
+            setStudyExercise(set, exercise);
+            close();
+          }}
+          onClose={close}
+        />
+      )}
     </View>
   );
 }
