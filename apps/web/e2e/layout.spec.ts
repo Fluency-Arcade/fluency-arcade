@@ -857,11 +857,12 @@ signedIn(
   },
 );
 
-/** Four words played on each of `days` ago, in the history fixture's pack (not this file's), which the page then shows. */
+/** `words` (the first four by default) played on each of `days` ago, in the history fixture's pack (not this file's), which the page then shows. A second seeding for the same player takes other words, as an item's stats are stored once. */
 async function seedPlayed(
   page: Page,
   userId: string,
   days: readonly number[] = [60, 30, 10, 1],
+  words = WORDS.slice(0, 4),
 ) {
   await page.context().addCookies([
     {
@@ -875,7 +876,7 @@ async function seedPlayed(
     userId,
     days.map((daysAgo) => ({
       daysAgo,
-      rounds: WORDS.slice(0, 4).map((w) => right(w)),
+      rounds: words.map((w) => right(w)),
     })),
   );
 }
@@ -1040,7 +1041,7 @@ signedIn(
     // Before a first round, in a first week with rounds, then played for months.
     const none = await sizes();
 
-    await seedPlayed(page, player.id, [2, 1]);
+    await seedPlayed(page, player.id, [2, 1], WORDS.slice(4, 8));
     const firstWeek = await sizes();
 
     await seedPlayed(page, player.id);
@@ -1060,8 +1061,8 @@ signedIn(
   "the Progress page's cards keep their rings, figures and opened charts inside them, at every layout",
   async ({ page, signedIn: player }) => {
     await seedPlayed(page, player.id);
-    // The longest figures a card shows: a two-digit time and a two-digit share too slow.
-    const word = WORDS[0];
+    // The longest figures a card shows: a two-digit time and a two-digit share too slow, on a word seedPlayed left out.
+    const word = WORDS[4];
 
     await seedHistory(player.id, [
       {
