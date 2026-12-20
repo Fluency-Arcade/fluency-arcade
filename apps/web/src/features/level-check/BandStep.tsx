@@ -93,7 +93,18 @@ export function BandStep({
         <span className={l.count}>
           {t("levelCheck.tapped", { n: tapped.length })}
         </span>
-        <Button variant="primary" className={l.go} onClick={onNext}>
+        <Button
+          variant="primary"
+          className={l.go}
+          onClick={(e) => {
+            // The next band's NEXT opens in this one's place: a double-click's second click must not end that band unseen.
+            if (e.detail > 1) {
+              return;
+            }
+
+            onNext();
+          }}
+        >
           {t("levelCheck.next")}
         </Button>
       </span>

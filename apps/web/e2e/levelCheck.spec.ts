@@ -36,14 +36,15 @@ const topicWords = (page: Page, topic: keyof typeof en.topics.names) =>
 
 /**
  * Taps `real` of the band's real words and `fake` of its made-up ones, a
- * level band by its number or a topic band by its tiles; answers the real
- * words tapped.
+ * level band by its number or a topic band by its tiles, then presses NEXT
+ * (`next`: a click or a double-click); answers the real words tapped.
  */
 async function tap(
   page: Page,
   band: number | Locator,
   real: number,
   fake: number,
+  next: "click" | "dblclick" = "click",
 ) {
   const group = typeof band === "number" ? bandWords(page, band) : band;
   const tiles = group.getByRole("button");
@@ -64,7 +65,7 @@ async function tap(
   await expect(
     page.getByText(t("levelCheck.tapped", { n: real + fake })),
   ).toBeVisible();
-  await page.getByRole("button", { name: en.levelCheck.next }).click();
+  await page.getByRole("button", { name: en.levelCheck.next })[next]();
 
   return picks.filter((x) => !isMadeUp(x));
 }
@@ -327,7 +328,8 @@ test("TOPICS YOU KNOW? keeps the words proved in a passed topic band as known, a
   await page.getByRole("button", { name: en.levelCheck.check }).click();
 
   // FOOD AND DRINK passes at 9; TRAVEL AND TRANSPORT fails at 3.
-  const known = await tap(page, topicWords(page, "food"), 9, 0);
+  // A double-click on NEXT ends this band only: the next one is still shown.
+  const known = await tap(page, topicWords(page, "food"), 9, 0, "dblclick");
   const failed = await tap(page, topicWords(page, "travel"), 3, 0);
   const missed = await answer(page, 1, false);
 
