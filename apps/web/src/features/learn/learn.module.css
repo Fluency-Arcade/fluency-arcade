@@ -432,9 +432,12 @@
   border-color: var(--accent);
 }
 
+/* A long form (Polish's six forms of być) wraps rather than widening the page past a 320px phone. */
 .grammarForm {
+  min-width: 0;
   font-size: calc(22px * var(--k));
   color: var(--player);
+  overflow-wrap: anywhere;
 }
 
 .grammarMeaning {
