@@ -1,4 +1,5 @@
 import { WORDBOOK } from "@fluency-arcade/core/config/game";
+import type { BookKind } from "@fluency-arcade/core/features/wordbook/bookKinds";
 import type { Label } from "@fluency-arcade/core/features/wordbook/itemLabel";
 import { FIRST_SHOWN } from "@fluency-arcade/core/features/wordbook/shownGroups";
 import type { WordbookGroups } from "@fluency-arcade/core/features/wordbook/wordbook";
@@ -15,6 +16,7 @@ import { type MouseEvent, useOptimistic, useState, useTransition } from "react";
 import { writeMemory } from "@/features/wordbook/wordbookMemory";
 import {
   inPack,
+  kindWith,
   type PackOffer,
   readWordbookUrl,
   wordbookHref,
@@ -26,19 +28,20 @@ import { useBook } from "./useBook";
 
 /** The URL's place, with a Difficulty or Topic the pack doesn't offer read as ALL. */
 function placeOf(params: URLSearchParams, offer: PackOffer): WordbookPlace {
-  const { shown, filters } = readWordbookUrl(Object.fromEntries(params));
+  const { shown, kind, filters } = readWordbookUrl(Object.fromEntries(params));
 
-  return { shown, filters: inPack(filters, offer) };
+  return { shown, kind, filters: inPack(filters, offer) };
 }
 
 /**
- * The Wordbook's URL (`wordbookHref`): each group's shown rows, the search
- * and filters. SHOW 20 MORE and CLEAR FILTERS are links to their URL, which
+ * The Wordbook's URL (`wordbookHref`): each group's shown rows, WORDS or
+ * PHRASES, the search and filters. SHOW 20 MORE, the WORDS / PHRASES switch
+ * and CLEAR FILTERS are links to their URL, which
  * the router prefetches and caches like any link. The search box and filters
  * can't be links, so they navigate from here: what they ask for shows at
  * once (`asked`) while `book`, what the server sent, stays, dimmed. While the
  * search or a filter is on, the server sends every item once, and the
- * search, filters and SHOW 20 MORE change only the URL (Next keeps
+ * search, filters, switch and SHOW 20 MORE change only the URL (Next keeps
  * `useSearchParams` in step), with no server call each key. The search and
  * filters are remembered for the pack in this browser. The open row is the
  * browser's alone, never in the URL: opening one renders nothing on the
@@ -61,11 +64,8 @@ export function useWordbookNav({ book }: { book: WordbookGroups | null }) {
   const [opened, setOpened] = useState<{ itemId: string; at: string } | null>(
     null,
   );
-  /** Where a row opened: a new search or filter closes it, SHOW 20 MORE doesn't. */
-  const filtersAt = wordbookHref({
-    shown: FIRST_SHOWN,
-    filters: asked.filters,
-  });
+  /** Where a row opened: a new search, filter or kind closes it, SHOW 20 MORE doesn't. */
+  const filtersAt = wordbookHref({ ...asked, shown: FIRST_SHOWN });
   const open = opened?.at === filtersAt ? opened.itemId : null;
 
   // Escape closes an open row before the top bar's Escape would leave the page.
@@ -91,6 +91,17 @@ export function useWordbookNav({ book }: { book: WordbookGroups | null }) {
     });
   };
 
+  /** Pushes a link's place without the server while every match is here already. */
+  const stayLocal = (e: MouseEvent, href: string) => {
+    if (local(asked)) {
+      e.preventDefault();
+      window.history.pushState(null, "", href);
+    }
+  };
+
+  const kindHref = (kind: BookKind) =>
+    wordbookHref({ ...asked, shown: FIRST_SHOWN, kind });
+
   const moreHref = (label: Label) =>
     wordbookHref({
       ...asked,
@@ -111,20 +122,27 @@ export function useWordbookNav({ book }: { book: WordbookGroups | null }) {
     listed,
     // Typing and filter toggles replace the URL, so Back doesn't step through each one.
     refine: (filters: WordbookFilters) => {
-      go({ shown: FIRST_SHOWN, filters });
+      go({ shown: FIRST_SHOWN, kind: kindWith(asked.kind, filters), filters });
       writeMemory(id, filters);
     },
-    /** CLEAR FILTERS' link: the plain Wordbook. */
-    clearHref: wordbookHref({ shown: FIRST_SHOWN, filters: NO_FILTERS }),
+    /** CLEAR FILTERS' link: the plain Wordbook, on the same kind. */
+    clearHref: wordbookHref({
+      shown: FIRST_SHOWN,
+      kind: asked.kind,
+      filters: NO_FILTERS,
+    }),
     /** Following CLEAR FILTERS forgets the search and filters. */
     forget: () => writeMemory(id, null),
     moreHref,
     /** SHOW 20 MORE's press: while filtered, every match is here already, so it changes only the URL. */
     onMore: (e: MouseEvent, label: Label) => {
-      if (local(asked)) {
-        e.preventDefault();
-        window.history.pushState(null, "", moreHref(label));
-      }
+      stayLocal(e, moreHref(label));
+    },
+    /** The switch's link to a kind: its groups at their first rows, the search and filters kept. */
+    kindHref,
+    /** The switch's press: while filtered, both kinds are here already, so it changes only the URL. */
+    onKind: (e: MouseEvent, kind: BookKind) => {
+      stayLocal(e, kindHref(kind));
     },
     /** The item whose row is open, or null. */
     open,

@@ -63,7 +63,7 @@ async function Page({
   // Null for a failed read (a guest never sees the Book), as are the boards,
   // read with the page so FOCUS TODAY and PROGRESS are in the first render.
   const [book, boards] = await Promise.all([
-    readBook(packId, whole ? "all" : loaded.shown),
+    readBook(packId, whole ? "all" : loaded.shown, loaded.kind),
     readBoards(packId),
   ]);
 

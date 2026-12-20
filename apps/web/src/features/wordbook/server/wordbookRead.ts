@@ -27,7 +27,7 @@ export async function readAppWordbook(
 
   const rows = readAnswerRows(userId, packId);
   const [book, boards, missed] = await Promise.all([
-    readWordbookGroups(userId, packId, "all", rows),
+    readWordbookGroups(userId, packId, rows),
     readWordbookBoards(userId, packId, rows),
     readMissedCount(userId, packId),
   ]);
