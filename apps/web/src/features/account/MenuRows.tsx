@@ -2,6 +2,10 @@ import {
   type DailyStatus,
   menuDaily,
 } from "@fluency-arcade/core/features/daily/daily";
+import {
+  type InterfaceLang,
+  interfaceLangInfo,
+} from "@fluency-arcade/core/i18n/interfaceLangs";
 import * as Sentry from "@sentry/nextjs";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
@@ -11,6 +15,7 @@ import { AccountIcon } from "../../components/icons/AccountIcon";
 import { EnvelopeIcon } from "../../components/icons/EnvelopeIcon";
 import { FlameIcon } from "../../components/icons/FlameIcon";
 import { LanguageIcon } from "../../components/icons/LanguageIcon";
+import { SpeakingIcon } from "../../components/icons/SpeakingIcon";
 import { MenuItem } from "../../components/ui/Menu";
 import { LinkedTick } from "./LinkedTick";
 
@@ -81,6 +86,36 @@ export function DailyRow({ status }: { status: DailyStatus }) {
         )
       }
     />
+  );
+}
+
+/**
+ * I SPEAK: the player language, named in its own words (#1059), opening its
+ * dialog. Signed in only: a guest goes by the browser's language.
+ */
+export function PlayerLangRow({
+  lang,
+  onOpen,
+}: {
+  lang: InterfaceLang;
+  onOpen: () => void;
+}) {
+  const t = useTranslations();
+  const { ownName, dir } = interfaceLangInfo(lang);
+
+  return (
+    <MenuItem
+      className={a.menuRow}
+      onSelect={onOpen}
+      aria-label={t("account.menu.playerLangAria", { language: ownName })}
+    >
+      <SpeakingIcon className={a.speakingIcon} />
+      <span className={a.menuRowName}>{t("account.menu.playerLang")}</span>
+      <span lang={lang} dir={dir} className={a.menuRowValue}>
+        {ownName}
+      </span>
+      <span aria-hidden="true">&gt;</span>
+    </MenuItem>
   );
 }
 

@@ -2,6 +2,10 @@ import {
   linkedMethods,
   type SignInMethod,
 } from "@fluency-arcade/core/features/account/providers";
+import {
+  type InterfaceLang,
+  isInterfaceLang,
+} from "@fluency-arcade/core/i18n/interfaceLangs";
 import * as Sentry from "@sentry/nextjs";
 import { eq } from "drizzle-orm";
 import { cacheLife, cacheTag } from "next/cache";
@@ -25,9 +29,11 @@ export type AccountUser = {
   methods: SignInMethod[];
   /** The account's email, shown on the account page's EMAIL method. */
   email: string;
+  /** The player language set in I SPEAK (#1059); null follows the browser's language. */
+  savedLang: InterfaceLang | null;
 };
 
-/** Updated when the player changes their username. */
+/** Updated when the player changes their username or I SPEAK. */
 export const USER_TAG = "user";
 
 /**
@@ -57,8 +63,13 @@ async function readCurrentUser(): Promise<AccountUser | null> {
       .select({ providerId: account.providerId })
       .from(account)
       .where(eq(account.userId, id)),
-    db.select({ username: user.username }).from(user).where(eq(user.id, id)),
+    db
+      .select({ username: user.username, playerLang: user.playerLang })
+      .from(user)
+      .where(eq(user.id, id)),
   ]);
+
+  const saved = users.at(0)?.playerLang;
 
   return {
     id,
@@ -66,6 +77,7 @@ async function readCurrentUser(): Promise<AccountUser | null> {
     username: users.at(0)?.username ?? (await giveUsername(id, name)),
     methods: linkedMethods(rows.map((r) => r.providerId)),
     email,
+    savedLang: isInterfaceLang(saved) ? saved : null,
   };
 }
 

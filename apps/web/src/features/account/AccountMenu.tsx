@@ -1,24 +1,34 @@
 import type { DailyStatus } from "@fluency-arcade/core/features/daily/daily";
+import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
 import { useTranslations } from "next-intl";
 
 import { Button } from "../../components/ui/Button";
 import { MenuItem } from "../../components/ui/Menu";
 import { WordbookRow } from "../wordbook/WordbookRow";
 import { AccountInitial } from "./AccountInitial";
-import { AccountRow, DailyRow, FeedbackRow, LanguageRow } from "./MenuRows";
+import {
+  AccountRow,
+  DailyRow,
+  FeedbackRow,
+  LanguageRow,
+  PlayerLangRow,
+} from "./MenuRows";
 import { SoundMenuRow } from "./SoundMenuRow";
 
 import a from "./account.module.css";
 
 /**
  * The account menu's contents (round 47, AcFinalMenu): the account's name,
- * on a phone the SOUND setting (round 54), then shortcuts to the
+ * I SPEAK with the player language (#1059), on a phone the SOUND setting
+ * (round 54), then shortcuts to the
  * Wordbook, the daily challenge, the language step and
  * the account page, SEND FEEDBACK (#1109), then SIGN OUT. Everything in it is read with the page,
  * so it is complete the moment it opens.
  */
 export function AccountMenu({
   name,
+  playerLang,
+  onPlayerLang,
   missed,
   wordbookHref,
   daily,
@@ -27,6 +37,10 @@ export function AccountMenu({
   onSignOut,
 }: {
   name: string;
+  /** The player language, read with the page. */
+  playerLang: InterfaceLang;
+  /** I SPEAK was chosen: its dialog opens over the page, the menu closing. */
+  onPlayerLang: () => void;
   /** The Wordbook row's missed count, read with the page. */
   missed: number | null;
   /** Where the Wordbook row leads (`useWordbookHref`). */
@@ -47,6 +61,7 @@ export function AccountMenu({
         <AccountInitial name={name} large />
         <span className={a.menuName}>{name.toUpperCase()}</span>
       </div>
+      <PlayerLangRow lang={playerLang} onOpen={onPlayerLang} />
       <SoundMenuRow />
       <WordbookRow missed={missed} href={wordbookHref} />
       {daily && <DailyRow status={daily} />}

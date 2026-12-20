@@ -1,0 +1,99 @@
+"use client";
+
+import {
+  INTERFACE_LANG_CODES,
+  type InterfaceLang,
+  interfaceLangInfo,
+} from "@fluency-arcade/core/i18n/interfaceLangs";
+import { useTranslations } from "next-intl";
+import { useActionState, useState } from "react";
+
+import { changePlayerLang } from "@/features/account/server/playerLang";
+
+import { Button } from "../../components/ui/Button";
+import { Dialog } from "../../components/ui/Dialog";
+import { ToggleGroup } from "../../components/ui/ToggleGroup";
+
+import a from "./account.module.css";
+
+/**
+ * I SPEAK's dialog (#1059), built like the username dialog: the player
+ * languages, each in its own words, and SAVE. A saved language closes it,
+ * the page in that language's course at once, or the language step when the
+ * chosen course isn't for it (the server action redirects).
+ */
+export function PlayerLangDialog({
+  lang,
+  onClose,
+}: {
+  lang: InterfaceLang;
+  onClose: () => void;
+}) {
+  const t = useTranslations();
+
+  const [picked, setPicked] = useState(lang);
+  const [failed, save, saving] = useActionState(async () => {
+    let saved: boolean;
+
+    try {
+      saved = await changePlayerLang(picked);
+    } catch {
+      saved = false;
+    }
+
+    if (saved) {
+      onClose();
+    }
+
+    return !saved;
+  }, false);
+
+  return (
+    <Dialog
+      title={t("account.playerLang.title")}
+      closeLabel={t("title.close")}
+      onClose={onClose}
+      className={a.usernameDialog}
+    >
+      <form className={a.usernameForm} action={save}>
+        <ToggleGroup
+          label={t("account.playerLang.label")}
+          options={INTERFACE_LANG_CODES}
+          value={picked}
+          onValueChange={setPicked}
+          renderOption={(code) => (
+            <span lang={code} dir={interfaceLangInfo(code).dir}>
+              {interfaceLangInfo(code).ownName}
+            </span>
+          )}
+        />
+        {failed && (
+          <p className={a.error} role="alert">
+            {t("account.playerLang.failed")}
+          </p>
+        )}
+        <div className={a.dialogActions}>
+          <Button
+            variant="outlined"
+            className={a.dialogCancel}
+            disabled={saving}
+            onClick={onClose}
+          >
+            {t("account.playerLang.cancel")}
+          </Button>
+          <Button
+            type="submit"
+            variant="primary"
+            className={a.usernameSave}
+            disabled={saving}
+            aria-busy={saving || undefined}
+          >
+            {saving
+              ? t("account.playerLang.saving")
+              : t("account.playerLang.save")}
+          </Button>
+        </div>
+      </form>
+    </Dialog>
+  );
+}

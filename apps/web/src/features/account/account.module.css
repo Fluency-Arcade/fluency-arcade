@@ -85,11 +85,15 @@
   font-size: calc(26px * var(--s));
 }
 
-/* The board's sizes at 1280x800, where a menu screen's --s is 1.25. */
+/* The board's sizes at 1280x800, where a menu screen's --s is 1.25. Taller
+   than the window (a phone on its side, with I SPEAK's row), it scrolls
+   rather than running off the screen. */
 .menu {
   gap: calc(9.6px * var(--s));
   width: calc(288px * var(--s));
+  max-height: var(--radix-dropdown-menu-content-available-height);
   padding: calc(16px * var(--s));
+  overflow-y: auto;
 }
 
 .menuHead {
@@ -526,6 +530,14 @@
   color: var(--ink);
 }
 
+.speakingIcon {
+  display: block;
+  flex: none;
+  width: calc(16.8px * var(--s));
+  height: calc(14.7px * var(--s));
+  color: var(--ink);
+}
+
 .feedbackIcon {
   display: block;
   flex: none;
@@ -627,8 +639,13 @@
 
   .menuRow .wordbookIcon,
   .languageIcon,
+  .speakingIcon,
   .feedbackIcon {
     width: 21px;
+  }
+
+  .speakingIcon {
+    height: 18.4px;
   }
 
   .menuRow .wordbookIcon,
