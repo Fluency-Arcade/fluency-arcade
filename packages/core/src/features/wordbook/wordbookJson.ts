@@ -290,15 +290,11 @@ function laneGameFromJson(v: unknown): SpeedGame | null {
 }
 
 function lanesFromJson(v: unknown): WordLanes | null {
-  const days = (["at", "firstDay", "firstAt", "lastAt"] as const).map((k) =>
-    isRecord(v) ? dayOf(v[k]) : null,
-  );
-  const [at, firstDay, firstAt, lastAt] = days;
+  const at = isRecord(v) ? dayOf(v.at) : null;
+  const firstDay = isRecord(v) ? dayOf(v.firstDay) : null;
   const games = isRecord(v) ? listFromJson(v.games, laneGameFromJson) : null;
 
-  return at && firstDay && firstAt && lastAt && games
-    ? { at, firstDay, firstAt, lastAt, games }
-    : null;
+  return at && firstDay && games ? { at, firstDay, games } : null;
 }
 
 /** The word stats route's answer, an opened row's stats, its days back as dates; null when it doesn't read. */

@@ -202,7 +202,7 @@ describe("wordSpeed", () => {
 });
 
 describe("wordLanes", () => {
-  it("gives an opened row ALL TIME's games, first day and answer span", () => {
+  it("gives an opened row ALL TIME's games and first day", () => {
     const rounds = [
       round(1, "wrong"),
       round(12, "correct", { minigame: "gap-guard", direction: null }),
@@ -213,8 +213,6 @@ describe("wordLanes", () => {
     assert.deepEqual(wordLanes(rounds, NOW), {
       at: NOW,
       firstDay: slots.firstDay,
-      firstAt: daysAgo(40),
-      lastAt: daysAgo(1),
       games,
     });
   });

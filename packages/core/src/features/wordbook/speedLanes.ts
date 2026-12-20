@@ -152,14 +152,12 @@ export function wordSpeed(
 
 /**
  * An opened Wordbook row's BY GAME speed lanes: the word's games over ALL
- * TIME as of `at`, the first day under their charts, and its first and last
- * answers, which the section head spans.
+ * TIME as of `at`, and the first day under their charts, which the section
+ * head spans to today.
  */
 export type WordLanes = {
   at: Date;
   firstDay: Date;
-  firstAt: Date;
-  lastAt: Date;
   games: SpeedGame[];
 };
 
@@ -173,8 +171,6 @@ export function wordLanes(
   return {
     at: now,
     firstDay: slots.firstDay,
-    firstAt: roundsNewestFirst.at(-1)?.at ?? now,
-    lastAt: roundsNewestFirst.at(0)?.at ?? now,
     games,
   };
 }

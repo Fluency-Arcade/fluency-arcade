@@ -4,11 +4,11 @@ import {
   type WordLanes,
 } from "@fluency-arcade/core/features/wordbook/speedLanes";
 import { gameWayText } from "@fluency-arcade/core/features/wordbook/wayText";
-import { dayDateText } from "@fluency-arcade/core/lib/dayText";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 
 import { LaneChart } from "./LaneChart";
+import { PlayerDay } from "./PlayerDay";
 
 import c from "./wordCard.module.css";
 
@@ -26,7 +26,6 @@ export function ByGame({
   lanes: WordLanes;
 }) {
   const t = useTranslations();
-  const lang = useLocale();
   const from = {
     at: lanes.firstDay.getTime(),
     serverNow: lanes.at.getTime(),
@@ -37,8 +36,10 @@ export function ByGame({
       <h3 className={c.byGameHead}>
         <span>{t("wordbook.card.byGame")}</span>
         <span className={c.span} aria-hidden="true">
-          <span>{dayDateText(lanes.firstAt, lang, t)}</span>
-          <span>{dayDateText(lanes.lastAt, lang, t)}</span>
+          <span>
+            <PlayerDay day={from} />
+          </span>
+          <span>{t("days.today")}</span>
         </span>
         <span className={c.typicalHead} aria-hidden="true">
           {t("wordbook.card.typical")}

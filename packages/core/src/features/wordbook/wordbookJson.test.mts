@@ -225,8 +225,6 @@ const stats = (more: Record<string, unknown> = {}) => ({
   lanes: {
     at: "2026-12-08T10:00:00.000Z",
     firstDay: "2026-11-18T10:00:00.000Z",
-    firstAt: "2026-11-21T09:00:00.000Z",
-    lastAt: "2026-12-04T10:00:00.000Z",
     games: [LANE_GAME],
   },
   ...more,
@@ -249,8 +247,6 @@ describe("wordStatsFromJson", () => {
     assert.deepEqual(read.lanes, {
       at: new Date("2026-12-08T10:00:00.000Z"),
       firstDay: new Date("2026-11-18T10:00:00.000Z"),
-      firstAt: new Date("2026-11-21T09:00:00.000Z"),
-      lastAt: new Date("2026-12-04T10:00:00.000Z"),
       games: [LANE_GAME],
     });
   });

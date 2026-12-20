@@ -22,8 +22,6 @@ const DETAIL: WordbookDetail = {
   lanes: {
     at: new Date("2026-12-08T10:00:00.000Z"),
     firstDay: new Date("2026-11-18T10:00:00.000Z"),
-    firstAt: new Date("2026-11-21T09:00:00.000Z"),
-    lastAt: new Date("2026-12-04T10:00:00.000Z"),
     games: [],
   },
 };
