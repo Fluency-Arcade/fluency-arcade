@@ -10,6 +10,8 @@ import { z } from "zod";
 import { hubPath } from "@/features/account/resetReturn";
 import { PACK_COOKIE } from "@/features/language/packCookie";
 
+import { grammarEntry } from "./grammarEntry";
+
 /** How long the choice is kept: a year, renewed each time the player picks a language. */
 const YEAR_S = 365 * 24 * 60 * 60;
 
@@ -51,4 +53,19 @@ export async function enterGame(id: unknown, game: unknown): Promise<never> {
 
   await choosePack(id);
   redirect(gameHref(arcadeGame));
+}
+
+/**
+ * A Learn page grammar point's press (#1031): choose the pack and open
+ * Avalanche run's ready screen on SENTENCES with only that point's gap
+ * sentences (`grammarEntry` checks both ids).
+ */
+export async function enterGrammar(
+  id: unknown,
+  grammarId: unknown,
+): Promise<never> {
+  const entry = await grammarEntry(id, grammarId);
+
+  await choosePack(entry.packId);
+  redirect(entry.href);
 }

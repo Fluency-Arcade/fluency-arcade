@@ -18,6 +18,7 @@ import { RaceGameOver } from "./RaceGameOver";
 import { RaceGhost } from "./RaceGhost";
 import { RaceHud } from "./RaceHud";
 import { raceTextSetting } from "./raceTextSetting";
+import { useChosenGrammar } from "./useChosenGrammar";
 import { useRace } from "./useRace";
 import { useRaceSounds } from "./useRaceSounds";
 
@@ -43,14 +44,18 @@ export function RaceScreen({
   onOpenSignIn,
   settings,
 }: MinigameScreenProps) {
-  const text = raceTextSetting.useValue();
+  const { point } = useChosenGrammar(pack);
+  const stored = raceTextSetting.useValue();
+  // A grammar point from a Learn page plays SENTENCES over the stored text and TOPIC (#1031).
+  const text = point ? "sentences" : stored;
   const { topic } = useTopic("typing-race", pack, text);
   const { state, now, secondsSurvived, start, type, enter } = useRace(
     pack,
     difficulty,
     text,
     mix,
-    topic,
+    point ? undefined : topic,
+    point?.id,
   );
   const tip = useKeyboardTip(
     TYPES_ANSWERS,

@@ -1,5 +1,7 @@
 import { RULES, SCRIPT_LESSON } from "@fluency-arcade/core/config/game";
+import { offeredGrammar } from "@fluency-arcade/core/game/minigames/shared/grammarGaps";
 import { en, type InterfaceText } from "@fluency-arcade/core/i18n/en";
+import { listPacks, loadPack } from "@fluency-arcade/core/packs/index";
 import japanesePhrases from "@fluency-arcade/core/packs/ja-en/phrases.json";
 import kana from "@fluency-arcade/core/packs/ja-en/script.json";
 import hangul from "@fluency-arcade/core/packs/ko-en/script.json";
@@ -1295,5 +1297,52 @@ for (const { pack, voice, script, groups, letters } of [
         expect(first.x + first.width).toBeLessThanOrEqual(last.x);
       }
     });
+  });
+}
+
+/**
+ * A Learn page's grammar point on Avalanche run's ready screen (#1031):
+ * each pack's longest one keeps its chip and × on a 320px phone and the
+ * test phone, with no sideways scroll.
+ */
+for (const meta of listPacks()) {
+  test(`Avalanche run's grammar point chip fits a phone in ${meta.target.name}, its longest point too`, async ({
+    page,
+    context,
+  }) => {
+    const pack = await loadPack(meta.id);
+    const longest = offeredGrammar(pack)
+      .toSorted(
+        (a, b) =>
+          b.target.length + b.base.length - (a.target.length + a.base.length),
+      )
+      .at(0);
+
+    if (!longest) {
+      throw new Error(`${meta.id} offers no grammar point`);
+    }
+
+    await context.addCookies([
+      { name: PACK_COOKIE, value: meta.id, domain: "localhost", path: "/" },
+    ]);
+
+    for (const width of [320, 390]) {
+      await page.setViewportSize({ width, height: 700 });
+      await page.goto(
+        `/arcade/avalanche-run?grammar=${encodeURIComponent(longest.id)}`,
+      );
+
+      const clear = page.getByRole("button", { name: /^Stop playing only / });
+
+      await expectHydrated(clear);
+
+      const chip = await clear.locator("..").boundingBox();
+      const x = await clear.boundingBox();
+
+      expect(chip?.x).toBeGreaterThanOrEqual(0);
+      expect((chip?.x ?? 0) + (chip?.width ?? 0)).toBeLessThanOrEqual(width);
+      expect((x?.x ?? 0) + (x?.width ?? 0)).toBeLessThanOrEqual(width);
+      expect(await scrollsSideways(page)).toBe(false);
+    }
   });
 }

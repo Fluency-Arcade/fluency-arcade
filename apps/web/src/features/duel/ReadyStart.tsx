@@ -19,6 +19,13 @@ import styles from "./game.module.css";
  */
 export const StartHeld = createContext(false);
 
+/**
+ * Puts focus on START: for a control in the ready screen's `settings` that
+ * removes itself (the grammar point's ×, #1031), so focus isn't left on
+ * the page.
+ */
+export const FocusStart = createContext<() => void>(() => undefined);
+
 /** A control's key on a small ink tag at its top left, on a desktop only (#859, boards Rd65AU*). */
 export function KeyTag({ name }: { name: string }) {
   return (
@@ -114,7 +121,11 @@ export function ReadyStart({
         {settings && <KeyTag name={t("readyChips.enterKey")} />}
         {t("start")}
       </Button>
-      {settings ?? (
+      {settings ? (
+        <FocusStart value={() => ref.current?.focus({ preventScroll: true })}>
+          {settings}
+        </FocusStart>
+      ) : (
         <span className={`${styles.readyHint} ${hintClassName}`}>
           {t("pressEnter")}
         </span>

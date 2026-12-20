@@ -1,19 +1,27 @@
 import { getTranslations } from "next-intl/server";
 
+import { enterGrammar } from "@/features/language/server/packChoice";
 import type { LearnContent } from "@/features/learn/learnPage";
 
 import { LangSpan } from "../../components/LangSpan";
 
+import u from "../../components/ui/ui.module.css";
 import l from "./learn.module.css";
 
 /**
  * The learn page's sample grammar points under the pack's total count;
- * nothing when the pack has none.
+ * nothing when the pack has none. Each one a game offers is a button that
+ * opens Avalanche run on it (#1031), in a form with a bound server action
+ * like PLAY, so a press before hydration still goes through. A plain
+ * `<button>` with the shared button class rather than `Button`, whose
+ * press sound is client code the server can't import.
  */
 export async function LearnGrammar({
+  packId,
   grammar,
   count,
 }: {
+  packId: string;
   grammar: LearnContent["grammar"];
   count: number;
 }) {
@@ -29,12 +37,31 @@ export async function LearnGrammar({
         {t("learn.grammarHeading", { n: count })}
       </h2>
       <ul className={l.grammar}>
-        {grammar.map((g) => (
-          <li key={g.id} className={l.grammarPoint}>
-            <LangSpan t={g.form} className={l.grammarForm} />
-            <LangSpan t={g.meaning} className={l.grammarMeaning} />
-          </li>
-        ))}
+        {grammar.map((g) => {
+          const point = (
+            <>
+              <LangSpan t={g.form} className={l.grammarForm} />
+              <LangSpan t={g.meaning} className={l.grammarMeaning} />
+            </>
+          );
+
+          return (
+            <li key={g.id}>
+              {g.offered ? (
+                <form action={enterGrammar.bind(null, packId, g.id)}>
+                  <button
+                    type="submit"
+                    className={`${u.button} ${l.grammarPoint} ${l.grammarStart}`}
+                  >
+                    {point}
+                  </button>
+                </form>
+              ) : (
+                <span className={l.grammarPoint}>{point}</span>
+              )}
+            </li>
+          );
+        })}
       </ul>
     </section>
   );

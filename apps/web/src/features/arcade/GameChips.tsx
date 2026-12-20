@@ -10,11 +10,14 @@ import {
   useListeningText,
 } from "@/game/minigames/listening/useListeningText";
 import { raceTextSetting } from "@/game/minigames/typing-race/raceTextSetting";
+import { useChosenGrammar } from "@/game/minigames/typing-race/useChosenGrammar";
 
 import { MinigameHowTo, WordbiesHowTo } from "./GameHowTo";
+import { GrammarChip } from "./GrammarChip";
 import { ReadyChips } from "./ReadyChips";
 import {
   type GameSetting,
+  greyed,
   textSetting,
   useAnswerBySetting,
   useAnswerInSetting,
@@ -34,20 +37,30 @@ interface ChipsProps {
 const shown = (settings: readonly (GameSetting | null)[]): GameSetting[] =>
   settings.filter((setting) => setting != null);
 
-/** Avalanche run's row: difficulty, then SETTINGS with WORDS or SENTENCES, WORDS FROM and TOPIC. */
+/**
+ * Avalanche run's row: difficulty, then SETTINGS with WORDS or SENTENCES,
+ * WORDS FROM and TOPIC. With a Learn page's grammar point (#1031) its chip
+ * ends the row, and WORDS or SENTENCES and TOPIC are greyed at what
+ * plays, SENTENCES and ALL, their stored choices kept.
+ */
 export function RaceChips({ pack, signedIn }: ChipsProps) {
   const t = useTranslations();
   const difficulty = useDifficultyChip("typing-race");
-  const played = raceTextSetting.useValue();
-  const text = textSetting(t, t("race.textLabel"), played, raceTextSetting.set);
+  const grammar = useChosenGrammar(pack);
+  const stored = raceTextSetting.useValue();
+  const played = grammar.point ? "sentences" : stored;
+  const text = textSetting(t, t("race.textLabel"), stored, raceTextSetting.set);
   const wordsFrom = useWordsFromSetting("typing-race", pack, signedIn);
   const topic = useTopicSetting("typing-race", pack, played);
+  const settings = grammar.point
+    ? [greyed(text, "sentences"), wordsFrom, topic && greyed(topic, "all")]
+    : [text, wordsFrom, topic];
 
   return (
     <ReadyChips
       game="typing-race"
       difficulty={difficulty.chip}
-      settings={shown([text, wordsFrom, topic])}
+      settings={shown(settings)}
       howTo={
         <MinigameHowTo
           minigame={getMinigame("typing-race")}
@@ -55,6 +68,15 @@ export function RaceChips({ pack, signedIn }: ChipsProps) {
           difficulty={difficulty.value}
           signedIn={signedIn}
         />
+      }
+      chosen={
+        grammar.point && (
+          <GrammarChip
+            pack={pack}
+            point={grammar.point}
+            onClear={grammar.clear}
+          />
+        )
       }
     />
   );

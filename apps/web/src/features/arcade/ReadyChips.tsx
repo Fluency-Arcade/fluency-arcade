@@ -25,7 +25,9 @@ const SETTINGS_KEY = 2;
  * A game's row under START (#859, round 65 option A, boards Rd65AU*): the
  * difficulty chip (key 1), which a tap steps, SETTINGS (the next key), which
  * opens the game's other settings in a pop-up, and ? for HOW TO PLAY
- * (`howTo`), then a spoken game's headphones mark (#1036). Nothing in the
+ * (`howTo`), then a spoken game's headphones mark (#1036), and out of
+ * the row's flow what a Learn page chose to play (`chosen`, Avalanche
+ * run's grammar point, #1031). Nothing in the
  * row changes size as the settings change: the difficulty chip is as wide
  * as its widest value.
  */
@@ -34,11 +36,13 @@ export function ReadyChips({
   difficulty,
   settings,
   howTo,
+  chosen,
 }: {
   game: ArcadeGame;
   difficulty: DifficultyChip;
   settings: readonly GameSetting[];
   howTo: ReactNode;
+  chosen?: ReactNode;
 }) {
   const t = useTranslations();
   const [open, setOpen] = useState<"settings" | "howTo" | null>(null);
@@ -95,6 +99,7 @@ export function ReadyChips({
             className={c.spoken}
           />
         )}
+        {chosen}
       </div>
       {open === "settings" && (
         <SettingsDialog settings={settings} onClose={() => setOpen(null)} />
