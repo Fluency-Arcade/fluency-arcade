@@ -211,7 +211,7 @@ test("a sign-in method unlinks, and the last one can't be", async ({
   signedIn,
 }) => {
   await testDb.insert(schema.account).values(
-    (["google", "github"] as const).map((providerId) => ({
+    (["google", "credential"] as const).map((providerId) => ({
       id: randomUUID(),
       accountId: randomUUID(),
       providerId,
@@ -220,31 +220,31 @@ test("a sign-in method unlinks, and the last one can't be", async ({
   );
   await page.goto("/account");
 
-  const unlink = (provider: "google" | "github") =>
+  const unlink = (provider: string) =>
     page.getByRole("button", {
-      name: t("account.unlinkAria", {
-        provider: en.account.providers[provider],
-      }),
+      name: t("account.unlinkAria", { provider }),
     });
+  const google = en.account.providers.google;
+  const email = en.account.email.methodName;
 
-  await expect(unlink("google")).toBeVisible();
+  await expect(unlink(email)).toBeVisible();
   // Apple isn't set up in the tests, so it isn't offered as a method.
   await expect(
     page.getByRole("button", {
       name: t("account.linkAria", { provider: en.account.providers.apple }),
     }),
   ).toBeHidden();
-  await expectHydrated(unlink("github"));
-  await unlink("github").click();
-  // Exact: "Link GitHub" is also inside "Unlink GitHub".
+  await expectHydrated(unlink(google));
+  await unlink(google).click();
+  // Exact: "Link Google" is also inside "Unlink Google".
   await expect(
     page.getByRole("button", {
-      name: t("account.linkAria", { provider: en.account.providers.github }),
+      name: t("account.linkAria", { provider: google }),
       exact: true,
     }),
   ).toBeVisible();
-  // Google is the last method left: no UNLINK, so the account keeps a way in.
-  await expect(unlink("google")).toBeHidden();
+  // Email is the last method left: no UNLINK, so the account keeps a way in.
+  await expect(unlink(email)).toBeHidden();
   await expect
     .poll(() =>
       testDb.$count(schema.account, eq(schema.account.userId, signedIn.id)),

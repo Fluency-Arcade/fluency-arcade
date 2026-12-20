@@ -10,25 +10,24 @@ import { canUnlink, linkedMethods, shownProviders } from "./providers.ts";
 
 describe("linkedMethods", () => {
   it("keeps the offered providers, in the sign-in panel's order", () => {
-    assert.deepEqual(linkedMethods(["discord", "google"]), [
+    assert.deepEqual(linkedMethods(["apple", "google"]), ["google", "apple"]);
+  });
+
+  it("drops ids that aren't offered providers, like the retired GitHub and Discord", () => {
+    assert.deepEqual(linkedMethods(["github", "discord", "google"]), [
       "google",
-      "discord",
     ]);
   });
 
-  it("drops ids that aren't offered providers", () => {
-    assert.deepEqual(linkedMethods(["github", "twitter"]), ["github"]);
-  });
-
   it("lists the email and password method after the providers", () => {
-    assert.deepEqual(linkedMethods(["credential", "github"]), [
-      "github",
+    assert.deepEqual(linkedMethods(["credential", "apple"]), [
+      "apple",
       "credential",
     ]);
   });
 
   it("lists a provider once, however many accounts it has", () => {
-    assert.deepEqual(linkedMethods(["github", "github"]), ["github"]);
+    assert.deepEqual(linkedMethods(["google", "google"]), ["google"]);
   });
 
   it("reads no accounts as no methods", () => {
@@ -38,11 +37,11 @@ describe("linkedMethods", () => {
 
 describe("canUnlink", () => {
   it("offers UNLINK on a linked method while another is linked", () => {
-    assert.equal(canUnlink(["google", "github"], "github"), true);
+    assert.equal(canUnlink(["google", "apple"], "apple"), true);
   });
 
   it("never offers UNLINK on the only linked method", () => {
-    assert.equal(canUnlink(["discord"], "discord"), false);
+    assert.equal(canUnlink(["google"], "google"), false);
   });
 
   it("counts the email and password method as a way in", () => {
@@ -51,29 +50,20 @@ describe("canUnlink", () => {
   });
 
   it("offers no UNLINK on a method that isn't linked", () => {
-    assert.equal(canUnlink(["google", "github"], "discord"), false);
+    assert.equal(canUnlink(["google", "credential"], "apple"), false);
   });
 });
 
 describe("shownProviders", () => {
   it("shows Apple last once it is set up on the server", () => {
-    assert.deepEqual(shownProviders(["apple", "google"]), [
-      "google",
-      "github",
-      "discord",
-      "apple",
-    ]);
+    assert.deepEqual(shownProviders(["apple", "google"]), ["google", "apple"]);
   });
 
   it("leaves Apple out when it isn't set up, so no button fails", () => {
-    assert.deepEqual(shownProviders(["google", "github", "discord"]), [
-      "google",
-      "github",
-      "discord",
-    ]);
+    assert.deepEqual(shownProviders(["google"]), ["google"]);
   });
 
-  it("keeps the other providers whether or not they are set up", () => {
-    assert.deepEqual(shownProviders([]), ["google", "github", "discord"]);
+  it("shows Google even when no provider is set up", () => {
+    assert.deepEqual(shownProviders([]), ["google"]);
   });
 });

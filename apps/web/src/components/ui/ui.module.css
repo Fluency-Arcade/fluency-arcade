@@ -159,13 +159,9 @@
     background: var(--muted);
   }
 
-  /* Never wider than its place: a long value (a grammar point's name,
-     #1005) is cut with an ellipsis rather than pushing out of its row. */
   .selectBox {
-    min-width: 0;
     min-height: 44px;
     padding: 0 calc(40px * var(--s)) 0 calc(12px * var(--s));
-    text-overflow: ellipsis;
     font: inherit;
     font-size: calc(14px * var(--s));
     font-weight: 700;
