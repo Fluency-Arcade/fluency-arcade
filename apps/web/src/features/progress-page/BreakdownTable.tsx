@@ -143,7 +143,10 @@ export async function BreakdownTable({
   );
 
   return (
-    <section aria-labelledby="breakdown-name" className={b.table}>
+    <section
+      aria-labelledby="breakdown-name"
+      className={by === "topic" ? `${b.table} ${b.byTopic}` : b.table}
+    >
       <div className={b.top}>
         <h2 id="breakdown-name" className={p.name}>
           {t("progressPage.breakdown.name")}

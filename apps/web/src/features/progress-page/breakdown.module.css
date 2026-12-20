@@ -424,6 +424,13 @@
   }
 }
 
+/* A topic row's SOLID (`31 OF 44 · 70%`) needs a wider column than a count to stay on one line. */
+@media (768px <= width < 1200px) {
+  .byTopic {
+    --cols: minmax(0, 1fr) 124px 84px 92px 104px 28px;
+  }
+}
+
 @media (width >= 1200px) {
   .table {
     --cols: minmax(0, 1fr) 140px 140px 150px 160px 32px;
