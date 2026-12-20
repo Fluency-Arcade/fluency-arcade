@@ -170,7 +170,7 @@ export function progressSeries(
 ): ProgressSeries {
   const counted = rows
     .filter((r) => r.promptKind !== "typing" && r.at <= now)
-    .toSorted((a, b) => a.at.getTime() - b.at.getTime());
+    .sort((a, b) => a.at.getTime() - b.at.getTime());
   const first = counted.at(0)?.at.getTime();
 
   if (first === undefined) {

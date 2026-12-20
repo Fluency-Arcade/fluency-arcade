@@ -6,6 +6,7 @@ import {
   hasScriptLesson,
   loadPack,
 } from "@fluency-arcade/core/packs/index";
+import { useTranslations } from "next-intl";
 import { use } from "react";
 
 import { packVars } from "../../components/packVars";
@@ -15,6 +16,7 @@ import { LevelBar } from "./LevelBar";
 import { QuickStep } from "./QuickStep";
 import { ResultStep } from "./ResultStep";
 import { ScriptStep } from "./ScriptStep";
+import { TopicCheck } from "./TopicCheck";
 import { useLevelCheck } from "./useLevelCheck";
 import { WhereStep } from "./WhereStep";
 
@@ -28,7 +30,7 @@ export type LevelPlace = "first" | "retake";
 /**
  * The level check (#769, boards Lv59BDesk and Lv59BPhone): CAN YOU READ …?
  * on a pack not written in latin letters (#790), WHERE ARE YOU?, the word
- * bands, the quick check and the result, which sets this browser's difficulty and starts the game over nudges. SKIP or the end
+ * bands, the quick check and the result, which sets this browser's difficulty and starts the game over nudges, then TOPICS YOU KNOW? on a pack that offers topics (#996). SKIP or the end
  * set its cookie and open the hub, or the ARCADE page after a retake.
  * Suspends until the pack's words have loaded; `madeUp` is the pack's
  * made-up words, read on the server.
@@ -43,13 +45,13 @@ export function LevelCheck({
   place: LevelPlace;
 }) {
   // One promise per pack (`loadPack` shares it), so `use` waits once.
+  const t = useTranslations();
+
   const pack = use(loadPack(packId));
   const script = askedScript(pack);
-  const { state, dispatch, leaving, finish, begin, readScript } = useLevelCheck(
-    { pack, madeUp },
-    place,
-    hasScriptLesson(packId),
-  );
+  const deck = { pack, madeUp };
+  const { state, dispatch, leaving, finish, start, leave, begin, readScript } =
+    useLevelCheck(deck, place, hasScriptLesson(packId));
 
   return (
     <PortalRoot
@@ -79,7 +81,10 @@ export function LevelCheck({
             <BandStep
               key={state.band}
               pack={pack}
-              state={state}
+              name={t(`levelCheck.bands.${state.band}`)}
+              wordsLabel={t("levelCheck.bandWords", { n: state.band })}
+              tiles={state.tiles}
+              tapped={state.tapped}
               onToggle={(id) => dispatch({ type: "toggle", id })}
               onNext={() => dispatch({ type: "next" })}
             />
@@ -92,7 +97,15 @@ export function LevelCheck({
             />
           )}
           {state.step === "result" && (
-            <ResultStep state={state} busy={leaving} onStart={finish} />
+            <ResultStep state={state} busy={leaving} onStart={start} />
+          )}
+          {state.step === "topics" && (
+            <TopicCheck
+              deck={deck}
+              difficulty={state.difficulty}
+              busy={leaving}
+              onLeave={leave}
+            />
           )}
         </main>
       </div>

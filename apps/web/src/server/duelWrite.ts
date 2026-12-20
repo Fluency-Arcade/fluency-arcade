@@ -12,7 +12,10 @@ import {
   isStoryGameId,
   type StoryGameId,
 } from "@fluency-arcade/core/features/story/storyRecord";
-import { ratingFits } from "@fluency-arcade/core/features/study/flashcards";
+import {
+  answerFits,
+  ratingFits,
+} from "@fluency-arcade/core/features/study/flashcards";
 import { RATINGS } from "@fluency-arcade/core/game/fsrs/cardOf";
 import {
   isKindOf,
@@ -151,10 +154,9 @@ function isValidRound(
   );
 }
 
-/** Whether the round falls inside the duel, and has an answer and its time exactly when it didn't time out. */
+/** Whether the round falls inside the duel, and has an answer and its time exactly when it didn't time out (`answerFits`). */
 const isTimed = (d: DuelRecord, r: RoundRecord): boolean =>
-  r.atMs <= d.durationMs &&
-  (r.outcome === "timeout") === (r.given === null && r.answerMs === null);
+  r.atMs <= d.durationMs && answerFits(d.minigameId, r);
 
 /** A story game (#594): mode `story`, a story id and a scene together, with no direction or day, and rounds its scene could have dealt. */
 async function isStoryDuel(

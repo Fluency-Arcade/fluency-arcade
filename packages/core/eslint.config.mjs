@@ -64,6 +64,13 @@ const HERMES_MISSING = [
       : `Core also runs in the mobile app on Hermes, which has no Intl.${property}: write it without, or keep it in the web app.`,
 }));
 
+/** Hermes has no `Array.prototype.toSorted` either; tests and scripts run in Node and may use it. */
+const NO_TO_SORTED = {
+  property: "toSorted",
+  message:
+    "Core also runs in the mobile app on Hermes, which has no Array.prototype.toSorted: sort a copy ([...list].sort) or an array the chain just made.",
+};
+
 const NODE_GLOBALS = [
   "process",
   "Buffer",
@@ -104,6 +111,7 @@ export default defineConfig([
         },
       ],
       "no-restricted-globals": ["error", ...DOM_GLOBALS, ...NODE_GLOBALS],
+      "no-restricted-properties": ["error", ...HERMES_MISSING, NO_TO_SORTED],
     },
   },
   ...last,

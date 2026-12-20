@@ -43,6 +43,7 @@ import type {
 import zhEnFeedback from "./zh-en/feedback.json" with { type: "json" };
 import zhEnMatching from "./zh-en/matching.json" with { type: "json" };
 import zhEnMeta from "./zh-en/meta.json" with { type: "json" };
+import { spellNumber as spellChinese } from "./zh-en/numberWords.ts";
 
 /**
  * Pack registry: game code reads pack content only through here. To add a
@@ -138,6 +139,7 @@ const PACKS: Record<string, PackEntry> = {
     loadContent: async () => (await import("./zh-en/content.ts")).content,
     loadScenes: async () => (await import("./zh-en/story.ts")).story.scenes,
     loadMadeUp: async () => (await import("./zh-en/madeUp.ts")).madeUp,
+    spellNumber: spellChinese,
   },
   "en-ko": {
     // English is the only base language for now (ADR 0023).

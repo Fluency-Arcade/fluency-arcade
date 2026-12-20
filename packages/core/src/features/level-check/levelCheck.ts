@@ -4,13 +4,18 @@
  * few, and the level found sets the difficulty. Plain functions, loadable by
  * `node --test`.
  */
-import { DIFFICULTIES, LEVEL_CHECK } from "../../config/game.ts";
+import { LEVEL_CHECK } from "../../config/game.ts";
 import { isRightAnswer } from "../../game/answer.ts";
 import { choiceRound } from "../../game/minigames/multiple-choice/multipleChoiceRounds.ts";
 import type { Difficulty, Round } from "../../game/types.ts";
 import { seededRandom, seededShuffle, shuffle } from "../../lib/random.ts";
 import { askableWords } from "../../packs/index.ts";
-import type { LanguagePack, PackShell, Script } from "../../packs/types.ts";
+import type {
+  LanguagePack,
+  PackShell,
+  Script,
+  WordItem,
+} from "../../packs/types.ts";
 
 /** A band of the check: the pack's tier of the same number (ADR 0009). */
 export type Band = 1 | 2 | 3;
@@ -143,16 +148,16 @@ export interface Tile {
 }
 
 /**
- * A band's tiles, by `seed`: `realTiles` of the tier's words (no two with
- * the same text) and `madeUpTiles` made-up words, shuffled together.
+ * Tiles from `words`, by `random`: the first `realTiles` of them (no two
+ * with the same text) and `madeUpTiles` made-up words, shuffled together. A level
+ * band and a topic band (#996) both deal this way.
  */
-export function dealBand(deck: LevelDeck, band: Band, seed: string): Tile[] {
-  const random = seededRandom(`${seed}:${String(band)}`);
+export function dealTiles(
+  deck: LevelDeck,
+  words: readonly WordItem[],
+  random: () => number,
+): Tile[] {
   const real: Tile[] = [];
-  const words = shuffle(
-    askableWords(deck.pack).filter((w) => w.tier === band),
-    random,
-  );
 
   for (const w of words) {
     if (real.length === LEVEL_CHECK.realTiles) {
@@ -171,7 +176,15 @@ export function dealBand(deck: LevelDeck, band: Band, seed: string): Tile[] {
   return shuffle([...real, ...madeUp], random);
 }
 
-/** The check's steps: CAN YOU READ …? on a pack `askedScript` names, then WHERE ARE YOU?, the bands, the quick check and the result. */
+/** A band's tiles, by `seed`: `dealTiles` from the tier's words, shuffled. */
+export function dealBand(deck: LevelDeck, band: Band, seed: string): Tile[] {
+  const random = seededRandom(`${seed}:${String(band)}`);
+  const words = askableWords(deck.pack).filter((w) => w.tier === band);
+
+  return dealTiles(deck, shuffle(words, random), random);
+}
+
+/** The check's steps: CAN YOU READ …? on a pack `askedScript` names, then WHERE ARE YOU?, the bands, the quick check, the result and TOPICS YOU KNOW?. */
 export type LevelCheckState =
   | { step: "script" }
   | { step: "where" }
@@ -200,7 +213,9 @@ export type LevelCheckState =
       level: number;
       /** Null when no band passed, so there was no quick check. */
       quick: { right: number; of: number } | null;
-    };
+    }
+  /** TOPICS YOU KNOW? and its topic bands (`topicCheck.ts`), after START PLAYING set `difficulty`. */
+  | { step: "topics"; difficulty: Difficulty };
 
 export type LevelCheckAction =
   /** CONTINUE on CAN YOU READ …? with YES. */
@@ -209,15 +224,23 @@ export type LevelCheckAction =
   | { type: "begin"; band: Band; seed: string }
   | { type: "toggle"; id: string }
   | { type: "next" }
-  | { type: "answer"; option: string };
+  | { type: "answer"; option: string }
+  /** START PLAYING on the result, on a pack that offers topics. */
+  | { type: "topics" };
 
 /** The check's first step: CAN YOU READ …? on a pack `askedScript` names, else WHERE ARE YOU?. */
 export function firstStep(pack: PackShell): LevelCheckState {
   return askedScript(pack) ? { step: "script" } : { step: "where" };
 }
 
-/** Each step's number in STEP n OF 3; the result has none. */
-const STEP_NUMBER = { where: 1, band: 2, quick: 3, result: null } as const;
+/** Each step's number in STEP n OF 3; the result and TOPICS YOU KNOW? have none. */
+const STEP_NUMBER = {
+  where: 1,
+  band: 2,
+  quick: 3,
+  result: null,
+  topics: null,
+} as const;
 
 /** How many numbered steps the check has: one more when the script is asked. */
 export const stepCount = (scriptAsked: boolean): number =>
@@ -238,12 +261,16 @@ export function stepNumber(
 }
 
 /**
- * The quick check's rounds: up to `checkWords` of the real words tapped in
- * the highest band passed, each asked as Multiple choice asks a word towards
- * the base language, its wrong meanings from the nearest tiers.
+ * A quick check's rounds: up to `checkWords` of the words `ids` names, each
+ * asked as Multiple choice asks a word towards the base language, its wrong
+ * meanings from the nearest tiers.
  */
-function quickRounds(deck: LevelDeck, best: BandResult, seed: string): Round[] {
-  return seededShuffle(best.known, `${seed}:check`)
+export function quickRounds(
+  deck: LevelDeck,
+  ids: readonly string[],
+  seed: string,
+): Round[] {
+  return seededShuffle(ids, `${seed}:check`)
     .slice(0, LEVEL_CHECK.checkWords)
     .flatMap((id) => {
       const word = deck.pack.words.find((w) => w.id === id);
@@ -262,15 +289,17 @@ function quickRounds(deck: LevelDeck, best: BandResult, seed: string): Round[] {
     });
 }
 
-/** The band just checked, from the tiles tapped. */
-function bandResult(state: Extract<LevelCheckState, { step: "band" }>) {
-  const tapped = state.tiles.filter((t) => state.tapped.includes(t.id));
+/** A band as tapped: the real words tapped, of how many real tiles, and whether its score passed. */
+export function tapResult(
+  tiles: readonly Tile[],
+  tappedIds: readonly string[],
+) {
+  const tapped = tiles.filter((t) => tappedIds.includes(t.id));
   const known = tapped.filter((t) => t.real).map((t) => t.id);
 
   return {
-    band: state.band,
     known,
-    real: state.tiles.filter((t) => t.real).length,
+    real: tiles.filter((t) => t.real).length,
     passed:
       bandScore(known.length, tapped.length - known.length) >=
       LEVEL_CHECK.passScore,
@@ -295,7 +324,7 @@ function afterBands(
   return {
     step: "quick",
     checked,
-    rounds: quickRounds(deck, best, seed),
+    rounds: quickRounds(deck, best.known, seed),
     answered: 0,
     misses: 0,
   };
@@ -337,7 +366,10 @@ export function levelCheck(
         return state;
       }
 
-      const checked = [...state.checked, bandResult(state)];
+      const checked = [
+        ...state.checked,
+        { band: state.band, ...tapResult(state.tiles, state.tapped) },
+      ];
       const band = nextBand(state.start, checked);
 
       return band
@@ -371,39 +403,10 @@ export function levelCheck(
             quick: { right: answered - misses, of: answered },
           };
     }
+
+    case "topics":
+      return state.step === "result"
+        ? { step: "topics", difficulty: difficultyForLevel(state.level) }
+        : state;
   }
-}
-
-/** A game over's offer to move the difficulty: up after a game that was too easy, down after a tough one. */
-export interface LevelNudge {
-  move: "up" | "down";
-  to: Difficulty;
-}
-
-/**
- * The nudge a solo game over shows in the games after a check: with at
- * least `nudgeMinRounds` rounds, up at `nudgeUpShare` right or more, down at
- * `nudgeDownShare` or less, never past EASY or HARD; null otherwise.
- */
-export function levelNudge(
-  rounds: number,
-  right: number,
-  difficulty: Difficulty,
-): LevelNudge | null {
-  const at = DIFFICULTIES.indexOf(difficulty);
-
-  if (rounds < LEVEL_CHECK.nudgeMinRounds) {
-    return null;
-  }
-
-  const share = right / rounds;
-  const up = share >= LEVEL_CHECK.nudgeUpShare && DIFFICULTIES.at(at + 1);
-  const down =
-    share <= LEVEL_CHECK.nudgeDownShare && at > 0 && DIFFICULTIES.at(at - 1);
-
-  if (up) {
-    return { move: "up", to: up };
-  }
-
-  return down ? { move: "down", to: down } : null;
 }

@@ -71,7 +71,7 @@ export function dueCards(rows: readonly AnswerRow[], now: Date): DueCard[] {
       return { itemId, promptKind, ...card };
     })
     .filter(isDue)
-    .toSorted(atRiskFirst)
+    .sort(atRiskFirst)
     .map(({ itemId, promptKind, recall }) => ({ itemId, promptKind, recall }));
 }
 

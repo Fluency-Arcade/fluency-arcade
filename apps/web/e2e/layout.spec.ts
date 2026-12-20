@@ -286,6 +286,15 @@ const WRITTEN = [
     // 四月十日
     short: [0.3],
   },
+  {
+    language: "Chinese",
+    pack: "zh-en",
+    voice: "zh-CN",
+    // 晚上十一点五十九分 (#991)
+    longest: { picks: [0.1, 59.5 / 60, 23.5 / 24], kind: "time" },
+    // 四月十日
+    short: [0.3],
+  },
 ] as const;
 
 for (const written of WRITTEN) {
@@ -347,7 +356,7 @@ for (const written of WRITTEN) {
   });
 }
 
-test.describe("Ticket office heard only, in Chinese", () => {
+test.describe("Ticket office written, in Chinese", () => {
   test.beforeEach(async ({ context }) => {
     await context.addCookies([
       { name: PACK_COOKIE, value: "zh-en", domain: "localhost", path: "/" },
@@ -355,7 +364,7 @@ test.describe("Ticket office heard only, in Chinese", () => {
     await context.addInitScript(fakeSpeech, "zh-CN");
   });
 
-  test("keeps what they said in the bubble over the traveller once the round is over", async ({
+  test("keeps the written prompt in the bubble over the traveller once the round is over", async ({
     page,
   }) => {
     await page.goto("/play?game=numbers");
@@ -826,6 +835,10 @@ signedIn(
     });
 
     await expect(nav.getByRole("link")).toHaveCount(4);
+    // The skeleton has the same switch, so measure only once the loaded table has replaced it.
+    await expect(
+      page.locator("[inert] section[aria-labelledby=breakdown-name]"),
+    ).toHaveCount(0);
 
     for (const width of [390, 600, 768, 1280]) {
       await page.setViewportSize({ width, height: 900 });
