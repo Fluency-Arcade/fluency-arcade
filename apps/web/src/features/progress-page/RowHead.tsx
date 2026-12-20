@@ -9,6 +9,8 @@ import {
 } from "@fluency-arcade/core/features/progress-page/chartScale";
 import { getTranslations } from "next-intl/server";
 
+import { chevron } from "../wordbook/WordbookIcons";
+
 import b from "./breakdown.module.css";
 import p from "./progress.module.css";
 
@@ -80,6 +82,40 @@ async function SolidCell({
   );
 }
 
+/**
+ * A figure cell while loading: the loaded cell's own label and figure line,
+ * the value a flat block in the value's type and the change (or share too
+ * slow) beside it unseen, so the row is as tall as the loaded one at every
+ * width.
+ */
+async function CellSkeleton({ cell }: { cell: "solid" | "right" | "speed" }) {
+  const t = await getTranslations();
+  const label = {
+    solid: t("progressPage.breakdown.solidHead"),
+    right: t("progressPage.breakdown.rightLabel"),
+    speed: t("progressPage.speed.name"),
+  }[cell];
+  const speed = cell === "speed";
+
+  return (
+    <span className={b[cell]}>
+      <span className={b.cellLabel}>{label}</span>
+      <span className={b.figure}>
+        <span
+          className={`${b.value} ${p.block} ${speed ? b.speedBlock : b.cellBlock}`}
+        >
+          &nbsp;
+        </span>
+        <span className={`${speed ? b.slow : b.noChange} ${b.unseen}`}>
+          {speed
+            ? t("progressPage.breakdown.slow", { n: 0 })
+            : t("progressPage.breakdown.noChange")}
+        </span>
+      </span>
+    </span>
+  );
+}
+
 /** The row's small chart: SOLID items at each point of the window, dashed in its first week. */
 function Spark({ row }: { row: BreakdownRow | null }) {
   if (!row?.series) {
@@ -140,9 +176,9 @@ export async function RowHead({
       <span className={row && !series ? b.nameUnplayed : b.name}>{name}</span>
       {!row && (
         <>
-          <span className={`${b.solid} ${p.block} ${b.cellBlock}`} />
-          <span className={`${b.right} ${p.block} ${b.cellBlock}`} />
-          <span className={`${b.speed} ${p.block} ${b.speedBlock}`} />
+          <CellSkeleton cell="solid" />
+          <CellSkeleton cell="right" />
+          <CellSkeleton cell="speed" />
         </>
       )}
       {row && !series && (
@@ -189,6 +225,8 @@ export async function RowHead({
         </>
       )}
       <Spark row={row} />
+      {/* The loaded row's chevron, so the name line is as tall. */}
+      {!row && chevron}
     </>
   );
 }

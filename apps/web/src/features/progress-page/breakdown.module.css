@@ -229,14 +229,18 @@
   white-space: nowrap;
 }
 
+/* A value while loading: a no-break space in the value's type gives it the value's line. */
 .cellBlock {
   width: 64px;
-  height: 36px;
 }
 
 .speedBlock {
-  width: 96px;
-  height: 21px;
+  width: 40px;
+}
+
+/* Takes the room of the change beside a value while loading, unseen. */
+.unseen {
+  visibility: hidden;
 }
 
 /* The small chart: on the name line on a phone. */
@@ -453,11 +457,6 @@
 
   .value {
     font-size: 19px;
-  }
-
-  .cellBlock,
-  .speedBlock {
-    height: 22px;
   }
 
   .charts {
