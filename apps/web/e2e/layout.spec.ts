@@ -857,8 +857,12 @@ signedIn(
   },
 );
 
-/** Four words played over two months, in the history fixture's pack (not this file's), which the page then shows. */
-async function seedPlayed(page: Page, userId: string) {
+/** Four words played on each of `days` ago, in the history fixture's pack (not this file's), which the page then shows. */
+async function seedPlayed(
+  page: Page,
+  userId: string,
+  days: readonly number[] = [60, 30, 10, 1],
+) {
   await page.context().addCookies([
     {
       name: PACK_COOKIE,
@@ -869,7 +873,7 @@ async function seedPlayed(page: Page, userId: string) {
   ]);
   await seedHistory(
     userId,
-    [60, 30, 10, 1].map((daysAgo) => ({
+    days.map((daysAgo) => ({
       daysAgo,
       rounds: WORDS.slice(0, 4).map((w) => right(w)),
     })),
@@ -997,17 +1001,34 @@ async function figureHeights(page: Page) {
   }, html);
 }
 
-// Round 73's rings and lanes (#1091): the figures and lanes don't move when they load, nor in a first week.
+/**
+ * The Progress page's layouts (#1091): a phone's, and inside the screen
+ * frame its narrow head, its one-line head, the lanes beside PACK COVERAGE
+ * and a tall tablet's capped frame.
+ */
+const PROGRESS_SIZES = [
+  [320, 700],
+  [360, 740],
+  [390, 844],
+  [700, 900],
+  [820, 1180],
+  [1000, 800],
+  [1024, 768],
+  [1024, 1366],
+  [1280, 800],
+] as const;
+
+// Round 73's rings and lanes (#1091): the head, figures and lanes don't move when they load, nor in a first week.
 signedIn(
-  "the Progress page's figures and lanes are as tall loading, loaded and in a first week, at every layout",
+  "the Progress page's head, figures and lanes are as tall loading, loaded and in a first week, at every layout",
   async ({ page, signedIn: player }) => {
     const sizes = async () => {
       await page.goto("/wordbook/progress");
       await expect(page.locator("main [inert]")).toHaveCount(0);
       const all = [];
 
-      for (const width of [390, 700, 1000, 1280]) {
-        await page.setViewportSize({ width, height: 900 });
+      for (const [width, height] of PROGRESS_SIZES) {
+        await page.setViewportSize({ width, height });
         all.push(await figureHeights(page));
         await page.locator("main [data-skeleton]").evaluate((el) => {
           el.remove();
@@ -1016,19 +1037,54 @@ signedIn(
 
       return all;
     };
-    const firstWeek = await sizes();
+    // Before a first round, in a first week with rounds, then played for months.
+    const none = await sizes();
 
-    for (const s of firstWeek) {
-      expect(s?.skeleton).toEqual(s?.loaded);
-    }
+    await seedPlayed(page, player.id, [2, 1]);
+    const firstWeek = await sizes();
 
     await seedPlayed(page, player.id);
     const played = await sizes();
 
-    played.forEach((s, i) => {
-      expect(s?.skeleton).toEqual(s?.loaded);
-      expect(s?.loaded).toEqual(firstWeek[i]?.loaded);
-    });
+    for (const state of [none, firstWeek, played]) {
+      state.forEach((s, i) => {
+        expect(s?.skeleton).toEqual(s?.loaded);
+        expect(s?.loaded).toEqual(played[i]?.loaded);
+      });
+    }
+  },
+);
+
+// From 1000px PACK COVERAGE's rings overlapped and ran past their card, worst in a tall tablet's capped frame (#1091).
+signedIn(
+  "the Progress page's cards keep their rings and figures inside them, at every layout",
+  async ({ page, signedIn: player }) => {
+    await seedPlayed(page, player.id);
+    await page.goto("/wordbook/progress");
+    await expect(page.locator("main [inert]")).toHaveCount(0);
+
+    for (const [width, height] of PROGRESS_SIZES) {
+      await page.setViewportSize({ width, height });
+      const outside = await page.evaluate(() =>
+        [...document.querySelectorAll("main section, main li")].flatMap(
+          (card) => {
+            const edge = card.getBoundingClientRect();
+
+            return [...card.querySelectorAll("*")]
+              .map((el) => el.getBoundingClientRect())
+              .filter(
+                (r) =>
+                  r.width > 1 &&
+                  (r.left < edge.left - 0.5 || r.right > edge.right + 0.5),
+              )
+              .map((r) => `${String(r.left)}–${String(r.right)}`);
+          },
+        ),
+      );
+
+      expect(outside).toEqual([]);
+      expect(await scrollsSideways(page)).toBe(false);
+    }
   },
 );
 
