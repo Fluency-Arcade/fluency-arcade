@@ -101,10 +101,14 @@
 }
 
 .name {
+  min-width: 0;
   font-size: 14px;
   font-weight: 700;
   line-height: 18px;
   letter-spacing: 2px;
+
+  /* A word longer than the card (a grammar point's form) breaks anywhere rather than leave it. */
+  overflow-wrap: anywhere;
 }
 
 .cardUnplayed .name {

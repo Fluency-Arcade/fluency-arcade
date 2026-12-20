@@ -12,6 +12,7 @@ import type { Topic } from "@fluency-arcade/core/packs/topics";
 import type { GrammarItem, PackShell } from "@fluency-arcade/core/packs/types";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { Fragment } from "react";
 
 import { LangSpan } from "@/components/LangSpan";
 
@@ -43,7 +44,20 @@ function grammarName(point: GrammarItem | undefined, pack: PackShell) {
     ? {
         name: (
           <>
-            <LangSpan t={langText(target, point.target)} />{" "}
+            {/* A line may break after each form's slash: `mon/ma/mes/…` is one long word. */}
+            <span lang={target.code} dir={target.dir}>
+              {point.target.split("/").map((form, i) => (
+                // Fixed while shown: the forms in their order.
+                <Fragment key={i}>
+                  {i > 0 && (
+                    <>
+                      /<wbr />
+                    </>
+                  )}
+                  {form}
+                </Fragment>
+              ))}
+            </span>{" "}
             <LangSpan t={langText(base, point.base.toUpperCase())} />
           </>
         ),
