@@ -149,6 +149,19 @@ test("WORDS and PHRASES each list their own kind, kept in the URL", async ({
   await expect(page).toHaveURL("/wordbook");
   await expectCount(page, "due", DUE_COUNT);
   await expect(group(page, "solid")).toBeVisible();
+
+  // PROGRESS still counts both kinds: LEARNING holds only words, so on PHRASES its count leads to WORDS.
+  await openWordbook(page, "/wordbook?kind=phrases");
+  await page
+    .getByRole("link", {
+      name: t("wordbook.progress.countAria", {
+        n: 1,
+        label: en.wordbook.labels.learning.toLowerCase(),
+      }),
+    })
+    .click();
+  await expect(page).toHaveURL("/wordbook#group-learning");
+  await expect(group(page, "learning")).toBeInViewport();
 });
 
 test("PHRASES is disabled while a topic is set, the list on WORDS", async ({

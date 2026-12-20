@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import type { Item } from "../../packs/types.ts";
-import { cutToKind, kindList, kindOfItem } from "./bookKinds.ts";
+import { countTarget, cutToKind, kindList, kindOfItem } from "./bookKinds.ts";
 import { byLabel } from "./itemLabel.ts";
 
 const entry = (itemId: string) => ({ itemId });
@@ -89,5 +89,16 @@ describe("kindList", () => {
     assert.deepEqual(ids(list.groups.learning), ["p2", "p3"]);
     assert.deepEqual(list.counts, { due: 1, learning: 2, new: 0, solid: 0 });
     assert.equal(list.whole, true);
+  });
+});
+
+describe("countTarget", () => {
+  it("leads to the group on screen", () => {
+    assert.equal(countTarget({ total: 3, matched: null }), "here");
+    assert.equal(countTarget({ total: 3, matched: 1 }), "here");
+  });
+
+  it("leads to the other kind's list when the chosen kind has none of the label", () => {
+    assert.equal(countTarget({ total: 0, matched: null }), "other");
   });
 });

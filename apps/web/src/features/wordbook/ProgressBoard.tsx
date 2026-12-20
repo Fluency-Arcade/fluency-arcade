@@ -13,23 +13,25 @@ import { ChevronIcon } from "../../components/icons/ChevronIcon";
 import { progressHref } from "../progress-page/progressUrl";
 import { LABEL_CLASS, LabelMeter } from "./GroupHead";
 import { ProgressCharts } from "./ProgressCharts";
-import { groupAnchor } from "./wordbookUrl";
 
 import b from "./boards.module.css";
 
 /**
  * PROGRESS (board Wb52Progress): one count per label in the list's order,
- * each a link to its group while it has items, over the SOLID ITEMS and RIGHT ANSWERS charts.
+ * each a link to its group (`countHref`) while it has items, over the SOLID ITEMS and RIGHT ANSWERS charts.
  * In the account's first week, a line takes the charts' place. ALL PROGRESS
  * under them opens the Progress page (board Pg53Entry). Under the DUE count,
  * how many items come due tomorrow (#603).
  */
 export function ProgressBoard({
   counts,
+  countHref,
   tomorrow,
   weeks,
 }: {
   counts: Record<Label, number>;
+  /** Where a label's count leads: its group, on this list or the other kind's. */
+  countHref: (label: Label) => string;
   /** Items coming due tomorrow, following the search and filters; null while they load. */
   tomorrow: number | null;
   weeks: WordbookBoards["weeks"];
@@ -56,6 +58,7 @@ export function ProgressBoard({
             key={label}
             label={label}
             n={counts[label]}
+            href={countHref(label)}
             tomorrow={tomorrow}
           />
         ))}
@@ -83,10 +86,12 @@ export function ProgressBoard({
 function LabelCount({
   label,
   n,
+  href,
   tomorrow,
 }: {
   label: Label;
   n: number;
+  href: string;
   tomorrow: number | null;
 }) {
   const t = useTranslations();
@@ -118,8 +123,8 @@ function LabelCount({
   }
 
   return (
-    <a
-      href={`#${groupAnchor(label)}`}
+    <Link
+      href={href}
       className={className}
       aria-label={
         label === "due" && tomorrow
@@ -128,6 +133,6 @@ function LabelCount({
       }
     >
       {inner}
-    </a>
+    </Link>
   );
 }

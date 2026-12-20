@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  countTarget,
   type KindBook,
   kindList,
   kindOfItem,
@@ -10,7 +11,10 @@ import {
   type DueForecast,
 } from "@fluency-arcade/core/features/wordbook/dueForecast";
 import { itemFacts } from "@fluency-arcade/core/features/wordbook/itemFacts";
-import { LABELS } from "@fluency-arcade/core/features/wordbook/itemLabel";
+import {
+  type Label,
+  LABELS,
+} from "@fluency-arcade/core/features/wordbook/itemLabel";
 import { shownGroups } from "@fluency-arcade/core/features/wordbook/shownGroups";
 import type {
   GroupedEntry,
@@ -29,6 +33,7 @@ import { Empty, LoadFailed, Message } from "./Messages";
 import { useBook } from "./useBook";
 import { useWordbookNav, type WordbookNav } from "./useWordbookNav";
 import { WordbookLink } from "./WordbookLink";
+import { groupAnchor } from "./wordbookUrl";
 
 import w from "./wordbook.module.css";
 
@@ -43,6 +48,9 @@ function forecastOf(
 ): DueForecast | null {
   return matches === "loading" ? null : bookForecast(book, matches);
 }
+
+/** A label's group on this page. */
+const anchorOf = (label: Label) => `#${groupAnchor(label)}`;
 
 /**
  * No words yet: the boards (FOCUS TODAY's PLAY among them) over the empty
@@ -60,6 +68,7 @@ function NoWords({
       {boards && (
         <Boards
           counts={book.counts}
+          countHref={anchorOf}
           forecast={forecastOf(book, null)}
           matches={null}
           boards={boards}
@@ -137,12 +146,18 @@ export function Book({
     isFiltering(filters) && !nav.listed
       ? "loading"
       : shownGroups(book, asked).matches;
+  // A label the chosen kind lacks is all the other kind's: its count leads there.
+  const countHref = (label: Label) =>
+    countTarget(groups[label]) === "here"
+      ? anchorOf(label)
+      : `${nav.kindHref(kind === "words" ? "phrases" : "words")}${anchorOf(label)}`;
 
   return (
     <>
       {boards && (
         <Boards
           counts={book.counts}
+          countHref={countHref}
           forecast={forecastOf(book, matches)}
           matches={matches === "loading" ? null : matches}
           boards={boards}
