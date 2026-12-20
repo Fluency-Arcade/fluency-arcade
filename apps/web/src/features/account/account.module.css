@@ -518,7 +518,9 @@
   color: #8a7fa6;
 }
 
-.languageIcon {
+/* SEND FEEDBACK has no icon: an empty slot as wide as LANGUAGE's lines its name up with the others'. */
+.languageIcon,
+.menuIconSlot {
   display: block;
   flex: none;
   width: calc(16.8px * var(--s));
@@ -537,11 +539,6 @@
 .menuRowName {
   flex: 1;
   text-align: start;
-}
-
-/* SEND FEEDBACK has no icon: its name starts where the others' do, after a 16.8px icon and the gap. */
-.menuRowNoIcon {
-  padding-inline-start: calc(24px + 16.8px * var(--s));
 }
 
 /* SOUND's speaker: ink, with its waves in the darker teal that reads on the white row (board R54Kit). */
@@ -622,12 +619,9 @@
     font-size: 14px;
   }
 
-  .menuRowNoIcon {
-    padding-inline-start: 45px;
-  }
-
   .menuRow .wordbookIcon,
-  .languageIcon {
+  .languageIcon,
+  .menuIconSlot {
     width: 21px;
   }
 

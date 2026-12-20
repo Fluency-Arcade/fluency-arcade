@@ -146,9 +146,10 @@ export function FeedbackRow({ onClose }: { onClose: () => void }) {
 
   return (
     <MenuItem
-      className={`${a.menuRow} ${a.menuRowNoIcon}`}
+      className={a.menuRow}
       onSelect={() => void openFeedback(feedback, onClose)}
     >
+      <span className={a.menuIconSlot} aria-hidden="true" />
       <span className={a.menuRowName}>{t("account.menu.feedback")}</span>
       <span aria-hidden="true">&gt;</span>
     </MenuItem>
