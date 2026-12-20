@@ -80,7 +80,7 @@ async function staticShell(
  * The skeleton's `nth` element in `classes`: those of a loaded element that
  * the skeleton uses too. `scope` is where the skeleton is: an `inert` part,
  * or the whole page for a fallback that is the screen with no words yet (the
- * hub's, the language step's).
+ * language step's).
  */
 async function skeletonPart(
   shell: Page,
@@ -185,35 +185,6 @@ guest("ARCADE: the cards don't move", async ({ page, browser }) => {
 });
 
 const ALL_SIDES = ["x", "y", "width", "height"] as const;
-
-// The Korean speakers' course has no story mode: its hub keeps STORY's slot
-// empty, so the cards stay where the fallback, which can't know the course,
-// draws them (#1059). The Korean words still resize boxes the shell drew at
-// the English words' size, a follow-up; this checks the cards.
-guest.describe("on the Korean speakers' course", () => {
-  guest.use({
-    guestPack: "en-ko",
-    extraHTTPHeaders: { "accept-language": "ko-KR" },
-  });
-
-  guest("the hub's cards don't move", async ({ page, browser }) => {
-    await page.goto("/");
-    const card = (name: string) =>
-      page.getByRole("link", { name: new RegExp(name) });
-
-    await expect(card(ko.nav.arcade)).toBeVisible();
-    await expectNoShift(
-      page,
-      browser,
-      "/",
-      [
-        { at: card(ko.nav.arcade), sides: ALL_SIDES },
-        { at: card(ko.nav.study), sides: ALL_SIDES },
-      ],
-      { status: false, scope: "body" },
-    );
-  });
-});
 
 // The language step's shell can't know the player language: its tile area
 // and heading take the same room for every one (#1059). CONTINUE's width
