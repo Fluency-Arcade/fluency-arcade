@@ -60,7 +60,7 @@ export function WordbiesScene({
         key={banded ? `wave-${state.wave}` : `hurt-${state.hurtKey}`}
         pose={banded ? "right" : state.hurtKey > 0 ? "miss" : "idle"}
         reactMs={RULES.hitPauseMs}
-        still={reduceMotion || paused}
+        still={paused}
         style={styles.stik}
       />
       {scene && (

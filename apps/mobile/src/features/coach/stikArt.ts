@@ -8,8 +8,8 @@ import type { TapPose } from "@fluency-arcade/core/features/coach/stikTap";
 
 import { ART } from "../../lib/pixelSteps.ts";
 
-/** The poses the app draws: idling, and every reaction a tap can play. */
-export type StikPose = "idle" | TapPose;
+/** The poses the app draws: idling, waiting for the coach's tip, and every reaction a tap can play. */
+export type StikPose = "idle" | "wait" | TapPose;
 
 /** A cell of the sheet: its column and row. */
 type Cell = readonly [column: number, row: number];
@@ -31,6 +31,8 @@ const row = (r: number, frames: number): Cell[] =>
 /** The sheet has a row for idle, right and miss; the coach's poses are made from their frames (design round 33). */
 export const STIK_ART: Record<StikPose, PoseArt> = {
   idle: { cells: row(0, 6), ms: 1140 },
+  // Idling while he looks one way, then the other (`LOOK`).
+  wait: { cells: row(0, 6), ms: 1140 },
   right: { cells: row(1, 8), once: true },
   miss: { cells: row(2, 8), once: true },
   wave: {
@@ -82,6 +84,9 @@ export const HOP = {
   ms: 1120,
   y: [0, 0, 0, -6, -6, -6, 0, 0, 0, 0],
 } as const;
+
+/** Wait's look around (the web's `stikLook`): facing right for the first half of each 3600 ms, then left. */
+export const LOOK = { ms: 3600, scaleX: [1, -1] } as const;
 
 /** Dizzy's wobble about his feet, in degrees, and its loop. */
 export const WOBBLE = { ms: 1400, deg: [-3, 3] } as const;
