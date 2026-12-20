@@ -112,21 +112,24 @@ export function AccountRow() {
 /**
  * Opens Sentry's feedback form, removed again once it closes (Sentry's
  * own-button example). The menu item that opened it is gone by then, so
- * `onClose` puts focus back.
+ * closing it (CANCEL, Escape) puts focus back through `onClose`, unless the
+ * player has already moved it. A sent form closes 5s after its thanks
+ * message, when the player has moved on, so it leaves focus alone.
  */
 async function openFeedback(
   feedback: NonNullable<ReturnType<typeof Sentry.getFeedback>>,
   onClose: () => void,
 ) {
   const form = await feedback.createForm({
-    onFormClose: close,
-    onFormSubmitted: close,
-  });
+    onFormClose: () => {
+      form.removeFromDom();
 
-  function close() {
-    form.removeFromDom();
-    onClose();
-  }
+      if (document.activeElement === document.body) {
+        onClose();
+      }
+    },
+    onFormSubmitted: () => form.removeFromDom(),
+  });
 
   form.appendToDom();
   form.open();

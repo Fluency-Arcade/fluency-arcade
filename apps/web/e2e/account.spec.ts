@@ -131,8 +131,16 @@ test("SEND FEEDBACK opens Sentry's form, which closes back to the account chip a
 
   await again.getByRole("textbox").fill("The menu could use a dark mode.");
   await again.getByRole("button", { name: en.feedback.submit }).click();
-  await expect(page.getByText(en.feedback.success)).toBeVisible();
   await expect(again).toBeHidden();
+
+  // The player moves on while the thanks message shows; when it goes, focus stays.
+  const thanks = page.getByText(en.feedback.success);
+  const arcade = page.getByRole("link", { name: new RegExp(en.nav.arcade) });
+
+  await expect(thanks).toBeVisible();
+  await arcade.focus();
+  await expect(thanks).toBeHidden();
+  await expect(arcade).toBeFocused();
 });
 
 test("the account menu's shortcuts lead to the account page, where the username changes", async ({
