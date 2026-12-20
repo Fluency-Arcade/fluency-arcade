@@ -12,6 +12,9 @@ import { colors, fonts } from "@/theme/theme";
 import { boardStyles } from "./boardStyles";
 import { focusStyles } from "./focusStyles";
 
+/** The most the device's font size grows a row's text: as much as the five fixed-height rows hold. */
+const ROW_TEXT_MAX_SCALE = 1.2;
+
 /**
  * TROUBLE WORDS, as the web's: the items the account keeps missing, all
  * time, each with its target word, main meaning and how many it got right.
@@ -81,20 +84,25 @@ function TroubleRow({
         <LangText
           t={langText(target, item.target)}
           numberOfLines={1}
+          maxFontSizeMultiplier={ROW_TEXT_MAX_SCALE}
           style={styles.target}
         />
         <LangText
           t={langText(base, mainMeaning(item))}
           numberOfLines={1}
+          maxFontSizeMultiplier={ROW_TEXT_MAX_SCALE}
           style={styles.meaning}
         />
       </View>
       <View style={styles.stat}>
-        <Text style={styles.right}>
+        <Text maxFontSizeMultiplier={ROW_TEXT_MAX_SCALE} style={styles.right}>
           {t("wordbook.focus.troubleRight", { right, total })}
         </Text>
         {missedLast >= WORDBOOK.troubleMissedLast && (
-          <Text style={styles.missed}>
+          <Text
+            maxFontSizeMultiplier={ROW_TEXT_MAX_SCALE}
+            style={styles.missed}
+          >
             {t("wordbook.focus.troubleMissed", { n: missedLast })}
           </Text>
         )}
