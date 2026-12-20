@@ -8,6 +8,7 @@ import {
 } from "@fluency-arcade/core/features/sound/soundBank";
 
 import { soundOn, storeSoundOn } from "./soundSetting.ts";
+import { unlockSpeech } from "./speechUnlock.ts";
 
 /*
  * The sound effects synth (ADR 0016): the only module that touches Web Audio.
@@ -350,14 +351,14 @@ const player = createSoundPlayer({
 const GESTURES = ["pointerdown", "pointerup", "touchend", "keydown"] as const;
 let armed = false;
 
-async function unlockOnGesture() {
-  if (await player.unlock()) {
+async function unlockOnGesture(speechUnlocked: boolean) {
+  if ((await player.unlock()) && speechUnlocked) {
     disarmUnlock();
   }
 }
 
-function onGesture() {
-  void unlockOnGesture();
+function onGesture(event: Event) {
+  void unlockOnGesture(unlockSpeech(event.type));
 }
 
 function disarmUnlock() {
@@ -368,7 +369,7 @@ function disarmUnlock() {
   }
 }
 
-/** Listens for the gesture that unlocks audio, until it runs. */
+/** Listens for the gestures that unlock audio and speech, until both run. */
 function armUnlock() {
   if (armed) {
     return;
