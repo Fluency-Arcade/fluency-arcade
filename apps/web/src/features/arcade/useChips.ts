@@ -16,6 +16,7 @@ import {
 } from "@fluency-arcade/core/features/arcade/settingRow";
 import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
 import type { WordsFrom } from "@fluency-arcade/core/game/types";
+import { TOPICS } from "@fluency-arcade/core/packs/topics";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 
@@ -195,9 +196,10 @@ export function useAnswerInSetting(
 }
 
 /**
- * A word game's TOPIC (#593): ALL, then each topic the pack offers. None
- * (null) in a pack with no tags yet. With SENTENCES, which have no topics,
- * the row stays in place, greyed at ALL.
+ * A word game's TOPIC (#593): ALL, then each topic the pack offers for
+ * either text, those it doesn't for this one greyed (#1004). None (null) in
+ * a pack with no tags yet. With a text that has none, the row stays in
+ * place, greyed at ALL.
  */
 export function useTopicSetting(
   game: WordMixGame,
@@ -206,9 +208,15 @@ export function useTopicSetting(
 ): GameSetting | null {
   const t = useTranslations();
   const { offered, played, set } = useTopic(game, pack, text);
-  const values = ["all", ...offered] as const;
+  const values = [
+    "all",
+    ...TOPICS.filter(
+      (v) => offered.words.includes(v) || offered.sentences.includes(v),
+    ),
+  ] as const;
+  const open = offered[text];
 
-  if (offered.length === 0) {
+  if (values.length === 1) {
     return null;
   }
 
@@ -218,7 +226,7 @@ export function useTopicSetting(
     menu: true,
     ...settingRow({
       values,
-      open: text === "words" ? values : [],
+      open: open.length > 0 ? ["all", ...open] : [],
       value: played ?? "all",
       set,
       name: (v) => (v === "all" ? t("topics.all") : t(`topics.names.${v}`)),
