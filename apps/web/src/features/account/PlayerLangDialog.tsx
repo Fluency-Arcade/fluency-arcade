@@ -6,7 +6,7 @@ import {
   interfaceLangInfo,
 } from "@fluency-arcade/core/i18n/interfaceLangs";
 import { useTranslations } from "next-intl";
-import { useActionState, useState } from "react";
+import { type RefObject, useActionState, useState } from "react";
 
 import { changePlayerLang } from "@/features/account/server/playerLang";
 
@@ -25,9 +25,12 @@ import a from "./account.module.css";
 export function PlayerLangDialog({
   lang,
   onClose,
+  returnFocus,
 }: {
   lang: InterfaceLang;
   onClose: () => void;
+  /** The account chip: the menu item that opened the dialog is gone. */
+  returnFocus: RefObject<HTMLElement | null>;
 }) {
   const t = useTranslations();
 
@@ -54,6 +57,7 @@ export function PlayerLangDialog({
       closeLabel={t("title.close")}
       onClose={onClose}
       className={a.usernameDialog}
+      returnFocus={returnFocus}
     >
       <form className={a.usernameForm} action={save}>
         <ToggleGroup

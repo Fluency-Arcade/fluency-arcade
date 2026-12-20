@@ -72,6 +72,7 @@ export function AccountMenuButton({
         <PlayerLangDialog
           lang={lang}
           onClose={() => setPlayerLangOpen(false)}
+          returnFocus={chip}
         />
       )}
     </>
