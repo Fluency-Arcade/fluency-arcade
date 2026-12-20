@@ -119,7 +119,8 @@ const styles = StyleSheet.create({
   quiet: { borderColor: colors.line },
   // The icon before the label, on one line.
   withIcon: { flexDirection: "row", gap: 10 },
-  lines: { gap: 4 },
+  // Shrinks beside the icon, so a long detail wraps inside the button.
+  lines: { flexShrink: 1, gap: 4 },
   // Pressed in: the block moves onto its shadow.
   pressed: { transform: [{ translateX: 2 }, { translateY: 2 }] },
   disabled: { opacity: 0.55 },
