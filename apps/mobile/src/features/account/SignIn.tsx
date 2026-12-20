@@ -1,5 +1,4 @@
 import { type ProviderId } from "@fluency-arcade/core/features/account/providers";
-import { GoogleSigninButton } from "@react-native-google-signin/google-signin";
 import * as AppleAuthentication from "expo-apple-authentication";
 import { openBrowserAsync } from "expo-web-browser";
 import { type ReactNode, useState } from "react";
@@ -7,10 +6,10 @@ import { Platform, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { Screen } from "@/components/Screen";
-import { PixelButton } from "@/components/ui/PixelButton";
-import { BORDER, colors, fonts } from "@/theme/theme";
+import { colors, fonts } from "@/theme/theme";
 
 import { API_URL, authClient } from "./authClient";
+import { BRAND_BUTTON, BrandButton } from "./BrandButton";
 import { EmailSignIn } from "./EmailSignIn";
 import {
   GOOGLE_IOS_CLIENT_ID,
@@ -64,8 +63,9 @@ function Consent() {
 }
 
 /**
- * One provider's button: Apple's or Google's own where it signs in natively,
- * a pixel button that opens the browser sheet otherwise.
+ * One provider's button: Apple's own on iPhone, where it signs in natively,
+ * and otherwise one drawn in the brand's style (`BrandButton`), which signs in
+ * natively or opens the provider's page in the browser sheet.
  */
 function ProviderButton({
   provider,
@@ -78,40 +78,26 @@ function ProviderButton({
   disabled: boolean;
   onChoose: (signIn: () => Promise<boolean>) => void;
 }) {
-  const t = useTranslations();
-
   if (native && provider === "apple") {
     return (
       <AppleAuthentication.AppleAuthenticationButton
         buttonType={AppleAuthentication.AppleAuthenticationButtonType.SIGN_IN}
         buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.BLACK}
-        cornerRadius={0}
+        cornerRadius={BRAND_BUTTON.cornerRadius}
         style={styles.apple}
         onPress={() => onChoose(signInWithApple)}
       />
     );
   }
 
-  if (native && provider === "google") {
-    return (
-      <GoogleSigninButton
-        size={GoogleSigninButton.Size.Wide}
-        color="dark"
-        disabled={disabled}
-        style={styles.google}
-        onPress={() => onChoose(signInWithGoogle)}
-      />
-    );
-  }
-
+  // Apple's native sign-in returned above, so a native one here is Google's.
   return (
-    <PixelButton
-      label={t("account.continueWith", {
-        provider: t(`account.providers.${provider}`),
-      }).toUpperCase()}
+    <BrandButton
+      provider={provider}
       disabled={disabled}
-      onPress={() => onChoose(() => signInInBrowser(provider))}
-      labelStyle={styles.providerLabel}
+      onPress={() =>
+        onChoose(native ? signInWithGoogle : () => signInInBrowser(provider))
+      }
     />
   );
 }
@@ -124,11 +110,10 @@ function ProviderButton({
  * to the live server, which has Apple set up, and a dev build against a local
  * server without Apple's keys shows a button that fails (accepted on #660).
  * Apple on iPhone and Google (on iPhone once it has its iOS client id) sign
- * in through their own native sheets and
- * buttons, which their brand rules keep unaltered, so they are the screen's
- * only controls not in pixel style; Apple on Android, and Google on iPhone
+ * in through their own native sheets; Apple on Android, and Google on iPhone
  * without its client id, open the provider's page in the system browser
- * sheet. Once the session is in, the protected routes open the
+ * sheet. Their buttons, Apple black and Google blue at one size, follow the
+ * brands' rules, so they are the screen's only controls not in pixel style. Once the session is in, the protected routes open the
  * first screen.
  */
 export function SignIn() {
@@ -198,7 +183,7 @@ export function SignIn() {
 }
 
 const styles = StyleSheet.create({
-  // Room for the buttons' shadows.
+  // Room for the pixel buttons' shadows.
   panel: { gap: 18, paddingTop: 28, paddingRight: 8, paddingBottom: 24 },
   title: {
     fontFamily: fonts.pixelBold,
@@ -208,12 +193,7 @@ const styles = StyleSheet.create({
   },
   body: { fontFamily: fonts.words, fontSize: 17, color: colors.board },
   providers: { gap: 14 },
-  providerLabel: { fontSize: 18, letterSpacing: 1 },
-  // Each as wide as a pixel button's face inside its dark border, and as tall
-  // as the button (Apple asks for at least 30). Google's button has that
-  // inset of its own.
-  apple: { height: 48, marginHorizontal: BORDER },
-  google: { width: "100%", height: 48 },
+  apple: { height: BRAND_BUTTON.height },
   error: { fontFamily: fonts.words, fontSize: 16, color: colors.accent },
   or: { flexDirection: "row", alignItems: "center", gap: 12 },
   orLine: { flex: 1, height: 2, backgroundColor: colors.muted },
