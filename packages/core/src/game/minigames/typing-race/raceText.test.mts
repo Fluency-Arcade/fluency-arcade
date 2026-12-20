@@ -16,6 +16,7 @@ import {
   loadPack,
 } from "../../../packs/index.ts";
 import { GAP_MARKER } from "../../../packs/types.ts";
+import { offeredTopics, topicGaps } from "../shared/topicWords.ts";
 import { dealAhead, racePool, startRaceDraw, wordPiece } from "./raceText.ts";
 
 const packs = await Promise.all(listPacks().map((m) => loadPack(m.id)));
@@ -86,6 +87,27 @@ describe("the SENTENCES text", () => {
     for (const pack of sentencePacks) {
       for (const piece of racePool(pack, "sentences", "easy")) {
         assert.ok(itemTier(pack, piece.itemId) <= MAX_TIER.easy);
+      }
+    }
+  });
+
+  it("deals only a topic's sentences with one (#1004), at every difficulty", () => {
+    const ko = packs.find((p) => p.meta.id === "ko-en");
+
+    assert.ok(ko);
+    assert.ok(offeredTopics(ko, "sentences").length > 0);
+
+    for (const topic of offeredTopics(ko, "sentences")) {
+      const ids = new Set(topicGaps(ko, topic).map((g) => g.id));
+
+      for (const difficulty of ["easy", "normal", "hard"] as const) {
+        const pool = racePool(ko, "sentences", difficulty, undefined, topic);
+
+        assert.ok(pool.length > 0, topic);
+        assert.ok(
+          pool.every((piece) => ids.has(piece.promptId)),
+          topic,
+        );
       }
     }
   });

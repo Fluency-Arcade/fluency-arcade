@@ -2749,7 +2749,8 @@
     "kind": "word",
     "target": "la victime",
     "base": ["victim"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "décider.to-decide",
@@ -2945,7 +2946,8 @@
     "kind": "word",
     "target": "la lumière",
     "base": ["light (brightness)"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "le-pied.foot",
@@ -2960,7 +2962,8 @@
     "kind": "word",
     "target": "la montre",
     "base": ["watch (wristwatch)", "wristwatch"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["shopping"]
   },
   {
     "id": "le-soleil.sun",
@@ -3066,7 +3069,8 @@
     "kind": "word",
     "target": "le tueur",
     "base": ["killer", "murderer"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "le-flic.cop",
@@ -3081,7 +3085,8 @@
     "kind": "word",
     "target": "la lettre",
     "base": ["letter"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "la-forme.shape",
@@ -3177,14 +3182,16 @@
     "kind": "word",
     "target": "la boîte",
     "base": ["box"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "le-juge.judge",
     "kind": "word",
     "target": "le juge",
     "base": ["judge"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "juger.to-judge",
@@ -3275,7 +3282,8 @@
     "kind": "word",
     "target": "le mec",
     "base": ["guy (slang)", "dude", "bloke"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "le-genre.type",
@@ -3396,7 +3404,8 @@
     "kind": "word",
     "target": "le pote",
     "base": ["mate", "buddy", "pal", "friend (casual, a mate)"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "l'espèce.species",
@@ -3784,7 +3793,8 @@
     "kind": "word",
     "target": "la réunion",
     "base": ["meeting", "reunion"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "le-cheval.horse",
@@ -3942,7 +3952,8 @@
     "kind": "word",
     "target": "le héros",
     "base": ["hero"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "mentir.to-lie",
@@ -4083,14 +4094,16 @@
     "kind": "word",
     "target": "enceinte",
     "base": ["pregnant"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "le-témoin.witness",
     "kind": "word",
     "target": "le témoin",
     "base": ["witness"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "le-directeur.director",
@@ -4234,7 +4247,8 @@
     "kind": "word",
     "target": "le baiser",
     "base": ["kiss"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "occupé.busy",
@@ -4256,7 +4270,8 @@
     "kind": "word",
     "target": "la reine",
     "base": ["queen"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "l'église.church",
@@ -4417,7 +4432,8 @@
     "kind": "word",
     "target": "la planète",
     "base": ["planet"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "rapide.fast",
@@ -4447,7 +4463,8 @@
     "kind": "word",
     "target": "la machine",
     "base": ["machine"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "prouver.to-prove",
@@ -4665,7 +4682,8 @@
     "kind": "word",
     "target": "l'ennemi",
     "base": ["enemy", "foe"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "le-grand-père.grandfather",
@@ -4850,7 +4868,8 @@
     "kind": "word",
     "target": "le couteau",
     "base": ["knife"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "descendre.to-go-down",
@@ -4864,7 +4883,8 @@
     "kind": "word",
     "target": "le papier",
     "base": ["paper"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "remarquer.to-notice",
@@ -4961,7 +4981,8 @@
     "kind": "word",
     "target": "le prince",
     "base": ["prince"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "apporter.to-bring",
@@ -5218,7 +5239,8 @@
     "kind": "word",
     "target": "l'image",
     "base": ["picture", "image"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "l'étage.floor",
@@ -5286,7 +5308,8 @@
     "kind": "word",
     "target": "la bouteille",
     "base": ["bottle"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "le-gâteau.cake",
@@ -5613,7 +5636,8 @@
     "kind": "word",
     "target": "réparer",
     "base": ["to repair", "to fix", "to mend"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "partager.to-share",
@@ -5634,7 +5658,8 @@
     "kind": "word",
     "target": "embrasser",
     "base": ["to kiss", "to hug", "to embrace"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "nettoyer.to-clean",
@@ -5834,7 +5859,8 @@
     "target": "fatigué",
     "targetAlt": ["fatiguée"],
     "base": ["tired", "weary"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "heureusement.fortunately",
@@ -5856,7 +5882,8 @@
     "kind": "word",
     "target": "la pile",
     "base": ["battery", "pile", "stack"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "soigner.to-treat",
@@ -5966,7 +5993,8 @@
     "kind": "word",
     "target": "l'aube",
     "base": ["dawn", "daybreak"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "précis.precise",
@@ -6157,7 +6185,8 @@
     "kind": "word",
     "target": "la poussière",
     "base": ["dust"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "visiter.to-visit",
@@ -6202,7 +6231,8 @@
     "kind": "word",
     "target": "l'empereur",
     "base": ["emperor"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "le-printemps.spring",
@@ -6470,7 +6500,8 @@
     "kind": "word",
     "target": "le parfum",
     "base": ["perfume", "scent", "flavour", "flavor", "fragrance"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "fêter.to-celebrate",
@@ -6550,7 +6581,8 @@
     "kind": "word",
     "target": "le géant",
     "base": ["giant"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "le-territoire.territory",
@@ -6699,7 +6731,8 @@
     "kind": "word",
     "target": "le traître",
     "base": ["traitor"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "le-péché.sin",
@@ -6790,7 +6823,8 @@
     "kind": "word",
     "target": "l'échelle",
     "base": ["ladder", "scale"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "la-tribu.tribe",
@@ -7125,7 +7159,8 @@
     "kind": "word",
     "target": "le tatouage",
     "base": ["tattoo"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "l'écrivain.writer",
@@ -7245,7 +7280,8 @@
     "kind": "word",
     "target": "la roue",
     "base": ["wheel"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "la-feuille.leaf",
@@ -7394,7 +7430,8 @@
     "kind": "word",
     "target": "vomir",
     "base": ["to vomit", "to throw up", "to be sick"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "déménager.to-move-house",
@@ -7417,7 +7454,8 @@
     "kind": "word",
     "target": "mordre",
     "base": ["to bite"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "allumer.to-turn-on",
@@ -7911,7 +7949,8 @@
     "kind": "word",
     "target": "le parapluie",
     "base": ["umbrella"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "le-voisin.neighbour",

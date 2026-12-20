@@ -18,6 +18,14 @@ import { GAP_MARKER } from "./types.ts";
 
 const text = z.string().trim().min(1);
 
+/** One or two shared topic ids, none twice (#593, ADR 0035); an entry that fits none has none. */
+const topics = z
+  .array(z.enum(TOPICS))
+  .min(1)
+  .max(2)
+  .refine((t) => new Set(t).size === t.length, "a topic is listed twice")
+  .optional();
+
 /** Stable id: no spaces, unique within the pack, never reused. */
 const entryId = z.string().regex(/^\S+$/, "ids may not contain spaces");
 
@@ -60,12 +68,7 @@ export const wordItemSchema = z.strictObject({
   /** A word worth knowing day to day (receipt, cash, toilet): the daily challenge asks two of them each day. */
   everyday: z.literal(true).optional(),
   /** The one or two topics the word clearly fits (#593, ADR 0035); a word that fits none has no topics and plays only under ALL. */
-  topics: z
-    .array(z.enum(TOPICS))
-    .min(1)
-    .max(2)
-    .refine((t) => new Set(t).size === t.length, "a topic is listed twice")
-    .optional(),
+  topics,
 });
 
 /**
@@ -107,6 +110,8 @@ const gapFields = {
     message: `must contain exactly one ${GAP_MARKER}`,
   }),
   answer: text,
+  /** The one or two topics the whole sentence (and its translation) is about, not its tested item's (#1004, ADR 0035); a sentence that fits none plays only under ALL. */
+  topics,
   /** Exactly three answer options including the correct one (the 1, 2, 3 keys and the how-to assume three). */
   options: z.array(text).length(3),
   /**
@@ -505,3 +510,21 @@ export const layerSchema = z.strictObject({
   /** How typed base-language answers are matched, where the shared course's settings don't cover them; joined over them. */
   matching: matchingSettingsSchema.optional(),
 });
+
+/**
+ * A pack's optional script lesson letters (`script.json`, #995): the chart in
+ * its order, each letter with its sound (the romanisation shown under it and
+ * picked in the drill), the syllable the voice says for it (a lone letter
+ * would be read out by its name) and its group, numbered from 1. The checks
+ * beyond shape are `scriptProblems` in `src/features/script/scriptLesson.ts`.
+ */
+export const scriptLettersSchema = z
+  .array(
+    z.strictObject({
+      letter: text,
+      sound: text,
+      say: text,
+      group: z.number().int().min(1),
+    }),
+  )
+  .min(1);

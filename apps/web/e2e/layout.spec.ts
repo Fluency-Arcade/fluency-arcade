@@ -183,10 +183,49 @@ async function writtenPrompt(
     );
   });
 
+  // No line ends inside a unit the spelling holds together with U+2060 (#990).
+  const keepsUnits = await line.evaluate((el) => {
+    const text = el.textContent;
+    const range = document.createRange();
+    const node = el.firstChild;
+    let lastTop: number | undefined;
+    let joined = false;
+
+    if (!node) {
+      return true;
+    }
+
+    for (let i = 0; i < text.length; i++) {
+      if (text[i] === "\u2060") {
+        joined = true;
+        continue;
+      }
+
+      range.setStart(node, i);
+      range.setEnd(node, i + 1);
+
+      const top = range.getBoundingClientRect().top;
+
+      if (text[i].trim() && lastTop !== undefined && top > lastTop + 1) {
+        if (joined) {
+          return false;
+        }
+      }
+
+      if (text[i].trim()) {
+        lastTop = top;
+      }
+
+      joined = false;
+    }
+
+    return true;
+  });
   const box = await line.boundingBox();
 
   return {
     fits,
+    keepsUnits,
     height: box?.height,
     // Over REPLAY, so it hides nobody under the bubble.
     over: Boolean(box && replay && box.y + box.height <= replay.y),
@@ -238,6 +277,15 @@ const WRITTEN = [
     // dziesiąty kwietnia
     short: [0.3],
   },
+  {
+    language: "Japanese",
+    pack: "ja-en",
+    voice: "ja-JP",
+    // 午後十一時五十九分 (#990)
+    longest: { picks: [0.1, 59.5 / 60, 23.5 / 24], kind: "time" },
+    // 四月十日
+    short: [0.3],
+  },
 ] as const;
 
 for (const written of WRITTEN) {
@@ -277,6 +325,7 @@ for (const written of WRITTEN) {
 
         expect(long.fits).toBe(true);
         expect(brief.fits).toBe(true);
+        expect(long.keepsUnits).toBe(true);
         expect(long.over).toBe(true);
         expect(brief.over).toBe(true);
         expect(long.replay).toEqual(brief.replay);
@@ -298,12 +347,12 @@ for (const written of WRITTEN) {
   });
 }
 
-test.describe("Ticket office heard only, in Japanese", () => {
+test.describe("Ticket office heard only, in Chinese", () => {
   test.beforeEach(async ({ context }) => {
     await context.addCookies([
-      { name: PACK_COOKIE, value: "ja-en", domain: "localhost", path: "/" },
+      { name: PACK_COOKIE, value: "zh-en", domain: "localhost", path: "/" },
     ]);
-    await context.addInitScript(fakeSpeech, "ja-JP");
+    await context.addInitScript(fakeSpeech, "zh-CN");
   });
 
   test("keeps what they said in the bubble over the traveller once the round is over", async ({
@@ -324,7 +373,7 @@ test.describe("Ticket office heard only, in Japanese", () => {
       .getByRole("button", { name: en.numbers.replayAria.time })
       .boundingBox();
     const said = page
-      .locator('[lang^="ja"]')
+      .locator('[lang^="zh"]')
       .filter({ hasText: await lastSaid(page) });
 
     await box.fill("1111");
@@ -760,3 +809,22 @@ signedIn(
     expect(await scrollsSideways(page)).toBe(false);
   },
 );
+
+test("the script lesson's letter tiles share one row on a phone, with no sideways scroll", async ({
+  page,
+}) => {
+  await page.goto("/read");
+
+  const tiles = page
+    .getByRole("group", { name: en.script.meetLabel })
+    .getByRole("button");
+
+  await expect(tiles).toHaveCount(5);
+
+  const tops = await Promise.all(
+    (await tiles.all()).map(async (tile) => (await tile.boundingBox())?.y),
+  );
+
+  expect(new Set(tops).size).toBe(1);
+  expect(await scrollsSideways(page)).toBe(false);
+});

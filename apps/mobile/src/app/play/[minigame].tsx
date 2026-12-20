@@ -13,12 +13,13 @@ import {
   minigamesFor,
   type MobileMinigameId,
 } from "@/game/minigames/mobileMinigames";
+import { TicketOfficeScreen } from "@/game/minigames/numbers/TicketOfficeScreen";
 import { RaceScreen } from "@/game/minigames/typing-race/RaceScreen";
 import { goBack } from "@/lib/goBack";
 
 /**
  * The minigame in the route, in the chosen language and settings: a solo
- * duel, or Typing race's run. With `practice` (item ids, space-separated:
+ * duel, Typing race's run, or Ticket office. With `practice` (item ids, space-separated:
  * ids have no spaces), the Wordbook's practice duel of those items, in
  * `direction` when it names one.
  */
@@ -68,7 +69,7 @@ function PlayDuel({
   const speaks = useSpeaks(pack.meta.target.code);
 
   // A pack with nothing for this minigame to ask never deals a round, and
-  // Listening needs a voice.
+  // Listening and Ticket office need a voice.
   if (!minigamesFor(pack, speaks).includes(minigameId)) {
     return <Redirect href="/arcade" />;
   }
@@ -78,6 +79,16 @@ function PlayDuel({
       <RaceScreen
         pack={pack}
         difficulty={difficultyFor("typing-race")}
+        onBack={onBack}
+      />
+    );
+  }
+
+  if (minigameId === "numbers") {
+    return (
+      <TicketOfficeScreen
+        pack={pack}
+        difficulty={difficultyFor("numbers")}
         onBack={onBack}
       />
     );

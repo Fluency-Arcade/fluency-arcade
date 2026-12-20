@@ -1,5 +1,5 @@
 /*
- * The shared controls: button, choice button, text input, dialog, menu,
+ * The shared controls: button, choice button, text input, select, dialog, menu,
  * toggle group, tabs and panel, and the pixel heart.
  * Pixel rules: hard square edges, 4px borders, unblurred offset shadows and
  * no eased motion (Radix adds none; only a breaking heart animates, in steps).
@@ -122,6 +122,71 @@
   .textInput:focus:read-write {
     caret-color: var(--player);
     border-color: var(--player);
+  }
+
+  /* ---------- Select ---------- */
+
+  /* A native menu (TOPIC, #593): one box in the toggles' look, the chosen
+     value gold, with a pixel caret. */
+  .select::before {
+    position: absolute;
+    top: 50%;
+    right: calc(14px * var(--s));
+    z-index: 1;
+    width: calc(12px * var(--s));
+    height: calc(6px * var(--s));
+    pointer-events: none;
+    content: "";
+    background: var(--ink);
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% 33.33%,
+      83.33% 33.33%,
+      83.33% 66.67%,
+      66.67% 66.67%,
+      66.67% 100%,
+      33.33% 100%,
+      33.33% 66.67%,
+      16.67% 66.67%,
+      16.67% 33.33%,
+      0 33.33%
+    );
+    transform: translateY(-50%);
+  }
+
+  .select:has(> :disabled)::before {
+    background: var(--muted);
+  }
+
+  .selectBox {
+    min-height: 44px;
+    padding: 0 calc(40px * var(--s)) 0 calc(12px * var(--s));
+    font: inherit;
+    font-size: calc(14px * var(--s));
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 2px;
+    appearance: none;
+    cursor: pointer;
+    background: var(--accent);
+    border: 4px solid var(--ink);
+    border-radius: 0;
+  }
+
+  .selectBox:disabled {
+    color: var(--muted);
+    cursor: default;
+    background: var(--track);
+  }
+
+  @media (width < 600px) {
+    .selectBox {
+      min-height: 42px;
+      font-size: 11px;
+      letter-spacing: 1px;
+      border-width: 3px;
+    }
   }
 
   /* ---------- Choice button ---------- */

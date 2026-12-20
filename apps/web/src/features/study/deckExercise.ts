@@ -24,6 +24,8 @@ export const deckExercise: Record<StudySet, ReturnType<typeof stored>> = {
   new: stored("new"),
   trouble: stored("trouble"),
   learning: stored("learning"),
+  justMet: stored("justMet"),
+  solid: stored("solid"),
   scene: stored("scene"),
   missed: stored("missed"),
 };

@@ -1,6 +1,7 @@
 /**
- * Unit tests for topics (#593): which topics a pack offers, the topic a
- * stored choice plays, and the words a game draws with one chosen.
+ * Unit tests for topics (#593, #1004): which topics a pack offers for each
+ * text, the topic a stored choice plays, and the words and gap sentences a
+ * game draws with one chosen.
  *
  *   pnpm test
  */
@@ -8,9 +9,12 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import type { LanguagePack, WordItem } from "../../../packs/types.ts";
+import { gapPool } from "../gap-guard/gapGuardRounds.ts";
 import {
+  drawGaps,
   offeredTopics,
   playedTopic,
+  topicGaps,
   topicWords,
   upToTier,
 } from "./topicWords.ts";
@@ -35,12 +39,43 @@ const word = (id: string, { topics, tier = 1, retired }: Spec = {}) => ({
 const many = (prefix: string, n: number, spec: Spec = {}) =>
   Array.from({ length: n }, (_, i) => word(`${prefix}${String(i)}`, spec));
 
-const packOf = (words: ReturnType<typeof word>[]): LanguagePack =>
+/** A gap sentence testing `tests`, tagged with `topics`. */
+const gap = (
+  id: string,
+  tests: string,
+  { topics, retired }: Omit<Spec, "tier"> = {},
+) => ({
+  id,
+  kind: "gap",
+  tests,
+  sentence: `s-${id} ___`,
+  translation: `tr-${id}`,
+  answer: `t-${tests}`,
+  options: [`t-${tests}`, "o1", "o2"],
+  ...(topics ? { topics } : {}),
+  ...(retired ? { retired } : {}),
+});
+
+/** `n` gap sentences `<prefix>0…`, each testing `tests`, with the same tags. */
+const manyGaps = (
+  prefix: string,
+  n: number,
+  tests: string,
+  spec: Omit<Spec, "tier"> = {},
+) =>
+  Array.from({ length: n }, (_, i) =>
+    gap(`${prefix}${String(i)}`, tests, spec),
+  );
+
+const packOf = (
+  words: ReturnType<typeof word>[],
+  gaps: ReturnType<typeof gap>[] = [],
+): LanguagePack =>
   ({
     meta: { id: "xx", target: { code: "xx" }, base: { code: "en" } },
     matching: {},
     words,
-    gaps: [],
+    gaps,
     grammar: [],
     phrases: [],
   }) as unknown as LanguagePack;
@@ -71,11 +106,43 @@ describe("offeredTopics", () => {
       ...many("r", 5, { topics: ["home"], retired: true }),
     ]);
 
-    assert.deepEqual(offeredTopics(pack), ["food", "travel"]);
+    assert.deepEqual(offeredTopics(pack, "words"), ["food", "travel"]);
   });
 
   it("offers none in a pack with no tags", () => {
-    assert.deepEqual(offeredTopics(packOf(many("w", 50))), []);
+    assert.deepEqual(offeredTopics(packOf(many("w", 50)), "words"), []);
+  });
+
+  it("offers for SENTENCES the topics with at least 20 askable gap sentences, whatever their words' tags", () => {
+    const pack = packOf(
+      [...many("f", 30, { topics: ["food"] }), word("bus")],
+      [
+        ...manyGaps("gt", 20, "bus", { topics: ["travel"] }),
+        ...manyGaps("gh", 19, "bus", { topics: ["home", "travel"] }),
+        ...manyGaps("gr", 5, "bus", { topics: ["home"], retired: true }),
+        ...manyGaps("gx", 40, "f0"),
+      ],
+    );
+
+    assert.deepEqual(offeredTopics(pack, "sentences"), ["travel"]);
+    assert.deepEqual(offeredTopics(pack, "words"), ["food"]);
+  });
+});
+
+describe("topicGaps", () => {
+  it("is the askable gap sentences tagged with the topic, retired ones left out", () => {
+    const pack = packOf(
+      [word("bus"), word("old", { retired: true })],
+      [
+        gap("g1", "bus", { topics: ["travel"] }),
+        gap("g2", "bus", { topics: ["food", "travel"] }),
+        gap("g3", "bus", { topics: ["travel"], retired: true }),
+        gap("g4", "old", { topics: ["travel"] }),
+        gap("g5", "bus"),
+      ],
+    );
+
+    assert.deepEqual(ids(topicGaps(pack, "travel")), ["g1", "g2"]);
   });
 });
 
@@ -83,13 +150,25 @@ describe("playedTopic", () => {
   const pack = packOf(many("f", 20, { topics: ["food"] }));
 
   it("plays the stored topic where the pack offers it", () => {
-    assert.equal(playedTopic(pack, "food"), "food");
+    assert.equal(playedTopic(pack, "food", "words"), "food");
   });
 
   it("plays ALL (undefined) for ALL, a topic the pack doesn't offer, or a stored value that isn't a topic", () => {
-    assert.equal(playedTopic(pack, "all"), undefined);
-    assert.equal(playedTopic(pack, "travel"), undefined);
-    assert.equal(playedTopic(pack, "nonsense"), undefined);
+    assert.equal(playedTopic(pack, "all", "words"), undefined);
+    assert.equal(playedTopic(pack, "travel", "words"), undefined);
+    assert.equal(playedTopic(pack, "nonsense", "words"), undefined);
+  });
+
+  it("plays ALL for a topic offered for the other text only", () => {
+    const both = packOf(
+      [...many("f", 20, { topics: ["food"] }), word("bus")],
+      manyGaps("g", 20, "bus", { topics: ["travel"] }),
+    );
+
+    assert.equal(playedTopic(both, "travel", "sentences"), "travel");
+    assert.equal(playedTopic(both, "food", "sentences"), undefined);
+    assert.equal(playedTopic(both, "food", "words"), "food");
+    assert.equal(playedTopic(both, "travel", "words"), undefined);
   });
 });
 
@@ -99,19 +178,72 @@ describe("upToTier", () => {
     ...many("b", 4, { tier: 2 }),
     ...many("c", 5, { tier: 3 }),
   ] as unknown as WordItem[];
+  const tier = (w: WordItem) => w.tier;
 
   it("is the words up to the tier when they are enough", () => {
-    assert.deepEqual(ids(upToTier(words, 1, 3)), ["a0", "a1", "a2"]);
+    assert.deepEqual(ids(upToTier(words, 1, 3, tier)), ["a0", "a1", "a2"]);
   });
 
   it("tops up with the next tier whole, lowest first, until there are enough", () => {
-    assert.equal(upToTier(words, 1, 5).length, 7);
-    assert.equal(upToTier(words, 1, 8).length, 12);
-    assert.equal(upToTier(words, 2, 8).length, 12);
+    assert.equal(upToTier(words, 1, 5, tier).length, 7);
+    assert.equal(upToTier(words, 1, 8, tier).length, 12);
+    assert.equal(upToTier(words, 2, 8, tier).length, 12);
   });
 
   it("is every word when even all tiers fall short", () => {
-    assert.equal(upToTier(words, 1, 100).length, 12);
+    assert.equal(upToTier(words, 1, 100, tier).length, 12);
+  });
+
+  it("reads each item's tier with `tierOf`", () => {
+    const items = [
+      { id: "x", t: 1 },
+      { id: "y", t: 3 },
+    ];
+
+    assert.deepEqual(ids(upToTier(items, 1, 1, (i) => i.t)), ["x"]);
+    assert.deepEqual(ids(upToTier(items, 1, 2, (i) => i.t)), ["x", "y"]);
+  });
+});
+
+describe("drawGaps", () => {
+  // Travel sentences: 8 testing a tier-1 word, 15 tier 2, 10 tier 3; plenty off topic.
+  const pack = packOf(
+    [word("w1", { tier: 1 }), word("w2", { tier: 2 }), word("w3", { tier: 3 })],
+    [
+      ...manyGaps("t1-", 8, "w1", { topics: ["travel"] }),
+      ...manyGaps("t2-", 15, "w2", { topics: ["travel"] }),
+      ...manyGaps("t3-", 10, "w3", { topics: ["travel", "town"] }),
+      ...manyGaps("x", 60, "w1"),
+    ],
+  );
+  const travel = new Set(ids(topicGaps(pack, "travel")));
+
+  it("deals only the topic's sentences, at every difficulty", () => {
+    for (const difficulty of ["easy", "normal", "hard"] as const) {
+      const gaps = drawGaps(pack, difficulty, "travel");
+
+      assert.ok(gaps.length > 0);
+      assert.ok(gaps.every((g) => travel.has(g.id)));
+    }
+  });
+
+  it("tops a short topic up with its sentences testing higher tiers, lowest first", () => {
+    // 8 at tier 1 are short of 20: all of tier 2 joins, tier 3 doesn't.
+    assert.deepEqual(
+      sorted(drawGaps(pack, "easy", "travel")),
+      [...range("t1-", 0, 8), ...range("t2-", 0, 15)].toSorted(),
+    );
+    assert.equal(drawGaps(pack, "normal", "travel").length, 23);
+    assert.equal(drawGaps(pack, "hard", "travel").length, 33);
+  });
+
+  it("is the difficulty's gap sentences as before under ALL", () => {
+    for (const difficulty of ["easy", "normal", "hard"] as const) {
+      assert.deepEqual(
+        ids(drawGaps(pack, difficulty, undefined)),
+        ids(gapPool(pack, difficulty)),
+      );
+    }
   });
 });
 

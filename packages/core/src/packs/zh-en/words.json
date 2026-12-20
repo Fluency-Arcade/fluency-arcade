@@ -777,7 +777,8 @@
     "reading": "shuǐ",
     "base": ["water"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["food"]
   },
   {
     "id": "水果.fruit",
@@ -3949,7 +3950,8 @@
     "reading": "sǎn",
     "base": ["umbrella"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "上网.to-go-online",
@@ -4247,7 +4249,8 @@
     "reading": "xǐshǒujiān",
     "base": ["toilet", "bathroom", "restroom", "washroom"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["home"]
   },
   {
     "id": "洗澡.to-take-a-bath",
@@ -4348,7 +4351,8 @@
     "target": "新闻",
     "reading": "xīnwén",
     "base": ["news (reports)", "news"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "新鲜.fresh",
@@ -4944,7 +4948,8 @@
     "target": "表格",
     "reading": "biǎogé",
     "base": ["form (to fill in)", "form", "table"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "表扬.to-praise",
@@ -5043,7 +5048,8 @@
     "target": "材料",
     "reading": "cáiliào",
     "base": ["material", "materials", "data"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "参观.to-visit-a-place",
@@ -5176,7 +5182,8 @@
     "target": "传真",
     "reading": "chuánzhēn",
     "base": ["fax"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "窗户.window",
@@ -5242,7 +5249,8 @@
     "target": "打印",
     "reading": "dǎyìn",
     "base": ["to print"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "打折.to-give-a-discount",
@@ -5302,7 +5310,8 @@
     "target": "代表",
     "reading": "dàibiǎo",
     "base": ["representative", "to represent", "delegate"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "代替.to-replace",
@@ -5559,7 +5568,8 @@
     "target": "翻译",
     "reading": "fānyì",
     "base": ["to translate", "translator", "translation"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "烦恼.worry",
@@ -5691,7 +5701,8 @@
     "target": "复印",
     "reading": "fùyìn",
     "base": ["to photocopy", "to copy"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "复杂.complicated",
@@ -5796,7 +5807,8 @@
     "target": "个子",
     "reading": "gèzi",
     "base": ["height (stature)", "height", "build"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "各.each",
@@ -5829,7 +5841,8 @@
     "target": "公里",
     "reading": "gōnglǐ",
     "base": ["kilometre", "kilometer", "km"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "共同.common",
@@ -5952,7 +5965,8 @@
     "target": "广播",
     "reading": "guǎngbō",
     "base": ["broadcast", "radio", "to broadcast"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "广告.advertisement",
@@ -5960,7 +5974,8 @@
     "target": "广告",
     "reading": "guǎnggào",
     "base": ["advertisement", "advert", "ad", "commercial"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["shopping"]
   },
   {
     "id": "逛.to-stroll",
@@ -6110,7 +6125,8 @@
     "target": "盒子",
     "reading": "hézi",
     "base": ["box", "case"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "猴子.monkey",
@@ -6391,7 +6407,8 @@
     "target": "减肥",
     "reading": "jiǎnféi",
     "base": ["to lose weight", "to diet"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "减少.to-reduce",
@@ -6484,7 +6501,8 @@
     "target": "教育",
     "reading": "jiàoyù",
     "base": ["education", "to educate"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "接受.to-accept",
@@ -6697,7 +6715,8 @@
     "target": "科学",
     "reading": "kēxué",
     "base": ["science", "scientific"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "可怜.pitiful",
@@ -6914,7 +6933,8 @@
     "target": "力气",
     "reading": "lìqi",
     "base": ["strength (physical)", "effort"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "厉害.awesome",
@@ -6954,7 +6974,8 @@
     "target": "凉快",
     "reading": "liángkuai",
     "base": ["cool (pleasant)", "cool"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "亮.bright",
@@ -7112,7 +7133,8 @@
     "target": "民族",
     "reading": "mínzú",
     "base": ["ethnic group", "nation", "nationality"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "母亲.mother-formal",
@@ -7185,7 +7207,8 @@
     "target": "年龄",
     "reading": "niánlíng",
     "base": ["age"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "农村.countryside",
@@ -7210,7 +7233,8 @@
     "target": "暖和",
     "reading": "nuǎnhuo",
     "base": ["warm (weather)", "warm"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "偶尔.occasionally",
@@ -7292,7 +7316,8 @@
     "target": "瓶子",
     "reading": "píngzi",
     "base": ["bottle"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "破.broken",
@@ -7582,7 +7607,8 @@
     "target": "日记",
     "reading": "rìjì",
     "base": ["diary", "journal"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "入口.entrance",
@@ -7591,7 +7617,8 @@
     "reading": "rùkǒu",
     "base": ["entrance", "entry"],
     "tier": 3,
-    "everyday": true
+    "everyday": true,
+    "topics": ["town"]
   },
   {
     "id": "软.soft",
@@ -7739,7 +7766,8 @@
     "target": "师傅",
     "reading": "shīfu",
     "base": ["master", "master worker", "driver"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "狮子.lion",
@@ -7872,7 +7900,8 @@
     "target": "首都",
     "reading": "shǒudū",
     "base": ["capital (city)", "capital"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["town"]
   },
   {
     "id": "首先.first-of-all",
@@ -8102,7 +8131,8 @@
     "target": "躺",
     "reading": "tǎng",
     "base": ["to lie down", "to lie"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "讨论.to-discuss",
@@ -8264,7 +8294,8 @@
     "target": "网站",
     "reading": "wǎngzhàn",
     "base": ["website", "site"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "往.towards",
@@ -8314,7 +8345,8 @@
     "target": "文章",
     "reading": "wénzhāng",
     "base": ["article", "essay"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "握手.to-shake-hands",
@@ -8537,7 +8569,8 @@
     "target": "醒",
     "reading": "xǐng",
     "base": ["to wake up", "awake"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["body"]
   },
   {
     "id": "兴奋.excited",
@@ -8561,7 +8594,8 @@
     "target": "性别",
     "reading": "xìngbié",
     "base": ["gender", "sex"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "性格.personality",
@@ -8619,7 +8653,8 @@
     "target": "亚洲",
     "reading": "Yàzhōu",
     "base": ["Asia"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "严格.strict",
@@ -8739,7 +8774,8 @@
     "target": "页",
     "reading": "yè",
     "base": ["page"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "一切.everything",
@@ -8935,7 +8971,8 @@
     "target": "语法",
     "reading": "yǔfǎ",
     "base": ["grammar"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "语言.language",
@@ -8943,7 +8980,8 @@
     "target": "语言",
     "reading": "yǔyán",
     "base": ["language"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "预习.to-prepare-a-lesson",
@@ -8951,7 +8989,8 @@
     "target": "预习",
     "reading": "yùxí",
     "base": ["to prepare (a lesson)", "to preview", "to prepare"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "原来.originally",
@@ -9042,7 +9081,8 @@
     "target": "脏",
     "reading": "zāng",
     "base": ["dirty"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "责任.responsibility",
@@ -9082,7 +9122,8 @@
     "target": "长城",
     "reading": "Chángchéng",
     "base": ["the Great Wall", "Great Wall"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "长江.the-yangtze-river",
@@ -9279,7 +9320,8 @@
     "target": "中文",
     "reading": "Zhōngwén",
     "base": ["Chinese (written language)", "Chinese"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "重点.key-point",
@@ -9830,7 +9872,8 @@
     "reading": "chūkǒu",
     "base": ["exit"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["town"]
   },
   {
     "id": "药店.pharmacy",

@@ -534,7 +534,8 @@
     "base": [
       "history"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "시장.market",
@@ -1378,7 +1379,8 @@
     "base": [
       "sleep"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "건강.health",
@@ -1632,7 +1634,8 @@
       "master",
       "host"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "귀.ear",
@@ -1745,7 +1748,8 @@
       "visitor",
       "client"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "뉴스.news",
@@ -2293,7 +2297,8 @@
       "Hangeul",
       "Korean alphabet"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "가을.autumn",
@@ -2389,7 +2394,8 @@
     "base": [
       "bottle"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "축구.soccer",
@@ -2742,7 +2748,8 @@
     "base": [
       "foreigner"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "숙제.homework",
@@ -5453,7 +5460,8 @@
       "research",
       "study"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "이유.reason",
@@ -5490,7 +5498,8 @@
     "base": [
       "literature"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "환경.environment",
@@ -5613,7 +5622,8 @@
     "base": [
       "science"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "자연.nature",
@@ -5934,7 +5944,8 @@
       "broadcast",
       "broadcasting"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "과거.past",
@@ -6033,7 +6044,8 @@
     "base": [
       "citizen"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "기자.reporter",
@@ -6079,7 +6091,8 @@
       "crash",
       "incident"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "쌀.rice",
@@ -6128,7 +6141,8 @@
       "agriculture",
       "farming"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "의견.opinion",
@@ -6386,7 +6400,8 @@
     "base": [
       "poet"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "위치.location",
@@ -6599,7 +6614,8 @@
       "senior colleague",
       "senior student"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "숨.breath",
@@ -6622,7 +6638,8 @@
       "king",
       "monarch"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "수출.export",
@@ -6632,7 +6649,8 @@
       "export",
       "exports"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "비용.cost",
@@ -6722,7 +6740,8 @@
     "base": [
       "general (army)"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "무역.trade",
@@ -6732,7 +6751,8 @@
       "trade",
       "commerce"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "에너지.energy",
@@ -6783,7 +6803,8 @@
       "heroine",
       "lead"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "바닥.floor",
@@ -6946,7 +6967,8 @@
     "base": [
       "shadow"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "제목.title",
@@ -6977,7 +6999,8 @@
       "armed forces",
       "troops"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "시골.countryside",
@@ -7296,7 +7319,8 @@
       "spectators",
       "spectator"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "숫자.number",
@@ -7332,7 +7356,8 @@
       "electricity",
       "electric power"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "기름.oil",
@@ -7736,7 +7761,8 @@
       "rind",
       "husk"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "줄기.stem",
@@ -7759,7 +7785,8 @@
       "pocket",
       "pouch"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "계약.contract",
@@ -7902,7 +7929,8 @@
     "base": [
       "needle"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "짐.luggage",
@@ -7944,7 +7972,8 @@
       "web",
       "net"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "정부.government",
@@ -8006,7 +8035,8 @@
       "works",
       "work of art"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "상황.situation",
@@ -8214,7 +8244,8 @@
       "cosmos",
       "outer space"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "생산.production",
@@ -8270,7 +8301,8 @@
       "film director",
       "manager"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "조직.organization",
@@ -8300,7 +8332,8 @@
     "base": [
       "stage (theatre)"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "주장.claim",
@@ -8351,7 +8384,8 @@
     "base": [
       "construction"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "지식.knowledge",
@@ -8899,7 +8933,8 @@
     "base": [
       "budget"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "소득.income",
@@ -8909,7 +8944,8 @@
       "income",
       "earnings"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "수도.capital",
@@ -8950,7 +8986,8 @@
       "screen",
       "display"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "진리.truth",
@@ -9208,7 +9245,8 @@
       "pupil",
       "disciple"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "회복.recovery",
@@ -9281,7 +9319,8 @@
       "nutrition",
       "nourishment"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "독립.independence",
@@ -9354,7 +9393,8 @@
       "detective",
       "police detective"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "명예.honor",
@@ -9383,7 +9423,8 @@
       "corner",
       "nook"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "둥지.nest",
@@ -9534,7 +9575,8 @@
       "equipment",
       "gear"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "살인.murder",
@@ -9554,7 +9596,8 @@
     "base": [
       "keyboard"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "대륙.continent",
@@ -9576,7 +9619,8 @@
       "offender",
       "perpetrator"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "손해.loss",

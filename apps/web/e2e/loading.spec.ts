@@ -167,6 +167,46 @@ guest("ARCADE: the cards don't move", async ({ page, browser }) => {
   await expectNoShift(page, browser, "/arcade", [list]);
 });
 
+guest.describe("on the Korean pack", () => {
+  guest.use({ guestPack: "ko-en", voiceLang: "ko-KR" });
+
+  guest(
+    "LEARN HANGUL: BACK, the strip, the group, SKIP, the chart strip, MEET's heading, its tiles and PRACTISE don't move",
+    async ({ page, browser, isMobile }) => {
+      await page.goto("/read");
+      const tiles = page.getByRole("group", { name: en.script.meetLabel });
+
+      await expect(tiles.getByRole("button")).toHaveCount(5);
+      await expect(page.locator("[inert]")).toHaveCount(0);
+
+      const all = ["x", "y", "width", "height"] as const;
+
+      // A phone shows the group's short text.
+      const group = page.getByText(
+        t(isMobile ? "script.groupShort" : "script.group", { n: 1, of: 8 }),
+      );
+
+      await expectNoShift(page, browser, "/read", [
+        { at: page.getByRole("link", { name: en.nav.backAria }), sides: all },
+        {
+          at: page.getByRole("heading", { name: en.script.hangul.title }),
+          sides: all,
+        },
+        { at: group.locator(".."), sides: all },
+        {
+          at: page.getByRole("link", { name: en.script.skip }),
+          sides: all,
+        },
+        { at: page.getByRole("list", { name: /letters learnt/ }), sides: all },
+        page.getByRole("heading", { name: t("script.meet", { n: 5 }) }),
+        { at: tiles, sides: all },
+        { at: tiles.getByRole("button").first(), sides: all },
+        page.getByRole("button", { name: en.script.practise }),
+      ]);
+    },
+  );
+});
+
 signedIn(
   "Daily: BACK, the heading and START QUIZ don't move",
   async ({ page, browser }) => {
@@ -247,6 +287,8 @@ guest(
     await expectPainted(study, en.study.sets.new);
     await expectPainted(study, en.study.sets.trouble);
     await expectPainted(study, en.study.sets.learning);
+    await expectPainted(study, en.study.sets.justMet);
+    await expectPainted(study, en.study.sets.solid);
     await study.context().close();
 
     const wordbies = await staticShell(page, browser, "/arcade/wordbies");

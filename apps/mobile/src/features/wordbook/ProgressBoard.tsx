@@ -2,7 +2,7 @@ import {
   type Label,
   LABELS,
 } from "@fluency-arcade/core/features/wordbook/itemLabel";
-import type { AppBoards } from "@fluency-arcade/core/features/wordbook/wordbook";
+import type { WordbookBoards } from "@fluency-arcade/core/features/wordbook/wordbook";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
@@ -27,7 +27,7 @@ export function ProgressBoard({
 }: {
   /** The list's label counts. */
   counts: Record<Label, number>;
-  weeks: AppBoards["weeks"];
+  weeks: WordbookBoards["weeks"];
   onJump: (label: Label) => void;
 }) {
   const t = useTranslations();

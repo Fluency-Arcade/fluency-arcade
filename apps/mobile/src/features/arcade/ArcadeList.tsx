@@ -23,7 +23,8 @@ import { arcadeRoute } from "./arcadeCards";
 /**
  * The ARCADE list (#823, round 64 option B, `Ar64BPhone`): one card per
  * game the app has, as equals, each opening its ready screen, where its
- * settings are. Listening without a voice for the language stays, dimmed.
+ * settings are. Listening and Ticket office without a voice for the
+ * language stay, dimmed.
  */
 export function ArcadeList({ packId }: { packId: string }) {
   const t = useTranslations();
@@ -79,19 +80,7 @@ function Card({
   const language = pack.meta.target.name;
   // Wordbies' best is kept under its own id, the game's.
   const { data: best } = useQuery(bestQuery(pack.meta.id, game));
-  const [name, line] =
-    game === "wordbies"
-      ? [t("wordbies.name"), t("arcadePage.lines.wordbies")]
-      : game === "typing-race"
-        ? [
-            t("race.appName"),
-            t("minigameInfo.typing-race.description", { language }),
-          ]
-        : // The phone's Listening still picks from four.
-          [
-            t("listening.appName"),
-            t("listening.pickDescription", { language }),
-          ];
+  const [name, line] = cardText(t, game, language);
 
   return (
     <ArcadeCard
@@ -103,6 +92,31 @@ function Card({
       onPress={() => router.push(arcadeRoute(game))}
     />
   );
+}
+
+/** A card's name and line: the web's for Wordbies and Ticket office, the app's own plain Typing race and Listening. */
+function cardText(
+  t: ReturnType<typeof useTranslations<never>>,
+  game: AppArcadeGame,
+  language: string,
+): [name: string, line: string] {
+  switch (game) {
+    case "wordbies":
+      return [t("wordbies.name"), t("arcadePage.lines.wordbies")];
+    case "typing-race":
+      return [
+        t("race.appName"),
+        t("minigameInfo.typing-race.description", { language }),
+      ];
+    case "listening":
+      // The phone's Listening still picks from four.
+      return [
+        t("listening.appName"),
+        t("listening.pickDescription", { language }),
+      ];
+    case "numbers":
+      return [t("modes.numbers"), t("arcadePage.lines.numbers")];
+  }
 }
 
 const styles = StyleSheet.create({

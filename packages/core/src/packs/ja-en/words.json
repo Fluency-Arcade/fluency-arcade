@@ -850,7 +850,8 @@
     "reading": "かさ",
     "base": ["umbrella"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "時計.clock",
@@ -3656,7 +3657,8 @@
     "target": "主人",
     "reading": "しゅじん",
     "base": ["master (of a house)", "husband"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "息子.son",
@@ -3691,7 +3693,8 @@
     "target": "彼ら",
     "reading": "かれら",
     "base": ["they", "them"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "皆.everyone",
@@ -3699,7 +3702,8 @@
     "target": "皆",
     "reading": "みんな",
     "base": ["everyone", "everybody", "all"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "自分.oneself",
@@ -3715,7 +3719,8 @@
     "target": "相手",
     "reading": "あいて",
     "base": ["partner (the other person)", "opponent", "partner"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "虫.insect",
@@ -3813,7 +3818,8 @@
     "target": "光",
     "reading": "ひかり",
     "base": ["light (glow)", "light"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "月.moon",
@@ -3899,7 +3905,8 @@
     "target": "歴史",
     "reading": "れきし",
     "base": ["history"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "経済.economy",
@@ -4084,7 +4091,8 @@
     "target": "声",
     "reading": "こえ",
     "base": ["voice"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "音.sound",
@@ -4140,7 +4148,8 @@
     "target": "数学",
     "reading": "すうがく",
     "base": ["mathematics", "maths"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "科学.science",
@@ -4148,7 +4157,8 @@
     "target": "科学",
     "reading": "かがく",
     "base": ["science"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "文学.literature",
@@ -4156,7 +4166,8 @@
     "target": "文学",
     "reading": "ぶんがく",
     "base": ["literature"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "研究.research",
@@ -4182,7 +4193,8 @@
     "target": "留学",
     "reading": "りゅうがく",
     "base": ["studying abroad"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "入学.entering-school",
@@ -4280,7 +4292,8 @@
     "target": "発音",
     "reading": "はつおん",
     "base": ["pronunciation"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "翻訳.translation",
@@ -4288,7 +4301,8 @@
     "target": "翻訳",
     "reading": "ほんやく",
     "base": ["translation"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "小説.novel",
@@ -4553,7 +4567,8 @@
     "target": "県",
     "reading": "けん",
     "base": ["prefecture"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "場所.place",
@@ -4578,7 +4593,8 @@
     "target": "受付",
     "reading": "うけつけ",
     "base": ["reception (desk)", "reception"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "入口.entrance",
@@ -4587,7 +4603,8 @@
     "reading": "いりぐち",
     "base": ["entrance"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["town"]
   },
   {
     "id": "出口.exit",
@@ -4596,7 +4613,8 @@
     "reading": "でぐち",
     "base": ["exit"],
     "tier": 2,
-    "everyday": true
+    "everyday": true,
+    "topics": ["town"]
   },
   {
     "id": "階段.stairs",
@@ -4614,7 +4632,8 @@
     "target": "屋上",
     "reading": "おくじょう",
     "base": ["rooftop"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "庭.garden",
@@ -4730,7 +4749,8 @@
     "target": "道具",
     "reading": "どうぐ",
     "base": ["tool", "tools"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "機械.machine",
@@ -4738,7 +4758,8 @@
     "target": "機械",
     "reading": "きかい",
     "base": ["machine"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "着物.kimono",
@@ -4826,7 +4847,8 @@
     "kind": "word",
     "target": "ニュース",
     "base": ["news"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "試合.match-game",
@@ -4924,7 +4946,8 @@
     "target": "葬式",
     "reading": "そうしき",
     "base": ["funeral"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "お祝い.celebration",
@@ -5023,7 +5046,8 @@
     "target": "事故",
     "reading": "じこ",
     "base": ["accident"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "火事.fire-blaze",
@@ -5031,7 +5055,8 @@
     "target": "火事",
     "reading": "かじ",
     "base": ["fire (blaze)", "fire (building)"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "泥棒.thief",
@@ -5039,7 +5064,8 @@
     "target": "泥棒",
     "reading": "どろぼう",
     "base": ["thief", "burglar"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "警察.police",
@@ -6297,7 +6323,8 @@
     "target": "苦い",
     "reading": "にがい",
     "base": ["bitter"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "眠い.sleepy",
@@ -6305,7 +6332,8 @@
     "target": "眠い",
     "reading": "ねむい",
     "base": ["sleepy"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["body"]
   },
   {
     "id": "酷い.terrible",
@@ -6778,7 +6806,8 @@
     "target": "会員",
     "reading": "かいいん",
     "base": ["member (of a club)"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "仲間.companion",
@@ -6894,7 +6923,8 @@
     "target": "人口",
     "reading": "じんこう",
     "base": ["population"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["town"]
   },
   {
     "id": "人生.life-a-persons",
@@ -7159,7 +7189,8 @@
     "target": "資料",
     "reading": "しりょう",
     "base": ["materials", "data"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "記事.article-news",
@@ -7167,7 +7198,8 @@
     "target": "記事",
     "reading": "きじ",
     "base": ["article (news)"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "広告.advertisement",

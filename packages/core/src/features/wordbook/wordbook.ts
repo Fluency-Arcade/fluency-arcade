@@ -1,10 +1,9 @@
 import type { PromptKind } from "../../game/types.ts";
-import type { DueItem, PracticePick } from "./dueToday.ts";
+import type { DueItem } from "./dueToday.ts";
 import type { GameRow } from "./gameRows.ts";
 import type { Label } from "./itemLabel.ts";
 import type { ProgressWeek } from "./progressWeeks.ts";
 import type { TroubleWord } from "./troubleWords.ts";
-import type { WeakSpot } from "./weakSpot.ts";
 import type { LabelledItem } from "./wordbookLabels.ts";
 
 /** One item's totals for one prompt kind, and its run there. */
@@ -66,12 +65,6 @@ export type WordbookGroups = {
   at: Date;
 };
 
-/** A focus item and its label, for its meter. */
-type FocusItem = {
-  itemId: string;
-  label: Extract<Label, "due" | "learning">;
-};
-
 /** FOCUS TODAY (#661): the DUE items PRACTISE picks from, the answer time ABOUT N MIN reads, and the trouble words. */
 export type FocusToday = {
   /** Every DUE item, lowest recall chance first; the browser keeps the ones its search and filters match. */
@@ -90,13 +83,4 @@ export type WordbookBoards = {
   today: FocusToday | null;
 };
 
-/** The mobile app's FOCUS TODAY and PROGRESS: its focus items and weak spot, until it has due today and trouble words (#691). */
-export type AppBoards = {
-  weeks: ProgressWeek[];
-  /** Null when no prompt kind stands out this week. */
-  weak: WeakSpot | null;
-  /** Null with nothing DUE or LEARNING. */
-  focus: (Omit<PracticePick, "itemIds"> & { items: FocusItem[] }) | null;
-};
-
-export type AppWordbook = { book: WordbookGroups; boards: AppBoards };
+export type AppWordbook = { book: WordbookGroups; boards: WordbookBoards };

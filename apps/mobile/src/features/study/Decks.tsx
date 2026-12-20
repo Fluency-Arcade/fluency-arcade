@@ -23,6 +23,7 @@ export function DueDeck({
   deck,
   answerMs,
   waiting,
+  listOpen,
   busy,
   onStudy,
 }: {
@@ -30,6 +31,8 @@ export function DueDeck({
   answerMs: number | null;
   /** False once the shelf couldn't be read: no count is coming. */
   waiting: boolean;
+  /** Opened from the Wordbook's PRACTISE N DUE (`/study?deck=due`): its exercise list opens at once. */
+  listOpen: boolean;
   busy: boolean;
   onStudy: (exercise: AppExercise) => void;
 }) {
@@ -57,6 +60,7 @@ export function DueDeck({
           : t("study.dueNoneAria", { n: deck?.tomorrow ?? 0 })
       }
       words={n === null ? null : Math.min(n, STUDY.dueSession)}
+      listOpen={listOpen}
       busy={busy}
       onStudy={onStudy}
     >

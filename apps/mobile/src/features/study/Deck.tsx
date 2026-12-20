@@ -21,6 +21,7 @@ export function Deck({
   off,
   offLabel,
   words,
+  listOpen,
   busy,
   onStudy,
   children,
@@ -30,6 +31,8 @@ export function Deck({
   off: boolean;
   offLabel?: string;
   words: number | null;
+  /** Its exercise list opens at once (DUE, from the Wordbook). */
+  listOpen?: boolean;
   busy: boolean;
   onStudy: (exercise: AppExercise) => void;
   children: ReactNode;
@@ -51,6 +54,7 @@ export function Deck({
         lit={lit}
         off={off}
         offLabel={offLabel}
+        listOpen={listOpen}
         busy={busy}
         onStudy={onStudy}
       />

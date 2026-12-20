@@ -3,7 +3,7 @@ import { isPackId } from "@fluency-arcade/core/packs/index";
 
 import { readAnswerRows } from "@/features/study/server/data/due";
 
-import { readAppBoards } from "./wordbookBoards";
+import { readWordbookBoards } from "./wordbookBoards";
 import { readWordbookGroups } from "./wordbookGroups";
 
 import "server-only";
@@ -27,7 +27,7 @@ export async function readAppWordbook(
   const rows = readAnswerRows(userId, packId);
   const [book, boards] = await Promise.all([
     readWordbookGroups(userId, packId, "all", rows),
-    readAppBoards(userId, packId, rows),
+    readWordbookBoards(userId, packId, rows),
   ]);
 
   return { book, boards };

@@ -2,10 +2,10 @@
 
 import { COACH } from "@fluency-arcade/core/config/game";
 import type { CoachPart } from "@fluency-arcade/core/features/coach/coachParts";
+import type { StikPose } from "@fluency-arcade/core/features/coach/stik";
 import type { CSSProperties, ReactNode } from "react";
 
 import { type CoachTip, fitsBeside, tipKey } from "@/features/coach/coachTip";
-import type { StikPose } from "@/features/coach/stik";
 
 import { LangSpan, wordBreakStyle } from "../../components/LangSpan";
 import { Stik } from "./Stik.tsx";

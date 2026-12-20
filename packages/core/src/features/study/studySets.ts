@@ -1,7 +1,7 @@
 /**
  * Study sets (#764): the cards a flashcard session deals, as a list of pack
  * items. DUE is the account's due cards in one prompt kind (`dueIdsOf`);
- * NEW WORDS, MISSED, TROUBLE WORDS and LEARNING are here; SCENE is a story
+ * NEW WORDS, MISSED, TROUBLE WORDS, LEARNING, JUST MET and SOLID are here; SCENE is a story
  * mode scene's words (`sceneWordIds`).
  */
 import { MAX_TIER } from "../../config/game.ts";
@@ -9,6 +9,7 @@ import type { AnswerRow } from "../../game/fsrs/dueCards.ts";
 import type { Difficulty } from "../../game/types.ts";
 import { findItem, wordsUpToTier } from "../../packs/index.ts";
 import type { LanguagePack } from "../../packs/types.ts";
+import type { Label } from "../wordbook/itemLabel.ts";
 import { troubleWords } from "../wordbook/troubleWords.ts";
 import { groupByLabel, labelItems } from "../wordbook/wordbookLabels.ts";
 
@@ -68,13 +69,51 @@ export const learningStudyIds = (
   pack: LanguagePack,
   rows: readonly AnswerRow[],
   now: Date,
-): string[] =>
-  groupByLabel(labelItems(rows, now))
-    .learning.map((i) => i.itemId)
-    .filter((id) => hasCard(pack, id));
+): string[] => labelStudyIds(pack, rows, now, "learning");
 
-/** The study shelf's own decks, in its order (#778). */
-export const SHELF_SETS = ["due", "new", "trouble", "learning"] as const;
+/**
+ * JUST MET (#1040): every item whose Wordbook label is NEW as of `now`
+ * (answered once or twice), most recently answered first as the Wordbook
+ * orders them, kept to what a flashcard shows.
+ */
+export const justMetStudyIds = (
+  pack: LanguagePack,
+  rows: readonly AnswerRow[],
+  now: Date,
+): string[] => labelStudyIds(pack, rows, now, "new");
+
+/**
+ * SOLID (#1040): every item whose Wordbook label is SOLID as of `now`, most
+ * recently answered first as the Wordbook orders them, kept to what a
+ * flashcard shows.
+ */
+export const solidStudyIds = (
+  pack: LanguagePack,
+  rows: readonly AnswerRow[],
+  now: Date,
+): string[] => labelStudyIds(pack, rows, now, "solid");
+
+/** One Wordbook label's group, in its order, kept to what a flashcard shows. */
+function labelStudyIds(
+  pack: LanguagePack,
+  rows: readonly AnswerRow[],
+  now: Date,
+  label: Label,
+): string[] {
+  return groupByLabel(labelItems(rows, now))
+    [label].map((i) => i.itemId)
+    .filter((id) => hasCard(pack, id));
+}
+
+/** The study shelf's own decks, in its order (#778, #1040). */
+export const SHELF_SETS = [
+  "due",
+  "new",
+  "trouble",
+  "learning",
+  "justMet",
+  "solid",
+] as const;
 
 /** The study sets the study screen shows as decks, in its order: the shelf's own, then the linked deck's (a link's SCENE or MISSED). */
 export const STUDY_SETS = [...SHELF_SETS, "scene", "missed"] as const;

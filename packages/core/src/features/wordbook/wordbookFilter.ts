@@ -2,6 +2,7 @@ import { FLASHCARDS_ID } from "../../config/game.ts";
 import { MINIGAME_PROMPT_KINDS } from "../../game/minigames/shared/ids.ts";
 import type { PromptKind } from "../../game/types.ts";
 import { packItems } from "../../packs/index.ts";
+import type { Topic } from "../../packs/topics.ts";
 import type { LanguagePack } from "../../packs/types.ts";
 
 /** A Wordbook tab's game filter: every game, one minigame (Word Strike covers both directions), or study mode's flashcards. */
@@ -44,11 +45,12 @@ type WhenFilter = "all" | "7" | "30";
  */
 type RunFilter = "any" | "2" | "3";
 
-/** The search box and the Game, Difficulty, When and RUN filters; unset unless this browser remembers them for the tab. */
+/** The search box and the Game, Difficulty, Topic, When and RUN filters; unset unless this browser remembers them for the tab. */
 export type WordbookFilters = {
   text: string;
   game: GameFilter;
   tier: "all" | number;
+  topic: "all" | Topic;
   when: WhenFilter;
   run: RunFilter;
 };
@@ -57,6 +59,7 @@ export const NO_FILTERS: WordbookFilters = {
   text: "",
   game: "all",
   tier: "all",
+  topic: "all",
   when: "all",
   run: "any",
 };
@@ -74,6 +77,8 @@ export type ItemFacts = {
   tier: number;
   /** The target word and every accepted answer or meaning. */
   words: string[];
+  /** The word's topics; none for an untagged word and for every other kind of item. */
+  topics: readonly Topic[];
 };
 
 /** Whether the search box or a filter is narrowing the list. */
@@ -81,6 +86,7 @@ export const isFiltering = (f: WordbookFilters): boolean =>
   f.text.trim() !== "" ||
   f.game !== "all" ||
   f.tier !== "all" ||
+  f.topic !== "all" ||
   f.when !== "all" ||
   f.run !== "any";
 
@@ -89,6 +95,7 @@ export const filtersOn = (f: WordbookFilters): number =>
   [
     f.game !== "all",
     f.tier !== "all",
+    f.topic !== "all",
     f.when !== "all",
     f.run !== "any",
   ].filter(Boolean).length;
@@ -132,7 +139,7 @@ const fold = (s: string): string =>
  * The entries that match the search and the filters, in their order. An
  * entry stays when its item has history in the chosen game (for Flashcards,
  * was `studied` there, since they share Word Strike's kinds), sits in the
- * chosen difficulty (tier), was last missed within the When window, is on a
+ * chosen difficulty (tier), is a word tagged with the chosen topic, was last missed within the When window, is on a
  * run at least as long as RUN in the chosen game, and any of its words
  * contains the search text.
  */
@@ -165,6 +172,10 @@ export function filterEntries<
     }
 
     if (f.tier !== "all" && item.tier !== f.tier) {
+      return false;
+    }
+
+    if (f.topic !== "all" && !item.topics.includes(f.topic)) {
       return false;
     }
 

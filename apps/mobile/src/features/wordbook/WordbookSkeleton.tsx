@@ -6,18 +6,26 @@ import { colors } from "@/theme/theme";
 
 import { AllProgress } from "./AllProgress";
 import { boardStyles } from "./boardStyles";
+import { focusStyles } from "./focusStyles";
 import { LABEL_COLOR, LabelMeter } from "./LabelMeter";
 import { Panel } from "./Panel";
 
 /** Each skeleton row's word block widths, so the column doesn't read as one bar. */
 const WIDTHS = [96, 72, 120, 84, 64] as const;
-/** FOCUS TODAY's item blocks, as wide as the board's loading moment draws them. */
-const CHIPS = [92, 104, 96, 74] as const;
+/** Trouble word and meaning widths, as round 56's loading board draws them. */
+const TROUBLE = [
+  [70, 210],
+  [84, 150],
+  [64, 230],
+  [76, 140],
+  [56, 190],
+] as const;
 
 /**
- * The Wordbook while the pack's words and the account's Wordbook load (board
- * Wb52, app, loading): FOCUS TODAY and PROGRESS with their headings and flat
- * blocks where their numbers go, then the panel with the tools' and rows'
+ * The Wordbook while the pack's words and the account's Wordbook load
+ * (boards Wb52 and Wb56FPhone, loading): FOCUS TODAY and PROGRESS with
+ * their headings and flat blocks where PRACTISE, the trouble words and the
+ * numbers go, in the board's own sizes (`focusStyles`), then the panel with the tools' and rows'
  * blocks. No spinner; hidden from screen readers but for one LOADING… line.
  */
 export function WordbookSkeleton() {
@@ -37,19 +45,7 @@ export function WordbookSkeleton() {
         importantForAccessibility="no-hide-descendants"
         style={styles.skeleton}
       >
-        <View style={boardStyles.board}>
-          <Text style={boardStyles.title}>{t("wordbook.focus.title")}</Text>
-          <View style={styles.chips}>
-            {CHIPS.map((width) => (
-              <View key={width} style={[styles.block, { width, height: 40 }]} />
-            ))}
-          </View>
-          <Text style={boardStyles.caption}>
-            {t("wordbook.focus.weakTitle")}
-          </Text>
-          <View style={[styles.block, styles.weak]} />
-          <View style={[styles.block, styles.action]} />
-        </View>
+        <FocusSkeleton />
         <View style={boardStyles.board}>
           <Text style={boardStyles.title}>{t("wordbook.progress.title")}</Text>
           <View style={styles.counts}>
@@ -89,14 +85,53 @@ export function WordbookSkeleton() {
   );
 }
 
+/** FOCUS TODAY while it loads: its headings, PRACTISE's block and the trouble words' rows of blocks. */
+function FocusSkeleton() {
+  const t = useTranslations();
+
+  return (
+    <View style={boardStyles.board}>
+      <Text style={boardStyles.title}>{t("wordbook.focus.title")}</Text>
+      <View style={focusStyles.due}>
+        <Text style={boardStyles.caption}>{t("wordbook.focus.dueTitle")}</Text>
+        <View style={focusStyles.dueBlock} />
+      </View>
+      <View style={focusStyles.part}>
+        <Text style={boardStyles.caption}>
+          {t("wordbook.focus.troubleTitle")}
+        </Text>
+        <View style={focusStyles.troubleBox}>
+          {TROUBLE.map(([word, meaning], i) => (
+            <View
+              key={word}
+              style={[
+                focusStyles.troubleRow,
+                i === TROUBLE.length - 1 && focusStyles.lastRow,
+              ]}
+            >
+              <View style={focusStyles.troubleWord}>
+                <View style={[styles.block, styles.word, { width: word }]} />
+                <View
+                  style={[styles.block, styles.meaning, { width: meaning }]}
+                />
+              </View>
+              <View style={[styles.block, styles.stat]} />
+            </View>
+          ))}
+        </View>
+      </View>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   // Read out, not shown: the blocks are what a sighted player sees.
   status: { position: "absolute", width: 1, height: 1, opacity: 0 },
   skeleton: { gap: 16 },
   block: { backgroundColor: colors.track },
-  chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  weak: { width: "78%", height: 18 },
-  action: { width: 152, height: 44 },
+  word: { maxWidth: "40%", height: 18 },
+  meaning: { maxWidth: "80%", height: 13, marginTop: 4 },
+  stat: { width: 90, height: 13 },
   counts: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   count: {
     width: "48.5%",
