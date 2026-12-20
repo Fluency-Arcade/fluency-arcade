@@ -11,7 +11,7 @@ import { signInButtons } from "./signInButtons.ts";
 
 describe("signInButtons", () => {
   it("puts Apple's and Google's native sign-in first on iPhone", () => {
-    assert.deepEqual(signInButtons("ios"), [
+    assert.deepEqual(signInButtons("ios", true), [
       { provider: "apple", native: true },
       { provider: "google", native: true },
       { provider: "github", native: false },
@@ -19,8 +19,17 @@ describe("signInButtons", () => {
     ]);
   });
 
+  it("keeps Google in the browser sheet on iPhone without an iOS client id", () => {
+    assert.deepEqual(signInButtons("ios", false), [
+      { provider: "apple", native: true },
+      { provider: "google", native: false },
+      { provider: "github", native: false },
+      { provider: "discord", native: false },
+    ]);
+  });
+
   it("keeps Apple in the browser sheet on Android, in its usual place", () => {
-    assert.deepEqual(signInButtons("android"), [
+    assert.deepEqual(signInButtons("android", false), [
       { provider: "google", native: true },
       { provider: "github", native: false },
       { provider: "discord", native: false },

@@ -12,10 +12,17 @@ import { BORDER, colors, fonts } from "@/theme/theme";
 
 import { API_URL, authClient } from "./authClient";
 import { EmailSignIn } from "./EmailSignIn";
-import { signInWithApple, signInWithGoogle } from "./nativeSignIn";
+import {
+  GOOGLE_IOS_CLIENT_ID,
+  signInWithApple,
+  signInWithGoogle,
+} from "./nativeSignIn";
 import { signInButtons } from "./signInButtons";
 
-const BUTTONS = signInButtons(Platform.OS === "ios" ? "ios" : "android");
+const BUTTONS = signInButtons(
+  Platform.OS === "ios" ? "ios" : "android",
+  GOOGLE_IOS_CLIENT_ID !== "",
+);
 
 /** A provider's page in the system browser sheet; resolves true when it failed. */
 async function signInInBrowser(provider: ProviderId) {
@@ -116,7 +123,8 @@ function ProviderButton({
  * here even where the web hides it (`shownProviders`): the release app talks
  * to the live server, which has Apple set up, and a dev build against a local
  * server without Apple's keys shows a button that fails (accepted on #660).
- * Apple on iPhone and Google sign in through their own native sheets and
+ * Apple on iPhone and Google (on iPhone once it has its iOS client id) sign
+ * in through their own native sheets and
  * buttons, which their brand rules keep unaltered, so they are the screen's
  * only controls not in pixel style; the other providers' pages open in the
  * system browser sheet. Once the session is in, the protected routes open the

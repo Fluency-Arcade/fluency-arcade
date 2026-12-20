@@ -13,7 +13,8 @@
     },
     "apps/mobile": {
       "entry": ["src/**/*.test.mts", "scripts/*.mts"],
-      "project": ["src/**/*.{ts,tsx,mts}", "scripts/**/*.mts"]
+      "project": ["src/**/*.{ts,tsx,mts}", "scripts/**/*.mts"],
+      "expo": { "config": ["app.json"] }
     }
   }
 }

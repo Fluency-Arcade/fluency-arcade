@@ -4,11 +4,20 @@ import * as Crypto from "expo-crypto";
 
 import { authClient, envText } from "./authClient";
 
+/**
+ * Google's iOS client id, empty until one is set up; without it, Google on
+ * iPhone stays the browser sheet (`signInButtons`).
+ */
+export const GOOGLE_IOS_CLIENT_ID = envText(
+  process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID,
+  "",
+);
+
 // Client ids are public; Google issues the app's ID tokens for the web
 // client, which the server already checks them against (ADR 0006).
 GoogleSignin.configure({
   webClientId: envText(process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID, ""),
-  iosClientId: envText(process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID, ""),
+  iosClientId: GOOGLE_IOS_CLIENT_ID,
 });
 
 /**
@@ -81,6 +90,11 @@ export async function signInWithGoogle(): Promise<boolean> {
     return false;
   }
 
+  // The app keeps its own session, never Google's: forgetting the account
+  // now makes the next sign-in open the picker again, even after this one
+  // fails or the session ends without SIGN OUT.
+  await signOutOfGoogle();
+
   if (response.data.idToken == null) {
     return true;
   }
@@ -97,10 +111,10 @@ export async function signInWithGoogle(): Promise<boolean> {
  * Forgets the Google account the picker chose, so the next sign-in opens the
  * picker again instead of signing straight back in to it.
  */
-export async function signOutOfGoogle() {
+async function signOutOfGoogle() {
   try {
     await GoogleSignin.signOut();
   } catch {
-    // The account is signed out already; the picker only skips one step.
+    // Nothing to forget; at worst the next sign-in skips the picker.
   }
 }
