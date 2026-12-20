@@ -1,6 +1,6 @@
 "use client";
 
-import type { LevelCheckState } from "@fluency-arcade/core/features/level-check/levelCheck";
+import type { Round } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 import { useId, useRef } from "react";
@@ -14,7 +14,8 @@ import l from "./level.module.css";
 const NO_OPTIONS: string[] = [];
 
 /**
- * The quick check (board Lv59BDesk, third screen): one of the words tapped
+ * The quick check (board Lv59BDesk, third screen), the level check's or the
+ * topic quick check (#996): one of the words tapped
  * at a time with four meanings, a row on a desktop (keys 1 to 4) and two by
  * two on a phone. An answer moves straight on, with no right or wrong shown.
  */
@@ -24,7 +25,7 @@ export function QuickStep({
   onAnswer,
 }: {
   pack: LanguagePack;
-  state: Extract<LevelCheckState, { step: "quick" }>;
+  state: { rounds: readonly Round[]; answered: number };
   onAnswer: (option: string) => void;
 }) {
   const t = useTranslations();

@@ -515,6 +515,8 @@ export const LEVEL_CHECK = {
   /** The quick check's words, and the misses that lower the level by one. */
   checkWords: 5,
   checkDrop: 2,
+  /** TOPICS YOU KNOW? (#996): at most this many topics, one band each. */
+  maxTopics: 3,
   /** A pack's `madeUp.json` holds at least this many words. */
   minMadeUp: 30,
   /** The solo game overs after a check that may nudge the difficulty. */

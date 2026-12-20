@@ -1,4 +1,4 @@
-import { levelNudge } from "@fluency-arcade/core/features/level-check/levelCheck";
+import { levelNudge } from "@fluency-arcade/core/features/level-check/levelNudge";
 import { useEffect, useEffectEvent, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";

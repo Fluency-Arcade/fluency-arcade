@@ -27,11 +27,14 @@ import {
 } from "./numberPrompts.ts";
 
 const korean = await loadPack("ko-en");
-// Chinese has sums, prices and counts, and no number spelling: heard only.
+// Chinese has sums, prices, counts and number spelling (#991).
 const chinese = await loadPack("zh-en");
-// Chinese with no words for sums, no currency and no counters: times and dates only, heard only.
+// Chinese with no words for sums, no currency and no counters: times and dates only.
 const { id, target, base, flag } = chinese.meta;
 const pack = { ...chinese, meta: { id, target, base, flag } };
+
+/** A written prompt as read, without the word joiners holding its units together. */
+const read = (text: string) => text.replaceAll("\u2060", "");
 
 /** Says a prompt the way a 12-hour clock would, and a price with a made-up sign, for the tests. */
 const say = (prompt: SaidPrompt) => ({
@@ -368,7 +371,7 @@ describe("startNumberDraw", () => {
     assert.ok(minutes(100, draw).some((m) => m % 15 !== 0));
   });
 
-  it("says a sum with the pack's own words, and a price as the app says it", () => {
+  it("writes a sum with + or − and says it with the pack's own words, and writes a price in 元", () => {
     const random = seededRandom("chinese");
     const draw = startNumberDraw(chinese, say, { year: 2027, random });
     const rounds = Array.from({ length: 60 }, () => draw.next());
@@ -376,18 +379,18 @@ describe("startNumberDraw", () => {
     const price = rounds.find((r) => r.number === "price");
 
     assert.ok(sum && price);
-    assert.match(sum.prompt.text, /^\d+ [+−] \d+$/);
+    assert.match(read(sum.prompt.text), /^\D+ [+−] \D+$/);
     assert.equal(sum.prompt.lang, "zh-CN");
     assert.ok(sum.said);
     assert.match(
-      sum.said.text,
+      read(sum.said.text),
       new RegExp(
-        `^\\d+ (${Object.values(chinese.meta.numbers ?? {}).join("|")}) \\d+$`,
+        `^\\D+ (${Object.values(chinese.meta.numbers ?? {}).join("|")}) \\D+$`,
       ),
     );
     assert.equal(sum.said.lang, "zh-CN");
     assert.equal(price.said, undefined);
-    assert.match(price.prompt.text, /^\$\d+ CNY$/);
+    assert.match(read(price.prompt.text), /^\D+元$/);
 
     for (const round of [sum, price]) {
       assert.match(round.reveal.text, /^\d+$/);
@@ -415,9 +418,10 @@ describe("startNumberDraw for counts", () => {
     );
 
     assert.ok(count);
-    assert.match(count.prompt.text, /^\d+\D+$/);
+    assert.equal(count.written, true);
+    assert.doesNotMatch(count.prompt.text, /\d/);
     assert.equal(count.prompt.lang, "zh-CN");
-    assert.equal(count.reveal.text, count.prompt.text.replace(/\D/g, ""));
+    assert.match(count.reveal.text, /^\d+$/);
     assert.match(count.promptId, /^numbers:count:\d+$/);
     assert.ok(isRightAnswer(chinese, count, count.reveal.text));
     assert.ok(!isRightAnswer(chinese, count, `${count.reveal.text}0`));
@@ -495,11 +499,13 @@ describe("startNumberDraw for a pack with number spelling (#878)", () => {
     assert.deepEqual(round.accepted, ["1545", "0345"]);
   });
 
-  it("leaves a pack with no spelling heard only, as the app says it", () => {
+  it("writes Chinese's ready screen round out, its boxes on the 24-hour clock (#991)", () => {
     const round = sampleNumberRound(chinese, say);
 
-    assert.equal(round.written, undefined);
-    assert.equal(round.prompt.text, "15h45");
+    assert.equal(read(round.prompt.text), "下午三点四十五分");
+    assert.equal(round.written, true);
+    assert.equal(round.reveal.text, "15:45");
+    assert.deepEqual(round.accepted, ["1545", "0345"]);
   });
 });
 

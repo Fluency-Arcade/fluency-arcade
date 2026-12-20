@@ -26,7 +26,7 @@ export function packCoverage(
   );
 
   return [...byTier]
-    .toSorted(([a], [b]) => a - b)
+    .sort(([a], [b]) => a - b)
     .map(([tier, tierItems]) => ({
       tier,
       size: tierItems.length,

@@ -1,7 +1,7 @@
 "use client";
 
 import type { ArcadeGame } from "@fluency-arcade/core/features/arcade/arcadeGames";
-import { levelNudge } from "@fluency-arcade/core/features/level-check/levelCheck";
+import { levelNudge } from "@fluency-arcade/core/features/level-check/levelNudge";
 import { useTranslations } from "next-intl";
 import { useEffect, useId, useState } from "react";
 

@@ -17,7 +17,8 @@ import l from "./level.module.css";
 /**
  * The result (board Lv59BDesk, fourth screen): YOUR LEVEL, the difficulty it
  * sets on the EASY / NORMAL / HARD row, what it means, each band and the
- * quick check's score, then START PLAYING, which sets it.
+ * quick check's score, then START PLAYING, which sets it and, on a pack
+ * that offers topics, opens TOPICS YOU KNOW? in this one's place (#996).
  */
 export function ResultStep({
   state,
@@ -69,7 +70,14 @@ export function ResultStep({
         aria-disabled={busy}
         // eslint-disable-next-line jsx-a11y/no-autofocus -- focus moves to the next action at the end, as at game over (docs/standards/ui-and-accessibility.md section 6).
         autoFocus
-        onClick={() => onStart(difficulty)}
+        onClick={(e) => {
+          // TOPICS YOU KNOW? opens in this one's place: a double-click's second click must not pick a topic.
+          if (e.detail > 1) {
+            return;
+          }
+
+          onStart(difficulty);
+        }}
       >
         {t("levelCheck.start")}
       </Button>
