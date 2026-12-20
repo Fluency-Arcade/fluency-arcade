@@ -13,23 +13,25 @@ import { ChevronIcon } from "../../components/icons/ChevronIcon";
 import { progressHref } from "../progress-page/progressUrl";
 import { LABEL_CLASS, LabelMeter } from "./GroupHead";
 import { ProgressCharts } from "./ProgressCharts";
-import { groupAnchor } from "./wordbookUrl";
 
 import b from "./boards.module.css";
 
 /**
  * PROGRESS (board Wb52Progress): one count per label in the list's order,
- * each a link to its group while it has items, over the SOLID ITEMS and RIGHT ANSWERS charts.
+ * each a link to its group (`countHref`) while it has items, over the SOLID ITEMS and RIGHT ANSWERS charts.
  * In the account's first week, a line takes the charts' place. ALL PROGRESS
  * under them opens the Progress page (board Pg53Entry). Under the DUE count,
  * how many items come due tomorrow (#603).
  */
 export function ProgressBoard({
   counts,
+  countHref,
   tomorrow,
   weeks,
 }: {
   counts: Record<Label, number>;
+  /** Where a label's count leads: its group, on this list or the other kind's; null while the search or filters hide it. */
+  countHref: (label: Label) => string | null;
   /** Items coming due tomorrow, following the search and filters; null while they load. */
   tomorrow: number | null;
   weeks: WordbookBoards["weeks"];
@@ -56,6 +58,7 @@ export function ProgressBoard({
             key={label}
             label={label}
             n={counts[label]}
+            href={countHref(label)}
             tomorrow={tomorrow}
           />
         ))}
@@ -76,17 +79,19 @@ export function ProgressBoard({
 }
 
 /**
- * One label's count, a link to its group while it has items. DUE's always
+ * One label's count, a link to its group while it has items and the group is listed. DUE's always
  * keeps the line under it, so nothing moves: "+n TOMORROW", empty at 0, a
  * block while `tomorrow` loads (null). Other labels leave `tomorrow` unused.
  */
 function LabelCount({
   label,
   n,
+  href,
   tomorrow,
 }: {
   label: Label;
   n: number;
+  href: string | null;
   tomorrow: number | null;
 }) {
   const t = useTranslations();
@@ -112,14 +117,14 @@ function LabelCount({
     </>
   );
 
-  // A label with no items has no group to jump to.
-  if (n === 0) {
+  // A label with no items, or whose group the search or filters hide, has no group to jump to.
+  if (n === 0 || href === null) {
     return <span className={className}>{inner}</span>;
   }
 
   return (
-    <a
-      href={`#${groupAnchor(label)}`}
+    <Link
+      href={href}
       className={className}
       aria-label={
         label === "due" && tomorrow
@@ -128,6 +133,6 @@ function LabelCount({
       }
     >
       {inner}
-    </a>
+    </Link>
   );
 }

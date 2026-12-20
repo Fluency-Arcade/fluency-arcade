@@ -66,7 +66,9 @@ const styles = StyleSheet.create({
     borderBottomWidth: 3,
     borderColor: colors.track,
   },
+  // Wraps beside the ×, which stays in the head on a narrow phone.
   title: {
+    flexShrink: 1,
     fontFamily: fonts.pixelBold,
     fontSize: 20,
     letterSpacing: 3,

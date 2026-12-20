@@ -49,6 +49,7 @@ export async function LearnScreen({
         <LearnArcade language={pack.meta.target.name} games={arcade} />
         <LearnWords difficulties={content.difficulties} />
         <LearnGrammar
+          packId={packId}
           grammar={content.grammar}
           count={content.counts.grammar}
         />

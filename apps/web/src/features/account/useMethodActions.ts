@@ -1,10 +1,10 @@
+import type { FreshSessionFailure } from "@fluency-arcade/core/features/account/freshSession";
 import type {
   ProviderId,
   SignInMethod,
 } from "@fluency-arcade/core/features/account/providers";
 import { useState } from "react";
 
-import type { FreshSessionFailure } from "./deleteAccount";
 import { unlinkProvider } from "./server/unlink";
 
 /** Why the last unlink didn't happen, and of which method. */

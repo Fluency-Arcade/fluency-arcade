@@ -20,6 +20,7 @@ import {
 import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
 import type { StudyShelf } from "@fluency-arcade/core/features/study/studyShelf";
 import { type RefObject, useEffect, useEffectEvent, useState } from "react";
+import { flushSync } from "react-dom";
 
 import { keyOwnedElsewhere } from "@/lib/keys";
 
@@ -188,7 +189,9 @@ export function useStudyBoard({
     const next = stepValue(BOARD_ROWS, row, delta, open.row);
     const board = boardRef.current;
 
-    setRow(next);
+    // Committed at once: the next key, which may arrive before React renders
+    // (two ↓ in one frame), reads the row it moved to, not the one before.
+    flushSync(() => setRow(next));
 
     if (board?.contains(document.activeElement)) {
       // The row itself, not its ▸, so Enter still starts and ←/→ step it.

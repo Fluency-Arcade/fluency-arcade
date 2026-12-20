@@ -12,8 +12,6 @@ const RULE_PROBLEMS = [
 ] as const;
 
 type RuleProblem = (typeof RULE_PROBLEMS)[number];
-/** Why a username can't be used: a rule, or `taken` by another account (checked against the database). */
-export type UsernameProblem = RuleProblem | "taken";
 
 /**
  * Offensive words a username may not hold as a whole word, ignoring case:

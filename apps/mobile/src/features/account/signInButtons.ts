@@ -3,15 +3,19 @@ import {
   PROVIDERS,
 } from "@fluency-arcade/core/features/account/providers";
 
+/** Providers with a native sheet on some device. */
+export type NativeProvider = Extract<ProviderId, "apple" | "google">;
+
 /**
- * Providers that sign in through their own native sheet. Apple has no native
+ * Providers that sign in, and link on the account page, through their own
+ * native sheet. Apple has no native
  * sign-in on Android, so it stays the browser sheet there; Google on iPhone
  * needs the iOS client id (`EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID`).
  */
-function nativeProviders(
+export function nativeProviders(
   os: "ios" | "android",
   iosGoogleClient: boolean,
-): ProviderId[] {
+): NativeProvider[] {
   if (os === "android") {
     return ["google"];
   }
@@ -29,9 +33,11 @@ export function signInButtons(os: "ios" | "android", iosGoogleClient: boolean) {
 
   return [
     ...native.map((provider) => ({ provider, native: true })),
-    ...PROVIDERS.filter((p) => !native.includes(p)).map((provider) => ({
-      provider,
-      native: false,
-    })),
+    ...PROVIDERS.filter((p) => !native.some((n) => n === p)).map(
+      (provider) => ({
+        provider,
+        native: false,
+      }),
+    ),
   ];
 }

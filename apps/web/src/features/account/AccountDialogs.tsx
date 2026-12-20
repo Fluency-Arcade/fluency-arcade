@@ -1,8 +1,7 @@
 "use client";
 
+import type { FreshSessionFailure } from "@fluency-arcade/core/features/account/freshSession";
 import { useRouter } from "next/navigation";
-
-import type { FreshSessionFailure } from "@/features/account/deleteAccount";
 
 import { DeleteAccountDialog } from "./DeleteAccountDialog";
 import { UsernameDialog } from "./UsernameDialog";

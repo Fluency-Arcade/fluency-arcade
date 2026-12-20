@@ -29,12 +29,15 @@ const dueNowOf = (
  */
 export function Boards({
   counts,
+  countHref,
   forecast,
   matches,
   boards,
 }: {
-  /** The list's label counts. */
+  /** Every item's label counts, both kinds. */
   counts: Record<Label, number>;
+  /** Where PROGRESS's count for a label leads. */
+  countHref: (label: Label) => string | null;
   /** DUE now and due tomorrow, following the search and filters; null while they load. */
   forecast: DueForecast | null;
   /** The rows the search and filters match; null when neither is on. */
@@ -49,6 +52,7 @@ export function Boards({
       />
       <ProgressBoard
         counts={counts}
+        countHref={countHref}
         tomorrow={forecast?.tomorrow ?? null}
         weeks={boards.weeks}
       />

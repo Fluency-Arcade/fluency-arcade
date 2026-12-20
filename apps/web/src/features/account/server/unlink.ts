@@ -1,5 +1,9 @@
 "use server";
 
+import {
+  type FreshSessionFailure,
+  freshSessionFailureOf,
+} from "@fluency-arcade/core/features/account/freshSession";
 import { PROVIDERS } from "@fluency-arcade/core/features/account/providers";
 import { isAPIError } from "better-auth/api";
 import { and, eq } from "drizzle-orm";
@@ -11,10 +15,6 @@ import { currentUserId, getAuth } from "../../../server/auth";
 import { USER_TAG } from "../../../server/data/user";
 import { getDb } from "../../../server/db";
 import { account } from "../../../server/schema";
-import {
-  type FreshSessionFailure,
-  freshSessionFailureOf,
-} from "../deleteAccount";
 
 // A provider, or `credential`: email and password.
 const methodSchema = z.enum([...PROVIDERS, "credential"]);

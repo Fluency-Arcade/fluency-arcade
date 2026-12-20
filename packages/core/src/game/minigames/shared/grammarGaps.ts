@@ -1,6 +1,6 @@
 /**
  * Grammar points under SENTENCES (#1005): which grammar points a pack
- * offers, the one a stored choice plays, and the gap sentences a game
+ * offers, the one a choice plays, and the gap sentences a game
  * deals with one chosen. A gap sentence tests its grammar point (`tests`),
  * so no tags are needed.
  */
@@ -36,11 +36,15 @@ export function offeredGrammar(pack: LanguagePack): GrammarItem[] {
     .sort((a, b) => a.tier - b.tier);
 }
 
-/** The grammar point a stored choice plays: it where the pack offers it; undefined (ALL) for ALL or any other. */
+/**
+ * The grammar point a choice plays (an Avalanche run address's `?grammar=`,
+ * #1031): it where the pack offers it; undefined (ALL) for none, ALL or any
+ * other.
+ */
 export const playedGrammar = (
   pack: LanguagePack,
-  stored: string,
-): string | undefined => offeredGrammar(pack).find((g) => g.id === stored)?.id;
+  chosen: string | null,
+): GrammarItem | undefined => offeredGrammar(pack).find((g) => g.id === chosen);
 
 /**
  * The gap sentences SENTENCES deals: with a `grammar` point the pack
@@ -57,5 +61,7 @@ export const sentencePool = (
   const played =
     grammar === undefined ? undefined : playedGrammar(pack, grammar);
 
-  return played ? grammarGaps(pack, played) : drawGaps(pack, difficulty, topic);
+  return played
+    ? grammarGaps(pack, played.id)
+    : drawGaps(pack, difficulty, topic);
 };

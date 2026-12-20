@@ -499,6 +499,8 @@ export const en = {
     answerBy: { type: "TYPE", pick: "PICK", build: "BUILD" },
     /** Dance-off's ANSWER IN (#839): the language its words are answered in, named by the pack. */
     answerInLabel: "Answer in",
+    /** The × on Avalanche run's grammar point chip (#1031), which goes back to the player's own settings: the point's form and name. */
+    grammarClear: "Stop playing only {form} {name}",
   },
   /** Wordbies (#595): word monsters walk at Stik; answer their words' translations to knock them out. */
   wordbies: {
@@ -1215,6 +1217,9 @@ export const en = {
     filterTitle: "FILTERS",
     /** The row holding the search and FILTER, named for screen readers. */
     toolsLabel: "Search and filters",
+    /** The switch over the groups (#1047): which kind of item the list shows. */
+    kinds: { words: "WORDS", phrases: "PHRASES" },
+    kindsLabel: "Show",
     filterAll: "ALL",
     /** A tab's or label group's count while filtered: how many match, of how many in all. */
     filteredCount: "{n}/{total}",

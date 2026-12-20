@@ -23,6 +23,9 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 /** PACK's words still asked, in pack order. */
 export const WORDS = words.filter((w) => !("retired" in w && w.retired));
 
+/** PACK's phrases still asked, in pack order. */
+export const PHRASES = phrases.filter((p) => !("retired" in p && p.retired));
+
 /** PACK's first gap sentence still asked. */
 export const GAP = gaps.find((g) => !("retired" in g && g.retired)) ?? gaps[0];
 
@@ -35,8 +38,8 @@ type Round = {
   answerMs: number | null;
 };
 
-/** Word Strike, the meaning shown: a right answer in the target language. */
-export const right = (word: (typeof WORDS)[number]): Round => ({
+/** Word Strike, the meaning shown: a right answer in the target language (a word's or a phrase's). */
+export const right = (word: { id: string; target: string }): Round => ({
   itemId: word.id,
   promptId: word.id,
   promptKind: "toTarget",
@@ -46,7 +49,10 @@ export const right = (word: (typeof WORDS)[number]): Round => ({
 });
 
 /** Word Strike, the meaning shown: `given` typed instead of the word. */
-export const wrong = (word: (typeof WORDS)[number], given = "zzzz"): Round => ({
+export const wrong = (
+  word: { id: string; target: string },
+  given = "zzzz",
+): Round => ({
   ...right(word),
   outcome: "wrong",
   given,
