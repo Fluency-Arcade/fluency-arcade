@@ -15,12 +15,13 @@ const FRONT: Record<StudySet, string> = {
   missed: "var(--rival)",
 };
 
-/** The mark on a front card: NEW WORDS' dash, TROUBLE WORDS' "!", LEARNING's two of the Wordbook meter's three squares (#778), JUST MET's one and SOLID's tick (#1040). */
+/** The mark on a front card: NEW WORDS' dash, TROUBLE WORDS' "!", LEARNING's two of the Wordbook meter's three squares (#778), JUST MET's edge and one square, SOLID's tick (#1040). */
 const MARK: Partial<Record<StudySet, string>> = {
   new: "M2 3h2v1h-2z",
   trouble: "M2 3h1v2h-1zM2 6h1v1h-1z",
   learning: "M1 4h1v1h-1zM3 4h1v1h-1z",
-  justMet: "M1 4h1v1h-1z",
+  // An ink edge round the pale NEW colour, so a lit JUST MET stands out more than a dim deck.
+  justMet: "M0 2h6v1h-6zM0 6h6v1h-6zM0 3h1v3h-1zM5 3h1v3h-1zM2 4h1v1h-1z",
   solid: "M1 4h1v1h-1zM2 5h1v1h-1zM3 4h1v1h-1zM4 3h1v1h-1z",
 };
 
