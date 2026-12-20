@@ -5,6 +5,7 @@ import {
   type InterfaceLang,
   interfaceLangInfo,
 } from "@fluency-arcade/core/i18n/interfaceLangs";
+import { unstable_rethrow } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { type RefObject, useActionState, useState } from "react";
 
@@ -40,7 +41,16 @@ export function PlayerLangDialog({
 
     try {
       saved = await changePlayerLang(picked);
-    } catch {
+    } catch (error) {
+      // The action's redirect to the language step is Next's control flow,
+      // not a failure: close, then let it through (Next.js: redirecting).
+      try {
+        unstable_rethrow(error);
+      } catch (redirect) {
+        onClose();
+        throw redirect;
+      }
+
       saved = false;
     }
 
