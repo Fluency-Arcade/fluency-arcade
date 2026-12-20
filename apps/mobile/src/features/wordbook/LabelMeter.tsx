@@ -25,7 +25,7 @@ const METER: Record<Label, readonly (keyof typeof SQUARE)[]> = {
   solid: ["on", "on", "on"],
 };
 
-/** A label's three squares, as its group header, its PROGRESS count and its focus items show them; hidden from screen readers. */
+/** A label's three squares, as its group header and its PROGRESS count show them; hidden from screen readers. */
 export function LabelMeter({ label, size }: { label: Label; size: number }) {
   return (
     <View
