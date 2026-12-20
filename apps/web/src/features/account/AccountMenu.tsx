@@ -23,6 +23,7 @@ export function AccountMenu({
   wordbookHref,
   daily,
   signOutFailed,
+  onFeedbackClose,
   onSignOut,
 }: {
   name: string;
@@ -34,6 +35,8 @@ export function AccountMenu({
   daily: DailyStatus | null;
   /** The last sign-out didn't work: the player is still signed in. */
   signOutFailed: boolean;
+  /** The feedback form closed: focus goes back to the menu's button. */
+  onFeedbackClose: () => void;
   onSignOut: () => Promise<void>;
 }) {
   const t = useTranslations();
@@ -49,7 +52,7 @@ export function AccountMenu({
       {daily && <DailyRow status={daily} />}
       <LanguageRow />
       <AccountRow />
-      <FeedbackRow />
+      <FeedbackRow onClose={onFeedbackClose} />
       {signOutFailed && (
         <p className={a.linkError} role="alert">
           {t("account.signOutFailed")}

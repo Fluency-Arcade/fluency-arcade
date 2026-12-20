@@ -109,14 +109,24 @@ export function AccountRow() {
   );
 }
 
-/** Opens Sentry's feedback form, removed again once it closes (Sentry's own-button example). */
+/**
+ * Opens Sentry's feedback form, removed again once it closes (Sentry's
+ * own-button example). The menu item that opened it is gone by then, so
+ * `onClose` puts focus back.
+ */
 async function openFeedback(
   feedback: NonNullable<ReturnType<typeof Sentry.getFeedback>>,
+  onClose: () => void,
 ) {
   const form = await feedback.createForm({
-    onFormClose: () => form.removeFromDom(),
-    onFormSubmitted: () => form.removeFromDom(),
+    onFormClose: close,
+    onFormSubmitted: close,
   });
+
+  function close() {
+    form.removeFromDom();
+    onClose();
+  }
 
   form.appendToDom();
   form.open();
@@ -126,7 +136,7 @@ async function openFeedback(
  * SEND FEEDBACK: Sentry's User Feedback form (ADR 0020). Not there when
  * Sentry is off (no DSN), as it would have nowhere to send.
  */
-export function FeedbackRow() {
+export function FeedbackRow({ onClose }: { onClose: () => void }) {
   const t = useTranslations();
   const feedback = Sentry.getFeedback();
 
@@ -137,7 +147,7 @@ export function FeedbackRow() {
   return (
     <MenuItem
       className={`${a.menuRow} ${a.menuRowNoIcon}`}
-      onSelect={() => void openFeedback(feedback)}
+      onSelect={() => void openFeedback(feedback, onClose)}
     >
       <span className={a.menuRowName}>{t("account.menu.feedback")}</span>
       <span aria-hidden="true">&gt;</span>
