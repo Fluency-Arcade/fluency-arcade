@@ -2,7 +2,11 @@
 
 import { COACH } from "@fluency-arcade/core/config/game";
 import type { CoachPart } from "@fluency-arcade/core/features/coach/coachParts";
-import { charMs } from "@fluency-arcade/core/features/coach/coachPhase";
+import {
+  charMs,
+  tipChars,
+} from "@fluency-arcade/core/features/coach/coachPhase";
+import { graphemes } from "@fluency-arcade/core/lib/graphemes";
 import type { CSSProperties, ReactNode } from "react";
 
 import { type CoachTip, fitsBeside, tipKey } from "@/features/coach/coachTip";
@@ -25,12 +29,6 @@ export type CoachLine<Tip extends object = CoachTip> = {
   pose: StikPose;
   text: readonly CoachPart[];
 };
-
-const segmenter = new Intl.Segmenter(undefined, { granularity: "grapheme" });
-
-/** A text's characters as the reader sees them (a letter and its accent are one). */
-const graphemes = (s: string) =>
-  Array.from(segmenter.segment(s), (g) => g.segment);
 
 /** The tip's characters, each its own span so typing reveals text already laid out. */
 function TypedText({ text }: { text: readonly CoachPart[] }) {
@@ -59,12 +57,6 @@ function TypedText({ text }: { text: readonly CoachPart[] }) {
   );
 }
 
-const charCount = (text: readonly CoachPart[]) =>
-  text.reduce(
-    (sum, p) => sum + graphemes(typeof p === "string" ? p : p.text).length,
-    0,
-  );
-
 /**
  * Stik the stats coach (design round 33): one Stik and one speech bubble
  * holding one tip and at most one button. It loads like a chat message: dots
@@ -87,7 +79,7 @@ export function CoachBubble({
   /** Sizes the reserved box for its screen, such as game over's shorter row. */
   className?: string;
 }) {
-  const chars = line ? charCount(line.text) : 0;
+  const chars = line ? tipChars(line.text) : 0;
   const shown = line ?? reserve;
   const { phase, skip } = useCoachPhase(line && tipKey(line.tip), chars);
   const talking = phase === "typing" || phase === "done";
