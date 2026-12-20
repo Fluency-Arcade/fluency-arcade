@@ -143,20 +143,44 @@
   visibility: hidden;
 }
 
-/* Avalanche run's grammar point from a Learn page (#1031): a chip at the row's end with the point's form and name, and its ×. */
+/*
+ * Avalanche run's grammar point from a Learn page (#1031): a chip with the
+ * point's form and name, and its ×. Out of the row's flow, so the row
+ * stays where it is without it and nothing moves as × removes it: under
+ * the row, centred and no wider than it, or beside it on a wide screen.
+ */
 .chip.grammar {
+  position: absolute;
+  top: calc(100% + 12px * var(--s));
+  left: 50%;
+  width: max-content;
   max-width: 100%;
   height: auto;
   min-height: calc(46px * var(--s));
   font-family: var(--font-words);
   font-size: calc(18px * var(--s));
   box-shadow: var(--btn-shadow);
+  translate: -50% 0;
 }
 
-/* The form stays whole (a pack's forms are short); the name wraps beside it. */
+@media (width >= 1200px) and (height >= 760px) {
+  .chip.grammar {
+    top: 0;
+    left: calc(100% + 10px * var(--s));
+    max-width: calc(380px * var(--s));
+    translate: none;
+  }
+}
+
+/* A long form (Polish's six forms of być) wraps in its half rather than pushing the × out; the name wraps beside it. */
 .grammarForm {
   flex: none;
-  white-space: nowrap;
+  max-width: 50%;
+  overflow-wrap: anywhere;
+}
+
+.grammarName {
+  min-width: 0;
 }
 
 .grammarClear {
@@ -194,6 +218,10 @@
 
   .help {
     width: 44px;
+  }
+
+  .chip.grammar {
+    font-size: 15px;
   }
 
   .icon,
