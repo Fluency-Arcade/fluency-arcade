@@ -1274,6 +1274,7 @@ export const ko = {
         difficulty: "난이도",
         prompt: "문제",
         topic: "주제",
+        grammar: "문법",
       },
       change: "{n, select, 0 {±0} other {{n, number, ::sign-always}}}",
       changeAria: "이번 주 {change}",
@@ -1283,6 +1284,10 @@ export const ko = {
       inDifficulty: "{name} 항목에서",
       inPrompt: "{name} 문제에서",
       inTopic: "{name}에서",
+      forGrammar: "{name}의",
+      wasLabel: "이전 {label}",
+      grammarLabelAria:
+        "{name}: {label}{was, select, none {} other {, 일주일 전에는 {was}}}",
       topicSolid: "{solid}/{words}",
       topicSolidAria: "{name} 단어 {words}개 중 {solid}개 탄탄함, {share}%",
       per: "{where}, {per}",
@@ -1293,6 +1298,8 @@ export const ko = {
           "댄스 배틀의 단어는 웹에서 {listening}(으)로 세요(휴대폰 앱에서는 입력도 할 수 있을 때까지 다른 방향으로). 문장과 문장 만들기는 빈칸 문장으로 세요. 문제 줄은 탄탄한 카드를 세요: 한 항목이 한쪽으로는 탄탄하고 다른 쪽으로는 아닐 수 있어요.",
         topic:
           "주제 줄은 이 팩에서 그 주제의 모든 단어를 세요. 플레이했든 안 했든, 주제 설정이 보여 주는 대로요. 두 주제에 있는 단어는 양쪽에서 세요.",
+        grammar:
+          "문법 줄은 문법 하나를 모든 게임의 빈칸 문장으로 세요. 단어장이 주는 표시를 보여 주고, 바뀌었으면 지난주 표시도 보여 줘요. 작은 차트는 정답 비율이에요.",
       },
     },
     firstWeekChart: "이 차트는 일주일 동안 플레이하면 시작돼요.",

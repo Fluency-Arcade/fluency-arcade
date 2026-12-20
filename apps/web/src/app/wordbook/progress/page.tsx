@@ -7,9 +7,7 @@ import {
   readWindow,
 } from "@fluency-arcade/core/features/progress-page/progressParams";
 import type { ProgressWindow } from "@fluency-arcade/core/features/progress-page/progressSeries";
-import { offeredTopics } from "@fluency-arcade/core/game/minigames/shared/topicWords";
 import { getPackShell, loadPack } from "@fluency-arcade/core/packs/index";
-import type { Topic } from "@fluency-arcade/core/packs/topics";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
 import type { Metadata } from "next";
 import { Suspense } from "react";
@@ -18,7 +16,11 @@ import { InScreen } from "@/components/InScreen";
 import { AreaFallback } from "@/components/ScreenFallbacks";
 import { shownPackId } from "@/features/language/packCookie";
 import { readChosenPack } from "@/features/language/server/chosenPack";
-import { BreakdownTable } from "@/features/progress-page/BreakdownTable";
+import {
+  BreakdownTable,
+  type OfferedRows,
+} from "@/features/progress-page/BreakdownTable";
+import { offeredRows } from "@/features/progress-page/offeredRows";
 import { ProgressScreen } from "@/features/progress-page/ProgressScreen";
 import {
   BreakdownSkeleton,
@@ -77,9 +79,15 @@ async function Page({
   // Before a language is chosen the page, like the Wordbook, shows the default pack.
   const packId = shownPackId(await readChosenPack());
   const pack = getPackShell(packId);
-  // TOPIC's rows, and its link only where the pack offers topics.
-  const topics = offeredTopics(await loadPack(packId), "words");
-  const by = readBy(params, breakdownsOf(topics));
+  // TOPIC's and GRAMMAR's rows, and each link only where the pack offers them.
+  const offered = offeredRows(await loadPack(packId));
+  const by = readBy(
+    params,
+    breakdownsOf({
+      topics: offered.topics,
+      grammar: offered.grammar.map((g) => g.id),
+    }),
+  );
   const language = pack.meta.target.name;
 
   return (
@@ -112,14 +120,14 @@ async function Page({
             window={window}
             by={by}
             pack={pack}
-            topics={topics}
+            offered={offered}
           />
         }
       >
         <Table
           packId={packId}
           pack={pack}
-          topics={topics}
+          offered={offered}
           window={window}
           by={by}
         />
@@ -164,13 +172,13 @@ async function Charts({
 async function Table({
   packId,
   pack,
-  topics,
+  offered,
   window,
   by,
 }: {
   packId: string;
   pack: PackShell;
-  topics: readonly Topic[];
+  offered: OfferedRows;
   window: ProgressWindow;
   by: Breakdown;
 }) {
@@ -187,7 +195,7 @@ async function Table({
         window={window}
         by={by}
         pack={pack}
-        topics={topics}
+        offered={offered}
         rows={rows}
       />
     )

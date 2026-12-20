@@ -13,6 +13,7 @@ import type {
 } from "../../game/types.ts";
 import { answered } from "./wordbiesAnswer.ts";
 import { resumed } from "./wordbiesPause.ts";
+import { noRoom, type Room, roomFor, walkedClear } from "./wordbiesRoom.ts";
 import { tagLevelAt } from "./wordbiesTags.ts";
 import { waveOf, waveSize } from "./wordbiesWaves.ts";
 
@@ -80,8 +81,10 @@ export interface WordbiesState {
   sent: number;
   /** Wordbies knocked out this wave, for the wave bar. */
   knocked: number;
-  /** When the next Wordbie may set off. */
+  /** When the next Wordbie may set off, if the last has walked clear (`room`). */
   nextSpawnAt: number;
+  /** How far apart the scene's Wordbies and tags stand, from its size (`room`); kept over play again. */
+  room: Room;
   /** The WAVE band shows until this time; null when it isn't showing. */
   bandUntil: number | null;
   /** When the tab was hidden, pausing the run; null while it plays. */
@@ -132,7 +135,9 @@ export type WordbiesAction =
   /** The tab was hidden: Wordbies stop and nothing arrives. */
   | { type: "pause"; at: number }
   /** The tab is visible again: every time on the run clock moves on by the pause. */
-  | { type: "resume"; at: number };
+  | { type: "resume"; at: number }
+  /** The scene's size changed: its walk, a Wordbie and its widest tag, in pixels (#1115). */
+  | { type: "room"; walk: number; wordbie: number; tag: number };
 
 /**
  * How long a Wordbie had walked when the run last came back from a pause; 0
@@ -157,6 +162,7 @@ export function initialWordbies(best: number | null = null): WordbiesState {
     sent: 0,
     knocked: 0,
     nextSpawnAt: 0,
+    room: noRoom,
     bandUntil: null,
     pausedAt: null,
     resumedAt: null,
@@ -182,14 +188,16 @@ export function initialWordbies(best: number | null = null): WordbiesState {
 /**
  * Whether a Wordbie should set off at `at`: during play, while the wave has
  * more to send and the scene has room, a spawn gap after the last one (or
- * once the WAVE band is over: the wave's first sets off then).
+ * once the WAVE band is over: the wave's first sets off then), and once the
+ * last has walked clear of where it sets off.
  */
 export function spawnDue(state: WordbiesState, at: number): boolean {
   return (
     live(state) &&
     state.sent < waveSize(state.wave) &&
     state.walking.length < WORDBIES.maxOnScreen &&
-    at >= state.nextSpawnAt
+    at >= state.nextSpawnAt &&
+    walkedClear(state.walking, state.room, at)
   );
 }
 
@@ -294,6 +302,7 @@ export function wordbiesReducer(
     case "countdown":
       return {
         ...initialWordbies(state.best),
+        room: state.room,
         difficulty: action.difficulty,
         answerBy: action.answerBy,
         phase: "countdown",
@@ -333,7 +342,12 @@ export function wordbiesReducer(
             round: action.round,
             spawnAt: action.at,
             walkMs,
-            tagLevel: tagLevelAt(state.walking, action.at, walkMs),
+            tagLevel: tagLevelAt(
+              state.walking,
+              action.at,
+              walkMs,
+              state.room.tagShare,
+            ),
             showsAnswer: state.answerBy === "type",
           },
         ],
@@ -358,6 +372,12 @@ export function wordbiesReducer(
       return live(state) ? { ...state, pausedAt: action.at } : state;
     case "resume":
       return resumed(state, action.at);
+
+    case "room": {
+      const room = roomFor(action.walk, action.wordbie, action.tag);
+
+      return room ? { ...state, room } : state;
+    }
 
     default: {
       const unhandled: never = action;

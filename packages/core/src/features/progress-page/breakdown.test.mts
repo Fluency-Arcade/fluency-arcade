@@ -1,7 +1,8 @@
 /**
  * Unit tests for the Progress page's breakdown table (#605): one row per
- * game, difficulty, prompt kind or offered topic (#1003), always all of
- * them, each with its own series and this week's change.
+ * game, difficulty, prompt kind, offered topic (#1003) or offered grammar
+ * point (#1032), always all of them, each with its own series and this
+ * week's change.
  *
  *   pnpm test
  */
@@ -47,7 +48,9 @@ const topics = new Map([
   ["travel", new Set(["a", "c"])],
   ["home", new Set(["f"])],
 ] as const);
-const items = { tierOf, topics };
+/** Offered grammar points, in their order: g2 before g1. */
+const grammar = ["g2", "g1", "g3"];
+const items = { tierOf, topics, grammar };
 
 const rowsBy = (
   by: Parameters<typeof breakdownRows>[0],
@@ -211,6 +214,26 @@ describe("breakdownRows: TOPIC", () => {
     assert.equal(rows[2].words, 1);
   });
 
+  it("works out each row from its own words' rounds alone: other items' rounds change neither its figures nor its cost", () => {
+    const mine = [60, 30, 10, 1].flatMap((d) => [
+      row("a", d),
+      row("b", d, "word-strike", "toTarget", d === 10 ? "wrong" : "correct"),
+      row("c", d),
+    ]);
+    // 2,000 items in no topic, 20 rounds each over the last 40 days.
+    const others = Array.from({ length: 2000 }, (_, i) =>
+      Array.from({ length: 20 }, (_, d) => row(`w${String(i)}`, 2 * d + 1)),
+    ).flat();
+    const alone = rowsBy("topic", mine);
+    const start = performance.now();
+    const among = rowsBy("topic", [...mine, ...others]);
+    const took = performance.now() - start;
+
+    assert.deepEqual(among, alone);
+    // Replaying every item's cards per row took seconds here; a row's own rounds take milliseconds.
+    assert.ok(took < 300, `took ${String(Math.round(took))}ms`);
+  });
+
   it("has no words count on other rows", () => {
     assert.equal(rowsBy("game", [row("a", 1)])[0].words, null);
   });
@@ -247,13 +270,107 @@ describe("breakdownTopics", () => {
     assert.equal(got.get("travel")?.has("old"), false);
   });
 
-  it("offers TOPIC only when there are offered topics", () => {
-    assert.deepEqual(breakdownsOf([]), ["game", "difficulty", "prompt"]);
-    assert.deepEqual(breakdownsOf(["food"]), [
+  it("offers TOPIC only when there are offered topics, and GRAMMAR only when there are offered grammar points", () => {
+    assert.deepEqual(breakdownsOf({ topics: [], grammar: [] }), [
+      "game",
+      "difficulty",
+      "prompt",
+    ]);
+    assert.deepEqual(breakdownsOf({ topics: ["food"], grammar: [] }), [
       "game",
       "difficulty",
       "prompt",
       "topic",
     ]);
+    assert.deepEqual(breakdownsOf({ topics: [], grammar: ["g1"] }), [
+      "game",
+      "difficulty",
+      "prompt",
+      "grammar",
+    ]);
+    assert.deepEqual(breakdownsOf({ topics: ["food"], grammar: ["g1"] }), [
+      "game",
+      "difficulty",
+      "prompt",
+      "topic",
+      "grammar",
+    ]);
+  });
+});
+
+describe("breakdownRows: GRAMMAR", () => {
+  it("has a row per offered grammar point, in the order given, and only those", () => {
+    const rows = rowsBy("grammar", [
+      row("g1", 2, "gap-guard", "gap"),
+      row("x", 2, "gap-guard", "gap"),
+    ]);
+
+    assert.deepEqual(
+      rows.map((r) => r.key),
+      ["g2", "g1", "g3"],
+    );
+  });
+
+  it("counts the point's rounds from every game and prompt kind but Typing race", () => {
+    const [, g1] = rowsBy("grammar", [
+      row("g1", 3, "gap-guard", "gap"),
+      row("g1", 3, "sentence-building", "gap", "wrong"),
+      row("g1", 2, "listening", "gap"),
+      row("g1", 2, "flashcards", "toBase", "wrong"),
+      row("g1", 1, "typing-race", "typing", "wrong"),
+      row("g2", 1, "gap-guard", "gap", "wrong"),
+    ]);
+
+    assert.equal(g1.series?.window.right, 0.5);
+  });
+
+  it("reads NOT PLAYED YET for a point never answered, with no label", () => {
+    const rows = rowsBy("grammar", [row("g1", 2, "gap-guard", "gap")]);
+
+    assert.equal(rows[0].series, null);
+    assert.equal(rows[0].label, null);
+    assert.equal(rows[2].series, null);
+  });
+
+  it("gives the point's label now, and the one it had a week ago when different", () => {
+    const rows = rowsBy("grammar", [
+      // g2: SOLID a week ago and now.
+      row("g2", 60, "gap-guard", "gap"),
+      row("g2", 55, "gap-guard", "gap"),
+      row("g2", 30, "gap-guard", "gap"),
+      row("g2", 1, "gap-guard", "gap"),
+      // g1: answered once 8 days ago, so NEW a week ago; twice since.
+      row("g1", 8, "gap-guard", "gap"),
+      row("g1", 3, "gap-guard", "gap"),
+      row("g1", 2, "gap-guard", "gap"),
+    ]);
+
+    assert.equal(rows[0].label?.now, "solid");
+    assert.equal(rows[0].label.was, null);
+    assert.equal(rows[1].label?.was, "new");
+    assert.notEqual(rows[1].label.now, "new");
+  });
+
+  it("works out each row from its own rounds alone: other items' rounds change neither its figures nor its cost", () => {
+    const mine = [30, 20, 9, 3, 1].flatMap((d) => [
+      row("g1", d, "gap-guard", "gap"),
+      row("g2", d, "gap-guard", "gap", d === 3 ? "wrong" : "correct"),
+    ]);
+    // 2,000 other items, 20 rounds each over the last 40 days.
+    const others = Array.from({ length: 2000 }, (_, i) =>
+      Array.from({ length: 20 }, (_, d) => row(`w${String(i)}`, 2 * d + 1)),
+    ).flat();
+    const alone = rowsBy("grammar", mine);
+    const start = performance.now();
+    const among = rowsBy("grammar", [...mine, ...others]);
+    const took = performance.now() - start;
+
+    assert.deepEqual(among, alone);
+    // Replaying every item's cards per row took seconds here; a row's own rounds take milliseconds.
+    assert.ok(took < 300, `took ${String(Math.round(took))}ms`);
+  });
+
+  it("has no label on other rows", () => {
+    assert.equal(rowsBy("game", [row("a", 1)])[0].label, null);
   });
 });

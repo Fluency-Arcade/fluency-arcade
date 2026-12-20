@@ -119,7 +119,11 @@ export function useWordbies(
   const answer = (given: string) =>
     dispatch(answerAction(stateRef.current, pack, given, performance.now()));
 
-  return { state, start, answer };
+  /** The scene's size changed: its walk, a Wordbie and its widest tag, in points, so they never overlap (#1115). */
+  const room = (walk: number, wordbie: number, tag: number) =>
+    dispatch({ type: "room", walk, wordbie, tag });
+
+  return { state, start, answer, room };
 }
 
 /** Plays a run's sounds (ADR 0016): each change in what it shows plays the sounds `wordbiesSounds` picks for it, once, unless sound is off. */

@@ -9,12 +9,13 @@ import type { ProgressWindow } from "@fluency-arcade/core/features/progress-page
 import { focusKindName } from "@fluency-arcade/core/features/wordbook/focusKindName";
 import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
 import type { Topic } from "@fluency-arcade/core/packs/topics";
-import type { PackShell } from "@fluency-arcade/core/packs/types";
+import type { GrammarItem, PackShell } from "@fluency-arcade/core/packs/types";
 import Link from "next/link";
 
 import { getTranslationsIn } from "@/i18n/shellTranslations";
 
 import { BreakdownList } from "./BreakdownList";
+import { grammarName } from "./GrammarName";
 import { progressHref } from "./progressUrl";
 import { RowCharts } from "./RowCharts";
 import { RowHead } from "./RowHead";
@@ -22,10 +23,23 @@ import { RowHead } from "./RowHead";
 import b from "./breakdown.module.css";
 import p from "./progress.module.css";
 
-/** A row's name, and how its charts' captions name it ("in Word Strike"). */
+/** The rows a pack offers beyond the fixed ones: TOPIC's topics and GRAMMAR's grammar points (`offeredGrammar`), each in its order. */
+export interface OfferedRows {
+  topics: readonly Topic[];
+  grammar: readonly GrammarItem[];
+}
+
+/** The offered rows as the core names them: grammar points by id. */
+const offeredIds = ({ topics, grammar }: OfferedRows) => ({
+  topics,
+  grammar: grammar.map((g) => g.id),
+});
+
+/** A row's name, in words for aria labels (`spoken`), and how its charts' captions name it ("in Word Strike"). */
 async function rowName(
   k: RowKey,
   pack: PackShell,
+  offered: OfferedRows,
   locale: InterfaceLang | undefined,
 ) {
   const t = await getTranslationsIn(locale);
@@ -34,6 +48,7 @@ async function rowName(
     case "game":
       return {
         name: t(`modes.${k.key}`).toUpperCase(),
+        spoken: t(`modes.${k.key}`),
         where: t("progressPage.breakdown.inGame", {
           name: t(`modes.${k.key}`),
         }),
@@ -44,6 +59,7 @@ async function rowName(
 
       return {
         name,
+        spoken: name,
         where: t("progressPage.breakdown.inDifficulty", {
           name: name.toLowerCase(),
         }),
@@ -55,6 +71,7 @@ async function rowName(
 
       return {
         name: name.toUpperCase(),
+        spoken: name,
         where:
           k.key === "gap" || k.key === "matching"
             ? t("progressPage.breakdown.inGame", { name: name.toLowerCase() })
@@ -67,26 +84,40 @@ async function rowName(
 
       return {
         name,
+        spoken: name.toLowerCase(),
         where: t("progressPage.breakdown.inTopic", {
           name: name.toLowerCase(),
         }),
       };
     }
+
+    case "grammar": {
+      const { name, spoken, form } = grammarName(
+        offered.grammar.find((g) => g.id === k.key),
+        pack,
+      );
+
+      return {
+        name,
+        spoken,
+        where: t("progressPage.breakdown.forGrammar", { name: form }),
+      };
+    }
   }
 }
 
-/** The GAME / DIFFICULTY / PROMPT / TOPIC switch (TOPIC only where the pack offers topics), each a link to its URL so Back and reload keep it. */
+/** The GAME / DIFFICULTY / PROMPT / TOPIC / GRAMMAR switch (TOPIC and GRAMMAR only where the pack offers them), each a link to its URL so Back and reload keep it. */
 async function BreakdownSwitch({
   window,
   by,
-  topics,
+  offered,
   locale,
 }: {
   window: ProgressWindow;
   by: Breakdown;
-  topics: readonly Topic[];
+  offered: OfferedRows;
   /** The static shell's language, in the page's fallback; none is the course's. */
-  locale?: InterfaceLang;
+  locale?: InterfaceLang | undefined;
 }) {
   const t = await getTranslationsIn(locale);
 
@@ -95,7 +126,7 @@ async function BreakdownSwitch({
       aria-label={t("progressPage.breakdown.switchLabel")}
       className={`${p.switch} ${b.switch}`}
     >
-      {breakdownsOf(topics).map((k) => (
+      {breakdownsOf(offeredIds(offered)).map((k) => (
         <Link
           key={k}
           href={progressHref(window, k)}
@@ -121,34 +152,47 @@ export async function BreakdownTable({
   window,
   by,
   pack,
-  topics,
+  offered,
   rows,
   locale,
 }: {
   window: ProgressWindow;
   by: Breakdown;
   pack: PackShell;
-  /** The pack's offered topics (`offeredTopics`): TOPIC's rows, and no TOPIC when empty. */
-  topics: readonly Topic[];
+  /** TOPIC's and GRAMMAR's rows, and neither switch when it has none. */
+  offered: OfferedRows;
   /** Null while loading. */
   rows: BreakdownRow[] | null;
   /** The static shell's language, in the page's fallback; none is the course's. */
-  locale?: InterfaceLang;
+  locale?: InterfaceLang | undefined;
 }) {
   const t = await getTranslationsIn(locale);
   const entries: { k: RowKey; row: BreakdownRow | null }[] = rows
     ? rows.map((row) => ({ k: row, row }))
-    : rowKeys(by, topics).map((k) => ({ k, row: null }));
+    : rowKeys(by, offeredIds(offered)).map((k) => ({ k, row: null }));
   const listRows = await Promise.all(
     entries.map(async ({ k, row }) => {
-      const { name, where } = await rowName(k, pack, locale);
+      const { name, spoken, where } = await rowName(k, pack, offered, locale);
 
       return {
         id: k.key,
-        head: <RowHead name={name} row={row} locale={locale} />,
+        head: (
+          <RowHead
+            name={name}
+            spoken={spoken}
+            point={k.by === "grammar"}
+            row={row}
+            locale={locale}
+          />
+        ),
         unplayed: row !== null && row.series === null,
         charts: row?.series ? (
-          <RowCharts window={window} series={row.series} where={where} />
+          <RowCharts
+            window={window}
+            series={row.series}
+            where={where}
+            solid={k.by !== "grammar"}
+          />
         ) : null,
       };
     }),
@@ -163,7 +207,7 @@ export async function BreakdownTable({
         <BreakdownSwitch
           window={window}
           by={by}
-          topics={topics}
+          offered={offered}
           locale={locale}
         />
       </div>

@@ -204,6 +204,8 @@ export const WORDBIES = {
   maxOnScreen: 5,
   /** Two Wordbies closer than this share of the walk are close enough for their word tags to meet. */
   tagNear: 0.35,
+  /** The pixels kept clear between two Wordbies, and between two tags at one level, on a narrow scene (#1115). */
+  roomPx: 8,
   /** The heights a word tag can sit at: on its Wordbie, then one tag higher each level. */
   tagLevels: 3,
   /** How long a wrong answer locks the input. */

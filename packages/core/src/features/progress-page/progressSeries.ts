@@ -45,7 +45,10 @@ export type ProgressSeries = {
 };
 
 const DAY_MS = 86_400_000;
-const FIRST_WEEK_MS = 7 * DAY_MS;
+
+/** A week: the first week's length and how far back a row's change looks. */
+export const WEEK_MS = 7 * DAY_MS;
+const FIRST_WEEK_MS = WEEK_MS;
 
 /** Points each rolling window draws at most, and how long each is. */
 const ROLLING = {

@@ -101,10 +101,19 @@
 }
 
 .name {
+  min-width: 0;
   font-size: 14px;
   font-weight: 700;
   line-height: 18px;
   letter-spacing: 2px;
+
+  /* A word longer than the card (a grammar point's form) breaks anywhere rather than leave it. */
+  overflow-wrap: anywhere;
+}
+
+/* A grammar row's form and meaning are words: the words font, as the Learn page and the grammar chip draw them. */
+.words {
+  font-family: var(--font-words);
 }
 
 .cardUnplayed .name {
@@ -146,6 +155,35 @@
 
   /* As tall as the three figure lines, so a card never played is as tall as a played one. */
   min-height: calc(3 * var(--figure-line) + 2 * var(--figure-gap));
+}
+
+/* A grammar row's label and the one before it need the card's width: RIGHT and SPEED beside the ring, the label under them. */
+.pointBody {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--figure-gap) 12px;
+
+  /* The ring beside two lines, then the label's, so a card never played is as tall as a played one. */
+  min-height: calc(var(--ring-size) + var(--figure-gap) + var(--figure-line));
+}
+
+.pointBody > .lines {
+  display: contents;
+}
+
+.pointBody > .ring,
+.pointBody > .notPlayed {
+  grid-row: 1 / 3;
+}
+
+.pointBody .line:nth-child(2) {
+  grid-row: 3;
+  grid-column: 1 / -1;
+}
+
+.pointBody .line:last-child {
+  grid-row: 2;
+  grid-column: 2;
 }
 
 .ring {
@@ -204,6 +242,13 @@
   white-space: nowrap;
 }
 
+/* A grammar row's label: its three-square meter, then its name. */
+.labelValue {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
 .pips {
   display: flex;
   gap: 2px;
@@ -245,13 +290,19 @@
 }
 
 .sparkBar,
-.sparkNow {
+.sparkNow,
+.sparkGap {
   flex: 1 1 0;
   background: var(--line);
 }
 
 .sparkNow {
   background: var(--player);
+}
+
+/* A grammar row's point without answers: its slot left empty, so it never reads as 0% right. */
+.sparkGap {
+  background: none;
 }
 
 /* ---------- An opened card's charts ---------- */
@@ -266,6 +317,11 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
+}
+
+/* A grammar row's three charts (no SOLID) fill the row. */
+.chartsThree {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .mini {
@@ -350,6 +406,11 @@
 
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  /* Two by two, the third of three takes the whole row. */
+  .chartsThree > :last-child {
+    grid-column: 1 / -1;
+  }
 }
 
 /* ---------- Under 400px: SPEED's line across the card, under the ring ---------- */
@@ -376,6 +437,22 @@
   .line:last-child {
     grid-column: 1 / -1;
   }
+
+  /* A grammar card: RIGHT beside the ring, then SPEED's line and its label's, each across the card (same specificity as the rules above, so these come after them). */
+  .pointBody {
+    min-height: calc(
+      var(--ring-size) + 2 * (var(--figure-gap) + var(--figure-line))
+    );
+  }
+
+  .pointBody .line:last-child {
+    grid-row: 3;
+    grid-column: 1 / -1;
+  }
+
+  .pointBody .line:nth-child(2) {
+    grid-row: 4;
+  }
 }
 
 /* ---------- Under 340px: an opened card's charts one across ---------- */
@@ -383,6 +460,19 @@
 @container progress (width < 340px) {
   .charts {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Under 320px: a grammar row's label line without its caption ---------- */
+
+@container progress (width < 320px) {
+  /* The label and the one before it need the whole line; the meter and the label name it. */
+  .pointBody .line:nth-child(2) {
+    justify-content: flex-end;
+  }
+
+  .pointBody .line:nth-child(2) > .label {
+    display: none;
   }
 }
 
@@ -394,6 +484,11 @@
     grid-auto-flow: row;
     width: 100%;
     margin-inline-start: 0;
+  }
+
+  /* An odd last link takes the whole row, so no empty cell is left. */
+  .top > .switch > a:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 
   .cards {
