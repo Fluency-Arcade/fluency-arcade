@@ -840,7 +840,7 @@ signedIn(
       page.locator("[inert] section[aria-labelledby=breakdown-name]"),
     ).toHaveCount(0);
 
-    for (const width of [390, 600, 768, 1280]) {
+    for (const width of [390, 600, 1000, 1280]) {
       await page.setViewportSize({ width, height: 900 });
       const [card, head, box] = await Promise.all(
         [table, name, nav].map((l) => l.boundingBox()),
@@ -876,7 +876,7 @@ async function seedPlayed(page: Page, userId: string) {
   );
 }
 
-// Two-digit counts once wrapped a topic row's SOLID onto two lines between 768 and 1199px (#1003).
+// Two-digit counts once wrapped a topic row's SOLID onto two lines between 768 and 1199px (#1003); its cards are narrowest just above 600 and 1000px.
 signedIn(
   "a topic row's SOLID stays on one line with the widest figure, at every layout",
   async ({ page, signedIn: player }) => {
@@ -890,14 +890,14 @@ signedIn(
     await expect(solid).toBeVisible();
     // The widest a topic under 100 words can show.
     await solid.evaluate((el) => {
-      el.textContent = "99 OF 99 · 100%";
+      el.textContent = "99/99";
 
       if (el.nextElementSibling) {
-        el.nextElementSibling.textContent = "+99";
+        el.nextElementSibling.textContent = "▲ 99";
       }
     });
 
-    for (const width of [360, 390, 600, 768, 1024, 1199, 1280]) {
+    for (const width of [360, 390, 600, 999, 1000, 1199, 1280]) {
       await page.setViewportSize({ width, height: 900 });
       const [value, figure] = await Promise.all([
         solid.boundingBox(),
@@ -915,7 +915,7 @@ signedIn(
 
 // The skeleton's rows were shorter than the loaded ones below 768px, so the table grew when it loaded (#1003).
 signedIn(
-  "the BREAKDOWN skeleton's rows are as tall as the loaded rows, at every layout",
+  "the BREAKDOWN skeleton's cards are as tall as the loaded cards, at every layout",
   async ({ page, signedIn: player }) => {
     await seedPlayed(page, player.id);
 
@@ -952,7 +952,7 @@ signedIn(
           .locator(`${scope} section[aria-labelledby=breakdown-name] li`)
           .first();
 
-      for (const width of [390, 700, 768, 1280]) {
+      for (const width of [390, 700, 1000, 1280]) {
         await page.setViewportSize({ width, height: 900 });
         const [loaded, skeleton] = await Promise.all([
           row("main").boundingBox(),
@@ -962,6 +962,73 @@ signedIn(
         expect(skeleton?.height).toBe(loaded?.height);
       }
     }
+  },
+);
+
+/** The heights of the Progress page's head, figures card and lanes row: the loaded ones, then those of the page's own streamed skeleton set beside them. */
+async function figureHeights(page: Page) {
+  const html = await (await page.request.get("/wordbook/progress")).text();
+
+  return page.evaluate((source) => {
+    const main = document.querySelector("main");
+    const live = [...(main?.children ?? [])].slice(0, 3);
+    const skeleton = [
+      ...new DOMParser()
+        .parseFromString(source, "text/html")
+        .querySelectorAll("[inert]"),
+    ].find((el) => el.querySelector("nav"));
+
+    if (!main || !skeleton) {
+      return null;
+    }
+
+    const copy = document.importNode(skeleton, true);
+
+    copy.setAttribute("data-skeleton", "");
+    main.append(copy);
+
+    const height = (el: Element) =>
+      Math.round(el.getBoundingClientRect().height);
+
+    return {
+      loaded: live.map(height),
+      skeleton: [...copy.children].slice(0, 3).map(height),
+    };
+  }, html);
+}
+
+// Round 73's rings and lanes (#1091): the figures and lanes don't move when they load, nor in a first week.
+signedIn(
+  "the Progress page's figures and lanes are as tall loading, loaded and in a first week, at every layout",
+  async ({ page, signedIn: player }) => {
+    const sizes = async () => {
+      await page.goto("/wordbook/progress");
+      await expect(page.locator("main [inert]")).toHaveCount(0);
+      const all = [];
+
+      for (const width of [390, 700, 1000, 1280]) {
+        await page.setViewportSize({ width, height: 900 });
+        all.push(await figureHeights(page));
+        await page.locator("main [data-skeleton]").evaluate((el) => {
+          el.remove();
+        });
+      }
+
+      return all;
+    };
+    const firstWeek = await sizes();
+
+    for (const s of firstWeek) {
+      expect(s?.skeleton).toEqual(s?.loaded);
+    }
+
+    await seedPlayed(page, player.id);
+    const played = await sizes();
+
+    played.forEach((s, i) => {
+      expect(s?.skeleton).toEqual(s?.loaded);
+      expect(s?.loaded).toEqual(firstWeek[i]?.loaded);
+    });
   },
 );
 
