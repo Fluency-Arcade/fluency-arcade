@@ -70,7 +70,6 @@ const SPOKEN: readonly MobileMinigameId[] = ["listening", "numbers"];
  * The minigames the pack has content for: a duel or an ARCADE card opens only these.
  * Listening and Ticket office also need a voice on the device that `speaks` the language.
  */
-
 export const minigamesFor = (
   pack: LanguagePack,
   speaks: boolean,
