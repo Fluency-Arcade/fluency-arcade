@@ -214,6 +214,26 @@ describe("breakdownRows: TOPIC", () => {
     assert.equal(rows[2].words, 1);
   });
 
+  it("works out each row from its own words' rounds alone: other items' rounds change neither its figures nor its cost", () => {
+    const mine = [60, 30, 10, 1].flatMap((d) => [
+      row("a", d),
+      row("b", d, "word-strike", "toTarget", d === 10 ? "wrong" : "correct"),
+      row("c", d),
+    ]);
+    // 2,000 items in no topic, 20 rounds each over the last 40 days.
+    const others = Array.from({ length: 2000 }, (_, i) =>
+      Array.from({ length: 20 }, (_, d) => row(`w${String(i)}`, 2 * d + 1)),
+    ).flat();
+    const alone = rowsBy("topic", mine);
+    const start = performance.now();
+    const among = rowsBy("topic", [...mine, ...others]);
+    const took = performance.now() - start;
+
+    assert.deepEqual(among, alone);
+    // Replaying every item's cards per row took seconds here; a row's own rounds take milliseconds.
+    assert.ok(took < 300, `took ${String(Math.round(took))}ms`);
+  });
+
   it("has no words count on other rows", () => {
     assert.equal(rowsBy("game", [row("a", 1)])[0].words, null);
   });
