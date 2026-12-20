@@ -7,9 +7,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { HISTORY_LIMITS } from "../../config/game.ts";
 import {
   directionOpen,
   sessionSize,
+  sizeMax,
   sizeMin,
   stepValue,
 } from "./studyOptions.ts";
@@ -73,6 +75,16 @@ describe("sessionSize", () => {
   it("keeps the size chosen, cut to the count", () => {
     assert.equal(sessionSize(3, 12, true, "flashcards"), 3);
     assert.equal(sessionSize(30, 12, false, "flashcards"), 12);
+  });
+
+  it("is never more than a session can keep, however big the deck", () => {
+    const { maxRounds } = HISTORY_LIMITS;
+
+    assert.equal(sizeMax(maxRounds - 1), maxRounds - 1);
+    assert.equal(sizeMax(maxRounds), maxRounds);
+    assert.equal(sizeMax(maxRounds + 1), maxRounds);
+    assert.equal(sessionSize(null, 1045, true, "flashcards"), maxRounds);
+    assert.equal(sessionSize(1045, 1045, false, "flashcards"), maxRounds);
   });
 
   it("is 0 for an empty deck", () => {

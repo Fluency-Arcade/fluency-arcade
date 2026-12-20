@@ -3,7 +3,11 @@
  * choice, DECK, LEVEL, DIRECTION, SIZE and TYPE, whose ◂ ▸ step through
  * the values a greyed one is skipped by.
  */
-import { PRACTICE_MIN_MISSED, STUDY } from "../../config/game.ts";
+import {
+  HISTORY_LIMITS,
+  PRACTICE_MIN_MISSED,
+  STUDY,
+} from "../../config/game.ts";
 import type { Direction } from "../../game/types.ts";
 import type { StudyExercise } from "./studyExercises.ts";
 
@@ -25,9 +29,13 @@ export const directionOpen = (
 export const sizeMin = (type: StudyExercise, count: number): number =>
   Math.min(type === "flashcards" ? 1 : PRACTICE_MIN_MISSED, count);
 
+/** SIZE's greatest value: the deck's `count`, up to the rounds a session can keep (`HISTORY_LIMITS.maxRounds`), which the deal refuses past. */
+export const sizeMax = (count: number): number =>
+  Math.min(count, HISTORY_LIMITS.maxRounds);
+
 /**
  * How many cards START deals: the size `chosen` (null: not moved yet), held
- * between `sizeMin` and the deck's `count`. It opens at `STUDY.size`, or at
+ * between `sizeMin` and `sizeMax`. It opens at `STUDY.size`, or at
  * all of them when the player arrives from a game over (`all`).
  */
 export function sessionSize(
@@ -38,7 +46,7 @@ export function sessionSize(
 ): number {
   const size = chosen ?? (all ? count : STUDY.size);
 
-  return Math.max(sizeMin(type, count), Math.min(size, count));
+  return Math.max(sizeMin(type, count), Math.min(size, sizeMax(count)));
 }
 
 /**

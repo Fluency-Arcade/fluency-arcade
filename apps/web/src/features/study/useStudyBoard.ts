@@ -10,6 +10,7 @@ import {
 import {
   directionOpen,
   sessionSize,
+  sizeMax,
   sizeMin,
   stepValue,
   STUDY_DIRECTIONS,
@@ -145,7 +146,10 @@ export function useStudyBoard({
       case "size":
         if (count !== null) {
           setSize(
-            Math.max(sizeMin(type, count), Math.min(size + delta, count)),
+            Math.max(
+              sizeMin(type, count),
+              Math.min(size + delta, sizeMax(count)),
+            ),
           );
         }
 

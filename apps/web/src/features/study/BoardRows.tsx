@@ -1,5 +1,6 @@
 "use client";
 
+import { sizeMax } from "@fluency-arcade/core/features/study/studyOptions";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useId } from "react";
 
@@ -154,10 +155,10 @@ function StepButton({
 }
 
 /**
- * SIZE: a slider from `min` to the deck's count, and "10 / 12" beside it.
- * ↑/↓ on it move the cursor, as on every row, instead of the size, and
- * Enter starts. Null
- * `count` while the deck is unknown: the slider is off.
+ * SIZE: a slider from `min` to the deck's count (up to `sizeMax`), and
+ * "10 / 12" beside it. ↑/↓ on it move the cursor, as on every row, instead
+ * of the size, and Enter calls `onStart`, the board's one guarded start.
+ * Null `count` while the deck is unknown: the slider is off.
  */
 export function SizeRow({
   size,
@@ -197,7 +198,7 @@ export function SizeRow({
             type="range"
             className={b.slider}
             min={Math.min(min, total)}
-            max={Math.max(total, 1)}
+            max={Math.max(sizeMax(total), 1)}
             value={size}
             aria-disabled={off}
             aria-valuetext={t("study.count", { n: size, total })}
