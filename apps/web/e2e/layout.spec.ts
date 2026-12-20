@@ -795,17 +795,30 @@ signedIn(
   },
 );
 
+/** Four words played over two months, in the history fixture's pack (not this file's), which the page then shows. */
+async function seedPlayed(page: Page, userId: string) {
+  await page.context().addCookies([
+    {
+      name: PACK_COOKIE,
+      value: PRACTICE_PACK,
+      domain: "localhost",
+      path: "/",
+    },
+  ]);
+  await seedHistory(
+    userId,
+    [60, 30, 10, 1].map((daysAgo) => ({
+      daysAgo,
+      rounds: WORDS.slice(0, 4).map((w) => right(w)),
+    })),
+  );
+}
+
 // Two-digit counts once wrapped a topic row's SOLID onto two lines between 768 and 1199px (#1003).
 signedIn(
   "a topic row's SOLID stays on one line with the widest figure, at every layout",
   async ({ page, signedIn: player }) => {
-    await seedHistory(
-      player.id,
-      [60, 30, 10, 1].map((daysAgo) => ({
-        daysAgo,
-        rounds: WORDS.slice(0, 4).map((w) => right(w)),
-      })),
-    );
+    await seedPlayed(page, player.id);
     await page.goto("/wordbook/progress?by=topic");
     const solid = page
       .getByRole("region", { name: en.progressPage.breakdown.name })
@@ -842,13 +855,7 @@ signedIn(
 signedIn(
   "the BREAKDOWN skeleton's rows are as tall as the loaded rows, at every layout",
   async ({ page, signedIn: player }) => {
-    await seedHistory(
-      player.id,
-      [60, 30, 10, 1].map((daysAgo) => ({
-        daysAgo,
-        rounds: WORDS.slice(0, 4).map((w) => right(w)),
-      })),
-    );
+    await seedPlayed(page, player.id);
 
     for (const by of ["game", "topic"]) {
       const url = `/wordbook/progress?by=${by}`;
