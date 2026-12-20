@@ -13,17 +13,18 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 
-import { ByGame, ByGameKey } from "./ByGame";
+import { ByGame } from "./ByGame";
 import { LabelTag } from "./LabelTag";
 import { useRevealOpen } from "./useRevealOpen";
 import { clockIcon } from "./WordbookIcons";
 import { listOf, wordStatsPath } from "./wordStatsPageUrl";
+import { StatsKey } from "./WordStatsParts";
 
 import w from "./wordbook.module.css";
 import c from "./wordCard.module.css";
 
 /**
- * An opened row (round 55, M3 · final): a white card in the row's lavender
+ * An opened row (round 55, M3 · final; BY GAME's charts round 72 v2, B): a white card in the row's lavender
  * frame with its label, the chance it is answered right today and when it
  * comes back, four facts, then BY GAME, and MORE › to its word stats page
  * in the footer beside the key. It opens once the round log's part
@@ -94,11 +95,11 @@ export function Details({
               ))}
             </dl>
           </div>
-          {ready && ready.games.length > 0 && (
-            <ByGame pack={pack} games={ready.games} />
+          {ready && ready.lanes.games.length > 0 && (
+            <ByGame pack={pack} lanes={ready.lanes} />
           )}
           <div className={c.foot}>
-            {ready && ready.games.length > 0 && <ByGameKey />}
+            {ready && ready.lanes.games.length > 0 && <StatsKey />}
             <Link
               href={wordStatsPath(entry.itemId, listOf(search.toString()))}
               className={c.more}

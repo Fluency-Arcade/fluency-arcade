@@ -149,3 +149,32 @@ export function wordSpeed(
 
   return { slots, games };
 }
+
+/**
+ * An opened Wordbook row's BY GAME speed lanes: the word's games over ALL
+ * TIME as of `at`, the first day under their charts, and its first and last
+ * answers, which the section head spans.
+ */
+export type WordLanes = {
+  at: Date;
+  firstDay: Date;
+  firstAt: Date;
+  lastAt: Date;
+  games: SpeedGame[];
+};
+
+/** The word's ALL TIME speed lanes (`wordSpeed`) for its opened Wordbook row. */
+export function wordLanes(
+  roundsNewestFirst: readonly LoggedRound[],
+  now: Date,
+): WordLanes {
+  const { slots, games } = wordSpeed(roundsNewestFirst, "all", now);
+
+  return {
+    at: now,
+    firstDay: slots.firstDay,
+    firstAt: roundsNewestFirst.at(-1)?.at ?? now,
+    lastAt: roundsNewestFirst.at(0)?.at ?? now,
+    games,
+  };
+}

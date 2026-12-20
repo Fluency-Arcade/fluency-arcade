@@ -3,6 +3,7 @@ import type { DueItem, PracticePick } from "./dueToday.ts";
 import type { GameRow } from "./gameRows.ts";
 import type { Label } from "./itemLabel.ts";
 import type { ProgressWeek } from "./progressWeeks.ts";
+import type { WordLanes } from "./speedLanes.ts";
 import type { TroubleWord } from "./troubleWords.ts";
 import type { WeakSpot } from "./weakSpot.ts";
 import type { LabelledItem } from "./wordbookLabels.ts";
@@ -42,8 +43,10 @@ export type WordbookDetail = {
   right: number;
   total: number;
   firstSeenAt: Date;
-  /** BY GAME: one row per game and direction, most answers first. */
+  /** The mobile app's BY GAME (#1049 moves it to `lanes`): one row per game and direction, most answers first. */
   games: GameRow[];
+  /** BY GAME: one row per game and direction, most answers first, with its speed lanes over ALL TIME. */
+  lanes: WordLanes;
 };
 
 /** One item in the Wordbook's list: its item stats, with its label and when it was last answered. */

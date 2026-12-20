@@ -8,7 +8,13 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import type { Reason } from "../../game/types.ts";
-import { laneOf, LANES, speedSlots, wordSpeed } from "./speedLanes.ts";
+import {
+  laneOf,
+  LANES,
+  speedSlots,
+  wordLanes,
+  wordSpeed,
+} from "./speedLanes.ts";
 import type { LoggedRound } from "./wordHistory.ts";
 
 const DAY = 86_400_000;
@@ -192,6 +198,25 @@ describe("wordSpeed", () => {
 
     assert.equal(slots.count, 6);
     assert.equal(games[0]?.slots.at(0)?.typicalMs, 3500);
+  });
+});
+
+describe("wordLanes", () => {
+  it("gives an opened row ALL TIME's games, first day and answer span", () => {
+    const rounds = [
+      round(1, "wrong"),
+      round(12, "correct", { minigame: "gap-guard", direction: null }),
+      round(40, "correct", { answerMs: 3500 }),
+    ];
+    const { slots, games } = wordSpeed(rounds, "all", NOW);
+
+    assert.deepEqual(wordLanes(rounds, NOW), {
+      at: NOW,
+      firstDay: slots.firstDay,
+      firstAt: daysAgo(40),
+      lastAt: daysAgo(1),
+      games,
+    });
   });
 });
 

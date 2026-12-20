@@ -145,7 +145,7 @@
   border-top: 3px solid var(--ink);
 }
 
-/* Name and count | dot chart | typical speed, shared by the head and each row. */
+/* Name and count | chart | typical speed, shared by the head and each row. */
 .byGameHead,
 .game {
   display: grid;
@@ -208,72 +208,9 @@
   color: var(--wrong-ink);
 }
 
-/* The chart: misses along a dotted band at the top, guides at 2s and 3s,
-   and each right answer's dot as high as its time (`--y`, 0 to 1). */
+/* The row's speed lanes chart (`LaneChart`, 72px high). */
 .chart {
-  position: relative;
-  height: calc(92px * var(--s));
-}
-
-.chart::before {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 10px;
-  content: "";
-  border-bottom: 2px dotted var(--muted);
-}
-
-.guide {
-  position: absolute;
-  right: 0;
-  bottom: calc(8px + (100% - 26px) * var(--y));
-  left: 0;
-  font-size: calc(11px * var(--s));
-  line-height: 1;
-  color: var(--muted);
-  text-align: right;
-  transform: translateY(50%);
-}
-
-.guide::before {
-  position: absolute;
-  top: 50%;
-  right: 22px;
-  left: 0;
-  content: "";
-  border-top: 2px dotted var(--muted);
-}
-
-.dots {
-  position: absolute;
-  inset: 18px 28px 8px 6px;
-}
-
-.dot,
-.miss {
-  position: absolute;
-  left: var(--x);
-  display: block;
-  width: 12px;
-  height: 12px;
-}
-
-.dot {
-  bottom: calc(100% * var(--y));
-  transform: translate(-50%, 50%);
-}
-
-.miss {
-  top: -18px;
-  transform: translateX(-50%);
-}
-
-.missWrong {
-  color: var(--wrong-ink);
-}
-
-.missSlow {
-  color: var(--muted);
+  min-width: 0;
 }
 
 .typical {
@@ -298,7 +235,7 @@
   letter-spacing: 2px;
 }
 
-/* The card's footer: the key, and MORE › on the right. */
+/* The card's footer: the key (`StatsKey`), and MORE › on the right. */
 .foot {
   display: flex;
   flex-wrap: wrap;
@@ -320,40 +257,6 @@
 
 .more:hover {
   text-decoration: underline;
-}
-
-.key {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 16px;
-  align-items: center;
-  margin: 0;
-  font-size: calc(12px * var(--s));
-  color: var(--muted);
-}
-
-.keyItem {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-}
-
-.swatch {
-  width: 9px;
-  height: 9px;
-  outline: 2px solid var(--ink);
-}
-
-.swatchRight {
-  background: var(--player);
-}
-
-.swatchWrong {
-  background: var(--wrong-ink);
-}
-
-.swatchSlow {
-  background: var(--muted);
 }
 
 /* ---------- Phone ---------- */
@@ -413,7 +316,6 @@
   .chart {
     grid-row: 2;
     grid-column: 1 / -1;
-    height: 80px;
   }
 
   .typicalLabel {

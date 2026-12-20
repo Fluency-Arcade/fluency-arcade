@@ -28,16 +28,9 @@ export const wordRow = (page: Page, start: string | string[]) =>
     name: new RegExp(`^(?:${[start].flat().map(escapeRegExp).join("|")}) `),
   });
 
-/**
- * A dot chart in the opened row's BY GAME, by how many answers it shows and
- * a pattern its answers' names match, oldest first ("right in 2.0s, wrong").
- */
-export const answersChart = (page: Page, n: number, answers: RegExp) =>
-  wordbook(page).getByRole("img", {
-    name: new RegExp(
-      `^${escapeRegExp(t("wordbook.card.chartAria", { n, answers: "" }))}${answers.source}`,
-    ),
-  });
+/** A speed lanes chart in the opened row's BY GAME, by a pattern its name matches ("Word Strike to Spanish, typical speed …"). */
+export const laneChart = (page: Page, name: RegExp) =>
+  wordbook(page).getByRole("img", { name });
 
 /** FOCUS TODAY's PRACTISE N DUE, enabled, over `n` DUE items taking about `min` minutes, none due tomorrow. */
 export const duePractise = (page: Page, n: number, min = 1) =>
