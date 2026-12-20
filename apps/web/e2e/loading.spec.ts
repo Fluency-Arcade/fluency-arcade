@@ -248,6 +248,20 @@ signedIn(
   },
 );
 
+/** Study mode's rows, YOUR SESSION and START, as `start` reads for this account. */
+const studyFrames = (page: Page, start: Locator) => [
+  studyBoard(page),
+  ...[
+    en.study.board.deck,
+    en.study.board.level,
+    en.study.board.direction,
+    en.study.board.size,
+    en.study.board.type,
+  ].map((label, nth) => ({ at: option(page, label), nth })),
+  page.getByRole("region", { name: en.study.board.session }),
+  start,
+];
+
 signedIn(
   "Study: the board's rows, YOUR SESSION and START don't move",
   async ({ page, browser }) => {
@@ -257,21 +271,18 @@ signedIn(
     });
 
     await expectHydrated(start);
+    await expectNoShift(page, browser, "/study", studyFrames(page, start));
+  },
+);
 
-    const rows = [
-      en.study.board.deck,
-      en.study.board.level,
-      en.study.board.direction,
-      en.study.board.size,
-      en.study.board.type,
-    ].map((label, nth) => ({ at: option(page, label), nth }));
+guest(
+  "Study as a guest: the locked rows, YOUR SESSION and START don't move",
+  async ({ page, browser }) => {
+    await page.goto("/study");
+    const start = page.getByText(en.study.signInToStudy, { exact: true });
 
-    await expectNoShift(page, browser, "/study", [
-      studyBoard(page),
-      ...rows,
-      page.getByRole("region", { name: en.study.board.session }),
-      start,
-    ]);
+    await expect(page.getByText(en.study.guestTitle)).toBeVisible();
+    await expectNoShift(page, browser, "/study", studyFrames(page, start));
   },
 );
 

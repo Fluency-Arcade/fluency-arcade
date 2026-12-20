@@ -33,7 +33,8 @@ type RowParts = {
 /**
  * The options board (board round 72, option A): DECK, LEVEL, DIRECTION,
  * SIZE and TYPE, one row each, the ▶ cursor on the current one. A guest
- * sees the sign-in ask over it and every row locked.
+ * sees every row locked and the sign-in ask under them, where it moves no
+ * row from where the skeleton, which can't know the account, draws it.
  */
 export function OptionsBoard({
   board,
@@ -73,7 +74,6 @@ export function OptionsBoard({
       className={b.board}
       aria-label={t("study.board.title")}
     >
-      {locked && <GuestAsk />}
       {failed && <LoadFailed />}
       <DeckRow
         board={board}
@@ -115,6 +115,7 @@ export function OptionsBoard({
         of={STUDY_EXERCISES.length}
         skipped={(i) => !open.type(STUDY_EXERCISES[i])}
       />
+      {locked && <GuestAsk />}
     </section>
   );
 }
@@ -166,7 +167,7 @@ function LoadFailed() {
   );
 }
 
-/** A guest's sign-in ask, over the locked rows. */
+/** A guest's sign-in ask, under the locked rows. */
 function GuestAsk() {
   const t = useTranslations();
   const { openSignIn } = useMenuScreen();
