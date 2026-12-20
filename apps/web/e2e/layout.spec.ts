@@ -9,7 +9,7 @@ import { setChip } from "./fixtures/chips";
 import { gameOver, hearts } from "./fixtures/duel";
 import { fakeSpeech, PACK as PRACTICE_PACK } from "./fixtures/guest";
 import { lastSaid } from "./fixtures/heard";
-import { seedHistory, sixWays, WORDS } from "./fixtures/history";
+import { right, seedHistory, sixWays, WORDS } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
 import { choosePractice, seedPractice } from "./fixtures/practice";
 import { test as signedIn } from "./fixtures/signedIn";
@@ -789,6 +789,49 @@ signedIn(
 
       expect((box?.x ?? NaN) + (box?.width ?? NaN)).toBeLessThanOrEqual(
         edge + 0.5,
+      );
+      expect(await scrollsSideways(page)).toBe(false);
+    }
+  },
+);
+
+// Two-digit counts once wrapped a topic row's SOLID onto two lines between 768 and 1199px (#1003).
+signedIn(
+  "a topic row's SOLID stays on one line with the widest figure, at every layout",
+  async ({ page, signedIn: player }) => {
+    await seedHistory(
+      player.id,
+      [60, 30, 10, 1].map((daysAgo) => ({
+        daysAgo,
+        rounds: WORDS.slice(0, 4).map((w) => right(w)),
+      })),
+    );
+    await page.goto("/wordbook/progress?by=topic");
+    const solid = page
+      .getByRole("region", { name: en.progressPage.breakdown.name })
+      .getByLabel(/ words solid, /)
+      .first();
+
+    await expect(solid).toBeVisible();
+    // The widest a topic under 100 words can show.
+    await solid.evaluate((el) => {
+      el.textContent = "99 OF 99 · 100%";
+
+      if (el.nextElementSibling) {
+        el.nextElementSibling.textContent = "+99";
+      }
+    });
+
+    for (const width of [360, 390, 600, 768, 1024, 1199, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      const [value, figure] = await Promise.all([
+        solid.boundingBox(),
+        solid.locator("..").boundingBox(),
+      ]);
+
+      // The value and its week change on one line.
+      expect(figure?.height ?? Infinity).toBeLessThan(
+        1.5 * (value?.height ?? 0),
       );
       expect(await scrollsSideways(page)).toBe(false);
     }
