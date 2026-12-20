@@ -9,10 +9,11 @@ import { escapeRegExp } from "./fixtures/text";
 import { openWordbook } from "./fixtures/wordbook";
 
 /**
- * The Progress page (#596): ALL PROGRESS in the Wordbook's PROGRESS opens
- * it, its window switch lives in the URL, and a new account sees its first
- * week. Its breakdown table (#605) switches by URL too, and a row opens to
- * its own charts.
+ * The Progress page (#596, rings and lanes since #1091): ALL PROGRESS in
+ * the Wordbook's PROGRESS opens it, its window switch lives in the URL, a
+ * new account sees its first week and the ? button explains the figures.
+ * Its breakdown (#605) switches by URL too, and a card opens to its own
+ * charts.
  */
 
 const chart = (page: Page, name: string, per: string) =>
@@ -25,18 +26,53 @@ const windowLink = (page: Page, window: keyof typeof en.progressPage.windows) =>
     .getByRole("navigation", { name: en.progressPage.windowLabel })
     .getByRole("link", { name: en.progressPage.windows[window] });
 
-test("a new account sees its first week, with no charts yet", async ({
+test("a new account sees its first week, with no lanes yet", async ({
   page,
 }) => {
   await page.goto("/wordbook/progress");
 
-  await expect(page.getByRole("main")).toContainText(en.progressPage.firstWeek);
+  const lanes = page.getByRole("region", {
+    name: en.progressPage.each["4w"],
+  });
+
+  // The head's line, before a first round, and each figure's chip.
   await expect(
-    page.getByRole("main").getByText(en.progressPage.firstWeekChart),
-  ).toHaveCount(3);
+    page.getByRole("main").getByText(en.progressPage.firstWeek, {
+      exact: true,
+    }),
+  ).toHaveCount(5);
+  await expect(lanes).toContainText(en.progressPage.breakdown.notPlayed);
+  await expect(lanes.getByRole("img")).toHaveCount(0);
   await expect(
     page.getByRole("region", { name: en.progressPage.coverage.name }),
   ).toBeVisible();
+});
+
+test("the ? button explains every figure in a dialog, closed by CLOSE or Escape", async ({
+  page,
+}) => {
+  await page.goto("/wordbook/progress");
+
+  const help = page.getByRole("button", { name: en.progressPage.help.open });
+  const dialog = page.getByRole("dialog", {
+    name: en.progressPage.help.title,
+  });
+
+  await expectHydrated(help);
+  await help.click();
+  await expect(dialog).toContainText(en.progressPage.help.speed);
+  await expect(dialog).toContainText(en.progressPage.breakdown.name);
+
+  await dialog
+    .getByRole("button", { name: en.progressPage.help.close, exact: true })
+    .click();
+  await expect(dialog).toHaveCount(0);
+  await expect(help).toBeFocused();
+
+  await help.click();
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
 });
 
 test("ALL PROGRESS opens the Progress page, whose window switch is in the URL", async ({
@@ -91,7 +127,7 @@ const byLink = (page: Page, by: keyof typeof en.progressPage.breakdown.by) =>
     .getByRole("navigation", { name: en.progressPage.breakdown.switchLabel })
     .getByRole("link", { name: en.progressPage.breakdown.by[by] });
 
-test("the breakdown table switches GAME, DIFFICULTY and PROMPT by URL, and a row opens to its charts", async ({
+test("BREAKDOWN switches GAME, DIFFICULTY and PROMPT by URL, and a card opens to its charts", async ({
   page,
   signedIn,
 }) => {
@@ -126,6 +162,7 @@ test("the breakdown table switches GAME, DIFFICULTY and PROMPT by URL, and a row
     "Solid items",
     "Share of right answers",
     "Average answer time",
+    "Share of answers too slow",
   ]) {
     await expect(chart(page, name, per)).toBeVisible();
   }
@@ -154,7 +191,7 @@ test("the breakdown table switches GAME, DIFFICULTY and PROMPT by URL, and a row
   ).toHaveCount(3);
 });
 
-test("TOPIC breaks the table down by topic, each out of its words, and a row opens to its charts", async ({
+test("TOPIC breaks BREAKDOWN down by topic, each out of its words, and a card opens to its charts", async ({
   page,
   signedIn,
 }) => {
@@ -190,9 +227,7 @@ test("TOPIC breaks the table down by topic, each out of its words, and a row ope
     name: new RegExp(`^${escapeRegExp(name)}`),
   });
 
-  await expect(row).toContainText(
-    new RegExp(`\\d+ OF ${String(words)} · \\d+%`),
-  );
+  await expect(row).toContainText(new RegExp(`\\d+/${String(words)}`));
   await expect(
     table.getByText(en.progressPage.breakdown.notPlayed),
   ).toHaveCount(unplayed.length);

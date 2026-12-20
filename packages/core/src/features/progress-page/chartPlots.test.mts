@@ -10,6 +10,7 @@ import { describe, it } from "node:test";
 import {
   type PlotCopy,
   rightPlot,
+  slowPlot,
   solidPlot,
   speedPlot,
   trendPlot,
@@ -88,6 +89,29 @@ describe("rightPlot", () => {
     assert.equal(plot.yTop, "progressPage.percent(100)");
     assert.equal(plot.from, "progressPage.percent(60)");
     assert.equal(plot.to, "progressPage.percent(80)");
+  });
+});
+
+describe("slowPlot", () => {
+  it("draws the share too slow as bars up to the next 10 points, from the first share answered to the last", () => {
+    const plot = slowPlot(
+      series([
+        point(2, {}),
+        point(1, { tooSlow: 0.04 }),
+        point(0, { tooSlow: 0.08 }),
+      ]),
+      FRAME,
+      "per",
+      t,
+    );
+
+    assert.deepEqual(plot.heights, [0, 0.4, 0.8]);
+    assert.equal(plot.from, "progressPage.percent(4)");
+    assert.equal(plot.to, "progressPage.percent(8)");
+    assert.equal(
+      plot.aria,
+      "progressPage.slow.aria(per,progressPage.percent(4),progressPage.percent(8))",
+    );
   });
 });
 

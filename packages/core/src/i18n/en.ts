@@ -1368,6 +1368,11 @@ export const en = {
       "4w": "{n, number, ::sign-always .0}s IN 4 WEEKS",
       "3m": "{n, number, ::sign-always .0}s IN 3 MONTHS",
     },
+    /** A change in a share (RIGHT, TOO SLOW) over the window, in percentage points. */
+    shareChange: {
+      "4w": "{n, number, ::sign-always} {n, plural, one {POINT} other {POINTS}} IN 4 WEEKS",
+      "3m": "{n, number, ::sign-always} {n, plural, one {POINT} other {POINTS}} IN 3 MONTHS",
+    },
     pointsChange: "{n, number, ::sign-always}",
     firstWeek: "FIRST WEEK",
     count: "{n, number}",
@@ -1380,6 +1385,49 @@ export const en = {
     /** A point with no answers, read out in a chart's name. */
     noAnswers: "no answers",
     tooSlow: "{n}% TOO SLOW",
+    /** A change chip (round 73, option B): {n} is the change's size, already with its unit. */
+    chip: "{dir, select, up {▲ {n}} down {▼ {n}} other {±{n}}}",
+    /** A chip with no change to show: ALL TIME, or nothing to compare with. */
+    noChange: "—",
+    /** The figures' and lanes' short names (round 73, option B). */
+    names: {
+      solid: "SOLID",
+      right: "RIGHT",
+      tooSlow: "TOO SLOW",
+      slow: "SLOW",
+      coverage: "COVERAGE",
+      seen: "SEEN",
+    },
+    /** Under SOLID's count: the pack's items, all PACK COVERAGE's tiers together. */
+    of: "OF {n, number}",
+    /** The lanes card's name in each window. */
+    each: { "4w": "EACH DAY", "3m": "EACH WEEK", all: "EACH MONTH" },
+    /** The first week's squares, in place of a chart: {n} is the day, 1 to 7; 0 before the first round. */
+    day: "{n, select, 0 {NOT PLAYED YET} other {DAY {n} OF 7}}",
+    /** The figure rings, read out. */
+    rings: {
+      solid: "{solid, number} of {total, number} items solid",
+      right: "{n}% of answers right",
+      speed: "Right answers took {n, number, ::.0} seconds on average",
+      tooSlow: "{n}% of answers too slow",
+      none: "No answers yet",
+    },
+    /** The ? button and the dialog it opens: what each figure means. */
+    help: {
+      open: "What the figures mean",
+      title: "WHAT THE FIGURES MEAN",
+      close: "CLOSE",
+      closeLabel: "Close",
+      solid:
+        "Every way you have answered it should stay with you for 3 weeks or more.",
+      /** {typingRace} is `modes.typing-race`. */
+      right:
+        "Share of answers right; wrong or too slow is a miss; {typingRace} doesn't count.",
+      speed: "Average time of your right answers.",
+      tooSlow: "Time ran out before you answered.",
+      coverage:
+        "Seen means answered at least once; it doesn't follow the window.",
+    },
     solid: {
       name: "SOLID ITEMS",
       caption: "Solid items, {per}.",
@@ -1411,6 +1459,9 @@ export const en = {
         "Too slow: time ran out before you answered. Lower is better for both.",
       aria: "Average answer time, {per}, from {first} to {last}; too slow from {firstSlow} to {lastSlow}",
     },
+    slow: {
+      aria: "Share of answers too slow, {per}, from {first} to {last}",
+    },
     coverage: {
       name: "PACK COVERAGE",
       solidKey: "SOLID",
@@ -1434,28 +1485,11 @@ export const en = {
         prompt: "PROMPT",
         topic: "TOPIC",
       },
-      /** {window} is `windowText`'s; {per} is `per`'s. */
-      caption:
-        "Solid items now, with the change this week; right answers (and their change this week) and speed over {window}. Each small chart is solid items, {per}. Open a row for its charts with captions.",
-      windowText: {
-        "4w": "the last 4 weeks",
-        "3m": "the last 3 months",
-        all: "all time",
-      },
-      solidHead: "SOLID",
-      rightLabel: "RIGHT",
-      rightHead: "RIGHT · {window}",
-      speedHead: "SPEED · {window}",
-      sparkHead: {
-        "4w": "SOLID, EACH DAY",
-        "3m": "SOLID, EACH WEEK",
-        all: "SOLID, EACH MONTH",
-      },
-      /** A change this week; the dash before a row's second week. */
+      /** A change this week, read out with `changeAria`. */
       change: "{n, select, 0 {±0} other {{n, number, ::sign-always}}}",
-      noChange: "—",
       changeAria: "{change} this week",
-      slow: "{n}% SLOW",
+      /** A row's RIGHT ring, read out. */
+      rightAria: "{n}% right",
       notPlayed: "NOT PLAYED YET",
       /** A row's name in its charts' captions: {name} is a game, a difficulty or a prompt kind. */
       inGame: "in {name}",
@@ -1463,17 +1497,11 @@ export const en = {
       inPrompt: "in {name} prompts",
       inTopic: "in {name}",
       /** A topic row's SOLID (#1003): its SOLID words out of all its words, and the share. */
-      topicSolid: "{solid} OF {words} · {share}%",
+      topicSolid: "{solid}/{words}",
       /** {name} is the topic's, in lower case. */
       topicSolidAria: "{solid} of {words} {name} words solid, {share}%",
       /** {per} is `per`'s, after `inGame` and the like. */
       per: "{where}, {per}",
-      ends: "{first} → {last}",
-      solidCaption: "Solid items {where}, {per}.",
-      rightCaption: "Share of answers right {where}, {per}.",
-      speedCaption:
-        "Average time of right answers (bars) and share too slow (squares) {where}, {per}.",
-      firstWeek: "Starts after your first week.",
       foot: {
         /** {typingRace} is `modes.typing-race`. */
         game: "{typingRace} isn't counted: typing a word you can see isn't remembering it. Daily and practice rounds count under their game, and an item counts in every game it was played in.",

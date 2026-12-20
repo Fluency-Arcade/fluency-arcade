@@ -14,8 +14,7 @@ import styles from "../duel/game.module.css";
 import p from "./progress.module.css";
 
 /**
- * The breakdown table while it loads: every name, head and caption in
- * place, the figures flat blocks. Under the page's shell skeleton, which
+ * BREAKDOWN while it loads: every name in place, the figures flat blocks. Under the page's shell skeleton, which
  * has the one status line, `status` is false.
  */
 export async function BreakdownSkeleton({
@@ -55,19 +54,22 @@ export async function BreakdownSkeleton({
 }
 
 /**
- * The Progress page's charts while they load (round 53, loading board):
- * the page itself with no figures, so every name, key and caption is in
- * place and the numbers and plots are flat blocks. `shell` is the static
- * page's, before the pack and the URL are read: it stands in its own
- * `<main>`, over the breakdown table's skeleton (GAME, as a first visit).
+ * The Progress page's figures while they load (round 73, option B, loading
+ * board): the page itself with no figures, so every name and key is in
+ * place, the rings are tracks and the numbers and lanes flat blocks.
+ * `shell` is the static page's, before the pack and the URL are read: it
+ * stands in its own `<main>`, over BREAKDOWN's skeleton (GAME, as a first
+ * visit).
  */
 export async function ProgressSkeleton({
   language = null,
+  pack = getPackShell(shownPackId(null)),
   window = "4w",
   by = "game",
   shell = false,
 }: {
   language?: string | null;
+  pack?: PackShell;
   window?: ProgressWindow;
   by?: Breakdown;
   shell?: boolean;
@@ -82,6 +84,7 @@ export async function ProgressSkeleton({
       <div className={p.skeleton} inert>
         <ProgressView
           language={language}
+          pack={pack}
           window={window}
           by={by}
           progress={null}
@@ -94,16 +97,14 @@ export async function ProgressSkeleton({
     return skeleton;
   }
 
-  const packId = shownPackId(null);
-
   return (
     <main className={p.body}>
       {skeleton}
       <BreakdownSkeleton
         window={window}
         by={by}
-        pack={getPackShell(packId)}
-        topics={offeredTopics(await loadPack(packId), "words")}
+        pack={pack}
+        topics={offeredTopics(await loadPack(shownPackId(null)), "words")}
         status={false}
       />
     </main>

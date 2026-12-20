@@ -1,117 +1,119 @@
-import { DIFFICULTIES, MAX_TIER } from "@fluency-arcade/core/config/game";
+import { DIFFICULTIES } from "@fluency-arcade/core/config/game";
 import type { TierCoverage } from "@fluency-arcade/core/features/progress-page/packCoverage";
 import { tierName } from "@fluency-arcade/core/features/wordbook/filterNames";
 import { getTranslations } from "next-intl/server";
+
+import { Ring } from "./Ring";
 
 import p from "./progress.module.css";
 
 const share = (n: number, size: number) =>
   size > 0 ? Math.round((100 * n) / size) : 0;
 
-type Row = TierCoverage & { name: string };
-
-/** One difficulty: its name and figures over its bar, SOLID then seen. */
-async function TierRow({ row: r, loading }: { row: Row; loading: boolean }) {
+/** One difficulty: its ring (SEEN outside, SOLID inside) with the seen share and SOLID's in it, its name and its items under. */
+async function Tier({
+  name,
+  tier,
+}: {
+  name: string;
+  /** Null while loading. */
+  tier: TierCoverage | null;
+}) {
   const t = await getTranslations();
-  const solid = share(r.solid, r.size);
 
   return (
-    <li className={p.tier}>
-      <div className={p.tierHead}>
-        <span className={p.tierName}>{r.name}</span>
-        {loading ? (
-          <span className={`${p.block} ${p.tierStatBlock}`} />
+    <li className={p.medal}>
+      <Ring
+        size={118}
+        thick={0.1}
+        shares={
+          tier
+            ? [
+                tier.seen / Math.max(1, tier.size),
+                tier.solid / Math.max(1, tier.size),
+              ]
+            : [null, null]
+        }
+        label={
+          tier &&
+          t("progressPage.coverage.aria", {
+            tier: name,
+            seen: tier.seen,
+            size: tier.size,
+            solid: tier.solid,
+          })
+        }
+        className={p.coverageRing}
+      >
+        {tier ? (
+          <>
+            <span className={p.coverageFigure}>
+              {t("progressPage.percent", { n: share(tier.seen, tier.size) })}
+            </span>
+            <span className={p.under}>
+              {t("progressPage.percent", { n: share(tier.solid, tier.size) })}{" "}
+              <span className={p.solidSquare} />
+            </span>
+          </>
         ) : (
-          <span className={p.tierStat}>
-            {t("progressPage.coverage.stat", {
-              seen: share(r.seen, r.size),
-              solid,
-              size: r.size,
-            })}
-          </span>
+          <span className={`${p.block} ${p.coverageBlock}`} />
         )}
-      </div>
-      {loading ? (
-        <span className={`${p.block} ${p.tierBarBlock}`} />
+      </Ring>
+      <span className={p.name}>{name}</span>
+      {tier ? (
+        <span className={p.size}>
+          {t("progressPage.count", { n: tier.size })}
+        </span>
       ) : (
-        <div
-          role="img"
-          aria-label={t("progressPage.coverage.aria", {
-            tier: r.name,
-            seen: r.seen,
-            size: r.size,
-            solid: r.solid,
-          })}
-          className={p.tierBar}
-        >
-          <span
-            className={p.tierSolid}
-            style={{ width: `${String(solid)}%` }}
-          />
-          <span
-            className={p.tierSeen}
-            style={{ width: `${String(share(r.seen, r.size) - solid)}%` }}
-          />
-        </div>
+        <span className={`${p.block} ${p.sizeBlock}`} />
       )}
     </li>
   );
 }
 
 /**
- * PACK COVERAGE (board Pg53DCover): per difficulty, the share of the pack's
- * items answered at least once and the share SOLID now, as one bar each
- * with a key. It is always now, whatever the window. The names, key and
- * caption render at once; the figures and bars are flat blocks while
- * loading, one row per difficulty.
+ * PACK COVERAGE (round 73, option B): a ring per difficulty, three across,
+ * the share of its items seen (answered at least once) as the outer teal
+ * arc and the share SOLID now as the inner ink one, with the SOLID / SEEN
+ * key on the name line. It is always now, whatever the window. While
+ * loading (`coverage` null) the rings are tracks and the figures flat
+ * blocks.
  */
 export async function CoverageCard({
   coverage,
 }: {
-  /** Null while loading. */
   coverage: TierCoverage[] | null;
 }) {
   const t = await getTranslations();
-  const rows: Row[] =
-    coverage?.map((c) => ({ ...c, name: tierName(c.tier, t) })) ??
+  const tiers =
+    coverage?.map((c) => ({ name: tierName(c.tier, t), tier: c })) ??
     DIFFICULTIES.map((d) => ({
-      tier: MAX_TIER[d],
       name: t(`difficulty.names.${d}`),
-      size: 0,
-      seen: 0,
-      solid: 0,
+      tier: null,
     }));
 
   return (
-    <section aria-label={t("progressPage.coverage.name")} className={p.card}>
-      <h2 className={p.name}>{t("progressPage.coverage.name")}</h2>
-      <div className={p.key}>
-        <span>
-          <span className={p.swatchSolid} aria-hidden="true" />
-          {t("progressPage.coverage.solidKey")}
-        </span>
-        <span>
-          <span className={p.swatchSeen} aria-hidden="true" />
-          {t("progressPage.coverage.seenKey")}
-        </span>
-        <span>
-          <span className={p.swatchUnseen} aria-hidden="true" />
-          {t("progressPage.coverage.unseenKey")}
+    <section aria-labelledby="coverage-name" className={p.card}>
+      <div className={p.cardHead}>
+        <h2 id="coverage-name" className={p.name}>
+          {t("progressPage.coverage.name")}
+        </h2>
+        <span className={p.key} aria-hidden="true">
+          <span>
+            <span className={p.swatchSolid} />
+            {t("progressPage.names.solid")}
+          </span>
+          <span>
+            <span className={p.swatchSeen} />
+            {t("progressPage.names.seen")}
+          </span>
         </span>
       </div>
       <ul className={p.tiers}>
-        {rows.map((r) => (
-          <TierRow key={r.tier} row={r} loading={!coverage} />
+        {tiers.map(({ name, tier }) => (
+          <Tier key={name} name={name} tier={tier} />
         ))}
       </ul>
-      <p className={p.caption}>
-        <span>{t("progressPage.coverage.caption")}</span>
-        <span className={p.meaning}>
-          {t("progressPage.coverage.meaning", {
-            typingRace: t("modes.typing-race"),
-          })}
-        </span>
-      </p>
     </section>
   );
 }

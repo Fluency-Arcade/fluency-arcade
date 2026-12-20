@@ -88,10 +88,21 @@ async function Page({
       <Suspense
         key={window}
         fallback={
-          <ProgressSkeleton language={language} window={window} by={by} />
+          <ProgressSkeleton
+            language={language}
+            pack={pack}
+            window={window}
+            by={by}
+          />
         }
       >
-        <Charts packId={packId} language={language} window={window} by={by} />
+        <Charts
+          packId={packId}
+          pack={pack}
+          language={language}
+          window={window}
+          by={by}
+        />
       </Suspense>
       {/* A new breakdown or window shows the table's skeleton; the charts stay. */}
       <Suspense
@@ -119,11 +130,13 @@ async function Page({
 
 async function Charts({
   packId,
+  pack,
   language,
   window,
   by,
 }: {
   packId: string;
+  pack: PackShell;
   language: string;
   window: ProgressWindow;
   by: Breakdown;
@@ -139,6 +152,7 @@ async function Charts({
     progress && (
       <ProgressView
         language={language}
+        pack={pack}
         window={window}
         by={by}
         progress={progress}
