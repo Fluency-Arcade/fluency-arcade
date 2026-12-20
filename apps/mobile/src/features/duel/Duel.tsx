@@ -8,6 +8,7 @@ import { useTranslations } from "use-intl";
 
 import { Screen } from "@/components/Screen";
 import { ListeningChips } from "@/features/arcade/GameChips";
+import { usePlayedTopic } from "@/features/arcade/useChips";
 import { LevelNudge } from "@/features/level-check/LevelNudge";
 import { useSettings } from "@/features/settings/SettingsProvider";
 import { minigameName } from "@/game/minigames/minigameName";
@@ -58,19 +59,14 @@ export function Duel({
     ...bestQuery(packId, minigameId),
     enabled,
   });
-  const { listeningText } = useSettings();
-  // Listening plays its chosen text where the pack has sentences for it; otherwise words.
-  const offered = minigameId === "listening" && hasListeningSentences(pack);
-  const text = offered ? listeningText : "words";
-  // Listening as an arcade game, not a practice duel: its chips on the ready screen.
-  const arcade = minigameId === "listening" && practice == null;
+  const { text, arcade, topic } = useListeningPlay(minigameId, pack, practice);
   const kinds = phonePromptKinds(minigameId, direction, text);
   const { data: due } = useQuery({ ...dueQuery(packId, kinds), enabled });
   const { data: missed } = useQuery({ ...missedQuery(packId, kinds), enabled });
   const { state, fuseLit, start, submit, spoken } = useSoloDuel(
     pack,
     MINIGAME_RULES[minigameId],
-    { direction, difficulty, text },
+    { direction, difficulty, text, topic },
     best,
     { practice, account: { due, missed } },
   );
@@ -120,4 +116,23 @@ export function Duel({
       {state.hurtKey > 0 && <HurtFlash key={state.hurtKey} />}
     </Screen>
   );
+}
+
+/**
+ * What a duel plays: Listening its chosen text where the pack has sentences
+ * for it, otherwise words. Listening as an arcade game, not a practice duel
+ * (`arcade`), has its chips on the ready screen and plays its TOPIC.
+ */
+function useListeningPlay(
+  minigameId: MobileRoundMinigameId,
+  pack: LanguagePack,
+  practice: readonly string[] | null,
+) {
+  const { listeningText } = useSettings();
+  const offered = minigameId === "listening" && hasListeningSentences(pack);
+  const text = offered ? listeningText : "words";
+  const arcade = minigameId === "listening" && practice == null;
+  const topic = usePlayedTopic("listening", pack, text);
+
+  return { text, arcade, topic: arcade ? topic : undefined };
 }

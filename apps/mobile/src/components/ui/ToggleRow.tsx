@@ -80,7 +80,11 @@ export function ToggleRow<T extends string>({
                   numberOfLines={grid ? 1 : undefined}
                   style={
                     grid
-                      ? [styles.small, on && styles.smallOn]
+                      ? [
+                          styles.small,
+                          on && styles.smallOn,
+                          option.off && styles.labelOff,
+                        ]
                       : [
                           styles.label,
                           (on || onBoard) && styles.labelInk,

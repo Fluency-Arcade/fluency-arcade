@@ -51,6 +51,7 @@ export function SettingsDialog({
               value={setting.value}
               onChange={setting.pick}
               onBoard
+              cols={setting.cols}
             />
           </View>
         ))}

@@ -10,6 +10,7 @@ import type {
   Direction,
   RoundDraw,
 } from "@fluency-arcade/core/game/types";
+import type { Topic } from "@fluency-arcade/core/packs/topics";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useEffect, useEffectEvent, useReducer, useRef } from "react";
 import { AppState } from "react-native";
@@ -28,6 +29,7 @@ const CLOCK_MS = 50;
  * draw and the app going to the background, which pauses the run. Each run,
  * play again included, deals a fresh draw. `best` is the account's best in
  * this pack, read before the run mounts; null when that read failed.
+ * `topic` is its TOPIC, undefined for ALL (#1006).
  * `missed` is the account's missed items this way, worked in early (ADR
  * 0010); undefined offline or while it is read.
  */
@@ -35,6 +37,7 @@ export function useWordbies(
   pack: LanguagePack,
   difficulty: Difficulty,
   direction: Direction,
+  topic: Topic | undefined,
   best: number | null,
   missed: readonly string[] | undefined,
 ) {
@@ -59,7 +62,11 @@ export function useWordbies(
 
   // GO: a fresh draw. Only the countdown's timeout calls it.
   const begin = useEffectEvent(() => {
-    drawRef.current = wordbiesDraw(pack, { direction, difficulty }, missed);
+    drawRef.current = wordbiesDraw(
+      pack,
+      { direction, difficulty, topic },
+      missed,
+    );
     dispatch({ type: "start", at: performance.now() });
   });
 

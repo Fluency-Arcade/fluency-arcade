@@ -8,6 +8,7 @@ import { useTranslations } from "use-intl";
 import { Screen } from "@/components/Screen";
 import { RaceChips } from "@/features/arcade/GameChips";
 import { ReadyLayer } from "@/features/arcade/ReadyLayer";
+import { usePlayedTopic } from "@/features/arcade/useChips";
 import { DuelFrame } from "@/features/duel/DuelFrame";
 import { FuseBar } from "@/features/duel/FuseBar";
 import { useSettings } from "@/features/settings/SettingsProvider";
@@ -38,6 +39,7 @@ export function RaceScreen({
     pack,
     difficulty,
     raceText,
+    usePlayedTopic("typing-race", pack, raceText),
   );
   const { phase } = state;
   const lit =
@@ -59,7 +61,7 @@ export function RaceScreen({
         {phase === "idle" ? (
           <>
             <View style={styles.idle} />
-            <ReadyLayer onStart={start} settings={<RaceChips />} />
+            <ReadyLayer onStart={start} settings={<RaceChips pack={pack} />} />
           </>
         ) : phase === "gameOver" ? (
           <RaceGameOver state={state} pack={pack} onStart={start} />

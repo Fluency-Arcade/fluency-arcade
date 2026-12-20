@@ -8,12 +8,20 @@ import {
   type SettingRow,
   settingRow,
 } from "@fluency-arcade/core/features/arcade/settingRow";
+import {
+  offeredTopics,
+  playedTopic,
+} from "@fluency-arcade/core/game/minigames/shared/topicWords";
 import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
-import type { PackShell } from "@fluency-arcade/core/packs/types";
+import type { Topic } from "@fluency-arcade/core/packs/topics";
+import type { LanguagePack, PackShell } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "use-intl";
 
 import { useSettings } from "@/features/settings/SettingsProvider";
-import type { AppArcadeGame } from "@/game/minigames/mobileMinigames";
+import type {
+  AppArcadeGame,
+  AppWordGame,
+} from "@/game/minigames/mobileMinigames";
 
 import type { ChipIcon } from "./chipIcons";
 
@@ -34,6 +42,8 @@ export interface DifficultyChip {
 export type GameSetting = SettingRow & {
   label: string;
   icon: ChipIcon;
+  /** Its options in a grid of this many to a row (TOPIC's), else side by side. */
+  cols?: number;
 };
 
 /** A game's own difficulty (#823). */
@@ -104,6 +114,54 @@ export function useDirectionSetting(pack: PackShell): GameSetting {
           to: to.code.toUpperCase(),
         });
       },
+    }),
+  };
+}
+
+/** The topic a word game plays with this text: its stored TOPIC where the pack offers it for the text, else undefined (ALL). */
+export function usePlayedTopic(
+  game: AppWordGame,
+  pack: LanguagePack,
+  text: RaceText,
+): Topic | undefined {
+  const { topic } = useSettings();
+
+  return playedTopic(pack, topic[game], text);
+}
+
+/**
+ * A word game's TOPIC (#1006, the web's #593 and #1004): ALL, then each
+ * topic the pack offers for this text, two to a row. None (null) in a pack
+ * with no topics. With a text that has none, the row stays, greyed at ALL.
+ */
+export function useTopicSetting(
+  game: AppWordGame,
+  pack: LanguagePack,
+  text: RaceText,
+): GameSetting | null {
+  const t = useTranslations();
+  const { setTopic } = useSettings();
+  const played = usePlayedTopic(game, pack, text);
+  const offered = {
+    words: offeredTopics(pack, "words"),
+    sentences: offeredTopics(pack, "sentences"),
+  };
+  const values = ["all", ...offered[text]] as const;
+
+  if (offered.words.length === 0 && offered.sentences.length === 0) {
+    return null;
+  }
+
+  return {
+    label: t("topics.label"),
+    icon: "text",
+    cols: 2,
+    ...settingRow({
+      values,
+      open: offered[text].length > 0 ? values : [],
+      value: played ?? "all",
+      set: (topic) => setTopic(game, topic),
+      name: (v) => (v === "all" ? t("topics.all") : t(`topics.names.${v}`)),
     }),
   };
 }
