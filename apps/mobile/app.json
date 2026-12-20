@@ -41,6 +41,13 @@
           "recordAudioAndroid": false,
           "enableBackgroundPlayback": false
         }
+      ],
+      [
+        "@sentry/react-native/expo",
+        {
+          "organization": "fluency-arcade",
+          "project": "fluency-arcade-mobile"
+        }
       ]
     ],
     "experiments": {

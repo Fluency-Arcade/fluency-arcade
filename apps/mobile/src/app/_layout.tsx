@@ -2,6 +2,7 @@ import { Jua_400Regular } from "@expo-google-fonts/jua/400Regular";
 import { PixelifySans_400Regular } from "@expo-google-fonts/pixelify-sans/400Regular";
 import { PixelifySans_700Bold } from "@expo-google-fonts/pixelify-sans/700Bold";
 import { en } from "@fluency-arcade/core/i18n/en";
+import * as Sentry from "@sentry/react-native";
 import {
   focusManager,
   QueryClient,
@@ -18,6 +19,7 @@ import { IntlProvider } from "use-intl";
 import { authClient } from "@/features/account/authClient";
 import { SettingsProvider } from "@/features/settings/SettingsProvider";
 import { StoryStepsProvider } from "@/features/story/StoryStepsProvider";
+import { envText } from "@/lib/envText";
 import { ReduceMotionProvider } from "@/lib/ReduceMotionProvider";
 import { colors } from "@/theme/theme";
 
@@ -27,6 +29,17 @@ import { colors } from "@/theme/theme";
 // (2026-12-08). Formatters are made at render, after every import has run.
 import "@formatjs/intl-pluralrules/polyfill.js";
 import "@formatjs/intl-pluralrules/locale-data/en.js";
+
+// Crash and error reports, with the web's privacy (ADR 0020,
+// `apps/web/src/config/sentry.ts`): with no EXPO_PUBLIC_SENTRY_DSN (a
+// development build) Sentry is off and sends nothing. No tracing, replay,
+// feedback or logs. Of the player, only the account id (`Sentry.setUser` in
+// `Screens`): no default PII, so no IP address, and no typed answer.
+Sentry.init({
+  dsn: envText(process.env.EXPO_PUBLIC_SENTRY_DSN, ""),
+  // eslint-disable-next-line @typescript-eslint/no-deprecated -- core deprecates it for `dataCollection`, which the React Native SDK's options leave out: this is still its switch.
+  sendDefaultPii: false,
+});
 
 // The splash screen stays up until the fonts, the remembered settings and the stored session are in.
 void SplashScreen.preventAutoHideAsync();
@@ -65,6 +78,13 @@ function Ready() {
 function Screens() {
   const { data, isPending } = authClient.useSession();
   const signedIn = data != null;
+  const userId = data?.user.id;
+
+  // Error reports carry the account id and nothing else about the player;
+  // signing out or deleting the account ends the session and clears it.
+  useEffect(() => {
+    Sentry.setUser(userId ? { id: userId } : null);
+  }, [userId]);
 
   return (
     <>
@@ -110,7 +130,7 @@ function Screens() {
  * opened, and the screens, which change with no slide
  * (pixel style: no smooth motion).
  */
-export default function RootLayout() {
+function RootLayout() {
   const [fontsLoaded] = useFonts({
     PixelifySans_400Regular,
     PixelifySans_700Bold,
@@ -149,3 +169,6 @@ export default function RootLayout() {
     </IntlProvider>
   );
 }
+
+// Sentry's wrap, as its Expo guide has it: a report lists the taps before it.
+export default Sentry.wrap(RootLayout);
