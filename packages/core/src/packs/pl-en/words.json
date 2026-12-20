@@ -1083,7 +1083,8 @@
     "target": "kochać",
     "targetAlt": ["pokochać"],
     "base": ["to love"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "racja.right-being-correct",
@@ -1097,7 +1098,8 @@
     "kind": "word",
     "target": "kochanie",
     "base": ["darling", "honey", "love"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "trzy.three",
@@ -1214,7 +1216,8 @@
     "target": "stary",
     "targetAlt": ["stara"],
     "base": ["old"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "tata.dad",
@@ -1274,7 +1277,8 @@
     "target": "czuć",
     "targetAlt": ["poczuć"],
     "base": ["to feel"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "pieniądze.money",
@@ -1335,7 +1339,8 @@
     "target": "rozmawiać",
     "targetAlt": ["porozmawiać"],
     "base": ["to talk", "to speak (with)"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "patrzeć.to-look-at",
@@ -1585,7 +1590,8 @@
     "kind": "word",
     "target": "znać",
     "base": ["to know (a person)", "to know", "to be familiar with"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "swój.one-s-own",
@@ -1748,7 +1754,8 @@
     "kind": "word",
     "target": "tłumaczenie",
     "base": ["translation"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "dziewczyna.girl",
@@ -1770,7 +1777,8 @@
     "kind": "word",
     "target": "pytanie",
     "base": ["question"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "inaczej.differently",
@@ -1829,7 +1837,8 @@
     "kind": "word",
     "target": "miłość",
     "base": ["love"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "całkiem.quite",
@@ -1891,7 +1900,8 @@
     "target": "słyszeć",
     "targetAlt": ["usłyszeć"],
     "base": ["to hear"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "droga.road",
@@ -1915,7 +1925,8 @@
     "target": "poznawać",
     "targetAlt": ["poznać"],
     "base": ["to get to know", "to meet", "to recognise", "to recognize"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "witać.to-welcome",
@@ -1923,7 +1934,8 @@
     "target": "witać",
     "targetAlt": ["przywitać"],
     "base": ["to welcome", "to greet"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "pojęcie.idea",
@@ -1994,7 +2006,8 @@
     "kind": "word",
     "target": "słowo",
     "base": ["word"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "dostawać.to-get",
@@ -2054,7 +2067,8 @@
     "kind": "word",
     "target": "rodzina",
     "base": ["family"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "ciężko.hard",
@@ -2251,7 +2265,8 @@
     "kind": "word",
     "target": "temat",
     "base": ["topic", "subject"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "wielki.great",
@@ -2393,7 +2408,8 @@
     "target": "spotykać",
     "targetAlt": ["spotkać"],
     "base": ["to meet", "to run into", "to come across"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "sprawdzać.to-check",

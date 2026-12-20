@@ -20,7 +20,8 @@
       "fire",
       "light"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "집.house",
@@ -66,7 +67,8 @@
     "base": [
       "love"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "고양이.cat",
@@ -607,7 +609,8 @@
     "base": [
       "name"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "하나.one",
@@ -1110,7 +1113,8 @@
     "base": [
       "newspaper"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "기분.mood",
@@ -1437,7 +1441,8 @@
     "base": [
       "team"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "부모.parents",
@@ -1749,7 +1754,8 @@
     "base": [
       "news (broadcast)"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "수업.class",
@@ -1833,7 +1839,8 @@
       "explanation",
       "description"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "봄.spring",
@@ -2031,7 +2038,8 @@
     "base": [
       "English"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "사장.boss",
@@ -2101,7 +2109,8 @@
     "base": [
       "question"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "근처.nearby",
@@ -2507,7 +2516,8 @@
     "base": [
       "paper"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "재미.fun",
@@ -2996,7 +3006,8 @@
       "practice",
       "practise"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "오른쪽.right",
@@ -3082,7 +3093,8 @@
     "base": [
       "birthday"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "백화점.department-store",
@@ -3234,7 +3246,8 @@
       "card"
     ],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["shopping"]
   },
   {
     "id": "단어.word",
@@ -3243,7 +3256,8 @@
     "base": [
       "word"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "신발.shoes",
@@ -3554,7 +3568,8 @@
       "Korean",
       "Korean language"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "안경.glasses",
@@ -3565,7 +3580,8 @@
       "spectacles",
       "eyeglasses"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["shopping"]
   },
   {
     "id": "취미.hobby",
@@ -4050,7 +4066,8 @@
       "university",
       "college"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "돼지고기.pork",
@@ -4212,7 +4229,8 @@
     "base": [
       "foreign language"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "자장면.jajangmyeon",
@@ -4351,7 +4369,8 @@
     "base": [
       "pronunciation"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "주스.juice",
@@ -4451,7 +4470,8 @@
       "lunch time",
       "lunch break"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "휴지.tissue",
@@ -4553,7 +4573,8 @@
       "Korean",
       "Korean language"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "계란.egg",
@@ -5045,7 +5066,8 @@
     "base": [
       "Christmas"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "목요일.thursday",
@@ -5089,7 +5111,8 @@
     "base": [
       "Japanese"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "갈비.ribs",
@@ -5179,7 +5202,8 @@
     "base": [
       "Chinese"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "사탕.candy",
@@ -9919,7 +9943,8 @@
     "base": [
       "to sleep"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "읽다.read",
@@ -10245,7 +10270,8 @@
       "to rise",
       "to happen"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "씻다.wash",
@@ -11203,7 +11229,8 @@
     "base": [
       "warm"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "시원하다.cool",
@@ -11297,7 +11324,8 @@
     "base": [
       "tired"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "맵다.spicy",
