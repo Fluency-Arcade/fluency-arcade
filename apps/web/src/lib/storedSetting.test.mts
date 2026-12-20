@@ -20,4 +20,12 @@ describe("pickSetting", () => {
     assert.equal(pickSetting("HARD", levels, "normal"), "normal");
     assert.equal(pickSetting("", levels, "normal"), "normal");
   });
+
+  it("keeps a stored value its check takes when the values aren't a fixed list", () => {
+    const any = (raw: string): raw is string => raw !== "";
+
+    assert.equal(pickSetting("grammar.x", any, "all"), "grammar.x");
+    assert.equal(pickSetting("", any, "all"), "all");
+    assert.equal(pickSetting(null, any, "all"), "all");
+  });
 });
