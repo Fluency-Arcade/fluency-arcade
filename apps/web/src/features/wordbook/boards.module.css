@@ -237,6 +237,39 @@
   text-align: center;
 }
 
+/* WEAKEST TOPIC: the topic's name over its SOLID words, and PLAY. */
+.weakRow {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+}
+
+.weakTopic {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.weakName {
+  font-size: calc(16px * var(--s));
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.weakSolid {
+  font-size: calc(12px * var(--s));
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.weakRow .action {
+  flex: none;
+  align-self: center;
+}
+
 /* ---------- PROGRESS ---------- */
 
 .counts {
@@ -417,6 +450,17 @@
   max-width: 80%;
   height: calc(13px * var(--s));
   margin-top: 4px;
+}
+
+.nameBlock {
+  width: 150px;
+  max-width: 100%;
+  height: calc(16px * var(--s));
+}
+
+.solidBlock {
+  width: 100px;
+  height: calc(12px * var(--s));
 }
 
 .statBlock {
