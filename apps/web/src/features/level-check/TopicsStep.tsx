@@ -65,10 +65,15 @@ export function TopicsStep({
               key={topic}
               className={`${l.topicTile} ${on ? l.topicTileOn : ""}`}
               aria-pressed={on}
-              disabled={!canPick(topic)}
+              // Not `disabled`: a tile the third pick fills up may hold focus, which must stay on it.
+              aria-disabled={!canPick(topic)}
               // eslint-disable-next-line jsx-a11y/no-autofocus -- focus moves to the step's first tile, as it does to each new band's (docs/standards/ui-and-accessibility.md section 6).
               autoFocus={i === 0}
-              onClick={() => onPick(topic)}
+              onClick={() => {
+                if (canPick(topic)) {
+                  onPick(topic);
+                }
+              }}
             >
               {t(`topics.names.${topic}`)}
               {on && <Tick />}
