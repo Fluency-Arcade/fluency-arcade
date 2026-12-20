@@ -44,19 +44,25 @@ describe("scriptGroups", () => {
 describe("hiragana", () => {
   const groups = scriptGroups(hiragana);
 
-  it("has the 46 kana in 9 groups: the chart's rows, with や and わ・を・ん joined", () => {
-    assert.equal(hiragana.length, 46);
-    assert.deepEqual(
-      groups.map((g) => g.length),
-      [5, 5, 5, 5, 5, 5, 5, 5, 6],
+  it("has the 46 kana in chart order, a group per row: 10 groups", () => {
+    assert.equal(
+      hiragana.map((l) => l.letter).join(""),
+      "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん",
     );
     assert.deepEqual(
-      groups.map((g) => g[0]?.letter),
-      ["あ", "か", "さ", "た", "な", "は", "ま", "ら", "や"],
-    );
-    assert.deepEqual(
-      groups[8]?.map((l) => l.letter),
-      ["や", "ゆ", "よ", "わ", "を", "ん"],
+      groups.map((g) => g.map((l) => l.letter).join("")),
+      [
+        "あいうえお",
+        "かきくけこ",
+        "さしすせそ",
+        "たちつてと",
+        "なにぬねの",
+        "はひふへほ",
+        "まみむめも",
+        "やゆよ",
+        "らりるれろ",
+        "わをん",
+      ],
     );
   });
 

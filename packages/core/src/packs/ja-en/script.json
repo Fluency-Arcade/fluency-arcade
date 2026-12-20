@@ -210,69 +210,69 @@
     "group": 7
   },
   {
-    "letter": "ら",
-    "sound": "ra",
-    "say": "ら",
-    "group": 8
-  },
-  {
-    "letter": "り",
-    "sound": "ri",
-    "say": "り",
-    "group": 8
-  },
-  {
-    "letter": "る",
-    "sound": "ru",
-    "say": "る",
-    "group": 8
-  },
-  {
-    "letter": "れ",
-    "sound": "re",
-    "say": "れ",
-    "group": 8
-  },
-  {
-    "letter": "ろ",
-    "sound": "ro",
-    "say": "ろ",
-    "group": 8
-  },
-  {
     "letter": "や",
     "sound": "ya",
     "say": "や",
-    "group": 9
+    "group": 8
   },
   {
     "letter": "ゆ",
     "sound": "yu",
     "say": "ゆ",
-    "group": 9
+    "group": 8
   },
   {
     "letter": "よ",
     "sound": "yo",
     "say": "よ",
+    "group": 8
+  },
+  {
+    "letter": "ら",
+    "sound": "ra",
+    "say": "ら",
+    "group": 9
+  },
+  {
+    "letter": "り",
+    "sound": "ri",
+    "say": "り",
+    "group": 9
+  },
+  {
+    "letter": "る",
+    "sound": "ru",
+    "say": "る",
+    "group": 9
+  },
+  {
+    "letter": "れ",
+    "sound": "re",
+    "say": "れ",
+    "group": 9
+  },
+  {
+    "letter": "ろ",
+    "sound": "ro",
+    "say": "ろ",
     "group": 9
   },
   {
     "letter": "わ",
     "sound": "wa",
     "say": "わ",
-    "group": 9
+    "group": 10
   },
   {
     "letter": "を",
     "sound": "o",
     "say": "を",
-    "group": 9
+    "group": 10
   },
   {
     "letter": "ん",
     "sound": "n",
     "say": "ん",
-    "group": 9
+    "group": 10
   }
 ]

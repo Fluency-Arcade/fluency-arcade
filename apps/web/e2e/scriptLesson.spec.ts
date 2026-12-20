@@ -158,7 +158,7 @@ test("LEARN HANGUL by keyboard alone: Enter on PRACTISE, keys 1 to 4, through HA
 test.describe("on the Japanese pack", () => {
   test.use({ guestPack: "ja-en", voiceLang: "ja-JP" });
 
-  test("LEARN HIRAGANA: 46 kana in 9 groups, each said as itself; group 1's drill opens group 2", async ({
+  test("LEARN HIRAGANA: 46 kana in 10 groups, each said as itself; group 1's drill opens group 2", async ({
     page,
     isMobile,
   }) => {
@@ -188,7 +188,7 @@ test.describe("on the Japanese pack", () => {
 
     await expect(
       page.getByText(
-        t(isMobile ? "script.groupShort" : "script.group", { n: 2, of: 9 }),
+        t(isMobile ? "script.groupShort" : "script.group", { n: 2, of: 10 }),
       ),
     ).toBeVisible();
     await expect(
