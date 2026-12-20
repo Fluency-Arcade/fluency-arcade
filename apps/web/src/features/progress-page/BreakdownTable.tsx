@@ -7,10 +7,14 @@ import {
 } from "@fluency-arcade/core/features/progress-page/breakdown";
 import type { ProgressWindow } from "@fluency-arcade/core/features/progress-page/progressSeries";
 import { focusKindName } from "@fluency-arcade/core/features/wordbook/focusKindName";
+import { langText } from "@fluency-arcade/core/game/types";
 import type { Topic } from "@fluency-arcade/core/packs/topics";
-import type { PackShell } from "@fluency-arcade/core/packs/types";
+import type { GrammarItem, PackShell } from "@fluency-arcade/core/packs/types";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+
+import { GrammarForm } from "@/components/GrammarForm";
+import { LangSpan } from "@/components/LangSpan";
 
 import { BreakdownList } from "./BreakdownList";
 import { progressHref } from "./progressUrl";
@@ -20,14 +24,51 @@ import { RowHead } from "./RowHead";
 import b from "./breakdown.module.css";
 import p from "./progress.module.css";
 
-/** A row's name, and how its charts' captions name it ("in Word Strike"). */
-async function rowName(k: RowKey, pack: PackShell) {
+/** The rows a pack offers beyond the fixed ones: TOPIC's topics and GRAMMAR's grammar points (`offeredGrammar`), each in its order. */
+export interface OfferedRows {
+  topics: readonly Topic[];
+  grammar: readonly GrammarItem[];
+}
+
+/** The offered rows as the core names them: grammar points by id. */
+const offeredIds = ({ topics, grammar }: OfferedRows) => ({
+  topics,
+  grammar: grammar.map((g) => g.id),
+});
+
+/** A grammar row's name: its form and its meaning in capitals (`은/는 TOPIC PARTICLE`), each in its own language and the words font; in words "Topic particle 은/는". */
+function grammarName(point: GrammarItem | undefined, pack: PackShell) {
+  const { target, base } = pack.meta;
+
+  return point
+    ? {
+        name: (
+          <>
+            <GrammarForm
+              t={langText(target, point.target)}
+              className={b.words}
+            />{" "}
+            <LangSpan
+              t={langText(base, point.base.toUpperCase())}
+              className={b.words}
+            />
+          </>
+        ),
+        spoken: `${point.base.charAt(0).toUpperCase()}${point.base.slice(1)} ${point.target}`,
+        form: point.target,
+      }
+    : { name: null, spoken: "", form: "" };
+}
+
+/** A row's name, in words for aria labels (`spoken`), and how its charts' captions name it ("in Word Strike"). */
+async function rowName(k: RowKey, pack: PackShell, offered: OfferedRows) {
   const t = await getTranslations();
 
   switch (k.by) {
     case "game":
       return {
         name: t(`modes.${k.key}`).toUpperCase(),
+        spoken: t(`modes.${k.key}`),
         where: t("progressPage.breakdown.inGame", {
           name: t(`modes.${k.key}`),
         }),
@@ -38,6 +79,7 @@ async function rowName(k: RowKey, pack: PackShell) {
 
       return {
         name,
+        spoken: name,
         where: t("progressPage.breakdown.inDifficulty", {
           name: name.toLowerCase(),
         }),
@@ -49,6 +91,7 @@ async function rowName(k: RowKey, pack: PackShell) {
 
       return {
         name: name.toUpperCase(),
+        spoken: name,
         where:
           k.key === "gap" || k.key === "matching"
             ? t("progressPage.breakdown.inGame", { name: name.toLowerCase() })
@@ -61,23 +104,37 @@ async function rowName(k: RowKey, pack: PackShell) {
 
       return {
         name,
+        spoken: name.toLowerCase(),
         where: t("progressPage.breakdown.inTopic", {
           name: name.toLowerCase(),
         }),
       };
     }
+
+    case "grammar": {
+      const { name, spoken, form } = grammarName(
+        offered.grammar.find((g) => g.id === k.key),
+        pack,
+      );
+
+      return {
+        name,
+        spoken,
+        where: t("progressPage.breakdown.forGrammar", { name: form }),
+      };
+    }
   }
 }
 
-/** The GAME / DIFFICULTY / PROMPT / TOPIC switch (TOPIC only where the pack offers topics), each a link to its URL so Back and reload keep it. */
+/** The GAME / DIFFICULTY / PROMPT / TOPIC / GRAMMAR switch (TOPIC and GRAMMAR only where the pack offers them), each a link to its URL so Back and reload keep it. */
 async function BreakdownSwitch({
   window,
   by,
-  topics,
+  offered,
 }: {
   window: ProgressWindow;
   by: Breakdown;
-  topics: readonly Topic[];
+  offered: OfferedRows;
 }) {
   const t = await getTranslations();
 
@@ -86,7 +143,7 @@ async function BreakdownSwitch({
       aria-label={t("progressPage.breakdown.switchLabel")}
       className={`${p.switch} ${b.switch}`}
     >
-      {breakdownsOf(topics).map((k) => (
+      {breakdownsOf(offeredIds(offered)).map((k) => (
         <Link
           key={k}
           href={progressHref(window, k)}
@@ -112,31 +169,43 @@ export async function BreakdownTable({
   window,
   by,
   pack,
-  topics,
+  offered,
   rows,
 }: {
   window: ProgressWindow;
   by: Breakdown;
   pack: PackShell;
-  /** The pack's offered topics (`offeredTopics`): TOPIC's rows, and no TOPIC when empty. */
-  topics: readonly Topic[];
+  /** TOPIC's and GRAMMAR's rows, and neither switch when it has none. */
+  offered: OfferedRows;
   /** Null while loading. */
   rows: BreakdownRow[] | null;
 }) {
   const t = await getTranslations();
   const entries: { k: RowKey; row: BreakdownRow | null }[] = rows
     ? rows.map((row) => ({ k: row, row }))
-    : rowKeys(by, topics).map((k) => ({ k, row: null }));
+    : rowKeys(by, offeredIds(offered)).map((k) => ({ k, row: null }));
   const listRows = await Promise.all(
     entries.map(async ({ k, row }) => {
-      const { name, where } = await rowName(k, pack);
+      const { name, spoken, where } = await rowName(k, pack, offered);
 
       return {
         id: k.key,
-        head: <RowHead name={name} row={row} />,
+        head: (
+          <RowHead
+            name={name}
+            spoken={spoken}
+            point={k.by === "grammar"}
+            row={row}
+          />
+        ),
         unplayed: row !== null && row.series === null,
         charts: row?.series ? (
-          <RowCharts window={window} series={row.series} where={where} />
+          <RowCharts
+            window={window}
+            series={row.series}
+            where={where}
+            solid={k.by !== "grammar"}
+          />
         ) : null,
       };
     }),
@@ -148,7 +217,7 @@ export async function BreakdownTable({
         <h2 id="breakdown-name" className={p.name}>
           {t("progressPage.breakdown.name")}
         </h2>
-        <BreakdownSwitch window={window} by={by} topics={topics} />
+        <BreakdownSwitch window={window} by={by} offered={offered} />
       </div>
       <BreakdownList rows={listRows} />
     </section>

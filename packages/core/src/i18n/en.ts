@@ -1491,6 +1491,7 @@ export const en = {
         difficulty: "DIFFICULTY",
         prompt: "PROMPT",
         topic: "TOPIC",
+        grammar: "GRAMMAR",
       },
       /** A change this week, read out with `changeAria`. */
       change: "{n, select, 0 {±0} other {{n, number, ::sign-always}}}",
@@ -1503,6 +1504,13 @@ export const en = {
       inDifficulty: "in {name} items",
       inPrompt: "in {name} prompts",
       inTopic: "in {name}",
+      /** {name} is the grammar point's target-language form, "은/는". */
+      forGrammar: "for {name}",
+      /** A grammar row's label a week ago, in its change's place; {label} is `wordbook.labels`'. */
+      wasLabel: "WAS {label}",
+      /** A grammar row's label, read out: {name} is "Topic particle 은/는", {label} and {was} in lower case. */
+      grammarLabelAria:
+        "{name}: {label}{was, select, none {} other {, was {was} a week ago}}",
       /** A topic row's SOLID (#1003): its SOLID words out of all its words, and the share. */
       topicSolid: "{solid}/{words}",
       /** {name} is the topic's, in lower case. */
@@ -1519,6 +1527,8 @@ export const en = {
           "Dance-off's words count under {listening} on the web (in the phone app, under the other way until it types too); its sentences and Sentence building under gap sentences. A prompt row counts SOLID cards: one item can be solid one way and not another.",
         topic:
           "A topic row counts all its words in this pack, played or not, as the TOPIC setting offers them; a word in two topics counts in both.",
+        grammar:
+          "A grammar row is one grammar point, from its gap sentences in every game: its label as the Wordbook gives it, with last week's when it changed, and its small chart is its share right.",
       },
     },
     firstWeekChart: "This chart starts once you have played for a week.",

@@ -12,6 +12,7 @@ React 19 and Next.js 16 App Router. Read `node_modules/next/dist/docs/` before u
 - **Game rules live in the pure reducer**, controllers wire them to clocks and servers (`duelReducer` vs `useDuel`). Timed actions carry `at` so the reducer stays pure. Why: ADR 0002, and it can be tested.
 - **Stable keys**: an id when a list can reorder, grow in the middle or shrink; an index only for lists fixed while shown (fuse segments, the review list at game over). Why: index keys on changing lists mix up state and effects.
 - **Stream only what is per request.** A page that needs a request value (the session, the pack's cookie, route params) wraps that part in `<Suspense>` so the shell stays static (`src/app/learn/[language]/page.tsx`), and reads its account data on the server in that hole, not through a server action after the page has loaded. Why: the shell renders at build time and paints at once.
+- **A stats row costs only its own rounds.** A Progress page row (or any figure worked out on read from the round log) replays labels from its own rounds (`labelTimeline(mine)`), never by filtering a timeline of the whole pack, and a unit test checks that other items' rounds change neither its figures nor its time (`breakdown.test.mts`). Why: a GRAMMAR row replayed every item the account had played, so 28 rows took 7s at 60k rounds and grew as players played (#1032).
 - **Disabling `react-hooks/exhaustive-deps` needs a comment saying why.** Why: it hides real dependency bugs. Memo is in section 10.
 
 ## Next.js and React (§10)

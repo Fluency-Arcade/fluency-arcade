@@ -6,6 +6,7 @@ import {
   type GameAnswerRow,
 } from "@fluency-arcade/core/features/progress-page/breakdown";
 import type { ProgressWindow } from "@fluency-arcade/core/features/progress-page/progressSeries";
+import { offeredGrammar } from "@fluency-arcade/core/game/minigames/shared/grammarGaps";
 import { loadPack, packItems } from "@fluency-arcade/core/packs/index";
 import { and, eq, ne } from "drizzle-orm";
 
@@ -48,7 +49,8 @@ function readGameRows(
  * The Progress page's breakdown table for an account in one pack (#605),
  * worked out on read from its round log as the charts are (`readProgress`):
  * rounds of items the pack doesn't know are left out, and an item's
- * difficulty is its tier and its topics are the offered topics' words. The caller has read the session and checked the pack.
+ * difficulty is its tier, its topics are the offered topics' words and
+ * the grammar rows are the offered grammar points. The caller has read the session and checked the pack.
  */
 export async function readBreakdown(
   userId: string,
@@ -65,7 +67,11 @@ export async function readBreakdown(
   return breakdownRows(
     by,
     all.filter((r) => tiers.has(r.itemId)),
-    { tierOf: (id) => tiers.get(id), topics: breakdownTopics(pack) },
+    {
+      tierOf: (id) => tiers.get(id),
+      topics: breakdownTopics(pack),
+      grammar: offeredGrammar(pack).map((g) => g.id),
+    },
     window,
     new Date(),
   );
