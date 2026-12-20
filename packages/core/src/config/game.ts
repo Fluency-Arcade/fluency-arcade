@@ -40,7 +40,7 @@ export const SETTING_KEYS = {
   levelNudges: "word-duel:level-nudges",
   /** Each word game's TOPIC with WORDS (#593), under `gameSettingKey`: a topic id, or `all`. */
   topic: "word-duel:topic",
-  /** Avalanche run's and Dance-off's TOPIC under SENTENCES (#1005), kept apart from WORDS' under `gameSettingKey`: a topic id, a grammar item's id, or `all`. */
+  /** Avalanche run's and Dance-off's TOPIC under SENTENCES (#1005), kept apart from WORDS' under `gameSettingKey`: a topic id, or `all`. */
   sentenceTopic: "word-duel:sentence-topic",
 } as const;
 

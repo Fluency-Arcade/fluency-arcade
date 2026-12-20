@@ -76,26 +76,23 @@ export function useAnswerIn(text: RaceText) {
 
 /**
  * What a duel deals by besides its difficulty and direction: Dance-off's
- * WORDS or SENTENCES and TOPIC (#593) with its grammar point (#1005), and Dance-off's and Ticket office's
+ * WORDS or SENTENCES and TOPIC (#593), and Dance-off's and Ticket office's
  * ANSWER BY and ANSWER IN (#839); none for any other minigame, which deals
  * words and is typed or answered its own way.
  */
 export function useArcadeOptions(
   minigame: MinigameId,
   pack: LanguagePack,
-): Pick<
-  MinigameOptions,
-  "text" | "answerBy" | "answerIn" | "topic" | "grammar"
-> {
+): Pick<MinigameOptions, "text" | "answerBy" | "answerIn" | "topic"> {
   const text = useListeningText(minigame, pack);
   const dance = useAnswerBy("listening", text).value;
   const ticket = useAnswerBy("numbers", "words").value;
   const answerIn = useAnswerIn(text).value;
-  const { topic, grammar } = useTopic("listening", pack, text);
+  const { topic } = useTopic("listening", pack, text);
 
   switch (minigame) {
     case "listening":
-      return { text, answerBy: dance, answerIn, topic, grammar };
+      return { text, answerBy: dance, answerIn, topic };
     case "numbers":
       return { text, answerBy: ticket };
     default:

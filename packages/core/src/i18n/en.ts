@@ -56,8 +56,6 @@ export const en = {
   topics: {
     label: "Topic",
     all: "ALL",
-    /** The TOPIC menu's groups under SENTENCES (#1005): the word topics, then the pack's grammar points. */
-    groups: { topics: "TOPICS", grammar: "GRAMMAR" },
     /** Each topic's name, by its id in `packs/topics.ts`. */
     names: {
       food: "FOOD AND DRINK",
