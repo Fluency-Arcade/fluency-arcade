@@ -42,7 +42,7 @@ import { expectHydrated } from "./fixtures/hydration";
 import { macKoreanCalls, replayIme } from "./fixtures/macKorean";
 import { startPractice } from "./fixtures/practice";
 import { test as signedIn } from "./fixtures/signedIn";
-import { t } from "./fixtures/text";
+import { escapeRegExp, t } from "./fixtures/text";
 
 /**
  * Each solo minigame from START to game over: one right answer, one wrong
@@ -52,6 +52,12 @@ import { t } from "./fixtures/text";
  */
 
 /** The round's prompt: the first paragraph on the board. */
+/** Stik's game over tip, once it says `line`: the live region holding only that line, not the game over panel around it. */
+const coachSays = (page: Page, line: string) =>
+  page
+    .getByRole("status")
+    .filter({ hasText: new RegExp(`^${escapeRegExp(line)}$`) });
+
 const prompt = (page: Page) =>
   page.getByRole("main").getByRole("paragraph").first();
 
@@ -386,7 +392,27 @@ test("Ticket office: a traveller served, the next out of patience, then NO TICKE
   ).toBeVisible();
   await expect(page.getByText(t("numbers.served", { n: 1 }))).toBeVisible();
   await expect(page.getByText(/ · SERVED 1$/)).toBeVisible();
+  // Ticket office keeps no word history: a guest is asked to sign in, never promised a practice list.
+  await expect(coachSays(page, en.coach.guest)).toBeVisible();
+  await expect(page.getByText(/practice list/)).toHaveCount(0);
 });
+
+signedIn(
+  "Ticket office: with no new best, an account's game over tip names no word and no Wordbook",
+  async ({ page }) => {
+    const boxes = page.getByRole("main").getByRole("textbox");
+
+    await startDuel(page, en.modes.numbers);
+    await expect(boxes).toBeEditable();
+    await playToGameOver(page, RULES.startHearts);
+
+    await expect(coachSays(page, en.coach.overUnkept)).toBeVisible();
+    await expect(page.getByText(en.coach.overGeneral)).toHaveCount(0);
+    await expect(
+      page.getByRole("link", { name: en.wordbook.gameOverLink }),
+    ).toHaveCount(0);
+  },
+);
 
 test("Ticket office: SLOWER and S say it slower, Space again while the ticket is empty", async ({
   page,
@@ -420,7 +446,9 @@ test.describe("Ticket office in Japanese", () => {
    * A Japanese keyboard in hiragana mode types full-width digits (１５４５):
    * each counts as its digit, so the boxes fill and the answer is right (#921).
    */
-  test("takes digits typed full-width", async ({ page }) => {
+  test("writes a time out in kanji, as said, and takes digits typed full-width", async ({
+    page,
+  }) => {
     const boxes = page.getByRole("main").getByRole("textbox");
 
     // Every round a time.
@@ -432,6 +460,13 @@ test.describe("Ticket office in Japanese", () => {
       page.getByText(en.numbers.kinds.time, { exact: true }),
     ).toBeVisible();
     await expect(boxes).toBeEditable();
+
+    // Japanese writes its prompts out in kanji numerals (#990).
+    const said = await lastSaid(page);
+
+    // Read without the joiners that hold each unit on one line.
+    expect(said.replaceAll("\u2060", "")).toMatch(/^午[前後]\D+時\D*$/);
+    await expect(page.getByText(said, { exact: true })).toBeVisible();
 
     const digits = await numberDigits(page);
 
@@ -449,7 +484,7 @@ test.describe("Ticket office in Japanese", () => {
 });
 
 test.describe("Ticket office in Korean", () => {
-  // Counters are in the Korean, Japanese and Chinese packs only, and Korean writes its prompts out (#878).
+  // Counters are in the Korean, Japanese and Chinese packs only, and Korean and Japanese write their prompts out (#878, #990).
   test.use({ guestPack: "ko-en", voiceLang: "ko-KR" });
 
   /**

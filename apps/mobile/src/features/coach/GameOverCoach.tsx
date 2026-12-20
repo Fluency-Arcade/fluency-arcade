@@ -37,7 +37,7 @@ export function GameOverCoach({
 }) {
   const t = useTranslations();
   const reduceMotion = useReduceMotion();
-  const { startedAt, rounds, newBest } = game;
+  const { minigame, startedAt, rounds, newBest } = game;
   const missed = missedIds(rounds);
   const { data } = useQuery(
     gameOverReadsQuery(pack.meta.id, missed, startedAt),
@@ -45,7 +45,7 @@ export function GameOverCoach({
   const known = missed.length === 0 || data !== undefined;
   // Until the misses are in, the tip they will most likely give (a word missed for the first time) holds the row's size.
   const totals = data?.totals ?? {};
-  const tip = gameOverTip({ rounds, newBest, daily: null }, totals);
+  const tip = gameOverTip({ minigame, rounds, newBest, daily: null }, totals);
   const note = "itemId" in tip ? (data?.notes[tip.itemId] ?? null) : null;
   const line = lineFor(tip, pack, startedAt, note, t);
   const key = known ? JSON.stringify(line.tip) : null;

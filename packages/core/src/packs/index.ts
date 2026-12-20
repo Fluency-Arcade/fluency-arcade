@@ -13,6 +13,7 @@ import { spellNumber as spellFrench } from "./fr-en/numberWords.ts";
 import jaEnFeedback from "./ja-en/feedback.json" with { type: "json" };
 import jaEnMatching from "./ja-en/matching.json" with { type: "json" };
 import jaEnMeta from "./ja-en/meta.json" with { type: "json" };
+import { spellNumber as spellJapanese } from "./ja-en/numberWords.ts";
 import koEnFeedback from "./ko-en/feedback.json" with { type: "json" };
 import koEnMatching from "./ko-en/matching.json" with { type: "json" };
 import koEnMeta from "./ko-en/meta.json" with { type: "json" };
@@ -119,6 +120,7 @@ const PACKS: Record<string, PackEntry> = {
     loadContent: async () => (await import("./ja-en/content.ts")).content,
     loadScenes: async () => (await import("./ja-en/story.ts")).story.scenes,
     loadMadeUp: async () => (await import("./ja-en/madeUp.ts")).madeUp,
+    spellNumber: spellJapanese,
   },
   "zh-en": {
     shell: {

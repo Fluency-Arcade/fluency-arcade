@@ -1,16 +1,21 @@
-import { soloResult } from "@fluency-arcade/core/features/sound/duelSounds";
+import {
+  arcadeSoundView,
+  type DuelSoundPicker,
+} from "@fluency-arcade/core/features/sound/arcadeDuelSounds";
+import { duelSounds } from "@fluency-arcade/core/features/sound/duelSounds";
 import type { DuelState } from "@fluency-arcade/core/game/duel";
 
 import { useDuelSounds } from "./useDuelSounds";
 
-/** A solo duel's sounds, the daily challenge's included. */
-export function useSoloDuelSounds(state: DuelState, fuseLit: number) {
-  useDuelSounds({
-    phase: state.phase,
-    count: state.count,
-    fxKey: state.fxKey,
-    outcome: state.outcome,
-    fuseLit,
-    result: soloResult(state),
-  });
+/**
+ * A solo duel's sounds, the daily challenge's included (ADR 0016): what the
+ * duel shows, played by `pick` (a duel's, or an arcade game's own, as
+ * Ticket office's).
+ */
+export function useSoloDuelSounds(
+  state: DuelState,
+  fuseLit: number,
+  pick: DuelSoundPicker = duelSounds,
+) {
+  useDuelSounds(arcadeSoundView(state, fuseLit), pick);
 }

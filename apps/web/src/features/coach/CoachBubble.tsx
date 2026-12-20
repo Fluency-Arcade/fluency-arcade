@@ -6,11 +6,11 @@ import {
   charMs,
   tipChars,
 } from "@fluency-arcade/core/features/coach/coachPhase";
+import type { StikPose } from "@fluency-arcade/core/features/coach/stik";
 import { graphemes } from "@fluency-arcade/core/lib/graphemes";
 import type { CSSProperties, ReactNode } from "react";
 
 import { type CoachTip, fitsBeside, tipKey } from "@/features/coach/coachTip";
-import type { StikPose } from "@/features/coach/stik";
 
 import { LangSpan, wordBreakStyle } from "../../components/LangSpan";
 import { Stik } from "./Stik.tsx";
