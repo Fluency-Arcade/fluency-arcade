@@ -10,6 +10,8 @@ Errors, real players' speed and uptime are watched on free plans only (#354). Da
 
 **Staying in the free plan.** Browser errors we can't fix (extensions, `ResizeObserver loop`, requests cut off while offline) are filtered out, and one page load sends at most ten reports (`eventCap`), so one broken page can't spend the month in an hour. No performance tracing and no session replay: speed comes from Vercel, and replay would record players and use up quota.
 
+**Player feedback (2026-12-20, #1109).** A signed-in player's SEND FEEDBACK in the account menu sends their message, and a screenshot if they add one, to the same Sentry project through Sentry's User Feedback (`feedbackIntegration` in `src/instrumentation-client.ts`, bundled, its floating button off). It carries the page and the account id only, no name or email, and Matt gets an email for each new one (a Sentry alert, set up in its dashboard). With no DSN the row doesn't show.
+
 **Alerts and uptime: Sentry too**, set up in its dashboard, not in code: an email to Matt for a new kind of error and for a resolved one that comes back, and one uptime monitor on `https://www.fluencyarcade.com/` every five minutes that emails when it fails and when it recovers. One place and one inbox.
 
 **Speed and traffic: Vercel (Hobby).** `@vercel/speed-insights` reports real players' web vitals per page and `@vercel/analytics` counts page views; both are cookieless, so there is still no cookie banner. If Speed Insights nears its free cap, its `sampleRate` is lowered rather than paying.
