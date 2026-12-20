@@ -55,7 +55,7 @@ export function DeleteAccountDialog({ onClose }: { onClose: () => void }) {
     <PixelDialog title={t("account.delete.title")} onClose={onClose}>
       <View style={styles.body}>
         <View style={styles.warning}>
-          <Stik pose="miss" still />
+          <Stik pose="wince" />
           <Text style={styles.text}>{t("account.delete.body")}</Text>
         </View>
         {failure && (
