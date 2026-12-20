@@ -331,6 +331,25 @@ describe("breakdownRows: GRAMMAR", () => {
     assert.notEqual(rows[1].label.now, "new");
   });
 
+  it("works out each row from its own rounds alone: other items' rounds change neither its figures nor its cost", () => {
+    const mine = [30, 20, 9, 3, 1].flatMap((d) => [
+      row("g1", d, "gap-guard", "gap"),
+      row("g2", d, "gap-guard", "gap", d === 3 ? "wrong" : "correct"),
+    ]);
+    // 2,000 other items, 20 rounds each over the last 40 days.
+    const others = Array.from({ length: 2000 }, (_, i) =>
+      Array.from({ length: 20 }, (_, d) => row(`w${String(i)}`, 2 * d + 1)),
+    ).flat();
+    const alone = rowsBy("grammar", mine);
+    const start = performance.now();
+    const among = rowsBy("grammar", [...mine, ...others]);
+    const took = performance.now() - start;
+
+    assert.deepEqual(among, alone);
+    // Replaying every item's cards per row took seconds here; a row's own rounds take milliseconds.
+    assert.ok(took < 300, `took ${String(Math.round(took))}ms`);
+  });
+
   it("has no label on other rows", () => {
     assert.equal(rowsBy("game", [row("a", 1)])[0].label, null);
   });

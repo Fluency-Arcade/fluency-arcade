@@ -217,7 +217,11 @@ export function breakdownRows(
   window: ProgressWindow,
   now: Date,
 ): BreakdownRow[] {
-  const labelsAt = labelTimeline(rows);
+  // Every item's labels, replayed only when a row needs them (GRAMMAR's never do).
+  let whole: LabelsAt | undefined;
+  const labelsAt: LabelsAt = (at) => (whole ??= labelTimeline(rows))(at);
+  // Each item's rounds, grouped once: a grammar row reads only its own.
+  const byItem = Map.groupBy(rows, (r) => r.itemId);
   const within = (ids: (itemId: string) => boolean) => ({
     rows: rows.filter((r) => ids(r.itemId)),
     labelsAt: only(labelsAt, ids),
@@ -240,9 +244,12 @@ export function breakdownRows(
       case "topic":
         return within((id) => topics.get(k.key)?.has(id) === true);
 
-      // One item: its every round, in any game or prompt kind.
-      case "grammar":
-        return within((id) => id === k.key);
+      // One item: its every round, in any game or prompt kind, its label from them alone.
+      case "grammar": {
+        const mine = byItem.get(k.key) ?? [];
+
+        return { rows: mine, labelsAt: labelTimeline(mine) };
+      }
     }
   };
 
