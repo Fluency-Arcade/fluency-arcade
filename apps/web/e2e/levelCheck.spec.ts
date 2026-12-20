@@ -2,7 +2,12 @@ import { LEVEL_CHECK, RACE } from "@fluency-arcade/core/config/game";
 import { en } from "@fluency-arcade/core/i18n/en";
 import madeUp from "@fluency-arcade/core/packs/ko-en/madeUp.json";
 import words from "@fluency-arcade/core/packs/ko-en/words.json";
-import { type BrowserContext, expect, type Page } from "@playwright/test";
+import {
+  type BrowserContext,
+  expect,
+  type Locator,
+  type Page,
+} from "@playwright/test";
 
 import { LEVEL_CHECK_COOKIE } from "../src/features/level-check/levelCheckCookie";
 import { chip, chipName, howToChip } from "./fixtures/chips";
@@ -10,6 +15,7 @@ import { fastForwardTo, openGameFromHub } from "./fixtures/duel";
 import { expectHydrated } from "./fixtures/hydration";
 import { test } from "./fixtures/signedIn";
 import { t } from "./fixtures/text";
+import { groupRows, openWordbook, wordRow } from "./fixtures/wordbook";
 
 /**
  * The level check (#769): a new account on a pack with made-up words sees it
@@ -23,9 +29,23 @@ const hubLink = (page: Page) =>
 const bandWords = (page: Page, n: number) =>
   page.getByRole("group", { name: t("levelCheck.bandWords", { n }) });
 
-/** Taps `real` of the band's real words and `fake` of its made-up ones. */
-async function tap(page: Page, n: number, real: number, fake: number) {
-  const group = bandWords(page, n);
+const topicWords = (page: Page, topic: keyof typeof en.topics.names) =>
+  page.getByRole("group", {
+    name: t("levelCheck.topicWords", { topic: en.topics.names[topic] }),
+  });
+
+/**
+ * Taps `real` of the band's real words and `fake` of its made-up ones, a
+ * level band by its number or a topic band by its tiles; answers the real
+ * words tapped.
+ */
+async function tap(
+  page: Page,
+  band: number | Locator,
+  real: number,
+  fake: number,
+) {
+  const group = typeof band === "number" ? bandWords(page, band) : band;
   const tiles = group.getByRole("button");
 
   await expect(tiles).toHaveCount(15);
@@ -45,6 +65,8 @@ async function tap(page: Page, n: number, real: number, fake: number) {
     page.getByText(t("levelCheck.tapped", { n: real + fake })),
   ).toBeVisible();
   await page.getByRole("button", { name: en.levelCheck.next }).click();
+
+  return picks.filter((x) => !isMadeUp(x));
 }
 
 /**
@@ -100,7 +122,7 @@ async function brandNew(page: Page) {
   await page.getByRole("button", { name: en.levelCheck.continue }).click();
 }
 
-/** Answers quick check `n` of 5 right or wrong. */
+/** Answers quick check `n` of 5 right or wrong; answers the word asked. */
 async function answer(page: Page, n: number, right: boolean) {
   await expect(
     page.getByText(t("levelCheck.quickCount", { n, of: 5 })),
@@ -118,6 +140,8 @@ async function answer(page: Page, n: number, right: boolean) {
   const pick = texts.findIndex((x) => meanings.has(x.slice(1)) === right);
 
   await options.nth(pick).click();
+
+  return word ?? "";
 }
 
 for (const [pack, language] of [
@@ -260,12 +284,68 @@ test("A new account finds its level: band 2 fails, band 1 passes, 4 of 5 in the 
     ),
   ).toBeVisible();
   await page.getByRole("button", { name: en.levelCheck.start }).click();
+  await expect(
+    page.getByRole("heading", { name: en.levelCheck.topicsHeading }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: en.levelCheck.skip }).click();
   await expect(hubLink(page)).toBeVisible();
 
   // Each game plays at NORMAL now, with FIND MY LEVEL in its HOW TO PLAY.
   await openDifficulty(page);
   await expectDifficulty(page, en.difficulty.names.normal);
   await expect(await findMyLevel(page)).toBeVisible();
+});
+
+test("TOPICS YOU KNOW? keeps the words proved in a passed topic band as known, and they show in the Wordbook", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await readsScript(page);
+  await page.getByRole("button", { name: en.levelCheck.continue }).click();
+  // Band 1 fails, so the result is EASY with no quick check.
+  await tap(page, 1, 0, 0);
+  await page.getByRole("button", { name: en.levelCheck.start }).click();
+
+  const topic = (name: keyof typeof en.topics.names) =>
+    page.getByRole("button", { name: en.topics.names[name], exact: true });
+
+  await expectHydrated(topic("food"));
+  await topic("food").click();
+  await topic("travel").click();
+  await topic("home").click();
+  // Three picked: the rest can't be.
+  await expect(topic("people")).toBeDisabled();
+  await topic("home").click();
+  await expect(topic("people")).toBeEnabled();
+  await expect(topic("food")).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: en.levelCheck.check }).click();
+
+  // FOOD AND DRINK passes at 9; TRAVEL AND TRANSPORT fails at 3.
+  const known = await tap(page, topicWords(page, "food"), 9, 0);
+  const failed = await tap(page, topicWords(page, "travel"), 3, 0);
+  const missed = await answer(page, 1, false);
+
+  for (const n of [2, 3, 4, 5]) {
+    await answer(page, n, true);
+  }
+
+  await expect(page.getByText(t("levelCheck.saved", { n: 8 }))).toBeVisible();
+  await page.getByRole("button", { name: en.levelCheck.start }).click();
+  await expect(hubLink(page)).toBeVisible();
+
+  // A topic word known once, rated EASY: NEW in the Wordbook.
+  await openWordbook(page, "/wordbook?new=20");
+  await expect(groupRows(page, "new")).toHaveCount(8);
+  await expect(
+    wordRow(
+      page,
+      known.filter((w) => w !== missed),
+    ).first(),
+  ).toBeVisible();
+  // A word tagged with both topics may have been tapped in each.
+  await expect(
+    wordRow(page, [missed, ...failed.filter((w) => !known.includes(w))]),
+  ).toHaveCount(0);
 });
 
 test("FIND MY LEVEL retakes the check from a game's HOW TO PLAY, with BACK in place of SKIP", async ({
