@@ -169,6 +169,13 @@
       "when": 1797272224769,
       "tag": "0023_remove_gauntlet",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1797797270055,
+      "tag": "0024_player_lang",
+      "breakpoints": true
     }
   ]
 }
