@@ -1,0 +1,61 @@
+/**
+ * FOCUS TODAY's weakest topic (#1033): of the offered topics with a word
+ * answered, the one with the lowest share of its words SOLID, read from the
+ * same topic words as the Progress page's TOPIC rows (#1003). Worked out from
+ * the round log on read; nothing is stored.
+ */
+import type { AnswerRow } from "../../game/fsrs/dueCards.ts";
+import type { Topic } from "../../packs/topics.ts";
+import type { LanguagePack } from "../../packs/types.ts";
+import { breakdownTopics } from "../progress-page/breakdown.ts";
+import type { LabelledItem } from "./wordbookLabels.ts";
+
+/** The weakest topic: its SOLID words out of all its askable words. */
+export type WeakTopic = { topic: Topic; solid: number; total: number };
+
+/**
+ * The weakest topic among the pack's offered topics with at least one of
+ * their words answered outside Typing race, and not all of them SOLID: the
+ * lowest SOLID share, then the lowest share of answers right, then the
+ * topics' order. Null when none is.
+ */
+export function weakestTopic(
+  pack: LanguagePack,
+  rows: readonly AnswerRow[],
+  items: readonly Pick<LabelledItem, "itemId" | "label">[],
+): WeakTopic | null {
+  const solid = new Set(
+    items.filter((i) => i.label.label === "solid").map((i) => i.itemId),
+  );
+  const played = rows.filter((r) => r.promptKind !== "typing");
+
+  const ranked = [...breakdownTopics(pack)].flatMap(([topic, words]) => {
+    const answers = played.filter((r) => words.has(r.itemId));
+    const solidWords = [...words].filter((id) => solid.has(id)).length;
+
+    if (answers.length === 0 || solidWords === words.size) {
+      return [];
+    }
+
+    const right = answers.filter((r) => r.outcome === "correct").length;
+
+    return [
+      {
+        topic,
+        solid: solidWords,
+        total: words.size,
+        share: solidWords / words.size,
+        right: right / answers.length,
+      },
+    ];
+  });
+
+  // A stable sort keeps the topics' order on a tie in both.
+  const weakest = ranked
+    .sort((a, b) => a.share - b.share || a.right - b.right)
+    .at(0);
+
+  return weakest
+    ? { topic: weakest.topic, solid: weakest.solid, total: weakest.total }
+    : null;
+}

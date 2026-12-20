@@ -1,0 +1,108 @@
+/**
+ * Unit tests for FOCUS TODAY's weakest topic (#1033): the played offered
+ * topic with the lowest SOLID share.
+ *
+ *   pnpm test
+ */
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+
+import type { AnswerRow } from "../../game/fsrs/dueCards.ts";
+import type { PromptKind, Reason } from "../../game/types.ts";
+import type { LanguagePack } from "../../packs/types.ts";
+import type { Label } from "./itemLabel.ts";
+import { weakestTopic } from "./weakestTopic.ts";
+
+const AT = new Date("2026-12-19T12:00:00Z");
+
+const word = (id: string, topics?: string[]) => ({
+  id,
+  target: id,
+  base: [id],
+  tier: 1,
+  ...(topics ? { topics } : {}),
+});
+
+/** `n` words tagged with `topic`, ids `<topic>0`, `<topic>1`, … */
+const many = (topic: string, n = 20) =>
+  Array.from({ length: n }, (_, i) => word(`${topic}${String(i)}`, [topic]));
+
+const packOf = (words: ReturnType<typeof word>[]) =>
+  ({ words, gaps: [], grammar: [], phrases: [] }) as unknown as LanguagePack;
+
+/** Food, home and travel offered, 20 words each. */
+const PACK = packOf([...many("travel"), ...many("food"), ...many("home")]);
+
+const row = (
+  itemId: string,
+  outcome: Reason = "correct",
+  promptKind: PromptKind = "toBase",
+): AnswerRow => ({ itemId, promptKind, outcome, at: AT });
+
+/** Items with labels: the first `n` of a topic's words, each `label`. */
+const labelled = (topic: string, n: number, label: Label = "solid") =>
+  Array.from({ length: n }, (_, i) => ({
+    itemId: `${topic}${String(i)}`,
+    label: { label } as never,
+  }));
+
+/** One answer for each of a topic's first `n` words, `right` of them right. */
+const answered = (topic: string, n: number, right = n) =>
+  Array.from({ length: n }, (_, i) =>
+    row(`${topic}${String(i)}`, i < right ? "correct" : "wrong"),
+  );
+
+describe("weakestTopic", () => {
+  it("is the played topic with the lowest SOLID share, out of its words", () => {
+    const rows = [...answered("food", 10), ...answered("travel", 10)];
+    const items = [...labelled("food", 8), ...labelled("travel", 3)];
+
+    assert.deepEqual(weakestTopic(PACK, rows, items), {
+      topic: "travel",
+      solid: 3,
+      total: 20,
+    });
+  });
+
+  it("breaks a tie by the lower right share", () => {
+    const rows = [...answered("food", 10, 9), ...answered("travel", 10, 4)];
+    const items = [...labelled("food", 5), ...labelled("travel", 5)];
+
+    assert.equal(weakestTopic(PACK, rows, items)?.topic, "travel");
+  });
+
+  it("breaks a tie in both by the topics' order", () => {
+    const rows = [...answered("travel", 4, 2), ...answered("food", 4, 2)];
+
+    assert.equal(weakestTopic(PACK, rows, [])?.topic, "food");
+  });
+
+  it("never picks a topic none of whose words were answered", () => {
+    const rows = answered("food", 20);
+    const items = labelled("food", 19);
+
+    assert.equal(weakestTopic(PACK, rows, items)?.topic, "food");
+  });
+
+  it("never picks a topic whose words are all SOLID", () => {
+    const rows = [...answered("food", 20), ...answered("home", 5)];
+    const items = [...labelled("food", 20), ...labelled("home", 1)];
+
+    assert.equal(weakestTopic(PACK, rows, items)?.topic, "home");
+    assert.equal(weakestTopic(PACK, answered("food", 20), items), null);
+  });
+
+  it("leaves Typing race's rounds out", () => {
+    const rows = [row("food0", "wrong", "typing")];
+
+    assert.equal(weakestTopic(PACK, rows, []), null);
+  });
+
+  it("is none with nothing played or in a pack with no offered topics", () => {
+    assert.equal(weakestTopic(PACK, [], []), null);
+    assert.equal(
+      weakestTopic(packOf(many("food", 19)), answered("food", 5), []),
+      null,
+    );
+  });
+});
