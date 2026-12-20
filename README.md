@@ -82,6 +82,8 @@ Run commands from the repo root: its scripts run in every workspace (`pnpm lint`
 
 **Mobile app builds** (`.github/workflows/mobile-builds.yml`) build the mobile app natively, unsigned, on pull requests that touch `apps/mobile/`, `packages/core/`, `pnpm-lock.yaml` or the workflow itself, as two checks: **iPhone app build** (macOS: `expo prebuild --platform ios`, `pod install` with the pods cached between runs, then a Debug build of the arm64 simulator slice only with `xcodebuild`) and **Android app build** (Ubuntu: `expo prebuild --platform android`, then `./gradlew assembleDebug`). The native folders are generated during the run and never committed. These checks aren't required, so web-only pull requests don't wait on them.
 
+**Mobile app update** (`.github/workflows/mobile-update.yml`) runs on every push to `main`, never on pull requests, and publishes an Expo update to the `production` channel (see **Updates** under Mobile app).
+
 **Browser tests** (`.github/workflows/browser-tests.yml`) run the E2E tests in `apps/web/e2e/` on every pull request as four checks, each browser split into two shards with Playwright's `--shard`: **Browser tests (desktop Chromium, 1 of 2)**, **Browser tests (desktop Chromium, 2 of 2)**, **Browser tests (phone WebKit, 1 of 2)** and **Browser tests (phone WebKit, 2 of 2)**: Playwright plays a production build as a guest or a signed-in player would, against a throwaway Postgres behind Neon's local HTTP proxy, empty and migrated for each run (ADR 0021). Run them locally with Docker running:
 
 ```bash
@@ -265,17 +267,24 @@ Pack content and other JavaScript-only changes reach installed apps through Expo
 
 Once, already done: the Expo account and project, `npx eas-cli login`, `npx eas-cli update:configure` and `npx eas-cli channel:create production`, all from `apps/mobile`.
 
-After a content PR merges, from an up-to-date `main`, in `apps/mobile`:
+Updates publish themselves: every merge to `main` runs the **Mobile app update** workflow (`.github/workflows/mobile-update.yml`), which runs `eas update --channel production --environment production` from `apps/mobile` with the commit subject as its message, so phones match the site with no step from Matt. It runs on every merge, not only content ones; the `appVersion` policy keeps each update to builds of the same `version`. A failed run shows as a failed run on `main` and is not retried; the next merge publishes again. A newer merge cancels a run still publishing, so the newest commit's update is always the latest.
+
+The workflow signs in to Expo with the `EXPO_TOKEN` repository secret. To make it again (a new token, or after revoking one): create an access token at expo.dev under **Account settings → Access tokens**, then `gh secret set EXPO_TOKEN` from the repo and paste it.
+
+To roll back, list the updates and republish an earlier one, from `apps/mobile`:
 
 ```sh
-npx eas-cli update --channel production --environment production --message "<PR title>"
+npx eas-cli update:list --branch production
+npx eas-cli update:republish --group <group id> --message "Roll back to <commit subject>"
 ```
+
+Phones get the republished update on their next launch. The next merge publishes over it, so revert the bad change on `main` too.
 
 The update's bundle reads its `EXPO_PUBLIC_` values (the API URL, the Google client ids and the Sentry DSN) from the Expo project's `production` environment, not from `.env.production`: with `--environment`, `eas update` ignores the `.env` files. That environment holds a copy of `.env.production`; after changing that file, copy it again with `npx eas-cli env:push production --path .env.production --force`, and check it with `npx eas-cli env:list production`. `env:push` only adds and overwrites: a key removed from `.env.production` also needs `npx eas-cli env:delete production --variable-name <NAME>`.
 
 A Release build only gets updates when its native project was made from the current `app.json`: `expo run` makes `apps/mobile/ios` and `apps/mobile/android` only when they are missing, and a folder made before updates were on keeps them off with no warning. So after any change to `app.json` (updates came on with #1104), run `npx expo prebuild --clean` from `apps/mobile` before the next Release build (it remakes both folders, so redo the signing step of **Install on your iPhone**), then check that `ios/FluencyArcade/Supporting/Expo.plist` has `EXUpdatesEnabled` true and the `u.expo.dev` URL (Android: `expo.modules.updates.EXPO_UPDATE_URL` in `android/app/src/main/AndroidManifest.xml`).
 
-A native change needs a new store build instead of an update: a new native library, a config plugin, or a native setting in `app.json` (icons, permissions, the splash screen). Each of those bumps `version` in `app.json`, which also cuts updates off from builds with the old version: publish their updates from the commit that has their `version`.
+A native change needs a new store build instead of an update: a new native library, a config plugin, or a native setting in `app.json` (icons, permissions, the splash screen). Each of those bumps `version` in `app.json`, which also cuts updates off from builds with the old version: from that merge on, the published updates reach only builds of the new `version`.
 
 **Sound and speech.** The sound effects are WAV files in `apps/mobile/assets/sounds/`, rendered from core's note table (ADR 0016). After changing the table, run `pnpm --filter @fluency-arcade/mobile sounds` and commit the files; `pnpm test` fails while a sound has no file or a stale one. Listening says its word with `expo-speech`, the device's own Apple or Google voices, picked by core's voice rules (`packages/core/src/features/sound/voices.ts`); its card shows only when a voice speaks the language.
 
