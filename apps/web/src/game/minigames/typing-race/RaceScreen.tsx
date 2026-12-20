@@ -2,7 +2,7 @@
 
 import { answerLang } from "@fluency-arcade/core/game/types";
 
-import { useGrammar, useTopic } from "@/features/arcade/topicSetting";
+import { useTopic } from "@/features/arcade/topicSetting";
 import { DuelModeBar } from "@/features/duel/DuelModeBar";
 import { KeyboardTip } from "@/features/duel/KeyboardTip.tsx";
 import { ReadyLayer } from "@/features/duel/ReadyStart";
@@ -44,8 +44,7 @@ export function RaceScreen({
   settings,
 }: MinigameScreenProps) {
   const text = raceTextSetting.useValue();
-  const topic = useTopic("typing-race", pack, text).played;
-  const grammar = useGrammar("typing-race", pack).played;
+  const { topic, grammar } = useTopic("typing-race", pack, text);
   const { state, now, secondsSurvived, start, type, enter } = useRace(
     pack,
     difficulty,

@@ -23,7 +23,7 @@ import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useListeningText } from "@/game/minigames/listening/useListeningText";
 import { storedSetting } from "@/lib/storedSetting";
 
-import { useGrammar, useTopic } from "./topicSetting";
+import { useTopic } from "./topicSetting";
 
 /** The arcade games with an ANSWER BY chip (#839); Avalanche run is typed only. */
 export type AnswerGame = Exclude<ArcadeGame, "typing-race">;
@@ -91,8 +91,7 @@ export function useArcadeOptions(
   const dance = useAnswerBy("listening", text).value;
   const ticket = useAnswerBy("numbers", "words").value;
   const answerIn = useAnswerIn(text).value;
-  const topic = useTopic("listening", pack, text).played;
-  const grammar = useGrammar("listening", pack).played;
+  const { topic, grammar } = useTopic("listening", pack, text);
 
   switch (minigame) {
     case "listening":

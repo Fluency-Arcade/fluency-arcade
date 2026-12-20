@@ -38,10 +38,10 @@ export const SETTING_KEYS = {
   wordsFrom: "word-duel:words-from",
   /** The solo game overs left that may nudge the difficulty after a level check (#769). */
   levelNudges: "word-duel:level-nudges",
-  /** Each word game's TOPIC (#593), under `gameSettingKey`: a topic id, or `all`. */
+  /** Each word game's TOPIC with WORDS (#593), under `gameSettingKey`: a topic id, or `all`. */
   topic: "word-duel:topic",
-  /** Avalanche run's and Dance-off's grammar point under SENTENCES (#1005), under `gameSettingKey`: a grammar item's id, or `all`. */
-  grammar: "word-duel:grammar",
+  /** Avalanche run's and Dance-off's TOPIC under SENTENCES (#1005), kept apart from WORDS' under `gameSettingKey`: a topic id, a grammar item's id, or `all`. */
+  sentenceTopic: "word-duel:sentence-topic",
 } as const;
 
 /** Solo duel rules. */

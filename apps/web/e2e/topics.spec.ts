@@ -83,7 +83,7 @@ test.describe("Korean", () => {
     await expect(topicMenu(page)).toHaveValue("food");
   });
 
-  test("a guest's Avalanche run on SENTENCES and FOOD AND DRINK deals only food sentences, and WORDS keeps the topic", async ({
+  test("a guest's Avalanche run on SENTENCES and FOOD AND DRINK deals only food sentences, and WORDS keeps its own topic", async ({
     page,
   }) => {
     const pack = await loadPack("ko-en");
@@ -117,10 +117,10 @@ test.describe("Korean", () => {
     await openSettings(page);
     await expect(topicMenu(page)).toHaveValue("food");
     await settingValue(page, en.race.textLabel, en.race.texts.words).click();
-    await expect(topicMenu(page)).toHaveValue("food");
+    await expect(topicMenu(page)).toHaveValue("all");
   });
 
-  test("a guest's Avalanche run on SENTENCES and the topic particle deals only its sentences, kept apart from the word topic", async ({
+  test("a guest's Avalanche run on SENTENCES and the topic particle deals only its sentences, kept apart from the WORDS topic", async ({
     page,
   }) => {
     const pack = await loadPack("ko-en");
@@ -162,6 +162,12 @@ test.describe("Korean", () => {
       en.race.texts.sentences,
     ).click();
     await expect(topicMenu(page)).toHaveValue(point);
+
+    // A topic, then a grammar point, then ALL: the row reads what was picked.
+    await topicMenu(page).selectOption({ label: en.topics.names.food });
+    await topicMenu(page).selectOption(point);
+    await topicMenu(page).selectOption("all");
+    await expect(topicMenu(page)).toHaveValue("all");
   });
 });
 

@@ -14,7 +14,6 @@ import {
   type SettingRow,
   settingRow,
 } from "@fluency-arcade/core/features/arcade/settingRow";
-import { topicPick } from "@fluency-arcade/core/features/arcade/topicPick";
 import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
 import type { WordsFrom } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
@@ -22,7 +21,7 @@ import { useTranslations } from "next-intl";
 
 import { type AnswerGame, useAnswerBy, useAnswerIn } from "./answerSettings";
 import { useGameDifficulty, useSoloSettings } from "./soloSettings";
-import { type useGrammar, useTopic } from "./topicSetting";
+import { useTopic } from "./topicSetting";
 import { useWordsFrom, type WordMixGame } from "./wordsFrom";
 
 /** A setting's picture in the chip icon sheet (`public/brand/arcade/chip-icons.png`). */
@@ -199,52 +198,37 @@ export function useAnswerInSetting(
 
 /**
  * A word game's TOPIC (#593): ALL, then each topic the pack offers for this
- * text (#1004), and with SENTENCES each grammar point of `grammar`'s
- * (#1005), the two kinds in their own groups of the menu. None (null) in a
- * pack with nothing to offer. With a text that has none, the row stays in
- * place, greyed at ALL. Under SENTENCES a chosen grammar point plays over
- * the topic; each is written only by its own picks (`topicPick`).
+ * text (#1004), and with SENTENCES each grammar point it offers (#1005),
+ * the two kinds in their own groups of the menu. None (null) in a pack
+ * with nothing to offer. With a text that has none, the row stays in
+ * place, greyed at ALL. Each text keeps its own choice (`useTopic`).
  */
 export function useTopicSetting(
   game: WordMixGame,
   pack: LanguagePack,
   text: RaceText,
-  grammar?: ReturnType<typeof useGrammar>,
 ): GameSetting | null {
   const t = useTranslations();
-  const { offered, played, set } = useTopic(game, pack, text);
-  /** The grammar points apply under SENTENCES only. */
-  const points = text === "sentences" ? grammar : undefined;
+  const { offered, value, set } = useTopic(game, pack, text);
   const topics = offered[text];
-  const offeredPoints = points?.offered ?? [];
+  const points = text === "sentences" ? offered.grammar : [];
   const names = new Map<string, string>([
     ["all", t("topics.all")],
     ...topics.map((v) => [v, t(`topics.names.${v}`)] as const),
-    ...offeredPoints.map(
+    ...points.map(
       (p) => [p.id, `${p.target} ${p.base.toUpperCase()}`] as const,
     ),
   ]);
   const values = [...names.keys()];
   const groups = [
     { label: t("topics.groups.topics"), ids: topics },
-    { label: t("topics.groups.grammar"), ids: offeredPoints.map((p) => p.id) },
+    { label: t("topics.groups.grammar"), ids: points.map((p) => p.id) },
   ].filter((g) => g.ids.length > 0);
-  const pick = (id: string) => {
-    const write = topicPick(id, topics, points?.played !== undefined);
-
-    if (write.topic) {
-      set(write.topic);
-    }
-
-    if (write.grammar) {
-      points?.set(write.grammar);
-    }
-  };
 
   if (
     offered.words.length === 0 &&
     offered.sentences.length === 0 &&
-    !grammar?.offered.length
+    offered.grammar.length === 0
   ) {
     return null;
   }
@@ -253,12 +237,12 @@ export function useTopicSetting(
     label: t("topics.label"),
     icon: "tag",
     menu: true,
-    ...(offeredPoints.length > 0 ? { groups } : {}),
+    ...(points.length > 0 ? { groups } : {}),
     ...settingRow({
       values,
       open: values.length > 1 ? values : [],
-      value: points?.played ?? played ?? "all",
-      set: pick,
+      value,
+      set,
       name: (v) => names.get(v) ?? v,
     }),
   };
