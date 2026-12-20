@@ -359,12 +359,6 @@ export const WORDBOOK = {
   tomorrowHours: 24,
   /** Weeks PROGRESS's charts draw at most, this week last. */
   chartWeeks: 6,
-  /** Answers a prompt kind needs in the week to count for FOCUS TODAY's weak spot. */
-  focusWeakAnswers: 10,
-  /** Points of right answers FOCUS TODAY's weak spot sits at least below the rest of the week's answers. */
-  focusWeakGap: 10,
-  /** Most focus items FOCUS TODAY picks: as many as a practice duel needs. */
-  focusItems: PRACTICE_MIN_MISSED,
   /** Most DUE items FOCUS TODAY's PRACTISE asks at once, lowest recall chance first. */
   duePracticeMax: 20,
   /** Days of right answers the average answer time behind ABOUT N MIN reads. */

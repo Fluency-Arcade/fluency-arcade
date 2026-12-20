@@ -7,12 +7,12 @@ import { DIFFICULTIES, MAX_TIER } from "../../config/game.ts";
 import type { TimedAnswerRow } from "../../game/fsrs/dueCards.ts";
 import type { RoundMinigameId } from "../../game/minigames/shared/ids.ts";
 import type { Difficulty } from "../../game/types.ts";
-import type { Label } from "../wordbook/itemLabel.ts";
 import {
   FOCUS_KINDS,
   type FocusKind,
   focusKindOf,
-} from "../wordbook/weakSpot.ts";
+} from "../wordbook/focusKinds.ts";
+import type { Label } from "../wordbook/itemLabel.ts";
 import { labelTimeline } from "../wordbook/wordbookLabels.ts";
 import {
   type ProgressSeries,
