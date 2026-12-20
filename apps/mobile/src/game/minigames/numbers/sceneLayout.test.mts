@@ -34,6 +34,12 @@ describe("bubbleScale", () => {
     assert.equal(bubbleScale(100 * ART, 4, 159), 106 / 159);
   });
 
+  it("draws a bubble that exactly fills the room full size", () => {
+    // The same 53 rows: a bubble 106 points tall touches the scene's top, inside its border.
+    assert.equal(bubbleScale(100 * ART, 4, 106), 1);
+    assert.equal(bubbleScale(100 * ART, 4, 107), 106 / 107);
+  });
+
   it("draws it full size before it is measured", () => {
     assert.equal(bubbleScale(100 * ART, 4, 0), 1);
   });

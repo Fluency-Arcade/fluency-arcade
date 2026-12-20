@@ -53,7 +53,8 @@ export function TicketOffice({
         onLayout={(e) => {
           const { width, height } = e.nativeEvent.layout;
 
-          setScene({ width, height });
+          // Inside the top border: the platform and the bubble are placed within it.
+          setScene({ width, height: height - BORDER });
         }}
       >
         <Platform
