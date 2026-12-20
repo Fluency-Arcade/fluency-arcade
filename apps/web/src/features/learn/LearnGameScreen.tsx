@@ -2,11 +2,11 @@ import type { ArcadeGame } from "@fluency-arcade/core/features/arcade/arcadeGame
 import { modeName } from "@fluency-arcade/core/game/modeName";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
 import Link from "next/link";
-import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
 import { ARCADE_ART } from "@/features/arcade/arcadeArt";
 import { learnPath } from "@/features/learn/learnPage";
+import { getShellTranslations } from "@/i18n/shellTranslations";
 
 import { Brand } from "../../components/Brand";
 import { packVars } from "../../components/packVars";
@@ -34,7 +34,7 @@ export async function LearnGameScreen({
   game: ArcadeGame;
   sample: ReactNode;
 }) {
-  const t = await getTranslations();
+  const t = await getShellTranslations();
 
   const { target, base } = pack.meta;
 

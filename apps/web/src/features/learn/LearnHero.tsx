@@ -1,8 +1,8 @@
+import { DEFAULT_INTERFACE_LANG } from "@fluency-arcade/core/i18n/interfaceLangs";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
-import { getTranslations } from "next-intl/server";
 
 import type { LearnContent } from "@/features/learn/learnPage";
-import { DEFAULT_INTERFACE_LANG } from "@/i18n/interfaceLang";
+import { getShellTranslations } from "@/i18n/shellTranslations";
 import { languageList } from "@/lib/seo";
 
 import { LearnPlay } from "./LearnPlay";
@@ -19,7 +19,7 @@ export async function LearnHero({
   pack: PackShell;
   counts: LearnContent["counts"];
 }) {
-  const t = await getTranslations();
+  const t = await getShellTranslations();
 
   const { target, base } = pack.meta;
   const parts = [

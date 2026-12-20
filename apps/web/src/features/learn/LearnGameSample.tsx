@@ -1,6 +1,5 @@
-import { getTranslations } from "next-intl/server";
-
 import type { GameSample } from "@/features/learn/learnPage";
+import { getShellTranslations } from "@/i18n/shellTranslations";
 
 import { LangSpan } from "../../components/LangSpan";
 
@@ -8,7 +7,7 @@ import l from "./learn.module.css";
 
 /** A minigame card's real item, drawn like a small picture of a round. */
 export async function LearnGameSample({ sample }: { sample: GameSample }) {
-  const t = await getTranslations();
+  const t = await getShellTranslations();
 
   switch (sample.id) {
     case "word-strike":

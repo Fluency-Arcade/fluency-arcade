@@ -1,10 +1,10 @@
 import type { ArcadeGame } from "@fluency-arcade/core/features/arcade/arcadeGames";
 import { modeName } from "@fluency-arcade/core/game/modeName";
 import Link from "next/link";
-import { getTranslations } from "next-intl/server";
 
 import { ARCADE_ART } from "@/features/arcade/arcadeArt";
 import { learnGamePath } from "@/features/learn/learnGamePage";
+import { getShellTranslations } from "@/i18n/shellTranslations";
 
 import { CARD_TONES } from "./LearnGames";
 
@@ -21,7 +21,7 @@ export async function LearnArcade({
   language: string;
   games: readonly ArcadeGame[];
 }) {
-  const t = await getTranslations();
+  const t = await getShellTranslations();
 
   return (
     <section className={l.section} aria-labelledby="learn-arcade">

@@ -9,7 +9,7 @@ import { describe, it } from "node:test";
 
 import { DIFFICULTIES, GAME_NAME } from "@fluency-arcade/core/config/game";
 import { en, type InterfaceText } from "@fluency-arcade/core/i18n/en";
-import { listPacks } from "@fluency-arcade/core/packs/index";
+import { coursesFor } from "@fluency-arcade/core/packs/index";
 import { createTranslator } from "next-intl";
 
 import {
@@ -74,7 +74,7 @@ describe("seoCopy", () => {
   it("keeps every description to 150 characters or less, and each one different", () => {
     const copy = seoCopy(
       GAME_NAME,
-      listPacks().map((p) => p.target.name),
+      coursesFor("en").map((p) => p.target.name),
       intl,
     );
 

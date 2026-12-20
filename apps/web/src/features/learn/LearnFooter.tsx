@@ -1,9 +1,8 @@
-import { listPacks } from "@fluency-arcade/core/packs/index";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
 import Link from "next/link";
-import { getTranslations } from "next-intl/server";
 
-import { learnPath } from "@/features/learn/learnPage";
+import { learnCourses, learnPath } from "@/features/learn/learnPage";
+import { getShellTranslations } from "@/i18n/shellTranslations";
 
 import l from "./learn.module.css";
 
@@ -15,9 +14,9 @@ export async function LearnFooter({
   packId: string;
   pack: PackShell;
 }) {
-  const t = await getTranslations();
+  const t = await getShellTranslations();
 
-  const others = listPacks().filter((p) => p.id !== packId);
+  const others = learnCourses().filter((p) => p.id !== packId);
   const credits = pack.meta.credits ?? [];
 
   return (
