@@ -63,7 +63,7 @@ describe("shownProviders", () => {
     assert.deepEqual(shownProviders(["google"]), ["google"]);
   });
 
-  it("keeps Google whether or not they are set up", () => {
+  it("shows Google even when no provider is set up", () => {
     assert.deepEqual(shownProviders([]), ["google"]);
   });
 });
