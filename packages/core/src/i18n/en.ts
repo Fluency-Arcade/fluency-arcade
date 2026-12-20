@@ -832,6 +832,8 @@ export const en = {
       dailyDoneAria: "Daily: done for today",
       language: "LANGUAGE",
       account: "ACCOUNT",
+      /** Opens the feedback form (`feedback`). */
+      feedback: "SEND FEEDBACK",
     },
     /** The account page, `/account`. */
     page: {
@@ -873,6 +875,34 @@ export const en = {
       /** Better Auth's fresh-session check refused: the session is over a day old. */
       signInAgain:
         "For safety, sign out and sign in again, then delete your account.",
+    },
+  },
+  /**
+   * Sentry's User Feedback form, opened from the account menu (ADR 0020).
+   * Sentry reads these once when it starts, so they come from here, not a hook.
+   */
+  feedback: {
+    formTitle: "SEND FEEDBACK",
+    messageLabel: "What happened, or what's your idea?",
+    messagePlaceholder: "A bug, an idea or something else",
+    isRequiredLabel: "(required)",
+    submit: "SEND",
+    cancel: "CANCEL",
+    success: "Thanks! Your feedback was sent.",
+    /** The screenshot button and its editor's tools. */
+    addScreenshot: "ADD A SCREENSHOT",
+    removeScreenshot: "REMOVE SCREENSHOT",
+    confirm: "CONFIRM",
+    highlight: "HIGHLIGHT",
+    hide: "HIDE",
+    removeHighlight: "REMOVE",
+    errors: {
+      emptyMessage: "Write a message first.",
+      noClient: "Feedback can't be sent right now.",
+      timeout: "We couldn't tell whether your feedback was sent.",
+      forbidden: "Your feedback couldn't be sent from this site.",
+      generic:
+        "Your feedback couldn't be sent. Check your connection, or turn off an ad blocker, and try again.",
     },
   },
   /** The emails the server sends (plain text, English only, ADR 0023). */

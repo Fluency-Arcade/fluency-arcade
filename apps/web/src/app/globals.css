@@ -150,6 +150,18 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Sentry's User Feedback form (SEND FEEDBACK), in the game's colours through
+   only the variables Sentry documents; nothing else of it is restyled. */
+#sentry-feedback {
+  --font-family: var(--font-pixel), sans-serif;
+  --foreground: var(--ink);
+  --background: var(--board);
+  --accent-background: var(--accent);
+  --accent-foreground: var(--ink);
+  --box-shadow: var(--shadow);
+  --outline: 2px solid var(--ink);
+}
+
 /* Resets sit in the lowest layer, under the shared controls' `ui` layer
    (src/components/ui/ui.module.css); unlayered screen styles beat both. */
 @layer base, ui;
