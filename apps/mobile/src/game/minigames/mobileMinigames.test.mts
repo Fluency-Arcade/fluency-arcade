@@ -1,6 +1,7 @@
 /**
  * Unit tests for the app's minigames: which an ARCADE card can open (all
- * three, Listening only where the device can say the language), and that
+ * four, Listening and Ticket office only where the device can say the
+ * language), and that
  * the practice games stay playable from the Wordbook and the daily.
  *
  *   pnpm test
@@ -20,13 +21,19 @@ const pack = await loadPack("es-en");
 
 describe("arcadeCardOff", () => {
   it("lights every card where the device speaks the language", () => {
-    for (const game of ["wordbies", "typing-race", "listening"] as const) {
+    for (const game of [
+      "wordbies",
+      "typing-race",
+      "listening",
+      "numbers",
+    ] as const) {
       assert.equal(arcadeCardOff(game, pack, true), false, game);
     }
   });
 
-  it("dims Listening without a voice for the language", () => {
+  it("dims Listening and Ticket office without a voice for the language", () => {
     assert.equal(arcadeCardOff("listening", pack, false), true);
+    assert.equal(arcadeCardOff("numbers", pack, false), true);
     assert.equal(arcadeCardOff("typing-race", pack, false), false);
   });
 
@@ -47,7 +54,15 @@ describe("minigamesFor", () => {
       "matching-pairs",
       "typing-race",
       "listening",
+      "numbers",
     ]);
+  });
+
+  it("plays neither spoken game without a voice for the language", () => {
+    const games = minigamesFor(pack, false);
+
+    assert.equal(games.includes("listening"), false);
+    assert.equal(games.includes("numbers"), false);
   });
 });
 

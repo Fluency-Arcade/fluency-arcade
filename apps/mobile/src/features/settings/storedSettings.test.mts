@@ -23,7 +23,12 @@ const NONE = {
   storyDifficulty: null,
   levelCheck: null,
   levelNudges: null,
-  ownDifficulty: { wordbies: null, "typing-race": null, listening: null },
+  ownDifficulty: {
+    wordbies: null,
+    "typing-race": null,
+    listening: null,
+    numbers: null,
+  },
   studyExercise: {
     due: null,
     new: null,
@@ -85,7 +90,11 @@ describe("parseSettings", () => {
       parseSettings({
         ...stored,
         levelNudges: "3",
-        ownDifficulty: { ...stored.ownDifficulty, listening: null },
+        ownDifficulty: {
+          ...stored.ownDifficulty,
+          listening: null,
+          numbers: null,
+        },
       }),
       { ...stored, levelNudges: 3 },
     );

@@ -24,12 +24,16 @@ const MINIGAME_IDS = [
   "matching-pairs",
   "typing-race",
   "listening",
+  "numbers",
 ] as const;
 
 export type MobileMinigameId = (typeof MINIGAME_IDS)[number];
 
-/** The minigames played as a duel of rounds; Typing race runs its own screen. */
-export type MobileRoundMinigameId = Exclude<MobileMinigameId, "typing-race">;
+/** The minigames played as a duel on the shared board; Typing race runs its own screen, Ticket office its scene. */
+export type MobileRoundMinigameId = Exclude<
+  MobileMinigameId,
+  "typing-race" | "numbers"
+>;
 
 /** Each round minigame's rules, all from core: the app only draws them. */
 export const MINIGAME_RULES: Record<MobileRoundMinigameId, RoundRules> = {
@@ -59,30 +63,35 @@ export const phonePromptKinds = (
 export const isMinigameId = (id: unknown): id is MobileMinigameId =>
   MINIGAME_IDS.some((known) => known === id);
 
+/** The minigames whose prompts the device's voice says. */
+const SPOKEN: readonly MobileMinigameId[] = ["listening", "numbers"];
+
 /**
  * The minigames the pack has content for: a duel or an ARCADE card opens only these.
- * Listening also needs a voice on the device that `speaks` the language.
+ * Listening and Ticket office also need a voice on the device that `speaks` the language.
  */
+
 export const minigamesFor = (
   pack: LanguagePack,
   speaks: boolean,
 ): MobileMinigameId[] =>
   MINIGAME_IDS.filter(
-    (id) => HAS_CONTENT[id](pack) && (id !== "listening" || speaks),
+    (id) => HAS_CONTENT[id](pack) && (!SPOKEN.includes(id) || speaks),
   );
 
-/** The arcade games the app has (no Ticket office), in the ARCADE list's order (#823). */
+/** The arcade games the app has, in the ARCADE list's order (#823). */
 export const APP_ARCADE_GAMES = [
   "wordbies",
   "typing-race",
   "listening",
+  "numbers",
 ] as const satisfies readonly ArcadeGame[];
 
 export type AppArcadeGame = (typeof APP_ARCADE_GAMES)[number];
 
 /**
- * Whether a game's ARCADE card is dimmed, opening nothing: Listening with
- * no voice on the device that `speaks` the language, or a minigame the
+ * Whether a game's ARCADE card is dimmed, opening nothing: Listening or
+ * Ticket office with no voice on the device that `speaks` the language, or a minigame the
  * pack has nothing for. Wordbies plays any pack's words.
  */
 export const arcadeCardOff = (

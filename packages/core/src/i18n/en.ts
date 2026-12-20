@@ -303,6 +303,12 @@ export const en = {
     result: "SCORE {score} · SERVED {served}",
     noTicket: "NO TICKET · {n}",
     served: "SERVED · {n}",
+    /** The phone app's HOW TO PLAY, where answers are only typed (no ANSWER BY yet, #1038): its second step, in place of `minigameInfo.numbers.steps.1`, and its rule, with no keys. */
+    appTypeStep: "Type its digits onto the ticket",
+    /** The iPhone's key under the answer boxes, as its number pad has no return key: it answers. */
+    appDone: "DONE",
+    appRule:
+      "Times take either clock: 3:45 in the afternoon is 03:45 or 15:45. Dates take either order: 4 December is 04/12 or 12/04. A sum, a price or a count is one whole number. Press REPLAY to hear it again and SLOWER to hear it slower.",
   },
   /** An arcade game's HUD (#821): the stage over the score, in the stage bar's place, and Ticket office's combo beside it. */
   arcade: {
