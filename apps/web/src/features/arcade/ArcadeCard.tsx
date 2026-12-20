@@ -19,8 +19,9 @@ import a from "./arcade.module.css";
 /**
  * One game's card on the ARCADE page (round 64, `Ar64BDesk`): `head` (its
  * number key, art and name), its line, the account's `best`, PLAY and what
- * its settings are, with a spoken game's headphones mark (#1036). A spoken game with no voice for the language on this
- * device is dimmed, says so, and opens nothing (`Ar64BNoVoiceDesk`).
+ * its settings are, with a spoken game's headphones mark (#1036). A
+ * spoken game with no voice for the language on this device is dimmed,
+ * says so, and opens nothing (`Ar64BNoVoiceDesk`).
  */
 export function ArcadeCard({
   game,

@@ -176,6 +176,17 @@
   }
 }
 
+/* The smallest phones: closer chips and a slimmer tag, so a spoken game's mark stays on the row (#1036). */
+@media (width < 360px) {
+  .chips {
+    gap: 4px;
+  }
+
+  .spoken {
+    padding: var(--ip);
+  }
+}
+
 /* ---------- The SETTINGS pop-up (Rd65ASheetDesk) ---------- */
 
 .settingsDialog {
