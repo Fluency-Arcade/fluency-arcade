@@ -161,7 +161,7 @@ Matt reviews by watching the demo first, so it has to show the real flow working
    - `record start <dir>/<viewport>.mp4 --cursor --contact-sheet`
    - Walk the Demo flow step by step from the title screen. Pause about a second on each result so it's readable. Type answers the way a player would. Show at least one wrong answer if the flow involves answers.
    - `record stop`
-4. Watch your own recording back via the contact sheet. If a step failed, or the flow doesn't match the issue, fix the code and record again. Never ship a demo of a broken flow.
+4. Watch your own recording back via the contact sheet. If a step failed, or the flow doesn't match the issue, fix the code and record again. Never ship a demo of a broken flow. After any code fix, review fixes included, record the demo again before the PR, so it is never older than the branch's last code commit.
    - When a step can no longer be shown with the pack the Demo flow names (a spelling module landed, so its rounds aren't heard only any more), show that step with a pack that still fits it and say which in the PR. Don't drop the step.
 5. Make an inline GIF (`ffmpeg -i <viewport>.mp4 -vf "fps=12,scale=640:-1:flags=neighbor" <viewport>.gif`; use `scale=360:-1` for phone) so the pixel art stays sharp.
 6. Publish to the `demos` branch: an orphan branch that holds only recordings, one folder per PR branch. Commit `<branch>/desktop.{mp4,gif}` (and `phone.*` if recorded) and the contact sheets there, then push. Never merge `demos` into anything.
