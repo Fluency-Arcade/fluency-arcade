@@ -105,6 +105,7 @@ test("SEND FEEDBACK opens Sentry's form, which closes back to the account chip a
   await page.route("https://127.0.0.1:9/**", (route) =>
     route.fulfill({ status: 200, body: "{}" }),
   );
+  await page.clock.install();
   await page.goto("/");
 
   const openForm = async () => {
@@ -139,6 +140,8 @@ test("SEND FEEDBACK opens Sentry's form, which closes back to the account chip a
 
   await expect(thanks).toBeVisible();
   await arcade.focus();
+  // Sentry's thanks message stays 5s (SUCCESS_MESSAGE_TIMEOUT in @sentry/feedback).
+  await page.clock.fastForward(5000);
   await expect(thanks).toBeHidden();
   await expect(arcade).toBeFocused();
 });
