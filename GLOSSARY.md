@@ -144,6 +144,14 @@ _Avoid_: Stage, level, round
 A self-contained set of data for one target language learned from one base language: words, gap sentences, fonts, feedback phrases and matching settings.
 _Avoid_: Language, course, deck
 
+**Shared course**:
+One target language's side of every language pack that teaches it, with no base-language text: its words, gap sentences, scenes and the rest, written once. Only English has one for now (`packages/core/src/packs/en/`, ADR 0036); it is not a pack a player can choose.
+_Avoid_: Base pack, master pack
+
+**Translation layer**:
+What one base language adds to a shared course to make a language pack: meanings, accepted answers, gap and scene translations, notes and feedback phrases, keyed by the shared course's ids (`packages/core/src/packs/en-<base>/`). It must translate every entry the shared course has.
+_Avoid_: Overlay, locale pack
+
 **Language step**:
 The screen for choosing a language: WHAT ARE YOU LEARNING?, one tile per language pack and CONTINUE, which remembers the language on this device and opens the hub. It is the first screen at `/` until a language is chosen, and the only place to choose another one: the hub's logo links to it (`/language`, with `< BACK` to the hub). There is no language chip in the top bar.
 _Avoid_: Onboarding, language picker, language chip, language switcher

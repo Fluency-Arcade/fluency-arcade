@@ -26,11 +26,12 @@ import {
   typedDigits,
 } from "./numberPrompts.ts";
 
-// English, which has no words for sums and no currency: times and dates only.
-const pack = await loadPack("en-ko");
 const korean = await loadPack("ko-en");
 // Chinese has sums, prices and counts, and no number spelling: heard only.
 const chinese = await loadPack("zh-en");
+// Chinese with no words for sums, no currency and no counters: times and dates only, heard only.
+const { id, target, base, flag } = chinese.meta;
+const pack = { ...chinese, meta: { id, target, base, flag } };
 
 /** Says a prompt the way a 12-hour clock would, and a price with a made-up sign, for the tests. */
 const say = (prompt: SaidPrompt) => ({
