@@ -17,18 +17,15 @@ import {
 import { enterHub } from "@/features/language/server/packChoice";
 import { useArrowFocus } from "@/lib/useArrowFocus";
 
-import { PackFlag } from "../../components/PackFlag";
 import { packVars } from "../../components/packVars";
 import { Button } from "../../components/ui/Button";
 import { PortalRoot } from "../../components/ui/PortalRoot";
 import { ToggleGroup } from "../../components/ui/ToggleGroup";
 import { useChosenPackId } from "./ChosenPack";
+import { PackTile, TileRoom, TILES_FULL_SIZE } from "./TileRoom";
 
 import n from "../../components/nav.module.css";
 import styles from "../duel/game.module.css";
-
-/** Up to this many packs the tiles show at full size; more get smaller tiles (boards LangPickC8*). */
-const TILES_FULL_SIZE = 4;
 
 /**
  * The flag tiles' keys inside `mainRef`: the arrow keys move around the grid
@@ -72,7 +69,7 @@ function useTileKeys(mainRef: RefObject<HTMLElement | null>, go: () => void) {
  * renders for a first visit, so a signed-out visitor and Google's OAuth check
  * find them in its HTML. `brand` and `legalLinks` are the server's `Brand`
  * and `LegalLinks`. `shell` is the page's fallback, before the player
- * language is known: its words hold their place unseen.
+ * language is known: its words hold their place unseen, and it has no tiles.
  */
 export function LanguageStep({
   withBack = false,
@@ -143,15 +140,19 @@ export function LanguageStep({
         )}
         {brand}
         <h1 className={n.languageTitle}>{t("nav.languageHeading")}</h1>
-        <ToggleGroup
-          label={t("nav.languagesLabel")}
-          options={courses}
-          value={value ?? ""}
-          onValueChange={setPicked}
-          className={`${n.tiles} ${courses.length > TILES_FULL_SIZE ? n.tilesMany : ""}`}
-          optionClassName={() => n.tile}
-          renderOption={(id) => <PackTile id={id} />}
-        />
+        <TileRoom>
+          {!shell && (
+            <ToggleGroup
+              label={t("nav.languagesLabel")}
+              options={courses}
+              value={value ?? ""}
+              onValueChange={setPicked}
+              className={`${n.tiles} ${courses.length > TILES_FULL_SIZE ? n.tilesMany : ""}`}
+              optionClassName={() => n.tile}
+              renderOption={(id) => <PackTile id={id} />}
+            />
+          )}
+        </TileRoom>
         <Button
           variant="primary"
           className={n.continue}
@@ -163,30 +164,5 @@ export function LanguageStep({
         {legalLinks}
       </main>
     </PortalRoot>
-  );
-}
-
-/**
- * One pack's tile (boards LangPickC*): its flag fills the top at 3:2, crisp on
- * the flag's grid, dimmed unless picked; under it a plate with the target
- * language's own name, in its own words and font, and its name in the
- * course's base language, the player language.
- */
-function PackTile({ id }: { id: string }) {
-  const pack = getPackShell(id);
-  const { target } = pack.meta;
-
-  return (
-    <>
-      <span className={n.tileFlag}>
-        <PackFlag pack={pack} />
-      </span>
-      <span className={n.tilePlate} style={packVars(pack)}>
-        <span lang={target.code} dir={target.dir} className={n.tileNative}>
-          {target.nativeName}
-        </span>
-        <span className={n.tileName}>{target.name.toUpperCase()}</span>
-      </span>
-    </>
   );
 }

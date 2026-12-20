@@ -391,6 +391,10 @@
   margin: 0;
   font-size: calc(30px * var(--s));
   font-weight: 700;
+
+  /* The pixel font's own line height: a heading in another script (Korean,
+     drawn by a fallback font) is as tall as the shell's unseen English. */
+  line-height: 1.2;
   text-align: center;
   letter-spacing: calc(3px * var(--s));
 }
@@ -425,6 +429,22 @@
 /* A player language with one course: its tile alone, centred (#1059). */
 .tiles:not(:has(> :nth-child(2))) {
   --cols: 1;
+}
+
+/* The tile area (TileRoom): blank tiles, unseen, as many as the longest
+   course list, set its height; the player language's tiles sit centred
+   over them, so the shell and every player language take the same room. */
+.tileRoom {
+  display: grid;
+}
+
+.tileRoom > * {
+  grid-area: 1 / 1;
+  align-self: center;
+}
+
+.tileSizer {
+  visibility: hidden;
 }
 
 .tilesMany {
@@ -803,7 +823,12 @@
     top: 16px;
   }
 
+  /* Two lines on a phone, the room the longest player language's heading
+     takes, so the shell's and every language's heading fill the same. */
   .languageTitle {
+    display: grid;
+    align-content: center;
+    min-height: 2lh;
     font-size: 22px;
   }
 

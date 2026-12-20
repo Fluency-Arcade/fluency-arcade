@@ -1,5 +1,4 @@
 import { DEFAULT_INTERFACE_LANG } from "@fluency-arcade/core/i18n/interfaceLangs";
-import { coursesFor } from "@fluency-arcade/core/packs/index";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
@@ -24,8 +23,8 @@ export async function generateMetadata(): Promise<Metadata> {
  * The shell is static; the screen streams in once the chosen pack and the
  * player language are read (ADR 0011, ADR 0037). Outside the course's
  * interface language: the step is in the player language, so a player can
- * find their way back from any course. The shell has the default language's
- * courses, its words held unseen until the player language is known.
+ * find their way back from any course. The shell holds the tiles' room
+ * empty and its words unseen until the player language is known.
  */
 export default function LanguagePage() {
   return (
@@ -34,7 +33,7 @@ export default function LanguagePage() {
         <LanguageStep
           withBack
           shell
-          courses={coursesFor(DEFAULT_INTERFACE_LANG).map((p) => p.id)}
+          courses={[]}
           brand={<Brand place="languageStep" />}
           legalLinks={<LegalLinks locale={DEFAULT_INTERFACE_LANG} />}
         />
