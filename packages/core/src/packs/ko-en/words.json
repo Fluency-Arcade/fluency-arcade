@@ -534,7 +534,8 @@
     "base": [
       "history"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "시장.market",
@@ -1378,7 +1379,8 @@
     "base": [
       "sleep"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "건강.health",
@@ -1632,7 +1634,8 @@
       "master",
       "host"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "귀.ear",
@@ -1745,7 +1748,8 @@
       "visitor",
       "client"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "뉴스.news",
@@ -2293,7 +2297,8 @@
       "Hangeul",
       "Korean alphabet"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "가을.autumn",
@@ -2389,7 +2394,8 @@
     "base": [
       "bottle"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "축구.soccer",
@@ -2742,7 +2748,8 @@
     "base": [
       "foreigner"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "숙제.homework",
@@ -5453,7 +5460,8 @@
       "research",
       "study"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "이유.reason",
@@ -5490,7 +5498,8 @@
     "base": [
       "literature"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "환경.environment",
@@ -5613,7 +5622,8 @@
     "base": [
       "science"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "자연.nature",
@@ -6079,7 +6089,8 @@
       "crash",
       "incident"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "쌀.rice",
@@ -6128,7 +6139,8 @@
       "agriculture",
       "farming"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "의견.opinion",
@@ -6622,7 +6634,8 @@
       "king",
       "monarch"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "수출.export",
@@ -6632,7 +6645,8 @@
       "export",
       "exports"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "비용.cost",
@@ -6732,7 +6746,8 @@
       "trade",
       "commerce"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "에너지.energy",
@@ -7332,7 +7347,8 @@
       "electricity",
       "electric power"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["home"]
   },
   {
     "id": "기름.oil",
@@ -7736,7 +7752,8 @@
       "rind",
       "husk"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["food"]
   },
   {
     "id": "줄기.stem",
@@ -8351,7 +8368,8 @@
     "base": [
       "construction"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "지식.knowledge",
@@ -8899,7 +8917,8 @@
     "base": [
       "budget"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "소득.income",
@@ -8909,7 +8928,8 @@
       "income",
       "earnings"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "수도.capital",
@@ -9281,7 +9301,8 @@
       "nutrition",
       "nourishment"
     ],
-    "tier": 3
+    "tier": 3,
+    "topics": ["food"]
   },
   {
     "id": "독립.independence",
