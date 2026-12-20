@@ -1,8 +1,11 @@
+import { offeredGrammar } from "@fluency-arcade/core/game/minigames/shared/grammarGaps";
 import { en } from "@fluency-arcade/core/i18n/en";
+import { loadPack } from "@fluency-arcade/core/packs/index";
 import { TOPICS } from "@fluency-arcade/core/packs/topics";
 import { expect, type Page } from "@playwright/test";
 
-import { right, seedHistory, WORDS, wrong } from "./fixtures/history";
+import { PACK } from "./fixtures/guest";
+import { right, rightGap, seedHistory, WORDS, wrong } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
 import { test } from "./fixtures/signedIn";
 import { escapeRegExp } from "./fixtures/text";
@@ -12,8 +15,8 @@ import { openWordbook } from "./fixtures/wordbook";
  * The Progress page (#596, rings and lanes since #1091): ALL PROGRESS in
  * the Wordbook's PROGRESS opens it, its window switch lives in the URL, a
  * new account sees its first week and the ? button explains the figures.
- * Its breakdown (#605) switches by URL too, and a card opens to its own
- * charts.
+ * Its breakdown (#605) switches by URL too, by GRAMMAR among them (#1032),
+ * and a card opens to its own charts.
  */
 
 const chart = (page: Page, name: string, per: string) =>
@@ -245,4 +248,60 @@ test("TOPIC breaks BREAKDOWN down by topic, each out of its words, and a card op
 
   await page.reload();
   await expect(byLink(page, "topic")).toHaveAttribute("aria-current", "page");
+});
+
+test("GRAMMAR breaks BREAKDOWN down by grammar point, each with its label, and a card opens to its charts", async ({
+  page,
+  signedIn,
+}) => {
+  const points = offeredGrammar(await loadPack(PACK));
+  const [first, second] = points;
+
+  await seedHistory(
+    signedIn.id,
+    [60, 30, 10, 1].map((daysAgo) => ({
+      daysAgo,
+      minigameId: "gap-guard",
+      rounds: [rightGap(first.id), rightGap(second.id)],
+    })),
+  );
+  await page.goto("/wordbook/progress");
+  await expectHydrated(byLink(page, "grammar"));
+  await byLink(page, "grammar").click();
+  await expect(page).toHaveURL(/\?by=grammar$/);
+  await expect(byLink(page, "grammar")).toHaveAttribute("aria-current", "page");
+
+  const table = breakdown(page);
+  const card = (point: (typeof points)[number]) =>
+    table.getByRole("button", {
+      name: new RegExp(
+        `^${escapeRegExp(`${point.target} ${point.base.toUpperCase()}`)}`,
+      ),
+    });
+  const labels = Object.values(en.wordbook.labels).join("|");
+
+  // One card per offered grammar point, those never answered NOT PLAYED YET.
+  await expect(card(first)).toContainText(new RegExp(`(${labels})`));
+  await expect(
+    table.getByText(en.progressPage.breakdown.notPlayed),
+  ).toHaveCount(points.length - 2);
+
+  const per = (point: (typeof points)[number]) =>
+    `for ${point.target}, ${en.progressPage.per["4w"]}`;
+
+  await expectHydrated(card(first));
+  await card(first).click();
+  await expect(card(first)).toHaveAttribute("aria-expanded", "true");
+  await expect(chart(page, "Share of right answers", per(first))).toBeVisible();
+  await expect(chart(page, "Average answer time", per(first))).toBeVisible();
+  // One item is only ever 0 or 1 SOLID: no SOLID chart.
+  await expect(chart(page, "Solid items", per(first))).toHaveCount(0);
+
+  // Opening another closes the first.
+  await card(second).click();
+  await expect(card(second)).toHaveAttribute("aria-expanded", "true");
+  await expect(card(first)).toHaveAttribute("aria-expanded", "false");
+
+  await page.reload();
+  await expect(byLink(page, "grammar")).toHaveAttribute("aria-current", "page");
 });

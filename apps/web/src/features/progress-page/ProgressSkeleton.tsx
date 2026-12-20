@@ -1,13 +1,12 @@
 import type { Breakdown } from "@fluency-arcade/core/features/progress-page/breakdown";
 import type { ProgressWindow } from "@fluency-arcade/core/features/progress-page/progressSeries";
-import { offeredTopics } from "@fluency-arcade/core/game/minigames/shared/topicWords";
 import { getPackShell, loadPack } from "@fluency-arcade/core/packs/index";
-import type { Topic } from "@fluency-arcade/core/packs/topics";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
 import { getTranslations } from "next-intl/server";
 
 import { shownPackId } from "../language/packCookie";
-import { BreakdownTable } from "./BreakdownTable";
+import { BreakdownTable, type OfferedRows } from "./BreakdownTable";
+import { offeredRows } from "./offeredRows";
 import { ProgressView } from "./ProgressView";
 
 import styles from "../duel/game.module.css";
@@ -21,14 +20,14 @@ export async function BreakdownSkeleton({
   window,
   by,
   pack,
-  topics,
+  offered,
   status = true,
 }: {
   window: ProgressWindow;
   by: Breakdown;
   pack: PackShell;
-  /** The pack's offered topics, as the loaded table has them. */
-  topics: readonly Topic[];
+  /** The pack's offered topics and grammar points, as the loaded table has them. */
+  offered: OfferedRows;
   status?: boolean;
 }) {
   const t = await getTranslations();
@@ -45,7 +44,7 @@ export async function BreakdownSkeleton({
           window={window}
           by={by}
           pack={pack}
-          topics={topics}
+          offered={offered}
           rows={null}
         />
       </div>
@@ -104,7 +103,7 @@ export async function ProgressSkeleton({
         window={window}
         by={by}
         pack={pack}
-        topics={offeredTopics(await loadPack(shownPackId(null)), "words")}
+        offered={offeredRows(await loadPack(shownPackId(null)))}
         status={false}
       />
     </main>

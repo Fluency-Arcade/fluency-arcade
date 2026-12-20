@@ -87,17 +87,20 @@ function MiniChart({
 
 /**
  * An opened row's four charts (round 73, option B): SOLID, RIGHT, SPEED
- * and TOO SLOW over the page's window for the row alone. `where` names the
- * row in their aria labels ("in Word Strike").
+ * and TOO SLOW over the page's window for the row alone; a grammar row's
+ * leave SOLID out (`solid` false), one item being only ever 0 or 1 SOLID.
+ * `where` names the row in their aria labels ("in Word Strike").
  */
 export async function RowCharts({
   window,
   series,
   where,
+  solid,
 }: {
   window: ProgressWindow;
   series: ProgressSeries;
   where: string;
+  solid: boolean;
 }) {
   const t = await getTranslations();
   const lang = await getLocale();
@@ -123,16 +126,18 @@ export async function RowCharts({
 
   return (
     <div className={b.charts}>
-      {CHARTS.map(({ kind, build }) => (
-        <MiniChart
-          key={kind}
-          name={names[kind]}
-          kind={kind}
-          plot={trendPlot(window, series, named, build, t, lang)}
-          newest={newest && shown[kind] ? newest[kind] : null}
-          series={series}
-        />
-      ))}
+      {CHARTS.filter(({ kind }) => solid || kind !== "solid").map(
+        ({ kind, build }) => (
+          <MiniChart
+            key={kind}
+            name={names[kind]}
+            kind={kind}
+            plot={trendPlot(window, series, named, build, t, lang)}
+            newest={newest && shown[kind] ? newest[kind] : null}
+            series={series}
+          />
+        ),
+      )}
     </div>
   );
 }
