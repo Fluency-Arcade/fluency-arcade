@@ -188,11 +188,8 @@ export function useStudyBoard({
     setRow(next);
 
     if (board?.contains(document.activeElement)) {
-      board
-        .querySelector<HTMLElement>(
-          `[data-row="${next}"] input, [data-row="${next}"] [data-step="1"]`,
-        )
-        ?.focus();
+      // The row itself, not its ▸, so Enter still starts and ←/→ step it.
+      board.querySelector<HTMLElement>(`[data-row="${next}"]`)?.focus();
     }
   };
 

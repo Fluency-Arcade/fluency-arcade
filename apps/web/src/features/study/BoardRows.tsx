@@ -43,6 +43,8 @@ function Row({
       data-row={row}
       aria-labelledby={labelId}
       role="group"
+      // ↑/↓ put focus on the row, so Enter starts rather than pressing ▸.
+      tabIndex={-1}
       onFocus={onCursor}
       onPointerDown={onCursor}
     >
