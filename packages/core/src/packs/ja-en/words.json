@@ -20,7 +20,8 @@
     "target": "彼",
     "reading": "かれ",
     "base": ["he", "him", "boyfriend"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "彼女.she",
@@ -28,7 +29,8 @@
     "target": "彼女",
     "reading": "かのじょ",
     "base": ["she", "her", "girlfriend"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "人.person",
@@ -812,7 +814,8 @@
     "target": "紙",
     "reading": "かみ",
     "base": ["paper"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "鉛筆.pencil",
@@ -855,7 +858,8 @@
     "target": "時計",
     "reading": "とけい",
     "base": ["clock", "watch"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "眼鏡.glasses",
@@ -1019,7 +1023,8 @@
     "target": "質問",
     "reading": "しつもん",
     "base": ["question"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "言葉.word",
@@ -1035,7 +1040,8 @@
     "target": "日本語",
     "reading": "にほんご",
     "base": ["Japanese (language)"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "英語.english-language",
@@ -1043,7 +1049,8 @@
     "target": "英語",
     "reading": "えいご",
     "base": ["English (language)"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "漢字.kanji",
@@ -1051,7 +1058,8 @@
     "target": "漢字",
     "reading": "かんじ",
     "base": ["kanji", "Chinese characters"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "会社.company",
@@ -1227,7 +1235,8 @@
     "target": "日本",
     "reading": "にほん",
     "base": ["Japan"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["travel"]
   },
   {
     "id": "東京.tokyo",
@@ -1235,7 +1244,8 @@
     "target": "東京",
     "reading": "とうきょう",
     "base": ["Tokyo"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["travel"]
   },
   {
     "id": "所.place",
@@ -2363,7 +2373,8 @@
     "target": "読む",
     "reading": "よむ",
     "base": ["to read"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "書く.to-write",
@@ -2411,7 +2422,8 @@
     "target": "帰る",
     "reading": "かえる",
     "base": ["to go home", "to return (home)"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "する.to-do",
@@ -2426,7 +2438,8 @@
     "target": "寝る",
     "reading": "ねる",
     "base": ["to go to bed", "to sleep"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "起きる.to-get-up",
@@ -2434,7 +2447,8 @@
     "target": "起きる",
     "reading": "おきる",
     "base": ["to get up", "to wake up"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "買う.to-buy",
@@ -2683,7 +2697,8 @@
     "target": "住む",
     "reading": "すむ",
     "base": ["to live (reside)", "to reside"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "着る.to-wear-on-the-body",
@@ -2956,7 +2971,8 @@
     "target": "疲れる",
     "reading": "つかれる",
     "base": ["to get tired", "to be tired"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["body"]
   },
   {
     "id": "大きい.big",
@@ -3055,7 +3071,8 @@
     "target": "暑い",
     "reading": "あつい",
     "base": ["hot (weather)"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "寒い.cold-weather",
@@ -3063,7 +3080,8 @@
     "target": "寒い",
     "reading": "さむい",
     "base": ["cold (weather)"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "熱い.hot-to-the-touch",
@@ -3087,7 +3105,8 @@
     "target": "暖かい",
     "reading": "あたたかい",
     "base": ["warm"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "涼しい.cool-weather",
@@ -3095,7 +3114,8 @@
     "target": "涼しい",
     "reading": "すずしい",
     "base": ["cool (weather)"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "早い.early",
@@ -3239,7 +3259,8 @@
     "target": "優しい",
     "reading": "やさしい",
     "base": ["kind (gentle)", "gentle"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "面白い.interesting",
@@ -3270,7 +3291,8 @@
     "target": "忙しい",
     "reading": "いそがしい",
     "base": ["busy"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "美味しい.delicious",
@@ -3330,7 +3352,8 @@
     "target": "若い",
     "reading": "わかい",
     "base": ["young"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "白い.white",
@@ -3516,7 +3539,8 @@
     "target": "緑",
     "reading": "みどり",
     "base": ["green"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "会議.meeting",
@@ -8551,7 +8575,8 @@
     "target": "切手",
     "reading": "きって",
     "base": ["stamp (postage)", "postage stamp"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["town"]
   },
   {
     "id": "ポケット.pocket",
@@ -9130,7 +9155,8 @@
     "reading": "せき",
     "base": ["seat"],
     "tier": 1,
-    "everyday": true
+    "everyday": true,
+    "topics": ["travel"]
   },
   {
     "id": "どうぞ.here-you-are",
