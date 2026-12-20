@@ -1,7 +1,7 @@
 /**
- * The Japanese pack's story mode scenes (#875): the same five as Korean's,
- * every line split into tiles by hand, and each YOU line right at Hard when
- * typed in kana.
+ * The Japanese pack's story mode scenes (#875): every one of Korean's, and
+ * any of its own, every line split into tiles by hand, and each YOU line
+ * right at Hard when typed in kana.
  *
  *   pnpm test
  */
@@ -20,9 +20,12 @@ const japanese = await loadPack("ja-en");
 const scenes = await loadScenes("ja-en");
 
 describe("Japanese scenes", () => {
-  it("has Korean's five scenes, with their names and icons, in order", async () => {
-    assert.equal(scenes.length, 5);
-    assert.deepEqual(await places("ja-en"), await places("ko-en"));
+  it("has every one of Korean's scenes, with their names and icons, in order", async () => {
+    const korean = await places("ko-en");
+    const ids = new Set(korean.map(({ id }) => id));
+    const shared = (await places("ja-en")).filter(({ id }) => ids.has(id));
+
+    assert.deepEqual(shared, korean);
   });
 
   it("splits every line into tiles, as it has no spaces", () => {

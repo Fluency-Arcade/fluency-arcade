@@ -1,7 +1,7 @@
 /**
- * The Chinese pack's story mode scenes (#876): the same five as Korean's,
- * every line split into tiles by hand, and each YOU line right at Hard with
- * or without its commas.
+ * The Chinese pack's story mode scenes (#876): every one of Korean's, and
+ * any of its own, every line split into tiles by hand, and each YOU line
+ * right at Hard with or without its commas.
  *
  *   pnpm test
  */
@@ -20,9 +20,12 @@ const chinese = await loadPack("zh-en");
 const scenes = await loadScenes("zh-en");
 
 describe("Chinese scenes", () => {
-  it("has Korean's five scenes, with their names and icons, in order", async () => {
-    assert.equal(scenes.length, 5);
-    assert.deepEqual(await places("zh-en"), await places("ko-en"));
+  it("has every one of Korean's scenes, with their names and icons, in order", async () => {
+    const korean = await places("ko-en");
+    const ids = new Set(korean.map(({ id }) => id));
+    const shared = (await places("zh-en")).filter(({ id }) => ids.has(id));
+
+    assert.deepEqual(shared, korean);
   });
 
   it("splits every line into tiles, as it has no spaces", () => {
