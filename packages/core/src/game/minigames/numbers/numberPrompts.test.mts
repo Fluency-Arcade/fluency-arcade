@@ -26,11 +26,12 @@ import {
   typedDigits,
 } from "./numberPrompts.ts";
 
-// English, which has no words for sums and no currency: times and dates only.
-const pack = await loadPack("en-ko");
 const korean = await loadPack("ko-en");
 // Japanese has sums, prices and counts, and no number spelling: heard only.
 const japanese = await loadPack("ja-en");
+// Japanese with no words for sums, no currency and no counters: times and dates only, heard only.
+const { id, target, base, flag } = japanese.meta;
+const pack = { ...japanese, meta: { id, target, base, flag } };
 
 /** Says a prompt the way a 12-hour clock would, and a price with a made-up sign, for the tests. */
 const say = (prompt: SaidPrompt) => ({
