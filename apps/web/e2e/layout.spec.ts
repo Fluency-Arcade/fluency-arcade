@@ -238,6 +238,15 @@ const WRITTEN = [
     // dziesiąty kwietnia
     short: [0.3],
   },
+  {
+    language: "Japanese",
+    pack: "ja-en",
+    voice: "ja-JP",
+    // 午後十一時五十九分 (#990)
+    longest: { picks: [0.1, 59.5 / 60, 23.5 / 24], kind: "time" },
+    // 四月十日
+    short: [0.3],
+  },
 ] as const;
 
 for (const written of WRITTEN) {
@@ -298,12 +307,12 @@ for (const written of WRITTEN) {
   });
 }
 
-test.describe("Ticket office heard only, in Japanese", () => {
+test.describe("Ticket office heard only, in Chinese", () => {
   test.beforeEach(async ({ context }) => {
     await context.addCookies([
-      { name: PACK_COOKIE, value: "ja-en", domain: "localhost", path: "/" },
+      { name: PACK_COOKIE, value: "zh-en", domain: "localhost", path: "/" },
     ]);
-    await context.addInitScript(fakeSpeech, "ja-JP");
+    await context.addInitScript(fakeSpeech, "zh-CN");
   });
 
   test("keeps what they said in the bubble over the traveller once the round is over", async ({
@@ -324,7 +333,7 @@ test.describe("Ticket office heard only, in Japanese", () => {
       .getByRole("button", { name: en.numbers.replayAria.time })
       .boundingBox();
     const said = page
-      .locator('[lang^="ja"]')
+      .locator('[lang^="zh"]')
       .filter({ hasText: await lastSaid(page) });
 
     await box.fill("1111");

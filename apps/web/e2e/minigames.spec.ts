@@ -420,7 +420,9 @@ test.describe("Ticket office in Japanese", () => {
    * A Japanese keyboard in hiragana mode types full-width digits (１５４５):
    * each counts as its digit, so the boxes fill and the answer is right (#921).
    */
-  test("takes digits typed full-width", async ({ page }) => {
+  test("writes a time out in kanji, as said, and takes digits typed full-width", async ({
+    page,
+  }) => {
     const boxes = page.getByRole("main").getByRole("textbox");
 
     // Every round a time.
@@ -432,6 +434,12 @@ test.describe("Ticket office in Japanese", () => {
       page.getByText(en.numbers.kinds.time, { exact: true }),
     ).toBeVisible();
     await expect(boxes).toBeEditable();
+
+    // Japanese writes its prompts out in kanji numerals (#990).
+    const said = await lastSaid(page);
+
+    expect(said).toMatch(/^午[前後]\D+時\D*$/);
+    await expect(page.getByText(said, { exact: true })).toBeVisible();
 
     const digits = await numberDigits(page);
 
@@ -449,7 +457,7 @@ test.describe("Ticket office in Japanese", () => {
 });
 
 test.describe("Ticket office in Korean", () => {
-  // Counters are in the Korean, Japanese and Chinese packs only, and Korean writes its prompts out (#878).
+  // Counters are in the Korean, Japanese and Chinese packs only, and Korean and Japanese write their prompts out (#878, #990).
   test.use({ guestPack: "ko-en", voiceLang: "ko-KR" });
 
   /**
