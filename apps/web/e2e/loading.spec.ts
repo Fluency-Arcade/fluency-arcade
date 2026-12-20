@@ -194,7 +194,8 @@ for (const { speaks, heading } of [
   { speaks: "en-GB", heading: en.nav.languageHeading },
 ] as const) {
   guest.describe(`for a browser asking for ${speaks}`, () => {
-    guest.use({ extraHTTPHeaders: { "accept-language": speaks } });
+    // The browser's languages, sent as Accept-Language.
+    guest.use({ locale: speaks });
 
     guest(
       "the language step's heading, tiles and CONTINUE don't move",

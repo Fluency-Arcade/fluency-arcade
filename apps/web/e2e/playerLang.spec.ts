@@ -17,7 +17,8 @@ const arcade = (page: Page, text: { nav: { arcade: string } }) =>
   page.getByRole("link", { name: new RegExp(text.nav.arcade) });
 
 base.describe("a guest whose browser asks for Korean", () => {
-  base.use({ extraHTTPHeaders: { "accept-language": "ko-KR,ko;q=0.9" } });
+  // The browser's languages, sent as Accept-Language.
+  base.use({ locale: "ko-KR" });
 
   base(
     "sees the language step in Korean with only English, and the hub in Korean",
