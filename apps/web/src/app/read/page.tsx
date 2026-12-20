@@ -22,7 +22,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * The script lesson (#995), opened by NOT YET on the level check. The shell
- * is static; the lesson streams in once the chosen pack is read, and a pack
+ * is static, BACK and SKIP only (the pack decides the rest, #1044); the
+ * lesson streams in once the chosen pack is read, and a pack
  * with no lesson goes to `/`. `?from=retake` (a FIND MY LEVEL retake) sends
  * BACK, SKIP and PLAY to the ARCADE page, else they go to `/`.
  */

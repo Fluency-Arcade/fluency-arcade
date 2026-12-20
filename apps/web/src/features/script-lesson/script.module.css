@@ -26,6 +26,39 @@
   align-items: center;
 }
 
+/*
+ * The bar's LEARN … strip gives way to GROUP n OF m and SKIP: on a narrow
+ * phone it wraps onto two lines rather than run under them (#1044). The
+ * corner takes its own width; `:has` gives the two classes that win over
+ * the level check's bar columns.
+ */
+.bar:has(.title) {
+  grid-template-columns: auto minmax(0, auto) minmax(max-content, 1fr);
+}
+
+.bar .title {
+  min-width: 0;
+  line-height: 1.1;
+  white-space: normal;
+}
+
+/*
+ * GROUP n OF m takes the room of its widest value (m OF m) under it, so the
+ * strip beside it keeps one line break for the whole lesson (#1044).
+ */
+.counter {
+  display: inline-grid;
+  justify-items: end;
+}
+
+.counter > * {
+  grid-area: 1 / 1;
+}
+
+.widest {
+  visibility: hidden;
+}
+
 /* PRACTISE: the level check's CONTINUE, but kept to its text on a phone too (board ko-D-meet). */
 .practise {
   min-height: 52px;
@@ -143,12 +176,15 @@
   white-space: nowrap;
 }
 
-/* The speaker mark: the letter can be heard. */
+/*
+ * The speaker mark: the letter can be heard. On a tile shrunk for a phone it
+ * gets smaller and moves into the corner, clear of the letter (#1044).
+ */
 .speaker {
   position: absolute;
-  inset-block-start: 5px;
-  inset-inline-end: 6px;
-  width: min(14px, calc(var(--tile, 96px) * 0.14));
+  inset-block-start: clamp(1px, calc((var(--tile, 96px) - 60px) * 0.14), 5px);
+  inset-inline-end: clamp(1px, calc((var(--tile, 96px) - 60px) * 0.17), 6px);
+  width: clamp(5px, calc((var(--tile, 96px) - 40px) * 0.25), 14px);
   height: auto;
   opacity: 0.6;
 }
