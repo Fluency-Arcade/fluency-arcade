@@ -38,10 +38,10 @@ export type Breakdown = (typeof BREAKDOWNS)[number];
 export const breakdownsOf = (topics: readonly Topic[]): Breakdown[] =>
   BREAKDOWNS.filter((b) => b !== "topic" || topics.length > 0);
 
-/** Each topic the TOPIC setting offers (`offeredTopics`), in its order, with the ids of its askable words. */
+/** Each topic the TOPIC setting offers with words (`offeredTopics`), in its order, with the ids of its askable words. */
 export const breakdownTopics = (pack: LanguagePack): Map<Topic, Set<string>> =>
   new Map(
-    offeredTopics(pack).map((topic) => [
+    offeredTopics(pack, "words").map((topic) => [
       topic,
       new Set(topicWords(pack, topic).map((w) => w.id)),
     ]),

@@ -103,7 +103,7 @@ export async function ProgressSkeleton({
         window={window}
         by={by}
         pack={getPackShell(packId)}
-        topics={offeredTopics(await loadPack(packId))}
+        topics={offeredTopics(await loadPack(packId), "words")}
         status={false}
       />
     </main>

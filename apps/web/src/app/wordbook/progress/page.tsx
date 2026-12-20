@@ -78,7 +78,7 @@ async function Page({
   const packId = shownPackId(await readChosenPack());
   const pack = getPackShell(packId);
   // TOPIC's rows, and its link only where the pack offers topics.
-  const topics = offeredTopics(await loadPack(packId));
+  const topics = offeredTopics(await loadPack(packId), "words");
   const by = readBy(params, breakdownsOf(topics));
   const language = pack.meta.target.name;
 

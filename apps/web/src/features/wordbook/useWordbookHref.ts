@@ -14,7 +14,7 @@ import { useWordbookMemory } from "./useWordbookMemory";
 export function useWordbookHref(packId: string): string {
   const content = usePackContent(packId);
   const offer = content
-    ? { tiers: packTiers(content), topics: offeredTopics(content) }
+    ? { tiers: packTiers(content), topics: offeredTopics(content, "words") }
     : { tiers: [], topics: [] };
 
   return wordbookHref(useWordbookMemory(packId, offer));
