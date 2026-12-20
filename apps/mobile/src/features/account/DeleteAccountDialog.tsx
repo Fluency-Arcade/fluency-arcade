@@ -10,6 +10,7 @@ import { useTranslations } from "use-intl";
 import { PixelButton } from "@/components/ui/PixelButton";
 import { PixelDialog } from "@/components/ui/PixelDialog";
 import { Stik } from "@/features/coach/Stik";
+import { useInFlight } from "@/lib/useInFlight";
 import { colors, fonts } from "@/theme/theme";
 
 import { accountStyles } from "./accountStyles";
@@ -25,11 +26,14 @@ import { authClient } from "./authClient";
 export function DeleteAccountDialog({ onClose }: { onClose: () => void }) {
   const t = useTranslations();
   const queryClient = useQueryClient();
-  const [busy, setBusy] = useState(false);
+  const { busy, start, stop } = useInFlight<true>();
   const [failure, setFailure] = useState<FreshSessionFailure | null>(null);
 
   const confirm = async () => {
-    setBusy(true);
+    if (!start(true)) {
+      return;
+    }
+
     setFailure(null);
     let result: FreshSessionFailure | null;
 
@@ -44,7 +48,7 @@ export function DeleteAccountDialog({ onClose }: { onClose: () => void }) {
     }
 
     if (result) {
-      setBusy(false);
+      stop();
       setFailure(result);
     } else {
       queryClient.clear();
@@ -69,16 +73,18 @@ export function DeleteAccountDialog({ onClose }: { onClose: () => void }) {
           <PixelButton
             variant="quiet"
             label={t("account.delete.cancel")}
-            disabled={busy}
+            disabled={busy != null}
             onPress={onClose}
             style={accountStyles.outlined}
             labelStyle={accountStyles.outlinedLabel}
           />
           <PixelButton
             label={
-              busy ? t("account.delete.deleting") : t("account.delete.confirm")
+              busy != null
+                ? t("account.delete.deleting")
+                : t("account.delete.confirm")
             }
-            disabled={busy}
+            disabled={busy != null}
             onPress={() => void confirm()}
             style={styles.confirm}
             labelStyle={styles.confirmLabel}

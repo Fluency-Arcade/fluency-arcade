@@ -9,6 +9,8 @@ import type {
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
+import { useInFlight } from "@/lib/useInFlight";
+
 import { accountsQuery } from "./accountQueries";
 import { authClient } from "./authClient";
 import type { LinkFailure } from "./linkFailure";
@@ -29,18 +31,21 @@ export type MethodFailure =
 export function useMethodActions() {
   const queryClient = useQueryClient();
   // The method being linked or unlinked; one at a time.
-  const [busy, setBusy] = useState<SignInMethod | null>(null);
+  const { busy, start, stop } = useInFlight<SignInMethod>();
   const [failed, setFailed] = useState<MethodFailure | null>(null);
 
   const run = async (
     method: SignInMethod,
     action: () => Promise<MethodFailure | null>,
   ) => {
-    setBusy(method);
+    if (!start(method)) {
+      return;
+    }
+
     setFailed(null);
     setFailed(await action());
     await queryClient.invalidateQueries(accountsQuery);
-    setBusy(null);
+    stop();
   };
 
   const link = (provider: NativeProvider) =>

@@ -9,6 +9,7 @@ import { useTranslations } from "use-intl";
 
 import { PixelButton } from "@/components/ui/PixelButton";
 import { PixelDialog } from "@/components/ui/PixelDialog";
+import { useInFlight } from "@/lib/useInFlight";
 import { BORDER, colors, fonts } from "@/theme/theme";
 
 import { accountStyles } from "./accountStyles";
@@ -50,17 +51,19 @@ export function UsernameDialog({
 }) {
   const t = useTranslations();
   const [typed, setTyped] = useState(username);
-  const [saving, setSaving] = useState(false);
+  const { busy: saving, start, stop } = useInFlight<true>();
   const [failure, setFailure] = useState<UsernameFailure | null>(null);
 
   const save = async () => {
-    setSaving(true);
+    if (!start(true)) {
+      return;
+    }
 
     const result = await changeUsername(typed);
 
     if (result) {
       setFailure(result);
-      setSaving(false);
+      stop();
     } else {
       await onSaved();
     }
@@ -93,16 +96,18 @@ export function UsernameDialog({
           <PixelButton
             variant="quiet"
             label={t("account.username.cancel")}
-            disabled={saving}
+            disabled={saving != null}
             onPress={onClose}
             style={accountStyles.outlined}
             labelStyle={accountStyles.outlinedLabel}
           />
           <PixelButton
             label={
-              saving ? t("account.username.saving") : t("account.username.save")
+              saving != null
+                ? t("account.username.saving")
+                : t("account.username.save")
             }
-            disabled={saving}
+            disabled={saving != null}
             onPress={() => void save()}
             labelStyle={styles.saveLabel}
           />
