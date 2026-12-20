@@ -1,6 +1,10 @@
 import { fullSentence } from "@fluency-arcade/core/game/minigames/sentence-building/sentenceBuildingRounds";
 import { en } from "@fluency-arcade/core/i18n/en";
-import { askableGaps, loadPack } from "@fluency-arcade/core/packs/index";
+import {
+  askableGaps,
+  getPackShell,
+  loadPack,
+} from "@fluency-arcade/core/packs/index";
 import { expect, type Page, test as base } from "@playwright/test";
 
 import { PACK_COOKIE } from "../src/features/language/packCookie";
@@ -60,7 +64,7 @@ test("a guest presses a Korean grammar point on its Learn page and plays only it
     }),
   });
 
-  await page.goto(learnPath("Korean"));
+  await page.goto(learnPath(getPackShell("ko-en").meta));
   await page
     .locator("section[aria-labelledby='learn-grammar']")
     .getByRole("button")
@@ -141,7 +145,7 @@ base(
     }
 
     await page.route("**/_next/static/chunks/**", (route) => route.abort());
-    await page.goto(learnPath("Spanish"));
+    await page.goto(learnPath(getPackShell("es-en").meta));
     await page
       .locator("section[aria-labelledby='learn-grammar']")
       .getByRole("button")

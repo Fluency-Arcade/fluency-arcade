@@ -9,7 +9,7 @@ import { expect, type Locator, type Page, test } from "@playwright/test";
 import { createTranslator } from "next-intl";
 
 import { PACK_COOKIE } from "../src/features/language/packCookie";
-import { learnCourses } from "../src/features/learn/learnPage";
+import { learnCourses, learnLang } from "../src/features/learn/learnPage";
 import { setChip } from "./fixtures/chips";
 import { gameOver, hearts } from "./fixtures/duel";
 import { fakeSpeech, PACK as PRACTICE_PACK } from "./fixtures/guest";
@@ -24,6 +24,7 @@ import {
 import { expectHydrated } from "./fixtures/hydration";
 import { choosePractice, seedPractice } from "./fixtures/practice";
 import { test as signedIn } from "./fixtures/signedIn";
+import { textIn } from "./fixtures/text";
 
 const messages: InterfaceText = en;
 const t = createTranslator({ locale: "en", messages });
@@ -1430,8 +1431,8 @@ for (const { pack, voice, script, groups, letters } of [
 /**
  * A Learn page's grammar point on Avalanche run's ready screen (#1031):
  * each Learn page's pack's longest one keeps its chip and × on a 320px
- * phone and the test phone, with no sideways scroll. Learn pages are the
- * courses learned from English (#1067).
+ * phone and the test phone, with no sideways scroll, every course's Learn
+ * page included (#1067).
  */
 for (const meta of learnCourses()) {
   test(`Avalanche run's grammar point chip fits a phone in ${meta.target.name}, its longest point too`, async ({
@@ -1460,7 +1461,12 @@ for (const meta of learnCourses()) {
         `/arcade/avalanche-run?grammar=${encodeURIComponent(longest.id)}`,
       );
 
-      const clear = page.getByRole("button", { name: /^Stop playing only / });
+      const clear = page.getByRole("button", {
+        name: textIn(learnLang(meta))("readyChips.grammarClear", {
+          form: longest.target,
+          name: longest.base,
+        }),
+      });
 
       await expectHydrated(clear);
 
