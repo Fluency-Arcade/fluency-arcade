@@ -36,7 +36,8 @@ import "@formatjs/intl-pluralrules/locale-data/en.js";
 // development build) Sentry is off and sends nothing. No tracing, replay,
 // feedback or logs. Of the player, only the account id (`Sentry.setUser` in
 // `Screens`): no default PII, so no IP address, and no typed answer, and
-// requests' breadcrumbs keep no query string.
+// requests' breadcrumbs keep no query string. Request bodies and stack frame
+// variables have no switch: this SDK never collects them.
 Sentry.init({
   dsn: envText(process.env.EXPO_PUBLIC_SENTRY_DSN, ""),
   // eslint-disable-next-line @typescript-eslint/no-deprecated -- core deprecates it for `dataCollection`, which the React Native SDK's options leave out: this is still its switch.
@@ -173,5 +174,9 @@ function RootLayout() {
   );
 }
 
-// Sentry's wrap, as its Expo guide has it: a report lists the taps before it.
-export default Sentry.wrap(RootLayout);
+// Sentry's wrap, as its Expo guide has it: a report lists the taps before
+// it, named by the tapped element and never by its text, so a tapped answer
+// is never sent.
+export default Sentry.wrap(RootLayout, {
+  touchEventBoundaryProps: { extractTextFromChildren: false },
+});
