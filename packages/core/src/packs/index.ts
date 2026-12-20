@@ -57,7 +57,6 @@ import { spellNumber as spellChinese } from "./zh-en/numberWords.ts";
  * Each entry has the pack's shell (small, always bundled) and a loader for its
  * words, gaps, grammar points and phrases (the bulk: `<id>/content.ts`, a separate chunk fetched only
  * for a pack in use; one plain `import()`, which every bundler takes).
- * A `hidden` pack keeps its content but can't be chosen (ADR 0023).
  */
 type PackEntry = {
   shell: PackShell;
@@ -70,7 +69,6 @@ type PackEntry = {
   loadScriptLetters?: () => Promise<ScriptLetter[]>;
   /** Numbers' spelling module (`<id>/numberWords.ts`, #878): a pack with one writes its number prompts out in words. */
   spellNumber?: SpellNumber;
-  hidden?: true;
 };
 
 const PACKS: Record<string, PackEntry> = {
@@ -145,8 +143,6 @@ const PACKS: Record<string, PackEntry> = {
     spellNumber: spellChinese,
   },
   "en-ko": {
-    // English is the only base language for now (ADR 0023).
-    hidden: true,
     shell: joinShell(
       {
         meta: enMeta as Course["meta"],
@@ -160,15 +156,14 @@ const PACKS: Record<string, PackEntry> = {
   },
 };
 
-/**
- * The packs players can choose: a `hidden` pack is left out, so a cookie, URL
- * or server action naming one is treated as an unknown pack.
- */
+/** Every course a player can choose, whatever language they speak. */
 export function listPacks(): PackMeta[] {
-  return Object.values(PACKS)
-    .filter((p) => !p.hidden)
-    .map((p) => p.shell.meta);
+  return Object.values(PACKS).map((p) => p.shell.meta);
 }
+
+/** The courses for a player language: those learned from it (the language step's tiles), in registry order. */
+export const coursesFor = (lang: string): PackMeta[] =>
+  listPacks().filter((p) => p.base.code === lang);
 
 /** Whether a value sent to the server names a language pack. */
 export const isPackId = (id: unknown): id is string =>

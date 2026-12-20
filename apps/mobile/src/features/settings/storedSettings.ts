@@ -11,7 +11,7 @@ import type { StoryDifficulty } from "@fluency-arcade/core/features/story/storyR
 import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
 import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
 import type { Difficulty, Direction } from "@fluency-arcade/core/game/types";
-import { listPacks } from "@fluency-arcade/core/packs/index";
+import { coursesFor } from "@fluency-arcade/core/packs/index";
 import { type Topic, TOPICS } from "@fluency-arcade/core/packs/topics";
 
 import {
@@ -99,7 +99,9 @@ export function parseSettings(stored: StoredStrings): StoredSettings {
   }
 
   return {
-    packId: listPacks().find((pack) => pack.id === stored.packId)?.id ?? null,
+    // The app is in English until #1060: only the courses learned from it.
+    packId:
+      coursesFor("en").find((pack) => pack.id === stored.packId)?.id ?? null,
     difficulty:
       DIFFICULTIES.find((d) => d === stored.difficulty) ?? DEFAULT_DIFFICULTY,
     direction:
