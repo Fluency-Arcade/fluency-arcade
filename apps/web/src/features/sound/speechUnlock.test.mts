@@ -9,21 +9,46 @@ import { describe, it } from "node:test";
 import { createSpeechUnlock } from "./speechUnlock.ts";
 
 describe("createSpeechUnlock", () => {
-  it("speaks once per page, on the first gesture that can start speech", () => {
-    let spoken = 0;
+  const counted = () => {
+    const calls = { spoken: 0 };
     const unlock = createSpeechUnlock(() => {
-      spoken += 1;
+      calls.spoken += 1;
     });
 
+    return { calls, unlock };
+  };
+
+  it("waits past a touch's pointer events for its touchend, then never speaks again", () => {
+    const { calls, unlock } = counted();
+
     assert.equal(unlock("pointerdown"), false);
-    assert.equal(spoken, 0, "a touch's pointerdown isn't a gesture yet");
+    assert.equal(unlock("pointerup"), false);
+    assert.equal(
+      calls.spoken,
+      0,
+      "a touch's pointer events aren't a gesture to iOS",
+    );
 
-    assert.equal(unlock("pointerup"), true);
-    assert.equal(spoken, 1);
+    assert.equal(unlock("touchend"), true);
+    assert.equal(calls.spoken, 1);
 
-    unlock("touchend");
+    unlock("click");
     unlock("keydown");
-    assert.equal(unlock("pointerup"), true);
-    assert.equal(spoken, 1, "never again on this page");
+    assert.equal(unlock("touchend"), true);
+    assert.equal(calls.spoken, 1, "never again on this page");
+  });
+
+  it("speaks on a mouse click or a key press", () => {
+    const mouse = counted();
+
+    mouse.unlock("pointerdown");
+    mouse.unlock("pointerup");
+    assert.equal(mouse.unlock("click"), true);
+    assert.equal(mouse.calls.spoken, 1);
+
+    const keys = counted();
+
+    assert.equal(keys.unlock("keydown"), true);
+    assert.equal(keys.calls.spoken, 1);
   });
 });

@@ -348,7 +348,13 @@ const player = createSoundPlayer({
  * of these on any screen unlocks it (every screen has a Button, so every
  * screen loads this module).
  */
-const GESTURES = ["pointerdown", "pointerup", "touchend", "keydown"] as const;
+const GESTURES = [
+  "pointerdown",
+  "pointerup",
+  "touchend",
+  "click",
+  "keydown",
+] as const;
 let armed = false;
 
 async function unlockOnGesture(speechUnlocked: boolean) {
