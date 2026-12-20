@@ -26,14 +26,14 @@ const count = (n: number, word: string, counter: string) =>
 
 describe("spellNumber for a number", () => {
   it("writes 1 to 10 each as its own kanji", () => {
-    assert.equal(sum(1, "たす", 2), "一たす二");
-    assert.equal(sum(9, "ひく", 10), "九ひく十");
+    assert.equal(sum(1, "たす", 2), "一 たす 二");
+    assert.equal(sum(9, "ひく", 10), "九 ひく 十");
   });
 
   it("writes the tens with no 一 before 十", () => {
-    assert.equal(sum(11, "たす", 20), "十一たす二十");
-    assert.equal(sum(21, "ひく", 30), "二十一ひく三十");
-    assert.equal(sum(99, "ひく", 45), "九十九ひく四十五");
+    assert.equal(sum(11, "たす", 20), "十一 たす 二十");
+    assert.equal(sum(21, "ひく", 30), "二十一 ひく 三十");
+    assert.equal(sum(99, "ひく", 45), "九十九 ひく 四十五");
   });
 
   it("writes hundreds and thousands with no 一 before 百 or 千", () => {
@@ -91,9 +91,10 @@ describe("spellNumber for a date", () => {
 });
 
 describe("spellNumber for a sum", () => {
-  it("writes both numbers with the pack's word", () => {
-    assert.equal(sum(7, "たす", 5), "七たす五");
-    assert.equal(sum(12, "ひく", 5), "十二ひく五");
+  it("writes both numbers with the pack's word, spaced so a − never reads as 一", () => {
+    assert.equal(sum(7, "たす", 5), "七 たす 五");
+    assert.equal(sum(12, "ひく", 5), "十二 ひく 五");
+    assert.equal(sum(20, "−", 11), "二十 − 十一");
   });
 });
 

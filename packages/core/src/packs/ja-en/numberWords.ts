@@ -1,6 +1,6 @@
 /**
  * The Japanese pack's number spelling (#990, ADR 0034): a number prompt
- * written out in kanji numerals, 午後三時四十五分, 十二月十四日, 七たす五,
+ * written out in kanji numerals, 午後三時四十五分, 十二月十四日, 七 たす 五,
  * 三千五百円, 猫三匹. Hand-written because no platform spells numbers out
  * (`Intl` has no spell-out) and core must stay Hermes-safe: plain string
  * code from the prompt's fields.
@@ -54,7 +54,8 @@ function spell(prompt: SpellablePrompt): string {
     case "date":
       return `${kanji(prompt.month)}月${kanji(prompt.day)}日`;
     case "sum":
-      return `${kanji(prompt.a)}${prompt.opWord}${kanji(prompt.b)}`;
+      // Spaced, so the screen's − never reads as part of a number: 二十 − 十一, not 二十−十一.
+      return `${kanji(prompt.a)} ${prompt.opWord} ${kanji(prompt.b)}`;
     case "price":
       // The pack's currency is yen.
       return `${kanji(prompt.amount)}円`;
