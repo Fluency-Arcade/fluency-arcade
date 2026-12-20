@@ -88,7 +88,7 @@ export function Study({
             played={shelf?.lastGame != null}
             direction={direction}
             failed={failed}
-            onStart={() => deal(choice)}
+            onStart={board.start}
           />
           <SessionPanel
             choice={choice}
@@ -96,7 +96,7 @@ export function Study({
             direction={direction}
             answerMs={shelf?.answerMs ?? null}
             dealing={dealing}
-            onStart={() => deal(choice)}
+            onStart={board.start}
           />
         </div>
       </main>

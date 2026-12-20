@@ -454,6 +454,20 @@ test("SIZE's slider deals fewer cards", async ({ page, signedIn }) => {
   ).toBeVisible();
 });
 
+test("Enter on SIZE starts nothing while the deck is empty", async ({
+  page,
+}) => {
+  await openStudy(page, "/study?deck=due");
+  await expect(option(page, deck)).toContainText(en.study.sets.due);
+  await expect(page.getByText(en.study.board.nothing)).toBeVisible();
+  await option(page, size).getByRole("slider").focus();
+  await page.keyboard.press("Enter");
+  // Nothing is dealt, so no deal fails.
+  await page.waitForLoadState("networkidle");
+  await expect(page.getByText(en.study.loadFailed)).toHaveCount(0);
+  await expect(page.getByText(en.study.board.nothing)).toBeVisible();
+});
+
 test("the board works by keyboard alone: ↑/↓ move the cursor, ←/→ change the value, Enter starts", async ({
   page,
   signedIn,

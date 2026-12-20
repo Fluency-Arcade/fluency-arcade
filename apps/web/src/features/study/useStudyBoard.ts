@@ -47,7 +47,10 @@ export type StudyChoice = {
  * TYPE are remembered, LEVEL is the shared difficulty. Each row steps
  * past the values it can't take now: an empty deck, a type the deck has
  * too few words for, BOTH under a drill. The ▶ cursor's row (`row`) takes
- * the keys while `keysOn`: ↑/↓ move it, ←/→ step its value, Enter starts.
+ * the keys while `keysOn` (signed in, no session open or being dealt): ↑/↓
+ * move it, ←/→ step its value. `start` is the one START every path calls
+ * (the button, Enter on the board or on SIZE), held back while the keys
+ * are off or the deck is empty.
  * `deck` is null while the shelf is unknown (a failed read).
  */
 export function useStudyBoard({
@@ -176,6 +179,13 @@ export function useStudyBoard({
     }
   };
 
+  /** START, by its button or by Enter anywhere on the board: only while `keysOn` and the deck has words. */
+  const start = () => {
+    if (keysOn && hasWords(deck)) {
+      onStart(choice);
+    }
+  };
+
   const onKey = useEffectEvent((e: KeyboardEvent) => {
     if (!keysOn || keyOwnedElsewhere(e)) {
       return;
@@ -193,11 +203,10 @@ export function useStudyBoard({
       }
     } else if (
       e.key === "Enter" &&
-      hasWords(deck) &&
       !(e.target instanceof Element && e.target.closest("button, a"))
     ) {
       e.preventDefault();
-      onStart(choice);
+      start();
     }
   });
 
@@ -221,6 +230,7 @@ export function useStudyBoard({
     step,
     moveRow,
     setSize,
+    start,
   };
 }
 

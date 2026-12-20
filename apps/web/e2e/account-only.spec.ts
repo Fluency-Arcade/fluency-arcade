@@ -3,6 +3,7 @@ import { expect, type Locator, type Page } from "@playwright/test";
 
 import { test } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";
+import { openStudy, option } from "./fixtures/study";
 
 /**
  * The daily challenge, the Wordbook and study mode keep an account's history
@@ -102,6 +103,17 @@ test("STUDY opens study mode, which asks a guest to sign in and has no Anki expo
     page,
     page.getByRole("main").getByRole("button", { name: en.account.signIn }),
   );
+});
+
+test("Enter on study mode's SIZE starts nothing for a guest", async ({
+  page,
+}) => {
+  await openStudy(page);
+  await option(page, en.study.board.size).getByRole("slider").focus();
+  await page.keyboard.press("Enter");
+  await page.waitForLoadState("networkidle");
+  await expect(page.getByText(en.study.loadFailed)).toHaveCount(0);
+  await expect(page.getByText(en.study.signInToStudy)).toBeVisible();
 });
 
 test("the Wordbook asks a guest to sign in", async ({ page }) => {
