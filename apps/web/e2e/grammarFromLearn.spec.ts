@@ -3,6 +3,7 @@ import { en } from "@fluency-arcade/core/i18n/en";
 import { askableGaps, loadPack } from "@fluency-arcade/core/packs/index";
 import { expect, type Page, test as base } from "@playwright/test";
 
+import { PACK_COOKIE } from "../src/features/language/packCookie";
 import { learnContent, learnPath } from "../src/features/learn/learnPage";
 import { closeSettings, openSettings, settingValue } from "./fixtures/chips";
 import { test } from "./fixtures/guest";
@@ -36,6 +37,8 @@ test.beforeEach(async ({ page }) => {
 
 test("a guest presses a Korean grammar point on its Learn page and plays only its sentences", async ({
   page,
+  context,
+  baseURL,
 }) => {
   const pack = await loadPack("ko-en");
   const point = learnContent(pack).grammar.at(0);
@@ -67,6 +70,18 @@ test("a guest presses a Korean grammar point on its Learn page and plays only it
     `/arcade/avalanche-run?grammar=${encodeURIComponent(point.id)}`,
   );
   await expectHydrated(clear);
+
+  // WebKit drops a Secure cookie over http://localhost, where the tests run
+  // (players are on https), so it gets the pack the server chose.
+  if (
+    !(await context.cookies()).some(
+      (c) => c.name === PACK_COOKIE && c.value === "ko-en",
+    )
+  ) {
+    await context.addCookies([
+      { name: PACK_COOKIE, value: "ko-en", url: baseURL },
+    ]);
+  }
 
   // WORDS and TOPIC don't apply: greyed at what plays.
   await openSettings(page);
