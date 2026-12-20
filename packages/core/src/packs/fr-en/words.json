@@ -1321,7 +1321,7 @@
     "targetAlt": ["le docteur"],
     "base": ["doctor", "physician", "Dr", "Dr."],
     "tier": 1,
-    "topics": ["body","work"]
+    "topics": ["body", "work"]
   },
   {
     "id": "la-confiance.trust",
@@ -1857,7 +1857,7 @@
     "target": "la route",
     "base": ["road", "route"],
     "tier": 1,
-    "topics": ["travel","town"]
+    "topics": ["travel", "town"]
   },
   {
     "id": "commencer.to-start",
@@ -2060,7 +2060,7 @@
     "base": ["hospital"],
     "tier": 1,
     "everyday": true,
-    "topics": ["body","town"]
+    "topics": ["body", "town"]
   },
   {
     "id": "le-meurtre.murder",
@@ -2098,7 +2098,7 @@
     "base": ["market", "deal"],
     "tier": 1,
     "everyday": true,
-    "topics": ["town","shopping"]
+    "topics": ["town", "shopping"]
   },
   {
     "id": "marcher.to-walk",
@@ -3429,7 +3429,7 @@
     "target": "le bar",
     "base": ["bar", "pub"],
     "tier": 1,
-    "topics": ["town","free-time"]
+    "topics": ["town", "free-time"]
   },
   {
     "id": "l'enquête.investigation",
@@ -3855,7 +3855,7 @@
     "target": "le client",
     "base": ["customer", "client"],
     "tier": 2,
-    "topics": ["work","shopping"]
+    "topics": ["work", "shopping"]
   },
   {
     "id": "l'adresse.address",
@@ -4172,7 +4172,7 @@
     "base": ["bank (money)"],
     "tier": 2,
     "everyday": true,
-    "topics": ["town","shopping"]
+    "topics": ["town", "shopping"]
   },
   {
     "id": "la-lune.moon",
@@ -4387,7 +4387,7 @@
     "base": ["shop", "store"],
     "tier": 2,
     "everyday": true,
-    "topics": ["town","shopping"]
+    "topics": ["town", "shopping"]
   },
   {
     "id": "le-souvenir.memory",
@@ -4547,7 +4547,7 @@
     "target": "les vacances",
     "base": ["holidays", "holiday", "vacation", "vacations"],
     "tier": 2,
-    "topics": ["travel","free-time"]
+    "topics": ["travel", "free-time"]
   },
   {
     "id": "détruire.to-destroy",
@@ -4957,7 +4957,7 @@
     "base": ["restaurant"],
     "tier": 2,
     "everyday": true,
-    "topics": ["food","town"]
+    "topics": ["food", "town"]
   },
   {
     "id": "la-piste.track",
@@ -5328,7 +5328,7 @@
     "target": "le cinéma",
     "base": ["cinema", "the movies", "the pictures", "movie theater"],
     "tier": 2,
-    "topics": ["town","free-time"]
+    "topics": ["town", "free-time"]
   },
   {
     "id": "le-chapeau.hat",
@@ -5382,7 +5382,7 @@
     "target": "la plage",
     "base": ["beach"],
     "tier": 2,
-    "topics": ["nature","free-time"]
+    "topics": ["nature", "free-time"]
   },
   {
     "id": "le-jardin.garden",
@@ -6435,7 +6435,7 @@
     "target": "le stade",
     "base": ["stadium", "stage"],
     "tier": 3,
-    "topics": ["town","free-time"]
+    "topics": ["town", "free-time"]
   },
   {
     "id": "malheureux.unhappy",
@@ -7736,7 +7736,7 @@
     "base": ["train station", "railway station", "station (trains)"],
     "tier": 2,
     "everyday": true,
-    "topics": ["travel","town"]
+    "topics": ["travel", "town"]
   },
   {
     "id": "la-montagne.mountain",
@@ -7948,7 +7948,7 @@
     "target": "le facteur",
     "base": ["postman", "mail carrier"],
     "tier": 2,
-    "topics": ["town","work"]
+    "topics": ["town", "work"]
   },
   {
     "id": "l-orage.storm",
@@ -8098,7 +8098,7 @@
     "target": "le vélo",
     "base": ["bike", "bicycle"],
     "tier": 1,
-    "topics": ["travel","free-time"]
+    "topics": ["travel", "free-time"]
   },
   {
     "id": "le-billet.ticket",
@@ -8115,7 +8115,7 @@
     "target": "la librairie",
     "base": ["bookshop", "bookstore"],
     "tier": 2,
-    "topics": ["town","shopping"]
+    "topics": ["town", "shopping"]
   },
   {
     "id": "la-boulangerie.bakery",
@@ -8123,7 +8123,7 @@
     "target": "la boulangerie",
     "base": ["bakery", "baker's"],
     "tier": 2,
-    "topics": ["food","town"]
+    "topics": ["food", "town"]
   },
   {
     "id": "le-tour.turn",
@@ -8275,7 +8275,7 @@
     "base": ["bill (at a restaurant)", "check (at a restaurant)"],
     "tier": 3,
     "everyday": true,
-    "topics": ["food","shopping"]
+    "topics": ["food", "shopping"]
   },
   {
     "id": "le-pourboire.tip",
@@ -8350,7 +8350,7 @@
     "base": ["pharmacy", "chemist"],
     "tier": 1,
     "everyday": true,
-    "topics": ["town","shopping"]
+    "topics": ["town", "shopping"]
   },
   {
     "id": "le-supermarché.supermarket",
@@ -8359,7 +8359,7 @@
     "base": ["supermarket"],
     "tier": 1,
     "everyday": true,
-    "topics": ["town","shopping"]
+    "topics": ["town", "shopping"]
   },
   {
     "id": "les-espèces.cash",
@@ -8392,10 +8392,7 @@
     "kind": "word",
     "target": "glacé",
     "targetAlt": ["glacée"],
-    "base": [
-      "iced",
-      "ice-cold"
-    ],
+    "base": ["iced", "ice-cold"],
     "tier": 2,
     "everyday": true,
     "topics": ["food"]
@@ -8404,9 +8401,7 @@
     "id": "le-croissant.croissant",
     "kind": "word",
     "target": "le croissant",
-    "base": [
-      "croissant"
-    ],
+    "base": ["croissant"],
     "tier": 2,
     "everyday": true,
     "topics": ["food"]
@@ -8415,9 +8410,7 @@
     "id": "l'euro.euro",
     "kind": "word",
     "target": "l'euro",
-    "base": [
-      "euro"
-    ],
+    "base": ["euro"],
     "tier": 1,
     "everyday": true,
     "topics": ["shopping"]
@@ -8427,10 +8420,7 @@
     "kind": "word",
     "target": "épicé",
     "targetAlt": ["épicée"],
-    "base": [
-      "spicy",
-      "hot (spicy)"
-    ],
+    "base": ["spicy", "hot (spicy)"],
     "tier": 2,
     "everyday": true,
     "topics": ["food"]
@@ -8440,9 +8430,7 @@
     "kind": "word",
     "target": "délicieux",
     "targetAlt": ["délicieuse"],
-    "base": [
-      "delicious"
-    ],
+    "base": ["delicious"],
     "tier": 2,
     "everyday": true,
     "topics": ["food"]
@@ -8452,9 +8440,7 @@
     "kind": "word",
     "target": "s'il vous plaît",
     "targetAlt": ["s'il te plaît"],
-    "base": [
-      "please"
-    ],
+    "base": ["please"],
     "tier": 1,
     "everyday": true
   }

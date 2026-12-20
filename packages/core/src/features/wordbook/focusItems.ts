@@ -25,8 +25,8 @@ function ranked(items: readonly LabelledItem[]): string[] {
       : [],
   );
   const sorted = (list: { itemId: string; by: number }[]) =>
-    list
-      .toSorted((a, b) => a.by - b.by || a.itemId.localeCompare(b.itemId))
+    [...list]
+      .sort((a, b) => a.by - b.by || a.itemId.localeCompare(b.itemId))
       .map((i) => i.itemId);
 
   return [...sorted(due), ...sorted(learning)];

@@ -1909,7 +1909,7 @@
     "target": "droga",
     "base": ["road", "way", "path"],
     "tier": 1,
-    "topics": ["travel","town"]
+    "topics": ["travel", "town"]
   },
   {
     "id": "serce.heart",
@@ -2442,7 +2442,7 @@
     "target": "doktor",
     "base": ["doctor"],
     "tier": 1,
-    "topics": ["body","work"]
+    "topics": ["body", "work"]
   },
   {
     "id": "spać.to-sleep",
@@ -3260,7 +3260,7 @@
     "base": ["hospital"],
     "tier": 2,
     "everyday": true,
-    "topics": ["body","town"]
+    "topics": ["body", "town"]
   },
   {
     "id": "myśl.thought",
@@ -4048,7 +4048,7 @@
     "target": "lekarz",
     "base": ["physician", "doctor"],
     "tier": 2,
-    "topics": ["body","work"]
+    "topics": ["body", "work"]
   },
   {
     "id": "urodziny.birthday",
@@ -4424,7 +4424,7 @@
     "base": ["bank (money)"],
     "tier": 2,
     "everyday": true,
-    "topics": ["town","shopping"]
+    "topics": ["town", "shopping"]
   },
   {
     "id": "telewizja.television",
@@ -4578,7 +4578,7 @@
     "base": ["shop", "store"],
     "tier": 2,
     "everyday": true,
-    "topics": ["town","shopping"]
+    "topics": ["town", "shopping"]
   },
   {
     "id": "sprzedawać.to-sell",
@@ -4661,7 +4661,7 @@
     "base": ["station"],
     "tier": 2,
     "everyday": true,
-    "topics": ["travel","town"]
+    "topics": ["travel", "town"]
   },
   {
     "id": "język.language",
@@ -4838,7 +4838,7 @@
     "targetAlt": ["przeczytać"],
     "base": ["to read"],
     "tier": 2,
-    "topics": ["work","free-time"]
+    "topics": ["work", "free-time"]
   },
   {
     "id": "śmieci.rubbish",
@@ -5120,7 +5120,7 @@
     "target": "plaża",
     "base": ["beach"],
     "tier": 2,
-    "topics": ["travel","nature"]
+    "topics": ["travel", "nature"]
   },
   {
     "id": "lot.flight",
@@ -6202,7 +6202,7 @@
     "base": ["airport"],
     "tier": 3,
     "everyday": true,
-    "topics": ["travel","town"]
+    "topics": ["travel", "town"]
   },
   {
     "id": "choroba.illness",
@@ -6582,7 +6582,7 @@
     "target": "kierowca",
     "base": ["driver"],
     "tier": 3,
-    "topics": ["travel","work"]
+    "topics": ["travel", "work"]
   },
   {
     "id": "dodawać.to-add",
@@ -6598,7 +6598,7 @@
     "target": "kino",
     "base": ["cinema", "movies"],
     "tier": 3,
-    "topics": ["town","free-time"]
+    "topics": ["town", "free-time"]
   },
   {
     "id": "wtorek.tuesday",
@@ -7051,7 +7051,7 @@
     "target": "ryba",
     "base": ["fish"],
     "tier": 3,
-    "topics": ["food","nature"]
+    "topics": ["food", "nature"]
   },
   {
     "id": "zielony.green",
@@ -7272,7 +7272,7 @@
     "target": "tunel",
     "base": ["tunnel"],
     "tier": 3,
-    "topics": ["travel","town"]
+    "topics": ["travel", "town"]
   },
   {
     "id": "pogoda.weather",
@@ -7406,7 +7406,7 @@
     "target": "ćwiczenie",
     "base": ["exercise"],
     "tier": 3,
-    "topics": ["work","free-time"]
+    "topics": ["work", "free-time"]
   },
   {
     "id": "konkurs.competition",
@@ -7470,7 +7470,7 @@
     "base": ["market", "market square"],
     "tier": 3,
     "everyday": true,
-    "topics": ["town","shopping"]
+    "topics": ["town", "shopping"]
   },
   {
     "id": "odległość.distance",
@@ -7613,7 +7613,7 @@
     "target": "internet",
     "base": ["internet"],
     "tier": 3,
-    "topics": ["work","free-time"]
+    "topics": ["work", "free-time"]
   },
   {
     "id": "szczur.rat",
@@ -7763,7 +7763,7 @@
     "base": ["stop (bus or tram)", "bus stop"],
     "tier": 3,
     "everyday": true,
-    "topics": ["travel","town"]
+    "topics": ["travel", "town"]
   },
   {
     "id": "rachunek.bill-to-pay",
@@ -7781,7 +7781,7 @@
     "base": ["pharmacy", "chemist's"],
     "tier": 3,
     "everyday": true,
-    "topics": ["body","town"]
+    "topics": ["body", "town"]
   },
   {
     "id": "sprzątać.to-tidy-up",
@@ -7974,7 +7974,7 @@
     "base": ["supermarket"],
     "tier": 1,
     "everyday": true,
-    "topics": ["town","shopping"]
+    "topics": ["town", "shopping"]
   },
   {
     "id": "lodówka.fridge",

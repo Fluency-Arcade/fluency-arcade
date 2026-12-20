@@ -40,9 +40,7 @@
         "speaker": "you",
         "target": "Un café, s'il vous plaît.",
         "base": "One coffee, please.",
-        "accepted": [
-          "Un café s'il vous plaît."
-        ],
+        "accepted": ["Un café s'il vous plaît."],
         "items": [
           {
             "id": "le-café.coffee",
@@ -109,9 +107,7 @@
         "speaker": "you",
         "target": "Un café glacé, s'il vous plaît.",
         "base": "An iced coffee, please.",
-        "accepted": [
-          "Un café glacé s'il vous plaît."
-        ],
+        "accepted": ["Un café glacé s'il vous plaît."],
         "items": [
           {
             "id": "le-café.coffee",
@@ -360,9 +356,7 @@
         "speaker": "you",
         "target": "Oui, voici mon billet.",
         "base": "Yes, here’s my ticket.",
-        "accepted": [
-          "Oui voici mon billet."
-        ],
+        "accepted": ["Oui voici mon billet."],
         "items": [
           {
             "id": "le-billet.ticket",
@@ -568,9 +562,7 @@
         "speaker": "you",
         "target": "Merci, bonne journée !",
         "base": "Thank you. Have a nice day!",
-        "accepted": [
-          "Merci bonne journée !"
-        ],
+        "accepted": ["Merci bonne journée !"],
         "items": [
           {
             "id": "merci.thank-you",
@@ -825,9 +817,7 @@
         "speaker": "you",
         "target": "Des fraises aussi, s'il vous plaît.",
         "base": "Some strawberries too, please.",
-        "accepted": [
-          "Des fraises aussi s'il vous plaît."
-        ],
+        "accepted": ["Des fraises aussi s'il vous plaît."],
         "items": [
           {
             "id": "la-fraise.strawberry",
@@ -1213,9 +1203,7 @@
         "speaker": "you",
         "target": "D'accord, je comprends. Merci beaucoup.",
         "base": "Okay, I understand. Thank you very much.",
-        "accepted": [
-          "D'accord je comprends. Merci beaucoup."
-        ],
+        "accepted": ["D'accord je comprends. Merci beaucoup."],
         "items": [
           {
             "id": "l'accord.agreement",
@@ -1298,9 +1286,7 @@
         "speaker": "you",
         "target": "Merci. La carte, s'il vous plaît.",
         "base": "Thank you. The menu, please.",
-        "accepted": [
-          "Merci. La carte s'il vous plaît."
-        ],
+        "accepted": ["Merci. La carte s'il vous plaît."],
         "items": [
           {
             "id": "merci.thank-you",
@@ -1364,9 +1350,7 @@
         "speaker": "you",
         "target": "Je vais prendre une soupe et le poulet, s'il vous plaît.",
         "base": "I’ll have a soup and the chicken, please.",
-        "accepted": [
-          "Je vais prendre une soupe et le poulet s'il vous plaît."
-        ],
+        "accepted": ["Je vais prendre une soupe et le poulet s'il vous plaît."],
         "items": [
           {
             "id": "aller.to-go",
@@ -1554,9 +1538,7 @@
         "speaker": "you",
         "target": "C'était délicieux. L'addition, s'il vous plaît.",
         "base": "That was delicious. The bill, please.",
-        "accepted": [
-          "C'était délicieux. L'addition s'il vous plaît."
-        ],
+        "accepted": ["C'était délicieux. L'addition s'il vous plaît."],
         "items": [
           {
             "id": "être.to-be",

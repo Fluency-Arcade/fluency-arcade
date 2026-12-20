@@ -1,1744 +1,1732 @@
 [
- {
-  "id": "cafe",
-  "name": "At the café",
-  "target": "W kawiarni",
-  "icon": "cup",
-  "lines": [
-   {
-    "speaker": "staff",
-    "target": "Dzień dobry! Proszę, menu.",
-    "base": "Hello! Here’s the menu.",
-    "items": [
-     {
-      "id": "dzień.day",
-      "form": "Dzień"
-     },
-     {
-      "id": "dobry.good"
-     },
-     {
-      "id": "proszę.please",
-      "form": "Proszę"
-     },
-     {
-      "id": "menu.menu"
-     }
-    ],
-    "breakdown": [
-     {
-      "text": "Dzień dobry",
-      "base": "hello",
-      "note": "Literally “good day”: the polite greeting until evening"
-     },
-     {
-      "text": "Proszę",
-      "base": "here you are",
-      "note": "Said as you hand something over"
-     },
-     {
-      "text": "menu",
-      "base": "menu",
-      "note": "Menu never changes its ending"
-     }
+  {
+    "id": "cafe",
+    "name": "At the café",
+    "target": "W kawiarni",
+    "icon": "cup",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Dzień dobry! Proszę, menu.",
+        "base": "Hello! Here’s the menu.",
+        "items": [
+          {
+            "id": "dzień.day",
+            "form": "Dzień"
+          },
+          {
+            "id": "dobry.good"
+          },
+          {
+            "id": "proszę.please",
+            "form": "Proszę"
+          },
+          {
+            "id": "menu.menu"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Dzień dobry",
+            "base": "hello",
+            "note": "Literally “good day”: the polite greeting until evening"
+          },
+          {
+            "text": "Proszę",
+            "base": "here you are",
+            "note": "Said as you hand something over"
+          },
+          {
+            "text": "menu",
+            "base": "menu",
+            "note": "Menu never changes its ending"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Poproszę jedną kawę.",
+        "base": "One coffee, please.",
+        "accepted": [
+          "Jedną kawę poproszę.",
+          "Poproszę kawę.",
+          "Kawę poproszę."
+        ],
+        "items": [
+          {
+            "id": "prosić.to-ask-for",
+            "form": "Poproszę"
+          },
+          {
+            "id": "jeden.one",
+            "form": "jedną"
+          },
+          {
+            "id": "kawa.coffee",
+            "form": "kawę"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Poproszę",
+            "base": "I’ll have, please",
+            "note": "The one-time form of prosić “ask for”: the usual way to order"
+          },
+          {
+            "text": "jedną",
+            "base": "one",
+            "grammar": "grammar.accusative",
+            "note": "Feminine jedna becomes jedną"
+          },
+          {
+            "text": "kawę",
+            "base": "coffee",
+            "grammar": "grammar.accusative",
+            "note": "kawa becomes kawę"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Kawa gorąca czy mrożona?",
+        "base": "Hot or iced coffee?",
+        "items": [
+          {
+            "id": "kawa.coffee",
+            "form": "Kawa"
+          },
+          {
+            "id": "gorący.hot",
+            "form": "gorąca"
+          },
+          {
+            "id": "mrożony.iced",
+            "form": "mrożona"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Kawa",
+            "base": "coffee"
+          },
+          {
+            "text": "gorąca",
+            "base": "hot",
+            "grammar": "grammar.adjective-agreement",
+            "note": "Feminine, to match kawa"
+          },
+          {
+            "text": "czy",
+            "base": "or"
+          },
+          {
+            "text": "mrożona",
+            "base": "iced",
+            "grammar": "grammar.adjective-agreement"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Poproszę mrożoną kawę.",
+        "base": "An iced coffee, please.",
+        "accepted": [
+          "Mrożoną kawę poproszę.",
+          "Poproszę mrożoną.",
+          "Mrożoną poproszę."
+        ],
+        "items": [
+          {
+            "id": "prosić.to-ask-for",
+            "form": "Poproszę"
+          },
+          {
+            "id": "mrożony.iced",
+            "form": "mrożoną"
+          },
+          {
+            "id": "kawa.coffee",
+            "form": "kawę"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Poproszę",
+            "base": "I’ll have, please",
+            "note": "The one-time form of prosić “ask for”: the usual way to order"
+          },
+          {
+            "text": "mrożoną",
+            "base": "iced",
+            "grammar": "grammar.accusative",
+            "note": "mrożona becomes mrożoną"
+          },
+          {
+            "text": "kawę",
+            "base": "coffee",
+            "grammar": "grammar.accusative"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Z mlekiem i cukrem?",
+        "base": "With milk and sugar?",
+        "items": [
+          {
+            "id": "z.with",
+            "form": "Z"
+          },
+          {
+            "id": "mleko.milk",
+            "form": "mlekiem"
+          },
+          {
+            "id": "cukier.sugar",
+            "form": "cukrem"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Z",
+            "base": "with"
+          },
+          {
+            "text": "mlekiem",
+            "base": "milk",
+            "note": "After z “with”, mleko becomes mlekiem"
+          },
+          {
+            "text": "i",
+            "base": "and"
+          },
+          {
+            "text": "cukrem",
+            "base": "sugar",
+            "note": "cukier becomes cukrem after z"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Tylko z mlekiem. Poproszę też ciasteczko.",
+        "base": "Just with milk. A cookie too, please.",
+        "accepted": [
+          "Tylko z mlekiem. Poproszę jeszcze ciasteczko.",
+          "Tylko z mlekiem. I ciasteczko poproszę."
+        ],
+        "items": [
+          {
+            "id": "tylko.only",
+            "form": "Tylko"
+          },
+          {
+            "id": "z.with"
+          },
+          {
+            "id": "mleko.milk",
+            "form": "mlekiem"
+          },
+          {
+            "id": "prosić.to-ask-for",
+            "form": "Poproszę"
+          },
+          {
+            "id": "też.too"
+          },
+          {
+            "id": "ciasteczko.cookie"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Tylko",
+            "base": "only"
+          },
+          {
+            "text": "z mlekiem",
+            "base": "with milk"
+          },
+          {
+            "text": "Poproszę",
+            "base": "I’ll have, please",
+            "note": "The one-time form of prosić “ask for”: the usual way to order"
+          },
+          {
+            "text": "też",
+            "base": "too"
+          },
+          {
+            "text": "ciasteczko",
+            "base": "a cookie",
+            "grammar": "grammar.accusative",
+            "note": "A neuter noun doesn’t change here"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Karta czy gotówka?",
+        "base": "Card or cash?",
+        "items": [
+          {
+            "id": "karta.card",
+            "form": "Karta"
+          },
+          {
+            "id": "gotówka.cash"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Karta",
+            "base": "card"
+          },
+          {
+            "text": "czy",
+            "base": "or"
+          },
+          {
+            "text": "gotówka",
+            "base": "cash"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Kartą. Dziękuję!",
+        "base": "By card. Thank you!",
+        "accepted": ["Kartą, dziękuję!", "Kartą, proszę. Dziękuję!"],
+        "items": [
+          {
+            "id": "karta.card",
+            "form": "Kartą"
+          },
+          {
+            "id": "dziękuję.thank-you",
+            "form": "Dziękuję"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Kartą",
+            "base": "by card",
+            "note": "karta becomes kartą: “with a card”"
+          },
+          {
+            "text": "Dziękuję",
+            "base": "thank you"
+          }
+        ]
+      }
     ]
-   },
-   {
-    "speaker": "you",
-    "target": "Poproszę jedną kawę.",
-    "base": "One coffee, please.",
-    "accepted": [
-     "Jedną kawę poproszę.",
-     "Poproszę kawę.",
-     "Kawę poproszę."
-    ],
-    "items": [
-     {
-      "id": "prosić.to-ask-for",
-      "form": "Poproszę"
-     },
-     {
-      "id": "jeden.one",
-      "form": "jedną"
-     },
-     {
-      "id": "kawa.coffee",
-      "form": "kawę"
-     }
-    ],
-    "breakdown": [
-     {
-      "text": "Poproszę",
-      "base": "I’ll have, please",
-      "note": "The one-time form of prosić “ask for”: the usual way to order"
-     },
-     {
-      "text": "jedną",
-      "base": "one",
-      "grammar": "grammar.accusative",
-      "note": "Feminine jedna becomes jedną"
-     },
-     {
-      "text": "kawę",
-      "base": "coffee",
-      "grammar": "grammar.accusative",
-      "note": "kawa becomes kawę"
-     }
+  },
+  {
+    "id": "train",
+    "name": "On the train",
+    "target": "W pociągu",
+    "icon": "train",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Dzień dobry. Poproszę bilet do kontroli.",
+        "base": "Hello. Your ticket, please.",
+        "items": [
+          {
+            "id": "dzień.day",
+            "form": "Dzień"
+          },
+          {
+            "id": "dobry.good"
+          },
+          {
+            "id": "prosić.to-ask-for",
+            "form": "Poproszę"
+          },
+          {
+            "id": "bilet.ticket"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Dzień dobry",
+            "base": "hello",
+            "note": "Literally “good day”: the polite greeting until evening"
+          },
+          {
+            "text": "Poproszę",
+            "base": "may I have",
+            "note": "The one-time form of prosić “ask for”: the usual way to order"
+          },
+          {
+            "text": "bilet",
+            "base": "ticket"
+          },
+          {
+            "text": "do kontroli",
+            "base": "for checking",
+            "note": "What a conductor says"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Proszę, oto mój bilet.",
+        "base": "Here you are, here’s my ticket.",
+        "accepted": [
+          "Proszę, to mój bilet.",
+          "Oto mój bilet, proszę.",
+          "Proszę bardzo, oto mój bilet."
+        ],
+        "items": [
+          {
+            "id": "proszę.please",
+            "form": "Proszę"
+          },
+          {
+            "id": "oto.here-is"
+          },
+          {
+            "id": "mój.my"
+          },
+          {
+            "id": "bilet.ticket"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Proszę",
+            "base": "here you are"
+          },
+          {
+            "text": "oto",
+            "base": "here is"
+          },
+          {
+            "text": "mój",
+            "base": "my",
+            "grammar": "grammar.possessive"
+          },
+          {
+            "text": "bilet",
+            "base": "ticket"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Miejsce przy oknie jest tam.",
+        "base": "The window seat is over there.",
+        "items": [
+          {
+            "id": "miejsce.place",
+            "form": "Miejsce"
+          },
+          {
+            "id": "okno.window",
+            "form": "oknie"
+          },
+          {
+            "id": "być.to-be",
+            "form": "jest"
+          },
+          {
+            "id": "tam.there"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Miejsce",
+            "base": "seat"
+          },
+          {
+            "text": "przy oknie",
+            "base": "by the window",
+            "grammar": "grammar.locative",
+            "note": "okno becomes oknie after przy"
+          },
+          {
+            "text": "jest",
+            "base": "is",
+            "grammar": "grammar.byc"
+          },
+          {
+            "text": "tam",
+            "base": "over there"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Przepraszam, gdzie jest toaleta?",
+        "base": "Excuse me, where is the toilet?",
+        "accepted": [
+          "Gdzie jest toaleta?",
+          "Przepraszam, gdzie jest łazienka?",
+          "Przepraszam, gdzie toaleta?"
+        ],
+        "items": [
+          {
+            "id": "przepraszam.sorry",
+            "form": "Przepraszam"
+          },
+          {
+            "id": "gdzie.where"
+          },
+          {
+            "id": "toaleta.toilet"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Przepraszam",
+            "base": "excuse me"
+          },
+          {
+            "text": "gdzie",
+            "base": "where"
+          },
+          {
+            "text": "jest",
+            "base": "is",
+            "grammar": "grammar.byc"
+          },
+          {
+            "text": "toaleta",
+            "base": "the toilet"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Toaleta jest z tyłu.",
+        "base": "The toilet is at the back.",
+        "items": [
+          {
+            "id": "toaleta.toilet",
+            "form": "Toaleta"
+          },
+          {
+            "id": "tył.rear",
+            "form": "tyłu"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Toaleta",
+            "base": "the toilet"
+          },
+          {
+            "text": "jest",
+            "base": "is",
+            "grammar": "grammar.byc"
+          },
+          {
+            "text": "z tyłu",
+            "base": "at the back",
+            "note": "tył “back” becomes tyłu after z"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "O której godzinie będziemy w Krakowie?",
+        "base": "What time do we get to Kraków?",
+        "accepted": [
+          "O której będziemy w Krakowie?",
+          "O której godzinie jesteśmy w Krakowie?",
+          "O której jesteśmy w Krakowie?"
+        ],
+        "items": [
+          {
+            "id": "który.which",
+            "form": "której"
+          },
+          {
+            "id": "godzina.hour",
+            "form": "godzinie"
+          },
+          {
+            "id": "być.to-be",
+            "form": "będziemy"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "O której godzinie",
+            "base": "at what time",
+            "grammar": "grammar.locative",
+            "note": "Literally “at which hour”"
+          },
+          {
+            "text": "będziemy",
+            "base": "will we be",
+            "grammar": "grammar.future"
+          },
+          {
+            "text": "w Krakowie",
+            "base": "in Kraków",
+            "grammar": "grammar.locative",
+            "note": "Kraków becomes Krakowie"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Będziemy o trzeciej.",
+        "base": "We’ll be there at three o’clock.",
+        "items": [
+          {
+            "id": "być.to-be",
+            "form": "Będziemy"
+          },
+          {
+            "id": "trzeci.third",
+            "form": "trzeciej"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Będziemy",
+            "base": "we’ll be",
+            "grammar": "grammar.future"
+          },
+          {
+            "text": "o trzeciej",
+            "base": "at three",
+            "grammar": "grammar.locative",
+            "note": "Hours are counted like “third”: o trzeciej is “at the third (hour)”"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Dziękuję. Miłego dnia!",
+        "base": "Thank you. Have a nice day.",
+        "accepted": ["Dziękuję, miłego dnia!", "Dziękuję bardzo. Miłego dnia!"],
+        "items": [
+          {
+            "id": "dziękuję.thank-you",
+            "form": "Dziękuję"
+          },
+          {
+            "id": "miły.pleasant",
+            "form": "Miłego"
+          },
+          {
+            "id": "dzień.day",
+            "form": "dnia"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Dziękuję",
+            "base": "thank you"
+          },
+          {
+            "text": "Miłego",
+            "base": "nice",
+            "grammar": "grammar.adjective-agreement",
+            "note": "Genitive, as in any wish: “(I wish you) a nice…”"
+          },
+          {
+            "text": "dnia",
+            "base": "day",
+            "note": "dzień becomes dnia"
+          }
+        ]
+      }
     ]
-   },
-   {
-    "speaker": "staff",
-    "target": "Kawa gorąca czy mrożona?",
-    "base": "Hot or iced coffee?",
-    "items": [
-     {
-      "id": "kawa.coffee",
-      "form": "Kawa"
-     },
-     {
-      "id": "gorący.hot",
-      "form": "gorąca"
-     },
-     {
-      "id": "mrożony.iced",
-      "form": "mrożona"
-     }
-    ],
-    "breakdown": [
-     {
-      "text": "Kawa",
-      "base": "coffee"
-     },
-     {
-      "text": "gorąca",
-      "base": "hot",
-      "grammar": "grammar.adjective-agreement",
-      "note": "Feminine, to match kawa"
-     },
-     {
-      "text": "czy",
-      "base": "or"
-     },
-     {
-      "text": "mrożona",
-      "base": "iced",
-      "grammar": "grammar.adjective-agreement"
-     }
+  },
+  {
+    "id": "market",
+    "name": "At the market",
+    "target": "Na targu",
+    "icon": "apple",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Dzień dobry! Jabłka są dzisiaj bardzo słodkie.",
+        "base": "Hello! The apples are very sweet today.",
+        "items": [
+          {
+            "id": "dzień.day",
+            "form": "Dzień"
+          },
+          {
+            "id": "dobry.good"
+          },
+          {
+            "id": "jabłko.apple",
+            "form": "Jabłka"
+          },
+          {
+            "id": "dzisiaj.today"
+          },
+          {
+            "id": "bardzo.very"
+          },
+          {
+            "id": "słodki.sweet",
+            "form": "słodkie"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Dzień dobry",
+            "base": "hello",
+            "note": "Literally “good day”: the polite greeting until evening"
+          },
+          {
+            "text": "Jabłka",
+            "base": "the apples",
+            "grammar": "grammar.nominative-plural"
+          },
+          {
+            "text": "są",
+            "base": "are",
+            "grammar": "grammar.byc"
+          },
+          {
+            "text": "dzisiaj",
+            "base": "today"
+          },
+          {
+            "text": "bardzo",
+            "base": "very"
+          },
+          {
+            "text": "słodkie",
+            "base": "sweet",
+            "grammar": "grammar.adjective-agreement"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Ile kosztują te jabłka?",
+        "base": "How much are these apples?",
+        "accepted": ["Po ile są te jabłka?", "Ile te jabłka kosztują?"],
+        "items": [
+          {
+            "id": "ile.how-much",
+            "form": "Ile"
+          },
+          {
+            "id": "kosztować.to-cost",
+            "form": "kosztują"
+          },
+          {
+            "id": "ten.this",
+            "form": "te"
+          },
+          {
+            "id": "jabłko.apple",
+            "form": "jabłka"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Ile",
+            "base": "how much"
+          },
+          {
+            "text": "kosztują",
+            "base": "do they cost"
+          },
+          {
+            "text": "te",
+            "base": "these",
+            "grammar": "grammar.demonstrative"
+          },
+          {
+            "text": "jabłka",
+            "base": "apples",
+            "grammar": "grammar.nominative-plural",
+            "note": "One jabłko, several jabłka"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Pięć złotych za kilogram.",
+        "base": "Five złoty a kilo.",
+        "items": [
+          {
+            "id": "pięć.five",
+            "form": "Pięć"
+          },
+          {
+            "id": "złoty.zloty",
+            "form": "złotych"
+          },
+          {
+            "id": "kilogram.kilogram"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Pięć",
+            "base": "five"
+          },
+          {
+            "text": "złotych",
+            "base": "złoty",
+            "grammar": "grammar.genitive-plural"
+          },
+          {
+            "text": "za",
+            "base": "for, per"
+          },
+          {
+            "text": "kilogram",
+            "base": "a kilogram"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Są trochę za drogie. Może być taniej?",
+        "base": "They’re a bit too expensive. Could they be cheaper?",
+        "accepted": [
+          "Trochę drogie. Może być taniej?",
+          "Trochę drogo. Może być taniej?",
+          "Są trochę drogie. Może być taniej?"
+        ],
+        "items": [
+          {
+            "id": "trochę.a-little"
+          },
+          {
+            "id": "drogi.expensive",
+            "form": "drogie"
+          },
+          {
+            "id": "móc.can",
+            "form": "Może"
+          },
+          {
+            "id": "być.to-be"
+          },
+          {
+            "id": "tani.cheap",
+            "form": "taniej"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Są",
+            "base": "they are",
+            "grammar": "grammar.byc"
+          },
+          {
+            "text": "trochę",
+            "base": "a bit"
+          },
+          {
+            "text": "za drogie",
+            "base": "too expensive",
+            "grammar": "grammar.adjective-agreement",
+            "note": "za before an adjective means “too”"
+          },
+          {
+            "text": "Może być",
+            "base": "can it be"
+          },
+          {
+            "text": "taniej",
+            "base": "cheaper",
+            "note": "From tani “cheap”"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Dobrze. Dwa kilo za osiem złotych.",
+        "base": "All right. Two kilos for eight złoty.",
+        "items": [
+          {
+            "id": "dobrze.well",
+            "form": "Dobrze"
+          },
+          {
+            "id": "dwa.two",
+            "form": "Dwa"
+          },
+          {
+            "id": "kilogram.kilogram",
+            "form": "kilo"
+          },
+          {
+            "id": "osiem.eight"
+          },
+          {
+            "id": "złoty.zloty",
+            "form": "złotych"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Dobrze",
+            "base": "all right"
+          },
+          {
+            "text": "Dwa kilo",
+            "base": "two kilos",
+            "note": "kilo is short for kilogram and never changes"
+          },
+          {
+            "text": "za",
+            "base": "for"
+          },
+          {
+            "text": "osiem",
+            "base": "eight"
+          },
+          {
+            "text": "złotych",
+            "base": "złoty",
+            "grammar": "grammar.genitive-plural"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "I jeszcze jednego banana, proszę.",
+        "base": "And one banana too, please.",
+        "accepted": [
+          "Poproszę jeszcze jednego banana.",
+          "I jeszcze banana, proszę.",
+          "Poproszę też jednego banana.",
+          "I jeszcze jeden banan, proszę.",
+          "Poproszę jeszcze jeden banan."
+        ],
+        "items": [
+          {
+            "id": "jeszcze.still"
+          },
+          {
+            "id": "jeden.one",
+            "form": "jednego"
+          },
+          {
+            "id": "banan.banana",
+            "form": "banana"
+          },
+          {
+            "id": "proszę.please"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "I",
+            "base": "and"
+          },
+          {
+            "text": "jeszcze",
+            "base": "also, one more"
+          },
+          {
+            "text": "jednego",
+            "base": "one",
+            "note": "In everyday speech, fruit takes these endings"
+          },
+          {
+            "text": "banana",
+            "base": "banana",
+            "grammar": "grammar.accusative"
+          },
+          {
+            "text": "proszę",
+            "base": "please",
+            "note": "Also “here you are”"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Proszę bardzo. Razem dziesięć złotych.",
+        "base": "Here you are. Ten złoty altogether.",
+        "items": [
+          {
+            "id": "proszę.please",
+            "form": "Proszę"
+          },
+          {
+            "id": "razem.together",
+            "form": "Razem"
+          },
+          {
+            "id": "dziesięć.ten"
+          },
+          {
+            "id": "złoty.zloty",
+            "form": "złotych"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Proszę bardzo",
+            "base": "here you are"
+          },
+          {
+            "text": "Razem",
+            "base": "altogether"
+          },
+          {
+            "text": "dziesięć",
+            "base": "ten"
+          },
+          {
+            "text": "złotych",
+            "base": "złoty",
+            "grammar": "grammar.genitive-plural"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Proszę, tu są pieniądze. Dziękuję!",
+        "base": "Here’s the money. Thank you!",
+        "accepted": [
+          "Tu są pieniądze. Dziękuję!",
+          "Proszę, tu są pieniądze. Dziękuję bardzo!"
+        ],
+        "items": [
+          {
+            "id": "proszę.please",
+            "form": "Proszę"
+          },
+          {
+            "id": "pieniądze.money"
+          },
+          {
+            "id": "dziękuję.thank-you",
+            "form": "Dziękuję"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Proszę",
+            "base": "here you are"
+          },
+          {
+            "text": "tu są",
+            "base": "here is",
+            "grammar": "grammar.byc",
+            "note": "są “are”, as pieniądze is plural"
+          },
+          {
+            "text": "pieniądze",
+            "base": "the money",
+            "grammar": "grammar.nominative-plural",
+            "note": "Always plural in Polish"
+          },
+          {
+            "text": "Dziękuję",
+            "base": "thank you"
+          }
+        ]
+      }
     ]
-   },
-   {
-    "speaker": "you",
-    "target": "Poproszę mrożoną kawę.",
-    "base": "An iced coffee, please.",
-    "accepted": [
-     "Mrożoną kawę poproszę.",
-     "Poproszę mrożoną.",
-     "Mrożoną poproszę."
-    ],
-    "items": [
-     {
-      "id": "prosić.to-ask-for",
-      "form": "Poproszę"
-     },
-     {
-      "id": "mrożony.iced",
-      "form": "mrożoną"
-     },
-     {
-      "id": "kawa.coffee",
-      "form": "kawę"
-     }
-    ],
-    "breakdown": [
-     {
-      "text": "Poproszę",
-      "base": "I’ll have, please",
-      "note": "The one-time form of prosić “ask for”: the usual way to order"
-     },
-     {
-      "text": "mrożoną",
-      "base": "iced",
-      "grammar": "grammar.accusative",
-      "note": "mrożona becomes mrożoną"
-     },
-     {
-      "text": "kawę",
-      "base": "coffee",
-      "grammar": "grammar.accusative"
-     }
+  },
+  {
+    "id": "bus-stop",
+    "name": "At the bus stop",
+    "target": "Na przystanku",
+    "icon": "bus",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Dzień dobry. Dokąd jedziemy?",
+        "base": "Hello. Where are you going?",
+        "items": [
+          {
+            "id": "dzień.day",
+            "form": "Dzień"
+          },
+          {
+            "id": "dobry.good"
+          },
+          {
+            "id": "dokąd.where-to",
+            "form": "Dokąd"
+          },
+          {
+            "id": "jechać.to-drive",
+            "form": "jedziemy"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Dzień dobry",
+            "base": "hello",
+            "note": "Literally “good day”: the polite greeting until evening"
+          },
+          {
+            "text": "Dokąd",
+            "base": "where to"
+          },
+          {
+            "text": "jedziemy",
+            "base": "are we going",
+            "grammar": "grammar.present-ic-yc-ec",
+            "note": "A friendly “we” that means you"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Jadę do parku. Czy ten autobus tam jedzie?",
+        "base": "I’m going to the park. Does this bus go there?",
+        "accepted": [
+          "Jadę do parku. Ten autobus tam jedzie?",
+          "Jadę do parku. Czy tam jedzie ten autobus?"
+        ],
+        "items": [
+          {
+            "id": "jechać.to-drive",
+            "form": "Jadę"
+          },
+          {
+            "id": "park.park",
+            "form": "parku"
+          },
+          {
+            "id": "ten.this"
+          },
+          {
+            "id": "autobus.bus"
+          },
+          {
+            "id": "tam.there"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Jadę",
+            "base": "I’m going",
+            "grammar": "grammar.present-ic-yc-ec"
+          },
+          {
+            "text": "do parku",
+            "base": "to the park",
+            "note": "park becomes parku after do"
+          },
+          {
+            "text": "Czy",
+            "base": "(makes a yes or no question)"
+          },
+          {
+            "text": "ten",
+            "base": "this",
+            "grammar": "grammar.demonstrative"
+          },
+          {
+            "text": "autobus",
+            "base": "bus"
+          },
+          {
+            "text": "tam",
+            "base": "there"
+          },
+          {
+            "text": "jedzie",
+            "base": "goes",
+            "grammar": "grammar.present-ic-yc-ec"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Nie, proszę wsiąść do tamtego autobusu.",
+        "base": "No, get on that bus over there.",
+        "items": [
+          {
+            "id": "nie.no",
+            "form": "Nie"
+          },
+          {
+            "id": "proszę.please"
+          },
+          {
+            "id": "wsiadać.to-get-in",
+            "form": "wsiąść"
+          },
+          {
+            "id": "autobus.bus",
+            "form": "autobusu"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Nie",
+            "base": "no"
+          },
+          {
+            "text": "proszę",
+            "base": "please"
+          },
+          {
+            "text": "wsiąść",
+            "base": "get on",
+            "note": "The one-time form of wsiadać"
+          },
+          {
+            "text": "do tamtego",
+            "base": "into that one over there",
+            "grammar": "grammar.demonstrative"
+          },
+          {
+            "text": "autobusu",
+            "base": "bus",
+            "note": "autobus becomes autobusu after do"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "A kiedy przyjedzie ten autobus?",
+        "base": "And when does that bus come?",
+        "accepted": [
+          "Kiedy przyjedzie ten autobus?",
+          "A kiedy ten autobus przyjedzie?",
+          "Kiedy ten autobus przyjedzie?"
+        ],
+        "items": [
+          {
+            "id": "kiedy.when"
+          },
+          {
+            "id": "przyjeżdżać.to-arrive",
+            "form": "przyjedzie"
+          },
+          {
+            "id": "ten.this"
+          },
+          {
+            "id": "autobus.bus"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "A",
+            "base": "and"
+          },
+          {
+            "text": "kiedy",
+            "base": "when"
+          },
+          {
+            "text": "przyjedzie",
+            "base": "will arrive",
+            "note": "The one-time form of przyjeżdżać, used for the future"
+          },
+          {
+            "text": "ten",
+            "base": "that",
+            "grammar": "grammar.demonstrative"
+          },
+          {
+            "text": "autobus",
+            "base": "bus"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Przyjedzie za pięć minut.",
+        "base": "It’ll be here in five minutes.",
+        "items": [
+          {
+            "id": "przyjeżdżać.to-arrive",
+            "form": "Przyjedzie"
+          },
+          {
+            "id": "pięć.five"
+          },
+          {
+            "id": "minuta.minute",
+            "form": "minut"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Przyjedzie",
+            "base": "it will arrive"
+          },
+          {
+            "text": "za",
+            "base": "in (time from now)"
+          },
+          {
+            "text": "pięć",
+            "base": "five"
+          },
+          {
+            "text": "minut",
+            "base": "minutes",
+            "grammar": "grammar.genitive-plural"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Jak długo jedzie się do parku?",
+        "base": "How long does it take to get to the park?",
+        "accepted": [
+          "Jak długo się jedzie do parku?",
+          "Ile się jedzie do parku?",
+          "Ile jedzie się do parku?"
+        ],
+        "items": [
+          {
+            "id": "jak.how",
+            "form": "Jak"
+          },
+          {
+            "id": "długo.long"
+          },
+          {
+            "id": "jechać.to-drive",
+            "form": "jedzie"
+          },
+          {
+            "id": "park.park",
+            "form": "parku"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Jak długo",
+            "base": "how long"
+          },
+          {
+            "text": "jedzie się",
+            "base": "does one ride",
+            "grammar": "grammar.reflexive",
+            "note": "się here means “one”, anybody"
+          },
+          {
+            "text": "do parku",
+            "base": "to the park"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Około dwudziestu minut.",
+        "base": "About twenty minutes.",
+        "items": [
+          {
+            "id": "około.around",
+            "form": "Około"
+          },
+          {
+            "id": "dwadzieścia.twenty",
+            "form": "dwudziestu"
+          },
+          {
+            "id": "minuta.minute",
+            "form": "minut"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Około",
+            "base": "about"
+          },
+          {
+            "text": "dwudziestu",
+            "base": "twenty",
+            "note": "dwadzieścia becomes dwudziestu after około"
+          },
+          {
+            "text": "minut",
+            "base": "minutes",
+            "grammar": "grammar.genitive-plural"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Dobrze, rozumiem. Dziękuję!",
+        "base": "Okay, I understand. Thank you!",
+        "accepted": ["Rozumiem. Dziękuję!", "Dobrze, dziękuję!"],
+        "items": [
+          {
+            "id": "dobrze.well",
+            "form": "Dobrze"
+          },
+          {
+            "id": "rozumieć.to-understand",
+            "form": "rozumiem"
+          },
+          {
+            "id": "dziękuję.thank-you",
+            "form": "Dziękuję"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Dobrze",
+            "base": "okay"
+          },
+          {
+            "text": "rozumiem",
+            "base": "I understand"
+          },
+          {
+            "text": "Dziękuję",
+            "base": "thank you"
+          }
+        ]
+      }
     ]
-   },
-   {
-    "speaker": "staff",
-    "target": "Z mlekiem i cukrem?",
-    "base": "With milk and sugar?",
-    "items": [
-     {
-      "id": "z.with",
-      "form": "Z"
-     },
-     {
-      "id": "mleko.milk",
-      "form": "mlekiem"
-     },
-     {
-      "id": "cukier.sugar",
-      "form": "cukrem"
-     }
-    ],
-    "breakdown": [
-     {
-      "text": "Z",
-      "base": "with"
-     },
-     {
-      "text": "mlekiem",
-      "base": "milk",
-      "note": "After z “with”, mleko becomes mlekiem"
-     },
-     {
-      "text": "i",
-      "base": "and"
-     },
-     {
-      "text": "cukrem",
-      "base": "sugar",
-      "note": "cukier becomes cukrem after z"
-     }
+  },
+  {
+    "id": "restaurant",
+    "name": "At the restaurant",
+    "target": "W restauracji",
+    "icon": "bowl",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Dzień dobry! Proszę usiąść tutaj.",
+        "base": "Hello! Please sit here.",
+        "items": [
+          {
+            "id": "dzień.day",
+            "form": "Dzień"
+          },
+          {
+            "id": "dobry.good"
+          },
+          {
+            "id": "proszę.please",
+            "form": "Proszę"
+          },
+          {
+            "id": "siadać.to-sit-down",
+            "form": "usiąść"
+          },
+          {
+            "id": "tutaj.here"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Dzień dobry",
+            "base": "hello",
+            "note": "Literally “good day”: the polite greeting until evening"
+          },
+          {
+            "text": "Proszę",
+            "base": "please"
+          },
+          {
+            "text": "usiąść",
+            "base": "sit down",
+            "note": "A polite request is proszę + the infinitive"
+          },
+          {
+            "text": "tutaj",
+            "base": "here"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Dziękuję. Poproszę menu.",
+        "base": "Thank you. The menu, please.",
+        "accepted": [
+          "Dziękuję. Czy mogę prosić o menu?",
+          "Dziękuję. Menu poproszę."
+        ],
+        "items": [
+          {
+            "id": "dziękuję.thank-you",
+            "form": "Dziękuję"
+          },
+          {
+            "id": "prosić.to-ask-for",
+            "form": "Poproszę"
+          },
+          {
+            "id": "menu.menu"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Dziękuję",
+            "base": "thank you"
+          },
+          {
+            "text": "Poproszę",
+            "base": "I’ll have, please",
+            "note": "The one-time form of prosić “ask for”: the usual way to order"
+          },
+          {
+            "text": "menu",
+            "base": "the menu"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Proszę bardzo. Co podać?",
+        "base": "Here you are. What can I get you?",
+        "items": [
+          {
+            "id": "proszę.please",
+            "form": "Proszę"
+          },
+          {
+            "id": "co.what",
+            "form": "Co"
+          },
+          {
+            "id": "podawać.to-serve",
+            "form": "podać"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Proszę bardzo",
+            "base": "here you are"
+          },
+          {
+            "text": "Co",
+            "base": "what"
+          },
+          {
+            "text": "podać",
+            "base": "to serve",
+            "note": "Short for “what shall I serve?”"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Poproszę pierogi i żurek.",
+        "base": "Pierogi and żurek, please.",
+        "accepted": [
+          "Poproszę żurek i pierogi.",
+          "Pierogi i żurek poproszę.",
+          "Pierogi i żurek, proszę."
+        ],
+        "items": [
+          {
+            "id": "prosić.to-ask-for",
+            "form": "Poproszę"
+          },
+          {
+            "id": "pierogi.dumplings"
+          },
+          {
+            "id": "żurek.sour-rye-soup"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Poproszę",
+            "base": "I’ll have, please",
+            "note": "The one-time form of prosić “ask for”: the usual way to order"
+          },
+          {
+            "text": "pierogi",
+            "base": "dumplings",
+            "grammar": "grammar.accusative"
+          },
+          {
+            "text": "i",
+            "base": "and"
+          },
+          {
+            "text": "żurek",
+            "base": "sour rye soup"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Żurek jest trochę kwaśny. Może być?",
+        "base": "The żurek is a bit sour. Is that okay?",
+        "items": [
+          {
+            "id": "żurek.sour-rye-soup",
+            "form": "Żurek"
+          },
+          {
+            "id": "trochę.a-little"
+          },
+          {
+            "id": "kwaśny.sour"
+          },
+          {
+            "id": "być.to-be"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Żurek",
+            "base": "the żurek"
+          },
+          {
+            "text": "jest",
+            "base": "is",
+            "grammar": "grammar.byc"
+          },
+          {
+            "text": "trochę",
+            "base": "a bit"
+          },
+          {
+            "text": "kwaśny",
+            "base": "sour",
+            "grammar": "grammar.adjective-agreement"
+          },
+          {
+            "text": "Może być",
+            "base": "is that all right",
+            "note": "Literally “can it be?”"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Tak, może być. Poproszę też wodę.",
+        "base": "Yes, that’s fine. Water too, please.",
+        "accepted": [
+          "Tak, może być. I wodę poproszę.",
+          "Tak, może być. Jeszcze wodę poproszę."
+        ],
+        "items": [
+          {
+            "id": "tak.yes",
+            "form": "Tak"
+          },
+          {
+            "id": "być.to-be"
+          },
+          {
+            "id": "prosić.to-ask-for",
+            "form": "Poproszę"
+          },
+          {
+            "id": "też.too"
+          },
+          {
+            "id": "woda.water",
+            "form": "wodę"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Tak",
+            "base": "yes"
+          },
+          {
+            "text": "może być",
+            "base": "that’s fine"
+          },
+          {
+            "text": "Poproszę",
+            "base": "I’ll have, please",
+            "note": "The one-time form of prosić “ask for”: the usual way to order"
+          },
+          {
+            "text": "też",
+            "base": "too"
+          },
+          {
+            "text": "wodę",
+            "base": "water",
+            "grammar": "grammar.accusative",
+            "note": "woda becomes wodę"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Oczywiście. Smacznego!",
+        "base": "Of course. Enjoy your meal!",
+        "items": [
+          {
+            "id": "oczywiście.of-course",
+            "form": "Oczywiście"
+          },
+          {
+            "id": "smacznego.enjoy-your-meal",
+            "form": "Smacznego"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Oczywiście",
+            "base": "of course"
+          },
+          {
+            "text": "Smacznego",
+            "base": "enjoy your meal",
+            "note": "Said to anyone who is about to eat"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Było bardzo smaczne. Poproszę rachunek.",
+        "base": "That was very tasty. The bill, please.",
+        "accepted": [
+          "To było bardzo smaczne. Poproszę rachunek.",
+          "Było bardzo smaczne. Rachunek poproszę."
+        ],
+        "items": [
+          {
+            "id": "być.to-be",
+            "form": "Było"
+          },
+          {
+            "id": "bardzo.very"
+          },
+          {
+            "id": "smaczny.tasty",
+            "form": "smaczne"
+          },
+          {
+            "id": "prosić.to-ask-for",
+            "form": "Poproszę"
+          },
+          {
+            "id": "rachunek.bill-to-pay"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Było",
+            "base": "it was",
+            "grammar": "grammar.past-tense"
+          },
+          {
+            "text": "bardzo",
+            "base": "very"
+          },
+          {
+            "text": "smaczne",
+            "base": "tasty",
+            "grammar": "grammar.adjective-agreement"
+          },
+          {
+            "text": "Poproszę",
+            "base": "I’ll have, please",
+            "note": "The one-time form of prosić “ask for”: the usual way to order"
+          },
+          {
+            "text": "rachunek",
+            "base": "the bill"
+          }
+        ]
+      }
     ]
-   },
-   {
-    "speaker": "you",
-    "target": "Tylko z mlekiem. Poproszę też ciasteczko.",
-    "base": "Just with milk. A cookie too, please.",
-    "accepted": [
-     "Tylko z mlekiem. Poproszę jeszcze ciasteczko.",
-     "Tylko z mlekiem. I ciasteczko poproszę."
-    ],
-    "items": [
-     {
-      "id": "tylko.only",
-      "form": "Tylko"
-     },
-     {
-      "id": "z.with"
-     },
-     {
-      "id": "mleko.milk",
-      "form": "mlekiem"
-     },
-     {
-      "id": "prosić.to-ask-for",
-      "form": "Poproszę"
-     },
-     {
-      "id": "też.too"
-     },
-     {
-      "id": "ciasteczko.cookie"
-     }
-    ],
-    "breakdown": [
-     {
-      "text": "Tylko",
-      "base": "only"
-     },
-     {
-      "text": "z mlekiem",
-      "base": "with milk"
-     },
-     {
-      "text": "Poproszę",
-      "base": "I’ll have, please",
-      "note": "The one-time form of prosić “ask for”: the usual way to order"
-     },
-     {
-      "text": "też",
-      "base": "too"
-     },
-     {
-      "text": "ciasteczko",
-      "base": "a cookie",
-      "grammar": "grammar.accusative",
-      "note": "A neuter noun doesn’t change here"
-     }
-    ]
-   },
-   {
-    "speaker": "staff",
-    "target": "Karta czy gotówka?",
-    "base": "Card or cash?",
-    "items": [
-     {
-      "id": "karta.card",
-      "form": "Karta"
-     },
-     {
-      "id": "gotówka.cash"
-     }
-    ],
-    "breakdown": [
-     {
-      "text": "Karta",
-      "base": "card"
-     },
-     {
-      "text": "czy",
-      "base": "or"
-     },
-     {
-      "text": "gotówka",
-      "base": "cash"
-     }
-    ]
-   },
-   {
-    "speaker": "you",
-    "target": "Kartą. Dziękuję!",
-    "base": "By card. Thank you!",
-    "accepted": [
-     "Kartą, dziękuję!",
-     "Kartą, proszę. Dziękuję!"
-    ],
-    "items": [
-     {
-      "id": "karta.card",
-      "form": "Kartą"
-     },
-     {
-      "id": "dziękuję.thank-you",
-      "form": "Dziękuję"
-     }
-    ],
-    "breakdown": [
-     {
-      "text": "Kartą",
-      "base": "by card",
-      "note": "karta becomes kartą: “with a card”"
-     },
-     {
-      "text": "Dziękuję",
-      "base": "thank you"
-     }
-    ]
-   }
-  ]
- },
- {
-  "id": "train",
-  "name": "On the train",
-  "target": "W pociągu",
-  "icon": "train",
-  "lines": [
-   {
-    "speaker": "staff",
-    "target": "Dzień dobry. Poproszę bilet do kontroli.",
-    "base": "Hello. Your ticket, please.",
-    "items": [
-     {
-      "id": "dzień.day",
-      "form": "Dzień"
-     },
-     {
-      "id": "dobry.good"
-     },
-     {
-      "id": "prosić.to-ask-for",
-      "form": "Poproszę"
-     },
-     {
-      "id": "bilet.ticket"
-     }
-    ],
-    "breakdown": [
-     {
-      "text": "Dzień dobry",
-      "base": "hello",
-      "note": "Literally “good day”: the polite greeting until evening"
-     },
-     {
-      "text": "Poproszę",
-      "base": "may I have",
-      "note": "The one-time form of prosić “ask for”: the usual way to order"
-     },
-     {
-      "text": "bilet",
-      "base": "ticket"
-     },
-     {
-      "text": "do kontroli",
-      "base": "for checking",
-      "note": "What a conductor says"
-     }
-    ]
-   },
-   {
-    "speaker": "you",
-    "target": "Proszę, oto mój bilet.",
-    "base": "Here you are, here’s my ticket.",
-    "accepted": [
-     "Proszę, to mój bilet.",
-     "Oto mój bilet, proszę.",
-     "Proszę bardzo, oto mój bilet."
-    ],
-    "items": [
-     {
-      "id": "proszę.please",
-      "form": "Proszę"
-     },
-     {
-      "id": "oto.here-is"
-     },
-     {
-      "id": "mój.my"
-     },
-     {
-      "id": "bilet.ticket"
-     }
-    ],
-    "breakdown": [
-     {
-      "text": "Proszę",
-      "base": "here you are"
-     },
-     {
-      "text": "oto",
-      "base": "here is"
-     },
-     {
-      "text": "mój",
-      "base": "my",
-      "grammar": "grammar.possessive"
-     },
-     {
-      "text": "bilet",
-      "base": "ticket"
-     }
-    ]
-   },
-   {
-    "speaker": "staff",
-    "target": "Miejsce przy oknie jest tam.",
-    "base": "The window seat is over there.",
-    "items": [
-     {
-      "id": "miejsce.place",
-      "form": "Miejsce"
-     },
-     {
-      "id": "okno.window",
-      "form": "oknie"
-     },
-     {
-      "id": "być.to-be",
-      "form": "jest"
-     },
-     {
-      "id": "tam.there"
-     }
-    ],
-    "breakdown": [
-     {
-      "text": "Miejsce",
-      "base": "seat"
-     },
-     {
-      "text": "przy oknie",
-      "base": "by the window",
-      "grammar": "grammar.locative",
-      "note": "okno becomes oknie after przy"
-     },
-     {
-      "text": "jest",
-      "base": "is",
-      "grammar": "grammar.byc"
-     },
-     {
-      "text": "tam",
-      "base": "over there"
-     }
-    ]
-   },
-   {
-    "speaker": "you",
-    "target": "Przepraszam, gdzie jest toaleta?",
-    "base": "Excuse me, where is the toilet?",
-    "accepted": [
-     "Gdzie jest toaleta?",
-     "Przepraszam, gdzie jest łazienka?",
-     "Przepraszam, gdzie toaleta?"
-    ],
-    "items": [
-     {
-      "id": "przepraszam.sorry",
-      "form": "Przepraszam"
-     },
-     {
-      "id": "gdzie.where"
-     },
-     {
-      "id": "toaleta.toilet"
-     }
-    ],
-    "breakdown": [
-     {
-      "text": "Przepraszam",
-      "base": "excuse me"
-     },
-     {
-      "text": "gdzie",
-      "base": "where"
-     },
-     {
-      "text": "jest",
-      "base": "is",
-      "grammar": "grammar.byc"
-     },
-     {
-      "text": "toaleta",
-      "base": "the toilet"
-     }
-    ]
-   },
-   {
-    "speaker": "staff",
-    "target": "Toaleta jest z tyłu.",
-    "base": "The toilet is at the back.",
-    "items": [
-     {
-      "id": "toaleta.toilet",
-      "form": "Toaleta"
-     },
-     {
-      "id": "tył.rear",
-      "form": "tyłu"
-     }
-    ],
-    "breakdown": [
-     {
-      "text": "Toaleta",
-      "base": "the toilet"
-     },
-     {
-      "text": "jest",
-      "base": "is",
-      "grammar": "grammar.byc"
-     },
-     {
-      "text": "z tyłu",
-      "base": "at the back",
-      "note": "tył “back” becomes tyłu after z"
-     }
-    ]
-   },
-   {
-    "speaker": "you",
-    "target": "O której godzinie będziemy w Krakowie?",
-    "base": "What time do we get to Kraków?",
-    "accepted": [
-     "O której będziemy w Krakowie?",
-     "O której godzinie jesteśmy w Krakowie?",
-     "O której jesteśmy w Krakowie?"
-    ],
-    "items": [
-     {
-      "id": "który.which",
-      "form": "której"
-     },
-     {
-      "id": "godzina.hour",
-      "form": "godzinie"
-     },
-     {
-      "id": "być.to-be",
-      "form": "będziemy"
-     }
-    ],
-    "breakdown": [
-     {
-      "text": "O której godzinie",
-      "base": "at what time",
-      "grammar": "grammar.locative",
-      "note": "Literally “at which hour”"
-     },
-     {
-      "text": "będziemy",
-      "base": "will we be",
-      "grammar": "grammar.future"
-     },
-     {
-      "text": "w Krakowie",
-      "base": "in Kraków",
-      "grammar": "grammar.locative",
-      "note": "Kraków becomes Krakowie"
-     }
-    ]
-   },
-   {
-    "speaker": "staff",
-    "target": "Będziemy o trzeciej.",
-    "base": "We’ll be there at three o’clock.",
-    "items": [
-     {
-      "id": "być.to-be",
-      "form": "Będziemy"
-     },
-     {
-      "id": "trzeci.third",
-      "form": "trzeciej"
-     }
-    ],
-    "breakdown": [
-     {
-      "text": "Będziemy",
-      "base": "we’ll be",
-      "grammar": "grammar.future"
-     },
-     {
-      "text": "o trzeciej",
-      "base": "at three",
-      "grammar": "grammar.locative",
-      "note": "Hours are counted like “third”: o trzeciej is “at the third (hour)”"
-     }
-    ]
-   },
-   {
-    "speaker": "you",
-    "target": "Dziękuję. Miłego dnia!",
-    "base": "Thank you. Have a nice day.",
-    "accepted": [
-     "Dziękuję, miłego dnia!",
-     "Dziękuję bardzo. Miłego dnia!"
-    ],
-    "items": [
-     {
-      "id": "dziękuję.thank-you",
-      "form": "Dziękuję"
-     },
-     {
-      "id": "miły.pleasant",
-      "form": "Miłego"
-     },
-     {
-      "id": "dzień.day",
-      "form": "dnia"
-     }
-    ],
-    "breakdown": [
-     {
-      "text": "Dziękuję",
-      "base": "thank you"
-     },
-     {
-      "text": "Miłego",
-      "base": "nice",
-      "grammar": "grammar.adjective-agreement",
-      "note": "Genitive, as in any wish: “(I wish you) a nice…”"
-     },
-     {
-      "text": "dnia",
-      "base": "day",
-      "note": "dzień becomes dnia"
-     }
-    ]
-   }
-  ]
- },
- {
-  "id": "market",
-  "name": "At the market",
-  "target": "Na targu",
-  "icon": "apple",
-  "lines": [
-   {
-    "speaker": "staff",
-    "target": "Dzień dobry! Jabłka są dzisiaj bardzo słodkie.",
-    "base": "Hello! The apples are very sweet today.",
-    "items": [
-     {
-      "id": "dzień.day",
-      "form": "Dzień"
-     },
-     {
-      "id": "dobry.good"
-     },
-     {
-      "id": "jabłko.apple",
-      "form": "Jabłka"
-     },
-     {
-      "id": "dzisiaj.today"
-     },
-     {
-      "id": "bardzo.very"
-     },
-     {
-      "id": "słodki.sweet",
-      "form": "słodkie"
-     }
-    ],
-    "breakdown": [
-     {
-      "text": "Dzień dobry",
-      "base": "hello",
-      "note": "Literally “good day”: the polite greeting until evening"
-     },
-     {
-      "text": "Jabłka",
-      "base": "the apples",
-      "grammar": "grammar.nominative-plural"
-     },
-     {
-      "text": "są",
-      "base": "are",
-      "grammar": "grammar.byc"
-     },
-     {
-      "text": "dzisiaj",
-      "base": "today"
-     },
-     {
-      "text": "bardzo",
-      "base": "very"
-     },
-     {
-      "text": "słodkie",
-      "base": "sweet",
-      "grammar": "grammar.adjective-agreement"
-     }
-    ]
-   },
-   {
-    "speaker": "you",
-    "target": "Ile kosztują te jabłka?",
-    "base": "How much are these apples?",
-    "accepted": [
-     "Po ile są te jabłka?",
-     "Ile te jabłka kosztują?"
-    ],
-    "items": [
-     {
-      "id": "ile.how-much",
-      "form": "Ile"
-     },
-     {
-      "id": "kosztować.to-cost",
-      "form": "kosztują"
-     },
-     {
-      "id": "ten.this",
-      "form": "te"
-     },
-     {
-      "id": "jabłko.apple",
-      "form": "jabłka"
-     }
-    ],
-    "breakdown": [
-     {
-      "text": "Ile",
-      "base": "how much"
-     },
-     {
-      "text": "kosztują",
-      "base": "do they cost"
-     },
-     {
-      "text": "te",
-      "base": "these",
-      "grammar": "grammar.demonstrative"
-     },
-     {
-      "text": "jabłka",
-      "base": "apples",
-      "grammar": "grammar.nominative-plural",
-      "note": "One jabłko, several jabłka"
-     }
-    ]
-   },
-   {
-    "speaker": "staff",
-    "target": "Pięć złotych za kilogram.",
-    "base": "Five złoty a kilo.",
-    "items": [
-     {
-      "id": "pięć.five",
-      "form": "Pięć"
-     },
-     {
-      "id": "złoty.zloty",
-      "form": "złotych"
-     },
-     {
-      "id": "kilogram.kilogram"
-     }
-    ],
-    "breakdown": [
-     {
-      "text": "Pięć",
-      "base": "five"
-     },
-     {
-      "text": "złotych",
-      "base": "złoty",
-      "grammar": "grammar.genitive-plural"
-     },
-     {
-      "text": "za",
-      "base": "for, per"
-     },
-     {
-      "text": "kilogram",
-      "base": "a kilogram"
-     }
-    ]
-   },
-   {
-    "speaker": "you",
-    "target": "Są trochę za drogie. Może być taniej?",
-    "base": "They’re a bit too expensive. Could they be cheaper?",
-    "accepted": [
-     "Trochę drogie. Może być taniej?",
-     "Trochę drogo. Może być taniej?",
-     "Są trochę drogie. Może być taniej?"
-    ],
-    "items": [
-     {
-      "id": "trochę.a-little"
-     },
-     {
-      "id": "drogi.expensive",
-      "form": "drogie"
-     },
-     {
-      "id": "móc.can",
-      "form": "Może"
-     },
-     {
-      "id": "być.to-be"
-     },
-     {
-      "id": "tani.cheap",
-      "form": "taniej"
-     }
-    ],
-    "breakdown": [
-     {
-      "text": "Są",
-      "base": "they are",
-      "grammar": "grammar.byc"
-     },
-     {
-      "text": "trochę",
-      "base": "a bit"
-     },
-     {
-      "text": "za drogie",
-      "base": "too expensive",
-      "grammar": "grammar.adjective-agreement",
-      "note": "za before an adjective means “too”"
-     },
-     {
-      "text": "Może być",
-      "base": "can it be"
-     },
-     {
-      "text": "taniej",
-      "base": "cheaper",
-      "note": "From tani “cheap”"
-     }
-    ]
-   },
-   {
-    "speaker": "staff",
-    "target": "Dobrze. Dwa kilo za osiem złotych.",
-    "base": "All right. Two kilos for eight złoty.",
-    "items": [
-     {
-      "id": "dobrze.well",
-      "form": "Dobrze"
-     },
-     {
-      "id": "dwa.two",
-      "form": "Dwa"
-     },
-     {
-      "id": "kilogram.kilogram",
-      "form": "kilo"
-     },
-     {
-      "id": "osiem.eight"
-     },
-     {
-      "id": "złoty.zloty",
-      "form": "złotych"
-     }
-    ],
-    "breakdown": [
-     {
-      "text": "Dobrze",
-      "base": "all right"
-     },
-     {
-      "text": "Dwa kilo",
-      "base": "two kilos",
-      "note": "kilo is short for kilogram and never changes"
-     },
-     {
-      "text": "za",
-      "base": "for"
-     },
-     {
-      "text": "osiem",
-      "base": "eight"
-     },
-     {
-      "text": "złotych",
-      "base": "złoty",
-      "grammar": "grammar.genitive-plural"
-     }
-    ]
-   },
-   {
-    "speaker": "you",
-    "target": "I jeszcze jednego banana, proszę.",
-    "base": "And one banana too, please.",
-    "accepted": [
-     "Poproszę jeszcze jednego banana.",
-     "I jeszcze banana, proszę.",
-     "Poproszę też jednego banana.",
-     "I jeszcze jeden banan, proszę.",
-     "Poproszę jeszcze jeden banan."
-    ],
-    "items": [
-     {
-      "id": "jeszcze.still"
-     },
-     {
-      "id": "jeden.one",
-      "form": "jednego"
-     },
-     {
-      "id": "banan.banana",
-      "form": "banana"
-     },
-     {
-      "id": "proszę.please"
-     }
-    ],
-    "breakdown": [
-     {
-      "text": "I",
-      "base": "and"
-     },
-     {
-      "text": "jeszcze",
-      "base": "also, one more"
-     },
-     {
-      "text": "jednego",
-      "base": "one",
-      "note": "In everyday speech, fruit takes these endings"
-     },
-     {
-      "text": "banana",
-      "base": "banana",
-      "grammar": "grammar.accusative"
-     },
-     {
-      "text": "proszę",
-      "base": "please",
-      "note": "Also “here you are”"
-     }
-    ]
-   },
-   {
-    "speaker": "staff",
-    "target": "Proszę bardzo. Razem dziesięć złotych.",
-    "base": "Here you are. Ten złoty altogether.",
-    "items": [
-     {
-      "id": "proszę.please",
-      "form": "Proszę"
-     },
-     {
-      "id": "razem.together",
-      "form": "Razem"
-     },
-     {
-      "id": "dziesięć.ten"
-     },
-     {
-      "id": "złoty.zloty",
-      "form": "złotych"
-     }
-    ],
-    "breakdown": [
-     {
-      "text": "Proszę bardzo",
-      "base": "here you are"
-     },
-     {
-      "text": "Razem",
-      "base": "altogether"
-     },
-     {
-      "text": "dziesięć",
-      "base": "ten"
-     },
-     {
-      "text": "złotych",
-      "base": "złoty",
-      "grammar": "grammar.genitive-plural"
-     }
-    ]
-   },
-   {
-    "speaker": "you",
-    "target": "Proszę, tu są pieniądze. Dziękuję!",
-    "base": "Here’s the money. Thank you!",
-    "accepted": [
-     "Tu są pieniądze. Dziękuję!",
-     "Proszę, tu są pieniądze. Dziękuję bardzo!"
-    ],
-    "items": [
-     {
-      "id": "proszę.please",
-      "form": "Proszę"
-     },
-     {
-      "id": "pieniądze.money"
-     },
-     {
-      "id": "dziękuję.thank-you",
-      "form": "Dziękuję"
-     }
-    ],
-    "breakdown": [
-     {
-      "text": "Proszę",
-      "base": "here you are"
-     },
-     {
-      "text": "tu są",
-      "base": "here is",
-      "grammar": "grammar.byc",
-      "note": "są “are”, as pieniądze is plural"
-     },
-     {
-      "text": "pieniądze",
-      "base": "the money",
-      "grammar": "grammar.nominative-plural",
-      "note": "Always plural in Polish"
-     },
-     {
-      "text": "Dziękuję",
-      "base": "thank you"
-     }
-    ]
-   }
-  ]
- },
- {
-  "id": "bus-stop",
-  "name": "At the bus stop",
-  "target": "Na przystanku",
-  "icon": "bus",
-  "lines": [
-   {
-    "speaker": "staff",
-    "target": "Dzień dobry. Dokąd jedziemy?",
-    "base": "Hello. Where are you going?",
-    "items": [
-     {
-      "id": "dzień.day",
-      "form": "Dzień"
-     },
-     {
-      "id": "dobry.good"
-     },
-     {
-      "id": "dokąd.where-to",
-      "form": "Dokąd"
-     },
-     {
-      "id": "jechać.to-drive",
-      "form": "jedziemy"
-     }
-    ],
-    "breakdown": [
-     {
-      "text": "Dzień dobry",
-      "base": "hello",
-      "note": "Literally “good day”: the polite greeting until evening"
-     },
-     {
-      "text": "Dokąd",
-      "base": "where to"
-     },
-     {
-      "text": "jedziemy",
-      "base": "are we going",
-      "grammar": "grammar.present-ic-yc-ec",
-      "note": "A friendly “we” that means you"
-     }
-    ]
-   },
-   {
-    "speaker": "you",
-    "target": "Jadę do parku. Czy ten autobus tam jedzie?",
-    "base": "I’m going to the park. Does this bus go there?",
-    "accepted": [
-     "Jadę do parku. Ten autobus tam jedzie?",
-     "Jadę do parku. Czy tam jedzie ten autobus?"
-    ],
-    "items": [
-     {
-      "id": "jechać.to-drive",
-      "form": "Jadę"
-     },
-     {
-      "id": "park.park",
-      "form": "parku"
-     },
-     {
-      "id": "ten.this"
-     },
-     {
-      "id": "autobus.bus"
-     },
-     {
-      "id": "tam.there"
-     }
-    ],
-    "breakdown": [
-     {
-      "text": "Jadę",
-      "base": "I’m going",
-      "grammar": "grammar.present-ic-yc-ec"
-     },
-     {
-      "text": "do parku",
-      "base": "to the park",
-      "note": "park becomes parku after do"
-     },
-     {
-      "text": "Czy",
-      "base": "(makes a yes or no question)"
-     },
-     {
-      "text": "ten",
-      "base": "this",
-      "grammar": "grammar.demonstrative"
-     },
-     {
-      "text": "autobus",
-      "base": "bus"
-     },
-     {
-      "text": "tam",
-      "base": "there"
-     },
-     {
-      "text": "jedzie",
-      "base": "goes",
-      "grammar": "grammar.present-ic-yc-ec"
-     }
-    ]
-   },
-   {
-    "speaker": "staff",
-    "target": "Nie, proszę wsiąść do tamtego autobusu.",
-    "base": "No, get on that bus over there.",
-    "items": [
-     {
-      "id": "nie.no",
-      "form": "Nie"
-     },
-     {
-      "id": "proszę.please"
-     },
-     {
-      "id": "wsiadać.to-get-in",
-      "form": "wsiąść"
-     },
-     {
-      "id": "autobus.bus",
-      "form": "autobusu"
-     }
-    ],
-    "breakdown": [
-     {
-      "text": "Nie",
-      "base": "no"
-     },
-     {
-      "text": "proszę",
-      "base": "please"
-     },
-     {
-      "text": "wsiąść",
-      "base": "get on",
-      "note": "The one-time form of wsiadać"
-     },
-     {
-      "text": "do tamtego",
-      "base": "into that one over there",
-      "grammar": "grammar.demonstrative"
-     },
-     {
-      "text": "autobusu",
-      "base": "bus",
-      "note": "autobus becomes autobusu after do"
-     }
-    ]
-   },
-   {
-    "speaker": "you",
-    "target": "A kiedy przyjedzie ten autobus?",
-    "base": "And when does that bus come?",
-    "accepted": [
-     "Kiedy przyjedzie ten autobus?",
-     "A kiedy ten autobus przyjedzie?",
-     "Kiedy ten autobus przyjedzie?"
-    ],
-    "items": [
-     {
-      "id": "kiedy.when"
-     },
-     {
-      "id": "przyjeżdżać.to-arrive",
-      "form": "przyjedzie"
-     },
-     {
-      "id": "ten.this"
-     },
-     {
-      "id": "autobus.bus"
-     }
-    ],
-    "breakdown": [
-     {
-      "text": "A",
-      "base": "and"
-     },
-     {
-      "text": "kiedy",
-      "base": "when"
-     },
-     {
-      "text": "przyjedzie",
-      "base": "will arrive",
-      "note": "The one-time form of przyjeżdżać, used for the future"
-     },
-     {
-      "text": "ten",
-      "base": "that",
-      "grammar": "grammar.demonstrative"
-     },
-     {
-      "text": "autobus",
-      "base": "bus"
-     }
-    ]
-   },
-   {
-    "speaker": "staff",
-    "target": "Przyjedzie za pięć minut.",
-    "base": "It’ll be here in five minutes.",
-    "items": [
-     {
-      "id": "przyjeżdżać.to-arrive",
-      "form": "Przyjedzie"
-     },
-     {
-      "id": "pięć.five"
-     },
-     {
-      "id": "minuta.minute",
-      "form": "minut"
-     }
-    ],
-    "breakdown": [
-     {
-      "text": "Przyjedzie",
-      "base": "it will arrive"
-     },
-     {
-      "text": "za",
-      "base": "in (time from now)"
-     },
-     {
-      "text": "pięć",
-      "base": "five"
-     },
-     {
-      "text": "minut",
-      "base": "minutes",
-      "grammar": "grammar.genitive-plural"
-     }
-    ]
-   },
-   {
-    "speaker": "you",
-    "target": "Jak długo jedzie się do parku?",
-    "base": "How long does it take to get to the park?",
-    "accepted": [
-     "Jak długo się jedzie do parku?",
-     "Ile się jedzie do parku?",
-     "Ile jedzie się do parku?"
-    ],
-    "items": [
-     {
-      "id": "jak.how",
-      "form": "Jak"
-     },
-     {
-      "id": "długo.long"
-     },
-     {
-      "id": "jechać.to-drive",
-      "form": "jedzie"
-     },
-     {
-      "id": "park.park",
-      "form": "parku"
-     }
-    ],
-    "breakdown": [
-     {
-      "text": "Jak długo",
-      "base": "how long"
-     },
-     {
-      "text": "jedzie się",
-      "base": "does one ride",
-      "grammar": "grammar.reflexive",
-      "note": "się here means “one”, anybody"
-     },
-     {
-      "text": "do parku",
-      "base": "to the park"
-     }
-    ]
-   },
-   {
-    "speaker": "staff",
-    "target": "Około dwudziestu minut.",
-    "base": "About twenty minutes.",
-    "items": [
-     {
-      "id": "około.around",
-      "form": "Około"
-     },
-     {
-      "id": "dwadzieścia.twenty",
-      "form": "dwudziestu"
-     },
-     {
-      "id": "minuta.minute",
-      "form": "minut"
-     }
-    ],
-    "breakdown": [
-     {
-      "text": "Około",
-      "base": "about"
-     },
-     {
-      "text": "dwudziestu",
-      "base": "twenty",
-      "note": "dwadzieścia becomes dwudziestu after około"
-     },
-     {
-      "text": "minut",
-      "base": "minutes",
-      "grammar": "grammar.genitive-plural"
-     }
-    ]
-   },
-   {
-    "speaker": "you",
-    "target": "Dobrze, rozumiem. Dziękuję!",
-    "base": "Okay, I understand. Thank you!",
-    "accepted": [
-     "Rozumiem. Dziękuję!",
-     "Dobrze, dziękuję!"
-    ],
-    "items": [
-     {
-      "id": "dobrze.well",
-      "form": "Dobrze"
-     },
-     {
-      "id": "rozumieć.to-understand",
-      "form": "rozumiem"
-     },
-     {
-      "id": "dziękuję.thank-you",
-      "form": "Dziękuję"
-     }
-    ],
-    "breakdown": [
-     {
-      "text": "Dobrze",
-      "base": "okay"
-     },
-     {
-      "text": "rozumiem",
-      "base": "I understand"
-     },
-     {
-      "text": "Dziękuję",
-      "base": "thank you"
-     }
-    ]
-   }
-  ]
- },
- {
-  "id": "restaurant",
-  "name": "At the restaurant",
-  "target": "W restauracji",
-  "icon": "bowl",
-  "lines": [
-   {
-    "speaker": "staff",
-    "target": "Dzień dobry! Proszę usiąść tutaj.",
-    "base": "Hello! Please sit here.",
-    "items": [
-     {
-      "id": "dzień.day",
-      "form": "Dzień"
-     },
-     {
-      "id": "dobry.good"
-     },
-     {
-      "id": "proszę.please",
-      "form": "Proszę"
-     },
-     {
-      "id": "siadać.to-sit-down",
-      "form": "usiąść"
-     },
-     {
-      "id": "tutaj.here"
-     }
-    ],
-    "breakdown": [
-     {
-      "text": "Dzień dobry",
-      "base": "hello",
-      "note": "Literally “good day”: the polite greeting until evening"
-     },
-     {
-      "text": "Proszę",
-      "base": "please"
-     },
-     {
-      "text": "usiąść",
-      "base": "sit down",
-      "note": "A polite request is proszę + the infinitive"
-     },
-     {
-      "text": "tutaj",
-      "base": "here"
-     }
-    ]
-   },
-   {
-    "speaker": "you",
-    "target": "Dziękuję. Poproszę menu.",
-    "base": "Thank you. The menu, please.",
-    "accepted": [
-     "Dziękuję. Czy mogę prosić o menu?",
-     "Dziękuję. Menu poproszę."
-    ],
-    "items": [
-     {
-      "id": "dziękuję.thank-you",
-      "form": "Dziękuję"
-     },
-     {
-      "id": "prosić.to-ask-for",
-      "form": "Poproszę"
-     },
-     {
-      "id": "menu.menu"
-     }
-    ],
-    "breakdown": [
-     {
-      "text": "Dziękuję",
-      "base": "thank you"
-     },
-     {
-      "text": "Poproszę",
-      "base": "I’ll have, please",
-      "note": "The one-time form of prosić “ask for”: the usual way to order"
-     },
-     {
-      "text": "menu",
-      "base": "the menu"
-     }
-    ]
-   },
-   {
-    "speaker": "staff",
-    "target": "Proszę bardzo. Co podać?",
-    "base": "Here you are. What can I get you?",
-    "items": [
-     {
-      "id": "proszę.please",
-      "form": "Proszę"
-     },
-     {
-      "id": "co.what",
-      "form": "Co"
-     },
-     {
-      "id": "podawać.to-serve",
-      "form": "podać"
-     }
-    ],
-    "breakdown": [
-     {
-      "text": "Proszę bardzo",
-      "base": "here you are"
-     },
-     {
-      "text": "Co",
-      "base": "what"
-     },
-     {
-      "text": "podać",
-      "base": "to serve",
-      "note": "Short for “what shall I serve?”"
-     }
-    ]
-   },
-   {
-    "speaker": "you",
-    "target": "Poproszę pierogi i żurek.",
-    "base": "Pierogi and żurek, please.",
-    "accepted": [
-     "Poproszę żurek i pierogi.",
-     "Pierogi i żurek poproszę.",
-     "Pierogi i żurek, proszę."
-    ],
-    "items": [
-     {
-      "id": "prosić.to-ask-for",
-      "form": "Poproszę"
-     },
-     {
-      "id": "pierogi.dumplings"
-     },
-     {
-      "id": "żurek.sour-rye-soup"
-     }
-    ],
-    "breakdown": [
-     {
-      "text": "Poproszę",
-      "base": "I’ll have, please",
-      "note": "The one-time form of prosić “ask for”: the usual way to order"
-     },
-     {
-      "text": "pierogi",
-      "base": "dumplings",
-      "grammar": "grammar.accusative"
-     },
-     {
-      "text": "i",
-      "base": "and"
-     },
-     {
-      "text": "żurek",
-      "base": "sour rye soup"
-     }
-    ]
-   },
-   {
-    "speaker": "staff",
-    "target": "Żurek jest trochę kwaśny. Może być?",
-    "base": "The żurek is a bit sour. Is that okay?",
-    "items": [
-     {
-      "id": "żurek.sour-rye-soup",
-      "form": "Żurek"
-     },
-     {
-      "id": "trochę.a-little"
-     },
-     {
-      "id": "kwaśny.sour"
-     },
-     {
-      "id": "być.to-be"
-     }
-    ],
-    "breakdown": [
-     {
-      "text": "Żurek",
-      "base": "the żurek"
-     },
-     {
-      "text": "jest",
-      "base": "is",
-      "grammar": "grammar.byc"
-     },
-     {
-      "text": "trochę",
-      "base": "a bit"
-     },
-     {
-      "text": "kwaśny",
-      "base": "sour",
-      "grammar": "grammar.adjective-agreement"
-     },
-     {
-      "text": "Może być",
-      "base": "is that all right",
-      "note": "Literally “can it be?”"
-     }
-    ]
-   },
-   {
-    "speaker": "you",
-    "target": "Tak, może być. Poproszę też wodę.",
-    "base": "Yes, that’s fine. Water too, please.",
-    "accepted": [
-     "Tak, może być. I wodę poproszę.",
-     "Tak, może być. Jeszcze wodę poproszę."
-    ],
-    "items": [
-     {
-      "id": "tak.yes",
-      "form": "Tak"
-     },
-     {
-      "id": "być.to-be"
-     },
-     {
-      "id": "prosić.to-ask-for",
-      "form": "Poproszę"
-     },
-     {
-      "id": "też.too"
-     },
-     {
-      "id": "woda.water",
-      "form": "wodę"
-     }
-    ],
-    "breakdown": [
-     {
-      "text": "Tak",
-      "base": "yes"
-     },
-     {
-      "text": "może być",
-      "base": "that’s fine"
-     },
-     {
-      "text": "Poproszę",
-      "base": "I’ll have, please",
-      "note": "The one-time form of prosić “ask for”: the usual way to order"
-     },
-     {
-      "text": "też",
-      "base": "too"
-     },
-     {
-      "text": "wodę",
-      "base": "water",
-      "grammar": "grammar.accusative",
-      "note": "woda becomes wodę"
-     }
-    ]
-   },
-   {
-    "speaker": "staff",
-    "target": "Oczywiście. Smacznego!",
-    "base": "Of course. Enjoy your meal!",
-    "items": [
-     {
-      "id": "oczywiście.of-course",
-      "form": "Oczywiście"
-     },
-     {
-      "id": "smacznego.enjoy-your-meal",
-      "form": "Smacznego"
-     }
-    ],
-    "breakdown": [
-     {
-      "text": "Oczywiście",
-      "base": "of course"
-     },
-     {
-      "text": "Smacznego",
-      "base": "enjoy your meal",
-      "note": "Said to anyone who is about to eat"
-     }
-    ]
-   },
-   {
-    "speaker": "you",
-    "target": "Było bardzo smaczne. Poproszę rachunek.",
-    "base": "That was very tasty. The bill, please.",
-    "accepted": [
-     "To było bardzo smaczne. Poproszę rachunek.",
-     "Było bardzo smaczne. Rachunek poproszę."
-    ],
-    "items": [
-     {
-      "id": "być.to-be",
-      "form": "Było"
-     },
-     {
-      "id": "bardzo.very"
-     },
-     {
-      "id": "smaczny.tasty",
-      "form": "smaczne"
-     },
-     {
-      "id": "prosić.to-ask-for",
-      "form": "Poproszę"
-     },
-     {
-      "id": "rachunek.bill-to-pay"
-     }
-    ],
-    "breakdown": [
-     {
-      "text": "Było",
-      "base": "it was",
-      "grammar": "grammar.past-tense"
-     },
-     {
-      "text": "bardzo",
-      "base": "very"
-     },
-     {
-      "text": "smaczne",
-      "base": "tasty",
-      "grammar": "grammar.adjective-agreement"
-     },
-     {
-      "text": "Poproszę",
-      "base": "I’ll have, please",
-      "note": "The one-time form of prosić “ask for”: the usual way to order"
-     },
-     {
-      "text": "rachunek",
-      "base": "the bill"
-     }
-    ]
-   }
-  ]
- }
+  }
 ]

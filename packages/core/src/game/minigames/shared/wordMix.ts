@@ -73,10 +73,10 @@ export function wordMix(
  * soonest card, the sooner due the lower its chance now. Ties by item id.
  */
 export function recallOrder(groups: WordbookGroups["groups"]): string[] {
-  const due = groups.due.toSorted(
+  const due = [...groups.due].sort(
     (a, b) => recallOf(a) - recallOf(b) || a.itemId.localeCompare(b.itemId),
   );
-  const rest = [...groups.learning, ...groups.new, ...groups.solid].toSorted(
+  const rest = [...groups.learning, ...groups.new, ...groups.solid].sort(
     (a, b) =>
       a.nextDue.getTime() - b.nextDue.getTime() ||
       a.itemId.localeCompare(b.itemId),

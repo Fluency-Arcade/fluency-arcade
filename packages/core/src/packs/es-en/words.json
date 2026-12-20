@@ -294,7 +294,7 @@
     "target": "el camino",
     "base": ["road (a path, a way)", "path", "way", "route"],
     "tier": 1,
-    "topics": ["travel","town"]
+    "topics": ["travel", "town"]
   },
   {
     "id": "la-ayuda.help",
@@ -438,7 +438,7 @@
     "target": "el doctor",
     "base": ["doctor", "Dr", "Dr.", "physician"],
     "tier": 1,
-    "topics": ["body","work"]
+    "topics": ["body", "work"]
   },
   {
     "id": "el-coche.car",
@@ -679,7 +679,7 @@
     "base": ["hospital"],
     "tier": 1,
     "everyday": true,
-    "topics": ["body","town"]
+    "topics": ["body", "town"]
   },
   {
     "id": "el-fuego.fire",
@@ -941,7 +941,7 @@
     "base": ["shop", "store", "tent"],
     "tier": 1,
     "everyday": true,
-    "topics": ["town","shopping"]
+    "topics": ["town", "shopping"]
   },
   {
     "id": "el-mes.month",
@@ -3137,7 +3137,7 @@
       "colleague"
     ],
     "tier": 2,
-    "topics": ["people","work"]
+    "topics": ["people", "work"]
   },
   {
     "id": "el-banco.bank",
@@ -3146,7 +3146,7 @@
     "base": ["bank", "bench"],
     "tier": 2,
     "everyday": true,
-    "topics": ["town","shopping"]
+    "topics": ["town", "shopping"]
   },
   {
     "id": "el-norte.north",
@@ -3385,7 +3385,7 @@
     "target": "el cine",
     "base": ["cinema", "movies", "movie theater", "movie theatre"],
     "tier": 2,
-    "topics": ["town","free-time"]
+    "topics": ["town", "free-time"]
   },
   {
     "id": "el-soldado.soldier",
@@ -3410,7 +3410,7 @@
     "base": ["restaurant"],
     "tier": 2,
     "everyday": true,
-    "topics": ["food","town"]
+    "topics": ["food", "town"]
   },
   {
     "id": "la-leche.milk",
@@ -3551,7 +3551,7 @@
     "target": "la playa",
     "base": ["beach"],
     "tier": 2,
-    "topics": ["nature","free-time"]
+    "topics": ["nature", "free-time"]
   },
   {
     "id": "el-cuchillo.knife",
@@ -3669,7 +3669,7 @@
     "base": ["market", "marketplace"],
     "tier": 2,
     "everyday": true,
-    "topics": ["town","shopping"]
+    "topics": ["town", "shopping"]
   },
   {
     "id": "el-cerdo.pig",
@@ -3874,7 +3874,7 @@
     "target": "las vacaciones",
     "base": ["holiday", "holidays", "vacation", "vacations"],
     "tier": 2,
-    "topics": ["travel","free-time"]
+    "topics": ["travel", "free-time"]
   },
   {
     "id": "el-camión.truck",
@@ -3945,7 +3945,7 @@
     "target": "la carretera",
     "base": ["road (a highway)", "highway", "main road"],
     "tier": 2,
-    "topics": ["travel","town"]
+    "topics": ["travel", "town"]
   },
   {
     "id": "el-periódico.newspaper",
@@ -4168,7 +4168,7 @@
     "targetAlt": ["la alberca", "la pileta"],
     "base": ["swimming pool", "pool"],
     "tier": 2,
-    "topics": ["town","free-time"]
+    "topics": ["town", "free-time"]
   },
   {
     "id": "el-oso.bear",
@@ -5309,7 +5309,7 @@
     "target": "el cliente",
     "base": ["customer", "client"],
     "tier": 2,
-    "topics": ["work","shopping"]
+    "topics": ["work", "shopping"]
   },
   {
     "id": "el-éxito.success",
@@ -5420,7 +5420,7 @@
     "target": "el teatro",
     "base": ["theatre", "theater", "drama"],
     "tier": 2,
-    "topics": ["town","free-time"]
+    "topics": ["town", "free-time"]
   },
   {
     "id": "el-agujero.hole",
@@ -6346,7 +6346,7 @@
     "target": "el gimnasio",
     "base": ["gym", "gymnasium"],
     "tier": 3,
-    "topics": ["town","free-time"]
+    "topics": ["town", "free-time"]
   },
   {
     "id": "el-garaje.garage",
@@ -7625,7 +7625,7 @@
     "target": "el dentista",
     "base": ["dentist"],
     "tier": 3,
-    "topics": ["body","work"]
+    "topics": ["body", "work"]
   },
   {
     "id": "el-bombero.firefighter",
@@ -7900,7 +7900,7 @@
     "target": "la fábrica",
     "base": ["factory", "plant (a factory)"],
     "tier": 2,
-    "topics": ["town","work"]
+    "topics": ["town", "work"]
   },
   {
     "id": "la-librería.bookshop",
@@ -7908,7 +7908,7 @@
     "target": "la librería",
     "base": ["bookshop", "bookstore"],
     "tier": 3,
-    "topics": ["town","shopping"]
+    "topics": ["town", "shopping"]
   },
   {
     "id": "la-carpeta.folder",
@@ -7977,9 +7977,7 @@
     "id": "la-talla.clothes-size",
     "kind": "word",
     "target": "la talla",
-    "base": [
-      "size (of clothes)"
-    ],
+    "base": ["size (of clothes)"],
     "tier": 1,
     "topics": ["shopping"]
   },
@@ -7987,34 +7985,23 @@
     "id": "la-cola.queue",
     "kind": "word",
     "target": "la cola",
-    "base": [
-      "queue",
-      "line (queue)"
-    ],
+    "base": ["queue", "line (queue)"],
     "tier": 1
   },
   {
     "id": "mojado.wet",
     "kind": "word",
     "target": "mojado",
-    "targetAlt": [
-      "mojada"
-    ],
-    "base": [
-      "wet"
-    ],
+    "targetAlt": ["mojada"],
+    "base": ["wet"],
     "tier": 1
   },
   {
     "id": "las-tijeras.scissors",
     "kind": "word",
     "target": "las tijeras",
-    "targetAlt": [
-      "la tijera"
-    ],
-    "base": [
-      "scissors"
-    ],
+    "targetAlt": ["la tijera"],
+    "base": ["scissors"],
     "tier": 1,
     "topics": ["home"]
   },
@@ -8022,9 +8009,7 @@
     "id": "el-cajón.drawer",
     "kind": "word",
     "target": "el cajón",
-    "base": [
-      "drawer"
-    ],
+    "base": ["drawer"],
     "tier": 2,
     "topics": ["home"]
   },
@@ -8032,12 +8017,7 @@
     "id": "la-estantería.bookcase",
     "kind": "word",
     "target": "la estantería",
-    "base": [
-      "bookcase",
-      "bookshelf",
-      "shelves",
-      "shelving unit"
-    ],
+    "base": ["bookcase", "bookshelf", "shelves", "shelving unit"],
     "tier": 2,
     "topics": ["home"]
   },
@@ -8045,10 +8025,7 @@
     "id": "la-sartén.frying-pan",
     "kind": "word",
     "target": "la sartén",
-    "base": [
-      "frying pan",
-      "pan (for frying)"
-    ],
+    "base": ["frying pan", "pan (for frying)"],
     "tier": 2,
     "topics": ["home"]
   },
@@ -8056,10 +8033,7 @@
     "id": "la-olla.cooking-pot",
     "kind": "word",
     "target": "la olla",
-    "base": [
-      "pot (for cooking)",
-      "saucepan"
-    ],
+    "base": ["pot (for cooking)", "saucepan"],
     "tier": 2,
     "topics": ["home"]
   },
@@ -8067,9 +8041,7 @@
     "id": "la-escoba.broom",
     "kind": "word",
     "target": "la escoba",
-    "base": [
-      "broom"
-    ],
+    "base": ["broom"],
     "tier": 2,
     "topics": ["home"]
   },
@@ -8077,9 +8049,7 @@
     "id": "el-recibo.receipt",
     "kind": "word",
     "target": "el recibo",
-    "base": [
-      "receipt"
-    ],
+    "base": ["receipt"],
     "tier": 2,
     "everyday": true,
     "topics": ["shopping"]
@@ -8088,9 +8058,7 @@
     "id": "la-tos.cough",
     "kind": "word",
     "target": "la tos",
-    "base": [
-      "cough"
-    ],
+    "base": ["cough"],
     "tier": 2,
     "topics": ["body"]
   },
@@ -8098,12 +8066,8 @@
     "id": "aparcar.to-park",
     "kind": "word",
     "target": "aparcar",
-    "targetAlt": [
-      "estacionar"
-    ],
-    "base": [
-      "to park"
-    ],
+    "targetAlt": ["estacionar"],
+    "base": ["to park"],
     "tier": 2,
     "topics": ["travel"]
   },
@@ -8111,9 +8075,7 @@
     "id": "barrer.to-sweep",
     "kind": "word",
     "target": "barrer",
-    "base": [
-      "to sweep"
-    ],
+    "base": ["to sweep"],
     "tier": 2,
     "topics": ["home"]
   },
@@ -8121,11 +8083,7 @@
     "id": "el-enchufe.socket",
     "kind": "word",
     "target": "el enchufe",
-    "base": [
-      "socket (electrical)",
-      "plug socket",
-      "plug (electrical)"
-    ],
+    "base": ["socket (electrical)", "plug socket", "plug (electrical)"],
     "tier": 3,
     "topics": ["home"]
   },
@@ -8133,10 +8091,7 @@
     "id": "la-bombilla.light-bulb",
     "kind": "word",
     "target": "la bombilla",
-    "base": [
-      "light bulb",
-      "bulb (light)"
-    ],
+    "base": ["light bulb", "bulb (light)"],
     "tier": 3,
     "topics": ["home"]
   },
@@ -8144,22 +8099,16 @@
     "id": "el-atasco.traffic-jam",
     "kind": "word",
     "target": "el atasco",
-    "targetAlt": [
-      "el embotellamiento"
-    ],
-    "base": [
-      "traffic jam"
-    ],
+    "targetAlt": ["el embotellamiento"],
+    "base": ["traffic jam"],
     "tier": 3,
-    "topics": ["travel","town"]
+    "topics": ["travel", "town"]
   },
   {
     "id": "el-andén.platform",
     "kind": "word",
     "target": "el andén",
-    "base": [
-      "platform (at a station)"
-    ],
+    "base": ["platform (at a station)"],
     "tier": 3,
     "topics": ["travel"]
   },
@@ -8167,10 +8116,7 @@
     "id": "el-probador.fitting-room",
     "kind": "word",
     "target": "el probador",
-    "base": [
-      "fitting room",
-      "changing room (in a shop)"
-    ],
+    "base": ["fitting room", "changing room (in a shop)"],
     "tier": 3,
     "topics": ["shopping"]
   },
@@ -8178,10 +8124,7 @@
     "id": "la-cremallera.zip",
     "kind": "word",
     "target": "la cremallera",
-    "base": [
-      "zip",
-      "zipper"
-    ],
+    "base": ["zip", "zipper"],
     "tier": 3,
     "topics": ["shopping"]
   },
@@ -8189,9 +8132,7 @@
     "id": "la-manga.sleeve",
     "kind": "word",
     "target": "la manga",
-    "base": [
-      "sleeve"
-    ],
+    "base": ["sleeve"],
     "tier": 3,
     "topics": ["shopping"]
   },
@@ -8199,14 +8140,8 @@
     "id": "la-tirita.plaster",
     "kind": "word",
     "target": "la tirita",
-    "targetAlt": [
-      "la curita"
-    ],
-    "base": [
-      "plaster (for a cut)",
-      "sticking plaster",
-      "band-aid"
-    ],
+    "targetAlt": ["la curita"],
+    "base": ["plaster (for a cut)", "sticking plaster", "band-aid"],
     "tier": 3,
     "topics": ["body"]
   },
@@ -8214,10 +8149,7 @@
     "id": "el-plazo.deadline",
     "kind": "word",
     "target": "el plazo",
-    "base": [
-      "deadline",
-      "time limit"
-    ],
+    "base": ["deadline", "time limit"],
     "tier": 3,
     "topics": ["work"]
   },
@@ -8225,9 +8157,7 @@
     "id": "estornudar.to-sneeze",
     "kind": "word",
     "target": "estornudar",
-    "base": [
-      "to sneeze"
-    ],
+    "base": ["to sneeze"],
     "tier": 3,
     "topics": ["body"]
   },
@@ -8235,49 +8165,36 @@
     "id": "resbalar.to-slip",
     "kind": "word",
     "target": "resbalar",
-    "targetAlt": [
-      "resbalarse"
-    ],
-    "base": [
-      "to slip"
-    ],
+    "targetAlt": ["resbalarse"],
+    "base": ["to slip"],
     "tier": 3
   },
   {
     "id": "derramar.to-spill",
     "kind": "word",
     "target": "derramar",
-    "base": [
-      "to spill"
-    ],
+    "base": ["to spill"],
     "tier": 3
   },
   {
     "id": "madrugar.to-get-up-early",
     "kind": "word",
     "target": "madrugar",
-    "base": [
-      "to get up early"
-    ],
+    "base": ["to get up early"],
     "tier": 3
   },
   {
     "id": "estrenar.to-wear-for-the-first-time",
     "kind": "word",
     "target": "estrenar",
-    "base": [
-      "to wear for the first time",
-      "to use for the first time"
-    ],
+    "base": ["to wear for the first time", "to use for the first time"],
     "tier": 3
   },
   {
     "id": "planchar.to-iron",
     "kind": "word",
     "target": "planchar",
-    "base": [
-      "to iron"
-    ],
+    "base": ["to iron"],
     "tier": 3,
     "topics": ["home"]
   },
@@ -8285,55 +8202,32 @@
     "id": "despistado.absent-minded",
     "kind": "word",
     "target": "despistado",
-    "targetAlt": [
-      "distraído",
-      "despistada",
-      "distraída"
-    ],
-    "base": [
-      "absent-minded",
-      "scatterbrained"
-    ],
+    "targetAlt": ["distraído", "despistada", "distraída"],
+    "base": ["absent-minded", "scatterbrained"],
     "tier": 3
   },
   {
     "id": "terco.stubborn",
     "kind": "word",
     "target": "terco",
-    "targetAlt": [
-      "testarudo",
-      "terca",
-      "testaruda"
-    ],
-    "base": [
-      "stubborn"
-    ],
+    "targetAlt": ["testarudo", "terca", "testaruda"],
+    "base": ["stubborn"],
     "tier": 3
   },
   {
     "id": "harto.fed-up",
     "kind": "word",
     "target": "harto",
-    "targetAlt": [
-      "harta"
-    ],
-    "base": [
-      "fed up"
-    ],
+    "targetAlt": ["harta"],
+    "base": ["fed up"],
     "tier": 3
   },
   {
     "id": "apretado.tight",
     "kind": "word",
     "target": "apretado",
-    "targetAlt": [
-      "ajustado",
-      "apretada",
-      "ajustada"
-    ],
-    "base": [
-      "tight (of clothes)"
-    ],
+    "targetAlt": ["ajustado", "apretada", "ajustada"],
+    "base": ["tight (of clothes)"],
     "tier": 3,
     "topics": ["shopping"]
   },
@@ -8362,7 +8256,7 @@
     "base": ["pharmacy", "chemist"],
     "tier": 1,
     "everyday": true,
-    "topics": ["town","shopping"]
+    "topics": ["town", "shopping"]
   },
   {
     "id": "el-supermercado.supermarket",
@@ -8371,7 +8265,7 @@
     "base": ["supermarket"],
     "tier": 1,
     "everyday": true,
-    "topics": ["town","shopping"]
+    "topics": ["town", "shopping"]
   },
   {
     "id": "la-cuchara.spoon",
