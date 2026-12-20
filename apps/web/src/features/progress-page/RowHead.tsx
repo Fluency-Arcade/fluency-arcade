@@ -34,6 +34,52 @@ async function WeekChange({ n }: { n: number | null }) {
   );
 }
 
+/** SOLID now with this week's change; on a topic row (`words` not null), out of all its words, with the share in whole percent. */
+async function SolidCell({
+  name,
+  solid,
+  words,
+  change,
+}: {
+  name: string;
+  solid: number;
+  words: number | null;
+  change: number | null;
+}) {
+  const t = await getTranslations();
+  // An offered topic has at least TOPIC_MIN_WORDS words, so never 0.
+  const values =
+    words === null
+      ? null
+      : { solid, words, share: Math.round((100 * solid) / words) };
+
+  return (
+    <span className={b.solid}>
+      <span className={b.cellLabel}>
+        {t("progressPage.breakdown.solidHead")}
+      </span>
+      <span className={b.figure}>
+        {values === null ? (
+          <span className={b.value}>
+            {t("progressPage.count", { n: solid })}
+          </span>
+        ) : (
+          <span
+            className={b.value}
+            aria-label={t("progressPage.breakdown.topicSolidAria", {
+              ...values,
+              name: name.toLowerCase(),
+            })}
+          >
+            {t("progressPage.breakdown.topicSolid", values)}
+          </span>
+        )}
+        <WeekChange n={change} />
+      </span>
+    </span>
+  );
+}
+
 /** The row's small chart: SOLID items at each point of the window, dashed in its first week. */
 function Spark({ row }: { row: BreakdownRow | null }) {
   if (!row?.series) {
@@ -106,17 +152,12 @@ export async function RowHead({
       )}
       {series && (
         <>
-          <span className={b.solid}>
-            <span className={b.cellLabel}>
-              {t("progressPage.breakdown.solidHead")}
-            </span>
-            <span className={b.figure}>
-              <span className={b.value}>
-                {t("progressPage.count", { n: series.solid })}
-              </span>
-              <WeekChange n={week?.solidChange ?? null} />
-            </span>
-          </span>
+          <SolidCell
+            name={name}
+            solid={series.solid}
+            words={row?.words ?? null}
+            change={week?.solidChange ?? null}
+          />
           <span className={b.right}>
             <span className={b.cellLabel}>
               {t("progressPage.breakdown.rightLabel")}

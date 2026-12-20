@@ -1,7 +1,7 @@
 /**
  * Unit tests for the Progress page's breakdown table (#605): one row per
- * game, difficulty or prompt kind, always all of them, each with its own
- * series and this week's change.
+ * game, difficulty, prompt kind or offered topic (#1003), always all of
+ * them, each with its own series and this week's change.
  *
  *   pnpm test
  */
@@ -9,7 +9,13 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import type { PromptKind, Reason } from "../../game/types.ts";
-import { breakdownRows, type GameAnswerRow } from "./breakdown.ts";
+import type { LanguagePack } from "../../packs/types.ts";
+import {
+  breakdownRows,
+  breakdownsOf,
+  breakdownTopics,
+  type GameAnswerRow,
+} from "./breakdown.ts";
 
 const NOW = new Date("2026-12-08T12:00:00Z");
 const DAY = 86_400_000;
@@ -35,11 +41,18 @@ const solidBy30 = (itemId: string, game?: string, kind?: PromptKind) =>
 
 const tiers: Record<string, number> = { a: 1, b: 2, c: 3, d: 1 };
 const tierOf = (id: string) => tiers[id];
+/** Item a is FOOD AND DRINK and TRAVEL AND TRANSPORT; b and the unplayed e are food. */
+const topics = new Map([
+  ["food", new Set(["a", "b", "e"])],
+  ["travel", new Set(["a", "c"])],
+  ["home", new Set(["f"])],
+] as const);
+const items = { tierOf, topics };
 
 const rowsBy = (
   by: Parameters<typeof breakdownRows>[0],
   rows: GameAnswerRow[],
-) => breakdownRows(by, rows, tierOf, "4w", NOW);
+) => breakdownRows(by, rows, items, "4w", NOW);
 
 describe("breakdownRows: GAME", () => {
   it("always has every game but Typing race, in order, an unplayed one with no series", () => {
@@ -155,7 +168,7 @@ describe("breakdownRows: this week", () => {
         row("c", 10, "word-strike", "toTarget", "wrong"),
         row("d", 3),
       ],
-      tierOf,
+      items,
       "all",
       NOW,
     );
@@ -171,5 +184,76 @@ describe("breakdownRows: this week", () => {
 
     assert.notEqual(rows[0].week, null);
     assert.equal(rows[1].week, null);
+  });
+});
+
+describe("breakdownRows: TOPIC", () => {
+  it("has a row per topic given, in order, out of the topic's words, a two-topic word in both", () => {
+    const rows = rowsBy("topic", [
+      ...solidBy30("a"),
+      row("b", 2, "word-strike", "toTarget", "wrong"),
+      ...solidBy30("d"),
+    ]);
+
+    assert.deepEqual(
+      rows.map((r) => r.key),
+      ["food", "travel", "home"],
+    );
+    // a is SOLID in both its topics; unplayed e counts in food's words.
+    assert.equal(rows[0].series?.solid, 1);
+    assert.equal(rows[0].words, 3);
+    // In the last 4 weeks: a right a day ago, b wrong two days ago.
+    assert.equal(rows[0].series.window.right, 0.5);
+    assert.equal(rows[1].series?.solid, 1);
+    assert.equal(rows[1].words, 2);
+    // Nothing of home's played: NOT PLAYED YET.
+    assert.equal(rows[2].series, null);
+    assert.equal(rows[2].words, 1);
+  });
+
+  it("has no words count on other rows", () => {
+    assert.equal(rowsBy("game", [row("a", 1)])[0].words, null);
+  });
+});
+
+describe("breakdownTopics", () => {
+  const word = (id: string, topics?: string[], retired?: boolean) => ({
+    id,
+    target: id,
+    base: [id],
+    tier: 1,
+    ...(topics ? { topics } : {}),
+    ...(retired ? { retired } : {}),
+  });
+  const many = (prefix: string, n: number, topics: string[]) =>
+    Array.from({ length: n }, (_, i) => word(`${prefix}${String(i)}`, topics));
+  const packOf = (words: ReturnType<typeof word>[]) =>
+    ({ words, gaps: [], grammar: [], phrases: [] }) as unknown as LanguagePack;
+
+  it("is the offered topics, in the topics' order, each with its askable words", () => {
+    const pack = packOf([
+      ...many("t", 20, ["travel"]),
+      ...many("f", 19, ["food"]),
+      word("both", ["food", "travel"]),
+      word("old", ["travel"], true),
+      ...many("h", 19, ["home"]),
+      word("plain"),
+    ]);
+    const got = breakdownTopics(pack);
+
+    assert.deepEqual([...got.keys()], ["food", "travel"]);
+    assert.equal(got.get("food")?.size, 20);
+    assert.equal(got.get("travel")?.size, 21);
+    assert.equal(got.get("travel")?.has("old"), false);
+  });
+
+  it("offers TOPIC only when there are offered topics", () => {
+    assert.deepEqual(breakdownsOf([]), ["game", "difficulty", "prompt"]);
+    assert.deepEqual(breakdownsOf(["food"]), [
+      "game",
+      "difficulty",
+      "prompt",
+      "topic",
+    ]);
   });
 });

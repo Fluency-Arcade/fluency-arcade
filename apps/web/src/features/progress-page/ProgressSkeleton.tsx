@@ -1,6 +1,8 @@
 import type { Breakdown } from "@fluency-arcade/core/features/progress-page/breakdown";
 import type { ProgressWindow } from "@fluency-arcade/core/features/progress-page/progressSeries";
-import { getPackShell } from "@fluency-arcade/core/packs/index";
+import { offeredTopics } from "@fluency-arcade/core/game/minigames/shared/topicWords";
+import { getPackShell, loadPack } from "@fluency-arcade/core/packs/index";
+import type { Topic } from "@fluency-arcade/core/packs/topics";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
 import { getTranslations } from "next-intl/server";
 
@@ -20,11 +22,14 @@ export async function BreakdownSkeleton({
   window,
   by,
   pack,
+  topics,
   status = true,
 }: {
   window: ProgressWindow;
   by: Breakdown;
   pack: PackShell;
+  /** The pack's offered topics, as the loaded table has them. */
+  topics: readonly Topic[];
   status?: boolean;
 }) {
   const t = await getTranslations();
@@ -37,7 +42,13 @@ export async function BreakdownSkeleton({
         </p>
       )}
       <div className={p.skeleton} inert>
-        <BreakdownTable window={window} by={by} pack={pack} rows={null} />
+        <BreakdownTable
+          window={window}
+          by={by}
+          pack={pack}
+          topics={topics}
+          rows={null}
+        />
       </div>
     </>
   );
@@ -79,17 +90,22 @@ export async function ProgressSkeleton({
     </>
   );
 
-  return shell ? (
+  if (!shell) {
+    return skeleton;
+  }
+
+  const packId = shownPackId(null);
+
+  return (
     <main className={p.body}>
       {skeleton}
       <BreakdownSkeleton
         window={window}
         by={by}
-        pack={getPackShell(shownPackId(null))}
+        pack={getPackShell(packId)}
+        topics={offeredTopics(await loadPack(packId))}
         status={false}
       />
     </main>
-  ) : (
-    skeleton
   );
 }

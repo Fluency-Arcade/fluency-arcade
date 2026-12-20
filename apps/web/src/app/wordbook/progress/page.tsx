@@ -1,10 +1,15 @@
-import type { Breakdown } from "@fluency-arcade/core/features/progress-page/breakdown";
+import {
+  type Breakdown,
+  breakdownsOf,
+} from "@fluency-arcade/core/features/progress-page/breakdown";
 import {
   readBy,
   readWindow,
 } from "@fluency-arcade/core/features/progress-page/progressParams";
 import type { ProgressWindow } from "@fluency-arcade/core/features/progress-page/progressSeries";
-import { getPackShell } from "@fluency-arcade/core/packs/index";
+import { offeredTopics } from "@fluency-arcade/core/game/minigames/shared/topicWords";
+import { getPackShell, loadPack } from "@fluency-arcade/core/packs/index";
+import type { Topic } from "@fluency-arcade/core/packs/topics";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
@@ -69,10 +74,12 @@ async function Page({
 }: Pick<PageProps<"/wordbook/progress">, "searchParams">) {
   const params = await searchParams;
   const window = readWindow(params);
-  const by = readBy(params);
   // Before a language is chosen the page, like the Wordbook, shows the default pack.
   const packId = shownPackId(await readChosenPack());
   const pack = getPackShell(packId);
+  // TOPIC's rows, and its link only where the pack offers topics.
+  const topics = offeredTopics(await loadPack(packId));
+  const by = readBy(params, breakdownsOf(topics));
   const language = pack.meta.target.name;
 
   return (
@@ -89,9 +96,22 @@ async function Page({
       {/* A new breakdown or window shows the table's skeleton; the charts stay. */}
       <Suspense
         key={`${window}:${by}`}
-        fallback={<BreakdownSkeleton window={window} by={by} pack={pack} />}
+        fallback={
+          <BreakdownSkeleton
+            window={window}
+            by={by}
+            pack={pack}
+            topics={topics}
+          />
+        }
       >
-        <Table packId={packId} pack={pack} window={window} by={by} />
+        <Table
+          packId={packId}
+          pack={pack}
+          topics={topics}
+          window={window}
+          by={by}
+        />
       </Suspense>
     </>
   );
@@ -130,11 +150,13 @@ async function Charts({
 async function Table({
   packId,
   pack,
+  topics,
   window,
   by,
 }: {
   packId: string;
   pack: PackShell;
+  topics: readonly Topic[];
   window: ProgressWindow;
   by: Breakdown;
 }) {
@@ -146,7 +168,15 @@ async function Table({
 
   // Null for a guest, who is asked to sign in instead.
   return (
-    rows && <BreakdownTable window={window} by={by} pack={pack} rows={rows} />
+    rows && (
+      <BreakdownTable
+        window={window}
+        by={by}
+        pack={pack}
+        topics={topics}
+        rows={rows}
+      />
+    )
   );
 }
 

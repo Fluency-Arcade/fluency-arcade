@@ -1,12 +1,13 @@
 import {
   type Breakdown,
   type BreakdownRow,
-  BREAKDOWNS,
+  breakdownsOf,
   type RowKey,
   rowKeys,
 } from "@fluency-arcade/core/features/progress-page/breakdown";
 import type { ProgressWindow } from "@fluency-arcade/core/features/progress-page/progressSeries";
 import { focusKindName } from "@fluency-arcade/core/features/wordbook/focusKindName";
+import type { Topic } from "@fluency-arcade/core/packs/topics";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
@@ -54,16 +55,29 @@ async function rowName(k: RowKey, pack: PackShell) {
             : t("progressPage.breakdown.inPrompt", { name }),
       };
     }
+
+    case "topic": {
+      const name = t(`topics.names.${k.key}`);
+
+      return {
+        name,
+        where: t("progressPage.breakdown.inTopic", {
+          name: name.toLowerCase(),
+        }),
+      };
+    }
   }
 }
 
-/** The GAME / DIFFICULTY / PROMPT switch, each a link to its URL so Back and reload keep it. */
+/** The GAME / DIFFICULTY / PROMPT / TOPIC switch (TOPIC only where the pack offers topics), each a link to its URL so Back and reload keep it. */
 async function BreakdownSwitch({
   window,
   by,
+  topics,
 }: {
   window: ProgressWindow;
   by: Breakdown;
+  topics: readonly Topic[];
 }) {
   const t = await getTranslations();
 
@@ -72,7 +86,7 @@ async function BreakdownSwitch({
       aria-label={t("progressPage.breakdown.switchLabel")}
       className={`${p.switch} ${b.switch}`}
     >
-      {BREAKDOWNS.map((k) => (
+      {breakdownsOf(topics).map((k) => (
         <Link
           key={k}
           href={progressHref(window, k)}
@@ -98,11 +112,14 @@ export async function BreakdownTable({
   window,
   by,
   pack,
+  topics,
   rows,
 }: {
   window: ProgressWindow;
   by: Breakdown;
   pack: PackShell;
+  /** The pack's offered topics (`offeredTopics`): TOPIC's rows, and no TOPIC when empty. */
+  topics: readonly Topic[];
   /** Null while loading. */
   rows: BreakdownRow[] | null;
 }) {
@@ -110,7 +127,7 @@ export async function BreakdownTable({
   const windowName = t(`progressPage.windows.${window}`);
   const entries: { k: RowKey; row: BreakdownRow | null }[] = rows
     ? rows.map((row) => ({ k: row, row }))
-    : rowKeys(by).map((k) => ({ k, row: null }));
+    : rowKeys(by, topics).map((k) => ({ k, row: null }));
   const listRows = await Promise.all(
     entries.map(async ({ k, row }) => {
       const { name, where } = await rowName(k, pack);
@@ -131,7 +148,7 @@ export async function BreakdownTable({
         <h2 id="breakdown-name" className={p.name}>
           {t("progressPage.breakdown.name")}
         </h2>
-        <BreakdownSwitch window={window} by={by} />
+        <BreakdownSwitch window={window} by={by} topics={topics} />
       </div>
       <p className={b.caption}>
         {t("progressPage.breakdown.caption", {
