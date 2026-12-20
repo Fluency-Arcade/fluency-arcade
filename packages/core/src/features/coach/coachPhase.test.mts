@@ -54,6 +54,15 @@ describe("phaseStep", () => {
     );
   });
 
+  // No load to wait out: the web opens at once after hydration, and the app
+  // the same, so the two never drift.
+  it("opens at once when the tip was there on the first render", () => {
+    assert.deepEqual(
+      phaseStep("hold", { still: false, chars: 10, dotsMs: null }),
+      ["open", 0],
+    );
+  });
+
   it("types in once the bubble has opened", () => {
     assert.deepEqual(
       phaseStep("open", { still: false, chars: 10, dotsMs: 0 }),

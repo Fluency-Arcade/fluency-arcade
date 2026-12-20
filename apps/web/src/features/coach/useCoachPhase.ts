@@ -23,7 +23,8 @@ export function useCoachPhase(
   const [state, setState] = useState<{ key: string | null; phase: CoachPhase }>(
     () => ({ key, phase: firstPhase(key) }),
   );
-  const dotsSince = useRef(0);
+  // When the dots went up for a load; null while there was none.
+  const dotsSince = useRef<number | null>(null);
   // A new tip (or loading again) restarts the arrival.
   const current: typeof state =
     state.key === key ? state : { key, phase: firstPhase(key) };
@@ -49,7 +50,8 @@ export function useCoachPhase(
     const [next, wait] = phaseStep(phase, {
       still: reducedMotion(),
       chars,
-      dotsMs: Date.now() - dotsSince.current,
+      dotsMs:
+        dotsSince.current === null ? null : Date.now() - dotsSince.current,
     });
     const id = window.setTimeout(
       () => setState((s) => (s.key === key ? { key, phase: next } : s)),

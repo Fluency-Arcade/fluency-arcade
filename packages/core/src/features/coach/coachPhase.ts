@@ -30,16 +30,24 @@ export const firstPhase = (key: string | null): CoachPhase =>
 
 /**
  * The phase after a timed one and how long until it: `dotsMs` is how long
- * the dots have been up. With `still` (reduced motion) the dots keep their
- * minimum time, then the whole tip shows at once.
+ * the dots have been up while the tip loaded, or null when it was there on
+ * the first render, which opens at once. With `still` (reduced motion) the
+ * dots keep their minimum time, then the whole tip shows at once.
  */
 export function phaseStep(
   phase: Exclude<CoachPhase, "dots" | "done">,
-  { still, chars, dotsMs }: { still: boolean; chars: number; dotsMs: number },
+  {
+    still,
+    chars,
+    dotsMs,
+  }: { still: boolean; chars: number; dotsMs: number | null },
 ): [next: CoachPhase, waitMs: number] {
   switch (phase) {
     case "hold":
-      return [still ? "done" : "open", Math.max(0, COACH.dotsMinMs - dotsMs)];
+      return [
+        still ? "done" : "open",
+        dotsMs === null ? 0 : Math.max(0, COACH.dotsMinMs - dotsMs),
+      ];
     case "open":
       return [still ? "done" : "typing", still ? 0 : COACH.openMs];
     case "typing":
