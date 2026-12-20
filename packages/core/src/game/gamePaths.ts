@@ -25,6 +25,9 @@ export type GameId = keyof typeof GAME_SLUGS;
 export const gameHref = (game: GameId): `/arcade/${string}` =>
   `/arcade/${GAME_SLUGS[game]}`;
 
+/** Avalanche run's address parameter for a grammar point chosen on a Learn page (#1031): a grammar item's id, never stored. */
+export const GRAMMAR_PARAM = "grammar";
+
 const isGameId = (id: string): id is GameId => Object.hasOwn(GAME_SLUGS, id);
 
 /** The game a slug names; undefined for an unknown one. */

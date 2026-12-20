@@ -194,6 +194,23 @@ describe("learnContent", () => {
     assert.deepEqual(learnContent(trimmed(pack.words, [], [])).grammar, []);
   });
 
+  it("marks the grammar points a game offers, which the page makes buttons (#1031)", () => {
+    assert.ok(content.grammar.every((g) => g.offered));
+
+    const [first, ...rest] = pack.grammar;
+    const few = learnContent(
+      trimmed(
+        pack.words,
+        pack.gaps.filter((g) => g.tests !== first.id),
+        [first, ...rest],
+      ),
+    );
+
+    assert.equal(few.grammar[0].id, first.id);
+    assert.equal(few.grammar[0].offered, false);
+    assert.equal(few.grammar[1].offered, true);
+  });
+
   it("skips retired words and grammar points", () => {
     const [first, ...rest] = pack.words;
     const content2 = learnContent(
