@@ -127,7 +127,10 @@ function RoundSquares({
       return pick === state.rounds.at(i)?.letter.sound ? s.sqRight : s.sqWrong;
     }
 
-    return i === state.round ? s.sqNow : "";
+    // Once this round is judged, the next one's square is already gold (board ko-D-wrong).
+    const now = state.round + (state.picks.length > state.round ? 1 : 0);
+
+    return i === now ? s.sqNow : "";
   };
 
   return (
