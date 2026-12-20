@@ -1,5 +1,7 @@
 import { RULES } from "@fluency-arcade/core/config/game";
+import { offeredGrammar } from "@fluency-arcade/core/game/minigames/shared/grammarGaps";
 import { en, type InterfaceText } from "@fluency-arcade/core/i18n/en";
+import { loadPack } from "@fluency-arcade/core/packs/index";
 import japanesePhrases from "@fluency-arcade/core/packs/ja-en/phrases.json";
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { createTranslator } from "next-intl";
@@ -9,7 +11,13 @@ import { setChip } from "./fixtures/chips";
 import { gameOver, hearts } from "./fixtures/duel";
 import { fakeSpeech, PACK as PRACTICE_PACK } from "./fixtures/guest";
 import { lastSaid } from "./fixtures/heard";
-import { right, seedHistory, sixWays, WORDS } from "./fixtures/history";
+import {
+  right,
+  rightGap,
+  seedHistory,
+  sixWays,
+  WORDS,
+} from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
 import { choosePractice, seedPractice } from "./fixtures/practice";
 import { test as signedIn } from "./fixtures/signedIn";
@@ -786,6 +794,77 @@ signedIn(
     const chip = await row.getByRole("listitem").first().boundingBox();
 
     expect(room).toBeGreaterThanOrEqual((chip?.height ?? Infinity) + 3);
+  },
+);
+
+// A slow learner's widest figures: two-digit seconds, nearly every answer too slow, on every BREAKDOWN view.
+signedIn(
+  "the Progress page's BREAKDOWN cards hold their figures at 320px, slowest figures too",
+  async ({ page, signedIn: player }) => {
+    await page.setViewportSize({ width: 320, height: 740 });
+    await page.context().addCookies([
+      {
+        name: PACK_COOKIE,
+        value: PRACTICE_PACK,
+        domain: "localhost",
+        path: "/",
+      },
+    ]);
+
+    // One point at 12.5s and 90% too slow, the next at 100% too slow.
+    const [slowest, stuck] = offeredGrammar(await loadPack(PRACTICE_PACK));
+    const timeout = (id: string) => ({
+      ...rightGap(id),
+      outcome: "timeout" as const,
+      given: null,
+      answerMs: null,
+    });
+
+    await seedHistory(
+      player.id,
+      [60, 30, 10, 1].map((daysAgo) => ({
+        daysAgo,
+        minigameId: "gap-guard",
+        rounds: [
+          { ...rightGap(slowest.id), answerMs: 12_500 },
+          ...Array.from({ length: 9 }, () => timeout(slowest.id)),
+          ...Array.from({ length: 10 }, () => timeout(stuck.id)),
+        ],
+      })),
+    );
+
+    const table = page.getByRole("region", {
+      name: en.progressPage.breakdown.name,
+    });
+
+    await page.goto("/wordbook/progress");
+
+    for (const by of await table
+      .getByRole("navigation", { name: en.progressPage.breakdown.switchLabel })
+      .getByRole("link")
+      .allTextContents()) {
+      await table.getByRole("link", { name: by, exact: true }).click();
+      await expect(
+        table.getByRole("link", { name: by, exact: true }),
+      ).toHaveAttribute("aria-current", "page");
+      await expect(table.getByRole("listitem").first()).toBeVisible();
+
+      // Every card's contents end inside its border.
+      const overflows = await table.getByRole("listitem").evaluateAll((cards) =>
+        cards.flatMap((card) => {
+          const box = card.getBoundingClientRect();
+          const border = parseFloat(getComputedStyle(card).borderRightWidth);
+
+          return [...card.querySelectorAll("*")]
+            .filter(
+              (e) => e.getBoundingClientRect().right > box.right - border + 0.5,
+            )
+            .map((e) => e.textContent);
+        }),
+      );
+
+      expect(overflows, by).toEqual([]);
+    }
   },
 );
 
