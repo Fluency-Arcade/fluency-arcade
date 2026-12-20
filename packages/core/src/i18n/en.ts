@@ -164,7 +164,6 @@ export const en = {
     start: "START PLAYING",
     /** TOPICS YOU KNOW? (#996), after START PLAYING: up to 3 topic tiles, each checked in a topic band. */
     topicsHeading: "TOPICS YOU KNOW?",
-    topicsLabel: "Topics you know",
     check: "CHECK",
     topicWords: "{topic} words",
     topicsResultHeading: "YOUR TOPICS",
