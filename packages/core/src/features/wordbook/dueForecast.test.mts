@@ -7,7 +7,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { dueForecast } from "./dueForecast.ts";
+import { bookForecast, dueForecast } from "./dueForecast.ts";
 import type { ItemLabel } from "./itemLabel.ts";
 
 const NOW = new Date("2026-12-08T12:00:00Z");
@@ -53,5 +53,24 @@ describe("dueForecast", () => {
 
   it("is zero for no items", () => {
     assert.deepEqual(dueForecast([], NOW), { due: 0, tomorrow: 0 });
+  });
+});
+
+describe("bookForecast", () => {
+  const book = {
+    counts: { due: 7, learning: 0, new: 0, solid: 0 },
+    tomorrow: 3,
+    at: NOW,
+  };
+
+  it("is the server's counts while the search and filters are off", () => {
+    assert.deepEqual(bookForecast(book, null), { due: 7, tomorrow: 3 });
+  });
+
+  it("counts only the matches while the search or a filter is on", () => {
+    assert.deepEqual(
+      bookForecast(book, [item(due, -1), item(fresh, 2), item(fresh, 30)]),
+      { due: 1, tomorrow: 1 },
+    );
   });
 });

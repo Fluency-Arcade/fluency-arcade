@@ -1,11 +1,12 @@
 "use client";
 
+import type { DueNow } from "@fluency-arcade/core/features/wordbook/dueToday";
 import type { FocusToday } from "@fluency-arcade/core/features/wordbook/wordbook";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useId } from "react";
 
-import { type DueNow, DuePractice } from "./DuePractice";
+import { DuePractice } from "./DuePractice";
 import { TroubleWords } from "./TroubleWords";
 
 import b from "./boards.module.css";

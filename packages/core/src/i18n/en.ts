@@ -1046,21 +1046,12 @@ export const en = {
   wordbook: {
     title: "WORDBOOK",
     pageTitle: "Wordbook",
-    /** FOCUS TODAY, over the list (board Wb52Focus): the focus items, the weak spot and PRACTISE. */
+    /** FOCUS TODAY, over the list (board Wb56F): DUE TODAY's PRACTISE and the trouble words. */
     focus: {
       title: "FOCUS TODAY",
-      count: "{n, plural, one {# ITEM} other {# ITEMS}}",
-      itemsLabel: "Items to practise",
-      weakTitle: "WEAK SPOT",
-      /** {kind} is a prompt kind as players see it (`kinds`, or "Korean to English"); {right} and {rest} are whole percents. */
-      weakLine:
-        "{kind}: {right}% right this week, against {rest}% for your other prompts.",
+      /** A prompt kind as players see it, where it isn't a direction ("Korean to English"). */
       kinds: { gap: "Gap sentences", matching: "Matching pairs" },
       practise: "PRACTISE",
-      practiseAria: "Practise these {n} items",
-      /** The disabled PRACTISE's name: a practice duel needs {n} items. */
-      practiseTooFew:
-        "PRACTISE needs {n} items to practise, and there {count, plural, one {is #} other {are #}}",
       nothing:
         "Nothing to practise yet. Play a few games and the items worth practising show up here each day.",
       /** DUE TODAY (board Wb56F): one button over the DUE items. */

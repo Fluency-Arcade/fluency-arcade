@@ -1,36 +1,26 @@
 import type { DueForecast } from "@fluency-arcade/core/features/wordbook/dueForecast";
+import {
+  type DueNow,
+  dueNow,
+} from "@fluency-arcade/core/features/wordbook/dueToday";
 import type { Label } from "@fluency-arcade/core/features/wordbook/itemLabel";
 import type {
   GroupedEntry,
   WordbookBoards,
 } from "@fluency-arcade/core/features/wordbook/wordbook";
 
-import type { DueNow } from "./DuePractice";
 import { FocusBoard } from "./FocusBoard";
 import { ProgressBoard } from "./ProgressBoard";
 
 import b from "./boards.module.css";
 
 /** DUE TODAY's numbers: every DUE item, or the matches' while the search or a filter is on; null while they load. */
-function dueNow(
+const dueNowOf = (
   boards: WordbookBoards,
   forecast: DueForecast | null,
   matches: GroupedEntry[] | null,
-): DueNow | null {
-  if (!forecast || !boards.today) {
-    return null;
-  }
-
-  const ids = matches && new Set(matches.map((m) => m.itemId));
-
-  return {
-    count: forecast.due,
-    tomorrow: forecast.tomorrow,
-    items: ids
-      ? boards.today.due.filter((d) => ids.has(d.itemId))
-      : boards.today.due,
-  };
-}
+): DueNow | null =>
+  forecast && boards.today && dueNow(boards.today.due, forecast, matches);
 
 /**
  * FOCUS TODAY and PROGRESS over the list (round 52, option A): side by side
@@ -55,7 +45,7 @@ export function Boards({
     <div className={b.band}>
       <FocusBoard
         today={boards.today}
-        due={dueNow(boards, forecast, matches)}
+        due={dueNowOf(boards, forecast, matches)}
       />
       <ProgressBoard
         counts={counts}

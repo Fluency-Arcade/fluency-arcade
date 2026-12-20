@@ -1,5 +1,5 @@
 import type { LanguagePack } from "../../packs/types.ts";
-import type { FocusKind } from "./weakSpot.ts";
+import type { FocusKind } from "./focusKinds.ts";
 
 /** A focus kind's interface text: an app's translator (next-intl's on the web, use-intl's in the mobile app), which reads these keys. */
 type FocusCopy = (
@@ -25,9 +25,3 @@ export function focusKindName(
       return t(`wordbook.focus.kinds.${kind}`);
   }
 }
-
-/** The practice duel a focus kind is practised in: Word Strike that way, Gap Guard, or Matching pairs. */
-export const focusPractice = (
-  kind: FocusKind,
-): Exclude<FocusKind, "matching"> | "matching-pairs" =>
-  kind === "matching" ? "matching-pairs" : kind;
