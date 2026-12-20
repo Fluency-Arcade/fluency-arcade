@@ -400,8 +400,12 @@
 
 /* ---------- Layouts ---------- */
 
-/* Desktop and a landscape tablet: YOUR SESSION beside the board. */
-@media (width >= 900px) {
+/* Desktop and a landscape tablet: YOUR SESSION beside the board; under it on
+   a portrait tablet and a phone. The layout bands are globals.css's; below
+   900px wide (a phone held sideways) the board beside the panel is too narrow
+   for its values, so the panel stays under it there too. */
+@media (width >= 1200px),
+  (900px <= width < 1200px) and (orientation: landscape) {
   .layout {
     flex-direction: row;
     align-items: stretch;
