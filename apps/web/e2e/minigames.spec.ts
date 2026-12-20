@@ -52,6 +52,10 @@ import { t } from "./fixtures/text";
  */
 
 /** The round's prompt: the first paragraph on the board. */
+/** Stik's game over tip, once it says `line`. */
+const coachSays = (page: Page, line: string) =>
+  page.getByRole("status").filter({ hasText: line });
+
 const prompt = (page: Page) =>
   page.getByRole("main").getByRole("paragraph").first();
 
@@ -386,7 +390,27 @@ test("Ticket office: a traveller served, the next out of patience, then NO TICKE
   ).toBeVisible();
   await expect(page.getByText(t("numbers.served", { n: 1 }))).toBeVisible();
   await expect(page.getByText(/ · SERVED 1$/)).toBeVisible();
+  // Ticket office keeps no word history: a guest is asked to sign in, never promised a practice list.
+  await expect(coachSays(page, en.coach.guest)).toBeVisible();
+  await expect(page.getByText(/practice list/)).toHaveCount(0);
 });
+
+signedIn(
+  "Ticket office: with no new best, an account's game over tip names no word and no Wordbook",
+  async ({ page }) => {
+    const boxes = page.getByRole("main").getByRole("textbox");
+
+    await startDuel(page, en.modes.numbers);
+    await expect(boxes).toBeEditable();
+    await playToGameOver(page, RULES.startHearts);
+
+    await expect(coachSays(page, en.coach.overUnkept)).toBeVisible();
+    await expect(page.getByText(en.coach.overGeneral)).toHaveCount(0);
+    await expect(
+      page.getByRole("link", { name: en.wordbook.gameOverLink }),
+    ).toHaveCount(0);
+  },
+);
 
 test("Ticket office: SLOWER and S say it slower, Space again while the ticket is empty", async ({
   page,
