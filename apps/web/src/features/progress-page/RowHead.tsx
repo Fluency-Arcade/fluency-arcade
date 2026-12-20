@@ -8,13 +8,24 @@ import { slowPips } from "@fluency-arcade/core/features/progress-page/ring";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
-import { chevron } from "../wordbook/WordbookIcons";
 import { Chip } from "./Chip";
 import { percentText, secondsText } from "./figureText";
 import { Ring } from "./Ring";
 
 import b from "./breakdown.module.css";
 import p from "./progress.module.css";
+
+/** The card's ▼ (▲ once open, by its CSS), as round 73's boards draw it. */
+const toggle = (
+  <span className={b.toggle} aria-hidden="true">
+    <svg viewBox="0 0 7 4" shapeRendering="crispEdges">
+      <path
+        fill="currentColor"
+        d="M0 0h7v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1z"
+      />
+    </svg>
+  </span>
+);
 
 /** A change this week, read out in words; nothing in the row's first week. */
 async function WeekChip({ n, first }: { n: number | null; first: boolean }) {
@@ -156,7 +167,7 @@ async function Lines({
 }
 
 /**
- * One row's card (round 73, option B): its name and the chevron, a RIGHT
+ * One row's card (round 73, option B): its name and its ▼, a RIGHT
  * ring with the share in it beside RIGHT's change this week, SOLID now
  * (a topic row's out of its words) with its change this week and SPEED
  * with five too-slow pips and the share, then the small SOLID chart. While
@@ -180,7 +191,7 @@ export async function RowHead({
     <>
       <span className={b.nameLine}>
         <span className={b.name}>{name}</span>
-        {!unplayed && chevron}
+        {!unplayed && toggle}
       </span>
       <span className={b.body}>
         <Ring

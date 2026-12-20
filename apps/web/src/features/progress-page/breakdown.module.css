@@ -5,8 +5,9 @@
  * portrait, one on a phone. An opened card spans the row, its four charts
  * beside it from tablet landscape up and under it below. Breakdown rings
  * 72px (64px on a phone), its charts 53px. Pixel rules: 4px borders,
- * square corners, unblurred shadows, no motion. Breakpoints from the
- * layouts in globals.css; the board's tablet landscape is 1000px.
+ * square corners, unblurred shadows, no motion. The layout breaks on the
+ * page's width (the `progress` container in progress.module.css), not the
+ * viewport's; a phone's smaller sizes stay on globals.css's layouts.
  */
 
 .table {
@@ -30,8 +31,10 @@
 
 .top > .switch {
   grid-template-columns: none;
+  grid-column: auto;
   grid-auto-columns: minmax(0, 1fr);
   grid-auto-flow: column;
+  margin-inline-start: auto;
   background: var(--ink);
   border-color: var(--ink);
 }
@@ -108,18 +111,27 @@
   font-weight: 400;
 }
 
-/* The chevron, from the Wordbook's rows. */
-.nameLine > span:last-child:not(.name) {
+/* The board's filled ▼, ▲ once open. */
+.toggle {
+  display: grid;
+  flex: none;
+  place-items: center;
   width: 36px;
   height: 36px;
+  color: var(--ink);
+  background: var(--track);
 }
 
-.head[aria-expanded="true"] .nameLine > span:last-child {
+.toggle > svg {
+  width: 14px;
+}
+
+.head[aria-expanded="true"] .toggle {
   color: #fff;
   background: var(--ink);
 }
 
-.head[aria-expanded="true"] .nameLine > span:last-child svg {
+.head[aria-expanded="true"] .toggle > svg {
   transform: rotate(180deg);
 }
 
@@ -297,9 +309,9 @@
   grid-row: 2 / 4;
 }
 
-/* ---------- Below tablet landscape: two across, an opened card's charts under it ---------- */
+/* ---------- Under 900px: two across, an opened card's charts under it ---------- */
 
-@media (width < 1000px) {
+@container progress (width < 900px) {
   .cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -311,21 +323,19 @@
   .opened {
     margin: 0 12px 12px;
   }
+}
 
+/* ---------- Under 1040px: an opened card's charts two by two ---------- */
+
+@container progress (width < 1040px) {
   .charts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/* ---------- Phone: one across, the switch two by two ---------- */
+/* ---------- Under 560px: one across, the switch two by two ---------- */
 
-@media (width < 600px) {
-  .table {
-    padding: 12px;
-    border-width: 3px;
-    box-shadow: 6px 6px 0 #000;
-  }
-
+@container progress (width < 560px) {
   .top > .switch {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-auto-flow: row;
@@ -336,6 +346,16 @@
   .cards {
     grid-template-columns: minmax(0, 1fr);
     gap: 10px;
+  }
+}
+
+/* ---------- Phone: the smaller sizes ---------- */
+
+@media (width < 600px) {
+  .table {
+    padding: 12px;
+    border-width: 3px;
+    box-shadow: 6px 6px 0 #000;
   }
 
   .ring {
