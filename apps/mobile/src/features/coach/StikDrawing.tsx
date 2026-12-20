@@ -90,6 +90,8 @@ export function StikDrawing({
       <View style={styles.frame}>
         <Animated.Image
           source={stikSheet}
+          // Android fades a new image in over 300 ms; Stik shows at once.
+          fadeDuration={0}
           style={[
             styles.sheet,
             {
