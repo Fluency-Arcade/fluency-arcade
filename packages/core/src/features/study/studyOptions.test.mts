@@ -10,6 +10,7 @@ import { describe, it } from "node:test";
 import { HISTORY_LIMITS } from "../../config/game.ts";
 import {
   directionOpen,
+  openingWay,
   sessionSize,
   sizeMax,
   sizeMin,
@@ -97,5 +98,23 @@ describe("sessionSize", () => {
     assert.equal(sizeMin("flashcards", 12), 1);
     assert.equal(sessionSize(2, 12, false, "matching-pairs"), 5);
     assert.equal(sessionSize(2, 12, false, "flashcards"), 2);
+  });
+});
+
+describe("openingWay", () => {
+  it("keeps the remembered way while it has cards due", () => {
+    assert.equal(
+      openingWay("toTarget", { toTarget: 3, toBase: 5 }),
+      "toTarget",
+    );
+  });
+
+  it("opens on the other way when only it has cards due", () => {
+    assert.equal(openingWay("toTarget", { toTarget: 0, toBase: 3 }), "toBase");
+    assert.equal(openingWay("toBase", { toTarget: 2, toBase: 0 }), "toTarget");
+  });
+
+  it("keeps the remembered way when nothing is due", () => {
+    assert.equal(openingWay("toBase", { toTarget: 0, toBase: 0 }), "toBase");
   });
 });

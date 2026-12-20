@@ -1,4 +1,4 @@
-import { PRACTICE_MIN_MISSED, STUDY } from "@fluency-arcade/core/config/game";
+import { PRACTICE_MIN_MISSED } from "@fluency-arcade/core/config/game";
 import { en } from "@fluency-arcade/core/i18n/en";
 import gaps from "@fluency-arcade/core/packs/es-en/gaps.json";
 import { expect, type Page } from "@playwright/test";
@@ -100,9 +100,9 @@ test("a DUE session rates each card, brings AGAIN back, and empties the deck", a
   ).toBeVisible();
   await end.getByRole("button", { name: en.study.end.back }).click();
 
-  // DUE is empty now, so DECK opens on NEW WORDS.
-  await expect(option(page, deck)).toContainText(en.study.sets.new);
-  await expect(startStudy(page, STUDY.size)).toBeVisible();
+  // DUE is empty now: DECK stays on it, with nothing to study.
+  await expect(option(page, deck)).toContainText(en.study.sets.due);
+  await expect(page.getByText(en.study.board.nothing)).toBeVisible();
 });
 
 test("a DUE deck studied as Word Strike plays its practice duel, and BACK comes back to study mode", async ({
@@ -428,7 +428,7 @@ test("a BOTH session asks each card in the way it's due, and empties DUE both wa
 
   await expect(end).toContainText(t("study.end.studied", { n: 2 }));
   await end.getByRole("button", { name: en.study.end.back }).click();
-  await expect(option(page, deck)).toContainText(en.study.sets.new);
+  await expect(page.getByText(en.study.board.nothing)).toBeVisible();
 });
 
 test("SIZE's slider deals fewer cards", async ({ page, signedIn }) => {
@@ -476,14 +476,43 @@ test("the board works by keyboard alone: ↑/↓ move the cursor, ←/→ change
     { daysAgo: 1, rounds: [wrong(WORDS[0]), wrong(WORDS[1])] },
   ]);
   await openStudy(page);
-  // DECK, then LEVEL (on, as DECK is on NEW WORDS), then DIRECTION.
-  await page.keyboard.press("ArrowDown");
-  await page.keyboard.press("ArrowDown");
-  await page.keyboard.press("ArrowRight");
-  await expect(option(page, direction)).toContainText(TO_TARGET);
   await expect(option(page, deck)).toContainText(en.study.sets.due);
+  // DECK, then DIRECTION (past LEVEL, greyed off NEW WORDS), then SIZE.
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("ArrowLeft");
+  await expect(option(page, size).getByRole("slider")).toHaveAttribute(
+    "aria-valuetext",
+    t("study.count", { n: 1, total: 2 }),
+  );
   await page.keyboard.press("Enter");
   await expect(sessionTitle(page, en.study.sets.due)).toBeVisible();
+  await expect(
+    page.getByRole("img", { name: t("study.countAria", { n: 1, total: 1 }) }),
+  ).toBeVisible();
+});
+
+test("DECK opens on DUE in the way cards are due, and stepping DIRECTION leaves it there", async ({
+  page,
+  signedIn,
+}) => {
+  // Due English → target only; study mode remembers target → English.
+  await seedHistory(signedIn.id, [
+    { daysAgo: 1, rounds: [wrong(WORDS[0]), wrong(WORDS[1])] },
+  ]);
+  await openStudy(page);
+  await expect(option(page, deck)).toContainText(en.study.sets.due);
+  await expect(option(page, direction)).toContainText(TO_TARGET);
+  await expect(startStudy(page, 2)).toBeVisible();
+
+  await stepOnce(page, direction);
+  await expect(option(page, direction)).toContainText(en.study.board.both);
+  await expect(option(page, deck)).toContainText(en.study.sets.due);
+  await stepOnce(page, direction);
+  await expect(option(page, direction)).toContainText(TO_BASE);
+  // Nothing is due this way, but DECK is only DECK's to change.
+  await expect(option(page, deck)).toContainText(en.study.sets.due);
+  await expect(page.getByText(en.study.board.nothing)).toBeVisible();
 });
 
 test("LAST GAME holds the words missed in the account's last game", async ({

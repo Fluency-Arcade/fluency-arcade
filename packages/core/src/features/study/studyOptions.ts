@@ -25,6 +25,21 @@ export const directionOpen = (
   type: StudyExercise,
 ): boolean => direction !== "both" || type === "flashcards";
 
+/**
+ * The single direction DIRECTION opens on when DECK opens on DUE: the
+ * remembered one, unless it has no card due and the other way has, so
+ * DUE never opens empty while cards are due (#1090). `due` counts each
+ * way's due cards.
+ */
+export function openingWay(
+  remembered: Direction,
+  due: Readonly<Record<Direction, number>>,
+): Direction {
+  const other = remembered === "toTarget" ? "toBase" : "toTarget";
+
+  return due[remembered] === 0 && due[other] > 0 ? other : remembered;
+}
+
 /** SIZE's least value: a drill's practice duel needs `PRACTICE_MIN_MISSED` words (fewer when the deck has fewer). */
 export const sizeMin = (type: StudyExercise, count: number): number =>
   Math.min(type === "flashcards" ? 1 : PRACTICE_MIN_MISSED, count);

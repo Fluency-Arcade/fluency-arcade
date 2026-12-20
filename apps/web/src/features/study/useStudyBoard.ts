@@ -9,6 +9,7 @@ import {
 } from "@fluency-arcade/core/features/study/studyExercises";
 import {
   directionOpen,
+  openingWay,
   sessionSize,
   sizeMax,
   sizeMin,
@@ -42,7 +43,9 @@ export type StudyChoice = {
 
 /**
  * The options board's choices (#1090): DECK opens on the deck a link asks
- * for, else DUE when anything is due, else NEW WORDS, and SIZE at
+ * for, else DUE when anything is due either way (DIRECTION then on a way
+ * with cards due), else NEW WORDS, and only DECK's own arrows change it
+ * after; SIZE opens at
  * `STUDY.size` (all of LAST GAME's words from a game over); DIRECTION and
  * TYPE are remembered, LEVEL is the shared difficulty. Each row steps
  * past the values it can't take now: an empty deck, a type the deck has
@@ -70,21 +73,33 @@ export function useStudyBoard({
   boardRef: RefObject<HTMLElement | null>;
   onStart: (choice: StudyChoice) => void;
 }) {
-  const single = studyDirection.useValue();
+  const remembered = studyDirection.useValue();
   const both = studyBoth.useValue();
   const storedType = studyType.useValue();
   const { difficulty, setDifficulty } = useSoloSettings();
-  const direction: StudyDirection =
-    both === "both" && storedType === "flashcards" ? "both" : single;
-  // Null until DECK is stepped: the opening deck follows the stored
-  // direction, which the hydration render doesn't know yet.
-  const [chosenSet, setSet] = useState<StudySet | null>(null);
+  // Fixed as the screen opens, from the shelf alone (no stored setting),
+  // so no other row's step changes it.
+  const [openedOn] = useState<StudySet>(
+    () => opening ?? (shelf && shelf.dueDecks.both.words === 0 ? "new" : "due"),
+  );
+  const [set, setSet] = useState(openedOn);
+  // Until the player steps DIRECTION, a DUE opening takes the way with
+  // cards due when the remembered one has none.
+  const [wayPicked, setWayPicked] = useState(false);
   const [chosenSize, setChosenSize] = useState<number | null>(null);
   const [row, setRow] = useState<BoardRow>("deck");
 
+  const single =
+    wayPicked || openedOn !== "due" || shelf === null
+      ? remembered
+      : openingWay(remembered, {
+          toTarget: shelf.dueDecks.toTarget.words,
+          toBase: shelf.dueDecks.toBase.words,
+        });
+  const direction: StudyDirection =
+    both === "both" && storedType === "flashcards" ? "both" : single;
   const deckOf = (s: StudySet) =>
     boardDeck(s, shelf, linked, direction, difficulty);
-  const set = chosenSet ?? opening ?? (hasWords(deckOf("due")) ? "due" : "new");
   const deck = deckOf(set);
   const type = playedExercise(storedType, deck);
   const count = exerciseWords(type, deck);
@@ -109,6 +124,8 @@ export function useStudyBoard({
   };
 
   const pickDirection = (d: StudyDirection) => {
+    setWayPicked(true);
+
     if (d === "both") {
       studyType.set("flashcards");
       studyBoth.set("both");
