@@ -273,6 +273,9 @@
 
   /* Its name, the bars with room over them for the newest value, the dates. */
   grid-template-rows: var(--mini-head, 14px) 67px 14px;
+
+  /* Held to the chart's width, so no line's own width widens it (WebKit sized the auto column past its card at 390px). */
+  grid-template-columns: minmax(0, 1fr);
   gap: 6px;
   min-width: 0;
   margin: 0;

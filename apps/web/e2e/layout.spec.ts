@@ -1109,12 +1109,15 @@ signedIn(
             parseFloat(css.paddingRight);
 
           return [...box.querySelectorAll("*")]
-            .map((el) => el.getBoundingClientRect())
+            .map((el) => ({ el, e: el.getBoundingClientRect() }))
             .filter(
-              (e) =>
+              ({ e }) =>
                 e.width > 1 && (e.left < left - 0.5 || e.right > right + 0.5),
             )
-            .map((e) => `${String(e.left)}–${String(e.right)}`);
+            .map(
+              ({ el, e }) =>
+                `${String(el.getAttribute("class"))} ${String(e.left)}–${String(e.right)} (${String(left)}–${String(right)})`,
+            );
         }),
       );
 
