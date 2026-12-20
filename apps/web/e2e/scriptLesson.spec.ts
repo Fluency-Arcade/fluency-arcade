@@ -104,6 +104,49 @@ test("LEARN HANGUL: MEET says each letter, the drill marks a wrong pick and says
   ).toBeVisible();
 });
 
+test("LEARN HANGUL by keyboard alone: Enter on PRACTISE, keys 1 to 4, through HANGUL DONE, AGAIN and PLAY", async ({
+  page,
+}) => {
+  await page.goto("/read");
+  await expectHydrated(page.getByRole("button", { name: en.script.practise }));
+
+  for (let group = 1; group <= 8; group++) {
+    // Focus is on PRACTISE each time MEET opens, the last drill's answers gone.
+    await expect(
+      page.getByRole("button", { name: en.script.practise }),
+    ).toBeFocused();
+    await page.keyboard.press("Enter");
+
+    for (let n = 1; n <= SCRIPT_LESSON.drillRounds; n++) {
+      await answer(page, n, true);
+    }
+  }
+
+  await expect(
+    page.getByRole("heading", { name: en.script.hangul.done }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("list", {
+      name: t("script.chart", { done: 40, total: 40 }),
+    }),
+  ).toBeVisible();
+  const play = page.getByRole("link", { name: en.script.play });
+
+  // PLAY leaves as BACK does: to `/` when the lesson wasn't opened from a retake.
+  await expect(play).toBeFocused();
+  await expect(play).toHaveAttribute("href", "/");
+
+  await page.getByRole("button", { name: en.script.again }).click();
+  await expect(
+    page.getByRole("list", { name: t("script.chart", { done: 0, total: 40 }) }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", {
+      name: t("script.letter", { letter: "ㅏ", sound: "a" }),
+    }),
+  ).toBeVisible();
+});
+
 test.describe("on a pack with no script lesson", () => {
   test.use({ guestPack: "es-en", voiceLang: "es-ES" });
 
