@@ -22,7 +22,7 @@ import {
   type RoundRules,
   targetText,
 } from "../../types.ts";
-import { gapPool, startGapDraw } from "../gap-guard/gapGuardRounds.ts";
+import { startGapDraw } from "../gap-guard/gapGuardRounds.ts";
 import {
   choiceDraw,
   withWordChoices,
@@ -32,6 +32,7 @@ import {
   fullSentence,
   isBuildable,
 } from "../sentence-building/sentenceBuildingRounds.ts";
+import { drawGaps } from "../shared/topicWords.ts";
 import { drawWords } from "../shared/wordMix.ts";
 import { closeSentenceChoices } from "./closeSentences.ts";
 import {
@@ -179,18 +180,19 @@ export const sampleTypedListeningRound = (pack: LanguagePack): Round =>
 
 /**
  * What Dance-off deals for these settings (#839): with SENTENCES the
- * difficulty's gap sentences (only those short enough to build with BUILD,
- * all of them when none are), none when the pack has too few; and the time
+ * difficulty's gap sentences, only the topic's with one (#1004), and only
+ * those short enough to build with BUILD (all of them when none are); none
+ * when the pack has too few; and the time
  * each answer plays at (#858). A sentence picked from four reads four
  * sentences, so it gets BUILD's time.
  */
 function dealOf(
   pack: LanguagePack,
-  { text, answerBy, difficulty }: MinigameOptions,
+  { text, answerBy, difficulty, topic }: MinigameOptions,
 ): { sentences: GapPrompt[]; fuse: DanceFuse } {
   const sentences =
     text === "sentences" && hasListeningSentences(pack)
-      ? gapPool(pack, difficulty)
+      ? drawGaps(pack, difficulty, topic)
       : [];
   const buildable = sentences.filter(isBuildable);
 

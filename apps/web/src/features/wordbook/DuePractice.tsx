@@ -3,7 +3,7 @@
 import { PRACTICE_MIN_MISSED } from "@fluency-arcade/core/config/game";
 import {
   askableIn,
-  type DueItem,
+  type DueNow,
   duePractice,
   practiceMinutes,
 } from "@fluency-arcade/core/features/wordbook/dueToday";
@@ -18,16 +18,6 @@ import { playIcon } from "./WordbookIcons";
 
 import b from "./boards.module.css";
 import w from "./wordbook.module.css";
-
-/** DUE TODAY's numbers, following the search and filters. */
-export type DueNow = {
-  /** The DUE count. */
-  count: number;
-  /** The due tomorrow count. */
-  tomorrow: number;
-  /** The DUE items, lowest recall chance first. */
-  items: DueItem[];
-};
 
 /** Where PRACTISE goes while its numbers load, its size. */
 export function DueBlock() {

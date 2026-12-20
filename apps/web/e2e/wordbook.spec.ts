@@ -153,3 +153,40 @@ test("a word opened to its card: DUE, its facts and its game", async ({
   ).toBeVisible();
   await expect(answersChart(page, 1, /wrong$/)).toBeVisible();
 });
+
+test("TOPIC keeps only its words, stays on reload and clears", async ({
+  page,
+}) => {
+  const homeDue = MISSED.filter((w) =>
+    ("topics" in w ? (w.topics ?? []) : []).includes("home"),
+  ).length;
+
+  await openWordbook(page);
+  await page
+    .getByRole("button", { name: new RegExp(`^${en.wordbook.filterButton}`) })
+    .click();
+
+  const dialog = page.getByRole("dialog", { name: en.wordbook.filterTitle });
+  const topic = dialog.getByRole("combobox", { name: en.topics.label });
+
+  await expect(topic).toHaveValue("all");
+  await topic.selectOption({ label: en.topics.names.home });
+  await dialog.getByRole("button", { name: en.title.close }).click();
+  await expect(page).toHaveURL("/wordbook?topic=home");
+  await expectCount(page, "due", homeDue, DUE_COUNT);
+  await expect(group(page, "learning")).toBeHidden();
+  await expect(
+    page.getByRole("button", { name: t("wordbook.filterOn", { n: 1 }) }),
+  ).toBeVisible();
+
+  await page.reload();
+  await expectCount(page, "due", homeDue, DUE_COUNT);
+
+  await page
+    .getByRole("button", { name: new RegExp(`^${en.wordbook.filterButton}`) })
+    .click();
+  await dialog.getByRole("link", { name: en.wordbook.clearFilters }).click();
+  await expect(page).toHaveURL("/wordbook");
+  await expectCount(page, "due", DUE_COUNT);
+  await expectCount(page, "learning", 1);
+});

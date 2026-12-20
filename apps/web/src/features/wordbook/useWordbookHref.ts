@@ -1,4 +1,5 @@
 import { packTiers } from "@fluency-arcade/core/features/wordbook/wordbookFilter";
+import { offeredTopics } from "@fluency-arcade/core/game/minigames/shared/topicWords";
 
 import { usePackContent } from "@/features/language/usePackContent";
 import { wordbookHref } from "@/features/wordbook/wordbookUrl";
@@ -12,7 +13,9 @@ import { useWordbookMemory } from "./useWordbookMemory";
  */
 export function useWordbookHref(packId: string): string {
   const content = usePackContent(packId);
-  const tiers = content ? packTiers(content) : [];
+  const offer = content
+    ? { tiers: packTiers(content), topics: offeredTopics(content) }
+    : { tiers: [], topics: [] };
 
-  return wordbookHref(useWordbookMemory(packId, tiers));
+  return wordbookHref(useWordbookMemory(packId, offer));
 }

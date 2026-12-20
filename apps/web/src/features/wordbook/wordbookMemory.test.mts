@@ -10,11 +10,16 @@ import { NO_FILTERS } from "@fluency-arcade/core/features/wordbook/wordbookFilte
 
 import { parseMemory } from "./wordbookMemory.ts";
 
+const OFFER = { tiers: [1, 2], topics: ["food", "home"] as const };
+
 describe("parseMemory", () => {
   it("restores the search and filters", () => {
     assert.deepEqual(
-      parseMemory(JSON.stringify({ text: "ca", game: "gap", tier: 2 }), [1, 2]),
-      { ...NO_FILTERS, text: "ca", game: "gap", tier: 2 },
+      parseMemory(
+        JSON.stringify({ text: "ca", game: "gap", tier: 2, topic: "food" }),
+        OFFER,
+      ),
+      { ...NO_FILTERS, text: "ca", game: "gap", tier: 2, topic: "food" },
     );
   });
 
@@ -28,19 +33,30 @@ describe("parseMemory", () => {
           run: "3",
           order: "most",
         }),
-        [1, 2],
+        OFFER,
       ),
       { ...NO_FILTERS, game: "typing" },
     );
   });
 
   it("drops a tier the pack doesn't have", () => {
-    assert.equal(parseMemory(JSON.stringify({ tier: 9 }), [1, 2]).tier, "all");
+    assert.equal(parseMemory(JSON.stringify({ tier: 9 }), OFFER).tier, "all");
+  });
+
+  it("drops a topic the pack doesn't offer, or doesn't exist", () => {
+    assert.equal(
+      parseMemory(JSON.stringify({ topic: "travel" }), OFFER).topic,
+      "all",
+    );
+    assert.equal(
+      parseMemory(JSON.stringify({ topic: "space" }), OFFER).topic,
+      "all",
+    );
   });
 
   it("starts fresh on nothing stored or something unreadable", () => {
-    assert.deepEqual(parseMemory(null, [1]), NO_FILTERS);
-    assert.deepEqual(parseMemory("{oops", [1]), NO_FILTERS);
-    assert.deepEqual(parseMemory("3", [1]), NO_FILTERS);
+    assert.deepEqual(parseMemory(null, OFFER), NO_FILTERS);
+    assert.deepEqual(parseMemory("{oops", OFFER), NO_FILTERS);
+    assert.deepEqual(parseMemory("3", OFFER), NO_FILTERS);
   });
 });

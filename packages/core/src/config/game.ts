@@ -295,8 +295,9 @@ export const WORD_MIX = {
 
 /**
  * A topic is offered in a pack once it has this many askable words (#593),
- * and a draw that has fewer of the topic's words at its difficulty is
- * topped up to this many from the topic's higher tiers.
+ * or for SENTENCES this many askable gap sentences (#1004), and a draw that
+ * has fewer of the topic's at its difficulty is topped up to this many from
+ * the topic's higher tiers.
  */
 export const TOPIC_MIN_WORDS = 20;
 
@@ -359,12 +360,6 @@ export const WORDBOOK = {
   tomorrowHours: 24,
   /** Weeks PROGRESS's charts draw at most, this week last. */
   chartWeeks: 6,
-  /** Answers a prompt kind needs in the week to count for FOCUS TODAY's weak spot. */
-  focusWeakAnswers: 10,
-  /** Points of right answers FOCUS TODAY's weak spot sits at least below the rest of the week's answers. */
-  focusWeakGap: 10,
-  /** Most focus items FOCUS TODAY picks: as many as a practice duel needs. */
-  focusItems: PRACTICE_MIN_MISSED,
   /** Most DUE items FOCUS TODAY's PRACTISE asks at once, lowest recall chance first. */
   duePracticeMax: 20,
   /** Days of right answers the average answer time behind ABOUT N MIN reads. */
@@ -528,4 +523,15 @@ export const LEVEL_CHECK = {
   nudgeMinRounds: 10,
   nudgeUpShare: 0.9,
   nudgeDownShare: 0.4,
+} as const;
+
+/** The script lesson (#995, round 71 option D). */
+export const SCRIPT_LESSON = {
+  /** A group's drill rounds; each of its letters is asked at least once. */
+  drillRounds: 8,
+  /** A drill round's answers: the letter's sound and three wrong ones. */
+  answers: 4,
+  /** How long a right pick shows before the next round, and a wrong one (long enough to hear the letter said). */
+  rightBeatMs: 700,
+  wrongBeatMs: 1_500,
 } as const;

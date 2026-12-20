@@ -1,8 +1,8 @@
 "use client";
 
 import {
+  bookForecast,
   type DueForecast,
-  dueForecast,
 } from "@fluency-arcade/core/features/wordbook/dueForecast";
 import { itemFacts } from "@fluency-arcade/core/features/wordbook/itemFacts";
 import { LABELS } from "@fluency-arcade/core/features/wordbook/itemLabel";
@@ -35,13 +35,7 @@ function forecastOf(
   book: WordbookGroups,
   matches: GroupedEntry[] | "loading" | null,
 ): DueForecast | null {
-  if (matches === "loading") {
-    return null;
-  }
-
-  return matches
-    ? dueForecast(matches, book.at)
-    : { due: book.counts.due, tomorrow: book.tomorrow };
+  return matches === "loading" ? null : bookForecast(book, matches);
 }
 
 /**

@@ -165,6 +165,30 @@ export const en = {
     /** The link to take the check again. */
     findMyLevel: "FIND MY LEVEL",
   },
+  /** The script lesson at `/read` (#995, round 71 option D), opened by NOT YET on the level check. */
+  script: {
+    pageTitle: "Learn to read",
+    group: "GROUP {n} OF {of}",
+    groupShort: "{n}/{of}",
+    skip: "SKIP",
+    /** The chart strip's name for screen readers. */
+    chart: "{done} of {total} letters learnt",
+    meet: "MEET {n} LETTERS",
+    meetLabel: "Letters to meet",
+    /** A letter tile's or the drilled letter's name: the letter and its sound. */
+    letter: "{letter}, {sound}",
+    sayLetter: "{letter}: hear it",
+    practise: "PRACTISE",
+    progress: "Round {n} of {of}",
+    sounds: "Sounds",
+    count: "{n} LETTERS",
+    again: "AGAIN",
+    play: "PLAY",
+    /** By the pack's script: the bar's strip and the end's heading. */
+    hangul: { title: "LEARN HANGUL", done: "HANGUL DONE" },
+    japanese: { title: "LEARN HIRAGANA", done: "HIRAGANA DONE" },
+    han: { title: "LEARN CHINESE", done: "CHINESE DONE" },
+  },
   /** A solo game over's offer to move the difficulty, in the games after a level check (board Lv59Adjust). */
   levelNudge: {
     upTitle: "TOO EASY?",
@@ -1046,21 +1070,12 @@ export const en = {
   wordbook: {
     title: "WORDBOOK",
     pageTitle: "Wordbook",
-    /** FOCUS TODAY, over the list (board Wb52Focus): the focus items, the weak spot and PRACTISE. */
+    /** FOCUS TODAY, over the list (board Wb56F): DUE TODAY's PRACTISE and the trouble words. */
     focus: {
       title: "FOCUS TODAY",
-      count: "{n, plural, one {# ITEM} other {# ITEMS}}",
-      itemsLabel: "Items to practise",
-      weakTitle: "WEAK SPOT",
-      /** {kind} is a prompt kind as players see it (`kinds`, or "Korean to English"); {right} and {rest} are whole percents. */
-      weakLine:
-        "{kind}: {right}% right this week, against {rest}% for your other prompts.",
+      /** A prompt kind as players see it, where it isn't a direction ("Korean to English"). */
       kinds: { gap: "Gap sentences", matching: "Matching pairs" },
       practise: "PRACTISE",
-      practiseAria: "Practise these {n} items",
-      /** The disabled PRACTISE's name: a practice duel needs {n} items. */
-      practiseTooFew:
-        "PRACTISE needs {n} items to practise, and there {count, plural, one {is #} other {are #}}",
       nothing:
         "Nothing to practise yet. Play a few games and the items worth practising show up here each day.",
       /** DUE TODAY (board Wb56F): one button over the DUE items. */
@@ -1120,7 +1135,7 @@ export const en = {
     missedRowAria: "Wordbook: {n} missed words",
     missedRowAriaOne: "Wordbook: 1 missed word",
     gameOverLink: "OPEN WORDBOOK",
-    /** The search box and the Game, Difficulty, When and Run filters; each group has a visible label. */
+    /** The search box and the Game, Difficulty, When and Run filters (Topic's name is `topics.label`); each group has a visible label. */
     search: "Search words",
     gameFilter: "Game",
     difficultyFilter: "Difficulty",
@@ -1128,7 +1143,7 @@ export const en = {
     filterButton: "FILTER",
     /** FILTER's name for screen readers while filters are on. */
     filterOn: "FILTER: {n} on",
-    /** The web's filters dialog: Game and Difficulty. */
+    /** The web's filters dialog: Game, Difficulty and Topic. */
     filterTitle: "FILTERS",
     /** The row holding the search and FILTER, named for screen readers. */
     toolsLabel: "Search and filters",

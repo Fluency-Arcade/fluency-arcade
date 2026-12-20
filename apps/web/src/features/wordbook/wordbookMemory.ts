@@ -4,6 +4,9 @@ import {
   NO_FILTERS,
   type WordbookFilters,
 } from "@fluency-arcade/core/features/wordbook/wordbookFilter";
+import { TOPICS } from "@fluency-arcade/core/packs/topics";
+
+import { inPack, type PackOffer } from "./wordbookUrl.ts";
 
 /** One key per language pack: the whole Wordbook keeps one search and filters. */
 const keyOf = (packId: string) => `word-duel:wordbook:${packId}`;
@@ -16,11 +19,11 @@ const pick = <T extends string>(
 
 /**
  * The search and filters a stored string says, with anything unreadable or
- * out of range (a tier the pack no longer has) falling back to unset.
+ * out of range (a tier or topic the pack doesn't offer) falling back to unset.
  */
 export function parseMemory(
   raw: string | null,
-  tiers: readonly number[],
+  offer: PackOffer,
 ): WordbookFilters {
   let v: unknown;
 
@@ -36,12 +39,16 @@ export function parseMemory(
 
   const r = v as Record<string, unknown>;
 
-  return {
-    ...NO_FILTERS,
-    text: typeof r.text === "string" ? r.text : "",
-    game: pick(r.game, GAMES, "all"),
-    tier: typeof r.tier === "number" && tiers.includes(r.tier) ? r.tier : "all",
-  };
+  return inPack(
+    {
+      ...NO_FILTERS,
+      text: typeof r.text === "string" ? r.text : "",
+      game: pick(r.game, GAMES, "all"),
+      tier: typeof r.tier === "number" ? r.tier : "all",
+      topic: pick(r.topic, TOPICS, "all"),
+    },
+    offer,
+  );
 }
 
 /** The stored string for one pack, for `parseMemory`; null when none or storage is blocked. */
@@ -64,9 +71,12 @@ export function writeMemory(
     if (!filters || !isFiltering(filters)) {
       window.localStorage.removeItem(key);
     } else {
-      const { text, game, tier } = filters;
+      const { text, game, tier, topic } = filters;
 
-      window.localStorage.setItem(key, JSON.stringify({ text, game, tier }));
+      window.localStorage.setItem(
+        key,
+        JSON.stringify({ text, game, tier, topic }),
+      );
     }
   } catch {
     // Blocked storage: the Wordbook starts fresh each visit, as before.

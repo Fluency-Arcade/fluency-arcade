@@ -12,10 +12,11 @@ import type { PromptKind, Reason } from "../../game/types.ts";
 import {
   answerTimeMs,
   dueItems,
+  dueNow,
   duePractice,
   practiceMinutes,
 } from "./dueToday.ts";
-import type { FocusKind } from "./weakSpot.ts";
+import type { FocusKind } from "./focusKinds.ts";
 import type { LabelledItem } from "./wordbookLabels.ts";
 
 const NOW = new Date("2026-12-09T12:00:00Z");
@@ -143,5 +144,33 @@ describe("practiceMinutes", () => {
 
   it("is at least 1", () => {
     assert.equal(practiceMinutes(5, 1_000), 1);
+  });
+});
+
+describe("dueNow", () => {
+  const items = [
+    { itemId: "a", recall: 0.2, missKind: null },
+    { itemId: "b", recall: 0.4, missKind: "gap" as const },
+    { itemId: "c", recall: 0.6, missKind: null },
+  ];
+  const forecast = { due: 3, tomorrow: 2 };
+
+  it("is every DUE item and the counts while the search and filters are off", () => {
+    assert.deepEqual(dueNow(items, forecast, null), {
+      count: 3,
+      tomorrow: 2,
+      items,
+    });
+  });
+
+  it("keeps the DUE items the search and filters match, in their order", () => {
+    assert.deepEqual(
+      dueNow(items, { due: 2, tomorrow: 0 }, [
+        { itemId: "c" },
+        { itemId: "x" },
+        { itemId: "a" },
+      ]).items.map((d) => d.itemId),
+      ["a", "c"],
+    );
   });
 });

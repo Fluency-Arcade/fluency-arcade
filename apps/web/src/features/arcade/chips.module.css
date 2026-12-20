@@ -205,59 +205,6 @@
   background: var(--track);
 }
 
-/* TOPIC's native menu (#593): one box in the values' look, the chosen value gold, with a pixel caret. */
-.settingMenu::before {
-  position: absolute;
-  top: 50%;
-  right: calc(14px * var(--s));
-  z-index: 1;
-  width: calc(12px * var(--s));
-  height: calc(6px * var(--s));
-  pointer-events: none;
-  content: "";
-  background: var(--ink);
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    100% 33.33%,
-    83.33% 33.33%,
-    83.33% 66.67%,
-    66.67% 66.67%,
-    66.67% 100%,
-    33.33% 100%,
-    33.33% 66.67%,
-    16.67% 66.67%,
-    16.67% 33.33%,
-    0 33.33%
-  );
-  transform: translateY(-50%);
-}
-
-.settingSelect {
-  min-height: 44px;
-  padding: 0 calc(40px * var(--s)) 0 calc(12px * var(--s));
-  font: inherit;
-  font-size: calc(14px * var(--s));
-  font-weight: 700;
-  color: var(--ink);
-  letter-spacing: 2px;
-  appearance: none;
-  cursor: pointer;
-  background: var(--accent);
-  border: 4px solid var(--ink);
-  border-radius: 0;
-}
-
-.grey .settingMenu::before {
-  background: var(--muted);
-}
-
-.settingSelect:disabled {
-  color: var(--muted);
-  cursor: default;
-  background: var(--track);
-}
-
 .settingsFoot {
   display: flex;
   gap: calc(16px * var(--s));
@@ -318,13 +265,6 @@
 
   .settingValue + .settingValue {
     margin-inline-start: -3px;
-  }
-
-  .settingSelect {
-    min-height: 42px;
-    font-size: 11px;
-    letter-spacing: 1px;
-    border-width: 3px;
   }
 
   .settingsFoot {

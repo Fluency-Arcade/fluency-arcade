@@ -35,9 +35,9 @@ const entries = [
   entry("gone", daysAgo(0)),
 ];
 const facts: Record<string, ItemFacts> = {
-  cafe: { tier: 1, words: ["café", "coffee"] },
-  gato: { tier: 2, words: ["gato", "cat"] },
-  casa: { tier: 1, words: ["casa", "house", "home"] },
+  cafe: { tier: 1, words: ["café", "coffee"], topics: ["food"] },
+  gato: { tier: 2, words: ["gato", "cat"], topics: ["home"] },
+  casa: { tier: 1, words: ["casa", "house", "home"], topics: ["home"] },
 };
 const ids = (f: Parameters<typeof filterEntries>[1]) =>
   filterEntries(entries, f, (id) => facts[id], NOW).map((e) => e.itemId);
@@ -61,10 +61,10 @@ describe("filterEntries", () => {
       entry("gogo", daysAgo(1), "toBase"),
     ];
     const kanaFacts: Record<string, ItemFacts> = {
-      tenki: { tier: 1, words: ["天気", "てんき", "weather"] },
-      denki: { tier: 1, words: ["電気", "でんき", "electricity"] },
-      koko: { tier: 1, words: ["ここ", "here"] },
-      gogo: { tier: 1, words: ["午後", "ごご", "p.m."] },
+      tenki: { tier: 1, words: ["天気", "てんき", "weather"], topics: [] },
+      denki: { tier: 1, words: ["電気", "でんき", "electricity"], topics: [] },
+      koko: { tier: 1, words: ["ここ", "here"], topics: [] },
+      gogo: { tier: 1, words: ["午後", "ごご", "p.m."], topics: [] },
     };
     const search = (text: string) =>
       filterEntries(
@@ -116,6 +116,56 @@ describe("filterEntries", () => {
       ["cafe", "casa"],
     );
     assert.deepEqual(ids({ ...NO_FILTERS, text: "zzz" }), []);
+  });
+});
+
+describe("Topic filter", () => {
+  const withPhrase = [...entries, entry("hola", daysAgo(1), "toBase")];
+  const withFacts: Record<string, ItemFacts> = {
+    ...facts,
+    hola: { tier: 1, words: ["hola", "hello"], topics: [] },
+  };
+  const topicIds = (f: Parameters<typeof filterEntries>[1]) =>
+    filterEntries(withPhrase, f, (id) => withFacts[id], NOW).map(
+      (e) => e.itemId,
+    );
+
+  it("changes nothing under ALL", () => {
+    assert.deepEqual(topicIds({ ...NO_FILTERS, topic: "all" }), [
+      "cafe",
+      "gato",
+      "casa",
+      "hola",
+    ]);
+  });
+
+  it("keeps only the words tagged with the topic", () => {
+    assert.deepEqual(topicIds({ ...NO_FILTERS, topic: "home" }), [
+      "gato",
+      "casa",
+    ]);
+    assert.deepEqual(topicIds({ ...NO_FILTERS, topic: "food" }), ["cafe"]);
+    assert.deepEqual(topicIds({ ...NO_FILTERS, topic: "travel" }), []);
+  });
+
+  it("drops items with no topics, such as phrases, while a topic is on", () => {
+    assert.ok(!topicIds({ ...NO_FILTERS, topic: "food" }).includes("hola"));
+  });
+
+  it("combines with the tier, the game and the search", () => {
+    assert.deepEqual(topicIds({ ...NO_FILTERS, topic: "home", tier: 1 }), [
+      "casa",
+    ]);
+    assert.deepEqual(topicIds({ ...NO_FILTERS, topic: "home", game: "gap" }), [
+      "gato",
+    ]);
+    assert.deepEqual(topicIds({ ...NO_FILTERS, topic: "home", text: "cat" }), [
+      "gato",
+    ]);
+    assert.deepEqual(
+      topicIds({ ...NO_FILTERS, topic: "food", text: "cat" }),
+      [],
+    );
   });
 });
 
@@ -206,6 +256,7 @@ describe("isFiltering", () => {
     assert.equal(isFiltering({ ...NO_FILTERS, tier: 2 }), true);
     assert.equal(isFiltering({ ...NO_FILTERS, when: "30" }), true);
     assert.equal(isFiltering({ ...NO_FILTERS, run: "2" }), true);
+    assert.equal(isFiltering({ ...NO_FILTERS, topic: "food" }), true);
   });
 });
 
@@ -220,9 +271,17 @@ describe("filtersOn", () => {
       2,
     );
     assert.equal(
-      filtersOn({ text: "", game: "match", tier: 1, when: "7", run: "3" }),
+      filtersOn({
+        text: "",
+        game: "match",
+        tier: 1,
+        when: "7",
+        run: "3",
+        topic: "all",
+      }),
       4,
     );
+    assert.equal(filtersOn({ ...NO_FILTERS, game: "gap", topic: "food" }), 2);
   });
 });
 

@@ -24,9 +24,13 @@ import { finishLevelCheck } from "./server/levelCheckDone";
  * `finish` sets the difficulty found (none on SKIP) and leaves, `begin`
  * starts the bands at WHERE ARE YOU?'s answer (BRAND NEW: EASY and done),
  * `readScript` answers CAN YOU READ …? (YES: WHERE ARE YOU?, NOT YET: as
- * BRAND NEW).
+ * BRAND NEW, then the script lesson where the pack has one, #995).
  */
-export function useLevelCheck(deck: LevelDeck, place: LevelPlace) {
+export function useLevelCheck(
+  deck: LevelDeck,
+  place: LevelPlace,
+  hasLesson: boolean,
+) {
   const [state, dispatch] = useReducer(
     (s: LevelCheckState, a: LevelCheckAction) => levelCheck(deck, s, a),
     deck.pack,
@@ -34,7 +38,7 @@ export function useLevelCheck(deck: LevelDeck, place: LevelPlace) {
   );
   const [leaving, startLeaving] = useTransition();
 
-  const finish = (difficulty: Difficulty | null) => {
+  const finish = (difficulty: Difficulty | null, toLesson = false) => {
     if (leaving) {
       return;
     }
@@ -45,7 +49,7 @@ export function useLevelCheck(deck: LevelDeck, place: LevelPlace) {
     }
 
     startLeaving(async () => {
-      await finishLevelCheck(place);
+      await finishLevelCheck(place, toLesson);
     });
   };
 
@@ -72,6 +76,8 @@ export function useLevelCheck(deck: LevelDeck, place: LevelPlace) {
 
     if (where === null) {
       dispatch({ type: "readsScript" });
+    } else if (hasLesson) {
+      finish("easy", true);
     } else {
       begin(WHERE_ANSWERS[where]);
     }

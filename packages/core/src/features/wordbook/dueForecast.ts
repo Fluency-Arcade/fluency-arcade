@@ -6,6 +6,7 @@
  * due rule.
  */
 import { WORDBOOK } from "../../config/game.ts";
+import type { WordbookGroups } from "./wordbook.ts";
 import type { LabelledItem } from "./wordbookLabels.ts";
 
 /** Items DUE now, and items not due now that come due by this time tomorrow. */
@@ -34,3 +35,12 @@ export function dueForecast(
 
   return { due, tomorrow };
 }
+
+/** The due counts the Wordbook's boards show: the server's for every item, or the matches' while the search or a filter is on. */
+export const bookForecast = (
+  book: Pick<WordbookGroups, "counts" | "tomorrow" | "at">,
+  matches: readonly Pick<LabelledItem, "label" | "nextDue">[] | null,
+): DueForecast =>
+  matches
+    ? dueForecast(matches, book.at)
+    : { due: book.counts.due, tomorrow: book.tomorrow };
