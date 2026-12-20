@@ -38,8 +38,10 @@ export const SETTING_KEYS = {
   wordsFrom: "word-duel:words-from",
   /** The solo game overs left that may nudge the difficulty after a level check (#769). */
   levelNudges: "word-duel:level-nudges",
-  /** Each word game's TOPIC (#593), under `gameSettingKey`: a topic id, or `all`. */
+  /** Each word game's TOPIC with WORDS (#593), under `gameSettingKey`: a topic id, or `all`. */
   topic: "word-duel:topic",
+  /** Avalanche run's and Dance-off's TOPIC under SENTENCES (#1005), kept apart from WORDS' under `gameSettingKey`: a topic id, a grammar item's id, or `all`. */
+  sentenceTopic: "word-duel:sentence-topic",
 } as const;
 
 /** Solo duel rules. */
@@ -300,6 +302,9 @@ export const WORD_MIX = {
  * the topic's higher tiers.
  */
 export const TOPIC_MIN_WORDS = 20;
+
+/** A grammar point is offered under SENTENCES once it has this many askable gap sentences (#1005). */
+export const GRAMMAR_MIN_GAPS = 5;
 
 /** The minigames WORDS FROM applies to: those that draw pack words by difficulty, with WORDS. */
 export const WORD_MIX_MINIGAMES: readonly MinigameId[] = [

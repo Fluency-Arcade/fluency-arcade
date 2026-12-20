@@ -302,6 +302,24 @@ describe("startTypedListeningDraw: WORDS FROM and TOPIC (#593)", () => {
     }
   });
 
+  it("deals only the grammar point's sentences with SENTENCES (#1005), typed, picked or built", () => {
+    for (const answerBy of ["type", "pick", "build"] as const) {
+      for (const difficulty of ["easy", "hard"] as const) {
+        const rounds = dealt({
+          text: "sentences",
+          grammar: "grammar.topic-particle",
+          answerBy,
+          difficulty,
+        });
+
+        assert.ok(
+          rounds.every((r) => r.itemId === "grammar.topic-particle"),
+          answerBy,
+        );
+      }
+    }
+  });
+
   it("deals from the word mix with WORDS FROM: ALL WORDBOOK takes the Wordbook's words, any tier", () => {
     const book = askableWords(ko)
       .filter((w) => w.tier === 3)

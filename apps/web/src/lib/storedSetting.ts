@@ -1,11 +1,22 @@
 import { useSyncExternalStore } from "react";
 
-/** The stored value when it is one of the allowed values, else the fallback. */
+/** A setting's allowed values: a fixed list, or a check for values that depend on the pack (a grammar point's id). */
+type Allowed<T extends string> = readonly T[] | ((raw: string) => raw is T);
+
+/** The stored value when it is an allowed value, else the fallback. */
 export function pickSetting<T extends string>(
   raw: string | null,
-  values: readonly T[],
+  values: Allowed<T>,
   fallback: T,
 ): T {
+  if (raw === null) {
+    return fallback;
+  }
+
+  if (typeof values === "function") {
+    return values(raw) ? raw : fallback;
+  }
+
   return values.find((v) => v === raw) ?? fallback;
 }
 
@@ -17,7 +28,7 @@ export function pickSetting<T extends string>(
  */
 export function storedSetting<T extends string>(
   key: string,
-  values: readonly T[],
+  values: Allowed<T>,
   fallback: T,
 ) {
   /** The subscribers `useSyncExternalStore` needs; browser storage has no change event in its own tab. */
