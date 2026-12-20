@@ -8,7 +8,7 @@ import { useTranslations } from "use-intl";
 
 import { Screen } from "@/components/Screen";
 import { PixelButton } from "@/components/ui/PixelButton";
-import { colors, fonts } from "@/theme/theme";
+import { BORDER, colors, fonts } from "@/theme/theme";
 
 import { API_URL, authClient } from "./authClient";
 import { EmailSignIn } from "./EmailSignIn";
@@ -79,7 +79,7 @@ function ProviderButton({
         buttonType={AppleAuthentication.AppleAuthenticationButtonType.SIGN_IN}
         buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.BLACK}
         cornerRadius={0}
-        style={styles.native}
+        style={styles.apple}
         onPress={() => onChoose(signInWithApple)}
       />
     );
@@ -91,7 +91,7 @@ function ProviderButton({
         size={GoogleSigninButton.Size.Wide}
         color="dark"
         disabled={disabled}
-        style={styles.native}
+        style={styles.google}
         onPress={() => onChoose(signInWithGoogle)}
       />
     );
@@ -200,8 +200,11 @@ const styles = StyleSheet.create({
   body: { fontFamily: fonts.words, fontSize: 17, color: colors.board },
   providers: { gap: 14 },
   providerLabel: { fontSize: 18, letterSpacing: 1 },
-  // As tall as a pixel button; Apple asks for at least 30.
-  native: { width: "100%", height: 48 },
+  // Each as wide as a pixel button's face inside its dark border, and as tall
+  // as the button (Apple asks for at least 30). Google's button has that
+  // inset of its own.
+  apple: { height: 48, marginHorizontal: BORDER },
+  google: { width: "100%", height: 48 },
   error: { fontFamily: fonts.words, fontSize: 16, color: colors.accent },
   or: { flexDirection: "row", alignItems: "center", gap: 12 },
   orLine: { flex: 1, height: 2, backgroundColor: colors.muted },
