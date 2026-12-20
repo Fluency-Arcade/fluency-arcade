@@ -246,7 +246,7 @@ The first time, with a cable:
 1. In Xcode, open **Settings → Accounts** and sign in with your Apple ID.
 2. Plug the iPhone into the Mac, unlock it and tap **Trust** when it asks about this computer.
 3. On the iPhone, turn on **Settings → Privacy & Security → Developer Mode** and restart when it asks (the switch shows up once Xcode has seen the phone).
-4. Run `pnpm --filter @fluency-arcade/mobile ios --device --configuration Release` from the repo root and pick your iPhone. The first run makes `apps/mobile/ios`.
+4. Run `pnpm --filter @fluency-arcade/mobile ios --device --configuration Release` from the repo root and pick your iPhone. The first run makes `apps/mobile/ios`. A Release build uploads its source maps to Sentry, so export `SENTRY_AUTH_TOKEN` in the shell first (or add `SENTRY_DISABLE_AUTO_UPLOAD=true` to build without uploading; see **Crash reports** below).
 5. If the build stops on signing, open `apps/mobile/ios/FluencyArcade.xcworkspace`, select the **FluencyArcade** target, and under **Signing & Capabilities** pick your **(Personal Team)**. If Xcode says the bundle identifier is taken, set `ios.bundleIdentifier` in `app.json` to one of your own (for example `com.yourname.fluencyarcade`), but don't commit it. Then run step 4 again.
 6. The first launch is blocked until you trust yourself: on the iPhone, open **Settings → General → VPN & Device Management**, tap your Apple ID under Developer App and tap **Trust**.
 
