@@ -127,6 +127,9 @@ export function useStudyBoard({
     setWayPicked(true);
 
     if (d === "both") {
+      // The way shown (perhaps the one cards are due in) is the last single
+      // way, where a drill later puts DIRECTION back.
+      studyDirection.set(single);
       studyType.set("flashcards");
       studyBoth.set("both");
     } else {
