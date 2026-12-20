@@ -20,12 +20,13 @@ import {
   type RoundDraw,
   type RoundRules,
 } from "../../types.ts";
-import { gapPool, startGapDraw } from "../gap-guard/gapGuardRounds.ts";
+import { startGapDraw } from "../gap-guard/gapGuardRounds.ts";
 import {
   choiceDraw,
   choiceRound,
 } from "../multiple-choice/multipleChoiceRounds.ts";
 import { fullSentence } from "../sentence-building/sentenceBuildingRounds.ts";
+import { drawGaps } from "../shared/topicWords.ts";
 import { drawWords } from "../shared/wordMix.ts";
 
 /**
@@ -172,10 +173,10 @@ export const hasListeningSentences = (pack: LanguagePack): boolean =>
   new Set(askableGaps(pack).map((g) => g.translation)).size >=
   RULES.choiceOptions;
 
-/** The gap sentences SENTENCES deals at the difficulty: none with WORDS, or when the pack has too few. */
+/** The gap sentences SENTENCES deals at the difficulty, only the topic's with one (#1004): none with WORDS, or when the pack has too few. */
 const sentencesOf = (pack: LanguagePack, opts: MinigameOptions) =>
   opts.text === "sentences" && hasListeningSentences(pack)
-    ? gapPool(pack, opts.difficulty)
+    ? drawGaps(pack, opts.difficulty, opts.topic)
     : [];
 
 /**

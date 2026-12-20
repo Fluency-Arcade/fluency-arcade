@@ -27,7 +27,7 @@ import {
   fullSentence,
   isBuildable,
 } from "../sentence-building/sentenceBuildingRounds.ts";
-import { topicWords } from "../shared/topicWords.ts";
+import { topicGaps, topicWords } from "../shared/topicWords.ts";
 import {
   buildListeningRound,
   hasListeningSentences,
@@ -286,6 +286,19 @@ describe("startTypedListeningDraw: WORDS FROM and TOPIC (#593)", () => {
       const rounds = dealt({ topic: "food", answerBy });
 
       assert.ok(rounds.every((r) => food.has(r.itemId)));
+    }
+  });
+
+  it("deals only the topic's sentences with SENTENCES (#1004), typed, picked or built", () => {
+    const travel = new Set(topicGaps(ko, "travel").map((g) => g.id));
+
+    for (const answerBy of ["type", "pick", "build"] as const) {
+      const rounds = dealt({ text: "sentences", topic: "travel", answerBy });
+
+      assert.ok(
+        rounds.every((r) => travel.has(r.promptId)),
+        answerBy,
+      );
     }
   });
 

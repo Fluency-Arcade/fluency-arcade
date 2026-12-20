@@ -52,6 +52,7 @@ export function wordMix(
       words.filter((w) => !answered.has(w.id)),
       maxTier,
       topic ? WORD_MIX.size - Math.min(own.length, share) : 0,
+      (w) => w.tier,
     ),
     random,
   );
@@ -116,4 +117,5 @@ export const drawWords = (
         topic ? topicWords(pack, topic) : askableWords(pack),
         MAX_TIER[difficulty],
         topic ? TOPIC_MIN_WORDS : 0,
+        (w) => w.tier,
       );
