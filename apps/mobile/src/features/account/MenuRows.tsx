@@ -1,5 +1,4 @@
 import { menuDaily } from "@fluency-arcade/core/features/daily/daily";
-import { missedCount } from "@fluency-arcade/core/features/wordbook/missedCount";
 import { langText } from "@fluency-arcade/core/game/types";
 import { getPackShell } from "@fluency-arcade/core/packs/index";
 import { useQuery } from "@tanstack/react-query";
@@ -70,7 +69,7 @@ export function WordbookRow({
   const t = useTranslations();
   const { data: missed } = useQuery({
     ...wordbookQuery(packId),
-    select: ({ book }) => missedCount(book.groups),
+    select: (wordbook) => wordbook.missed,
   });
 
   return (
@@ -200,8 +199,8 @@ export function AccountRow({ onPress }: { onPress: () => void }) {
 }
 
 const styles = StyleSheet.create({
-  // Every row's mark in one column, so the names line up.
-  mark: { alignItems: "center", width: 16 },
+  // Every row's mark in one column as wide as SOUND's speaker (9 pixels of 3), so the names line up.
+  mark: { alignItems: "center", width: 27 },
   dot: { width: 12, height: 12, backgroundColor: colors.accent },
   face: { position: "absolute", top: 0, left: 0 },
   count: {
