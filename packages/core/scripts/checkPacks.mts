@@ -163,17 +163,19 @@ const courses = new Map<
 >();
 
 for (const name of dirs.filter((d) => !d.includes("-"))) {
-  const raw = readFiles(name, COURSE_FILES);
+  const { scenes: scenesJson, ...raw } = readFiles(name, [
+    ...COURSE_FILES,
+    "scenes",
+  ]);
   const course = courseSchema.safeParse(raw);
-  const scenes = courseScenesSchema.safeParse(
-    readJson(join(PACKS_DIR, name, "scenes.json")),
-  );
+  const scenes = courseScenesSchema.safeParse(scenesJson);
 
   if (!course.success) {
     reportIssues(name, course.error.issues, raw);
   }
 
-  if (!scenes.success) {
+  // A missing scenes.json has already failed in `readFiles`.
+  if (!scenes.success && scenesJson !== undefined) {
     for (const issue of scenes.error.issues) {
       fail(name, `scenes.json ${issue.path.join(" ")}: ${issue.message}`);
     }
