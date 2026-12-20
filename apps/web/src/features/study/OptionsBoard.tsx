@@ -148,7 +148,7 @@ function DeckRow({
           )}
         </>
       }
-      line={row.off ? undefined : deckLine(t, set, board.deck, linked, played)}
+      line={row.off ? "" : deckLine(t, set, board.deck, linked, played)}
       missed={set === "missed"}
       at={board.sets.indexOf(set)}
       of={board.sets.length}

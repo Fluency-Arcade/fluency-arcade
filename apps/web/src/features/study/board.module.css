@@ -164,6 +164,10 @@
 }
 
 .line {
+  /* Set, not the text's, so an empty line (a guest's DECK) and the
+     skeleton's block are as tall as a real one. */
+  display: block;
+  height: 1.2em;
   font-family: var(--font-words);
 
   /* The longest line ("missed in your last game") is about 12.5em. */
@@ -444,9 +448,11 @@
     padding-right: 0;
   }
 
+  /* The rows keep a set gap, not spread over the board: a guest's sign-in
+     ask takes the free space, and their rows still sit where the skeleton's do. */
   .board {
     flex: 1;
-    justify-content: space-around;
+    gap: var(--gap);
     padding-right: 8px;
     padding-left: 14px;
     box-shadow: none;
