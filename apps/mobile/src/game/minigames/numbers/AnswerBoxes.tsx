@@ -107,6 +107,8 @@ export function AnswerBoxes({
       <TextInput
         accessibilityLabel={t(`numbers.answerLabel.${kind}`)}
         value={digits}
+        // A tap on the boxes would move the hidden caret; pin it to the end so digits fill left to right, as the web's keepCaretAtEnd does
+        selection={{ start: digits.length, end: digits.length }}
         onChangeText={onChangeText}
         onSubmitEditing={answer}
         submitBehavior="submit"
