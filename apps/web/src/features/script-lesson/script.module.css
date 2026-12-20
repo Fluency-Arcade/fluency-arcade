@@ -1,0 +1,280 @@
+/* The script lesson (#995, round 71 option D: letter tiles 96px, drilled letter 128px, tile gap 16px). */
+
+.main {
+  width: 100%;
+  container: lesson / inline-size;
+}
+
+/* SKIP and PLAY are links that look like the level check's buttons: their text centred the same way. */
+.link {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* PRACTISE: the level check's CONTINUE, but kept to its text on a phone too (board ko-D-meet). */
+.practise {
+  min-height: 52px;
+  padding: 0 calc(24px * var(--s));
+  font-size: calc(18px * var(--s));
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* The chart strip: every letter, wrapping onto as many rows as it needs. */
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: center;
+  max-width: calc(860px * var(--s));
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.cell {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(26px * var(--s));
+  aspect-ratio: 1;
+  font-family: var(--font-words);
+  font-size: calc(14px * var(--s));
+  color: var(--line);
+  border: 2px solid var(--line);
+}
+
+.cellDone {
+  color: var(--ink);
+  background: var(--player-pale);
+  border-color: var(--player-ink);
+}
+
+.cellNow {
+  color: var(--ink);
+  background: var(--board);
+  border-color: var(--ink);
+  box-shadow: 3px 3px 0 var(--accent);
+}
+
+/* The end's chart: ten to a row, bigger, on the panel. */
+.chart {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: calc(6px * var(--s));
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.chart .cell {
+  width: auto;
+  font-size: calc(22px * var(--s));
+  border-width: 3px;
+}
+
+/*
+ * MEET's tiles: always one row. Each is 96px at the menu size step and
+ * shrinks so `--count` tiles and their gaps fit the screen's width.
+ */
+.tiles {
+  --gap: calc(16px * var(--s));
+  --tile: min(
+    calc(96px * var(--s)),
+    calc((100cqi - (var(--count) - 1) * var(--gap) - 8px) / var(--count))
+  );
+
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--gap);
+  justify-content: center;
+}
+
+.tile {
+  --focus-shadow: 6px;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+  width: var(--tile);
+  height: calc(var(--tile) * 1.25);
+  padding: 0;
+  color: var(--ink);
+  background: var(--board);
+  border: 4px solid var(--ink);
+  box-shadow: 6px 6px 0 #000;
+}
+
+.tile[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: 6px 6px 0 var(--accent);
+}
+
+.tileLetter {
+  font-family: var(--font-words);
+  font-size: calc(var(--tile) * 0.5);
+  line-height: 1;
+}
+
+.tileSound {
+  font-size: calc(var(--tile) * 0.17 + 4px);
+  color: var(--muted);
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+/* The speaker mark: the letter can be heard. */
+.speaker {
+  position: absolute;
+  inset-block-start: 5px;
+  inset-inline-end: 6px;
+  width: min(14px, calc(var(--tile, 96px) * 0.14));
+  height: auto;
+  opacity: 0.6;
+}
+
+/* The drill's panel: the rounds' squares over the letter. */
+.panel {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: calc(16px * var(--s));
+  align-items: center;
+  width: min(100% - 8px, calc(860px * var(--s)));
+  padding: calc(22px * var(--s)) calc(26px * var(--s));
+  color: var(--ink);
+  background: var(--board);
+  border: var(--border);
+  box-shadow: 8px 8px 0 #000;
+}
+
+.squares {
+  display: flex;
+  gap: calc(5px * var(--s));
+}
+
+.squares > span {
+  box-sizing: border-box;
+  width: calc(16px * var(--s));
+  height: calc(16px * var(--s));
+  background: var(--track);
+  border: 2px solid var(--line);
+}
+
+.squares > .sqRight {
+  background: var(--player);
+  border-color: var(--player-ink);
+}
+
+.squares > .sqWrong {
+  background: var(--rival);
+  border-color: var(--wrong-ink);
+}
+
+.squares > .sqNow {
+  background: var(--accent);
+  border-color: var(--ink);
+}
+
+/* The drilled letter, on the gold edge of a picked tile, 128px wide (round 71's slider, not scaled). */
+.big {
+  --focus-shadow: 6px;
+
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 128px;
+  padding: 12px 0;
+  color: var(--ink);
+  background: var(--board);
+  border: 4px solid var(--accent);
+  box-shadow: 6px 6px 0 var(--accent);
+}
+
+.bigLetter {
+  font-family: var(--font-words);
+  font-size: calc(128px * 0.8);
+  line-height: 1;
+}
+
+/* The four sounds: a row, two by two on a phone. */
+.picks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(12px * var(--s));
+  width: min(100% - 8px, calc(640px * var(--s)));
+}
+
+.pick {
+  min-height: calc(64px * var(--s));
+  font-family: var(--font-ui);
+  font-size: calc(20px * var(--s));
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.pick.right {
+  background: var(--player-pale);
+  border-color: var(--player-ink);
+}
+
+.pick.wrong {
+  color: var(--wrong-ink);
+  background: var(--wrong-pale);
+  border-color: var(--wrong-ink);
+}
+
+.pick.dim {
+  opacity: 0.45;
+}
+
+/* HANGUL DONE. */
+.donePanel {
+  gap: calc(14px * var(--s));
+}
+
+.doneHeading {
+  margin: 0;
+  font-size: calc(26px * var(--s));
+  letter-spacing: 3px;
+}
+
+.count {
+  font-size: calc(17px * var(--s));
+  letter-spacing: 2px;
+}
+
+.foot {
+  display: flex;
+  gap: calc(14px * var(--s));
+  align-items: center;
+  justify-content: center;
+}
+
+@container lesson (width < 600px) {
+  .picks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .panel {
+    padding: 18px 14px;
+  }
+
+  .chart .cell {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pick,
+  .tile {
+    transition: none;
+  }
+}
