@@ -478,16 +478,19 @@ const answers = z.array(text).min(1);
 
 /**
  * A translation layer: only what is in the base language, each file keyed by
- * the shared entry's id. Its `meta.json` names the pack and its base language.
+ * the shared entry's id. Its `meta.json` names the pack, its base language
+ * and the target language in it (`targetName`, the interface's name for it).
  * A scene's lines and their breakdown parts are in the shared course's order.
  */
 export const layerSchema = z.strictObject({
-  meta: packMetaSchema.pick({
-    id: true,
-    base: true,
-    fonts: true,
-    credits: true,
-  }),
+  meta: packMetaSchema
+    .pick({
+      id: true,
+      base: true,
+      fonts: true,
+      credits: true,
+    })
+    .extend({ targetName: text }),
   feedback: feedbackPhrasesSchema,
   words: z.record(entryId, answers),
   phrases: z.record(entryId, answers),

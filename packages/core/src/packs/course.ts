@@ -186,8 +186,15 @@ export function joinShell(
   course: Pick<Course, "meta" | "matching">,
   layer: Pick<Layer, "meta" | "feedback" | "matching">,
 ): PackShell {
+  const { targetName, ...meta } = layer.meta;
+
   return {
-    meta: { ...course.meta, ...layer.meta },
+    // The target language is named in the base language, the interface's.
+    meta: {
+      ...course.meta,
+      ...meta,
+      target: { ...course.meta.target, name: targetName },
+    },
     feedback: layer.feedback,
     matching: joinMatching(course.matching, layer.matching),
   };

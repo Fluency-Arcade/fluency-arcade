@@ -221,19 +221,27 @@ describe("joinShell", () => {
   ];
   const feedback = { correct: "Dobrze!" };
 
-  it("makes the pack's meta from both, with the layer's feedback", () => {
+  it("makes the pack's meta from both, the target named in the base language, with the layer's feedback", () => {
     const shell = joinShell(
       {
         meta: { target, flag, numbers: { plus: "plus", minus: "minus" } },
         matching: {},
       },
-      { meta: { id: "en-pl", base, fonts: { system: ["Arial"] } }, feedback },
+      {
+        meta: {
+          id: "en-pl",
+          base,
+          fonts: { system: ["Arial"] },
+          targetName: "angielski",
+        },
+        feedback,
+      },
     );
 
     assert.deepEqual(shell, {
       meta: {
         id: "en-pl",
-        target,
+        target: { ...target, name: "angielski" },
         base,
         flag,
         numbers: { plus: "plus", minus: "minus" },
@@ -254,7 +262,7 @@ describe("joinShell", () => {
         },
       },
       {
-        meta: { id: "en-pl", base },
+        meta: { id: "en-pl", base, targetName: "angielski" },
         feedback,
         matching: {
           ignoreDiacritics: true,
