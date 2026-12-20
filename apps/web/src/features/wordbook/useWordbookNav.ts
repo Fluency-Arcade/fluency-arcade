@@ -48,7 +48,7 @@ export function useWordbookNav({ book }: { book: WordbookGroups | null }) {
   const { pack } = useBook();
   const router = useRouter();
   const tiers = packTiers(pack);
-  const topics = offeredTopics(pack);
+  const topics = offeredTopics(pack, "words");
   const [loading, startLoading] = useTransition();
   const [asked, setAsked] = useOptimistic(
     placeOf(useSearchParams(), { tiers, topics }),
