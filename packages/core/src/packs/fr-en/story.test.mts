@@ -1,5 +1,6 @@
 /**
- * The French pack's story mode scenes (#873): the same five as Korean's.
+ * The French pack's story mode scenes (#873): every one of Korean's, and any
+ * of its own.
  *
  *   pnpm test
  */
@@ -14,9 +15,12 @@ const places = async (packId: string) =>
   (await loadScenes(packId)).map(({ id, name, icon }) => ({ id, name, icon }));
 
 describe("French scenes", () => {
-  it("has Korean's five scenes, with their names and icons, in order", async () => {
-    assert.equal((await places("fr-en")).length, 5);
-    assert.deepEqual(await places("fr-en"), await places("ko-en"));
+  it("has every one of Korean's scenes, with their names and icons, in order", async () => {
+    const korean = await places("ko-en");
+    const ids = new Set(korean.map(({ id }) => id));
+    const shared = (await places("fr-en")).filter(({ id }) => ids.has(id));
+
+    assert.deepEqual(shared, korean);
   });
 });
 

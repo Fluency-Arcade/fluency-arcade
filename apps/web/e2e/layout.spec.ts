@@ -842,7 +842,7 @@ signedIn(
       page.locator("[inert] section[aria-labelledby=breakdown-name]"),
     ).toHaveCount(0);
 
-    for (const width of [390, 600, 768, 1280]) {
+    for (const width of [390, 600, 1000, 1280]) {
       await page.setViewportSize({ width, height: 900 });
       const [card, head, box] = await Promise.all(
         [table, name, nav].map((l) => l.boundingBox()),
@@ -859,8 +859,13 @@ signedIn(
   },
 );
 
-/** Four words played over two months, in the history fixture's pack (not this file's), which the page then shows. */
-async function seedPlayed(page: Page, userId: string) {
+/** `words` (the first four by default) played on each of `days` ago, in the history fixture's pack (not this file's), which the page then shows. A second seeding for the same player takes other words, as an item's stats are stored once. */
+async function seedPlayed(
+  page: Page,
+  userId: string,
+  days: readonly number[] = [60, 30, 10, 1],
+  words = WORDS.slice(0, 4),
+) {
   await page.context().addCookies([
     {
       name: PACK_COOKIE,
@@ -871,14 +876,14 @@ async function seedPlayed(page: Page, userId: string) {
   ]);
   await seedHistory(
     userId,
-    [60, 30, 10, 1].map((daysAgo) => ({
+    days.map((daysAgo) => ({
       daysAgo,
-      rounds: WORDS.slice(0, 4).map((w) => right(w)),
+      rounds: words.map((w) => right(w)),
     })),
   );
 }
 
-// Two-digit counts once wrapped a topic row's SOLID onto two lines between 768 and 1199px (#1003).
+// Two-digit counts once wrapped a topic row's SOLID onto two lines between 768 and 1199px (#1003); its cards are narrowest just above 600 and 1000px.
 signedIn(
   "a topic row's SOLID stays on one line with the widest figure, at every layout",
   async ({ page, signedIn: player }) => {
@@ -892,14 +897,14 @@ signedIn(
     await expect(solid).toBeVisible();
     // The widest a topic under 100 words can show.
     await solid.evaluate((el) => {
-      el.textContent = "99 OF 99 · 100%";
+      el.textContent = "99/99";
 
       if (el.nextElementSibling) {
-        el.nextElementSibling.textContent = "+99";
+        el.nextElementSibling.textContent = "▲ 99";
       }
     });
 
-    for (const width of [360, 390, 600, 768, 1024, 1199, 1280]) {
+    for (const width of [360, 390, 600, 999, 1000, 1199, 1280]) {
       await page.setViewportSize({ width, height: 900 });
       const [value, figure] = await Promise.all([
         solid.boundingBox(),
@@ -917,7 +922,7 @@ signedIn(
 
 // The skeleton's rows were shorter than the loaded ones below 768px, so the table grew when it loaded (#1003).
 signedIn(
-  "the BREAKDOWN skeleton's rows are as tall as the loaded rows, at every layout",
+  "the BREAKDOWN skeleton's cards are as tall as the loaded cards, at every layout",
   async ({ page, signedIn: player }) => {
     await seedPlayed(page, player.id);
 
@@ -954,7 +959,7 @@ signedIn(
           .locator(`${scope} section[aria-labelledby=breakdown-name] li`)
           .first();
 
-      for (const width of [390, 700, 768, 1280]) {
+      for (const width of [390, 700, 1000, 1280]) {
         await page.setViewportSize({ width, height: 900 });
         const [loaded, skeleton] = await Promise.all([
           row("main").boundingBox(),
@@ -963,6 +968,163 @@ signedIn(
 
         expect(skeleton?.height).toBe(loaded?.height);
       }
+    }
+  },
+);
+
+/** The heights of the Progress page's head, figures card and lanes row: the loaded ones, then those of the page's own streamed skeleton set beside them. */
+async function figureHeights(page: Page) {
+  const html = await (await page.request.get("/wordbook/progress")).text();
+
+  return page.evaluate((source) => {
+    const main = document.querySelector("main");
+    const live = [...(main?.children ?? [])].slice(0, 3);
+    const skeleton = [
+      ...new DOMParser()
+        .parseFromString(source, "text/html")
+        .querySelectorAll("[inert]"),
+    ].find((el) => el.querySelector("nav"));
+
+    if (!main || !skeleton) {
+      return null;
+    }
+
+    const copy = document.importNode(skeleton, true);
+
+    copy.setAttribute("data-skeleton", "");
+    main.append(copy);
+
+    const height = (el: Element) =>
+      Math.round(el.getBoundingClientRect().height);
+
+    return {
+      loaded: live.map(height),
+      skeleton: [...copy.children].slice(0, 3).map(height),
+    };
+  }, html);
+}
+
+/**
+ * The Progress page's layouts (#1091): a phone's, and inside the screen
+ * frame its narrow head, its one-line head, the lanes beside PACK COVERAGE
+ * and a tall tablet's capped frame.
+ */
+const PROGRESS_SIZES = [
+  [320, 700],
+  [360, 740],
+  [390, 844],
+  [700, 900],
+  [820, 1180],
+  [1000, 800],
+  [1024, 768],
+  [1024, 1366],
+  [1280, 800],
+] as const;
+
+// Round 73's rings and lanes (#1091): the head, figures and lanes don't move when they load, nor in a first week.
+signedIn(
+  "the Progress page's head, figures and lanes are as tall loading, loaded and in a first week, at every layout",
+  async ({ page, signedIn: player }) => {
+    const sizes = async () => {
+      await page.goto("/wordbook/progress");
+      await expect(page.locator("main [inert]")).toHaveCount(0);
+      const all = [];
+
+      for (const [width, height] of PROGRESS_SIZES) {
+        await page.setViewportSize({ width, height });
+        all.push(await figureHeights(page));
+        await page.locator("main [data-skeleton]").evaluate((el) => {
+          el.remove();
+        });
+      }
+
+      return all;
+    };
+    // Before a first round, in a first week with rounds, then played for months.
+    const none = await sizes();
+
+    await seedPlayed(page, player.id, [2, 1], WORDS.slice(4, 8));
+    const firstWeek = await sizes();
+
+    await seedPlayed(page, player.id);
+    const played = await sizes();
+
+    for (const state of [none, firstWeek, played]) {
+      state.forEach((s, i) => {
+        expect(s?.skeleton).toEqual(s?.loaded);
+        expect(s?.loaded).toEqual(played[i]?.loaded);
+      });
+    }
+  },
+);
+
+// From 1000px PACK COVERAGE's rings overlapped and ran past their card, worst in a tall tablet's capped frame; on a 320px phone an opened card's charts and a card's SPEED line ran past it (#1091).
+signedIn(
+  "the Progress page's cards keep their rings, figures and opened charts inside them, at every layout",
+  async ({ page, signedIn: player }) => {
+    await seedPlayed(page, player.id);
+    // The longest figures a card shows: a two-digit time and a two-digit share too slow, on a word seedPlayed left out.
+    const word = WORDS[4];
+
+    await seedHistory(player.id, [
+      {
+        daysAgo: 1,
+        minigameId: "multiple-choice",
+        rounds: [
+          ...[1, 2, 3].map(() => ({ ...right(word), answerMs: 10_400 })),
+          ...[1, 2].map(() => ({
+            ...right(word),
+            outcome: "timeout" as const,
+            given: null,
+            answerMs: null,
+          })),
+        ],
+      },
+    ]);
+    await page.goto("/wordbook/progress");
+    await expect(page.locator("main [inert]")).toHaveCount(0);
+
+    const open = page.locator("main ol li button[aria-expanded]").first();
+
+    await expectHydrated(open);
+    await open.click();
+    await expect(open).toHaveAttribute("aria-expanded", "true");
+
+    for (const [width, height] of PROGRESS_SIZES) {
+      await page.setViewportSize({ width, height });
+      // Every part inside the content box (inside the padding) of the figures card, each card and an opened card's charts.
+      const outside = await page.evaluate(() =>
+        [
+          ...document.querySelectorAll(
+            "main > :nth-child(2), main section, main li > *",
+          ),
+        ].flatMap((box) => {
+          const r = box.getBoundingClientRect();
+          const css = getComputedStyle(box);
+          const left =
+            r.left +
+            parseFloat(css.borderLeftWidth) +
+            parseFloat(css.paddingLeft);
+          const right =
+            r.right -
+            parseFloat(css.borderRightWidth) -
+            parseFloat(css.paddingRight);
+
+          return [...box.querySelectorAll("*")]
+            .map((el) => ({ el, e: el.getBoundingClientRect() }))
+            .filter(
+              ({ e }) =>
+                e.width > 1 && (e.left < left - 0.5 || e.right > right + 0.5),
+            )
+            .map(
+              ({ el, e }) =>
+                `${String(el.getAttribute("class"))} "${el.textContent}" ${String(e.left)}–${String(e.right)} (${String(left)}–${String(right)})`,
+            );
+        }),
+      );
+
+      expect(outside).toEqual([]);
+      expect(await scrollsSideways(page)).toBe(false);
     }
   },
 );

@@ -14,7 +14,7 @@ export type PlotCopy = (
     | "seconds"
     | "axisSeconds"
     | "noAnswers"
-    | `${"solid" | "right" | "speed"}.aria`
+    | `${"solid" | "right" | "speed" | "slow"}.aria`
     | `now.${ProgressWindow}`}`,
   values?: Record<string, string | number>,
 ) => string;
@@ -46,6 +46,10 @@ export const points = (v: number | null) =>
 /** Milliseconds as seconds to one place; null stays null. */
 export const seconds = (ms: number | null) =>
   ms === null ? null : Math.round(ms / 100) / 10;
+
+/** A share in whole points as a chart reads it, "no answers" where there were none. */
+const percentOr = (n: number | null, t: PlotCopy) =>
+  n === null ? t("progressPage.noAnswers") : t("progressPage.percent", { n });
 
 const firstShown = <T>(values: readonly (T | null)[]) =>
   values.find((v) => v !== null) ?? null;
@@ -82,8 +86,7 @@ export function rightPlot(
 ): BuiltPlot {
   const values = series.points.map((pt) => points(pt.right));
   const low = rightLow(values);
-  const pct = (n: number | null) =>
-    n === null ? t("progressPage.noAnswers") : t("progressPage.percent", { n });
+  const pct = (n: number | null) => percentOr(n, t);
   const from = pct(firstShown(values));
   const to = pct(values.at(-1) ?? null);
 
@@ -93,6 +96,30 @@ export function rightPlot(
     yTop: t("progressPage.percent", { n: 100 }),
     yBot: t("progressPage.percent", { n: low }),
     aria: t("progressPage.right.aria", { per, first: from, last: to }),
+    from,
+    to,
+  };
+}
+
+/** TOO SLOW's plot: the share of answers too slow at each point, none where nothing was answered. */
+export function slowPlot(
+  series: ProgressSeries,
+  frame: Frame,
+  per: string,
+  t: PlotCopy,
+): BuiltPlot {
+  const values = series.points.map((pt) => points(pt.tooSlow));
+  const high = roundUp(values, 10);
+  const pct = (n: number | null) => percentOr(n, t);
+  const from = pct(firstShown(values));
+  const to = pct(values.at(-1) ?? null);
+
+  return {
+    ...frame,
+    heights: barHeights(values, 0, high),
+    yTop: t("progressPage.percent", { n: high }),
+    yBot: t("progressPage.percent", { n: 0 }),
+    aria: t("progressPage.slow.aria", { per, first: from, last: to }),
     from,
     to,
   };
@@ -111,8 +138,7 @@ export function speedPlot(
   const high2 = roundUp(slow, 10);
   const s = (n: number | null) =>
     n === null ? t("progressPage.noAnswers") : t("progressPage.seconds", { n });
-  const pct = (n: number | null) =>
-    n === null ? t("progressPage.noAnswers") : t("progressPage.percent", { n });
+  const pct = (n: number | null) => percentOr(n, t);
   const from = s(firstShown(secs));
   const to = s(secs.at(-1) ?? null);
 

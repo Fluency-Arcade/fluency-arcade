@@ -5,11 +5,14 @@ import type {
   ProgressWindow,
 } from "@fluency-arcade/core/features/progress-page/progressSeries";
 import { dayText } from "@fluency-arcade/core/features/progress-page/progressText";
+import { focusKindName } from "@fluency-arcade/core/features/wordbook/focusKindName";
+import type { PackShell } from "@fluency-arcade/core/packs/types";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { CoverageCard } from "./CoverageCard";
-import { SpeedChart } from "./SpeedChart";
-import { RightChart, SolidChart } from "./TrendCharts";
+import { FiguresCard } from "./FiguresCard";
+import { HelpButton } from "./HelpButton";
+import { LanesCard } from "./LanesCard";
 import { WindowSwitch } from "./WindowSwitch";
 
 import p from "./progress.module.css";
@@ -40,29 +43,76 @@ async function Since({ series }: { series: ProgressSeries | null }) {
   );
 }
 
+/** The ? button's dialog: what each figure means, and what the chosen breakdown counts. */
+async function Help({ by, pack }: { by: Breakdown; pack: PackShell }) {
+  const t = await getTranslations();
+  const typingRace = t("modes.typing-race");
+
+  return (
+    <HelpButton
+      label={t("progressPage.help.open")}
+      title={t("progressPage.help.title")}
+      close={t("progressPage.help.close")}
+      closeLabel={t("progressPage.help.closeLabel")}
+      lines={[
+        {
+          term: t("progressPage.names.solid"),
+          text: t("progressPage.help.solid"),
+        },
+        {
+          term: t("progressPage.names.right"),
+          text: t("progressPage.help.right", { typingRace }),
+        },
+        {
+          term: t("progressPage.speed.name"),
+          text: t("progressPage.help.speed"),
+        },
+        {
+          term: t("progressPage.names.tooSlow"),
+          text: t("progressPage.help.tooSlow"),
+        },
+        {
+          term: t("progressPage.names.coverage"),
+          text: t("progressPage.help.coverage"),
+        },
+        {
+          term: t("progressPage.breakdown.name"),
+          text: t(`progressPage.breakdown.foot.${by}`, {
+            listening: focusKindName("toTarget", pack, t),
+            typingRace,
+          }),
+        },
+      ]}
+    />
+  );
+}
+
 /**
- * The Progress page's charts for one pack (round 53, option D; the
- * breakdown table under them is `BreakdownTable`): the pack and the window switch over SOLID ITEMS and RIGHT
- * ANSWERS, then SPEED and PACK COVERAGE; two by two on a desktop and
- * tablet, stacked on a phone. While `progress` loads (null) every
- * name, key and caption is in place and the numbers and plots are flat
- * blocks, in the same classes, so nothing moves when they arrive.
+ * The Progress page's figures for one pack (round 73, option B; BREAKDOWN
+ * under them is `BreakdownTable`): the pack, the ? button and the window
+ * switch, then the figure rings, the lanes beside PACK COVERAGE (under it
+ * below tablet landscape). While `progress` loads (null) every name is in
+ * place, the rings are tracks and the numbers and lanes flat blocks, so
+ * nothing moves when they arrive.
  */
 export function ProgressView({
   language,
+  pack,
   window,
   by,
   progress,
 }: {
   /** The pack's target language, as the interface names it; null in the page's shell, before the pack is read. */
   language: string | null;
+  pack: PackShell;
   window: ProgressWindow;
-  /** The breakdown table's switch, which the window switch keeps. */
+  /** The breakdown's switch, which the window switch keeps and the ? dialog explains. */
   by: Breakdown;
   /** Null while loading. */
   progress: Progress | null;
 }) {
   const series = progress?.series ?? null;
+  const coverage = progress?.coverage ?? null;
 
   return (
     <>
@@ -75,15 +125,17 @@ export function ProgressView({
           )}
           <Since series={series} />
         </p>
+        <Help by={by} pack={pack} />
         <WindowSwitch window={window} by={by} />
       </div>
+      <FiguresCard
+        window={window}
+        series={series}
+        total={coverage?.reduce((n, c) => n + c.size, 0) ?? 0}
+      />
       <div className={p.row}>
-        <SolidChart window={window} series={series} />
-        <RightChart window={window} series={series} />
-      </div>
-      <div className={`${p.row} ${p.rowWide}`}>
-        <SpeedChart window={window} series={series} />
-        <CoverageCard coverage={progress?.coverage ?? null} />
+        <LanesCard window={window} series={series} />
+        <CoverageCard coverage={coverage} />
       </div>
     </>
   );
