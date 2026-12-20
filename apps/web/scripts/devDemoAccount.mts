@@ -380,15 +380,25 @@ if (RUNS_ONLY) {
 
 const userId = randomUUID();
 const now = Date.now();
-// The last day's duels start two hours ago.
-const first = now - (DAYS - 1) * DAY_MS - 2 * 60 * 60_000;
-
 const duelRows: (typeof duel.$inferInsert)[] = [];
 const played: { duelId: string; r: Round; at: Date }[] = [];
 
-duels.forEach((d, n) => {
+/** Each day's duels, counted, then numbered as they are written. */
+const dayTotals = Map.groupBy(duels, (d) => d.day);
+const perDay = new Map<number, number>();
+
+duels.forEach((d) => {
   const id = randomUUID();
-  const startedAt = new Date(first + d.day * DAY_MS + n * 10 * 60_000);
+  const n = perDay.get(d.day) ?? 0;
+
+  perDay.set(d.day, n + 1);
+
+  // A day's duels start 10 minutes apart and its last starts 10 minutes
+  // before that day's now (a duel is under 5 minutes), so none ends after now.
+  const before = (dayTotals.get(d.day)?.length ?? 0) - n;
+  const startedAt = new Date(
+    now - (DAYS - 1 - d.day) * DAY_MS - before * 10 * 60_000,
+  );
   const at = (i: number) => new Date(startedAt.getTime() + (i + 1) * 4000);
 
   duelRows.push({
