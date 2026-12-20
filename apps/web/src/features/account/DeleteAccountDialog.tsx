@@ -1,9 +1,8 @@
 "use client";
 
+import type { FreshSessionFailure } from "@fluency-arcade/core/features/account/freshSession";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-
-import type { FreshSessionFailure } from "@/features/account/deleteAccount";
 
 import { Button } from "../../components/ui/Button";
 import { Dialog } from "../../components/ui/Dialog";

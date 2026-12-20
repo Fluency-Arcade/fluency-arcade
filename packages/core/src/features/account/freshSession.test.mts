@@ -6,7 +6,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { freshSessionFailureOf } from "./deleteAccount.ts";
+import { freshSessionFailureOf } from "./freshSession.ts";
 
 describe("freshSessionFailureOf", () => {
   it("asks for a fresh sign-in when Better Auth says the session is too old", () => {
