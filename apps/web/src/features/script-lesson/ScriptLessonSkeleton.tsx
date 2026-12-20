@@ -74,7 +74,7 @@ export async function ScriptLessonSkeleton() {
               style={{ "--count": first.length } as CSSProperties}
             >
               {first.map((letter) => (
-                <span key={letter.letter} className={s.tile} />
+                <span key={letter.letter} className={`${u.button} ${s.tile}`} />
               ))}
             </div>
             <span
