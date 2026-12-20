@@ -1337,6 +1337,11 @@ export const en = {
       "4w": "{n, number, ::sign-always .0}s IN 4 WEEKS",
       "3m": "{n, number, ::sign-always .0}s IN 3 MONTHS",
     },
+    /** A change in a share (RIGHT, TOO SLOW) over the window, in percentage points. */
+    shareChange: {
+      "4w": "{n, number, ::sign-always} {n, plural, one {POINT} other {POINTS}} IN 4 WEEKS",
+      "3m": "{n, number, ::sign-always} {n, plural, one {POINT} other {POINTS}} IN 3 MONTHS",
+    },
     pointsChange: "{n, number, ::sign-always}",
     firstWeek: "FIRST WEEK",
     count: "{n, number}",

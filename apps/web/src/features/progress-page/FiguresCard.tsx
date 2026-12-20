@@ -43,7 +43,7 @@ type Figure = {
   under?: string;
   change: number | null;
   lowerIsBetter?: boolean;
-  changeKey?: "change" | "secondsChange";
+  changeKey?: "change" | "secondsChange" | "shareChange";
 };
 
 /** The four figures of `series` (round 73, option B); SOLID's ring is out of the pack's `total` items. */
@@ -71,6 +71,7 @@ function figures(t: Translator, s: ProgressSeries, total: number): Figure[] {
       text: pct,
       ring: (n) => t("progressPage.rings.right", { n }),
       change: diff(right, points(s.before?.right ?? null)),
+      changeKey: "shareChange",
     },
     {
       name: t("progressPage.speed.name"),
@@ -90,6 +91,7 @@ function figures(t: Translator, s: ProgressSeries, total: number): Figure[] {
       ring: (n) => t("progressPage.rings.tooSlow", { n }),
       change: diff(slow, points(s.before?.tooSlow ?? null)),
       lowerIsBetter: true,
+      changeKey: "shareChange",
     },
   ];
 }

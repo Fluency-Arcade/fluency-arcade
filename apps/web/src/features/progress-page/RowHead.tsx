@@ -27,12 +27,12 @@ const toggle = (
   </span>
 );
 
-/** A change this week, read out in words; nothing in the row's first week. */
+/** A change this week, read out in words; the dash in the row's first week. */
 async function WeekChip({ n, first }: { n: number | null; first: boolean }) {
   const t = await getTranslations();
 
   if (first) {
-    return null;
+    return <Chip n={null} unit={String} aria={null} />;
   }
 
   return (

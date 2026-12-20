@@ -55,6 +55,7 @@
 /* ---------- Bars ---------- */
 
 .bars {
+  position: relative;
   display: flex;
   gap: 2px;
   align-items: flex-end;
@@ -72,7 +73,6 @@
 .bar,
 .barSpeed,
 .barSlow {
-  position: relative;
   width: 100%;
   background: var(--line);
 }
@@ -94,12 +94,11 @@
   box-shadow: inset 0 0 0 2px var(--ink);
 }
 
-/* The newest bar's value, over it and kept inside the chart's right edge. */
+/* The newest bar's value, on a line of its own over the tallest bar, right-aligned over the newest. */
 .newest {
   position: absolute;
   right: 0;
   bottom: 100%;
-  margin-bottom: 3px;
   font-size: 12px;
   font-weight: 700;
   line-height: 14px;
