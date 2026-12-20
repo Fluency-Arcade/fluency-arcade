@@ -423,9 +423,21 @@
   border: 4px solid var(--muted);
 }
 
+/* A grammar point a game offers (#1031): the same box, its text start-aligned as the list's (a button centres it), its edge lit on hover, as the dark grid's buttons light up. */
+.grammarStart {
+  text-align: start;
+}
+
+.grammarStart:hover {
+  border-color: var(--accent);
+}
+
+/* A long form (Polish's six forms of być) wraps rather than widening the page past a 320px phone. */
 .grammarForm {
+  min-width: 0;
   font-size: calc(22px * var(--k));
   color: var(--player);
+  overflow-wrap: anywhere;
 }
 
 .grammarMeaning {

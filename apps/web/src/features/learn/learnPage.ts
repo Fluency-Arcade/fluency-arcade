@@ -5,6 +5,7 @@ import {
   sentenceWords,
 } from "@fluency-arcade/core/game/minigames/sentence-building/sentenceBuildingRounds";
 import { HAS_CONTENT } from "@fluency-arcade/core/game/minigames/shared/content";
+import { offeredGrammar } from "@fluency-arcade/core/game/minigames/shared/grammarGaps";
 import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
 import {
   type Difficulty,
@@ -164,6 +165,7 @@ function gameSample(pack: LanguagePack, id: CardId): GameSample {
 export function learnContent(pack: LanguagePack) {
   const words = askableWords(pack);
   const grammar = pack.grammar.filter((g) => !g.retired);
+  const offered = new Set(offeredGrammar(pack).map((g) => g.id));
   const games = CARD_ORDER.filter((id) => HAS_CONTENT[id](pack)).map((id) =>
     gameSample(pack, id),
   );
@@ -187,6 +189,8 @@ export function learnContent(pack: LanguagePack) {
       id: g.id,
       form: langText(pack.meta.target, g.target),
       meaning: langText(pack.meta.base, g.base),
+      /** Avalanche run offers it (#1031), so the page starts a game on it. */
+      offered: offered.has(g.id),
     })),
   };
 }

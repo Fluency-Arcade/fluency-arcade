@@ -56,6 +56,8 @@ export function useRace(
   mix?: WordMixChoice,
   /** TOPIC (#593, #1004); absent under ALL. */
   topic?: Topic,
+  /** A Learn page's grammar point for SENTENCES (#1031), over the topic; absent for none. */
+  grammar?: string,
 ) {
   const [state, dispatch] = useReducer(raceReducer, undefined, initialRace);
   // The clock's last tick (`performance.now()`): one clock for the HUD and Avalanche run's chase.
@@ -102,7 +104,9 @@ export function useRace(
   // GO: a fresh draw, run id and clock, and the first stretch of text.
   // Only the countdown's timeout calls it.
   const begin = useEffectEvent(() => {
-    const draw = startRaceDraw(racePool(pack, text, difficulty, mix, topic));
+    const draw = startRaceDraw(
+      racePool(pack, text, difficulty, mix, topic, grammar),
+    );
 
     if (missedRef.current?.length) {
       draw.workIn(missedRef.current);
