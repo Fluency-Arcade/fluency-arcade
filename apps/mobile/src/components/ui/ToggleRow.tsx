@@ -15,7 +15,8 @@ function rowsOf<T>(options: readonly T[], cols: number): (T | null)[][] {
  * (or teal). Choosing another ticks (ADR 0016). An `off` option doesn't
  * apply now: it stays in place, greyed, and can't be chosen. With `cols`
  * the options wrap into rows of that many, joined by ink lines, as the
- * Wordbook's filters.
+ * Wordbook's filters; a name too long for its cell takes a second line
+ * (TOPIC's on a narrow phone) rather than being cut short.
  */
 export function ToggleRow<T extends string>({
   label,
@@ -77,10 +78,15 @@ export function ToggleRow<T extends string>({
                 ]}
               >
                 <Text
-                  numberOfLines={grid ? 1 : undefined}
+                  numberOfLines={grid ? 2 : undefined}
                   style={
                     grid
-                      ? [styles.small, on && styles.smallOn]
+                      ? [
+                          styles.small,
+                          on && styles.smallOn,
+                          // The chosen one keeps its ink when greyed, so a greyed row still shows its value.
+                          option.off && !on && styles.labelOff,
+                        ]
                       : [
                           styles.label,
                           (on || onBoard) && styles.labelInk,
@@ -134,6 +140,11 @@ const styles = StyleSheet.create({
   labelInk: { color: colors.ink },
   off: { backgroundColor: colors.track },
   labelOff: { color: colors.muted },
-  small: { fontFamily: fonts.pixel, fontSize: 12, color: colors.ink },
+  small: {
+    fontFamily: fonts.pixel,
+    fontSize: 12,
+    color: colors.ink,
+    textAlign: "center",
+  },
   smallOn: { fontFamily: fonts.pixelBold },
 });

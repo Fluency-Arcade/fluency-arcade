@@ -3,10 +3,14 @@ import type { StoryDifficulty } from "@fluency-arcade/core/features/story/storyR
 import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
 import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
 import type { Difficulty, Direction } from "@fluency-arcade/core/game/types";
+import type { Topic } from "@fluency-arcade/core/packs/topics";
 import { createContext, type ReactNode, use, useState } from "react";
 
 import type { AppExercise } from "@/features/study/studyDrill";
-import type { AppArcadeGame } from "@/game/minigames/mobileMinigames";
+import type {
+  AppArcadeGame,
+  AppWordGame,
+} from "@/game/minigames/mobileMinigames";
 
 import {
   clearOwnDifficulties,
@@ -14,6 +18,7 @@ import {
   saveOwnDifficulty,
   saveSetting,
   saveStudyExercise,
+  saveTopic,
 } from "./deviceSettings";
 import { difficultyOf, type StoredSettings } from "./storedSettings";
 
@@ -25,6 +30,8 @@ interface Settings extends StoredSettings {
   difficultyFor: (game: AppArcadeGame) => Difficulty;
   /** Sets `game`'s own difficulty, from the chip on its ready screen. */
   setGameDifficulty: (game: AppArcadeGame, difficulty: Difficulty) => void;
+  /** Sets a word game's TOPIC for this text, from its SETTINGS pop-up: under SENTENCES its own (#1005). */
+  setTopic: (game: AppWordGame, text: RaceText, topic: Topic | "all") => void;
   setDirection: (direction: Direction) => void;
   setStudyDirection: (direction: Direction) => void;
   /** Sets a study deck's exercise, from its list on the shelf. */
@@ -54,7 +61,10 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
 
   /** Changes one setting on every screen, and remembers it. */
   const set = <
-    K extends Exclude<keyof StoredSettings, "ownDifficulty" | "studyExercise">,
+    K extends Exclude<
+      keyof StoredSettings,
+      "ownDifficulty" | "topic" | "sentenceTopic" | "studyExercise"
+    >,
   >(
     setting: K,
     value: NonNullable<StoredSettings[K]>,
@@ -76,6 +86,14 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
             ownDifficulty: { ...s.ownDifficulty, [game]: difficulty },
           }));
           void saveOwnDifficulty(game, difficulty);
+        },
+        setTopic: (game, text, topic) => {
+          setSettings((s) =>
+            text === "sentences" && game !== "wordbies"
+              ? { ...s, sentenceTopic: { ...s.sentenceTopic, [game]: topic } }
+              : { ...s, topic: { ...s.topic, [game]: topic } },
+          );
+          void saveTopic(game, text, topic);
         },
         setDirection: (direction) => set("direction", direction),
         setStudyDirection: (direction) => set("studyDirection", direction),

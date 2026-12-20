@@ -12,10 +12,13 @@ import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
 import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
 import type { Difficulty, Direction } from "@fluency-arcade/core/game/types";
 import { listPacks } from "@fluency-arcade/core/packs/index";
+import { type Topic, TOPICS } from "@fluency-arcade/core/packs/topics";
 
 import {
   APP_ARCADE_GAMES,
   type AppArcadeGame,
+  type AppSentenceGame,
+  type AppWordGame,
 } from "../../game/minigames/mobileMinigames.ts";
 import { APP_EXERCISES, type AppExercise } from "../study/studyDrill.ts";
 
@@ -42,16 +45,25 @@ export interface StoredSettings {
   levelNudges: number;
   /** Each arcade game's own difficulty, once the player has changed it on its ready screen; until then it plays `difficulty`. */
   ownDifficulty: Partial<Record<AppArcadeGame, Difficulty>>;
+  /** Each word game's TOPIC (#1006), ALL until changed; played only where the pack offers it (`playedTopic`). */
+  topic: Record<AppWordGame, Topic | "all">;
+  /** Typing race's and Listening's TOPIC under SENTENCES, kept apart from their WORDS one as on the web (#1005); a theme only, never a grammar point. */
+  sentenceTopic: Record<AppSentenceGame, Topic | "all">;
   /** Each study deck's exercise (#883), Flashcards until picked in its list. SCENE keeps one for every scene. */
   studyExercise: Record<StudySet, AppExercise>;
 }
 
 /** The settings as the device keeps them: strings, or null for one never stored. */
 export type StoredStrings = Record<
-  Exclude<keyof StoredSettings, "ownDifficulty" | "studyExercise">,
+  Exclude<
+    keyof StoredSettings,
+    "ownDifficulty" | "topic" | "sentenceTopic" | "studyExercise"
+  >,
   string | null
 > & {
   ownDifficulty: Record<AppArcadeGame, string | null>;
+  topic: Record<AppWordGame, string | null>;
+  sentenceTopic: Record<AppSentenceGame, string | null>;
   studyExercise: Record<StudySet, string | null>;
 };
 
@@ -72,7 +84,7 @@ const NUDGE_COUNTS = Array.from(
  * no longer be chosen asks for the language again, and any other unknown
  * value is a first launch's (Normal, base → target, study mode's target →
  * base, WORDS, sound on, Easy,
- * no level check had and no nudges left, Flashcards).
+ * no level check had and no nudges left, ALL, Flashcards).
  * `null` is a value never stored.
  */
 export function parseSettings(stored: StoredStrings): StoredSettings {
@@ -106,6 +118,15 @@ export function parseSettings(stored: StoredStrings): StoredSettings {
     levelNudges:
       NUDGE_COUNTS.find((n) => String(n) === stored.levelNudges) ?? 0,
     ownDifficulty,
+    topic: {
+      wordbies: topicOf(stored.topic.wordbies),
+      "typing-race": topicOf(stored.topic["typing-race"]),
+      listening: topicOf(stored.topic.listening),
+    },
+    sentenceTopic: {
+      "typing-race": topicOf(stored.sentenceTopic["typing-race"]),
+      listening: topicOf(stored.sentenceTopic.listening),
+    },
     studyExercise: {
       due: exerciseOf(stored.studyExercise.due),
       new: exerciseOf(stored.studyExercise.new),
@@ -122,3 +143,17 @@ export function parseSettings(stored: StoredStrings): StoredSettings {
 /** A deck's stored exercise, or Flashcards for one the app doesn't have. */
 const exerciseOf = (stored: string | null): AppExercise =>
   APP_EXERCISES.find((e) => e === stored) ?? "flashcards";
+
+/** A game's stored TOPIC, or ALL for one that isn't a topic. */
+const topicOf = (stored: string | null): Topic | "all" =>
+  TOPICS.find((topic) => topic === stored) ?? "all";
+
+/** The TOPIC a word game has stored for this text: under SENTENCES its own SENTENCES one (#1005), else its WORDS one. Wordbies plays only words. */
+export const storedTopic = (
+  settings: Pick<StoredSettings, "topic" | "sentenceTopic">,
+  game: AppWordGame,
+  text: RaceText,
+): Topic | "all" =>
+  text === "sentences" && game !== "wordbies"
+    ? settings.sentenceTopic[game]
+    : settings.topic[game];

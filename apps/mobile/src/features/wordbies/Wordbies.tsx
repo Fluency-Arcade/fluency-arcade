@@ -10,6 +10,7 @@ import { useTranslations } from "use-intl";
 import { Screen } from "@/components/Screen";
 import { WordbiesChips } from "@/features/arcade/GameChips";
 import { ReadyLayer } from "@/features/arcade/ReadyLayer";
+import { usePlayedTopic } from "@/features/arcade/useChips";
 import { saveWordbies } from "@/features/duel/accountSaves";
 import { DuelFrame } from "@/features/duel/DuelFrame";
 import { missedQuery } from "@/features/duel/duelReads";
@@ -52,6 +53,7 @@ export function Wordbies({
     pack,
     difficulty,
     direction,
+    usePlayedTopic("wordbies", pack, "words"),
     best,
     missed,
   );

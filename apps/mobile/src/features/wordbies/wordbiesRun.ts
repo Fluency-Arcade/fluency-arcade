@@ -19,6 +19,7 @@ import type {
   Direction,
   RoundDraw,
 } from "@fluency-arcade/core/game/types";
+import type { Topic } from "@fluency-arcade/core/packs/topics";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 
 /**
@@ -28,7 +29,7 @@ import type { LanguagePack } from "@fluency-arcade/core/packs/types";
  */
 export function wordbiesDraw(
   pack: LanguagePack,
-  opts: { direction: Direction; difficulty: Difficulty },
+  opts: { direction: Direction; difficulty: Difficulty; topic?: Topic },
   missed: readonly string[] | undefined,
 ): RoundDraw {
   const draw = wordStrikeRules.startDraw(pack, opts);

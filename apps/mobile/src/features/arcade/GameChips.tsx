@@ -7,29 +7,37 @@ import { useSettings } from "@/features/settings/SettingsProvider";
 
 import { ReadyChips } from "./ReadyChips";
 import {
+  type GameSetting,
   textSetting,
   useDifficultyChip,
   useDirectionSetting,
+  useTopicSetting,
 } from "./useChips";
 
 /** Each game's three how-to steps, by index. */
 const STEP_INDEXES = [0, 1, 2] as const;
 
-/** Typing race's row: difficulty, and WORDS or SENTENCES in SETTINGS. */
-export function RaceChips() {
+/** The settings a game's pop-up shows: TOPIC is left out (null) for a pack with no topics. */
+const shown = (settings: readonly (GameSetting | null)[]): GameSetting[] =>
+  settings.filter((setting) => setting != null);
+
+/** Typing race's row: difficulty, and WORDS or SENTENCES and TOPIC in SETTINGS. */
+export function RaceChips({ pack }: { pack: LanguagePack }) {
   const t = useTranslations();
   const { raceText, setRaceText } = useSettings();
+  const topic = useTopicSetting("typing-race", pack, raceText);
 
   return (
     <ReadyChips
       difficulty={useDifficultyChip("typing-race")}
-      settings={[
+      settings={shown([
         textSetting(t, t("race.textLabel"), {
           value: raceText,
           set: setRaceText,
           open: RACE_TEXTS,
         }),
-      ]}
+        topic,
+      ])}
       steps={STEP_INDEXES.map((i) => t(`race.appSteps.${i}`))}
       rules={[t("race.appRule")]}
     />
@@ -37,24 +45,28 @@ export function RaceChips() {
 }
 
 /**
- * Listening's row: difficulty, and WORDS or SENTENCES in SETTINGS. A pack
- * without sentences for it plays WORDS, with SENTENCES greyed.
+ * Listening's row: difficulty, and WORDS or SENTENCES and TOPIC in
+ * SETTINGS. A pack without sentences for it plays WORDS, with SENTENCES
+ * greyed.
  */
 export function ListeningChips({ pack }: { pack: LanguagePack }) {
   const t = useTranslations();
   const { listeningText, setListeningText } = useSettings();
   const sentences = hasListeningSentences(pack);
+  const played = sentences ? listeningText : "words";
+  const topic = useTopicSetting("listening", pack, played);
 
   return (
     <ReadyChips
       difficulty={useDifficultyChip("listening")}
-      settings={[
+      settings={shown([
         textSetting(t, t("listening.textLabel"), {
-          value: sentences ? listeningText : "words",
+          value: played,
           set: setListeningText,
           open: sentences ? RACE_TEXTS : ["words"],
         }),
-      ]}
+        topic,
+      ])}
       // The phone's Listening still picks from four: its card's line says how it plays.
       steps={[
         t("listening.pickDescription", { language: pack.meta.target.name }),
@@ -85,14 +97,17 @@ export function NumbersChips() {
   );
 }
 
-/** Wordbies' row: difficulty, and direction in SETTINGS. */
+/** Wordbies' row: difficulty, and direction and TOPIC in SETTINGS. */
 export function WordbiesChips({ pack }: { pack: LanguagePack }) {
   const t = useTranslations();
 
   return (
     <ReadyChips
       difficulty={useDifficultyChip("wordbies")}
-      settings={[useDirectionSetting(pack)]}
+      settings={shown([
+        useDirectionSetting(pack),
+        useTopicSetting("wordbies", pack, "words"),
+      ])}
       steps={STEP_INDEXES.map((i) => t(`wordbies.howTo.steps.${i}`))}
       rules={[t("wordbies.howTo.rule")]}
     />

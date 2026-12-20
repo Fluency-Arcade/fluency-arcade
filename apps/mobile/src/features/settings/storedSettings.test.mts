@@ -9,7 +9,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { difficultyOf, parseSettings } from "./storedSettings.ts";
+import { difficultyOf, parseSettings, storedTopic } from "./storedSettings.ts";
 
 /** Nothing stored: a first launch. */
 const NONE = {
@@ -29,6 +29,8 @@ const NONE = {
     listening: null,
     numbers: null,
   },
+  topic: { wordbies: null, "typing-race": null, listening: null },
+  sentenceTopic: { "typing-race": null, listening: null },
   studyExercise: {
     due: null,
     new: null,
@@ -55,6 +57,8 @@ describe("parseSettings", () => {
       levelCheck: null,
       levelNudges: 0,
       ownDifficulty: {},
+      topic: { wordbies: "all", "typing-race": "all", listening: "all" },
+      sentenceTopic: { "typing-race": "all", listening: "all" },
       studyExercise: {
         due: "flashcards",
         new: "flashcards",
@@ -80,6 +84,8 @@ describe("parseSettings", () => {
       sound: "off",
       storyDifficulty: "hard",
       ownDifficulty: { wordbies: "easy", "typing-race": "hard" },
+      topic: { wordbies: "body", "typing-race": "food", listening: "all" },
+      sentenceTopic: { "typing-race": "travel", listening: "all" },
       studyExercise: {
         due: "word-strike",
         new: "matching-pairs",
@@ -171,6 +177,26 @@ describe("parseSettings", () => {
     );
   });
 
+  it("plays ALL for a game's topic it doesn't know", () => {
+    assert.deepEqual(
+      parseSettings({
+        ...NONE,
+        topic: { wordbies: "dragons", "typing-race": "", listening: "travel" },
+      }).topic,
+      { wordbies: "all", "typing-race": "all", listening: "travel" },
+    );
+  });
+
+  it("plays ALL for a SENTENCES topic it doesn't know, a grammar point's id among them", () => {
+    assert.deepEqual(
+      parseSettings({
+        ...NONE,
+        sentenceTopic: { "typing-race": "dragons", listening: "ko-g-eun-neun" },
+      }).sentenceTopic,
+      { "typing-race": "all", listening: "all" },
+    );
+  });
+
   it("studies a deck as Flashcards for an exercise the app doesn't have", () => {
     // Gap Guard is a web study exercise the app doesn't offer yet (#882).
     assert.deepEqual(
@@ -214,5 +240,26 @@ describe("difficultyOf", () => {
 
   it("is the shared difficulty until then", () => {
     assert.equal(difficultyOf(settings, "listening"), "hard");
+  });
+});
+
+describe("storedTopic", () => {
+  const settings = {
+    topic: { wordbies: "body", "typing-race": "food", listening: "town" },
+    sentenceTopic: { "typing-race": "travel", listening: "all" },
+  } as const;
+
+  it("reads the WORDS topic with WORDS", () => {
+    assert.equal(storedTopic(settings, "typing-race", "words"), "food");
+    assert.equal(storedTopic(settings, "listening", "words"), "town");
+  });
+
+  it("reads the SENTENCES topic, kept apart, with SENTENCES", () => {
+    assert.equal(storedTopic(settings, "typing-race", "sentences"), "travel");
+    assert.equal(storedTopic(settings, "listening", "sentences"), "all");
+  });
+
+  it("reads Wordbies' one topic, as it plays only words", () => {
+    assert.equal(storedTopic(settings, "wordbies", "sentences"), "body");
   });
 });
