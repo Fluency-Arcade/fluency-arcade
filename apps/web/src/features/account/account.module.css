@@ -471,7 +471,7 @@
   color: var(--muted);
 }
 
-/* The account menu's shortcuts: WORDBOOK, DAILY, LANGUAGE and ACCOUNT. */
+/* The account menu's shortcuts: WORDBOOK, DAILY, LANGUAGE, ACCOUNT and SEND FEEDBACK. */
 .menuRow {
   --focus-shadow: 4px;
 
@@ -518,13 +518,19 @@
   color: #8a7fa6;
 }
 
-/* SEND FEEDBACK has no icon: an empty slot as wide as LANGUAGE's lines its name up with the others'. */
-.languageIcon,
-.menuIconSlot {
+.languageIcon {
   display: block;
   flex: none;
   width: calc(16.8px * var(--s));
   height: calc(16.8px * var(--s));
+  color: var(--ink);
+}
+
+.feedbackIcon {
+  display: block;
+  flex: none;
+  width: calc(16.8px * var(--s));
+  height: calc(14.4px * var(--s));
   color: var(--ink);
 }
 
@@ -621,11 +627,12 @@
 
   .menuRow .wordbookIcon,
   .languageIcon,
-  .menuIconSlot {
+  .feedbackIcon {
     width: 21px;
   }
 
-  .menuRow .wordbookIcon {
+  .menuRow .wordbookIcon,
+  .feedbackIcon {
     height: 18px;
   }
 

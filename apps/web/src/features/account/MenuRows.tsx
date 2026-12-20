@@ -8,6 +8,7 @@ import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
 import { AccountIcon } from "../../components/icons/AccountIcon";
+import { EnvelopeIcon } from "../../components/icons/EnvelopeIcon";
 import { FlameIcon } from "../../components/icons/FlameIcon";
 import { LanguageIcon } from "../../components/icons/LanguageIcon";
 import { MenuItem } from "../../components/ui/Menu";
@@ -152,7 +153,7 @@ export function FeedbackRow({ onClose }: { onClose: () => void }) {
       className={a.menuRow}
       onSelect={() => void openFeedback(feedback, onClose)}
     >
-      <span className={a.menuIconSlot} aria-hidden="true" />
+      <EnvelopeIcon className={a.feedbackIcon} />
       <span className={a.menuRowName}>{t("account.menu.feedback")}</span>
       <span aria-hidden="true">&gt;</span>
     </MenuItem>
