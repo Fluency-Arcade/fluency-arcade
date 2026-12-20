@@ -32,5 +32,11 @@ export const accountStyles = StyleSheet.create({
     borderWidth: BORDER,
     borderColor: colors.badInk,
   },
-  actions: { flexDirection: "row", justifyContent: "flex-end", gap: 12 },
+  // A dialog's buttons wrap on a narrow phone, as the web's `.dialogActions`.
+  actions: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "flex-end",
+    gap: 12,
+  },
 });
