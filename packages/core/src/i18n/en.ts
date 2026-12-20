@@ -768,6 +768,8 @@ export const en = {
     /** The mobile app's sign-in body: the app has no guests (ADR 0008), so it never says play needs no account. */
     appPanelBody: "Keep your best scores and word history on any device.",
     continueWith: "CONTINUE WITH {provider}",
+    /** The mobile app's Apple and Google buttons, worded and cased as each brand's guidelines ask. */
+    signInWith: "Sign in with {provider}",
     providers: {
       google: "Google",
       apple: "Apple",

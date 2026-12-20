@@ -169,45 +169,38 @@ guest("ARCADE: the cards don't move", async ({ page, browser }) => {
   await expectNoShift(page, browser, "/arcade", [list]);
 });
 
-guest.describe("on the Korean pack", () => {
-  guest.use({ guestPack: "ko-en", voiceLang: "ko-KR" });
+// The static shell can't know the pack, so `/read`'s skeleton is only what every lesson shares (#1044).
+for (const { pack, voice, script } of [
+  { pack: "ko-en", voice: "ko-KR", script: "hangul" },
+  { pack: "ja-en", voice: "ja-JP", script: "japanese" },
+] as const) {
+  guest.describe(`on the ${pack} pack`, () => {
+    guest.use({ guestPack: pack, voiceLang: voice });
 
-  guest(
-    "LEARN HANGUL: BACK, the strip, the group, SKIP, the chart strip, MEET's heading, its tiles and PRACTISE don't move",
-    async ({ page, browser, isMobile }) => {
-      await page.goto("/read");
-      const tiles = page.getByRole("group", { name: en.script.meetLabel });
+    guest(
+      `${en.script[script].title}: BACK and SKIP don't move`,
+      async ({ page, browser }) => {
+        await page.goto("/read");
+        await expect(
+          page
+            .getByRole("group", { name: en.script.meetLabel })
+            .getByRole("button"),
+        ).toHaveCount(5);
+        await expect(page.locator("[inert]")).toHaveCount(0);
 
-      await expect(tiles.getByRole("button")).toHaveCount(5);
-      await expect(page.locator("[inert]")).toHaveCount(0);
+        const all = ["x", "y", "width", "height"] as const;
 
-      const all = ["x", "y", "width", "height"] as const;
-
-      // A phone shows the group's short text.
-      const group = page.getByText(
-        t(isMobile ? "script.groupShort" : "script.group", { n: 1, of: 8 }),
-      );
-
-      await expectNoShift(page, browser, "/read", [
-        { at: page.getByRole("link", { name: en.nav.backAria }), sides: all },
-        {
-          at: page.getByRole("heading", { name: en.script.hangul.title }),
-          sides: all,
-        },
-        { at: group.locator(".."), sides: all },
-        {
-          at: page.getByRole("link", { name: en.script.skip }),
-          sides: all,
-        },
-        { at: page.getByRole("list", { name: /letters learnt/ }), sides: all },
-        page.getByRole("heading", { name: t("script.meet", { n: 5 }) }),
-        { at: tiles, sides: all },
-        { at: tiles.getByRole("button").first(), sides: all },
-        page.getByRole("button", { name: en.script.practise }),
-      ]);
-    },
-  );
-});
+        await expectNoShift(page, browser, "/read", [
+          { at: page.getByRole("link", { name: en.nav.backAria }), sides: all },
+          {
+            at: page.getByRole("link", { name: en.script.skip }),
+            sides: all,
+          },
+        ]);
+      },
+    );
+  });
+}
 
 signedIn(
   "Daily: BACK, the heading and START QUIZ don't move",

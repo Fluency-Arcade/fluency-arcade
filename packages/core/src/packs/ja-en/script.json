@@ -1,0 +1,278 @@
+[
+  {
+    "letter": "あ",
+    "sound": "a",
+    "say": "あ",
+    "group": 1
+  },
+  {
+    "letter": "い",
+    "sound": "i",
+    "say": "い",
+    "group": 1
+  },
+  {
+    "letter": "う",
+    "sound": "u",
+    "say": "う",
+    "group": 1
+  },
+  {
+    "letter": "え",
+    "sound": "e",
+    "say": "え",
+    "group": 1
+  },
+  {
+    "letter": "お",
+    "sound": "o",
+    "say": "お",
+    "group": 1
+  },
+  {
+    "letter": "か",
+    "sound": "ka",
+    "say": "か",
+    "group": 2
+  },
+  {
+    "letter": "き",
+    "sound": "ki",
+    "say": "き",
+    "group": 2
+  },
+  {
+    "letter": "く",
+    "sound": "ku",
+    "say": "く",
+    "group": 2
+  },
+  {
+    "letter": "け",
+    "sound": "ke",
+    "say": "け",
+    "group": 2
+  },
+  {
+    "letter": "こ",
+    "sound": "ko",
+    "say": "こ",
+    "group": 2
+  },
+  {
+    "letter": "さ",
+    "sound": "sa",
+    "say": "さ",
+    "group": 3
+  },
+  {
+    "letter": "し",
+    "sound": "shi",
+    "say": "し",
+    "group": 3
+  },
+  {
+    "letter": "す",
+    "sound": "su",
+    "say": "す",
+    "group": 3
+  },
+  {
+    "letter": "せ",
+    "sound": "se",
+    "say": "せ",
+    "group": 3
+  },
+  {
+    "letter": "そ",
+    "sound": "so",
+    "say": "そ",
+    "group": 3
+  },
+  {
+    "letter": "た",
+    "sound": "ta",
+    "say": "た",
+    "group": 4
+  },
+  {
+    "letter": "ち",
+    "sound": "chi",
+    "say": "ち",
+    "group": 4
+  },
+  {
+    "letter": "つ",
+    "sound": "tsu",
+    "say": "つ",
+    "group": 4
+  },
+  {
+    "letter": "て",
+    "sound": "te",
+    "say": "て",
+    "group": 4
+  },
+  {
+    "letter": "と",
+    "sound": "to",
+    "say": "と",
+    "group": 4
+  },
+  {
+    "letter": "な",
+    "sound": "na",
+    "say": "な",
+    "group": 5
+  },
+  {
+    "letter": "に",
+    "sound": "ni",
+    "say": "に",
+    "group": 5
+  },
+  {
+    "letter": "ぬ",
+    "sound": "nu",
+    "say": "ぬ",
+    "group": 5
+  },
+  {
+    "letter": "ね",
+    "sound": "ne",
+    "say": "ね",
+    "group": 5
+  },
+  {
+    "letter": "の",
+    "sound": "no",
+    "say": "の",
+    "group": 5
+  },
+  {
+    "letter": "は",
+    "sound": "ha",
+    "say": "は",
+    "group": 6
+  },
+  {
+    "letter": "ひ",
+    "sound": "hi",
+    "say": "ひ",
+    "group": 6
+  },
+  {
+    "letter": "ふ",
+    "sound": "fu",
+    "say": "ふ",
+    "group": 6
+  },
+  {
+    "letter": "へ",
+    "sound": "he",
+    "say": "へ",
+    "group": 6
+  },
+  {
+    "letter": "ほ",
+    "sound": "ho",
+    "say": "ほ",
+    "group": 6
+  },
+  {
+    "letter": "ま",
+    "sound": "ma",
+    "say": "ま",
+    "group": 7
+  },
+  {
+    "letter": "み",
+    "sound": "mi",
+    "say": "み",
+    "group": 7
+  },
+  {
+    "letter": "む",
+    "sound": "mu",
+    "say": "む",
+    "group": 7
+  },
+  {
+    "letter": "め",
+    "sound": "me",
+    "say": "め",
+    "group": 7
+  },
+  {
+    "letter": "も",
+    "sound": "mo",
+    "say": "も",
+    "group": 7
+  },
+  {
+    "letter": "や",
+    "sound": "ya",
+    "say": "や",
+    "group": 8
+  },
+  {
+    "letter": "ゆ",
+    "sound": "yu",
+    "say": "ゆ",
+    "group": 8
+  },
+  {
+    "letter": "よ",
+    "sound": "yo",
+    "say": "よ",
+    "group": 8
+  },
+  {
+    "letter": "ら",
+    "sound": "ra",
+    "say": "ら",
+    "group": 9
+  },
+  {
+    "letter": "り",
+    "sound": "ri",
+    "say": "り",
+    "group": 9
+  },
+  {
+    "letter": "る",
+    "sound": "ru",
+    "say": "る",
+    "group": 9
+  },
+  {
+    "letter": "れ",
+    "sound": "re",
+    "say": "れ",
+    "group": 9
+  },
+  {
+    "letter": "ろ",
+    "sound": "ro",
+    "say": "ろ",
+    "group": 9
+  },
+  {
+    "letter": "わ",
+    "sound": "wa",
+    "say": "わ",
+    "group": 10
+  },
+  {
+    "letter": "を",
+    "sound": "o",
+    "say": "を",
+    "group": 10
+  },
+  {
+    "letter": "ん",
+    "sound": "n",
+    "say": "ん",
+    "group": 10
+  }
+]

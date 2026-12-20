@@ -19,6 +19,7 @@ import {
 } from "./scriptLesson.ts";
 
 const hangul = await loadScriptLetters("ko-en");
+const hiragana = await loadScriptLetters("ja-en");
 
 describe("scriptGroups", () => {
   it("splits Hangul into 8 groups of 5 letters in chart order", () => {
@@ -37,6 +38,54 @@ describe("scriptGroups", () => {
       groups[1]?.map((l) => l.letter),
       ["ㅣ", "ㅐ", "ㅔ", "ㄱ", "ㄴ"],
     );
+  });
+});
+
+describe("hiragana", () => {
+  const groups = scriptGroups(hiragana);
+
+  it("has the 46 kana in chart order, a group per row: 10 groups", () => {
+    assert.equal(
+      hiragana.map((l) => l.letter).join(""),
+      "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん",
+    );
+    assert.deepEqual(
+      groups.map((g) => g.map((l) => l.letter).join("")),
+      [
+        "あいうえお",
+        "かきくけこ",
+        "さしすせそ",
+        "たちつてと",
+        "なにぬねの",
+        "はひふへほ",
+        "まみむめも",
+        "やゆよ",
+        "らりるれろ",
+        "わをん",
+      ],
+    );
+  });
+
+  it("romanises in Hepburn and says each kana as itself", () => {
+    const sound = (kana: string) =>
+      hiragana.find((l) => l.letter === kana)?.sound;
+
+    assert.deepEqual(["し", "ち", "つ", "ふ", "を", "ん"].map(sound), [
+      "shi",
+      "chi",
+      "tsu",
+      "fu",
+      "o",
+      "n",
+    ]);
+
+    for (const l of hiragana) {
+      assert.equal(l.say, l.letter);
+    }
+  });
+
+  it("has nothing for the pack check to find", () => {
+    assert.deepEqual(scriptProblems(hiragana), []);
   });
 });
 
@@ -104,13 +153,10 @@ describe("scriptProblems", () => {
     assert.deepEqual(scriptProblems(hangul), []);
   });
 
-  it("names a letter or a sound listed twice", () => {
+  it("names a letter listed twice, but lets two letters share a sound (お and を are both o)", () => {
     assert.deepEqual(
       scriptProblems([...firstGroup, letter("a", "x", 2), letter("y", "b", 2)]),
-      [
-        'script.json "a": letter listed twice',
-        'script.json "y": sound "b" listed twice',
-      ],
+      ['script.json "a": letter listed twice'],
     );
   });
 
@@ -134,8 +180,12 @@ describe("scriptProblems", () => {
 
   it("needs four sounds in the first group, so its drill has four answers", () => {
     assert.deepEqual(scriptProblems(firstGroup.slice(0, 3)), [
-      "script.json: group 1 has 3 letters, at least 4 needed",
+      "script.json: group 1 has 3 sounds, at least 4 needed",
     ]);
+    assert.deepEqual(
+      scriptProblems([...firstGroup.slice(0, 3), letter("e", "a", 1)]),
+      ["script.json: group 1 has 3 sounds, at least 4 needed"],
+    );
   });
 });
 
@@ -184,7 +234,7 @@ describe("drillRounds", () => {
     }
   });
 
-  // Other scripts' charts won't split evenly: a last group of 1 (46 hiragana in fives), or groups up to the drill's length.
+  // Other scripts' charts won't split evenly: a last group of 1 (46 kana in fives), or groups up to the drill's length.
   for (const size of [1, 2, 3, 4, 8]) {
     it(`deals 8 rounds to a group of ${String(size)}, each letter at least once, one twice running only when it is alone`, () => {
       const letter = (n: number, group: number) => ({
@@ -210,6 +260,23 @@ describe("drillRounds", () => {
       }
     });
   }
+
+  it("never offers a sound twice when two letters share it (お and を)", () => {
+    const kana = [
+      ["お", "a", "b", "c", "を"].map((letter, i) => ({
+        letter,
+        sound: i === 4 ? "o" : letter.replace("お", "o"),
+        say: letter,
+        group: 1,
+      })),
+    ];
+
+    for (const seed of seeds) {
+      for (const round of drillRounds(kana, 0, seed)) {
+        assert.equal(new Set(round.options).size, 4, seed);
+      }
+    }
+  });
 
   it("deals the same rounds from the same seed", () => {
     assert.deepEqual(drillRounds(groups, 4, "x"), drillRounds(groups, 4, "x"));

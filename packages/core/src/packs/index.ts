@@ -129,6 +129,8 @@ const PACKS: Record<string, PackEntry> = {
     loadContent: async () => (await import("./ja-en/content.ts")).content,
     loadScenes: async () => (await import("./ja-en/story.ts")).story.scenes,
     loadMadeUp: async () => (await import("./ja-en/madeUp.ts")).madeUp,
+    loadScriptLetters: async () =>
+      (await import("./ja-en/script.ts")).scriptLetters,
     spellNumber: spellJapanese,
   },
   "zh-en": {
