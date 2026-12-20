@@ -1,6 +1,8 @@
-import { RULES } from "@fluency-arcade/core/config/game";
+import { RULES, SCRIPT_LESSON } from "@fluency-arcade/core/config/game";
 import { en, type InterfaceText } from "@fluency-arcade/core/i18n/en";
 import japanesePhrases from "@fluency-arcade/core/packs/ja-en/phrases.json";
+import kana from "@fluency-arcade/core/packs/ja-en/script.json";
+import hangul from "@fluency-arcade/core/packs/ko-en/script.json";
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { createTranslator } from "next-intl";
 
@@ -1166,10 +1168,55 @@ const overlap = (a: Box, b: Box) =>
   a.y < b.y + b.height &&
   b.y < a.y + a.height;
 
+/** Drills the script lesson's group on screen with every answer right, by its number key, to the next group's MEET. */
+async function finishGroup(
+  page: Page,
+  letters: readonly { letter: string; sound: string }[],
+) {
+  const hear = t("script.sayLetter", { letter: "" });
+
+  await page.getByRole("button", { name: en.script.practise }).click();
+
+  for (let n = 1; n <= SCRIPT_LESSON.drillRounds; n++) {
+    await expect(
+      page.getByRole("img", {
+        name: t("script.progress", { n, of: SCRIPT_LESSON.drillRounds }),
+      }),
+    ).toBeVisible();
+
+    const name = await page
+      .getByRole("button", { name: new RegExp(`${hear}$`) })
+      .getAttribute("aria-label");
+    const sound = letters.find((l) => `${l.letter}${hear}` === name)?.sound;
+    const options = await page
+      .getByRole("group", { name: en.script.sounds })
+      .getByRole("button")
+      .allTextContents();
+
+    // A choice button's text starts with its number key.
+    await page.keyboard.press(
+      String(options.findIndex((o) => o.slice(1) === sound) + 1),
+    );
+    await page.clock.fastForward(SCRIPT_LESSON.wrongBeatMs);
+  }
+}
+
 // On a narrow phone LEARN HIRAGANA ran under 1/9 and SKIP, and MEET's speaker marks over the letters (#1044).
-for (const { pack, voice, script, groups } of [
-  { pack: "ko-en", voice: "ko-KR", script: "hangul", groups: 8 },
-  { pack: "ja-en", voice: "ja-JP", script: "japanese", groups: 10 },
+for (const { pack, voice, script, groups, letters } of [
+  {
+    pack: "ko-en",
+    voice: "ko-KR",
+    script: "hangul",
+    groups: 8,
+    letters: hangul,
+  },
+  {
+    pack: "ja-en",
+    voice: "ja-JP",
+    script: "japanese",
+    groups: 10,
+    letters: kana,
+  },
 ] as const) {
   test.describe(`the script lesson on ${pack}`, () => {
     test.beforeEach(async ({ context }) => {
@@ -1211,6 +1258,41 @@ for (const { pack, voice, script, groups } of [
 
           expect(overlap(speaker, letter)).toBe(false);
         }
+      }
+    });
+
+    // At 390 LEARN HIRAGANA took one line through 9/10, then two at 10/10 (#1044).
+    test(`${en.script[script].title} keeps its shape from the first group to the last, at 320 and 390`, async ({
+      page,
+    }) => {
+      await page.clock.install();
+
+      for (const width of [320, 390]) {
+        await page.setViewportSize({ width, height: 700 });
+        await page.goto("/read");
+
+        const title = page.getByRole("heading", {
+          name: en.script[script].title,
+        });
+
+        await expectHydrated(
+          page.getByRole("button", { name: en.script.practise }),
+        );
+        const first = await box(title);
+
+        for (let g = 1; g < groups; g++) {
+          await finishGroup(page, letters);
+        }
+
+        // The group text and the widest value it is sized for say the same at the last group.
+        const last = await box(
+          page
+            .getByText(t("script.groupShort", { n: groups, of: groups }))
+            .first(),
+        );
+
+        expect(await box(title)).toEqual(first);
+        expect(first.x + first.width).toBeLessThanOrEqual(last.x);
       }
     });
   });

@@ -42,6 +42,23 @@
   white-space: normal;
 }
 
+/*
+ * GROUP n OF m takes the room of its widest value (m OF m) under it, so the
+ * strip beside it keeps one line break for the whole lesson (#1044).
+ */
+.counter {
+  display: inline-grid;
+  justify-items: end;
+}
+
+.counter > * {
+  grid-area: 1 / 1;
+}
+
+.widest {
+  visibility: hidden;
+}
+
 /* PRACTISE: the level check's CONTINUE, but kept to its text on a phone too (board ko-D-meet). */
 .practise {
   min-height: 52px;

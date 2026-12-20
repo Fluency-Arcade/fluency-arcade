@@ -13,8 +13,8 @@ import s from "./script.module.css";
 
 /**
  * The script lesson's top bar, in the level check's style: BACK, the LEARN
- * … strip, GROUP n OF m (n/m on a phone) and SKIP, which leaves as BACK
- * does. `group` is 0-based.
+ * … strip, GROUP n OF m (n/m on a phone, as wide as its last value) and
+ * SKIP, which leaves as BACK does. `group` is 0-based.
  */
 export function ScriptBar({
   script,
@@ -42,12 +42,16 @@ export function ScriptBar({
       </h1>
       <div className={n.barCorner}>
         <span className={l.stepText}>
-          <span className={l.wide}>
-            {t("script.group", { n: group + 1, of })}
-          </span>
-          <span className={l.narrow}>
-            {t("script.groupShort", { n: group + 1, of })}
-          </span>
+          {(["group", "groupShort"] as const).map((key) => (
+            <span key={key} className={key === "group" ? l.wide : l.narrow}>
+              <span className={s.counter}>
+                <span>{t(`script.${key}`, { n: group + 1, of })}</span>
+                <span className={s.widest} aria-hidden="true">
+                  {t(`script.${key}`, { n: of, of })}
+                </span>
+              </span>
+            </span>
+          ))}
         </span>
         <Link
           href={leave}
