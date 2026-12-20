@@ -83,6 +83,20 @@ export function textSetting(
   };
 }
 
+/**
+ * A row that doesn't apply now, showing `value` (what plays): every value
+ * greyed and none can be picked, as with a Learn page's grammar point,
+ * which plays SENTENCES whatever WORDS and TOPIC are (#1031).
+ */
+export const greyed = (setting: GameSetting, value: string): GameSetting => ({
+  ...setting,
+  options: setting.options.map((o) => ({ ...o, off: true })),
+  value,
+  grey: true,
+  pick: () => undefined,
+  step: () => undefined,
+});
+
 /** Each step's name, NEW to WORDBOOK. */
 const STEP_NAMES = {
   0: "allNew",

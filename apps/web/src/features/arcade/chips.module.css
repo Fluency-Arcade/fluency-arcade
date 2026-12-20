@@ -143,6 +143,37 @@
   visibility: hidden;
 }
 
+/* Avalanche run's grammar point from a Learn page (#1031): a chip at the row's end with the point's form and name, and its ×. */
+.chip.grammar {
+  max-width: 100%;
+  height: auto;
+  min-height: calc(46px * var(--s));
+  font-family: var(--font-words);
+  font-size: calc(18px * var(--s));
+  box-shadow: var(--btn-shadow);
+}
+
+/* The form stays whole (a pack's forms are short); the name wraps beside it. */
+.grammarForm {
+  flex: none;
+  white-space: nowrap;
+}
+
+.grammarClear {
+  --focus-border: 0px;
+
+  flex: none;
+  width: calc(28px * var(--s));
+  height: calc(28px * var(--s));
+  font-family: var(--font-pixel), sans-serif;
+  font-size: calc(24px * var(--s));
+  line-height: 1;
+}
+
+.grammarClear:hover {
+  color: var(--wrong-ink);
+}
+
 .howToDialog {
   max-width: calc(640px * var(--s));
 }

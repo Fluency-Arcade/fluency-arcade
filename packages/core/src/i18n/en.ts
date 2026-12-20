@@ -499,6 +499,8 @@ export const en = {
     answerBy: { type: "TYPE", pick: "PICK", build: "BUILD" },
     /** Dance-off's ANSWER IN (#839): the language its words are answered in, named by the pack. */
     answerInLabel: "Answer in",
+    /** The × on Avalanche run's grammar point chip (#1031), which goes back to the player's own settings: the point's form and name. */
+    grammarClear: "Stop playing only {form} {name}",
   },
   /** Wordbies (#595): word monsters walk at Stik; answer their words' translations to knock them out. */
   wordbies: {
