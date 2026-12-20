@@ -1,3 +1,5 @@
+const EXPO_PRIVACY = "https://expo.dev/privacy";
+
 /** The services that see player data, and the transfers outside the UK. */
 export function ProcessorsSection() {
   return (
@@ -15,11 +17,20 @@ export function ProcessorsSection() {
         </li>
         <li>
           <strong>Sentry</strong> receives a report when the game hits an error:
-          what went wrong, the page and your browser. If you are signed in, the
-          report carries your account&apos;s id and no other personal data: no
-          IP address, name, email or anything you typed. Feedback you send from
-          the account menu goes to Sentry too: your message, a screenshot if you
-          add one, the page and your account&apos;s id.
+          what went wrong, the page and your browser or, in the app, the screen,
+          the app&apos;s version and your device&apos;s model and system. If you
+          are signed in, the report carries your account&apos;s id and no other
+          personal data: no IP address, name, email or anything you typed.
+          Feedback you send from the account menu goes to Sentry too: your
+          message, a screenshot if you add one, the page and your account&apos;s
+          id.
+        </li>
+        <li>
+          <strong>Expo</strong> (<a href={EXPO_PRIVACY}>privacy policy</a>)
+          delivers the app&apos;s content updates. When the app asks for one,
+          the request carries a random id for the install, the app&apos;s
+          version and, after a launch that failed, its error, and Expo sees your
+          IP address.
         </li>
         <li>
           <strong>Neon</strong> hosts the database that holds everything listed
