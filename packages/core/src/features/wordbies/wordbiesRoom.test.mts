@@ -105,6 +105,23 @@ describe("the scene's room", () => {
     assert.equal(spawnDue(one, spawnGapMs), false);
   });
 
+  it("ignores a scene whose size didn't measure (#1115 review)", () => {
+    for (const size of [
+      { walk: Number.NaN, wordbie: 64, tag: 142 },
+      { walk: 300, wordbie: Number.NaN, tag: 142 },
+      { walk: 300, wordbie: 64, tag: Number.POSITIVE_INFINITY },
+    ]) {
+      const one = play(
+        { type: "room", ...size },
+        { type: "start", at: 0 },
+        spawn("night", 0),
+      );
+
+      assert.deepEqual(one.room, initialWordbies().room);
+      assert.equal(spawnDue(one, spawnGapMs), true);
+    }
+  });
+
   it("puts a tag a level up when it would meet a neighbour's in pixels", () => {
     // 0.4 of the walk apart: clear of `tagNear`, but not of a 142 px tag on a 300 px walk.
     const at = 0.4 * walkMs;

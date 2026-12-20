@@ -17,9 +17,13 @@ export interface Room {
 /** Before the scene sends its size: no wait, and tags close by `tagNear` alone. */
 export const noRoom: Room = { gapShare: 0, tagShare: WORDBIES.tagNear };
 
-/** The room of a scene whose walk, Wordbie and widest tag are these many pixels wide; null when it has no walk to give. */
+/**
+ * The room of a scene whose walk, Wordbie and widest tag are these many
+ * pixels wide; null when it has no walk to give, or a size didn't measure (a
+ * browser without `@property` reads its CSS lengths as NaN).
+ */
 export function roomFor(walk: number, wordbie: number, tag: number) {
-  if (walk <= 0) {
+  if (![walk, wordbie, tag].every(Number.isFinite) || walk <= 0) {
     return null;
   }
 
