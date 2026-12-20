@@ -14,9 +14,16 @@ const miss = (itemId: string) => ({ itemId, right: false });
 
 /** A solo game with no new best, not a daily challenge. */
 const game = (rounds: GameOverGame["rounds"]): GameOverGame => ({
+  minigame: "word-strike",
   rounds,
   newBest: false,
   daily: null,
+});
+
+/** The same game in Ticket office, which keeps no word history. */
+const unkept = (rounds: GameOverGame["rounds"]): GameOverGame => ({
+  ...game(rounds),
+  minigame: "numbers",
 });
 
 describe("gameOverTip for a guest", () => {
@@ -123,6 +130,30 @@ describe("gameOverTip with nothing missed", () => {
   it("gives an account the general tip", () => {
     assert.deepEqual(gameOverTip(game([right("a")]), {}), {
       kind: "general",
+    });
+  });
+});
+
+describe("gameOverTip for a game that keeps no word history", () => {
+  it("never names a missed word or the Wordbook to an account", () => {
+    assert.deepEqual(gameOverTip(unkept([miss("a")]), { a: 2 }), {
+      kind: "unkept",
+    });
+    assert.deepEqual(gameOverTip(unkept([right("a")]), {}), {
+      kind: "unkept",
+    });
+  });
+
+  it("still cheers an account's new best", () => {
+    assert.deepEqual(
+      gameOverTip({ ...unkept([right("a")]), newBest: true }, {}),
+      { kind: "best", run: 1 },
+    );
+  });
+
+  it("never promises a guest a practice list", () => {
+    assert.deepEqual(gameOverTip(unkept([miss("a")]), null), {
+      kind: "guest",
     });
   });
 });

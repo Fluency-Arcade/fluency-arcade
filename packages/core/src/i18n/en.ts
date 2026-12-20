@@ -594,6 +594,8 @@ export const en = {
     overMissedAgain: "{word} tripped you up again. It's in your practice list.",
     overMissed: "{word} got away this time. It's in your practice list now.",
     overGeneral: "Every round you play is saved in your Wordbook.",
+    /** A game that keeps no word history (Ticket office): nothing goes to the Wordbook. */
+    overUnkept: "Play again to beat your best.",
     overGuestMissed:
       "{word} got away this time. Sign in and I'll keep it in your practice list.",
   },

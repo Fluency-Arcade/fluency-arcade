@@ -80,6 +80,7 @@ export function GameOverPanel({
       {nudge}
       <GameOverCoach
         game={{
+          minigame: state.minigame,
           startedAt: state.startedAt,
           rounds: coachRounds(state),
           newBest: state.newBest,
