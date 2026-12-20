@@ -5,8 +5,9 @@ import { STUDY_EXERCISES } from "@fluency-arcade/core/features/study/studyExerci
 import { STUDY_DIRECTIONS } from "@fluency-arcade/core/features/study/studyOptions";
 import { useTranslations } from "next-intl";
 
-import { CycleRow, SizeRow } from "./BoardRows";
+import { CycleRow } from "./BoardRows";
 import { AnkiDeckIcon } from "./DeckIcons";
+import { SizeRow } from "./SizeRow";
 import { WordbookLink } from "./StudyBarLinks";
 import { boardSets } from "./studyChoices";
 

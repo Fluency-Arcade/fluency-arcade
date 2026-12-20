@@ -1,6 +1,5 @@
 "use client";
 
-import { sizeMax } from "@fluency-arcade/core/features/study/studyOptions";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useId } from "react";
 
@@ -10,7 +9,7 @@ import type { BoardRow } from "./useStudyBoard";
 import b from "./board.module.css";
 
 /** What every row of the options board shares: its row, label, whether the cursor is on it, and whether it is greyed or locked (a guest's). */
-type RowProps = {
+export type RowProps = {
   row: BoardRow;
   label: string;
   current: boolean;
@@ -23,7 +22,7 @@ type RowProps = {
  * A row's frame: its label, the ▶ cursor while it is the current row, and
  * the control; focusing or pressing anything in it puts the cursor there.
  */
-function Row({
+export function Row({
   row,
   label,
   labelId,
@@ -153,78 +152,5 @@ function StepButton({
         aria-hidden="true"
       />
     </Button>
-  );
-}
-
-/**
- * SIZE: a slider from `min` to the deck's count (up to `sizeMax`), and
- * "10 / 12" beside it. ↑/↓ on it move the cursor, as on every row, instead
- * of the size, and Enter calls `onStart`, the board's one guarded start.
- * Null `count` while the deck is unknown: the slider is off.
- */
-export function SizeRow({
-  size,
-  min,
-  count,
-  onSize,
-  onRowKey,
-  onStart,
-  ...row
-}: RowProps & {
-  size: number;
-  min: number;
-  count: number | null;
-  onSize: (n: number) => void;
-  onRowKey: (delta: 1 | -1) => void;
-  onStart: () => void;
-}) {
-  const t = useTranslations();
-  const id = useId();
-  const off = row.off || count === null || count === 0;
-  const total = count ?? size;
-
-  return (
-    <Row
-      {...row}
-      labelId={`${id}-label`}
-      label={
-        <label id={`${id}-label`} htmlFor={id} className={b.label}>
-          {row.label}
-        </label>
-      }
-    >
-      <div className={b.size}>
-        <span className={b.sliderField} data-focus-field>
-          <input
-            id={id}
-            type="range"
-            className={b.slider}
-            min={Math.min(min, total)}
-            max={Math.max(sizeMax(total), 1)}
-            value={size}
-            aria-disabled={off}
-            aria-valuetext={t("study.count", { n: size, total })}
-            onChange={(e) => {
-              if (!off) {
-                onSize(e.target.valueAsNumber);
-              }
-            }}
-            onKeyDown={(e) => {
-              if (e.key === "ArrowUp" || e.key === "ArrowDown") {
-                e.preventDefault();
-                onRowKey(e.key === "ArrowUp" ? -1 : 1);
-              } else if (e.key === "Enter") {
-                e.preventDefault();
-                onStart();
-              }
-            }}
-          />
-        </span>
-        <span className={b.sizeValue} aria-hidden="true">
-          {size}
-          <span className={b.sizeOf}>/ {total}</span>
-        </span>
-      </div>
-    </Row>
   );
 }

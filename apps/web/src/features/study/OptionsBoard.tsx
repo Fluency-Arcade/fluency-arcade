@@ -12,8 +12,9 @@ import type { RefObject } from "react";
 
 import { useMenuScreen } from "../../components/MenuScreen";
 import { Button } from "../../components/ui/Button";
-import { CycleRow, SizeRow } from "./BoardRows";
+import { CycleRow } from "./BoardRows";
 import { deckLine } from "./deckLine";
+import { SizeRow } from "./SizeRow";
 import type { LinkedSet } from "./studyDealing";
 import type { BoardRow, useStudyBoard } from "./useStudyBoard";
 
