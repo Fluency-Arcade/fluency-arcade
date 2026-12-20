@@ -4,8 +4,9 @@ import type {
   LanguagePack,
 } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
-import { Fragment, use } from "react";
+import { use } from "react";
 
+import { GrammarForm } from "../../components/GrammarForm";
 import { LangSpan } from "../../components/LangSpan";
 import { Button } from "../../components/ui/Button";
 import { FocusStart } from "../duel/ReadyStart";
@@ -33,19 +34,7 @@ export function GrammarChip({
 
   return (
     <div className={`${c.chip} ${c.grammar}`}>
-      <span lang={form.lang} dir={form.dir} className={c.grammarForm}>
-        {/* A line may break after each form's slash before anywhere else; index keys: the text is fixed. */}
-        {point.target.split("/").map((part, i) => (
-          <Fragment key={i}>
-            {i > 0 && (
-              <>
-                /<wbr />
-              </>
-            )}
-            {part}
-          </Fragment>
-        ))}
-      </span>
+      <GrammarForm t={form} className={c.grammarForm} />
       <LangSpan t={name} className={c.grammarName} />
       <Button
         className={c.grammarClear}

@@ -13,7 +13,13 @@ import { setChip } from "./fixtures/chips";
 import { gameOver, hearts } from "./fixtures/duel";
 import { fakeSpeech, PACK as PRACTICE_PACK } from "./fixtures/guest";
 import { lastSaid } from "./fixtures/heard";
-import { right, seedHistory, sixWays, WORDS } from "./fixtures/history";
+import {
+  right,
+  rightGap,
+  seedHistory,
+  sixWays,
+  WORDS,
+} from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
 import { choosePractice, seedPractice } from "./fixtures/practice";
 import { test as signedIn } from "./fixtures/signedIn";
@@ -819,6 +825,100 @@ signedIn(
   },
 );
 
+// A slow learner's widest figures: two-digit seconds, nearly every answer too slow, on every BREAKDOWN view.
+signedIn(
+  "the Progress page's BREAKDOWN cards hold their figures and the longest grammar names at 320px",
+  async ({ page, signedIn: player }) => {
+    await page.setViewportSize({ width: 320, height: 740 });
+    await page.context().addCookies([
+      {
+        name: PACK_COOKIE,
+        value: PRACTICE_PACK,
+        domain: "localhost",
+        path: "/",
+      },
+    ]);
+
+    // One point at 12.5s and 90% too slow, the next at 100% too slow.
+    const [slowest, stuck] = offeredGrammar(await loadPack(PRACTICE_PACK));
+    const timeout = (id: string) => ({
+      ...rightGap(id),
+      outcome: "timeout" as const,
+      given: null,
+      answerMs: null,
+    });
+
+    await seedHistory(
+      player.id,
+      [60, 30, 10, 1].map((daysAgo) => ({
+        daysAgo,
+        minigameId: "gap-guard",
+        rounds: [
+          { ...rightGap(slowest.id), answerMs: 12_500 },
+          ...Array.from({ length: 9 }, () => timeout(slowest.id)),
+          ...Array.from({ length: 10 }, () => timeout(stuck.id)),
+        ],
+      })),
+    );
+
+    const table = page.getByRole("region", {
+      name: en.progressPage.breakdown.name,
+    });
+    // Each card's contents that end past its border.
+    const overflows = () =>
+      table.getByRole("listitem").evaluateAll((cards) =>
+        cards.flatMap((card) => {
+          const box = card.getBoundingClientRect();
+          const border = parseFloat(getComputedStyle(card).borderRightWidth);
+
+          return [...card.querySelectorAll("*")]
+            .filter(
+              (e) => e.getBoundingClientRect().right > box.right - border + 0.5,
+            )
+            .map((e) => e.textContent);
+        }),
+      );
+
+    await page.goto("/wordbook/progress");
+
+    for (const by of await table
+      .getByRole("navigation", { name: en.progressPage.breakdown.switchLabel })
+      .getByRole("link")
+      .allTextContents()) {
+      await table.getByRole("link", { name: by, exact: true }).click();
+      await expect(
+        table.getByRole("link", { name: by, exact: true }),
+      ).toHaveAttribute("aria-current", "page");
+      await expect(table.getByRole("listitem").first()).toBeVisible();
+
+      expect(await overflows(), by).toEqual([]);
+    }
+
+    // The longest grammar point name in any pack wraps inside its card.
+    const named = await Promise.all(
+      listPacks().map(async ({ id }) => ({
+        id,
+        longest: Math.max(
+          ...offeredGrammar(await loadPack(id)).map(
+            (g) => `${g.target} ${g.base}`.length,
+          ),
+        ),
+      })),
+    );
+    const [widest] = named.sort((a, b) => b.longest - a.longest);
+
+    await page
+      .context()
+      .addCookies([
+        { name: PACK_COOKIE, value: widest.id, domain: "localhost", path: "/" },
+      ]);
+    await page.goto("/wordbook/progress?by=grammar");
+    await expect(table.getByRole("listitem").first()).toBeVisible();
+    expect(await overflows(), widest.id).toEqual([]);
+    expect(await scrollsSideways(page)).toBe(false);
+  },
+);
+
 // Which phrases today holds depends on the date, so the pack's longest is put in the first row.
 signedIn(
   "a long Japanese phrase wraps on the daily's learn screen",
@@ -849,7 +949,7 @@ signedIn(
   },
 );
 
-// Four names (TOPIC, #1003) once overran the card between its 600px and 768px layouts.
+// Four names (TOPIC, #1003) once overran the card between its 600px and 768px layouts; Korean has five (GRAMMAR, #1032).
 signedIn(
   "the Progress page's BREAKDOWN switch stays inside its card at every layout",
   async ({ page }) => {
@@ -864,7 +964,7 @@ signedIn(
       name: en.progressPage.breakdown.switchLabel,
     });
 
-    await expect(nav.getByRole("link")).toHaveCount(4);
+    await expect(nav.getByRole("link")).toHaveCount(5);
     // The skeleton has the same switch, so measure only once the loaded table has replaced it.
     await expect(
       page.locator("[inert] section[aria-labelledby=breakdown-name]"),
