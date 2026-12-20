@@ -1502,7 +1502,6 @@ export const en = {
       topicSolidAria: "{solid} of {words} {name} words solid, {share}%",
       /** {per} is `per`'s, after `inGame` and the like. */
       per: "{where}, {per}",
-      ends: "{first} → {last}",
       foot: {
         /** {typingRace} is `modes.typing-race`. */
         game: "{typingRace} isn't counted: typing a word you can see isn't remembering it. Daily and practice rounds count under their game, and an item counts in every game it was played in.",

@@ -27,8 +27,18 @@ const CHARTS = [
   { kind: "slow", build: slowPlot },
 ] as const;
 
+/** The pixel → between a chart's first and last values, drawn so it never falls back to another font's arrow (#1091). */
+const arrow = (
+  <svg viewBox="0 0 10 7" shapeRendering="crispEdges" className={b.arrow}>
+    <path
+      fill="currentColor"
+      d="M0 3h10v1h-10zM6 0h1v1h-1zM7 1h1v1h-1zM8 2h1v1h-1zM8 4h1v1h-1zM7 5h1v1h-1zM6 6h1v1h-1z"
+    />
+  </svg>
+);
+
 /** One chart: its name and first → last value, the bars with the newest one's value on it and the first and last dates; the first week's squares in their place. */
-async function MiniChart({
+function MiniChart({
   name,
   kind,
   plot,
@@ -41,18 +51,16 @@ async function MiniChart({
   newest: string | null;
   series: ProgressSeries;
 }) {
-  const t = await getTranslations();
-
   return (
     <figure className={b.mini}>
       <span className={b.miniHead}>
         <span className={b.miniName}>{name}</span>
         {plot !== "firstWeek" && (
-          <span className={b.ends}>
-            {t("progressPage.breakdown.ends", {
-              first: plot.from,
-              last: plot.to,
-            })}
+          // The plot's own name reads first and last out.
+          <span className={b.ends} aria-hidden="true">
+            {plot.from}
+            {arrow}
+            {plot.to}
           </span>
         )}
       </span>

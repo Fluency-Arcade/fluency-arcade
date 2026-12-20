@@ -1116,7 +1116,7 @@ signedIn(
             )
             .map(
               ({ el, e }) =>
-                `${String(el.getAttribute("class"))} ${String(e.left)}–${String(e.right)} (${String(left)}–${String(right)})`,
+                `${String(el.getAttribute("class"))} "${el.textContent}" ${String(e.left)}–${String(e.right)} (${String(left)}–${String(right)})`,
             );
         }),
       );
