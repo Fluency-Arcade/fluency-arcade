@@ -6,16 +6,16 @@ import {
 } from "@fluency-arcade/core/packs/index";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
 import { shownPackId } from "@/features/language/packCookie";
 import { readChosenPack } from "@/features/language/server/chosenPack";
 import { ScriptLesson } from "@/features/script-lesson/ScriptLesson";
 import { ScriptLessonSkeleton } from "@/features/script-lesson/ScriptLessonSkeleton";
+import { getShellTranslations } from "@/i18n/shellTranslations";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations();
+  const t = await getShellTranslations();
 
   return { title: t("script.pageTitle"), robots: { index: false } };
 }

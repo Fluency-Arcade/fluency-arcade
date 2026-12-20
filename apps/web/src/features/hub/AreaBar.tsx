@@ -1,7 +1,8 @@
+import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
 import Link from "next/link";
-import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
+import { getTranslationsIn } from "@/i18n/shellTranslations";
 import type { Translator } from "@/i18n/translator";
 
 import { EscapeBack } from "../../components/EscapeBack";
@@ -68,8 +69,11 @@ export async function AreaBar({
   back: backTo,
   status,
   account,
+  locale,
 }: {
   screen: BarScreen;
+  /** The static shell's language, in a fallback or on a page outside a course; none is the course's. */
+  locale?: InterfaceLang;
   /** Opened from a story mode scene (#594): where BACK goes (null while a scene page's fallback waits), and on the scene's own pages its name, in story mode's strip. */
   scene?: { name?: string; back: string | null };
   /** Where BACK goes when it isn't the screen's own place: a word stats page's Wordbook list. */
@@ -79,7 +83,7 @@ export async function AreaBar({
   /** The `AccountCorner`; undefined in a page's fallback, before the account is read; null on a page that reads no account. */
   account?: ReactNode;
 }) {
-  const t = await getTranslations();
+  const t = await getTranslationsIn(locale);
   const shown = screens(t)[screen];
   const { name, strip } = scene?.name ? { ...shown, name: scene.name } : shown;
   const inWordbook = screen === "progress" || screen === "wordStats";

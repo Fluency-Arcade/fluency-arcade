@@ -1,16 +1,17 @@
 import type { BreakdownRow } from "@fluency-arcade/core/features/progress-page/breakdown";
 import { points } from "@fluency-arcade/core/features/progress-page/chartPlots";
-import {
-  barHeights,
-  roundUp,
-} from "@fluency-arcade/core/features/progress-page/chartScale";
 import { slowPips } from "@fluency-arcade/core/features/progress-page/ring";
+import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
+
+import { getTranslationsIn } from "@/i18n/shellTranslations";
+import type { Translator } from "@/i18n/translator";
 
 import { Chip } from "./Chip";
 import { percentText, secondsText } from "./figureText";
 import { Ring } from "./Ring";
+import { Spark } from "./Spark";
 
 import b from "./breakdown.module.css";
 import p from "./progress.module.css";
@@ -62,43 +63,16 @@ function Line({ label, children }: { label: string; children?: ReactNode }) {
   );
 }
 
-/** The row's small chart: SOLID items at each point of the window; a dashed line in its first week or never played. */
-function Spark({ row }: { row: BreakdownRow | null }) {
-  if (!row) {
-    return <span className={`${b.sparkBlock} ${p.block}`} />;
-  }
-
-  if (!row.series || row.series.firstWeek) {
-    return <span className={b.sparkNone} />;
-  }
-
-  const values = row.series.points.map((pt) => pt.solid);
-  const heights = barHeights(values, 0, roundUp(values, 1));
-  const last = heights.length - 1;
-
-  return (
-    <span className={b.spark} aria-hidden="true">
-      {heights.map((h, i) => (
-        // Fixed while shown: one bar per point, oldest first.
-        <span
-          key={i}
-          className={i === last ? b.sparkNow : b.sparkBar}
-          style={{ height: `${String(100 * h)}%` }}
-        />
-      ))}
-    </span>
-  );
-}
-
 /** RIGHT's change this week, SOLID now with its change and SPEED with its too-slow pips and share; flat blocks while loading (`row` null). */
-async function Lines({
+function Lines({
   name,
   row,
+  t,
 }: {
   name: string;
   row: BreakdownRow | null;
+  t: Translator;
 }) {
-  const t = await getTranslations();
   const series = row?.series ?? null;
   const week = row?.week ?? null;
   const first = series?.firstWeek ?? false;
@@ -177,12 +151,14 @@ async function Lines({
 export async function RowHead({
   name,
   row,
+  locale,
 }: {
   name: string;
-  /** Null while loading. */
+  /** Null while loading. `locale` is the fallback's, the static shell's language. */
   row: BreakdownRow | null;
+  locale?: InterfaceLang;
 }) {
-  const t = await getTranslations();
+  const t = await getTranslationsIn(locale);
   const series = row?.series ?? null;
   const right = points(series?.window.right ?? null);
   const unplayed = row !== null && series === null;
@@ -217,7 +193,7 @@ export async function RowHead({
             {t("progressPage.breakdown.notPlayed")}
           </span>
         ) : (
-          <Lines name={name} row={row} />
+          <Lines name={name} row={row} t={t} />
         )}
       </span>
       <Spark row={row} />

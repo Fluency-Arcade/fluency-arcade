@@ -1,6 +1,5 @@
 import { isFiltering } from "@fluency-arcade/core/features/wordbook/wordbookFilter";
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
 import { InScreen } from "@/components/InScreen";
@@ -15,9 +14,10 @@ import {
 } from "@/features/wordbook/server/wordbookPage";
 import { WordbookScreen } from "@/features/wordbook/WordbookScreen";
 import { readWordbookUrl } from "@/features/wordbook/wordbookUrl";
+import { getShellTranslations } from "@/i18n/shellTranslations";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations();
+  const t = await getShellTranslations();
 
   return {
     title: t("wordbook.pageTitle"),

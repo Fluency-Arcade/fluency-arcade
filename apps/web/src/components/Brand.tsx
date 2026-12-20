@@ -1,7 +1,12 @@
 import { GAME_NAME } from "@fluency-arcade/core/config/game";
+import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
 import Link from "next/link";
-import { getTranslations } from "next-intl/server";
 import { preload } from "react-dom";
+
+import {
+  getShellTranslations,
+  getTranslationsIn,
+} from "@/i18n/shellTranslations";
 
 import n from "./nav.module.css";
 
@@ -20,8 +25,11 @@ import n from "./nav.module.css";
  */
 export async function Brand({
   place,
+  locale,
 }: {
   place: "topBar" | "publicPage" | "languageStep";
+  /** The top bar's language in the static shell; none is the course's. A public page is always in the default one. */
+  locale?: InterfaceLang;
 }) {
   if (place === "languageStep") {
     preload("/brand/logo-rise.png", { as: "image", fetchPriority: "high" });
@@ -29,9 +37,9 @@ export async function Brand({
     return <span className={n.logoRise} role="img" aria-label={GAME_NAME} />;
   }
 
-  const t = await getTranslations();
-
   if (place === "topBar") {
+    const t = await getTranslationsIn(locale);
+
     return (
       <h1 className={n.brandHeading}>
         <Link
@@ -44,6 +52,8 @@ export async function Brand({
       </h1>
     );
   }
+
+  const t = await getShellTranslations();
 
   return (
     <Link

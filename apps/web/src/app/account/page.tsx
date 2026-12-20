@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
-import { ScreenProvider } from "@/components/ScreenAccount";
+import { CourseScreen } from "@/components/CourseScreen";
 import { AreaFallback } from "@/components/ScreenFallbacks";
 import { AccountSettings } from "@/features/account/AccountSettings";
 import { AccountSkeleton } from "@/features/account/AccountSkeleton";
 import { AreaScreen } from "@/features/hub/AreaScreen";
+import { getShellTranslations } from "@/i18n/shellTranslations";
 import { loadScreen } from "@/server/data/screen";
 
 /** Accounts only, so it is not indexed. */
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations();
+  const t = await getShellTranslations();
 
   return {
     title: t("account.page.pageTitle"),
@@ -44,10 +44,10 @@ async function Account() {
   }
 
   return (
-    <ScreenProvider {...screen}>
+    <CourseScreen screen={screen}>
       <AreaScreen screen="account">
         <AccountSettings />
       </AreaScreen>
-    </ScreenProvider>
+    </CourseScreen>
   );
 }

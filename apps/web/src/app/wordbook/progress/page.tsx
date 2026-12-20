@@ -12,7 +12,6 @@ import { getPackShell, loadPack } from "@fluency-arcade/core/packs/index";
 import type { Topic } from "@fluency-arcade/core/packs/topics";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
 import { InScreen } from "@/components/InScreen";
@@ -31,9 +30,10 @@ import {
   loadProgress,
 } from "@/features/progress-page/server/data/progressPage";
 import { PageFailed } from "@/features/wordbook/PageFailed";
+import { getShellTranslations } from "@/i18n/shellTranslations";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations();
+  const t = await getShellTranslations();
 
   return {
     title: t("progressPage.pageTitle"),

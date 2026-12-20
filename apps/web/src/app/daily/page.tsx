@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
-import { ScreenProvider } from "@/components/ScreenAccount";
+import { CourseScreen } from "@/components/CourseScreen";
 import { DailyLearn } from "@/features/daily/DailyLearn";
 import { DailyLearnSkeleton } from "@/features/daily/DailyLearnSkeleton";
 import { dailyGate } from "@/features/daily/server/dailyGate";
+import { getShellTranslations } from "@/i18n/shellTranslations";
 
 /** Accounts only, so it is not indexed. */
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations();
+  const t = await getShellTranslations();
 
   return {
     title: t("daily.title"),
@@ -32,7 +32,7 @@ export default function DailyPage() {
 
 /** The static shell's skeleton. */
 async function Fallback() {
-  const t = await getTranslations();
+  const t = await getShellTranslations();
 
   return <DailyLearnSkeleton t={t} />;
 }
@@ -42,8 +42,8 @@ async function Daily() {
   const { screen, status, items } = await dailyGate();
 
   return (
-    <ScreenProvider {...screen}>
+    <CourseScreen screen={screen}>
       <DailyLearn items={items} day={status.day} streak={status.streak} />
-    </ScreenProvider>
+    </CourseScreen>
   );
 }

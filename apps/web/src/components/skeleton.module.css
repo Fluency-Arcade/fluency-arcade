@@ -18,6 +18,13 @@
   display: contents;
 }
 
+/* Words hold their place unseen until the interface language and the pack
+   are known (ADR 0037); borders and blocks drawn in the text colour still
+   show. */
+.skeleton * {
+  -webkit-text-fill-color: transparent;
+}
+
 /* Where a word or a number will be: a flat block. */
 .bar {
   display: inline-block;

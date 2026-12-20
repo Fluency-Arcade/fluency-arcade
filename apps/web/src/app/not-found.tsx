@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
 import { NotFoundScreen } from "@/components/NotFoundScreen";
 import { InChosenPack } from "@/features/language/InChosenPack";
+import { getShellTranslations } from "@/i18n/shellTranslations";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations();
+  const t = await getShellTranslations();
 
   return { title: t("notFound.pageTitle") };
 }

@@ -5,7 +5,6 @@ import {
 } from "@fluency-arcade/core/packs/index";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getTranslations } from "next-intl/server";
 import { type ReactNode, Suspense } from "react";
 
 import { InScreen } from "@/components/InScreen";
@@ -23,9 +22,10 @@ import {
 } from "@/features/wordbook/wordStatsPageUrl";
 import { WordStatsScreen } from "@/features/wordbook/WordStatsScreen";
 import { WordStatsSkeleton } from "@/features/wordbook/WordStatsSkeleton";
+import { getShellTranslations } from "@/i18n/shellTranslations";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations();
+  const t = await getShellTranslations();
 
   return {
     title: t("wordStats.pageTitle"),

@@ -1,9 +1,9 @@
 import { GAME_NAME } from "@fluency-arcade/core/config/game";
+import { DEFAULT_INTERFACE_LANG } from "@fluency-arcade/core/i18n/interfaceLangs";
 import { getTranslations } from "next-intl/server";
 import { Resend } from "resend";
 
 import { isProductionSite, siteUrl } from "@/config/site";
-import { DEFAULT_INTERFACE_LANG } from "@/i18n/interfaceLang";
 
 import "server-only";
 

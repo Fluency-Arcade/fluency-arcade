@@ -1,7 +1,9 @@
 import { DIFFICULTIES } from "@fluency-arcade/core/config/game";
 import type { TierCoverage } from "@fluency-arcade/core/features/progress-page/packCoverage";
 import { tierName } from "@fluency-arcade/core/features/wordbook/filterNames";
-import { getTranslations } from "next-intl/server";
+import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
+
+import { getTranslationsIn } from "@/i18n/shellTranslations";
 
 import { Ring } from "./Ring";
 
@@ -14,12 +16,15 @@ const share = (n: number, size: number) =>
 async function Tier({
   name,
   tier,
+  locale,
 }: {
   name: string;
   /** Null while loading. */
   tier: TierCoverage | null;
+  /** The static shell's language, in the page's fallback; none is the course's. */
+  locale?: InterfaceLang;
 }) {
-  const t = await getTranslations();
+  const t = await getTranslationsIn(locale);
 
   return (
     <li className={p.medal}>
@@ -81,10 +86,13 @@ async function Tier({
  */
 export async function CoverageCard({
   coverage,
+  locale,
 }: {
   coverage: TierCoverage[] | null;
+  /** The static shell's language, in the page's fallback; none is the course's. */
+  locale?: InterfaceLang;
 }) {
-  const t = await getTranslations();
+  const t = await getTranslationsIn(locale);
   const tiers =
     coverage?.map((c) => ({ name: tierName(c.tier, t), tier: c })) ??
     DIFFICULTIES.map((d) => ({
@@ -111,7 +119,7 @@ export async function CoverageCard({
       </div>
       <ul className={p.tiers}>
         {tiers.map(({ name, tier }) => (
-          <Tier key={name} name={name} tier={tier} />
+          <Tier key={name} name={name} tier={tier} locale={locale} />
         ))}
       </ul>
     </section>

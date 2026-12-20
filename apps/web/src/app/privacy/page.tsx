@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
 
 import { siteCopy } from "@/config/site";
 import { LegalScreen } from "@/features/legal/LegalScreen";
@@ -14,10 +13,11 @@ import { OperatorSection } from "@/features/legal/privacy/OperatorSection";
 import { ProcessorsSection } from "@/features/legal/privacy/ProcessorsSection";
 import { RetentionSection } from "@/features/legal/privacy/RetentionSection";
 import { RightsSection } from "@/features/legal/privacy/RightsSection";
+import { getShellTranslations } from "@/i18n/shellTranslations";
 import { indexedMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations();
+  const t = await getShellTranslations();
 
   return indexedMetadata(await siteCopy(), "/privacy", t("legal.privacyTitle"));
 }

@@ -5,18 +5,18 @@ import {
 } from "@fluency-arcade/core/packs/index";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
-import { ScreenProvider } from "@/components/ScreenAccount";
+import { CourseScreen } from "@/components/CourseScreen";
 import { shownPackId } from "@/features/language/packCookie";
 import { readChosenPack } from "@/features/language/server/chosenPack";
 import { LevelCheck } from "@/features/level-check/LevelCheck";
 import { LevelSkeleton } from "@/features/level-check/LevelSkeleton";
+import { getShellTranslations } from "@/i18n/shellTranslations";
 import { loadScreen } from "@/server/data/screen";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations();
+  const t = await getShellTranslations();
 
   return { title: t("levelCheck.pageTitle"), robots: { index: false } };
 }
@@ -60,12 +60,12 @@ async function Retake() {
   }
 
   return (
-    <ScreenProvider {...screen}>
+    <CourseScreen screen={screen}>
       <LevelCheck
         packId={packId}
         madeUp={await loadMadeUp(packId)}
         place="retake"
       />
-    </ScreenProvider>
+    </CourseScreen>
   );
 }

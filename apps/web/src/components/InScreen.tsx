@@ -2,14 +2,12 @@ import type { ReactNode } from "react";
 
 import { loadScreen } from "@/server/data/screen";
 
-import { ScreenProvider } from "./ScreenAccount";
+import { CourseScreen } from "./CourseScreen";
 
 /**
  * A page's Suspense hole: reads the chosen pack and the player's account, and
- * renders `children` with them.
+ * renders `children` with them, the interface in the course's language.
  */
 export async function InScreen({ children }: { children: ReactNode }) {
-  const screen = await loadScreen();
-
-  return <ScreenProvider {...screen}>{children}</ScreenProvider>;
+  return <CourseScreen screen={await loadScreen()}>{children}</CourseScreen>;
 }

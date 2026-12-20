@@ -8,15 +8,15 @@ import {
 import { modeName } from "@fluency-arcade/core/game/modeName";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
-import { ScreenProvider } from "@/components/ScreenAccount";
+import { CourseScreen } from "@/components/CourseScreen";
 import { SoloScreen } from "@/features/arcade/SoloScreen";
 import { DuelSkeleton } from "@/features/duel/DuelSkeleton";
 import { loadChosenMissedLists } from "@/features/study/server/data/missed";
 import { WordbiesScreen } from "@/features/wordbies/WordbiesScreen";
 import { WordbiesSkeleton } from "@/features/wordbies/WordbiesSkeleton";
+import { getShellTranslations } from "@/i18n/shellTranslations";
 import { loadScreen } from "@/server/data/screen";
 
 import styles from "@/features/duel/game.module.css";
@@ -43,7 +43,10 @@ async function gameFor(params: Params): Promise<GameId> {
 export async function generateMetadata({
   params,
 }: PageProps<"/arcade/[game]">): Promise<Metadata> {
-  const [t, game] = await Promise.all([getTranslations(), gameFor(params)]);
+  const [t, game] = await Promise.all([
+    getShellTranslations(),
+    gameFor(params),
+  ]);
 
   return {
     title: modeName(t, game),
@@ -87,7 +90,7 @@ async function GameShell({ params }: { params: Params }) {
  * from ARCADE are.
  */
 async function Fallback({ game }: { game?: GameId }) {
-  const t = await getTranslations();
+  const t = await getShellTranslations();
   const arcade = game == null || ARCADE_GAMES.some((g) => g === game);
 
   return (
@@ -110,9 +113,9 @@ async function WordbiesRun() {
   const screen = await loadScreen();
 
   return (
-    <ScreenProvider {...screen}>
+    <CourseScreen screen={screen}>
       <WordbiesScreen />
-    </ScreenProvider>
+    </CourseScreen>
   );
 }
 
@@ -128,8 +131,8 @@ async function Game({ game }: { game: Exclude<GameId, typeof WORDBIES_ID> }) {
   ]);
 
   return (
-    <ScreenProvider {...screen}>
+    <CourseScreen screen={screen}>
       <SoloScreen game={game} missed={missed} />
-    </ScreenProvider>
+    </CourseScreen>
   );
 }

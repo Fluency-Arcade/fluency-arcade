@@ -1,10 +1,15 @@
 import type { Breakdown } from "@fluency-arcade/core/features/progress-page/breakdown";
 import type { ProgressWindow } from "@fluency-arcade/core/features/progress-page/progressSeries";
 import { offeredTopics } from "@fluency-arcade/core/game/minigames/shared/topicWords";
+import {
+  DEFAULT_INTERFACE_LANG,
+  type InterfaceLang,
+} from "@fluency-arcade/core/i18n/interfaceLangs";
 import { getPackShell, loadPack } from "@fluency-arcade/core/packs/index";
 import type { Topic } from "@fluency-arcade/core/packs/topics";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
-import { getTranslations } from "next-intl/server";
+
+import { getTranslationsIn } from "@/i18n/shellTranslations";
 
 import { shownPackId } from "../language/packCookie";
 import { BreakdownTable } from "./BreakdownTable";
@@ -23,6 +28,7 @@ export async function BreakdownSkeleton({
   pack,
   topics,
   status = true,
+  locale,
 }: {
   window: ProgressWindow;
   by: Breakdown;
@@ -30,8 +36,10 @@ export async function BreakdownSkeleton({
   /** The pack's offered topics, as the loaded table has them. */
   topics: readonly Topic[];
   status?: boolean;
+  /** The static shell's language, in the page's fallback; none is the course's. */
+  locale?: InterfaceLang;
 }) {
-  const t = await getTranslations();
+  const t = await getTranslationsIn(locale);
 
   return (
     <>
@@ -47,6 +55,7 @@ export async function BreakdownSkeleton({
           pack={pack}
           topics={topics}
           rows={null}
+          locale={locale}
         />
       </div>
     </>
@@ -74,7 +83,9 @@ export async function ProgressSkeleton({
   by?: Breakdown;
   shell?: boolean;
 }) {
-  const t = await getTranslations();
+  // The static shell reads no cookie: its words are the default language's.
+  const locale = shell ? DEFAULT_INTERFACE_LANG : undefined;
+  const t = await getTranslationsIn(locale);
 
   const skeleton = (
     <>
@@ -88,6 +99,7 @@ export async function ProgressSkeleton({
           window={window}
           by={by}
           progress={null}
+          locale={locale}
         />
       </div>
     </>
@@ -106,6 +118,7 @@ export async function ProgressSkeleton({
         pack={pack}
         topics={offeredTopics(await loadPack(shownPackId(null)), "words")}
         status={false}
+        locale={locale}
       />
     </main>
   );
