@@ -423,6 +423,11 @@
   border: 4px solid var(--muted);
 }
 
+/* A grammar point a game offers (#1031): the same box, its edge lit on hover, as the dark grid's buttons light up. */
+.grammarStart:hover {
+  border-color: var(--accent);
+}
+
 .grammarForm {
   font-size: calc(22px * var(--k));
   color: var(--player);
