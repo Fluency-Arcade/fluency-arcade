@@ -346,6 +346,18 @@
   box-shadow: 6px 6px 0 var(--line);
 }
 
+/* Under BOTH: the word over its meaning, as the card's two sides. */
+.previewBoth {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+}
+
+.previewMeaning {
+  font-size: calc(20px * var(--s));
+}
+
 .start {
   --focus-shadow: 6px;
 

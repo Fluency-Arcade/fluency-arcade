@@ -104,8 +104,9 @@ export function SessionPanel({
 
 /**
  * The first card's front, in its direction: the target word under target
- * → base and BOTH (whose first card's way is dealt), else its meaning.
- * Waits for the pack's words, inside the screen's one Suspense.
+ * → base, its meaning under base → target. Under BOTH the first card's way
+ * is only dealt at START, so it shows both sides, the word over its
+ * meaning. Waits for the pack's words, inside the screen's one Suspense.
  */
 function Preview({ deck, choice }: { deck: StudyDeck; choice: StudyChoice }) {
   const { pack } = useMenuScreen();
@@ -118,12 +119,7 @@ function Preview({ deck, choice }: { deck: StudyDeck; choice: StudyChoice }) {
   }
 
   const { target, base } = full.meta;
-
-  return choice.direction === "toTarget" ? (
-    <span lang={base.code} dir={base.dir}>
-      {item.base[0]}
-    </span>
-  ) : (
+  const word = (
     <span lang={target.code} dir={target.dir}>
       <WordWithReading
         text={item.target}
@@ -131,4 +127,23 @@ function Preview({ deck, choice }: { deck: StudyDeck; choice: StudyChoice }) {
       />
     </span>
   );
+  const meaning = (
+    <span lang={base.code} dir={base.dir}>
+      {item.base[0]}
+    </span>
+  );
+
+  switch (choice.direction) {
+    case "toTarget":
+      return meaning;
+    case "toBase":
+      return word;
+    case "both":
+      return (
+        <span className={b.previewBoth}>
+          {word}
+          <span className={b.previewMeaning}>{meaning}</span>
+        </span>
+      );
+  }
 }
