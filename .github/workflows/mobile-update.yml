@@ -1,6 +1,6 @@
 # Publishes an Expo update to the production channel on every push to main, so installed
-# phone apps get the merged content and app code on their next launch, as Vercel deploys the
-# web. The appVersion runtime policy keeps an update to store builds of the same version.
+# phone apps download the merged content and app code on their next launch and run it from the
+# launch after, as Vercel deploys the web. The appVersion runtime policy keeps an update to store builds of the same version.
 # A failed run is not retried: the next merge publishes again.
 name: Mobile app update
 

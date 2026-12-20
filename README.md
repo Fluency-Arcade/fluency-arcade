@@ -278,7 +278,7 @@ npx eas-cli update:list --branch production
 npx eas-cli update:republish --group <group id> --message "Roll back to <commit subject>"
 ```
 
-Phones get the republished update on their next launch. The next merge publishes over it, so revert the bad change on `main` too.
+Phones download the republished update on their next launch and run it from the launch after. The next merge publishes over it, so revert the bad change on `main` too.
 
 The update's bundle reads its `EXPO_PUBLIC_` values (the API URL, the Google client ids and the Sentry DSN) from the Expo project's `production` environment, not from `.env.production`: with `--environment`, `eas update` ignores the `.env` files. That environment holds a copy of `.env.production`; after changing that file, copy it again with `npx eas-cli env:push production --path .env.production --force`, and check it with `npx eas-cli env:list production`. `env:push` only adds and overwrites: a key removed from `.env.production` also needs `npx eas-cli env:delete production --variable-name <NAME>`.
 
