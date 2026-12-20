@@ -39,7 +39,8 @@ export function TopicsStep({
   const full = picked.length >= LEVEL_CHECK.maxTopics;
   const canPick = (topic: Topic) => !full || picked.includes(topic);
   const check = () => {
-    if (picked.length > 0) {
+    // SKIP or Escape may already be leaving.
+    if (picked.length > 0 && !busy) {
       onCheck();
     }
   };
