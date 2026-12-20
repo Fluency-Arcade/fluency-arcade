@@ -52,6 +52,7 @@ export function DoneStep({
           {t("script.again")}
         </Button>
         <Link
+          ref={play}
           href={leave}
           className={buttonClass(`${l.go} ${s.link}`, "primary")}
         >
