@@ -942,11 +942,13 @@ export const en = {
         learning: "still sticking",
         justMet: "seen once or twice",
         solid: "you know these",
+        /** LAST GAME's, which doesn't name the game: a Wordbies or daily run is kept under another game's id. */
+        missed: "missed in your last game",
       },
       /** LAST GAME before the account's first game. */
       noGame: "Play a game first",
-      /** LAST GAME when its game missed nothing: {game} is the game. */
-      noneMissed: "Nothing missed in {game}",
+      /** LAST GAME when its game missed nothing. */
+      noneMissed: "Nothing missed last game",
       session: "YOUR SESSION",
       /** {deck} · {type} · {direction}: the deck, the exercise and the direction chosen. */
       summary: "{deck} · {type} · {direction}",

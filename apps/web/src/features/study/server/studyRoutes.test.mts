@@ -41,7 +41,6 @@ const SHELF = {
     words: 1,
     sentences: {},
     first: { words: "gato.cat" },
-    from: "dance-off",
   },
 };
 const CARDS = [

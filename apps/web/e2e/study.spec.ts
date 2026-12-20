@@ -485,9 +485,8 @@ test("LAST GAME holds the words missed in the account's last game", async ({
   ]);
   await openStudy(page);
   await stepTo(page, deck, en.study.sets.missed);
-  await expect(option(page, deck)).toContainText(
-    t("study.missedIn", { game: en.modes["word-strike"] }),
-  );
+  // The line doesn't name the game: a Wordbies run is kept as Word Strike.
+  await expect(option(page, deck)).toContainText(en.study.board.lines.missed);
   await startStudy(page, 2).click();
   await expect(sessionTitle(page, en.study.sets.missed)).toBeVisible();
 });

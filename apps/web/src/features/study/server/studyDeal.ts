@@ -121,7 +121,7 @@ async function setIds(
           missedIds
             ? missedStudyIds(pack, missedIds)
             : last
-              ? lastGameStudyIds(pack, last.rounds)
+              ? lastGameStudyIds(pack, last)
               : [],
         ),
       );

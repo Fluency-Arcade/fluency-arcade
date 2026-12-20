@@ -84,10 +84,7 @@ export async function readStudyShelf(
       normal: deckOf(normal),
       hard: deckOf(hard),
     },
-    lastGame: lastGame && {
-      ...deckOf(lastGameStudyIds(pack, lastGame.rounds)),
-      from: lastGame.minigameId,
-    },
+    lastGame: lastGame && deckOf(lastGameStudyIds(pack, lastGame)),
   };
 }
 

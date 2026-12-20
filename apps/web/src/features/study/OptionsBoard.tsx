@@ -39,7 +39,7 @@ export function OptionsBoard({
   board,
   boardRef,
   linked,
-  lastGame,
+  played,
   direction,
   failed,
   onStart,
@@ -47,8 +47,8 @@ export function OptionsBoard({
   board: Board;
   boardRef: RefObject<HTMLElement | null>;
   linked: LinkedSet | null;
-  /** The game LAST GAME's words were missed in; null before the account's first (or the shelf didn't load). */
-  lastGame: string | null;
+  /** Whether the account has played a game, so LAST GAME has one (false too when the shelf didn't load). */
+  played: boolean;
   /** DIRECTION's value as shown: KO → EN, or BOTH. */
   direction: string;
   /** The last deal didn't load (offline, signed out elsewhere). */
@@ -79,7 +79,7 @@ export function OptionsBoard({
         board={board}
         row={row("deck")}
         linked={linked}
-        lastGame={lastGame}
+        played={played}
       />
       <CycleRow
         {...row("level")}
@@ -124,12 +124,12 @@ function DeckRow({
   board,
   row,
   linked,
-  lastGame,
+  played,
 }: {
   board: Board;
   row: RowParts;
   linked: LinkedSet | null;
-  lastGame: string | null;
+  played: boolean;
 }) {
   const t = useTranslations();
   const { set } = board.choice;
@@ -146,9 +146,7 @@ function DeckRow({
           )}
         </>
       }
-      line={
-        row.off ? undefined : deckLine(t, set, board.deck, linked, lastGame)
-      }
+      line={row.off ? undefined : deckLine(t, set, board.deck, linked, played)}
       missed={set === "missed"}
       at={board.sets.indexOf(set)}
       of={board.sets.length}

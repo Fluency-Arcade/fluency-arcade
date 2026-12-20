@@ -115,18 +115,9 @@ const isEvery = <K extends string>(
   keys: readonly K[],
 ): decks is Record<K, StudyDeck> => keys.every((k) => decks[k] !== undefined);
 
-/** LAST GAME: null before the account's first game, else its deck and the game's id. */
-function lastGameFromJson(v: unknown): StudyShelf["lastGame"] | undefined {
-  if (v === null) {
-    return null;
-  }
-
-  const deck = studyDeckFromJson(v);
-
-  return deck && isRecord(v) && typeof v.from === "string"
-    ? { ...deck, from: v.from }
-    : undefined;
-}
+/** LAST GAME: null before the account's first game, else its deck. */
+const lastGameFromJson = (v: unknown): StudyShelf["lastGame"] | undefined =>
+  v === null ? null : (studyDeckFromJson(v) ?? undefined);
 
 export function studyShelfFromJson(v: unknown): StudyShelf | null {
   if (

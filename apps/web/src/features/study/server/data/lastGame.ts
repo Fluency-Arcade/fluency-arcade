@@ -8,22 +8,21 @@ import { duel, roundResult } from "../../../../server/schema";
 import "server-only";
 
 /**
- * LAST GAME's game (#1090): the account's most recent game in one pack,
- * any but a flashcard session, and its rounds in the order played; null
- * before its first game. A practice duel (a study drill's among them) and a
- * game left before its game over are kept like any game, so they count too.
+ * LAST GAME's game (#1090): the rounds of the account's most recent game in
+ * one pack, any but a flashcard session, in the order played; null before
+ * its first game. A practice duel (a study drill's among them) and a game
+ * left before its game over are kept like any game, so they count too. Its
+ * minigame id isn't read: a Wordbies run and a daily run are kept under
+ * another minigame's.
  */
 export async function readLastGame(
   userId: string,
   packId: string,
-): Promise<{
-  minigameId: string;
-  rounds: { itemId: string; outcome: Reason }[];
-} | null> {
+): Promise<{ itemId: string; outcome: Reason }[] | null> {
   const db = getDb();
   const last = (
     await db
-      .select({ id: duel.id, minigameId: duel.minigameId })
+      .select({ id: duel.id })
       .from(duel)
       .where(
         and(
@@ -40,11 +39,9 @@ export async function readLastGame(
     return null;
   }
 
-  const rounds = await db
+  return db
     .select({ itemId: roundResult.itemId, outcome: roundResult.outcome })
     .from(roundResult)
     .where(eq(roundResult.duelId, last.id))
     .orderBy(asc(roundResult.id));
-
-  return { minigameId: last.minigameId, rounds };
 }

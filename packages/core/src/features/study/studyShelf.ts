@@ -47,8 +47,12 @@ export type StudyShelf = {
   dueDecks: Record<StudyDirection, StudyDeck>;
   /** NEW WORDS as the options board deals it, at each difficulty. */
   newDecks: Record<Difficulty, StudyDeck>;
-  /** LAST GAME (#1090): what the account's last game in the pack missed, and that game's id (`from`); null before its first game. */
-  lastGame: (StudyDeck & { from: string }) | null;
+  /**
+   * LAST GAME (#1090): what the account's last game in the pack missed;
+   * null before its first game. Its game isn't named: a Wordbies run and a
+   * daily run are kept under another minigame's id.
+   */
+  lastGame: StudyDeck | null;
 };
 
 const HOUR_MS = 3_600_000;

@@ -52,7 +52,6 @@ const SHELF = {
     words: 1,
     sentences: {},
     first: { words: "gato.cat" },
-    from: "dance-off",
   },
 };
 
@@ -115,8 +114,8 @@ describe("studyShelfFromJson", () => {
     ],
     ["no NEW WORDS decks", { ...SHELF, newDecks: undefined }],
     [
-      "a LAST GAME with no game",
-      { ...SHELF, lastGame: { ...SHELF.lastGame, from: 3 } },
+      "a LAST GAME with no count",
+      { ...SHELF, lastGame: { ...SHELF.lastGame, words: "1" } },
     ],
   ] as const) {
     it(`is null for ${name}`, () => {

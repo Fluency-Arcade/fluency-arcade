@@ -85,7 +85,7 @@ export function Study({
             board={board}
             boardRef={boardRef}
             linked={linked}
-            lastGame={shelf?.lastGame?.from ?? null}
+            played={shelf?.lastGame != null}
             direction={direction}
             failed={failed}
             onStart={() => deal(choice)}
