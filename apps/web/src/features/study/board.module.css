@@ -471,11 +471,15 @@
     left: -14px;
   }
 
+  /* Reaches into the screen's 20px bottom padding (nav.module.css), so START
+     sits 20px above the bottom whether the page fits (signed in) or scrolls
+     and START sticks (a guest's taller board). */
   .session {
     position: sticky;
     bottom: 0;
     gap: 6px;
-    padding: 10px 0 0;
+    padding: 10px 0 20px;
+    margin-bottom: -20px;
     color: var(--line);
     background: var(--screen);
     border: 0;
