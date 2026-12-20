@@ -115,27 +115,25 @@ test("an unknown grammar point is ignored", async ({ page }) => {
   ).toHaveCount(0);
 });
 
-base.describe("before hydration", () => {
-  base.use({ javaScriptEnabled: false });
+// Before hydration: the page's own inline scripts reveal its streamed parts, but React's bundles never load, so only the form can act.
+base(
+  "a Learn page's grammar point is a form, so a press before hydration opens Avalanche run on it",
+  async ({ page }) => {
+    const point = learnContent(await loadPack("es-en")).grammar.at(0);
 
-  base(
-    "a Learn page's grammar point is a form, so a press with no JavaScript opens Avalanche run on it",
-    async ({ page }) => {
-      const point = learnContent(await loadPack("es-en")).grammar.at(0);
+    if (!point) {
+      throw new Error("No grammar point on the Spanish Learn page");
+    }
 
-      if (!point) {
-        throw new Error("No grammar point on the Spanish Learn page");
-      }
-
-      await page.goto(learnPath("Spanish"));
-      await page
-        .locator("section[aria-labelledby='learn-grammar']")
-        .getByRole("button")
-        .filter({ hasText: point.form.text })
-        .click();
-      await expect(page).toHaveURL(
-        `/arcade/avalanche-run?grammar=${encodeURIComponent(point.id)}`,
-      );
-    },
-  );
-});
+    await page.route("**/_next/static/chunks/**", (route) => route.abort());
+    await page.goto(learnPath("Spanish"));
+    await page
+      .locator("section[aria-labelledby='learn-grammar']")
+      .getByRole("button")
+      .filter({ hasText: point.form.text })
+      .click();
+    await expect(page).toHaveURL(
+      `/arcade/avalanche-run?grammar=${encodeURIComponent(point.id)}`,
+    );
+  },
+);
