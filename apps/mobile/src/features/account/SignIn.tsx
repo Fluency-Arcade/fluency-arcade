@@ -113,8 +113,8 @@ function ProviderButton({
  * in through their own native sheets; Apple on Android, and Google on iPhone
  * without its client id, open the provider's page in the system browser
  * sheet. Their buttons, Apple black and Google blue at one size, follow the
- * brands' rules, so they are the screen's only controls not in pixel style. Once the session is in, the protected routes open the
- * first screen.
+ * brands' rules, so they are the screen's only controls not in pixel style.
+ * Once the session is in, the protected routes open the first screen.
  */
 export function SignIn() {
   const t = useTranslations();
