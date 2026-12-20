@@ -565,7 +565,8 @@
     "kind": "word",
     "target": "le gars",
     "base": ["guy (general)", "lad", "boy", "bloke", "fellow", "chap"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "trouver.to-find",
@@ -855,7 +856,8 @@
     "kind": "word",
     "target": "la question",
     "base": ["question"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "la-partie.part",
@@ -1041,7 +1043,8 @@
     "kind": "word",
     "target": "le type",
     "base": ["guy (general)", "type", "bloke", "chap", "fellow"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "perdre.to-lose",
@@ -1101,7 +1104,8 @@
     "target": "vieux",
     "targetAlt": ["vieille"],
     "base": ["old", "elderly"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "le-matin.morning",
@@ -1300,7 +1304,8 @@
     "kind": "word",
     "target": "jeune",
     "base": ["young"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "dehors.outside",
@@ -1374,14 +1379,16 @@
     "kind": "word",
     "target": "le feu",
     "base": ["fire"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "le-feu.traffic-light",
     "kind": "word",
     "target": "le feu",
     "base": ["traffic light", "stoplight"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["town"]
   },
   {
     "id": "la-journée.day",
@@ -1532,7 +1539,8 @@
     "kind": "word",
     "target": "le capitaine",
     "base": ["captain"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "fou.mad",
@@ -1592,7 +1600,8 @@
     "kind": "word",
     "target": "le pays",
     "base": ["country"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["travel"]
   },
   {
     "id": "le-garde.guard",
@@ -1771,7 +1780,8 @@
     "target": "heureux",
     "targetAlt": ["heureuse"],
     "base": ["happy", "glad"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "entrer.to-enter",
@@ -2118,7 +2128,8 @@
     "target": "gentil",
     "targetAlt": ["gentille"],
     "base": ["kind (nice)", "nice"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "simple.simple",
@@ -2195,14 +2206,16 @@
     "kind": "word",
     "target": "le roi",
     "base": ["king"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "écrire.to-write",
     "kind": "word",
     "target": "écrire",
     "base": ["to write"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "le-livre.book",
@@ -2284,7 +2297,8 @@
     "kind": "word",
     "target": "rencontrer",
     "base": ["to meet", "to encounter"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "le-sort.fate",
@@ -2473,7 +2487,8 @@
     "kind": "word",
     "target": "l'âge",
     "base": ["age"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "long.long",
@@ -2689,7 +2704,8 @@
     "kind": "word",
     "target": "sale",
     "base": ["dirty"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "libre.free",

@@ -123,6 +123,7 @@ const PACKS: Record<string, PackEntry> = {
     },
     loadContent: async () => (await import("./zh-en/content.ts")).content,
     loadScenes: async () => (await import("./zh-en/story.ts")).story.scenes,
+    loadMadeUp: async () => (await import("./zh-en/madeUp.ts")).madeUp,
   },
   "en-ko": {
     // English is the only base language for now (ADR 0023).
