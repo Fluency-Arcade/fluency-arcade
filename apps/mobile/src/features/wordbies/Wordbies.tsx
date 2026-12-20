@@ -49,7 +49,7 @@ export function Wordbies({
   const t = useTranslations();
   const packId = pack.meta.id;
   const { data: missed } = useQuery(missedQuery(packId, [direction]));
-  const { state, start, answer } = useWordbies(
+  const { state, start, answer, room } = useWordbies(
     pack,
     difficulty,
     direction,
@@ -88,6 +88,7 @@ export function Wordbies({
             <WordbiesScene
               state={state}
               overlay={<WordbiesOverlay state={state} />}
+              onRoom={room}
             />
             <WordbiesInput
               phase={phase}
