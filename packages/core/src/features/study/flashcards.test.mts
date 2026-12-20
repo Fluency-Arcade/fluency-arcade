@@ -15,6 +15,7 @@ import {
 import {
   answerFits,
   firstRatings,
+  flashcardAsks,
   ratingFits,
   sessionComeBackTimes,
   sessionScore,
@@ -158,6 +159,51 @@ describe("studyRecordOf", () => {
   });
 });
 
+describe("studyRecordOf under BOTH", () => {
+  const s = rateAll(startSession(["a", "b"], 5000), ["good", "easy"]);
+  const record = studyRecordOf(
+    "id-2",
+    {
+      packId: "en-ko",
+      direction: null,
+      directions: new Map([
+        ["a", "toTarget"],
+        ["b", "toBase"],
+      ]),
+    },
+    s,
+    60_000,
+  );
+
+  it("keeps the duel with no direction, and each round in its card's", () => {
+    assert.equal(record.direction, null);
+    assert.deepEqual(
+      record.rounds.map((r) => [r.itemId, r.promptKind]),
+      [
+        ["a", "toTarget"],
+        ["b", "toBase"],
+      ],
+    );
+  });
+});
+
+describe("flashcardAsks", () => {
+  it("asks only the session's direction", () => {
+    assert.equal(flashcardAsks("toBase", "toBase"), true);
+    assert.equal(flashcardAsks("toBase", "toTarget"), false);
+  });
+
+  it("asks either direction under BOTH (no direction)", () => {
+    assert.equal(flashcardAsks(null, "toBase"), true);
+    assert.equal(flashcardAsks(null, "toTarget"), true);
+  });
+
+  it("never asks another prompt kind", () => {
+    assert.equal(flashcardAsks(null, "matchToBase"), false);
+    assert.equal(flashcardAsks(null, "gap"), false);
+  });
+});
+
 describe("ratingFits", () => {
   it("needs a rating on every flashcard round, with AGAIN wrong and the rest right", () => {
     assert.equal(
@@ -201,7 +247,12 @@ describe("ratingFits", () => {
 
 describe("sessionComeBackTimes", () => {
   const before = { at: new Date(Date.UTC(2026, 11, 1)), right: true };
-  const card = { itemId: "a", answers: [before], note: null };
+  const card = {
+    itemId: "a",
+    direction: "toBase" as const,
+    answers: [before],
+    note: null,
+  };
   const start = Date.UTC(2026, 11, 18, 10);
 
   it("previews from the card's answers when it wasn't rated this session", () => {

@@ -66,6 +66,7 @@ export async function AreaBar({
   screen,
   scene,
   back: backTo,
+  status,
   account,
 }: {
   screen: BarScreen;
@@ -73,6 +74,8 @@ export async function AreaBar({
   scene?: { name?: string; back: string | null };
   /** Where BACK goes when it isn't the screen's own place: a word stats page's Wordbook list. */
   back?: string;
+  /** Shown just before the corner: study mode's WORDBOOK and Anki export. */
+  status?: ReactNode;
   /** The `AccountCorner`; undefined in a page's fallback, before the account is read; null on a page that reads no account. */
   account?: ReactNode;
 }) {
@@ -106,6 +109,7 @@ export async function AreaBar({
         )
       }
       title={<h1 className={`${n.areaTitle} ${strip}`}>{name}</h1>}
+      status={status}
       account={account}
     />
   );

@@ -44,10 +44,13 @@ export function HubFallback() {
 export function AreaFallback({
   screen,
   scene = false,
+  status,
   children,
 }: {
   screen: BarScreen;
   scene?: boolean;
+  /** The bar's links before the corner, as the loaded screen has them (study mode's WORDBOOK). */
+  status?: ReactNode;
   children?: ReactNode;
 }) {
   return (
@@ -64,6 +67,7 @@ export function AreaFallback({
         <AreaBar
           screen={screen}
           scene={scene ? { name: "\u00a0", back: null } : undefined}
+          status={status}
         />
         {children}
       </div>

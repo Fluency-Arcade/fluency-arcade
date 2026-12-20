@@ -70,6 +70,48 @@ export function sentenceCounts(
   return counts;
 }
 
+/** A deck's first card as each exercise deals it: Flashcards and the word drills (`words`), and each sentence drill; left out when it deals none. */
+type DeckFirst = Partial<Record<"words" | SentenceDrill, string>>;
+
+/** A study screen's deck (#1090): its counts as each exercise, and the first card each deals, which the session panel previews. */
+export type StudyDeck = DeckWords & { first: DeckFirst };
+
+/** A deck of `itemIds`, in the order its deal takes them. */
+export function studyDeckOf(
+  pack: LanguagePack,
+  itemIds: readonly string[],
+): StudyDeck {
+  const first: DeckFirst = {};
+  const word = itemIds.at(0);
+
+  if (word !== undefined) {
+    first.words = word;
+  }
+
+  for (const drill of SENTENCE_DRILLS) {
+    const id = HAS_CONTENT[drill](pack)
+      ? exerciseDeal(drill, pack, itemIds, 1).at(0)
+      : undefined;
+
+    if (id !== undefined) {
+      first[drill] = id;
+    }
+  }
+
+  return {
+    words: itemIds.length,
+    sentences: sentenceCounts(pack, itemIds),
+    first,
+  };
+}
+
+/** The first card a deck deals as this exercise; undefined for none. */
+export const exerciseFirst = (
+  exercise: StudyExercise,
+  deck: StudyDeck,
+): string | undefined =>
+  deck.first[isSentenceDrill(exercise) ? exercise : "words"];
+
 /** A deck's counts cut to its session's size, as its deal cuts them. */
 export function deckWords(
   words: number,

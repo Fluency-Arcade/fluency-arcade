@@ -1,4 +1,4 @@
-import { DAILY_ITEMS } from "@fluency-arcade/core/config/game";
+import { DAILY_ITEMS, STUDY } from "@fluency-arcade/core/config/game";
 import { en } from "@fluency-arcade/core/i18n/en";
 import {
   type Browser,
@@ -17,7 +17,9 @@ import {
   WORDS,
   wrong,
 } from "./fixtures/history";
+import { expectHydrated } from "./fixtures/hydration";
 import { test as signedIn } from "./fixtures/signedIn";
+import { option, studyBoard } from "./fixtures/study";
 import { t } from "./fixtures/text";
 
 /**
@@ -246,6 +248,44 @@ signedIn(
   },
 );
 
+/** Study mode's rows, YOUR SESSION and START, as `start` reads for this account. */
+const studyFrames = (page: Page, start: Locator) => [
+  studyBoard(page),
+  ...[
+    en.study.board.deck,
+    en.study.board.level,
+    en.study.board.direction,
+    en.study.board.size,
+    en.study.board.type,
+  ].map((label, nth) => ({ at: option(page, label), nth })),
+  page.getByRole("region", { name: en.study.board.session }),
+  start,
+];
+
+signedIn(
+  "Study: the board's rows, YOUR SESSION and START don't move",
+  async ({ page, browser }) => {
+    await page.goto("/study");
+    const start = page.getByRole("button", {
+      name: t("study.studyCount", { n: STUDY.size }),
+    });
+
+    await expectHydrated(start);
+    await expectNoShift(page, browser, "/study", studyFrames(page, start));
+  },
+);
+
+guest(
+  "Study as a guest: the locked rows, YOUR SESSION and START don't move",
+  async ({ page, browser }) => {
+    await page.goto("/study");
+    const start = page.getByText(en.study.signInToStudy, { exact: true });
+
+    await expect(page.getByText(en.study.guestTitle)).toBeVisible();
+    await expectNoShift(page, browser, "/study", studyFrames(page, start));
+  },
+);
+
 /** `text` is painted in the static shell: shown, and not drawn in a see-through colour. */
 async function expectPainted(shell: Page, text: string) {
   const word = shell.getByText(text, { exact: true }).locator("visible=true");
@@ -279,16 +319,21 @@ guest(
     await expectPainted(arcade, en.arcadePage.lines.wordbies);
     await arcade.context().close();
 
-    const study = await staticShell(page, browser, "/study", {
-      status: false,
-    });
+    const study = await staticShell(page, browser, "/study");
+    // A phone shows YOUR SESSION as a line over START, without its label.
+    const phone = (page.viewportSize()?.width ?? 0) < 600;
 
-    await expectPainted(study, en.study.sets.due);
-    await expectPainted(study, en.study.sets.new);
-    await expectPainted(study, en.study.sets.trouble);
-    await expectPainted(study, en.study.sets.learning);
-    await expectPainted(study, en.study.sets.justMet);
-    await expectPainted(study, en.study.sets.solid);
+    for (const label of [
+      en.study.board.deck,
+      en.study.board.level,
+      en.study.board.direction,
+      en.study.board.size,
+      en.study.board.type,
+      ...(phone ? [] : [en.study.board.session]),
+    ]) {
+      await expectPainted(study, label);
+    }
+
     await study.context().close();
 
     const wordbies = await staticShell(page, browser, "/arcade/wordbies");

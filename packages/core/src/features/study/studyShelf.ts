@@ -12,7 +12,8 @@ import {
   dueIdsOf,
 } from "../../game/fsrs/dueCards.ts";
 import type { Difficulty, Direction } from "../../game/types.ts";
-import type { DeckWords, SentenceCounts } from "./studyExercises.ts";
+import type { SentenceCounts, StudyDeck } from "./studyExercises.ts";
+import type { StudyDirection } from "./studyOptions.ts";
 
 /** One direction's DUE deck: its due items, most at risk first, the cards due tomorrow, and how many cards it has at all (none: a brand-new account). */
 export type DueDeck = { due: string[]; tomorrow: number; cards: number };
@@ -35,13 +36,23 @@ export type StudyShelf = {
   newWords: Record<Difficulty, number>;
   newSentences: Record<Difficulty, SentenceCounts>;
   /** Every trouble word, uncut: the deck cuts it to a session. */
-  trouble: DeckWords;
+  trouble: StudyDeck;
   /** Every LEARNING item, uncut. */
-  learning: DeckWords;
+  learning: StudyDeck;
   /** Every item labelled NEW (answered once or twice), uncut. */
-  justMet: DeckWords;
+  justMet: StudyDeck;
   /** Every SOLID item, uncut. */
-  solid: DeckWords;
+  solid: StudyDeck;
+  /** DUE as the study screen's options board deals it (#1090): each direction's due cards, and BOTH's, each card due either way once. */
+  dueDecks: Record<StudyDirection, StudyDeck>;
+  /** NEW WORDS as the options board deals it, at each difficulty. */
+  newDecks: Record<Difficulty, StudyDeck>;
+  /**
+   * LAST GAME (#1090): what the account's last game in the pack missed;
+   * null before its first game. Its game isn't named: a Wordbies run and a
+   * daily run are kept under another minigame's id.
+   */
+  lastGame: StudyDeck | null;
 };
 
 const HOUR_MS = 3_600_000;

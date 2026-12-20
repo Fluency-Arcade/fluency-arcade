@@ -1,3 +1,4 @@
+import { STUDY } from "@fluency-arcade/core/config/game";
 import { en } from "@fluency-arcade/core/i18n/en";
 import { expect, type Page } from "@playwright/test";
 
@@ -6,17 +7,15 @@ import { test as guest } from "./fixtures/guest";
 import { WORDS } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
 import { test as signedIn } from "./fixtures/signedIn";
+import { openStudy, option, startStudy, studyBoard } from "./fixtures/study";
 import { t } from "./fixtures/text";
 
 /**
  * STUDY MISSED (#925): a game over with misses opens study mode on just
- * those words, as MISSED's deck named for the game; DAILY DONE's is in
- * `daily.spec.ts`. A guest finds the deck
- * locked behind the sign-in ask; an account studies it.
+ * those words, DECK on LAST GAME named for the game and SIZE at all of
+ * them (#1090); DAILY DONE's is in `daily.spec.ts`. A guest finds the
+ * board locked behind the sign-in ask; an account studies it.
  */
-
-const missedDeck = (page: Page) =>
-  page.getByRole("region", { name: en.study.sets.missed, exact: true });
 
 const studyMissed = (page: Page) =>
   page.getByRole("link", { name: /^STUDY MISSED \(\d+\)$/ });
@@ -38,10 +37,16 @@ guest(
     await link.click();
     await expect(page).toHaveURL(/\/study\?missed=.+&from=wordbies$/);
 
-    const deck = missedDeck(page);
-
-    await expect(deck).toContainText(en.study.guestMissed);
-    await expect(deck).toContainText(en.study.signInToStudy);
+    await expect(option(page, en.study.board.deck)).toContainText(
+      en.study.sets.missed,
+    );
+    await expect(studyBoard(page)).toContainText(en.study.guestTitle);
+    await expect(
+      page.getByText(en.study.signInToStudy, { exact: true }),
+    ).toBeVisible();
+    await expect(
+      option(page, en.study.board.type).getByRole("button").first(),
+    ).toHaveAttribute("aria-disabled", "true");
   },
 );
 
@@ -63,45 +68,39 @@ guest("a run with no misses shows no STUDY MISSED", async ({ page }) => {
 });
 
 guest(
-  "a link with no word the pack has opens study mode without MISSED's deck",
+  "a link with no word the pack has opens study mode on its usual deck",
   async ({ page }) => {
-    await page.goto("/study?missed=nope.nope&from=avalanche-run");
-    await expectHydrated(
-      page.getByRole("link", { name: new RegExp(en.study.wordbook) }),
+    await openStudy(page, "/study?missed=nope.nope&from=avalanche-run");
+    await expect(option(page, en.study.board.deck)).toContainText(
+      en.study.sets.due,
     );
-    await expect(missedDeck(page)).toHaveCount(0);
   },
 );
 
 signedIn(
   "an account studies the missed words as flashcards, named for the game",
   async ({ page }) => {
-    const missed = WORDS.slice(0, 3).map((w) => w.id);
+    const missed = WORDS.slice(0, STUDY.size + 2).map((w) => w.id);
+    const n = missed.length;
 
-    await page.goto(`/study?missed=${missed.join(",")}&from=avalanche-run`);
-    const deck = missedDeck(page);
-    const study = deck.getByRole("button", {
-      name: new RegExp(t("study.studyCount", { n: 3 })),
-    });
-
-    await expect(deck).toContainText(t("study.missedWords", { n: 3 }));
-    await expect(deck).toContainText(
-      t("study.missedIn", { game: en.modes["typing-race"] }).toUpperCase(),
+    await openStudy(
+      page,
+      `/study?missed=${missed.join(",")}&from=avalanche-run`,
     );
-    await expectHydrated(study);
-    await study.click();
+    const game = t("study.missedIn", { game: en.modes["typing-race"] });
+
+    await expect(option(page, en.study.board.deck)).toContainText(game);
+    // SIZE at all of them, not STUDY.size.
+    await expect(
+      option(page, en.study.board.size).getByRole("slider"),
+    ).toHaveAttribute("aria-valuetext", t("study.count", { n, total: n }));
+    await startStudy(page, n).click();
 
     await expect(
-      page.getByText(
-        t("study.sessionTitle", {
-          set: t("study.missedIn", {
-            game: en.modes["typing-race"],
-          }).toUpperCase(),
-        }),
-      ),
+      page.getByText(t("study.sessionTitle", { set: game.toUpperCase() })),
     ).toBeVisible();
     await expect(
-      page.getByRole("img", { name: t("study.countAria", { n: 1, total: 3 }) }),
+      page.getByRole("img", { name: t("study.countAria", { n: 1, total: n }) }),
     ).toBeVisible();
   },
 );

@@ -12,6 +12,7 @@ import { useTranslations } from "next-intl";
 import { useId } from "react";
 
 import { Button } from "../../components/ui/Button";
+import { studyBoth } from "../study/studyChoices";
 import { studyDirection } from "../study/studyDirection";
 import { useBook } from "./useBook";
 import { playIcon } from "./WordbookIcons";
@@ -102,9 +103,10 @@ function Practise({
     <Link
       href="/study?deck=due"
       onNavigate={() => {
-        // DUE's deck in study mode shows one direction: the one counted here.
+        // DUE's deck in study mode opens in the direction counted here, not BOTH.
         if (pick.kind === "toBase" || pick.kind === "toTarget") {
           studyDirection.set(pick.kind);
+          studyBoth.set("one");
         }
       }}
       className={`${w.gold} ${b.practise}`}

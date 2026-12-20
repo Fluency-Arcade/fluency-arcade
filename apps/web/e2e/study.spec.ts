@@ -7,22 +7,33 @@ import { fastForwardTo, prompt } from "./fixtures/duel";
 import { right, seedHistory, WORDS, wrong } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
 import { test } from "./fixtures/signedIn";
-import { t } from "./fixtures/text";
+import {
+  openStudy,
+  option,
+  startStudy,
+  stepOnce,
+  stepTo,
+  studyBoard,
+  TO_BASE,
+  TO_TARGET,
+} from "./fixtures/study";
+import { escapeRegExp, t } from "./fixtures/text";
 import { duePractise, openWordbook } from "./fixtures/wordbook";
 
 /**
- * Study mode's flashcards (#764): a DUE session flips each card and rates
- * it, an AGAIN card comes back in the session, and the session's ratings
- * go to word history, so the DUE deck empties. A deck studied as a drill
- * (#786) plays that game's practice duel on its words; as Gap Guard or
- * Sentence building (#882), on its words with a sentence. TROUBLE WORDS and
- * LEARNING (#778) deal the Wordbook's trouble words and LEARNING items, JUST
- * MET and SOLID (#1040) its NEW and SOLID items. The guest's sign-in
- * ask is in `account-only.spec.ts`.
+ * Study mode's options board (#1090): DECK, LEVEL, DIRECTION, SIZE and
+ * TYPE pick what START deals. A DUE session flips each card and rates it,
+ * an AGAIN card comes back in the session, and the ratings go to word
+ * history, so DUE empties (#764). A deck studied as a drill (#786) plays
+ * that game's practice duel on its words; as Gap Guard or Sentence
+ * building (#882), on its words with a sentence. TROUBLE WORDS and
+ * LEARNING (#778) deal the Wordbook's trouble words and LEARNING items,
+ * JUST MET and SOLID (#1040) its NEW and SOLID items, LAST GAME the words
+ * missed in the account's last game. The guest's locked board is in
+ * `account-only.spec.ts` and `studyMissed.spec.ts`.
  */
 
-const deck = (page: Page, name: string) =>
-  page.getByRole("region", { name, exact: true });
+const { deck, direction, size, type } = en.study.board;
 
 /** Flip the card shown with Space, check its answer, and rate it by its number key. */
 async function flipAndRate(page: Page, target: string, key: string) {
@@ -35,39 +46,36 @@ async function flipAndRate(page: Page, target: string, key: string) {
   await page.keyboard.press(key);
 }
 
+const sessionTitle = (page: Page, set: string) =>
+  page.getByRole("heading", { name: t("study.sessionTitle", { set }) });
+
+const sessionEnd = (page: Page, set: string) =>
+  page.getByRole("region", { name: t("study.end.title", { set }) });
+
+/**
+ * Study mode with DIRECTION on English → target, the way Word Strike's
+ * seeded misses are due; DECK then opens on DUE when they are.
+ */
+async function openDue(page: Page) {
+  await openStudy(page);
+  await stepTo(page, direction, TO_TARGET);
+}
+
 test("a DUE session rates each card, brings AGAIN back, and empties the deck", async ({
   page,
   signedIn,
 }) => {
   const [first, second] = [WORDS[3], WORDS[4]];
 
-  // Missed in Word Strike with the meaning shown: due English → target.
   await seedHistory(signedIn.id, [
     { daysAgo: 1, rounds: [wrong(first), wrong(second)] },
   ]);
-  await page.goto("/study");
-
-  const direction = page.getByRole("switch", {
-    name: en.directionSwitch,
-  });
-
-  await expectHydrated(direction);
-  await direction.click();
-  await expect(direction).toHaveAttribute("aria-checked", "false");
-
-  const due = deck(page, en.study.sets.due);
-
-  await expect(due).toContainText(t("study.dueNow", { n: 2 }));
-  await due
-    .getByRole("button", { name: t("study.studyCount", { n: 2 }) })
-    .click();
+  await openDue(page);
+  await expect(option(page, deck)).toContainText(en.study.sets.due);
+  await startStudy(page, 2).click();
 
   // The most recently missed comes first; its meaning is on the front.
-  await expect(
-    page.getByRole("heading", {
-      name: t("study.sessionTitle", { set: en.study.sets.due }),
-    }),
-  ).toBeVisible();
+  await expect(sessionTitle(page, en.study.sets.due)).toBeVisible();
   await expect(
     page.getByRole("button", {
       name: t("study.flipAria", { prompt: second.base[0] }),
@@ -82,9 +90,7 @@ test("a DUE session rates each card, brings AGAIN back, and empties the deck", a
   // Fewer than 3 others were left, so the AGAIN card comes back last.
   await flipAndRate(page, second.target, "4");
 
-  const end = page.getByRole("region", {
-    name: t("study.end.title", { set: en.study.sets.due }),
-  });
+  const end = sessionEnd(page, en.study.sets.due);
 
   await expect(end).toContainText(t("study.end.studied", { n: 2 }));
   // Each card counts once, by its first rating.
@@ -95,29 +101,10 @@ test("a DUE session rates each card, brings AGAIN back, and empties the deck", a
   ).toBeVisible();
   await end.getByRole("button", { name: en.study.end.back }).click();
 
-  await expect(due).toContainText(en.study.dueNone);
-  await expect(
-    deck(page, en.study.sets.new).getByRole("button", {
-      name: t("study.studyCount", { n: 10 }),
-    }),
-  ).toBeVisible();
+  // DUE is empty now: DECK stays on it, with nothing to study.
+  await expect(option(page, deck)).toContainText(en.study.sets.due);
+  await expect(page.getByText(en.study.board.nothing)).toBeVisible();
 });
-
-/** Missed in Word Strike with the meaning shown, so due English → target; study mode is switched to that way. */
-async function dueShelf(page: Page) {
-  await page.goto("/study");
-
-  const direction = page.getByRole("switch", { name: en.directionSwitch });
-
-  await expectHydrated(direction);
-  await direction.click();
-  await expect(direction).toHaveAttribute("aria-checked", "false");
-
-  return deck(page, en.study.sets.due);
-}
-
-const chooser = (page: Page) =>
-  page.getByRole("radiogroup", { name: en.study.chooseExercise });
 
 test("a DUE deck studied as Word Strike plays its practice duel, and BACK comes back to study mode", async ({
   page,
@@ -128,21 +115,9 @@ test("a DUE deck studied as Word Strike plays its practice duel, and BACK comes 
   await seedHistory(signedIn.id, [
     { daysAgo: 1, rounds: missed.map((w) => wrong(w)) },
   ]);
-  const due = await dueShelf(page);
-
-  await due.getByRole("button", { name: en.study.chooseExercise }).click();
-  await chooser(page).getByRole("radio", { name: "WORD STRIKE" }).click();
-  // Picking only sets the exercise: the list closes, and STUDY plays it.
-  await expect(chooser(page)).toBeHidden();
-
-  const study = due.getByRole("button", {
-    name: t("study.studyAria", {
-      study: t("study.studyCount", { n: missed.length }),
-      exercise: "WORD STRIKE",
-    }),
-  });
-
-  await study.click();
+  await openDue(page);
+  await stepTo(page, type, "WORD STRIKE");
+  await startStudy(page, missed.length).click();
   await expect(page).toHaveURL("/arcade/word-strike");
   await page.getByRole("button", { name: en.start }).click();
   await expect(page.getByText(en.practice.tag)).toBeVisible();
@@ -156,50 +131,10 @@ test("a DUE deck studied as Word Strike plays its practice duel, and BACK comes 
     .getByRole("button", { name: en.nav.backAria, exact: true })
     .click();
   await expect(page).toHaveURL("/study");
-  await expect(study).toBeVisible();
-});
-
-test("TROUBLE WORDS and LEARNING are off with none, then count the Wordbook's trouble words and LEARNING items, and TROUBLE WORDS deals its own as flashcards", async ({
-  page,
-  signedIn,
-}) => {
-  const trouble = deck(page, en.study.sets.trouble);
-  const learning = deck(page, en.study.sets.learning);
-
-  await dueShelf(page);
-  await expect(trouble).toContainText(en.study.troubleNone);
-  await expect(
-    trouble.getByRole("button", { name: en.study.troubleNoneAria }),
-  ).toBeDisabled();
-  await expect(learning).toContainText(en.study.learningNone);
-  await expect(
-    learning.getByRole("button", { name: en.study.learningNoneAria }),
-  ).toBeDisabled();
-
-  const missed = WORDS[0];
-  const learnt = WORDS.slice(1, 1 + PRACTICE_MIN_MISSED);
-
-  await seedTroubleAndLearning(signedIn.id, missed, learnt);
-  await page.reload();
-  await expect(trouble).toContainText(t("study.troubleCount", { n: 1 }));
-  await expect(learning).toContainText(
-    t("study.learningCount", { n: learnt.length }),
-  );
-
-  await trouble
-    .getByRole("button", { name: t("study.studyCount", { n: 1 }) })
-    .click();
-  await expect(
-    page.getByRole("heading", {
-      name: t("study.sessionTitle", { set: en.study.sets.trouble }),
-    }),
-  ).toBeVisible();
-  await flipAndRate(page, missed.target, "3");
-  await expect(
-    page.getByRole("region", {
-      name: t("study.end.title", { set: en.study.sets.trouble }),
-    }),
-  ).toContainText(t("study.end.studied", { n: 1 }));
+  // TYPE and DIRECTION are remembered.
+  await expect(option(page, type)).toContainText("WORD STRIKE");
+  await expect(option(page, direction)).toContainText(TO_TARGET);
+  await expect(startStudy(page, missed.length)).toBeVisible();
 });
 
 /** `missed` missed four days running: a trouble word; `learnt` right on three days: LEARNING. */
@@ -217,6 +152,34 @@ async function seedTroubleAndLearning(
   ]);
 }
 
+test("DECK's arrows skip empty decks, and TROUBLE WORDS deals the Wordbook's trouble words as flashcards", async ({
+  page,
+  signedIn,
+}) => {
+  await openStudy(page);
+  // A new account has only NEW WORDS: ▸ goes round to it again.
+  await expect(option(page, deck)).toContainText(en.study.sets.new);
+  await stepOnce(page, deck);
+  await expect(option(page, deck)).toContainText(en.study.sets.new);
+
+  const missed = WORDS[0];
+
+  await seedTroubleAndLearning(
+    signedIn.id,
+    missed,
+    WORDS.slice(1, 1 + PRACTICE_MIN_MISSED),
+  );
+  await openStudy(page);
+  await stepTo(page, deck, en.study.sets.trouble);
+  await expect(option(page, deck)).toContainText(en.study.board.lines.trouble);
+  await startStudy(page, 1).click();
+  await expect(sessionTitle(page, en.study.sets.trouble)).toBeVisible();
+  await flipAndRate(page, missed.target, "3");
+  await expect(sessionEnd(page, en.study.sets.trouble)).toContainText(
+    t("study.end.studied", { n: 1 }),
+  );
+});
+
 test("a LEARNING deck studied as Word Strike plays its practice duel on its LEARNING items", async ({
   page,
   signedIn,
@@ -224,20 +187,10 @@ test("a LEARNING deck studied as Word Strike plays its practice duel on its LEAR
   const learnt = WORDS.slice(1, 1 + PRACTICE_MIN_MISSED);
 
   await seedTroubleAndLearning(signedIn.id, WORDS[0], learnt);
-  await dueShelf(page);
-
-  const learning = deck(page, en.study.sets.learning);
-
-  await learning.getByRole("button", { name: en.study.chooseExercise }).click();
-  await chooser(page).getByRole("radio", { name: "WORD STRIKE" }).click();
-  await learning
-    .getByRole("button", {
-      name: t("study.studyAria", {
-        study: t("study.studyCount", { n: learnt.length }),
-        exercise: "WORD STRIKE",
-      }),
-    })
-    .click();
+  await openDue(page);
+  await stepTo(page, deck, en.study.sets.learning);
+  await stepTo(page, type, "WORD STRIKE");
+  await startStudy(page, learnt.length).click();
   await expect(page).toHaveURL("/arcade/word-strike");
   await page.getByRole("button", { name: en.start }).click();
   await expect(page.getByText(en.practice.tag)).toBeVisible();
@@ -262,45 +215,25 @@ async function seedJustMetAndSolid(
   ]);
 }
 
-test("JUST MET and SOLID are off with none, then count the Wordbook's NEW and SOLID items, and JUST MET deals its own as flashcards", async ({
+test("JUST MET deals the Wordbook's NEW items as flashcards", async ({
   page,
   signedIn,
 }) => {
-  const justMet = deck(page, en.study.sets.justMet);
-  const solid = deck(page, en.study.sets.solid);
-
-  await dueShelf(page);
-  await expect(justMet).toContainText(en.study.justMetNone);
-  await expect(
-    justMet.getByRole("button", { name: en.study.justMetNoneAria }),
-  ).toBeDisabled();
-  await expect(solid).toContainText(en.study.solidNone);
-  await expect(
-    solid.getByRole("button", { name: en.study.solidNoneAria }),
-  ).toBeDisabled();
-
   const met = WORDS.slice(0, 1);
-  const known = WORDS.slice(1, 1 + PRACTICE_MIN_MISSED);
 
-  await seedJustMetAndSolid(signedIn.id, met, known);
-  await page.reload();
-  await expect(justMet).toContainText(t("study.justMetCount", { n: 1 }));
-  await expect(solid).toContainText(t("study.solidCount", { n: known.length }));
-
-  await justMet
-    .getByRole("button", { name: t("study.studyCount", { n: 1 }) })
-    .click();
-  await expect(
-    page.getByRole("heading", {
-      name: t("study.sessionTitle", { set: en.study.sets.justMet }),
-    }),
-  ).toBeVisible();
+  await seedJustMetAndSolid(
+    signedIn.id,
+    met,
+    WORDS.slice(1, 1 + PRACTICE_MIN_MISSED),
+  );
+  await openStudy(page);
+  await stepTo(page, deck, en.study.sets.justMet);
+  await startStudy(page, 1).click();
+  await expect(sessionTitle(page, en.study.sets.justMet)).toBeVisible();
   await flipAndRate(page, met[0].target, "3");
-  await expect(
-    page.getByRole("region", {
-      name: t("study.end.title", { set: en.study.sets.justMet }),
-    }),
-  ).toContainText(t("study.end.studied", { n: 1 }));
+  await expect(sessionEnd(page, en.study.sets.justMet)).toContainText(
+    t("study.end.studied", { n: 1 }),
+  );
 });
 
 test("a SOLID deck studied as Word Strike plays its practice duel on its SOLID items", async ({
@@ -310,20 +243,10 @@ test("a SOLID deck studied as Word Strike plays its practice duel on its SOLID i
   const known = WORDS.slice(1, 1 + PRACTICE_MIN_MISSED);
 
   await seedJustMetAndSolid(signedIn.id, WORDS.slice(0, 1), known);
-  await dueShelf(page);
-
-  const solid = deck(page, en.study.sets.solid);
-
-  await solid.getByRole("button", { name: en.study.chooseExercise }).click();
-  await chooser(page).getByRole("radio", { name: "WORD STRIKE" }).click();
-  await solid
-    .getByRole("button", {
-      name: t("study.studyAria", {
-        study: t("study.studyCount", { n: known.length }),
-        exercise: "WORD STRIKE",
-      }),
-    })
-    .click();
+  await openDue(page);
+  await stepTo(page, deck, en.study.sets.solid);
+  await stepTo(page, type, "WORD STRIKE");
+  await startStudy(page, known.length).click();
   await expect(page).toHaveURL("/arcade/word-strike");
   await page.getByRole("button", { name: en.start }).click();
   await expect(page.getByText(en.practice.tag)).toBeVisible();
@@ -333,7 +256,7 @@ test("a SOLID deck studied as Word Strike plays its practice duel on its SOLID i
   );
 });
 
-test("a drill a deck has too few words for is disabled with the reason", async ({
+test("TYPE's arrows skip the drills a deck has too few words for", async ({
   page,
   signedIn,
 }) => {
@@ -342,24 +265,14 @@ test("a drill a deck has too few words for is disabled with the reason", async (
   await seedHistory(signedIn.id, [
     { daysAgo: 1, rounds: missed.map((w) => wrong(w)) },
   ]);
-  const due = await dueShelf(page);
-
-  await due.getByRole("button", { name: en.study.chooseExercise }).click();
-  await expect(
-    chooser(page).getByRole("radio", {
-      name: t("study.exerciseOffAria", {
-        exercise: "MATCHING PAIRS",
-        n: missed.length,
-        need: PRACTICE_MIN_MISSED,
-      }),
-    }),
-  ).toBeDisabled();
-  await expect(
-    chooser(page).getByRole("radio", { name: "FLASHCARDS" }),
-  ).toBeChecked();
+  await openDue(page);
+  await expect(option(page, deck)).toContainText(en.study.sets.due);
+  await stepOnce(page, type);
+  await expect(option(page, type)).toContainText("FLASHCARDS");
+  await expect(startStudy(page, missed.length)).toBeVisible();
 });
 
-test("the Wordbook's PRACTISE N DUE opens study mode with DUE's exercise list", async ({
+test("the Wordbook's PRACTISE N DUE opens study mode on DUE, in the way it counted", async ({
   page,
   signedIn,
 }) => {
@@ -370,18 +283,16 @@ test("the Wordbook's PRACTISE N DUE opens study mode with DUE's exercise list", 
   ]);
   await openWordbook(page);
   await duePractise(page, missed.length).click();
+  await expect(page).toHaveURL("/study?deck=due");
 
-  // In the way PRACTISE counted (English → target), not study mode's first one.
-  await expect(
-    page.getByRole("switch", { name: en.directionSwitch }),
-  ).toHaveAttribute("aria-checked", "false");
-  await expect(
-    chooser(page).getByRole("radio", { name: "FLASHCARDS" }),
-  ).toBeFocused();
-  await chooser(page).getByRole("radio", { name: "MULTIPLE CHOICE" }).click();
-  await deck(page, en.study.sets.due)
-    .getByRole("button", { name: /MULTIPLE CHOICE$/ })
-    .click();
+  const deckRow = option(page, deck);
+
+  await expectHydrated(deckRow.getByRole("button").first());
+  await expect(deckRow).toContainText(en.study.sets.due);
+  // English → target, as PRACTISE counted, not study mode's first way.
+  await expect(option(page, direction)).toContainText(TO_TARGET);
+  await stepTo(page, type, "MULTIPLE CHOICE");
+  await startStudy(page, missed.length).click();
   await expect(page).toHaveURL("/arcade/multiple-choice");
 });
 
@@ -400,22 +311,16 @@ test("a DUE deck studied as Gap Guard deals only its words with a gap sentence, 
   await seedHistory(signedIn.id, [
     { daysAgo: 1, rounds: missed.map((w) => wrong(w)) },
   ]);
-  const due = await dueShelf(page);
+  await openDue(page);
+  await expect(startStudy(page, missed.length)).toBeVisible();
+  await stepTo(page, type, "GAP GUARD");
 
-  await due.getByRole("button", { name: en.study.chooseExercise }).click();
-  await expect(chooser(page).getByRole("radio")).toHaveCount(6);
-  await chooser(page).getByRole("radio", { name: "GAP GUARD" }).click();
-  await expect(chooser(page)).toBeHidden();
-
-  // STUDY counts the deck's words with a sentence, not all its due words.
-  const study = due.getByRole("button", {
-    name: t("study.studyAria", {
-      study: t("study.studyCount", { n: sentenced.length }),
-      exercise: "GAP GUARD",
-    }),
-  });
-
-  await study.click();
+  // SIZE counts the deck's words with a sentence, not all its due words.
+  await expect(option(page, size).getByRole("slider")).toHaveAttribute(
+    "aria-valuetext",
+    t("study.count", { n: sentenced.length, total: sentenced.length }),
+  );
+  await startStudy(page, sentenced.length).click();
   await expect(page).toHaveURL("/arcade/gap-guard");
   await page.getByRole("button", { name: en.start }).click();
   await expect(page.getByText(en.practice.tag)).toBeVisible();
@@ -438,10 +343,10 @@ test("a DUE deck studied as Gap Guard deals only its words with a gap sentence, 
     .getByRole("button", { name: en.nav.backAria, exact: true })
     .click();
   await expect(page).toHaveURL("/study");
-  await expect(study).toBeVisible();
+  await expect(startStudy(page, sentenced.length)).toBeVisible();
 });
 
-test("a sentence drill a deck has too few words with a sentence for is disabled, and STUDY plays Flashcards", async ({
+test("TYPE skips a sentence drill a deck has too few words with a sentence for", async ({
   page,
   signedIn,
 }) => {
@@ -451,33 +356,222 @@ test("a sentence drill a deck has too few words with a sentence for is disabled,
   await seedHistory(signedIn.id, [
     { daysAgo: 1, rounds: missed.map((w) => wrong(w)) },
   ]);
-  const due = await dueShelf(page);
+  await openDue(page);
+  await stepTo(page, type, "MATCHING PAIRS");
+  await stepOnce(page, type);
+  await expect(option(page, type)).not.toContainText("GAP GUARD");
+});
 
-  await due.getByRole("button", { name: en.study.chooseExercise }).click();
-  await expect(
-    chooser(page).getByRole("radio", {
-      name: t("study.exerciseOffSentencesAria", {
-        exercise: "GAP GUARD",
-        n: sentenced.length,
-        need: PRACTICE_MIN_MISSED,
+test("BOTH is Flashcards only: a drill puts DIRECTION back on its last single way, and ▸ skips BOTH under one", async ({
+  page,
+  signedIn,
+}) => {
+  const missed = WORDS.slice(0, PRACTICE_MIN_MISSED);
+
+  await seedHistory(signedIn.id, [
+    { daysAgo: 1, rounds: missed.map((w) => wrong(w)) },
+  ]);
+  await openDue(page);
+  await stepTo(page, direction, en.study.board.both);
+  await stepTo(page, type, "WORD STRIKE");
+  await expect(option(page, direction)).toContainText(TO_TARGET);
+  // From English → target, ▸ goes past BOTH round to target → English.
+  await stepOnce(page, direction);
+  await expect(option(page, direction)).toContainText(TO_BASE);
+});
+
+test("a BOTH session asks each card in the way it's due, and empties DUE both ways", async ({
+  page,
+  signedIn,
+}) => {
+  const [toTarget, toBase] = [WORDS[3], WORDS[4]];
+
+  await seedHistory(signedIn.id, [
+    { daysAgo: 1, rounds: [wrong(toTarget)] },
+    {
+      daysAgo: 1,
+      direction: "toBase",
+      rounds: [{ ...wrong(toBase), promptKind: "toBase" }],
+    },
+  ]);
+  await openStudy(page);
+  await stepTo(page, direction, en.study.board.both);
+  await expect(option(page, deck)).toContainText(en.study.sets.due);
+  await startStudy(page, 2).click();
+  await expect(sessionTitle(page, en.study.sets.due)).toBeVisible();
+
+  // Each card's front in the way it is due: the word due target → English,
+  // the meaning due English → target.
+  const fronts = [
+    t("study.flipAria", { prompt: toBase.target }),
+    t("study.flipAria", { prompt: toTarget.base[0] }),
+  ];
+  const flip = page.getByRole("button", {
+    name: new RegExp(`^(${fronts.map(escapeRegExp).join("|")})$`),
+  });
+  const seen = [];
+
+  for (const card of [1, 2]) {
+    await expect(
+      page.getByRole("img", {
+        name: t("study.countAria", { n: card, total: 2 }),
       }),
-    }),
-  ).toBeDisabled();
+    ).toBeVisible();
+    seen.push(await flip.getAttribute("aria-label"));
+    await page.keyboard.press("Space");
+    await expect(page.getByText(en.study.answer)).toBeVisible();
+    await page.keyboard.press("3");
+  }
+
+  expect(seen.toSorted()).toEqual(fronts.toSorted());
+
+  const end = sessionEnd(page, en.study.sets.due);
+
+  await expect(end).toContainText(t("study.end.studied", { n: 2 }));
+  await end.getByRole("button", { name: en.study.end.back }).click();
+  await expect(page.getByText(en.study.board.nothing)).toBeVisible();
+});
+
+test("stepping DECK and TYPE on a 320px phone moves no row and no ▸", async ({
+  page,
+  signedIn,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await seedHistory(signedIn.id, [
+    {
+      daysAgo: 1,
+      rounds: WORDS.slice(0, PRACTICE_MIN_MISSED).map((w) => wrong(w)),
+    },
+  ]);
+  await openStudy(page);
+
+  for (const label of [deck, type]) {
+    const next = option(page, label).getByRole("button", {
+      name: t("study.board.next", { option: label }),
+    });
+    // ▸'s place on the board: a click may scroll the page, under START.
+    const place = async () => {
+      const [at, board] = await Promise.all([
+        next.boundingBox(),
+        studyBoard(page).boundingBox(),
+      ]);
+
+      return at && board && { ...at, x: at.x - board.x, y: at.y - board.y };
+    };
+    const first = await place();
+
+    // Round every value the row can take (LAST GAME, SENTENCE BUILDING…).
+    for (let i = 0; i < 7; i++) {
+      await next.click();
+      expect(await place()).toEqual(first);
+    }
+  }
+});
+
+test("SIZE's slider deals fewer cards", async ({ page, signedIn }) => {
+  const missed = WORDS.slice(0, PRACTICE_MIN_MISSED);
+
+  await seedHistory(signedIn.id, [
+    { daysAgo: 1, rounds: missed.map((w) => wrong(w)) },
+  ]);
+  await openDue(page);
+
+  const slider = option(page, size).getByRole("slider");
+
+  await slider.focus();
+  await page.keyboard.press("ArrowLeft");
+  await page.keyboard.press("ArrowLeft");
+  await expect(slider).toHaveAttribute(
+    "aria-valuetext",
+    t("study.count", { n: 3, total: missed.length }),
+  );
+  await startStudy(page, 3).click();
   await expect(
-    chooser(page).getByRole("radio", { name: "WORD STRIKE" }),
-  ).toBeEnabled();
-  await page.keyboard.press("Escape");
-  await expect(
-    due.getByRole("button", {
-      name: t("study.studyAria", {
-        study: t("study.studyCount", { n: missed.length }),
-        exercise: "FLASHCARDS",
-      }),
-    }),
+    page.getByRole("img", { name: t("study.countAria", { n: 1, total: 3 }) }),
   ).toBeVisible();
 });
 
-test("the shelf's Anki export downloads every Wordbook item as an .apkg", async ({
+test("Enter on SIZE starts nothing while the deck is empty", async ({
+  page,
+}) => {
+  await openStudy(page, "/study?deck=due");
+  await expect(option(page, deck)).toContainText(en.study.sets.due);
+  await expect(page.getByText(en.study.board.nothing)).toBeVisible();
+  await option(page, size).getByRole("slider").focus();
+  await page.keyboard.press("Enter");
+  // Nothing is dealt, so no deal fails.
+  await page.waitForLoadState("networkidle");
+  await expect(page.getByText(en.study.loadFailed)).toHaveCount(0);
+  await expect(page.getByText(en.study.board.nothing)).toBeVisible();
+});
+
+test("the board works by keyboard alone: ↑/↓ move the cursor, ←/→ change the value, Enter starts", async ({
+  page,
+  signedIn,
+}) => {
+  await seedHistory(signedIn.id, [
+    { daysAgo: 1, rounds: [wrong(WORDS[0]), wrong(WORDS[1])] },
+  ]);
+  await openStudy(page);
+  await expect(option(page, deck)).toContainText(en.study.sets.due);
+  // DECK, then DIRECTION (past LEVEL, greyed off NEW WORDS), then SIZE.
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("ArrowLeft");
+  await expect(option(page, size).getByRole("slider")).toHaveAttribute(
+    "aria-valuetext",
+    t("study.count", { n: 1, total: 2 }),
+  );
+  await page.keyboard.press("Enter");
+  await expect(sessionTitle(page, en.study.sets.due)).toBeVisible();
+  await expect(
+    page.getByRole("img", { name: t("study.countAria", { n: 1, total: 1 }) }),
+  ).toBeVisible();
+});
+
+test("DECK opens on DUE in the way cards are due, and stepping DIRECTION leaves it there", async ({
+  page,
+  signedIn,
+}) => {
+  // Due English → target only; study mode remembers target → English.
+  await seedHistory(signedIn.id, [
+    { daysAgo: 1, rounds: [wrong(WORDS[0]), wrong(WORDS[1])] },
+  ]);
+  await openStudy(page);
+  await expect(option(page, deck)).toContainText(en.study.sets.due);
+  await expect(option(page, direction)).toContainText(TO_TARGET);
+  await expect(startStudy(page, 2)).toBeVisible();
+
+  await stepOnce(page, direction);
+  await expect(option(page, direction)).toContainText(en.study.board.both);
+  await expect(option(page, deck)).toContainText(en.study.sets.due);
+  await stepOnce(page, direction);
+  await expect(option(page, direction)).toContainText(TO_BASE);
+  // Nothing is due this way, but DECK is only DECK's to change.
+  await expect(option(page, deck)).toContainText(en.study.sets.due);
+  await expect(page.getByText(en.study.board.nothing)).toBeVisible();
+});
+
+test("LAST GAME holds the words missed in the account's last game", async ({
+  page,
+  signedIn,
+}) => {
+  await seedHistory(signedIn.id, [
+    { daysAgo: 2, rounds: [wrong(WORDS[0])] },
+    {
+      daysAgo: 1,
+      rounds: [wrong(WORDS[1]), wrong(WORDS[2]), right(WORDS[3])],
+    },
+  ]);
+  await openStudy(page);
+  await stepTo(page, deck, en.study.sets.missed);
+  // The line doesn't name the game: a Wordbies run is kept as Word Strike.
+  await expect(option(page, deck)).toContainText(en.study.board.lines.missed);
+  await startStudy(page, 2).click();
+  await expect(sessionTitle(page, en.study.sets.missed)).toBeVisible();
+});
+
+test("the Anki export downloads every Wordbook item as an .apkg", async ({
   page,
   signedIn,
 }) => {

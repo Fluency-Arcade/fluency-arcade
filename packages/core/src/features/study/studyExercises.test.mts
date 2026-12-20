@@ -13,10 +13,12 @@ import {
   deckWords,
   drillPractice,
   exerciseDeal,
+  exerciseFirst,
   playedExercise,
   sentenceCounts,
   shownExercises,
   STUDY_EXERCISES,
+  studyDeckOf,
 } from "./studyExercises.ts";
 
 const word = (id: string, retired = false) => ({
@@ -175,6 +177,34 @@ describe("sentenceCounts", () => {
       sentenceCounts({ ...sentencePack, gaps: [] }, ["a", "f"]),
       {},
     );
+  });
+});
+
+describe("studyDeckOf", () => {
+  it("counts the deck as each exercise and keeps the first card each deals", () => {
+    assert.deepEqual(studyDeckOf(sentencePack, ["g", "f", "a"]), {
+      words: 3,
+      sentences: { "gap-guard": 2, "sentence-building": 1 },
+      first: { words: "g", "gap-guard": "f", "sentence-building": "a" },
+    });
+  });
+
+  it("has no first card for an empty deck", () => {
+    assert.deepEqual(studyDeckOf(sentencePack, []).first, {});
+  });
+});
+
+describe("exerciseFirst", () => {
+  const studied = studyDeckOf(sentencePack, ["g", "f", "a"]);
+
+  it("is the deck's first word for Flashcards and the word drills", () => {
+    assert.equal(exerciseFirst("flashcards", studied), "g");
+    assert.equal(exerciseFirst("matching-pairs", studied), "g");
+  });
+
+  it("is the first word a sentence drill can ask", () => {
+    assert.equal(exerciseFirst("gap-guard", studied), "f");
+    assert.equal(exerciseFirst("sentence-building", studied), "a");
   });
 });
 

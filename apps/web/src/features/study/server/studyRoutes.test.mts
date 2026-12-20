@@ -8,6 +8,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import type { StudyCard } from "@fluency-arcade/core/features/study/flashcards";
+
 import { studyDealPost } from "./studyDealPost.ts";
 import { studyShelfGet } from "./studyShelfGet.ts";
 
@@ -21,12 +23,29 @@ const SHELF = {
   answerMs: 4000,
   newWords: { easy: 10, normal: 20, hard: 30 },
   newSentences: { easy: {}, normal: {}, hard: {} },
-  trouble: { words: 6, sentences: {} },
-  learning: { words: 2, sentences: {} },
-  justMet: { words: 3, sentences: {} },
-  solid: { words: 0, sentences: {} },
+  trouble: { words: 6, sentences: {}, first: { words: "gato.cat" } },
+  learning: { words: 2, sentences: {}, first: { words: "gato.cat" } },
+  justMet: { words: 3, sentences: {}, first: { words: "gato.cat" } },
+  solid: { words: 0, sentences: {}, first: {} },
+  dueDecks: {
+    toTarget: { words: 1, sentences: {}, first: { words: "gato.cat" } },
+    toBase: { words: 0, sentences: {}, first: {} },
+    both: { words: 1, sentences: {}, first: { words: "gato.cat" } },
+  },
+  newDecks: {
+    easy: { words: 10, sentences: {}, first: { words: "perro.dog" } },
+    normal: { words: 20, sentences: {}, first: { words: "perro.dog" } },
+    hard: { words: 30, sentences: {}, first: { words: "perro.dog" } },
+  },
+  lastGame: {
+    words: 1,
+    sentences: {},
+    first: { words: "gato.cat" },
+  },
 };
-const CARDS = [{ itemId: "gato.cat", answers: [], note: null }];
+const CARDS = [
+  { itemId: "gato.cat", direction: "toTarget", answers: [], note: null },
+] as const satisfies StudyCard[];
 const ctx = (packId: string) => ({ params: Promise.resolve({ packId }) });
 const get = () => new Request("http://localhost/api/packs/es-en/study");
 const post = (body: string) =>

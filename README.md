@@ -278,7 +278,7 @@ The first run makes the native projects in `apps/mobile/ios` and `apps/mobile/an
 | `GET /api/packs/[packId]/game-over?item=…` | Game over's reads: miss totals and word notes for the items one game missed | `loadGameOverReads` |
 | `GET /api/packs/[packId]/daily` | Where the account stands today in the pack's daily challenge: the day, the streak, whether it is done. A daily run itself is recorded by `POST /api/duels`, with its `daily.day` | `loadDaily` |
 | `GET /api/packs/[packId]/wordbook` | Every item of the account's Wordbook grouped by label, with FOCUS TODAY and PROGRESS; the app searches, filters and shows each group's first rows with core's rules | (the web reads it with the page) |
-| `GET /api/packs/[packId]/study` | Study mode's shelf: each direction's DUE deck, the average answer time and the NEW WORDS at each difficulty | (the web reads it with `/study`) |
+| `GET /api/packs/[packId]/study` | Study mode's decks: DUE each way and both, NEW WORDS at each difficulty, TROUBLE WORDS, LEARNING, JUST MET, SOLID and LAST GAME, each with its count and first card, and the average answer time | (the web reads it with `/study`) |
 | `POST /api/packs/[packId]/study/deal` | A flashcard session's cards from one study set (`{ set, direction, difficulty, sceneId?, missedIds? }`); the session itself is recorded by `POST /api/duels`, with each round's `rating` | `loadStudyDeal` |
 | `GET /api/packs/[packId]/words/[itemId]/stats` | An opened Wordbook row's stats (the web's own route) | (the web fetches it too) |
 
