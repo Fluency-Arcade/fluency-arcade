@@ -3628,7 +3628,8 @@
     "kind": "word",
     "target": "list",
     "base": ["letter (mail)"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "łóżko.bed",
@@ -5199,7 +5200,8 @@
     "kind": "word",
     "target": "bohater",
     "base": ["hero"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "biegać.to-run",
@@ -5364,7 +5366,8 @@
     "kind": "word",
     "target": "wróg",
     "base": ["enemy"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "rozwiązanie.solution",
@@ -5378,7 +5381,8 @@
     "kind": "word",
     "target": "idiota",
     "base": ["idiot"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "kłamać.to-lie-tell-lies",
@@ -5415,7 +5419,8 @@
     "kind": "word",
     "target": "morderca",
     "base": ["murderer"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "para.pair",
@@ -5429,7 +5434,8 @@
     "kind": "word",
     "target": "świadek",
     "base": ["witness"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["people"]
   },
   {
     "id": "sypialnia.bedroom",
@@ -5717,7 +5723,8 @@
     "kind": "word",
     "target": "zegarek",
     "base": ["watch (clock)", "watch"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "tańczyć.to-dance",
@@ -6357,7 +6364,8 @@
     "kind": "word",
     "target": "piętro",
     "base": ["storey", "story", "floor"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "magia.magic",
@@ -6530,7 +6538,8 @@
     "kind": "word",
     "target": "maszyna",
     "base": ["machine"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "czwartek.thursday",
@@ -6620,14 +6629,16 @@
     "kind": "word",
     "target": "ksiądz",
     "base": ["priest"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["people"]
   },
   {
     "id": "wojsko.army",
     "kind": "word",
     "target": "wojsko",
     "base": ["army", "military"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "policjant.police-officer",
@@ -6757,7 +6768,8 @@
     "kind": "word",
     "target": "pudełko",
     "base": ["box"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "zakochany.in-love",
@@ -7209,7 +7221,8 @@
     "kind": "word",
     "target": "cień",
     "base": ["shadow", "shade"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["nature"]
   },
   {
     "id": "pizza.pizza",
@@ -7232,7 +7245,8 @@
     "kind": "word",
     "target": "zegar",
     "base": ["clock"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "nudny.boring",
@@ -7605,7 +7619,8 @@
     "kind": "word",
     "target": "worek",
     "base": ["sack", "bag"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "internet.internet",
@@ -7913,7 +7928,8 @@
     "kind": "word",
     "target": "ładowarka",
     "base": ["charger"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["home"]
   },
   {
     "id": "hasło.password",
@@ -8013,7 +8029,8 @@
     "kind": "word",
     "target": "parasol",
     "base": ["umbrella"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["shopping"]
   },
   {
     "id": "popołudnie.afternoon",
