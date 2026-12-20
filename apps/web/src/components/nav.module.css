@@ -978,10 +978,11 @@
   color: var(--board);
 }
 
-/* A page's fallback, before the course or the player language is read: the
-   interface language isn't known yet, so its words hold their place unseen
-   rather than show in English and switch language when the screen streams
-   in (ADR 0037). Borders and blocks drawn in the text colour still show. */
+/* The language step's fallback, before the player language is read: its
+   words hold their place unseen rather than show in English and switch
+   language when the step streams in (ADR 0037). Borders and blocks drawn in
+   the text colour still show. Other pages' shells show their English words
+   (#485). */
 .shellText * {
   -webkit-text-fill-color: transparent;
 }

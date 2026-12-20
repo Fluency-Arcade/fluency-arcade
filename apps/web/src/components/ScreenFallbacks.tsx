@@ -21,10 +21,10 @@ import n from "./nav.module.css";
  * the screen prefetched with the pack.
  */
 
-/** `/`'s fallback: the hub with its top bar, Stik waiting, the area cards and the daily card waiting for its line, and the legal links; no account yet. Their words hold their place unseen until the interface language is known. */
+/** `/`'s fallback: the hub with its top bar, Stik waiting, the area cards and the daily card waiting for its line, and the legal links; no account yet. */
 export function HubFallback() {
   return (
-    <div className={`${styles.page} ${n.menuScale} ${n.shellText}`}>
+    <div className={`${styles.page} ${n.menuScale}`}>
       <div className={n.screen}>
         <TopBar
           lead={<Brand place="topBar" locale={DEFAULT_INTERFACE_LANG} />}
@@ -40,7 +40,7 @@ export function HubFallback() {
 /**
  * An area screen's fallback: its top bar (BACK, the title strip, the sound
  * button) over its frame, empty or holding `children` (the screen's own
- * skeleton), its words held unseen. A story mode scene's pages pass `scene`: their strip waits
+ * skeleton). A story mode scene's pages pass `scene`: their strip waits
  * empty for the scene's name, never naming STORY first, and BACK waits
  * inert, as where it goes depends on the scene.
  */
@@ -57,7 +57,7 @@ export function AreaFallback({
   children?: ReactNode;
 }) {
   return (
-    <div className={`${styles.page} ${n.menuScale} ${n.shellText}`}>
+    <div className={`${styles.page} ${n.menuScale}`}>
       <div
         className={`${n.screen} ${
           screen === "wordbook" ||
