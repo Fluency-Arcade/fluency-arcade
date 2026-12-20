@@ -267,7 +267,7 @@
   white-space: nowrap;
 }
 
-/* The first week's squares over the lanes' rows. */
+/* The first week's squares in the lanes' rows, which keep their heights. */
 .laneWeek {
   grid-row: 1 / 5;
   grid-column: 1 / -1;
@@ -375,18 +375,23 @@
   }
 }
 
-/* ---------- Phone: figures two by two, the switch across ---------- */
+/* ---------- Below tablet landscape: the window switch on a line of its own ---------- */
+
+/* Narrower, a first week's longer FIRST WEEK · SINCE line would push it onto a second line, so the head's height would change with the data. */
+@media (width < 1000px) {
+  .switch {
+    flex-basis: 100%;
+    margin-inline-start: 0;
+  }
+}
+
+/* ---------- Phone: figures two by two ---------- */
 
 @media (width < 600px) {
   .card {
     padding: 12px;
     border-width: 3px;
     box-shadow: 6px 6px 0 #000;
-  }
-
-  .switch {
-    width: 100%;
-    margin-inline-start: 0;
   }
 
   .switchLink,

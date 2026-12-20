@@ -30,7 +30,7 @@ const LANES = [
  * EACH DAY, WEEK or MONTH (round 73, option B): SOLID, RIGHT, SPEED and
  * SLOW as lanes of bars over one time axis, each named on the left with
  * its newest point's value on the right, the first and last dates under
- * them. In the first week the seven squares fill the same rows; while
+ * them. In the first week the seven squares fill the lanes' rows; while
  * loading (`series` null) each lane is a flat block.
  */
 export async function LanesCard({
@@ -60,32 +60,29 @@ export async function LanesCard({
     <section aria-label={t(`progressPage.each.${window}`)} className={p.card}>
       <h2 className={p.name}>{t(`progressPage.each.${window}`)}</h2>
       <div className={p.lanes}>
-        {LANES.map(({ kind }, i) => {
-          const plot = plots?.[i];
-          const lane = kind === "slow" ? p.laneSlow : p.lane;
-
-          // The first week's rows stay, empty, under the squares.
-          return plot === "firstWeek" ? (
-            <div key={kind} className={lane} />
-          ) : (
-            <div key={kind} className={lane}>
-              <span className={p.laneName}>{names[kind]}</span>
-              {plot === undefined ? (
-                <span className={`${p.block} ${p.laneBars}`} />
-              ) : (
-                <Bars
-                  heights={plot.heights}
-                  kind={kind}
-                  aria={plot.aria}
-                  className={p.laneBars}
-                />
-              )}
-              <span className={p.laneValue}>{values?.[kind]}</span>
-            </div>
-          );
-        })}
-        {series?.firstWeek && (
+        {series?.firstWeek ? (
           <WeekSquares series={series} className={p.laneWeek} />
+        ) : (
+          LANES.map(({ kind }, i) => {
+            const plot = plots?.[i];
+
+            return (
+              <div key={kind} className={kind === "slow" ? p.laneSlow : p.lane}>
+                <span className={p.laneName}>{names[kind]}</span>
+                {plot === undefined || plot === "firstWeek" ? (
+                  <span className={`${p.block} ${p.laneBars}`} />
+                ) : (
+                  <Bars
+                    heights={plot.heights}
+                    kind={kind}
+                    aria={plot.aria}
+                    className={p.laneBars}
+                  />
+                )}
+                <span className={p.laneValue}>{values?.[kind]}</span>
+              </div>
+            );
+          })
         )}
         <span className={`${c.dates} ${p.laneDates}`} aria-hidden="true">
           <span>{dates && dates !== "firstWeek" && dates.xStart}</span>
