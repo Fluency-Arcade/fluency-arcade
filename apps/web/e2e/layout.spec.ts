@@ -1,7 +1,7 @@
 import { RULES } from "@fluency-arcade/core/config/game";
 import { offeredGrammar } from "@fluency-arcade/core/game/minigames/shared/grammarGaps";
 import { en, type InterfaceText } from "@fluency-arcade/core/i18n/en";
-import { loadPack } from "@fluency-arcade/core/packs/index";
+import { listPacks, loadPack } from "@fluency-arcade/core/packs/index";
 import japanesePhrases from "@fluency-arcade/core/packs/ja-en/phrases.json";
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { createTranslator } from "next-intl";
@@ -799,7 +799,7 @@ signedIn(
 
 // A slow learner's widest figures: two-digit seconds, nearly every answer too slow, on every BREAKDOWN view.
 signedIn(
-  "the Progress page's BREAKDOWN cards hold their figures at 320px, slowest figures too",
+  "the Progress page's BREAKDOWN cards hold their figures and the longest grammar names at 320px",
   async ({ page, signedIn: player }) => {
     await page.setViewportSize({ width: 320, height: 740 });
     await page.context().addCookies([
@@ -836,6 +836,20 @@ signedIn(
     const table = page.getByRole("region", {
       name: en.progressPage.breakdown.name,
     });
+    // Each card's contents that end past its border.
+    const overflows = () =>
+      table.getByRole("listitem").evaluateAll((cards) =>
+        cards.flatMap((card) => {
+          const box = card.getBoundingClientRect();
+          const border = parseFloat(getComputedStyle(card).borderRightWidth);
+
+          return [...card.querySelectorAll("*")]
+            .filter(
+              (e) => e.getBoundingClientRect().right > box.right - border + 0.5,
+            )
+            .map((e) => e.textContent);
+        }),
+      );
 
     await page.goto("/wordbook/progress");
 
@@ -849,22 +863,31 @@ signedIn(
       ).toHaveAttribute("aria-current", "page");
       await expect(table.getByRole("listitem").first()).toBeVisible();
 
-      // Every card's contents end inside its border.
-      const overflows = await table.getByRole("listitem").evaluateAll((cards) =>
-        cards.flatMap((card) => {
-          const box = card.getBoundingClientRect();
-          const border = parseFloat(getComputedStyle(card).borderRightWidth);
-
-          return [...card.querySelectorAll("*")]
-            .filter(
-              (e) => e.getBoundingClientRect().right > box.right - border + 0.5,
-            )
-            .map((e) => e.textContent);
-        }),
-      );
-
-      expect(overflows, by).toEqual([]);
+      expect(await overflows(), by).toEqual([]);
     }
+
+    // The longest grammar point name in any pack wraps inside its card.
+    const named = await Promise.all(
+      listPacks().map(async ({ id }) => ({
+        id,
+        longest: Math.max(
+          ...offeredGrammar(await loadPack(id)).map(
+            (g) => `${g.target} ${g.base}`.length,
+          ),
+        ),
+      })),
+    );
+    const [widest] = named.sort((a, b) => b.longest - a.longest);
+
+    await page
+      .context()
+      .addCookies([
+        { name: PACK_COOKIE, value: widest.id, domain: "localhost", path: "/" },
+      ]);
+    await page.goto("/wordbook/progress?by=grammar");
+    await expect(table.getByRole("listitem").first()).toBeVisible();
+    expect(await overflows(), widest.id).toEqual([]);
+    expect(await scrollsSideways(page)).toBe(false);
   },
 );
 
@@ -898,7 +921,7 @@ signedIn(
   },
 );
 
-// Four names (TOPIC, #1003) once overran the card between its 600px and 768px layouts.
+// Four names (TOPIC, #1003) once overran the card between its 600px and 768px layouts; Korean has five (GRAMMAR, #1032).
 signedIn(
   "the Progress page's BREAKDOWN switch stays inside its card at every layout",
   async ({ page }) => {
@@ -913,7 +936,7 @@ signedIn(
       name: en.progressPage.breakdown.switchLabel,
     });
 
-    await expect(nav.getByRole("link")).toHaveCount(4);
+    await expect(nav.getByRole("link")).toHaveCount(5);
     // The skeleton has the same switch, so measure only once the loaded table has replaced it.
     await expect(
       page.locator("[inert] section[aria-labelledby=breakdown-name]"),
