@@ -1,0 +1,141 @@
+import type { SignInMethod } from "@fluency-arcade/core/features/account/providers";
+import type { ReactNode } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import { useTranslations } from "use-intl";
+
+import { PixelButton } from "@/components/ui/PixelButton";
+import { colors, fonts } from "@/theme/theme";
+
+import { accountStyles } from "./accountStyles";
+import { LinkedTick } from "./LinkedTick";
+import type { MethodFailure } from "./useMethodActions";
+
+/** A sign-in method's name inside a sentence. */
+function useMethodName() {
+  const t = useTranslations();
+
+  return (method: SignInMethod) =>
+    method === "credential"
+      ? t("account.email.methodName")
+      : t(`account.providers.${method}`);
+}
+
+/** One method's row: its name (and a second line), then LINKED, UNLINK or LINK. */
+export function MethodRow({
+  name,
+  detail,
+  first,
+  children,
+}: {
+  name: string;
+  detail?: string;
+  first: boolean;
+  children?: ReactNode;
+}) {
+  return (
+    <View style={[styles.method, !first && styles.rule]}>
+      <View style={styles.name}>
+        <Text style={styles.methodName}>{name}</Text>
+        {detail != null && (
+          <Text numberOfLines={1} style={styles.address}>
+            {detail}
+          </Text>
+        )}
+      </View>
+      {children}
+    </View>
+  );
+}
+
+/** LINKED, in green, with the web's tick. */
+export function Linked() {
+  const t = useTranslations();
+
+  return (
+    <View style={styles.linked}>
+      <LinkedTick color={colors.goodInk} />
+      <Text style={styles.linkedText}>{t("account.linked")}</Text>
+    </View>
+  );
+}
+
+/** A method's LINK or UNLINK, read out with the method's name. */
+export function MethodButton({
+  action,
+  method,
+  disabled,
+  onPress,
+}: {
+  action: "link" | "unlink";
+  method: SignInMethod;
+  /** A method is being linked or unlinked. */
+  disabled: boolean;
+  onPress: () => void;
+}) {
+  const t = useTranslations();
+  const provider = useMethodName()(method);
+
+  return (
+    <PixelButton
+      variant="quiet"
+      label={action === "link" ? t("account.link") : t("account.unlink")}
+      accessibilityLabel={
+        action === "link"
+          ? t("account.linkAria", { provider })
+          : t("account.unlinkAria", { provider })
+      }
+      disabled={disabled}
+      onPress={onPress}
+      style={accountStyles.outlined}
+      labelStyle={accountStyles.outlinedLabel}
+    />
+  );
+}
+
+/** The line under the methods when the last LINK or UNLINK didn't work, with the web's texts. */
+export function FailureLine({ failed }: { failed: MethodFailure }) {
+  const t = useTranslations();
+  const methodName = useMethodName();
+  const provider = methodName(
+    failed.action === "unlink" ? failed.method : failed.provider,
+  );
+  const line =
+    failed.action === "unlink"
+      ? failed.failure === "signInAgain"
+        ? t("account.unlinkSignInAgain", { provider })
+        : t("account.unlinkFailed", { provider })
+      : failed.failure === "taken"
+        ? t("account.linkTaken", { provider })
+        : t("account.linkFailed", { provider });
+
+  return (
+    <Text accessibilityRole="alert" style={accountStyles.failure}>
+      {line}
+    </Text>
+  );
+}
+
+const styles = StyleSheet.create({
+  method: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    minHeight: 52,
+  },
+  rule: { borderTopWidth: 2, borderTopColor: colors.track },
+  name: { flex: 1, flexShrink: 1 },
+  methodName: {
+    fontFamily: fonts.pixel,
+    fontSize: 15,
+    letterSpacing: 1,
+    color: colors.ink,
+  },
+  address: { fontFamily: fonts.words, fontSize: 13, color: colors.muted },
+  linked: { flexDirection: "row", alignItems: "center", gap: 6 },
+  linkedText: {
+    fontFamily: fonts.pixel,
+    fontSize: 13,
+    letterSpacing: 1,
+    color: colors.goodInk,
+  },
+});

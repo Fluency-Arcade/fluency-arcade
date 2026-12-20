@@ -1,0 +1,129 @@
+import { USERNAME } from "@fluency-arcade/core/config/game";
+import {
+  usernameAnswerOf,
+  type UsernameFailure,
+} from "@fluency-arcade/core/features/account/usernameFailure";
+import { useState } from "react";
+import { StyleSheet, Text, TextInput, View } from "react-native";
+import { useTranslations } from "use-intl";
+
+import { PixelButton } from "@/components/ui/PixelButton";
+import { PixelDialog } from "@/components/ui/PixelDialog";
+import { BORDER, colors, fonts } from "@/theme/theme";
+
+import { accountStyles } from "./accountStyles";
+import { api } from "./api";
+
+/** Saves the account's username through the server's username route: null once saved, else why not. */
+async function changeUsername(
+  username: string,
+): Promise<UsernameFailure | null> {
+  try {
+    const response = await api("/api/account/username", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username }),
+    });
+
+    return usernameAnswerOf(await response.json());
+  } catch {
+    // Offline, or signed out.
+    return "failed";
+  }
+}
+
+/**
+ * Changes the account's username, opened from the account page's CHANGE
+ * (the web's `UsernameDialog`). The server checks every rule; a name it
+ * refuses stays in the field with the reason under it until the next SAVE,
+ * and a saved one calls `onSaved`, which shows it on the page and in the
+ * menu, then closes.
+ */
+export function UsernameDialog({
+  username,
+  onSaved,
+  onClose,
+}: {
+  username: string;
+  onSaved: () => Promise<void>;
+  onClose: () => void;
+}) {
+  const t = useTranslations();
+  const [typed, setTyped] = useState(username);
+  const [saving, setSaving] = useState(false);
+  const [failure, setFailure] = useState<UsernameFailure | null>(null);
+
+  const save = async () => {
+    setSaving(true);
+
+    const result = await changeUsername(typed);
+
+    if (result) {
+      setFailure(result);
+      setSaving(false);
+    } else {
+      await onSaved();
+    }
+  };
+
+  return (
+    <PixelDialog title={t("account.username.title")} onClose={onClose}>
+      <View style={styles.body}>
+        <TextInput
+          accessibilityLabel={t("account.username.label")}
+          value={typed}
+          onChangeText={setTyped}
+          maxLength={USERNAME.max}
+          autoFocus
+          selectTextOnFocus
+          autoCapitalize="none"
+          autoCorrect={false}
+          autoComplete="off"
+          spellCheck={false}
+          returnKeyType="done"
+          onSubmitEditing={() => void save()}
+          style={styles.input}
+        />
+        {failure && (
+          <Text accessibilityRole="alert" style={styles.problem}>
+            {t(`account.username.problems.${failure}`)}
+          </Text>
+        )}
+        <View style={accountStyles.actions}>
+          <PixelButton
+            variant="quiet"
+            label={t("account.username.cancel")}
+            disabled={saving}
+            onPress={onClose}
+            style={accountStyles.outlined}
+            labelStyle={accountStyles.outlinedLabel}
+          />
+          <PixelButton
+            label={
+              saving ? t("account.username.saving") : t("account.username.save")
+            }
+            disabled={saving}
+            onPress={() => void save()}
+            labelStyle={styles.saveLabel}
+          />
+        </View>
+      </View>
+    </PixelDialog>
+  );
+}
+
+const styles = StyleSheet.create({
+  body: { gap: 14, padding: 16 },
+  input: {
+    height: 54,
+    paddingHorizontal: 16,
+    fontFamily: fonts.pixelBold,
+    fontSize: 22,
+    color: colors.ink,
+    backgroundColor: colors.white,
+    borderWidth: BORDER,
+    borderColor: colors.ink,
+  },
+  problem: { fontFamily: fonts.words, fontSize: 15, color: colors.rivalInk },
+  saveLabel: { fontSize: 16 },
+});
