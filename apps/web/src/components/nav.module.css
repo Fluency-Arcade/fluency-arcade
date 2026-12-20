@@ -823,12 +823,7 @@
     top: 16px;
   }
 
-  /* Two lines on a phone, the room the longest player language's heading
-     takes, so the shell's and every language's heading fill the same. */
   .languageTitle {
-    display: grid;
-    align-content: center;
-    min-height: 2lh;
     font-size: 22px;
   }
 
@@ -975,4 +970,15 @@
    (#485). */
 .shellText * {
   -webkit-text-fill-color: transparent;
+}
+
+/* The language step's heading on a narrow phone, where the English one wraps
+   (below 362px) and the shell, which can't know the player language, holds
+   its two lines for every language; from 375px every heading takes one. */
+@media (width < 375px) {
+  .languageTitle {
+    display: grid;
+    align-content: center;
+    min-height: 2lh;
+  }
 }
