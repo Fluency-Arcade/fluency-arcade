@@ -1740,5 +1740,574 @@
     ]
    }
   ]
+ },
+ {
+  "id": "hotel",
+  "name": "At the hotel",
+  "target": "W hotelu",
+  "icon": "bowl",
+  "lines": [
+   {
+    "speaker": "staff",
+    "target": "Dobry wieczór. Na ile nocy?",
+    "base": "Good evening. For how many nights?",
+    "items": [
+     {
+      "id": "noc.night",
+      "form": "nocy"
+     }
+    ],
+    "breakdown": [
+     {
+      "text": "Dobry wieczór",
+      "base": "good evening"
+     },
+     {
+      "text": "Na ile",
+      "base": "for how many"
+     },
+     {
+      "text": "nocy",
+      "base": "nights",
+      "grammar": "grammar.genitive-plural",
+      "note": "ile “how many” takes the genitive plural: noc → nocy"
+     }
+    ]
+   },
+   {
+    "speaker": "you",
+    "target": "Na dwie noce, poproszę.",
+    "base": "For two nights, please.",
+    "accepted": [
+     "Poproszę na dwie noce."
+    ],
+    "items": [
+     {
+      "id": "noc.night",
+      "form": "noce"
+     }
+    ],
+    "breakdown": [
+     {
+      "text": "Na",
+      "base": "for"
+     },
+     {
+      "text": "dwie noce",
+      "base": "two nights",
+      "grammar": "grammar.nominative-plural",
+      "note": "After 2, 3 and 4 the noun is plural: noc → noce"
+     },
+     {
+      "text": "poproszę",
+      "base": "I’ll have, please",
+      "note": "Literally “I will ask”: the usual way to ask politely"
+     }
+    ]
+   },
+   {
+    "speaker": "staff",
+    "target": "Proszę bardzo. Oto klucz do pokoju.",
+    "base": "Here you are. Here is the key to the room.",
+    "items": [
+     {
+      "id": "klucz.key",
+      "form": "klucz"
+     },
+     {
+      "id": "pokój.room",
+      "form": "pokoju"
+     }
+    ],
+    "breakdown": [
+     {
+      "text": "Proszę bardzo",
+      "base": "here you are"
+     },
+     {
+      "text": "Oto",
+      "base": "here is"
+     },
+     {
+      "text": "klucz",
+      "base": "key"
+     },
+     {
+      "text": "do pokoju",
+      "base": "to the room",
+      "note": "do takes the genitive: pokój → pokoju"
+     }
+    ]
+   },
+   {
+    "speaker": "you",
+    "target": "Dziękuję. O której godzinie jest śniadanie?",
+    "base": "Thank you. What time is breakfast?",
+    "accepted": [
+     "Dziękuję. O której jest śniadanie?"
+    ],
+    "items": [
+     {
+      "id": "godzina.hour",
+      "form": "godzinie"
+     },
+     {
+      "id": "śniadanie.breakfast",
+      "form": "śniadanie"
+     }
+    ],
+    "breakdown": [
+     {
+      "text": "Dziękuję",
+      "base": "thank you"
+     },
+     {
+      "text": "O której godzinie",
+      "base": "at what time",
+      "note": "Literally “at which hour”"
+     },
+     {
+      "text": "jest",
+      "base": "is",
+      "grammar": "grammar.byc"
+     },
+     {
+      "text": "śniadanie",
+      "base": "breakfast"
+     }
+    ]
+   },
+   {
+    "speaker": "staff",
+    "target": "Śniadanie jest od siódmej do dziesiątej.",
+    "base": "Breakfast is from seven to ten.",
+    "items": [
+     {
+      "id": "śniadanie.breakfast",
+      "form": "Śniadanie"
+     }
+    ],
+    "breakdown": [
+     {
+      "text": "Śniadanie",
+      "base": "breakfast"
+     },
+     {
+      "text": "jest",
+      "base": "is",
+      "grammar": "grammar.byc"
+     },
+     {
+      "text": "od siódmej",
+      "base": "from seven",
+      "note": "Hours use ordinal numbers: siódma “seventh” means seven o’clock"
+     },
+     {
+      "text": "do dziesiątej",
+      "base": "to ten",
+      "note": "do takes the genitive: dziesiąta → dziesiątej"
+     }
+    ]
+   },
+   {
+    "speaker": "you",
+    "target": "Gdzie jest restauracja?",
+    "base": "Where is the restaurant?",
+    "items": [
+     {
+      "id": "restauracja.restaurant",
+      "form": "restauracja"
+     },
+     {
+      "id": "gdzie.where",
+      "form": "Gdzie"
+     }
+    ],
+    "breakdown": [
+     {
+      "text": "Gdzie",
+      "base": "where"
+     },
+     {
+      "text": "jest",
+      "base": "is",
+      "grammar": "grammar.byc"
+     },
+     {
+      "text": "restauracja",
+      "base": "the restaurant",
+      "note": "Polish has no “the”"
+     }
+    ]
+   },
+   {
+    "speaker": "staff",
+    "target": "Restauracja jest tutaj, po lewej.",
+    "base": "The restaurant is here, on the left.",
+    "items": [
+     {
+      "id": "restauracja.restaurant",
+      "form": "Restauracja"
+     },
+     {
+      "id": "tutaj.here",
+      "form": "tutaj"
+     },
+     {
+      "id": "lewy.left",
+      "form": "lewej"
+     }
+    ],
+    "breakdown": [
+     {
+      "text": "Restauracja",
+      "base": "restaurant"
+     },
+     {
+      "text": "jest",
+      "base": "is",
+      "grammar": "grammar.byc"
+     },
+     {
+      "text": "tutaj",
+      "base": "here"
+     },
+     {
+      "text": "po lewej",
+      "base": "on the left",
+      "grammar": "grammar.locative",
+      "note": "po + the locative: lewa → lewej"
+     }
+    ]
+   },
+   {
+    "speaker": "you",
+    "target": "Dobrze. Idę teraz na śniadanie.",
+    "base": "Okay. I’m going to breakfast now.",
+    "items": [
+     {
+      "id": "iść.to-go",
+      "form": "Idę"
+     },
+     {
+      "id": "teraz.now",
+      "form": "teraz"
+     },
+     {
+      "id": "śniadanie.breakfast",
+      "form": "śniadanie"
+     }
+    ],
+    "breakdown": [
+     {
+      "text": "Dobrze",
+      "base": "okay"
+     },
+     {
+      "text": "Idę",
+      "base": "I’m going",
+      "note": "iść “to go (on foot)”, I form"
+     },
+     {
+      "text": "teraz",
+      "base": "now"
+     },
+     {
+      "text": "na śniadanie",
+      "base": "to breakfast",
+      "note": "na + the accusative: śniadanie"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "directions",
+  "name": "Asking the way",
+  "target": "Pytanie o drogę",
+  "icon": "bus",
+  "lines": [
+   {
+    "speaker": "staff",
+    "target": "Dzień dobry. W czym mogę pomóc?",
+    "base": "Hello. How can I help?",
+    "items": [],
+    "breakdown": [
+     {
+      "text": "Dzień dobry",
+      "base": "hello"
+     },
+     {
+      "text": "W czym",
+      "base": "in what",
+      "note": "W czym mogę pomóc is a set phrase for “how can I help?”"
+     },
+     {
+      "text": "mogę pomóc",
+      "base": "can I help",
+      "note": "móc “can” + pomóc “to help”"
+     }
+    ]
+   },
+   {
+    "speaker": "you",
+    "target": "Przepraszam, gdzie jest przystanek?",
+    "base": "Excuse me, where is the bus stop?",
+    "items": [
+     {
+      "id": "przepraszam.sorry",
+      "form": "Przepraszam"
+     },
+     {
+      "id": "gdzie.where",
+      "form": "gdzie"
+     },
+     {
+      "id": "przystanek.stop-bus-or-tram",
+      "form": "przystanek"
+     }
+    ],
+    "breakdown": [
+     {
+      "text": "Przepraszam",
+      "base": "excuse me"
+     },
+     {
+      "text": "gdzie",
+      "base": "where"
+     },
+     {
+      "text": "jest",
+      "base": "is",
+      "grammar": "grammar.byc"
+     },
+     {
+      "text": "przystanek",
+      "base": "the bus stop"
+     }
+    ]
+   },
+   {
+    "speaker": "staff",
+    "target": "Proszę iść prosto, a potem w lewo.",
+    "base": "Please go straight on, and then left.",
+    "items": [
+     {
+      "id": "iść.to-go",
+      "form": "iść"
+     },
+     {
+      "id": "prosto.straight",
+      "form": "prosto"
+     },
+     {
+      "id": "lewy.left",
+      "form": "lewo"
+     }
+    ],
+    "breakdown": [
+     {
+      "text": "Proszę iść",
+      "base": "please go",
+      "note": "Proszę + a verb is a polite instruction"
+     },
+     {
+      "text": "prosto",
+      "base": "straight on"
+     },
+     {
+      "text": "a potem",
+      "base": "and then"
+     },
+     {
+      "text": "w lewo",
+      "base": "to the left"
+     }
+    ]
+   },
+   {
+    "speaker": "you",
+    "target": "Czy to jest daleko stąd?",
+    "base": "Is it far from here?",
+    "accepted": [
+     "Czy to daleko stąd?"
+    ],
+    "items": [
+     {
+      "id": "daleko.far",
+      "form": "daleko"
+     }
+    ],
+    "breakdown": [
+     {
+      "text": "Czy",
+      "base": "(starts a yes/no question)"
+     },
+     {
+      "text": "to jest",
+      "base": "is it",
+      "grammar": "grammar.byc"
+     },
+     {
+      "text": "daleko",
+      "base": "far"
+     },
+     {
+      "text": "stąd",
+      "base": "from here"
+     }
+    ]
+   },
+   {
+    "speaker": "staff",
+    "target": "Nie, jest blisko. To pięć minut pieszo.",
+    "base": "No, it’s near. It’s five minutes on foot.",
+    "items": [
+     {
+      "id": "blisko.close",
+      "form": "blisko"
+     },
+     {
+      "id": "pięć.five",
+      "form": "pięć"
+     },
+     {
+      "id": "minuta.minute",
+      "form": "minut"
+     }
+    ],
+    "breakdown": [
+     {
+      "text": "Nie",
+      "base": "no"
+     },
+     {
+      "text": "jest blisko",
+      "base": "it is near",
+      "grammar": "grammar.byc"
+     },
+     {
+      "text": "pięć minut",
+      "base": "five minutes",
+      "grammar": "grammar.genitive-plural",
+      "note": "After 5 and up the noun is genitive plural: minuta → minut"
+     },
+     {
+      "text": "pieszo",
+      "base": "on foot"
+     }
+    ]
+   },
+   {
+    "speaker": "you",
+    "target": "Dziękuję. Czy jest tu bank?",
+    "base": "Thank you. Is there a bank here?",
+    "items": [
+     {
+      "id": "dziękuję.thank-you",
+      "form": "Dziękuję"
+     },
+     {
+      "id": "bank.bank",
+      "form": "bank"
+     }
+    ],
+    "breakdown": [
+     {
+      "text": "Dziękuję",
+      "base": "thank you"
+     },
+     {
+      "text": "Czy jest tu",
+      "base": "is there here",
+      "note": "Czy opens a yes/no question"
+     },
+     {
+      "text": "bank",
+      "base": "a bank",
+      "note": "Polish has no “a” or “the”"
+     }
+    ]
+   },
+   {
+    "speaker": "staff",
+    "target": "Tak, bank jest na rogu, po prawej.",
+    "base": "Yes, the bank is on the corner, on the right.",
+    "items": [
+     {
+      "id": "bank.bank",
+      "form": "bank"
+     },
+     {
+      "id": "róg.corner",
+      "form": "rogu"
+     },
+     {
+      "id": "prawy.right-side",
+      "form": "prawej"
+     }
+    ],
+    "breakdown": [
+     {
+      "text": "Tak",
+      "base": "yes"
+     },
+     {
+      "text": "bank jest",
+      "base": "the bank is",
+      "grammar": "grammar.byc"
+     },
+     {
+      "text": "na rogu",
+      "base": "on the corner",
+      "grammar": "grammar.locative",
+      "note": "na + the locative: róg → rogu"
+     },
+     {
+      "text": "po prawej",
+      "base": "on the right",
+      "grammar": "grammar.locative"
+     }
+    ]
+   },
+   {
+    "speaker": "you",
+    "target": "Świetnie. Idę tam teraz. Dziękuję bardzo!",
+    "base": "Great. I’m going there now. Thank you very much!",
+    "items": [
+     {
+      "id": "iść.to-go",
+      "form": "Idę"
+     },
+     {
+      "id": "tam.there",
+      "form": "tam"
+     }
+    ],
+    "breakdown": [
+     {
+      "text": "Świetnie",
+      "base": "great"
+     },
+     {
+      "text": "Idę",
+      "base": "I’m going",
+      "note": "iść “to go (on foot)”, I form"
+     },
+     {
+      "text": "tam",
+      "base": "there"
+     },
+     {
+      "text": "teraz",
+      "base": "now"
+     },
+     {
+      "text": "Dziękuję bardzo",
+      "base": "thank you very much"
+     }
+    ]
+   }
+  ]
  }
 ]

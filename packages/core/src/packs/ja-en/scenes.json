@@ -1128,5 +1128,479 @@
         ]
       }
     ]
+  },
+  {
+    "id": "hotel",
+    "name": "At the hotel",
+    "target": "ホテルで",
+    "icon": "bowl",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "いらっしゃいませ。何泊ですか？",
+        "base": "Welcome. How many nights?",
+        "tiles": ["いらっしゃいませ。", "何", "泊", "ですか？"],
+        "items": [
+          { "id": "いらっしゃいませ.welcome-shop", "form": "いらっしゃいませ" }
+        ],
+        "breakdown": [
+          { "text": "いらっしゃいませ", "base": "welcome" },
+          { "text": "何", "base": "how many" },
+          {
+            "text": "泊",
+            "base": "nights",
+            "note": "泊 counts nights spent away from home"
+          },
+          { "text": "ですか", "base": "is it?", "grammar": "grammar.desu" }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "二泊お願いします。",
+        "base": "Two nights, please.",
+        "accepted": [
+          "二泊でお願いします。",
+          "にはくおねがいします。",
+          "にはくでおねがいします。"
+        ],
+        "tiles": ["二", "泊", "お願いします。"],
+        "items": [
+          { "id": "二.two-number", "form": "二" },
+          { "id": "お願いします.please", "form": "お願いします" }
+        ],
+        "breakdown": [
+          { "text": "二", "base": "two" },
+          { "text": "泊", "base": "nights", "note": "泊 counts nights" },
+          {
+            "text": "お願いします",
+            "base": "please",
+            "note": "The polite way to ask for something"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "かしこまりました。これが部屋の鍵です。",
+        "base": "Certainly. This is your room key.",
+        "tiles": [
+          "かしこまりました。",
+          "これ",
+          "が",
+          "部屋",
+          "の",
+          "鍵",
+          "です。"
+        ],
+        "items": [
+          { "id": "これ.this-thing-near-me", "form": "これ" },
+          { "id": "部屋.room", "form": "部屋" },
+          { "id": "鍵.key", "form": "鍵" }
+        ],
+        "breakdown": [
+          {
+            "text": "かしこまりました",
+            "base": "certainly",
+            "note": "A very polite way to say “understood”"
+          },
+          { "text": "これ", "base": "this" },
+          { "text": "が", "base": "(subject)", "grammar": "grammar.wa-ga" },
+          { "text": "部屋", "base": "room" },
+          { "text": "の", "base": "’s", "grammar": "grammar.no" },
+          { "text": "鍵", "base": "key" },
+          { "text": "です", "base": "is", "grammar": "grammar.desu" }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "ありがとうございます。朝ご飯は何時ですか？",
+        "base": "Thank you. What time is breakfast?",
+        "accepted": [
+          "ありがとう。朝ご飯は何時ですか？",
+          "ありがとうございます。あさごはんはなんじですか？",
+          "ありがとう。あさごはんはなんじですか？"
+        ],
+        "tiles": ["ありがとうございます。", "朝ご飯", "は", "何時", "ですか？"],
+        "items": [
+          { "id": "ありがとう.thank-you", "form": "ありがとう" },
+          { "id": "朝ご飯.breakfast", "form": "朝ご飯" }
+        ],
+        "breakdown": [
+          {
+            "text": "ありがとうございます",
+            "base": "thank you",
+            "note": "The polite form of ありがとう"
+          },
+          { "text": "朝ご飯", "base": "breakfast" },
+          { "text": "は", "base": "(topic)", "grammar": "grammar.wa-ga" },
+          {
+            "text": "何時",
+            "base": "what time",
+            "note": "何 “what” + 時 “o’clock”"
+          },
+          { "text": "ですか", "base": "is it?", "grammar": "grammar.desu" }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "朝ご飯は七時から十時までです。",
+        "base": "Breakfast is from seven to ten o’clock.",
+        "tiles": [
+          "朝ご飯",
+          "は",
+          "七",
+          "時",
+          "から",
+          "十",
+          "時",
+          "まで",
+          "です。"
+        ],
+        "items": [
+          { "id": "朝ご飯.breakfast", "form": "朝ご飯" },
+          { "id": "七.seven", "form": "七" },
+          { "id": "十.ten", "form": "十" }
+        ],
+        "breakdown": [
+          { "text": "朝ご飯", "base": "breakfast" },
+          { "text": "は", "base": "(topic)", "grammar": "grammar.wa-ga" },
+          { "text": "七時", "base": "seven o’clock" },
+          { "text": "から", "base": "from" },
+          { "text": "十時", "base": "ten o’clock" },
+          {
+            "text": "まで",
+            "base": "until",
+            "note": "から … まで is “from … until …”"
+          },
+          { "text": "です", "base": "is", "grammar": "grammar.desu" }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "レストランはどこですか？",
+        "base": "Where is the restaurant?",
+        "accepted": ["レストランはどこにありますか？"],
+        "tiles": ["レストラン", "は", "どこ", "ですか？"],
+        "items": [
+          { "id": "レストラン.restaurant", "form": "レストラン" },
+          { "id": "どこ.where", "form": "どこ" }
+        ],
+        "breakdown": [
+          { "text": "レストラン", "base": "restaurant" },
+          { "text": "は", "base": "(topic)", "grammar": "grammar.wa-ga" },
+          { "text": "どこ", "base": "where" },
+          { "text": "ですか", "base": "is it?", "grammar": "grammar.desu" }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "レストランはあそこです。右にありますよ。",
+        "base": "The restaurant is over there. It’s on the right.",
+        "tiles": [
+          "レストラン",
+          "は",
+          "あそこ",
+          "です。",
+          "右",
+          "に",
+          "あり",
+          "ます",
+          "よ。"
+        ],
+        "items": [
+          { "id": "レストラン.restaurant", "form": "レストラン" },
+          { "id": "あそこ.over-there", "form": "あそこ" },
+          { "id": "右.right-direction", "form": "右" },
+          { "id": "ある.to-be-things", "form": "あり" }
+        ],
+        "breakdown": [
+          { "text": "レストラン", "base": "restaurant" },
+          { "text": "は", "base": "(topic)", "grammar": "grammar.wa-ga" },
+          { "text": "あそこ", "base": "over there" },
+          { "text": "です", "base": "is", "grammar": "grammar.desu" },
+          { "text": "右", "base": "right" },
+          {
+            "text": "に",
+            "base": "at",
+            "grammar": "grammar.ni",
+            "note": "に marks where something is"
+          },
+          {
+            "text": "あります",
+            "base": "there is",
+            "grammar": "grammar.masu",
+            "note": "ある “to be (things)”, polite"
+          },
+          {
+            "text": "よ",
+            "base": "you know",
+            "note": "よ tells the listener something new"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "分かりました。今から朝ご飯を食べます。",
+        "base": "Understood. I’ll have breakfast now.",
+        "accepted": ["わかりました。いまからあさごはんをたべます。"],
+        "tiles": [
+          "分かりました。",
+          "今",
+          "から",
+          "朝ご飯",
+          "を",
+          "食べ",
+          "ます。"
+        ],
+        "items": [
+          { "id": "今.now", "form": "今" },
+          { "id": "朝ご飯.breakfast", "form": "朝ご飯" },
+          { "id": "食べる.to-eat", "form": "食べ" }
+        ],
+        "breakdown": [
+          {
+            "text": "分かりました",
+            "base": "understood",
+            "note": "The polite past of 分かる “to understand”"
+          },
+          { "text": "今", "base": "now" },
+          {
+            "text": "から",
+            "base": "from",
+            "note": "今から is “starting now”"
+          },
+          { "text": "朝ご飯", "base": "breakfast" },
+          { "text": "を", "base": "(object)", "grammar": "grammar.wo" },
+          { "text": "食べます", "base": "eat", "grammar": "grammar.masu" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "directions",
+    "name": "Asking the way",
+    "target": "道を聞く",
+    "icon": "bus",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "こんにちは。何かお困りですか？",
+        "base": "Hello. Do you need any help?",
+        "tiles": ["こんにちは。", "何", "か", "お困り", "ですか？"],
+        "items": [],
+        "breakdown": [
+          { "text": "こんにちは", "base": "hello" },
+          { "text": "何か", "base": "something" },
+          {
+            "text": "お困り",
+            "base": "in trouble",
+            "note": "お困り is “being in trouble”; staff say 何かお困りですか to offer help"
+          },
+          { "text": "ですか", "base": "is it?", "grammar": "grammar.desu" }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "すみません。駅はどこですか？",
+        "base": "Excuse me. Where is the station?",
+        "accepted": ["すみません。えきはどこですか？"],
+        "tiles": ["すみません。", "駅", "は", "どこ", "ですか？"],
+        "items": [
+          { "id": "すみません.excuse-me", "form": "すみません" },
+          { "id": "駅.station-train", "form": "駅" },
+          { "id": "どこ.where", "form": "どこ" }
+        ],
+        "breakdown": [
+          { "text": "すみません", "base": "excuse me" },
+          { "text": "駅", "base": "station" },
+          { "text": "は", "base": "(topic)", "grammar": "grammar.wa-ga" },
+          { "text": "どこ", "base": "where" },
+          { "text": "ですか", "base": "is it?", "grammar": "grammar.desu" }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "まっすぐ行って、左に曲がってください。",
+        "base": "Go straight, then turn left.",
+        "tiles": [
+          "まっすぐ",
+          "行っ",
+          "て、",
+          "左",
+          "に",
+          "曲がっ",
+          "て",
+          "ください。"
+        ],
+        "items": [
+          { "id": "まっすぐ.straight-ahead", "form": "まっすぐ" },
+          { "id": "行く.to-go", "form": "行っ" },
+          { "id": "左.left-direction", "form": "左" },
+          { "id": "曲がる.to-turn-a-corner", "form": "曲がっ" }
+        ],
+        "breakdown": [
+          { "text": "まっすぐ", "base": "straight" },
+          {
+            "text": "行って",
+            "base": "go, and",
+            "grammar": "grammar.te-form",
+            "note": "行く “to go” in the て-form"
+          },
+          { "text": "左", "base": "left" },
+          { "text": "に", "base": "to", "grammar": "grammar.ni" },
+          { "text": "曲がって", "base": "turn", "grammar": "grammar.te-form" },
+          {
+            "text": "ください",
+            "base": "please",
+            "note": "て-form + ください asks politely"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "ここから遠いですか？",
+        "base": "Is it far from here?",
+        "accepted": [
+          "ここから遠いですか。",
+          "ここからとおいですか？",
+          "ここからとおいですか。"
+        ],
+        "tiles": ["ここ", "から", "遠い", "ですか？"],
+        "items": [
+          { "id": "ここ.here", "form": "ここ" },
+          { "id": "遠い.far", "form": "遠い" }
+        ],
+        "breakdown": [
+          { "text": "ここ", "base": "here" },
+          { "text": "から", "base": "from" },
+          { "text": "遠い", "base": "far", "grammar": "grammar.adjectives" },
+          { "text": "ですか", "base": "is it?", "grammar": "grammar.desu" }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "いいえ、近いです。歩いて五分です。",
+        "base": "No, it’s near. It’s five minutes on foot.",
+        "tiles": [
+          "いいえ、",
+          "近い",
+          "です。",
+          "歩い",
+          "て",
+          "五",
+          "分",
+          "です。"
+        ],
+        "items": [
+          { "id": "近い.near", "form": "近い" },
+          { "id": "歩く.to-walk", "form": "歩い" },
+          { "id": "五.five", "form": "五" },
+          { "id": "分.minute", "form": "分" }
+        ],
+        "breakdown": [
+          { "text": "いいえ", "base": "no" },
+          { "text": "近い", "base": "near", "grammar": "grammar.adjectives" },
+          { "text": "です", "base": "is", "grammar": "grammar.desu" },
+          {
+            "text": "歩いて",
+            "base": "on foot",
+            "grammar": "grammar.te-form",
+            "note": "歩く “to walk” in the て-form; 歩いて is “by walking”"
+          },
+          { "text": "五分", "base": "five minutes" },
+          { "text": "です", "base": "is", "grammar": "grammar.desu" }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "ありがとうございます。銀行は近くにありますか？",
+        "base": "Thank you. Is there a bank nearby?",
+        "accepted": [
+          "ありがとう。銀行は近くにありますか？",
+          "ありがとうございます。ぎんこうはちかくにありますか？",
+          "ありがとう。ぎんこうはちかくにありますか？"
+        ],
+        "tiles": [
+          "ありがとうございます。",
+          "銀行",
+          "は",
+          "近く",
+          "に",
+          "あり",
+          "ます",
+          "か？"
+        ],
+        "items": [
+          { "id": "銀行.bank", "form": "銀行" },
+          { "id": "近く.nearby", "form": "近く" },
+          { "id": "ある.to-be-things", "form": "あり" }
+        ],
+        "breakdown": [
+          { "text": "ありがとうございます", "base": "thank you" },
+          { "text": "銀行", "base": "bank" },
+          { "text": "は", "base": "(topic)", "grammar": "grammar.wa-ga" },
+          { "text": "近く", "base": "nearby" },
+          {
+            "text": "に",
+            "base": "in",
+            "grammar": "grammar.ni",
+            "note": "に marks where something is"
+          },
+          {
+            "text": "ありますか",
+            "base": "is there?",
+            "grammar": "grammar.masu",
+            "note": "ある “to be (things)”, polite"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "はい、銀行は駅の右にあります。",
+        "base": "Yes, the bank is to the right of the station.",
+        "tiles": [
+          "はい、",
+          "銀行",
+          "は",
+          "駅",
+          "の",
+          "右",
+          "に",
+          "あり",
+          "ます。"
+        ],
+        "items": [
+          { "id": "銀行.bank", "form": "銀行" },
+          { "id": "駅.station-train", "form": "駅" },
+          { "id": "右.right-direction", "form": "右" },
+          { "id": "ある.to-be-things", "form": "あり" }
+        ],
+        "breakdown": [
+          { "text": "はい", "base": "yes" },
+          { "text": "銀行", "base": "bank" },
+          { "text": "は", "base": "(topic)", "grammar": "grammar.wa-ga" },
+          { "text": "駅", "base": "station" },
+          { "text": "の", "base": "of", "grammar": "grammar.no" },
+          { "text": "右", "base": "right" },
+          { "text": "に", "base": "at", "grammar": "grammar.ni" },
+          { "text": "あります", "base": "there is", "grammar": "grammar.masu" }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "分かりました。歩いて行きます。",
+        "base": "Understood. I’ll walk there.",
+        "accepted": ["わかりました。あるいていきます。"],
+        "tiles": ["分かりました。", "歩い", "て", "行き", "ます。"],
+        "items": [
+          { "id": "歩く.to-walk", "form": "歩い" },
+          { "id": "行く.to-go", "form": "行き" }
+        ],
+        "breakdown": [
+          { "text": "分かりました", "base": "understood" },
+          { "text": "歩いて", "base": "on foot", "grammar": "grammar.te-form" },
+          { "text": "行きます", "base": "I’ll go", "grammar": "grammar.masu" }
+        ]
+      }
+    ]
   }
 ]

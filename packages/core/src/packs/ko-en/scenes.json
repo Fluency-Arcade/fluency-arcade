@@ -104,7 +104,7 @@
           {
             "text": "우유하고",
             "base": "milk and",
-                        "note": "하고 is the everyday spoken “and” between nouns"
+            "note": "하고 is the everyday spoken “and” between nouns"
           },
           { "text": "설탕", "base": "sugar" },
           {
@@ -948,7 +948,7 @@
           {
             "text": "하나하고",
             "base": "one, and",
-                        "note": "하고 is the everyday spoken “and” between nouns"
+            "note": "하고 is the everyday spoken “and” between nouns"
           },
           {
             "text": "김치찌개",
@@ -1067,6 +1067,411 @@
             "base": "the bill, please",
             "note": "계산 “calculation” + 하다 “do” + -어 주세요, please do it for me"
           }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hotel",
+    "name": "At the hotel",
+    "target": "호텔에서",
+    "icon": "bowl",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "어서 오세요. 예약하셨어요?",
+        "base": "Welcome. Did you make a reservation?",
+        "items": [{ "id": "예약하다.book", "form": "예약하" }],
+        "breakdown": [
+          { "text": "어서 오세요", "base": "welcome" },
+          {
+            "text": "예약하셨어요",
+            "base": "did you book?",
+            "grammar": "grammar.past-polite",
+            "note": "예약하다 “to book” + -시- for respect + the past"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "네, 방을 예약했어요.",
+        "base": "Yes, I booked a room.",
+        "accepted": ["네, 방 예약했어요."],
+        "items": [
+          { "id": "방.room", "form": "방" },
+          { "id": "예약하다.book", "form": "예약했" }
+        ],
+        "breakdown": [
+          { "text": "네", "base": "yes" },
+          { "text": "방", "base": "room" },
+          {
+            "text": "을",
+            "base": "(object)",
+            "grammar": "grammar.object-particle"
+          },
+          {
+            "text": "예약했어요",
+            "base": "booked",
+            "grammar": "grammar.past-polite",
+            "note": "예약하다 “to book” in the past"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "네, 여기 방 열쇠 있어요.",
+        "base": "Yes, here is the room key.",
+        "items": [
+          { "id": "여기.here", "form": "여기" },
+          { "id": "방.room", "form": "방" },
+          { "id": "열쇠.key", "form": "열쇠" },
+          { "id": "있다.be-there", "form": "있어요" }
+        ],
+        "breakdown": [
+          { "text": "네", "base": "yes" },
+          { "text": "여기", "base": "here" },
+          { "text": "방 열쇠", "base": "room key" },
+          {
+            "text": "있어요",
+            "base": "there is",
+            "grammar": "grammar.present-polite",
+            "note": "있다 “to be (there)”; 여기 있어요 is “here you are”"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "감사합니다. 아침 식사는 몇 시예요?",
+        "base": "Thank you. What time is breakfast?",
+        "items": [
+          { "id": "식사.meal", "form": "식사" },
+          { "id": "몇.how-many", "form": "몇" }
+        ],
+        "breakdown": [
+          { "text": "감사합니다", "base": "thank you" },
+          {
+            "text": "아침 식사",
+            "base": "breakfast",
+            "note": "아침 “morning” + 식사 “meal”"
+          },
+          {
+            "text": "는",
+            "base": "(topic)",
+            "grammar": "grammar.topic-particle"
+          },
+          {
+            "text": "몇 시",
+            "base": "what time",
+            "note": "몇 “how many” + 시 “o’clock”"
+          },
+          { "text": "예요", "base": "is it?", "grammar": "grammar.copula" }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "아침 식사는 일곱 시부터 열 시까지예요.",
+        "base": "Breakfast is from seven to ten o’clock.",
+        "items": [{ "id": "식사.meal", "form": "식사" }],
+        "breakdown": [
+          { "text": "아침 식사", "base": "breakfast" },
+          {
+            "text": "는",
+            "base": "(topic)",
+            "grammar": "grammar.topic-particle"
+          },
+          {
+            "text": "일곱 시",
+            "base": "seven o’clock",
+            "note": "Hours use the native numbers: 일곱 “seven”"
+          },
+          { "text": "부터", "base": "from" },
+          {
+            "text": "열 시",
+            "base": "ten o’clock",
+            "note": "열 is the native number “ten”"
+          },
+          {
+            "text": "까지예요",
+            "base": "is until",
+            "grammar": "grammar.copula",
+            "note": "까지 “until” + 예요 “is”"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "식당은 어디예요?",
+        "base": "Where is the restaurant?",
+        "accepted": ["식당이 어디예요?"],
+        "items": [
+          { "id": "식당.restaurant", "form": "식당" },
+          { "id": "어디.where", "form": "어디" }
+        ],
+        "breakdown": [
+          { "text": "식당", "base": "restaurant" },
+          {
+            "text": "은",
+            "base": "(topic)",
+            "grammar": "grammar.topic-particle"
+          },
+          { "text": "어디", "base": "where" },
+          { "text": "예요", "base": "is it?", "grammar": "grammar.copula" }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "식당은 여기 왼쪽에 있어요.",
+        "base": "The restaurant is here, on the left.",
+        "items": [
+          { "id": "식당.restaurant", "form": "식당" },
+          { "id": "여기.here", "form": "여기" },
+          { "id": "왼쪽.left", "form": "왼쪽" },
+          { "id": "있다.be-there", "form": "있어요" }
+        ],
+        "breakdown": [
+          { "text": "식당", "base": "restaurant" },
+          {
+            "text": "은",
+            "base": "(topic)",
+            "grammar": "grammar.topic-particle"
+          },
+          { "text": "여기", "base": "here" },
+          { "text": "왼쪽", "base": "left" },
+          { "text": "에", "base": "at", "grammar": "grammar.place-particle" },
+          {
+            "text": "있어요",
+            "base": "is",
+            "grammar": "grammar.present-polite",
+            "note": "있다 “to be (there)”"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "알겠어요. 지금 식당에 갈게요.",
+        "base": "Got it. I’ll go to the restaurant now.",
+        "items": [
+          { "id": "지금.now", "form": "지금" },
+          { "id": "식당.restaurant", "form": "식당" },
+          { "id": "가다.go", "form": "갈" }
+        ],
+        "breakdown": [
+          {
+            "text": "알겠어요",
+            "base": "got it",
+            "note": "Said when you have understood"
+          },
+          { "text": "지금", "base": "now" },
+          { "text": "식당", "base": "restaurant" },
+          { "text": "에", "base": "to", "grammar": "grammar.place-particle" },
+          {
+            "text": "갈게요",
+            "base": "I’ll go",
+            "note": "가다 “to go” + -ㄹ게요, “I will” for a choice you just made"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "directions",
+    "name": "Asking the way",
+    "target": "길 묻기",
+    "icon": "bus",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "안녕하세요. 뭘 도와 드릴까요?",
+        "base": "Hello. How can I help you?",
+        "items": [],
+        "breakdown": [
+          { "text": "안녕하세요", "base": "hello" },
+          {
+            "text": "뭘",
+            "base": "what",
+            "note": "뭘 is short for 무엇을 “what” (object)"
+          },
+          {
+            "text": "도와 드릴까요",
+            "base": "shall I help?",
+            "note": "The polite way for staff to offer help"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "저기요, 역이 어디예요?",
+        "base": "Excuse me, where is the station?",
+        "accepted": ["저기요, 역은 어디예요?"],
+        "items": [
+          { "id": "역.station", "form": "역" },
+          { "id": "어디.where", "form": "어디" }
+        ],
+        "breakdown": [
+          {
+            "text": "저기요",
+            "base": "excuse me",
+            "note": "Used to get someone’s attention"
+          },
+          { "text": "역", "base": "station" },
+          {
+            "text": "이",
+            "base": "(subject)",
+            "grammar": "grammar.subject-particle"
+          },
+          { "text": "어디", "base": "where" },
+          { "text": "예요", "base": "is it?", "grammar": "grammar.copula" }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "직진하세요. 그리고 왼쪽으로 가세요.",
+        "base": "Go straight. Then go left.",
+        "items": [
+          { "id": "직진하다.go-straight", "form": "직진하" },
+          { "id": "왼쪽.left", "form": "왼쪽" },
+          { "id": "가다.go", "form": "가" }
+        ],
+        "breakdown": [
+          {
+            "text": "직진하세요",
+            "base": "go straight",
+            "note": "직진하다 “to go straight” + -세요, the polite request"
+          },
+          { "text": "그리고", "base": "and then" },
+          { "text": "왼쪽", "base": "left" },
+          {
+            "text": "으로",
+            "base": "toward",
+            "grammar": "grammar.means-particle",
+            "note": "으로 also shows the direction you go in"
+          },
+          {
+            "text": "가세요",
+            "base": "go",
+            "note": "가다 “to go” + -세요, the polite request"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "여기에서 멀어요?",
+        "base": "Is it far from here?",
+        "items": [
+          { "id": "여기.here", "form": "여기" },
+          { "id": "멀다.far", "form": "멀" }
+        ],
+        "breakdown": [
+          {
+            "text": "여기에서",
+            "base": "from here",
+            "note": "에서 marks the place something starts from"
+          },
+          {
+            "text": "멀어요",
+            "base": "is it far?",
+            "grammar": "grammar.present-polite",
+            "note": "멀다 “far”"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "아니요, 가까워요. 걸어서 오 분이에요.",
+        "base": "No, it’s near. It’s five minutes on foot.",
+        "items": [
+          { "id": "가깝다.near", "form": "가까워요" },
+          { "id": "걷다.walk", "form": "걸어서" },
+          { "id": "분.minute", "form": "분" }
+        ],
+        "breakdown": [
+          { "text": "아니요", "base": "no" },
+          {
+            "text": "가까워요",
+            "base": "it’s near",
+            "grammar": "grammar.present-polite",
+            "note": "가깝다 “near” in the polite form"
+          },
+          {
+            "text": "걸어서",
+            "base": "on foot",
+            "note": "걷다 “to walk” + -어서, “by walking”"
+          },
+          {
+            "text": "오 분",
+            "base": "five minutes",
+            "note": "Minutes use the Sino-Korean numbers: 오 “five”"
+          },
+          { "text": "이에요", "base": "is", "grammar": "grammar.copula" }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "감사합니다. 은행도 근처에 있어요?",
+        "base": "Thank you. Is there a bank nearby too?",
+        "items": [
+          { "id": "은행.bank", "form": "은행" },
+          { "id": "근처.nearby", "form": "근처" },
+          { "id": "있다.be-there", "form": "있어요" }
+        ],
+        "breakdown": [
+          { "text": "감사합니다", "base": "thank you" },
+          { "text": "은행", "base": "bank" },
+          { "text": "도", "base": "too", "grammar": "grammar.also-particle" },
+          { "text": "근처", "base": "nearby" },
+          { "text": "에", "base": "in", "grammar": "grammar.place-particle" },
+          {
+            "text": "있어요",
+            "base": "is there?",
+            "grammar": "grammar.present-polite"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "네, 은행은 역 오른쪽에 있어요.",
+        "base": "Yes, the bank is to the right of the station.",
+        "items": [
+          { "id": "은행.bank", "form": "은행" },
+          { "id": "역.station", "form": "역" },
+          { "id": "오른쪽.right", "form": "오른쪽" },
+          { "id": "있다.be-there", "form": "있어요" }
+        ],
+        "breakdown": [
+          { "text": "네", "base": "yes" },
+          { "text": "은행", "base": "bank" },
+          {
+            "text": "은",
+            "base": "(topic)",
+            "grammar": "grammar.topic-particle"
+          },
+          { "text": "역", "base": "station" },
+          { "text": "오른쪽", "base": "right side" },
+          { "text": "에", "base": "at", "grammar": "grammar.place-particle" },
+          {
+            "text": "있어요",
+            "base": "is",
+            "grammar": "grammar.present-polite"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "알겠어요. 걸어서 갈게요. 감사합니다.",
+        "base": "Got it. I’ll go on foot. Thank you.",
+        "items": [
+          { "id": "걷다.walk", "form": "걸어서" },
+          { "id": "가다.go", "form": "갈" }
+        ],
+        "breakdown": [
+          { "text": "알겠어요", "base": "got it" },
+          { "text": "걸어서", "base": "on foot" },
+          {
+            "text": "갈게요",
+            "base": "I’ll go",
+            "note": "가다 “to go” + -ㄹ게요, “I will”"
+          },
+          { "text": "감사합니다", "base": "thank you" }
         ]
       }
     ]
