@@ -1231,14 +1231,10 @@ export const en = {
       inARow: "in a row",
       lastPlayed: "LAST PLAYED",
       byGame: "BY GAME",
-      lastAnswers: "LAST {n, plural, one {ANSWER} other {# ANSWERS}}",
       typical: "TYPICAL",
       /** A BY GAME row's count, and the count of the row that trips the player up. */
       gameCount: "{right} of {total} right",
       gameCountWeak: "{right} of {total} right · trips you up",
-      /** A dot chart's name for screen readers: {answers} lists each answer, oldest first. */
-      chartAria:
-        "Last {n, plural, one {answer} other {# answers}}, oldest first: {answers}",
       /** A right answer's dot, named by its time ("1.7s"). */
       dotRight: "right in {time}",
       /** A dot's details, shown on a long press in the mobile app and read as its name: "21 NOV, Word Strike to Korean: right in 1.7s". */

@@ -5,13 +5,14 @@ import { expect, type Page } from "@playwright/test";
 import { right, seedHistory, WORDS, wrong } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
 import { test } from "./fixtures/signedIn";
-import { t } from "./fixtures/text";
-import { answersChart, wordRow } from "./fixtures/wordbook";
+import { escapeRegExp, t } from "./fixtures/text";
+import { laneChart, wordRow } from "./fixtures/wordbook";
 
 /**
  * An opened Wordbook row's word card, on one word's seeded history in two
- * games: its four facts, and one BY GAME row per game with its count, dot
- * chart and typical speed, Word Strike tripping the player up.
+ * games: its four facts, and one BY GAME row per game with its count, speed
+ * lanes chart over ALL TIME and typical speed, Word Strike tripping the
+ * player up.
  */
 
 const WORD = WORDS[30];
@@ -44,6 +45,22 @@ test.beforeEach(async ({ signedIn }) => {
     },
   ]);
 });
+
+/** A BY GAME chart's name: its game, any first day, its one point and its misses. */
+const chartName = (
+  game: string,
+  time: string,
+  lane: keyof typeof en.wordStats.lanes,
+  missed = 0,
+) => {
+  const point = t("wordStats.point", { time, lane: en.wordStats.lanes[lane] });
+  const misses =
+    missed > 0 ? t("wordStats.chartMissed", { label: "", n: missed }) : "";
+
+  return new RegExp(
+    `^${escapeRegExp(game)}, .*: ${escapeRegExp(point + misses)}$`,
+  );
+};
 
 /** The opened row's BY GAME row for a game: the last list item naming it, inside the word's own row. */
 const gameRow = (page: Page, name: string) =>
@@ -78,8 +95,9 @@ test("an opened word shows its facts and a row per game, the weak one tripping y
   );
   // Typical speed: the middle of three 3.0s and three 2.0s answers.
   await expect(wordStrike).toContainText("2.5s");
+  // Every answer falls in ALL TIME's one week: one point, and its misses.
   await expect(
-    answersChart(page, 10, /right in 3\.0s, .*wrong, .*right in 2\.0s$/),
+    laneChart(page, chartName(WORD_STRIKE, "2.5s", "ok", 4)),
   ).toBeVisible();
 
   const matching = gameRow(page, en.modes["matching-pairs"]);
@@ -88,5 +106,7 @@ test("an opened word shows its facts and a row per game, the weak one tripping y
     t("wordbook.card.gameCount", { right: 3, total: 3 }),
   );
   await expect(matching).toContainText("4.0s");
-  await expect(answersChart(page, 3, /right in 4\.0s/)).toBeVisible();
+  await expect(
+    laneChart(page, chartName(en.modes["matching-pairs"], "4.0s", "slow")),
+  ).toBeVisible();
 });

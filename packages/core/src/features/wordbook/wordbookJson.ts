@@ -12,6 +12,7 @@ import { FOCUS_KINDS, type FocusKind } from "./focusKinds.ts";
 import type { GameRow } from "./gameRows.ts";
 import { byLabel, type ItemLabel } from "./itemLabel.ts";
 import type { ProgressWeek } from "./progressWeeks.ts";
+import type { SpeedGame, SpeedSlot, WordLanes } from "./speedLanes.ts";
 import type { TroubleWord } from "./troubleWords.ts";
 import type {
   AppWordbook,
@@ -257,40 +258,65 @@ function squareFromJson(v: unknown): HistorySquare | null {
   };
 }
 
+/** A BY GAME row's game and direction, its counts and whether it is weak. */
+type GameCounts = Omit<GameRow, "strip">;
+
+const isGameCounts = (v: unknown): v is GameCounts & Record<string, unknown> =>
+  isRecord(v) &&
+  typeof v.minigame === "string" &&
+  isDirection(v.direction) &&
+  isCount(v.right) &&
+  isCount(v.total) &&
+  typeof v.weak === "boolean";
+
+const countsOf = ({ minigame, direction, right, total, weak }: GameCounts) => ({
+  minigame,
+  direction,
+  right,
+  total,
+  weak,
+});
+
 function gameFromJson(v: unknown): GameRow | null {
   const strip = isRecord(v) ? listFromJson(v.strip, squareFromJson) : null;
 
-  if (
-    !isRecord(v) ||
-    !strip ||
-    typeof v.minigame !== "string" ||
-    !isDirection(v.direction) ||
-    !isCount(v.right) ||
-    !isCount(v.total) ||
-    typeof v.weak !== "boolean"
-  ) {
-    return null;
-  }
+  return isGameCounts(v) && strip ? { ...countsOf(v), strip } : null;
+}
 
-  return {
-    minigame: v.minigame,
-    direction: v.direction,
-    right: v.right,
-    total: v.total,
-    weak: v.weak,
-    strip,
-  };
+const isSpeed = (v: unknown): v is number | null => v === null || isCount(v);
+
+const slotOf = (v: unknown): SpeedSlot | null =>
+  isRecord(v) && isSpeed(v.typicalMs) && isCount(v.misses)
+    ? { typicalMs: v.typicalMs, misses: v.misses }
+    : null;
+
+function laneGameFromJson(v: unknown): SpeedGame | null {
+  const slots = isRecord(v) ? listFromJson(v.slots, slotOf) : null;
+
+  return isGameCounts(v) && slots && isSpeed(v.typicalMs)
+    ? { ...countsOf(v), typicalMs: v.typicalMs, slots }
+    : null;
+}
+
+function lanesFromJson(v: unknown): WordLanes | null {
+  const at = isRecord(v) ? dayOf(v.at) : null;
+  const firstDay = isRecord(v) ? dayOf(v.firstDay) : null;
+  const games = isRecord(v) ? listFromJson(v.games, laneGameFromJson) : null;
+
+  return at && firstDay && games ? { at, firstDay, games } : null;
 }
 
 /** The word stats route's answer, an opened row's stats, its days back as dates; null when it doesn't read. */
 export function wordStatsFromJson(v: unknown): WordbookDetail | null {
   const games = isRecord(v) ? listFromJson(v.games, gameFromJson) : null;
   const firstSeenAt = isRecord(v) ? dayOf(v.firstSeenAt) : null;
+  const lanes = isRecord(v) ? lanesFromJson(v.lanes) : null;
 
   if (
     !isRecord(v) ||
     !games ||
     !firstSeenAt ||
+    !lanes ||
     !isCount(v.rightInARow) ||
     !(v.recall === null || isCount(v.recall)) ||
     !isCount(v.right) ||
@@ -306,5 +332,6 @@ export function wordStatsFromJson(v: unknown): WordbookDetail | null {
     total: v.total,
     firstSeenAt,
     games,
+    lanes,
   };
 }
