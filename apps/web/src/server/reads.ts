@@ -105,7 +105,7 @@ export async function loadWordbookAll(
     return null;
   }
 
-  const { groups } = await readWordbookGroups(userId, packId, "all");
+  const { groups } = await readWordbookGroups(userId, packId);
 
   return LABELS.flatMap((label) => groups[label]);
 }

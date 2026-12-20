@@ -1217,6 +1217,9 @@ export const en = {
     filterTitle: "FILTERS",
     /** The row holding the search and FILTER, named for screen readers. */
     toolsLabel: "Search and filters",
+    /** The switch over the groups (#1047): which kind of item the list shows. */
+    kinds: { words: "WORDS", phrases: "PHRASES" },
+    kindsLabel: "Show",
     filterAll: "ALL",
     /** A tab's or label group's count while filtered: how many match, of how many in all. */
     filteredCount: "{n}/{total}",

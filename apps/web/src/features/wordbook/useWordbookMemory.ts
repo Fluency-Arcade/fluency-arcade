@@ -15,7 +15,7 @@ const onStorage = (changed: () => void) => {
 
 /**
  * The Wordbook in the search and filters this browser remembers for the pack
- * (`wordbookMemory`), each group at its first rows: what a link into it
+ * (`wordbookMemory`), on WORDS with each group at its first rows: what a link into it
  * leads to. The server, which has no browser storage, renders it unfiltered.
  */
 export function useWordbookMemory(
@@ -28,5 +28,9 @@ export function useWordbookMemory(
     () => null,
   );
 
-  return { shown: FIRST_SHOWN, filters: parseMemory(stored, offer) };
+  return {
+    shown: FIRST_SHOWN,
+    kind: "words",
+    filters: parseMemory(stored, offer),
+  };
 }

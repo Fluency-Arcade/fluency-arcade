@@ -1,5 +1,9 @@
 import { WORDBOOK } from "@fluency-arcade/core/config/game";
 import {
+  BOOK_KINDS,
+  type BookKind,
+} from "@fluency-arcade/core/features/wordbook/bookKinds";
+import {
   byLabel,
   type Label,
   LABELS,
@@ -13,14 +17,16 @@ import {
 import { type Topic, TOPICS } from "@fluency-arcade/core/packs/topics";
 
 /**
- * What a Wordbook URL names: how many rows each label's group shows, which
- * the server loads, and the search and filters the browser applies. The
+ * What a Wordbook URL names: how many rows each label's group shows and
+ * which kind of item the list shows (WORDS or PHRASES), which the server
+ * loads, and the search and filters the browser applies. The
  * language pack is not in it: the server reads the chosen one from its
  * cookie (ADR 0011). Nor is an open row: opening one is the browser's alone
  * (`useWordbookNav`).
  */
 export type WordbookPlace = {
   shown: Shown;
+  kind: BookKind;
   filters: WordbookFilters;
 };
 
@@ -64,19 +70,25 @@ const counting = (v: string | undefined): number | undefined => {
   return Number.isInteger(n) && n >= 1 ? n : undefined;
 };
 
+/** The kind a place lists: WORDS while a topic is set, as only words carry topics. */
+export const kindWith = (kind: BookKind, filters: WordbookFilters): BookKind =>
+  filters.topic === NO_FILTERS.topic ? kind : BOOK_KINDS[0];
+
 /**
- * The Wordbook's URL for one place: `/wordbook?learning=25&q=gato&tier=2&topic=food`,
- * leaving out each group at its first rows and every filter that is unset.
+ * The Wordbook's URL for one place: `/wordbook?kind=phrases&learning=25&q=gato&tier=2`,
+ * leaving out WORDS, each group at its first rows and every filter that is unset.
  * It is a URL so the router's own cache and prefetch serve what was already
  * seen, and Back and reload keep it.
  */
-export function wordbookHref({ shown, filters }: WordbookPlace): string {
+export function wordbookHref({ shown, kind, filters }: WordbookPlace): string {
   const params = new URLSearchParams();
   const set = (key: string, value: string, unset: string) => {
     if (value !== unset) {
       params.set(key, value);
     }
   };
+
+  set("kind", kind, BOOK_KINDS[0]);
 
   for (const label of LABELS) {
     set(label, String(shown[label]), String(WORDBOOK.groupFirst));
@@ -94,10 +106,18 @@ export function wordbookHref({ shown, filters }: WordbookPlace): string {
 
 /**
  * Reads a Wordbook URL's search params; anything missing or unknown (old
- * tabs, pages and ORDER among them) falls back to each group's first rows
- * and no filters.
+ * tabs, pages and ORDER among them) falls back to each group's first rows,
+ * WORDS and no filters. A topic reads as WORDS: only words carry topics.
  */
 export function readWordbookUrl(params: Params): WordbookPlace {
+  const filters = {
+    ...NO_FILTERS,
+    text: (first(params.q) ?? "").slice(0, WORDBOOK.searchMax),
+    game: pick(first(params.game), GAMES, NO_FILTERS.game),
+    tier: counting(first(params.tier)) ?? NO_FILTERS.tier,
+    topic: pick(first(params.topic), TOPICS, NO_FILTERS.topic),
+  };
+
   return {
     shown: byLabel((label) =>
       Math.max(
@@ -105,12 +125,10 @@ export function readWordbookUrl(params: Params): WordbookPlace {
         counting(first(params[label])) ?? WORDBOOK.groupFirst,
       ),
     ),
-    filters: {
-      ...NO_FILTERS,
-      text: (first(params.q) ?? "").slice(0, WORDBOOK.searchMax),
-      game: pick(first(params.game), GAMES, NO_FILTERS.game),
-      tier: counting(first(params.tier)) ?? NO_FILTERS.tier,
-      topic: pick(first(params.topic), TOPICS, NO_FILTERS.topic),
-    },
+    kind: kindWith(
+      pick(first(params.kind), BOOK_KINDS, BOOK_KINDS[0]),
+      filters,
+    ),
+    filters,
   };
 }

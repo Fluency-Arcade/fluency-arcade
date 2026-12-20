@@ -75,12 +75,29 @@
   --tool-h: calc(40px * var(--s));
 }
 
-/* The search and FILTER in one row over the groups. */
+/* WORDS / PHRASES, the search and FILTER in one row over the groups; on a
+   phone the switch takes its own row above them. */
 .listHead {
   display: flex;
   gap: 8px;
   align-items: center;
   padding: calc(16px * var(--s)) calc(24px * var(--s));
+}
+
+.kinds {
+  flex: none;
+  margin-inline-end: 8px;
+}
+
+/* PHRASES while a topic is set: only words carry topics. */
+.kinds > [aria-disabled="true"] {
+  color: var(--muted);
+  cursor: default;
+}
+
+/* The list the player left, while the other kind loads. */
+.panel:has(.kinds [data-pending]) .groups {
+  opacity: 0.5;
 }
 
 .tools {
@@ -697,7 +714,12 @@ a.way:hover {
   }
 
   .listHead {
+    flex-wrap: wrap;
     padding: 14px 16px;
+  }
+
+  .kinds {
+    flex: 1 1 100%;
   }
 
   .groupHead {
