@@ -6,7 +6,7 @@ import { Platform, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { Screen } from "@/components/Screen";
-import { colors, fonts } from "@/theme/theme";
+import { BORDER, colors, fonts } from "@/theme/theme";
 
 import { API_URL, authClient } from "./authClient";
 import { BRAND_BUTTON, BrandButton } from "./BrandButton";
@@ -192,7 +192,8 @@ const styles = StyleSheet.create({
     color: colors.board,
   },
   body: { fontFamily: fonts.words, fontSize: 17, color: colors.board },
-  providers: { gap: 14 },
+  // As wide as the fields and a pixel button's face inside its dark border.
+  providers: { gap: 14, marginHorizontal: BORDER },
   apple: { height: BRAND_BUTTON.height },
   error: { fontFamily: fonts.words, fontSize: 16, color: colors.accent },
   or: { flexDirection: "row", alignItems: "center", gap: 12 },
