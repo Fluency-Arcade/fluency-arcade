@@ -65,7 +65,9 @@ export async function ScriptLessonSkeleton() {
                 <span key={letter.letter} className={s.tile} />
               ))}
             </div>
-            <span className={`${u.button} ${u.primary} ${s.practise}`}>
+            <span
+              className={`${u.button} ${u.primary} ${s.practise} ${s.link}`}
+            >
               {t("script.practise")}
             </span>
           </main>
