@@ -2,6 +2,10 @@
 
 Korean is the only language shipped, but more are planned, so everything language-specific (words, gap sentences, fonts, text direction, word-break rules, feedback phrases, answer-matching settings, toggle labels) lives in a folder of JSON files per pack under `src/packs/`, read through one registry. Components, game logic and styles must not hard-code any language, script or font. This costs some indirection now (fonts load from pack data rather than being imported, `lang`/`dir` travel with every piece of text) in exchange for adding a language without touching game code.
 
+## Update (2026-12-19, #402): an English course is a shared course and a layer
+
+A course that teaches English is the **shared course** (`packages/core/src/packs/en/`, the English side) plus a **translation layer** per base language (`en-<base>/`), which the registry joins into the same pack shapes (ADR 0036). Game code still reads one shape through one registry.
+
 ## Update (2026-12-04, #33): interface text follows the base language
 
 Superseded for now by ADR 0023 (2026-12-05): English is the only interface and base language, so the Korean interface text and the switching below were removed.
