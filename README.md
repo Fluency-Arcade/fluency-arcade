@@ -248,7 +248,7 @@ The first time, with a cable:
 1. In Xcode, open **Settings → Accounts** and sign in with your Apple ID.
 2. Plug the iPhone into the Mac, unlock it and tap **Trust** when it asks about this computer.
 3. On the iPhone, turn on **Settings → Privacy & Security → Developer Mode** and restart when it asks (the switch shows up once Xcode has seen the phone).
-4. Run `pnpm --filter @fluency-arcade/mobile ios --device --configuration Release` from the repo root and pick your iPhone. The first run makes `apps/mobile/ios`. A Release build uploads its source maps to Sentry, so export `SENTRY_AUTH_TOKEN` in the shell first (or add `SENTRY_DISABLE_AUTO_UPLOAD=true` to build without uploading; see **Crash reports** below).
+4. If `app.json` changed since `apps/mobile/ios` was made, run `npx expo prebuild --clean` in `apps/mobile` first (see **Updates** below; then do step 5 as well). Run `pnpm --filter @fluency-arcade/mobile ios --device --configuration Release` from the repo root and pick your iPhone. A Release build uploads its source maps to Sentry, so export `SENTRY_AUTH_TOKEN` in the shell first (or add `SENTRY_DISABLE_AUTO_UPLOAD=true` to build without uploading; see **Crash reports** below).
 5. If the build stops on signing, open `apps/mobile/ios/FluencyArcade.xcworkspace`, select the **FluencyArcade** target, and under **Signing & Capabilities** pick your **(Personal Team)**. If Xcode says the bundle identifier is taken, set `ios.bundleIdentifier` in `app.json` to one of your own (for example `com.yourname.fluencyarcade`), but don't commit it. Then run step 4 again.
 6. The first launch is blocked until you trust yourself: on the iPhone, open **Settings → General → VPN & Device Management**, tap your Apple ID under Developer App and tap **Trust**.
 
@@ -259,9 +259,27 @@ Later installs over Wi-Fi:
 
 An app signed by a free Apple ID stops opening after 7 days. Run step 4 again to install it for another 7 days; your games and sign-in stay.
 
+#### Updates
+
+Pack content and other JavaScript-only changes reach installed apps through Expo Updates (`expo-updates` with EAS Update, Expo's free plan), without a store release; release builds stay local, with no EAS Build. A Release build asks for an update on the `production` channel at launch and, when one is there, downloads it and runs it from the next launch (Expo's default: no prompt). `app.json` sets this up: `updates.url` and `extra.eas.projectId` (the Expo project `@malton108/fluency-arcade`), the channel in `updates.requestHeaders`, and `runtimeVersion` with the `appVersion` policy, so an update only reaches builds with the same `version`. A development build always runs Metro's bundle.
+
+Once, already done: the Expo account and project, `npx eas-cli login`, `npx eas-cli update:configure` and `npx eas-cli channel:create production`, all from `apps/mobile`.
+
+After a content PR merges, from an up-to-date `main`, in `apps/mobile`:
+
+```sh
+npx eas-cli update --channel production --environment production --message "<PR title>"
+```
+
+The update's bundle reads its `EXPO_PUBLIC_` values (the API URL, the Google client ids and the Sentry DSN) from the Expo project's `production` environment, not from `.env.production`: with `--environment`, `eas update` ignores the `.env` files. That environment holds a copy of `.env.production`; after changing that file, copy it again with `npx eas-cli env:push production --path .env.production --force`, and check it with `npx eas-cli env:list production`. `env:push` only adds and overwrites: a key removed from `.env.production` also needs `npx eas-cli env:delete production --variable-name <NAME>`.
+
+A Release build only gets updates when its native project was made from the current `app.json`: `expo run` makes `apps/mobile/ios` and `apps/mobile/android` only when they are missing, and a folder made before updates were on keeps them off with no warning. So after any change to `app.json` (updates came on with #1104), run `npx expo prebuild --clean` from `apps/mobile` before the next Release build (it remakes both folders, so redo the signing step of **Install on your iPhone**), then check that `ios/FluencyArcade/Supporting/Expo.plist` has `EXUpdatesEnabled` true and the `u.expo.dev` URL (Android: `expo.modules.updates.EXPO_UPDATE_URL` in `android/app/src/main/AndroidManifest.xml`).
+
+A native change needs a new store build instead of an update: a new native library, a config plugin, or a native setting in `app.json` (icons, permissions, the splash screen). Each of those bumps `version` in `app.json`, which also cuts updates off from builds with the old version: publish their updates from the commit that has their `version`.
+
 **Sound and speech.** The sound effects are WAV files in `apps/mobile/assets/sounds/`, rendered from core's note table (ADR 0016). After changing the table, run `pnpm --filter @fluency-arcade/mobile sounds` and commit the files; `pnpm test` fails while a sound has no file or a stale one. Listening says its word with `expo-speech`, the device's own Apple or Google voices, picked by core's voice rules (`packages/core/src/features/sound/voices.ts`); its card shows only when a voice speaks the language.
 
-The first run makes the native projects in `apps/mobile/ios` and `apps/mobile/android` (not committed; configure them in `app.json`, never by hand). Add a package with `pnpm exec expo install <package>`, which picks the version the Expo SDK needs. The app's checks (`lint`, `typecheck`, `test`, knip, formatting) run with the root ones; native builds don't run on CI yet (#507).
+The first run makes the native projects in `apps/mobile/ios` and `apps/mobile/android` (not committed; configure them in `app.json`, never by hand, and after changing `app.json` remake them with `npx expo prebuild --clean`: `expo run` only makes them when they are missing). Add a package with `pnpm exec expo install <package>`, which picks the version the Expo SDK needs. The app's checks (`lint`, `typecheck`, `test`, knip, formatting) run with the root ones; native builds don't run on CI yet (#507).
 
 **Crash reports.** A Release build reports crashes and errors to the app's own Sentry project (ADR 0020), with `@sentry/react-native` set up as Sentry's Expo guide says (the config plugin in `app.json`, `metro.config.js`, `Sentry.init` and `Sentry.wrap` in `src/app/_layout.tsx`). Its DSN is `EXPO_PUBLIC_SENTRY_DSN` in `apps/mobile/.env.production`; `.env.development` has none, so a development build sends nothing. A report carries the account id and nothing else about the player. A Release build uploads its source maps and debug files so a report's stack trace is readable, which needs a Sentry auth token in the shell that runs the build: `export SENTRY_AUTH_TOKEN=<token>` (from Sentry's **Settings → Auth Tokens**), never in a committed file. Without it the upload step fails the build; to build without uploading (the reports' stack traces are then minified), run it with `SENTRY_DISABLE_AUTO_UPLOAD=true`.
 
