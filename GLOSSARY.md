@@ -156,7 +156,7 @@ What one base language adds to a shared course to make a language pack: meanings
 _Avoid_: Overlay, locale pack
 
 **Language step**:
-The screen for choosing a language: WHAT ARE YOU LEARNING?, one tile per language pack and CONTINUE, which remembers the language on this device and opens the hub. It is the first screen at `/` until a language is chosen, and the only place to choose another one: the hub's logo links to it (`/language`, with `< BACK` to the hub). There is no language chip in the top bar.
+The screen for choosing a language: WHAT ARE YOU LEARNING?, one tile per language pack learned from the **player language** (one tile, centred, for a Korean speaker), in the player language, and CONTINUE, which remembers the language on this device and opens the hub. It is the first screen at `/` until a language is chosen, and the only place to choose another one: the hub's logo links to it (`/language`, with `< BACK` to the hub). There is no language chip in the top bar.
 _Avoid_: Onboarding, language picker, language chip, language switcher
 
 **Target language**:
@@ -167,8 +167,12 @@ _Avoid_: Foreign language, L2
 The language the player already knows, used for translations and answers in the reverse direction.
 _Avoid_: Native language, L1
 
+**Player language**:
+The language the player speaks: the account's saved I SPEAK (a row in the account menu), else the highest-ranked language in the browser's languages that has interface text, else English. It picks which courses the language step offers and the language the step is in. A guest has no I SPEAK and always follows the browser (ADR 0037). In code `playerLang`.
+_Avoid_: Native language, user language, mother tongue
+
 **Interface language**:
-The language the game's own text (buttons, titles, the coach, dates) is shown in. English only for now, on every page: every listed pack is learned from English, so there is no choice of it (ADR 0023). In code it is next-intl's **locale**; say interface language everywhere else.
+The language the game's own text (buttons, titles, the coach, dates) is shown in: the chosen course's base language, English or Korean. Pages outside a course (privacy, terms, credits, `/learn`, error pages) and every static shell are English (ADR 0037). There is no setting of its own: choosing a course chooses it. In code it is next-intl's **locale**; say interface language everywhere else.
 _Avoid_: UI language, app language
 
 **Direction**:

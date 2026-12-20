@@ -917,7 +917,7 @@ export const en = {
         "Your feedback couldn't be sent. Check your connection, or turn off an ad blocker, and try again.",
     },
   },
-  /** The emails the server sends (plain text, English only, ADR 0023). */
+  /** The emails the server sends (plain text, English only, ADR 0037). */
   emails: {
     confirm: {
       subject: "Confirm your email for {game}",
