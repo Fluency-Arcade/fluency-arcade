@@ -13,7 +13,7 @@ import {
   playedTopic,
 } from "@fluency-arcade/core/game/minigames/shared/topicWords";
 import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
-import type { Topic } from "@fluency-arcade/core/packs/topics";
+import { type Topic, TOPICS } from "@fluency-arcade/core/packs/topics";
 import type { LanguagePack, PackShell } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "use-intl";
 
@@ -131,8 +131,9 @@ export function usePlayedTopic(
 
 /**
  * A word game's TOPIC (#1006, the web's #593 and #1004): ALL, then each
- * topic the pack offers for this text, two to a row. None (null) in a pack
- * with no topics. With a text that has none, the row stays, greyed at ALL.
+ * topic the pack offers, two to a row, those not offered for this text
+ * greyed. None (null) in a pack with no topics. With a text that has none,
+ * the row keeps its cells, all greyed, at ALL.
  */
 export function useTopicSetting(
   game: AppWordGame,
@@ -146,7 +147,14 @@ export function useTopicSetting(
     words: offeredTopics(pack, "words"),
     sentences: offeredTopics(pack, "sentences"),
   };
-  const values = ["all", ...offered[text]] as const;
+  // Every topic offered for either text, so the grid keeps its cells as the text changes.
+  const values = [
+    "all",
+    ...TOPICS.filter(
+      (topic) =>
+        offered.words.includes(topic) || offered.sentences.includes(topic),
+    ),
+  ] as const;
 
   if (offered.words.length === 0 && offered.sentences.length === 0) {
     return null;
@@ -158,7 +166,7 @@ export function useTopicSetting(
     cols: 2,
     ...settingRow({
       values,
-      open: offered[text].length > 0 ? values : [],
+      open: offered[text].length > 0 ? ["all", ...offered[text]] : [],
       value: played ?? "all",
       set: (topic) => setTopic(game, topic),
       name: (v) => (v === "all" ? t("topics.all") : t(`topics.names.${v}`)),
