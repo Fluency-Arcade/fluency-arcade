@@ -1345,6 +1345,7 @@ export const ko = {
     creditsThanks:
       "{game}은(는) 아래 사람들과 프로젝트 덕분에 만들어졌어요. 고마워요.",
     creditsPacks: "언어 팩",
+    creditsCourseFor: "{base} 사용자를 위한 {target}",
     creditsLibraries: "라이브러리",
     creditsFonts: "글꼴",
     creditSource: "{author}, <link>{name}</link> ({licence})",

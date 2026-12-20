@@ -1597,6 +1597,8 @@ export const en = {
     creditsThanks:
       "{game} is built on the work of the people and projects below. Thank you.",
     creditsPacks: "LANGUAGE PACKS",
+    /** A course learned from another language than this page's, by the two languages' names. */
+    creditsCourseFor: "{target} for {base} speakers",
     creditsLibraries: "LIBRARIES",
     creditsFonts: "FONTS",
     /** A pack source on the Credits page; <link> links to it. */
