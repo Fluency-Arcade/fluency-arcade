@@ -27,12 +27,14 @@
  *   translation layers (`en-<base>/`) matches its own and passes
  *   `layerProblems` (`src/packs/course.ts`): no entry, scene, line or
  *   breakdown part left untranslated (a retired entry needs none), and no id
- *   the course doesn't have. The joined pack is then checked like any other.
+ *   the course doesn't have; its joined shell is the one the registry loads.
+ *   The joined pack is then checked like any other.
  *
  *   pnpm check:packs
  */
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { isDeepStrictEqual } from "node:util";
 
 import type { z } from "zod";
 
@@ -49,6 +51,7 @@ import {
 } from "../src/packs/course.ts";
 import {
   askableWords,
+  getPackShell,
   loadMadeUp,
   loadScenes,
   packItems,
@@ -229,9 +232,19 @@ function joinedPack(name: string, courseName: string) {
     return null;
   }
 
+  const shell = joinShell(shared.course, layer.data);
+
+  // A layer file the registry doesn't load (its matching.json, say) would be checked but never played.
+  if (!isDeepStrictEqual(getPackShell(name), shell)) {
+    fail(
+      name,
+      "its registry entry (src/packs/index.ts) doesn't load the meta.json, feedback.json and matching.json checked here",
+    );
+  }
+
   return {
     raw: {
-      ...joinShell(shared.course, layer.data),
+      ...shell,
       ...joinContent(shared.course, layer.data),
     },
     scenes: joinScenes(shared.scenes, layer.data.scenes),
