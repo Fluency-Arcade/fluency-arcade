@@ -168,7 +168,7 @@ test.describe("Korean", () => {
 test.describe("Spanish, with no gap sentence topics yet", () => {
   test.use({ guestPack: "es-en", voiceLang: "es-ES" });
 
-  test("SENTENCES offers only grammar points, at ALL, and WORDS brings the topic back", async ({
+  test("SENTENCES offers only grammar points, at ALL, and WORDS brings the topic back, after a grammar point too", async ({
     page,
   }) => {
     await openRace(page);
@@ -187,6 +187,11 @@ test.describe("Spanish, with no gap sentence topics yet", () => {
     await expect(
       topicMenu(page).locator(`optgroup[label="${en.topics.groups.grammar}"]`),
     ).toHaveCount(1);
+
+    // A grammar point, then ALL: only the grammar point is left, the topic kept.
+    await topicMenu(page).selectOption("grammar.ser");
+    await topicMenu(page).selectOption("all");
+    await expect(topicMenu(page)).toHaveValue("all");
 
     await settingValue(page, en.race.textLabel, en.race.texts.words).click();
     await expect(topicMenu(page)).toBeEnabled();

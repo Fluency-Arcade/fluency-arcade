@@ -14,6 +14,7 @@ import {
   type SettingRow,
   settingRow,
 } from "@fluency-arcade/core/features/arcade/settingRow";
+import { topicPick } from "@fluency-arcade/core/features/arcade/topicPick";
 import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
 import type { WordsFrom } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
@@ -202,7 +203,7 @@ export function useAnswerInSetting(
  * (#1005), the two kinds in their own groups of the menu. None (null) in a
  * pack with nothing to offer. With a text that has none, the row stays in
  * place, greyed at ALL. Under SENTENCES a chosen grammar point plays over
- * the topic; picking a topic or ALL there sets the grammar point to ALL.
+ * the topic; each is written only by its own picks (`topicPick`).
  */
 export function useTopicSetting(
   game: WordMixGame,
@@ -229,13 +230,15 @@ export function useTopicSetting(
     { label: t("topics.groups.grammar"), ids: offeredPoints.map((p) => p.id) },
   ].filter((g) => g.ids.length > 0);
   const pick = (id: string) => {
-    const topic = id === "all" ? id : topics.find((v) => v === id);
+    const write = topicPick(id, topics, points?.played !== undefined);
 
-    if (topic) {
-      set(topic);
+    if (write.topic) {
+      set(write.topic);
     }
 
-    points?.set(topic ? "all" : id);
+    if (write.grammar) {
+      points?.set(write.grammar);
+    }
   };
 
   if (
