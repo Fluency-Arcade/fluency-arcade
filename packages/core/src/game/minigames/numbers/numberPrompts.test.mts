@@ -29,8 +29,8 @@ import {
 // English, which has no words for sums and no currency: times and dates only.
 const pack = await loadPack("en-ko");
 const korean = await loadPack("ko-en");
-// Japanese has sums, prices and counts, and no number spelling: heard only.
-const japanese = await loadPack("ja-en");
+// Chinese has sums, prices and counts, and no number spelling: heard only.
+const chinese = await loadPack("zh-en");
 
 /** Says a prompt the way a 12-hour clock would, and a price with a made-up sign, for the tests. */
 const say = (prompt: SaidPrompt) => ({
@@ -368,31 +368,31 @@ describe("startNumberDraw", () => {
   });
 
   it("says a sum with the pack's own words, and a price as the app says it", () => {
-    const random = seededRandom("japanese");
-    const draw = startNumberDraw(japanese, say, { year: 2027, random });
+    const random = seededRandom("chinese");
+    const draw = startNumberDraw(chinese, say, { year: 2027, random });
     const rounds = Array.from({ length: 60 }, () => draw.next());
     const sum = rounds.find((r) => r.number === "sum");
     const price = rounds.find((r) => r.number === "price");
 
     assert.ok(sum && price);
     assert.match(sum.prompt.text, /^\d+ [+−] \d+$/);
-    assert.equal(sum.prompt.lang, "ja");
+    assert.equal(sum.prompt.lang, "zh-CN");
     assert.ok(sum.said);
     assert.match(
       sum.said.text,
       new RegExp(
-        `^\\d+ (${Object.values(japanese.meta.numbers ?? {}).join("|")}) \\d+$`,
+        `^\\d+ (${Object.values(chinese.meta.numbers ?? {}).join("|")}) \\d+$`,
       ),
     );
-    assert.equal(sum.said.lang, "ja");
+    assert.equal(sum.said.lang, "zh-CN");
     assert.equal(price.said, undefined);
-    assert.match(price.prompt.text, /^\$\d+ JPY$/);
+    assert.match(price.prompt.text, /^\$\d+ CNY$/);
 
     for (const round of [sum, price]) {
       assert.match(round.reveal.text, /^\d+$/);
       assert.match(round.promptId, /^numbers:(sum|price):\d+$/);
-      assert.ok(isRightAnswer(japanese, round, round.reveal.text));
-      assert.ok(!isRightAnswer(japanese, round, `${round.reveal.text}1`));
+      assert.ok(isRightAnswer(chinese, round, round.reveal.text));
+      assert.ok(!isRightAnswer(chinese, round, `${round.reveal.text}1`));
     }
   });
 
@@ -408,18 +408,18 @@ describe("startNumberDraw", () => {
 describe("startNumberDraw for counts", () => {
   it("says a pack word with its number and counter, right only for how many", () => {
     const random = seededRandom("counts");
-    const draw = startNumberDraw(japanese, say, { year: 2027, random });
+    const draw = startNumberDraw(chinese, say, { year: 2027, random });
     const count = Array.from({ length: 60 }, () => draw.next()).find(
       (r) => r.number === "count",
     );
 
     assert.ok(count);
-    assert.match(count.prompt.text, /^\D+\d+\D+$/);
-    assert.equal(count.prompt.lang, "ja");
+    assert.match(count.prompt.text, /^\d+\D+$/);
+    assert.equal(count.prompt.lang, "zh-CN");
     assert.equal(count.reveal.text, count.prompt.text.replace(/\D/g, ""));
     assert.match(count.promptId, /^numbers:count:\d+$/);
-    assert.ok(isRightAnswer(japanese, count, count.reveal.text));
-    assert.ok(!isRightAnswer(japanese, count, `${count.reveal.text}0`));
+    assert.ok(isRightAnswer(chinese, count, count.reveal.text));
+    assert.ok(!isRightAnswer(chinese, count, `${count.reveal.text}0`));
   });
 });
 
@@ -495,7 +495,7 @@ describe("startNumberDraw for a pack with number spelling (#878)", () => {
   });
 
   it("leaves a pack with no spelling heard only, as the app says it", () => {
-    const round = sampleNumberRound(japanese, say);
+    const round = sampleNumberRound(chinese, say);
 
     assert.equal(round.written, undefined);
     assert.equal(round.prompt.text, "15h45");
