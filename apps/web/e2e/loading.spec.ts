@@ -341,7 +341,11 @@ function wordStatsParts(page: Page, rows: 1 | 2, games = 0): Part[] {
 
 signedIn(
   "Word stats: nothing that streams in moves, at a phone's and a desktop's width, for long words, names and counts",
-  async ({ page, browser, signedIn: player }) => {
+  async ({ page, browser, isMobile, signedIn: player }) => {
+    signedIn.slow(
+      isMobile,
+      "Nine word pages, each loaded and then streamed in again: 17-27s of 30s on a CI phone",
+    );
     const [two, one, many] = [WORDS[30], WORDS[31], WORDS[32]];
     // The pack's longest meaning, played in every game, weak in Multiple choice.
     const [long] = WORDS.filter((w) => ![two, one, many].includes(w)).sort(
