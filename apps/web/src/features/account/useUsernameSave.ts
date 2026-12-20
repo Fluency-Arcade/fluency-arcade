@@ -1,9 +1,7 @@
+import type { UsernameFailure } from "@fluency-arcade/core/features/account/usernameFailure";
 import { useActionState } from "react";
 
-import {
-  changeUsername,
-  type UsernameFailure,
-} from "@/features/account/server/username";
+import { changeUsername } from "@/features/account/server/username";
 
 /** The dialog's form after a save: why it wasn't saved, and the name that was tried. */
 type SaveState = { failure: UsernameFailure | null; tried: string };
