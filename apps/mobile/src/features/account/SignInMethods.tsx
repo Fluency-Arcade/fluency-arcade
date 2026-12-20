@@ -11,7 +11,13 @@ import { useTranslations } from "use-intl";
 import { colors, fonts } from "@/theme/theme";
 
 import { accountsQuery } from "./accountQueries";
-import { FailureLine, Linked, MethodButton, MethodRow } from "./MethodRows";
+import {
+  FailureLine,
+  Linked,
+  LoadFailedLine,
+  MethodButton,
+  MethodRow,
+} from "./MethodRows";
 import { GOOGLE_IOS_CLIENT_ID } from "./nativeSignIn";
 import { nativeProviders } from "./signInButtons";
 import { useMethodActions } from "./useMethodActions";
@@ -28,11 +34,12 @@ const NATIVE = nativeProviders(
  * account keeps a way in), or LINK where this device has the provider's
  * native sheet; then EMAIL with the address once the account has a
  * password. Names only: the app has no provider marks. Until the linked
- * methods are read, the rows show their names alone.
+ * methods are read, the rows show their names alone; if the read fails, a
+ * line under them says so, with TRY AGAIN.
  */
 export function SignInMethods({ email }: { email: string }) {
   const t = useTranslations();
-  const { data: accounts } = useQuery(accountsQuery);
+  const { data: accounts, isError, refetch } = useQuery(accountsQuery);
   const { busy, failed, link, unlink } = useMethodActions();
   const linked = accounts
     ? linkedMethods(accounts.map((a) => a.providerId))
@@ -102,6 +109,9 @@ export function SignInMethods({ email }: { email: string }) {
           </MethodRow>
         )}
       </View>
+      {!accounts && isError && (
+        <LoadFailedLine onRetry={() => void refetch()} />
+      )}
       {failed && <FailureLine failed={failed} />}
     </View>
   );

@@ -115,7 +115,31 @@ export function FailureLine({ failed }: { failed: MethodFailure }) {
   );
 }
 
+/**
+ * The linked methods didn't load (offline, say): the error page's line in
+ * the failure box, and TRY AGAIN reads them again.
+ */
+export function LoadFailedLine({ onRetry }: { onRetry: () => void }) {
+  const t = useTranslations();
+
+  return (
+    <View accessibilityRole="alert" style={styles.loadFailed}>
+      <Text style={accountStyles.failure}>{t("error.body")}</Text>
+      <View style={accountStyles.actions}>
+        <PixelButton
+          variant="quiet"
+          label={t("wordbook.retry")}
+          onPress={onRetry}
+          style={accountStyles.outlined}
+          labelStyle={accountStyles.outlinedLabel}
+        />
+      </View>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
+  loadFailed: { gap: 12 },
   method: {
     flexDirection: "row",
     alignItems: "center",
