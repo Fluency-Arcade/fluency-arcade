@@ -102,7 +102,7 @@ test("SEND FEEDBACK opens Sentry's form, which closes back to the account chip a
   page,
 }) => {
   // The build's dummy DSN (playwright.config.ts): Sentry's reply, stubbed.
-  await page.route("https://127.0.0.1:9/**", (route) =>
+  await page.route("https://127.0.0.1:59999/**", (route) =>
     route.fulfill({ status: 200, body: "{}" }),
   );
   await page.clock.install();
