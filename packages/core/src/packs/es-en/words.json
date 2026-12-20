@@ -429,7 +429,8 @@
     "kind": "word",
     "target": "el equipo",
     "base": ["team", "equipment", "gear", "kit"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "el-doctor.doctor",
@@ -614,7 +615,8 @@
     "kind": "word",
     "target": "la luz",
     "base": ["light (brightness, a lamp)"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "la-paz.peace",
@@ -652,7 +654,8 @@
     "kind": "word",
     "target": "el rey",
     "base": ["king"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "el-diablo.devil",
@@ -683,7 +686,8 @@
     "kind": "word",
     "target": "el fuego",
     "base": ["fire"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "la-calle.street",
@@ -1264,7 +1268,8 @@
     "kind": "word",
     "target": "la relación",
     "base": ["relationship", "relation"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "la-línea.line",
@@ -1346,7 +1351,8 @@
     "kind": "word",
     "target": "el papel",
     "base": ["paper", "role"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "el-peligro.danger",
@@ -1645,7 +1651,8 @@
     "kind": "word",
     "target": "conocer",
     "base": ["to know (a person, a place)", "to meet", "to get to know"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "comer.to-eat",
@@ -2113,7 +2120,8 @@
     "target": "viejo",
     "targetAlt": ["vieja"],
     "base": ["old"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "grande.big",
@@ -2195,7 +2203,8 @@
     "kind": "word",
     "target": "joven",
     "base": ["young"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "alto.tall",
@@ -2371,14 +2380,16 @@
     "kind": "word",
     "target": "amable",
     "base": ["kind (nice)", "nice", "friendly"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "dulce.sweet",
     "kind": "word",
     "target": "dulce",
     "base": ["sweet"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["food"]
   },
   {
     "id": "maravilloso.wonderful",
@@ -2480,7 +2491,8 @@
     "target": "gracioso",
     "targetAlt": ["graciosa"],
     "base": ["funny", "amusing"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "próximo.next",
@@ -2510,7 +2522,8 @@
     "kind": "word",
     "target": "el tipo",
     "base": ["guy", "type", "kind (type)", "bloke", "fellow", "sort"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["people"]
   },
   {
     "id": "el-cariño.darling",
@@ -2833,7 +2846,8 @@
     "kind": "word",
     "target": "el club",
     "base": ["club"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["free-time"]
   },
   {
     "id": "el-ataque.attack",
@@ -2861,7 +2875,8 @@
     "kind": "word",
     "target": "la nave",
     "base": ["vessel", "ship", "spaceship", "spacecraft"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["travel"]
   },
   {
     "id": "la-basura.rubbish",
@@ -7977,7 +7992,8 @@
     "base": [
       "scissors"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["home"]
   },
   {
     "id": "el-cajón.drawer",
