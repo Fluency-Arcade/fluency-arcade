@@ -33,7 +33,7 @@ export function offeredGrammar(pack: LanguagePack): GrammarItem[] {
 
   return pack.grammar
     .filter((g) => !g.retired && (counts.get(g.id) ?? 0) >= GRAMMAR_MIN_GAPS)
-    .toSorted((a, b) => a.tier - b.tier);
+    .sort((a, b) => a.tier - b.tier);
 }
 
 /** The grammar point a stored choice plays: it where the pack offers it; undefined (ALL) for ALL or any other. */
