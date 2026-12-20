@@ -1,6 +1,6 @@
 /**
  * Unit tests for what the TOPIC row shows and plays (#1005): WORDS and
- * SENTENCES each keep their own stored theme, and the row always shows
+ * SENTENCES each keep their own stored topic, and the row always shows
  * what plays. Grammar points are never topics (#1099).
  *
  *   pnpm test

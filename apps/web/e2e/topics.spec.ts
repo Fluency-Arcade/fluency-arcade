@@ -84,7 +84,7 @@ test.describe("Korean", () => {
     await expect(topicMenu(page)).toHaveValue("food");
   });
 
-  test("a guest's Avalanche run on SENTENCES and FOOD AND DRINK offers themes only, deals only food sentences, and WORDS keeps its own topic", async ({
+  test("a guest's Avalanche run on SENTENCES and FOOD AND DRINK offers topics only, deals only food sentences, and WORDS keeps its own topic", async ({
     page,
   }) => {
     const pack = await loadPack("ko-en");
@@ -102,7 +102,7 @@ test.describe("Korean", () => {
     ).click();
     await expect(topicMenu(page)).toBeEnabled();
     await expect(topicMenu(page)).toHaveValue("all");
-    // ALL and the themes only: no grammar point (#1099).
+    // ALL and the topics only: no grammar point (#1099).
     await expect(topicMenu(page).getByRole("option")).toHaveCount(
       1 + offeredTopics(pack, "sentences").length,
     );
