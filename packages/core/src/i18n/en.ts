@@ -1130,6 +1130,11 @@ export const en = {
       /** Its latest {n} answers (2 or more) were misses. */
       troubleMissed: "MISSED THE LAST {n, number}",
       noTrouble: "No trouble words yet. Words you keep missing show up here.",
+      /** WEAKEST TOPIC (#1033): the played topic with the lowest share of its words SOLID. */
+      weakTopicTitle: "WEAKEST TOPIC",
+      weakTopicSolid: "{solid, number} OF {total, number} SOLID",
+      /** {name} is the topic's, in lower case. */
+      weakTopicPlayAria: "Play Wordbies: {name}",
     },
     /** PROGRESS, over the list (board Wb52Progress): the label counts and two weekly charts. */
     progress: {

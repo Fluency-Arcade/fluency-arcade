@@ -7,6 +7,7 @@ import { DueBlock } from "./DuePractice";
 import { LABEL_CLASS, LabelMeter } from "./GroupHead";
 
 import b from "./boards.module.css";
+import w from "./wordbook.module.css";
 
 /** Trouble word and meaning widths in px, as round 56's loading board draws them. */
 const ROWS = [
@@ -43,7 +44,7 @@ function TroubleBoxSkeleton() {
 /**
  * FOCUS TODAY and PROGRESS while they load (rounds 52 and 56, loading):
  * their headings and labels in place, flat blocks where the numbers, bars,
- * PRACTISE and the trouble words go, in the boards' own classes so nothing moves when they
+ * PRACTISE, the trouble words and the weakest topic go, in the boards' own classes so nothing moves when they
  * arrive. Inside the Wordbook's inert skeleton.
  */
 export async function BoardsSkeleton() {
@@ -66,6 +67,20 @@ export async function BoardsSkeleton() {
             {t("wordbook.focus.troubleTitle")}
           </span>
           <TroubleBoxSkeleton />
+        </div>
+        <div className={b.part}>
+          <span className={`${b.caption} ${b.partTitle}`}>
+            {t("wordbook.focus.weakTopicTitle")}
+          </span>
+          <span className={b.weakRow}>
+            <span className={b.weakTopic}>
+              <span className={`${b.block} ${b.nameBlock}`} />
+              <span className={`${b.block} ${b.solidBlock}`} />
+            </span>
+            <span className={`${w.gold} ${b.action}`}>
+              {t("wordbook.play")}
+            </span>
+          </span>
         </div>
       </section>
       <section className={`${b.board} ${b.progress}`}>

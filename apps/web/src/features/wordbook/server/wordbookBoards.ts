@@ -4,6 +4,7 @@ import {
 } from "@fluency-arcade/core/features/wordbook/dueToday";
 import { progressWeeks } from "@fluency-arcade/core/features/wordbook/progressWeeks";
 import { troubleWords } from "@fluency-arcade/core/features/wordbook/troubleWords";
+import { weakestTopic } from "@fluency-arcade/core/features/wordbook/weakestTopic";
 import type { WordbookBoards } from "@fluency-arcade/core/features/wordbook/wordbook";
 import { labelItems } from "@fluency-arcade/core/features/wordbook/wordbookLabels";
 import type { TimedAnswerRow } from "@fluency-arcade/core/game/fsrs/dueCards";
@@ -28,11 +29,11 @@ async function readLabelled(
   const rows = all.filter((r) => known.has(r.itemId));
   const now = new Date();
 
-  return { rows, now, items: labelItems(rows, now) };
+  return { pack, rows, now, items: labelItems(rows, now) };
 }
 
 /**
- * FOCUS TODAY and PROGRESS for an account in one pack (#599, #661), for the
+ * FOCUS TODAY and PROGRESS for an account in one pack (#599, #661, #1033), for the
  * `/wordbook` page and the mobile app's Wordbook route (#691), worked out
  * from its round log on read with the Wordbook's labels: nothing is stored.
  * `answers` is the log when the caller has already started that read. The
@@ -43,7 +44,11 @@ export async function readWordbookBoards(
   packId: string,
   answers?: Promise<TimedAnswerRow[]>,
 ): Promise<WordbookBoards> {
-  const { rows, now, items } = await readLabelled(userId, packId, answers);
+  const { pack, rows, now, items } = await readLabelled(
+    userId,
+    packId,
+    answers,
+  );
 
   return {
     weeks: progressWeeks(rows, now),
@@ -54,6 +59,7 @@ export async function readWordbookBoards(
             due: dueItems(items, rows),
             answerMs: answerTimeMs(rows, now),
             trouble: troubleWords(rows),
+            weakTopic: weakestTopic(pack, rows, items),
           },
   };
 }

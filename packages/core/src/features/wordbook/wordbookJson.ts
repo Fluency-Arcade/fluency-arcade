@@ -7,6 +7,7 @@ import {
   isRecord,
   listFromJson,
 } from "../../lib/jsonGuards.ts";
+import { TOPICS } from "../../packs/topics.ts";
 import type { DueItem } from "./dueToday.ts";
 import { FOCUS_KINDS, type FocusKind } from "./focusKinds.ts";
 import type { GameRow } from "./gameRows.ts";
@@ -14,6 +15,7 @@ import { byLabel, type ItemLabel } from "./itemLabel.ts";
 import type { ProgressWeek } from "./progressWeeks.ts";
 import type { SpeedGame, SpeedSlot, WordLanes } from "./speedLanes.ts";
 import type { TroubleWord } from "./troubleWords.ts";
+import type { WeakTopic } from "./weakestTopic.ts";
 import type {
   AppWordbook,
   FocusToday,
@@ -199,13 +201,20 @@ const isTroubleWord = (v: unknown): v is TroubleWord =>
   isCount(v.total) &&
   isCount(v.missedLast);
 
+const isWeakTopic = (v: unknown): v is WeakTopic =>
+  isRecord(v) &&
+  TOPICS.some((topic) => topic === v.topic) &&
+  isCount(v.solid) &&
+  isCount(v.total);
+
 const isToday = (v: unknown): v is FocusToday =>
   isRecord(v) &&
   Array.isArray(v.due) &&
   v.due.every(isDueItem) &&
   isCount(v.answerMs) &&
   Array.isArray(v.trouble) &&
-  v.trouble.every(isTroubleWord);
+  v.trouble.every(isTroubleWord) &&
+  (v.weakTopic === null || isWeakTopic(v.weakTopic));
 
 const isBoards = (v: unknown): v is WordbookBoards =>
   isRecord(v) &&

@@ -57,6 +57,7 @@ const answer = (over: Record<string, unknown> = {}) => ({
       ],
       answerMs: 2400,
       trouble: [{ itemId: "t1", right: 2, total: 9, missedLast: 3 }],
+      weakTopic: { topic: "food", solid: 31, total: 44 },
     },
   },
   ...over,
@@ -100,6 +101,11 @@ describe("appWordbookFromJson", () => {
     assert.deepEqual(read.boards.today.trouble, [
       { itemId: "t1", right: 2, total: 9, missedLast: 3 },
     ]);
+    assert.deepEqual(read.boards.today.weakTopic, {
+      topic: "food",
+      solid: 31,
+      total: 44,
+    });
   });
 
   it("keeps a DUE item never missed, and boards for a new account", () => {
@@ -184,6 +190,19 @@ describe("appWordbookFromJson", () => {
           today: {
             ...base.boards.today,
             trouble: [{ itemId: "t1", right: 2, total: "9", missedLast: 3 }],
+          },
+        },
+      }),
+      null,
+    );
+    assert.equal(
+      appWordbookFromJson({
+        ...base,
+        boards: {
+          ...base.boards,
+          today: {
+            ...base.boards.today,
+            weakTopic: { topic: "nonsense", solid: 1, total: 20 },
           },
         },
       }),

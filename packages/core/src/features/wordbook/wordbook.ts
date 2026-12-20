@@ -5,6 +5,7 @@ import type { Label } from "./itemLabel.ts";
 import type { ProgressWeek } from "./progressWeeks.ts";
 import type { WordLanes } from "./speedLanes.ts";
 import type { TroubleWord } from "./troubleWords.ts";
+import type { WeakTopic } from "./weakestTopic.ts";
 import type { LabelledItem } from "./wordbookLabels.ts";
 
 /** One item's totals for one prompt kind, and its run there. */
@@ -68,7 +69,7 @@ export type WordbookGroups = {
   at: Date;
 };
 
-/** FOCUS TODAY (#661): the DUE items PRACTISE picks from, the answer time ABOUT N MIN reads, and the trouble words. */
+/** FOCUS TODAY (#661): the DUE items PRACTISE picks from, the answer time ABOUT N MIN reads, the trouble words and the weakest topic (#1033). */
 export type FocusToday = {
   /** Every DUE item, lowest recall chance first; the browser keeps the ones its search and filters match. */
   due: DueItem[];
@@ -76,6 +77,8 @@ export type FocusToday = {
   answerMs: number;
   /** All time, every game and tier: they ignore the search and filters. */
   trouble: TroubleWord[];
+  /** All time, every game and tier, like `trouble`; null when no topic is weakest (`weakestTopic`). */
+  weakTopic: WeakTopic | null;
 };
 
 /** What FOCUS TODAY and PROGRESS show over the Wordbook's list, besides the label counts the list has. */

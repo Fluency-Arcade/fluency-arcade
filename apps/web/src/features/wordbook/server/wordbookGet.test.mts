@@ -48,6 +48,7 @@ const WORDBOOK: AppWordbook = {
       due: [{ itemId: "w1", recall: 0.5, missKind: "toTarget" }],
       answerMs: 2400,
       trouble: [],
+      weakTopic: null,
     },
   },
 };
