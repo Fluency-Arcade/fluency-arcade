@@ -1055,31 +1055,66 @@ signedIn(
   },
 );
 
-// From 1000px PACK COVERAGE's rings overlapped and ran past their card, worst in a tall tablet's capped frame (#1091).
+// From 1000px PACK COVERAGE's rings overlapped and ran past their card, worst in a tall tablet's capped frame; on a 320px phone an opened card's charts and a card's SPEED line ran past it (#1091).
 signedIn(
-  "the Progress page's cards keep their rings and figures inside them, at every layout",
+  "the Progress page's cards keep their rings, figures and opened charts inside them, at every layout",
   async ({ page, signedIn: player }) => {
     await seedPlayed(page, player.id);
+    // The longest figures a card shows: a two-digit time and a two-digit share too slow.
+    const word = WORDS[0];
+
+    await seedHistory(player.id, [
+      {
+        daysAgo: 1,
+        minigameId: "multiple-choice",
+        rounds: [
+          ...[1, 2, 3].map(() => ({ ...right(word), answerMs: 10_400 })),
+          ...[1, 2].map(() => ({
+            ...right(word),
+            outcome: "timeout" as const,
+            given: null,
+            answerMs: null,
+          })),
+        ],
+      },
+    ]);
     await page.goto("/wordbook/progress");
     await expect(page.locator("main [inert]")).toHaveCount(0);
 
+    const open = page.locator("main ol li button[aria-expanded]").first();
+
+    await expectHydrated(open);
+    await open.click();
+    await expect(open).toHaveAttribute("aria-expanded", "true");
+
     for (const [width, height] of PROGRESS_SIZES) {
       await page.setViewportSize({ width, height });
+      // Every part inside the content box (inside the padding) of the figures card, each card and an opened card's charts.
       const outside = await page.evaluate(() =>
-        [...document.querySelectorAll("main section, main li")].flatMap(
-          (card) => {
-            const edge = card.getBoundingClientRect();
+        [
+          ...document.querySelectorAll(
+            "main > :nth-child(2), main section, main li > *",
+          ),
+        ].flatMap((box) => {
+          const r = box.getBoundingClientRect();
+          const css = getComputedStyle(box);
+          const left =
+            r.left +
+            parseFloat(css.borderLeftWidth) +
+            parseFloat(css.paddingLeft);
+          const right =
+            r.right -
+            parseFloat(css.borderRightWidth) -
+            parseFloat(css.paddingRight);
 
-            return [...card.querySelectorAll("*")]
-              .map((el) => el.getBoundingClientRect())
-              .filter(
-                (r) =>
-                  r.width > 1 &&
-                  (r.left < edge.left - 0.5 || r.right > edge.right + 0.5),
-              )
-              .map((r) => `${String(r.left)}–${String(r.right)}`);
-          },
-        ),
+          return [...box.querySelectorAll("*")]
+            .map((el) => el.getBoundingClientRect())
+            .filter(
+              (e) =>
+                e.width > 1 && (e.left < left - 0.5 || e.right > right + 0.5),
+            )
+            .map((e) => `${String(e.left)}–${String(e.right)}`);
+        }),
       );
 
       expect(outside).toEqual([]);
