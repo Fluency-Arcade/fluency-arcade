@@ -1,0 +1,110 @@
+import { en } from "@fluency-arcade/core/i18n/en";
+import { ko } from "@fluency-arcade/core/i18n/ko";
+import { coursesFor } from "@fluency-arcade/core/packs/index";
+import { expect, type Page, test as base } from "@playwright/test";
+
+import { PACK_COOKIE } from "../src/features/language/packCookie";
+import { expectHydrated } from "./fixtures/hydration";
+import { PLAYER_NAME, test as signedIn } from "./fixtures/signedIn";
+import { t } from "./fixtures/text";
+
+/** The language step's tile for English, the one course for Korean speakers. */
+const englishTile = (page: Page) =>
+  page.getByRole("radio", { name: /English/ });
+
+/** The hub's ARCADE card, in the interface language given. */
+const arcade = (page: Page, text: { nav: { arcade: string } }) =>
+  page.getByRole("link", { name: new RegExp(text.nav.arcade) });
+
+base.describe("a guest whose browser asks for Korean", () => {
+  base.use({ extraHTTPHeaders: { "accept-language": "ko-KR,ko;q=0.9" } });
+
+  base(
+    "sees the language step in Korean with only English, and the hub in Korean",
+    async ({ page }) => {
+      await page.goto("/");
+      await expect(
+        page.getByRole("heading", { name: ko.nav.languageHeading }),
+      ).toBeVisible();
+      await expect(page.getByRole("radio")).toHaveCount(1);
+      await expectHydrated(englishTile(page));
+      await expect(englishTile(page)).toBeChecked();
+      await expect(page.locator("html")).toHaveAttribute("lang", "ko");
+
+      await page.getByRole("button", { name: ko.nav.continue }).click();
+      await expect(arcade(page, ko)).toBeVisible();
+      await expect(page.locator("html")).toHaveAttribute("lang", "ko");
+
+      // Pages outside a course stay English.
+      await page.goto("/privacy");
+      await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    },
+  );
+});
+
+base(
+  "a guest whose browser asks for English sees the courses learned from English, and no Korean speakers' course",
+  async ({ page }) => {
+    await page.goto("/");
+    await expect(
+      page.getByRole("heading", { name: en.nav.languageHeading }),
+    ).toBeVisible();
+    await expect(page.getByRole("radio")).toHaveCount(coursesFor("en").length);
+    await expect(englishTile(page)).toHaveCount(0);
+  },
+);
+
+signedIn(
+  "I SPEAK changes the player language: the language step offers its courses, and the course's interface stays after a reload",
+  async ({ page, context, baseURL }) => {
+    await page.goto("/");
+
+    const chip = page.getByRole("button", {
+      name: t("account.accountAria", { name: PLAYER_NAME }),
+    });
+
+    await expectHydrated(chip);
+    await chip.click();
+    await page
+      .getByRole("menu")
+      .getByRole("menuitem", {
+        name: t("account.menu.playerLangAria", { language: "English" }),
+      })
+      .click();
+
+    const dialog = page.getByRole("dialog", {
+      name: en.account.playerLang.title,
+    });
+
+    await dialog.getByRole("radio", { name: "한국어" }).click();
+    await dialog
+      .getByRole("button", { name: en.account.playerLang.save })
+      .click();
+
+    // The chosen Spanish course isn't for Korean speakers: the language step.
+    await expect(page).toHaveURL("/language");
+    await expect(
+      page.getByRole("heading", { name: ko.nav.languageHeading }),
+    ).toBeVisible();
+    await expect(page.getByRole("radio")).toHaveCount(1);
+    await expectHydrated(englishTile(page));
+    await englishTile(page).click();
+    await page.getByRole("button", { name: ko.nav.continue }).click();
+    await expect(arcade(page, ko)).toBeVisible();
+
+    // WebKit drops a Secure cookie over http://localhost, where the tests run
+    // (players are on https), so it gets the cookie the server sent.
+    const kept = (await context.cookies()).some(
+      (c) => c.name === PACK_COOKIE && c.value === "en-ko",
+    );
+
+    if (!kept) {
+      await context.addCookies([
+        { name: PACK_COOKIE, value: "en-ko", url: baseURL },
+      ]);
+    }
+
+    await page.reload();
+    await expect(arcade(page, ko)).toBeVisible();
+  },
+);
