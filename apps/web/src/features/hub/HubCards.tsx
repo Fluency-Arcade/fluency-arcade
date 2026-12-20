@@ -24,8 +24,8 @@ const PLAY_PATH = "M0 0h1v8h-1zM1 1h1v6h-1zM2 2h1v4h-1zM3 3h1v2h-1z";
  * `daily` (the daily challenge's card), then STUDY, which opens study
  * mode. Each card is an icon, a name and a chevron, with no line under the
  * name (Matt, #823). A page's fallback, with no pack or account yet, shows
- * the same cards, STORY waiting; a pack without scenes leaves STORY's slot
- * empty, so no card moves when its hub arrives. The arrow keys move between the cards (`ArrowNav`).
+ * the same cards, STORY waiting (only a pack with scenes keeps it once the
+ * hub arrives). The arrow keys move between the cards (`ArrowNav`).
  */
 export async function HubCards({
   daily,
@@ -49,13 +49,7 @@ export async function HubCards({
   return (
     <ArrowNav className={n.hub} aria-label={t("nav.areasLabel")}>
       {hub ? (
-        hub.story ? (
-          <StoryHubCard story={hub.story} icon={storyIcon} />
-        ) : (
-          // A course without story mode: its slot keeps STORY's room, empty,
-          // so the cards hold the fallback's places (#1059).
-          <div className={n.cardSlot} aria-hidden="true" />
-        )
+        hub.story && <StoryHubCard story={hub.story} icon={storyIcon} />
       ) : (
         <StoryHubCardWaiting icon={storyIcon} />
       )}
