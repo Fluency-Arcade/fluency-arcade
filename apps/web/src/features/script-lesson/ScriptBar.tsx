@@ -30,14 +30,14 @@ export function ScriptBar({
   const t = useTranslations();
 
   return (
-    <header className={`${n.bar} ${l.bar}`}>
+    <header className={`${n.bar} ${l.bar} ${s.bar}`}>
       <div className={n.barLead}>
         <EscapeBack href={leave} />
         <Link href={leave} className={n.back} aria-label={t("nav.backAria")}>
           &lt;<span className={n.backLabel}> {t("nav.back")}</span>
         </Link>
       </div>
-      <h1 className={`${n.areaTitle} ${l.strip}`}>
+      <h1 className={`${n.areaTitle} ${l.strip} ${s.title}`}>
         {t(`script.${script}.title`)}
       </h1>
       <div className={n.barCorner}>

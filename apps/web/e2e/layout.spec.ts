@@ -1145,3 +1145,73 @@ test("the script lesson's letter tiles share one row on a phone, with no sideway
   expect(new Set(tops).size).toBe(1);
   expect(await scrollsSideways(page)).toBe(false);
 });
+
+type Box = { x: number; y: number; width: number; height: number };
+
+/** A visible element's box. */
+async function box(at: Locator): Promise<Box> {
+  const found = await at.boundingBox();
+
+  if (!found) {
+    throw new Error(`${String(at)} has no box`);
+  }
+
+  return found;
+}
+
+/** Whether two boxes share any area. */
+const overlap = (a: Box, b: Box) =>
+  a.x < b.x + b.width &&
+  b.x < a.x + a.width &&
+  a.y < b.y + b.height &&
+  b.y < a.y + a.height;
+
+// On a narrow phone LEARN HIRAGANA ran under 1/9 and SKIP, and MEET's speaker marks over the letters (#1044).
+for (const { pack, voice, script, groups } of [
+  { pack: "ko-en", voice: "ko-KR", script: "hangul", groups: 8 },
+  { pack: "ja-en", voice: "ja-JP", script: "japanese", groups: 10 },
+] as const) {
+  test.describe(`the script lesson on ${pack}`, () => {
+    test.beforeEach(async ({ context }) => {
+      await context.addCookies([
+        { name: PACK_COOKIE, value: pack, domain: "localhost", path: "/" },
+      ]);
+      await context.addInitScript(fakeSpeech, voice);
+    });
+
+    test(`${en.script[script].title} stays clear of the group and SKIP, and MEET's speaker marks of the letters, at 320 and 360`, async ({
+      page,
+    }) => {
+      for (const width of [320, 360]) {
+        await page.setViewportSize({ width, height: 700 });
+        await page.goto("/read");
+
+        const tiles = page
+          .getByRole("group", { name: en.script.meetLabel })
+          .getByRole("button");
+
+        await expect(tiles.first()).toBeVisible();
+
+        const strip = await box(
+          page.getByRole("heading", { name: en.script[script].title }),
+        );
+        const group = await box(
+          page.getByText(t("script.groupShort", { n: 1, of: groups })),
+        );
+        const skip = await box(
+          page.getByRole("link", { name: en.script.skip }),
+        );
+
+        expect(strip.x + strip.width).toBeLessThanOrEqual(group.x);
+        expect(group.x + group.width).toBeLessThanOrEqual(skip.x);
+
+        for (const tile of await tiles.all()) {
+          const speaker = await box(tile.locator("svg"));
+          const letter = await box(tile.locator("[lang]"));
+
+          expect(overlap(speaker, letter)).toBe(false);
+        }
+      }
+    });
+  });
+}
