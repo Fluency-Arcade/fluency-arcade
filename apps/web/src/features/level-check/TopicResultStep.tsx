@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { useId } from "react";
 
 import { Button } from "../../components/ui/Button";
-import { QuickRow } from "./BandRows";
+import { QuickRow, ResultRow } from "./BandRows";
 
 import l from "./level.module.css";
 
@@ -40,27 +40,19 @@ export function TopicResultStep({
           const counts = { n: b.known.length, of: b.real };
 
           return (
-            <li key={b.topic} className={l.bandRow}>
-              <span
-                className={`${l.dot} ${b.passed ? l.dotPassed : l.dotUnchecked}`}
-                aria-hidden="true"
-              />
-              <span className={l.bandName}>{t(`topics.names.${b.topic}`)}</span>
-              <span className={l.bandStat}>
-                {b.passed ? (
-                  <>
-                    <span className={l.wide}>
-                      {t("levelCheck.passed", counts)}
-                    </span>
-                    <span className={l.narrow}>
-                      {t("levelCheck.passedShort", counts)}
-                    </span>
-                  </>
-                ) : (
-                  t("levelCheck.notPassed", counts)
-                )}
-              </span>
-            </li>
+            <ResultRow
+              key={b.topic}
+              dot={b.passed ? l.dotPassed : l.dotUnchecked}
+              name={t(`topics.names.${b.topic}`)}
+              stat={
+                b.passed
+                  ? {
+                      wide: t("levelCheck.passed", counts),
+                      narrow: t("levelCheck.passedShort", counts),
+                    }
+                  : t("levelCheck.notPassed", counts)
+              }
+            />
           );
         })}
         {state.quick && <QuickRow quick={state.quick} />}
