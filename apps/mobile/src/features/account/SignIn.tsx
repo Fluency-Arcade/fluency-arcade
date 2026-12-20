@@ -126,8 +126,9 @@ function ProviderButton({
  * Apple on iPhone and Google (on iPhone once it has its iOS client id) sign
  * in through their own native sheets and
  * buttons, which their brand rules keep unaltered, so they are the screen's
- * only controls not in pixel style; the other providers' pages open in the
- * system browser sheet. Once the session is in, the protected routes open the
+ * only controls not in pixel style; Apple on Android, and Google on iPhone
+ * without its client id, open the provider's page in the system browser
+ * sheet. Once the session is in, the protected routes open the
  * first screen.
  */
 export function SignIn() {

@@ -770,8 +770,6 @@ export const en = {
     continueWith: "CONTINUE WITH {provider}",
     providers: {
       google: "Google",
-      github: "GitHub",
-      discord: "Discord",
       apple: "Apple",
     },
     /** The email and password part, under the providers (#699). */
