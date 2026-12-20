@@ -1,7 +1,8 @@
 import type { Difficulty } from "@fluency-arcade/core/game/types";
+import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
+import { getTranslations } from "next-intl/server";
 
 import type { LearnContent } from "@/features/learn/learnPage";
-import { getShellTranslations } from "@/i18n/shellTranslations";
 
 import { LangSpan } from "../../components/LangSpan";
 
@@ -19,11 +20,13 @@ const BAR_TOPS = [5, 3, 0];
 
 /** The learn page's words by difficulty: a count and sample words per tier. */
 export async function LearnWords({
+  lang,
   difficulties,
 }: {
+  lang: InterfaceLang;
   difficulties: LearnContent["difficulties"];
 }) {
-  const t = await getShellTranslations();
+  const t = await getTranslations({ locale: lang });
 
   return (
     <section

@@ -7,11 +7,14 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { loadPack } from "@fluency-arcade/core/packs/index";
-import type { LanguagePack } from "@fluency-arcade/core/packs/types";
+import { getPackShell, loadPack } from "@fluency-arcade/core/packs/index";
+import type { LanguagePack, PackMeta } from "@fluency-arcade/core/packs/types";
 
 import {
+  learnAlternates,
   learnContent,
+  learnLang,
+  learnPath,
   learnPaths,
   learnSlug,
   packIdForSlug,
@@ -31,14 +34,57 @@ const trimmed = (
   grammar,
 });
 
+const korean = getPackShell("ko-en").meta;
+const englishForKorean = getPackShell("en-ko").meta;
+
+/** A course as one added later would be: `meta` learned from `code`, under its own id. */
+const learnedFrom = (meta: PackMeta, code: string): PackMeta => ({
+  ...meta,
+  id: `${meta.target.code}-${code}`,
+  base: { ...meta.base, code },
+});
+
 describe("learnSlug", () => {
-  it("is the target language's English name in lower case", () => {
-    assert.equal(learnSlug("Korean"), "korean");
+  it("is the target language's English name in lower case for a course learned from English", () => {
+    assert.equal(learnSlug(korean), "korean");
+  });
+
+  it("names both languages in English for a course learned from another language", () => {
+    assert.equal(learnSlug(englishForKorean), "english-for-korean-speakers");
+    assert.equal(
+      learnSlug(learnedFrom(englishForKorean, "ja")),
+      "english-for-japanese-speakers",
+    );
   });
 
   it("joins words with a hyphen and drops what a URL can't keep plainly", () => {
-    assert.equal(learnSlug("Brazilian Portuguese"), "brazilian-portuguese");
-    assert.equal(learnSlug("Chinese (Mandarin)"), "chinese-mandarin");
+    const named = (name: string) => ({
+      ...korean,
+      target: { ...korean.target, name },
+    });
+
+    assert.equal(
+      learnSlug(named("Brazilian Portuguese")),
+      "brazilian-portuguese",
+    );
+    assert.equal(learnSlug(named("Chinese (Mandarin)")), "chinese-mandarin");
+  });
+});
+
+describe("learnPath", () => {
+  it("is the slug under /learn", () => {
+    assert.equal(learnPath(korean), "/learn/korean");
+    assert.equal(
+      learnPath(englishForKorean),
+      "/learn/english-for-korean-speakers",
+    );
+  });
+});
+
+describe("learnLang", () => {
+  it("is the course's base language, the page's interface language", () => {
+    assert.equal(learnLang(korean), "en");
+    assert.equal(learnLang(englishForKorean), "ko");
   });
 });
 
@@ -50,16 +96,18 @@ describe("packIdForSlug", () => {
     assert.equal(packIdForSlug("polish"), "pl-en");
     assert.equal(packIdForSlug("japanese"), "ja-en");
     assert.equal(packIdForSlug("chinese"), "zh-en");
+    assert.equal(packIdForSlug("english-for-korean-speakers"), "en-ko");
   });
 
   it("is null for an unknown slug", () => {
     assert.equal(packIdForSlug("klingon"), null);
     assert.equal(packIdForSlug("ko-en"), null);
+    assert.equal(packIdForSlug("english"), null);
   });
 });
 
 describe("learnPaths", () => {
-  it("lists one page per pack, for the sitemap", () => {
+  it("lists one page per course, none clashing, for the sitemap", () => {
     assert.deepEqual(learnPaths(), [
       "/learn/korean",
       "/learn/spanish",
@@ -67,7 +115,30 @@ describe("learnPaths", () => {
       "/learn/polish",
       "/learn/japanese",
       "/learn/chinese",
+      "/learn/english-for-korean-speakers",
     ]);
+  });
+});
+
+describe("learnAlternates", () => {
+  it("is none for a course no other course teaches in another language", () => {
+    assert.equal(learnAlternates(korean), undefined);
+    assert.equal(learnAlternates(englishForKorean), undefined);
+  });
+
+  it("names every course of the same target language's page by its base language", () => {
+    const japanese = learnedFrom(englishForKorean, "ja");
+    const courses = [korean, englishForKorean, japanese];
+
+    assert.deepEqual(learnAlternates(englishForKorean, courses), {
+      ko: "/learn/english-for-korean-speakers",
+      ja: "/learn/english-for-japanese-speakers",
+    });
+    assert.deepEqual(
+      learnAlternates(japanese, courses),
+      learnAlternates(englishForKorean, courses),
+    );
+    assert.equal(learnAlternates(korean, courses), undefined);
   });
 });
 

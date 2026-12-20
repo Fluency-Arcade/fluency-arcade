@@ -1,8 +1,8 @@
-import { DEFAULT_INTERFACE_LANG } from "@fluency-arcade/core/i18n/interfaceLangs";
+import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
+import { getTranslations } from "next-intl/server";
 
 import type { LearnContent } from "@/features/learn/learnPage";
-import { getShellTranslations } from "@/i18n/shellTranslations";
 import { languageList } from "@/lib/seo";
 
 import { LearnPlay } from "./LearnPlay";
@@ -11,15 +11,17 @@ import l from "./learn.module.css";
 
 /** The page's opening: the language's own name, what the pack holds, and PLAY. */
 export async function LearnHero({
+  lang,
   packId,
   pack,
   counts,
 }: {
+  lang: InterfaceLang;
   packId: string;
   pack: PackShell;
   counts: LearnContent["counts"];
 }) {
-  const t = await getShellTranslations();
+  const t = await getTranslations({ locale: lang });
 
   const { target, base } = pack.meta;
   const parts = [
@@ -43,7 +45,7 @@ export async function LearnHero({
       </h1>
       <p className={l.lead}>
         {t("learn.lead", {
-          counts: languageList(parts, DEFAULT_INTERFACE_LANG),
+          counts: languageList(parts, lang),
         })}
       </p>
       <LearnPlay packId={packId} size="hero" />

@@ -12,51 +12,93 @@ import {
   type LangText,
   langText,
 } from "@fluency-arcade/core/game/types";
-import { DEFAULT_INTERFACE_LANG } from "@fluency-arcade/core/i18n/interfaceLangs";
+import {
+  DEFAULT_INTERFACE_LANG,
+  type InterfaceLang,
+  interfaceLangOf,
+} from "@fluency-arcade/core/i18n/interfaceLangs";
 import {
   askableGaps,
   askableWords,
-  coursesFor,
+  listPacks,
   wordsUpToTier,
 } from "@fluency-arcade/core/packs/index";
 import {
   GAP_MARKER,
   type LanguagePack,
+  type PackMeta,
   type WordItem,
 } from "@fluency-arcade/core/packs/types";
 
 /**
  * The public language page (`/learn/korean`): its address and everything it
- * shows, taken from the pack (ADR 0001). Samples are the pack's first
- * askable items, so the page is the same on every build.
+ * shows, taken from the pack (ADR 0001), in the course's base language.
+ * Samples are the pack's first askable items, so the page is the same on
+ * every build.
  */
 
-/** A language's slug: its English name in lower case, words joined by hyphens. */
-export function learnSlug(languageName: string): string {
-  return languageName
+/** The languages a course's page needs: its address and its interface language. */
+export type LearnCourse = Pick<PackMeta, "target" | "base">;
+
+/** Languages named in English, as every slug is: a pack names its languages in its own base language. */
+const englishNames = new Intl.DisplayNames([DEFAULT_INTERFACE_LANG], {
+  type: "language",
+});
+
+/** A name in a URL: lower case, words joined by hyphens. */
+const urlWords = (name: string) =>
+  name
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
-}
-
-export const learnPath = (languageName: string) =>
-  `/learn/${learnSlug(languageName)}`;
 
 /**
- * The courses with a language page: those learned from English, the public
- * pages' language (the other courses' pages are #1067).
+ * A course's slug: its target language's English name for a course learned
+ * from English (`korean`), else both languages' (`english-for-korean-speakers`),
+ * so courses of one target language never clash.
  */
-export const learnCourses = () => coursesFor(DEFAULT_INTERFACE_LANG);
+export function learnSlug({ target, base }: LearnCourse): string {
+  if (base.code === DEFAULT_INTERFACE_LANG) {
+    return urlWords(target.name);
+  }
+
+  const english = (code: string) => urlWords(englishNames.of(code) ?? code);
+
+  return `${english(target.code)}-for-${english(base.code)}-speakers`;
+}
+
+export const learnPath = (course: LearnCourse) => `/learn/${learnSlug(course)}`;
+
+/** The page's interface language: the course's base language (ADR 0037). */
+export const learnLang = ({ base }: LearnCourse): InterfaceLang =>
+  interfaceLangOf(base.code);
+
+/** The courses with a language page: every course, in registry order. */
+export const learnCourses = () => listPacks();
 
 /** Every language page, in registry order. */
-export const learnPaths = () =>
-  learnCourses().map((p) => learnPath(p.target.name));
+export const learnPaths = () => learnCourses().map(learnPath);
 
 /** The pack whose page this slug names, or null for none. */
 export function packIdForSlug(slug: string): string | null {
-  return (
-    learnCourses().find((p) => learnSlug(p.target.name) === slug)?.id ?? null
-  );
+  return learnCourses().find((p) => learnSlug(p) === slug)?.id ?? null;
+}
+
+/**
+ * The pages of the courses teaching this one's target language, by base
+ * language, as hreflang alternates: none when no other course teaches it.
+ * `toPath` gives a course's page, a game page for a game's.
+ */
+export function learnAlternates(
+  course: LearnCourse,
+  courses: readonly LearnCourse[] = learnCourses(),
+  toPath: (c: LearnCourse) => string = learnPath,
+): Record<string, string> | undefined {
+  const same = courses.filter((c) => c.target.code === course.target.code);
+
+  return same.length > 1
+    ? Object.fromEntries(same.map((c) => [c.base.code, toPath(c)]))
+    : undefined;
 }
 
 /** A word and its meaning, each tagged with its language. */

@@ -13,6 +13,8 @@ import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 
 import { numberSayer } from "../../game/minigames/numbers/sayNumber.ts";
 import {
+  learnAlternates,
+  type LearnCourse,
   learnCourses,
   learnPath,
   learnSlug,
@@ -32,8 +34,8 @@ export function learnGames(pack: LanguagePack): ArcadeGame[] {
   return ARCADE_GAMES.filter((g) => g === WORDBIES_ID || dealt.includes(g));
 }
 
-export const learnGamePath = (languageName: string, game: ArcadeGame) =>
-  `${learnPath(languageName)}/${GAME_SLUGS[game]}`;
+export const learnGamePath = (course: LearnCourse, game: ArcadeGame) =>
+  `${learnPath(course)}/${GAME_SLUGS[game]}`;
 
 /** Every language game page's slugs, pack by pack in registry order. */
 export async function learnGameParams() {
@@ -41,7 +43,7 @@ export async function learnGameParams() {
 
   return packs.flatMap((pack) =>
     learnGames(pack).map((game) => ({
-      language: learnSlug(pack.meta.target.name),
+      language: learnSlug(pack.meta),
       game: GAME_SLUGS[game],
     })),
   );
@@ -50,6 +52,25 @@ export async function learnGameParams() {
 /** Every language game page, for the sitemap. */
 export const learnGamePaths = async () =>
   (await learnGameParams()).map((p) => `/learn/${p.language}/${p.game}`);
+
+/** The game pages of the courses teaching this one's target language that deal `game`, by base language, as `learnAlternates`. */
+export async function learnGameAlternates(
+  course: LearnCourse,
+  game: ArcadeGame,
+) {
+  const same = learnCourses().filter(
+    (c) => c.target.code === course.target.code,
+  );
+  const dealing = await Promise.all(
+    same.map(async (c) => learnGames(await loadPack(c.id)).includes(game)),
+  );
+
+  return learnAlternates(
+    course,
+    same.filter((_, i) => dealing[i]),
+    (c) => learnGamePath(c, game),
+  );
+}
 
 /** The pack and game a page's slugs name, or null for a pair with no page. */
 export async function learnGameFor(

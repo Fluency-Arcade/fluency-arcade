@@ -1,10 +1,12 @@
 import type { ArcadeGame } from "@fluency-arcade/core/features/arcade/arcadeGames";
 import { modeName } from "@fluency-arcade/core/game/modeName";
+import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 
 import { ARCADE_ART } from "@/features/arcade/arcadeArt";
 import { learnGamePath } from "@/features/learn/learnGamePage";
-import { getShellTranslations } from "@/i18n/shellTranslations";
+import type { LearnCourse } from "@/features/learn/learnPage";
 
 import { CARD_TONES } from "./LearnGames";
 
@@ -14,14 +16,15 @@ import g from "./learnGame.module.css";
 
 /** The language page's ARCADE list (#895): one link per game page, with its ARCADE card's art and line. */
 export async function LearnArcade({
-  language,
+  lang,
+  course,
   games,
 }: {
-  /** The target language's English name. */
-  language: string;
+  lang: InterfaceLang;
+  course: LearnCourse;
   games: readonly ArcadeGame[];
 }) {
-  const t = await getShellTranslations();
+  const t = await getTranslations({ locale: lang });
 
   return (
     <section className={l.section} aria-labelledby="learn-arcade">
@@ -32,7 +35,7 @@ export async function LearnArcade({
         {games.map((game, i) => (
           <li key={game} className={g.arcadeItem}>
             <Link
-              href={learnGamePath(language, game)}
+              href={learnGamePath(course, game)}
               className={`${l.game} ${g.arcadeLink} ${CARD_TONES[i % CARD_TONES.length]}`}
             >
               <span className={`${a.art} ${ARCADE_ART[game]} ${g.arcadeArt}`} />
