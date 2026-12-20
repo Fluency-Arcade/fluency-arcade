@@ -1,7 +1,14 @@
 import { PRACTICE_MIN_MISSED } from "@fluency-arcade/core/config/game";
+import {
+  offeredTopics,
+  topicWords,
+} from "@fluency-arcade/core/game/minigames/shared/topicWords";
 import { en } from "@fluency-arcade/core/i18n/en";
+import { loadPack } from "@fluency-arcade/core/packs/index";
 import { expect, type Page } from "@playwright/test";
 
+import { openSettings } from "./fixtures/chips";
+import { PACK } from "./fixtures/guest";
 import { right, seedHistory, WORDS, wrong } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
 import { test } from "./fixtures/signedIn";
@@ -10,7 +17,8 @@ import { group, openWordbook } from "./fixtures/wordbook";
 
 /**
  * FOCUS TODAY and PROGRESS over the Wordbook's list (#599, #661): a new
- * account's first week, the trouble words, DUE TODAY following the search,
+ * account's first week, the trouble words, the weakest topic and its PLAY
+ * into Wordbies (#1033), DUE TODAY following the search,
  * PROGRESS's counts jumping to their groups over its weekly charts, and
  * the charts' oldest bar named by its own week.
  */
@@ -30,6 +38,9 @@ test("a new account sees its first week and nothing to practise yet", async ({
     progress(page).getByText(en.wordbook.progress.firstWeekBody),
   ).toBeVisible();
   await expect(focus(page).getByText(en.wordbook.focus.nothing)).toBeVisible();
+  await expect(
+    focus(page).getByRole("group", { name: en.wordbook.focus.weakTopicTitle }),
+  ).toHaveCount(0);
   await expect(
     focus(page).getByRole("link", { name: en.wordbook.play }),
   ).toHaveAttribute("href", "/arcade");
@@ -60,6 +71,52 @@ test("trouble words list the items the account keeps missing, over all time", as
     t("wordbook.focus.troubleRight", { right: 1, total: 4 }),
   );
   await expect(rows).toContainText(t("wordbook.focus.troubleMissed", { n: 3 }));
+});
+
+test("WEAKEST TOPIC is the played topic with the lowest SOLID share, and PLAY opens Wordbies on it", async ({
+  page,
+  signedIn,
+}) => {
+  const pack = await loadPack(PACK);
+  // Two offered topics, each with a word tagged with it alone.
+  const [weak, strong] = offeredTopics(pack, "words").flatMap((topic) => {
+    const word = WORDS.find(
+      (w) => "topics" in w && w.topics?.length === 1 && w.topics[0] === topic,
+    );
+
+    return word ? [{ topic, word }] : [];
+  });
+
+  // Neither word is SOLID yet: the lower right share is the weaker.
+  await seedHistory(signedIn.id, [
+    { daysAgo: 1, rounds: [wrong(weak.word), right(strong.word)] },
+  ]);
+  await openWordbook(page);
+
+  const part = focus(page).getByRole("group", {
+    name: en.wordbook.focus.weakTopicTitle,
+  });
+  const name = en.topics.names[weak.topic];
+
+  await expect(part).toContainText(name);
+  await expect(part).toContainText(
+    t("wordbook.focus.weakTopicSolid", {
+      solid: 0,
+      total: topicWords(pack, weak.topic).length,
+    }),
+  );
+
+  const play = part.getByRole("link", {
+    name: t("wordbook.focus.weakTopicPlayAria", { name: name.toLowerCase() }),
+  });
+
+  await expectHydrated(play);
+  await play.click();
+  await expect(page).toHaveURL(/\/arcade\/wordbies$/);
+  await openSettings(page);
+  await expect(
+    page.getByRole("dialog").getByRole("combobox", { name: en.topics.label }),
+  ).toHaveValue(weak.topic);
 });
 
 test("PROGRESS's counts jump to their groups, over its weekly charts", async ({
