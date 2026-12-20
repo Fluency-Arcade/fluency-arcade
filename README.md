@@ -214,6 +214,8 @@ In Vercel, `BETTER_AUTH_URL`, `BETTER_AUTH_SECRET` and the GitHub id and secret 
 1. Make a Resend account (the free tier sends 3,000 emails a month, 100 a day) and add the domain `fluencyarcade.com`. Add the DNS records it gives at 123reg; they don't touch the existing hello@ forwarding.
 2. Once Resend shows the domain verified, make an API key with sending access and set it as `RESEND_API_KEY` in Vercel's Production environment, then redeploy.
 
+**Feedback**: the account menu's SEND FEEDBACK opens Sentry's User Feedback form, which sends to the web Sentry project (ADR 0020). It shows only when `NEXT_PUBLIC_SENTRY_DSN` is set, so locally it needs that line in `.env.local`. The email to Matt for each new one is a Sentry issue alert on the User Feedback category, set in Sentry's dashboard.
+
 **Schema changes** (ADR 0014): edit `src/server/schema.ts`, run `pnpm db:generate` and commit the new file in `drizzle/`, then `pnpm db:migrate` to apply it to dev. Never edit a migration that is already on `main`; add a new one.
 
 - On the PR, the Migration test makes a throwaway Neon branch from prod, migrates it twice (the second run must find nothing), checks that `schema.ts` and `drizzle/` agree, runs the tests against it and deletes it, even on failure. A PR that touches neither passes in seconds. It needs the `NEON_API_KEY` secret and the `NEON_PROJECT_ID` variable in the repo's Actions settings.
@@ -261,7 +263,7 @@ An app signed by a free Apple ID stops opening after 7 days. Run step 4 again to
 
 The first run makes the native projects in `apps/mobile/ios` and `apps/mobile/android` (not committed; configure them in `app.json`, never by hand). Add a package with `pnpm exec expo install <package>`, which picks the version the Expo SDK needs. The app's checks (`lint`, `typecheck`, `test`, knip, formatting) run with the root ones; native builds don't run on CI yet (#507).
 
-**Signing in and saving.** The app signs in through Better Auth's Expo plugin (ADR 0006): the provider's page opens in the system browser sheet and returns to the app's `fluencyarcade://` scheme, and the session's cookie is kept in the device's secure store. The app can't call server actions, so it uses API routes in `apps/web/src/app/api`, each a thin wrapper around the function the web's server action calls:
+**Signing in and saving.** The app signs in through Better Auth's Expo plugin (ADR 0006): Apple on iPhone and Google sign in natively, sending the provider's ID token to the server. Google's client ids are `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` and `EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID` in `apps/mobile/.env.development` and `.env.production`; the iOS one is empty until Google's iOS client is set up, and until then iPhone signs in to Google in the browser sheet. `apps/mobile/app.config.ts` adds the Google plugin, with the iOS client id reversed as its `iosUrlScheme` once it is set. The other providers' pages open in the system browser sheet and return to the app's `fluencyarcade://` scheme. The session's cookie is kept in the device's secure store. The app can't call server actions, so it uses API routes in `apps/web/src/app/api`, each a thin wrapper around the function the web's server action calls:
 
 | Route | What it does | Server action it matches |
 | --- | --- | --- |

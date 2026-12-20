@@ -13,7 +13,10 @@
     },
     "apps/mobile": {
       "entry": ["src/**/*.test.mts", "scripts/*.mts"],
-      "project": ["src/**/*.{ts,tsx,mts}", "scripts/**/*.mts"]
+      "project": ["src/**/*.{ts,tsx,mts}", "scripts/**/*.mts"],
+      // knip runs app.config.ts with an empty config instead of app.json, so it
+      // misses updates.enabled: false and asks for expo-updates.
+      "expo": { "config": ["app.json"] }
     }
   }
 }

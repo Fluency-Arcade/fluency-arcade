@@ -15,10 +15,19 @@ const ENV_PREFIX: Record<ProviderId, string> = {
   apple: "APPLE",
 };
 
+/**
+ * The mobile app's bundle id (`ios.bundleIdentifier` in `apps/mobile/app.json`),
+ * the audience of the identity tokens Apple's native sheet on iPhone issues.
+ */
+const APP_BUNDLE_IDENTIFIER = "com.fluencyarcade.app";
+
 /** Providers whose client id and secret are set; the rest are left out. */
 export function socialProviders() {
   const out: Partial<
-    Record<ProviderId, { clientId: string; clientSecret: string }>
+    Record<
+      ProviderId,
+      { clientId: string; clientSecret: string; appBundleIdentifier?: string }
+    >
   > = {};
 
   for (const id of PROVIDERS) {
@@ -26,7 +35,14 @@ export function socialProviders() {
     const clientSecret = process.env[`${ENV_PREFIX[id]}_CLIENT_SECRET`];
 
     if (clientId && clientSecret) {
-      out[id] = { clientId, clientSecret };
+      out[id] =
+        id === "apple"
+          ? {
+              clientId,
+              clientSecret,
+              appBundleIdentifier: APP_BUNDLE_IDENTIFIER,
+            }
+          : { clientId, clientSecret };
     }
   }
 

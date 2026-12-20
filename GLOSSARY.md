@@ -413,7 +413,11 @@ The name an account goes by: 3 to 16 Latin letters, digits, spaces, `-` and `_`,
 _Avoid_: Display name, nickname
 
 **Account menu**:
-The menu under the account chip in the top bar: the account's name, then shortcuts to WORDBOOK (with the missed count), DAILY (disabled and marked DONE once today's daily challenge is done), LANGUAGE (opening the language step) and ACCOUNT, then SIGN OUT. Guests see SIGN IN instead.
+The menu under the account chip in the top bar: the account's name, then shortcuts to WORDBOOK (with the missed count), DAILY (disabled and marked DONE once today's daily challenge is done), LANGUAGE (opening the language step), ACCOUNT and SEND FEEDBACK, then SIGN OUT. Guests see SIGN IN instead.
+
+**Feedback**:
+A message (a bug, an idea or something else, with a screenshot if the player adds one) that a signed-in player sends from the account menu's SEND FEEDBACK. It is kept in Sentry with the account id (ADR 0020). Guests can't send it.
+_Avoid_: Bug report, support ticket
 
 **Account page**:
 The page at `/account` that holds an account's settings: its username with CHANGE, its sign-in methods (each LINKED with UNLINK, or LINK; EMAIL shows only once the account has a password; the last one linked can't be unlinked) and DELETE ACCOUNT. Guests who open it land on the hub.
