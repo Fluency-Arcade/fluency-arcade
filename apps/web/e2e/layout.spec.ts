@@ -837,3 +837,61 @@ signedIn(
     }
   },
 );
+
+// The skeleton's rows were shorter than the loaded ones below 768px, so the table grew when it loaded (#1003).
+signedIn(
+  "the BREAKDOWN skeleton's rows are as tall as the loaded rows, at every layout",
+  async ({ page, signedIn: player }) => {
+    await seedHistory(
+      player.id,
+      [60, 30, 10, 1].map((daysAgo) => ({
+        daysAgo,
+        rounds: WORDS.slice(0, 4).map((w) => right(w)),
+      })),
+    );
+
+    for (const by of ["game", "topic"]) {
+      const url = `/wordbook/progress?by=${by}`;
+
+      await page.goto(url);
+      // The page's own streamed skeleton (the shell's), set beside the
+      // loaded table in its view's classes: the first row of each is played.
+      const html = await (await page.request.get(url)).text();
+
+      await page.evaluate((source) => {
+        const live = document.querySelector(
+          "main section[aria-labelledby=breakdown-name]",
+        );
+        const skeleton = new DOMParser()
+          .parseFromString(source, "text/html")
+          .querySelector("[inert] section[aria-labelledby=breakdown-name]");
+
+        if (live && skeleton) {
+          const copy = document.importNode(skeleton, true);
+          const holder = document.createElement("div");
+
+          copy.className = live.className;
+          holder.inert = true;
+          holder.dataset.skeleton = "";
+          holder.append(copy);
+          live.after(holder);
+        }
+      }, html);
+
+      const row = (scope: string) =>
+        page
+          .locator(`${scope} section[aria-labelledby=breakdown-name] li`)
+          .first();
+
+      for (const width of [390, 700, 768, 1280]) {
+        await page.setViewportSize({ width, height: 900 });
+        const [loaded, skeleton] = await Promise.all([
+          row("main").boundingBox(),
+          row("[data-skeleton]").boundingBox(),
+        ]);
+
+        expect(skeleton?.height).toBe(loaded?.height);
+      }
+    }
+  },
+);
