@@ -760,3 +760,37 @@ signedIn(
     expect(await scrollsSideways(page)).toBe(false);
   },
 );
+
+// Four names (TOPIC, #1003) once overran the card between its 600px and 768px layouts.
+signedIn(
+  "the Progress page's BREAKDOWN switch stays inside its card at every layout",
+  async ({ page }) => {
+    await page.goto("/wordbook/progress");
+    const table = page.getByRole("region", {
+      name: en.progressPage.breakdown.name,
+    });
+    const name = table.getByRole("heading", {
+      name: en.progressPage.breakdown.name,
+    });
+    const nav = table.getByRole("navigation", {
+      name: en.progressPage.breakdown.switchLabel,
+    });
+
+    await expect(nav.getByRole("link")).toHaveCount(4);
+
+    for (const width of [390, 600, 768, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      const [card, head, box] = await Promise.all(
+        [table, name, nav].map((l) => l.boundingBox()),
+      );
+      // The card's content edge: as far in from its right as BREAKDOWN is from its left.
+      const edge =
+        (card?.x ?? NaN) * 2 + (card?.width ?? NaN) - (head?.x ?? NaN);
+
+      expect((box?.x ?? NaN) + (box?.width ?? NaN)).toBeLessThanOrEqual(
+        edge + 0.5,
+      );
+      expect(await scrollsSideways(page)).toBe(false);
+    }
+  },
+);
