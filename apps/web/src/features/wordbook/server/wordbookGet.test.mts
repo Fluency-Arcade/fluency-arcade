@@ -51,6 +51,7 @@ const WORDBOOK: AppWordbook = {
       weakTopic: null,
     },
   },
+  missed: 1,
 };
 const ctx = (packId: string) => ({ params: Promise.resolve({ packId }) });
 const get = (path: string) => new Request(`http://localhost${path}`);
