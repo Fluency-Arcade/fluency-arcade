@@ -128,6 +128,12 @@ const ARROW_STEP: Partial<Record<string, number>> = {
  */
 function SettingMenu({ setting }: { setting: GameSetting }) {
   const open = setting.options.filter((o) => !o.off);
+  const grouped = new Set(setting.groups?.flatMap((g) => g.ids));
+  const option = (o: GameSetting["options"][number]) => (
+    <option key={o.id} value={o.id} disabled={o.off}>
+      {o.name}
+    </option>
+  );
   const onKeyDown = (e: KeyEvent<HTMLSelectElement>) => {
     const step = ARROW_STEP[e.key];
     const at = open.findIndex((o) => o.id === setting.value);
@@ -154,10 +160,11 @@ function SettingMenu({ setting }: { setting: GameSetting }) {
         setting.pick(e.target.value);
       }}
     >
-      {setting.options.map((o) => (
-        <option key={o.id} value={o.id} disabled={o.off}>
-          {o.name}
-        </option>
+      {setting.options.filter((o) => !grouped.has(o.id)).map(option)}
+      {setting.groups?.map((g) => (
+        <optgroup key={g.label} label={g.label}>
+          {setting.options.filter((o) => g.ids.includes(o.id)).map(option)}
+        </optgroup>
       ))}
     </Select>
   );

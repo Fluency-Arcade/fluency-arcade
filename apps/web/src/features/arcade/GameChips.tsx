@@ -13,6 +13,7 @@ import { raceTextSetting } from "@/game/minigames/typing-race/raceTextSetting";
 
 import { MinigameHowTo, WordbiesHowTo } from "./GameHowTo";
 import { ReadyChips } from "./ReadyChips";
+import { useGrammar } from "./topicSetting";
 import {
   type GameSetting,
   textSetting,
@@ -41,7 +42,12 @@ export function RaceChips({ pack, signedIn }: ChipsProps) {
   const played = raceTextSetting.useValue();
   const text = textSetting(t, t("race.textLabel"), played, raceTextSetting.set);
   const wordsFrom = useWordsFromSetting("typing-race", pack, signedIn);
-  const topic = useTopicSetting("typing-race", pack, played);
+  const topic = useTopicSetting(
+    "typing-race",
+    pack,
+    played,
+    useGrammar("typing-race", pack),
+  );
 
   return (
     <ReadyChips
@@ -78,7 +84,12 @@ export function DanceChips({ pack, signedIn }: ChipsProps) {
   const answerBy = useAnswerBySetting("listening", played);
   const answerIn = useAnswerInSetting(pack, played);
   const wordsFrom = useWordsFromSetting("listening", pack, signedIn);
-  const topic = useTopicSetting("listening", pack, played);
+  const topic = useTopicSetting(
+    "listening",
+    pack,
+    played,
+    useGrammar("listening", pack),
+  );
 
   return (
     <ReadyChips
