@@ -13,6 +13,7 @@ import {
   dealWordbie,
   wordbieHit,
 } from "@fluency-arcade/core/features/wordbies/wordbiesMatch";
+import { nextVisibleAt } from "@fluency-arcade/core/features/wordbies/wordbiesNext";
 import { wordStrikeRules } from "@fluency-arcade/core/game/minigames/word-strike/wordStrikeRounds";
 import type {
   Difficulty,
@@ -43,8 +44,10 @@ export function wordbiesDraw(
 
 /**
  * The run clock's beat at `at`: arrivals, then the next Wordbie when one is
- * due, dealt from `draw` so that no two on screen share an answer. No draw
- * (before GO) sends none.
+ * due, dealt from `draw` so that no two on screen share an answer. Nothing
+ * until something drawn changes (`nextVisibleAt`), so the duel frame
+ * re-renders only then: a render every beat stalled Android for seconds
+ * (#1116). No draw (before GO) sends no Wordbie.
  */
 export function beatActions(
   state: WordbiesState,
@@ -52,6 +55,10 @@ export function beatActions(
   pack: LanguagePack,
   draw: RoundDraw | null,
 ): WordbiesAction[] {
+  if (at < nextVisibleAt(state)) {
+    return [];
+  }
+
   const clock = { type: "clock", at } as const;
   const clocked = wordbiesReducer(state, clock);
 
