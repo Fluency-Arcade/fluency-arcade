@@ -120,11 +120,6 @@
   list-style: none;
 }
 
-/* A chart of more than 50 letters (100 Chinese characters): twenty to a row, ten on a phone. */
-.chart:has(> :nth-child(51)) {
-  grid-template-columns: repeat(20, minmax(0, 1fr));
-}
-
 .chart .cell {
   width: auto;
   font-size: calc(22px * var(--s));
@@ -434,6 +429,31 @@
   letter-spacing: 3px;
 }
 
+/* CHINESE DONE's first characters: white tiles, wrapping on a phone (board zh-A-done). */
+.doneTiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.doneTile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 56px;
+  font-family: var(--font-words);
+  font-size: 24px;
+  color: var(--ink);
+  background: var(--board);
+  border: 4px solid var(--ink);
+  box-shadow: 4px 4px 0 #000;
+}
+
 .count {
   font-size: calc(17px * var(--s));
   letter-spacing: 2px;
@@ -468,10 +488,6 @@
 
   .chart .cell {
     font-size: 16px;
-  }
-
-  .chart:has(> :nth-child(51)) {
-    grid-template-columns: repeat(10, minmax(0, 1fr));
   }
 }
 

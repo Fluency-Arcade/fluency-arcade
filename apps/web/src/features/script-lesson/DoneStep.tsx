@@ -1,6 +1,8 @@
 "use client";
 
+import { SCRIPT_LESSON } from "@fluency-arcade/core/config/game";
 import type { AskedScript } from "@fluency-arcade/core/features/level-check/levelCheck";
+import { hasChart } from "@fluency-arcade/core/features/script/scriptLesson";
 import type {
   LanguageInfo,
   ScriptLetter,
@@ -19,9 +21,10 @@ import s from "./script.module.css";
 const DONE = { step: "done" } as const;
 
 /**
- * HANGUL DONE: the whole chart in teal and its letter count (CHINESE DONE:
- * every character learnt, and the tones before them, #1045), then AGAIN (the
- * first step) or PLAY (leaves as BACK does).
+ * HANGUL DONE: the whole chart in teal and its letter count, then AGAIN (the
+ * first step) or PLAY (leaves as BACK does). A lesson of characters, with no
+ * chart (CHINESE DONE, board zh-A-done, #1045), has its count, tones
+ * included, under the heading, over a row of its first characters.
  */
 export function DoneStep({
   script,
@@ -44,14 +47,43 @@ export function DoneStep({
 
   useFocusIfLost(play);
 
+  const count = (
+    <span className={s.count}>
+      {t(`script.${script}.count`, { n: letters.length, tones })}
+    </span>
+  );
+
   return (
     <>
       <section className={`${s.panel} ${s.donePanel}`}>
         <h2 className={s.doneHeading}>{t(`script.${script}.done`)}</h2>
-        <ChartStrip letters={letters} state={DONE} language={language} full />
-        <span className={s.count}>
-          {t(`script.${script}.count`, { n: letters.length, tones })}
-        </span>
+        {hasChart(letters) ? (
+          <>
+            <ChartStrip
+              letters={letters}
+              state={DONE}
+              language={language}
+              full
+            />
+            {count}
+          </>
+        ) : (
+          <>
+            {count}
+            <ul
+              className={s.doneTiles}
+              lang={language.code}
+              dir={language.dir}
+              aria-hidden="true"
+            >
+              {letters.slice(0, SCRIPT_LESSON.doneSample).map((l) => (
+                <li key={l.letter} className={s.doneTile}>
+                  {l.letter}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </section>
       <div className={s.foot}>
         <Button variant="outlined" className={l.skip} onClick={onAgain}>
