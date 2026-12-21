@@ -1,0 +1,15 @@
+{
+  "normalization": "NFC",
+  "caseInsensitive": true,
+  "ignoreDiacritics": true,
+  "ignoreLeadingWords": {
+    "es": [
+      "el",
+      "la",
+      "los",
+      "las",
+      "un",
+      "una"
+    ]
+  }
+}

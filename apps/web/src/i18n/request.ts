@@ -12,6 +12,7 @@ import { courseLang, INTL_TIME_ZONE } from "./interfaceLang";
 /** Each interface language's messages, loaded only when that language is shown. */
 const MESSAGES: Record<InterfaceLang, () => Promise<InterfaceText>> = {
   en: async () => (await import("@fluency-arcade/core/i18n/en")).en,
+  es: async () => (await import("@fluency-arcade/core/i18n/es")).es,
   ko: async () => (await import("@fluency-arcade/core/i18n/ko")).ko,
 };
 
