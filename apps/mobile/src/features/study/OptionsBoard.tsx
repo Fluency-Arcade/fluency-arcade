@@ -13,7 +13,8 @@ import { useTranslations } from "use-intl";
 
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
-import { BOARD_SIZES, CycleRow } from "./BoardRows";
+import { BOARD_SIZES } from "./boardArt";
+import { CycleRow } from "./BoardRows";
 import { SizeRow } from "./SizeRow";
 import type { Board, LinkedSet } from "./useStudyBoard";
 

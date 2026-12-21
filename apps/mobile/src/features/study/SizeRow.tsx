@@ -5,7 +5,8 @@ import { useTranslations } from "use-intl";
 
 import { colors, fonts } from "@/theme/theme";
 
-import { BOARD_SIZES, Row, type RowProps } from "./BoardRows";
+import { BOARD_SIZES } from "./boardArt";
+import { Row, type RowProps } from "./BoardRows";
 
 /**
  * SIZE: the platform's slider from `min` to the deck's count (up to

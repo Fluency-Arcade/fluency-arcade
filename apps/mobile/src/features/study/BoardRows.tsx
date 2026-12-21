@@ -1,15 +1,12 @@
 import type { ReactNode } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { PixelArt } from "@/components/ui/PixelArt";
-import { usePlaySound } from "@/features/sound/usePlaySound";
 import { colors, fonts } from "@/theme/theme";
 
-import { PLAY_ROWS, STEP_ROWS } from "./boardArt";
-
-/** The agreed sizes of round 72 option A: arrow buttons, row height, gaps between rows and the labels' size. */
-export const BOARD_SIZES = { arrow: 36, row: 56, gap: 14, label: 13 } as const;
+import { BOARD_SIZES, PLAY_ROWS } from "./boardArt";
+import { StepButton } from "./StepButton";
 
 /** What every row of the options board shares: its label, whether the cursor is on it, whether it is greyed (LEVEL off NEW WORDS, or the skeleton's), and whether its label sits beside it (a tablet) or over it (a phone). */
 export type RowProps = {
@@ -89,6 +86,9 @@ export function CycleRow({
         <View style={styles.value} accessibilityLiveRegion="polite">
           <Text
             numberOfLines={1}
+            // A long deck and its count on a 320dp phone shrink to fit rather than cut the count off.
+            adjustsFontSizeToFit
+            minimumFontScale={0.7}
             style={[
               styles.valueName,
               missed && styles.missed,
@@ -129,45 +129,6 @@ export function CycleRow({
   );
 }
 
-function StepButton({
-  delta,
-  name,
-  off,
-  onStep,
-}: {
-  delta: 1 | -1;
-  name: string;
-  off: boolean;
-  onStep: (delta: 1 | -1) => void;
-}) {
-  const playSound = usePlaySound();
-
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={name}
-      accessibilityState={{ disabled: off }}
-      disabled={off}
-      hitSlop={4}
-      onPress={() => {
-        playSound("toggle");
-        onStep(delta);
-      }}
-      style={({ pressed }) => [
-        styles.arrow,
-        off && styles.arrowOff,
-        pressed && styles.pressed,
-      ]}
-    >
-      <PixelArt
-        rows={delta < 0 ? STEP_ROWS.previous : STEP_ROWS.next}
-        px={2}
-        color={off ? colors.line : colors.ink}
-      />
-    </Pressable>
-  );
-}
-
 const styles = StyleSheet.create({
   row: {
     minHeight: BOARD_SIZES.row,
@@ -192,6 +153,8 @@ const styles = StyleSheet.create({
   cycle: { flex: 1, flexDirection: "row", alignItems: "center", gap: 8 },
   value: { flex: 1, alignItems: "center", gap: 3 },
   valueName: {
+    alignSelf: "stretch",
+    textAlign: "center",
     fontFamily: fonts.pixelBold,
     fontSize: 17,
     letterSpacing: 2,
@@ -199,7 +162,13 @@ const styles = StyleSheet.create({
   },
   missed: { color: colors.rivalInk },
   count: { fontFamily: fonts.pixel, color: colors.softInk },
-  line: { fontFamily: fonts.words, fontSize: 13, color: colors.softInk },
+  line: {
+    alignSelf: "stretch",
+    textAlign: "center",
+    fontFamily: fonts.words,
+    fontSize: 13,
+    color: colors.softInk,
+  },
   dots: { flexDirection: "row", gap: 3 },
   dot: { width: 5, height: 5, backgroundColor: colors.line },
   dotOn: { backgroundColor: colors.ink },
@@ -208,15 +177,4 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.line,
   },
-  arrow: {
-    width: BOARD_SIZES.arrow,
-    height: BOARD_SIZES.arrow,
-    alignItems: "center",
-    justifyContent: "center",
-    borderWidth: 3,
-    borderColor: colors.ink,
-    backgroundColor: colors.white,
-  },
-  arrowOff: { borderColor: colors.line },
-  pressed: { backgroundColor: colors.accentPale },
 });

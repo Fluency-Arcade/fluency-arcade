@@ -1,3 +1,6 @@
+/** The agreed sizes of round 72 option A: arrow buttons, row height, gaps between rows and the labels' size. */
+export const BOARD_SIZES = { arrow: 36, row: 56, gap: 14, label: 13 } as const;
+
 /** The 3 × 5 chevron of WORDBOOK and the scene's STUDY step: it opens another screen. */
 export const CHEVRON_ROWS = ["100", "010", "001", "010", "100"] as const;
 
