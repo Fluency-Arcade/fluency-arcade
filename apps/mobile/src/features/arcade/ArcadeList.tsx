@@ -18,12 +18,12 @@ import {
 import { BORDER, colors, fonts } from "@/theme/theme";
 
 import { ArcadeCard } from "./ArcadeCard";
-import { arcadeRoute } from "./arcadeCards";
+import { arcadeRoute, cardText } from "./arcadeCards";
 
 /**
  * The ARCADE list (#823, round 64 option B, `Ar64BPhone`): one card per
  * game the app has, as equals, each opening its ready screen, where its
- * settings are. Listening and Ticket office without a voice for the
+ * settings are. Dance-off and Ticket office without a voice for the
  * language stay, dimmed.
  */
 export function ArcadeList({ packId }: { packId: string }) {
@@ -92,30 +92,6 @@ function Card({
       onPress={() => router.push(arcadeRoute(game))}
     />
   );
-}
-
-/** A card's name and line: the web's for Wordbies and Ticket office, the app's own plain Typing race and Listening. */
-function cardText(
-  t: ReturnType<typeof useTranslations<never>>,
-  game: AppArcadeGame,
-  language: string,
-): [name: string, line: string] {
-  switch (game) {
-    case "wordbies":
-      return [t("wordbies.name"), t("arcadePage.lines.wordbies")];
-    case "typing-race":
-      return [
-        t("race.appName"),
-        t("minigameInfo.typing-race.description", { language }),
-      ];
-    case "listening":
-      return [
-        t("listening.appName"),
-        t("listening.appDescription", { language }),
-      ];
-    case "numbers":
-      return [t("modes.numbers"), t("arcadePage.lines.numbers")];
-  }
 }
 
 const styles = StyleSheet.create({

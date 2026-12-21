@@ -22,7 +22,7 @@ export const en = {
     "matching-pairs": "Matching pairs",
     /** Typing race, played on the web as an arcade game (#828); the phone app names its own `race.appName`. */
     "typing-race": "Avalanche run",
-    /** Listening, played on the web as an arcade game (#827); the phone app names its own `listening.appName`. */
+    /** Listening, played as an arcade game on the web (#827) and in the phone app (#1118). */
     listening: "Dance-off",
     numbers: "Ticket office",
   } satisfies Record<MinigameId, string>,
@@ -268,11 +268,6 @@ export const en = {
     slower: "SLOWER",
     slowerAria: "Hear it again, slower",
     textLabel: "Text to hear",
-    /** The phone app's name for it, where it has no dance floor; the web calls it Dance-off (`modes.listening`). */
-    appName: "Listening",
-    /** The phone app's card and HOW TO PLAY line: there it is always typed. */
-    appDescription:
-      "Hear a word or a sentence in {language} and type what you hear. Needs sound.",
     answerLabel: "Type what you hear",
     /** The answer box with ANSWER IN set to the base language (#839). */
     meaningLabel: "Type what it means",
@@ -284,7 +279,7 @@ export const en = {
     undo: "UNDO",
     undoAria: "Take back the last word",
   },
-  /** Dance-off, Listening on the web as an arcade game (#827): Boom the boombox calls, and a note hops along the lane to Stik on the beat. */
+  /** Dance-off, Listening as an arcade game (#827, the app's #1118): Boom the boombox calls, and a note hops along the lane to Stik on the beat. */
   danceOff: {
     combo: "COMBO ×{n}",
     comboLost: "COMBO LOST",
@@ -306,6 +301,10 @@ export const en = {
     /** Game over's result, in place of the score. */
     result: "SCORE {score} · STAGE {stage}",
     resultBeat: "BEST COMBO ×{combo} · {bpm} BPM",
+    /** The phone app's HOW TO PLAY, where answers are only typed (no ANSWER BY yet, #1038): its second step, in place of `minigameInfo.listening.steps.1`, and its rule, with no keys. */
+    appTypeStep: "Type what you hear",
+    appRule:
+      "Press REPLAY to hear it again and SLOWER to hear it slower. Spaces and punctuation don't count. The note sets off once it has been said and reaches Stik in 16 beats; each stage the beat gets faster.",
   },
   /** Numbers: a time, a date, a sum, a price or a count heard and typed in digits. */
   numbers: {
