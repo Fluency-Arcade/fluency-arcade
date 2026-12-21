@@ -188,6 +188,7 @@ test("a DUE session with a phrase is kept, so STUDY MORE deals the next cards", 
     }
   }
 
+  await expect(sessionTitle(page, en.study.sets.due)).toBeVisible();
   await rateBoth(first.map((w) => w.target));
 
   const end = sessionEnd(page, en.study.sets.due);
