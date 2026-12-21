@@ -6,6 +6,7 @@ import { LangText } from "@/components/LangText";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
 import { ListenIcon } from "./ListenIcon";
+import { SlowerIcon } from "./SlowerIcon";
 
 /**
  * REPLAY, which says it again (yellow while Boom calls), beside SLOWER,
@@ -13,6 +14,8 @@ import { ListenIcon } from "./ListenIcon";
  * answer box (round 66, option A, boards Ar66A*Phone). With no voice for
  * the language, the prompt is written across the row in their place, so
  * the round can still be played. `live`: they work only while it runs.
+ * `folded` (the keyboard up, round 74): two square icon buttons beside the
+ * answer box, the written prompt on a line of its own over it.
  */
 export function ListeningReplay({
   prompt,
@@ -21,6 +24,7 @@ export function ListeningReplay({
   live,
   say,
   saySlower,
+  folded = false,
 }: {
   prompt: LangTextValue;
   speaking: boolean;
@@ -28,20 +32,27 @@ export function ListeningReplay({
   live: boolean;
   say: () => void;
   saySlower: () => void;
+  folded?: boolean;
 }) {
   const t = useTranslations();
   const canSay = live && !voiceless;
 
   if (voiceless) {
     return (
-      <View style={[styles.row, styles.button, styles.voiceless]}>
+      <View
+        style={[
+          !folded && styles.row,
+          styles.button,
+          folded ? styles.ownLine : styles.voiceless,
+        ]}
+      >
         <LangText t={prompt} numberOfLines={2} style={styles.writtenPrompt} />
       </View>
     );
   }
 
   return (
-    <View style={styles.row}>
+    <View style={folded ? styles.foldedRow : styles.row}>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={t("listening.replayAria")}
@@ -50,12 +61,13 @@ export function ListeningReplay({
         onPress={say}
         style={({ pressed }) => [
           styles.button,
+          folded && styles.square,
           speaking && styles.saying,
           pressed && styles.pressed,
         ]}
       >
-        <ListenIcon saying={speaking} px={1} color={colors.ink} />
-        <Text style={styles.label}>{t("listening.replay")}</Text>
+        <ListenIcon saying={speaking} px={folded ? 2 : 1} color={colors.ink} />
+        {!folded && <Text style={styles.label}>{t("listening.replay")}</Text>}
       </Pressable>
       <Pressable
         accessibilityRole="button"
@@ -63,9 +75,17 @@ export function ListeningReplay({
         accessibilityState={{ disabled: !canSay }}
         disabled={!canSay}
         onPress={saySlower}
-        style={({ pressed }) => [styles.button, pressed && styles.pressed]}
+        style={({ pressed }) => [
+          styles.button,
+          folded && styles.square,
+          pressed && styles.pressed,
+        ]}
       >
-        <Text style={styles.label}>{t("listening.slower")}</Text>
+        {folded ? (
+          <SlowerIcon px={2} color={colors.ink} />
+        ) : (
+          <Text style={styles.label}>{t("listening.slower")}</Text>
+        )}
       </Pressable>
     </View>
   );
@@ -73,6 +93,9 @@ export function ListeningReplay({
 
 const styles = StyleSheet.create({
   row: { flexDirection: "row", gap: 8, marginTop: 10 },
+  foldedRow: { flexDirection: "row", gap: 8 },
+  // An icon alone, folded beside the box.
+  square: { width: 44, paddingHorizontal: 0 },
   button: {
     flexDirection: "row",
     alignItems: "center",
@@ -95,6 +118,8 @@ const styles = StyleSheet.create({
     color: colors.ink,
   },
   voiceless: { alignSelf: "stretch" },
+  // Folded, the written prompt takes the whole line over the box.
+  ownLine: { width: "100%" },
   // Across the row, wrapping: no fit-to-size in a box sized to its text (#1118).
   writtenPrompt: {
     flex: 1,

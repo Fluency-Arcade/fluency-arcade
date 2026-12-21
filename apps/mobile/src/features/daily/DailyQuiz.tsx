@@ -44,7 +44,6 @@ export function DailyQuiz({
   /** BACK once the run is over: the hub, leaving the finished daily out of history. */
   onDone: () => void;
 }) {
-  const t = useTranslations();
   const packId = pack.meta.id;
   const daily = { day };
   const { state, fuseLit, start, submit } = useSoloDuel(
@@ -73,10 +72,9 @@ export function DailyQuiz({
   const over = state.phase === "gameOver";
 
   return (
-    <Screen>
+    <Screen game>
       <DuelFrame
         jolt={state.hurtKey}
-        name={t("daily.tag")}
         onBack={over ? onDone : onBack}
         status={!over && <ItemCount state={state} />}
       >
@@ -125,7 +123,7 @@ function DailyChoices(props: ControlsProps) {
   );
 }
 
-/** "3 / 5": the item on screen of the day's set, in the bar. */
+/** "3 / 5": the item on screen of the day's set, in the HUD row beside the sound button. */
 function ItemCount({ state }: { state: DuelState }) {
   const t = useTranslations();
   const item = { n: dailyItemNumber(state), total: state.dailyTotal ?? 0 };
@@ -139,11 +137,12 @@ function ItemCount({ state }: { state: DuelState }) {
 
 const styles = StyleSheet.create({
   // "3 / 5": the item on screen of the day's set.
+  // In the HUD row beside the sound button, on the light board.
   count: {
     fontFamily: fonts.pixel,
     fontSize: 17,
     letterSpacing: 2,
-    color: colors.board,
+    color: colors.muted,
   },
   strip: {
     paddingHorizontal: 16,

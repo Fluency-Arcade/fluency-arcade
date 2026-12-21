@@ -67,6 +67,12 @@ export const BORDER = 4;
 /** `--px`: one pixel of a pixel heart. */
 export const HEART_PX = 4;
 
+/** A phone game HUD's heart pixel (round 74's slider). */
+export const PHONE_HEART_PX = 3;
+
+/** From this width the screen is a tablet's (the web's 600px breakpoint): a game keeps its card, study mode its panel. */
+export const TABLET_WIDTH = 600;
+
 /** The dark grid's cell. */
 export const GRID_CELL = 16;
 

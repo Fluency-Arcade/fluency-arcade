@@ -1,6 +1,6 @@
 import { beatLoopRate } from "@fluency-arcade/core/game/minigames/listening/danceOff";
 import { createAudioPlayer } from "expo-audio";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
 import { useSettings } from "@/features/settings/SettingsProvider";
 
@@ -18,12 +18,11 @@ player.shouldCorrectPitch = false;
  * `beat.wav` played on repeat by expo-audio's own looping while a round
  * runs (`on`) and the sound button is on, sped up or slowed to the stage's
  * beat like a tape. No timing code: the note's hops run on the fuse, the
- * loop is the player's. It pauses while Boom calls (`setCalling`), so the
- * call is heard, and between rounds, and carries on from where it stopped.
+ * loop is the player's. It pauses when `on` drops (while Boom calls, so the
+ * call is heard, and between rounds), and carries on from where it stopped.
  */
 export function useBeatLoop(on: boolean, fuseMs: number) {
-  const [calling, setCalling] = useState(false);
-  const playing = useSettings().sound === "on" && on && !calling;
+  const playing = useSettings().sound === "on" && on;
 
   useEffect(() => {
     player.setPlaybackRate(beatLoopRate(fuseMs));
@@ -38,6 +37,4 @@ export function useBeatLoop(on: boolean, fuseMs: number) {
 
     return () => player.pause();
   }, [playing]);
-
-  return setCalling;
 }
