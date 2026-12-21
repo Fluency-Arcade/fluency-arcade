@@ -108,6 +108,7 @@ Each run:
 - Once the branch is built, checks pass locally and the demo is recorded, the worker tells you (one message, not `worker_done`) and waits for the review. It answers each review round (see Review), and only when the review is clear does it push, open the PR, watch Checks until green and report done.
 - The issue's **Demo flow** is recorded at desktop and embedded in the PR (see Demo recording). Phone width too, only if the change is phone-specific UI. If the issue has no Demo flow, the worker records the shortest path from the title screen to the change.
 - A part that waits on the spec's **Needs you** (a key, a client id, a capability) is never shipped half-configured: until it arrives, players get the fallback that works (the browser sheet, a hidden control), and docs describe only config that exists.
+- A spec step the worker can't do itself (a check that needs a GUI, a paid account or Matt's machine) is raised with you before review, never handed to Matt in a doc as if done: say what was done instead and what is left for him.
 - Glossary terms are used in code, the PR and commits.
 - Every product decision the worker took is in the issue's **Decisions** as "bot (recommended)".
 - A migration in the PR is additive (`docs/standards/architecture-and-data.md` §7), passes the Migration test, and is never applied to prod by the worker: it reaches prod when Matt merges. The PR's **Decisions** says "Migration `00NN_…` applies to prod automatically on merge (tested on a Neon branch in Migration test)".
