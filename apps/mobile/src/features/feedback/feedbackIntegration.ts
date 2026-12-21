@@ -33,7 +33,10 @@ export const feedbackIntegration = Sentry.feedbackIntegration({
   colorScheme: "light",
   formTitle: text.formTitle,
   messageLabel: text.messageLabel,
-  messagePlaceholder: text.messagePlaceholder,
+  // None, not Sentry's English default: the form sets no placeholder colour,
+  // and Android's under the app's dark theme is near-white on the board. The
+  // label above already asks the question.
+  messagePlaceholder: "",
   isRequiredLabel: text.isRequiredLabel,
   submitButtonLabel: text.submit,
   cancelButtonLabel: text.cancel,
