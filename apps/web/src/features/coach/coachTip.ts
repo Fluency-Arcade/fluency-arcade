@@ -32,7 +32,7 @@ type NamedWord = { itemId: string; note: string | null };
 
 /** An account's stats in one language pack, as the hub coach reads them. */
 export type HubStats = {
-  /** Whether the account has played a round in this pack. */
+  /** Whether the account has a duel or a best score in this pack. */
   played: boolean;
   missedThisWeek: { itemId: string; count: number } | null;
   streak: { lastDay: string; current: number } | null;

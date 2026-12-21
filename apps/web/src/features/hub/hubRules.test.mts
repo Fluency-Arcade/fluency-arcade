@@ -8,7 +8,13 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { gotDown, slowWord, untried, weakerDirection } from "./hubRules.ts";
+import {
+  gotDown,
+  playedGames,
+  slowWord,
+  untried,
+  weakerDirection,
+} from "./hubRules.ts";
 
 const NOW = new Date("2026-12-03T12:00:00Z");
 const daysAgo = (days: number) => new Date(NOW.getTime() - days * 86_400_000);
@@ -74,6 +80,22 @@ describe("untried", () => {
 
   it("has nothing to say once every one the pack deals was played", () => {
     assert.equal(untried(dealable, new Set(dealable)), null);
+  });
+});
+
+describe("playedGames", () => {
+  it("counts a game with a best score and no duel, as Ticket office keeps no duel rows", () => {
+    const played = playedGames(
+      [{ minigameId: "word-strike" }],
+      [{ minigameId: "numbers" }],
+    );
+
+    assert.deepEqual([...played].sort(), ["numbers", "word-strike"]);
+    assert.equal(untried(["numbers", "listening"], played), "listening");
+  });
+
+  it("is empty for an account with no duels and no bests in the pack", () => {
+    assert.equal(playedGames([], []).size, 0);
   });
 });
 

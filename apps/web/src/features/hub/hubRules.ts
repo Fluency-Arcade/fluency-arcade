@@ -45,8 +45,19 @@ export function gotDown(
 }
 
 /**
+ * The games the account has played in a pack: those with a duel row and those
+ * with a best score, since Ticket office keeps a best but no duel rows (#1165).
+ */
+export function playedGames(
+  duels: readonly { minigameId: string }[],
+  bests: readonly { minigameId: string }[],
+): Set<string> {
+  return new Set([...duels, ...bests].map((row) => row.minigameId));
+}
+
+/**
  * Not tried yet: the first minigame in `dealable` (the ARCADE minigames this
- * pack can deal, in the page's order) with no duel in `played`.
+ * pack can deal, in the page's order) not in `played`.
  */
 export function untried<Id extends string>(
   dealable: readonly Id[],
