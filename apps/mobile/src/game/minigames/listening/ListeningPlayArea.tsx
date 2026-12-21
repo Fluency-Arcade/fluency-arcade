@@ -23,17 +23,23 @@ export function ListeningPlayArea(props: PlayAreaProps) {
   const { state, onSubmit } = props;
   const { rounds, outcome } = state;
   const roundNo = rounds.length - (outcome ? 1 : 0);
-  // Measured here, not per round, so a new round never starts in the tall layout first.
-  const [short, setShort] = useState(false);
+  // Measured here, not per round, so a new round never starts in the tall
+  // layout first; and on the whole board, whose height the short layout's
+  // tighter spacing doesn't change, so it can't flip back. The round waits
+  // until it is measured (null), so the first one doesn't flash the wrong
+  // layout; the box doesn't, so it takes focus and opens the keyboard.
+  const [short, setShort] = useState<boolean | null>(null);
 
   return (
-    <View style={styles.play}>
-      <View
-        style={styles.side}
-        onLayout={(e) => setShort(e.nativeEvent.layout.height < COLUMN_HEIGHT)}
-      >
+    <View
+      style={[styles.play, short && styles.playShort]}
+      onLayout={(e) => setShort(e.nativeEvent.layout.height < COLUMN_HEIGHT)}
+    >
+      <View style={[styles.side, short && styles.sideShort]}>
         {/* Keyed by the round's number, so each round is said afresh. */}
-        <ListeningRound key={roundNo} {...props} short={short} />
+        {short !== null && (
+          <ListeningRound key={roundNo} {...props} short={short} />
+        )}
       </View>
       <ListeningAnswer
         round={state.round}
@@ -166,15 +172,18 @@ function SlowerButton({
 }
 
 /**
- * The least room REPLAY over SLOWER and the fuse need, with the speaker
- * over REPLAY's label; with less (the keyboard up on a small phone),
- * REPLAY and SLOWER sit side by side.
+ * The least room the board needs for REPLAY over SLOWER and the fuse, with
+ * the speaker over REPLAY's label, above the box; with less (the keyboard up
+ * on a small phone), REPLAY and SLOWER sit side by side, the spacing
+ * tightens and the outcome is written smaller.
  */
-const COLUMN_HEIGHT = 190;
+const COLUMN_HEIGHT = 340;
 
 const styles = StyleSheet.create({
   play: { flex: 1, gap: 18, padding: 16, paddingBottom: 20 },
+  playShort: { gap: 10, paddingTop: 10, paddingBottom: 10 },
   side: { flex: 1, gap: 14 },
+  sideShort: { gap: 8 },
   controls: { flex: 1, gap: 14 },
   // REPLAY and SLOWER side by side, as the web's strip has them.
   controlsRow: { flexDirection: "row" },

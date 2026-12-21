@@ -55,7 +55,7 @@ export function ListeningFeedback({
           short ? 2 : sentence ? 4 : round.prompt.reading == null ? 2 : 3
         }
         adjustsFontSizeToFit
-        minimumFontScale={0.5}
+        minimumFontScale={short ? 0.7 : 0.5}
         style={[
           styles.written,
           sentence && styles.sentence,
@@ -65,9 +65,9 @@ export function ListeningFeedback({
       {round.translation && (
         <LangText
           t={round.translation}
-          numberOfLines={short ? 1 : 2}
+          numberOfLines={2}
           adjustsFontSizeToFit
-          minimumFontScale={0.6}
+          minimumFontScale={short ? 0.8 : 0.6}
           style={[styles.meaning, short && styles.meaningShort]}
         />
       )}
@@ -108,8 +108,10 @@ const styles = StyleSheet.create({
     color: colors.ink,
     textAlign: "center",
   },
-  panelShort: { gap: 0, paddingVertical: 4 },
-  labelShort: { fontSize: 14 },
-  writtenShort: { fontSize: 22, lineHeight: 26 },
-  meaningShort: { fontSize: 15, lineHeight: 19 },
+  // Two lines each of what was said and its meaning, under the label, in the
+  // room the keyboard leaves on a 320-wide phone, for every pack's longest.
+  panelShort: { gap: 2, paddingHorizontal: 10, paddingVertical: 4 },
+  labelShort: { fontSize: 12, lineHeight: 14 },
+  writtenShort: { fontSize: 16, lineHeight: 19 },
+  meaningShort: { fontSize: 13, lineHeight: 16 },
 });
