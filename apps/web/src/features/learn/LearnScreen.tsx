@@ -43,7 +43,7 @@ export async function LearnScreen({
     <InterfaceText lang={lang}>
       <div className={l.page} style={packVars(pack)}>
         <header className={l.bar}>
-          <Brand place="publicPage" />
+          <Brand place="publicPage" locale={lang} />
           <span className={l.free}>{t("learn.free")}</span>
         </header>
 

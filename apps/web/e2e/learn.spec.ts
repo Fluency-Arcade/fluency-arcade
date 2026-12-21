@@ -1,3 +1,4 @@
+import { GAME_NAME } from "@fluency-arcade/core/config/game";
 import { en } from "@fluency-arcade/core/i18n/en";
 import { ko } from "@fluency-arcade/core/i18n/ko";
 import {
@@ -75,6 +76,11 @@ test("a course learned from Korean has its pages in Korean", async ({
     ),
   ).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("lang", "ko");
+  await expect(
+    page.getByRole("link", {
+      name: textIn("ko")("learn.logoAria", { game: GAME_NAME }),
+    }),
+  ).toBeVisible();
   await expect(page).toHaveTitle(new RegExp(course.target.name));
 
   await page.getByRole("link", { name: new RegExp(name, "i") }).click();
