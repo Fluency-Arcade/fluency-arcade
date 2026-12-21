@@ -2,8 +2,7 @@
  * Listening's typed rounds (#804): the word or sentence is spoken and the
  * player types what they heard, in the language. Plain functions with no
  * React, so they can be tested with `node --test`. Relative imports keep it
- * loadable there. The phone app still deals the four-option rounds in
- * `listeningRounds.ts` until it types too.
+ * loadable there. Both apps deal them (#1107).
  */
 import type { DanceFuse } from "../../../config/game.ts";
 import { isWrongScript } from "../../../lib/script.ts";
@@ -260,7 +259,7 @@ export function startTypedListeningDraw(
   );
 }
 
-/** Listening's typed rules, the web app's: its sample round and its draw. */
+/** Listening's rules, the same in both apps: its sample round and its draw. */
 export const typedListeningRules: RoundRules = {
   id: "listening",
   // The ready screen's round is answered in the language ANSWER IN names (#839),

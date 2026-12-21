@@ -28,10 +28,7 @@ import {
   isBuildable,
 } from "../sentence-building/sentenceBuildingRounds.ts";
 import { topicGaps, topicWords } from "../shared/topicWords.ts";
-import {
-  buildListeningRound,
-  hasListeningSentences,
-} from "./listeningRounds.ts";
+import { hasListeningSentences, heardBases } from "./listeningRounds.ts";
 import {
   buildTypedListeningRound,
   buildTypedListeningSentenceRound,
@@ -425,7 +422,13 @@ describe("a heard word's options (#963)", () => {
 
       for (let i = 0; i < 20; i++) {
         const picked = withWordChoices(pack, word, typed, "toTarget");
-        const meanings = buildListeningRound(pack, word, Math.random);
+        // As PICK deals a word with ANSWER IN set to the base language (#839).
+        const meanings = withWordChoices(
+          pack,
+          word,
+          { ...typed, accepted: heardBases(pack, word) },
+          "toBase",
+        );
 
         assert.ok(!picked.options?.includes(alike), picked.options?.join());
         assert.ok(

@@ -514,6 +514,12 @@ test("the board works by keyboard alone: ↑/↓ move the cursor, ←/→ change
   ]);
   await openStudy(page);
   await expect(option(page, deck)).toContainText(en.study.sets.due);
+  // The deck's count is in, so ← on SIZE has something to step: pressed
+  // before it, the key changes nothing and SIZE then shows all of them.
+  await expect(option(page, size).getByRole("slider")).toHaveAttribute(
+    "aria-valuetext",
+    t("study.count", { n: 2, total: 2 }),
+  );
   // DECK, then DIRECTION (past LEVEL, greyed off NEW WORDS), then SIZE.
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("ArrowDown");

@@ -215,7 +215,7 @@ test("Dance-off: Listening as an arcade game", async ({ page }) => {
     ),
   ).toBeVisible();
   await expect(
-    page.getByRole("group", { name: en.listening.meaningsLabel }),
+    page.getByRole("group", { name: en.listening.picksLabel }),
   ).toHaveCount(0);
   // Said in the device's own voice for the pack's language: the fake es-ES
   // voice is marked default, so only `lang` is set, no voice (#838, #926).
