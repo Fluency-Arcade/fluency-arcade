@@ -337,9 +337,10 @@ test.describe("on the Chinese pack", () => {
       exact: true,
     });
 
-    await expectHydrated(practise);
+    // Seen hydrated at once, well inside the second the voices are waited for.
+    await expectHydrated(practise, [50]);
     // Time stops, so the voices aren't given up for none while PRACTISE waits.
-    await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1));
+    await page.clock.pauseAt(await page.evaluate(() => Date.now() + 200));
     await practise.click();
     await expect(
       page.getByRole("heading", { name: t("script.tonesHeading", { n: 4 }) }),
