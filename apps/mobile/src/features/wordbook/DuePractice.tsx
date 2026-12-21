@@ -31,8 +31,8 @@ const PLAY_ROWS = [
 ] as const;
 
 /**
- * DUE TODAY, as the web's: PRACTISE N DUE opens study mode's DUE deck with
- * its exercise list open (`/study?deck=due`, #786) in the direction counted
+ * DUE TODAY, as the web's: PRACTISE N DUE opens study mode on DUE
+ * (`/study?deck=due`, #1094) in the direction counted
  * here, with about how long it takes and the due tomorrow count under it.
  * Its count is what a practice duel over the DUE items (`duePractice`)
  * could ask. Under `PRACTICE_MIN_MISSED` items it can ask, it is a disabled
