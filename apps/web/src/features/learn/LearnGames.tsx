@@ -1,5 +1,7 @@
+import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
+import { getTranslations } from "next-intl/server";
+
 import type { GameSample } from "@/features/learn/learnPage";
-import { getShellTranslations } from "@/i18n/shellTranslations";
 
 import { LearnGameSample } from "./LearnGameSample";
 
@@ -9,8 +11,14 @@ import l from "./learn.module.css";
 export const CARD_TONES = [l.toneAccent, l.tonePlayer, l.toneRival];
 
 /** The learn page's minigame cards, each with a real item from the pack. */
-export async function LearnGames({ games }: { games: GameSample[] }) {
-  const t = await getShellTranslations();
+export async function LearnGames({
+  lang,
+  games,
+}: {
+  lang: InterfaceLang;
+  games: GameSample[];
+}) {
+  const t = await getTranslations({ locale: lang });
 
   return (
     <section
@@ -34,7 +42,7 @@ export async function LearnGames({ games }: { games: GameSample[] }) {
                 {t(`learn.gameLines.${game.id}`)}
               </span>
             </span>
-            <LearnGameSample sample={game} />
+            <LearnGameSample lang={lang} sample={game} />
           </li>
         ))}
       </ul>

@@ -1,6 +1,7 @@
 /**
- * Unit tests for a study deck's drill on the phone (#883): the practice
- * round STUDY opens on the deck's words, and Flashcards when a drill has
+ * Unit tests for a study deck's drill on the phone (#883, #1094): the
+ * practice round START opens on the deck's words (a sentence drill's on
+ * those with a sentence), and Flashcards when a drill has
  * too few words it can ask.
  *
  *   pnpm test
@@ -34,6 +35,21 @@ describe("drillRoute", () => {
         pathname: "/play/[minigame]",
         params: { minigame, practice: five.join(" ") },
       });
+    }
+  });
+
+  it("plays Gap Guard and Sentence building on the words with a sentence", () => {
+    for (const minigame of ["gap-guard", "sentence-building"] as const) {
+      const route = drillRoute(minigame, pack, ids, "toTarget");
+
+      assert.ok(route);
+
+      const practice = route.params.practice.split(" ");
+
+      assert.equal(route.params.minigame, minigame);
+      assert.ok(!("direction" in route.params));
+      assert.ok(practice.length >= 5 && practice.length < ids.length);
+      assert.ok(practice.every((id) => ids.includes(id)));
     }
   });
 

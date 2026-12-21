@@ -1,6 +1,7 @@
 "use client";
 
 import { PRACTICE_MIN_MISSED } from "@fluency-arcade/core/config/game";
+import { dueHandOff } from "@fluency-arcade/core/features/study/studyOptions";
 import {
   askableIn,
   type DueNow,
@@ -104,9 +105,11 @@ function Practise({
       href="/study?deck=due"
       onNavigate={() => {
         // DUE's deck in study mode opens in the direction counted here, not BOTH.
-        if (pick.kind === "toBase" || pick.kind === "toTarget") {
-          studyDirection.set(pick.kind);
-          studyBoth.set("one");
+        const handOff = dueHandOff(pick.kind);
+
+        if (handOff) {
+          studyDirection.set(handOff.direction);
+          studyBoth.set(handOff.both);
         }
       }}
       className={`${w.gold} ${b.practise}`}

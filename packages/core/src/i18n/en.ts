@@ -28,7 +28,6 @@ export const en = {
   } satisfies Record<MinigameId, string>,
   modesLabel: "Minigame",
   /** The direction switch's name; on means target → base. */
-  directionSwitch: "Reverse direction",
   /** Days as the Wordbook names them (`dayText` in `packages/core/src/lib/dayText.ts`). */
   days: {
     today: "TODAY",
@@ -176,25 +175,50 @@ export const en = {
     pageTitle: "Learn to read",
     group: "GROUP {n} OF {of}",
     groupShort: "{n}/{of}",
+    /** The bar's step while the tones are taught (#1045). */
+    tones: "TONES",
     skip: "SKIP",
     /** The chart strip's name for screen readers. */
     chart: "{done} of {total} letters learnt",
-    meet: "MEET {n} LETTERS",
     meetLabel: "Letters to meet",
-    /** A letter tile's or the drilled letter's name: the letter and its sound. */
+    /** A letter tile's or the drilled letter's name: the letter and its sound, and its meaning where it has one. */
     letter: "{letter}, {sound}",
+    character: "{letter}, {sound}, {meaning}",
     sayLetter: "{letter}: hear it",
     practise: "PRACTISE",
     progress: "Round {n} of {of}",
     sounds: "Sounds",
-    count: "{n} LETTERS",
+    meanings: "Meanings",
+    /** The tones step (#1045): its heading, a tile's label and name, and the tone drill's speaker. */
+    tonesHeading: "{n, plural, =4 {FOUR TONES} other {# TONES}}",
+    tone: "TONE {n}",
+    toneLabel: "Tone {n}: {syllable}, {example}, {meaning}",
+    tonePick: "Tone {n}",
+    tonesLabel: "Tones",
+    hearSyllable: "Hear the syllable",
     again: "AGAIN",
     play: "PLAY",
-    /** By the pack's script: the bar's strip and the end's heading. */
-    hangul: { title: "LEARN HANGUL", done: "HANGUL DONE" },
-    japanese: { title: "LEARN HIRAGANA", done: "HIRAGANA DONE" },
-    han: { title: "LEARN CHINESE", done: "CHINESE DONE" },
+    /** By the pack's script: the bar's strip, MEET's heading, the end's heading and its count (`tones` is how many tones were taught first). */
+    hangul: {
+      title: "LEARN HANGUL",
+      meet: "MEET {n} LETTERS",
+      done: "HANGUL DONE",
+      count: "{n} LETTERS",
+    },
+    japanese: {
+      title: "LEARN HIRAGANA",
+      meet: "MEET {n} LETTERS",
+      done: "HIRAGANA DONE",
+      count: "{n} LETTERS",
+    },
+    han: {
+      title: "LEARN CHINESE",
+      meet: "MEET {n} CHARACTERS",
+      done: "CHINESE DONE",
+      count: "{tones} TONES · {n} CHARACTERS",
+    },
   },
+
   /** A solo game over's offer to move the difficulty, in the games after a level check (board Lv59Adjust). */
   levelNudge: {
     upTitle: "TOO EASY?",
@@ -923,6 +947,9 @@ export const en = {
       forbidden: "Your feedback couldn't be sent from this site.",
       generic:
         "Your feedback couldn't be sent. Check your connection, or turn off an ad blocker, and try again.",
+      /** The mobile app's error alert: its title, and its message when sending fails. */
+      title: "NOT SENT",
+      appGeneric: "Your feedback couldn't be sent. Try again.",
     },
   },
   /** The emails the server sends (plain text, English only, ADR 0037). */
@@ -949,8 +976,6 @@ export const en = {
     sessionTitle: "STUDY · {set}",
     /** The Wordbook's game filter and BY GAME rows name flashcard answers so. */
     flashcards: "Flashcards",
-    chooseDeck: "CHOOSE A DECK",
-    cards: "CARDS",
     wordbook: "WORDBOOK",
     /** The icon button after WORDBOOK that downloads every Wordbook item as an Anki deck (.apkg): its name and tooltip. */
     ankiExport: "Export to Anki",
@@ -1008,39 +1033,11 @@ export const en = {
       summaryMinutes: "{summary} · ~{min, number} MIN",
       nothing: "NOTHING TO STUDY",
     },
-    /** A scene's deck (story mode's STUDY step): its words, all in one session. */
-    sceneWords:
-      "{n, plural, one {word in this scene} other {words in this scene}}",
-    /** A game over's deck (its STUDY MISSED, #925): the words missed in that run, all in one session. */
-    missedWords: "{n, plural, one {word you missed} other {words you missed}}",
     /** MISSED's set name: {game} is the game the words were missed in (Avalanche run, the daily challenge). */
     missedIn: "Missed in {game}",
     missedInDaily: "the daily challenge",
-    dueNow: "{n, plural, one {card due now} other {cards due now}}",
-    dueNone: "Nothing due right now",
-    dueFresh:
-      "No cards yet. Every word you study or play becomes a card, and comes back here when it's due.",
-    tomorrow: "+{n} TOMORROW",
-    /** Under the DUE count with cards due: {min} whole minutes for one session at the account's average answer time, {tomorrow} the cards due tomorrow (left out at 0). */
-    dueMeta:
-      "ABOUT {min, number} MIN{tomorrow, plural, =0 {} other { · +# TOMORROW}}",
-    newCount:
-      "{n, plural, one {word never answered} other {words never answered}}",
-    newNone: "No new words at this difficulty",
-    perSession: "{n} A SESSION",
     study: "STUDY",
     studyCount: "STUDY {n}",
-    /** A deck's STUDY read out: {study} is its label (STUDY 9), {exercise} the study exercise it plays (WORD STRIKE). */
-    studyAria: "{study}, {exercise}",
-    /** The ▾ beside a deck's STUDY, and its exercise list. */
-    chooseExercise: "Choose how to study",
-    /** A drill in a deck's exercise list with fewer words than its practice duel needs, read out with why. */
-    exerciseOffAria:
-      "{exercise}: this deck has {n, plural, one {# word} other {# words}}, needs {need}",
-    dueNoneAria:
-      "Study: nothing is due right now, {n, plural, =0 {none come due tomorrow} one {# card comes due tomorrow} other {# cards come due tomorrow}}",
-    dueFreshAria: "Study: no cards yet",
-    newNoneAria: "Study: no new words at this difficulty",
     guestTitle: "STUDY YOUR WORDS",
     guestBody:
       "Sign in to study the cards that are due and new words from the pack, as flashcards or as a game. You can still play as a guest.",

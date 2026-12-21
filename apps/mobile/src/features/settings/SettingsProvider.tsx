@@ -1,12 +1,11 @@
 import { LEVEL_CHECK } from "@fluency-arcade/core/config/game";
 import type { StoryDifficulty } from "@fluency-arcade/core/features/story/storyRounds";
-import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
+import type { StudyExercise } from "@fluency-arcade/core/features/study/studyExercises";
 import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
 import type { Difficulty, Direction } from "@fluency-arcade/core/game/types";
 import type { Topic } from "@fluency-arcade/core/packs/topics";
 import { createContext, type ReactNode, use, useState } from "react";
 
-import type { AppExercise } from "@/features/study/studyDrill";
 import type {
   AppArcadeGame,
   AppWordGame,
@@ -17,7 +16,6 @@ import {
   readSettings,
   saveOwnDifficulty,
   saveSetting,
-  saveStudyExercise,
   saveTopic,
 } from "./deviceSettings";
 import { difficultyOf, type StoredSettings } from "./storedSettings";
@@ -34,8 +32,9 @@ interface Settings extends StoredSettings {
   setTopic: (game: AppWordGame, text: RaceText, topic: Topic | "all") => void;
   setDirection: (direction: Direction) => void;
   setStudyDirection: (direction: Direction) => void;
-  /** Sets a study deck's exercise, from its list on the shelf. */
-  setStudyExercise: (set: StudySet, exercise: AppExercise) => void;
+  /** Sets the study screen's TYPE, and whether DIRECTION is on BOTH. */
+  setStudyType: (type: StudyExercise) => void;
+  setStudyBoth: (both: "one" | "both") => void;
   setRaceText: (raceText: RaceText) => void;
   setListeningText: (listeningText: RaceText) => void;
   setSoundOn: (on: boolean) => void;
@@ -63,7 +62,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   const set = <
     K extends Exclude<
       keyof StoredSettings,
-      "ownDifficulty" | "topic" | "sentenceTopic" | "studyExercise"
+      "ownDifficulty" | "topic" | "sentenceTopic"
     >,
   >(
     setting: K,
@@ -97,13 +96,8 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
         },
         setDirection: (direction) => set("direction", direction),
         setStudyDirection: (direction) => set("studyDirection", direction),
-        setStudyExercise: (deck, exercise) => {
-          setSettings((s) => ({
-            ...s,
-            studyExercise: { ...s.studyExercise, [deck]: exercise },
-          }));
-          void saveStudyExercise(deck, exercise);
-        },
+        setStudyType: (type) => set("studyType", type),
+        setStudyBoth: (both) => set("studyBoth", both),
         setRaceText: (raceText) => set("raceText", raceText),
         setListeningText: (listeningText) =>
           set("listeningText", listeningText),

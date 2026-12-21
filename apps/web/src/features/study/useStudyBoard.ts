@@ -1,20 +1,16 @@
-import { DIFFICULTIES, STUDY } from "@fluency-arcade/core/config/game";
 import {
-  exerciseOpen,
-  exerciseWords,
-  playedExercise,
-  STUDY_EXERCISES,
-  type StudyDeck,
-  type StudyExercise,
-} from "@fluency-arcade/core/features/study/studyExercises";
+  BOARD_ROWS,
+  type BoardRow,
+  hasWords,
+  openingSet,
+  stepBoard,
+  studyBoard,
+  type StudyChoice,
+} from "@fluency-arcade/core/features/study/studyBoard";
+import type { StudyExercise } from "@fluency-arcade/core/features/study/studyExercises";
 import {
   directionOpen,
-  openingWay,
-  sessionSize,
-  sizeMax,
-  sizeMin,
   stepValue,
-  STUDY_DIRECTIONS,
   type StudyDirection,
 } from "@fluency-arcade/core/features/study/studyOptions";
 import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
@@ -25,22 +21,9 @@ import { flushSync } from "react-dom";
 import { keyOwnedElsewhere } from "@/lib/keys";
 
 import { useSoloSettings } from "../arcade/soloSettings";
-import { boardDeck, boardSets, studyBoth, studyType } from "./studyChoices";
+import { studyBoth, studyType } from "./studyChoices";
 import type { LinkedSet } from "./studyDealing";
 import { studyDirection } from "./studyDirection";
-
-/** The options board's rows, top to bottom (round 72 option A). */
-const BOARD_ROWS = ["deck", "level", "direction", "size", "type"] as const;
-
-export type BoardRow = (typeof BOARD_ROWS)[number];
-
-/** What START plays: the deck, its direction, the exercise and how many cards. */
-export type StudyChoice = {
-  set: StudySet;
-  direction: StudyDirection;
-  type: StudyExercise;
-  size: number;
-};
 
 /**
  * The options board's choices (#1090): DECK opens on the deck a link asks
@@ -80,49 +63,26 @@ export function useStudyBoard({
   const { difficulty, setDifficulty } = useSoloSettings();
   // Fixed as the screen opens, from the shelf alone (no stored setting),
   // so no other row's step changes it.
-  const [openedOn] = useState<StudySet>(
-    () => opening ?? (shelf && shelf.dueDecks.both.words === 0 ? "new" : "due"),
-  );
+  const [openedOn] = useState(() => openingSet(opening, shelf));
   const [set, setSet] = useState(openedOn);
   // Until the player steps DIRECTION, a DUE opening takes the way with
   // cards due when the remembered one has none.
   const [wayPicked, setWayPicked] = useState(false);
   const [chosenSize, setChosenSize] = useState<number | null>(null);
   const [row, setRow] = useState<BoardRow>("deck");
-
-  const single =
-    wayPicked || openedOn !== "due" || shelf === null
-      ? remembered
-      : openingWay(remembered, {
-          toTarget: shelf.dueDecks.toTarget.words,
-          toBase: shelf.dueDecks.toBase.words,
-        });
-  const direction: StudyDirection =
-    both === "both" && storedType === "flashcards" ? "both" : single;
-  const deckOf = (s: StudySet) =>
-    boardDeck(s, shelf, linked, direction, difficulty);
-  const deck = deckOf(set);
-  const type = playedExercise(storedType, deck);
-  const count = exerciseWords(type, deck);
-  const size =
-    count === null
-      ? STUDY.size
-      : sessionSize(
-          chosenSize,
-          count,
-          linked?.set === "missed" && set === "missed",
-          type,
-        );
-  const sets = boardSets(linked);
-  const choice = { set, direction, type, size };
-
-  const open = {
-    deck: (s: StudySet) => hasWords(deckOf(s)),
-    type: (e: StudyExercise) =>
-      deck === null || exerciseOpen(e, exerciseWords(e, deck)),
-    direction: (d: StudyDirection) => directionOpen(d, type),
-    row: (r: BoardRow) => r !== "level" || set === "new",
-  };
+  const board = studyBoard({
+    shelf,
+    link: linked,
+    set,
+    openedOn,
+    wayPicked,
+    remembered,
+    both: both === "both",
+    storedType,
+    chosenSize,
+    difficulty,
+  });
+  const { choice, deck, single, open } = board;
 
   const pickDirection = (d: StudyDirection) => {
     setWayPicked(true);
@@ -155,31 +115,23 @@ export function useStudyBoard({
   const setSize = (n: number) => setChosenSize(n);
 
   const step = (r: BoardRow, delta: 1 | -1) => {
-    switch (r) {
+    const picked = stepBoard(board, r, delta);
+
+    switch (picked?.row) {
       case "deck":
-        pickSet(stepValue(sets, set, delta, open.deck));
+        pickSet(picked.set);
         break;
       case "level":
-        setDifficulty(stepValue(DIFFICULTIES, difficulty, delta, () => true));
+        setDifficulty(picked.difficulty);
         break;
       case "direction":
-        pickDirection(
-          stepValue(STUDY_DIRECTIONS, direction, delta, open.direction),
-        );
+        pickDirection(picked.direction);
         break;
       case "size":
-        if (count !== null) {
-          setSize(
-            Math.max(
-              sizeMin(type, count),
-              Math.min(size + delta, sizeMax(count)),
-            ),
-          );
-        }
-
+        setSize(picked.size);
         break;
       case "type":
-        pickType(stepValue(STUDY_EXERCISES, type, delta, open.type));
+        pickType(picked.type);
         break;
     }
   };
@@ -187,15 +139,15 @@ export function useStudyBoard({
   /** Moves the cursor a row, past LEVEL while it's greyed, and keyboard focus with it when it is on the board. */
   const moveRow = (delta: 1 | -1) => {
     const next = stepValue(BOARD_ROWS, row, delta, open.row);
-    const board = boardRef.current;
+    const el = boardRef.current;
 
     // Committed at once: the next key, which may arrive before React renders
     // (two ↓ in one frame), reads the row it moved to, not the one before.
     flushSync(() => setRow(next));
 
-    if (board?.contains(document.activeElement)) {
+    if (el?.contains(document.activeElement)) {
       // The row itself, not its ▸, so Enter still starts and ←/→ step it.
-      board.querySelector<HTMLElement>(`[data-row="${next}"]`)?.focus();
+      el.querySelector<HTMLElement>(`[data-row="${next}"]`)?.focus();
     }
   };
 
@@ -239,13 +191,8 @@ export function useStudyBoard({
   }, []);
 
   return {
-    choice,
-    deck,
-    count,
-    sets,
+    ...board,
     row,
-    difficulty,
-    open,
     setRow,
     step,
     moveRow,
@@ -263,6 +210,3 @@ const ARROWS: Partial<
   ArrowLeft: { axis: "value", delta: -1 },
   ArrowRight: { axis: "value", delta: 1 },
 };
-
-/** Whether a deck has words to deal, or isn't known yet (the shelf didn't load), so START still deals. */
-const hasWords = (deck: StudyDeck | null) => deck === null || deck.words > 0;

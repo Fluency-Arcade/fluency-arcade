@@ -9,6 +9,7 @@ import { describe, it } from "node:test";
 
 import { DIFFICULTIES, GAME_NAME } from "@fluency-arcade/core/config/game";
 import { en, type InterfaceText } from "@fluency-arcade/core/i18n/en";
+import { ko } from "@fluency-arcade/core/i18n/ko";
 import { coursesFor } from "@fluency-arcade/core/packs/index";
 import { createTranslator } from "next-intl";
 
@@ -121,8 +122,8 @@ describe("learnMetadata", () => {
   const copy = seoCopy("Pixel Quiz", languages, intl);
 
   it("gives each language page its own title, description and canonical path", () => {
-    const korean = learnMetadata(copy, "Korean", "/learn/korean");
-    const spanish = learnMetadata(copy, "Spanish", "/learn/spanish");
+    const korean = learnMetadata(copy, "Korean", { path: "/learn/korean" });
+    const spanish = learnMetadata(copy, "Spanish", { path: "/learn/spanish" });
 
     assert.equal(
       korean.title,
@@ -138,11 +139,43 @@ describe("learnMetadata", () => {
     assert.notEqual(korean.description, spanish.description);
   });
 
+  it("names the page in each other language it has, for hreflang", () => {
+    const languages = {
+      ko: "/learn/english-for-korean-speakers",
+      ja: "/learn/english-for-japanese-speakers",
+    };
+    const english = learnMetadata(copy, "English", {
+      path: languages.ko,
+      languages,
+    });
+    const game = learnGameMetadata(copy, "English", "wordbies", {
+      path: `${languages.ko}/wordbies`,
+      languages,
+    });
+
+    assert.deepEqual(english.alternates, {
+      canonical: languages.ko,
+      languages,
+    });
+    assert.deepEqual(game.alternates?.languages, languages);
+  });
+
+  it("is in the course's base language for a course learned from another one", () => {
+    const korean = seoCopy("Pixel Quiz", ["영어"], {
+      t: createTranslator({ locale: "ko", messages: ko }),
+      locale: "ko",
+    });
+    const page = learnMetadata(korean, "영어", { path: "/x" });
+
+    assert.equal(page.title, "아케이드 단어 게임으로 영어 단어 배우기");
+    assert.match(String(page.description), /영어/);
+  });
+
   it("keeps the description to 150 characters or less", () => {
     for (const language of languages) {
       assert.ok(
-        String(learnMetadata(copy, language, "/learn/x").description).length <=
-          150,
+        String(learnMetadata(copy, language, { path: "/learn/x" }).description)
+          .length <= 150,
         language,
       );
     }
@@ -154,12 +187,9 @@ describe("learnGameMetadata", () => {
   const games = ["wordbies", "typing-race", "listening", "numbers"] as const;
 
   it("titles each game page by its game, its language and what kind of game it is", () => {
-    const dance = learnGameMetadata(
-      copy,
-      "Korean",
-      "listening",
-      "/learn/korean/dance-off",
-    );
+    const dance = learnGameMetadata(copy, "Korean", "listening", {
+      path: "/learn/korean/dance-off",
+    });
 
     assert.equal(dance.title, "Dance-off: a Korean listening game");
     assert.equal(
@@ -176,7 +206,9 @@ describe("learnGameMetadata", () => {
 
   it("names each game's kind for search: word game, typing game, listening game, numbers practice", () => {
     assert.deepEqual(
-      games.map((g) => learnGameMetadata(copy, "Spanish", g, "/x").title),
+      games.map(
+        (g) => learnGameMetadata(copy, "Spanish", g, { path: "/x" }).title,
+      ),
       [
         "Wordbies: a Spanish word game",
         "Avalanche run: a Spanish typing game",
@@ -189,7 +221,9 @@ describe("learnGameMetadata", () => {
   it("gives every page its own description, of 160 characters or less", () => {
     const descriptions = languages.flatMap((language) =>
       games.map((g) =>
-        String(learnGameMetadata(copy, language, g, "/x").description),
+        String(
+          learnGameMetadata(copy, language, g, { path: "/x" }).description,
+        ),
       ),
     );
 

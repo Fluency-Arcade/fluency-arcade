@@ -58,7 +58,7 @@ const dealSchema = z
     missedIds: z.array(z.string().max(64)).max(STUDY.missedMax).optional(),
     /** The exercise STUDY plays; Flashcards when left out. A sentence drill deals only the words it can ask (#882). */
     exercise: z.enum(STUDY_EXERCISES).optional(),
-    /** The study screen's SIZE (#1090); left out (the mobile app's deal), each set's own session size. */
+    /** The study screen's SIZE (#1090, the mobile app's since #1094); left out by an app build from before #1094, each set's own session size, so installed builds keep dealing. */
     size: z.int().min(1).max(HISTORY_LIMITS.maxRounds).optional(),
   })
   .refine(
@@ -135,7 +135,7 @@ async function setIds(
   }
 }
 
-/** Each set's session size when the deal names none (the mobile app's): DUE and the Wordbook's decks `STUDY.dueSession`, NEW WORDS `STUDY.newSession`, a scene and MISSED all of theirs. */
+/** Each set's session size when the deal names none (an app build from before #1094): DUE and the Wordbook's decks `STUDY.dueSession`, NEW WORDS `STUDY.newSession`, a scene and MISSED all of theirs. */
 const SET_SIZES = {
   due: STUDY.dueSession,
   new: STUDY.newSession,

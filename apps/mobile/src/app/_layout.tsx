@@ -17,6 +17,7 @@ import { AppState } from "react-native";
 import { IntlProvider } from "use-intl";
 
 import { authClient } from "@/features/account/authClient";
+import { feedbackIntegration } from "@/features/feedback/feedbackIntegration";
 import { SettingsProvider } from "@/features/settings/SettingsProvider";
 import { StoryStepsProvider } from "@/features/story/StoryStepsProvider";
 import { breadcrumbWithoutQuery } from "@/lib/breadcrumbWithoutQuery";
@@ -33,16 +34,18 @@ import "@formatjs/intl-pluralrules/locale-data/en.js";
 
 // Crash and error reports, with the web's privacy (ADR 0020,
 // `apps/web/src/config/sentry.ts`): with no EXPO_PUBLIC_SENTRY_DSN (a
-// development build) Sentry is off and sends nothing. No tracing, replay,
-// feedback or logs. Of the player, only the account id (`Sentry.setUser` in
-// `Screens`): no default PII, so no IP address, and no typed answer, and
-// requests' breadcrumbs keep no query string. Request bodies and stack frame
-// variables have no switch: this SDK never collects them.
+// development build) Sentry is off and sends nothing. No tracing, replay or
+// logs; feedback from the account menu's SEND FEEDBACK. Of the player, only
+// the account id (`Sentry.setUser` in `Screens`): no default PII, so no IP
+// address, and no typed answer, and requests' breadcrumbs keep no query
+// string. Request bodies and stack frame variables have no switch: this SDK
+// never collects them.
 Sentry.init({
   dsn: envText(process.env.EXPO_PUBLIC_SENTRY_DSN, ""),
   // eslint-disable-next-line @typescript-eslint/no-deprecated -- core deprecates it for `dataCollection`, which the React Native SDK's options leave out: this is still its switch.
   sendDefaultPii: false,
   beforeBreadcrumb: breadcrumbWithoutQuery,
+  integrations: [feedbackIntegration],
 });
 
 // The splash screen stays up until the fonts, the remembered settings and the stored session are in.

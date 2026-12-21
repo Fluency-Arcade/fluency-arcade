@@ -1,12 +1,13 @@
 import { GAME_NAME } from "@fluency-arcade/core/config/game";
-import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
+import {
+  DEFAULT_INTERFACE_LANG,
+  type InterfaceLang,
+} from "@fluency-arcade/core/i18n/interfaceLangs";
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 import { preload } from "react-dom";
 
-import {
-  getShellTranslations,
-  getTranslationsIn,
-} from "@/i18n/shellTranslations";
+import { getTranslationsIn } from "@/i18n/shellTranslations";
 
 import n from "./nav.module.css";
 
@@ -28,7 +29,7 @@ export async function Brand({
   locale,
 }: {
   place: "topBar" | "publicPage" | "languageStep";
-  /** The top bar's language in the static shell; none is the course's. A public page is always in the default one. */
+  /** The top bar's language in the static shell, none for the course's; a public page's own language, none for the default one (named, so no cookie is read). */
   locale?: InterfaceLang;
 }) {
   if (place === "languageStep") {
@@ -53,7 +54,9 @@ export async function Brand({
     );
   }
 
-  const t = await getShellTranslations();
+  const t = await getTranslations({
+    locale: locale ?? DEFAULT_INTERFACE_LANG,
+  });
 
   return (
     <Link

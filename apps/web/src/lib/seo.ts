@@ -50,7 +50,7 @@ export function seoCopy(
       "/terms": t("seo.termsDescription", { game }),
       "/credits": t("seo.creditsDescription", { game }),
     } satisfies Record<IndexedPath, string>,
-    /** A language's public page (`/learn/korean`), by the target language's English name. */
+    /** A language's public page (`/learn/korean`), by the target language's name in `t`'s language. */
     learn: (language: string) => ({
       title: t("seo.learnTitle", { language }),
       description: t("seo.learnDescription", {
@@ -59,7 +59,7 @@ export function seoCopy(
         difficulties: DIFFICULTIES.length,
       }),
     }),
-    /** A language game page (`/learn/korean/dance-off`), by the language's English name and the game. */
+    /** A language game page (`/learn/korean/dance-off`), by the language's name in `t`'s language and the game. */
     learnGame: (language: string, id: ArcadeGame) => {
       const name = modeName(t, id);
       const kind = t(`seo.learnGameKinds.${id}`, { language });
@@ -107,15 +107,21 @@ export function indexedMetadata(
   );
 }
 
+/** A language page's addresses: its own, and every page of it in another language, by language code (hreflang). */
+interface LearnPaths {
+  path: string;
+  languages?: Record<string, string>;
+}
+
 /** A language's public page's metadata (`/learn/korean`), titled like an area page. */
 export function learnMetadata(
   copy: SeoCopy,
   language: string,
-  path: string,
+  { path, languages }: LearnPaths,
 ): Metadata {
   const { title, description } = copy.learn(language);
 
-  return pageMetadata(copy, path, title, description);
+  return pageMetadata(copy, path, title, description, languages);
 }
 
 /** A language game page's metadata (`/learn/korean/dance-off`), titled like an area page. */
@@ -123,11 +129,11 @@ export function learnGameMetadata(
   copy: SeoCopy,
   language: string,
   game: ArcadeGame,
-  path: string,
+  { path, languages }: LearnPaths,
 ): Metadata {
   const { title, description } = copy.learnGame(language, game);
 
-  return pageMetadata(copy, path, title, description);
+  return pageMetadata(copy, path, title, description, languages);
 }
 
 function pageMetadata(
@@ -135,6 +141,7 @@ function pageMetadata(
   path: string,
   title: string | { absolute: string },
   description: string,
+  languages?: Record<string, string>,
 ): Metadata {
   const { game } = copy;
   const fullTitle =
@@ -144,7 +151,9 @@ function pageMetadata(
   return {
     title,
     description,
-    alternates: { canonical: path },
+    alternates: languages
+      ? { canonical: path, languages }
+      : { canonical: path },
     openGraph: {
       type: "website",
       siteName: game,

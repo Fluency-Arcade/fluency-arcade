@@ -518,7 +518,9 @@ export const layerSchema = z.strictObject({
  * A pack's optional script lesson letters (`script.json`, #995): the chart in
  * its order, each letter with its sound (the romanisation shown under it and
  * picked in the drill), the syllable the voice says for it (a lone letter
- * would be read out by its name) and its group, numbered from 1. The checks
+ * would be read out by its name) and its group, numbered from 1. A letter
+ * with a `meaning` (a Chinese character, #1045) is drilled by its meaning
+ * instead of its sound, and such a lesson has no chart strip. The checks
  * beyond shape are `scriptProblems` in `src/features/script/scriptLesson.ts`.
  */
 export const scriptLettersSchema = z
@@ -527,7 +529,38 @@ export const scriptLettersSchema = z
       letter: text,
       sound: text,
       say: text,
+      meaning: text.optional(),
       group: z.number().int().min(1),
     }),
   )
   .min(1);
+
+/**
+ * A pack's optional tones (`tones.json`, #1045), taught before its script
+ * lesson's letters: each tone, tone 1 first, with the marks that write it in
+ * a reading, an example syllable with its letter and meaning (said on tap)
+ * and the pitch line drawn for it, as points in a 100 by 44 box, top down;
+ * and the letters the tone drill plays. Those are the pack's tier-1 words of
+ * one letter that a voice given the letter alone reads one way only (not 为,
+ * wéi or wèi): the audio is the question. The checks beyond shape are
+ * `toneProblems` in `src/features/script/tones.ts`. At most four tones: the
+ * lesson draws four tone colours, on four-column rows.
+ */
+export const scriptTonesSchema = z.strictObject({
+  tones: z
+    .array(
+      z.strictObject({
+        marks: text,
+        syllable: text,
+        example: text,
+        meaning: text,
+        pitch: z
+          .array(z.tuple([z.number(), z.number()]))
+          .min(2)
+          .max(4),
+      }),
+    )
+    .min(2)
+    .max(4),
+  drill: z.array(text).min(1),
+});

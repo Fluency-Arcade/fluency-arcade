@@ -1,10 +1,10 @@
 "use client";
 
+import type { BoardRow } from "@fluency-arcade/core/features/study/studyBoard";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useId } from "react";
 
 import { Button } from "../../components/ui/Button";
-import type { BoardRow } from "./useStudyBoard";
 
 import b from "./board.module.css";
 

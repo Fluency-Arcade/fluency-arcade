@@ -31,16 +31,8 @@ const NONE = {
   },
   topic: { wordbies: null, "typing-race": null, listening: null },
   sentenceTopic: { "typing-race": null, listening: null },
-  studyExercise: {
-    due: null,
-    new: null,
-    trouble: null,
-    learning: null,
-    justMet: null,
-    solid: null,
-    scene: null,
-    missed: null,
-  },
+  studyType: null,
+  studyBoth: null,
 };
 
 describe("parseSettings", () => {
@@ -59,16 +51,8 @@ describe("parseSettings", () => {
       ownDifficulty: {},
       topic: { wordbies: "all", "typing-race": "all", listening: "all" },
       sentenceTopic: { "typing-race": "all", listening: "all" },
-      studyExercise: {
-        due: "flashcards",
-        new: "flashcards",
-        trouble: "flashcards",
-        learning: "flashcards",
-        justMet: "flashcards",
-        solid: "flashcards",
-        scene: "flashcards",
-        missed: "flashcards",
-      },
+      studyType: "flashcards",
+      studyBoth: "one",
     });
   });
 
@@ -86,16 +70,8 @@ describe("parseSettings", () => {
       ownDifficulty: { wordbies: "easy", "typing-race": "hard" },
       topic: { wordbies: "body", "typing-race": "food", listening: "all" },
       sentenceTopic: { "typing-race": "travel", listening: "all" },
-      studyExercise: {
-        due: "word-strike",
-        new: "matching-pairs",
-        trouble: "word-strike",
-        learning: "multiple-choice",
-        justMet: "multiple-choice",
-        solid: "multiple-choice",
-        scene: "multiple-choice",
-        missed: "matching-pairs",
-      },
+      studyType: "gap-guard",
+      studyBoth: "both",
     };
 
     assert.deepEqual(
@@ -197,33 +173,15 @@ describe("parseSettings", () => {
     );
   });
 
-  it("studies a deck as Flashcards for an exercise the app doesn't have", () => {
-    // Gap Guard is a web study exercise the app doesn't offer yet (#882).
-    assert.deepEqual(
-      parseSettings({
-        ...NONE,
-        studyExercise: {
-          due: "gap-guard",
-          new: "juggling",
-          trouble: null,
-          learning: "gap-guard",
-          justMet: "gap-guard",
-          solid: "gap-guard",
-          scene: null,
-          missed: "gap-guard",
-        },
-      }).studyExercise,
-      {
-        due: "flashcards",
-        new: "flashcards",
-        trouble: "flashcards",
-        learning: "flashcards",
-        justMet: "flashcards",
-        solid: "flashcards",
-        scene: "flashcards",
-        missed: "flashcards",
-      },
-    );
+  it("studies Flashcards on one direction for a TYPE or BOTH it doesn't know", () => {
+    const { studyType, studyBoth } = parseSettings({
+      ...NONE,
+      studyType: "juggling",
+      studyBoth: "yes",
+    });
+
+    assert.equal(studyType, "flashcards");
+    assert.equal(studyBoth, "one");
   });
 });
 
