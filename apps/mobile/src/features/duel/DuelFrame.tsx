@@ -47,7 +47,8 @@ const JOLT_X = [0, -10, 10, -8, 8, -4, 0, 0];
  * game whose floor has a minimum, on a short phone with the keyboard up), as
  * the web's page does, and Android keeps the focused box in view; `scroll`
  * "fixed" holds them to the screen's height, for a game over that scrolls its
- * own panel.
+ * own panel. A tap anywhere leaves the keyboard up, as without the scroll:
+ * the answer box keeps it between rounds.
  */
 export function DuelFrame({
   name,
@@ -98,7 +99,7 @@ export function DuelFrame({
         content
       ) : (
         <ScrollView
-          keyboardShouldPersistTaps="handled"
+          keyboardShouldPersistTaps="always"
           contentContainerStyle={
             scroll === "grow" ? styles.scrollGrow : styles.fill
           }
