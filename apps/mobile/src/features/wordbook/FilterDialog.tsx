@@ -15,6 +15,7 @@ import {
 import { useTranslations } from "use-intl";
 
 import { PixelButton } from "@/components/ui/PixelButton";
+import { useReduceMotion } from "@/lib/useReduceMotion";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
 import { FilterFields } from "./FilterFields";
@@ -22,7 +23,9 @@ import { FilterFields } from "./FilterFields";
 /**
  * The filters, the web's phone dialog: the Game, Difficulty and Topic
  * filters, and CLEAR FILTERS while anything narrows the list. Each choice applies at once; × or the
- * device's back closes it.
+ * device's back closes it. It opens with the platform's own fade (the web's
+ * `drawerOpen` drops down; this dialog sits in the middle, not at the
+ * bottom), and at once under Reduce Motion.
  */
 export function FilterDialog({
   filters,
@@ -38,9 +41,14 @@ export function FilterDialog({
   onClose: () => void;
 }) {
   const t = useTranslations();
+  const reduce = useReduceMotion();
 
   return (
-    <Modal transparent animationType="none" onRequestClose={onClose}>
+    <Modal
+      transparent
+      animationType={reduce ? "none" : "fade"}
+      onRequestClose={onClose}
+    >
       <View style={styles.backdrop}>
         <View style={styles.dialog} accessibilityViewIsModal>
           <View style={styles.head}>

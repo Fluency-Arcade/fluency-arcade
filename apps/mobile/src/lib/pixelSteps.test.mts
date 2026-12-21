@@ -6,7 +6,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { heldRange, keyframes, stepRange } from "./pixelSteps.ts";
+import { gridCells, heldRange, keyframes, stepRange } from "./pixelSteps.ts";
 
 /** The value a stepped range gives at `p`, read the way Animated's interpolation does (the first matching segment). */
 function at(range: ReturnType<typeof heldRange>, p: number): number {
@@ -122,5 +122,21 @@ describe("keyframes", () => {
 
     assert.deepEqual(inputRange, [0, 0.6, 0.61, 1]);
     assert.ok(ts.every((t, i) => i === 0 || easing(t) >= easing(ts[i - 1])));
+  });
+});
+
+describe("gridCells", () => {
+  it("reads a sheet's frames left to right, then row by row", () => {
+    assert.deepEqual(gridCells([0, 1, 3, 4, 11], 4), {
+      columns: [0, 1, 3, 0, 3],
+      rows: [0, 0, 0, 1, 2],
+    });
+  });
+
+  it("keeps a one-row sheet on its first row", () => {
+    assert.deepEqual(gridCells([0, 1, 2], 3), {
+      columns: [0, 1, 2],
+      rows: [0, 0, 0],
+    });
   });
 });

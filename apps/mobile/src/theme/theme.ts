@@ -30,6 +30,8 @@ export const colors = {
   accentPale: "#fff1b8",
   wrongPale: "#fce1e7",
   track: "#efe6f2",
+  /** A dashed, switched-off card's edge (`--track-edge`). */
+  trackEdge: "#b9aec6",
   strip: "#efe6f2",
   /** A language tile that isn't picked. */
   tile: "#332c4e",
