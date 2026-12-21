@@ -13,7 +13,7 @@ import type { Round } from "../../game/types.ts";
 import {
   initialWordbies,
   spawnDue,
-  walkedAtResume,
+  walkedAt,
   type WordbiesAction,
   wordbiesBest,
   wordbiesReducer,
@@ -682,15 +682,6 @@ describe("pausing while the tab is hidden", () => {
     assert.equal(spawnDue(play(...resumed), 2_800 + 4_000), true);
   });
 
-  it("tells the scene how far each Wordbie had walked when the run came back", () => {
-    const resumed = play(...paused, { type: "resume", at: 9_000 });
-    const [walker] = resumed.walking;
-
-    assert.equal(resumed.resumedAt, 9_000);
-    assert.equal(walkedAtResume(resumed, walker), 5_000);
-    assert.equal(walkedAtResume(play(...paused), walker), 0);
-  });
-
   it("holds a miss tag through the pause, clearing it once its time is up after", () => {
     const reached = [
       ...started,
@@ -731,6 +722,60 @@ describe("pausing while the tab is hidden", () => {
         .score,
       0,
     );
+  });
+});
+
+describe("walkedAt (#1114)", () => {
+  const walking = [
+    ...started,
+    { type: "spawn", round: round("night"), at: 0 },
+  ] satisfies WordbiesAction[];
+
+  const walkedBy = (...actions: WordbiesAction[]) => {
+    const s = play(...walking, ...actions);
+    const [walker] = s.walking;
+
+    assert.ok(walker);
+
+    return walkedAt(s, walker);
+  };
+
+  it("is how far a Wordbie has walked at the run clock's last beat", () => {
+    assert.equal(walkedBy(), 0);
+    assert.equal(walkedBy({ type: "clock", at: 3_000 }), 3_000);
+  });
+
+  it("leaves out the pause once the run comes back", () => {
+    assert.equal(
+      walkedBy(
+        { type: "clock", at: 5_000 },
+        { type: "pause", at: 5_000 },
+        { type: "resume", at: 9_000 },
+      ),
+      5_000,
+    );
+  });
+
+  it("puts a Wordbie drawn late where the run clock says, a spawn gap from the one before", () => {
+    const s = play(
+      ...walking,
+      { type: "spawn", round: round("day"), at: 2_800 },
+      { type: "clock", at: 9_000 },
+    );
+
+    assert.deepEqual(
+      s.walking.map((w) => walkedAt(s, w)),
+      [9_000, 6_200],
+    );
+  });
+
+  it("is never more than the whole walk, nor less than none", () => {
+    const s = play(...walking, { type: "clock", at: 13_999 });
+    const [walker] = s.walking;
+
+    assert.ok(walker);
+    assert.equal(walkedAt(s, { ...walker, spawnAt: -5_000 }), 14_000);
+    assert.equal(walkedAt(s, { ...walker, spawnAt: 20_000 }), 0);
   });
 });
 
