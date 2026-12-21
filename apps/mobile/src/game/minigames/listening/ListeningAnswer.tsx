@@ -11,7 +11,7 @@ import { colors, fonts } from "@/theme/theme";
  * into, in the language, sent with the keyboard's return key, and the line
  * under it saying spaces and full stops don't count. Once the round is over
  * it turns teal, or pink with what was typed struck through after a miss
- * (a timeout leaves it as it was, as nothing was sent). It stays mounted from the first round to the last, so
+ * (LATE: left grey, as it was never sent). It stays mounted from the first round to the last, so
  * the keyboard stays up between rounds; each round starts it empty.
  */
 export function ListeningAnswer({
@@ -33,11 +33,13 @@ export function ListeningAnswer({
   const text = typed.roundNo === roundNo ? typed.text : "";
   const live = phase === "playing";
   const { code, dir } = round.answerLang;
+  // The web's: teal when right, pink and struck through when missed, and
+  // pink with the text left grey and unstruck when late, as it was never sent.
   const result =
-    outcome && !live && outcome.reason !== "timeout"
+    outcome && !live
       ? outcome.loser === "rival"
         ? styles.right
-        : styles.missed
+        : [styles.missed, outcome.reason === "timeout" && styles.late]
       : null;
 
   // The keyboard's own text: a fast typist's return can land before the last letter is in state.
@@ -77,8 +79,18 @@ export function ListeningAnswer({
 }
 
 const styles = StyleSheet.create({
-  right: { backgroundColor: colors.player },
-  missed: { backgroundColor: colors.rival, textDecorationLine: "line-through" },
+  right: {
+    color: colors.playerInk,
+    backgroundColor: colors.playerPale,
+    borderColor: colors.playerInk,
+  },
+  missed: {
+    color: colors.wrongInk,
+    textDecorationLine: "line-through",
+    backgroundColor: colors.wrongPale,
+    borderColor: colors.wrongInk,
+  },
+  late: { color: colors.muted, textDecorationLine: "none" },
   // Story mode's Hard note under its typed line.
   spacing: {
     marginTop: 8,
