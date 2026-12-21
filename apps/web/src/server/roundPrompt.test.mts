@@ -6,6 +6,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { FLASHCARDS_ID } from "@fluency-arcade/core/config/game";
 import {
   startSession,
   studyRecordOf,
@@ -13,7 +14,12 @@ import {
 } from "@fluency-arcade/core/features/study/flashcards";
 import { listPacks, loadPack } from "@fluency-arcade/core/packs/index";
 
-import { kindAsks, namesPrompt, packPrompts } from "./roundPrompt.ts";
+import {
+  kindAsks,
+  namesPrompt,
+  packPrompts,
+  phraseOptions,
+} from "./roundPrompt.ts";
 
 const prompts = packPrompts({
   words: [{ id: "w1" }, { id: "w2" }],
@@ -104,6 +110,31 @@ describe("a round's prompt", () => {
     assert.ok(namesPrompt(prompts, round("typing", "g1", "w2")));
     assert.ok(!namesPrompt(prompts, round("typing", "g1", "w1")));
     assert.ok(!namesPrompt(prompts, round("typing", "w1", "w2")));
+  });
+});
+
+describe("the phrases a duel may ask", () => {
+  const phrase = round("toTarget", "p1", "p1");
+  const toBase = round("toBase", "p1", "p1");
+
+  it("is either way for a flashcard session", () => {
+    const options = phraseOptions({ minigameId: FLASHCARDS_ID, daily: null });
+
+    assert.ok(namesPrompt(prompts, phrase, options));
+    assert.ok(namesPrompt(prompts, toBase, options));
+  });
+
+  it("is to base only for a daily run, and none for any other game", () => {
+    const daily = phraseOptions({
+      minigameId: "word-strike",
+      daily: { day: "2026-12-21" },
+    });
+    const game = phraseOptions({ minigameId: "word-strike" });
+
+    assert.ok(namesPrompt(prompts, toBase, daily));
+    assert.ok(!namesPrompt(prompts, phrase, daily));
+    assert.ok(!namesPrompt(prompts, toBase, game));
+    assert.ok(!namesPrompt(prompts, phrase, game));
   });
 });
 

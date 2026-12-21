@@ -37,7 +37,12 @@ import { WORDBOOK_TAG } from "../features/wordbook/server/wordbookPage";
 import { getDb } from "./db";
 import { isDuplicate } from "./dbErrors";
 import { addItemStats } from "./itemStats";
-import { namesPrompt, type PackPrompts, packPrompts } from "./roundPrompt";
+import {
+  namesPrompt,
+  type PackPrompts,
+  packPrompts,
+  phraseOptions,
+} from "./roundPrompt";
 import {
   dailyStreak,
   DIRECTIONS,
@@ -151,10 +156,7 @@ function isValidRound(
   return (
     r.stage <= d.stageReached &&
     isTimed(d, r) &&
-    namesPrompt(lookup(pack), r, {
-      daily: d.daily != null,
-      flashcards: d.minigameId === FLASHCARDS_ID,
-    })
+    namesPrompt(lookup(pack), r, phraseOptions(d))
   );
 }
 

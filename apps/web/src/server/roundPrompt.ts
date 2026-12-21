@@ -2,6 +2,7 @@
  * Whether a round sent to word history names a real prompt of the pack:
  * plain functions, so they can be tested with `node --test`.
  */
+import { FLASHCARDS_ID } from "@fluency-arcade/core/config/game";
 import type { PromptKind } from "@fluency-arcade/core/game/types";
 
 /** Word and phrase ids, and the item each gap prompt tests, retired ones included (ids are never reused). */
@@ -61,6 +62,15 @@ const asksPhrase = (
 ) =>
   (daily && kind === "toBase") ||
   (flashcards && (kind === "toBase" || kind === "toTarget"));
+
+/** Which phrases a duel may ask, as `namesPrompt` takes them: a daily run's, or a flashcard session's (#1164). */
+export const phraseOptions = (d: {
+  minigameId: string;
+  daily?: unknown;
+}): { daily: boolean; flashcards: boolean } => ({
+  daily: d.daily != null,
+  flashcards: d.minigameId === FLASHCARDS_ID,
+});
 
 /**
  * Whether the round asks a real prompt of the pack in a way its prompt kind
