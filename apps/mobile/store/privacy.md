@@ -35,7 +35,7 @@ Not collected: location, contacts, photos, audio (the app never asks for the mic
 
 | Data type | Collected | Shared | Optional | Purpose |
 | --- | --- | --- | --- | --- |
-| Personal info › Name | Yes | No | No (required to use the app) | App functionality, Account management |
+| Personal info › Name | Yes | No | Yes (only from Apple or Google sign-in; an email account is named Player) | App functionality, Account management |
 | Personal info › Email address | Yes | No | No | App functionality, Account management |
 | Personal info › User IDs | Yes | No | No | App functionality, Account management |
 | App activity › App interactions | Yes (games, rounds, scores) | No | No | App functionality |
