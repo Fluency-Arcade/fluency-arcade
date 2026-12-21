@@ -93,9 +93,13 @@ It remakes `ios/` and `android/` from `app.json` (they are not committed). Check
 1. Quit Xcode, then from the shell where `SENTRY_AUTH_TOKEN` is exported run `xed ios`: Xcode opens the workspace with the token in its environment, which the build's Sentry step reads.
 2. Select the **FluencyArcade** target → **Signing & Capabilities** → **Team**: your paid team (not the Personal Team). Xcode makes the certificate and profile.
 3. Pick **Any iOS Device (arm64)** as the run destination, then **Product → Archive** (Archive always builds Release).
-4. The first time only, in the Organizer's **Archives**, right-click the archive → **Generate Privacy Report** and check that every API category in it has a reason. Every library the app uses declares its own today, so `app.json` has no `ios.privacyManifests`; if Apple's email after an upload names a missing reason, add it there as Expo's [privacy manifests guide](https://docs.expo.dev/guides/apple-privacy/) shows.
+4. The first time only, in the Organizer's **Archives**, right-click the archive → **Generate Privacy Report** and compare it with **Privacy manifest** below: every required-reason API category in it should have a reason. If one doesn't, or Apple's email after an upload names a missing reason, add it to `ios.privacyManifests` in `app.json` as Expo's [privacy manifests guide](https://docs.expo.dev/guides/apple-privacy/) shows.
 5. **Distribute App → App Store Connect → Distribute**. The build shows in App Store Connect's TestFlight tab after processing (about 15 minutes). The export-compliance question is already answered (`usesNonExemptEncryption: false`: the app uses only HTTPS).
 6. In TestFlight, add yourself to an internal group and install with the TestFlight app.
+
+### Privacy manifest
+
+Checked on 21 December 2026 (#507) with an unsigned Release archive of version 1.0.0 (`xcodebuild … archive CODE_SIGNING_ALLOWED=NO`): the archived app holds 22 privacy manifests, its own (React Native's aggregation of the statically linked libraries) and one per library bundle or framework. Between them they declare UserDefaults (CA92.1, C56D.1), FileTimestamp (C617.1, 0A2A.1, 3B52.1), SystemBootTime (35F9.1) and DiskSpace (E174.1, 85F4.1). The required-reason APIs each binary calls: the app binary (with Sentry, expo-updates and the other static libraries) FileTimestamp, SystemBootTime and UserDefaults, all in the app's own manifest; React FileTimestamp, SystemBootTime and UserDefaults, in its own; ExpoFileSystem FileTimestamp, in its own; ReactNativeDependencies and Hermes FileTimestamp, under C617.1. None is undeclared, so `app.json` has no `ios.privacyManifests`. Xcode's Organizer report, which only the Xcode window makes, wasn't generated; step 4 compares it with this on the first upload.
 
 ### Android: Play internal testing
 
