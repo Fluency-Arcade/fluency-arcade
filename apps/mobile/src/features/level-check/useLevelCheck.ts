@@ -14,6 +14,7 @@ import type { Difficulty } from "@fluency-arcade/core/game/types";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { randomUUID } from "expo-crypto";
+import { useNavigation } from "expo-router";
 import { use, useReducer } from "react";
 
 import { saveGame } from "@/features/duel/accountSaves";
@@ -40,6 +41,7 @@ export function useLevelCheck(
   const { setLevelDifficulty, finishLevelCheck } = useSettings();
   const queryClient = useQueryClient();
   const leaving = useInFlight<"leave">();
+  const navigation = useNavigation();
   // One promise per pack (`loadPack` shares it), so `use` waits once.
   const pack = use(loadPack(packId));
   const { data: madeUp } = useSuspenseQuery(madeUpQuery(packId));
@@ -51,8 +53,12 @@ export function useLevelCheck(
   );
   const script = askedScript(pack);
 
-  /** Sets the difficulty found (none on SKIP) and leaves the check. */
+  /** Sets the difficulty found (none on SKIP) and leaves the check; nothing while a save is leaving, as on the web. */
   const finish = (difficulty: Difficulty | null) => {
+    if (leaving.busy !== null) {
+      return;
+    }
+
     finishLevelCheck(difficulty);
     onDone?.();
   };
@@ -69,7 +75,10 @@ export function useLevelCheck(
     dispatch({ type: "topics" });
   };
 
-  /** Saves the words TOPICS YOU KNOW? proved, if any, then leaves; offline, it leaves unsaved. */
+  /**
+   * Saves the words TOPICS YOU KNOW? proved, if any, then leaves; offline, it
+   * leaves unsaved. A player who went back meanwhile isn't moved again.
+   */
   const saveAndLeave = async (saved: readonly string[]) => {
     const save = knownWordsSave(randomUUID(), packId, saved);
 
@@ -80,7 +89,12 @@ export function useLevelCheck(
       await queryClient.invalidateQueries(wordbookQuery(packId));
     }
 
-    finish(null);
+    finishLevelCheck(null);
+
+    // The system back can leave while the save runs; then this screen is gone.
+    if (navigation.isFocused()) {
+      onDone?.();
+    }
   };
 
   const leave = (saved: readonly string[]) => {

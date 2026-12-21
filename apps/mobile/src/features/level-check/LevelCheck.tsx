@@ -55,6 +55,7 @@ export function LevelCheck({
         step={state.step}
         scriptAsked={script !== null}
         place={place}
+        busy={leaving}
         // BACK on a retake leaves as it is; SKIP also marks the check had.
         onBack={() => (place === "retake" ? onDone?.() : finish(null))}
       />
