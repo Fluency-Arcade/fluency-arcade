@@ -1,6 +1,7 @@
 import { RULES } from "@fluency-arcade/core/config/game";
 import {
   initialWordbies,
+  type WordbiesAction,
   wordbiesReducer,
   type WordbiesState,
 } from "@fluency-arcade/core/features/wordbies/wordbies";
@@ -20,7 +21,7 @@ import { usePlaySound } from "@/features/sound/usePlaySound";
 import { runPauseAction } from "./wordbiesLayout";
 import { answerAction, beatActions, wordbiesDraw } from "./wordbiesRun";
 
-/** The run clock's beat: how often Wordbies are checked for arriving and the next one for setting off. */
+/** The run clock's beat: how often it checks whether anything drawn changes (`beatActions`). */
 const CLOCK_MS = 50;
 
 /**
@@ -52,6 +53,18 @@ export function useWordbies(
   }, [state]);
 
   useWordbiesSounds(state);
+
+  /**
+   * Sends the clock's or an answer's action, and moves the run on in
+   * `stateRef` at once, so a beat before the next render reads the run as
+   * it now is. Read from the last render instead, every beat dealt the same
+   * spawn again: on Android a deal can take longer than a beat, so the beats
+   * ran back to back and React never rendered, for seconds (#1116).
+   */
+  const send = (action: WordbiesAction) => {
+    stateRef.current = wordbiesReducer(stateRef.current, action);
+    dispatch(action);
+  };
 
   // Missed items read after GO are worked in from then on.
   useEffect(() => {
@@ -91,7 +104,7 @@ export function useWordbies(
       pack,
       drawRef.current,
     )) {
-      dispatch(action);
+      send(action);
     }
   });
 
@@ -117,7 +130,7 @@ export function useWordbies(
 
   /** An answer entered; the input keeps what was typed while a wrong answer's stun locks it. */
   const answer = (given: string) =>
-    dispatch(answerAction(stateRef.current, pack, given, performance.now()));
+    send(answerAction(stateRef.current, pack, given, performance.now()));
 
   /** The scene's size changed: its walk, a Wordbie and its widest tag, in points, so they never overlap (#1115). */
   const room = (walk: number, wordbie: number, tag: number) =>
