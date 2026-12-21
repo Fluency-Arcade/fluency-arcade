@@ -6,19 +6,21 @@ import {
   travellerAt,
 } from "@fluency-arcade/core/game/minigames/numbers/ticketOffice";
 import { useState } from "react";
-import { StyleSheet, View } from "react-native";
+import { StyleSheet, useWindowDimensions, View } from "react-native";
 
 import { Stik } from "@/features/coach/Stik";
 import type { PlayAreaProps } from "@/game/controlsProps";
+import { useKeyboardUp } from "@/lib/useKeyboardUp";
 import { useReduceMotion } from "@/lib/useReduceMotion";
-import { BORDER, colors } from "@/theme/theme";
+import { BORDER, colors, SHORT_HEIGHT } from "@/theme/theme";
 
+import { useSpokenWord } from "../listening/useSpokenWord";
 import { Hatch } from "./Hatch";
 import { Platform, Queue } from "./Platform";
 import { Points, SceneBands } from "./SceneBands";
 import { FLOOR, openFloor, standing, WINDOW_X } from "./sceneLayout";
 import { Stepping } from "./Stepping";
-import { BlankTicket, Ticket } from "./Ticket";
+import { TicketStrip } from "./TicketStrip";
 import { TravellerSprite } from "./TravellerSprite";
 
 /**
@@ -26,6 +28,11 @@ import { TravellerSprite } from "./TravellerSprite";
  * at a station ticket kiosk. The platform fills the board between the HUD
  * and the ticket printing under it, from the ready screen (the shutter
  * down, the queue already waiting, the ticket greyed out) to the last round.
+ * While the keyboard is up on a short phone, REPLAY and SLOWER fold to icons
+ * beside the ticket and the strip under the scene tightens, so the scene
+ * keeps room for the traveller and their bubble (#1173). Each round's
+ * saying is kept here, not in the hatch, so both can use it while the
+ * ticket stays mounted between rounds and the keyboard stays up.
  */
 export function TicketOffice({
   state,
@@ -44,6 +51,16 @@ export function TicketOffice({
   // written round's bubble reaches its right edge.
   const [scene, setScene] = useState({ width: 0, height: 0 });
   const floor = scene.height ? openFloor(scene.height) : FLOOR.open;
+  // A sum is shown with + and − but said in the pack's words (#964); nothing is said before the first round.
+  const spoken = useSpokenWord(
+    round.said ?? round.prompt,
+    pack.meta.target.voices,
+    onSpoken,
+    waiting ? null : roundNo,
+  );
+  // With the keyboard up on a short phone, REPLAY and SLOWER fold beside the ticket (#1173).
+  const short = useWindowDimensions().height < SHORT_HEIGHT;
+  const folded = useKeyboardUp() && short && !waiting;
 
   return (
     <View style={styles.office}>
@@ -61,6 +78,8 @@ export function TicketOffice({
           floor={floor}
           shutter={waiting}
           opening={phase === "countdown"}
+          // Folded, the scene is too short for the awning over the traveller's head.
+          awning={!folded}
           stik={
             <Stik
               key={fxKey}
@@ -80,10 +99,10 @@ export function TicketOffice({
                   fuseLit={fuseLit}
                   who={travellerAt(state.castSeed, roundNo)}
                   walkUp={roundNo > 0}
-                  voices={pack.meta.target.voices}
+                  spoken={spoken}
                   scene={scene}
                   floor={floor}
-                  onSpoken={onSpoken}
+                  folded={folded}
                 />
               )}
               <Points state={state} />
@@ -92,20 +111,14 @@ export function TicketOffice({
         />
         <SceneBands state={state} />
       </View>
-      <View style={styles.strip}>
-        <View style={styles.slot} />
-        {waiting ? (
-          <BlankTicket />
-        ) : (
-          <Ticket
-            round={round}
-            roundNo={roundNo}
-            phase={phase}
-            outcome={outcome}
-            onSubmit={onSubmit}
-          />
-        )}
-      </View>
+      <TicketStrip
+        state={state}
+        spoken={spoken}
+        roundNo={roundNo}
+        waiting={waiting}
+        folded={folded}
+        onSubmit={onSubmit}
+      />
     </View>
   );
 }
@@ -168,25 +181,5 @@ const styles = StyleSheet.create({
     backgroundColor: colors.ink,
     borderTopWidth: BORDER,
     borderColor: colors.ink,
-  },
-  // One height in every state, so the scene above never jumps.
-  strip: {
-    alignItems: "center",
-    justifyContent: "center",
-    minHeight: 170,
-    paddingHorizontal: 10,
-    paddingTop: 14,
-    paddingBottom: 24,
-    backgroundColor: colors.track,
-    borderTopWidth: BORDER,
-    borderColor: colors.ink,
-  },
-  slot: {
-    position: "absolute",
-    top: 0,
-    alignSelf: "center",
-    width: "92%",
-    height: 10,
-    backgroundColor: colors.night,
   },
 });

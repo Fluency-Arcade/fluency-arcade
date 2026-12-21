@@ -1409,6 +1409,8 @@ for (const { pack, voice, script, groups, letters } of [
     test(`${en.script[script].title} keeps its shape from the first group to the last, at 320 and 390`, async ({
       page,
     }) => {
+      // Every group's drill, at two widths: Hangul's groups took WebKit past the default 30s (#1177's CI).
+      test.slow();
       await page.clock.install();
 
       for (const width of [320, 390]) {

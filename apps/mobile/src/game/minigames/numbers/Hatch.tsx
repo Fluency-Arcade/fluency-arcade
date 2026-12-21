@@ -4,7 +4,6 @@ import {
   type Traveller,
   travellerFace,
 } from "@fluency-arcade/core/game/minigames/numbers/ticketOffice";
-import type { LanguageInfo } from "@fluency-arcade/core/packs/types";
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
@@ -12,9 +11,10 @@ import { useTranslations } from "use-intl";
 import { useReduceMotion } from "@/lib/useReduceMotion";
 import { colors } from "@/theme/theme";
 
-import { useSpokenWord } from "../listening/useSpokenWord";
+import type { useSpokenWord } from "../listening/useSpokenWord";
 import {
   BUBBLE,
+  BUBBLE_SIDE,
   bubbleLeft,
   bubbleMaxWidth,
   bubbleScale,
@@ -34,37 +34,37 @@ const PATIENCE_LOW = 3;
 
 /**
  * The traveller at the kiosk's window for one round: they walk up from the
- * queue (`walkUp`; the first is already there) and ask aloud in the device's
- * voice, and their speech bubble holds REPLAY and SLOWER, the words written
- * out for a pack with number spelling (#878), and their patience, the fuse.
- * Once the round is over the bubble shows what they said, and they hop when
- * served or go cross. Mount it once per round, so each round is said afresh.
+ * queue (`walkUp`; the first is already there) and ask aloud (`spoken`, the
+ * round's saying), and their speech bubble holds REPLAY and SLOWER, the
+ * words written out for a pack with number spelling (#878), and their
+ * patience, the fuse. Once the round is over the bubble shows what they
+ * said, and they hop when served or go cross. `folded` (the keyboard up on
+ * a short phone): REPLAY and SLOWER are beside the ticket, and the bubble
+ * stands beside the traveller, over the kiosk, as the scene has no room
+ * over their head (#1173). Mount it once per round.
  */
 export function Hatch({
   state,
   fuseLit,
   who,
   walkUp,
-  voices,
+  spoken,
   scene,
   floor,
-  onSpoken,
+  folded,
 }: {
   state: DuelState;
   fuseLit: number;
   who: Traveller;
   walkUp: boolean;
-  /** The pack's preferred voices for its language, best first. */
-  voices: LanguageInfo["voices"];
+  spoken: ReturnType<typeof useSpokenWord>;
   /** The scene's size, once laid out. */
   scene: { width: number; height: number };
   /** The ground line's height over the scene's bottom, in art rows. */
   floor: number;
-  onSpoken: () => void;
+  folded: boolean;
 }) {
   const { round, phase, outcome, promptSpoken } = state;
-  // A sum is shown with + and − but said in the pack's words (#964).
-  const spoken = useSpokenWord(round.said ?? round.prompt, voices, onSpoken);
   const face = travellerFace({
     phase,
     outcome,
@@ -76,7 +76,8 @@ export function Hatch({
   const [walking, setWalking] = useState(walkUp);
   // The bubble's size as laid out: a short scene draws it smaller to fit, a narrow one further left.
   const [bubble, setBubble] = useState({ width: 0, height: 0 });
-  const scale = bubbleScale(scene.height, floor, bubble.height);
+  // Folded, the scene has no room over the head: the bubble stands beside them.
+  const scale = folded ? 1 : bubbleScale(scene.height, floor, bubble.height);
   const shown = walking && !still ? "walk" : face;
   const atWindow = { ...standing(WINDOW_X), zIndex: 7 };
   // Keyed by face, so a hop or a fume plays from its start.
@@ -103,18 +104,24 @@ export function Hatch({
 
           setBubble({ width, height });
         }}
-        style={[
-          styles.bubble,
-          {
-            left: bubbleLeft(scene.width, bubble.width * scale),
-            maxWidth: bubbleMaxWidth(scene.width, !!round.written) / scale,
-            transform: [{ scale }],
-          },
-        ]}
+        style={
+          folded
+            ? styles.side
+            : [
+                styles.bubble,
+                {
+                  left: bubbleLeft(scene.width, bubble.width * scale),
+                  maxWidth:
+                    bubbleMaxWidth(scene.width, !!round.written) / scale,
+                  transform: [{ scale }],
+                },
+              ]
+        }
       >
         <SpeechBubble
           state={state}
           spoken={spoken}
+          folded={folded}
           sceneWidth={scene.width}
           patience={<Patience lit={fuseLit} waiting={!promptSpoken} />}
         />
@@ -160,6 +167,16 @@ const styles = StyleSheet.create({
     gap: 6,
     // Drawn smaller from over the traveller's head.
     transformOrigin: "left bottom",
+  },
+  // Beside the traveller, ending at their window, over the kiosk.
+  side: {
+    position: "absolute",
+    bottom: pt(BUBBLE_SIDE.feet),
+    left: pt(BUBBLE_SIDE.left),
+    width: pt(WINDOW_X - BUBBLE_SIDE.left) - BUBBLE_SIDE.tail,
+    zIndex: 11,
+    alignItems: "flex-end",
+    gap: 6,
   },
   patience: {
     flexDirection: "row",

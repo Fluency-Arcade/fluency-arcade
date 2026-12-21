@@ -42,7 +42,8 @@ export function BlankTicket() {
 
 /**
  * The round's ticket (round 63, `Tk63Tickets`): the stub shows the kind and
- * the ticket's number, the line the question, then the answer boxes. A right
+ * the ticket's number, the line the question (not while `folded`, the
+ * keyboard up on a short phone, #1173), then the answer boxes. A right
  * answer prints it PAID and lifts it to the traveller; a miss makes it VOID,
  * with what it was under it, after TOO SLOW on a time-out (round 68). The
  * screen reader hears "Right" or "Wrong, it was 03:45".
@@ -53,12 +54,14 @@ export function Ticket({
   phase,
   outcome,
   onSubmit,
+  folded,
 }: {
   round: Round;
   roundNo: number;
   phase: Phase;
   outcome: Outcome | null;
   onSubmit: (answer: string) => void;
+  folded: boolean;
 }) {
   const t = useTranslations();
   const kind = numberKindOf(round);
@@ -79,7 +82,7 @@ export function Ticket({
         <TicketFrame
           stub={t(`numbers.kinds.${kind}`)}
           no={t("numbers.ticketNo", { n: ticketNo(roundNo) })}
-          ask={t(`numbers.asks.${kind}`)}
+          ask={folded ? undefined : t(`numbers.asks.${kind}`)}
         >
           <AnswerBoxes
             round={round}
@@ -106,7 +109,7 @@ export function Ticket({
         <View
           accessibilityElementsHidden
           importantForAccessibility="no-hide-descendants"
-          style={styles.itWas}
+          style={[styles.itWas, folded && styles.foldedItWas]}
         >
           {outcome?.reason === "timeout" && (
             <View style={styles.tooSlow}>
@@ -192,6 +195,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: 8,
   },
+  // Folded, the ticket is narrower than the line: it runs left, under the icons, not off the screen.
+  foldedItWas: { justifyContent: "flex-end" },
   tooSlow: {
     flexDirection: "row",
     alignItems: "center",

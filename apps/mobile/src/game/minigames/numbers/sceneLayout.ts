@@ -104,6 +104,14 @@ export const FACES: Record<
 /** The traveller at the window's speech bubble: its bottom over their head, and its left. */
 export const BUBBLE = { feet: 43, left: 96, maxWidth: 108 } as const;
 
+/**
+ * The speech bubble while the keyboard is up on a short phone
+ * (#1173): beside the traveller at the window instead of over their head,
+ * its bottom `feet` art rows over the ground box's bottom (the ground line
+ * is 60 up), from `left` to the window, less its tail's `tail` points.
+ */
+export const BUBBLE_SIDE = { feet: 60, left: 4, tail: 12 } as const;
+
 /** Art rows a scene keeps over the ground line for the traveller at the window and their bubble before the ground drops. */
 const ROOM_OVER_GROUND = 100;
 
