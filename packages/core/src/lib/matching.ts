@@ -32,7 +32,7 @@ function foldLetters(s: string, settings: MatchingSettings, lang: string) {
   )) {
     folded = folded
       .replaceAll(from, to)
-      .replaceAll(from.toLocaleUpperCase(lang), to.toLocaleUpperCase(lang));
+      .replaceAll(from.toUpperCase(), to.toUpperCase());
   }
 
   return folded;
@@ -43,10 +43,9 @@ function stripLeading(
   s: string,
   words: readonly string[],
   form: string,
-  lang: string,
 ): string {
   const candidates = words
-    .map((w) => w.normalize(form).toLocaleLowerCase(lang))
+    .map((w) => w.normalize(form).toLowerCase())
     .sort((a, b) => b.length - a.length);
 
   for (const w of candidates) {
@@ -63,9 +62,8 @@ function splitElided(
   s: string,
   words: readonly string[],
   form: string,
-  lang: string,
 ): [string, string] | null {
-  for (const w of words.map((w) => w.normalize(form).toLocaleLowerCase(lang))) {
+  for (const w of words.map((w) => w.normalize(form).toLowerCase())) {
     if (s.startsWith(w) && s.length > w.length) {
       return [w, s.slice(w.length).trimStart()];
     }
@@ -99,7 +97,10 @@ function clean(raw: string, settings: MatchingSettings, lang: string): string {
   }
 
   if (settings.caseInsensitive ?? true) {
-    s = s.toLocaleLowerCase(lang);
+    // Not `toLocaleLowerCase(lang)`: about 1 ms a call on Android's Hermes,
+    // which held GO for seconds (#1116), and the same for every pack's
+    // languages (matching.test.mts).
+    s = s.toLowerCase();
   }
 
   return s.replace(/\s+/g, " ").trim();
@@ -116,21 +117,11 @@ function normalizeParts(
   let s = clean(raw, settings, lang);
 
   if (!keepWordClassMarkers) {
-    s = stripLeading(
-      s,
-      listFor(settings.ignoreWordClassMarkers, lang),
-      form,
-      lang,
-    );
+    s = stripLeading(s, listFor(settings.ignoreWordClassMarkers, lang), form);
   }
 
-  s = stripLeading(s, listFor(settings.ignoreLeadingWords, lang), form, lang);
-  const split = splitElided(
-    s,
-    listFor(settings.ignoreElidedWords, lang),
-    form,
-    lang,
-  );
+  s = stripLeading(s, listFor(settings.ignoreLeadingWords, lang), form);
+  const split = splitElided(s, listFor(settings.ignoreElidedWords, lang), form);
 
   return split
     ? { elided: split[0], rest: split[1] }

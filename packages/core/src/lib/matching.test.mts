@@ -9,6 +9,7 @@ import { describe, it } from "node:test";
 import esEn from "../packs/es-en/matching.json" with { type: "json" };
 import esWords from "../packs/es-en/words.json" with { type: "json" };
 import frEn from "../packs/fr-en/matching.json" with { type: "json" };
+import { listPacks, loadPack } from "../packs/index.ts";
 import jaEn from "../packs/ja-en/matching.json" with { type: "json" };
 import jaWords from "../packs/ja-en/words.json" with { type: "json" };
 import koEn from "../packs/ko-en/matching.json" with { type: "json" };
@@ -382,5 +383,36 @@ describe("Chinese answers", () => {
   it("ignores English articles and verb markers", () => {
     assert.ok(accepts(zh, "en", ["to eat"], "eat"));
     assert.ok(accepts(zh, "en", ["cat"], "a cat"));
+  });
+});
+
+/** Every string in a pack's content, however deep. */
+const strings = (value: unknown): string[] =>
+  typeof value === "string"
+    ? [value]
+    : typeof value === "object" && value !== null
+      ? Object.values(value).flatMap(strings)
+      : [];
+
+describe("case without the locale", () => {
+  // Matching cases text with `toLowerCase`, not `toLocaleLowerCase(lang)`,
+  // which costs about 1 ms a call on Android's Hermes (#1116). They differ
+  // only for Turkish, Azeri and Lithuanian; a pack teaching one of those
+  // fails here and needs locale casing again.
+  it("cases every pack's text as its languages' locales would", async () => {
+    for (const meta of listPacks()) {
+      const pack = await loadPack(meta.id);
+      const texts = strings(pack);
+
+      for (const lang of [meta.target.code, meta.base.code]) {
+        const differs = texts.find(
+          (t) =>
+            t.toLowerCase() !== t.toLocaleLowerCase(lang) ||
+            t.toUpperCase() !== t.toLocaleUpperCase(lang),
+        );
+
+        assert.equal(differs, undefined, `${meta.id} in ${lang}`);
+      }
+    }
   });
 });

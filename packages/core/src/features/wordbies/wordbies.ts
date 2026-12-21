@@ -370,8 +370,19 @@ export function wordbiesReducer(
       return waveCleared(ended(answered(state, action, picked)), action.at);
     }
 
-    case "pause":
-      return live(state) ? { ...state, pausedAt: action.at } : state;
+    case "pause": {
+      if (!live(state)) {
+        return state;
+      }
+
+      // The clock moves to the pause first: a device's clock beats only at a
+      // visible change, so its last beat can be seconds old, and a Wordbie
+      // redrawn after the pause would step back by that much (#1116).
+      const clocked = clock(state, action.at);
+
+      return live(clocked) ? { ...clocked, pausedAt: action.at } : clocked;
+    }
+
     case "resume":
       return resumed(state, action.at);
 
