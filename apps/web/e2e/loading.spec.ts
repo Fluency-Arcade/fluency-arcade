@@ -241,7 +241,7 @@ for (const { pack, voice, script } of [
         await page.goto("/read");
         // Each lesson's first step (MEET, or TONES on Chinese, #1045) ends in PRACTISE.
         await expect(
-          page.getByRole("button", { name: en.script.practise }),
+          page.getByRole("button", { name: en.script.practise, exact: true }),
         ).toBeVisible();
         await expect(page.locator("[inert]")).toHaveCount(0);
 

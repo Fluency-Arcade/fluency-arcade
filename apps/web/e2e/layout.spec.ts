@@ -1305,7 +1305,9 @@ async function finishGroup(
 ) {
   const hear = t("script.sayLetter", { letter: "" });
 
-  await page.getByRole("button", { name: en.script.practise }).click();
+  await page
+    .getByRole("button", { name: en.script.practise, exact: true })
+    .click();
 
   for (let n = 1; n <= SCRIPT_LESSON.drillRounds; n++) {
     await expect(
@@ -1406,7 +1408,7 @@ for (const { pack, voice, script, groups, letters } of [
         });
 
         await expectHydrated(
-          page.getByRole("button", { name: en.script.practise }),
+          page.getByRole("button", { name: en.script.practise, exact: true }),
         );
         const first = await box(title);
 
@@ -1464,7 +1466,9 @@ test.describe("the script lesson on zh-en", () => {
 
     expect(await scrollsSideways(page)).toBe(false);
 
-    await page.getByRole("button", { name: en.script.practise }).click();
+    await page
+      .getByRole("button", { name: en.script.practise, exact: true })
+      .click();
 
     for (let group = 1; group <= 20; group++) {
       const tiles = page
@@ -1484,7 +1488,9 @@ test.describe("the script lesson on zh-en", () => {
       }
 
       expect(await scrollsSideways(page)).toBe(false);
-      await page.getByRole("button", { name: en.script.practise }).click();
+      await page
+        .getByRole("button", { name: en.script.practise, exact: true })
+        .click();
 
       for (let n = 1; n <= SCRIPT_LESSON.drillRounds; n++) {
         await expect(
