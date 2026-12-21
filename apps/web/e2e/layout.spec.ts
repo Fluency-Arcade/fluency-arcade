@@ -1308,11 +1308,11 @@ async function finishGroup(
   await page.getByRole("button", { name: en.script.practise }).click();
 
   for (let n = 1; n <= SCRIPT_LESSON.drillRounds; n++) {
-    await expect(
-      page.getByRole("img", {
-        name: t("script.progress", { n, of: SCRIPT_LESSON.drillRounds }),
-      }),
-    ).toBeVisible();
+    const round = page.getByRole("img", {
+      name: t("script.progress", { n, of: SCRIPT_LESSON.drillRounds }),
+    });
+
+    await expect(round).toBeVisible();
 
     const name = await page
       .getByRole("button", { name: new RegExp(`${hear}$`) })
@@ -1327,7 +1327,13 @@ async function finishGroup(
     await page.keyboard.press(
       String(options.findIndex((o) => o.slice(1) === sound) + 1),
     );
-    await page.clock.fastForward(SCRIPT_LESSON.wrongBeatMs);
+    // The pick's beat timer is set in an effect that can run after the key
+    // press returns, so the clock moves on until this round has gone; the
+    // next round's timer needs the next press, so no round is skipped.
+    await expect(async () => {
+      await page.clock.fastForward(SCRIPT_LESSON.wrongBeatMs);
+      await expect(round).toBeHidden({ timeout: 500 });
+    }).toPass();
   }
 }
 
