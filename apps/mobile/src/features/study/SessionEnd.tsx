@@ -9,14 +9,13 @@ import { useTranslations } from "use-intl";
 import { PixelButton } from "@/components/ui/PixelButton";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
-import { deckStyles } from "./deckStyles";
 import { RATING_COLORS } from "./Ratings";
 
 /**
  * The session end (board St58APhone): the cards studied, how many were
  * first rated each way (a bar and four tallies), when the AGAIN ones and
  * tomorrow's cards come back, then STUDY MORE (the next batch from the
- * same set and direction, once this one is sent) and BACK (to the shelf).
+ * same set and direction, once this one is sent) and BACK (to the options board).
  */
 export function SessionEnd({
   session,
@@ -48,9 +47,9 @@ export function SessionEnd({
       <Text accessibilityRole="header" style={styles.title}>
         {t("study.end.title", { set: setName })}
       </Text>
-      <View style={deckStyles.count}>
-        <Text style={deckStyles.countNumber}>{studied}</Text>
-        <Text style={deckStyles.words}>
+      <View style={styles.count}>
+        <Text style={styles.countNumber}>{studied}</Text>
+        <Text style={styles.words}>
           {t("study.end.studied", { n: studied })}
         </Text>
       </View>
@@ -88,7 +87,7 @@ export function SessionEnd({
       <PixelButton
         label={t("study.end.back")}
         onPress={onBack}
-        style={deckStyles.outlined}
+        style={styles.outlined}
       />
     </View>
   );
@@ -134,4 +133,26 @@ const styles = StyleSheet.create({
   },
   tallyCount: { fontFamily: fonts.pixelBold, fontSize: 22, color: colors.ink },
   line: { fontFamily: fonts.words, fontSize: 16, color: colors.ink },
+  count: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    alignItems: "baseline",
+    gap: 12,
+    minHeight: 48,
+  },
+  countNumber: {
+    fontFamily: fonts.pixelBold,
+    fontSize: 44,
+    lineHeight: 48,
+    color: colors.ink,
+  },
+  words: {
+    flexShrink: 1,
+    fontFamily: fonts.words,
+    fontSize: 17,
+    lineHeight: 24,
+    color: colors.ink,
+  },
+  /** BACK, outlined in ink on the board beside STUDY MORE. */
+  outlined: { backgroundColor: colors.white, borderColor: colors.ink },
 });

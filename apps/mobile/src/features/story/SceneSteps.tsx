@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { PixelArt } from "@/components/ui/PixelArt";
-import { CHEVRON_ROWS } from "@/features/study/DeckArt";
+import { CHEVRON_ROWS } from "@/features/study/boardArt";
 import { BORDER, colors, fonts } from "@/theme/theme";
 
 import { CheckIcon } from "./StoryGlyphs";

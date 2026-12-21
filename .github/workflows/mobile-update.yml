@@ -1,0 +1,46 @@
+# Publishes an Expo update to the production channel on every push to main, so installed
+# phone apps download the merged content and app code on their next launch and run it from the
+# launch after, as Vercel deploys the web. The appVersion runtime policy keeps an update to
+# store builds of the same version. A failed run is not retried: the next merge publishes again.
+name: Mobile app update
+
+on:
+  push:
+    branches: [main]
+
+# Newest first: a run still publishing when a newer merge lands is cancelled, so an older
+# update can never finish after a newer one and become the latest.
+concurrency:
+  group: mobile-update
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: apps/mobile
+
+jobs:
+  update:
+    name: Publish the Expo update
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+
+      - uses: expo/expo-github-action@v9
+        with:
+          eas-version: latest
+          packager: npm
+          patch-watchers: false
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: Publish
+        run: >
+          eas update
+          --channel production
+          --environment production
+          --message "$(git log -1 --format=%s)"
+          --non-interactive

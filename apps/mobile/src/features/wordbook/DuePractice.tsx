@@ -1,4 +1,5 @@
 import { PRACTICE_MIN_MISSED } from "@fluency-arcade/core/config/game";
+import { dueHandOff } from "@fluency-arcade/core/features/study/studyOptions";
 import {
   askableIn,
   type DueNow,
@@ -31,8 +32,8 @@ const PLAY_ROWS = [
 ] as const;
 
 /**
- * DUE TODAY, as the web's: PRACTISE N DUE opens study mode's DUE deck with
- * its exercise list open (`/study?deck=due`, #786) in the direction counted
+ * DUE TODAY, as the web's: PRACTISE N DUE opens study mode on DUE
+ * (`/study?deck=due`, #1094) in the direction counted
  * here, with about how long it takes and the due tomorrow count under it.
  * Its count is what a practice duel over the DUE items (`duePractice`)
  * could ask. Under `PRACTICE_MIN_MISSED` items it can ask, it is a disabled
@@ -75,7 +76,7 @@ function Practise({
 }) {
   const t = useTranslations();
   const router = useRouter();
-  const { setStudyDirection } = useSettings();
+  const { setStudyDirection, setStudyBoth } = useSettings();
   const n = pick.itemIds.length;
   const { tomorrow } = due;
 
@@ -111,9 +112,12 @@ function Practise({
         tomorrow,
       })}
       onPress={() => {
-        // DUE's deck in study mode shows one direction: the one counted here.
-        if (pick.kind === "toBase" || pick.kind === "toTarget") {
-          setStudyDirection(pick.kind);
+        // DUE's deck in study mode opens in the direction counted here, not BOTH.
+        const handOff = dueHandOff(pick.kind);
+
+        if (handOff) {
+          setStudyDirection(handOff.direction);
+          setStudyBoth(handOff.both);
         }
 
         router.push({ pathname: "/study", params: { deck: "due" } });

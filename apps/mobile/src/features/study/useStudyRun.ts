@@ -5,8 +5,7 @@ import {
   studyReducer,
   type StudySession,
 } from "@fluency-arcade/core/features/study/flashcards";
-import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
-import type { Direction } from "@fluency-arcade/core/game/types";
+import type { StudyChoice } from "@fluency-arcade/core/features/study/studyBoard";
 import { findItem } from "@fluency-arcade/core/packs/index";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useMutation } from "@tanstack/react-query";
@@ -16,12 +15,13 @@ import { BackHandler } from "react-native";
 
 import { useSaveGame } from "@/features/duel/useSaveGame";
 import { useSettings } from "@/features/settings/SettingsProvider";
+import { useInFlight } from "@/lib/useInFlight";
 
-import type { LinkedSet } from "./Decks";
-import { type AppExercise, drillRoute } from "./studyDrill";
+import { drillRoute } from "./studyDrill";
 import { type Deal, dealStudy, saveStudy } from "./studyQueries";
+import type { LinkedSet } from "./useStudyBoard";
 
-/** A session dealt: what it was dealt from, its cards, its state, and whether it is on screen (false once BACK left it for the shelf). */
+/** A session dealt: what it was dealt from, its cards, its state, and whether it is on screen (false once BACK left it for the options board). */
 export type StudyRun = {
   deal: Deal;
   cards: StudyCard[];
@@ -30,38 +30,42 @@ export type StudyRun = {
 };
 
 /**
- * Study mode's sessions in one pack (#780): STUDY deals one from a study
- * set (`deal`; the linked deck's, a scene's or a game over's missed words,
- * with its `linked` scene or items). A drill (#883) plays its
- * practice round on the dealt words, pushed over the shelf so BACK returns
- * to it; Flashcards, or a drill with too few words, deals a flashcard
- * session, whose cards are flipped and rated
- * (`act`), and BACK leaves it for the shelf (`close`), Android's back
- * included. A session is sent once, as one duel, when it ends or is left
- * (`useSaveGame`); `busy` holds STUDY back until it is in, so a card just
- * rated isn't dealt again. `failed` when the last deal couldn't be read.
+ * Study mode's sessions in one pack (#780, #1094): START deals the options
+ * board's choice (`deal`; the linked deck's with its `linked` scene or
+ * items). A drill (#883) plays its practice round on the dealt words,
+ * pushed over the board so BACK returns to it; Flashcards, or a drill with
+ * too few words, deals a flashcard session, each card in its own direction
+ * under BOTH, whose cards are flipped and rated (`act`), and BACK leaves it
+ * for the board (`close`), Android's back included. A session is sent
+ * once, as one duel, when it ends or is left (`useSaveGame`); `busy` holds
+ * START back until it is in, so a card just rated isn't dealt again, and a
+ * second tap while a deal is in flight is refused at once. `failed` when
+ * the last deal couldn't be read.
  */
 export function useStudyRun(pack: LanguagePack, linked: LinkedSet | null) {
   const packId = pack.meta.id;
   const router = useRouter();
-  const { studyDirection, difficulty } = useSettings();
+  const { difficulty } = useSettings();
   const [run, setRun] = useState<StudyRun | null>(null);
+  const inFlight = useInFlight<true>();
   const dealing = useMutation({
     mutationFn: (deal: Deal) => dealStudy(packId, deal),
   });
 
   /**
-   * A deal that came back: a drill's practice round pushed over the shelf,
+   * A deal that came back: a drill's practice round pushed over the board,
    * else the flashcard session. Nothing left to deal (all studied
-   * meanwhile): the shelf stays.
+   * meanwhile): the board stays.
    */
-  const dealt = (cards: StudyCard[], deal: Deal, exercise: AppExercise) => {
-    const drill = drillRoute(
-      exercise,
-      pack,
-      cards.map((c) => c.itemId),
-      deal.direction,
-    );
+  const dealt = (cards: StudyCard[], deal: Deal) => {
+    const drill =
+      deal.direction !== "both" &&
+      drillRoute(
+        deal.exercise,
+        pack,
+        cards.map((c) => c.itemId),
+        deal.direction,
+      );
 
     if (drill) {
       router.push(drill);
@@ -100,7 +104,15 @@ export function useStudyRun(pack: LanguagePack, linked: LinkedSet | null) {
       run
         ? saveStudy(
             queryClient,
-            { packId, direction: run.deal.direction },
+            run.deal.direction === "both"
+              ? {
+                  packId,
+                  direction: null,
+                  directions: new Map(
+                    run.cards.map((c) => [c.itemId, c.direction]),
+                  ),
+                }
+              : { packId, direction: run.deal.direction },
             run.session,
             Date.now(),
           )
@@ -127,25 +139,28 @@ export function useStudyRun(pack: LanguagePack, linked: LinkedSet | null) {
     run,
     busy: dealing.isPending || (played && over && kept === undefined),
     failed: dealing.isError,
-    deal: (
-      set: StudySet,
-      exercise: AppExercise = "flashcards",
-      direction: Direction = studyDirection,
-    ) => {
+    deal: ({ set, direction, type, size }: StudyChoice) => {
+      if (!inFlight.start(true)) {
+        return;
+      }
+
       const deal: Deal = {
         set,
         direction,
         difficulty,
+        exercise: type,
+        size,
         ...(linked?.set === set &&
           (linked.set === "scene"
             ? { sceneId: linked.id }
             : { missedIds: linked.itemIds })),
       };
 
-      // The call's own callback: TanStack drops it once the shelf is left,
-      // so a slow deal never pushes a drill over another screen.
+      // The call's own callbacks: TanStack drops them once the board is
+      // left, so a slow deal never pushes a drill over another screen.
       dealing.mutate(deal, {
-        onSuccess: (cards) => dealt(cards, deal, exercise),
+        onSuccess: (cards) => dealt(cards, deal),
+        onSettled: inFlight.stop,
       });
     },
     act: (action: StudyAction) => {

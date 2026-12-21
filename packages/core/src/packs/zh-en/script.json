@@ -1,0 +1,702 @@
+[
+  {
+    "letter": "子",
+    "sound": "zǐ",
+    "say": "子",
+    "meaning": "child",
+    "group": 1
+  },
+  {
+    "letter": "一",
+    "sound": "yī",
+    "say": "一",
+    "meaning": "one",
+    "group": 1
+  },
+  {
+    "letter": "上",
+    "sound": "shàng",
+    "say": "上",
+    "meaning": "up",
+    "group": 1
+  },
+  {
+    "letter": "车",
+    "sound": "chē",
+    "say": "车",
+    "meaning": "vehicle",
+    "group": 1
+  },
+  {
+    "letter": "电",
+    "sound": "diàn",
+    "say": "电",
+    "meaning": "electricity",
+    "group": 1
+  },
+  {
+    "letter": "生",
+    "sound": "shēng",
+    "say": "生",
+    "meaning": "to be born",
+    "group": 2
+  },
+  {
+    "letter": "学",
+    "sound": "xué",
+    "say": "学",
+    "meaning": "to study",
+    "group": 2
+  },
+  {
+    "letter": "机",
+    "sound": "jī",
+    "say": "机",
+    "meaning": "machine",
+    "group": 2
+  },
+  {
+    "letter": "为",
+    "sound": "wèi",
+    "say": "为",
+    "meaning": "for",
+    "group": 2
+  },
+  {
+    "letter": "饭",
+    "sound": "fàn",
+    "say": "饭",
+    "meaning": "meal",
+    "group": 2
+  },
+  {
+    "letter": "人",
+    "sound": "rén",
+    "say": "人",
+    "meaning": "person",
+    "group": 3
+  },
+  {
+    "letter": "么",
+    "sound": "me",
+    "say": "么",
+    "meaning": "question suffix",
+    "group": 3
+  },
+  {
+    "letter": "公",
+    "sound": "gōng",
+    "say": "公",
+    "meaning": "public",
+    "group": 3
+  },
+  {
+    "letter": "以",
+    "sound": "yǐ",
+    "say": "以",
+    "meaning": "by",
+    "group": 3
+  },
+  {
+    "letter": "面",
+    "sound": "miàn",
+    "say": "面",
+    "meaning": "face",
+    "group": 3
+  },
+  {
+    "letter": "要",
+    "sound": "yào",
+    "say": "要",
+    "meaning": "to want",
+    "group": 4
+  },
+  {
+    "letter": "关",
+    "sound": "guān",
+    "say": "关",
+    "meaning": "to close",
+    "group": 4
+  },
+  {
+    "letter": "意",
+    "sound": "yì",
+    "say": "意",
+    "meaning": "meaning",
+    "group": 4
+  },
+  {
+    "letter": "行",
+    "sound": "xíng",
+    "say": "行",
+    "meaning": "to travel",
+    "group": 4
+  },
+  {
+    "letter": "午",
+    "sound": "wǔ",
+    "say": "午",
+    "meaning": "noon",
+    "group": 4
+  },
+  {
+    "letter": "天",
+    "sound": "tiān",
+    "say": "天",
+    "meaning": "sky",
+    "group": 5
+  },
+  {
+    "letter": "下",
+    "sound": "xià",
+    "say": "下",
+    "meaning": "down",
+    "group": 5
+  },
+  {
+    "letter": "出",
+    "sound": "chū",
+    "say": "出",
+    "meaning": "to go out",
+    "group": 5
+  },
+  {
+    "letter": "小",
+    "sound": "xiǎo",
+    "say": "小",
+    "meaning": "small",
+    "group": 5
+  },
+  {
+    "letter": "手",
+    "sound": "shǒu",
+    "say": "手",
+    "meaning": "hand",
+    "group": 5
+  },
+  {
+    "letter": "话",
+    "sound": "huà",
+    "say": "话",
+    "meaning": "speech",
+    "group": 6
+  },
+  {
+    "letter": "边",
+    "sound": "biān",
+    "say": "边",
+    "meaning": "side",
+    "group": 6
+  },
+  {
+    "letter": "年",
+    "sound": "nián",
+    "say": "年",
+    "meaning": "year",
+    "group": 6
+  },
+  {
+    "letter": "开",
+    "sound": "kāi",
+    "say": "开",
+    "meaning": "to open",
+    "group": 6
+  },
+  {
+    "letter": "是",
+    "sound": "shì",
+    "say": "是",
+    "meaning": "to be",
+    "group": 6
+  },
+  {
+    "letter": "肉",
+    "sound": "ròu",
+    "say": "肉",
+    "meaning": "meat",
+    "group": 7
+  },
+  {
+    "letter": "打",
+    "sound": "dǎ",
+    "say": "打",
+    "meaning": "to hit",
+    "group": 7
+  },
+  {
+    "letter": "果",
+    "sound": "guǒ",
+    "say": "果",
+    "meaning": "fruit",
+    "group": 7
+  },
+  {
+    "letter": "间",
+    "sound": "jiān",
+    "say": "间",
+    "meaning": "between",
+    "group": 7
+  },
+  {
+    "letter": "会",
+    "sound": "huì",
+    "say": "会",
+    "meaning": "to know how",
+    "group": 7
+  },
+  {
+    "letter": "习",
+    "sound": "xí",
+    "say": "习",
+    "meaning": "to practise",
+    "group": 8
+  },
+  {
+    "letter": "同",
+    "sound": "tóng",
+    "say": "同",
+    "meaning": "same",
+    "group": 8
+  },
+  {
+    "letter": "现",
+    "sound": "xiàn",
+    "say": "现",
+    "meaning": "now",
+    "group": 8
+  },
+  {
+    "letter": "经",
+    "sound": "jīng",
+    "say": "经",
+    "meaning": "to pass through",
+    "group": 8
+  },
+  {
+    "letter": "地",
+    "sound": "dì",
+    "say": "地",
+    "meaning": "ground",
+    "group": 8
+  },
+  {
+    "letter": "心",
+    "sound": "xīn",
+    "say": "心",
+    "meaning": "heart",
+    "group": 9
+  },
+  {
+    "letter": "然",
+    "sound": "rán",
+    "say": "然",
+    "meaning": "so",
+    "group": 9
+  },
+  {
+    "letter": "照",
+    "sound": "zhào",
+    "say": "照",
+    "meaning": "to shine",
+    "group": 9
+  },
+  {
+    "letter": "不",
+    "sound": "bù",
+    "say": "不",
+    "meaning": "not",
+    "group": 9
+  },
+  {
+    "letter": "时",
+    "sound": "shí",
+    "say": "时",
+    "meaning": "time",
+    "group": 9
+  },
+  {
+    "letter": "起",
+    "sound": "qǐ",
+    "say": "起",
+    "meaning": "to rise",
+    "group": 10
+  },
+  {
+    "letter": "去",
+    "sound": "qù",
+    "say": "去",
+    "meaning": "to go",
+    "group": 10
+  },
+  {
+    "letter": "多",
+    "sound": "duō",
+    "say": "多",
+    "meaning": "many",
+    "group": 10
+  },
+  {
+    "letter": "大",
+    "sound": "dà",
+    "say": "大",
+    "meaning": "big",
+    "group": 10
+  },
+  {
+    "letter": "好",
+    "sound": "hǎo",
+    "say": "好",
+    "meaning": "good",
+    "group": 10
+  },
+  {
+    "letter": "字",
+    "sound": "zì",
+    "say": "字",
+    "meaning": "character",
+    "group": 11
+  },
+  {
+    "letter": "家",
+    "sound": "jiā",
+    "say": "家",
+    "meaning": "home",
+    "group": 11
+  },
+  {
+    "letter": "日",
+    "sound": "rì",
+    "say": "日",
+    "meaning": "sun",
+    "group": 11
+  },
+  {
+    "letter": "水",
+    "sound": "shuǐ",
+    "say": "水",
+    "meaning": "water",
+    "group": 11
+  },
+  {
+    "letter": "高",
+    "sound": "gāo",
+    "say": "高",
+    "meaning": "tall",
+    "group": 11
+  },
+  {
+    "letter": "中",
+    "sound": "zhōng",
+    "say": "中",
+    "meaning": "middle",
+    "group": 12
+  },
+  {
+    "letter": "儿",
+    "sound": "ér",
+    "say": "儿",
+    "meaning": "son",
+    "group": 12
+  },
+  {
+    "letter": "可",
+    "sound": "kě",
+    "say": "可",
+    "meaning": "may",
+    "group": 12
+  },
+  {
+    "letter": "服",
+    "sound": "fú",
+    "say": "服",
+    "meaning": "clothes",
+    "group": 12
+  },
+  {
+    "letter": "气",
+    "sound": "qì",
+    "say": "气",
+    "meaning": "air",
+    "group": 12
+  },
+  {
+    "letter": "游",
+    "sound": "yóu",
+    "say": "游",
+    "meaning": "to swim",
+    "group": 13
+  },
+  {
+    "letter": "西",
+    "sound": "xī",
+    "say": "西",
+    "meaning": "west",
+    "group": 13
+  },
+  {
+    "letter": "见",
+    "sound": "jiàn",
+    "say": "见",
+    "meaning": "to see",
+    "group": 13
+  },
+  {
+    "letter": "别",
+    "sound": "bié",
+    "say": "别",
+    "meaning": "don't",
+    "group": 13
+  },
+  {
+    "letter": "到",
+    "sound": "dào",
+    "say": "到",
+    "meaning": "to arrive",
+    "group": 13
+  },
+  {
+    "letter": "新",
+    "sound": "xīn",
+    "say": "新",
+    "meaning": "new",
+    "group": 14
+  },
+  {
+    "letter": "比",
+    "sound": "bǐ",
+    "say": "比",
+    "meaning": "than",
+    "group": 14
+  },
+  {
+    "letter": "洗",
+    "sound": "xǐ",
+    "say": "洗",
+    "meaning": "to wash",
+    "group": 14
+  },
+  {
+    "letter": "爱",
+    "sound": "ài",
+    "say": "爱",
+    "meaning": "to love",
+    "group": 14
+  },
+  {
+    "letter": "近",
+    "sound": "jìn",
+    "say": "近",
+    "meaning": "near",
+    "group": 14
+  },
+  {
+    "letter": "事",
+    "sound": "shì",
+    "say": "事",
+    "meaning": "thing",
+    "group": 15
+  },
+  {
+    "letter": "作",
+    "sound": "zuò",
+    "say": "作",
+    "meaning": "to make",
+    "group": 15
+  },
+  {
+    "letter": "后",
+    "sound": "hòu",
+    "say": "后",
+    "meaning": "after",
+    "group": 15
+  },
+  {
+    "letter": "客",
+    "sound": "kè",
+    "say": "客",
+    "meaning": "guest",
+    "group": 15
+  },
+  {
+    "letter": "明",
+    "sound": "míng",
+    "say": "明",
+    "meaning": "bright",
+    "group": 15
+  },
+  {
+    "letter": "老",
+    "sound": "lǎo",
+    "say": "老",
+    "meaning": "old",
+    "group": 16
+  },
+  {
+    "letter": "表",
+    "sound": "biǎo",
+    "say": "表",
+    "meaning": "to show",
+    "group": 16
+  },
+  {
+    "letter": "认",
+    "sound": "rèn",
+    "say": "认",
+    "meaning": "to recognise",
+    "group": 16
+  },
+  {
+    "letter": "馆",
+    "sound": "guǎn",
+    "say": "馆",
+    "meaning": "hall",
+    "group": 16
+  },
+  {
+    "letter": "了",
+    "sound": "le",
+    "say": "了",
+    "meaning": "finished",
+    "group": 16
+  },
+  {
+    "letter": "包",
+    "sound": "bāo",
+    "say": "包",
+    "meaning": "bag",
+    "group": 17
+  },
+  {
+    "letter": "发",
+    "sound": "fā",
+    "say": "发",
+    "meaning": "to send",
+    "group": 17
+  },
+  {
+    "letter": "方",
+    "sound": "fāng",
+    "say": "方",
+    "meaning": "square",
+    "group": 17
+  },
+  {
+    "letter": "用",
+    "sound": "yòng",
+    "say": "用",
+    "meaning": "to use",
+    "group": 17
+  },
+  {
+    "letter": "相",
+    "sound": "xiāng",
+    "say": "相",
+    "meaning": "each other",
+    "group": 17
+  },
+  {
+    "letter": "节",
+    "sound": "jié",
+    "say": "节",
+    "meaning": "festival",
+    "group": 18
+  },
+  {
+    "letter": "过",
+    "sound": "guò",
+    "say": "过",
+    "meaning": "to cross",
+    "group": 18
+  },
+  {
+    "letter": "再",
+    "sound": "zài",
+    "say": "再",
+    "meaning": "again",
+    "group": 18
+  },
+  {
+    "letter": "吃",
+    "sound": "chī",
+    "say": "吃",
+    "meaning": "to eat",
+    "group": 18
+  },
+  {
+    "letter": "哪",
+    "sound": "nǎ",
+    "say": "哪",
+    "meaning": "which",
+    "group": 18
+  },
+  {
+    "letter": "回",
+    "sound": "huí",
+    "say": "回",
+    "meaning": "to return",
+    "group": 19
+  },
+  {
+    "letter": "在",
+    "sound": "zài",
+    "say": "在",
+    "meaning": "at",
+    "group": 19
+  },
+  {
+    "letter": "少",
+    "sound": "shǎo",
+    "say": "少",
+    "meaning": "few",
+    "group": 19
+  },
+  {
+    "letter": "床",
+    "sound": "chuáng",
+    "say": "床",
+    "meaning": "bed",
+    "group": 19
+  },
+  {
+    "letter": "快",
+    "sound": "kuài",
+    "say": "快",
+    "meaning": "fast",
+    "group": 19
+  },
+  {
+    "letter": "我",
+    "sound": "wǒ",
+    "say": "我",
+    "meaning": "I",
+    "group": 20
+  },
+  {
+    "letter": "没",
+    "sound": "méi",
+    "say": "没",
+    "meaning": "have not",
+    "group": 20
+  },
+  {
+    "letter": "看",
+    "sound": "kàn",
+    "say": "看",
+    "meaning": "to look",
+    "group": 20
+  },
+  {
+    "letter": "能",
+    "sound": "néng",
+    "say": "能",
+    "meaning": "to be able",
+    "group": 20
+  },
+  {
+    "letter": "里",
+    "sound": "lǐ",
+    "say": "里",
+    "meaning": "inside",
+    "group": 20
+  }
+]

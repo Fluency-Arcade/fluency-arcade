@@ -1,13 +1,21 @@
+import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
+import { getTranslations } from "next-intl/server";
+
 import type { GameSample } from "@/features/learn/learnPage";
-import { getShellTranslations } from "@/i18n/shellTranslations";
 
 import { LangSpan } from "../../components/LangSpan";
 
 import l from "./learn.module.css";
 
 /** A minigame card's real item, drawn like a small picture of a round. */
-export async function LearnGameSample({ sample }: { sample: GameSample }) {
-  const t = await getShellTranslations();
+export async function LearnGameSample({
+  lang,
+  sample,
+}: {
+  lang: InterfaceLang;
+  sample: GameSample;
+}) {
+  const t = await getTranslations({ locale: lang });
 
   switch (sample.id) {
     case "word-strike":

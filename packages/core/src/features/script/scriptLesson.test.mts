@@ -7,19 +7,25 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { loadScriptLetters } from "../../packs/index.ts";
+import { loadPack, loadScriptLetters } from "../../packs/index.ts";
 import {
+  answerOf,
+  barGroup,
   chartMark,
   drillRounds,
-  FIRST_STEP,
+  firstStep,
+  hasChart,
+  pickResult,
   scriptGroups,
   scriptLesson,
   type ScriptLessonState,
   scriptProblems,
 } from "./scriptLesson.ts";
+import { toneDrillRounds } from "./tones.ts";
 
 const hangul = await loadScriptLetters("ko-en");
 const hiragana = await loadScriptLetters("ja-en");
+const characters = await loadScriptLetters("zh-en");
 
 describe("scriptGroups", () => {
   it("splits Hangul into 8 groups of 5 letters in chart order", () => {
@@ -180,11 +186,11 @@ describe("scriptProblems", () => {
 
   it("needs four sounds in the first group, so its drill has four answers", () => {
     assert.deepEqual(scriptProblems(firstGroup.slice(0, 3)), [
-      "script.json: group 1 has 3 sounds, at least 4 needed",
+      "script.json: group 1 has 3 answers, at least 4 needed",
     ]);
     assert.deepEqual(
       scriptProblems([...firstGroup.slice(0, 3), letter("e", "a", 1)]),
-      ["script.json: group 1 has 3 sounds, at least 4 needed"],
+      ["script.json: group 1 has 3 answers, at least 4 needed"],
     );
   });
 });
@@ -285,10 +291,12 @@ describe("drillRounds", () => {
 
 describe("scriptLesson", () => {
   const groups = scriptGroups(hangul);
+  const course = { groups, tones: false, syllables: [] };
+  const FIRST_STEP = firstStep(course);
   const step = (
     state: ScriptLessonState,
     ...actions: Parameters<typeof scriptLesson>[2][]
-  ) => actions.reduce((s, a) => scriptLesson(groups, s, a), state);
+  ) => actions.reduce((s, a) => scriptLesson(course, s, a), state);
   const drill = step(FIRST_STEP, { type: "practise", seed: "s" });
 
   /** Answers every round of the drill shown right, moving on after each. */
@@ -300,7 +308,7 @@ describe("scriptLesson", () => {
 
       s = step(
         s,
-        { type: "answer", sound: round?.letter.sound ?? "" },
+        { type: "answer", answer: round?.letter.sound ?? "" },
         { type: "next" },
       );
     }
@@ -308,7 +316,7 @@ describe("scriptLesson", () => {
     return s;
   };
 
-  it("opens on group 1's MEET", () => {
+  it("opens on group 1's MEET without tones", () => {
     assert.deepEqual(FIRST_STEP, { step: "meet", group: 0 });
   });
 
@@ -325,9 +333,9 @@ describe("scriptLesson", () => {
   it("keeps the first pick of a round and moves on only after one", () => {
     assert.equal(step(drill, { type: "next" }), drill);
 
-    const picked = step(drill, { type: "answer", sound: "x" });
+    const picked = step(drill, { type: "answer", answer: "x" });
 
-    assert.deepEqual(step(picked, { type: "answer", sound: "y" }), picked);
+    assert.deepEqual(step(picked, { type: "answer", answer: "y" }), picked);
     assert.deepEqual(picked, { ...drill, picks: ["x"] });
     assert.deepEqual(step(picked, { type: "next" }), {
       ...drill,
@@ -350,6 +358,148 @@ describe("scriptLesson", () => {
 
   it("AGAIN goes back to group 1's MEET", () => {
     assert.deepEqual(step({ step: "done" }, { type: "again" }), FIRST_STEP);
+  });
+});
+
+describe("scriptLesson with tones", () => {
+  const syllables = [
+    { say: "八", reading: "bā", tone: 1 },
+    { say: "人", reading: "rén", tone: 2 },
+    { say: "我", reading: "wǒ", tone: 3 },
+    { say: "爱", reading: "ài", tone: 4 },
+  ];
+  const course = { groups: scriptGroups(characters), tones: true, syllables };
+  const step = (
+    state: ScriptLessonState,
+    ...actions: Parameters<typeof scriptLesson>[2][]
+  ) => actions.reduce((s, a) => scriptLesson(course, s, a), state);
+  const toneDrill = step(firstStep(course), { type: "practise", seed: "s" });
+
+  it("opens on TONES", () => {
+    assert.deepEqual(firstStep(course), { step: "tones" });
+  });
+
+  it("PRACTISE on TONES deals the tone drill from the seed", () => {
+    assert.deepEqual(toneDrill, {
+      step: "toneDrill",
+      rounds: toneDrillRounds(syllables, "s"),
+      round: 0,
+      picks: [],
+    });
+  });
+
+  it("PRACTISE on TONES goes straight to group 1's MEET with no voice to play the drill", () => {
+    const silent = { ...course, syllables: [] };
+
+    assert.deepEqual(
+      scriptLesson(silent, { step: "tones" }, { type: "practise", seed: "s" }),
+      { step: "meet", group: 0 },
+    );
+  });
+
+  it("keeps the first tone picked in a round, judges it, and moves on only after one", () => {
+    assert.equal(step(toneDrill, { type: "next" }), toneDrill);
+
+    const tone = toneDrill.step === "toneDrill" ? toneDrill.rounds[0]?.tone : 0;
+    const right = step(toneDrill, { type: "answer", answer: String(tone) });
+    const wrong = step(toneDrill, { type: "answer", answer: "0" });
+
+    assert.deepEqual(step(right, { type: "answer", answer: "0" }), right);
+    assert.equal(pickResult(toneDrill), null);
+    assert.equal(pickResult(right), "right");
+    assert.equal(pickResult(wrong), "wrong");
+    assert.deepEqual(step(right, { type: "next" }), { ...right, round: 1 });
+  });
+
+  it("opens group 1's MEET after the tone drill's last round", () => {
+    let s = toneDrill;
+
+    while (s.step === "toneDrill") {
+      s = step(s, { type: "answer", answer: "1" }, { type: "next" });
+    }
+
+    assert.deepEqual(s, { step: "meet", group: 0 });
+  });
+
+  it("drills a character by its meaning, and AGAIN goes back to TONES", () => {
+    const drill = step(
+      { step: "meet", group: 0 },
+      { type: "practise", seed: "s" },
+    );
+    const round = drill.step === "drill" ? drill.rounds[0] : undefined;
+
+    assert.ok(round?.options.includes(round.letter.meaning ?? ""));
+    assert.equal(
+      pickResult(
+        step(drill, { type: "answer", answer: round?.letter.meaning ?? "" }),
+      ),
+      "right",
+    );
+    assert.deepEqual(step({ step: "done" }, { type: "again" }), {
+      step: "tones",
+    });
+  });
+});
+
+describe("the Chinese characters", () => {
+  it("are the 100 most frequent letters of the pack's tier-1 and tier-2 words, each once, in groups of 5", async () => {
+    const { words } = await loadPack("zh-en");
+    const common = words.filter((w) => w.tier <= 2);
+    const counts = new Map<string, number>();
+
+    for (const w of common) {
+      for (const c of new Set(w.target)) {
+        counts.set(c, (counts.get(c) ?? 0) + 1);
+      }
+    }
+
+    const listed = characters.map((c) => c.letter);
+    const fewest = Math.min(...listed.map((c) => counts.get(c) ?? 0));
+    const left = [...counts].filter(([c]) => !listed.includes(c));
+
+    assert.equal(listed.length, 100);
+    assert.equal(new Set(listed).size, 100);
+    assert.ok(fewest > 0, "every character is in a tier-1 or tier-2 word");
+    assert.ok(
+      left.every(([, n]) => n <= fewest),
+      "no character left out is in more of those words",
+    );
+    listed.forEach((c, i) =>
+      assert.ok(
+        i === 0 ||
+          (counts.get(c) ?? 0) <= (counts.get(listed[i - 1] ?? "") ?? 0),
+        `${c} is in frequency order`,
+      ),
+    );
+    assert.deepEqual(
+      scriptGroups(characters).map((g) => g.length),
+      Array.from({ length: 20 }, () => 5),
+    );
+    assert.deepEqual(scriptProblems(characters), []);
+  });
+});
+
+describe("barGroup", () => {
+  it("is the group shown, the last one at the end, and none while the tones are taught", () => {
+    assert.equal(barGroup({ step: "meet", group: 3 }, 20), 3);
+    assert.equal(barGroup({ step: "done" }, 20), 19);
+    assert.equal(barGroup({ step: "tones" }, 20), null);
+  });
+});
+
+describe("hasChart", () => {
+  it("is a closed set of letters, not characters with meanings", () => {
+    assert.equal(hasChart(hangul), true);
+    assert.equal(hasChart(characters), false);
+  });
+});
+
+describe("answerOf", () => {
+  it("is a letter's meaning where it has one, else its sound", () => {
+    const letter = { letter: "水", sound: "shuǐ", say: "水", group: 1 };
+
+    assert.equal(answerOf(letter), "shuǐ");
+    assert.equal(answerOf({ ...letter, meaning: "water" }), "water");
   });
 });
 

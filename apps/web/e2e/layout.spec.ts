@@ -5,11 +5,12 @@ import { listPacks, loadPack } from "@fluency-arcade/core/packs/index";
 import japanesePhrases from "@fluency-arcade/core/packs/ja-en/phrases.json";
 import kana from "@fluency-arcade/core/packs/ja-en/script.json";
 import hangul from "@fluency-arcade/core/packs/ko-en/script.json";
+import characters from "@fluency-arcade/core/packs/zh-en/script.json";
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { createTranslator } from "next-intl";
 
 import { PACK_COOKIE } from "../src/features/language/packCookie";
-import { learnCourses } from "../src/features/learn/learnPage";
+import { learnCourses, learnLang } from "../src/features/learn/learnPage";
 import { setChip } from "./fixtures/chips";
 import { gameOver, hearts } from "./fixtures/duel";
 import { fakeSpeech, PACK as PRACTICE_PACK } from "./fixtures/guest";
@@ -24,6 +25,7 @@ import {
 import { expectHydrated } from "./fixtures/hydration";
 import { choosePractice, seedPractice } from "./fixtures/practice";
 import { test as signedIn } from "./fixtures/signedIn";
+import { textIn } from "./fixtures/text";
 
 const messages: InterfaceText = en;
 const t = createTranslator({ locale: "en", messages });
@@ -379,11 +381,16 @@ test.describe("Ticket office written, in Chinese", () => {
     page,
   }) => {
     await page.goto("/play?game=numbers");
+
+    const start = page.getByRole("button", { name: en.start });
+
+    // START clicked before the page hydrates starts nothing.
+    await expectHydrated(start);
     // Every random pick 0.1: a time.
     await page.evaluate(() => {
       Math.random = () => 0.1;
     });
-    await page.getByRole("button", { name: en.start }).click();
+    await start.click();
 
     const box = page.getByRole("textbox");
 
@@ -1304,14 +1311,16 @@ async function finishGroup(
 ) {
   const hear = t("script.sayLetter", { letter: "" });
 
-  await page.getByRole("button", { name: en.script.practise }).click();
+  await page
+    .getByRole("button", { name: en.script.practise, exact: true })
+    .click();
 
   for (let n = 1; n <= SCRIPT_LESSON.drillRounds; n++) {
-    await expect(
-      page.getByRole("img", {
-        name: t("script.progress", { n, of: SCRIPT_LESSON.drillRounds }),
-      }),
-    ).toBeVisible();
+    const round = page.getByRole("img", {
+      name: t("script.progress", { n, of: SCRIPT_LESSON.drillRounds }),
+    });
+
+    await expect(round).toBeVisible();
 
     const name = await page
       .getByRole("button", { name: new RegExp(`${hear}$`) })
@@ -1326,7 +1335,13 @@ async function finishGroup(
     await page.keyboard.press(
       String(options.findIndex((o) => o.slice(1) === sound) + 1),
     );
-    await page.clock.fastForward(SCRIPT_LESSON.wrongBeatMs);
+    // The pick's beat timer is set in an effect that can run after the key
+    // press returns, so the clock moves on until this round has gone; the
+    // next round's timer needs the next press, so no round is skipped.
+    await expect(async () => {
+      await page.clock.fastForward(SCRIPT_LESSON.wrongBeatMs);
+      await expect(round).toBeHidden({ timeout: 500 });
+    }).toPass();
   }
 }
 
@@ -1405,7 +1420,7 @@ for (const { pack, voice, script, groups, letters } of [
         });
 
         await expectHydrated(
-          page.getByRole("button", { name: en.script.practise }),
+          page.getByRole("button", { name: en.script.practise, exact: true }),
         );
         const first = await box(title);
 
@@ -1427,11 +1442,112 @@ for (const { pack, voice, script, groups, letters } of [
   });
 }
 
+/** Whether an element's content overflows its box, across or down. */
+const overflows = (at: Locator) =>
+  at.evaluate(
+    (el) =>
+      el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight,
+  );
+
+// Five characters, each with its pinyin and meaning, share a row on a 320px phone (#1045).
+test.describe("the script lesson on zh-en", () => {
+  test.beforeEach(async ({ context }) => {
+    await context.addCookies([
+      { name: PACK_COOKIE, value: "zh-en", domain: "localhost", path: "/" },
+    ]);
+    // A voice for another language only: the tones stay silent and the tone drill is skipped.
+    await context.addInitScript(fakeSpeech, "ko-KR");
+  });
+
+  test("FOUR TONES, every group of characters and each drill's meanings fit a 320px phone", async ({
+    page,
+  }) => {
+    // All 20 groups and their 160 drill rounds, each measured.
+    test.slow();
+    await page.clock.install();
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto("/read");
+
+    const tones = page
+      .getByRole("group", { name: en.script.tonesLabel })
+      .getByRole("button");
+
+    await expect(tones).toHaveCount(4);
+
+    for (const tile of await tones.all()) {
+      expect(await overflows(tile)).toBe(false);
+    }
+
+    expect(await scrollsSideways(page)).toBe(false);
+
+    await page
+      .getByRole("button", { name: en.script.practise, exact: true })
+      .click();
+
+    for (let group = 1; group <= 20; group++) {
+      const tiles = page
+        .getByRole("group", { name: en.script.meetLabel })
+        .getByRole("button");
+
+      await expect(tiles).toHaveCount(5);
+
+      const tops = await Promise.all(
+        (await tiles.all()).map(async (tile) => (await box(tile)).y),
+      );
+
+      expect(new Set(tops).size).toBe(1);
+
+      for (const tile of await tiles.all()) {
+        expect(await overflows(tile)).toBe(false);
+      }
+
+      expect(await scrollsSideways(page)).toBe(false);
+      await page
+        .getByRole("button", { name: en.script.practise, exact: true })
+        .click();
+
+      for (let n = 1; n <= SCRIPT_LESSON.drillRounds; n++) {
+        await expect(
+          page.getByRole("img", {
+            name: t("script.progress", { n, of: SCRIPT_LESSON.drillRounds }),
+          }),
+        ).toBeVisible();
+
+        const shown = await page
+          .getByRole("main")
+          .locator("[lang]")
+          .textContent();
+        const meanings = page
+          .getByRole("group", { name: en.script.meanings })
+          .getByRole("button");
+
+        for (const pick of await meanings.all()) {
+          expect(await overflows(pick)).toBe(false);
+        }
+
+        const options = await meanings.allTextContents();
+        const meaning = characters.find((c) => c.letter === shown)?.meaning;
+
+        // A choice button's text starts with its number key.
+        await page.keyboard.press(
+          String(options.findIndex((o) => o.slice(1) === meaning) + 1),
+        );
+        await page.clock.fastForward(SCRIPT_LESSON.wrongBeatMs);
+      }
+    }
+
+    await expect(
+      page.getByRole("heading", { name: en.script.han.done }),
+    ).toBeVisible();
+    expect(await scrollsSideways(page)).toBe(false);
+  });
+});
+
 /**
  * A Learn page's grammar point on Avalanche run's ready screen (#1031):
  * each Learn page's pack's longest one keeps its chip and × on a 320px
- * phone and the test phone, with no sideways scroll. Learn pages are the
- * courses learned from English (#1067).
+ * phone and the test phone, with no sideways scroll, for every course
+ * whose Learn page has one (#1067).
  */
 for (const meta of learnCourses()) {
   test(`Avalanche run's grammar point chip fits a phone in ${meta.target.name}, its longest point too`, async ({
@@ -1446,8 +1562,11 @@ for (const meta of learnCourses()) {
       )
       .at(0);
 
+    // A course with no grammar point a game offers has no grammar button on its Learn page, so no chip.
+    test.skip(!longest, `${meta.id} offers no grammar point`);
+
     if (!longest) {
-      throw new Error(`${meta.id} offers no grammar point`);
+      return;
     }
 
     await context.addCookies([
@@ -1460,7 +1579,12 @@ for (const meta of learnCourses()) {
         `/arcade/avalanche-run?grammar=${encodeURIComponent(longest.id)}`,
       );
 
-      const clear = page.getByRole("button", { name: /^Stop playing only / });
+      const clear = page.getByRole("button", {
+        name: textIn(learnLang(meta))("readyChips.grammarClear", {
+          form: longest.target,
+          name: longest.base,
+        }),
+      });
 
       await expectHydrated(clear);
 

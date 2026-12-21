@@ -1,6 +1,8 @@
+import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
+import { getTranslations } from "next-intl/server";
+
 import { enterGrammar } from "@/features/language/server/packChoice";
 import type { LearnContent } from "@/features/learn/learnPage";
-import { getShellTranslations } from "@/i18n/shellTranslations";
 
 import { LangSpan } from "../../components/LangSpan";
 
@@ -16,15 +18,17 @@ import l from "./learn.module.css";
  * press sound is client code the server can't import.
  */
 export async function LearnGrammar({
+  lang,
   packId,
   grammar,
   count,
 }: {
+  lang: InterfaceLang;
   packId: string;
   grammar: LearnContent["grammar"];
   count: number;
 }) {
-  const t = await getShellTranslations();
+  const t = await getTranslations({ locale: lang });
 
   if (grammar.length === 0) {
     return null;

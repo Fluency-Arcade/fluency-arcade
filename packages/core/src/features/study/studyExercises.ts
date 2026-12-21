@@ -36,7 +36,7 @@ export const SENTENCE_DRILLS = [
 
 type SentenceDrill = (typeof SENTENCE_DRILLS)[number];
 
-export const isSentenceDrill = (e: StudyExercise): e is SentenceDrill =>
+const isSentenceDrill = (e: StudyExercise): e is SentenceDrill =>
   SENTENCE_DRILLS.some((d) => d === e);
 
 /** The items a sentence drill can ask, by the same test as its practice duel. */
