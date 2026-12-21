@@ -16,16 +16,25 @@ import { type AccountUser, getCurrentUser } from "./user";
 
 import "server-only";
 
+/** The account's figures in the chosen pack, read once the session is known. */
+export type AccountStats = {
+  /** The best scores, by minigame id (ADR 0008). */
+  bests: Record<string, number>;
+  /** How many items are missed, for the account menu's Wordbook row. */
+  missedCount: number;
+  /** Today's daily challenge, for the account menu's DAILY row. */
+  daily: DailyStatus;
+};
+
 /** What every screen gets of the player's account in its first render. */
 export type ScreenAccount = {
   /** Null for a guest. */
   user: AccountUser | null;
-  /** The best scores in the chosen pack, by minigame id; null for a guest (ADR 0008). */
-  bests: Record<string, number> | null;
-  /** How many items are missed in the chosen pack, for the account menu; null for a guest. */
-  missedCount: number | null;
-  /** Today's daily challenge in the chosen pack, for the account menu's DAILY row; null for a guest. */
-  daily: DailyStatus | null;
+  /**
+   * The account's figures, streamed after the rest (#1162): read with `use()`
+   * inside a Suspense of their own, or awaited on the server. Null for a guest.
+   */
+  stats: Promise<AccountStats | null>;
   /** The sign-in providers shown on the sign-in panel and the account page's methods, in order. */
   shownProviders: ProviderId[];
   /** The player language, for the account menu's I SPEAK; null for a guest, who can't change it. */
@@ -48,7 +57,25 @@ async function loadMissedCount(userId: string, packId: string) {
   return readMissedCount(userId, packId);
 }
 
-/** The chosen pack and the signed-in player's account data, read in parallel once the session is known. */
+/** The account's figures in a pack, read in parallel. */
+async function loadStats(
+  userId: string,
+  packId: string,
+): Promise<AccountStats> {
+  const [bests, missedCount, daily] = await Promise.all([
+    loadBests(userId, packId),
+    loadMissedCount(userId, packId),
+    loadDailyStatus(userId, packId),
+  ]);
+
+  return { bests, missedCount, daily };
+}
+
+/**
+ * The chosen pack and the signed-in player's account, read once the session
+ * is known. The account's figures are one more database round, so they come
+ * as a promise the screen streams in after the rest (#1162).
+ */
 export async function loadScreen(): Promise<Screen> {
   const [packId, user] = await Promise.all([
     readChosenPack(),
@@ -62,25 +89,18 @@ export async function loadScreen(): Promise<Screen> {
       packId,
       account: {
         user: null,
-        bests: null,
-        missedCount: null,
-        daily: null,
+        stats: Promise.resolve(null),
         shownProviders,
         playerLang: null,
       },
     };
   }
 
-  const shown = shownPackId(packId);
-  const [bests, missedCount, daily, playerLang] = await Promise.all([
-    loadBests(user.id, shown),
-    loadMissedCount(user.id, shown),
-    loadDailyStatus(user.id, shown),
-    readPlayerLang(user),
-  ]);
+  const stats = loadStats(user.id, shownPackId(packId));
+  const playerLang = await readPlayerLang(user);
 
   return {
     packId,
-    account: { user, bests, missedCount, daily, shownProviders, playerLang },
+    account: { user, stats, shownProviders, playerLang },
   };
 }

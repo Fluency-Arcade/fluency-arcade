@@ -11,6 +11,7 @@ import { eq } from "drizzle-orm";
 
 import * as schema from "../src/server/schema";
 import { PACK } from "./fixtures/guest";
+import { seedHistory, WORDS, wrong } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
 import { PLAYER_NAME, signIn, test, testDb } from "./fixtures/signedIn";
 import { openSignIn, signInButton } from "./fixtures/signInPanel";
@@ -204,6 +205,26 @@ test("the account menu's DAILY is marked done once today's daily is done", async
   await expect(
     menu.getByRole("menuitem", { name: en.daily.tag, exact: true }),
   ).toBeHidden();
+});
+
+test("on the account page, the account menu shows the Wordbook's missed count and DAILY", async ({
+  page,
+  signedIn,
+}) => {
+  await seedHistory(signedIn.id, [{ daysAgo: 1, rounds: [wrong(WORDS[0])] }]);
+  await page.goto("/account");
+  await expect(
+    page.getByRole("heading", { name: en.account.username.title }),
+  ).toBeVisible();
+
+  const menu = await openAccountMenu(page);
+
+  await expect(
+    menu.getByRole("menuitem", { name: en.wordbook.missedRowAriaOne }),
+  ).toBeVisible();
+  await expect(
+    menu.getByRole("menuitem", { name: en.daily.tag, exact: true }),
+  ).toHaveAttribute("href", "/daily");
 });
 
 test("a sign-in method unlinks, and the last one can't be", async ({
