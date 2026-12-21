@@ -86,7 +86,18 @@ export function DoneStep({
         )}
       </section>
       <div className={s.foot}>
-        <Button variant="outlined" className={l.skip} onClick={onAgain}>
+        <Button
+          variant="outlined"
+          className={l.skip}
+          onClick={(e) => {
+            // The drill's answers sat where this appears: one double-click mustn't also press it.
+            if (e.detail > 1) {
+              return;
+            }
+
+            onAgain();
+          }}
+        >
           {t("script.again")}
         </Button>
         <Link

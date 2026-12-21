@@ -5,12 +5,12 @@ import type {
   ScriptTone,
 } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
-import { useRef, useState } from "react";
+import { useState } from "react";
 
 import { SpeakerIcon } from "../../components/icons/SpeakerIcon";
 import { Button } from "../../components/ui/Button";
 import { PitchLine } from "./PitchLine";
-import { useFocusIfLost } from "./useFocusIfLost";
+import { PractiseButton } from "./PractiseButton";
 
 import s from "./script.module.css";
 
@@ -35,10 +35,7 @@ export function TonesStep({
 }) {
   const t = useTranslations();
 
-  const practise = useRef<HTMLButtonElement>(null);
   const [picked, setPicked] = useState(0);
-
-  useFocusIfLost(practise);
 
   return (
     <>
@@ -75,14 +72,7 @@ export function TonesStep({
           </Button>
         ))}
       </div>
-      <Button
-        ref={practise}
-        variant="primary"
-        className={s.practise}
-        onClick={onPractise}
-      >
-        {t("script.practise")}
-      </Button>
+      <PractiseButton onPractise={onPractise} />
     </>
   );
 }

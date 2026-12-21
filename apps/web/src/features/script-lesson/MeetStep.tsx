@@ -6,11 +6,11 @@ import type {
   ScriptLetter,
 } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
-import { type CSSProperties, useRef, useState } from "react";
+import { type CSSProperties, useState } from "react";
 
 import { SpeakerIcon } from "../../components/icons/SpeakerIcon";
 import { Button } from "../../components/ui/Button";
-import { useFocusIfLost } from "./useFocusIfLost";
+import { PractiseButton } from "./PractiseButton";
 
 import s from "./script.module.css";
 
@@ -37,10 +37,7 @@ export function MeetStep({
 }) {
   const t = useTranslations();
 
-  const practise = useRef<HTMLButtonElement>(null);
   const [picked, setPicked] = useState(letters.at(0)?.letter);
-
-  useFocusIfLost(practise);
 
   return (
     <>
@@ -90,14 +87,7 @@ export function MeetStep({
           </Button>
         ))}
       </div>
-      <Button
-        ref={practise}
-        variant="primary"
-        className={s.practise}
-        onClick={onPractise}
-      >
-        {t("script.practise")}
-      </Button>
+      <PractiseButton onPractise={onPractise} />
     </>
   );
 }

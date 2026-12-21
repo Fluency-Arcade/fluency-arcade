@@ -331,6 +331,49 @@ test.describe("on the Chinese pack", () => {
         page.getByRole("heading", { name: t("script.han.meet", { n: 5 }) }),
       ).toBeVisible();
     });
+
+    test("a double-click on AGAIN at CHINESE DONE opens TONES, not past them", async ({
+      page,
+    }) => {
+      await page.goto("/read");
+
+      const practise = page.getByRole("button", {
+        name: en.script.practise,
+        exact: true,
+      });
+
+      await expectHydrated(practise);
+      await practise.click();
+
+      for (let group = 1; group <= 20; group++) {
+        await practise.click();
+
+        for (let n = 1; n <= SCRIPT_LESSON.drillRounds; n++) {
+          await expect(round(page, n)).toBeVisible();
+
+          // With no voice the drilled character is the only one marked with its language.
+          const shown = await page
+            .getByRole("main")
+            .locator("[lang]")
+            .textContent();
+          const meaning = characters.find((c) => c.letter === shown)?.meaning;
+
+          await page
+            .getByRole("group", { name: en.script.meanings })
+            .getByRole("button", { name: meaning, exact: true })
+            .click();
+          await page.clock.fastForward(SCRIPT_LESSON.wrongBeatMs);
+        }
+      }
+
+      await expect(
+        page.getByRole("heading", { name: en.script.han.done }),
+      ).toBeVisible();
+      await page.getByRole("button", { name: en.script.again }).dblclick();
+      await expect(
+        page.getByRole("heading", { name: t("script.tonesHeading", { n: 4 }) }),
+      ).toBeVisible();
+    });
   });
 });
 
