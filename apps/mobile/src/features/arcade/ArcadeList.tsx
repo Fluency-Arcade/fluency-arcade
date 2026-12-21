@@ -109,10 +109,9 @@ function cardText(
         t("minigameInfo.typing-race.description", { language }),
       ];
     case "listening":
-      // The phone's Listening still picks from four.
       return [
         t("listening.appName"),
-        t("listening.pickDescription", { language }),
+        t("listening.appDescription", { language }),
       ];
     case "numbers":
       return [t("modes.numbers"), t("arcadePage.lines.numbers")];

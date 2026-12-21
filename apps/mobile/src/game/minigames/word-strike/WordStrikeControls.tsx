@@ -11,20 +11,12 @@ import { useTranslations } from "use-intl";
 
 import { PixelButton } from "@/components/ui/PixelButton";
 import type { ControlsProps } from "@/game/controlsProps";
+import { answerInput, PLAIN_TEXT } from "@/game/minigames/shared/answerInput";
 import { keyframes } from "@/lib/pixelSteps";
 import { useAnnounce } from "@/lib/useAnnounce";
 import { useReduceMotion } from "@/lib/useReduceMotion";
 import { useSpriteClock } from "@/lib/useSpriteClock";
-import { BORDER, colors, fonts } from "@/theme/theme";
-
-/** An answer is typed as it is: nothing capitalised, corrected or filled in. */
-const PLAIN_TEXT = {
-  autoCapitalize: "none",
-  autoCorrect: false,
-  spellCheck: false,
-  autoComplete: "off",
-  returnKeyType: "go",
-} as const;
+import { colors, fonts } from "@/theme/theme";
 
 /** The web keyboard's `shake`: 300 ms side to side, settled from 83%. */
 const SHAKE = {
@@ -110,7 +102,7 @@ export function WordStrikeControls({ round, phase, onSubmit }: ControlsProps) {
             // START AGAIN mounts the input mid-game: the native prop opens the keyboard with it.
             autoFocus={inGame}
             {...PLAIN_TEXT}
-            style={[styles.input, { writingDirection: dir }]}
+            style={[answerInput, styles.input, { writingDirection: dir }]}
           />
         </ShakeField>
         {/* The answer's own keyboard key also sends it; GO is for a thumb already on the board. */}
@@ -162,17 +154,7 @@ function ShakeField({
 const styles = StyleSheet.create({
   row: { flexDirection: "row", gap: 10 },
   field: { flex: 1, minWidth: 0 },
-  input: {
-    flex: 1,
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-    fontFamily: fonts.words,
-    fontSize: 22,
-    color: colors.ink,
-    backgroundColor: colors.board,
-    borderWidth: BORDER,
-    borderColor: colors.ink,
-  },
+  input: { flex: 1 },
   hint: {
     marginTop: 6,
     fontFamily: fonts.words,

@@ -268,13 +268,11 @@ export const en = {
     slower: "SLOWER",
     slowerAria: "Hear it again, slower",
     textLabel: "Text to hear",
-    /** The phone app's four meanings, until it types too. */
-    meaningsLabel: "Meanings",
-    /** The phone app's card, where Listening still picks from four until it types too. */
-    pickDescription:
-      "Hear a word or a sentence in {language} and pick what it means from four choices. Needs sound.",
-    /** The phone app's name for it, where it still picks from four; the web calls it Dance-off (`modes.listening`). */
+    /** The phone app's name for it, where it has no dance floor; the web calls it Dance-off (`modes.listening`). */
     appName: "Listening",
+    /** The phone app's card and HOW TO PLAY line: there it is always typed. */
+    appDescription:
+      "Hear a word or a sentence in {language} and type what you hear. Needs sound.",
     answerLabel: "Type what you hear",
     /** The answer box with ANSWER IN set to the base language (#839). */
     meaningLabel: "Type what it means",
@@ -1543,7 +1541,7 @@ export const en = {
           "Difficulty is the item's tier, as the Wordbook's Difficulty filter names it.",
         /** {listening} is the base to target prompt kind, "English to Korean". */
         prompt:
-          "Dance-off's words count under {listening} on the web (in the phone app, under the other way until it types too); its sentences and Sentence building under gap sentences. A prompt row counts SOLID cards: one item can be solid one way and not another.",
+          "Dance-off's words count under {listening}; its sentences and Sentence building under gap sentences. A prompt row counts SOLID cards: one item can be solid one way and not another.",
         topic:
           "A topic row counts all its words in this pack, played or not, as the TOPIC setting offers them; a word in two topics counts in both.",
         grammar:
