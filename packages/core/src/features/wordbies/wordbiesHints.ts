@@ -35,6 +35,21 @@ export function hintLetters(wordbie: Wordbie, at: number): number {
   return Math.min(letters - 1, Math.floor((walked - from) / step) + 1);
 }
 
+/** When a Wordbie's tag shows its next letter after `at`; Infinity once it shows all it will (`hintLetters`). */
+export function nextHintAt(wordbie: Wordbie, at: number): number {
+  const letters = letterCount(wordbie.round.reveal.text);
+  const shown = hintLetters(wordbie, at);
+
+  if (!wordbie.showsAnswer || shown >= letters - 1) {
+    return Infinity;
+  }
+
+  const from = wordbie.walkMs * WORDBIES.hintFrom;
+  const step = (wordbie.walkMs - from) / (letters - 1);
+
+  return wordbie.spawnAt + from + shown * step;
+}
+
 /** `answer` with each letter after the first `shown` drawn as `_`. */
 export function maskedAnswer(answer: string, shown: number): string {
   let letters = 0;
