@@ -4,7 +4,6 @@ import type {
   StudySession,
 } from "@fluency-arcade/core/features/study/flashcards";
 import {
-  type Direction,
   type LangText as LangTextValue,
   langText,
   targetText,
@@ -30,8 +29,8 @@ const LONG_PROMPT = 8;
 
 /**
  * One flashcard (board St58APhone, card front and flipped): the prompt on
- * its front in the direction's prompt kind (the target word, or its main
- * meaning), which a tap or FLIP turns over; then the answer (the target
+ * its front in its direction's prompt kind (the session's, or its own
+ * under BOTH): the target word, or its main meaning, which a tap or FLIP turns over; then the answer (the target
  * word, its meanings and its pack note) over the four ratings.
  */
 export function Flashcard({
@@ -39,7 +38,6 @@ export function Flashcard({
   card,
   item,
   session,
-  direction,
   setName,
   onAction,
 }: {
@@ -48,7 +46,6 @@ export function Flashcard({
   /** A word, or a phrase the daily challenge asked (DUE takes it under to-base). */
   item: WordItem | PhraseItem;
   session: StudySession;
-  direction: Direction;
   setName: string;
   onAction: (action: StudyAction) => void;
 }) {
@@ -56,7 +53,7 @@ export function Flashcard({
   const { target, base } = pack.meta;
 
   if (session.flippedAt === null) {
-    const asksTarget = direction === "toBase";
+    const asksTarget = card.direction === "toBase";
 
     return (
       <Front

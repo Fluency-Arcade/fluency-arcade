@@ -38,7 +38,7 @@ export const BOARD_ROWS = [
 export type BoardRow = (typeof BOARD_ROWS)[number];
 
 /** The deck a link opened the screen on: a story mode scene's, or a game over's missed words (LAST GAME's, over the shelf's). */
-export type BoardLink = { set: "scene" | "missed"; deck: StudyDeck };
+type BoardLink = { set: "scene" | "missed"; deck: StudyDeck };
 
 /** What START plays: the deck, its direction, the exercise and how many cards. */
 export type StudyChoice = {
@@ -71,7 +71,7 @@ const NO_GAME: StudyDeck = { words: 0, sentences: {}, first: {} };
  * the shelf's, and a scene's from its link. Null when the shelf didn't
  * load (counts unknown: START still deals).
  */
-export function boardDeck(
+function boardDeck(
   set: StudySet,
   shelf: StudyShelf | null,
   link: BoardLink | null,

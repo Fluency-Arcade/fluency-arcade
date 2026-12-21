@@ -3,7 +3,6 @@ import type {
   StudyCard,
   StudySession,
 } from "@fluency-arcade/core/features/study/flashcards";
-import type { Direction } from "@fluency-arcade/core/game/types";
 import { findItem } from "@fluency-arcade/core/packs/index";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
@@ -17,7 +16,7 @@ import { SessionEnd } from "./SessionEnd";
 
 /**
  * A flashcard session (board St58APhone, card front, flipped, session
- * end): its own top (BACK to the shelf, the card count, sound, STUDY · the
+ * end): its own top (BACK to the options board, the card count, sound, STUDY · the
  * set), the progress steps, then the card or the session end.
  */
 export function FlashcardSession({
@@ -25,7 +24,6 @@ export function FlashcardSession({
   cards,
   session,
   setName,
-  direction,
   tomorrow,
   busy,
   onAction,
@@ -36,8 +34,7 @@ export function FlashcardSession({
   cards: StudyCard[];
   session: StudySession;
   setName: string;
-  direction: Direction;
-  /** Cards due tomorrow in the session's direction, for the session end. */
+  /** Cards due tomorrow in the session's direction (both of them under BOTH), for the session end. */
   tomorrow: number;
   busy: boolean;
   onAction: (action: StudyAction) => void;
@@ -84,7 +81,6 @@ export function FlashcardSession({
               card={card}
               item={item}
               session={session}
-              direction={direction}
               setName={setName}
               onAction={onAction}
             />
