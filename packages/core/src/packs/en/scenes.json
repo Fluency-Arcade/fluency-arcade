@@ -1,1 +1,1038 @@
-[]
+[
+  {
+    "id": "cafe",
+    "target": "At the café",
+    "icon": "cup",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Hello! What would you like?",
+        "items": [
+          {
+            "id": "what",
+            "form": "What"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Hello"
+          },
+          {
+            "text": "What"
+          },
+          {
+            "text": "would you like"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "A coffee, please.",
+        "accepted": [
+          "A coffee please."
+        ],
+        "items": [
+          {
+            "id": "coffee.커피"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "A coffee"
+          },
+          {
+            "text": "please"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Hot or cold?",
+        "items": [
+          {
+            "id": "hot.뜨겁다",
+            "form": "Hot"
+          },
+          {
+            "id": "or"
+          },
+          {
+            "id": "cold.차갑다",
+            "form": "cold"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Hot"
+          },
+          {
+            "text": "or"
+          },
+          {
+            "text": "cold"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Cold, please. And a cake.",
+        "accepted": [
+          "Cold please. And a cake."
+        ],
+        "items": [
+          {
+            "id": "cold.차갑다",
+            "form": "Cold"
+          },
+          {
+            "id": "cake.케이크"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Cold"
+          },
+          {
+            "text": "please"
+          },
+          {
+            "text": "And"
+          },
+          {
+            "text": "a cake"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Would you like milk or sugar?",
+        "items": [
+          {
+            "id": "milk.우유"
+          },
+          {
+            "id": "or"
+          },
+          {
+            "id": "sugar.설탕"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Would you like"
+          },
+          {
+            "text": "milk"
+          },
+          {
+            "text": "or"
+          },
+          {
+            "text": "sugar"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Just milk, please.",
+        "accepted": [
+          "Just milk please."
+        ],
+        "items": [
+          {
+            "id": "milk.우유"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Just"
+          },
+          {
+            "text": "milk"
+          },
+          {
+            "text": "please"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "That is five dollars.",
+        "items": [
+          {
+            "id": "dollar",
+            "form": "dollars"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "That is"
+          },
+          {
+            "text": "five"
+          },
+          {
+            "text": "dollars"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Here you are. Thank you!",
+        "accepted": [
+          "Here you are. Thanks!"
+        ],
+        "items": [
+          {
+            "id": "here",
+            "form": "Here"
+          },
+          {
+            "id": "to-thank.감사하다",
+            "form": "Thank"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Here you are"
+          },
+          {
+            "text": "Thank you"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "train",
+    "target": "On the train",
+    "icon": "train",
+    "lines": [
+      {
+        "speaker": "you",
+        "target": "Excuse me, is this seat free?",
+        "accepted": [
+          "Excuse me, is this seat free"
+        ],
+        "items": [
+          {
+            "id": "seat"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Excuse me"
+          },
+          {
+            "text": "is this seat free"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Yes, please sit down.",
+        "items": [
+          {
+            "id": "to-sit.앉다",
+            "form": "sit"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Yes"
+          },
+          {
+            "text": "please"
+          },
+          {
+            "text": "sit down"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Thank you. Where does this train go?",
+        "accepted": [
+          "Thanks. Where does this train go?"
+        ],
+        "items": [
+          {
+            "id": "to-thank.감사하다",
+            "form": "Thank"
+          },
+          {
+            "id": "where",
+            "form": "Where"
+          },
+          {
+            "id": "train.기차",
+            "form": "train"
+          },
+          {
+            "id": "to-go.가다",
+            "form": "go"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Thank you"
+          },
+          {
+            "text": "Where"
+          },
+          {
+            "text": "does this train go"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "To the city. It takes one hour.",
+        "items": [
+          {
+            "id": "city.도시"
+          },
+          {
+            "id": "hour.시간-60분"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "To the city"
+          },
+          {
+            "text": "It takes"
+          },
+          {
+            "text": "one hour"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Good. Where can I buy a ticket?",
+        "items": [
+          {
+            "id": "to-buy.사다",
+            "form": "buy"
+          },
+          {
+            "id": "ticket.표"
+          },
+          {
+            "id": "where",
+            "form": "Where"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Good"
+          },
+          {
+            "text": "Where"
+          },
+          {
+            "text": "can I buy"
+          },
+          {
+            "text": "a ticket"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Here, on the train. It is ten dollars.",
+        "items": [
+          {
+            "id": "here",
+            "form": "Here"
+          },
+          {
+            "id": "dollar",
+            "form": "dollars"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Here"
+          },
+          {
+            "text": "on the train"
+          },
+          {
+            "text": "It is"
+          },
+          {
+            "text": "ten dollars"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Here is the money. Thank you.",
+        "accepted": [
+          "Here is the money. Thanks."
+        ],
+        "items": [
+          {
+            "id": "money.돈"
+          },
+          {
+            "id": "to-thank.감사하다",
+            "form": "Thank"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Here is"
+          },
+          {
+            "text": "the money"
+          },
+          {
+            "text": "Thank you"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Have a good trip!",
+        "items": [
+          {
+            "id": "trip.여행"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Have a good"
+          },
+          {
+            "text": "trip"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "market",
+    "target": "At the market",
+    "icon": "apple",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Good morning! Fresh apples today.",
+        "items": [
+          {
+            "id": "morning.아침"
+          },
+          {
+            "id": "fresh.신선하다",
+            "form": "Fresh"
+          },
+          {
+            "id": "apple.사과-과일",
+            "form": "apples"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Good morning"
+          },
+          {
+            "text": "Fresh apples"
+          },
+          {
+            "text": "today"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "How much are the apples?",
+        "items": [
+          {
+            "id": "apple.사과-과일",
+            "form": "apples"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "How much"
+          },
+          {
+            "text": "are the apples"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "They are two dollars.",
+        "items": [
+          {
+            "id": "dollar",
+            "form": "dollars"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "They are"
+          },
+          {
+            "text": "two dollars"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "That is cheap. I want three apples, please.",
+        "accepted": [
+          "That is cheap. I want three apples please."
+        ],
+        "items": [
+          {
+            "id": "cheap.싸다"
+          },
+          {
+            "id": "to-want.원하다",
+            "form": "want"
+          },
+          {
+            "id": "apple.사과-과일",
+            "form": "apples"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "That is"
+          },
+          {
+            "text": "cheap"
+          },
+          {
+            "text": "I want"
+          },
+          {
+            "text": "three apples"
+          },
+          {
+            "text": "please"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Here you are. Anything else?",
+        "items": [
+          {
+            "id": "here",
+            "form": "Here"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Here you are"
+          },
+          {
+            "text": "Anything else"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Yes, one banana and one lemon, please.",
+        "accepted": [
+          "Yes, one banana and one lemon please."
+        ],
+        "items": [
+          {
+            "id": "banana.바나나"
+          },
+          {
+            "id": "lemon.레몬"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Yes"
+          },
+          {
+            "text": "one banana"
+          },
+          {
+            "text": "and"
+          },
+          {
+            "text": "one lemon"
+          },
+          {
+            "text": "please"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "That is eight dollars.",
+        "items": [
+          {
+            "id": "dollar",
+            "form": "dollars"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "That is"
+          },
+          {
+            "text": "eight dollars"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Here is the money. Thank you!",
+        "accepted": [
+          "Here is the money. Thanks!"
+        ],
+        "items": [
+          {
+            "id": "money.돈"
+          },
+          {
+            "id": "to-thank.감사하다",
+            "form": "Thank"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Here is"
+          },
+          {
+            "text": "the money"
+          },
+          {
+            "text": "Thank you"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bus-stop",
+    "target": "At the bus stop",
+    "icon": "bus",
+    "lines": [
+      {
+        "speaker": "you",
+        "target": "Excuse me, does this bus go to the park?",
+        "accepted": [
+          "Excuse me, does this bus go to the park"
+        ],
+        "items": [
+          {
+            "id": "bus.버스"
+          },
+          {
+            "id": "park.공원",
+            "form": "park"
+          },
+          {
+            "id": "to-go.가다",
+            "form": "go"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Excuse me"
+          },
+          {
+            "text": "does this bus go"
+          },
+          {
+            "text": "to the park"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "No, it goes to the station.",
+        "items": [
+          {
+            "id": "station.역"
+          },
+          {
+            "id": "to-go.가다",
+            "form": "goes"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "No"
+          },
+          {
+            "text": "it goes"
+          },
+          {
+            "text": "to the station"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Which bus goes to the park?",
+        "items": [
+          {
+            "id": "which",
+            "form": "Which"
+          },
+          {
+            "id": "bus.버스"
+          },
+          {
+            "id": "park.공원",
+            "form": "park"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Which bus"
+          },
+          {
+            "text": "goes"
+          },
+          {
+            "text": "to the park"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Take the number ten bus.",
+        "items": [
+          {
+            "id": "bus.버스"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Take"
+          },
+          {
+            "text": "the number ten bus"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "When does it come?",
+        "items": [
+          {
+            "id": "when",
+            "form": "When"
+          },
+          {
+            "id": "to-come.오다",
+            "form": "come"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "When"
+          },
+          {
+            "text": "does it come"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "In five minutes.",
+        "items": [
+          {
+            "id": "minute.분",
+            "form": "minutes"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "In"
+          },
+          {
+            "text": "five minutes"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Thank you. Is it far?",
+        "accepted": [
+          "Thanks. Is it far?"
+        ],
+        "items": [
+          {
+            "id": "to-thank.감사하다",
+            "form": "Thank"
+          },
+          {
+            "id": "far.멀다"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Thank you"
+          },
+          {
+            "text": "Is it far"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "No, the park is near.",
+        "items": [
+          {
+            "id": "near.가깝다"
+          },
+          {
+            "id": "park.공원",
+            "form": "park"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "No"
+          },
+          {
+            "text": "the park"
+          },
+          {
+            "text": "is near"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "restaurant",
+    "target": "At the restaurant",
+    "icon": "bowl",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Good evening! A table for two?",
+        "items": [
+          {
+            "id": "evening.저녁-시간"
+          },
+          {
+            "id": "table.탁자",
+            "form": "table"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Good evening"
+          },
+          {
+            "text": "A table"
+          },
+          {
+            "text": "for two"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Yes, please. Can we see the menu?",
+        "accepted": [
+          "Yes please. Can we see the menu?"
+        ],
+        "items": [
+          {
+            "id": "menu"
+          },
+          {
+            "id": "to-see.보다",
+            "form": "see"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Yes"
+          },
+          {
+            "text": "please"
+          },
+          {
+            "text": "Can we see"
+          },
+          {
+            "text": "the menu"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Here you are. What would you like to drink?",
+        "items": [
+          {
+            "id": "here",
+            "form": "Here"
+          },
+          {
+            "id": "what",
+            "form": "What"
+          },
+          {
+            "id": "to-drink.마시다",
+            "form": "drink"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Here you are"
+          },
+          {
+            "text": "What"
+          },
+          {
+            "text": "would you like"
+          },
+          {
+            "text": "to drink"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Water for me, and tea for my friend.",
+        "accepted": [
+          "Water for me and tea for my friend."
+        ],
+        "items": [
+          {
+            "id": "water.물",
+            "form": "Water"
+          },
+          {
+            "id": "tea.차-음료"
+          },
+          {
+            "id": "friend.친구"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Water"
+          },
+          {
+            "text": "for me"
+          },
+          {
+            "text": "and"
+          },
+          {
+            "text": "tea"
+          },
+          {
+            "text": "for my friend"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "And to eat?",
+        "items": [
+          {
+            "id": "to-eat.먹다",
+            "form": "eat"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "And"
+          },
+          {
+            "text": "to eat"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "I would like chicken and rice, please.",
+        "accepted": [
+          "I would like chicken and rice please."
+        ],
+        "items": [
+          {
+            "id": "chicken.닭고기"
+          },
+          {
+            "id": "rice.쌀"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "I would like"
+          },
+          {
+            "text": "chicken"
+          },
+          {
+            "text": "and"
+          },
+          {
+            "text": "rice"
+          },
+          {
+            "text": "please"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Would you like some soup?",
+        "items": [
+          {
+            "id": "soup.수프"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Would you like"
+          },
+          {
+            "text": "some soup"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "No, thank you. The bill, please.",
+        "accepted": [
+          "No thank you. The bill please."
+        ],
+        "items": [
+          {
+            "id": "bill-check",
+            "form": "bill"
+          },
+          {
+            "id": "to-thank.감사하다",
+            "form": "thank"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "No, thank you"
+          },
+          {
+            "text": "The bill"
+          },
+          {
+            "text": "please"
+          }
+        ]
+      }
+    ]
+  }
+]
