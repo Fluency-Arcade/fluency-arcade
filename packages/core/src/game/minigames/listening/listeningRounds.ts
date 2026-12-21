@@ -38,7 +38,7 @@ export function heardBases(pack: LanguagePack, word: WordItem): string[] {
 /** The longest sample word the card's preview and the how-to show, so it fits their sample box. */
 export const PREVIEW_MAX_CHARS = 7;
 
-/** Whether the pack has sentences enough for SENTENCES: four different translations, so a round has its four meanings. */
+/** Whether the pack has sentences enough for SENTENCES: at least four that mean different things. */
 export const hasListeningSentences = (pack: LanguagePack): boolean =>
   new Set(askableGaps(pack).map((g) => g.translation)).size >=
   RULES.choiceOptions;
