@@ -51,7 +51,7 @@ async function Area() {
   return (
     <CourseScreen screen={screen}>
       <AreaScreen screen="arcade">
-        <ArcadeCards bests={screen.account.bests} />
+        <ArcadeCards bests={(await screen.account.stats)?.bests ?? null} />
       </AreaScreen>
     </CourseScreen>
   );

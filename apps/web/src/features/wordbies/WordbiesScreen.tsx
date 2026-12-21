@@ -42,7 +42,8 @@ export function WordbiesScreen() {
   const difficulty = useGameDifficulty("wordbies").value;
   const { direction } = useSoloSettings();
   const visible = useViewportHeight();
-  const { user, bests } = useScreenAccount();
+  const { user, stats } = useScreenAccount();
+  const bests = use(stats)?.bests ?? null;
   const wordsFrom = useWordsFrom("wordbies", shell.meta.id, pack, user != null);
   const answerBy = useAnswerBy("wordbies", "words").value;
   const { topic, set: setTopic } = useTopic("wordbies", pack, "words");
