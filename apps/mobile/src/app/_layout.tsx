@@ -35,9 +35,10 @@ import "@formatjs/intl-pluralrules/locale-data/en.js";
 // Crash and error reports, with the web's privacy (ADR 0020,
 // `apps/web/src/config/sentry.ts`): with no EXPO_PUBLIC_SENTRY_DSN (a
 // development build) Sentry is off and sends nothing. No tracing, replay or
-// logs; feedback from the account menu's SEND FEEDBACK. Of the player, only the account id (`Sentry.setUser` in
-// `Screens`): no default PII, so no IP address, and no typed answer, and
-// requests' breadcrumbs keep no query string. Request bodies and stack frame
+// logs; feedback from the account menu's SEND FEEDBACK. Of the player, only
+// the account id (`Sentry.setUser` in `Screens`): no default PII, so no IP
+// address, and no typed answer, and requests' breadcrumbs keep no query
+// string. Request bodies and stack frame
 // variables have no switch: this SDK never collects them.
 Sentry.init({
   dsn: envText(process.env.EXPO_PUBLIC_SENTRY_DSN, ""),

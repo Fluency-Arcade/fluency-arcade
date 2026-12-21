@@ -18,9 +18,10 @@ import { SoundMenuRow } from "./SoundMenuRow";
  * The hub corner's menu (round 54, option B, R54BApp), in the web menu's
  * order: the account's name, SOUND with its OFF / ON switch, WORDBOOK,
  * DAILY, LANGUAGE with the chosen language, ACCOUNT, SEND FEEDBACK, then
- * the app's own ABOUT and SIGN OUT. SOUND leaves the menu open so the player sees the
- * switch change, and ABOUT opens its dialog over it; every other row closes
- * it and opens its screen, and signing out lands on sign-in.
+ * the app's own ABOUT and SIGN OUT. SOUND leaves the menu open so the
+ * player sees the switch change, and ABOUT opens its dialog over it; every
+ * other row closes it and opens its screen, and signing out lands on
+ * sign-in.
  */
 export function AccountMenu({
   name,

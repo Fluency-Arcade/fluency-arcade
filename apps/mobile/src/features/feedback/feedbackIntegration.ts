@@ -23,7 +23,8 @@ const BUTTON_TEXT = {
  * Sentry's User Feedback form, opened from the account menu's SEND FEEDBACK
  * (ADR 0020), with Sentry's defaults except: only the account id the user
  * context holds (no name or email field), no branding, the light scheme,
- * the interface text from core and the pixel style through its `styles`.
+ * the interface text from core and the pixel style through its theme and
+ * `styles`.
  * Screenshots and shake-to-report stay off, their defaults.
  */
 export const feedbackIntegration = Sentry.feedbackIntegration({
@@ -31,6 +32,9 @@ export const feedbackIntegration = Sentry.feedbackIntegration({
   showEmail: false,
   showBranding: false,
   colorScheme: "light",
+  // The sheet the form sits in takes the theme's colours, not `styles`: the
+  // whole sheet in the board colour. Its 16dp top corners are fixed in the SDK.
+  themeLight: { background: colors.board, foreground: colors.ink },
   formTitle: text.formTitle,
   messageLabel: text.messageLabel,
   // None, not Sentry's English default: the form sets no placeholder colour,
