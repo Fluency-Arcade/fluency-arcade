@@ -118,3 +118,42 @@ signedIn(
     ).toHaveCount(0);
   },
 );
+
+signedIn(
+  "a Ticket office best counts as tried, though Ticket office keeps no duels (#1165)",
+  async ({ page, signedIn: player }) => {
+    const at = new Date();
+
+    await testDb.insert(schema.duel).values(
+      ["typing-race", "listening"].map((minigameId) => ({
+        id: randomUUID(),
+        userId: player.id,
+        packId: PACK,
+        minigameId,
+        score: 1,
+        stageReached: 1,
+        rounds: 1,
+        startedAt: at,
+        endedAt: at,
+      })),
+    );
+    await testDb.insert(schema.bestScore).values({
+      userId: player.id,
+      packId: PACK,
+      minigameId: "numbers",
+      score: 860,
+    });
+    await page.goto("/");
+
+    await expect(
+      page
+        .getByRole("status")
+        .filter({ hasText: bestLine(en.modes.numbers, 860) }),
+    ).toBeAttached();
+    await expect(
+      page.getByRole("status").filter({
+        hasText: en.coach.untried.replace("{game}", en.modes.numbers),
+      }),
+    ).toHaveCount(0);
+  },
+);
