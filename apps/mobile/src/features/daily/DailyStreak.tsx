@@ -1,0 +1,153 @@
+import {
+  type DailyStatus,
+  timeLeftInDay,
+  utcDay,
+} from "@fluency-arcade/core/features/daily/daily";
+import { Animated, StyleSheet, Text, View } from "react-native";
+import { useTranslations } from "use-intl";
+
+import { useClock } from "@/lib/useClock";
+import { useReduceMotion } from "@/lib/useReduceMotion";
+import { useSpriteClock } from "@/lib/useSpriteClock";
+import { colors, fonts, pixelShadow } from "@/theme/theme";
+
+import type { DailyLoad } from "./DailyResult";
+import { StreakFlame } from "./StreakFlame";
+import { WeekStrip } from "./WeekStrip";
+
+/** The web's `appear` on DAY n (dailyDone.module.css): it shows 300ms in, as the flame starts growing. */
+const DAY_DELAY_MS = 300;
+
+/** The card for a streak that loaded: the flame grows in, then DAY n, then today's square lights. */
+function StreakCard({ status }: { status: DailyStatus }) {
+  const t = useTranslations();
+  const reduce = useReduceMotion();
+  // ms 1: the web's `1ms step-start`, a jump after the delay.
+  const appear = useSpriteClock({
+    ms: 1,
+    delayMs: DAY_DELAY_MS,
+    once: true,
+    still: reduce,
+    rest: "end",
+  });
+
+  return (
+    <View style={[styles.card, styles.cardLive]}>
+      <StreakFlame />
+      <View style={styles.cardText}>
+        <Animated.Text style={[styles.day, { opacity: appear }]}>
+          {t("daily.day", { n: status.streak })}
+        </Animated.Text>
+        <WeekStrip status={status} />
+      </View>
+    </View>
+  );
+}
+
+/**
+ * DAILY DONE's gold streak card (round 69, Dd69FinalPhone) and NEXT DAILY
+ * IN under it. The card has one size in every state, so nothing moves:
+ * empty while the streak loads, then its motion; offline, dashed and grey
+ * with DAY –; for a run that crossed midnight, the day-changed note, with
+ * the countdown hidden and its space kept.
+ */
+export function DailyStreak({ load }: { load: DailyLoad | undefined }) {
+  const t = useTranslations();
+  const now = new Date(useClock());
+
+  const status = load?.status;
+  const dayChanged = status != null && !status.doneToday;
+  // Counted to the end of the run's day; once it's over, the next daily is open and the line hides.
+  const left = timeLeftInDay(status?.day ?? utcDay(now), now);
+  const noCountdown = dayChanged || left === null;
+
+  return (
+    <View>
+      {status === undefined ? (
+        <View style={[styles.card, styles.cardLive]} />
+      ) : status === null ? (
+        <View style={[styles.card, styles.cardOffline]}>
+          <StreakFlame dim />
+          <View style={styles.cardText}>
+            <Text style={[styles.day, styles.offlineInk]}>
+              {t("daily.dayNone")}
+            </Text>
+            <Text style={styles.offline}>{t("daily.offline")}</Text>
+          </View>
+        </View>
+      ) : dayChanged ? (
+        <View style={[styles.card, styles.cardChanged]}>
+          <StreakFlame dim />
+          <Text style={styles.note}>{t("daily.dayChanged")}</Text>
+        </View>
+      ) : (
+        <StreakCard status={status} />
+      )}
+      <Text
+        accessibilityElementsHidden={noCountdown}
+        importantForAccessibility={noCountdown ? "no-hide-descendants" : "yes"}
+        style={[styles.next, noCountdown && styles.hidden]}
+      >
+        {left ? t("daily.nextIn", left) : " "}
+      </Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  card: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 14,
+    height: 84,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    borderWidth: 3,
+    borderColor: colors.ink,
+  },
+  cardLive: {
+    backgroundColor: colors.accent,
+    boxShadow: pixelShadow(5, colors.ink),
+  },
+  // Offline: dashed and grey, no shadow.
+  cardOffline: {
+    backgroundColor: colors.track,
+    borderStyle: "dashed",
+    borderColor: colors.trackEdge,
+  },
+  // The day changed: the note on the board's white.
+  cardChanged: { backgroundColor: colors.board },
+  cardText: { flex: 1, minWidth: 0 },
+  day: {
+    marginBottom: 8,
+    fontFamily: fonts.pixelBold,
+    fontSize: 24,
+    lineHeight: 24,
+    letterSpacing: 2,
+    color: colors.ink,
+  },
+  offlineInk: { color: colors.muted },
+  offline: {
+    marginTop: 6,
+    fontFamily: fonts.pixelBold,
+    fontSize: 11,
+    letterSpacing: 1.5,
+    color: colors.muted,
+  },
+  note: {
+    flexShrink: 1,
+    fontFamily: fonts.words,
+    fontSize: 15,
+    lineHeight: 19,
+    color: colors.ink,
+  },
+  next: {
+    marginTop: 8,
+    fontFamily: fonts.pixelBold,
+    fontSize: 13,
+    letterSpacing: 2,
+    color: colors.muted,
+  },
+  // The countdown's space, kept while it's hidden.
+  hidden: { opacity: 0 },
+});
