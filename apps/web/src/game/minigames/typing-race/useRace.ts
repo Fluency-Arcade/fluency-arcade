@@ -240,6 +240,12 @@ export function useRace(
   /** START on the ready screen, or play again after game over. */
   const start = () => dispatch({ type: "countdown" });
 
+  /** BACK during the run or at game over: sent as leaving it is, then the ready screen (#1175). */
+  const toReady = () => {
+    send();
+    dispatch({ type: "ready" });
+  };
+
   /**
    * What the input holds now; returns the word still being typed, which the
    * input keeps once the words before a space are finished. More text is
@@ -268,5 +274,5 @@ export function useRace(
       ? Math.floor(runLength(state, at) / 1000)
       : 0;
 
-  return { state, now: at, secondsSurvived, start, type, enter };
+  return { state, now: at, secondsSurvived, start, toReady, type, enter };
 }

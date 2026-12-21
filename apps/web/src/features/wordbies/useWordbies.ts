@@ -182,7 +182,7 @@ export function useWordbies(
   // Word history: each run is sent once, at game over or when the player
   // leaves it (ADR 0008). The id is set at GO and cleared once sent.
   const queryClient = useQueryClient();
-  const sendFromEffect = useEffectEvent(() => {
+  const send = () => {
     const id = runIdRef.current;
 
     if (!id) {
@@ -204,7 +204,8 @@ export function useWordbies(
     };
 
     void settle();
-  });
+  };
+  const sendFromEffect = useEffectEvent(send);
 
   useEffect(() => {
     if (phase === "gameOver") {
@@ -217,6 +218,12 @@ export function useWordbies(
 
   /** START on the ready screen, or play again after game over. */
   const start = () => dispatch({ type: "countdown", difficulty, answerBy });
+
+  /** BACK during the run or at game over: sent as leaving it is, then the ready screen (#1175). */
+  const toReady = () => {
+    send();
+    dispatch({ type: "ready" });
+  };
 
   /**
    * An answer entered: it knocks out the closest Wordbie it is an accepted
@@ -245,5 +252,5 @@ export function useWordbies(
   const room = (walk: number, wordbie: number, tag: number) =>
     dispatch({ type: "room", walk, wordbie, tag });
 
-  return { state, start, answer, room };
+  return { state, start, toReady, answer, room };
 }

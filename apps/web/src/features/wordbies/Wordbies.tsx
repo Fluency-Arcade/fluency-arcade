@@ -42,7 +42,8 @@ const TIP_BY = {
  * A Wordbies run in the duel frame (round 53, option A): BACK and sound in
  * the bar, then the name plate, the HUD and wave bar, the graveyard and the
  * answer input on the board, or game over in their place. Escape is BACK
- * outside a live run.
+ * outside a live run. BACK steps back to the ready screen, and leaves for
+ * ARCADE from there (#1175).
  */
 export function Wordbies({
   pack,
@@ -72,7 +73,7 @@ export function Wordbies({
 }) {
   const t = useTranslations();
 
-  const { state, start, answer, room } = useWordbies(
+  const { state, start, toReady, answer, room } = useWordbies(
     pack,
     difficulty,
     direction,
@@ -88,14 +89,19 @@ export function Wordbies({
   const { phase, hurtKey } = state;
 
   useWordbiesSounds(state);
-  useEscape(onMenu, { enabled: leavesOnEscape(phase) });
+  const back = phase === "idle" ? onMenu : toReady;
+
+  useEscape(back, { enabled: leavesOnEscape(phase) });
 
   return (
     <main className={`${styles.screen} ${styles.arcadeScreen} ${w.screen}`}>
       {hurtKey > 0 && (
         <div key={hurtKey} className={styles.hurtFlash} aria-hidden="true" />
       )}
-      <DuelModeBar backAria={t("wordbies.backAria")} onMenu={onMenu} />
+      <DuelModeBar
+        backAria={back === onMenu ? t("wordbies.backAria") : undefined}
+        onMenu={back}
+      />
       {/* The two jolts are alike; taking turns on each heart lost replays it back to back. */}
       <div
         className={`${styles.board} ${w.board} ${hurtKey ? (hurtKey % 2 ? styles.boardJolt : styles.boardJoltAgain) : ""}`}

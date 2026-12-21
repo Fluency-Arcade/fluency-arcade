@@ -350,6 +350,12 @@ export function useDuel(
   /** START on the ready screen, or play again after game over. */
   const start = () => dispatch({ type: "countdown" });
 
+  /** BACK during the duel or at game over: sent as leaving it is, then the ready screen (#1175). */
+  const toReady = () => {
+    send();
+    dispatch({ type: "ready" });
+  };
+
   const submit = (answer: string, itemId?: string) => {
     dispatch(answered(pack, minigame, stateRef.current.round, answer, itemId));
   };
@@ -369,5 +375,5 @@ export function useDuel(
       }
     : state;
 
-  return { state: shown, fuseLit, settled, start, submit, spoken };
+  return { state: shown, fuseLit, settled, start, toReady, submit, spoken };
 }

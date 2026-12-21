@@ -1,5 +1,6 @@
 "use client";
 
+import { backToReady } from "@fluency-arcade/core/game/back";
 import { answerLang } from "@fluency-arcade/core/game/types";
 
 import { useTopic } from "@/features/arcade/topicSetting";
@@ -49,7 +50,7 @@ export function RaceScreen({
   // A grammar point from a Learn page plays SENTENCES over the stored text and TOPIC (#1031).
   const text = point ? "sentences" : stored;
   const { topic } = useTopic("typing-race", pack, text);
-  const { state, now, secondsSurvived, start, type, enter } = useRace(
+  const { state, now, secondsSurvived, start, toReady, type, enter } = useRace(
     pack,
     difficulty,
     text,
@@ -66,11 +67,14 @@ export function RaceScreen({
   const avalanche = avalancheView(state, difficulty, now);
 
   useRaceSounds(state, avalanche.chase, now);
-  useEscape(onMenu, { enabled: leavesOnEscape(phase) });
+  // BACK steps back to the ready screen, and leaves from there.
+  const back = backToReady(phase, Boolean(settings)) ? toReady : onMenu;
+
+  useEscape(back, { enabled: leavesOnEscape(phase) });
 
   return (
     <main className={`${styles.screen} ${styles.arcadeScreen} ${r.screen}`}>
-      <DuelModeBar onMenu={onMenu} />
+      <DuelModeBar onMenu={back} />
       <div className={styles.board}>
         {phase !== "gameOver" && (
           <>

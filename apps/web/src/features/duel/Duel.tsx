@@ -1,6 +1,7 @@
 "use client";
 
 import { missedIds } from "@fluency-arcade/core/features/coach/gameOverTip";
+import { backToReady } from "@fluency-arcade/core/game/back";
 import { missesOf } from "@fluency-arcade/core/game/duel";
 import { modeName } from "@fluency-arcade/core/game/modeName";
 import type {
@@ -76,7 +77,7 @@ export function Duel({
 
   const played = useArcadeOptions(minigame.id, pack);
   const opts: MinigameOptions = { direction, difficulty, mix, ...played };
-  const { state, fuseLit, settled, start, submit, spoken } = useDuel(
+  const { state, fuseLit, settled, start, toReady, submit, spoken } = useDuel(
     pack,
     minigame,
     opts,
@@ -95,7 +96,10 @@ export function Duel({
     lastBand ? missedIds(duelCoachGame(state).rounds) : null,
     state.startedAt,
   );
-  useEscape(onMenu, { enabled: leavesOnEscape(state.phase) });
+  // An arcade game's BACK steps back to its ready screen, and leaves from there.
+  const back = backToReady(state.phase, Boolean(settings)) ? toReady : onMenu;
+
+  useEscape(back, { enabled: leavesOnEscape(state.phase) });
   const lost = state.hurtKey > 0;
   const { arcade } = minigame;
   const dailyLoad = useDailyStatus(pack.meta.id, daily != null && settled);
@@ -112,7 +116,7 @@ export function Duel({
       {daily ? (
         <DailyQuizBar state={state} onMenu={onMenu} />
       ) : (
-        <DuelModeBar onMenu={onMenu} />
+        <DuelModeBar onMenu={back} />
       )}
       {/* The two jolts are alike; taking turns on each miss replays it back to back, in every mode (a daily challenge breaks no heart of yours). */}
       <div
