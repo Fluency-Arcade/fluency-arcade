@@ -43,7 +43,7 @@ vocabulary,korean,spanish,french,japanese,chinese,polish,flashcards,language,lea
 Fluency Arcade turns vocabulary practice into short pixel-art games. Pick a language, play a round in a couple of minutes, and the words you miss come back until they stick.
 
 LANGUAGES
-Learn Korean, Spanish, French, Polish, Japanese or Chinese from English, or English from Korean. The app speaks to you in your course's language.
+Learn Korean, Spanish, French, Polish, Japanese or Chinese from English, or English from Korean. The app's menus are in the language you speak.
 
 THE ARCADE
 • Wordbies: type the word before the Wordbies reach you.
