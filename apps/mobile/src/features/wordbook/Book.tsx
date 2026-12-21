@@ -15,6 +15,7 @@ import {
   packTiers,
   type WordbookFilters,
 } from "@fluency-arcade/core/features/wordbook/wordbookFilter";
+import { offeredTopics } from "@fluency-arcade/core/game/minigames/shared/topicWords";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useQuery } from "@tanstack/react-query";
@@ -94,6 +95,7 @@ export function Book({
           filters={filters}
           onFilters={onFilters}
           tiers={packTiers(pack)}
+          topics={offeredTopics(pack, "words")}
         />
         {matches?.length === 0 ? (
           <Message
