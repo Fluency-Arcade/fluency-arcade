@@ -2,7 +2,7 @@
 
 Drafts of the answers for App Store Connect's **App Privacy** and **Age Rating** and Google Play Console's **Data safety**, **Content rating** and **Target audience**, for the app as it is now: sign-in required, crash reporting (Sentry), content updates (Expo Updates), no ads, no tracking, no purchases. They follow the Privacy Policy (https://www.fluencyarcade.com/privacy), which lists every piece of data and its processor.
 
-**Redo these answers when anything new reaches the app**: ads, analytics, purchases, a new sign-in provider, a new processor, chat or anything players send each other. A store's answers must match the app it reviews.
+**Redo these answers when anything new reaches the app**: ads, analytics, purchases, a new sign-in provider, a new processor, chat or anything players send each other. A store's answers must match the app it reviews. The delete-account URL must keep working for a visitor who isn't signed in: Google's reviewer opens it signed out.
 
 ## Apple: App Privacy
 
@@ -31,7 +31,7 @@ Not collected: location, contacts, photos, audio (the app never asks for the mic
 **Does your app collect or share any of the required user data types?** Yes.
 **Is all of the user data collected by your app encrypted in transit?** Yes (HTTPS only).
 **Do you provide a way for users to request that their data is deleted?** Yes: in the app (account menu › ACCOUNT › DELETE ACCOUNT) and on the web.
-**Delete account URL:** https://www.fluencyarcade.com/account
+**Delete account URL:** https://www.fluencyarcade.com/privacy#deleting-your-data (the Privacy Policy's **Keeping and deleting your data**, which names the app and gives the steps: in the app, on the website's account page, or by email; `/account` itself sends a signed-out visitor to the hub)
 
 | Data type | Collected | Shared | Optional | Purpose |
 | --- | --- | --- | --- | --- |

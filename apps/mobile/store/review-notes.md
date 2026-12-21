@@ -21,7 +21,7 @@ DEMO ACCOUNT
 Sign in with the email and password above (email and password, under the Apple and Google buttons).
 
 DELETING AN ACCOUNT
-In the app: tap the account's initial in the top-right corner of the home screen, then ACCOUNT, then DELETE ACCOUNT, and confirm with DELETE ACCOUNT. The account and all its data are deleted at once. (The server asks for a recent sign-in; if the session is over a day old, the app says to sign out and in again first.) Players can also delete their account on the web at https://www.fluencyarcade.com/account.
+In the app: tap the account's initial in the top-right corner of the home screen, then ACCOUNT, then DELETE ACCOUNT, and confirm with DELETE ACCOUNT. The account and all its data are deleted at once. (The server asks for a recent sign-in; if the session is over a day old, the app says to sign out and in again first.) Players can also delete it on the website's account page, signed in; the Privacy Policy lists every way: https://www.fluencyarcade.com/privacy#deleting-your-data.
 
 OTHER NOTES
 - No ads, no tracking, no in-app purchases, no chat or contact between players.
