@@ -12,15 +12,7 @@ import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
 import disco from "../../../../assets/brand/dance-off/disco.png";
 import wall from "../../../../assets/brand/dance-off/wall.png";
-import {
-  BOOM,
-  boomPose,
-  PICTURE,
-  pt,
-  SHOWN_FROM,
-  STIK,
-  stikPose,
-} from "./danceFloor";
+import { BOOM, boomPose, PICTURE, pt, STIK, stikPose } from "./danceFloor";
 import { DanceLane } from "./DanceLane";
 import { DanceOutcome, nextBeat, StageBand } from "./DanceOutcome";
 import { DanceSprite } from "./DanceSprite";
@@ -60,7 +52,8 @@ function Chips({ state }: { state: DuelState }) {
  * calls the word, and the note hops along the lane of beat pips to Stik on
  * the left. The picture stands on the floor's bottom edge at the app's art
  * size, cropped at the sides, and the wall's stripes carry on above it; a
- * short floor (the keyboard up) crops its top. At game over it is the
+ * short floor (the keyboard up) crops its top, down to the web's 120px;
+ * shorter than that, the screen scrolls (DuelFrame's `scroll`). At game over it is the
  * picture's lower half over the panel, the two dancing. `overlay` sits over
  * it: the countdown.
  */
@@ -90,24 +83,16 @@ export function DanceScene({
       style={[styles.scene, over && styles.sceneOver]}
     >
       <Image source={wall} resizeMode="stretch" style={styles.wall} />
-      <View style={[styles.stage, !over && styles.stageRound]}>
-        <View style={styles.shown}>
-          <View style={styles.picture}>
-            <Image source={disco} style={styles.disco} />
-            {round && <DanceLane state={state} warn={pipsWarn(fuseLit)} />}
-            <DanceSprite
-              sheet="boom"
-              {...BOOM}
-              pose={boomPose(state, calling, beatMs)}
-            />
-            <DanceSprite
-              sheet="stik"
-              {...STIK}
-              pose={stikPose(state, beatMs)}
-            />
-            {round && <DanceOutcome state={state} />}
-          </View>
-        </View>
+      <View style={styles.picture}>
+        <Image source={disco} style={styles.disco} />
+        {round && <DanceLane state={state} warn={pipsWarn(fuseLit)} />}
+        <DanceSprite
+          sheet="boom"
+          {...BOOM}
+          pose={boomPose(state, calling, beatMs)}
+        />
+        <DanceSprite sheet="stik" {...STIK} pose={stikPose(state, beatMs)} />
+        {round && <DanceOutcome state={state} />}
       </View>
       {!over && <Chips state={state} />}
       {banded && <StageBand state={state} />}
@@ -117,10 +102,11 @@ export function DanceScene({
 }
 
 const styles = StyleSheet.create({
-  // The floor takes the room the strip leaves, never under the web's 120px.
-  // The floor takes the room the strip leaves: on a short screen (the keyboard up on a 320-wide phone) it gives way first.
+  // The floor takes the room the strip leaves, never under the web's 120px: a
+  // short floor keeps Stik, Boom and the card whole and crops the lane.
   scene: {
     flex: 1,
+    minHeight: 120,
     overflow: "hidden",
     backgroundColor: colors.wrongPale,
     borderTopWidth: BORDER,
@@ -130,6 +116,7 @@ const styles = StyleSheet.create({
   // Game over's picture: the floor's lower half.
   sceneOver: {
     flex: 0,
+    minHeight: 0,
     height: pt(PICTURE.height / 2),
     borderBottomWidth: 0,
   },
@@ -142,21 +129,9 @@ const styles = StyleSheet.create({
     width: pt(PICTURE.width),
     marginLeft: -pt(PICTURE.width / 2),
   },
-  // The picture stands on the floor's bottom edge, the wall's stripes carrying on above it ...
-  stage: {
-    position: "absolute",
-    top: 0,
-    right: 0,
-    left: 0,
-    height: "100%",
-    justifyContent: "flex-end",
-  },
-  // ... until the floor is shorter than the rows a round always shows: then the tiles are cropped instead.
-  stageRound: { minHeight: pt(PICTURE.height - SHOWN_FROM) },
-  shown: { height: pt(PICTURE.height - SHOWN_FROM) },
   picture: {
     position: "absolute",
-    top: -pt(SHOWN_FROM),
+    bottom: 0,
     left: "50%",
     width: pt(PICTURE.width),
     height: pt(PICTURE.height),

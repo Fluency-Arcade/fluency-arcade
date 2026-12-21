@@ -101,6 +101,9 @@ export function Duel({
         name={minigameName(t, minigameId)}
         onBack={onBack}
         jolt={state.hurtKey}
+        scroll={
+          dance ? (state.phase === "gameOver" ? "fixed" : "grow") : undefined
+        }
       >
         <Hud state={state} arcade={dance} />
         {state.phase === "gameOver" ? (
