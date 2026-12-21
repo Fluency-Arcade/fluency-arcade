@@ -236,7 +236,7 @@
 
 .sampleAnswer {
   font-size: calc(22px * var(--k));
-  color: var(--player-ink);
+  color: var(--ink);
 }
 
 .sampleGap {
@@ -247,7 +247,7 @@
   display: inline-block;
   min-width: 1.2em;
   margin: 0 2px;
-  color: var(--player-ink);
+  color: var(--ink);
   text-align: center;
   border-bottom: 4px solid var(--ink);
 }
