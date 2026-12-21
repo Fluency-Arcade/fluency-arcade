@@ -39,10 +39,10 @@ const SIDE_TAIL = {
 const WORDS_SIZE = 18;
 
 /**
- * Folded beside the traveller (#1173): the words' size, lines, and the
- * least they shrink to (the longest, Polish's sums, fit at about 0.8).
+ * Folded beside the traveller (#1173): the words' size and lines (the
+ * longest, Polish's sums, shrink to about 0.8 to fit them).
  */
-const FOLDED_WORDS = { size: 15, lines: 3, least: 0.7 } as const;
+const FOLDED_WORDS = { size: 15, lines: 3 } as const;
 
 /**
  * What the traveller's speech bubble holds for one round: the words written
@@ -137,7 +137,6 @@ function FoldedWords({
         t={prompt}
         numberOfLines={FOLDED_WORDS.lines}
         adjustsFontSizeToFit
-        minimumFontScale={FOLDED_WORDS.least}
         style={[styles.words, { fontSize: FOLDED_WORDS.size }]}
       />
       <Tail side />
