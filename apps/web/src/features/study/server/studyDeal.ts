@@ -58,8 +58,8 @@ const dealSchema = z
     missedIds: z.array(z.string().max(64)).max(STUDY.missedMax).optional(),
     /** The exercise STUDY plays; Flashcards when left out. A sentence drill deals only the words it can ask (#882). */
     exercise: z.enum(STUDY_EXERCISES).optional(),
-    /** The study screen's SIZE (#1090); left out (the mobile app's deal), each set's own session size. */
-    size: z.int().min(1).max(HISTORY_LIMITS.maxRounds).optional(),
+    /** The study screen's SIZE (#1090, the mobile app's since #1094). */
+    size: z.int().min(1).max(HISTORY_LIMITS.maxRounds),
   })
   .refine(
     (d) =>
@@ -135,18 +135,6 @@ async function setIds(
   }
 }
 
-/** Each set's session size when the deal names none (the mobile app's): DUE and the Wordbook's decks `STUDY.dueSession`, NEW WORDS `STUDY.newSession`, a scene and MISSED all of theirs. */
-const SET_SIZES = {
-  due: STUDY.dueSession,
-  new: STUDY.newSession,
-  trouble: STUDY.dueSession,
-  learning: STUDY.dueSession,
-  justMet: STUDY.dueSession,
-  solid: STUDY.dueSession,
-  scene: Infinity,
-  missed: Infinity,
-} as const satisfies Record<Deal["set"], number>;
-
 /**
  * A session's cards from one study set (#764): DUE deals its due cards in
  * the direction's prompt kind (in either under BOTH, #1090), most at risk
@@ -156,8 +144,7 @@ const SET_SIZES = {
  * answered of theirs, in either direction; SCENE deals a scene's words and
  * MISSED the missed words it is handed (or, with none, LAST GAME's), the
  * pack has, shuffled. A shuffled set keeps its first card first, the one
- * the study screen previews. Each deals the session's `size` (#1090), or
- * its own size (`SET_SIZES`). Gap Guard and Sentence building deal the
+ * the study screen previews. Each deals the session's `size` (#1090). Gap Guard and Sentence building deal the
  * same way from the set's words they can ask (#882). Under BOTH each card
  * is asked in the direction it is most at risk in when due, else a random
  * one. Null for a request that doesn't read.
@@ -172,7 +159,7 @@ export async function readStudyDeal(
     return null;
   }
 
-  const { packId, set, direction, size } = parsed.data;
+  const { packId, direction, size } = parsed.data;
   const [rows, notes] = await Promise.all([
     readAnswerRows(userId, packId),
     readWordNotes(packId),
@@ -184,7 +171,7 @@ export async function readStudyDeal(
     return null;
   }
 
-  const dealt = ids.slice(0, size ?? SET_SIZES[set]);
+  const dealt = ids.slice(0, size);
   const directions = cardDirections(dealt, direction, due);
   const byCard = Map.groupBy(rows, (r) => `${r.itemId}:${r.promptKind}`);
 

@@ -30,8 +30,6 @@ export const SETTING_KEYS = {
   listeningText: "word-duel:listening-text",
   /** Study mode's direction switch (#764), apart from the minigames' direction. */
   studyDirection: "word-duel:study-direction",
-  /** Each study deck's exercise (#786), under `word-duel:study-exercise:<study set>`; the mobile app's until #1094. */
-  studyExercise: "word-duel:study-exercise",
   /** The study screen's TYPE (#1090), one for every deck. */
   studyType: "word-duel:study-type",
   /** Whether the study screen's DIRECTION is on BOTH (#1090); `studyDirection` keeps the last single direction. */
@@ -477,10 +475,6 @@ export const CHALLENGE_RATING = {
 
 /** Study mode's flashcards (#764). */
 export const STUDY = {
-  /** The most cards a DUE session deals, as PRACTISE N DUE does. */
-  dueSession: 20,
-  /** The cards a NEW WORDS session deals. */
-  newSession: 10,
   /** The study screen's SIZE as it opens (#1090), cut to the deck's count. */
   size: 10,
   /** The other cards shown before a card rated AGAIN comes back. */
