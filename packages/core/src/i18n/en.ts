@@ -1134,7 +1134,6 @@ export const en = {
     say: "Say {word}",
     nextStudy: "NEXT: STUDY",
     typeLine: "Type the line in {language}",
-    /** Under Hard's typed line, and under Listening's box in the phone app. */
     spacing: "SPACES AND FULL STOPS DON’T COUNT",
     enter: "ENTER",
     over: {
