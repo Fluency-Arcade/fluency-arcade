@@ -127,7 +127,10 @@
     "itemId": "to-rest.쉬다",
     "note": "'쉬다'. the rest는 '나머지'라는 뜻이에요."
   },
-  { "itemId": "right.맞다", "note": "'맞는'. 방향의 '오른쪽'도 right예요." },
+  {
+    "itemId": "right.맞다",
+    "note": "'맞는'. 방향의 '오른쪽'도 right예요."
+  },
   {
     "itemId": "right.오른쪽의",
     "note": "'오른쪽'. '맞다'라는 뜻의 right도 있어요."
@@ -144,7 +147,10 @@
     "itemId": "to-mean.의미하다",
     "note": "'의미하다'. 형용사 mean은 '못된'이라는 뜻이에요."
   },
-  { "itemId": "fine.괜찮다", "note": "'괜찮은'. 명사 fine은 '벌금'이에요." },
+  {
+    "itemId": "fine.괜찮다",
+    "note": "'괜찮은'. 명사 fine은 '벌금'이에요."
+  },
   {
     "itemId": "kind.친절하다",
     "note": "'친절한'. a kind of는 '~의 한 종류'예요."
@@ -161,7 +167,10 @@
     "itemId": "hard.단단하다",
     "note": "'단단한'. '어렵다, 힘들다'도 hard예요."
   },
-  { "itemId": "hard.힘들다", "note": "'힘든, 어려운'. '단단하다'도 hard예요." },
+  {
+    "itemId": "hard.힘들다",
+    "note": "'힘든, 어려운'. '단단하다'도 hard예요."
+  },
   {
     "itemId": "open.열려-있는",
     "note": "'열려 있는'. to open은 '열다'라는 동작이에요."
@@ -186,7 +195,10 @@
     "itemId": "cool.시원하다",
     "note": "'시원한'. cool은 '멋진'이라는 뜻으로도 자주 써요."
   },
-  { "itemId": "line.선", "note": "'선'. 사람들이 서는 '줄'도 line이에요." },
+  {
+    "itemId": "line.선",
+    "note": "'선'. 사람들이 서는 '줄'도 line이에요."
+  },
   {
     "itemId": "light.불빛",
     "note": "'불빛, 전등'. '가벼운', '연한'도 light예요."
@@ -195,17 +207,26 @@
     "itemId": "light.가볍다",
     "note": "'가벼운'. 반대말은 heavy. '전등'도 light예요."
   },
-  { "itemId": "light.연하다", "note": "색이 '연한'. 반대말은 dark예요." },
+  {
+    "itemId": "light.연하다",
+    "note": "색이 '연한'. 반대말은 dark예요."
+  },
   {
     "itemId": "country.나라",
     "note": "'나라'. the country는 '시골'이라는 뜻이에요."
   },
-  { "itemId": "book.책", "note": "읽는 '책'. to book은 '예약하다'예요." },
+  {
+    "itemId": "book.책",
+    "note": "읽는 '책'. to book은 '예약하다'예요."
+  },
   {
     "itemId": "to-book.예약하다",
     "note": "'예약하다'. 명사 book은 '책'이에요."
   },
-  { "itemId": "sound.소리", "note": "'소리'. sound good은 '좋게 들리다'예요." },
+  {
+    "itemId": "sound.소리",
+    "note": "'소리'. sound good은 '좋게 들리다'예요."
+  },
   {
     "itemId": "company.회사",
     "note": "'회사'. company는 '함께 있는 사람'이라는 뜻도 있어요."
@@ -214,8 +235,14 @@
     "itemId": "cold.감기",
     "note": "'감기': catch a cold. 형용사 cold는 '차가운'이에요."
   },
-  { "itemId": "cold.차갑다", "note": "'차가운, 추운'. a cold는 '감기'예요." },
-  { "itemId": "lie.거짓말", "note": "'거짓말'. to lie (down)은 '눕다'예요." },
+  {
+    "itemId": "cold.차갑다",
+    "note": "'차가운, 추운'. a cold는 '감기'예요."
+  },
+  {
+    "itemId": "lie.거짓말",
+    "note": "'거짓말'. to lie (down)은 '눕다'예요."
+  },
   {
     "itemId": "to-lie.거짓말하다",
     "note": "'거짓말하다'. 과거형은 lied. '눕다'도 to lie예요."
@@ -240,7 +267,10 @@
     "itemId": "class.수업",
     "note": "'수업'. class는 '반, 계층'이라는 뜻도 있어요."
   },
-  { "itemId": "train.기차", "note": "'기차'. to train은 '훈련하다'예요." },
+  {
+    "itemId": "train.기차",
+    "note": "'기차'. to train은 '훈련하다'예요."
+  },
   {
     "itemId": "to-train.훈련하다",
     "note": "'훈련하다'. 명사 train은 '기차'예요."
@@ -249,12 +279,30 @@
     "itemId": "table.탁자",
     "note": "가구 '탁자'. table은 '표(도표)'라는 뜻도 있어요."
   },
-  { "itemId": "floor.바닥", "note": "'바닥'. 건물의 '층'도 floor예요." },
-  { "itemId": "ring.반지", "note": "'반지'. to ring은 '(종이) 울리다'예요." },
-  { "itemId": "letter.편지", "note": "'편지'. 알파벳 '글자'도 letter예요." },
-  { "itemId": "test.시험", "note": "'시험'. to test는 '시험해 보다'예요." },
-  { "itemId": "box.상자", "note": "'상자'. to box는 '권투하다'예요." },
-  { "itemId": "ball.공", "note": "'공'. ball은 '무도회'라는 뜻도 있어요." },
+  {
+    "itemId": "floor.바닥",
+    "note": "'바닥'. 건물의 '층'도 floor예요."
+  },
+  {
+    "itemId": "ring.반지",
+    "note": "'반지'. to ring은 '(종이) 울리다'예요."
+  },
+  {
+    "itemId": "letter.편지",
+    "note": "'편지'. 알파벳 '글자'도 letter예요."
+  },
+  {
+    "itemId": "test.시험",
+    "note": "'시험'. to test는 '시험해 보다'예요."
+  },
+  {
+    "itemId": "box.상자",
+    "note": "'상자'. to box는 '권투하다'예요."
+  },
+  {
+    "itemId": "ball.공",
+    "note": "'공'. ball은 '무도회'라는 뜻도 있어요."
+  },
   {
     "itemId": "key.열쇠",
     "note": "'열쇠'. 키보드의 '키', '중요한'이라는 뜻도 있어요."
@@ -263,12 +311,18 @@
     "itemId": "lock.자물쇠",
     "note": "'자물쇠, 잠그다'. 여는 '열쇠'는 key예요."
   },
-  { "itemId": "star.별", "note": "하늘의 '별'. 인기 '스타'도 star예요." },
+  {
+    "itemId": "star.별",
+    "note": "하늘의 '별'. 인기 '스타'도 star예요."
+  },
   {
     "itemId": "bank.은행",
     "note": "돈을 맡기는 '은행'. 강의 '둑'도 bank예요."
   },
-  { "itemId": "park.공원", "note": "'공원'. to park는 '주차하다'예요." },
+  {
+    "itemId": "park.공원",
+    "note": "'공원'. to park는 '주차하다'예요."
+  },
   {
     "itemId": "to-park.주차하다",
     "note": "'주차하다'. 명사 park는 '공원'이에요."
@@ -277,20 +331,38 @@
     "itemId": "dress.드레스",
     "note": "'원피스'. to get dressed는 '옷을 입다'예요."
   },
-  { "itemId": "store.가게", "note": "'가게'. to store는 '저장하다'예요." },
-  { "itemId": "glass.유리잔", "note": "'유리잔'. 안경은 복수형 glasses예요." },
-  { "itemId": "cup.컵", "note": "주로 손잡이 있는 '컵'. 유리잔은 glass예요." },
+  {
+    "itemId": "store.가게",
+    "note": "'가게'. to store는 '저장하다'예요."
+  },
+  {
+    "itemId": "glass.유리잔",
+    "note": "'유리잔'. 안경은 복수형 glasses예요."
+  },
+  {
+    "itemId": "cup.컵",
+    "note": "주로 손잡이 있는 '컵'. 유리잔은 glass예요."
+  },
   {
     "itemId": "plane.비행기",
     "note": "'비행기'(airplane). plane은 '평면'이라는 뜻도 있어요."
   },
-  { "itemId": "bear.곰", "note": "'곰'. to bear는 '참다'라는 뜻이에요." },
-  { "itemId": "wind.바람", "note": "'바람'. to wind(감다)는 발음이 달라요." },
+  {
+    "itemId": "bear.곰",
+    "note": "'곰'. to bear는 '참다'라는 뜻이에요."
+  },
+  {
+    "itemId": "wind.바람",
+    "note": "'바람'. to wind(감다)는 발음이 달라요."
+  },
   {
     "itemId": "spring.봄",
     "note": "'봄'. spring은 '용수철, 샘'이라는 뜻도 있어요."
   },
-  { "itemId": "page.페이지", "note": "책의 '쪽'. 웹의 '페이지'도 page예요." },
+  {
+    "itemId": "page.페이지",
+    "note": "책의 '쪽'. 웹의 '페이지'도 page예요."
+  },
   {
     "itemId": "cook.요리사",
     "note": "'요리사'. cooker는 사람이 아니라 조리 기구를 말해요."
@@ -299,12 +371,18 @@
     "itemId": "to-cook.요리하다",
     "note": "'요리하다'. 요리사는 cooker가 아니라 cook이에요."
   },
-  { "itemId": "iron.철", "note": "'철'. an iron은 '다리미'예요." },
+  {
+    "itemId": "iron.철",
+    "note": "'철'. an iron은 '다리미'예요."
+  },
   {
     "itemId": "plate.접시",
     "note": "납작한 '접시'. 담긴 음식은 dish라고도 해요."
   },
-  { "itemId": "duck.오리", "note": "'오리'. to duck은 '몸을 숙이다'예요." },
+  {
+    "itemId": "duck.오리",
+    "note": "'오리'. to duck은 '몸을 숙이다'예요."
+  },
   {
     "itemId": "orange.오렌지",
     "note": "과일 '오렌지'. 색깔 '주황색'도 orange예요."
@@ -313,9 +391,18 @@
     "itemId": "orange.주황색",
     "note": "'주황색'. 과일 '오렌지'도 orange예요."
   },
-  { "itemId": "bat.박쥐", "note": "'박쥐'. 야구 '방망이'도 bat이에요." },
-  { "itemId": "bat.방망이", "note": "야구 '방망이'. '박쥐'도 bat이에요." },
-  { "itemId": "mouse.쥐", "note": "'쥐'. 컴퓨터 '마우스'도 mouse예요." },
+  {
+    "itemId": "bat.박쥐",
+    "note": "'박쥐'. 야구 '방망이'도 bat이에요."
+  },
+  {
+    "itemId": "bat.방망이",
+    "note": "야구 '방망이'. '박쥐'도 bat이에요."
+  },
+  {
+    "itemId": "mouse.쥐",
+    "note": "'쥐'. 컴퓨터 '마우스'도 mouse예요."
+  },
   {
     "itemId": "to-save.저축하다",
     "note": "돈을 '모으다'. 사람을 '구하다'도 to save예요."
@@ -336,7 +423,10 @@
     "itemId": "to-win.이기다",
     "note": "경기에서 '이기다'. 반대말 '지다'는 to lose예요."
   },
-  { "itemId": "to-fly.날다", "note": "'날다'. 명사 fly는 '파리'예요." },
+  {
+    "itemId": "to-fly.날다",
+    "note": "'날다'. 명사 fly는 '파리'예요."
+  },
   {
     "itemId": "to-smell.냄새-맡다",
     "note": "'냄새 맡다'. 명사 smell은 '냄새'예요."
@@ -353,8 +443,14 @@
     "itemId": "single.미혼의",
     "note": "'미혼의'. '단 하나의'라는 뜻도 있어요."
   },
-  { "itemId": "safe.안전하다", "note": "'안전한'. a safe는 '금고'예요." },
-  { "itemId": "short.짧다", "note": "길이가 '짧은'. 키가 '작은'도 short예요." },
+  {
+    "itemId": "safe.안전하다",
+    "note": "'안전한'. a safe는 '금고'예요."
+  },
+  {
+    "itemId": "short.짧다",
+    "note": "길이가 '짧은'. 키가 '작은'도 short예요."
+  },
   {
     "itemId": "sweet.달다",
     "note": "'단'. 성격이 '다정한'이라는 뜻도 있어요."
@@ -366,5 +462,17 @@
   {
     "itemId": "hot.뜨겁다",
     "note": "'뜨거운, 더운'. 음식이 '매운'도 hot이라고 해요."
+  },
+  {
+    "itemId": "bill-check",
+    "note": "식당에서 내는 '계산서'예요. bill은 '청구서, 지폐'라는 뜻도 있어요."
+  },
+  {
+    "itemId": "aunt",
+    "note": "이모(어머니 쪽), 고모(아버지 쪽), 숙모(삼촌의 아내)를 모두 aunt라고 해요."
+  },
+  {
+    "itemId": "never",
+    "note": "한국어 '절대'는 '~않다'와 함께 쓰지만, never는 그 자체가 부정이라 동사는 긍정형이에요."
   }
 ]

@@ -162,6 +162,7 @@ const PACKS: Record<string, PackEntry> = {
         (await import("./en/story.ts")).courseScenes,
         (await import("./en-ko/story.ts")).layerScenes,
       ),
+    loadMadeUp: async () => (await import("./en/madeUp.ts")).madeUp,
     spellNumber: spellEnglish,
   },
 };
