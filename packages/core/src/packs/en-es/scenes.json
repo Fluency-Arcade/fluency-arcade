@@ -1,0 +1,623 @@
+{
+  "cafe": {
+    "name": "En la cafetería",
+    "lines": [
+      {
+        "base": "¡Hola! ¿Qué desea?",
+        "breakdown": [
+          {
+            "base": "Hola"
+          },
+          {
+            "base": "Qué"
+          },
+          {
+            "base": "desea (quiere)",
+            "note": "Would you like es más cortés que Do you want; se usa al pedir."
+          }
+        ]
+      },
+      {
+        "base": "Un café, por favor.",
+        "breakdown": [
+          {
+            "base": "Un café",
+            "note": "A significa «un» y va antes de los sustantivos contables."
+          },
+          {
+            "base": "por favor",
+            "note": "Please se pone al final de la petición."
+          }
+        ]
+      },
+      {
+        "base": "¿Caliente o frío?",
+        "breakdown": [
+          {
+            "base": "Caliente"
+          },
+          {
+            "base": "o"
+          },
+          {
+            "base": "frío"
+          }
+        ]
+      },
+      {
+        "base": "Frío, por favor. Y un pastel.",
+        "breakdown": [
+          {
+            "base": "Frío"
+          },
+          {
+            "base": "por favor"
+          },
+          {
+            "base": "Y"
+          },
+          {
+            "base": "un pastel"
+          }
+        ]
+      },
+      {
+        "base": "¿Quiere leche o azúcar?",
+        "breakdown": [
+          {
+            "base": "Quiere",
+            "note": "Would you like es la forma cortés de preguntar «¿quiere?»."
+          },
+          {
+            "base": "leche"
+          },
+          {
+            "base": "o"
+          },
+          {
+            "base": "azúcar"
+          }
+        ]
+      },
+      {
+        "base": "Solo leche, por favor.",
+        "breakdown": [
+          {
+            "base": "Solo",
+            "note": "Just aquí significa «solo» o «nada más»."
+          },
+          {
+            "base": "leche"
+          },
+          {
+            "base": "por favor"
+          }
+        ]
+      },
+      {
+        "base": "Son cinco dólares.",
+        "breakdown": [
+          {
+            "base": "Son"
+          },
+          {
+            "base": "cinco"
+          },
+          {
+            "base": "dólares"
+          }
+        ]
+      },
+      {
+        "base": "Aquí tiene. ¡Gracias!",
+        "breakdown": [
+          {
+            "base": "Aquí tiene",
+            "note": "Here you are se dice al entregar algo."
+          },
+          {
+            "base": "Gracias"
+          }
+        ]
+      }
+    ]
+  },
+  "train": {
+    "name": "En el tren",
+    "lines": [
+      {
+        "base": "Disculpe, ¿está libre este asiento?",
+        "breakdown": [
+          {
+            "base": "Disculpe",
+            "note": "Excuse me sirve para llamar la atención o pedir paso."
+          },
+          {
+            "base": "está libre este asiento",
+            "note": "En inglés la pregunta empieza con is: is this seat free?"
+          }
+        ]
+      },
+      {
+        "base": "Sí, siéntese, por favor.",
+        "breakdown": [
+          {
+            "base": "Sí"
+          },
+          {
+            "base": "por favor"
+          },
+          {
+            "base": "siéntese",
+            "note": "Sit down es «sentarse»; el verbo sit y la partícula down van juntos."
+          }
+        ]
+      },
+      {
+        "base": "Gracias. ¿A dónde va este tren?",
+        "breakdown": [
+          {
+            "base": "Gracias"
+          },
+          {
+            "base": "Dónde"
+          },
+          {
+            "base": "va este tren",
+            "note": "Does se usa para preguntar en presente con this train (tercera persona)."
+          }
+        ]
+      },
+      {
+        "base": "A la ciudad. Tarda una hora.",
+        "breakdown": [
+          {
+            "base": "A la ciudad"
+          },
+          {
+            "base": "Tarda",
+            "note": "It takes se usa para decir cuánto dura algo."
+          },
+          {
+            "base": "una hora"
+          }
+        ]
+      },
+      {
+        "base": "Bien. ¿Dónde puedo comprar un billete?",
+        "breakdown": [
+          {
+            "base": "Bien"
+          },
+          {
+            "base": "Dónde"
+          },
+          {
+            "base": "puedo comprar",
+            "note": "Can va antes del sujeto en las preguntas: can I buy."
+          },
+          {
+            "base": "un billete"
+          }
+        ]
+      },
+      {
+        "base": "Aquí, en el tren. Cuesta diez dólares.",
+        "breakdown": [
+          {
+            "base": "Aquí"
+          },
+          {
+            "base": "en el tren",
+            "note": "On the train: con medios de transporte se usa on."
+          },
+          {
+            "base": "Cuesta"
+          },
+          {
+            "base": "diez dólares"
+          }
+        ]
+      },
+      {
+        "base": "Aquí está el dinero. Gracias.",
+        "breakdown": [
+          {
+            "base": "Aquí está"
+          },
+          {
+            "base": "el dinero"
+          },
+          {
+            "base": "Gracias"
+          }
+        ]
+      },
+      {
+        "base": "¡Buen viaje!",
+        "breakdown": [
+          {
+            "base": "Buen",
+            "note": "Have a good... deseando algo a alguien, como «que tengas un buen...»."
+          },
+          {
+            "base": "viaje"
+          }
+        ]
+      }
+    ]
+  },
+  "market": {
+    "name": "En el mercado",
+    "lines": [
+      {
+        "base": "¡Buenos días! Manzanas frescas hoy.",
+        "breakdown": [
+          {
+            "base": "Buenos días",
+            "note": "Good morning se usa hasta el mediodía."
+          },
+          {
+            "base": "Manzanas frescas",
+            "note": "En inglés el adjetivo va antes del sustantivo: fresh apples."
+          },
+          {
+            "base": "hoy"
+          }
+        ]
+      },
+      {
+        "base": "¿Cuánto cuestan las manzanas?",
+        "breakdown": [
+          {
+            "base": "Cuánto",
+            "note": "How much se usa para preguntar el precio."
+          },
+          {
+            "base": "cuestan las manzanas",
+            "note": "Are va con el plural: are the apples."
+          }
+        ]
+      },
+      {
+        "base": "Cuestan dos dólares.",
+        "breakdown": [
+          {
+            "base": "Cuestan",
+            "note": "They are sustituye a «las manzanas»."
+          },
+          {
+            "base": "dos dólares"
+          }
+        ]
+      },
+      {
+        "base": "Es barato. Quiero tres manzanas, por favor.",
+        "breakdown": [
+          {
+            "base": "Es"
+          },
+          {
+            "base": "barato"
+          },
+          {
+            "base": "Quiero",
+            "note": "I want es directo; con desconocidos también se dice I would like."
+          },
+          {
+            "base": "tres manzanas"
+          },
+          {
+            "base": "por favor"
+          }
+        ]
+      },
+      {
+        "base": "Aquí tiene. ¿Algo más?",
+        "breakdown": [
+          {
+            "base": "Aquí tiene"
+          },
+          {
+            "base": "Algo más",
+            "note": "Anything else se usa en preguntas."
+          }
+        ]
+      },
+      {
+        "base": "Sí, un plátano y un limón, por favor.",
+        "breakdown": [
+          {
+            "base": "Sí"
+          },
+          {
+            "base": "un plátano"
+          },
+          {
+            "base": "y"
+          },
+          {
+            "base": "un limón"
+          },
+          {
+            "base": "por favor"
+          }
+        ]
+      },
+      {
+        "base": "Son ocho dólares.",
+        "breakdown": [
+          {
+            "base": "Son"
+          },
+          {
+            "base": "ocho dólares"
+          }
+        ]
+      },
+      {
+        "base": "Aquí está el dinero. ¡Gracias!",
+        "breakdown": [
+          {
+            "base": "Aquí está"
+          },
+          {
+            "base": "el dinero"
+          },
+          {
+            "base": "Gracias"
+          }
+        ]
+      }
+    ]
+  },
+  "bus-stop": {
+    "name": "En la parada de autobús",
+    "lines": [
+      {
+        "base": "Disculpe, ¿este autobús va al parque?",
+        "breakdown": [
+          {
+            "base": "Disculpe"
+          },
+          {
+            "base": "este autobús va",
+            "note": "Does + this bus + go: en las preguntas, does va delante."
+          },
+          {
+            "base": "al parque",
+            "note": "To the park: to indica el destino."
+          }
+        ]
+      },
+      {
+        "base": "No, va a la estación.",
+        "breakdown": [
+          {
+            "base": "No"
+          },
+          {
+            "base": "va",
+            "note": "Goes lleva -s con it (tercera persona)."
+          },
+          {
+            "base": "a la estación"
+          }
+        ]
+      },
+      {
+        "base": "¿Qué autobús va al parque?",
+        "breakdown": [
+          {
+            "base": "Qué autobús",
+            "note": "Which se usa para elegir entre pocas opciones."
+          },
+          {
+            "base": "va"
+          },
+          {
+            "base": "al parque"
+          }
+        ]
+      },
+      {
+        "base": "Tome el autobús número diez.",
+        "breakdown": [
+          {
+            "base": "Tome",
+            "note": "Take es la forma de dar una indicación."
+          },
+          {
+            "base": "el autobús número diez",
+            "note": "En inglés el número va después de la palabra number: the number ten bus."
+          }
+        ]
+      },
+      {
+        "base": "¿Cuándo llega?",
+        "breakdown": [
+          {
+            "base": "Cuándo"
+          },
+          {
+            "base": "llega",
+            "note": "Does it come: en preguntas el verbo va sin -s."
+          }
+        ]
+      },
+      {
+        "base": "En cinco minutos.",
+        "breakdown": [
+          {
+            "base": "En",
+            "note": "In indica cuánto falta para algo."
+          },
+          {
+            "base": "cinco minutos"
+          }
+        ]
+      },
+      {
+        "base": "Gracias. ¿Está lejos?",
+        "breakdown": [
+          {
+            "base": "Gracias"
+          },
+          {
+            "base": "Está lejos"
+          }
+        ]
+      },
+      {
+        "base": "No, el parque está cerca.",
+        "breakdown": [
+          {
+            "base": "No"
+          },
+          {
+            "base": "el parque"
+          },
+          {
+            "base": "está cerca"
+          }
+        ]
+      }
+    ]
+  },
+  "restaurant": {
+    "name": "En el restaurante",
+    "lines": [
+      {
+        "base": "¡Buenas noches! ¿Una mesa para dos?",
+        "breakdown": [
+          {
+            "base": "Buenas noches",
+            "note": "Good evening se dice al llegar por la tarde-noche; good night es para despedirse."
+          },
+          {
+            "base": "Una mesa"
+          },
+          {
+            "base": "para dos",
+            "note": "For two: for + número de personas."
+          }
+        ]
+      },
+      {
+        "base": "Sí, por favor. ¿Podemos ver el menú?",
+        "breakdown": [
+          {
+            "base": "Sí"
+          },
+          {
+            "base": "por favor"
+          },
+          {
+            "base": "Podemos ver",
+            "note": "Can we see es una forma cortés de pedir algo."
+          },
+          {
+            "base": "el menú"
+          }
+        ]
+      },
+      {
+        "base": "Aquí tiene. ¿Qué quieren beber?",
+        "breakdown": [
+          {
+            "base": "Aquí tiene"
+          },
+          {
+            "base": "Qué"
+          },
+          {
+            "base": "quieren"
+          },
+          {
+            "base": "beber"
+          }
+        ]
+      },
+      {
+        "base": "Agua para mí, y té para mi amigo.",
+        "breakdown": [
+          {
+            "base": "Agua"
+          },
+          {
+            "base": "para mí"
+          },
+          {
+            "base": "y"
+          },
+          {
+            "base": "té"
+          },
+          {
+            "base": "para mi amigo"
+          }
+        ]
+      },
+      {
+        "base": "¿Y para comer?",
+        "breakdown": [
+          {
+            "base": "Y"
+          },
+          {
+            "base": "para comer"
+          }
+        ]
+      },
+      {
+        "base": "Quisiera pollo y arroz, por favor.",
+        "breakdown": [
+          {
+            "base": "Quisiera",
+            "note": "I would like es más cortés que I want."
+          },
+          {
+            "base": "pollo"
+          },
+          {
+            "base": "y"
+          },
+          {
+            "base": "arroz",
+            "note": "Rice es incontable: no lleva a ni plural."
+          },
+          {
+            "base": "por favor"
+          }
+        ]
+      },
+      {
+        "base": "¿Quieren un poco de sopa?",
+        "breakdown": [
+          {
+            "base": "Quieren"
+          },
+          {
+            "base": "un poco de sopa",
+            "note": "Some se usa en ofrecimientos: some soup."
+          }
+        ]
+      },
+      {
+        "base": "No, gracias. La cuenta, por favor.",
+        "breakdown": [
+          {
+            "base": "No, gracias",
+            "note": "No, thank you es la respuesta cortés al rechazar."
+          },
+          {
+            "base": "La cuenta"
+          },
+          {
+            "base": "por favor"
+          }
+        ]
+      }
+    ]
+  }
+}
