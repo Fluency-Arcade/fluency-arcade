@@ -1,6 +1,6 @@
 # Store listing
 
-The text for the App Store Connect and Google Play Console listings, pasted in by hand (see `docs/mobile-release.md`). Limits are each store's; the counts are this text's.
+The text for the App Store Connect and Google Play Console listings, pasted in by hand (see `docs/mobile-release.md`). Limits are each store's; the counts are this text's. Every claim here is checked against the mobile app, not the website: the app offers only the courses learned from English, with English menus, so redo the text when it gets a new course or interface language.
 
 ## Both stores
 
@@ -43,7 +43,7 @@ vocabulary,korean,spanish,french,japanese,chinese,polish,flashcards,language,lea
 Fluency Arcade turns vocabulary practice into short pixel-art games. Pick a language, play a round in a couple of minutes, and the words you miss come back until they stick.
 
 LANGUAGES
-Learn Korean, Spanish, French, Polish, Japanese or Chinese from English, or English from Korean. The app's menus are in the language you speak.
+Learn Korean, Spanish, French, Polish, Japanese or Chinese from English.
 
 THE ARCADE
 • Wordbies: type the word before the Wordbies reach you.
