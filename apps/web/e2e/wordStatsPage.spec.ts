@@ -70,9 +70,13 @@ test("MORE on an opened Wordbook row opens the word's stats over 30 days", async
   await expect(
     page.getByText(t("wordStats.score", { right: 9, total: 13 })),
   ).toBeVisible();
-  // The newest seeded answer is a day back, so LAST SEEN names its date.
+  // The newest seeded answer is a day back, so LAST SEEN names its date
+  // ("19 DEC"). One word after the number: the Wordbook row MORE was pressed
+  // in can still be on the page, and near midnight it reads "2 DAYS AGO".
   await expect(
-    page.getByText(new RegExp(`^${t("wordStats.lastSeen", { day: "" })}\\d+ `)),
+    page.getByText(
+      new RegExp(`^${t("wordStats.lastSeen", { day: "" })}\\d+ \\S+$`),
+    ),
   ).toBeVisible();
   await expect(gameRow(page, WORD_STRIKE)).toContainText(
     t("wordbook.card.gameCountWeak", { right: 6, total: 10 }),
