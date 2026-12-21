@@ -154,4 +154,4 @@ A native change needs a new store build instead of an update: a new native libra
 
 ## When the app changes
 
-Redo the store answers in `apps/mobile/store/privacy.md` when anything new reaches the app that collects, shares or shows data (ads, analytics, purchases, a new sign-in provider or processor, chat), and the screenshots when a screen in them changes a lot.
+Check every claim in `apps/mobile/store/listing.md` against the mobile app, not the website, and redo it when the app gets a new course, interface language or game. Redo the store answers in `apps/mobile/store/privacy.md` when anything new reaches the app that collects, shares or shows data (ads, analytics, purchases, a new sign-in provider or processor, chat), and the screenshots when a screen in them changes a lot.
