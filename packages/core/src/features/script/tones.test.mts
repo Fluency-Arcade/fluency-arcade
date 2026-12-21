@@ -98,8 +98,27 @@ describe("toneProblems", () => {
         'tones.json drill "猫": not a tier-1 word of one letter with a tone mark',
         'tones.json drill "吗": not a tier-1 word of one letter with a tone mark',
         'tones.json drill "龙": not a tier-1 word of one letter with a tone mark',
+        "tones.json drill: no syllable of tone 2",
+        "tones.json drill: no syllable of tone 3",
+        "tones.json drill: no syllable of tone 4",
       ],
     );
+  });
+});
+
+describe("toneProblems' drill coverage", () => {
+  it("names a tone the drill has no syllable for", () => {
+    const four = [
+      word("八", "bā"),
+      word("人", "rén"),
+      word("我", "wǒ"),
+      word("爱", "ài"),
+    ];
+
+    assert.deepEqual(toneProblems(four, drilling("八", "人", "我", "爱")), []);
+    assert.deepEqual(toneProblems(four, drilling("八", "人", "我")), [
+      "tones.json drill: no syllable of tone 4",
+    ]);
   });
 });
 

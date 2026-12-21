@@ -41,12 +41,19 @@ export function toneSyllables(
   });
 }
 
-/** What is wrong with a pack's `tones.json` drill, for `pnpm check:packs`: a letter listed twice, or one that isn't a tier-1 word of one letter with a tone mark. */
+/**
+ * What is wrong with a pack's `tones.json` drill, for `pnpm check:packs`: a
+ * letter listed twice, one that isn't a tier-1 word of one letter with a
+ * tone mark, or a tone with no syllable in it (the drill asks every tone).
+ */
 export function toneProblems(
   words: readonly WordItem[],
   { tones, drill }: ScriptTones,
 ): string[] {
-  return drill.flatMap((letter, i) => {
+  const covered = new Set(
+    toneSyllables(words, { tones, drill }).map((s) => s.tone),
+  );
+  const letters = drill.flatMap((letter, i) => {
     if (drill.indexOf(letter) !== i) {
       return [`tones.json drill "${letter}": listed twice`];
     }
@@ -62,6 +69,13 @@ export function toneProblems(
           `tones.json drill "${letter}": not a tier-1 word of one letter with a tone mark`,
         ];
   });
+  const missing = tones.flatMap((_, i) =>
+    covered.has(i + 1)
+      ? []
+      : [`tones.json drill: no syllable of tone ${String(i + 1)}`],
+  );
+
+  return [...letters, ...missing];
 }
 
 /**
