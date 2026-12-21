@@ -59,7 +59,7 @@ export function ListeningFeedback({
         style={[
           styles.written,
           sentence && styles.sentence,
-          short && styles.writtenShort,
+          short && (sentence ? styles.writtenShort : styles.sentence),
         ]}
       />
       {round.translation && (
@@ -68,7 +68,7 @@ export function ListeningFeedback({
           numberOfLines={2}
           adjustsFontSizeToFit
           minimumFontScale={short ? 0.8 : 0.6}
-          style={[styles.meaning, short && styles.meaningShort]}
+          style={[styles.meaning, short && sentence && styles.meaningShort]}
         />
       )}
     </View>
@@ -109,7 +109,8 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   // Two lines each of what was said and its meaning, under the label, in the
-  // room the keyboard leaves on a 320-wide phone, for every pack's longest.
+  // room the keyboard leaves on a 320-wide phone, for every pack's longest
+  // sentence; a word is written at a sentence's size there.
   panelShort: { gap: 2, paddingHorizontal: 10, paddingVertical: 4 },
   labelShort: { fontSize: 12, lineHeight: 14 },
   writtenShort: { fontSize: 16, lineHeight: 19 },
