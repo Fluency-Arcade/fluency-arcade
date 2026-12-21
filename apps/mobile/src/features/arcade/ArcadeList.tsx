@@ -111,7 +111,7 @@ function cardText(
     case "listening":
       return [
         t("listening.appName"),
-        t("minigameInfo.listening.description", { language }),
+        t("listening.appDescription", { language }),
       ];
     case "numbers":
       return [t("modes.numbers"), t("arcadePage.lines.numbers")];

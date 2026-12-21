@@ -246,6 +246,9 @@ export const en = {
     textLabel: "Text to hear",
     /** The phone app's name for it, where it has no dance floor; the web calls it Dance-off (`modes.listening`). */
     appName: "Listening",
+    /** The phone app's card and HOW TO PLAY line: there it is always typed. */
+    appDescription:
+      "Hear a word or a sentence in {language} and type what you hear. Needs sound.",
     answerLabel: "Type what you hear",
     /** The answer box with ANSWER IN set to the base language (#839). */
     meaningLabel: "Type what it means",

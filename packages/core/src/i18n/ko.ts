@@ -233,6 +233,8 @@ export const ko = {
     slowerAria: "천천히 다시 듣기",
     textLabel: "들을 문장",
     appName: "듣기",
+    appDescription:
+      "{language}로 된 단어나 문장을 듣고 들은 것을 입력하세요. 소리가 필요해요.",
     answerLabel: "들은 것을 입력하세요",
     meaningLabel: "뜻을 입력하세요",
     picksLabel: "들은 것을 고르세요",

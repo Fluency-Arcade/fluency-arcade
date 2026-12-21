@@ -69,7 +69,7 @@ export function ListeningChips({ pack }: { pack: LanguagePack }) {
       ])}
       // The card's line says how it plays.
       steps={[
-        t("minigameInfo.listening.description", {
+        t("listening.appDescription", {
           language: pack.meta.target.name,
         }),
       ]}
