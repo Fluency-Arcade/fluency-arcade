@@ -207,7 +207,7 @@ test("the account menu's DAILY is marked done once today's daily is done", async
   ).toBeHidden();
 });
 
-test("the account page's menu fills in the Wordbook's missed count and DAILY after the account card", async ({
+test("on the account page, the account menu shows the Wordbook's missed count and DAILY", async ({
   page,
   signedIn,
 }) => {
