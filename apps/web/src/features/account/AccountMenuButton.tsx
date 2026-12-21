@@ -31,7 +31,7 @@ export function AccountMenuButton({
   const [signOutFailed, setSignOutFailed] = useState(false);
   const chip = useRef<HTMLButtonElement>(null);
   const [playerLangOpen, setPlayerLangOpen] = useState(false);
-  const { missedCount: missed, daily, playerLang } = useScreenAccount();
+  const { stats, playerLang } = useScreenAccount();
   // Read with the page for an account; the default only outside one.
   const lang = playerLang ?? DEFAULT_INTERFACE_LANG;
   const wordbookHref = useWordbookHref(packId);
@@ -56,9 +56,8 @@ export function AccountMenuButton({
           name={name}
           playerLang={lang}
           onPlayerLang={() => setPlayerLangOpen(true)}
-          missed={missed}
+          stats={stats}
           wordbookHref={wordbookHref}
-          daily={daily}
           signOutFailed={signOutFailed}
           // Sentry's form opens outside React, after the menu item is gone.
           onFeedbackClose={() => chip.current?.focus()}

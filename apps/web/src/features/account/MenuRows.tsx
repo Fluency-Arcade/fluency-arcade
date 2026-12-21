@@ -89,6 +89,19 @@ export function DailyRow({ status }: { status: DailyStatus }) {
   );
 }
 
+/** DAILY while today's challenge is still loading: the row's icon and name, not yet a link. */
+export function DailyRowFallback() {
+  const t = useTranslations();
+
+  return (
+    <MenuItem disabled className={a.menuRow}>
+      <FlameIcon className={a.flameIcon} />
+      <span className={a.menuRowName}>{t("daily.tag")}</span>
+      <span aria-hidden="true">&gt;</span>
+    </MenuItem>
+  );
+}
+
 /**
  * I SPEAK: the player language, named in its own words (#1059), opening its
  * dialog. Signed in only: a guest goes by the browser's language.
