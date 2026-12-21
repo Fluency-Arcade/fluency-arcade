@@ -123,7 +123,7 @@ function DailyChoices(props: ControlsProps) {
   );
 }
 
-/** "3 / 5": the item on screen of the day's set, in the bar. */
+/** "3 / 5": the item on screen of the day's set, in the HUD row beside the sound button. */
 function ItemCount({ state }: { state: DuelState }) {
   const t = useTranslations();
   const item = { n: dailyItemNumber(state), total: state.dailyTotal ?? 0 };

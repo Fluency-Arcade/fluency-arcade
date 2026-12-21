@@ -25,8 +25,8 @@ import { WordbiesOverlay } from "./WordbiesOverlay";
 import { WordbiesScene } from "./WordbiesScene";
 
 /**
- * A Wordbies run in the duel frame (round 53, `Wd53AApp`): BACK and sound
- * in the bar, then WORDBIES on the plate, the HUD and wave bar, the
+ * A Wordbies run in the duel frame (round 53, `Wd53AApp`; round 74's
+ * frame): the HUD row with BACK and sound at its ends and the wave bar, the
  * graveyard and the answer input on the board, or game over in their place.
  * The run keeps the account's best score and word history, and its missed
  * items this way come in early (read again once a run is saved). `best` is
