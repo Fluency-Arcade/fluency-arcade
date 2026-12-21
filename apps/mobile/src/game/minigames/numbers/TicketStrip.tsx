@@ -35,9 +35,23 @@ export function TicketStrip({
 }) {
   const t = useTranslations();
   const { round, phase, outcome } = state;
+  const missed =
+    !!outcome && phase !== "playing" && outcome.reason !== "correct";
+  // Folded, the room under the ticket opens only for what shows there: IT WAS after a miss, or an iPhone's DONE (its number pad has no return key) while the round runs.
+  const under =
+    Platform.OS === "ios" && phase === "playing"
+      ? UNDER.done
+      : missed
+        ? UNDER.itWas
+        : UNDER.none;
 
   return (
-    <View style={[styles.strip, folded && styles.folded]}>
+    <View
+      style={[
+        styles.strip,
+        folded && [styles.folded, { paddingBottom: under }],
+      ]}
+    >
       <View style={styles.slot} />
       {folded && !spoken.voiceless && (
         <ListeningReplay
@@ -70,6 +84,9 @@ export function TicketStrip({
   );
 }
 
+/** Folded, the room under the ticket, in points: none, IT WAS's line, or an iPhone's DONE. */
+const UNDER = { none: 8, itWas: 28, done: 48 } as const;
+
 const styles = StyleSheet.create({
   // One height in every state, so the scene above never jumps.
   strip: {
@@ -83,14 +100,13 @@ const styles = StyleSheet.create({
     borderTopWidth: BORDER,
     borderColor: colors.ink,
   },
-  // Folded: the icons beside the ticket, room under it for IT WAS, or an iPhone's DONE (its number pad has no return key).
+  // Folded: the icons beside the ticket, the strip as short as it can be, so the scene keeps the room.
   folded: {
     flexDirection: "row",
     alignItems: "flex-start",
     gap: 8,
     minHeight: 0,
     paddingTop: 8,
-    paddingBottom: Platform.OS === "ios" ? 48 : 28,
   },
   wide: { alignSelf: "stretch" },
   grow: { flex: 1 },
