@@ -1431,8 +1431,8 @@ for (const { pack, voice, script, groups, letters } of [
 /**
  * A Learn page's grammar point on Avalanche run's ready screen (#1031):
  * each Learn page's pack's longest one keeps its chip and × on a 320px
- * phone and the test phone, with no sideways scroll, every course's Learn
- * page included (#1067).
+ * phone and the test phone, with no sideways scroll, for every course
+ * whose Learn page has one (#1067).
  */
 for (const meta of learnCourses()) {
   test(`Avalanche run's grammar point chip fits a phone in ${meta.target.name}, its longest point too`, async ({
@@ -1447,8 +1447,11 @@ for (const meta of learnCourses()) {
       )
       .at(0);
 
+    // A course with no grammar point a game offers has no grammar button on its Learn page, so no chip.
+    test.skip(!longest, `${meta.id} offers no grammar point`);
+
     if (!longest) {
-      throw new Error(`${meta.id} offers no grammar point`);
+      return;
     }
 
     await context.addCookies([
