@@ -21,7 +21,8 @@ import { colors, fonts } from "@/theme/theme";
  * The HUD's right end: a daily's or practice's tag, the best line, and the
  * score with the points just scored (or an arcade `combo`) beside it.
  * On a phone the lines sit beside the score, smaller (round 74's score, 26),
- * so the HUD stays one row high.
+ * with the points or combo on a small row under them, so the HUD stays one
+ * row high and fits 320dp.
  */
 export function HudScore({
   state,
@@ -36,11 +37,33 @@ export function HudScore({
   const tablet = useTablet();
   const bestStyle = tablet ? styles.best : [styles.best, styles.phoneBest];
   const { outcome, phase, score, fxKey } = state;
-  // The points just scored, shown beside the score while the outcome holds.
+  // The points just scored, shown by the score while the outcome holds.
   const scored =
     phase === "resolving" && outcome?.reason === "correct"
       ? outcome.points + (outcome.stageCleared ? RULES.stageBonus : 0)
       : null;
+
+  // A phone's tag takes a small row under the lines, so the HUD row keeps
+  // its width at 320dp (a ×2 beside the score squeezed STAGE and BEST).
+  const tag = (
+    <>
+      {combo && state.combo > 1 && (
+        <Text
+          accessibilityLabel={t("arcade.comboAria", { n: state.combo })}
+          style={[styles.combo, !tablet && styles.phoneTag]}
+        >
+          {t("arcade.combo", { n: state.combo })}
+        </Text>
+      )}
+      {!combo && scored != null && (
+        <PointsTag
+          key={fxKey}
+          label={t("pointsLabel", { points: scored })}
+          phone={!tablet}
+        />
+      )}
+    </>
+  );
 
   return (
     <View style={[styles.scoreBox, !tablet && styles.phoneScoreBox]}>
@@ -55,19 +78,10 @@ export function HudScore({
           tablet={tablet}
           style={bestStyle}
         />
+        {!tablet && tag}
       </View>
       <View style={styles.scoreRow}>
-        {combo && state.combo > 1 && (
-          <Text
-            accessibilityLabel={t("arcade.comboAria", { n: state.combo })}
-            style={styles.combo}
-          >
-            {t("arcade.combo", { n: state.combo })}
-          </Text>
-        )}
-        {!combo && scored != null && (
-          <PointsTag key={fxKey} label={t("pointsLabel", { points: scored })} />
-        )}
+        {tablet && tag}
         <Text
           accessibilityLabel={`${t("score")} ${score}`}
           style={[styles.score, !tablet && styles.phoneScore]}
@@ -132,7 +146,7 @@ function BestLine({
 const TAG_IN = { ms: 240, ...keyframes([0, 1], 3) };
 
 /** The points just scored, arriving beside the score; mounted afresh for each outcome. */
-function PointsTag({ label }: { label: string }) {
+function PointsTag({ label, phone }: { label: string; phone: boolean }) {
   const still = useReduceMotion();
   const clock = useSpriteClock({
     ms: TAG_IN.ms,
@@ -150,7 +164,9 @@ function PointsTag({ label }: { label: string }) {
   };
 
   return (
-    <Animated.Text style={[styles.points, arriving]}>{label}</Animated.Text>
+    <Animated.Text style={[styles.points, phone && styles.phoneTag, arriving]}>
+      {label}
+    </Animated.Text>
   );
 }
 
@@ -188,6 +204,15 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: colors.ink,
     backgroundColor: colors.accent,
+  },
+  // A phone's points or combo, on its own row under the lines: small, so the
+  // lines and it stay within the 44dp row.
+  phoneTag: {
+    marginTop: 1,
+    paddingHorizontal: 4,
+    paddingVertical: 1,
+    fontSize: 11,
+    lineHeight: 12,
   },
   score: {
     fontFamily: fonts.pixelBold,
