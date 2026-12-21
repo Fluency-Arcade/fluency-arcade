@@ -28,6 +28,7 @@ export function GameOverPanel({
   onStart,
   nudge,
   result,
+  resultLine,
 }: {
   state: DuelState;
   pack: LanguagePack;
@@ -35,6 +36,8 @@ export function GameOverPanel({
   nudge: ReactNode;
   /** In the score's place: a game's own result (Ticket office's SCORE · SERVED). */
   result?: string;
+  /** Under it: more of the game's result (Dance-off's BEST COMBO · BPM). */
+  resultLine?: string;
 }) {
   const t = useTranslations();
   const misses = missesOf(state.rounds);
@@ -43,7 +46,7 @@ export function GameOverPanel({
   const score = result ?? t("finalScore", { score: state.score });
 
   useAnnounce(
-    `${t("gameOver")}. ${score}${state.newBest ? `. ${t("newBest")}` : ""}`,
+    `${t("gameOver")}. ${score}${state.newBest ? `. ${t("newBest")}` : ""}${resultLine ? `. ${resultLine}` : ""}`,
   );
 
   return (
@@ -60,6 +63,9 @@ export function GameOverPanel({
           tag={state.practice ? t("practice.tag") : undefined}
           newBest={state.newBest}
         />
+        {resultLine != null && (
+          <Text style={styles.resultLine}>{resultLine}</Text>
+        )}
         {phrase != null && (
           <LangText
             t={langText(pack.meta.target, phrase)}
@@ -100,6 +106,13 @@ const styles = StyleSheet.create({
     fontFamily: fonts.pixelBold,
     fontSize: 40,
     letterSpacing: 3,
+    color: colors.ink,
+    textAlign: "center",
+  },
+  // The score's look (`ScoreRow`).
+  resultLine: {
+    fontFamily: fonts.pixel,
+    fontSize: 20,
     color: colors.ink,
     textAlign: "center",
   },

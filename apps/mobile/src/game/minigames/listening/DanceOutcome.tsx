@@ -1,0 +1,231 @@
+import { dealtFuse, type DuelState } from "@fluency-arcade/core/game/duel";
+import { beatsPerMinute } from "@fluency-arcade/core/game/minigames/listening/danceOff";
+import type { Outcome } from "@fluency-arcade/core/game/types";
+import { Animated, StyleSheet, Text, View } from "react-native";
+import { useTranslations } from "use-intl";
+
+import { LangText } from "@/components/LangText";
+import type { Translator } from "@/game/minigames/minigameName";
+import { keyframes } from "@/lib/pixelSteps";
+import { useReduceMotion } from "@/lib/useReduceMotion";
+import { useSpriteClock } from "@/lib/useSpriteClock";
+import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
+
+import { BEATS, PICTURE, pt } from "./danceFloor";
+import { DanceSprite } from "./DanceSprite";
+
+/** The beat's BPM now, or the next stage's (at this round's answer time) while the STAGE band shows (`next`). */
+export const nextBeat = (state: DuelState, next: boolean) =>
+  beatsPerMinute(
+    next
+      ? dealtFuse(state.minigame, state.stage + 1, state.round)
+      : state.fuseMs,
+  );
+
+/** The web's `popUp`: the word over Stik rises into place in 3 steps. */
+const POP_UP = { ms: 300, from: 10, ...keyframes([0, 1], 3) };
+
+/** Where the word over Stik stands on (its bottom centre), and the card's centre and top (art pixels). */
+const POP = { x: 132, y: 61, width: 120 };
+const CARD = { x: 198, y: 58, width: 170 };
+
+/** The word over Stik's head: POINT! (or COMEBACK), MISS, or LATE when the note got there first. */
+function popOf(outcome: Outcome, t: Translator) {
+  if (outcome.loser === "rival") {
+    return {
+      label: outcome.comeback ? t("comeback") : t("danceOff.point"),
+      color: outcome.comeback ? colors.accent : colors.player,
+    };
+  }
+
+  return {
+    label:
+      outcome.reason === "timeout" ? t("danceOff.late") : t("danceOff.miss"),
+    color: colors.rival,
+  };
+}
+
+/**
+ * A round's outcome in the picture (the web's `DanceOutcome`): the word
+ * over Stik, with sparks on a right answer, and what was said written on a
+ * card with its meaning, unless the round clears a stage, when the STAGE
+ * band (`StageBand`, over the whole floor) takes the card's place.
+ */
+export function DanceOutcome({ state }: { state: DuelState }) {
+  const t = useTranslations();
+  const { phase, outcome, round } = state;
+
+  if (phase !== "resolving" || !outcome) {
+    return null;
+  }
+
+  const right = outcome.loser === "rival";
+
+  return (
+    <>
+      {right && (
+        <>
+          <DanceSprite
+            sheet="beat"
+            x={100}
+            y={50}
+            pose={{ frame: BEATS.burst }}
+          />
+          <DanceSprite
+            sheet="beat"
+            x={150}
+            y={44}
+            pose={{ frame: BEATS.burst }}
+          />
+        </>
+      )}
+      <Pop {...popOf(outcome, t)} />
+      {!outcome.stageCleared && (
+        <View
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+          style={styles.cardSlot}
+        >
+          <View style={[styles.card, right && styles.cardRight]}>
+            {/* Long sentences and meanings step down to stay on the floor. */}
+            <LangText
+              t={round.prompt}
+              numberOfLines={3}
+              adjustsFontSizeToFit
+              minimumFontScale={0.6}
+              style={[styles.cardWord, right && styles.rightInk]}
+            />
+            {round.translation && (
+              <LangText
+                t={round.translation}
+                numberOfLines={2}
+                adjustsFontSizeToFit
+                minimumFontScale={0.7}
+                style={styles.cardMeaning}
+              />
+            )}
+          </View>
+        </View>
+      )}
+    </>
+  );
+}
+
+/** POINT!, MISS or LATE, rising into place over Stik; held in place with Reduce Motion. */
+function Pop({ label, color }: { label: string; color: string }) {
+  const still = useReduceMotion();
+  const clock = useSpriteClock({
+    ms: POP_UP.ms,
+    easing: POP_UP.easing,
+    still,
+    once: true,
+    rest: "end",
+  });
+  const translateY = clock.interpolate({
+    inputRange: POP_UP.inputRange,
+    outputRange: [POP_UP.from, 0],
+  });
+
+  return (
+    <Animated.View
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+      style={[styles.popSlot, { transform: [{ translateY }] }]}
+    >
+      <Text style={[styles.pop, { color }]}>{label}</Text>
+    </Animated.View>
+  );
+}
+
+/** STAGE n across the floor as a stage clears, under the chips: the beat before and after. */
+export function StageBand({ state }: { state: DuelState }) {
+  const t = useTranslations();
+  const from = nextBeat(state, false);
+  const to = nextBeat(state, true);
+
+  return (
+    <View accessible style={styles.band}>
+      <Text style={styles.bandTitle}>
+        {t("arcade.stage", { stage: state.stage + 1 })}
+      </Text>
+      <Text style={styles.bandLine}>
+        {from === to
+          ? t("danceOff.sameBeat", { bpm: to })
+          : t("danceOff.fasterBeat", { from, to })}
+      </Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  popSlot: {
+    position: "absolute",
+    bottom: pt(PICTURE.height - POP.y),
+    left: pt(POP.x - POP.width / 2),
+    width: pt(POP.width),
+    alignItems: "center",
+  },
+  // The web's outlined pixel letters, drawn as the app's scenes draw theirs: a hard ink shadow.
+  pop: {
+    fontFamily: fonts.pixelBold,
+    fontSize: 20,
+    letterSpacing: 1.6,
+    textShadowColor: colors.ink,
+    textShadowOffset: { width: 3, height: 3 },
+    textShadowRadius: 0,
+  },
+  cardSlot: {
+    position: "absolute",
+    top: pt(CARD.y),
+    left: pt(CARD.x - CARD.width / 2),
+    width: pt(CARD.width),
+    alignItems: "center",
+  },
+  card: {
+    alignItems: "center",
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    backgroundColor: colors.board,
+    borderWidth: BORDER,
+    borderColor: colors.ink,
+    boxShadow: pixelShadow(4, colors.ink),
+  },
+  cardRight: {
+    backgroundColor: colors.playerPale,
+    borderColor: colors.playerInk,
+  },
+  cardWord: {
+    fontSize: 20,
+    lineHeight: 22,
+    color: colors.ink,
+    textAlign: "center",
+  },
+  rightInk: { color: colors.playerInk },
+  cardMeaning: { fontSize: 13, color: colors.muted, textAlign: "center" },
+  band: {
+    position: "absolute",
+    top: 60,
+    right: 0,
+    left: 0,
+    zIndex: 3,
+    alignItems: "center",
+    paddingTop: 14,
+    paddingBottom: 16,
+    backgroundColor: colors.ink,
+    borderTopWidth: BORDER,
+    borderBottomWidth: BORDER,
+    borderColor: colors.accent,
+  },
+  bandTitle: {
+    fontFamily: fonts.pixelBold,
+    fontSize: 30,
+    letterSpacing: 3.6,
+    color: colors.accent,
+  },
+  bandLine: {
+    fontFamily: fonts.pixel,
+    fontSize: 13,
+    letterSpacing: 1.3,
+    color: colors.board,
+  },
+});
