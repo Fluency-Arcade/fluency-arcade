@@ -1,0 +1,522 @@
+[
+  {
+    "itemId": "water.물",
+    "note": "Como verbo, to water también significa «regar» (las plantas)."
+  },
+  {
+    "itemId": "time.시간-때",
+    "note": "Es la hora del reloj o el tiempo en general. Para «una hora» se usa hour."
+  },
+  {
+    "itemId": "back.등-신체",
+    "note": "Aquí es la «espalda». Como adverbio, back es «de vuelta, atrás»."
+  },
+  {
+    "itemId": "way.방법",
+    "note": "Aquí es «manera, método». Way también es «camino» o «dirección»."
+  },
+  {
+    "itemId": "work.일",
+    "note": "Como sustantivo, work es «trabajo». El verbo to work es «trabajar»."
+  },
+  {
+    "itemId": "to-work.일하다",
+    "note": "Para personas: «trabajar». Una máquina que «funciona» también usa to work."
+  },
+  {
+    "itemId": "to-work.작동하다",
+    "note": "Para máquinas: «funcionar». Una persona que «trabaja» también usa to work."
+  },
+  {
+    "itemId": "room.방",
+    "note": "Es una «habitación». Room también es «espacio libre»: no room = no hay sitio."
+  },
+  {
+    "itemId": "watch.손목시계",
+    "note": "El reloj de pulsera. El reloj de pared o de mesa es clock."
+  },
+  {
+    "itemId": "clock.시계",
+    "note": "El reloj de pared o de mesa. El de pulsera es watch."
+  },
+  {
+    "itemId": "to-watch.지켜보다",
+    "note": "Mirar algo que se mueve: to watch TV. Watch también es el reloj de pulsera."
+  },
+  {
+    "itemId": "to-see.보다",
+    "note": "To see es ver sin querer; si miras con atención, se usa to watch."
+  },
+  {
+    "itemId": "to-look.바라보다",
+    "note": "«Mirar» es to look at. Para observar algo en movimiento: to watch."
+  },
+  {
+    "itemId": "to-look-for.찾아보다",
+    "note": "To look for es «buscar»; to find es «encontrar»."
+  },
+  {
+    "itemId": "to-find.찾다",
+    "note": "To find es «encontrar». Mientras buscas, se dice to look for."
+  },
+  {
+    "itemId": "to-say.말하다",
+    "note": "To say se centra en lo dicho: say something. A una persona: to tell."
+  },
+  {
+    "itemId": "to-tell.알려주다",
+    "note": "La persona va justo después: tell me. Si solo dices lo dicho, usa to say."
+  },
+  {
+    "itemId": "to-talk.이야기하다",
+    "note": "To talk es «conversar»; para un idioma se usa to speak."
+  },
+  {
+    "itemId": "to-speak.말하다",
+    "note": "Para un idioma: speak English. Para conversar: to talk."
+  },
+  {
+    "itemId": "to-hear.듣다",
+    "note": "To hear es «oír» sin querer; si pones atención, es to listen to."
+  },
+  {
+    "itemId": "to-listen.귀-기울이다",
+    "note": "Casi siempre to listen to ...: «escuchar a». Oír sin querer es to hear."
+  },
+  {
+    "itemId": "second.초",
+    "note": "El «segundo» de tiempo. Second también es «segundo» en el orden."
+  },
+  {
+    "itemId": "minute.분",
+    "note": "El «minuto» de tiempo. Como adjetivo, minute (mai-NIUT) significa «diminuto»."
+  },
+  {
+    "itemId": "party.파티",
+    "note": "La «fiesta». Party también significa «partido político» o «grupo»."
+  },
+  {
+    "itemId": "story.이야기",
+    "note": "Es un «cuento» o «historia». En inglés americano también es el «piso» de un edificio."
+  },
+  {
+    "itemId": "to-call.전화하다",
+    "note": "Para llamar por teléfono. To call también es «llamar» a alguien con un nombre."
+  },
+  {
+    "itemId": "to-leave.떠나다",
+    "note": "«Irse». Dejar un objeto en un sitio también es to leave."
+  },
+  {
+    "itemId": "to-miss.그리워하다",
+    "note": "«Echar de menos» a alguien. Perder el autobús también es to miss."
+  },
+  {
+    "itemId": "to-miss.놓치다",
+    "note": "«Perder» el autobús. Echar de menos a alguien también es to miss."
+  },
+  {
+    "itemId": "to-play.놀다",
+    "note": "Para juegos y deportes. Con un instrumento también se usa to play."
+  },
+  {
+    "itemId": "to-play.연주하다",
+    "note": "Con instrumentos: play the piano. Para juegos también es to play."
+  },
+  {
+    "itemId": "to-rest.쉬다",
+    "note": "«Descansar». The rest es «el resto»."
+  },
+  {
+    "itemId": "right.맞다",
+    "note": "«Correcto». La «derecha» (el lado) también es right."
+  },
+  {
+    "itemId": "right.오른쪽의",
+    "note": "La «derecha». Right también significa «correcto»."
+  },
+  {
+    "itemId": "left.왼쪽의",
+    "note": "La «izquierda». Left también es el pasado de leave («irse»)."
+  },
+  {
+    "itemId": "mean.못되다",
+    "note": "«Malo, cruel». To mean («significar») es otra palabra distinta."
+  },
+  {
+    "itemId": "to-mean.의미하다",
+    "note": "«Significar». El adjetivo mean es «cruel»."
+  },
+  {
+    "itemId": "fine.괜찮다",
+    "note": "«Bien». El sustantivo fine es una «multa»."
+  },
+  {
+    "itemId": "kind.친절하다",
+    "note": "«Amable». A kind of significa «una clase de»."
+  },
+  {
+    "itemId": "old.낡다",
+    "note": "Para cosas ya gastadas o no nuevas. Lo contrario es new."
+  },
+  {
+    "itemId": "old.늙다",
+    "note": "Para personas de edad avanzada. Lo contrario es young."
+  },
+  {
+    "itemId": "hard.단단하다",
+    "note": "«Duro», no blando. Hard también es «difícil»."
+  },
+  {
+    "itemId": "hard.힘들다",
+    "note": "«Difícil». Hard también es «duro», no blando."
+  },
+  {
+    "itemId": "open.열려-있는",
+    "note": "«Abierto». El verbo to open es la acción de «abrir»."
+  },
+  {
+    "itemId": "close.가까이-있는",
+    "note": "«Cerca» suena con s; el verbo to close («cerrar») suena con z."
+  },
+  {
+    "itemId": "to-close.닫다",
+    "note": "«Cerrar» suena con z; el adjetivo close («cerca») suena con s."
+  },
+  {
+    "itemId": "free.무료의",
+    "note": "«Gratis». Free también es «libre» (de tiempo)."
+  },
+  {
+    "itemId": "free.한가하다",
+    "note": "«Libre», sin tareas. Free también es «gratis»."
+  },
+  {
+    "itemId": "cool.시원하다",
+    "note": "«Fresco». Cool también significa «genial» y se usa mucho."
+  },
+  {
+    "itemId": "line.선",
+    "note": "Una «línea». La «fila» de personas también es line."
+  },
+  {
+    "itemId": "light.불빛",
+    "note": "La «luz» o la lámpara. Light también es «ligero» y «claro»."
+  },
+  {
+    "itemId": "light.가볍다",
+    "note": "«Ligero». Lo contrario es heavy. Light también es «luz»."
+  },
+  {
+    "itemId": "light.연하다",
+    "note": "Un color «claro». Lo contrario es dark."
+  },
+  {
+    "itemId": "country.나라",
+    "note": "El «país». The country también es «el campo»."
+  },
+  {
+    "itemId": "book.책",
+    "note": "El «libro». El verbo to book es «reservar»."
+  },
+  {
+    "itemId": "to-book.예약하다",
+    "note": "«Reservar». El sustantivo book es «libro»."
+  },
+  {
+    "itemId": "sound.소리",
+    "note": "El «sonido». Sound good es «suena bien»."
+  },
+  {
+    "itemId": "company.회사",
+    "note": "Una «empresa». Company también es «compañía», la gente que te acompaña."
+  },
+  {
+    "itemId": "cold.감기",
+    "note": "Un «resfriado»: catch a cold. El adjetivo cold es «frío»."
+  },
+  {
+    "itemId": "cold.차갑다",
+    "note": "«Frío». A cold es «un resfriado»."
+  },
+  {
+    "itemId": "lie.거짓말",
+    "note": "Una «mentira». To lie down es «acostarse»."
+  },
+  {
+    "itemId": "to-lie.거짓말하다",
+    "note": "«Mentir»; pasado: lied. «Acostarse» también es to lie."
+  },
+  {
+    "itemId": "to-lie.눕다",
+    "note": "«Acostarse»; pasado: lay. «Mentir» también es to lie."
+  },
+  {
+    "itemId": "dream.꿈",
+    "note": "El «sueño» al dormir. Un sueño que quieres cumplir también es dream."
+  },
+  {
+    "itemId": "fall.가을",
+    "note": "El «otoño» (inglés americano). To fall es «caer»."
+  },
+  {
+    "itemId": "to-fall.떨어지다",
+    "note": "«Caer». El sustantivo fall también es «otoño» (inglés americano)."
+  },
+  {
+    "itemId": "class.수업",
+    "note": "Una «clase». Class también es «clase» social o categoría."
+  },
+  {
+    "itemId": "train.기차",
+    "note": "El «tren». To train es «entrenar»."
+  },
+  {
+    "itemId": "to-train.훈련하다",
+    "note": "«Entrenar». El sustantivo train es «tren»."
+  },
+  {
+    "itemId": "table.탁자",
+    "note": "La «mesa». Table también es una «tabla» de datos."
+  },
+  {
+    "itemId": "floor.바닥",
+    "note": "El «suelo». El «piso» de un edificio también es floor."
+  },
+  {
+    "itemId": "ring.반지",
+    "note": "Un «anillo». To ring es «sonar» (un timbre)."
+  },
+  {
+    "itemId": "letter.편지",
+    "note": "Una «carta». Una «letra» del alfabeto también es letter."
+  },
+  {
+    "itemId": "test.시험",
+    "note": "Un «examen». To test es «probar»."
+  },
+  {
+    "itemId": "box.상자",
+    "note": "Una «caja». To box es «boxear»."
+  },
+  {
+    "itemId": "ball.공",
+    "note": "Una «pelota». Ball también es un «baile» de gala."
+  },
+  {
+    "itemId": "key.열쇠",
+    "note": "Una «llave». También es la «tecla» y significa «clave»."
+  },
+  {
+    "itemId": "lock.자물쇠",
+    "note": "La «cerradura», o «cerrar con llave». La llave es key."
+  },
+  {
+    "itemId": "star.별",
+    "note": "Una «estrella» del cielo. Una estrella famosa también es star."
+  },
+  {
+    "itemId": "bank.은행",
+    "note": "El «banco» donde guardas dinero. Bank también es la «orilla» de un río."
+  },
+  {
+    "itemId": "park.공원",
+    "note": "El «parque». To park es «aparcar»."
+  },
+  {
+    "itemId": "to-park.주차하다",
+    "note": "«Aparcar». El sustantivo park es «parque»."
+  },
+  {
+    "itemId": "dress.드레스",
+    "note": "Un «vestido». To get dressed es «vestirse»."
+  },
+  {
+    "itemId": "store.가게",
+    "note": "Una «tienda». To store es «guardar»."
+  },
+  {
+    "itemId": "glass.유리잔",
+    "note": "Un «vaso». Las «gafas» son glasses, en plural."
+  },
+  {
+    "itemId": "cup.컵",
+    "note": "Una «taza», normalmente con asa. El vaso es glass."
+  },
+  {
+    "itemId": "plane.비행기",
+    "note": "El «avión» (airplane). Plane también es un «plano»."
+  },
+  {
+    "itemId": "bear.곰",
+    "note": "El «oso». To bear es «soportar»."
+  },
+  {
+    "itemId": "wind.바람",
+    "note": "El «viento». To wind («dar cuerda») se pronuncia distinto."
+  },
+  {
+    "itemId": "spring.봄",
+    "note": "La «primavera». Spring también es «resorte» y «manantial»."
+  },
+  {
+    "itemId": "page.페이지",
+    "note": "La «página» de un libro. También lo es la de una web."
+  },
+  {
+    "itemId": "cook.요리사",
+    "note": "El «cocinero». To cook es «cocinar»."
+  },
+  {
+    "itemId": "to-cook.요리하다",
+    "note": "«Cocinar». La persona que cocina es a cook."
+  },
+  {
+    "itemId": "iron.철",
+    "note": "El «hierro». An iron es una «plancha»."
+  },
+  {
+    "itemId": "plate.접시",
+    "note": "Un «plato» llano. La comida servida también se llama dish."
+  },
+  {
+    "itemId": "duck.오리",
+    "note": "El «pato». To duck es «agacharse»."
+  },
+  {
+    "itemId": "orange.오렌지",
+    "note": "La fruta, «naranja». El color «naranja» también es orange."
+  },
+  {
+    "itemId": "orange.주황색",
+    "note": "El color «naranja». La fruta también es orange."
+  },
+  {
+    "itemId": "bat.박쥐",
+    "note": "El «murciélago». El «bate» de béisbol también es bat."
+  },
+  {
+    "itemId": "bat.방망이",
+    "note": "El «bate» de béisbol. El «murciélago» también es bat."
+  },
+  {
+    "itemId": "mouse.쥐",
+    "note": "El «ratón» animal. El «ratón» del ordenador también es mouse."
+  },
+  {
+    "itemId": "to-save.저축하다",
+    "note": "«Ahorrar» dinero. «Salvar» a alguien también es to save."
+  },
+  {
+    "itemId": "to-save.구하다",
+    "note": "«Salvar» o «rescatar». «Ahorrar» dinero también es to save."
+  },
+  {
+    "itemId": "to-order.주문하다",
+    "note": "«Pedir» comida. Order también es «orden» y «pedido»."
+  },
+  {
+    "itemId": "to-lose.잃어버리다",
+    "note": "«Perder» algo. «Perder» un partido también es to lose."
+  },
+  {
+    "itemId": "to-win.이기다",
+    "note": "«Ganar» un partido. Lo contrario es to lose."
+  },
+  {
+    "itemId": "to-fly.날다",
+    "note": "«Volar». El sustantivo fly es «mosca»."
+  },
+  {
+    "itemId": "to-smell.냄새-맡다",
+    "note": "«Oler». El sustantivo smell es «olor»."
+  },
+  {
+    "itemId": "smell.냄새",
+    "note": "El «olor». To smell es «oler»."
+  },
+  {
+    "itemId": "to-draw.그리다",
+    "note": "«Dibujar». To draw también es «sacar» o «empatar»."
+  },
+  {
+    "itemId": "single.미혼의",
+    "note": "«Soltero». Single también significa «único, solo»."
+  },
+  {
+    "itemId": "safe.안전하다",
+    "note": "«Seguro», sin peligro. A safe es una «caja fuerte»."
+  },
+  {
+    "itemId": "short.짧다",
+    "note": "«Corto». Una persona «baja» también es short."
+  },
+  {
+    "itemId": "sweet.달다",
+    "note": "«Dulce». Una persona «dulce» o simpática también es sweet."
+  },
+  {
+    "itemId": "round.둥글다",
+    "note": "«Redondo». A round es una «ronda» de un juego."
+  },
+  {
+    "itemId": "hot.뜨겁다",
+    "note": "«Caliente». La comida «picante» también puede ser hot."
+  },
+  {
+    "itemId": "bill-check",
+    "note": "La «cuenta» del restaurante. Bill también es «factura» o «billete»."
+  },
+  {
+    "itemId": "aunt",
+    "note": "«Tía»: aunt vale para la hermana de tu madre o de tu padre, y la mujer de tu tío."
+  },
+  {
+    "itemId": "never",
+    "note": "Never ya es negativo: no se añade not. I never eat = «nunca como»."
+  },
+  {
+    "itemId": "actually",
+    "note": "Falso amigo: actually es «en realidad», no «actualmente» (eso es currently)."
+  },
+  {
+    "itemId": "library.도서관",
+    "note": "Falso amigo: library es «biblioteca», no «librería» (eso es bookstore)."
+  },
+  {
+    "itemId": "to-realize",
+    "note": "«Darse cuenta». No es «realizar» (hacer): eso es to carry out o to do."
+  },
+  {
+    "itemId": "to-succeed",
+    "note": "Falso amigo: to succeed es «tener éxito», no «suceder» (eso es to happen)."
+  },
+  {
+    "itemId": "parents.부모님",
+    "note": "Falso amigo: parents son «padres», no «parientes» (eso es relatives)."
+  },
+  {
+    "itemId": "carpet",
+    "note": "Falso amigo: carpet es «alfombra», no «carpeta» (eso es folder)."
+  },
+  {
+    "itemId": "to-introduce",
+    "note": "«Presentar» a una persona. No significa «introducir» algo dentro de algo."
+  },
+  {
+    "itemId": "to-be.이다",
+    "note": "To be es «ser» y «estar»: I am a teacher, I am tired."
+  },
+  {
+    "itemId": "exit",
+    "note": "Falso amigo: exit es «salida», no «éxito» (eso es success)."
+  },
+  {
+    "itemId": "to-wait.기다리다",
+    "note": "«Esperar» a alguien o algo se dice to wait for: I wait for you."
+  },
+  {
+    "itemId": "to-expect",
+    "note": "«Esperar» que algo ocurra. No es «aguardar» (to wait for) ni «tener esperanza» (to hope)."
+  }
+]
