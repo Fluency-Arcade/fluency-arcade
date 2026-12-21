@@ -1,4 +1,4 @@
-import type { LevelCheckState } from "@fluency-arcade/core/features/level-check/levelCheck";
+import type { Tile } from "@fluency-arcade/core/features/level-check/levelCheck";
 import { langText } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { Pressable, StyleSheet, Text, View } from "react-native";
@@ -13,21 +13,30 @@ import { colors, fonts, pixelShadow } from "@/theme/theme";
 import { levelStyles } from "./levelStyles";
 
 /** The tick on a tapped tile (board Lv59Kit), on a 6 × 5 pixel grid. */
-const TICK = ["000001", "000010", "100100", "011000", "001000"] as const;
+export const TICK = ["000001", "000010", "100100", "011000", "001000"] as const;
 
 /**
- * A word band (board Lv59BPhone, second screen): 15 tiles of the band's tier
- * and made-up words in three columns, each a toggle tapped as known; the
- * count tapped beside NEXT.
+ * A word band (board Lv59BPhone, second screen), a level band or a topic
+ * band (#1039) under its `heading`: 15 tiles of its words and made-up words
+ * in three columns, each a toggle tapped as known; the count tapped beside
+ * NEXT.
  */
 export function BandStep({
   pack,
-  state,
+  heading,
+  wordsLabel,
+  tiles,
+  tapped,
   onToggle,
   onNext,
 }: {
   pack: LanguagePack;
-  state: Extract<LevelCheckState, { step: "band" }>;
+  heading: string;
+  /** The tile group's accessible name. */
+  wordsLabel: string;
+  tiles: readonly Tile[];
+  /** The ids of the tiles tapped as known. */
+  tapped: readonly string[];
   onToggle: (id: string) => void;
   onNext: () => void;
 }) {
@@ -37,15 +46,12 @@ export function BandStep({
   return (
     <View style={levelStyles.panel}>
       <Text accessibilityRole="header" style={levelStyles.heading}>
-        {t("levelCheck.bandHeading")}
+        {heading}
       </Text>
       <Text style={levelStyles.line}>{t("levelCheck.bandLine")}</Text>
-      <View
-        accessibilityLabel={t("levelCheck.bandWords", { n: state.band })}
-        style={styles.grid}
-      >
-        {state.tiles.map((tile) => {
-          const on = state.tapped.includes(tile.id);
+      <View accessibilityLabel={wordsLabel} style={styles.grid}>
+        {tiles.map((tile) => {
+          const on = tapped.includes(tile.id);
 
           return (
             <Pressable
@@ -71,7 +77,7 @@ export function BandStep({
       </View>
       <View style={styles.foot}>
         <Text style={styles.count}>
-          {t("levelCheck.tapped", { n: state.tapped.length })}
+          {t("levelCheck.tapped", { n: tapped.length })}
         </Text>
         <PixelButton
           label={t("levelCheck.next")}

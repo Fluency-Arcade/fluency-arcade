@@ -1,0 +1,126 @@
+import { FLASHCARDS_ID } from "@fluency-arcade/core/config/game";
+import {
+  askedScript,
+  type Band,
+  firstStep,
+  levelCheck,
+  type LevelCheckAction,
+  type LevelCheckState,
+  SCRIPT_ANSWERS,
+  type ScriptAnswer,
+  WHERE_ANSWERS,
+} from "@fluency-arcade/core/features/level-check/levelCheck";
+import type { Difficulty } from "@fluency-arcade/core/game/types";
+import { loadPack } from "@fluency-arcade/core/packs/index";
+import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
+import { randomUUID } from "expo-crypto";
+import { use, useReducer } from "react";
+
+import { saveGame } from "@/features/duel/accountSaves";
+import { useSettings } from "@/features/settings/SettingsProvider";
+import { wordbookQuery } from "@/features/wordbook/wordbookQueries";
+import { useInFlight } from "@/lib/useInFlight";
+
+import { madeUpQuery } from "./levelQueries";
+import { knownWordsSave, opensTopics } from "./topicFlow";
+
+/**
+ * The level check's pack, state and ways out (#792, #1039): `finish` sets
+ * the difficulty found (none on SKIP) and leaves, `start` sets it and opens
+ * TOPICS YOU KNOW? on a pack that offers topics, `leave` saves the words its
+ * topic bands proved and leaves (`leaving` meanwhile), `begin` starts the
+ * bands at WHERE ARE YOU?'s answer (BRAND NEW: EASY and done), `readScript`
+ * answers CAN YOU READ …?. `onDone` follows every way out. Suspends until
+ * the pack's words and made-up words have loaded.
+ */
+export function useLevelCheck(
+  packId: string,
+  onDone: (() => void) | undefined,
+) {
+  const { setLevelDifficulty, finishLevelCheck } = useSettings();
+  const queryClient = useQueryClient();
+  const leaving = useInFlight<"leave">();
+  // One promise per pack (`loadPack` shares it), so `use` waits once.
+  const pack = use(loadPack(packId));
+  const { data: madeUp } = useSuspenseQuery(madeUpQuery(packId));
+  const deck = { pack, madeUp };
+  const [state, dispatch] = useReducer(
+    (s: LevelCheckState, a: LevelCheckAction) => levelCheck(deck, s, a),
+    pack,
+    firstStep,
+  );
+  const script = askedScript(pack);
+
+  /** Sets the difficulty found (none on SKIP) and leaves the check. */
+  const finish = (difficulty: Difficulty | null) => {
+    finishLevelCheck(difficulty);
+    onDone?.();
+  };
+
+  /** START PLAYING: sets the difficulty, then TOPICS YOU KNOW? where the pack offers topics. */
+  const start = (difficulty: Difficulty) => {
+    if (!opensTopics(pack)) {
+      finish(difficulty);
+
+      return;
+    }
+
+    setLevelDifficulty(difficulty);
+    dispatch({ type: "topics" });
+  };
+
+  /** Saves the words TOPICS YOU KNOW? proved, if any, then leaves; offline, it leaves unsaved. */
+  const saveAndLeave = async (saved: readonly string[]) => {
+    const save = knownWordsSave(randomUUID(), packId, saved);
+
+    if (
+      save &&
+      (await saveGame(queryClient, { packId, minigameId: FLASHCARDS_ID }, save))
+    ) {
+      await queryClient.invalidateQueries(wordbookQuery(packId));
+    }
+
+    finish(null);
+  };
+
+  const leave = (saved: readonly string[]) => {
+    if (leaving.start("leave")) {
+      void saveAndLeave(saved);
+    }
+  };
+
+  const begin = (band: Band | null) => {
+    if (band === null) {
+      finish("easy");
+
+      return;
+    }
+
+    dispatch({ type: "begin", band, seed: String(Math.random()) });
+  };
+
+  /** YES goes on to WHERE ARE YOU?; NOT YET is BRAND NEW: Easy and done. */
+  const readScript = (answer: ScriptAnswer) => {
+    const where = SCRIPT_ANSWERS[answer];
+
+    if (where === null) {
+      dispatch({ type: "readsScript" });
+    } else {
+      begin(WHERE_ANSWERS[where]);
+    }
+  };
+
+  return {
+    pack,
+    deck,
+    state,
+    dispatch,
+    script,
+    leaving: leaving.busy !== null,
+    finish,
+    start,
+    leave,
+    begin,
+    readScript,
+  };
+}
