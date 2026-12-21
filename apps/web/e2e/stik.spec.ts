@@ -118,3 +118,31 @@ signedIn(
     ).toHaveCount(0);
   },
 );
+
+signedIn(
+  "a Ticket office best counts as played, though Ticket office keeps no duels (#1165)",
+  async ({ page, signedIn: player }) => {
+    // Only a Ticket office best: before #1165 the hub always gave the welcome tip.
+    await testDb.insert(schema.bestScore).values({
+      userId: player.id,
+      packId: PACK,
+      minigameId: "numbers",
+      score: 860,
+    });
+    await page.goto("/");
+
+    const tip = (text: string) =>
+      page.getByRole("status").filter({ hasText: text });
+
+    // The rotation gives the untried tip for another game or the best tip.
+    await expect(
+      tip(en.coach.untried.slice(0, en.coach.untried.indexOf("{game}")))
+        .or(tip(bestLine(en.modes.numbers, 860)))
+        .first(),
+    ).toBeAttached();
+    await expect(tip(en.coach.welcome)).toHaveCount(0);
+    await expect(
+      tip(en.coach.untried.replace("{game}", en.modes.numbers)),
+    ).toHaveCount(0);
+  },
+);

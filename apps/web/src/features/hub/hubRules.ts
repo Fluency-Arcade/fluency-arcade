@@ -46,13 +46,29 @@ export function gotDown(
 
 /**
  * Not tried yet: the first minigame in `dealable` (the ARCADE minigames this
- * pack can deal, in the page's order) with no duel in `played`.
+ * pack can deal, in the page's order) not in `played`.
  */
 export function untried<Id extends string>(
   dealable: readonly Id[],
   played: ReadonlySet<string>,
 ): Id | null {
   return dealable.find((id) => !played.has(id)) ?? null;
+}
+
+/**
+ * What the hub coach reads from the games the account has played in a pack:
+ * whether it has played any (else the welcome tip) and the first ARCADE game
+ * it hasn't tried. A game counts as played with a duel row or a best score,
+ * since Ticket office keeps a best but no duel rows (#1165).
+ */
+export function triedGames<Id extends string>(
+  dealable: readonly Id[],
+  duels: readonly { minigameId: string }[],
+  bests: readonly { minigameId: string }[],
+): { played: boolean; untried: Id | null } {
+  const played = new Set([...duels, ...bests].map((row) => row.minigameId));
+
+  return { played: played.size > 0, untried: untried(dealable, played) };
 }
 
 /** Rounds asked in one direction, and how many were answered right. */

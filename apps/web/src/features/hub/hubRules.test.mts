@@ -8,7 +8,13 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { gotDown, slowWord, untried, weakerDirection } from "./hubRules.ts";
+import {
+  gotDown,
+  slowWord,
+  triedGames,
+  untried,
+  weakerDirection,
+} from "./hubRules.ts";
 
 const NOW = new Date("2026-12-03T12:00:00Z");
 const daysAgo = (days: number) => new Date(NOW.getTime() - days * 86_400_000);
@@ -74,6 +80,39 @@ describe("untried", () => {
 
   it("has nothing to say once every one the pack deals was played", () => {
     assert.equal(untried(dealable, new Set(dealable)), null);
+  });
+});
+
+describe("triedGames", () => {
+  const dealable = ["typing-race", "listening", "numbers"];
+  const rows = (...ids: string[]) => ids.map((minigameId) => ({ minigameId }));
+
+  it("counts a Ticket office best as tried, though Ticket office keeps no duel rows", () => {
+    assert.deepEqual(
+      triedGames(dealable, rows("typing-race", "listening"), rows("numbers")),
+      { played: true, untried: null },
+    );
+  });
+
+  it("counts an account with only a Ticket office best as having played, so no welcome tip", () => {
+    assert.deepEqual(triedGames(dealable, [], rows("numbers")), {
+      played: true,
+      untried: "typing-race",
+    });
+  });
+
+  it("names the first game with neither a duel nor a best", () => {
+    assert.deepEqual(
+      triedGames(dealable, rows("typing-race"), rows("typing-race")),
+      { played: true, untried: "listening" },
+    );
+  });
+
+  it("has not played with no duels and no bests in the pack", () => {
+    assert.deepEqual(triedGames(dealable, [], []), {
+      played: false,
+      untried: "typing-race",
+    });
   });
 });
 

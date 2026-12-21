@@ -29,7 +29,7 @@ import {
 import {
   gotDown,
   slowWord,
-  untried,
+  triedGames,
   weakerDirection,
 } from "@/features/hub/hubRules";
 
@@ -173,12 +173,16 @@ function bestTipOf(
 /** The signed-in account's stats in one pack that the hub coach reads. */
 async function hubStats(userId: string, packId: string): Promise<HubStats> {
   const db = getDb();
-  const [played, missed, streak, best, streaks, tally, speeds, games] =
+  const [duels, bests, missed, streak, best, streaks, tally, speeds, games] =
     await Promise.all([
       db
         .selectDistinct({ minigameId: duel.minigameId })
         .from(duel)
         .where(and(eq(duel.userId, userId), eq(duel.packId, packId))),
+      db
+        .selectDistinct({ minigameId: bestScore.minigameId })
+        .from(bestScore)
+        .where(and(eq(bestScore.userId, userId), eq(bestScore.packId, packId))),
       // The item missed most this week; a tie goes to the latest miss.
       db
         .select({ itemId: roundResult.itemId, count: count() })
@@ -218,13 +222,15 @@ async function hubStats(userId: string, packId: string): Promise<HubStats> {
       dealable(packId),
     ]);
 
+  const { played, untried } = triedGames(games, duels, bests);
+
   return {
-    played: played.length > 0,
+    played,
     missedThisWeek: missed.at(0) ?? null,
     streak: streak.at(0) ?? null,
     best: bestTipOf(best.at(0)),
     gotDown: gotDown(streaks, new Date()),
-    untried: untried(games, new Set(played.map((p) => p.minigameId))),
+    untried,
     weakerDirection: weakerDirection(tally),
     slow: slowWord(speeds),
   };
