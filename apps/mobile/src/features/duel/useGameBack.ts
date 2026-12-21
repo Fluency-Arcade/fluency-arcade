@@ -1,13 +1,15 @@
 import { backToReady } from "@fluency-arcade/core/game/back";
 import type { Phase } from "@fluency-arcade/core/game/types";
 import { useEffect, useEffectEvent } from "react";
-import { BackHandler } from "react-native";
+import { BackHandler, Keyboard } from "react-native";
 
 /**
  * A game's BACK (#1175): in a game with `settings`, from a round or game
  * over, back to its ready screen (`toReady`), and Android's back button does
  * the same; on the ready screen, `onBack` leaves, as the back button does
  * there. The swipe back is off on game screens (`GAME` in the root layout).
+ * The keyboard goes down with the round: the ready screen's answer row is
+ * disabled.
  */
 export function useGameBack(
   phase: Phase,
@@ -16,7 +18,11 @@ export function useGameBack(
   toReady: () => void,
 ): () => void {
   const steps = backToReady(phase, settings);
-  const stepBack = useEffectEvent(toReady);
+  const stepBack = () => {
+    Keyboard.dismiss();
+    toReady();
+  };
+  const stepBackFromEffect = useEffectEvent(stepBack);
 
   useEffect(() => {
     if (!steps) {
@@ -24,7 +30,7 @@ export function useGameBack(
     }
 
     const sub = BackHandler.addEventListener("hardwareBackPress", () => {
-      stepBack();
+      stepBackFromEffect();
 
       return true;
     });
@@ -32,5 +38,5 @@ export function useGameBack(
     return () => sub.remove();
   }, [steps]);
 
-  return steps ? toReady : onBack;
+  return steps ? stepBack : onBack;
 }
