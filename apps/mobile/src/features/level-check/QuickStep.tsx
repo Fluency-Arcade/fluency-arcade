@@ -1,5 +1,4 @@
-import type { LevelCheckState } from "@fluency-arcade/core/features/level-check/levelCheck";
-import { langText } from "@fluency-arcade/core/game/types";
+import { langText, type Round } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
@@ -21,7 +20,8 @@ export function QuickStep({
   onAnswer,
 }: {
   pack: LanguagePack;
-  state: Extract<LevelCheckState, { step: "quick" }>;
+  /** A level or topic quick check (#1039): its rounds and how many are answered. */
+  state: { rounds: readonly Round[]; answered: number };
   onAnswer: (option: string) => void;
 }) {
   const t = useTranslations();

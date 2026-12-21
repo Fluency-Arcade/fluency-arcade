@@ -4,6 +4,8 @@ import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
 /** The parts every step of the level check shares, at the web's phone sizes (`level.module.css`). */
 export const levelStyles = StyleSheet.create({
+  // A step's scrolled column.
+  main: { gap: 14, paddingTop: 22, paddingBottom: 16 },
   heading: {
     fontFamily: fonts.pixelBold,
     fontSize: 15,

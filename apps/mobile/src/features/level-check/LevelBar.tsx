@@ -21,12 +21,15 @@ export function LevelBar({
   step,
   scriptAsked,
   place,
+  busy,
   onBack,
 }: {
   step: LevelCheckState["step"];
   /** Whether CAN YOU READ …? is asked, which counts one more step. */
   scriptAsked: boolean;
   place: LevelPlace;
+  /** Saving and leaving: BACK and SKIP do nothing more. */
+  busy: boolean;
   /** BACK on a retake, SKIP on a first visit. */
   onBack: () => void;
 }) {
@@ -42,6 +45,7 @@ export function LevelBar({
             variant="quiet"
             label="<"
             accessibilityLabel={t("nav.backAria")}
+            disabled={busy}
             onPress={onBack}
             style={styles.back}
           />
@@ -59,6 +63,7 @@ export function LevelBar({
             <PixelButton
               variant="quiet"
               label={t("levelCheck.skip")}
+              disabled={busy}
               onPress={onBack}
               style={styles.skip}
               labelStyle={styles.skipLabel}

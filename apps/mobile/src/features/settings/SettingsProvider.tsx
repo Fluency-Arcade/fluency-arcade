@@ -40,9 +40,13 @@ interface Settings extends StoredSettings {
   setSoundOn: (on: boolean) => void;
   setStoryDifficulty: (difficulty: StoryDifficulty) => void;
   /**
+   * The level check's result (START PLAYING): sets every game's difficulty
+   * to it and starts the game over nudges.
+   */
+  setLevelDifficulty: (difficulty: Difficulty) => void;
+  /**
    * SKIP (null) or the end of the level check: remembers this device has had
-   * it and, with a result, sets every game's difficulty to it and starts the
-   * game over nudges.
+   * it and, with a result, sets the difficulty as `setLevelDifficulty` does.
    */
   finishLevelCheck: (difficulty: Difficulty | null) => void;
   /** The game over nudges left, as one game over takes one. */
@@ -70,6 +74,13 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   ) => {
     setSettings((s) => ({ ...s, [setting]: value }));
     void saveSetting(setting, String(value));
+  };
+
+  const setLevelDifficulty = (difficulty: Difficulty) => {
+    set("difficulty", difficulty);
+    setSettings((s) => ({ ...s, ownDifficulty: {} }));
+    void clearOwnDifficulties();
+    set("levelNudges", LEVEL_CHECK.nudgeGames);
   };
 
   return (
@@ -103,12 +114,10 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
           set("listeningText", listeningText),
         setSoundOn: (on) => set("sound", on ? "on" : "off"),
         setStoryDifficulty: (difficulty) => set("storyDifficulty", difficulty),
+        setLevelDifficulty,
         finishLevelCheck: (difficulty) => {
           if (difficulty) {
-            set("difficulty", difficulty);
-            setSettings((s) => ({ ...s, ownDifficulty: {} }));
-            void clearOwnDifficulties();
-            set("levelNudges", LEVEL_CHECK.nudgeGames);
+            setLevelDifficulty(difficulty);
           }
 
           set("levelCheck", "done");

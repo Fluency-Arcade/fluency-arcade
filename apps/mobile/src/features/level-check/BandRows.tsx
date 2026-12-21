@@ -2,6 +2,7 @@ import type {
   Band,
   BandResult,
 } from "@fluency-arcade/core/features/level-check/levelCheck";
+import type { ReactNode } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
@@ -31,8 +32,8 @@ function statusOf(band: Band, level: number, result: BandResult | undefined) {
   return result ? "failed" : "unchecked";
 }
 
-/** One row: its dot, its name and its stat. */
-function Row({
+/** One row of a result's list: its dot, its name and its stat. */
+export function ResultRow({
   dot,
   name,
   stat,
@@ -52,6 +53,24 @@ function Row({
       <Text style={styles.name}>{name}</Text>
       <Text style={[styles.stat, muted && styles.muted]}>{stat}</Text>
     </View>
+  );
+}
+
+/** A result's list of rows, in its white box. */
+export function ResultRows({ children }: { children: ReactNode }) {
+  return <View style={styles.rows}>{children}</View>;
+}
+
+/** The quick check's row of a result's list: its words right, of how many asked. */
+export function QuickRow({ quick }: { quick: { right: number; of: number } }) {
+  const t = useTranslations();
+
+  return (
+    <ResultRow
+      dot={colors.player}
+      name={t("levelCheck.quickHeading")}
+      stat={t("levelCheck.quickRightShort", { n: quick.right, of: quick.of })}
+    />
   );
 }
 
@@ -89,13 +108,13 @@ export function BandRows({
   };
 
   return (
-    <View style={styles.rows}>
+    <ResultRows>
       {BANDS.map((band) => {
         const r = checked.find((b) => b.band === band);
         const status = statusOf(band, level, r);
 
         return (
-          <Row
+          <ResultRow
             key={band}
             dot={DOT[status]}
             name={t(`levelCheck.bandsShort.${band}`)}
@@ -105,17 +124,8 @@ export function BandRows({
           />
         );
       })}
-      {quick && (
-        <Row
-          dot={colors.player}
-          name={t("levelCheck.quickHeading")}
-          stat={t("levelCheck.quickRightShort", {
-            n: quick.right,
-            of: quick.of,
-          })}
-        />
-      )}
-    </View>
+      {quick && <QuickRow quick={quick} />}
+    </ResultRows>
   );
 }
 
