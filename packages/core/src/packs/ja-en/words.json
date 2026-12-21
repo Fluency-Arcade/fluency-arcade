@@ -9516,5 +9516,12 @@
     "base": ["heating (of a room)"],
     "tier": 3,
     "topics": ["home"]
+  },
+  {
+    "id": "まっすぐ.straight-ahead",
+    "kind": "word",
+    "target": "まっすぐ",
+    "base": ["straight", "straight ahead"],
+    "tier": 2
   }
 ]

@@ -2154,5 +2154,774 @@
         ]
       }
     ]
+  },
+  {
+    "id": "hotel",
+    "name": "At the hotel",
+    "target": "在宾馆",
+    "icon": "bowl",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "欢迎光临。您住几晚？",
+        "base": "Welcome. How many nights will you stay?",
+        "tiles": [
+          "欢迎",
+          "光临。",
+          "您",
+          "住",
+          "几",
+          "晚",
+          "？"
+        ],
+        "items": [
+          {
+            "id": "欢迎.welcome",
+            "form": "欢迎"
+          },
+          {
+            "id": "住.to-live-reside",
+            "form": "住"
+          },
+          {
+            "id": "您.you-polite",
+            "form": "您"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "欢迎光临",
+            "base": "welcome",
+            "note": "Said to guests as they arrive"
+          },
+          {
+            "text": "您",
+            "base": "you",
+            "note": "The polite form of 你"
+          },
+          {
+            "text": "住",
+            "base": "stay"
+          },
+          {
+            "text": "几晚",
+            "base": "how many nights"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "我住两晚。",
+        "base": "I’ll stay two nights.",
+        "accepted": [
+          "我要住两晚。"
+        ],
+        "tiles": [
+          "我",
+          "住",
+          "两",
+          "晚。"
+        ],
+        "items": [
+          {
+            "id": "住.to-live-reside",
+            "form": "住"
+          },
+          {
+            "id": "两.two-of-something",
+            "form": "两"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "我",
+            "base": "I"
+          },
+          {
+            "text": "住",
+            "base": "stay"
+          },
+          {
+            "text": "两晚",
+            "base": "two nights",
+            "note": "两 is “two” before a measure word or noun, not 二"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "好的，这是您房间的钥匙。",
+        "base": "OK, here is the key to your room.",
+        "tiles": [
+          "好的，",
+          "这",
+          "是",
+          "您",
+          "房间",
+          "的",
+          "钥匙。"
+        ],
+        "items": [
+          {
+            "id": "您.you-polite",
+            "form": "您"
+          },
+          {
+            "id": "房间.room",
+            "form": "房间"
+          },
+          {
+            "id": "钥匙.key-for-a-lock",
+            "form": "钥匙"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "好的",
+            "base": "OK"
+          },
+          {
+            "text": "这是",
+            "base": "this is",
+            "grammar": "grammar.shi"
+          },
+          {
+            "text": "您",
+            "base": "you"
+          },
+          {
+            "text": "房间",
+            "base": "room"
+          },
+          {
+            "text": "的",
+            "base": "’s",
+            "grammar": "grammar.de"
+          },
+          {
+            "text": "钥匙",
+            "base": "key"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "谢谢。早饭几点？",
+        "base": "Thank you. What time is breakfast?",
+        "accepted": [
+          "谢谢。早饭是几点？",
+          "谢谢，早饭几点？"
+        ],
+        "tiles": [
+          "谢谢。",
+          "早饭",
+          "几",
+          "点",
+          "？"
+        ],
+        "items": [
+          {
+            "id": "谢谢.thank-you",
+            "form": "谢谢"
+          },
+          {
+            "id": "早饭.breakfast",
+            "form": "早饭"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "谢谢",
+            "base": "thank you"
+          },
+          {
+            "text": "早饭",
+            "base": "breakfast"
+          },
+          {
+            "text": "几点",
+            "base": "what time",
+            "note": "几 “how many” + 点 “o’clock”; no verb “to be” is needed"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "早饭是七点到十点。",
+        "base": "Breakfast is from seven to ten o’clock.",
+        "tiles": [
+          "早饭",
+          "是",
+          "七",
+          "点",
+          "到",
+          "十",
+          "点。"
+        ],
+        "items": [
+          {
+            "id": "早饭.breakfast",
+            "form": "早饭"
+          },
+          {
+            "id": "七.seven",
+            "form": "七"
+          },
+          {
+            "id": "十.ten",
+            "form": "十"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "早饭",
+            "base": "breakfast"
+          },
+          {
+            "text": "是",
+            "base": "is",
+            "grammar": "grammar.shi"
+          },
+          {
+            "text": "七点",
+            "base": "seven o’clock"
+          },
+          {
+            "text": "到",
+            "base": "to",
+            "note": "七点到十点 is “from seven to ten”"
+          },
+          {
+            "text": "十点",
+            "base": "ten o’clock"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "早饭免费吗？",
+        "base": "Is breakfast free?",
+        "tiles": [
+          "早饭",
+          "免费",
+          "吗？"
+        ],
+        "items": [
+          {
+            "id": "早饭.breakfast",
+            "form": "早饭"
+          },
+          {
+            "id": "免费.free-of-charge",
+            "form": "免费"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "早饭",
+            "base": "breakfast"
+          },
+          {
+            "text": "免费",
+            "base": "free of charge"
+          },
+          {
+            "text": "吗",
+            "base": "(makes it a question)",
+            "grammar": "grammar.ma"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "是的，免费。在一楼，左边。",
+        "base": "Yes, it’s free. It’s on the first floor, on the left.",
+        "tiles": [
+          "是的，",
+          "免费。",
+          "在",
+          "一",
+          "楼，",
+          "左边。"
+        ],
+        "items": [
+          {
+            "id": "免费.free-of-charge",
+            "form": "免费"
+          },
+          {
+            "id": "在.at",
+            "form": "在"
+          },
+          {
+            "id": "楼.building",
+            "form": "楼"
+          },
+          {
+            "id": "左边.left-side",
+            "form": "左边"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "是的",
+            "base": "yes"
+          },
+          {
+            "text": "免费",
+            "base": "free of charge"
+          },
+          {
+            "text": "在",
+            "base": "is at",
+            "grammar": "grammar.zai"
+          },
+          {
+            "text": "一楼",
+            "base": "the first floor",
+            "note": "楼 counts floors: 一楼 is “first floor”"
+          },
+          {
+            "text": "左边",
+            "base": "the left side"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "太好了！谢谢您。",
+        "base": "Great! Thank you.",
+        "accepted": [
+          "太好了！谢谢你。",
+          "太好了！谢谢。"
+        ],
+        "tiles": [
+          "太好了！",
+          "谢谢",
+          "您。"
+        ],
+        "items": [
+          {
+            "id": "谢谢.thank-you",
+            "form": "谢谢"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "太好了",
+            "base": "great",
+            "note": "Said when you are pleased"
+          },
+          {
+            "text": "谢谢",
+            "base": "thank you"
+          },
+          {
+            "text": "您",
+            "base": "you",
+            "note": "The polite form of 你"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "directions",
+    "name": "Asking the way",
+    "target": "问路",
+    "icon": "bus",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "你好，需要帮忙吗？",
+        "base": "Hello, do you need help?",
+        "tiles": [
+          "你",
+          "好，",
+          "需要",
+          "帮忙",
+          "吗？"
+        ],
+        "items": [
+          {
+            "id": "帮忙.to-help",
+            "form": "帮忙"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "你好",
+            "base": "hello"
+          },
+          {
+            "text": "需要",
+            "base": "need",
+            "note": "需要 “to need”"
+          },
+          {
+            "text": "帮忙",
+            "base": "help"
+          },
+          {
+            "text": "吗",
+            "base": "(makes it a question)",
+            "grammar": "grammar.ma"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "对不起，火车站在哪里？",
+        "base": "Excuse me, where is the train station?",
+        "accepted": [
+          "对不起火车站在哪里？",
+          "对不起，火车站在哪儿？",
+          "对不起火车站在哪儿？"
+        ],
+        "tiles": [
+          "对不起，",
+          "火车站",
+          "在",
+          "哪里",
+          "？"
+        ],
+        "items": [
+          {
+            "id": "对不起.sorry-excuse-me",
+            "form": "对不起"
+          },
+          {
+            "id": "火车站.train-station",
+            "form": "火车站"
+          },
+          {
+            "id": "在.at",
+            "form": "在"
+          },
+          {
+            "id": "哪里.where",
+            "form": "哪里"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "对不起",
+            "base": "excuse me"
+          },
+          {
+            "text": "火车站",
+            "base": "train station"
+          },
+          {
+            "text": "在",
+            "base": "is at",
+            "grammar": "grammar.zai"
+          },
+          {
+            "text": "哪里",
+            "base": "where"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "一直走，然后往左走。",
+        "base": "Go straight on, then go left.",
+        "tiles": [
+          "一直",
+          "走，",
+          "然后",
+          "往",
+          "左",
+          "走。"
+        ],
+        "items": [
+          {
+            "id": "一直.always-all-along",
+            "form": "一直"
+          },
+          {
+            "id": "走.to-walk",
+            "form": "走"
+          },
+          {
+            "id": "然后.then",
+            "form": "然后"
+          },
+          {
+            "id": "往.towards",
+            "form": "往"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "一直走",
+            "base": "go straight on",
+            "note": "一直 before a verb means “straight on”"
+          },
+          {
+            "text": "然后",
+            "base": "then"
+          },
+          {
+            "text": "往左",
+            "base": "toward the left",
+            "note": "往 “toward” + 左 “left”"
+          },
+          {
+            "text": "走",
+            "base": "go"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "离这里远吗？",
+        "base": "Is it far from here?",
+        "tiles": [
+          "离",
+          "这里",
+          "远",
+          "吗？"
+        ],
+        "items": [
+          {
+            "id": "离.away-from",
+            "form": "离"
+          },
+          {
+            "id": "远.far",
+            "form": "远"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "离",
+            "base": "away from"
+          },
+          {
+            "text": "这里",
+            "base": "here"
+          },
+          {
+            "text": "远",
+            "base": "far"
+          },
+          {
+            "text": "吗",
+            "base": "(makes it a question)",
+            "grammar": "grammar.ma"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "不远，很近。走路五分钟。",
+        "base": "Not far, it’s very near. It’s a five-minute walk.",
+        "tiles": [
+          "不",
+          "远，",
+          "很",
+          "近。",
+          "走路",
+          "五",
+          "分钟。"
+        ],
+        "items": [
+          {
+            "id": "远.far",
+            "form": "远"
+          },
+          {
+            "id": "近.near",
+            "form": "近"
+          },
+          {
+            "id": "五.five",
+            "form": "五"
+          },
+          {
+            "id": "分钟.minute",
+            "form": "分钟"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "不远",
+            "base": "not far",
+            "grammar": "grammar.bu-mei"
+          },
+          {
+            "text": "很近",
+            "base": "very near",
+            "grammar": "grammar.hen",
+            "note": "很 “very” links the subject and the adjective"
+          },
+          {
+            "text": "走路",
+            "base": "walk",
+            "note": "走 “to walk” + 路 “road”"
+          },
+          {
+            "text": "五分钟",
+            "base": "five minutes"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "谢谢。附近有银行吗？",
+        "base": "Thank you. Is there a bank nearby?",
+        "tiles": [
+          "谢谢。",
+          "附近",
+          "有",
+          "银行",
+          "吗？"
+        ],
+        "items": [
+          {
+            "id": "谢谢.thank-you",
+            "form": "谢谢"
+          },
+          {
+            "id": "附近.nearby",
+            "form": "附近"
+          },
+          {
+            "id": "有.to-have",
+            "form": "有"
+          },
+          {
+            "id": "银行.bank",
+            "form": "银行"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "谢谢",
+            "base": "thank you"
+          },
+          {
+            "text": "附近",
+            "base": "nearby"
+          },
+          {
+            "text": "有",
+            "base": "there is",
+            "note": "有 also means “there is”"
+          },
+          {
+            "text": "银行",
+            "base": "bank"
+          },
+          {
+            "text": "吗",
+            "base": "(makes it a question)",
+            "grammar": "grammar.ma"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "有，银行在红绿灯旁边，右边。",
+        "base": "Yes, the bank is next to the traffic lights, on the right.",
+        "tiles": [
+          "有，",
+          "银行",
+          "在",
+          "红绿灯",
+          "旁边，",
+          "右边。"
+        ],
+        "items": [
+          {
+            "id": "银行.bank",
+            "form": "银行"
+          },
+          {
+            "id": "红绿灯.traffic-lights",
+            "form": "红绿灯"
+          },
+          {
+            "id": "旁边.beside",
+            "form": "旁边"
+          },
+          {
+            "id": "右边.right-side",
+            "form": "右边"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "有",
+            "base": "yes, there is"
+          },
+          {
+            "text": "银行",
+            "base": "bank"
+          },
+          {
+            "text": "在",
+            "base": "is at",
+            "grammar": "grammar.zai"
+          },
+          {
+            "text": "红绿灯旁边",
+            "base": "next to the traffic lights"
+          },
+          {
+            "text": "右边",
+            "base": "the right side"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "好的，我走过去。谢谢！",
+        "base": "OK, I’ll walk over. Thank you!",
+        "accepted": [
+          "好的我走过去。谢谢！",
+          "好的，我走过去。谢谢。",
+          "好的我走过去。谢谢。"
+        ],
+        "tiles": [
+          "好的，",
+          "我",
+          "走",
+          "过去。",
+          "谢谢！"
+        ],
+        "items": [
+          {
+            "id": "走.to-walk",
+            "form": "走"
+          },
+          {
+            "id": "谢谢.thank-you",
+            "form": "谢谢"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "好的",
+            "base": "OK"
+          },
+          {
+            "text": "我",
+            "base": "I"
+          },
+          {
+            "text": "走过去",
+            "base": "walk over",
+            "note": "过去 after a verb shows going over to a place"
+          },
+          {
+            "text": "谢谢",
+            "base": "thank you"
+          }
+        ]
+      }
+    ]
   }
 ]

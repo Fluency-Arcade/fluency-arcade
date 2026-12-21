@@ -8475,5 +8475,12 @@
     ],
     "tier": 1,
     "everyday": true
+  },
+  {
+    "id": "la-droite.right-side",
+    "kind": "word",
+    "target": "la droite",
+    "base": ["right (side)", "right-hand side"],
+    "tier": 2
   }
 ]

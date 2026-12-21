@@ -8699,5 +8699,19 @@
     "base": ["to lose weight"],
     "tier": 3,
     "topics": ["body"]
+  },
+  {
+    "id": "lejos.far",
+    "kind": "word",
+    "target": "lejos",
+    "base": ["far", "far away"],
+    "tier": 2
+  },
+  {
+    "id": "la-derecha.right-side",
+    "kind": "word",
+    "target": "la derecha",
+    "base": ["right (side)", "right-hand side"],
+    "tier": 2
   }
 ]

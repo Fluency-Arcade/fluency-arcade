@@ -12192,5 +12192,12 @@
     "topics": [
       "travel"
     ]
+  },
+  {
+    "id": "직진하다.go-straight",
+    "kind": "word",
+    "target": "직진하다",
+    "base": ["to go straight", "to go straight ahead"],
+    "tier": 2
   }
 ]

@@ -1599,5 +1599,581 @@
         ]
       }
     ]
+  },
+  {
+    "id": "hotel",
+    "name": "At the hotel",
+    "target": "À l'hôtel",
+    "icon": "bowl",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Bonsoir. Vous restez combien de nuits ?",
+        "base": "Good evening. How many nights are you staying?",
+        "items": [
+          {
+            "id": "rester.to-stay",
+            "form": "restez"
+          },
+          {
+            "id": "la-nuit.night",
+            "form": "nuits"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Bonsoir",
+            "base": "good evening"
+          },
+          {
+            "text": "Vous restez",
+            "base": "you are staying",
+            "grammar": "grammar.present-er",
+            "note": "rester “to stay”; vous is the polite “you”"
+          },
+          {
+            "text": "combien de nuits",
+            "base": "how many nights"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Deux nuits, s'il vous plaît.",
+        "base": "Two nights, please.",
+        "accepted": [
+          "Deux nuits s'il vous plaît."
+        ],
+        "items": [
+          {
+            "id": "la-nuit.night",
+            "form": "nuits"
+          },
+          {
+            "id": "s-il-vous-plaît.please",
+            "form": "s'il vous plaît"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Deux nuits",
+            "base": "two nights"
+          },
+          {
+            "text": "s'il vous plaît",
+            "base": "please",
+            "note": "Literally “if it pleases you”: the polite way to ask"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Très bien. Voici la clé de votre chambre.",
+        "base": "Very good. Here is the key to your room.",
+        "items": [
+          {
+            "id": "la-clé.key",
+            "form": "clé"
+          },
+          {
+            "id": "la-chambre.bedroom",
+            "form": "chambre"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Très bien",
+            "base": "very good"
+          },
+          {
+            "text": "Voici",
+            "base": "here is"
+          },
+          {
+            "text": "la clé",
+            "base": "the key",
+            "grammar": "grammar.definite-article"
+          },
+          {
+            "text": "de votre chambre",
+            "base": "of your room",
+            "grammar": "grammar.possessive",
+            "note": "votre means “your” when you speak politely"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Merci. À quelle heure est le petit-déjeuner ?",
+        "base": "Thank you. What time is breakfast?",
+        "items": [
+          {
+            "id": "l'heure.hour",
+            "form": "heure"
+          },
+          {
+            "id": "le-petit-déjeuner.breakfast",
+            "form": "petit-déjeuner"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Merci",
+            "base": "thank you"
+          },
+          {
+            "text": "À quelle heure",
+            "base": "at what time"
+          },
+          {
+            "text": "est",
+            "base": "is",
+            "grammar": "grammar.etre"
+          },
+          {
+            "text": "le petit-déjeuner",
+            "base": "breakfast",
+            "grammar": "grammar.definite-article"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Le petit-déjeuner est de sept heures à dix heures.",
+        "base": "Breakfast is from seven to ten o’clock.",
+        "items": [
+          {
+            "id": "le-petit-déjeuner.breakfast",
+            "form": "petit-déjeuner"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Le petit-déjeuner",
+            "base": "breakfast",
+            "grammar": "grammar.definite-article"
+          },
+          {
+            "text": "est",
+            "base": "is",
+            "grammar": "grammar.etre"
+          },
+          {
+            "text": "de sept heures à dix heures",
+            "base": "from seven to ten o’clock",
+            "note": "de … à … is “from … to …”"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Où est la salle à manger, s'il vous plaît ?",
+        "base": "Where is the dining room, please?",
+        "accepted": [
+          "Où est la salle à manger ?"
+        ],
+        "items": [
+          {
+            "id": "s-il-vous-plaît.please",
+            "form": "s'il vous plaît"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Où",
+            "base": "where"
+          },
+          {
+            "text": "est",
+            "base": "is",
+            "grammar": "grammar.etre"
+          },
+          {
+            "text": "la salle à manger",
+            "base": "the dining room",
+            "grammar": "grammar.definite-article"
+          },
+          {
+            "text": "s'il vous plaît",
+            "base": "please"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Elle est ici, à gauche.",
+        "base": "It is here, on the left.",
+        "items": [
+          {
+            "id": "ici.here",
+            "form": "ici"
+          },
+          {
+            "id": "gauche.left",
+            "form": "gauche"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Elle est",
+            "base": "it is",
+            "grammar": "grammar.etre",
+            "note": "Elle is “it” for a feminine noun: la salle"
+          },
+          {
+            "text": "ici",
+            "base": "here"
+          },
+          {
+            "text": "à gauche",
+            "base": "on the left",
+            "note": "à gauche is “on the left”"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Parfait. Je vais prendre le petit-déjeuner.",
+        "base": "Perfect. I’m going to have breakfast.",
+        "items": [
+          {
+            "id": "parfait.perfect",
+            "form": "Parfait"
+          },
+          {
+            "id": "aller.to-go",
+            "form": "vais"
+          },
+          {
+            "id": "le-petit-déjeuner.breakfast",
+            "form": "petit-déjeuner"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Parfait",
+            "base": "perfect"
+          },
+          {
+            "text": "Je vais prendre",
+            "base": "I’m going to have",
+            "grammar": "grammar.going-to",
+            "note": "aller + a verb says what you are going to do"
+          },
+          {
+            "text": "le petit-déjeuner",
+            "base": "breakfast",
+            "grammar": "grammar.definite-article"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "directions",
+    "name": "Asking the way",
+    "target": "Demander son chemin",
+    "icon": "bus",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Bonjour, je peux vous aider ?",
+        "base": "Hello, can I help you?",
+        "items": [
+          {
+            "id": "pouvoir.can",
+            "form": "peux"
+          },
+          {
+            "id": "aider.to-help",
+            "form": "aider"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Bonjour",
+            "base": "hello"
+          },
+          {
+            "text": "je peux",
+            "base": "I can",
+            "grammar": "grammar.present-ir-re",
+            "note": "pouvoir “can”"
+          },
+          {
+            "text": "vous aider",
+            "base": "help you"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Oui, pardon. Où est la gare, s'il vous plaît ?",
+        "base": "Yes, excuse me. Where is the station, please?",
+        "accepted": [
+          "Oui, pardon. Où est la gare ?"
+        ],
+        "items": [
+          {
+            "id": "la-gare.train-station",
+            "form": "gare"
+          },
+          {
+            "id": "s-il-vous-plaît.please",
+            "form": "s'il vous plaît"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Oui",
+            "base": "yes"
+          },
+          {
+            "text": "pardon",
+            "base": "excuse me"
+          },
+          {
+            "text": "Où est",
+            "base": "where is",
+            "grammar": "grammar.etre"
+          },
+          {
+            "text": "la gare",
+            "base": "the station",
+            "grammar": "grammar.definite-article"
+          },
+          {
+            "text": "s'il vous plaît",
+            "base": "please"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Allez tout droit, puis tournez à gauche.",
+        "base": "Go straight on, then turn left.",
+        "items": [
+          {
+            "id": "aller.to-go",
+            "form": "Allez"
+          },
+          {
+            "id": "tourner.to-turn",
+            "form": "tournez"
+          },
+          {
+            "id": "gauche.left",
+            "form": "gauche"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Allez",
+            "base": "go",
+            "note": "The vous command of aller “to go”"
+          },
+          {
+            "text": "tout droit",
+            "base": "straight on"
+          },
+          {
+            "text": "puis",
+            "base": "then"
+          },
+          {
+            "text": "tournez",
+            "base": "turn",
+            "grammar": "grammar.present-er",
+            "note": "The vous command of tourner “to turn”"
+          },
+          {
+            "text": "à gauche",
+            "base": "to the left"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "C'est loin d'ici ?",
+        "base": "Is it far from here?",
+        "items": [
+          {
+            "id": "loin.far",
+            "form": "loin"
+          },
+          {
+            "id": "ici.here",
+            "form": "ici"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "C'est",
+            "base": "is it",
+            "note": "C’est is “it is”; a rising voice makes it a question"
+          },
+          {
+            "text": "loin",
+            "base": "far"
+          },
+          {
+            "text": "d'ici",
+            "base": "from here",
+            "note": "de + ici shortens to d’ici"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Non, c'est près. Cinq minutes à pied.",
+        "base": "No, it’s near. Five minutes on foot.",
+        "items": [
+          {
+            "id": "près.near",
+            "form": "près"
+          },
+          {
+            "id": "la-minute.minute",
+            "form": "minutes"
+          },
+          {
+            "id": "le-pied.foot",
+            "form": "pied"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Non",
+            "base": "no"
+          },
+          {
+            "text": "c'est près",
+            "base": "it’s near"
+          },
+          {
+            "text": "Cinq minutes",
+            "base": "five minutes"
+          },
+          {
+            "text": "à pied",
+            "base": "on foot",
+            "note": "à pied is “on foot”"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Merci. Il y a une banque près d'ici ?",
+        "base": "Thanks. Is there a bank near here?",
+        "items": [
+          {
+            "id": "la-banque.bank",
+            "form": "banque"
+          },
+          {
+            "id": "ici.here",
+            "form": "ici"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Merci",
+            "base": "thanks"
+          },
+          {
+            "text": "Il y a",
+            "base": "is there",
+            "note": "il y a is “there is” and “there are”"
+          },
+          {
+            "text": "une banque",
+            "base": "a bank",
+            "grammar": "grammar.indefinite-article"
+          },
+          {
+            "text": "près d'ici",
+            "base": "near here"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Oui, la banque est au coin de la rue, à droite.",
+        "base": "Yes, the bank is on the corner of the street, on the right.",
+        "items": [
+          {
+            "id": "la-banque.bank",
+            "form": "banque"
+          },
+          {
+            "id": "le-coin.corner",
+            "form": "coin"
+          },
+          {
+            "id": "la-rue.street",
+            "form": "rue"
+          },
+          {
+            "id": "la-droite.right-side",
+            "form": "droite"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Oui",
+            "base": "yes"
+          },
+          {
+            "text": "la banque",
+            "base": "the bank",
+            "grammar": "grammar.definite-article"
+          },
+          {
+            "text": "est au coin",
+            "base": "is on the corner",
+            "grammar": "grammar.contraction",
+            "note": "au is à + le"
+          },
+          {
+            "text": "de la rue",
+            "base": "of the street"
+          },
+          {
+            "text": "à droite",
+            "base": "on the right"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Très bien. Je vais marcher. Merci beaucoup !",
+        "base": "Very good. I’m going to walk. Thank you very much!",
+        "items": [
+          {
+            "id": "aller.to-go",
+            "form": "vais"
+          },
+          {
+            "id": "marcher.to-walk",
+            "form": "marcher"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Très bien",
+            "base": "very good"
+          },
+          {
+            "text": "Je vais marcher",
+            "base": "I’m going to walk",
+            "grammar": "grammar.going-to"
+          },
+          {
+            "text": "Merci beaucoup",
+            "base": "thank you very much"
+          }
+        ]
+      }
+    ]
   }
 ]

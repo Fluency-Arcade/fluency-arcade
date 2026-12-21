@@ -1432,5 +1432,585 @@
         ]
       }
     ]
+  },
+  {
+    "id": "hotel",
+    "name": "At the hotel",
+    "target": "En el hotel",
+    "icon": "bowl",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Buenas tardes. ¿Cuántas noches se queda?",
+        "base": "Good afternoon. How many nights are you staying?",
+        "items": [
+          {
+            "id": "la-noche.night",
+            "form": "noches"
+          },
+          {
+            "id": "quedar.to-stay",
+            "form": "queda"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Buenas tardes",
+            "base": "good afternoon"
+          },
+          {
+            "text": "¿Cuántas noches",
+            "base": "how many nights"
+          },
+          {
+            "text": "se queda",
+            "base": "are you staying",
+            "grammar": "grammar.reflexive",
+            "note": "quedarse is “to stay”; se queda is the polite usted form"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Dos noches, por favor.",
+        "base": "Two nights, please.",
+        "accepted": [
+          "Quiero dos noches, por favor."
+        ],
+        "items": [
+          {
+            "id": "la-noche.night",
+            "form": "noches"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Dos noches",
+            "base": "two nights"
+          },
+          {
+            "text": "por favor",
+            "base": "please"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Muy bien. Aquí tiene la llave de su cuarto.",
+        "base": "Very good. Here is the key to your room.",
+        "items": [
+          {
+            "id": "aquí.here",
+            "form": "Aquí"
+          },
+          {
+            "id": "tener.to-have",
+            "form": "tiene"
+          },
+          {
+            "id": "la-llave.key",
+            "form": "llave"
+          },
+          {
+            "id": "el-cuarto.room",
+            "form": "cuarto"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Muy bien",
+            "base": "very good"
+          },
+          {
+            "text": "Aquí tiene",
+            "base": "here you are",
+            "grammar": "grammar.present-er-ir",
+            "note": "Aquí tiene is “here you are”, politely (usted)"
+          },
+          {
+            "text": "la llave",
+            "base": "the key",
+            "grammar": "grammar.definite-article"
+          },
+          {
+            "text": "de su cuarto",
+            "base": "of your room",
+            "grammar": "grammar.possessive",
+            "note": "su means “your” when you speak politely"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Gracias. ¿A qué hora es el desayuno?",
+        "base": "Thank you. What time is breakfast?",
+        "items": [
+          {
+            "id": "la-hora.hour",
+            "form": "hora"
+          },
+          {
+            "id": "el-desayuno.breakfast",
+            "form": "desayuno"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Gracias",
+            "base": "thank you"
+          },
+          {
+            "text": "¿A qué hora",
+            "base": "at what time"
+          },
+          {
+            "text": "es",
+            "base": "is",
+            "grammar": "grammar.ser",
+            "note": "ser is used for the time of an event"
+          },
+          {
+            "text": "el desayuno",
+            "base": "the breakfast",
+            "grammar": "grammar.definite-article"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "El desayuno es de siete a diez.",
+        "base": "Breakfast is from seven to ten.",
+        "items": [
+          {
+            "id": "el-desayuno.breakfast",
+            "form": "desayuno"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "El desayuno",
+            "base": "breakfast",
+            "grammar": "grammar.definite-article"
+          },
+          {
+            "text": "es",
+            "base": "is",
+            "grammar": "grammar.ser"
+          },
+          {
+            "text": "de siete a diez",
+            "base": "from seven to ten",
+            "note": "de … a … is “from … to …”"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "¿Dónde está el comedor?",
+        "base": "Where is the dining room?",
+        "items": [
+          {
+            "id": "el-comedor.dining-room",
+            "form": "comedor"
+          },
+          {
+            "id": "estar.to-be",
+            "form": "está"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "¿Dónde",
+            "base": "where"
+          },
+          {
+            "text": "está",
+            "base": "is",
+            "grammar": "grammar.estar",
+            "note": "estar is used for where something is"
+          },
+          {
+            "text": "el comedor",
+            "base": "the dining room",
+            "grammar": "grammar.definite-article"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "El comedor está aquí, a la izquierda.",
+        "base": "The dining room is here, on the left.",
+        "items": [
+          {
+            "id": "el-comedor.dining-room",
+            "form": "comedor"
+          },
+          {
+            "id": "estar.to-be",
+            "form": "está"
+          },
+          {
+            "id": "aquí.here",
+            "form": "aquí"
+          },
+          {
+            "id": "izquierdo.left",
+            "form": "izquierda"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "El comedor",
+            "base": "the dining room",
+            "grammar": "grammar.definite-article"
+          },
+          {
+            "text": "está",
+            "base": "is",
+            "grammar": "grammar.estar"
+          },
+          {
+            "text": "aquí",
+            "base": "here"
+          },
+          {
+            "text": "a la izquierda",
+            "base": "on the left",
+            "note": "a la izquierda is “on the left”"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Perfecto. Voy a desayunar ahora.",
+        "base": "Perfect. I’m going to have breakfast now.",
+        "items": [
+          {
+            "id": "ir.to-go",
+            "form": "Voy"
+          },
+          {
+            "id": "desayunar.to-have-breakfast",
+            "form": "desayunar"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Perfecto",
+            "base": "perfect"
+          },
+          {
+            "text": "Voy a desayunar",
+            "base": "I’m going to have breakfast",
+            "grammar": "grammar.going-to",
+            "note": "ir a + a verb says what you are going to do"
+          },
+          {
+            "text": "ahora",
+            "base": "now"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "directions",
+    "name": "Asking the way",
+    "target": "Preguntar el camino",
+    "icon": "bus",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Hola, ¿puedo ayudarle?",
+        "base": "Hello, can I help you?",
+        "items": [
+          {
+            "id": "poder.to-be-able-to",
+            "form": "puedo"
+          },
+          {
+            "id": "ayudar.to-help",
+            "form": "ayudarle"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Hola",
+            "base": "hello"
+          },
+          {
+            "text": "¿puedo",
+            "base": "can I",
+            "grammar": "grammar.present-er-ir",
+            "note": "poder “can”, in the yo form"
+          },
+          {
+            "text": "ayudarle",
+            "base": "help you",
+            "note": "le is “you” (polite) tacked onto the verb"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Perdón, ¿dónde está la estación?",
+        "base": "Excuse me, where is the station?",
+        "accepted": [
+          "Disculpe, ¿dónde está la estación?"
+        ],
+        "items": [
+          {
+            "id": "la-estación.station",
+            "form": "estación"
+          },
+          {
+            "id": "estar.to-be",
+            "form": "está"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Perdón",
+            "base": "excuse me"
+          },
+          {
+            "text": "¿dónde está",
+            "base": "where is",
+            "grammar": "grammar.estar",
+            "note": "estar is used for where something is"
+          },
+          {
+            "text": "la estación",
+            "base": "the station",
+            "grammar": "grammar.definite-article"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Siga recto y gire a la izquierda.",
+        "base": "Go straight on and turn left.",
+        "items": [
+          {
+            "id": "seguir.to-follow",
+            "form": "Siga"
+          },
+          {
+            "id": "girar.to-turn",
+            "form": "gire"
+          },
+          {
+            "id": "izquierdo.left",
+            "form": "izquierda"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Siga recto",
+            "base": "go straight on",
+            "note": "Siga is the polite (usted) command of seguir “to continue”"
+          },
+          {
+            "text": "y",
+            "base": "and"
+          },
+          {
+            "text": "gire",
+            "base": "turn",
+            "note": "Gire is the polite command of girar “to turn”"
+          },
+          {
+            "text": "a la izquierda",
+            "base": "to the left"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "¿Está lejos de aquí?",
+        "base": "Is it far from here?",
+        "items": [
+          {
+            "id": "lejos.far",
+            "form": "lejos"
+          },
+          {
+            "id": "aquí.here",
+            "form": "aquí"
+          },
+          {
+            "id": "estar.to-be",
+            "form": "Está"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "¿Está",
+            "base": "is it",
+            "grammar": "grammar.estar"
+          },
+          {
+            "text": "lejos",
+            "base": "far"
+          },
+          {
+            "text": "de aquí",
+            "base": "from here"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "No, está cerca. Son cinco minutos a pie.",
+        "base": "No, it’s near. It’s five minutes on foot.",
+        "items": [
+          {
+            "id": "cercano.near",
+            "form": "cerca"
+          },
+          {
+            "id": "el-minuto.minute",
+            "form": "minutos"
+          },
+          {
+            "id": "el-pie.foot",
+            "form": "pie"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "No",
+            "base": "no"
+          },
+          {
+            "text": "está cerca",
+            "base": "it is near",
+            "grammar": "grammar.estar"
+          },
+          {
+            "text": "Son cinco minutos",
+            "base": "it is five minutes"
+          },
+          {
+            "text": "a pie",
+            "base": "on foot",
+            "note": "a pie is “on foot”"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Gracias. ¿Hay un banco por aquí?",
+        "base": "Thanks. Is there a bank around here?",
+        "items": [
+          {
+            "id": "el-banco.bank",
+            "form": "banco"
+          },
+          {
+            "id": "aquí.here",
+            "form": "aquí"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Gracias",
+            "base": "thanks"
+          },
+          {
+            "text": "¿Hay",
+            "base": "is there",
+            "grammar": "grammar.hay",
+            "note": "hay is “there is” and “there are”"
+          },
+          {
+            "text": "un banco",
+            "base": "a bank",
+            "grammar": "grammar.indefinite-article"
+          },
+          {
+            "text": "por aquí",
+            "base": "around here"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Sí, el banco está en la esquina, a la derecha.",
+        "base": "Yes, the bank is on the corner, on the right.",
+        "items": [
+          {
+            "id": "el-banco.bank",
+            "form": "banco"
+          },
+          {
+            "id": "estar.to-be",
+            "form": "está"
+          },
+          {
+            "id": "la-esquina.corner",
+            "form": "esquina"
+          },
+          {
+            "id": "la-derecha.right-side",
+            "form": "derecha"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Sí",
+            "base": "yes"
+          },
+          {
+            "text": "el banco",
+            "base": "the bank",
+            "grammar": "grammar.definite-article"
+          },
+          {
+            "text": "está en la esquina",
+            "base": "is on the corner",
+            "grammar": "grammar.estar"
+          },
+          {
+            "text": "a la derecha",
+            "base": "on the right"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Perfecto. Voy a caminar ahora. ¡Muchas gracias!",
+        "base": "Perfect. I’m going to walk now. Thank you very much!",
+        "items": [
+          {
+            "id": "ir.to-go",
+            "form": "Voy"
+          },
+          {
+            "id": "caminar.to-walk",
+            "form": "caminar"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Perfecto",
+            "base": "perfect"
+          },
+          {
+            "text": "Voy a caminar",
+            "base": "I’m going to walk",
+            "grammar": "grammar.going-to"
+          },
+          {
+            "text": "ahora",
+            "base": "now"
+          },
+          {
+            "text": "¡Muchas gracias",
+            "base": "thank you very much"
+          }
+        ]
+      }
+    ]
   }
 ]
