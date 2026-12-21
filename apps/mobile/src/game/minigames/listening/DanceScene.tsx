@@ -14,7 +14,7 @@ import disco from "../../../../assets/brand/dance-off/disco.png";
 import wall from "../../../../assets/brand/dance-off/wall.png";
 import { BOOM, boomPose, PICTURE, pt, STIK, stikPose } from "./danceFloor";
 import { DanceLane } from "./DanceLane";
-import { DanceOutcome, nextBeat, StageBand } from "./DanceOutcome";
+import { DanceCard, DanceOutcome, nextBeat, StageBand } from "./DanceOutcome";
 import { DanceSprite } from "./DanceSprite";
 
 /** COMBO ×n from two right answers in a row, COMBO LOST on the miss that ends one, and the beat's BPM (the next stage's on the STAGE band). */
@@ -95,6 +95,7 @@ export function DanceScene({
         {round && <DanceOutcome state={state} />}
       </View>
       {!over && <Chips state={state} />}
+      {round && <DanceCard state={state} />}
       {banded && <StageBand state={state} />}
       {overlay}
     </View>
@@ -103,7 +104,8 @@ export function DanceScene({
 
 const styles = StyleSheet.create({
   // The floor takes the room the strip leaves, never under the web's 120px: a
-  // short floor keeps Stik, Boom and the card whole and crops the lane.
+  // short floor keeps Stik and Boom whole and crops the lane; the card
+  // (`DanceCard`) stays inside it.
   scene: {
     flex: 1,
     minHeight: 120,

@@ -47,13 +47,12 @@ function popOf(outcome: Outcome, t: Translator) {
 
 /**
  * A round's outcome in the picture (the web's `DanceOutcome`): the word
- * over Stik, with sparks on a right answer, and what was said written on a
- * card with its meaning, unless the round clears a stage, when the STAGE
- * band (`StageBand`, over the whole floor) takes the card's place.
+ * over Stik, with sparks on a right answer. What was said is on the card
+ * (`DanceCard`).
  */
 export function DanceOutcome({ state }: { state: DuelState }) {
   const t = useTranslations();
-  const { phase, outcome, round } = state;
+  const { phase, outcome } = state;
 
   if (phase !== "resolving" || !outcome) {
     return null;
@@ -80,32 +79,61 @@ export function DanceOutcome({ state }: { state: DuelState }) {
         </>
       )}
       <Pop {...popOf(outcome, t)} />
-      {!outcome.stageCleared && (
-        <View
-          accessibilityElementsHidden
-          importantForAccessibility="no-hide-descendants"
-          style={styles.cardSlot}
-        >
-          <View style={[styles.card, right && styles.cardRight]}>
-            {/* The word and meaning wrap, as the web's: Android's fit-to-size
-                measures a shrink-wrapped card one way and draws it another,
-                which dropped a word's last syllable (#1118). */}
-            <LangText
-              t={round.prompt}
-              numberOfLines={3}
-              style={[styles.cardWord, right && styles.rightInk]}
-            />
-            {round.translation && (
-              <LangText
-                t={round.translation}
-                numberOfLines={2}
-                style={styles.cardMeaning}
-              />
-            )}
-          </View>
-        </View>
-      )}
     </>
+  );
+}
+
+/**
+ * What was said, written on a card with its meaning, in the round's
+ * outcome, unless the round clears a stage, when the STAGE band takes its
+ * place. It sits in the floor, not the picture: at its slot in the picture
+ * (`CARD`) where the floor has the room, and otherwise kept whole inside the
+ * floor, its width capped by the floor's and its top no higher than the
+ * floor's top edge, over the chips; a sentence's card is a size smaller than
+ * the web's, so the longest fits. A short floor (the keyboard up on a
+ * 320-wide phone) crops the picture's top, where the slot is (#1118).
+ */
+export function DanceCard({ state }: { state: DuelState }) {
+  const { phase, outcome, round } = state;
+
+  if (phase !== "resolving" || !outcome || outcome.stageCleared) {
+    return null;
+  }
+
+  const right = outcome.loser === "rival";
+  // A sentence (SENTENCES) steps down a size, so the longest fits a 120 floor.
+  const sentence = round.promptKind === "gap";
+
+  return (
+    <View
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+      pointerEvents="none"
+      style={styles.cardSlot}
+    >
+      <View style={styles.cardOffset} />
+      <View style={[styles.card, right && styles.cardRight]}>
+        {/* The word and meaning wrap, as the web's: Android's fit-to-size
+            measures a shrink-wrapped card one way and draws it another,
+            which dropped a word's last syllable (#1118). */}
+        <LangText
+          t={round.prompt}
+          numberOfLines={3}
+          style={[
+            styles.cardWord,
+            sentence && styles.sentenceWord,
+            right && styles.rightInk,
+          ]}
+        />
+        {round.translation && (
+          <LangText
+            t={round.translation}
+            numberOfLines={2}
+            style={[styles.cardMeaning, sentence && styles.sentenceMeaning]}
+          />
+        )}
+      </View>
+    </View>
   );
 }
 
@@ -172,14 +200,30 @@ const styles = StyleSheet.create({
     textShadowOffset: { width: 3, height: 3 },
     textShadowRadius: 0,
   },
+  // From the slot's top down to the floor's bottom edge, never taller than the floor.
   cardSlot: {
     position: "absolute",
-    top: pt(CARD.y),
-    left: pt(CARD.x - CARD.width / 2),
-    width: pt(CARD.width),
-    alignItems: "center",
+    right: 0,
+    bottom: 0,
+    left: 0,
+    zIndex: 2,
+    height: pt(PICTURE.height - CARD.y),
+    maxHeight: "100%",
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "flex-start",
+    paddingHorizontal: 8,
   },
+  // Sets the card's centre on the slot's x, right of the floor's centre; on a
+  // narrow floor it gives way before the card does (its far higher shrink).
+  cardOffset: {
+    width: pt(2 * (CARD.x - PICTURE.width / 2)),
+    flexShrink: 100,
+  },
+  // Never wider than its slot or the floor.
   card: {
+    flexShrink: 1,
+    maxWidth: pt(CARD.width),
     alignItems: "center",
     paddingHorizontal: 14,
     paddingVertical: 8,
@@ -200,6 +244,8 @@ const styles = StyleSheet.create({
   },
   rightInk: { color: colors.playerInk },
   cardMeaning: { fontSize: 13, color: colors.muted, textAlign: "center" },
+  sentenceWord: { fontSize: 16, lineHeight: 18 },
+  sentenceMeaning: { fontSize: 12 },
   band: {
     position: "absolute",
     top: 60,
