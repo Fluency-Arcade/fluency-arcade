@@ -4,12 +4,12 @@ import type { DuelState } from "@fluency-arcade/core/game/duel";
 import { progressSquares } from "@fluency-arcade/core/game/progressSquares";
 import type { LanguagePack, Scene } from "@fluency-arcade/core/packs/types";
 import { useEffect, useEffectEvent } from "react";
-import { StyleSheet, Text } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { Screen } from "@/components/Screen";
 import { DuelBoard } from "@/features/duel/DuelBoard";
-import { DuelFrame } from "@/features/duel/DuelFrame";
+import { DuelFrame, HudRow } from "@/features/duel/DuelFrame";
 import { Hud } from "@/features/duel/Hud";
 import { HurtFlash } from "@/features/duel/HurtFlash";
 import { useSaveStory } from "@/features/duel/useSaveGame";
@@ -83,15 +83,21 @@ export function StoryGame({
         backLabel={t("nav.backAria")}
       >
         {state.phase === "gameOver" ? (
-          <StoryGameOver
-            state={state}
-            pack={pack}
-            scene={scene}
-            difficulty={difficulty}
-            nextSceneId={nextSceneId}
-            onStart={start}
-            onScene={onScene}
-          />
+          <>
+            {/* The round's HUD is gone at game over: BACK and sound keep their row. */}
+            <HudRow>
+              <View style={styles.fill} />
+            </HudRow>
+            <StoryGameOver
+              state={state}
+              pack={pack}
+              scene={scene}
+              difficulty={difficulty}
+              nextSceneId={nextSceneId}
+              onStart={start}
+              onScene={onScene}
+            />
+          </>
         ) : (
           <StoryRound
             state={state}
@@ -174,6 +180,7 @@ function StoryRound({
 }
 
 const styles = StyleSheet.create({
+  fill: { flex: 1 },
   // Hard's note under the typed line.
   spacing: {
     marginTop: 8,
