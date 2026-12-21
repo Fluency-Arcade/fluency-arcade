@@ -35,12 +35,7 @@ export function ListeningReplay({
   if (voiceless) {
     return (
       <View style={[styles.row, styles.button, styles.voiceless]}>
-        <LangText
-          t={prompt}
-          numberOfLines={2}
-          adjustsFontSizeToFit
-          style={styles.writtenPrompt}
-        />
+        <LangText t={prompt} numberOfLines={2} style={styles.writtenPrompt} />
       </View>
     );
   }
@@ -100,8 +95,9 @@ const styles = StyleSheet.create({
     color: colors.ink,
   },
   voiceless: { alignSelf: "stretch" },
+  // Across the row, wrapping: no fit-to-size in a box sized to its text (#1118).
   writtenPrompt: {
-    flexShrink: 1,
+    flex: 1,
     fontSize: 20,
     lineHeight: 24,
     color: colors.ink,
