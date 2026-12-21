@@ -185,7 +185,8 @@ Matt sets scope. You decide the rest and write the spec.
 3. Decide everything else within the scope yourself, taking your recommended option. Record lasting decisions in `GLOSSARY.md` or an ADR.
 4. For bigger work, split it with `/to-spec` and then `/to-tickets`, so each child issue fits in one PR. Pieces split off for size stay in scope. Deferred pieces become issues labelled `needs-triage`, waiting for Matt's go.
 5. Write the **Demo flow**: the numbered steps a player takes from the title screen to show the change working end to end. Include the edge cases worth seeing, such as a wrong answer, an expired fuse, or a long prompt, and say whether the demo is played as a guest or as an account.
-6. Write the issue body as a spec: **Goal**, **Behaviour**, **Decisions** (each marked Matt or "bot (recommended)"), **Demo flow**, **Out of scope**, **Done when**. Then label it `ready-for-agent`.
+6. A parity spec (the app catching up with the web, or the other way) copies the web's current behaviour, not the original web issue's Behaviour: run `git log` on the web files it names for later changes (#872 removed a line #804 asked for, and #1107 copied it back).
+7. Write the issue body as a spec: **Goal**, **Behaviour**, **Decisions** (each marked Matt or "bot (recommended)"), **Demo flow**, **Out of scope**, **Done when**. Then label it `ready-for-agent`.
 
 Once Matt has scoped a feature, write the full spec straight away; don't wait for the next run. An issue is `ready-for-agent` only when a worker could build it, and record its demo, without asking anything on the short list.
 
