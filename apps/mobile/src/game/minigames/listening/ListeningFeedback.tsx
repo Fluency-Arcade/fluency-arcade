@@ -15,13 +15,21 @@ const TONES = {
 
 /**
  * Listening's outcome, in place of REPLAY and the fuse: the band's label,
- * the written word, so the player links sound and spelling, and its meaning
- * after a miss. Long words, sentences and meanings step down to fit the panel.
+ * what was said written out, so the player links sound and spelling, with
+ * its meaning; what the player typed stays struck through in the box below.
+ * Long words, sentences and meanings step down to fit the panel.
  */
-export function ListeningFeedback({ state }: { state: DuelState }) {
+export function ListeningFeedback({
+  state,
+  short,
+}: {
+  state: DuelState;
+  /** Little room above the box (the keyboard up on a small phone): smaller text. */
+  short: boolean;
+}) {
   const t = useTranslations();
   const band = feedbackBandContent(state, t);
-  const { round, outcome } = state;
+  const { round } = state;
   // SENTENCES' rounds count under the gap kind, and are written smaller over more lines.
   const sentence = round.promptKind === "gap";
 
@@ -32,23 +40,35 @@ export function ListeningFeedback({ state }: { state: DuelState }) {
   return (
     <View
       accessibilityLiveRegion="polite"
-      style={[styles.panel, { backgroundColor: TONES[band.tone] }]}
+      style={[
+        styles.panel,
+        short && styles.panelShort,
+        { backgroundColor: TONES[band.tone] },
+      ]}
     >
-      <Text style={styles.label}>{band.label}</Text>
+      <Text style={[styles.label, short && styles.labelShort]}>
+        {band.label}
+      </Text>
       <LangText
         t={round.prompt}
-        numberOfLines={sentence ? 4 : round.prompt.reading == null ? 2 : 3}
+        numberOfLines={
+          short ? 2 : sentence ? 4 : round.prompt.reading == null ? 2 : 3
+        }
         adjustsFontSizeToFit
         minimumFontScale={0.5}
-        style={[styles.written, sentence && styles.sentence]}
+        style={[
+          styles.written,
+          sentence && styles.sentence,
+          short && styles.writtenShort,
+        ]}
       />
-      {outcome?.loser !== "rival" && (
+      {round.translation && (
         <LangText
-          t={round.reveal}
-          numberOfLines={2}
+          t={round.translation}
+          numberOfLines={short ? 1 : 2}
           adjustsFontSizeToFit
           minimumFontScale={0.6}
-          style={styles.revealed}
+          style={[styles.meaning, short && styles.meaningShort]}
         />
       )}
     </View>
@@ -81,11 +101,15 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   sentence: { fontSize: 28, lineHeight: 34 },
-  revealed: {
+  meaning: {
     alignSelf: "stretch",
     fontSize: 22,
     lineHeight: 28,
     color: colors.ink,
     textAlign: "center",
   },
+  panelShort: { gap: 0, paddingVertical: 4 },
+  labelShort: { fontSize: 14 },
+  writtenShort: { fontSize: 22, lineHeight: 26 },
+  meaningShort: { fontSize: 15, lineHeight: 19 },
 });

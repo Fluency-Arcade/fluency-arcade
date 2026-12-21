@@ -13,8 +13,8 @@ import { loadPack } from "@fluency-arcade/core/packs/index";
 
 import {
   arcadeCardOff,
+  MINIGAME_RULES,
   minigamesFor,
-  phonePromptKinds,
 } from "./mobileMinigames.ts";
 
 const pack = await loadPack("es-en");
@@ -66,19 +66,28 @@ describe("minigamesFor", () => {
   });
 });
 
-describe("phonePromptKinds", () => {
-  it("reads Listening's words under target to base, the kind the phone's picked rounds count under", () => {
-    assert.deepEqual(phonePromptKinds("listening", "toTarget", "words"), [
-      "toBase",
-    ]);
+describe("Listening's rounds", () => {
+  const opts = {
+    direction: "toTarget",
+    difficulty: "normal",
+  } as const;
+
+  it("deals a heard word to type back, with no options, under base to target", () => {
+    const round = MINIGAME_RULES.listening.startDraw(pack, opts).next();
+
+    assert.equal(round.options, undefined);
+    assert.equal(round.promptKind, "toTarget");
+    assert.equal(round.ignores, "unheard");
+    assert.ok(round.accepted.includes(round.prompt.text));
   });
 
-  it("reads every other duel's kinds as the web does", () => {
-    assert.deepEqual(phonePromptKinds("listening", "toTarget", "sentences"), [
-      "gap",
-    ]);
-    assert.deepEqual(phonePromptKinds("word-strike", "toBase", "words"), [
-      "toBase",
-    ]);
+  it("deals a heard sentence to type back with SENTENCES", () => {
+    const round = MINIGAME_RULES.listening
+      .startDraw(pack, { ...opts, text: "sentences" })
+      .next();
+
+    assert.equal(round.options, undefined);
+    assert.equal(round.promptKind, "gap");
+    assert.equal(round.ignores, "unheard");
   });
 });

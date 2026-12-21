@@ -67,9 +67,11 @@ export function ListeningChips({ pack }: { pack: LanguagePack }) {
         }),
         topic,
       ])}
-      // The phone's Listening still picks from four: its card's line says how it plays.
+      // The card's line says how it plays.
       steps={[
-        t("listening.pickDescription", { language: pack.meta.target.name }),
+        t("minigameInfo.listening.description", {
+          language: pack.meta.target.name,
+        }),
       ]}
       rules={[]}
     />
