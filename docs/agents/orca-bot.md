@@ -166,7 +166,7 @@ Matt reviews by watching the demo first, so it has to show the real flow working
    - When a step can no longer be shown with the pack the Demo flow names (a spelling module landed, so its rounds aren't heard only any more), show that step with a pack that still fits it and say which in the PR. Don't drop the step.
 5. Make an inline GIF (`ffmpeg -i <viewport>.mp4 -vf "fps=12,scale=640:-1:flags=neighbor" <viewport>.gif`; use `scale=360:-1` for phone) so the pixel art stays sharp.
 6. Publish to the `demos` branch: an orphan branch that holds only recordings, one folder per PR branch. Commit `<branch>/desktop.{mp4,gif}` (and `phone.*` if recorded) and the contact sheets there, then push. Never merge `demos` into anything.
-7. Put the GIF at the top of the PR body with `![desktop](https://github.com/matthewalton/word-duel/blob/demos/<branch>/desktop.gif?raw=true)`, and link the MP4 under it.
+7. Put the GIF at the top of the PR body with `![desktop](https://github.com/maltonapps/fluency-arcade/blob/demos/<branch>/desktop.gif?raw=true)`, and link the MP4 under it.
 8. Keep a copy in `~/word-duel-demos/<branch>/` as well.
 
 The demo runs as a **guest** by default. When the Demo flow needs an account, use **Demo Player**, the one account for testing and demoing signed-in flows end to end. Never sign in with a real account or type a password.
