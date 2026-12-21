@@ -230,6 +230,7 @@ for (const { speaks, heading } of [
 for (const { pack, voice, script } of [
   { pack: "ko-en", voice: "ko-KR", script: "hangul" },
   { pack: "ja-en", voice: "ja-JP", script: "japanese" },
+  { pack: "zh-en", voice: "zh-CN", script: "han" },
 ] as const) {
   guest.describe(`on the ${pack} pack`, () => {
     guest.use({ guestPack: pack, voiceLang: voice });
@@ -238,11 +239,10 @@ for (const { pack, voice, script } of [
       `${en.script[script].title}: BACK and SKIP don't move`,
       async ({ page, browser }) => {
         await page.goto("/read");
+        // Each lesson's first step (MEET, or TONES on Chinese, #1045) ends in PRACTISE.
         await expect(
-          page
-            .getByRole("group", { name: en.script.meetLabel })
-            .getByRole("button"),
-        ).toHaveCount(5);
+          page.getByRole("button", { name: en.script.practise, exact: true }),
+        ).toBeVisible();
         await expect(page.locator("[inert]")).toHaveCount(0);
 
         const all = ["x", "y", "width", "height"] as const;

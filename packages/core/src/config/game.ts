@@ -549,4 +549,6 @@ export const SCRIPT_LESSON = {
   /** How long a right pick shows before the next round, and a wrong one (long enough to hear the letter said). */
   rightBeatMs: 700,
   wrongBeatMs: 1_500,
+  /** How many of a lesson's characters (no chart) its end shows, the first learnt, as board zh-A-done (#1045). */
+  doneSample: 8,
 } as const;

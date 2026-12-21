@@ -5,6 +5,7 @@ import { listPacks, loadPack } from "@fluency-arcade/core/packs/index";
 import japanesePhrases from "@fluency-arcade/core/packs/ja-en/phrases.json";
 import kana from "@fluency-arcade/core/packs/ja-en/script.json";
 import hangul from "@fluency-arcade/core/packs/ko-en/script.json";
+import characters from "@fluency-arcade/core/packs/zh-en/script.json";
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { createTranslator } from "next-intl";
 
@@ -380,11 +381,16 @@ test.describe("Ticket office written, in Chinese", () => {
     page,
   }) => {
     await page.goto("/play?game=numbers");
+
+    const start = page.getByRole("button", { name: en.start });
+
+    // START clicked before the page hydrates starts nothing.
+    await expectHydrated(start);
     // Every random pick 0.1: a time.
     await page.evaluate(() => {
       Math.random = () => 0.1;
     });
-    await page.getByRole("button", { name: en.start }).click();
+    await start.click();
 
     const box = page.getByRole("textbox");
 
@@ -1305,7 +1311,9 @@ async function finishGroup(
 ) {
   const hear = t("script.sayLetter", { letter: "" });
 
-  await page.getByRole("button", { name: en.script.practise }).click();
+  await page
+    .getByRole("button", { name: en.script.practise, exact: true })
+    .click();
 
   for (let n = 1; n <= SCRIPT_LESSON.drillRounds; n++) {
     const round = page.getByRole("img", {
@@ -1412,7 +1420,7 @@ for (const { pack, voice, script, groups, letters } of [
         });
 
         await expectHydrated(
-          page.getByRole("button", { name: en.script.practise }),
+          page.getByRole("button", { name: en.script.practise, exact: true }),
         );
         const first = await box(title);
 
@@ -1433,6 +1441,107 @@ for (const { pack, voice, script, groups, letters } of [
     });
   });
 }
+
+/** Whether an element's content overflows its box, across or down. */
+const overflows = (at: Locator) =>
+  at.evaluate(
+    (el) =>
+      el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight,
+  );
+
+// Five characters, each with its pinyin and meaning, share a row on a 320px phone (#1045).
+test.describe("the script lesson on zh-en", () => {
+  test.beforeEach(async ({ context }) => {
+    await context.addCookies([
+      { name: PACK_COOKIE, value: "zh-en", domain: "localhost", path: "/" },
+    ]);
+    // A voice for another language only: the tones stay silent and the tone drill is skipped.
+    await context.addInitScript(fakeSpeech, "ko-KR");
+  });
+
+  test("FOUR TONES, every group of characters and each drill's meanings fit a 320px phone", async ({
+    page,
+  }) => {
+    // All 20 groups and their 160 drill rounds, each measured.
+    test.slow();
+    await page.clock.install();
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto("/read");
+
+    const tones = page
+      .getByRole("group", { name: en.script.tonesLabel })
+      .getByRole("button");
+
+    await expect(tones).toHaveCount(4);
+
+    for (const tile of await tones.all()) {
+      expect(await overflows(tile)).toBe(false);
+    }
+
+    expect(await scrollsSideways(page)).toBe(false);
+
+    await page
+      .getByRole("button", { name: en.script.practise, exact: true })
+      .click();
+
+    for (let group = 1; group <= 20; group++) {
+      const tiles = page
+        .getByRole("group", { name: en.script.meetLabel })
+        .getByRole("button");
+
+      await expect(tiles).toHaveCount(5);
+
+      const tops = await Promise.all(
+        (await tiles.all()).map(async (tile) => (await box(tile)).y),
+      );
+
+      expect(new Set(tops).size).toBe(1);
+
+      for (const tile of await tiles.all()) {
+        expect(await overflows(tile)).toBe(false);
+      }
+
+      expect(await scrollsSideways(page)).toBe(false);
+      await page
+        .getByRole("button", { name: en.script.practise, exact: true })
+        .click();
+
+      for (let n = 1; n <= SCRIPT_LESSON.drillRounds; n++) {
+        await expect(
+          page.getByRole("img", {
+            name: t("script.progress", { n, of: SCRIPT_LESSON.drillRounds }),
+          }),
+        ).toBeVisible();
+
+        const shown = await page
+          .getByRole("main")
+          .locator("[lang]")
+          .textContent();
+        const meanings = page
+          .getByRole("group", { name: en.script.meanings })
+          .getByRole("button");
+
+        for (const pick of await meanings.all()) {
+          expect(await overflows(pick)).toBe(false);
+        }
+
+        const options = await meanings.allTextContents();
+        const meaning = characters.find((c) => c.letter === shown)?.meaning;
+
+        // A choice button's text starts with its number key.
+        await page.keyboard.press(
+          String(options.findIndex((o) => o.slice(1) === meaning) + 1),
+        );
+        await page.clock.fastForward(SCRIPT_LESSON.wrongBeatMs);
+      }
+    }
+
+    await expect(
+      page.getByRole("heading", { name: en.script.han.done }),
+    ).toBeVisible();
+    expect(await scrollsSideways(page)).toBe(false);
+  });
+});
 
 /**
  * A Learn page's grammar point on Avalanche run's ready screen (#1031):
