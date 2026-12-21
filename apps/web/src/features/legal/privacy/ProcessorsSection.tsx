@@ -1,4 +1,5 @@
 const EXPO_PRIVACY = "https://expo.dev/privacy";
+const GOOGLE_PRIVACY = "https://policies.google.com/privacy";
 
 /** The services that see player data, and the transfers outside the UK. */
 export function ProcessorsSection() {
@@ -31,6 +32,17 @@ export function ProcessorsSection() {
           the request carries a random id for the install, the app&apos;s
           version and, after a launch that failed, its error, and Expo sees your
           IP address.
+        </li>
+        <li>
+          <strong>Google</strong> (<a href={GOOGLE_PRIVACY}>privacy policy</a>)
+          makes Google Sign-In, the library that shows the sign-in sheet when
+          you sign in with Google in the iPhone app. Google declares that it may
+          collect, linked to you and not for tracking, your name, email address
+          and phone number, a user id and a device id, your IP address (from
+          which Google may estimate your general location, to prevent fraud) and
+          data on how you use the sign-in, partly for Google&apos;s own
+          analytics. The game itself gets only what is listed under Google user
+          data.
         </li>
         <li>
           <strong>Neon</strong> hosts the database that holds everything listed

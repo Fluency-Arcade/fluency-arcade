@@ -5,13 +5,14 @@ import { Suspense } from "react";
 
 import { siteCopy } from "@/config/site";
 import {
+  learnGameAlternates,
   learnGameFor,
   learnGameParams,
   learnGamePath,
   ticketSamples,
 } from "@/features/learn/learnGamePage";
 import { LearnGameScreen } from "@/features/learn/LearnGameScreen";
-import { learnContent } from "@/features/learn/learnPage";
+import { learnContent, learnLang } from "@/features/learn/learnPage";
 import { LearnTickets } from "@/features/learn/LearnTickets";
 import { LearnWords } from "@/features/learn/LearnWords";
 import { learnGameMetadata } from "@/lib/seo";
@@ -39,13 +40,16 @@ export async function generateMetadata({
   params,
 }: PageProps<"/learn/[language]/[game]">): Promise<Metadata> {
   const { pack, game } = await pageFor(params);
-  const { name } = pack.meta.target;
+  const { meta } = pack;
 
   return learnGameMetadata(
-    await siteCopy(),
-    name,
+    await siteCopy(learnLang(meta)),
+    meta.target.name,
     game,
-    learnGamePath(name, game),
+    {
+      path: learnGamePath(meta, game),
+      languages: await learnGameAlternates(meta, game),
+    },
   );
 }
 
@@ -67,6 +71,7 @@ export default function LearnGamePage({
 async function LearnGame({ params }: { params: Params }) {
   const { pack, game } = await pageFor(params);
   const id = pack.meta.id;
+  const lang = learnLang(pack.meta);
 
   return (
     <LearnGameScreen
@@ -75,9 +80,12 @@ async function LearnGame({ params }: { params: Params }) {
       game={game}
       sample={
         game === "numbers" ? (
-          <LearnTickets samples={ticketSamples(pack)} />
+          <LearnTickets lang={lang} samples={ticketSamples(pack)} />
         ) : (
-          <LearnWords difficulties={learnContent(pack).difficulties} />
+          <LearnWords
+            lang={lang}
+            difficulties={learnContent(pack).difficulties}
+          />
         )
       }
     />

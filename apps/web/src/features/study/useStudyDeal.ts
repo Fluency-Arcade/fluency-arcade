@@ -1,3 +1,4 @@
+import type { StudyChoice } from "@fluency-arcade/core/features/study/studyBoard";
 import { drillPractice } from "@fluency-arcade/core/features/study/studyExercises";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
@@ -7,7 +8,6 @@ import { useSoloSettings } from "../arcade/soloSettings";
 import { newDuelId } from "../duel/history";
 import { practiceHref, startPractice } from "./practiceLink";
 import { dealOrOffline, type LinkedSet, type StudyRun } from "./studyDealing";
-import type { StudyChoice } from "./useStudyBoard";
 
 /**
  * START (#1090): deals the choice, then opens a flashcard session (`run`),

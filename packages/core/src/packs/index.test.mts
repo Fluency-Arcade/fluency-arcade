@@ -75,12 +75,12 @@ describe("a course from the shared English course and a layer (#402)", () => {
   it("loads English for Korean speakers exactly as its hand-written pack had it", async () => {
     const { words, gaps, grammar, phrases } = await loadPack("en-ko");
 
-    assert.equal(words.length, 624);
-    assert.equal(gaps.length, 119);
+    assert.equal(words.length, 1167);
+    assert.equal(gaps.length, 254);
     // The hand-written pack's words, gaps, grammar and phrases before the move; a content change updates it.
     assert.equal(
       digest({ words, gaps, grammar, phrases }),
-      "e26b5d2a895b56c0363c08e59feaef76abaebae33adb7750570dd2ab8ad558a2",
+      "d70b30317f9c82de5228e53c25360252ff5ba42594e9114a0d58f44bbf948529",
     );
     assert.deepEqual(findItem(await loadPack("en-ko"), "time.시간-때"), {
       id: "time.시간-때",
@@ -145,6 +145,10 @@ describe("coursesFor", () => {
     assert.deepEqual(
       coursesFor("ko").map((p) => p.id),
       ["en-ko"],
+    );
+    assert.deepEqual(
+      coursesFor("es").map((p) => p.id),
+      ["en-es"],
     );
   });
 });

@@ -10,6 +10,7 @@ import { describe, it } from "node:test";
 import { HISTORY_LIMITS } from "../../config/game.ts";
 import {
   directionOpen,
+  dueHandOff,
   openingWay,
   sessionSize,
   sizeMax,
@@ -116,5 +117,22 @@ describe("openingWay", () => {
 
   it("keeps the remembered way when nothing is due", () => {
     assert.equal(openingWay("toBase", { toTarget: 0, toBase: 0 }), "toBase");
+  });
+});
+
+describe("dueHandOff", () => {
+  it("hands study mode the one direction PRACTISE N DUE counted, with BOTH off", () => {
+    assert.deepEqual(dueHandOff("toBase"), {
+      direction: "toBase",
+      both: "one",
+    });
+    assert.deepEqual(dueHandOff("toTarget"), {
+      direction: "toTarget",
+      both: "one",
+    });
+  });
+
+  it("leaves DIRECTION as it was for a pick that isn't one direction", () => {
+    assert.equal(dueHandOff("gap"), null);
   });
 });

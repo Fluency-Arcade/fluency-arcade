@@ -1,7 +1,12 @@
 import { SCRIPT_LESSON } from "@fluency-arcade/core/config/game";
+import { toneSyllables } from "@fluency-arcade/core/features/script/tones";
 import { en } from "@fluency-arcade/core/i18n/en";
 import kana from "@fluency-arcade/core/packs/ja-en/script.json";
 import letters from "@fluency-arcade/core/packs/ko-en/script.json";
+import type { ScriptTones, WordItem } from "@fluency-arcade/core/packs/types";
+import characters from "@fluency-arcade/core/packs/zh-en/script.json";
+import tones from "@fluency-arcade/core/packs/zh-en/tones.json";
+import words from "@fluency-arcade/core/packs/zh-en/words.json";
 import { expect, type Page } from "@playwright/test";
 
 import { test } from "./fixtures/guest";
@@ -12,7 +17,8 @@ import { t } from "./fixtures/text";
 /**
  * The script lesson at `/read` (#995), on the Korean pack: MEET's tiles
  * said in the pack's voice, the drill, and the next group; and hiragana on
- * the Japanese pack (#1044). The level check test opens it from NOT YET.
+ * the Japanese pack (#1044); and the tones, then the characters, on the
+ * Chinese pack (#1045). The level check test opens it from NOT YET.
  */
 test.use({ guestPack: "ko-en", voiceLang: "ko-KR" });
 
@@ -27,7 +33,7 @@ const round = (page: Page, n: number) =>
 type Letter = (typeof letters)[number];
 
 /** The drilled letter, read from its button's name. */
-async function drilled(page: Page, chart: readonly Letter[]) {
+async function drilled<L extends Letter>(page: Page, chart: readonly L[]) {
   const hear = t("script.sayLetter", { letter: "" });
   const name = await page
     .getByRole("button", { name: new RegExp(`${hear}$`) })
@@ -90,7 +96,9 @@ test("LEARN HANGUL: MEET says each letter, the drill marks a wrong pick and says
   await expect(eo).toHaveAttribute("aria-pressed", "true");
   await expect.poll(() => lastSaid(page)).toBe("어");
 
-  await page.getByRole("button", { name: en.script.practise }).click();
+  await page
+    .getByRole("button", { name: en.script.practise, exact: true })
+    .click();
 
   for (let n = 1; n <= SCRIPT_LESSON.drillRounds; n++) {
     await answer(page, n, n !== 2);
@@ -116,12 +124,14 @@ test("LEARN HANGUL by keyboard alone: Enter on PRACTISE, keys 1 to 4, through HA
   page,
 }) => {
   await page.goto("/read");
-  await expectHydrated(page.getByRole("button", { name: en.script.practise }));
+  await expectHydrated(
+    page.getByRole("button", { name: en.script.practise, exact: true }),
+  );
 
   for (let group = 1; group <= 8; group++) {
     // Focus is on PRACTISE each time MEET opens, the last drill's answers gone.
     await expect(
-      page.getByRole("button", { name: en.script.practise }),
+      page.getByRole("button", { name: en.script.practise, exact: true }),
     ).toBeFocused();
     await page.keyboard.press("Enter");
 
@@ -180,7 +190,9 @@ test.describe("on the Japanese pack", () => {
     await u.click();
     await expect.poll(() => lastSaid(page)).toBe("う");
 
-    await page.getByRole("button", { name: en.script.practise }).click();
+    await page
+      .getByRole("button", { name: en.script.practise, exact: true })
+      .click();
 
     for (let n = 1; n <= SCRIPT_LESSON.drillRounds; n++) {
       await answer(page, n, n !== 2, kana);
@@ -201,6 +213,216 @@ test.describe("on the Japanese pack", () => {
         name: t("script.letter", { letter: "か", sound: "ka" }),
       }),
     ).toBeVisible();
+  });
+});
+
+test.describe("on the Chinese pack", () => {
+  test.use({ guestPack: "zh-en", voiceLang: "zh-CN" });
+
+  const syllables = toneSyllables(words as WordItem[], tones as ScriptTones);
+  const tonePicks = (page: Page) =>
+    page.getByRole("group", { name: en.script.tonesLabel });
+
+  test("LEARN CHINESE: FOUR TONES said on tap, the tone drill, then group 1's characters drilled by meaning", async ({
+    page,
+  }) => {
+    await page.goto("/read");
+    await expect(
+      page.getByRole("heading", { name: en.script.han.title }),
+    ).toBeVisible();
+    await expect(
+      page.getByText(en.script.tones, { exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: t("script.tonesHeading", { n: 4 }) }),
+    ).toBeVisible();
+    // Characters aren't a closed set: no chart strip.
+    await expect(page.getByRole("main").getByRole("list")).toHaveCount(0);
+
+    const ma = page.getByRole("button", {
+      name: t("script.toneLabel", {
+        n: 3,
+        syllable: "mǎ",
+        example: "马",
+        meaning: "horse",
+      }),
+    });
+
+    await expectHydrated(ma);
+    await ma.click();
+    await expect(ma).toHaveAttribute("aria-pressed", "true");
+    await expect.poll(() => lastSaid(page)).toBe("马");
+
+    await page
+      .getByRole("button", { name: en.script.practise, exact: true })
+      .click();
+
+    let before = "马";
+
+    for (let n = 1; n <= SCRIPT_LESSON.drillRounds; n++) {
+      await expect(round(page, n)).toBeVisible();
+      // Each round plays its syllable as it opens, none twice in a drill.
+      await expect.poll(() => lastSaid(page)).not.toBe(before);
+
+      const said = await lastSaid(page);
+      const tone = syllables.find((x) => x.say === said)?.tone ?? 0;
+
+      if (n === 2) {
+        await tonePicks(page)
+          .getByRole("button", {
+            name: t("script.tonePick", { n: (tone % 4) + 1 }),
+          })
+          .click();
+      } else {
+        await page.keyboard.press(String(tone));
+      }
+
+      before = said;
+      await page.clock.fastForward(SCRIPT_LESSON.wrongBeatMs);
+    }
+
+    await expect(
+      page.getByRole("heading", { name: t("script.han.meet", { n: 5 }) }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("button", {
+        name: t("script.character", {
+          letter: "子",
+          sound: "zǐ",
+          meaning: "child",
+        }),
+      }),
+    ).toBeVisible();
+
+    await page
+      .getByRole("button", { name: en.script.practise, exact: true })
+      .click();
+
+    const letter = await drilled(page, characters);
+    const meanings = page.getByRole("group", { name: en.script.meanings });
+    const pinyin = page.getByText(letter.sound, { exact: true });
+
+    await expect(pinyin).toBeHidden();
+    await meanings
+      .getByRole("button")
+      .filter({ hasNotText: letter.meaning })
+      .first()
+      .click();
+    await expect(pinyin).toBeVisible();
+    await expect.poll(() => lastSaid(page)).toBe(letter.say);
+  });
+
+  test("PRACTISE pressed before the voices are known waits for them, then opens the tone drill", async ({
+    context,
+    page,
+  }) => {
+    // Chrome's way: no voices at first, then they arrive with `voiceschanged`.
+    await context.addInitScript(() => {
+      const synth = window.speechSynthesis;
+      const voices = synth.getVoices.bind(synth);
+      let arrived = false;
+
+      synth.getVoices = () => (arrived ? voices() : []);
+      Object.assign(window, {
+        e2eVoicesArrive: () => {
+          arrived = true;
+          synth.dispatchEvent(new Event("voiceschanged"));
+        },
+      });
+    });
+    await page.goto("/read");
+
+    const practise = page.getByRole("button", {
+      name: en.script.practise,
+      exact: true,
+    });
+
+    // Seen hydrated at once, well inside the second the voices are waited for.
+    await expectHydrated(practise, [50]);
+    // Time stops, so the voices aren't given up for none while PRACTISE waits.
+    await page.clock.pauseAt(await page.evaluate(() => Date.now() + 200));
+    await practise.click();
+    await expect(
+      page.getByRole("heading", { name: t("script.tonesHeading", { n: 4 }) }),
+    ).toBeVisible();
+    await page.evaluate(() => {
+      (window as unknown as { e2eVoicesArrive: () => void }).e2eVoicesArrive();
+    });
+    await expect(round(page, 1)).toBeVisible();
+    // The first round plays its syllable once the voice is known.
+    await expect
+      .poll(async () => {
+        const said = await lastSaid(page);
+
+        return syllables.some((x) => x.say === said);
+      })
+      .toBe(true);
+  });
+
+  test.describe("with no Chinese voice", () => {
+    test.use({ voiceLang: "ko-KR" });
+
+    test("PRACTISE on TONES goes straight to group 1's characters", async ({
+      page,
+    }) => {
+      await page.goto("/read");
+
+      const practise = page.getByRole("button", {
+        name: en.script.practise,
+        exact: true,
+      });
+
+      await expectHydrated(practise);
+      await practise.click();
+      await expect(
+        page.getByRole("heading", { name: t("script.han.meet", { n: 5 }) }),
+      ).toBeVisible();
+    });
+
+    test("a double-click on AGAIN at CHINESE DONE opens TONES, not past them", async ({
+      page,
+    }) => {
+      // All 20 groups and their 160 drill rounds to reach CHINESE DONE.
+      test.slow();
+      await page.goto("/read");
+
+      const practise = page.getByRole("button", {
+        name: en.script.practise,
+        exact: true,
+      });
+
+      await expectHydrated(practise);
+      await practise.click();
+
+      for (let group = 1; group <= 20; group++) {
+        await practise.click();
+
+        for (let n = 1; n <= SCRIPT_LESSON.drillRounds; n++) {
+          await expect(round(page, n)).toBeVisible();
+
+          // With no voice the drilled character is the only one marked with its language.
+          const shown = await page
+            .getByRole("main")
+            .locator("[lang]")
+            .textContent();
+          const meaning = characters.find((c) => c.letter === shown)?.meaning;
+
+          await page
+            .getByRole("group", { name: en.script.meanings })
+            .getByRole("button", { name: meaning, exact: true })
+            .click();
+          await page.clock.fastForward(SCRIPT_LESSON.wrongBeatMs);
+        }
+      }
+
+      await expect(
+        page.getByRole("heading", { name: en.script.han.done }),
+      ).toBeVisible();
+      await page.getByRole("button", { name: en.script.again }).dblclick();
+      await expect(
+        page.getByRole("heading", { name: t("script.tonesHeading", { n: 4 }) }),
+      ).toBeVisible();
+    });
   });
 });
 

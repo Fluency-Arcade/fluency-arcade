@@ -9,6 +9,12 @@ import "server-only";
  * cast, not parsed: `pnpm check:packs` validates it, as for the registry.
  */
 const NOTES: Partial<Record<string, () => Promise<WordNote[]>>> = {
+  "en-es": async () =>
+    (
+      await import("@fluency-arcade/core/packs/en-es/notes.json", {
+        with: { type: "json" },
+      })
+    ).default,
   "en-ko": async () =>
     (
       await import("@fluency-arcade/core/packs/en-ko/notes.json", {

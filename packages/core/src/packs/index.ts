@@ -1,10 +1,10 @@
 import type { SpellNumber } from "../game/minigames/numbers/spelling.ts";
-import { joinContent, joinScenes, joinShell } from "./course.ts";
-import enMatching from "./en/matching.json" with { type: "json" };
-import enMeta from "./en/meta.json" with { type: "json" };
-import { spellNumber as spellEnglish } from "./en/numberWords.ts";
+import enEsFeedback from "./en-es/feedback.json" with { type: "json" };
+import enEsMatching from "./en-es/matching.json" with { type: "json" };
+import enEsMeta from "./en-es/meta.json" with { type: "json" };
 import enKoFeedback from "./en-ko/feedback.json" with { type: "json" };
 import enKoMeta from "./en-ko/meta.json" with { type: "json" };
+import { englishCourse } from "./englishCourse.ts";
 import esEnFeedback from "./es-en/feedback.json" with { type: "json" };
 import esEnMatching from "./es-en/matching.json" with { type: "json" };
 import esEnMeta from "./es-en/meta.json" with { type: "json" };
@@ -26,7 +26,6 @@ import plEnMatching from "./pl-en/matching.json" with { type: "json" };
 import plEnMeta from "./pl-en/meta.json" with { type: "json" };
 import { spellNumber as spellPolish } from "./pl-en/numberWords.ts";
 import type {
-  Course,
   GapPrompt,
   Item,
   LanguagePack,
@@ -38,6 +37,7 @@ import type {
   PhraseItem,
   Scene,
   ScriptLetter,
+  ScriptTones,
   WordItem,
 } from "./types.ts";
 import zhEnFeedback from "./zh-en/feedback.json" with { type: "json" };
@@ -58,7 +58,7 @@ import { spellNumber as spellChinese } from "./zh-en/numberWords.ts";
  * words, gaps, grammar points and phrases (the bulk: `<id>/content.ts`, a separate chunk fetched only
  * for a pack in use; one plain `import()`, which every bundler takes).
  */
-type PackEntry = {
+export type PackEntry = {
   shell: PackShell;
   loadContent: () => Promise<PackContent>;
   /** Story mode's scenes (`<id>/scenes.json`, #594); a pack without any has none. */
@@ -67,6 +67,8 @@ type PackEntry = {
   loadMadeUp?: () => Promise<string[]>;
   /** The script lesson's letters (`<id>/script.json`, #995); a pack without them has no script lesson. */
   loadScriptLetters?: () => Promise<ScriptLetter[]>;
+  /** The tones its script lesson teaches first (`<id>/tones.json`, #1045); a lesson without them starts on its letters. */
+  loadScriptTones?: () => Promise<ScriptTones>;
   /** Numbers' spelling module (`<id>/numberWords.ts`, #878): a pack with one writes its number prompts out in words. */
   spellNumber?: SpellNumber;
 };
@@ -140,30 +142,26 @@ const PACKS: Record<string, PackEntry> = {
     loadContent: async () => (await import("./zh-en/content.ts")).content,
     loadScenes: async () => (await import("./zh-en/story.ts")).story.scenes,
     loadMadeUp: async () => (await import("./zh-en/madeUp.ts")).madeUp,
+    loadScriptLetters: async () =>
+      (await import("./zh-en/script.ts")).scriptLetters,
+    loadScriptTones: async () =>
+      (await import("./zh-en/script.ts")).scriptTones,
     spellNumber: spellChinese,
   },
-  "en-ko": {
-    shell: joinShell(
-      {
-        meta: enMeta as Course["meta"],
-        matching: enMatching as MatchingSettings,
-      },
-      { meta: enKoMeta as Layer["meta"], feedback: enKoFeedback },
-    ),
-    // The registry joins the course with the layer (ADR 0036): the layer's
-    // modules hold only its side.
-    loadContent: async () =>
-      joinContent(
-        (await import("./en/course.ts")).course,
-        (await import("./en-ko/content.ts")).layer,
-      ),
-    loadScenes: async () =>
-      joinScenes(
-        (await import("./en/story.ts")).courseScenes,
-        (await import("./en-ko/story.ts")).layerScenes,
-      ),
-    spellNumber: spellEnglish,
-  },
+  "en-ko": englishCourse(
+    { meta: enKoMeta as Layer["meta"], feedback: enKoFeedback },
+    () => import("./en-ko/content.ts"),
+    () => import("./en-ko/story.ts"),
+  ),
+  "en-es": englishCourse(
+    {
+      meta: enEsMeta as Layer["meta"],
+      feedback: enEsFeedback,
+      matching: enEsMatching as MatchingSettings,
+    },
+    () => import("./en-es/content.ts"),
+    () => import("./en-es/story.ts"),
+  ),
 };
 
 /** Every course a player can choose, whatever language they speak. */
@@ -210,6 +208,13 @@ export const hasScriptLesson = (id: string): boolean =>
 /** The pack's script lesson letters in chart order; none for a pack without a lesson. Throws for an unknown id. */
 export async function loadScriptLetters(id: string): Promise<ScriptLetter[]> {
   return (await packEntry(id).loadScriptLetters?.()) ?? [];
+}
+
+const NO_TONES: ScriptTones = { tones: [], drill: [] };
+
+/** The tones the pack's script lesson teaches before its letters, tone 1 first, and the letters their drill plays; none for most packs. Throws for an unknown id. */
+export async function loadScriptTones(id: string): Promise<ScriptTones> {
+  return (await packEntry(id).loadScriptTones?.()) ?? NO_TONES;
 }
 
 /** The pack's number spelling, or nothing for a pack whose number prompts are heard only (#878). Throws for an unknown id. */

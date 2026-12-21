@@ -1,0 +1,250 @@
+{
+  "phrase.excuse-me": [
+    "Disculpe.",
+    "Perdón.",
+    "Con permiso."
+  ],
+  "phrase.thank-you-very-much": [
+    "Muchas gracias.",
+    "Muchísimas gracias."
+  ],
+  "phrase.youre-welcome": [
+    "De nada.",
+    "No hay de qué."
+  ],
+  "phrase.im-sorry": [
+    "Lo siento.",
+    "Perdón."
+  ],
+  "phrase.nice-to-meet-you": [
+    "Encantado de conocerte.",
+    "Mucho gusto.",
+    "Encantada de conocerte."
+  ],
+  "phrase.how-are-you": [
+    "¿Cómo estás?",
+    "¿Cómo está usted?",
+    "¿Qué tal?"
+  ],
+  "phrase.im-fine-thanks": [
+    "Estoy bien, gracias.",
+    "Bien, gracias."
+  ],
+  "phrase.whats-your-name": [
+    "¿Cómo te llamas?",
+    "¿Cuál es tu nombre?",
+    "¿Cómo se llama usted?"
+  ],
+  "phrase.my-name-is": [
+    "Me llamo Anna.",
+    "Mi nombre es Anna."
+  ],
+  "phrase.where-is-bathroom": [
+    "¿Dónde está el baño?",
+    "¿Dónde queda el baño?"
+  ],
+  "phrase.how-much-is-this": [
+    "¿Cuánto cuesta esto?",
+    "¿Cuánto es esto?",
+    "¿Cuánto vale esto?"
+  ],
+  "phrase.could-i-have-the-bill": [
+    "¿Me trae la cuenta, por favor?",
+    "La cuenta, por favor.",
+    "¿Me puede traer la cuenta, por favor?"
+  ],
+  "phrase.i-dont-understand": [
+    "No entiendo.",
+    "No comprendo."
+  ],
+  "phrase.say-that-again": [
+    "¿Puede repetir eso?",
+    "¿Podría repetirlo, por favor?",
+    "¿Puedes repetirlo?"
+  ],
+  "phrase.speak-more-slowly": [
+    "¿Puede hablar más despacio?",
+    "¿Podría hablar más despacio, por favor?",
+    "¿Puedes hablar más despacio?"
+  ],
+  "phrase.do-you-speak-english": [
+    "¿Habla inglés?",
+    "¿Hablas inglés?"
+  ],
+  "phrase.im-lost": [
+    "Estoy perdido.",
+    "Estoy perdida.",
+    "Me he perdido.",
+    "Me perdí."
+  ],
+  "phrase.can-you-help-me": [
+    "¿Puede ayudarme?",
+    "¿Me puede ayudar?",
+    "¿Puedes ayudarme?",
+    "¿Me ayudas?"
+  ],
+  "phrase.id-like-a-coffee": [
+    "Quisiera un café, por favor.",
+    "Me gustaría un café, por favor.",
+    "Un café, por favor."
+  ],
+  "phrase.book-a-table": [
+    "Quisiera reservar una mesa.",
+    "Me gustaría reservar una mesa.",
+    "Quiero reservar una mesa."
+  ],
+  "phrase.is-this-seat-taken": [
+    "¿Está ocupado este asiento?",
+    "¿Está ocupada esta silla?"
+  ],
+  "phrase.where-is-the-station": [
+    "¿Dónde está la estación?",
+    "¿Dónde queda la estación?"
+  ],
+  "phrase.what-time-is-it": [
+    "¿Qué hora es?"
+  ],
+  "phrase.see-you-tomorrow": [
+    "Hasta mañana.",
+    "Nos vemos mañana."
+  ],
+  "phrase.have-a-nice-day": [
+    "Que tenga un buen día.",
+    "Que tengas un buen día.",
+    "Buen día."
+  ],
+  "phrase.good-night": [
+    "Buenas noches."
+  ],
+  "phrase.good-morning": [
+    "Buenos días."
+  ],
+  "phrase.happy-birthday": [
+    "¡Feliz cumpleaños!"
+  ],
+  "phrase.congratulations": [
+    "¡Felicidades!",
+    "¡Enhorabuena!",
+    "¡Felicitaciones!"
+  ],
+  "phrase.good-luck": [
+    "¡Buena suerte!",
+    "¡Suerte!"
+  ],
+  "phrase.cheers": [
+    "¡Salud!",
+    "¡Brindemos!"
+  ],
+  "phrase.take-care": [
+    "Cuídate.",
+    "Cuídese."
+  ],
+  "phrase.im-hungry": [
+    "Tengo hambre."
+  ],
+  "phrase.im-tired": [
+    "Estoy cansado.",
+    "Estoy cansada."
+  ],
+  "phrase.i-dont-know": [
+    "No lo sé.",
+    "No sé."
+  ],
+  "phrase.i-agree": [
+    "Estoy de acuerdo."
+  ],
+  "phrase.good-idea": [
+    "Es una buena idea.",
+    "Buena idea."
+  ],
+  "phrase.just-a-moment": [
+    "Un momento, por favor.",
+    "Un momentito, por favor."
+  ],
+  "phrase.wait-for-me": [
+    "Espérame.",
+    "Espéreme."
+  ],
+  "phrase.please-come-in": [
+    "Pase, por favor.",
+    "Pasa, por favor.",
+    "Adelante, por favor."
+  ],
+  "phrase.please-sit-down": [
+    "Siéntese, por favor.",
+    "Siéntate, por favor."
+  ],
+  "phrase.pay-by-card": [
+    "¿Puedo pagar con tarjeta?"
+  ],
+  "phrase.table-for-two": [
+    "¿Tienen una mesa para dos?",
+    "¿Tiene una mesa para dos?"
+  ],
+  "phrase.where-buy-ticket": [
+    "¿Dónde puedo comprar un billete?",
+    "¿Dónde puedo comprar un boleto?",
+    "¿Dónde se compran los billetes?"
+  ],
+  "phrase.how-get-to-airport": [
+    "¿Cómo llego al aeropuerto?",
+    "¿Cómo se va al aeropuerto?"
+  ],
+  "phrase.i-have-a-reservation": [
+    "Tengo una reserva.",
+    "Tengo una reservación."
+  ],
+  "phrase.very-cold-today": [
+    "Hoy hace mucho frío."
+  ],
+  "phrase.learning-english": [
+    "Estoy aprendiendo inglés."
+  ],
+  "phrase.too-expensive": [
+    "Es demasiado caro.",
+    "Es muy caro."
+  ],
+  "phrase.try-it-on": [
+    "¿Puedo probármelo?",
+    "¿Me lo puedo probar?",
+    "¿Puedo probármela?"
+  ],
+  "phrase.just-looking": [
+    "Solo estoy mirando, gracias.",
+    "Solo estoy viendo, gracias."
+  ],
+  "phrase.keep-the-change": [
+    "Quédese con el cambio.",
+    "Quédate con el cambio.",
+    "Quédese con la vuelta."
+  ],
+  "phrase.pharmacy-near-here": [
+    "¿Hay una farmacia cerca de aquí?",
+    "¿Hay alguna farmacia por aquí cerca?"
+  ],
+  "phrase.i-need-a-doctor": [
+    "Necesito un médico.",
+    "Necesito un doctor."
+  ],
+  "phrase.call-the-police": [
+    "¡Llame a la policía!",
+    "¡Llama a la policía!"
+  ],
+  "phrase.watch-out": [
+    "¡Cuidado!",
+    "¡Ojo!"
+  ],
+  "phrase.lets-go": [
+    "Vamos.",
+    "Vámonos."
+  ],
+  "phrase.no-problem": [
+    "No hay problema.",
+    "Sin problema."
+  ],
+  "phrase.never-mind": [
+    "No importa.",
+    "Olvídalo.",
+    "No te preocupes."
+  ]
+}

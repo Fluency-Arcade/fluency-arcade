@@ -140,17 +140,24 @@ Pack content and other JavaScript-only changes reach installed apps through Expo
 
 Once, already done: the Expo account and project, `npx eas-cli login`, `npx eas-cli update:configure` and `npx eas-cli channel:create production`, all from `apps/mobile`.
 
-After a content PR merges, from an up-to-date `main`, in `apps/mobile`:
+Updates publish themselves: every merge to `main` runs the **Mobile app update** workflow (`.github/workflows/mobile-update.yml`), which runs `eas update --channel production --environment production` from `apps/mobile` with the commit subject as its message, so phones match the site with no step from Matt. It runs on every merge, not only content ones; the `appVersion` policy keeps each update to builds of the same `version`. A failed run shows as a failed run on `main` and is not retried; the next merge publishes again. A newer merge cancels a run still publishing, so the newest commit's update is always the latest.
+
+The workflow signs in to Expo with the `EXPO_TOKEN` repository secret. To make it again (a new token, or after revoking one): create an access token at expo.dev under **Account settings → Access tokens**, then `gh secret set EXPO_TOKEN` from the repo and paste it.
+
+To roll back, list the updates and republish an earlier one, from `apps/mobile`:
 
 ```sh
-npx eas-cli update --channel production --environment production --message "<PR title>"
+npx eas-cli update:list --branch production
+npx eas-cli update:republish --group <group id> --message "Roll back to <commit subject>"
 ```
+
+Phones download the republished update on their next launch and run it from the launch after. The next merge publishes over it, so revert the bad change on `main` too.
 
 The update's bundle reads its `EXPO_PUBLIC_` values (the API URL, the Google client ids and the Sentry DSN) from the Expo project's `production` environment, not from `.env.production`: with `--environment`, `eas update` ignores the `.env` files. That environment holds a copy of `.env.production`; after changing that file, copy it again with `npx eas-cli env:push production --path .env.production --force`, and check it with `npx eas-cli env:list production`. `env:push` only adds and overwrites: a key removed from `.env.production` also needs `npx eas-cli env:delete production --variable-name <NAME>`.
 
 A Release build only gets updates when its native project was made from the current `app.json`: `expo run` makes `apps/mobile/ios` and `apps/mobile/android` only when they are missing, and a folder made before updates were on keeps them off with no warning. So after any change to `app.json`, run `npx expo prebuild --clean` from `apps/mobile` before the next Release build, then check `Expo.plist` and `AndroidManifest.xml` as **Make the native projects** says.
 
-A native change needs a new store build instead of an update: a new native library, a config plugin, or a native setting in `app.json` (icons, permissions, the splash screen). Each of those bumps `version` in `app.json` (see **Version numbers**), which also cuts updates off from builds with the old version: publish their updates from the commit that has their `version`.
+A native change needs a new store build instead of an update: a new native library, a config plugin, or a native setting in `app.json` (icons, permissions, the splash screen). Each of those bumps `version` in `app.json` (see **Version numbers**), which also cuts updates off from builds with the old version: from that merge on, the published updates reach only builds of the new `version`.
 
 ## When the app changes
 

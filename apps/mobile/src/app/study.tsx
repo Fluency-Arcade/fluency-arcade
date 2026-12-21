@@ -4,6 +4,7 @@ import {
   type MissedFrom,
   missedOfParams,
 } from "@fluency-arcade/core/features/study/missedLink";
+import { studyDeckOf } from "@fluency-arcade/core/features/study/studyExercises";
 import { missedStudyIds } from "@fluency-arcade/core/features/study/studySets";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import { Redirect, useLocalSearchParams } from "expo-router";
@@ -13,8 +14,8 @@ import { useTranslations } from "use-intl";
 import { Screen } from "@/components/Screen";
 import { useSettings } from "@/features/settings/SettingsProvider";
 import { useScenes } from "@/features/story/storyQueries";
-import type { LinkedSet } from "@/features/study/Decks";
 import { Study } from "@/features/study/Study";
+import type { LinkedSet } from "@/features/study/useStudyBoard";
 import { minigameName } from "@/game/minigames/minigameName";
 
 /** The links study mode reads: a scene's STUDY step, STUDY MISSED's items and game, or the Wordbook's PRACTISE N DUE. */
@@ -25,8 +26,8 @@ type Params = Partial<
 /**
  * Study mode (#780), with a linked deck when a link opened it on one: a
  * game over's STUDY MISSED (`?missed=&from=`, #966) or a story mode
- * scene's STUDY step (`?scene=`). From the Wordbook's PRACTISE N DUE
- * (`?deck=due`, as the web's), DUE's exercise list opens at once.
+ * scene's STUDY step (`?scene=`), DECK opening on it (#1094). From the
+ * Wordbook's PRACTISE N DUE (`?deck=due`, as the web's), DECK opens on DUE.
  */
 export default function StudyPage() {
   const params = useLocalSearchParams<Params>();
@@ -61,7 +62,7 @@ function StudyFor({ packId, params }: { packId: string; params: Params }) {
           set: "missed",
           itemIds: missedIds,
           name: t("study.missedIn", { game: gameName(t, missed.from) }),
-          words: missedIds.length,
+          deck: studyDeckOf(pack, missedIds),
         }
       : null
     : scene
@@ -69,11 +70,18 @@ function StudyFor({ packId, params }: { packId: string; params: Params }) {
           set: "scene",
           id: scene.id,
           name: scene.name,
-          words: sceneWordIds(scene).length,
+          deck: studyDeckOf(pack, sceneWordIds(scene)),
         }
       : null;
 
-  return <Study pack={pack} linked={linked} dueOpen={params.deck === "due"} />;
+  // `?deck=due`, from the Wordbook's PRACTISE N DUE: DECK opens on DUE.
+  return (
+    <Study
+      pack={pack}
+      linked={linked}
+      opening={linked ? linked.set : params.deck === "due" ? "due" : null}
+    />
+  );
 }
 
 /** The game a MISSED deck came from, by the name the app gives it. */

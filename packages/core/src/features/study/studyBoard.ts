@@ -1,0 +1,243 @@
+/**
+ * The study screen's options board as both apps show it (#1090, #1094):
+ * the deck each row's choices deal, what every row can take now, and the
+ * value one ◂ ▸ step picks. The apps keep the choices (remembered or not)
+ * and draw the rows.
+ */
+import { DIFFICULTIES, STUDY } from "../../config/game.ts";
+import type { Difficulty, Direction } from "../../game/types.ts";
+import {
+  exerciseOpen,
+  exerciseWords,
+  playedExercise,
+  STUDY_EXERCISES,
+  type StudyDeck,
+  type StudyExercise,
+} from "./studyExercises.ts";
+import {
+  directionOpen,
+  openingWay,
+  sessionSize,
+  sizeMax,
+  sizeMin,
+  stepValue,
+  STUDY_DIRECTIONS,
+  type StudyDirection,
+} from "./studyOptions.ts";
+import { SHELF_SETS, type StudySet } from "./studySets.ts";
+import type { StudyShelf } from "./studyShelf.ts";
+
+/** The options board's rows, top to bottom (round 72 option A). */
+export const BOARD_ROWS = [
+  "deck",
+  "level",
+  "direction",
+  "size",
+  "type",
+] as const;
+export type BoardRow = (typeof BOARD_ROWS)[number];
+
+/** The deck a link opened the screen on: a story mode scene's, or a game over's missed words (LAST GAME's, over the shelf's). */
+type BoardLink = { set: "scene" | "missed"; deck: StudyDeck };
+
+/** What START plays: the deck, its direction, the exercise and how many cards. */
+export type StudyChoice = {
+  set: StudySet;
+  direction: StudyDirection;
+  type: StudyExercise;
+  size: number;
+};
+
+/** DECK's values, in order: a story mode scene's when the screen was opened from one, then LAST GAME and the shelf's own. */
+export const boardSets = (link: StudySet | null): StudySet[] => [
+  ...(link === "scene" ? (["scene"] as const) : []),
+  "missed",
+  ...SHELF_SETS,
+];
+
+/** The deck DECK opens on: the one a link asks for, else DUE when anything is due either way, else NEW WORDS. */
+export const openingSet = (
+  asked: StudySet | null,
+  shelf: StudyShelf | null,
+): StudySet =>
+  asked ?? (shelf && shelf.dueDecks.both.words === 0 ? "new" : "due");
+
+/** LAST GAME before the account's first game: nothing to deal. */
+const NO_GAME: StudyDeck = { words: 0, sentences: {}, first: {} };
+
+/**
+ * A deck as the board deals it: DUE in the direction (BOTH's own), NEW
+ * WORDS at the difficulty, LAST GAME a game over's link's (which wins) or
+ * the shelf's, and a scene's from its link. Null when the shelf didn't
+ * load (counts unknown: START still deals).
+ */
+function boardDeck(
+  set: StudySet,
+  shelf: StudyShelf | null,
+  link: BoardLink | null,
+  direction: StudyDirection,
+  difficulty: Difficulty,
+): StudyDeck | null {
+  if (link?.set === set) {
+    return link.deck;
+  }
+
+  if (!shelf) {
+    return null;
+  }
+
+  switch (set) {
+    case "due":
+      return shelf.dueDecks[direction];
+    case "new":
+      return shelf.newDecks[difficulty];
+    case "missed":
+      return shelf.lastGame ?? NO_GAME;
+    case "scene":
+      return null;
+    default:
+      return shelf[set];
+  }
+}
+
+/** Whether a deck has words to deal, or isn't known (the shelf didn't load), so START still deals. */
+export const hasWords = (deck: StudyDeck | null): boolean =>
+  deck === null || deck.words > 0;
+
+/** The board's choices as the app keeps them. */
+export type BoardState = {
+  shelf: StudyShelf | null;
+  link: BoardLink | null;
+  /** DECK's value now, and the one it opened on (`openingSet`). */
+  set: StudySet;
+  openedOn: StudySet;
+  /** Whether DIRECTION was stepped since the screen opened. */
+  wayPicked: boolean;
+  /** The remembered single direction, and whether BOTH is remembered on. */
+  remembered: Direction;
+  both: boolean;
+  /** The remembered TYPE. */
+  storedType: StudyExercise;
+  /** SIZE as moved; null until it is. */
+  chosenSize: number | null;
+  difficulty: Difficulty;
+};
+
+/**
+ * The board as shown: DIRECTION's single way (a DUE opening takes the way
+ * with cards due when the remembered one has none, until DIRECTION is
+ * stepped), BOTH only under Flashcards, TYPE back to Flashcards for a deck
+ * too small for the drill, SIZE at `STUDY.size` (all of a game over's
+ * missed words) held to the deck; and which values each row can take: an
+ * empty deck, a type the deck has too few words for and BOTH under a drill
+ * are skipped, and LEVEL is greyed off NEW WORDS.
+ */
+export function studyBoard(s: BoardState) {
+  const { shelf, link, set, difficulty } = s;
+  const single =
+    s.wayPicked || s.openedOn !== "due" || shelf === null
+      ? s.remembered
+      : openingWay(s.remembered, {
+          toTarget: shelf.dueDecks.toTarget.words,
+          toBase: shelf.dueDecks.toBase.words,
+        });
+  const direction: StudyDirection =
+    s.both && s.storedType === "flashcards" ? "both" : single;
+  const deckOf = (d: StudySet) =>
+    boardDeck(d, shelf, link, direction, difficulty);
+  const deck = deckOf(set);
+  const type = playedExercise(s.storedType, deck);
+  const count = exerciseWords(type, deck);
+  const size =
+    count === null
+      ? STUDY.size
+      : sessionSize(
+          s.chosenSize,
+          count,
+          link?.set === "missed" && set === "missed",
+          type,
+        );
+  const choice: StudyChoice = { set, direction, type, size };
+
+  return {
+    choice,
+    single,
+    deck,
+    count,
+    sets: boardSets(link?.set ?? null),
+    difficulty,
+    open: {
+      deck: (d: StudySet) => hasWords(deckOf(d)),
+      type: (e: StudyExercise) =>
+        deck === null || exerciseOpen(e, exerciseWords(e, deck)),
+      direction: (d: StudyDirection) => directionOpen(d, type),
+      row: (r: BoardRow) => r !== "level" || set === "new",
+    },
+  };
+}
+
+export type StudyBoard = ReturnType<typeof studyBoard>;
+
+/** What one ◂ ▸ step on a row picks. */
+export type BoardStep =
+  | { row: "deck"; set: StudySet }
+  | { row: "level"; difficulty: Difficulty }
+  | { row: "direction"; direction: StudyDirection }
+  | { row: "size"; size: number }
+  | { row: "type"; type: StudyExercise };
+
+/**
+ * The value `delta` steps a row to, past the ones it can't take now;
+ * SIZE moves by one within its least and greatest. Null for SIZE while
+ * the deck is unknown.
+ */
+export function stepBoard(
+  board: StudyBoard,
+  row: BoardRow,
+  delta: 1 | -1,
+): BoardStep | null {
+  const { choice, open, count } = board;
+
+  switch (row) {
+    case "deck":
+      return {
+        row,
+        set: stepValue(board.sets, choice.set, delta, open.deck),
+      };
+    case "level":
+      return {
+        row,
+        difficulty: stepValue(
+          DIFFICULTIES,
+          board.difficulty,
+          delta,
+          () => true,
+        ),
+      };
+    case "direction":
+      return {
+        row,
+        direction: stepValue(
+          STUDY_DIRECTIONS,
+          choice.direction,
+          delta,
+          open.direction,
+        ),
+      };
+    case "size":
+      return count === null
+        ? null
+        : {
+            row,
+            size: Math.max(
+              sizeMin(choice.type, count),
+              Math.min(choice.size + delta, sizeMax(count)),
+            ),
+          };
+    case "type":
+      return {
+        row,
+        type: stepValue(STUDY_EXERCISES, choice.type, delta, open.type),
+      };
+  }
+}

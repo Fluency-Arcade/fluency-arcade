@@ -1,6 +1,6 @@
 # Privacy, Data safety and age rating
 
-Drafts of the answers for App Store Connect's **App Privacy** and **Age Rating** and Google Play Console's **Data safety**, **Content rating** and **Target audience**, for the app as it is now: sign-in required, crash reporting (Sentry), content updates (Expo Updates), no ads, no tracking, no purchases. They follow the Privacy Policy (https://www.fluencyarcade.com/privacy), which lists every piece of data and its processor.
+Drafts of the answers for App Store Connect's **App Privacy** and **Age Rating** and Google Play Console's **Data safety**, **Content rating** and **Target audience**, for the app as it is now: sign-in required, crash reporting and SEND FEEDBACK (Sentry), content updates (Expo Updates), no ads, no tracking, no purchases. They follow the Privacy Policy (https://www.fluencyarcade.com/privacy), which lists every piece of data and its processor.
 
 **Redo these answers when anything new reaches the app**: ads, analytics, purchases, a new sign-in provider, a new processor, chat or anything players send each other. A store's answers must match the app it reviews. When an SDK is added or updated, read the collected data types in its privacy manifest too, not only its required-reason APIs. The delete-account URL must keep working for a visitor who isn't signed in: Google's reviewer opens it signed out.
 
@@ -22,6 +22,7 @@ Apple asks once per data type, for everything the app and its SDKs collect. Each
 | Identifiers › Device ID | Google Sign-In (linked); Expo Updates' random install id (not linked) | Yes | No | App Functionality, Analytics |
 | Usage Data › Product Interaction | The game (games played, rounds, scores) | Yes | No | App Functionality |
 | Usage Data › Other Usage Data | Google Sign-In | Yes | No | Analytics |
+| User Content › Customer Support | The game (the message sent from the account menu's SEND FEEDBACK, to Sentry with the account id) | Yes | No | App Functionality |
 | Diagnostics › Crash Data | Sentry, with the account id (linked); Expo Updates, a failed launch's error (not linked) | Yes | No | App Functionality |
 | Diagnostics › Other Diagnostic Data | Sentry's error reports: app version, device model and system | Yes | No | App Functionality |
 | Other Data › Other Data Types | The game (word history: answers, times, study ratings); Google Sign-In | Yes | No | App Functionality, Analytics |
@@ -47,7 +48,7 @@ On Android, Google sign-in goes through Google Play services and Credential Mana
 | Personal info › Email address | Yes | No | No | App functionality, Account management |
 | Personal info › User IDs | Yes | No | No | App functionality, Account management |
 | App activity › App interactions | Yes (games, rounds, scores) | No | No | App functionality |
-| App activity › Other user-generated content | Yes (answers typed in games) | No | No | App functionality |
+| App activity › Other user-generated content | Yes (answers typed in games; SEND FEEDBACK's message, to Sentry) | No | No | App functionality |
 | App info and performance › Crash logs | Yes (Sentry, Expo Updates) | No | No | App functionality |
 | App info and performance › Diagnostics | Yes (Sentry's error reports) | No | No | App functionality |
 | Device or other IDs | Yes (Expo Updates' install id) | No | No | App functionality |

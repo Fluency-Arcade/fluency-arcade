@@ -1,5 +1,7 @@
+import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
+import { getTranslations } from "next-intl/server";
+
 import type { TicketSample } from "@/features/learn/learnGamePage";
-import { getShellTranslations } from "@/i18n/shellTranslations";
 
 import { LangSpan } from "../../components/LangSpan";
 
@@ -7,8 +9,14 @@ import l from "./learn.module.css";
 import g from "./learnGame.module.css";
 
 /** Ticket office's page sample: prompts as travellers say them, each with the ticket's answer. */
-export async function LearnTickets({ samples }: { samples: TicketSample[] }) {
-  const t = await getShellTranslations();
+export async function LearnTickets({
+  lang,
+  samples,
+}: {
+  lang: InterfaceLang;
+  samples: TicketSample[];
+}) {
+  const t = await getTranslations({ locale: lang });
 
   return (
     <section
