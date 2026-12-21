@@ -7,6 +7,7 @@ import { useTranslations } from "use-intl";
 import { FeedbackRow } from "@/features/feedback/FeedbackRow";
 import { colors, fonts } from "@/theme/theme";
 
+import { AboutRow } from "./About";
 import { AccountInitial } from "./AccountInitial";
 import { authClient } from "./authClient";
 import { AccountRow, DailyRow, LanguageRow, WordbookRow } from "./MenuRows";
@@ -16,9 +17,10 @@ import { SoundMenuRow } from "./SoundMenuRow";
 /**
  * The hub corner's menu (round 54, option B, R54BApp), in the web menu's
  * order: the account's name, SOUND with its OFF / ON switch, WORDBOOK,
- * DAILY, LANGUAGE with the chosen language, ACCOUNT, SEND FEEDBACK, then SIGN
- * OUT. SOUND leaves the menu open so the player sees the switch change; every other
- * row closes it and opens its screen, and signing out lands on sign-in.
+ * DAILY, LANGUAGE with the chosen language, ACCOUNT, SEND FEEDBACK, then
+ * the app's own ABOUT and SIGN OUT. SOUND leaves the menu open so the player sees the
+ * switch change, and ABOUT opens its dialog over it; every other row closes
+ * it and opens its screen, and signing out lands on sign-in.
  */
 export function AccountMenu({
   name,
@@ -72,6 +74,7 @@ export function AccountMenu({
       <LanguageRow packId={packId} onPress={open("/language")} />
       <AccountRow onPress={open("/account")} />
       <FeedbackRow onClose={onClose} />
+      <AboutRow />
       {signOutFailed && (
         <Text accessibilityRole="alert" style={styles.error}>
           {t("account.signOutFailed")}

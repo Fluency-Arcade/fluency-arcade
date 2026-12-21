@@ -9,6 +9,7 @@ import { CookiesSection } from "@/features/legal/privacy/CookiesSection";
 import { GoogleDataSection } from "@/features/legal/privacy/GoogleDataSection";
 import { GuestSection } from "@/features/legal/privacy/GuestSection";
 import { LawfulBasisSection } from "@/features/legal/privacy/LawfulBasisSection";
+import { MobileAppSection } from "@/features/legal/privacy/MobileAppSection";
 import { OperatorSection } from "@/features/legal/privacy/OperatorSection";
 import { ProcessorsSection } from "@/features/legal/privacy/ProcessorsSection";
 import { RetentionSection } from "@/features/legal/privacy/RetentionSection";
@@ -24,15 +25,17 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * The Privacy Policy, one component per section. Every claim in them is
- * checked against what the app keeps (`src/server/schema.ts`, the browser's
- * storage and the services it calls), so change them with it. Long prose, so
- * it lives in `src/components/privacy/` rather than in the interface text (`src/i18n/`).
+ * checked against what the game keeps (`src/server/schema.ts`, the browser's
+ * storage, the mobile app's device storage and the services both call), so
+ * change them with it. Long prose, so it lives in
+ * `src/features/legal/privacy/` rather than in the interface text (`src/i18n/`).
  */
 export default function PrivacyPage() {
   return (
     <LegalScreen screen="privacy" updated="20 December 2026">
       <OperatorSection />
       <GuestSection />
+      <MobileAppSection />
       <AccountDataSection />
       <GoogleDataSection />
       <LawfulBasisSection />

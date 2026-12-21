@@ -4,8 +4,8 @@ export function AccountDataSection() {
     <>
       <h2>What we keep when you sign in</h2>
       <p>
-        Signing in is optional. When you sign in with Google or Apple, or with
-        an email and password, we keep:
+        Signing in is optional on the website and needed in the app. When you
+        sign in with Google or Apple, or with an email and password, we keep:
       </p>
       <ul>
         <li>
@@ -21,11 +21,11 @@ export function AccountDataSection() {
           password only as a salted hash, never the password itself.
         </li>
         <li>
-          <strong>Your sessions:</strong> a session token kept in a cookie, its
-          expiry, and the IP address and browser user agent you signed in from.
-          During sign-in we also keep short-lived checks that expire within
-          minutes, and a password reset link&apos;s code, which expires within
-          an hour.
+          <strong>Your sessions:</strong> a session token kept in a cookie (in
+          the app, in the device&apos;s secure store), its expiry, and the IP
+          address and browser or app user agent you signed in from. During
+          sign-in we also keep short-lived checks that expire within minutes,
+          and a password reset link&apos;s code, which expires within an hour.
         </li>
         <li>
           <strong>Your game data:</strong> your best score for each language and
