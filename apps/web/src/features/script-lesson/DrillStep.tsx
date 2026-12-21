@@ -96,7 +96,7 @@ export function DrillStep({
           <ChoiceButton
             key={`${String(state.round)}:${option}`}
             keyNumber={i + 1}
-            className={`${s.pick} ${optionClass(option)}`}
+            className={`${s.pick} ${round.letter.meaning == null ? "" : s.meaning} ${optionClass(option)}`}
             onClick={(e) => {
               // PRACTISE sits where these appear: the second click of a
               // double-click there must not answer the first round unseen.

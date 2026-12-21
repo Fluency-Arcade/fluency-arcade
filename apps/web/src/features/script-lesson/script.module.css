@@ -409,6 +409,13 @@
   letter-spacing: 1px;
 }
 
+/* A character's meaning is a base-language word: the words font, as on MEET. */
+.pick.meaning {
+  padding-inline: calc(8px * var(--s));
+  font-family: var(--font-words);
+  letter-spacing: 0;
+}
+
 .pick.right {
   background: var(--player-pale);
   border-color: var(--player-ink);
