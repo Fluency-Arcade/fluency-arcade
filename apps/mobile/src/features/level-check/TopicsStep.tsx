@@ -70,8 +70,13 @@ export function TopicsStep({
                 disabled && styles.tileOff,
               ]}
             >
-              <Text style={styles.name}>{t(`topics.names.${topic}`)}</Text>
-              {on && <PixelArt rows={TICK} px={2} color={colors.ink} />}
+              <Text numberOfLines={2} style={styles.name}>
+                {t(`topics.names.${topic}`)}
+              </Text>
+              {/* Always there, so a tap never rewraps the name and the tile keeps its size. */}
+              <View style={!on && styles.tickOff}>
+                <PixelArt rows={TICK} px={2} color={colors.ink} />
+              </View>
             </Pressable>
           );
         })}
@@ -102,13 +107,12 @@ const styles = StyleSheet.create({
     // Two to a row: half the row, less half the gap.
     width: "47.5%",
     flexGrow: 1,
-    minHeight: 60,
+    height: 60,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    gap: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
+    gap: 6,
+    paddingHorizontal: 10,
     backgroundColor: colors.board,
     borderWidth: BORDER,
     borderColor: colors.ink,
@@ -116,6 +120,7 @@ const styles = StyleSheet.create({
   },
   tileOn: { backgroundColor: colors.accent },
   tileOff: { opacity: 0.45 },
+  tickOff: { opacity: 0 },
   name: {
     flexShrink: 1,
     fontFamily: fonts.pixelBold,
