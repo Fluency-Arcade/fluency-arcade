@@ -79,9 +79,18 @@ describe("beatActions", () => {
       answerBy: "type",
     });
 
-    assert.deepEqual(beatActions(counting, 0, pack, null), [
-      { type: "clock", at: 0 },
-    ]);
+    assert.deepEqual(beatActions(counting, 0, pack, null), []);
+  });
+
+  it("sends nothing until something drawn changes, so the scene doesn't re-render (#1116)", () => {
+    const draw = newDraw();
+    const first = beat(started(), 0, draw);
+
+    assert.deepEqual(beatActions(first, 1_000, pack, draw), []);
+    assert.deepEqual(
+      beatActions(first, WORDBIES.spawnGapMs, pack, draw).map((a) => a.type),
+      ["clock", "spawn"],
+    );
   });
 
   it("lets a Wordbie whose walk is over reach Stik and take a heart", () => {

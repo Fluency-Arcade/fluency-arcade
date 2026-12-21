@@ -703,7 +703,7 @@ describe("pausing while the tab is hidden", () => {
     );
   });
 
-  it("keeps the run clock's last beat for the tags' letters, moved on by the pause", () => {
+  it("moves the run clock to the pause, then on by the pause's length (#1116)", () => {
     const beat = play(...started, { type: "clock", at: 4_000 });
 
     assert.equal(beat.clockAt, 4_000);
@@ -712,7 +712,7 @@ describe("pausing while the tab is hidden", () => {
         type: "resume",
         at: 9_020,
       }).clockAt,
-      9_000,
+      9_020,
     );
   });
 
@@ -749,6 +749,17 @@ describe("walkedAt (#1114)", () => {
     assert.equal(
       walkedBy(
         { type: "clock", at: 5_000 },
+        { type: "pause", at: 5_000 },
+        { type: "resume", at: 9_000 },
+      ),
+      5_000,
+    );
+  });
+
+  it("counts the walk up to the pause when the clock last beat before it (#1116)", () => {
+    assert.equal(
+      walkedBy(
+        { type: "clock", at: 1_000 },
         { type: "pause", at: 5_000 },
         { type: "resume", at: 9_000 },
       ),
