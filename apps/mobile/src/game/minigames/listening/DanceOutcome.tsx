@@ -87,20 +87,18 @@ export function DanceOutcome({ state }: { state: DuelState }) {
           style={styles.cardSlot}
         >
           <View style={[styles.card, right && styles.cardRight]}>
-            {/* Long sentences and meanings step down to stay on the floor. */}
+            {/* The word and meaning wrap, as the web's: Android's fit-to-size
+                measures a shrink-wrapped card one way and draws it another,
+                which dropped a word's last syllable (#1118). */}
             <LangText
               t={round.prompt}
               numberOfLines={3}
-              adjustsFontSizeToFit
-              minimumFontScale={0.6}
               style={[styles.cardWord, right && styles.rightInk]}
             />
             {round.translation && (
               <LangText
                 t={round.translation}
                 numberOfLines={2}
-                adjustsFontSizeToFit
-                minimumFontScale={0.7}
                 style={styles.cardMeaning}
               />
             )}
