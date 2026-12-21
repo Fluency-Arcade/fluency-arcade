@@ -16,18 +16,21 @@ import { StageProgress } from "./StageProgress";
 /**
  * Top of the board: your hearts, the score, and stage progress underneath (a
  * daily challenge's squares, or `progress`, instead). An `arcade` game with
- * a scene (Ticket office) has no stage bar: its stage is named over the
- * score, and its combo stands beside it, its points shown in the scene.
+ * a scene (Ticket office, Dance-off) has no stage bar: its stage is named
+ * over the score. A game with `combo` (Ticket office) has its combo beside
+ * the score, its points shown in the scene.
  */
 export function Hud({
   state,
   progress,
   arcade = false,
+  combo = false,
 }: {
   state: DuelState;
   /** In the stage bar's place: a story game's line squares. */
   progress?: ReactNode;
   arcade?: boolean;
+  combo?: boolean;
 }) {
   const t = useTranslations();
   const { hearts, maxHearts, outcome, phase, score, hurtKey, fxKey } = state;
@@ -66,7 +69,7 @@ export function Hud({
           )}
           <BestLine state={state} arcade={arcade} />
           <View style={styles.scoreRow}>
-            {arcade && state.combo > 1 && (
+            {combo && state.combo > 1 && (
               <Text
                 accessibilityLabel={t("arcade.comboAria", { n: state.combo })}
                 style={styles.combo}
@@ -74,7 +77,7 @@ export function Hud({
                 {t("arcade.combo", { n: state.combo })}
               </Text>
             )}
-            {!arcade && scored != null && (
+            {!combo && scored != null && (
               <PointsTag
                 key={fxKey}
                 label={t("pointsLabel", { points: scored })}

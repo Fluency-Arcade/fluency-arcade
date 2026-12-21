@@ -1,4 +1,13 @@
-import { missesOf } from "@fluency-arcade/core/game/duel";
+import { danceOffSounds } from "@fluency-arcade/core/features/sound/arcadeDuelSounds";
+import {
+  type DuelState,
+  missesOf,
+  padScore,
+} from "@fluency-arcade/core/game/duel";
+import {
+  beatsPerMinute,
+  bestCombo,
+} from "@fluency-arcade/core/game/minigames/listening/danceOff";
 import { hasListeningSentences } from "@fluency-arcade/core/game/minigames/listening/listeningRounds";
 import {
   duelDirection,
@@ -14,6 +23,7 @@ import { ListeningChips } from "@/features/arcade/GameChips";
 import { usePlayedTopic } from "@/features/arcade/useChips";
 import { LevelNudge } from "@/features/level-check/LevelNudge";
 import { useSettings } from "@/features/settings/SettingsProvider";
+import { DanceScene } from "@/game/minigames/listening/DanceScene";
 import { minigameName } from "@/game/minigames/minigameName";
 import {
   MINIGAME_RULES,
@@ -32,6 +42,8 @@ import { useSaveDuel } from "./useSaveGame";
 
 /**
  * One duel: the ready screen, the rounds and game over, in the duel frame.
+ * Listening plays as Dance-off (#1118): an arcade game's HUD, its sounds,
+ * and game over's floor over the panel with its result.
  * It counts in the account's word history and best scores. A practice duel (`practice`, FOCUS TODAY's items)
  * still counts in word history, but has no best score: PRACTICE takes its
  * place.
@@ -62,6 +74,7 @@ export function Duel({
     enabled,
   });
   const { text, arcade, topic } = useListeningPlay(minigameId, pack, practice);
+  const dance = minigameId === "listening";
   const kinds = promptKindsOf(minigameId, direction, text);
   const { data: due } = useQuery({ ...dueQuery(packId, kinds), enabled });
   const { data: missed } = useQuery({ ...missedQuery(packId, kinds), enabled });
@@ -70,7 +83,11 @@ export function Duel({
     MINIGAME_RULES[minigameId],
     { direction, difficulty, text, topic },
     best,
-    { practice, account: { due, missed } },
+    {
+      practice,
+      account: { due, missed },
+      sounds: dance ? danceOffSounds : undefined,
+    },
   );
 
   useSaveDuel(
@@ -84,24 +101,13 @@ export function Duel({
         name={minigameName(t, minigameId)}
         onBack={onBack}
         jolt={state.hurtKey}
+        scroll={
+          dance ? (state.phase === "gameOver" ? "fixed" : "grow") : undefined
+        }
       >
-        <Hud state={state} />
+        <Hud state={state} arcade={dance} />
         {state.phase === "gameOver" ? (
-          <GameOverPanel
-            state={state}
-            pack={pack}
-            onStart={start}
-            nudge={
-              // Only Listening is an arcade game here; a practice duel has no difficulty of its own.
-              arcade && (
-                <LevelNudge
-                  game="listening"
-                  rounds={state.rounds.length}
-                  right={state.rounds.length - missesOf(state.rounds).length}
-                />
-              )
-            }
-          />
+          <DuelOver state={state} pack={pack} arcade={arcade} onStart={start} />
         ) : (
           <DuelBoard
             state={state}
@@ -117,6 +123,63 @@ export function Duel({
       </DuelFrame>
       {state.hurtKey > 0 && <HurtFlash key={state.hurtKey} />}
     </Screen>
+  );
+}
+
+/**
+ * Game over: Dance-off's floor over the panel, with its score, stage, best
+ * combo and beat in the score's place, and the level check's nudge for an
+ * `arcade` game, not a practice duel.
+ */
+function DuelOver({
+  state,
+  pack,
+  arcade,
+  onStart,
+}: {
+  state: DuelState;
+  pack: LanguagePack;
+  arcade: boolean;
+  onStart: () => void;
+}) {
+  const t = useTranslations();
+  const dance = state.minigame === "listening";
+
+  return (
+    <>
+      {dance && <DanceScene state={state} />}
+      <GameOverPanel
+        state={state}
+        pack={pack}
+        onStart={onStart}
+        result={
+          dance
+            ? t("danceOff.result", {
+                score: padScore(state.score),
+                stage: state.stage,
+              })
+            : undefined
+        }
+        resultLine={
+          dance
+            ? t("danceOff.resultBeat", {
+                combo: bestCombo(state.rounds),
+                bpm: beatsPerMinute(state.fuseMs),
+              })
+            : undefined
+        }
+        nudge={
+          // Only Dance-off is an arcade game here; a practice duel has no difficulty of its own.
+          arcade && (
+            <LevelNudge
+              game="listening"
+              rounds={state.rounds.length}
+              right={state.rounds.length - missesOf(state.rounds).length}
+            />
+          )
+        }
+      />
+    </>
   );
 }
 

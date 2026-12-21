@@ -3,6 +3,7 @@ import {
   Animated,
   KeyboardAvoidingView,
   Pressable,
+  ScrollView,
   StyleSheet,
   Text,
   View,
@@ -41,7 +42,13 @@ const JOLT_X = [0, -10, 10, -8, 8, -4, 0, 0];
  * board shrinks to stay above the keyboard. `backLabel` names where BACK
  * goes for screen readers, the menu unless told. `status` sits in the bar
  * beside the sound button (the daily quiz's "3 / 5"). The board jolts on
- * each new `jolt` (the game's `hurtKey`), still with Reduce Motion.
+ * each new `jolt` (the game's `hurtKey`), still with Reduce Motion. With
+ * `scroll` the bar and board scroll when the board can't shrink enough (a
+ * game whose floor has a minimum, on a short phone with the keyboard up), as
+ * the web's page does, and Android keeps the focused box in view; `scroll`
+ * "fixed" holds them to the screen's height, for a game over that scrolls its
+ * own panel. A tap anywhere leaves the keyboard up, as without the scroll:
+ * the answer box keeps it between rounds.
  */
 export function DuelFrame({
   name,
@@ -49,6 +56,7 @@ export function DuelFrame({
   backLabel,
   status,
   jolt = 0,
+  scroll,
   children,
 }: {
   name: string;
@@ -56,6 +64,7 @@ export function DuelFrame({
   backLabel?: string;
   status?: ReactNode;
   jolt?: number;
+  scroll?: "grow" | "fixed";
   children: ReactNode;
 }) {
   const reduceMotion = useReduceMotion();
@@ -72,8 +81,8 @@ export function DuelFrame({
     outputRange: JOLT_X,
   });
 
-  return (
-    <KeyboardAvoidingView behavior="padding" style={styles.fill}>
+  const content = (
+    <>
       <FrameBar onBack={onBack} backLabel={backLabel} status={status} />
       <Animated.View style={[styles.board, { transform: [{ translateX }] }]}>
         <Text accessibilityRole="header" style={styles.namePlate}>
@@ -81,6 +90,23 @@ export function DuelFrame({
         </Text>
         {children}
       </Animated.View>
+    </>
+  );
+
+  return (
+    <KeyboardAvoidingView behavior="padding" style={styles.fill}>
+      {scroll === undefined ? (
+        content
+      ) : (
+        <ScrollView
+          keyboardShouldPersistTaps="always"
+          contentContainerStyle={
+            scroll === "grow" ? styles.scrollGrow : styles.fill
+          }
+        >
+          {content}
+        </ScrollView>
+      )}
     </KeyboardAvoidingView>
   );
 }
@@ -127,6 +153,7 @@ export function FrameBar({
 
 const styles = StyleSheet.create({
   fill: { flex: 1, gap: 14 },
+  scrollGrow: { flexGrow: 1, gap: 14 },
   bar: {
     flexDirection: "row",
     alignItems: "center",

@@ -3,7 +3,7 @@ import { Image, StyleSheet } from "react-native";
 import type { AppArcadeGame } from "@/game/minigames/mobileMinigames";
 import { colors } from "@/theme/theme";
 
-import listening from "../../../assets/brand/arcade/listening.png";
+import danceOff from "../../../assets/brand/arcade/dance-off.png";
 import numbers from "../../../assets/brand/arcade/numbers.png";
 import typingRace from "../../../assets/brand/arcade/typing-race.png";
 import wordbies from "../../../assets/brand/arcade/wordbies.png";
@@ -16,7 +16,7 @@ import wordbies from "../../../assets/brand/arcade/wordbies.png";
 const ART = {
   wordbies,
   "typing-race": typingRace,
-  listening,
+  listening: danceOff,
   numbers,
 } satisfies Record<AppArcadeGame, number>;
 

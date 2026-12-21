@@ -3,6 +3,7 @@ import {
   NO_FILTERS,
   type WordbookFilters,
 } from "@fluency-arcade/core/features/wordbook/wordbookFilter";
+import type { Topic } from "@fluency-arcade/core/packs/topics";
 import {
   Modal,
   Pressable,
@@ -19,19 +20,21 @@ import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 import { FilterFields } from "./FilterFields";
 
 /**
- * The filters, the web's phone dialog: the Game and Difficulty filters, and
- * CLEAR FILTERS while anything narrows the list. Each choice applies at once; × or the
+ * The filters, the web's phone dialog: the Game, Difficulty and Topic
+ * filters, and CLEAR FILTERS while anything narrows the list. Each choice applies at once; × or the
  * device's back closes it.
  */
 export function FilterDialog({
   filters,
   onFilters,
   tiers,
+  topics,
   onClose,
 }: {
   filters: WordbookFilters;
   onFilters: (filters: WordbookFilters) => void;
   tiers: readonly number[];
+  topics: readonly Topic[];
   onClose: () => void;
 }) {
   const t = useTranslations();
@@ -58,6 +61,7 @@ export function FilterDialog({
               filters={filters}
               onFilters={onFilters}
               tiers={tiers}
+              topics={topics}
             />
             {isFiltering(filters) && (
               <PixelButton

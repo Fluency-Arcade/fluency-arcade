@@ -21,7 +21,7 @@ type Size = { width: number; height: number };
  * `still` holds the first frame (reduced motion, or a paused run).
  * Decorative: what it shows is said around it.
  */
-function Sprite({
+export function Sprite({
   source,
   frame,
   sheet,

@@ -11,7 +11,9 @@ import { colors } from "@/theme/theme";
  * into, in the language, sent with the keyboard's return key. Once the round is over
  * it turns teal, or pink with what was typed struck through after a miss
  * (LATE: left grey, as it was never sent). It stays mounted from the first round to the last, so
- * the keyboard stays up between rounds; each round starts it empty.
+ * the keyboard stays up between rounds; each round starts it empty. On the
+ * ready screen (`ready`) it is shown but shut, so the keyboard waits for
+ * START.
  */
 export function ListeningAnswer({
   round,
@@ -19,6 +21,7 @@ export function ListeningAnswer({
   phase,
   outcome,
   onSubmit,
+  ready = false,
 }: {
   round: Round;
   /** The round's number: a new one empties the box. */
@@ -26,6 +29,7 @@ export function ListeningAnswer({
   phase: Phase;
   outcome: Outcome | null;
   onSubmit: (answer: string) => void;
+  ready?: boolean;
 }) {
   const t = useTranslations();
   const [typed, setTyped] = useState({ roundNo, text: "" });
@@ -67,7 +71,8 @@ export function ListeningAnswer({
       submitBehavior="submit"
       placeholder={t("listening.answerLabel")}
       placeholderTextColor={colors.muted}
-      autoFocus
+      autoFocus={!ready}
+      editable={!ready}
       {...PLAIN_TEXT}
       style={[answerInput, result, { writingDirection: dir }]}
     />

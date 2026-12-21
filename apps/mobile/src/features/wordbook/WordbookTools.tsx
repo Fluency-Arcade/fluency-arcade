@@ -3,6 +3,7 @@ import {
   filtersOn,
   type WordbookFilters,
 } from "@fluency-arcade/core/features/wordbook/wordbookFilter";
+import type { Topic } from "@fluency-arcade/core/packs/topics";
 import { useState } from "react";
 import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { useTranslations } from "use-intl";
@@ -46,11 +47,14 @@ export function WordbookTools({
   filters,
   onFilters,
   tiers,
+  topics,
 }: {
   filters: WordbookFilters;
   onFilters: (filters: WordbookFilters) => void;
   /** The pack's tiers, the Difficulty filter's choices. */
   tiers: readonly number[];
+  /** The topics the pack offers, the Topic filter's choices after ALL. */
+  topics: readonly Topic[];
 }) {
   const t = useTranslations();
   const playSound = usePlaySound();
@@ -92,6 +96,7 @@ export function WordbookTools({
           filters={filters}
           onFilters={onFilters}
           tiers={tiers}
+          topics={topics}
           onClose={() => setOpen(false)}
         />
       )}

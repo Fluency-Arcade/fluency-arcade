@@ -1,7 +1,9 @@
 /**
  * Unit tests for the bundled sound files: every sound in core's note table
- * has its WAV file, rendered to the sound's length, and there are no others.
- * After changing the table, run `pnpm --filter @fluency-arcade/mobile sounds`.
+ * has its WAV file, rendered to the sound's length, and Dance-off's drum loop
+ * (the web's `beat.wav`, #1118), and there are no others. After changing the
+ * table, run `pnpm --filter @fluency-arcade/mobile sounds`; after changing
+ * the loop, copy the web's file again.
  *
  *   pnpm test
  */
@@ -10,6 +12,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, it } from "node:test";
 
+import { DRUM_LOOP_MS } from "@fluency-arcade/core/features/sound/drumLoop";
 import {
   SOUND_NAMES,
   soundLength,
@@ -29,11 +32,17 @@ function wavLengthMs(file: Buffer): number {
 }
 
 describe("sound files", () => {
-  it("has one WAV file for each sound in the table, and no others", () => {
+  it("has one WAV file for each sound in the table and the drum loop, and no others", () => {
     assert.deepEqual(
       readdirSync(DIR).toSorted(),
-      SOUND_NAMES.map((name) => `${name}.wav`).toSorted(),
+      [...SOUND_NAMES, "beat"].map((name) => `${name}.wav`).toSorted(),
     );
+  });
+
+  it("beat.wav lasts one bar of the drum loop", () => {
+    const ms = wavLengthMs(readFileSync(join(DIR, "beat.wav")));
+
+    assert.ok(Math.abs(ms - DRUM_LOOP_MS) < 1, `beat: ${ms} ms`);
   });
 
   for (const name of SOUND_NAMES) {

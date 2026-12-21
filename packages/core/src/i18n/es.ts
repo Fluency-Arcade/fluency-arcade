@@ -230,9 +230,6 @@ export const es = {
     slower: "MÁS LENTO",
     slowerAria: "Escucharlo otra vez, más despacio",
     textLabel: "Texto para escuchar",
-    appName: "Escucha",
-    appDescription:
-      "Escucha una palabra o una frase en {language} y escribe lo que oyes. Necesita sonido.",
     answerLabel: "Escribe lo que oyes",
     meaningLabel: "Escribe lo que significa",
     picksLabel: "Elige lo que oyes",
@@ -255,6 +252,9 @@ export const es = {
     sameBeat: "{bpm} BPM",
     result: "PUNTOS {score} · NIVEL {stage}",
     resultBeat: "MEJOR COMBO ×{combo} · {bpm} BPM",
+    appTypeStep: "Escribe lo que oyes",
+    appRule:
+      "Pulsa REPETIR para oírlo otra vez y MÁS LENTO para oírlo más despacio. Los espacios y la puntuación no cuentan. La nota sale cuando ya se ha dicho y llega a Stik en 16 tiempos; en cada nivel el ritmo es más rápido.",
   },
   numbers: {
     kinds: {
