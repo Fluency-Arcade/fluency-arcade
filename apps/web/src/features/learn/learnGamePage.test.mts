@@ -7,9 +7,10 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { loadPack } from "@fluency-arcade/core/packs/index";
+import { getPackShell, loadPack } from "@fluency-arcade/core/packs/index";
 
 import {
+  learnGameAlternates,
   learnGameFor,
   learnGameParams,
   learnGamePath,
@@ -20,6 +21,7 @@ import {
 import { learnCourses } from "./learnPage.ts";
 
 const pack = await loadPack("ko-en");
+const englishForKorean = getPackShell("en-ko").meta;
 
 describe("learnGames", () => {
   it("is Wordbies and every ARCADE minigame the pack deals, in the ARCADE page's order", () => {
@@ -45,12 +47,26 @@ describe("learnGames", () => {
 describe("learnGamePath", () => {
   it("is the language page's path and the game's slug", () => {
     assert.equal(
-      learnGamePath("Korean", "listening"),
+      learnGamePath(pack.meta, "listening"),
       "/learn/korean/dance-off",
     );
     assert.equal(
-      learnGamePath("Spanish", "typing-race"),
+      learnGamePath(getPackShell("es-en").meta, "typing-race"),
       "/learn/spanish/avalanche-run",
+    );
+    assert.equal(
+      learnGamePath(englishForKorean, "typing-race"),
+      "/learn/english-for-korean-speakers/avalanche-run",
+    );
+  });
+});
+
+describe("learnGameAlternates", () => {
+  it("is none for a course no other course teaches in another language", async () => {
+    assert.equal(await learnGameAlternates(pack.meta, "listening"), undefined);
+    assert.equal(
+      await learnGameAlternates(englishForKorean, "listening"),
+      undefined,
     );
   });
 });
@@ -60,7 +76,24 @@ describe("learnGameParams and learnGamePaths", () => {
     const params = await learnGameParams();
     const paths = await learnGamePaths();
 
-    assert.equal(params.length, learnCourses().length * 4);
+    const packs = await Promise.all(learnCourses().map((p) => loadPack(p.id)));
+
+    assert.equal(
+      params.length,
+      packs.reduce((n, p) => n + learnGames(p).length, 0),
+    );
+    assert.ok(
+      params.some(
+        (p) =>
+          p.language === "english-for-korean-speakers" &&
+          p.game === "avalanche-run",
+      ),
+    );
+    assert.equal(
+      new Set(paths).size,
+      paths.length,
+      "no two game pages share a path",
+    );
     assert.deepEqual(params.slice(0, 4), [
       { language: "korean", game: "wordbies" },
       { language: "korean", game: "avalanche-run" },
@@ -81,6 +114,11 @@ describe("learnGameFor", () => {
     assert.ok(found);
     assert.equal(found.pack.meta.id, "es-en");
     assert.equal(found.game, "numbers");
+    assert.equal(
+      (await learnGameFor("english-for-korean-speakers", "dance-off"))?.pack
+        .meta.id,
+      "en-ko",
+    );
   });
 
   it("is null for an unknown language or game, or a game with no page", async () => {

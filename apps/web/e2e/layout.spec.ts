@@ -9,7 +9,7 @@ import { expect, type Locator, type Page, test } from "@playwright/test";
 import { createTranslator } from "next-intl";
 
 import { PACK_COOKIE } from "../src/features/language/packCookie";
-import { learnCourses } from "../src/features/learn/learnPage";
+import { learnCourses, learnLang } from "../src/features/learn/learnPage";
 import { setChip } from "./fixtures/chips";
 import { gameOver, hearts } from "./fixtures/duel";
 import { fakeSpeech, PACK as PRACTICE_PACK } from "./fixtures/guest";
@@ -24,6 +24,7 @@ import {
 import { expectHydrated } from "./fixtures/hydration";
 import { choosePractice, seedPractice } from "./fixtures/practice";
 import { test as signedIn } from "./fixtures/signedIn";
+import { textIn } from "./fixtures/text";
 
 const messages: InterfaceText = en;
 const t = createTranslator({ locale: "en", messages });
@@ -1307,11 +1308,11 @@ async function finishGroup(
   await page.getByRole("button", { name: en.script.practise }).click();
 
   for (let n = 1; n <= SCRIPT_LESSON.drillRounds; n++) {
-    await expect(
-      page.getByRole("img", {
-        name: t("script.progress", { n, of: SCRIPT_LESSON.drillRounds }),
-      }),
-    ).toBeVisible();
+    const round = page.getByRole("img", {
+      name: t("script.progress", { n, of: SCRIPT_LESSON.drillRounds }),
+    });
+
+    await expect(round).toBeVisible();
 
     const name = await page
       .getByRole("button", { name: new RegExp(`${hear}$`) })
@@ -1326,7 +1327,13 @@ async function finishGroup(
     await page.keyboard.press(
       String(options.findIndex((o) => o.slice(1) === sound) + 1),
     );
-    await page.clock.fastForward(SCRIPT_LESSON.wrongBeatMs);
+    // The pick's beat timer is set in an effect that can run after the key
+    // press returns, so the clock moves on until this round has gone; the
+    // next round's timer needs the next press, so no round is skipped.
+    await expect(async () => {
+      await page.clock.fastForward(SCRIPT_LESSON.wrongBeatMs);
+      await expect(round).toBeHidden({ timeout: 500 });
+    }).toPass();
   }
 }
 
@@ -1430,8 +1437,8 @@ for (const { pack, voice, script, groups, letters } of [
 /**
  * A Learn page's grammar point on Avalanche run's ready screen (#1031):
  * each Learn page's pack's longest one keeps its chip and × on a 320px
- * phone and the test phone, with no sideways scroll. Learn pages are the
- * courses learned from English (#1067).
+ * phone and the test phone, with no sideways scroll, for every course
+ * whose Learn page has one (#1067).
  */
 for (const meta of learnCourses()) {
   test(`Avalanche run's grammar point chip fits a phone in ${meta.target.name}, its longest point too`, async ({
@@ -1446,8 +1453,11 @@ for (const meta of learnCourses()) {
       )
       .at(0);
 
+    // A course with no grammar point a game offers has no grammar button on its Learn page, so no chip.
+    test.skip(!longest, `${meta.id} offers no grammar point`);
+
     if (!longest) {
-      throw new Error(`${meta.id} offers no grammar point`);
+      return;
     }
 
     await context.addCookies([
@@ -1460,7 +1470,12 @@ for (const meta of learnCourses()) {
         `/arcade/avalanche-run?grammar=${encodeURIComponent(longest.id)}`,
       );
 
-      const clear = page.getByRole("button", { name: /^Stop playing only / });
+      const clear = page.getByRole("button", {
+        name: textIn(learnLang(meta))("readyChips.grammarClear", {
+          form: longest.target,
+          name: longest.base,
+        }),
+      });
 
       await expectHydrated(clear);
 
