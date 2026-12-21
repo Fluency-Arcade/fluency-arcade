@@ -1,6 +1,9 @@
 "use client";
 
-import type { ScriptLessonState } from "@fluency-arcade/core/features/script/scriptLesson";
+import {
+  answerOf,
+  type ScriptLessonState,
+} from "@fluency-arcade/core/features/script/scriptLesson";
 import type {
   LanguageInfo,
   ScriptLetter,
@@ -12,6 +15,7 @@ import { SpeakerIcon } from "../../components/icons/SpeakerIcon";
 import { Button } from "../../components/ui/Button";
 import { ChoiceButton } from "../../components/ui/ChoiceButton";
 import { useChoiceKeys } from "../../game/minigames/shared/ChoiceControls";
+import { RoundSquares } from "./RoundSquares";
 import { useFocusIfLost } from "./useFocusIfLost";
 
 import s from "./script.module.css";
@@ -19,9 +23,11 @@ import s from "./script.module.css";
 const NO_OPTIONS: string[] = [];
 
 /**
- * A group's drill: its rounds as squares, the letter big (said on tap), and four sounds to pick from
- * (tap, or keys 1 to 4). Once picked, a right pick shows teal; a wrong one
- * red, with the right one teal, and no strikethrough.
+ * A group's drill: its rounds as squares, the letter big (said on tap), and
+ * four answers to pick from (tap, or keys 1 to 4): sounds, or meanings for
+ * characters (#1045), whose pinyin then shows under the character once
+ * picked. Once picked, a right pick shows teal; a wrong one red, with the
+ * right one teal, and no strikethrough.
  */
 export function DrillStep({
   state,
@@ -33,8 +39,8 @@ export function DrillStep({
   state: Extract<ScriptLessonState, { step: "drill" }>;
   language: LanguageInfo;
   canSay: boolean;
-  onSay: (letter: ScriptLetter) => void;
-  onAnswer: (sound: string) => void;
+  onSay: (text: string) => void;
+  onAnswer: (answer: string) => void;
 }) {
   const t = useTranslations();
 
@@ -58,41 +64,32 @@ export function DrillStep({
       return "";
     }
 
-    if (option === round.letter.sound) {
+    if (option === answerOf(round.letter)) {
       return s.right;
     }
 
     return option === pick ? s.wrong : s.dim;
   };
 
-  const letter = (
-    <span className={s.bigLetter} lang={language.code} dir={language.dir}>
-      {round.letter.letter}
-    </span>
-  );
-
   return (
     <>
       <div className={s.panel}>
         <RoundSquares state={state} />
-        {canSay ? (
-          <Button
-            className={s.big}
-            aria-label={t("script.sayLetter", { letter: round.letter.letter })}
-            onClick={() => onSay(round.letter)}
-          >
-            <SpeakerIcon on className={s.speaker} />
-            {letter}
-          </Button>
-        ) : (
-          <span className={s.big}>{letter}</span>
-        )}
+        <BigLetter
+          letter={round.letter}
+          picked={pick != null}
+          language={language}
+          canSay={canSay}
+          onSay={onSay}
+        />
       </div>
       <div
         ref={rowRef}
         tabIndex={-1}
         role="group"
-        aria-label={t("script.sounds")}
+        aria-label={t(
+          round.letter.meaning == null ? "script.sounds" : "script.meanings",
+        )}
         className={s.picks}
       >
         {options.map((option, i) => (
@@ -118,40 +115,45 @@ export function DrillStep({
   );
 }
 
-/** The drill's rounds as squares: teal right, red wrong, gold the one shown, light still to come. */
-function RoundSquares({
-  state,
+/** The drilled letter, big, said on tap where it can be heard; a character's pinyin shows under it once picked (its line kept from the start, so nothing moves). */
+function BigLetter({
+  letter,
+  picked,
+  language,
+  canSay,
+  onSay,
 }: {
-  state: Extract<ScriptLessonState, { step: "drill" }>;
+  letter: ScriptLetter;
+  picked: boolean;
+  language: LanguageInfo;
+  canSay: boolean;
+  onSay: (text: string) => void;
 }) {
   const t = useTranslations();
 
-  const squareClass = (i: number) => {
-    const pick = state.picks.at(i);
+  const shown = (
+    <>
+      <span className={s.bigLetter} lang={language.code} dir={language.dir}>
+        {letter.letter}
+      </span>
+      {letter.meaning != null && (
+        <span className={`${s.reveal} ${picked ? "" : s.unseen}`}>
+          {letter.sound}
+        </span>
+      )}
+    </>
+  );
 
-    if (pick != null) {
-      return pick === state.rounds.at(i)?.letter.sound ? s.sqRight : s.sqWrong;
-    }
-
-    // Once this round is judged, the next one's square is already gold (board ko-D-wrong).
-    const now = state.round + (state.picks.length > state.round ? 1 : 0);
-
-    return i === now ? s.sqNow : "";
-  };
-
-  return (
-    <span
-      className={s.squares}
-      role="img"
-      aria-label={t("script.progress", {
-        n: state.round + 1,
-        of: state.rounds.length,
-      })}
+  return canSay ? (
+    <Button
+      className={s.big}
+      aria-label={t("script.sayLetter", { letter: letter.letter })}
+      onClick={() => onSay(letter.say)}
     >
-      {state.rounds.map((_, i) => (
-        // The rounds are fixed while the drill is shown.
-        <span key={i} className={squareClass(i)} />
-      ))}
-    </span>
+      <SpeakerIcon on className={s.speaker} />
+      {shown}
+    </Button>
+  ) : (
+    <span className={s.big}>{shown}</span>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import type { AskedScript } from "@fluency-arcade/core/features/level-check/levelCheck";
 import type {
   LanguageInfo,
   ScriptLetter,
@@ -15,21 +16,23 @@ import s from "./script.module.css";
 
 /**
  * MEET n LETTERS: the group's letters as tiles on one row, each with its
- * sound under it, the first picked. Tapping a tile picks it and says it
+ * sound under it (and its meaning, for characters, #1045), the first picked. Tapping a tile picks it and says it
  * (pressed buttons, not a toggle group: tapping the picked tile again says
  * it again). With no voice the tiles stay silent, with no speaker mark.
  */
 export function MeetStep({
+  script,
   letters,
   language,
   canSay,
   onSay,
   onPractise,
 }: {
+  script: AskedScript;
   letters: readonly ScriptLetter[];
   language: LanguageInfo;
   canSay: boolean;
-  onSay: (letter: ScriptLetter) => void;
+  onSay: (text: string) => void;
   onPractise: () => void;
 }) {
   const t = useTranslations();
@@ -41,7 +44,9 @@ export function MeetStep({
 
   return (
     <>
-      <h2 className={s.heading}>{t("script.meet", { n: letters.length })}</h2>
+      <h2 className={s.heading}>
+        {t(`script.${script}.meet`, { n: letters.length })}
+      </h2>
       <div
         role="group"
         aria-label={t("script.meetLabel")}
@@ -53,13 +58,21 @@ export function MeetStep({
             key={letter.letter}
             className={s.tile}
             aria-pressed={letter.letter === picked}
-            aria-label={t("script.letter", {
-              letter: letter.letter,
-              sound: letter.sound,
-            })}
+            aria-label={
+              letter.meaning == null
+                ? t("script.letter", {
+                    letter: letter.letter,
+                    sound: letter.sound,
+                  })
+                : t("script.character", {
+                    letter: letter.letter,
+                    sound: letter.sound,
+                    meaning: letter.meaning,
+                  })
+            }
             onClick={() => {
               setPicked(letter.letter);
-              onSay(letter);
+              onSay(letter.say);
             }}
           >
             {canSay && <SpeakerIcon on className={s.speaker} />}
@@ -71,6 +84,9 @@ export function MeetStep({
               {letter.letter}
             </span>
             <span className={s.tileSound}>{letter.sound}</span>
+            {letter.meaning != null && (
+              <span className={s.tileMeaning}>{letter.meaning}</span>
+            )}
           </Button>
         ))}
       </div>

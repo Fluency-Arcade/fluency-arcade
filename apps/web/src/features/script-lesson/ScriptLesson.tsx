@@ -1,7 +1,17 @@
 "use client";
 
 import type { AskedScript } from "@fluency-arcade/core/features/level-check/levelCheck";
-import type { PackShell, ScriptLetter } from "@fluency-arcade/core/packs/types";
+import {
+  barGroup,
+  hasChart,
+} from "@fluency-arcade/core/features/script/scriptLesson";
+import type { ToneSyllable } from "@fluency-arcade/core/features/script/tones";
+import type {
+  LanguageInfo,
+  PackShell,
+  ScriptLetter,
+  ScriptTone,
+} from "@fluency-arcade/core/packs/types";
 
 import { packVars } from "../../components/packVars";
 import { PortalRoot } from "../../components/ui/PortalRoot";
@@ -10,6 +20,8 @@ import { DoneStep } from "./DoneStep";
 import { DrillStep } from "./DrillStep";
 import { MeetStep } from "./MeetStep";
 import { ScriptBar } from "./ScriptBar";
+import { ToneDrillStep } from "./ToneDrillStep";
+import { TonesStep } from "./TonesStep";
 import { useScriptLesson } from "./useScriptLesson";
 
 import n from "../../components/nav.module.css";
@@ -19,23 +31,35 @@ import s from "./script.module.css";
 
 /**
  * The script lesson (#995, round 71 option D): the chart strip over each
- * group's MEET and drill, then the end. `leave` is where BACK, SKIP and
- * PLAY go: where the level check that opened it would have gone.
+ * group's MEET and drill, then the end. A pack with tones opens on them and
+ * their drill (Chinese, round 71 option A, #1045), and its characters have
+ * no chart strip. `syllables` are what the tone drill plays. `leave` is
+ * where BACK, SKIP and PLAY go: where the level check that opened it would
+ * have gone.
  */
 export function ScriptLesson({
   pack,
   script,
   letters,
+  tones,
+  syllables,
   leave,
 }: {
   pack: PackShell;
   script: AskedScript;
   letters: ScriptLetter[];
+  tones: ScriptTone[];
+  syllables: ToneSyllable[];
   leave: "/" | "/arcade";
 }) {
-  const lesson = useScriptLesson(letters, pack.meta.target.code);
-  const { state, groups } = lesson;
   const language = pack.meta.target;
+  const lesson = useScriptLesson(
+    letters,
+    tones.length > 0,
+    syllables,
+    language.code,
+  );
+  const { state, groups } = lesson;
 
   return (
     <PortalRoot
@@ -45,17 +69,20 @@ export function ScriptLesson({
       <div className={`${n.screen} ${l.frame}`}>
         <ScriptBar
           script={script}
-          group={state.step === "done" ? groups.length - 1 : state.group}
+          group={barGroup(state, groups.length)}
           of={groups.length}
           leave={leave}
         />
         <main className={s.main}>
-          {state.step !== "done" && (
-            <ChartStrip letters={letters} state={state} language={language} />
-          )}
+          {(state.step === "meet" || state.step === "drill") &&
+            hasChart(letters) && (
+              <ChartStrip letters={letters} state={state} language={language} />
+            )}
+          <ToneSteps lesson={lesson} tones={tones} language={language} />
           {state.step === "meet" && (
             <MeetStep
               key={state.group}
+              script={script}
               letters={groups.at(state.group) ?? []}
               language={language}
               canSay={lesson.canSay}
@@ -76,6 +103,7 @@ export function ScriptLesson({
             <DoneStep
               script={script}
               letters={letters}
+              tones={tones.length}
               language={language}
               leave={leave}
               onAgain={lesson.again}
@@ -85,4 +113,38 @@ export function ScriptLesson({
       </div>
     </PortalRoot>
   );
+}
+
+/** TONES and the tone drill, while the lesson is on them (#1045). */
+function ToneSteps({
+  lesson,
+  tones,
+  language,
+}: {
+  lesson: ReturnType<typeof useScriptLesson>;
+  tones: ScriptTone[];
+  language: LanguageInfo;
+}) {
+  const { state } = lesson;
+
+  if (state.step === "tones") {
+    return (
+      <TonesStep
+        tones={tones}
+        language={language}
+        canSay={lesson.canSay}
+        onSay={lesson.say}
+        onPractise={lesson.practise}
+      />
+    );
+  }
+
+  return state.step === "toneDrill" ? (
+    <ToneDrillStep
+      state={state}
+      tones={tones}
+      onSay={lesson.say}
+      onAnswer={lesson.answer}
+    />
+  ) : null;
 }

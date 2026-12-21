@@ -21,6 +21,7 @@ import type {
   phraseItemSchema,
   scenesSchema,
   scriptLettersSchema,
+  scriptTonesSchema,
   wordItemSchema,
   wordNotesSchema,
 } from "./schema.ts";
@@ -56,6 +57,8 @@ export type SceneLine = Scene["lines"][number];
 
 /** One letter of a pack's script lesson (#995). */
 export type ScriptLetter = z.infer<typeof scriptLettersSchema>[number];
+/** One tone a pack's script lesson teaches first (#1045). */
+export type ScriptTone = z.infer<typeof scriptTonesSchema>[number];
 
 export type WordNote = z.infer<typeof wordNotesSchema>[number];
 

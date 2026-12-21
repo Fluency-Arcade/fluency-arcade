@@ -23,7 +23,7 @@
  *   `madeUpProblems` (`src/packs/madeUp.ts`), and the registry loads it;
  * - an optional `script.json` (the script lesson's letters) passes
  *   `scriptProblems` (`src/features/script/scriptLesson.ts`), and the
- *   registry loads it;
+ *   registry loads it, as it does an optional `tones.json` (its tones);
  * - a word's `topics` are one or two real topic ids, none twice (the schema),
  *   and each pack's askable word count per topic is printed (#593); the
  *   same for a gap sentence's `topics`, with its count per topic (#1004);
@@ -63,6 +63,7 @@ import {
   loadMadeUp,
   loadScenes,
   loadScriptLetters,
+  loadScriptTones,
   packItems,
 } from "../src/packs/index.ts";
 import { madeUpProblems } from "../src/packs/madeUp.ts";
@@ -75,6 +76,7 @@ import {
   madeUpSchema,
   scenesSchema,
   scriptLettersSchema,
+  scriptTonesSchema,
   wordNotesSchema,
 } from "../src/packs/schema.ts";
 import { type Topic, TOPICS } from "../src/packs/topics.ts";
@@ -454,6 +456,22 @@ for (const name of dirs.filter((d) => d.includes("-"))) {
     if ((await loadScriptLetters(name)).length !== script.data.length) {
       fail(name, "script.json has no loader in src/packs/index.ts");
     }
+  }
+
+  const tonesPath = join(PACKS_DIR, name, "tones.json");
+  const tones = existsSync(tonesPath)
+    ? scriptTonesSchema.safeParse(readJson(tonesPath))
+    : null;
+
+  if (tones && !tones.success) {
+    for (const issue of tones.error.issues) {
+      fail(name, `tones.json ${issue.path.join(" ")}: ${issue.message}`);
+    }
+  } else if (
+    tones &&
+    (await loadScriptTones(name)).length !== tones.data.length
+  ) {
+    fail(name, "tones.json has no loader in src/packs/index.ts");
   }
 
   if (failures === 0) {

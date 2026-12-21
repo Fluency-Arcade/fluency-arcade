@@ -18,16 +18,22 @@ import s from "./script.module.css";
 
 const DONE = { step: "done" } as const;
 
-/** HANGUL DONE: the whole chart in teal and its letter count, then AGAIN (group 1) or PLAY (leaves as BACK does). */
+/**
+ * HANGUL DONE: the whole chart in teal and its letter count (CHINESE DONE:
+ * every character learnt, and the tones before them, #1045), then AGAIN (the
+ * first step) or PLAY (leaves as BACK does).
+ */
 export function DoneStep({
   script,
   letters,
+  tones,
   language,
   leave,
   onAgain,
 }: {
   script: AskedScript;
   letters: readonly ScriptLetter[];
+  tones: number;
   language: LanguageInfo;
   leave: "/" | "/arcade";
   onAgain: () => void;
@@ -44,7 +50,7 @@ export function DoneStep({
         <h2 className={s.doneHeading}>{t(`script.${script}.done`)}</h2>
         <ChartStrip letters={letters} state={DONE} language={language} full />
         <span className={s.count}>
-          {t("script.count", { n: letters.length })}
+          {t(`script.${script}.count`, { n: letters.length, tones })}
         </span>
       </section>
       <div className={s.foot}>

@@ -1,0 +1,43 @@
+[
+  {
+    "marks": "āēīōūǖ",
+    "syllable": "mā",
+    "example": "妈",
+    "meaning": "mother",
+    "pitch": [
+      [0, 10],
+      [100, 10]
+    ]
+  },
+  {
+    "marks": "áéíóúǘ",
+    "syllable": "má",
+    "example": "麻",
+    "meaning": "hemp",
+    "pitch": [
+      [0, 34],
+      [100, 6]
+    ]
+  },
+  {
+    "marks": "ǎěǐǒǔǚ",
+    "syllable": "mǎ",
+    "example": "马",
+    "meaning": "horse",
+    "pitch": [
+      [0, 18],
+      [50, 38],
+      [100, 8]
+    ]
+  },
+  {
+    "marks": "àèìòùǜ",
+    "syllable": "mà",
+    "example": "骂",
+    "meaning": "to scold",
+    "pitch": [
+      [0, 6],
+      [100, 38]
+    ]
+  }
+]

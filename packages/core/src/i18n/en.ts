@@ -176,25 +176,50 @@ export const en = {
     pageTitle: "Learn to read",
     group: "GROUP {n} OF {of}",
     groupShort: "{n}/{of}",
+    /** The bar's step while the tones are taught (#1045). */
+    tones: "TONES",
     skip: "SKIP",
     /** The chart strip's name for screen readers. */
     chart: "{done} of {total} letters learnt",
-    meet: "MEET {n} LETTERS",
     meetLabel: "Letters to meet",
-    /** A letter tile's or the drilled letter's name: the letter and its sound. */
+    /** A letter tile's or the drilled letter's name: the letter and its sound, and its meaning where it has one. */
     letter: "{letter}, {sound}",
+    character: "{letter}, {sound}, {meaning}",
     sayLetter: "{letter}: hear it",
     practise: "PRACTISE",
     progress: "Round {n} of {of}",
     sounds: "Sounds",
-    count: "{n} LETTERS",
+    meanings: "Meanings",
+    /** The tones step (#1045): its heading, a tile's label and name, and the tone drill's speaker. */
+    tonesHeading: "{n, plural, =4 {FOUR TONES} other {# TONES}}",
+    tone: "TONE {n}",
+    toneLabel: "Tone {n}: {syllable}, {example}, {meaning}",
+    tonePick: "Tone {n}",
+    tonesLabel: "Tones",
+    hearSyllable: "Hear the syllable",
     again: "AGAIN",
     play: "PLAY",
-    /** By the pack's script: the bar's strip and the end's heading. */
-    hangul: { title: "LEARN HANGUL", done: "HANGUL DONE" },
-    japanese: { title: "LEARN HIRAGANA", done: "HIRAGANA DONE" },
-    han: { title: "LEARN CHINESE", done: "CHINESE DONE" },
+    /** By the pack's script: the bar's strip, MEET's heading, the end's heading and its count (`tones` is how many tones were taught first). */
+    hangul: {
+      title: "LEARN HANGUL",
+      meet: "MEET {n} LETTERS",
+      done: "HANGUL DONE",
+      count: "{n} LETTERS",
+    },
+    japanese: {
+      title: "LEARN HIRAGANA",
+      meet: "MEET {n} LETTERS",
+      done: "HIRAGANA DONE",
+      count: "{n} LETTERS",
+    },
+    han: {
+      title: "LEARN CHINESE",
+      meet: "MEET {n} CHARACTERS",
+      done: "CHINESE DONE",
+      count: "{tones} TONES · {n} CHARACTERS",
+    },
   },
+
   /** A solo game over's offer to move the difficulty, in the games after a level check (board Lv59Adjust). */
   levelNudge: {
     upTitle: "TOO EASY?",

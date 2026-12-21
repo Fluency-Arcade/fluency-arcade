@@ -1,76 +1,102 @@
 import { SCRIPT_LESSON } from "@fluency-arcade/core/config/game";
 import {
-  FIRST_STEP,
+  firstStep,
+  pickResult,
+  rightAnswer,
+  type ScriptCourse,
   scriptGroups,
   scriptLesson,
   type ScriptLessonAction,
   type ScriptLessonState,
 } from "@fluency-arcade/core/features/script/scriptLesson";
+import type { ToneSyllable } from "@fluency-arcade/core/features/script/tones";
 import type { ScriptLetter } from "@fluency-arcade/core/packs/types";
-import { useEffect, useReducer } from "react";
+import { useEffect, useEffectEvent, useReducer } from "react";
 
 import { useSpeech } from "@/features/sound/useSpeech";
 
 const NOTHING = () => {};
 
 /**
- * The script lesson's state from group 1 (nothing is saved, #995), the
- * letters said in the pack's voice, and the beat after a drill pick:
- * right or wrong shows, a wrong pick says the letter, then the next round.
- * `canSay` is false while no voice for the language is known: the
- * letters stay silent.
+ * The script lesson's state from its first step (nothing is saved, #995),
+ * the letters said in the pack's voice, and the beat after a drill pick:
+ * right or wrong shows, a wrong pick says the letter (or the syllable) again,
+ * then the next round. Each tone drill round plays its syllable as it opens
+ * (#1045). `canSay` is false while no voice for the language is known: the
+ * letters stay silent, and PRACTISE on TONES skips the tone drill.
  */
 export function useScriptLesson(
   letters: readonly ScriptLetter[],
+  tones: boolean,
+  syllables: readonly ToneSyllable[],
   lang: string,
 ) {
-  const groups = scriptGroups(letters);
-  const [state, dispatch] = useReducer(
-    (s: ScriptLessonState, a: ScriptLessonAction) => scriptLesson(groups, s, a),
-    FIRST_STEP,
-  );
   const speech = useSpeech(lang);
-  const judged = state.step === "drill" && state.picks.length > state.round;
-  const rightPick =
-    state.step === "drill" &&
-    state.picks.at(state.round) === state.rounds.at(state.round)?.letter.sound;
+  const course: ScriptCourse = {
+    groups: scriptGroups(letters),
+    tones,
+    syllables: speech.canSay ? syllables : [],
+  };
+  const [state, dispatch] = useReducer(
+    (s: ScriptLessonState, a: ScriptLessonAction) => scriptLesson(course, s, a),
+    course,
+    firstStep,
+  );
+  const result = pickResult(state);
+  const syllable =
+    state.step === "toneDrill" ? state.rounds.at(state.round) : undefined;
 
   useEffect(() => {
-    if (!judged) {
+    if (!result) {
       return;
     }
 
     const id = setTimeout(
       () => dispatch({ type: "next" }),
-      rightPick ? SCRIPT_LESSON.rightBeatMs : SCRIPT_LESSON.wrongBeatMs,
+      result === "right"
+        ? SCRIPT_LESSON.rightBeatMs
+        : SCRIPT_LESSON.wrongBeatMs,
     );
 
     return () => clearTimeout(id);
-  }, [judged, rightPick]);
+  }, [result]);
 
-  const say = (letter: ScriptLetter) => {
+  const say = (text: string) => {
     if (speech.canSay) {
-      speech.say(letter.say, NOTHING);
+      speech.say(text, NOTHING);
     }
   };
 
-  const answer = (sound: string) => {
-    if (state.step !== "drill" || judged) {
+  const sayRound = useEffectEvent(say);
+
+  // A tone drill round's syllable plays as the round opens: it is the question.
+  useEffect(() => {
+    if (syllable) {
+      sayRound(syllable.say);
+    }
+  }, [syllable]);
+
+  const answer = (picked: string) => {
+    const right = rightAnswer(state);
+
+    if (right == null || result != null) {
       return;
     }
 
-    const letter = state.rounds.at(state.round)?.letter;
+    dispatch({ type: "answer", answer: picked });
 
-    dispatch({ type: "answer", sound });
-
-    if (letter && sound !== letter.sound) {
-      say(letter);
+    if (picked !== right) {
+      say(
+        state.step === "drill"
+          ? (state.rounds.at(state.round)?.letter.say ?? "")
+          : (syllable?.say ?? ""),
+      );
     }
   };
 
   return {
     state,
-    groups,
+    groups: course.groups,
     canSay: speech.canSay,
     say,
     answer,
