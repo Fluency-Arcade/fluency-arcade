@@ -6,7 +6,7 @@ import { useTranslations } from "use-intl";
 
 import { Screen } from "@/components/Screen";
 import { PixelButton } from "@/components/ui/PixelButton";
-import { DuelFrame } from "@/features/duel/DuelFrame";
+import { DuelFrame, HudRow } from "@/features/duel/DuelFrame";
 import { colors, fonts } from "@/theme/theme";
 
 import { LineSquares } from "./LineSquares";
@@ -45,26 +45,26 @@ export function ListenScreen({
   }, [mark, scene.id]);
 
   return (
-    <Screen>
-      <DuelFrame
-        name={t("story.listen")}
-        onBack={onBack}
-        backLabel={t("nav.backAria")}
-      >
+    <Screen game>
+      <DuelFrame onBack={onBack} backLabel={t("nav.backAria")}>
+        <HudRow>
+          <View style={styles.squares}>
+            <LineSquares
+              states={scene.lines.map((_, i) =>
+                i < listen.index
+                  ? "heard"
+                  : i === listen.index
+                    ? "now"
+                    : "toCome",
+              )}
+              label={t("story.linesAria", {
+                n: listen.index + 1,
+                total: scene.lines.length,
+              })}
+            />
+          </View>
+        </HudRow>
         <View style={styles.board}>
-          <LineSquares
-            states={scene.lines.map((_, i) =>
-              i < listen.index
-                ? "heard"
-                : i === listen.index
-                  ? "now"
-                  : "toCome",
-            )}
-            label={t("story.linesAria", {
-              n: listen.index + 1,
-              total: scene.lines.length,
-            })}
-          />
           <ListenThread
             scene={scene}
             grammar={grammar}
@@ -118,7 +118,8 @@ function ListenNav({
 }
 
 const styles = StyleSheet.create({
-  board: { flex: 1, gap: 18, paddingHorizontal: 16, paddingTop: 30 },
+  squares: { flex: 1 },
+  board: { flex: 1, gap: 18, paddingHorizontal: 16, paddingTop: 12 },
   outlined: {
     backgroundColor: colors.board,
     borderColor: colors.ink,

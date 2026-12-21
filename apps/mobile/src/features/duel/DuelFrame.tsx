@@ -1,11 +1,10 @@
-import type { ReactNode } from "react";
+import { createContext, type ReactNode, use } from "react";
 import {
   Animated,
   KeyboardAvoidingView,
   Pressable,
   ScrollView,
   StyleSheet,
-  Text,
   View,
 } from "react-native";
 import { useTranslations } from "use-intl";
@@ -15,7 +14,8 @@ import { SoundButton } from "@/features/sound/SoundButton";
 import { keyframes } from "@/lib/pixelSteps";
 import { useReduceMotion } from "@/lib/useReduceMotion";
 import { useSpriteClock } from "@/lib/useSpriteClock";
-import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
+import { useTablet } from "@/lib/useTablet";
+import { BORDER, colors, pixelShadow } from "@/theme/theme";
 
 /** BACK's pixel `<`, the web's 4 × 7 chevron. */
 const CHEVRON = [
@@ -35,38 +35,40 @@ const JOLT = {
 };
 const JOLT_X = [0, -10, 10, -8, 8, -4, 0, 0];
 
+/** What the frame hands its HUD row: where BACK goes, and the status beside the sound button. */
+type FrameNav = { onBack: () => void; backLabel?: string; status?: ReactNode };
+
+const FrameNavContext = createContext<FrameNav | null>(null);
+
 /**
- * The frame every game plays in: BACK to the ARCADE list and the
- * sound button in the bar above the board, both frameless lilac glyphs
- * (round 54, option A's, as the app duel board draws BACK: the `<` alone), and the game's name on a plate set into the board's top edge. The
+ * The frame every game plays in (round 74, option A): on a phone the board
+ * runs edge to edge, on a tablet it is a card 720 wide. BACK to the ARCADE
+ * list and the sound button sit at the ends of the game's HUD row
+ * (`HudRow`), both frameless lilac glyphs; no game has a name plate. The
  * board shrinks to stay above the keyboard. `backLabel` names where BACK
- * goes for screen readers, the menu unless told. `status` sits in the bar
- * beside the sound button (the daily quiz's "3 / 5"). The board jolts on
+ * goes for screen readers, the menu unless told. `status` sits in the HUD
+ * row beside the sound button (the daily quiz's "3 / 5"). The board jolts on
  * each new `jolt` (the game's `hurtKey`), still with Reduce Motion. With
- * `scroll` the bar and board scroll when the board can't shrink enough (a
- * game whose floor has a minimum, on a short phone with the keyboard up), as
- * the web's page does, and Android keeps the focused box in view; `scroll`
- * "fixed" holds them to the screen's height, for a game over that scrolls its
- * own panel. A tap anywhere leaves the keyboard up, as without the scroll:
- * the answer box keeps it between rounds.
+ * `scroll` the board scrolls when it can't shrink enough (a game whose floor
+ * has a minimum, on a short phone with the keyboard up), as the web's page
+ * does, and Android keeps the focused box in view; `scroll` "fixed" holds it
+ * to the screen's height, for a game over that scrolls its own panel. A tap
+ * anywhere leaves the keyboard up, as without the scroll: the answer box
+ * keeps it between rounds.
  */
 export function DuelFrame({
-  name,
   onBack,
   backLabel,
   status,
   jolt = 0,
   scroll,
   children,
-}: {
-  name: string;
-  onBack: () => void;
-  backLabel?: string;
-  status?: ReactNode;
+}: FrameNav & {
   jolt?: number;
   scroll?: "grow" | "fixed";
   children: ReactNode;
 }) {
+  const tablet = useTablet();
   const reduceMotion = useReduceMotion();
   const clock = useSpriteClock({
     ms: JOLT.ms,
@@ -82,15 +84,17 @@ export function DuelFrame({
   });
 
   const content = (
-    <>
-      <FrameBar onBack={onBack} backLabel={backLabel} status={status} />
-      <Animated.View style={[styles.board, { transform: [{ translateX }] }]}>
-        <Text accessibilityRole="header" style={styles.namePlate}>
-          {name.toUpperCase()}
-        </Text>
+    <Animated.View
+      style={[
+        styles.board,
+        tablet && styles.card,
+        { transform: [{ translateX }] },
+      ]}
+    >
+      <FrameNavContext value={{ onBack, backLabel, status }}>
         {children}
-      </Animated.View>
-    </>
+      </FrameNavContext>
+    </Animated.View>
   );
 
   return (
@@ -112,8 +116,28 @@ export function DuelFrame({
 }
 
 /**
- * The game bar: BACK's frameless `<`, then `lead` beside it (the daily
- * learn screen's DAILY strip), `status` at the right, and the sound button.
+ * A game's HUD row: BACK first, then the game's own parts (hearts, stage,
+ * score), the frame's status and the sound button last. Tighter on a phone
+ * (round 74's HUD padding, 6).
+ */
+export function HudRow({ children }: { children: ReactNode }) {
+  const nav = use(FrameNavContext);
+  const tablet = useTablet();
+
+  return (
+    <View style={[styles.hud, tablet ? styles.hudTablet : styles.hudPhone]}>
+      {nav && <BackButton onBack={nav.onBack} label={nav.backLabel} onBoard />}
+      {children}
+      {nav?.status}
+      {nav && <SoundButton frameless onBoard />}
+    </View>
+  );
+}
+
+/**
+ * The game bar of a screen with no HUD (the daily learn screen): BACK's
+ * frameless `<`, then `lead` beside it (its DAILY strip), `status` at the
+ * right, and the sound button.
  */
 export function FrameBar({
   onBack,
@@ -126,24 +150,9 @@ export function FrameBar({
   lead?: ReactNode;
   status?: ReactNode;
 }) {
-  const t = useTranslations();
-
   return (
     <View style={styles.bar}>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={backLabel ?? t("menuAria")}
-        onPress={onBack}
-        style={styles.back}
-      >
-        {({ pressed }) => (
-          <PixelArt
-            rows={CHEVRON}
-            px={2}
-            color={pressed ? colors.accent : colors.line}
-          />
-        )}
-      </Pressable>
+      <BackButton onBack={onBack} label={backLabel} />
       {lead}
       <View style={styles.status}>{status}</View>
       <SoundButton frameless />
@@ -151,9 +160,47 @@ export function FrameBar({
   );
 }
 
+/** BACK: the frameless pixel `<`, accent while pressed; on the light board (`onBoard`), muted, dark while pressed. */
+function BackButton({
+  onBack,
+  label,
+  onBoard = false,
+}: {
+  onBack: () => void;
+  label?: string;
+  onBoard?: boolean;
+}) {
+  const t = useTranslations();
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label ?? t("menuAria")}
+      onPress={onBack}
+      style={styles.back}
+    >
+      {({ pressed }) => (
+        <PixelArt
+          rows={CHEVRON}
+          px={2}
+          color={
+            onBoard
+              ? pressed
+                ? colors.ink
+                : colors.muted
+              : pressed
+                ? colors.accent
+                : colors.line
+          }
+        />
+      )}
+    </Pressable>
+  );
+}
+
 const styles = StyleSheet.create({
-  fill: { flex: 1, gap: 14 },
-  scrollGrow: { flexGrow: 1, gap: 14 },
+  fill: { flex: 1 },
+  scrollGrow: { flexGrow: 1 },
   bar: {
     flexDirection: "row",
     alignItems: "center",
@@ -168,29 +215,24 @@ const styles = StyleSheet.create({
     minWidth: 44,
     minHeight: 44,
   },
-  board: {
-    flex: 1,
-    // Room for the board's shadow.
+  board: { flex: 1, backgroundColor: colors.board },
+  // A tablet's card: 720 wide (round 74's slider), with room for its shadow.
+  card: {
+    width: "100%",
+    maxWidth: 720,
+    alignSelf: "center",
     marginRight: 8,
     marginBottom: 8,
-    backgroundColor: colors.board,
     borderWidth: BORDER,
     borderColor: colors.ink,
     boxShadow: pixelShadow(8),
   },
-  // The game's name on a dark plate set into the board's top edge.
-  namePlate: {
-    position: "absolute",
-    top: -BORDER,
-    alignSelf: "center",
-    zIndex: 1,
-    paddingHorizontal: 17,
-    paddingTop: 5,
-    paddingBottom: 3,
-    fontFamily: fonts.pixelBold,
-    fontSize: 16,
-    letterSpacing: 2,
-    color: colors.board,
-    backgroundColor: colors.ink,
+  hud: { flexDirection: "row", alignItems: "center" },
+  hudPhone: { gap: 6, paddingVertical: 6, paddingLeft: 4, paddingRight: 2 },
+  hudTablet: {
+    gap: 10,
+    paddingHorizontal: 16,
+    paddingTop: 22,
+    paddingBottom: 10,
   },
 });

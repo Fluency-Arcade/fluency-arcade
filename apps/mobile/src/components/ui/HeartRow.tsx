@@ -39,6 +39,7 @@ export function HeartRow({
   breakingIndex = null,
   fxKey = 0,
   pulseIndex = null,
+  px = HEART_PX,
 }: {
   count: number;
   max: number;
@@ -47,6 +48,8 @@ export function HeartRow({
   breakingIndex?: number | null;
   fxKey?: number;
   pulseIndex?: number | null;
+  /** One pixel's size: smaller in a phone's game HUD. */
+  px?: number;
 }) {
   const still = useReduceMotion();
 
@@ -55,18 +58,19 @@ export function HeartRow({
       accessible
       accessibilityRole="image"
       accessibilityLabel={label}
-      style={styles.row}
+      style={[styles.row, { gap: px * 1.5 }]}
     >
       {/* Index keys: the hearts are fixed while shown; a breaking one is drawn afresh. */}
       {Array.from({ length: max }, (_, i) =>
         i === breakingIndex ? (
-          <BreakingHeart key={`b-${fxKey}`} still={still} />
+          <BreakingHeart key={`b-${fxKey}`} still={still} px={px} />
         ) : (
           <PulsingHeart
             key={i}
             full={i < count}
             color={color}
             still={still || i !== pulseIndex}
+            px={px}
           />
         ),
       )}
@@ -75,17 +79,21 @@ export function HeartRow({
 }
 
 /** One heart, full (with its shine) or empty. */
-function Heart({ full, color }: { full: boolean; color: string }) {
+function Heart({
+  full,
+  color,
+  px,
+}: {
+  full: boolean;
+  color: string;
+  px: number;
+}) {
   return (
     <>
-      <PixelArt
-        rows={HEART_ROWS}
-        px={HEART_PX}
-        color={full ? color : colors.line}
-      />
+      <PixelArt rows={HEART_ROWS} px={px} color={full ? color : colors.line} />
       {full && (
         <View style={StyleSheet.absoluteFill}>
-          <PixelArt rows={SHINE} px={HEART_PX} color="#fff" />
+          <PixelArt rows={SHINE} px={px} color="#fff" />
         </View>
       )}
     </>
@@ -97,10 +105,12 @@ function PulsingHeart({
   full,
   color,
   still,
+  px,
 }: {
   full: boolean;
   color: string;
   still: boolean;
+  px: number;
 }) {
   const clock = useSpriteClock({ ms: PULSE.ms, easing: PULSE.easing, still });
   const scale = clock.interpolate({
@@ -110,13 +120,13 @@ function PulsingHeart({
 
   return (
     <Animated.View style={{ transform: [{ scale }] }}>
-      <Heart full={full} color={color} />
+      <Heart full={full} color={color} px={px} />
     </Animated.View>
   );
 }
 
 /** The heart that just broke: empty, jolting under a white flash; a steady flash and no jolt with Reduce Motion. */
-function BreakingHeart({ still }: { still: boolean }) {
+function BreakingHeart({ still, px }: { still: boolean; px: number }) {
   const flash = still ? STEADY : FLASH;
   const flashClock = useSpriteClock({
     ms: flash.ms,
@@ -149,14 +159,14 @@ function BreakingHeart({ still }: { still: boolean }) {
 
   return (
     <Animated.View style={jolt}>
-      <Heart full={false} color={colors.line} />
+      <Heart full={false} color={colors.line} px={px} />
       <Animated.View style={[StyleSheet.absoluteFill, { opacity }]}>
-        <PixelArt rows={HEART_ROWS} px={HEART_PX} color="#fff" />
+        <PixelArt rows={HEART_ROWS} px={px} color="#fff" />
       </Animated.View>
     </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: "row", gap: HEART_PX * 1.5 },
+  row: { flexDirection: "row" },
 });

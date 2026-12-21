@@ -11,11 +11,21 @@ import { useSoundToggle } from "./useSoundToggle";
  * device. Its name never changes; its checked state says whether sound is
  * on. Speech in Listening plays either way. `frameless` draws it as round
  * 54 option A's glyph (a game bar's): a lilac speaker with no 4px box,
- * yellow while pressed.
+ * yellow while pressed. `onBoard` (a game's HUD row, round 74): the
+ * glyph in muted ink on the light board, dark while pressed.
  */
-export function SoundButton({ frameless = false }: { frameless?: boolean }) {
+export function SoundButton({
+  frameless = false,
+  onBoard = false,
+}: {
+  frameless?: boolean;
+  onBoard?: boolean;
+}) {
   const t = useTranslations();
   const { on, toggle } = useSoundToggle();
+  const glyph = onBoard
+    ? { color: colors.muted, pressed: colors.ink, wave: colors.muted }
+    : { color: colors.line, pressed: colors.accent, wave: colors.accent };
 
   return (
     <Pressable
@@ -33,9 +43,9 @@ export function SoundButton({ frameless = false }: { frameless?: boolean }) {
         <Speaker
           on={on}
           color={
-            frameless ? (pressed ? colors.accent : colors.line) : colors.board
+            frameless ? (pressed ? glyph.pressed : glyph.color) : colors.board
           }
-          waveColor={colors.accent}
+          waveColor={glyph.wave}
         />
       )}
     </Pressable>

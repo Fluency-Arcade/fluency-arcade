@@ -52,8 +52,8 @@ export function TicketOfficeScreen({
   useSaveDuel({ packId, minigameId: "numbers", direction: null }, state);
 
   return (
-    <Screen>
-      <DuelFrame name={t("modes.numbers")} onBack={onBack} jolt={state.hurtKey}>
+    <Screen game>
+      <DuelFrame onBack={onBack} jolt={state.hurtKey}>
         <Hud state={state} arcade combo />
         {state.phase === "gameOver" ? (
           <>

@@ -24,7 +24,6 @@ import { usePlayedTopic } from "@/features/arcade/useChips";
 import { LevelNudge } from "@/features/level-check/LevelNudge";
 import { useSettings } from "@/features/settings/SettingsProvider";
 import { DanceScene } from "@/game/minigames/listening/DanceScene";
-import { minigameName } from "@/game/minigames/minigameName";
 import {
   MINIGAME_RULES,
   type MobileRoundMinigameId,
@@ -65,7 +64,6 @@ export function Duel({
   /** The items a practice duel asks; null for a duel of the whole pool. */
   practice?: readonly string[] | null;
 }) {
-  const t = useTranslations();
   const packId = pack.meta.id;
   // A practice duel has no best, and deals only its items, already counted as missed.
   const enabled = !practice;
@@ -96,9 +94,8 @@ export function Duel({
   );
 
   return (
-    <Screen>
+    <Screen game>
       <DuelFrame
-        name={minigameName(t, minigameId)}
         onBack={onBack}
         jolt={state.hurtKey}
         scroll={
