@@ -194,6 +194,12 @@
   padding-block: 6px;
 }
 
+/* A character's pinyin in the words font, as board zh-A-meet: the pixel font's widest (chuáng) overran a 320px phone's tile. */
+.tile:has(.tileMeaning) .tileSound {
+  font-family: var(--font-words);
+  letter-spacing: 0;
+}
+
 .tileMeaning {
   max-width: 100%;
   font-family: var(--font-words);
