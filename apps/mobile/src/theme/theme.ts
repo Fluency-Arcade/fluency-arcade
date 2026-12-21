@@ -73,8 +73,8 @@ export const PHONE_HEART_PX = 3;
 /** From this width the screen is a tablet's (the web's 600px breakpoint): a game keeps its card, study mode its panel. */
 export const TABLET_WIDTH = 600;
 
-/** Under this height a phone is short (an iPhone SE's 667 included): Ticket office folds REPLAY and SLOWER beside the ticket while the keyboard is up (#1173). */
-export const SHORT_HEIGHT = 700;
+/** Under this height a phone is short (an iPhone SE's 667 and 360x780 included): Ticket office folds REPLAY and SLOWER beside the ticket while the keyboard is up (#1173). */
+export const SHORT_HEIGHT = 800;
 
 /** The dark grid's cell. */
 export const GRID_CELL = 16;
