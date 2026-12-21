@@ -21,9 +21,8 @@ import s from "./script.module.css";
 /**
  * The tone drill (#1045): its rounds as squares over a big speaker that
  * plays the round's syllable again, and the tones' pitch lines to pick from
- * (tap, or keys 1 to 4). Once picked, the syllable's reading shows under the
- * speaker (its line kept from the start, so nothing moves); a right pick
- * shows teal, a wrong one red with the right one teal.
+ * (tap, or keys 1 to 4). Once picked, a right pick shows teal, a wrong one
+ * red with the right one teal.
  */
 export function ToneDrillStep({
   state,
@@ -74,9 +73,6 @@ export function ToneDrillStep({
         >
           <SpeakerIcon on className={s.listenIcon} />
         </Button>
-        <span className={`${s.reveal} ${result ? "" : s.unseen}`}>
-          {syllable.reading}
-        </span>
       </div>
       <div
         ref={rowRef}
