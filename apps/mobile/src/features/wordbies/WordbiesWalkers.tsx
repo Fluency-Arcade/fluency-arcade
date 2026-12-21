@@ -35,10 +35,12 @@ const heldX = (wordbie: Wordbie, at: number, scene: SceneSize) =>
 
 /**
  * A Wordbie walking at Stik: from the scene's right edge to Stik over its
- * walk time, one step a walk frame, started `walked` ms in. It stops where
- * it is while the run is paused, and is remounted when the run comes back,
- * so its walk always matches the run clock. From half its walk its tag fills
- * in its answer as of `at`, the run clock's last beat.
+ * walk time, one step a walk frame, started `walked` ms in (`walkedAt`, read
+ * once when it mounts, so a later beat doesn't restart the walk). It stops
+ * where it is while the run is paused, and is remounted when the run comes
+ * back, so its walk always matches the run clock, even when it is drawn late
+ * (#1114). From half its walk its tag fills in its answer as of `at`, the run
+ * clock's last beat.
  */
 export function Walker({
   wordbie,
@@ -58,7 +60,8 @@ export function Walker({
   still: boolean;
 }) {
   const { walkMs } = wordbie;
-  const [progress] = useState(() => new Animated.Value(walked / walkMs));
+  const [startedIn] = useState(walked);
+  const [progress] = useState(() => new Animated.Value(startedIn / walkMs));
 
   useEffect(() => {
     if (paused) {
@@ -67,7 +70,7 @@ export function Walker({
 
     const walk = Animated.timing(progress, {
       toValue: 1,
-      duration: Math.max(0, walkMs - walked),
+      duration: Math.max(0, walkMs - startedIn),
       easing: LINEAR,
       useNativeDriver: true,
     });
@@ -75,7 +78,7 @@ export function Walker({
     walk.start();
 
     return () => walk.stop();
-  }, [progress, paused, walkMs, walked]);
+  }, [progress, paused, walkMs, startedIn]);
 
   const translateX = progress.interpolate(
     stepRange(walkSteps(walkMs), scene.width - STOP, 0),

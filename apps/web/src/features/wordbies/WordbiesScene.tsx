@@ -5,7 +5,7 @@ import {
   arrivesAt,
   type Fallen,
   type Reached,
-  walkedAtResume,
+  walkedAt,
   type Wordbie,
   type WordbiesState,
 } from "@fluency-arcade/core/features/wordbies/wordbies";
@@ -22,6 +22,7 @@ import {
   useEffect,
   useEffectEvent,
   useRef,
+  useState,
 } from "react";
 
 import { LangSpan } from "../../components/LangSpan";
@@ -42,9 +43,11 @@ const heldStyle = (wordbie: Wordbie, at: number) =>
 
 /**
  * A Wordbie walking at Stik: its CSS walk runs from the scene's right edge to
- * Stik over its walk time, started `walked` ms in. It is paused with the
- * scene, and remounted when the run comes back, so a hidden tab that kept the
- * walk going can't put it ahead of the run clock. From half its walk its tag
+ * Stik over its walk time, started `walked` ms in (`walkedAt`, read once
+ * when it mounts, so a later render doesn't move the walk's start). It is
+ * paused with the scene, and remounted when the run comes back, so a hidden
+ * tab that kept the walk going can't put it ahead of the run clock, and one
+ * drawn late stands where the run says (#1114). From half its walk its tag
  * fills in its answer under the prompt (`hint`, null until a letter shows).
  */
 function Walker({
@@ -58,8 +61,9 @@ function Walker({
   closest: boolean;
   hint: string | null;
 }) {
+  const [startedIn] = useState(walked);
   const style = {
-    "--walked": `${walked}ms`,
+    "--walked": `${startedIn}ms`,
     "--walk": `${wordbie.walkMs}ms`,
     "--steps": Math.round(wordbie.walkMs / WALK_FRAME_MS),
     "--level": wordbie.tagLevel,
@@ -202,7 +206,7 @@ export function WordbiesScene({
           <Walker
             key={`${b.id}-${state.resumedAt ?? 0}`}
             wordbie={b}
-            walked={walkedAtResume(state, b)}
+            walked={walkedAt(state, b)}
             closest={b === closest}
             hint={hintAt(b, state.clockAt)}
           />
