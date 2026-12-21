@@ -19,19 +19,22 @@ import { BlankTicket, Ticket } from "./Ticket";
 export function TicketStrip({
   state,
   spoken,
+  roundNo,
+  waiting,
   folded,
   onSubmit,
 }: {
   state: DuelState;
   /** The round's saying, shared with the traveller's bubble. */
   spoken: ReturnType<typeof useSpokenWord>;
+  roundNo: number;
+  /** The ready screen or the countdown: the blank ticket. */
+  waiting: boolean;
   folded: boolean;
   onSubmit: (answer: string) => void;
 }) {
   const t = useTranslations();
-  const { round, phase, outcome, rounds } = state;
-  const roundNo = rounds.length - (outcome ? 1 : 0);
-  const waiting = phase === "idle" || phase === "countdown";
+  const { round, phase, outcome } = state;
 
   return (
     <View style={[styles.strip, folded && styles.folded]}>
