@@ -1455,6 +1455,8 @@ test.describe("the script lesson on zh-en", () => {
   test("FOUR TONES, every group of characters and each drill's meanings fit a 320px phone", async ({
     page,
   }) => {
+    // All 20 groups and their 160 drill rounds, each measured.
+    test.slow();
     await page.clock.install();
     await page.setViewportSize({ width: 320, height: 700 });
     await page.goto("/read");

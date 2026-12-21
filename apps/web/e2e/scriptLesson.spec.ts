@@ -382,6 +382,8 @@ test.describe("on the Chinese pack", () => {
     test("a double-click on AGAIN at CHINESE DONE opens TONES, not past them", async ({
       page,
     }) => {
+      // All 20 groups and their 160 drill rounds to reach CHINESE DONE.
+      test.slow();
       await page.goto("/read");
 
       const practise = page.getByRole("button", {
