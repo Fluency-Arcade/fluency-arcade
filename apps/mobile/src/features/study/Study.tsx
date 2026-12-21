@@ -8,6 +8,7 @@ import { useWindowDimensions } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { Screen } from "@/components/Screen";
+import { TABLET_WIDTH } from "@/theme/theme";
 
 import { BoardScreen } from "./BoardScreen";
 import { FlashcardSession } from "./FlashcardSession";
@@ -17,9 +18,6 @@ import { studyShelfQuery } from "./studyQueries";
 import { StudySkeleton } from "./StudySkeleton";
 import { type LinkedSet, useStudyBoard } from "./useStudyBoard";
 import { useStudyRun } from "./useStudyRun";
-
-/** From this width the screen is a tablet's: the labels beside the rows, YOUR SESSION a panel. */
-const TABLET_WIDTH = 600;
 
 /**
  * Study mode (#780, #1094): the options board and YOUR SESSION, or a

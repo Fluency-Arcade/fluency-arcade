@@ -76,10 +76,9 @@ export function StoryGame({
   }, []);
 
   return (
-    <Screen>
+    <Screen game>
       <DuelFrame
         jolt={state.hurtKey}
-        name={scene.name}
         onBack={onBack}
         backLabel={t("nav.backAria")}
       >

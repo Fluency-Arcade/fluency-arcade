@@ -73,10 +73,9 @@ export function Wordbies({
   );
 
   return (
-    <Screen>
+    <Screen game>
       <DuelFrame
         jolt={hurtKey}
-        name={t("wordbies.name")}
         onBack={onBack}
         backLabel={t("wordbies.backAria")}
       >
