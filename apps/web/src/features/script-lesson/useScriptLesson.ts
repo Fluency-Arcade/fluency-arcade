@@ -11,7 +11,7 @@ import {
 } from "@fluency-arcade/core/features/script/scriptLesson";
 import type { ToneSyllable } from "@fluency-arcade/core/features/script/tones";
 import type { ScriptLetter } from "@fluency-arcade/core/packs/types";
-import { useEffect, useEffectEvent, useReducer } from "react";
+import { useEffect, useEffectEvent, useReducer, useRef } from "react";
 
 import { useSpeech } from "@/features/sound/useSpeech";
 
@@ -23,7 +23,9 @@ const NOTHING = () => {};
  * right or wrong shows, a wrong pick says the letter (or the syllable) again,
  * then the next round. Each tone drill round plays its syllable as it opens
  * (#1045). `canSay` is false while no voice for the language is known: the
- * letters stay silent, and PRACTISE on TONES skips the tone drill.
+ * letters stay silent. PRACTISE on TONES skips the tone drill only once the
+ * voices are known and none speaks the language: pressed while they aren't
+ * known yet, it waits for them, then goes on.
  */
 export function useScriptLesson(
   letters: readonly ScriptLetter[],
@@ -45,6 +47,18 @@ export function useScriptLesson(
   const result = pickResult(state);
   const syllable =
     state.step === "toneDrill" ? state.rounds.at(state.round) : undefined;
+  const voicesKnown = speech.canSay || speech.voiceless;
+  // PRACTISE on TONES pressed before the voices are known.
+  const practiseWaiting = useRef(false);
+  const practiseNow = () =>
+    dispatch({ type: "practise", seed: String(Math.random()) });
+
+  useEffect(() => {
+    if (voicesKnown && practiseWaiting.current) {
+      practiseWaiting.current = false;
+      practiseNow();
+    }
+  }, [voicesKnown]);
 
   useEffect(() => {
     if (!result) {
@@ -100,7 +114,13 @@ export function useScriptLesson(
     canSay: speech.canSay,
     say,
     answer,
-    practise: () => dispatch({ type: "practise", seed: String(Math.random()) }),
+    practise: () => {
+      if (state.step === "tones" && !voicesKnown) {
+        practiseWaiting.current = true;
+      } else {
+        practiseNow();
+      }
+    },
     again: () => dispatch({ type: "again" }),
   };
 }

@@ -312,6 +312,52 @@ test.describe("on the Chinese pack", () => {
     await expect.poll(() => lastSaid(page)).toBe(letter.say);
   });
 
+  test("PRACTISE pressed before the voices are known waits for them, then opens the tone drill", async ({
+    context,
+    page,
+  }) => {
+    // Chrome's way: no voices at first, then they arrive with `voiceschanged`.
+    await context.addInitScript(() => {
+      const synth = window.speechSynthesis;
+      const voices = synth.getVoices.bind(synth);
+      let arrived = false;
+
+      synth.getVoices = () => (arrived ? voices() : []);
+      Object.assign(window, {
+        e2eVoicesArrive: () => {
+          arrived = true;
+          synth.dispatchEvent(new Event("voiceschanged"));
+        },
+      });
+    });
+    await page.goto("/read");
+
+    const practise = page.getByRole("button", {
+      name: en.script.practise,
+      exact: true,
+    });
+
+    await expectHydrated(practise);
+    // Time stops, so the voices aren't given up for none while PRACTISE waits.
+    await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1));
+    await practise.click();
+    await expect(
+      page.getByRole("heading", { name: t("script.tonesHeading", { n: 4 }) }),
+    ).toBeVisible();
+    await page.evaluate(() => {
+      (window as unknown as { e2eVoicesArrive: () => void }).e2eVoicesArrive();
+    });
+    await expect(round(page, 1)).toBeVisible();
+    // The first round plays its syllable once the voice is known.
+    await expect
+      .poll(async () => {
+        const said = await lastSaid(page);
+
+        return syllables.some((x) => x.say === said);
+      })
+      .toBe(true);
+  });
+
   test.describe("with no Chinese voice", () => {
     test.use({ voiceLang: "ko-KR" });
 
