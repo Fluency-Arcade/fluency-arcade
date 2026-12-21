@@ -15,8 +15,8 @@ export const MINIGAME_PROMPT_KINDS = {
   // A shown word or sentence typed out: its own kind, so copying text never counts as a recall miss elsewhere.
   "typing-race": ["typing"],
   // Hear the target word and type it: Word Strike's base → target kind, as the player makes the word (#804).
-  // SENTENCES counts under the gap sentence heard, as Sentence building does. The phone app still
-  // picks the meaning from four, under target → base, until it types too.
+  // SENTENCES counts under the gap sentence heard, as Sentence building does. Target → base stays
+  // for a phone app from before it typed too (#1107), which picked the meaning from four.
   listening: ["toTarget", "toBase", "gap"],
   // Number prompts are generated, not pack items: none is kept in word history.
   numbers: [],

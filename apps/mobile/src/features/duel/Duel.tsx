@@ -1,6 +1,9 @@
 import { missesOf } from "@fluency-arcade/core/game/duel";
 import { hasListeningSentences } from "@fluency-arcade/core/game/minigames/listening/listeningRounds";
-import { duelDirection } from "@fluency-arcade/core/game/minigames/shared/ids";
+import {
+  duelDirection,
+  promptKindsOf,
+} from "@fluency-arcade/core/game/minigames/shared/ids";
 import type { Difficulty, Direction } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useQuery } from "@tanstack/react-query";
@@ -15,7 +18,6 @@ import { minigameName } from "@/game/minigames/minigameName";
 import {
   MINIGAME_RULES,
   type MobileRoundMinigameId,
-  phonePromptKinds,
 } from "@/game/minigames/mobileMinigames";
 import { useSoloDuel } from "@/game/useSoloDuel";
 
@@ -60,7 +62,7 @@ export function Duel({
     enabled,
   });
   const { text, arcade, topic } = useListeningPlay(minigameId, pack, practice);
-  const kinds = phonePromptKinds(minigameId, direction, text);
+  const kinds = promptKindsOf(minigameId, direction, text);
   const { data: due } = useQuery({ ...dueQuery(packId, kinds), enabled });
   const { data: missed } = useQuery({ ...missedQuery(packId, kinds), enabled });
   const { state, fuseLit, start, submit, spoken } = useSoloDuel(

@@ -230,10 +230,9 @@ export const es = {
     slower: "MÁS LENTO",
     slowerAria: "Escucharlo otra vez, más despacio",
     textLabel: "Texto para escuchar",
-    meaningsLabel: "Significados",
-    pickDescription:
-      "Escucha una palabra o una frase en {language} y elige su significado entre cuatro opciones. Necesita sonido.",
     appName: "Escucha",
+    appDescription:
+      "Escucha una palabra o una frase en {language} y escribe lo que oyes. Necesita sonido.",
     answerLabel: "Escribe lo que oyes",
     meaningLabel: "Escribe lo que significa",
     picksLabel: "Elige lo que oyes",
@@ -1274,7 +1273,7 @@ export const es = {
         difficulty:
           "La dificultad es el nivel del elemento, como lo nombra el filtro de Dificultad del Cuaderno.",
         prompt:
-          "Las palabras del Duelo de baile cuentan en {listening} en la web (en la app del móvil, en el otro sentido hasta que también se escriba); sus frases y Construir frases, en frases con huecos. Una fila de pregunta cuenta tarjetas SABIDAS: un elemento puede estar sabido en un sentido y no en otro.",
+          "Las palabras del Duelo de baile cuentan en {listening}; sus frases y Construir frases, en frases con huecos. Una fila de pregunta cuenta tarjetas SABIDAS: un elemento puede estar sabido en un sentido y no en otro.",
         topic:
           "Una fila de tema cuenta todas sus palabras de este paquete, jugadas o no, como las ofrece el ajuste de TEMA; una palabra en dos temas cuenta en ambos.",
         grammar:
