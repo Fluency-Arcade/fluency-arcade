@@ -116,6 +116,7 @@ describe("learnPaths", () => {
       "/learn/japanese",
       "/learn/chinese",
       "/learn/english-for-korean-speakers",
+      "/learn/english-for-spanish-speakers",
     ]);
   });
 });
@@ -123,7 +124,13 @@ describe("learnPaths", () => {
 describe("learnAlternates", () => {
   it("is none for a course no other course teaches in another language", () => {
     assert.equal(learnAlternates(korean), undefined);
-    assert.equal(learnAlternates(englishForKorean), undefined);
+  });
+
+  it("names the English courses by their base language", () => {
+    assert.deepEqual(learnAlternates(englishForKorean), {
+      ko: "/learn/english-for-korean-speakers",
+      es: "/learn/english-for-spanish-speakers",
+    });
   });
 
   it("names every course of the same target language's page by its base language", () => {

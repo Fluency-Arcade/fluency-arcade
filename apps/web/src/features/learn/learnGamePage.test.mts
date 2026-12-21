@@ -64,10 +64,13 @@ describe("learnGamePath", () => {
 describe("learnGameAlternates", () => {
   it("is none for a course no other course teaches in another language", async () => {
     assert.equal(await learnGameAlternates(pack.meta, "listening"), undefined);
-    assert.equal(
-      await learnGameAlternates(englishForKorean, "listening"),
-      undefined,
-    );
+  });
+
+  it("names the English courses' game pages by their base language", async () => {
+    assert.deepEqual(await learnGameAlternates(englishForKorean, "listening"), {
+      ko: "/learn/english-for-korean-speakers/dance-off",
+      es: "/learn/english-for-spanish-speakers/dance-off",
+    });
   });
 });
 
