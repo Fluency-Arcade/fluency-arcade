@@ -1,5 +1,6 @@
 "use client";
 
+import type { StudyChoice } from "@fluency-arcade/core/features/study/studyBoard";
 import {
   exerciseFirst,
   type StudyDeck,
@@ -13,7 +14,6 @@ import { use, useId } from "react";
 import { WordWithReading } from "../../components/LangSpan";
 import { useMenuScreen } from "../../components/MenuScreen";
 import { Button } from "../../components/ui/Button";
-import type { StudyChoice } from "./useStudyBoard";
 
 import u from "../../components/ui/ui.module.css";
 import b from "./board.module.css";
