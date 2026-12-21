@@ -15,6 +15,7 @@ import { saveWordbies } from "@/features/duel/accountSaves";
 import { DuelFrame } from "@/features/duel/DuelFrame";
 import { missedQuery } from "@/features/duel/duelReads";
 import { HurtFlash } from "@/features/duel/HurtFlash";
+import { useGameBack } from "@/features/duel/useGameBack";
 import { useSaveGame } from "@/features/duel/useSaveGame";
 
 import { useWordbies } from "./useWordbies";
@@ -49,7 +50,7 @@ export function Wordbies({
   const t = useTranslations();
   const packId = pack.meta.id;
   const { data: missed } = useQuery(missedQuery(packId, [direction]));
-  const { state, start, answer, room } = useWordbies(
+  const { state, start, ready, answer, room } = useWordbies(
     pack,
     difficulty,
     direction,
@@ -62,7 +63,7 @@ export function Wordbies({
     direction === "toTarget" ? pack.meta.target : pack.meta.base,
   );
 
-  useSaveGame(
+  const { leave } = useSaveGame(
     {
       startedAt: state.startedAt,
       played: state.rounds.length > 0,
@@ -71,13 +72,17 @@ export function Wordbies({
     (queryClient, endedAt) =>
       saveWordbies(queryClient, packId, direction, state, endedAt),
   );
+  const back = useGameBack(phase, true, onBack, () => {
+    leave();
+    ready();
+  });
 
   return (
     <Screen game>
       <DuelFrame
         jolt={hurtKey}
-        onBack={onBack}
-        backLabel={t("wordbies.backAria")}
+        onBack={back}
+        backLabel={phase === "idle" ? t("wordbies.backAria") : undefined}
       >
         <WordbiesHud state={state} />
         {phase === "gameOver" ? (

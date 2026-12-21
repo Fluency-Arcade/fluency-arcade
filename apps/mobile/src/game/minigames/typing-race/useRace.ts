@@ -46,7 +46,7 @@ export function useRace(
     dispatch({ type: "loadBest", best });
   }, [best]);
 
-  useSaveGame(
+  const { leave } = useSaveGame(
     {
       startedAt,
       played: raceRounds(state).length > 0,
@@ -119,6 +119,13 @@ export function useRace(
     dispatch({ type: "countdown" });
   };
 
+  /** BACK during the run or at game over: sent as leaving it is, then the ready screen with a full clock (#1175). */
+  const toReady = () => {
+    leave();
+    setSecondsLeft(RACE.runMs / 1000);
+    dispatch({ type: "ready" });
+  };
+
   /** What the input holds now. More text is dealt whenever the run is low on it. */
   const type = (value: string) => {
     const draw = drawRef.current;
@@ -134,5 +141,5 @@ export function useRace(
   /** Enter finishes the word typed so far, as Space does. */
   const enter = () => dispatch({ type: "enter", at: performance.now() });
 
-  return { state, secondsLeft, start, type, enter };
+  return { state, secondsLeft, start, toReady, type, enter };
 }

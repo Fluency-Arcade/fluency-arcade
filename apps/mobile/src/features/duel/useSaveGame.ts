@@ -9,14 +9,18 @@ import { type DuelMeta, saveDuel, saveStory } from "./accountSaves";
  * Sends the account's solo game (a duel, a Typing race run or a
  * Wordbies run) to the server once, at game over or when the player leaves
  * it mid-game (ADR 0008), through `save` (`saveDuel`, `saveRace` or
- * `saveWordbies`). A game with no round played sends nothing. Answers whether the game on screen was sent: undefined until its
+ * `saveWordbies`). A game with no round played sends nothing. `kept` answers whether the game on screen was sent: undefined until its
  * send has finished (and for a game never sent), false when it failed
  * (offline).
  */
 export function useSaveGame(
   game: { startedAt: number; played: boolean; over: boolean },
   save: (queryClient: QueryClient, endedAt: number) => Promise<boolean>,
-): boolean | undefined {
+): {
+  kept: boolean | undefined;
+  /** Sends the game as leaving it does, for BACK to its ready screen (#1175). */
+  leave: () => void;
+} {
   const queryClient = useQueryClient();
   // The game last sent, by when it started: game over and leaving send it once.
   const sent = useRef<number | null>(null);
@@ -34,7 +38,7 @@ export function useSaveGame(
     }
   };
 
-  const send = useEffectEvent(() => {
+  const leave = () => {
     const unsent = sent.current !== game.startedAt;
 
     if (!game.played || !unsent) {
@@ -43,7 +47,8 @@ export function useSaveGame(
 
     sent.current = game.startedAt;
     void settle();
-  });
+  };
+  const send = useEffectEvent(leave);
 
   useEffect(() => {
     if (game.over) {
@@ -60,7 +65,10 @@ export function useSaveGame(
     [],
   );
 
-  return ended?.game === game.startedAt ? ended.kept : undefined;
+  return {
+    kept: ended?.game === game.startedAt ? ended.kept : undefined,
+    leave,
+  };
 }
 
 /** A solo duel as `useSaveGame` reads it. */

@@ -10,6 +10,7 @@ import { ReadyLayer } from "@/features/arcade/ReadyLayer";
 import { usePlayedTopic } from "@/features/arcade/useChips";
 import { DuelFrame } from "@/features/duel/DuelFrame";
 import { FuseBar } from "@/features/duel/FuseBar";
+import { useGameBack } from "@/features/duel/useGameBack";
 import { useSettings } from "@/features/settings/SettingsProvider";
 
 import { RaceBoard } from "./RaceBoard";
@@ -33,7 +34,7 @@ export function RaceScreen({
   onBack: () => void;
 }) {
   const { raceText } = useSettings();
-  const { state, secondsLeft, start, type, enter } = useRace(
+  const { state, secondsLeft, start, toReady, type, enter } = useRace(
     pack,
     difficulty,
     raceText,
@@ -48,10 +49,11 @@ export function RaceScreen({
         : FUSE_SEGMENTS;
 
   useRaceSounds(state, lit);
+  const back = useGameBack(phase, true, onBack, toReady);
 
   return (
     <Screen game>
-      <DuelFrame onBack={onBack}>
+      <DuelFrame onBack={back}>
         <RaceHud state={state} secondsLeft={secondsLeft} />
         <View style={styles.timeBar}>
           <FuseBar lit={lit} />

@@ -53,7 +53,7 @@ export function DailyQuiz({
     null,
     { daily },
   );
-  const sent = useSaveDuel(
+  const { kept: sent } = useSaveDuel(
     {
       packId,
       minigameId: multipleChoiceRules.id,

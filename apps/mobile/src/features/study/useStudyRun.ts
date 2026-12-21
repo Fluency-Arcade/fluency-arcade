@@ -98,7 +98,7 @@ export function useStudyRun(pack: LanguagePack, linked: LinkedSet | null) {
 
   const played = (run?.session.ratings.length ?? 0) > 0;
   const over = run != null && (run.session.queue.length === 0 || !run.open);
-  const kept = useSaveGame(
+  const { kept } = useSaveGame(
     { startedAt: run?.session.startedAt ?? 0, played, over },
     (queryClient) =>
       run
