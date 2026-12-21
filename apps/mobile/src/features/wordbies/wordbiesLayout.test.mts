@@ -42,10 +42,10 @@ describe("tagBottom", () => {
     assert.equal(tagBottom(2, tall), TAG_BASE + 2 * TAG_LIFT);
   });
 
-  it("steps as far down over its Wordbie when the keyboard has left no room above", () => {
+  it("steps a level down over its Wordbie when the keyboard has left no room above, so close neighbours' tags don't cover each other", () => {
     const short = TAG_BASE + TAG_LIFT;
 
-    assert.equal(tagBottom(1, short), TAG_BASE - TAG_LIFT);
+    assert.equal(tagBottom(0, short) - tagBottom(1, short), TAG_LIFT);
   });
 
   it("keeps the top level's tag inside the scene when it steps down", () => {
