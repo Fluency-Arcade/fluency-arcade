@@ -78,6 +78,8 @@ export function TicketOffice({
           floor={floor}
           shutter={waiting}
           opening={phase === "countdown"}
+          // Folded, the scene is too short for the awning over the traveller's head.
+          awning={!folded}
           stik={
             <Stik
               key={fxKey}
@@ -112,6 +114,8 @@ export function TicketOffice({
       <TicketStrip
         state={state}
         spoken={spoken}
+        roundNo={roundNo}
+        waiting={waiting}
         folded={folded}
         onSubmit={onSubmit}
       />
