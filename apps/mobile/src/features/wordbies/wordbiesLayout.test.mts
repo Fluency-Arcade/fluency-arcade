@@ -54,6 +54,15 @@ describe("tagBottom", () => {
     assert.ok(top < TAG_BASE);
     assert.ok(GROUND + top >= 0);
   });
+
+  it("brings a level 0 tag down over its Wordbie in a scene too short for it above (320 x 568, keyboard up)", () => {
+    const short = GROUND + TAG_BASE;
+    const bottom = tagBottom(0, short);
+
+    // The tag and its 4-point shadow (TAG_LIFT is its height and a 6 gap) end inside the scene's top.
+    assert.ok(GROUND + bottom + TAG_LIFT - 2 <= short);
+    assert.ok(GROUND + bottom >= 0);
+  });
 });
 
 describe("a tag with its answer line", () => {

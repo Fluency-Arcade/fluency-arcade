@@ -79,14 +79,16 @@ export const walkSteps = (walkMs: number) => Math.round(walkMs / WALK_FRAME_MS);
  * `sceneHeight` tall: a level higher for each, so close neighbours' tags
  * don't cover each other. With the keyboard up the scene may have no room
  * above for that level, so it steps as far down over its own Wordbie
- * instead, staying in the scene and clear of its neighbour's tag.
+ * instead, staying in the scene and clear of its neighbour's tag; never
+ * above the scene's top, so in a scene too short even for level 0 (a
+ * 320 x 568 phone) the tag comes down over its Wordbie's head.
  */
 export function tagBottom(level: number, sceneHeight: number): number {
   const up = TAG_BASE + level * TAG_LIFT;
   // The highest a tag fits in the scene, its shadow included.
   const top = sceneHeight - GROUND - TAG_HEIGHT - 4;
 
-  return up <= top ? up : TAG_BASE - level * TAG_LIFT;
+  return up <= top ? up : Math.min(TAG_BASE - level * TAG_LIFT, top);
 }
 
 /** The run's action when the app goes to the background (or a system sheet covers it) or comes back. */
