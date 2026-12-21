@@ -2,7 +2,7 @@
 
 Drafts of the answers for App Store Connect's **App Privacy** and **Age Rating** and Google Play Console's **Data safety**, **Content rating** and **Target audience**, for the app as it is now: sign-in required, crash reporting (Sentry), content updates (Expo Updates), no ads, no tracking, no purchases. They follow the Privacy Policy (https://www.fluencyarcade.com/privacy), which lists every piece of data and its processor.
 
-**Redo these answers when anything new reaches the app**: ads, analytics, purchases, a new sign-in provider, a new processor, chat or anything players send each other. A store's answers must match the app it reviews. The delete-account URL must keep working for a visitor who isn't signed in: Google's reviewer opens it signed out.
+**Redo these answers when anything new reaches the app**: ads, analytics, purchases, a new sign-in provider, a new processor, chat or anything players send each other. A store's answers must match the app it reviews. When an SDK is added or updated, read the collected data types in its privacy manifest too, not only its required-reason APIs. The delete-account URL must keep working for a visitor who isn't signed in: Google's reviewer opens it signed out.
 
 ## Apple: App Privacy
 
@@ -10,25 +10,33 @@ Drafts of the answers for App Store Connect's **App Privacy** and **Age Rating**
 
 **Tracking:** No. The app doesn't link its data with other companies' data for advertising, and doesn't share it with data brokers.
 
-| Data type | Collected | Linked to the user | Used for tracking | Purpose |
+Apple asks once per data type, for everything the app and its SDKs collect. Each row merges the game's own collection with what the SDKs in the app declare in their privacy manifests (`NSPrivacyCollectedDataTypes`): Google Sign-In for iOS 10.1.0 (the native Google sheet), Sentry and Expo Updates. A type is linked when any of them links it, and lists every purpose any of them gives.
+
+| Data type | Who collects it | Linked to the user | Used for tracking | Purposes |
 | --- | --- | --- | --- | --- |
-| Contact Info › Name | Yes (from Apple or Google, at sign-in) | Yes | No | App Functionality |
-| Contact Info › Email Address | Yes | Yes | No | App Functionality |
-| Identifiers › User ID | Yes (the account id) | Yes | No | App Functionality |
-| Usage Data › Product Interaction | Yes (games played, rounds, scores) | Yes | No | App Functionality |
-| Other Data › Other Data Types | Yes (word history: answers, times, study ratings) | Yes | No | App Functionality |
-| Diagnostics › Crash Data | Yes (Sentry, with the account id) | Yes | No | App Functionality |
-| Diagnostics › Other Diagnostic Data | Yes (Sentry's error reports: app version, device model and system) | Yes | No | App Functionality |
-| Identifiers › Device ID | Yes (Expo Updates' random install id) | No | No | App Functionality |
-| Diagnostics › Crash Data | Yes (Expo Updates: a failed launch's error) | No | No | App Functionality |
+| Contact Info › Name | The game (from Apple or Google at sign-in); Google Sign-In | Yes | No | App Functionality |
+| Contact Info › Email Address | The game; Google Sign-In | Yes | No | App Functionality |
+| Contact Info › Phone Number | Google Sign-In (the game never receives it) | Yes | No | App Functionality |
+| Location › Coarse Location | Google Sign-In (estimated from the IP address, for fraud prevention) | Yes | No | App Functionality |
+| Identifiers › User ID | The game (the account id); Google Sign-In | Yes | No | App Functionality, Analytics |
+| Identifiers › Device ID | Google Sign-In (linked); Expo Updates' random install id (not linked) | Yes | No | App Functionality, Analytics |
+| Usage Data › Product Interaction | The game (games played, rounds, scores) | Yes | No | App Functionality |
+| Usage Data › Other Usage Data | Google Sign-In | Yes | No | Analytics |
+| Diagnostics › Crash Data | Sentry, with the account id (linked); Expo Updates, a failed launch's error (not linked) | Yes | No | App Functionality |
+| Diagnostics › Other Diagnostic Data | Sentry's error reports: app version, device model and system | Yes | No | App Functionality |
+| Other Data › Other Data Types | The game (word history: answers, times, study ratings); Google Sign-In | Yes | No | App Functionality, Analytics |
 
-Apple asks once per data type, so the two Crash Data rows are one answer: collected, linked (Sentry's reports carry the account id), App Functionality. Expo's own answers for Expo Updates are on https://docs.expo.dev/regulatory-compliance/data-and-privacy-protection/ (the install id and the error are not linked to the user).
+The Analytics purposes are Google Sign-In's own (Google's analytics of its SDK); the game itself runs no analytics. Sentry's manifest also declares Performance Data, but the app turns on no tracing (`Sentry.init` sets no `tracesSampleRate`), so it sends none and the label leaves it out. Expo's own answers for Expo Updates are on https://docs.expo.dev/regulatory-compliance/data-and-privacy-protection/; Google's for its SDK on https://developers.google.com/identity/sign-in/ios/app-privacy.
 
-Not collected: location, contacts, photos, audio (the app never asks for the microphone), health, financial info, browsing or search history, purchases, sensitive info. Speech is the device's own voices on the device; nothing is sent.
+Not collected: precise location, contacts, photos, audio (the app never asks for the microphone), health, financial info, browsing or search history, purchases, sensitive info. Speech is the device's own voices on the device; nothing is sent.
+
+**Check these against Xcode's privacy report** at the first TestFlight archive (`docs/mobile-release.md`, iOS step 4): it merges every SDK's `NSPrivacyCollectedDataTypes`, so a type or purpose in the report that isn't in this table means an SDK was added or updated. When an SDK is added or updated, read its manifest's collected data types, not only its required-reason APIs.
 
 ## Google Play: Data safety
 
 **Does your app collect or share any of the required user data types?** Yes.
+On Android, Google sign-in goes through Google Play services and Credential Manager (`@react-native-google-signin/google-signin`), not the iOS SDK. Before submitting, check its entry in Google's Play SDK Index (or Google's Data safety guidance for Google Play services) and add any data it says apps must declare; the rows below are the game's own, Sentry's and Expo's.
+
 **Is all of the user data collected by your app encrypted in transit?** Yes (HTTPS only).
 **Do you provide a way for users to request that their data is deleted?** Yes: in the app (account menu › ACCOUNT › DELETE ACCOUNT) and on the web.
 **Delete account URL:** https://www.fluencyarcade.com/privacy#deleting-your-data (the Privacy Policy's **Keeping and deleting your data**, which names the app and gives the steps: in the app, on the website's account page, or by email; `/account` itself sends a signed-out visitor to the hub)
