@@ -5,6 +5,7 @@
  */
 import { WORDBIES } from "../../config/game.ts";
 import { arrivesAt, type WordbiesState } from "./wordbies.ts";
+import { closeFrom } from "./wordbiesDanger.ts";
 import { nextHintAt } from "./wordbiesHints.ts";
 import { waveSize } from "./wordbiesWaves.ts";
 
@@ -27,7 +28,8 @@ function nextSpawnAt(state: WordbiesState): number {
 
 /**
  * The earliest time anything a run draws changes: the next Wordbie setting
- * off, one arriving at Stik, its next hint letter, the WAVE band ending, the
+ * off, one arriving at Stik, its next hint letter, one getting close to
+ * Stik (the danger pulse and groan), the WAVE band ending, the
  * stun or combo ending, a knockout or miss tag going. A time at or before
  * the run clock's last beat (`clockAt`) is due now. Infinity while nothing
  * is due: before GO, after game over and while paused.
@@ -43,7 +45,11 @@ export function nextVisibleAt(state: WordbiesState): number {
 
   return Math.min(
     nextSpawnAt(state),
-    ...state.walking.flatMap((w) => [arrivesAt(w), nextHintAt(w, clockAt)]),
+    ...state.walking.flatMap((w) => [
+      arrivesAt(w),
+      nextHintAt(w, clockAt),
+      ahead(closeFrom(w)),
+    ]),
     state.bandUntil ?? Infinity,
     ahead(state.stunUntil),
     ahead(state.comboUntil),

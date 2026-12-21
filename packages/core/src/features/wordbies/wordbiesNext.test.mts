@@ -66,7 +66,13 @@ describe("nextVisibleAt", () => {
       { type: "spawn", round: round("a", "x"), at: 0 },
     );
 
-    assert.equal(nextVisibleAt({ ...state, sent: 5 }), 14_000);
+    assert.equal(
+      nextVisibleAt({
+        ...wordbiesReducer(state, { type: "clock", at: 12_000 }),
+        sent: 5,
+      }),
+      14_000,
+    );
   });
 
   it("is a Wordbie's next hint letter, from half its walk", () => {
@@ -88,6 +94,38 @@ describe("nextVisibleAt", () => {
     assert.equal(
       nextVisibleAt(wordbiesReducer(sent, { type: "clock", at: 12_000 })),
       14_000,
+    );
+  });
+
+  it("is a Wordbie getting close to Stik, once its hints are all shown", () => {
+    const sent = {
+      ...play(
+        { type: "start", at: 0 },
+        { type: "spawn", round: round("a", "ab"), at: 0 },
+      ),
+      sent: 5,
+    };
+    const closeFrom = 14_000 * WORDBIES.dangerFrom;
+
+    assert.equal(
+      nextVisibleAt(wordbiesReducer(sent, { type: "clock", at: 7_000 })),
+      closeFrom,
+    );
+    assert.equal(
+      nextVisibleAt(wordbiesReducer(sent, { type: "clock", at: closeFrom })),
+      14_000,
+    );
+  });
+
+  it("is a Wordbie with a one-letter answer getting close to Stik", () => {
+    const state = play(
+      { type: "start", at: 0 },
+      { type: "spawn", round: round("a", "x"), at: 0 },
+    );
+
+    assert.equal(
+      nextVisibleAt({ ...state, sent: 5 }),
+      14_000 * WORDBIES.dangerFrom,
     );
   });
 
