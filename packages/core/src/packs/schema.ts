@@ -543,7 +543,8 @@ export const scriptLettersSchema = z
  * and the letters the tone drill plays. Those are the pack's tier-1 words of
  * one letter that a voice given the letter alone reads one way only (not 为,
  * wéi or wèi): the audio is the question. The checks beyond shape are
- * `toneProblems` in `src/features/script/tones.ts`.
+ * `toneProblems` in `src/features/script/tones.ts`. At most four tones: the
+ * lesson draws four tone colours, on four-column rows.
  */
 export const scriptTonesSchema = z.strictObject({
   tones: z
@@ -553,9 +554,13 @@ export const scriptTonesSchema = z.strictObject({
         syllable: text,
         example: text,
         meaning: text,
-        pitch: z.array(z.tuple([z.number(), z.number()])).min(2),
+        pitch: z
+          .array(z.tuple([z.number(), z.number()]))
+          .min(2)
+          .max(4),
       }),
     )
-    .min(2),
+    .min(2)
+    .max(4),
   drill: z.array(text).min(1),
 });

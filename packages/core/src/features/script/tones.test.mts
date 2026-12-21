@@ -8,6 +8,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { loadPack, loadScriptTones } from "../../packs/index.ts";
+import { scriptTonesSchema } from "../../packs/schema.ts";
 import type { WordItem } from "../../packs/types.ts";
 import { toneDrillRounds, toneProblems, toneSyllables } from "./tones.ts";
 
@@ -63,6 +64,21 @@ describe("toneSyllables", () => {
     const found = new Set(chinese.map((s) => s.tone));
 
     assert.deepEqual([...found].sort(), [1, 2, 3, 4]);
+  });
+});
+
+describe("scriptTonesSchema", () => {
+  it("takes up to four tones, the colours and rows the lesson draws, and no more", () => {
+    const fifth = { ...lesson.tones[0], marks: "x" };
+
+    assert.equal(scriptTonesSchema.safeParse(lesson).success, true);
+    assert.equal(
+      scriptTonesSchema.safeParse({
+        ...lesson,
+        tones: [...lesson.tones, fifth],
+      }).success,
+      false,
+    );
   });
 });
 
