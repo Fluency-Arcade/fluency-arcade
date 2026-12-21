@@ -163,22 +163,26 @@ function Pop({ label, color }: { label: string; color: string }) {
   );
 }
 
-/** STAGE n across the floor as a stage clears, under the chips: the beat before and after. */
+/** STAGE n across the floor as a stage clears, under the chips (over them on a short floor): the beat before and after. */
 export function StageBand({ state }: { state: DuelState }) {
   const t = useTranslations();
   const from = nextBeat(state, false);
   const to = nextBeat(state, true);
 
   return (
-    <View accessible style={styles.band}>
-      <Text style={styles.bandTitle}>
-        {t("arcade.stage", { stage: state.stage + 1 })}
-      </Text>
-      <Text style={styles.bandLine}>
-        {from === to
-          ? t("danceOff.sameBeat", { bpm: to })
-          : t("danceOff.fasterBeat", { from, to })}
-      </Text>
+    <View pointerEvents="none" style={styles.bandSlot}>
+      <View style={styles.bandAbove} />
+      <View accessible style={styles.band}>
+        <Text style={styles.bandTitle}>
+          {t("arcade.stage", { stage: state.stage + 1 })}
+        </Text>
+        <Text style={styles.bandLine}>
+          {from === to
+            ? t("danceOff.sameBeat", { bpm: to })
+            : t("danceOff.fasterBeat", { from, to })}
+        </Text>
+      </View>
+      <View style={styles.bandBelow} />
     </View>
   );
 }
@@ -246,12 +250,21 @@ const styles = StyleSheet.create({
   cardMeaning: { fontSize: 13, color: colors.muted, textAlign: "center" },
   sentenceWord: { fontSize: 16, lineHeight: 18 },
   sentenceMeaning: { fontSize: 12 },
-  band: {
+  // The whole floor: the band 60 from its top, as the web's, or higher on a
+  // short floor (the keyboard up on a 320-wide phone), where the room above
+  // it gives way first, so FASTER BEAT stays inside the floor (#1118).
+  bandSlot: {
     position: "absolute",
-    top: 60,
+    top: 0,
     right: 0,
+    bottom: 0,
     left: 0,
     zIndex: 3,
+  },
+  bandAbove: { height: 60, flexShrink: 1 },
+  bandBelow: { flexGrow: 1 },
+  band: {
+    flexShrink: 0,
     alignItems: "center",
     paddingTop: 14,
     paddingBottom: 16,
