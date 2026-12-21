@@ -81,6 +81,7 @@ export function ListeningPlayArea(props: PlayAreaProps) {
             phase={phase}
             outcome={outcome}
             onSubmit={onSubmit}
+            folded={folded}
           />
         </View>
       </View>

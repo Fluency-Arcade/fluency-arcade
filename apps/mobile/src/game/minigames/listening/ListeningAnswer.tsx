@@ -13,7 +13,8 @@ import { colors } from "@/theme/theme";
  * (LATE: left grey, as it was never sent). It stays mounted from the first round to the last, so
  * the keyboard stays up between rounds; each round starts it empty. On the
  * ready screen (`ready`) it is shown but shut, so the keyboard waits for
- * START.
+ * START. `folded` (the keyboard up, REPLAY and SLOWER beside it): smaller
+ * type, as round 74's 320 board, so the whole placeholder fits.
  */
 export function ListeningAnswer({
   round,
@@ -22,6 +23,7 @@ export function ListeningAnswer({
   outcome,
   onSubmit,
   ready = false,
+  folded = false,
 }: {
   round: Round;
   /** The round's number: a new one empties the box. */
@@ -30,6 +32,7 @@ export function ListeningAnswer({
   outcome: Outcome | null;
   onSubmit: (answer: string) => void;
   ready?: boolean;
+  folded?: boolean;
 }) {
   const t = useTranslations();
   const [typed, setTyped] = useState({ roundNo, text: "" });
@@ -74,12 +77,18 @@ export function ListeningAnswer({
       autoFocus={!ready}
       editable={!ready}
       {...PLAIN_TEXT}
-      style={[answerInput, result, { writingDirection: dir }]}
+      style={[
+        answerInput,
+        folded && styles.folded,
+        result,
+        { writingDirection: dir },
+      ]}
     />
   );
 }
 
 const styles = StyleSheet.create({
+  folded: { paddingHorizontal: 8, fontSize: 15 },
   right: {
     color: colors.playerInk,
     backgroundColor: colors.playerPale,
