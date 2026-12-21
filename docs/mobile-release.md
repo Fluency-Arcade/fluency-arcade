@@ -114,7 +114,7 @@ It remakes `ios/` and `android/` from `app.json` (they are not committed). Check
 
    and in `buildTypes { release { … } }` change `signingConfig signingConfigs.debug` to `signingConfig signingConfigs.release`.
 
-2. Build the bundle, with `SENTRY_AUTH_TOKEN` exported:
+2. Build the bundle, with `SENTRY_AUTH_TOKEN` exported and `ANDROID_HOME` pointing at Android Studio's SDK (`export ANDROID_HOME=~/Library/Android/sdk`):
 
    ```sh
    cd android
