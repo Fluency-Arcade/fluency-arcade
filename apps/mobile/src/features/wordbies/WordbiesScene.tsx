@@ -1,7 +1,7 @@
 import { RULES } from "@fluency-arcade/core/config/game";
 import {
   arrivesAt,
-  walkedAtResume,
+  walkedAt,
   type Wordbie,
   type WordbiesState,
 } from "@fluency-arcade/core/features/wordbies/wordbies";
@@ -91,7 +91,7 @@ export function WordbiesScene({
               key={`${b.id}-${state.resumedAt ?? 0}`}
               wordbie={b}
               at={state.clockAt}
-              walked={walkedAtResume(state, b)}
+              walked={walkedAt(state, b)}
               scene={scene}
               closest={b === closest}
               paused={paused}

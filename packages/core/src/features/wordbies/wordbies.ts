@@ -140,12 +140,14 @@ export type WordbiesAction =
   | { type: "room"; walk: number; wordbie: number; tag: number };
 
 /**
- * How long a Wordbie had walked when the run last came back from a pause; 0
- * if it set off since, or the run never paused. The scene starts its CSS walk
- * this far in, so the walk matches the run clock whatever a hidden tab did.
+ * How far into its walk a Wordbie is at the run clock's last beat, from none
+ * to its whole walk. A pause moves the clock and every Wordbie's set-off on by
+ * its length (`resumed`), so this leaves the pause out. The scene starts a
+ * Wordbie's walk this far in when it mounts, so one drawn late stands where
+ * the run says, not at the right edge (#1114).
  */
-export const walkedAtResume = (state: WordbiesState, w: Wordbie): number =>
-  state.resumedAt === null ? 0 : Math.max(0, state.resumedAt - w.spawnAt);
+export const walkedAt = (state: WordbiesState, w: Wordbie): number =>
+  Math.min(w.walkMs, Math.max(0, state.clockAt - w.spawnAt));
 
 /** Whether the run is playing and not paused. */
 const live = (state: WordbiesState) =>
