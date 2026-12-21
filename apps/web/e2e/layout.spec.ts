@@ -380,11 +380,16 @@ test.describe("Ticket office written, in Chinese", () => {
     page,
   }) => {
     await page.goto("/play?game=numbers");
+
+    const start = page.getByRole("button", { name: en.start });
+
+    // START clicked before the page hydrates starts nothing.
+    await expectHydrated(start);
     // Every random pick 0.1: a time.
     await page.evaluate(() => {
       Math.random = () => 0.1;
     });
-    await page.getByRole("button", { name: en.start }).click();
+    await start.click();
 
     const box = page.getByRole("textbox");
 
