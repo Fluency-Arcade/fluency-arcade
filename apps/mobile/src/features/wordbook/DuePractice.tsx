@@ -1,4 +1,5 @@
 import { PRACTICE_MIN_MISSED } from "@fluency-arcade/core/config/game";
+import { dueHandOff } from "@fluency-arcade/core/features/study/studyOptions";
 import {
   askableIn,
   type DueNow,
@@ -75,7 +76,7 @@ function Practise({
 }) {
   const t = useTranslations();
   const router = useRouter();
-  const { setStudyDirection } = useSettings();
+  const { setStudyDirection, setStudyBoth } = useSettings();
   const n = pick.itemIds.length;
   const { tomorrow } = due;
 
@@ -111,9 +112,12 @@ function Practise({
         tomorrow,
       })}
       onPress={() => {
-        // DUE's deck in study mode shows one direction: the one counted here.
-        if (pick.kind === "toBase" || pick.kind === "toTarget") {
-          setStudyDirection(pick.kind);
+        // DUE's deck in study mode opens in the direction counted here, not BOTH.
+        const handOff = dueHandOff(pick.kind);
+
+        if (handOff) {
+          setStudyDirection(handOff.direction);
+          setStudyBoth(handOff.both);
         }
 
         router.push({ pathname: "/study", params: { deck: "due" } });
