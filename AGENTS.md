@@ -41,7 +41,7 @@ Fluency Arcade (`GAME_NAME` in `packages/core/src/config/game.ts`; the repo and 
 
 ### Issue tracker
 
-GitHub Issues on `matthewalton/word-duel` (private), via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+GitHub Issues on `Fluency-Arcade/fluency-arcade`, via the `gh` CLI. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 

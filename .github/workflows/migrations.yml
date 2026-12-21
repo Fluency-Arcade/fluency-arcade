@@ -5,10 +5,12 @@ name: Migration test
 
 on:
   pull_request:
+  # Required by the merge queue: there the job reports skipped (its `if` needs a PR), as the PR's run already tested the migrations.
+  merge_group:
 
 # A new push cancels the PR's earlier run; its delete step still runs.
 concurrency:
-  group: migrations-${{ github.event.pull_request.number }}
+  group: migrations-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 permissions:

@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/matthewalton/fluency-arcade/actions/workflows/checks.yml"><img src="https://github.com/matthewalton/fluency-arcade/actions/workflows/checks.yml/badge.svg?branch=main" alt="Checks"></a>
+  <a href="https://github.com/Fluency-Arcade/fluency-arcade/actions/workflows/checks.yml"><img src="https://github.com/Fluency-Arcade/fluency-arcade/actions/workflows/checks.yml/badge.svg?branch=main" alt="Checks"></a>
 </p>
 
 ## What it is

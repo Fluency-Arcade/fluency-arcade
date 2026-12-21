@@ -1,6 +1,6 @@
 # Issue tracker: GitHub
 
-Issues and specs for this repo live as GitHub issues in [matthewalton/word-duel](https://github.com/matthewalton/word-duel/issues) (private). Use the `gh` CLI for all operations.
+Issues and specs for this repo live as GitHub issues in [Fluency-Arcade/fluency-arcade](https://github.com/Fluency-Arcade/fluency-arcade/issues). Use the `gh` CLI for all operations.
 
 ## Conventions
 
