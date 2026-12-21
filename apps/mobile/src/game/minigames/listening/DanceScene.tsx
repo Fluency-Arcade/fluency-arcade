@@ -12,7 +12,15 @@ import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
 import disco from "../../../../assets/brand/dance-off/disco.png";
 import wall from "../../../../assets/brand/dance-off/wall.png";
-import { BOOM, boomPose, PICTURE, pt, STIK, stikPose } from "./danceFloor";
+import {
+  BOOM,
+  boomPose,
+  PICTURE,
+  pt,
+  SHOWN_FROM,
+  STIK,
+  stikPose,
+} from "./danceFloor";
 import { DanceLane } from "./DanceLane";
 import { DanceOutcome, nextBeat, StageBand } from "./DanceOutcome";
 import { DanceSprite } from "./DanceSprite";
@@ -82,16 +90,24 @@ export function DanceScene({
       style={[styles.scene, over && styles.sceneOver]}
     >
       <Image source={wall} resizeMode="stretch" style={styles.wall} />
-      <View style={styles.picture}>
-        <Image source={disco} style={styles.disco} />
-        {round && <DanceLane state={state} warn={pipsWarn(fuseLit)} />}
-        <DanceSprite
-          sheet="boom"
-          {...BOOM}
-          pose={boomPose(state, calling, beatMs)}
-        />
-        <DanceSprite sheet="stik" {...STIK} pose={stikPose(state, beatMs)} />
-        {round && <DanceOutcome state={state} />}
+      <View style={[styles.stage, !over && styles.stageRound]}>
+        <View style={styles.shown}>
+          <View style={styles.picture}>
+            <Image source={disco} style={styles.disco} />
+            {round && <DanceLane state={state} warn={pipsWarn(fuseLit)} />}
+            <DanceSprite
+              sheet="boom"
+              {...BOOM}
+              pose={boomPose(state, calling, beatMs)}
+            />
+            <DanceSprite
+              sheet="stik"
+              {...STIK}
+              pose={stikPose(state, beatMs)}
+            />
+            {round && <DanceOutcome state={state} />}
+          </View>
+        </View>
       </View>
       {!over && <Chips state={state} />}
       {banded && <StageBand state={state} />}
@@ -102,9 +118,9 @@ export function DanceScene({
 
 const styles = StyleSheet.create({
   // The floor takes the room the strip leaves, never under the web's 120px.
+  // The floor takes the room the strip leaves: on a short screen (the keyboard up on a 320-wide phone) it gives way first.
   scene: {
     flex: 1,
-    minHeight: 120,
     overflow: "hidden",
     backgroundColor: colors.wrongPale,
     borderTopWidth: BORDER,
@@ -114,7 +130,6 @@ const styles = StyleSheet.create({
   // Game over's picture: the floor's lower half.
   sceneOver: {
     flex: 0,
-    minHeight: 0,
     height: pt(PICTURE.height / 2),
     borderBottomWidth: 0,
   },
@@ -127,9 +142,21 @@ const styles = StyleSheet.create({
     width: pt(PICTURE.width),
     marginLeft: -pt(PICTURE.width / 2),
   },
+  // The picture stands on the floor's bottom edge, the wall's stripes carrying on above it ...
+  stage: {
+    position: "absolute",
+    top: 0,
+    right: 0,
+    left: 0,
+    height: "100%",
+    justifyContent: "flex-end",
+  },
+  // ... until the floor is shorter than the rows a round always shows: then the tiles are cropped instead.
+  stageRound: { minHeight: pt(PICTURE.height - SHOWN_FROM) },
+  shown: { height: pt(PICTURE.height - SHOWN_FROM) },
   picture: {
     position: "absolute",
-    bottom: 0,
+    top: -pt(SHOWN_FROM),
     left: "50%",
     width: pt(PICTURE.width),
     height: pt(PICTURE.height),

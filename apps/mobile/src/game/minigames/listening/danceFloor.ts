@@ -32,6 +32,9 @@ const PIP_STEP = 10;
 export const NOTE_LIFT = 12;
 export const NOTE_MISSED = { x: 150, y: 48 } as const;
 
+/** The picture's rows a round always shows, from the bouncing note's top down: a short floor crops the tiles first, never the lane. */
+export const SHOWN_FROM = FIRST_PIP.y - NOTE_LIFT - 2;
+
 /** The beats sheet's frames: a pip off, lit and hit, the note, the burst of sparks and a warning pip. */
 export const BEATS = { off: 0, lit: 1, hit: 2, note: 3, burst: 8, warn: 9 };
 
