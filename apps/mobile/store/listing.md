@@ -49,7 +49,7 @@ THE ARCADE
 • Wordbies: type the word before the Wordbies reach you.
 • Typing race: type words or sentences as fast as you can against the clock.
 • Listening: hear a word and pick what it means.
-• Ticket office: travellers ask for their tickets out loud; type the numbers you hear.
+• Ticket office: travellers ask out loud for times, dates and fares; give them what they asked for.
 Each game has its own difficulty, and the level check finds the right one for you.
 
 THE DAILY CHALLENGE
