@@ -475,6 +475,10 @@ export const CHALLENGE_RATING = {
 
 /** Study mode's flashcards (#764). */
 export const STUDY = {
+  /** The most cards a DUE session deals when the deal names no size (an app build from before #1094). */
+  dueSession: 20,
+  /** The cards a NEW WORDS session deals when the deal names no size. */
+  newSession: 10,
   /** The study screen's SIZE as it opens (#1090), cut to the deck's count. */
   size: 10,
   /** The other cards shown before a card rated AGAIN comes back. */
