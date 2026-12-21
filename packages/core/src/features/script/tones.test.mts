@@ -60,6 +60,16 @@ describe("toneSyllables", () => {
     );
   });
 
+  it("leaves out retired words, which are never asked", () => {
+    assert.deepEqual(
+      toneSyllables(
+        [{ ...word("八", "bā"), retired: true }, word("人", "rén")],
+        drilling("八", "人"),
+      ),
+      [{ say: "人", reading: "rén", tone: 2 }],
+    );
+  });
+
   it("finds every tone among the Chinese pack's words", () => {
     const found = new Set(chinese.map((s) => s.tone));
 
@@ -102,6 +112,35 @@ describe("toneProblems", () => {
         "tones.json drill: no syllable of tone 3",
         "tones.json drill: no syllable of tone 4",
       ],
+    );
+  });
+});
+
+describe("toneProblems' one reading", () => {
+  const four = [
+    word("八", "bā"),
+    word("人", "rén"),
+    word("我", "wǒ"),
+    word("爱", "ài"),
+  ];
+
+  it("names a drill letter whose words carry more than one tone, in any tier", () => {
+    assert.deepEqual(
+      toneProblems(
+        [...four, word("长", "cháng"), word("长", "zhǎng", 2)],
+        drilling("八", "人", "我", "爱", "长"),
+      ),
+      ['tones.json drill "长": read in more than one tone'],
+    );
+  });
+
+  it("names a drill letter whose word is retired", () => {
+    assert.deepEqual(
+      toneProblems(
+        [...four, { ...word("七", "qī"), retired: true }],
+        drilling("八", "人", "我", "爱", "七"),
+      ),
+      ['tones.json drill "七": retired'],
     );
   });
 });

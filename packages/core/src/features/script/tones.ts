@@ -19,9 +19,9 @@ function toneOf(reading: string, tones: ScriptTones["tones"]): number | null {
   return tone === -1 ? null : tone + 1;
 }
 
-/** Whether a word is a tier-1 word of one letter: one syllable a player meets first. */
+/** Whether a word is a tier-1 word of one letter, still asked: one syllable a player meets first. */
 const oneLetter = (w: WordItem) =>
-  w.tier === 1 && graphemes(w.target).length === 1;
+  w.tier === 1 && graphemes(w.target).length === 1 && w.retired !== true;
 
 /**
  * The syllables the tone drill plays (#1045): the pack's tier-1 words of one
@@ -41,10 +41,38 @@ export function toneSyllables(
   });
 }
 
+/** What is wrong with one drill letter: listed twice, retired, read in two tones, or no tier-1 word of one letter with a tone mark. */
+function letterProblem(
+  words: readonly WordItem[],
+  { tones, drill }: ScriptTones,
+  letter: string,
+  i: number,
+): string | null {
+  const its = words.filter((w) => w.target === letter);
+  const read = new Set(its.map((w) => toneOf(w.reading ?? "", tones)));
+
+  if (drill.indexOf(letter) !== i) {
+    return "listed twice";
+  }
+
+  if (its.length > 0 && its.every((w) => w.retired === true)) {
+    return "retired";
+  }
+
+  if (read.size > 1) {
+    return "read in more than one tone";
+  }
+
+  return its.some((w) => oneLetter(w) && toneOf(w.reading ?? "", tones) != null)
+    ? null
+    : "not a tier-1 word of one letter with a tone mark";
+}
+
 /**
  * What is wrong with a pack's `tones.json` drill, for `pnpm check:packs`: a
- * letter listed twice, one that isn't a tier-1 word of one letter with a
- * tone mark, or a tone with no syllable in it (the drill asks every tone).
+ * letter listed twice, retired, read in more than one tone by its words (a
+ * voice given it alone says one of them), or not a tier-1 word of one letter
+ * with a tone mark; or a tone with no syllable in it (the drill asks every tone).
  */
 export function toneProblems(
   words: readonly WordItem[],
@@ -54,20 +82,9 @@ export function toneProblems(
     toneSyllables(words, { tones, drill }).map((s) => s.tone),
   );
   const letters = drill.flatMap((letter, i) => {
-    if (drill.indexOf(letter) !== i) {
-      return [`tones.json drill "${letter}": listed twice`];
-    }
+    const problem = letterProblem(words, { tones, drill }, letter, i);
 
-    return words.some(
-      (w) =>
-        w.target === letter &&
-        oneLetter(w) &&
-        toneOf(w.reading ?? "", tones) != null,
-    )
-      ? []
-      : [
-          `tones.json drill "${letter}": not a tier-1 word of one letter with a tone mark`,
-        ];
+    return problem ? [`tones.json drill "${letter}": ${problem}`] : [];
   });
   const missing = tones.flatMap((_, i) =>
     covered.has(i + 1)
