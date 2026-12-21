@@ -18,9 +18,9 @@ import { useSpokenWord } from "./useSpokenWord";
  * boards Dn62F*Phone, with round 66's phone answer row): the disco floor
  * over REPLAY and SLOWER, the answer box and the line under it, with the
  * drum loop on while a round runs. The floor also holds the countdown. On
- * the ready screen the row is already there, faded and shut (round 64), so
- * nothing moves on START; from the countdown to the last round the box
- * stays mounted, so the keyboard stays up between rounds.
+ * the ready screen and in the countdown the row is already there, faded and
+ * shut (round 64), so nothing moves on START; from the first round to the
+ * last the box stays mounted, so the keyboard stays up between rounds.
  */
 export function ListeningPlayArea(props: PlayAreaProps) {
   const { state, onSubmit } = props;
@@ -56,9 +56,9 @@ export function ListeningPlayArea(props: PlayAreaProps) {
       )}
       <View style={[styles.strip, styles.answer, !live && styles.faded]}>
         <ListeningAnswer
-          // Shut on the ready screen; opened afresh from the countdown, so it takes focus.
-          key={phase === "idle" ? "ready" : "rounds"}
-          ready={phase === "idle"}
+          // Shut until the first round, then opened afresh, so it takes focus.
+          key={live ? "rounds" : "ready"}
+          ready={!live}
           round={round}
           roundNo={roundNo}
           phase={phase}
