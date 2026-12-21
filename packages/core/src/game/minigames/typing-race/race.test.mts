@@ -400,3 +400,31 @@ describe("the time left", () => {
     assert.equal(timeBarLit(0), 0);
   });
 });
+
+describe("ready, BACK from a run to its ready screen (#1175)", () => {
+  it("takes a run under way back to the ready screen, with nothing typed", () => {
+    const typing = run(started(WORDS), type("사과 ", 2000), {
+      type: "loadBest",
+      best: 30,
+    });
+    const ready = run(typing, { type: "ready" });
+
+    assert.equal(ready.phase, "idle");
+    assert.deepEqual(ready.done, []);
+    assert.deepEqual(ready.words, []);
+    assert.equal(ready.best, 30);
+  });
+
+  it("takes game over back to the ready screen", () => {
+    const over = run(started(WORDS), { type: "timeUp" });
+
+    assert.equal(over.phase, "gameOver");
+    assert.equal(run(over, { type: "ready" }).phase, "idle");
+  });
+
+  it("does nothing on the ready screen", () => {
+    const idle = initialRace();
+
+    assert.equal(raceReducer(idle, { type: "ready" }), idle);
+  });
+});

@@ -9,6 +9,7 @@ import type {
   AnswerBy,
   Difficulty,
   PlayedRound,
+  ReadyAction,
   Round,
 } from "../../game/types.ts";
 import { answered } from "./wordbiesAnswer.ts";
@@ -137,7 +138,8 @@ export type WordbiesAction =
   /** The tab is visible again: every time on the run clock moves on by the pause. */
   | { type: "resume"; at: number }
   /** The scene's size changed: its walk, a Wordbie and its widest tag, in pixels (#1115). */
-  | { type: "room"; walk: number; wordbie: number; tag: number };
+  | { type: "room"; walk: number; wordbie: number; tag: number }
+  | ReadyAction;
 
 /**
  * How far into its walk a Wordbie is at the run clock's last beat, from none
@@ -309,6 +311,15 @@ export function wordbiesReducer(
         answerBy: action.answerBy,
         phase: "countdown",
       };
+    case "ready":
+      return state.phase === "idle"
+        ? state
+        : {
+            ...initialWordbies(state.best),
+            room: state.room,
+            difficulty: state.difficulty,
+            answerBy: state.answerBy,
+          };
     case "tick":
       return { ...state, count: state.count - 1 };
     case "start":

@@ -6,7 +6,7 @@
  * loadable by `node --test`.
  */
 import { FUSE_SEGMENTS, RACE, RULES } from "../../../config/game.ts";
-import type { Phase } from "../../types.ts";
+import type { Phase, ReadyAction } from "../../types.ts";
 import type { RacePiece } from "./raceText.ts";
 import { isRightWord, splitTyped } from "./raceWord.ts";
 
@@ -63,7 +63,8 @@ export type RaceAction =
   | { type: "input"; value: string; composing: string; at: number }
   | { type: "enter"; at: number }
   | { type: "stop"; at: number }
-  | { type: "timeUp" };
+  | { type: "timeUp" }
+  | ReadyAction;
 
 export function initialRace(): RaceState {
   return {
@@ -146,6 +147,11 @@ export function raceReducer(state: RaceState, action: RaceAction): RaceState {
       }
 
       return { ...initialRace(), best: state.best, phase: "countdown" };
+
+    case "ready":
+      return state.phase === "idle"
+        ? state
+        : { ...initialRace(), best: state.best };
 
     case "tick":
       if (state.phase !== "countdown" || state.count === 0) {

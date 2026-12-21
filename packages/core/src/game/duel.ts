@@ -13,6 +13,7 @@ import type {
   Outcome,
   Phase,
   PlayedRound,
+  ReadyAction,
   Reason,
   Round,
   Side,
@@ -101,7 +102,8 @@ export type DuelAction =
   | { type: "gameOver" }
   /** Listening: the round's word has been spoken for the first time, so its fuse starts. */
   | { type: "spoken" }
-  | { type: "next"; round: Round; at: number };
+  | { type: "next"; round: Round; at: number }
+  | ReadyAction;
 
 /** A score as the HUD and the best plates show it: four digits, zero-padded. */
 export const padScore = (score: number) => String(score).padStart(4, "0");
@@ -215,6 +217,15 @@ function freshDuel(
   };
 }
 
+/** The next duel on its ready screen, carrying on the best, the missed list and the cast's seed. */
+const nextDuel = (state: DuelState): DuelState => ({
+  ...freshDuel(state.round, state),
+  best: state.best,
+  lastMissed: state.lastMissed && afterRounds(state.lastMissed, state.rounds),
+  fxKey: state.fxKey,
+  castSeed: state.startedAt || state.castSeed,
+});
+
 export function duelReducer(state: DuelState, action: DuelAction): DuelState {
   switch (action.type) {
     case "loadBest":
@@ -229,15 +240,11 @@ export function duelReducer(state: DuelState, action: DuelAction): DuelState {
         return state;
       }
 
-      return {
-        ...freshDuel(state.round, state),
-        best: state.best,
-        lastMissed:
-          state.lastMissed && afterRounds(state.lastMissed, state.rounds),
-        phase: "countdown",
-        fxKey: state.fxKey,
-        castSeed: state.startedAt || state.castSeed,
-      };
+      return { ...nextDuel(state), phase: "countdown" };
+
+    // BACK: the ready screen, with the next duel's cast.
+    case "ready":
+      return state.phase === "idle" ? state : nextDuel(state);
 
     case "tick":
       if (state.phase !== "countdown" || state.count === 0) {

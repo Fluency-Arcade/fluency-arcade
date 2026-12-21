@@ -818,3 +818,36 @@ describe("a run started with the account's best", () => {
     assert.equal(play(...started).best, null);
   });
 });
+
+describe("ready, BACK from a run to its ready screen (#1175)", () => {
+  const room = { type: "room", walk: 300, wordbie: 40, tag: 60 } as const;
+
+  it("takes a run under way back to the ready screen, keeping the best and the scene's room", () => {
+    const actions: WordbiesAction[] = [
+      room,
+      ...started,
+      { type: "spawn", round: round("a"), at: 0 },
+      { type: "answer", hit: 1, given: "a!", at: 100 },
+      { type: "ready" },
+    ];
+    const ready = actions.reduce(wordbiesReducer, initialWordbies(7));
+
+    assert.equal(ready.phase, "idle");
+    assert.equal(ready.score, 0);
+    assert.deepEqual(ready.rounds, []);
+    assert.equal(ready.best, 7);
+    assert.deepEqual(ready.room, play(room).room);
+  });
+
+  it("takes game over back to the ready screen", () => {
+    const over: WordbiesState = { ...play(...started), phase: "gameOver" };
+
+    assert.equal(wordbiesReducer(over, { type: "ready" }).phase, "idle");
+  });
+
+  it("does nothing on the ready screen", () => {
+    const idle = initialWordbies();
+
+    assert.equal(wordbiesReducer(idle, { type: "ready" }), idle);
+  });
+});
