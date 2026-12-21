@@ -925,6 +925,9 @@ export const en = {
       forbidden: "Your feedback couldn't be sent from this site.",
       generic:
         "Your feedback couldn't be sent. Check your connection, or turn off an ad blocker, and try again.",
+      /** The mobile app's error alert: its title, and its message when sending fails. */
+      title: "NOT SENT",
+      appGeneric: "Your feedback couldn't be sent. Try again.",
     },
   },
   /** The emails the server sends (plain text, English only, ADR 0037). */
