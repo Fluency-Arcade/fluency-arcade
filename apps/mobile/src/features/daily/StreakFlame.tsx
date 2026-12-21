@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Animated, Image, StyleSheet, View } from "react-native";
 
 import { keyframes, stepRange } from "@/lib/pixelSteps";
@@ -20,18 +21,21 @@ const GROW = keyframes([0, 0.25, 1], 4);
 /**
  * The streak card's pixel flame (round 69): grows up from its bottom, then
  * flickers; still at full size under Reduce Motion. `dim`, offline or after
- * the day changed: faded and grey, and still. Decorative.
+ * the day changed: faded and grey, and still. The motion waits for the
+ * sheet to load. Decorative.
  */
 export function StreakFlame({ dim = false }: { dim?: boolean }) {
   const reduce = useReduceMotion();
-  const flicker = useSpriteClock({ ms: FLICKER_MS, still: reduce || dim });
+  const [loaded, setLoaded] = useState(false);
+  const still = reduce || dim;
+  const flicker = useSpriteClock({ ms: FLICKER_MS, still: still || !loaded });
   const grow = useSpriteClock({
     ms: GROW_MS,
     delayMs: GROW_DELAY_MS,
     easing: GROW.easing,
     once: true,
-    still: reduce || dim,
-    rest: "end",
+    still: still || !loaded,
+    rest: still ? "end" : "start",
   });
 
   return (
@@ -41,7 +45,12 @@ export function StreakFlame({ dim = false }: { dim?: boolean }) {
       style={styles.frame}
     >
       {dim ? (
-        <Image source={flameGrey} style={[FRAME, styles.dim]} />
+        <Image
+          source={flameGrey}
+          // Android fades a new image in over 300 ms; the flame shows at once.
+          fadeDuration={0}
+          style={[FRAME, styles.dim]}
+        />
       ) : (
         <Animated.View
           style={[
@@ -60,6 +69,8 @@ export function StreakFlame({ dim = false }: { dim?: boolean }) {
         >
           <Animated.Image
             source={flameSheet}
+            fadeDuration={0}
+            onLoad={() => setLoaded(true)}
             style={[
               styles.sheet,
               { transform: [{ translateX: flicker.interpolate(FLICKER) }] },

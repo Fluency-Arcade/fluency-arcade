@@ -1,4 +1,5 @@
 import { GAME_NAME } from "@fluency-arcade/core/config/game";
+import { useState } from "react";
 import { Animated, StyleSheet, View } from "react-native";
 
 import { gridCells, keyframes } from "@/lib/pixelSteps";
@@ -23,16 +24,18 @@ const CELLS = gridCells(FRAMES, PER_ROW);
 /**
  * The language step's logo, rising in once (the web's `Brand` on the
  * language step): the hi-score bars grow and the meter fills, ending on the
- * still logo, which is all Reduce Motion shows.
+ * still logo, which is all Reduce Motion shows. The rise waits for the sheet
+ * to load, so its first frames are seen.
  */
 export function LogoRise() {
   const reduce = useReduceMotion();
+  const [loaded, setLoaded] = useState(false);
   const clock = useSpriteClock({
     ms: RISE_MS,
     easing: RISE.easing,
     once: true,
-    still: reduce,
-    rest: "end",
+    still: reduce || !loaded,
+    rest: reduce ? "end" : "start",
   });
 
   const translateX = clock.interpolate({
@@ -53,6 +56,9 @@ export function LogoRise() {
     >
       <Animated.Image
         source={logoRise}
+        // Android fades a new image in over 300 ms; the logo shows at once.
+        fadeDuration={0}
+        onLoad={() => setLoaded(true)}
         style={[styles.sheet, { transform: [{ translateX }, { translateY }] }]}
       />
     </View>
