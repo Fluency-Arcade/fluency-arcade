@@ -17,6 +17,10 @@ import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 import { PLAY_ROWS } from "./boardArt";
 import { Preview } from "./Preview";
 
+/** The summary's line height, and the lines it may wrap to. */
+const META_LINE = 16;
+const SUMMARY_LINES = 2;
+
 /** START's height in round 72 option A. */
 const START_HEIGHT = 60;
 
@@ -106,7 +110,7 @@ export function SessionPanel({
   );
 }
 
-/** A phone's summary line over START, pinned to the bottom; shared with the skeleton. */
+/** A phone's summary line over START, pinned to the bottom; shared with the skeleton. It always takes the two lines a long summary wraps to on a 320dp phone, so nothing moves when the board replaces the skeleton. */
 export function PinnedStart({
   line,
   children,
@@ -116,7 +120,7 @@ export function PinnedStart({
 }) {
   return (
     <View style={styles.phone}>
-      <Text numberOfLines={2} style={styles.meta}>
+      <Text numberOfLines={SUMMARY_LINES} style={[styles.meta, styles.summary]}>
         {line}
       </Text>
       {children}
@@ -184,6 +188,7 @@ const styles = StyleSheet.create({
     color: colors.line,
   },
   metaOnBoard: { color: colors.softInk },
+  summary: { lineHeight: META_LINE, minHeight: META_LINE * SUMMARY_LINES },
   preview: {
     flex: 1,
     minHeight: 140,
