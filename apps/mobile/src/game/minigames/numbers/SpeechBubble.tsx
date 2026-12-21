@@ -1,5 +1,6 @@
 import type { DuelState } from "@fluency-arcade/core/game/duel";
 import { numberKindOf } from "@fluency-arcade/core/game/minigames/numbers/numberPrompts";
+import type { LangText as LangTextValue } from "@fluency-arcade/core/game/types";
 import type { ReactNode } from "react";
 import {
   Pressable,
@@ -8,6 +9,7 @@ import {
   Text,
   type TextStyle,
   View,
+  type ViewStyle,
 } from "react-native";
 import { useTranslations } from "use-intl";
 
@@ -26,8 +28,21 @@ const TAIL = {
   fill: ["01110", "01000", "00000"],
 } as const;
 
+/** The tail turned to point right, from a bubble beside the traveller (#1173). */
+const SIDE_TAIL = {
+  px: 4,
+  ink: ["100", "010", "010", "001", "111"],
+  fill: ["000", "100", "100", "110", "000"],
+} as const;
+
 /** The largest a written round's words are drawn, shrinking with a narrow bubble so the longest still fits (#880). */
 const WORDS_SIZE = 18;
+
+/**
+ * Folded beside the traveller (#1173): the words' size, lines, and the
+ * least they shrink to (the longest, Polish's sums, fit at about 0.8).
+ */
+const FOLDED_WORDS = { size: 15, lines: 3, least: 0.7 } as const;
 
 /**
  * What the traveller's speech bubble holds for one round: the words written
@@ -35,16 +50,20 @@ const WORDS_SIZE = 18;
  * least two lines high so REPLAY and the patience never move; with no voice
  * for the language, the words in REPLAY's place and no SLOWER; then the
  * patience. Once the round is over, only what they said, edged green when
- * served or red when not.
+ * served or red when not. `folded` (the keyboard up on a short phone):
+ * REPLAY and SLOWER are beside the ticket, so it holds only the words
+ * (`FoldedWords`) and the patience.
  */
 export function SpeechBubble({
   state,
   spoken,
+  folded,
   sceneWidth,
   patience,
 }: {
   state: DuelState;
   spoken: ReturnType<typeof useSpokenWord>;
+  folded: boolean;
   sceneWidth: number;
   patience: ReactNode;
 }) {
@@ -53,15 +72,24 @@ export function SpeechBubble({
   const live = phase === "playing";
   const { voiceless } = spoken;
   const wordsSize = Math.min(WORDS_SIZE, bubbleMaxWidth(sceneWidth, true) / 8);
+  const said = outcome && !live;
+  const edge =
+    said && (outcome.reason === "correct" ? styles.hit : styles.miss);
 
-  if (outcome && !live) {
+  if (folded) {
+    return said ? (
+      <FoldedWords prompt={prompt} edge={edge} />
+    ) : (
+      <>
+        {(round.written || voiceless) && <FoldedWords prompt={prompt} />}
+        {patience}
+      </>
+    );
+  }
+
+  if (said) {
     return (
-      <View
-        style={[
-          styles.say,
-          outcome.reason === "correct" ? styles.hit : styles.miss,
-        ]}
-      >
+      <View style={[styles.say, edge]}>
         <LangText t={prompt} style={[styles.words, { fontSize: wordsSize }]} />
       </View>
     );
@@ -87,6 +115,33 @@ export function SpeechBubble({
       )}
       {patience}
     </>
+  );
+}
+
+/**
+ * The words in a bubble beside the traveller (#1173): across its fixed
+ * width, smaller, on up to three lines, shrinking to fit them (measured
+ * where they are drawn, as the box has a width), with the tail pointing
+ * right at the traveller. `edge` colours it once the round is over.
+ */
+function FoldedWords({
+  prompt,
+  edge,
+}: {
+  prompt: LangTextValue;
+  edge?: StyleProp<ViewStyle>;
+}) {
+  return (
+    <View style={[styles.say, styles.foldedSay, edge]}>
+      <LangText
+        t={prompt}
+        numberOfLines={FOLDED_WORDS.lines}
+        adjustsFontSizeToFit
+        minimumFontScale={FOLDED_WORDS.least}
+        style={[styles.words, { fontSize: FOLDED_WORDS.size }]}
+      />
+      <Tail side />
+    </View>
   );
 }
 
@@ -144,13 +199,15 @@ function Sayings({
   );
 }
 
-/** The bubble's tail under REPLAY, down to the traveller. */
-function Tail() {
+/** The bubble's tail under REPLAY, down to the traveller, or (`side`) out of its right edge, to the traveller beside it. */
+function Tail({ side = false }: { side?: boolean }) {
+  const { px, ink, fill } = side ? SIDE_TAIL : TAIL;
+
   return (
-    <View style={styles.tail}>
-      <PixelArt rows={TAIL.ink} px={TAIL.px} color={colors.ink} />
+    <View style={side ? styles.sideTail : styles.tail}>
+      <PixelArt rows={ink} px={px} color={colors.ink} />
       <View style={StyleSheet.absoluteFill}>
-        <PixelArt rows={TAIL.fill} px={TAIL.px} color={colors.board} />
+        <PixelArt rows={fill} px={px} color={colors.board} />
       </View>
     </View>
   );
@@ -167,6 +224,12 @@ const styles = StyleSheet.create({
     borderWidth: BORDER,
     borderColor: colors.ink,
     boxShadow: pixelShadow(4, colors.night),
+  },
+  // Folded, beside the traveller: tighter, so the longest words' three lines fit a short scene.
+  foldedSay: {
+    alignSelf: "stretch",
+    paddingHorizontal: 10,
+    paddingVertical: 4,
   },
   pressed: { backgroundColor: colors.accentPale },
   // SLOWER over REPLAY: the platform is cropped at the right.
@@ -187,4 +250,5 @@ const styles = StyleSheet.create({
   hit: { borderColor: colors.playerInk },
   miss: { borderColor: colors.rivalInk },
   tail: { position: "absolute", bottom: -16, left: 14 },
+  sideTail: { position: "absolute", top: 4, right: -16 },
 });

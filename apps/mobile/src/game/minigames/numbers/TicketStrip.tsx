@@ -1,0 +1,102 @@
+import type { DuelState } from "@fluency-arcade/core/game/duel";
+import { numberKindOf } from "@fluency-arcade/core/game/minigames/numbers/numberPrompts";
+import { Platform, StyleSheet, View } from "react-native";
+import { useTranslations } from "use-intl";
+
+import { BORDER, colors } from "@/theme/theme";
+
+import { ListeningReplay } from "../listening/ListeningReplay";
+import type { useSpokenWord } from "../listening/useSpokenWord";
+import { BlankTicket, Ticket } from "./Ticket";
+
+/**
+ * The strip under the platform, the ticket printing in it: the ready
+ * screen's blank ticket, then the round's. `folded` (the keyboard up on a
+ * short phone, #1173): REPLAY and SLOWER fold to icons beside the ticket,
+ * as Dance-off's beside its box (round 74), and the strip is only as tall
+ * as the ticket and the line under it, so the scene keeps its room.
+ */
+export function TicketStrip({
+  state,
+  spoken,
+  folded,
+  onSubmit,
+}: {
+  state: DuelState;
+  /** The round's saying, shared with the traveller's bubble. */
+  spoken: ReturnType<typeof useSpokenWord>;
+  folded: boolean;
+  onSubmit: (answer: string) => void;
+}) {
+  const t = useTranslations();
+  const { round, phase, outcome, rounds } = state;
+  const roundNo = rounds.length - (outcome ? 1 : 0);
+  const waiting = phase === "idle" || phase === "countdown";
+
+  return (
+    <View style={[styles.strip, folded && styles.folded]}>
+      <View style={styles.slot} />
+      {folded && !spoken.voiceless && (
+        <ListeningReplay
+          prompt={round.prompt}
+          speaking={spoken.speaking}
+          voiceless={false}
+          live={phase === "playing"}
+          say={spoken.say}
+          saySlower={spoken.saySlower}
+          folded
+          replayAria={t(`numbers.replayAria.${numberKindOf(round)}`)}
+        />
+      )}
+      {/* Always this wrapper, so the ticket's answer field keeps its focus as it folds. */}
+      <View style={folded ? styles.grow : styles.wide}>
+        {waiting ? (
+          <BlankTicket />
+        ) : (
+          <Ticket
+            round={round}
+            roundNo={roundNo}
+            phase={phase}
+            outcome={outcome}
+            onSubmit={onSubmit}
+            folded={folded}
+          />
+        )}
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  // One height in every state, so the scene above never jumps.
+  strip: {
+    alignItems: "center",
+    justifyContent: "center",
+    minHeight: 170,
+    paddingHorizontal: 10,
+    paddingTop: 14,
+    paddingBottom: 24,
+    backgroundColor: colors.track,
+    borderTopWidth: BORDER,
+    borderColor: colors.ink,
+  },
+  // Folded: the icons beside the ticket, room under it for IT WAS, or an iPhone's DONE (its number pad has no return key).
+  folded: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    gap: 8,
+    minHeight: 0,
+    paddingTop: 8,
+    paddingBottom: Platform.OS === "ios" ? 48 : 28,
+  },
+  wide: { alignSelf: "stretch" },
+  grow: { flex: 1 },
+  slot: {
+    position: "absolute",
+    top: 0,
+    alignSelf: "center",
+    width: "92%",
+    height: 10,
+    backgroundColor: colors.night,
+  },
+});

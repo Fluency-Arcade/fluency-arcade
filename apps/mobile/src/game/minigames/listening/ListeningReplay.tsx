@@ -15,7 +15,8 @@ import { SlowerIcon } from "./SlowerIcon";
  * the language, the prompt is written across the row in their place, so
  * the round can still be played. `live`: they work only while it runs.
  * `folded` (the keyboard up, round 74): two square icon buttons beside the
- * answer box, the written prompt on a line of its own over it.
+ * answer box, the written prompt on a line of its own over it. `replayAria` names
+ * what REPLAY says again, the word unless told.
  */
 export function ListeningReplay({
   prompt,
@@ -25,6 +26,7 @@ export function ListeningReplay({
   say,
   saySlower,
   folded = false,
+  replayAria,
 }: {
   prompt: LangTextValue;
   speaking: boolean;
@@ -33,6 +35,7 @@ export function ListeningReplay({
   say: () => void;
   saySlower: () => void;
   folded?: boolean;
+  replayAria?: string;
 }) {
   const t = useTranslations();
   const canSay = live && !voiceless;
@@ -55,7 +58,7 @@ export function ListeningReplay({
     <View style={folded ? styles.foldedRow : styles.row}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={t("listening.replayAria")}
+        accessibilityLabel={replayAria ?? t("listening.replayAria")}
         accessibilityState={{ disabled: !canSay }}
         disabled={!canSay}
         onPress={say}
