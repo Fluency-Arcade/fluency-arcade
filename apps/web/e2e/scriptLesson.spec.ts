@@ -1,7 +1,12 @@
 import { SCRIPT_LESSON } from "@fluency-arcade/core/config/game";
+import { toneSyllables } from "@fluency-arcade/core/features/script/tones";
 import { en } from "@fluency-arcade/core/i18n/en";
 import kana from "@fluency-arcade/core/packs/ja-en/script.json";
 import letters from "@fluency-arcade/core/packs/ko-en/script.json";
+import type { ScriptTone, WordItem } from "@fluency-arcade/core/packs/types";
+import characters from "@fluency-arcade/core/packs/zh-en/script.json";
+import tones from "@fluency-arcade/core/packs/zh-en/tones.json";
+import words from "@fluency-arcade/core/packs/zh-en/words.json";
 import { expect, type Page } from "@playwright/test";
 
 import { test } from "./fixtures/guest";
@@ -12,7 +17,8 @@ import { t } from "./fixtures/text";
 /**
  * The script lesson at `/read` (#995), on the Korean pack: MEET's tiles
  * said in the pack's voice, the drill, and the next group; and hiragana on
- * the Japanese pack (#1044). The level check test opens it from NOT YET.
+ * the Japanese pack (#1044); and the tones, then the characters, on the
+ * Chinese pack (#1045). The level check test opens it from NOT YET.
  */
 test.use({ guestPack: "ko-en", voiceLang: "ko-KR" });
 
@@ -27,7 +33,7 @@ const round = (page: Page, n: number) =>
 type Letter = (typeof letters)[number];
 
 /** The drilled letter, read from its button's name. */
-async function drilled(page: Page, chart: readonly Letter[]) {
+async function drilled<L extends Letter>(page: Page, chart: readonly L[]) {
   const hear = t("script.sayLetter", { letter: "" });
   const name = await page
     .getByRole("button", { name: new RegExp(`${hear}$`) })
@@ -201,6 +207,117 @@ test.describe("on the Japanese pack", () => {
         name: t("script.letter", { letter: "か", sound: "ka" }),
       }),
     ).toBeVisible();
+  });
+});
+
+test.describe("on the Chinese pack", () => {
+  test.use({ guestPack: "zh-en", voiceLang: "zh-CN" });
+
+  const syllables = toneSyllables(words as WordItem[], tones as ScriptTone[]);
+  const tonePicks = (page: Page) =>
+    page.getByRole("group", { name: en.script.tonesLabel });
+
+  test("LEARN CHINESE: FOUR TONES said on tap, the tone drill, then group 1's characters drilled by meaning", async ({
+    page,
+  }) => {
+    await page.goto("/read");
+    await expect(
+      page.getByRole("heading", { name: en.script.han.title }),
+    ).toBeVisible();
+    await expect(
+      page.getByText(en.script.tones, { exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: t("script.tonesHeading", { n: 4 }) }),
+    ).toBeVisible();
+    // Characters aren't a closed set: no chart strip.
+    await expect(page.getByRole("main").getByRole("list")).toHaveCount(0);
+
+    const ma = page.getByRole("button", {
+      name: t("script.toneLabel", {
+        n: 3,
+        syllable: "mǎ",
+        example: "马",
+        meaning: "horse",
+      }),
+    });
+
+    await expectHydrated(ma);
+    await ma.click();
+    await expect(ma).toHaveAttribute("aria-pressed", "true");
+    await expect.poll(() => lastSaid(page)).toBe("马");
+
+    await page.getByRole("button", { name: en.script.practise }).click();
+
+    let before = "马";
+
+    for (let n = 1; n <= SCRIPT_LESSON.drillRounds; n++) {
+      await expect(round(page, n)).toBeVisible();
+      // Each round plays its syllable as it opens, none twice in a drill.
+      await expect.poll(() => lastSaid(page)).not.toBe(before);
+
+      const said = await lastSaid(page);
+      const tone = syllables.find((x) => x.say === said)?.tone ?? 0;
+
+      if (n === 2) {
+        await tonePicks(page)
+          .getByRole("button", {
+            name: t("script.tonePick", { n: (tone % 4) + 1 }),
+          })
+          .click();
+      } else {
+        await page.keyboard.press(String(tone));
+      }
+
+      before = said;
+      await page.clock.fastForward(SCRIPT_LESSON.wrongBeatMs);
+    }
+
+    await expect(
+      page.getByRole("heading", { name: t("script.han.meet", { n: 5 }) }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("button", {
+        name: t("script.character", {
+          letter: "子",
+          sound: "zǐ",
+          meaning: "child",
+        }),
+      }),
+    ).toBeVisible();
+
+    await page.getByRole("button", { name: en.script.practise }).click();
+
+    const letter = await drilled(page, characters);
+    const meanings = page.getByRole("group", { name: en.script.meanings });
+    const pinyin = page.getByText(letter.sound, { exact: true });
+
+    await expect(pinyin).toBeHidden();
+    await meanings
+      .getByRole("button")
+      .filter({ hasNotText: letter.meaning })
+      .first()
+      .click();
+    await expect(pinyin).toBeVisible();
+    await expect.poll(() => lastSaid(page)).toBe(letter.say);
+  });
+
+  test.describe("with no Chinese voice", () => {
+    test.use({ voiceLang: "ko-KR" });
+
+    test("PRACTISE on TONES goes straight to group 1's characters", async ({
+      page,
+    }) => {
+      await page.goto("/read");
+
+      const practise = page.getByRole("button", { name: en.script.practise });
+
+      await expectHydrated(practise);
+      await practise.click();
+      await expect(
+        page.getByRole("heading", { name: t("script.han.meet", { n: 5 }) }),
+      ).toBeVisible();
+    });
   });
 });
 
