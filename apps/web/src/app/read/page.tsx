@@ -56,7 +56,7 @@ async function Lesson({
     searchParams,
   ]);
   const syllables =
-    tones.length > 0
+    tones.tones.length > 0
       ? toneSyllables((await loadPack(packId)).words, tones)
       : [];
 
@@ -65,7 +65,7 @@ async function Lesson({
       pack={pack}
       script={script}
       letters={letters}
-      tones={tones}
+      tones={tones.tones}
       syllables={syllables}
       leave={from === "retake" ? "/arcade" : "/"}
     />

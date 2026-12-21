@@ -23,7 +23,8 @@
  *   `madeUpProblems` (`src/packs/madeUp.ts`), and the registry loads it;
  * - an optional `script.json` (the script lesson's letters) passes
  *   `scriptProblems` (`src/features/script/scriptLesson.ts`), and the
- *   registry loads it, as it does an optional `tones.json` (its tones);
+ *   registry loads it, as it does an optional `tones.json` (its tones),
+ *   whose drill passes `toneProblems` (`src/features/script/tones.ts`);
  * - a word's `topics` are one or two real topic ids, none twice (the schema),
  *   and each pack's askable word count per topic is printed (#593); the
  *   same for a gap sentence's `topics`, with its count per topic (#1004);
@@ -43,6 +44,7 @@ import { isDeepStrictEqual } from "node:util";
 import type { z } from "zod";
 
 import { scriptProblems } from "../src/features/script/scriptLesson.ts";
+import { toneProblems } from "../src/features/script/tones.ts";
 import { sceneProblems } from "../src/features/story/scenes.ts";
 import { counterProblems } from "../src/game/minigames/numbers/counters.ts";
 import { sentenceProblems } from "../src/game/minigames/sentence-building/sentenceBuildingRounds.ts";
@@ -467,11 +469,16 @@ for (const name of dirs.filter((d) => d.includes("-"))) {
     for (const issue of tones.error.issues) {
       fail(name, `tones.json ${issue.path.join(" ")}: ${issue.message}`);
     }
-  } else if (
-    tones &&
-    (await loadScriptTones(name)).length !== tones.data.length
-  ) {
-    fail(name, "tones.json has no loader in src/packs/index.ts");
+  } else if (tones) {
+    for (const problem of toneProblems(pack.words, tones.data)) {
+      fail(name, problem);
+    }
+
+    if (
+      (await loadScriptTones(name)).tones.length !== tones.data.tones.length
+    ) {
+      fail(name, "tones.json has no loader in src/packs/index.ts");
+    }
   }
 
   if (failures === 0) {

@@ -9,10 +9,12 @@ import { describe, it } from "node:test";
 
 import { loadPack, loadScriptTones } from "../../packs/index.ts";
 import type { WordItem } from "../../packs/types.ts";
-import { toneDrillRounds, toneSyllables } from "./tones.ts";
+import { toneDrillRounds, toneProblems, toneSyllables } from "./tones.ts";
 
-const tones = await loadScriptTones("zh-en");
-const chinese = toneSyllables((await loadPack("zh-en")).words, tones);
+const { words } = await loadPack("zh-en");
+const lesson = await loadScriptTones("zh-en");
+const chinese = toneSyllables(words, lesson);
+const drilling = (...drill: string[]) => ({ ...lesson, drill });
 
 const word = (target: string, reading: string, tier: 1 | 2 | 3 = 1) =>
   ({
@@ -25,7 +27,7 @@ const word = (target: string, reading: string, tier: 1 | 2 | 3 = 1) =>
   }) satisfies WordItem;
 
 describe("toneSyllables", () => {
-  it("takes the tier-1 one-letter words, each with its tone numbered from 1", () => {
+  it("takes the drill's letters among the tier-1 words, each with its tone numbered from 1", () => {
     assert.deepEqual(
       toneSyllables(
         [
@@ -33,8 +35,10 @@ describe("toneSyllables", () => {
           word("人", "rén"),
           word("我", "wǒ"),
           word("爱", "ài"),
+          // Read wéi or wèi by a voice given it alone: not in the drill.
+          word("为", "wèi"),
         ],
-        tones,
+        drilling("八", "人", "我", "爱"),
       ),
       [
         { say: "八", reading: "bā", tone: 1 },
@@ -49,7 +53,7 @@ describe("toneSyllables", () => {
     assert.deepEqual(
       toneSyllables(
         [word("爸爸", "bàba"), word("猫", "māo", 2), word("吗", "ma")],
-        tones,
+        drilling("爸爸", "猫", "吗"),
       ),
       [],
     );
@@ -59,6 +63,27 @@ describe("toneSyllables", () => {
     const found = new Set(chinese.map((s) => s.tone));
 
     assert.deepEqual([...found].sort(), [1, 2, 3, 4]);
+  });
+});
+
+describe("toneProblems", () => {
+  it("finds none in the Chinese pack's tones", () => {
+    assert.deepEqual(toneProblems(words, lesson), []);
+  });
+
+  it("names a drill letter that isn't a tier-1 one-letter word with a tone mark, or is listed twice", () => {
+    assert.deepEqual(
+      toneProblems(
+        [word("八", "bā"), word("猫", "māo", 2), word("吗", "ma")],
+        drilling("八", "八", "猫", "吗", "龙"),
+      ),
+      [
+        'tones.json drill "八": listed twice',
+        'tones.json drill "猫": not a tier-1 word of one letter with a tone mark',
+        'tones.json drill "吗": not a tier-1 word of one letter with a tone mark',
+        'tones.json drill "龙": not a tier-1 word of one letter with a tone mark',
+      ],
+    );
   });
 });
 

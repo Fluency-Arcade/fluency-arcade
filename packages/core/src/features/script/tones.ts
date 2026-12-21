@@ -1,7 +1,7 @@
 import { SCRIPT_LESSON } from "../../config/game.ts";
 import { graphemes } from "../../lib/graphemes.ts";
 import { seededRandom, shuffle } from "../../lib/random.ts";
-import type { ScriptTone, WordItem } from "../../packs/types.ts";
+import type { ScriptTones, WordItem } from "../../packs/types.ts";
 
 /** A syllable the tone drill plays: what the voice says, its reading, and its tone, numbered from 1. */
 export interface ToneSyllable {
@@ -10,25 +10,57 @@ export interface ToneSyllable {
   tone: number;
 }
 
+/** The tone a reading carries, numbered from 1, by the marks that write it; null for none (a neutral tone). */
+function toneOf(reading: string, tones: ScriptTones["tones"]): number | null {
+  const tone = tones.findIndex((t) =>
+    graphemes(t.marks).some((mark) => reading.includes(mark)),
+  );
+
+  return tone === -1 ? null : tone + 1;
+}
+
+/** Whether a word is a tier-1 word of one letter: one syllable a player meets first. */
+const oneLetter = (w: WordItem) =>
+  w.tier === 1 && graphemes(w.target).length === 1;
+
 /**
  * The syllables the tone drill plays (#1045): the pack's tier-1 words of one
- * letter (one syllable), each with the tone whose mark its reading carries.
- * A reading with no tone mark (a neutral tone) is left out.
+ * letter that its `drill` lists (read one way only by a voice given the
+ * letter alone), each with the tone its reading's mark writes.
  */
 export function toneSyllables(
   words: readonly WordItem[],
-  tones: readonly ScriptTone[],
+  { tones, drill }: ScriptTones,
 ): ToneSyllable[] {
-  return words.flatMap(({ target, reading = "", tier }) => {
-    if (tier !== 1 || graphemes(target).length !== 1) {
-      return [];
+  return words.flatMap((w) => {
+    const tone = toneOf(w.reading ?? "", tones);
+
+    return drill.includes(w.target) && oneLetter(w) && tone != null
+      ? [{ say: w.target, reading: w.reading ?? "", tone }]
+      : [];
+  });
+}
+
+/** What is wrong with a pack's `tones.json` drill, for `pnpm check:packs`: a letter listed twice, or one that isn't a tier-1 word of one letter with a tone mark. */
+export function toneProblems(
+  words: readonly WordItem[],
+  { tones, drill }: ScriptTones,
+): string[] {
+  return drill.flatMap((letter, i) => {
+    if (drill.indexOf(letter) !== i) {
+      return [`tones.json drill "${letter}": listed twice`];
     }
 
-    const tone = tones.findIndex((t) =>
-      graphemes(t.marks).some((mark) => reading.includes(mark)),
-    );
-
-    return tone === -1 ? [] : [{ say: target, reading, tone: tone + 1 }];
+    return words.some(
+      (w) =>
+        w.target === letter &&
+        oneLetter(w) &&
+        toneOf(w.reading ?? "", tones) != null,
+    )
+      ? []
+      : [
+          `tones.json drill "${letter}": not a tier-1 word of one letter with a tone mark`,
+        ];
   });
 }
 
@@ -49,7 +81,7 @@ export function toneDrillRounds(
     byTone.set(s.tone, [...(byTone.get(s.tone) ?? []), s]);
   }
 
-  const tones = [...byTone.keys()].sort();
+  const tones = [...byTone.keys()].sort((a, b) => a - b);
   const asked: number[] = [];
 
   while (tones.length > 0 && asked.length < SCRIPT_LESSON.drillRounds) {

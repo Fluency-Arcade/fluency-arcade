@@ -3,7 +3,7 @@ import { toneSyllables } from "@fluency-arcade/core/features/script/tones";
 import { en } from "@fluency-arcade/core/i18n/en";
 import kana from "@fluency-arcade/core/packs/ja-en/script.json";
 import letters from "@fluency-arcade/core/packs/ko-en/script.json";
-import type { ScriptTone, WordItem } from "@fluency-arcade/core/packs/types";
+import type { ScriptTones, WordItem } from "@fluency-arcade/core/packs/types";
 import characters from "@fluency-arcade/core/packs/zh-en/script.json";
 import tones from "@fluency-arcade/core/packs/zh-en/tones.json";
 import words from "@fluency-arcade/core/packs/zh-en/words.json";
@@ -96,7 +96,9 @@ test("LEARN HANGUL: MEET says each letter, the drill marks a wrong pick and says
   await expect(eo).toHaveAttribute("aria-pressed", "true");
   await expect.poll(() => lastSaid(page)).toBe("어");
 
-  await page.getByRole("button", { name: en.script.practise }).click();
+  await page
+    .getByRole("button", { name: en.script.practise, exact: true })
+    .click();
 
   for (let n = 1; n <= SCRIPT_LESSON.drillRounds; n++) {
     await answer(page, n, n !== 2);
@@ -122,12 +124,14 @@ test("LEARN HANGUL by keyboard alone: Enter on PRACTISE, keys 1 to 4, through HA
   page,
 }) => {
   await page.goto("/read");
-  await expectHydrated(page.getByRole("button", { name: en.script.practise }));
+  await expectHydrated(
+    page.getByRole("button", { name: en.script.practise, exact: true }),
+  );
 
   for (let group = 1; group <= 8; group++) {
     // Focus is on PRACTISE each time MEET opens, the last drill's answers gone.
     await expect(
-      page.getByRole("button", { name: en.script.practise }),
+      page.getByRole("button", { name: en.script.practise, exact: true }),
     ).toBeFocused();
     await page.keyboard.press("Enter");
 
@@ -186,7 +190,9 @@ test.describe("on the Japanese pack", () => {
     await u.click();
     await expect.poll(() => lastSaid(page)).toBe("う");
 
-    await page.getByRole("button", { name: en.script.practise }).click();
+    await page
+      .getByRole("button", { name: en.script.practise, exact: true })
+      .click();
 
     for (let n = 1; n <= SCRIPT_LESSON.drillRounds; n++) {
       await answer(page, n, n !== 2, kana);
@@ -213,7 +219,7 @@ test.describe("on the Japanese pack", () => {
 test.describe("on the Chinese pack", () => {
   test.use({ guestPack: "zh-en", voiceLang: "zh-CN" });
 
-  const syllables = toneSyllables(words as WordItem[], tones as ScriptTone[]);
+  const syllables = toneSyllables(words as WordItem[], tones as ScriptTones);
   const tonePicks = (page: Page) =>
     page.getByRole("group", { name: en.script.tonesLabel });
 
@@ -247,7 +253,9 @@ test.describe("on the Chinese pack", () => {
     await expect(ma).toHaveAttribute("aria-pressed", "true");
     await expect.poll(() => lastSaid(page)).toBe("马");
 
-    await page.getByRole("button", { name: en.script.practise }).click();
+    await page
+      .getByRole("button", { name: en.script.practise, exact: true })
+      .click();
 
     let before = "马";
 
@@ -286,7 +294,9 @@ test.describe("on the Chinese pack", () => {
       }),
     ).toBeVisible();
 
-    await page.getByRole("button", { name: en.script.practise }).click();
+    await page
+      .getByRole("button", { name: en.script.practise, exact: true })
+      .click();
 
     const letter = await drilled(page, characters);
     const meanings = page.getByRole("group", { name: en.script.meanings });
@@ -310,7 +320,10 @@ test.describe("on the Chinese pack", () => {
     }) => {
       await page.goto("/read");
 
-      const practise = page.getByRole("button", { name: en.script.practise });
+      const practise = page.getByRole("button", {
+        name: en.script.practise,
+        exact: true,
+      });
 
       await expectHydrated(practise);
       await practise.click();

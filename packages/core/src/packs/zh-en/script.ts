@@ -1,4 +1,4 @@
-import type { ScriptLetter, ScriptTone } from "../types.ts";
+import type { ScriptLetter, ScriptTones } from "../types.ts";
 import letters from "./script.json" with { type: "json" };
 import tones from "./tones.json" with { type: "json" };
 
@@ -11,4 +11,4 @@ import tones from "./tones.json" with { type: "json" };
  */
 export const scriptLetters: ScriptLetter[] = letters;
 
-export const scriptTones = tones as ScriptTone[];
+export const scriptTones = tones as ScriptTones;

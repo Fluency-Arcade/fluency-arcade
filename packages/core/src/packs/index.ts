@@ -38,7 +38,7 @@ import type {
   PhraseItem,
   Scene,
   ScriptLetter,
-  ScriptTone,
+  ScriptTones,
   WordItem,
 } from "./types.ts";
 import zhEnFeedback from "./zh-en/feedback.json" with { type: "json" };
@@ -69,7 +69,7 @@ type PackEntry = {
   /** The script lesson's letters (`<id>/script.json`, #995); a pack without them has no script lesson. */
   loadScriptLetters?: () => Promise<ScriptLetter[]>;
   /** The tones its script lesson teaches first (`<id>/tones.json`, #1045); a lesson without them starts on its letters. */
-  loadScriptTones?: () => Promise<ScriptTone[]>;
+  loadScriptTones?: () => Promise<ScriptTones>;
   /** Numbers' spelling module (`<id>/numberWords.ts`, #878): a pack with one writes its number prompts out in words. */
   spellNumber?: SpellNumber;
 };
@@ -219,9 +219,11 @@ export async function loadScriptLetters(id: string): Promise<ScriptLetter[]> {
   return (await packEntry(id).loadScriptLetters?.()) ?? [];
 }
 
-/** The tones the pack's script lesson teaches before its letters, tone 1 first; none for most packs. Throws for an unknown id. */
-export async function loadScriptTones(id: string): Promise<ScriptTone[]> {
-  return (await packEntry(id).loadScriptTones?.()) ?? [];
+const NO_TONES: ScriptTones = { tones: [], drill: [] };
+
+/** The tones the pack's script lesson teaches before its letters, tone 1 first, and the letters their drill plays; none for most packs. Throws for an unknown id. */
+export async function loadScriptTones(id: string): Promise<ScriptTones> {
+  return (await packEntry(id).loadScriptTones?.()) ?? NO_TONES;
 }
 
 /** The pack's number spelling, or nothing for a pack whose number prompts are heard only (#878). Throws for an unknown id. */
