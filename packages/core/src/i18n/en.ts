@@ -28,7 +28,6 @@ export const en = {
   } satisfies Record<MinigameId, string>,
   modesLabel: "Minigame",
   /** The direction switch's name; on means target → base. */
-  directionSwitch: "Reverse direction",
   /** Days as the Wordbook names them (`dayText` in `packages/core/src/lib/dayText.ts`). */
   days: {
     today: "TODAY",
@@ -979,8 +978,6 @@ export const en = {
     sessionTitle: "STUDY · {set}",
     /** The Wordbook's game filter and BY GAME rows name flashcard answers so. */
     flashcards: "Flashcards",
-    chooseDeck: "CHOOSE A DECK",
-    cards: "CARDS",
     wordbook: "WORDBOOK",
     /** The icon button after WORDBOOK that downloads every Wordbook item as an Anki deck (.apkg): its name and tooltip. */
     ankiExport: "Export to Anki",
@@ -1038,39 +1035,11 @@ export const en = {
       summaryMinutes: "{summary} · ~{min, number} MIN",
       nothing: "NOTHING TO STUDY",
     },
-    /** A scene's deck (story mode's STUDY step): its words, all in one session. */
-    sceneWords:
-      "{n, plural, one {word in this scene} other {words in this scene}}",
-    /** A game over's deck (its STUDY MISSED, #925): the words missed in that run, all in one session. */
-    missedWords: "{n, plural, one {word you missed} other {words you missed}}",
     /** MISSED's set name: {game} is the game the words were missed in (Avalanche run, the daily challenge). */
     missedIn: "Missed in {game}",
     missedInDaily: "the daily challenge",
-    dueNow: "{n, plural, one {card due now} other {cards due now}}",
-    dueNone: "Nothing due right now",
-    dueFresh:
-      "No cards yet. Every word you study or play becomes a card, and comes back here when it's due.",
-    tomorrow: "+{n} TOMORROW",
-    /** Under the DUE count with cards due: {min} whole minutes for one session at the account's average answer time, {tomorrow} the cards due tomorrow (left out at 0). */
-    dueMeta:
-      "ABOUT {min, number} MIN{tomorrow, plural, =0 {} other { · +# TOMORROW}}",
-    newCount:
-      "{n, plural, one {word never answered} other {words never answered}}",
-    newNone: "No new words at this difficulty",
-    perSession: "{n} A SESSION",
     study: "STUDY",
     studyCount: "STUDY {n}",
-    /** A deck's STUDY read out: {study} is its label (STUDY 9), {exercise} the study exercise it plays (WORD STRIKE). */
-    studyAria: "{study}, {exercise}",
-    /** The ▾ beside a deck's STUDY, and its exercise list. */
-    chooseExercise: "Choose how to study",
-    /** A drill in a deck's exercise list with fewer words than its practice duel needs, read out with why. */
-    exerciseOffAria:
-      "{exercise}: this deck has {n, plural, one {# word} other {# words}}, needs {need}",
-    dueNoneAria:
-      "Study: nothing is due right now, {n, plural, =0 {none come due tomorrow} one {# card comes due tomorrow} other {# cards come due tomorrow}}",
-    dueFreshAria: "Study: no cards yet",
-    newNoneAria: "Study: no new words at this difficulty",
     guestTitle: "STUDY YOUR WORDS",
     guestBody:
       "Sign in to study the cards that are due and new words from the pack, as flashcards or as a game. You can still play as a guest.",

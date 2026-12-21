@@ -164,13 +164,15 @@ export const sessionScore = (s: StudySession): number =>
  * none under BOTH (#1090), each card then asked in its own (`directions`,
  * by item).
  */
-type SessionDirection =
+export type StudyRecordDirection =
   | { direction: Direction }
   | { direction: null; directions: ReadonlyMap<string, Direction> };
 
 /** The prompt kind a card was asked in: the session's direction, or the card's own under BOTH. */
-const kindOf = (d: SessionDirection, itemId: string): Direction | undefined =>
-  d.direction ?? d.directions.get(itemId);
+const kindOf = (
+  d: StudyRecordDirection,
+  itemId: string,
+): Direction | undefined => d.direction ?? d.directions.get(itemId);
 
 /**
  * A session as an app sends it to word history (ADR 0008): a solo duel of
@@ -181,7 +183,7 @@ const kindOf = (d: SessionDirection, itemId: string): Direction | undefined =>
  */
 export function studyRecordOf(
   id: string,
-  meta: { packId: string } & SessionDirection,
+  meta: { packId: string } & StudyRecordDirection,
   s: StudySession,
   endedAt: number,
 ) {

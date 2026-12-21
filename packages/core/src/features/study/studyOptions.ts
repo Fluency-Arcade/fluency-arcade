@@ -9,6 +9,7 @@ import {
   STUDY,
 } from "../../config/game.ts";
 import type { Direction } from "../../game/types.ts";
+import type { FocusKind } from "../wordbook/focusKinds.ts";
 import type { StudyExercise } from "./studyExercises.ts";
 
 /** DIRECTION's values, target → base first as a first visit studies: the pack's own two, then BOTH, each card asked one way or the other. */
@@ -39,6 +40,19 @@ export function openingWay(
 
   return due[remembered] === 0 && due[other] > 0 ? other : remembered;
 }
+
+/**
+ * What the Wordbook's PRACTISE N DUE hands study mode (#1090, #1094): DUE
+ * in the one direction it counted, with BOTH off, so the board shows the
+ * cards it counted; null for a pick that isn't one direction, which leaves
+ * DIRECTION as it was. Both apps remember the result as their settings.
+ */
+export const dueHandOff = (
+  kind: FocusKind,
+): { direction: Direction; both: "one" } | null =>
+  kind === "toBase" || kind === "toTarget"
+    ? { direction: kind, both: "one" }
+    : null;
 
 /** SIZE's least value: a drill's practice duel needs `PRACTICE_MIN_MISSED` words (fewer when the deck has fewer). */
 export const sizeMin = (type: StudyExercise, count: number): number =>

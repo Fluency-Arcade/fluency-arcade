@@ -1,31 +1,18 @@
 import { DIRECTIONS } from "@fluency-arcade/core/config/game";
 import {
   drillPractice,
-  isSentenceDrill,
-  type SENTENCE_DRILLS,
-  STUDY_EXERCISES,
   type StudyExercise,
 } from "@fluency-arcade/core/features/study/studyExercises";
 import type { Direction } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 
-/** The study exercises the app offers: all but the sentence drills, which wait for #882. */
-export type AppExercise = Exclude<
-  StudyExercise,
-  (typeof SENTENCE_DRILLS)[number]
->;
-
-/** The app's exercise list, in the web's order. */
-export const APP_EXERCISES = STUDY_EXERCISES.filter(
-  (e): e is AppExercise => !isSentenceDrill(e),
-);
-
 /**
- * Where STUDY goes for a drill (#883): its practice round on the play
- * route, on the deck's dealt words (`practice`, space-separated) and, for
- * Word Strike, in the study direction, as the Wordbook's practice rounds
- * go. Null for Flashcards, and for a drill with too few words it can ask:
- * STUDY then plays Flashcards.
+ * Where START goes for a drill (#883, #1094): its practice round on the
+ * play route, on the deck's dealt words (`practice`, space-separated; a
+ * sentence drill's are those with a sentence) and, for Word Strike, in the
+ * study direction, as the Wordbook's practice rounds go. Null for
+ * Flashcards, and for a drill with too few words it can ask: START then
+ * plays Flashcards.
  */
 export function drillRoute(
   exercise: StudyExercise,

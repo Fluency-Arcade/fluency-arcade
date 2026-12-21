@@ -1,6 +1,7 @@
 "use client";
 
 import { DIFFICULTIES, STUDY } from "@fluency-arcade/core/config/game";
+import { boardSets } from "@fluency-arcade/core/features/study/studyBoard";
 import { STUDY_EXERCISES } from "@fluency-arcade/core/features/study/studyExercises";
 import { STUDY_DIRECTIONS } from "@fluency-arcade/core/features/study/studyOptions";
 import { useTranslations } from "next-intl";
@@ -9,7 +10,6 @@ import { CycleRow } from "./BoardRows";
 import { AnkiDeckIcon } from "./DeckIcons";
 import { SizeRow } from "./SizeRow";
 import { WordbookLink } from "./StudyBarLinks";
-import { boardSets } from "./studyChoices";
 
 import u from "../../components/ui/ui.module.css";
 import g from "../duel/game.module.css";

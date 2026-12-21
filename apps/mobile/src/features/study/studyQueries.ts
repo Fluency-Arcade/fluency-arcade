@@ -2,16 +2,19 @@ import { FLASHCARDS_ID } from "@fluency-arcade/core/config/game";
 import {
   sessionScore,
   type StudyCard,
+  type StudyRecordDirection,
   studyRecordOf,
   type StudySession,
 } from "@fluency-arcade/core/features/study/flashcards";
+import type { StudyExercise } from "@fluency-arcade/core/features/study/studyExercises";
 import {
   studyCardsFromJson,
   studyShelfFromJson,
 } from "@fluency-arcade/core/features/study/studyJson";
+import type { StudyDirection } from "@fluency-arcade/core/features/study/studyOptions";
 import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
 import type { StudyShelf } from "@fluency-arcade/core/features/study/studyShelf";
-import type { Difficulty, Direction } from "@fluency-arcade/core/game/types";
+import type { Difficulty } from "@fluency-arcade/core/game/types";
 import { type QueryClient, queryOptions } from "@tanstack/react-query";
 import { randomUUID } from "expo-crypto";
 
@@ -25,9 +28,10 @@ const studyPath = (packId: string) =>
   `/api/packs/${encodeURIComponent(packId)}/study`;
 
 /**
- * The account's study shelf in one pack (#780): each direction's DUE deck,
- * its average answer time and the NEW WORDS at each difficulty, the web's
- * own read. Read again once any game is kept (`saveGame`).
+ * The account's study shelf in one pack (#780): every deck the options
+ * board deals (DUE in each direction and BOTH, NEW WORDS at each
+ * difficulty, LAST GAME and the Wordbook's), the cards due tomorrow and
+ * the average answer time, the web's own read. Read again once any game is kept (`saveGame`).
  */
 export const studyShelfQuery = (packId: string) =>
   queryOptions({
@@ -45,18 +49,21 @@ export const studyShelfQuery = (packId: string) =>
     },
   });
 
-/** What a session is dealt from: its study set, direction and difficulty, SCENE's scene and MISSED's items. */
+/** What a session is dealt from (#1094): its study set, direction (BOTH for Flashcards), difficulty, exercise and size, SCENE's scene and MISSED's items (left out, LAST GAME's). */
 export type Deal = {
   set: StudySet;
-  direction: Direction;
+  direction: StudyDirection;
   difficulty: Difficulty;
+  exercise: StudyExercise;
+  size: number;
   sceneId?: string;
   missedIds?: readonly string[];
 };
 
 /**
- * A flashcard session's cards from one study set, dealt by the server as
- * on the web (`readStudyDeal`). Rejects when offline or refused.
+ * A session's cards from one study set, dealt by the server as on the web
+ * (`readStudyDeal`), each with the direction it is asked in. Rejects when
+ * offline or refused.
  */
 export async function dealStudy(
   packId: string,
@@ -85,7 +92,7 @@ export async function dealStudy(
  */
 export async function saveStudy(
   queryClient: QueryClient,
-  meta: { packId: string; direction: Direction },
+  meta: { packId: string } & StudyRecordDirection,
   session: StudySession,
   endedAt: number,
 ): Promise<boolean> {

@@ -1,6 +1,8 @@
 "use client";
 
 import { DIFFICULTIES } from "@fluency-arcade/core/config/game";
+import { deckLine } from "@fluency-arcade/core/features/study/deckLine";
+import type { BoardRow } from "@fluency-arcade/core/features/study/studyBoard";
 import { STUDY_EXERCISES } from "@fluency-arcade/core/features/study/studyExercises";
 import {
   sizeMin,
@@ -13,10 +15,9 @@ import type { RefObject } from "react";
 import { useMenuScreen } from "../../components/MenuScreen";
 import { Button } from "../../components/ui/Button";
 import { CycleRow } from "./BoardRows";
-import { deckLine } from "./deckLine";
 import { SizeRow } from "./SizeRow";
 import type { LinkedSet } from "./studyDealing";
-import type { BoardRow, useStudyBoard } from "./useStudyBoard";
+import type { useStudyBoard } from "./useStudyBoard";
 
 import b from "./board.module.css";
 
