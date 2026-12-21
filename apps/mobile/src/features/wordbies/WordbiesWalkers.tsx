@@ -92,13 +92,14 @@ export function Walker({
         { transform: [{ translateX }] },
       ]}
     >
+      <WordbieSprite still={still || paused} />
+      {/* After the sprite: a tag stepped down over its Wordbie (a short scene) stays on top of it. */}
       <Tag
         t={wordbie.round.prompt}
         hint={hintAt(wordbie, at)}
         bottom={tagBottom(wordbie.tagLevel, scene.height)}
         tone={closest ? "closest" : "plain"}
       />
-      <WordbieSprite still={still || paused} />
     </Animated.View>
   );
 }
@@ -128,6 +129,7 @@ export function Knockout({
         { transform: [{ translateX: heldX(wordbie, at, scene) }] },
       ]}
     >
+      <WordbieSprite knockoutMs={WORDBIES.knockoutMs} still={still} />
       <Tag
         t={heldTag(wordbie)}
         bottom={tagBottom(wordbie.tagLevel, scene.height)}
@@ -140,7 +142,6 @@ export function Knockout({
           +{knockoutPoints(wordbie, at)}
         </Animated.Text>
       )}
-      <WordbieSprite knockoutMs={WORDBIES.knockoutMs} still={still} />
     </View>
   );
 }
@@ -175,12 +176,12 @@ export function Miss({
         { opacity, transform: [{ translateX: heldX(wordbie, at, scene) }] },
       ]}
     >
+      <WordbieSprite still />
       <Tag
         t={heldTag(wordbie)}
         bottom={tagBottom(wordbie.tagLevel, scene.height)}
         tone="miss"
       />
-      <WordbieSprite still />
     </Animated.View>
   );
 }

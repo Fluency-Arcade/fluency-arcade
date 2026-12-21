@@ -3,7 +3,6 @@ import { timeBarLit } from "@fluency-arcade/core/game/minigames/typing-race/race
 import type { Difficulty } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { StyleSheet, View } from "react-native";
-import { useTranslations } from "use-intl";
 
 import { Screen } from "@/components/Screen";
 import { RaceChips } from "@/features/arcade/GameChips";
@@ -33,7 +32,6 @@ export function RaceScreen({
   difficulty: Difficulty;
   onBack: () => void;
 }) {
-  const t = useTranslations();
   const { raceText } = useSettings();
   const { state, secondsLeft, start, type, enter } = useRace(
     pack,
@@ -52,8 +50,8 @@ export function RaceScreen({
   useRaceSounds(state, lit);
 
   return (
-    <Screen>
-      <DuelFrame name={t("race.appName")} onBack={onBack}>
+    <Screen game>
+      <DuelFrame onBack={onBack}>
         <RaceHud state={state} secondsLeft={secondsLeft} />
         <View style={styles.timeBar}>
           <FuseBar lit={lit} />

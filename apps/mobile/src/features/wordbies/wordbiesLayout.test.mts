@@ -42,10 +42,10 @@ describe("tagBottom", () => {
     assert.equal(tagBottom(2, tall), TAG_BASE + 2 * TAG_LIFT);
   });
 
-  it("steps as far down over its Wordbie when the keyboard has left no room above", () => {
+  it("steps a level down over its Wordbie when the keyboard has left no room above, so close neighbours' tags don't cover each other", () => {
     const short = TAG_BASE + TAG_LIFT;
 
-    assert.equal(tagBottom(1, short), TAG_BASE - TAG_LIFT);
+    assert.equal(tagBottom(0, short) - tagBottom(1, short), TAG_LIFT);
   });
 
   it("keeps the top level's tag inside the scene when it steps down", () => {
@@ -53,6 +53,15 @@ describe("tagBottom", () => {
 
     assert.ok(top < TAG_BASE);
     assert.ok(GROUND + top >= 0);
+  });
+
+  it("brings a level 0 tag down over its Wordbie in a scene too short for it above (320 x 568, keyboard up)", () => {
+    const short = GROUND + TAG_BASE;
+    const bottom = tagBottom(0, short);
+
+    // The tag and its 4-point shadow (TAG_LIFT is its height and a 6 gap) end inside the scene's top.
+    assert.ok(GROUND + bottom + TAG_LIFT - 2 <= short);
+    assert.ok(GROUND + bottom >= 0);
   });
 });
 

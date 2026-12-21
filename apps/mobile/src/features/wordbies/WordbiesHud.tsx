@@ -7,21 +7,30 @@ import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { HeartRow } from "@/components/ui/HeartRow";
-import { colors, fonts } from "@/theme/theme";
+import { HudRow } from "@/features/duel/DuelFrame";
+import { useTablet } from "@/lib/useTablet";
+import { colors, fonts, PHONE_HEART_PX } from "@/theme/theme";
 
-/** Top of the Wordbies board (`Wd53AApp`): your hearts, the wave and an account's best over the score, then the wave bar. */
+/**
+ * Top of the Wordbies board (`Wd53AApp`), in the frame's HUD row between
+ * BACK and sound: your hearts, the wave and an account's best over the
+ * score, then the wave bar. A phone's is round 74's: no YOU, smaller
+ * hearts and score, the wave over the best beside the score.
+ */
 export function WordbiesHud({ state }: { state: WordbiesState }) {
   const t = useTranslations();
+  const tablet = useTablet();
   const { hearts, wave, knocked, best, score, hurtKey } = state;
   const size = waveSize(wave);
 
   return (
     <>
-      <View style={styles.hud}>
-        <Text style={styles.you}>{t("you")}</Text>
+      <HudRow>
+        {tablet && <Text style={styles.you}>{t("you")}</Text>}
         <HeartRow
           count={hearts}
           max={WORDBIES.hearts}
+          px={tablet ? undefined : PHONE_HEART_PX}
           breakingIndex={hurtKey ? hearts : null}
           fxKey={hurtKey}
           pulseIndex={inDanger(state) ? hearts - 1 : null}
@@ -31,23 +40,25 @@ export function WordbiesHud({ state }: { state: WordbiesState }) {
             max: WORDBIES.hearts,
           })}
         />
-        <View style={styles.scoreBox}>
-          <View style={styles.waveLine}>
-            <Text style={styles.wave}>{t("wordbies.wave", { n: wave })}</Text>
+        <View style={[styles.scoreBox, !tablet && styles.phoneScoreBox]}>
+          <View style={tablet ? styles.waveLine : styles.phoneWaveLine}>
+            <Text style={[styles.wave, !tablet && styles.phoneLine]}>
+              {t("wordbies.wave", { n: wave })}
+            </Text>
             {best != null && (
-              <Text style={styles.best}>
+              <Text style={[styles.best, !tablet && styles.phoneLine]}>
                 {t("best", { score: padScore(best) })}
               </Text>
             )}
           </View>
           <Text
             accessibilityLabel={`${t("score")} ${score}`}
-            style={styles.score}
+            style={[styles.score, !tablet && styles.phoneScore]}
           >
             {padScore(score)}
           </Text>
         </View>
-      </View>
+      </HudRow>
       <View
         accessible
         accessibilityRole="progressbar"
@@ -56,7 +67,7 @@ export function WordbiesHud({ state }: { state: WordbiesState }) {
           max: size,
         })}
         accessibilityValue={{ min: 0, max: size, now: knocked }}
-        style={styles.bar}
+        style={[styles.bar, !tablet && styles.phoneBar]}
       >
         {/* Index keys: the chunks are fixed while a wave is on. */}
         {Array.from({ length: size }, (_, i) => (
@@ -68,14 +79,6 @@ export function WordbiesHud({ state }: { state: WordbiesState }) {
 }
 
 const styles = StyleSheet.create({
-  hud: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 10,
-    paddingHorizontal: 16,
-    paddingTop: 22,
-    paddingBottom: 10,
-  },
   you: {
     fontFamily: fonts.pixelBold,
     fontSize: 18,
@@ -84,6 +87,9 @@ const styles = StyleSheet.create({
   },
   scoreBox: { alignItems: "flex-end", marginLeft: "auto" },
   waveLine: { flexDirection: "row", gap: 14 },
+  phoneScoreBox: { flexDirection: "row", alignItems: "center", gap: 6 },
+  phoneWaveLine: { alignItems: "flex-end" },
+  phoneLine: { fontSize: 11, lineHeight: 12 },
   wave: {
     fontFamily: fonts.pixelBold,
     fontSize: 13,
@@ -104,7 +110,11 @@ const styles = StyleSheet.create({
     fontVariant: ["tabular-nums"],
     color: colors.ink,
   },
+  // A phone's score (round 74's slider).
+  phoneScore: { fontSize: 26, lineHeight: 28 },
   bar: { flexDirection: "row", gap: 4, height: 6 },
+  // Under the row's hearts and score, clear of BACK and sound.
+  phoneBar: { marginHorizontal: 10, marginBottom: 6 },
   chunk: { flex: 1, backgroundColor: colors.track },
   chunkOn: { backgroundColor: colors.accent },
 });

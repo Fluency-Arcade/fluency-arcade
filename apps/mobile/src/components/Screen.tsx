@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { StyleSheet, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { useTablet } from "@/lib/useTablet";
 import { colors, GRID_CELL } from "@/theme/theme";
 
 /** The dark grid that covers every screen: the game is the screen, not a box on it. */
@@ -26,9 +27,21 @@ function GridBackground() {
   );
 }
 
-/** A screen's frame: the dark grid, clear of the notch and the home bar. */
-export function Screen({ children }: { children: ReactNode }) {
+/**
+ * A screen's frame: the dark grid, clear of the notch and the home bar. A
+ * `game` runs edge to edge on a phone (round 74, option A): no margin
+ * around it, only the safe areas.
+ */
+export function Screen({
+  game = false,
+  children,
+}: {
+  game?: boolean;
+  children: ReactNode;
+}) {
   const insets = useSafeAreaInsets();
+  const tablet = useTablet();
+  const margin = game && !tablet ? 0 : 12;
 
   return (
     <View style={styles.screen}>
@@ -36,7 +49,11 @@ export function Screen({ children }: { children: ReactNode }) {
       <View
         style={[
           styles.frame,
-          { paddingTop: insets.top + 12, paddingBottom: insets.bottom + 12 },
+          {
+            paddingTop: insets.top + margin,
+            paddingBottom: insets.bottom + margin,
+            paddingHorizontal: margin && 16,
+          },
         ]}
       >
         {children}
@@ -47,7 +64,7 @@ export function Screen({ children }: { children: ReactNode }) {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.screen },
-  frame: { flex: 1, paddingHorizontal: 16 },
+  frame: { flex: 1 },
   down: {
     position: "absolute",
     top: 0,
