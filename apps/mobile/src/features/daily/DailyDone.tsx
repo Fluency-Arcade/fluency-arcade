@@ -78,7 +78,7 @@ export function DailyDone({
         <DailyReview misses={misses} />
       ) : (
         <View style={styles.perfect}>
-          <DailyTile right px={2} style={styles.perfectTile} />
+          <DailyTile right style={styles.perfectTile} />
           <Text style={styles.perfectText}>
             {t("daily.allRight", { n: state.rounds.length })}
           </Text>

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { StyleSheet, View, type ViewStyle } from "react-native";
 
 import { PixelArt } from "@/components/ui/PixelArt";
@@ -24,28 +25,45 @@ const CROSS = [
   "1100011",
 ] as const;
 
+const EDGE = 3;
+/** The mark's share of the tile (`dailyDone.module.css` `.tile svg`). */
+const MARK = 0.55;
+
 /**
  * One of DAILY DONE's scoreboard tiles (round 69, Dd69FinalPhone): a teal
  * tile with a pixel tick for an item right, a red one with a cross for a
- * miss, its mark about half the tile (`px` points an art pixel). Drawn for
- * its look only; the count beside it is what's read.
+ * miss, its mark 55% of the tile as on the web, in whole points per art
+ * pixel (the tiles share the row's width, so it is measured). Drawn for its
+ * look only; the count beside it is what's read.
  */
 export function DailyTile({
   right,
-  px = 3,
   style,
 }: {
   right: boolean;
-  px?: number;
   style?: ViewStyle;
 }) {
+  const [px, setPx] = useState(0);
+
   return (
     <View
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
+      onLayout={({ nativeEvent }) =>
+        setPx(
+          Math.max(
+            1,
+            Math.round(
+              ((nativeEvent.layout.width - 2 * EDGE) * MARK) / TICK.length,
+            ),
+          ),
+        )
+      }
       style={[styles.tile, right ? styles.right : styles.missed, style]}
     >
-      <PixelArt rows={right ? TICK : CROSS} px={px} color={colors.board} />
+      {px > 0 && (
+        <PixelArt rows={right ? TICK : CROSS} px={px} color={colors.board} />
+      )}
     </View>
   );
 }
@@ -54,7 +72,7 @@ const styles = StyleSheet.create({
   tile: {
     alignItems: "center",
     justifyContent: "center",
-    borderWidth: 3,
+    borderWidth: EDGE,
     borderColor: colors.ink,
     boxShadow: pixelShadow(3, colors.ink),
   },

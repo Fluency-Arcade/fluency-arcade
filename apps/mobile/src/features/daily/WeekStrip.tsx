@@ -52,14 +52,17 @@ export function WeekStrip({ status }: { status: DailyStatus }) {
               styles.square,
               day === "lit" && styles.lit,
               day === "later" && styles.later,
+              day === "now" && styles.now,
             ]}
           >
             {day === "now" && (
-              <Animated.View style={[styles.ring, { opacity: lights }]}>
-                <View style={[styles.fill, styles.lit, styles.now]}>
-                  <View style={styles.core} />
-                </View>
-              </Animated.View>
+              <>
+                <Animated.View style={[styles.ring, { opacity: lights }]}>
+                  <View style={[styles.fill, styles.lit]} />
+                </Animated.View>
+                {/* The core shows from the start; only the fill and ring light (the web's `todayLights`). */}
+                <View style={styles.core} />
+              </>
             )}
           </View>
           <Text style={[styles.letter, day === "later" && styles.laterInk]}>
