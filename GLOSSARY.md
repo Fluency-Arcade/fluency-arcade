@@ -10,7 +10,7 @@ A code word only: players never see it; the game's text says "game" (#913).
 _Avoid_: Match, session
 
 **Ready screen**:
-The board before the first round: hearts and score are shown, the prompt is hidden, START sits with the game's **settings chips** under it (in an arcade game, in one spot a fifth of the way down the scene, the same in all four games, #859, and in the phone app's three, #881), and the game's answer row shows greyed out and disabled (Avalanche run's text as grey word blocks), with no description. Shown when a game is opened from the ARCADE page; play again after game over skips it. A practice duel or the daily challenge shows START alone.
+The board before the first round: hearts and score are shown, the prompt is hidden, START sits with the game's **settings chips** under it (in an arcade game, in one spot a fifth of the way down the scene, the same in all four games, #859, and in the phone app's three, #881), and the game's answer row shows greyed out and disabled (Avalanche run's text as grey word blocks), with no description. Shown when a game is opened from the ARCADE page, and again when BACK is pressed in a round or at game over, to change the settings (#1175); BACK on it leaves to ARCADE. Play again after game over skips it. A practice duel or the daily challenge shows START alone, and its BACK always leaves.
 _Avoid_: Lobby, start screen
 
 **Countdown**:
