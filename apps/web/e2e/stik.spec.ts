@@ -120,23 +120,9 @@ signedIn(
 );
 
 signedIn(
-  "a Ticket office best counts as tried, though Ticket office keeps no duels (#1165)",
+  "a Ticket office best counts as played, though Ticket office keeps no duels (#1165)",
   async ({ page, signedIn: player }) => {
-    const at = new Date();
-
-    await testDb.insert(schema.duel).values(
-      ["typing-race", "listening"].map((minigameId) => ({
-        id: randomUUID(),
-        userId: player.id,
-        packId: PACK,
-        minigameId,
-        score: 1,
-        stageReached: 1,
-        rounds: 1,
-        startedAt: at,
-        endedAt: at,
-      })),
-    );
+    // Only a Ticket office best: before #1165 the hub always gave the welcome tip.
     await testDb.insert(schema.bestScore).values({
       userId: player.id,
       packId: PACK,
@@ -145,15 +131,18 @@ signedIn(
     });
     await page.goto("/");
 
+    const tip = (text: string) =>
+      page.getByRole("status").filter({ hasText: text });
+
+    // The rotation gives the untried tip for another game or the best tip.
     await expect(
-      page
-        .getByRole("status")
-        .filter({ hasText: bestLine(en.modes.numbers, 860) }),
+      tip(en.coach.untried.slice(0, en.coach.untried.indexOf("{game}")))
+        .or(tip(bestLine(en.modes.numbers, 860)))
+        .first(),
     ).toBeAttached();
+    await expect(tip(en.coach.welcome)).toHaveCount(0);
     await expect(
-      page.getByRole("status").filter({
-        hasText: en.coach.untried.replace("{game}", en.modes.numbers),
-      }),
+      tip(en.coach.untried.replace("{game}", en.modes.numbers)),
     ).toHaveCount(0);
   },
 );

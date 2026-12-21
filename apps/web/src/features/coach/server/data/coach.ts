@@ -28,9 +28,8 @@ import {
 } from "@/features/coach/coachTip";
 import {
   gotDown,
-  playedGames,
   slowWord,
-  untried,
+  triedGames,
   weakerDirection,
 } from "@/features/hub/hubRules";
 
@@ -223,15 +222,15 @@ async function hubStats(userId: string, packId: string): Promise<HubStats> {
       dealable(packId),
     ]);
 
-  const played = playedGames(duels, bests);
+  const { played, untried } = triedGames(games, duels, bests);
 
   return {
-    played: played.size > 0,
+    played,
     missedThisWeek: missed.at(0) ?? null,
     streak: streak.at(0) ?? null,
     best: bestTipOf(best.at(0)),
     gotDown: gotDown(streaks, new Date()),
-    untried: untried(games, played),
+    untried,
     weakerDirection: weakerDirection(tally),
     slow: slowWord(speeds),
   };
