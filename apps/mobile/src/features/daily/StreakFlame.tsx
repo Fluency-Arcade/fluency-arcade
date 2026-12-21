@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Animated, Image, StyleSheet, View } from "react-native";
 
 import { keyframes, stepRange } from "@/lib/pixelSteps";
@@ -22,11 +21,19 @@ const GROW = keyframes([0, 0.25, 1], 4);
  * The streak card's pixel flame (round 69): grows up from its bottom, then
  * flickers; still at full size under Reduce Motion. `dim`, offline or after
  * the day changed: faded and grey, and still. The motion waits for the
- * sheet to load. Decorative.
+ * sheet to load (`loaded`, which the card keeps from `onLoad`, so its other
+ * parts start with it). Decorative.
  */
-export function StreakFlame({ dim = false }: { dim?: boolean }) {
+export function StreakFlame({
+  dim = false,
+  loaded = false,
+  onLoad,
+}: {
+  dim?: boolean;
+  loaded?: boolean;
+  onLoad?: () => void;
+}) {
   const reduce = useReduceMotion();
-  const [loaded, setLoaded] = useState(false);
   const still = reduce || dim;
   const flicker = useSpriteClock({ ms: FLICKER_MS, still: still || !loaded });
   const grow = useSpriteClock({
@@ -70,7 +77,7 @@ export function StreakFlame({ dim = false }: { dim?: boolean }) {
           <Animated.Image
             source={flameSheet}
             fadeDuration={0}
-            onLoad={() => setLoaded(true)}
+            onLoad={onLoad}
             style={[
               styles.sheet,
               { transform: [{ translateX: flicker.interpolate(FLICKER) }] },

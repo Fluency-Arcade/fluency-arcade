@@ -3,6 +3,7 @@ import {
   timeLeftInDay,
   utcDay,
 } from "@fluency-arcade/core/features/daily/daily";
+import { useState } from "react";
 import { Animated, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
@@ -22,23 +23,25 @@ const DAY_DELAY_MS = 300;
 function StreakCard({ status }: { status: DailyStatus }) {
   const t = useTranslations();
   const reduce = useReduceMotion();
+  // The flame, DAY n and today's square share one start, the flame sheet's load (the web's shared delays).
+  const [loaded, setLoaded] = useState(false);
   // ms 1: the web's `1ms step-start`, a jump after the delay.
   const appear = useSpriteClock({
     ms: 1,
     delayMs: DAY_DELAY_MS,
     once: true,
-    still: reduce,
-    rest: "end",
+    still: reduce || !loaded,
+    rest: reduce ? "end" : "start",
   });
 
   return (
     <View style={[styles.card, styles.cardLive]}>
-      <StreakFlame />
+      <StreakFlame loaded={loaded} onLoad={() => setLoaded(true)} />
       <View style={styles.cardText}>
         <Animated.Text style={[styles.day, { opacity: appear }]}>
           {t("daily.day", { n: status.streak })}
         </Animated.Text>
-        <WeekStrip status={status} />
+        <WeekStrip status={status} loaded={loaded} />
       </View>
     </View>
   );

@@ -22,7 +22,14 @@ const LATER = { fill: "#ffe27a", edge: "#c9a21c", ink: "#a9861a" };
  * starts pale and lights 1100ms in (at once under Reduce Motion), over the
  * pale square, so nothing moves. Decorative: DAY n says the streak.
  */
-export function WeekStrip({ status }: { status: DailyStatus }) {
+export function WeekStrip({
+  status,
+  loaded,
+}: {
+  status: DailyStatus;
+  /** The flame's sheet has loaded: the lights are timed from it. */
+  loaded: boolean;
+}) {
   const format = useFormatter();
   const reduce = useReduceMotion();
   // ms 1: the web's `1ms step-start`, a jump after the delay.
@@ -30,8 +37,8 @@ export function WeekStrip({ status }: { status: DailyStatus }) {
     ms: 1,
     delayMs: LIGHTS_DELAY_MS,
     once: true,
-    still: reduce,
-    rest: "end",
+    still: reduce || !loaded,
+    rest: reduce ? "end" : "start",
   });
 
   const strip = weekStrip(status.day, status.streak);

@@ -44,6 +44,7 @@ export function DailyTile({
   style?: ViewStyle;
 }) {
   const [px, setPx] = useState(0);
+  const mark = right ? TICK : CROSS;
 
   return (
     <View
@@ -54,16 +55,14 @@ export function DailyTile({
           Math.max(
             1,
             Math.round(
-              ((nativeEvent.layout.width - 2 * EDGE) * MARK) / TICK.length,
+              ((nativeEvent.layout.width - 2 * EDGE) * MARK) / mark.length,
             ),
           ),
         )
       }
       style={[styles.tile, right ? styles.right : styles.missed, style]}
     >
-      {px > 0 && (
-        <PixelArt rows={right ? TICK : CROSS} px={px} color={colors.board} />
-      )}
+      {px > 0 && <PixelArt rows={mark} px={px} color={colors.board} />}
     </View>
   );
 }
