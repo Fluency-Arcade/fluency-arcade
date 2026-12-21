@@ -17,19 +17,25 @@ import { PromptBoard } from "./PromptBoard";
 
 /**
  * How each minigame takes answers: controls in the strip under the shared
- * prompt, or its own play area in place of both once the first round is on.
+ * prompt, or its own play area in place of both once the first round is on,
+ * or from the ready screen for an arcade game's `scene` (Dance-off's floor,
+ * which holds the countdown, START in its ready layer over it).
  */
 const VIEWS: Record<
   MobileRoundMinigameId,
-  | { Controls: ComponentType<ControlsProps>; PlayArea?: never }
-  | { PlayArea: ComponentType<PlayAreaProps>; Controls?: never }
+  | { Controls: ComponentType<ControlsProps>; PlayArea?: never; scene?: never }
+  | {
+      PlayArea: ComponentType<PlayAreaProps>;
+      Controls?: never;
+      scene?: boolean;
+    }
 > = {
   "word-strike": { Controls: WordStrikeControls },
   "gap-guard": { Controls: ChoiceControls },
   "multiple-choice": { Controls: ChoiceControls },
   "sentence-building": { PlayArea: SentencePlayArea },
   "matching-pairs": { PlayArea: MatchPlayArea },
-  listening: { PlayArea: ListeningPlayArea },
+  listening: { PlayArea: ListeningPlayArea, scene: true },
 };
 
 /** The board under the HUD before game over: the ready screen, the countdown and each round, in `minigameId`'s view. */
@@ -56,19 +62,24 @@ export function DuelBoard({
   /** An arcade game's row under START (`ReadyChips`): START then sits in its ready layer over the board. */
   ready?: ReactNode;
 }) {
-  const { Controls, PlayArea } = VIEWS[minigameId];
-  // A play area shows from its first round: the board holds START and the countdown alone.
+  const { Controls, PlayArea, scene } = VIEWS[minigameId];
+  // A play area shows from its first round: the board holds START and the countdown alone, unless it is a scene.
   const waiting = state.phase === "idle" || state.phase === "countdown";
 
-  if (PlayArea && !waiting) {
+  if (PlayArea && (!waiting || scene)) {
     return (
-      <PlayArea
-        state={state}
-        pack={pack}
-        fuseLit={fuseLit}
-        onSubmit={onSubmit}
-        onSpoken={onSpoken}
-      />
+      <>
+        <PlayArea
+          state={state}
+          pack={pack}
+          fuseLit={fuseLit}
+          onSubmit={onSubmit}
+          onSpoken={onSpoken}
+        />
+        {state.phase === "idle" && (
+          <ReadyLayer onStart={onStart} settings={ready} />
+        )}
+      </>
     );
   }
 

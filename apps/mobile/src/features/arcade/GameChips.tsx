@@ -45,9 +45,9 @@ export function RaceChips({ pack }: { pack: LanguagePack }) {
 }
 
 /**
- * Listening's row: difficulty, and WORDS or SENTENCES and TOPIC in
+ * Dance-off's row: difficulty, and WORDS or SENTENCES and TOPIC in
  * SETTINGS. A pack without sentences for it plays WORDS, with SENTENCES
- * greyed.
+ * greyed. Its HOW TO PLAY is the web's, answers only typed.
  */
 export function ListeningChips({ pack }: { pack: LanguagePack }) {
   const t = useTranslations();
@@ -67,13 +67,12 @@ export function ListeningChips({ pack }: { pack: LanguagePack }) {
         }),
         topic,
       ])}
-      // The card's line says how it plays.
-      steps={[
-        t("listening.appDescription", {
-          language: pack.meta.target.name,
-        }),
-      ]}
-      rules={[]}
+      steps={STEP_INDEXES.map((i) =>
+        i === 1
+          ? t("danceOff.appTypeStep")
+          : t(`minigameInfo.listening.steps.${i}`),
+      )}
+      rules={[t("danceOff.appRule")]}
     />
   );
 }

@@ -54,7 +54,7 @@ export function TicketOfficeScreen({
   return (
     <Screen>
       <DuelFrame name={t("modes.numbers")} onBack={onBack} jolt={state.hurtKey}>
-        <Hud state={state} arcade />
+        <Hud state={state} arcade combo />
         {state.phase === "gameOver" ? (
           <>
             <ClosedOffice state={state} />

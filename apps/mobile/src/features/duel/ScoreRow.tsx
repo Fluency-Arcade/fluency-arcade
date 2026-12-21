@@ -46,8 +46,22 @@ function NewBest({ label }: { label: string }) {
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: "row", alignItems: "center", gap: 10 },
-  score: { fontFamily: fonts.pixel, fontSize: 20, color: colors.ink },
+  // On a narrow phone NEW BEST wraps onto a line of its own rather than spilling out of the panel.
+  row: {
+    alignSelf: "stretch",
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "center",
+    alignItems: "center",
+    columnGap: 10,
+    rowGap: 6,
+  },
+  score: {
+    fontFamily: fonts.pixel,
+    fontSize: 20,
+    color: colors.ink,
+    textAlign: "center",
+  },
   tag: {
     paddingHorizontal: 8,
     paddingVertical: 2,
