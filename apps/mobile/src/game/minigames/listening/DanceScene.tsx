@@ -120,11 +120,14 @@ const styles = StyleSheet.create({
     height: pt(PICTURE.height / 2),
     borderBottomWidth: 0,
   },
-  // disco.png's top row, stretched up the floor: the wall's stripes, lined up with the picture's.
+  // The wall's 32-pixel stripe (pale, a line, pink: disco.png's top row
+  // without the lights), stretched up the floor and lined up with the
+  // picture's, as the web's gradient. A set height, as an Image's own file
+  // height (1px) wins over top and bottom.
   wall: {
     position: "absolute",
     top: 0,
-    bottom: 0,
+    height: "100%",
     left: "50%",
     width: pt(PICTURE.width),
     marginLeft: -pt(PICTURE.width / 2),
