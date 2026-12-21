@@ -9,6 +9,9 @@ import { colors, fonts } from "@/theme/theme";
 
 import { CHEVRON_ROWS } from "./boardArt";
 
+/** YOUR SESSION's width beside the board on a landscape tablet (the web's 320px). */
+const SESSION_WIDTH = 320;
+
 /**
  * The board's screen: the top (BACK, WORDBOOK, sound, STUDY), the board
  * scrolling if it must, and YOUR SESSION under or beside it on a tablet
@@ -37,8 +40,8 @@ export function BoardScreen({
       <ScrollView
         contentContainerStyle={[styles.body, beside && styles.beside]}
       >
-        <View style={beside && styles.half}>{children}</View>
-        {panel !== false && <View style={beside && styles.half}>{panel}</View>}
+        <View style={beside && styles.board}>{children}</View>
+        {panel !== false && <View style={beside && styles.panel}>{panel}</View>}
       </ScrollView>
       {pinned}
     </>
@@ -65,7 +68,9 @@ function WordbookLink() {
 const styles = StyleSheet.create({
   body: { gap: 22, paddingTop: 20, paddingRight: 8, paddingBottom: 16 },
   beside: { flexDirection: "row", alignItems: "stretch" },
-  half: { flex: 1 },
+  board: { flex: 1 },
+  /** YOUR SESSION beside the board: a fixed column, as round 72 A and the web's `.session` draw it. */
+  panel: { width: SESSION_WIDTH },
   wordbook: {
     flexDirection: "row",
     alignItems: "center",
