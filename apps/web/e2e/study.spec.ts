@@ -4,7 +4,7 @@ import gaps from "@fluency-arcade/core/packs/es-en/gaps.json";
 import { expect, type Page } from "@playwright/test";
 
 import { fastForwardTo, prompt } from "./fixtures/duel";
-import { right, seedHistory, WORDS, wrong } from "./fixtures/history";
+import { PHRASES, right, seedHistory, WORDS, wrong } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
 import { test } from "./fixtures/signedIn";
 import {
@@ -151,6 +151,60 @@ async function seedTroubleAndLearning(
     })),
   ]);
 }
+
+test("a DUE session with a phrase is kept, so STUDY MORE deals the next cards", async ({
+  page,
+  signedIn,
+}) => {
+  const first = [PHRASES[0], WORDS[3]];
+  const next = [WORDS[4], WORDS[5]];
+
+  await seedHistory(signedIn.id, [
+    { daysAgo: 2, rounds: next.map((w) => wrong(w)) },
+    { daysAgo: 1, rounds: first.map((w) => wrong(w)) },
+  ]);
+  await openDue(page);
+
+  const slider = option(page, size).getByRole("slider");
+
+  await slider.focus();
+  await page.keyboard.press("ArrowLeft");
+  await page.keyboard.press("ArrowLeft");
+  await expect(slider).toHaveAttribute(
+    "aria-valuetext",
+    t("study.count", { n: 2, total: 4 }),
+  );
+  await startStudy(page, 2).click();
+
+  /** Flip and rate GOOD the two cards dealt, which are `targets` in any order. */
+  async function rateBoth(targets: string[]) {
+    for (let i = 0; i < 2; i++) {
+      await page.keyboard.press("Space");
+      await expect(page.getByText(en.study.answer)).toBeVisible();
+      await expect(page.getByRole("main")).toContainText(
+        new RegExp(targets.map(escapeRegExp).join("|")),
+      );
+      await page.keyboard.press("3");
+    }
+  }
+
+  await expect(sessionTitle(page, en.study.sets.due)).toBeVisible();
+  await rateBoth(first.map((w) => w.target));
+
+  const end = sessionEnd(page, en.study.sets.due);
+
+  await expect(end).toContainText(t("study.end.studied", { n: 2 }));
+  await end.getByRole("button", { name: en.study.end.more }).click();
+
+  // The phrase's session was kept: the next cards are the older misses.
+  await expect(
+    page.getByRole("img", { name: t("study.countAria", { n: 1, total: 2 }) }),
+  ).toBeVisible();
+  await rateBoth(next.map((w) => w.target));
+  await expect(sessionEnd(page, en.study.sets.due)).toContainText(
+    t("study.end.studied", { n: 2 }),
+  );
+});
 
 test("DECK's arrows skip empty decks, and TROUBLE WORDS deals the Wordbook's trouble words as flashcards", async ({
   page,
