@@ -6,6 +6,13 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import {
+  startSession,
+  studyRecordOf,
+  studyReducer,
+} from "@fluency-arcade/core/features/study/flashcards";
+import { listPacks, loadPack } from "@fluency-arcade/core/packs/index";
+
 import { kindAsks, namesPrompt, packPrompts } from "./roundPrompt.ts";
 
 const prompts = packPrompts({
@@ -35,6 +42,55 @@ describe("a round's prompt", () => {
     assert.ok(!namesPrompt(prompts, round("toBase", "p1", "p1")));
     assert.ok(
       !namesPrompt(prompts, round("toBase", "p1", "p1"), { daily: false }),
+    );
+  });
+
+  it("is a phrase asked as itself either way in a flashcard session", () => {
+    const flashcards = { flashcards: true };
+
+    assert.ok(namesPrompt(prompts, round("toBase", "p1", "p1"), flashcards));
+    assert.ok(namesPrompt(prompts, round("toTarget", "p1", "p1"), flashcards));
+    assert.ok(!namesPrompt(prompts, round("toBase", "p1", "w1"), flashcards));
+    assert.ok(!namesPrompt(prompts, round("toTarget", "p9", "p9"), flashcards));
+    assert.ok(!namesPrompt(prompts, round("gap", "p1", "p1"), flashcards));
+    assert.ok(!namesPrompt(prompts, round("typing", "p1", "p1"), flashcards));
+    assert.ok(!namesPrompt(prompts, round("toTarget", "p1", "p1")));
+  });
+
+  it("is every round of a flashcard session with a pack's phrase, as an app sends it", async () => {
+    const packs = await Promise.all(listPacks().map((m) => loadPack(m.id)));
+    const pack = packs.find((p) => p.phrases.length > 0);
+
+    assert.ok(pack);
+    const phrase = pack.phrases[0].id;
+    const word = pack.words[0].id;
+    const at = 1_000;
+    let s = startSession([phrase, word], at);
+
+    for (const rating of ["good", "again", "good", "easy"] as const) {
+      s = studyReducer(s, { type: "flip", at });
+      s = studyReducer(s, { type: "rate", rating, at });
+    }
+
+    const record = studyRecordOf(
+      "d1",
+      {
+        packId: pack.meta.id,
+        direction: null,
+        directions: new Map([
+          [phrase, "toTarget"],
+          [word, "toBase"],
+        ]),
+      },
+      s,
+      at,
+    );
+
+    assert.ok(record.rounds.some((r) => r.itemId === phrase));
+    assert.ok(
+      record.rounds.every((r) =>
+        namesPrompt(packPrompts(pack), r, { flashcards: true }),
+      ),
     );
   });
 

@@ -151,7 +151,10 @@ function isValidRound(
   return (
     r.stage <= d.stageReached &&
     isTimed(d, r) &&
-    namesPrompt(lookup(pack), r, { daily: d.daily != null })
+    namesPrompt(lookup(pack), r, {
+      daily: d.daily != null,
+      flashcards: d.minigameId === FLASHCARDS_ID,
+    })
   );
 }
 

@@ -7,7 +7,7 @@ import type { PromptKind } from "@fluency-arcade/core/game/types";
 /** Word and phrase ids, and the item each gap prompt tests, retired ones included (ids are never reused). */
 export interface PackPrompts {
   words: Set<string>;
-  /** Asked only by the daily challenge, to base. */
+  /** Asked only by the daily challenge, to base, and by flashcards either way. */
   phrases: Set<string>;
   gapTests: Map<string, string>;
 }
@@ -54,19 +54,30 @@ export function kindAsks(kind: PromptKind): "word" | "gap" | "both" {
   }
 }
 
+/** Whether the duel asks phrases in the round's prompt kind: a daily run to base, a flashcard session either way. */
+const asksPhrase = (
+  kind: PromptKind,
+  { daily, flashcards }: { daily: boolean; flashcards: boolean },
+) =>
+  (daily && kind === "toBase") ||
+  (flashcards && (kind === "toBase" || kind === "toTarget"));
+
 /**
  * Whether the round asks a real prompt of the pack in a way its prompt kind
- * can. A phrase counts only in a daily run (`daily`), asked as itself to base.
+ * can. A phrase counts only asked as itself, in a daily run (`daily`) to
+ * base or in a flashcard session (`flashcards`, #1164) either way.
  */
 export function namesPrompt(
   p: PackPrompts,
   r: { promptKind: PromptKind; promptId: string; itemId: string },
-  { daily = false }: { daily?: boolean } = {},
+  {
+    daily = false,
+    flashcards = false,
+  }: { daily?: boolean; flashcards?: boolean } = {},
 ): boolean {
   const asks = kindAsks(r.promptKind);
   const phrase =
-    daily &&
-    r.promptKind === "toBase" &&
+    asksPhrase(r.promptKind, { daily, flashcards }) &&
     r.promptId === r.itemId &&
     p.phrases.has(r.itemId);
 
