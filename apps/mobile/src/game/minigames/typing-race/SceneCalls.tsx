@@ -39,14 +39,18 @@ function Shoulder({
   );
 }
 
-/** ×5 STREAK, tilted, popping in over Stik's shoulder; still with Reduce Motion. */
+/**
+ * ×5 STREAK, tilted, popping in over Stik's shoulder. With Reduce Motion it
+ * rests at the web's base style, full size, not the pop's first frame.
+ */
 function StreakChip({ n }: { n: number }) {
   const t = useTranslations();
+  const still = useReduceMotion();
   const clock = useSpriteClock({
     ms: CHIP_IN.ms,
     easing: CHIP_IN.easing,
     once: true,
-    still: useReduceMotion(),
+    still,
   });
   const read = (outputRange: number[]) =>
     clock.interpolate({ inputRange: CHIP_IN.inputRange, outputRange });
@@ -55,13 +59,15 @@ function StreakChip({ n }: { n: number }) {
     <Animated.Text
       style={[
         styles.streak,
-        {
-          opacity: read([1, 1, 1, 1, 0]),
-          transform: [
-            { rotate: "-3deg" },
-            { scale: read([0.6, 1.2, 1, 1, 1]) },
-          ],
-        },
+        still
+          ? { opacity: 1, transform: [{ rotate: "-3deg" }] }
+          : {
+              opacity: read([1, 1, 1, 1, 0]),
+              transform: [
+                { rotate: "-3deg" },
+                { scale: read([0.6, 1.2, 1, 1, 1]) },
+              ],
+            },
       ]}
     >
       {t("race.streak", { n })}
