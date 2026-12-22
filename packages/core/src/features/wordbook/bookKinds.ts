@@ -1,6 +1,7 @@
 import type { Item } from "../../packs/types.ts";
 import { byLabel, type Label } from "./itemLabel.ts";
 import type { GroupedEntry, Shown, WordbookGroups } from "./wordbook.ts";
+import { NO_FILTERS, type WordbookFilters } from "./wordbookFilter.ts";
 
 /** The Wordbook's WORDS / PHRASES switch (#1047): which kind of item its list shows. */
 export const BOOK_KINDS = ["words", "phrases"] as const;
@@ -10,6 +11,10 @@ export type BookKind = (typeof BOOK_KINDS)[number];
 /** Which side an item is listed on: PHRASES for a phrase, WORDS for words and grammar points. */
 export const kindOfItem = (item: Item | undefined): BookKind =>
   item?.kind === "phrase" ? "phrases" : "words";
+
+/** The kind a place lists: WORDS while a topic is set, as only words carry topics. */
+export const kindWith = (kind: BookKind, filters: WordbookFilters): BookKind =>
+  filters.topic === NO_FILTERS.topic ? kind : BOOK_KINDS[0];
 
 /**
  * The web Wordbook's book: `counts` and `tomorrow` over every item, for the

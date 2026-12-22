@@ -8,8 +8,15 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import type { Item } from "../../packs/types.ts";
-import { countTarget, cutToKind, kindList, kindOfItem } from "./bookKinds.ts";
+import {
+  countTarget,
+  cutToKind,
+  kindList,
+  kindOfItem,
+  kindWith,
+} from "./bookKinds.ts";
 import { byLabel } from "./itemLabel.ts";
+import { NO_FILTERS } from "./wordbookFilter.ts";
 
 const entry = (itemId: string) => ({ itemId });
 const ids = (rows: { itemId: string }[]) => rows.map((r) => r.itemId);
@@ -36,6 +43,20 @@ describe("kindOfItem", () => {
     assert.equal(of("word"), "words");
     assert.equal(of("grammar"), "words");
     assert.equal(kindOfItem(undefined), "words");
+  });
+});
+
+describe("kindWith", () => {
+  it("keeps the chosen kind while no topic is set", () => {
+    assert.equal(kindWith("phrases", NO_FILTERS), "phrases");
+    assert.equal(kindWith("words", NO_FILTERS), "words");
+  });
+
+  it("lists WORDS while a topic is set, as only words carry topics", () => {
+    assert.equal(
+      kindWith("phrases", { ...NO_FILTERS, topic: "food" }),
+      "words",
+    );
   });
 });
 
