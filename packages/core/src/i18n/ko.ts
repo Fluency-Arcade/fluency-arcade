@@ -1206,30 +1206,13 @@ export const ko = {
       coverage: "본 것은 한 번 이상 답한 것이에요. 기간을 따르지 않아요.",
     },
     solid: {
-      name: "탄탄한 항목",
-      caption: "탄탄한 항목, {per}.",
-      meaning:
-        "답한 모든 방법이 3주 이상 기억에 남을 항목은 탄탄함이에요. 높을수록 좋아요.",
       aria: "탄탄한 항목, {per}, {first}에서 {last}까지",
     },
     right: {
-      name: "정답",
-      caption: "정답인 답의 비율, {per}.",
-      gaps: {
-        "4w": "플레이하지 않은 날은 막대가 없어요.",
-        "3m": "플레이하지 않은 주는 막대가 없어요.",
-        all: "플레이하지 않은 달은 막대가 없어요.",
-      },
-      meaning:
-        "{typingRace}를 뺀 모든 게임을 세요. 틀리거나 너무 느리면 놓친 것으로 쳐요. 높을수록 좋아요.",
       aria: "정답 비율, {per}, {first}에서 {last}까지",
     },
     speed: {
       name: "속도",
-      timeKey: "평균 시간, 초 (왼쪽)",
-      slowKey: "너무 느림, 답의 % (오른쪽)",
-      caption: "정답의 평균 시간(막대)과 너무 느린 답의 비율(네모), {per}.",
-      meaning: "너무 느림: 답하기 전에 시간이 끝났어요. 둘 다 낮을수록 좋아요.",
       aria: "평균 답 시간, {per}, {first}에서 {last}까지; 너무 느림 {firstSlow}에서 {lastSlow}까지",
     },
     slow: {
@@ -1237,14 +1220,7 @@ export const ko = {
     },
     coverage: {
       name: "팩 범위",
-      solidKey: "탄탄함",
-      seenKey: "봤지만 아직 탄탄하지 않음",
-      unseenKey: "아직 안 봄",
-      stat: "본 것 {seen}% · 탄탄함 {solid}% · 항목 {size, number}개",
       aria: "{tier}: 항목 {size, number}개 중 {seen, number}개 봄, {solid, number}개 탄탄함",
-      caption: "이 팩을 난이도별로 얼마나 만났는지예요.",
-      meaning:
-        "본 것: {typingRace} 밖에서 한 번 이상 답함. 탄탄함: 지금 탄탄함. 기간을 따르지 않아요.",
     },
     breakdown: {
       name: "세부 내역",
@@ -1271,23 +1247,7 @@ export const ko = {
       topicSolid: "{solid}/{words}",
       topicSolidAria: "{name} 단어 {words}개 중 {solid}개 탄탄함, {share}%",
       per: "{where}, {per}",
-      /** {window}는 `windowText`의 것, {per}는 `per`의 것이에요. */
-      caption:
-        "지금 탄탄한 항목과 이번 주 변화, {window} 동안의 정답(과 이번 주 변화)과 속도예요. 작은 차트는 탄탄한 항목, {per}.",
-      grammarCaption:
-        "문법마다 지금 라벨과, 다르면 일주일 전 라벨, {window} 동안의 정답(과 이번 주 변화)과 속도예요. 작은 차트는 정답 비율, {per}.",
-      windowText: {
-        "4w": "최근 4주",
-        "3m": "최근 3개월",
-        all: "전체 기간",
-      },
-      slow: "{n}% 느림",
       solidAria: "탄탄한 항목 {n}개",
-      ends: "{first} → {last}",
-      solidCaption: "{where} 탄탄한 항목, {per}.",
-      rightCaption: "{where} 정답 비율, {per}.",
-      speedCaption:
-        "{where} 정답의 평균 시간(막대)과 너무 느린 답의 비율(네모), {per}.",
       foot: {
         game: "{typingRace}는 세지 않아요: 보이는 단어를 입력하는 것은 기억하는 것이 아니니까요. 데일리와 연습 라운드는 그 게임에서 세고, 항목은 플레이한 모든 게임에서 세요.",
         difficulty: "난이도는 단어장의 난이도 필터가 부르는 항목의 단계예요.",
@@ -1299,7 +1259,6 @@ export const ko = {
           "문법 줄은 문법 하나를 모든 게임의 빈칸 문장으로 세요. 단어장이 주는 표시를 보여 주고, 바뀌었으면 지난주 표시도 보여 줘요. 작은 차트는 정답 비율이에요.",
       },
     },
-    firstWeekChart: "이 차트는 일주일 동안 플레이하면 시작돼요.",
     loading: "진행 상황을 불러오는 중",
     loadFailed: "진행 상황을 불러오지 못했어요.",
   },

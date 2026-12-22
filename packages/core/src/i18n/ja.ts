@@ -1216,32 +1216,13 @@ export const ja = {
       coverage: "「見た」は1回以上答えたことを指し、期間には影響されません。",
     },
     solid: {
-      name: "定着した項目",
-      caption: "定着した項目、{per}。",
-      meaning:
-        "答えたすべての出し方で、3週間以上覚えていられそうなとき、その項目は「定着」です。高いほどよい成績です。",
       aria: "定着した項目、{per}、{first}から{last}まで",
     },
     right: {
-      name: "正解率",
-      caption: "答えのうち正解だった割合、{per}。",
-      gaps: {
-        "4w": "プレイしなかった日は棒がありません。",
-        "3m": "プレイしなかった週は棒がありません。",
-        all: "プレイしなかった月は棒がありません。",
-      },
-      meaning:
-        "{typingRace}以外のすべてのゲームが対象です。まちがいと時間切れはミス扱いです。高いほどよい成績です。",
       aria: "正解の割合、{per}、{first}から{last}まで",
     },
     speed: {
       name: "速さ",
-      timeKey: "平均時間（秒、左）",
-      slowKey: "時間切れ（答えの%、右）",
-      caption:
-        "正解した答えの平均時間（棒）と、時間切れになった答えの割合（四角）、{per}。",
-      meaning:
-        "時間切れとは、答える前に時間が切れたことです。どちらも低いほどよい成績です。",
       aria: "平均の答えの時間、{per}、{first}から{last}まで。時間切れは{firstSlow}から{lastSlow}まで",
     },
     slow: {
@@ -1249,14 +1230,7 @@ export const ja = {
     },
     coverage: {
       name: "パックのカバー率",
-      solidKey: "定着",
-      seenKey: "見たが、まだ定着していない",
-      unseenKey: "まだ見ていない",
-      stat: "見た {seen}%・定着 {solid}%・{size, number}個",
       aria: "{tier}：{size, number}個中{seen, number}個を見て、{solid, number}個が定着",
-      caption: "このパックに、むずかしさごとにどれだけ出会ったかです。",
-      meaning:
-        "「見た」は{typingRace}以外で1回以上答えたこと、「定着」は今「定着」の状態であることです。期間には影響されません。",
     },
     breakdown: {
       name: "内訳",
@@ -1283,22 +1257,7 @@ export const ja = {
       topicSolid: "{solid}/{words}",
       topicSolidAria: "{name}の単語{words}個中{solid}個が定着、{share}%",
       per: "{where}、{per}",
-      caption:
-        "定着した項目は今の数と今週の変化、正解（と今週の変化）と速さは{window}の値です。小さなグラフはそれぞれ、{per}の定着した項目です。",
-      grammarCaption:
-        "文法項目ごとの今のラベルと、違う場合は1週間前のラベル、正解（と今週の変化）と速さは{window}の値です。小さなグラフはそれぞれ、{per}の正解率です。",
-      windowText: {
-        "4w": "直近4週間",
-        "3m": "直近3か月",
-        all: "全期間",
-      },
-      slow: "時間切れ{n}%",
       solidAria: "{n, plural, other {#個が定着}}",
-      ends: "{first} → {last}",
-      solidCaption: "{where}定着した項目、{per}。",
-      rightCaption: "{where}答えのうち正解だった割合、{per}。",
-      speedCaption:
-        "{where}正解した答えの平均時間（棒）と、時間切れになった答えの割合（四角）、{per}。",
       foot: {
         game: "{typingRace}は数えません。見えている単語を入力することは、覚えていることではないからです。デイリーと練習のラウンドはそれぞれのゲームに数えられ、1つの項目は遊んだすべてのゲームで数えられます。",
         difficulty:
@@ -1311,7 +1270,6 @@ export const ja = {
           "文法の行は1つの文法項目で、すべてのゲームの穴埋め文から集計します。ラベルは単語帳と同じで、変わったときは先週のラベルも表示します。小さなグラフは正解の割合です。",
       },
     },
-    firstWeekChart: "このグラフは、1週間プレイすると表示されます。",
     loading: "進み具合を読み込み中",
     loadFailed: "進み具合を読み込めませんでした。",
   },

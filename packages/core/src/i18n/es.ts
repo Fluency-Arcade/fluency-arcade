@@ -1177,32 +1177,13 @@ export const es = {
         "Vistas significa respondidas al menos una vez; no depende del periodo.",
     },
     solid: {
-      name: "ELEMENTOS SABIDOS",
-      caption: "Elementos sabidos, {per}.",
-      meaning:
-        "Un elemento está SABIDO cuando cada forma en que lo has respondido debería quedarte en la memoria 3 semanas o más. Más alto es mejor.",
       aria: "Elementos sabidos, {per}, de {first} a {last}",
     },
     right: {
-      name: "RESPUESTAS CORRECTAS",
-      caption: "Porcentaje de tus respuestas que fueron correctas, {per}.",
-      gaps: {
-        "4w": "Un día sin jugar no tiene barra.",
-        "3m": "Una semana sin jugar no tiene barra.",
-        all: "Un mes sin jugar no tiene barra.",
-      },
-      meaning:
-        "Cuentan todos los juegos excepto {typingRace}; fallar o tardar es un fallo. Más alto es mejor.",
       aria: "Porcentaje de respuestas correctas, {per}, de {first} a {last}",
     },
     speed: {
       name: "VELOCIDAD",
-      timeKey: "TIEMPO MEDIO, SEGUNDOS (IZQUIERDA)",
-      slowKey: "MUY LENTAS, % DE RESPUESTAS (DERECHA)",
-      caption:
-        "Tiempo medio de tus respuestas correctas (barras) y porcentaje de respuestas muy lentas (cuadrados), {per}.",
-      meaning:
-        "Muy lenta: se acabó el tiempo antes de que respondieras. Más bajo es mejor en ambos.",
       aria: "Tiempo medio de respuesta, {per}, de {first} a {last}; muy lentas de {firstSlow} a {lastSlow}",
     },
     slow: {
@@ -1210,14 +1191,7 @@ export const es = {
     },
     coverage: {
       name: "COBERTURA DEL PAQUETE",
-      solidKey: "SABIDAS",
-      seenKey: "VISTAS, AÚN NO SABIDAS",
-      unseenKey: "AÚN NO VISTAS",
-      stat: "VISTAS {seen}% · SABIDAS {solid}% · {size, number} ELEMENTOS",
       aria: "{tier}: {seen, number} de {size, number} elementos vistos, {solid, number} sabidos",
-      caption: "Cuánto de este paquete has conocido, por dificultad.",
-      meaning:
-        "Vista: respondida al menos una vez fuera de {typingRace}. Sabida: SABIDA ahora. No depende del periodo.",
     },
     breakdown: {
       name: "DESGLOSE",
@@ -1244,24 +1218,8 @@ export const es = {
       topicSolid: "{solid}/{words}",
       topicSolidAria: "{solid} de {words} palabras de {name} sabidas, {share}%",
       per: "{where}, {per}",
-      /** {window} es el de `windowText`; {per} el de `per`. */
-      caption:
-        "Elementos sabidos ahora, con el cambio de esta semana; respuestas correctas (y su cambio de esta semana) y velocidad en {window}. Cada gráfico pequeño son los elementos sabidos, {per}.",
-      grammarCaption:
-        "La etiqueta de cada punto de gramática ahora, con la de hace una semana si es distinta; respuestas correctas (y su cambio de esta semana) y velocidad en {window}. Cada gráfico pequeño es la proporción de respuestas correctas, {per}.",
-      windowText: {
-        "4w": "las últimas 4 semanas",
-        "3m": "los últimos 3 meses",
-        all: "todo el tiempo",
-      },
-      slow: "{n}% LENTAS",
       solidAria:
         "{n, plural, one {# elemento sabido} other {# elementos sabidos}}",
-      ends: "{first} → {last}",
-      solidCaption: "Elementos sabidos {where}, {per}.",
-      rightCaption: "Porcentaje de respuestas correctas {where}, {per}.",
-      speedCaption:
-        "Tiempo medio de las respuestas correctas (barras) y porcentaje de muy lentas (cuadrados) {where}, {per}.",
       foot: {
         game: "{typingRace} no cuenta: escribir una palabra que ves no es recordarla. Las rondas del diario y de práctica cuentan en su juego, y un elemento cuenta en cada juego en que se jugó.",
         difficulty:
@@ -1274,7 +1232,6 @@ export const es = {
           "Una fila de gramática es un punto gramatical, a partir de sus frases con huecos en todos los juegos: su etiqueta como la da el Cuaderno, con la de la semana pasada si cambió, y su gráfico pequeño es su porcentaje de aciertos.",
       },
     },
-    firstWeekChart: "Este gráfico empieza cuando lleves una semana jugando.",
     loading: "Cargando tu progreso",
     loadFailed: "No se cargó tu progreso.",
   },

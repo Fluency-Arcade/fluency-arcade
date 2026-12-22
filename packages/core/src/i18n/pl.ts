@@ -1181,32 +1181,13 @@ export const pl = {
         "Widziane znaczy: odpowiedź co najmniej raz; nie zależy od okna czasu.",
     },
     solid: {
-      name: "OPANOWANE POZYCJE",
-      caption: "Opanowane pozycje: {per}.",
-      meaning:
-        "Pozycja jest OPANOWANA, gdy każdy sposób odpowiedzi na nią powinien zostać z tobą na 3 tygodnie lub dłużej. Im więcej, tym lepiej.",
       aria: "Opanowane pozycje: {per}, od {first} do {last}",
     },
     right: {
-      name: "DOBRE ODPOWIEDZI",
-      caption: "Odsetek twoich dobrych odpowiedzi: {per}.",
-      gaps: {
-        "4w": "Dzień bez gry nie ma słupka.",
-        "3m": "Tydzień bez gry nie ma słupka.",
-        all: "Miesiąc bez gry nie ma słupka.",
-      },
-      meaning:
-        "Liczą się wszystkie gry oprócz: {typingRace}; zła lub za wolna odpowiedź to błąd. Im więcej, tym lepiej.",
       aria: "Odsetek dobrych odpowiedzi: {per}, od {first} do {last}",
     },
     speed: {
       name: "SZYBKOŚĆ",
-      timeKey: "ŚREDNI CZAS, SEKUNDY (LEWA OŚ)",
-      slowKey: "ZA WOLNO, % ODPOWIEDZI (PRAWA OŚ)",
-      caption:
-        "Średni czas twoich dobrych odpowiedzi (słupki) i odsetek odpowiedzi za wolnych (kwadraty): {per}.",
-      meaning:
-        "Za wolno: czas minął przed odpowiedzią. W obu przypadkach niżej znaczy lepiej.",
       aria: "Średni czas odpowiedzi: {per}, od {first} do {last}; za wolno od {firstSlow} do {lastSlow}",
     },
     slow: {
@@ -1214,14 +1195,7 @@ export const pl = {
     },
     coverage: {
       name: "ZAKRES ZESTAWU",
-      solidKey: "OPANOWANE",
-      seenKey: "WIDZIANE, JESZCZE NIEOPANOWANE",
-      unseenKey: "JESZCZE NIEWIDZIANE",
-      stat: "WIDZIANE {seen}% · OPANOWANE {solid}% · POZYCJE: {size, number}",
       aria: "{tier}: widziane pozycje {seen, number} z {size, number}, opanowane {solid, number}",
-      caption: "Ile z tego zestawu już poznane, według poziomu trudności.",
-      meaning:
-        "Widziane: odpowiedź co najmniej raz poza grą: {typingRace}. Opanowane: OPANOWANE teraz. Nie zależy od okna czasu.",
     },
     breakdown: {
       name: "PODZIAŁ",
@@ -1248,23 +1222,8 @@ export const pl = {
       topicSolid: "{solid}/{words}",
       topicSolidAria: "{name}: opanowane słowa {solid} z {words}, {share}%",
       per: "{where}, {per}",
-      caption:
-        "Opanowane pozycje teraz, ze zmianą w tym tygodniu; dobre odpowiedzi (i ich zmiana w tym tygodniu) oraz szybkość w {window}. Każdy mały wykres to opanowane pozycje: {per}.",
-      grammarCaption:
-        "Etykieta każdego zagadnienia gramatycznego teraz, z tą sprzed tygodnia, jeśli była inna; dobre odpowiedzi (i ich zmiana w tym tygodniu) oraz szybkość w {window}. Każdy mały wykres to odsetek dobrych odpowiedzi: {per}.",
-      windowText: {
-        "4w": "ostatnich 4 tygodniach",
-        "3m": "ostatnich 3 miesiącach",
-        all: "całym czasie",
-      },
-      slow: "{n}% WOLNO",
       solidAria:
         "{n, plural, one {# pozycja opanowana} few {# pozycje opanowane} many {# pozycji opanowanych} other {# pozycji opanowanej}}",
-      ends: "{first} → {last}",
-      solidCaption: "Opanowane pozycje {where}: {per}.",
-      rightCaption: "Odsetek dobrych odpowiedzi {where}: {per}.",
-      speedCaption:
-        "Średni czas dobrych odpowiedzi (słupki) i odsetek za wolnych (kwadraty) {where}: {per}.",
       foot: {
         game: "{typingRace} się nie liczy: pisanie słowa, które widzisz, to nie przypominanie go sobie. Wyzwanie dnia i ćwiczenia liczą się w swojej grze, a pozycja liczy się w każdej grze, w której była grana.",
         difficulty:
@@ -1277,7 +1236,6 @@ export const pl = {
           "Wiersz gramatyki to jedno zagadnienie, z jego zdań z lukami we wszystkich grach: jego etykieta ze słowniczka, z zeszłotygodniową, jeśli się zmieniła, a mały wykres to odsetek dobrych odpowiedzi.",
       },
     },
-    firstWeekChart: "Ten wykres pojawi się, gdy pograsz przez tydzień.",
     loading: "Wczytywanie postępów",
     loadFailed: "Nie udało się wczytać postępów.",
   },
