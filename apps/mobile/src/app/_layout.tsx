@@ -92,8 +92,10 @@ function Screens() {
   const signedIn = data != null;
   const userId = data?.user.id;
 
-  // No session and no error: signed out, not just offline.
-  useDailyReminder(signedIn, !isPending && !signedIn && error == null);
+  // No session with an error is a failed read (offline), not signed out.
+  useDailyReminder(
+    signedIn ? "in" : isPending || error != null ? "unknown" : "out",
+  );
 
   // Error reports carry the account id and nothing else about the player;
   // signing out or deleting the account ends the session and clears it.

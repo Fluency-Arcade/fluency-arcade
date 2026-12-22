@@ -46,8 +46,8 @@ export async function allowReminders(channelName: string): Promise<boolean> {
 
 /**
  * Replaces every scheduled reminder with one at each of `times`: none
- * cancels them all. The new ones go out together straight after the
- * cancel, so a later change's cancel reaches the phone after them.
+ * cancels them all. Each is named by its time, so scheduling the same one
+ * twice replaces it instead of adding a second.
  */
 export async function replaceReminders(
   times: Date[],
@@ -58,6 +58,7 @@ export async function replaceReminders(
     await Promise.all(
       times.map((date) =>
         scheduleNotificationAsync({
+          identifier: `${CHANNEL}-${date.toISOString()}`,
           content: { title: GAME_NAME, body, data: { url: REMINDER_URL } },
           trigger: {
             type: SchedulableTriggerInputTypes.DATE,

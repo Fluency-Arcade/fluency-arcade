@@ -18,14 +18,15 @@ import { reminderTimes } from "./reminderTimes";
  * dropped once it is done. A daily played on the web counts once the app is opened.
  * A tapped reminder opens the daily, from a cold start too. However the
  * session ends, NOTIFICATIONS goes off, so the next account on the phone
- * starts without it; `signedOut` is false while the session can't be read.
+ * starts without it; `session` is "unknown" while it can't be read.
  */
-export function useDailyReminder(signedIn: boolean, signedOut: boolean) {
+export function useDailyReminder(session: "in" | "out" | "unknown") {
   const t = useTranslations();
   const router = useRouter();
   const { packId, reminder, setReminderOn } = useSettings();
+  const signedIn = session === "in";
   const on = signedIn && reminder === "on" && packId != null;
-  const { data, dataUpdatedAt, isPending } = useQuery({
+  const { data, isFetching } = useQuery({
     ...dailyQuery(packId ?? ""),
     enabled: on,
   });
@@ -33,19 +34,22 @@ export function useDailyReminder(signedIn: boolean, signedOut: boolean) {
   const body = t("account.reminder.body");
 
   useEffect(() => {
-    // Waits for the day's status; a failed read leaves no day out.
-    if (on && isPending) {
+    // The reminders already scheduled stay until the session and the day's
+    // status are read, so opening the app offline loses none. A status in the
+    // cache waits for its fresh read, so each read schedules once; a failed
+    // one uses the last status known.
+    if (session === "unknown" || (on && isFetching)) {
       return;
     }
 
     void replaceReminders(on ? reminderTimes(new Date(), doneDay) : [], body);
-  }, [on, isPending, doneDay, dataUpdatedAt, body]);
+  }, [session, on, isFetching, doneDay, body]);
 
   useEffect(() => {
-    if (signedOut && reminder === "on") {
+    if (session === "out" && reminder === "on") {
       setReminderOn(false);
     }
-  }, [signedOut, reminder, setReminderOn]);
+  }, [session, reminder, setReminderOn]);
 
   // Expo Router's pattern for a tapped notification, once signed in so the
   // daily is there to open.
