@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Animated, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
@@ -16,8 +17,30 @@ const CHIP_IN = { ms: 1_500, ...keyframes([0, 0.08, 0.16, 0.9, 1]) };
 const shoulder = (height: number, room: number) =>
   Math.max(0, Math.min(pt(66), height - room));
 
+/**
+ * A call over Stik's shoulder: `x` art pixels from the scene's left, as on
+ * the web, or as far right as fits in a narrower scene (a 320-wide phone),
+ * where its room before it gives way.
+ */
+function Shoulder({
+  x,
+  bottom,
+  children,
+}: {
+  x: number;
+  bottom: number;
+  children: ReactNode;
+}) {
+  return (
+    <View style={[styles.shoulder, { bottom }]}>
+      <View style={{ width: pt(x), flexShrink: 1 }} />
+      {children}
+    </View>
+  );
+}
+
 /** ×5 STREAK, tilted, popping in over Stik's shoulder; still with Reduce Motion. */
-function StreakChip({ n, bottom }: { n: number; bottom: number }) {
+function StreakChip({ n }: { n: number }) {
   const t = useTranslations();
   const clock = useSpriteClock({
     ms: CHIP_IN.ms,
@@ -33,7 +56,6 @@ function StreakChip({ n, bottom }: { n: number; bottom: number }) {
       style={[
         styles.streak,
         {
-          bottom,
           opacity: read([1, 1, 1, 1, 0]),
           transform: [
             { rotate: "-3deg" },
@@ -82,20 +104,26 @@ export function SceneCalls({
       style={styles.calls}
     >
       {steeper > 0 && (
-        <View style={styles.band}>
-          <Text style={styles.bandTitle}>{t("race.steeper")}</Text>
-          <Text style={styles.bandLine}>
-            {t("race.checkpoint", { n: steeper })}
-          </Text>
+        // 22% down the scene, as on the web, or higher in a short scene so the band stays whole.
+        <View style={styles.bandSlot}>
+          <View style={styles.bandAbove} />
+          <View style={styles.band}>
+            <Text style={styles.bandTitle}>{t("race.steeper")}</Text>
+            <Text style={styles.bandLine}>
+              {t("race.checkpoint", { n: steeper })}
+            </Text>
+          </View>
         </View>
       )}
       {streak > 0 && (
-        <StreakChip key={streak} n={streak} bottom={shoulder(height, 70)} />
+        <Shoulder x={STIK_X + 34} bottom={shoulder(height, 70)}>
+          <StreakChip key={streak} n={streak} />
+        </Shoulder>
       )}
       {popped && (
-        <Text style={[styles.pop, { bottom: shoulder(height, 84) }]}>
-          {t("race.caughtPop")}
-        </Text>
+        <Shoulder x={STIK_X + 54} bottom={shoulder(height, 84)}>
+          <Text style={styles.pop}>{t("race.caughtPop")}</Text>
+        </Shoulder>
       )}
     </View>
   );
@@ -103,12 +131,12 @@ export function SceneCalls({
 
 const styles = StyleSheet.create({
   calls: { ...StyleSheet.absoluteFill, zIndex: 7 },
+  bandSlot: { ...StyleSheet.absoluteFill },
+  bandAbove: { height: "22%", flexShrink: 1 },
+  // Its lines wrap in a longer language rather than run off a narrow phone.
   band: {
-    position: "absolute",
-    top: "22%",
-    left: 0,
-    right: 0,
     alignItems: "center",
+    paddingHorizontal: 12,
     paddingTop: 14,
     paddingBottom: 16,
     backgroundColor: colors.ink,
@@ -119,6 +147,7 @@ const styles = StyleSheet.create({
     fontSize: 40,
     letterSpacing: 6,
     color: colors.accent,
+    textAlign: "center",
   },
   bandLine: {
     fontFamily: fonts.pixel,
@@ -127,9 +156,16 @@ const styles = StyleSheet.create({
     color: colors.board,
     textAlign: "center",
   },
-  streak: {
+  // Clear of the scene's right edge by the chip's shadow.
+  shoulder: {
     position: "absolute",
-    left: pt(STIK_X + 34),
+    left: 0,
+    right: 6,
+    flexDirection: "row",
+    alignItems: "flex-end",
+  },
+  streak: {
+    flexShrink: 0,
     paddingTop: 2,
     paddingHorizontal: 10,
     paddingBottom: 4,
@@ -143,8 +179,7 @@ const styles = StyleSheet.create({
     boxShadow: pixelShadow(3, colors.ink),
   },
   pop: {
-    position: "absolute",
-    left: pt(STIK_X + 54),
+    flexShrink: 0,
     paddingTop: 4,
     paddingHorizontal: 10,
     paddingBottom: 6,

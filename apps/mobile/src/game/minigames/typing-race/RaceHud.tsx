@@ -15,7 +15,8 @@ import { colors, fonts } from "@/theme/theme";
 /**
  * The run's HUD, between BACK and sound (board Av61A): time survived (#923),
  * WPM so far and accuracy, then the account's best; smaller on a phone
- * (round 74's score, 26).
+ * (round 74's score, 26), with the best under the accuracy, as a 320-wide
+ * row has no room for it beside.
  */
 export function RaceHud({
   state,
@@ -31,6 +32,9 @@ export function RaceHud({
   const tablet = useTablet();
   const { wpm, accuracy } = raceScore(state, now);
   const value = tablet ? styles.value : [styles.value, styles.phoneValue];
+  const best = state.best != null && (
+    <Text style={styles.best}>{t("race.best", { n: state.best })}</Text>
+  );
 
   return (
     <HudRow>
@@ -54,16 +58,17 @@ export function RaceHud({
           <Text style={value}>{wpm}</Text>
           <Text style={styles.unit}>{t("race.wpm")}</Text>
         </View>
-        <Text
-          accessibilityLabel={t("race.accuracyAria", { n: accuracy })}
-          style={[value, tablet ? styles.accuracy : styles.phoneAccuracy]}
-        >
-          {t("race.accuracy", { n: accuracy })}
-        </Text>
+        <View style={styles.right}>
+          <Text
+            accessibilityLabel={t("race.accuracyAria", { n: accuracy })}
+            style={[value, tablet ? styles.accuracy : styles.phoneAccuracy]}
+          >
+            {t("race.accuracy", { n: accuracy })}
+          </Text>
+          {!tablet && best}
+        </View>
       </View>
-      {state.best != null && (
-        <Text style={styles.best}>{t("race.best", { n: state.best })}</Text>
-      )}
+      {tablet && best}
     </HudRow>
   );
 }
@@ -90,6 +95,7 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
     color: colors.muted,
   },
+  right: { alignItems: "flex-end" },
   best: {
     fontFamily: fonts.pixel,
     fontSize: 11,
