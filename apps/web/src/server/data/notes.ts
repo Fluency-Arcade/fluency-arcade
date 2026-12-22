@@ -15,6 +15,12 @@ const NOTES: Partial<Record<string, () => Promise<WordNote[]>>> = {
         with: { type: "json" },
       })
     ).default,
+  "en-fr": async () =>
+    (
+      await import("@fluency-arcade/core/packs/en-fr/notes.json", {
+        with: { type: "json" },
+      })
+    ).default,
   "en-ko": async () =>
     (
       await import("@fluency-arcade/core/packs/en-ko/notes.json", {
