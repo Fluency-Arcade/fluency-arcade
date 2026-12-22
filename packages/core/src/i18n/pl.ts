@@ -1272,6 +1272,21 @@ export const pl = {
       topicSolid: "{solid}/{words}",
       topicSolidAria: "{name}: opanowane słowa {solid} z {words}, {share}%",
       per: "{where}, {per}",
+      caption:
+        "Opanowane pozycje teraz, ze zmianą w tym tygodniu; dobre odpowiedzi (i ich zmiana w tym tygodniu) oraz szybkość w {window}. Każdy mały wykres to opanowane pozycje: {per}.",
+      windowText: {
+        "4w": "ostatnich 4 tygodniach",
+        "3m": "ostatnich 3 miesiącach",
+        all: "całym czasie",
+      },
+      slow: "{n}% WOLNO",
+      solidAria:
+        "{n, plural, one {# pozycja opanowana} few {# pozycje opanowane} many {# pozycji opanowanych} other {# pozycji opanowanej}}",
+      ends: "{first} → {last}",
+      solidCaption: "Opanowane pozycje {where}: {per}.",
+      rightCaption: "Odsetek dobrych odpowiedzi {where}: {per}.",
+      speedCaption:
+        "Średni czas dobrych odpowiedzi (słupki) i odsetek za wolnych (kwadraty) {where}: {per}.",
       foot: {
         game: "{typingRace} się nie liczy: pisanie słowa, które widzisz, to nie przypominanie go sobie. Wyzwanie dnia i ćwiczenia liczą się w swojej grze, a pozycja liczy się w każdej grze, w której była grana.",
         difficulty:
@@ -1286,6 +1301,7 @@ export const pl = {
     },
     firstWeekChart: "Ten wykres pojawi się, gdy pograsz przez tydzień.",
     loading: "Wczytywanie postępów",
+    loadFailed: "Nie udało się wczytać postępów.",
   },
   learn: {
     logoAria: "{game}: strona główna",
