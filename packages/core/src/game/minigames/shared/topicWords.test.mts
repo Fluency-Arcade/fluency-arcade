@@ -8,6 +8,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { listPacks, loadPack } from "../../../packs/index.ts";
+import { TOPICS } from "../../../packs/topics.ts";
 import type { LanguagePack, WordItem } from "../../../packs/types.ts";
 import { gapPool } from "../gap-guard/gapGuardRounds.ts";
 import {
@@ -111,6 +113,15 @@ describe("offeredTopics", () => {
 
   it("offers none in a pack with no tags", () => {
     assert.deepEqual(offeredTopics(packOf(many("w", 50)), "words"), []);
+  });
+
+  // The mobile app's BREAKDOWN skeleton lists every topic until the pack is in (#1034): a pack that offers fewer needs another skeleton there.
+  it("offers every topic in every pack", async () => {
+    const packs = await Promise.all(listPacks().map(({ id }) => loadPack(id)));
+
+    for (const pack of packs) {
+      assert.deepEqual(offeredTopics(pack, "words"), TOPICS, pack.meta.id);
+    }
   });
 
   it("offers for SENTENCES the topics with at least 20 askable gap sentences, whatever their words' tags", () => {
