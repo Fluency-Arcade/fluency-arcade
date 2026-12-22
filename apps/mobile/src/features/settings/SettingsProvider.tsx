@@ -2,11 +2,16 @@ import { LEVEL_CHECK } from "@fluency-arcade/core/config/game";
 import type { StoryDifficulty } from "@fluency-arcade/core/features/story/storyRounds";
 import type { StudyExercise } from "@fluency-arcade/core/features/study/studyExercises";
 import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
-import type { Difficulty, Direction } from "@fluency-arcade/core/game/types";
+import type {
+  AnswerBy,
+  Difficulty,
+  Direction,
+} from "@fluency-arcade/core/game/types";
 import type { Topic } from "@fluency-arcade/core/packs/topics";
 import { createContext, type ReactNode, use, useState } from "react";
 
 import type {
+  AppAnswerGame,
   AppArcadeGame,
   AppWordGame,
 } from "@/game/minigames/mobileMinigames";
@@ -14,11 +19,16 @@ import type {
 import {
   clearOwnDifficulties,
   readSettings,
+  saveAnswerBy,
   saveOwnDifficulty,
   saveSetting,
   saveTopic,
 } from "./deviceSettings";
-import { difficultyOf, type StoredSettings } from "./storedSettings";
+import {
+  difficultyOf,
+  type GameSettings,
+  type StoredSettings,
+} from "./storedSettings";
 
 interface Settings extends StoredSettings {
   choosePack: (packId: string) => void;
@@ -30,6 +40,8 @@ interface Settings extends StoredSettings {
   setGameDifficulty: (game: AppArcadeGame, difficulty: Difficulty) => void;
   /** Sets a word game's TOPIC for this text, from its SETTINGS pop-up: under SENTENCES its own (#1005). */
   setTopic: (game: AppWordGame, text: RaceText, topic: Topic | "all") => void;
+  /** Sets a game's ANSWER BY, from its SETTINGS pop-up (#1038). */
+  setAnswerBy: (game: AppAnswerGame, value: AnswerBy) => void;
   setDirection: (direction: Direction) => void;
   setStudyDirection: (direction: Direction) => void;
   /** Sets the study screen's TYPE, and whether DIRECTION is on BOTH. */
@@ -65,12 +77,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   const [settings, setSettings] = useState(use(stored));
 
   /** Changes one setting on every screen, and remembers it. */
-  const set = <
-    K extends Exclude<
-      keyof StoredSettings,
-      "ownDifficulty" | "topic" | "sentenceTopic"
-    >,
-  >(
+  const set = <K extends Exclude<keyof StoredSettings, GameSettings>>(
     setting: K,
     value: NonNullable<StoredSettings[K]>,
   ) => {
@@ -106,6 +113,13 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
               : { ...s, topic: { ...s.topic, [game]: topic } },
           );
           void saveTopic(game, text, topic);
+        },
+        setAnswerBy: (game, value) => {
+          setSettings((s) => ({
+            ...s,
+            answerBy: { ...s.answerBy, [game]: value },
+          }));
+          void saveAnswerBy(game, value);
         },
         setDirection: (direction) => set("direction", direction),
         setStudyDirection: (direction) => set("studyDirection", direction),
