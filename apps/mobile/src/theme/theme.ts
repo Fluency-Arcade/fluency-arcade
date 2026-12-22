@@ -30,6 +30,8 @@ export const colors = {
   accentPale: "#fff1b8",
   wrongPale: "#fce1e7",
   track: "#efe6f2",
+  /** A dashed, switched-off card's edge (`--track-edge`). */
+  trackEdge: "#b9aec6",
   strip: "#efe6f2",
   /** A language tile that isn't picked. */
   tile: "#332c4e",
@@ -72,6 +74,9 @@ export const PHONE_HEART_PX = 3;
 
 /** From this width the screen is a tablet's (the web's 600px breakpoint): a game keeps its card, study mode its panel. */
 export const TABLET_WIDTH = 600;
+
+/** Under this height a phone is short (an iPhone SE's 667 and 360x780 included): Ticket office folds REPLAY and SLOWER beside the ticket while the keyboard is up (#1173). */
+export const SHORT_HEIGHT = 800;
 
 /** The dark grid's cell. */
 export const GRID_CELL = 16;

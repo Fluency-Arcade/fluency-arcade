@@ -6,16 +6,17 @@ import { useTranslations } from "use-intl";
 
 import { colors, fonts } from "@/theme/theme";
 
-import { PixelFlame } from "./PixelFlame";
+import { DailyStreak } from "./DailyStreak";
+import { DailyTile } from "./DailyTile";
 
 /** A daily challenge's status once its run is sent: `status` null when the run wasn't kept (offline). */
 export type DailyLoad = { status: DailyStatus | null };
 
 /**
- * A daily challenge's result under DAILY DONE: the count right, then the
- * streak as the DAY <n> chip (kept hidden at its own size while it loads, so
- * nothing moves when it arrives); offline, the count alone; for a run that
- * crossed midnight, the day-changed note under the count.
+ * A daily challenge's result under DAILY DONE (round 69, option A with C's
+ * motion, board Dd69FinalPhone, as the web app builds it): the scoreboard,
+ * a tile for each of the day's items sharing the row and the count, then
+ * the streak card.
  */
 export function DailyResult({
   state,
@@ -28,64 +29,55 @@ export function DailyResult({
   const t = useTranslations();
   const squares = progressSquares(state);
   const right = squares.filter((s) => s === "right").length;
-  const status = load?.status;
-  const dayChanged = status != null && !status.doneToday;
-  const loading = status === undefined;
 
   return (
-    <>
-      <View style={styles.stats}>
-        <Text
-          accessibilityLabel={t("daily.rightAria", {
-            n: right,
-            total: squares.length,
-          })}
-          style={styles.count}
-        >
-          {t("daily.count", { n: right, total: squares.length })}
-        </Text>
-        {status !== null && !dayChanged && (
-          <View
-            accessibilityElementsHidden={loading}
-            importantForAccessibility={loading ? "no-hide-descendants" : "yes"}
-            style={[styles.stats, loading && styles.placeholder]}
-          >
-            <Text style={styles.dot}>·</Text>
-            <View style={styles.streak}>
-              <PixelFlame />
-              <Text style={styles.day}>
-                {t("daily.day", { n: status?.streak ?? 0 })}
-              </Text>
-            </View>
-          </View>
-        )}
+    <View style={styles.result}>
+      <View
+        accessible
+        accessibilityRole="image"
+        accessibilityLabel={t("daily.rightAria", {
+          n: right,
+          total: squares.length,
+        })}
+        style={styles.score}
+      >
+        <View style={styles.tiles}>
+          {/* Index keys: one tile per item of the day's set, fixed once it's done. */}
+          {squares.map((square, i) => (
+            <DailyTile key={i} right={square === "right"} style={styles.tile} />
+          ))}
+        </View>
+        <View style={styles.count}>
+          <Text style={styles.countNumber}>
+            {t("daily.count", { n: right, total: squares.length })}
+          </Text>
+          <Text style={styles.label}>
+            {right === squares.length ? t("daily.perfect") : t("daily.right")}
+          </Text>
+        </View>
       </View>
-      {dayChanged && <Text style={styles.note}>{t("daily.dayChanged")}</Text>}
-    </>
+      <DailyStreak load={load} />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  stats: { flexDirection: "row", alignItems: "center", gap: 10 },
-  count: { fontFamily: fonts.pixelBold, fontSize: 17, color: colors.ink },
-  dot: { fontFamily: fonts.pixelBold, fontSize: 17, color: colors.muted },
-  // The gold DAY <n> chip with the flame (round 46, R46Kit).
-  streak: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 6,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    backgroundColor: colors.accent,
-    borderWidth: 3,
-    borderColor: colors.ink,
-  },
-  day: {
+  result: { gap: 16, paddingBottom: 4 },
+  score: { flexDirection: "row", alignItems: "center", gap: 14 },
+  // The tiles share the row's width, square.
+  tiles: { flex: 1, flexDirection: "row", gap: 7 },
+  tile: { flex: 1, aspectRatio: 1 },
+  count: { gap: 6 },
+  countNumber: {
     fontFamily: fonts.pixelBold,
-    fontSize: 17,
-    letterSpacing: 1,
+    fontSize: 30,
+    lineHeight: 30,
     color: colors.ink,
   },
-  placeholder: { opacity: 0 },
-  note: { fontFamily: fonts.words, fontSize: 15, color: colors.muted },
+  label: {
+    fontFamily: fonts.pixelBold,
+    fontSize: 13,
+    letterSpacing: 2,
+    color: colors.muted,
+  },
 });

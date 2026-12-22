@@ -10,6 +10,9 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import type { DeviceVoice } from "./deviceVoice";
 import { useDeviceVoices } from "./useDeviceVoices";
 
+/** The golden ratio's fraction: a coin stepped on by it each round never settles into a pattern. */
+const GOLDEN = 0.618_033_988_7;
+
 /** Stops any saying. */
 export async function stopSpeech() {
   try {
@@ -43,33 +46,50 @@ export function sayLine(
  * `onFirstSaid` runs when the first saying ends (or after `firstSayingMaxMs`
  * if the device never reports it), so the fuse waits for slow voices. Speech
  * plays even with the sound button off: it is the prompt. Mount it once per
- * round.
+ * round, or give each round's number as `round` (null: no round yet,
+ * nothing said), so a part that stays mounted between rounds can share it.
  */
 export function useSpokenWord(
   word: LangText,
   /** The pack's preferred voices for the language, best first. */
   preferred: LanguageInfo["voices"],
   onFirstSaid: () => void,
+  round: number | null = 0,
 ) {
   const voices = useDeviceVoices();
-  // Each round mounts saying its word, so it starts out speaking.
-  const [speaking, setSpeaking] = useState(true);
+  // Each round starts out speaking its word.
+  const [saying, setSaying] = useState({ round, speaking: round !== null });
+  const fresh = saying.round !== round;
+
+  if (fresh) {
+    setSaying({ round, speaking: round !== null });
+  }
+
+  const speaking = fresh ? round !== null : saying.speaking;
+  // Only this round's sayings mark it, never one cut off from the round before.
+  const setSpeaking = (on: boolean) =>
+    setSaying((was) => (was.round === round ? { round, speaking: on } : was));
   // The latest saying's number; events from one cut off by a replay are ignored.
   const current = useRef(0);
+  // Sayings counted across rounds, so a new round's never shares a number with one cut off.
+  const count = useRef(0);
   const firstSaid = useRef(onFirstSaid);
 
   useEffect(() => {
     firstSaid.current = onFirstSaid;
   }, [onFirstSaid]);
 
-  // One coin per round (the hook mounts once per word): the word is said by
-  // the best female or the best male voice, and replays keep the same one.
-  const [coin] = useState(Math.random);
+  // One coin per round: the word is said by the best female or the best male
+  // voice, and replays keep the same one. A later round steps the coin on by
+  // the golden ratio, so it still lands anywhere.
+  const [firstCoin] = useState(Math.random);
+  const coin = (firstCoin + (round ?? 0) * GOLDEN) % 1;
   const voice = voiceForWord(voices, word.lang, preferred ?? [], () => coin);
 
   /** Starts a saying, at the voice's own rate unless given one. */
   const speak = (rate = 1) => {
-    const saying = current.current + 1;
+    count.current += 1;
+    const saying = count.current;
     const ended = () => {
       if (current.current === saying) {
         current.current = 0;
@@ -103,6 +123,10 @@ export function useSpokenWord(
   const sayFirst = useEffectEvent(() => speak());
 
   useEffect(() => {
+    if (round === null) {
+      return;
+    }
+
     const endFirstSaying = startFirstSaying({
       say: sayFirst,
       stop: () => {
@@ -119,7 +143,7 @@ export function useSpokenWord(
       clearTimeout(latest);
       endFirstSaying();
     };
-  }, []);
+  }, [round]);
 
   // No voice on the device speaks the word's language: it can't be heard.
   return { speaking, say, saySlower, voiceless: voice == null };

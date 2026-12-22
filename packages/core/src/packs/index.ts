@@ -2,6 +2,9 @@ import type { SpellNumber } from "../game/minigames/numbers/spelling.ts";
 import enEsFeedback from "./en-es/feedback.json" with { type: "json" };
 import enEsMatching from "./en-es/matching.json" with { type: "json" };
 import enEsMeta from "./en-es/meta.json" with { type: "json" };
+import enFrFeedback from "./en-fr/feedback.json" with { type: "json" };
+import enFrMatching from "./en-fr/matching.json" with { type: "json" };
+import enFrMeta from "./en-fr/meta.json" with { type: "json" };
 import enKoFeedback from "./en-ko/feedback.json" with { type: "json" };
 import enKoMeta from "./en-ko/meta.json" with { type: "json" };
 import { englishCourse } from "./englishCourse.ts";
@@ -161,6 +164,15 @@ const PACKS: Record<string, PackEntry> = {
     },
     () => import("./en-es/content.ts"),
     () => import("./en-es/story.ts"),
+  ),
+  "en-fr": englishCourse(
+    {
+      meta: enFrMeta as Layer["meta"],
+      feedback: enFrFeedback,
+      matching: enFrMatching as MatchingSettings,
+    },
+    () => import("./en-fr/content.ts"),
+    () => import("./en-fr/story.ts"),
   ),
 };
 

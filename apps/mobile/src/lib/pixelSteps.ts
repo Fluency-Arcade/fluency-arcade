@@ -68,3 +68,18 @@ export function keyframes(
     },
   };
 }
+
+/**
+ * Where each of `frames` sits on a sheet laid out `perRow` frames to a row
+ * (a long sheet split into rows, as a GPU caps a texture's width): its
+ * column and row, for the `outputRange` of a sheet's x and y.
+ */
+export function gridCells(
+  frames: readonly number[],
+  perRow: number,
+): { columns: number[]; rows: number[] } {
+  return {
+    columns: frames.map((frame) => frame % perRow),
+    rows: frames.map((frame) => Math.floor(frame / perRow)),
+  };
+}

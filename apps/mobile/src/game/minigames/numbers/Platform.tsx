@@ -43,7 +43,9 @@ const SHUTTER = {
  * while `opening`), the rope, then the travellers (`people`). Everything
  * stands on the ground line `floor` art rows over the scene's bottom, so
  * the art is cropped at the right and the top. `roof` hangs the canopy with
- * its bunting along the scene's top.
+ * its bunting along the scene's top, unless `awning` is off (the keyboard up
+ * on a short phone, #1173): then the scene crops at its top, never over a
+ * traveller's face.
  */
 export function Platform({
   floor,
@@ -52,6 +54,7 @@ export function Platform({
   stik,
   people,
   rope: roped = true,
+  awning = true,
 }: {
   floor: number;
   shutter: boolean;
@@ -62,6 +65,8 @@ export function Platform({
   people: ReactNode;
   /** The rope the queue doubles back along; game over keeps none. */
   rope?: boolean;
+  /** The canopy's awning along the top; off where the scene is too short for it and the travellers. */
+  awning?: boolean;
 }) {
   return (
     <>
@@ -89,7 +94,7 @@ export function Platform({
         )}
         {people}
       </View>
-      <Image source={roof} style={styles.roof} />
+      {awning && <Image source={roof} style={styles.roof} />}
     </>
   );
 }

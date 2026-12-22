@@ -1,9 +1,7 @@
-import { GAME_NAME } from "@fluency-arcade/core/config/game";
 import { coursesFor, getPackShell } from "@fluency-arcade/core/packs/index";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import {
-  Image,
   Pressable,
   StyleSheet,
   Text,
@@ -18,7 +16,7 @@ import { useSettings } from "@/features/settings/SettingsProvider";
 import { goBack } from "@/lib/goBack";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
-import logo from "../../../assets/brand/logo.png";
+import { LogoRise } from "./LogoRise";
 import { PackFlag } from "./PackFlag";
 
 const COLUMNS = 3;
@@ -67,11 +65,7 @@ export function LanguageStep({ withBack = false }: { withBack?: boolean }) {
         />
       )}
       <View style={styles.step}>
-        <Image
-          source={logo}
-          accessibilityLabel={GAME_NAME}
-          style={styles.logo}
-        />
+        <LogoRise />
         <Text accessibilityRole="header" style={styles.title}>
           {t("nav.languageHeading")}
         </Text>
@@ -152,8 +146,6 @@ function PackTile({
 const styles = StyleSheet.create({
   back: { alignSelf: "flex-start", paddingHorizontal: 12 },
   step: { flex: 1, alignItems: "center", justifyContent: "center", gap: 20 },
-  // The logo's art is 92 × 34 pixels, drawn at 3 points each.
-  logo: { width: 276, height: 102 },
   title: {
     fontFamily: fonts.pixelBold,
     fontSize: 20,

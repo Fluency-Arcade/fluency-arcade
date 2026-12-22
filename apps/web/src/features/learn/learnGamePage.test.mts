@@ -70,6 +70,7 @@ describe("learnGameAlternates", () => {
     assert.deepEqual(await learnGameAlternates(englishForKorean, "listening"), {
       ko: "/learn/english-for-korean-speakers/dance-off",
       es: "/learn/english-for-spanish-speakers/dance-off",
+      fr: "/learn/english-for-french-speakers/dance-off",
     });
   });
 });

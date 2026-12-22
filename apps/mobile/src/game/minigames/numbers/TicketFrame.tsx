@@ -14,7 +14,9 @@ const BARS = [3, 2, 1, 3] as const;
 /**
  * A ticket (round 63, `Tk63Tickets`, as a phone draws it): its red stub
  * with the kind and its number, the perforation, the body with the question
- * over `children`, and the barcode. `blank` is the ready screen's, greyed
+ * over `children`, and the barcode. Without `ask` (folded: the keyboard up
+ * on a short phone, #1173) it has neither question nor barcode, so the
+ * boxes keep what width there is. `blank` is the ready screen's, greyed
  * out in the printer with its words hidden.
  */
 export function TicketFrame({
@@ -26,7 +28,7 @@ export function TicketFrame({
 }: {
   stub: string;
   no: string;
-  ask: string;
+  ask?: string;
   blank?: boolean;
   children: ReactNode;
 }) {
@@ -37,29 +39,36 @@ export function TicketFrame({
         <Text style={styles.stubNo}>{no}</Text>
       </View>
       <View style={styles.perf}>
-        {/* Index keys: the dashes are fixed. */}
-        {Array.from({ length: PERF_DASHES }, (_, i) => (
-          <View key={i} style={styles.dash} />
-        ))}
+        {/* Out of the flow: the stub and the body set the ticket's height, and the dashes are cut to it. */}
+        <View style={styles.dashes}>
+          {/* Index keys: the dashes are fixed. */}
+          {Array.from({ length: PERF_DASHES }, (_, i) => (
+            <View key={i} style={styles.dash} />
+          ))}
+        </View>
       </View>
       <View style={styles.body}>
-        <Text style={[styles.ask, blank && styles.hidden]}>{ask}</Text>
+        {ask !== undefined && (
+          <Text style={[styles.ask, blank && styles.hidden]}>{ask}</Text>
+        )}
         <FitWidth>{children}</FitWidth>
       </View>
-      <View style={styles.barcode}>
-        {/* Index keys: the bars are fixed. */}
-        {Array.from({ length: 6 }, () => BARS)
-          .flat()
-          .map((w, i) => (
-            <View
-              key={i}
-              style={{
-                width: w,
-                backgroundColor: i % 2 === 0 ? colors.ink : undefined,
-              }}
-            />
-          ))}
-      </View>
+      {ask !== undefined && (
+        <View style={styles.barcode}>
+          {/* Index keys: the bars are fixed. */}
+          {Array.from({ length: 6 }, () => BARS)
+            .flat()
+            .map((w, i) => (
+              <View
+                key={i}
+                style={{
+                  width: w,
+                  backgroundColor: i % 2 === 0 ? colors.ink : undefined,
+                }}
+              />
+            ))}
+        </View>
+      )}
     </View>
   );
 }
@@ -97,7 +106,8 @@ const styles = StyleSheet.create({
     color: colors.board,
   },
   hidden: { opacity: 0 },
-  perf: { width: 4, gap: 5, overflow: "hidden" },
+  perf: { width: 4, overflow: "hidden" },
+  dashes: { position: "absolute", top: 0, right: 0, left: 0, gap: 5 },
   dash: { height: 4, backgroundColor: colors.ink },
   body: {
     flex: 1,

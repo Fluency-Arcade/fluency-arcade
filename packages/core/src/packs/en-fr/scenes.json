@@ -1,0 +1,624 @@
+{
+  "cafe": {
+    "name": "Au café",
+    "lines": [
+      {
+        "base": "Bonjour ! Que désirez-vous ?",
+        "breakdown": [
+          {
+            "base": "Bonjour"
+          },
+          {
+            "base": "Que"
+          },
+          {
+            "base": "désirez-vous",
+            "note": "Would you like est plus poli que Do you want ; on l'emploie pour commander."
+          }
+        ]
+      },
+      {
+        "base": "Un café, s'il vous plaît.",
+        "breakdown": [
+          {
+            "base": "Un café",
+            "note": "A veut dire « un » et se met devant un nom dénombrable."
+          },
+          {
+            "base": "s'il vous plaît",
+            "note": "Please se met à la fin de la demande."
+          }
+        ]
+      },
+      {
+        "base": "Chaud ou froid ?",
+        "breakdown": [
+          {
+            "base": "Chaud"
+          },
+          {
+            "base": "ou"
+          },
+          {
+            "base": "froid"
+          }
+        ]
+      },
+      {
+        "base": "Froid, s'il vous plaît. Et un gâteau.",
+        "breakdown": [
+          {
+            "base": "Froid"
+          },
+          {
+            "base": "s'il vous plaît"
+          },
+          {
+            "base": "Et"
+          },
+          {
+            "base": "un gâteau"
+          }
+        ]
+      },
+      {
+        "base": "Voulez-vous du lait ou du sucre ?",
+        "breakdown": [
+          {
+            "base": "Voulez-vous",
+            "note": "Would you like est la façon polie de demander « voulez-vous ? »."
+          },
+          {
+            "base": "du lait"
+          },
+          {
+            "base": "ou"
+          },
+          {
+            "base": "du sucre"
+          }
+        ]
+      },
+      {
+        "base": "Juste du lait, s'il vous plaît.",
+        "breakdown": [
+          {
+            "base": "Juste",
+            "note": "Just veut dire ici « seulement » ou « rien de plus »."
+          },
+          {
+            "base": "du lait"
+          },
+          {
+            "base": "s'il vous plaît"
+          }
+        ]
+      },
+      {
+        "base": "Cela fait cinq dollars.",
+        "breakdown": [
+          {
+            "base": "Cela fait"
+          },
+          {
+            "base": "cinq"
+          },
+          {
+            "base": "dollars"
+          }
+        ]
+      },
+      {
+        "base": "Voilà. Merci !",
+        "breakdown": [
+          {
+            "base": "Voilà",
+            "note": "Here you are se dit quand on tend quelque chose à quelqu'un."
+          },
+          {
+            "base": "Merci"
+          }
+        ]
+      }
+    ]
+  },
+  "train": {
+    "name": "Dans le train",
+    "lines": [
+      {
+        "base": "Excusez-moi, cette place est-elle libre ?",
+        "breakdown": [
+          {
+            "base": "Excusez-moi",
+            "note": "Excuse me sert à attirer l'attention ou à demander le passage."
+          },
+          {
+            "base": "cette place est-elle libre",
+            "note": "En anglais, la question commence par is : is this seat free ?"
+          }
+        ]
+      },
+      {
+        "base": "Oui, asseyez-vous, je vous en prie.",
+        "breakdown": [
+          {
+            "base": "Oui"
+          },
+          {
+            "base": "je vous en prie"
+          },
+          {
+            "base": "asseyez-vous",
+            "note": "Sit down veut dire « s'asseoir » ; le verbe sit et la particule down vont ensemble."
+          }
+        ]
+      },
+      {
+        "base": "Merci. Où va ce train ?",
+        "breakdown": [
+          {
+            "base": "Merci"
+          },
+          {
+            "base": "Où"
+          },
+          {
+            "base": "va ce train",
+            "note": "Does sert à poser une question au présent avec this train (troisième personne)."
+          }
+        ]
+      },
+      {
+        "base": "En ville. Il faut une heure.",
+        "breakdown": [
+          {
+            "base": "En ville"
+          },
+          {
+            "base": "Il faut",
+            "note": "It takes sert à dire combien de temps dure quelque chose."
+          },
+          {
+            "base": "une heure"
+          }
+        ]
+      },
+      {
+        "base": "Bien. Où puis-je acheter un billet ?",
+        "breakdown": [
+          {
+            "base": "Bien"
+          },
+          {
+            "base": "Où"
+          },
+          {
+            "base": "puis-je acheter",
+            "note": "Can se place avant le sujet dans les questions : can I buy."
+          },
+          {
+            "base": "un billet"
+          }
+        ]
+      },
+      {
+        "base": "Ici, dans le train. C'est dix dollars.",
+        "breakdown": [
+          {
+            "base": "Ici"
+          },
+          {
+            "base": "dans le train",
+            "note": "On the train : avec les transports, on utilise on."
+          },
+          {
+            "base": "C'est"
+          },
+          {
+            "base": "dix dollars"
+          }
+        ]
+      },
+      {
+        "base": "Voici l'argent. Merci.",
+        "breakdown": [
+          {
+            "base": "Voici"
+          },
+          {
+            "base": "l'argent"
+          },
+          {
+            "base": "Merci"
+          }
+        ]
+      },
+      {
+        "base": "Bon voyage !",
+        "breakdown": [
+          {
+            "base": "Bon",
+            "note": "Have a good... sert à souhaiter quelque chose à quelqu'un, comme « bonne ... »."
+          },
+          {
+            "base": "voyage"
+          }
+        ]
+      }
+    ]
+  },
+  "market": {
+    "name": "Au marché",
+    "lines": [
+      {
+        "base": "Bonjour ! Des pommes fraîches aujourd'hui.",
+        "breakdown": [
+          {
+            "base": "Bonjour",
+            "note": "Good morning s'emploie jusqu'à midi."
+          },
+          {
+            "base": "Des pommes fraîches",
+            "note": "En anglais, l'adjectif se place avant le nom : fresh apples."
+          },
+          {
+            "base": "aujourd'hui"
+          }
+        ]
+      },
+      {
+        "base": "Combien coûtent les pommes ?",
+        "breakdown": [
+          {
+            "base": "Combien",
+            "note": "How much sert à demander le prix."
+          },
+          {
+            "base": "coûtent les pommes",
+            "note": "Are va avec le pluriel : are the apples."
+          }
+        ]
+      },
+      {
+        "base": "Elles coûtent deux dollars.",
+        "breakdown": [
+          {
+            "base": "Elles coûtent",
+            "note": "They are remplace « les pommes »."
+          },
+          {
+            "base": "deux dollars"
+          }
+        ]
+      },
+      {
+        "base": "C'est bon marché. Je veux trois pommes, s'il vous plaît.",
+        "breakdown": [
+          {
+            "base": "C'est"
+          },
+          {
+            "base": "bon marché"
+          },
+          {
+            "base": "Je veux",
+            "note": "I want est direct ; avec des inconnus, on dit aussi I would like."
+          },
+          {
+            "base": "trois pommes"
+          },
+          {
+            "base": "s'il vous plaît"
+          }
+        ]
+      },
+      {
+        "base": "Voilà. Autre chose ?",
+        "breakdown": [
+          {
+            "base": "Voilà"
+          },
+          {
+            "base": "Autre chose",
+            "note": "Anything else s'emploie dans les questions."
+          }
+        ]
+      },
+      {
+        "base": "Oui, une banane et un citron, s'il vous plaît.",
+        "breakdown": [
+          {
+            "base": "Oui"
+          },
+          {
+            "base": "une banane"
+          },
+          {
+            "base": "et"
+          },
+          {
+            "base": "un citron"
+          },
+          {
+            "base": "s'il vous plaît"
+          }
+        ]
+      },
+      {
+        "base": "Cela fait huit dollars.",
+        "breakdown": [
+          {
+            "base": "Cela fait"
+          },
+          {
+            "base": "huit dollars"
+          }
+        ]
+      },
+      {
+        "base": "Voici l'argent. Merci !",
+        "breakdown": [
+          {
+            "base": "Voici"
+          },
+          {
+            "base": "l'argent"
+          },
+          {
+            "base": "Merci"
+          }
+        ]
+      }
+    ]
+  },
+  "bus-stop": {
+    "name": "À l'arrêt de bus",
+    "lines": [
+      {
+        "base": "Excusez-moi, ce bus va-t-il au parc ?",
+        "breakdown": [
+          {
+            "base": "Excusez-moi"
+          },
+          {
+            "base": "ce bus va-t-il",
+            "note": "Does + this bus + go : dans les questions, does se place en premier."
+          },
+          {
+            "base": "au parc",
+            "note": "To the park : to indique la destination."
+          }
+        ]
+      },
+      {
+        "base": "Non, il va à la gare.",
+        "breakdown": [
+          {
+            "base": "Non"
+          },
+          {
+            "base": "il va",
+            "note": "Goes prend un -s avec it (troisième personne)."
+          },
+          {
+            "base": "à la gare"
+          }
+        ]
+      },
+      {
+        "base": "Quel bus va au parc ?",
+        "breakdown": [
+          {
+            "base": "Quel bus",
+            "note": "Which sert à choisir parmi peu de possibilités."
+          },
+          {
+            "base": "va"
+          },
+          {
+            "base": "au parc"
+          }
+        ]
+      },
+      {
+        "base": "Prenez le bus numéro dix.",
+        "breakdown": [
+          {
+            "base": "Prenez",
+            "note": "Take est la façon de donner une indication."
+          },
+          {
+            "base": "le bus numéro dix",
+            "note": "En anglais, le numéro vient après le mot number : the number ten bus."
+          }
+        ]
+      },
+      {
+        "base": "Quand passe-t-il ?",
+        "breakdown": [
+          {
+            "base": "Quand"
+          },
+          {
+            "base": "passe-t-il",
+            "note": "Does it come : dans les questions, le verbe est sans -s."
+          }
+        ]
+      },
+      {
+        "base": "Dans cinq minutes.",
+        "breakdown": [
+          {
+            "base": "Dans",
+            "note": "In indique le temps qui reste avant quelque chose."
+          },
+          {
+            "base": "cinq minutes"
+          }
+        ]
+      },
+      {
+        "base": "Merci. Est-ce loin ?",
+        "breakdown": [
+          {
+            "base": "Merci"
+          },
+          {
+            "base": "Est-ce loin"
+          }
+        ]
+      },
+      {
+        "base": "Non, le parc est près d'ici.",
+        "breakdown": [
+          {
+            "base": "Non"
+          },
+          {
+            "base": "le parc"
+          },
+          {
+            "base": "est près d'ici"
+          }
+        ]
+      }
+    ]
+  },
+  "restaurant": {
+    "name": "Au restaurant",
+    "lines": [
+      {
+        "base": "Bonsoir ! Une table pour deux ?",
+        "breakdown": [
+          {
+            "base": "Bonsoir",
+            "note": "Good evening se dit en arrivant le soir ; good night sert à dire au revoir."
+          },
+          {
+            "base": "Une table"
+          },
+          {
+            "base": "pour deux",
+            "note": "For two : for + nombre de personnes."
+          }
+        ]
+      },
+      {
+        "base": "Oui, s'il vous plaît. Pouvons-nous voir la carte ?",
+        "breakdown": [
+          {
+            "base": "Oui"
+          },
+          {
+            "base": "s'il vous plaît"
+          },
+          {
+            "base": "Pouvons-nous voir",
+            "note": "Can we see est une façon polie de demander quelque chose."
+          },
+          {
+            "base": "la carte",
+            "note": "Menu = liste des plats ; en français, c'est « la carte »."
+          }
+        ]
+      },
+      {
+        "base": "Voilà. Que voulez-vous boire ?",
+        "breakdown": [
+          {
+            "base": "Voilà"
+          },
+          {
+            "base": "Que"
+          },
+          {
+            "base": "voulez-vous"
+          },
+          {
+            "base": "boire"
+          }
+        ]
+      },
+      {
+        "base": "De l'eau pour moi, et du thé pour mon ami.",
+        "breakdown": [
+          {
+            "base": "De l'eau"
+          },
+          {
+            "base": "pour moi"
+          },
+          {
+            "base": "et"
+          },
+          {
+            "base": "du thé"
+          },
+          {
+            "base": "pour mon ami"
+          }
+        ]
+      },
+      {
+        "base": "Et pour manger ?",
+        "breakdown": [
+          {
+            "base": "Et"
+          },
+          {
+            "base": "pour manger"
+          }
+        ]
+      },
+      {
+        "base": "Je voudrais du poulet et du riz, s'il vous plaît.",
+        "breakdown": [
+          {
+            "base": "Je voudrais",
+            "note": "I would like est plus poli que I want."
+          },
+          {
+            "base": "du poulet"
+          },
+          {
+            "base": "et"
+          },
+          {
+            "base": "du riz",
+            "note": "Rice est indénombrable : pas de a ni de pluriel."
+          },
+          {
+            "base": "s'il vous plaît"
+          }
+        ]
+      },
+      {
+        "base": "Voulez-vous un peu de soupe ?",
+        "breakdown": [
+          {
+            "base": "Voulez-vous"
+          },
+          {
+            "base": "un peu de soupe",
+            "note": "Some s'emploie dans les offres : some soup."
+          }
+        ]
+      },
+      {
+        "base": "Non, merci. L'addition, s'il vous plaît.",
+        "breakdown": [
+          {
+            "base": "Non, merci",
+            "note": "No, thank you est la réponse polie pour refuser."
+          },
+          {
+            "base": "L'addition"
+          },
+          {
+            "base": "s'il vous plaît"
+          }
+        ]
+      }
+    ]
+  }
+}
