@@ -1,10 +1,12 @@
 import {
   type BuiltPlot,
   rightPlot,
+  slowPlot,
   solidPlot,
   speedPlot,
   trendPlot,
 } from "@fluency-arcade/core/features/progress-page/chartPlots";
+import { pointText } from "@fluency-arcade/core/features/progress-page/figureText";
 import type {
   ProgressSeries,
   ProgressWindow,
@@ -12,77 +14,110 @@ import type {
 import { StyleSheet, Text, View } from "react-native";
 import { useLocale, useTranslations } from "use-intl";
 
+import { PixelArt } from "@/components/ui/PixelArt";
 import { colors, fonts } from "@/theme/theme";
 
-import { Bars } from "./Bars";
-import { TABLE_PAD } from "./BreakdownRow";
-import { CHARTS_PALE, progressStyles as p } from "./progressStyles";
+import { type BarKind, Bars } from "./Bars";
+import { DATES_H, progressStyles as p } from "./progressStyles";
+import { WeekSquares } from "./WeekSquares";
 
-/** An opened row's plots' height (`--plot-h` in its charts). */
-const MINI_PLOT_H = 64;
+/** An opened row's charts, in order, each with the plot it draws. */
+const CHARTS = [
+  { kind: "solid", build: solidPlot },
+  { kind: "right", build: rightPlot },
+  { kind: "speed", build: speedPlot },
+  { kind: "slow", build: slowPlot },
+] as const;
 
-/** One of an opened row's charts: its name and first → last value, the plot (or the first week's line), then its caption and what it means. */
+/** The pixel → between a chart's first and last values, drawn so it never falls back to another font's arrow (#1091). */
+const ARROW = [
+  "0000001000",
+  "0000000100",
+  "0000000010",
+  "1111111111",
+  "0000000010",
+  "0000000100",
+  "0000001000",
+] as const;
+
+/** A chart's rows (`breakdown.module.css`): its head (two lines), the bars' room with the newest value's line over them, the dates. */
+const HEAD_H = 30;
+const PLOT_H = 67;
+const BARS_H = 53;
+const GAP = 6;
+
+/** One chart: its name and first → last value, the bars with the newest one's value over them and the first and last dates; the first week's squares in their place. */
 function MiniChart({
   name,
+  kind,
   plot,
-  speed = false,
-  caption,
-  meaning,
+  newest,
+  series,
 }: {
   name: string;
+  kind: BarKind;
   plot: BuiltPlot | "firstWeek";
-  speed?: boolean;
-  caption: string;
-  meaning: string;
+  newest: string | null;
+  series: ProgressSeries;
 }) {
-  const t = useTranslations();
-
   return (
     <View style={styles.mini}>
-      <View style={styles.miniHead}>
-        <Text accessibilityRole="header" style={styles.miniName}>
+      <View style={styles.head}>
+        <Text numberOfLines={1} style={styles.name}>
           {name}
         </Text>
         {plot !== "firstWeek" && (
-          // The plot's own label reads first and last out.
-          <Text
+          // The plot's own name reads first and last out.
+          <View
             accessibilityElementsHidden
             importantForAccessibility="no-hide-descendants"
             style={styles.ends}
           >
-            {t("progressPage.breakdown.ends", {
-              first: plot.from,
-              last: plot.to,
-            })}
-          </Text>
+            <Text numberOfLines={1} style={styles.endText}>
+              {plot.from}
+            </Text>
+            <PixelArt rows={ARROW} px={1} color={colors.muted} />
+            <Text numberOfLines={1} style={styles.endText}>
+              {plot.to}
+            </Text>
+          </View>
         )}
       </View>
       {plot === "firstWeek" ? (
-        <View style={styles.firstWeek}>
-          <Text style={styles.firstWeekText}>
-            {t("progressPage.firstWeekChart")}
-          </Text>
-        </View>
+        <WeekSquares series={series} small height={PLOT_H + GAP + DATES_H} />
       ) : (
-        <Bars plot={plot} speed={speed} height={MINI_PLOT_H} />
+        <>
+          <View style={styles.plot}>
+            <Bars
+              heights={plot.heights}
+              kind={kind}
+              newest={newest}
+              aria={plot.aria}
+              height={BARS_H}
+            />
+          </View>
+          <View
+            accessibilityElementsHidden
+            importantForAccessibility="no-hide-descendants"
+            style={p.dates}
+          >
+            <Text style={p.dateText}>{plot.xStart}</Text>
+            <Text style={p.dateText}>{plot.xEnd}</Text>
+          </View>
+        </>
       )}
-      <View style={styles.caption}>
-        <Text style={[p.caption, styles.captionText]}>{caption}</Text>
-        <Text style={[p.caption, styles.captionText, p.meaning]}>
-          {meaning}
-        </Text>
-      </View>
     </View>
   );
 }
 
 /**
- * An opened BREAKDOWN row's three charts (board Pg53DTable): SOLID ITEMS,
- * RIGHT ANSWERS and SPEED with its too slow squares, each over the page's
- * window for the row alone, captioned with what it shows and what it
- * means. `where` names the row in the captions ("in Word Strike"). A
- * grammar row's leave SOLID ITEMS out (`solid` false), one item being only
- * ever 0 or 1 SOLID, as the web's do.
+ * An opened row's four charts (round 73, option B; the web's `RowCharts`
+ * at its phone steps): SOLID, RIGHT, SPEED and TOO SLOW over the page's
+ * window for the row alone, two by two where two fit and one under
+ * another where they don't (a 320dp phone); a grammar row's leave SOLID
+ * out (`solid` false), one item being only ever 0 or 1 SOLID, the last
+ * of the three across. `where` names the row in their accessibility
+ * labels ("in Word Strike").
  */
 export function RowCharts({
   window,
@@ -97,84 +132,76 @@ export function RowCharts({
 }) {
   const t = useTranslations();
   const lang = useLocale();
-  const per = t(`progressPage.per.${window}`);
-  const named = t("progressPage.breakdown.per", { where, per });
-  const plot = (build: Parameters<typeof trendPlot>[3]) =>
-    trendPlot(window, series, named, build, t, lang);
+  const named = t("progressPage.breakdown.per", {
+    where,
+    per: t(`progressPage.per.${window}`),
+  });
+  const names = {
+    solid: t("progressPage.names.solid"),
+    right: t("progressPage.names.right"),
+    speed: t("progressPage.speed.name"),
+    slow: t("progressPage.names.tooSlow"),
+  };
+  const last = series.points.at(-1);
+  const newest = last ? pointText(t, last) : null;
+  // A point without play has no bar to label.
+  const shown = {
+    solid: true,
+    right: last?.right != null,
+    speed: last?.speedMs != null,
+    slow: last?.tooSlow != null,
+  };
 
   return (
     <View style={styles.charts}>
-      {solid && (
-        <MiniChart
-          name={t("progressPage.solid.name")}
-          plot={plot(solidPlot)}
-          caption={t("progressPage.breakdown.solidCaption", { where, per })}
-          meaning={t("progressPage.solid.meaning")}
-        />
+      {CHARTS.filter(({ kind }) => solid || kind !== "solid").map(
+        ({ kind, build }) => (
+          <MiniChart
+            key={kind}
+            name={names[kind]}
+            kind={kind}
+            plot={trendPlot(window, series, named, build, t, lang)}
+            newest={newest && shown[kind] ? newest[kind] : null}
+            series={series}
+          />
+        ),
       )}
-      <MiniChart
-        name={t("progressPage.right.name")}
-        plot={plot(rightPlot)}
-        caption={`${t("progressPage.breakdown.rightCaption", { where, per })} ${t(`progressPage.right.gaps.${window}`)}`}
-        meaning={t("progressPage.right.meaning", {
-          typingRace: t("modes.typing-race"),
-        })}
-      />
-      <MiniChart
-        name={t("progressPage.speed.name")}
-        plot={plot(speedPlot)}
-        speed
-        caption={t("progressPage.breakdown.speedCaption", { where, per })}
-        meaning={t("progressPage.speed.meaning")}
-      />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  charts: {
-    gap: 18,
-    paddingTop: 16,
-    paddingHorizontal: TABLE_PAD,
-    paddingBottom: 18,
-    backgroundColor: CHARTS_PALE,
-    borderTopWidth: 3,
-    borderColor: colors.track,
-  },
-  mini: { gap: 6 },
-  miniHead: {
+  charts: { flexDirection: "row", flexWrap: "wrap", gap: 14 },
+  // Two to a line where each has 110 points; a lone last one takes the line.
+  mini: { flexBasis: "40%", flexGrow: 1, minWidth: 110, gap: GAP },
+  head: {
     flexDirection: "row",
     flexWrap: "wrap",
-    alignItems: "baseline",
-    columnGap: 8,
+    alignContent: "flex-start",
+    justifyContent: "space-between",
+    columnGap: 6,
     rowGap: 2,
+    height: HEAD_H,
   },
-  miniName: {
+  name: {
     fontFamily: fonts.pixelBold,
-    fontSize: 12,
+    fontSize: 11,
+    lineHeight: 14,
     letterSpacing: 2,
     color: colors.ink,
   },
   ends: {
-    marginLeft: "auto",
-    fontFamily: fonts.pixel,
-    fontSize: 12,
-    letterSpacing: 1,
-    color: colors.softInk,
-  },
-  firstWeek: {
+    flexDirection: "row",
     alignItems: "center",
-    justifyContent: "center",
-    height: 82,
-    borderWidth: 3,
-    borderStyle: "dashed",
-    borderColor: colors.line,
+    gap: 6,
+    marginLeft: "auto",
   },
-  firstWeekText: {
-    fontFamily: fonts.words,
-    fontSize: 14,
-    color: colors.softInk,
+  endText: {
+    fontFamily: fonts.pixel,
+    fontSize: 11,
+    lineHeight: 14,
+    letterSpacing: 2,
+    color: colors.muted,
   },
-  caption: { gap: 4 },
-  captionText: { fontSize: 14, lineHeight: 19 },
+  plot: { height: PLOT_H, justifyContent: "flex-end" },
 });

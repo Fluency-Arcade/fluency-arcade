@@ -20,7 +20,7 @@ export type PlotCopy = (
 ) => string;
 
 /** A drawn chart: bar heights 0 to 1 oldest first, the axis ends and its name for screen readers. */
-export type Plot = {
+type Plot = {
   heights: readonly number[];
   /** SPEED's too slow squares, 0 to 1 of the right axis; null where nothing was answered. */
   marks?: readonly (number | null)[];

@@ -1427,34 +1427,13 @@ export const en = {
         "Seen means answered at least once; it doesn't follow the window.",
     },
     solid: {
-      name: "SOLID ITEMS",
-      caption: "Solid items, {per}.",
-      meaning:
-        "An item is SOLID when every way you have answered it should stay with you for 3 weeks or more. Higher is better.",
       aria: "Solid items, {per}, from {first} to {last}",
     },
     right: {
-      name: "RIGHT ANSWERS",
-      caption: "Share of your answers that were right, {per}.",
-      /** After the caption, in each window. */
-      gaps: {
-        "4w": "A day without play has no bar.",
-        "3m": "A week without play has no bar.",
-        all: "A month without play has no bar.",
-      },
-      /** {typingRace} is the typing game's name, `modes.typing-race`. */
-      meaning:
-        "Every game counts except {typingRace}; wrong or too slow is a miss. Higher is better.",
       aria: "Share of right answers, {per}, from {first} to {last}",
     },
     speed: {
       name: "SPEED",
-      timeKey: "AVERAGE TIME, SECONDS (LEFT)",
-      slowKey: "TOO SLOW, % OF ANSWERS (RIGHT)",
-      caption:
-        "Average time of your right answers (bars) and share of answers too slow (squares), {per}.",
-      meaning:
-        "Too slow: time ran out before you answered. Lower is better for both.",
       aria: "Average answer time, {per}, from {first} to {last}; too slow from {firstSlow} to {lastSlow}",
     },
     slow: {
@@ -1462,16 +1441,7 @@ export const en = {
     },
     coverage: {
       name: "PACK COVERAGE",
-      solidKey: "SOLID",
-      seenKey: "SEEN, NOT SOLID YET",
-      unseenKey: "NOT SEEN YET",
-      /** {seen} and {solid} are percents of the tier's {size} items. */
-      stat: "SEEN {seen}% · SOLID {solid}% · {size, number} ITEMS",
       aria: "{tier}: {seen, number} of {size, number} items seen, {solid, number} solid",
-      caption: "How much of this pack you have met, by difficulty.",
-      /** {typingRace} is `modes.typing-race`. */
-      meaning:
-        "Seen: answered at least once outside {typingRace}. Solid: SOLID now. It doesn't follow the window.",
     },
     /** The breakdown table under the charts (#605, board Pg53DTable). */
     breakdown: {
@@ -1508,28 +1478,8 @@ export const en = {
       topicSolidAria: "{solid} of {words} {name} words solid, {share}%",
       /** {per} is `per`'s, after `inGame` and the like. */
       per: "{where}, {per}",
-      /** The mobile app's table (#1055, round 53 option D's phone board): {window} is `windowText`'s; {per} is `per`'s. */
-      caption:
-        "Solid items now, with the change this week; right answers (and their change this week) and speed over {window}. Each small chart is solid items, {per}.",
-      /** The table's caption under GRAMMAR (#1054): a grammar row's SOLID is its label and its small chart its share right. */
-      grammarCaption:
-        "Each grammar point's label now, with the one it had a week ago when different; right answers (and their change this week) and speed over {window}. Each small chart is the share of right answers, {per}.",
-      windowText: {
-        "4w": "the last 4 weeks",
-        "3m": "the last 3 months",
-        all: "all time",
-      },
-      /** A row's share too slow over the window, under SPEED. */
-      slow: "{n}% SLOW",
       /** A row's SOLID, read out in the app's row label. */
       solidAria: "{n, plural, one {# item solid} other {# items solid}}",
-      /** An opened row's chart's first and last values. */
-      ends: "{first} → {last}",
-      /** {where} is `inGame`'s and the like; {per} is `per`'s. */
-      solidCaption: "Solid items {where}, {per}.",
-      rightCaption: "Share of answers right {where}, {per}.",
-      speedCaption:
-        "Average time of right answers (bars) and share too slow (squares) {where}, {per}.",
       foot: {
         /** {typingRace} is `modes.typing-race`. */
         game: "{typingRace} isn't counted: typing a word you can see isn't remembering it. Daily and practice rounds count under their game, and an item counts in every game it was played in.",
@@ -1544,7 +1494,6 @@ export const en = {
           "A grammar row is one grammar point, from its gap sentences in every game: its label as the Wordbook gives it, with last week's when it changed, and its small chart is its share right.",
       },
     },
-    firstWeekChart: "This chart starts once you have played for a week.",
     loading: "Loading your progress",
     /** The page's charts or BREAKDOWN didn't read (offline, say), over the Wordbook's TRY AGAIN. */
     loadFailed: "Your progress didn't load.",

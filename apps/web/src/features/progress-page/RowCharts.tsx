@@ -6,6 +6,7 @@ import {
   speedPlot,
   trendPlot,
 } from "@fluency-arcade/core/features/progress-page/chartPlots";
+import { pointText } from "@fluency-arcade/core/features/progress-page/figureText";
 import type {
   ProgressSeries,
   ProgressWindow,
@@ -13,7 +14,6 @@ import type {
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { Bars } from "./Bars";
-import { pointText } from "./figureText";
 import { WeekSquares } from "./WeekSquares";
 
 import b from "./breakdown.module.css";

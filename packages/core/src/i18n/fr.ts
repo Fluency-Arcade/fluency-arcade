@@ -1233,32 +1233,13 @@ export const fr = {
         "Vu veut dire répondu au moins une fois ; cela ne suit pas la période.",
     },
     solid: {
-      name: "ÉLÉMENTS SOLIDES",
-      caption: "Éléments solides, {per}.",
-      meaning:
-        "Un élément est SOLIDE quand chaque façon dont tu y as répondu devrait te rester pendant 3 semaines ou plus. Plus haut, c'est mieux.",
       aria: "Éléments solides, {per}, de {first} à {last}",
     },
     right: {
-      name: "BONNES RÉPONSES",
-      caption: "Part de tes réponses qui étaient justes, {per}.",
-      gaps: {
-        "4w": "Un jour sans jeu n'a pas de barre.",
-        "3m": "Une semaine sans jeu n'a pas de barre.",
-        all: "Un mois sans jeu n'a pas de barre.",
-      },
-      meaning:
-        "Tous les jeux comptent sauf {typingRace} ; une mauvaise réponse ou trop lente est un raté. Plus haut, c'est mieux.",
       aria: "Part de bonnes réponses, {per}, de {first} à {last}",
     },
     speed: {
       name: "VITESSE",
-      timeKey: "TEMPS MOYEN, SECONDES (GAUCHE)",
-      slowKey: "TROP LENT, % DES RÉPONSES (DROITE)",
-      caption:
-        "Temps moyen de tes bonnes réponses (barres) et part de réponses trop lentes (carrés), {per}.",
-      meaning:
-        "Trop lent : le temps s'est écoulé avant que tu répondes. Plus bas, c'est mieux pour les deux.",
       aria: "Temps de réponse moyen, {per}, de {first} à {last} ; trop lent de {firstSlow} à {lastSlow}",
     },
     slow: {
@@ -1266,14 +1247,7 @@ export const fr = {
     },
     coverage: {
       name: "COUVERTURE DU PACK",
-      solidKey: "SOLIDES",
-      seenKey: "VUS, PAS ENCORE SOLIDES",
-      unseenKey: "PAS ENCORE VUS",
-      stat: "VUS {seen} % · SOLIDES {solid} % · {size, number} ÉLÉMENTS",
       aria: "{tier} : {seen, number} éléments vus sur {size, number}, {solid, number} solides",
-      caption: "Quelle part de ce pack tu as rencontrée, par difficulté.",
-      meaning:
-        "Vu : répondu au moins une fois en dehors de {typingRace}. Solide : SOLIDE maintenant. Cela ne suit pas la période.",
     },
     breakdown: {
       name: "DÉTAIL",
@@ -1300,24 +1274,8 @@ export const fr = {
       topicSolid: "{solid}/{words}",
       topicSolidAria: "{solid} mots {name} solides sur {words}, {share} %",
       per: "{where}, {per}",
-      /** {window} est celui de `windowText` ; {per} celui de `per`. */
-      caption:
-        "Éléments solides maintenant, avec le changement de cette semaine ; bonnes réponses (et leur changement de cette semaine) et vitesse sur {window}. Chaque petit graphique montre les éléments solides, {per}.",
-      grammarCaption:
-        "L'étiquette de chaque point de grammaire maintenant, avec celle d'il y a une semaine si elle diffère ; bonnes réponses (et leur changement de cette semaine) et vitesse sur {window}. Chaque petit graphique montre la part de bonnes réponses, {per}.",
-      windowText: {
-        "4w": "les 4 dernières semaines",
-        "3m": "les 3 derniers mois",
-        all: "toute la période",
-      },
-      slow: "{n} % LENT",
       solidAria:
         "{n, plural, one {# élément solide} other {# éléments solides}}",
-      ends: "{first} → {last}",
-      solidCaption: "Éléments solides {where}, {per}.",
-      rightCaption: "Part de bonnes réponses {where}, {per}.",
-      speedCaption:
-        "Temps moyen des bonnes réponses (barres) et part de réponses trop lentes (carrés) {where}, {per}.",
       foot: {
         game: "{typingRace} n'est pas compté : écrire un mot qu'on voit, ce n'est pas s'en souvenir. Les manches du quotidien et d'entraînement comptent sous leur jeu, et un élément compte dans tous les jeux où il a été joué.",
         difficulty:
@@ -1330,8 +1288,6 @@ export const fr = {
           "Une ligne de grammaire est un point de grammaire, tiré de ses phrases à trous dans tous les jeux : son libellé comme le donne le carnet, avec celui de la semaine dernière s'il a changé, et son petit graphique est sa part de bonnes réponses.",
       },
     },
-    firstWeekChart:
-      "Ce graphique démarre quand tu as joué pendant une semaine.",
     loading: "Chargement de tes progrès",
     loadFailed: "Tes progrès n'ont pas chargé.",
   },

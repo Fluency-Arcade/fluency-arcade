@@ -15,7 +15,8 @@ import { wordbookStyles } from "@/features/wordbook/wordbookStyles";
 import { goBack } from "@/lib/goBack";
 
 import { BreakdownTable } from "./BreakdownTable";
-import { ProgressView } from "./ProgressView";
+import { progressStyles as p } from "./progressStyles";
+import { ProgressHead, ProgressView } from "./ProgressView";
 
 /**
  * The window's charts: its own skeleton until they are read (a new window
@@ -25,16 +26,30 @@ import { ProgressView } from "./ProgressView";
 function Charts({
   packId,
   window,
+  by,
 }: {
   packId: string;
   window: ProgressWindow;
+  by: Breakdown;
 }) {
   const t = useTranslations();
   const { data, isError, refetch } = useQuery(progressQuery(packId, window));
-  const language = getPackShell(packId).meta.target.name;
+  const head = (
+    <ProgressHead
+      pack={getPackShell(packId)}
+      window={window}
+      by={by}
+      series={data?.series ?? null}
+    />
+  );
 
   if (data) {
-    return <ProgressView language={language} window={window} progress={data} />;
+    return (
+      <>
+        {head}
+        <ProgressView window={window} progress={data} />
+      </>
+    );
   }
 
   return isError ? (
@@ -46,10 +61,11 @@ function Charts({
     </Panel>
   ) : (
     <>
+      {head}
       <Text
         accessibilityRole="text"
         accessibilityLiveRegion="polite"
-        style={styles.status}
+        style={p.status}
       >
         {t("progressPage.loading")}
       </Text>
@@ -57,17 +73,18 @@ function Charts({
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
         pointerEvents="none"
+        style={styles.parts}
       >
-        <ProgressView language={language} window={window} progress={null} />
+        <ProgressView window={window} progress={null} />
       </View>
     </>
   );
 }
 
 /**
- * The Progress page (#606, round 53 option D's phone boards): BACK to the
- * Wordbook and the title strip over the window's charts and BREAKDOWN
- * (#1055), in one scroll; each reads on its own, so a new breakdown keeps
+ * The Progress page (#606, round 73 option B's phone boards, #1093): BACK
+ * to the Wordbook and the title strip over the window's figures and
+ * BREAKDOWN (#1055), in one scroll; each reads on its own, so a new breakdown keeps
  * the charts.
  */
 export function ProgressPage({
@@ -99,7 +116,7 @@ export function ProgressPage({
             {t("progressPage.title")}
           </Text>
           <View style={styles.parts}>
-            <Charts packId={packId} window={window} />
+            <Charts packId={packId} window={window} by={by} />
             <BreakdownTable packId={packId} window={window} by={by} />
           </View>
         </View>
@@ -109,8 +126,6 @@ export function ProgressPage({
 }
 
 const styles = StyleSheet.create({
-  // With the charts' own 8 under them, the gap between their cards.
-  parts: { gap: 20 },
-  // Read out, not shown: the blocks are what a sighted player sees.
-  status: { position: "absolute", width: 1, height: 1, opacity: 0 },
+  // The gap between the cards (round 73's 24px).
+  parts: { gap: 24 },
 });
