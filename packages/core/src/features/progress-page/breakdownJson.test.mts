@@ -103,13 +103,47 @@ describe("breakdownFromJson", () => {
     assert.deepEqual(grammar?.[0]?.label, { now: "solid", was: "learning" });
   });
 
-  it("doesn't read rows that aren't the asked breakdown's, in its order", () => {
-    assert.equal(breakdownFromJson([unplayed, played], KEYS), null);
-    assert.equal(breakdownFromJson([played], KEYS), null);
-    assert.equal(
-      breakdownFromJson([played, { ...unplayed, by: "difficulty" }], KEYS),
-      null,
+  it("reads the rows in the app's order, whatever the server's", () => {
+    const rows = breakdownFromJson([unplayed, played], KEYS);
+
+    assert.deepEqual(
+      rows?.map((r) => [r.key, r.series === null]),
+      [
+        ["word-strike", false],
+        ["gap-guard", true],
+      ],
     );
+  });
+
+  it("leaves out rows the app doesn't know, so a server with a new row still reads", () => {
+    const rows = breakdownFromJson(
+      [
+        played,
+        { ...unplayed, key: "ticket-office" },
+        { ...unplayed, by: "difficulty", key: "easy" },
+        "a row from later",
+        unplayed,
+      ],
+      KEYS,
+    );
+
+    assert.deepEqual(
+      rows?.map((r) => r.key),
+      ["word-strike", "gap-guard"],
+    );
+  });
+
+  it("reads a row the server no longer sends as never played", () => {
+    const rows = breakdownFromJson([played], KEYS);
+
+    assert.deepEqual(rows?.[1], {
+      by: "game",
+      key: "gap-guard",
+      series: null,
+      week: null,
+      words: null,
+      label: null,
+    });
   });
 
   it("doesn't read a broken answer", () => {
