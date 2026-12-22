@@ -8,6 +8,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { installedAppGames } from "@fluency-arcade/core/features/wordbook/installedAppGames";
 import type { WordbookDetail } from "@fluency-arcade/core/features/wordbook/wordbook";
 import { wordStatsFromJson } from "@fluency-arcade/core/features/wordbook/wordbookJson";
 
@@ -69,7 +70,12 @@ describe("wordStatsGet", () => {
 
     assert.equal(res.status, 200);
     // Days go over the wire as ISO strings.
-    assert.deepEqual(await res.json(), JSON.parse(JSON.stringify(DETAIL)));
+    assert.deepEqual(
+      await res.json(),
+      JSON.parse(
+        JSON.stringify({ ...DETAIL, games: installedAppGames(DETAIL.answers) }),
+      ),
+    );
     // The session is read once: the handler passes the account on.
     assert.deepEqual(asked, [["u1", "es-en", "gato.cat"]]);
     assert.equal(sessionReads, 1);
@@ -83,6 +89,50 @@ describe("wordStatsGet", () => {
     const res = await GET(request, ctx("es-en", "gato.cat"));
 
     assert.deepEqual(wordStatsFromJson(await res.json()), DETAIL);
+  });
+
+  it("still sends every field the app builds already installed read, BY GAME's games with their answers", async () => {
+    const GET = wordStatsGet({
+      currentUserId: () => Promise.resolve("u1"),
+      loadWordbookItem: () => Promise.resolve(DETAIL),
+    });
+    const sent: unknown = await (
+      await GET(request, ctx("es-en", "gato.cat"))
+    ).json();
+
+    assert.ok(typeof sent === "object" && sent !== null);
+
+    // What the app's `wordStatsFromJson` required before #1049.
+    for (const key of [
+      "rightInARow",
+      "recall",
+      "right",
+      "total",
+      "firstSeenAt",
+      "games",
+      "lanes",
+    ]) {
+      assert.ok(key in sent, key);
+    }
+
+    assert.deepEqual("games" in sent && sent.games, [
+      {
+        minigame: "word-strike",
+        direction: "toBase",
+        right: 1,
+        total: 1,
+        weak: false,
+        strip: [JSON.parse(JSON.stringify(DETAIL.answers[0]))],
+      },
+      {
+        minigame: "gap-guard",
+        direction: null,
+        right: 0,
+        total: 1,
+        weak: false,
+        strip: [JSON.parse(JSON.stringify(DETAIL.answers[1]))],
+      },
+    ]);
   });
 
   it("answers 401 for a guest, without reading the round log", async () => {
