@@ -1076,9 +1076,6 @@ export const ko = {
       typical: "보통",
       gameCount: "{total}개 중 {right}개 정답",
       gameCountWeak: "{total}개 중 {right}개 정답 · 자주 걸림",
-      dotRight: "{time}에 정답",
-      dotDetail: "{day}, {way}: {answer}",
-      keyRight: "정답, 높을수록 느림",
     },
     toLanguage: "{language}로",
     outcomes: {

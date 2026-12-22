@@ -1,4 +1,3 @@
-import { labelItems } from "@fluency-arcade/core/features/wordbook/wordbookLabels";
 import { cacheLife, cacheTag } from "next/cache";
 
 import { currentUserId } from "../../../../server/auth";
@@ -30,23 +29,9 @@ export async function loadWordStats(packId: string, itemId: string) {
 
   const read = await readWordbookItem(userId, packId, itemId);
   const last = read?.rounds.at(0);
+  const label = read?.detail.label;
 
-  if (!read || !last) {
-    return "unknown" as const;
-  }
-
-  const at = new Date();
-  const answers = read.rounds.map((r) => ({
-    itemId,
-    promptKind: r.kind,
-    outcome: r.outcome,
-    at: r.at,
-    rating: r.rating,
-  }));
-
-  const label = labelItems(answers, at).at(0)?.label;
-
-  if (!label) {
+  if (!read || !last || !label) {
     return "unknown" as const;
   }
 
@@ -56,7 +41,7 @@ export async function loadWordStats(packId: string, itemId: string) {
     total: read.detail.total,
     label,
     lastAt: last.at,
-    at,
+    at: read.detail.lanes.at,
   };
 }
 

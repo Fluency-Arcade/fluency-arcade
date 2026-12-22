@@ -11,6 +11,7 @@ import { useLocale, useTranslations } from "use-intl";
 import { colors, fonts } from "@/theme/theme";
 
 import { ByGame } from "./ByGame";
+import { CardFoot } from "./CardFoot";
 import { CardLead } from "./CardLead";
 import { wordStatsQuery } from "./wordbookQueries";
 
@@ -19,7 +20,8 @@ import { wordStatsQuery } from "./wordbookQueries";
  * row's lavender frame with its label, the chance it is answered right today
  * and when it comes back, four facts, then BY GAME. The round log's part comes
  * from the word stats route; the card opens once it arrives or fails, so it
- * opens at its final height and never grows.
+ * opens at its final height and never grows. Its footer holds the charts'
+ * key and MORE ›, which opens the word's stats page (#1049).
  */
 export function WordbookDetails({
   pack,
@@ -86,9 +88,14 @@ export function WordbookDetails({
             </View>
           ))}
         </View>
-        {ready && ready.games.length > 0 && (
-          <ByGame pack={pack} games={ready.games} />
+        {ready && ready.lanes.games.length > 0 && (
+          <ByGame pack={pack} lanes={ready.lanes} />
         )}
+        <CardFoot
+          pack={pack}
+          itemId={entry.itemId}
+          chartKey={Boolean(ready && ready.lanes.games.length > 0)}
+        />
       </View>
     </View>
   );

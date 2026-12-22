@@ -1,6 +1,5 @@
+import { lookOf } from "@fluency-arcade/core/features/wordbook/gameLooks";
 import type { CSSProperties } from "react";
-
-import { lookOf } from "./gameLooks";
 
 import s from "./wordStatsPage.module.css";
 

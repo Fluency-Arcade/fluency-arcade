@@ -1282,11 +1282,6 @@ export const en = {
       /** A BY GAME row's count, and the count of the row that trips the player up. */
       gameCount: "{right} of {total} right",
       gameCountWeak: "{right} of {total} right · trips you up",
-      /** A right answer's dot, named by its time ("1.7s"). */
-      dotRight: "right in {time}",
-      /** A dot's details, shown on a long press in the mobile app and read as its name: "21 NOV, Word Strike to Korean: right in 1.7s". */
-      dotDetail: "{day}, {way}: {answer}",
-      keyRight: "right, higher is slower",
     },
     /** A direction, by the language answered in. */
     toLanguage: "to {language}",

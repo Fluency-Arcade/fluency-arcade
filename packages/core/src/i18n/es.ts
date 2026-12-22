@@ -1060,9 +1060,6 @@ export const es = {
       typical: "HABITUAL",
       gameCount: "{right} de {total} bien",
       gameCountWeak: "{right} de {total} bien · se te resiste",
-      dotRight: "bien en {time}",
-      dotDetail: "{day}, {way}: {answer}",
-      keyRight: "bien, más alto es más lento",
     },
     toLanguage: "a {language}",
     outcomes: {

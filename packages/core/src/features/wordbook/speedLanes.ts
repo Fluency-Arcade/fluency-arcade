@@ -5,9 +5,9 @@
  * same charts.
  */
 import { WORDBOOK } from "../../config/game.ts";
-import { answerHeight, typicalMs } from "./gameRows.ts";
+import { answerHeight, typicalMs } from "./answerTimes.ts";
 import { type WhereLine, whereLines } from "./whereLines.ts";
-import type { LoggedRound } from "./wordHistory.ts";
+import type { StatsAnswer } from "./wordHistory.ts";
 
 /** The page's time ranges: 7 DAYS, 30 DAYS (the default) and ALL TIME. */
 export const SPEED_RANGES = ["7d", "30d", "all"] as const;
@@ -110,13 +110,13 @@ export const gameKey = (line: Pick<WhereLine, "minigame" | "direction">) =>
  * row, empty). The weak spot is `whereLines`' over the range's answers.
  */
 export function wordSpeed(
-  roundsNewestFirst: readonly LoggedRound[],
+  roundsNewestFirst: readonly StatsAnswer[],
   range: SpeedRange,
   now: Date,
 ): { slots: SpeedSlots; games: SpeedGame[] } {
   const first = roundsNewestFirst.at(-1)?.at ?? now;
   const slots = speedSlots(range, first, now);
-  const slotOf = (r: LoggedRound) =>
+  const slotOf = (r: StatsAnswer) =>
     slots.count -
     1 -
     Math.floor((now.getTime() - r.at.getTime()) / slots.slotMs);
@@ -128,7 +128,7 @@ export function wordSpeed(
     const key = gameKey(line);
     const rounds = inRange.filter((r) => gameKey(r) === key);
     // React Native's Hermes has no `Map.groupBy`: a loop instead.
-    const bySlot = new Map<number, LoggedRound[]>();
+    const bySlot = new Map<number, StatsAnswer[]>();
 
     for (const r of rounds) {
       const slot = bySlot.get(slotOf(r));
@@ -174,7 +174,7 @@ export type WordLanes = {
 
 /** The word's ALL TIME speed lanes (`wordSpeed`) for its opened Wordbook row. */
 export function wordLanes(
-  roundsNewestFirst: readonly LoggedRound[],
+  roundsNewestFirst: readonly StatsAnswer[],
   now: Date,
 ): WordLanes {
   const { slots, games } = wordSpeed(roundsNewestFirst, "all", now);

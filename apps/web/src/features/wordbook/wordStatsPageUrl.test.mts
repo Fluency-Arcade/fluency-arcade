@@ -11,10 +11,8 @@ import {
   chipHref,
   listBack,
   listOf,
-  readChosen,
   readItemId,
   readList,
-  readRange,
   wordStatsHref,
   wordStatsPath,
 } from "./wordStatsPageUrl.ts";
@@ -40,32 +38,6 @@ describe("wordStatsHref", () => {
       ),
       "/wordbook/words/w-12?range=7d&games=wordbies%2Cword-strike.toTarget",
     );
-  });
-});
-
-describe("readRange", () => {
-  it("reads 7 DAYS and ALL TIME, and 30 DAYS when missing or unknown", () => {
-    assert.deepEqual(
-      [{ range: "7d" }, { range: "all" }, {}, { range: "1y" }].map(readRange),
-      ["7d", "all", "30d", "30d"],
-    );
-  });
-});
-
-describe("readChosen", () => {
-  it("chooses every game when the URL names none", () => {
-    assert.deepEqual(readChosen({}, KEYS), KEYS);
-  });
-
-  it("keeps the games named, in the page's order, and drops unknown ones", () => {
-    assert.deepEqual(
-      readChosen({ games: "word-strike.toTarget,nope,wordbies" }, KEYS),
-      ["wordbies", "word-strike.toTarget"],
-    );
-  });
-
-  it("chooses every game when none named is known", () => {
-    assert.deepEqual(readChosen({ games: "nope" }, KEYS), KEYS);
   });
 });
 

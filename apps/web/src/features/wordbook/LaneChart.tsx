@@ -1,6 +1,6 @@
 "use client";
 
-import { answerHeight } from "@fluency-arcade/core/features/wordbook/gameRows";
+import { answerHeight } from "@fluency-arcade/core/features/wordbook/answerTimes";
 import { secondsText } from "@fluency-arcade/core/features/wordbook/rowText";
 import {
   laneOf,

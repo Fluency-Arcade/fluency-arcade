@@ -20,7 +20,7 @@ import {
 import type { Topic } from "@fluency-arcade/core/packs/topics";
 import { queryOptions } from "@tanstack/react-query";
 
-import { api } from "@/features/account/api";
+import { api, ApiError } from "@/features/account/api";
 
 /**
  * The signed-in account's Wordbook in one pack: every item grouped by label,
@@ -46,9 +46,15 @@ export const wordbookQuery = (packId: string) =>
     },
   });
 
-/** An opened row's stats, from the web's own word stats route. */
+/**
+ * An opened row's stats and its word stats page's answers, from the web's own
+ * word stats route. A guest (401) or an item the account never answered (404)
+ * won't change, so only a dropped connection or a server error is tried again.
+ */
 export const wordStatsQuery = (packId: string, itemId: string) =>
   queryOptions({
+    retry: (failures, error) =>
+      failures < 3 && !(error instanceof ApiError && error.status < 500),
     queryKey: ["word-stats", packId, itemId],
     queryFn: async (): Promise<WordbookDetail> => {
       const response = await api(

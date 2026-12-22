@@ -5,6 +5,7 @@ import {
   type SpeedRange,
   wordSpeed,
 } from "@fluency-arcade/core/features/wordbook/speedLanes";
+import { readChosen } from "@fluency-arcade/core/features/wordbook/speedParams";
 import { gameWayText } from "@fluency-arcade/core/features/wordbook/wayText";
 import type { Item, PackShell } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
@@ -12,7 +13,6 @@ import { useTranslations } from "next-intl";
 import { LaneChart, type LaneSeries } from "./LaneChart";
 import { PlayerDay, type ServerDay } from "./PlayerDay";
 import type { WordStatsData } from "./server/data/wordStatsPage";
-import { readChosen } from "./wordStatsPageUrl";
 import { StatsKey, WordStatsFrame, WordStatsHead } from "./WordStatsParts";
 import { CompareChips, RangeSwitch } from "./WordStatsSwitches";
 

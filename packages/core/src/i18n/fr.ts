@@ -1100,9 +1100,6 @@ export const fr = {
       typical: "TYPIQUE",
       gameCount: "{right} justes sur {total}",
       gameCountWeak: "{right} justes sur {total} · te fait trébucher",
-      dotRight: "juste en {time}",
-      dotDetail: "{day}, {way} : {answer}",
-      keyRight: "juste, plus haut = plus lent",
     },
     toLanguage: "en {language}",
     outcomes: {

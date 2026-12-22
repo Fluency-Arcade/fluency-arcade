@@ -1,7 +1,8 @@
+import type { SpeedRange } from "@fluency-arcade/core/features/wordbook/speedLanes";
 import {
-  SPEED_RANGES,
-  type SpeedRange,
-} from "@fluency-arcade/core/features/wordbook/speedLanes";
+  chipGames,
+  gamesParam,
+} from "@fluency-arcade/core/features/wordbook/speedParams";
 
 import { readWordbookUrl, wordbookHref } from "./wordbookUrl.ts";
 
@@ -55,29 +56,16 @@ export function wordStatsHref(
   keys: readonly string[],
   list: string,
 ) {
+  const games = gamesParam(chosen, keys);
+
   return withList(
     `/wordbook/words/${encodeURIComponent(itemId)}`,
     [
       ...(range === "30d" ? [] : [["range", range]]),
-      ...(chosen.length === keys.length ? [] : [["games", chosen.join(",")]]),
+      ...(games === undefined ? [] : [["games", games]]),
     ],
     list,
   );
-}
-
-/** The time range a word stats page URL names (`?range=7d`); 30 DAYS when missing or unknown. */
-export function readRange(params: Params): SpeedRange {
-  const v = first(params.range);
-
-  return SPEED_RANGES.find((r) => r === v) ?? "30d";
-}
-
-/** The games a word stats page URL chooses (`?games=a,b`), in the page's order; every game when it names none it knows. */
-export function readChosen(params: Params, keys: readonly string[]) {
-  const named = new Set(first(params.games)?.split(","));
-  const chosen = keys.filter((k) => named.has(k));
-
-  return chosen.length > 0 ? chosen : [...keys];
 }
 
 /** Where a compare chip leads: its game turned off or on. Null for the last game on, which stays on. */
@@ -89,13 +77,9 @@ export function chipHref(
   key: string,
   list: string,
 ) {
-  const next = chosen.includes(key)
-    ? chosen.filter((k) => k !== key)
-    : keys.filter((k) => k === key || chosen.includes(k));
+  const next = chipGames(chosen, keys, key);
 
-  return next.length > 0
-    ? wordStatsHref(itemId, range, next, keys, list)
-    : null;
+  return next && wordStatsHref(itemId, range, next, keys, list);
 }
 
 /** The item id in a word stats page's route, which Next.js hands over percent-encoded; null for a broken encoding, which is not found. */

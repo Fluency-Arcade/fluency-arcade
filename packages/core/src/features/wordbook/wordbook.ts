@@ -1,12 +1,12 @@
 import type { PromptKind } from "../../game/types.ts";
 import type { DueItem } from "./dueToday.ts";
-import type { GameRow } from "./gameRows.ts";
 import type { Label } from "./itemLabel.ts";
 import type { ProgressWeek } from "./progressWeeks.ts";
 import type { WordLanes } from "./speedLanes.ts";
 import type { TroubleWord } from "./troubleWords.ts";
 import type { WeakTopic } from "./weakestTopic.ts";
 import type { LabelledItem } from "./wordbookLabels.ts";
+import type { StatsAnswer } from "./wordHistory.ts";
 
 /** One item's totals for one prompt kind, and its run there. */
 export type WordbookKind = {
@@ -43,8 +43,10 @@ export type WordbookDetail = {
   right: number;
   total: number;
   firstSeenAt: Date;
-  /** The mobile app's BY GAME (#1049 moves it to `lanes`): one row per game and direction, most answers first. */
-  games: GameRow[];
+  /** The item's label now; null for an item only typed in Typing race, which the Wordbook leaves out. */
+  label: Label | null;
+  /** The round log's answers the details are worked out from, newest first (up to `WORDBOOK.roundsRead`), which the mobile app's word stats page cuts to its range (`wordSpeed`). */
+  answers: StatsAnswer[];
   /** BY GAME: one row per game and direction, most answers first, with its speed lanes over ALL TIME. */
   lanes: WordLanes;
 };

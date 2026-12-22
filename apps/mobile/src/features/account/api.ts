@@ -1,5 +1,15 @@
 import { API_URL, authClient } from "./authClient";
 
+/** A refusal from one of the server's API routes, with its status. */
+export class ApiError extends Error {
+  readonly status: number;
+
+  constructor(path: string, status: number) {
+    super(`${path}: ${String(status)}`);
+    this.status = status;
+  }
+}
+
 /**
  * A call to one of the server's API routes as the signed-in account: the
  * session's cookie comes from the secure store, as Better Auth's Expo
@@ -17,7 +27,7 @@ export async function api(
   });
 
   if (!response.ok) {
-    throw new Error(`${path}: ${response.status}`);
+    throw new ApiError(path, response.status);
   }
 
   return response;

@@ -75,7 +75,7 @@ export function WordStatsHead({
         <span className={s.meaning} title={meaning}>
           <LangSpan t={langText(pack.meta.base, meaning)} />
         </span>
-        <LabelTag label={stats.label.label} />
+        <LabelTag label={stats.label} />
       </div>
       <p className={s.score}>
         <span className={s.scorePart}>
