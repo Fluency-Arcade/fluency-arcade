@@ -7,8 +7,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { langText } from "../../game/types.ts";
 import { getPackShell } from "../../packs/index.ts";
-import { rowName } from "./rowName.ts";
+import { grammarRowName, rowName } from "./rowName.ts";
 
 /** A translator that shows the key, capitalised so a test reads the case, and its values. */
 const t = (key: string, values?: Record<string, string>) => {
@@ -66,5 +67,23 @@ describe("rowName", () => {
       spoken: "topics.names.food",
       where: "ProgressPage.breakdown.inTopic(name=topics.names.food)",
     });
+  });
+});
+
+describe("grammarRowName", () => {
+  const point = { target: "은/는", base: "topic particle" };
+
+  it("shows the form and the meaning in capitals, each in its own language", () => {
+    const { form, meaning } = grammarRowName(point, ko, t);
+
+    assert.deepEqual(form, langText(ko.meta.target, "은/는"));
+    assert.deepEqual(meaning, langText(ko.meta.base, "TOPIC PARTICLE"));
+  });
+
+  it("says the meaning first, capitalised, and names the form in captions", () => {
+    const { spoken, where } = grammarRowName(point, ko, t);
+
+    assert.equal(spoken, "Topic particle 은/는");
+    assert.equal(where, "ProgressPage.breakdown.forGrammar(name=은/는)");
   });
 });

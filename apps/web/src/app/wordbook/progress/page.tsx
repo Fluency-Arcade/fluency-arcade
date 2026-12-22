@@ -3,6 +3,10 @@ import {
   breakdownsOf,
 } from "@fluency-arcade/core/features/progress-page/breakdown";
 import {
+  type OfferedRows,
+  offeredRows,
+} from "@fluency-arcade/core/features/progress-page/offeredRows";
+import {
   readBy,
   readWindow,
 } from "@fluency-arcade/core/features/progress-page/progressParams";
@@ -16,11 +20,7 @@ import { InScreen } from "@/components/InScreen";
 import { AreaFallback } from "@/components/ScreenFallbacks";
 import { shownPackId } from "@/features/language/packCookie";
 import { readChosenPack } from "@/features/language/server/chosenPack";
-import {
-  BreakdownTable,
-  type OfferedRows,
-} from "@/features/progress-page/BreakdownTable";
-import { offeredRows } from "@/features/progress-page/offeredRows";
+import { BreakdownTable } from "@/features/progress-page/BreakdownTable";
 import { ProgressScreen } from "@/features/progress-page/ProgressScreen";
 import {
   BreakdownSkeleton,

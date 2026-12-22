@@ -5,11 +5,14 @@ import {
   type RowKey,
   rowKeys,
 } from "@fluency-arcade/core/features/progress-page/breakdown";
+import {
+  offeredIds,
+  type OfferedRows,
+} from "@fluency-arcade/core/features/progress-page/offeredRows";
 import type { ProgressWindow } from "@fluency-arcade/core/features/progress-page/progressSeries";
 import { rowName } from "@fluency-arcade/core/features/progress-page/rowName";
 import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
-import type { Topic } from "@fluency-arcade/core/packs/topics";
-import type { GrammarItem, PackShell } from "@fluency-arcade/core/packs/types";
+import type { PackShell } from "@fluency-arcade/core/packs/types";
 import Link from "next/link";
 
 import { getTranslationsIn } from "@/i18n/shellTranslations";
@@ -22,18 +25,6 @@ import { RowHead } from "./RowHead";
 
 import b from "./breakdown.module.css";
 import p from "./progress.module.css";
-
-/** The rows a pack offers beyond the fixed ones: TOPIC's topics and GRAMMAR's grammar points (`offeredGrammar`), each in its order. */
-export interface OfferedRows {
-  topics: readonly Topic[];
-  grammar: readonly GrammarItem[];
-}
-
-/** The offered rows as the core names them: grammar points by id. */
-const offeredIds = ({ topics, grammar }: OfferedRows) => ({
-  topics,
-  grammar: grammar.map((g) => g.id),
-});
 
 /** A row's name, in words for aria labels (`spoken`), and how its charts' captions name it ("in Word Strike"): a grammar row's by its grammar point. */
 async function rowNameOf(
@@ -48,16 +39,11 @@ async function rowNameOf(
     return rowName(k, pack, t);
   }
 
-  const { name, spoken, form } = grammarName(
+  return grammarName(
     offered.grammar.find((g) => g.id === k.key),
     pack,
+    t,
   );
-
-  return {
-    name,
-    spoken,
-    where: t("progressPage.breakdown.forGrammar", { name: form }),
-  };
 }
 
 /** The GAME / DIFFICULTY / PROMPT / TOPIC / GRAMMAR switch (TOPIC and GRAMMAR only where the pack offers them), each a link to its URL so Back and reload keep it. */

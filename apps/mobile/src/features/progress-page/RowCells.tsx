@@ -1,8 +1,5 @@
 import type { BreakdownRow } from "@fluency-arcade/core/features/progress-page/breakdown";
-import {
-  barHeights,
-  roundUp,
-} from "@fluency-arcade/core/features/progress-page/chartScale";
+import { sparkHeights } from "@fluency-arcade/core/features/progress-page/chartScale";
 import type { ReactNode } from "react";
 import {
   type StyleProp,
@@ -17,8 +14,8 @@ import { colors, fonts } from "@/theme/theme";
 
 import { progressStyles as p } from "./progressStyles";
 
-/** A cell's figures: the value, and the change or share too slow beside it. */
-export type Figures = { value: string; side: ReactNode };
+/** A cell's figures: the value (a grammar row's label after its meter, `lead`), and the change or share too slow beside it. */
+export type Figures = { lead?: ReactNode; value: string; side: ReactNode };
 
 /** The small chart's width, which RIGHT spans with the chevron under it. */
 export const SPARK_W = 84;
@@ -38,6 +35,11 @@ export function WeekChange({ n }: { n: number | null }) {
       {t("progressPage.breakdown.change", { n })}
     </Text>
   );
+}
+
+/** Text in a change's place that isn't a change: a grammar row's label a week ago (`WAS NEW`) or the dash. */
+export function FlatSide({ text }: { text: string }) {
+  return <Text style={[styles.side, p.muted]}>{text}</Text>;
 }
 
 /** SPEED's share too slow beside its time. */
@@ -62,9 +64,10 @@ export function Cell({
   return (
     <View style={[styles.cell, style]}>
       <Text style={styles.cellLabel}>{label}</Text>
-      <View style={styles.figure}>
+      <View style={[styles.figure, figures?.lead != null && styles.leadFigure]}>
         {figures ? (
           <>
+            {figures.lead}
             <Text style={styles.value}>{figures.value}</Text>
             {figures.side}
           </>
@@ -91,7 +94,7 @@ export function Cell({
   );
 }
 
-/** The row's small chart: SOLID items at each point of the window, dashed in its first week, empty when never played, a flat block while loading. */
+/** The row's small chart: SOLID items at each point of the window (a grammar row's share right, a 0% point a 1px bar), dashed in its first week, empty when never played, a flat block while loading. */
 export function Spark({ row }: { row: BreakdownRow | null }) {
   if (!row?.series) {
     return <View style={[styles.spark, row ? null : p.block]} />;
@@ -101,8 +104,7 @@ export function Spark({ row }: { row: BreakdownRow | null }) {
     return <View style={[styles.spark, styles.sparkFirstWeek]} />;
   }
 
-  const values = row.series.points.map((pt) => pt.solid);
-  const heights = barHeights(values, 0, roundUp(values, 1));
+  const heights = sparkHeights(row.by, row.series.points);
   const last = heights.length - 1;
 
   return (
@@ -111,17 +113,21 @@ export function Spark({ row }: { row: BreakdownRow | null }) {
       importantForAccessibility="no-hide-descendants"
       style={[styles.spark, styles.sparkBars]}
     >
-      {heights.map((h, i) => (
+      {heights.map((h, i) =>
         // Fixed while shown: one bar per point, oldest first.
-        <View
-          key={i}
-          style={[
-            styles.sparkBar,
-            i === last && styles.sparkNow,
-            { height: `${String(100 * h)}%` },
-          ]}
-        />
-      ))}
+        h === null ? (
+          <View key={i} style={styles.sparkGap} />
+        ) : (
+          <View
+            key={i}
+            style={[
+              styles.sparkBar,
+              i === last && styles.sparkNow,
+              { height: `${String(100 * h)}%`, minHeight: 1 },
+            ]}
+          />
+        ),
+      )}
     </View>
   );
 }
@@ -146,6 +152,7 @@ const styles = StyleSheet.create({
     columnGap: 8,
     rowGap: 1,
   },
+  leadFigure: { alignItems: "center" },
   value: {
     fontFamily: fonts.pixelBold,
     fontSize: 17,
@@ -182,5 +189,6 @@ const styles = StyleSheet.create({
     borderColor: colors.line,
   },
   sparkBar: { flex: 1, backgroundColor: colors.line },
+  sparkGap: { flex: 1 },
   sparkNow: { backgroundColor: colors.player },
 });

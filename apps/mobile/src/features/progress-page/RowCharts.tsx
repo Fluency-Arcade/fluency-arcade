@@ -80,16 +80,20 @@ function MiniChart({
  * An opened BREAKDOWN row's three charts (board Pg53DTable): SOLID ITEMS,
  * RIGHT ANSWERS and SPEED with its too slow squares, each over the page's
  * window for the row alone, captioned with what it shows and what it
- * means. `where` names the row in the captions ("in Word Strike").
+ * means. `where` names the row in the captions ("in Word Strike"). A
+ * grammar row's leave SOLID ITEMS out (`solid` false), one item being only
+ * ever 0 or 1 SOLID, as the web's do.
  */
 export function RowCharts({
   window,
   series,
   where,
+  solid,
 }: {
   window: ProgressWindow;
   series: ProgressSeries;
   where: string;
+  solid: boolean;
 }) {
   const t = useTranslations();
   const lang = useLocale();
@@ -100,12 +104,14 @@ export function RowCharts({
 
   return (
     <View style={styles.charts}>
-      <MiniChart
-        name={t("progressPage.solid.name")}
-        plot={plot(solidPlot)}
-        caption={t("progressPage.breakdown.solidCaption", { where, per })}
-        meaning={t("progressPage.solid.meaning")}
-      />
+      {solid && (
+        <MiniChart
+          name={t("progressPage.solid.name")}
+          plot={plot(solidPlot)}
+          caption={t("progressPage.breakdown.solidCaption", { where, per })}
+          meaning={t("progressPage.solid.meaning")}
+        />
+      )}
       <MiniChart
         name={t("progressPage.right.name")}
         plot={plot(rightPlot)}

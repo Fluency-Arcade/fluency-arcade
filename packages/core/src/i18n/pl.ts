@@ -1250,6 +1250,8 @@ export const pl = {
       per: "{where}, {per}",
       caption:
         "Opanowane pozycje teraz, ze zmianą w tym tygodniu; dobre odpowiedzi (i ich zmiana w tym tygodniu) oraz szybkość w {window}. Każdy mały wykres to opanowane pozycje: {per}.",
+      grammarCaption:
+        "Etykieta każdego zagadnienia gramatycznego teraz, z tą sprzed tygodnia, jeśli była inna; dobre odpowiedzi (i ich zmiana w tym tygodniu) oraz szybkość w {window}. Każdy mały wykres to odsetek dobrych odpowiedzi: {per}.",
       windowText: {
         "4w": "ostatnich 4 tygodniach",
         "3m": "ostatnich 3 miesiącach",

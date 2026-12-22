@@ -3,12 +3,16 @@ import {
   type BreakdownRow as Row,
   breakdownsOf,
 } from "@fluency-arcade/core/features/progress-page/breakdown";
+import {
+  offeredIds,
+  type OfferedRows,
+  offeredRows,
+} from "@fluency-arcade/core/features/progress-page/offeredRows";
 import { readBy } from "@fluency-arcade/core/features/progress-page/progressParams";
 import type { ProgressWindow } from "@fluency-arcade/core/features/progress-page/progressSeries";
 import { focusKindName } from "@fluency-arcade/core/features/wordbook/focusKindName";
-import { offeredTopics } from "@fluency-arcade/core/game/minigames/shared/topicWords";
 import { getPackShell, loadPack } from "@fluency-arcade/core/packs/index";
-import { type Topic, TOPICS } from "@fluency-arcade/core/packs/topics";
+import { TOPICS } from "@fluency-arcade/core/packs/topics";
 import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
 import { Suspense, use } from "react";
@@ -24,12 +28,12 @@ import { Rows, rowsStyle } from "./BreakdownRows";
 import { progressStyles as p } from "./progressStyles";
 import { Tabs } from "./Tabs";
 
-/** The switches a pack offering these topics shows: GAME, DIFFICULTY, PROMPT and TOPIC; the app has no GRAMMAR rows. */
-const appBreakdowns = (topics: readonly Topic[]) =>
-  breakdownsOf({ topics, grammar: [] });
+/** The switches a pack offering these rows shows: GAME, DIFFICULTY and PROMPT, then TOPIC and GRAMMAR where it has rows for them. */
+const shownBreakdowns = (offered: OfferedRows) =>
+  breakdownsOf(offeredIds(offered));
 
-/** The most the app's table offers, which its `by` route param names: TOPIC with every topic. */
-export const APP_BREAKDOWNS = appBreakdowns(TOPICS);
+/** What the skeleton holds room for until the pack's words are in: every topic (each pack offers them all), no grammar point. */
+const BEFORE_PACK: OfferedRows = { topics: TOPICS, grammar: [] };
 
 /**
  * The table with its switch and caption: the rows once read, their
@@ -40,14 +44,14 @@ function Table({
   packId,
   window,
   by,
-  topics,
+  offered,
   rows,
   failed,
 }: {
   packId: string;
   window: ProgressWindow;
   by: Breakdown;
-  topics: readonly Topic[];
+  offered: OfferedRows;
   rows: Row[] | null;
   /** The read failed: its RETRY. */
   failed: (() => void) | null;
@@ -55,7 +59,7 @@ function Table({
   const t = useTranslations();
   const router = useRouter();
   const pack = getPackShell(packId);
-  const shared = { packId, window, by, topics };
+  const shared = { packId, window, by, offered };
 
   return (
     <View style={styles.table}>
@@ -65,7 +69,7 @@ function Table({
         </Text>
         <Tabs
           label={t("progressPage.breakdown.switchLabel")}
-          options={appBreakdowns(topics).map((b) => ({
+          options={shownBreakdowns(offered).map((b) => ({
             value: b,
             label: t(`progressPage.breakdown.by.${b}`),
           }))}
@@ -75,10 +79,15 @@ function Table({
         />
       </View>
       <Text style={styles.caption}>
-        {t("progressPage.breakdown.caption", {
-          window: t(`progressPage.breakdown.windowText.${window}`),
-          per: t(`progressPage.per.${window}`),
-        })}
+        {t(
+          by === "grammar"
+            ? "progressPage.breakdown.grammarCaption"
+            : "progressPage.breakdown.caption",
+          {
+            window: t(`progressPage.breakdown.windowText.${window}`),
+            per: t(`progressPage.per.${window}`),
+          },
+        )}
       </Text>
       {rows ? (
         <Rows key={by} {...shared} rows={rows} />
@@ -114,7 +123,7 @@ function Table({
   );
 }
 
-/** The table once the pack's words are in: its offered topics, TOPIC's rows, and the rows read for `by`, GAME if the pack offers no topics. */
+/** The table once the pack's words are in: its offered topics and grammar points, TOPIC's and GRAMMAR's rows, and the rows read for `by`, GAME if the pack offers none for it. */
 function PackTable({
   packId,
   window,
@@ -124,10 +133,10 @@ function PackTable({
   window: ProgressWindow;
   by: Breakdown;
 }) {
-  const topics = offeredTopics(use(loadPack(packId)), "words");
-  const shown = readBy({ by }, appBreakdowns(topics));
+  const offered = offeredRows(use(loadPack(packId)));
+  const shown = readBy({ by }, shownBreakdowns(offered));
   const { data, isError, refetch } = useQuery(
-    breakdownQuery(packId, window, shown, topics),
+    breakdownQuery(packId, window, shown, offeredIds(offered)),
   );
 
   return (
@@ -135,7 +144,7 @@ function PackTable({
       packId={packId}
       window={window}
       by={shown}
-      topics={topics}
+      offered={offered}
       rows={data ?? null}
       failed={isError ? () => void refetch() : null}
     />
@@ -144,12 +153,14 @@ function PackTable({
 
 /**
  * BREAKDOWN under PACK COVERAGE (#1055, round 53 option D's phone board
- * `Pg53DTable`): the GAME / DIFFICULTY / PROMPT / TOPIC switch (#1034),
- * which sets the screen's `by` route param, a caption, a row per game,
- * difficulty, prompt kind or offered topic, and a line on what counts. A
+ * `Pg53DTable`): the GAME / DIFFICULTY / PROMPT / TOPIC / GRAMMAR switch
+ * (#1034, #1054), which sets the screen's `by` route param, a caption, a
+ * row per game, difficulty, prompt kind, offered topic or offered grammar
+ * point, and a line on what counts. A
  * new breakdown or window shows the rows' skeleton until they are read;
  * a failed read the load-failed line with RETRY. Until the pack's words
- * are in, the skeleton holds every topic's room (each pack offers them all).
+ * are in, the skeleton holds every topic's room (each pack offers them
+ * all); the Wordbook that opens the page has read the pack already.
  */
 export function BreakdownTable({
   packId,
@@ -167,7 +178,7 @@ export function BreakdownTable({
           packId={packId}
           window={window}
           by={by}
-          topics={TOPICS}
+          offered={BEFORE_PACK}
           rows={null}
           failed={null}
         />

@@ -1,10 +1,10 @@
+import { BREAKDOWNS } from "@fluency-arcade/core/features/progress-page/breakdown";
 import {
   readBy,
   readWindow,
 } from "@fluency-arcade/core/features/progress-page/progressParams";
 import { Redirect, useLocalSearchParams } from "expo-router";
 
-import { APP_BREAKDOWNS } from "@/features/progress-page/BreakdownTable";
 import { ProgressPage } from "@/features/progress-page/ProgressPage";
 import { useSettings } from "@/features/settings/SettingsProvider";
 
@@ -29,7 +29,7 @@ export default function ProgressRoute() {
     <ProgressPage
       packId={packId}
       window={readWindow(params)}
-      by={readBy(params, APP_BREAKDOWNS)}
+      by={readBy(params, BREAKDOWNS)}
     />
   );
 }

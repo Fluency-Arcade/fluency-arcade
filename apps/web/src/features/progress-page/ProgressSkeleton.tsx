@@ -1,4 +1,8 @@
 import type { Breakdown } from "@fluency-arcade/core/features/progress-page/breakdown";
+import {
+  type OfferedRows,
+  offeredRows,
+} from "@fluency-arcade/core/features/progress-page/offeredRows";
 import type { ProgressWindow } from "@fluency-arcade/core/features/progress-page/progressSeries";
 import {
   DEFAULT_INTERFACE_LANG,
@@ -10,8 +14,7 @@ import type { PackShell } from "@fluency-arcade/core/packs/types";
 import { getTranslationsIn } from "@/i18n/shellTranslations";
 
 import { shownPackId } from "../language/packCookie";
-import { BreakdownTable, type OfferedRows } from "./BreakdownTable";
-import { offeredRows } from "./offeredRows";
+import { BreakdownTable } from "./BreakdownTable";
 import { ProgressView } from "./ProgressView";
 
 import styles from "../duel/game.module.css";

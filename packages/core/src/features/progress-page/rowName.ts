@@ -1,5 +1,6 @@
+import { type LangText, langText } from "../../game/types.ts";
 import type { Topic } from "../../packs/topics.ts";
-import type { LanguagePack } from "../../packs/types.ts";
+import type { GrammarItem, LanguagePack } from "../../packs/types.ts";
 import { type FocusKey, focusKindName } from "../wordbook/focusKindName.ts";
 import type { RowKey } from "./breakdown.ts";
 
@@ -10,7 +11,7 @@ type RowCopy = (
     | `modes.${Extract<RowKey, { by: "game" }>["key"]}`
     | `difficulty.names.${Extract<RowKey, { by: "difficulty" }>["key"]}`
     | `topics.names.${Topic}`
-    | `progressPage.breakdown.${"inGame" | "inDifficulty" | "inPrompt" | "inTopic"}`,
+    | `progressPage.breakdown.${"inGame" | "inDifficulty" | "inPrompt" | "inTopic" | "forGrammar"}`,
   values?: Record<string, string>,
 ) => string;
 
@@ -71,4 +72,25 @@ export function rowName(
       };
     }
   }
+}
+
+/**
+ * How the BREAKDOWN table names a grammar row (#1032): its form in the
+ * target language and its meaning in capitals in the base language
+ * (`은/는 TOPIC PARTICLE`), in words meaning first ("Topic particle 은/는"),
+ * and its charts' captions by its form ("for 은/는").
+ */
+export function grammarRowName(
+  point: Pick<GrammarItem, "target" | "base">,
+  pack: Pick<LanguagePack, "meta">,
+  t: RowCopy,
+): { form: LangText; meaning: LangText; spoken: string; where: string } {
+  const { target, base } = pack.meta;
+
+  return {
+    form: langText(target, point.target),
+    meaning: langText(base, point.base.toUpperCase()),
+    spoken: `${point.base.charAt(0).toUpperCase()}${point.base.slice(1)} ${point.target}`,
+    where: t("progressPage.breakdown.forGrammar", { name: point.target }),
+  };
 }

@@ -1511,6 +1511,9 @@ export const en = {
       /** The mobile app's table (#1055, round 53 option D's phone board): {window} is `windowText`'s; {per} is `per`'s. */
       caption:
         "Solid items now, with the change this week; right answers (and their change this week) and speed over {window}. Each small chart is solid items, {per}.",
+      /** The table's caption under GRAMMAR (#1054): a grammar row's SOLID is its label and its small chart its share right. */
+      grammarCaption:
+        "Each grammar point's label now, with the one it had a week ago when different; right answers (and their change this week) and speed over {window}. Each small chart is the share of right answers, {per}.",
       windowText: {
         "4w": "the last 4 weeks",
         "3m": "the last 3 months",

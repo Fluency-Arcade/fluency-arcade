@@ -1303,6 +1303,8 @@ export const fr = {
       /** {window} est celui de `windowText` ; {per} celui de `per`. */
       caption:
         "Éléments solides maintenant, avec le changement de cette semaine ; bonnes réponses (et leur changement de cette semaine) et vitesse sur {window}. Chaque petit graphique montre les éléments solides, {per}.",
+      grammarCaption:
+        "L'étiquette de chaque point de grammaire maintenant, avec celle d'il y a une semaine si elle diffère ; bonnes réponses (et leur changement de cette semaine) et vitesse sur {window}. Chaque petit graphique montre la part de bonnes réponses, {per}.",
       windowText: {
         "4w": "les 4 dernières semaines",
         "3m": "les 3 derniers mois",

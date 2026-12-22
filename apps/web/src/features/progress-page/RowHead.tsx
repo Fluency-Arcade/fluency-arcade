@@ -1,9 +1,6 @@
 import type { BreakdownRow } from "@fluency-arcade/core/features/progress-page/breakdown";
 import { points } from "@fluency-arcade/core/features/progress-page/chartPlots";
-import {
-  barHeights,
-  roundUp,
-} from "@fluency-arcade/core/features/progress-page/chartScale";
+import { sparkHeights } from "@fluency-arcade/core/features/progress-page/chartScale";
 import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
 import type { ReactNode } from "react";
 
@@ -38,12 +35,7 @@ function Spark({ row }: { row: BreakdownRow | null }) {
     return <span className={b.sparkNone} />;
   }
 
-  const solid = row.series.points.map((pt) => pt.solid);
-  const right = row.series.points.map((pt) => pt.right);
-  const heights =
-    row.by === "grammar"
-      ? barHeights(right, 0, 1).map((h, i) => (right[i] === null ? null : h))
-      : barHeights(solid, 0, roundUp(solid, 1));
+  const heights = sparkHeights(row.by, row.series.points);
   const last = heights.length - 1;
 
   return (
