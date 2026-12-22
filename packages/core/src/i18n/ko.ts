@@ -1292,6 +1292,21 @@ export const ko = {
       topicSolid: "{solid}/{words}",
       topicSolidAria: "{name} 단어 {words}개 중 {solid}개 탄탄함, {share}%",
       per: "{where}, {per}",
+      /** {window}는 `windowText`의 것, {per}는 `per`의 것이에요. */
+      caption:
+        "지금 탄탄한 항목과 이번 주 변화, {window} 동안의 정답(과 이번 주 변화)과 속도예요. 작은 차트는 탄탄한 항목, {per}.",
+      windowText: {
+        "4w": "최근 4주",
+        "3m": "최근 3개월",
+        all: "전체 기간",
+      },
+      slow: "{n}% 느림",
+      solidAria: "탄탄한 항목 {n}개",
+      ends: "{first} → {last}",
+      solidCaption: "{where} 탄탄한 항목, {per}.",
+      rightCaption: "{where} 정답 비율, {per}.",
+      speedCaption:
+        "{where} 정답의 평균 시간(막대)과 너무 느린 답의 비율(네모), {per}.",
       foot: {
         game: "{typingRace}는 세지 않아요: 보이는 단어를 입력하는 것은 기억하는 것이 아니니까요. 데일리와 연습 라운드는 그 게임에서 세고, 항목은 플레이한 모든 게임에서 세요.",
         difficulty: "난이도는 단어장의 난이도 필터가 부르는 항목의 단계예요.",
@@ -1305,6 +1320,7 @@ export const ko = {
     },
     firstWeekChart: "이 차트는 일주일 동안 플레이하면 시작돼요.",
     loading: "진행 상황을 불러오는 중",
+    loadFailed: "진행 상황을 불러오지 못했어요.",
   },
   learn: {
     logoAria: "{game} 홈",
