@@ -14,10 +14,11 @@ import type { Difficulty } from "@fluency-arcade/core/game/types";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { randomUUID } from "expo-crypto";
-import { useNavigation } from "expo-router";
+import { useNavigation, useRouter } from "expo-router";
 import { use, useReducer } from "react";
 
 import { saveGame } from "@/features/duel/accountSaves";
+import { opensScriptLesson } from "@/features/script/lessonPacks";
 import { useSettings } from "@/features/settings/SettingsProvider";
 import { wordbookQuery } from "@/features/wordbook/wordbookQueries";
 import { useInFlight } from "@/lib/useInFlight";
@@ -31,7 +32,8 @@ import { knownWordsSave, opensTopics } from "./topicFlow";
  * TOPICS YOU KNOW? on a pack that offers topics, `leave` saves the words its
  * topic bands proved and leaves (`leaving` meanwhile), `begin` starts the
  * bands at WHERE ARE YOU?'s answer (BRAND NEW: EASY and done), `readScript`
- * answers CAN YOU READ …?. `onDone` follows every way out. Suspends until
+ * answers CAN YOU READ …? (NOT YET: as BRAND NEW, then the script lesson
+ * where the pack has one, #1046). `onDone` follows every way out. Suspends until
  * the pack's words and made-up words have loaded.
  */
 export function useLevelCheck(
@@ -42,6 +44,7 @@ export function useLevelCheck(
   const queryClient = useQueryClient();
   const leaving = useInFlight<"leave">();
   const navigation = useNavigation();
+  const router = useRouter();
   // One promise per pack (`loadPack` shares it), so `use` waits once.
   const pack = use(loadPack(packId));
   const { data: madeUp } = useSuspenseQuery(madeUpQuery(packId));
@@ -113,12 +116,18 @@ export function useLevelCheck(
     dispatch({ type: "begin", band, seed: String(Math.random()) });
   };
 
-  /** YES goes on to WHERE ARE YOU?; NOT YET is BRAND NEW: Easy and done. */
+  /**
+   * YES goes on to WHERE ARE YOU?; NOT YET is BRAND NEW: Easy and done, then
+   * the script lesson on top of wherever the check left to.
+   */
   const readScript = (answer: ScriptAnswer) => {
     const where = SCRIPT_ANSWERS[answer];
 
     if (where === null) {
       dispatch({ type: "readsScript" });
+    } else if (opensScriptLesson(packId)) {
+      finish("easy");
+      router.push("/read");
     } else {
       begin(WHERE_ANSWERS[where]);
     }

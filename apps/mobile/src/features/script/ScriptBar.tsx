@@ -1,0 +1,99 @@
+import type { AskedScript } from "@fluency-arcade/core/features/level-check/levelCheck";
+import { StyleSheet, Text, View } from "react-native";
+import { useTranslations } from "use-intl";
+
+import { PixelButton } from "@/components/ui/PixelButton";
+import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
+
+/**
+ * The script lesson's top bar (board ko-D at phone size, the web's
+ * `ScriptBar`): BACK, the LEARN … strip, n/m (as wide as its last value, so
+ * the strip never moves) and SKIP, which leaves as BACK does. `group` is
+ * 0-based.
+ */
+export function ScriptBar({
+  script,
+  group,
+  of,
+  onLeave,
+}: {
+  script: AskedScript;
+  group: number;
+  of: number;
+  onLeave: () => void;
+}) {
+  const t = useTranslations();
+
+  return (
+    <View style={styles.bar}>
+      <PixelButton
+        variant="quiet"
+        label="<"
+        accessibilityLabel={t("nav.backAria")}
+        onPress={onLeave}
+        style={styles.back}
+      />
+      <Text accessibilityRole="header" style={styles.strip}>
+        {t(`script.${script}.title`)}
+      </Text>
+      <View style={styles.corner}>
+        <View
+          accessible
+          accessibilityLabel={t("script.group", { n: group + 1, of })}
+        >
+          <Text style={[styles.step, styles.widest]}>
+            {t("script.groupShort", { n: of, of })}
+          </Text>
+          <Text style={[styles.step, styles.shown]}>
+            {t("script.groupShort", { n: group + 1, of })}
+          </Text>
+        </View>
+        <PixelButton
+          variant="quiet"
+          label={t("script.skip")}
+          onPress={onLeave}
+          style={styles.skip}
+          labelStyle={styles.skipLabel}
+        />
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  bar: { flexDirection: "row", alignItems: "center", minHeight: 44, gap: 12 },
+  back: { minWidth: 44, paddingHorizontal: 12 },
+  // Gives way to n/m and SKIP: on a narrow phone it wraps onto two lines (#1044).
+  strip: {
+    flexShrink: 1,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    fontFamily: fonts.pixelBold,
+    fontSize: 14,
+    letterSpacing: 2,
+    textAlign: "center",
+    color: colors.ink,
+    backgroundColor: colors.player,
+    borderWidth: BORDER,
+    borderColor: colors.player,
+    boxShadow: pixelShadow(4),
+  },
+  corner: {
+    flexGrow: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "flex-end",
+    gap: 12,
+  },
+  step: {
+    fontFamily: fonts.pixel,
+    fontSize: 15,
+    letterSpacing: 2,
+    color: colors.line,
+  },
+  // Holds the room of m/m; the value shown sits over it, on the right.
+  widest: { opacity: 0 },
+  shown: { position: "absolute", right: 0 },
+  skip: { paddingHorizontal: 14 },
+  skipLabel: { letterSpacing: 1 },
+});

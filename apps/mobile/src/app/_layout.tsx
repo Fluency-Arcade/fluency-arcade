@@ -108,6 +108,7 @@ function Screens() {
           <Stack.Screen name="language" />
           <Stack.Screen name="arcade" />
           <Stack.Screen name="level" />
+          <Stack.Screen name="read" />
           <Stack.Screen name="play/[minigame]" options={GAME} />
           <Stack.Screen name="wordbies" options={GAME} />
           <Stack.Screen name="daily" options={GAME} />
