@@ -1,3 +1,4 @@
+import { readRange } from "@fluency-arcade/core/features/wordbook/speedParams";
 import {
   findItem,
   getPackShell,
@@ -18,7 +19,6 @@ import {
   listBack,
   readItemId,
   readList,
-  readRange,
 } from "@/features/wordbook/wordStatsPageUrl";
 import { WordStatsScreen } from "@/features/wordbook/WordStatsScreen";
 import { WordStatsSkeleton } from "@/features/wordbook/WordStatsSkeleton";
