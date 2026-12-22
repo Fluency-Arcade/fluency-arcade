@@ -51,7 +51,8 @@ export function DeleteAccountDialog({ onClose }: { onClose: () => void }) {
       stop();
       setFailure(result);
     } else {
-      queryClient.clear();
+      // As signing out does.
+      queryClient.removeQueries();
     }
   };
 

@@ -51,6 +51,8 @@ interface Settings extends StoredSettings {
   finishLevelCheck: (difficulty: Difficulty | null) => void;
   /** The game over nudges left, as one game over takes one. */
   setLevelNudges: (left: number) => void;
+  /** Turns the daily reminder on (once permission is granted) or off. */
+  setReminderOn: (on: boolean) => void;
 }
 
 const SettingsContext = createContext<Settings | null>(null);
@@ -123,6 +125,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
           set("levelCheck", "done");
         },
         setLevelNudges: (left) => set("levelNudges", left),
+        setReminderOn: (on) => set("reminder", on ? "on" : "off"),
       }}
     >
       {children}

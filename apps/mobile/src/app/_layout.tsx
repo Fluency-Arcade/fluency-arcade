@@ -17,6 +17,7 @@ import { AppState } from "react-native";
 
 import { authClient } from "@/features/account/authClient";
 import { feedbackIntegration } from "@/features/feedback/feedbackIntegration";
+import { useDailyReminder } from "@/features/reminder/useDailyReminder";
 import {
   SettingsProvider,
   useSettings,
@@ -87,9 +88,14 @@ function Ready() {
  * button still leave.
  */
 function Screens() {
-  const { data, isPending } = authClient.useSession();
+  const { data, error, isPending } = authClient.useSession();
   const signedIn = data != null;
   const userId = data?.user.id;
+
+  // No session with an error is a failed read (offline), not signed out.
+  useDailyReminder(
+    signedIn ? "in" : isPending || error != null ? "unknown" : "out",
+  );
 
   // Error reports carry the account id and nothing else about the player;
   // signing out or deleting the account ends the session and clears it.
