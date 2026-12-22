@@ -39,7 +39,10 @@ function Charts({
 
   return isError ? (
     <Panel>
-      <LoadFailed onRetry={() => void refetch()} />
+      <LoadFailed
+        text={t("progressPage.loadFailed")}
+        onRetry={() => void refetch()}
+      />
     </Panel>
   ) : (
     <>

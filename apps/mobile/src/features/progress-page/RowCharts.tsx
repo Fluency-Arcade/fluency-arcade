@@ -44,7 +44,12 @@ function MiniChart({
           {name}
         </Text>
         {plot !== "firstWeek" && (
-          <Text style={styles.ends}>
+          // The plot's own label reads first and last out.
+          <Text
+            accessibilityElementsHidden
+            importantForAccessibility="no-hide-descendants"
+            style={styles.ends}
+          >
             {t("progressPage.breakdown.ends", {
               first: plot.from,
               last: plot.to,
@@ -55,7 +60,7 @@ function MiniChart({
       {plot === "firstWeek" ? (
         <View style={styles.firstWeek}>
           <Text style={styles.firstWeekText}>
-            {t("progressPage.breakdown.firstWeek")}
+            {t("progressPage.firstWeekChart")}
           </Text>
         </View>
       ) : (

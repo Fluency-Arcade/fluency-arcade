@@ -136,7 +136,10 @@ export function BreakdownTable({
         <Rows key={by} packId={packId} window={window} by={by} rows={data} />
       ) : isError ? (
         <View style={styles.rows}>
-          <LoadFailed onRetry={() => void refetch()} />
+          <LoadFailed
+            text={t("progressPage.loadFailed")}
+            onRetry={() => void refetch()}
+          />
         </View>
       ) : (
         <>

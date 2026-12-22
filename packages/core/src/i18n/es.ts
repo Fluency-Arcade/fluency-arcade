@@ -1270,7 +1270,7 @@ export const es = {
       per: "{where}, {per}",
       /** {window} es el de `windowText`; {per} el de `per`. */
       caption:
-        "Elementos sabidos ahora, con el cambio de esta semana; respuestas correctas (y su cambio de esta semana) y velocidad en {window}. Cada gráfico pequeño son los elementos sabidos, {per}. Abre una fila para ver sus gráficos con leyendas.",
+        "Elementos sabidos ahora, con el cambio de esta semana; respuestas correctas (y su cambio de esta semana) y velocidad en {window}. Cada gráfico pequeño son los elementos sabidos, {per}.",
       windowText: {
         "4w": "las últimas 4 semanas",
         "3m": "los últimos 3 meses",
@@ -1284,7 +1284,6 @@ export const es = {
       rightCaption: "Porcentaje de respuestas correctas {where}, {per}.",
       speedCaption:
         "Tiempo medio de las respuestas correctas (barras) y porcentaje de muy lentas (cuadrados) {where}, {per}.",
-      firstWeek: "Empieza después de tu primera semana.",
       foot: {
         game: "{typingRace} no cuenta: escribir una palabra que ves no es recordarla. Las rondas del diario y de práctica cuentan en su juego, y un elemento cuenta en cada juego en que se jugó.",
         difficulty:
@@ -1299,6 +1298,7 @@ export const es = {
     },
     firstWeekChart: "Este gráfico empieza cuando lleves una semana jugando.",
     loading: "Cargando tu progreso",
+    loadFailed: "No se cargó tu progreso.",
   },
   learn: {
     logoAria: "{game} inicio",

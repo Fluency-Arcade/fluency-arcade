@@ -1535,7 +1535,7 @@ export const en = {
       per: "{where}, {per}",
       /** The mobile app's table (#1055, round 53 option D's phone board): {window} is `windowText`'s; {per} is `per`'s. */
       caption:
-        "Solid items now, with the change this week; right answers (and their change this week) and speed over {window}. Each small chart is solid items, {per}. Open a row for its charts with captions.",
+        "Solid items now, with the change this week; right answers (and their change this week) and speed over {window}. Each small chart is solid items, {per}.",
       windowText: {
         "4w": "the last 4 weeks",
         "3m": "the last 3 months",
@@ -1552,8 +1552,6 @@ export const en = {
       rightCaption: "Share of answers right {where}, {per}.",
       speedCaption:
         "Average time of right answers (bars) and share too slow (squares) {where}, {per}.",
-      /** An opened row's chart in the row's first week. */
-      firstWeek: "Starts after your first week.",
       foot: {
         /** {typingRace} is `modes.typing-race`. */
         game: "{typingRace} isn't counted: typing a word you can see isn't remembering it. Daily and practice rounds count under their game, and an item counts in every game it was played in.",
@@ -1570,6 +1568,8 @@ export const en = {
     },
     firstWeekChart: "This chart starts once you have played for a week.",
     loading: "Loading your progress",
+    /** The page's charts or BREAKDOWN didn't read (offline, say), over the Wordbook's TRY AGAIN. */
+    loadFailed: "Your progress didn't load.",
   },
   /** The public language page (`/learn/korean`). Counts and samples come from the pack. */
   learn: {
