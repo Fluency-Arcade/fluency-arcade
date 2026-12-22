@@ -1533,6 +1533,27 @@ export const en = {
       topicSolidAria: "{solid} of {words} {name} words solid, {share}%",
       /** {per} is `per`'s, after `inGame` and the like. */
       per: "{where}, {per}",
+      /** The mobile app's table (#1055, round 53 option D's phone board): {window} is `windowText`'s; {per} is `per`'s. */
+      caption:
+        "Solid items now, with the change this week; right answers (and their change this week) and speed over {window}. Each small chart is solid items, {per}. Open a row for its charts with captions.",
+      windowText: {
+        "4w": "the last 4 weeks",
+        "3m": "the last 3 months",
+        all: "all time",
+      },
+      /** A row's share too slow over the window, under SPEED. */
+      slow: "{n}% SLOW",
+      /** A row's SOLID, read out in the app's row label. */
+      solidAria: "{n, plural, one {# item solid} other {# items solid}}",
+      /** An opened row's chart's first and last values. */
+      ends: "{first} → {last}",
+      /** {where} is `inGame`'s and the like; {per} is `per`'s. */
+      solidCaption: "Solid items {where}, {per}.",
+      rightCaption: "Share of answers right {where}, {per}.",
+      speedCaption:
+        "Average time of right answers (bars) and share too slow (squares) {where}, {per}.",
+      /** An opened row's chart in the row's first week. */
+      firstWeek: "Starts after your first week.",
       foot: {
         /** {typingRace} is `modes.typing-race`. */
         game: "{typingRace} isn't counted: typing a word you can see isn't remembering it. Daily and practice rounds count under their game, and an item counts in every game it was played in.",

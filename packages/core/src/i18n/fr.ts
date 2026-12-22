@@ -1324,6 +1324,23 @@ export const fr = {
       topicSolid: "{solid}/{words}",
       topicSolidAria: "{solid} mots {name} solides sur {words}, {share} %",
       per: "{where}, {per}",
+      /** {window} est celui de `windowText` ; {per} celui de `per`. */
+      caption:
+        "Éléments solides maintenant, avec le changement de cette semaine ; bonnes réponses (et leur changement de cette semaine) et vitesse sur {window}. Chaque petit graphique montre les éléments solides, {per}. Ouvre une ligne pour voir ses graphiques avec leurs légendes.",
+      windowText: {
+        "4w": "les 4 dernières semaines",
+        "3m": "les 3 derniers mois",
+        all: "toute la période",
+      },
+      slow: "{n} % LENT",
+      solidAria:
+        "{n, plural, one {# élément solide} other {# éléments solides}}",
+      ends: "{first} → {last}",
+      solidCaption: "Éléments solides {where}, {per}.",
+      rightCaption: "Part de bonnes réponses {where}, {per}.",
+      speedCaption:
+        "Temps moyen des bonnes réponses (barres) et part de réponses trop lentes (carrés) {where}, {per}.",
+      firstWeek: "Commence après ta première semaine.",
       foot: {
         game: "{typingRace} n'est pas compté : écrire un mot qu'on voit, ce n'est pas s'en souvenir. Les manches du quotidien et d'entraînement comptent sous leur jeu, et un élément compte dans tous les jeux où il a été joué.",
         difficulty:
