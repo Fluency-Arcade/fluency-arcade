@@ -87,7 +87,7 @@ export function WordbookSkeleton() {
   );
 }
 
-/** FOCUS TODAY while it loads: its headings, PRACTISE's block and the trouble words' rows of blocks. */
+/** FOCUS TODAY while it loads: its headings, PRACTISE's block, the trouble words' rows of blocks and the weakest topic's, PLAY's included. */
 function FocusSkeleton() {
   const t = useTranslations();
 
@@ -122,6 +122,18 @@ function FocusSkeleton() {
           ))}
         </View>
       </View>
+      <View style={focusStyles.part}>
+        <Text style={boardStyles.caption}>
+          {t("wordbook.focus.weakTopicTitle")}
+        </Text>
+        <View style={focusStyles.weakRow}>
+          <View style={focusStyles.weakTopic}>
+            <View style={[styles.block, styles.weakName]} />
+            <View style={[styles.block, styles.weakSolid]} />
+          </View>
+          <View style={[styles.block, styles.play]} />
+        </View>
+      </View>
     </View>
   );
 }
@@ -134,6 +146,10 @@ const styles = StyleSheet.create({
   word: { maxWidth: "40%", height: 18 },
   meaning: { maxWidth: "80%", height: 13, marginTop: 4 },
   stat: { width: 90, height: 13 },
+  weakName: { width: 150, maxWidth: "100%", height: 16 },
+  weakSolid: { width: 100, height: 12 },
+  // PLAY's size, as PRACTISE's block stands for PRACTISE.
+  play: { width: 96, height: 44 },
   counts: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   count: {
     width: "48.5%",
