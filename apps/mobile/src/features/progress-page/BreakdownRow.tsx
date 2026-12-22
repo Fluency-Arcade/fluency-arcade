@@ -22,7 +22,7 @@ function NameLine({
   row,
   open,
 }: {
-  name: string;
+  name: ReactNode;
   row: Row | null;
   open: boolean;
 }) {
@@ -51,7 +51,7 @@ function NameLine({
   );
 }
 
-/** SOLID and RIGHT side by side, then SPEED; flat blocks while loading (`figures` null). */
+/** SOLID (a grammar row's label) and RIGHT side by side, then SPEED; flat blocks while loading (`figures` null). */
 function Cells({ figures }: { figures: ReturnType<typeof useRowFigures> }) {
   const t = useTranslations();
 
@@ -94,7 +94,8 @@ export function BreakdownRow({
   onToggle,
   children,
 }: {
-  name: string;
+  /** A grammar row's form and meaning each in its own language. */
+  name: ReactNode;
   /** The row's name in words, for its accessibility label. */
   spoken: string;
   /** Null while loading. */
