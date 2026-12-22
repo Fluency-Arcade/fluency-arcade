@@ -2,7 +2,7 @@
  * Unit tests for reading the settings the device remembers: the chosen
  * language pack, the difficulty (shared and each arcade game's own), Word
  * Strike's direction, Typing race's
- * and Listening's text, the sound button and story mode's difficulty.
+ * and Listening's text, Ticket office's ANSWER BY, the sound button and story mode's difficulty.
  *
  *   pnpm test
  */
@@ -31,6 +31,7 @@ const NONE = {
   },
   topic: { wordbies: null, "typing-race": null, listening: null },
   sentenceTopic: { "typing-race": null, listening: null },
+  answerBy: { numbers: null },
   studyType: null,
   studyBoth: null,
   reminder: null,
@@ -52,6 +53,7 @@ describe("parseSettings", () => {
       ownDifficulty: {},
       topic: { wordbies: "all", "typing-race": "all", listening: "all" },
       sentenceTopic: { "typing-race": "all", listening: "all" },
+      answerBy: { numbers: "type" },
       studyType: "flashcards",
       studyBoth: "one",
       reminder: "off",
@@ -72,6 +74,7 @@ describe("parseSettings", () => {
       ownDifficulty: { wordbies: "easy", "typing-race": "hard" },
       topic: { wordbies: "body", "typing-race": "food", listening: "all" },
       sentenceTopic: { "typing-race": "travel", listening: "all" },
+      answerBy: { numbers: "pick" },
       studyType: "gap-guard",
       studyBoth: "both",
       reminder: "on",
@@ -89,6 +92,17 @@ describe("parseSettings", () => {
       }),
       { ...stored, levelNudges: 3 },
     );
+  });
+
+  it("answers Ticket office by TYPE for an ANSWER BY it doesn't offer or know", () => {
+    for (const numbers of ["build", "sideways", ""]) {
+      assert.deepEqual(
+        parseSettings({ ...NONE, answerBy: { numbers } }).answerBy,
+        {
+          numbers: "type",
+        },
+      );
+    }
   });
 
   it("falls back to base to target and WORDS for values it doesn't know", () => {

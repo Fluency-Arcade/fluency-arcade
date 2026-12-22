@@ -3,6 +3,7 @@ import { numberKindOf } from "@fluency-arcade/core/game/minigames/numbers/number
 import { Platform, StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 
+import { useSettings } from "@/features/settings/SettingsProvider";
 import { BORDER, colors } from "@/theme/theme";
 
 import { ListeningReplay } from "../listening/ListeningReplay";
@@ -15,6 +16,8 @@ import { BlankTicket, Ticket } from "./Ticket";
  * short phone, #1173): REPLAY and SLOWER fold to icons beside the ticket,
  * as Dance-off's beside its box (round 74), and the strip is only as tall
  * as the ticket and the line under it, so the scene keeps its room.
+ * With PICK (#1038) the ticket is taller, its four answers two by two, from
+ * the ready screen on, with room kept under it for IT WAS.
  */
 export function TicketStrip({
   state,
@@ -35,6 +38,7 @@ export function TicketStrip({
 }) {
   const t = useTranslations();
   const { round, phase, outcome } = state;
+  const pick = useSettings().answerBy.numbers === "pick";
   const missed =
     !!outcome && phase !== "playing" && outcome.reason !== "correct";
   // Folded, the room under the ticket opens only for what shows there: IT WAS after a miss, or an iPhone's DONE (its number pad has no return key) while the round runs.
@@ -49,6 +53,7 @@ export function TicketStrip({
     <View
       style={[
         styles.strip,
+        pick && styles.picking,
         folded && [styles.folded, { paddingBottom: under }],
       ]}
     >
@@ -68,7 +73,7 @@ export function TicketStrip({
       {/* Always this wrapper, so the ticket's answer field keeps its focus as it folds. */}
       <View style={folded ? styles.grow : styles.wide}>
         {waiting ? (
-          <BlankTicket />
+          <BlankTicket sample={pick ? round : null} />
         ) : (
           <Ticket
             round={round}
@@ -100,6 +105,8 @@ const styles = StyleSheet.create({
     borderTopWidth: BORDER,
     borderColor: colors.ink,
   },
+  // PICK's: IT WAS's line under the taller ticket, clear of the phone's edge.
+  picking: { paddingBottom: 36 },
   // Folded: the icons beside the ticket, the strip as short as it can be, so the scene keeps the room.
   folded: {
     flexDirection: "row",

@@ -6,12 +6,14 @@ import { Animated, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { PixelArt } from "@/components/ui/PixelArt";
+import type { ControlsProps } from "@/game/controlsProps";
 import { stepRange } from "@/lib/pixelSteps";
 import { useAnnounce } from "@/lib/useAnnounce";
 import { useReduceMotion } from "@/lib/useReduceMotion";
 import { useSpriteClock } from "@/lib/useSpriteClock";
 import { BORDER, colors, fonts } from "@/theme/theme";
 
+import { ChoiceControls } from "../shared/ChoiceControls";
 import { AnswerBoxes, Cells } from "./AnswerBoxes";
 import { TicketFrame } from "./TicketFrame";
 
@@ -24,8 +26,15 @@ const ticketNo = (roundNo: number) => String(roundNo + 1).padStart(2, "0");
 /** Printed PAID, the ticket lifts to the traveller (the web's `lift`). */
 const LIFT = { ms: 360, steps: 4, y: -24 };
 
-/** The ready screen's ticket in the printer: blank and greyed out, ANSWER WHAT THEY ASK FOR. */
-export function BlankTicket() {
+/** The four blank answers of PICK's ready ticket: shown blank before the first round. */
+const BLANK_PICKS = ["1", "2", "3", "4"];
+
+/**
+ * The ready screen's ticket in the printer: blank and greyed out, ANSWER
+ * WHAT THEY ASK FOR, with the boxes or, given PICK's `sample` round (#1038),
+ * four blank answers, so the ticket keeps its height as the round starts.
+ */
+export function BlankTicket({ sample }: { sample: Round | null }) {
   const t = useTranslations();
 
   return (
@@ -35,7 +44,17 @@ export function BlankTicket() {
       ask={t("numbers.readyAsk")}
       blank
     >
-      <Cells kind="time" shown="" next={null} />
+      {sample ? (
+        <ChoiceControls
+          round={{ ...sample, options: BLANK_PICKS }}
+          phase="idle"
+          outcome={null}
+          onSubmit={() => undefined}
+          compact
+        />
+      ) : (
+        <Cells kind="time" shown="" next={null} />
+      )}
     </TicketFrame>
   );
 }
@@ -43,7 +62,8 @@ export function BlankTicket() {
 /**
  * The round's ticket (round 63, `Tk63Tickets`): the stub shows the kind and
  * the ticket's number, the line the question (not while `folded`, the
- * keyboard up on a short phone, #1173), then the answer boxes. A right
+ * keyboard up on a short phone, #1173), then the answer boxes, or with
+ * PICK four answers (#1038). A right
  * answer prints it PAID and lifts it to the traveller; a miss makes it VOID,
  * with what it was under it, after TOO SLOW on a time-out (round 68). The
  * screen reader hears "Right" or "Wrong, it was 03:45".
@@ -84,26 +104,18 @@ export function Ticket({
           no={t("numbers.ticketNo", { n: ticketNo(roundNo) })}
           ask={folded ? undefined : t(`numbers.asks.${kind}`)}
         >
-          <AnswerBoxes
+          <TicketAnswer
             round={round}
             roundNo={roundNo}
             phase={phase}
             outcome={outcome}
             onSubmit={onSubmit}
           />
-          {paid !== null && (
-            <View
-              accessible
-              accessibilityLabel={said}
-              accessibilityLiveRegion="polite"
-              style={[styles.stamp, !paid && styles.void]}
-            >
-              <Text style={[styles.stampText, !paid && styles.voidText]}>
-                {t(paid ? "numbers.paid" : "numbers.void")}
-              </Text>
-            </View>
-          )}
+          {paid !== null && !round.options && <Stamp paid={paid} said={said} />}
         </TicketFrame>
+        {paid !== null && round.options && (
+          <Stamp paid={paid} said={said} above />
+        )}
       </Lift>
       {paid === false && (
         <View
@@ -126,6 +138,61 @@ export function Ticket({
           </Text>
         </View>
       )}
+    </View>
+  );
+}
+
+/** The ticket's answer row: the boxes the digits are typed in, or with PICK (#1038) four answers of the round's kind, two by two, picked by a tap. */
+function TicketAnswer({
+  roundNo,
+  ...controls
+}: ControlsProps & { roundNo: number }) {
+  const t = useTranslations();
+
+  return controls.round.options ? (
+    <View
+      role="group"
+      aria-label={t(`numbers.answerLabel.${numberKindOf(controls.round)}`)}
+      style={styles.picks}
+    >
+      <ChoiceControls {...controls} compact />
+    </View>
+  ) : (
+    <AnswerBoxes {...controls} roundNo={roundNo} />
+  );
+}
+
+/**
+ * PAID or VOID, stamped over the question, or with PICK (#1038) `above`
+ * it on the ticket's top edge, so it covers neither the question nor an
+ * answer.
+ * Read out as `said`.
+ */
+function Stamp({
+  paid,
+  said,
+  above = false,
+}: {
+  paid: boolean;
+  said: string | undefined;
+  above?: boolean;
+}) {
+  const t = useTranslations();
+
+  return (
+    <View
+      accessible
+      accessibilityLabel={said}
+      accessibilityLiveRegion="polite"
+      style={[
+        styles.stamp,
+        above ? styles.aboveTicket : styles.onEdge,
+        !paid && styles.void,
+      ]}
+    >
+      <Text style={[styles.stampText, !paid && styles.voidText]}>
+        {t(paid ? "numbers.paid" : "numbers.void")}
+      </Text>
     </View>
   );
 }
@@ -165,15 +232,21 @@ function Lift({ on, children }: { on: boolean; children: ReactNode }) {
 
 const styles = StyleSheet.create({
   spot: { alignSelf: "stretch" },
+  picks: { alignSelf: "stretch" },
   stamp: {
-    position: "absolute",
-    top: -18,
-    right: 19,
     paddingHorizontal: 8,
     paddingVertical: 3,
     backgroundColor: colors.board,
     borderWidth: BORDER,
     borderColor: colors.playerInk,
+  },
+  onEdge: { position: "absolute", top: -18, right: 19 },
+  // PICK's (#1038): on the ticket's top edge, above the question, so it covers neither the question nor an answer in any language.
+  aboveTicket: {
+    position: "absolute",
+    bottom: "100%",
+    right: 19,
+    marginBottom: -BORDER,
   },
   void: { borderColor: colors.rivalInk },
   stampText: {
