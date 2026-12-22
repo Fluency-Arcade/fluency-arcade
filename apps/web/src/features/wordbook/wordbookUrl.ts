@@ -2,6 +2,7 @@ import { WORDBOOK } from "@fluency-arcade/core/config/game";
 import {
   BOOK_KINDS,
   type BookKind,
+  kindWith,
 } from "@fluency-arcade/core/features/wordbook/bookKinds";
 import {
   byLabel,
@@ -69,10 +70,6 @@ const counting = (v: string | undefined): number | undefined => {
 
   return Number.isInteger(n) && n >= 1 ? n : undefined;
 };
-
-/** The kind a place lists: WORDS while a topic is set, as only words carry topics. */
-export const kindWith = (kind: BookKind, filters: WordbookFilters): BookKind =>
-  filters.topic === NO_FILTERS.topic ? kind : BOOK_KINDS[0];
 
 /**
  * The Wordbook's URL for one place: `/wordbook?kind=phrases&learning=25&q=gato&tier=2`,

@@ -1225,6 +1225,8 @@ export const en = {
     gameOverLink: "OPEN WORDBOOK",
     /** The search box and the Game, Difficulty, When and Run filters (Topic's name is `topics.label`); each group has a visible label. */
     search: "Search words",
+    /** The search box's name while PHRASES is chosen (#1048). */
+    searchPhrases: "Search phrases",
     gameFilter: "Game",
     difficultyFilter: "Difficulty",
     /** The button that opens the filters dialog; the count of filters on follows it. */

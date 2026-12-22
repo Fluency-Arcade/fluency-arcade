@@ -1,5 +1,8 @@
 import { WORDBOOK } from "@fluency-arcade/core/config/game";
-import type { BookKind } from "@fluency-arcade/core/features/wordbook/bookKinds";
+import {
+  type BookKind,
+  kindWith,
+} from "@fluency-arcade/core/features/wordbook/bookKinds";
 import type { Label } from "@fluency-arcade/core/features/wordbook/itemLabel";
 import { FIRST_SHOWN } from "@fluency-arcade/core/features/wordbook/shownGroups";
 import type { WordbookGroups } from "@fluency-arcade/core/features/wordbook/wordbook";
@@ -16,7 +19,6 @@ import { type MouseEvent, useOptimistic, useState, useTransition } from "react";
 import { writeMemory } from "@/features/wordbook/wordbookMemory";
 import {
   inPack,
-  kindWith,
   type PackOffer,
   readWordbookUrl,
   wordbookHref,
