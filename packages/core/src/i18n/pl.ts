@@ -1020,6 +1020,7 @@ export const pl = {
     missedRowAriaOne: "Słowniczek: 1 błędne słowo",
     gameOverLink: "OTWÓRZ SŁOWNICZEK",
     search: "Szukaj słów",
+    searchPhrases: "Szukaj zwrotów",
     gameFilter: "Gra",
     difficultyFilter: "Poziom trudności",
     filterButton: "FILTRY",
