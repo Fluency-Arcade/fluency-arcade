@@ -111,10 +111,11 @@ export function Ticket({
             outcome={outcome}
             onSubmit={onSubmit}
           />
-          {paid !== null && (
-            <Stamp paid={paid} said={said} overPicks={!!round.options} />
-          )}
+          {paid !== null && !round.options && <Stamp paid={paid} said={said} />}
         </TicketFrame>
+        {paid !== null && round.options && (
+          <Stamp paid={paid} said={said} onBarcode />
+        )}
       </Lift>
       {paid === false && (
         <View
@@ -161,26 +162,29 @@ function TicketAnswer({
   );
 }
 
-/** PAID or VOID, stamped on the ticket's top edge; with PICK (#1038) higher, so it doesn't cover the top row's answers. Read out as `said`. */
+/**
+ * PAID or VOID, stamped on the ticket's top edge, or with PICK (#1038)
+ * turned on its barcode, so it covers neither the question nor an answer.
+ * Read out as `said`.
+ */
 function Stamp({
   paid,
   said,
-  overPicks,
+  onBarcode = false,
 }: {
   paid: boolean;
   said: string | undefined;
-  overPicks: boolean;
+  onBarcode?: boolean;
 }) {
   const t = useTranslations();
-
-  return (
+  const stamp = (
     <View
       accessible
       accessibilityLabel={said}
       accessibilityLiveRegion="polite"
       style={[
         styles.stamp,
-        overPicks && styles.overPicks,
+        onBarcode ? styles.turned : styles.onEdge,
         !paid && styles.void,
       ]}
     >
@@ -189,6 +193,8 @@ function Stamp({
       </Text>
     </View>
   );
+
+  return onBarcode ? <View style={styles.barcodeSpot}>{stamp}</View> : stamp;
 }
 
 /**
@@ -228,17 +234,24 @@ const styles = StyleSheet.create({
   spot: { alignSelf: "stretch" },
   picks: { alignSelf: "stretch" },
   stamp: {
-    position: "absolute",
-    top: -18,
-    right: 19,
     paddingHorizontal: 8,
     paddingVertical: 3,
     backgroundColor: colors.board,
     borderWidth: BORDER,
     borderColor: colors.playerInk,
   },
-  // Over the ticket's edge, clear of PICK's top row.
-  overPicks: { top: -32 },
+  onEdge: { position: "absolute", top: -18, right: 19 },
+  // A column as wide as nothing, centred on the barcode (inside the border and its 8-point margin), the stamp turned in its middle.
+  barcodeSpot: {
+    position: "absolute",
+    top: 0,
+    bottom: 0,
+    right: BORDER + 8 + 12,
+    width: 0,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  turned: { transform: [{ rotate: "-90deg" }] },
   void: { borderColor: colors.rivalInk },
   stampText: {
     fontFamily: fonts.pixelBold,
