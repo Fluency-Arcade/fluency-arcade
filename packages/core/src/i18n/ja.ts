@@ -403,6 +403,7 @@ export const ja = {
     logoAria: "{game}：別の言語を選ぶ",
     back: "もどる",
     backAria: "もどる",
+    backToReadyAria: "ゲームの準備画面にもどる",
     areasLabel: "エリア",
     arcade: "アーケード",
     arcadeTitle: "アーケード",
