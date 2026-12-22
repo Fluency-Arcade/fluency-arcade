@@ -114,7 +114,7 @@ export function Ticket({
           {paid !== null && !round.options && <Stamp paid={paid} said={said} />}
         </TicketFrame>
         {paid !== null && round.options && (
-          <Stamp paid={paid} said={said} onBarcode />
+          <Stamp paid={paid} said={said} above />
         )}
       </Lift>
       {paid === false && (
@@ -163,28 +163,30 @@ function TicketAnswer({
 }
 
 /**
- * PAID or VOID, stamped on the ticket's top edge, or with PICK (#1038)
- * turned on its barcode, so it covers neither the question nor an answer.
+ * PAID or VOID, stamped over the question, or with PICK (#1038) `above`
+ * it on the ticket's top edge, so it covers neither the question nor an
+ * answer.
  * Read out as `said`.
  */
 function Stamp({
   paid,
   said,
-  onBarcode = false,
+  above = false,
 }: {
   paid: boolean;
   said: string | undefined;
-  onBarcode?: boolean;
+  above?: boolean;
 }) {
   const t = useTranslations();
-  const stamp = (
+
+  return (
     <View
       accessible
       accessibilityLabel={said}
       accessibilityLiveRegion="polite"
       style={[
         styles.stamp,
-        onBarcode ? styles.turned : styles.onEdge,
+        above ? styles.aboveTicket : styles.onEdge,
         !paid && styles.void,
       ]}
     >
@@ -193,8 +195,6 @@ function Stamp({
       </Text>
     </View>
   );
-
-  return onBarcode ? <View style={styles.barcodeSpot}>{stamp}</View> : stamp;
 }
 
 /**
@@ -241,17 +241,13 @@ const styles = StyleSheet.create({
     borderColor: colors.playerInk,
   },
   onEdge: { position: "absolute", top: -18, right: 19 },
-  // A column as wide as nothing, centred on the barcode (inside the border and its 8-point margin), the stamp turned in its middle.
-  barcodeSpot: {
+  // PICK's (#1038): on the ticket's top edge, above the question, so it covers neither the question nor an answer in any language.
+  aboveTicket: {
     position: "absolute",
-    top: 0,
-    bottom: 0,
-    right: BORDER + 8 + 12,
-    width: 0,
-    alignItems: "center",
-    justifyContent: "center",
+    bottom: "100%",
+    right: 19,
+    marginBottom: -BORDER,
   },
-  turned: { transform: [{ rotate: "-90deg" }] },
   void: { borderColor: colors.rivalInk },
   stampText: {
     fontFamily: fonts.pixelBold,
