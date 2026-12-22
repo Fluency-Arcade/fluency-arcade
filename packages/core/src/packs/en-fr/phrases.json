@@ -1,0 +1,260 @@
+{
+  "phrase.excuse-me": [
+    "Excusez-moi.",
+    "Pardon.",
+    "Excuse-moi."
+  ],
+  "phrase.thank-you-very-much": [
+    "Merci beaucoup.",
+    "Merci infiniment.",
+    "Un grand merci."
+  ],
+  "phrase.youre-welcome": [
+    "De rien.",
+    "Je vous en prie.",
+    "Il n'y a pas de quoi."
+  ],
+  "phrase.im-sorry": [
+    "Je suis désolé.",
+    "Désolé.",
+    "Je suis désolée."
+  ],
+  "phrase.nice-to-meet-you": [
+    "Enchanté.",
+    "Enchantée.",
+    "Ravi de vous rencontrer.",
+    "Ravi de te rencontrer."
+  ],
+  "phrase.how-are-you": [
+    "Comment allez-vous ?",
+    "Comment vas-tu ?",
+    "Ça va ?"
+  ],
+  "phrase.im-fine-thanks": [
+    "Je vais bien, merci.",
+    "Ça va bien, merci.",
+    "Bien, merci."
+  ],
+  "phrase.whats-your-name": [
+    "Comment vous appelez-vous ?",
+    "Comment t'appelles-tu ?",
+    "Tu t'appelles comment ?"
+  ],
+  "phrase.my-name-is": [
+    "Je m'appelle Anna.",
+    "Mon nom est Anna."
+  ],
+  "phrase.where-is-bathroom": [
+    "Où sont les toilettes ?",
+    "Où est la salle de bains ?"
+  ],
+  "phrase.how-much-is-this": [
+    "Combien ça coûte ?",
+    "C'est combien ?",
+    "Combien coûte ceci ?"
+  ],
+  "phrase.could-i-have-the-bill": [
+    "Pourrais-je avoir l'addition, s'il vous plaît ?",
+    "L'addition, s'il vous plaît.",
+    "Puis-je avoir l'addition, s'il vous plaît ?"
+  ],
+  "phrase.i-dont-understand": [
+    "Je ne comprends pas."
+  ],
+  "phrase.say-that-again": [
+    "Pouvez-vous répéter ?",
+    "Pourriez-vous répéter, s'il vous plaît ?",
+    "Peux-tu répéter ?"
+  ],
+  "phrase.speak-more-slowly": [
+    "Pourriez-vous parler plus lentement ?",
+    "Pouvez-vous parler plus lentement ?",
+    "Peux-tu parler plus lentement ?"
+  ],
+  "phrase.do-you-speak-english": [
+    "Parlez-vous anglais ?",
+    "Est-ce que vous parlez anglais ?",
+    "Tu parles anglais ?"
+  ],
+  "phrase.im-lost": [
+    "Je suis perdu.",
+    "Je suis perdue.",
+    "Je me suis perdu.",
+    "Je me suis perdue."
+  ],
+  "phrase.can-you-help-me": [
+    "Pouvez-vous m'aider ?",
+    "Peux-tu m'aider ?",
+    "Pourriez-vous m'aider ?"
+  ],
+  "phrase.id-like-a-coffee": [
+    "Je voudrais un café, s'il vous plaît.",
+    "Un café, s'il vous plaît.",
+    "Je prendrais un café, s'il vous plaît."
+  ],
+  "phrase.book-a-table": [
+    "Je voudrais réserver une table.",
+    "J'aimerais réserver une table."
+  ],
+  "phrase.is-this-seat-taken": [
+    "Cette place est-elle prise ?",
+    "Est-ce que cette place est prise ?",
+    "Cette place est occupée ?"
+  ],
+  "phrase.where-is-the-station": [
+    "Où est la gare ?",
+    "Où se trouve la gare ?"
+  ],
+  "phrase.what-time-is-it": [
+    "Quelle heure est-il ?",
+    "Il est quelle heure ?"
+  ],
+  "phrase.see-you-tomorrow": [
+    "À demain.",
+    "On se voit demain."
+  ],
+  "phrase.have-a-nice-day": [
+    "Bonne journée.",
+    "Passez une bonne journée.",
+    "Passe une bonne journée."
+  ],
+  "phrase.good-night": [
+    "Bonne nuit."
+  ],
+  "phrase.good-morning": [
+    "Bonjour."
+  ],
+  "phrase.happy-birthday": [
+    "Joyeux anniversaire !"
+  ],
+  "phrase.congratulations": [
+    "Félicitations !",
+    "Bravo !"
+  ],
+  "phrase.good-luck": [
+    "Bonne chance !"
+  ],
+  "phrase.cheers": [
+    "Santé !",
+    "À votre santé !",
+    "Tchin-tchin !"
+  ],
+  "phrase.take-care": [
+    "Prends soin de toi.",
+    "Prenez soin de vous.",
+    "Fais attention à toi."
+  ],
+  "phrase.im-hungry": [
+    "J'ai faim."
+  ],
+  "phrase.im-tired": [
+    "Je suis fatigué.",
+    "Je suis fatiguée."
+  ],
+  "phrase.i-dont-know": [
+    "Je ne sais pas."
+  ],
+  "phrase.i-agree": [
+    "Je suis d'accord."
+  ],
+  "phrase.good-idea": [
+    "C'est une bonne idée.",
+    "Bonne idée."
+  ],
+  "phrase.just-a-moment": [
+    "Un instant, s'il vous plaît.",
+    "Un moment, s'il vous plaît.",
+    "Un instant, s'il te plaît."
+  ],
+  "phrase.wait-for-me": [
+    "Attends-moi.",
+    "Attendez-moi."
+  ],
+  "phrase.please-come-in": [
+    "Entrez, s'il vous plaît.",
+    "Entre, s'il te plaît.",
+    "Entrez, je vous en prie."
+  ],
+  "phrase.please-sit-down": [
+    "Asseyez-vous, s'il vous plaît.",
+    "Assieds-toi, s'il te plaît."
+  ],
+  "phrase.pay-by-card": [
+    "Puis-je payer par carte ?",
+    "Est-ce que je peux payer par carte ?"
+  ],
+  "phrase.table-for-two": [
+    "Avez-vous une table pour deux ?",
+    "Vous avez une table pour deux ?"
+  ],
+  "phrase.where-buy-ticket": [
+    "Où puis-je acheter un billet ?",
+    "Où peut-on acheter un billet ?",
+    "Où est-ce que je peux acheter un billet ?"
+  ],
+  "phrase.how-get-to-airport": [
+    "Comment aller à l'aéroport ?",
+    "Comment puis-je aller à l'aéroport ?",
+    "Comment je fais pour aller à l'aéroport ?"
+  ],
+  "phrase.i-have-a-reservation": [
+    "J'ai une réservation.",
+    "J'ai réservé."
+  ],
+  "phrase.very-cold-today": [
+    "Il fait très froid aujourd'hui."
+  ],
+  "phrase.learning-english": [
+    "J'apprends l'anglais."
+  ],
+  "phrase.too-expensive": [
+    "C'est trop cher."
+  ],
+  "phrase.try-it-on": [
+    "Puis-je l'essayer ?",
+    "Je peux l'essayer ?",
+    "Est-ce que je peux l'essayer ?"
+  ],
+  "phrase.just-looking": [
+    "Je regarde seulement, merci.",
+    "Je ne fais que regarder, merci.",
+    "Je regarde juste, merci."
+  ],
+  "phrase.keep-the-change": [
+    "Gardez la monnaie.",
+    "Garde la monnaie."
+  ],
+  "phrase.pharmacy-near-here": [
+    "Y a-t-il une pharmacie près d'ici ?",
+    "Est-ce qu'il y a une pharmacie près d'ici ?",
+    "Il y a une pharmacie près d'ici ?"
+  ],
+  "phrase.i-need-a-doctor": [
+    "J'ai besoin d'un médecin.",
+    "J'ai besoin d'un docteur."
+  ],
+  "phrase.call-the-police": [
+    "Appelez la police !",
+    "Appelle la police !"
+  ],
+  "phrase.watch-out": [
+    "Attention !",
+    "Fais attention !",
+    "Faites attention !"
+  ],
+  "phrase.lets-go": [
+    "Allons-y.",
+    "On y va.",
+    "Allez, on y va."
+  ],
+  "phrase.no-problem": [
+    "Pas de problème.",
+    "Aucun problème."
+  ],
+  "phrase.never-mind": [
+    "Ça ne fait rien.",
+    "Peu importe.",
+    "Laisse tomber.",
+    "Tant pis."
+  ]
+}

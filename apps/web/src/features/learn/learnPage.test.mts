@@ -117,6 +117,7 @@ describe("learnPaths", () => {
       "/learn/chinese",
       "/learn/english-for-korean-speakers",
       "/learn/english-for-spanish-speakers",
+      "/learn/english-for-french-speakers",
     ]);
   });
 });
@@ -130,6 +131,7 @@ describe("learnAlternates", () => {
     assert.deepEqual(learnAlternates(englishForKorean), {
       ko: "/learn/english-for-korean-speakers",
       es: "/learn/english-for-spanish-speakers",
+      fr: "/learn/english-for-french-speakers",
     });
   });
 

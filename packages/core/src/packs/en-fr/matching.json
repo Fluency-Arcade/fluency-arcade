@@ -1,0 +1,9 @@
+{
+  "normalization": "NFC",
+  "caseInsensitive": true,
+  "ignoreDiacritics": true,
+  "ignoreLeadingWords": {
+    "fr": ["le", "la", "les", "un", "une", "des"]
+  },
+  "ignoreElidedWords": { "fr": ["l'"] }
+}
