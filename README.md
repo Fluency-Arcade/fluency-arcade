@@ -241,6 +241,33 @@ pnpm android   # expo run:android: the same for a running Android emulator or de
 pnpm start     # Metro only, once the app is installed
 ```
 
+#### Your own Android emulator
+
+Several people or agents can each run the app at once, each on their own emulator instance with their own Metro and web app. Metro's port is Expo's `--port` (default 8081), and `expo run:android --port` builds it into the app; the API's address is `EXPO_PUBLIC_API_URL` (default `http://localhost:3000`, from `.env.development`), set in your own `apps/mobile/.env.development.local`, which Expo reads first. Pick an even emulator port no one else uses (5554 to 5682) and a Metro and web port to match, then from the repo root:
+
+```sh
+export ANDROID_HOME=~/Library/Android/sdk PATH=~/Library/Android/sdk/emulator:~/Library/Android/sdk/platform-tools:$PATH
+EMU=5586 METRO=8186 API=3186 S=emulator-5586   # yours: the emulator's serial is emulator-<its port>
+emulator @Medium_Phone_API_37.0 -read-only -no-audio -port $EMU &   # -read-only lets instances of one AVD run side by side
+adb -s $S wait-for-device; until [ "$(adb -s $S shell getprop sys.boot_completed | tr -d '\r')" = 1 ]; do sleep 2; done
+pnpm dev --port $API --hostname 127.0.0.1 &                         # your own web app
+echo "EXPO_PUBLIC_API_URL=http://localhost:$API" >> apps/mobile/.env.development.local
+adb -s $S reverse tcp:$API tcp:$API                                 # the emulator's localhost:$API is the Mac's
+adb -s $S reverse tcp:$METRO tcp:$METRO                             # the same for Metro
+adb -s $S uninstall com.fluencyarcade.app                           # drop the AVD's old build and the Metro address it saved
+pnpm --filter @fluency-arcade/mobile android --port $METRO --device $S &   # builds the app for Metro on $METRO, installs it and keeps Metro running
+until adb -s $S shell pm path com.fluencyarcade.app >/dev/null 2>&1; do sleep 5; done   # wait for the install
+adb -s $S shell pm grant com.fluencyarcade.app android.permission.ACCESS_LOCAL_NETWORK
+adb -s $S shell am start -S -n com.fluencyarcade.app/.MainActivity  # open the app afresh
+```
+
+- Without `ANDROID_HOME` the build stops with "SDK location not found".
+- The emulator's AVD image may hold a build of the app made for another Metro port, which keeps the Metro address it saved; it then shows "Unable to load script" until you uninstall it. In a `-read-only` instance the uninstall stays in your instance.
+- Android 17 (API 37) asks the app for local network access on its first launch and loads nothing until it has it: the `pm grant` line allows it (tapping **Allow** does too).
+- `expo run:android` sets up `adb reverse` for its Metro port on every running emulator, so use a Metro port no one else uses.
+- `adb -s $S emu screenrecord screenshot shot.png` takes a screenshot; `adb exec-out screencap` can show the app black.
+- Stop your emulator with `adb -s $S emu kill`.
+
 #### Install on your iPhone
 
 A free Apple ID is enough: no paid developer account, EAS or TestFlight. The install is a Release build, so it runs without Metro and plays against the live site (`apps/mobile/.env.production`).
@@ -289,7 +316,7 @@ The first run makes the native projects in `apps/mobile/ios` and `apps/mobile/an
 | `GET /api/packs/[packId]/words/[itemId]/stats` | An opened Wordbook row's stats (the web's own route) | (the web fetches it too) |
 | `POST /api/account/username` | Changes the account's username to `{ username }`, checked against every rule; answers `{ failure }`, null once saved | `changeUsername` |
 
-Every route answers 401 to a guest. The server's address is `EXPO_PUBLIC_API_URL`: `apps/mobile/.env.development` points it at the local web app (`http://localhost:3000`, so run `pnpm dev` too), and `apps/mobile/.env.production` points a Release build at the live site, `https://www.fluencyarcade.com` (Expo CLI picks the file by the build configuration). The Android emulator reaches the Mac's `localhost` after `adb reverse tcp:3000 tcp:3000`. To run signed in without a real account, make the dev database's Demo Player (`pnpm db:demo-account`) and put the value of the cookie it prints in `apps/mobile/.env.development.local` as `EXPO_PUBLIC_DEV_SESSION=<value>`: a development build then starts signed in as Demo Player.
+Every route answers 401 to a guest. The server's address is `EXPO_PUBLIC_API_URL`: `apps/mobile/.env.development` points it at the local web app (`http://localhost:3000`, so run `pnpm dev` too), and `apps/mobile/.env.production` points a Release build at the live site, `https://www.fluencyarcade.com` (Expo CLI picks the file by the build configuration). The Android emulator reaches the Mac's `localhost` after `adb reverse` ([Your own Android emulator](#your-own-android-emulator)). To run signed in without a real account, make the dev database's Demo Player (`pnpm db:demo-account`) and put the value of the cookie it prints in `apps/mobile/.env.development.local` as `EXPO_PUBLIC_DEV_SESSION=<value>`: a development build then starts signed in as Demo Player.
 
 ## Credits
 
