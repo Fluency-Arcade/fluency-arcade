@@ -88,11 +88,12 @@ function Ready() {
  * button still leave.
  */
 function Screens() {
-  const { data, isPending } = authClient.useSession();
+  const { data, error, isPending } = authClient.useSession();
   const signedIn = data != null;
   const userId = data?.user.id;
 
-  useDailyReminder(signedIn);
+  // No session and no error: signed out, not just offline.
+  useDailyReminder(signedIn, !isPending && !signedIn && error == null);
 
   // Error reports carry the account id and nothing else about the player;
   // signing out or deleting the account ends the session and clears it.

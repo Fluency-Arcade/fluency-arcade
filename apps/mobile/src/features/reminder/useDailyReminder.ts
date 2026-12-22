@@ -14,30 +14,38 @@ import { reminderTimes } from "./reminderTimes";
  * Keeps the daily reminders scheduled while a signed-in player has
  * NOTIFICATIONS on, and none otherwise. They are re-scheduled each time the
  * day's status is read: as the app comes to the front (TanStack Query's
- * focus) and after a daily run is recorded, so today's is dropped once the
- * daily is done. A daily played on the web counts once the app is opened.
- * A tapped reminder opens the daily, from a cold start too.
+ * focus) and after a daily run is recorded, so the reminder for a daily is
+ * dropped once it is done. A daily played on the web counts once the app is opened.
+ * A tapped reminder opens the daily, from a cold start too. However the
+ * session ends, NOTIFICATIONS goes off, so the next account on the phone
+ * starts without it; `signedOut` is false while the session can't be read.
  */
-export function useDailyReminder(signedIn: boolean) {
+export function useDailyReminder(signedIn: boolean, signedOut: boolean) {
   const t = useTranslations();
   const router = useRouter();
-  const { packId, reminder } = useSettings();
+  const { packId, reminder, setReminderOn } = useSettings();
   const on = signedIn && reminder === "on" && packId != null;
   const { data, dataUpdatedAt, isPending } = useQuery({
     ...dailyQuery(packId ?? ""),
     enabled: on,
   });
-  const doneToday = data?.status.doneToday ?? false;
+  const doneDay = data?.status.doneToday ? data.status.day : null;
   const body = t("account.reminder.body");
 
   useEffect(() => {
-    // Waits for the day's status; a failed read schedules today's too.
+    // Waits for the day's status; a failed read leaves no day out.
     if (on && isPending) {
       return;
     }
 
-    void replaceReminders(on ? reminderTimes(new Date(), doneToday) : [], body);
-  }, [on, isPending, doneToday, dataUpdatedAt, body]);
+    void replaceReminders(on ? reminderTimes(new Date(), doneDay) : [], body);
+  }, [on, isPending, doneDay, dataUpdatedAt, body]);
+
+  useEffect(() => {
+    if (signedOut && reminder === "on") {
+      setReminderOn(false);
+    }
+  }, [signedOut, reminder, setReminderOn]);
 
   // Expo Router's pattern for a tapped notification, once signed in so the
   // daily is there to open.

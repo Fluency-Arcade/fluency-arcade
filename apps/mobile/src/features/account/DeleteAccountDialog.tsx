@@ -10,7 +10,6 @@ import { useTranslations } from "use-intl";
 import { PixelButton } from "@/components/ui/PixelButton";
 import { PixelDialog } from "@/components/ui/PixelDialog";
 import { Stik } from "@/features/coach/Stik";
-import { useSettings } from "@/features/settings/SettingsProvider";
 import { useInFlight } from "@/lib/useInFlight";
 import { colors, fonts } from "@/theme/theme";
 
@@ -27,7 +26,6 @@ import { authClient } from "./authClient";
 export function DeleteAccountDialog({ onClose }: { onClose: () => void }) {
   const t = useTranslations();
   const queryClient = useQueryClient();
-  const { setReminderOn } = useSettings();
   const { busy, start, stop } = useInFlight<true>();
   const [failure, setFailure] = useState<FreshSessionFailure | null>(null);
 
@@ -53,9 +51,7 @@ export function DeleteAccountDialog({ onClose }: { onClose: () => void }) {
       stop();
       setFailure(result);
     } else {
-      // As signing out does: no daily reminder for an account that's gone.
       queryClient.clear();
-      setReminderOn(false);
     }
   };
 
