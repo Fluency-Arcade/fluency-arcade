@@ -104,10 +104,12 @@ describe("parseSettings", () => {
     assert.equal(listeningText, "words");
   });
 
-  it("asks for the language again when the remembered one is unknown or can't be chosen", () => {
+  it("asks for the language again when the remembered one is unknown", () => {
     assert.equal(parseSettings({ ...NONE, packId: "xx-en" }).packId, null);
-    // A course for Korean speakers: the app is in English until #1060.
-    assert.equal(parseSettings({ ...NONE, packId: "en-ko" }).packId, null);
+  });
+
+  it("keeps a remembered course for any player language", () => {
+    assert.equal(parseSettings({ ...NONE, packId: "en-ko" }).packId, "en-ko");
   });
 
   it("falls back to Normal for a difficulty it doesn't know", () => {

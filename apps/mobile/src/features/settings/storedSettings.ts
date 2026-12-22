@@ -14,7 +14,7 @@ import {
 } from "@fluency-arcade/core/features/study/studyExercises";
 import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
 import type { Difficulty, Direction } from "@fluency-arcade/core/game/types";
-import { coursesFor } from "@fluency-arcade/core/packs/index";
+import { isPackId } from "@fluency-arcade/core/packs/index";
 import { type Topic, TOPICS } from "@fluency-arcade/core/packs/topics";
 
 import {
@@ -99,9 +99,7 @@ export function parseSettings(stored: StoredStrings): StoredSettings {
   }
 
   return {
-    // The app is in English until #1060: only the courses learned from it.
-    packId:
-      coursesFor("en").find((pack) => pack.id === stored.packId)?.id ?? null,
+    packId: isPackId(stored.packId) ? stored.packId : null,
     difficulty:
       DIFFICULTIES.find((d) => d === stored.difficulty) ?? DEFAULT_DIFFICULTY,
     direction:

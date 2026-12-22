@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { StyleSheet, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useLocale } from "use-intl";
 
 import { useTablet } from "@/lib/useTablet";
 import { colors, GRID_CELL } from "@/theme/theme";
@@ -41,10 +42,12 @@ export function Screen({
 }) {
   const insets = useSafeAreaInsets();
   const tablet = useTablet();
+  const lang = useLocale();
   const margin = game && !tablet ? 0 : 12;
 
   return (
-    <View style={styles.screen}>
+    // The interface language, for VoiceOver (iOS only in React Native).
+    <View style={styles.screen} accessibilityLanguage={lang}>
       <GridBackground />
       <View
         style={[

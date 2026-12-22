@@ -1,7 +1,7 @@
 import { Jua_400Regular } from "@expo-google-fonts/jua/400Regular";
 import { PixelifySans_400Regular } from "@expo-google-fonts/pixelify-sans/400Regular";
 import { PixelifySans_700Bold } from "@expo-google-fonts/pixelify-sans/700Bold";
-import { en } from "@fluency-arcade/core/i18n/en";
+import { courseLang } from "@fluency-arcade/core/i18n/courseLang";
 import * as Sentry from "@sentry/react-native";
 import {
   focusManager,
@@ -12,14 +12,17 @@ import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
-import { Suspense, useEffect } from "react";
+import { type ReactNode, Suspense, useEffect } from "react";
 import { AppState } from "react-native";
-import { IntlProvider } from "use-intl";
 
 import { authClient } from "@/features/account/authClient";
 import { feedbackIntegration } from "@/features/feedback/feedbackIntegration";
-import { SettingsProvider } from "@/features/settings/SettingsProvider";
+import {
+  SettingsProvider,
+  useSettings,
+} from "@/features/settings/SettingsProvider";
 import { StoryStepsProvider } from "@/features/story/StoryStepsProvider";
+import { InterfaceText } from "@/i18n/InterfaceText";
 import { breadcrumbWithoutQuery } from "@/lib/breadcrumbWithoutQuery";
 import { envText } from "@/lib/envText";
 import { ReduceMotionProvider } from "@/lib/ReduceMotionProvider";
@@ -27,10 +30,14 @@ import { colors } from "@/theme/theme";
 
 // Hermes has no Intl.PluralRules, which use-intl needs for the shared ICU
 // plural messages ("# ITEMS", "Due again in # days"): the polyfill adds it,
-// with English, the only interface language (ADR 0023). Matt approved it
-// (2026-12-08). Formatters are made at render, after every import has run.
+// with the rules of every interface language (`INTERFACE_LANGS`; ADR 0023, ADR 0037).
+// Matt approved it (2026-12-08). Formatters are made at render, after every
+// import has run.
 import "@formatjs/intl-pluralrules/polyfill.js";
 import "@formatjs/intl-pluralrules/locale-data/en.js";
+import "@formatjs/intl-pluralrules/locale-data/es.js";
+import "@formatjs/intl-pluralrules/locale-data/fr.js";
+import "@formatjs/intl-pluralrules/locale-data/ko.js";
 
 // Crash and error reports, with the web's privacy (ADR 0020,
 // `apps/web/src/config/sentry.ts`): with no EXPO_PUBLIC_SENTRY_DSN (a
@@ -132,9 +139,16 @@ function Screens() {
   );
 }
 
+/** The interface text in the chosen course's base language (ADR 0037); English before one is chosen. */
+function CourseText({ children }: { children: ReactNode }) {
+  const { packId } = useSettings();
+
+  return <InterfaceText lang={courseLang(packId)}>{children}</InterfaceText>;
+}
+
 /**
- * The app's frame: the two fonts, the English interface text (ADR 0023), the
- * remembered settings, what is read of the account, story mode's steps
+ * The app's frame: the two fonts, the remembered settings, the interface
+ * text in the chosen course's base language, what is read of the account, story mode's steps
  * opened, and the screens, which change with no slide
  * (pixel style: no smooth motion).
  */
@@ -161,20 +175,22 @@ function RootLayout() {
   }
 
   return (
-    <IntlProvider locale="en" messages={en} timeZone="UTC">
+    <>
       <StatusBar style="light" />
       <Suspense fallback={null}>
         <QueryClientProvider client={queryClient}>
           <SettingsProvider>
-            <StoryStepsProvider>
-              <ReduceMotionProvider>
-                <Screens />
-              </ReduceMotionProvider>
-            </StoryStepsProvider>
+            <CourseText>
+              <StoryStepsProvider>
+                <ReduceMotionProvider>
+                  <Screens />
+                </ReduceMotionProvider>
+              </StoryStepsProvider>
+            </CourseText>
           </SettingsProvider>
         </QueryClientProvider>
       </Suspense>
-    </IntlProvider>
+    </>
   );
 }
 

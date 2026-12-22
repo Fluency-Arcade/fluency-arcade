@@ -10,6 +10,14 @@ function rowsOf<T>(options: readonly T[], cols: number): (T | null)[][] {
   );
 }
 
+/** One option: `lang` names a label in a language of its own. */
+type ToggleOption<T> = {
+  value: T;
+  label: string;
+  off?: boolean;
+  lang?: string;
+};
+
 /**
  * A one-of-several switch: its options side by side, the chosen one gold
  * (or teal). Choosing another ticks (ADR 0016). An `off` option doesn't
@@ -29,7 +37,7 @@ export function ToggleRow<T extends string>({
 }: {
   /** The group's name, for screen readers. */
   label: string;
-  options: readonly { value: T; label: string; off?: boolean }[];
+  options: readonly ToggleOption<T>[];
   value: T;
   onChange: (value: T) => void;
   /** On the light board, where the options are in ink; otherwise on the dark grid. */
@@ -78,6 +86,7 @@ export function ToggleRow<T extends string>({
                 ]}
               >
                 <Text
+                  accessibilityLanguage={option.lang}
                   numberOfLines={grid ? 2 : undefined}
                   style={
                     grid
