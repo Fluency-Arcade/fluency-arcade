@@ -1,13 +1,5 @@
 import type { SpellNumber } from "../game/minigames/numbers/spelling.ts";
-import enEsFeedback from "./en-es/feedback.json" with { type: "json" };
-import enEsMatching from "./en-es/matching.json" with { type: "json" };
-import enEsMeta from "./en-es/meta.json" with { type: "json" };
-import enFrFeedback from "./en-fr/feedback.json" with { type: "json" };
-import enFrMatching from "./en-fr/matching.json" with { type: "json" };
-import enFrMeta from "./en-fr/meta.json" with { type: "json" };
-import enKoFeedback from "./en-ko/feedback.json" with { type: "json" };
-import enKoMeta from "./en-ko/meta.json" with { type: "json" };
-import { englishCourse } from "./englishCourse.ts";
+import { ENGLISH_COURSES } from "./englishCourses.ts";
 import esEnFeedback from "./es-en/feedback.json" with { type: "json" };
 import esEnMatching from "./es-en/matching.json" with { type: "json" };
 import esEnMeta from "./es-en/meta.json" with { type: "json" };
@@ -32,7 +24,6 @@ import type {
   GapPrompt,
   Item,
   LanguagePack,
-  Layer,
   MatchingSettings,
   PackContent,
   PackMeta,
@@ -151,29 +142,7 @@ const PACKS: Record<string, PackEntry> = {
       (await import("./zh-en/script.ts")).scriptTones,
     spellNumber: spellChinese,
   },
-  "en-ko": englishCourse(
-    { meta: enKoMeta as Layer["meta"], feedback: enKoFeedback },
-    () => import("./en-ko/content.ts"),
-    () => import("./en-ko/story.ts"),
-  ),
-  "en-es": englishCourse(
-    {
-      meta: enEsMeta as Layer["meta"],
-      feedback: enEsFeedback,
-      matching: enEsMatching as MatchingSettings,
-    },
-    () => import("./en-es/content.ts"),
-    () => import("./en-es/story.ts"),
-  ),
-  "en-fr": englishCourse(
-    {
-      meta: enFrMeta as Layer["meta"],
-      feedback: enFrFeedback,
-      matching: enFrMatching as MatchingSettings,
-    },
-    () => import("./en-fr/content.ts"),
-    () => import("./en-fr/story.ts"),
-  ),
+  ...ENGLISH_COURSES,
 };
 
 /** Every course a player can choose, whatever language they speak. */
