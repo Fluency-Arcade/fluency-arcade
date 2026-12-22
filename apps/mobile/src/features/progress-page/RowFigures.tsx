@@ -82,14 +82,18 @@ export function useRowFigures(
             change: t("progressPage.breakdown.change", { n }),
           }),
         ];
+  // A grammar row's label sentence starts with its name.
   const said = [
-    spoken,
-    point?.said ??
-      [
-        topic?.aria ??
-          t("progressPage.breakdown.solidAria", { n: series.solid }),
-        ...thisWeek(solidChange),
-      ].join(", "),
+    ...(point
+      ? [point.said]
+      : [
+          spoken,
+          [
+            topic?.aria ??
+              t("progressPage.breakdown.solidAria", { n: series.solid }),
+            ...thisWeek(solidChange),
+          ].join(", "),
+        ]),
     [
       right === null
         ? t("progressPage.rings.none")
