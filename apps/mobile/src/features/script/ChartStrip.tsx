@@ -44,8 +44,14 @@ export function ChartStrip({
   const fullCell = Math.floor(
     (width - (FULL_COLUMNS - 1) * FULL_GAP) / FULL_COLUMNS,
   );
-  // Fits inside the cell's borders: on a 320dp phone a cell is 18 wide, and a 16 kana was cut off there (#1052).
-  const fullLetter = Math.min(FULL_LETTER, fullCell - 2 * FULL_BORDER - 2);
+  /*
+   * The letter's line box is the cell's inside, and its size fits in it: a
+   * CJK line box is taller than its font size, so on a 320dp phone (cells 18
+   * wide) a kana's foot went under the border (#1052). At least 1 before the
+   * first layout, when the width is still 0.
+   */
+  const fullInside = Math.max(1, fullCell - 2 * FULL_BORDER);
+  const fullLetter = Math.max(1, Math.min(FULL_LETTER, fullInside - 2));
   const done = letters.filter((l) => chartMark(state, l.group) === "done");
 
   return (
@@ -76,7 +82,10 @@ export function ChartStrip({
               t={{ text: l.letter, lang: language.code, dir: language.dir }}
               style={[
                 styles.letter,
-                full && { fontSize: fullLetter },
+                full && [
+                  styles.fullLetter,
+                  { fontSize: fullLetter, lineHeight: fullInside },
+                ],
                 mark !== "later" && styles.letterLit,
               ]}
             />
@@ -119,5 +128,6 @@ const styles = StyleSheet.create({
     boxShadow: pixelShadow(3, colors.accent),
   },
   letter: { fontSize: 14, color: colors.line },
+  fullLetter: { includeFontPadding: false, textAlignVertical: "center" },
   letterLit: { color: colors.ink },
 });
