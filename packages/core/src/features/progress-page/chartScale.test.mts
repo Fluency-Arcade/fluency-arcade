@@ -7,7 +7,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { barHeights, rightLow, roundUp } from "./chartScale.ts";
+import { barHeights, rightLow, roundUp, sparkHeights } from "./chartScale.ts";
 
 describe("roundUp", () => {
   it("is the smallest step at or above the highest value, at least one step", () => {
@@ -32,5 +32,23 @@ describe("barHeights", () => {
   it("places each value between the axis ends, 0 to 1, a missing one at 0", () => {
     assert.deepEqual(barHeights([60, 80, null, 100], 60, 100), [0, 0.5, 0, 1]);
     assert.deepEqual(barHeights([0, 5], 0, 0), [0, 0]);
+  });
+});
+
+describe("sparkHeights", () => {
+  const at = (solid: number, right: number | null) => ({ solid, right });
+
+  it("draws a row's SOLID items against its most, rounded up", () => {
+    assert.deepEqual(
+      sparkHeights("topic", [at(1, 0.5), at(2, 1), at(4, 0)]),
+      [0.25, 0.5, 1],
+    );
+  });
+
+  it("draws a grammar row's share right, a point without answers an empty slot", () => {
+    assert.deepEqual(
+      sparkHeights("grammar", [at(0, 0.5), at(1, null), at(1, 0)]),
+      [0.5, null, 0],
+    );
   });
 });

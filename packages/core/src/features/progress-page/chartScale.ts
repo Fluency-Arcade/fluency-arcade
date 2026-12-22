@@ -1,4 +1,5 @@
 /** The Progress page's chart scales (board Pg53DChart): each axis's ends, and bar heights between them. */
+import type { Breakdown } from "./breakdown.ts";
 
 const shown = (values: readonly (number | null)[]) =>
   values.filter((v) => v !== null);
@@ -31,4 +32,26 @@ export function barHeights(
       ? 0
       : Math.min(1, Math.max(0, (v - low) / (high - low))),
   );
+}
+
+/**
+ * A BREAKDOWN row's small chart, each bar 0 to 1: its SOLID items at each
+ * point against its most, rounded up; a grammar row's share right, being
+ * one item, a point without answers null (an empty slot).
+ */
+export function sparkHeights(
+  by: Breakdown,
+  points: readonly { solid: number; right: number | null }[],
+): (number | null)[] {
+  if (by === "grammar") {
+    const right = points.map((pt) => pt.right);
+
+    return barHeights(right, 0, 1).map((h, i) =>
+      right[i] === null ? null : h,
+    );
+  }
+
+  const solid = points.map((pt) => pt.solid);
+
+  return barHeights(solid, 0, roundUp(solid, 1));
 }
