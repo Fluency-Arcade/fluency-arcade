@@ -95,11 +95,15 @@ async function moveViewport(page: Page, area: typeof KEYBOARD_UP) {
   }, area);
 }
 
+/** A game's BACK in its bar: "Back", or, in an arcade game's round, "Back to the ready screen" (#1175). */
+const gameBack = (page: Page) =>
+  page.getByRole("button", {
+    name: new RegExp(`^(${en.nav.backAria}|${en.nav.backToReadyAria})$`),
+  });
+
 /** The game re-lays itself out on the next render, so both edges are polled. */
 async function expectAboveKeyboard(page: Page, bottom: Locator) {
-  const modeBar = page
-    .getByRole("button", { name: en.nav.backAria, exact: true })
-    .locator("..");
+  const modeBar = gameBack(page).locator("..");
 
   await expect
     .poll(async () => {
@@ -419,9 +423,7 @@ test.describe("Ticket office written, in Chinese", () => {
 test("A duel stays put when Safari bounces with no keyboard", async ({
   page,
 }) => {
-  const modeBar = page
-    .getByRole("button", { name: en.nav.backAria, exact: true })
-    .locator("..");
+  const modeBar = gameBack(page).locator("..");
 
   await startNumbers(page);
 
