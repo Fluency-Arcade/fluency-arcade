@@ -2,16 +2,16 @@ import {
   type Breakdown,
   type BreakdownRow as Row,
   breakdownsOf,
-  type RowKey,
-  rowKeys,
 } from "@fluency-arcade/core/features/progress-page/breakdown";
+import { readBy } from "@fluency-arcade/core/features/progress-page/progressParams";
 import type { ProgressWindow } from "@fluency-arcade/core/features/progress-page/progressSeries";
-import { rowName } from "@fluency-arcade/core/features/progress-page/rowName";
 import { focusKindName } from "@fluency-arcade/core/features/wordbook/focusKindName";
-import { getPackShell } from "@fluency-arcade/core/packs/index";
+import { offeredTopics } from "@fluency-arcade/core/game/minigames/shared/topicWords";
+import { getPackShell, loadPack } from "@fluency-arcade/core/packs/index";
+import { type Topic, TOPICS } from "@fluency-arcade/core/packs/topics";
 import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
-import { useState } from "react";
+import { Suspense, use } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
@@ -19,95 +19,43 @@ import { LoadFailed } from "@/features/wordbook/Messages";
 import { breakdownQuery } from "@/features/wordbook/wordbookQueries";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
-import { BreakdownRow, TABLE_PAD } from "./BreakdownRow";
+import { TABLE_PAD } from "./BreakdownRow";
+import { Rows, rowsStyle } from "./BreakdownRows";
 import { progressStyles as p } from "./progressStyles";
-import { RowCharts } from "./RowCharts";
 import { Tabs } from "./Tabs";
 
-/** The app's switches: GAME, DIFFICULTY and PROMPT; TOPIC and GRAMMAR rows come with #1034. */
-const NONE_OFFERED = { topics: [], grammar: [] };
+/** The switches a pack offering these topics shows: GAME, DIFFICULTY, PROMPT and TOPIC; the app has no GRAMMAR rows. */
+const appBreakdowns = (topics: readonly Topic[]) =>
+  breakdownsOf({ topics, grammar: [] });
 
-/** The breakdowns the app's table offers, which its `by` route param names. */
-export const APP_BREAKDOWNS = breakdownsOf(NONE_OFFERED);
+/** The most the app's table offers, which its `by` route param names: TOPIC with every topic. */
+export const APP_BREAKDOWNS = appBreakdowns(TOPICS);
 
 /**
- * Every row of the breakdown, each opening to its charts and closing the
- * one open before, as the Wordbook's rows do; while `rows` loads (null)
- * every name is in place and the figures are flat blocks.
+ * The table with its switch and caption: the rows once read, their
+ * skeleton while they load (`rows` null, the pack's too), the load-failed
+ * line with RETRY if the read fails.
  */
-function Rows({
+function Table({
   packId,
   window,
   by,
+  topics,
   rows,
+  failed,
 }: {
   packId: string;
   window: ProgressWindow;
   by: Breakdown;
+  topics: readonly Topic[];
   rows: Row[] | null;
-}) {
-  const t = useTranslations();
-  const [open, setOpen] = useState<string | null>(null);
-  const pack = getPackShell(packId);
-  const entries: { k: RowKey; row: Row | null }[] = rows
-    ? rows.map((row) => ({ k: row, row }))
-    : rowKeys(by, NONE_OFFERED).map((k) => ({ k, row: null }));
-
-  return (
-    <View style={styles.rows}>
-      {entries.map(({ k, row }) => {
-        // The app has no grammar rows yet (#1034).
-        if (k.by === "grammar") {
-          return null;
-        }
-
-        const { name, spoken, where } = rowName(k, pack, t);
-        const isOpen = open === k.key && row?.series != null;
-
-        return (
-          <BreakdownRow
-            key={k.key}
-            name={name}
-            spoken={spoken}
-            row={row}
-            open={isOpen}
-            onToggle={() => {
-              setOpen(isOpen ? null : k.key);
-            }}
-          >
-            {row?.series && (
-              <RowCharts window={window} series={row.series} where={where} />
-            )}
-          </BreakdownRow>
-        );
-      })}
-    </View>
-  );
-}
-
-/**
- * BREAKDOWN under PACK COVERAGE (#1055, round 53 option D's phone board
- * `Pg53DTable`): the GAME / DIFFICULTY / PROMPT switch, which sets the
- * screen's `by` route param, a caption, a row per game, difficulty or
- * prompt kind, and a line on what counts. A new breakdown or window shows
- * the rows' skeleton until they are read; a failed read the load-failed
- * line with RETRY.
- */
-export function BreakdownTable({
-  packId,
-  window,
-  by,
-}: {
-  packId: string;
-  window: ProgressWindow;
-  by: Breakdown;
+  /** The read failed: its RETRY. */
+  failed: (() => void) | null;
 }) {
   const t = useTranslations();
   const router = useRouter();
-  const { data, isError, refetch } = useQuery(
-    breakdownQuery(packId, window, by),
-  );
   const pack = getPackShell(packId);
+  const shared = { packId, window, by, topics };
 
   return (
     <View style={styles.table}>
@@ -117,7 +65,7 @@ export function BreakdownTable({
         </Text>
         <Tabs
           label={t("progressPage.breakdown.switchLabel")}
-          options={APP_BREAKDOWNS.map((b) => ({
+          options={appBreakdowns(topics).map((b) => ({
             value: b,
             label: t(`progressPage.breakdown.by.${b}`),
           }))}
@@ -132,14 +80,11 @@ export function BreakdownTable({
           per: t(`progressPage.per.${window}`),
         })}
       </Text>
-      {data ? (
-        <Rows key={by} packId={packId} window={window} by={by} rows={data} />
-      ) : isError ? (
-        <View style={styles.rows}>
-          <LoadFailed
-            text={t("progressPage.loadFailed")}
-            onRetry={() => void refetch()}
-          />
+      {rows ? (
+        <Rows key={by} {...shared} rows={rows} />
+      ) : failed ? (
+        <View style={rowsStyle}>
+          <LoadFailed text={t("progressPage.loadFailed")} onRetry={failed} />
         </View>
       ) : (
         <>
@@ -155,7 +100,7 @@ export function BreakdownTable({
             importantForAccessibility="no-hide-descendants"
             pointerEvents="none"
           >
-            <Rows packId={packId} window={window} by={by} rows={null} />
+            <Rows {...shared} rows={null} />
           </View>
         </>
       )}
@@ -166,6 +111,70 @@ export function BreakdownTable({
         })}
       </Text>
     </View>
+  );
+}
+
+/** The table once the pack's words are in: its offered topics, TOPIC's rows, and the rows read for `by`, GAME if the pack offers no topics. */
+function PackTable({
+  packId,
+  window,
+  by,
+}: {
+  packId: string;
+  window: ProgressWindow;
+  by: Breakdown;
+}) {
+  const topics = offeredTopics(use(loadPack(packId)), "words");
+  const shown = readBy({ by }, appBreakdowns(topics));
+  const { data, isError, refetch } = useQuery(
+    breakdownQuery(packId, window, shown, topics),
+  );
+
+  return (
+    <Table
+      packId={packId}
+      window={window}
+      by={shown}
+      topics={topics}
+      rows={data ?? null}
+      failed={isError ? () => void refetch() : null}
+    />
+  );
+}
+
+/**
+ * BREAKDOWN under PACK COVERAGE (#1055, round 53 option D's phone board
+ * `Pg53DTable`): the GAME / DIFFICULTY / PROMPT / TOPIC switch (#1034),
+ * which sets the screen's `by` route param, a caption, a row per game,
+ * difficulty, prompt kind or offered topic, and a line on what counts. A
+ * new breakdown or window shows the rows' skeleton until they are read;
+ * a failed read the load-failed line with RETRY. Until the pack's words
+ * are in, the skeleton holds every topic's room (each pack offers them all).
+ */
+export function BreakdownTable({
+  packId,
+  window,
+  by,
+}: {
+  packId: string;
+  window: ProgressWindow;
+  by: Breakdown;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <Table
+          packId={packId}
+          window={window}
+          by={by}
+          topics={TOPICS}
+          rows={null}
+          failed={null}
+        />
+      }
+    >
+      <PackTable packId={packId} window={window} by={by} />
+    </Suspense>
   );
 }
 
@@ -192,7 +201,6 @@ const styles = StyleSheet.create({
     lineHeight: 21,
     color: colors.softInk,
   },
-  rows: { borderTopWidth: 3, borderColor: colors.ink },
   foot: {
     paddingTop: 12,
     paddingHorizontal: TABLE_PAD,
