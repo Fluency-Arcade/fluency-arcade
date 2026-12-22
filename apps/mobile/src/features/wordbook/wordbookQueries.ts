@@ -17,6 +17,7 @@ import {
   appWordbookFromJson,
   wordStatsFromJson,
 } from "@fluency-arcade/core/features/wordbook/wordbookJson";
+import type { Topic } from "@fluency-arcade/core/packs/topics";
 import { queryOptions } from "@tanstack/react-query";
 
 import { api } from "@/features/account/api";
@@ -87,14 +88,16 @@ export const progressQuery = (packId: string, window: ProgressWindow) =>
 
 /**
  * The signed-in account's BREAKDOWN rows in one pack (#1055): every game,
- * difficulty or prompt kind's figures over the window, from the web's
- * breakdown route. Read again when the app comes back to the front, as
+ * difficulty, prompt kind or offered topic's (#1034) figures over the
+ * window, from the web's breakdown route. Read again when the app comes back to the front, as
  * the Wordbook is.
  */
 export const breakdownQuery = (
   packId: string,
   window: ProgressWindow,
   by: Breakdown,
+  /** The pack's offered topics, TOPIC's rows. */
+  topics: readonly Topic[],
 ) =>
   queryOptions({
     queryKey: ["breakdown", packId, window, by],
@@ -102,10 +105,10 @@ export const breakdownQuery = (
       const response = await api(
         `/api/packs/${encodeURIComponent(packId)}/progress/breakdown?window=${window}&by=${by}`,
       );
-      // The app offers no TOPIC or GRAMMAR rows yet (#1034).
+      // The app offers no GRAMMAR rows.
       const rows = breakdownFromJson(
         await response.json(),
-        rowKeys(by, { topics: [], grammar: [] }),
+        rowKeys(by, { topics, grammar: [] }),
       );
 
       if (!rows) {

@@ -2,6 +2,7 @@ import type { BreakdownRow } from "@fluency-arcade/core/features/progress-page/b
 import { points } from "@fluency-arcade/core/features/progress-page/chartPlots";
 import { rightChange } from "@fluency-arcade/core/features/progress-page/progressSeries";
 import { slowPips } from "@fluency-arcade/core/features/progress-page/ring";
+import { topicSolid } from "@fluency-arcade/core/features/progress-page/topicSolid";
 import type { Label } from "@fluency-arcade/core/features/wordbook/itemLabel";
 import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
 import type { ReactNode } from "react";
@@ -115,7 +116,8 @@ export async function RowLines({
   );
   const week = row?.week ?? null;
   const slow = points(series?.window.tooSlow ?? null);
-  const words = row?.words ?? null;
+  const topic =
+    series && topicSolid(series.solid, row?.words ?? null, spoken, t);
   const label = row?.label ?? null;
 
   return (
@@ -129,25 +131,8 @@ export async function RowLines({
             <PointLabel spoken={spoken} label={label} locale={locale} />
           ) : (
             <>
-              <span
-                className={b.value}
-                aria-label={
-                  words === null
-                    ? undefined
-                    : t("progressPage.breakdown.topicSolidAria", {
-                        solid: series.solid,
-                        words,
-                        share: Math.round((100 * series.solid) / words),
-                        name: spoken,
-                      })
-                }
-              >
-                {words === null
-                  ? t("progressPage.count", { n: series.solid })
-                  : t("progressPage.breakdown.topicSolid", {
-                      solid: series.solid,
-                      words,
-                    })}
+              <span className={b.value} aria-label={topic?.aria}>
+                {topic?.value ?? t("progressPage.count", { n: series.solid })}
               </span>
               {chip(week?.solidChange ?? null)}
             </>
