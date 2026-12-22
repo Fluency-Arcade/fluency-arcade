@@ -77,6 +77,8 @@ export function WordbiesInput({
           className={`${styles.answerField} ${w.field} ${wrongKey ? (wrongKey % 2 ? w.wrong : w.wrongAgain) : ""}`}
         >
           <TextInput
+            // BACK to the ready screen empties it, as GO does.
+            key={phase === "idle" ? "ready" : "run"}
             ref={inputRef}
             label={t("inputLabel")}
             freshKey={freshKey}
