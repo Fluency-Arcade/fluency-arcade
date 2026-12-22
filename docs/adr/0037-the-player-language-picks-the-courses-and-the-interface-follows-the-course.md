@@ -12,7 +12,9 @@ English for Korean speakers (`en-ko`) is built from the shared English course an
 
 **Every interface language has every message.** `packages/core/src/i18n/ko.ts` is checked against `en.ts`'s shape (`satisfies InterfaceText`), so a missing or extra key fails the type check, and a PR that adds or changes interface text writes it in every interface language file. Korean copy is plain polite Korean (해요체); game names are translated.
 
-**Not yet:** the mobile app keeps the English courses and English interface (#1060); other interface languages (#1062–#1066); emails stay English.
+**The mobile app does the same (#1060).** Its player language is the account's I SPEAK, read from Better Auth's session (`playerLang`, an additional field like `username`), else the device's preferred languages (`expo-localization`); I SPEAK is saved through `POST /api/account/player-lang`, the same change as the web's server action. Its use-intl provider takes the chosen course's base language (`courseLang` in core) and reads the same message files as the web, and its language step is in the player language.
+
+**Not yet:** other interface languages (#1062–#1066); emails stay English.
 
 ## Considered options
 

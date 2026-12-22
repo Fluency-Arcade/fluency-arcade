@@ -13,11 +13,13 @@ import { useTranslations } from "use-intl";
 import { Screen } from "@/components/Screen";
 import { PixelButton } from "@/components/ui/PixelButton";
 import { useSettings } from "@/features/settings/SettingsProvider";
+import { InterfaceText } from "@/i18n/InterfaceText";
 import { goBack } from "@/lib/goBack";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
 import { LogoRise } from "./LogoRise";
 import { PackFlag } from "./PackFlag";
+import { usePlayerLang } from "./usePlayerLang";
 
 const COLUMNS = 3;
 const GAP = 12;
@@ -29,16 +31,37 @@ const LIFT = 6;
 /**
  * The language step: the first screen until a language is chosen, and the
  * only place to choose another one (from the hub, with `< BACK`). One flag
- * tile per pack, the chosen one picked at first; CONTINUE remembers the
- * picked pack on the device and opens the hub.
+ * tile per course for the player language, in its words whatever the
+ * chosen course's language (ADR 0037); one course is one tile, centred.
  */
 export function LanguageStep({ withBack = false }: { withBack?: boolean }) {
+  const lang = usePlayerLang();
+
+  return (
+    <InterfaceText lang={lang}>
+      <Step
+        withBack={withBack}
+        courses={coursesFor(lang).map((pack) => pack.id)}
+      />
+    </InterfaceText>
+  );
+}
+
+/**
+ * The step's screen: the chosen course picked at first if it is one of
+ * `courses`, else the first; CONTINUE remembers the picked pack on the
+ * device and opens the hub.
+ */
+function Step({ withBack, courses }: { withBack: boolean; courses: string[] }) {
   const t = useTranslations();
   const router = useRouter();
   const { packId, choosePack } = useSettings();
-  // Only the player's own pick is state; until then the chosen pack is picked.
+  // Only the player's own pick is state; until then the chosen pack is
+  // picked if it is one of the courses, else the first.
   const [picked, setPicked] = useState<string | null>(null);
-  const value = picked ?? packId;
+  const value =
+    picked ??
+    (packId != null && courses.includes(packId) ? packId : courses.at(0));
   const { width } = useWindowDimensions();
   const tileWidth = Math.floor(
     (width - SIDES - LIFT - GAP * (COLUMNS - 1)) / COLUMNS,
@@ -74,13 +97,12 @@ export function LanguageStep({ withBack = false }: { withBack?: boolean }) {
           accessibilityLabel={t("nav.languagesLabel")}
           style={styles.tiles}
         >
-          {/* The app is in English until #1060: the courses learned from it. */}
-          {coursesFor("en").map((pack) => (
+          {courses.map((id) => (
             <PackTile
-              key={pack.id}
-              id={pack.id}
+              key={id}
+              id={id}
               width={tileWidth}
-              on={pack.id === value}
+              on={id === value}
               onPick={setPicked}
             />
           ))}

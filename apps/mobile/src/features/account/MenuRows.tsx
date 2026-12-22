@@ -169,7 +169,7 @@ export function LanguageRow({
         <LangText
           t={langText(target, target.nativeName)}
           numberOfLines={1}
-          style={styles.language}
+          style={menuStyles.langValue}
         />
       }
       label={`${t("account.menu.language")}: ${target.name}`}
@@ -215,7 +215,6 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
     color: colors.softInk,
   },
-  language: { flexShrink: 1, fontSize: 15, color: colors.muted },
   done: { backgroundColor: colors.track },
   doneName: { color: colors.muted },
   doneValue: { flexDirection: "row", alignItems: "center", gap: 6 },

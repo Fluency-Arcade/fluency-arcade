@@ -12,7 +12,7 @@ import {
   Text,
   View,
 } from "react-native";
-import { useTranslations } from "use-intl";
+import { useLocale, useTranslations } from "use-intl";
 
 import { PixelButton } from "@/components/ui/PixelButton";
 import { useReduceMotion } from "@/lib/useReduceMotion";
@@ -41,6 +41,7 @@ export function FilterDialog({
   onClose: () => void;
 }) {
   const t = useTranslations();
+  const lang = useLocale();
   const reduce = useReduceMotion();
 
   return (
@@ -50,7 +51,12 @@ export function FilterDialog({
       onRequestClose={onClose}
     >
       <View style={styles.backdrop}>
-        <View style={styles.dialog} accessibilityViewIsModal>
+        <View
+          style={styles.dialog}
+          accessibilityViewIsModal
+          // The interface language, for VoiceOver (iOS only in React Native).
+          accessibilityLanguage={lang}
+        >
           <View style={styles.head}>
             <Text accessibilityRole="header" style={styles.title}>
               {t("wordbook.filterTitle")}
