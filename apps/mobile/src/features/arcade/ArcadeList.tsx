@@ -77,10 +77,9 @@ function Card({
 }) {
   const t = useTranslations();
   const router = useRouter();
-  const language = pack.meta.target.name;
   // Wordbies' best is kept under its own id, the game's.
   const { data: best } = useQuery(bestQuery(pack.meta.id, game));
-  const [name, line] = cardText(t, game, language);
+  const [name, line] = cardText(t, game);
 
   return (
     <ArcadeCard
@@ -88,7 +87,11 @@ function Card({
       name={name}
       line={line}
       best={best}
-      note={off ? t("arcadePage.noVoice", { language }) : null}
+      note={
+        off
+          ? t("arcadePage.noVoice", { language: pack.meta.target.name })
+          : null
+      }
       onPress={() => router.push(arcadeRoute(game))}
     />
   );

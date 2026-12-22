@@ -1,6 +1,5 @@
 /**
- * Unit tests for a minigame's name in the app: the web's, except Typing
- * race, which the app still plays plain.
+ * Unit tests for a minigame's name in the app: the web's.
  *
  *   pnpm test
  */
@@ -16,8 +15,8 @@ describe("minigameName", () => {
     assert.equal(minigameName(t, "listening"), "modes.listening");
   });
 
-  it("names Typing race the app's own way", () => {
-    assert.equal(minigameName(t, "typing-race"), "race.appName");
+  it("names Typing race Avalanche run, as the web does (#1187)", () => {
+    assert.equal(minigameName(t, "typing-race"), "modes.typing-race");
   });
 
   it("names the other minigames as the web does", () => {
