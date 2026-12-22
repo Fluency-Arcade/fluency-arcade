@@ -1,0 +1,506 @@
+[
+  {
+    "itemId": "water.물",
+    "note": "動詞の to water は「(植物に)水をやる」という意味にもなります。"
+  },
+  {
+    "itemId": "time.시간-때",
+    "note": "時刻・時間としての time です。「1時間」のように60分を数えるときは hour を使います。"
+  },
+  {
+    "itemId": "back.등-신체",
+    "note": "体の「背中」です。「後ろへ、元の所へ」という意味の back とは別に覚えましょう。"
+  },
+  {
+    "itemId": "way.방법",
+    "note": "ここでは「方法」の意味です。way は「道、方向」の意味でも使います。"
+  },
+  {
+    "itemId": "work.일",
+    "note": "名詞の work は「仕事」、to work は「働く」です。"
+  },
+  {
+    "itemId": "to-work.일하다",
+    "note": "人が「働く」ときの to work です。機械が「動く」ときも to work を使います。"
+  },
+  {
+    "itemId": "to-work.작동하다",
+    "note": "機械が「動く、作動する」ときの to work です。人が「働く」ときも to work を使います。"
+  },
+  {
+    "itemId": "room.방",
+    "note": "家の「部屋」です。room には「空間、余裕」という意味もあります。"
+  },
+  {
+    "itemId": "watch.손목시계",
+    "note": "腕につける「腕時計」です。壁や机の上の時計は clock です。"
+  },
+  {
+    "itemId": "clock.시계",
+    "note": "壁や机の上の「時計」です。腕時計は watch です。"
+  },
+  {
+    "itemId": "to-watch.지켜보다",
+    "note": "動いているものを「じっと見る」ときに使います。腕時計も watch といいます。"
+  },
+  {
+    "itemId": "to-see.보다",
+    "note": "自然に「見える」ときは to see、意識して見守るときは to watch です。"
+  },
+  {
+    "itemId": "to-look.바라보다",
+    "note": "視線を向けるときは to look at ... と言います。見守るのは to watch です。"
+  },
+  {
+    "itemId": "to-look-for.찾아보다",
+    "note": "to look for は「探している最中」、to find は「見つける」です。"
+  },
+  {
+    "itemId": "to-find.찾다",
+    "note": "to find は「見つける」という結果を表します。探している最中は to look for です。"
+  },
+  {
+    "itemId": "to-say.말하다",
+    "note": "言った内容に注目するときは say something です。相手を示すときは to tell を使います。"
+  },
+  {
+    "itemId": "to-tell.알려주다",
+    "note": "聞く相手がすぐ後ろに来ます: tell me。内容だけを言うときは to say です。"
+  },
+  {
+    "itemId": "to-talk.이야기하다",
+    "note": "互いに話すときは to talk、言語を話すときは to speak を使います。"
+  },
+  {
+    "itemId": "to-speak.말하다",
+    "note": "言語を「話す」ときは speak English のように to speak を使います。"
+  },
+  {
+    "itemId": "to-hear.듣다",
+    "note": "音が自然に耳に入るときは to hear、耳を傾けるときは to listen to です。"
+  },
+  {
+    "itemId": "to-listen.귀-기울이다",
+    "note": "ふつう to listen to ... の形で使います。自然に聞こえるのは to hear です。"
+  },
+  {
+    "itemId": "second.초",
+    "note": "時間の「秒」です。second には「2番目の」という意味もあります。"
+  },
+  {
+    "itemId": "minute.분",
+    "note": "時間の「分」です。形容詞の minute (発音が違う) は「ごく小さい」という意味です。"
+  },
+  {
+    "itemId": "party.파티",
+    "note": "お祝いの「パーティー」です。party には「政党、一行」という意味もあります。"
+  },
+  {
+    "itemId": "story.이야기",
+    "note": "「物語」です。アメリカ英語では story が建物の「階」も表します。"
+  },
+  {
+    "itemId": "to-call.전화하다",
+    "note": "電話をかけるときの to call です。to call は「〜と呼ぶ」という意味もあります。"
+  },
+  {
+    "itemId": "to-leave.떠나다",
+    "note": "「去る」という意味です。物を「置いていく」ときも to leave を使います。"
+  },
+  {
+    "itemId": "to-miss.그리워하다",
+    "note": "人を「恋しく思う」ときの to miss です。バスに「乗り遅れる」ときも to miss です。"
+  },
+  {
+    "itemId": "to-miss.놓치다",
+    "note": "バスに「乗り遅れる」ときの to miss です。人を「恋しく思う」ときも to miss です。"
+  },
+  {
+    "itemId": "to-play.놀다",
+    "note": "遊びやスポーツをするときは to play を使います。楽器を弾くときも to play です。"
+  },
+  {
+    "itemId": "to-play.연주하다",
+    "note": "楽器の演奏は play the piano のように言います。遊ぶときも to play です。"
+  },
+  {
+    "itemId": "to-rest.쉬다",
+    "note": "「休む」という意味です。the rest は「残り」という意味になります。"
+  },
+  {
+    "itemId": "right.맞다",
+    "note": "「正しい」という意味です。方向の「右」も right です。"
+  },
+  {
+    "itemId": "right.오른쪽의",
+    "note": "「右」という意味です。「正しい」という意味の right もあります。"
+  },
+  {
+    "itemId": "left.왼쪽의",
+    "note": "「左」という意味です。left は leave (去る) の過去形でもあります。"
+  },
+  {
+    "itemId": "mean.못되다",
+    "note": "「意地悪な」という意味です。to mean (意味する) とはまったく別の語です。"
+  },
+  {
+    "itemId": "to-mean.의미하다",
+    "note": "「意味する」という意味です。形容詞の mean は「意地悪な」です。"
+  },
+  {
+    "itemId": "fine.괜찮다",
+    "note": "「元気な、大丈夫な」という意味です。名詞の fine は「罰金」です。"
+  },
+  {
+    "itemId": "kind.친절하다",
+    "note": "「優しい、親切な」という意味です。a kind of は「〜の一種」という意味です。"
+  },
+  {
+    "itemId": "old.낡다",
+    "note": "物が「古い」ときに使います。「年を取った」という意味の old もあります。"
+  },
+  {
+    "itemId": "old.늙다",
+    "note": "人や動物が「年を取った」ときに使います。反対は young、古い物の反対は new です。"
+  },
+  {
+    "itemId": "hard.단단하다",
+    "note": "「硬い」という意味です。「難しい」という意味の hard もあります。"
+  },
+  {
+    "itemId": "hard.힘들다",
+    "note": "「難しい、大変な」という意味です。「硬い」という意味の hard もあります。"
+  },
+  {
+    "itemId": "open.열려-있는",
+    "note": "「開いている」という状態です。to open は「開ける」という動作です。"
+  },
+  {
+    "itemId": "close.가까이-있는",
+    "note": "「近い」の close は s の音、to close (閉める) は z の音です。"
+  },
+  {
+    "itemId": "to-close.닫다",
+    "note": "「閉める」の to close は z の音、形容詞 close (近い) は s の音です。"
+  },
+  {
+    "itemId": "free.무료의",
+    "note": "「無料の」という意味です。free には「暇な、自由な」という意味もあります。"
+  },
+  {
+    "itemId": "free.한가하다",
+    "note": "「暇な」という意味です。「無料の」という意味の free もあります。"
+  },
+  {
+    "itemId": "cool.시원하다",
+    "note": "「涼しい」という意味です。cool は「かっこいい」という意味でもよく使います。"
+  },
+  {
+    "itemId": "line.선",
+    "note": "「線」という意味です。人が並ぶ「列」も line です。"
+  },
+  {
+    "itemId": "light.불빛",
+    "note": "「明かり、電灯」という意味です。「軽い」「薄い」の light もあります。"
+  },
+  {
+    "itemId": "light.가볍다",
+    "note": "「軽い」という意味です。反対は heavy。「明かり」の light もあります。"
+  },
+  {
+    "itemId": "light.연하다",
+    "note": "色が「薄い」という意味です。反対は dark です。"
+  },
+  {
+    "itemId": "country.나라",
+    "note": "「国」という意味です。the country は「いなか」という意味でも使います。"
+  },
+  {
+    "itemId": "book.책",
+    "note": "読む「本」です。to book は「予約する」という意味です。"
+  },
+  {
+    "itemId": "to-book.예약하다",
+    "note": "「予約する」という意味です。名詞の book は「本」です。"
+  },
+  {
+    "itemId": "sound.소리",
+    "note": "「音」という意味です。sound good は「良さそうだ」という意味です。"
+  },
+  {
+    "itemId": "company.회사",
+    "note": "「会社」という意味です。company は「同席する人、仲間」という意味もあります。"
+  },
+  {
+    "itemId": "cold.감기",
+    "note": "「風邪」で、catch a cold と言います。形容詞の cold は「冷たい」です。"
+  },
+  {
+    "itemId": "cold.차갑다",
+    "note": "「冷たい、寒い」という意味です。a cold は「風邪」です。"
+  },
+  {
+    "itemId": "lie.거짓말",
+    "note": "「うそ」という意味です。to lie (down) は「横になる」です。"
+  },
+  {
+    "itemId": "to-lie.거짓말하다",
+    "note": "「うそをつく」で、過去形は lied です。「横になる」も to lie です。"
+  },
+  {
+    "itemId": "to-lie.눕다",
+    "note": "「横になる」で、過去形は lay です。「うそをつく」も to lie です。"
+  },
+  {
+    "itemId": "dream.꿈",
+    "note": "寝ているときの「夢」です。かなえたい「夢」も dream です。"
+  },
+  {
+    "itemId": "fall.가을",
+    "note": "アメリカ英語の「秋」です。to fall は「落ちる」という意味です。"
+  },
+  {
+    "itemId": "to-fall.떨어지다",
+    "note": "「落ちる、転ぶ」という意味です。名詞の fall は「秋」です。"
+  },
+  {
+    "itemId": "class.수업",
+    "note": "「授業」という意味です。class には「クラス、階級」という意味もあります。"
+  },
+  {
+    "itemId": "train.기차",
+    "note": "「列車」という意味です。to train は「訓練する」です。"
+  },
+  {
+    "itemId": "to-train.훈련하다",
+    "note": "「訓練する」という意味です。名詞の train は「列車」です。"
+  },
+  {
+    "itemId": "table.탁자",
+    "note": "家具の「テーブル」です。table には「表」という意味もあります。"
+  },
+  {
+    "itemId": "floor.바닥",
+    "note": "「床」という意味です。建物の「階」も floor です。"
+  },
+  {
+    "itemId": "ring.반지",
+    "note": "「指輪」という意味です。to ring は「(ベルが)鳴る」です。"
+  },
+  {
+    "itemId": "letter.편지",
+    "note": "「手紙」という意味です。アルファベットの「文字」も letter です。"
+  },
+  {
+    "itemId": "test.시험",
+    "note": "「試験」という意味です。to test は「試す」です。"
+  },
+  {
+    "itemId": "box.상자",
+    "note": "「箱」という意味です。to box は「ボクシングをする」です。"
+  },
+  {
+    "itemId": "ball.공",
+    "note": "「ボール」という意味です。ball には「舞踏会」という意味もあります。"
+  },
+  {
+    "itemId": "key.열쇠",
+    "note": "「鍵」という意味です。キーボードの「キー」や「重要な」という意味もあります。"
+  },
+  {
+    "itemId": "lock.자물쇠",
+    "note": "「錠」「鍵をかける」という意味です。開けるための「鍵」は key です。"
+  },
+  {
+    "itemId": "star.별",
+    "note": "空の「星」です。人気の「スター」も star です。"
+  },
+  {
+    "itemId": "bank.은행",
+    "note": "お金を預ける「銀行」です。川の「土手」も bank です。"
+  },
+  {
+    "itemId": "park.공원",
+    "note": "「公園」という意味です。to park は「駐車する」です。"
+  },
+  {
+    "itemId": "to-park.주차하다",
+    "note": "「駐車する」という意味です。名詞の park は「公園」です。"
+  },
+  {
+    "itemId": "dress.드레스",
+    "note": "「ワンピース、ドレス」です。get dressed は「服を着る」という意味です。"
+  },
+  {
+    "itemId": "store.가게",
+    "note": "「店」という意味です。to store は「しまっておく、保存する」です。"
+  },
+  {
+    "itemId": "glass.유리잔",
+    "note": "「グラス」という意味です。めがねは複数形の glasses です。"
+  },
+  {
+    "itemId": "cup.컵",
+    "note": "ふつう取っ手のある「カップ」です。グラスは glass です。"
+  },
+  {
+    "itemId": "plane.비행기",
+    "note": "airplane の短い形の「飛行機」です。plane には「平面」という意味もあります。"
+  },
+  {
+    "itemId": "bear.곰",
+    "note": "「クマ」という意味です。to bear は「耐える」という意味です。"
+  },
+  {
+    "itemId": "wind.바람",
+    "note": "「風」という意味です。to wind (巻く) は発音が違います。"
+  },
+  {
+    "itemId": "spring.봄",
+    "note": "「春」という意味です。spring には「バネ、泉」という意味もあります。"
+  },
+  {
+    "itemId": "page.페이지",
+    "note": "本の「ページ」です。ウェブの「ページ」も page です。"
+  },
+  {
+    "itemId": "cook.요리사",
+    "note": "「料理人」という意味です。cooker は人ではなく調理器具のことです。"
+  },
+  {
+    "itemId": "to-cook.요리하다",
+    "note": "「料理する」という意味です。料理人は cooker ではなく cook です。"
+  },
+  {
+    "itemId": "iron.철",
+    "note": "「鉄」という意味です。an iron は「アイロン」です。"
+  },
+  {
+    "itemId": "plate.접시",
+    "note": "平らな「皿」です。盛りつけた料理は dish とも言います。"
+  },
+  {
+    "itemId": "duck.오리",
+    "note": "「アヒル、カモ」です。to duck は「身をかがめる」という意味です。"
+  },
+  {
+    "itemId": "orange.오렌지",
+    "note": "果物の「オレンジ」です。色の「オレンジ色」も orange です。"
+  },
+  {
+    "itemId": "orange.주황색",
+    "note": "「オレンジ色」という意味です。果物の「オレンジ」も orange です。"
+  },
+  {
+    "itemId": "bat.박쥐",
+    "note": "「コウモリ」という意味です。野球の「バット」も bat です。"
+  },
+  {
+    "itemId": "bat.방망이",
+    "note": "野球の「バット」です。「コウモリ」も bat です。"
+  },
+  {
+    "itemId": "mouse.쥐",
+    "note": "「ネズミ」という意味です。コンピューターの「マウス」も mouse です。"
+  },
+  {
+    "itemId": "to-save.저축하다",
+    "note": "お金を「貯める」という意味です。人を「救う」ときも to save を使います。"
+  },
+  {
+    "itemId": "to-save.구하다",
+    "note": "「救う」という意味です。お金を「貯める」ときも to save を使います。"
+  },
+  {
+    "itemId": "to-order.주문하다",
+    "note": "料理を「注文する」ときの to order です。order には「順番、命令」という意味もあります。"
+  },
+  {
+    "itemId": "to-lose.잃어버리다",
+    "note": "物を「なくす」という意味です。試合に「負ける」ときも to lose です。"
+  },
+  {
+    "itemId": "to-win.이기다",
+    "note": "試合に「勝つ」という意味です。反対の「負ける」は to lose です。"
+  },
+  {
+    "itemId": "to-fly.날다",
+    "note": "「飛ぶ」という意味です。名詞の fly は「ハエ」です。"
+  },
+  {
+    "itemId": "to-smell.냄새-맡다",
+    "note": "「においをかぐ」という意味です。名詞の smell は「におい」です。"
+  },
+  {
+    "itemId": "smell.냄새",
+    "note": "「におい」という意味です。to smell は「においをかぐ、においがする」です。"
+  },
+  {
+    "itemId": "to-draw.그리다",
+    "note": "「(絵を)描く」という意味です。to draw には「引く、引き分ける」という意味もあります。"
+  },
+  {
+    "itemId": "single.미혼의",
+    "note": "「独身の」という意味です。「ただ一つの」という意味もあります。"
+  },
+  {
+    "itemId": "safe.안전하다",
+    "note": "「安全な」という意味です。a safe は「金庫」です。"
+  },
+  {
+    "itemId": "short.짧다",
+    "note": "長さが「短い」という意味です。背が「低い」ときも short を使います。"
+  },
+  {
+    "itemId": "sweet.달다",
+    "note": "味が「甘い」という意味です。人が「優しい」という意味でも使います。"
+  },
+  {
+    "itemId": "round.둥글다",
+    "note": "「丸い」という意味です。a round は試合の「1ラウンド」です。"
+  },
+  {
+    "itemId": "hot.뜨겁다",
+    "note": "「熱い、暑い」という意味です。食べ物が「辛い」ときも hot と言います。"
+  },
+  {
+    "itemId": "bill-check",
+    "note": "レストランで払う「勘定」です。bill には「請求書、紙幣」という意味もあります。"
+  },
+  {
+    "itemId": "aunt",
+    "note": "母方・父方のおばも、おじの妻も、すべて aunt と言います。"
+  },
+  {
+    "itemId": "never",
+    "note": "日本語の「決して〜ない」は「ない」を使いますが、英語の never はそれ自体が否定なので、動詞は肯定の形です。"
+  },
+  {
+    "itemId": "people.사람들",
+    "note": "people は複数扱いです。people are ... のように be 動詞は are を使います。"
+  },
+  {
+    "itemId": "news.뉴스",
+    "note": "news は数えられない名詞で、a news とは言いません。a piece of news と言います。"
+  },
+  {
+    "itemId": "furniture",
+    "note": "furniture は数えられない名詞で、furnitures とは言いません。a piece of furniture と言います。"
+  },
+  {
+    "itemId": "information",
+    "note": "information は数えられない名詞で、informations とは言いません。a piece of information と言います。"
+  },
+  {
+    "itemId": "advice",
+    "note": "advice は数えられない名詞で、advices とは言いません。a piece of advice と言います。"
+  },
+  {
+    "itemId": "luggage",
+    "note": "luggage は数えられない名詞で、luggages とは言いません。a piece of luggage と言います。"
+  },
+  {
+    "itemId": "homework.숙제",
+    "note": "homework は数えられない名詞で、homeworks とは言いません。a piece of homework と言います。"
+  }
+]
