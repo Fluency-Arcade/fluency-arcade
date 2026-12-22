@@ -279,6 +279,14 @@ export function raceScore(state: RaceState, at = Infinity) {
 export const clockText = (seconds: number): string =>
   `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 
+/**
+ * The phone app's clock in whole seconds: the time left during a run and at
+ * game over, a full clock before it. It comes from the phase, so a tick that
+ * lands after BACK can't leave the ready screen showing the run's time.
+ */
+export const secondsShown = (phase: RaceState["phase"], secondsLeft: number) =>
+  phase === "playing" || phase === "gameOver" ? secondsLeft : RACE.runMs / 1000;
+
 /** The time bar's lit segments for this much time left, burning in from both ends like a fuse. */
 export const timeBarLit = (msLeft: number): number =>
   Math.ceil((Math.max(0, msLeft) / RACE.runMs) * FUSE_SEGMENTS);

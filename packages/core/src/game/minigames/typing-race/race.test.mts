@@ -17,6 +17,7 @@ import {
   raceScore,
   type RaceState,
   runLength,
+  secondsShown,
   timeBarLit,
 } from "./race.ts";
 import { raceMisses, raceRounds } from "./raceRounds.ts";
@@ -426,5 +427,17 @@ describe("ready, BACK from a run to its ready screen (#1175)", () => {
     const idle = initialRace();
 
     assert.equal(raceReducer(idle, { type: "ready" }), idle);
+  });
+});
+
+describe("secondsShown, the phone app's clock", () => {
+  it("shows a full clock on the ready screen and in the countdown, whatever a late tick left", () => {
+    assert.equal(secondsShown("idle", 22), RACE.runMs / 1000);
+    assert.equal(secondsShown("countdown", 0), RACE.runMs / 1000);
+  });
+
+  it("shows the time left during a run and at game over", () => {
+    assert.equal(secondsShown("playing", 22), 22);
+    assert.equal(secondsShown("gameOver", 0), 0);
   });
 });
