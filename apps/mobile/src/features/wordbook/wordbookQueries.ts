@@ -88,8 +88,8 @@ export const progressQuery = (packId: string, window: ProgressWindow) =>
 
 /**
  * The signed-in account's BREAKDOWN rows in one pack (#1055): every game,
- * difficulty, prompt kind or offered topic's (#1034) figures over the window, from the web's
- * breakdown route. Read again when the app comes back to the front, as
+ * difficulty, prompt kind or offered topic's (#1034) figures over the
+ * window, from the web's breakdown route. Read again when the app comes back to the front, as
  * the Wordbook is.
  */
 export const breakdownQuery = (
