@@ -1,0 +1,11563 @@
+[
+  {
+    "id": "ich.i",
+    "kind": "word",
+    "target": "ich",
+    "base": [
+      "I"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "du.you",
+    "kind": "word",
+    "target": "du",
+    "base": [
+      "you (informal, one person)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "er.he",
+    "kind": "word",
+    "target": "er",
+    "base": [
+      "he"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "sie.she",
+    "kind": "word",
+    "target": "sie (she)",
+    "base": [
+      "she"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "sie.they",
+    "kind": "word",
+    "target": "sie (they)",
+    "base": [
+      "they"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "es.it",
+    "kind": "word",
+    "target": "es",
+    "base": [
+      "it"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "wir.we",
+    "kind": "word",
+    "target": "wir",
+    "base": [
+      "we"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "ihr.you",
+    "kind": "word",
+    "target": "ihr (you all)",
+    "base": [
+      "you (informal, several people)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "sie.you",
+    "kind": "word",
+    "target": "Sie (formal you)",
+    "base": [
+      "you (formal)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "mich.me",
+    "kind": "word",
+    "target": "mich",
+    "base": [
+      "me (object)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "mir.me",
+    "kind": "word",
+    "target": "mir",
+    "base": [
+      "me (to me)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "dich.you",
+    "kind": "word",
+    "target": "dich",
+    "base": [
+      "you (object, informal)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "uns.us",
+    "kind": "word",
+    "target": "uns",
+    "base": [
+      "us"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "ja.yes",
+    "kind": "word",
+    "target": "ja",
+    "base": [
+      "yes"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "nein.no",
+    "kind": "word",
+    "target": "nein",
+    "base": [
+      "no"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "nicht.not",
+    "kind": "word",
+    "target": "nicht",
+    "base": [
+      "not"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "kein.no",
+    "kind": "word",
+    "target": "kein",
+    "base": [
+      "no (not any)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "und.and",
+    "kind": "word",
+    "target": "und",
+    "base": [
+      "and"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "oder.or",
+    "kind": "word",
+    "target": "oder",
+    "base": [
+      "or"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "aber.but",
+    "kind": "word",
+    "target": "aber",
+    "base": [
+      "but"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "weil.because",
+    "kind": "word",
+    "target": "weil",
+    "base": [
+      "because"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "wenn.if",
+    "kind": "word",
+    "target": "wenn",
+    "base": [
+      "if",
+      "when (whenever)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "dass.that",
+    "kind": "word",
+    "target": "dass",
+    "base": [
+      "that (conjunction)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "auch.also",
+    "kind": "word",
+    "target": "auch",
+    "base": [
+      "also",
+      "too"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "nur.only",
+    "kind": "word",
+    "target": "nur",
+    "base": [
+      "only",
+      "just"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "noch.still",
+    "kind": "word",
+    "target": "noch",
+    "base": [
+      "still",
+      "yet"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "schon.already",
+    "kind": "word",
+    "target": "schon",
+    "base": [
+      "already"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "sehr.very",
+    "kind": "word",
+    "target": "sehr",
+    "base": [
+      "very"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "mehr.more",
+    "kind": "word",
+    "target": "mehr",
+    "base": [
+      "more"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "viel.much",
+    "kind": "word",
+    "target": "viel",
+    "base": [
+      "much",
+      "a lot"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "wenig.little",
+    "kind": "word",
+    "target": "wenig",
+    "base": [
+      "little (not much)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "alle.all",
+    "kind": "word",
+    "target": "alle",
+    "base": [
+      "all",
+      "everyone"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "alles.everything",
+    "kind": "word",
+    "target": "alles",
+    "base": [
+      "everything"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "nichts.nothing",
+    "kind": "word",
+    "target": "nichts",
+    "base": [
+      "nothing"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "etwas.something",
+    "kind": "word",
+    "target": "etwas",
+    "base": [
+      "something"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "jemand.someone",
+    "kind": "word",
+    "target": "jemand",
+    "base": [
+      "someone",
+      "somebody"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "niemand.nobody",
+    "kind": "word",
+    "target": "niemand",
+    "base": [
+      "nobody",
+      "no one"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "man.one",
+    "kind": "word",
+    "target": "man",
+    "base": [
+      "one (people in general)",
+      "you (in general)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "hier.here",
+    "kind": "word",
+    "target": "hier",
+    "base": [
+      "here"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "da.there",
+    "kind": "word",
+    "target": "da",
+    "base": [
+      "there (at that spot)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "dort.there",
+    "kind": "word",
+    "target": "dort",
+    "base": [
+      "there (over there)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "wo.where",
+    "kind": "word",
+    "target": "wo",
+    "base": [
+      "where"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "wohin.where-to",
+    "kind": "word",
+    "target": "wohin",
+    "base": [
+      "where to"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "woher.where-from",
+    "kind": "word",
+    "target": "woher",
+    "base": [
+      "where from"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "wann.when",
+    "kind": "word",
+    "target": "wann",
+    "base": [
+      "when (in questions)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "wie.how",
+    "kind": "word",
+    "target": "wie",
+    "base": [
+      "how",
+      "like (as)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "was.what",
+    "kind": "word",
+    "target": "was",
+    "base": [
+      "what"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "wer.who",
+    "kind": "word",
+    "target": "wer",
+    "base": [
+      "who"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "warum.why",
+    "kind": "word",
+    "target": "warum",
+    "base": [
+      "why"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "wieso.why",
+    "kind": "word",
+    "target": "wieso",
+    "base": [
+      "why (how come)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "welcher.which",
+    "kind": "word",
+    "target": "welcher",
+    "base": [
+      "which"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "immer.always",
+    "kind": "word",
+    "target": "immer",
+    "base": [
+      "always"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "nie.never",
+    "kind": "word",
+    "target": "nie",
+    "base": [
+      "never"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "oft.often",
+    "kind": "word",
+    "target": "oft",
+    "base": [
+      "often"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "manchmal.sometimes",
+    "kind": "word",
+    "target": "manchmal",
+    "base": [
+      "sometimes"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "heute.today",
+    "kind": "word",
+    "target": "heute",
+    "base": [
+      "today"
+    ],
+    "tier": 1,
+    "everyday": true
+  },
+  {
+    "id": "morgen.tomorrow",
+    "kind": "word",
+    "target": "morgen (tomorrow)",
+    "base": [
+      "tomorrow"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "gestern.yesterday",
+    "kind": "word",
+    "target": "gestern",
+    "base": [
+      "yesterday"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "jetzt.now",
+    "kind": "word",
+    "target": "jetzt",
+    "base": [
+      "now"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "dann.then",
+    "kind": "word",
+    "target": "dann",
+    "base": [
+      "then"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "später.later",
+    "kind": "word",
+    "target": "später",
+    "base": [
+      "later"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "früh.early",
+    "kind": "word",
+    "target": "früh",
+    "base": [
+      "early"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "spät.late",
+    "kind": "word",
+    "target": "spät",
+    "base": [
+      "late (not on time)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "bald.soon",
+    "kind": "word",
+    "target": "bald",
+    "base": [
+      "soon"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "gleich.right-away",
+    "kind": "word",
+    "target": "gleich",
+    "base": [
+      "right away",
+      "same (equal)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "wieder.again",
+    "kind": "word",
+    "target": "wieder",
+    "base": [
+      "again"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "zusammen.together",
+    "kind": "word",
+    "target": "zusammen",
+    "base": [
+      "together"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "allein.alone",
+    "kind": "word",
+    "target": "allein",
+    "base": [
+      "alone"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "gern.gladly",
+    "kind": "word",
+    "target": "gern",
+    "base": [
+      "gladly",
+      "with pleasure"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "vielleicht.maybe",
+    "kind": "word",
+    "target": "vielleicht",
+    "base": [
+      "maybe",
+      "perhaps"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "natürlich.of-course",
+    "kind": "word",
+    "target": "natürlich",
+    "base": [
+      "of course",
+      "naturally"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "bitte.please",
+    "kind": "word",
+    "target": "bitte (please)",
+    "base": [
+      "please",
+      "you're welcome"
+    ],
+    "tier": 1,
+    "everyday": true
+  },
+  {
+    "id": "danke.thanks",
+    "kind": "word",
+    "target": "danke",
+    "base": [
+      "thanks",
+      "thank you"
+    ],
+    "tier": 1,
+    "everyday": true
+  },
+  {
+    "id": "hallo.hello",
+    "kind": "word",
+    "target": "hallo",
+    "base": [
+      "hello"
+    ],
+    "tier": 1,
+    "everyday": true,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "tschüss.bye",
+    "kind": "word",
+    "target": "tschüss",
+    "base": [
+      "bye"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "gut.good",
+    "kind": "word",
+    "target": "gut",
+    "base": [
+      "good",
+      "well"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "schlecht.bad",
+    "kind": "word",
+    "target": "schlecht",
+    "base": [
+      "bad"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "schön.beautiful",
+    "kind": "word",
+    "target": "schön",
+    "base": [
+      "beautiful",
+      "nice"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "groß.big",
+    "kind": "word",
+    "target": "groß",
+    "base": [
+      "big",
+      "tall"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "klein.small",
+    "kind": "word",
+    "target": "klein",
+    "base": [
+      "small",
+      "little"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "neu.new",
+    "kind": "word",
+    "target": "neu",
+    "base": [
+      "new"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "alt.old",
+    "kind": "word",
+    "target": "alt",
+    "base": [
+      "old"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "jung.young",
+    "kind": "word",
+    "target": "jung",
+    "base": [
+      "young"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "lang.long",
+    "kind": "word",
+    "target": "lang",
+    "base": [
+      "long"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "kurz.short",
+    "kind": "word",
+    "target": "kurz",
+    "base": [
+      "short (length)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "hoch.high",
+    "kind": "word",
+    "target": "hoch",
+    "base": [
+      "high"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "schnell.fast",
+    "kind": "word",
+    "target": "schnell",
+    "base": [
+      "fast",
+      "quick"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "langsam.slow",
+    "kind": "word",
+    "target": "langsam",
+    "base": [
+      "slow"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "richtig.right",
+    "kind": "word",
+    "target": "richtig",
+    "base": [
+      "right (correct)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "falsch.wrong",
+    "kind": "word",
+    "target": "falsch",
+    "base": [
+      "wrong",
+      "false"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "wichtig.important",
+    "kind": "word",
+    "target": "wichtig",
+    "base": [
+      "important"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "einfach.simple",
+    "kind": "word",
+    "target": "einfach",
+    "base": [
+      "simple",
+      "easy",
+      "just (simply)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "schwer.heavy",
+    "kind": "word",
+    "target": "schwer",
+    "base": [
+      "heavy",
+      "hard (difficult)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "leicht.light",
+    "kind": "word",
+    "target": "leicht",
+    "base": [
+      "light (not heavy)",
+      "easy (light)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "viele.many",
+    "kind": "word",
+    "target": "viele",
+    "base": [
+      "many"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "andere.other",
+    "kind": "word",
+    "target": "andere",
+    "base": [
+      "other"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "ganz.whole",
+    "kind": "word",
+    "target": "ganz",
+    "base": [
+      "whole",
+      "quite",
+      "completely"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "genug.enough",
+    "kind": "word",
+    "target": "genug",
+    "base": [
+      "enough"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "fertig.finished",
+    "kind": "word",
+    "target": "fertig",
+    "base": [
+      "finished",
+      "ready (done)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "froh.glad",
+    "kind": "word",
+    "target": "froh",
+    "base": [
+      "glad"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "glücklich.happy",
+    "kind": "word",
+    "target": "glücklich",
+    "base": [
+      "happy"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "traurig.sad",
+    "kind": "word",
+    "target": "traurig",
+    "base": [
+      "sad"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "müde.tired",
+    "kind": "word",
+    "target": "müde",
+    "base": [
+      "tired"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "krank.sick",
+    "kind": "word",
+    "target": "krank",
+    "base": [
+      "sick",
+      "ill"
+    ],
+    "tier": 1,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "gesund.healthy",
+    "kind": "word",
+    "target": "gesund",
+    "base": [
+      "healthy"
+    ],
+    "tier": 1,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "hungrig.hungry",
+    "kind": "word",
+    "target": "hungrig",
+    "base": [
+      "hungry"
+    ],
+    "tier": 1,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "heiß.hot",
+    "kind": "word",
+    "target": "heiß",
+    "base": [
+      "hot"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "kalt.cold",
+    "kind": "word",
+    "target": "kalt",
+    "base": [
+      "cold"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "warm.warm",
+    "kind": "word",
+    "target": "warm",
+    "base": [
+      "warm"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "schwarz.black",
+    "kind": "word",
+    "target": "schwarz",
+    "base": [
+      "black"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "weiß.white",
+    "kind": "word",
+    "target": "weiß",
+    "base": [
+      "white"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "rot.red",
+    "kind": "word",
+    "target": "rot",
+    "base": [
+      "red"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "blau.blue",
+    "kind": "word",
+    "target": "blau",
+    "base": [
+      "blue"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "grün.green",
+    "kind": "word",
+    "target": "grün",
+    "base": [
+      "green"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "gelb.yellow",
+    "kind": "word",
+    "target": "gelb",
+    "base": [
+      "yellow"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "eins.one",
+    "kind": "word",
+    "target": "eins",
+    "base": [
+      "one (the number)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "zwei.two",
+    "kind": "word",
+    "target": "zwei",
+    "base": [
+      "two"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "drei.three",
+    "kind": "word",
+    "target": "drei",
+    "base": [
+      "three"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "vier.four",
+    "kind": "word",
+    "target": "vier",
+    "base": [
+      "four"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "fünf.five",
+    "kind": "word",
+    "target": "fünf",
+    "base": [
+      "five"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "sechs.six",
+    "kind": "word",
+    "target": "sechs",
+    "base": [
+      "six"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "sieben.seven",
+    "kind": "word",
+    "target": "sieben",
+    "base": [
+      "seven"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "acht.eight",
+    "kind": "word",
+    "target": "acht",
+    "base": [
+      "eight"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "neun.nine",
+    "kind": "word",
+    "target": "neun",
+    "base": [
+      "nine"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "zehn.ten",
+    "kind": "word",
+    "target": "zehn",
+    "base": [
+      "ten"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "erste.first",
+    "kind": "word",
+    "target": "erste",
+    "base": [
+      "first"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "sein.to-be",
+    "kind": "word",
+    "target": "sein (to be)",
+    "base": [
+      "to be"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "haben.to-have",
+    "kind": "word",
+    "target": "haben",
+    "base": [
+      "to have"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "werden.to-become",
+    "kind": "word",
+    "target": "werden",
+    "base": [
+      "to become",
+      "will (future)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "machen.to-make",
+    "kind": "word",
+    "target": "machen",
+    "base": [
+      "to make",
+      "to do"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "tun.to-do",
+    "kind": "word",
+    "target": "tun",
+    "base": [
+      "to do (to act)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "gehen.to-go",
+    "kind": "word",
+    "target": "gehen",
+    "base": [
+      "to go (on foot)",
+      "to walk"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "kommen.to-come",
+    "kind": "word",
+    "target": "kommen",
+    "base": [
+      "to come"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "sagen.to-say",
+    "kind": "word",
+    "target": "sagen",
+    "base": [
+      "to say",
+      "to tell"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "sehen.to-see",
+    "kind": "word",
+    "target": "sehen",
+    "base": [
+      "to see"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "wissen.to-know",
+    "kind": "word",
+    "target": "wissen",
+    "base": [
+      "to know (a fact)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "kennen.to-know",
+    "kind": "word",
+    "target": "kennen",
+    "base": [
+      "to know (a person, a place)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "denken.to-think",
+    "kind": "word",
+    "target": "denken",
+    "base": [
+      "to think"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "glauben.to-believe",
+    "kind": "word",
+    "target": "glauben",
+    "base": [
+      "to believe",
+      "to think (believe)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "wollen.to-want",
+    "kind": "word",
+    "target": "wollen",
+    "base": [
+      "to want"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "können.to-be-able-to",
+    "kind": "word",
+    "target": "können",
+    "base": [
+      "to be able to",
+      "can"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "müssen.to-have-to",
+    "kind": "word",
+    "target": "müssen",
+    "base": [
+      "to have to",
+      "must"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "sollen.to-be-supposed-to",
+    "kind": "word",
+    "target": "sollen",
+    "base": [
+      "to be supposed to",
+      "should"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "dürfen.to-be-allowed-to",
+    "kind": "word",
+    "target": "dürfen",
+    "base": [
+      "to be allowed to",
+      "may"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "mögen.to-like",
+    "kind": "word",
+    "target": "mögen",
+    "base": [
+      "to like (a person, a thing)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "möchten.would-like-to",
+    "kind": "word",
+    "target": "möchten",
+    "base": [
+      "would like to"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "geben.to-give",
+    "kind": "word",
+    "target": "geben",
+    "base": [
+      "to give"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "nehmen.to-take",
+    "kind": "word",
+    "target": "nehmen",
+    "base": [
+      "to take"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "bringen.to-bring",
+    "kind": "word",
+    "target": "bringen",
+    "base": [
+      "to bring"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "finden.to-find",
+    "kind": "word",
+    "target": "finden",
+    "base": [
+      "to find"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "suchen.to-look-for",
+    "kind": "word",
+    "target": "suchen",
+    "base": [
+      "to look for",
+      "to search"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "fragen.to-ask",
+    "kind": "word",
+    "target": "fragen",
+    "base": [
+      "to ask (a question)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "antworten.to-answer",
+    "kind": "word",
+    "target": "antworten",
+    "base": [
+      "to answer"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "helfen.to-help",
+    "kind": "word",
+    "target": "helfen",
+    "base": [
+      "to help"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "brauchen.to-need",
+    "kind": "word",
+    "target": "brauchen",
+    "base": [
+      "to need"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "bleiben.to-stay",
+    "kind": "word",
+    "target": "bleiben",
+    "base": [
+      "to stay",
+      "to remain"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "leben.to-live",
+    "kind": "word",
+    "target": "leben (to live)",
+    "base": [
+      "to live (be alive)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "wohnen.to-live",
+    "kind": "word",
+    "target": "wohnen",
+    "base": [
+      "to live (reside)"
+    ],
+    "tier": 1,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "arbeiten.to-work",
+    "kind": "word",
+    "target": "arbeiten",
+    "base": [
+      "to work"
+    ],
+    "tier": 1,
+    "everyday": true,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "spielen.to-play",
+    "kind": "word",
+    "target": "spielen",
+    "base": [
+      "to play"
+    ],
+    "tier": 1,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "lernen.to-learn",
+    "kind": "word",
+    "target": "lernen",
+    "base": [
+      "to learn",
+      "to study"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "verstehen.to-understand",
+    "kind": "word",
+    "target": "verstehen",
+    "base": [
+      "to understand"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "sprechen.to-speak",
+    "kind": "word",
+    "target": "sprechen",
+    "base": [
+      "to speak"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "reden.to-talk",
+    "kind": "word",
+    "target": "reden",
+    "base": [
+      "to talk"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "hören.to-hear",
+    "kind": "word",
+    "target": "hören",
+    "base": [
+      "to hear",
+      "to listen"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "lesen.to-read",
+    "kind": "word",
+    "target": "lesen",
+    "base": [
+      "to read"
+    ],
+    "tier": 1,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "schreiben.to-write",
+    "kind": "word",
+    "target": "schreiben",
+    "base": [
+      "to write"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "essen.to-eat",
+    "kind": "word",
+    "target": "essen (to eat)",
+    "base": [
+      "to eat"
+    ],
+    "tier": 1,
+    "everyday": true,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "trinken.to-drink",
+    "kind": "word",
+    "target": "trinken",
+    "base": [
+      "to drink"
+    ],
+    "tier": 1,
+    "everyday": true,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "schlafen.to-sleep",
+    "kind": "word",
+    "target": "schlafen",
+    "base": [
+      "to sleep"
+    ],
+    "tier": 1,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "laufen.to-run",
+    "kind": "word",
+    "target": "laufen",
+    "base": [
+      "to run",
+      "to walk (go on foot, run)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "fahren.to-drive",
+    "kind": "word",
+    "target": "fahren",
+    "base": [
+      "to drive",
+      "to go (by vehicle)"
+    ],
+    "tier": 1,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "fliegen.to-fly",
+    "kind": "word",
+    "target": "fliegen",
+    "base": [
+      "to fly"
+    ],
+    "tier": 1,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "warten.to-wait",
+    "kind": "word",
+    "target": "warten",
+    "base": [
+      "to wait"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "heißen.to-be-called",
+    "kind": "word",
+    "target": "heißen",
+    "base": [
+      "to be called"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "lieben.to-love",
+    "kind": "word",
+    "target": "lieben",
+    "base": [
+      "to love"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "lachen.to-laugh",
+    "kind": "word",
+    "target": "lachen",
+    "base": [
+      "to laugh"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "weinen.to-cry",
+    "kind": "word",
+    "target": "weinen",
+    "base": [
+      "to cry"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "kaufen.to-buy",
+    "kind": "word",
+    "target": "kaufen",
+    "base": [
+      "to buy"
+    ],
+    "tier": 1,
+    "everyday": true,
+    "topics": [
+      "shopping"
+    ]
+  },
+  {
+    "id": "zahlen.to-pay",
+    "kind": "word",
+    "target": "zahlen",
+    "base": [
+      "to pay"
+    ],
+    "tier": 1,
+    "topics": [
+      "shopping"
+    ]
+  },
+  {
+    "id": "öffnen.to-open",
+    "kind": "word",
+    "target": "öffnen",
+    "base": [
+      "to open"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "schließen.to-close",
+    "kind": "word",
+    "target": "schließen",
+    "base": [
+      "to close"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "verlieren.to-lose",
+    "kind": "word",
+    "target": "verlieren",
+    "base": [
+      "to lose"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "legen.to-lay",
+    "kind": "word",
+    "target": "legen",
+    "base": [
+      "to lay",
+      "to put (flat)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "stellen.to-put",
+    "kind": "word",
+    "target": "stellen",
+    "base": [
+      "to put (upright)",
+      "to place"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "sitzen.to-sit",
+    "kind": "word",
+    "target": "sitzen",
+    "base": [
+      "to sit",
+      "to be sitting"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "stehen.to-stand",
+    "kind": "word",
+    "target": "stehen",
+    "base": [
+      "to stand",
+      "to be standing"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "liegen.to-lie",
+    "kind": "word",
+    "target": "liegen",
+    "base": [
+      "to lie",
+      "to be lying"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "der-mann.man",
+    "kind": "word",
+    "target": "der Mann",
+    "base": [
+      "man"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "die-frau.woman",
+    "kind": "word",
+    "target": "die Frau",
+    "base": [
+      "woman",
+      "wife"
+    ],
+    "tier": 1,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "das-kind.child",
+    "kind": "word",
+    "target": "das Kind",
+    "base": [
+      "child"
+    ],
+    "tier": 1,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "der-junge.boy",
+    "kind": "word",
+    "target": "der Junge",
+    "base": [
+      "boy"
+    ],
+    "tier": 1,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "das-mädchen.girl",
+    "kind": "word",
+    "target": "das Mädchen",
+    "base": [
+      "girl"
+    ],
+    "tier": 1,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "der-mensch.human",
+    "kind": "word",
+    "target": "der Mensch",
+    "base": [
+      "human",
+      "person"
+    ],
+    "tier": 1,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "die-leute.people",
+    "kind": "word",
+    "target": "die Leute",
+    "base": [
+      "people"
+    ],
+    "tier": 1,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "der-freund.friend",
+    "kind": "word",
+    "target": "der Freund",
+    "base": [
+      "friend (male)",
+      "boyfriend"
+    ],
+    "tier": 1,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "die-freundin.friend",
+    "kind": "word",
+    "target": "die Freundin",
+    "base": [
+      "friend (female)",
+      "girlfriend"
+    ],
+    "tier": 1,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "der-vater.father",
+    "kind": "word",
+    "target": "der Vater",
+    "base": [
+      "father"
+    ],
+    "tier": 1,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "die-mutter.mother",
+    "kind": "word",
+    "target": "die Mutter",
+    "base": [
+      "mother"
+    ],
+    "tier": 1,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "der-bruder.brother",
+    "kind": "word",
+    "target": "der Bruder",
+    "base": [
+      "brother"
+    ],
+    "tier": 1,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "die-schwester.sister",
+    "kind": "word",
+    "target": "die Schwester",
+    "base": [
+      "sister"
+    ],
+    "tier": 1,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "der-sohn.son",
+    "kind": "word",
+    "target": "der Sohn",
+    "base": [
+      "son"
+    ],
+    "tier": 1,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "die-tochter.daughter",
+    "kind": "word",
+    "target": "die Tochter",
+    "base": [
+      "daughter"
+    ],
+    "tier": 1,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "die-eltern.parents",
+    "kind": "word",
+    "target": "die Eltern",
+    "base": [
+      "parents"
+    ],
+    "tier": 1,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "die-familie.family",
+    "kind": "word",
+    "target": "die Familie",
+    "base": [
+      "family"
+    ],
+    "tier": 1,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "der-herr.gentleman",
+    "kind": "word",
+    "target": "der Herr",
+    "base": [
+      "gentleman",
+      "Mr."
+    ],
+    "tier": 1,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "der-name.name",
+    "kind": "word",
+    "target": "der Name",
+    "base": [
+      "name"
+    ],
+    "tier": 1,
+    "everyday": true,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "das-haus.house",
+    "kind": "word",
+    "target": "das Haus",
+    "base": [
+      "house"
+    ],
+    "tier": 1,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "die-wohnung.apartment",
+    "kind": "word",
+    "target": "die Wohnung",
+    "base": [
+      "apartment",
+      "flat"
+    ],
+    "tier": 1,
+    "everyday": true,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "das-zimmer.room",
+    "kind": "word",
+    "target": "das Zimmer",
+    "base": [
+      "room"
+    ],
+    "tier": 1,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "die-tür.door",
+    "kind": "word",
+    "target": "die Tür",
+    "base": [
+      "door"
+    ],
+    "tier": 1,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "das-fenster.window",
+    "kind": "word",
+    "target": "das Fenster",
+    "base": [
+      "window"
+    ],
+    "tier": 1,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "der-tisch.table",
+    "kind": "word",
+    "target": "der Tisch",
+    "base": [
+      "table"
+    ],
+    "tier": 1,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "der-stuhl.chair",
+    "kind": "word",
+    "target": "der Stuhl",
+    "base": [
+      "chair"
+    ],
+    "tier": 1,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "das-bett.bed",
+    "kind": "word",
+    "target": "das Bett",
+    "base": [
+      "bed"
+    ],
+    "tier": 1,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "die-küche.kitchen",
+    "kind": "word",
+    "target": "die Küche",
+    "base": [
+      "kitchen"
+    ],
+    "tier": 1,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "das-bad.bathroom",
+    "kind": "word",
+    "target": "das Bad",
+    "base": [
+      "bathroom"
+    ],
+    "tier": 1,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "der-garten.garden",
+    "kind": "word",
+    "target": "der Garten",
+    "base": [
+      "garden"
+    ],
+    "tier": 1,
+    "topics": [
+      "home",
+      "nature"
+    ]
+  },
+  {
+    "id": "die-stadt.city",
+    "kind": "word",
+    "target": "die Stadt",
+    "base": [
+      "city",
+      "town"
+    ],
+    "tier": 1,
+    "topics": [
+      "town"
+    ]
+  },
+  {
+    "id": "das-dorf.village",
+    "kind": "word",
+    "target": "das Dorf",
+    "base": [
+      "village"
+    ],
+    "tier": 1,
+    "topics": [
+      "town"
+    ]
+  },
+  {
+    "id": "die-straße.street",
+    "kind": "word",
+    "target": "die Straße",
+    "base": [
+      "street",
+      "road"
+    ],
+    "tier": 1,
+    "topics": [
+      "town"
+    ]
+  },
+  {
+    "id": "das-land.country",
+    "kind": "word",
+    "target": "das Land",
+    "base": [
+      "country",
+      "countryside"
+    ],
+    "tier": 1,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "die-welt.world",
+    "kind": "word",
+    "target": "die Welt",
+    "base": [
+      "world"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "das-auto.car",
+    "kind": "word",
+    "target": "das Auto",
+    "base": [
+      "car"
+    ],
+    "tier": 1,
+    "topics": [
+      "travel",
+      "town"
+    ]
+  },
+  {
+    "id": "der-zug.train",
+    "kind": "word",
+    "target": "der Zug",
+    "base": [
+      "train"
+    ],
+    "tier": 1,
+    "everyday": true,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "der-bus.bus",
+    "kind": "word",
+    "target": "der Bus",
+    "base": [
+      "bus"
+    ],
+    "tier": 1,
+    "everyday": true,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "das-flugzeug.airplane",
+    "kind": "word",
+    "target": "das Flugzeug",
+    "base": [
+      "airplane"
+    ],
+    "tier": 1,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "das-schiff.ship",
+    "kind": "word",
+    "target": "das Schiff",
+    "base": [
+      "ship"
+    ],
+    "tier": 1,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "das-wasser.water",
+    "kind": "word",
+    "target": "das Wasser",
+    "base": [
+      "water"
+    ],
+    "tier": 1,
+    "everyday": true,
+    "topics": [
+      "food",
+      "nature"
+    ]
+  },
+  {
+    "id": "das-brot.bread",
+    "kind": "word",
+    "target": "das Brot",
+    "base": [
+      "bread"
+    ],
+    "tier": 1,
+    "everyday": true,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "das-essen.food",
+    "kind": "word",
+    "target": "das Essen (food)",
+    "base": [
+      "food",
+      "meal"
+    ],
+    "tier": 1,
+    "everyday": true,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "das-fleisch.meat",
+    "kind": "word",
+    "target": "das Fleisch",
+    "base": [
+      "meat"
+    ],
+    "tier": 1,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "der-fisch.fish",
+    "kind": "word",
+    "target": "der Fisch",
+    "base": [
+      "fish (food)"
+    ],
+    "tier": 1,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "das-obst.fruit",
+    "kind": "word",
+    "target": "das Obst",
+    "base": [
+      "fruit"
+    ],
+    "tier": 1,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "das-gemüse.vegetables",
+    "kind": "word",
+    "target": "das Gemüse",
+    "base": [
+      "vegetables"
+    ],
+    "tier": 1,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "der-apfel.apple",
+    "kind": "word",
+    "target": "der Apfel",
+    "base": [
+      "apple"
+    ],
+    "tier": 1,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "das-ei.egg",
+    "kind": "word",
+    "target": "das Ei",
+    "base": [
+      "egg"
+    ],
+    "tier": 1,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "die-milch.milk",
+    "kind": "word",
+    "target": "die Milch",
+    "base": [
+      "milk"
+    ],
+    "tier": 1,
+    "everyday": true,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "der-käse.cheese",
+    "kind": "word",
+    "target": "der Käse",
+    "base": [
+      "cheese"
+    ],
+    "tier": 1,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "der-kaffee.coffee",
+    "kind": "word",
+    "target": "der Kaffee",
+    "base": [
+      "coffee"
+    ],
+    "tier": 1,
+    "everyday": true,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "der-tee.tea",
+    "kind": "word",
+    "target": "der Tee",
+    "base": [
+      "tea"
+    ],
+    "tier": 1,
+    "everyday": true,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "das-bier.beer",
+    "kind": "word",
+    "target": "das Bier",
+    "base": [
+      "beer"
+    ],
+    "tier": 1,
+    "everyday": true,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "der-wein.wine",
+    "kind": "word",
+    "target": "der Wein",
+    "base": [
+      "wine"
+    ],
+    "tier": 1,
+    "everyday": true,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "der-zucker.sugar",
+    "kind": "word",
+    "target": "der Zucker",
+    "base": [
+      "sugar"
+    ],
+    "tier": 1,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "das-salz.salt",
+    "kind": "word",
+    "target": "das Salz",
+    "base": [
+      "salt"
+    ],
+    "tier": 1,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "das-geld.money",
+    "kind": "word",
+    "target": "das Geld",
+    "base": [
+      "money"
+    ],
+    "tier": 1,
+    "everyday": true,
+    "topics": [
+      "shopping"
+    ]
+  },
+  {
+    "id": "der-tag.day",
+    "kind": "word",
+    "target": "der Tag",
+    "base": [
+      "day"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "die-nacht.night",
+    "kind": "word",
+    "target": "die Nacht",
+    "base": [
+      "night"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "der-morgen.morning",
+    "kind": "word",
+    "target": "der Morgen (morning)",
+    "base": [
+      "morning"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "der-abend.evening",
+    "kind": "word",
+    "target": "der Abend",
+    "base": [
+      "evening"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "die-woche.week",
+    "kind": "word",
+    "target": "die Woche",
+    "base": [
+      "week"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "der-monat.month",
+    "kind": "word",
+    "target": "der Monat",
+    "base": [
+      "month"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "das-jahr.year",
+    "kind": "word",
+    "target": "das Jahr",
+    "base": [
+      "year"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "die-zeit.time",
+    "kind": "word",
+    "target": "die Zeit",
+    "base": [
+      "time (in general)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "die-stunde.hour",
+    "kind": "word",
+    "target": "die Stunde",
+    "base": [
+      "hour"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "die-minute.minute",
+    "kind": "word",
+    "target": "die Minute",
+    "base": [
+      "minute (time)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "die-uhr.clock",
+    "kind": "word",
+    "target": "die Uhr",
+    "base": [
+      "clock",
+      "watch",
+      "o'clock"
+    ],
+    "tier": 1,
+    "everyday": true
+  },
+  {
+    "id": "das-mal.time",
+    "kind": "word",
+    "target": "das Mal",
+    "base": [
+      "time (occasion)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "die-arbeit.work",
+    "kind": "word",
+    "target": "die Arbeit",
+    "base": [
+      "work (labour)",
+      "job (task)"
+    ],
+    "tier": 1,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "der-job.job",
+    "kind": "word",
+    "target": "der Job",
+    "base": [
+      "job"
+    ],
+    "tier": 1,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "das-büro.office",
+    "kind": "word",
+    "target": "das Büro",
+    "base": [
+      "office"
+    ],
+    "tier": 1,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "die-schule.school",
+    "kind": "word",
+    "target": "die Schule",
+    "base": [
+      "school"
+    ],
+    "tier": 1,
+    "topics": [
+      "town",
+      "work"
+    ]
+  },
+  {
+    "id": "der-lehrer.teacher",
+    "kind": "word",
+    "target": "der Lehrer",
+    "base": [
+      "teacher (male)"
+    ],
+    "tier": 1,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "die-hilfe.help",
+    "kind": "word",
+    "target": "die Hilfe",
+    "base": [
+      "help"
+    ],
+    "tier": 1,
+    "everyday": true
+  },
+  {
+    "id": "das-problem.problem",
+    "kind": "word",
+    "target": "das Problem",
+    "base": [
+      "problem"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "die-frage.question",
+    "kind": "word",
+    "target": "die Frage",
+    "base": [
+      "question"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "die-antwort.answer",
+    "kind": "word",
+    "target": "die Antwort",
+    "base": [
+      "answer"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "die-idee.idea",
+    "kind": "word",
+    "target": "die Idee",
+    "base": [
+      "idea"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "die-sache.thing",
+    "kind": "word",
+    "target": "die Sache",
+    "base": [
+      "thing (matter)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "das-ding.thing",
+    "kind": "word",
+    "target": "das Ding",
+    "base": [
+      "thing (object)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "das-leben.life",
+    "kind": "word",
+    "target": "das Leben (life)",
+    "base": [
+      "life"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "der-tod.death",
+    "kind": "word",
+    "target": "der Tod",
+    "base": [
+      "death"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "die-liebe.love",
+    "kind": "word",
+    "target": "die Liebe",
+    "base": [
+      "love"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "das-glück.luck",
+    "kind": "word",
+    "target": "das Glück",
+    "base": [
+      "luck",
+      "happiness"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "die-angst.fear",
+    "kind": "word",
+    "target": "die Angst",
+    "base": [
+      "fear"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "die-wahrheit.truth",
+    "kind": "word",
+    "target": "die Wahrheit",
+    "base": [
+      "truth"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "die-geschichte.story",
+    "kind": "word",
+    "target": "die Geschichte",
+    "base": [
+      "story",
+      "history"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "die-musik.music",
+    "kind": "word",
+    "target": "die Musik",
+    "base": [
+      "music"
+    ],
+    "tier": 1,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "das-lied.song",
+    "kind": "word",
+    "target": "das Lied",
+    "base": [
+      "song"
+    ],
+    "tier": 1,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "das-spiel.game",
+    "kind": "word",
+    "target": "das Spiel",
+    "base": [
+      "game"
+    ],
+    "tier": 1,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "das-buch.book",
+    "kind": "word",
+    "target": "das Buch",
+    "base": [
+      "book"
+    ],
+    "tier": 1,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "der-brief.letter",
+    "kind": "word",
+    "target": "der Brief",
+    "base": [
+      "letter (mail)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "das-telefon.telephone",
+    "kind": "word",
+    "target": "das Telefon",
+    "base": [
+      "telephone"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "das-handy.mobile-phone",
+    "kind": "word",
+    "target": "das Handy",
+    "base": [
+      "mobile phone"
+    ],
+    "tier": 1,
+    "everyday": true
+  },
+  {
+    "id": "der-film.film",
+    "kind": "word",
+    "target": "der Film",
+    "base": [
+      "film",
+      "movie"
+    ],
+    "tier": 1,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "das-foto.photo",
+    "kind": "word",
+    "target": "das Foto",
+    "base": [
+      "photo"
+    ],
+    "tier": 1,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "der-kopf.head",
+    "kind": "word",
+    "target": "der Kopf",
+    "base": [
+      "head"
+    ],
+    "tier": 1,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "das-gesicht.face",
+    "kind": "word",
+    "target": "das Gesicht",
+    "base": [
+      "face"
+    ],
+    "tier": 1,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "das-auge.eye",
+    "kind": "word",
+    "target": "das Auge",
+    "base": [
+      "eye"
+    ],
+    "tier": 1,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "das-ohr.ear",
+    "kind": "word",
+    "target": "das Ohr",
+    "base": [
+      "ear"
+    ],
+    "tier": 1,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "die-nase.nose",
+    "kind": "word",
+    "target": "die Nase",
+    "base": [
+      "nose"
+    ],
+    "tier": 1,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "der-mund.mouth",
+    "kind": "word",
+    "target": "der Mund",
+    "base": [
+      "mouth"
+    ],
+    "tier": 1,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "die-hand.hand",
+    "kind": "word",
+    "target": "die Hand",
+    "base": [
+      "hand"
+    ],
+    "tier": 1,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "der-arm.arm",
+    "kind": "word",
+    "target": "der Arm (body)",
+    "base": [
+      "arm"
+    ],
+    "tier": 1,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "das-bein.leg",
+    "kind": "word",
+    "target": "das Bein",
+    "base": [
+      "leg"
+    ],
+    "tier": 1,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "der-fuß.foot",
+    "kind": "word",
+    "target": "der Fuß",
+    "base": [
+      "foot"
+    ],
+    "tier": 1,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "das-herz.heart",
+    "kind": "word",
+    "target": "das Herz",
+    "base": [
+      "heart"
+    ],
+    "tier": 1,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "das-blut.blood",
+    "kind": "word",
+    "target": "das Blut",
+    "base": [
+      "blood"
+    ],
+    "tier": 1,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "die-sonne.sun",
+    "kind": "word",
+    "target": "die Sonne",
+    "base": [
+      "sun"
+    ],
+    "tier": 1,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "der-mond.moon",
+    "kind": "word",
+    "target": "der Mond",
+    "base": [
+      "moon"
+    ],
+    "tier": 1,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "der-himmel.sky",
+    "kind": "word",
+    "target": "der Himmel",
+    "base": [
+      "sky",
+      "heaven"
+    ],
+    "tier": 1,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "der-regen.rain",
+    "kind": "word",
+    "target": "der Regen",
+    "base": [
+      "rain"
+    ],
+    "tier": 1,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "der-baum.tree",
+    "kind": "word",
+    "target": "der Baum",
+    "base": [
+      "tree"
+    ],
+    "tier": 1,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "die-blume.flower",
+    "kind": "word",
+    "target": "die Blume",
+    "base": [
+      "flower"
+    ],
+    "tier": 1,
+    "topics": [
+      "nature",
+      "home"
+    ]
+  },
+  {
+    "id": "das-tier.animal",
+    "kind": "word",
+    "target": "das Tier",
+    "base": [
+      "animal"
+    ],
+    "tier": 1,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "der-hund.dog",
+    "kind": "word",
+    "target": "der Hund",
+    "base": [
+      "dog"
+    ],
+    "tier": 1,
+    "topics": [
+      "nature",
+      "people"
+    ]
+  },
+  {
+    "id": "die-katze.cat",
+    "kind": "word",
+    "target": "die Katze",
+    "base": [
+      "cat"
+    ],
+    "tier": 1,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "das-pferd.horse",
+    "kind": "word",
+    "target": "das Pferd",
+    "base": [
+      "horse"
+    ],
+    "tier": 1,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "der-vogel.bird",
+    "kind": "word",
+    "target": "der Vogel",
+    "base": [
+      "bird"
+    ],
+    "tier": 1,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "der-gott.god",
+    "kind": "word",
+    "target": "der Gott",
+    "base": [
+      "god"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "der-krieg.war",
+    "kind": "word",
+    "target": "der Krieg",
+    "base": [
+      "war"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "das-ende.end",
+    "kind": "word",
+    "target": "das Ende",
+    "base": [
+      "end"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "der-anfang.beginning",
+    "kind": "word",
+    "target": "der Anfang",
+    "base": [
+      "beginning"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "der-teil.part",
+    "kind": "word",
+    "target": "der Teil",
+    "base": [
+      "part"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "die-seite.side",
+    "kind": "word",
+    "target": "die Seite",
+    "base": [
+      "side",
+      "page"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "der-weg.way",
+    "kind": "word",
+    "target": "der Weg",
+    "base": [
+      "way",
+      "path"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "der-ort.place",
+    "kind": "word",
+    "target": "der Ort",
+    "base": [
+      "place (location)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "der-platz.square",
+    "kind": "word",
+    "target": "der Platz",
+    "base": [
+      "square",
+      "seat",
+      "place (room)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "das-ziel.goal",
+    "kind": "word",
+    "target": "das Ziel",
+    "base": [
+      "goal",
+      "destination"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "der-grund.reason",
+    "kind": "word",
+    "target": "der Grund",
+    "base": [
+      "reason"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "der-fall.case",
+    "kind": "word",
+    "target": "der Fall",
+    "base": [
+      "case"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "der-moment.moment",
+    "kind": "word",
+    "target": "der Moment",
+    "base": [
+      "moment"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "die-nummer.number",
+    "kind": "word",
+    "target": "die Nummer",
+    "base": [
+      "number (digit, in a list)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "das-wort.word",
+    "kind": "word",
+    "target": "das Wort",
+    "base": [
+      "word"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "die-sprache.language",
+    "kind": "word",
+    "target": "die Sprache",
+    "base": [
+      "language"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "der-fehler.mistake",
+    "kind": "word",
+    "target": "der Fehler",
+    "base": [
+      "mistake"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "die-polizei.police",
+    "kind": "word",
+    "target": "die Polizei",
+    "base": [
+      "police"
+    ],
+    "tier": 1,
+    "everyday": true,
+    "topics": [
+      "town"
+    ]
+  },
+  {
+    "id": "der-arzt.doctor",
+    "kind": "word",
+    "target": "der Arzt",
+    "base": [
+      "doctor (male)"
+    ],
+    "tier": 1,
+    "everyday": true,
+    "topics": [
+      "body",
+      "work"
+    ]
+  },
+  {
+    "id": "das-krankenhaus.hospital",
+    "kind": "word",
+    "target": "das Krankenhaus",
+    "base": [
+      "hospital"
+    ],
+    "tier": 1,
+    "everyday": true,
+    "topics": [
+      "body",
+      "town"
+    ]
+  },
+  {
+    "id": "der-hunger.hunger",
+    "kind": "word",
+    "target": "der Hunger",
+    "base": [
+      "hunger"
+    ],
+    "tier": 1,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "der-durst.thirst",
+    "kind": "word",
+    "target": "der Durst",
+    "base": [
+      "thirst"
+    ],
+    "tier": 1,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "die-kleidung.clothes",
+    "kind": "word",
+    "target": "die Kleidung",
+    "base": [
+      "clothes"
+    ],
+    "tier": 1,
+    "topics": [
+      "shopping"
+    ]
+  },
+  {
+    "id": "der-schuh.shoe",
+    "kind": "word",
+    "target": "der Schuh",
+    "base": [
+      "shoe"
+    ],
+    "tier": 1,
+    "topics": [
+      "shopping"
+    ]
+  },
+  {
+    "id": "die-tasche.bag",
+    "kind": "word",
+    "target": "die Tasche",
+    "base": [
+      "bag",
+      "pocket"
+    ],
+    "tier": 1,
+    "topics": [
+      "shopping"
+    ]
+  },
+  {
+    "id": "die-karte.card",
+    "kind": "word",
+    "target": "die Karte",
+    "base": [
+      "card",
+      "map",
+      "ticket"
+    ],
+    "tier": 1,
+    "everyday": true
+  },
+  {
+    "id": "der-schlüssel.key",
+    "kind": "word",
+    "target": "der Schlüssel",
+    "base": [
+      "key"
+    ],
+    "tier": 1,
+    "everyday": true,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "mein.my",
+    "kind": "word",
+    "target": "mein",
+    "base": [
+      "my"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "dein.your",
+    "kind": "word",
+    "target": "dein",
+    "base": [
+      "your (informal)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "sein.his",
+    "kind": "word",
+    "target": "sein (his)",
+    "base": [
+      "his",
+      "its"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "ihr.her",
+    "kind": "word",
+    "target": "ihr (her)",
+    "base": [
+      "her"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "unser.our",
+    "kind": "word",
+    "target": "unser",
+    "base": [
+      "our"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "mit.with",
+    "kind": "word",
+    "target": "mit",
+    "base": [
+      "with"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "von.from",
+    "kind": "word",
+    "target": "von",
+    "base": [
+      "from",
+      "of"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "zu.to",
+    "kind": "word",
+    "target": "zu (to)",
+    "base": [
+      "to (towards)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "zu.too",
+    "kind": "word",
+    "target": "zu (too)",
+    "base": [
+      "too (excessively)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "für.for",
+    "kind": "word",
+    "target": "für",
+    "base": [
+      "for"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "in.in",
+    "kind": "word",
+    "target": "in",
+    "base": [
+      "in",
+      "into"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "auf.on",
+    "kind": "word",
+    "target": "auf",
+    "base": [
+      "on",
+      "onto",
+      "up"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "an.at",
+    "kind": "word",
+    "target": "an",
+    "base": [
+      "at",
+      "on (against)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "aus.out-of",
+    "kind": "word",
+    "target": "aus",
+    "base": [
+      "out of",
+      "from (origin)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "bei.at",
+    "kind": "word",
+    "target": "bei",
+    "base": [
+      "at (someone's place)",
+      "near"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "nach.after",
+    "kind": "word",
+    "target": "nach",
+    "base": [
+      "after",
+      "to (a city, a country)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "über.over",
+    "kind": "word",
+    "target": "über",
+    "base": [
+      "over",
+      "about"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "unter.under",
+    "kind": "word",
+    "target": "unter",
+    "base": [
+      "under"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "vor.in-front-of",
+    "kind": "word",
+    "target": "vor",
+    "base": [
+      "in front of",
+      "before"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "ohne.without",
+    "kind": "word",
+    "target": "ohne",
+    "base": [
+      "without"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "gegen.against",
+    "kind": "word",
+    "target": "gegen",
+    "base": [
+      "against"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "durch.through",
+    "kind": "word",
+    "target": "durch",
+    "base": [
+      "through"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "um.around",
+    "kind": "word",
+    "target": "um",
+    "base": [
+      "around",
+      "at (a time)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "bis.until",
+    "kind": "word",
+    "target": "bis",
+    "base": [
+      "until",
+      "up to"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "seit.since",
+    "kind": "word",
+    "target": "seit",
+    "base": [
+      "since",
+      "for (a period)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "so.so",
+    "kind": "word",
+    "target": "so",
+    "base": [
+      "so",
+      "like this"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "sondern.but-rather",
+    "kind": "word",
+    "target": "sondern",
+    "base": [
+      "but rather"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "denn.because",
+    "kind": "word",
+    "target": "denn",
+    "base": [
+      "because (in a main clause)",
+      "for"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "ob.whether",
+    "kind": "word",
+    "target": "ob",
+    "base": [
+      "whether"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "doch.yet",
+    "kind": "word",
+    "target": "doch",
+    "base": [
+      "yet",
+      "yes (to a negative question)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "also.thus",
+    "kind": "word",
+    "target": "also",
+    "base": [
+      "thus",
+      "well then"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "sogar.even",
+    "kind": "word",
+    "target": "sogar",
+    "base": [
+      "even"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "wirklich.really",
+    "kind": "word",
+    "target": "wirklich",
+    "base": [
+      "really"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "eigentlich.actually",
+    "kind": "word",
+    "target": "eigentlich",
+    "base": [
+      "actually"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "genau.exactly",
+    "kind": "word",
+    "target": "genau",
+    "base": [
+      "exactly"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "fast.almost",
+    "kind": "word",
+    "target": "fast",
+    "base": [
+      "almost"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "ziemlich.quite",
+    "kind": "word",
+    "target": "ziemlich",
+    "base": [
+      "quite",
+      "fairly"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "der-onkel.uncle",
+    "kind": "word",
+    "target": "der Onkel",
+    "base": [
+      "uncle"
+    ],
+    "tier": 1,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "die-tante.aunt",
+    "kind": "word",
+    "target": "die Tante",
+    "base": [
+      "aunt"
+    ],
+    "tier": 1,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "die-oma.grandma",
+    "kind": "word",
+    "target": "die Oma",
+    "base": [
+      "grandma"
+    ],
+    "tier": 1,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "der-opa.grandpa",
+    "kind": "word",
+    "target": "der Opa",
+    "base": [
+      "grandpa"
+    ],
+    "tier": 1,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "die-suppe.soup",
+    "kind": "word",
+    "target": "die Suppe",
+    "base": [
+      "soup"
+    ],
+    "tier": 1,
+    "everyday": true,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "die-kartoffel.potato",
+    "kind": "word",
+    "target": "die Kartoffel",
+    "base": [
+      "potato"
+    ],
+    "tier": 1,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "das-frühstück.breakfast",
+    "kind": "word",
+    "target": "das Frühstück",
+    "base": [
+      "breakfast"
+    ],
+    "tier": 1,
+    "everyday": true,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "das-glas.glass",
+    "kind": "word",
+    "target": "das Glas",
+    "base": [
+      "glass"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "die-flasche.bottle",
+    "kind": "word",
+    "target": "die Flasche",
+    "base": [
+      "bottle"
+    ],
+    "tier": 1,
+    "everyday": true,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "das-haar.hair",
+    "kind": "word",
+    "target": "das Haar",
+    "base": [
+      "hair"
+    ],
+    "tier": 1,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "der-bauch.belly",
+    "kind": "word",
+    "target": "der Bauch",
+    "base": [
+      "belly",
+      "stomach"
+    ],
+    "tier": 1,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "der-wald.forest",
+    "kind": "word",
+    "target": "der Wald",
+    "base": [
+      "forest"
+    ],
+    "tier": 1,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "der-berg.mountain",
+    "kind": "word",
+    "target": "der Berg",
+    "base": [
+      "mountain"
+    ],
+    "tier": 1,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "das-meer.sea",
+    "kind": "word",
+    "target": "das Meer",
+    "base": [
+      "sea"
+    ],
+    "tier": 1,
+    "topics": [
+      "nature",
+      "travel"
+    ]
+  },
+  {
+    "id": "der-schnee.snow",
+    "kind": "word",
+    "target": "der Schnee",
+    "base": [
+      "snow"
+    ],
+    "tier": 1,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "der-wind.wind",
+    "kind": "word",
+    "target": "der Wind",
+    "base": [
+      "wind"
+    ],
+    "tier": 1,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "das-wetter.weather",
+    "kind": "word",
+    "target": "das Wetter",
+    "base": [
+      "weather"
+    ],
+    "tier": 1,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "das-licht.light",
+    "kind": "word",
+    "target": "das Licht",
+    "base": [
+      "light"
+    ],
+    "tier": 1,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "der-bahnhof.train-station",
+    "kind": "word",
+    "target": "der Bahnhof",
+    "base": [
+      "train station"
+    ],
+    "tier": 1,
+    "everyday": true,
+    "topics": [
+      "travel",
+      "town"
+    ]
+  },
+  {
+    "id": "das-geschäft.business",
+    "kind": "word",
+    "target": "das Geschäft",
+    "base": [
+      "business",
+      "store"
+    ],
+    "tier": 1,
+    "topics": [
+      "shopping",
+      "town"
+    ]
+  },
+  {
+    "id": "der-laden.shop",
+    "kind": "word",
+    "target": "der Laden",
+    "base": [
+      "shop"
+    ],
+    "tier": 1,
+    "everyday": true,
+    "topics": [
+      "shopping",
+      "town"
+    ]
+  },
+  {
+    "id": "der-markt.market",
+    "kind": "word",
+    "target": "der Markt",
+    "base": [
+      "market"
+    ],
+    "tier": 1,
+    "everyday": true,
+    "topics": [
+      "shopping",
+      "town"
+    ]
+  },
+  {
+    "id": "das-hotel.hotel",
+    "kind": "word",
+    "target": "das Hotel",
+    "base": [
+      "hotel"
+    ],
+    "tier": 1,
+    "everyday": true,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "das-restaurant.restaurant",
+    "kind": "word",
+    "target": "das Restaurant",
+    "base": [
+      "restaurant"
+    ],
+    "tier": 1,
+    "everyday": true,
+    "topics": [
+      "food",
+      "town"
+    ]
+  },
+  {
+    "id": "der-preis.price",
+    "kind": "word",
+    "target": "der Preis",
+    "base": [
+      "price"
+    ],
+    "tier": 1,
+    "everyday": true,
+    "topics": [
+      "shopping"
+    ]
+  },
+  {
+    "id": "der-chef.boss",
+    "kind": "word",
+    "target": "der Chef",
+    "base": [
+      "boss"
+    ],
+    "tier": 1,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "die-firma.company",
+    "kind": "word",
+    "target": "die Firma",
+    "base": [
+      "company"
+    ],
+    "tier": 1,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "bekommen.to-get",
+    "kind": "word",
+    "target": "bekommen",
+    "base": [
+      "to get",
+      "to receive"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "kosten.to-cost",
+    "kind": "word",
+    "target": "kosten (to cost)",
+    "base": [
+      "to cost"
+    ],
+    "tier": 1,
+    "topics": [
+      "shopping"
+    ]
+  },
+  {
+    "id": "kochen.to-cook",
+    "kind": "word",
+    "target": "kochen",
+    "base": [
+      "to cook"
+    ],
+    "tier": 1,
+    "topics": [
+      "food",
+      "home"
+    ]
+  },
+  {
+    "id": "treffen.to-meet",
+    "kind": "word",
+    "target": "treffen",
+    "base": [
+      "to meet",
+      "to hit"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "zeigen.to-show",
+    "kind": "word",
+    "target": "zeigen",
+    "base": [
+      "to show"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "bedeuten.to-mean",
+    "kind": "word",
+    "target": "bedeuten",
+    "base": [
+      "to mean"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "gehören.to-belong-to",
+    "kind": "word",
+    "target": "gehören",
+    "base": [
+      "to belong to"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "sterben.to-die",
+    "kind": "word",
+    "target": "sterben",
+    "base": [
+      "to die"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "tanzen.to-dance",
+    "kind": "word",
+    "target": "tanzen",
+    "base": [
+      "to dance"
+    ],
+    "tier": 1,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "singen.to-sing",
+    "kind": "word",
+    "target": "singen",
+    "base": [
+      "to sing"
+    ],
+    "tier": 1,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "schwimmen.to-swim",
+    "kind": "word",
+    "target": "schwimmen",
+    "base": [
+      "to swim"
+    ],
+    "tier": 1,
+    "topics": [
+      "free-time",
+      "nature"
+    ]
+  },
+  {
+    "id": "fühlen.to-feel",
+    "kind": "word",
+    "target": "fühlen",
+    "base": [
+      "to feel"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "hoffen.to-hope",
+    "kind": "word",
+    "target": "hoffen",
+    "base": [
+      "to hope"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "rufen.to-call",
+    "kind": "word",
+    "target": "rufen",
+    "base": [
+      "to call (shout)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "holen.to-fetch",
+    "kind": "word",
+    "target": "holen",
+    "base": [
+      "to fetch",
+      "to get (go and get)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "halten.to-hold",
+    "kind": "word",
+    "target": "halten",
+    "base": [
+      "to hold",
+      "to stop"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "lassen.to-let",
+    "kind": "word",
+    "target": "lassen",
+    "base": [
+      "to let",
+      "to leave (behind)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "gefallen.to-please",
+    "kind": "word",
+    "target": "gefallen",
+    "base": [
+      "to please",
+      "to be liked by"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "die-toilette.toilet",
+    "kind": "word",
+    "target": "die Toilette",
+    "base": [
+      "toilet"
+    ],
+    "tier": 1,
+    "everyday": true,
+    "topics": [
+      "home",
+      "town"
+    ]
+  },
+  {
+    "id": "ihr.your",
+    "kind": "word",
+    "target": "Ihr (formal your)",
+    "base": [
+      "your (formal)"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "euer.your",
+    "kind": "word",
+    "target": "euer",
+    "base": [
+      "your (informal, several people)"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "ihn.him",
+    "kind": "word",
+    "target": "ihn",
+    "base": [
+      "him (object)"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "ihm.him",
+    "kind": "word",
+    "target": "ihm",
+    "base": [
+      "him (to him)"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "ihnen.them",
+    "kind": "word",
+    "target": "ihnen",
+    "base": [
+      "them (to them)",
+      "you (to you, formal)"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "euch.you-all",
+    "kind": "word",
+    "target": "euch",
+    "base": [
+      "you all (object)"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "sich.himself",
+    "kind": "word",
+    "target": "sich",
+    "base": [
+      "himself",
+      "herself",
+      "themselves (reflexive)"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "jeder.every",
+    "kind": "word",
+    "target": "jeder",
+    "base": [
+      "every",
+      "each"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "jede.every",
+    "kind": "word",
+    "target": "jede",
+    "base": [
+      "every (feminine)",
+      "each (feminine)"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "manche.some",
+    "kind": "word",
+    "target": "manche",
+    "base": [
+      "some"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "einige.a-few",
+    "kind": "word",
+    "target": "einige",
+    "base": [
+      "a few",
+      "some"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "beide.both",
+    "kind": "word",
+    "target": "beide",
+    "base": [
+      "both"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "selbst.oneself",
+    "kind": "word",
+    "target": "selbst",
+    "base": [
+      "oneself",
+      "even"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "etwa.about",
+    "kind": "word",
+    "target": "etwa",
+    "base": [
+      "about",
+      "roughly"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "kaum.hardly",
+    "kind": "word",
+    "target": "kaum",
+    "base": [
+      "hardly",
+      "barely"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "gar.at-all",
+    "kind": "word",
+    "target": "gar",
+    "base": [
+      "at all (in \"not at all\")"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "überall.everywhere",
+    "kind": "word",
+    "target": "überall",
+    "base": [
+      "everywhere"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "irgendwo.somewhere",
+    "kind": "word",
+    "target": "irgendwo",
+    "base": [
+      "somewhere"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "irgendwie.somehow",
+    "kind": "word",
+    "target": "irgendwie",
+    "base": [
+      "somehow"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "wahrscheinlich.probably",
+    "kind": "word",
+    "target": "wahrscheinlich",
+    "base": [
+      "probably"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "leider.unfortunately",
+    "kind": "word",
+    "target": "leider",
+    "base": [
+      "unfortunately"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "endlich.finally",
+    "kind": "word",
+    "target": "endlich",
+    "base": [
+      "finally"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "plötzlich.suddenly",
+    "kind": "word",
+    "target": "plötzlich",
+    "base": [
+      "suddenly"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "vorher.before",
+    "kind": "word",
+    "target": "vorher",
+    "base": [
+      "before (earlier)"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "nachher.afterwards",
+    "kind": "word",
+    "target": "nachher",
+    "base": [
+      "afterwards"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "zuerst.first",
+    "kind": "word",
+    "target": "zuerst",
+    "base": [
+      "first (at first)"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "zuletzt.last",
+    "kind": "word",
+    "target": "zuletzt",
+    "base": [
+      "last (at the end)"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "inzwischen.meanwhile",
+    "kind": "word",
+    "target": "inzwischen",
+    "base": [
+      "meanwhile"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "damals.back-then",
+    "kind": "word",
+    "target": "damals",
+    "base": [
+      "back then"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "sofort.immediately",
+    "kind": "word",
+    "target": "sofort",
+    "base": [
+      "immediately"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "nämlich.namely",
+    "kind": "word",
+    "target": "nämlich",
+    "base": [
+      "namely",
+      "you see"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "trotzdem.nevertheless",
+    "kind": "word",
+    "target": "trotzdem",
+    "base": [
+      "nevertheless",
+      "anyway"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "deshalb.therefore",
+    "kind": "word",
+    "target": "deshalb",
+    "base": [
+      "therefore",
+      "that's why"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "obwohl.although",
+    "kind": "word",
+    "target": "obwohl",
+    "base": [
+      "although"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "während.during",
+    "kind": "word",
+    "target": "während",
+    "base": [
+      "during",
+      "while"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "damit.so-that",
+    "kind": "word",
+    "target": "damit",
+    "base": [
+      "so that",
+      "with it"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "bevor.before",
+    "kind": "word",
+    "target": "bevor",
+    "base": [
+      "before (conjunction)"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "nachdem.after",
+    "kind": "word",
+    "target": "nachdem",
+    "base": [
+      "after (conjunction)"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "sobald.as-soon-as",
+    "kind": "word",
+    "target": "sobald",
+    "base": [
+      "as soon as"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "außer.except",
+    "kind": "word",
+    "target": "außer",
+    "base": [
+      "except",
+      "besides"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "entlang.along",
+    "kind": "word",
+    "target": "entlang",
+    "base": [
+      "along"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "neben.next-to",
+    "kind": "word",
+    "target": "neben",
+    "base": [
+      "next to",
+      "beside"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "hinter.behind",
+    "kind": "word",
+    "target": "hinter",
+    "base": [
+      "behind"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "zwischen.between",
+    "kind": "word",
+    "target": "zwischen",
+    "base": [
+      "between"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "innen.inside",
+    "kind": "word",
+    "target": "innen",
+    "base": [
+      "inside"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "außen.outside",
+    "kind": "word",
+    "target": "außen",
+    "base": [
+      "outside"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "oben.above",
+    "kind": "word",
+    "target": "oben",
+    "base": [
+      "above",
+      "upstairs"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "unten.below",
+    "kind": "word",
+    "target": "unten",
+    "base": [
+      "below",
+      "downstairs"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "links.left",
+    "kind": "word",
+    "target": "links",
+    "base": [
+      "left"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "rechts.right",
+    "kind": "word",
+    "target": "rechts",
+    "base": [
+      "right"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "geradeaus.straight-ahead",
+    "kind": "word",
+    "target": "geradeaus",
+    "base": [
+      "straight ahead"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "draußen.outside",
+    "kind": "word",
+    "target": "draußen",
+    "base": [
+      "outside (outdoors)"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "drinnen.inside",
+    "kind": "word",
+    "target": "drinnen",
+    "base": [
+      "inside (indoors)"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "weit.far",
+    "kind": "word",
+    "target": "weit",
+    "base": [
+      "far",
+      "wide"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "nah.near",
+    "kind": "word",
+    "target": "nah",
+    "base": [
+      "near",
+      "close"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "offen.open",
+    "kind": "word",
+    "target": "offen",
+    "base": [
+      "open"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "frei.free",
+    "kind": "word",
+    "target": "frei",
+    "base": [
+      "free"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "voll.full",
+    "kind": "word",
+    "target": "voll",
+    "base": [
+      "full"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "leer.empty",
+    "kind": "word",
+    "target": "leer",
+    "base": [
+      "empty"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "stark.strong",
+    "kind": "word",
+    "target": "stark",
+    "base": [
+      "strong"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "schwach.weak",
+    "kind": "word",
+    "target": "schwach",
+    "base": [
+      "weak"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "dick.thick",
+    "kind": "word",
+    "target": "dick",
+    "base": [
+      "thick",
+      "fat"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "dünn.thin",
+    "kind": "word",
+    "target": "dünn",
+    "base": [
+      "thin"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "laut.loud",
+    "kind": "word",
+    "target": "laut",
+    "base": [
+      "loud"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "leise.quiet",
+    "kind": "word",
+    "target": "leise",
+    "base": [
+      "quiet",
+      "soft"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "ruhig.calm",
+    "kind": "word",
+    "target": "ruhig",
+    "base": [
+      "calm",
+      "quiet (peaceful)"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "sauber.clean",
+    "kind": "word",
+    "target": "sauber",
+    "base": [
+      "clean"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "schmutzig.dirty",
+    "kind": "word",
+    "target": "schmutzig",
+    "base": [
+      "dirty"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "billig.cheap",
+    "kind": "word",
+    "target": "billig",
+    "base": [
+      "cheap"
+    ],
+    "tier": 2,
+    "topics": [
+      "shopping"
+    ]
+  },
+  {
+    "id": "teuer.expensive",
+    "kind": "word",
+    "target": "teuer",
+    "base": [
+      "expensive"
+    ],
+    "tier": 2,
+    "topics": [
+      "shopping"
+    ]
+  },
+  {
+    "id": "reich.rich",
+    "kind": "word",
+    "target": "reich",
+    "base": [
+      "rich"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "arm.poor",
+    "kind": "word",
+    "target": "arm (poor)",
+    "base": [
+      "poor"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "nett.nice",
+    "kind": "word",
+    "target": "nett",
+    "base": [
+      "nice (kind)"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "freundlich.friendly",
+    "kind": "word",
+    "target": "freundlich",
+    "base": [
+      "friendly"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "lustig.funny",
+    "kind": "word",
+    "target": "lustig",
+    "base": [
+      "funny",
+      "cheerful"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "komisch.strange",
+    "kind": "word",
+    "target": "komisch",
+    "base": [
+      "strange (funny)"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "seltsam.odd",
+    "kind": "word",
+    "target": "seltsam",
+    "base": [
+      "odd",
+      "strange"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "verrückt.crazy",
+    "kind": "word",
+    "target": "verrückt",
+    "base": [
+      "crazy"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "böse.evil",
+    "kind": "word",
+    "target": "böse",
+    "base": [
+      "evil",
+      "angry (cross)"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "gefährlich.dangerous",
+    "kind": "word",
+    "target": "gefährlich",
+    "base": [
+      "dangerous"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "möglich.possible",
+    "kind": "word",
+    "target": "möglich",
+    "base": [
+      "possible"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "unmöglich.impossible",
+    "kind": "word",
+    "target": "unmöglich",
+    "base": [
+      "impossible"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "nötig.necessary",
+    "kind": "word",
+    "target": "nötig",
+    "base": [
+      "necessary"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "bereit.ready",
+    "kind": "word",
+    "target": "bereit",
+    "base": [
+      "ready",
+      "prepared"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "fremd.foreign",
+    "kind": "word",
+    "target": "fremd",
+    "base": [
+      "foreign",
+      "strange (unknown)"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "echt.real",
+    "kind": "word",
+    "target": "echt",
+    "base": [
+      "real",
+      "genuine"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "wahr.true",
+    "kind": "word",
+    "target": "wahr",
+    "base": [
+      "true"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "ehrlich.honest",
+    "kind": "word",
+    "target": "ehrlich",
+    "base": [
+      "honest"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "dumm.stupid",
+    "kind": "word",
+    "target": "dumm",
+    "base": [
+      "stupid"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "klug.clever",
+    "kind": "word",
+    "target": "klug",
+    "base": [
+      "clever"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "interessant.interesting",
+    "kind": "word",
+    "target": "interessant",
+    "base": [
+      "interesting"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "wunderbar.wonderful",
+    "kind": "word",
+    "target": "wunderbar",
+    "base": [
+      "wonderful"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "toll.great",
+    "kind": "word",
+    "target": "toll",
+    "base": [
+      "great",
+      "fantastic"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "super.super",
+    "kind": "word",
+    "target": "super",
+    "base": [
+      "super",
+      "great (excellent)"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "normal.normal",
+    "kind": "word",
+    "target": "normal",
+    "base": [
+      "normal"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "besonders.especially",
+    "kind": "word",
+    "target": "besonders",
+    "base": [
+      "especially",
+      "special (in particular)"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "nächste.next",
+    "kind": "word",
+    "target": "nächste",
+    "base": [
+      "next"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "letzte.last",
+    "kind": "word",
+    "target": "letzte",
+    "base": [
+      "last (final)"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "braun.brown",
+    "kind": "word",
+    "target": "braun",
+    "base": [
+      "brown"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "grau.grey",
+    "kind": "word",
+    "target": "grau",
+    "base": [
+      "grey"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "bunt.colourful",
+    "kind": "word",
+    "target": "bunt",
+    "base": [
+      "colourful"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "rund.round",
+    "kind": "word",
+    "target": "rund",
+    "base": [
+      "round"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "sauer.sour",
+    "kind": "word",
+    "target": "sauer",
+    "base": [
+      "sour",
+      "annoyed"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "süß.sweet",
+    "kind": "word",
+    "target": "süß",
+    "base": [
+      "sweet",
+      "cute"
+    ],
+    "tier": 2,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "frisch.fresh",
+    "kind": "word",
+    "target": "frisch",
+    "base": [
+      "fresh"
+    ],
+    "tier": 2,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "lecker.tasty",
+    "kind": "word",
+    "target": "lecker",
+    "base": [
+      "tasty",
+      "delicious"
+    ],
+    "tier": 2,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "hundert.hundred",
+    "kind": "word",
+    "target": "hundert",
+    "base": [
+      "hundred"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "tausend.thousand",
+    "kind": "word",
+    "target": "tausend",
+    "base": [
+      "thousand"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "null.zero",
+    "kind": "word",
+    "target": "null",
+    "base": [
+      "zero"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "elf.eleven",
+    "kind": "word",
+    "target": "elf",
+    "base": [
+      "eleven"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "zwölf.twelve",
+    "kind": "word",
+    "target": "zwölf",
+    "base": [
+      "twelve"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "zwanzig.twenty",
+    "kind": "word",
+    "target": "zwanzig",
+    "base": [
+      "twenty"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "dreißig.thirty",
+    "kind": "word",
+    "target": "dreißig",
+    "base": [
+      "thirty"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "der-montag.monday",
+    "kind": "word",
+    "target": "der Montag",
+    "base": [
+      "Monday"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "der-dienstag.tuesday",
+    "kind": "word",
+    "target": "der Dienstag",
+    "base": [
+      "Tuesday"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "der-mittwoch.wednesday",
+    "kind": "word",
+    "target": "der Mittwoch",
+    "base": [
+      "Wednesday"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "der-donnerstag.thursday",
+    "kind": "word",
+    "target": "der Donnerstag",
+    "base": [
+      "Thursday"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "der-freitag.friday",
+    "kind": "word",
+    "target": "der Freitag",
+    "base": [
+      "Friday"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "der-samstag.saturday",
+    "kind": "word",
+    "target": "der Samstag",
+    "base": [
+      "Saturday"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "der-sonntag.sunday",
+    "kind": "word",
+    "target": "der Sonntag",
+    "base": [
+      "Sunday"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "der-sommer.summer",
+    "kind": "word",
+    "target": "der Sommer",
+    "base": [
+      "summer"
+    ],
+    "tier": 2,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "der-winter.winter",
+    "kind": "word",
+    "target": "der Winter",
+    "base": [
+      "winter"
+    ],
+    "tier": 2,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "der-frühling.spring",
+    "kind": "word",
+    "target": "der Frühling",
+    "base": [
+      "spring (season)"
+    ],
+    "tier": 2,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "der-herbst.autumn",
+    "kind": "word",
+    "target": "der Herbst",
+    "base": [
+      "autumn"
+    ],
+    "tier": 2,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "das-wochenende.weekend",
+    "kind": "word",
+    "target": "das Wochenende",
+    "base": [
+      "weekend"
+    ],
+    "tier": 2,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "der-geburtstag.birthday",
+    "kind": "word",
+    "target": "der Geburtstag",
+    "base": [
+      "birthday"
+    ],
+    "tier": 2,
+    "everyday": true,
+    "topics": [
+      "people",
+      "free-time"
+    ]
+  },
+  {
+    "id": "weihnachten.christmas",
+    "kind": "word",
+    "target": "Weihnachten",
+    "base": [
+      "Christmas"
+    ],
+    "tier": 2,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "die-ferien.holidays",
+    "kind": "word",
+    "target": "die Ferien",
+    "base": [
+      "holidays",
+      "school break"
+    ],
+    "tier": 2,
+    "topics": [
+      "travel",
+      "free-time"
+    ]
+  },
+  {
+    "id": "der-urlaub.vacation",
+    "kind": "word",
+    "target": "der Urlaub",
+    "base": [
+      "vacation",
+      "holiday (from work)"
+    ],
+    "tier": 2,
+    "everyday": true,
+    "topics": [
+      "travel",
+      "free-time"
+    ]
+  },
+  {
+    "id": "die-reise.trip",
+    "kind": "word",
+    "target": "die Reise",
+    "base": [
+      "trip",
+      "journey"
+    ],
+    "tier": 2,
+    "everyday": true,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "der-koffer.suitcase",
+    "kind": "word",
+    "target": "der Koffer",
+    "base": [
+      "suitcase"
+    ],
+    "tier": 2,
+    "everyday": true,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "der-pass.passport",
+    "kind": "word",
+    "target": "der Pass",
+    "base": [
+      "passport"
+    ],
+    "tier": 2,
+    "everyday": true,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "die-fahrkarte.ticket",
+    "kind": "word",
+    "target": "die Fahrkarte",
+    "base": [
+      "ticket (for transport)"
+    ],
+    "tier": 2,
+    "everyday": true,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "das-ticket.ticket",
+    "kind": "word",
+    "target": "das Ticket",
+    "base": [
+      "ticket (for an event)"
+    ],
+    "tier": 2,
+    "everyday": true,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "der-flughafen.airport",
+    "kind": "word",
+    "target": "der Flughafen",
+    "base": [
+      "airport"
+    ],
+    "tier": 2,
+    "everyday": true,
+    "topics": [
+      "travel",
+      "town"
+    ]
+  },
+  {
+    "id": "das-taxi.taxi",
+    "kind": "word",
+    "target": "das Taxi",
+    "base": [
+      "taxi"
+    ],
+    "tier": 2,
+    "everyday": true,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "das-fahrrad.bicycle",
+    "kind": "word",
+    "target": "das Fahrrad",
+    "base": [
+      "bicycle"
+    ],
+    "tier": 2,
+    "topics": [
+      "travel",
+      "free-time"
+    ]
+  },
+  {
+    "id": "die-haltestelle.stop",
+    "kind": "word",
+    "target": "die Haltestelle",
+    "base": [
+      "stop (bus, tram)"
+    ],
+    "tier": 2,
+    "everyday": true,
+    "topics": [
+      "travel",
+      "town"
+    ]
+  },
+  {
+    "id": "die-ampel.traffic-light",
+    "kind": "word",
+    "target": "die Ampel",
+    "base": [
+      "traffic light"
+    ],
+    "tier": 2,
+    "topics": [
+      "town"
+    ]
+  },
+  {
+    "id": "die-brücke.bridge",
+    "kind": "word",
+    "target": "die Brücke",
+    "base": [
+      "bridge"
+    ],
+    "tier": 2,
+    "topics": [
+      "town"
+    ]
+  },
+  {
+    "id": "die-kirche.church",
+    "kind": "word",
+    "target": "die Kirche",
+    "base": [
+      "church"
+    ],
+    "tier": 2,
+    "topics": [
+      "town"
+    ]
+  },
+  {
+    "id": "der-park.park",
+    "kind": "word",
+    "target": "der Park",
+    "base": [
+      "park"
+    ],
+    "tier": 2,
+    "topics": [
+      "town",
+      "nature"
+    ]
+  },
+  {
+    "id": "die-bank.bank",
+    "kind": "word",
+    "target": "die Bank",
+    "base": [
+      "bank"
+    ],
+    "tier": 2,
+    "everyday": true,
+    "topics": [
+      "town"
+    ]
+  },
+  {
+    "id": "die-post.post-office",
+    "kind": "word",
+    "target": "die Post",
+    "base": [
+      "post office",
+      "mail"
+    ],
+    "tier": 2,
+    "everyday": true,
+    "topics": [
+      "town"
+    ]
+  },
+  {
+    "id": "die-apotheke.pharmacy",
+    "kind": "word",
+    "target": "die Apotheke",
+    "base": [
+      "pharmacy"
+    ],
+    "tier": 2,
+    "everyday": true,
+    "topics": [
+      "town",
+      "body"
+    ]
+  },
+  {
+    "id": "das-museum.museum",
+    "kind": "word",
+    "target": "das Museum",
+    "base": [
+      "museum"
+    ],
+    "tier": 2,
+    "topics": [
+      "town",
+      "free-time"
+    ]
+  },
+  {
+    "id": "das-kino.cinema",
+    "kind": "word",
+    "target": "das Kino",
+    "base": [
+      "cinema"
+    ],
+    "tier": 2,
+    "topics": [
+      "town",
+      "free-time"
+    ]
+  },
+  {
+    "id": "das-theater.theatre",
+    "kind": "word",
+    "target": "das Theater",
+    "base": [
+      "theatre"
+    ],
+    "tier": 2,
+    "topics": [
+      "town",
+      "free-time"
+    ]
+  },
+  {
+    "id": "das-schwimmbad.swimming-pool",
+    "kind": "word",
+    "target": "das Schwimmbad",
+    "base": [
+      "swimming pool"
+    ],
+    "tier": 2,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "der-supermarkt.supermarket",
+    "kind": "word",
+    "target": "der Supermarkt",
+    "base": [
+      "supermarket"
+    ],
+    "tier": 2,
+    "everyday": true,
+    "topics": [
+      "shopping",
+      "town"
+    ]
+  },
+  {
+    "id": "die-bäckerei.bakery",
+    "kind": "word",
+    "target": "die Bäckerei",
+    "base": [
+      "bakery"
+    ],
+    "tier": 2,
+    "topics": [
+      "shopping",
+      "food"
+    ]
+  },
+  {
+    "id": "die-tüte.bag",
+    "kind": "word",
+    "target": "die Tüte",
+    "base": [
+      "bag (paper or plastic)"
+    ],
+    "tier": 2,
+    "everyday": true,
+    "topics": [
+      "shopping"
+    ]
+  },
+  {
+    "id": "die-rechnung.bill",
+    "kind": "word",
+    "target": "die Rechnung",
+    "base": [
+      "bill",
+      "invoice"
+    ],
+    "tier": 2,
+    "everyday": true,
+    "topics": [
+      "shopping",
+      "food"
+    ]
+  },
+  {
+    "id": "das-angebot.offer",
+    "kind": "word",
+    "target": "das Angebot",
+    "base": [
+      "offer"
+    ],
+    "tier": 2,
+    "topics": [
+      "shopping"
+    ]
+  },
+  {
+    "id": "das-kleid.dress",
+    "kind": "word",
+    "target": "das Kleid",
+    "base": [
+      "dress"
+    ],
+    "tier": 2,
+    "topics": [
+      "shopping"
+    ]
+  },
+  {
+    "id": "die-hose.trousers",
+    "kind": "word",
+    "target": "die Hose",
+    "base": [
+      "trousers"
+    ],
+    "tier": 2,
+    "topics": [
+      "shopping"
+    ]
+  },
+  {
+    "id": "das-hemd.shirt",
+    "kind": "word",
+    "target": "das Hemd",
+    "base": [
+      "shirt"
+    ],
+    "tier": 2,
+    "topics": [
+      "shopping"
+    ]
+  },
+  {
+    "id": "der-pullover.sweater",
+    "kind": "word",
+    "target": "der Pullover",
+    "base": [
+      "sweater"
+    ],
+    "tier": 2,
+    "topics": [
+      "shopping"
+    ]
+  },
+  {
+    "id": "die-jacke.jacket",
+    "kind": "word",
+    "target": "die Jacke",
+    "base": [
+      "jacket"
+    ],
+    "tier": 2,
+    "topics": [
+      "shopping"
+    ]
+  },
+  {
+    "id": "der-mantel.coat",
+    "kind": "word",
+    "target": "der Mantel",
+    "base": [
+      "coat"
+    ],
+    "tier": 2,
+    "topics": [
+      "shopping"
+    ]
+  },
+  {
+    "id": "der-hut.hat",
+    "kind": "word",
+    "target": "der Hut",
+    "base": [
+      "hat"
+    ],
+    "tier": 2,
+    "topics": [
+      "shopping"
+    ]
+  },
+  {
+    "id": "die-mütze.cap",
+    "kind": "word",
+    "target": "die Mütze",
+    "base": [
+      "cap"
+    ],
+    "tier": 2,
+    "topics": [
+      "shopping"
+    ]
+  },
+  {
+    "id": "die-brille.glasses",
+    "kind": "word",
+    "target": "die Brille",
+    "base": [
+      "glasses"
+    ],
+    "tier": 2,
+    "topics": [
+      "shopping",
+      "body"
+    ]
+  },
+  {
+    "id": "der-ring.ring",
+    "kind": "word",
+    "target": "der Ring",
+    "base": [
+      "ring"
+    ],
+    "tier": 2,
+    "topics": [
+      "shopping"
+    ]
+  },
+  {
+    "id": "das-geschenk.present",
+    "kind": "word",
+    "target": "das Geschenk",
+    "base": [
+      "present",
+      "gift"
+    ],
+    "tier": 2,
+    "topics": [
+      "shopping",
+      "people"
+    ]
+  },
+  {
+    "id": "die-kasse.checkout",
+    "kind": "word",
+    "target": "die Kasse",
+    "base": [
+      "checkout",
+      "cash desk"
+    ],
+    "tier": 2,
+    "everyday": true,
+    "topics": [
+      "shopping"
+    ]
+  },
+  {
+    "id": "das-wechselgeld.change",
+    "kind": "word",
+    "target": "das Wechselgeld",
+    "base": [
+      "change (coins)"
+    ],
+    "tier": 2,
+    "everyday": true,
+    "topics": [
+      "shopping"
+    ]
+  },
+  {
+    "id": "der-euro.euro",
+    "kind": "word",
+    "target": "der Euro",
+    "base": [
+      "euro"
+    ],
+    "tier": 2,
+    "everyday": true,
+    "topics": [
+      "shopping"
+    ]
+  },
+  {
+    "id": "das-stück.piece",
+    "kind": "word",
+    "target": "das Stück",
+    "base": [
+      "piece"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "die-gruppe.group",
+    "kind": "word",
+    "target": "die Gruppe",
+    "base": [
+      "group"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "die-menge.amount",
+    "kind": "word",
+    "target": "die Menge",
+    "base": [
+      "amount",
+      "crowd"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "die-art.kind",
+    "kind": "word",
+    "target": "die Art",
+    "base": [
+      "kind",
+      "way (manner)"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "die-form.shape",
+    "kind": "word",
+    "target": "die Form",
+    "base": [
+      "shape",
+      "form"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "die-farbe.colour",
+    "kind": "word",
+    "target": "die Farbe",
+    "base": [
+      "colour"
+    ],
+    "tier": 2,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "die-zahl.number",
+    "kind": "word",
+    "target": "die Zahl",
+    "base": [
+      "number (quantity)"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "die-hälfte.half",
+    "kind": "word",
+    "target": "die Hälfte",
+    "base": [
+      "half"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "das-beispiel.example",
+    "kind": "word",
+    "target": "das Beispiel",
+    "base": [
+      "example"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "die-information.information",
+    "kind": "word",
+    "target": "die Information",
+    "base": [
+      "information"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "die-nachricht.message",
+    "kind": "word",
+    "target": "die Nachricht",
+    "base": [
+      "message",
+      "news"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "die-zeitung.newspaper",
+    "kind": "word",
+    "target": "die Zeitung",
+    "base": [
+      "newspaper"
+    ],
+    "tier": 2,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "das-bild.picture",
+    "kind": "word",
+    "target": "das Bild",
+    "base": [
+      "picture"
+    ],
+    "tier": 2,
+    "topics": [
+      "free-time",
+      "home"
+    ]
+  },
+  {
+    "id": "der-computer.computer",
+    "kind": "word",
+    "target": "der Computer",
+    "base": [
+      "computer"
+    ],
+    "tier": 2,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "das-internet.internet",
+    "kind": "word",
+    "target": "das Internet",
+    "base": [
+      "internet"
+    ],
+    "tier": 2,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "die-e-mail.email",
+    "kind": "word",
+    "target": "die E-Mail",
+    "base": [
+      "email"
+    ],
+    "tier": 2,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "die-meinung.opinion",
+    "kind": "word",
+    "target": "die Meinung",
+    "base": [
+      "opinion"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "der-plan.plan",
+    "kind": "word",
+    "target": "der Plan",
+    "base": [
+      "plan"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "die-wahl.choice",
+    "kind": "word",
+    "target": "die Wahl",
+    "base": [
+      "choice",
+      "election"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "die-chance.chance",
+    "kind": "word",
+    "target": "die Chance",
+    "base": [
+      "chance"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "die-möglichkeit.possibility",
+    "kind": "word",
+    "target": "die Möglichkeit",
+    "base": [
+      "possibility"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "der-unterschied.difference",
+    "kind": "word",
+    "target": "der Unterschied",
+    "base": [
+      "difference"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "der-erfolg.success",
+    "kind": "word",
+    "target": "der Erfolg",
+    "base": [
+      "success"
+    ],
+    "tier": 2,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "die-regel.rule",
+    "kind": "word",
+    "target": "die Regel",
+    "base": [
+      "rule"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "das-recht.right",
+    "kind": "word",
+    "target": "das Recht",
+    "base": [
+      "right (legal)",
+      "law"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "das-gesetz.law",
+    "kind": "word",
+    "target": "das Gesetz",
+    "base": [
+      "law"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "die-regierung.government",
+    "kind": "word",
+    "target": "die Regierung",
+    "base": [
+      "government"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "der-staat.state",
+    "kind": "word",
+    "target": "der Staat",
+    "base": [
+      "state"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "das-volk.people",
+    "kind": "word",
+    "target": "das Volk",
+    "base": [
+      "people (nation)"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "die-gesellschaft.society",
+    "kind": "word",
+    "target": "die Gesellschaft",
+    "base": [
+      "society"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "die-wirtschaft.economy",
+    "kind": "word",
+    "target": "die Wirtschaft",
+    "base": [
+      "economy",
+      "business"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "die-kraft.strength",
+    "kind": "word",
+    "target": "die Kraft",
+    "base": [
+      "strength",
+      "power"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "die-macht.power",
+    "kind": "word",
+    "target": "die Macht",
+    "base": [
+      "power",
+      "might"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "die-ruhe.quiet",
+    "kind": "word",
+    "target": "die Ruhe",
+    "base": [
+      "quiet (silence)"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "der-streit.quarrel",
+    "kind": "word",
+    "target": "der Streit",
+    "base": [
+      "quarrel",
+      "argument"
+    ],
+    "tier": 2,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "die-hoffnung.hope",
+    "kind": "word",
+    "target": "die Hoffnung",
+    "base": [
+      "hope"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "der-traum.dream",
+    "kind": "word",
+    "target": "der Traum",
+    "base": [
+      "dream"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "die-freude.joy",
+    "kind": "word",
+    "target": "die Freude",
+    "base": [
+      "joy"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "der-spaß.fun",
+    "kind": "word",
+    "target": "der Spaß",
+    "base": [
+      "fun"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "die-sorge.worry",
+    "kind": "word",
+    "target": "die Sorge",
+    "base": [
+      "worry"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "der-schmerz.pain",
+    "kind": "word",
+    "target": "der Schmerz",
+    "base": [
+      "pain"
+    ],
+    "tier": 2,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "das-gefühl.feeling",
+    "kind": "word",
+    "target": "das Gefühl",
+    "base": [
+      "feeling"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "der-wunsch.wish",
+    "kind": "word",
+    "target": "der Wunsch",
+    "base": [
+      "wish"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "das-interesse.interest",
+    "kind": "word",
+    "target": "das Interesse",
+    "base": [
+      "interest"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "die-erinnerung.memory",
+    "kind": "word",
+    "target": "die Erinnerung",
+    "base": [
+      "memory",
+      "remembrance"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "das-geheimnis.secret",
+    "kind": "word",
+    "target": "das Geheimnis",
+    "base": [
+      "secret"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "das-gespräch.conversation",
+    "kind": "word",
+    "target": "das Gespräch",
+    "base": [
+      "conversation"
+    ],
+    "tier": 2,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "die-stimme.voice",
+    "kind": "word",
+    "target": "die Stimme",
+    "base": [
+      "voice"
+    ],
+    "tier": 2,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "der-satz.sentence",
+    "kind": "word",
+    "target": "der Satz",
+    "base": [
+      "sentence"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "der-text.text",
+    "kind": "word",
+    "target": "der Text",
+    "base": [
+      "text"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "die-lehrerin.teacher",
+    "kind": "word",
+    "target": "die Lehrerin",
+    "base": [
+      "teacher (female)"
+    ],
+    "tier": 2,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "der-schüler.pupil",
+    "kind": "word",
+    "target": "der Schüler",
+    "base": [
+      "pupil",
+      "student (school)"
+    ],
+    "tier": 2,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "der-student.student",
+    "kind": "word",
+    "target": "der Student",
+    "base": [
+      "student (university)"
+    ],
+    "tier": 2,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "die-universität.university",
+    "kind": "word",
+    "target": "die Universität",
+    "base": [
+      "university"
+    ],
+    "tier": 2,
+    "topics": [
+      "work",
+      "town"
+    ]
+  },
+  {
+    "id": "die-prüfung.exam",
+    "kind": "word",
+    "target": "die Prüfung",
+    "base": [
+      "exam",
+      "test"
+    ],
+    "tier": 2,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "die-aufgabe.task",
+    "kind": "word",
+    "target": "die Aufgabe",
+    "base": [
+      "task",
+      "exercise"
+    ],
+    "tier": 2,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "die-klasse.class",
+    "kind": "word",
+    "target": "die Klasse",
+    "base": [
+      "class"
+    ],
+    "tier": 2,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "das-fach.subject",
+    "kind": "word",
+    "target": "das Fach",
+    "base": [
+      "subject (school)",
+      "compartment"
+    ],
+    "tier": 2,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "die-ärztin.doctor",
+    "kind": "word",
+    "target": "die Ärztin",
+    "base": [
+      "doctor (female)"
+    ],
+    "tier": 2,
+    "topics": [
+      "body",
+      "work"
+    ]
+  },
+  {
+    "id": "der-patient.patient",
+    "kind": "word",
+    "target": "der Patient",
+    "base": [
+      "patient"
+    ],
+    "tier": 2,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "die-krankheit.illness",
+    "kind": "word",
+    "target": "die Krankheit",
+    "base": [
+      "illness"
+    ],
+    "tier": 2,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "die-medizin.medicine",
+    "kind": "word",
+    "target": "die Medizin",
+    "base": [
+      "medicine"
+    ],
+    "tier": 2,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "die-tablette.pill",
+    "kind": "word",
+    "target": "die Tablette",
+    "base": [
+      "pill",
+      "tablet"
+    ],
+    "tier": 2,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "das-fieber.fever",
+    "kind": "word",
+    "target": "das Fieber",
+    "base": [
+      "fever"
+    ],
+    "tier": 2,
+    "everyday": true,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "der-husten.cough",
+    "kind": "word",
+    "target": "der Husten",
+    "base": [
+      "cough"
+    ],
+    "tier": 2,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "die-erkältung.cold",
+    "kind": "word",
+    "target": "die Erkältung",
+    "base": [
+      "cold (illness)"
+    ],
+    "tier": 2,
+    "everyday": true,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "die-kopfschmerzen.headache",
+    "kind": "word",
+    "target": "die Kopfschmerzen",
+    "base": [
+      "headache"
+    ],
+    "tier": 2,
+    "everyday": true,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "der-rücken.back",
+    "kind": "word",
+    "target": "der Rücken",
+    "base": [
+      "back"
+    ],
+    "tier": 2,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "der-hals.neck",
+    "kind": "word",
+    "target": "der Hals",
+    "base": [
+      "neck",
+      "throat"
+    ],
+    "tier": 2,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "der-finger.finger",
+    "kind": "word",
+    "target": "der Finger",
+    "base": [
+      "finger"
+    ],
+    "tier": 2,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "der-zahn.tooth",
+    "kind": "word",
+    "target": "der Zahn",
+    "base": [
+      "tooth"
+    ],
+    "tier": 2,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "die-haut.skin",
+    "kind": "word",
+    "target": "die Haut",
+    "base": [
+      "skin"
+    ],
+    "tier": 2,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "die-schulter.shoulder",
+    "kind": "word",
+    "target": "die Schulter",
+    "base": [
+      "shoulder"
+    ],
+    "tier": 2,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "das-knie.knee",
+    "kind": "word",
+    "target": "das Knie",
+    "base": [
+      "knee"
+    ],
+    "tier": 2,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "der-körper.body",
+    "kind": "word",
+    "target": "der Körper",
+    "base": [
+      "body"
+    ],
+    "tier": 2,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "der-polizist.police-officer",
+    "kind": "word",
+    "target": "der Polizist",
+    "base": [
+      "police officer"
+    ],
+    "tier": 2,
+    "topics": [
+      "work",
+      "town"
+    ]
+  },
+  {
+    "id": "der-soldat.soldier",
+    "kind": "word",
+    "target": "der Soldat",
+    "base": [
+      "soldier"
+    ],
+    "tier": 2,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "der-koch.cook",
+    "kind": "word",
+    "target": "der Koch",
+    "base": [
+      "cook (male)"
+    ],
+    "tier": 2,
+    "topics": [
+      "food",
+      "work"
+    ]
+  },
+  {
+    "id": "der-kellner.waiter",
+    "kind": "word",
+    "target": "der Kellner",
+    "base": [
+      "waiter"
+    ],
+    "tier": 2,
+    "topics": [
+      "food",
+      "work"
+    ]
+  },
+  {
+    "id": "der-verkäufer.salesperson",
+    "kind": "word",
+    "target": "der Verkäufer",
+    "base": [
+      "salesperson (male)"
+    ],
+    "tier": 2,
+    "topics": [
+      "shopping",
+      "work"
+    ]
+  },
+  {
+    "id": "der-fahrer.driver",
+    "kind": "word",
+    "target": "der Fahrer",
+    "base": [
+      "driver"
+    ],
+    "tier": 2,
+    "topics": [
+      "travel",
+      "work"
+    ]
+  },
+  {
+    "id": "der-nachbar.neighbour",
+    "kind": "word",
+    "target": "der Nachbar",
+    "base": [
+      "neighbour (male)"
+    ],
+    "tier": 2,
+    "topics": [
+      "people",
+      "home"
+    ]
+  },
+  {
+    "id": "der-gast.guest",
+    "kind": "word",
+    "target": "der Gast",
+    "base": [
+      "guest"
+    ],
+    "tier": 2,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "der-feind.enemy",
+    "kind": "word",
+    "target": "der Feind",
+    "base": [
+      "enemy"
+    ],
+    "tier": 2,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "der-partner.partner",
+    "kind": "word",
+    "target": "der Partner",
+    "base": [
+      "partner"
+    ],
+    "tier": 2,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "der-ehemann.husband",
+    "kind": "word",
+    "target": "der Ehemann",
+    "base": [
+      "husband"
+    ],
+    "tier": 2,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "die-ehefrau.wife",
+    "kind": "word",
+    "target": "die Ehefrau",
+    "base": [
+      "wife"
+    ],
+    "tier": 2,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "der-enkel.grandson",
+    "kind": "word",
+    "target": "der Enkel",
+    "base": [
+      "grandson"
+    ],
+    "tier": 2,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "die-großeltern.grandparents",
+    "kind": "word",
+    "target": "die Großeltern",
+    "base": [
+      "grandparents"
+    ],
+    "tier": 2,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "das-baby.baby",
+    "kind": "word",
+    "target": "das Baby",
+    "base": [
+      "baby"
+    ],
+    "tier": 2,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "der-bauer.farmer",
+    "kind": "word",
+    "target": "der Bauer",
+    "base": [
+      "farmer"
+    ],
+    "tier": 2,
+    "topics": [
+      "work",
+      "nature"
+    ]
+  },
+  {
+    "id": "der-könig.king",
+    "kind": "word",
+    "target": "der König",
+    "base": [
+      "king"
+    ],
+    "tier": 2,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "die-königin.queen",
+    "kind": "word",
+    "target": "die Königin",
+    "base": [
+      "queen"
+    ],
+    "tier": 2,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "der-prinz.prince",
+    "kind": "word",
+    "target": "der Prinz",
+    "base": [
+      "prince"
+    ],
+    "tier": 2,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "der-dieb.thief",
+    "kind": "word",
+    "target": "der Dieb",
+    "base": [
+      "thief"
+    ],
+    "tier": 2,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "der-fremde.stranger",
+    "kind": "word",
+    "target": "der Fremde",
+    "base": [
+      "stranger"
+    ],
+    "tier": 2,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "der-kollege.colleague",
+    "kind": "word",
+    "target": "der Kollege",
+    "base": [
+      "colleague (male)"
+    ],
+    "tier": 2,
+    "topics": [
+      "work",
+      "people"
+    ]
+  },
+  {
+    "id": "der-besuch.visit",
+    "kind": "word",
+    "target": "der Besuch",
+    "base": [
+      "visit",
+      "visitor"
+    ],
+    "tier": 2,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "der-rest.rest",
+    "kind": "word",
+    "target": "der Rest",
+    "base": [
+      "rest",
+      "remainder"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "die-mitte.middle",
+    "kind": "word",
+    "target": "die Mitte",
+    "base": [
+      "middle"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "die-ecke.corner",
+    "kind": "word",
+    "target": "die Ecke",
+    "base": [
+      "corner"
+    ],
+    "tier": 2,
+    "topics": [
+      "town"
+    ]
+  },
+  {
+    "id": "die-linie.line",
+    "kind": "word",
+    "target": "die Linie",
+    "base": [
+      "line"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "der-punkt.point",
+    "kind": "word",
+    "target": "der Punkt",
+    "base": [
+      "point",
+      "dot"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "die-richtung.direction",
+    "kind": "word",
+    "target": "die Richtung",
+    "base": [
+      "direction"
+    ],
+    "tier": 2,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "der-norden.north",
+    "kind": "word",
+    "target": "der Norden",
+    "base": [
+      "north"
+    ],
+    "tier": 2,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "der-süden.south",
+    "kind": "word",
+    "target": "der Süden",
+    "base": [
+      "south"
+    ],
+    "tier": 2,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "der-osten.east",
+    "kind": "word",
+    "target": "der Osten",
+    "base": [
+      "east"
+    ],
+    "tier": 2,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "der-westen.west",
+    "kind": "word",
+    "target": "der Westen",
+    "base": [
+      "west"
+    ],
+    "tier": 2,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "das-ausland.abroad",
+    "kind": "word",
+    "target": "das Ausland",
+    "base": [
+      "abroad"
+    ],
+    "tier": 2,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "die-grenze.border",
+    "kind": "word",
+    "target": "die Grenze",
+    "base": [
+      "border"
+    ],
+    "tier": 2,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "das-gebäude.building",
+    "kind": "word",
+    "target": "das Gebäude",
+    "base": [
+      "building"
+    ],
+    "tier": 2,
+    "topics": [
+      "town"
+    ]
+  },
+  {
+    "id": "das-dach.roof",
+    "kind": "word",
+    "target": "das Dach",
+    "base": [
+      "roof"
+    ],
+    "tier": 2,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "die-wand.wall",
+    "kind": "word",
+    "target": "die Wand",
+    "base": [
+      "wall (inside)"
+    ],
+    "tier": 2,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "die-treppe.stairs",
+    "kind": "word",
+    "target": "die Treppe",
+    "base": [
+      "stairs"
+    ],
+    "tier": 2,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "der-keller.basement",
+    "kind": "word",
+    "target": "der Keller",
+    "base": [
+      "basement"
+    ],
+    "tier": 2,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "der-balkon.balcony",
+    "kind": "word",
+    "target": "der Balkon",
+    "base": [
+      "balcony"
+    ],
+    "tier": 2,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "das-schlafzimmer.bedroom",
+    "kind": "word",
+    "target": "das Schlafzimmer",
+    "base": [
+      "bedroom"
+    ],
+    "tier": 2,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "das-wohnzimmer.living-room",
+    "kind": "word",
+    "target": "das Wohnzimmer",
+    "base": [
+      "living room"
+    ],
+    "tier": 2,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "die-lampe.lamp",
+    "kind": "word",
+    "target": "die Lampe",
+    "base": [
+      "lamp"
+    ],
+    "tier": 2,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "der-schrank.cupboard",
+    "kind": "word",
+    "target": "der Schrank",
+    "base": [
+      "cupboard",
+      "wardrobe"
+    ],
+    "tier": 2,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "das-sofa.sofa",
+    "kind": "word",
+    "target": "das Sofa",
+    "base": [
+      "sofa"
+    ],
+    "tier": 2,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "der-spiegel.mirror",
+    "kind": "word",
+    "target": "der Spiegel",
+    "base": [
+      "mirror"
+    ],
+    "tier": 2,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "der-teppich.carpet",
+    "kind": "word",
+    "target": "der Teppich",
+    "base": [
+      "carpet"
+    ],
+    "tier": 2,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "die-decke.blanket",
+    "kind": "word",
+    "target": "die Decke",
+    "base": [
+      "blanket",
+      "ceiling"
+    ],
+    "tier": 2,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "das-handtuch.towel",
+    "kind": "word",
+    "target": "das Handtuch",
+    "base": [
+      "towel"
+    ],
+    "tier": 2,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "die-seife.soap",
+    "kind": "word",
+    "target": "die Seife",
+    "base": [
+      "soap"
+    ],
+    "tier": 2,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "der-müll.rubbish",
+    "kind": "word",
+    "target": "der Müll",
+    "base": [
+      "rubbish",
+      "trash"
+    ],
+    "tier": 2,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "der-ofen.oven",
+    "kind": "word",
+    "target": "der Ofen",
+    "base": [
+      "oven",
+      "stove"
+    ],
+    "tier": 2,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "der-kühlschrank.refrigerator",
+    "kind": "word",
+    "target": "der Kühlschrank",
+    "base": [
+      "refrigerator"
+    ],
+    "tier": 2,
+    "topics": [
+      "home",
+      "food"
+    ]
+  },
+  {
+    "id": "der-teller.plate",
+    "kind": "word",
+    "target": "der Teller",
+    "base": [
+      "plate"
+    ],
+    "tier": 2,
+    "topics": [
+      "food",
+      "home"
+    ]
+  },
+  {
+    "id": "die-tasse.cup",
+    "kind": "word",
+    "target": "die Tasse",
+    "base": [
+      "cup"
+    ],
+    "tier": 2,
+    "topics": [
+      "food",
+      "home"
+    ]
+  },
+  {
+    "id": "die-gabel.fork",
+    "kind": "word",
+    "target": "die Gabel",
+    "base": [
+      "fork"
+    ],
+    "tier": 2,
+    "topics": [
+      "food",
+      "home"
+    ]
+  },
+  {
+    "id": "das-messer.knife",
+    "kind": "word",
+    "target": "das Messer",
+    "base": [
+      "knife"
+    ],
+    "tier": 2,
+    "topics": [
+      "food",
+      "home"
+    ]
+  },
+  {
+    "id": "der-löffel.spoon",
+    "kind": "word",
+    "target": "der Löffel",
+    "base": [
+      "spoon"
+    ],
+    "tier": 2,
+    "topics": [
+      "food",
+      "home"
+    ]
+  },
+  {
+    "id": "der-topf.pot",
+    "kind": "word",
+    "target": "der Topf",
+    "base": [
+      "pot"
+    ],
+    "tier": 2,
+    "topics": [
+      "food",
+      "home"
+    ]
+  },
+  {
+    "id": "das-mittagessen.lunch",
+    "kind": "word",
+    "target": "das Mittagessen",
+    "base": [
+      "lunch"
+    ],
+    "tier": 2,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "das-abendessen.dinner",
+    "kind": "word",
+    "target": "das Abendessen",
+    "base": [
+      "dinner",
+      "supper"
+    ],
+    "tier": 2,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "die-speisekarte.menu",
+    "kind": "word",
+    "target": "die Speisekarte",
+    "base": [
+      "menu"
+    ],
+    "tier": 2,
+    "everyday": true,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "das-getränk.drink",
+    "kind": "word",
+    "target": "das Getränk",
+    "base": [
+      "drink",
+      "beverage"
+    ],
+    "tier": 2,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "der-saft.juice",
+    "kind": "word",
+    "target": "der Saft",
+    "base": [
+      "juice"
+    ],
+    "tier": 2,
+    "everyday": true,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "die-butter.butter",
+    "kind": "word",
+    "target": "die Butter",
+    "base": [
+      "butter"
+    ],
+    "tier": 2,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "der-reis.rice",
+    "kind": "word",
+    "target": "der Reis",
+    "base": [
+      "rice"
+    ],
+    "tier": 2,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "die-nudel.noodle",
+    "kind": "word",
+    "target": "die Nudel",
+    "base": [
+      "noodle"
+    ],
+    "tier": 2,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "der-kuchen.cake",
+    "kind": "word",
+    "target": "der Kuchen",
+    "base": [
+      "cake"
+    ],
+    "tier": 2,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "die-schokolade.chocolate",
+    "kind": "word",
+    "target": "die Schokolade",
+    "base": [
+      "chocolate"
+    ],
+    "tier": 2,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "das-eis.ice",
+    "kind": "word",
+    "target": "das Eis",
+    "base": [
+      "ice",
+      "ice cream"
+    ],
+    "tier": 2,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "die-tomate.tomato",
+    "kind": "word",
+    "target": "die Tomate",
+    "base": [
+      "tomato"
+    ],
+    "tier": 2,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "die-zwiebel.onion",
+    "kind": "word",
+    "target": "die Zwiebel",
+    "base": [
+      "onion"
+    ],
+    "tier": 2,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "die-banane.banana",
+    "kind": "word",
+    "target": "die Banane",
+    "base": [
+      "banana"
+    ],
+    "tier": 2,
+    "everyday": true,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "die-orange.orange",
+    "kind": "word",
+    "target": "die Orange",
+    "base": [
+      "orange"
+    ],
+    "tier": 2,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "die-erdbeere.strawberry",
+    "kind": "word",
+    "target": "die Erdbeere",
+    "base": [
+      "strawberry"
+    ],
+    "tier": 2,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "das-hähnchen.chicken",
+    "kind": "word",
+    "target": "das Hähnchen",
+    "base": [
+      "chicken (as food)"
+    ],
+    "tier": 2,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "das-schwein.pig",
+    "kind": "word",
+    "target": "das Schwein",
+    "base": [
+      "pig",
+      "pork"
+    ],
+    "tier": 2,
+    "topics": [
+      "food",
+      "nature"
+    ]
+  },
+  {
+    "id": "die-kuh.cow",
+    "kind": "word",
+    "target": "die Kuh",
+    "base": [
+      "cow"
+    ],
+    "tier": 2,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "das-schaf.sheep",
+    "kind": "word",
+    "target": "das Schaf",
+    "base": [
+      "sheep"
+    ],
+    "tier": 2,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "die-maus.mouse",
+    "kind": "word",
+    "target": "die Maus",
+    "base": [
+      "mouse"
+    ],
+    "tier": 2,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "das-huhn.chicken",
+    "kind": "word",
+    "target": "das Huhn",
+    "base": [
+      "chicken (the bird)"
+    ],
+    "tier": 2,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "der-bär.bear",
+    "kind": "word",
+    "target": "der Bär",
+    "base": [
+      "bear"
+    ],
+    "tier": 2,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "der-wolf.wolf",
+    "kind": "word",
+    "target": "der Wolf",
+    "base": [
+      "wolf"
+    ],
+    "tier": 2,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "der-löwe.lion",
+    "kind": "word",
+    "target": "der Löwe",
+    "base": [
+      "lion"
+    ],
+    "tier": 2,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "der-affe.monkey",
+    "kind": "word",
+    "target": "der Affe",
+    "base": [
+      "monkey"
+    ],
+    "tier": 2,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "die-biene.bee",
+    "kind": "word",
+    "target": "die Biene",
+    "base": [
+      "bee"
+    ],
+    "tier": 2,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "die-fliege.fly",
+    "kind": "word",
+    "target": "die Fliege",
+    "base": [
+      "fly (insect)"
+    ],
+    "tier": 2,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "die-pflanze.plant",
+    "kind": "word",
+    "target": "die Pflanze",
+    "base": [
+      "plant"
+    ],
+    "tier": 2,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "das-gras.grass",
+    "kind": "word",
+    "target": "das Gras",
+    "base": [
+      "grass"
+    ],
+    "tier": 2,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "das-blatt.leaf",
+    "kind": "word",
+    "target": "das Blatt",
+    "base": [
+      "leaf",
+      "sheet"
+    ],
+    "tier": 2,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "die-rose.rose",
+    "kind": "word",
+    "target": "die Rose",
+    "base": [
+      "rose"
+    ],
+    "tier": 2,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "der-stein.stone",
+    "kind": "word",
+    "target": "der Stein",
+    "base": [
+      "stone"
+    ],
+    "tier": 2,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "der-sand.sand",
+    "kind": "word",
+    "target": "der Sand",
+    "base": [
+      "sand"
+    ],
+    "tier": 2,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "der-strand.beach",
+    "kind": "word",
+    "target": "der Strand",
+    "base": [
+      "beach"
+    ],
+    "tier": 2,
+    "topics": [
+      "nature",
+      "travel"
+    ]
+  },
+  {
+    "id": "die-insel.island",
+    "kind": "word",
+    "target": "die Insel",
+    "base": [
+      "island"
+    ],
+    "tier": 2,
+    "topics": [
+      "nature",
+      "travel"
+    ]
+  },
+  {
+    "id": "der-fluss.river",
+    "kind": "word",
+    "target": "der Fluss",
+    "base": [
+      "river"
+    ],
+    "tier": 2,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "der-see.lake",
+    "kind": "word",
+    "target": "der See",
+    "base": [
+      "lake"
+    ],
+    "tier": 2,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "die-wolke.cloud",
+    "kind": "word",
+    "target": "die Wolke",
+    "base": [
+      "cloud"
+    ],
+    "tier": 2,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "der-sturm.storm",
+    "kind": "word",
+    "target": "der Sturm",
+    "base": [
+      "storm"
+    ],
+    "tier": 2,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "das-gewitter.thunderstorm",
+    "kind": "word",
+    "target": "das Gewitter",
+    "base": [
+      "thunderstorm"
+    ],
+    "tier": 2,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "die-erde.earth",
+    "kind": "word",
+    "target": "die Erde",
+    "base": [
+      "earth",
+      "soil"
+    ],
+    "tier": 2,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "die-luft.air",
+    "kind": "word",
+    "target": "die Luft",
+    "base": [
+      "air"
+    ],
+    "tier": 2,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "das-feuer.fire",
+    "kind": "word",
+    "target": "das Feuer",
+    "base": [
+      "fire"
+    ],
+    "tier": 2,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "die-natur.nature",
+    "kind": "word",
+    "target": "die Natur",
+    "base": [
+      "nature"
+    ],
+    "tier": 2,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "der-schatten.shadow",
+    "kind": "word",
+    "target": "der Schatten",
+    "base": [
+      "shadow"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "die-dunkelheit.darkness",
+    "kind": "word",
+    "target": "die Dunkelheit",
+    "base": [
+      "darkness"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "der-stern.star",
+    "kind": "word",
+    "target": "der Stern",
+    "base": [
+      "star"
+    ],
+    "tier": 2,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "der-planet.planet",
+    "kind": "word",
+    "target": "der Planet",
+    "base": [
+      "planet"
+    ],
+    "tier": 2,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "das-spielzeug.toy",
+    "kind": "word",
+    "target": "das Spielzeug",
+    "base": [
+      "toy"
+    ],
+    "tier": 2,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "der-ball.ball",
+    "kind": "word",
+    "target": "der Ball",
+    "base": [
+      "ball"
+    ],
+    "tier": 2,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "der-fußball.football",
+    "kind": "word",
+    "target": "der Fußball",
+    "base": [
+      "football",
+      "soccer"
+    ],
+    "tier": 2,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "der-sport.sport",
+    "kind": "word",
+    "target": "der Sport",
+    "base": [
+      "sport"
+    ],
+    "tier": 2,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "das-training.training",
+    "kind": "word",
+    "target": "das Training",
+    "base": [
+      "training"
+    ],
+    "tier": 2,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "die-mannschaft.team",
+    "kind": "word",
+    "target": "die Mannschaft",
+    "base": [
+      "team"
+    ],
+    "tier": 2,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "das-ergebnis.result",
+    "kind": "word",
+    "target": "das Ergebnis",
+    "base": [
+      "result"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "der-gewinn.winnings",
+    "kind": "word",
+    "target": "der Gewinn",
+    "base": [
+      "winnings",
+      "profit"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "die-party.party",
+    "kind": "word",
+    "target": "die Party",
+    "base": [
+      "party"
+    ],
+    "tier": 2,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "das-fest.festival",
+    "kind": "word",
+    "target": "das Fest",
+    "base": [
+      "festival",
+      "celebration"
+    ],
+    "tier": 2,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "das-konzert.concert",
+    "kind": "word",
+    "target": "das Konzert",
+    "base": [
+      "concert"
+    ],
+    "tier": 2,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "die-gitarre.guitar",
+    "kind": "word",
+    "target": "die Gitarre",
+    "base": [
+      "guitar"
+    ],
+    "tier": 2,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "das-klavier.piano",
+    "kind": "word",
+    "target": "das Klavier",
+    "base": [
+      "piano"
+    ],
+    "tier": 2,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "der-tanz.dance",
+    "kind": "word",
+    "target": "der Tanz",
+    "base": [
+      "dance"
+    ],
+    "tier": 2,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "das-hobby.hobby",
+    "kind": "word",
+    "target": "das Hobby",
+    "base": [
+      "hobby"
+    ],
+    "tier": 2,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "die-kamera.camera",
+    "kind": "word",
+    "target": "die Kamera",
+    "base": [
+      "camera"
+    ],
+    "tier": 2,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "das-rätsel.puzzle",
+    "kind": "word",
+    "target": "das Rätsel",
+    "base": [
+      "puzzle",
+      "riddle"
+    ],
+    "tier": 2,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "anfangen.to-begin",
+    "kind": "word",
+    "target": "anfangen",
+    "base": [
+      "to begin",
+      "to start"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "aufhören.to-stop",
+    "kind": "word",
+    "target": "aufhören",
+    "base": [
+      "to stop",
+      "to quit"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "aufstehen.to-get-up",
+    "kind": "word",
+    "target": "aufstehen",
+    "base": [
+      "to get up",
+      "to stand up"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "ankommen.to-arrive",
+    "kind": "word",
+    "target": "ankommen",
+    "base": [
+      "to arrive"
+    ],
+    "tier": 2,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "abfahren.to-depart",
+    "kind": "word",
+    "target": "abfahren",
+    "base": [
+      "to depart (by vehicle)"
+    ],
+    "tier": 2,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "einsteigen.to-get-on",
+    "kind": "word",
+    "target": "einsteigen",
+    "base": [
+      "to get on (a vehicle)"
+    ],
+    "tier": 2,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "aussteigen.to-get-off",
+    "kind": "word",
+    "target": "aussteigen",
+    "base": [
+      "to get off (a vehicle)"
+    ],
+    "tier": 2,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "umsteigen.to-change",
+    "kind": "word",
+    "target": "umsteigen",
+    "base": [
+      "to change (trains)"
+    ],
+    "tier": 2,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "mitkommen.to-come-along",
+    "kind": "word",
+    "target": "mitkommen",
+    "base": [
+      "to come along"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "mitnehmen.to-take-along",
+    "kind": "word",
+    "target": "mitnehmen",
+    "base": [
+      "to take along"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "anrufen.to-phone",
+    "kind": "word",
+    "target": "anrufen",
+    "base": [
+      "to phone",
+      "to call (by phone)"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "einkaufen.to-shop",
+    "kind": "word",
+    "target": "einkaufen",
+    "base": [
+      "to shop"
+    ],
+    "tier": 2,
+    "topics": [
+      "shopping"
+    ]
+  },
+  {
+    "id": "aufmachen.to-open",
+    "kind": "word",
+    "target": "aufmachen",
+    "base": [
+      "to open (up)"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "zumachen.to-close",
+    "kind": "word",
+    "target": "zumachen",
+    "base": [
+      "to close (shut)"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "anziehen.to-put-on",
+    "kind": "word",
+    "target": "anziehen",
+    "base": [
+      "to put on (clothes)"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "ausziehen.to-take-off",
+    "kind": "word",
+    "target": "ausziehen",
+    "base": [
+      "to take off (clothes)",
+      "to move out"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "einladen.to-invite",
+    "kind": "word",
+    "target": "einladen",
+    "base": [
+      "to invite"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "zurückkommen.to-come-back",
+    "kind": "word",
+    "target": "zurückkommen",
+    "base": [
+      "to come back"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "aufräumen.to-tidy-up",
+    "kind": "word",
+    "target": "aufräumen",
+    "base": [
+      "to tidy up"
+    ],
+    "tier": 2,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "fernsehen.to-watch-television",
+    "kind": "word",
+    "target": "fernsehen",
+    "base": [
+      "to watch television"
+    ],
+    "tier": 2,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "ausgehen.to-go-out",
+    "kind": "word",
+    "target": "ausgehen",
+    "base": [
+      "to go out"
+    ],
+    "tier": 2,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "aussehen.to-look",
+    "kind": "word",
+    "target": "aussehen",
+    "base": [
+      "to look",
+      "to appear"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "stattfinden.to-take-place",
+    "kind": "word",
+    "target": "stattfinden",
+    "base": [
+      "to take place"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "vorhaben.to-intend",
+    "kind": "word",
+    "target": "vorhaben",
+    "base": [
+      "to intend"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "weitergehen.to-go-on",
+    "kind": "word",
+    "target": "weitergehen",
+    "base": [
+      "to go on",
+      "to continue"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "abholen.to-pick-up",
+    "kind": "word",
+    "target": "abholen",
+    "base": [
+      "to pick up",
+      "to collect"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "anmachen.to-switch-on",
+    "kind": "word",
+    "target": "anmachen",
+    "base": [
+      "to switch on"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "ausmachen.to-switch-off",
+    "kind": "word",
+    "target": "ausmachen",
+    "base": [
+      "to switch off"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "beginnen.to-begin",
+    "kind": "word",
+    "target": "beginnen",
+    "base": [
+      "to begin (formal)"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "besuchen.to-visit",
+    "kind": "word",
+    "target": "besuchen",
+    "base": [
+      "to visit"
+    ],
+    "tier": 2,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "bezahlen.to-pay-for",
+    "kind": "word",
+    "target": "bezahlen",
+    "base": [
+      "to pay for"
+    ],
+    "tier": 2,
+    "topics": [
+      "shopping"
+    ]
+  },
+  {
+    "id": "bestellen.to-order",
+    "kind": "word",
+    "target": "bestellen",
+    "base": [
+      "to order"
+    ],
+    "tier": 2,
+    "topics": [
+      "food",
+      "shopping"
+    ]
+  },
+  {
+    "id": "bitten.to-ask-for",
+    "kind": "word",
+    "target": "bitten",
+    "base": [
+      "to ask for",
+      "to request"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "danken.to-thank",
+    "kind": "word",
+    "target": "danken",
+    "base": [
+      "to thank"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "erklären.to-explain",
+    "kind": "word",
+    "target": "erklären",
+    "base": [
+      "to explain"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "erzählen.to-tell",
+    "kind": "word",
+    "target": "erzählen",
+    "base": [
+      "to tell (a story)"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "erinnern.to-remind",
+    "kind": "word",
+    "target": "erinnern",
+    "base": [
+      "to remind"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "vergessen.to-forget",
+    "kind": "word",
+    "target": "vergessen",
+    "base": [
+      "to forget"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "verlassen.to-leave",
+    "kind": "word",
+    "target": "verlassen",
+    "base": [
+      "to leave (a place, a person)"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "verstecken.to-hide",
+    "kind": "word",
+    "target": "verstecken",
+    "base": [
+      "to hide"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "verkaufen.to-sell",
+    "kind": "word",
+    "target": "verkaufen",
+    "base": [
+      "to sell"
+    ],
+    "tier": 2,
+    "topics": [
+      "shopping"
+    ]
+  },
+  {
+    "id": "verbringen.to-spend",
+    "kind": "word",
+    "target": "verbringen",
+    "base": [
+      "to spend (time)"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "versuchen.to-try",
+    "kind": "word",
+    "target": "versuchen",
+    "base": [
+      "to try"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "vorstellen.to-introduce",
+    "kind": "word",
+    "target": "vorstellen",
+    "base": [
+      "to introduce",
+      "to imagine"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "entscheiden.to-decide",
+    "kind": "word",
+    "target": "entscheiden",
+    "base": [
+      "to decide"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "entschuldigen.to-excuse",
+    "kind": "word",
+    "target": "entschuldigen",
+    "base": [
+      "to excuse"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "erreichen.to-reach",
+    "kind": "word",
+    "target": "erreichen",
+    "base": [
+      "to reach"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "erkennen.to-recognise",
+    "kind": "word",
+    "target": "erkennen",
+    "base": [
+      "to recognise"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "gewinnen.to-win",
+    "kind": "word",
+    "target": "gewinnen",
+    "base": [
+      "to win"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "bauen.to-build",
+    "kind": "word",
+    "target": "bauen",
+    "base": [
+      "to build"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "benutzen.to-use",
+    "kind": "word",
+    "target": "benutzen",
+    "base": [
+      "to use"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "beschreiben.to-describe",
+    "kind": "word",
+    "target": "beschreiben",
+    "base": [
+      "to describe"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "brechen.to-break",
+    "kind": "word",
+    "target": "brechen",
+    "base": [
+      "to break"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "bewegen.to-move",
+    "kind": "word",
+    "target": "bewegen",
+    "base": [
+      "to move (something)"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "fallen.to-fall",
+    "kind": "word",
+    "target": "fallen",
+    "base": [
+      "to fall"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "folgen.to-follow",
+    "kind": "word",
+    "target": "folgen",
+    "base": [
+      "to follow"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "fürchten.to-fear",
+    "kind": "word",
+    "target": "fürchten",
+    "base": [
+      "to fear"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "heiraten.to-marry",
+    "kind": "word",
+    "target": "heiraten",
+    "base": [
+      "to marry"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "kämpfen.to-fight",
+    "kind": "word",
+    "target": "kämpfen",
+    "base": [
+      "to fight"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "kennenlernen.to-get-to-know",
+    "kind": "word",
+    "target": "kennenlernen",
+    "base": [
+      "to get to know",
+      "to meet (for the first time)"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "lächeln.to-smile",
+    "kind": "word",
+    "target": "lächeln",
+    "base": [
+      "to smile"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "lügen.to-lie",
+    "kind": "word",
+    "target": "lügen",
+    "base": [
+      "to lie (tell a lie)"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "mieten.to-rent",
+    "kind": "word",
+    "target": "mieten",
+    "base": [
+      "to rent"
+    ],
+    "tier": 3,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "nennen.to-name",
+    "kind": "word",
+    "target": "nennen",
+    "base": [
+      "to name",
+      "to call (by name)"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "passen.to-fit",
+    "kind": "word",
+    "target": "passen",
+    "base": [
+      "to fit",
+      "to suit"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "passieren.to-happen",
+    "kind": "word",
+    "target": "passieren",
+    "base": [
+      "to happen"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "rennen.to-run",
+    "kind": "word",
+    "target": "rennen",
+    "base": [
+      "to run (fast)"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "retten.to-save",
+    "kind": "word",
+    "target": "retten",
+    "base": [
+      "to save",
+      "to rescue"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "riechen.to-smell",
+    "kind": "word",
+    "target": "riechen",
+    "base": [
+      "to smell"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "schicken.to-send",
+    "kind": "word",
+    "target": "schicken",
+    "base": [
+      "to send"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "schießen.to-shoot",
+    "kind": "word",
+    "target": "schießen",
+    "base": [
+      "to shoot"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "schlagen.to-hit",
+    "kind": "word",
+    "target": "schlagen",
+    "base": [
+      "to hit",
+      "to beat"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "schneiden.to-cut",
+    "kind": "word",
+    "target": "schneiden",
+    "base": [
+      "to cut"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "schreien.to-shout",
+    "kind": "word",
+    "target": "schreien",
+    "base": [
+      "to shout",
+      "to scream"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "schützen.to-protect",
+    "kind": "word",
+    "target": "schützen",
+    "base": [
+      "to protect"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "springen.to-jump",
+    "kind": "word",
+    "target": "springen",
+    "base": [
+      "to jump"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "stehlen.to-steal",
+    "kind": "word",
+    "target": "stehlen",
+    "base": [
+      "to steal"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "steigen.to-climb",
+    "kind": "word",
+    "target": "steigen",
+    "base": [
+      "to climb",
+      "to rise"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "streiten.to-quarrel",
+    "kind": "word",
+    "target": "streiten",
+    "base": [
+      "to quarrel"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "studieren.to-study",
+    "kind": "word",
+    "target": "studieren",
+    "base": [
+      "to study (at university)"
+    ],
+    "tier": 3,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "tragen.to-carry",
+    "kind": "word",
+    "target": "tragen",
+    "base": [
+      "to carry",
+      "to wear"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "trennen.to-separate",
+    "kind": "word",
+    "target": "trennen",
+    "base": [
+      "to separate"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "überraschen.to-surprise",
+    "kind": "word",
+    "target": "überraschen",
+    "base": [
+      "to surprise"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "übersetzen.to-translate",
+    "kind": "word",
+    "target": "übersetzen",
+    "base": [
+      "to translate"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "unterrichten.to-teach",
+    "kind": "word",
+    "target": "unterrichten",
+    "base": [
+      "to teach"
+    ],
+    "tier": 3,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "verändern.to-change",
+    "kind": "word",
+    "target": "verändern",
+    "base": [
+      "to change (something)"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "verdienen.to-earn",
+    "kind": "word",
+    "target": "verdienen",
+    "base": [
+      "to earn",
+      "to deserve"
+    ],
+    "tier": 3,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "verletzen.to-hurt",
+    "kind": "word",
+    "target": "verletzen",
+    "base": [
+      "to hurt",
+      "to injure"
+    ],
+    "tier": 3,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "verschwinden.to-disappear",
+    "kind": "word",
+    "target": "verschwinden",
+    "base": [
+      "to disappear"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "versprechen.to-promise",
+    "kind": "word",
+    "target": "versprechen",
+    "base": [
+      "to promise"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "vertrauen.to-trust",
+    "kind": "word",
+    "target": "vertrauen (to trust)",
+    "base": [
+      "to trust"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "waschen.to-wash",
+    "kind": "word",
+    "target": "waschen",
+    "base": [
+      "to wash"
+    ],
+    "tier": 3,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "werfen.to-throw",
+    "kind": "word",
+    "target": "werfen",
+    "base": [
+      "to throw"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "wünschen.to-wish",
+    "kind": "word",
+    "target": "wünschen",
+    "base": [
+      "to wish"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "ziehen.to-pull",
+    "kind": "word",
+    "target": "ziehen",
+    "base": [
+      "to pull",
+      "to move (relocate)"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "zählen.to-count",
+    "kind": "word",
+    "target": "zählen",
+    "base": [
+      "to count"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "zerstören.to-destroy",
+    "kind": "word",
+    "target": "zerstören",
+    "base": [
+      "to destroy"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "der-frieden.peace",
+    "kind": "word",
+    "target": "der Frieden",
+    "base": [
+      "peace"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "die-heimat.homeland",
+    "kind": "word",
+    "target": "die Heimat",
+    "base": [
+      "homeland"
+    ],
+    "tier": 3,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "der-boden.floor",
+    "kind": "word",
+    "target": "der Boden",
+    "base": [
+      "floor",
+      "ground"
+    ],
+    "tier": 3,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "der-januar.january",
+    "kind": "word",
+    "target": "der Januar",
+    "base": [
+      "January"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "der-februar.february",
+    "kind": "word",
+    "target": "der Februar",
+    "base": [
+      "February"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "der-märz.march",
+    "kind": "word",
+    "target": "der März",
+    "base": [
+      "March"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "der-april.april",
+    "kind": "word",
+    "target": "der April",
+    "base": [
+      "April"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "der-mai.may",
+    "kind": "word",
+    "target": "der Mai",
+    "base": [
+      "May"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "der-juni.june",
+    "kind": "word",
+    "target": "der Juni",
+    "base": [
+      "June"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "der-juli.july",
+    "kind": "word",
+    "target": "der Juli",
+    "base": [
+      "July"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "der-august.august",
+    "kind": "word",
+    "target": "der August",
+    "base": [
+      "August"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "der-september.september",
+    "kind": "word",
+    "target": "der September",
+    "base": [
+      "September"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "der-oktober.october",
+    "kind": "word",
+    "target": "der Oktober",
+    "base": [
+      "October"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "der-november.november",
+    "kind": "word",
+    "target": "der November",
+    "base": [
+      "November"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "der-dezember.december",
+    "kind": "word",
+    "target": "der Dezember",
+    "base": [
+      "December"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "achten.to-pay-attention",
+    "kind": "word",
+    "target": "achten",
+    "base": [
+      "to pay attention",
+      "to respect"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "ähnlich.similar",
+    "kind": "word",
+    "target": "ähnlich",
+    "base": [
+      "similar"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "allerdings.however",
+    "kind": "word",
+    "target": "allerdings",
+    "base": [
+      "however",
+      "admittedly"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "anscheinend.apparently",
+    "kind": "word",
+    "target": "anscheinend",
+    "base": [
+      "apparently"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "außerdem.besides",
+    "kind": "word",
+    "target": "außerdem",
+    "base": [
+      "besides",
+      "moreover"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "beliebt.popular",
+    "kind": "word",
+    "target": "beliebt",
+    "base": [
+      "popular"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "bequem.comfortable",
+    "kind": "word",
+    "target": "bequem",
+    "base": [
+      "comfortable"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "bestimmt.certainly",
+    "kind": "word",
+    "target": "bestimmt",
+    "base": [
+      "certainly",
+      "definitely"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "bitter.bitter",
+    "kind": "word",
+    "target": "bitter",
+    "base": [
+      "bitter"
+    ],
+    "tier": 3,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "blind.blind",
+    "kind": "word",
+    "target": "blind",
+    "base": [
+      "blind"
+    ],
+    "tier": 3,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "blass.pale",
+    "kind": "word",
+    "target": "blass",
+    "base": [
+      "pale"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "breit.wide",
+    "kind": "word",
+    "target": "breit",
+    "base": [
+      "wide",
+      "broad"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "dankbar.grateful",
+    "kind": "word",
+    "target": "dankbar",
+    "base": [
+      "grateful"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "deutlich.distinct",
+    "kind": "word",
+    "target": "deutlich",
+    "base": [
+      "distinct",
+      "clear"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "dunkel.dark",
+    "kind": "word",
+    "target": "dunkel",
+    "base": [
+      "dark"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "eng.narrow",
+    "kind": "word",
+    "target": "eng",
+    "base": [
+      "narrow",
+      "tight"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "ernst.serious",
+    "kind": "word",
+    "target": "ernst",
+    "base": [
+      "serious"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "eventuell.possibly",
+    "kind": "word",
+    "target": "eventuell",
+    "base": [
+      "possibly"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "fleißig.hard-working",
+    "kind": "word",
+    "target": "fleißig",
+    "base": [
+      "hard-working"
+    ],
+    "tier": 3,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "fröhlich.cheerful",
+    "kind": "word",
+    "target": "fröhlich",
+    "base": [
+      "cheerful"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "gemeinsam.joint",
+    "kind": "word",
+    "target": "gemeinsam",
+    "base": [
+      "joint",
+      "together (shared)"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "genauso.just-as",
+    "kind": "word",
+    "target": "genauso",
+    "base": [
+      "just as",
+      "equally"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "gerecht.fair",
+    "kind": "word",
+    "target": "gerecht",
+    "base": [
+      "fair",
+      "just"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "hell.bright",
+    "kind": "word",
+    "target": "hell",
+    "base": [
+      "bright",
+      "light (coloured)"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "höflich.polite",
+    "kind": "word",
+    "target": "höflich",
+    "base": [
+      "polite"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "hübsch.pretty",
+    "kind": "word",
+    "target": "hübsch",
+    "base": [
+      "pretty"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "irgendwann.sometime",
+    "kind": "word",
+    "target": "irgendwann",
+    "base": [
+      "sometime"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "kaputt.broken",
+    "kind": "word",
+    "target": "kaputt",
+    "base": [
+      "broken"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "klar.clear",
+    "kind": "word",
+    "target": "klar",
+    "base": [
+      "clear",
+      "obvious"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "kostenlos.free",
+    "kind": "word",
+    "target": "kostenlos",
+    "base": [
+      "free (of charge)"
+    ],
+    "tier": 3,
+    "topics": [
+      "shopping"
+    ]
+  },
+  {
+    "id": "lebendig.alive",
+    "kind": "word",
+    "target": "lebendig",
+    "base": [
+      "alive",
+      "lively"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "mutig.brave",
+    "kind": "word",
+    "target": "mutig",
+    "base": [
+      "brave"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "nackt.naked",
+    "kind": "word",
+    "target": "nackt",
+    "base": [
+      "naked"
+    ],
+    "tier": 3,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "neugierig.curious",
+    "kind": "word",
+    "target": "neugierig",
+    "base": [
+      "curious"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "nervös.nervous",
+    "kind": "word",
+    "target": "nervös",
+    "base": [
+      "nervous"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "pünktlich.punctual",
+    "kind": "word",
+    "target": "pünktlich",
+    "base": [
+      "punctual",
+      "on time"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "rein.pure",
+    "kind": "word",
+    "target": "rein",
+    "base": [
+      "pure",
+      "clean"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "scharf.sharp",
+    "kind": "word",
+    "target": "scharf",
+    "base": [
+      "sharp",
+      "spicy"
+    ],
+    "tier": 3,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "schlank.slim",
+    "kind": "word",
+    "target": "schlank",
+    "base": [
+      "slim"
+    ],
+    "tier": 3,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "schlau.smart",
+    "kind": "word",
+    "target": "schlau",
+    "base": [
+      "smart",
+      "sly"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "schüchtern.shy",
+    "kind": "word",
+    "target": "schüchtern",
+    "base": [
+      "shy"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "schwanger.pregnant",
+    "kind": "word",
+    "target": "schwanger",
+    "base": [
+      "pregnant"
+    ],
+    "tier": 3,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "sorgfältig.thorough",
+    "kind": "word",
+    "target": "sorgfältig",
+    "base": [
+      "thorough",
+      "careful"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "stolz.proud",
+    "kind": "word",
+    "target": "stolz",
+    "base": [
+      "proud"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "streng.strict",
+    "kind": "word",
+    "target": "streng",
+    "base": [
+      "strict"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "tief.deep",
+    "kind": "word",
+    "target": "tief",
+    "base": [
+      "deep"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "treu.faithful",
+    "kind": "word",
+    "target": "treu",
+    "base": [
+      "faithful"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "übrig.left-over",
+    "kind": "word",
+    "target": "übrig",
+    "base": [
+      "left over"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "unbekannt.unknown",
+    "kind": "word",
+    "target": "unbekannt",
+    "base": [
+      "unknown"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "ungefähr.approximately",
+    "kind": "word",
+    "target": "ungefähr",
+    "base": [
+      "approximately"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "unglaublich.unbelievable",
+    "kind": "word",
+    "target": "unglaublich",
+    "base": [
+      "unbelievable"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "vorsichtig.careful",
+    "kind": "word",
+    "target": "vorsichtig",
+    "base": [
+      "careful",
+      "cautious"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "wach.awake",
+    "kind": "word",
+    "target": "wach",
+    "base": [
+      "awake"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "weich.soft",
+    "kind": "word",
+    "target": "weich",
+    "base": [
+      "soft"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "wertvoll.valuable",
+    "kind": "word",
+    "target": "wertvoll",
+    "base": [
+      "valuable"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "wild.wild",
+    "kind": "word",
+    "target": "wild",
+    "base": [
+      "wild"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "wütend.furious",
+    "kind": "word",
+    "target": "wütend",
+    "base": [
+      "furious",
+      "angry"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "zufrieden.satisfied",
+    "kind": "word",
+    "target": "zufrieden",
+    "base": [
+      "satisfied",
+      "content"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "der-ausweis.id-card",
+    "kind": "word",
+    "target": "der Ausweis",
+    "base": [
+      "ID card"
+    ],
+    "tier": 3,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "der-bericht.report",
+    "kind": "word",
+    "target": "der Bericht",
+    "base": [
+      "report"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "der-beruf.profession",
+    "kind": "word",
+    "target": "der Beruf",
+    "base": [
+      "profession"
+    ],
+    "tier": 3,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "die-bewegung.movement",
+    "kind": "word",
+    "target": "die Bewegung",
+    "base": [
+      "movement"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "die-bitte.request",
+    "kind": "word",
+    "target": "die Bitte (request)",
+    "base": [
+      "request"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "die-dame.lady",
+    "kind": "word",
+    "target": "die Dame",
+    "base": [
+      "lady"
+    ],
+    "tier": 3,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "das-ereignis.event",
+    "kind": "word",
+    "target": "das Ereignis",
+    "base": [
+      "event"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "die-erfahrung.experience",
+    "kind": "word",
+    "target": "die Erfahrung",
+    "base": [
+      "experience"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "die-entschuldigung.apology",
+    "kind": "word",
+    "target": "die Entschuldigung",
+    "base": [
+      "apology",
+      "excuse me"
+    ],
+    "tier": 3,
+    "everyday": true
+  },
+  {
+    "id": "das-gedicht.poem",
+    "kind": "word",
+    "target": "das Gedicht",
+    "base": [
+      "poem"
+    ],
+    "tier": 3,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "das-gefängnis.prison",
+    "kind": "word",
+    "target": "das Gefängnis",
+    "base": [
+      "prison"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "die-gefahr.danger",
+    "kind": "word",
+    "target": "die Gefahr",
+    "base": [
+      "danger"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "das-gift.poison",
+    "kind": "word",
+    "target": "das Gift",
+    "base": [
+      "poison"
+    ],
+    "tier": 3,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "die-gelegenheit.opportunity",
+    "kind": "word",
+    "target": "die Gelegenheit",
+    "base": [
+      "opportunity",
+      "occasion"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "der-gedanke.thought",
+    "kind": "word",
+    "target": "der Gedanke",
+    "base": [
+      "thought"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "die-hitze.heat",
+    "kind": "word",
+    "target": "die Hitze",
+    "base": [
+      "heat"
+    ],
+    "tier": 3,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "die-kälte.cold",
+    "kind": "word",
+    "target": "die Kälte",
+    "base": [
+      "cold (low temperature)"
+    ],
+    "tier": 3,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "der-hafen.harbour",
+    "kind": "word",
+    "target": "der Hafen",
+    "base": [
+      "harbour"
+    ],
+    "tier": 3,
+    "topics": [
+      "travel",
+      "town"
+    ]
+  },
+  {
+    "id": "die-hochzeit.wedding",
+    "kind": "word",
+    "target": "die Hochzeit",
+    "base": [
+      "wedding"
+    ],
+    "tier": 3,
+    "topics": [
+      "people",
+      "free-time"
+    ]
+  },
+  {
+    "id": "das-kissen.pillow",
+    "kind": "word",
+    "target": "das Kissen",
+    "base": [
+      "pillow"
+    ],
+    "tier": 3,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "die-kosten.costs",
+    "kind": "word",
+    "target": "die Kosten (costs)",
+    "base": [
+      "costs"
+    ],
+    "tier": 3,
+    "topics": [
+      "shopping"
+    ]
+  },
+  {
+    "id": "der-kunde.customer",
+    "kind": "word",
+    "target": "der Kunde",
+    "base": [
+      "customer"
+    ],
+    "tier": 3,
+    "topics": [
+      "shopping",
+      "work"
+    ]
+  },
+  {
+    "id": "die-kunst.art",
+    "kind": "word",
+    "target": "die Kunst",
+    "base": [
+      "art"
+    ],
+    "tier": 3,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "der-künstler.artist",
+    "kind": "word",
+    "target": "der Künstler",
+    "base": [
+      "artist"
+    ],
+    "tier": 3,
+    "topics": [
+      "free-time",
+      "work"
+    ]
+  },
+  {
+    "id": "der-kurs.course",
+    "kind": "word",
+    "target": "der Kurs",
+    "base": [
+      "course (class)"
+    ],
+    "tier": 3,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "die-lösung.solution",
+    "kind": "word",
+    "target": "die Lösung",
+    "base": [
+      "solution"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "der-mut.courage",
+    "kind": "word",
+    "target": "der Mut",
+    "base": [
+      "courage"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "der-nebel.fog",
+    "kind": "word",
+    "target": "der Nebel",
+    "base": [
+      "fog"
+    ],
+    "tier": 3,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "die-ordnung.order",
+    "kind": "word",
+    "target": "die Ordnung",
+    "base": [
+      "order",
+      "tidiness"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "das-paket.parcel",
+    "kind": "word",
+    "target": "das Paket",
+    "base": [
+      "parcel",
+      "package"
+    ],
+    "tier": 3,
+    "topics": [
+      "shopping"
+    ]
+  },
+  {
+    "id": "die-pause.break",
+    "kind": "word",
+    "target": "die Pause",
+    "base": [
+      "break",
+      "pause"
+    ],
+    "tier": 3,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "der-raum.room",
+    "kind": "word",
+    "target": "der Raum",
+    "base": [
+      "room (space)",
+      "space"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "der-regenschirm.umbrella",
+    "kind": "word",
+    "target": "der Regenschirm",
+    "base": [
+      "umbrella"
+    ],
+    "tier": 3,
+    "everyday": true,
+    "topics": [
+      "shopping",
+      "nature"
+    ]
+  },
+  {
+    "id": "das-reisebüro.travel-agency",
+    "kind": "word",
+    "target": "das Reisebüro",
+    "base": [
+      "travel agency"
+    ],
+    "tier": 3,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "der-schatz.treasure",
+    "kind": "word",
+    "target": "der Schatz",
+    "base": [
+      "treasure",
+      "darling"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "der-schutz.protection",
+    "kind": "word",
+    "target": "der Schutz",
+    "base": [
+      "protection"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "die-schwierigkeit.difficulty",
+    "kind": "word",
+    "target": "die Schwierigkeit",
+    "base": [
+      "difficulty"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "die-sehenswürdigkeit.sight",
+    "kind": "word",
+    "target": "die Sehenswürdigkeit",
+    "base": [
+      "sight",
+      "attraction"
+    ],
+    "tier": 3,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "die-sicherheit.safety",
+    "kind": "word",
+    "target": "die Sicherheit",
+    "base": [
+      "safety",
+      "security"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "der-sieg.victory",
+    "kind": "word",
+    "target": "der Sieg",
+    "base": [
+      "victory"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "der-sinn.sense",
+    "kind": "word",
+    "target": "der Sinn",
+    "base": [
+      "sense",
+      "meaning"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "die-sitzung.meeting",
+    "kind": "word",
+    "target": "die Sitzung",
+    "base": [
+      "meeting"
+    ],
+    "tier": 3,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "der-spaziergang.walk",
+    "kind": "word",
+    "target": "der Spaziergang",
+    "base": [
+      "walk (stroll)"
+    ],
+    "tier": 3,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "die-strafe.punishment",
+    "kind": "word",
+    "target": "die Strafe",
+    "base": [
+      "punishment",
+      "fine"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "der-strom.electricity",
+    "kind": "word",
+    "target": "der Strom",
+    "base": [
+      "electricity",
+      "current"
+    ],
+    "tier": 3,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "die-tatsache.fact",
+    "kind": "word",
+    "target": "die Tatsache",
+    "base": [
+      "fact"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "die-technik.technology",
+    "kind": "word",
+    "target": "die Technik",
+    "base": [
+      "technology",
+      "technique"
+    ],
+    "tier": 3,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "der-termin.appointment",
+    "kind": "word",
+    "target": "der Termin",
+    "base": [
+      "appointment"
+    ],
+    "tier": 3,
+    "everyday": true,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "der-unfall.accident",
+    "kind": "word",
+    "target": "der Unfall",
+    "base": [
+      "accident"
+    ],
+    "tier": 3,
+    "topics": [
+      "town"
+    ]
+  },
+  {
+    "id": "das-verbrechen.crime",
+    "kind": "word",
+    "target": "das Verbrechen",
+    "base": [
+      "crime"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "der-verein.club",
+    "kind": "word",
+    "target": "der Verein",
+    "base": [
+      "club",
+      "association"
+    ],
+    "tier": 3,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "die-verspätung.delay",
+    "kind": "word",
+    "target": "die Verspätung",
+    "base": [
+      "delay"
+    ],
+    "tier": 3,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "das-vertrauen.trust",
+    "kind": "word",
+    "target": "das Vertrauen (trust)",
+    "base": [
+      "trust"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "der-vorschlag.suggestion",
+    "kind": "word",
+    "target": "der Vorschlag",
+    "base": [
+      "suggestion"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "die-waffe.weapon",
+    "kind": "word",
+    "target": "die Waffe",
+    "base": [
+      "weapon"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "die-wissenschaft.science",
+    "kind": "word",
+    "target": "die Wissenschaft",
+    "base": [
+      "science"
+    ],
+    "tier": 3,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "der-zufall.coincidence",
+    "kind": "word",
+    "target": "der Zufall",
+    "base": [
+      "coincidence",
+      "chance"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "die-zukunft.future",
+    "kind": "word",
+    "target": "die Zukunft",
+    "base": [
+      "future"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "die-vergangenheit.past",
+    "kind": "word",
+    "target": "die Vergangenheit",
+    "base": [
+      "past"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "das-zelt.tent",
+    "kind": "word",
+    "target": "das Zelt",
+    "base": [
+      "tent"
+    ],
+    "tier": 3,
+    "topics": [
+      "travel",
+      "free-time"
+    ]
+  },
+  {
+    "id": "der-zoo.zoo",
+    "kind": "word",
+    "target": "der Zoo",
+    "base": [
+      "zoo"
+    ],
+    "tier": 3,
+    "topics": [
+      "free-time",
+      "town"
+    ]
+  },
+  {
+    "id": "ablehnen.to-decline",
+    "kind": "word",
+    "target": "ablehnen",
+    "base": [
+      "to decline",
+      "to refuse"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "abnehmen.to-lose-weight",
+    "kind": "word",
+    "target": "abnehmen",
+    "base": [
+      "to lose weight",
+      "to take off (remove)"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "ändern.to-change",
+    "kind": "word",
+    "target": "ändern",
+    "base": [
+      "to change (alter)"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "anbieten.to-offer",
+    "kind": "word",
+    "target": "anbieten",
+    "base": [
+      "to offer"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "ansehen.to-look-at",
+    "kind": "word",
+    "target": "ansehen",
+    "base": [
+      "to look at"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "aufwachen.to-wake-up",
+    "kind": "word",
+    "target": "aufwachen",
+    "base": [
+      "to wake up"
+    ],
+    "tier": 3,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "ausruhen.to-rest",
+    "kind": "word",
+    "target": "ausruhen",
+    "base": [
+      "to rest"
+    ],
+    "tier": 3,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "ausprobieren.to-try-out",
+    "kind": "word",
+    "target": "ausprobieren",
+    "base": [
+      "to try out"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "auswählen.to-select",
+    "kind": "word",
+    "target": "auswählen",
+    "base": [
+      "to select"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "behalten.to-keep",
+    "kind": "word",
+    "target": "behalten",
+    "base": [
+      "to keep"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "besorgen.to-obtain",
+    "kind": "word",
+    "target": "besorgen",
+    "base": [
+      "to obtain",
+      "to fetch"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "betrachten.to-regard",
+    "kind": "word",
+    "target": "betrachten",
+    "base": [
+      "to regard",
+      "to consider"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "bremsen.to-brake",
+    "kind": "word",
+    "target": "bremsen",
+    "base": [
+      "to brake"
+    ],
+    "tier": 3,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "dauern.to-last",
+    "kind": "word",
+    "target": "dauern",
+    "base": [
+      "to last",
+      "to take (time)"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "dienen.to-serve",
+    "kind": "word",
+    "target": "dienen",
+    "base": [
+      "to serve"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "eintreten.to-step-in",
+    "kind": "word",
+    "target": "eintreten",
+    "base": [
+      "to step in",
+      "to join"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "empfehlen.to-recommend",
+    "kind": "word",
+    "target": "empfehlen",
+    "base": [
+      "to recommend"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "enden.to-end",
+    "kind": "word",
+    "target": "enden",
+    "base": [
+      "to end"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "entdecken.to-discover",
+    "kind": "word",
+    "target": "entdecken",
+    "base": [
+      "to discover"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "entfernen.to-remove",
+    "kind": "word",
+    "target": "entfernen",
+    "base": [
+      "to remove"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "entkommen.to-escape",
+    "kind": "word",
+    "target": "entkommen",
+    "base": [
+      "to escape"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "erfahren.to-find-out",
+    "kind": "word",
+    "target": "erfahren",
+    "base": [
+      "to find out",
+      "to experience"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "erlauben.to-allow",
+    "kind": "word",
+    "target": "erlauben",
+    "base": [
+      "to allow"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "erleben.to-experience",
+    "kind": "word",
+    "target": "erleben",
+    "base": [
+      "to experience"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "erscheinen.to-appear",
+    "kind": "word",
+    "target": "erscheinen",
+    "base": [
+      "to appear"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "erwarten.to-expect",
+    "kind": "word",
+    "target": "erwarten",
+    "base": [
+      "to expect"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "fehlen.to-be-missing",
+    "kind": "word",
+    "target": "fehlen",
+    "base": [
+      "to be missing",
+      "to lack"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "feiern.to-celebrate",
+    "kind": "word",
+    "target": "feiern",
+    "base": [
+      "to celebrate"
+    ],
+    "tier": 3,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "fliehen.to-flee",
+    "kind": "word",
+    "target": "fliehen",
+    "base": [
+      "to flee"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "fließen.to-flow",
+    "kind": "word",
+    "target": "fließen",
+    "base": [
+      "to flow"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "flüstern.to-whisper",
+    "kind": "word",
+    "target": "flüstern",
+    "base": [
+      "to whisper"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "genießen.to-enjoy",
+    "kind": "word",
+    "target": "genießen",
+    "base": [
+      "to enjoy"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "gratulieren.to-congratulate",
+    "kind": "word",
+    "target": "gratulieren",
+    "base": [
+      "to congratulate"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "grüßen.to-greet",
+    "kind": "word",
+    "target": "grüßen",
+    "base": [
+      "to greet"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "handeln.to-act",
+    "kind": "word",
+    "target": "handeln",
+    "base": [
+      "to act",
+      "to trade"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "hassen.to-hate",
+    "kind": "word",
+    "target": "hassen",
+    "base": [
+      "to hate"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "herstellen.to-produce",
+    "kind": "word",
+    "target": "herstellen",
+    "base": [
+      "to produce",
+      "to make"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "klettern.to-climb",
+    "kind": "word",
+    "target": "klettern",
+    "base": [
+      "to climb (clamber)"
+    ],
+    "tier": 3,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "küssen.to-kiss",
+    "kind": "word",
+    "target": "küssen",
+    "base": [
+      "to kiss"
+    ],
+    "tier": 3,
+    "topics": [
+      "people"
+    ]
+  },
+  {
+    "id": "landen.to-land",
+    "kind": "word",
+    "target": "landen",
+    "base": [
+      "to land"
+    ],
+    "tier": 3,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "leihen.to-lend",
+    "kind": "word",
+    "target": "leihen",
+    "base": [
+      "to lend",
+      "to borrow"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "leiden.to-suffer",
+    "kind": "word",
+    "target": "leiden",
+    "base": [
+      "to suffer"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "löschen.to-delete",
+    "kind": "word",
+    "target": "löschen",
+    "base": [
+      "to delete",
+      "to extinguish"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "malen.to-paint",
+    "kind": "word",
+    "target": "malen",
+    "base": [
+      "to paint"
+    ],
+    "tier": 3,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "planen.to-plan",
+    "kind": "word",
+    "target": "planen",
+    "base": [
+      "to plan"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "prüfen.to-test",
+    "kind": "word",
+    "target": "prüfen",
+    "base": [
+      "to test",
+      "to check"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "putzen.to-clean",
+    "kind": "word",
+    "target": "putzen",
+    "base": [
+      "to clean"
+    ],
+    "tier": 3,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "raten.to-advise",
+    "kind": "word",
+    "target": "raten",
+    "base": [
+      "to advise",
+      "to guess"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "rechnen.to-calculate",
+    "kind": "word",
+    "target": "rechnen",
+    "base": [
+      "to calculate"
+    ],
+    "tier": 3,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "regnen.to-rain",
+    "kind": "word",
+    "target": "regnen",
+    "base": [
+      "to rain"
+    ],
+    "tier": 3,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "reisen.to-travel",
+    "kind": "word",
+    "target": "reisen",
+    "base": [
+      "to travel"
+    ],
+    "tier": 3,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "sparen.to-save",
+    "kind": "word",
+    "target": "sparen",
+    "base": [
+      "to save (money)"
+    ],
+    "tier": 3,
+    "topics": [
+      "shopping"
+    ]
+  },
+  {
+    "id": "stimmen.to-be-correct",
+    "kind": "word",
+    "target": "stimmen",
+    "base": [
+      "to be correct",
+      "to vote"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "tanken.to-fill-up",
+    "kind": "word",
+    "target": "tanken",
+    "base": [
+      "to fill up (fuel)"
+    ],
+    "tier": 3,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "teilen.to-share",
+    "kind": "word",
+    "target": "teilen",
+    "base": [
+      "to share",
+      "to divide"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "töten.to-kill",
+    "kind": "word",
+    "target": "töten",
+    "base": [
+      "to kill"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "überleben.to-survive",
+    "kind": "word",
+    "target": "überleben",
+    "base": [
+      "to survive"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "überqueren.to-cross",
+    "kind": "word",
+    "target": "überqueren",
+    "base": [
+      "to cross (a street)"
+    ],
+    "tier": 3,
+    "topics": [
+      "town"
+    ]
+  },
+  {
+    "id": "umziehen.to-move",
+    "kind": "word",
+    "target": "umziehen",
+    "base": [
+      "to move (house)"
+    ],
+    "tier": 3,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "unterstützen.to-support",
+    "kind": "word",
+    "target": "unterstützen",
+    "base": [
+      "to support"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "untersuchen.to-examine",
+    "kind": "word",
+    "target": "untersuchen",
+    "base": [
+      "to examine"
+    ],
+    "tier": 3,
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "vergleichen.to-compare",
+    "kind": "word",
+    "target": "vergleichen",
+    "base": [
+      "to compare"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "verpassen.to-miss",
+    "kind": "word",
+    "target": "verpassen",
+    "base": [
+      "to miss (a train, a chance)"
+    ],
+    "tier": 3,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "verreisen.to-go-away",
+    "kind": "word",
+    "target": "verreisen",
+    "base": [
+      "to go away (on a trip)"
+    ],
+    "tier": 3,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "verzeihen.to-forgive",
+    "kind": "word",
+    "target": "verzeihen",
+    "base": [
+      "to forgive"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "vorbereiten.to-prepare",
+    "kind": "word",
+    "target": "vorbereiten",
+    "base": [
+      "to prepare"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "wachsen.to-grow",
+    "kind": "word",
+    "target": "wachsen",
+    "base": [
+      "to grow"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "wählen.to-choose",
+    "kind": "word",
+    "target": "wählen",
+    "base": [
+      "to choose",
+      "to vote"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "wandern.to-hike",
+    "kind": "word",
+    "target": "wandern",
+    "base": [
+      "to hike"
+    ],
+    "tier": 3,
+    "topics": [
+      "free-time",
+      "nature"
+    ]
+  },
+  {
+    "id": "warnen.to-warn",
+    "kind": "word",
+    "target": "warnen",
+    "base": [
+      "to warn"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "wechseln.to-change",
+    "kind": "word",
+    "target": "wechseln",
+    "base": [
+      "to change (swap)"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "wecken.to-wake",
+    "kind": "word",
+    "target": "wecken",
+    "base": [
+      "to wake (someone)"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "wiederholen.to-repeat",
+    "kind": "word",
+    "target": "wiederholen",
+    "base": [
+      "to repeat"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "zeichnen.to-draw",
+    "kind": "word",
+    "target": "zeichnen",
+    "base": [
+      "to draw"
+    ],
+    "tier": 3,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "zugeben.to-admit",
+    "kind": "word",
+    "target": "zugeben",
+    "base": [
+      "to admit"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "zuhören.to-listen",
+    "kind": "word",
+    "target": "zuhören",
+    "base": [
+      "to listen (to someone)"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "zustimmen.to-agree",
+    "kind": "word",
+    "target": "zustimmen",
+    "base": [
+      "to agree"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "zweifeln.to-doubt",
+    "kind": "word",
+    "target": "zweifeln",
+    "base": [
+      "to doubt"
+    ],
+    "tier": 3
+  }
+]
