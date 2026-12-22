@@ -63,8 +63,8 @@ export function RaceGameOver({
         pack={pack}
         onStart={onStart}
         result={t("race.result", { wpm, accuracy })}
-        tag={t("race.caught")}
-        resultLine={`${t("race.lasted", { time: clockText(seconds) })} · ${words}${best}`}
+        verdict={t("race.caught")}
+        detail={`${t("race.lasted", { time: clockText(seconds) })} · ${words}${best}`}
         nudge={
           <LevelNudge
             game="typing-race"

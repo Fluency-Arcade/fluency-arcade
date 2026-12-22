@@ -181,5 +181,5 @@ const styles = StyleSheet.create({
     overflow: "hidden",
     backgroundColor: SKY,
   },
-  strip: { flexGrow: 0, height: pt(64), minHeight: 0 },
+  strip: { flexGrow: 0, flexBasis: "auto", height: pt(64), minHeight: 0 },
 });

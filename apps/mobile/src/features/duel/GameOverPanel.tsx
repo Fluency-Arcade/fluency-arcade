@@ -17,6 +17,13 @@ import { GameOverStart } from "./GameOverStart";
 import { ReviewList } from "./ReviewList";
 import { ScoreRow } from "./ScoreRow";
 
+/** The items of the rounds lost, as STUDY MISSED studies them. */
+const missedItems = (pack: LanguagePack, misses: ReturnType<typeof missesOf>) =>
+  missedStudyIds(
+    pack,
+    misses.map((m) => m.round.itemId),
+  );
+
 /**
  * Game over, in the board's place: the score (with NEW BEST for an account
  * that beat its best, or a practice duel's PRACTICE), the pack's game-over phrase, START with STUDY MISSED under it, the
@@ -31,7 +38,8 @@ export function GameOverPanel({
   nudge,
   result,
   resultLine,
-  tag,
+  verdict,
+  detail,
   review,
 }: {
   state: Pick<
@@ -45,8 +53,10 @@ export function GameOverPanel({
   result?: string;
   /** Under it: more of the game's result (Dance-off's BEST COMBO · BPM). */
   resultLine?: string;
-  /** Beside the score, in a practice duel's PRACTICE's place: Avalanche run's CAUGHT. */
-  tag?: string;
+  /** Beside the score: how the game ended (Avalanche run's CAUGHT). */
+  verdict?: string;
+  /** Under the score, quieter: the rest of the result (Avalanche run's LASTED · WORDS · BEST). */
+  detail?: string;
   /** A game that reviews its own misses, in place of the rounds lost: its list, the items STUDY MISSED studies, and the rounds Stik's tip reads. */
   review?: {
     list: ReactNode;
@@ -58,15 +68,10 @@ export function GameOverPanel({
   const misses = missesOf(state.rounds);
 
   const score = result ?? t("finalScore", { score: state.score });
-  const itemIds =
-    review?.itemIds ??
-    missedStudyIds(
-      pack,
-      misses.map((m) => m.round.itemId),
-    );
+  const itemIds = review?.itemIds ?? missedItems(pack, misses);
 
   useAnnounce(
-    `${t("gameOver")}. ${score}${tag ? `. ${tag}` : ""}${state.newBest ? `. ${t("newBest")}` : ""}${resultLine ? `. ${resultLine}` : ""}`,
+    `${t("gameOver")}. ${score}${verdict ? `. ${verdict}` : ""}${state.newBest ? `. ${t("newBest")}` : ""}${resultLine ? `. ${resultLine}` : ""}${detail ? `. ${detail}` : ""}`,
   );
 
   return (
@@ -80,12 +85,14 @@ export function GameOverPanel({
         </Text>
         <ScoreRow
           score={score}
-          tag={tag ?? (state.practice ? t("practice.tag") : undefined)}
+          tag={state.practice ? t("practice.tag") : undefined}
+          verdict={verdict}
           newBest={state.newBest}
         />
         {resultLine != null && (
           <Text style={styles.resultLine}>{resultLine}</Text>
         )}
+        {detail != null && <Text style={styles.detail}>{detail}</Text>}
         <Phrase pack={pack} />
         <GameOverStart
           missed={{ itemIds, from: state.minigame }}
@@ -136,6 +143,14 @@ const styles = StyleSheet.create({
     fontFamily: fonts.pixel,
     fontSize: 20,
     color: colors.ink,
+    textAlign: "center",
+  },
+  // The web's `.overWords`.
+  detail: {
+    fontFamily: fonts.pixel,
+    fontSize: 17,
+    letterSpacing: 1,
+    color: colors.muted,
     textAlign: "center",
   },
   phrase: { fontSize: 18, color: colors.muted, textAlign: "center" },
