@@ -1,5 +1,9 @@
 import type { BreakdownRow } from "@fluency-arcade/core/features/progress-page/breakdown";
 import { points } from "@fluency-arcade/core/features/progress-page/chartPlots";
+import {
+  percentText,
+  secondsText,
+} from "@fluency-arcade/core/features/progress-page/figureText";
 import { rightChange } from "@fluency-arcade/core/features/progress-page/progressSeries";
 import { slowPips } from "@fluency-arcade/core/features/progress-page/ring";
 import { topicSolid } from "@fluency-arcade/core/features/progress-page/topicSolid";
@@ -11,7 +15,6 @@ import { getTranslationsIn } from "@/i18n/shellTranslations";
 
 import { LabelMeter } from "../wordbook/GroupHead";
 import { Chip } from "./Chip";
-import { percentText, secondsText } from "./figureText";
 
 import b from "./breakdown.module.css";
 import c from "./charts.module.css";

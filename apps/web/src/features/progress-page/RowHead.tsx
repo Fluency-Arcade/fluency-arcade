@@ -1,12 +1,12 @@
 import type { BreakdownRow } from "@fluency-arcade/core/features/progress-page/breakdown";
 import { points } from "@fluency-arcade/core/features/progress-page/chartPlots";
 import { sparkHeights } from "@fluency-arcade/core/features/progress-page/chartScale";
+import { percentText } from "@fluency-arcade/core/features/progress-page/figureText";
 import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
 import type { ReactNode } from "react";
 
 import { getTranslationsIn } from "@/i18n/shellTranslations";
 
-import { percentText } from "./figureText";
 import { Ring } from "./Ring";
 import { RowLines } from "./RowLines";
 
