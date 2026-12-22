@@ -16,6 +16,9 @@ import { colors, pixelShadow } from "@/theme/theme";
 /** The end's chart: ten letters to a row, at the web's phone sizes. */
 const FULL_COLUMNS = 10;
 const FULL_GAP = 6;
+const FULL_BORDER = 3;
+/** The end's letter size, the web's phone size, at most. */
+const FULL_LETTER = 16;
 
 /**
  * The whole chart over the lesson (option D, the web's `ChartStrip`):
@@ -41,6 +44,14 @@ export function ChartStrip({
   const fullCell = Math.floor(
     (width - (FULL_COLUMNS - 1) * FULL_GAP) / FULL_COLUMNS,
   );
+  /*
+   * The letter's line box is the cell's inside, and its size fits in it: a
+   * CJK line box is taller than its font size, so on a 320dp phone (cells 18
+   * wide) a kana's foot went under the border (#1052). At least 1 before the
+   * first layout, when the width is still 0.
+   */
+  const fullInside = Math.max(1, fullCell - 2 * FULL_BORDER);
+  const fullLetter = Math.max(1, Math.min(FULL_LETTER, fullInside - 2));
   const done = letters.filter((l) => chartMark(state, l.group) === "done");
 
   return (
@@ -71,7 +82,10 @@ export function ChartStrip({
               t={{ text: l.letter, lang: language.code, dir: language.dir }}
               style={[
                 styles.letter,
-                full && styles.fullLetter,
+                full && [
+                  styles.fullLetter,
+                  { fontSize: fullLetter, lineHeight: fullInside },
+                ],
                 mark !== "later" && styles.letterLit,
               ]}
             />
@@ -103,7 +117,7 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: colors.line,
   },
-  fullCell: { borderWidth: 3 },
+  fullCell: { borderWidth: FULL_BORDER },
   cellDone: {
     backgroundColor: colors.playerPale,
     borderColor: colors.playerInk,
@@ -114,6 +128,6 @@ const styles = StyleSheet.create({
     boxShadow: pixelShadow(3, colors.accent),
   },
   letter: { fontSize: 14, color: colors.line },
-  fullLetter: { fontSize: 16 },
+  fullLetter: { includeFontPadding: false, textAlignVertical: "center" },
   letterLit: { color: colors.ink },
 });

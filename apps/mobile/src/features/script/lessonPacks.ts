@@ -9,8 +9,8 @@ import {
 import type { PackShell, ScriptLetter } from "@fluency-arcade/core/packs/types";
 import { queryOptions } from "@tanstack/react-query";
 
-/** The scripts the app's lesson teaches so far: hiragana comes with #1052, Chinese with its tones in #1053. */
-const APP_SCRIPTS: readonly AskedScript[] = ["hangul"];
+/** The scripts the app's lesson teaches so far: Hangul (#1046) and hiragana (#1052); Chinese comes with its tones in #1053. */
+const APP_SCRIPTS: readonly AskedScript[] = ["hangul", "japanese"];
 
 /**
  * Whether NOT YET on the level check opens the pack's script lesson

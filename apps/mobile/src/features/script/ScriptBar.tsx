@@ -91,9 +91,13 @@ const styles = StyleSheet.create({
     letterSpacing: 2,
     color: colors.line,
   },
-  // Holds the room of m/m; the value shown sits over it, on the right.
-  widest: { opacity: 0 },
-  shown: { position: "absolute", right: 0 },
+  /*
+   * Holds the room of m/m with no height; the value shown sits under it in
+   * the flow, on the right, so the column is as wide as either. Laid over it
+   * (`position: "absolute"`), Android wrapped m/m itself: 10/1 over 0 (#1052).
+   */
+  widest: { height: 0, opacity: 0 },
+  shown: { textAlign: "right" },
   skip: { paddingHorizontal: 10 },
   skipLabel: { letterSpacing: 1 },
 });
