@@ -1,4 +1,5 @@
 import { WORDBOOK } from "@fluency-arcade/core/config/game";
+import type { BookKind } from "@fluency-arcade/core/features/wordbook/bookKinds";
 import {
   filtersOn,
   type WordbookFilters,
@@ -44,11 +45,14 @@ const FUNNEL_ROWS = [
  * filters.
  */
 export function WordbookTools({
+  kind,
   filters,
   onFilters,
   tiers,
   topics,
 }: {
+  /** The chosen kind, which the search box is named for. */
+  kind: BookKind;
   filters: WordbookFilters;
   onFilters: (filters: WordbookFilters) => void;
   /** The pack's tiers, the Difficulty filter's choices. */
@@ -66,7 +70,11 @@ export function WordbookTools({
       <View style={styles.search}>
         <PixelArt rows={SEARCH_ROWS} px={2} color={colors.muted} />
         <TextInput
-          accessibilityLabel={t("wordbook.search")}
+          accessibilityLabel={
+            kind === "phrases"
+              ? t("wordbook.searchPhrases")
+              : t("wordbook.search")
+          }
           autoCapitalize="none"
           autoCorrect={false}
           spellCheck={false}

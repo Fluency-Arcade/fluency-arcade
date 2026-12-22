@@ -1031,6 +1031,7 @@ export const ko = {
     missedRowAriaOne: "단어장: 틀린 단어 1개",
     gameOverLink: "단어장 열기",
     search: "단어 검색",
+    searchPhrases: "표현 검색",
     gameFilter: "게임",
     difficultyFilter: "난이도",
     filterButton: "필터",

@@ -58,6 +58,7 @@ export function ListPanel({
         viewRef={jump.listRef}
       />
       <WordbookTools
+        kind={kind}
         filters={filters}
         onFilters={onFilters}
         tiers={packTiers(pack)}
