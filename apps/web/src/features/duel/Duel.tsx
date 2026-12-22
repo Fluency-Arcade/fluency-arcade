@@ -1,7 +1,6 @@
 "use client";
 
 import { missedIds } from "@fluency-arcade/core/features/coach/gameOverTip";
-import { backToReady } from "@fluency-arcade/core/game/back";
 import { missesOf } from "@fluency-arcade/core/game/duel";
 import { modeName } from "@fluency-arcade/core/game/modeName";
 import type {
@@ -21,8 +20,6 @@ import { DailyQuizBar } from "@/features/daily/DailyQuizBar";
 import { useDailyStatus } from "@/features/daily/useDailyStatus";
 import type { Minigame } from "@/game/types";
 import { type DailyRun, useDuel } from "@/game/useDuel";
-import { leavesOnEscape } from "@/lib/keys";
-import { useEscape } from "@/lib/useEscape";
 
 import { useSoloDuelSounds } from "../sound/useSoloDuelSounds";
 import { duelCoachGame } from "./duelCoachGame";
@@ -31,6 +28,7 @@ import { DuelPlay } from "./DuelPlay";
 import { Hud } from "./Hud";
 import { KeyboardTip } from "./KeyboardTip.tsx";
 import { NamePlate } from "./NamePlate";
+import { useGameBack } from "./useGameBack";
 import { useKeyboardTip } from "./useKeyboardTip";
 
 import styles from "./game.module.css";
@@ -96,10 +94,7 @@ export function Duel({
     lastBand ? missedIds(duelCoachGame(state).rounds) : null,
     state.startedAt,
   );
-  // An arcade game's BACK steps back to its ready screen, and leaves from there.
-  const back = backToReady(state.phase, Boolean(settings)) ? toReady : onMenu;
-
-  useEscape(back, { enabled: leavesOnEscape(state.phase) });
+  const nav = useGameBack(state.phase, { settings, onMenu, toReady });
   const lost = state.hurtKey > 0;
   const { arcade } = minigame;
   const dailyLoad = useDailyStatus(pack.meta.id, daily != null && settled);
@@ -116,7 +111,7 @@ export function Duel({
       {daily ? (
         <DailyQuizBar state={state} onMenu={onMenu} />
       ) : (
-        <DuelModeBar onMenu={back} />
+        <DuelModeBar backAria={nav.backAria} onMenu={nav.back} />
       )}
       {/* The two jolts are alike; taking turns on each miss replays it back to back, in every mode (a daily challenge breaks no heart of yours). */}
       <div

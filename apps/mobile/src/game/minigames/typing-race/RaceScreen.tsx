@@ -49,11 +49,11 @@ export function RaceScreen({
         : FUSE_SEGMENTS;
 
   useRaceSounds(state, lit);
-  const back = useGameBack(phase, true, onBack, toReady);
+  const { back, label } = useGameBack(phase, true, onBack, toReady);
 
   return (
     <Screen game>
-      <DuelFrame onBack={back}>
+      <DuelFrame onBack={back} backLabel={label}>
         <RaceHud state={state} secondsLeft={secondsLeft} />
         <View style={styles.timeBar}>
           <FuseBar lit={lit} />

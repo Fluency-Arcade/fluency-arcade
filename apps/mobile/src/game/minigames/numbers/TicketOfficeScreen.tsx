@@ -54,14 +54,14 @@ export function TicketOfficeScreen({
     { packId, minigameId: "numbers", direction: null },
     state,
   );
-  const back = useGameBack(state.phase, true, onBack, () => {
+  const { back, label } = useGameBack(state.phase, true, onBack, () => {
     leave();
     ready();
   });
 
   return (
     <Screen game>
-      <DuelFrame onBack={back} jolt={state.hurtKey}>
+      <DuelFrame onBack={back} backLabel={label} jolt={state.hurtKey}>
         <Hud state={state} arcade combo />
         {state.phase === "gameOver" ? (
           <>

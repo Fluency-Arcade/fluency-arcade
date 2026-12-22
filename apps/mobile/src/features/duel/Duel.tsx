@@ -94,7 +94,7 @@ export function Duel({
     state,
   );
   // Dance-off on the ARCADE list steps back to its settings; a practice duel has none.
-  const back = useGameBack(state.phase, arcade, onBack, () => {
+  const { back, label } = useGameBack(state.phase, arcade, onBack, () => {
     leave();
     ready();
   });
@@ -103,6 +103,7 @@ export function Duel({
     <Screen game>
       <DuelFrame
         onBack={back}
+        backLabel={label}
         jolt={state.hurtKey}
         scroll={
           dance ? (state.phase === "gameOver" ? "fixed" : "grow") : undefined

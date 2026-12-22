@@ -72,7 +72,7 @@ export function Wordbies({
     (queryClient, endedAt) =>
       saveWordbies(queryClient, packId, direction, state, endedAt),
   );
-  const back = useGameBack(phase, true, onBack, () => {
+  const { back, label } = useGameBack(phase, true, onBack, () => {
     leave();
     ready();
   });
@@ -82,7 +82,7 @@ export function Wordbies({
       <DuelFrame
         jolt={hurtKey}
         onBack={back}
-        backLabel={phase === "idle" ? t("wordbies.backAria") : undefined}
+        backLabel={label ?? t("wordbies.backAria")}
       >
         <WordbiesHud state={state} />
         {phase === "gameOver" ? (

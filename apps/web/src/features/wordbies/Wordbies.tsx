@@ -12,13 +12,11 @@ import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
-import { leavesOnEscape } from "@/lib/keys";
-import { useEscape } from "@/lib/useEscape";
-
 import { DuelModeBar } from "../duel/DuelModeBar";
 import { KeyboardTip } from "../duel/KeyboardTip.tsx";
 import { NamePlate } from "../duel/NamePlate";
 import { ReadyLayer } from "../duel/ReadyStart";
+import { useGameBack } from "../duel/useGameBack";
 import { useKeyboardTip } from "../duel/useKeyboardTip";
 import { useWordbies } from "./useWordbies";
 import { useWordbiesSounds } from "./useWordbiesSounds";
@@ -89,19 +87,15 @@ export function Wordbies({
   const { phase, hurtKey } = state;
 
   useWordbiesSounds(state);
-  const back = phase === "idle" ? onMenu : toReady;
-
-  useEscape(back, { enabled: leavesOnEscape(phase) });
+  const leaveAria = t("wordbies.backAria");
+  const nav = useGameBack(phase, { settings, onMenu, toReady, leaveAria });
 
   return (
     <main className={`${styles.screen} ${styles.arcadeScreen} ${w.screen}`}>
       {hurtKey > 0 && (
         <div key={hurtKey} className={styles.hurtFlash} aria-hidden="true" />
       )}
-      <DuelModeBar
-        backAria={back === onMenu ? t("wordbies.backAria") : undefined}
-        onMenu={back}
-      />
+      <DuelModeBar backAria={nav.backAria} onMenu={nav.back} />
       {/* The two jolts are alike; taking turns on each heart lost replays it back to back. */}
       <div
         className={`${styles.board} ${w.board} ${hurtKey ? (hurtKey % 2 ? styles.boardJolt : styles.boardJoltAgain) : ""}`}

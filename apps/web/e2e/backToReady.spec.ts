@@ -13,6 +13,10 @@ import { expectHydrated } from "./fixtures/hydration";
  */
 
 const start = (page: Page) => page.getByRole("button", { name: en.start });
+/** BACK during a game or at game over, named for where it goes. */
+const backToReady = (page: Page) =>
+  page.getByRole("button", { name: en.nav.backToReadyAria });
+/** BACK on the ready screen, which leaves. */
 const back = (page: Page) =>
   page.getByRole("button", { name: en.nav.backAria, exact: true });
 
@@ -35,7 +39,7 @@ test("Ticket office: BACK at game over shows the ready screen as set, BACK there
   await start(page).click();
   await playToGameOver(page, 3);
 
-  await back(page).click();
+  await backToReady(page).click();
   await expect(gameOver(page)).toBeHidden();
   await expectReady(page);
   await expect(difficulty).toHaveAccessibleName(/HARD/);
@@ -58,7 +62,7 @@ test("Avalanche run: BACK during a run shows the ready screen", async ({
     page.getByRole("group", { name: en.race.textLabel, exact: true }),
   ).toBeVisible();
 
-  await back(page).click();
+  await backToReady(page).click();
   await expectReady(page);
   await expect(page).toHaveURL("/arcade/avalanche-run");
 });
@@ -73,8 +77,9 @@ test("Wordbies: BACK during a run shows the ready screen, then leaves to ARCADE"
     page.getByRole("textbox", { name: en.inputLabel }),
   ).toBeEditable();
 
-  await back(page).click();
+  await backToReady(page).click();
   await expectReady(page);
+  await expect(backToReady(page)).toBeHidden();
   await page.getByRole("button", { name: en.wordbies.backAria }).click();
   await expect(page).toHaveURL("/arcade");
 });

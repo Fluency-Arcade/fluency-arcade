@@ -465,6 +465,8 @@ export const en = {
     /** The top bar's back button, after a "<"; on a phone the "<" alone. */
     back: "BACK",
     backAria: "Back",
+    /** A game's BACK during a round or at game over, which goes to its ready screen (#1175). */
+    backToReadyAria: "Back to the ready screen",
     /** The hub's cards, one per area. */
     areasLabel: "Areas",
     arcade: "ARCADE",
