@@ -167,7 +167,7 @@ A pack may have `scenes.json`, its story mode scenes (#594; Korean's, Spanish's,
 2. Every pack's words font is Jua, declared once with `next/font` (`src/fonts/words.ts`, ADR 0003); interface text stays in the pixel font. Letters Jua lacks (accents, ¿ ¡, typographic quotes) are drawn by the self-hosted fill font, Nunito ExtraBold (`src/fonts/fill.ts`). If the pack's script has characters neither font draws (kana, kanji, Chinese characters), list system fonts for them in `meta.json` → `fonts.system`, by name, tried in turn (copy them from `ja-en` or `zh-en`).
 3. Set `dir`, `wordBreak` and `nativeName` per language in `meta.json`, and for the target language `voices`: the device voices that speak it well, best first, each with its gender: Apple's, Windows' (Edge Natural and older) and Google's. A device voice matches when its name contains the listed name. The mobile app's Listening and story mode pick from these (the web names a voice only where the browser marks none of the language's default, as Chrome, then the best installed one, #926; otherwise the device says it in the player's own voice for the language, #838): each word with the best female or the best male one, at random, skips Apple's novelty voices such as Eddy, and takes another voice of the language when none of these is installed.
 4. Draw its flag in `meta.json` → `flag`: the flag of the language's best-known country as pixel art on a 24 × 16 grid, one entry per colour (`fill`, `#RRGGBB`) with its rectangles as `[x, y, width, height]`, drawn in order (copy a pack's and change it). The language step shows it on the language's tile.
-5. Register it in `packages/core/src/packs/index.ts`. The language step lists it by itself for players who speak its base language, and a minigame's card shows only if the pack has content for it. The language pages (`/learn/<language>`) list the packs learned from English (#1067). A base language needs interface text first: a messages file in `packages/core/src/i18n/` and an entry in `INTERFACE_LANGS` (ADR 0037).
+5. Register it in `packages/core/src/packs/index.ts` (a course that teaches English, in `packages/core/src/packs/englishCourses.ts`). The language step lists it by itself for players who speak its base language, and a minigame's card shows only if the pack has content for it. The language pages (`/learn/<language>`) list the packs learned from English (#1067). A base language needs interface text first: a messages file in `packages/core/src/i18n/` and an entry in `INTERFACE_LANGS` (ADR 0037).
 6. Run `pnpm check:packs`.
 
 A course teaching English is not a copied pack: add a translation layer `packages/core/src/packs/en-<base>/` (copy `en-ko/`), translating every entry of the shared course `en/` by its id, and register it as `en-ko` is (ADR 0036). Its `meta.json` names English in the base language (`targetName`), for the language step's tile. `pnpm check:packs` names every entry, scene line or breakdown part it leaves out. A new English entry goes in `en/` with its translation in every layer, in the same PR.
@@ -241,6 +241,36 @@ pnpm android   # expo run:android: the same for a running Android emulator or de
 pnpm start     # Metro only, once the app is installed
 ```
 
+#### Your own Android emulator
+
+Several people or agents can each run the app at once, each on their own emulator instance with their own Metro and web app. Metro's port is Expo's `--port` (default 8081), and `expo run:android --port` builds it into the app; the API's address is `EXPO_PUBLIC_API_URL` (default `http://localhost:3000`, from `.env.development`), set in your own `apps/mobile/.env.development.local`, which Expo reads first. Pick an even emulator port no one else uses (5554 to 5682) and a Metro and web port to match, then from the repo root:
+
+```sh
+export ANDROID_HOME=~/Library/Android/sdk PATH=~/Library/Android/sdk/emulator:~/Library/Android/sdk/platform-tools:$PATH
+EMU=5586 METRO=8186 API=3186 S=emulator-5586
+emulator @Medium_Phone_API_37.0 -read-only -no-audio -port $EMU </dev/null >/tmp/emulator-$EMU.log 2>&1 &
+adb -s $S wait-for-device; until [ "$(adb -s $S shell getprop sys.boot_completed | tr -d '\r')" = 1 ]; do sleep 2; done
+pnpm dev --port $API --hostname 127.0.0.1 </dev/null >/tmp/web-$API.log 2>&1 &
+echo "EXPO_PUBLIC_API_URL=http://localhost:$API" >> apps/mobile/.env.development.local
+adb -s $S reverse tcp:$API tcp:$API
+adb -s $S reverse tcp:$METRO tcp:$METRO
+adb -s $S uninstall com.fluencyarcade.app
+pnpm --filter @fluency-arcade/mobile android --port $METRO --device $S </dev/null >/tmp/metro-$METRO.log 2>&1 &
+until adb -s $S shell pm path com.fluencyarcade.app >/dev/null 2>&1; do sleep 5; done
+adb -s $S shell pm grant com.fluencyarcade.app android.permission.ACCESS_LOCAL_NETWORK
+adb -s $S shell input keyevent KEYCODE_WAKEUP
+adb -s $S shell am start -S -n com.fluencyarcade.app/.MainActivity
+```
+
+- `S` is the emulator's serial, `emulator-<its port>`. `-read-only` lets instances of one AVD run side by side. `adb reverse` makes the emulator's `localhost:$API` and `localhost:$METRO` the Mac's. The `until` loops wait for the boot and for the install. `KEYCODE_WAKEUP` turns the screen on (the app waits while it is off) and `am start -S` opens the app afresh.
+- The background lines take `</dev/null`, or a terminal suspends them (`suspended (tty input)`) and the install never comes; their output goes to `/tmp/emulator-$EMU.log`, `/tmp/web-$API.log` and `/tmp/metro-$METRO.log`.
+- Without `ANDROID_HOME` the build stops with "SDK location not found".
+- The emulator's AVD image may hold a build of the app made for another Metro port, which keeps the Metro address it saved; it then shows "Unable to load script" until you uninstall it (the `uninstall` line). In a `-read-only` instance the uninstall stays in your instance.
+- Android 17 (API 37) asks the app for local network access on its first launch and loads nothing until it has it: the `pm grant` line allows it (tapping **Allow** does too).
+- `expo run:android` sets up `adb reverse` for its Metro port on every running emulator, so use a Metro port no one else uses.
+- `adb -s $S emu screenrecord screenshot shot.png` takes a screenshot; `adb exec-out screencap` can show the app black.
+- Stop your emulator with `adb -s $S emu kill`.
+
 #### Install on your iPhone
 
 A free Apple ID is enough: no paid developer account, EAS or TestFlight. The install is a Release build, so it runs without Metro and plays against the live site (`apps/mobile/.env.production`).
@@ -289,7 +319,7 @@ The first run makes the native projects in `apps/mobile/ios` and `apps/mobile/an
 | `GET /api/packs/[packId]/words/[itemId]/stats` | An opened Wordbook row's stats (the web's own route) | (the web fetches it too) |
 | `POST /api/account/username` | Changes the account's username to `{ username }`, checked against every rule; answers `{ failure }`, null once saved | `changeUsername` |
 
-Every route answers 401 to a guest. The server's address is `EXPO_PUBLIC_API_URL`: `apps/mobile/.env.development` points it at the local web app (`http://localhost:3000`, so run `pnpm dev` too), and `apps/mobile/.env.production` points a Release build at the live site, `https://www.fluencyarcade.com` (Expo CLI picks the file by the build configuration). The Android emulator reaches the Mac's `localhost` after `adb reverse tcp:3000 tcp:3000`. To run signed in without a real account, make the dev database's Demo Player (`pnpm db:demo-account`) and put the value of the cookie it prints in `apps/mobile/.env.development.local` as `EXPO_PUBLIC_DEV_SESSION=<value>`: a development build then starts signed in as Demo Player.
+Every route answers 401 to a guest. The server's address is `EXPO_PUBLIC_API_URL`: `apps/mobile/.env.development` points it at the local web app (`http://localhost:3000`, so run `pnpm dev` too), and `apps/mobile/.env.production` points a Release build at the live site, `https://www.fluencyarcade.com` (Expo CLI picks the file by the build configuration). The Android emulator reaches the Mac's `localhost` after `adb reverse` ([Your own Android emulator](#your-own-android-emulator)). To run signed in without a real account, make the dev database's Demo Player (`pnpm db:demo-account`) and put the value of the cookie it prints in `apps/mobile/.env.development.local` as `EXPO_PUBLIC_DEV_SESSION=<value>`: a development build then starts signed in as Demo Player.
 
 ## Credits
 

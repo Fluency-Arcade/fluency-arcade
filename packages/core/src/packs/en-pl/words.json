@@ -1,0 +1,5031 @@
+{
+  "water.물": [
+    "woda"
+  ],
+  "time.시간-때": [
+    "godzina (na zegarze)",
+    "godzina",
+    "czas"
+  ],
+  "back.등-신체": [
+    "plecy (część ciała)",
+    "plecy",
+    "grzbiet"
+  ],
+  "man.남자": [
+    "mężczyzna",
+    "facet"
+  ],
+  "way.방법": [
+    "sposób",
+    "metoda"
+  ],
+  "people.사람들": [
+    "ludzie"
+  ],
+  "love.사랑": [
+    "miłość"
+  ],
+  "thing.것": [
+    "rzecz"
+  ],
+  "life.삶": [
+    "życie"
+  ],
+  "day.날": [
+    "dzień"
+  ],
+  "work.일": [
+    "praca (zajęcie)",
+    "praca"
+  ],
+  "night.밤-시간": [
+    "noc"
+  ],
+  "year.해-연도": [
+    "rok"
+  ],
+  "money.돈": [
+    "pieniądze",
+    "pieniądz"
+  ],
+  "name.이름": [
+    "imię",
+    "nazwa"
+  ],
+  "place.장소": [
+    "miejsce (lokalizacja)",
+    "miejsce"
+  ],
+  "father.아버지": [
+    "ojciec",
+    "tata",
+    "tato"
+  ],
+  "girl.소녀": [
+    "dziewczynka",
+    "dziewczyna"
+  ],
+  "house.집": [
+    "dom"
+  ],
+  "mother.어머니": [
+    "matka",
+    "mama"
+  ],
+  "world.세계": [
+    "świat"
+  ],
+  "today.오늘": [
+    "dzisiaj",
+    "dziś"
+  ],
+  "car.자동차": [
+    "samochód",
+    "auto"
+  ],
+  "son.아들": [
+    "syn"
+  ],
+  "woman.여자": [
+    "kobieta"
+  ],
+  "friend.친구": [
+    "przyjaciel",
+    "przyjaciółka",
+    "kolega",
+    "koleżanka"
+  ],
+  "morning.아침": [
+    "poranek",
+    "ranek",
+    "rano"
+  ],
+  "boy.소년": [
+    "chłopiec",
+    "chłopak"
+  ],
+  "job.직업": [
+    "zawód",
+    "posada",
+    "fach",
+    "praca"
+  ],
+  "family.가족": [
+    "rodzina"
+  ],
+  "baby.아기": [
+    "dziecko (niemowlę)",
+    "niemowlę",
+    "bobas"
+  ],
+  "room.방": [
+    "pokój (w domu)",
+    "pokój"
+  ],
+  "head.머리": [
+    "głowa"
+  ],
+  "idea.생각": [
+    "pomysł",
+    "idea"
+  ],
+  "door.문": [
+    "drzwi"
+  ],
+  "brother.남자-형제": [
+    "brat"
+  ],
+  "wife.아내": [
+    "żona"
+  ],
+  "tomorrow.내일": [
+    "jutro"
+  ],
+  "school.학교": [
+    "szkoła"
+  ],
+  "end.끝": [
+    "koniec"
+  ],
+  "phone.전화": [
+    "telefon",
+    "komórka"
+  ],
+  "problem.문제": [
+    "problem",
+    "kłopot"
+  ],
+  "hope.희망": [
+    "nadzieja"
+  ],
+  "face.얼굴": [
+    "twarz"
+  ],
+  "police.경찰": [
+    "policja"
+  ],
+  "business.사업": [
+    "biznes",
+    "interes",
+    "firma",
+    "działalność"
+  ],
+  "heart.심장": [
+    "serce"
+  ],
+  "watch.손목시계": [
+    "zegarek"
+  ],
+  "music.음악": [
+    "muzyka"
+  ],
+  "hand.손": [
+    "ręka",
+    "dłoń"
+  ],
+  "doctor.의사": [
+    "lekarz",
+    "doktor",
+    "lekarka"
+  ],
+  "second.초": [
+    "sekunda"
+  ],
+  "person.사람": [
+    "osoba",
+    "człowiek"
+  ],
+  "death.죽음": [
+    "śmierć"
+  ],
+  "minute.분": [
+    "minuta"
+  ],
+  "eye.눈-신체": [
+    "oko"
+  ],
+  "body.몸": [
+    "ciało"
+  ],
+  "party.파티": [
+    "impreza (zabawa)",
+    "impreza",
+    "przyjęcie",
+    "party"
+  ],
+  "word.단어": [
+    "słowo"
+  ],
+  "story.이야기": [
+    "historia (opowieść)",
+    "opowieść",
+    "opowiadanie"
+  ],
+  "number.숫자": [
+    "liczba",
+    "numer"
+  ],
+  "daughter.딸": [
+    "córka"
+  ],
+  "week.주": [
+    "tydzień"
+  ],
+  "husband.남편": [
+    "mąż"
+  ],
+  "fire.불": [
+    "ogień",
+    "pożar"
+  ],
+  "game.게임": [
+    "gra"
+  ],
+  "side.쪽-방향": [
+    "strona (kierunek)",
+    "strona",
+    "bok"
+  ],
+  "sister.여자-형제": [
+    "siostra"
+  ],
+  "child.아이": [
+    "dziecko (niedorosły)",
+    "dziecko",
+    "dzieciak"
+  ],
+  "hour.시간-60분": [
+    "godzina (60 minut)",
+    "godzina"
+  ],
+  "truth.진실": [
+    "prawda"
+  ],
+  "blood.피": [
+    "krew"
+  ],
+  "reason.이유": [
+    "powód",
+    "przyczyna"
+  ],
+  "war.전쟁": [
+    "wojna"
+  ],
+  "city.도시": [
+    "miasto"
+  ],
+  "town.마을": [
+    "miasteczko",
+    "miasto (małe)"
+  ],
+  "office.사무실": [
+    "biuro"
+  ],
+  "question.질문": [
+    "pytanie"
+  ],
+  "power.힘": [
+    "siła",
+    "władza",
+    "moc"
+  ],
+  "team.팀": [
+    "drużyna",
+    "zespół",
+    "ekipa"
+  ],
+  "answer.대답": [
+    "odpowiedź"
+  ],
+  "to-have.가지다": [
+    "mieć",
+    "posiadać"
+  ],
+  "to-do.하다": [
+    "robić (wykonywać)",
+    "zrobić",
+    "wykonywać",
+    "wykonać",
+    "czynić"
+  ],
+  "to-be.이다": [
+    "być"
+  ],
+  "to-know.알다": [
+    "wiedzieć",
+    "znać"
+  ],
+  "to-like.좋아하다": [
+    "lubić"
+  ],
+  "to-get.얻다": [
+    "dostać",
+    "dostawać",
+    "zdobyć",
+    "otrzymać"
+  ],
+  "to-get-up.일어나다-기상": [
+    "wstawać (z łóżka)",
+    "wstać",
+    "wstawać"
+  ],
+  "to-go.가다": [
+    "iść",
+    "jechać",
+    "chodzić",
+    "pójść",
+    "pojechać"
+  ],
+  "to-come.오다": [
+    "przychodzić",
+    "przyjść",
+    "przyjeżdżać",
+    "przyjechać"
+  ],
+  "to-want.원하다": [
+    "chcieć"
+  ],
+  "to-think.생각하다": [
+    "myśleć",
+    "sądzić"
+  ],
+  "to-see.보다": [
+    "widzieć",
+    "zobaczyć"
+  ],
+  "to-look.바라보다": [
+    "patrzeć",
+    "spojrzeć",
+    "patrzyć"
+  ],
+  "to-look-for.찾아보다": [
+    "szukać"
+  ],
+  "to-take.가져가다": [
+    "brać",
+    "wziąć"
+  ],
+  "to-tell.알려주다": [
+    "powiedzieć (komuś)",
+    "opowiadać",
+    "opowiedzieć"
+  ],
+  "to-say.말하다": [
+    "mówić (słowa)",
+    "powiedzieć",
+    "mówić"
+  ],
+  "to-need.필요하다": [
+    "potrzebować"
+  ],
+  "to-make.만들다": [
+    "robić (wytwarzać)",
+    "zrobić",
+    "tworzyć",
+    "wykonywać"
+  ],
+  "to-love.사랑하다": [
+    "kochać",
+    "uwielbiać"
+  ],
+  "to-mean.의미하다": [
+    "znaczyć",
+    "oznaczać",
+    "mieć na myśli"
+  ],
+  "to-give.주다": [
+    "dawać",
+    "dać"
+  ],
+  "to-thank.감사하다": [
+    "dziękować",
+    "podziękować"
+  ],
+  "to-help.돕다": [
+    "pomagać",
+    "pomóc"
+  ],
+  "to-find.찾다": [
+    "znajdować",
+    "znaleźć"
+  ],
+  "to-work.일하다": [
+    "pracować (zawodowo)",
+    "pracować"
+  ],
+  "to-work.작동하다": [
+    "działać",
+    "funkcjonować"
+  ],
+  "to-wait.기다리다": [
+    "czekać",
+    "poczekać"
+  ],
+  "to-stop.멈추다": [
+    "zatrzymywać się",
+    "zatrzymać się",
+    "przestawać",
+    "przestać",
+    "zatrzymać"
+  ],
+  "to-call.전화하다": [
+    "dzwonić (telefonicznie)",
+    "zadzwonić",
+    "telefonować",
+    "dzwonić"
+  ],
+  "to-talk.이야기하다": [
+    "rozmawiać",
+    "gadać",
+    "porozmawiać"
+  ],
+  "to-put.놓다": [
+    "kłaść",
+    "położyć",
+    "stawiać",
+    "postawić"
+  ],
+  "to-keep.유지하다": [
+    "zachowywać",
+    "zachować",
+    "trzymać (przy sobie)",
+    "utrzymywać",
+    "zatrzymywać"
+  ],
+  "to-leave.떠나다": [
+    "wychodzić (opuszczać)",
+    "wyjść",
+    "wyjeżdżać",
+    "wyjechać",
+    "opuszczać"
+  ],
+  "to-feel.느끼다": [
+    "czuć",
+    "czuć się",
+    "odczuwać"
+  ],
+  "to-believe.믿다": [
+    "wierzyć",
+    "uwierzyć"
+  ],
+  "to-stay.머무르다": [
+    "zostawać",
+    "zostać",
+    "przebywać",
+    "zatrzymać się"
+  ],
+  "to-happen.발생하다": [
+    "zdarzać się",
+    "zdarzyć się",
+    "dziać się",
+    "stać się",
+    "wydarzyć się"
+  ],
+  "to-listen.귀-기울이다": [
+    "słuchać",
+    "posłuchać"
+  ],
+  "to-understand.이해하다": [
+    "rozumieć",
+    "zrozumieć"
+  ],
+  "to-hear.듣다": [
+    "słyszeć",
+    "usłyszeć"
+  ],
+  "to-remember.기억하다": [
+    "pamiętać",
+    "zapamiętać",
+    "przypominać sobie"
+  ],
+  "to-ask.묻다": [
+    "pytać",
+    "zapytać",
+    "spytać"
+  ],
+  "to-show.보여주다": [
+    "pokazywać",
+    "pokazać"
+  ],
+  "to-kill.죽이다": [
+    "zabijać",
+    "zabić"
+  ],
+  "to-try.시도하다": [
+    "próbować",
+    "spróbować",
+    "starać się"
+  ],
+  "to-move.움직이다": [
+    "ruszać się",
+    "poruszać się",
+    "przesuwać",
+    "ruszać",
+    "przeprowadzać się"
+  ],
+  "to-live.살다": [
+    "żyć",
+    "mieszkać"
+  ],
+  "to-miss.그리워하다": [
+    "tęsknić (za kimś)",
+    "tęsknić"
+  ],
+  "to-miss.놓치다": [
+    "przegapić (autobus)",
+    "spóźnić się na (autobus)",
+    "przegapić",
+    "spóźnić się na",
+    "nie zdążyć na"
+  ],
+  "to-use.사용하다": [
+    "używać",
+    "użyć",
+    "korzystać",
+    "posługiwać się"
+  ],
+  "to-hold.잡다": [
+    "trzymać (w ręku)",
+    "trzymać",
+    "przytrzymać"
+  ],
+  "to-start.시작하다": [
+    "zaczynać",
+    "zacząć",
+    "rozpoczynać",
+    "uruchamiać"
+  ],
+  "to-meet.만나다": [
+    "spotykać",
+    "spotkać",
+    "poznawać",
+    "poznać",
+    "spotykać się"
+  ],
+  "to-bring.가져오다": [
+    "przynosić",
+    "przynieść",
+    "przywozić",
+    "przywieźć"
+  ],
+  "to-run.달리다": [
+    "biegać",
+    "biec",
+    "pobiec"
+  ],
+  "to-play.놀다": [
+    "bawić się (w gry)",
+    "grać (w gry)",
+    "bawić się",
+    "grać"
+  ],
+  "to-play.연주하다": [
+    "grać (na instrumencie)",
+    "zagrać",
+    "grać na instrumencie"
+  ],
+  "to-open.열다": [
+    "otwierać",
+    "otworzyć"
+  ],
+  "to-hope.바라다": [
+    "mieć nadzieję",
+    "żywić nadzieję"
+  ],
+  "to-turn.돌다": [
+    "skręcać",
+    "skręcić",
+    "obracać się",
+    "obrócić",
+    "odwrócić się"
+  ],
+  "to-die.죽다": [
+    "umierać",
+    "umrzeć",
+    "zginąć"
+  ],
+  "to-worry.걱정하다": [
+    "martwić się",
+    "niepokoić się"
+  ],
+  "to-watch.지켜보다": [
+    "obserwować",
+    "oglądać",
+    "patrzeć",
+    "przyglądać się"
+  ],
+  "to-sit.앉다": [
+    "siedzieć",
+    "siadać",
+    "usiąść"
+  ],
+  "to-eat.먹다": [
+    "jeść",
+    "zjeść"
+  ],
+  "to-pay.지불하다": [
+    "płacić",
+    "zapłacić"
+  ],
+  "to-forget.잊다": [
+    "zapominać",
+    "zapomnieć"
+  ],
+  "to-change.바꾸다": [
+    "zmieniać",
+    "zmienić",
+    "zmieniać się"
+  ],
+  "to-drink.마시다": [
+    "pić",
+    "wypić"
+  ],
+  "to-hit.치다": [
+    "uderzać",
+    "uderzyć",
+    "bić"
+  ],
+  "to-check.확인하다": [
+    "sprawdzać",
+    "sprawdzić"
+  ],
+  "to-sleep.자다": [
+    "spać"
+  ],
+  "to-close.닫다": [
+    "zamykać",
+    "zamknąć"
+  ],
+  "to-fight.싸우다": [
+    "walczyć",
+    "bić się"
+  ],
+  "to-rest.쉬다": [
+    "odpoczywać",
+    "odpocząć"
+  ],
+  "to-stand.서다": [
+    "stać",
+    "stanąć"
+  ],
+  "to-read.읽다": [
+    "czytać",
+    "przeczytać"
+  ],
+  "to-cut.자르다": [
+    "ciąć",
+    "przeciąć",
+    "pociąć",
+    "kroić"
+  ],
+  "to-speak.말하다": [
+    "mówić (językiem)",
+    "mówić"
+  ],
+  "to-break.부수다": [
+    "łamać",
+    "złamać",
+    "rozbijać",
+    "rozbić",
+    "psuć",
+    "zepsuć"
+  ],
+  "to-walk.걷다": [
+    "chodzić (pieszo)",
+    "iść pieszo",
+    "chodzić",
+    "spacerować",
+    "pójść pieszo"
+  ],
+  "to-buy.사다": [
+    "kupować",
+    "kupić"
+  ],
+  "right.맞다": [
+    "poprawny",
+    "poprawna",
+    "prawidłowy",
+    "prawidłowa",
+    "dobry",
+    "dobra",
+    "słuszny",
+    "słuszna"
+  ],
+  "right.오른쪽의": [
+    "prawy (strona)",
+    "prawy",
+    "prawa"
+  ],
+  "good.좋다": [
+    "dobry",
+    "dobra"
+  ],
+  "mean.못되다": [
+    "wredny (okrutny)",
+    "wredny",
+    "wredna",
+    "złośliwy",
+    "złośliwa",
+    "niemiły",
+    "niemiła"
+  ],
+  "sorry.미안하다": [
+    "przykro",
+    "przykro mi",
+    "przepraszam"
+  ],
+  "sure.확실하다": [
+    "pewny",
+    "pewna",
+    "pewien"
+  ],
+  "great.대단하다": [
+    "świetny",
+    "świetna",
+    "wspaniały",
+    "wspaniała",
+    "super",
+    "fantastyczny",
+    "fantastyczna"
+  ],
+  "new.새롭다": [
+    "nowy",
+    "nowa"
+  ],
+  "long.길다": [
+    "długi",
+    "długa"
+  ],
+  "old.낡다": [
+    "stary (nie nowy)",
+    "stary",
+    "stara",
+    "zużyty",
+    "zużyta"
+  ],
+  "old.늙다": [
+    "stary (wiek)",
+    "stary",
+    "stara",
+    "w podeszłym wieku"
+  ],
+  "big.크다": [
+    "duży",
+    "duża",
+    "wielki",
+    "wielka"
+  ],
+  "nice.친절하다": [
+    "miły",
+    "miła",
+    "sympatyczny",
+    "sympatyczna",
+    "przyjemny",
+    "przyjemna"
+  ],
+  "fine.괜찮다": [
+    "w porządku",
+    "dobrze"
+  ],
+  "kind.친절하다": [
+    "życzliwy (łagodny)",
+    "życzliwy",
+    "życzliwa",
+    "uprzejmy",
+    "uprzejma",
+    "łagodny",
+    "łagodna"
+  ],
+  "left.왼쪽의": [
+    "lewy (strona)",
+    "lewy",
+    "lewa"
+  ],
+  "wrong.틀리다": [
+    "zły (błędny)",
+    "błędny",
+    "błędna",
+    "niepoprawny",
+    "niepoprawna",
+    "nieprawidłowy",
+    "nieprawidłowa",
+    "niewłaściwy",
+    "niewłaściwa"
+  ],
+  "bad.나쁘다": [
+    "zły (nie dobry)",
+    "zły",
+    "zła",
+    "kiepski",
+    "kiepska",
+    "słaby",
+    "słaba",
+    "niedobry",
+    "niedobra"
+  ],
+  "same.같다": [
+    "taki sam",
+    "ten sam",
+    "identyczny",
+    "identyczna",
+    "jednakowy",
+    "jednakowa"
+  ],
+  "dead.죽은": [
+    "martwy",
+    "martwa",
+    "zmarły",
+    "zmarła"
+  ],
+  "real.진짜": [
+    "prawdziwy (rzeczywisty)",
+    "rzeczywisty",
+    "rzeczywista",
+    "autentyczny",
+    "autentyczna"
+  ],
+  "ready.준비된": [
+    "gotowy (przygotowany)",
+    "gotowy",
+    "gotowa"
+  ],
+  "happy.행복하다": [
+    "szczęśliwy (radosny)",
+    "szczęśliwy",
+    "szczęśliwa",
+    "zadowolony",
+    "zadowolona",
+    "radosny",
+    "radosna"
+  ],
+  "pretty.예쁘다": [
+    "ładny",
+    "ładna",
+    "piękny",
+    "piękna",
+    "śliczny",
+    "śliczna"
+  ],
+  "whole.전체의": [
+    "cały",
+    "cała",
+    "całkowity",
+    "całkowita",
+    "pełny",
+    "pełna"
+  ],
+  "hard.단단하다": [
+    "twardy (nie miękki)",
+    "twardy",
+    "twarda"
+  ],
+  "hard.힘들다": [
+    "trudny (wymagający wysiłku)",
+    "trudny",
+    "trudna",
+    "ciężki (trudny)"
+  ],
+  "alone.혼자의": [
+    "sam (bez towarzystwa)",
+    "sam",
+    "sama",
+    "samotny",
+    "samotna"
+  ],
+  "open.열려-있는": [
+    "otwarty (nie zamknięty)",
+    "otwarty",
+    "otwarta"
+  ],
+  "true.사실이다": [
+    "prawdziwy (zgodny z prawdą)",
+    "prawdziwy",
+    "prawdziwa"
+  ],
+  "beautiful.아름답다": [
+    "piękny",
+    "piękna",
+    "śliczny",
+    "śliczna",
+    "cudowny",
+    "cudowna"
+  ],
+  "young.젊다": [
+    "młody",
+    "młoda"
+  ],
+  "late.늦다": [
+    "spóźniony",
+    "spóźniona",
+    "późny",
+    "późna",
+    "późno"
+  ],
+  "crazy.미친": [
+    "szalony",
+    "szalona",
+    "zwariowany",
+    "zwariowana",
+    "oszalały",
+    "oszalała",
+    "pomylony",
+    "pomylona"
+  ],
+  "far.멀다": [
+    "daleki",
+    "daleka",
+    "daleko",
+    "odległy",
+    "odległa"
+  ],
+  "easy.쉽다": [
+    "łatwy",
+    "łatwa",
+    "prosty",
+    "prosta"
+  ],
+  "different.다르다": [
+    "inny",
+    "inna",
+    "różny",
+    "różna",
+    "odmienny",
+    "odmienna"
+  ],
+  "afraid.두려워하다": [
+    "przestraszony",
+    "przestraszona",
+    "wystraszony",
+    "wystraszona",
+    "przerażony",
+    "przerażona"
+  ],
+  "close.가까이-있는": [
+    "bliski (niedaleko)",
+    "bliski",
+    "bliska",
+    "blisko"
+  ],
+  "fun.재미있다": [
+    "zabawny",
+    "zabawna",
+    "fajny",
+    "fajna",
+    "śmieszny",
+    "śmieszna"
+  ],
+  "important.중요하다": [
+    "ważny",
+    "ważna"
+  ],
+  "married.결혼한": [
+    "żonaty",
+    "zamężna",
+    "w związku małżeńskim"
+  ],
+  "high.높다": [
+    "wysoki (położony wysoko)",
+    "wysoki",
+    "wysoka"
+  ],
+  "cool.시원하다": [
+    "chłodny",
+    "chłodna",
+    "chłodnawy",
+    "chłodnawa"
+  ],
+  "free.무료의": [
+    "darmowy",
+    "darmowa",
+    "bezpłatny",
+    "bezpłatna"
+  ],
+  "free.한가하다": [
+    "wolny (nie zajęty)",
+    "wolny",
+    "wolna"
+  ],
+  "gun.총": [
+    "pistolet",
+    "broń palna",
+    "broń",
+    "rewolwer"
+  ],
+  "line.선": [
+    "linia",
+    "kreska"
+  ],
+  "news.뉴스": [
+    "wiadomości",
+    "nowiny"
+  ],
+  "bed.침대": [
+    "łóżko"
+  ],
+  "month.달-기간": [
+    "miesiąc"
+  ],
+  "food.음식": [
+    "jedzenie",
+    "żywność",
+    "pożywienie"
+  ],
+  "light.불빛": [
+    "światło (lampa)",
+    "światło",
+    "lampa"
+  ],
+  "dog.개": [
+    "pies"
+  ],
+  "country.나라": [
+    "kraj (państwo)",
+    "kraj",
+    "państwo"
+  ],
+  "king.왕": [
+    "król"
+  ],
+  "dinner.저녁-식사": [
+    "kolacja (wieczorny posiłek)",
+    "kolacja"
+  ],
+  "boss.상사": [
+    "szef",
+    "szefowa",
+    "przełożony",
+    "przełożona"
+  ],
+  "book.책": [
+    "książka"
+  ],
+  "parents.부모님": [
+    "rodzice"
+  ],
+  "sound.소리": [
+    "dźwięk",
+    "odgłos"
+  ],
+  "company.회사": [
+    "firma",
+    "spółka",
+    "przedsiębiorstwo"
+  ],
+  "uncle.삼촌": [
+    "wujek",
+    "stryjek",
+    "wuj",
+    "stryj"
+  ],
+  "earth.지구": [
+    "Ziemia (planeta)",
+    "Ziemia"
+  ],
+  "hair.머리카락": [
+    "włosy",
+    "włos"
+  ],
+  "air.공기": [
+    "powietrze"
+  ],
+  "cold.감기": [
+    "przeziębienie",
+    "zaziębienie"
+  ],
+  "hospital.병원": [
+    "szpital"
+  ],
+  "street.거리-길": [
+    "ulica"
+  ],
+  "dance.춤": [
+    "taniec"
+  ],
+  "meeting.회의": [
+    "spotkanie",
+    "zebranie",
+    "narada"
+  ],
+  "lie.거짓말": [
+    "kłamstwo"
+  ],
+  "evening.저녁-시간": [
+    "wieczór"
+  ],
+  "dream.꿈": [
+    "sen (podczas snu)",
+    "sen"
+  ],
+  "voice.목소리": [
+    "głos"
+  ],
+  "coffee.커피": [
+    "kawa"
+  ],
+  "secret.비밀": [
+    "tajemnica",
+    "sekret"
+  ],
+  "fall.가을": [
+    "jesień"
+  ],
+  "song.노래": [
+    "piosenka",
+    "pieśń",
+    "utwór"
+  ],
+  "future.미래": [
+    "przyszłość"
+  ],
+  "road.도로": [
+    "droga",
+    "szosa"
+  ],
+  "yesterday.어제": [
+    "wczoraj"
+  ],
+  "picture.그림": [
+    "obraz",
+    "obrazek",
+    "zdjęcie",
+    "rysunek"
+  ],
+  "law.법": [
+    "prawo",
+    "ustawa"
+  ],
+  "pain.통증": [
+    "ból"
+  ],
+  "class.수업": [
+    "zajęcia (lekcja)",
+    "lekcja",
+    "zajęcia"
+  ],
+  "building.건물": [
+    "budynek"
+  ],
+  "age.나이": [
+    "wiek (lata życia)",
+    "wiek"
+  ],
+  "ship.배-탈것": [
+    "statek",
+    "okręt"
+  ],
+  "movie.영화": [
+    "film"
+  ],
+  "mouth.입": [
+    "usta",
+    "buzia"
+  ],
+  "birthday.생일": [
+    "urodziny"
+  ],
+  "train.기차": [
+    "pociąg"
+  ],
+  "clothes.옷": [
+    "ubrania",
+    "odzież",
+    "ubranie"
+  ],
+  "hotel.호텔": [
+    "hotel"
+  ],
+  "bag.가방": [
+    "torba",
+    "torebka"
+  ],
+  "history.역사": [
+    "historia (przeszłość)",
+    "dzieje",
+    "historia"
+  ],
+  "station.역": [
+    "stacja",
+    "dworzec"
+  ],
+  "table.탁자": [
+    "stół",
+    "stolik"
+  ],
+  "middle.중간": [
+    "środek"
+  ],
+  "floor.바닥": [
+    "podłoga",
+    "posadzka"
+  ],
+  "ring.반지": [
+    "pierścionek",
+    "obrączka"
+  ],
+  "letter.편지": [
+    "list"
+  ],
+  "test.시험": [
+    "egzamin",
+    "sprawdzian",
+    "test"
+  ],
+  "box.상자": [
+    "pudełko",
+    "skrzynka",
+    "karton"
+  ],
+  "group.그룹": [
+    "grupa"
+  ],
+  "fear.두려움": [
+    "strach",
+    "lęk"
+  ],
+  "peace.평화": [
+    "pokój (brak wojny)",
+    "pokój",
+    "spokój"
+  ],
+  "horse.말-동물": [
+    "koń"
+  ],
+  "lunch.점심": [
+    "obiad (w południe)",
+    "lunch",
+    "drugie śniadanie",
+    "obiad"
+  ],
+  "radio.라디오": [
+    "radio"
+  ],
+  "ball.공": [
+    "piłka"
+  ],
+  "paper.종이": [
+    "papier"
+  ],
+  "key.열쇠": [
+    "klucz"
+  ],
+  "boat.보트": [
+    "łódź",
+    "łódka"
+  ],
+  "gold.금-금속": [
+    "złoto"
+  ],
+  "fish.물고기": [
+    "ryba"
+  ],
+  "star.별": [
+    "gwiazda"
+  ],
+  "sea.바다": [
+    "morze"
+  ],
+  "bank.은행": [
+    "bank"
+  ],
+  "trip.여행": [
+    "podróż",
+    "wycieczka",
+    "wyjazd"
+  ],
+  "afternoon.오후": [
+    "popołudnie"
+  ],
+  "tea.차-음료": [
+    "herbata"
+  ],
+  "park.공원": [
+    "park"
+  ],
+  "dress.드레스": [
+    "sukienka",
+    "suknia"
+  ],
+  "ice.얼음": [
+    "lód"
+  ],
+  "church.교회": [
+    "kościół"
+  ],
+  "camera.카메라": [
+    "aparat (fotograficzny)",
+    "aparat fotograficzny",
+    "kamera"
+  ],
+  "card.카드": [
+    "karta"
+  ],
+  "smell.냄새": [
+    "zapach",
+    "woń",
+    "smród"
+  ],
+  "window.창문": [
+    "okno"
+  ],
+  "wall.벽": [
+    "ściana",
+    "mur"
+  ],
+  "art.예술": [
+    "sztuka"
+  ],
+  "queen.여왕": [
+    "królowa"
+  ],
+  "teacher.선생님": [
+    "nauczyciel",
+    "nauczycielka"
+  ],
+  "store.가게": [
+    "sklep"
+  ],
+  "cat.고양이": [
+    "kot",
+    "kotek"
+  ],
+  "wine.와인": [
+    "wino"
+  ],
+  "island.섬": [
+    "wyspa"
+  ],
+  "glass.유리잔": [
+    "szklanka",
+    "kieliszek"
+  ],
+  "beginning.시작": [
+    "początek"
+  ],
+  "plane.비행기": [
+    "samolot"
+  ],
+  "tree.나무": [
+    "drzewo"
+  ],
+  "gift.선물": [
+    "prezent",
+    "podarunek"
+  ],
+  "bear.곰": [
+    "niedźwiedź"
+  ],
+  "beer.맥주": [
+    "piwo"
+  ],
+  "wind.바람": [
+    "wiatr"
+  ],
+  "computer.컴퓨터": [
+    "komputer"
+  ],
+  "bus.버스": [
+    "autobus"
+  ],
+  "shoes.신발": [
+    "buty"
+  ],
+  "river.강": [
+    "rzeka"
+  ],
+  "kitchen.부엌": [
+    "kuchnia"
+  ],
+  "summer.여름": [
+    "lato"
+  ],
+  "to-answer.대답하다": [
+    "odpowiadać",
+    "odpowiedzieć"
+  ],
+  "to-send.보내다": [
+    "wysyłać",
+    "wysłać",
+    "posyłać"
+  ],
+  "to-save.저축하다": [
+    "oszczędzać (pieniądze)",
+    "oszczędzać",
+    "odkładać"
+  ],
+  "to-save.구하다": [
+    "ratować (ocalić)",
+    "uratować",
+    "ratować",
+    "ocalić"
+  ],
+  "to-become.되다": [
+    "stawać się",
+    "stać się",
+    "zostać"
+  ],
+  "to-hate.싫어하다": [
+    "nienawidzić",
+    "nie cierpieć"
+  ],
+  "to-order.주문하다": [
+    "zamawiać (jedzenie)",
+    "zamówić",
+    "zamawiać"
+  ],
+  "to-lose.잃어버리다": [
+    "gubić (przedmiot)",
+    "zgubić",
+    "tracić",
+    "stracić"
+  ],
+  "to-promise.약속하다": [
+    "obiecywać",
+    "obiecać"
+  ],
+  "to-book.예약하다": [
+    "rezerwować",
+    "zarezerwować"
+  ],
+  "to-touch.만지다": [
+    "dotykać",
+    "dotknąć"
+  ],
+  "to-laugh.웃다": [
+    "śmiać się",
+    "zaśmiać się"
+  ],
+  "to-win.이기다": [
+    "wygrywać",
+    "wygrać",
+    "zwyciężać"
+  ],
+  "to-drive.운전하다": [
+    "prowadzić (samochód)",
+    "jechać (samochodem)",
+    "prowadzić",
+    "kierować"
+  ],
+  "to-dance.춤추다": [
+    "tańczyć",
+    "zatańczyć"
+  ],
+  "to-catch.붙잡다": [
+    "łapać",
+    "złapać",
+    "chwytać"
+  ],
+  "to-follow.따라가다": [
+    "iść za",
+    "podążać",
+    "śledzić",
+    "podążać za"
+  ],
+  "to-lie.눕다": [
+    "leżeć (kłaść się)",
+    "położyć się",
+    "kłaść się",
+    "leżeć"
+  ],
+  "to-lie.거짓말하다": [
+    "kłamać",
+    "skłamać"
+  ],
+  "to-dream.꿈꾸다": [
+    "śnić",
+    "marzyć"
+  ],
+  "to-write.쓰다-글씨": [
+    "pisać",
+    "napisać"
+  ],
+  "to-pull.당기다": [
+    "ciągnąć",
+    "pociągnąć"
+  ],
+  "to-return.돌아오다": [
+    "wracać",
+    "wrócić",
+    "powracać"
+  ],
+  "to-fall.떨어지다": [
+    "spadać (upadać)",
+    "spadać",
+    "upaść",
+    "spaść",
+    "upadać"
+  ],
+  "to-learn.배우다": [
+    "uczyć się (przyswajać)",
+    "nauczyć się",
+    "uczyć się"
+  ],
+  "to-explain.설명하다": [
+    "wyjaśniać",
+    "wyjaśnić",
+    "tłumaczyć",
+    "objaśniać"
+  ],
+  "to-clean.청소하다": [
+    "sprzątać",
+    "czyścić",
+    "posprzątać",
+    "wyczyścić"
+  ],
+  "to-throw.던지다": [
+    "rzucać",
+    "rzucić",
+    "ciskać"
+  ],
+  "to-decide.결정하다": [
+    "decydować",
+    "zdecydować",
+    "postanawiać"
+  ],
+  "to-wake-up.잠에서-깨다": [
+    "budzić się",
+    "obudzić się"
+  ],
+  "to-kiss.키스하다": [
+    "całować",
+    "pocałować"
+  ],
+  "to-build.짓다": [
+    "budować",
+    "zbudować"
+  ],
+  "to-finish.끝내다": [
+    "kończyć",
+    "skończyć",
+    "zakończyć"
+  ],
+  "to-marry.결혼하다": [
+    "ożenić się",
+    "wyjść za mąż",
+    "pobrać się",
+    "poślubić",
+    "wziąć ślub"
+  ],
+  "to-sell.팔다": [
+    "sprzedawać",
+    "sprzedać"
+  ],
+  "to-ride.타다": [
+    "jeździć (na rowerze, konno)",
+    "jechać",
+    "jeździć",
+    "jechać rowerem",
+    "jeździć konno"
+  ],
+  "to-train.훈련하다": [
+    "trenować",
+    "ćwiczyć"
+  ],
+  "to-wear.입다": [
+    "nosić (ubranie)",
+    "mieć na sobie",
+    "nosić",
+    "ubierać się w"
+  ],
+  "to-sing.노래하다": [
+    "śpiewać",
+    "zaśpiewać"
+  ],
+  "to-enjoy.즐기다": [
+    "cieszyć się (czymś)",
+    "cieszyć się",
+    "rozkoszować się",
+    "czerpać przyjemność z"
+  ],
+  "to-count.세다": [
+    "liczyć",
+    "policzyć"
+  ],
+  "to-cry.울다": [
+    "płakać",
+    "zapłakać"
+  ],
+  "to-agree.동의하다": [
+    "zgadzać się",
+    "zgodzić się"
+  ],
+  "to-hide.숨다": [
+    "chować się",
+    "ukrywać się",
+    "schować się",
+    "ukrywać",
+    "chować"
+  ],
+  "to-fix.고치다": [
+    "naprawiać",
+    "naprawić",
+    "reperować"
+  ],
+  "to-park.주차하다": [
+    "parkować",
+    "zaparkować"
+  ],
+  "to-fly.날다": [
+    "latać",
+    "lecieć",
+    "polecieć"
+  ],
+  "to-smell.냄새-맡다": [
+    "wąchać (czuć zapach)",
+    "czuć zapach",
+    "wąchać",
+    "pachnieć"
+  ],
+  "to-visit.방문하다": [
+    "odwiedzać",
+    "odwiedzić",
+    "zwiedzać",
+    "zwiedzić"
+  ],
+  "to-carry.나르다": [
+    "nosić (przenosić)",
+    "przenosić",
+    "nieść",
+    "przewozić",
+    "nosić"
+  ],
+  "to-teach.가르치다": [
+    "uczyć (kogoś)",
+    "nauczać",
+    "nauczyć"
+  ],
+  "to-push.밀다": [
+    "pchać",
+    "popychać",
+    "popchnąć"
+  ],
+  "to-jump.점프하다": [
+    "skakać",
+    "skoczyć",
+    "podskoczyć"
+  ],
+  "to-grow.자라다": [
+    "rosnąć",
+    "urosnąć",
+    "dorastać"
+  ],
+  "stupid.어리석다": [
+    "głupi",
+    "głupia",
+    "głupawy",
+    "głupawa",
+    "niemądry",
+    "niemądra"
+  ],
+  "full.가득하다": [
+    "pełny",
+    "pełna",
+    "napełniony",
+    "napełniona",
+    "najedzony",
+    "najedzona"
+  ],
+  "light.가볍다": [
+    "lekki (nie ciężki)",
+    "lekki",
+    "lekka"
+  ],
+  "light.연하다": [
+    "jasny (kolor)",
+    "jasny",
+    "jasna"
+  ],
+  "hot.뜨겁다": [
+    "gorący",
+    "gorąca"
+  ],
+  "funny.웃기다": [
+    "śmieszny",
+    "śmieszna",
+    "zabawny",
+    "zabawna"
+  ],
+  "black.검다": [
+    "czarny",
+    "czarna"
+  ],
+  "alive.살아-있다": [
+    "żywy",
+    "żywa",
+    "żyjący",
+    "żyjąca",
+    "przy życiu"
+  ],
+  "safe.안전하다": [
+    "bezpieczny",
+    "bezpieczna"
+  ],
+  "white.하얗다": [
+    "biały",
+    "biała"
+  ],
+  "small.작다": [
+    "mały",
+    "mała",
+    "niewielki",
+    "niewielka"
+  ],
+  "perfect.완벽하다": [
+    "idealny",
+    "idealna",
+    "doskonały",
+    "doskonała",
+    "perfekcyjny",
+    "perfekcyjna"
+  ],
+  "special.특별하다": [
+    "wyjątkowy",
+    "wyjątkowa",
+    "specjalny",
+    "specjalna",
+    "szczególny",
+    "szczególna"
+  ],
+  "serious.심각하다": [
+    "poważny",
+    "poważna"
+  ],
+  "sick.아프다": [
+    "chory",
+    "chora"
+  ],
+  "scared.겁먹다": [
+    "wystraszony",
+    "wystraszona",
+    "przestraszony",
+    "przestraszona",
+    "przerażony",
+    "przerażona"
+  ],
+  "poor.가난하다": [
+    "biedny",
+    "biedna",
+    "ubogi",
+    "uboga"
+  ],
+  "red.빨갛다": [
+    "czerwony",
+    "czerwona"
+  ],
+  "possible.가능하다": [
+    "możliwy",
+    "możliwa"
+  ],
+  "glad.기쁘다": [
+    "zadowolony",
+    "zadowolona",
+    "rad",
+    "ucieszony",
+    "ucieszona",
+    "szczęśliwy",
+    "szczęśliwa"
+  ],
+  "fast.빠르다": [
+    "szybki",
+    "szybka"
+  ],
+  "cold.차갑다": [
+    "zimny",
+    "zimna",
+    "chłodny",
+    "chłodna"
+  ],
+  "sweet.달다": [
+    "słodki (w smaku)",
+    "słodki",
+    "słodka"
+  ],
+  "lucky.운이-좋다": [
+    "szczęśliwy (mający szczęście)",
+    "mający szczęście",
+    "szczęśliwy",
+    "szczęśliwa"
+  ],
+  "quiet.조용하다": [
+    "cichy",
+    "cicha",
+    "spokojny",
+    "spokojna",
+    "cicho"
+  ],
+  "careful.조심하다": [
+    "ostrożny",
+    "ostrożna",
+    "uważny",
+    "uważna",
+    "dokładny",
+    "dokładna"
+  ],
+  "straight.곧다": [
+    "prosty (nie krzywy)",
+    "prosty",
+    "prosta",
+    "wprost",
+    "prosto"
+  ],
+  "early.이르다": [
+    "wczesny",
+    "wczesna",
+    "wcześnie"
+  ],
+  "clean.깨끗하다": [
+    "czysty",
+    "czysta"
+  ],
+  "strong.강하다": [
+    "silny",
+    "silna",
+    "mocny",
+    "mocna"
+  ],
+  "strange.이상하다": [
+    "dziwny",
+    "dziwna",
+    "dziwaczny",
+    "dziwaczna"
+  ],
+  "tired.피곤하다": [
+    "zmęczony",
+    "zmęczona"
+  ],
+  "busy.바쁘다": [
+    "zajęty",
+    "zajęta"
+  ],
+  "dark.어둡다": [
+    "ciemny",
+    "ciemna",
+    "mroczny",
+    "mroczna"
+  ],
+  "round.둥글다": [
+    "okrągły",
+    "okrągła"
+  ],
+  "terrible.끔찍하다": [
+    "okropny",
+    "okropna",
+    "straszny",
+    "straszna",
+    "potworny",
+    "potworna"
+  ],
+  "blue.파랗다": [
+    "niebieski",
+    "niebieska",
+    "błękitny",
+    "błękitna"
+  ],
+  "near.가깝다": [
+    "blisko",
+    "niedaleko",
+    "bliski",
+    "bliska"
+  ],
+  "dangerous.위험하다": [
+    "niebezpieczny",
+    "niebezpieczna"
+  ],
+  "simple.간단하다": [
+    "prosty (łatwy)",
+    "prosty",
+    "prosta",
+    "zwykły",
+    "zwykła"
+  ],
+  "interesting.흥미롭다": [
+    "interesujący",
+    "interesująca",
+    "ciekawy",
+    "ciekawa"
+  ],
+  "single.미혼의": [
+    "stanu wolnego",
+    "nieżonaty",
+    "niezamężna",
+    "singiel",
+    "singielka"
+  ],
+  "short.짧다": [
+    "krótki",
+    "krótka"
+  ],
+  "normal.보통의": [
+    "normalny",
+    "normalna",
+    "zwykły",
+    "zwykła"
+  ],
+  "deep.깊다": [
+    "głęboki",
+    "głęboka"
+  ],
+  "difficult.어렵다": [
+    "trudny (skomplikowany)",
+    "trudny",
+    "trudna",
+    "skomplikowany",
+    "skomplikowana",
+    "ciężki (trudny)"
+  ],
+  "smart.똑똑하다": [
+    "mądry",
+    "mądra",
+    "inteligentny",
+    "inteligentna",
+    "bystry",
+    "bystra"
+  ],
+  "proud.자랑스럽다": [
+    "dumny",
+    "dumna"
+  ],
+  "angry.화나다": [
+    "zły (rozgniewany)",
+    "wściekły",
+    "wściekła",
+    "rozgniewany",
+    "rozgniewana",
+    "zdenerwowany",
+    "zdenerwowana",
+    "zły",
+    "zła"
+  ],
+  "rich.부유하다": [
+    "bogaty",
+    "bogata"
+  ],
+  "sad.슬프다": [
+    "smutny",
+    "smutna"
+  ],
+  "broken.고장-난": [
+    "zepsuty",
+    "zepsuta",
+    "uszkodzony",
+    "uszkodzona",
+    "połamany",
+    "połamana"
+  ],
+  "honest.정직하다": [
+    "uczciwy",
+    "uczciwa",
+    "szczery",
+    "szczera"
+  ],
+  "hungry.배고프다": [
+    "głodny",
+    "głodna"
+  ],
+  "green.초록색": [
+    "zielony",
+    "zielona"
+  ],
+  "cute.귀엽다": [
+    "słodki (uroczy)",
+    "uroczy",
+    "urocza",
+    "milutki",
+    "milutka",
+    "ładny",
+    "ładna",
+    "słodki",
+    "słodka"
+  ],
+  "slow.느리다": [
+    "wolny (powolny)",
+    "powolny",
+    "powolna",
+    "wolno"
+  ],
+  "dirty.더럽다": [
+    "brudny",
+    "brudna"
+  ],
+  "fat.뚱뚱하다": [
+    "gruby (otyły)",
+    "gruby",
+    "gruba",
+    "tłusty",
+    "tłusta",
+    "otyły",
+    "otyła"
+  ],
+  "moon.달-하늘": [
+    "księżyc"
+  ],
+  "arm.팔": [
+    "ramię (kończyna)",
+    "ramię",
+    "ręka"
+  ],
+  "address.주소": [
+    "adres"
+  ],
+  "foot.발": [
+    "stopa"
+  ],
+  "price.가격": [
+    "cena"
+  ],
+  "leg.다리-신체": [
+    "noga"
+  ],
+  "chicken.닭고기": [
+    "kurczak",
+    "kura"
+  ],
+  "lock.자물쇠": [
+    "zamek (w drzwiach)",
+    "zamek",
+    "kłódka"
+  ],
+  "breakfast.아침-식사": [
+    "śniadanie"
+  ],
+  "sky.하늘": [
+    "niebo"
+  ],
+  "nose.코": [
+    "nos"
+  ],
+  "bathroom.욕실": [
+    "łazienka",
+    "toaleta"
+  ],
+  "animal.동물": [
+    "zwierzę"
+  ],
+  "neck.목-신체": [
+    "szyja",
+    "kark"
+  ],
+  "bottle.병-용기": [
+    "butelka"
+  ],
+  "bird.새": [
+    "ptak"
+  ],
+  "flower.꽃": [
+    "kwiat",
+    "kwiatek"
+  ],
+  "driver.운전사": [
+    "kierowca",
+    "szofer"
+  ],
+  "rain.비": [
+    "deszcz"
+  ],
+  "stone.돌": [
+    "kamień"
+  ],
+  "weekend.주말": [
+    "weekend"
+  ],
+  "pants.바지": [
+    "spodnie"
+  ],
+  "skin.피부": [
+    "skóra"
+  ],
+  "beach.해변": [
+    "plaża"
+  ],
+  "cook.요리사": [
+    "kucharz",
+    "kucharka"
+  ],
+  "knife.칼": [
+    "nóż"
+  ],
+  "hat.모자": [
+    "kapelusz",
+    "czapka"
+  ],
+  "language.언어": [
+    "język (mowa)",
+    "język"
+  ],
+  "restaurant.식당": [
+    "restauracja"
+  ],
+  "cup.컵": [
+    "filiżanka",
+    "kubek"
+  ],
+  "health.건강": [
+    "zdrowie"
+  ],
+  "milk.우유": [
+    "mleko"
+  ],
+  "cake.케이크": [
+    "ciasto",
+    "tort"
+  ],
+  "market.시장": [
+    "targ",
+    "rynek",
+    "bazar"
+  ],
+  "meat.고기": [
+    "mięso"
+  ],
+  "student.학생": [
+    "student",
+    "studentka",
+    "uczeń",
+    "uczennica"
+  ],
+  "size.크기": [
+    "rozmiar",
+    "wielkość"
+  ],
+  "color.색": [
+    "kolor",
+    "barwa"
+  ],
+  "photo.사진": [
+    "zdjęcie",
+    "fotografia",
+    "fotka"
+  ],
+  "bridge.다리-건축": [
+    "most"
+  ],
+  "soldier.군인": [
+    "żołnierz"
+  ],
+  "science.과학": [
+    "nauka",
+    "nauki ścisłe"
+  ],
+  "travel.여행": [
+    "podróżowanie",
+    "podróż",
+    "podróże"
+  ],
+  "chair.의자": [
+    "krzesło"
+  ],
+  "mountain.산": [
+    "góra"
+  ],
+  "shirt.셔츠": [
+    "koszula"
+  ],
+  "guest.손님": [
+    "gość"
+  ],
+  "ticket.표": [
+    "bilet"
+  ],
+  "noise.소음": [
+    "hałas"
+  ],
+  "happiness.행복": [
+    "szczęście (radość)",
+    "szczęście",
+    "radość"
+  ],
+  "desk.책상": [
+    "biurko"
+  ],
+  "garden.정원": [
+    "ogród"
+  ],
+  "pig.돼지": [
+    "świnia"
+  ],
+  "finger.손가락": [
+    "palec"
+  ],
+  "medicine.약": [
+    "lekarstwo (lek)",
+    "lek",
+    "lekarstwo",
+    "medycyna"
+  ],
+  "weather.날씨": [
+    "pogoda"
+  ],
+  "snow.눈-날씨": [
+    "śnieg"
+  ],
+  "lake.호수": [
+    "jezioro"
+  ],
+  "roof.지붕": [
+    "dach"
+  ],
+  "sugar.설탕": [
+    "cukier"
+  ],
+  "stomach.배-신체": [
+    "brzuch",
+    "żołądek"
+  ],
+  "cheese.치즈": [
+    "ser"
+  ],
+  "spring.봄": [
+    "wiosna"
+  ],
+  "page.페이지": [
+    "strona (kartka)",
+    "strona",
+    "kartka"
+  ],
+  "ear.귀": [
+    "ucho"
+  ],
+  "forest.숲": [
+    "las"
+  ],
+  "egg.달걀": [
+    "jajko",
+    "jajo"
+  ],
+  "lesson.수업": [
+    "lekcja"
+  ],
+  "bread.빵": [
+    "chleb"
+  ],
+  "pocket.주머니": [
+    "kieszeń"
+  ],
+  "farm.농장": [
+    "gospodarstwo",
+    "farma"
+  ],
+  "grandfather.할아버지": [
+    "dziadek"
+  ],
+  "winter.겨울": [
+    "zima"
+  ],
+  "tongue.혀": [
+    "język (część ciała)",
+    "język"
+  ],
+  "clock.시계": [
+    "zegar"
+  ],
+  "bone.뼈": [
+    "kość"
+  ],
+  "bedroom.침실": [
+    "sypialnia"
+  ],
+  "silver.은": [
+    "srebro"
+  ],
+  "wood.목재": [
+    "drewno"
+  ],
+  "map.지도": [
+    "mapa"
+  ],
+  "meal.식사": [
+    "posiłek",
+    "jedzenie"
+  ],
+  "television.텔레비전": [
+    "telewizja",
+    "telewizor"
+  ],
+  "plate.접시": [
+    "talerz"
+  ],
+  "chocolate.초콜릿": [
+    "czekolada"
+  ],
+  "soup.수프": [
+    "zupa"
+  ],
+  "grandmother.할머니": [
+    "babcia"
+  ],
+  "mirror.거울": [
+    "lustro"
+  ],
+  "iron.철": [
+    "żelazo"
+  ],
+  "candy.사탕": [
+    "cukierek",
+    "słodycze"
+  ],
+  "rice.쌀": [
+    "ryż"
+  ],
+  "cow.소": [
+    "krowa"
+  ],
+  "fruit.과일": [
+    "owoc",
+    "owoce"
+  ],
+  "knee.무릎": [
+    "kolano"
+  ],
+  "stairs.계단": [
+    "schody"
+  ],
+  "snake.뱀": [
+    "wąż"
+  ],
+  "newspaper.신문": [
+    "gazeta"
+  ],
+  "anger.분노": [
+    "złość",
+    "gniew"
+  ],
+  "shoulder.어깨": [
+    "bark (ramię)",
+    "bark",
+    "ramię"
+  ],
+  "pen.펜": [
+    "długopis",
+    "pióro"
+  ],
+  "sport.운동": [
+    "sport"
+  ],
+  "library.도서관": [
+    "biblioteka"
+  ],
+  "apple.사과-과일": [
+    "jabłko"
+  ],
+  "duck.오리": [
+    "kaczka"
+  ],
+  "salt.소금": [
+    "sól"
+  ],
+  "tiger.호랑이": [
+    "tygrys"
+  ],
+  "fever.열": [
+    "gorączka"
+  ],
+  "baseball.야구": [
+    "baseball"
+  ],
+  "lion.사자": [
+    "lew"
+  ],
+  "orange.오렌지": [
+    "pomarańcza"
+  ],
+  "neighbor.이웃": [
+    "sąsiad",
+    "sąsiadka"
+  ],
+  "bat.박쥐": [
+    "nietoperz"
+  ],
+  "bat.방망이": [
+    "kij (baseballowy)",
+    "pałka",
+    "kij"
+  ],
+  "grass.풀-식물": [
+    "trawa"
+  ],
+  "homework.숙제": [
+    "praca domowa",
+    "zadanie domowe",
+    "lekcje"
+  ],
+  "sheep.양": [
+    "owca"
+  ],
+  "rabbit.토끼": [
+    "królik"
+  ],
+  "toy.장난감": [
+    "zabawka"
+  ],
+  "mouse.쥐": [
+    "mysz (zwierzę)",
+    "mysz"
+  ],
+  "cloud.구름": [
+    "chmura"
+  ],
+  "math.수학": [
+    "matematyka"
+  ],
+  "elephant.코끼리": [
+    "słoń"
+  ],
+  "soap.비누": [
+    "mydło"
+  ],
+  "corn.옥수수": [
+    "kukurydza"
+  ],
+  "lemon.레몬": [
+    "cytryna"
+  ],
+  "tooth.이": [
+    "ząb"
+  ],
+  "potato.감자": [
+    "ziemniak"
+  ],
+  "coin.동전": [
+    "moneta"
+  ],
+  "soccer.축구": [
+    "piłka nożna",
+    "futbol"
+  ],
+  "banana.바나나": [
+    "banan"
+  ],
+  "vegetable.채소": [
+    "warzywo",
+    "warzywa"
+  ],
+  "bicycle.자전거": [
+    "rower"
+  ],
+  "leaf.잎": [
+    "liść"
+  ],
+  "pencil.연필": [
+    "ołówek"
+  ],
+  "umbrella.우산": [
+    "parasol"
+  ],
+  "spoon.숟가락": [
+    "łyżka"
+  ],
+  "fork.포크": [
+    "widelec"
+  ],
+  "tomato.토마토": [
+    "pomidor"
+  ],
+  "classroom.교실": [
+    "klasa",
+    "sala lekcyjna",
+    "sala"
+  ],
+  "onion.양파": [
+    "cebula"
+  ],
+  "strawberry.딸기": [
+    "truskawka"
+  ],
+  "to-choose.고르다": [
+    "wybierać",
+    "wybrać"
+  ],
+  "to-arrive.도착하다": [
+    "przybywać",
+    "przyjeżdżać",
+    "dotrzeć",
+    "przyjechać",
+    "przybyć"
+  ],
+  "to-smile.미소-짓다": [
+    "uśmiechać się",
+    "uśmiechnąć się"
+  ],
+  "to-begin.시작하다": [
+    "zaczynać się",
+    "zaczynać",
+    "rozpoczynać",
+    "zacząć",
+    "rozpocząć"
+  ],
+  "to-study.공부하다": [
+    "uczyć się (przedmiotu)",
+    "studiować",
+    "uczyć się"
+  ],
+  "to-cook.요리하다": [
+    "gotować (jedzenie)",
+    "ugotować",
+    "robić jedzenie",
+    "przyrządzać"
+  ],
+  "to-shout.소리치다": [
+    "krzyczeć",
+    "krzyknąć"
+  ],
+  "to-practice.연습하다": [
+    "ćwiczyć",
+    "praktykować",
+    "poćwiczyć"
+  ],
+  "to-prepare.준비하다": [
+    "przygotowywać",
+    "przygotować",
+    "przygotowywać się",
+    "przygotować się"
+  ],
+  "to-travel.여행하다": [
+    "podróżować"
+  ],
+  "to-invite.초대하다": [
+    "zapraszać",
+    "zaprosić"
+  ],
+  "to-wash.씻다": [
+    "myć",
+    "umyć",
+    "myć się",
+    "umyć się"
+  ],
+  "to-draw.그리다": [
+    "rysować",
+    "narysować"
+  ],
+  "to-receive.받다": [
+    "otrzymywać",
+    "otrzymać",
+    "dostawać",
+    "dostać"
+  ],
+  "to-add.더하다": [
+    "dodawać",
+    "dodać"
+  ],
+  "to-enter.들어가다": [
+    "wchodzić",
+    "wejść"
+  ],
+  "to-paint.칠하다": [
+    "malować",
+    "pomalować"
+  ],
+  "to-swim.수영하다": [
+    "pływać",
+    "popływać"
+  ],
+  "to-solve.해결하다": [
+    "rozwiązywać",
+    "rozwiązać"
+  ],
+  "to-borrow.빌리다": [
+    "pożyczać (od kogoś)",
+    "pożyczyć sobie",
+    "wypożyczać",
+    "wypożyczyć"
+  ],
+  "surprised.놀라다": [
+    "zaskoczony",
+    "zaskoczona",
+    "zdziwiony",
+    "zdziwiona",
+    "zdumiony",
+    "zdumiona"
+  ],
+  "low.낮다": [
+    "niski",
+    "niska"
+  ],
+  "closed.닫힌": [
+    "zamknięty",
+    "zamknięta"
+  ],
+  "fresh.신선하다": [
+    "świeży",
+    "świeża"
+  ],
+  "empty.비어-있다": [
+    "pusty",
+    "pusta"
+  ],
+  "warm.따뜻하다": [
+    "ciepły",
+    "ciepła"
+  ],
+  "heavy.무겁다": [
+    "ciężki",
+    "ciężka"
+  ],
+  "famous.유명하다": [
+    "sławny",
+    "sławna",
+    "znany",
+    "znana",
+    "słynny",
+    "słynna"
+  ],
+  "common.흔하다": [
+    "powszechny",
+    "powszechna",
+    "pospolity",
+    "pospolita",
+    "częsty",
+    "częsta"
+  ],
+  "brown.갈색": [
+    "brązowy",
+    "brązowa",
+    "brunatny",
+    "brunatna"
+  ],
+  "dry.마르다": [
+    "suchy",
+    "sucha"
+  ],
+  "ugly.못생기다": [
+    "brzydki",
+    "brzydka"
+  ],
+  "lonely.외롭다": [
+    "samotny",
+    "samotna",
+    "osamotniony",
+    "osamotniona"
+  ],
+  "brave.용감하다": [
+    "odważny",
+    "odważna",
+    "dzielny",
+    "dzielna",
+    "śmiały",
+    "śmiała"
+  ],
+  "soft.부드럽다": [
+    "miękki",
+    "miękka",
+    "delikatny",
+    "delikatna"
+  ],
+  "bright.밝다": [
+    "jasny (świecący)",
+    "jasny",
+    "jasna",
+    "świetlisty",
+    "świetlista",
+    "błyskotliwy",
+    "błyskotliwa"
+  ],
+  "wet.젖다": [
+    "mokry",
+    "mokra"
+  ],
+  "expensive.비싸다": [
+    "drogi",
+    "droga"
+  ],
+  "foreign.외국의": [
+    "zagraniczny",
+    "zagraniczna",
+    "obcy",
+    "obca"
+  ],
+  "boring.지루하다": [
+    "nudny",
+    "nudna"
+  ],
+  "cheap.싸다": [
+    "tani",
+    "tania"
+  ],
+  "delicious.맛있다": [
+    "pyszny",
+    "pyszna",
+    "smaczny",
+    "smaczna"
+  ],
+  "tall.키가-크다": [
+    "wysoki (o człowieku)",
+    "wysoki",
+    "wysoka"
+  ],
+  "yellow.노랗다": [
+    "żółty",
+    "żółta"
+  ],
+  "healthy.건강하다": [
+    "zdrowy",
+    "zdrowa"
+  ],
+  "false.거짓의": [
+    "fałszywy",
+    "fałszywa",
+    "nieprawdziwy",
+    "nieprawdziwa",
+    "błędny",
+    "błędna"
+  ],
+  "wide.넓다": [
+    "szeroki",
+    "szeroka"
+  ],
+  "pink.분홍색": [
+    "różowy",
+    "różowa"
+  ],
+  "thin.얇다": [
+    "cienki",
+    "cienka",
+    "chudy",
+    "chuda",
+    "szczupły",
+    "szczupła"
+  ],
+  "shy.수줍다": [
+    "nieśmiały",
+    "nieśmiała",
+    "wstydliwy",
+    "wstydliwa"
+  ],
+  "orange.주황색": [
+    "pomarańczowy",
+    "pomarańczowa"
+  ],
+  "thick.두껍다": [
+    "gruby (o grubości)",
+    "gruby",
+    "gruba",
+    "gęsty",
+    "gęsta"
+  ],
+  "bitter.쓰다-맛": [
+    "gorzki",
+    "gorzka"
+  ],
+  "narrow.좁다": [
+    "wąski",
+    "wąska"
+  ],
+  "juice": [
+    "sok"
+  ],
+  "salad": [
+    "sałatka"
+  ],
+  "sandwich": [
+    "kanapka"
+  ],
+  "pizza": [
+    "pizza"
+  ],
+  "butter": [
+    "masło"
+  ],
+  "dessert": [
+    "deser"
+  ],
+  "snack": [
+    "przekąska"
+  ],
+  "menu": [
+    "menu",
+    "karta dań",
+    "jadłospis"
+  ],
+  "bill-check": [
+    "rachunek"
+  ],
+  "tip-money": [
+    "napiwek"
+  ],
+  "pepper-spice": [
+    "pieprz"
+  ],
+  "honey": [
+    "miód"
+  ],
+  "noodles": [
+    "makaron (nitki)",
+    "makaron",
+    "kluski"
+  ],
+  "cookie": [
+    "ciasteczko",
+    "herbatnik"
+  ],
+  "bowl": [
+    "miska"
+  ],
+  "napkin": [
+    "serwetka"
+  ],
+  "hamburger": [
+    "hamburger"
+  ],
+  "ice-cream": [
+    "lody"
+  ],
+  "steak": [
+    "stek"
+  ],
+  "sausage": [
+    "kiełbasa",
+    "parówka"
+  ],
+  "pasta": [
+    "makaron (włoski)",
+    "makaron"
+  ],
+  "carrot": [
+    "marchewka",
+    "marchew"
+  ],
+  "mushroom": [
+    "grzyb",
+    "pieczarka"
+  ],
+  "grape": [
+    "winogrono"
+  ],
+  "peach": [
+    "brzoskwinia"
+  ],
+  "watermelon": [
+    "arbuz"
+  ],
+  "cucumber": [
+    "ogórek"
+  ],
+  "garlic": [
+    "czosnek"
+  ],
+  "pork": [
+    "wieprzowina"
+  ],
+  "beef": [
+    "wołowina"
+  ],
+  "cooking-oil": [
+    "olej"
+  ],
+  "jam": [
+    "dżem",
+    "konfitura"
+  ],
+  "soda": [
+    "napój gazowany",
+    "soda"
+  ],
+  "sofa": [
+    "kanapa",
+    "sofa"
+  ],
+  "shower": [
+    "prysznic"
+  ],
+  "towel": [
+    "ręcznik"
+  ],
+  "blanket": [
+    "koc"
+  ],
+  "pillow": [
+    "poduszka"
+  ],
+  "lamp": [
+    "lampa"
+  ],
+  "refrigerator": [
+    "lodówka"
+  ],
+  "oven": [
+    "piekarnik",
+    "piec"
+  ],
+  "yard": [
+    "podwórko",
+    "dziedziniec",
+    "ogródek"
+  ],
+  "curtain": [
+    "zasłona",
+    "firanka"
+  ],
+  "furniture": [
+    "meble"
+  ],
+  "carpet": [
+    "dywan"
+  ],
+  "basement": [
+    "piwnica"
+  ],
+  "balcony": [
+    "balkon"
+  ],
+  "fence": [
+    "płot",
+    "ogrodzenie"
+  ],
+  "apartment": [
+    "mieszkanie"
+  ],
+  "washing-machine": [
+    "pralka"
+  ],
+  "ceiling": [
+    "sufit"
+  ],
+  "bathtub": [
+    "wanna"
+  ],
+  "rent-money": [
+    "czynsz",
+    "opłata za wynajem"
+  ],
+  "broom": [
+    "miotła"
+  ],
+  "trash": [
+    "śmieci"
+  ],
+  "adult": [
+    "dorosły",
+    "dorosła"
+  ],
+  "boyfriend": [
+    "chłopak"
+  ],
+  "girlfriend": [
+    "dziewczyna"
+  ],
+  "cousin": [
+    "kuzyn",
+    "kuzynka"
+  ],
+  "aunt": [
+    "ciocia",
+    "ciotka"
+  ],
+  "stranger": [
+    "obcy",
+    "nieznajomy",
+    "obca",
+    "nieznajoma"
+  ],
+  "customer": [
+    "klient",
+    "klientka"
+  ],
+  "tourist": [
+    "turysta",
+    "turystka"
+  ],
+  "nurse": [
+    "pielęgniarka",
+    "pielęgniarz"
+  ],
+  "lawyer": [
+    "prawnik",
+    "adwokat",
+    "prawniczka"
+  ],
+  "farmer": [
+    "rolnik",
+    "farmer"
+  ],
+  "singer": [
+    "piosenkarz",
+    "piosenkarka",
+    "śpiewak",
+    "śpiewaczka"
+  ],
+  "artist": [
+    "artysta",
+    "artystka"
+  ],
+  "actor": [
+    "aktor",
+    "aktorka"
+  ],
+  "manager": [
+    "kierownik",
+    "kierowniczka",
+    "menedżer",
+    "menedżerka"
+  ],
+  "cashier": [
+    "kasjer",
+    "kasjerka"
+  ],
+  "pilot": [
+    "pilot",
+    "pilotka"
+  ],
+  "engineer": [
+    "inżynier"
+  ],
+  "writer": [
+    "pisarz",
+    "pisarka"
+  ],
+  "prince": [
+    "książę"
+  ],
+  "princess": [
+    "księżniczka"
+  ],
+  "wedding": [
+    "ślub",
+    "wesele"
+  ],
+  "twin": [
+    "bliźniak",
+    "bliźniaczka"
+  ],
+  "teenager": [
+    "nastolatek",
+    "nastolatka"
+  ],
+  "waiter": [
+    "kelner",
+    "kelnerka"
+  ],
+  "employee": [
+    "pracownik",
+    "pracownica"
+  ],
+  "colleague": [
+    "kolega z pracy",
+    "koleżanka z pracy",
+    "współpracownik",
+    "współpracownica"
+  ],
+  "hero": [
+    "bohater",
+    "bohaterka"
+  ],
+  "enemy": [
+    "wróg"
+  ],
+  "throat": [
+    "gardło"
+  ],
+  "brain": [
+    "mózg"
+  ],
+  "chest-body": [
+    "klatka piersiowa",
+    "pierś"
+  ],
+  "elbow": [
+    "łokieć"
+  ],
+  "toe": [
+    "palec u nogi",
+    "palec (u nogi)"
+  ],
+  "thumb": [
+    "kciuk"
+  ],
+  "cheek": [
+    "policzek"
+  ],
+  "lip": [
+    "warga"
+  ],
+  "wrist": [
+    "nadgarstek"
+  ],
+  "eyebrow": [
+    "brew"
+  ],
+  "beard": [
+    "broda",
+    "zarost"
+  ],
+  "headache": [
+    "ból głowy"
+  ],
+  "cough": [
+    "kaszel"
+  ],
+  "ankle": [
+    "kostka"
+  ],
+  "nail-finger": [
+    "paznokieć"
+  ],
+  "muscle": [
+    "mięsień"
+  ],
+  "tear-crying": [
+    "łza"
+  ],
+  "sweat": [
+    "pot"
+  ],
+  "breath": [
+    "oddech",
+    "dech"
+  ],
+  "passport": [
+    "paszport"
+  ],
+  "luggage": [
+    "bagaż"
+  ],
+  "suitcase": [
+    "walizka"
+  ],
+  "airport": [
+    "lotnisko"
+  ],
+  "flight": [
+    "lot"
+  ],
+  "platform-station": [
+    "peron"
+  ],
+  "taxi": [
+    "taksówka"
+  ],
+  "subway": [
+    "metro"
+  ],
+  "reservation": [
+    "rezerwacja"
+  ],
+  "gate-airport": [
+    "bramka (na lotnisku)",
+    "bramka",
+    "wyjście do samolotu"
+  ],
+  "customs": [
+    "cło",
+    "odprawa celna",
+    "urząd celny"
+  ],
+  "seat": [
+    "miejsce (siedzenie)",
+    "miejsce",
+    "siedzenie"
+  ],
+  "passenger": [
+    "pasażer",
+    "pasażerka"
+  ],
+  "tour": [
+    "wycieczka (zwiedzanie)",
+    "zwiedzanie z przewodnikiem",
+    "objazd",
+    "wycieczka"
+  ],
+  "vacation": [
+    "wakacje",
+    "urlop"
+  ],
+  "holiday-day-off": [
+    "dzień wolny",
+    "święto",
+    "dzień świąteczny"
+  ],
+  "exit": [
+    "wyjście"
+  ],
+  "entrance": [
+    "wejście"
+  ],
+  "delay": [
+    "opóźnienie"
+  ],
+  "bus-stop": [
+    "przystanek autobusowy",
+    "przystanek"
+  ],
+  "highway": [
+    "autostrada"
+  ],
+  "traffic": [
+    "ruch drogowy",
+    "ruch",
+    "korek"
+  ],
+  "guide-person": [
+    "przewodnik",
+    "przewodniczka"
+  ],
+  "coast": [
+    "wybrzeże",
+    "brzeg"
+  ],
+  "motorcycle": [
+    "motocykl",
+    "motor"
+  ],
+  "truck": [
+    "ciężarówka"
+  ],
+  "helicopter": [
+    "helikopter"
+  ],
+  "ambulance": [
+    "karetka",
+    "pogotowie"
+  ],
+  "tunnel": [
+    "tunel"
+  ],
+  "wheel": [
+    "koło"
+  ],
+  "corner-street": [
+    "róg (ulicy)",
+    "róg"
+  ],
+  "crosswalk": [
+    "przejście dla pieszych"
+  ],
+  "post-office": [
+    "poczta",
+    "urząd pocztowy"
+  ],
+  "supermarket": [
+    "supermarket"
+  ],
+  "pharmacy": [
+    "apteka"
+  ],
+  "bakery": [
+    "piekarnia"
+  ],
+  "museum": [
+    "muzeum"
+  ],
+  "theater": [
+    "teatr"
+  ],
+  "traffic-light": [
+    "sygnalizacja świetlna",
+    "światła",
+    "sygnalizator"
+  ],
+  "sidewalk": [
+    "chodnik"
+  ],
+  "village": [
+    "wieś",
+    "wioska"
+  ],
+  "square-plaza": [
+    "plac",
+    "rynek"
+  ],
+  "tower": [
+    "wieża"
+  ],
+  "castle": [
+    "zamek (budowla)",
+    "zamek"
+  ],
+  "fountain": [
+    "fontanna"
+  ],
+  "downtown": [
+    "centrum miasta",
+    "śródmieście",
+    "centrum"
+  ],
+  "city-hall": [
+    "ratusz",
+    "urząd miasta"
+  ],
+  "police-station": [
+    "komisariat",
+    "posterunek policji",
+    "komenda policji"
+  ],
+  "parking": [
+    "parking"
+  ],
+  "stadium": [
+    "stadion"
+  ],
+  "port": [
+    "port"
+  ],
+  "factory": [
+    "fabryka"
+  ],
+  "cinema": [
+    "kino"
+  ],
+  "salary": [
+    "pensja",
+    "wynagrodzenie",
+    "zarobki",
+    "płaca"
+  ],
+  "email": [
+    "e-mail",
+    "mail",
+    "poczta elektroniczna"
+  ],
+  "interview": [
+    "rozmowa kwalifikacyjna",
+    "wywiad",
+    "rozmowa"
+  ],
+  "project": [
+    "projekt"
+  ],
+  "report": [
+    "raport",
+    "sprawozdanie",
+    "referat"
+  ],
+  "contract": [
+    "umowa",
+    "kontrakt"
+  ],
+  "schedule": [
+    "harmonogram",
+    "rozkład",
+    "plan zajęć",
+    "plan"
+  ],
+  "career": [
+    "kariera"
+  ],
+  "deadline": [
+    "termin",
+    "ostateczny termin"
+  ],
+  "document": [
+    "dokument"
+  ],
+  "tool": [
+    "narzędzie"
+  ],
+  "machine": [
+    "maszyna"
+  ],
+  "engine": [
+    "silnik"
+  ],
+  "receipt": [
+    "paragon",
+    "pokwitowanie"
+  ],
+  "cash": [
+    "gotówka"
+  ],
+  "discount": [
+    "zniżka",
+    "rabat",
+    "obniżka"
+  ],
+  "sale-prices": [
+    "wyprzedaż",
+    "przecena"
+  ],
+  "wallet": [
+    "portfel"
+  ],
+  "credit-card": [
+    "karta kredytowa",
+    "karta płatnicza"
+  ],
+  "change-coins": [
+    "reszta",
+    "drobne"
+  ],
+  "basket": [
+    "koszyk"
+  ],
+  "cart": [
+    "wózek"
+  ],
+  "refund": [
+    "zwrot pieniędzy",
+    "zwrot",
+    "zwrot należności"
+  ],
+  "mall": [
+    "centrum handlowe"
+  ],
+  "brand": [
+    "marka"
+  ],
+  "fashion": [
+    "moda"
+  ],
+  "shopping": [
+    "zakupy"
+  ],
+  "dollar": [
+    "dolar"
+  ],
+  "package": [
+    "paczka",
+    "przesyłka",
+    "opakowanie"
+  ],
+  "stamp": [
+    "znaczek"
+  ],
+  "jacket": [
+    "kurtka",
+    "marynarka"
+  ],
+  "coat": [
+    "płaszcz"
+  ],
+  "sweater": [
+    "sweter"
+  ],
+  "skirt": [
+    "spódnica"
+  ],
+  "jeans": [
+    "dżinsy",
+    "jeansy"
+  ],
+  "socks": [
+    "skarpetki",
+    "skarpety"
+  ],
+  "scarf": [
+    "szalik",
+    "szal",
+    "apaszka"
+  ],
+  "gloves": [
+    "rękawiczki"
+  ],
+  "belt": [
+    "pasek"
+  ],
+  "uniform": [
+    "mundur",
+    "strój służbowy"
+  ],
+  "glasses": [
+    "okulary"
+  ],
+  "suit": [
+    "garnitur"
+  ],
+  "boots": [
+    "kozaki",
+    "botki",
+    "buty z cholewą"
+  ],
+  "sandals": [
+    "sandały"
+  ],
+  "necklace": [
+    "naszyjnik"
+  ],
+  "sleeve": [
+    "rękaw"
+  ],
+  "zipper": [
+    "zamek błyskawiczny",
+    "zamek"
+  ],
+  "sun": [
+    "słońce"
+  ],
+  "hill": [
+    "wzgórze",
+    "pagórek",
+    "górka"
+  ],
+  "desert": [
+    "pustynia"
+  ],
+  "storm": [
+    "burza",
+    "sztorm"
+  ],
+  "thunder": [
+    "grzmot",
+    "grzmoty"
+  ],
+  "lightning": [
+    "błyskawica",
+    "piorun"
+  ],
+  "fog": [
+    "mgła"
+  ],
+  "sand": [
+    "piasek"
+  ],
+  "field": [
+    "pole",
+    "łąka"
+  ],
+  "rock": [
+    "skała"
+  ],
+  "branch": [
+    "gałąź"
+  ],
+  "insect": [
+    "owad"
+  ],
+  "butterfly": [
+    "motyl"
+  ],
+  "bee": [
+    "pszczoła"
+  ],
+  "fox": [
+    "lis"
+  ],
+  "wolf": [
+    "wilk"
+  ],
+  "monkey": [
+    "małpa"
+  ],
+  "frog": [
+    "żaba"
+  ],
+  "dolphin": [
+    "delfin"
+  ],
+  "whale": [
+    "wieloryb"
+  ],
+  "deer": [
+    "jeleń",
+    "sarna"
+  ],
+  "squirrel": [
+    "wiewiórka"
+  ],
+  "turtle": [
+    "żółw"
+  ],
+  "spider": [
+    "pająk"
+  ],
+  "ant": [
+    "mrówka"
+  ],
+  "goat": [
+    "koza"
+  ],
+  "shark": [
+    "rekin"
+  ],
+  "environment": [
+    "środowisko"
+  ],
+  "temperature": [
+    "temperatura"
+  ],
+  "sunshine": [
+    "światło słoneczne",
+    "słońce",
+    "słoneczna pogoda"
+  ],
+  "wave-water": [
+    "fala"
+  ],
+  "shell": [
+    "muszla",
+    "skorupa"
+  ],
+  "rainbow": [
+    "tęcza"
+  ],
+  "earthquake": [
+    "trzęsienie ziemi"
+  ],
+  "volcano": [
+    "wulkan"
+  ],
+  "waterfall": [
+    "wodospad"
+  ],
+  "valley": [
+    "dolina"
+  ],
+  "path": [
+    "ścieżka",
+    "dróżka",
+    "szlak"
+  ],
+  "sunny": [
+    "słoneczny",
+    "słoneczna"
+  ],
+  "cloudy": [
+    "pochmurny",
+    "pochmurna",
+    "zachmurzony",
+    "zachmurzona"
+  ],
+  "windy": [
+    "wietrzny",
+    "wietrzna"
+  ],
+  "rainy": [
+    "deszczowy",
+    "deszczowa"
+  ],
+  "hobby": [
+    "hobby",
+    "zainteresowanie",
+    "pasja"
+  ],
+  "festival": [
+    "festiwal"
+  ],
+  "concert": [
+    "koncert"
+  ],
+  "guitar": [
+    "gitara"
+  ],
+  "piano": [
+    "pianino",
+    "fortepian"
+  ],
+  "tennis": [
+    "tenis"
+  ],
+  "basketball": [
+    "koszykówka"
+  ],
+  "golf": [
+    "golf"
+  ],
+  "swimming": [
+    "pływanie"
+  ],
+  "camping": [
+    "biwakowanie",
+    "camping",
+    "biwak",
+    "kemping"
+  ],
+  "puzzle": [
+    "układanka",
+    "puzzle",
+    "łamigłówka"
+  ],
+  "picnic": [
+    "piknik"
+  ],
+  "gym": [
+    "siłownia",
+    "sala gimnastyczna"
+  ],
+  "exercise": [
+    "ćwiczenie (fizyczne)",
+    "ćwiczenie",
+    "ćwiczenia",
+    "ruch"
+  ],
+  "volleyball": [
+    "siatkówka"
+  ],
+  "badminton": [
+    "badminton"
+  ],
+  "magazine": [
+    "czasopismo",
+    "magazyn"
+  ],
+  "novel": [
+    "powieść"
+  ],
+  "poem": [
+    "wiersz",
+    "poemat"
+  ],
+  "comic-book": [
+    "komiks"
+  ],
+  "video": [
+    "wideo",
+    "nagranie wideo",
+    "film (nagranie)"
+  ],
+  "video-game": [
+    "gra komputerowa",
+    "gra wideo",
+    "gra"
+  ],
+  "chess": [
+    "szachy"
+  ],
+  "board-game": [
+    "gra planszowa"
+  ],
+  "band": [
+    "zespół",
+    "kapela",
+    "grupa muzyczna"
+  ],
+  "internet": [
+    "internet"
+  ],
+  "website": [
+    "strona internetowa",
+    "strona",
+    "witryna"
+  ],
+  "password": [
+    "hasło"
+  ],
+  "screen": [
+    "ekran"
+  ],
+  "keyboard": [
+    "klawiatura"
+  ],
+  "battery": [
+    "bateria",
+    "akumulator"
+  ],
+  "message": [
+    "wiadomość",
+    "komunikat"
+  ],
+  "charger": [
+    "ładowarka"
+  ],
+  "headphones": [
+    "słuchawki"
+  ],
+  "button": [
+    "guzik",
+    "przycisk"
+  ],
+  "robot": [
+    "robot"
+  ],
+  "app": [
+    "aplikacja",
+    "apka"
+  ],
+  "university": [
+    "uniwersytet"
+  ],
+  "subject-school": [
+    "przedmiot (szkolny)",
+    "przedmiot"
+  ],
+  "dictionary": [
+    "słownik"
+  ],
+  "notebook": [
+    "zeszyt",
+    "notatnik"
+  ],
+  "backpack": [
+    "plecak"
+  ],
+  "scissors": [
+    "nożyczki"
+  ],
+  "glue": [
+    "klej"
+  ],
+  "ruler": [
+    "linijka"
+  ],
+  "eraser": [
+    "gumka"
+  ],
+  "diary": [
+    "pamiętnik",
+    "dziennik"
+  ],
+  "sentence": [
+    "zdanie"
+  ],
+  "alphabet": [
+    "alfabet"
+  ],
+  "accident": [
+    "wypadek"
+  ],
+  "advice": [
+    "rada",
+    "porada"
+  ],
+  "chance": [
+    "szansa",
+    "okazja"
+  ],
+  "choice": [
+    "wybór"
+  ],
+  "culture": [
+    "kultura"
+  ],
+  "danger": [
+    "niebezpieczeństwo"
+  ],
+  "difference": [
+    "różnica"
+  ],
+  "education": [
+    "edukacja",
+    "wykształcenie",
+    "nauka"
+  ],
+  "energy": [
+    "energia"
+  ],
+  "example": [
+    "przykład"
+  ],
+  "experience": [
+    "doświadczenie"
+  ],
+  "feeling": [
+    "uczucie",
+    "odczucie"
+  ],
+  "goal": [
+    "cel"
+  ],
+  "habit": [
+    "nawyk",
+    "przyzwyczajenie"
+  ],
+  "information": [
+    "informacja",
+    "informacje"
+  ],
+  "interest": [
+    "zainteresowanie"
+  ],
+  "knowledge": [
+    "wiedza"
+  ],
+  "luck": [
+    "szczęście (los)",
+    "szczęście",
+    "fart"
+  ],
+  "mistake": [
+    "błąd",
+    "pomyłka"
+  ],
+  "opinion": [
+    "opinia",
+    "zdanie"
+  ],
+  "plan": [
+    "plan"
+  ],
+  "result": [
+    "wynik",
+    "rezultat"
+  ],
+  "rule": [
+    "zasada",
+    "reguła",
+    "przepis"
+  ],
+  "safety": [
+    "bezpieczeństwo"
+  ],
+  "service": [
+    "usługa",
+    "obsługa"
+  ],
+  "silence": [
+    "cisza"
+  ],
+  "success": [
+    "sukces",
+    "powodzenie"
+  ],
+  "surprise": [
+    "niespodzianka",
+    "zaskoczenie"
+  ],
+  "tradition": [
+    "tradycja"
+  ],
+  "weight": [
+    "waga",
+    "ciężar"
+  ],
+  "wish": [
+    "życzenie",
+    "pragnienie"
+  ],
+  "smile": [
+    "uśmiech"
+  ],
+  "memory": [
+    "wspomnienie (przeszłość)",
+    "wspomnienie",
+    "pamięć"
+  ],
+  "tonight": [
+    "dziś wieczorem",
+    "dzisiaj wieczorem",
+    "dziś w nocy"
+  ],
+  "noon": [
+    "południe"
+  ],
+  "midnight": [
+    "północ"
+  ],
+  "season": [
+    "pora roku",
+    "sezon"
+  ],
+  "century": [
+    "wiek (sto lat)",
+    "stulecie",
+    "wiek"
+  ],
+  "moment": [
+    "moment",
+    "chwila"
+  ],
+  "Monday": [
+    "poniedziałek"
+  ],
+  "Tuesday": [
+    "wtorek"
+  ],
+  "Wednesday": [
+    "środa"
+  ],
+  "Thursday": [
+    "czwartek"
+  ],
+  "Friday": [
+    "piątek"
+  ],
+  "Saturday": [
+    "sobota"
+  ],
+  "Sunday": [
+    "niedziela"
+  ],
+  "to-accept": [
+    "akceptować",
+    "zaakceptować",
+    "przyjmować",
+    "przyjąć"
+  ],
+  "to-allow": [
+    "pozwalać",
+    "pozwolić",
+    "zezwalać",
+    "zezwolić"
+  ],
+  "to-bake": [
+    "piec",
+    "upiec"
+  ],
+  "to-boil": [
+    "gotować (wodę)",
+    "zagotować",
+    "wrzeć",
+    "gotować się"
+  ],
+  "to-breathe": [
+    "oddychać"
+  ],
+  "to-burn": [
+    "palić się",
+    "spalić",
+    "płonąć",
+    "spalić się"
+  ],
+  "to-climb": [
+    "wspinać się",
+    "wspiąć się",
+    "wchodzić na"
+  ],
+  "to-collect": [
+    "zbierać",
+    "kolekcjonować",
+    "zebrać"
+  ],
+  "to-compare": [
+    "porównywać",
+    "porównać"
+  ],
+  "to-continue": [
+    "kontynuować",
+    "ciągnąć dalej",
+    "trwać dalej"
+  ],
+  "to-copy": [
+    "kopiować",
+    "skopiować",
+    "przepisywać"
+  ],
+  "to-cover": [
+    "przykrywać",
+    "przykryć",
+    "zakrywać",
+    "zakryć"
+  ],
+  "to-cross": [
+    "przechodzić (przez)",
+    "przejść",
+    "przekraczać",
+    "przejść przez"
+  ],
+  "to-deliver": [
+    "dostarczać",
+    "dostarczyć",
+    "doręczać"
+  ],
+  "to-describe": [
+    "opisywać",
+    "opisać"
+  ],
+  "to-destroy": [
+    "niszczyć",
+    "zniszczyć"
+  ],
+  "to-discover": [
+    "odkrywać",
+    "odkryć"
+  ],
+  "to-escape": [
+    "uciekać",
+    "uciec",
+    "zbiec"
+  ],
+  "to-fill": [
+    "napełniać",
+    "napełnić",
+    "wypełniać",
+    "wypełnić"
+  ],
+  "to-guess": [
+    "zgadywać",
+    "zgadnąć",
+    "odgadywać"
+  ],
+  "to-hang": [
+    "wieszać",
+    "powiesić",
+    "zawiesić"
+  ],
+  "to-hurry": [
+    "spieszyć się",
+    "pospieszyć się",
+    "śpieszyć się"
+  ],
+  "to-imagine": [
+    "wyobrażać sobie",
+    "wyobrazić sobie"
+  ],
+  "to-join": [
+    "dołączać",
+    "dołączyć",
+    "przyłączyć się"
+  ],
+  "to-kick": [
+    "kopać (nogą)",
+    "kopnąć",
+    "kopać"
+  ],
+  "to-knock": [
+    "pukać",
+    "zapukać",
+    "stukać"
+  ],
+  "to-lend": [
+    "pożyczać (komuś)",
+    "pożyczyć (komuś)",
+    "pożyczać",
+    "pożyczyć"
+  ],
+  "to-lift": [
+    "podnosić",
+    "podnieść",
+    "unosić"
+  ],
+  "to-mix": [
+    "mieszać (łączyć)",
+    "zmieszać",
+    "wymieszać",
+    "mieszać"
+  ],
+  "to-notice": [
+    "zauważać",
+    "zauważyć",
+    "dostrzegać",
+    "dostrzec"
+  ],
+  "to-offer": [
+    "oferować",
+    "zaoferować",
+    "proponować",
+    "zaproponować"
+  ],
+  "to-pour": [
+    "nalewać",
+    "lać",
+    "nalać",
+    "wlewać"
+  ],
+  "to-protect": [
+    "chronić",
+    "ochraniać",
+    "bronić"
+  ],
+  "to-refuse": [
+    "odmawiać",
+    "odmówić"
+  ],
+  "to-repeat": [
+    "powtarzać",
+    "powtórzyć"
+  ],
+  "to-share": [
+    "dzielić się",
+    "podzielić się"
+  ],
+  "to-suggest": [
+    "sugerować",
+    "zasugerować",
+    "proponować",
+    "zaproponować"
+  ],
+  "to-taste": [
+    "smakować",
+    "skosztować",
+    "próbować",
+    "spróbować"
+  ],
+  "to-tie": [
+    "wiązać",
+    "zawiązać",
+    "przywiązać"
+  ],
+  "to-turn-off": [
+    "wyłączać",
+    "wyłączyć",
+    "gasić",
+    "zgasić"
+  ],
+  "to-turn-on": [
+    "włączać",
+    "włączyć",
+    "zapalać",
+    "zapalić"
+  ],
+  "to-warn": [
+    "ostrzegać",
+    "ostrzec"
+  ],
+  "to-wonder": [
+    "zastanawiać się",
+    "zastanowić się"
+  ],
+  "to-cancel": [
+    "odwoływać",
+    "odwołać",
+    "anulować"
+  ],
+  "to-rise": [
+    "wschodzić (o słońcu)",
+    "wznosić się",
+    "unosić się",
+    "podnosić się"
+  ],
+  "to-pack": [
+    "pakować się",
+    "spakować się",
+    "pakować",
+    "spakować walizkę"
+  ],
+  "to-land": [
+    "lądować",
+    "wylądować"
+  ],
+  "to-board": [
+    "wsiadać",
+    "wsiąść",
+    "wchodzić na pokład"
+  ],
+  "to-hire": [
+    "zatrudniać",
+    "zatrudnić",
+    "najmować"
+  ],
+  "to-earn": [
+    "zarabiać",
+    "zarobić"
+  ],
+  "to-print": [
+    "drukować",
+    "wydrukować"
+  ],
+  "to-sign": [
+    "podpisywać",
+    "podpisać"
+  ],
+  "to-apply": [
+    "ubiegać się",
+    "składać podanie",
+    "aplikować",
+    "starać się o"
+  ],
+  "to-spend-money": [
+    "wydawać (pieniądze)",
+    "wydać",
+    "wydawać",
+    "wydać pieniądze"
+  ],
+  "to-try-on": [
+    "przymierzać",
+    "przymierzyć"
+  ],
+  "to-rent": [
+    "wynajmować",
+    "wynająć",
+    "wypożyczać",
+    "wypożyczyć"
+  ],
+  "to-ski": [
+    "jeździć na nartach",
+    "pojeździć na nartach",
+    "uprawiać narciarstwo"
+  ],
+  "to-hike": [
+    "chodzić po górach",
+    "wędrować",
+    "chodzić na wycieczki piesze"
+  ],
+  "to-cycle": [
+    "jeździć na rowerze",
+    "jechać rowerem",
+    "pojeździć na rowerze"
+  ],
+  "to-skate": [
+    "jeździć na łyżwach",
+    "jeździć na rolkach",
+    "pojeździć na łyżwach"
+  ],
+  "to-dig": [
+    "kopać (dół)",
+    "kopać",
+    "wykopać",
+    "ryć"
+  ],
+  "to-stir": [
+    "mieszać (łyżką)",
+    "zamieszać"
+  ],
+  "to-chop": [
+    "siekać",
+    "posiekać",
+    "rąbać"
+  ],
+  "to-fry": [
+    "smażyć",
+    "usmażyć"
+  ],
+  "to-melt": [
+    "topić się",
+    "topić",
+    "rozpuszczać się",
+    "stopić się"
+  ],
+  "to-freeze": [
+    "zamarzać",
+    "zamrażać",
+    "zamrozić",
+    "zamarznąć",
+    "mrozić"
+  ],
+  "to-float": [
+    "unosić się na wodzie",
+    "pływać",
+    "unosić się"
+  ],
+  "to-sink": [
+    "tonąć",
+    "zatonąć",
+    "zatopić",
+    "opadać"
+  ],
+  "to-shake": [
+    "potrząsać",
+    "trząść się",
+    "potrząsnąć",
+    "drżeć"
+  ],
+  "to-spill": [
+    "rozlewać",
+    "rozlać",
+    "wylać",
+    "rozsypać"
+  ],
+  "to-bite": [
+    "gryźć",
+    "ugryźć"
+  ],
+  "to-scratch": [
+    "drapać",
+    "podrapać",
+    "zadrapać"
+  ],
+  "to-wipe": [
+    "wycierać",
+    "wytrzeć",
+    "ścierać"
+  ],
+  "to-whisper": [
+    "szeptać",
+    "szepnąć"
+  ],
+  "to-greet": [
+    "witać",
+    "przywitać",
+    "pozdrawiać"
+  ],
+  "to-introduce": [
+    "przedstawiać",
+    "przedstawić",
+    "przedstawiać się"
+  ],
+  "to-apologize": [
+    "przepraszać",
+    "przeprosić"
+  ],
+  "to-forgive": [
+    "wybaczać",
+    "wybaczyć",
+    "przebaczać"
+  ],
+  "to-complain": [
+    "narzekać",
+    "skarżyć się"
+  ],
+  "to-argue": [
+    "kłócić się",
+    "sprzeczać się",
+    "pokłócić się"
+  ],
+  "to-chat": [
+    "gawędzić",
+    "pogadać",
+    "pogawędzić",
+    "plotkować",
+    "czatować"
+  ],
+  "to-prefer": [
+    "woleć",
+    "preferować"
+  ],
+  "to-realize": [
+    "zdawać sobie sprawę",
+    "uświadomić sobie",
+    "zdać sobie sprawę"
+  ],
+  "to-belong": [
+    "należeć"
+  ],
+  "to-include": [
+    "zawierać",
+    "obejmować",
+    "włączać"
+  ],
+  "to-consider": [
+    "rozważać",
+    "rozważyć",
+    "uważać",
+    "brać pod uwagę"
+  ],
+  "to-expect": [
+    "oczekiwać",
+    "spodziewać się",
+    "liczyć na"
+  ],
+  "to-succeed": [
+    "odnieść sukces",
+    "udać się",
+    "osiągnąć sukces",
+    "udawać się"
+  ],
+  "to-fail": [
+    "nie udać się",
+    "ponieść porażkę",
+    "oblać",
+    "nie zdać",
+    "zawieść"
+  ],
+  "to-improve": [
+    "poprawiać",
+    "poprawić",
+    "ulepszać",
+    "poprawiać się",
+    "polepszyć"
+  ],
+  "to-increase": [
+    "zwiększać",
+    "zwiększyć",
+    "rosnąć",
+    "wzrastać"
+  ],
+  "to-reduce": [
+    "zmniejszać",
+    "zmniejszyć",
+    "obniżać",
+    "redukować"
+  ],
+  "to-attack": [
+    "atakować",
+    "zaatakować"
+  ],
+  "to-steal": [
+    "kraść",
+    "ukraść"
+  ],
+  "to-shoot": [
+    "strzelać",
+    "strzelić"
+  ],
+  "available": [
+    "dostępny",
+    "dostępna",
+    "wolny",
+    "wolna"
+  ],
+  "bored": [
+    "znudzony",
+    "znudzona"
+  ],
+  "clever": [
+    "sprytny",
+    "sprytna",
+    "bystry",
+    "bystra",
+    "zmyślny",
+    "zmyślna"
+  ],
+  "comfortable": [
+    "wygodny",
+    "wygodna",
+    "komfortowy",
+    "komfortowa"
+  ],
+  "confused": [
+    "zdezorientowany",
+    "zdezorientowana",
+    "skonfundowany",
+    "skonfundowana",
+    "zagubiony",
+    "zagubiona"
+  ],
+  "crowded": [
+    "zatłoczony",
+    "zatłoczona",
+    "pełen ludzi"
+  ],
+  "excited": [
+    "podekscytowany",
+    "podekscytowana",
+    "zachwycony",
+    "zachwycona"
+  ],
+  "friendly": [
+    "przyjazny",
+    "przyjazna",
+    "sympatyczny",
+    "sympatyczna",
+    "uprzejmy",
+    "uprzejma"
+  ],
+  "generous": [
+    "hojny",
+    "hojna",
+    "szczodry",
+    "szczodra"
+  ],
+  "gentle": [
+    "łagodny",
+    "łagodna",
+    "delikatny",
+    "delikatna"
+  ],
+  "helpful": [
+    "pomocny",
+    "pomocna",
+    "użyteczny",
+    "użyteczna"
+  ],
+  "huge": [
+    "ogromny",
+    "ogromna",
+    "olbrzymi",
+    "olbrzymia",
+    "wielki",
+    "wielka"
+  ],
+  "lazy": [
+    "leniwy",
+    "leniwa"
+  ],
+  "loud": [
+    "głośny",
+    "głośna"
+  ],
+  "modern": [
+    "nowoczesny",
+    "nowoczesna",
+    "współczesny",
+    "współczesna"
+  ],
+  "nervous": [
+    "zdenerwowany",
+    "zdenerwowana",
+    "nerwowy",
+    "nerwowa"
+  ],
+  "polite": [
+    "grzeczny",
+    "grzeczna",
+    "uprzejmy",
+    "uprzejma",
+    "kulturalny",
+    "kulturalna"
+  ],
+  "popular": [
+    "popularny",
+    "popularna",
+    "lubiany",
+    "lubiana"
+  ],
+  "private": [
+    "prywatny",
+    "prywatna"
+  ],
+  "public": [
+    "publiczny",
+    "publiczna"
+  ],
+  "rude": [
+    "niegrzeczny",
+    "niegrzeczna",
+    "chamski",
+    "chamska",
+    "nieuprzejmy",
+    "nieuprzejma"
+  ],
+  "sharp": [
+    "ostry (tnący)",
+    "ostry",
+    "ostra",
+    "ostrzony",
+    "ostrzona"
+  ],
+  "sleepy": [
+    "senny",
+    "senna",
+    "śpiący",
+    "śpiąca",
+    "ospały",
+    "ospała"
+  ],
+  "smooth": [
+    "gładki",
+    "gładka"
+  ],
+  "sour": [
+    "kwaśny",
+    "kwaśna"
+  ],
+  "spicy": [
+    "ostry (pikantny)",
+    "pikantny",
+    "pikantna",
+    "ostry",
+    "ostra"
+  ],
+  "thirsty": [
+    "spragniony",
+    "spragniona"
+  ],
+  "tiny": [
+    "malutki",
+    "malutka",
+    "maleńki",
+    "maleńka",
+    "drobny",
+    "drobna"
+  ],
+  "upset": [
+    "zmartwiony",
+    "zmartwiona",
+    "zdenerwowany",
+    "zdenerwowana",
+    "zasmucony",
+    "zasmucona",
+    "przygnębiony",
+    "przygnębiona"
+  ],
+  "useful": [
+    "przydatny",
+    "przydatna",
+    "użyteczny",
+    "użyteczna"
+  ],
+  "weak": [
+    "słaby",
+    "słaba"
+  ],
+  "wonderful": [
+    "wspaniały",
+    "wspaniała",
+    "cudowny",
+    "cudowna"
+  ],
+  "awful": [
+    "paskudny",
+    "paskudna",
+    "okropny",
+    "okropna",
+    "straszny",
+    "straszna"
+  ],
+  "salty": [
+    "słony",
+    "słona"
+  ],
+  "cheerful": [
+    "wesoły",
+    "wesoła",
+    "radosny",
+    "radosna"
+  ],
+  "flat": [
+    "płaski",
+    "płaska",
+    "równy",
+    "równa"
+  ],
+  "loose": [
+    "luźny",
+    "luźna",
+    "obluzowany",
+    "obluzowana"
+  ],
+  "tight": [
+    "ciasny",
+    "ciasna",
+    "obcisły",
+    "obcisła",
+    "szczelny",
+    "szczelna"
+  ],
+  "natural": [
+    "naturalny",
+    "naturalna"
+  ],
+  "professional": [
+    "zawodowy",
+    "zawodowa",
+    "profesjonalny",
+    "profesjonalna",
+    "fachowy",
+    "fachowa"
+  ],
+  "recent": [
+    "niedawny",
+    "niedawna",
+    "ostatni",
+    "ostatnia",
+    "świeży",
+    "świeża"
+  ],
+  "sudden": [
+    "nagły",
+    "nagła",
+    "niespodziewany",
+    "niespodziewana"
+  ],
+  "usual": [
+    "zwykły",
+    "zwykła",
+    "zwyczajny",
+    "zwyczajna",
+    "typowy",
+    "typowa"
+  ],
+  "main": [
+    "główny",
+    "główna"
+  ],
+  "similar": [
+    "podobny",
+    "podobna",
+    "zbliżony",
+    "zbliżona"
+  ],
+  "ancient": [
+    "starożytny",
+    "starożytna",
+    "pradawny",
+    "pradawna",
+    "dawny",
+    "dawna"
+  ],
+  "wild": [
+    "dziki",
+    "dzika"
+  ],
+  "jealous": [
+    "zazdrosny",
+    "zazdrosna"
+  ],
+  "grateful": [
+    "wdzięczny",
+    "wdzięczna"
+  ],
+  "curious": [
+    "ciekawy",
+    "ciekawa",
+    "ciekawski",
+    "ciekawska"
+  ],
+  "creative": [
+    "kreatywny",
+    "kreatywna",
+    "twórczy",
+    "twórcza"
+  ],
+  "dizzy": [
+    "mający zawroty głowy",
+    "oszołomiony",
+    "oszołomiona"
+  ],
+  "awake": [
+    "rozbudzony",
+    "rozbudzona",
+    "przebudzony",
+    "przebudzona",
+    "obudzony",
+    "obudzona"
+  ],
+  "asleep": [
+    "śpiący (we śnie)",
+    "pogrążony we śnie"
+  ],
+  "always": [
+    "zawsze"
+  ],
+  "never": [
+    "nigdy"
+  ],
+  "often": [
+    "często"
+  ],
+  "sometimes": [
+    "czasami",
+    "czasem",
+    "niekiedy"
+  ],
+  "usually": [
+    "zwykle",
+    "zazwyczaj",
+    "na ogół"
+  ],
+  "already": [
+    "już"
+  ],
+  "still": [
+    "wciąż",
+    "jeszcze",
+    "nadal",
+    "ciągle"
+  ],
+  "also": [
+    "także",
+    "też",
+    "również"
+  ],
+  "again": [
+    "znowu",
+    "jeszcze raz",
+    "ponownie",
+    "znów"
+  ],
+  "almost": [
+    "prawie",
+    "niemal"
+  ],
+  "maybe": [
+    "może",
+    "być może"
+  ],
+  "probably": [
+    "prawdopodobnie",
+    "pewnie",
+    "zapewne"
+  ],
+  "together": [
+    "razem",
+    "wspólnie"
+  ],
+  "everywhere": [
+    "wszędzie"
+  ],
+  "quickly": [
+    "szybko"
+  ],
+  "slowly": [
+    "powoli",
+    "wolno"
+  ],
+  "suddenly": [
+    "nagle",
+    "raptem",
+    "niespodziewanie"
+  ],
+  "really": [
+    "naprawdę",
+    "rzeczywiście",
+    "istotnie"
+  ],
+  "very": [
+    "bardzo"
+  ],
+  "enough": [
+    "dość",
+    "dosyć",
+    "wystarczająco"
+  ],
+  "too-excessively": [
+    "zbyt",
+    "za",
+    "za bardzo"
+  ],
+  "soon": [
+    "wkrótce",
+    "niedługo",
+    "niebawem"
+  ],
+  "now": [
+    "teraz",
+    "obecnie"
+  ],
+  "here": [
+    "tutaj",
+    "tu"
+  ],
+  "there": [
+    "tam"
+  ],
+  "forever": [
+    "na zawsze",
+    "wiecznie"
+  ],
+  "once-one-time": [
+    "raz",
+    "jeden raz",
+    "jednokrotnie"
+  ],
+  "instead": [
+    "zamiast tego",
+    "zamiast"
+  ],
+  "especially": [
+    "szczególnie",
+    "zwłaszcza"
+  ],
+  "exactly": [
+    "dokładnie",
+    "właśnie",
+    "ściśle"
+  ],
+  "actually": [
+    "właściwie",
+    "w rzeczywistości",
+    "faktycznie",
+    "tak naprawdę"
+  ],
+  "only": [
+    "tylko",
+    "jedynie",
+    "wyłącznie"
+  ],
+  "even": [
+    "nawet"
+  ],
+  "because": [
+    "ponieważ",
+    "bo",
+    "dlatego że",
+    "gdyż"
+  ],
+  "but": [
+    "ale",
+    "lecz",
+    "jednak"
+  ],
+  "or": [
+    "lub",
+    "albo"
+  ],
+  "and": [
+    "i",
+    "oraz",
+    "a"
+  ],
+  "if": [
+    "jeśli",
+    "jeżeli",
+    "czy",
+    "gdyby"
+  ],
+  "while": [
+    "podczas gdy",
+    "gdy",
+    "kiedy",
+    "podczas"
+  ],
+  "until": [
+    "aż do",
+    "do",
+    "aż"
+  ],
+  "before": [
+    "przed",
+    "zanim",
+    "wcześniej"
+  ],
+  "after": [
+    "po",
+    "po tym jak",
+    "potem",
+    "później"
+  ],
+  "inside": [
+    "wewnątrz",
+    "w środku",
+    "we wnętrzu"
+  ],
+  "outside": [
+    "na zewnątrz",
+    "na dworze",
+    "poza"
+  ],
+  "behind": [
+    "za (z tyłu)",
+    "z tyłu",
+    "za"
+  ],
+  "between": [
+    "między",
+    "pomiędzy"
+  ],
+  "without": [
+    "bez"
+  ],
+  "who": [
+    "kto"
+  ],
+  "what": [
+    "co"
+  ],
+  "where": [
+    "gdzie"
+  ],
+  "when": [
+    "kiedy",
+    "gdy"
+  ],
+  "why": [
+    "dlaczego",
+    "czemu",
+    "po co"
+  ],
+  "how": [
+    "jak",
+    "w jaki sposób"
+  ],
+  "which": [
+    "który",
+    "który z"
+  ]
+}
