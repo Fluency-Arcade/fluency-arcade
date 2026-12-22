@@ -80,8 +80,8 @@ const NUDGE_COUNTS = Array.from(
 );
 
 /**
- * The settings as stored, each value checked: a pack that is unknown or can
- * no longer be chosen asks for the language again, and any other unknown
+ * The settings as stored, each value checked: a pack that is unknown asks
+ * for the language again, and any other unknown
  * value is a first launch's (Normal, base → target, study mode's target →
  * base, WORDS, sound on, Easy,
  * no level check had and no nudges left, ALL, Flashcards on one direction).
