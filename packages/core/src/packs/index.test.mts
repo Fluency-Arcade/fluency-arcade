@@ -12,10 +12,12 @@ import {
   coursesFor,
   findItem,
   getPackShell,
+  hasScriptTones,
   itemTier,
   listPacks,
   loadedPack,
   loadPack,
+  loadScriptTones,
   onPackLoaded,
   packItems,
 } from "./index.ts";
@@ -154,5 +156,20 @@ describe("coursesFor", () => {
       coursesFor("fr").map((p) => p.id),
       ["en-fr"],
     );
+  });
+});
+
+describe("hasScriptTones", () => {
+  it("is true only for a pack whose script lesson teaches tones first", async () => {
+    for (const { id } of listPacks()) {
+      assert.equal(
+        hasScriptTones(id),
+        (await loadScriptTones(id)).tones.length > 0,
+        id,
+      );
+    }
+
+    assert.equal(hasScriptTones("zh-en"), true);
+    assert.equal(hasScriptTones("ko-en"), false);
   });
 });

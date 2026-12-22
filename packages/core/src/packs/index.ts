@@ -222,11 +222,13 @@ export async function loadScriptLetters(id: string): Promise<ScriptLetter[]> {
   return (await packEntry(id).loadScriptLetters?.()) ?? [];
 }
 
-const NO_TONES: ScriptTones = { tones: [], drill: [] };
+/** Whether the pack's script lesson teaches tones before its letters (#1045), which the mobile app's lesson doesn't yet (#1053). Throws for an unknown id. */
+export const hasScriptTones = (id: string): boolean =>
+  packEntry(id).loadScriptTones != null;
 
 /** The tones the pack's script lesson teaches before its letters, tone 1 first, and the letters their drill plays; none for most packs. Throws for an unknown id. */
 export async function loadScriptTones(id: string): Promise<ScriptTones> {
-  return (await packEntry(id).loadScriptTones?.()) ?? NO_TONES;
+  return (await packEntry(id).loadScriptTones?.()) ?? { tones: [], drill: [] };
 }
 
 /** The pack's number spelling, or nothing for a pack whose number prompts are heard only (#878). Throws for an unknown id. */
