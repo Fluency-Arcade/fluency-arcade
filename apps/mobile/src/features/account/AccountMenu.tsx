@@ -5,6 +5,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { FeedbackRow } from "@/features/feedback/FeedbackRow";
+import { useSettings } from "@/features/settings/SettingsProvider";
 import { colors, fonts } from "@/theme/theme";
 
 import { AboutRow } from "./About";
@@ -39,6 +40,7 @@ export function AccountMenu({
   const router = useRouter();
   const navigation = useNavigation();
   const queryClient = useQueryClient();
+  const { setReminderOn } = useSettings();
   const [signOutFailed, setSignOutFailed] = useState(false);
 
   const open = (href: Href) => () => {
@@ -55,8 +57,11 @@ export function AccountMenu({
 
       if (!error) {
         // Nothing the account read stays in the app. The protected routes
-        // open sign-in and drop the hub from the back stack.
+        // open sign-in and drop the hub from the back stack. A signed-out
+        // phone gets no daily reminder, and the switch is off at the next
+        // sign-in.
         queryClient.clear();
+        setReminderOn(false);
         onClose();
       }
     } catch {

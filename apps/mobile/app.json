@@ -2,7 +2,7 @@
   "expo": {
     "name": "Fluency Arcade",
     "slug": "fluency-arcade",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "fluencyarcade",
@@ -49,6 +49,12 @@
       "expo-secure-store",
       "expo-web-browser",
       "expo-apple-authentication",
+      [
+        "expo-notifications",
+        {
+          "enableRemoteNotifications": false
+        }
+      ],
       [
         "expo-audio",
         {

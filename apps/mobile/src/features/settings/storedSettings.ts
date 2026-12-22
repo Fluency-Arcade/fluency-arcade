@@ -55,6 +55,8 @@ export interface StoredSettings {
   studyType: StudyExercise;
   /** Whether the study screen's DIRECTION is on BOTH; off, it is `studyDirection`, the last single direction. */
   studyBoth: "one" | "both";
+  /** The account page's NOTIFICATIONS: whether the daily reminder is scheduled (#521). Off until turned on, and on sign-out. */
+  reminder: "on" | "off";
 }
 
 /** The settings as the device keeps them: strings, or null for one never stored. */
@@ -84,7 +86,8 @@ const NUDGE_COUNTS = Array.from(
  * for the language again, and any other unknown
  * value is a first launch's (Normal, base → target, study mode's target →
  * base, WORDS, sound on, Easy,
- * no level check had and no nudges left, ALL, Flashcards on one direction).
+ * no level check had and no nudges left, ALL, Flashcards on one direction,
+ * no daily reminder).
  * `null` is a value never stored.
  */
 export function parseSettings(stored: StoredStrings): StoredSettings {
@@ -130,6 +133,7 @@ export function parseSettings(stored: StoredStrings): StoredSettings {
     studyType:
       STUDY_EXERCISES.find((e) => e === stored.studyType) ?? "flashcards",
     studyBoth: stored.studyBoth === "both" ? "both" : "one",
+    reminder: stored.reminder === "on" ? "on" : "off",
   };
 }
 

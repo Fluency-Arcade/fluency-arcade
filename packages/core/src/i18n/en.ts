@@ -872,6 +872,12 @@ export const en = {
       saving: "SAVING…",
       failed: "Your language wasn't saved. Try again.",
     },
+    /** The mobile app's daily reminder (#521): the account page's switch, the notification's text and its Android channel's name in Settings. */
+    reminder: {
+      title: "NOTIFICATIONS",
+      body: "Today's daily is waiting. Keep your streak going!",
+      channel: "Daily reminder",
+    },
     /** The account page, `/account`. */
     page: {
       title: "ACCOUNT",

@@ -744,6 +744,11 @@ export const fr = {
       saving: "ENREGISTREMENT…",
       failed: "Ta langue n'a pas été enregistrée. Réessaie.",
     },
+    reminder: {
+      title: "NOTIFICATIONS",
+      body: "Ton défi du jour t'attend. Garde ta série !",
+      channel: "Rappel quotidien",
+    },
     page: {
       title: "COMPTE",
       pageTitle: "Compte",
