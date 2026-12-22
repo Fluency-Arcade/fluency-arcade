@@ -51,6 +51,33 @@ function NameLine({
   );
 }
 
+/** SOLID and RIGHT side by side, then SPEED; flat blocks while loading (`figures` null). */
+function Cells({ figures }: { figures: ReturnType<typeof useRowFigures> }) {
+  const t = useTranslations();
+
+  return (
+    <>
+      <View style={styles.cells}>
+        <Cell
+          label={t("progressPage.names.solid")}
+          figures={figures?.solid ?? null}
+          style={styles.solidCell}
+        />
+        <Cell
+          label={t("progressPage.names.right")}
+          figures={figures?.right ?? null}
+          style={styles.rightCell}
+        />
+      </View>
+      <Cell
+        label={t("progressPage.speed.name")}
+        figures={figures?.speed ?? null}
+        speed
+      />
+    </>
+  );
+}
+
 /**
  * One BREAKDOWN row (board Pg53DTable, its phone layout): its name with
  * the small chart on its line, SOLID now and RIGHT over the window each
@@ -90,7 +117,13 @@ export function BreakdownRow({
         style={[styles.row, styles.head]}
       >
         <NameLine name={name} row={row} open={false} />
-        <Text style={styles.notPlayed}>{notPlayed}</Text>
+        {/* The cells' room, unseen, so the row is as tall as a played one and its skeleton (as the web's never-played card is). */}
+        <View>
+          <View style={styles.unseen}>
+            <Cells figures={null} />
+          </View>
+          <Text style={styles.notPlayed}>{notPlayed}</Text>
+        </View>
       </View>
     );
   }
@@ -98,23 +131,7 @@ export function BreakdownRow({
   const cells = (
     <>
       <NameLine name={name} row={row} open={open} />
-      <View style={styles.cells}>
-        <Cell
-          label={t("progressPage.names.solid")}
-          figures={figures?.solid ?? null}
-          style={styles.solidCell}
-        />
-        <Cell
-          label={t("progressPage.names.right")}
-          figures={figures?.right ?? null}
-          style={styles.rightCell}
-        />
-      </View>
-      <Cell
-        label={t("progressPage.speed.name")}
-        figures={figures?.speed ?? null}
-        speed
-      />
+      <Cells figures={figures} />
     </>
   );
 
@@ -169,9 +186,13 @@ const styles = StyleSheet.create({
   noChevron: { backgroundColor: "transparent" },
   chevronOpen: { backgroundColor: colors.ink },
   cells: { flexDirection: "row", columnGap: COL_GAP },
+  unseen: { gap: 8, opacity: 0 },
   solidCell: { flex: 1 },
   rightCell: { width: SPARK_W + COL_GAP + CHEVRON_W },
   notPlayed: {
+    position: "absolute",
+    top: 0,
+    left: 0,
     fontFamily: fonts.pixel,
     fontSize: 12,
     letterSpacing: 2,
