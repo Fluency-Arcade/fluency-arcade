@@ -9,7 +9,8 @@ import { useTranslations } from "use-intl";
 import { type Figures, SlowShare, WeekChange } from "./RowCells";
 
 /**
- * A played row's cells' figures, SOLID now and RIGHT over the window each
+ * A played row's cells' figures, SOLID now (a topic row's out of its
+ * words, as the web's) and RIGHT over the window each
  * with this week's change and SPEED with the share too slow, and the row
  * read out in words, a sentence per cell; null while loading or never
  * played.
@@ -24,7 +25,7 @@ export function useRowFigures(
     return null;
   }
 
-  const { series, week } = row;
+  const { series, week, words } = row;
   const right = points(series.window.right);
   const speed = seconds(series.window.speedMs);
   const slow = points(series.window.tooSlow);
@@ -42,7 +43,14 @@ export function useRowFigures(
   const said = [
     spoken,
     [
-      t("progressPage.breakdown.solidAria", { n: series.solid }),
+      words === null
+        ? t("progressPage.breakdown.solidAria", { n: series.solid })
+        : t("progressPage.breakdown.topicSolidAria", {
+            solid: series.solid,
+            words,
+            share: Math.round((100 * series.solid) / words),
+            name: spoken,
+          }),
       ...thisWeek(solidChange),
     ].join(", "),
     [
@@ -63,7 +71,13 @@ export function useRowFigures(
 
   return {
     solid: {
-      value: t("progressPage.count", { n: series.solid }),
+      value:
+        words === null
+          ? t("progressPage.count", { n: series.solid })
+          : t("progressPage.breakdown.topicSolid", {
+              solid: series.solid,
+              words,
+            }),
       side: <WeekChange n={solidChange} />,
     },
     right: {
