@@ -1038,6 +1038,7 @@ export const ja = {
     missedRowAriaOne: "単語帳：まちがえた単語1個",
     gameOverLink: "単語帳を開く",
     search: "単語を検索",
+    searchPhrases: "フレーズを検索",
     gameFilter: "ゲーム",
     difficultyFilter: "むずかしさ",
     filterButton: "絞り込み",
