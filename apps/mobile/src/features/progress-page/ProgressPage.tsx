@@ -16,7 +16,7 @@ import { goBack } from "@/lib/goBack";
 
 import { BreakdownTable } from "./BreakdownTable";
 import { progressStyles as p } from "./progressStyles";
-import { ProgressView } from "./ProgressView";
+import { ProgressHead, ProgressView } from "./ProgressView";
 
 /**
  * The window's charts: its own skeleton until they are read (a new window
@@ -34,10 +34,22 @@ function Charts({
 }) {
   const t = useTranslations();
   const { data, isError, refetch } = useQuery(progressQuery(packId, window));
-  const shared = { pack: getPackShell(packId), window, by };
+  const head = (
+    <ProgressHead
+      pack={getPackShell(packId)}
+      window={window}
+      by={by}
+      series={data?.series ?? null}
+    />
+  );
 
   if (data) {
-    return <ProgressView {...shared} progress={data} />;
+    return (
+      <>
+        {head}
+        <ProgressView window={window} progress={data} />
+      </>
+    );
   }
 
   return isError ? (
@@ -49,6 +61,7 @@ function Charts({
     </Panel>
   ) : (
     <>
+      {head}
       <Text
         accessibilityRole="text"
         accessibilityLiveRegion="polite"
@@ -62,7 +75,7 @@ function Charts({
         pointerEvents="none"
         style={styles.parts}
       >
-        <ProgressView {...shared} progress={null} />
+        <ProgressView window={window} progress={null} />
       </View>
     </>
   );

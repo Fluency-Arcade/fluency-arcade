@@ -6,13 +6,13 @@ import type {
   ProgressSeries,
   ProgressWindow,
 } from "@fluency-arcade/core/features/progress-page/progressSeries";
-import type { ReactNode } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
-import { colors, fonts } from "@/theme/theme";
+import { colors } from "@/theme/theme";
 
-import { Chip, FirstWeekTag } from "./Chip";
+import { ChipSlot } from "./Chip";
+import { type Figure, Medal, medalStyle, RING } from "./Medal";
 import { progressStyles as p } from "./progressStyles";
 import { Ring } from "./Ring";
 
@@ -34,20 +34,6 @@ function SolidName({ name }: { name: string }) {
     </View>
   );
 }
-
-/** One figure as its medal shows it: the ring's share (none: SPEED's dashed circle), the figure, the change and how it reads. */
-type Figure = {
-  name: ReactNode;
-  share: readonly (number | null)[];
-  /** The figure, null with no answers. */
-  value: number | null;
-  text: (n: number) => string;
-  ring: (n: number) => string;
-  under?: string;
-  change: number | null;
-  lowerIsBetter?: boolean;
-  changeKey?: "change" | "secondsChange" | "shareChange";
-};
 
 /** The four figures of `series` (round 73, option B, as the web's); SOLID's ring is out of the pack's `total` items. */
 function figures(t: Translator, s: ProgressSeries, total: number): Figure[] {
@@ -109,61 +95,6 @@ const NAMES = (t: Translator) => [
   )),
 ];
 
-/** The figure rings' size and stroke: the web's 112px ring, shown at a phone's 90. */
-const RING = { size: 112, thick: 0.13, style: { width: 90 } } as const;
-
-/** One figure: its ring with the figure in it, its name and its change chip (FIRST WEEK in the first week, the dash under ALL TIME). */
-function Medal({
-  f,
-  window,
-  firstWeek,
-}: {
-  f: Figure;
-  window: ProgressWindow;
-  firstWeek: boolean;
-}) {
-  const t = useTranslations();
-  const change = window === "all" ? null : f.change;
-
-  return (
-    <View style={styles.medal}>
-      <Ring
-        {...RING}
-        shares={f.share}
-        label={
-          f.value === null ? t("progressPage.rings.none") : f.ring(f.value)
-        }
-      >
-        <Text numberOfLines={1} style={styles.figure}>
-          {f.value === null ? t("progressPage.none") : f.text(f.value)}
-        </Text>
-        {f.under && (
-          <Text numberOfLines={1} style={p.under}>
-            {f.under}
-          </Text>
-        )}
-      </Ring>
-      {f.name}
-      {firstWeek ? (
-        <FirstWeekTag />
-      ) : (
-        <Chip
-          n={change}
-          lowerIsBetter={f.lowerIsBetter}
-          unit={f.text}
-          aria={
-            change === null || window === "all"
-              ? null
-              : t(`progressPage.${f.changeKey ?? "change"}.${window}`, {
-                  n: change,
-                })
-          }
-        />
-      )}
-    </View>
-  );
-}
-
 /**
  * The window's figures (round 73, option B; the web's `FiguresCard`, two
  * by two as its phone board): SOLID, RIGHT, SPEED and TOO SLOW, each a
@@ -192,12 +123,14 @@ export function FiguresCard({
           ))
         : NAMES(t).map((name, i) => (
             // Fixed while shown: the four figures in order.
-            <View key={i} style={styles.medal}>
+            <View key={i} style={medalStyle}>
               <Ring {...RING} shares={i === 2 ? [] : [null]} label={null}>
                 <View style={[p.block, styles.figureBlock]} />
               </Ring>
               {name}
-              <View style={[p.block, p.chipBlock]} />
+              <ChipSlot>
+                <View style={[p.block, p.chipBlock]} />
+              </ChipSlot>
             </View>
           ))}
     </View>
@@ -212,22 +145,8 @@ const styles = StyleSheet.create({
     rowGap: 14,
     columnGap: 8,
   },
-  medal: {
-    flexBasis: "40%",
-    flexGrow: 1,
-    alignItems: "center",
-    gap: 6,
-    minWidth: 0,
-  },
   nameLine: { flexDirection: "row", alignItems: "center", gap: 8 },
   solidMark: { flexDirection: "row", gap: 2 },
   markSquare: { width: 6, height: 6, backgroundColor: colors.ink },
-  figure: {
-    fontFamily: fonts.pixelBold,
-    fontSize: 23,
-    lineHeight: 23,
-    letterSpacing: 1,
-    color: colors.ink,
-  },
   figureBlock: { width: 36, height: 18 },
 });

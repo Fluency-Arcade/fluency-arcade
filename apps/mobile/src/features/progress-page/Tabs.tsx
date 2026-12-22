@@ -78,9 +78,10 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     minHeight: 40,
   },
+  // The web's phone step (13px, 6 each side), so 4 SEMAINES fits a third of a 320dp phone; a longer name wraps between its words.
   optionOnGrid: {
     flex: 1,
-    paddingHorizontal: 8,
+    paddingHorizontal: 6,
     backgroundColor: colors.screen,
   },
   // Half the line; a lone last one takes it all.
@@ -93,7 +94,8 @@ const styles = StyleSheet.create({
   optionOn: { backgroundColor: colors.player },
   label: {
     fontFamily: fonts.pixel,
-    fontSize: 14,
+    fontSize: 13,
+    textAlign: "center",
     letterSpacing: 1,
     color: colors.board,
   },

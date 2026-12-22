@@ -1,13 +1,16 @@
 import { DIFFICULTIES } from "@fluency-arcade/core/config/game";
 import type { TierCoverage } from "@fluency-arcade/core/features/progress-page/packCoverage";
 import { tierName } from "@fluency-arcade/core/features/wordbook/filterNames";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { colors, fonts } from "@/theme/theme";
 
 import { progressStyles as p } from "./progressStyles";
 import { Ring } from "./Ring";
+
+/** Under this window width a tier's name takes a smaller step, so the longest (DIFFICILE) fits a third of the card. */
+const NARROW = 375;
 
 const share = (n: number, size: number) =>
   size > 0 ? Math.round((100 * n) / size) : 0;
@@ -22,6 +25,7 @@ function Tier({
   tier: TierCoverage | null;
 }) {
   const t = useTranslations();
+  const narrow = useWindowDimensions().width < NARROW;
 
   return (
     <View style={styles.tier}>
@@ -66,7 +70,7 @@ function Tier({
           <View style={[p.block, styles.figureBlock]} />
         )}
       </Ring>
-      <Text numberOfLines={1} style={p.name}>
+      <Text numberOfLines={1} style={[p.name, narrow && styles.nameNarrow]}>
         {name}
       </Text>
       {tier ? (
@@ -182,4 +186,5 @@ const styles = StyleSheet.create({
     color: colors.muted,
   },
   sizeBlock: { width: 30, height: SIZE_LINE },
+  nameNarrow: { fontSize: 12, letterSpacing: 1 },
 });

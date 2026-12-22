@@ -1,5 +1,6 @@
 import { changeChip } from "@fluency-arcade/core/features/progress-page/changeChip";
-import { Text, View } from "react-native";
+import type { ReactNode } from "react";
+import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { progressStyles as p } from "./progressStyles";
@@ -49,15 +50,41 @@ export function Chip({
   );
 }
 
-/** FIRST WEEK, in a chip's place. */
+/** FIRST WEEK, in a chip's place: two lines where one doesn't fit the medal (PREMIÈRE SEMAINE on a phone). */
 export function FirstWeekTag() {
   const t = useTranslations();
 
   return (
     <View style={[p.chip, p.tag]}>
-      <Text numberOfLines={1} style={[p.chipText, p.tagText]}>
+      <Text numberOfLines={2} style={[p.chipText, p.tagText]}>
         {t("progressPage.firstWeek")}
       </Text>
     </View>
   );
 }
+
+/**
+ * A medal's chip, its loading block or FIRST WEEK, over FIRST WEEK's room
+ * held unseen, so every medal's chip line is as tall in every state and
+ * the page doesn't move when a first week's figures arrive.
+ */
+export function ChipSlot({ children }: { children: ReactNode }) {
+  return (
+    <View style={styles.slot}>
+      <View
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+        style={styles.unseen}
+      >
+        <FirstWeekTag />
+      </View>
+      <View style={[StyleSheet.absoluteFill, styles.over]}>{children}</View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  slot: { alignSelf: "stretch", alignItems: "center" },
+  unseen: { maxWidth: "100%", opacity: 0 },
+  over: { alignItems: "center", justifyContent: "center" },
+});

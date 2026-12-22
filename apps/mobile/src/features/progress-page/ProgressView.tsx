@@ -48,23 +48,53 @@ function Since({ series }: { series: ProgressSeries | null }) {
 }
 
 /**
- * The Progress page's figures for one pack (round 73, option B's phone
- * board; the web's `ProgressView`; BREAKDOWN under them is
- * `BreakdownTable`): the pack beside the ? button over the window switch,
- * then the figure rings, the lanes and PACK COVERAGE. While `progress`
- * loads (null) every name is in place, the rings are tracks and the
- * numbers and lanes flat blocks, so nothing moves when they arrive.
+ * The Progress page's head (round 73, option B's phone board): the pack
+ * and how long the account has played it beside the ? button, over the
+ * window switch. It stays live while the figures load (`series` null, the
+ * since line a flat block), so ? and the switch can be tapped.
  */
-export function ProgressView({
+export function ProgressHead({
   pack,
   window,
   by,
-  progress,
+  series,
 }: {
   pack: PackShell;
   window: ProgressWindow;
   /** The breakdown's switch, which the ? dialog explains. */
   by: Breakdown;
+  /** Null while loading. */
+  series: ProgressSeries | null;
+}) {
+  return (
+    <View style={styles.head}>
+      <View style={styles.packLine}>
+        <View style={styles.pack}>
+          <Text numberOfLines={1} style={styles.lang}>
+            {pack.meta.target.name.toUpperCase()}
+          </Text>
+          <Since series={series} />
+        </View>
+        <HelpButton by={by} pack={pack} />
+      </View>
+      <WindowSwitch window={window} />
+    </View>
+  );
+}
+
+/**
+ * The Progress page's figures for one pack (round 73, option B's phone
+ * board; the web's `ProgressView`; the head over them is `ProgressHead`,
+ * BREAKDOWN under them `BreakdownTable`): the figure rings, the lanes and
+ * PACK COVERAGE. While `progress` loads (null) every name is in place,
+ * the rings are tracks and the numbers and lanes flat blocks, so nothing
+ * moves when they arrive.
+ */
+export function ProgressView({
+  window,
+  progress,
+}: {
+  window: ProgressWindow;
   /** Null while loading. */
   progress: Progress | null;
 }) {
@@ -73,18 +103,6 @@ export function ProgressView({
 
   return (
     <>
-      <View style={styles.head}>
-        <View style={styles.packLine}>
-          <View style={styles.pack}>
-            <Text numberOfLines={1} style={styles.lang}>
-              {pack.meta.target.name.toUpperCase()}
-            </Text>
-            <Since series={series} />
-          </View>
-          <HelpButton by={by} pack={pack} />
-        </View>
-        <WindowSwitch window={window} />
-      </View>
       <FiguresCard
         window={window}
         series={series}

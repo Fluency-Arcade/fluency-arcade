@@ -58,8 +58,22 @@ export const progressStyles = StyleSheet.create({
   badText: { color: colors.wrongInk },
   flat: { backgroundColor: colors.track },
   flatText: { color: colors.muted },
-  tag: { paddingHorizontal: 8, backgroundColor: colors.accent },
-  tagText: { fontSize: 12, letterSpacing: 2, color: colors.ink },
+  // As tall as its lines: one, or two in a medal too narrow for one.
+  tag: {
+    height: "auto",
+    minHeight: 22,
+    maxWidth: "100%",
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    backgroundColor: colors.accent,
+  },
+  tagText: {
+    fontSize: 12,
+    lineHeight: 14,
+    letterSpacing: 2,
+    textAlign: "center",
+    color: colors.ink,
+  },
   chipBlock: { width: 64, height: 22 },
   dates: {
     flexDirection: "row",
