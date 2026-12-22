@@ -393,6 +393,7 @@ export const pl = {
     logoAria: "{game}: wybierz inny język",
     back: "WSTECZ",
     backAria: "Wstecz",
+    backToReadyAria: "Wróć do ekranu startowego gry",
     areasLabel: "Działy",
     arcade: "ARCADE",
     arcadeTitle: "Arcade",
