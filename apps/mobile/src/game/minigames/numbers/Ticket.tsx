@@ -6,12 +6,14 @@ import { Animated, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { PixelArt } from "@/components/ui/PixelArt";
+import type { ControlsProps } from "@/game/controlsProps";
 import { stepRange } from "@/lib/pixelSteps";
 import { useAnnounce } from "@/lib/useAnnounce";
 import { useReduceMotion } from "@/lib/useReduceMotion";
 import { useSpriteClock } from "@/lib/useSpriteClock";
 import { BORDER, colors, fonts } from "@/theme/theme";
 
+import { ChoiceControls } from "../shared/ChoiceControls";
 import { AnswerBoxes, Cells } from "./AnswerBoxes";
 import { TicketFrame } from "./TicketFrame";
 
@@ -43,7 +45,8 @@ export function BlankTicket() {
 /**
  * The round's ticket (round 63, `Tk63Tickets`): the stub shows the kind and
  * the ticket's number, the line the question (not while `folded`, the
- * keyboard up on a short phone, #1173), then the answer boxes. A right
+ * keyboard up on a short phone, #1173), then the answer boxes, or with
+ * PICK four answers (#1038). A right
  * answer prints it PAID and lifts it to the traveller; a miss makes it VOID,
  * with what it was under it, after TOO SLOW on a time-out (round 68). The
  * screen reader hears "Right" or "Wrong, it was 03:45".
@@ -84,7 +87,7 @@ export function Ticket({
           no={t("numbers.ticketNo", { n: ticketNo(roundNo) })}
           ask={folded ? undefined : t(`numbers.asks.${kind}`)}
         >
-          <AnswerBoxes
+          <TicketAnswer
             round={round}
             roundNo={roundNo}
             phase={phase}
@@ -130,6 +133,26 @@ export function Ticket({
   );
 }
 
+/** The ticket's answer row: the boxes the digits are typed in, or with PICK (#1038) four answers of the round's kind, two by two, picked by a tap. */
+function TicketAnswer({
+  roundNo,
+  ...controls
+}: ControlsProps & { roundNo: number }) {
+  const t = useTranslations();
+
+  return controls.round.options ? (
+    <View
+      role="group"
+      aria-label={t(`numbers.answerLabel.${numberKindOf(controls.round)}`)}
+      style={styles.picks}
+    >
+      <ChoiceControls {...controls} compact />
+    </View>
+  ) : (
+    <AnswerBoxes {...controls} roundNo={roundNo} />
+  );
+}
+
 /**
  * Lifts its ticket to the traveller once `on`, in steps; at once with
  * Reduce Motion. Always the same wrapper, so the answer field inside keeps
@@ -165,6 +188,7 @@ function Lift({ on, children }: { on: boolean; children: ReactNode }) {
 
 const styles = StyleSheet.create({
   spot: { alignSelf: "stretch" },
+  picks: { alignSelf: "stretch" },
   stamp: {
     position: "absolute",
     top: -18,

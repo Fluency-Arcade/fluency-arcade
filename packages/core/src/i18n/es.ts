@@ -300,7 +300,6 @@ export const es = {
     result: "PUNTOS {score} · ATENDIDOS {served}",
     noTicket: "SIN BILLETE · {n}",
     served: "ATENDIDOS · {n}",
-    appTypeStep: "Escribe sus cifras en el billete",
     appDone: "LISTO",
     appRule:
       "Las horas admiten los dos relojes: las 3:45 de la tarde son 03:45 o 15:45. Las fechas admiten los dos órdenes: el 4 de diciembre es 04/12 o 12/04. Una suma, un precio o una cantidad es un número entero. Pulsa REPETIR para volver a oírlo y MÁS LENTO para oírlo más despacio.",

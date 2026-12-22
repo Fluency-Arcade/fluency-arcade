@@ -18,15 +18,20 @@ const sayerFor = (pack: LanguagePack) =>
 /**
  * Ticket office's rules, all from core, with the device's own words for
  * times, dates and prices: a fresh number prompt each round, typed in
- * digits (the app has no ANSWER BY yet), at the game's difficulty.
+ * digits or, with ANSWER BY on PICK (#1038), picked from four, at the
+ * game's difficulty.
  */
 export const numbersRules: RoundRules = {
   id: "numbers",
-  sampleRound: (pack, { difficulty }) =>
-    sampleNumberRound(pack, sayerFor(pack), { difficulty, pick: false }),
-  startDraw: (pack, { difficulty }) =>
+  sampleRound: (pack, { difficulty, answerBy }) =>
+    sampleNumberRound(pack, sayerFor(pack), {
+      difficulty,
+      pick: answerBy === "pick",
+    }),
+  startDraw: (pack, { difficulty, answerBy }) =>
     startNumberDraw(pack, sayerFor(pack), {
       year: new Date().getFullYear(),
       difficulty,
+      pick: answerBy === "pick",
     }),
 };

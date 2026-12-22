@@ -6,7 +6,7 @@ import { Pressable, StyleSheet, View } from "react-native";
 
 import { LangText } from "@/components/LangText";
 import type { ControlsProps } from "@/game/controlsProps";
-import { BORDER, colors, pixelShadow } from "@/theme/theme";
+import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
 /** Marks after the round: the pick right or wrong, and the answer shown. */
 const MARK_COLOR: Record<ChoiceMark, string> = {
@@ -18,7 +18,8 @@ const MARK_COLOR: Record<ChoiceMark, string> = {
 /**
  * The picking layout the choice minigames share: the round's options side by
  * side (two by two when there are four), or one per row in a `column` (the
- * daily quiz's), picked by a tap.
+ * daily quiz's), picked by a tap. `compact` is a ticket's (Ticket office's
+ * PICK, #1038): shorter, in the pixel font, as the web's ticket picks.
  */
 export function ChoiceControls({
   round,
@@ -26,7 +27,8 @@ export function ChoiceControls({
   outcome,
   onSubmit,
   column = false,
-}: ControlsProps & { column?: boolean }) {
+  compact = false,
+}: ControlsProps & { column?: boolean; compact?: boolean }) {
   const live = phase === "playing";
   // Before the first round the choices stay blank so they don't give the sample away.
   const waiting = phase === "idle" || phase === "countdown";
@@ -50,6 +52,7 @@ export function ChoiceControls({
               styles.choice,
               options.length === 4 && styles.oneOfFour,
               column && styles.oneRow,
+              compact && styles.compact,
               mark && { backgroundColor: MARK_COLOR[mark] },
               pressed && styles.pressed,
             ]}
@@ -58,7 +61,7 @@ export function ChoiceControls({
               t={{ text: waiting ? " " : option, lang: code, dir, reading }}
               numberOfLines={reading == null ? 1 : 2}
               adjustsFontSizeToFit
-              style={styles.text}
+              style={[styles.text, compact && styles.compactText]}
             />
           </Pressable>
         );
@@ -85,6 +88,8 @@ const styles = StyleSheet.create({
   // Two to a row: wider than a third of it, so the third option wraps.
   oneOfFour: { flexBasis: "40%" },
   oneRow: { flexBasis: "100%", minHeight: 48 },
+  compact: { minHeight: 48 },
+  compactText: { fontFamily: fonts.pixelBold, fontSize: 22 },
   pressed: { transform: [{ translateX: 2 }, { translateY: 2 }] },
   text: { fontSize: 24, color: colors.ink, textAlign: "center" },
 });

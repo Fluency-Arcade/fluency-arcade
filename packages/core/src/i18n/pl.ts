@@ -302,7 +302,6 @@ export const pl = {
     result: "WYNIK {score} · OBSŁUŻONO {served}",
     noTicket: "BEZ BILETU · {n}",
     served: "OBSŁUŻONO · {n}",
-    appTypeStep: "Wpisz cyfry na bilecie",
     appDone: "GOTOWE",
     appRule:
       "Godziny można podać w obu systemach: 3:45 po południu to 03:45 albo 15:45. Daty można podać w obu kolejnościach: 4 grudnia to 04/12 albo 12/04. Suma, cena i liczba to jedna liczba całkowita. Naciśnij JESZCZE RAZ, żeby posłuchać ponownie, albo WOLNIEJ, żeby usłyszeć wolniej.",
