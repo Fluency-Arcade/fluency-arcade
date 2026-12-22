@@ -28,7 +28,15 @@ const round = (id: string, answer = `${id}!`): Round => ({
 });
 
 const play = (...actions: WordbiesAction[]) =>
-  actions.reduce(wordbiesReducer, initialWordbies());
+  actions.reduce(
+    wordbiesReducer,
+    // In the countdown, where GO can start the run.
+    wordbiesReducer(initialWordbies(), {
+      type: "countdown",
+      difficulty: "normal",
+      answerBy: "type",
+    }),
+  );
 
 describe("nextVisibleAt", () => {
   it("has nothing due before the run plays", () => {

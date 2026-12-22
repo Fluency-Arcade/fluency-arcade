@@ -38,8 +38,11 @@ const round = (id: string): Round => ({
 const play = (...actions: WordbiesAction[]): WordbiesState =>
   actions.reduce(wordbiesReducer, initialWordbies());
 
-/** A run that started at 0 ms. */
-const started: WordbiesAction[] = [{ type: "start", at: 0 }];
+/** A run that started at 0 ms, through the countdown. */
+const started: WordbiesAction[] = [
+  { type: "countdown", difficulty: "normal", answerBy: "type" },
+  { type: "start", at: 0 },
+];
 
 describe("waveOf", () => {
   it("starts with 5 Wordbies walking 14 s, 2.8 s apart, on NORMAL with TYPE", () => {
@@ -102,7 +105,7 @@ describe("a run's difficulty and ANSWER BY", () => {
   it("set how fast its Wordbies walk and how far apart they set off", () => {
     const s = play(
       { type: "countdown", difficulty: "easy", answerBy: "pick" },
-      ...started,
+      { type: "start", at: 0 },
       { type: "spawn", round: round("night"), at: 0 },
       // Not yet due: wave 1's gap is 2.835 s on EASY with PICK.
       { type: "spawn", round: round("rain"), at: 2_834 },
@@ -303,7 +306,7 @@ describe("answering", () => {
 describe("answering by PICK (#977)", () => {
   const picking: WordbiesAction[] = [
     { type: "countdown", difficulty: "normal", answerBy: "pick" },
-    ...started,
+    { type: "start", at: 0 },
     { type: "spawn", round: round("night"), at: 0 },
     { type: "spawn", round: round("moon"), at: 2_100 },
   ];
@@ -849,5 +852,15 @@ describe("ready, BACK from a run to its ready screen (#1175)", () => {
     const idle = initialWordbies();
 
     assert.equal(wordbiesReducer(idle, { type: "ready" }), idle);
+  });
+
+  it("ignores the countdown's late beat and GO once BACK has left it", () => {
+    const ready = play(
+      { type: "countdown", difficulty: "normal", answerBy: "type" },
+      { type: "ready" },
+    );
+
+    assert.equal(wordbiesReducer(ready, { type: "tick" }), ready);
+    assert.equal(wordbiesReducer(ready, { type: "start", at: 1 }), ready);
   });
 });

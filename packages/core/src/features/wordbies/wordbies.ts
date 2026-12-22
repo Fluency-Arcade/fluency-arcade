@@ -298,6 +298,13 @@ function clock(state: WordbiesState, at: number): WordbiesState {
   );
 }
 
+/** GO: the run's clock and its first spawn start at `at`. */
+const runClockFrom = (at: number) => ({
+  startedAt: at,
+  clockAt: at,
+  nextSpawnAt: at,
+});
+
 export function wordbiesReducer(
   state: WordbiesState,
   action: WordbiesAction,
@@ -320,16 +327,16 @@ export function wordbiesReducer(
             difficulty: state.difficulty,
             answerBy: state.answerBy,
           };
+    // A beat or GO that lands after BACK left the countdown does nothing.
     case "tick":
-      return { ...state, count: state.count - 1 };
     case "start":
-      return {
-        ...state,
-        phase: "playing",
-        startedAt: action.at,
-        clockAt: action.at,
-        nextSpawnAt: action.at,
-      };
+      if (state.phase !== "countdown") {
+        return state;
+      }
+
+      return action.type === "tick"
+        ? { ...state, count: state.count - 1 }
+        : { ...state, phase: "playing", ...runClockFrom(action.at) };
 
     case "spawn": {
       // A beat can read the run from before the last spawn rendered: only one that is due sets off.

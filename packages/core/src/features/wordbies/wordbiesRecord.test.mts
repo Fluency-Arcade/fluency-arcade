@@ -33,7 +33,15 @@ const round = (id: string): Round => ({
 });
 
 const play = (...actions: WordbiesAction[]): WordbiesState =>
-  actions.reduce(wordbiesReducer, initialWordbies());
+  actions.reduce(
+    wordbiesReducer,
+    // In the countdown, where GO can start the run.
+    wordbiesReducer(initialWordbies(), {
+      type: "countdown",
+      difficulty: "normal",
+      answerBy: "type",
+    }),
+  );
 
 /** Started at 1 000 ms: a knockout of "moon" and "night" reaching Stik. */
 const run = play(
