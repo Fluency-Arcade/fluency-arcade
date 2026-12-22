@@ -689,6 +689,11 @@ export const pl = {
       saving: "ZAPISYWANIE…",
       failed: "Nie zapisano języka. Spróbuj ponownie.",
     },
+    reminder: {
+      title: "POWIADOMIENIA",
+      body: "Dzisiejsze wyzwanie czeka. Nie przerywaj serii!",
+      channel: "Codzienne przypomnienie",
+    },
     page: {
       title: "KONTO",
       pageTitle: "Konto",

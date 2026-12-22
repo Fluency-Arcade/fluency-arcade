@@ -55,8 +55,9 @@ export function AccountMenu({
 
       if (!error) {
         // Nothing the account read stays in the app. The protected routes
-        // open sign-in and drop the hub from the back stack.
-        queryClient.clear();
+        // open sign-in and drop the hub from the back stack. Not `clear()`,
+        // which would also drop a daily reminder change still waiting to run.
+        queryClient.removeQueries();
         onClose();
       }
     } catch {

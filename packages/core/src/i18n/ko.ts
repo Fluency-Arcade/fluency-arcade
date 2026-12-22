@@ -701,6 +701,11 @@ export const ko = {
       saving: "저장 중…",
       failed: "언어를 저장하지 못했어요. 다시 해 보세요.",
     },
+    reminder: {
+      title: "알림",
+      body: "오늘의 데일리 챌린지가 기다리고 있어요. 연속 기록을 이어 가세요!",
+      channel: "데일리 알림",
+    },
     page: {
       title: "계정",
       pageTitle: "계정",

@@ -689,6 +689,11 @@ export const es = {
       saving: "GUARDANDO…",
       failed: "No se guardó tu idioma. Inténtalo de nuevo.",
     },
+    reminder: {
+      title: "NOTIFICACIONES",
+      body: "Tu reto diario te espera. ¡Mantén tu racha!",
+      channel: "Recordatorio diario",
+    },
     page: {
       title: "CUENTA",
       pageTitle: "Cuenta",

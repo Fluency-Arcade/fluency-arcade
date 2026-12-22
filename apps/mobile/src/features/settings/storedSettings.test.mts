@@ -34,6 +34,7 @@ const NONE = {
   answerBy: { numbers: null },
   studyType: null,
   studyBoth: null,
+  reminder: null,
 };
 
 describe("parseSettings", () => {
@@ -55,6 +56,7 @@ describe("parseSettings", () => {
       answerBy: { numbers: "type" },
       studyType: "flashcards",
       studyBoth: "one",
+      reminder: "off",
     });
   });
 
@@ -75,6 +77,7 @@ describe("parseSettings", () => {
       answerBy: { numbers: "pick" },
       studyType: "gap-guard",
       studyBoth: "both",
+      reminder: "on",
     };
 
     assert.deepEqual(
@@ -116,6 +119,10 @@ describe("parseSettings", () => {
     assert.equal(studyDirection, "toBase");
     assert.equal(raceText, "words");
     assert.equal(listeningText, "words");
+  });
+
+  it("keeps the daily reminder off unless it was turned on", () => {
+    assert.equal(parseSettings({ ...NONE, reminder: "yes" }).reminder, "off");
   });
 
   it("asks for the language again when the remembered one is unknown", () => {

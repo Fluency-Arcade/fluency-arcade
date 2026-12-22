@@ -5,6 +5,7 @@ import { useTranslations } from "use-intl";
 import { AreaHeader } from "@/components/AreaHeader";
 import { Screen } from "@/components/Screen";
 import { PixelButton } from "@/components/ui/PixelButton";
+import { NotificationsRow } from "@/features/reminder/NotificationsRow";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
 import { accountStyles } from "./accountStyles";
@@ -15,8 +16,9 @@ import { UsernameDialog } from "./UsernameDialog";
 
 /**
  * The account page (the web's `AccountSettings`, round 47, option A at
- * phone width): one board with the USERNAME and its CHANGE, then the
- * SIGN-IN METHODS, and DELETE ACCOUNT under it. Only a signed-in player
+ * phone width): one board with the USERNAME and its CHANGE, the
+ * SIGN-IN METHODS and NOTIFICATIONS (round 50, A3), and DELETE ACCOUNT
+ * under it. Only a signed-in player
  * reaches it (the protected routes); the session is gone only in the moment
  * deleting the account takes.
  */
@@ -65,6 +67,8 @@ export function AccountPage() {
           </View>
           <View style={styles.rule} />
           <SignInMethods email={data.user.email} />
+          <View style={styles.rule} />
+          <NotificationsRow />
         </View>
         <Text
           accessibilityRole="button"

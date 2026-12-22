@@ -38,6 +38,8 @@ const KEYS = {
   levelNudges: SETTING_KEYS.levelNudges,
   studyType: SETTING_KEYS.studyType,
   studyBoth: SETTING_KEYS.studyBoth,
+  // The app's own: the web has no reminder.
+  reminder: "word-duel:reminder",
 } as const satisfies Record<
   Exclude<keyof StoredSettings, GameSettings>,
   string
@@ -75,6 +77,7 @@ const NAMES = [
   "levelNudges",
   "studyType",
   "studyBoth",
+  "reminder",
 ] as const satisfies readonly Key[];
 
 /** Nothing stored: a first launch. */
@@ -91,6 +94,7 @@ const NOTHING: StoredStrings = {
   levelNudges: null,
   studyType: null,
   studyBoth: null,
+  reminder: null,
   ownDifficulty: {
     wordbies: null,
     "typing-race": null,
