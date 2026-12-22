@@ -79,10 +79,15 @@ function Table({
         />
       </View>
       <Text style={styles.caption}>
-        {t("progressPage.breakdown.caption", {
-          window: t(`progressPage.breakdown.windowText.${window}`),
-          per: t(`progressPage.per.${window}`),
-        })}
+        {t(
+          by === "grammar"
+            ? "progressPage.breakdown.grammarCaption"
+            : "progressPage.breakdown.caption",
+          {
+            window: t(`progressPage.breakdown.windowText.${window}`),
+            per: t(`progressPage.per.${window}`),
+          },
+        )}
       </Text>
       {rows ? (
         <Rows key={by} {...shared} rows={rows} />

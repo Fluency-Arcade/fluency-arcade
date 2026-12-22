@@ -1277,6 +1277,8 @@ export const ko = {
       /** {window}는 `windowText`의 것, {per}는 `per`의 것이에요. */
       caption:
         "지금 탄탄한 항목과 이번 주 변화, {window} 동안의 정답(과 이번 주 변화)과 속도예요. 작은 차트는 탄탄한 항목, {per}.",
+      grammarCaption:
+        "문법마다 지금 라벨과, 다르면 일주일 전 라벨, {window} 동안의 정답(과 이번 주 변화)과 속도예요. 작은 차트는 정답 비율, {per}.",
       windowText: {
         "4w": "최근 4주",
         "3m": "최근 3개월",
