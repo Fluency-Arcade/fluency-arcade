@@ -51,7 +51,7 @@ export function Wordbook({ packId }: { packId: string }) {
   const t = useTranslations();
   const router = useRouter();
   const [place, setPlace] = useState(START);
-  const { scroll, content, groupRef, jump } = useGroupJump();
+  const { scroll, content, ...jump } = useGroupJump();
 
   return (
     <Screen>
@@ -73,7 +73,7 @@ export function Wordbook({ packId }: { packId: string }) {
             <Book
               packId={packId}
               place={place}
-              jump={{ groupRef, jump }}
+              jump={jump}
               onFilters={(filters) =>
                 setPlace({
                   shown: FIRST_SHOWN,

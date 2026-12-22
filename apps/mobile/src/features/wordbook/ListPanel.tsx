@@ -55,6 +55,7 @@ export function ListPanel({
         kind={kind}
         phrasesOff={filters.topic !== NO_FILTERS.topic}
         onKind={onKind}
+        viewRef={jump.listRef}
       />
       <WordbookTools
         filters={filters}

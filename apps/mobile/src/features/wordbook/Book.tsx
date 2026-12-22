@@ -37,7 +37,8 @@ import { WordbookSkeleton } from "./WordbookSkeleton";
  * chosen kind's items grouped by label (`kindBook`), each group showing as
  * many rows as `place` asks, narrowed by the search and filters by the web's
  * rules (`shownGroups`). The boards cover both kinds: a PROGRESS count whose
- * label the chosen kind lacks switches to the other kind. With no words
+ * label the chosen kind lacks switches to the other kind and scrolls to
+ * the switch. With no words
  * yet, or none of the chosen kind, the empty list; a failed read offers TRY
  * AGAIN.
  */
@@ -95,6 +96,7 @@ export function Book({
       jump.jump(label);
     } else if (target === "other") {
       onKind(kind === "words" ? "phrases" : "words");
+      jump.toList();
     }
   };
 

@@ -7,6 +7,8 @@ import { useTranslations } from "use-intl";
 
 import { ToggleRow } from "@/components/ui/ToggleRow";
 
+import type { GroupJump } from "./useGroupJump";
+
 /**
  * WORDS / PHRASES at the top of the panel (#1048), as the web's switch:
  * the chosen kind gold. PHRASES is greyed while a topic is set (`phrasesOff`),
@@ -17,10 +19,13 @@ export function KindSwitch({
   kind = BOOK_KINDS[0],
   phrasesOff = false,
   onKind,
+  viewRef,
 }: {
   kind?: BookKind;
   phrasesOff?: boolean;
   onKind?: (kind: BookKind) => void;
+  /** Where a PROGRESS count that switches the kind scrolls to. */
+  viewRef?: GroupJump["listRef"];
 }) {
   const t = useTranslations();
 
