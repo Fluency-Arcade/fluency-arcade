@@ -16,7 +16,9 @@ const CHEVRON_ROWS = ["100", "010", "001", "010", "100"] as const;
  * `edge`, with a shadow in `shadow` (the edge's colour unless it says
  * otherwise). `dim` greys the name (today's daily is done). Without
  * `onPress` the card opens nothing; `still` is a frame still loading, kept
- * from screen readers.
+ * from screen readers. The icon sits at the left of a slot as wide as the
+ * widest hub icon, so every card's name starts at the same x (the web's
+ * `.cardIcon`, #1117).
  */
 export function HubCard({
   icon,
@@ -48,7 +50,7 @@ export function HubCard({
   const label = badge ? `${name}. ${badge}` : name;
   const parts = (
     <>
-      {icon}
+      <View style={styles.icon}>{icon}</View>
       <Text style={[styles.name, { color: ink }]}>{name}</Text>
       <PixelArt rows={CHEVRON_ROWS} px={4} color={ink} />
       {badge && (
@@ -101,6 +103,8 @@ const styles = StyleSheet.create({
     backgroundColor: colors.tile,
     borderWidth: BORDER,
   },
+  // 7 art columns at 6 px: the story, flame and book icons.
+  icon: { width: 42, alignItems: "flex-start", justifyContent: "center" },
   light: { backgroundColor: colors.board },
   // Pressed in: the card moves onto its shadow.
   pressed: { transform: [{ translateX: 2 }, { translateY: 2 }] },
