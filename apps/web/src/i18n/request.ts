@@ -15,6 +15,7 @@ const MESSAGES: Record<InterfaceLang, () => Promise<InterfaceText>> = {
   en: async () => (await import("@fluency-arcade/core/i18n/en")).en,
   es: async () => (await import("@fluency-arcade/core/i18n/es")).es,
   fr: async () => (await import("@fluency-arcade/core/i18n/fr")).fr,
+  pl: async () => (await import("@fluency-arcade/core/i18n/pl")).pl,
   ko: async () => (await import("@fluency-arcade/core/i18n/ko")).ko,
 };
 

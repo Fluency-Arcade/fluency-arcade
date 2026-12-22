@@ -154,5 +154,9 @@ describe("coursesFor", () => {
       coursesFor("fr").map((p) => p.id),
       ["en-fr"],
     );
+    assert.deepEqual(
+      coursesFor("pl").map((p) => p.id),
+      ["en-pl"],
+    );
   });
 });

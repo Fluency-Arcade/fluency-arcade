@@ -1,0 +1,6 @@
+{
+  "normalization": "NFC",
+  "caseInsensitive": true,
+  "ignoreDiacritics": true,
+  "foldLetters": { "pl": { "ł": "l" } }
+}

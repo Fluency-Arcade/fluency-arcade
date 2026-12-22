@@ -1,0 +1,522 @@
+[
+  {
+    "itemId": "water.물",
+    "note": "Jako czasownik to water znaczy też „podlewać” (rośliny)."
+  },
+  {
+    "itemId": "time.시간-때",
+    "note": "Godzina na zegarze albo czas ogólnie. „Godzina” (60 min) to hour."
+  },
+  {
+    "itemId": "back.등-신체",
+    "note": "Tu to „plecy”. Jako przysłówek back znaczy „z powrotem”."
+  },
+  {
+    "itemId": "way.방법",
+    "note": "Tu to „sposób, metoda”. Way znaczy też „droga” lub „kierunek”."
+  },
+  {
+    "itemId": "work.일",
+    "note": "Jako rzeczownik work to „praca”. Czasownik to work to „pracować”."
+  },
+  {
+    "itemId": "to-work.일하다",
+    "note": "O człowieku: „pracować”. O maszynie „działać” też mówi się to work."
+  },
+  {
+    "itemId": "to-work.작동하다",
+    "note": "O maszynie: „działać”. O człowieku „pracować” też mówi się to work."
+  },
+  {
+    "itemId": "room.방",
+    "note": "„Pokój”. Room znaczy też „miejsce”: no room = „nie ma miejsca”."
+  },
+  {
+    "itemId": "watch.손목시계",
+    "note": "„Zegarek” na rękę. „Zegar” ścienny to clock."
+  },
+  {
+    "itemId": "clock.시계",
+    "note": "„Zegar” ścienny lub stojący. „Zegarek” na rękę to watch."
+  },
+  {
+    "itemId": "to-watch.지켜보다",
+    "note": "Patrzeć na coś w ruchu: to watch TV. Watch to też „zegarek”."
+  },
+  {
+    "itemId": "to-see.보다",
+    "note": "To see to „widzieć” bez wysiłku; patrzeć uważnie to to watch."
+  },
+  {
+    "itemId": "to-look.바라보다",
+    "note": "„Patrzeć na” to to look at (z at!). Patrzeć na coś w ruchu: to watch."
+  },
+  {
+    "itemId": "to-look-for.찾아보다",
+    "note": "To look for to „szukać”; to find to „znaleźć”."
+  },
+  {
+    "itemId": "to-find.찾다",
+    "note": "To find to „znaleźć”. Dopóki szukasz, mówisz to look for."
+  },
+  {
+    "itemId": "to-say.말하다",
+    "note": "To say akcentuje słowa: say something. Do osoby: to tell."
+  },
+  {
+    "itemId": "to-tell.알려주다",
+    "note": "Osoba idzie zaraz po tell: tell me. Gdy podajesz tylko słowa, użyj to say."
+  },
+  {
+    "itemId": "to-talk.이야기하다",
+    "note": "To talk to „rozmawiać”; o języku mówimy to speak."
+  },
+  {
+    "itemId": "to-speak.말하다",
+    "note": "O języku: speak English. O rozmowie: to talk."
+  },
+  {
+    "itemId": "to-hear.듣다",
+    "note": "To hear to „słyszeć” bez woli; słuchać uważnie to to listen to."
+  },
+  {
+    "itemId": "to-listen.귀-기울이다",
+    "note": "Prawie zawsze to listen to ... (z to!). Słyszeć mimowolnie: to hear."
+  },
+  {
+    "itemId": "second.초",
+    "note": "„Sekunda” czasu. Second znaczy też „drugi” w kolejności."
+  },
+  {
+    "itemId": "minute.분",
+    "note": "„Minuta” czasu. Jako przymiotnik minute (mai-NJUT) znaczy „maleńki”."
+  },
+  {
+    "itemId": "party.파티",
+    "note": "„Impreza”. Party znaczy też „partia” polityczna lub „grupa”."
+  },
+  {
+    "itemId": "story.이야기",
+    "note": "„Opowieść, historia”. Przeszłość to history. W USA story to też „piętro”."
+  },
+  {
+    "itemId": "to-call.전화하다",
+    "note": "„Dzwonić” telefonem. To call znaczy też „nazywać” kogoś jakimś imieniem."
+  },
+  {
+    "itemId": "to-leave.떠나다",
+    "note": "„Wyjść, wyjechać”. Zostawić rzecz gdzieś to też to leave."
+  },
+  {
+    "itemId": "to-miss.그리워하다",
+    "note": "Tęsknić za kimś: I miss you = „tęsknię za tobą”. Przegapić autobus: to miss."
+  },
+  {
+    "itemId": "to-miss.놓치다",
+    "note": "„Przegapić” autobus. Tęsknić za kimś to też to miss."
+  },
+  {
+    "itemId": "to-play.놀다",
+    "note": "O grach i sporcie. Na instrumencie też mówi się to play."
+  },
+  {
+    "itemId": "to-play.연주하다",
+    "note": "Na instrumencie: play the piano (bez „na”). W gry: też to play."
+  },
+  {
+    "itemId": "to-rest.쉬다",
+    "note": "„Odpoczywać”. The rest znaczy „reszta”."
+  },
+  {
+    "itemId": "right.맞다",
+    "note": "„Poprawny, słuszny”. Strona „prawa” to też right."
+  },
+  {
+    "itemId": "right.오른쪽의",
+    "note": "Strona „prawa”. Right znaczy też „poprawny, słuszny”."
+  },
+  {
+    "itemId": "left.왼쪽의",
+    "note": "Strona „lewa”. Left to też czas przeszły od leave („wyjść”)."
+  },
+  {
+    "itemId": "mean.못되다",
+    "note": "„Wredny, okrutny”. To mean („znaczyć”) to inne słowo."
+  },
+  {
+    "itemId": "to-mean.의미하다",
+    "note": "„Znaczyć, oznaczać”. Przymiotnik mean to „wredny”."
+  },
+  {
+    "itemId": "fine.괜찮다",
+    "note": "„W porządku, dobrze”. Rzeczownik fine to „grzywna”."
+  },
+  {
+    "itemId": "kind.친절하다",
+    "note": "„Życzliwy, miły”. A kind of znaczy „rodzaj”."
+  },
+  {
+    "itemId": "old.낡다",
+    "note": "O rzeczach starych, nie nowych. Przeciwieństwo: new."
+  },
+  {
+    "itemId": "old.늙다",
+    "note": "O starszych ludziach. Przeciwieństwo: young."
+  },
+  {
+    "itemId": "hard.단단하다",
+    "note": "„Twardy”, nie miękki. Hard znaczy też „trudny”."
+  },
+  {
+    "itemId": "hard.힘들다",
+    "note": "„Trudny”. Hard znaczy też „twardy”, nie miękki."
+  },
+  {
+    "itemId": "open.열려-있는",
+    "note": "„Otwarty”. Czasownik to open to czynność „otwierać”."
+  },
+  {
+    "itemId": "close.가까이-있는",
+    "note": "„Bliski” czytamy z s; czasownik to close („zamykać”) czytamy z z."
+  },
+  {
+    "itemId": "to-close.닫다",
+    "note": "„Zamykać” czytamy z z; przymiotnik close („bliski”) czytamy z s."
+  },
+  {
+    "itemId": "free.무료의",
+    "note": "„Darmowy”. Free znaczy też „wolny” (od zajęć)."
+  },
+  {
+    "itemId": "free.한가하다",
+    "note": "„Wolny”, bez zajęć. Free znaczy też „darmowy”."
+  },
+  {
+    "itemId": "cool.시원하다",
+    "note": "„Chłodny”. Cool znaczy też „fajny” i jest bardzo częste."
+  },
+  {
+    "itemId": "line.선",
+    "note": "„Linia”. „Kolejka” ludzi to też line."
+  },
+  {
+    "itemId": "light.불빛",
+    "note": "„Światło” lub lampa. Light znaczy też „lekki” i „jasny”."
+  },
+  {
+    "itemId": "light.가볍다",
+    "note": "„Lekki”. Przeciwieństwo: heavy. Light znaczy też „światło”."
+  },
+  {
+    "itemId": "light.연하다",
+    "note": "„Jasny” kolor. Przeciwieństwo: dark."
+  },
+  {
+    "itemId": "country.나라",
+    "note": "„Kraj”. The country znaczy też „wieś” (okolica poza miastem)."
+  },
+  {
+    "itemId": "book.책",
+    "note": "„Książka”. Czasownik to book to „rezerwować”."
+  },
+  {
+    "itemId": "to-book.예약하다",
+    "note": "„Rezerwować”. Rzeczownik book to „książka”."
+  },
+  {
+    "itemId": "sound.소리",
+    "note": "„Dźwięk”. Sound good znaczy „brzmi dobrze”."
+  },
+  {
+    "itemId": "company.회사",
+    "note": "„Firma”. Company znaczy też „towarzystwo”, ludzie obok ciebie."
+  },
+  {
+    "itemId": "cold.감기",
+    "note": "„Przeziębienie”: catch a cold. Przymiotnik cold to „zimny”."
+  },
+  {
+    "itemId": "cold.차갑다",
+    "note": "„Zimny”. A cold to „przeziębienie”."
+  },
+  {
+    "itemId": "lie.거짓말",
+    "note": "„Kłamstwo”. To lie down znaczy „położyć się”."
+  },
+  {
+    "itemId": "to-lie.거짓말하다",
+    "note": "„Kłamać”; czas przeszły: lied. „Leżeć” to też to lie."
+  },
+  {
+    "itemId": "to-lie.눕다",
+    "note": "„Leżeć, położyć się”; czas przeszły: lay. „Kłamać” to też to lie."
+  },
+  {
+    "itemId": "dream.꿈",
+    "note": "„Sen” podczas snu. Marzenie, które chcesz spełnić, to też dream."
+  },
+  {
+    "itemId": "fall.가을",
+    "note": "„Jesień” (amerykański angielski). To fall znaczy „spadać”."
+  },
+  {
+    "itemId": "to-fall.떨어지다",
+    "note": "„Spadać”. Rzeczownik fall znaczy też „jesień” (amerykański angielski)."
+  },
+  {
+    "itemId": "class.수업",
+    "note": "„Lekcja, zajęcia”. Class znaczy też „klasa” społeczna lub kategoria."
+  },
+  {
+    "itemId": "train.기차",
+    "note": "„Pociąg”. To train znaczy „trenować”."
+  },
+  {
+    "itemId": "to-train.훈련하다",
+    "note": "„Trenować”. Rzeczownik train to „pociąg”."
+  },
+  {
+    "itemId": "table.탁자",
+    "note": "„Stół”. Table znaczy też „tabela” z danymi."
+  },
+  {
+    "itemId": "floor.바닥",
+    "note": "„Podłoga”. „Piętro” budynku to też floor."
+  },
+  {
+    "itemId": "ring.반지",
+    "note": "„Pierścionek”. To ring znaczy „dzwonić” (dzwonkiem)."
+  },
+  {
+    "itemId": "letter.편지",
+    "note": "„List” wysyłany pocztą. „Litera” alfabetu to też letter."
+  },
+  {
+    "itemId": "test.시험",
+    "note": "„Sprawdzian, test”. To test znaczy „testować, sprawdzać”."
+  },
+  {
+    "itemId": "box.상자",
+    "note": "„Pudełko”. To box znaczy „boksować”."
+  },
+  {
+    "itemId": "ball.공",
+    "note": "„Piłka”. Ball znaczy też „bal”, wielka zabawa taneczna."
+  },
+  {
+    "itemId": "key.열쇠",
+    "note": "„Klucz”. To też „klawisz” na klawiaturze i „kluczowy”."
+  },
+  {
+    "itemId": "lock.자물쇠",
+    "note": "„Zamek” lub „kłódka”, albo „zamknąć na klucz”. Klucz to key."
+  },
+  {
+    "itemId": "star.별",
+    "note": "„Gwiazda” na niebie. Sławna osoba to też star."
+  },
+  {
+    "itemId": "bank.은행",
+    "note": "„Bank”, gdzie trzymasz pieniądze. Bank znaczy też „brzeg” rzeki."
+  },
+  {
+    "itemId": "park.공원",
+    "note": "„Park”. To park znaczy „parkować”."
+  },
+  {
+    "itemId": "to-park.주차하다",
+    "note": "„Parkować”. Rzeczownik park to „park”."
+  },
+  {
+    "itemId": "dress.드레스",
+    "note": "„Sukienka”. To get dressed znaczy „ubrać się”."
+  },
+  {
+    "itemId": "store.가게",
+    "note": "„Sklep”. To store znaczy „przechowywać”."
+  },
+  {
+    "itemId": "glass.유리잔",
+    "note": "„Szklanka”. „Okulary” to glasses, w liczbie mnogiej."
+  },
+  {
+    "itemId": "cup.컵",
+    "note": "„Filiżanka”, zwykle z uchem. Szklanka to glass."
+  },
+  {
+    "itemId": "plane.비행기",
+    "note": "„Samolot” (airplane). Plane znaczy też „płaszczyzna”."
+  },
+  {
+    "itemId": "bear.곰",
+    "note": "„Niedźwiedź”. To bear znaczy „znosić, wytrzymać”."
+  },
+  {
+    "itemId": "wind.바람",
+    "note": "„Wiatr”. To wind („nakręcać, zwijać”) czyta się inaczej."
+  },
+  {
+    "itemId": "spring.봄",
+    "note": "„Wiosna”. Spring znaczy też „sprężyna” i „źródło”."
+  },
+  {
+    "itemId": "page.페이지",
+    "note": "„Strona” książki. Strona internetowa też."
+  },
+  {
+    "itemId": "cook.요리사",
+    "note": "„Kucharz”. To cook znaczy „gotować”."
+  },
+  {
+    "itemId": "to-cook.요리하다",
+    "note": "„Gotować”. Kucharz to a cook."
+  },
+  {
+    "itemId": "iron.철",
+    "note": "„Żelazo”. An iron to też „żelazko”."
+  },
+  {
+    "itemId": "plate.접시",
+    "note": "„Talerz” płaski. Potrawa na talerzu to dish."
+  },
+  {
+    "itemId": "duck.오리",
+    "note": "„Kaczka”. To duck znaczy „schylić się”."
+  },
+  {
+    "itemId": "orange.오렌지",
+    "note": "Owoc, „pomarańcza”. Kolor „pomarańczowy” to też orange."
+  },
+  {
+    "itemId": "orange.주황색",
+    "note": "Kolor „pomarańczowy”. Owoc to też orange."
+  },
+  {
+    "itemId": "bat.박쥐",
+    "note": "„Nietoperz”. Kij do baseballu to też bat."
+  },
+  {
+    "itemId": "bat.방망이",
+    "note": "„Kij” do baseballu. „Nietoperz” to też bat."
+  },
+  {
+    "itemId": "mouse.쥐",
+    "note": "„Mysz” zwierzę. „Mysz” komputerowa to też mouse."
+  },
+  {
+    "itemId": "to-save.저축하다",
+    "note": "„Oszczędzać” pieniądze. „Ratować” kogoś to też to save."
+  },
+  {
+    "itemId": "to-save.구하다",
+    "note": "„Ratować”. „Oszczędzać” pieniądze to też to save."
+  },
+  {
+    "itemId": "to-order.주문하다",
+    "note": "„Zamawiać” posiłek. Order znaczy też „porządek” i „zamówienie”."
+  },
+  {
+    "itemId": "to-lose.잃어버리다",
+    "note": "„Zgubić” rzecz. „Przegrać” mecz to też to lose."
+  },
+  {
+    "itemId": "to-win.이기다",
+    "note": "„Wygrać” mecz. Przeciwieństwo: to lose."
+  },
+  {
+    "itemId": "to-fly.날다",
+    "note": "„Latać” w powietrzu. Rzeczownik fly to „mucha”."
+  },
+  {
+    "itemId": "to-smell.냄새-맡다",
+    "note": "„Czuć” zapach. Rzeczownik smell to „zapach”."
+  },
+  {
+    "itemId": "smell.냄새",
+    "note": "„Zapach”. To smell znaczy „czuć zapach”."
+  },
+  {
+    "itemId": "to-draw.그리다",
+    "note": "„Rysować”. To draw znaczy też „ciągnąć” lub „zremisować”."
+  },
+  {
+    "itemId": "single.미혼의",
+    "note": "„Stanu wolnego”. Single znaczy też „jeden, pojedynczy”."
+  },
+  {
+    "itemId": "safe.안전하다",
+    "note": "„Bezpieczny”. A safe to „sejf”."
+  },
+  {
+    "itemId": "short.짧다",
+    "note": "„Krótki”. O osobie „niski” też mówi się short."
+  },
+  {
+    "itemId": "sweet.달다",
+    "note": "„Słodki” w smaku. O osobie „miły” też mówi się sweet."
+  },
+  {
+    "itemId": "round.둥글다",
+    "note": "„Okrągły”. A round to „runda” w grze."
+  },
+  {
+    "itemId": "hot.뜨겁다",
+    "note": "„Gorący”. Jedzenie „ostre” też bywa hot."
+  },
+  {
+    "itemId": "bill-check",
+    "note": "„Rachunek” w restauracji. Bill znaczy też „banknot” (USA)."
+  },
+  {
+    "itemId": "aunt",
+    "note": "„Ciocia”: siostra mamy lub taty, albo żona wujka."
+  },
+  {
+    "itemId": "never",
+    "note": "Never już jest przeczeniem: nie dodajesz not. I never eat = „nigdy nie jem”."
+  },
+  {
+    "itemId": "actually",
+    "note": "Fałszywy przyjaciel: actually = „właściwie”, nie „aktualnie” (to currently)."
+  },
+  {
+    "itemId": "library.도서관",
+    "note": "„Biblioteka”. Księgarnia to a bookstore."
+  },
+  {
+    "itemId": "to-realize",
+    "note": "„Zdawać sobie sprawę”. Fałszywy przyjaciel: nie „realizować” (to carry out)."
+  },
+  {
+    "itemId": "to-succeed",
+    "note": "To succeed = „odnieść sukces”. Też „nastąpić po”: he succeeded his father."
+  },
+  {
+    "itemId": "parents.부모님",
+    "note": "Parents to tylko „matka i ojciec”. „Krewni” to relatives."
+  },
+  {
+    "itemId": "carpet",
+    "note": "Carpet to „wykładzina” lub „dywan”. Mały dywanik to a rug."
+  },
+  {
+    "itemId": "to-introduce",
+    "note": "„Przedstawić” kogoś. Wprowadzić (np. ustawę) to też to introduce."
+  },
+  {
+    "itemId": "to-be.이다",
+    "note": "To be = „być”, także o wieku: I am twenty (po polsku „mam” dwadzieścia lat)."
+  },
+  {
+    "itemId": "exit",
+    "note": "Exit to „wyjście” i zjazd z autostrady."
+  },
+  {
+    "itemId": "to-wait.기다리다",
+    "note": "„Czekać na” kogoś: to wait for (z for!). I wait for you."
+  },
+  {
+    "itemId": "to-expect",
+    "note": "„Spodziewać się”. To hope to „mieć nadzieję”; czekać na kogoś: to wait for."
+  }
+]
