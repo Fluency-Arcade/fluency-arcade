@@ -4,6 +4,7 @@ import {
   seconds,
 } from "@fluency-arcade/core/features/progress-page/chartPlots";
 import { rightChange } from "@fluency-arcade/core/features/progress-page/progressSeries";
+import { topicSolid } from "@fluency-arcade/core/features/progress-page/topicSolid";
 import { useTranslations } from "use-intl";
 
 import { type Figures, SlowShare, WeekChange } from "./RowCells";
@@ -26,6 +27,7 @@ export function useRowFigures(
   }
 
   const { series, week, words } = row;
+  const topic = topicSolid(series.solid, words, spoken, t);
   const right = points(series.window.right);
   const speed = seconds(series.window.speedMs);
   const slow = points(series.window.tooSlow);
@@ -43,14 +45,7 @@ export function useRowFigures(
   const said = [
     spoken,
     [
-      words === null
-        ? t("progressPage.breakdown.solidAria", { n: series.solid })
-        : t("progressPage.breakdown.topicSolidAria", {
-            solid: series.solid,
-            words,
-            share: Math.round((100 * series.solid) / words),
-            name: spoken,
-          }),
+      topic?.aria ?? t("progressPage.breakdown.solidAria", { n: series.solid }),
       ...thisWeek(solidChange),
     ].join(", "),
     [
@@ -71,13 +66,7 @@ export function useRowFigures(
 
   return {
     solid: {
-      value:
-        words === null
-          ? t("progressPage.count", { n: series.solid })
-          : t("progressPage.breakdown.topicSolid", {
-              solid: series.solid,
-              words,
-            }),
+      value: topic?.value ?? t("progressPage.count", { n: series.solid }),
       side: <WeekChange n={solidChange} />,
     },
     right: {
