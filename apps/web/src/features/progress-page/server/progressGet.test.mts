@@ -1,16 +1,18 @@
 /**
- * Unit tests for the mobile app's Progress route
- * (`GET /api/packs/[packId]/progress?window=`), with the session and the
- * read stubbed.
+ * Unit tests for the mobile app's Progress routes
+ * (`GET /api/packs/[packId]/progress?window=` and its breakdown,
+ * `.../progress/breakdown?window=&by=`), with the session and the read
+ * stubbed.
  *
  *   pnpm test
  */
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import type { BreakdownRow } from "@fluency-arcade/core/features/progress-page/breakdown";
 import type { Progress } from "@fluency-arcade/core/features/progress-page/progressJson";
 
-import { progressGet } from "./progressGet.ts";
+import { breakdownGet, progressGet } from "./progressGet.ts";
 
 const PROGRESS: Progress = {
   series: {
@@ -92,6 +94,89 @@ describe("progressGet", () => {
       readAppProgress: () => Promise.resolve(null),
     });
     const res = await GET(get("/api/packs/xx-yy/progress"), ctx("xx-yy"));
+
+    assert.equal(res.status, 404);
+  });
+});
+
+const ROWS: BreakdownRow[] = [
+  {
+    by: "difficulty",
+    key: "easy",
+    series: PROGRESS.series,
+    week: { solidChange: 1, right: 0.8, before: null },
+    words: null,
+    label: null,
+  },
+];
+
+describe("breakdownGet", () => {
+  it("answers the account's breakdown rows in the pack, window and breakdown", async () => {
+    const asked: unknown[] = [];
+    const GET = breakdownGet({
+      currentUserId: signedIn,
+      readAppBreakdown: (userId, packId, window, by) => {
+        asked.push([userId, packId, window, by]);
+
+        return Promise.resolve(ROWS);
+      },
+    });
+    const res = await GET(
+      get("/api/packs/ko-en/progress/breakdown?window=all&by=difficulty"),
+      ctx("ko-en"),
+    );
+
+    assert.equal(res.status, 200);
+    assert.deepEqual(await res.json(), JSON.parse(JSON.stringify(ROWS)));
+    assert.deepEqual(asked, [["u1", "ko-en", "all", "difficulty"]]);
+    assert.equal(res.headers.get("Cache-Control"), "private, no-store");
+  });
+
+  it("reads GAME over 4 WEEKS when they are missing or unknown", async () => {
+    const asked: unknown[] = [];
+    const GET = breakdownGet({
+      currentUserId: signedIn,
+      readAppBreakdown: (_userId, _packId, window, by) => {
+        asked.push([window, by]);
+
+        return Promise.resolve(ROWS);
+      },
+    });
+
+    await GET(get("/api/packs/ko-en/progress/breakdown"), ctx("ko-en"));
+    await GET(
+      get("/api/packs/ko-en/progress/breakdown?window=1y&by=colour"),
+      ctx("ko-en"),
+    );
+
+    assert.deepEqual(asked, [
+      ["4w", "game"],
+      ["4w", "game"],
+    ]);
+  });
+
+  it("answers 401 for a guest, without reading anything", async () => {
+    const GET = breakdownGet({
+      currentUserId: guest,
+      readAppBreakdown: () => assert.fail("a guest has no breakdown"),
+    });
+    const res = await GET(
+      get("/api/packs/ko-en/progress/breakdown"),
+      ctx("ko-en"),
+    );
+
+    assert.equal(res.status, 401);
+  });
+
+  it("answers 404 when the read doesn't know the pack", async () => {
+    const GET = breakdownGet({
+      currentUserId: signedIn,
+      readAppBreakdown: () => Promise.resolve(null),
+    });
+    const res = await GET(
+      get("/api/packs/xx-yy/progress/breakdown"),
+      ctx("xx-yy"),
+    );
 
     assert.equal(res.status, 404);
   });
