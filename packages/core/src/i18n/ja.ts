@@ -1304,6 +1304,20 @@ export const ja = {
       topicSolid: "{solid}/{words}",
       topicSolidAria: "{name}の単語{words}個中{solid}個が定着、{share}%",
       per: "{where}、{per}",
+      caption:
+        "定着した項目は今の数と今週の変化、正解（と今週の変化）と速さは{window}の値です。小さなグラフはそれぞれ、{per}の定着した項目です。",
+      windowText: {
+        "4w": "直近4週間",
+        "3m": "直近3か月",
+        all: "全期間",
+      },
+      slow: "時間切れ{n}%",
+      solidAria: "{n, plural, other {#個が定着}}",
+      ends: "{first} → {last}",
+      solidCaption: "{where}定着した項目、{per}。",
+      rightCaption: "{where}答えのうち正解だった割合、{per}。",
+      speedCaption:
+        "{where}正解した答えの平均時間（棒）と、時間切れになった答えの割合（四角）、{per}。",
       foot: {
         game: "{typingRace}は数えません。見えている単語を入力することは、覚えていることではないからです。デイリーと練習のラウンドはそれぞれのゲームに数えられ、1つの項目は遊んだすべてのゲームで数えられます。",
         difficulty:
@@ -1318,6 +1332,7 @@ export const ja = {
     },
     firstWeekChart: "このグラフは、1週間プレイすると表示されます。",
     loading: "進み具合を読み込み中",
+    loadFailed: "進み具合を読み込めませんでした。",
   },
   learn: {
     logoAria: "{game}のホーム",
