@@ -21,7 +21,7 @@ export default function ReadPage() {
   const pack = packId == null ? null : getPackShell(packId);
   const script = pack && askedScript(pack);
 
-  if (pack == null || script == null || !opensScriptLesson(pack.meta.id)) {
+  if (pack == null || script == null || !opensScriptLesson(pack)) {
     return <Redirect href="/" />;
   }
 

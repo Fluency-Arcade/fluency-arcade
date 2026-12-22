@@ -6,19 +6,23 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { getPackShell } from "@fluency-arcade/core/packs/index";
+
 import { opensScriptLesson } from "./lessonPacks.ts";
 
+const opens = (id: string) => opensScriptLesson(getPackShell(id));
+
 describe("opensScriptLesson", () => {
-  it("opens the lesson of a pack whose letters it teaches", () => {
-    assert.equal(opensScriptLesson("ko-en"), true);
-    assert.equal(opensScriptLesson("ja-en"), true);
+  it("opens the Hangul lesson", () => {
+    assert.equal(opens("ko-en"), true);
   });
 
   it("opens none for a pack with no lesson", () => {
-    assert.equal(opensScriptLesson("es-en"), false);
+    assert.equal(opens("es-en"), false);
   });
 
-  it("opens none for a lesson that teaches tones first, not in the app yet (#1053)", () => {
-    assert.equal(opensScriptLesson("zh-en"), false);
+  it("opens none for a script the app's lesson doesn't teach yet (#1052, #1053)", () => {
+    assert.equal(opens("ja-en"), false);
+    assert.equal(opens("zh-en"), false);
   });
 });
