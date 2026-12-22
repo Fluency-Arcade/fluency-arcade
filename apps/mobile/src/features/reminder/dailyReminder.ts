@@ -10,6 +10,8 @@ import {
 } from "expo-notifications";
 import { Platform } from "react-native";
 
+import type { Reminders } from "./reminderMutation";
+
 /** The Android channel the reminders arrive on; Settings lists it by its name. */
 const CHANNEL = "daily-reminder";
 
@@ -47,12 +49,13 @@ export async function allowReminders(channelName: string): Promise<boolean> {
 /**
  * Replaces every scheduled reminder with one at each of `times`: none
  * cancels them all. Each is named by its time, so scheduling the same one
- * twice replaces it instead of adding a second.
+ * twice replaces it instead of adding a second. Called only through
+ * `reminderMutation`, which runs one at a time.
  */
-export async function replaceReminders(
-  times: Date[],
-  body: string,
-): Promise<void> {
+export async function replaceReminders({
+  times,
+  body,
+}: Reminders): Promise<void> {
   try {
     await cancelAllScheduledNotificationsAsync();
     await Promise.all(
