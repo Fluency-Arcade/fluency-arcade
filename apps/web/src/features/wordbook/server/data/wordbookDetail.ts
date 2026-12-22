@@ -5,10 +5,12 @@
  * (`wordStatsPage.ts`) reads the round log behind it.
  */
 import { WORDBOOK } from "@fluency-arcade/core/config/game";
-import { gameRows } from "@fluency-arcade/core/features/wordbook/gameRows";
 import { wordLanes } from "@fluency-arcade/core/features/wordbook/speedLanes";
 import type { WordbookDetail } from "@fluency-arcade/core/features/wordbook/wordbook";
-import { itemRecall } from "@fluency-arcade/core/features/wordbook/wordbookLabels";
+import {
+  itemRecall,
+  labelItems,
+} from "@fluency-arcade/core/features/wordbook/wordbookLabels";
 import { rightRun } from "@fluency-arcade/core/features/wordbook/wordbookRun";
 import type { LoggedRound } from "@fluency-arcade/core/features/wordbook/wordHistory";
 import type { AnswerRow } from "@fluency-arcade/core/game/fsrs/dueCards";
@@ -28,9 +30,9 @@ export type ItemRound = LoggedRound & Pick<AnswerRow, "rating">;
 /**
  * One item's round log, newest first (up to `WORDBOOK.roundsRead` rounds),
  * each round with its duel's game and direction, and its details: its
- * STREAK, recall chance, all-time counts, first answer, BY GAME rows and speed lanes,
- * with the average answer time and wrong answers the mobile app still shows
- * (#601). Null for an item never answered. The caller checks the account,
+ * STREAK, recall chance, all-time counts, first answer, label, speed lanes
+ * and the answers the mobile app's word stats page (#1049) cuts to its
+ * range. Null for an item never answered. The caller checks the account,
  * pack and item first.
  */
 async function readItem(
@@ -85,6 +87,16 @@ async function readItem(
   }
 
   const now = new Date();
+  const label = labelItems(
+    rounds.map((r) => ({
+      itemId,
+      promptKind: r.kind,
+      outcome: r.outcome,
+      at: r.at,
+      rating: r.rating,
+    })),
+    now,
+  ).at(0)?.label;
 
   return {
     detail: {
@@ -100,7 +112,14 @@ async function readItem(
       right: item.right,
       total: item.right + item.misses,
       firstSeenAt: item.firstSeenAt,
-      games: gameRows(rounds),
+      label: label?.label ?? null,
+      answers: rounds.map(({ at, minigame, direction, outcome, answerMs }) => ({
+        at,
+        minigame,
+        direction,
+        outcome,
+        answerMs,
+      })),
       lanes: wordLanes(rounds, now),
     },
     rounds,

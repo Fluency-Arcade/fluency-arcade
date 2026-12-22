@@ -381,9 +381,7 @@ export const WORDBOOK = {
   troubleWords: 5,
   /** Misses in a row, ending at the latest answer, before a trouble word says MISSED THE LAST N. */
   troubleMissedLast: 2,
-  /** Latest answers an opened row's BY GAME dot charts show, across its games. */
-  historyAnswers: 20,
-  /** The answer times at the bottom and top of a BY GAME dot chart; quicker and slower answers sit at its edges. */
+  /** The answer times at the bottom and top of a speed lanes chart; quicker and slower answers sit at its edges. */
   chartFastMs: 1_000,
   chartSlowMs: 4_000,
   /** The word stats page's speed lanes: FAST under the first, SLOW over the second, OK between. */

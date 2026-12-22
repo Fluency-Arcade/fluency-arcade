@@ -261,24 +261,8 @@ const stats = (more: Record<string, unknown> = {}) => ({
   right: 9,
   total: 14,
   firstSeenAt: "2026-11-21T09:00:00.000Z",
-  games: [
-    {
-      minigame: "word-strike",
-      direction: "toBase",
-      right: 8,
-      total: 10,
-      weak: false,
-      strip: [SQUARE],
-    },
-    {
-      minigame: "gap-guard",
-      direction: null,
-      right: 1,
-      total: 4,
-      weak: true,
-      strip: [],
-    },
-  ],
+  label: "learning",
+  answers: [SQUARE, { ...SQUARE, outcome: "timeout", answerMs: null }],
   lanes: {
     at: "2026-12-08T10:00:00.000Z",
     firstDay: "2026-11-18T10:00:00.000Z",
@@ -296,11 +280,17 @@ describe("wordStatsFromJson", () => {
     assert.equal(read.recall, 0.52);
     assert.equal(read.right, 9);
     assert.equal(read.total, 14);
+    assert.equal(read.label, "learning");
     assert.deepEqual(read.firstSeenAt, new Date("2026-11-21T09:00:00.000Z"));
-    assert.deepEqual(read.games.at(0)?.strip, [
+    assert.deepEqual(read.answers, [
       { ...SQUARE, at: new Date("2026-12-04T10:00:00.000Z") },
+      {
+        ...SQUARE,
+        at: new Date("2026-12-04T10:00:00.000Z"),
+        outcome: "timeout",
+        answerMs: null,
+      },
     ]);
-    assert.equal(read.games.at(1)?.weak, true);
     assert.deepEqual(read.lanes, {
       at: new Date("2026-12-08T10:00:00.000Z"),
       firstDay: new Date("2026-11-18T10:00:00.000Z"),
@@ -308,32 +298,16 @@ describe("wordStatsFromJson", () => {
     });
   });
 
-  it("takes stats with no recall, times or games", () => {
-    const read = wordStatsFromJson(
-      stats({
-        recall: null,
-        games: [
-          {
-            minigame: "word-strike",
-            direction: "toBase",
-            right: 0,
-            total: 1,
-            weak: false,
-            strip: [{ ...SQUARE, outcome: "timeout", answerMs: null }],
-          },
-        ],
-      }),
-    );
+  it("takes stats with no recall or label", () => {
+    const read = wordStatsFromJson(stats({ recall: null, label: null }));
 
     assert.equal(read?.recall, null);
-    assert.equal(read.games.at(0)?.strip.at(0)?.answerMs, null);
-    assert.deepEqual(wordStatsFromJson(stats({ games: [] }))?.games, []);
+    assert.equal(read.label, null);
   });
 
   it("refuses anything else", () => {
-    const row = stats().games[0];
-    const withSquare = (square: Record<string, unknown>) =>
-      stats({ games: [{ ...row, strip: [square] }] });
+    const withAnswer = (answer: Record<string, unknown>) =>
+      stats({ answers: [answer] });
     const withLanes = (lanes: Record<string, unknown>) =>
       stats({ lanes: { ...stats().lanes, ...lanes } });
 
@@ -345,12 +319,12 @@ describe("wordStatsFromJson", () => {
       stats({ recall: "half" }),
       stats({ right: null }),
       stats({ firstSeenAt: "not a day" }),
-      stats({ games: [{ ...row, weak: "yes" }] }),
-      stats({ games: [{ minigame: "gap-guard" }] }),
-      withSquare({ ...SQUARE, at: "not a day" }),
-      withSquare({ ...SQUARE, minigame: 7 }),
-      withSquare({ ...SQUARE, outcome: "maybe" }),
-      withSquare({ ...SQUARE, answerMs: "quick" }),
+      stats({ label: "weak" }),
+      stats({ answers: null }),
+      withAnswer({ ...SQUARE, at: "not a day" }),
+      withAnswer({ ...SQUARE, minigame: 7 }),
+      withAnswer({ ...SQUARE, outcome: "maybe" }),
+      withAnswer({ ...SQUARE, answerMs: "quick" }),
       stats({ lanes: null }),
       withLanes({ firstDay: "not a day" }),
       withLanes({ games: [{ ...LANE_GAME, typicalMs: "quick" }] }),

@@ -10,8 +10,7 @@ import {
 import { TOPICS } from "../../packs/topics.ts";
 import type { DueItem } from "./dueToday.ts";
 import { FOCUS_KINDS, type FocusKind } from "./focusKinds.ts";
-import type { GameRow } from "./gameRows.ts";
-import { byLabel, type ItemLabel } from "./itemLabel.ts";
+import { byLabel, type ItemLabel, type Label, LABELS } from "./itemLabel.ts";
 import type { ProgressWeek } from "./progressWeeks.ts";
 import type { SpeedGame, SpeedSlot, WordLanes } from "./speedLanes.ts";
 import type { TroubleWord } from "./troubleWords.ts";
@@ -26,7 +25,7 @@ import type {
   WordbookGroups,
   WordbookKind,
 } from "./wordbook.ts";
-import type { HistorySquare } from "./wordHistory.ts";
+import type { StatsAnswer } from "./wordHistory.ts";
 
 function kindFromJson(v: unknown): WordbookKind | null {
   if (
@@ -250,7 +249,9 @@ const isReason = (v: unknown): v is Reason => REASONS.some((r) => r === v);
 const isDirection = (v: unknown): v is Direction | null =>
   v === null || DIRECTIONS.some((d) => d === v);
 
-function squareFromJson(v: unknown): HistorySquare | null {
+const isLabel = (v: unknown): v is Label => LABELS.some((l) => l === v);
+
+function answerFromJson(v: unknown): StatsAnswer | null {
   const at = isRecord(v) ? dayOf(v.at) : null;
 
   if (
@@ -273,30 +274,15 @@ function squareFromJson(v: unknown): HistorySquare | null {
   };
 }
 
-/** A BY GAME row's game and direction, its counts and whether it is weak. */
-type GameCounts = Omit<GameRow, "strip">;
-
-const isGameCounts = (v: unknown): v is GameCounts & Record<string, unknown> =>
+const isGameCounts = (
+  v: unknown,
+): v is Omit<SpeedGame, "typicalMs" | "slots"> & Record<string, unknown> =>
   isRecord(v) &&
   typeof v.minigame === "string" &&
   isDirection(v.direction) &&
   isCount(v.right) &&
   isCount(v.total) &&
   typeof v.weak === "boolean";
-
-const countsOf = ({ minigame, direction, right, total, weak }: GameCounts) => ({
-  minigame,
-  direction,
-  right,
-  total,
-  weak,
-});
-
-function gameFromJson(v: unknown): GameRow | null {
-  const strip = isRecord(v) ? listFromJson(v.strip, squareFromJson) : null;
-
-  return isGameCounts(v) && strip ? { ...countsOf(v), strip } : null;
-}
 
 const isSpeed = (v: unknown): v is number | null => v === null || isCount(v);
 
@@ -309,7 +295,15 @@ function laneGameFromJson(v: unknown): SpeedGame | null {
   const slots = isRecord(v) ? listFromJson(v.slots, slotOf) : null;
 
   return isGameCounts(v) && slots && isSpeed(v.typicalMs)
-    ? { ...countsOf(v), typicalMs: v.typicalMs, slots }
+    ? {
+        minigame: v.minigame,
+        direction: v.direction,
+        right: v.right,
+        total: v.total,
+        weak: v.weak,
+        typicalMs: v.typicalMs,
+        slots,
+      }
     : null;
 }
 
@@ -323,14 +317,15 @@ function lanesFromJson(v: unknown): WordLanes | null {
 
 /** The word stats route's answer, an opened row's stats, its days back as dates; null when it doesn't read. */
 export function wordStatsFromJson(v: unknown): WordbookDetail | null {
-  const games = isRecord(v) ? listFromJson(v.games, gameFromJson) : null;
+  const answers = isRecord(v) ? listFromJson(v.answers, answerFromJson) : null;
   const firstSeenAt = isRecord(v) ? dayOf(v.firstSeenAt) : null;
   const lanes = isRecord(v) ? lanesFromJson(v.lanes) : null;
 
   if (
     !isRecord(v) ||
-    !games ||
+    !answers ||
     !firstSeenAt ||
+    !(v.label === null || isLabel(v.label)) ||
     !lanes ||
     !isCount(v.rightInARow) ||
     !(v.recall === null || isCount(v.recall)) ||
@@ -346,7 +341,8 @@ export function wordStatsFromJson(v: unknown): WordbookDetail | null {
     right: v.right,
     total: v.total,
     firstSeenAt,
-    games,
+    label: v.label,
+    answers,
     lanes,
   };
 }

@@ -1066,9 +1066,6 @@ export const pl = {
       typical: "TYPOWO",
       gameCount: "dobrze {right} z {total}",
       gameCountWeak: "dobrze {right} z {total} · sprawia ci kłopot",
-      dotRight: "dobrze w {time}",
-      dotDetail: "{day}, {way}: {answer}",
-      keyRight: "dobrze, wyżej znaczy wolniej",
     },
     toLanguage: "→ {language}",
     outcomes: {

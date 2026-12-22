@@ -9,6 +9,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import type { WordbookDetail } from "@fluency-arcade/core/features/wordbook/wordbook";
+import { wordStatsFromJson } from "@fluency-arcade/core/features/wordbook/wordbookJson";
 
 import { wordStatsGet } from "./wordStatsGet.ts";
 
@@ -18,7 +19,23 @@ const DETAIL: WordbookDetail = {
   right: 9,
   total: 14,
   firstSeenAt: new Date("2026-11-21T09:00:00.000Z"),
-  games: [],
+  label: "learning",
+  answers: [
+    {
+      at: new Date("2026-12-08T09:00:00.000Z"),
+      minigame: "word-strike",
+      direction: "toBase",
+      outcome: "correct",
+      answerMs: 1600,
+    },
+    {
+      at: new Date("2026-12-07T09:00:00.000Z"),
+      minigame: "gap-guard",
+      direction: null,
+      outcome: "timeout",
+      answerMs: null,
+    },
+  ],
   lanes: {
     at: new Date("2026-12-08T10:00:00.000Z"),
     firstDay: new Date("2026-11-18T10:00:00.000Z"),
@@ -56,6 +73,16 @@ describe("wordStatsGet", () => {
     // The session is read once: the handler passes the account on.
     assert.deepEqual(asked, [["u1", "es-en", "gato.cat"]]);
     assert.equal(sessionReads, 1);
+  });
+
+  it("sends the label and every answer read, which the mobile app reads back as they were", async () => {
+    const GET = wordStatsGet({
+      currentUserId: () => Promise.resolve("u1"),
+      loadWordbookItem: () => Promise.resolve(DETAIL),
+    });
+    const res = await GET(request, ctx("es-en", "gato.cat"));
+
+    assert.deepEqual(wordStatsFromJson(await res.json()), DETAIL);
   });
 
   it("answers 401 for a guest, without reading the round log", async () => {

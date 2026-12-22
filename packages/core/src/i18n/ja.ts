@@ -1087,9 +1087,6 @@ export const ja = {
       typical: "ふだんの",
       gameCount: "{total}問中{right}問正解",
       gameCountWeak: "{total}問中{right}問正解・苦手",
-      dotRight: "{time}で正解",
-      dotDetail: "{day}、{way}：{answer}",
-      keyRight: "正解、高いほど遅い",
     },
     toLanguage: "{language}へ",
     outcomes: {
