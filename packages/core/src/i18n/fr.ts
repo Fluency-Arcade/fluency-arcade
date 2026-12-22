@@ -557,8 +557,6 @@ export const fr = {
   },
   minigameInfo: {
     "word-strike": {
-      description:
-        "Regarde un mot, écris sa traduction, appuie sur Entrée avant la fin du temps.",
       steps: [
         "Un mot apparaît",
         "Écris-le en {language} et appuie sur Entrée avant la fin du temps",
@@ -567,8 +565,6 @@ export const fr = {
       rule: "Change le sens pour t'entraîner dans les deux sens.",
     },
     "gap-guard": {
-      description:
-        "Complète le blanc dans une phrase en {language}. Trois choix, un seul est bon.",
       steps: [
         "Il manque un morceau à une phrase",
         "Choisis le morceau manquant, ou appuie sur 1, 2 ou 3",
@@ -577,8 +573,6 @@ export const fr = {
       rule: "",
     },
     "multiple-choice": {
-      description:
-        "Regarde un mot ou sa signification et choisis la bonne réponse parmi quatre.",
       steps: [
         "Un mot ou sa signification apparaît",
         "Choisis la bonne réponse, ou appuie sur 1, 2, 3 ou 4",
@@ -587,8 +581,6 @@ export const fr = {
       rule: "Chaque manche pose la question dans un sens ou dans l'autre, au hasard.",
     },
     "sentence-building": {
-      description:
-        "Regarde une phrase dans ta langue et mets dans l'ordre les mots de sa traduction en {language}.",
       steps: [
         "Une phrase apparaît, avec ses mots mélangés en dessous",
         "Touche les mots dans l'ordre, ou appuie sur Entrée sur l'un d'eux. Retour arrière reprend le dernier",
@@ -597,8 +589,6 @@ export const fr = {
       rule: "Les phrases ont de 3 à 8 mots.",
     },
     "matching-pairs": {
-      description:
-        "Douze tuiles, six mots et leurs significations. Associe chaque mot à sa signification.",
       steps: [
         "Touche un mot, ou une signification",
         "Touche la tuile qui lui correspond",
@@ -607,8 +597,6 @@ export const fr = {
       rule: "Le temps vaut pour tout le plateau, et chaque nouveau plateau t'en donne un peu moins. Vider un plateau, c'est un niveau.",
     },
     "typing-race": {
-      description:
-        "Écris des mots ou des phrases entières en {language} contre la montre, le plus vite et le plus précisément possible.",
       steps: [
         "Écris les mots le plus vite possible",
         "Espace passe au mot suivant, même avec une erreur",
@@ -617,8 +605,6 @@ export const fr = {
       rule: "La course dure jusqu'à ce que la neige rattrape Stik. Toutes les {seconds} secondes, la pente devient plus raide et la neige accélère. Les accents, les majuscules et la ponctuation doivent correspondre.",
     },
     listening: {
-      description:
-        "Écoute un mot ou une phrase en {language} et réponds à ce que tu entends. Il faut du son.",
       steps: [
         "Un mot ou une phrase est prononcé",
         "Réponds à ce que tu entends : écris-le, choisis-le ou construis-le",
@@ -627,8 +613,6 @@ export const fr = {
       rule: "Appuie sur RÉÉCOUTER pour l'entendre encore et sur PLUS LENT pour l'entendre plus lentement. Quand tu écris : Espace le redit tant que la zone est vide, S le redit plus lentement là où S n'est pas une lettre à écrire, et les espaces et la ponctuation ne comptent pas. La note part une fois le mot dit et atteint Stik en 16 temps ; à chaque niveau, le rythme s'accélère.",
     },
     numbers: {
-      description:
-        "Des voyageurs demandent une heure, une date, une somme, un prix ou un nombre en {language} : réponds sur leur billet. Il faut du son.",
       steps: [
         "Un voyageur demande une heure, une date, une somme, un prix ou un nombre",
         "Écris ses chiffres sur le billet, ou choisis-le parmi quatre",

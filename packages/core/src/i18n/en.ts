@@ -662,8 +662,6 @@ export const en = {
   },
   minigameInfo: {
     "word-strike": {
-      description:
-        "See a word, type its translation, hit Enter before time runs out.",
       steps: [
         "A word appears",
         "Type it in {language} and press Enter before time runs out",
@@ -672,8 +670,6 @@ export const en = {
       rule: "Switch the direction to practise both ways.",
     },
     "gap-guard": {
-      description:
-        "Fill the blank in a {language} sentence. Three choices, one is right.",
       steps: [
         "A sentence is missing one piece",
         "Pick the missing piece, or press 1, 2 or 3",
@@ -682,8 +678,6 @@ export const en = {
       rule: "",
     },
     "multiple-choice": {
-      description:
-        "See a word or its meaning and pick the right answer from four choices.",
       steps: [
         "A word or its meaning appears",
         "Pick the right answer, or press 1, 2, 3 or 4",
@@ -692,8 +686,6 @@ export const en = {
       rule: "Each round asks one way round or the other, picked at random.",
     },
     "sentence-building": {
-      description:
-        "See a sentence in your language and put the words of its {language} translation in order.",
       steps: [
         "A sentence appears, with its words shuffled below",
         "Tap the words in order, or press Enter on one. Backspace takes the last back",
@@ -702,8 +694,6 @@ export const en = {
       rule: "Sentences have 3 to 8 words.",
     },
     "matching-pairs": {
-      description:
-        "Twelve tiles, six words and their meanings. Pair each word with its meaning.",
       steps: [
         "Tap a word, or a meaning",
         "Tap the tile it pairs with",
@@ -712,8 +702,6 @@ export const en = {
       rule: "The time is for the whole board, and each new board gives you a little less. Clearing a board is a stage.",
     },
     "typing-race": {
-      description:
-        "Type {language} words or whole sentences against the clock, as fast and as accurately as you can.",
       /** Avalanche run's, on the web (#863) and in the mobile app (#1187). The rule's {seconds} is the time between checkpoints (`AVALANCHE.checkpointEveryMs`). */
       steps: [
         "Type the words as fast as you can",
@@ -723,8 +711,6 @@ export const en = {
       rule: "The run lasts until the snow catches Stik. Every {seconds} seconds the slope gets steeper and the snow speeds up. Accents, capitals and punctuation must match.",
     },
     listening: {
-      description:
-        "Hear a word or a sentence in {language} and answer what you hear. Needs sound.",
       steps: [
         "A word or a sentence is spoken",
         "Answer what you hear: type it, pick it or build it",
@@ -733,8 +719,6 @@ export const en = {
       rule: "Press REPLAY to hear it again and SLOWER to hear it slower. When you type: Space says it again while the box is empty, S says it slower where S isn't a letter you type, and spaces and punctuation don't count. The note sets off once it has been said and reaches Stik in 16 beats; each stage the beat gets faster.",
     },
     numbers: {
-      description:
-        "Travellers ask for a time, a date, a sum, a price or a count in {language}: answer it on their ticket. Needs sound.",
       steps: [
         "A traveller asks for a time, a date, a sum, a price or a count",
         "Type its digits onto the ticket, or pick it from four",
@@ -745,7 +729,6 @@ export const en = {
   } satisfies Record<
     MinigameId,
     {
-      description: string;
       steps: readonly [string, string, string];
       /** The minigame's own rule under the duel's; empty for none. */
       rule: string;
