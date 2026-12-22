@@ -17,8 +17,8 @@ export async function bodyField(
 
   return {
     value:
-      body && typeof body === "object" && name in body
-        ? (body as Record<string, unknown>)[name]
+      body && typeof body === "object" && Object.hasOwn(body, name)
+        ? Reflect.get(body, name)
         : undefined,
   };
 }
