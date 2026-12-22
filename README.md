@@ -247,22 +247,25 @@ Several people or agents can each run the app at once, each on their own emulato
 
 ```sh
 export ANDROID_HOME=~/Library/Android/sdk PATH=~/Library/Android/sdk/emulator:~/Library/Android/sdk/platform-tools:$PATH
-EMU=5586 METRO=8186 API=3186 S=emulator-5586   # yours: the emulator's serial is emulator-<its port>
-emulator @Medium_Phone_API_37.0 -read-only -no-audio -port $EMU &   # -read-only lets instances of one AVD run side by side
+EMU=5586 METRO=8186 API=3186 S=emulator-5586
+emulator @Medium_Phone_API_37.0 -read-only -no-audio -port $EMU </dev/null >/tmp/emulator-$EMU.log 2>&1 &
 adb -s $S wait-for-device; until [ "$(adb -s $S shell getprop sys.boot_completed | tr -d '\r')" = 1 ]; do sleep 2; done
-pnpm dev --port $API --hostname 127.0.0.1 &                         # your own web app
+pnpm dev --port $API --hostname 127.0.0.1 </dev/null >/tmp/web-$API.log 2>&1 &
 echo "EXPO_PUBLIC_API_URL=http://localhost:$API" >> apps/mobile/.env.development.local
-adb -s $S reverse tcp:$API tcp:$API                                 # the emulator's localhost:$API is the Mac's
-adb -s $S reverse tcp:$METRO tcp:$METRO                             # the same for Metro
-adb -s $S uninstall com.fluencyarcade.app                           # drop the AVD's old build and the Metro address it saved
-pnpm --filter @fluency-arcade/mobile android --port $METRO --device $S &   # builds the app for Metro on $METRO, installs it and keeps Metro running
-until adb -s $S shell pm path com.fluencyarcade.app >/dev/null 2>&1; do sleep 5; done   # wait for the install
+adb -s $S reverse tcp:$API tcp:$API
+adb -s $S reverse tcp:$METRO tcp:$METRO
+adb -s $S uninstall com.fluencyarcade.app
+pnpm --filter @fluency-arcade/mobile android --port $METRO --device $S </dev/null >/tmp/metro-$METRO.log 2>&1 &
+until adb -s $S shell pm path com.fluencyarcade.app >/dev/null 2>&1; do sleep 5; done
 adb -s $S shell pm grant com.fluencyarcade.app android.permission.ACCESS_LOCAL_NETWORK
-adb -s $S shell am start -S -n com.fluencyarcade.app/.MainActivity  # open the app afresh
+adb -s $S shell input keyevent KEYCODE_WAKEUP
+adb -s $S shell am start -S -n com.fluencyarcade.app/.MainActivity
 ```
 
+- `S` is the emulator's serial, `emulator-<its port>`. `-read-only` lets instances of one AVD run side by side. `adb reverse` makes the emulator's `localhost:$API` and `localhost:$METRO` the Mac's. The `until` loops wait for the boot and for the install. `KEYCODE_WAKEUP` turns the screen on (the app waits while it is off) and `am start -S` opens the app afresh.
+- The background lines take `</dev/null`, or a terminal suspends them (`suspended (tty input)`) and the install never comes; their output goes to `/tmp/emulator-$EMU.log`, `/tmp/web-$API.log` and `/tmp/metro-$METRO.log`.
 - Without `ANDROID_HOME` the build stops with "SDK location not found".
-- The emulator's AVD image may hold a build of the app made for another Metro port, which keeps the Metro address it saved; it then shows "Unable to load script" until you uninstall it. In a `-read-only` instance the uninstall stays in your instance.
+- The emulator's AVD image may hold a build of the app made for another Metro port, which keeps the Metro address it saved; it then shows "Unable to load script" until you uninstall it (the `uninstall` line). In a `-read-only` instance the uninstall stays in your instance.
 - Android 17 (API 37) asks the app for local network access on its first launch and loads nothing until it has it: the `pm grant` line allows it (tapping **Allow** does too).
 - `expo run:android` sets up `adb reverse` for its Metro port on every running emulator, so use a Metro port no one else uses.
 - `adb -s $S emu screenrecord screenshot shot.png` takes a screenshot; `adb exec-out screencap` can show the app black.
