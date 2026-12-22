@@ -728,6 +728,11 @@ export const ja = {
       saving: "保存中…",
       failed: "言語を保存できませんでした。もう一度お試しください。",
     },
+    reminder: {
+      title: "通知",
+      body: "今日のデイリーが待っています。連続記録を続けよう！",
+      channel: "デイリーのお知らせ",
+    },
     page: {
       title: "アカウント",
       pageTitle: "アカウント",
