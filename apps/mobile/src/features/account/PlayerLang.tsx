@@ -12,6 +12,7 @@ import { PixelButton } from "@/components/ui/PixelButton";
 import { PixelDialog } from "@/components/ui/PixelDialog";
 import { ToggleRow } from "@/components/ui/ToggleRow";
 import { usePlayerLang } from "@/features/language/usePlayerLang";
+import { unlessBusy } from "@/lib/unlessBusy";
 import { useInFlight } from "@/lib/useInFlight";
 import { colors, fonts } from "@/theme/theme";
 
@@ -100,7 +101,11 @@ function PlayerLangDialog({
   };
 
   return (
-    <PixelDialog title={t("account.playerLang.title")} onClose={onClose}>
+    <PixelDialog
+      title={t("account.playerLang.title")}
+      // Open until the save answers: it may then open the language step.
+      onClose={unlessBusy(saving != null, onClose)}
+    >
       <View style={styles.body}>
         <ToggleRow
           label={t("account.playerLang.label")}
