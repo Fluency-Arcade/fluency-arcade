@@ -42,7 +42,7 @@ export function useLevelCheck(
 ) {
   const { setLevelDifficulty, finishLevelCheck } = useSettings();
   const queryClient = useQueryClient();
-  const leaving = useInFlight<"leave">();
+  const leaving = useInFlight<"leave" | "lesson">();
   const navigation = useNavigation();
   const router = useRouter();
   // One promise per pack (`loadPack` shares it), so `use` waits once.
@@ -125,9 +125,13 @@ export function useLevelCheck(
 
     if (where === null) {
       dispatch({ type: "readsScript" });
-    } else if (opensScriptLesson(packId)) {
-      finish("easy");
-      router.push("/read");
+    } else if (opensScriptLesson(pack)) {
+      // Once per press: a double tap's second CONTINUE would push a second lesson.
+      if (leaving.start("lesson")) {
+        finishLevelCheck("easy");
+        onDone?.();
+        router.push("/read");
+      }
     } else {
       begin(WHERE_ANSWERS[where]);
     }
