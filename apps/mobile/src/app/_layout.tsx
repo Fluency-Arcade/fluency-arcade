@@ -30,14 +30,11 @@ import { colors } from "@/theme/theme";
 
 // Hermes has no Intl.PluralRules, which use-intl needs for the shared ICU
 // plural messages ("# ITEMS", "Due again in # days"): the polyfill adds it,
-// with the rules of every interface language (`INTERFACE_LANGS`; ADR 0023, ADR 0037).
-// Matt approved it (2026-12-08). Formatters are made at render, after every
-// import has run.
+// with the rules of every interface language (`PLURAL_RULES`; ADR 0023,
+// ADR 0037). Matt approved it (2026-12-08). Formatters are made at render,
+// after every import has run.
 import "@formatjs/intl-pluralrules/polyfill.js";
-import "@formatjs/intl-pluralrules/locale-data/en.js";
-import "@formatjs/intl-pluralrules/locale-data/es.js";
-import "@formatjs/intl-pluralrules/locale-data/fr.js";
-import "@formatjs/intl-pluralrules/locale-data/ko.js";
+import "@/i18n/pluralRules";
 
 // Crash and error reports, with the web's privacy (ADR 0020,
 // `apps/web/src/config/sentry.ts`): with no EXPO_PUBLIC_SENTRY_DSN (a
