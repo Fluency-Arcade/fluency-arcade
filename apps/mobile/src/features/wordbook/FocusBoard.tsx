@@ -2,19 +2,21 @@ import type { DueNow } from "@fluency-arcade/core/features/wordbook/dueToday";
 import type { FocusToday } from "@fluency-arcade/core/features/wordbook/wordbook";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useRouter } from "expo-router";
-import { StyleSheet, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { PixelButton } from "@/components/ui/PixelButton";
-import { colors, pixelShadow } from "@/theme/theme";
 
 import { boardStyles } from "./boardStyles";
 import { DuePractice } from "./DuePractice";
+import { focusStyles } from "./focusStyles";
 import { TroubleWords } from "./TroubleWords";
+import { WeakestTopic } from "./WeakestTopic";
 
 /**
  * FOCUS TODAY (round 56, option F, board Wb56FPhone), as the web's: one
- * wide PRACTISE N DUE over the DUE items, then the trouble words. A new
+ * wide PRACTISE N DUE over the DUE items, then the trouble words and the
+ * weakest topic (#1056), left out when there is none. A new
  * account, with nothing answered: a line and PLAY.
  */
 export function FocusBoard({
@@ -42,6 +44,7 @@ export function FocusBoard({
         <>
           <DuePractice pack={pack} due={due} answerMs={today.answerMs} />
           <TroubleWords pack={pack} trouble={today.trouble} />
+          {today.weakTopic && <WeakestTopic weak={today.weakTopic} />}
         </>
       ) : (
         <>
@@ -49,23 +52,11 @@ export function FocusBoard({
           <PixelButton
             label={t("wordbook.play")}
             onPress={() => router.push("/arcade")}
-            style={styles.action}
-            labelStyle={styles.actionLabel}
+            style={focusStyles.action}
+            labelStyle={focusStyles.actionLabel}
           />
         </>
       )}
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  // The board's smaller gold action: 44 high, ink shadow.
-  action: {
-    alignSelf: "flex-start",
-    height: 44,
-    paddingHorizontal: 22,
-    paddingVertical: 0,
-    boxShadow: pixelShadow(4, colors.ink),
-  },
-  actionLabel: { fontSize: 16 },
-});

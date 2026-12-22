@@ -1,6 +1,6 @@
 import { StyleSheet } from "react-native";
 
-import { colors } from "@/theme/theme";
+import { colors, pixelShadow } from "@/theme/theme";
 
 /** One trouble word's row height (`boards.module.css`, phone). */
 const TROUBLE_ROW = 48;
@@ -35,4 +35,22 @@ export const focusStyles = StyleSheet.create({
   // The fifth row sits on the box's own border.
   lastRow: { borderBottomWidth: 0 },
   troubleWord: { flex: 1, gap: 1, minWidth: 0 },
+  // WEAKEST TOPIC: the name and its SOLID words beside PLAY.
+  weakRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 12,
+    minHeight: 52,
+  },
+  weakTopic: { flexShrink: 1, gap: 4, minWidth: 0 },
+  // The board's smaller gold action (PLAY): 44 high, ink shadow.
+  action: {
+    alignSelf: "flex-start",
+    height: 44,
+    paddingHorizontal: 22,
+    paddingVertical: 0,
+    boxShadow: pixelShadow(4, colors.ink),
+  },
+  actionLabel: { fontSize: 16 },
 });
