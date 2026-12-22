@@ -26,8 +26,15 @@ const ticketNo = (roundNo: number) => String(roundNo + 1).padStart(2, "0");
 /** Printed PAID, the ticket lifts to the traveller (the web's `lift`). */
 const LIFT = { ms: 360, steps: 4, y: -24 };
 
-/** The ready screen's ticket in the printer: blank and greyed out, ANSWER WHAT THEY ASK FOR. */
-export function BlankTicket() {
+/** The four blank answers of PICK's ready ticket: shown blank before the first round. */
+const BLANK_PICKS = ["1", "2", "3", "4"];
+
+/**
+ * The ready screen's ticket in the printer: blank and greyed out, ANSWER
+ * WHAT THEY ASK FOR, with the boxes or, given PICK's `sample` round (#1038),
+ * four blank answers, so the ticket keeps its height as the round starts.
+ */
+export function BlankTicket({ sample }: { sample: Round | null }) {
   const t = useTranslations();
 
   return (
@@ -37,7 +44,17 @@ export function BlankTicket() {
       ask={t("numbers.readyAsk")}
       blank
     >
-      <Cells kind="time" shown="" next={null} />
+      {sample ? (
+        <ChoiceControls
+          round={{ ...sample, options: BLANK_PICKS }}
+          phase="idle"
+          outcome={null}
+          onSubmit={() => undefined}
+          compact
+        />
+      ) : (
+        <Cells kind="time" shown="" next={null} />
+      )}
     </TicketFrame>
   );
 }
@@ -95,16 +112,7 @@ export function Ticket({
             onSubmit={onSubmit}
           />
           {paid !== null && (
-            <View
-              accessible
-              accessibilityLabel={said}
-              accessibilityLiveRegion="polite"
-              style={[styles.stamp, !paid && styles.void]}
-            >
-              <Text style={[styles.stampText, !paid && styles.voidText]}>
-                {t(paid ? "numbers.paid" : "numbers.void")}
-              </Text>
-            </View>
+            <Stamp paid={paid} said={said} overPicks={!!round.options} />
           )}
         </TicketFrame>
       </Lift>
@@ -150,6 +158,36 @@ function TicketAnswer({
     </View>
   ) : (
     <AnswerBoxes {...controls} roundNo={roundNo} />
+  );
+}
+
+/** PAID or VOID, stamped on the ticket's top edge; with PICK (#1038) higher, so it doesn't cover the top row's answers. Read out as `said`. */
+function Stamp({
+  paid,
+  said,
+  overPicks,
+}: {
+  paid: boolean;
+  said: string | undefined;
+  overPicks: boolean;
+}) {
+  const t = useTranslations();
+
+  return (
+    <View
+      accessible
+      accessibilityLabel={said}
+      accessibilityLiveRegion="polite"
+      style={[
+        styles.stamp,
+        overPicks && styles.overPicks,
+        !paid && styles.void,
+      ]}
+    >
+      <Text style={[styles.stampText, !paid && styles.voidText]}>
+        {t(paid ? "numbers.paid" : "numbers.void")}
+      </Text>
+    </View>
   );
 }
 
@@ -199,6 +237,8 @@ const styles = StyleSheet.create({
     borderWidth: BORDER,
     borderColor: colors.playerInk,
   },
+  // Over the ticket's edge, clear of PICK's top row.
+  overPicks: { top: -32 },
   void: { borderColor: colors.rivalInk },
   stampText: {
     fontFamily: fonts.pixelBold,
