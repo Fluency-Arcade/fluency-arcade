@@ -2,6 +2,7 @@ import { RACE, RULES } from "@fluency-arcade/core/config/game";
 import {
   initialRace,
   raceReducer,
+  secondsShown,
 } from "@fluency-arcade/core/game/minigames/typing-race/race";
 import { runsLow } from "@fluency-arcade/core/game/minigames/typing-race/raceInput";
 import { raceRounds } from "@fluency-arcade/core/game/minigames/typing-race/raceRounds";
@@ -46,7 +47,7 @@ export function useRace(
     dispatch({ type: "loadBest", best });
   }, [best]);
 
-  useSaveGame(
+  const { leave } = useSaveGame(
     {
       startedAt,
       played: raceRounds(state).length > 0,
@@ -119,6 +120,12 @@ export function useRace(
     dispatch({ type: "countdown" });
   };
 
+  /** BACK during the run or at game over: sent as leaving it is, then the ready screen (#1175). */
+  const toReady = () => {
+    leave();
+    dispatch({ type: "ready" });
+  };
+
   /** What the input holds now. More text is dealt whenever the run is low on it. */
   const type = (value: string) => {
     const draw = drawRef.current;
@@ -134,5 +141,12 @@ export function useRace(
   /** Enter finishes the word typed so far, as Space does. */
   const enter = () => dispatch({ type: "enter", at: performance.now() });
 
-  return { state, secondsLeft, start, type, enter };
+  return {
+    state,
+    secondsLeft: secondsShown(phase, secondsLeft),
+    start,
+    toReady,
+    type,
+    enter,
+  };
 }

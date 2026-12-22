@@ -128,6 +128,9 @@ export function useWordbies(
   const start = () =>
     dispatch({ type: "countdown", difficulty, answerBy: "type" });
 
+  /** BACK to the ready screen (#1175); the screen sends the run first, as leaving does. */
+  const ready = () => dispatch({ type: "ready" });
+
   /** An answer entered; the input keeps what was typed while a wrong answer's stun locks it. */
   const answer = (given: string) =>
     send(answerAction(stateRef.current, pack, given, performance.now()));
@@ -136,7 +139,7 @@ export function useWordbies(
   const room = (walk: number, wordbie: number, tag: number) =>
     dispatch({ type: "room", walk, wordbie, tag });
 
-  return { state, start, answer, room };
+  return { state, start, ready, answer, room };
 }
 
 /** Plays a run's sounds (ADR 0016): each change in what it shows plays the sounds `wordbiesSounds` picks for it, once, unless sound is off. */

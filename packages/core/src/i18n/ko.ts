@@ -404,6 +404,7 @@ export const ko = {
     logoAria: "{game}: 다른 언어 선택",
     back: "뒤로",
     backAria: "뒤로",
+    backToReadyAria: "게임 시작 화면으로 돌아가기",
     areasLabel: "메뉴",
     arcade: "아케이드",
     arcadeTitle: "아케이드",

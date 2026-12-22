@@ -13,6 +13,7 @@ import { DuelFrame } from "@/features/duel/DuelFrame";
 import { GameOverPanel } from "@/features/duel/GameOverPanel";
 import { Hud } from "@/features/duel/Hud";
 import { HurtFlash } from "@/features/duel/HurtFlash";
+import { useGameBack } from "@/features/duel/useGameBack";
 import { useSaveDuel } from "@/features/duel/useSaveGame";
 import { LevelNudge } from "@/features/level-check/LevelNudge";
 import { useSoloDuel } from "@/game/useSoloDuel";
@@ -39,7 +40,7 @@ export function TicketOfficeScreen({
   const t = useTranslations();
   const packId = pack.meta.id;
   const { data: best = null } = useQuery(bestQuery(packId, "numbers"));
-  const { state, fuseLit, start, submit, spoken } = useSoloDuel(
+  const { state, fuseLit, start, ready, submit, spoken } = useSoloDuel(
     pack,
     numbersRules,
     // Number prompts are said in the target language and answered in digits: no direction.
@@ -49,11 +50,18 @@ export function TicketOfficeScreen({
   );
   const served = state.rounds.length - missesOf(state.rounds).length;
 
-  useSaveDuel({ packId, minigameId: "numbers", direction: null }, state);
+  const { leave } = useSaveDuel(
+    { packId, minigameId: "numbers", direction: null },
+    state,
+  );
+  const { back, label } = useGameBack(state.phase, true, onBack, () => {
+    leave();
+    ready();
+  });
 
   return (
     <Screen game>
-      <DuelFrame onBack={onBack} jolt={state.hurtKey}>
+      <DuelFrame onBack={back} backLabel={label} jolt={state.hurtKey}>
         <Hud state={state} arcade combo />
         {state.phase === "gameOver" ? (
           <>

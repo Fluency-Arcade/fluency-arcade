@@ -37,6 +37,7 @@ import { dueQuery, missedQuery } from "./duelReads";
 import { GameOverPanel } from "./GameOverPanel";
 import { Hud } from "./Hud";
 import { HurtFlash } from "./HurtFlash";
+import { useGameBack } from "./useGameBack";
 import { useSaveDuel } from "./useSaveGame";
 
 /**
@@ -76,7 +77,7 @@ export function Duel({
   const kinds = promptKindsOf(minigameId, direction, text);
   const { data: due } = useQuery({ ...dueQuery(packId, kinds), enabled });
   const { data: missed } = useQuery({ ...missedQuery(packId, kinds), enabled });
-  const { state, fuseLit, start, submit, spoken } = useSoloDuel(
+  const { state, fuseLit, start, ready, submit, spoken } = useSoloDuel(
     pack,
     MINIGAME_RULES[minigameId],
     { direction, difficulty, text, topic },
@@ -88,15 +89,21 @@ export function Duel({
     },
   );
 
-  useSaveDuel(
+  const { leave } = useSaveDuel(
     { packId, minigameId, direction: duelDirection(minigameId, direction) },
     state,
   );
+  // Dance-off on the ARCADE list steps back to its settings; a practice duel has none.
+  const { back, label } = useGameBack(state.phase, arcade, onBack, () => {
+    leave();
+    ready();
+  });
 
   return (
     <Screen game>
       <DuelFrame
-        onBack={onBack}
+        onBack={back}
+        backLabel={label}
         jolt={state.hurtKey}
         scroll={
           dance ? (state.phase === "gameOver" ? "fixed" : "grow") : undefined

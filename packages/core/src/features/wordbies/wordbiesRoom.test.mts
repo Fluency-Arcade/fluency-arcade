@@ -30,7 +30,15 @@ const round = (id: string): Round => ({
 });
 
 const play = (...actions: WordbiesAction[]): WordbiesState =>
-  actions.reduce(wordbiesReducer, initialWordbies());
+  actions.reduce(
+    wordbiesReducer,
+    // In the countdown, where GO can start the run.
+    wordbiesReducer(initialWordbies(), {
+      type: "countdown",
+      difficulty: "normal",
+      answerBy: "type",
+    }),
+  );
 
 const spawn = (id: string, at: number): WordbiesAction => ({
   type: "spawn",

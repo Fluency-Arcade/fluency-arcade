@@ -17,6 +17,7 @@ import {
   raceScore,
   type RaceState,
   runLength,
+  secondsShown,
   timeBarLit,
 } from "./race.ts";
 import { raceMisses, raceRounds } from "./raceRounds.ts";
@@ -398,5 +399,45 @@ describe("the time left", () => {
     assert.equal(timeBarLit(RACE.runMs - 1), FUSE_SEGMENTS);
     assert.equal(timeBarLit(1), 1);
     assert.equal(timeBarLit(0), 0);
+  });
+});
+
+describe("ready, BACK from a run to its ready screen (#1175)", () => {
+  it("takes a run under way back to the ready screen, with nothing typed", () => {
+    const typing = run(started(WORDS), type("사과 ", 2000), {
+      type: "loadBest",
+      best: 30,
+    });
+    const ready = run(typing, { type: "ready" });
+
+    assert.equal(ready.phase, "idle");
+    assert.deepEqual(ready.done, []);
+    assert.deepEqual(ready.words, []);
+    assert.equal(ready.best, 30);
+  });
+
+  it("takes game over back to the ready screen", () => {
+    const over = run(started(WORDS), { type: "timeUp" });
+
+    assert.equal(over.phase, "gameOver");
+    assert.equal(run(over, { type: "ready" }).phase, "idle");
+  });
+
+  it("does nothing on the ready screen", () => {
+    const idle = initialRace();
+
+    assert.equal(raceReducer(idle, { type: "ready" }), idle);
+  });
+});
+
+describe("secondsShown, the phone app's clock", () => {
+  it("shows a full clock on the ready screen and in the countdown, whatever a late tick left", () => {
+    assert.equal(secondsShown("idle", 22), RACE.runMs / 1000);
+    assert.equal(secondsShown("countdown", 0), RACE.runMs / 1000);
+  });
+
+  it("shows the time left during a run and at game over", () => {
+    assert.equal(secondsShown("playing", 22), 22);
+    assert.equal(secondsShown("gameOver", 0), 0);
   });
 });

@@ -38,8 +38,11 @@ const round = (id: string): Round => ({
 const play = (...actions: WordbiesAction[]): WordbiesState =>
   actions.reduce(wordbiesReducer, initialWordbies());
 
-/** A run that started at 0 ms. */
-const started: WordbiesAction[] = [{ type: "start", at: 0 }];
+/** A run that started at 0 ms, through the countdown. */
+const started: WordbiesAction[] = [
+  { type: "countdown", difficulty: "normal", answerBy: "type" },
+  { type: "start", at: 0 },
+];
 
 describe("waveOf", () => {
   it("starts with 5 Wordbies walking 14 s, 2.8 s apart, on NORMAL with TYPE", () => {
@@ -102,7 +105,7 @@ describe("a run's difficulty and ANSWER BY", () => {
   it("set how fast its Wordbies walk and how far apart they set off", () => {
     const s = play(
       { type: "countdown", difficulty: "easy", answerBy: "pick" },
-      ...started,
+      { type: "start", at: 0 },
       { type: "spawn", round: round("night"), at: 0 },
       // Not yet due: wave 1's gap is 2.835 s on EASY with PICK.
       { type: "spawn", round: round("rain"), at: 2_834 },
@@ -303,7 +306,7 @@ describe("answering", () => {
 describe("answering by PICK (#977)", () => {
   const picking: WordbiesAction[] = [
     { type: "countdown", difficulty: "normal", answerBy: "pick" },
-    ...started,
+    { type: "start", at: 0 },
     { type: "spawn", round: round("night"), at: 0 },
     { type: "spawn", round: round("moon"), at: 2_100 },
   ];
@@ -816,5 +819,48 @@ describe("a run started with the account's best", () => {
 
   it("keeps a guest's best null", () => {
     assert.equal(play(...started).best, null);
+  });
+});
+
+describe("ready, BACK from a run to its ready screen (#1175)", () => {
+  const room = { type: "room", walk: 300, wordbie: 40, tag: 60 } as const;
+
+  it("takes a run under way back to the ready screen, keeping the best and the scene's room", () => {
+    const actions: WordbiesAction[] = [
+      room,
+      ...started,
+      { type: "spawn", round: round("a"), at: 0 },
+      { type: "answer", hit: 1, given: "a!", at: 100 },
+      { type: "ready" },
+    ];
+    const ready = actions.reduce(wordbiesReducer, initialWordbies(7));
+
+    assert.equal(ready.phase, "idle");
+    assert.equal(ready.score, 0);
+    assert.deepEqual(ready.rounds, []);
+    assert.equal(ready.best, 7);
+    assert.deepEqual(ready.room, play(room).room);
+  });
+
+  it("takes game over back to the ready screen", () => {
+    const over: WordbiesState = { ...play(...started), phase: "gameOver" };
+
+    assert.equal(wordbiesReducer(over, { type: "ready" }).phase, "idle");
+  });
+
+  it("does nothing on the ready screen", () => {
+    const idle = initialWordbies();
+
+    assert.equal(wordbiesReducer(idle, { type: "ready" }), idle);
+  });
+
+  it("ignores the countdown's late beat and GO once BACK has left it", () => {
+    const ready = play(
+      { type: "countdown", difficulty: "normal", answerBy: "type" },
+      { type: "ready" },
+    );
+
+    assert.equal(wordbiesReducer(ready, { type: "tick" }), ready);
+    assert.equal(wordbiesReducer(ready, { type: "start", at: 1 }), ready);
   });
 });

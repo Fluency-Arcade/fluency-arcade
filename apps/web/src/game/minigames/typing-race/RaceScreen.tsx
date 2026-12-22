@@ -6,10 +6,9 @@ import { useTopic } from "@/features/arcade/topicSetting";
 import { DuelModeBar } from "@/features/duel/DuelModeBar";
 import { KeyboardTip } from "@/features/duel/KeyboardTip.tsx";
 import { ReadyLayer } from "@/features/duel/ReadyStart";
+import { useGameBack } from "@/features/duel/useGameBack";
 import { useKeyboardTip } from "@/features/duel/useKeyboardTip";
 import { type MinigameScreenProps } from "@/game/types";
-import { leavesOnEscape } from "@/lib/keys";
-import { useEscape } from "@/lib/useEscape";
 
 import { AvalancheScene } from "./AvalancheScene";
 import { avalancheView } from "./avalancheView";
@@ -49,7 +48,7 @@ export function RaceScreen({
   // A grammar point from a Learn page plays SENTENCES over the stored text and TOPIC (#1031).
   const text = point ? "sentences" : stored;
   const { topic } = useTopic("typing-race", pack, text);
-  const { state, now, secondsSurvived, start, type, enter } = useRace(
+  const { state, now, secondsSurvived, start, toReady, type, enter } = useRace(
     pack,
     difficulty,
     text,
@@ -66,11 +65,11 @@ export function RaceScreen({
   const avalanche = avalancheView(state, difficulty, now);
 
   useRaceSounds(state, avalanche.chase, now);
-  useEscape(onMenu, { enabled: leavesOnEscape(phase) });
+  const nav = useGameBack(phase, { settings, onMenu, toReady });
 
   return (
     <main className={`${styles.screen} ${styles.arcadeScreen} ${r.screen}`}>
-      <DuelModeBar onMenu={onMenu} />
+      <DuelModeBar backAria={nav.backAria} onMenu={nav.back} />
       <div className={styles.board}>
         {phase !== "gameOver" && (
           <>

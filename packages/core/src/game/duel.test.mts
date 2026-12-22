@@ -295,3 +295,51 @@ describe("a daily challenge", () => {
     assert.equal(state.fuseMs, startFuse);
   });
 });
+
+describe("ready, BACK from a duel to its ready screen (#1175)", () => {
+  const playing = () =>
+    duelReducer(
+      duelReducer(initialDuel(dealt, { minigame: "numbers" }), {
+        type: "countdown",
+      }),
+      { type: "start", round: decided, at: 5000 },
+    );
+
+  it("takes a live round back to a fresh ready screen", () => {
+    const missed = duelReducer(playing(), {
+      type: "resolve",
+      loser: "you",
+      reason: "wrong",
+      given: "d",
+      at: 6000,
+    });
+
+    assert.equal(missed.hearts.you, 2);
+    const ready = duelReducer(missed, { type: "ready" });
+
+    assert.equal(ready.phase, "idle");
+    assert.equal(ready.hearts.you, 3);
+    assert.deepEqual(ready.rounds, []);
+    assert.equal(ready.score, 0);
+  });
+
+  it("takes game over back to the ready screen, keeping the best", () => {
+    const over: DuelState = { ...playing(), phase: "gameOver", best: 40 };
+    const ready = duelReducer(over, { type: "ready" });
+
+    assert.equal(ready.phase, "idle");
+    assert.equal(ready.best, 40);
+  });
+
+  it("deals the next duel's cast on the ready screen", () => {
+    const over: DuelState = { ...playing(), phase: "gameOver" };
+
+    assert.equal(duelReducer(over, { type: "ready" }).castSeed, 5000);
+  });
+
+  it("does nothing on the ready screen", () => {
+    const idle = initialDuel(dealt, { minigame: "numbers" });
+
+    assert.equal(duelReducer(idle, { type: "ready" }), idle);
+  });
+});
