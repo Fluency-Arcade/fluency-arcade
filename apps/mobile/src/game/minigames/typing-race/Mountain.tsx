@@ -7,11 +7,11 @@ import { useSpriteClock } from "@/lib/useSpriteClock";
 import ground from "../../../../assets/brand/avalanche/mountain-ground.png";
 import hills from "../../../../assets/brand/avalanche/mountain-hills.png";
 import sky from "../../../../assets/brand/avalanche/mountain-sky.png";
-import { LAYER, pt, SCROLL } from "./avalancheLayout";
+import { LAYER_HEIGHT, LAYER_WIDTH, pt, SCROLL } from "./avalancheLayout";
 
 const SHEETS = { sky, hills, ground } as const;
 
-/** Copies of a sheet side by side: enough to cover a tablet's card (720) with one sheet's width to scroll by. */
+/** Copies of a sheet side by side: enough to cover a phone on its side with one sheet's width to scroll by. */
 const COPIES = [0, 1, 2] as const;
 
 /**
@@ -30,7 +30,7 @@ function Layer({
   const reduceMotion = useReduceMotion();
   const { ms, steps } = SCROLL[layer];
   const clock = useSpriteClock({ ms, still: still || reduceMotion });
-  const translateX = clock.interpolate(stepRange(steps, 0, -pt(LAYER.width)));
+  const translateX = clock.interpolate(stepRange(steps, 0, -pt(LAYER_WIDTH)));
 
   return (
     <Animated.View style={[styles.layer, { transform: [{ translateX }] }]}>
@@ -39,7 +39,7 @@ function Layer({
           key={i}
           source={SHEETS[layer]}
           fadeDuration={0}
-          style={styles.sheet}
+          style={{ width: pt(LAYER_WIDTH), height: pt(LAYER_HEIGHT[layer]) }}
         />
       ))}
     </Animated.View>
@@ -59,5 +59,4 @@ export function Mountain({ still }: { still: boolean }) {
 
 const styles = StyleSheet.create({
   layer: { position: "absolute", bottom: 0, left: 0, flexDirection: "row" },
-  sheet: { width: pt(LAYER.width), height: pt(LAYER.height) },
 });

@@ -21,8 +21,14 @@ export interface Pose {
 /** The sky sheet's own colour, above where the sheet ends. */
 export const SKY = "#a8f0e4";
 
-/** Each mountain layer, and how long one sheet's width takes to scroll by, in how many steps. */
-export const LAYER = { width: 384, height: 120 } as const;
+/**
+ * Each mountain layer's sheet: 384 art pixels wide and, in the app, only its
+ * drawn rows above the scene's bottom (the web's are 120 tall, transparent
+ * above the hills and the slope), so each scroll step blends fewer pixels.
+ * And how long one sheet's width takes to scroll by, in how many steps.
+ */
+export const LAYER_WIDTH = 384;
+export const LAYER_HEIGHT = { sky: 120, hills: 62, ground: 24 } as const;
 export const SCROLL = {
   sky: { ms: 60_000, steps: 384 },
   hills: { ms: 14_000, steps: 384 },
