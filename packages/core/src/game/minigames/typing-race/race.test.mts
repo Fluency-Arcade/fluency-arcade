@@ -1,5 +1,5 @@
 /**
- * Unit tests for Typing race's rules: typing words against the clock, WPM
+ * Unit tests for Typing race's rules: typing words until the run stops, WPM
  * and accuracy, and what a run puts in the round log.
  *
  *   pnpm test
@@ -7,7 +7,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { FUSE_SEGMENTS, RACE, RULES } from "../../../config/game.ts";
+import { RULES } from "../../../config/game.ts";
 import { isKindOf, promptKindFor, wayOf } from "../shared/ids.ts";
 import {
   clockText,
@@ -17,8 +17,6 @@ import {
   raceScore,
   type RaceState,
   runLength,
-  secondsShown,
-  timeBarLit,
 } from "./race.ts";
 import { raceMisses, raceRounds } from "./raceRounds.ts";
 import type { RacePiece } from "./raceText.ts";
@@ -38,11 +36,8 @@ const sentence = (id: string, item: string, text: string): RacePiece => ({
 const run = (state: RaceState, ...actions: RaceAction[]) =>
   actions.reduce(raceReducer, state);
 
-/** A run started at 1000 ms on these pieces, on the phone app's one-minute clock or (null) Avalanche run's none. */
-function started(
-  pieces: RacePiece[],
-  runMs: number | null = RACE.runMs,
-): RaceState {
+/** A run started at 1000 ms on these pieces. */
+function started(pieces: RacePiece[]): RaceState {
   const ticks = Array.from({ length: RULES.countdownFrom }, (): RaceAction => ({
     type: "tick",
   }));
@@ -51,7 +46,6 @@ function started(
     type: "start",
     pieces,
     at: 1000,
-    runMs,
   });
 }
 
@@ -150,18 +144,12 @@ describe("a run", () => {
     assert.equal(raceRounds(state).length, 1);
   });
 
-  it("takes no typing after the clock's end", () => {
-    const state = run(started(WORDS), type("사과 ", 1000 + RACE.runMs));
-
-    assert.equal(state.done.length, 0);
-  });
-
-  it("runs on with no clock until it stops (Avalanche run, #923)", () => {
+  it("runs on with no time limit until it stops (#923)", () => {
     const state = run(
-      started(WORDS, null),
-      type("사과 ", 1000 + RACE.runMs * 3),
-      { type: "stop", at: 1000 + RACE.runMs * 4 },
-      type("학교 ", 1000 + RACE.runMs * 5),
+      started(WORDS),
+      type("사과 ", 181_000),
+      { type: "stop", at: 241_000 },
+      type("학교 ", 301_000),
     );
 
     assert.deepEqual(
@@ -221,12 +209,11 @@ describe("a run", () => {
 });
 
 describe("runLength", () => {
-  it("is the time from GO, up to the stop or the clock's end", () => {
-    const endless = started(WORDS, null);
+  it("is the time from GO, up to the stop", () => {
+    const endless = started(WORDS);
 
     assert.equal(runLength(endless, 91_000), 90_000);
     assert.equal(runLength({ ...endless, stoppedAt: 31_000 }, 91_000), 30_000);
-    assert.equal(runLength(started(WORDS), 91_000), RACE.runMs);
     assert.equal(runLength(endless, 500), 0);
   });
 });
@@ -240,17 +227,18 @@ describe("the scores", () => {
       type("친구 ", 2500),
     );
 
-    assert.deepEqual(raceScore(state), {
+    // Two words right over the run's first minute.
+    assert.deepEqual(raceScore(state, 61_000), {
       right: 2,
       finished: 3,
-      wpm: Math.round((2 * 60_000) / RACE.runMs),
+      wpm: 2,
       accuracy: 67,
     });
   });
 
-  it("count WPM over the time a run with no clock has lasted, to its stop", () => {
+  it("count WPM over the time the run has lasted, to its stop", () => {
     // Two words right in 30 s is 4 WPM; stopped at 0:45, 2.67 rounds to 3.
-    const typed = run(started(WORDS, null), type("사과 학교 ", 1500));
+    const typed = run(started(WORDS), type("사과 학교 ", 1500));
 
     assert.equal(raceScore(typed, 31_000).wpm, 4);
     assert.equal(raceScore({ ...typed, stoppedAt: 46_000 }).wpm, 3);
@@ -273,6 +261,7 @@ describe("the scores", () => {
         started(WORDS),
         { type: "loadBest", best },
         type("사과 학교 ", 1500),
+        { type: "stop", at: 61_000 },
         { type: "timeUp" },
       );
 
@@ -287,8 +276,9 @@ describe("the scores", () => {
       initialRace(),
       { type: "loadBest", best: 1 },
       { type: "countdown" },
-      { type: "start", pieces: WORDS, at: 1000, runMs: RACE.runMs },
+      { type: "start", pieces: WORDS, at: 1000 },
       type("사과 학교 ", 1500),
+      { type: "stop", at: 61_000 },
       { type: "timeUp" },
     );
 
@@ -387,18 +377,11 @@ describe("word history", () => {
   });
 });
 
-describe("the time left", () => {
+describe("clockText", () => {
   it("reads as m:ss", () => {
     assert.equal(clockText(60), "1:00");
     assert.equal(clockText(13), "0:13");
     assert.equal(clockText(0), "0:00");
-  });
-
-  it("burns the time bar down a segment at a time, empty at 0", () => {
-    assert.equal(timeBarLit(RACE.runMs), FUSE_SEGMENTS);
-    assert.equal(timeBarLit(RACE.runMs - 1), FUSE_SEGMENTS);
-    assert.equal(timeBarLit(1), 1);
-    assert.equal(timeBarLit(0), 0);
   });
 });
 
@@ -427,17 +410,5 @@ describe("ready, BACK from a run to its ready screen (#1175)", () => {
     const idle = initialRace();
 
     assert.equal(raceReducer(idle, { type: "ready" }), idle);
-  });
-});
-
-describe("secondsShown, the phone app's clock", () => {
-  it("shows a full clock on the ready screen and in the countdown, whatever a late tick left", () => {
-    assert.equal(secondsShown("idle", 22), RACE.runMs / 1000);
-    assert.equal(secondsShown("countdown", 0), RACE.runMs / 1000);
-  });
-
-  it("shows the time left during a run and at game over", () => {
-    assert.equal(secondsShown("playing", 22), 22);
-    assert.equal(secondsShown("gameOver", 0), 0);
   });
 });

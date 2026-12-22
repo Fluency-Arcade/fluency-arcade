@@ -325,28 +325,18 @@ export const ko = {
     comboAria: "콤보 {n}",
   },
   race: {
-    appName: "타자 경주",
-    appSteps: [
-      "단어를 최대한 빨리 입력하세요",
-      "스페이스를 누르면 틀려도 다음 단어로 넘어가요",
-      "시간이 끝나기 전에 맞게 입력한 단어가 점수가 돼요",
-    ],
-    appRule:
-      "어느 난이도든 똑같이 1분이에요. 악센트, 대소문자, 문장 부호까지 맞아야 해요.",
     texts: {
       words: "단어",
       sentences: "문장",
     },
     textLabel: "입력할 문장",
     inputLabel: "문장을 입력하세요",
-    timeLeftAria: "남은 시간 {n, plural, other {#초}}",
     timeSurvivedAria: "버틴 시간 {n, plural, other {#초}}",
     wpm: "WPM",
     wpmAria: "분당 {n, plural, other {#단어}}",
     accuracy: "{n}%",
     accuracyAria: "정확도 {n}퍼센트",
     best: "최고 {n} WPM",
-    timesUp: "시간 끝",
     result: "{wpm} WPM · {accuracy}%",
     words: "{n}단어",
     oneWord: "1단어",
@@ -554,8 +544,6 @@ export const ko = {
   },
   minigameInfo: {
     "word-strike": {
-      description:
-        "단어를 보고 번역을 입력한 뒤 시간이 끝나기 전에 엔터를 누르세요.",
       steps: [
         "단어가 나와요",
         "시간이 끝나기 전에 {language}로 입력하고 엔터를 누르세요",
@@ -564,8 +552,6 @@ export const ko = {
       rule: "방향을 바꿔서 양쪽으로 연습하세요.",
     },
     "gap-guard": {
-      description:
-        "{language} 문장의 빈칸을 채우세요. 보기 세 개 중 하나가 정답이에요.",
       steps: [
         "문장에서 한 조각이 빠져 있어요",
         "빠진 조각을 고르거나 1, 2, 3을 누르세요",
@@ -574,7 +560,6 @@ export const ko = {
       rule: "",
     },
     "multiple-choice": {
-      description: "단어나 그 뜻을 보고 보기 네 개 중에서 정답을 고르세요.",
       steps: [
         "단어나 그 뜻이 나와요",
         "정답을 고르거나 1, 2, 3, 4를 누르세요",
@@ -583,8 +568,6 @@ export const ko = {
       rule: "라운드마다 한쪽 방향으로 무작위로 물어봐요.",
     },
     "sentence-building": {
-      description:
-        "내 언어로 된 문장을 보고 {language} 번역의 단어를 순서대로 놓으세요.",
       steps: [
         "문장이 나오고, 그 아래에 단어가 섞여 있어요",
         "단어를 순서대로 누르거나 단어에서 엔터를 누르세요. 백스페이스는 마지막 단어를 되돌려요",
@@ -593,7 +576,6 @@ export const ko = {
       rule: "문장은 3~8단어예요.",
     },
     "matching-pairs": {
-      description: "타일 12개, 단어 6개와 그 뜻이에요. 단어를 뜻과 짝지으세요.",
       steps: [
         "단어나 뜻을 누르세요",
         "짝이 되는 타일을 누르세요",
@@ -602,8 +584,6 @@ export const ko = {
       rule: "시간은 판 전체에 주어지고, 새 판마다 조금씩 줄어요. 판 하나를 비우면 한 스테이지예요.",
     },
     "typing-race": {
-      description:
-        "{language} 단어나 문장 전체를 시간 안에 최대한 빠르고 정확하게 입력하세요.",
       steps: [
         "단어를 최대한 빨리 입력하세요",
         "스페이스를 누르면 틀려도 다음 단어로 넘어가요",
@@ -612,8 +592,6 @@ export const ko = {
       rule: "눈이 스틱을 잡을 때까지 계속돼요. {seconds}초마다 비탈이 가팔라지고 눈이 빨라져요. 악센트, 대소문자, 문장 부호까지 맞아야 해요.",
     },
     listening: {
-      description:
-        "{language}로 된 단어나 문장을 듣고 들은 것을 답하세요. 소리가 필요해요.",
       steps: [
         "단어나 문장을 말해 줘요",
         "들은 것을 답하세요: 입력하거나, 고르거나, 만드세요",
@@ -622,8 +600,6 @@ export const ko = {
       rule: "다시 들으려면 다시 듣기를, 천천히 들으려면 천천히를 누르세요. 입력할 때: 칸이 비어 있으면 스페이스로 다시 듣고, S가 입력하는 글자가 아니면 S로 천천히 들어요. 띄어쓰기와 문장 부호는 세지 않아요. 음표는 말이 끝나면 출발해서 16박 뒤에 스틱에게 닿아요. 스테이지마다 비트가 빨라져요.",
     },
     numbers: {
-      description:
-        "여행객이 {language}로 시간, 날짜, 합계, 가격, 개수를 물어요: 승차권에 답하세요. 소리가 필요해요.",
       steps: [
         "여행객이 시간, 날짜, 합계, 가격, 개수를 물어요",
         "숫자를 승차권에 입력하거나 네 개 중에서 고르세요",

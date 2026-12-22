@@ -3,7 +3,6 @@ import {
   DEFAULT_DIFFICULTY,
   fuseForStage,
   LISTENING,
-  RACE,
   RULES,
 } from "@fluency-arcade/core/config/game";
 import { beatsPerMinute } from "@fluency-arcade/core/game/minigames/listening/danceOff";
@@ -631,7 +630,7 @@ test("Typing race", async ({ page }) => {
     page.getByRole("img", { name: t("race.accuracyAria", { n: 50 }) }),
   ).toBeVisible();
   // Nothing more typed: the snow catches Stik well inside the minute.
-  await page.clock.fastForward(RACE.runMs);
+  await page.clock.fastForward(60_000);
   await fastForwardTo(page, page.getByText(en.gameOver));
   await page.getByRole("button", { name: en.start }).click();
   await expect(input).toBeEditable();
@@ -697,10 +696,10 @@ test("Avalanche run has no time limit: past 1:00 the slope keeps getting steeper
     await fastForwardTo(page, band(n));
   };
 
-  // 1:00 survived: no time's up, the third checkpoint.
+  // 1:00 survived: no time limit, the third checkpoint.
   await burstsTo(3);
   await expect(clock).toHaveText(/1:0\d/);
-  await expect(page.getByText(en.race.timesUp)).toHaveCount(0);
+  await expect(page.getByText(en.gameOver)).toHaveCount(0);
   await burst();
   // 1:20: steeper again.
   await burstsTo(4);
@@ -767,11 +766,7 @@ test("Avalanche run: the slope gets steeper, the lead meter empties, and the fir
     startedAt: first / 2,
     endedAt: first / 2,
   }));
-  const { caughtAt } = avalancheAt(
-    { startedAt: 0, done: typed },
-    pace,
-    RACE.runMs,
-  );
+  const { caughtAt } = avalancheAt({ startedAt: 0, done: typed }, pace, 60_000);
 
   expect(caughtAt).toBeGreaterThan(first);
   await page.clock.fastForward(first / 2);
@@ -795,7 +790,6 @@ test("Avalanche run: the slope gets steeper, the lead meter empties, and the fir
   await expect(
     page.getByRole("status").getByText(en.race.caught, { exact: true }),
   ).toBeVisible();
-  await expect(page.getByText(en.race.timesUp)).toHaveCount(0);
 });
 
 test.describe("Avalanche run in Korean", () => {

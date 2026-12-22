@@ -1,13 +1,17 @@
-import { AVALANCHE } from "@fluency-arcade/core/config/game";
+/**
+ * What Avalanche run's scene shows at a moment, shared by the web and the
+ * mobile app (#1187). Plain arithmetic, so it runs on Hermes too.
+ */
+import { AVALANCHE } from "../../../config/game.ts";
+import type { Difficulty } from "../../types.ts";
 import {
   inDanger,
   leadPips,
   runChase,
   sledPose,
   streakOf,
-} from "@fluency-arcade/core/game/minigames/typing-race/avalanche";
-import type { RaceState } from "@fluency-arcade/core/game/minigames/typing-race/race";
-import type { Difficulty } from "@fluency-arcade/core/game/types";
+} from "./avalanche.ts";
+import type { RaceState } from "./race.ts";
 
 /** STEEPER! shows this long from a checkpoint. */
 const BAND_MS = 1_500;

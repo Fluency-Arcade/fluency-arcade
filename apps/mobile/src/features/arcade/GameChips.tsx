@@ -1,4 +1,4 @@
-import { RACE_TEXTS } from "@fluency-arcade/core/config/game";
+import { AVALANCHE, RACE_TEXTS } from "@fluency-arcade/core/config/game";
 import { hasListeningSentences } from "@fluency-arcade/core/game/minigames/listening/listeningRounds";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "use-intl";
@@ -22,7 +22,7 @@ const STEP_INDEXES = [0, 1, 2] as const;
 const shown = (settings: readonly (GameSetting | null)[]): GameSetting[] =>
   settings.filter((setting) => setting != null);
 
-/** Typing race's row: difficulty, and WORDS or SENTENCES and TOPIC in SETTINGS. */
+/** Avalanche run's row: difficulty, and WORDS or SENTENCES and TOPIC in SETTINGS. Its HOW TO PLAY is the web's. */
 export function RaceChips({ pack }: { pack: LanguagePack }) {
   const t = useTranslations();
   const { raceText, setRaceText } = useSettings();
@@ -39,8 +39,13 @@ export function RaceChips({ pack }: { pack: LanguagePack }) {
         }),
         topic,
       ])}
-      steps={STEP_INDEXES.map((i) => t(`race.appSteps.${i}`))}
-      rules={[t("race.appRule")]}
+      steps={STEP_INDEXES.map((i) => t(`minigameInfo.typing-race.steps.${i}`))}
+      rules={[
+        // The rule names the time between the run's checkpoints.
+        t("minigameInfo.typing-race.rule", {
+          seconds: AVALANCHE.checkpointEveryMs / 1000,
+        }),
+      ]}
     />
   );
 }

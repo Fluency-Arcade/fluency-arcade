@@ -47,8 +47,8 @@ Learn Korean, Spanish, French, Polish, Japanese or Chinese from English.
 
 THE ARCADE
 • Wordbies: type the word before the Wordbies reach you.
-• Typing race: type words or sentences as fast as you can against the clock.
-• Listening: hear a word and pick what it means.
+• Avalanche run: type fast to keep Stik ahead of the snow; the run lasts until the snow catches him.
+• Dance-off: answer what Boom calls before the beat reaches Stik.
 • Ticket office: travellers ask out loud for times, dates and fares; give them what they asked for.
 Each game has its own difficulty, and the level check finds the right one for you.
 

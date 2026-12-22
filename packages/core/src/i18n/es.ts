@@ -310,19 +310,9 @@ export const es = {
     comboAria: "Combo {n}",
   },
   race: {
-    appName: "Carrera de escritura",
-    appSteps: [
-      "Escribe las palabras lo más rápido que puedas",
-      "Espacio pasa a la siguiente palabra, aunque tengas un error",
-      "Cuentan las palabras bien escritas antes de que acabe el tiempo",
-    ],
-    appRule:
-      "Un minuto, igual en todas las dificultades. Las tildes, las mayúsculas y la puntuación deben coincidir.",
     texts: { words: "PALABRAS", sentences: "FRASES" },
     textLabel: "Texto para escribir",
     inputLabel: "Escribe el texto",
-    timeLeftAria:
-      "Tiempo restante {n, plural, one {# segundo} other {# segundos}}",
     timeSurvivedAria:
       "Tiempo aguantado {n, plural, one {# segundo} other {# segundos}}",
     wpm: "PPM",
@@ -330,7 +320,6 @@ export const es = {
     accuracy: "{n}%",
     accuracyAria: "Precisión {n} por ciento",
     best: "MEJOR {n} PPM",
-    timesUp: "SE ACABÓ EL TIEMPO",
     result: "{wpm} PPM · {accuracy}%",
     words: "{n} PALABRAS",
     oneWord: "1 PALABRA",
@@ -540,8 +529,6 @@ export const es = {
   },
   minigameInfo: {
     "word-strike": {
-      description:
-        "Mira una palabra, escribe su traducción y pulsa Enter antes de que se acabe el tiempo.",
       steps: [
         "Aparece una palabra",
         "Escríbela en {language} y pulsa Enter antes de que se acabe el tiempo",
@@ -550,8 +537,6 @@ export const es = {
       rule: "Cambia la dirección para practicar en los dos sentidos.",
     },
     "gap-guard": {
-      description:
-        "Rellena el hueco de una frase en {language}. Tres opciones, una es correcta.",
       steps: [
         "A una frase le falta una pieza",
         "Elige la pieza que falta, o pulsa 1, 2 o 3",
@@ -560,8 +545,6 @@ export const es = {
       rule: "",
     },
     "multiple-choice": {
-      description:
-        "Mira una palabra o su significado y elige la respuesta correcta entre cuatro opciones.",
       steps: [
         "Aparece una palabra o su significado",
         "Elige la respuesta correcta, o pulsa 1, 2, 3 o 4",
@@ -570,8 +553,6 @@ export const es = {
       rule: "Cada ronda pregunta en un sentido o en el otro, al azar.",
     },
     "sentence-building": {
-      description:
-        "Mira una frase en tu idioma y ordena las palabras de su traducción al {language}.",
       steps: [
         "Aparece una frase, con sus palabras desordenadas debajo",
         "Toca las palabras en orden, o pulsa Enter sobre una. Retroceso quita la última",
@@ -580,8 +561,6 @@ export const es = {
       rule: "Las frases tienen de 3 a 8 palabras.",
     },
     "matching-pairs": {
-      description:
-        "Doce fichas, seis palabras y sus significados. Empareja cada palabra con su significado.",
       steps: [
         "Toca una palabra, o un significado",
         "Toca la ficha con la que forma pareja",
@@ -590,8 +569,6 @@ export const es = {
       rule: "El tiempo es para todo el tablero, y cada tablero nuevo te da un poco menos. Despejar un tablero es un nivel.",
     },
     "typing-race": {
-      description:
-        "Escribe palabras o frases enteras en {language} contra el reloj, lo más rápido y con la mayor precisión que puedas.",
       steps: [
         "Escribe las palabras lo más rápido que puedas",
         "Espacio pasa a la siguiente palabra, aunque tengas un error",
@@ -600,8 +577,6 @@ export const es = {
       rule: "La carrera dura hasta que la nieve alcanza a Stik. Cada {seconds} segundos la pendiente se vuelve más empinada y la nieve acelera. Las tildes, las mayúsculas y la puntuación deben coincidir.",
     },
     listening: {
-      description:
-        "Escucha una palabra o una frase en {language} y responde lo que oyes. Necesita sonido.",
       steps: [
         "Suena una palabra o una frase",
         "Responde lo que oyes: escríbelo, elígelo o constrúyelo",
@@ -610,8 +585,6 @@ export const es = {
       rule: "Pulsa REPETIR para oírlo otra vez y MÁS LENTO para oírlo más despacio. Al escribir: Espacio lo repite mientras la casilla está vacía, S lo dice más despacio donde S no es una letra que escribas, y los espacios y la puntuación no cuentan. La nota sale cuando ya se ha dicho y llega a Stik en 16 tiempos; en cada nivel el ritmo es más rápido.",
     },
     numbers: {
-      description:
-        "Los viajeros piden una hora, una fecha, una suma, un precio o una cantidad en {language}: respóndela en su billete. Necesita sonido.",
       steps: [
         "Un viajero pide una hora, una fecha, una suma, un precio o una cantidad",
         "Escribe sus cifras en el billete, o elígelo entre cuatro",

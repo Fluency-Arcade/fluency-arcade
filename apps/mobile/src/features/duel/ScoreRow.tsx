@@ -4,20 +4,22 @@ import { useTranslations } from "use-intl";
 import { keyframes } from "@/lib/pixelSteps";
 import { useReduceMotion } from "@/lib/useReduceMotion";
 import { useSpriteClock } from "@/lib/useSpriteClock";
-import { colors, fonts } from "@/theme/theme";
+import { BORDER, colors, fonts } from "@/theme/theme";
 
 /** The web's game over `blink`: 900 ms on a loop, full until 60% and faint from 61%. */
 const BLINK = { ms: 900, ...keyframes([0, 0.6, 0.61, 1]) };
 const BLINK_OPACITY = [1, 1, 0.25, 0.25];
 
-/** Game over's score, with a tag (a practice duel's PRACTICE) and NEW BEST, blinking, for an account that beat its best beside it. */
+/** Game over's score, with a tag (a practice duel's PRACTICE), a verdict (Avalanche run's CAUGHT, in red) and NEW BEST, blinking, for an account that beat its best beside it. */
 export function ScoreRow({
   score,
   tag,
+  verdict,
   newBest,
 }: {
   score: string;
   tag?: string;
+  verdict?: string;
   newBest: boolean;
 }) {
   const t = useTranslations();
@@ -26,6 +28,7 @@ export function ScoreRow({
     <View style={styles.row}>
       <Text style={styles.score}>{score}</Text>
       {tag != null && <Text style={styles.tag}>{tag}</Text>}
+      {verdict != null && <Text style={styles.verdict}>{verdict}</Text>}
       {newBest && <NewBest label={t("newBest")} />}
     </View>
   );
@@ -70,6 +73,19 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
     color: colors.ink,
     backgroundColor: colors.line,
+  },
+  // The web's `.verdict`.
+  verdict: {
+    paddingTop: 2,
+    paddingHorizontal: 10,
+    paddingBottom: 4,
+    fontFamily: fonts.pixelBold,
+    fontSize: 16,
+    letterSpacing: 2,
+    color: colors.board,
+    backgroundColor: colors.rival,
+    borderWidth: BORDER,
+    borderColor: colors.night,
   },
   newBest: {
     paddingHorizontal: 8,

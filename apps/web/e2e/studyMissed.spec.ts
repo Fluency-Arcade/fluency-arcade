@@ -57,10 +57,8 @@ guest("a run with no misses shows no STUDY MISSED", async ({ page }) => {
   await expectHydrated(start);
   await start.click();
 
-  // Nothing typed: the clock runs out, or the snow catches Stik, with no word missed.
-  const over = page
-    .getByRole("status")
-    .filter({ hasText: new RegExp(`${en.gameOver}|${en.race.timesUp}`) });
+  // Nothing typed: the snow catches Stik, with no word missed.
+  const over = page.getByRole("status").filter({ hasText: en.gameOver });
 
   await fastForwardTo(page, over);
   await expect(over.getByRole("button", { name: en.start })).toBeVisible();

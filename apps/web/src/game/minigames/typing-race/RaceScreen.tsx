@@ -1,5 +1,6 @@
 "use client";
 
+import { avalancheView } from "@fluency-arcade/core/game/minigames/typing-race/avalancheView";
 import { answerLang } from "@fluency-arcade/core/game/types";
 
 import { useTopic } from "@/features/arcade/topicSetting";
@@ -11,7 +12,6 @@ import { useKeyboardTip } from "@/features/duel/useKeyboardTip";
 import { type MinigameScreenProps } from "@/game/types";
 
 import { AvalancheScene } from "./AvalancheScene";
-import { avalancheView } from "./avalancheView";
 import { RaceBoard } from "./RaceBoard";
 import { RaceGameOver } from "./RaceGameOver";
 import { RaceGhost } from "./RaceGhost";

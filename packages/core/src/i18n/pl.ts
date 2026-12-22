@@ -312,19 +312,9 @@ export const pl = {
     comboAria: "Kombo {n}",
   },
   race: {
-    appName: "Wyścig pisania",
-    appSteps: [
-      "Pisz słowa tak szybko, jak umiesz",
-      "Spacja przechodzi do następnego słowa, nawet z błędem",
-      "Liczą się poprawne słowa napisane przed końcem czasu",
-    ],
-    appRule:
-      "Jedna minuta, na każdym poziomie trudności tak samo. Akcenty, wielkie litery i interpunkcja muszą się zgadzać.",
     texts: { words: "SŁOWA", sentences: "ZDANIA" },
     textLabel: "Tekst do przepisania",
     inputLabel: "Przepisz tekst",
-    timeLeftAria:
-      "Pozostały czas: {n, plural, one {# sekunda} few {# sekundy} many {# sekund} other {# sekundy}}",
     timeSurvivedAria:
       "Przetrwany czas: {n, plural, one {# sekunda} few {# sekundy} many {# sekund} other {# sekundy}}",
     wpm: "SŁÓW/MIN",
@@ -333,7 +323,6 @@ export const pl = {
     accuracy: "{n}%",
     accuracyAria: "Dokładność: {n} procent",
     best: "REKORD {n} SŁÓW/MIN",
-    timesUp: "KONIEC CZASU",
     result: "{wpm} SŁÓW/MIN · {accuracy}%",
     words: "SŁOWA: {n}",
     oneWord: "1 SŁOWO",
@@ -529,8 +518,6 @@ export const pl = {
   },
   minigameInfo: {
     "word-strike": {
-      description:
-        "Zobacz słowo, wpisz jego tłumaczenie i naciśnij Enter, zanim minie czas.",
       steps: [
         "Pojawia się słowo",
         "Wpisz je w tym języku ({language}) i naciśnij Enter, zanim minie czas",
@@ -539,8 +526,6 @@ export const pl = {
       rule: "Zmień kierunek, żeby ćwiczyć w obie strony.",
     },
     "gap-guard": {
-      description:
-        "Uzupełnij lukę w zdaniu ({language}). Trzy możliwości, jedna jest dobra.",
       steps: [
         "W zdaniu brakuje jednego elementu",
         "Wybierz brakujący element albo naciśnij 1, 2 lub 3",
@@ -549,8 +534,6 @@ export const pl = {
       rule: "",
     },
     "multiple-choice": {
-      description:
-        "Zobacz słowo lub jego znaczenie i wybierz dobrą odpowiedź spośród czterech.",
       steps: [
         "Pojawia się słowo lub jego znaczenie",
         "Wybierz dobrą odpowiedź albo naciśnij 1, 2, 3 lub 4",
@@ -559,8 +542,6 @@ export const pl = {
       rule: "Każda runda pyta w jedną albo w drugą stronę, losowo.",
     },
     "sentence-building": {
-      description:
-        "Zobacz zdanie w swoim języku i ułóż w kolejności słowa jego tłumaczenia ({language}).",
       steps: [
         "Pojawia się zdanie, a pod nim pomieszane słowa",
         "Stukaj słowa po kolei albo naciśnij Enter na wybranym. Backspace cofa ostatnie",
@@ -569,8 +550,6 @@ export const pl = {
       rule: "Zdania mają od 3 do 8 słów.",
     },
     "matching-pairs": {
-      description:
-        "Dwanaście kafelków: sześć słów i ich znaczenia. Połącz każde słowo z jego znaczeniem.",
       steps: [
         "Stuknij słowo albo znaczenie",
         "Stuknij kafelek, z którym tworzy parę",
@@ -579,8 +558,6 @@ export const pl = {
       rule: "Czas jest na całą planszę, a każda następna daje trochę mniej. Wyczyszczenie planszy to etap.",
     },
     "typing-race": {
-      description:
-        "Pisz słowa lub całe zdania ({language}) na czas, tak szybko i dokładnie, jak umiesz.",
       steps: [
         "Pisz słowa tak szybko, jak umiesz",
         "Spacja przechodzi do następnego słowa, nawet z błędem",
@@ -589,8 +566,6 @@ export const pl = {
       rule: "Bieg trwa, dopóki śnieg nie dogoni Stika. Co {seconds} sekund stok robi się bardziej stromy, a śnieg przyspiesza. Akcenty, wielkie litery i interpunkcja muszą się zgadzać.",
     },
     listening: {
-      description:
-        "Posłuchaj słowa lub zdania ({language}) i odpowiedz na to, co słyszysz. Wymaga dźwięku.",
       steps: [
         "Słowo lub zdanie jest odczytywane",
         "Odpowiedz na to, co słyszysz: wpisz, wybierz albo ułóż",
@@ -599,8 +574,6 @@ export const pl = {
       rule: "Naciśnij JESZCZE RAZ, żeby posłuchać ponownie, albo WOLNIEJ, żeby usłyszeć wolniej. Podczas pisania: spacja powtarza, gdy pole jest puste, S odtwarza wolniej tam, gdzie S nie jest wpisywaną literą, a spacje i interpunkcja się nie liczą. Nuta rusza po wypowiedzeniu słowa i dociera do Stika w 16 uderzeń; z każdym etapem rytm przyspiesza.",
     },
     numbers: {
-      description:
-        "Podróżni pytają o godzinę, datę, sumę, cenę lub liczbę ({language}): odpowiedz na ich bilecie. Wymaga dźwięku.",
       steps: [
         "Podróżny pyta o godzinę, datę, sumę, cenę lub liczbę",
         "Wpisz cyfry na bilecie albo wybierz spośród czterech",
