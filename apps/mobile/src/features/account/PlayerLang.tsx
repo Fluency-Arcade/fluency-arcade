@@ -19,6 +19,7 @@ import { accountStyles } from "./accountStyles";
 import { api } from "./api";
 import { authClient } from "./authClient";
 import { MenuRow } from "./MenuRows";
+import { menuStyles } from "./menuStyles";
 
 /** The web's `SpeakingIcon`: a pixel head in profile, and its speech in gold. */
 const HEAD_ROWS = [
@@ -173,7 +174,7 @@ export function PlayerLangRow({
           <Text
             accessibilityLanguage={lang}
             numberOfLines={1}
-            style={styles.value}
+            style={menuStyles.langValue}
           >
             {ownName}
           </Text>
@@ -197,13 +198,6 @@ export function PlayerLangRow({
 
 const styles = StyleSheet.create({
   speech: { position: "absolute", top: 0, left: 0 },
-  value: {
-    flexShrink: 1,
-    fontFamily: fonts.pixel,
-    fontSize: 13,
-    letterSpacing: 1,
-    color: colors.softInk,
-  },
   body: { gap: 14, padding: 16 },
   failed: { fontFamily: fonts.words, fontSize: 15, color: colors.rivalInk },
   saveLabel: { fontSize: 16 },
