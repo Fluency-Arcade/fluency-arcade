@@ -158,20 +158,6 @@ function BigLetter({
 }
 
 const styles = StyleSheet.create({
-  squares: { flexDirection: "row", gap: 5 },
-  square: {
-    width: 16,
-    height: 16,
-    backgroundColor: colors.track,
-    borderWidth: 2,
-    borderColor: colors.line,
-  },
-  squareRight: {
-    backgroundColor: colors.player,
-    borderColor: colors.playerInk,
-  },
-  squareWrong: { backgroundColor: colors.rival, borderColor: colors.wrongInk },
-  squareNow: { backgroundColor: colors.accent, borderColor: colors.ink },
   big: {
     alignItems: "center",
     justifyContent: "center",
