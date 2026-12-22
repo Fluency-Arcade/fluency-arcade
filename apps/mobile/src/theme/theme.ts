@@ -6,7 +6,8 @@
  * `--s: 1`, `--px: 4px`), the tile colour from
  * `apps/web/src/components/nav.module.css`, the flame from
  * `apps/web/src/features/daily/daily.module.css`, the Wordbook's inks from
- * `apps/web/src/features/wordbook/wordbook.module.css`, and the fonts of
+ * `apps/web/src/features/wordbook/wordbook.module.css`, the tones' colours
+ * from `apps/web/src/features/script-lesson/script.module.css`, and the fonts of
  * `apps/web/src/fonts/` (ADR 0003).
  */
 export const colors = {
@@ -50,6 +51,9 @@ export const colors = {
   deleteInk: "#ff7a93",
   /** The night sky behind the Wordbies graveyard, and the ink of its paper tags (`--night`). */
   night: "#14101f",
+  /** The script lesson's second and third tones' pitch lines (`.tone2`, `.tone3` in `script-lesson/script.module.css`). */
+  toneRise: "#d9a400",
+  toneDip: "#7a4fd0",
 } as const;
 
 /**

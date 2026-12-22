@@ -1,13 +1,18 @@
-import { pickResult } from "@fluency-arcade/core/features/script/scriptLesson";
+import {
+  pickResult,
+  type ScriptLessonState,
+} from "@fluency-arcade/core/features/script/scriptLesson";
 import { StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { colors } from "@/theme/theme";
 
-import type { DrillState } from "./DrillStep";
-
 /** A drill's rounds as squares: teal right, red wrong, gold the one shown, light still to come. */
-export function RoundSquares({ state }: { state: DrillState }) {
+export function RoundSquares({
+  state,
+}: {
+  state: Extract<ScriptLessonState, { step: "drill" | "toneDrill" }>;
+}) {
   const t = useTranslations();
   // Once this round is judged, the next one's square is already gold (board ko-D-wrong).
   const now = state.round + (state.picks.length > state.round ? 1 : 0);

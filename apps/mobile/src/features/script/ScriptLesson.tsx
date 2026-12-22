@@ -3,7 +3,11 @@ import {
   barGroup,
   hasChart,
 } from "@fluency-arcade/core/features/script/scriptLesson";
-import type { PackShell } from "@fluency-arcade/core/packs/types";
+import type {
+  LanguageInfo,
+  PackShell,
+  ScriptTone,
+} from "@fluency-arcade/core/packs/types";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ScrollView, StyleSheet } from "react-native";
 
@@ -12,16 +16,19 @@ import { Screen } from "@/components/Screen";
 import { ChartStrip } from "./ChartStrip";
 import { DoneStep } from "./DoneStep";
 import { DrillStep } from "./DrillStep";
-import { scriptLettersQuery } from "./lessonPacks";
+import { scriptLessonQuery } from "./lessonPacks";
 import { MeetStep } from "./MeetStep";
 import { ScriptBar } from "./ScriptBar";
+import { ToneDrillStep } from "./ToneDrillStep";
+import { TonesStep } from "./TonesStep";
 import { useScriptLesson } from "./useScriptLesson";
 
 /**
  * The script lesson (#1046, the web's #995, round 71 option D at phone
  * size): the chart strip over each group's MEET and drill, then the end.
- * `onLeave` is BACK, SKIP and PLAY: back where the level check that opened
- * it would have gone. Suspends until the letters and the device's voices
+ * A pack with tones opens on them and their drill (Chinese, round 71 option
+ * A, #1053), and its characters have no chart strip. `onLeave` is BACK, SKIP and PLAY: back where the level check that opened
+ * it would have gone. Suspends until the lesson and the device's voices
  * are known.
  */
 export function ScriptLesson({
@@ -34,16 +41,22 @@ export function ScriptLesson({
   onLeave: () => void;
 }) {
   const language = pack.meta.target;
-  const { data: letters } = useSuspenseQuery(scriptLettersQuery(pack.meta.id));
-  const lesson = useScriptLesson(letters, language);
+  const {
+    data: { letters, tones, syllables },
+  } = useSuspenseQuery(scriptLessonQuery(pack.meta.id));
+  const lesson = useScriptLesson(
+    letters,
+    tones.length > 0,
+    syllables,
+    language,
+  );
   const { state, groups } = lesson;
 
   return (
     <Screen>
       <ScriptBar
         script={script}
-        // Never null without tones, which the app's lessons don't have yet (#1053).
-        group={barGroup(state, groups.length) ?? 0}
+        group={barGroup(state, groups.length)}
         of={groups.length}
         onLeave={onLeave}
       />
@@ -52,6 +65,7 @@ export function ScriptLesson({
           hasChart(letters) && (
             <ChartStrip letters={letters} state={state} language={language} />
           )}
+        <ToneSteps lesson={lesson} tones={tones} language={language} />
         {state.step === "meet" && (
           <MeetStep
             key={state.group}
@@ -76,6 +90,7 @@ export function ScriptLesson({
           <DoneStep
             script={script}
             letters={letters}
+            tones={tones.length}
             language={language}
             onAgain={lesson.again}
             onLeave={onLeave}
@@ -84,6 +99,40 @@ export function ScriptLesson({
       </ScrollView>
     </Screen>
   );
+}
+
+/** TONES and the tone drill, while the lesson is on them (#1053). */
+function ToneSteps({
+  lesson,
+  tones,
+  language,
+}: {
+  lesson: ReturnType<typeof useScriptLesson>;
+  tones: ScriptTone[];
+  language: LanguageInfo;
+}) {
+  const { state } = lesson;
+
+  if (state.step === "tones") {
+    return (
+      <TonesStep
+        tones={tones}
+        language={language}
+        canSay={lesson.canSay}
+        onSay={lesson.say}
+        onPractise={lesson.practise}
+      />
+    );
+  }
+
+  return state.step === "toneDrill" ? (
+    <ToneDrillStep
+      state={state}
+      tones={tones}
+      onSay={lesson.say}
+      onAnswer={lesson.answer}
+    />
+  ) : null;
 }
 
 const styles = StyleSheet.create({
