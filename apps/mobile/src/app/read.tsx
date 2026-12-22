@@ -8,15 +8,18 @@ import { opensScriptLesson } from "@/features/script/lessonPacks";
 import { ScriptLesson } from "@/features/script/ScriptLesson";
 import { useSettings } from "@/features/settings/SettingsProvider";
 import { goBack } from "@/lib/goBack";
+import { useInFlight } from "@/lib/useInFlight";
 
 /**
  * The script lesson (#1046), opened by NOT YET on the level check, on the
  * first screen (the hub is under it) or a retake (the ARCADE list is). BACK,
- * SKIP and PLAY go back there, as the swipe back does. A pack with no
+ * SKIP and PLAY go back there once, as the swipe back does. A pack with no
  * lesson goes to the first screen.
  */
 export default function ReadPage() {
   const router = useRouter();
+  // Once per press: a double tap's second SKIP would go back a screen further.
+  const leaving = useInFlight<"leave">();
   const { packId } = useSettings();
   const pack = packId == null ? null : getPackShell(packId);
   const script = pack && askedScript(pack);
@@ -30,7 +33,11 @@ export default function ReadPage() {
       <ScriptLesson
         pack={pack}
         script={script}
-        onLeave={() => goBack(router, "/")}
+        onLeave={() => {
+          if (leaving.start("leave")) {
+            goBack(router, "/");
+          }
+        }}
       />
     </Suspense>
   );
