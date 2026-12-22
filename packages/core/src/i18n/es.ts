@@ -1018,6 +1018,7 @@ export const es = {
     missedRowAriaOne: "Cuaderno: 1 palabra fallada",
     gameOverLink: "ABRIR CUADERNO",
     search: "Buscar palabras",
+    searchPhrases: "Buscar frases",
     gameFilter: "Juego",
     difficultyFilter: "Dificultad",
     filterButton: "FILTRAR",

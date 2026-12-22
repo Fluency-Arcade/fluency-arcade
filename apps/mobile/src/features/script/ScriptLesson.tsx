@@ -1,0 +1,98 @@
+import type { AskedScript } from "@fluency-arcade/core/features/level-check/levelCheck";
+import {
+  barGroup,
+  hasChart,
+} from "@fluency-arcade/core/features/script/scriptLesson";
+import type { PackShell } from "@fluency-arcade/core/packs/types";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { ScrollView, StyleSheet } from "react-native";
+
+import { Screen } from "@/components/Screen";
+
+import { ChartStrip } from "./ChartStrip";
+import { DoneStep } from "./DoneStep";
+import { DrillStep } from "./DrillStep";
+import { scriptLettersQuery } from "./lessonPacks";
+import { MeetStep } from "./MeetStep";
+import { ScriptBar } from "./ScriptBar";
+import { useScriptLesson } from "./useScriptLesson";
+
+/**
+ * The script lesson (#1046, the web's #995, round 71 option D at phone
+ * size): the chart strip over each group's MEET and drill, then the end.
+ * `onLeave` is BACK, SKIP and PLAY: back where the level check that opened
+ * it would have gone. Suspends until the letters and the device's voices
+ * are known.
+ */
+export function ScriptLesson({
+  pack,
+  script,
+  onLeave,
+}: {
+  pack: PackShell;
+  script: AskedScript;
+  onLeave: () => void;
+}) {
+  const language = pack.meta.target;
+  const { data: letters } = useSuspenseQuery(scriptLettersQuery(pack.meta.id));
+  const lesson = useScriptLesson(letters, language);
+  const { state, groups } = lesson;
+
+  return (
+    <Screen>
+      <ScriptBar
+        script={script}
+        // Never null without tones, which the app's lessons don't have yet (#1053).
+        group={barGroup(state, groups.length) ?? 0}
+        of={groups.length}
+        onLeave={onLeave}
+      />
+      <ScrollView contentContainerStyle={styles.main}>
+        {(state.step === "meet" || state.step === "drill") &&
+          hasChart(letters) && (
+            <ChartStrip letters={letters} state={state} language={language} />
+          )}
+        {state.step === "meet" && (
+          <MeetStep
+            key={state.group}
+            script={script}
+            letters={groups.at(state.group) ?? []}
+            language={language}
+            canSay={lesson.canSay}
+            onSay={lesson.say}
+            onPractise={lesson.practise}
+          />
+        )}
+        {state.step === "drill" && (
+          <DrillStep
+            state={state}
+            language={language}
+            canSay={lesson.canSay}
+            onSay={lesson.say}
+            onAnswer={lesson.answer}
+          />
+        )}
+        {state.step === "done" && (
+          <DoneStep
+            script={script}
+            letters={letters}
+            language={language}
+            onAgain={lesson.again}
+            onLeave={onLeave}
+          />
+        )}
+      </ScrollView>
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  // The steps in the middle of the screen, as the board has them.
+  main: {
+    flexGrow: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 14,
+    paddingVertical: 16,
+  },
+});

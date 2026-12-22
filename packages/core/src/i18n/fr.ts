@@ -1055,6 +1055,7 @@ export const fr = {
     missedRowAriaOne: "Carnet : 1 mot raté",
     gameOverLink: "OUVRIR LE CARNET",
     search: "Chercher des mots",
+    searchPhrases: "Chercher des phrases",
     gameFilter: "Jeu",
     difficultyFilter: "Difficulté",
     filterButton: "FILTRER",
