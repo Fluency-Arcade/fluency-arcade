@@ -4,6 +4,9 @@ import enEsMeta from "./en-es/meta.json" with { type: "json" };
 import enFrFeedback from "./en-fr/feedback.json" with { type: "json" };
 import enFrMatching from "./en-fr/matching.json" with { type: "json" };
 import enFrMeta from "./en-fr/meta.json" with { type: "json" };
+import enJaFeedback from "./en-ja/feedback.json" with { type: "json" };
+import enJaMatching from "./en-ja/matching.json" with { type: "json" };
+import enJaMeta from "./en-ja/meta.json" with { type: "json" };
 import enKoFeedback from "./en-ko/feedback.json" with { type: "json" };
 import enKoMeta from "./en-ko/meta.json" with { type: "json" };
 import enPlFeedback from "./en-pl/feedback.json" with { type: "json" };
@@ -51,5 +54,14 @@ export const ENGLISH_COURSES: Record<string, PackEntry> = {
     },
     () => import("./en-pl/content.ts"),
     () => import("./en-pl/story.ts"),
+  ),
+  "en-ja": englishCourse(
+    {
+      meta: enJaMeta as Layer["meta"],
+      feedback: enJaFeedback,
+      matching: enJaMatching as MatchingSettings,
+    },
+    () => import("./en-ja/content.ts"),
+    () => import("./en-ja/story.ts"),
   ),
 };

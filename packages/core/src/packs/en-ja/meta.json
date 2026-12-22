@@ -1,0 +1,35 @@
+{
+  "id": "en-ja",
+  "targetName": "英語",
+  "base": {
+    "name": "日本語",
+    "nativeName": "日本語",
+    "code": "ja",
+    "dir": "ltr",
+    "script": "japanese",
+    "wordBreak": "normal"
+  },
+  "fonts": {
+    "system": [
+      "Hiragino Sans W6",
+      "HiraginoSans-W6",
+      "Hiragino Maru Gothic ProN W4",
+      "HiraMaruProN-W4",
+      "Yu Gothic Bold",
+      "YuGothic-Bold",
+      "Meiryo Bold",
+      "Meiryo-Bold",
+      "Noto Sans CJK JP Bold",
+      "NotoSansCJKjp-Bold"
+    ]
+  },
+  "credits": [
+    {
+      "name": "FrequencyWords (English, OpenSubtitles 2018)",
+      "author": "Hermit Dave",
+      "url": "https://github.com/hermitdave/FrequencyWords",
+      "licence": "CC BY-SA 4.0",
+      "usage": "Word selection and tiers: words ranked by their most frequent form and split into thirds (tiers 1, 2 and 3). Japanese meanings, notes and sentences were written by hand."
+    }
+  ]
+}
