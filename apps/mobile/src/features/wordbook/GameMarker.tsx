@@ -1,5 +1,5 @@
 import { lookOf } from "@fluency-arcade/core/features/wordbook/gameLooks";
-import { StyleSheet, View } from "react-native";
+import { PixelRatio, StyleSheet, View } from "react-native";
 
 import { PixelArt } from "@/components/ui/PixelArt";
 import { colors } from "@/theme/theme";
@@ -82,9 +82,11 @@ const SHAPES = [
   ],
 ] as const;
 
-/** A marker's side in points: 8 art pixels of 2. */
-export const MARKER = 16;
-const PX = MARKER / 8;
+/** An art pixel: 2pt, rounded to whole device pixels, so the rows meet with no seam between them on any screen density. */
+const PX = PixelRatio.roundToNearestPixel(2);
+
+/** A marker's side in points: 8 art pixels. */
+export const MARKER = 8 * PX;
 
 /** The art's rows with only the pixels `keep` names (`"1"` the edge, `"2"` the inside) filled. */
 const only = (rows: readonly string[], keep: string) =>
