@@ -30,7 +30,13 @@ export function KindSwitch({
   const t = useTranslations();
 
   return (
-    <View pointerEvents={onKind ? "auto" : "none"} style={styles.kinds}>
+    <View
+      ref={viewRef}
+      // A native view, so a PROGRESS count can measure it: Android flattens a plain wrapper.
+      collapsable={false}
+      pointerEvents={onKind ? "auto" : "none"}
+      style={styles.kinds}
+    >
       <ToggleRow
         label={t("wordbook.kindsLabel")}
         options={BOOK_KINDS.map((k) => ({
