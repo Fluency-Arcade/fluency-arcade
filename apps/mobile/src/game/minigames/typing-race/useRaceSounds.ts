@@ -1,17 +1,17 @@
+import {
+  avalancheSounds,
+  avalancheSoundView,
+} from "@fluency-arcade/core/features/sound/avalancheSounds";
+import type { Avalanche } from "@fluency-arcade/core/game/minigames/typing-race/avalanche";
 import type { RaceState } from "@fluency-arcade/core/game/minigames/typing-race/race";
 
 import { useDuelSounds } from "@/features/sound/useDuelSounds";
 
-/** A Typing race run's sounds, as on the web: the countdown, the time bar's last ticks and game over. */
-export function useRaceSounds(state: RaceState, timeBarLit: number) {
-  const { phase } = state;
-
-  useDuelSounds({
-    phase,
-    count: state.count,
-    fxKey: 0,
-    outcome: null,
-    fuseLit: timeBarLit,
-    result: phase === "gameOver" ? (state.newBest ? "win" : "lose") : null,
-  });
+/**
+ * An Avalanche run's sounds, as on the web (#940): each change in what the
+ * run shows, at `at` on its clock with its chase then, plays the sounds
+ * core's `avalancheSounds` picks for it, once.
+ */
+export function useRaceSounds(state: RaceState, chase: Avalanche, at: number) {
+  useDuelSounds(avalancheSoundView(state, chase, at), avalancheSounds);
 }

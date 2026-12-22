@@ -229,8 +229,6 @@ export const MAX_TIER = { easy: 1, normal: 2, hard: 3 } as const;
 
 /** Typing race runs. */
 export const RACE = {
-  /** The phone app's run: one clock, the same at every difficulty. The web's Avalanche run has none and lasts until the snow catches Stik (#923). */
-  runMs: 60_000,
   /** The longest the board holds at 0:00 while game over's tip is still being read (a slow network), so Stik's strip has its size when the board appears. */
   tipHoldMs: 1_500,
   /** Words dealt ahead of the caret; more are dealt whenever fewer are left. */

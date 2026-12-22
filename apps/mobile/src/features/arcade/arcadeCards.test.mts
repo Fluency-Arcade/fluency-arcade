@@ -25,27 +25,27 @@ describe("arcadeRoute", () => {
 
 describe("cardText", () => {
   it("names Listening's card Dance-off, with the web's line (#1118)", () => {
-    assert.deepEqual(cardText(t, "listening", "Korean"), [
+    assert.deepEqual(cardText(t, "listening"), [
       "modes.listening",
       "arcadePage.lines.listening",
     ]);
   });
 
   it("keeps the web's names and lines for Wordbies and Ticket office", () => {
-    assert.deepEqual(cardText(t, "wordbies", "Korean"), [
+    assert.deepEqual(cardText(t, "wordbies"), [
       "wordbies.name",
       "arcadePage.lines.wordbies",
     ]);
-    assert.deepEqual(cardText(t, "numbers", "Korean"), [
+    assert.deepEqual(cardText(t, "numbers"), [
       "modes.numbers",
       "arcadePage.lines.numbers",
     ]);
   });
 
-  it("keeps the app's own plain Typing race", () => {
-    assert.deepEqual(cardText(t, "typing-race", "Korean"), [
-      "race.appName",
-      'minigameInfo.typing-race.description {"language":"Korean"}',
+  it("names Typing race's card Avalanche run, with the web's line (#1187)", () => {
+    assert.deepEqual(cardText(t, "typing-race"), [
+      "modes.typing-race",
+      "arcadePage.lines.typing-race",
     ]);
   });
 });

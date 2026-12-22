@@ -14,11 +14,6 @@ const messages: InterfaceText = en;
 const t = createTranslator({ locale: "en", messages });
 
 describe("HUD aria labels", () => {
-  it("reads the time left as one second or many", () => {
-    assert.equal(t("race.timeLeftAria", { n: 1 }), "Time left 1 second");
-    assert.equal(t("race.timeLeftAria", { n: 2 }), "Time left 2 seconds");
-  });
-
   it("reads the time survived as one second or many", () => {
     assert.equal(
       t("race.timeSurvivedAria", { n: 1 }),

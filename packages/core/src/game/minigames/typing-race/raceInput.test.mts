@@ -62,7 +62,6 @@ function runWith(dealt: number, finished: number): RaceState {
       type: "start",
       pieces: Array.from({ length: dealt }, (_, i) => piece(i)),
       at: 0,
-      runMs: null,
     },
   );
 

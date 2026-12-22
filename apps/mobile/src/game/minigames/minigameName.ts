@@ -4,9 +4,8 @@ import type { useTranslations } from "use-intl";
 export type Translator = ReturnType<typeof useTranslations<never>>;
 
 /**
- * A minigame's name in the app: the web's, Listening's Dance-off too
- * (#1118). The web plays Typing race as Avalanche run (#828), but the app's
- * is still plain Typing race, so it keeps its own name.
+ * A minigame's name in the app: the web's, Listening's Dance-off (#1118)
+ * and Typing race's Avalanche run (#1187) too.
  */
 export const minigameName = (t: Translator, id: MinigameId): string =>
-  id === "typing-race" ? t("race.appName") : t(`modes.${id}`);
+  t(`modes.${id}`);

@@ -27,20 +27,16 @@ export const bestPlate = (
   return { score: wpm ? String(best) : padScore(best), wpm };
 };
 
-/** A card's name and line: the web's, except the app's own plain Typing race. */
+/** A card's name and line: the web's. */
 export function cardText(
   t: Translator,
   game: AppArcadeGame,
-  language: string,
 ): [name: string, line: string] {
   switch (game) {
     case "wordbies":
       return [t("wordbies.name"), t("arcadePage.lines.wordbies")];
     case "typing-race":
-      return [
-        t("race.appName"),
-        t("minigameInfo.typing-race.description", { language }),
-      ];
+      return [t("modes.typing-race"), t("arcadePage.lines.typing-race")];
     case "listening":
       return [t("modes.listening"), t("arcadePage.lines.listening")];
     case "numbers":

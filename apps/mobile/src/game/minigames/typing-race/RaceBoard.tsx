@@ -4,7 +4,7 @@ import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/r
 import { isWrongScript } from "@fluency-arcade/core/lib/script";
 import type { LanguageInfo, PackShell } from "@fluency-arcade/core/packs/types";
 import { type ComponentRef, useRef, useState } from "react";
-import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { ScrollView, StyleSheet, Text, TextInput } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { Countdown } from "@/features/duel/Countdown";
@@ -12,16 +12,8 @@ import { useAnnounce } from "@/lib/useAnnounce";
 import { colors, fonts } from "@/theme/theme";
 
 import { freshText } from "./raceField";
+import { RacePage, TEXT_SIZE } from "./RacePage";
 import { RaceWords } from "./RaceWords";
-
-/** The lines of text on show; finished lines scroll away above them. */
-const LINES = 4;
-
-/** WORDS are set larger than SENTENCES, which have more to fit on a line. */
-const TEXT_SIZE: Record<RaceText, { fontSize: number; lineHeight: number }> = {
-  words: { fontSize: 28, lineHeight: 44 },
-  sentences: { fontSize: 23, lineHeight: 38 },
-};
 
 /**
  * The hidden input's handlers. Its text is never rewritten, only read for
@@ -132,20 +124,25 @@ export function RaceBoard({
   };
 
   return (
-    <View accessibilityLabel={t("race.textLabel")} style={styles.page}>
-      {state.phase === "countdown" ? (
-        <Countdown count={state.count} />
-      ) : (
-        <ScrollView
-          ref={linesRef}
-          scrollEnabled={false}
-          accessibilityLanguage={target.code}
-          style={[styles.lines, { maxHeight: LINES * size.lineHeight }]}
-          contentContainerStyle={[styles.words, { direction: target.dir }]}
-        >
-          <RaceWords state={state} size={size} onCurrentTop={keepInView} />
-        </ScrollView>
-      )}
+    <RacePage
+      text={text}
+      label={t("race.textLabel")}
+      box={
+        state.phase === "countdown" ? (
+          <Countdown count={state.count} />
+        ) : (
+          <ScrollView
+            ref={linesRef}
+            scrollEnabled={false}
+            accessibilityLanguage={target.code}
+            style={styles.lines}
+            contentContainerStyle={[styles.words, { direction: target.dir }]}
+          >
+            <RaceWords state={state} size={size} onCurrentTop={keepInView} />
+          </ScrollView>
+        )
+      }
+    >
       <TextInput
         ref={inputRef}
         accessibilityLabel={t("race.inputLabel")}
@@ -168,20 +165,12 @@ export function RaceBoard({
       <Text accessibilityLiveRegion="polite" style={styles.hint}>
         {hint}
       </Text>
-    </View>
+    </RacePage>
   );
 }
 
 const styles = StyleSheet.create({
-  page: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    paddingHorizontal: 14,
-    paddingBottom: 4,
-  },
-  // Shrinks on a short screen, so the text stays above the keyboard.
-  lines: { flexGrow: 0, alignSelf: "stretch" },
+  lines: { flex: 1, alignSelf: "stretch" },
   words: { flexDirection: "row", flexWrap: "wrap", columnGap: 8 },
   // Over the whole page and never seen: the text under it shows what is typed.
   input: {
