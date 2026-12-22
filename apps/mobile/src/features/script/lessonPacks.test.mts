@@ -17,12 +17,15 @@ describe("opensScriptLesson", () => {
     assert.equal(opens("ko-en"), true);
   });
 
+  it("opens the hiragana lesson (#1052)", () => {
+    assert.equal(opens("ja-en"), true);
+  });
+
   it("opens none for a pack with no lesson", () => {
     assert.equal(opens("es-en"), false);
   });
 
-  it("opens none for a script the app's lesson doesn't teach yet (#1052, #1053)", () => {
-    assert.equal(opens("ja-en"), false);
+  it("opens none for a script the app's lesson doesn't teach yet (#1053)", () => {
     assert.equal(opens("zh-en"), false);
   });
 });
