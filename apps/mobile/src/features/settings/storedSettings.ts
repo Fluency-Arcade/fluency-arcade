@@ -14,7 +14,7 @@ import {
 } from "@fluency-arcade/core/features/study/studyExercises";
 import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
 import type { Difficulty, Direction } from "@fluency-arcade/core/game/types";
-import { coursesFor } from "@fluency-arcade/core/packs/index";
+import { isPackId } from "@fluency-arcade/core/packs/index";
 import { type Topic, TOPICS } from "@fluency-arcade/core/packs/topics";
 
 import {
@@ -80,8 +80,8 @@ const NUDGE_COUNTS = Array.from(
 );
 
 /**
- * The settings as stored, each value checked: a pack that is unknown or can
- * no longer be chosen asks for the language again, and any other unknown
+ * The settings as stored, each value checked: a pack that is unknown asks
+ * for the language again, and any other unknown
  * value is a first launch's (Normal, base → target, study mode's target →
  * base, WORDS, sound on, Easy,
  * no level check had and no nudges left, ALL, Flashcards on one direction).
@@ -99,9 +99,7 @@ export function parseSettings(stored: StoredStrings): StoredSettings {
   }
 
   return {
-    // The app is in English until #1060: only the courses learned from it.
-    packId:
-      coursesFor("en").find((pack) => pack.id === stored.packId)?.id ?? null,
+    packId: isPackId(stored.packId) ? stored.packId : null,
     difficulty:
       DIFFICULTIES.find((d) => d === stored.difficulty) ?? DEFAULT_DIFFICULTY,
     direction:

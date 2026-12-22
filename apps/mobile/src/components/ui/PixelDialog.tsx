@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
-import { useTranslations } from "use-intl";
+import { useLocale, useTranslations } from "use-intl";
 
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
@@ -19,11 +19,17 @@ export function PixelDialog({
   children: ReactNode;
 }) {
   const t = useTranslations();
+  const lang = useLocale();
 
   return (
     <Modal transparent animationType="none" onRequestClose={onClose}>
       <View style={styles.backdrop}>
-        <View style={styles.dialog} accessibilityViewIsModal>
+        <View
+          style={styles.dialog}
+          accessibilityViewIsModal
+          // The interface language, for VoiceOver (iOS only in React Native).
+          accessibilityLanguage={lang}
+        >
           <View style={styles.head}>
             <Text accessibilityRole="header" style={styles.title}>
               {title}

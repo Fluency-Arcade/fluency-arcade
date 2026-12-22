@@ -71,8 +71,11 @@ function create() {
     user: {
       // The username: given at sign-up by the hook below and changed through
       // our own server action (its rules), never by Better Auth's endpoints.
+      // The player language (I SPEAK), which the mobile app reads from the
+      // session; changed the same way (`changePlayerLangOf`).
       additionalFields: {
         username: { type: "string", required: false, input: false },
+        playerLang: { type: "string", required: false, input: false },
       },
       deleteUser: { enabled: true },
     },

@@ -1,5 +1,6 @@
 import type { BreakdownRow } from "@fluency-arcade/core/features/progress-page/breakdown";
 import { points } from "@fluency-arcade/core/features/progress-page/chartPlots";
+import { rightChange } from "@fluency-arcade/core/features/progress-page/progressSeries";
 import { slowPips } from "@fluency-arcade/core/features/progress-page/ring";
 import type { Label } from "@fluency-arcade/core/features/wordbook/itemLabel";
 import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
@@ -114,18 +115,13 @@ export async function RowLines({
   );
   const week = row?.week ?? null;
   const slow = points(series?.window.tooSlow ?? null);
-  // In whole points, as the share right reads.
-  const rightChange =
-    week?.right == null || week.before === null
-      ? null
-      : Math.round(100 * week.right) - Math.round(100 * week.before);
   const words = row?.words ?? null;
   const label = row?.label ?? null;
 
   return (
     <span className={b.lines}>
       <Line label={t("progressPage.names.right")}>
-        {series && chip(rightChange)}
+        {series && chip(rightChange(week))}
       </Line>
       <Line label={t("progressPage.names.solid")}>
         {series &&

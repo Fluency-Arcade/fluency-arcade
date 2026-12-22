@@ -18,4 +18,11 @@ export const menuStyles = StyleSheet.create({
     letterSpacing: 2,
     color: colors.ink,
   },
+  /** A row's value in its own words: LANGUAGE's and I SPEAK's language (the web's `.menuRowValue`). */
+  langValue: {
+    flexShrink: 1,
+    fontFamily: fonts.words,
+    fontSize: 15,
+    color: colors.muted,
+  },
 });

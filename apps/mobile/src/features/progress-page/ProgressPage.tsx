@@ -1,3 +1,4 @@
+import type { Breakdown } from "@fluency-arcade/core/features/progress-page/breakdown";
 import type { ProgressWindow } from "@fluency-arcade/core/features/progress-page/progressSeries";
 import { getPackShell } from "@fluency-arcade/core/packs/index";
 import { useQuery } from "@tanstack/react-query";
@@ -13,6 +14,7 @@ import { progressQuery } from "@/features/wordbook/wordbookQueries";
 import { wordbookStyles } from "@/features/wordbook/wordbookStyles";
 import { goBack } from "@/lib/goBack";
 
+import { BreakdownTable } from "./BreakdownTable";
 import { ProgressView } from "./ProgressView";
 
 /**
@@ -37,7 +39,10 @@ function Charts({
 
   return isError ? (
     <Panel>
-      <LoadFailed onRetry={() => void refetch()} />
+      <LoadFailed
+        text={t("progressPage.loadFailed")}
+        onRetry={() => void refetch()}
+      />
     </Panel>
   ) : (
     <>
@@ -61,14 +66,18 @@ function Charts({
 
 /**
  * The Progress page (#606, round 53 option D's phone boards): BACK to the
- * Wordbook and the title strip over the window's charts, in one scroll.
+ * Wordbook and the title strip over the window's charts and BREAKDOWN
+ * (#1055), in one scroll; each reads on its own, so a new breakdown keeps
+ * the charts.
  */
 export function ProgressPage({
   packId,
   window,
+  by,
 }: {
   packId: string;
   window: ProgressWindow;
+  by: Breakdown;
 }) {
   const t = useTranslations();
   const router = useRouter();
@@ -89,7 +98,10 @@ export function ProgressPage({
           <Text accessibilityRole="header" style={wordbookStyles.title}>
             {t("progressPage.title")}
           </Text>
-          <Charts packId={packId} window={window} />
+          <View style={styles.parts}>
+            <Charts packId={packId} window={window} />
+            <BreakdownTable packId={packId} window={window} by={by} />
+          </View>
         </View>
       </ScrollView>
     </Screen>
@@ -97,6 +109,8 @@ export function ProgressPage({
 }
 
 const styles = StyleSheet.create({
+  // With the charts' own 8 under them, the gap between their cards.
+  parts: { gap: 20 },
   // Read out, not shown: the blocks are what a sighted player sees.
   status: { position: "absolute", width: 1, height: 1, opacity: 0 },
 });

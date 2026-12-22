@@ -159,6 +159,13 @@ export function weekChange(
   return { solidChange, right: window.right, before: before.right };
 }
 
+/** RIGHT's change this week (`weekChange`), in whole points as each week's share reads; null without both weeks' answers, or no week yet. */
+export function rightChange(week: ReturnType<typeof weekChange> | null) {
+  return week?.right == null || week.before === null
+    ? null
+    : Math.round(100 * week.right) - Math.round(100 * week.before);
+}
+
 /**
  * The charts for `window` as of `now`, from an account's rounds in one pack
  * and their labels at any moment (`labelTimeline(rows)`):

@@ -5,6 +5,9 @@ import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 /** SPEED's bars and their key, lighter than the other charts' (`progress.module.css`). */
 export const SPEED_BAR = "#9c8fb0";
 
+/** An opened BREAKDOWN row's charts' ground, round 53's (`breakdown.module.css` before #1091). */
+export const CHARTS_PALE = "#f4eef6";
+
 /** The plots' height at phone width (`--plot-h`). */
 export const PLOT_H = 104;
 

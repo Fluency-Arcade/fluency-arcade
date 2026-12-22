@@ -1,3 +1,4 @@
+import { courseLang } from "@fluency-arcade/core/i18n/courseLang";
 import type { InterfaceText } from "@fluency-arcade/core/i18n/en";
 import {
   type InterfaceLang,
@@ -7,7 +8,7 @@ import { getRequestConfig } from "next-intl/server";
 
 import { readChosenPack } from "@/features/language/server/chosenPack";
 
-import { courseLang, INTL_TIME_ZONE } from "./interfaceLang";
+import { INTL_TIME_ZONE } from "./interfaceLang";
 
 /** Each interface language's messages, loaded only when that language is shown. */
 const MESSAGES: Record<InterfaceLang, () => Promise<InterfaceText>> = {

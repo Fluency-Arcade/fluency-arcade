@@ -45,13 +45,20 @@ export function Empty() {
   );
 }
 
-/** The Wordbook didn't load (offline, say): TRY AGAIN reads it again. */
-export function LoadFailed({ onRetry }: { onRetry: () => void }) {
+/** The Wordbook (or the Progress page, `text`) didn't load (offline, say): TRY AGAIN reads it again. */
+export function LoadFailed({
+  onRetry,
+  text,
+}: {
+  onRetry: () => void;
+  /** The line over TRY AGAIN; the Wordbook's when none. */
+  text?: string;
+}) {
   const t = useTranslations();
 
   return (
     <View accessibilityRole="alert" style={styles.message}>
-      <Text style={styles.text}>{t("wordbook.loadFailed")}</Text>
+      <Text style={styles.text}>{text ?? t("wordbook.loadFailed")}</Text>
       <PixelButton
         variant="quiet"
         label={t("wordbook.retry")}

@@ -231,7 +231,7 @@ Server actions (in `src/server/` and each feature's `server/` folder) check the 
 
 ### Mobile app
 
-`apps/mobile` is the Expo app for iPhone and Android (ADR 0025): solo play of Wordbies, Typing race, Dance-off and Ticket office from the ARCADE list, each with its difficulty, SETTINGS (Ticket office has none yet) and ? under START on its ready screen (Word Strike, Gap Guard, Multiple choice, Sentence building and Matching pairs play from the Wordbook's practice and the daily challenge), with the web's sound effects and sound button, the daily challenge from the hub's DAILY card, study mode from its STUDY card (the web's options board, its decks read from `GET /api/packs/[packId]/study`, each studied as Flashcards or as a Word Strike, Multiple choice, Matching pairs, Gap Guard or Sentence building practice duel on its words), the Wordbook from study mode's WORDBOOK, the level check on the first screen for an account with no game yet, with TOPICS YOU KNOW? after its result (FIND MY LEVEL in each game's HOW TO PLAY retakes it; ADR 0032), story mode from its STORY card (the scene list, each scene's LISTEN with the device's voices, WORDS and its game at Easy, Medium or Hard; progress read from `GET /api/packs/[packId]/story`), the account menu's WORDBOOK, DAILY, LANGUAGE, ACCOUNT and ABOUT rows (ABOUT shows the app's version and opens the web's Credits, Privacy Policy and Terms in the browser sheet), and the account page (change the username, link and unlink sign-in methods, delete the account), all signed in to the player's account (the app has no guests: it opens on sign-in until a session is stored); with every rule, pack and message from `packages/core`. It needs Xcode (for the iOS Simulator) or Android Studio (for the emulator); there is no EAS build, and its store releases follow [`docs/mobile-release.md`](docs/mobile-release.md).
+`apps/mobile` is the Expo app for iPhone and Android (ADR 0025): solo play of Wordbies, Typing race, Dance-off and Ticket office from the ARCADE list, each with its difficulty, SETTINGS (Ticket office has none yet) and ? under START on its ready screen (Word Strike, Gap Guard, Multiple choice, Sentence building and Matching pairs play from the Wordbook's practice and the daily challenge), with the web's sound effects and sound button, the daily challenge from the hub's DAILY card, study mode from its STUDY card (the web's options board, its decks read from `GET /api/packs/[packId]/study`, each studied as Flashcards or as a Word Strike, Multiple choice, Matching pairs, Gap Guard or Sentence building practice duel on its words), the Wordbook from study mode's WORDBOOK, the level check on the first screen for an account with no game yet, with TOPICS YOU KNOW? after its result (FIND MY LEVEL in each game's HOW TO PLAY retakes it; ADR 0032), story mode from its STORY card (the scene list, each scene's LISTEN with the device's voices, WORDS and its game at Easy, Medium or Hard; progress read from `GET /api/packs/[packId]/story`), the account menu's I SPEAK, WORDBOOK, DAILY, LANGUAGE, ACCOUNT and ABOUT rows (I SPEAK saves the player language on the account; without one the app follows the device's languages, and the language step offers that language's courses in its words), the interface in the chosen course's base language (ABOUT shows the app's version and opens the web's Credits, Privacy Policy and Terms in the browser sheet), and the account page (change the username, link and unlink sign-in methods, delete the account), all signed in to the player's account (the app has no guests: it opens on sign-in until a session is stored); with every rule, pack and message from `packages/core`. It needs Xcode (for the iOS Simulator) or Android Studio (for the emulator); there is no EAS build, and its store releases follow [`docs/mobile-release.md`](docs/mobile-release.md).
 
 ```sh
 pnpm install
@@ -240,6 +240,36 @@ pnpm ios       # expo run:ios: builds the app, installs it in the iOS Simulator 
 pnpm android   # expo run:android: the same for a running Android emulator or device
 pnpm start     # Metro only, once the app is installed
 ```
+
+#### Your own Android emulator
+
+Several people or agents can each run the app at once, each on their own emulator instance with their own Metro and web app. Metro's port is Expo's `--port` (default 8081), and `expo run:android --port` builds it into the app; the API's address is `EXPO_PUBLIC_API_URL` (default `http://localhost:3000`, from `.env.development`), set in your own `apps/mobile/.env.development.local`, which Expo reads first. Pick an even emulator port no one else uses (5554 to 5682) and a Metro and web port to match, then from the repo root:
+
+```sh
+export ANDROID_HOME=~/Library/Android/sdk PATH=~/Library/Android/sdk/emulator:~/Library/Android/sdk/platform-tools:$PATH
+EMU=5586 METRO=8186 API=3186 S=emulator-5586
+emulator @Medium_Phone_API_37.0 -read-only -no-audio -port $EMU </dev/null >/tmp/emulator-$EMU.log 2>&1 &
+adb -s $S wait-for-device; until [ "$(adb -s $S shell getprop sys.boot_completed | tr -d '\r')" = 1 ]; do sleep 2; done
+pnpm dev --port $API --hostname 127.0.0.1 </dev/null >/tmp/web-$API.log 2>&1 &
+echo "EXPO_PUBLIC_API_URL=http://localhost:$API" >> apps/mobile/.env.development.local
+adb -s $S reverse tcp:$API tcp:$API
+adb -s $S reverse tcp:$METRO tcp:$METRO
+adb -s $S uninstall com.fluencyarcade.app
+pnpm --filter @fluency-arcade/mobile android --port $METRO --device $S </dev/null >/tmp/metro-$METRO.log 2>&1 &
+until adb -s $S shell pm path com.fluencyarcade.app >/dev/null 2>&1; do sleep 5; done
+adb -s $S shell pm grant com.fluencyarcade.app android.permission.ACCESS_LOCAL_NETWORK
+adb -s $S shell input keyevent KEYCODE_WAKEUP
+adb -s $S shell am start -S -n com.fluencyarcade.app/.MainActivity
+```
+
+- `S` is the emulator's serial, `emulator-<its port>`. `-read-only` lets instances of one AVD run side by side. `adb reverse` makes the emulator's `localhost:$API` and `localhost:$METRO` the Mac's. The `until` loops wait for the boot and for the install. `KEYCODE_WAKEUP` turns the screen on (the app waits while it is off) and `am start -S` opens the app afresh.
+- The background lines take `</dev/null`, or a terminal suspends them (`suspended (tty input)`) and the install never comes; their output goes to `/tmp/emulator-$EMU.log`, `/tmp/web-$API.log` and `/tmp/metro-$METRO.log`.
+- Without `ANDROID_HOME` the build stops with "SDK location not found".
+- The emulator's AVD image may hold a build of the app made for another Metro port, which keeps the Metro address it saved; it then shows "Unable to load script" until you uninstall it (the `uninstall` line). In a `-read-only` instance the uninstall stays in your instance.
+- Android 17 (API 37) asks the app for local network access on its first launch and loads nothing until it has it: the `pm grant` line allows it (tapping **Allow** does too).
+- `expo run:android` sets up `adb reverse` for its Metro port on every running emulator, so use a Metro port no one else uses.
+- `adb -s $S emu screenrecord screenshot shot.png` takes a screenshot; `adb exec-out screencap` can show the app black.
+- Stop your emulator with `adb -s $S emu kill`.
 
 #### Install on your iPhone
 
@@ -284,12 +314,14 @@ The first run makes the native projects in `apps/mobile/ios` and `apps/mobile/an
 | `GET /api/packs/[packId]/game-over?item=…` | Game over's reads: miss totals and word notes for the items one game missed | `loadGameOverReads` |
 | `GET /api/packs/[packId]/daily` | Where the account stands today in the pack's daily challenge: the day, the streak, whether it is done. A daily run itself is recorded by `POST /api/duels`, with its `daily.day` | `loadDaily` |
 | `GET /api/packs/[packId]/wordbook` | Every item of the account's Wordbook grouped by label, with FOCUS TODAY and PROGRESS; the app searches, filters and shows each group's first rows with core's rules | (the web reads it with the page) |
+| `GET /api/packs/[packId]/progress?window=…` | The Progress page's charts and PACK COVERAGE over the window, as the web reads them | (the web reads it with the page) |
+| `GET /api/packs/[packId]/progress/breakdown?window=…&by=…` | BREAKDOWN's rows for a game, difficulty or prompt breakdown over the window, as the web's table reads them | (the web reads it with the page) |
 | `GET /api/packs/[packId]/study` | Study mode's decks: DUE each way and both, NEW WORDS at each difficulty, TROUBLE WORDS, LEARNING, JUST MET, SOLID and LAST GAME, each with its count and first card, and the average answer time | (the web reads it with `/study`) |
 | `POST /api/packs/[packId]/study/deal` | A session's cards from one study set (`{ set, direction, difficulty, exercise?, size?, sceneId?, missedIds? }`; `size` left out (an app build from before #1094) deals each set's old session size); the session itself is recorded by `POST /api/duels`, with each round's `rating` | `loadStudyDeal` |
 | `GET /api/packs/[packId]/words/[itemId]/stats` | An opened Wordbook row's stats (the web's own route) | (the web fetches it too) |
 | `POST /api/account/username` | Changes the account's username to `{ username }`, checked against every rule; answers `{ failure }`, null once saved | `changeUsername` |
 
-Every route answers 401 to a guest. The server's address is `EXPO_PUBLIC_API_URL`: `apps/mobile/.env.development` points it at the local web app (`http://localhost:3000`, so run `pnpm dev` too), and `apps/mobile/.env.production` points a Release build at the live site, `https://www.fluencyarcade.com` (Expo CLI picks the file by the build configuration). The Android emulator reaches the Mac's `localhost` after `adb reverse tcp:3000 tcp:3000`. To run signed in without a real account, make the dev database's Demo Player (`pnpm db:demo-account`) and put the value of the cookie it prints in `apps/mobile/.env.development.local` as `EXPO_PUBLIC_DEV_SESSION=<value>`: a development build then starts signed in as Demo Player.
+Every route answers 401 to a guest. The server's address is `EXPO_PUBLIC_API_URL`: `apps/mobile/.env.development` points it at the local web app (`http://localhost:3000`, so run `pnpm dev` too), and `apps/mobile/.env.production` points a Release build at the live site, `https://www.fluencyarcade.com` (Expo CLI picks the file by the build configuration). The Android emulator reaches the Mac's `localhost` after `adb reverse` ([Your own Android emulator](#your-own-android-emulator)). To run signed in without a real account, make the dev database's Demo Player (`pnpm db:demo-account`) and put the value of the cookie it prints in `apps/mobile/.env.development.local` as `EXPO_PUBLIC_DEV_SESSION=<value>`: a development build then starts signed in as Demo Player.
 
 ## Credits
 

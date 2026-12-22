@@ -11,7 +11,11 @@ import { describe, it } from "node:test";
 import type { TimedAnswerRow } from "../../game/fsrs/dueCards.ts";
 import type { PromptKind, Reason } from "../../game/types.ts";
 import { labelTimeline } from "../wordbook/wordbookLabels.ts";
-import { progressSeries, type ProgressWindow } from "./progressSeries.ts";
+import {
+  progressSeries,
+  type ProgressWindow,
+  rightChange,
+} from "./progressSeries.ts";
 
 const NOW = new Date("2026-12-08T12:00:00Z");
 const DAY = 86_400_000;
@@ -188,5 +192,27 @@ describe("progressSeries: the window's figures", () => {
     assert.equal(series.before, null);
     assert.equal(series.solidChange, null);
     assert.equal(series.window.right, 4 / 6);
+  });
+});
+
+describe("rightChange", () => {
+  it("is this week's share right against last week's, in whole points as each reads", () => {
+    assert.equal(
+      rightChange({ solidChange: 0, right: 0.775, before: 0.904 }),
+      -12,
+    );
+    assert.equal(rightChange({ solidChange: 0, right: 0.5, before: 0.5 }), 0);
+  });
+
+  it("is null when either week has no answers, or there is no week yet", () => {
+    assert.equal(
+      rightChange({ solidChange: 0, right: null, before: 0.5 }),
+      null,
+    );
+    assert.equal(
+      rightChange({ solidChange: 0, right: 0.5, before: null }),
+      null,
+    );
+    assert.equal(rightChange(null), null);
   });
 });
