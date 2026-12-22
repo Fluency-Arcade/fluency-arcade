@@ -65,11 +65,20 @@ export function kindList<E extends { itemId: string }>(
     return { counts: book.listed, groups: book.groups, whole: false };
   }
 
-  const groups = ofKind(book.groups, kind, kindOf);
+  return wholeKindList(book.groups, kind, kindOf);
+}
+
+/** The chosen kind's list from every item of both kinds, split in one pass: each group's items of that kind and their counts. */
+export function wholeKindList<E extends { itemId: string }>(
+  groups: Record<Label, E[]>,
+  kind: BookKind,
+  kindOf: (itemId: string) => BookKind,
+): Pick<Book<E>, "counts" | "groups" | "whole"> {
+  const kinds = ofKind(groups, kind, kindOf);
 
   return {
-    counts: byLabel((label) => groups[label].length),
-    groups,
+    counts: byLabel((label) => kinds[label].length),
+    groups: kinds,
     whole: true,
   };
 }
