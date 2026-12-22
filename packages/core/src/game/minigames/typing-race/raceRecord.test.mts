@@ -6,7 +6,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { RACE, RULES } from "../../../config/game.ts";
+import { RULES } from "../../../config/game.ts";
 import {
   initialRace,
   type RaceAction,
@@ -27,10 +27,7 @@ const run = (state: RaceState, ...actions: RaceAction[]) =>
   actions.reduce(raceReducer, state);
 
 /** A run started at 1000 ms on these pieces. */
-function started(
-  pieces: RacePiece[],
-  runMs: number | null = RACE.runMs,
-): RaceState {
+function started(pieces: RacePiece[]): RaceState {
   const ticks = Array.from({ length: RULES.countdownFrom }, (): RaceAction => ({
     type: "tick",
   }));
@@ -39,7 +36,6 @@ function started(
     type: "start",
     pieces,
     at: 1000,
-    runMs,
   });
 }
 
@@ -58,6 +54,7 @@ describe("the run in word history", () => {
       started(WORDS),
       { type: "loadBest", best: null },
       type("사과 핚교 ", 1500),
+      { type: "stop", at: 61_000 },
       { type: "timeUp" },
     );
 
@@ -95,14 +92,8 @@ describe("the run in word history", () => {
     });
   });
 
-  it("keeps no more than the clock's time, however late it is sent", () => {
+  it("keeps the time the run lasted: to its catch, or to when it is sent", () => {
     const state = run(started(WORDS), type("사과 ", 1500));
-
-    assert.equal(raceRecord("id", "ko-en", state, 999_999).durationMs, 60_000);
-  });
-
-  it("keeps the time a run with no clock lasted: to its catch, or to when it is sent", () => {
-    const state = run(started(WORDS, null), type("사과 ", 1500));
     const caught = run(state, { type: "stop", at: 91_000 });
 
     assert.equal(raceRecord("id", "ko-en", state, 76_000).durationMs, 75_000);

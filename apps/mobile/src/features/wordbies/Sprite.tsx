@@ -58,6 +58,7 @@ export function Sprite({
     >
       <Animated.Image
         source={source}
+        fadeDuration={0}
         style={{
           ...sheet,
           transform: [{ translateX }],

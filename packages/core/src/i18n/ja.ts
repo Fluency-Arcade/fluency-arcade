@@ -325,28 +325,18 @@ export const ja = {
     comboAria: "コンボ {n}",
   },
   race: {
-    appName: "タイピングレース",
-    appSteps: [
-      "できるだけ速く単語を入力します",
-      "まちがえても、スペースで次の単語に進みます",
-      "時間内に正解した単語が数えられます",
-    ],
-    appRule:
-      "1分間です。むずかしさにかかわらず同じです。アクセント、大文字、句読点も合わせる必要があります。",
     texts: {
       words: "単語",
       sentences: "文",
     },
     textLabel: "入力するテキスト",
     inputLabel: "テキストを入力",
-    timeLeftAria: "残り時間 {n, plural, other {#秒}}",
     timeSurvivedAria: "生き残った時間 {n, plural, other {#秒}}",
     wpm: "WPM",
     wpmAria: "1分間に{n, plural, other {#語}}",
     accuracy: "{n}%",
     accuracyAria: "正確さ {n}パーセント",
     best: "ベスト {n} WPM",
-    timesUp: "時間切れ",
     result: "{wpm} WPM・{accuracy}%",
     words: "{n}語",
     oneWord: "1語",
@@ -553,7 +543,6 @@ export const ja = {
   },
   minigameInfo: {
     "word-strike": {
-      description: "単語を見て、その訳を入力し、時間内にEnterを押します。",
       steps: [
         "単語が表示されます",
         "{language}で入力し、時間内にEnterを押します",
@@ -562,8 +551,6 @@ export const ja = {
       rule: "方向を切り替えて、両方向で練習しましょう。",
     },
     "gap-guard": {
-      description:
-        "{language}の文の空欄を埋めます。3つの選択肢から正解を選びます。",
       steps: [
         "文の一部が空欄になっています",
         "空欄に入るものを選びます（1、2、3のキーでも選べます）",
@@ -572,7 +559,6 @@ export const ja = {
       rule: "",
     },
     "multiple-choice": {
-      description: "単語またはその意味を見て、4つの選択肢から正解を選びます。",
       steps: [
         "単語またはその意味が表示されます",
         "正解を選びます（1、2、3、4のキーでも選べます）",
@@ -581,8 +567,6 @@ export const ja = {
       rule: "各ラウンドは、どちらの向きかランダムに出題されます。",
     },
     "sentence-building": {
-      description:
-        "日本語の文を見て、その{language}訳の単語を正しい順に並べます。",
       steps: [
         "文が表示され、下に単語がばらばらに並んでいます",
         "単語を順にタップします（単語にカーソルを合わせてEnterでも選べます）。Backspaceで最後の単語をもどせます",
@@ -591,8 +575,6 @@ export const ja = {
       rule: "文は3〜8語です。",
     },
     "matching-pairs": {
-      description:
-        "12枚のタイル、6つの単語とその意味。単語と意味をペアにします。",
       steps: [
         "単語か意味をタップします",
         "ペアになるタイルをタップします",
@@ -601,8 +583,6 @@ export const ja = {
       rule: "制限時間はボード全体の分で、新しいボードごとに少しずつ短くなります。ボードを消すと1ステージです。",
     },
     "typing-race": {
-      description:
-        "{language}の単語や文を、時間内にできるだけ速く正確に入力します。",
       steps: [
         "できるだけ速く単語を入力します",
         "まちがえても、スペースで次の単語に進みます",
@@ -611,8 +591,6 @@ export const ja = {
       rule: "雪がスティックに追いつくまで続きます。{seconds}秒ごとに坂が急になり、雪が速くなります。アクセント、大文字、句読点も合わせる必要があります。",
     },
     listening: {
-      description:
-        "{language}の単語や文を聞いて、聞こえたものに答えます。音が必要です。",
       steps: [
         "単語や文が読み上げられます",
         "聞こえたものに答えます：入力、選択、または組み立て",
@@ -621,8 +599,6 @@ export const ja = {
       rule: "「もう一度」でもう一度聞き、「ゆっくり」でゆっくり聞けます。入力するとき：入力欄が空のあいだはスペースでもう一度聞け、Sが入力する文字でない言語ではSでゆっくり聞けます。スペースと句読点は数えません。音符は読み上げが終わると出発し、16拍でスティックに届きます。ステージが進むごとにビートが速くなります。",
     },
     numbers: {
-      description:
-        "旅行者が{language}で時刻、日付、合計、値段、数を聞きます。切符に答えを書き込みます。音が必要です。",
       steps: [
         "旅行者が時刻、日付、合計、値段、数のどれかを聞きます",
         "切符に数字を入力するか、4つから選びます",

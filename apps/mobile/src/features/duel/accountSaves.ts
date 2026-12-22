@@ -79,7 +79,7 @@ export const bestQuery = (packId: string, minigameId: string) =>
   });
 
 /** Each round of a duel as game over's coach reads it: its item and whether it was right. */
-export const coachRounds = (state: DuelState) =>
+export const coachRounds = (state: Pick<DuelState, "rounds">) =>
   state.rounds.map((r) => ({
     itemId: r.round.itemId,
     right: r.reason === "correct",

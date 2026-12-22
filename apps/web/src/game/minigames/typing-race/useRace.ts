@@ -117,9 +117,8 @@ export function useRace(
     dispatch({
       type: "start",
       pieces: dealAhead(draw, RACE.wordsAhead),
-      at: performance.now(),
       // No time limit: the run lasts until the snow catches Stik (#923).
-      runMs: null,
+      at: performance.now(),
     });
   });
 

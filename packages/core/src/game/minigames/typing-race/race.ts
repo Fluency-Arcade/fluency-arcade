@@ -1,11 +1,11 @@
 /**
  * Typing race's rules as a pure reducer (ADR 0002): the player types the
- * dealt text word by word, against the phone app's one clock or, in
- * Avalanche run, until the snow catches Stik (#923). Timed actions carry `at`; the
+ * dealt text word by word, in Avalanche run until the snow catches Stik
+ * (#923). Timed actions carry `at`; the
  * controller deals text and runs the clock. Relative imports keep it
  * loadable by `node --test`.
  */
-import { FUSE_SEGMENTS, RACE, RULES } from "../../../config/game.ts";
+import { RULES } from "../../../config/game.ts";
 import type { Phase, ReadyAction } from "../../types.ts";
 import type { RacePiece } from "./raceText.ts";
 import { isRightWord, splitTyped } from "./raceWord.ts";
@@ -43,8 +43,6 @@ export interface RaceState {
   wordStartedAt: number | null;
   /** When typing opened (the clock's start), in ms. */
   startedAt: number;
-  /** How long the run's clock runs: the phone app's minute, or null for Avalanche run, which lasts until it stops (#923). */
-  runMs: number | null;
   /** The account's best WPM; null for a guest and while it loads. */
   best: number | null;
   /** The account's best when this run started (Avalanche run's pace); null for a guest or a first run. */
@@ -58,7 +56,7 @@ export type RaceAction =
   | { type: "loadBest"; best: number | null }
   | { type: "countdown" }
   | { type: "tick" }
-  | { type: "start"; pieces: RacePiece[]; at: number; runMs: number | null }
+  | { type: "start"; pieces: RacePiece[]; at: number }
   | { type: "deal"; pieces: RacePiece[] }
   | { type: "input"; value: string; composing: string; at: number }
   | { type: "enter"; at: number }
@@ -77,7 +75,6 @@ export function initialRace(): RaceState {
     composing: "",
     wordStartedAt: null,
     startedAt: 0,
-    runMs: null,
     best: null,
     bestAtStart: null,
     stoppedAt: null,
@@ -106,10 +103,8 @@ function finish(state: RaceState, typed: string, at: number): RaceState {
   return { ...state, done: [...state.done, done], wordStartedAt: null };
 }
 
-const typing = (state: RaceState, at: number) =>
-  state.phase === "playing" &&
-  state.stoppedAt == null &&
-  (state.runMs == null || at < state.startedAt + state.runMs);
+const typing = (state: RaceState) =>
+  state.phase === "playing" && state.stoppedAt == null;
 
 function typed(
   state: RaceState,
@@ -171,7 +166,6 @@ export function raceReducer(state: RaceState, action: RaceAction): RaceState {
         pieces: action.pieces,
         words: wordsOf(action.pieces, 0),
         startedAt: action.at,
-        runMs: action.runMs,
         bestAtStart: state.best,
       };
 
@@ -183,12 +177,12 @@ export function raceReducer(state: RaceState, action: RaceAction): RaceState {
       };
 
     case "input":
-      return typing(state, action.at)
+      return typing(state)
         ? typed(state, action.value, action.composing, action.at)
         : state;
 
     case "enter":
-      if (!typing(state, action.at) || state.composing || !state.typed) {
+      if (!typing(state) || state.composing || !state.typed) {
         return state;
       }
 
@@ -234,32 +228,28 @@ export function raceReducer(state: RaceState, action: RaceAction): RaceState {
   }
 }
 
-/** How long the run has lasted at `at`, from GO to its stop or its clock's end if either came sooner. */
+/** How long the run has lasted at `at`, from GO to its stop if that came sooner. */
 export function runLength(
-  state: Pick<RaceState, "startedAt" | "runMs" | "stoppedAt">,
+  state: Pick<RaceState, "startedAt" | "stoppedAt">,
   at: number,
 ): number {
-  const { startedAt, runMs, stoppedAt } = state;
-  const end = Math.min(
-    at,
-    stoppedAt ?? Infinity,
-    runMs == null ? Infinity : startedAt + runMs,
-  );
+  const { startedAt, stoppedAt } = state;
+  const end = Math.min(at, stoppedAt ?? Infinity);
 
   return Math.max(0, end - startedAt);
 }
 
 /**
  * WPM counts whole words right, not characters / 5, so Korean and Latin
- * packs score alike; it is also the run's score. It is taken over the run's
- * clock or, with none, over the time the run has lasted at `at` (its stop by
- * default), so runs of any length compare. Accuracy is right words of
+ * packs score alike; it is also the run's score. It is taken over the time
+ * the run has lasted at `at` (its stop by default), so runs of any length
+ * compare. Accuracy is right words of
  * finished ones, 100% before the first.
  */
 export function raceScore(state: RaceState, at = Infinity) {
   const finished = state.done.length;
   const right = state.done.filter((d) => d.right).length;
-  const ms = state.runMs ?? runLength(state, at);
+  const ms = runLength(state, at);
 
   return {
     right,
@@ -278,15 +268,3 @@ export function raceScore(state: RaceState, at = Infinity) {
  */
 export const clockText = (seconds: number): string =>
   `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
-
-/**
- * The phone app's clock in whole seconds: the time left during a run and at
- * game over, a full clock before it. It comes from the phase, so a tick that
- * lands after BACK can't leave the ready screen showing the run's time.
- */
-export const secondsShown = (phase: RaceState["phase"], secondsLeft: number) =>
-  phase === "playing" || phase === "gameOver" ? secondsLeft : RACE.runMs / 1000;
-
-/** The time bar's lit segments for this much time left, burning in from both ends like a fuse. */
-export const timeBarLit = (msLeft: number): number =>
-  Math.ceil((Math.max(0, msLeft) / RACE.runMs) * FUSE_SEGMENTS);
