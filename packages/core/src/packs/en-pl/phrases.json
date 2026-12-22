@@ -1,0 +1,336 @@
+{
+  "phrase.excuse-me": [
+    "Przepraszam.",
+    "Przepraszam pana.",
+    "Przepraszam panią.",
+    "Wybacz.",
+    "Proszę wybaczyć."
+  ],
+  "phrase.thank-you-very-much": [
+    "Dziękuję bardzo.",
+    "Bardzo dziękuję.",
+    "Wielkie dzięki.",
+    "Serdecznie dziękuję."
+  ],
+  "phrase.youre-welcome": [
+    "Proszę bardzo.",
+    "Nie ma za co.",
+    "Nie ma sprawy."
+  ],
+  "phrase.im-sorry": [
+    "Przepraszam.",
+    "Bardzo mi przykro.",
+    "Przykro mi.",
+    "Przepraszam cię."
+  ],
+  "phrase.nice-to-meet-you": [
+    "Miło mi cię poznać.",
+    "Miło mi pana poznać.",
+    "Miło mi panią poznać.",
+    "Miło mi.",
+    "Bardzo mi miło."
+  ],
+  "phrase.how-are-you": [
+    "Jak się masz?",
+    "Jak się pan ma?",
+    "Jak się pani ma?",
+    "Jak leci?",
+    "Co słychać?"
+  ],
+  "phrase.im-fine-thanks": [
+    "Dobrze, dziękuję.",
+    "Mam się dobrze, dziękuję.",
+    "Dziękuję, dobrze.",
+    "U mnie dobrze, dziękuję."
+  ],
+  "phrase.whats-your-name": [
+    "Jak masz na imię?",
+    "Jak się nazywasz?",
+    "Jak się pan nazywa?",
+    "Jak się pani nazywa?"
+  ],
+  "phrase.my-name-is": [
+    "Mam na imię Anna.",
+    "Nazywam się Anna.",
+    "Jestem Anna."
+  ],
+  "phrase.where-is-bathroom": [
+    "Gdzie jest toaleta?",
+    "Gdzie jest łazienka?",
+    "Gdzie są toalety?"
+  ],
+  "phrase.how-much-is-this": [
+    "Ile to kosztuje?",
+    "Ile za to?"
+  ],
+  "phrase.could-i-have-the-bill": [
+    "Poproszę rachunek.",
+    "Czy mogę prosić o rachunek?",
+    "Mogę prosić rachunek?",
+    "Proszę o rachunek."
+  ],
+  "phrase.i-dont-understand": [
+    "Nie rozumiem.",
+    "Nie rozumiem tego."
+  ],
+  "phrase.say-that-again": [
+    "Czy możesz to powtórzyć?",
+    "Czy mógłby pan to powtórzyć?",
+    "Czy mogłaby pani to powtórzyć?",
+    "Możesz powtórzyć?",
+    "Proszę powtórzyć."
+  ],
+  "phrase.speak-more-slowly": [
+    "Czy możesz mówić wolniej?",
+    "Czy mógłby pan mówić wolniej?",
+    "Czy mogłaby pani mówić wolniej?",
+    "Proszę mówić wolniej.",
+    "Mów wolniej, proszę."
+  ],
+  "phrase.do-you-speak-english": [
+    "Czy mówisz po angielsku?",
+    "Mówisz po angielsku?",
+    "Czy mówi pan po angielsku?",
+    "Czy mówi pani po angielsku?",
+    "Mówi pan po angielsku?"
+  ],
+  "phrase.im-lost": [
+    "Zgubiłem się.",
+    "Zgubiłam się.",
+    "Jestem zagubiony.",
+    "Jestem zagubiona.",
+    "Nie wiem, gdzie jestem."
+  ],
+  "phrase.can-you-help-me": [
+    "Czy możesz mi pomóc?",
+    "Możesz mi pomóc?",
+    "Czy może mi pan pomóc?",
+    "Czy może mi pani pomóc?",
+    "Pomożesz mi?"
+  ],
+  "phrase.id-like-a-coffee": [
+    "Poproszę kawę.",
+    "Chciałbym kawę.",
+    "Chciałabym kawę.",
+    "Poproszę o kawę."
+  ],
+  "phrase.book-a-table": [
+    "Chciałbym zarezerwować stolik.",
+    "Chciałabym zarezerwować stolik.",
+    "Chcę zarezerwować stolik."
+  ],
+  "phrase.is-this-seat-taken": [
+    "Czy to miejsce jest zajęte?",
+    "To miejsce jest zajęte?",
+    "Czy to miejsce jest wolne?",
+    "Zajęte?"
+  ],
+  "phrase.where-is-the-station": [
+    "Gdzie jest dworzec?",
+    "Gdzie jest stacja?",
+    "Gdzie znajduje się dworzec?"
+  ],
+  "phrase.what-time-is-it": [
+    "Która godzina?",
+    "Która jest godzina?"
+  ],
+  "phrase.see-you-tomorrow": [
+    "Do zobaczenia jutro.",
+    "Do jutra.",
+    "Widzimy się jutro.",
+    "Do zobaczenia jutro!"
+  ],
+  "phrase.have-a-nice-day": [
+    "Miłego dnia.",
+    "Życzę miłego dnia.",
+    "Miłego dnia!"
+  ],
+  "phrase.good-night": [
+    "Dobranoc."
+  ],
+  "phrase.good-morning": [
+    "Dzień dobry.",
+    "Dzień dobry!"
+  ],
+  "phrase.happy-birthday": [
+    "Wszystkiego najlepszego z okazji urodzin!",
+    "Wszystkiego najlepszego!",
+    "Sto lat!",
+    "Wszystkiego najlepszego z okazji urodzin."
+  ],
+  "phrase.congratulations": [
+    "Gratulacje!",
+    "Gratuluję!"
+  ],
+  "phrase.good-luck": [
+    "Powodzenia!",
+    "Szczęścia!",
+    "Życzę szczęścia!",
+    "Trzymam kciuki!"
+  ],
+  "phrase.cheers": [
+    "Na zdrowie!",
+    "Zdrowie!",
+    "Twoje zdrowie!",
+    "Na zdrowie."
+  ],
+  "phrase.take-care": [
+    "Trzymaj się.",
+    "Uważaj na siebie.",
+    "Dbaj o siebie.",
+    "Trzymaj się!"
+  ],
+  "phrase.im-hungry": [
+    "Jestem głodny.",
+    "Jestem głodna.",
+    "Chce mi się jeść."
+  ],
+  "phrase.im-tired": [
+    "Jestem zmęczony.",
+    "Jestem zmęczona."
+  ],
+  "phrase.i-dont-know": [
+    "Nie wiem."
+  ],
+  "phrase.i-agree": [
+    "Zgadzam się.",
+    "Zgoda.",
+    "Jestem tego samego zdania."
+  ],
+  "phrase.good-idea": [
+    "To dobry pomysł.",
+    "Dobry pomysł.",
+    "Świetny pomysł."
+  ],
+  "phrase.just-a-moment": [
+    "Chwileczkę, proszę.",
+    "Moment, proszę.",
+    "Chwilę, proszę.",
+    "Chwileczkę."
+  ],
+  "phrase.wait-for-me": [
+    "Poczekaj na mnie.",
+    "Poczekajcie na mnie.",
+    "Niech pan poczeka na mnie.",
+    "Niech pani poczeka na mnie."
+  ],
+  "phrase.please-come-in": [
+    "Proszę wejść.",
+    "Wejdź, proszę.",
+    "Proszę wchodzić."
+  ],
+  "phrase.please-sit-down": [
+    "Proszę usiąść.",
+    "Usiądź, proszę.",
+    "Proszę siadać.",
+    "Siadaj, proszę."
+  ],
+  "phrase.pay-by-card": [
+    "Czy mogę zapłacić kartą?",
+    "Mogę zapłacić kartą?",
+    "Czy można płacić kartą?",
+    "Można płacić kartą?"
+  ],
+  "phrase.table-for-two": [
+    "Czy macie stolik dla dwóch osób?",
+    "Macie stolik dla dwojga?",
+    "Czy jest stolik dla dwóch osób?",
+    "Czy jest stolik dla dwojga?",
+    "Czy jest wolny stolik dla dwóch osób?"
+  ],
+  "phrase.where-buy-ticket": [
+    "Gdzie mogę kupić bilet?",
+    "Gdzie można kupić bilet?",
+    "Gdzie kupię bilet?"
+  ],
+  "phrase.how-get-to-airport": [
+    "Jak dojechać na lotnisko?",
+    "Jak dojść na lotnisko?",
+    "Jak mogę dojechać na lotnisko?",
+    "Jak dostać się na lotnisko?",
+    "Jak trafić na lotnisko?"
+  ],
+  "phrase.i-have-a-reservation": [
+    "Mam rezerwację.",
+    "Zarezerwowałem.",
+    "Zarezerwowałam.",
+    "Mam zarezerwowane."
+  ],
+  "phrase.very-cold-today": [
+    "Dzisiaj jest bardzo zimno.",
+    "Dziś jest bardzo zimno.",
+    "Jest dziś bardzo zimno.",
+    "Jest dzisiaj bardzo zimno."
+  ],
+  "phrase.learning-english": [
+    "Uczę się angielskiego.",
+    "Uczę się języka angielskiego."
+  ],
+  "phrase.too-expensive": [
+    "To jest za drogie.",
+    "To za drogie.",
+    "To zbyt drogie.",
+    "To jest zbyt drogie."
+  ],
+  "phrase.try-it-on": [
+    "Czy mogę to przymierzyć?",
+    "Mogę to przymierzyć?",
+    "Czy mogę przymierzyć?",
+    "Mogę przymierzyć?"
+  ],
+  "phrase.just-looking": [
+    "Tylko się rozglądam, dziękuję.",
+    "Tylko oglądam, dziękuję.",
+    "Tylko patrzę, dziękuję.",
+    "Dziękuję, tylko się rozglądam."
+  ],
+  "phrase.keep-the-change": [
+    "Reszty nie trzeba.",
+    "Proszę zatrzymać resztę.",
+    "Niech pan zatrzyma resztę.",
+    "Niech pani zatrzyma resztę.",
+    "Zatrzymaj resztę."
+  ],
+  "phrase.pharmacy-near-here": [
+    "Czy jest tu w pobliżu apteka?",
+    "Czy jest tu gdzieś apteka?",
+    "Czy jest apteka w pobliżu?",
+    "Czy jest tu niedaleko apteka?",
+    "Czy w pobliżu jest apteka?"
+  ],
+  "phrase.i-need-a-doctor": [
+    "Potrzebuję lekarza.",
+    "Potrzebuję doktora.",
+    "Potrzebny mi lekarz."
+  ],
+  "phrase.call-the-police": [
+    "Zadzwoń na policję!",
+    "Zadzwońcie na policję!",
+    "Proszę zadzwonić na policję!",
+    "Wezwij policję!",
+    "Wezwijcie policję!"
+  ],
+  "phrase.watch-out": [
+    "Uważaj!",
+    "Uwaga!",
+    "Uważajcie!",
+    "Proszę uważać!"
+  ],
+  "phrase.lets-go": [
+    "Chodźmy.",
+    "Idziemy.",
+    "Ruszajmy."
+  ],
+  "phrase.no-problem": [
+    "Nie ma problemu.",
+    "Żaden problem.",
+    "Bez problemu."
+  ],
+  "phrase.never-mind": [
+    "Nieważne.",
+    "Nic nie szkodzi.",
+    "Nie szkodzi.",
+    "Zapomnij o tym.",
+    "Mniejsza z tym."
+  ]
+}

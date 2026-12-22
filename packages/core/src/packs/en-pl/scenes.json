@@ -1,0 +1,624 @@
+{
+  "cafe": {
+    "name": "W kawiarni",
+    "lines": [
+      {
+        "base": "Dzień dobry! Co podać?",
+        "breakdown": [
+          {
+            "base": "Dzień dobry"
+          },
+          {
+            "base": "Co"
+          },
+          {
+            "base": "podać",
+            "note": "Would you like jest grzeczniejsze niż Do you want; używa się go przy zamawianiu."
+          }
+        ]
+      },
+      {
+        "base": "Kawę, poproszę.",
+        "breakdown": [
+          {
+            "base": "Kawę",
+            "note": "A znaczy „jeden” i stoi przed rzeczownikiem policzalnym; po polsku nie ma przedimków."
+          },
+          {
+            "base": "poproszę",
+            "note": "Please zwykle stoi na końcu prośby."
+          }
+        ]
+      },
+      {
+        "base": "Gorącą czy zimną?",
+        "breakdown": [
+          {
+            "base": "Gorącą"
+          },
+          {
+            "base": "czy"
+          },
+          {
+            "base": "zimną"
+          }
+        ]
+      },
+      {
+        "base": "Zimną, poproszę. I ciasto.",
+        "breakdown": [
+          {
+            "base": "Zimną"
+          },
+          {
+            "base": "poproszę"
+          },
+          {
+            "base": "I"
+          },
+          {
+            "base": "ciasto"
+          }
+        ]
+      },
+      {
+        "base": "Czy podać mleko albo cukier?",
+        "breakdown": [
+          {
+            "base": "Czy podać",
+            "note": "Would you like to grzeczny sposób zapytania „czy podać?”."
+          },
+          {
+            "base": "mleko"
+          },
+          {
+            "base": "albo"
+          },
+          {
+            "base": "cukier"
+          }
+        ]
+      },
+      {
+        "base": "Tylko mleko, poproszę.",
+        "breakdown": [
+          {
+            "base": "Tylko",
+            "note": "Just znaczy tu „tylko” albo „nic więcej”."
+          },
+          {
+            "base": "mleko"
+          },
+          {
+            "base": "poproszę"
+          }
+        ]
+      },
+      {
+        "base": "To pięć dolarów.",
+        "breakdown": [
+          {
+            "base": "To"
+          },
+          {
+            "base": "pięć"
+          },
+          {
+            "base": "dolarów"
+          }
+        ]
+      },
+      {
+        "base": "Proszę. Dziękuję!",
+        "breakdown": [
+          {
+            "base": "Proszę",
+            "note": "Here you are mówi się, gdy podajesz komuś coś do ręki."
+          },
+          {
+            "base": "Dziękuję"
+          }
+        ]
+      }
+    ]
+  },
+  "train": {
+    "name": "W pociągu",
+    "lines": [
+      {
+        "base": "Przepraszam, czy to miejsce jest wolne?",
+        "breakdown": [
+          {
+            "base": "Przepraszam",
+            "note": "Excuse me służy do zwrócenia uwagi lub do poproszenia o przejście."
+          },
+          {
+            "base": "czy to miejsce jest wolne",
+            "note": "Po angielsku pytanie zaczyna się od is: is this seat free?"
+          }
+        ]
+      },
+      {
+        "base": "Tak, proszę usiąść.",
+        "breakdown": [
+          {
+            "base": "Tak"
+          },
+          {
+            "base": "proszę"
+          },
+          {
+            "base": "usiąść",
+            "note": "Sit down to „usiąść”; czasownik sit i słówko down idą razem."
+          }
+        ]
+      },
+      {
+        "base": "Dziękuję. Dokąd jedzie ten pociąg?",
+        "breakdown": [
+          {
+            "base": "Dziękuję"
+          },
+          {
+            "base": "Dokąd"
+          },
+          {
+            "base": "jedzie ten pociąg",
+            "note": "Does tworzy pytanie w czasie teraźniejszym przy this train (trzecia osoba)."
+          }
+        ]
+      },
+      {
+        "base": "Do miasta. Jedzie godzinę.",
+        "breakdown": [
+          {
+            "base": "Do miasta"
+          },
+          {
+            "base": "Jedzie",
+            "note": "It takes mówi, ile coś trwa."
+          },
+          {
+            "base": "godzinę"
+          }
+        ]
+      },
+      {
+        "base": "Dobrze. Gdzie mogę kupić bilet?",
+        "breakdown": [
+          {
+            "base": "Dobrze"
+          },
+          {
+            "base": "Gdzie"
+          },
+          {
+            "base": "mogę kupić",
+            "note": "W pytaniach can stoi przed podmiotem: can I buy."
+          },
+          {
+            "base": "bilet"
+          }
+        ]
+      },
+      {
+        "base": "Tutaj, w pociągu. To dziesięć dolarów.",
+        "breakdown": [
+          {
+            "base": "Tutaj"
+          },
+          {
+            "base": "w pociągu",
+            "note": "On the train: przy środkach transportu używa się on."
+          },
+          {
+            "base": "To"
+          },
+          {
+            "base": "dziesięć dolarów"
+          }
+        ]
+      },
+      {
+        "base": "Oto pieniądze. Dziękuję.",
+        "breakdown": [
+          {
+            "base": "Oto"
+          },
+          {
+            "base": "pieniądze"
+          },
+          {
+            "base": "Dziękuję"
+          }
+        ]
+      },
+      {
+        "base": "Miłej podróży!",
+        "breakdown": [
+          {
+            "base": "Miłej",
+            "note": "Have a good... służy do życzeń, jak po polsku „miłej...”."
+          },
+          {
+            "base": "podróży"
+          }
+        ]
+      }
+    ]
+  },
+  "market": {
+    "name": "Na targu",
+    "lines": [
+      {
+        "base": "Dzień dobry! Świeże jabłka dzisiaj.",
+        "breakdown": [
+          {
+            "base": "Dzień dobry",
+            "note": "Good morning mówi się do południa."
+          },
+          {
+            "base": "Świeże jabłka",
+            "note": "Po angielsku przymiotnik stoi przed rzeczownikiem: fresh apples."
+          },
+          {
+            "base": "dzisiaj"
+          }
+        ]
+      },
+      {
+        "base": "Ile kosztują jabłka?",
+        "breakdown": [
+          {
+            "base": "Ile",
+            "note": "How much służy do pytania o cenę."
+          },
+          {
+            "base": "kosztują jabłka",
+            "note": "Are pasuje do liczby mnogiej: are the apples."
+          }
+        ]
+      },
+      {
+        "base": "Kosztują dwa dolary.",
+        "breakdown": [
+          {
+            "base": "Kosztują",
+            "note": "They are zastępuje „jabłka”."
+          },
+          {
+            "base": "dwa dolary"
+          }
+        ]
+      },
+      {
+        "base": "To tanie. Chcę trzy jabłka, proszę.",
+        "breakdown": [
+          {
+            "base": "To"
+          },
+          {
+            "base": "tanie"
+          },
+          {
+            "base": "Chcę",
+            "note": "I want jest bezpośrednie; wobec obcych mówi się też I would like."
+          },
+          {
+            "base": "trzy jabłka"
+          },
+          {
+            "base": "proszę"
+          }
+        ]
+      },
+      {
+        "base": "Proszę. Coś jeszcze?",
+        "breakdown": [
+          {
+            "base": "Proszę"
+          },
+          {
+            "base": "Coś jeszcze",
+            "note": "Anything else pada w pytaniach."
+          }
+        ]
+      },
+      {
+        "base": "Tak, jednego banana i jedną cytrynę, poproszę.",
+        "breakdown": [
+          {
+            "base": "Tak"
+          },
+          {
+            "base": "jednego banana"
+          },
+          {
+            "base": "i"
+          },
+          {
+            "base": "jedną cytrynę"
+          },
+          {
+            "base": "poproszę"
+          }
+        ]
+      },
+      {
+        "base": "To osiem dolarów.",
+        "breakdown": [
+          {
+            "base": "To"
+          },
+          {
+            "base": "osiem dolarów"
+          }
+        ]
+      },
+      {
+        "base": "Oto pieniądze. Dziękuję!",
+        "breakdown": [
+          {
+            "base": "Oto"
+          },
+          {
+            "base": "pieniądze"
+          },
+          {
+            "base": "Dziękuję"
+          }
+        ]
+      }
+    ]
+  },
+  "bus-stop": {
+    "name": "Na przystanku",
+    "lines": [
+      {
+        "base": "Przepraszam, czy ten autobus jedzie do parku?",
+        "breakdown": [
+          {
+            "base": "Przepraszam"
+          },
+          {
+            "base": "czy ten autobus jedzie",
+            "note": "Does + this bus + go: w pytaniach does stoi na początku."
+          },
+          {
+            "base": "do parku",
+            "note": "To the park: to wskazuje cel."
+          }
+        ]
+      },
+      {
+        "base": "Nie, jedzie na dworzec.",
+        "breakdown": [
+          {
+            "base": "Nie"
+          },
+          {
+            "base": "jedzie",
+            "note": "Goes ma -s przy it (trzecia osoba)."
+          },
+          {
+            "base": "na dworzec"
+          }
+        ]
+      },
+      {
+        "base": "Który autobus jedzie do parku?",
+        "breakdown": [
+          {
+            "base": "Który autobus",
+            "note": "Which służy do wyboru spośród kilku możliwości."
+          },
+          {
+            "base": "jedzie"
+          },
+          {
+            "base": "do parku"
+          }
+        ]
+      },
+      {
+        "base": "Proszę jechać autobusem numer dziesięć.",
+        "breakdown": [
+          {
+            "base": "Proszę jechać",
+            "note": "Take to zwykły sposób podania wskazówki."
+          },
+          {
+            "base": "autobusem numer dziesięć",
+            "note": "Po angielsku numer stoi po słowie number: the number ten bus."
+          }
+        ]
+      },
+      {
+        "base": "Kiedy przyjeżdża?",
+        "breakdown": [
+          {
+            "base": "Kiedy"
+          },
+          {
+            "base": "przyjeżdża",
+            "note": "Does it come: w pytaniach czasownik jest bez -s."
+          }
+        ]
+      },
+      {
+        "base": "Za pięć minut.",
+        "breakdown": [
+          {
+            "base": "Za",
+            "note": "In mówi, ile czasu zostało do czegoś."
+          },
+          {
+            "base": "pięć minut"
+          }
+        ]
+      },
+      {
+        "base": "Dziękuję. Czy to daleko?",
+        "breakdown": [
+          {
+            "base": "Dziękuję"
+          },
+          {
+            "base": "Czy to daleko"
+          }
+        ]
+      },
+      {
+        "base": "Nie, park jest blisko.",
+        "breakdown": [
+          {
+            "base": "Nie"
+          },
+          {
+            "base": "park"
+          },
+          {
+            "base": "jest blisko"
+          }
+        ]
+      }
+    ]
+  },
+  "restaurant": {
+    "name": "W restauracji",
+    "lines": [
+      {
+        "base": "Dobry wieczór! Stolik dla dwóch osób?",
+        "breakdown": [
+          {
+            "base": "Dobry wieczór",
+            "note": "Good evening mówi się na powitanie wieczorem; good night na pożegnanie."
+          },
+          {
+            "base": "Stolik"
+          },
+          {
+            "base": "dla dwóch osób",
+            "note": "For two: for + liczba osób."
+          }
+        ]
+      },
+      {
+        "base": "Tak, proszę. Czy możemy zobaczyć menu?",
+        "breakdown": [
+          {
+            "base": "Tak"
+          },
+          {
+            "base": "proszę"
+          },
+          {
+            "base": "Czy możemy zobaczyć",
+            "note": "Can we see to grzeczny sposób prośby."
+          },
+          {
+            "base": "menu",
+            "note": "Menu to lista dań; po polsku też „karta dań”."
+          }
+        ]
+      },
+      {
+        "base": "Proszę. Co państwo sobie życzą do picia?",
+        "breakdown": [
+          {
+            "base": "Proszę"
+          },
+          {
+            "base": "Co"
+          },
+          {
+            "base": "państwo sobie życzą"
+          },
+          {
+            "base": "do picia"
+          }
+        ]
+      },
+      {
+        "base": "Woda dla mnie, a herbata dla mojego przyjaciela.",
+        "breakdown": [
+          {
+            "base": "Woda"
+          },
+          {
+            "base": "dla mnie"
+          },
+          {
+            "base": "a"
+          },
+          {
+            "base": "herbata"
+          },
+          {
+            "base": "dla mojego przyjaciela"
+          }
+        ]
+      },
+      {
+        "base": "A do jedzenia?",
+        "breakdown": [
+          {
+            "base": "A"
+          },
+          {
+            "base": "do jedzenia"
+          }
+        ]
+      },
+      {
+        "base": "Chciałbym kurczaka i ryż, proszę.",
+        "breakdown": [
+          {
+            "base": "Chciałbym",
+            "note": "I would like jest grzeczniejsze niż I want."
+          },
+          {
+            "base": "kurczaka"
+          },
+          {
+            "base": "i"
+          },
+          {
+            "base": "ryż",
+            "note": "Rice jest niepoliczalne: bez a i bez liczby mnogiej."
+          },
+          {
+            "base": "proszę"
+          }
+        ]
+      },
+      {
+        "base": "Czy podać zupę?",
+        "breakdown": [
+          {
+            "base": "Czy podać"
+          },
+          {
+            "base": "zupę",
+            "note": "Some pada w propozycjach: some soup."
+          }
+        ]
+      },
+      {
+        "base": "Nie, dziękuję. Rachunek, proszę.",
+        "breakdown": [
+          {
+            "base": "Nie, dziękuję",
+            "note": "No, thank you to grzeczna odmowa."
+          },
+          {
+            "base": "Rachunek"
+          },
+          {
+            "base": "proszę"
+          }
+        ]
+      }
+    ]
+  }
+}
