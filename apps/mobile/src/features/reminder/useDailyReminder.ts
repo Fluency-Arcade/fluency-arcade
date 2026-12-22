@@ -35,15 +35,16 @@ export function useDailyReminder(session: "in" | "out" | "unknown") {
 
   useEffect(() => {
     // The reminders already scheduled stay until the session and the day's
-    // status are read, so opening the app offline loses none. A status in the
-    // cache waits for its fresh read, so each read schedules once; a failed
-    // one uses the last status known.
-    if (session === "unknown" || (on && isFetching)) {
+    // status have been read: opening the app offline neither loses them nor
+    // puts back the one for a daily already done. A status in the cache waits
+    // for its fresh read, so each read schedules once; if that read fails, the
+    // cached one is used.
+    if (session === "unknown" || (on && (isFetching || data === undefined))) {
       return;
     }
 
     void replaceReminders(on ? reminderTimes(new Date(), doneDay) : [], body);
-  }, [session, on, isFetching, doneDay, body]);
+  }, [session, on, isFetching, data, doneDay, body]);
 
   useEffect(() => {
     if (session === "out" && reminder === "on") {
