@@ -1,0 +1,5 @@
+{
+  "normalization": "NFKC",
+  "caseInsensitive": true,
+  "ignorePunctuation": true
+}
