@@ -7,21 +7,11 @@
  *   pnpm test
  */
 import assert from "node:assert/strict";
-import { after, describe, it } from "node:test";
+import { describe, it } from "node:test";
 
 import { reminderTimes } from "./reminderTimes.ts";
 
-const ownZone = process.env.TZ;
-
-after(() => {
-  if (ownZone === undefined) {
-    delete process.env.TZ;
-  } else {
-    process.env.TZ = ownZone;
-  }
-});
-
-/** The reminders in a time zone, as UTC times to the minute. */
+/** The reminders in a time zone, as UTC times to the minute. The zone set stays in this file: each test file runs in its own process. */
 const times = (zone: string, now: string, doneDay: string | null) => {
   process.env.TZ = zone;
 
