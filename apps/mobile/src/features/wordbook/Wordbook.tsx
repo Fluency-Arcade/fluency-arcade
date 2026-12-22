@@ -1,4 +1,9 @@
 import { WORDBOOK } from "@fluency-arcade/core/config/game";
+import {
+  BOOK_KINDS,
+  type BookKind,
+  kindWith,
+} from "@fluency-arcade/core/features/wordbook/bookKinds";
 import { FIRST_SHOWN } from "@fluency-arcade/core/features/wordbook/shownGroups";
 import type { Shown } from "@fluency-arcade/core/features/wordbook/wordbook";
 import {
@@ -19,19 +24,28 @@ import { useGroupJump } from "./useGroupJump";
 import { WordbookSkeleton } from "./WordbookSkeleton";
 import { wordbookStyles } from "./wordbookStyles";
 
-/** What the list shows: how many rows each label's group shows, and the search and filters. */
-export type WordbookPlace = { shown: Shown; filters: WordbookFilters };
+/** What the list shows: how many rows each label's group shows, which kind of item (WORDS or PHRASES), and the search and filters. */
+export type WordbookPlace = {
+  shown: Shown;
+  kind: BookKind;
+  filters: WordbookFilters;
+};
 
-/** Each visit starts with each group's first rows and nothing filtered: the app doesn't remember filters. */
-const START: WordbookPlace = { shown: FIRST_SHOWN, filters: NO_FILTERS };
+/** Each visit starts at WORDS with each group's first rows and nothing filtered: the app doesn't remember filters. */
+const START: WordbookPlace = {
+  shown: FIRST_SHOWN,
+  kind: BOOK_KINDS[0],
+  filters: NO_FILTERS,
+};
 
 /**
  * The Wordbook (round 52, option A's app board): BACK and the title strip,
  * then FOCUS TODAY, PROGRESS and the white panel with the search, FILTER and
- * the items grouped by label, all in one scroll. Until the pack's words and
- * the account's Wordbook are here, a skeleton in that layout. Changing the
- * search or a filter shows each group's first rows again. A PROGRESS count
- * scrolls to its group.
+ * the items of the chosen kind (WORDS or PHRASES) grouped by label, all in
+ * one scroll. Until the pack's words and the account's Wordbook are here, a
+ * skeleton in that layout. Changing the kind, the search or a filter shows
+ * each group's first rows again; a topic lists WORDS, as only words carry
+ * topics. A PROGRESS count scrolls to its group.
  */
 export function Wordbook({ packId }: { packId: string }) {
   const t = useTranslations();
@@ -60,7 +74,18 @@ export function Wordbook({ packId }: { packId: string }) {
               packId={packId}
               place={place}
               jump={{ groupRef, jump }}
-              onFilters={(filters) => setPlace({ shown: FIRST_SHOWN, filters })}
+              onFilters={(filters) =>
+                setPlace({
+                  shown: FIRST_SHOWN,
+                  kind: kindWith(place.kind, filters),
+                  filters,
+                })
+              }
+              onKind={(kind) => {
+                if (kind !== place.kind) {
+                  setPlace({ ...place, shown: FIRST_SHOWN, kind });
+                }
+              }}
               onMore={(label) =>
                 setPlace({
                   ...place,

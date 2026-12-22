@@ -7,6 +7,7 @@ import { colors } from "@/theme/theme";
 import { AllProgress } from "./AllProgress";
 import { boardStyles } from "./boardStyles";
 import { focusStyles } from "./focusStyles";
+import { KindSwitch } from "./KindSwitch";
 import { LABEL_COLOR, LabelMeter } from "./LabelMeter";
 import { Panel } from "./Panel";
 
@@ -26,7 +27,7 @@ const TROUBLE = [
  * (boards Wb52 and Wb56FPhone, loading): FOCUS TODAY and PROGRESS with
  * their headings and flat blocks where PRACTISE, the trouble words and the
  * numbers go, in the board's own sizes (`focusStyles`), then the panel with the tools' and rows'
- * blocks. No spinner; hidden from screen readers but for one LOADING… line.
+ * blocks under WORDS / PHRASES, drawn as WORDS. No spinner; hidden from screen readers but for one LOADING… line.
  */
 export function WordbookSkeleton() {
   const t = useTranslations();
@@ -63,6 +64,7 @@ export function WordbookSkeleton() {
           <AllProgress still />
         </View>
         <Panel>
+          <KindSwitch />
           <View style={styles.tools}>
             <View style={[styles.block, styles.search]} />
             <View style={[styles.block, styles.filter]} />
