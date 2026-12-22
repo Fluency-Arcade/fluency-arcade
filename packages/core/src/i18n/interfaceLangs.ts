@@ -16,6 +16,7 @@ const INTERFACE_LANGS = {
   en: { ownName: "English", dir: "ltr", wordBreak: "normal" },
   es: { ownName: "Español", dir: "ltr", wordBreak: "normal" },
   fr: { ownName: "Français", dir: "ltr", wordBreak: "normal" },
+  pl: { ownName: "Polski", dir: "ltr", wordBreak: "normal" },
   ko: { ownName: "한국어", dir: "ltr", wordBreak: "keep-all" },
 } as const satisfies Record<string, InterfaceLangInfo>;
 
