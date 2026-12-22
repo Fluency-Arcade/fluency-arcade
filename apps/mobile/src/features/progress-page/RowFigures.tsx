@@ -3,6 +3,7 @@ import {
   points,
   seconds,
 } from "@fluency-arcade/core/features/progress-page/chartPlots";
+import { rightChange } from "@fluency-arcade/core/features/progress-page/progressSeries";
 import { useTranslations } from "use-intl";
 
 import { type Figures, SlowShare, WeekChange } from "./RowCells";
@@ -28,11 +29,7 @@ export function useRowFigures(
   const speed = seconds(series.window.speedMs);
   const slow = points(series.window.tooSlow);
   const none = t("progressPage.none");
-  // In whole points, as the share right reads.
-  const rightChange =
-    week?.right == null || week.before === null
-      ? null
-      : Math.round(100 * week.right) - Math.round(100 * week.before);
+  const rightWeek = rightChange(week);
   const solidChange = week?.solidChange ?? null;
   const thisWeek = (n: number | null) =>
     n === null
@@ -52,7 +49,7 @@ export function useRowFigures(
       right === null
         ? t("progressPage.rings.none")
         : t("progressPage.rings.right", { n: right }),
-      ...thisWeek(rightChange),
+      ...thisWeek(rightWeek),
     ].join(", "),
     speed === null
       ? t("progressPage.rings.none")
@@ -71,7 +68,7 @@ export function useRowFigures(
     },
     right: {
       value: right === null ? none : t("progressPage.percent", { n: right }),
-      side: <WeekChange n={rightChange} />,
+      side: <WeekChange n={rightWeek} />,
     },
     speed: {
       value: speed === null ? none : t("progressPage.seconds", { n: speed }),
