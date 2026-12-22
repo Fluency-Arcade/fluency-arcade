@@ -8,8 +8,8 @@ import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 /**
  * The script lesson's top bar (board ko-D at phone size, the web's
  * `ScriptBar`): BACK, the LEARN … strip, n/m (as wide as its last value, so
- * the strip never moves) and SKIP, which leaves as BACK does. `group` is
- * 0-based.
+ * the strip never moves; TONES while the tones are taught, `group` null,
+ * #1053) and SKIP, which leaves as BACK does. `group` is 0-based.
  */
 export function ScriptBar({
   script,
@@ -18,7 +18,7 @@ export function ScriptBar({
   onLeave,
 }: {
   script: AskedScript;
-  group: number;
+  group: number | null;
   of: number;
   onLeave: () => void;
 }) {
@@ -37,17 +37,21 @@ export function ScriptBar({
         {t(`script.${script}.title`)}
       </Text>
       <View style={styles.corner}>
-        <View
-          accessible
-          accessibilityLabel={t("script.group", { n: group + 1, of })}
-        >
-          <Text style={[styles.step, styles.widest]}>
-            {t("script.groupShort", { n: of, of })}
-          </Text>
-          <Text style={[styles.step, styles.shown]}>
-            {t("script.groupShort", { n: group + 1, of })}
-          </Text>
-        </View>
+        {group == null ? (
+          <Text style={styles.step}>{t("script.tones")}</Text>
+        ) : (
+          <View
+            accessible
+            accessibilityLabel={t("script.group", { n: group + 1, of })}
+          >
+            <Text style={[styles.step, styles.widest]}>
+              {t("script.groupShort", { n: of, of })}
+            </Text>
+            <Text style={[styles.step, styles.shown]}>
+              {t("script.groupShort", { n: group + 1, of })}
+            </Text>
+          </View>
+        )}
         <PixelButton
           variant="quiet"
           label={t("script.skip")}

@@ -8,7 +8,7 @@ import { describe, it } from "node:test";
 
 import { getPackShell } from "@fluency-arcade/core/packs/index";
 
-import { opensScriptLesson } from "./lessonPacks.ts";
+import { loadScriptLesson, opensScriptLesson } from "./lessonPacks.ts";
 
 const opens = (id: string) => opensScriptLesson(getPackShell(id));
 
@@ -25,7 +25,31 @@ describe("opensScriptLesson", () => {
     assert.equal(opens("es-en"), false);
   });
 
-  it("opens none for a script the app's lesson doesn't teach yet (#1053)", () => {
-    assert.equal(opens("zh-en"), false);
+  it("opens the Chinese lesson (#1053)", () => {
+    assert.equal(opens("zh-en"), true);
+  });
+});
+
+describe("loadScriptLesson", () => {
+  it("loads Chinese's characters, its four tones and a syllable of each tone to drill", async () => {
+    const { letters, tones, syllables } = await loadScriptLesson("zh-en");
+
+    assert.equal(letters.length, 100);
+    assert.deepEqual(
+      tones.map((t) => t.syllable),
+      ["mā", "má", "mǎ", "mà"],
+    );
+    assert.deepEqual(
+      [...new Set(syllables.map((s) => s.tone))].sort(),
+      [1, 2, 3, 4],
+    );
+  });
+
+  it("loads no tones and nothing to drill for a lesson without them", async () => {
+    const { letters, tones, syllables } = await loadScriptLesson("ko-en");
+
+    assert.ok(letters.length > 0);
+    assert.deepEqual(tones, []);
+    assert.deepEqual(syllables, []);
   });
 });

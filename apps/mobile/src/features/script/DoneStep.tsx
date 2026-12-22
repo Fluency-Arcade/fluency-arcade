@@ -20,18 +20,21 @@ const DONE = { step: "done" } as const;
 /**
  * HANGUL DONE (the web's `DoneStep`): the whole chart in teal and its
  * letter count, then AGAIN (the first step) or PLAY (leaves as BACK does).
- * A lesson of characters, with no chart (#1045), has its count under the
- * heading, over a row of its first characters.
+ * A lesson of characters, with no chart (#1045), has its count (tones
+ * first, CHINESE DONE, #1053) under the heading, over a row of its first
+ * characters.
  */
 export function DoneStep({
   script,
   letters,
+  tones,
   language,
   onAgain,
   onLeave,
 }: {
   script: AskedScript;
   letters: readonly ScriptLetter[];
+  tones: number;
   language: LanguageInfo;
   onAgain: () => void;
   onLeave: () => void;
@@ -39,7 +42,7 @@ export function DoneStep({
   const t = useTranslations();
   const count = (
     <Text style={styles.count}>
-      {t(`script.${script}.count`, { n: letters.length, tones: 0 })}
+      {t(`script.${script}.count`, { n: letters.length, tones })}
     </Text>
   );
 
