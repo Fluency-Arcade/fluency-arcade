@@ -21,7 +21,7 @@ import { wordStatsQuery } from "./wordbookQueries";
  * and when it comes back, four facts, then BY GAME. The round log's part comes
  * from the word stats route; the card opens once it arrives or fails, so it
  * opens at its final height and never grows. Its footer holds the charts'
- * key.
+ * key and MORE ›, which opens the word's stats page (#1049).
  */
 export function WordbookDetails({
   pack,
@@ -91,7 +91,11 @@ export function WordbookDetails({
         {ready && ready.lanes.games.length > 0 && (
           <ByGame pack={pack} lanes={ready.lanes} />
         )}
-        <CardFoot chartKey={Boolean(ready && ready.lanes.games.length > 0)} />
+        <CardFoot
+          pack={pack}
+          itemId={entry.itemId}
+          chartKey={Boolean(ready && ready.lanes.games.length > 0)}
+        />
       </View>
     </View>
   );

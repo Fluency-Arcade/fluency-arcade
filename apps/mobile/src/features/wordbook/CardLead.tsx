@@ -11,6 +11,7 @@ import { PixelArt } from "@/components/ui/PixelArt";
 import { colors, fonts } from "@/theme/theme";
 
 import { DottedRule } from "./DottedRule";
+import { LabelTag } from "./LabelTag";
 
 /** The web's 8 × 8 clock beside the comes-back line (`clockIcon`). */
 const CLOCK_ROWS = [
@@ -23,13 +24,6 @@ const CLOCK_ROWS = [
   "01000010",
   "00111100",
 ] as const;
-
-const TAG = {
-  due: { backgroundColor: colors.wrongInk, color: colors.board },
-  learning: { backgroundColor: colors.accent, color: colors.ink },
-  new: { backgroundColor: colors.line, color: colors.ink },
-  solid: { backgroundColor: colors.playerPale, color: colors.ink },
-} as const;
 
 /** The label's tag, the chance the item is answered right today, and when it comes back. */
 export function CardLead({
@@ -44,13 +38,10 @@ export function CardLead({
 }) {
   const t = useTranslations();
   const low = recall !== null && recall < WORDBOOK.recallLowUnder;
-  const tag = TAG[entry.label.label];
 
   return (
     <View style={styles.lead}>
-      <Text style={[styles.tag, tag]}>
-        {t(`wordbook.labels.${entry.label.label}`)}
-      </Text>
+      <LabelTag label={entry.label.label} />
       <View accessible>
         <Text style={styles.howWell}>{t("wordbook.card.howWell")}</Text>
         <Text style={[styles.hero, low && styles.low]}>
@@ -73,15 +64,6 @@ export function CardLead({
 
 const styles = StyleSheet.create({
   lead: { alignItems: "flex-start" },
-  tag: {
-    paddingHorizontal: 10,
-    paddingVertical: 3,
-    fontFamily: fonts.pixelBold,
-    fontSize: 12,
-    letterSpacing: 2,
-    borderWidth: 2,
-    borderColor: colors.ink,
-  },
   howWell: {
     marginTop: 16,
     fontFamily: fonts.pixelBold,
