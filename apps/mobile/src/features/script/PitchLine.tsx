@@ -17,8 +17,8 @@ const TONE_COLORS = [
 /**
  * A tone's pitch line in its own colour (the web's `PitchLine`), `width`
  * of its tile by `height`, drawn as one View per straight part and a dot
- * at each bend: the app has no svg. `tone` is numbered from 1. Decorative: its tile's name says
- * the tone.
+ * at each bend: the app has no svg. `tone` is numbered from 1.
+ * Decorative: its tile's name says the tone.
  */
 export function PitchLine({
   tone,

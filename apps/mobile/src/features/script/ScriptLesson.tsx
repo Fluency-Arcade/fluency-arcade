@@ -27,9 +27,9 @@ import { useScriptLesson } from "./useScriptLesson";
  * The script lesson (#1046, the web's #995, round 71 option D at phone
  * size): the chart strip over each group's MEET and drill, then the end.
  * A pack with tones opens on them and their drill (Chinese, round 71 option
- * A, #1053), and its characters have no chart strip. `onLeave` is BACK, SKIP and PLAY: back where the level check that opened
- * it would have gone. Suspends until the lesson and the device's voices
- * are known.
+ * A, #1053), and its characters have no chart strip. `onLeave` is BACK,
+ * SKIP and PLAY: back where the level check that opened it would have
+ * gone. Suspends until the lesson and the device's voices are known.
  */
 export function ScriptLesson({
   pack,
