@@ -61,16 +61,16 @@ export function ScriptBar({
 }
 
 const styles = StyleSheet.create({
-  bar: { flexDirection: "row", alignItems: "center", minHeight: 44, gap: 12 },
+  bar: { flexDirection: "row", alignItems: "center", minHeight: 44, gap: 8 },
   back: { minWidth: 44, paddingHorizontal: 12 },
-  // Gives way to n/m and SKIP: on a narrow phone it wraps onto two lines (#1044).
+  // Gives way to n/m and SKIP: on a 320dp phone it wraps onto two lines between its words (#1044).
   strip: {
     flexShrink: 1,
-    paddingHorizontal: 10,
+    paddingHorizontal: 6,
     paddingVertical: 6,
     fontFamily: fonts.pixelBold,
-    fontSize: 14,
-    letterSpacing: 2,
+    fontSize: 12,
+    letterSpacing: 1,
     textAlign: "center",
     color: colors.ink,
     backgroundColor: colors.player,
@@ -83,7 +83,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "flex-end",
-    gap: 12,
+    gap: 8,
   },
   step: {
     fontFamily: fonts.pixel,
@@ -94,6 +94,6 @@ const styles = StyleSheet.create({
   // Holds the room of m/m; the value shown sits over it, on the right.
   widest: { opacity: 0 },
   shown: { position: "absolute", right: 0 },
-  skip: { paddingHorizontal: 14 },
+  skip: { paddingHorizontal: 10 },
   skipLabel: { letterSpacing: 1 },
 });

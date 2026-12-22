@@ -37,11 +37,15 @@ export function ChartStrip({
   const t = useTranslations();
   // The full chart's width, measured, so ten cells and their gaps fill it.
   const [width, setWidth] = useState(0);
-  const fullCell = (width - (FULL_COLUMNS - 1) * FULL_GAP) / FULL_COLUMNS;
+  // Rounded down: a cell a fraction too wide would wrap the tenth onto the next row.
+  const fullCell = Math.floor(
+    (width - (FULL_COLUMNS - 1) * FULL_GAP) / FULL_COLUMNS,
+  );
   const done = letters.filter((l) => chartMark(state, l.group) === "done");
 
   return (
     <View
+      accessible
       accessibilityRole="image"
       accessibilityLabel={t("script.chart", {
         done: done.length,
