@@ -29,7 +29,15 @@ const round = (id: string): Round => ({
 });
 
 const play = (...actions: WordbiesAction[]): WordbiesState =>
-  actions.reduce(wordbiesReducer, initialWordbies());
+  actions.reduce(
+    wordbiesReducer,
+    // In the countdown, where GO can start the run.
+    wordbiesReducer(initialWordbies(), {
+      type: "countdown",
+      difficulty: "normal",
+      answerBy: "type",
+    }),
+  );
 
 /** A run that started at 0 ms. */
 const started: WordbiesAction[] = [{ type: "start", at: 0 }];

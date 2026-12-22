@@ -12,13 +12,11 @@ import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
-import { leavesOnEscape } from "@/lib/keys";
-import { useEscape } from "@/lib/useEscape";
-
 import { DuelModeBar } from "../duel/DuelModeBar";
 import { KeyboardTip } from "../duel/KeyboardTip.tsx";
 import { NamePlate } from "../duel/NamePlate";
 import { ReadyLayer } from "../duel/ReadyStart";
+import { useGameBack } from "../duel/useGameBack";
 import { useKeyboardTip } from "../duel/useKeyboardTip";
 import { useWordbies } from "./useWordbies";
 import { useWordbiesSounds } from "./useWordbiesSounds";
@@ -42,7 +40,8 @@ const TIP_BY = {
  * A Wordbies run in the duel frame (round 53, option A): BACK and sound in
  * the bar, then the name plate, the HUD and wave bar, the graveyard and the
  * answer input on the board, or game over in their place. Escape is BACK
- * outside a live run.
+ * outside a live run. BACK steps back to the ready screen, and leaves for
+ * ARCADE from there (#1175).
  */
 export function Wordbies({
   pack,
@@ -72,7 +71,7 @@ export function Wordbies({
 }) {
   const t = useTranslations();
 
-  const { state, start, answer, room } = useWordbies(
+  const { state, start, toReady, answer, room } = useWordbies(
     pack,
     difficulty,
     direction,
@@ -88,14 +87,15 @@ export function Wordbies({
   const { phase, hurtKey } = state;
 
   useWordbiesSounds(state);
-  useEscape(onMenu, { enabled: leavesOnEscape(phase) });
+  const leaveAria = t("wordbies.backAria");
+  const nav = useGameBack(phase, { settings, onMenu, toReady, leaveAria });
 
   return (
     <main className={`${styles.screen} ${styles.arcadeScreen} ${w.screen}`}>
       {hurtKey > 0 && (
         <div key={hurtKey} className={styles.hurtFlash} aria-hidden="true" />
       )}
-      <DuelModeBar backAria={t("wordbies.backAria")} onMenu={onMenu} />
+      <DuelModeBar backAria={nav.backAria} onMenu={nav.back} />
       {/* The two jolts are alike; taking turns on each heart lost replays it back to back. */}
       <div
         className={`${styles.board} ${w.board} ${hurtKey ? (hurtKey % 2 ? styles.boardJolt : styles.boardJoltAgain) : ""}`}

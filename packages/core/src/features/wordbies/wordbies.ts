@@ -9,6 +9,7 @@ import type {
   AnswerBy,
   Difficulty,
   PlayedRound,
+  ReadyAction,
   Round,
 } from "../../game/types.ts";
 import { answered } from "./wordbiesAnswer.ts";
@@ -137,7 +138,8 @@ export type WordbiesAction =
   /** The tab is visible again: every time on the run clock moves on by the pause. */
   | { type: "resume"; at: number }
   /** The scene's size changed: its walk, a Wordbie and its widest tag, in pixels (#1115). */
-  | { type: "room"; walk: number; wordbie: number; tag: number };
+  | { type: "room"; walk: number; wordbie: number; tag: number }
+  | ReadyAction;
 
 /**
  * How far into its walk a Wordbie is at the run clock's last beat, from none
@@ -296,6 +298,13 @@ function clock(state: WordbiesState, at: number): WordbiesState {
   );
 }
 
+/** GO: the run's clock and its first spawn start at `at`. */
+const runClockFrom = (at: number) => ({
+  startedAt: at,
+  clockAt: at,
+  nextSpawnAt: at,
+});
+
 export function wordbiesReducer(
   state: WordbiesState,
   action: WordbiesAction,
@@ -309,16 +318,25 @@ export function wordbiesReducer(
         answerBy: action.answerBy,
         phase: "countdown",
       };
+    case "ready":
+      return state.phase === "idle"
+        ? state
+        : {
+            ...initialWordbies(state.best),
+            room: state.room,
+            difficulty: state.difficulty,
+            answerBy: state.answerBy,
+          };
+    // A beat or GO that lands after BACK left the countdown does nothing.
     case "tick":
-      return { ...state, count: state.count - 1 };
     case "start":
-      return {
-        ...state,
-        phase: "playing",
-        startedAt: action.at,
-        clockAt: action.at,
-        nextSpawnAt: action.at,
-      };
+      if (state.phase !== "countdown") {
+        return state;
+      }
+
+      return action.type === "tick"
+        ? { ...state, count: state.count - 1 }
+        : { ...state, phase: "playing", ...runClockFrom(action.at) };
 
     case "spawn": {
       // A beat can read the run from before the last spawn rendered: only one that is due sets off.

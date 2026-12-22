@@ -167,6 +167,9 @@ export function useSoloDuel(
   /** START on the ready screen, or START AGAIN after game over. */
   const start = () => dispatch({ type: "countdown" });
 
+  /** BACK to the ready screen (#1175); the screen sends the duel first, as leaving does. */
+  const ready = () => dispatch({ type: "ready" });
+
   /** `itemId` is the item the answer is for, when the player chose it (Matching pairs). */
   const submit = (answer: string, itemId?: string) =>
     dispatch(answered(pack, rules, state.round, answer, itemId));
@@ -174,5 +177,5 @@ export function useSoloDuel(
   /** Listening: the round's word has been said once. */
   const spoken = () => dispatch({ type: "spoken" });
 
-  return { state, fuseLit, start, submit, spoken };
+  return { state, fuseLit, start, ready, submit, spoken };
 }

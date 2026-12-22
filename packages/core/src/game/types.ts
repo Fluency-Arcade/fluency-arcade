@@ -199,6 +199,14 @@ export interface WordMixChoice {
  */
 export type Phase = "idle" | "countdown" | "playing" | "resolving" | "gameOver";
 
+/**
+ * BACK during a game or at game over (#1175): every game's reducer takes it
+ * back to its ready screen, with no round played, to change its settings.
+ */
+export interface ReadyAction {
+  type: "ready";
+}
+
 export type Side = "you" | "rival";
 export type Reason = "correct" | "wrong" | "timeout";
 

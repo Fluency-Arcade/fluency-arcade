@@ -6,7 +6,7 @@
  * loadable by `node --test`.
  */
 import { FUSE_SEGMENTS, RACE, RULES } from "../../../config/game.ts";
-import type { Phase } from "../../types.ts";
+import type { Phase, ReadyAction } from "../../types.ts";
 import type { RacePiece } from "./raceText.ts";
 import { isRightWord, splitTyped } from "./raceWord.ts";
 
@@ -63,7 +63,8 @@ export type RaceAction =
   | { type: "input"; value: string; composing: string; at: number }
   | { type: "enter"; at: number }
   | { type: "stop"; at: number }
-  | { type: "timeUp" };
+  | { type: "timeUp" }
+  | ReadyAction;
 
 export function initialRace(): RaceState {
   return {
@@ -146,6 +147,11 @@ export function raceReducer(state: RaceState, action: RaceAction): RaceState {
       }
 
       return { ...initialRace(), best: state.best, phase: "countdown" };
+
+    case "ready":
+      return state.phase === "idle"
+        ? state
+        : { ...initialRace(), best: state.best };
 
     case "tick":
       if (state.phase !== "countdown" || state.count === 0) {
@@ -272,6 +278,14 @@ export function raceScore(state: RaceState, at = Infinity) {
  */
 export const clockText = (seconds: number): string =>
   `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+
+/**
+ * The phone app's clock in whole seconds: the time left during a run and at
+ * game over, a full clock before it. It comes from the phase, so a tick that
+ * lands after BACK can't leave the ready screen showing the run's time.
+ */
+export const secondsShown = (phase: RaceState["phase"], secondsLeft: number) =>
+  phase === "playing" || phase === "gameOver" ? secondsLeft : RACE.runMs / 1000;
 
 /** The time bar's lit segments for this much time left, burning in from both ends like a fuse. */
 export const timeBarLit = (msLeft: number): number =>
