@@ -279,6 +279,10 @@ _Avoid_: Daily duel, daily quiz
 The run of consecutive UTC days an account has completed the daily challenge in one language pack, kept per pack in the `daily_streak` table. Completing the day after the last one adds 1, a missed day starts again at 1, and a second completion the same day changes nothing.
 _Avoid_: Daily count
 
+**Daily reminder**:
+The mobile app's one local notification at 19:00, "Today's daily is waiting", for a signed-in player who turned NOTIFICATIONS on on the account page (#521). The phone schedules one for each of the next 7 days and schedules them again whenever the app comes to the front and after a daily run, leaving today's out once today's daily is done; tapping it opens the daily. No server or push: turning it off or signing out cancels them all, and a daily played only on the web stops today's only once the app is opened.
+_Avoid_: Push notification, streak reminder
+
 **Review list**:
 The rounds the player lost in a duel, each with its accepted answer and what they gave (or "too slow"), shown at game over as one list on the board, under the score and START. Kept in memory for the duel only.
 _Avoid_: Missed-words list, mistakes
