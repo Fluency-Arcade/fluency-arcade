@@ -16,6 +16,9 @@ import { colors, pixelShadow } from "@/theme/theme";
 /** The end's chart: ten letters to a row, at the web's phone sizes. */
 const FULL_COLUMNS = 10;
 const FULL_GAP = 6;
+const FULL_BORDER = 3;
+/** The end's letter size, the web's phone size, at most. */
+const FULL_LETTER = 16;
 
 /**
  * The whole chart over the lesson (option D, the web's `ChartStrip`):
@@ -41,6 +44,8 @@ export function ChartStrip({
   const fullCell = Math.floor(
     (width - (FULL_COLUMNS - 1) * FULL_GAP) / FULL_COLUMNS,
   );
+  // Fits inside the cell's borders: on a 320dp phone a cell is 18 wide, and a 16 kana was cut off there (#1052).
+  const fullLetter = Math.min(FULL_LETTER, fullCell - 2 * FULL_BORDER - 2);
   const done = letters.filter((l) => chartMark(state, l.group) === "done");
 
   return (
@@ -71,7 +76,7 @@ export function ChartStrip({
               t={{ text: l.letter, lang: language.code, dir: language.dir }}
               style={[
                 styles.letter,
-                full && styles.fullLetter,
+                full && { fontSize: fullLetter },
                 mark !== "later" && styles.letterLit,
               ]}
             />
@@ -103,7 +108,7 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: colors.line,
   },
-  fullCell: { borderWidth: 3 },
+  fullCell: { borderWidth: FULL_BORDER },
   cellDone: {
     backgroundColor: colors.playerPale,
     borderColor: colors.playerInk,
@@ -114,6 +119,5 @@ const styles = StyleSheet.create({
     boxShadow: pixelShadow(3, colors.accent),
   },
   letter: { fontSize: 14, color: colors.line },
-  fullLetter: { fontSize: 16 },
   letterLit: { color: colors.ink },
 });
