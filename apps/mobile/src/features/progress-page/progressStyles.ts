@@ -1,84 +1,79 @@
 import { StyleSheet } from "react-native";
 
-import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
+import { colors, fonts, pixelShadow } from "@/theme/theme";
 
-/** SPEED's bars and their key, lighter than the other charts' (`progress.module.css`). */
-export const SPEED_BAR = "#9c8fb0";
+/** SPEED's bars, lighter than the other lanes' (`charts.module.css`). */
+export const SPEED_BAR = "#9a8fb0";
 
-/** An opened BREAKDOWN row's charts' ground, round 53's (`breakdown.module.css` before #1091). */
-export const CHARTS_PALE = "#f4eef6";
+/** A good change chip's ground (`charts.module.css`). */
+const GOOD_PALE = "#e1f7f3";
 
-/** The plots' height at phone width (`--plot-h`). */
-export const PLOT_H = 104;
-
-/** A figure's line, a tag's line (a change, FIRST WEEK, SPEED's too slow) and the gap between wrapped lines. */
-const VALUE_LINE = 26;
-const TAG_LINE = 16;
-const FIGURES_GAP = 4;
-
-/** The loading blocks' heights, from the lines they stand in for: one figure line, and SPEED's figure over its too slow line. */
-export const FIGURES_H = VALUE_LINE;
-export const FIGURES_WIDE_H = VALUE_LINE + FIGURES_GAP + TAG_LINE;
+/** The dates' line under a chart's bars. */
+export const DATES_H = 14;
 
 /**
- * The Progress page's shared parts (round 53, option D, phone boards; copied
- * from `apps/web/src/features/progress-page/progress.module.css` at its
- * phone step): the white chart card, its name, figures and caption, the
- * keys and the loading blocks.
+ * The Progress page's shared parts (round 73, option B, phone boards;
+ * copied from `apps/web/src/features/progress-page/progress.module.css`
+ * and `charts.module.css` at their phone step): the white card, its name,
+ * the change chips, the dates under a chart and the loading blocks.
  */
 export const progressStyles = StyleSheet.create({
   card: {
-    gap: 10,
+    gap: 12,
     marginRight: 8,
-    padding: 16,
+    padding: 12,
     backgroundColor: colors.board,
-    borderWidth: BORDER,
+    borderWidth: 3,
     borderColor: colors.ink,
-    boxShadow: pixelShadow(8),
+    boxShadow: pixelShadow(6),
   },
   name: {
     fontFamily: fonts.pixelBold,
     fontSize: 13,
+    lineHeight: 16,
     letterSpacing: 3,
     color: colors.ink,
   },
-  figures: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    alignItems: "center",
-    columnGap: 10,
-    rowGap: FIGURES_GAP,
-  },
-  value: {
-    fontFamily: fonts.pixelBold,
-    fontSize: 24,
-    lineHeight: VALUE_LINE,
-    color: colors.ink,
-  },
-  tag: {
-    fontFamily: fonts.pixelBold,
-    fontSize: 13,
-    lineHeight: TAG_LINE,
-    letterSpacing: 1,
-    color: colors.ink,
-  },
-  good: { color: colors.goodInk },
-  bad: { color: colors.wrongInk },
-  muted: { color: colors.muted },
-  key: { flexDirection: "row", flexWrap: "wrap", columnGap: 16, rowGap: 4 },
-  keyItem: { flexDirection: "row", alignItems: "center", gap: 6 },
-  keyText: {
+  // Under a ring's figure: SOLID's OF n, a tier's solid share.
+  under: {
     fontFamily: fonts.pixel,
     fontSize: 11,
+    lineHeight: 13,
     letterSpacing: 1,
-    color: colors.softInk,
+    color: colors.muted,
   },
-  caption: {
-    fontFamily: fonts.words,
-    fontSize: 15,
-    lineHeight: 21,
-    color: colors.ink,
+  chip: {
+    justifyContent: "center",
+    height: 22,
+    paddingHorizontal: 6,
   },
-  meaning: { color: colors.softInk },
+  chipText: {
+    fontFamily: fonts.pixelBold,
+    fontSize: 13,
+    letterSpacing: 1,
+  },
+  good: { backgroundColor: GOOD_PALE },
+  goodText: { color: colors.goodInk },
+  bad: { backgroundColor: colors.wrongPale },
+  badText: { color: colors.wrongInk },
+  flat: { backgroundColor: colors.track },
+  flatText: { color: colors.muted },
+  tag: { paddingHorizontal: 8, backgroundColor: colors.accent },
+  tagText: { fontSize: 12, letterSpacing: 2, color: colors.ink },
+  chipBlock: { width: 64, height: 22 },
+  dates: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    height: DATES_H,
+  },
+  dateText: {
+    fontFamily: fonts.pixel,
+    fontSize: 11,
+    lineHeight: DATES_H,
+    letterSpacing: 1,
+    color: colors.muted,
+  },
   block: { backgroundColor: colors.track },
+  // Read out, not shown: the blocks are what a sighted player sees.
+  status: { position: "absolute", width: 1, height: 1, opacity: 0 },
 });

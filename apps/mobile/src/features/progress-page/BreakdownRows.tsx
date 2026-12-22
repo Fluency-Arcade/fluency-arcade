@@ -20,7 +20,6 @@ import { StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
-import { colors } from "@/theme/theme";
 
 import { BreakdownRow } from "./BreakdownRow";
 import { RowCharts } from "./RowCharts";
@@ -61,9 +60,10 @@ function nameOf(
 }
 
 /**
- * Every row of the breakdown, each opening to its charts and closing the
- * one open before, as the Wordbook's rows do; while `rows` loads (null)
- * every name is in place and the figures are flat blocks.
+ * BREAKDOWN's cards (round 73, option B; the web's `BreakdownList`), one
+ * under another, each opening to its charts and closing the one open
+ * before; while `rows` loads (null) every name is in place and the
+ * figures are flat blocks.
  */
 export function Rows({
   packId,
@@ -86,7 +86,7 @@ export function Rows({
     : rowKeys(by, offeredIds(offered)).map((k) => ({ k, row: null }));
 
   return (
-    <View style={rowsStyle}>
+    <View style={styles.cards}>
       {entries.map(({ k, row }) => {
         const { name, spoken, where } = nameOf(k, pack, offered, t);
         const isOpen = open === k.key && row?.series != null;
@@ -96,6 +96,7 @@ export function Rows({
             key={k.key}
             name={name}
             spoken={spoken}
+            point={k.by === "grammar"}
             row={row}
             open={isOpen}
             onToggle={() => {
@@ -118,8 +119,5 @@ export function Rows({
 }
 
 const styles = StyleSheet.create({
-  rows: { borderTopWidth: 3, borderColor: colors.ink },
+  cards: { gap: 10 },
 });
-
-/** The rows' top rule, which the load-failed line takes too. */
-export const rowsStyle = styles.rows;

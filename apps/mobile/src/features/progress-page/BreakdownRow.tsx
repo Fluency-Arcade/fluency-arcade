@@ -1,94 +1,107 @@
 import type { BreakdownRow as Row } from "@fluency-arcade/core/features/progress-page/breakdown";
+import { percentText } from "@fluency-arcade/core/features/progress-page/figureText";
 import type { ReactNode } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { PixelArt } from "@/components/ui/PixelArt";
-import { DOWN_ROWS, UP_ROWS } from "@/features/wordbook/WordbookRow";
 import { colors, fonts } from "@/theme/theme";
 
-import { Cell, Spark, SPARK_W } from "./RowCells";
-import { useRowFigures } from "./RowFigures";
+import { Ring } from "./Ring";
+import { rowLabel } from "./rowLabel";
+import { LINE_GAP, LINE_H, useRowLines } from "./RowLines";
+import { Spark } from "./Spark";
 
-/** The table's side padding, the card's content edge (`--pad`). */
-export const TABLE_PAD = 16;
+/** The card's ▼ (▲ once open), as round 73's boards draw it. */
+const TOGGLE = ["1111111", "0111110", "0011100", "0001000"] as const;
 
-const CHEVRON_W = 28;
-const COL_GAP = 10;
+/** The card's RIGHT ring: the web's 72px ring, at a phone's 64. */
+const RING = 64;
 
-/** The name line: the row's name, its small chart and the chevron (its room kept, empty, on a row never played, so names wrap alike). */
-function NameLine({
+/** A card's name line, its body (the ring and the figure lines; NOT PLAYED YET beside the ring on a row never played) and its spark. */
+function CardHead({
   name,
+  spoken,
+  point,
   row,
   open,
 }: {
   name: ReactNode;
+  spoken: string;
+  point: boolean;
   row: Row | null;
   open: boolean;
 }) {
-  const unplayed = row !== null && row.series === null;
-
-  return (
-    <View style={styles.nameLine}>
-      <Text style={[styles.name, unplayed && styles.nameUnplayed]}>{name}</Text>
-      <Spark row={row} />
-      <View
-        style={[
-          styles.chevron,
-          unplayed && styles.noChevron,
-          open && styles.chevronOpen,
-        ]}
-      >
-        {!unplayed && (
-          <PixelArt
-            rows={open ? UP_ROWS : DOWN_ROWS}
-            px={2}
-            color={open ? colors.board : colors.ink}
-          />
-        )}
-      </View>
-    </View>
-  );
-}
-
-/** SOLID (a grammar row's label) and RIGHT side by side, then SPEED; flat blocks while loading (`figures` null). */
-function Cells({ figures }: { figures: ReturnType<typeof useRowFigures> }) {
   const t = useTranslations();
+  const lines = useRowLines(spoken, row);
+  const series = row?.series ?? null;
+  const unplayed = row !== null && series === null;
 
   return (
     <>
-      <View style={styles.cells}>
-        <Cell
-          label={t("progressPage.names.solid")}
-          figures={figures?.solid ?? null}
-          style={styles.solidCell}
-        />
-        <Cell
-          label={t("progressPage.names.right")}
-          figures={figures?.right ?? null}
-          style={styles.rightCell}
-        />
+      <View style={styles.nameLine}>
+        <Text style={[styles.name, unplayed && styles.nameUnplayed]}>
+          {name}
+        </Text>
+        {!unplayed && (
+          <View style={[styles.toggle, open && styles.toggleOpen]}>
+            <PixelArt
+              rows={open ? [...TOGGLE].reverse() : TOGGLE}
+              px={2}
+              color={open ? colors.white : colors.ink}
+            />
+          </View>
+        )}
       </View>
-      <Cell
-        label={t("progressPage.speed.name")}
-        figures={figures?.speed ?? null}
-        speed
-      />
+      <View style={[styles.body, point && styles.pointBody]}>
+        <View style={styles.top}>
+          <Ring
+            size={72}
+            thick={0.14}
+            shares={[series?.window.right ?? null]}
+            label={null}
+            style={styles.ring}
+          >
+            {(series || unplayed) && (
+              <Text numberOfLines={1} style={styles.ringFigure}>
+                {percentText(t, series?.window.right ?? null)}
+              </Text>
+            )}
+          </Ring>
+          {unplayed ? (
+            <Text style={styles.notPlayed}>
+              {t("progressPage.breakdown.notPlayed")}
+            </Text>
+          ) : (
+            <View style={styles.beside}>
+              <View style={styles.slot}>{lines.right}</View>
+              <View style={styles.slot}>{!point && lines.solid}</View>
+            </View>
+          )}
+        </View>
+        {!unplayed && lines.speed}
+        {!unplayed && point && lines.solid}
+      </View>
+      <Spark row={row} />
     </>
   );
 }
 
 /**
- * One BREAKDOWN row (board Pg53DTable, its phone layout): its name with
- * the small chart on its line, SOLID now and RIGHT over the window each
- * with this week's change, then SPEED with the share too slow. Tapping a
- * played row opens its charts (`children`) under it. While loading (`row`
- * null) the figures and chart are flat blocks; a row never played reads
- * NOT PLAYED YET and doesn't open.
+ * One row's card (round 73, option B's phone board; the web's `RowHead`
+ * at its narrow step): its name and its ▼, a RIGHT ring with the share in
+ * it beside RIGHT's change this week and SOLID now with its change, SPEED
+ * with five too-slow pips and the share across under them (a grammar
+ * row's SOLID, its label, under SPEED), then the small chart. Tapping a
+ * played card opens its charts (`children`) under it. While loading
+ * (`row` null) the figures are flat blocks and the ring a track; a row
+ * never played is a muted card with NOT PLAYED YET that doesn't open, as
+ * tall as a played one.
  */
 export function BreakdownRow({
   name,
   spoken,
+  point,
   row,
   open,
   onToggle,
@@ -98,105 +111,115 @@ export function BreakdownRow({
   name: ReactNode;
   /** The row's name in words, for its accessibility label. */
   spoken: string;
+  /** A grammar row's: its SOLID line under SPEED. */
+  point: boolean;
   /** Null while loading. */
   row: Row | null;
   open: boolean;
   onToggle: () => void;
-  /** The opened row's charts. */
+  /** The opened card's charts. */
   children: ReactNode;
 }) {
   const t = useTranslations();
-  const figures = useRowFigures(row, spoken);
-
-  if (row !== null && row.series === null) {
-    const notPlayed = t("progressPage.breakdown.notPlayed");
-
-    return (
-      <View
-        accessible
-        accessibilityLabel={`${spoken}. ${notPlayed}`}
-        style={[styles.row, styles.head]}
-      >
-        <NameLine name={name} row={row} open={false} />
-        {/* The cells' room, unseen, so the row is as tall as a played one and its skeleton (as the web's never-played card is). */}
-        <View>
-          <View style={styles.unseen}>
-            <Cells figures={null} />
-          </View>
-          <Text style={styles.notPlayed}>{notPlayed}</Text>
-        </View>
-      </View>
-    );
-  }
-
-  const cells = (
-    <>
-      <NameLine name={name} row={row} open={open} />
-      <Cells figures={figures} />
-    </>
+  const series = row?.series ?? null;
+  const unplayed = row !== null && series === null;
+  const notPlayed = t("progressPage.breakdown.notPlayed");
+  const head = (
+    <CardHead name={name} spoken={spoken} point={point} row={row} open={open} />
   );
 
   return (
-    <View style={styles.row}>
-      {figures ? (
+    <View
+      style={[
+        styles.card,
+        unplayed && styles.cardUnplayed,
+        open && styles.cardOpen,
+      ]}
+    >
+      {series && row ? (
         <Pressable
           accessibilityRole="button"
           accessibilityState={{ expanded: open }}
-          accessibilityLabel={figures.label}
+          accessibilityLabel={rowLabel({ ...row, series }, spoken, t)}
           onPress={onToggle}
-          style={[styles.head, open && styles.headOpen]}
+          style={styles.head}
         >
-          {cells}
+          {head}
         </Pressable>
       ) : (
-        <View style={styles.head}>{cells}</View>
+        <View
+          accessible={unplayed}
+          accessibilityLabel={unplayed ? `${spoken}. ${notPlayed}` : undefined}
+          style={styles.head}
+        >
+          {head}
+        </View>
       )}
-      {open && children}
+      {open && <View style={styles.opened}>{children}</View>}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  row: { borderBottomWidth: 3, borderColor: colors.track },
-  head: {
-    gap: 8,
-    justifyContent: "center",
-    minHeight: 104,
-    paddingVertical: 8,
-    paddingHorizontal: TABLE_PAD,
-    backgroundColor: colors.board,
+  card: {
+    backgroundColor: colors.white,
+    borderWidth: 3,
+    borderColor: colors.ink,
   },
-  headOpen: { backgroundColor: colors.accentPale },
-  nameLine: { flexDirection: "row", alignItems: "center", columnGap: COL_GAP },
+  cardUnplayed: { backgroundColor: colors.board, borderColor: colors.line },
+  cardOpen: {
+    backgroundColor: colors.accentPale,
+    boxShadow: `5px 5px 0 ${colors.ink}`,
+  },
+  head: { gap: 10, padding: 12 },
+  nameLine: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 8,
+    minHeight: 36,
+  },
   name: {
-    flex: 1,
+    flexShrink: 1,
     fontFamily: fonts.pixelBold,
     fontSize: 14,
     lineHeight: 18,
-    letterSpacing: 1,
+    letterSpacing: 2,
     color: colors.ink,
   },
-  nameUnplayed: { color: colors.muted },
-  chevron: {
+  nameUnplayed: { fontFamily: fonts.pixel, color: colors.muted },
+  toggle: {
     alignItems: "center",
     justifyContent: "center",
-    width: CHEVRON_W,
-    height: CHEVRON_W,
+    width: 36,
+    height: 36,
     backgroundColor: colors.track,
   },
-  noChevron: { backgroundColor: "transparent" },
-  chevronOpen: { backgroundColor: colors.ink },
-  cells: { flexDirection: "row", columnGap: COL_GAP },
-  unseen: { gap: 8, opacity: 0 },
-  solidCell: { flex: 1 },
-  rightCell: { width: SPARK_W + COL_GAP + CHEVRON_W },
+  toggleOpen: { backgroundColor: colors.ink },
+  // The ring beside two lines, SPEED's line across under them.
+  body: { gap: LINE_GAP, minHeight: RING + LINE_GAP + LINE_H },
+  pointBody: { minHeight: RING + 2 * (LINE_GAP + LINE_H) },
+  top: { flexDirection: "row", gap: 12 },
+  ring: { width: RING },
+  ringFigure: {
+    fontFamily: fonts.pixelBold,
+    fontSize: 16,
+    lineHeight: 16,
+    color: colors.ink,
+  },
+  beside: { flex: 1, minWidth: 0, gap: LINE_GAP },
+  slot: { flex: 1, justifyContent: "center" },
   notPlayed: {
-    position: "absolute",
-    top: 0,
-    left: 0,
+    flex: 1,
     fontFamily: fonts.pixel,
     fontSize: 12,
     letterSpacing: 2,
     color: colors.muted,
+  },
+  opened: {
+    marginHorizontal: 12,
+    marginBottom: 12,
+    padding: 12,
+    backgroundColor: colors.track,
   },
 });

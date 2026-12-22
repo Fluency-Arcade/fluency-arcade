@@ -3,10 +3,10 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { colors, fonts } from "@/theme/theme";
 
 /**
- * The Progress page's switches (boards Pg53D and Pg53DTable): one tab per
- * option, the chosen one in teal. On the dark grid (the window switch) the
- * others are dark; on a white card (BREAKDOWN's) they are white, edged in
- * ink, and a row too narrow for every option wraps, each line filled.
+ * The Progress page's switches (round 73, option B's phone board): one tab
+ * per option, the chosen one in teal. On the dark grid (the window switch)
+ * the others are dark, in one row; on a white card (BREAKDOWN's) they are
+ * white, edged in ink, two to a line, an odd last one across the line.
  */
 export function Tabs<T extends string>({
   label,
@@ -83,8 +83,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     backgroundColor: colors.screen,
   },
-  // As wide as its name needs, the line's room shared out.
+  // Half the line; a lone last one takes it all.
   optionOnCard: {
+    flexBasis: "40%",
     flexGrow: 1,
     paddingHorizontal: 4,
     backgroundColor: colors.board,

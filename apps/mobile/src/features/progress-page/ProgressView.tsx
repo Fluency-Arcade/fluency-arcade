@@ -1,18 +1,20 @@
+import type { Breakdown } from "@fluency-arcade/core/features/progress-page/breakdown";
 import type { Progress } from "@fluency-arcade/core/features/progress-page/progressJson";
 import type {
   ProgressSeries,
   ProgressWindow,
 } from "@fluency-arcade/core/features/progress-page/progressSeries";
 import { dayText } from "@fluency-arcade/core/features/progress-page/progressText";
+import type { PackShell } from "@fluency-arcade/core/packs/types";
 import { StyleSheet, Text, View } from "react-native";
 import { useLocale, useTranslations } from "use-intl";
 
 import { colors, fonts } from "@/theme/theme";
 
 import { CoverageCard } from "./CoverageCard";
-import { progressStyles as p } from "./progressStyles";
-import { SpeedChart } from "./SpeedChart";
-import { RightChart, SolidChart } from "./TrendCharts";
+import { FiguresCard } from "./FiguresCard";
+import { HelpButton } from "./HelpButton";
+import { LanesCard } from "./LanesCard";
 import { WindowSwitch } from "./WindowSwitch";
 
 /** How long the account has played the pack: a flat block while loading. */
@@ -21,7 +23,7 @@ function Since({ series }: { series: ProgressSeries | null }) {
   const lang = useLocale();
 
   if (!series) {
-    return <View style={[p.block, styles.sinceBlock]} />;
+    return <View style={styles.sinceBlock} />;
   }
 
   const { since } = series;
@@ -46,73 +48,79 @@ function Since({ series }: { series: ProgressSeries | null }) {
 }
 
 /**
- * The Progress page's charts for one pack (round 53, option D's phone
- * boards): the pack and the window switch over SOLID ITEMS, RIGHT ANSWERS,
- * SPEED and PACK COVERAGE, stacked. While `progress` loads (null) every
- * name, key and caption is in place and the numbers and plots are flat
- * blocks the same size, so nothing moves when they arrive.
+ * The Progress page's figures for one pack (round 73, option B's phone
+ * board; the web's `ProgressView`; BREAKDOWN under them is
+ * `BreakdownTable`): the pack beside the ? button over the window switch,
+ * then the figure rings, the lanes and PACK COVERAGE. While `progress`
+ * loads (null) every name is in place, the rings are tracks and the
+ * numbers and lanes flat blocks, so nothing moves when they arrive.
  */
 export function ProgressView({
-  language,
+  pack,
   window,
+  by,
   progress,
 }: {
-  /** The pack's target language, as the interface names it. */
-  language: string;
+  pack: PackShell;
   window: ProgressWindow;
+  /** The breakdown's switch, which the ? dialog explains. */
+  by: Breakdown;
   /** Null while loading. */
   progress: Progress | null;
 }) {
   const series = progress?.series ?? null;
+  const coverage = progress?.coverage ?? null;
 
   return (
-    <View style={styles.view}>
+    <>
       <View style={styles.head}>
-        <View style={styles.pack}>
-          <Text style={styles.lang}>{language.toUpperCase()}</Text>
-          <Since series={series} />
+        <View style={styles.packLine}>
+          <View style={styles.pack}>
+            <Text numberOfLines={1} style={styles.lang}>
+              {pack.meta.target.name.toUpperCase()}
+            </Text>
+            <Since series={series} />
+          </View>
+          <HelpButton by={by} pack={pack} />
         </View>
         <WindowSwitch window={window} />
       </View>
-      <View style={styles.cards}>
-        <SolidChart window={window} series={series} />
-        <RightChart window={window} series={series} />
-        <SpeedChart window={window} series={series} />
-        <CoverageCard coverage={progress?.coverage ?? null} />
-      </View>
-    </View>
+      <FiguresCard
+        window={window}
+        series={series}
+        total={coverage?.reduce((n, c) => n + c.size, 0) ?? 0}
+      />
+      <LanesCard window={window} series={series} />
+      <CoverageCard coverage={coverage} />
+    </>
   );
 }
 
-/** The since line's height, which its loading block takes. */
-const SINCE_LINE = 16;
+/** The pack's lines' height, which the since line's loading block takes. */
+const PACK_LINE = 16;
 
 const styles = StyleSheet.create({
-  view: { gap: 22 },
   head: { gap: 12, marginRight: 8 },
-  // One line, centred rather than on the baseline, so the loading block keeps
-  // its height; a since line too long for a narrow phone ends in an ellipsis.
-  pack: { flexDirection: "row", alignItems: "center", columnGap: 12 },
+  packLine: { flexDirection: "row", alignItems: "center", gap: 12 },
+  pack: { flex: 1, gap: 4, alignItems: "flex-start" },
   lang: {
     fontFamily: fonts.pixelBold,
     fontSize: 16,
-    lineHeight: 18,
+    lineHeight: PACK_LINE,
     letterSpacing: 3,
     color: colors.board,
   },
   since: {
     fontFamily: fonts.pixel,
-    flexShrink: 1,
     fontSize: 13,
-    lineHeight: SINCE_LINE,
+    lineHeight: PACK_LINE,
     letterSpacing: 1,
     color: colors.line,
   },
   // A light block on the dark grid.
   sinceBlock: {
     width: 160,
-    height: SINCE_LINE,
+    height: PACK_LINE,
     backgroundColor: "rgba(214, 201, 221, 0.22)",
   },
-  cards: { gap: 28, paddingBottom: 8 },
 });

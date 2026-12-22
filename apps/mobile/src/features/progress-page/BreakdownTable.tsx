@@ -10,8 +10,7 @@ import {
 } from "@fluency-arcade/core/features/progress-page/offeredRows";
 import { readBy } from "@fluency-arcade/core/features/progress-page/progressParams";
 import type { ProgressWindow } from "@fluency-arcade/core/features/progress-page/progressSeries";
-import { focusKindName } from "@fluency-arcade/core/features/wordbook/focusKindName";
-import { getPackShell, loadPack } from "@fluency-arcade/core/packs/index";
+import { loadPack } from "@fluency-arcade/core/packs/index";
 import { TOPICS } from "@fluency-arcade/core/packs/topics";
 import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
@@ -21,10 +20,8 @@ import { useTranslations } from "use-intl";
 
 import { LoadFailed } from "@/features/wordbook/Messages";
 import { breakdownQuery } from "@/features/wordbook/wordbookQueries";
-import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
-import { TABLE_PAD } from "./BreakdownRow";
-import { Rows, rowsStyle } from "./BreakdownRows";
+import { Rows } from "./BreakdownRows";
 import { progressStyles as p } from "./progressStyles";
 import { Tabs } from "./Tabs";
 
@@ -36,7 +33,7 @@ const shownBreakdowns = (offered: OfferedRows) =>
 const BEFORE_PACK: OfferedRows = { topics: TOPICS, grammar: [] };
 
 /**
- * The table with its switch and caption: the rows once read, their
+ * The table with its switch: the rows once read, their
  * skeleton while they load (`rows` null, the pack's too), the load-failed
  * line with RETRY if the read fails.
  */
@@ -58,11 +55,10 @@ function Table({
 }) {
   const t = useTranslations();
   const router = useRouter();
-  const pack = getPackShell(packId);
   const shared = { packId, window, by, offered };
 
   return (
-    <View style={styles.table}>
+    <View style={[p.card, styles.table]}>
       <View style={styles.top}>
         <Text accessibilityRole="header" style={p.name}>
           {t("progressPage.breakdown.name")}
@@ -78,29 +74,16 @@ function Table({
           onCard
         />
       </View>
-      <Text style={styles.caption}>
-        {t(
-          by === "grammar"
-            ? "progressPage.breakdown.grammarCaption"
-            : "progressPage.breakdown.caption",
-          {
-            window: t(`progressPage.breakdown.windowText.${window}`),
-            per: t(`progressPage.per.${window}`),
-          },
-        )}
-      </Text>
       {rows ? (
         <Rows key={by} {...shared} rows={rows} />
       ) : failed ? (
-        <View style={rowsStyle}>
-          <LoadFailed text={t("progressPage.loadFailed")} onRetry={failed} />
-        </View>
+        <LoadFailed text={t("progressPage.loadFailed")} onRetry={failed} />
       ) : (
         <>
           <Text
             accessibilityRole="text"
             accessibilityLiveRegion="polite"
-            style={styles.status}
+            style={p.status}
           >
             {t("progressPage.loading")}
           </Text>
@@ -113,12 +96,6 @@ function Table({
           </View>
         </>
       )}
-      <Text style={styles.foot}>
-        {t(`progressPage.breakdown.foot.${by}`, {
-          listening: focusKindName("toTarget", pack, t),
-          typingRace: t("modes.typing-race"),
-        })}
-      </Text>
     </View>
   );
 }
@@ -152,12 +129,11 @@ function PackTable({
 }
 
 /**
- * BREAKDOWN under PACK COVERAGE (#1055, round 53 option D's phone board
- * `Pg53DTable`): the GAME / DIFFICULTY / PROMPT / TOPIC / GRAMMAR switch
- * (#1034, #1054), which sets the screen's `by` route param, a caption, a
- * row per game, difficulty, prompt kind, offered topic or offered grammar
- * point, and a line on what counts. A
- * new breakdown or window shows the rows' skeleton until they are read;
+ * BREAKDOWN under PACK COVERAGE (#1055; round 73 option B's phone board,
+ * #1093): the GAME / DIFFICULTY / PROMPT / TOPIC / GRAMMAR switch (#1034,
+ * #1054), two by two, which sets the screen's `by` route param, then a
+ * card per game, difficulty, prompt kind, offered topic or offered grammar
+ * point; what each counts is in the ? dialog. A new breakdown or window shows the rows' skeleton until they are read;
  * a failed read the load-failed line with RETRY. Until the pack's words
  * are in, the skeleton holds every topic's room (each pack offers them
  * all); the Wordbook that opens the page has read the pack already.
@@ -190,37 +166,7 @@ export function BreakdownTable({
 }
 
 const styles = StyleSheet.create({
-  table: {
-    marginRight: 8,
-    marginBottom: 8,
-    backgroundColor: colors.board,
-    borderWidth: BORDER,
-    borderColor: colors.ink,
-    boxShadow: pixelShadow(8),
-  },
-  top: {
-    gap: 12,
-    paddingTop: 16,
-    paddingHorizontal: TABLE_PAD,
-    paddingBottom: 10,
-  },
-  caption: {
-    paddingHorizontal: TABLE_PAD,
-    paddingBottom: 14,
-    fontFamily: fonts.words,
-    fontSize: 15,
-    lineHeight: 21,
-    color: colors.softInk,
-  },
-  foot: {
-    paddingTop: 12,
-    paddingHorizontal: TABLE_PAD,
-    paddingBottom: 16,
-    fontFamily: fonts.words,
-    fontSize: 14,
-    lineHeight: 20,
-    color: colors.softInk,
-  },
-  // Read out, not shown: the blocks are what a sighted player sees.
-  status: { position: "absolute", width: 1, height: 1, opacity: 0 },
+  // A card's look, its 16 between the head and the cards.
+  table: { gap: 16, marginBottom: 8 },
+  top: { gap: 12 },
 });
