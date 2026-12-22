@@ -1,6 +1,5 @@
-import { courseLang } from "@fluency-arcade/core/i18n/courseLang";
 import { useQueryClient } from "@tanstack/react-query";
-import { type Href, useRouter } from "expo-router";
+import { type Href, useNavigation, useRouter } from "expo-router";
 import { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
@@ -14,6 +13,7 @@ import { authClient } from "./authClient";
 import { AccountRow, DailyRow, LanguageRow, WordbookRow } from "./MenuRows";
 import { menuStyles } from "./menuStyles";
 import { PlayerLangRow } from "./PlayerLang";
+import { opensLanguageStep } from "./playerLangSaved";
 import { SoundMenuRow } from "./SoundMenuRow";
 
 /**
@@ -37,6 +37,7 @@ export function AccountMenu({
 }) {
   const t = useTranslations();
   const router = useRouter();
+  const navigation = useNavigation();
   const queryClient = useQueryClient();
   const [signOutFailed, setSignOutFailed] = useState(false);
 
@@ -76,7 +77,13 @@ export function AccountMenu({
         onSaved={(lang) => {
           onClose();
 
-          if (courseLang(packId) !== lang) {
+          if (
+            opensLanguageStep({
+              packId,
+              lang,
+              focused: navigation.isFocused(),
+            })
+          ) {
             router.push("/language");
           }
         }}
