@@ -326,22 +326,12 @@ export const fr = {
     comboAria: "Combo {n}",
   },
   race: {
-    appName: "Course de frappe",
-    appSteps: [
-      "Écris les mots le plus vite possible",
-      "Espace passe au mot suivant, même avec une erreur",
-      "Les mots justes avant la fin du temps comptent",
-    ],
-    appRule:
-      "Une minute, la même à toutes les difficultés. Les accents, les majuscules et la ponctuation doivent correspondre.",
     texts: {
       words: "MOTS",
       sentences: "PHRASES",
     },
     textLabel: "Texte à écrire",
     inputLabel: "Écris le texte",
-    timeLeftAria:
-      "Temps restant : {n, plural, one {# seconde} other {# secondes}}",
     timeSurvivedAria:
       "Temps tenu : {n, plural, one {# seconde} other {# secondes}}",
     wpm: "MPM",
@@ -349,7 +339,6 @@ export const fr = {
     accuracy: "{n} %",
     accuracyAria: "Précision : {n} pour cent",
     best: "MEILLEUR {n} MPM",
-    timesUp: "TEMPS ÉCOULÉ",
     result: "{wpm} MPM · {accuracy} %",
     words: "{n} MOTS",
     oneWord: "1 MOT",

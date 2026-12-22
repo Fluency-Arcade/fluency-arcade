@@ -1,8 +1,9 @@
-import { RACE, RULES } from "@fluency-arcade/core/config/game";
+import { AVALANCHE, RACE, RULES } from "@fluency-arcade/core/config/game";
+import { runChase } from "@fluency-arcade/core/game/minigames/typing-race/avalanche";
 import {
   initialRace,
   raceReducer,
-  secondsShown,
+  runLength,
 } from "@fluency-arcade/core/game/minigames/typing-race/race";
 import { runsLow } from "@fluency-arcade/core/game/minigames/typing-race/raceInput";
 import { raceRounds } from "@fluency-arcade/core/game/minigames/typing-race/raceRounds";
@@ -23,9 +24,10 @@ import { bestQuery, saveRace } from "@/features/duel/accountSaves";
 import { useSaveGame } from "@/features/duel/useSaveGame";
 
 /**
- * A Typing race run: wires core's pure reducer to this device's timers (the
- * countdown and the run's one clock), to the text's draw order, and to the
- * account's best WPM and word history (ADR 0008). Each run, START AGAIN included, deals a fresh draw.
+ * An Avalanche run: wires core's pure reducer to this device's timers (the
+ * countdown, and the clock counting up until the snow catches Stik, #923),
+ * to the text's draw order, and to the account's best WPM and word history
+ * (ADR 0008). Each run, START AGAIN included, deals a fresh draw.
  */
 export function useRace(
   pack: LanguagePack,
@@ -34,13 +36,18 @@ export function useRace(
   topic: Topic | undefined,
 ) {
   const [state, dispatch] = useReducer(raceReducer, undefined, initialRace);
-  // Whole seconds left on the clock: the HUD changes once a second, not every tick.
-  const [secondsLeft, setSecondsLeft] = useState(RACE.runMs / 1000);
+  // The clock's last tick (`performance.now()`): one clock for the HUD, the scene and its sounds.
+  const [now, setNow] = useState(0);
+  const stateRef = useRef(state);
   const drawRef = useRef<RaceDraw | null>(null);
   const { phase, count, startedAt } = state;
   const packId = pack.meta.id;
   // Null until it loads.
   const { data: best = null } = useQuery(bestQuery(packId, "typing-race"));
+
+  useEffect(() => {
+    stateRef.current = state;
+  }, [state]);
 
   // The account's best, once read: the reducer marks a new best against it.
   useEffect(() => {
@@ -63,12 +70,11 @@ export function useRace(
     );
 
     drawRef.current = draw;
-    setSecondsLeft(RACE.runMs / 1000);
     dispatch({
       type: "start",
       pieces: dealAhead(draw, RACE.wordsAhead),
+      // No time limit: the run lasts until the snow catches Stik (#923).
       at: performance.now(),
-      runMs: RACE.runMs,
     });
   });
 
@@ -92,33 +98,40 @@ export function useRace(
     return () => clearTimeout(t);
   }, [phase, count]);
 
-  // The clock runs from the first moment the player can type, not their first key.
+  // The clock runs from the first moment the player can type, not their
+  // first key. The snow catching Stik stops the run: typing stops counting
+  // there, and he tumbles under CAUGHT! before game over.
   useEffect(() => {
     if (phase !== "playing") {
       return;
     }
 
-    const end = startedAt + RACE.runMs;
     const id = setInterval(() => {
-      const left = end - performance.now();
+      const at = performance.now();
+      const race = stateRef.current;
+      const { caughtAt } = runChase(race, difficulty, at);
 
-      setSecondsLeft(Math.max(0, Math.ceil(left / 1000)));
+      setNow(at);
 
-      if (left <= 0) {
+      if (caughtAt == null) {
+        return;
+      }
+
+      if (race.stoppedAt == null) {
+        dispatch({ type: "stop", at: caughtAt });
+      }
+
+      if (at >= caughtAt + AVALANCHE.tumbleMs) {
         clearInterval(id);
         dispatch({ type: "timeUp" });
       }
     }, 100);
 
     return () => clearInterval(id);
-  }, [phase, startedAt]);
+  }, [phase, startedAt, difficulty]);
 
   /** START on the ready screen, or START AGAIN after game over. */
-  const start = () => {
-    // The last run's clock stopped at 0:00: the countdown shows a full one.
-    setSecondsLeft(RACE.runMs / 1000);
-    dispatch({ type: "countdown" });
-  };
+  const start = () => dispatch({ type: "countdown" });
 
   /** BACK during the run or at game over: sent as leaving it is, then the ready screen (#1175). */
   const toReady = () => {
@@ -141,9 +154,18 @@ export function useRace(
   /** Enter finishes the word typed so far, as Space does. */
   const enter = () => dispatch({ type: "enter", at: performance.now() });
 
+  // A tick from the run before can still be in `now` until this run's first.
+  const at = Math.max(now, startedAt);
+  /** Whole seconds survived, standing still once the run has stopped: none before GO. */
+  const secondsSurvived =
+    phase === "playing" || phase === "gameOver"
+      ? Math.floor(runLength(state, at) / 1000)
+      : 0;
+
   return {
     state,
-    secondsLeft: secondsShown(phase, secondsLeft),
+    now: at,
+    secondsSurvived,
     start,
     toReady,
     type,

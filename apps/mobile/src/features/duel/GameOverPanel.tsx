@@ -1,5 +1,6 @@
 import { missedStudyIds } from "@fluency-arcade/core/features/study/studySets";
 import { type DuelState, missesOf } from "@fluency-arcade/core/game/duel";
+import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
 import { langText } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import type { ReactNode } from "react";
@@ -20,7 +21,8 @@ import { ScoreRow } from "./ScoreRow";
  * Game over, in the board's place: the score (with NEW BEST for an account
  * that beat its best, or a practice duel's PRACTICE), the pack's game-over phrase, START with STUDY MISSED under it, the
  * level check's `nudge` (an arcade game's), Stik's
- * tip, then every round lost as one list to review.
+ * tip, then every round lost as one list to review, or a game's own
+ * (`review`, Avalanche run's mistyped words).
  */
 export function GameOverPanel({
   state,
@@ -29,8 +31,13 @@ export function GameOverPanel({
   nudge,
   result,
   resultLine,
+  tag,
+  review,
 }: {
-  state: DuelState;
+  state: Pick<
+    DuelState,
+    "startedAt" | "rounds" | "score" | "practice" | "newBest"
+  > & { minigame: MinigameId };
   pack: LanguagePack;
   onStart: () => void;
   nudge: ReactNode;
@@ -38,15 +45,28 @@ export function GameOverPanel({
   result?: string;
   /** Under it: more of the game's result (Dance-off's BEST COMBO · BPM). */
   resultLine?: string;
+  /** Beside the score, in a practice duel's PRACTICE's place: Avalanche run's CAUGHT. */
+  tag?: string;
+  /** A game that reviews its own misses, in place of the rounds lost: its list, the items STUDY MISSED studies, and the rounds Stik's tip reads. */
+  review?: {
+    list: ReactNode;
+    itemIds: string[];
+    rounds: readonly { itemId: string; right: boolean }[];
+  };
 }) {
   const t = useTranslations();
   const misses = missesOf(state.rounds);
-  const phrase = pack.feedback.gameOver;
 
   const score = result ?? t("finalScore", { score: state.score });
+  const itemIds =
+    review?.itemIds ??
+    missedStudyIds(
+      pack,
+      misses.map((m) => m.round.itemId),
+    );
 
   useAnnounce(
-    `${t("gameOver")}. ${score}${state.newBest ? `. ${t("newBest")}` : ""}${resultLine ? `. ${resultLine}` : ""}`,
+    `${t("gameOver")}. ${score}${tag ? `. ${tag}` : ""}${state.newBest ? `. ${t("newBest")}` : ""}${resultLine ? `. ${resultLine}` : ""}`,
   );
 
   return (
@@ -60,26 +80,15 @@ export function GameOverPanel({
         </Text>
         <ScoreRow
           score={score}
-          tag={state.practice ? t("practice.tag") : undefined}
+          tag={tag ?? (state.practice ? t("practice.tag") : undefined)}
           newBest={state.newBest}
         />
         {resultLine != null && (
           <Text style={styles.resultLine}>{resultLine}</Text>
         )}
-        {phrase != null && (
-          <LangText
-            t={langText(pack.meta.target, phrase)}
-            style={styles.phrase}
-          />
-        )}
+        <Phrase pack={pack} />
         <GameOverStart
-          missed={{
-            itemIds: missedStudyIds(
-              pack,
-              misses.map((m) => m.round.itemId),
-            ),
-            from: state.minigame,
-          }}
+          missed={{ itemIds, from: state.minigame }}
           onStart={onStart}
         />
       </View>
@@ -88,13 +97,26 @@ export function GameOverPanel({
         game={{
           minigame: state.minigame,
           startedAt: state.startedAt,
-          rounds: coachRounds(state),
+          rounds: review?.rounds ?? coachRounds(state),
           newBest: state.newBest,
         }}
         pack={pack}
       />
-      {misses.length > 0 && <ReviewList misses={misses} />}
+      {review
+        ? review.list
+        : misses.length > 0 && <ReviewList misses={misses} />}
     </ScrollView>
+  );
+}
+
+/** The pack's game-over phrase, if it has one. */
+function Phrase({ pack }: { pack: LanguagePack }) {
+  const phrase = pack.feedback.gameOver;
+
+  return (
+    phrase != null && (
+      <LangText t={langText(pack.meta.target, phrase)} style={styles.phrase} />
+    )
   );
 }
 

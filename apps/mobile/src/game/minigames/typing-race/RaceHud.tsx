@@ -12,17 +12,24 @@ import { HudRow } from "@/features/duel/DuelFrame";
 import { useTablet } from "@/lib/useTablet";
 import { colors, fonts } from "@/theme/theme";
 
-/** The run's HUD, between BACK and sound: time left, WPM and accuracy, smaller on a phone (round 74's score, 26). An account's best shows at game over. */
+/**
+ * The run's HUD, between BACK and sound (board Av61A): time survived (#923),
+ * WPM so far and accuracy, then the account's best; smaller on a phone
+ * (round 74's score, 26).
+ */
 export function RaceHud({
   state,
-  secondsLeft,
+  now,
+  secondsSurvived,
 }: {
   state: RaceState;
-  secondsLeft: number;
+  /** The clock's last tick, for the WPM over the run so far. */
+  now: number;
+  secondsSurvived: number;
 }) {
   const t = useTranslations();
   const tablet = useTablet();
-  const { wpm, accuracy } = raceScore(state);
+  const { wpm, accuracy } = raceScore(state, now);
   const value = tablet ? styles.value : [styles.value, styles.phoneValue];
 
   return (
@@ -31,11 +38,13 @@ export function RaceHud({
         <View
           accessible
           accessibilityRole="timer"
-          accessibilityLabel={t("race.timeLeftAria", { n: secondsLeft })}
+          accessibilityLabel={t("race.timeSurvivedAria", {
+            n: secondsSurvived,
+          })}
           style={styles.stat}
         >
           <PixelArt rows={CLOCK_ROWS} px={2} color={colors.ink} />
-          <Text style={value}>{clockText(secondsLeft)}</Text>
+          <Text style={value}>{clockText(secondsSurvived)}</Text>
         </View>
         <View
           accessible
@@ -52,6 +61,9 @@ export function RaceHud({
           {t("race.accuracy", { n: accuracy })}
         </Text>
       </View>
+      {state.best != null && (
+        <Text style={styles.best}>{t("race.best", { n: state.best })}</Text>
+      )}
     </HudRow>
   );
 }
@@ -75,6 +87,12 @@ const styles = StyleSheet.create({
   unit: {
     fontFamily: fonts.pixel,
     fontSize: 13,
+    letterSpacing: 1,
+    color: colors.muted,
+  },
+  best: {
+    fontFamily: fonts.pixel,
+    fontSize: 11,
     letterSpacing: 1,
     color: colors.muted,
   },

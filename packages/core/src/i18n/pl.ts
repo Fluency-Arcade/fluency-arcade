@@ -313,19 +313,9 @@ export const pl = {
     comboAria: "Kombo {n}",
   },
   race: {
-    appName: "Wyścig pisania",
-    appSteps: [
-      "Pisz słowa tak szybko, jak umiesz",
-      "Spacja przechodzi do następnego słowa, nawet z błędem",
-      "Liczą się poprawne słowa napisane przed końcem czasu",
-    ],
-    appRule:
-      "Jedna minuta, na każdym poziomie trudności tak samo. Akcenty, wielkie litery i interpunkcja muszą się zgadzać.",
     texts: { words: "SŁOWA", sentences: "ZDANIA" },
     textLabel: "Tekst do przepisania",
     inputLabel: "Przepisz tekst",
-    timeLeftAria:
-      "Pozostały czas: {n, plural, one {# sekunda} few {# sekundy} many {# sekund} other {# sekundy}}",
     timeSurvivedAria:
       "Przetrwany czas: {n, plural, one {# sekunda} few {# sekundy} many {# sekund} other {# sekundy}}",
     wpm: "SŁÓW/MIN",
@@ -334,7 +324,6 @@ export const pl = {
     accuracy: "{n}%",
     accuracyAria: "Dokładność: {n} procent",
     best: "REKORD {n} SŁÓW/MIN",
-    timesUp: "KONIEC CZASU",
     result: "{wpm} SŁÓW/MIN · {accuracy}%",
     words: "SŁOWA: {n}",
     oneWord: "1 SŁOWO",

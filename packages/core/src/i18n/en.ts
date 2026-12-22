@@ -20,7 +20,7 @@ export const en = {
     "multiple-choice": "Multiple choice",
     "sentence-building": "Sentence building",
     "matching-pairs": "Matching pairs",
-    /** Typing race, played on the web as an arcade game (#828); the phone app names its own `race.appName`. */
+    /** Typing race, played as an arcade game on the web (#828) and in the mobile app (#1187). */
     "typing-race": "Avalanche run",
     /** Listening, played as an arcade game on the web (#827) and in the phone app (#1118). */
     listening: "Dance-off",
@@ -367,22 +367,11 @@ export const en = {
     combo: "×{n}",
     comboAria: "Combo {n}",
   },
-  /** Typing race: the text typed against the clock, and its run's result. */
+  /** Typing race, played as Avalanche run: the text typed until the snow catches Stik, and its run's result. */
   race: {
-    /** The phone app's name for it, where it is still plain Typing race; the web calls it Avalanche run (`modes.typing-race`). */
-    appName: "Typing race",
-    /** Its HOW TO PLAY on the phone, with no snow; the web's Avalanche run has `minigameInfo.typing-race`. */
-    appSteps: [
-      "Type the words as fast as you can",
-      "Space moves on to the next word, even with a mistake",
-      "Right words before time runs out count",
-    ],
-    appRule:
-      "One minute, the same at every difficulty. Accents, capitals and punctuation must match.",
     texts: { words: "WORDS", sentences: "SENTENCES" },
     textLabel: "Text to type",
     inputLabel: "Type the text",
-    timeLeftAria: "Time left {n, plural, one {# second} other {# seconds}}",
     /** Avalanche run's HUD clock, counting up from GO (#923). */
     timeSurvivedAria:
       "Time survived {n, plural, one {# second} other {# seconds}}",
@@ -391,7 +380,6 @@ export const en = {
     accuracy: "{n}%",
     accuracyAria: "Accuracy {n} percent",
     best: "BEST {n} WPM",
-    timesUp: "TIME'S UP",
     result: "{wpm} WPM · {accuracy}%",
     words: "{n} WORDS",
     oneWord: "1 WORD",
@@ -726,7 +714,7 @@ export const en = {
     "typing-race": {
       description:
         "Type {language} words or whole sentences against the clock, as fast and as accurately as you can.",
-      /** Avalanche run's, on the web (#863); the phone app has its own `race.appSteps`. The rule's {seconds} is the time between checkpoints (`AVALANCHE.checkpointEveryMs`). */
+      /** Avalanche run's, on the web (#863) and in the mobile app (#1187). The rule's {seconds} is the time between checkpoints (`AVALANCHE.checkpointEveryMs`). */
       steps: [
         "Type the words as fast as you can",
         "Space moves on to the next word, even with a mistake",

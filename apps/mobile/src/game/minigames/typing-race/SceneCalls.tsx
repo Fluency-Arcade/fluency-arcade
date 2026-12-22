@@ -1,0 +1,160 @@
+import { Animated, StyleSheet, Text, View } from "react-native";
+import { useTranslations } from "use-intl";
+
+import { keyframes } from "@/lib/pixelSteps";
+import { useAnnounce } from "@/lib/useAnnounce";
+import { useReduceMotion } from "@/lib/useReduceMotion";
+import { useSpriteClock } from "@/lib/useSpriteClock";
+import { colors, fonts, pixelShadow } from "@/theme/theme";
+
+import { pt, STIK_X } from "./avalancheLayout";
+
+/** The web's `chipIn`: the streak chip pops in big, settles, and fades at the end of its 1.5 s. */
+const CHIP_IN = { ms: 1_500, ...keyframes([0, 0.08, 0.16, 0.9, 1]) };
+
+/** Where a call over Stik's shoulder sits: at its art height, or lower in a short scene so `room` stays above it. */
+const shoulder = (height: number, room: number) =>
+  Math.max(0, Math.min(pt(66), height - room));
+
+/** ×5 STREAK, tilted, popping in over Stik's shoulder; still with Reduce Motion. */
+function StreakChip({ n, bottom }: { n: number; bottom: number }) {
+  const t = useTranslations();
+  const clock = useSpriteClock({
+    ms: CHIP_IN.ms,
+    easing: CHIP_IN.easing,
+    once: true,
+    still: useReduceMotion(),
+  });
+  const read = (outputRange: number[]) =>
+    clock.interpolate({ inputRange: CHIP_IN.inputRange, outputRange });
+
+  return (
+    <Animated.Text
+      style={[
+        styles.streak,
+        {
+          bottom,
+          opacity: read([1, 1, 1, 1, 0]),
+          transform: [
+            { rotate: "-3deg" },
+            { scale: read([0.6, 1.2, 1, 1, 1]) },
+          ],
+        },
+      ]}
+    >
+      {t("race.streak", { n })}
+    </Animated.Text>
+  );
+}
+
+/**
+ * What the scene calls out, read out as it shows: STEEPER! across it at a
+ * checkpoint, the streak chip, and CAUGHT! over Stik's shoulder. `height`
+ * is the scene's, so a short scene keeps the chip and CAUGHT! inside it.
+ */
+export function SceneCalls({
+  steeper,
+  streak,
+  popped,
+  height,
+}: {
+  steeper: number;
+  streak: number;
+  popped: boolean;
+  height: number;
+}) {
+  const t = useTranslations();
+
+  useAnnounce(
+    popped
+      ? t("race.caughtPop")
+      : steeper > 0
+        ? `${t("race.steeper")} ${t("race.checkpoint", { n: steeper })}`
+        : streak > 0
+          ? t("race.streak", { n: streak })
+          : undefined,
+  );
+
+  return (
+    <View
+      accessibilityLiveRegion="polite"
+      pointerEvents="none"
+      style={styles.calls}
+    >
+      {steeper > 0 && (
+        <View style={styles.band}>
+          <Text style={styles.bandTitle}>{t("race.steeper")}</Text>
+          <Text style={styles.bandLine}>
+            {t("race.checkpoint", { n: steeper })}
+          </Text>
+        </View>
+      )}
+      {streak > 0 && (
+        <StreakChip key={streak} n={streak} bottom={shoulder(height, 70)} />
+      )}
+      {popped && (
+        <Text style={[styles.pop, { bottom: shoulder(height, 84) }]}>
+          {t("race.caughtPop")}
+        </Text>
+      )}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  calls: { ...StyleSheet.absoluteFill, zIndex: 7 },
+  band: {
+    position: "absolute",
+    top: "22%",
+    left: 0,
+    right: 0,
+    alignItems: "center",
+    paddingTop: 14,
+    paddingBottom: 16,
+    backgroundColor: colors.ink,
+    boxShadow: `0 6px 0 ${colors.night}`,
+  },
+  bandTitle: {
+    fontFamily: fonts.pixelBold,
+    fontSize: 40,
+    letterSpacing: 6,
+    color: colors.accent,
+  },
+  bandLine: {
+    fontFamily: fonts.pixel,
+    fontSize: 15,
+    letterSpacing: 2,
+    color: colors.board,
+    textAlign: "center",
+  },
+  streak: {
+    position: "absolute",
+    left: pt(STIK_X + 34),
+    paddingTop: 2,
+    paddingHorizontal: 10,
+    paddingBottom: 4,
+    fontFamily: fonts.pixelBold,
+    fontSize: 20,
+    letterSpacing: 2,
+    color: colors.ink,
+    backgroundColor: colors.accent,
+    borderWidth: 3,
+    borderColor: colors.ink,
+    boxShadow: pixelShadow(3, colors.ink),
+  },
+  pop: {
+    position: "absolute",
+    left: pt(STIK_X + 54),
+    paddingTop: 4,
+    paddingHorizontal: 10,
+    paddingBottom: 6,
+    fontFamily: fonts.pixelBold,
+    fontSize: 24,
+    letterSpacing: 2,
+    color: colors.rivalInk,
+    backgroundColor: colors.board,
+    borderWidth: 3,
+    borderColor: colors.night,
+    boxShadow: pixelShadow(3, colors.night),
+  },
+});

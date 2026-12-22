@@ -1,4 +1,4 @@
-import { LEVEL_CHECK, RACE } from "@fluency-arcade/core/config/game";
+import { LEVEL_CHECK } from "@fluency-arcade/core/config/game";
 import { en } from "@fluency-arcade/core/i18n/en";
 import madeUp from "@fluency-arcade/core/packs/ko-en/madeUp.json";
 import words from "@fluency-arcade/core/packs/ko-en/words.json";
@@ -419,7 +419,7 @@ test("A Typing race all right after the check asks TOO EASY?, and MOVE UP sets t
 
   await input.pressSequentially(`${right.join(" ")} `);
   // Nothing more typed: the snow catches Stik, which ends the run.
-  await page.clock.fastForward(RACE.runMs);
+  await page.clock.fastForward(60_000);
   await fastForwardTo(page, page.getByText(en.gameOver));
   await expect(page.getByText(en.levelNudge.upTitle)).toBeVisible();
   await page

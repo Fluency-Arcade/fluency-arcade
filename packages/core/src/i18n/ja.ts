@@ -325,28 +325,18 @@ export const ja = {
     comboAria: "コンボ {n}",
   },
   race: {
-    appName: "タイピングレース",
-    appSteps: [
-      "できるだけ速く単語を入力します",
-      "まちがえても、スペースで次の単語に進みます",
-      "時間内に正解した単語が数えられます",
-    ],
-    appRule:
-      "1分間です。むずかしさにかかわらず同じです。アクセント、大文字、句読点も合わせる必要があります。",
     texts: {
       words: "単語",
       sentences: "文",
     },
     textLabel: "入力するテキスト",
     inputLabel: "テキストを入力",
-    timeLeftAria: "残り時間 {n, plural, other {#秒}}",
     timeSurvivedAria: "生き残った時間 {n, plural, other {#秒}}",
     wpm: "WPM",
     wpmAria: "1分間に{n, plural, other {#語}}",
     accuracy: "{n}%",
     accuracyAria: "正確さ {n}パーセント",
     best: "ベスト {n} WPM",
-    timesUp: "時間切れ",
     result: "{wpm} WPM・{accuracy}%",
     words: "{n}語",
     oneWord: "1語",

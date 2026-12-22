@@ -311,19 +311,9 @@ export const es = {
     comboAria: "Combo {n}",
   },
   race: {
-    appName: "Carrera de escritura",
-    appSteps: [
-      "Escribe las palabras lo más rápido que puedas",
-      "Espacio pasa a la siguiente palabra, aunque tengas un error",
-      "Cuentan las palabras bien escritas antes de que acabe el tiempo",
-    ],
-    appRule:
-      "Un minuto, igual en todas las dificultades. Las tildes, las mayúsculas y la puntuación deben coincidir.",
     texts: { words: "PALABRAS", sentences: "FRASES" },
     textLabel: "Texto para escribir",
     inputLabel: "Escribe el texto",
-    timeLeftAria:
-      "Tiempo restante {n, plural, one {# segundo} other {# segundos}}",
     timeSurvivedAria:
       "Tiempo aguantado {n, plural, one {# segundo} other {# segundos}}",
     wpm: "PPM",
@@ -331,7 +321,6 @@ export const es = {
     accuracy: "{n}%",
     accuracyAria: "Precisión {n} por ciento",
     best: "MEJOR {n} PPM",
-    timesUp: "SE ACABÓ EL TIEMPO",
     result: "{wpm} PPM · {accuracy}%",
     words: "{n} PALABRAS",
     oneWord: "1 PALABRA",

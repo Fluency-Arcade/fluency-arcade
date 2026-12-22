@@ -1,28 +1,30 @@
-import { FUSE_SEGMENTS } from "@fluency-arcade/core/config/game";
-import { timeBarLit } from "@fluency-arcade/core/game/minigames/typing-race/race";
+import { avalancheView } from "@fluency-arcade/core/game/minigames/typing-race/avalancheView";
 import type { Difficulty } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
-import { StyleSheet, View } from "react-native";
 
 import { Screen } from "@/components/Screen";
 import { RaceChips } from "@/features/arcade/GameChips";
 import { ReadyLayer } from "@/features/arcade/ReadyLayer";
 import { usePlayedTopic } from "@/features/arcade/useChips";
 import { DuelFrame } from "@/features/duel/DuelFrame";
-import { FuseBar } from "@/features/duel/FuseBar";
 import { useGameBack } from "@/features/duel/useGameBack";
 import { useSettings } from "@/features/settings/SettingsProvider";
 
+import { AvalancheScene } from "./AvalancheScene";
 import { RaceBoard } from "./RaceBoard";
 import { RaceGameOver } from "./RaceGameOver";
 import { RaceHud } from "./RaceHud";
+import { RaceGhost } from "./RacePage";
 import { useRace } from "./useRace";
 import { useRaceSounds } from "./useRaceSounds";
 
 /**
- * A Typing race run in the duel frame: the HUD and the time bar, then
- * START over its settings chips, the page of text, or game over. The
- * run counts in the account's word history and best scores.
+ * A Typing race run as Avalanche run (round 61 option A, in round 74's
+ * frame): the HUD, the snowy scene with Stik chased by the wave, and the
+ * text under it; START over its settings chips on the still scene before,
+ * game over after. The run counts in the account's word history and best
+ * scores. The frame scrolls when the keyboard leaves less than the scene's
+ * least and two lines of text.
  */
 export function RaceScreen({
   pack,
@@ -34,53 +36,53 @@ export function RaceScreen({
   onBack: () => void;
 }) {
   const { raceText } = useSettings();
-  const { state, secondsLeft, start, toReady, type, enter } = useRace(
+  const { state, now, secondsSurvived, start, toReady, type, enter } = useRace(
     pack,
     difficulty,
     raceText,
     usePlayedTopic("typing-race", pack, raceText),
   );
   const { phase } = state;
-  const lit =
-    phase === "playing"
-      ? timeBarLit(secondsLeft * 1000)
-      : phase === "gameOver"
-        ? 0
-        : FUSE_SEGMENTS;
+  const view = avalancheView(state, difficulty, now);
 
-  useRaceSounds(state, lit);
+  useRaceSounds(state, view.chase, now);
   const { back, label } = useGameBack(phase, true, onBack, toReady);
 
   return (
     <Screen game>
-      <DuelFrame onBack={back} backLabel={label}>
-        <RaceHud state={state} secondsLeft={secondsLeft} />
-        <View style={styles.timeBar}>
-          <FuseBar lit={lit} />
-        </View>
+      <DuelFrame
+        onBack={back}
+        backLabel={label}
+        scroll={phase === "gameOver" ? "fixed" : "grow"}
+      >
+        <RaceHud state={state} now={now} secondsSurvived={secondsSurvived} />
+        {phase === "gameOver" ? (
+          <RaceGameOver
+            state={state}
+            seconds={secondsSurvived}
+            pack={pack}
+            onStart={start}
+          />
+        ) : (
+          <AvalancheScene view={view} still={phase !== "playing"} />
+        )}
         {phase === "idle" ? (
           <>
-            <View style={styles.idle} />
+            <RaceGhost text={raceText} />
             <ReadyLayer onStart={start} settings={<RaceChips pack={pack} />} />
           </>
-        ) : phase === "gameOver" ? (
-          <RaceGameOver state={state} pack={pack} onStart={start} />
         ) : (
-          <RaceBoard
-            state={state}
-            pack={pack}
-            text={raceText}
-            onType={type}
-            onEnter={enter}
-          />
+          phase !== "gameOver" && (
+            <RaceBoard
+              state={state}
+              pack={pack}
+              text={raceText}
+              onType={type}
+              onEnter={enter}
+            />
+          )
         )}
       </DuelFrame>
     </Screen>
   );
 }
-
-const styles = StyleSheet.create({
-  timeBar: { alignItems: "center", paddingBottom: 6 },
-  // The board's room under the HUD, under the ready layer.
-  idle: { flex: 1 },
-});

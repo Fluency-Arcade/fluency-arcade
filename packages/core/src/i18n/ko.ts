@@ -326,28 +326,18 @@ export const ko = {
     comboAria: "콤보 {n}",
   },
   race: {
-    appName: "타자 경주",
-    appSteps: [
-      "단어를 최대한 빨리 입력하세요",
-      "스페이스를 누르면 틀려도 다음 단어로 넘어가요",
-      "시간이 끝나기 전에 맞게 입력한 단어가 점수가 돼요",
-    ],
-    appRule:
-      "어느 난이도든 똑같이 1분이에요. 악센트, 대소문자, 문장 부호까지 맞아야 해요.",
     texts: {
       words: "단어",
       sentences: "문장",
     },
     textLabel: "입력할 문장",
     inputLabel: "문장을 입력하세요",
-    timeLeftAria: "남은 시간 {n, plural, other {#초}}",
     timeSurvivedAria: "버틴 시간 {n, plural, other {#초}}",
     wpm: "WPM",
     wpmAria: "분당 {n, plural, other {#단어}}",
     accuracy: "{n}%",
     accuracyAria: "정확도 {n}퍼센트",
     best: "최고 {n} WPM",
-    timesUp: "시간 끝",
     result: "{wpm} WPM · {accuracy}%",
     words: "{n}단어",
     oneWord: "1단어",
