@@ -211,7 +211,8 @@ export function useDuel(
     stateRef.current = state;
   }, [state]);
 
-  const send = () => {
+  /** Sends the duel; `toReady` when BACK keeps the screen for the next duel (#1175). */
+  const send = (toReady = false) => {
     const id = duelIdRef.current;
 
     if (!id) {
@@ -247,7 +248,7 @@ export function useDuel(
       setSettled(true);
 
       // Play again draws from the due cards as this duel left them.
-      if (over && drawsDue) {
+      if ((over || toReady) && drawsDue) {
         const cards = await loadDueOrOffline(pack.meta.id);
 
         if (cards !== undefined) {
@@ -352,7 +353,7 @@ export function useDuel(
 
   /** BACK during the duel or at game over: sent as leaving it is, then the ready screen (#1175). */
   const toReady = () => {
-    send();
+    send(true);
     dispatch({ type: "ready" });
   };
 
