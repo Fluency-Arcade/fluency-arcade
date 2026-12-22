@@ -32,7 +32,7 @@ export function WeakestTopic({
       </Text>
       <View style={focusStyles.weakRow}>
         <View style={focusStyles.weakTopic}>
-          <Text numberOfLines={1} style={styles.name}>
+          <Text numberOfLines={2} style={styles.name}>
             {name}
           </Text>
           <Text style={styles.solid}>
@@ -59,16 +59,18 @@ export function WeakestTopic({
 
 const styles = StyleSheet.create({
   play: { flexShrink: 0, alignSelf: "center" },
-  // One line, as the skeleton's, so a long name on a narrow phone doesn't grow the row.
+  // Up to two lines, which the row keeps room for, so a long name fits on a 320dp phone.
   name: {
     fontFamily: fonts.pixelBold,
     fontSize: 16,
+    lineHeight: 20,
     letterSpacing: 1,
     color: colors.ink,
   },
   solid: {
     fontFamily: fonts.pixel,
     fontSize: 12,
+    lineHeight: 15,
     letterSpacing: 1,
     color: colors.muted,
   },

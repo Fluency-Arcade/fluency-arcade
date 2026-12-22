@@ -35,13 +35,13 @@ export const focusStyles = StyleSheet.create({
   // The fifth row sits on the box's own border.
   lastRow: { borderBottomWidth: 0 },
   troubleWord: { flex: 1, gap: 1, minWidth: 0 },
-  // WEAKEST TOPIC: the name and its SOLID words beside PLAY.
+  // WEAKEST TOPIC: the name and its SOLID words beside PLAY, as tall as a two-line name.
   weakRow: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
     gap: 12,
-    minHeight: 52,
+    minHeight: 60,
   },
   weakTopic: { flexShrink: 1, gap: 4, minWidth: 0 },
   // The board's smaller gold action (PLAY): 44 high, ink shadow.
