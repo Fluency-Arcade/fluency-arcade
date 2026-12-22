@@ -6,7 +6,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { pitchStrokes } from "./pitchStrokes.ts";
+import { pitchJoints, pitchStrokes } from "./pitchStrokes.ts";
 
 const round = (n: number) => Math.round(n * 100) / 100;
 
@@ -39,6 +39,34 @@ describe("pitchStrokes", () => {
     assert.equal(round(stroke.y), 11);
     assert.equal(round(stroke.length), round(Math.hypot(200, 22) + 6));
     assert.equal(round(stroke.angle), round(Math.atan2(22, 200)));
+  });
+
+  it("gives a bent line square ends at its ends only, its bend drawn round", () => {
+    const pitch: [number, number][] = [
+      [0, 10],
+      [50, 10],
+      [100, 10],
+    ];
+
+    assert.deepEqual(pitchStrokes(pitch, 108, 44), [
+      { x: 29 - 1.5, y: 10, length: 50 + 3, angle: 0 },
+      { x: 79 + 1.5, y: 10, length: 50 + 3, angle: 0 },
+    ]);
+    assert.deepEqual(pitchJoints(pitch, 108, 44), [{ x: 54, y: 10 }]);
+  });
+
+  it("has no bend in a straight line", () => {
+    assert.deepEqual(
+      pitchJoints(
+        [
+          [0, 10],
+          [100, 10],
+        ],
+        108,
+        44,
+      ),
+      [],
+    );
   });
 
   it("draws one stroke per segment of a bent line", () => {
