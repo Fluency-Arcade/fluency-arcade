@@ -9,17 +9,19 @@ import { PLOT_H, SPEED_BAR } from "./progressStyles";
 function Axis({
   ends,
   width,
+  height,
   left = false,
 }: {
   ends?: readonly string[];
   width: number;
+  height: number;
   left?: boolean;
 }) {
   return (
     <View
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
-      style={[styles.y, left && styles.yLeft, { width }]}
+      style={[styles.y, left && styles.yLeft, { width, height }]}
     >
       {ends?.map((end, i) => (
         // Fixed: the top end, then the bottom.
@@ -38,17 +40,30 @@ export const axisWidths = (speed: boolean) =>
 /**
  * A plot's bars over its two grid lines, oldest first and the newest in
  * teal, with the axis ends beside them and the dates under them; SPEED's
- * bars are lighter, with its too slow squares on the right axis.
+ * bars are lighter, with its too slow squares on the right axis. An opened
+ * BREAKDOWN row's plots are lower (`height`).
  */
-export function Bars({ plot, speed }: { plot: Plot; speed: boolean }) {
+export function Bars({
+  plot,
+  speed,
+  height = PLOT_H,
+}: {
+  plot: Plot;
+  speed: boolean;
+  height?: number;
+}) {
   const [left, right] = axisWidths(speed);
   const last = plot.heights.length - 1;
 
   return (
     <View style={styles.plot}>
       <View style={styles.row}>
-        <Axis ends={[plot.yTop, plot.yBot]} width={left} left />
-        <View accessible accessibilityLabel={plot.aria} style={styles.bars}>
+        <Axis ends={[plot.yTop, plot.yBot]} width={left} height={height} left />
+        <View
+          accessible
+          accessibilityLabel={plot.aria}
+          style={[styles.bars, { height }]}
+        >
           <View style={[styles.grid, styles.gridTop]} />
           <View style={[styles.grid, styles.gridMid]} />
           {plot.heights.map((h, i) => {
@@ -74,7 +89,7 @@ export function Bars({ plot, speed }: { plot: Plot; speed: boolean }) {
             );
           })}
         </View>
-        <Axis ends={plot.y2} width={right} />
+        <Axis ends={plot.y2} width={right} height={height} />
       </View>
       <XAxis speed={speed} ends={[plot.xStart, plot.xEnd]} />
     </View>
@@ -113,7 +128,7 @@ const GAP = 8;
 const styles = StyleSheet.create({
   plot: { gap: 6 },
   row: { flexDirection: "row", columnGap: GAP },
-  y: { height: PLOT_H, justifyContent: "space-between" },
+  y: { justifyContent: "space-between" },
   yLeft: { alignItems: "flex-end" },
   axisText: {
     fontFamily: fonts.pixel,
@@ -127,7 +142,6 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "flex-end",
     gap: 2,
-    height: PLOT_H,
     borderBottomWidth: 3,
     borderColor: colors.ink,
   },

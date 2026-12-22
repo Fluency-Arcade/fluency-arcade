@@ -1,6 +1,6 @@
+import { courseLang } from "@fluency-arcade/core/i18n/courseLang";
 import type { ReactNode } from "react";
 
-import { courseLang } from "@/i18n/interfaceLang";
 import { InterfaceText } from "@/i18n/InterfaceText";
 import type { Screen } from "@/server/data/screen";
 

@@ -1269,6 +1269,22 @@ export const es = {
       topicSolid: "{solid}/{words}",
       topicSolidAria: "{solid} de {words} palabras de {name} sabidas, {share}%",
       per: "{where}, {per}",
+      /** {window} es el de `windowText`; {per} el de `per`. */
+      caption:
+        "Elementos sabidos ahora, con el cambio de esta semana; respuestas correctas (y su cambio de esta semana) y velocidad en {window}. Cada gráfico pequeño son los elementos sabidos, {per}.",
+      windowText: {
+        "4w": "las últimas 4 semanas",
+        "3m": "los últimos 3 meses",
+        all: "todo el tiempo",
+      },
+      slow: "{n}% LENTAS",
+      solidAria:
+        "{n, plural, one {# elemento sabido} other {# elementos sabidos}}",
+      ends: "{first} → {last}",
+      solidCaption: "Elementos sabidos {where}, {per}.",
+      rightCaption: "Porcentaje de respuestas correctas {where}, {per}.",
+      speedCaption:
+        "Tiempo medio de las respuestas correctas (barras) y porcentaje de muy lentas (cuadrados) {where}, {per}.",
       foot: {
         game: "{typingRace} no cuenta: escribir una palabra que ves no es recordarla. Las rondas del diario y de práctica cuentan en su juego, y un elemento cuenta en cada juego en que se jugó.",
         difficulty:
@@ -1283,6 +1299,7 @@ export const es = {
     },
     firstWeekChart: "Este gráfico empieza cuando lleves una semana jugando.",
     loading: "Cargando tu progreso",
+    loadFailed: "No se cargó tu progreso.",
   },
   learn: {
     logoAria: "{game} inicio",

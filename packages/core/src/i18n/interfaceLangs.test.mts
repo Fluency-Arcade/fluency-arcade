@@ -6,7 +6,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { playerLang } from "./interfaceLangs.ts";
+import { playerLang, playerLangOf } from "./interfaceLangs.ts";
 
 describe("playerLang", () => {
   it("is the language saved on the account, whatever the browser says", () => {
@@ -30,5 +30,23 @@ describe("playerLang", () => {
     assert.equal(playerLang(null, ""), "en");
     assert.equal(playerLang(null, "de-DE,it;q=0.8,*;q=0.5"), "en");
     assert.equal(playerLang("xx", "ko"), "ko");
+  });
+});
+
+describe("playerLangOf", () => {
+  it("is the language saved on the account, whatever the device says", () => {
+    assert.equal(playerLangOf("ko", ["en-GB", "en"]), "ko");
+  });
+
+  it("without a saved one, is the device's first language that has interface text", () => {
+    assert.equal(playerLangOf(null, ["ko"]), "ko");
+    assert.equal(playerLangOf(null, ["de", "ko-KR", "en"]), "ko");
+    assert.equal(playerLangOf(null, ["FR"]), "fr");
+  });
+
+  it("is English for no languages, unknown ones or a missing code", () => {
+    assert.equal(playerLangOf(null, []), "en");
+    assert.equal(playerLangOf(null, ["de", null]), "en");
+    assert.equal(playerLangOf("xx", ["xx"]), "en");
   });
 });

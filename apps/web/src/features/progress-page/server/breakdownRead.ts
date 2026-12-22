@@ -7,7 +7,11 @@ import {
 } from "@fluency-arcade/core/features/progress-page/breakdown";
 import type { ProgressWindow } from "@fluency-arcade/core/features/progress-page/progressSeries";
 import { offeredGrammar } from "@fluency-arcade/core/game/minigames/shared/grammarGaps";
-import { loadPack, packItems } from "@fluency-arcade/core/packs/index";
+import {
+  isPackId,
+  loadPack,
+  packItems,
+} from "@fluency-arcade/core/packs/index";
 import { and, eq, ne } from "drizzle-orm";
 
 import { getDb } from "@/server/db";
@@ -76,3 +80,14 @@ export async function readBreakdown(
     new Date(),
   );
 }
+
+/** `readBreakdown` for a pack id from a URL, for the mobile app (#1055): null for a pack the server doesn't know. */
+export const readAppBreakdown = (
+  userId: string,
+  packId: unknown,
+  window: ProgressWindow,
+  by: Breakdown,
+) =>
+  isPackId(packId)
+    ? readBreakdown(userId, packId, window, by)
+    : Promise.resolve(null);

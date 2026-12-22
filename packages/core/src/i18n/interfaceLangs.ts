@@ -42,38 +42,46 @@ export const interfaceLangInfo = (lang: InterfaceLang): InterfaceLangInfo =>
 export const interfaceLangOf = (base: string | null): InterfaceLang =>
   isInterfaceLang(base) ? base : DEFAULT_INTERFACE_LANG;
 
-/** The interface languages an `Accept-Language` header names, highest-ranked first. */
-function acceptedLangs(acceptLanguage: string): InterfaceLang[] {
+/** The languages an `Accept-Language` header names, highest-ranked first. */
+function acceptedLangs(acceptLanguage: string): string[] {
   return acceptLanguage
     .split(",")
     .map((part, i) => {
       const [tag = "", ...params] = part.trim().split(";");
       const q = params.map((p) => p.trim()).find((p) => p.startsWith("q="));
 
-      return {
-        code: tag.split("-")[0]?.toLowerCase(),
-        q: q == null ? 1 : Number(q.slice(2)),
-        i,
-      };
+      return { tag, q: q == null ? 1 : Number(q.slice(2)), i };
     })
     .filter((l) => l.q > 0)
     .sort((a, b) => b.q - a.q || a.i - b.i)
-    .map((l) => l.code)
-    .filter(isInterfaceLang);
+    .map((l) => l.tag);
 }
 
 /**
  * The **player language**: the one saved on the account (I SPEAK), else the
- * browser's highest-ranked language that has interface text, else English
- * (no header, as for crawlers, or none with interface text).
+ * first of `langs` (BCP-47 tags or language codes, highest-ranked first, as a
+ * browser or a phone lists them) that has interface text, else English.
  */
-export function playerLang(
+export function playerLangOf(
   saved: string | null,
-  acceptLanguage: string | null,
+  langs: readonly (string | null)[],
 ): InterfaceLang {
   if (isInterfaceLang(saved)) {
     return saved;
   }
 
-  return acceptedLangs(acceptLanguage ?? "").at(0) ?? DEFAULT_INTERFACE_LANG;
+  return (
+    langs
+      .map((tag) => tag?.split("-")[0]?.toLowerCase())
+      .find(isInterfaceLang) ?? DEFAULT_INTERFACE_LANG
+  );
 }
+
+/**
+ * The web's **player language**: I SPEAK, else the browser's
+ * `Accept-Language` (none, as for crawlers, is English).
+ */
+export const playerLang = (
+  saved: string | null,
+  acceptLanguage: string | null,
+): InterfaceLang => playerLangOf(saved, acceptedLangs(acceptLanguage ?? ""));

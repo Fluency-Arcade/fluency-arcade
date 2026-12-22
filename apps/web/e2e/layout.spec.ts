@@ -529,7 +529,11 @@ test("Wordbies set off clear of each other on a phone (#1115)", async ({
 
 test("Typing race's text fits above the phone keyboard", async ({ page }) => {
   await page.goto("/arcade/avalanche-run");
-  await page.getByRole("button", { name: en.start }).click();
+  const start = page.getByRole("button", { name: en.start });
+
+  // A tap before hydration only focuses START, and the keyboard tip never opens.
+  await expectHydrated(start);
+  await start.click();
   await page.getByRole("button", { name: en.keyboardTip.done }).click();
   await expect(
     page.getByRole("textbox", { name: en.race.inputLabel }),

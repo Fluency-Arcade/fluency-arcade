@@ -6,7 +6,7 @@ import {
   rowKeys,
 } from "@fluency-arcade/core/features/progress-page/breakdown";
 import type { ProgressWindow } from "@fluency-arcade/core/features/progress-page/progressSeries";
-import { focusKindName } from "@fluency-arcade/core/features/wordbook/focusKindName";
+import { rowName } from "@fluency-arcade/core/features/progress-page/rowName";
 import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
 import type { Topic } from "@fluency-arcade/core/packs/topics";
 import type { GrammarItem, PackShell } from "@fluency-arcade/core/packs/types";
@@ -35,8 +35,8 @@ const offeredIds = ({ topics, grammar }: OfferedRows) => ({
   grammar: grammar.map((g) => g.id),
 });
 
-/** A row's name, in words for aria labels (`spoken`), and how its charts' captions name it ("in Word Strike"). */
-async function rowName(
+/** A row's name, in words for aria labels (`spoken`), and how its charts' captions name it ("in Word Strike"): a grammar row's by its grammar point. */
+async function rowNameOf(
   k: RowKey,
   pack: PackShell,
   offered: OfferedRows,
@@ -44,66 +44,20 @@ async function rowName(
 ) {
   const t = await getTranslationsIn(locale);
 
-  switch (k.by) {
-    case "game":
-      return {
-        name: t(`modes.${k.key}`).toUpperCase(),
-        spoken: t(`modes.${k.key}`),
-        where: t("progressPage.breakdown.inGame", {
-          name: t(`modes.${k.key}`),
-        }),
-      };
-
-    case "difficulty": {
-      const name = t(`difficulty.names.${k.key}`);
-
-      return {
-        name,
-        spoken: name,
-        where: t("progressPage.breakdown.inDifficulty", {
-          name: name.toLowerCase(),
-        }),
-      };
-    }
-
-    case "prompt": {
-      const name = focusKindName(k.key, pack, t);
-
-      return {
-        name: name.toUpperCase(),
-        spoken: name,
-        where:
-          k.key === "gap" || k.key === "matching"
-            ? t("progressPage.breakdown.inGame", { name: name.toLowerCase() })
-            : t("progressPage.breakdown.inPrompt", { name }),
-      };
-    }
-
-    case "topic": {
-      const name = t(`topics.names.${k.key}`);
-
-      return {
-        name,
-        spoken: name.toLowerCase(),
-        where: t("progressPage.breakdown.inTopic", {
-          name: name.toLowerCase(),
-        }),
-      };
-    }
-
-    case "grammar": {
-      const { name, spoken, form } = grammarName(
-        offered.grammar.find((g) => g.id === k.key),
-        pack,
-      );
-
-      return {
-        name,
-        spoken,
-        where: t("progressPage.breakdown.forGrammar", { name: form }),
-      };
-    }
+  if (k.by !== "grammar") {
+    return rowName(k, pack, t);
   }
+
+  const { name, spoken, form } = grammarName(
+    offered.grammar.find((g) => g.id === k.key),
+    pack,
+  );
+
+  return {
+    name,
+    spoken,
+    where: t("progressPage.breakdown.forGrammar", { name: form }),
+  };
 }
 
 /** The GAME / DIFFICULTY / PROMPT / TOPIC / GRAMMAR switch (TOPIC and GRAMMAR only where the pack offers them), each a link to its URL so Back and reload keep it. */
@@ -172,7 +126,7 @@ export async function BreakdownTable({
     : rowKeys(by, offeredIds(offered)).map((k) => ({ k, row: null }));
   const listRows = await Promise.all(
     entries.map(async ({ k, row }) => {
-      const { name, spoken, where } = await rowName(k, pack, offered, locale);
+      const { name, spoken, where } = await rowNameOf(k, pack, offered, locale);
 
       return {
         id: k.key,

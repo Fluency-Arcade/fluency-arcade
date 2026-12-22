@@ -15,7 +15,8 @@ export type Progress = {
 
 type Figures = ProgressSeries["window"];
 
-const isShare = (v: unknown): v is number | null => v === null || isCount(v);
+export const isShare = (v: unknown): v is number | null =>
+  v === null || isCount(v);
 
 function figuresFromJson(v: unknown): Figures | null {
   return isRecord(v) &&
@@ -35,7 +36,8 @@ function pointFromJson(v: unknown): ProgressSeries["points"][number] | null {
     : null;
 }
 
-function seriesFromJson(v: unknown): ProgressSeries | null {
+/** A `ProgressSeries` from JSON, its days back as dates; null when it doesn't read. */
+export function seriesFromJson(v: unknown): ProgressSeries | null {
   if (!isRecord(v)) {
     return null;
   }

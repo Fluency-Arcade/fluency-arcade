@@ -1,5 +1,7 @@
 import type { UsernameFailure } from "@fluency-arcade/core/features/account/usernameFailure";
 
+import { bodyField } from "./bodyField.ts";
+
 /**
  * The username route's POST, for the mobile app, which can't call the web's
  * server action: changes the signed-in account's username to `{ username }`,
@@ -24,21 +26,14 @@ export function usernamePost(deps: {
       return new Response(null, { status: 401 });
     }
 
-    let body: unknown;
+    const username = await bodyField(request, "username");
 
-    try {
-      body = await request.json();
-    } catch {
+    if (!username) {
       return new Response(null, { status: 400 });
     }
 
-    const username =
-      body && typeof body === "object" && "username" in body
-        ? body.username
-        : undefined;
-
     return Response.json({
-      failure: await deps.changeUsername(userId, username),
+      failure: await deps.changeUsername(userId, username.value),
     });
   };
 }

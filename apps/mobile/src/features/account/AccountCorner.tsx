@@ -1,6 +1,6 @@
 import { type ComponentRef, useRef, useState } from "react";
 import { Modal, Pressable, StyleSheet, View } from "react-native";
-import { useTranslations } from "use-intl";
+import { useLocale, useTranslations } from "use-intl";
 
 import { BORDER, colors, pixelShadow } from "@/theme/theme";
 
@@ -19,6 +19,7 @@ const DROP = 10;
  */
 export function AccountCorner({ packId }: { packId: string }) {
   const t = useTranslations();
+  const lang = useLocale();
   const { data } = authClient.useSession();
   const button = useRef<ComponentRef<typeof View>>(null);
   // Where the menu opens, measured from the button; null while closed.
@@ -69,6 +70,8 @@ export function AccountCorner({ packId }: { packId: string }) {
         {at != null && (
           <View
             accessibilityViewIsModal
+            // The interface language, for VoiceOver (iOS only in React Native).
+            accessibilityLanguage={lang}
             style={[styles.menu, { top: at.top, left: at.right - MENU_WIDTH }]}
           >
             <AccountMenu name={name} packId={packId} onClose={close} />

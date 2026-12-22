@@ -39,9 +39,13 @@ export const authClient = createAuthClient({
   baseURL: API_URL,
   plugins: [
     expoClient({ scheme: SCHEME, storagePrefix: SCHEME, storage: SecureStore }),
-    // The account's username, which the server gives at sign-up.
+    // The account's username, which the server gives at sign-up, and its
+    // player language (I SPEAK), null until one is saved.
     inferAdditionalFields({
-      user: { username: { type: "string", required: false, input: false } },
+      user: {
+        username: { type: "string", required: false, input: false },
+        playerLang: { type: "string", required: false, input: false },
+      },
     }),
   ],
 });
