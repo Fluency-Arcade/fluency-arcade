@@ -253,18 +253,17 @@
   min-width: 0;
 }
 
-/* One line, as the skeleton's, so a long name on a narrow phone doesn't grow the row. */
+/* A long name or figure line wraps, never cut off; on a narrow phone the row holds two lines of each (below). */
 .weakName {
-  overflow: hidden;
-  text-overflow: ellipsis;
   font-size: calc(16px * var(--s));
   font-weight: 700;
+  line-height: 1.2;
   letter-spacing: 1px;
-  white-space: nowrap;
 }
 
 .weakSolid {
   font-size: calc(12px * var(--s));
+  line-height: 1.2;
   color: var(--muted);
   letter-spacing: 1px;
 }
@@ -494,6 +493,15 @@
 }
 
 /* ---------- Phone ---------- */
+
+/* Below 420px the longest way name (ENGLISH TO JAPANESE) and figure line wrap: the row, the skeleton's too, holds two lines of each. */
+@media (width < 420px) {
+  .weakRow {
+    min-height: calc(
+      2 * 1.2 * 16px * var(--s) + 4px + 2 * 1.2 * 12px * var(--s)
+    );
+  }
+}
 
 @media (width < 600px) {
   .board {
