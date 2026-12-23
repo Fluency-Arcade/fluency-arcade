@@ -10,7 +10,11 @@ import { expect, type Locator, type Page, test } from "@playwright/test";
 import { createTranslator } from "next-intl";
 
 import { PACK_COOKIE } from "../src/features/language/packCookie";
-import { learnCourses, learnLang } from "../src/features/learn/learnPage";
+import {
+  learnCourses,
+  learnLang,
+  learnPath,
+} from "../src/features/learn/learnPage";
 import { setChip } from "./fixtures/chips";
 import { gameOver, hearts } from "./fixtures/duel";
 import { fakeSpeech, PACK as PRACTICE_PACK } from "./fixtures/guest";
@@ -894,6 +898,41 @@ test("no screen scrolls sideways", async ({ page }) => {
   await startNumbers(page);
   expect(await scrollsSideways(page)).toBe(false);
 });
+
+// The language's name and the footer's row of the other languages fit a 320px phone (#1238).
+for (const meta of learnCourses()) {
+  test(`the Learn page in ${meta.target.name} for ${meta.base.name} speakers doesn't scroll sideways at 320`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto(learnPath(meta));
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    expect(await scrollsSideways(page)).toBe(false);
+
+    const others = learnCourses().filter(
+      (c) => c.base.code === meta.base.code && c.id !== meta.id,
+    );
+
+    if (others.length === 0) {
+      return;
+    }
+
+    const links = page
+      .getByRole("navigation", {
+        name: textIn(learnLang(meta))("learn.otherLanguages"),
+      })
+      .getByRole("link");
+
+    await expect(links).toHaveCount(others.length);
+
+    for (const link of await links.all()) {
+      const box = await link.boundingBox();
+
+      expect(box?.x).toBeGreaterThanOrEqual(0);
+      expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(320);
+    }
+  });
+}
 
 // Six compare chips are wider than a phone or a desktop card: only their row scrolls.
 signedIn(
