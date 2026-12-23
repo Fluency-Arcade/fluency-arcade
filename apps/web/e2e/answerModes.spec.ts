@@ -4,7 +4,7 @@ import { withoutClarifier } from "@fluency-arcade/core/lib/matching";
 import { expect, type Locator, type Page } from "@playwright/test";
 
 import { answersTo, meaningsOf, wrongFillings } from "./fixtures/answers";
-import { expectSetting, setChip } from "./fixtures/chips";
+import { expectSetting, howToChip, setChip } from "./fixtures/chips";
 import { band, fastForwardTo, hearts, openGame } from "./fixtures/duel";
 import { test } from "./fixtures/guest";
 import { lastSaid, numberDigits } from "./fixtures/heard";
@@ -219,6 +219,29 @@ test("Ticket office: the ready ticket follows the difficulty, and EASY picks wha
 
   await pick(page, row, (text) => text.replace(/\D/g, "") === next, false);
   await expect(page.getByText(en.numbers.void)).toBeVisible();
+});
+
+test("Ticket office: HOW TO PLAY follows the difficulty (#1248)", async ({
+  page,
+}) => {
+  const dialog = page.getByRole("dialog");
+  const step = (text: string) => dialog.getByText(text, { exact: true });
+
+  await openGame(page, en.modes.numbers);
+  await setChip(page, en.difficulty.label, en.difficulty.names.easy);
+  await howToChip(page).click();
+  await expect(step(en.numbers.pickStep)).toBeVisible();
+  await expect(step(en.minigameInfo.numbers.steps[0])).toBeVisible();
+  await expect(step(en.minigameInfo.numbers.steps[1])).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+
+  await setChip(page, en.difficulty.label, en.difficulty.names.hard);
+  await howToChip(page).click();
+  await expect(step(en.numbers.hardAskStep)).toBeVisible();
+  await expect(step(en.minigameInfo.numbers.steps[1])).toBeVisible();
+  await expect(step(en.minigameInfo.numbers.steps[0])).toHaveCount(0);
+  await expect(step(en.numbers.pickStep)).toHaveCount(0);
 });
 
 test("Ticket office: NORMAL shows what they ask for, HARD only says it until the round is over (#1248)", async ({
