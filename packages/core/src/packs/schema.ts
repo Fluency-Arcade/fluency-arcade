@@ -287,10 +287,12 @@ export const matchingSettingsSchema = z
     /** Strip combining accents (é → e). Default false. */
     ignoreDiacritics: z.boolean().optional(),
     /**
-     * Letters typed as another letter when diacritics are optional, keyed by
-     * BCP-47 code of the answer language, e.g. { "pl": { "ł": "l" } } so
-     * "chlopiec" matches "chłopiec". For letters with no combining mark to
-     * strip; ignored unless `ignoreDiacritics` is on. The upper case folds too.
+     * Letters typed as another spelling when diacritics are optional, keyed
+     * by BCP-47 code of the answer language, e.g. { "pl": { "ł": "l" } } so
+     * "chlopiec" matches "chłopiec", or { "de": { "ä": "ae" } } so "Maedchen"
+     * matches "Mädchen". Folds before accents are stripped, so a folded
+     * letter never falls back to its bare vowel; ignored unless
+     * `ignoreDiacritics` is on. The upper case folds too.
      */
     foldLetters: z
       .record(z.string(), z.record(z.string().length(1), z.string().min(1)))
