@@ -1,5 +1,7 @@
 # Due cards come sooner: FSRS replayed from the round log
 
+Amended by ADR 0039: a right answer picked from four counts as Hard (#1246).
+
 Supersedes the draw-order part of ADR 0010 (#598, 2026-12-07). "Last missed" brought a word back after one miss and then forgot about it: a word answered right once weeks ago never came early again, however close the player was to forgetting it. Spaced repetition brings each word back just before it would be forgotten.
 
 **Cards.** As in Anki, an account has one **card** per item and prompt kind it has answered the item in. Listening counts under Korean to English, Gap Guard and Matching pairs as recorded; `typing` never makes a card.
