@@ -185,7 +185,7 @@ export type BoardState = {
 
 /**
  * The board as shown: DIRECTION's single way (a DUE opening takes the way
- * with cards due when the remembered one has none, until DIRECTION is
+ * with cards (in the topic) due when the remembered one has none, until DIRECTION is
  * stepped), BOTH only under Flashcards, TYPE back to Flashcards for a deck
  * too small for the drill, SIZE at `STUDY.size` (all of a game over's
  * missed words) held to the deck; TOPIC (#1245) narrowing every deck to
@@ -201,8 +201,8 @@ export function studyBoard(s: BoardState) {
     s.wayPicked || s.openedOn !== "due" || shelf === null
       ? s.remembered
       : openingWay(s.remembered, {
-          toTarget: shelf.dueDecks.toTarget.words,
-          toBase: shelf.dueDecks.toBase.words,
+          toTarget: topicDeck(shelf.dueDecks.toTarget, topic).words,
+          toBase: topicDeck(shelf.dueDecks.toBase, topic).words,
         });
   const direction: StudyDirection =
     s.both && s.storedType === "flashcards" ? "both" : single;

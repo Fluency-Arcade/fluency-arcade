@@ -170,6 +170,26 @@ describe("studyBoard with a topic", () => {
     });
   });
 
+  it("opens DIRECTION on the way with the topic's cards due", () => {
+    // 12 due target → base, none of them food; 3 base → target, all food.
+    const board = studyBoard(
+      state({
+        shelf: {
+          ...shelf,
+          dueDecks: {
+            toTarget: deck(3, 3, 3),
+            toBase: deck(12),
+            both: deck(15, 15, 3),
+          },
+        },
+        storedTopic: "food",
+      }),
+    );
+
+    assert.equal(board.choice.direction, "toTarget");
+    assert.equal(board.count, 3);
+  });
+
   it("plays ALL for a topic the pack doesn't offer", () => {
     const board = studyBoard(state({ shelf, storedTopic: "travel" }));
 
