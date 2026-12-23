@@ -36,11 +36,11 @@ describe("dueDecks", () => {
   });
 
   it("counts the cards in each direction not due now that come due by this time tomorrow", () => {
-    // Right once 5 minutes ago: FSRS's learning step brings it back in 10, so tomorrow.
+    // Right once 3 days ago: its recall falls under 90% this afternoon, so tomorrow (#1246).
     // Right on two days in a row: back on the 19th, so not.
     const decks = dueDecks(
       [
-        row("a", "toBase", "correct", "2026-12-14T11:55:00Z"),
+        row("a", "toBase", "correct", "2026-12-11T13:00:00Z"),
         row("b", "toBase", "correct", "2026-12-11T12:00:00Z"),
         row("b", "toBase", "correct", "2026-12-12T12:00:00Z"),
         row("c", "toBase", "wrong", "2026-12-14T11:00:00Z"),

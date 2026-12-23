@@ -45,7 +45,13 @@ export interface Card {
   recall: number;
   /** How many days the memory lasts. */
   stability: number;
-  /** When FSRS next schedules it. */
+  /**
+   * When its recall chance falls under `DESIRED_RECALL`, so when it comes
+   * DUE if its last answer was right: from the last answer, the first whole
+   * day past its interval (its stability at 90%), as FSRS counts recall in
+   * whole days elapsed (ADR 0039). Not FSRS's own due time, which keeps a
+   * card only ever answered Hard (picked, #1246) in a learning step.
+   */
   due: Date;
   /** Whether the last answer was right. */
   lastRight: boolean;
@@ -54,6 +60,11 @@ export interface Card {
 }
 
 const scheduler = fsrs({ request_retention: DESIRED_RECALL });
+
+/** Days per day of stability to `DESIRED_RECALL`: FSRS's own interval modifier (1 at 90%). */
+const INTERVAL_MODIFIER = scheduler.calculate_interval_modifier(DESIRED_RECALL);
+
+const DAY_MS = 86_400_000;
 
 /** The card just after one answer, with what `Card` reads from the answers up to it. */
 type Step = {
@@ -97,7 +108,10 @@ function replay(answers: readonly CardAnswer[]): Step[] {
 const cardAfter = (step: Step, now: Date): Card => ({
   recall: scheduler.get_retrievability(step.card, now, false),
   stability: step.card.stability,
-  due: step.card.due,
+  due: new Date(
+    step.at +
+      (Math.floor(step.card.stability * INTERVAL_MODIFIER) + 1) * DAY_MS,
+  ),
   lastRight: step.right,
   lastMissedAt: step.lastMissedAt,
 });

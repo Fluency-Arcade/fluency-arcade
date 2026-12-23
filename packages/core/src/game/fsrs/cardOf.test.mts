@@ -185,18 +185,17 @@ describe("comeBackTimes", () => {
     assert.ok(times.again > now);
   });
 
-  it("is when cardOf would next schedule the card after each rating", () => {
+  it("is FSRS's own schedule, never later than the card comes due after each rating", () => {
     const answers = [right("2026-12-01T10:00:00Z")];
     const times = comeBackTimes(answers, now);
 
     for (const rating of ["again", "hard", "good", "easy"] as const) {
-      assert.deepEqual(
-        times[rating],
-        cardOf(
-          [...answers, { at: now, right: rating !== "again", rating }],
-          now,
-        ).due,
+      const card = cardOf(
+        [...answers, { at: now, right: rating !== "again", rating }],
+        now,
       );
+
+      assert.ok(times[rating] <= card.due, rating);
     }
   });
 });

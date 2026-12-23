@@ -8,7 +8,7 @@ import { byLabel, type ItemLabel, itemLabel, type Label } from "./itemLabel.ts";
 
 /**
  * An item with its label, when it was last answered outside Typing race,
- * when FSRS schedules its soonest card (`nextDue`, for the due forecast), and
+ * when its soonest card comes due (`nextDue`, for the due forecast), and
  * whether it was rated on a flashcard (`studied`, the Flashcards game filter).
  */
 export type LabelledItem = {

@@ -254,7 +254,7 @@ A card whose recall chance is under 90%, or whose last answer was a miss. An acc
 _Avoid_: Overdue, scheduled
 
 **Due tomorrow**:
-An item not DUE now whose soonest card FSRS schedules within the next 24 hours (no time zones). PROGRESS shows how many under its DUE count as "+12 TOMORROW", and FOCUS TODAY's PRACTISE shows how many are DUE now as "PRACTISE 14 DUE" over "+4 TOMORROW"; both follow the Wordbook's search and filters and are left out at 0 (#603).
+An item not DUE now whose soonest card comes due (its recall chance falls under 90%) within the next 24 hours (no time zones). PROGRESS shows how many under its DUE count as "+12 TOMORROW", and FOCUS TODAY's PRACTISE shows how many are DUE now as "PRACTISE 14 DUE" over "+4 TOMORROW"; both follow the Wordbook's search and filters and are left out at 0 (#603).
 _Avoid_: Upcoming, due soon
 
 **FSRS**:

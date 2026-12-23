@@ -17,8 +17,8 @@ const HOUR_MS = 3_600_000;
 /**
  * The due counts of `items` as of `now`. An item is due tomorrow when it
  * isn't DUE and its soonest card's due time falls after `now` and within
- * the next `WORDBOOK.tomorrowHours`; a due time already past (an early FSRS
- * learning step) with the item still not DUE doesn't count.
+ * the next `WORDBOOK.tomorrowHours` (when its recall falls under 90%,
+ * ADR 0039).
  */
 export function dueForecast(
   items: readonly Pick<LabelledItem, "label" | "nextDue">[],
