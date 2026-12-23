@@ -96,6 +96,7 @@ describe("packIdForSlug", () => {
     assert.equal(packIdForSlug("polish"), "pl-en");
     assert.equal(packIdForSlug("japanese"), "ja-en");
     assert.equal(packIdForSlug("chinese"), "zh-en");
+    assert.equal(packIdForSlug("german"), "de-en");
     assert.equal(packIdForSlug("english-for-korean-speakers"), "en-ko");
   });
 
@@ -115,6 +116,7 @@ describe("learnPaths", () => {
       "/learn/polish",
       "/learn/japanese",
       "/learn/chinese",
+      "/learn/german",
       "/learn/english-for-korean-speakers",
       "/learn/english-for-spanish-speakers",
       "/learn/english-for-french-speakers",
