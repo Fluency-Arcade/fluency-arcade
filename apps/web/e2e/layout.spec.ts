@@ -21,8 +21,9 @@ import {
   learnLang,
   learnPath,
 } from "../src/features/learn/learnPage";
+import { gapAnswers } from "./fixtures/answers";
 import { setChip } from "./fixtures/chips";
-import { gameOver, hearts } from "./fixtures/duel";
+import { fastForwardTo, gameOver, hearts } from "./fixtures/duel";
 import { fakeSpeech, PACK as PRACTICE_PACK } from "./fixtures/guest";
 import { lastSaid, numberDigits } from "./fixtures/heard";
 import {
@@ -1201,6 +1202,77 @@ for (const meta of targetPacks) {
     }
   });
 }
+
+/** Each option's text size and its button's height, read in one go. */
+const optionSizes = (options: Locator) =>
+  options.evaluateAll((buttons) =>
+    buttons.map((button) => ({
+      // The words' box: after the key's number, before a judged option's mark.
+      text: getComputedStyle(button.children[1]).fontSize,
+      height: button.getBoundingClientRect().height,
+    })),
+  );
+
+// A wrong pick's struck words went back to full size, and the row grew (#1261).
+test("Gap Guard's options keep their text size and height when a wrong one is picked, and through a resize after it", async ({
+  page,
+}) => {
+  await page.context().addCookies([
+    {
+      name: PACK_COOKIE,
+      value: PRACTICE_PACK,
+      domain: "localhost",
+      path: "/",
+    },
+  ]);
+  // Side by side, the narrowest the row gets.
+  await page.setViewportSize({ width: 600, height: 800 });
+  await page.clock.install();
+  await page.goto("/arcade/gap-guard");
+  // Letters set wide, so whichever row is dealt has to shrink.
+  await page.addStyleTag({ content: "main button { letter-spacing: 2em }" });
+
+  const start = page.getByRole("button", { name: en.start });
+  const main = page.getByRole("main");
+
+  await expectHydrated(start);
+  await start.click();
+
+  const options = main
+    .getByRole("button")
+    .and(page.locator(":not([aria-label])"));
+
+  await fastForwardTo(
+    page,
+    main.locator("button:enabled:not([aria-label])").nth(2),
+  );
+  await expect(options).toHaveCount(3);
+
+  const translation = await main.getByRole("paragraph").nth(1).innerText();
+  const answers = gapAnswers(translation);
+  const texts = await options.evaluateAll((buttons) =>
+    buttons.map((button) => button.children[1].textContent),
+  );
+  const wrong = texts.findIndex((text) => !answers.includes(text));
+  const full = await options
+    .first()
+    .evaluate((button) => getComputedStyle(button).fontSize);
+  const before = await optionSizes(options);
+
+  expect(before[0].text).not.toBe(full);
+  // Time stands still from here, so the judged round stays on screen.
+  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 50));
+  await options.nth(wrong).click();
+  await expect(options.nth(wrong).locator("s")).toBeVisible();
+  expect(await optionSizes(options)).toEqual(before);
+
+  await page.setViewportSize({ width: 390, height: 800 });
+  const [first, ...rest] = await optionSizes(options);
+
+  for (const option of rest) {
+    expect(option).toEqual(first);
+  }
+});
 
 // The language's name and the footer's row of the other languages fit a 320px phone (#1238).
 for (const meta of learnCourses()) {
