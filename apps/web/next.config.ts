@@ -14,11 +14,15 @@ import { PACK_COOKIE } from "./src/features/language/packCookie";
 /** The interface languages, as a regular expression's alternatives: each has a prerendered shell under `app/[lang]/` (ADR 0037). */
 const LANGS = INTERFACE_LANG_CODES.join("|");
 
+/** A name as a regular expression that matches only it. */
+const literally = (name: string) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
 /**
  * What no shell's rewrite takes: route handlers, Next's and Vercel's own
- * paths, the share image, the files at the root (each has a dot: the icons,
- * `robots.txt`, `sitemap.xml`, `manifest.webmanifest`), `public/`'s folders
- * and an address already under a shell. Every other address is a page.
+ * paths, the metadata files at the app's root (the icons, `robots.txt`,
+ * `sitemap.xml`, `manifest.webmanifest`, the share image), what `public/`
+ * holds, and an address already under a shell. Every other address is a
+ * page, or the game's 404 page under its shell.
  */
 const NOT_PAGES = [
   "api",
@@ -26,10 +30,14 @@ const NOT_PAGES = [
   "_vercel",
   "__nextjs[^/]*",
   "opengraph-image[^/]*",
-  "[^/]*\\.[^/]*",
-  ...readdirSync("public", { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => entry.name),
+  ...[
+    "icon.png",
+    "apple-icon.png",
+    "robots.txt",
+    "sitemap.xml",
+    "manifest.webmanifest",
+    ...readdirSync("public"),
+  ].map(literally),
   `(?:${LANGS})`,
 ].join("|");
 
@@ -72,6 +80,7 @@ const nextConfig: NextConfig = {
   redirects() {
     return [
       // A shell's own address isn't one (ADR 0037): it opens the page at its plain address.
+      { source: `/:lang(${LANGS})`, destination: "/", permanent: true },
       {
         source: `/:lang(${LANGS})/:path*`,
         destination: "/:path*",
