@@ -24,8 +24,8 @@ import b from "./board.module.css";
  * account's average answer time (`answerMs`; null when unknown), and START
  * as STUDY N. On a phone it is one line over START, pinned to the bottom.
  * A guest's START is SIGN IN, which opens sign-in (#1255); with no deck
- * known (from the hub) the sign-in ask stands where the size and card
- * would be.
+ * known (from the hub) the sign-in ask stands where the size, the
+ * summary and the card would be, so no line moves from the skeleton's.
  */
 export function SessionPanel({
   choice,
@@ -64,10 +64,7 @@ export function SessionPanel({
         {t("study.board.session")}
       </h2>
       {asking ? (
-        <>
-          <span className={b.meta}>{summary}</span>
-          <GuestAsk at="session" />
-        </>
+        <GuestAsk at="session" />
       ) : (
         <>
           <span className={b.big}>{empty ? "–" : choice.size}</span>

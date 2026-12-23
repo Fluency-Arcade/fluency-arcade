@@ -358,7 +358,7 @@ signedIn(
 );
 
 guest(
-  "Study as a guest: the locked rows, YOUR SESSION and START don't move",
+  "Study as a guest: the locked rows, YOUR SESSION, its lines and START don't move",
   async ({ page, browser }) => {
     await page.goto("/study/session");
     const start = page
@@ -368,14 +368,39 @@ guest(
     await expect(
       page.getByText(en.study.guestTitle).locator("visible=true"),
     ).toBeVisible();
-    await expectNoShift(
-      page,
-      browser,
-      "/study/session",
-      studyFrames(page, start),
-    );
+    await expectNoShift(page, browser, "/study/session", [
+      ...studyFrames(page, start),
+      ...(await sessionLines(page)),
+    ]);
   },
 );
+
+/**
+ * YOUR SESSION's lines of text as shown, each with its place among the
+ * panel's parts of its class; not START, a frame of its own, nor a guest's
+ * ask, which only the loaded panel has.
+ */
+async function sessionLines(page: Page): Promise<Part[]> {
+  const parts = await page
+    .getByRole("region", { name: en.study.board.session })
+    .locator(":scope > span, :scope > h2")
+    .all();
+  const seen = new Map<string, number>();
+  const lines: Part[] = [];
+
+  for (const at of parts) {
+    const classes = (await at.getAttribute("class")) ?? "";
+    const nth = seen.get(classes) ?? 0;
+
+    seen.set(classes, nth + 1);
+
+    if ((await at.isVisible()) && (await at.innerText()).trim() !== "") {
+      lines.push({ at, nth });
+    }
+  }
+
+  return lines;
+}
 
 /** `text` is painted in the static shell: shown, and not drawn in a see-through colour. */
 async function expectPainted(shell: Page, text: string) {
