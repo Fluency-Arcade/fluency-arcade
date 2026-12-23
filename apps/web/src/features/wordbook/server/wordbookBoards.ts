@@ -5,12 +5,19 @@ import {
 import { progressWeeks } from "@fluency-arcade/core/features/wordbook/progressWeeks";
 import { troubleWords } from "@fluency-arcade/core/features/wordbook/troubleWords";
 import { weakestTopic } from "@fluency-arcade/core/features/wordbook/weakestTopic";
+import { weakWay } from "@fluency-arcade/core/features/wordbook/weakWay";
 import type { WordbookBoards } from "@fluency-arcade/core/features/wordbook/wordbook";
 import { labelItems } from "@fluency-arcade/core/features/wordbook/wordbookLabels";
 import type { TimedAnswerRow } from "@fluency-arcade/core/game/fsrs/dueCards";
-import { loadPack, packItems } from "@fluency-arcade/core/packs/index";
+import {
+  askableGaps,
+  loadPack,
+  packItems,
+} from "@fluency-arcade/core/packs/index";
 
 import { readAnswerRows } from "@/features/study/server/data/due";
+
+import { readWayRows } from "./data/wayRows";
 
 import "server-only";
 
@@ -22,18 +29,18 @@ import "server-only";
 async function readLabelled(
   userId: string,
   packId: string,
+  now: Date,
   answers: Promise<TimedAnswerRow[]> = readAnswerRows(userId, packId),
 ) {
   const [pack, all] = await Promise.all([loadPack(packId), answers]);
   const known = new Set(packItems(pack).map((i) => i.id));
   const rows = all.filter((r) => known.has(r.itemId));
-  const now = new Date();
 
-  return { pack, rows, now, items: labelItems(rows, now) };
+  return { pack, known, rows, items: labelItems(rows, now) };
 }
 
 /**
- * FOCUS TODAY and PROGRESS for an account in one pack (#599, #661, #1033), for the
+ * FOCUS TODAY and PROGRESS for an account in one pack (#599, #661, #1033, #592), for the
  * `/wordbook` page and the mobile app's Wordbook route (#691), worked out
  * from its round log on read with the Wordbook's labels: nothing is stored.
  * `answers` is the log when the caller has already started that read. The
@@ -44,11 +51,11 @@ export async function readWordbookBoards(
   packId: string,
   answers?: Promise<TimedAnswerRow[]>,
 ): Promise<WordbookBoards> {
-  const { pack, rows, now, items } = await readLabelled(
-    userId,
-    packId,
-    answers,
-  );
+  const now = new Date();
+  const [{ pack, known, rows, items }, ways] = await Promise.all([
+    readLabelled(userId, packId, now, answers),
+    readWayRows(userId, packId, now),
+  ]);
 
   return {
     weeks: progressWeeks(rows, now),
@@ -60,6 +67,11 @@ export async function readWordbookBoards(
             answerMs: answerTimeMs(rows, now),
             trouble: troubleWords(rows),
             weakTopic: weakestTopic(pack, rows, items),
+            weakWay: weakWay(
+              ways.filter((r) => known.has(r.itemId)),
+              now,
+              { gaps: askableGaps(pack).length > 0 },
+            ),
           },
   };
 }

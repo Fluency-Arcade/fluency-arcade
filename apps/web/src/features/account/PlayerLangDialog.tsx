@@ -4,6 +4,7 @@ import {
   INTERFACE_LANG_CODES,
   type InterfaceLang,
   interfaceLangInfo,
+  isInterfaceLang,
 } from "@fluency-arcade/core/i18n/interfaceLangs";
 import { useTranslations } from "next-intl";
 import { useActionState, useState } from "react";
@@ -12,13 +13,21 @@ import { changePlayerLang } from "@/features/account/server/playerLang";
 
 import { Button } from "../../components/ui/Button";
 import { Dialog } from "../../components/ui/Dialog";
-import { ToggleGroup } from "../../components/ui/ToggleGroup";
+import { Select } from "../../components/ui/Select";
 
 import a from "./account.module.css";
 
+/** Every player language, in its own words. */
+const LANGUAGES = INTERFACE_LANG_CODES.map((code) => (
+  <option key={code} value={code} lang={code} dir={interfaceLangInfo(code).dir}>
+    {interfaceLangInfo(code).ownName}
+  </option>
+));
+
 /**
- * I SPEAK's dialog (#1059), built like the username dialog: the player
- * languages, each in its own words, and SAVE. A saved language closes it,
+ * I SPEAK's dialog (#1059), built like the username dialog: a native menu
+ * of the player languages, each in its own words (one row of them ran off a
+ * phone, #1236), and SAVE. A saved language closes it,
  * the language step behind it showing that language's courses at once;
  * `onSaved` hears which.
  */
@@ -58,17 +67,17 @@ export function PlayerLangDialog({
       className={a.usernameDialog}
     >
       <form className={a.usernameForm} action={save}>
-        <ToggleGroup
-          label={t("account.playerLang.label")}
-          options={INTERFACE_LANG_CODES}
+        <Select
+          aria-label={t("account.playerLang.label")}
           value={picked}
-          onValueChange={setPicked}
-          renderOption={(code) => (
-            <span lang={code} dir={interfaceLangInfo(code).dir}>
-              {interfaceLangInfo(code).ownName}
-            </span>
-          )}
-        />
+          onChange={(e) => {
+            if (isInterfaceLang(e.target.value)) {
+              setPicked(e.target.value);
+            }
+          }}
+        >
+          {LANGUAGES}
+        </Select>
         {failed && (
           <p className={a.error} role="alert">
             {t("account.playerLang.failed")}

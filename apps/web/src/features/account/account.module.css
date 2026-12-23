@@ -188,6 +188,11 @@
   display: block;
 }
 
+/* I SPEAK's menu fills the dialog's width (#1236). */
+.usernameForm select {
+  width: 100%;
+}
+
 .usernameInput {
   box-sizing: border-box;
   width: 100%;

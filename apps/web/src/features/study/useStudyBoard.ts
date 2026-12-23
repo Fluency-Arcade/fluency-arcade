@@ -6,6 +6,7 @@ import {
   stepBoard,
   studyBoard,
   type StudyChoice,
+  typeOpeningSet,
 } from "@fluency-arcade/core/features/study/studyBoard";
 import type { StudyExercise } from "@fluency-arcade/core/features/study/studyExercises";
 import {
@@ -24,6 +25,16 @@ import { useSoloSettings } from "../arcade/soloSettings";
 import { studyBoth, studyType } from "./studyChoices";
 import type { LinkedSet } from "./studyDealing";
 import { studyDirection } from "./studyDirection";
+import { useAskedType } from "./useAskedType";
+
+/** Saves TYPE, and puts DIRECTION off BOTH for a drill, which BOTH can't take. */
+function pickType(e: StudyExercise) {
+  studyType.set(e);
+
+  if (!directionOpen("both", e)) {
+    studyBoth.set("one");
+  }
+}
 
 /**
  * The options board's choices (#1090): DECK opens on the deck a link asks
@@ -61,9 +72,21 @@ export function useStudyBoard({
   const both = studyBoth.useValue();
   const storedType = studyType.useValue();
   const { difficulty, setDifficulty } = useSoloSettings();
-  // Fixed as the screen opens, from the shelf alone (no stored setting),
-  // so no other row's step changes it.
-  const [openedOn] = useState(() => openingSet(opening, shelf));
+  const askedType = useAskedType(pickType);
+  // Fixed as the screen opens, from the shelf and a link's TYPE alone (no
+  // stored setting), so no other row's step changes it.
+  const [openedOn] = useState(() => {
+    const opened = openingSet(opening, shelf);
+
+    return askedType
+      ? typeOpeningSet(opened, askedType, {
+          shelf,
+          link: linked,
+          direction: remembered,
+          difficulty,
+        })
+      : opened;
+  });
   const [set, setSet] = useState(openedOn);
   // Until the player steps DIRECTION, a DUE opening takes the way with
   // cards due when the remembered one has none.
@@ -95,14 +118,6 @@ export function useStudyBoard({
       studyBoth.set("both");
     } else {
       studyDirection.set(d);
-      studyBoth.set("one");
-    }
-  };
-
-  const pickType = (e: StudyExercise) => {
-    studyType.set(e);
-
-    if (!directionOpen("both", e)) {
       studyBoth.set("one");
     }
   };
