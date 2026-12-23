@@ -41,19 +41,42 @@ const isWeakWay = (v: unknown): v is WeakWay =>
   isPercent(v.right) &&
   isPercent(v.rest);
 
-const isToday = (v: unknown): v is FocusToday =>
+/** FOCUS TODAY but its weak way, which a server from before TRIPS YOU UP (#1211) leaves out. */
+const isTodayRest = (
+  v: unknown,
+): v is Omit<FocusToday, "weakWay"> & { weakWay?: unknown } =>
   isRecord(v) &&
   Array.isArray(v.due) &&
   v.due.every(isDueItem) &&
   isCount(v.answerMs) &&
   Array.isArray(v.trouble) &&
   v.trouble.every(isTroubleWord) &&
-  (v.weakTopic === null || isWeakTopic(v.weakTopic)) &&
-  (v.weakWay === null || isWeakWay(v.weakWay));
+  (v.weakTopic === null || isWeakTopic(v.weakTopic));
 
-/** Whether the mobile app's Wordbook route sent FOCUS TODAY and PROGRESS in the shape this core reads. */
-export const isBoards = (v: unknown): v is WordbookBoards =>
-  isRecord(v) &&
-  Array.isArray(v.weeks) &&
-  v.weeks.every(isWeek) &&
-  (v.today === null || isToday(v.today));
+/**
+ * FOCUS TODAY, a weak way sent null, not at all, or in a shape this core
+ * doesn't know (a way a later release adds) read as none, so only TRIPS
+ * YOU UP is left out; undefined when the rest doesn't read.
+ */
+function todayFromJson(v: unknown): FocusToday | undefined {
+  if (!isTodayRest(v)) {
+    return undefined;
+  }
+
+  return { ...v, weakWay: isWeakWay(v.weakWay) ? v.weakWay : null };
+}
+
+/** FOCUS TODAY and PROGRESS as the mobile app's Wordbook route sends them; null when they don't read. */
+export function boardsFromJson(v: unknown): WordbookBoards | null {
+  if (!isRecord(v) || !Array.isArray(v.weeks) || !v.weeks.every(isWeek)) {
+    return null;
+  }
+
+  if (v.today === null) {
+    return { weeks: v.weeks, today: null };
+  }
+
+  const today = todayFromJson(v.today);
+
+  return today ? { weeks: v.weeks, today } : null;
+}

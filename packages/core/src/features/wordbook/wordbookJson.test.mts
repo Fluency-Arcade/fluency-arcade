@@ -116,6 +116,28 @@ describe("appWordbookFromJson", () => {
     });
   });
 
+  it("reads a weak way sent null, missing (a server from before #1211) or unknown (a later release's) as none", () => {
+    const base = answer();
+    const before: Record<string, unknown> = { ...base.boards.today };
+
+    delete before.weakWay;
+
+    for (const today of [
+      { ...before, weakWay: null },
+      before,
+      { ...before, weakWay: { way: "matching", right: 10, rest: 90 } },
+      { ...before, weakWay: { way: "toTarget", right: 140, rest: 90 } },
+    ]) {
+      const read = appWordbookFromJson({
+        ...base,
+        boards: { ...base.boards, today },
+      });
+
+      assert.ok(read?.boards.today);
+      assert.equal(read.boards.today.weakWay, null);
+    }
+  });
+
   it("keeps a DUE item never missed, and boards for a new account", () => {
     const base = answer();
     const read = appWordbookFromJson({
@@ -219,19 +241,6 @@ describe("appWordbookFromJson", () => {
           today: {
             ...base.boards.today,
             weakTopic: { topic: "nonsense", solid: 1, total: 20 },
-          },
-        },
-      }),
-      null,
-    );
-    assert.equal(
-      appWordbookFromJson({
-        ...base,
-        boards: {
-          ...base.boards,
-          today: {
-            ...base.boards.today,
-            weakWay: { way: "matching", right: 10, rest: 90 },
           },
         },
       }),

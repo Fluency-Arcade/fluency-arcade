@@ -1,4 +1,4 @@
-import { WORDBIES_ID } from "@fluency-arcade/core/config/game";
+import { DIRECTIONS, WORDBIES_ID } from "@fluency-arcade/core/config/game";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import { useQuery } from "@tanstack/react-query";
 import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
@@ -9,15 +9,17 @@ import { bestQuery } from "@/features/duel/accountSaves";
 import { useSettings } from "@/features/settings/SettingsProvider";
 import { askedTopic } from "@/features/wordbies/askedTopic";
 import { Wordbies } from "@/features/wordbies/Wordbies";
+import { askedParam } from "@/lib/askedParam";
 import { goBack } from "@/lib/goBack";
 
-/** The `topic` param FOCUS TODAY's WEAKEST TOPIC opens Wordbies with (#1056). */
-type Params = { topic?: string | string[] };
+/** The params FOCUS TODAY opens Wordbies with: WEAKEST TOPIC's `topic` (#1056), TRIPS YOU UP's `direction` (#1211). */
+type Params = Partial<Record<"topic" | "direction", string | string[]>>;
 
 /**
  * A Wordbies run in the chosen language, at its own difficulty and Word
  * Strike's direction. A `topic` param the pack offers is saved as its
- * TOPIC, as the web's `?topic=` (#1033).
+ * TOPIC, as the web's `?topic=` (#1033), and a `direction` param as the
+ * direction, as the web's `?direction=` (#592).
  */
 export default function WordbiesPage() {
   const { packId } = useSettings();
@@ -41,32 +43,38 @@ export default function WordbiesPage() {
  */
 function WordbiesRun({ packId }: { packId: string }) {
   const router = useRouter();
-  const { difficultyFor, direction, setTopic } = useSettings();
+  const { difficultyFor, direction, setDirection, setTopic } = useSettings();
   const pack = use(loadPack(packId));
-  const { topic: param } = useLocalSearchParams<Params>();
+  const { topic: topicParam, direction: directionParam } =
+    useLocalSearchParams<Params>();
   const { data: best = null, isLoading } = useQuery({
     ...bestQuery(packId, WORDBIES_ID),
     retry: false,
   });
 
-  // The param then leaves the route, so coming back to the screen doesn't
-  // undo a TOPIC the player picks later; an unknown topic is dropped unsaved.
-  // The run reads its TOPIC at GO, so the saved one is the one it plays.
-  const takeParam = useEffectEvent((asked: string | string[]) => {
-    const topic = askedTopic(pack, asked);
+  // The params then leave the route, so coming back to the screen doesn't
+  // undo a setting the player picks later; an unknown value is dropped
+  // unsaved. Both are saved on the ready screen, before GO starts the run.
+  const takeParams = useEffectEvent(() => {
+    const topic = askedTopic(pack, topicParam);
+    const way = askedParam(DIRECTIONS, directionParam);
 
     if (topic) {
       setTopic("wordbies", "words", topic);
     }
 
-    router.setParams({ topic: undefined });
+    if (way) {
+      setDirection(way);
+    }
+
+    router.setParams({ topic: undefined, direction: undefined });
   });
 
   useEffect(() => {
-    if (param !== undefined) {
-      takeParam(param);
+    if (topicParam !== undefined || directionParam !== undefined) {
+      takeParams();
     }
-  }, [param]);
+  }, [topicParam, directionParam]);
 
   if (isLoading) {
     return <Screen>{null}</Screen>;

@@ -973,8 +973,10 @@ export const es = {
       weakTopicPlayAria: "Jugar Wordbies: {name}",
       tripsTitle: "LO QUE MÁS TE CUESTA",
       ways: { listening: "Escucha", typing: "Escribir" },
-      tripsRight: "{right, number} % BIEN · {rest, number} % EN EL RESTO",
-      tripsTyping: "{right, number} % BIEN · {rest, number} % AL ELEGIR",
+      tripsRight:
+        "{right, number}\u00a0% BIEN · {rest, number}\u00a0% EN EL RESTO",
+      tripsTyping:
+        "{right, number}\u00a0% BIEN · {rest, number}\u00a0% AL ELEGIR",
       tripsPlayAria: {
         wordbies: "Jugar Wordbies: {name}",
         listening: "Jugar Duelo de baile: {name}",
