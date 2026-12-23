@@ -1,15 +1,13 @@
-import { courseLang } from "@fluency-arcade/core/i18n/courseLang";
 import type { ReactNode } from "react";
 
-import { InterfaceText } from "@/i18n/InterfaceText";
 import type { Screen } from "@/server/data/screen";
 
 import { ScreenProvider } from "./ScreenAccount";
 
 /**
  * A screen in a course, inside its page's Suspense hole: the chosen pack and
- * the account the hole read, and the interface in the course's base
- * language (ADR 0001, ADR 0037).
+ * the account the hole read. The page's shell is already in the course's
+ * base language (ADR 0001, ADR 0037).
  */
 export function CourseScreen({
   screen,
@@ -18,9 +16,5 @@ export function CourseScreen({
   screen: Screen;
   children: ReactNode;
 }) {
-  return (
-    <ScreenProvider {...screen}>
-      <InterfaceText lang={courseLang(screen.packId)}>{children}</InterfaceText>
-    </ScreenProvider>
-  );
+  return <ScreenProvider {...screen}>{children}</ScreenProvider>;
 }

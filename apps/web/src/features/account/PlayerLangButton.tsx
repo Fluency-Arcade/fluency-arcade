@@ -24,8 +24,8 @@ const FocusAfterSave = createContext<RefObject<boolean> | null>(null);
 
 /**
  * Around the language step's `InterfaceText`, so it outlives the step: a
- * SAVE to or from English draws the step again with a new I SPEAK (the
- * default language has no wrapper), which takes the focus the dialog would
+ * SAVE to or from the shell's language draws the step again with a new
+ * I SPEAK (the shell's language has no wrapper), which takes the focus the dialog would
  * have handed back to the old one. Each visit to the step starts afresh.
  */
 export function PlayerLangFocus({ children }: { children: ReactNode }) {

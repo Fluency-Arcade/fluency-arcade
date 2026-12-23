@@ -1,5 +1,9 @@
 import type { DailyStatus } from "@fluency-arcade/core/features/daily/daily";
-import { getPackShell, loadScenes } from "@fluency-arcade/core/packs/index";
+import {
+  coursesFor,
+  getPackShell,
+  loadScenes,
+} from "@fluency-arcade/core/packs/index";
 import { cacheLife } from "next/cache";
 
 import type { CoachTip } from "@/features/coach/coachTip";
@@ -64,4 +68,19 @@ async function loadStoryHub(packId: string): Promise<StoryHub | null> {
   return scenes.length === 0
     ? null
     : { lang: getPackShell(packId).meta.target.code };
+}
+
+/**
+ * Whether every course learned from `lang` has story mode, so the hub's
+ * shell in that language draws STORY waiting: a fallback draws no card its
+ * course might not show (docs/standards/loading-states.md).
+ */
+export async function storyInEveryCourse(lang: string): Promise<boolean> {
+  "use cache";
+
+  const scenes = await Promise.all(
+    coursesFor(lang).map((p) => loadScenes(p.id)),
+  );
+
+  return scenes.every((s) => s.length > 0);
 }

@@ -5,9 +5,7 @@ import {
 } from "@fluency-arcade/core/features/arcade/arcadeGames";
 import { padScore } from "@fluency-arcade/core/game/duel";
 import { modeName } from "@fluency-arcade/core/game/modeName";
-import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
-
-import { getTranslationsIn } from "@/i18n/shellTranslations";
+import { getTranslations } from "next-intl/server";
 
 import { ARCADE_ART } from "./arcadeArt";
 import { ArcadeCard } from "./ArcadeCard";
@@ -23,13 +21,10 @@ import a from "./arcade.module.css";
  */
 export async function ArcadeCards({
   bests,
-  locale,
 }: {
   bests?: Readonly<Record<string, number>> | null;
-  /** The fallback's language, the static shell's; none is the course's. */
-  locale?: InterfaceLang;
 }) {
-  const t = await getTranslationsIn(locale);
+  const t = await getTranslations();
 
   const name = (game: ArcadeGame) =>
     game === "wordbies" ? t("wordbies.title") : modeName(t, game);

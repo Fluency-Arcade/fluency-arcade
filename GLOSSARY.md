@@ -172,7 +172,7 @@ The language the player speaks: the account's saved I SPEAK (a button on the lan
 _Avoid_: Native language, user language, mother tongue
 
 **Interface language**:
-The language the game's own text (buttons, titles, the coach, dates) is shown in: the chosen course's base language, English or Korean. Pages outside a course (privacy, terms, credits, `/learn`, error pages) and every static shell are English (ADR 0037). There is no setting of its own: choosing a course chooses it. In code it is next-intl's **locale**; say interface language everywhere else.
+The language the game's own text (buttons, titles, the coach, dates) is shown in: the chosen course's base language, English or Korean. Pages outside a course (privacy, terms, credits, error pages) are English, and each `/learn` page is in its course's base language; a course's pages are in it from the first paint, as each interface language has its own static shell (ADR 0037). There is no setting of its own: choosing a course chooses it. In code it is next-intl's **locale**; say interface language everywhere else.
 _Avoid_: UI language, app language
 
 **Direction**:

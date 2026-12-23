@@ -9,5 +9,6 @@ import { revalidatePath } from "next/cache";
  */
 // eslint-disable-next-line @typescript-eslint/require-await -- a server action is an async function.
 export async function renderAccountAgain(): Promise<void> {
-  revalidatePath("/", "layout");
+  // Every page sits under the `[lang]` root layout that the addresses are rewritten to (ADR 0037).
+  revalidatePath("/[lang]", "layout");
 }

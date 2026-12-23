@@ -1,6 +1,12 @@
 import { DAILY_ITEMS, STUDY } from "@fluency-arcade/core/config/game";
 import { en } from "@fluency-arcade/core/i18n/en";
+import {
+  DEFAULT_INTERFACE_LANG,
+  INTERFACE_LANG_CODES,
+  type InterfaceLang,
+} from "@fluency-arcade/core/i18n/interfaceLangs";
 import { ko } from "@fluency-arcade/core/i18n/ko";
+import { coursesFor } from "@fluency-arcade/core/packs/index";
 import {
   type Browser,
   expect,
@@ -21,7 +27,7 @@ import {
 import { expectHydrated } from "./fixtures/hydration";
 import { test as signedIn } from "./fixtures/signedIn";
 import { option, studyBoard } from "./fixtures/study";
-import { t } from "./fixtures/text";
+import { t, textIn } from "./fixtures/text";
 
 /**
  * Loading states (docs/standards/loading-states.md section 3, #458): each page's skeleton
@@ -34,13 +40,16 @@ import { t } from "./fixtures/text";
 /**
  * The page at `url` as its static shell paints it, in a browser like `page`'s
  * with JavaScript off. `status: false` for a fallback with no LOADING line
- * (the hub's).
+ * (the hub's); `lang` is the shell's language, the course's base language.
  */
 async function staticShell(
   page: Page,
   browser: Browser,
   url: string,
-  { status = true } = {},
+  {
+    status = true,
+    lang = DEFAULT_INTERFACE_LANG,
+  }: { status?: boolean; lang?: InterfaceLang } = {},
 ) {
   const {
     viewport,
@@ -67,7 +76,9 @@ async function staticShell(
   await shell.goto(url);
 
   if (status) {
-    await expect(shell.getByRole("status")).toHaveText(en.nav.loading);
+    await expect(shell.getByRole("status")).toHaveText(
+      textIn(lang)("nav.loading"),
+    );
   }
 
   // Measured in the pixel font, as the loaded page is.
@@ -129,7 +140,11 @@ async function expectNoShift(
   browser: Browser,
   url: string,
   frames: (Locator | Part)[],
-  { status = true, scope = "[inert]" } = {},
+  {
+    status = true,
+    scope = "[inert]",
+    lang = DEFAULT_INTERFACE_LANG,
+  }: { status?: boolean; scope?: string; lang?: InterfaceLang } = {},
 ) {
   const loaded = [];
 
@@ -149,7 +164,7 @@ async function expectNoShift(
     });
   }
 
-  const shell = await staticShell(page, browser, url, { status });
+  const shell = await staticShell(page, browser, url, { status, lang });
 
   for (const { box, classes, nth, sides } of loaded) {
     const part = await skeletonPart(shell, classes, nth, scope);
@@ -421,6 +436,65 @@ guest(
     await wordbies.context().close();
   },
 );
+
+// One shell per interface language (#1134): a course's pages paint in its
+// base language, with the hub's cards for its courses, and nothing moves.
+for (const lang of INTERFACE_LANG_CODES) {
+  const course = coursesFor(lang)[0];
+  const text = textIn(lang);
+
+  guest.describe(`in a course learned from ${lang} (${course.id})`, () => {
+    // A voice for the course's language, so STORY stays as its shell draws it.
+    guest.use({
+      guestPack: course.id,
+      voiceLang: course.target.code,
+    });
+
+    guest(
+      "the hub's and ARCADE's cards and words are in its language from the first paint, and don't move",
+      async ({ page, browser }) => {
+        await page.goto("/");
+        const cards = page.getByRole("navigation", {
+          name: text("nav.areasLabel"),
+        });
+
+        await expectHydrated(cards.getByRole("link").first());
+        await expectNoShift(
+          page,
+          browser,
+          "/",
+          [{ at: cards, sides: ALL_SIDES }],
+          { status: false, scope: "body", lang },
+        );
+
+        const hub = await staticShell(page, browser, "/", {
+          status: false,
+          lang,
+        });
+
+        await expect(hub.locator("html")).toHaveAttribute("lang", lang);
+        await expectPainted(hub, text("nav.arcade"));
+        await expectPainted(hub, text("nav.study"));
+        await hub.context().close();
+
+        await page.goto("/arcade");
+        const list = page.getByRole("navigation", {
+          name: text("arcadePage.listLabel"),
+        });
+
+        await expect(list.getByRole("link").first()).toBeVisible();
+        await expect(page.locator("[inert]")).toHaveCount(0);
+        await expectNoShift(page, browser, "/arcade", [list], { lang });
+
+        const arcade = await staticShell(page, browser, "/arcade", { lang });
+
+        await expect(arcade).toHaveTitle(new RegExp(text("nav.arcadeTitle")));
+        await expectPainted(arcade, text("arcadePage.lines.wordbies"));
+        await arcade.context().close();
+      },
+    );
+  });
+}
 
 guest(
   "an arcade game's skeleton has no name plate, as the loaded game (#903)",

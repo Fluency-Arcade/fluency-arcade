@@ -3,10 +3,8 @@ import {
   type ProgressWindow,
   WINDOWS,
 } from "@fluency-arcade/core/features/progress-page/progressSeries";
-import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
 import Link from "next/link";
-
-import { getTranslationsIn } from "@/i18n/shellTranslations";
+import { getTranslations } from "next-intl/server";
 
 import { progressHref } from "./progressUrl";
 
@@ -20,14 +18,11 @@ import p from "./progress.module.css";
 export async function WindowSwitch({
   window,
   by,
-  locale,
 }: {
   window: ProgressWindow;
   by: Breakdown;
-  /** The static shell's language, in the page's fallback; none is the course's. */
-  locale?: InterfaceLang;
 }) {
-  const t = await getTranslationsIn(locale);
+  const t = await getTranslations();
 
   return (
     <nav aria-label={t("progressPage.windowLabel")} className={p.switch}>

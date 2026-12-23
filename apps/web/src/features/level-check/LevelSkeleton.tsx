@@ -8,13 +8,8 @@ import {
   WHERE_ANSWERS,
   type WhereAnswer,
 } from "@fluency-arcade/core/features/level-check/levelCheck";
-import {
-  DEFAULT_INTERFACE_LANG,
-  type InterfaceLang,
-} from "@fluency-arcade/core/i18n/interfaceLangs";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
-
-import { getTranslationsIn } from "@/i18n/shellTranslations";
+import { getTranslations } from "next-intl/server";
 
 import { packVars } from "../../components/packVars";
 import { Bar, Skeleton } from "../../components/Skeleton";
@@ -40,9 +35,7 @@ const SCRIPT_TILES = Object.keys(SCRIPT_ANSWERS) as ScriptAnswer[];
  * WHERE ARE YOU? with A FEW BASICS.
  */
 export async function LevelSkeleton({ pack }: { pack: PackShell | null }) {
-  // Before the pack is read it is the static shell's, in the default language.
-  const locale = pack == null ? DEFAULT_INTERFACE_LANG : undefined;
-  const t = await getTranslationsIn(locale);
+  const t = await getTranslations();
 
   const of = stepCount(pack != null && askedScript(pack) != null);
 
@@ -80,7 +73,7 @@ export async function LevelSkeleton({ pack }: { pack: PackShell | null }) {
             </div>
           </header>
           <main className={l.main}>
-            <FirstStep pack={pack} locale={locale} />
+            <FirstStep pack={pack} />
             <span className={`${l.go} ${l.goSkeleton}`}>
               {t("levelCheck.continue")}
             </span>
@@ -92,14 +85,8 @@ export async function LevelSkeleton({ pack }: { pack: PackShell | null }) {
 }
 
 /** The first step's heading and tiles, or flat ones while `pack` is null. */
-async function FirstStep({
-  pack,
-  locale,
-}: {
-  pack: PackShell | null;
-  locale: InterfaceLang | undefined;
-}) {
-  const t = await getTranslationsIn(locale);
+async function FirstStep({ pack }: { pack: PackShell | null }) {
+  const t = await getTranslations();
 
   const script = pack && askedScript(pack);
 
@@ -145,14 +132,14 @@ async function FirstStep({
           language: pack.meta.target.name.toUpperCase(),
         })}
       </h2>
-      <WhereTiles locale={locale} />
+      <WhereTiles />
     </>
   );
 }
 
 /** WHERE ARE YOU?'s tiles with their signal bars, A FEW BASICS picked. */
-async function WhereTiles({ locale }: { locale: InterfaceLang | undefined }) {
-  const t = await getTranslationsIn(locale);
+async function WhereTiles() {
+  const t = await getTranslations();
 
   return (
     <div className={l.whereTiles}>
