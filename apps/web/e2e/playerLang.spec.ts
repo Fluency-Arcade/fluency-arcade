@@ -60,10 +60,14 @@ base(
   },
 );
 
-/** I SPEAK's button on the language step, naming the player language. */
-const playerLangButton = (page: Page, language: string) =>
+/** I SPEAK's button on the language step, in the step's language (`text`), naming the player language. */
+const playerLangButton = (
+  page: Page,
+  language: string,
+  text: typeof en | typeof ko | typeof es = en,
+) =>
   page.getByRole("button", {
-    name: t("account.playerLang.buttonAria", { language }),
+    name: text.account.playerLang.buttonAria.replace("{language}", language),
   });
 
 signedIn(
@@ -125,7 +129,7 @@ signedIn(
     await expect(dialog).toBeHidden();
     await expect(page.getByText(en.account.playerLang.failed)).toHaveCount(0);
     // The step is drawn again in Korean; its new I SPEAK takes the focus.
-    await expect(playerLangButton(page, "한국어")).toBeFocused();
+    await expect(playerLangButton(page, "한국어", ko)).toBeFocused();
     await expect(page.getByRole("radio")).toHaveCount(1);
     await expect(englishTile(page)).toBeChecked();
     await page.getByRole("button", { name: ko.nav.continue }).click();
@@ -184,16 +188,8 @@ signedIn(
   async ({ page }) => {
     await page.goto("/language");
 
-    // I SPEAK in the step's own language (the dialog is in it too).
-    const button = (text: typeof ko | typeof es, language: string) =>
-      page.getByRole("button", {
-        name: text.account.playerLang.buttonAria.replace(
-          "{language}",
-          language,
-        ),
-      });
     const saveAs = async (
-      opener: ReturnType<typeof button>,
+      opener: ReturnType<typeof playerLangButton>,
       text: typeof en | typeof ko,
       language: string,
     ) => {
@@ -212,9 +208,9 @@ signedIn(
 
     await expectHydrated(playerLangButton(page, "English"));
     await saveAs(playerLangButton(page, "English"), en, "한국어");
-    await expect(button(ko, "한국어")).toBeFocused();
-    await saveAs(button(ko, "한국어"), ko, "Español");
-    await expect(button(es, "Español")).toBeFocused();
+    await expect(playerLangButton(page, "한국어", ko)).toBeFocused();
+    await saveAs(playerLangButton(page, "한국어", ko), ko, "Español");
+    await expect(playerLangButton(page, "Español", es)).toBeFocused();
 
     // Back to the hub, then to the step again from the account menu.
     await page.getByRole("link", { name: es.nav.backAria }).click();
@@ -230,7 +226,7 @@ signedIn(
       .getByRole("menuitem", { name: en.account.menu.language })
       .click();
     await expect(page).toHaveURL("/language");
-    await expect(button(es, "Español")).toBeVisible();
-    await expect(button(es, "Español")).not.toBeFocused();
+    await expect(playerLangButton(page, "Español", es)).toBeVisible();
+    await expect(playerLangButton(page, "Español", es)).not.toBeFocused();
   },
 );
