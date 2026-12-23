@@ -23,7 +23,7 @@ const MESSAGES: Record<InterfaceLang, () => Promise<InterfaceText>> = {
  * next-intl's request config (its documented setup for Cache Components).
  * Unless a language is asked for by name, the interface is in the page's
  * shell language, the `[lang]` root param: the chosen course's base language,
- * which `next.config.ts` rewrites every address to (ADR 0001, ADR 0037), so
+ * which `src/proxy.ts` rewrites every address to (ADR 0001, ADR 0037), so
  * each shell is prerendered in its language. The language step and `/learn`
  * ask for theirs by name, as do emails, route handlers and server actions,
  * which can't read root params.

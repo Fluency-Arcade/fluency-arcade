@@ -54,7 +54,7 @@ export const viewport: Viewport = {
 };
 
 /**
- * One prerendered shell per interface language: `next.config.ts` rewrites
+ * One prerendered shell per interface language: `src/proxy.ts` rewrites
  * each address to its course's base language (ADR 0037), so the whole page
  * is in that language from its first paint.
  */

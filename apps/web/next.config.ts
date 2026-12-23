@@ -1,85 +1,24 @@
-import { readdirSync } from "node:fs";
-
 import { GAME_SLUGS } from "@fluency-arcade/core/game/gamePaths";
-import {
-  DEFAULT_INTERFACE_LANG,
-  INTERFACE_LANG_CODES,
-} from "@fluency-arcade/core/i18n/interfaceLangs";
+import { INTERFACE_LANG_CODES } from "@fluency-arcade/core/i18n/interfaceLangs";
 import { withSentryConfig } from "@sentry/nextjs/config";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
-import { PACK_COOKIE } from "./src/features/language/packCookie";
-
-/** The interface languages, as a regular expression's alternatives: each has a prerendered shell under `app/[lang]/` (ADR 0037). */
+/** The interface languages, as a regular expression's alternatives: each has a prerendered shell under `app/[lang]/`, which `src/proxy.ts` serves each page from (ADR 0037). */
 const LANGS = INTERFACE_LANG_CODES.join("|");
-
-/** A name as a regular expression that matches only it. */
-const literally = (name: string) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-
-/**
- * What no shell's rewrite takes: route handlers, Next's and Vercel's own
- * paths, the metadata files at the app's root (the icons, `robots.txt`,
- * `sitemap.xml`, `manifest.webmanifest`, the share image), what `public/`
- * holds, and an address already under a shell. Every other address is a
- * page, or the game's 404 page under its shell.
- */
-const NOT_PAGES = [
-  "api",
-  "_next",
-  "_vercel",
-  "__nextjs[^/]*",
-  "opengraph-image[^/]*",
-  ...[
-    "icon.png",
-    "apple-icon.png",
-    "robots.txt",
-    "sitemap.xml",
-    "manifest.webmanifest",
-    ...readdirSync("public"),
-  ].map(literally),
-  `(?:${LANGS})`,
-].join("|");
-
-/** A page's address, with its path as `:path`. */
-const PAGE = `/:path((?!(?:${NOT_PAGES})(?:/|$)).*)`;
-
-/** Pages outside a course, always in the default language's shell. */
-const OUTSIDE_COURSE = "learn|privacy|terms|credits";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
   reactCompiler: true,
   partialPrefetching: true,
+  // Workers open their own server at 127.0.0.1; the dev server allows only localhost unless told.
+  allowedDevOrigins: ["127.0.0.1"],
   // The shared game rules, packs and interface text ship as TypeScript source (ADR 0025).
   transpilePackages: ["@fluency-arcade/core"],
-  /**
-   * Each page is served from its course's shell (ADR 0037): the base
-   * language of the `wd-pack` cookie's course (ids are `<target>-<base>`)
-   * where it has interface text, else the default language's, as for pages
-   * outside a course. The address stays as it is.
-   */
-  rewrites() {
-    return {
-      beforeFiles: [
-        {
-          source: `/:path((?!(?:${NOT_PAGES}|${OUTSIDE_COURSE})(?:/|$)).*)`,
-          has: [
-            {
-              type: "cookie" as const,
-              key: PACK_COOKIE,
-              value: `[^-]+-(?<lang>${LANGS})`,
-            },
-          ],
-          destination: "/:lang/:path",
-        },
-        { source: PAGE, destination: `/${DEFAULT_INTERFACE_LANG}/:path` },
-      ],
-    };
-  },
   redirects() {
     return [
       // A shell's own address isn't one (ADR 0037): it opens the page at its plain address.
+      // Redirects run before the proxy, so its rewrite to a shell never meets them.
       { source: `/:lang(${LANGS})`, destination: "/", permanent: true },
       {
         source: `/:lang(${LANGS})/:path*`,
