@@ -3,6 +3,7 @@
  * account, verification) and must keep these field names; then game data
  * owned by an account (ADR 0006, ADR 0008 for word history); last the challenge ratings every account's answers move (ADR 0024).
  */
+import { ANSWER_BY } from "@fluency-arcade/core/config/game";
 import { RATINGS } from "@fluency-arcade/core/game/fsrs/cardOf";
 import type {
   Direction,
@@ -182,6 +183,8 @@ export const duel = pgTable(
     endedAt: timestamp("ended_at").notNull(),
     /** A story game's scene (mode `story`, #594); null for every other duel. */
     sceneId: text("scene_id"),
+    /** How its answers were given (#1210): typed, picked or built; null where it doesn't apply, and for duels from before it was kept. */
+    answerBy: text("answer_by", { enum: ANSWER_BY }),
   },
   (t) => [index("duel_user_id_ended_at_idx").on(t.userId, t.endedAt)],
 );

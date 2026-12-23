@@ -4,9 +4,13 @@ import type { MissedLists } from "@fluency-arcade/core/features/study/missedList
 import type { DuelState } from "@fluency-arcade/core/game/duel";
 import type { DueCard } from "@fluency-arcade/core/game/fsrs/dueCards";
 import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
-import type { Direction, PromptKind } from "@fluency-arcade/core/game/types";
+import type {
+  AnswerBy,
+  Direction,
+  PromptKind,
+} from "@fluency-arcade/core/game/types";
 
-import type { DuelRecord } from "@/server/duelWrite";
+import type { DuelRecord } from "@/server/duelSchema";
 import { recordDuel } from "@/server/history";
 import { loadDaily, loadDueCards, loadMissedLists } from "@/server/reads";
 
@@ -102,6 +106,7 @@ export function sendDuel(
     minigameId: MinigameId;
     direction: Direction | null;
     daily?: { day: string };
+    answerBy?: AnswerBy;
   },
   state: DuelState,
   endedAt: number,

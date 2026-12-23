@@ -226,6 +226,7 @@ export function useDuel(
       minigameId: minigame.id,
       direction: minigame.usesDirection ? opts.direction : null,
       daily: daily ?? undefined,
+      answerBy: opts.answerBy,
     };
     // `settled` tells a daily challenge's game over that its streak is in. sendDuel never rejects.
     const settle = async () => {

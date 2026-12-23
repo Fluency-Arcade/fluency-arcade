@@ -63,6 +63,22 @@ describe("wordbiesRecord", () => {
     assert.equal(record.durationMs, 19_000);
   });
 
+  it("keeps the ANSWER BY the run was played with (#1210)", () => {
+    const picked = play({ type: "start", at: 1_000 });
+
+    assert.equal(record.answerBy, "type");
+    assert.equal(
+      wordbiesRecord(
+        "id-2",
+        "ko-en",
+        "toBase",
+        { ...picked, answerBy: "pick" },
+        2_000,
+      ).answerBy,
+      "pick",
+    );
+  });
+
   it("keeps a knockout as right and a Wordbie that reached Stik as too slow", () => {
     assert.deepEqual(
       record.rounds.map((r) => [
