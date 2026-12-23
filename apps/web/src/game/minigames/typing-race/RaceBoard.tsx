@@ -1,7 +1,6 @@
 "use client";
 
 import type { RaceState } from "@fluency-arcade/core/game/minigames/typing-race/race";
-import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 import { type RefObject, useId, useLayoutEffect, useRef } from "react";
@@ -25,13 +24,11 @@ import r from "./race.module.css";
 export function RaceBoard({
   state,
   pack,
-  text,
   onType,
   onEnter,
 }: {
   state: RaceState;
   pack: LanguagePack;
-  text: RaceText;
   /** What the input holds and the syllable being composed; returns what the input keeps. */
   onType: (value: string, composing: string) => string;
   onEnter: () => void;
@@ -61,10 +58,7 @@ export function RaceBoard({
       role="group"
       aria-labelledby={textId}
     >
-      <label
-        htmlFor={inputId}
-        className={`${r.text} ${text === "words" ? r.wordsText : r.sentencesText}`}
-      >
+      <label htmlFor={inputId} className={r.text}>
         <span id={textId} className={styles.srOnly}>
           {t("race.textLabel")}
         </span>

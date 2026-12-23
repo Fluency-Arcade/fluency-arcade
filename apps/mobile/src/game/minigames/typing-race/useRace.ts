@@ -11,7 +11,6 @@ import {
   dealAhead,
   type RaceDraw,
   racePool,
-  type RaceText,
   startRaceDraw,
 } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
 import type { Difficulty } from "@fluency-arcade/core/game/types";
@@ -32,7 +31,6 @@ import { useSaveGame } from "@/features/duel/useSaveGame";
 export function useRace(
   pack: LanguagePack,
   difficulty: Difficulty,
-  text: RaceText,
   topic: Topic | undefined,
 ) {
   const [state, dispatch] = useReducer(raceReducer, undefined, initialRace);
@@ -65,9 +63,7 @@ export function useRace(
 
   // GO: a fresh draw and clock, and the first stretch of text.
   const begin = useEffectEvent(() => {
-    const draw = startRaceDraw(
-      racePool(pack, text, difficulty, undefined, topic),
-    );
+    const draw = startRaceDraw(racePool(pack, difficulty, topic));
 
     drawRef.current = draw;
     dispatch({

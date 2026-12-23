@@ -40,7 +40,7 @@ const ownDifficultyGame = (id: MinigameId): ArcadeGame | null =>
 
 /** The arcade minigames with WORDS FROM of their own (#823); null for any other, which reads the shared one. */
 const ownWordsFromGame = (id: MinigameId): WordMixGame | null =>
-  id === "typing-race" || id === "listening" ? id : null;
+  id === "listening" ? id : null;
 
 /**
  * A game's settings under START (#823): an arcade game's own chips; none

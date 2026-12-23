@@ -9,7 +9,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import type { LanguagePack } from "../../packs/types.ts";
-import { topicChoice } from "./topicChoice.ts";
+import { rowTopics, topicChoice } from "./topicChoice.ts";
 
 const many = <T,>(n: number, make: (i: number) => T) =>
   Array.from({ length: n }, (_, i) => make(i));
@@ -98,5 +98,24 @@ describe("topicChoice", () => {
         value: "all",
       });
     }
+  });
+});
+
+describe("rowTopics", () => {
+  /** The pack with its gap sentences untagged: topics for words only. */
+  const wordsOnly = {
+    ...pack,
+    gaps: pack.gaps.map((g) => ({ ...g, topics: undefined })),
+  } as LanguagePack;
+
+  it("is every topic offered for either text, for a game that plays both", () => {
+    assert.deepEqual(rowTopics(pack, "listening"), ["food"]);
+    assert.deepEqual(rowTopics(wordsOnly, "listening"), ["food"]);
+    assert.deepEqual(rowTopics(wordsOnly, "wordbies"), ["food"]);
+  });
+
+  it("is only the sentence topics for Avalanche run, which plays sentences only (#1218)", () => {
+    assert.deepEqual(rowTopics(pack, "typing-race"), ["food"]);
+    assert.deepEqual(rowTopics(wordsOnly, "typing-race"), []);
   });
 });

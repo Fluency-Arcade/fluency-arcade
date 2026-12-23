@@ -16,7 +16,6 @@ import { RaceBoard } from "./RaceBoard";
 import { RaceGameOver } from "./RaceGameOver";
 import { RaceGhost } from "./RaceGhost";
 import { RaceHud } from "./RaceHud";
-import { raceTextSetting } from "./raceTextSetting";
 import { useChosenGrammar } from "./useChosenGrammar";
 import { useRace } from "./useRace";
 import { useRaceSounds } from "./useRaceSounds";
@@ -37,22 +36,17 @@ const TYPES_ANSWERS = { typesAnswers: true } as const;
 export function RaceScreen({
   pack,
   difficulty,
-  mix,
   account,
   onMenu,
   onOpenSignIn,
   settings,
 }: MinigameScreenProps) {
   const { point } = useChosenGrammar(pack);
-  const stored = raceTextSetting.useValue();
-  // A grammar point from a Learn page plays SENTENCES over the stored text and TOPIC (#1031).
-  const text = point ? "sentences" : stored;
-  const { topic } = useTopic("typing-race", pack, text);
+  const { topic } = useTopic("typing-race", pack, "sentences");
+  // A grammar point from a Learn page plays over the stored TOPIC (#1031).
   const { state, now, secondsSurvived, start, toReady, type, enter } = useRace(
     pack,
     difficulty,
-    text,
-    mix,
     point ? undefined : topic,
     point?.id,
   );
@@ -82,7 +76,7 @@ export function RaceScreen({
           </>
         )}
         {phase === "idle" ? (
-          <RaceGhost sentences={text === "sentences"} />
+          <RaceGhost />
         ) : phase === "gameOver" ? (
           <RaceGameOver
             state={state}
@@ -93,13 +87,7 @@ export function RaceScreen({
             onOpenSignIn={onOpenSignIn}
           />
         ) : (
-          <RaceBoard
-            state={state}
-            pack={pack}
-            text={text}
-            onType={type}
-            onEnter={enter}
-          />
+          <RaceBoard state={state} pack={pack} onType={type} onEnter={enter} />
         )}
         {phase === "idle" && (
           <ReadyLayer onStart={tip.onStart} settings={settings} />

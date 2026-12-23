@@ -26,10 +26,7 @@ const STORED = ["unset", ...WORDS_FROM.map(String)];
 const sharedSetting = storedSetting(SETTING_KEYS.wordsFrom, STORED, "unset");
 
 /** The games that draw a word mix: Wordbies and those in `WORD_MIX_MINIGAMES`. */
-export type WordMixGame = Extract<
-  ArcadeGame,
-  "wordbies" | "typing-race" | "listening"
->;
+export type WordMixGame = Extract<ArcadeGame, "wordbies" | "listening">;
 
 const ownSetting = (game: WordMixGame) =>
   storedSetting(gameSettingKey(SETTING_KEYS.wordsFrom, game), STORED, "unset");
@@ -37,7 +34,6 @@ const ownSetting = (game: WordMixGame) =>
 /** Each game's own WORDS FROM (#823), `unset` until the player first changes it there. */
 const OWN = {
   wordbies: ownSetting("wordbies"),
-  "typing-race": ownSetting("typing-race"),
   listening: ownSetting("listening"),
 } satisfies Record<WordMixGame, unknown>;
 

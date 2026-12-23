@@ -1,6 +1,5 @@
 import { HAS_CONTENT } from "@fluency-arcade/core/game/minigames/shared/content";
-import { wordPiece } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
-import { askableWords } from "@fluency-arcade/core/packs/index";
+import { racePool } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 
@@ -17,15 +16,21 @@ import r from "./race.module.css";
 /** The lead meter on HOW TO PLAY: Stik a few words ahead of the snow. */
 const STEP_PIPS = 4;
 
-/** The pack's first words, the third of them being typed. */
-const sampleWords = (pack: LanguagePack) =>
-  askableWords(pack)
-    .slice(0, 6)
-    .map((w) => wordPiece(w).words.join(" "));
+/** The pack's shortest Easy sentence, as a run deals it (#1218), so it fits the step. */
+const sampleSentence = (pack: LanguagePack): string =>
+  racePool(pack, "easy")
+    .map((piece) => piece.words.join(" "))
+    .reduce<string | undefined>(
+      (shortest, text) =>
+        shortest === undefined || text.length < shortest.length
+          ? text
+          : shortest,
+      undefined,
+    ) ?? "";
 
-/** A word half typed: its first letter in ink, the caret, the rest still to type. */
-function HalfTyped({ word }: { word: string }) {
-  const [first = "", ...rest] = Array.from(word);
+/** A sentence half typed: its first letter in ink, the caret, the rest still to type. */
+function HalfTyped({ text }: { text: string }) {
+  const [first = "", ...rest] = Array.from(text);
 
   return (
     <>
@@ -40,7 +45,7 @@ function TypingRaceHowTo({ pack }: ShowcaseProps) {
   const t = useTranslations();
 
   const { target } = pack.meta;
-  const word = sampleWords(pack).at(0) ?? "";
+  const sentence = sampleSentence(pack);
 
   return (
     <>
@@ -48,8 +53,12 @@ function TypingRaceHowTo({ pack }: ShowcaseProps) {
         n={1}
         text={t("minigameInfo.typing-race.steps.0")}
         visual={
-          <span className={tm.stepPrompt} lang={target.code} dir={target.dir}>
-            <HalfTyped word={word} />
+          <span
+            className={`${tm.stepPrompt} ${tm.stepSentence}`}
+            lang={target.code}
+            dir={target.dir}
+          >
+            <HalfTyped text={sentence} />
           </span>
         }
       />

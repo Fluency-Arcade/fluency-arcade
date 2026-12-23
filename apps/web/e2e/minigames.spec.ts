@@ -282,9 +282,6 @@ test("Listening's SENTENCES says a sentence, again slower, and is remembered", a
   // Remembered in this browser: a fresh visit opens Listening on SENTENCES.
   await openGame(page, en.modes.listening);
   await expectSetting(page, en.listening.textLabel, en.race.texts.sentences);
-  // Typing race's setting is its own: still WORDS.
-  await openGame(page, en.modes["typing-race"]);
-  await expectSetting(page, en.race.textLabel, en.race.texts.words);
 });
 
 /**
@@ -829,10 +826,13 @@ test.describe("Avalanche run in Korean", () => {
     await expect(text).toBeVisible();
     await expectHydrated(input);
     await expect(input).toBeFocused();
-    const words = (await text.locator(":scope > span").allInnerTexts()).slice(
-      0,
-      3,
-    );
+    // The run's first words up to the first with punctuation: the replay
+    // types Hangul syllables only, and a sentence ends with its . or ?.
+    const shown = await text.locator(":scope > span").allInnerTexts();
+    const hangul = shown.findIndex((word) => !/^[가-힣]+$/u.test(word));
+    const words = shown.slice(0, Math.min(3, hangul < 0 ? 3 : hangul));
+
+    expect(words.length).toBeGreaterThan(0);
 
     for (const word of words) {
       await replayIme(page, macKoreanCalls(word));

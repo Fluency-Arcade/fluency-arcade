@@ -411,13 +411,17 @@ test("A Typing race all right after the check asks TOO EASY?, and MOVE UP sets t
 
   await expect(text).toBeVisible();
   await expectHydrated(input);
-  // Enough words right for the nudge to judge the game.
-  const right = (await text.locator(":scope > span").allInnerTexts()).slice(
-    0,
-    LEVEL_CHECK.nudgeMinRounds,
-  );
+  // Enough sentences right for the nudge to judge the game: a run deals
+  // sentences only (#1218), each one round, ended by its . ? or !.
+  const words = text.locator(":scope > span");
 
-  await input.pressSequentially(`${right.join(" ")} `);
+  for (let i = 0, ended = 0; ended < LEVEL_CHECK.nudgeMinRounds; i++) {
+    const word = await words.nth(i).innerText();
+
+    await input.pressSequentially(`${word} `);
+    ended += /[.?!]$/u.test(word) ? 1 : 0;
+  }
+
   // Nothing more typed: the snow catches Stik, which ends the run.
   await page.clock.fastForward(60_000);
   await fastForwardTo(page, page.getByText(en.gameOver));

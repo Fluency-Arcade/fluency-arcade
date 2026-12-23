@@ -21,10 +21,29 @@ import c from "./chips.module.css";
 /** SETTINGS' key: key 1 steps the difficulty. */
 const SETTINGS_KEY = 2;
 
+/** SETTINGS, key 2, which opens the pop-up. */
+function SettingsChip({ onOpen }: { onOpen: () => void }) {
+  const t = useTranslations();
+
+  return (
+    <Button
+      className={c.chip}
+      aria-haspopup="dialog"
+      aria-keyshortcuts={String(SETTINGS_KEY)}
+      onClick={onOpen}
+    >
+      <KeyTag name={String(SETTINGS_KEY)} />
+      <i className={`${c.icon} ${c.iconSettings}`} aria-hidden="true" />
+      <span className={c.value}>{t("readyChips.settings")}</span>
+    </Button>
+  );
+}
+
 /**
  * A game's row under START (#859, round 65 option A, boards Rd65AU*): the
  * difficulty chip (key 1), which a tap steps, SETTINGS (the next key), which
- * opens the game's other settings in a pop-up, and ? for HOW TO PLAY
+ * opens the game's other settings in a pop-up (none for a game with none
+ * now, as Avalanche run in a course without sentence topics), and ? for HOW TO PLAY
  * (`howTo`), then a spoken game's headphones mark (#1036), and out of
  * the row's flow what a Learn page chose to play (`chosen`, Avalanche
  * run's grammar point, #1031). Nothing in the
@@ -48,7 +67,9 @@ export function ReadyChips({
   const [open, setOpen] = useState<"settings" | "howTo" | null>(null);
   const keyFromEffect = useEffectEvent((n: number) => {
     if (n === SETTINGS_KEY) {
-      setOpen("settings");
+      if (settings.length > 0) {
+        setOpen("settings");
+      }
     } else {
       difficulty.onStep();
     }
@@ -75,16 +96,9 @@ export function ReadyChips({
     <>
       <div className={c.chips} role="group" aria-label={t("readyChips.label")}>
         <Difficulty chip={difficulty} />
-        <Button
-          className={c.chip}
-          aria-haspopup="dialog"
-          aria-keyshortcuts={String(SETTINGS_KEY)}
-          onClick={() => setOpen("settings")}
-        >
-          <KeyTag name={String(SETTINGS_KEY)} />
-          <i className={`${c.icon} ${c.iconSettings}`} aria-hidden="true" />
-          <span className={c.value}>{t("readyChips.settings")}</span>
-        </Button>
+        {settings.length > 0 && (
+          <SettingsChip onOpen={() => setOpen("settings")} />
+        )}
         <Button
           className={`${c.chip} ${c.help}`}
           aria-label={t("readyChips.howToAria")}

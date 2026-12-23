@@ -9,7 +9,6 @@ import {
   listeningTextSetting,
   useListeningText,
 } from "@/game/minigames/listening/useListeningText";
-import { raceTextSetting } from "@/game/minigames/typing-race/raceTextSetting";
 import { useChosenGrammar } from "@/game/minigames/typing-race/useChosenGrammar";
 
 import { MinigameHowTo, WordbiesHowTo } from "./GameHowTo";
@@ -38,23 +37,15 @@ const shown = (settings: readonly (GameSetting | null)[]): GameSetting[] =>
   settings.filter((setting) => setting != null);
 
 /**
- * Avalanche run's row: difficulty, then SETTINGS with WORDS or SENTENCES,
- * WORDS FROM and TOPIC. With a Learn page's grammar point (#1031) its chip
- * ends the row, and WORDS or SENTENCES and TOPIC are greyed at what
- * plays, SENTENCES and ALL, their stored choices kept.
+ * Avalanche run's row: difficulty, then SETTINGS with TOPIC; it plays
+ * sentences only (#1218). With a Learn page's grammar point (#1031) its
+ * chip ends the row, and TOPIC is greyed at ALL, its stored choice kept.
  */
 export function RaceChips({ pack, signedIn }: ChipsProps) {
-  const t = useTranslations();
   const difficulty = useDifficultyChip("typing-race");
   const grammar = useChosenGrammar(pack);
-  const stored = raceTextSetting.useValue();
-  const played = grammar.point ? "sentences" : stored;
-  const text = textSetting(t, t("race.textLabel"), stored, raceTextSetting.set);
-  const wordsFrom = useWordsFromSetting("typing-race", pack, signedIn);
-  const topic = useTopicSetting("typing-race", pack, played);
-  const settings = grammar.point
-    ? [greyed(text, "sentences"), wordsFrom, topic && greyed(topic, "all")]
-    : [text, wordsFrom, topic];
+  const topic = useTopicSetting("typing-race", pack, "sentences");
+  const settings = [grammar.point && topic ? greyed(topic, "all") : topic];
 
   return (
     <ReadyChips

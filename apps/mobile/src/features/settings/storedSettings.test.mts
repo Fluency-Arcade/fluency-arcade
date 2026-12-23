@@ -1,8 +1,8 @@
 /**
  * Unit tests for reading the settings the device remembers: the chosen
  * language pack, the difficulty (shared and each arcade game's own), Word
- * Strike's direction, Typing race's
- * and Listening's text, Ticket office's ANSWER BY, the sound button and story mode's difficulty.
+ * Strike's direction, Listening's text, Ticket office's ANSWER BY, the
+ * sound button and story mode's difficulty.
  *
  *   pnpm test
  */
@@ -17,7 +17,6 @@ const NONE = {
   difficulty: null,
   direction: null,
   studyDirection: null,
-  raceText: null,
   listeningText: null,
   sound: null,
   storyDifficulty: null,
@@ -29,7 +28,7 @@ const NONE = {
     listening: null,
     numbers: null,
   },
-  topic: { wordbies: null, "typing-race": null, listening: null },
+  topic: { wordbies: null, listening: null },
   sentenceTopic: { "typing-race": null, listening: null },
   answerBy: { numbers: null },
   studyType: null,
@@ -44,14 +43,13 @@ describe("parseSettings", () => {
       difficulty: "normal",
       direction: "toTarget",
       studyDirection: "toBase",
-      raceText: "words",
       listeningText: "words",
       sound: "on",
       storyDifficulty: "easy",
       levelCheck: null,
       levelNudges: 0,
       ownDifficulty: {},
-      topic: { wordbies: "all", "typing-race": "all", listening: "all" },
+      topic: { wordbies: "all", listening: "all" },
       sentenceTopic: { "typing-race": "all", listening: "all" },
       answerBy: { numbers: "type" },
       studyType: "flashcards",
@@ -67,12 +65,11 @@ describe("parseSettings", () => {
       difficulty: "hard",
       direction: "toBase",
       studyDirection: "toTarget",
-      raceText: "words",
       listeningText: "sentences",
       sound: "off",
       storyDifficulty: "hard",
       ownDifficulty: { wordbies: "easy", "typing-race": "hard" },
-      topic: { wordbies: "body", "typing-race": "food", listening: "all" },
+      topic: { wordbies: "body", listening: "all" },
       sentenceTopic: { "typing-race": "travel", listening: "all" },
       answerBy: { numbers: "pick" },
       studyType: "gap-guard",
@@ -106,18 +103,15 @@ describe("parseSettings", () => {
   });
 
   it("falls back to base to target and WORDS for values it doesn't know", () => {
-    const { direction, studyDirection, raceText, listeningText } =
-      parseSettings({
-        ...NONE,
-        direction: "sideways",
-        studyDirection: "up",
-        raceText: "poems",
-        listeningText: "songs",
-      });
+    const { direction, studyDirection, listeningText } = parseSettings({
+      ...NONE,
+      direction: "sideways",
+      studyDirection: "up",
+      listeningText: "songs",
+    });
 
     assert.equal(direction, "toTarget");
     assert.equal(studyDirection, "toBase");
-    assert.equal(raceText, "words");
     assert.equal(listeningText, "words");
   });
 
@@ -180,9 +174,9 @@ describe("parseSettings", () => {
     assert.deepEqual(
       parseSettings({
         ...NONE,
-        topic: { wordbies: "dragons", "typing-race": "", listening: "travel" },
+        topic: { wordbies: "dragons", listening: "travel" },
       }).topic,
-      { wordbies: "all", "typing-race": "all", listening: "travel" },
+      { wordbies: "all", listening: "travel" },
     );
   });
 
@@ -226,12 +220,11 @@ describe("difficultyOf", () => {
 
 describe("storedTopic", () => {
   const settings = {
-    topic: { wordbies: "body", "typing-race": "food", listening: "town" },
+    topic: { wordbies: "body", listening: "town" },
     sentenceTopic: { "typing-race": "travel", listening: "all" },
   } as const;
 
   it("reads the WORDS topic with WORDS", () => {
-    assert.equal(storedTopic(settings, "typing-race", "words"), "food");
     assert.equal(storedTopic(settings, "listening", "words"), "town");
   });
 
@@ -242,5 +235,9 @@ describe("storedTopic", () => {
 
   it("reads Wordbies' one topic, as it plays only words", () => {
     assert.equal(storedTopic(settings, "wordbies", "sentences"), "body");
+  });
+
+  it("reads Avalanche run's one topic, its SENTENCES one, as it plays only sentences (#1218)", () => {
+    assert.equal(storedTopic(settings, "typing-race", "words"), "travel");
   });
 });

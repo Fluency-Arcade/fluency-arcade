@@ -703,7 +703,7 @@ export const en = {
     "typing-race": {
       /** Avalanche run's, on the web (#863) and in the mobile app (#1187). The rule's {seconds} is the time between checkpoints (`AVALANCHE.checkpointEveryMs`). */
       steps: [
-        "Type the words as fast as you can",
+        "Type the sentences as fast as you can",
         "Space moves on to the next word, even with a mistake",
         "Right words keep Stik ahead of the snow. If it catches him, the run ends",
       ],
@@ -1536,7 +1536,7 @@ export const en = {
       wordbies:
         "Answer each Wordbie's {language} word with its translation before it reaches Stik.",
       "typing-race":
-        "Type {language} words and sentences fast to keep Stik ahead of the snow.",
+        "Type {language} sentences fast to keep Stik ahead of the snow.",
       listening:
         "Hear {language} words and sentences and answer what you hear before the beat reaches Stik.",
       numbers:
