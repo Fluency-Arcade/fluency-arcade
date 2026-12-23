@@ -7,7 +7,10 @@ import {
   studyBoard,
   type StudyChoice,
 } from "@fluency-arcade/core/features/study/studyBoard";
-import type { StudyExercise } from "@fluency-arcade/core/features/study/studyExercises";
+import {
+  STUDY_EXERCISES,
+  type StudyExercise,
+} from "@fluency-arcade/core/features/study/studyExercises";
 import {
   directionOpen,
   stepValue,
@@ -15,6 +18,7 @@ import {
 } from "@fluency-arcade/core/features/study/studyOptions";
 import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
 import type { StudyShelf } from "@fluency-arcade/core/features/study/studyShelf";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { type RefObject, useEffect, useEffectEvent, useState } from "react";
 import { flushSync } from "react-dom";
 
@@ -106,6 +110,34 @@ export function useStudyBoard({
       studyBoth.set("one");
     }
   };
+
+  // `?type=` (TRIPS YOU UP's gap sentences, #592) is saved as TYPE, then
+  // leaves the address so a reload doesn't undo a TYPE picked later; an
+  // unknown one is dropped unsaved.
+  const router = useRouter();
+  const pathname = usePathname();
+  const params = useSearchParams();
+  const askedType = params.get("type");
+  const takeAskedType = useEffectEvent(() => {
+    const asked = STUDY_EXERCISES.find((e) => e === askedType);
+
+    if (asked) {
+      pickType(asked);
+    }
+
+    const rest = new URLSearchParams(params);
+
+    rest.delete("type");
+    router.replace(rest.size > 0 ? `${pathname}?${rest}` : pathname, {
+      scroll: false,
+    });
+  });
+
+  useEffect(() => {
+    if (askedType !== null) {
+      takeAskedType();
+    }
+  }, [askedType]);
 
   const pickSet = (s: StudySet) => {
     setSet(s);
