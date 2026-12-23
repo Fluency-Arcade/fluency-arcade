@@ -440,11 +440,15 @@ guest(
 // One shell per interface language (#1134): a course's pages paint in its
 // base language, with the hub's cards for its courses, and nothing moves.
 for (const lang of INTERFACE_LANG_CODES) {
-  const course = coursesFor(lang)[0]?.id ?? "";
+  const course = coursesFor(lang)[0];
   const text = textIn(lang);
 
-  guest.describe(`in a course learned from ${lang} (${course})`, () => {
-    guest.use({ guestPack: course });
+  guest.describe(`in a course learned from ${lang} (${course.id})`, () => {
+    // A voice for the course's language, so STORY stays as its shell draws it.
+    guest.use({
+      guestPack: course.id,
+      voiceLang: course.target.code,
+    });
 
     guest(
       "the hub's and ARCADE's cards and words are in its language from the first paint, and don't move",
