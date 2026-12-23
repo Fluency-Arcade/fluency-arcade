@@ -573,7 +573,7 @@
     "kind": "word",
     "target": "spät",
     "base": [
-      "late (not on time)"
+      "late (not early)"
     ],
     "tier": 1
   },
@@ -824,7 +824,8 @@
     "kind": "word",
     "target": "richtig",
     "base": [
-      "right (correct)"
+      "right (correct)",
+      "correct"
     ],
     "tier": 1
   },
@@ -3334,7 +3335,7 @@
     "kind": "word",
     "target": "die Nummer",
     "base": [
-      "number (digit, in a list)"
+      "number (in a list, on a door)"
     ],
     "tier": 1
   },
@@ -3361,7 +3362,8 @@
     "kind": "word",
     "target": "der Fehler",
     "base": [
-      "mistake"
+      "mistake",
+      "error"
     ],
     "tier": 1
   },
@@ -3748,7 +3750,8 @@
     "kind": "word",
     "target": "sondern",
     "base": [
-      "but rather"
+      "but rather",
+      "but (after a negative)"
     ],
     "tier": 1
   },
@@ -3777,6 +3780,7 @@
     "target": "doch",
     "base": [
       "yet",
+      "after all",
       "yes (to a negative question)"
     ],
     "tier": 1
@@ -3787,6 +3791,8 @@
     "target": "also",
     "base": [
       "thus",
+      "so (therefore)",
+      "therefore",
       "well then"
     ],
     "tier": 1
@@ -4257,7 +4263,8 @@
     "kind": "word",
     "target": "gehören",
     "base": [
-      "to belong to"
+      "to belong to",
+      "to belong"
     ],
     "tier": 1
   },
@@ -4434,10 +4441,11 @@
     "tier": 2
   },
   {
-    "id": "euch.you-all",
+    "id": "euch.you",
     "kind": "word",
     "target": "euch",
     "base": [
+      "you (object, several people)",
       "you all (object)"
     ],
     "tier": 2
@@ -5113,7 +5121,8 @@
     "kind": "word",
     "target": "komisch",
     "base": [
-      "strange (funny)"
+      "strange (funny)",
+      "funny (odd or comical)"
     ],
     "tier": 2
   },
@@ -5629,7 +5638,7 @@
     "target": "die Ferien",
     "base": [
       "holidays",
-      "school break"
+      "vacation (from school)"
     ],
     "tier": 2,
     "topics": [
@@ -5844,6 +5853,7 @@
     "target": "die Post",
     "base": [
       "post office",
+      "post",
       "mail"
     ],
     "tier": 2,
@@ -6148,7 +6158,7 @@
     "kind": "word",
     "target": "das Wechselgeld",
     "base": [
-      "change (coins)"
+      "change (money given back)"
     ],
     "tier": 2,
     "everyday": true,
@@ -6222,13 +6232,9 @@
     "kind": "word",
     "target": "die Farbe",
     "base": [
-      "colour",
-      "color"
+      "colour"
     ],
-    "tier": 2,
-    "topics": [
-      "nature"
-    ]
+    "tier": 2
   },
   {
     "id": "die-zahl.number",
@@ -6988,7 +6994,8 @@
     "kind": "word",
     "target": "der Polizist",
     "base": [
-      "police officer"
+      "police officer",
+      "policeman"
     ],
     "tier": 2,
     "topics": [
@@ -7039,7 +7046,9 @@
     "kind": "word",
     "target": "der Verkäufer",
     "base": [
-      "salesperson (male)"
+      "salesperson (male)",
+      "salesman",
+      "shop assistant"
     ],
     "tier": 2,
     "topics": [
@@ -7531,7 +7540,8 @@
     "kind": "word",
     "target": "das Sofa",
     "base": [
-      "sofa"
+      "sofa",
+      "couch"
     ],
     "tier": 2,
     "topics": [
@@ -7606,7 +7616,8 @@
     "target": "der Müll",
     "base": [
       "rubbish",
-      "trash"
+      "trash",
+      "garbage"
     ],
     "tier": 2,
     "topics": [
@@ -8598,7 +8609,8 @@
     "kind": "word",
     "target": "umsteigen",
     "base": [
-      "to change (trains)"
+      "to change (trains)",
+      "to transfer (trains)"
     ],
     "tier": 2,
     "topics": [
@@ -9065,7 +9077,8 @@
     "kind": "word",
     "target": "heiraten",
     "base": [
-      "to marry"
+      "to marry",
+      "to get married"
     ],
     "tier": 3
   },
@@ -9768,7 +9781,8 @@
     "kind": "word",
     "target": "fleißig",
     "base": [
-      "hard-working"
+      "hard-working",
+      "diligent"
     ],
     "tier": 3,
     "topics": [
@@ -9790,6 +9804,7 @@
     "target": "gemeinsam",
     "base": [
       "shared",
+      "together",
       "joint",
       "common"
     ],
@@ -10090,7 +10105,8 @@
     "kind": "word",
     "target": "unglaublich",
     "base": [
-      "unbelievable"
+      "unbelievable",
+      "incredible"
     ],
     "tier": 3
   },
@@ -10290,10 +10306,7 @@
     "base": [
       "poison"
     ],
-    "tier": 3,
-    "topics": [
-      "body"
-    ]
+    "tier": 3
   },
   {
     "id": "die-gelegenheit.opportunity",
@@ -10940,19 +10953,19 @@
     "target": "besorgen",
     "base": [
       "to obtain",
-      "to fetch"
+      "to get hold of"
     ],
     "tier": 3
   },
   {
-    "id": "betrachten.to-regard",
+    "id": "betrachten.to-contemplate",
     "kind": "word",
     "target": "betrachten",
     "base": [
-      "to regard",
-      "to consider",
       "to contemplate",
-      "to look at"
+      "to look at closely",
+      "to regard",
+      "to consider"
     ],
     "tier": 3
   },
@@ -11375,7 +11388,8 @@
     "kind": "word",
     "target": "tanken",
     "base": [
-      "to fill up (fuel)"
+      "to fill up (fuel)",
+      "to refuel"
     ],
     "tier": 3,
     "topics": [
@@ -11561,7 +11575,8 @@
     "kind": "word",
     "target": "wecken",
     "base": [
-      "to wake (someone)"
+      "to wake (someone)",
+      "to wake up (someone)"
     ],
     "tier": 3
   },

@@ -617,7 +617,7 @@
   },
   {
     "itemId": "verstehen.to-understand",
-    "note": "Not 'under-stand': verstehen means to understand; the stress is on -steh-."
+    "note": "Not separable: ich verstehe; the stress is on -steh-, and the perfect is verstanden."
   },
   {
     "itemId": "anfangen.to-begin",
@@ -701,7 +701,7 @@
   },
   {
     "itemId": "die-sprache.language",
-    "note": "Also speech or a language: Ich lerne die deutsche Sprache."
+    "note": "A language, and also speech: Ich lerne die deutsche Sprache."
   },
   {
     "itemId": "das-wasser.water",
@@ -773,7 +773,7 @@
   },
   {
     "itemId": "das-ausland.abroad",
-    "note": "Abroad: im Ausland means abroad, ins Ausland to go abroad."
+    "note": "Abroad: im Ausland is abroad (place); ins Ausland gehen is to go abroad."
   },
   {
     "itemId": "die-rechnung.bill",
@@ -925,7 +925,7 @@
   },
   {
     "itemId": "alle.all",
-    "note": "Every or all of them: Alle Kinder means all the children."
+    "note": "All, or everyone: Alle Kinder means all the children; Alle sind da, everyone is here."
   },
   {
     "itemId": "alles.everything",
@@ -1097,7 +1097,7 @@
   },
   {
     "itemId": "das-wohnzimmer.living-room",
-    "note": "A living room; the Schlafzimmer is the bedroom."
+    "note": "A living room; das Schlafzimmer is the bedroom."
   },
   {
     "itemId": "das-schlafzimmer.bedroom",
@@ -1157,7 +1157,7 @@
   },
   {
     "itemId": "die-kopfschmerzen.headache",
-    "note": "Plural only: Ich habe Kopfschmerzen means I have a headache."
+    "note": "Usually plural: Ich habe Kopfschmerzen means I have a headache."
   },
   {
     "itemId": "der-hals.neck",
@@ -1201,7 +1201,7 @@
   },
   {
     "itemId": "die-apotheke.pharmacy",
-    "note": "A pharmacy: you get medicine here, not a drugstore with cosmetics (die Drogerie)."
+    "note": "A pharmacy, for medicine; a shop for toiletries and cosmetics is die Drogerie."
   },
   {
     "itemId": "das-krankenhaus.hospital",
@@ -1217,7 +1217,7 @@
   },
   {
     "itemId": "die-gefahr.danger",
-    "note": "Danger: Vorsicht! is Careful! gefährlich is dangerous."
+    "note": "Danger; the adjective is gefährlich (dangerous). As a warning, shout Vorsicht!"
   },
   {
     "itemId": "gefährlich.dangerous",

@@ -1115,7 +1115,7 @@
     "options": [
       "ihren",
       "ihre",
-      "ihr"
+      "ihrem"
     ]
   },
   {
@@ -1524,7 +1524,7 @@
     "answer": "keine",
     "options": [
       "keine",
-      "nicht",
+      "keinen",
       "kein"
     ]
   },
@@ -1621,8 +1621,8 @@
     "answer": "keinen",
     "options": [
       "keinen",
-      "nicht",
-      "keine"
+      "keine",
+      "kein"
     ]
   },
   {
@@ -1780,7 +1780,7 @@
     "options": [
       "trinkt sie",
       "sie trinkt",
-      "trinkt"
+      "trinken"
     ],
     "orders": [
       "Sie trinkt dann Kaffee."
@@ -1829,7 +1829,7 @@
     "options": [
       "mache ich",
       "ich mache",
-      "mache"
+      "machen"
     ],
     "orders": [
       "Ich mache nach der Arbeit Sport."
@@ -1845,7 +1845,7 @@
     "options": [
       "trinkt er",
       "er trinkt",
-      "trinkt"
+      "trinken"
     ],
     "orders": [
       "Er trinkt zuerst Wasser."
@@ -1977,11 +1977,11 @@
     ]
   },
   {
-    "id": "gap.she-loves-the-dog",
+    "id": "gap.he-loves-the-dog",
     "kind": "gap",
     "tests": "grammar.accusative",
-    "sentence": "Sie liebt ___ Hund.",
-    "translation": "She loves the dog.",
+    "sentence": "Er liebt ___ Hund.",
+    "translation": "He loves the dog.",
     "answer": "den",
     "options": [
       "den",
@@ -2029,11 +2029,11 @@
     ]
   },
   {
-    "id": "gap.she-has-a-brother",
+    "id": "gap.he-has-a-brother",
     "kind": "gap",
     "tests": "grammar.accusative",
-    "sentence": "Sie hat ___ Bruder.",
-    "translation": "She has a brother.",
+    "sentence": "Er hat ___ Bruder.",
+    "translation": "He has a brother.",
     "answer": "einen",
     "options": [
       "einen",
@@ -2820,8 +2820,7 @@
       "müssen"
     ],
     "orders": [
-      "Morgen muss ich früh aufstehen.",
-      "Morgen früh muss ich aufstehen."
+      "Morgen muss ich früh aufstehen."
     ]
   },
   {
@@ -4556,8 +4555,8 @@
     "answer": "Zug",
     "options": [
       "Zug",
-      "Fisch",
-      "Stuhl"
+      "Tür",
+      "Milch"
     ]
   },
   {
@@ -5143,7 +5142,7 @@
     "options": [
       "Frage",
       "Antwort",
-      "Lampe"
+      "Nase"
     ]
   },
   {
@@ -5303,11 +5302,11 @@
     ]
   },
   {
-    "id": "gap.the-elephant-is-very-big",
+    "id": "gap.the-elephant-does-not-fit-through",
     "kind": "gap",
     "tests": "groß.big",
-    "sentence": "Der Elefant ist sehr ___.",
-    "translation": "The elephant is very big.",
+    "sentence": "Der Elefant passt nicht durch die Tür, er ist sehr ___.",
+    "translation": "The elephant does not fit through the door, it is very big.",
     "answer": "groß",
     "options": [
       "groß",
@@ -5403,7 +5402,7 @@
     "answer": "krank",
     "options": [
       "krank",
-      "schnell",
+      "billig",
       "rot"
     ]
   },
@@ -5703,7 +5702,7 @@
     "answer": "spielen",
     "options": [
       "spielen",
-      "bezahlen",
+      "brauchen",
       "regnen"
     ]
   },
@@ -6210,7 +6209,7 @@
     "answer": "Party",
     "options": [
       "Party",
-      "Milch",
+      "Nase",
       "Zeit"
     ]
   },

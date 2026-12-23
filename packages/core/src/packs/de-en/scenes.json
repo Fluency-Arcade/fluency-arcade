@@ -449,9 +449,6 @@
             "form": "Wann"
           },
           {
-            "id": "kommen.to-come"
-          },
-          {
             "id": "ankommen.to-arrive",
             "form": "an"
           }
@@ -483,9 +480,6 @@
         "target": "Wir kommen um drei Uhr an.",
         "base": "We arrive at three o'clock.",
         "items": [
-          {
-            "id": "kommen.to-come"
-          },
           {
             "id": "ankommen.to-arrive",
             "form": "an"
@@ -1716,8 +1710,7 @@
           },
           {
             "text": "von hier",
-            "base": "from here",
-            "grammar": "grammar.prep-dative"
+            "base": "from here"
           }
         ]
       },
