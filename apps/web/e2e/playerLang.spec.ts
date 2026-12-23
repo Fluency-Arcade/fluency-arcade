@@ -2,7 +2,12 @@ import { en } from "@fluency-arcade/core/i18n/en";
 import { es } from "@fluency-arcade/core/i18n/es";
 import { ko } from "@fluency-arcade/core/i18n/ko";
 import { coursesFor } from "@fluency-arcade/core/packs/index";
-import { expect, type Page, test as base } from "@playwright/test";
+import {
+  expect,
+  type Locator,
+  type Page,
+  test as base,
+} from "@playwright/test";
 
 import { PACK_COOKIE } from "../src/features/language/packCookie";
 import { expectHydrated } from "./fixtures/hydration";
@@ -70,6 +75,10 @@ const playerLangButton = (
     name: text.account.playerLang.buttonAria.replace("{language}", language),
   });
 
+/** I SPEAK's menu of player languages in its open dialog, labelled in the dialog's language (`text`). */
+const playerLangMenu = (dialog: Locator, text: typeof en | typeof ko = en) =>
+  dialog.getByRole("combobox", { name: text.account.playerLang.label });
+
 signedIn(
   "I SPEAK sits on the language step, not in the account menu: saving shows the new language's courses there, and the course's interface stays after a reload",
   async ({ page, context, baseURL }) => {
@@ -115,7 +124,8 @@ signedIn(
     }
 
     await button.click();
-    await dialog.getByRole("radio", { name: "한국어" }).click();
+    await expect(playerLangMenu(dialog)).toHaveValue("en");
+    await playerLangMenu(dialog).selectOption({ label: "한국어" });
     await dialog
       .getByRole("button", { name: en.account.playerLang.save })
       .click();
@@ -170,7 +180,7 @@ signedIn(
       name: en.account.playerLang.title,
     });
 
-    await dialog.getByRole("radio", { name: "한국어" }).click();
+    await playerLangMenu(dialog).selectOption({ label: "한국어" });
     await dialog
       .getByRole("button", { name: en.account.playerLang.save })
       .click();
@@ -199,7 +209,7 @@ signedIn(
         name: text.account.playerLang.title,
       });
 
-      await dialog.getByRole("radio", { name: language }).click();
+      await playerLangMenu(dialog, text).selectOption({ label: language });
       await dialog
         .getByRole("button", { name: text.account.playerLang.save })
         .click();
@@ -228,5 +238,81 @@ signedIn(
     await expect(page).toHaveURL("/language");
     await expect(playerLangButton(page, "Español", es)).toBeVisible();
     await expect(playerLangButton(page, "Español", es)).not.toBeFocused();
+  },
+);
+
+for (const width of [320, 390]) {
+  signedIn(
+    `at ${width}px, I SPEAK's dialog fits the screen: nothing in it scrolls sideways`,
+    async ({ page }) => {
+      await page.setViewportSize({ width, height: 700 });
+      await page.goto("/language");
+
+      const button = playerLangButton(page, "English");
+
+      await expectHydrated(button);
+      await button.click();
+
+      const dialog = page.getByRole("dialog", {
+        name: en.account.playerLang.title,
+      });
+
+      await expect(playerLangMenu(dialog)).toBeVisible();
+
+      const sideways = await dialog.evaluate((el) => {
+        const all = [el, ...el.querySelectorAll("*")];
+        const wide = all.filter((e) => e.scrollWidth > e.clientWidth);
+        const box = el.getBoundingClientRect();
+
+        return {
+          wide: wide.map((e) => e.outerHTML.slice(0, 80)),
+          page:
+            document.documentElement.scrollWidth >
+            document.documentElement.clientWidth,
+          outside: box.left < 0 || box.right > window.innerWidth,
+        };
+      });
+
+      expect(sideways).toEqual({ wide: [], page: false, outside: false });
+    },
+  );
+}
+
+signedIn(
+  "keyboard alone opens I SPEAK, chooses a language, saves and lands back on I SPEAK",
+  async ({ page, isMobile }) => {
+    signedIn.skip(isMobile, "A phone has no keyboard to tab with.");
+    await page.goto("/language");
+
+    const button = playerLangButton(page, "English");
+    const dialog = page.getByRole("dialog", {
+      name: en.account.playerLang.title,
+    });
+
+    await expectHydrated(button);
+    await button.focus();
+    await page.keyboard.press("Enter");
+    await expect(dialog).toBeVisible();
+
+    const menu = playerLangMenu(dialog);
+
+    // The dialog opens on its close button; the menu is next.
+    await expect(
+      dialog.getByRole("button", { name: t("title.close") }),
+    ).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(menu).toBeFocused();
+
+    // A closed native menu steps to the next language on ↓: English, Español.
+    await page.keyboard.press("ArrowDown");
+    await expect(menu).toHaveValue("es");
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Tab");
+    await expect(
+      dialog.getByRole("button", { name: en.account.playerLang.save }),
+    ).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(dialog).toBeHidden();
+    await expect(playerLangButton(page, "Español", es)).toBeFocused();
   },
 );
