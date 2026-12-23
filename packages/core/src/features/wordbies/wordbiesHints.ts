@@ -6,14 +6,15 @@
 import { WORDBIES } from "../../config/game.ts";
 import type { LangText } from "../../game/types.ts";
 import { graphemes } from "../../lib/graphemes.ts";
+import { withoutClarifier } from "../../lib/matching.ts";
 import type { Wordbie } from "./wordbies.ts";
 
 /** A letter (or digit) the tag can hide; spaces and punctuation always show. */
 const isLetter = (grapheme: string) => /[\p{L}\p{N}]/u.test(grapheme);
 
-/** How many letters a tag can hide in `answer`, counted by grapheme. */
+/** How many letters a tag can hide in `answer`, counted by grapheme, leaving out its bracket. */
 export const letterCount = (answer: string): number =>
-  graphemes(answer).filter(isLetter).length;
+  graphemes(withoutClarifier(answer)).filter(isLetter).length;
 
 /**
  * How many of a Wordbie's answer letters (`round.reveal`, counted by
@@ -50,11 +51,14 @@ export function nextHintAt(wordbie: Wordbie, at: number): number {
   return wordbie.spawnAt + from + shown * step;
 }
 
-/** `answer` with each letter after the first `shown` drawn as `_`. */
+/**
+ * `answer` without its bracket, which isn't typed (#1216), with each letter
+ * after the first `shown` drawn as `_`: "to lose (a game)" at 3 is "to l___".
+ */
 export function maskedAnswer(answer: string, shown: number): string {
   let letters = 0;
 
-  return graphemes(answer)
+  return graphemes(withoutClarifier(answer))
     .map((g) => (isLetter(g) && ++letters > shown ? "_" : g))
     .join("");
 }

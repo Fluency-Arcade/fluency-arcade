@@ -13,8 +13,10 @@
 import { z } from "zod";
 
 import { FLAG_GRID, isOnFlagGrid } from "./flag.ts";
+import { GRAMMAR_GROUPS } from "./grammarGroups.ts";
 import { TOPICS } from "./topics.ts";
 import { GAP_MARKER } from "./types.ts";
+import { WORD_TYPES } from "./wordTypes.ts";
 
 const text = z.string().trim().min(1);
 
@@ -69,6 +71,8 @@ export const wordItemSchema = z.strictObject({
   everyday: z.literal(true).optional(),
   /** The one or two topics the word clearly fits (#593, ADR 0035); a word that fits none has no topics and plays only under ALL. */
   topics,
+  /** The word's class in the target language (#1204, ADR 0038); optional until every pack is tagged (#604). */
+  wordType: z.enum(WORD_TYPES).optional(),
 });
 
 /**
@@ -97,6 +101,8 @@ export const grammarItemSchema = z.strictObject({
   base: text,
   /** How hard the grammar point is, 1 (easiest) to 3, set by hand in course order (ADR 0009). */
   tier,
+  /** The shared grammar group it belongs to (#1204, ADR 0038). */
+  group: z.enum(GRAMMAR_GROUPS),
 });
 
 /** A gap prompt's fields but its base-language translation, which a shared course leaves to its layers (#402). */

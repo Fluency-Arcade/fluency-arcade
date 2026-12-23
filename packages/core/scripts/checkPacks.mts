@@ -28,6 +28,10 @@
  * - a word's `topics` are one or two real topic ids, none twice (the schema),
  *   and each pack's askable word count per topic is printed (#593); the
  *   same for a gap sentence's `topics`, with its count per topic (#1004);
+ * - a word's optional `wordType` and a grammar point's `group` are real ids
+ *   (the schema), and each pack's askable word count per word type, with
+ *   how many have none, and its grammar point count per group are printed
+ *   (#1204);
  * - a shared course (`en/`, #402) matches its schemas, and each of its
  *   translation layers (`en-<base>/`) matches its own and passes
  *   `layerProblems` (`src/packs/course.ts`): no entry, scene, line or
@@ -59,6 +63,7 @@ import {
   joinShell,
   layerProblems,
 } from "../src/packs/course.ts";
+import { GRAMMAR_GROUPS } from "../src/packs/grammarGroups.ts";
 import {
   askableWords,
   getPackShell,
@@ -83,6 +88,7 @@ import {
 } from "../src/packs/schema.ts";
 import { type Topic, TOPICS } from "../src/packs/topics.ts";
 import type { Course, CourseScene, WordItem } from "../src/packs/types.ts";
+import { WORD_TYPES } from "../src/packs/wordTypes.ts";
 import { PACKS_DIR, readJson } from "./packJson.mts";
 
 const FILES = [
@@ -488,8 +494,11 @@ for (const name of dirs.filter((d) => d.includes("-"))) {
 
     // Askable words and gap sentences per topic (#593, #1004): a topic is
     // offered for each text from TOPIC_MIN_WORDS.
-    const perTopic = (count: (topic: Topic) => number) =>
-      TOPICS.map((topic) => `${topic} ${String(count(topic))}`).join(", ");
+    const perId = <Id extends string>(
+      ids: readonly Id[],
+      count: (id: Id) => number,
+    ) => ids.map((id) => `${id} ${String(count(id))}`).join(", ");
+    const perTopic = (count: (topic: Topic) => number) => perId(TOPICS, count);
 
     console.log(
       words.some((w) => w.topics)
@@ -500,6 +509,19 @@ for (const name of dirs.filter((d) => d.includes("-"))) {
       pack.gaps.some((g) => g.topics)
         ? `  sentence topics: ${perTopic((t) => topicGaps(pack, t).length)}`
         : "  sentence topics: none tagged yet",
+    );
+
+    // Word types and grammar groups (#1204): words stay untagged until
+    // their pack's content PR, grammar points never are.
+    const points = pack.grammar.filter((g) => !g.retired);
+
+    console.log(
+      `  word types: ${perId(WORD_TYPES, (type) => words.filter((w) => w.wordType === type).length)}, none ${String(words.filter((w) => !w.wordType).length)}`,
+    );
+    console.log(
+      points.length > 0
+        ? `  grammar groups: ${perId(GRAMMAR_GROUPS, (group) => points.filter((g) => g.group === group).length)}`
+        : "  grammar groups: no grammar points",
     );
   }
 }

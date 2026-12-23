@@ -165,6 +165,46 @@ test("LEARN HANGUL by keyboard alone: Enter on PRACTISE, keys 1 to 4, through HA
   ).toBeVisible();
 });
 
+test("a number key pressed the moment the next round shows picks in it", async ({
+  page,
+}) => {
+  await page.goto("/read");
+  const practise = page.getByRole("button", {
+    name: en.script.practise,
+    exact: true,
+  });
+
+  await expectHydrated(practise);
+  await practise.click();
+  await expect(round(page, 1)).toBeVisible();
+
+  // Presses 1 from inside the page as soon as round 2 is in the DOM, before
+  // React's passive effects run: a real key can land there too (#1199).
+  await page.evaluate(
+    (label) => {
+      const observer = new MutationObserver(() => {
+        if (document.querySelector(`[role="img"][aria-label="${label}"]`)) {
+          observer.disconnect();
+          window.dispatchEvent(new KeyboardEvent("keydown", { key: "1" }));
+        }
+      });
+
+      observer.observe(document.body, {
+        subtree: true,
+        childList: true,
+        attributes: true,
+        attributeFilter: ["aria-label"],
+      });
+    },
+    t("script.progress", { n: 2, of: SCRIPT_LESSON.drillRounds }),
+  );
+  await answer(page, 1, true);
+
+  await expect(round(page, 2)).toBeVisible();
+  await page.clock.fastForward(SCRIPT_LESSON.wrongBeatMs);
+  await expect(round(page, 3)).toBeVisible();
+});
+
 test.describe("on the Japanese pack", () => {
   test.use({ guestPack: "ja-en", voiceLang: "ja-JP" });
 

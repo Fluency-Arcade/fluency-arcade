@@ -190,6 +190,14 @@ _Avoid_: Sentence, expression, chunk
 A word item marked `everyday: true`: one a traveller or newcomer needs in the first weeks (receipt, exit, water). The daily challenge picks its 2 words from them.
 _Avoid_: Common word, core word
 
+**Word type**:
+What kind of word a word item is in the target language, in the meaning its `base` names, from one list every pack shares (`packages/core/src/packs/wordTypes.ts`): `noun`, `verb`, `adjective` or `other` (adverbs, pronouns, numbers, question words, prepositions, conjunctions and interjections). A Korean descriptive verb (젊다 "young") is an adjective, and a noun stays a noun where 하다 can follow it. Set by hand as pack data, the word's `wordType` (#1204, ADR 0038); every Korean word has one, the other packs' words get theirs in their own content PRs. Players don't see it yet: the Progress page's SKILL breakdown will (#604).
+_Avoid_: Part of speech, word class
+
+**Grammar group**:
+Which kind of grammar a grammar point is, from one list every pack shares, in this order (`packages/core/src/packs/grammarGroups.ts`): `particles`, `verb-forms`, `noun-forms`, `pronouns`, `prepositions`, `counters` and `patterns`. Every grammar point has one, its `group` (#1204, ADR 0038); a pack simply has no points in a group it doesn't need. Players don't see it yet (#604).
+_Avoid_: Grammar category, grammar type
+
 **Reading**:
 How a word written in characters learners may not read yet is pronounced: the kana under a Japanese word's kanji (食べる, たべる), the pinyin under a Chinese word (猫, māo). Shown in small text under the word wherever it appears. A reading in the script learners type (kana) is accepted as an answer like the written form; pinyin isn't, since Chinese is typed as characters. Words already written in that script have none.
 _Avoid_: Furigana, romanisation, pronunciation

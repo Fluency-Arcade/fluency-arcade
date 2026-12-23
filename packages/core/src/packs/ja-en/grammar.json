@@ -4,118 +4,135 @@
     "kind": "grammar",
     "target": "は/が",
     "base": "topic vs subject",
-    "tier": 1
+    "tier": 1,
+    "group": "particles"
   },
   {
     "id": "grammar.wo",
     "kind": "grammar",
     "target": "を",
     "base": "object particle",
-    "tier": 1
+    "tier": 1,
+    "group": "particles"
   },
   {
     "id": "grammar.ni",
     "kind": "grammar",
     "target": "に",
     "base": "at (a time), to (a place)",
-    "tier": 1
+    "tier": 1,
+    "group": "particles"
   },
   {
     "id": "grammar.de",
     "kind": "grammar",
     "target": "で",
     "base": "at (where it happens)",
-    "tier": 1
+    "tier": 1,
+    "group": "particles"
   },
   {
     "id": "grammar.no",
     "kind": "grammar",
     "target": "の",
     "base": "possession ('s)",
-    "tier": 1
+    "tier": 1,
+    "group": "particles"
   },
   {
     "id": "grammar.mo",
     "kind": "grammar",
     "target": "も",
     "base": "also, too",
-    "tier": 1
+    "tier": 1,
+    "group": "particles"
   },
   {
     "id": "grammar.desu",
     "kind": "grammar",
     "target": "です/じゃないです",
     "base": "is, isn't (polite)",
-    "tier": 1
+    "tier": 1,
+    "group": "verb-forms"
   },
   {
     "id": "grammar.masu",
     "kind": "grammar",
     "target": "～ます/～ません",
     "base": "does, doesn't (polite)",
-    "tier": 1
+    "tier": 1,
+    "group": "verb-forms"
   },
   {
     "id": "grammar.he-to",
     "kind": "grammar",
     "target": "へ/と",
     "base": "to (a place); with, and",
-    "tier": 2
+    "tier": 2,
+    "group": "particles"
   },
   {
     "id": "grammar.mashita",
     "kind": "grammar",
     "target": "～ました/～ませんでした",
     "base": "did, didn't (polite)",
-    "tier": 2
+    "tier": 2,
+    "group": "verb-forms"
   },
   {
     "id": "grammar.adjectives",
     "kind": "grammar",
     "target": "～い/～な",
     "base": "い and な adjective forms",
-    "tier": 2
+    "tier": 2,
+    "group": "noun-forms"
   },
   {
     "id": "grammar.counters",
     "kind": "grammar",
     "target": "つ/人/本/枚/匹",
     "base": "counters",
-    "tier": 2
+    "tier": 2,
+    "group": "counters"
   },
   {
     "id": "grammar.tai",
     "kind": "grammar",
     "target": "～たい",
     "base": "want to",
-    "tier": 2
+    "tier": 2,
+    "group": "verb-forms"
   },
   {
     "id": "grammar.te-form",
     "kind": "grammar",
     "target": "～ています/～てください",
     "base": "is doing; please do",
-    "tier": 3
+    "tier": 3,
+    "group": "verb-forms"
   },
   {
     "id": "grammar.plain-past",
     "kind": "grammar",
     "target": "～た",
     "base": "did (plain past)",
-    "tier": 3
+    "tier": 3,
+    "group": "verb-forms"
   },
   {
     "id": "grammar.kara-kedo",
     "kind": "grammar",
     "target": "から/けど",
     "base": "so, because; but",
-    "tier": 3
+    "tier": 3,
+    "group": "patterns"
   },
   {
     "id": "grammar.nai",
     "kind": "grammar",
     "target": "～ない",
     "base": "doesn't (plain negative)",
-    "tier": 3
+    "tier": 3,
+    "group": "verb-forms"
   }
 ]

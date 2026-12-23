@@ -170,6 +170,8 @@ async function writtenPrompt(
   }, picks);
   await page.getByRole("button", { name: en.start }).click();
   await expect(page.getByRole("textbox")).toBeEditable();
+  // The prompt may be said just after the box opens.
+  await expect.poll(() => lastSaid(page)).not.toBe("");
 
   // A sum is said in the pack's words but shown with + and − (#964).
   const shown = (await lastSaid(page))

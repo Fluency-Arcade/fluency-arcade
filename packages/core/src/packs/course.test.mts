@@ -16,7 +16,15 @@ const course: Pick<Course, "words" | "phrases" | "grammar" | "gaps"> = {
     { id: "old", kind: "word", target: "old", tier: 2, retired: true },
   ],
   phrases: [{ id: "hi", kind: "phrase", target: "Hi!", tier: 1 }],
-  grammar: [{ id: "grammar.past", kind: "grammar", target: "-ed", tier: 2 }],
+  grammar: [
+    {
+      id: "grammar.past",
+      kind: "grammar",
+      target: "-ed",
+      tier: 2,
+      group: "verb-forms",
+    },
+  ],
   gaps: [
     {
       id: "gap.water",
@@ -58,6 +66,7 @@ describe("joinContent", () => {
           target: "-ed",
           base: "과거형",
           tier: 2,
+          group: "verb-forms",
         },
       ],
       gaps: [

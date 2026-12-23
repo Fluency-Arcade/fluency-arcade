@@ -4,111 +4,127 @@
     "kind": "grammar",
     "target": "le/la/les/l'",
     "base": "the (definite article)",
-    "tier": 1
+    "tier": 1,
+    "group": "noun-forms"
   },
   {
     "id": "grammar.indefinite-article",
     "kind": "grammar",
     "target": "un/une/des",
     "base": "a, an, some (indefinite article)",
-    "tier": 1
+    "tier": 1,
+    "group": "noun-forms"
   },
   {
     "id": "grammar.etre",
     "kind": "grammar",
     "target": "suis/es/est/sommes/êtes/sont",
     "base": "to be: être",
-    "tier": 1
+    "tier": 1,
+    "group": "verb-forms"
   },
   {
     "id": "grammar.avoir",
     "kind": "grammar",
     "target": "ai/as/a/avons/avez/ont",
     "base": "to have: avoir",
-    "tier": 1
+    "tier": 1,
+    "group": "verb-forms"
   },
   {
     "id": "grammar.present-er",
     "kind": "grammar",
     "target": "-e/-es/-e/-ons/-ez/-ent",
     "base": "present tense, -er verbs",
-    "tier": 1
+    "tier": 1,
+    "group": "verb-forms"
   },
   {
     "id": "grammar.negation",
     "kind": "grammar",
     "target": "ne … pas",
     "base": "not (negation)",
-    "tier": 2
+    "tier": 2,
+    "group": "verb-forms"
   },
   {
     "id": "grammar.adjective-agreement",
     "kind": "grammar",
     "target": "petit/petite/petits/petites",
     "base": "adjective agreement (gender and number)",
-    "tier": 2
+    "tier": 2,
+    "group": "noun-forms"
   },
   {
     "id": "grammar.contraction",
     "kind": "grammar",
     "target": "au/aux/du/des",
     "base": "to the, of the (à or de + le/les)",
-    "tier": 2
+    "tier": 2,
+    "group": "prepositions"
   },
   {
     "id": "grammar.partitive",
     "kind": "grammar",
     "target": "du/de la/de l'",
     "base": "some (partitive article)",
-    "tier": 3
+    "tier": 3,
+    "group": "noun-forms"
   },
   {
     "id": "grammar.preposition",
     "kind": "grammar",
     "target": "à/de/en/dans/sur/sous/avec/pour/chez/sans",
     "base": "common prepositions",
-    "tier": 3
+    "tier": 3,
+    "group": "prepositions"
   },
   {
     "id": "grammar.possessive",
     "kind": "grammar",
     "target": "mon/ma/mes/ton/ta/tes/son/sa/ses",
     "base": "my, your, his/her (possessive)",
-    "tier": 2
+    "tier": 2,
+    "group": "pronouns"
   },
   {
     "id": "grammar.demonstrative",
     "kind": "grammar",
     "target": "ce/cet/cette/ces",
     "base": "this, that, these (demonstrative)",
-    "tier": 2
+    "tier": 2,
+    "group": "pronouns"
   },
   {
     "id": "grammar.present-ir-re",
     "kind": "grammar",
     "target": "-is/-it/-issons/-s/-d/-ons/-ent",
     "base": "present tense, -ir and -re verbs",
-    "tier": 2
+    "tier": 2,
+    "group": "verb-forms"
   },
   {
     "id": "grammar.going-to",
     "kind": "grammar",
     "target": "aller + infinitive",
     "base": "going to (near future)",
-    "tier": 3
+    "tier": 3,
+    "group": "verb-forms"
   },
   {
     "id": "grammar.reflexive",
     "kind": "grammar",
     "target": "me/te/se/nous/vous",
     "base": "reflexive verbs",
-    "tier": 3
+    "tier": 3,
+    "group": "verb-forms"
   },
   {
     "id": "grammar.passe-compose",
     "kind": "grammar",
     "target": "ai/est + past participle",
     "base": "past tense: passé composé",
-    "tier": 3
+    "tier": 3,
+    "group": "verb-forms"
   }
 ]

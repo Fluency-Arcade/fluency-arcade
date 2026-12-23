@@ -16,6 +16,7 @@ import {
   knockoutPoints,
   letterCount,
   maskedAnswer,
+  nextHintAt,
 } from "./wordbiesHints.ts";
 
 /** A Wordbie carrying `answer`, setting off at 0 ms on a 10 s walk. */
@@ -80,6 +81,29 @@ describe("hintLetters", () => {
     // "a b!": two letters.
     assert.equal(hintLetters(wordbie("a b!"), 9_999), 1);
   });
+
+  it("times the letters over the answer without its bracket", () => {
+    // "to lose (a game)" fills in as "to lose": six letters, five show, one
+    // every 1 s from half the walk.
+    const w = wordbie("to lose (a game)");
+
+    assert.deepEqual(
+      [4_999, 5_000, 5_999, 6_000, 9_000, 9_999, 20_000].map((at) =>
+        hintLetters(w, at),
+      ),
+      [0, 1, 1, 2, 5, 5, 5],
+    );
+  });
+});
+
+describe("nextHintAt", () => {
+  it("steps over the answer without its bracket", () => {
+    const w = wordbie("to lose (a game)");
+
+    assert.equal(nextHintAt(w, 0), 5_000);
+    assert.equal(nextHintAt(w, 5_000), 6_000);
+    assert.equal(nextHintAt(w, 9_000), Infinity);
+  });
 });
 
 describe("letterCount", () => {
@@ -87,6 +111,10 @@ describe("letterCount", () => {
     assert.equal(letterCount("ice cream!"), 8);
     assert.equal(letterCount("물"), 1);
     assert.equal(letterCount("e\u0301te\u0301"), 3);
+  });
+
+  it("leaves out a meaning's bracket", () => {
+    assert.equal(letterCount("to lose (a game)"), 6);
   });
 });
 
@@ -104,6 +132,11 @@ describe("maskedAnswer", () => {
     assert.equal(maskedAnswer("사과나무", 1), "사___");
     assert.equal(maskedAnswer("café", 3), "caf_");
   });
+
+  it("leaves out a meaning's bracket", () => {
+    assert.equal(maskedAnswer("to lose (a game)", 3), "to l___");
+    assert.equal(maskedAnswer("to lose (a game)", 0), "__ ____");
+  });
 });
 
 describe("knockoutPoints", () => {
@@ -119,6 +152,10 @@ describe("knockoutPoints", () => {
 describe("heldTag", () => {
   it("shows a knocked-out or arrived Wordbie's answer", () => {
     assert.equal(heldTag(wordbie("night")).text, "night");
+  });
+
+  it("keeps a meaning's bracket in the full answer", () => {
+    assert.equal(heldTag(wordbie("to lose (a game)")).text, "to lose (a game)");
   });
 
   it("shows only its prompt when its tag doesn't show the answer (PICK, #977)", () => {

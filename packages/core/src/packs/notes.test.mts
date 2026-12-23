@@ -13,7 +13,14 @@ import type { Item } from "./types.ts";
 const ITEMS: Item[] = [
   { id: "눈.snow", kind: "word", target: "눈", base: ["snow"], tier: 1 },
   { id: "눈.eye", kind: "word", target: "눈", base: ["eye"], tier: 1 },
-  { id: "을/를", kind: "grammar", target: "을/를", base: "object", tier: 1 },
+  {
+    id: "을/를",
+    kind: "grammar",
+    target: "을/를",
+    base: "object",
+    tier: 1,
+    group: "particles",
+  },
   {
     id: "계산서-주세요",
     kind: "phrase",
