@@ -1,0 +1,162 @@
+[
+  {
+    "id": "grammar.definite-article",
+    "kind": "grammar",
+    "target": "der/die/das",
+    "base": "the (definite article)",
+    "tier": 1,
+    "group": "noun-forms"
+  },
+  {
+    "id": "grammar.indefinite-article",
+    "kind": "grammar",
+    "target": "ein/eine",
+    "base": "a, an (indefinite article)",
+    "tier": 1,
+    "group": "noun-forms"
+  },
+  {
+    "id": "grammar.sein",
+    "kind": "grammar",
+    "target": "ist/sind",
+    "base": "to be: sein",
+    "tier": 1,
+    "group": "verb-forms"
+  },
+  {
+    "id": "grammar.haben",
+    "kind": "grammar",
+    "target": "habe/hast/hat",
+    "base": "to have: haben",
+    "tier": 1,
+    "group": "verb-forms"
+  },
+  {
+    "id": "grammar.present",
+    "kind": "grammar",
+    "target": "-e/-st/-t/-en",
+    "base": "present tense: the verb endings",
+    "tier": 1,
+    "group": "verb-forms"
+  },
+  {
+    "id": "grammar.possessive",
+    "kind": "grammar",
+    "target": "mein/dein/sein/ihr/unser",
+    "base": "my, your, his, her, our",
+    "tier": 1,
+    "group": "pronouns"
+  },
+  {
+    "id": "grammar.du-sie",
+    "kind": "grammar",
+    "target": "du/ihr/Sie",
+    "base": "you: informal du, plural ihr and formal Sie",
+    "tier": 1,
+    "group": "pronouns"
+  },
+  {
+    "id": "grammar.negation",
+    "kind": "grammar",
+    "target": "nicht/kein",
+    "base": "not and no: nicht or kein",
+    "tier": 2,
+    "group": "verb-forms"
+  },
+  {
+    "id": "grammar.word-order",
+    "kind": "grammar",
+    "target": "Heute gehe ich",
+    "base": "verb in second place (main clause word order)",
+    "tier": 2,
+    "group": "patterns"
+  },
+  {
+    "id": "grammar.accusative",
+    "kind": "grammar",
+    "target": "den/einen",
+    "base": "accusative case (the direct object)",
+    "tier": 2,
+    "group": "noun-forms"
+  },
+  {
+    "id": "grammar.dative",
+    "kind": "grammar",
+    "target": "dem/der/den",
+    "base": "dative case (the indirect object)",
+    "tier": 2,
+    "group": "noun-forms"
+  },
+  {
+    "id": "grammar.plural",
+    "kind": "grammar",
+    "target": "die Kinder",
+    "base": "plural nouns",
+    "tier": 2,
+    "group": "noun-forms"
+  },
+  {
+    "id": "grammar.modal",
+    "kind": "grammar",
+    "target": "können/müssen/wollen",
+    "base": "modal verbs (can, must, want to)",
+    "tier": 2,
+    "group": "verb-forms"
+  },
+  {
+    "id": "grammar.separable",
+    "kind": "grammar",
+    "target": "ich stehe auf",
+    "base": "separable verbs (stehe … auf)",
+    "tier": 2,
+    "group": "verb-forms"
+  },
+  {
+    "id": "grammar.prep-accusative",
+    "kind": "grammar",
+    "target": "für/ohne/durch/gegen/um",
+    "base": "prepositions with the accusative",
+    "tier": 2,
+    "group": "prepositions"
+  },
+  {
+    "id": "grammar.prep-dative",
+    "kind": "grammar",
+    "target": "mit/von/zu/bei/nach/aus/seit",
+    "base": "prepositions with the dative",
+    "tier": 2,
+    "group": "prepositions"
+  },
+  {
+    "id": "grammar.perfect-haben",
+    "kind": "grammar",
+    "target": "ich habe gemacht",
+    "base": "perfect tense with haben (past)",
+    "tier": 3,
+    "group": "verb-forms"
+  },
+  {
+    "id": "grammar.perfect-sein",
+    "kind": "grammar",
+    "target": "ich bin gegangen",
+    "base": "perfect tense with sein (past)",
+    "tier": 3,
+    "group": "verb-forms"
+  },
+  {
+    "id": "grammar.two-way",
+    "kind": "grammar",
+    "target": "in/auf/an + case",
+    "base": "two-way prepositions (accusative or dative)",
+    "tier": 3,
+    "group": "prepositions"
+  },
+  {
+    "id": "grammar.adjective-endings",
+    "kind": "grammar",
+    "target": "ein großer Hund",
+    "base": "adjective endings",
+    "tier": 3,
+    "group": "noun-forms"
+  }
+]

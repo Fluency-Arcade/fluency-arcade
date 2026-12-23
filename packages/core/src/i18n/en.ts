@@ -1580,7 +1580,7 @@ export const en = {
   seo: {
     homeTitle: "{game} · Arcade vocabulary games in {languages}",
     homeDescription:
-      "{game} is free pixel-art vocabulary practice in {languages}. Climb stages; a miss breaks a heart.",
+      "{game} is free pixel-art vocabulary practice in {languages}. A miss breaks a heart.",
     arcadeDescription:
       "{wordbies}, {typingRace}, {listening} and {numbers}: four arcade games for your vocabulary, at {difficulties} difficulty levels.",
     privacyDescription:
