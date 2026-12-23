@@ -1,5 +1,5 @@
 /**
- * Numbers' close wrong answers for PICK (#963): the variants of a prompt's
+ * Numbers' close wrong answers to pick from at EASY (#963, #1248): the variants of a prompt's
  * right answer that a player who half heard it would take, of the same kind
  * and valid at the stage. Which of them a round shows, and that none is an
  * answer it accepts, is `numberChoices`'s. Relative imports keep it loadable

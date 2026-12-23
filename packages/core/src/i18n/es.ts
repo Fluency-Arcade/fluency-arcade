@@ -300,6 +300,9 @@ export const es = {
     result: "PUNTOS {score} · ATENDIDOS {served}",
     noTicket: "SIN BILLETE · {n}",
     served: "ATENDIDOS · {n}",
+    pickStep: "Elige la respuesta entre las cuatro del billete",
+    hardAskStep:
+      "Un viajero dice una hora, una fecha, una suma, un precio o una cantidad, sin mostrar las palabras",
     appDone: "LISTO",
     appRule:
       "Las horas admiten los dos relojes: las 3:45 de la tarde son 03:45 o 15:45. Las fechas admiten los dos órdenes: el 4 de diciembre es 04/12 o 12/04. Una suma, un precio o una cantidad es un número entero. Pulsa REPETIR para volver a oírlo y MÁS LENTO para oírlo más despacio.",
@@ -587,7 +590,7 @@ export const es = {
     numbers: {
       steps: [
         "Un viajero pide una hora, una fecha, una suma, un precio o una cantidad",
-        "Escribe sus cifras en el billete, o elígelo entre cuatro",
+        "Escribe sus cifras en el billete",
         "Si aciertas, se imprime el billete. Si fallas o tardas, se rompe un corazón",
       ],
       rule: "Las horas admiten los dos relojes: las 3:45 de la tarde son 03:45 o 15:45. Las fechas admiten los dos órdenes: el 4 de diciembre es 04/12 o 12/04. Una suma, un precio o una cantidad es un número entero. Pulsa REPETIR para oírlo otra vez y MÁS LENTO para oírlo más despacio: Espacio lo repite mientras el billete está vacío, y S siempre lo dice más despacio.",

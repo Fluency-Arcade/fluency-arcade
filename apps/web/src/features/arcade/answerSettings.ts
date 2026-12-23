@@ -25,8 +25,8 @@ import { storedSetting } from "@/lib/storedSetting";
 
 import { useTopic } from "./topicSetting";
 
-/** The arcade games with an ANSWER BY chip (#839); Avalanche run is typed only. */
-export type AnswerGame = Exclude<ArcadeGame, "typing-race">;
+/** The arcade games with an ANSWER BY chip (#839); Avalanche run is typed only, and Ticket office is answered by its difficulty (#1248). */
+export type AnswerGame = Exclude<ArcadeGame, "typing-race" | "numbers">;
 
 const answerBySetting = (game: AnswerGame) =>
   storedSetting<AnswerBy>(
@@ -39,7 +39,6 @@ const answerBySetting = (game: AnswerGame) =>
 const ANSWER_BY_SETTINGS = {
   wordbies: answerBySetting("wordbies"),
   listening: answerBySetting("listening"),
-  numbers: answerBySetting("numbers"),
 } satisfies Record<AnswerGame, unknown>;
 
 /**
@@ -76,9 +75,9 @@ export function useAnswerIn(text: RaceText) {
 
 /**
  * What a duel deals by besides its difficulty and direction: Dance-off's
- * WORDS or SENTENCES and TOPIC (#593), and Dance-off's and Ticket office's
- * ANSWER BY and ANSWER IN (#839); none for any other minigame, which deals
- * words and is typed or answered its own way.
+ * WORDS or SENTENCES and TOPIC (#593), and its ANSWER BY and ANSWER IN
+ * (#839); none for any other minigame, which deals words and is typed or
+ * answered its own way (Ticket office by its difficulty, #1248).
  */
 export function useArcadeOptions(
   minigame: MinigameId,
@@ -86,16 +85,10 @@ export function useArcadeOptions(
 ): Pick<MinigameOptions, "text" | "answerBy" | "answerIn" | "topic"> {
   const text = useListeningText(minigame, pack);
   const dance = useAnswerBy("listening", text).value;
-  const ticket = useAnswerBy("numbers", "words").value;
   const answerIn = useAnswerIn(text).value;
   const { topic } = useTopic("listening", pack, text);
 
-  switch (minigame) {
-    case "listening":
-      return { text, answerBy: dance, answerIn, topic };
-    case "numbers":
-      return { text, answerBy: ticket };
-    default:
-      return { text };
-  }
+  return minigame === "listening"
+    ? { text, answerBy: dance, answerIn, topic }
+    : { text };
 }

@@ -7,7 +7,7 @@ import { expect, type Page } from "@playwright/test";
 import { chip, chipName, setChip } from "./fixtures/chips";
 import { openGame } from "./fixtures/duel";
 import { test } from "./fixtures/guest";
-import { numberDigits } from "./fixtures/heard";
+import { lastSaid, numberDigits } from "./fixtures/heard";
 import { expectHydrated } from "./fixtures/hydration";
 import { t } from "./fixtures/text";
 
@@ -58,13 +58,14 @@ test("Dance-off: words picked from four get a quicker beat than typed", async ({
   await expect(beat(page, fuseForStage("words-pick", 1))).toBeVisible();
 });
 
-/** Ticket office's first round at this difficulty, its digits as said. */
+/** Ticket office's first round at this difficulty, its digits as said: typed at HARD, picked at EASY (#1248), so it waits for the ticket's kind and the voice. */
 async function firstTicket(page: Page, difficulty: string) {
-  const boxes = page.getByRole("main").getByRole("textbox");
-
   await setChip(page, en.difficulty.label, difficulty);
   await page.getByRole("button", { name: en.start }).click();
-  await expect(boxes).toBeEditable();
+  await expect(
+    page.getByText(en.numbers.kinds.time, { exact: true }),
+  ).toBeVisible();
+  await expect.poll(() => lastSaid(page)).not.toBe("");
 
   return numberDigits(page);
 }

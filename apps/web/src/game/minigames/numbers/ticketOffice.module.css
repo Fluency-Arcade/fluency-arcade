@@ -710,13 +710,26 @@ button.say:hover:not([aria-disabled="true"]) {
   padding: calc(10px * var(--t)) calc(20px * var(--t)) calc(14px * var(--t));
 }
 
-/* PICK (#839): the four answers in the boxes' place, in the ticket's size. */
+/* EASY (#1248): the four answers in the boxes' place, in the ticket's size. */
 .picks {
   min-width: calc(380px * var(--t));
 }
 
 .picks button {
   font-family: var(--font-ui);
+}
+
+/* The blank ready ticket's four (#1248): one row at every width, as tall as
+   the boxes, so stepping the difficulty never moves the scene. */
+.picks.readyPicks {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.picks.readyPicks button {
+  box-sizing: border-box;
+  height: calc(70px * var(--t));
+  min-height: 0;
+  padding-block: 0;
 }
 
 .ticketAsk {
