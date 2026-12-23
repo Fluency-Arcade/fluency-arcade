@@ -81,20 +81,24 @@ guest.describe("in English for Korean speakers", () => {
       // Back through the course change, to the Korean pages the router kept.
       await page.goBack();
       await expect(arcadeCard(page, en)).toBeVisible();
-      await page.goBack();
-      await expect(page).toHaveURL("/language");
-      await page.goBack();
-      await expect(page).toHaveURL("/");
-      await expect(arcadeCard(page, en)).toBeVisible();
-      await page.goBack();
-      await expect(page).toHaveURL("/arcade");
-      await expect(arcadeList(page, en)).toBeVisible();
-      await expectIn(page, "en");
-
       expect(
         await page.evaluate(() => "sameDocument" in window),
         "no page load",
       ).toBe(true);
+      // Further Backs may load the page once (ADR 0037), but each lands right.
+      await page.goBack();
+      await expect(page).toHaveURL("/language");
+      await expect(
+        page.getByRole("heading", { name: en.nav.languageHeading }),
+      ).toBeVisible();
+      await page.goBack();
+      await expect(page).toHaveURL("/");
+      await expect(arcadeCard(page, en)).toBeVisible();
+      await expectIn(page, "en");
+      await page.goBack();
+      await expect(page).toHaveURL("/arcade");
+      await expect(arcadeList(page, en)).toBeVisible();
+      await expectIn(page, "en");
     },
   );
 
