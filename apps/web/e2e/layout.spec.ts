@@ -1213,10 +1213,34 @@ const optionSizes = (options: Locator) =>
     })),
   );
 
-// A wrong pick's struck words went back to full size, and the row grew (#1261).
-test("Gap Guard's options keep their text size and height when a wrong one is picked, and through a resize after it", async ({
-  page,
-}) => {
+/** Gap Guard's options in a round: START, BACK and the sound button aside. */
+const liveOptions = (page: Page) =>
+  page
+    .getByRole("main")
+    .getByRole("button")
+    .and(page.locator(":not([aria-label])"));
+
+/** The places among the options of a right one and a wrong one, in the live Gap Guard round. */
+async function gapPicks(page: Page) {
+  const answers = gapAnswers(
+    await page.getByRole("main").getByRole("paragraph").nth(1).innerText(),
+  );
+  const texts = await liveOptions(page).evaluateAll((buttons) =>
+    buttons.map((button) => button.children[1].textContent),
+  );
+  const isRight = (text: string) => answers.includes(text);
+
+  return {
+    right: texts.findIndex(isRight),
+    wrong: texts.findIndex((text) => !isRight(text)),
+  };
+}
+
+/** Starts Gap Guard at this size in the pack `gapAnswers` knows, up to its first live round. */
+async function startGapGuard(
+  page: Page,
+  size: { width: number; height: number },
+) {
   await page.context().addCookies([
     {
       name: PACK_COOKIE,
@@ -1225,45 +1249,64 @@ test("Gap Guard's options keep their text size and height when a wrong one is pi
       path: "/",
     },
   ]);
-  // Side by side, the narrowest the row gets.
-  await page.setViewportSize({ width: 600, height: 800 });
+  await page.setViewportSize(size);
   await page.clock.install();
   await page.goto("/arcade/gap-guard");
-  // Letters set wide, so whichever row is dealt has to shrink.
+  const start = page.getByRole("button", { name: en.start });
+
+  await expectHydrated(start);
+  await start.click();
+  await fastForwardTo(
+    page,
+    page.getByRole("main").locator("button:enabled:not([aria-label])").nth(2),
+  );
+  await expect(liveOptions(page)).toHaveCount(3);
+}
+
+/** Time stands still from here, so a judged round stays on screen. */
+const freeze = async (page: Page) =>
+  page.clock.pauseAt(await page.evaluate(() => Date.now() + 50));
+
+test("Gap Guard's options stay put on a 320x568 phone when a right one is picked and its points show", async ({
+  page,
+}) => {
+  await startGapGuard(page, { width: 320, height: 568 });
+  const options = liveOptions(page);
+  const { right: pick } = await gapPicks(page);
+  const tops = () =>
+    options.evaluateAll((buttons) =>
+      buttons.map((button) => button.getBoundingClientRect().top),
+    );
+  const before = await tops();
+
+  await freeze(page);
+  await options.nth(pick).click();
+  await expect(page.getByText(/^\+\d+$/)).toBeVisible();
+  expect(await tops()).toEqual(before);
+  await expect(options.last()).toBeInViewport({ ratio: 1 });
+});
+
+// A wrong pick's struck words went back to full size, and the row grew (#1261).
+test("Gap Guard's options keep their text size and height when a wrong one is picked, and are measured again on a resize", async ({
+  page,
+}) => {
+  // Side by side, the narrowest the row gets.
+  await startGapGuard(page, { width: 600, height: 800 });
+  const options = liveOptions(page);
+  const { wrong } = await gapPicks(page);
+  // Letters set wide, so whichever row was dealt has to shrink.
   const wide = await page.addStyleTag({
     content: "main button { letter-spacing: 2em }",
   });
 
-  const start = page.getByRole("button", { name: en.start });
-  const main = page.getByRole("main");
-
-  await expectHydrated(start);
-  await start.click();
-
-  const options = main
-    .getByRole("button")
-    .and(page.locator(":not([aria-label])"));
-
-  await fastForwardTo(
-    page,
-    main.locator("button:enabled:not([aria-label])").nth(2),
-  );
-  await expect(options).toHaveCount(3);
-
-  const translation = await main.getByRole("paragraph").nth(1).innerText();
-  const answers = gapAnswers(translation);
-  const texts = await options.evaluateAll((buttons) =>
-    buttons.map((button) => button.children[1].textContent),
-  );
-  const wrong = texts.findIndex((text) => !answers.includes(text));
+  await resize(page, { width: 601, height: 800 });
   const full = await options
     .first()
     .evaluate((button) => getComputedStyle(button).fontSize);
   const before = await optionSizes(options);
 
   expect(before[0].text).not.toBe(full);
-  // Time stands still from here, so the judged round stays on screen.
-  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 50));
+  await freeze(page);
   await options.nth(wrong).click();
   await expect(options.nth(wrong).locator("s")).toBeVisible();
   expect(await optionSizes(options)).toEqual(before);

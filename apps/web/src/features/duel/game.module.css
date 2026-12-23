@@ -1031,6 +1031,19 @@
     height: 44px;
     padding-block: 0;
   }
+
+  /* The prompt gives up the room when the score bar grows (its hearts wrap
+     under YOU beside a points tag), so the options never move. */
+  .board:has(.choiceRowThree) .promptArea {
+    min-height: 0;
+  }
+}
+
+/* A phone with the browser's bars showing. */
+@media (width < 600px) and (height <= 580px) {
+  .board:has(.choiceRowThree) .promptArea {
+    gap: 8px;
+  }
 }
 
 /* Four options (Multiple choice): a row, or two by two on a narrow screen. */
