@@ -10,13 +10,15 @@ import { PixelButton } from "@/components/ui/PixelButton";
 import { boardStyles } from "./boardStyles";
 import { DuePractice } from "./DuePractice";
 import { focusStyles } from "./focusStyles";
+import { TripsYouUp } from "./TripsYouUp";
 import { TroubleWords } from "./TroubleWords";
 import { WeakestTopic } from "./WeakestTopic";
 
 /**
  * FOCUS TODAY (round 56, option F, board Wb56FPhone), as the web's: one
  * wide PRACTISE N DUE over the DUE items, then the trouble words and the
- * weakest topic (#1056), left out when there is none. A new
+ * weakest topic (#1056) and the way that trips the player up (#1211),
+ * each left out when there is none. A new
  * account, with nothing answered: a line and PLAY.
  */
 export function FocusBoard({
@@ -45,6 +47,7 @@ export function FocusBoard({
           <DuePractice pack={pack} due={due} answerMs={today.answerMs} />
           <TroubleWords pack={pack} trouble={today.trouble} />
           {today.weakTopic && <WeakestTopic weak={today.weakTopic} />}
+          {today.weakWay && <TripsYouUp pack={pack} weak={today.weakWay} />}
         </>
       ) : (
         <>

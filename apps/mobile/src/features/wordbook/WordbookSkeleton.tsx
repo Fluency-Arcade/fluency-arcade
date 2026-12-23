@@ -87,7 +87,23 @@ export function WordbookSkeleton() {
   );
 }
 
-/** FOCUS TODAY while it loads: its headings, PRACTISE's block, the trouble words' rows of blocks and the weakest topic's, PLAY's included. */
+/** WEAKEST TOPIC's or TRIPS YOU UP's caption, blocks for its name and figure line, and PLAY's. */
+function NamePart({ caption }: { caption: string }) {
+  return (
+    <View style={focusStyles.part}>
+      <Text style={boardStyles.caption}>{caption}</Text>
+      <View style={focusStyles.weakRow}>
+        <View style={focusStyles.weakTopic}>
+          <View style={[styles.block, styles.weakName]} />
+          <View style={[styles.block, styles.weakSolid]} />
+        </View>
+        <View style={[styles.block, styles.play]} />
+      </View>
+    </View>
+  );
+}
+
+/** FOCUS TODAY while it loads: its headings, PRACTISE's block, the trouble words' rows of blocks, and the weakest topic's and TRIPS YOU UP's, PLAY's included. */
 function FocusSkeleton() {
   const t = useTranslations();
 
@@ -122,18 +138,8 @@ function FocusSkeleton() {
           ))}
         </View>
       </View>
-      <View style={focusStyles.part}>
-        <Text style={boardStyles.caption}>
-          {t("wordbook.focus.weakTopicTitle")}
-        </Text>
-        <View style={focusStyles.weakRow}>
-          <View style={focusStyles.weakTopic}>
-            <View style={[styles.block, styles.weakName]} />
-            <View style={[styles.block, styles.weakSolid]} />
-          </View>
-          <View style={[styles.block, styles.play]} />
-        </View>
-      </View>
+      <NamePart caption={t("wordbook.focus.weakTopicTitle")} />
+      <NamePart caption={t("wordbook.focus.tripsTitle")} />
     </View>
   );
 }

@@ -1,6 +1,6 @@
 import { StyleSheet } from "react-native";
 
-import { colors, pixelShadow } from "@/theme/theme";
+import { colors, fonts, pixelShadow } from "@/theme/theme";
 
 /** One trouble word's row height (`boards.module.css`, phone). */
 const TROUBLE_ROW = 48;
@@ -35,7 +35,7 @@ export const focusStyles = StyleSheet.create({
   // The fifth row sits on the box's own border.
   lastRow: { borderBottomWidth: 0 },
   troubleWord: { flex: 1, gap: 1, minWidth: 0 },
-  // WEAKEST TOPIC: the name and its SOLID words beside PLAY, as tall as a two-line name.
+  // WEAKEST TOPIC and TRIPS YOU UP: the name and its SOLID words beside PLAY, as tall as a two-line name.
   weakRow: {
     flexDirection: "row",
     alignItems: "center",
@@ -44,6 +44,21 @@ export const focusStyles = StyleSheet.create({
     minHeight: 60,
   },
   weakTopic: { flexShrink: 1, gap: 4, minWidth: 0 },
+  // Up to two lines, which the row keeps room for, so a long name fits on a 320dp phone.
+  weakName: {
+    fontFamily: fonts.pixelBold,
+    fontSize: 16,
+    lineHeight: 20,
+    letterSpacing: 1,
+    color: colors.ink,
+  },
+  weakSolid: {
+    fontFamily: fonts.pixel,
+    fontSize: 12,
+    lineHeight: 15,
+    letterSpacing: 1,
+    color: colors.muted,
+  },
   // The board's smaller gold action (PLAY): 44 high, ink shadow.
   action: {
     alignSelf: "flex-start",

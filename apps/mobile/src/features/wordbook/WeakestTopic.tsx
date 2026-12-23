@@ -5,7 +5,6 @@ import { useTranslations } from "use-intl";
 
 import { PixelButton } from "@/components/ui/PixelButton";
 import { useInFlight } from "@/lib/useInFlight";
-import { colors, fonts } from "@/theme/theme";
 
 import { boardStyles } from "./boardStyles";
 import { focusStyles } from "./focusStyles";
@@ -32,10 +31,10 @@ export function WeakestTopic({
       </Text>
       <View style={focusStyles.weakRow}>
         <View style={focusStyles.weakTopic}>
-          <Text numberOfLines={2} style={styles.name}>
+          <Text numberOfLines={2} style={focusStyles.weakName}>
             {name}
           </Text>
-          <Text style={styles.solid}>
+          <Text style={focusStyles.weakSolid}>
             {t("wordbook.focus.weakTopicSolid", { solid, total })}
           </Text>
         </View>
@@ -59,19 +58,4 @@ export function WeakestTopic({
 
 const styles = StyleSheet.create({
   play: { flexShrink: 0, alignSelf: "center" },
-  // Up to two lines, which the row keeps room for, so a long name fits on a 320dp phone.
-  name: {
-    fontFamily: fonts.pixelBold,
-    fontSize: 16,
-    lineHeight: 20,
-    letterSpacing: 1,
-    color: colors.ink,
-  },
-  solid: {
-    fontFamily: fonts.pixel,
-    fontSize: 12,
-    lineHeight: 15,
-    letterSpacing: 1,
-    color: colors.muted,
-  },
 });
