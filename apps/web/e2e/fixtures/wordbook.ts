@@ -28,6 +28,29 @@ export const wordRow = (page: Page, start: string | string[]) =>
     name: new RegExp(`^(?:${[start].flat().map(escapeRegExp).join("|")}) `),
   });
 
+/**
+ * Opens a word's row and waits until its drawer has finished opening, so a
+ * press inside it lands: the drawer grows in steps inside a clipped box, and
+ * Playwright scrolls a link in it into view inside that box, which the next
+ * step moves between mouse down and up, so the click missed the link (#1230).
+ */
+export async function openRow(page: Page, start: string) {
+  const row = wordRow(page, start);
+
+  await expectHydrated(row);
+  await row.click();
+
+  const details = page.locator(
+    `[id="${await row.getAttribute("aria-controls")}"]`,
+  );
+
+  await details.evaluate((el) =>
+    Promise.all(
+      (el.parentElement?.getAnimations() ?? []).map((a) => a.finished),
+    ),
+  );
+}
+
 /** A speed lanes chart in the opened row's BY GAME, by a pattern its name matches ("Word Strike to Spanish, typical speed …"). */
 export const laneChart = (page: Page, name: RegExp) =>
   wordbook(page).getByRole("img", { name });
