@@ -432,7 +432,6 @@ async function writtenPrompt(
 test("Ticket office's written prompt fits the phone's scene, long or short, and REPLAY never moves", async ({
   page,
 }) => {
-  test.slow(); // It plays six rounds to stage 3 first.
   // Korean's [0.8] deals a COUNT of 25 of the puppy, a long line
   // (강아지 스물다섯 마리), and [0.97] a COUNT of 30 of the book, a short
   // one (책 서른 권).
@@ -530,7 +529,6 @@ for (const written of WRITTEN) {
     test("fits the scene, longest or short, and REPLAY never moves", async ({
       page,
     }) => {
-      test.slow(); // It plays six rounds to stage 3 first.
       const phone = page.viewportSize();
 
       expect(phone).not.toBeNull();
