@@ -3,6 +3,7 @@ import { en, type InterfaceText } from "@fluency-arcade/core/i18n/en";
 import { ko } from "@fluency-arcade/core/i18n/ko";
 import { expect, type Page } from "@playwright/test";
 
+import { PACK_COOKIE } from "../src/features/language/packCookie";
 import { test as guest } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";
 import { PLAYER_NAME, test as signedIn } from "./fixtures/signedIn";
@@ -31,7 +32,7 @@ guest.describe("in English for Korean speakers", () => {
 
   guest(
     "a course in another language shows it on every page after it, by link and Back, with no page load",
-    async ({ page }) => {
+    async ({ page, context, baseURL, browserName }) => {
       await page.goto("/arcade");
       await expect(arcadeList(page, ko)).toBeVisible();
       await expectIn(page, "ko");
@@ -66,6 +67,16 @@ guest.describe("in English for Korean speakers", () => {
       await expectHydrated(korean);
       await korean.click();
       await expectHydrated(continueButton);
+
+      // WebKit drops a Secure cookie over http://localhost, where the tests run
+      // (players are on https), so it gets the new course's cookie before
+      // CONTINUE: after it, the hub's links are already fetched for the old one.
+      if (browserName === "webkit") {
+        await context.addCookies([
+          { name: PACK_COOKIE, value: "ko-en", url: baseURL },
+        ]);
+      }
+
       await continueButton.click();
 
       await expect(page).toHaveURL("/");
