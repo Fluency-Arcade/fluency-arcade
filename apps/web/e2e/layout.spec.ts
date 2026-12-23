@@ -150,6 +150,86 @@ test("a duel's answer box fits above the phone keyboard", async ({ page }) => {
 });
 
 /**
+ * Phones with the keyboard up (#1217): the visible part of the page at 390x844
+ * as `KEYBOARD_UP`, and at 375x667 and 320x568 under iOS's number pad and
+ * form bar, less a margin.
+ */
+const KEYBOARD_PHONES = [
+  { width: 390, height: 844, visible: KEYBOARD_UP.height },
+  { width: 375, height: 667, visible: 330 },
+  { width: 320, height: 568, visible: 270 },
+] as const;
+
+/** Math.random's pick that deals each kind of number of Korean's five, in equal shares. */
+const KIND_PICKS = [
+  ["time", 0.1],
+  ["date", 0.3],
+  ["sum", 0.5],
+  ["price", 0.7],
+  ["count", 0.9],
+] as const;
+
+/** Whether the whole of this is on the screen, inside the visible part's height. */
+async function expectInView(locator: Locator, visible: number) {
+  await expect
+    .poll(async () => {
+      const box = await locator.boundingBox();
+      const width = locator.page().viewportSize()?.width ?? 0;
+
+      return Boolean(
+        box &&
+        box.x >= 0 &&
+        box.y >= 0 &&
+        box.x + box.width <= width &&
+        box.y + box.height <= visible,
+      );
+    })
+    .toBe(true);
+}
+
+for (const phone of KEYBOARD_PHONES) {
+  test(`Ticket office keeps the written prompt, REPLAY, SLOWER, the patience and the whole ticket, and a miss's IT WAS, above the keyboard at ${String(phone.width)}x${String(phone.height)}, for every kind of number`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(phone);
+
+    for (const [kind, pick] of KIND_PICKS) {
+      await page.goto("/arcade/ticket-office");
+      await page.evaluate((p) => {
+        Math.random = () => p;
+      }, pick);
+      const start = page.getByRole("button", { name: en.start });
+
+      await expectHydrated(start);
+      await start.click();
+      await expect(page.getByRole("textbox")).toBeEditable();
+      await moveViewport(page, { top: 0, height: phone.visible });
+
+      const main = page.getByRole("main");
+
+      for (const part of [
+        // The written prompt: the one text in the pack's language (the answer box is the other).
+        main.locator('span[lang="ko"]'),
+        page.getByRole("button", { name: en.numbers.replayAria[kind] }),
+        page.getByRole("button", { name: en.listening.slowerAria }),
+        page.getByRole("meter", { name: en.timeLeftAria }),
+        main.getByText(en.numbers.kinds[kind], { exact: true }),
+        main.getByText(en.numbers.asks[kind], { exact: true }),
+        main.getByText(/^№ /),
+        page.getByRole("textbox"),
+      ]) {
+        await expectInView(part, phone.visible);
+      }
+
+      // A miss: what it was shows above the keyboard too, which stays up.
+      await page.getByRole("textbox").fill("9999");
+      await page.getByRole("textbox").press("Enter");
+      await expectInView(main.getByText(/^IT WAS/), phone.visible);
+    }
+  });
+}
+
+/**
  * Ticket office's written prompt (#878) on HARD, Math.random dealing `picks`
  * over and over: Korean's [0.8] deals a COUNT of 25 of the puppy, a long
  * line (강아지 스물다섯 마리), and [0.97] a COUNT of 30 of the book, a short
@@ -336,12 +416,18 @@ for (const written of WRITTEN) {
     const short = (page: Page) =>
       writtenPrompt(page, [...written.short], "date");
 
-    // A longer line wraps upwards over SLOWER, so its height isn't the short one's.
-    for (const [where, size] of [
-      ["the phone's scene", null],
-      ["a short phone scene, its bubble smaller", { width: 375, height: 667 }],
+    // A longer line wraps upwards over SLOWER, so its height isn't the short
+    // one's. A short phone scene folds the bubble under the scene's top, the
+    // line under REPLAY and SLOWER (#1217).
+    for (const [where, size, over] of [
+      ["over SLOWER in the phone's scene", null, true],
+      [
+        "under REPLAY in a short phone scene",
+        { width: 375, height: 667 },
+        false,
+      ],
     ] as const) {
-      test(`fits over SLOWER in ${where}, longest or short, and REPLAY never moves`, async ({
+      test(`fits ${where}, longest or short, and REPLAY never moves`, async ({
         page,
       }) => {
         if (size) {
@@ -354,8 +440,8 @@ for (const written of WRITTEN) {
         expect(long.fits).toBe(true);
         expect(brief.fits).toBe(true);
         expect(long.keepsUnits).toBe(true);
-        expect(long.over).toBe(true);
-        expect(brief.over).toBe(true);
+        expect(long.over).toBe(over);
+        expect(brief.over).toBe(over);
         expect(long.replay).toEqual(brief.replay);
       });
     }
@@ -750,7 +836,8 @@ async function loseNumbers(page: Page) {
   const input = page.getByRole("textbox");
 
   for (let left = RULES.startHearts - 1; left >= 0; left--) {
-    // The box is live once the round is: typing before it is cleared.
+    // The next round once the last one's VOID is gone: the box stays editable between rounds (#1217) and drops what is typed then.
+    await expect(page.getByText(en.numbers.void)).toBeHidden();
     await expect(input).toBeEditable();
     // No time or date is written 99:99, no sum makes 9999 and no price costs it.
     await input.fill("9999");
