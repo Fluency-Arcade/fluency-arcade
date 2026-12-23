@@ -10,6 +10,7 @@ import { describe, it } from "node:test";
 
 import {
   type BoardState,
+  linkTopic,
   openingSet,
   stepBoard,
   studyBoard,
@@ -275,6 +276,17 @@ describe("stepBoard", () => {
   });
 });
 
+describe("linkTopic", () => {
+  it("opens a link's own deck (STUDY MISSED, a scene) on ALL for the visit", () => {
+    assert.equal(linkTopic(true, null), "all");
+  });
+
+  it("follows the remembered topic without a linked deck, or when the link names a topic", () => {
+    assert.equal(linkTopic(false, null), null);
+    assert.equal(linkTopic(true, "food"), null);
+  });
+});
+
 describe("openingSet", () => {
   it("opens on the linked deck, else DUE with cards due, else NEW WORDS", () => {
     const none = shelfOf({ toTarget: 0, toBase: 0 });
@@ -285,18 +297,55 @@ describe("openingSet", () => {
     assert.equal(openingSet(null, null), "due");
   });
 
+  const food = { topic: "food", difficulty: "normal" } as const;
+
   it("opens on NEW WORDS when nothing in the topic is due", () => {
     const due = shelfOf({ toTarget: 3, toBase: 0 });
+    const shelf = {
+      ...due,
+      newDecks: { easy: deck(30), normal: deck(30, 30, 4), hard: deck(30) },
+    };
 
-    assert.equal(openingSet(null, due, "food"), "new");
+    assert.equal(openingSet(null, shelf, food), "new");
     assert.equal(
       openingSet(
         null,
-        { ...due, dueDecks: { ...due.dueDecks, both: deck(3, 3, 1) } },
-        "food",
+        { ...shelf, dueDecks: { ...due.dueDecks, both: deck(3, 3, 1) } },
+        food,
       ),
       "due",
     );
+  });
+
+  it("opens on the first shelf deck with the topic's words when DUE and NEW WORDS have none", () => {
+    // Nothing due or new in FOOD at NORMAL; LAST GAME and LEARNING hold some.
+    const shelf = {
+      ...shelfOf({ toTarget: 0, toBase: 0 }),
+      lastGame: deck(6, 6, 2),
+      learning: deck(5, 5, 3),
+      justMet: deck(4, 4, 2),
+    };
+
+    assert.equal(openingSet(null, shelf, food), "learning");
+    assert.equal(
+      openingSet(null, shelf, { topic: "food", difficulty: "hard" }),
+      "learning",
+    );
+    // Nothing in the topic anywhere on the shelf: NEW WORDS, as before.
+    assert.equal(
+      openingSet(null, { ...shelf, learning: deck(5), justMet: deck(4) }, food),
+      "new",
+    );
+  });
+
+  it("leaves ALL's opening as it was, even on an empty NEW WORDS", () => {
+    const shelf = {
+      ...shelfOf({ toTarget: 0, toBase: 0 }),
+      newDecks: { easy: deck(0), normal: deck(0), hard: deck(0) },
+      learning: deck(5),
+    };
+
+    assert.equal(openingSet(null, shelf), "new");
   });
 });
 

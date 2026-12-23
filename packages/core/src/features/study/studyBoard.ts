@@ -69,19 +69,55 @@ export const boardTopic = (
   stored: string,
 ): Topic | undefined => topics.find((t) => t === stored);
 
+/**
+ * The topic a visit holds on its own, apart from the remembered TOPIC: ALL
+ * when a link opened the board on its own deck (STUDY MISSED, a scene's
+ * STUDY), so a topic picked another day doesn't cut those words, and the
+ * remembered one is left as it is; null to follow the remembered TOPIC,
+ * as with no linked deck or a link that names its own topic (saved).
+ */
+export const linkTopic = (
+  linkedDeck: boolean,
+  asked: Topic | null,
+): "all" | null => (linkedDeck && !asked ? "all" : null);
+
 /** A deck narrowed to a topic's words (#1245); the deck itself under ALL (no topic). */
 function topicDeck(deck: StudyDeck, topic: Topic | undefined): DeckCounts {
   return topic ? (deck.topics[topic] ?? NO_WORDS) : deck;
 }
 
-/** The deck DECK opens on: the one a link asks for, else DUE when anything (in the topic) is due either way, else NEW WORDS. */
-export const openingSet = (
+/**
+ * The deck DECK opens on: the one a link asks for, else DUE when anything
+ * is due either way, else NEW WORDS. With a topic (#1245), counted in it,
+ * and when that deck has none of its words, the first shelf deck that has
+ * some (NEW WORDS at the board's difficulty), so a topic never opens on an
+ * empty deck while another has its words; under ALL, as before.
+ */
+export function openingSet(
   asked: StudySet | null,
   shelf: StudyShelf | null,
-  topic?: Topic,
-): StudySet =>
-  asked ??
-  (shelf && topicDeck(shelf.dueDecks.both, topic).words === 0 ? "new" : "due");
+  inTopic?: { topic: Topic; difficulty: Difficulty },
+): StudySet {
+  if (asked) {
+    return asked;
+  }
+
+  const topic = inTopic?.topic;
+  const picked =
+    shelf && topicDeck(shelf.dueDecks.both, topic).words === 0 ? "new" : "due";
+
+  if (!shelf || !inTopic) {
+    return picked;
+  }
+
+  const has = (set: StudySet) => {
+    const deck = boardDeck(set, shelf, null, "both", inTopic.difficulty);
+
+    return deck === null || hasWords(topicDeck(deck, topic));
+  };
+
+  return has(picked) ? picked : (SHELF_SETS.find(has) ?? picked);
+}
 
 /** A deck with nothing to deal. */
 const NO_WORDS: DeckCounts = { words: 0, sentences: {}, first: {} };

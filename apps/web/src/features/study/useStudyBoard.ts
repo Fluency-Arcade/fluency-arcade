@@ -3,6 +3,7 @@ import {
   type BoardRow,
   boardTopic,
   hasWords,
+  linkTopic,
   openingSet,
   stepBoard,
   studyBoard,
@@ -86,16 +87,17 @@ export function useStudyBoard({
     type: pickType,
     topic: topicSetting.set,
   });
-  // A link's topic shows from the first render, before it is saved.
-  const storedTopic = asked.topic ?? rememberedTopic;
+  // A link's own deck opens on ALL for the visit (`linkTopic`).
+  const visitTopic = linkTopic(linked !== null, asked.topic);
   // Fixed as the screen opens, from the shelf, the topic and a link's TYPE,
   // so no other row's step changes it.
   const [{ openedOn, openedTopic }] = useState(() => {
-    const topic = boardTopic(topics, storedTopic);
-    const opened = openingSet(opening, shelf, topic);
+    const openTopic = asked.topic ?? visitTopic ?? rememberedTopic;
+    const topic = boardTopic(topics, openTopic);
+    const opened = openingSet(opening, shelf, topic && { topic, difficulty });
 
     return {
-      openedTopic: storedTopic,
+      openedTopic: openTopic,
       openedOn: asked.type
         ? typeOpeningSet(opened, asked.type, {
             shelf,
@@ -107,11 +109,19 @@ export function useStudyBoard({
         : opened,
     };
   });
-  const [set, setSet] = useState(openedOn);
+  // This visit's DECK, SIZE as moved (null until it is) and its own topic
+  // until TOPIC is picked (null: the remembered one).
+  const [visit, setVisit] = useState<{
+    set: StudySet;
+    chosenSize: number | null;
+    topic: "all" | null;
+  }>({ set: openedOn, chosenSize: null, topic: visitTopic });
+  const { set, chosenSize } = visit;
+  // A link's topic shows from the first render, before it is saved.
+  const storedTopic = asked.topic ?? visit.topic ?? rememberedTopic;
   // Until the player steps DIRECTION, a DUE opening takes the way with
   // cards due when the remembered one has none.
   const [wayPicked, setWayPicked] = useState(false);
-  const [chosenSize, setChosenSize] = useState<number | null>(null);
   const [row, setRow] = useState<BoardRow>("deck");
   const board = studyBoard({
     shelf,
@@ -146,16 +156,17 @@ export function useStudyBoard({
   };
 
   const pickSet = (s: StudySet) => {
-    setSet(s);
-    setChosenSize(null);
+    setVisit((v) => ({ ...v, set: s, chosenSize: null }));
   };
 
-  const setSize = (n: number) => setChosenSize(n);
+  const setSize = (n: number) => {
+    setVisit((v) => ({ ...v, chosenSize: n }));
+  };
 
-  /** TOPIC narrows the deck, so SIZE opens again on the narrowed count. */
+  /** TOPIC narrows the deck, so SIZE opens again on the narrowed count; picked, it is remembered and the visit follows it. */
   const pickTopic = (topic: Topic | "all") => {
     topicSetting.set(topic);
-    setChosenSize(null);
+    setVisit((v) => ({ ...v, chosenSize: null, topic: null }));
   };
 
   const step = (r: BoardRow, delta: 1 | -1) => {

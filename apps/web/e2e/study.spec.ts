@@ -640,6 +640,22 @@ test("TOPIC narrows DUE to its words and deals only them, is remembered, and ALL
   await expect(startStudy(page, 5)).toBeVisible();
 });
 
+test("a topic link with no new or due words in it opens DECK on a deck that has them", async ({
+  page,
+  signedIn,
+}) => {
+  // Every FOOD AND DRINK word answered right today: none new, none due.
+  const food = WORDS.filter((w) => "topics" in w && w.topics?.includes("food"));
+
+  await seedHistory(signedIn.id, [
+    { daysAgo: 0, rounds: food.map((w) => right(w)) },
+  ]);
+  await openStudy(page, "/study/session?topic=food");
+  await expect(option(page, topic).getByRole("combobox")).toHaveValue("food");
+  await expect(option(page, deck)).toContainText(en.study.sets.justMet);
+  await expect(page.getByRole("button", { name: /^STUDY \d+$/ })).toBeEnabled();
+});
+
 test("DECK opens on DUE in the way cards are due, and stepping DIRECTION leaves it there", async ({
   page,
   signedIn,
