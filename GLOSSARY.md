@@ -168,7 +168,7 @@ The language the player already knows, used for translations and answers in the 
 _Avoid_: Native language, L1
 
 **Player language**:
-The language the player speaks: the account's saved I SPEAK (a row in the account menu, on the web and in the mobile app), else the highest-ranked language in the browser's languages (the device's, in the mobile app) that has interface text, else English. It picks which courses the language step offers and the language the step is in. A guest has no I SPEAK and always follows the browser (ADR 0037). In code `playerLang`.
+The language the player speaks: the account's saved I SPEAK (a button on the language step, in the corner opposite BACK, on the web and in the mobile app), else the highest-ranked language in the browser's languages (the device's, in the mobile app) that has interface text, else English. It picks which courses the language step offers and the language the step is in. A guest has no I SPEAK and always follows the browser (ADR 0037). In code `playerLang`.
 _Avoid_: Native language, user language, mother tongue
 
 **Interface language**:
