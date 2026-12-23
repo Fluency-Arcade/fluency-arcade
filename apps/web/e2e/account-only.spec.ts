@@ -36,7 +36,7 @@ const guestAsk = (page: Page) =>
     .getByRole("heading", { name: en.study.guestTitle })
     .locator("visible=true");
 
-/** Scrolled to the end, the pinned SIGN IN is on screen and sits below the sign-in ask, covering none of it. */
+/** Scrolled to the end, the pinned SIGN IN is on screen and covers none of the sign-in ask: under it on a phone, beside it on a desktop. */
 async function expectUncovered(page: Page) {
   await page.evaluate(() =>
     window.scrollTo(0, document.documentElement.scrollHeight),
@@ -45,7 +45,15 @@ async function expectUncovered(page: Page) {
   const ask = await guestAsk(page).locator("..").boundingBox();
   const button = await studySignIn(page).boundingBox();
 
-  expect(ask && button && ask.y + ask.height <= button.y).toBe(true);
+  const apart =
+    ask !== null &&
+    button !== null &&
+    (ask.y + ask.height <= button.y ||
+      button.y + button.height <= ask.y ||
+      ask.x + ask.width <= button.x ||
+      button.x + button.width <= ask.x);
+
+  expect(apart).toBe(true);
 }
 
 /** `button` opens the sign-in dialog, and KEEP PLAYING AS A GUEST closes it. */
