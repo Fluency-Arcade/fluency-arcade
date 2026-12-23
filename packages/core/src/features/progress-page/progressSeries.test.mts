@@ -27,6 +27,7 @@ const row = (
   promptKind: PromptKind = "toTarget",
   answerMs: number | null = outcome === "timeout" ? null : 2000,
 ): TimedAnswerRow => ({
+  answerBy: null,
   itemId,
   promptKind,
   outcome,

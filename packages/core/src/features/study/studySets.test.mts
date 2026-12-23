@@ -104,6 +104,7 @@ const answers = (
   endHoursAgo = 1,
 ): AnswerRow[] =>
   outcomes.map((outcome, i) => ({
+    answerBy: null,
     itemId,
     promptKind: "toBase",
     outcome,
@@ -219,6 +220,7 @@ const DAY = 24 * HOUR;
 /** Right answers in Word Strike, one at each of `daysAgo` (oldest first): spaced out, they make a card SOLID. */
 const spaced = (itemId: string, daysAgo: readonly number[]): AnswerRow[] =>
   daysAgo.map((d) => ({
+    answerBy: null,
     itemId,
     promptKind: "toBase",
     outcome: R,

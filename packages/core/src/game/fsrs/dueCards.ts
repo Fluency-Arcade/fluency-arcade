@@ -3,7 +3,7 @@
  * on read, in the order the draw works them in: the most at-risk first.
  */
 import { isPromptKind } from "../minigames/shared/ids.ts";
-import type { PromptKind, Reason } from "../types.ts";
+import type { AnswerBy, PromptKind, Reason } from "../types.ts";
 import {
   type Card,
   type CardAnswer,
@@ -20,16 +20,31 @@ export interface AnswerRow {
   at: Date;
   /** A flashcard's rating (#764); null or left out for a game's round. */
   rating?: CardRating | null;
+  /**
+   * How its duel was answered (#1210); null for a flashcard, a game that
+   * keeps none or one kept before then. Required, so a read that builds
+   * cards can't leave it out (#1246).
+   */
+  answerBy: AnswerBy | null;
 }
 
-/** A round-log row as `cardOf` replays it. */
+/**
+ * A round-log row as `cardOf` replays it: the only place that decides a
+ * round's rating. A flashcard's rating stays; a right answer picked from
+ * four counts as Hard (#1246, ADR 0039); any other right answer is Good
+ * and a miss Again.
+ */
 export const cardAnswerOf = (
-  row: Pick<AnswerRow, "at" | "outcome" | "rating">,
-): CardAnswer => ({
-  at: row.at,
-  right: row.outcome === "correct",
-  rating: row.rating,
-});
+  row: Pick<AnswerRow, "at" | "outcome" | "rating" | "answerBy">,
+): CardAnswer => {
+  const right = row.outcome === "correct";
+
+  return {
+    at: row.at,
+    right,
+    rating: row.rating ?? (right && row.answerBy === "pick" ? "hard" : null),
+  };
+};
 
 /** A round with how long it took (null on a timeout), for the Progress page's SPEED (#596). */
 export type TimedAnswerRow = AnswerRow & { answerMs: number | null };

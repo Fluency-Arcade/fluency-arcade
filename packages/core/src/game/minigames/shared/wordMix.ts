@@ -70,8 +70,8 @@ export function wordMix(
 
 /**
  * The Wordbook's item ids lowest recall chance first: DUE by its recall
- * chance (ADR 0028), then every other label by when FSRS schedules its
- * soonest card, the sooner due the lower its chance now. Ties by item id.
+ * chance (ADR 0028), then every other label by when its soonest card
+ * comes due, the sooner due the lower its chance now. Ties by item id.
  */
 export function recallOrder(groups: WordbookGroups["groups"]): string[] {
   const due = [...groups.due].sort(

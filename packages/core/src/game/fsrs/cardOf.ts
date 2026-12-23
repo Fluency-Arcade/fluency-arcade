@@ -22,8 +22,9 @@ const FSRS_RATING = {
 
 /**
  * One answer from the round log: right, or a miss (wrong or too slow), and
- * a flashcard's rating; null or left out for a game's round, which counts
- * right as Good and a miss as Again.
+ * its rating (a flashcard's, or Hard for a right answer picked from four,
+ * #1246); null or left out for any other round, which counts right as Good
+ * and a miss as Again.
  */
 export interface CardAnswer {
   at: Date;
@@ -44,7 +45,13 @@ export interface Card {
   recall: number;
   /** How many days the memory lasts. */
   stability: number;
-  /** When FSRS next schedules it. */
+  /**
+   * When its recall chance falls under `DESIRED_RECALL`, so when it comes
+   * DUE if its last answer was right: from the last answer, the first whole
+   * day past its interval (its stability at 90%), as FSRS counts recall in
+   * whole days elapsed (ADR 0039). Not FSRS's own due time, which keeps a
+   * card only ever answered Hard (picked, #1246) in a learning step.
+   */
   due: Date;
   /** Whether the last answer was right. */
   lastRight: boolean;
@@ -53,6 +60,19 @@ export interface Card {
 }
 
 const scheduler = fsrs({ request_retention: DESIRED_RECALL });
+
+/** Days per day of stability to `DESIRED_RECALL`: FSRS's own interval modifier (1 at 90%). */
+const INTERVAL_MODIFIER = scheduler.calculate_interval_modifier(DESIRED_RECALL);
+
+const DAY_MS = 86_400_000;
+
+/**
+ * When a card answered at `at` comes DUE: its recall chance falls under
+ * `DESIRED_RECALL` on the first whole day past its interval (its stability
+ * at 90%), as FSRS counts recall in whole days elapsed (ADR 0039).
+ */
+const dueAfter = (at: number, card: FsrsCard): Date =>
+  new Date(at + (Math.floor(card.stability * INTERVAL_MODIFIER) + 1) * DAY_MS);
 
 /** The card just after one answer, with what `Card` reads from the answers up to it. */
 type Step = {
@@ -96,7 +116,7 @@ function replay(answers: readonly CardAnswer[]): Step[] {
 const cardAfter = (step: Step, now: Date): Card => ({
   recall: scheduler.get_retrievability(step.card, now, false),
   stability: step.card.stability,
-  due: step.card.due,
+  due: dueAfter(step.at, step.card),
   lastRight: step.right,
   lastMissedAt: step.lastMissedAt,
 });
@@ -114,8 +134,10 @@ export function cardOf(answers: readonly CardAnswer[], now: Date): Card {
 
 /**
  * When the card would come back after each rating given `now`, after
- * `answers` (none for a card never answered): FSRS's own preview, for the
- * flashcard's rating buttons.
+ * `answers` (none for a card never answered), for the flashcard's rating
+ * buttons: AGAIN's is FSRS's own learning step, since the session deals the
+ * card again; the others' are when it comes DUE, as every other screen
+ * shows (`dueAfter`, ADR 0039).
  */
 export function comeBackTimes(
   answers: readonly CardAnswer[],
@@ -127,11 +149,13 @@ export function comeBackTimes(
     now,
   );
 
+  const at = now.getTime();
+
   return {
     again: preview[Rating.Again].card.due,
-    hard: preview[Rating.Hard].card.due,
-    good: preview[Rating.Good].card.due,
-    easy: preview[Rating.Easy].card.due,
+    hard: dueAfter(at, preview[Rating.Hard].card),
+    good: dueAfter(at, preview[Rating.Good].card),
+    easy: dueAfter(at, preview[Rating.Easy].card),
   };
 }
 

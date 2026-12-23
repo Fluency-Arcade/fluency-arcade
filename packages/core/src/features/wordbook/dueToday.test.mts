@@ -44,6 +44,7 @@ const row = (
   hoursAgo = 1,
   answerMs: number | null = 2_000,
 ): TimedAnswerRow => ({
+  answerBy: null,
   itemId,
   promptKind,
   outcome,

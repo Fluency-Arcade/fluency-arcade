@@ -24,8 +24,8 @@ import { firstSeenAt, misses, right } from "./wordbookTotals";
 
 import "server-only";
 
-/** One round of an item's log with its duel's game and direction, and a flashcard's rating. */
-export type ItemRound = LoggedRound & Pick<AnswerRow, "rating">;
+/** One round of an item's log with its duel's game, direction and how it was answered, and a flashcard's rating. */
+export type ItemRound = LoggedRound & Pick<AnswerRow, "rating" | "answerBy">;
 
 /**
  * One item's round log, newest first (up to `WORDBOOK.roundsRead` rounds),
@@ -52,6 +52,7 @@ async function readItem(
         answerMs: roundResult.answerMs,
         given: roundResult.given,
         rating: roundResult.rating,
+        answerBy: duel.answerBy,
       })
       .from(roundResult)
       .innerJoin(duel, eq(duel.id, roundResult.duelId))
@@ -94,6 +95,7 @@ async function readItem(
       outcome: r.outcome,
       at: r.at,
       rating: r.rating,
+      answerBy: r.answerBy,
     })),
     now,
   ).at(0)?.label;
@@ -106,6 +108,8 @@ async function readItem(
           promptKind: r.kind,
           outcome: r.outcome,
           at: r.at,
+          rating: r.rating,
+          answerBy: r.answerBy,
         })),
         now,
       ),
