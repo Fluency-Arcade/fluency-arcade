@@ -3,10 +3,9 @@ import meta from "@fluency-arcade/core/packs/es-en/meta.json";
 import { expect, type Page } from "@playwright/test";
 
 import { right, seedHistory, WORDS, wrong } from "./fixtures/history";
-import { expectHydrated } from "./fixtures/hydration";
 import { test } from "./fixtures/signedIn";
 import { t } from "./fixtures/text";
-import { wordRow } from "./fixtures/wordbook";
+import { openRow } from "./fixtures/wordbook";
 
 /**
  * A word stats page (#647), on one word's seeded history in two games:
@@ -59,10 +58,7 @@ test("MORE on an opened Wordbook row opens the word's stats over 30 days", async
 }) => {
   await page.goto("/wordbook");
 
-  const row = wordRow(page, WORD.target);
-
-  await expectHydrated(row);
-  await row.click();
+  await openRow(page, WORD.target);
   await page.getByRole("link", { name: en.wordStats.moreAria }).click();
 
   await expect(page).toHaveURL(/\/wordbook\/words\/[^?]+$/);
@@ -88,8 +84,7 @@ test("MORE on an opened Wordbook row opens the word's stats over 30 days", async
 
 test("7 DAYS keeps a game with no answers in it, empty", async ({ page }) => {
   await page.goto("/wordbook");
-  await expectHydrated(wordRow(page, WORD.target));
-  await wordRow(page, WORD.target).click();
+  await openRow(page, WORD.target);
   await page.getByRole("link", { name: en.wordStats.moreAria }).click();
   await page.getByRole("link", { name: en.wordStats.ranges["7d"] }).click();
 
@@ -104,8 +99,7 @@ test("a compare chip takes its game off the chart, and the last one stays on", a
   page,
 }) => {
   await page.goto("/wordbook");
-  await expectHydrated(wordRow(page, WORD.target));
-  await wordRow(page, WORD.target).click();
+  await openRow(page, WORD.target);
   await page.getByRole("link", { name: en.wordStats.moreAria }).click();
   await expect(speedChart(page)).toHaveAccessibleName(
     new RegExp(`^${WORD_STRIKE}.*\\. ${MATCHING}`),
@@ -169,8 +163,7 @@ test("BACK returns to the Wordbook list MORE was pressed in", async ({
   const search = `/wordbook?${new URLSearchParams({ q: WORD.target }).toString()}`;
 
   await page.goto(search);
-  await expectHydrated(wordRow(page, WORD.target));
-  await wordRow(page, WORD.target).click();
+  await openRow(page, WORD.target);
   await page.getByRole("link", { name: en.wordStats.moreAria }).click();
   // The range keeps the list too.
   await page.getByRole("link", { name: en.wordStats.ranges["7d"] }).click();
