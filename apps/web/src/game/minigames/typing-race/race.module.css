@@ -6,8 +6,7 @@
 
 .screen {
   --race-lines: 2;
-  --race-words: calc(32px * var(--s));
-  --race-sentences: calc(27px * var(--s));
+  --race-text: calc(27px * var(--s));
 }
 
 /* ---------- HUD ---------- */
@@ -129,15 +128,8 @@
   width: 100%;
   max-width: calc(750px * var(--s));
   font-family: var(--font-words);
+  font-size: var(--race-text);
   cursor: text;
-}
-
-.wordsText {
-  font-size: var(--race-words);
-}
-
-.sentencesText {
-  font-size: var(--race-sentences);
 }
 
 /* Whole words wrap over the lines; finished lines scroll out of the top. */
@@ -265,8 +257,7 @@
 /* Tablet portrait. */
 @media (600px <= width < 1200px) and (orientation: portrait) {
   .screen {
-    --race-words: calc(31px * var(--s));
-    --race-sentences: calc(26px * var(--s));
+    --race-text: calc(26px * var(--s));
   }
 
   .page {
@@ -285,8 +276,7 @@
 /* Phone: the two lines above the keyboard. */
 @media (width < 600px) {
   .screen {
-    --race-words: 26px;
-    --race-sentences: 21px;
+    --race-text: 21px;
   }
 
   .hud {
@@ -322,8 +312,7 @@
 /* Small phone. */
 @media (width < 380px) {
   .screen {
-    --race-words: 24px;
-    --race-sentences: 20px;
+    --race-text: 20px;
   }
 
   .value {

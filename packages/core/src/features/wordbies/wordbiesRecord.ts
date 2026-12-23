@@ -10,7 +10,7 @@ import type { WordbiesState } from "./wordbies.ts";
 /**
  * A finished or abandoned run as word history keeps it (ADR 0008): a solo
  * Word Strike duel in the run's direction, so its missed items are Word
- * Strike's. Its score is the run's own best score, so the duel keeps none.
+ * Strike's, answered as the run's ANSWER BY. Its score is the run's own best score, so the duel keeps none.
  * Wordbies still walking aren't in it.
  */
 export function wordbiesRecord(
@@ -22,7 +22,7 @@ export function wordbiesRecord(
 ) {
   return duelRecordOf(
     id,
-    { packId, minigameId: "word-strike", direction },
+    { packId, minigameId: "word-strike", direction, answerBy: state.answerBy },
     {
       score: 0,
       stage: state.wave,

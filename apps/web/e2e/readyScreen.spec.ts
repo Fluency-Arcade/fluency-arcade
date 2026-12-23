@@ -37,7 +37,7 @@ const readyBoxes = async (page: Page) => [
 
 async function openReady(page: Page, url: string) {
   await page.goto(url);
-  await expectHydrated(settingsChip(page));
+  await expectHydrated(chip(page, en.difficulty.label));
 }
 
 test("nothing moves as the settings change, under START or in SETTINGS", async ({

@@ -9,10 +9,13 @@ import {
   type SettingRow,
   settingRow,
 } from "@fluency-arcade/core/features/arcade/settingRow";
-import { topicChoice } from "@fluency-arcade/core/features/arcade/topicChoice";
+import {
+  rowTopics,
+  topicChoice,
+} from "@fluency-arcade/core/features/arcade/topicChoice";
 import { offeredTopics } from "@fluency-arcade/core/game/minigames/shared/topicWords";
 import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
-import { type Topic, TOPICS } from "@fluency-arcade/core/packs/topics";
+import type { Topic } from "@fluency-arcade/core/packs/topics";
 import type { LanguagePack, PackShell } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "use-intl";
 
@@ -64,7 +67,7 @@ export function useDifficultyChip(game: AppArcadeGame): DifficultyChip {
 }
 
 /**
- * Typing race's or Listening's WORDS or SENTENCES; `label` names which.
+ * Listening's WORDS or SENTENCES; `label` names which.
  * `open` is the texts the game plays now: WORDS alone greys SENTENCES.
  */
 export function textSetting(
@@ -167,16 +170,11 @@ export function useTopicSetting(
     words: offeredTopics(pack, "words"),
     sentences: offeredTopics(pack, "sentences"),
   };
-  // Every topic offered for either text, so the grid keeps its cells as the text changes.
-  const values = [
-    "all",
-    ...TOPICS.filter(
-      (topic) =>
-        offered.words.includes(topic) || offered.sentences.includes(topic),
-    ),
-  ] as const;
+  // Every topic offered for a text the game plays, so the grid keeps its cells as the text changes.
+  const topics = rowTopics(pack, game);
+  const values = ["all", ...topics] as const;
 
-  if (offered.words.length === 0 && offered.sentences.length === 0) {
+  if (topics.length === 0) {
     return null;
   }
 

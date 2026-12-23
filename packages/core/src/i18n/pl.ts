@@ -559,7 +559,7 @@ export const pl = {
     },
     "typing-race": {
       steps: [
-        "Pisz słowa tak szybko, jak umiesz",
+        "Pisz zdania tak szybko, jak umiesz",
         "Spacja przechodzi do następnego słowa, nawet z błędem",
         "Dobre słowa utrzymują Stika przed śniegiem. Jeśli go dogoni, bieg się kończy",
       ],
@@ -678,11 +678,10 @@ export const pl = {
       account: "KONTO",
       about: "O APLIKACJI",
       feedback: "WYŚLIJ OPINIĘ",
-      playerLang: "MÓJ JĘZYK",
-      playerLangAria: "Mój język: {language}. Zmień",
     },
     playerLang: {
       title: "MÓJ JĘZYK",
+      buttonAria: "Mój język: {language}. Zmień",
       label: "Język, którym mówisz",
       cancel: "ANULUJ",
       save: "ZAPISZ",
@@ -1267,7 +1266,7 @@ export const pl = {
       wordbies:
         "Odpowiedz tłumaczeniem na słowo każdego Wordbie, zanim dotrze do Stika. Język: {language}.",
       "typing-race":
-        "Pisz słowa i zdania szybko, żeby Stik był przed śniegiem. Język: {language}.",
+        "Pisz zdania szybko, żeby Stik był przed śniegiem. Język: {language}.",
       listening:
         "Słuchaj słów i zdań i odpowiadaj na to, co słyszysz, zanim rytm dotrze do Stika. Język: {language}.",
       numbers:

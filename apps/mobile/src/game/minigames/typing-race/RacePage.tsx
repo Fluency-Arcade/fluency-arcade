@@ -1,4 +1,3 @@
-import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
 import type { ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
 
@@ -8,14 +7,8 @@ import { colors } from "@/theme/theme";
 const LINES = 4;
 const MIN_LINES = 2;
 
-/** WORDS are set larger than SENTENCES, which have more to fit on a line. */
-export const TEXT_SIZE: Record<
-  RaceText,
-  { fontSize: number; lineHeight: number }
-> = {
-  words: { fontSize: 28, lineHeight: 44 },
-  sentences: { fontSize: 23, lineHeight: 38 },
-};
+/** The text's size: sentences (#1218), with more to fit on a line than single words had. */
+export const TEXT_SIZE = { fontSize: 23, lineHeight: 38 };
 
 /**
  * The page under the scene: the text's box (`box`: the text, the countdown
@@ -23,17 +16,15 @@ export const TEXT_SIZE: Record<
  * each, so nothing moves on START or GO; then `children` (the hint's line).
  */
 export function RacePage({
-  text,
   box,
   label,
   children,
 }: {
-  text: RaceText;
   box: ReactNode;
   label?: string;
   children?: ReactNode;
 }) {
-  const { lineHeight } = TEXT_SIZE[text];
+  const { lineHeight } = TEXT_SIZE;
 
   return (
     <View accessibilityLabel={label} style={styles.page}>
@@ -60,12 +51,11 @@ const GHOST_WORDS = [
  * word-shaped blocks, so nothing moves on START but no one can read the
  * text ahead. The hint's empty line is kept under them.
  */
-export function RaceGhost({ text }: { text: RaceText }) {
-  const { fontSize, lineHeight } = TEXT_SIZE[text];
+export function RaceGhost() {
+  const { fontSize, lineHeight } = TEXT_SIZE;
 
   return (
     <RacePage
-      text={text}
       box={
         <View
           accessibilityElementsHidden

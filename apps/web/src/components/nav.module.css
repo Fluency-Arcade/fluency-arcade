@@ -387,6 +387,36 @@
   top: calc(28px * var(--s));
 }
 
+/* I SPEAK, signed in: BACK's corner opposite, as quiet as BACK, out of the
+   step's flow so nothing moves when it appears. */
+.playerLang {
+  position: absolute;
+  inset-inline-end: calc(var(--frame-pad-x) * var(--s));
+  top: calc(28px * var(--s));
+  gap: calc(8px * var(--s));
+  font-family: inherit;
+  cursor: pointer;
+  background: none;
+}
+
+.playerLangIcon {
+  display: block;
+  flex: none;
+  width: calc(16px * var(--s));
+  height: calc(14px * var(--s));
+}
+
+.playerLangName {
+  font-size: calc(14px * var(--s));
+}
+
+/* A narrow tablet: the logo would reach the corners, so it starts below them. */
+@media (600px <= width < 700px) {
+  .languageStep:has(.languageBack, .playerLang) {
+    padding-top: calc(88px * var(--s));
+  }
+}
+
 .languageTitle {
   margin: 0;
   font-size: calc(30px * var(--s));
@@ -818,9 +848,22 @@
     gap: 22px;
   }
 
+  /* The logo starts below BACK and I SPEAK, where either can show: always on
+     `/language`, whose fallback has BACK too, and only signed in on `/`,
+     whose fallback is the hub's. */
+  .languageStep:has(.languageBack, .playerLang) {
+    padding-top: 72px;
+  }
+
   .languageBack {
     inset-inline-start: 16px;
     top: 16px;
+  }
+
+  .playerLang {
+    inset-inline-end: 16px;
+    top: 16px;
+    padding: 0 10px;
   }
 
   .languageTitle {

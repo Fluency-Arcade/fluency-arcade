@@ -1,6 +1,6 @@
 /**
- * Typing race's text: the pieces a run deals (a word item, or a gap sentence
- * with its gap filled in) and their shuffled draw order. Plain functions
+ * Typing race's text: the pieces a run deals (gap sentences with their gap
+ * filled in, or word items where it has none) and their shuffled draw order. Plain functions
  * with no React; relative imports keep it loadable by `node --test`.
  */
 import type { RACE_TEXTS } from "../../../config/game.ts";
@@ -13,12 +13,11 @@ import type {
   LanguagePack,
   WordItem,
 } from "../../../packs/types.ts";
-import type { Difficulty, WordMixChoice } from "../../types.ts";
+import type { Difficulty } from "../../types.ts";
 import { fullSentence } from "../sentence-building/sentenceBuildingRounds.ts";
 import { sentencePool } from "../shared/grammarGaps.ts";
-import { drawWords } from "../shared/wordMix.ts";
 
-/** WORDS or SENTENCES, picked before START. */
+/** Dance-off's WORDS or SENTENCES, picked before START; Typing race plays sentences only (#1218). */
 export type RaceText = (typeof RACE_TEXTS)[number];
 
 /** One dealt piece of text: a word item's target form (without its context), or a gap sentence filled in. */
@@ -40,7 +39,7 @@ export interface RacePiece {
 const typedWords = (text: string): string[] =>
   text.split(/\s+/u).filter(Boolean);
 
-export const wordPiece = (word: WordItem): RacePiece => ({
+const wordPiece = (word: WordItem): RacePiece => ({
   itemId: word.id,
   promptId: word.id,
   words: typedWords(withoutClarifier(word.target)),
@@ -54,25 +53,19 @@ const gapPiece = (gap: GapPrompt): RacePiece => ({
 });
 
 /**
- * Everything the run can deal for this text and difficulty: WORDS from the
- * word mix with `mix` (a signed-in player's WORDS FROM), and only the
- * `topic`'s words or sentences with one (#593, #1004), or with SENTENCES
- * the `grammar` point's sentences with one, over the topic (#1005). A difficulty
- * with no sentences deals every word instead, so a run never has nothing to
- * type (`hasContent` asks for words).
+ * Everything the run can deal at this difficulty: the gap sentences (#1218),
+ * only the `topic`'s with one (#1004), or the `grammar` point's with one,
+ * over the topic (#1005). A difficulty or topic with no sentences deals
+ * every word instead, so a run never has nothing to type (`hasContent` asks
+ * for words).
  */
 export function racePool(
   pack: LanguagePack,
-  text: RaceText,
   difficulty: Difficulty,
-  mix?: WordMixChoice,
   topic?: Topic,
   grammar?: string,
 ): RacePiece[] {
-  const pool =
-    text === "words"
-      ? drawWords(pack, difficulty, mix, topic).map(wordPiece)
-      : sentencePool(pack, difficulty, topic, grammar).map(gapPiece);
+  const pool = sentencePool(pack, difficulty, topic, grammar).map(gapPiece);
 
   return pool.length > 0 ? pool : askableWords(pack).map(wordPiece);
 }

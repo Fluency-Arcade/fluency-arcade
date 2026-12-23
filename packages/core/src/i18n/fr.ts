@@ -597,7 +597,7 @@ export const fr = {
     },
     "typing-race": {
       steps: [
-        "Écris les mots le plus vite possible",
+        "Écris les phrases le plus vite possible",
         "Espace passe au mot suivant, même avec une erreur",
         "Les mots justes gardent Stik devant la neige. Si elle le rattrape, la course s'arrête",
       ],
@@ -705,11 +705,10 @@ export const fr = {
       account: "COMPTE",
       about: "À PROPOS",
       feedback: "ENVOYER UN AVIS",
-      playerLang: "JE PARLE",
-      playerLangAria: "Je parle : {language}. Changer",
     },
     playerLang: {
       title: "JE PARLE",
+      buttonAria: "Je parle : {language}. Changer",
       label: "La langue que tu parles",
       cancel: "ANNULER",
       save: "ENREGISTRER",
@@ -1319,7 +1318,7 @@ export const fr = {
       wordbies:
         "Réponds au mot {language} de chaque Wordbie avec sa traduction avant qu'il n'atteigne Stik.",
       "typing-race":
-        "Écris vite des mots et des phrases en {language} pour garder Stik devant la neige.",
+        "Écris vite des phrases en {language} pour garder Stik devant la neige.",
       listening:
         "Écoute des mots et des phrases en {language} et réponds à ce que tu entends avant que le rythme n'atteigne Stik.",
       numbers:

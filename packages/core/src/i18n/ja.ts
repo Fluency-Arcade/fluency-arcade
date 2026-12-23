@@ -583,7 +583,7 @@ export const ja = {
     },
     "typing-race": {
       steps: [
-        "できるだけ速く単語を入力します",
+        "できるだけ速く文を入力します",
         "まちがえても、スペースで次の単語に進みます",
         "正解した単語で、スティックは雪から逃げ続けられます。雪につかまったら、おしまいです",
       ],
@@ -692,11 +692,10 @@ export const ja = {
       account: "アカウント",
       about: "このゲームについて",
       feedback: "フィードバックを送る",
-      playerLang: "私が話す言語",
-      playerLangAria: "私が話す言語：{language}。変更する",
     },
     playerLang: {
       title: "私が話す言語",
+      buttonAria: "私が話す言語：{language}。変更する",
       label: "あなたが話す言語",
       cancel: "キャンセル",
       save: "保存",
@@ -1301,7 +1300,7 @@ export const ja = {
       wordbies:
         "ワードビーが{language}の単語を持って歩いてきます。スティックに届く前に、その訳で答えよう。",
       "typing-race":
-        "{language}の単語や文を速く入力して、スティックを雪から逃がそう。",
+        "{language}の文を速く入力して、スティックを雪から逃がそう。",
       listening:
         "{language}の単語や文を聞いて、ビートがスティックに届く前に、聞こえたものに答えよう。",
       numbers:

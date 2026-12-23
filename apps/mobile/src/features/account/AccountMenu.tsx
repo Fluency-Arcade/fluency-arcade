@@ -1,5 +1,5 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { type Href, useNavigation, useRouter } from "expo-router";
+import { type Href, useRouter } from "expo-router";
 import { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
@@ -12,19 +12,16 @@ import { AccountInitial } from "./AccountInitial";
 import { authClient } from "./authClient";
 import { AccountRow, DailyRow, LanguageRow, WordbookRow } from "./MenuRows";
 import { menuStyles } from "./menuStyles";
-import { PlayerLangRow } from "./PlayerLang";
-import { opensLanguageStep } from "./playerLangSaved";
 import { SoundMenuRow } from "./SoundMenuRow";
 
 /**
  * The hub corner's menu (round 54, option B, R54BApp), in the web menu's
- * order: the account's name, I SPEAK with the player language, SOUND with its OFF / ON switch, WORDBOOK,
+ * order: the account's name, SOUND with its OFF / ON switch, WORDBOOK,
  * DAILY, LANGUAGE with the chosen language, ACCOUNT, SEND FEEDBACK, then
  * the app's own ABOUT and SIGN OUT. SOUND leaves the menu open so the
- * player sees the switch change, and I SPEAK and ABOUT open their dialogs
- * over it; every other row closes it and opens its screen, and signing out
- * lands on sign-in. A saved I SPEAK closes it, and opens the language step
- * when the chosen course isn't for the new language.
+ * player sees the switch change, and ABOUT opens its dialog over it; every
+ * other row closes it and opens its screen, and signing out lands on
+ * sign-in.
  */
 export function AccountMenu({
   name,
@@ -37,7 +34,6 @@ export function AccountMenu({
 }) {
   const t = useTranslations();
   const router = useRouter();
-  const navigation = useNavigation();
   const queryClient = useQueryClient();
   const [signOutFailed, setSignOutFailed] = useState(false);
 
@@ -74,21 +70,6 @@ export function AccountMenu({
           {name.toUpperCase()}
         </Text>
       </View>
-      <PlayerLangRow
-        onSaved={(lang) => {
-          onClose();
-
-          if (
-            opensLanguageStep({
-              packId,
-              lang,
-              focused: navigation.isFocused(),
-            })
-          ) {
-            router.push("/language");
-          }
-        }}
-      />
       <SoundMenuRow />
       <WordbookRow packId={packId} onPress={open("/wordbook")} />
       <DailyRow packId={packId} onPress={open("/daily")} />

@@ -6,7 +6,7 @@ import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 
 import { storedSetting } from "@/lib/storedSetting";
 
-/** Listening's WORDS or SENTENCES, remembered in this browser apart from Typing race's (ADR 0011); WORDS on a first visit. */
+/** Listening's WORDS or SENTENCES, remembered in this browser (ADR 0011); WORDS on a first visit. */
 export const listeningTextSetting = storedSetting<RaceText>(
   SETTING_KEYS.listeningText,
   RACE_TEXTS,

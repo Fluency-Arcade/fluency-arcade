@@ -1,6 +1,5 @@
 import type { RaceState } from "@fluency-arcade/core/game/minigames/typing-race/race";
 import { typedInput } from "@fluency-arcade/core/game/minigames/typing-race/raceInput";
-import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
 import { isWrongScript } from "@fluency-arcade/core/lib/script";
 import type { LanguageInfo, PackShell } from "@fluency-arcade/core/packs/types";
 import { type ComponentRef, useRef, useState } from "react";
@@ -92,20 +91,18 @@ function useRaceField(
 export function RaceBoard({
   state,
   pack,
-  text,
   onType,
   onEnter,
 }: {
   state: RaceState;
   pack: PackShell;
-  text: RaceText;
   onType: (value: string) => void;
   onEnter: () => void;
 }) {
   const t = useTranslations();
   const linesRef = useRef<ComponentRef<typeof ScrollView>>(null);
   const { target } = pack.meta;
-  const size = TEXT_SIZE[text];
+  const size = TEXT_SIZE;
   const { inputRef, hint, change, enter, keepCaretAtEnd } = useRaceField(
     target,
     state,
@@ -125,7 +122,6 @@ export function RaceBoard({
 
   return (
     <RacePage
-      text={text}
       label={t("race.textLabel")}
       box={
         state.phase === "countdown" ? (

@@ -1,4 +1,5 @@
 import { en } from "@fluency-arcade/core/i18n/en";
+import { es } from "@fluency-arcade/core/i18n/es";
 import { ko } from "@fluency-arcade/core/i18n/ko";
 import { coursesFor } from "@fluency-arcade/core/packs/index";
 import { expect, type Page, test as base } from "@playwright/test";
@@ -31,6 +32,10 @@ base.describe("a guest whose browser asks for Korean", () => {
       await expectHydrated(englishTile(page));
       await expect(englishTile(page)).toBeChecked();
       await expect(page.locator("html")).toHaveAttribute("lang", "ko");
+      // A guest goes by the browser's language: no I SPEAK to change it.
+      await expect(
+        page.getByRole("button", { name: ko.account.playerLang.title }),
+      ).toHaveCount(0);
 
       await page.getByRole("button", { name: ko.nav.continue }).click();
       await expect(arcade(page, ko)).toBeVisible();
@@ -55,8 +60,18 @@ base(
   },
 );
 
+/** I SPEAK's button on the language step, in the step's language (`text`), naming the player language. */
+const playerLangButton = (
+  page: Page,
+  language: string,
+  text: typeof en | typeof ko | typeof es = en,
+) =>
+  page.getByRole("button", {
+    name: text.account.playerLang.buttonAria.replace("{language}", language),
+  });
+
 signedIn(
-  "I SPEAK changes the player language: the language step offers its courses, and the course's interface stays after a reload",
+  "I SPEAK sits on the language step, not in the account menu: saving shows the new language's courses there, and the course's interface stays after a reload",
   async ({ page, context, baseURL }) => {
     await page.goto("/");
 
@@ -64,54 +79,59 @@ signedIn(
       name: t("account.accountAria", { name: PLAYER_NAME }),
     });
 
+    await expectHydrated(chip);
+    await chip.click();
+
+    const menu = page.getByRole("menu");
+
+    await expect(
+      menu.getByRole("menuitem", { name: en.account.menu.language }),
+    ).toBeVisible();
+    await expect(menu.getByRole("menuitem", { name: /I speak/i })).toHaveCount(
+      0,
+    );
+    await menu
+      .getByRole("menuitem", { name: en.account.menu.language })
+      .click();
+    await expect(page).toHaveURL("/language");
+
+    const button = playerLangButton(page, "English");
     const dialog = page.getByRole("dialog", {
       name: en.account.playerLang.title,
     });
-    const openPlayerLang = async () => {
-      await chip.click();
-      await page
-        .getByRole("menu")
-        .getByRole("menuitem", {
-          name: t("account.menu.playerLangAria", { language: "English" }),
-        })
-        .click();
-      await expect(dialog).toBeVisible();
-    };
 
-    await expectHydrated(chip);
+    await expectHydrated(button);
 
-    // The menu item that opened it is gone: closing hands focus to the chip,
-    // the second time too, once the dialog's code is loaded.
+    // Closing hands focus back to the button, the second time too, once the
+    // dialog's code is loaded.
     for (let i = 0; i < 2; i++) {
-      await openPlayerLang();
+      await button.click();
+      await expect(dialog).toBeVisible();
       await dialog
         .getByRole("button", { name: en.account.playerLang.cancel })
         .press("Enter");
       await expect(dialog).toBeHidden();
-      await expect(chip).toBeFocused();
+      await expect(button).toBeFocused();
     }
 
-    await openPlayerLang();
+    await button.click();
     await dialog.getByRole("radio", { name: "한국어" }).click();
     await dialog
       .getByRole("button", { name: en.account.playerLang.save })
       .click();
 
-    // The chosen Spanish course isn't for Korean speakers: the language step,
-    // with the dialog closed and no failure shown, here or on the hub behind.
-    await expect(page).toHaveURL("/language");
-    await expect(dialog).toBeHidden();
-    await expect(page.getByText(en.account.playerLang.failed)).toHaveCount(0);
-    await page.getByRole("link", { name: ko.nav.backAria }).click();
-    await expect(page).toHaveURL("/");
-    await expect(page.getByRole("dialog")).toHaveCount(0);
-    await page.goto("/language");
+    // The step, in Korean with its one English course, the dialog closed and
+    // no failure shown.
     await expect(
       page.getByRole("heading", { name: ko.nav.languageHeading }),
     ).toBeVisible();
+    await expect(page).toHaveURL("/language");
+    await expect(dialog).toBeHidden();
+    await expect(page.getByText(en.account.playerLang.failed)).toHaveCount(0);
+    // The step is drawn again in Korean; its new I SPEAK takes the focus.
+    await expect(playerLangButton(page, "한국어", ko)).toBeFocused();
     await expect(page.getByRole("radio")).toHaveCount(1);
-    await expectHydrated(englishTile(page));
-    await englishTile(page).click();
+    await expect(englishTile(page)).toBeChecked();
     await page.getByRole("button", { name: ko.nav.continue }).click();
     await expect(arcade(page, ko)).toBeVisible();
 
@@ -129,5 +149,84 @@ signedIn(
 
     await page.reload();
     await expect(arcade(page, ko)).toBeVisible();
+  },
+);
+
+signedIn(
+  "before any course is chosen, I SPEAK's SAVE shows the new language's courses on the first step",
+  async ({ page, context }) => {
+    await context.clearCookies({ name: PACK_COOKIE });
+    await page.goto("/");
+
+    const button = playerLangButton(page, "English");
+
+    await expectHydrated(button);
+    await expect(page.getByRole("link", { name: en.nav.backAria })).toHaveCount(
+      0,
+    );
+    await button.click();
+
+    const dialog = page.getByRole("dialog", {
+      name: en.account.playerLang.title,
+    });
+
+    await dialog.getByRole("radio", { name: "한국어" }).click();
+    await dialog
+      .getByRole("button", { name: en.account.playerLang.save })
+      .click();
+    await expect(
+      page.getByRole("heading", { name: ko.nav.languageHeading }),
+    ).toBeVisible();
+    await expect(page).toHaveURL("/");
+    await expect(dialog).toBeHidden();
+    await expect(page.getByRole("radio")).toHaveCount(1);
+  },
+);
+
+signedIn(
+  "a SAVE between two languages other than English keeps focus on I SPEAK, and coming back to the step later doesn't move focus there",
+  async ({ page }) => {
+    await page.goto("/language");
+
+    const saveAs = async (
+      opener: ReturnType<typeof playerLangButton>,
+      text: typeof en | typeof ko,
+      language: string,
+    ) => {
+      await opener.click();
+
+      const dialog = page.getByRole("dialog", {
+        name: text.account.playerLang.title,
+      });
+
+      await dialog.getByRole("radio", { name: language }).click();
+      await dialog
+        .getByRole("button", { name: text.account.playerLang.save })
+        .click();
+      await expect(dialog).toBeHidden();
+    };
+
+    await expectHydrated(playerLangButton(page, "English"));
+    await saveAs(playerLangButton(page, "English"), en, "한국어");
+    await expect(playerLangButton(page, "한국어", ko)).toBeFocused();
+    await saveAs(playerLangButton(page, "한국어", ko), ko, "Español");
+    await expect(playerLangButton(page, "Español", es)).toBeFocused();
+
+    // Back to the hub, then to the step again from the account menu.
+    await page.getByRole("link", { name: es.nav.backAria }).click();
+
+    const chip = page.getByRole("button", {
+      name: t("account.accountAria", { name: PLAYER_NAME }),
+    });
+
+    await expectHydrated(chip);
+    await chip.click();
+    await page
+      .getByRole("menu")
+      .getByRole("menuitem", { name: en.account.menu.language })
+      .click();
+    await expect(page).toHaveURL("/language");
+    await expect(playerLangButton(page, "Español", es)).toBeVisible();
+    await expect(playerLangButton(page, "Español", es)).not.toBeFocused();
   },
 );

@@ -14,6 +14,7 @@ import {
   type SettingRow,
   settingRow,
 } from "@fluency-arcade/core/features/arcade/settingRow";
+import { rowTopics } from "@fluency-arcade/core/features/arcade/topicChoice";
 import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
 import type { WordsFrom } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
@@ -21,7 +22,7 @@ import { useTranslations } from "next-intl";
 
 import { type AnswerGame, useAnswerBy, useAnswerIn } from "./answerSettings";
 import { useGameDifficulty, useSoloSettings } from "./soloSettings";
-import { useTopic } from "./topicSetting";
+import { type TopicGame, useTopic } from "./topicSetting";
 import { useWordsFrom, type WordMixGame } from "./wordsFrom";
 
 /** A setting's picture in the chip icon sheet (`public/brand/arcade/chip-icons.png`). */
@@ -63,7 +64,7 @@ export function useDifficultyChip(game: ArcadeGame) {
   return { chip, value };
 }
 
-/** Avalanche run's or Dance-off's WORDS or SENTENCES; `label` names which. */
+/** Dance-off's WORDS or SENTENCES. */
 export function textSetting(
   t: ReturnType<typeof useTranslations>,
   label: string,
@@ -211,11 +212,11 @@ export function useAnswerInSetting(
 /**
  * A word game's TOPIC (#593): ALL, then each topic the pack offers for this
  * text (#1004); a grammar point is not a topic (#1099). None (null) in a
- * pack with no tags yet. With a text that has none, the row stays in
+ * pack with no tags yet for the texts the game plays (`rowTopics`). With a text that has none, the row stays in
  * place, greyed at ALL. Each text keeps its own choice (`useTopic`).
  */
 export function useTopicSetting(
-  game: WordMixGame,
+  game: TopicGame,
   pack: LanguagePack,
   text: RaceText,
 ): GameSetting | null {
@@ -223,7 +224,7 @@ export function useTopicSetting(
   const { offered, value, set } = useTopic(game, pack, text);
   const values = ["all", ...offered[text]] as const;
 
-  if (offered.words.length === 0 && offered.sentences.length === 0) {
+  if (rowTopics(pack, game).length === 0) {
     return null;
   }
 

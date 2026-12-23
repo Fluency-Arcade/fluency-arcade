@@ -570,7 +570,7 @@ export const es = {
     },
     "typing-race": {
       steps: [
-        "Escribe las palabras lo más rápido que puedas",
+        "Escribe las frases lo más rápido que puedas",
         "Espacio pasa a la siguiente palabra, aunque tengas un error",
         "Las palabras correctas mantienen a Stik por delante de la nieve. Si lo alcanza, termina la carrera",
       ],
@@ -678,11 +678,10 @@ export const es = {
       account: "CUENTA",
       about: "ACERCA DE",
       feedback: "ENVIAR COMENTARIOS",
-      playerLang: "HABLO",
-      playerLangAria: "Hablo: {language}. Cambiar",
     },
     playerLang: {
       title: "HABLO",
+      buttonAria: "Hablo: {language}. Cambiar",
       label: "El idioma que hablas",
       cancel: "CANCELAR",
       save: "GUARDAR",
@@ -1263,7 +1262,7 @@ export const es = {
       wordbies:
         "Responde con su traducción a la palabra en {language} de cada Wordbie antes de que llegue a Stik.",
       "typing-race":
-        "Escribe rápido palabras y frases en {language} para que Stik vaya por delante de la nieve.",
+        "Escribe rápido frases en {language} para que Stik vaya por delante de la nieve.",
       listening:
         "Escucha palabras y frases en {language} y responde lo que oyes antes de que el ritmo llegue a Stik.",
       numbers:

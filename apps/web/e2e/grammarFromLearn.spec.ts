@@ -9,7 +9,7 @@ import { expect, type Page, test as base } from "@playwright/test";
 
 import { PACK_COOKIE } from "../src/features/language/packCookie";
 import { learnContent, learnPath } from "../src/features/learn/learnPage";
-import { closeSettings, openSettings, settingValue } from "./fixtures/chips";
+import { closeSettings, openSettings } from "./fixtures/chips";
 import { test } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";
 import { t } from "./fixtures/text";
@@ -87,15 +87,10 @@ test("a guest presses a Korean grammar point on its Learn page and plays only it
     ]);
   }
 
-  // WORDS and TOPIC don't apply: greyed at what plays.
+  // TOPIC doesn't apply: greyed at ALL.
   await openSettings(page);
-  await expect(
-    settingValue(page, en.race.textLabel, en.race.texts.sentences),
-  ).toBeChecked();
-  await expect(
-    settingValue(page, en.race.textLabel, en.race.texts.words),
-  ).toBeDisabled();
   await expect(topicMenu(page)).toBeDisabled();
+  await expect(topicMenu(page)).toHaveValue("all");
   await closeSettings(page);
 
   await page.getByRole("button", { name: en.start }).click();
@@ -116,19 +111,12 @@ test("a guest presses a Korean grammar point on its Learn page and plays only it
   await expect(clear).toHaveCount(0);
   await expect(page.getByRole("button", { name: en.start })).toBeFocused();
   await openSettings(page);
-  await expect(
-    settingValue(page, en.race.textLabel, en.race.texts.words),
-  ).toBeChecked();
   await expect(topicMenu(page)).toBeEnabled();
 });
 
 test("an unknown grammar point is ignored", async ({ page }) => {
   await page.goto("/arcade/avalanche-run?grammar=grammar.made-up");
-  await openSettings(page);
-  await expect(
-    settingValue(page, en.race.textLabel, en.race.texts.words),
-  ).toBeEnabled();
-  await closeSettings(page);
+  await expectHydrated(page.getByRole("button", { name: en.start }));
   await expect(
     page.getByRole("button", { name: /^Stop playing only / }),
   ).toHaveCount(0);

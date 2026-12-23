@@ -54,6 +54,7 @@ describe("duelRecordOf", () => {
       id: "id-1",
       ...META,
       daily: undefined,
+      answerBy: "type",
       mode: "solo",
       score: 110,
       stageReached: 2,
@@ -136,5 +137,49 @@ describe("duelRecordOf", () => {
     );
 
     assert.deepEqual(record.daily, { day: "2026-12-06" });
+  });
+
+  it("keeps how a game's answers were given: typed, picked or built, or null where that doesn't apply (#1210)", () => {
+    const answerBy = (meta: Partial<Parameters<typeof duelRecordOf>[1]>) =>
+      duelRecordOf(
+        "id-1",
+        { ...META, ...meta },
+        { score: 0, stage: 1, startedAt: 0, rounds: [played({})] },
+        10,
+      ).answerBy;
+
+    assert.deepEqual(
+      {
+        wordStrike: answerBy({}),
+        wordbiesPicked: answerBy({ answerBy: "pick" }),
+        multipleChoice: answerBy({ minigameId: "multiple-choice" }),
+        daily: answerBy({
+          minigameId: "multiple-choice",
+          daily: { day: "2026-12-06" },
+        }),
+        sentenceBuilding: answerBy({ minigameId: "sentence-building" }),
+        danceOff: answerBy({ minigameId: "listening" }),
+        danceOffPicked: answerBy({ minigameId: "listening", answerBy: "pick" }),
+        danceOffBuilt: answerBy({ minigameId: "listening", answerBy: "build" }),
+        gapGuard: answerBy({ minigameId: "gap-guard" }),
+        matchingPairs: answerBy({ minigameId: "matching-pairs" }),
+        avalanche: answerBy({ minigameId: "typing-race" }),
+        story: answerBy({ minigameId: "story-easy" }),
+      },
+      {
+        wordStrike: "type",
+        wordbiesPicked: "pick",
+        multipleChoice: "pick",
+        daily: "pick",
+        sentenceBuilding: "build",
+        danceOff: "type",
+        danceOffPicked: "pick",
+        danceOffBuilt: "build",
+        gapGuard: null,
+        matchingPairs: null,
+        avalanche: null,
+        story: null,
+      },
+    );
   });
 });

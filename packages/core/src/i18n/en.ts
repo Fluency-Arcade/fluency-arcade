@@ -703,7 +703,7 @@ export const en = {
     "typing-race": {
       /** Avalanche run's, on the web (#863) and in the mobile app (#1187). The rule's {seconds} is the time between checkpoints (`AVALANCHE.checkpointEveryMs`). */
       steps: [
-        "Type the words as fast as you can",
+        "Type the sentences as fast as you can",
         "Space moves on to the next word, even with a mistake",
         "Right words keep Stik ahead of the snow. If it catches him, the run ends",
       ],
@@ -829,13 +829,11 @@ export const en = {
       about: "ABOUT",
       /** Opens the feedback form (`feedback`). */
       feedback: "SEND FEEDBACK",
-      /** The player language row (#1059); its value is the language's own name. */
-      playerLang: "I SPEAK",
-      playerLangAria: "I speak: {language}. Change",
     },
-    /** I SPEAK's dialog: the language the player speaks, which their courses are for. */
+    /** I SPEAK's dialog: the language the player speaks, which their courses are for. Its button on the language step names the language in its own words (#1219). */
     playerLang: {
       title: "I SPEAK",
+      buttonAria: "I speak: {language}. Change",
       label: "The language you speak",
       cancel: "CANCEL",
       save: "SAVE",
@@ -1536,7 +1534,7 @@ export const en = {
       wordbies:
         "Answer each Wordbie's {language} word with its translation before it reaches Stik.",
       "typing-race":
-        "Type {language} words and sentences fast to keep Stik ahead of the snow.",
+        "Type {language} sentences fast to keep Stik ahead of the snow.",
       listening:
         "Hear {language} words and sentences and answer what you hear before the beat reaches Stik.",
       numbers:

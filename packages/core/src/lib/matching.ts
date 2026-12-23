@@ -23,16 +23,22 @@ function listFor(
   return forLang(lists, lang) ?? [];
 }
 
-/** Each letter in the pack's `foldLetters` for `lang`, either case, typed as its plain letter. */
+/**
+ * Each letter in the pack's `foldLetters` for `lang`, either case, typed as
+ * its plain spelling ("ł" as "l", "ä" as "ae"). Folds composed (NFC) text,
+ * so "ä" is still one letter whether it was typed composed or decomposed.
+ */
 function foldLetters(s: string, settings: MatchingSettings, lang: string) {
-  let folded = s;
+  let folded = s.normalize("NFC");
 
   for (const [from, to] of Object.entries(
     forLang(settings.foldLetters, lang) ?? {},
   )) {
+    const letter = from.normalize("NFC");
+
     folded = folded
-      .replaceAll(from, to)
-      .replaceAll(from.toUpperCase(), to.toUpperCase());
+      .replaceAll(letter, to)
+      .replaceAll(letter.toUpperCase(), to.toUpperCase());
   }
 
   return folded;
@@ -83,13 +89,13 @@ function clean(raw: string, settings: MatchingSettings, lang: string): string {
   let s = straightApostrophes(raw.normalize(form)).trim();
 
   if (settings.ignoreDiacritics) {
-    // Decompose, drop combining marks, recompose. Hangul jamo are letters,
+    // Fold the pack's letters first, while "ä" is still "ä" and not "a", then
+    // decompose, drop combining marks, recompose. Hangul jamo are letters,
     // not marks, so this is safe for Korean too.
-    s = foldLetters(
-      s.normalize("NFD").replace(COMBINING, "").normalize(form),
-      settings,
-      lang,
-    );
+    s = foldLetters(s, settings, lang)
+      .normalize("NFD")
+      .replace(COMBINING, "")
+      .normalize(form);
   }
 
   if (settings.ignorePunctuation) {

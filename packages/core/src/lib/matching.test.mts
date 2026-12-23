@@ -174,6 +174,49 @@ describe("letters typed as another letter", () => {
   });
 });
 
+describe("letters typed as two letters", () => {
+  const de: MatchingSettings = {
+    ignoreDiacritics: true,
+    foldLetters: { de: { ä: "ae", ö: "oe", ü: "ue", ß: "ss" } },
+  };
+  const nfd = (s: string) => s.normalize("NFD");
+
+  it("accepts the letter or its two-letter spelling", () => {
+    assert.ok(accepts(de, "de", ["Mädchen"], "Mädchen"));
+    assert.ok(accepts(de, "de", ["Mädchen"], "Maedchen"));
+    assert.ok(accepts(de, "de", ["Mädchen"], "maedchen"));
+    assert.ok(accepts(de, "de", ["Straße"], "Strasse"));
+    assert.ok(accepts(de, "de", ["Strasse"], "Straße"));
+    assert.ok(accepts(de, "de", ["Tür"], "Tuer"));
+    assert.ok(accepts(de, "de", ["schön"], "schoen"));
+  });
+
+  it("folds decomposed letters, in either case", () => {
+    assert.ok(accepts(de, "de", [nfd("Mädchen")], "Maedchen"));
+    assert.ok(accepts(de, "de", ["Mädchen"], nfd("Mädchen")));
+    assert.ok(accepts(de, "de", ["Übung"], "UEBUNG"));
+    assert.ok(accepts(de, "de", [nfd("Übung")], "uebung"));
+    assert.ok(accepts(de, "de", ["Übung"], nfd("ÜBUNG")));
+    assert.ok(accepts(de, "de", ["Öl"], "Oel"));
+  });
+
+  it("doesn't take the bare vowel for the letter", () => {
+    assert.ok(!accepts(de, "de", ["Mädchen"], "Madchen"));
+    assert.ok(!accepts(de, "de", ["schön"], "schon"));
+    assert.ok(!accepts(de, "de", ["schon"], "schön"));
+    assert.ok(!accepts(de, "de", [nfd("schön")], "schon"));
+  });
+
+  it("still strips other accents", () => {
+    assert.ok(accepts(de, "de", ["Café"], "Cafe"));
+  });
+
+  it("only applies in the language it is set for", () => {
+    assert.ok(!accepts(de, "en", ["Mädchen"], "Maedchen"));
+    assert.ok(accepts(de, "en", ["Mädchen"], "Madchen"));
+  });
+});
+
 describe("Polish answers", () => {
   it("makes diacritics and case optional, ł included", () => {
     for (const [answer, given] of [

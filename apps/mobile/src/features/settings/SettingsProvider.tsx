@@ -28,6 +28,7 @@ import {
   difficultyOf,
   type GameSettings,
   type StoredSettings,
+  topicGameOf,
 } from "./storedSettings";
 
 interface Settings extends StoredSettings {
@@ -47,7 +48,6 @@ interface Settings extends StoredSettings {
   /** Sets the study screen's TYPE, and whether DIRECTION is on BOTH. */
   setStudyType: (type: StudyExercise) => void;
   setStudyBoth: (both: "one" | "both") => void;
-  setRaceText: (raceText: RaceText) => void;
   setListeningText: (listeningText: RaceText) => void;
   setSoundOn: (on: boolean) => void;
   setStoryDifficulty: (difficulty: StoryDifficulty) => void;
@@ -107,10 +107,15 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
           void saveOwnDifficulty(game, difficulty);
         },
         setTopic: (game, text, topic) => {
+          const kept = topicGameOf(game, text);
+
           setSettings((s) =>
-            text === "sentences" && game !== "wordbies"
-              ? { ...s, sentenceTopic: { ...s.sentenceTopic, [game]: topic } }
-              : { ...s, topic: { ...s.topic, [game]: topic } },
+            kept.text === "sentences"
+              ? {
+                  ...s,
+                  sentenceTopic: { ...s.sentenceTopic, [kept.game]: topic },
+                }
+              : { ...s, topic: { ...s.topic, [kept.game]: topic } },
           );
           void saveTopic(game, text, topic);
         },
@@ -125,7 +130,6 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
         setStudyDirection: (direction) => set("studyDirection", direction),
         setStudyType: (type) => set("studyType", type),
         setStudyBoth: (both) => set("studyBoth", both),
-        setRaceText: (raceText) => set("raceText", raceText),
         setListeningText: (listeningText) =>
           set("listeningText", listeningText),
         setSoundOn: (on) => set("sound", on ? "on" : "off"),

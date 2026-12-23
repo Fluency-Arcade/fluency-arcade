@@ -20,10 +20,10 @@ const backToReady = (page: Page) =>
 const back = (page: Page) =>
   page.getByRole("button", { name: en.nav.backAria, exact: true });
 
-/** The ready screen: START over its settings. */
+/** The ready screen: START over its settings, the difficulty first. */
 async function expectReady(page: Page) {
   await expect(start(page)).toBeVisible();
-  await expect(settingsChip(page)).toBeVisible();
+  await expect(chip(page, en.difficulty.label)).toBeVisible();
 }
 
 test("Ticket office: BACK at game over shows the ready screen as set, BACK there leaves to ARCADE", async ({
@@ -56,7 +56,7 @@ test("Avalanche run: BACK during a run shows the ready screen", async ({
   page,
 }) => {
   await page.goto("/arcade/avalanche-run");
-  await expectHydrated(settingsChip(page));
+  await expectHydrated(chip(page, en.difficulty.label));
   await start(page).click();
   await expect(
     page.getByRole("group", { name: en.race.textLabel, exact: true }),

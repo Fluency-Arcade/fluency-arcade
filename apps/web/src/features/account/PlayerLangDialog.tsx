@@ -5,9 +5,8 @@ import {
   type InterfaceLang,
   interfaceLangInfo,
 } from "@fluency-arcade/core/i18n/interfaceLangs";
-import { unstable_rethrow } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { type RefObject, useActionState, useState } from "react";
+import { useActionState, useState } from "react";
 
 import { changePlayerLang } from "@/features/account/server/playerLang";
 
@@ -20,18 +19,17 @@ import a from "./account.module.css";
 /**
  * I SPEAK's dialog (#1059), built like the username dialog: the player
  * languages, each in its own words, and SAVE. A saved language closes it,
- * the page in that language's course at once, or the language step when the
- * chosen course isn't for it (the server action redirects).
+ * the language step behind it showing that language's courses at once;
+ * `onSaved` hears which.
  */
 export function PlayerLangDialog({
   lang,
+  onSaved,
   onClose,
-  returnFocus,
 }: {
   lang: InterfaceLang;
+  onSaved: (saved: InterfaceLang) => void;
   onClose: () => void;
-  /** The account chip: the menu item that opened the dialog is gone. */
-  returnFocus: RefObject<HTMLElement | null>;
 }) {
   const t = useTranslations();
 
@@ -41,21 +39,12 @@ export function PlayerLangDialog({
 
     try {
       saved = await changePlayerLang(picked);
-    } catch (error) {
-      // The action's redirect to the language step is Next's control flow,
-      // not a failure: close, then let it through (Next.js: redirecting).
-      try {
-        unstable_rethrow(error);
-      } catch (redirect) {
-        onClose();
-        throw redirect;
-      }
-
+    } catch {
       saved = false;
     }
 
     if (saved) {
-      onClose();
+      onSaved(picked);
     }
 
     return !saved;
@@ -67,7 +56,6 @@ export function PlayerLangDialog({
       closeLabel={t("title.close")}
       onClose={onClose}
       className={a.usernameDialog}
-      returnFocus={returnFocus}
     >
       <form className={a.usernameForm} action={save}>
         <ToggleGroup

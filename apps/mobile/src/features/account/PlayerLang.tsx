@@ -4,7 +4,13 @@ import {
   interfaceLangInfo,
 } from "@fluency-arcade/core/i18n/interfaceLangs";
 import { useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import {
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  type ViewStyle,
+} from "react-native";
 import { useTranslations } from "use-intl";
 
 import { PixelArt } from "@/components/ui/PixelArt";
@@ -19,8 +25,6 @@ import { colors, fonts } from "@/theme/theme";
 import { accountStyles } from "./accountStyles";
 import { api } from "./api";
 import { authClient } from "./authClient";
-import { MenuRow } from "./MenuRows";
-import { menuStyles } from "./menuStyles";
 
 /** The web's `SpeakingIcon`: a pixel head in profile, and its speech in gold. */
 const HEAD_ROWS = [
@@ -66,7 +70,7 @@ async function changePlayerLang(lang: InterfaceLang): Promise<boolean> {
 /**
  * I SPEAK's dialog (the web's `PlayerLangDialog`): the player languages,
  * each in its own words, and SAVE. A saved language is read back into the
- * session, then `onSaved` closes the menu.
+ * session, then `onSaved` closes it.
  */
 function PlayerLangDialog({
   lang,
@@ -74,7 +78,7 @@ function PlayerLangDialog({
   onClose,
 }: {
   lang: InterfaceLang;
-  onSaved: (lang: InterfaceLang) => void;
+  onSaved: () => void;
   onClose: () => void;
 }) {
   const t = useTranslations();
@@ -97,13 +101,13 @@ function PlayerLangDialog({
 
     // The session's cookie keeps the account for a few minutes: read it afresh.
     await refetch({ query: { disableCookieCache: true } });
-    onSaved(picked);
+    onSaved();
   };
 
   return (
     <PixelDialog
       title={t("account.playerLang.title")}
-      // Open until the save answers: it may then open the language step.
+      // Open until the save answers.
       onClose={unlessBusy(saving != null, onClose)}
     >
       <View style={styles.body}>
@@ -150,14 +154,12 @@ function PlayerLangDialog({
 }
 
 /**
- * I SPEAK and the player language in its own words (the web's
- * `PlayerLangRow`), opening its dialog over the menu.
+ * I SPEAK on the language step (#1219, the web's `PlayerLangButton`): the
+ * player language in its own words, opening its dialog. Signed in only: a
+ * guest goes by the device's language. Once saved, the step shows the new
+ * language's courses where it is.
  */
-export function PlayerLangRow({
-  onSaved,
-}: {
-  onSaved: (lang: InterfaceLang) => void;
-}) {
+export function PlayerLangButton({ style }: { style?: StyleProp<ViewStyle> }) {
   const t = useTranslations();
   const lang = usePlayerLang();
   const [open, setOpen] = useState(false);
@@ -165,35 +167,28 @@ export function PlayerLangRow({
 
   return (
     <>
-      <MenuRow
-        mark={
+      <PixelButton
+        variant="quiet"
+        icon={
           <View>
-            <PixelArt rows={HEAD_ROWS} px={2} color={colors.ink} />
+            <PixelArt rows={HEAD_ROWS} px={2} color={colors.board} />
             <View style={styles.speech}>
               <PixelArt rows={SPEECH_ROWS} px={2} color={colors.accent} />
             </View>
           </View>
         }
-        name={t("account.menu.playerLang")}
-        value={
-          <Text
-            accessibilityLanguage={lang}
-            numberOfLines={1}
-            style={menuStyles.langValue}
-          >
-            {ownName}
-          </Text>
-        }
-        label={t("account.menu.playerLangAria", { language: ownName })}
+        label={ownName}
+        accessibilityLabel={t("account.playerLang.buttonAria", {
+          language: ownName,
+        })}
         onPress={() => setOpen(true)}
+        style={[styles.button, style]}
+        labelStyle={styles.buttonLabel}
       />
       {open && (
         <PlayerLangDialog
           lang={lang}
-          onSaved={(saved) => {
-            setOpen(false);
-            onSaved(saved);
-          }}
+          onSaved={() => setOpen(false)}
           onClose={() => setOpen(false)}
         />
       )}
@@ -203,6 +198,8 @@ export function PlayerLangRow({
 
 const styles = StyleSheet.create({
   speech: { position: "absolute", top: 0, left: 0 },
+  button: { paddingHorizontal: 12 },
+  buttonLabel: { fontFamily: fonts.words, fontSize: 15 },
   body: { gap: 14, padding: 16 },
   failed: { fontFamily: fonts.words, fontSize: 15, color: colors.rivalInk },
   saveLabel: { fontSize: 16 },

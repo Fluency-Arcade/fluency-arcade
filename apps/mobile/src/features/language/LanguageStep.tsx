@@ -12,6 +12,8 @@ import { useTranslations } from "use-intl";
 
 import { Screen } from "@/components/Screen";
 import { PixelButton } from "@/components/ui/PixelButton";
+import { authClient } from "@/features/account/authClient";
+import { PlayerLangButton } from "@/features/account/PlayerLang";
 import { useSettings } from "@/features/settings/SettingsProvider";
 import { InterfaceText } from "@/i18n/InterfaceText";
 import { goBack } from "@/lib/goBack";
@@ -33,6 +35,8 @@ const LIFT = 6;
  * only place to choose another one (from the hub, with `< BACK`). One flag
  * tile per course for the player language, in its words whatever the
  * chosen course's language (ADR 0037); one course is one tile, centred.
+ * A signed-in player changes that language here with I SPEAK, in the
+ * corner opposite BACK (#1219).
  */
 export function LanguageStep({ withBack = false }: { withBack?: boolean }) {
   const lang = usePlayerLang();
@@ -56,11 +60,14 @@ function Step({ withBack, courses }: { withBack: boolean; courses: string[] }) {
   const t = useTranslations();
   const router = useRouter();
   const { packId, choosePack } = useSettings();
+  const signedIn = authClient.useSession().data != null;
   // Only the player's own pick is state; until then the chosen pack is
-  // picked if it is one of the courses, else the first.
+  // picked if it is one of the courses, else the first. A pick from another
+  // player language's courses (I SPEAK saved) is dropped.
   const [picked, setPicked] = useState<string | null>(null);
+  const kept = picked != null && courses.includes(picked) ? picked : null;
   const value =
-    picked ??
+    kept ??
     (packId != null && courses.includes(packId) ? packId : courses.at(0));
   const { width } = useWindowDimensions();
   const tileWidth = Math.floor(
@@ -78,14 +85,19 @@ function Step({ withBack, courses }: { withBack: boolean; courses: string[] }) {
 
   return (
     <Screen>
-      {withBack && (
-        <PixelButton
-          variant="quiet"
-          label="<"
-          accessibilityLabel={t("nav.backAria")}
-          onPress={() => goBack(router, "/")}
-          style={styles.back}
-        />
+      {(withBack || signedIn) && (
+        <View style={styles.top}>
+          {withBack && (
+            <PixelButton
+              variant="quiet"
+              label="<"
+              accessibilityLabel={t("nav.backAria")}
+              onPress={() => goBack(router, "/")}
+              style={styles.back}
+            />
+          )}
+          {signedIn && <PlayerLangButton style={styles.playerLang} />}
+        </View>
       )}
       <View style={styles.step}>
         <LogoRise />
@@ -166,7 +178,9 @@ function PackTile({
 }
 
 const styles = StyleSheet.create({
-  back: { alignSelf: "flex-start", paddingHorizontal: 12 },
+  top: { flexDirection: "row" },
+  back: { paddingHorizontal: 12 },
+  playerLang: { marginStart: "auto" },
   step: { flex: 1, alignItems: "center", justifyContent: "center", gap: 20 },
   title: {
     fontFamily: fonts.pixelBold,
