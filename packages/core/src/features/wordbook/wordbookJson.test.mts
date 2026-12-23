@@ -58,6 +58,7 @@ const answer = (over: Record<string, unknown> = {}) => ({
       answerMs: 2400,
       trouble: [{ itemId: "t1", right: 2, total: 9, missedLast: 3 }],
       weakTopic: { topic: "food", solid: 31, total: 44 },
+      weakWay: { way: "toTarget", right: 48, rest: 71 },
     },
   },
   missed: 12,
@@ -107,6 +108,11 @@ describe("appWordbookFromJson", () => {
       topic: "food",
       solid: 31,
       total: 44,
+    });
+    assert.deepEqual(read.boards.today.weakWay, {
+      way: "toTarget",
+      right: 48,
+      rest: 71,
     });
   });
 
@@ -213,6 +219,19 @@ describe("appWordbookFromJson", () => {
           today: {
             ...base.boards.today,
             weakTopic: { topic: "nonsense", solid: 1, total: 20 },
+          },
+        },
+      }),
+      null,
+    );
+    assert.equal(
+      appWordbookFromJson({
+        ...base,
+        boards: {
+          ...base.boards,
+          today: {
+            ...base.boards.today,
+            weakWay: { way: "matching", right: 10, rest: 90 },
           },
         },
       }),

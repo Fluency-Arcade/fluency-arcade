@@ -100,6 +100,35 @@ function boardDeck(
   }
 }
 
+/**
+ * The deck DECK opens on for a link that asks for a TYPE (TRIPS YOU UP's
+ * gap sentences, #592): the opening deck when it can be played as that
+ * type, else the first in DECK's order that can, else the opening deck
+ * (TYPE then falls back as for any deck too small). A deck isn't known
+ * while the shelf didn't load, and START then deals, so it counts as one
+ * that can.
+ */
+export function typeOpeningSet(
+  opened: StudySet,
+  type: StudyExercise,
+  s: {
+    shelf: StudyShelf | null;
+    link: BoardLink | null;
+    direction: StudyDirection;
+    difficulty: Difficulty;
+  },
+): StudySet {
+  const playable = (set: StudySet) => {
+    const deck = boardDeck(set, s.shelf, s.link, s.direction, s.difficulty);
+
+    return deck === null || exerciseOpen(type, exerciseWords(type, deck));
+  };
+
+  return playable(opened)
+    ? opened
+    : (boardSets(s.link?.set ?? null).find(playable) ?? opened);
+}
+
 /** Whether a deck has words to deal, or isn't known (the shelf didn't load), so START still deals. */
 export const hasWords = (deck: StudyDeck | null): boolean =>
   deck === null || deck.words > 0;

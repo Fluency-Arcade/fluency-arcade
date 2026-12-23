@@ -969,6 +969,15 @@ export const pl = {
       weakTopicTitle: "NAJSŁABSZY TEMAT",
       weakTopicSolid: "OPANOWANE {solid, number} Z {total, number}",
       weakTopicPlayAria: "Zagraj w Wordbies: {name}",
+      tripsTitle: "NA CZYM SIĘ POTYKASZ",
+      ways: { listening: "Słuchanie", typing: "Pisanie" },
+      tripsRight: "{right, number}% DOBRZE · {rest, number}% W RESZCIE",
+      tripsTyping: "{right, number}% DOBRZE · {rest, number}% PRZY WYBORZE",
+      tripsPlayAria: {
+        wordbies: "Zagraj w Wordbies: {name}",
+        listening: "Zagraj w Taneczny pojedynek: {name}",
+        study: "Ucz się w Strażniku luk: {name}",
+      },
     },
     progress: {
       title: "POSTĘPY",

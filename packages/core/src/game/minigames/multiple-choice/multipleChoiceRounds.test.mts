@@ -13,6 +13,10 @@ import { askableWords, listPacks, loadPack } from "../../../packs/index.ts";
 import type { LanguagePack, WordItem } from "../../../packs/types.ts";
 import type { Direction } from "../../types.ts";
 import {
+  acceptedBases,
+  acceptedTargets,
+} from "../word-strike/wordStrikeRounds.ts";
+import {
   buildChoiceRound,
   distractors,
   multipleChoiceRules,
@@ -134,7 +138,7 @@ describe("distractors", () => {
       }
     }
 
-    assert.ok(dealt.has("싸다") && dealt.has("살다"), [...dealt].join(" "));
+    assert.ok(dealt.has("서다") && dealt.has("살다"), [...dealt].join(" "));
     // Its article left out, as the pack's matching leaves it out: le feu, la peur.
     const french = lookAlikes(frenchPack, "peu");
 
@@ -158,7 +162,12 @@ describe("distractors", () => {
   /** A pack of only these words, ids w0, w1, ... in order. */
   const packOf = (
     pack: LanguagePack,
-    words: { target: string; tier: 1 | 2 | 3; reading?: string }[],
+    words: {
+      target: string;
+      tier: 1 | 2 | 3;
+      reading?: string;
+      wordType?: WordItem["wordType"];
+    }[],
   ): LanguagePack => ({
     ...pack,
     words: words.map((w, i) => ({
@@ -265,6 +274,126 @@ describe("distractors", () => {
 
     assert.equal(found.length, 3);
     assert.ok(found.some((d) => d.tier === 2));
+  });
+
+  const isVerb = (w: WordItem) => w.wordType === "verb";
+
+  it("give a verb only verbs and any other word none, both ways, in a tagged pack", () => {
+    assert.ok(korean);
+
+    for (const word of askableWords(korean)) {
+      assert.ok(word.wordType, `${word.id} has no word type`);
+
+      for (const direction of DIRECTIONS) {
+        const toTarget = direction === "toTarget";
+        const accepted = toTarget
+          ? acceptedTargets(korean, word.base[0])
+          : acceptedBases(korean, word);
+        const lang = toTarget ? korean.meta.target : korean.meta.base;
+        const wrong = distractors(
+          korean,
+          word,
+          RULES.choiceOptions - 1,
+          Math.random,
+          (w) => (toTarget ? w.target : w.base[0]),
+          (text) =>
+            isAcceptedAnswer(text, accepted, korean.matching, lang.code),
+        );
+
+        assert.equal(wrong.length, RULES.choiceOptions - 1, word.id);
+        assert.ok(
+          wrong.every((w) => isVerb(w) === isVerb(word)),
+          `${word.id} (${word.wordType}) ${direction}: ${wrong
+            .map((w) => `${w.target} ${String(w.wordType)}`)
+            .join(", ")}`,
+        );
+      }
+    }
+  });
+
+  it("let nouns, adjectives and other words mix", () => {
+    assert.ok(korean);
+    const small = packOf(korean, [
+      { target: "사과", tier: 1, wordType: "noun" },
+      { target: "사다", tier: 1, wordType: "verb" },
+      { target: "싸다", tier: 1, wordType: "adjective" },
+      { target: "사자", tier: 1, wordType: "noun" },
+      { target: "사이", tier: 1, wordType: "other" },
+    ]);
+    const [apple] = askableWords(small);
+
+    assert.deepEqual(
+      distractors(
+        small,
+        apple,
+        3,
+        Math.random,
+        (w) => w.target,
+        () => false,
+      )
+        .map((d) => d.target)
+        .sort(),
+      ["사이", "사자", "싸다"],
+    );
+  });
+
+  it("fill up with the other words when too few fit", () => {
+    assert.ok(korean);
+    const small = packOf(korean, [
+      { target: "사다", tier: 1, wordType: "verb" },
+      { target: "자다", tier: 1, wordType: "verb" },
+      { target: "사과", tier: 1, wordType: "noun" },
+      { target: "의자", tier: 1, wordType: "noun" },
+      { target: "학교", tier: 1, wordType: "noun" },
+    ]);
+    const [buy] = askableWords(small);
+    const found = distractors(
+      small,
+      buy,
+      3,
+      Math.random,
+      (w) => w.target,
+      () => false,
+    );
+
+    assert.equal(found.length, 3);
+    // The one other verb first, then the nouns closest to it.
+    assert.deepEqual(
+      found.map((d) => d.target),
+      ["자다", "사과", found[2].target],
+    );
+  });
+
+  it("deal an untagged pack's words by look alone", () => {
+    assert.ok(korean);
+    const small = packOf(korean, [
+      { target: "사다", tier: 1 },
+      { target: "사과", tier: 1 },
+      { target: "자다", tier: 1 },
+      { target: "의자", tier: 1 },
+      { target: "학교", tier: 1 },
+    ]);
+    const [buy] = askableWords(small);
+
+    assert.deepEqual(
+      distractors(
+        small,
+        buy,
+        3,
+        Math.random,
+        (w) => w.target,
+        () => false,
+      )
+        .map((d) => d.target)
+        .sort(),
+      ["사과", "의자", "자다"],
+    );
+
+    for (const word of askableWords(small)) {
+      for (const direction of DIRECTIONS) {
+        checkRound(small, word, direction, true);
+      }
+    }
   });
 });
 

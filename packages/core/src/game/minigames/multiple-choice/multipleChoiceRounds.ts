@@ -92,11 +92,32 @@ function lookKey(pack: LanguagePack, item: ChoiceItem): string[] {
 }
 
 /**
+ * Whether a candidate is another kind of word than the item: a verb's wrong
+ * options are verbs and any other word's are not, so a verb among nouns
+ * doesn't give the answer away (#1215). Only a tagged word has a kind; an
+ * untagged item (a phrase, a word of a pack not tagged yet) takes any, and an
+ * untagged candidate only after the tagged ones that fit.
+ */
+function otherKind(item: ChoiceItem, candidate: ChoiceItem): boolean {
+  const typeOf = (x: ChoiceItem) =>
+    x.kind === "word" ? x.wordType : undefined;
+  const type = typeOf(item);
+  const candidateType = typeOf(candidate);
+
+  return (
+    type !== undefined &&
+    (candidateType === undefined ||
+      (candidateType === "verb") !== (type === "verb"))
+  );
+}
+
+/**
  * `distractors` from any pool of the item's kind: a phrase's are other
- * phrases (the daily challenge). Close wrong options: the items whose target
- * forms look or sound most like the item's (fewest letters apart, by
- * `lookKey`), ties by the nearest tier, then at random by `random` (pack
- * order when null).
+ * phrases (the daily challenge). Close wrong options: verbs for a verb and
+ * other words for the rest (`otherKind`), filled with the others when too
+ * few fit; among them the items whose target forms look or sound most like
+ * the item's (fewest letters apart, by `lookKey`), ties by the nearest tier,
+ * then at random by `random` (pack order when null).
  */
 export function nearestDistractors<T extends ChoiceItem>(
   pack: LanguagePack,
@@ -112,11 +133,12 @@ export function nearestDistractors<T extends ChoiceItem>(
     .filter((x) => x.id !== item.id)
     .map((x) => ({
       x,
+      other: Number(otherKind(item, x)),
       apart: editDistance(lookKey(pack, x), key),
       tiers: Math.abs(x.tier - item.tier),
     }));
   const near = (random ? shuffle(pool, random) : pool)
-    .sort((a, b) => a.apart - b.apart || a.tiers - b.tiers)
+    .sort((a, b) => a.other - b.other || a.apart - b.apart || a.tiers - b.tiers)
     .map(({ x }) => x);
   const picked: T[] = [];
 
