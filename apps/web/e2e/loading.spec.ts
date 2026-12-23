@@ -184,6 +184,18 @@ guest("ARCADE: the cards don't move", async ({ page, browser }) => {
   await expectNoShift(page, browser, "/arcade", [list]);
 });
 
+guest("Study hub: the cards don't move", async ({ page, browser }) => {
+  await page.goto("/study");
+  const cards = page.getByRole("navigation", { name: en.study.hubLabel });
+
+  await expectHydrated(cards.getByRole("link").first());
+  // The fallback is the same cards, like the hub's, with no LOADING… status.
+  await expectNoShift(page, browser, "/study", [cards], {
+    status: false,
+    scope: "body",
+  });
+});
+
 const ALL_SIDES = ["x", "y", "width", "height"] as const;
 
 // The language step's shell can't know the player language: its tile area
@@ -315,24 +327,34 @@ const studyFrames = (page: Page, start: Locator) => [
 signedIn(
   "Study: the board's rows, YOUR SESSION and START don't move",
   async ({ page, browser }) => {
-    await page.goto("/study");
+    await page.goto("/study/session");
     const start = page.getByRole("button", {
       name: t("study.studyCount", { n: STUDY.size }),
     });
 
     await expectHydrated(start);
-    await expectNoShift(page, browser, "/study", studyFrames(page, start));
+    await expectNoShift(
+      page,
+      browser,
+      "/study/session",
+      studyFrames(page, start),
+    );
   },
 );
 
 guest(
   "Study as a guest: the locked rows, YOUR SESSION and START don't move",
   async ({ page, browser }) => {
-    await page.goto("/study");
+    await page.goto("/study/session");
     const start = page.getByText(en.study.signInToStudy, { exact: true });
 
     await expect(page.getByText(en.study.guestTitle)).toBeVisible();
-    await expectNoShift(page, browser, "/study", studyFrames(page, start));
+    await expectNoShift(
+      page,
+      browser,
+      "/study/session",
+      studyFrames(page, start),
+    );
   },
 );
 
@@ -369,7 +391,14 @@ guest(
     await expectPainted(arcade, en.arcadePage.lines.wordbies);
     await arcade.context().close();
 
-    const study = await staticShell(page, browser, "/study");
+    const studyHub = await staticShell(page, browser, "/study", {
+      status: false,
+    });
+
+    await expectPainted(studyHub, en.study.wordbook);
+    await studyHub.context().close();
+
+    const study = await staticShell(page, browser, "/study/session");
     // A phone shows YOUR SESSION as a line over START, without its label.
     const phone = (page.viewportSize()?.width ?? 0) < 600;
 

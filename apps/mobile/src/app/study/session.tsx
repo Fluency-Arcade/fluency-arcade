@@ -24,7 +24,7 @@ type Params = Partial<
 >;
 
 /**
- * Study mode (#780), with a linked deck when a link opened it on one: a
+ * Study mode (#780), at `/study/session` under the study hub (#1220), with a linked deck when a link opened it on one: a
  * game over's STUDY MISSED (`?missed=&from=`, #966) or a story mode
  * scene's STUDY step (`?scene=`), DECK opening on it (#1094). From the
  * Wordbook's PRACTISE N DUE (`?deck=due`, as the web's), DECK opens on DUE.

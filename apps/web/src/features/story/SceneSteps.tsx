@@ -79,7 +79,7 @@ export function SceneSteps({
         mark={read ? "done" : null}
       />
       <StepLink
-        href={`/study?scene=${sceneId}`}
+        href={`/study/session?scene=${sceneId}`}
         n={3}
         name={t("story.steps.study")}
         line={t("story.steps.studyLine", { n: words })}

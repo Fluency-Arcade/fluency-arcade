@@ -30,7 +30,7 @@ export const TO_BASE = t("study.board.way", {
 });
 
 /** Study mode, once its board has hydrated. */
-export async function openStudy(page: Page, url = "/study") {
+export async function openStudy(page: Page, url = "/study/session") {
   await page.goto(url);
   await expectHydrated(next(page, en.study.board.deck));
 }

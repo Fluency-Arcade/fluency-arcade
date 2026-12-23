@@ -635,6 +635,29 @@
   container-type: inline-size;
 }
 
+/* The study hub's two cards (#1220): each as wide as one of the hub's four,
+   centred. */
+.hubPair {
+  grid-auto-columns: calc((100% - 3 * 30px * var(--s)) / 4);
+  justify-content: center;
+}
+
+/* On the study hub, boxes hold the room of the hub's coach strip (a
+   `.coach` box) and legal links, and of its taller top bar (the logo, 32
+   art pixels, over BACK's 44px), so its cards sit where and as tall as the
+   hub's. */
+.hubRoomAbove {
+  margin-top: max(
+    0px,
+    calc(32 * round(down, calc(2px * var(--s)), 1px) - 44px * var(--s))
+  );
+}
+
+.hubRoomBelow {
+  flex: none;
+  height: 24px;
+}
+
 .card {
   --focus-shadow: calc(10px * var(--s));
 
@@ -786,6 +809,17 @@
 
   .tilesMany {
     --cols: 3;
+  }
+
+  /* The study hub's rows sit under the top bar: the hub's coach strip is
+     as tall as its tip here, so there is no fixed place to match. */
+  .hubRoomAbove,
+  .hubRoomBelow {
+    display: none;
+  }
+
+  .hub.hubPair {
+    align-content: start;
   }
 
   .hub {

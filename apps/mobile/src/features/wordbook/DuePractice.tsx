@@ -33,7 +33,7 @@ const PLAY_ROWS = [
 
 /**
  * DUE TODAY, as the web's: PRACTISE N DUE opens study mode on DUE
- * (`/study?deck=due`, #1094) in the direction counted
+ * (`/study/session?deck=due`, #1094) in the direction counted
  * here, with about how long it takes and the due tomorrow count under it.
  * Its count is what a practice duel over the DUE items (`duePractice`)
  * could ask. Under `PRACTICE_MIN_MISSED` items it can ask, it is a disabled
@@ -120,7 +120,7 @@ function Practise({
           setStudyBoth(handOff.both);
         }
 
-        router.push({ pathname: "/study", params: { deck: "due" } });
+        router.push({ pathname: "/study/session", params: { deck: "due" } });
       }}
       style={styles.practise}
       labelStyle={styles.name}

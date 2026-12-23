@@ -792,6 +792,7 @@ export const ja = {
   },
   study: {
     pageTitle: "学習",
+    hubLabel: "学習メニュー",
     title: "学習",
     sessionTitle: "学習・{set}",
     flashcards: "フラッシュカード",

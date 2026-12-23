@@ -1,6 +1,6 @@
 /**
  * STUDY MISSED's address (#925): a game over's missed items as
- * `/study?missed=&from=`, and study mode reading them back, on the web and
+ * `/study/session?missed=&from=`, and study mode reading them back, on the web and
  * in the phone app.
  */
 import { STUDY } from "../../config/game.ts";
@@ -21,10 +21,10 @@ export type MissedSet = { itemIds: readonly string[]; from: MissedFrom };
 export const studyMissedHref = (
   itemIds: readonly string[],
   from: MissedFrom,
-): `/study?${string}` =>
-  `/study?missed=${encodeURIComponent(itemIds.join(","))}&from=${encodeURIComponent(from === "daily" ? from : GAME_SLUGS[from])}`;
+): `/study/session?${string}` =>
+  `/study/session?missed=${encodeURIComponent(itemIds.join(","))}&from=${encodeURIComponent(from === "daily" ? from : GAME_SLUGS[from])}`;
 
-/** `/study?missed=&from=` read back: null without items or a known game. */
+/** `/study/session?missed=&from=` read back: null without items or a known game. */
 export function missedOfParams(
   params: Partial<Record<"missed" | "from", string | string[] | undefined>>,
 ): MissedSet | null {

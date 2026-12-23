@@ -1,27 +1,11 @@
-import { sceneWordIds } from "@fluency-arcade/core/features/story/scenes";
-import {
-  missedOfParams,
-  studyMissedHref,
-} from "@fluency-arcade/core/features/study/missedLink";
-import { studyDeckOf } from "@fluency-arcade/core/features/study/studyExercises";
-import { missedStudyIds } from "@fluency-arcade/core/features/study/studySets";
-import { modeName } from "@fluency-arcade/core/game/modeName";
-import { loadPack, loadScenes } from "@fluency-arcade/core/packs/index";
+import { DEFAULT_INTERFACE_LANG } from "@fluency-arcade/core/i18n/interfaceLangs";
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
 import { InScreen } from "@/components/InScreen";
 import { AreaFallback } from "@/components/ScreenFallbacks";
-import { shownPackId } from "@/features/language/packCookie";
-import { readChosenPack } from "@/features/language/server/chosenPack";
-import { loadStudyShelf } from "@/features/study/server/data/studyShelf";
-import type { LinkedSet } from "@/features/study/studyDealing";
-import { StudyScreen } from "@/features/study/StudyScreen";
-import {
-  StudyBarSkeleton,
-  StudySkeleton,
-} from "@/features/study/StudySkeleton";
+import { AreaScreen } from "@/features/hub/AreaScreen";
+import { StudyHubCards } from "@/features/study/StudyHubCards";
 import { getShellTranslations } from "@/i18n/shellTranslations";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -29,108 +13,30 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return {
     title: t("study.pageTitle"),
-    // Account-only: kept out of search, but crawlable so the noindex is read.
+    // Its two places are account-only: kept out of search, but crawlable so the noindex is read.
     robots: { index: false },
   };
 }
 
 /**
- * Study mode (#764, #1090): the shell is static, the top bar over the
- * options board's skeleton; the screen streams in once the chosen pack,
- * the account and its decks are read (ADR 0018).
+ * The study hub (#1220), the hub's STUDY card: STUDY and WORDBOOK under the
+ * shared top bar. It reads no study data, so the fallback is the same cards;
+ * only the top bar's corner and the course's language stream in.
  */
-export default function StudyPage({ searchParams }: PageProps<"/study">) {
+export default function StudyHubPage() {
   return (
     <Suspense
       fallback={
-        <AreaFallback screen="study" status={<StudyBarSkeleton />}>
-          <StudySkeleton />
+        <AreaFallback screen="studyHub">
+          <StudyHubCards locale={DEFAULT_INTERFACE_LANG} />
         </AreaFallback>
       }
     >
       <InScreen>
-        <Shelf searchParams={searchParams} />
+        <AreaScreen screen="studyHub">
+          <StudyHubCards />
+        </AreaScreen>
       </InScreen>
     </Suspense>
   );
-}
-
-async function Shelf({
-  searchParams,
-}: Pick<PageProps<"/study">, "searchParams">) {
-  // Before a language is chosen study mode, like the top bar, shows the default pack.
-  const packId = shownPackId(await readChosenPack());
-  const params = await searchParams;
-  const [shelf, linked] = await Promise.all([
-    readShelf(packId),
-    linkedSet(packId, params),
-  ]);
-
-  // `?deck=due`, from the Wordbook's PRACTISE N DUE (#786): DECK opens on DUE.
-  return (
-    <StudyScreen
-      shelf={shelf}
-      linked={linked}
-      opening={linked ? linked.set : params.deck === "due" ? "due" : null}
-    />
-  );
-}
-
-/**
- * The deck a link asks for: a game over's STUDY MISSED (`?missed=&from=`,
- * #925), the missed words the pack has, or a story mode scene's STUDY step
- * (`?scene=`), the pack's scene if it has that one. Null for neither, or
- * nothing to deal.
- */
-async function linkedSet(
-  packId: string,
-  params: Awaited<PageProps<"/study">["searchParams"]>,
-): Promise<LinkedSet | null> {
-  const missed = missedOfParams(params);
-
-  if (missed) {
-    const [pack, t] = await Promise.all([loadPack(packId), getTranslations()]);
-    const itemIds = missedStudyIds(pack, missed.itemIds);
-    const game =
-      missed.from === "daily"
-        ? t("study.missedInDaily")
-        : modeName(t, missed.from);
-
-    return itemIds.length > 0
-      ? {
-          set: "missed",
-          itemIds,
-          name: t("study.missedIn", { game }),
-          deck: studyDeckOf(pack, itemIds),
-          href: studyMissedHref(itemIds, missed.from),
-        }
-      : null;
-  }
-
-  const [scenes, pack] = await Promise.all([
-    loadScenes(packId),
-    loadPack(packId),
-  ]);
-  const scene = scenes.find((s) => s.id === params.scene);
-
-  return scene
-    ? {
-        set: "scene",
-        id: scene.id,
-        name: scene.name,
-        deck: studyDeckOf(pack, sceneWordIds(scene)),
-        href: `/study?scene=${scene.id}`,
-      }
-    : null;
-}
-
-async function readShelf(packId: string) {
-  try {
-    return await loadStudyShelf(packId);
-  } catch (error) {
-    // The decks show without counts, STUDY still deals; the cause goes to the server log.
-    console.error(error);
-
-    return null;
-  }
 }

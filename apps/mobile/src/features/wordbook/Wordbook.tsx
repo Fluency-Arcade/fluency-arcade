@@ -62,7 +62,7 @@ export function Wordbook({ packId }: { packId: string }) {
               variant="quiet"
               label="<"
               accessibilityLabel={t("nav.backAria")}
-              onPress={() => goBack(router, "/")}
+              onPress={() => goBack(router, "/study")}
               style={wordbookStyles.back}
             />
           </View>
