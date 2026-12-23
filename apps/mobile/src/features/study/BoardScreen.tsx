@@ -35,6 +35,7 @@ export function BoardScreen({
       <AreaHeader
         title={t("study.title")}
         strip={colors.player}
+        back="/study"
         status={<WordbookLink />}
       />
       <ScrollView

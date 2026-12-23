@@ -94,7 +94,7 @@ export function SceneSteps({
         name={t("story.steps.study")}
         line={t("story.steps.studyLine", { n: words })}
         mark="out"
-        onPress={() => router.push(`/study?scene=${sceneId}`)}
+        onPress={() => router.push(`/study/session?scene=${sceneId}`)}
       />
     </View>
   );
