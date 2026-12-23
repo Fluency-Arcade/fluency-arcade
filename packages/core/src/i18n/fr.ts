@@ -864,7 +864,6 @@ export const fr = {
     guestTitle: "ÉTUDIE TES MOTS",
     guestBody:
       "Connecte-toi pour étudier les cartes à revoir et les nouveaux mots du pack, en cartes mémoire ou en jeu. Tu peux toujours jouer en invité.",
-    signInToStudy: "SE CONNECTER POUR ÉTUDIER",
     backAria: "Retour à l'écran d'étude",
     loadFailed:
       "Impossible de charger les cartes. Vérifie ta connexion et réessaie.",

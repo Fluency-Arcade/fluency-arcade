@@ -836,7 +836,6 @@ export const pl = {
     guestTitle: "UCZ SIĘ SWOICH SŁÓW",
     guestBody:
       "Zaloguj się, żeby uczyć się kart do powtórki i nowych słów z zestawu, jako fiszki albo w grze. Nadal możesz grać jako gość.",
-    signInToStudy: "ZALOGUJ SIĘ, ŻEBY SIĘ UCZYĆ",
     backAria: "Wróć do ekranu nauki",
     loadFailed:
       "Nie udało się wczytać kart. Sprawdź połączenie i spróbuj ponownie.",

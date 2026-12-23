@@ -848,7 +848,6 @@ export const ko = {
     guestTitle: "내 단어 공부하기",
     guestBody:
       "로그인하면 복습할 카드와 팩의 새 단어를 플래시카드나 게임으로 공부할 수 있어요. 게스트로도 계속 게임할 수 있어요.",
-    signInToStudy: "로그인하고 공부하기",
     backAria: "공부 화면으로 돌아가기",
     loadFailed: "카드를 불러오지 못했어요. 연결을 확인하고 다시 해 보세요.",
     count: "{n} / {total}",

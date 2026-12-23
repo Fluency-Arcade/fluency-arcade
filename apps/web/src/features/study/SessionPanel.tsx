@@ -14,8 +14,8 @@ import { use, useId } from "react";
 import { WordWithReading } from "../../components/LangSpan";
 import { useMenuScreen } from "../../components/MenuScreen";
 import { Button } from "../../components/ui/Button";
+import { GuestAsk } from "./GuestAsk";
 
-import u from "../../components/ui/ui.module.css";
 import b from "./board.module.css";
 
 /**
@@ -23,7 +23,9 @@ import b from "./board.module.css";
  * TYPE · DIRECTION, the first card's front, about how many minutes at the
  * account's average answer time (`answerMs`; null when unknown), and START
  * as STUDY N. On a phone it is one line over START, pinned to the bottom.
- * A guest's START is SIGN IN TO STUDY, locked.
+ * A guest's START is SIGN IN, which opens sign-in (#1255); with no deck
+ * known (from the hub) the sign-in ask stands where the size and card
+ * would be.
  */
 export function SessionPanel({
   choice,
@@ -46,6 +48,7 @@ export function SessionPanel({
   const { account } = useMenuScreen();
   const labelId = useId();
   const locked = account.user == null;
+  const asking = locked && deck === null;
   const empty = deck?.words === 0;
   const summary = t("study.board.summary", {
     deck: t(`study.sets.${choice.set}`),
@@ -60,11 +63,20 @@ export function SessionPanel({
       <h2 id={labelId} className={b.sessionLabel}>
         {t("study.board.session")}
       </h2>
-      <span className={b.big}>{locked || empty ? "–" : choice.size}</span>
-      <span className={b.meta}>{summary}</span>
-      <span className={b.preview}>
-        {!locked && deck && <Preview deck={deck} choice={choice} />}
-      </span>
+      {asking ? (
+        <>
+          <span className={b.meta}>{summary}</span>
+          <GuestAsk at="session" />
+        </>
+      ) : (
+        <>
+          <span className={b.big}>{empty ? "–" : choice.size}</span>
+          <span className={b.meta}>{summary}</span>
+          <span className={b.preview}>
+            {deck && <Preview deck={deck} choice={choice} />}
+          </span>
+        </>
+      )}
       <span className={b.meta}>
         {min !== null && t("study.board.minutes", { min })}
       </span>
@@ -73,32 +85,62 @@ export function SessionPanel({
           ? summary
           : t("study.board.summaryMinutes", { summary, min })}
       </span>
-      {locked ? (
-        <span className={`${u.button} ${b.start} ${b.startOff}`}>
-          {t("study.signInToStudy")}
-        </span>
-      ) : (
-        <Button
-          variant="primary"
-          className={`${b.start} ${empty ? b.startOff : ""}`}
-          aria-disabled={empty || dealing}
-          onClick={() => {
-            if (!empty && !dealing) {
-              onStart();
-            }
-          }}
-        >
-          {empty ? (
-            t("study.board.nothing")
-          ) : (
-            <>
-              <span className={b.play} aria-hidden="true" />
-              {t("study.studyCount", { n: choice.size })}
-            </>
-          )}
-        </Button>
-      )}
+      <SessionStart
+        locked={locked}
+        empty={empty}
+        dealing={dealing}
+        size={choice.size}
+        onStart={onStart}
+      />
     </section>
+  );
+}
+
+/** START as STUDY N, greyed with nothing to deal, and a guest's SIGN IN, which opens sign-in. */
+function SessionStart({
+  locked,
+  empty,
+  dealing,
+  size,
+  onStart,
+}: {
+  locked: boolean;
+  empty: boolean;
+  dealing: boolean;
+  size: number;
+  onStart: () => void;
+}) {
+  const t = useTranslations();
+  const { openSignIn } = useMenuScreen();
+
+  if (locked) {
+    return (
+      <Button variant="primary" className={b.start} onClick={openSignIn}>
+        {t("account.signIn")}
+      </Button>
+    );
+  }
+
+  return (
+    <Button
+      variant="primary"
+      className={`${b.start} ${empty ? b.startOff : ""}`}
+      aria-disabled={empty || dealing}
+      onClick={() => {
+        if (!empty && !dealing) {
+          onStart();
+        }
+      }}
+    >
+      {empty ? (
+        t("study.board.nothing")
+      ) : (
+        <>
+          <span className={b.play} aria-hidden="true" />
+          {t("study.studyCount", { n: size })}
+        </>
+      )}
+    </Button>
   );
 }
 

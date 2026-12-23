@@ -361,9 +361,13 @@ guest(
   "Study as a guest: the locked rows, YOUR SESSION and START don't move",
   async ({ page, browser }) => {
     await page.goto("/study/session");
-    const start = page.getByText(en.study.signInToStudy, { exact: true });
+    const start = page
+      .getByRole("main")
+      .getByRole("button", { name: en.account.signIn, exact: true });
 
-    await expect(page.getByText(en.study.guestTitle)).toBeVisible();
+    await expect(
+      page.getByText(en.study.guestTitle).locator("visible=true"),
+    ).toBeVisible();
     await expectNoShift(
       page,
       browser,
