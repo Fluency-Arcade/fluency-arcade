@@ -1,0 +1,759 @@
+[
+  {
+    "id": "phrase.hello",
+    "kind": "phrase",
+    "target": "Hallo.",
+    "base": [
+      "Hello.",
+      "Hi."
+    ],
+    "tier": 1
+  },
+  {
+    "id": "phrase.good-morning",
+    "kind": "phrase",
+    "target": "Guten Morgen.",
+    "base": [
+      "Good morning."
+    ],
+    "tier": 1
+  },
+  {
+    "id": "phrase.good-day",
+    "kind": "phrase",
+    "target": "Guten Tag.",
+    "base": [
+      "Good day."
+    ],
+    "tier": 1
+  },
+  {
+    "id": "phrase.good-evening",
+    "kind": "phrase",
+    "target": "Guten Abend.",
+    "base": [
+      "Good evening."
+    ],
+    "tier": 1
+  },
+  {
+    "id": "phrase.good-night",
+    "kind": "phrase",
+    "target": "Gute Nacht.",
+    "base": [
+      "Good night."
+    ],
+    "tier": 1
+  },
+  {
+    "id": "phrase.goodbye",
+    "kind": "phrase",
+    "target": "Auf Wiedersehen.",
+    "base": [
+      "Goodbye."
+    ],
+    "tier": 1
+  },
+  {
+    "id": "phrase.bye",
+    "kind": "phrase",
+    "target": "Tschüss.",
+    "base": [
+      "Bye."
+    ],
+    "tier": 1
+  },
+  {
+    "id": "phrase.see-you-tomorrow",
+    "kind": "phrase",
+    "target": "Bis morgen.",
+    "base": [
+      "See you tomorrow."
+    ],
+    "tier": 1
+  },
+  {
+    "id": "phrase.see-you-later",
+    "kind": "phrase",
+    "target": "Bis später.",
+    "base": [
+      "See you later."
+    ],
+    "tier": 1
+  },
+  {
+    "id": "phrase.thank-you-very-much",
+    "kind": "phrase",
+    "target": "Danke schön.",
+    "base": [
+      "Thank you very much.",
+      "Thanks a lot."
+    ],
+    "tier": 1
+  },
+  {
+    "id": "phrase.youre-welcome",
+    "kind": "phrase",
+    "target": "Bitte schön.",
+    "base": [
+      "You're welcome.",
+      "Here you are."
+    ],
+    "tier": 1
+  },
+  {
+    "id": "phrase.excuse-me",
+    "kind": "phrase",
+    "target": "Entschuldigung.",
+    "base": [
+      "Excuse me."
+    ],
+    "tier": 1
+  },
+  {
+    "id": "phrase.im-sorry",
+    "kind": "phrase",
+    "target": "Es tut mir leid.",
+    "base": [
+      "I'm sorry."
+    ],
+    "tier": 1
+  },
+  {
+    "id": "phrase.how-are-you-formal",
+    "kind": "phrase",
+    "target": "Wie geht es Ihnen?",
+    "base": [
+      "How are you? (formal)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "phrase.how-are-you-informal",
+    "kind": "phrase",
+    "target": "Wie geht's?",
+    "base": [
+      "How are you? (informal)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "phrase.im-fine",
+    "kind": "phrase",
+    "target": "Mir geht es gut.",
+    "base": [
+      "I'm fine.",
+      "I'm doing well."
+    ],
+    "tier": 1
+  },
+  {
+    "id": "phrase.what-is-your-name-formal",
+    "kind": "phrase",
+    "target": "Wie heißen Sie?",
+    "base": [
+      "What is your name? (formal)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "phrase.what-is-your-name-informal",
+    "kind": "phrase",
+    "target": "Wie heißt du?",
+    "base": [
+      "What is your name? (informal)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "phrase.my-name-is-anna",
+    "kind": "phrase",
+    "target": "Ich heiße Anna.",
+    "base": [
+      "My name is Anna."
+    ],
+    "tier": 1
+  },
+  {
+    "id": "phrase.where-do-you-come-from",
+    "kind": "phrase",
+    "target": "Woher kommen Sie?",
+    "base": [
+      "Where do you come from? (formal)"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "phrase.i-come-from-england",
+    "kind": "phrase",
+    "target": "Ich komme aus England.",
+    "base": [
+      "I come from England."
+    ],
+    "tier": 1
+  },
+  {
+    "id": "phrase.i-speak-a-little-german",
+    "kind": "phrase",
+    "target": "Ich spreche ein bisschen Deutsch.",
+    "base": [
+      "I speak a little German."
+    ],
+    "tier": 1
+  },
+  {
+    "id": "phrase.do-you-speak-english",
+    "kind": "phrase",
+    "target": "Sprechen Sie Englisch?",
+    "base": [
+      "Do you speak English?"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "phrase.i-dont-understand",
+    "kind": "phrase",
+    "target": "Ich verstehe nicht.",
+    "base": [
+      "I don't understand."
+    ],
+    "tier": 1
+  },
+  {
+    "id": "phrase.once-more-please",
+    "kind": "phrase",
+    "target": "Noch einmal, bitte.",
+    "base": [
+      "Once more, please.",
+      "Again, please."
+    ],
+    "tier": 1
+  },
+  {
+    "id": "phrase.slower-please",
+    "kind": "phrase",
+    "target": "Langsamer, bitte.",
+    "base": [
+      "Slower, please."
+    ],
+    "tier": 1
+  },
+  {
+    "id": "phrase.pardon",
+    "kind": "phrase",
+    "target": "Wie bitte?",
+    "base": [
+      "Pardon?",
+      "What did you say?"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "phrase.yes-gladly",
+    "kind": "phrase",
+    "target": "Ja, gern.",
+    "base": [
+      "Yes, gladly.",
+      "Yes, please."
+    ],
+    "tier": 1
+  },
+  {
+    "id": "phrase.no-thank-you",
+    "kind": "phrase",
+    "target": "Nein, danke.",
+    "base": [
+      "No, thank you."
+    ],
+    "tier": 1
+  },
+  {
+    "id": "phrase.cheers",
+    "kind": "phrase",
+    "target": "Zum Wohl!",
+    "base": [
+      "Cheers!"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "phrase.enjoy-your-meal",
+    "kind": "phrase",
+    "target": "Guten Appetit!",
+    "base": [
+      "Enjoy your meal.",
+      "Bon appétit."
+    ],
+    "tier": 1
+  },
+  {
+    "id": "phrase.how-much-does-that-cost",
+    "kind": "phrase",
+    "target": "Wie viel kostet das?",
+    "base": [
+      "How much does that cost?"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.where-is-the-toilet",
+    "kind": "phrase",
+    "target": "Wo ist die Toilette?",
+    "base": [
+      "Where is the toilet?"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.i-would-like-a-coffee",
+    "kind": "phrase",
+    "target": "Ich hätte gern einen Kaffee.",
+    "base": [
+      "I would like a coffee."
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.the-bill-please",
+    "kind": "phrase",
+    "target": "Die Rechnung, bitte.",
+    "base": [
+      "The bill, please."
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.id-like-to-pay-please",
+    "kind": "phrase",
+    "target": "Zahlen, bitte.",
+    "base": [
+      "I'd like to pay, please."
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.i-would-like-to-order",
+    "kind": "phrase",
+    "target": "Ich möchte bestellen.",
+    "base": [
+      "I would like to order."
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.do-you-have-a-table",
+    "kind": "phrase",
+    "target": "Haben Sie einen Tisch für zwei?",
+    "base": [
+      "Do you have a table for two?"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.a-table-for-two-please",
+    "kind": "phrase",
+    "target": "Ein Tisch für zwei, bitte.",
+    "base": [
+      "A table for two, please."
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.i-have-a-reservation",
+    "kind": "phrase",
+    "target": "Ich habe eine Reservierung.",
+    "base": [
+      "I have a reservation."
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.i-am-a-vegetarian",
+    "kind": "phrase",
+    "target": "Ich bin Vegetarier.",
+    "base": [
+      "I am a vegetarian."
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.that-tastes-good",
+    "kind": "phrase",
+    "target": "Das schmeckt gut.",
+    "base": [
+      "That tastes good."
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.i-need-help",
+    "kind": "phrase",
+    "target": "Ich brauche Hilfe.",
+    "base": [
+      "I need help."
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.can-you-help-me",
+    "kind": "phrase",
+    "target": "Können Sie mir helfen?",
+    "base": [
+      "Can you help me?"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.where-is-the-train-station",
+    "kind": "phrase",
+    "target": "Wo ist der Bahnhof?",
+    "base": [
+      "Where is the train station?"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.is-it-far-from-here",
+    "kind": "phrase",
+    "target": "Ist es weit von hier?",
+    "base": [
+      "Is it far from here?"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.go-straight-ahead",
+    "kind": "phrase",
+    "target": "Gehen Sie geradeaus.",
+    "base": [
+      "Go straight ahead."
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.turn-left",
+    "kind": "phrase",
+    "target": "Biegen Sie links ab.",
+    "base": [
+      "Turn left."
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.turn-right",
+    "kind": "phrase",
+    "target": "Biegen Sie rechts ab.",
+    "base": [
+      "Turn right."
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.a-ticket-to-berlin-please",
+    "kind": "phrase",
+    "target": "Eine Fahrkarte nach Berlin, bitte.",
+    "base": [
+      "A ticket to Berlin, please."
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.when-does-the-next-train",
+    "kind": "phrase",
+    "target": "Wann fährt der nächste Zug?",
+    "base": [
+      "When does the next train leave?"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.which-platform-does-the-train",
+    "kind": "phrase",
+    "target": "Von welchem Gleis fährt der Zug?",
+    "base": [
+      "Which platform does the train leave from?"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.what-time-is-it",
+    "kind": "phrase",
+    "target": "Wie spät ist es?",
+    "base": [
+      "What time is it?"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.it-is-half-past-two",
+    "kind": "phrase",
+    "target": "Es ist halb drei.",
+    "base": [
+      "It is half past two."
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.i-am-hungry",
+    "kind": "phrase",
+    "target": "Ich habe Hunger.",
+    "base": [
+      "I am hungry."
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.i-am-thirsty",
+    "kind": "phrase",
+    "target": "Ich habe Durst.",
+    "base": [
+      "I am thirsty."
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.i-am-tired",
+    "kind": "phrase",
+    "target": "Ich bin müde.",
+    "base": [
+      "I am tired."
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.i-am-cold",
+    "kind": "phrase",
+    "target": "Mir ist kalt.",
+    "base": [
+      "I am cold."
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.i-am-hot",
+    "kind": "phrase",
+    "target": "Mir ist heiß.",
+    "base": [
+      "I am hot."
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.i-have-a-headache",
+    "kind": "phrase",
+    "target": "Ich habe Kopfschmerzen.",
+    "base": [
+      "I have a headache."
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.i-need-a-doctor",
+    "kind": "phrase",
+    "target": "Ich brauche einen Arzt.",
+    "base": [
+      "I need a doctor."
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.i-am-looking-for-a",
+    "kind": "phrase",
+    "target": "Ich suche ein Hotel.",
+    "base": [
+      "I am looking for a hotel."
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.do-you-have-a-room",
+    "kind": "phrase",
+    "target": "Haben Sie ein Zimmer frei?",
+    "base": [
+      "Do you have a room available?"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.that-comes-to-ten-euros",
+    "kind": "phrase",
+    "target": "Das macht zehn Euro.",
+    "base": [
+      "That comes to ten euros."
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.i-dont-know",
+    "kind": "phrase",
+    "target": "Ich weiß es nicht.",
+    "base": [
+      "I don't know."
+    ],
+    "tier": 3
+  },
+  {
+    "id": "phrase.i-dont-mind",
+    "kind": "phrase",
+    "target": "Das ist mir egal.",
+    "base": [
+      "I don't mind.",
+      "I don't care."
+    ],
+    "tier": 3
+  },
+  {
+    "id": "phrase.i-like-that",
+    "kind": "phrase",
+    "target": "Das finde ich gut.",
+    "base": [
+      "I like that.",
+      "I think that's good."
+    ],
+    "tier": 3
+  },
+  {
+    "id": "phrase.i-am-looking-forward-to",
+    "kind": "phrase",
+    "target": "Ich freue mich auf das Wochenende.",
+    "base": [
+      "I am looking forward to the weekend."
+    ],
+    "tier": 3
+  },
+  {
+    "id": "phrase.can-you-please-help-me",
+    "kind": "phrase",
+    "target": "Kannst du mir bitte helfen?",
+    "base": [
+      "Can you please help me? (informal)"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "phrase.what-are-you-doing-at",
+    "kind": "phrase",
+    "target": "Was machst du am Wochenende?",
+    "base": [
+      "What are you doing at the weekend?"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "phrase.i-have-been-learning-german",
+    "kind": "phrase",
+    "target": "Ich lerne seit einem Jahr Deutsch.",
+    "base": [
+      "I have been learning German for a year."
+    ],
+    "tier": 3
+  },
+  {
+    "id": "phrase.there-is-a-problem",
+    "kind": "phrase",
+    "target": "Es gibt ein Problem.",
+    "base": [
+      "There is a problem."
+    ],
+    "tier": 3
+  },
+  {
+    "id": "phrase.no-idea",
+    "kind": "phrase",
+    "target": "Keine Ahnung.",
+    "base": [
+      "No idea."
+    ],
+    "tier": 3
+  },
+  {
+    "id": "phrase.thats-right",
+    "kind": "phrase",
+    "target": "Das stimmt.",
+    "base": [
+      "That's right."
+    ],
+    "tier": 3
+  },
+  {
+    "id": "phrase.happy-birthday",
+    "kind": "phrase",
+    "target": "Alles Gute zum Geburtstag!",
+    "base": [
+      "Happy birthday!"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "phrase.good-luck",
+    "kind": "phrase",
+    "target": "Viel Glück!",
+    "base": [
+      "Good luck!"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "phrase.get-well-soon",
+    "kind": "phrase",
+    "target": "Gute Besserung!",
+    "base": [
+      "Get well soon."
+    ],
+    "tier": 3
+  },
+  {
+    "id": "phrase.bless-you",
+    "kind": "phrase",
+    "target": "Gesundheit!",
+    "base": [
+      "Bless you."
+    ],
+    "tier": 3
+  },
+  {
+    "id": "phrase.congratulations",
+    "kind": "phrase",
+    "target": "Herzlichen Glückwunsch!",
+    "base": [
+      "Congratulations!"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "phrase.merry-christmas",
+    "kind": "phrase",
+    "target": "Frohe Weihnachten!",
+    "base": [
+      "Merry Christmas!"
+    ],
+    "tier": 3
+  },
+  {
+    "id": "phrase.i-have-to-go-now",
+    "kind": "phrase",
+    "target": "Ich muss jetzt gehen.",
+    "base": [
+      "I have to go now."
+    ],
+    "tier": 3
+  },
+  {
+    "id": "phrase.sorry-for-being-late",
+    "kind": "phrase",
+    "target": "Entschuldigen Sie die Verspätung.",
+    "base": [
+      "Sorry for being late."
+    ],
+    "tier": 3
+  },
+  {
+    "id": "phrase.can-you-repeat-that-please",
+    "kind": "phrase",
+    "target": "Können Sie das bitte wiederholen?",
+    "base": [
+      "Can you repeat that, please?"
+    ],
+    "tier": 3
+  }
+]
