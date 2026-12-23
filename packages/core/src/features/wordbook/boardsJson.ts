@@ -53,15 +53,17 @@ const isTodayRest = (
   v.trouble.every(isTroubleWord) &&
   (v.weakTopic === null || isWeakTopic(v.weakTopic));
 
-/** FOCUS TODAY, a weak way sent null or not at all read as none; undefined when it doesn't read. */
+/**
+ * FOCUS TODAY, a weak way sent null, not at all, or in a shape this core
+ * doesn't know (a way a later release adds) read as none, so only TRIPS
+ * YOU UP is left out; undefined when the rest doesn't read.
+ */
 function todayFromJson(v: unknown): FocusToday | undefined {
   if (!isTodayRest(v)) {
     return undefined;
   }
 
-  const weakWay = v.weakWay ?? null;
-
-  return weakWay === null || isWeakWay(weakWay) ? { ...v, weakWay } : undefined;
+  return { ...v, weakWay: isWeakWay(v.weakWay) ? v.weakWay : null };
 }
 
 /** FOCUS TODAY and PROGRESS as the mobile app's Wordbook route sends them; null when they don't read. */
