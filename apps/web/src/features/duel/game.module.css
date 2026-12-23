@@ -1161,6 +1161,21 @@
     box-shadow: none;
   }
 
+  /* START sits where it does in the other arcade games (round 65): the
+     ready layer's insets grow by the frame they still have, the screen's
+     padding and gap and the board's border. */
+  .edgeScreen .readyLayer {
+    --ready-top: calc(100px + 38px * var(--s) + 4px);
+    --ready-bottom: calc(194px + 24px * var(--s) + 4px);
+  }
+
+  @media (width <= 520px) {
+    .edgeScreen .readyLayer {
+      --ready-top: calc(100px + 24px);
+      --ready-bottom: calc(194px + 14px);
+    }
+  }
+
   /* Short, as with the keyboard up: the HUD gives up its spacing too. */
   @container duel (max-height: 472px) {
     .edgeScreen .hud {
