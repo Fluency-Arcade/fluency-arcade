@@ -7,7 +7,7 @@ import { en } from "@fluency-arcade/core/i18n/en";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import { expect, type Page } from "@playwright/test";
 
-import { openSettings } from "./fixtures/chips";
+import { openSettings, settingValue } from "./fixtures/chips";
 import { PACK } from "./fixtures/guest";
 import { right, seedHistory, WORDS, wrong } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
@@ -18,7 +18,8 @@ import { group, openWordbook } from "./fixtures/wordbook";
 /**
  * FOCUS TODAY and PROGRESS over the Wordbook's list (#599, #661): a new
  * account's first week, the trouble words, the weakest topic and its PLAY
- * into Wordbies (#1033), DUE TODAY following the search,
+ * into Wordbies (#1033), TRIPS YOU UP and its PLAY (#592), DUE TODAY
+ * following the search,
  * PROGRESS's counts jumping to their groups over its weekly charts, and
  * the charts' oldest bar named by its own week.
  */
@@ -40,6 +41,9 @@ test("a new account sees its first week and nothing to practise yet", async ({
   await expect(focus(page).getByText(en.wordbook.focus.nothing)).toBeVisible();
   await expect(
     focus(page).getByRole("group", { name: en.wordbook.focus.weakTopicTitle }),
+  ).toHaveCount(0);
+  await expect(
+    focus(page).getByRole("group", { name: en.wordbook.focus.tripsTitle }),
   ).toHaveCount(0);
   await expect(
     focus(page).getByRole("link", { name: en.wordbook.play }),
@@ -117,6 +121,65 @@ test("WEAKEST TOPIC is the played topic with the lowest SOLID share, and PLAY op
   await expect(
     page.getByRole("dialog").getByRole("combobox", { name: en.topics.label }),
   ).toHaveValue(weak.topic);
+});
+
+test("TRIPS YOU UP names the weak way with both shares, and PLAY opens Wordbies in that direction", async ({
+  page,
+  signedIn,
+}) => {
+  const pack = await loadPack(PACK);
+  const words = WORDS.slice(0, 20);
+  const toBase = (w: (typeof WORDS)[number], i: number) => ({
+    ...(i % 2 ? wrong(w) : right(w)),
+    promptKind: "toBase" as const,
+  });
+
+  // Half right from the target language, all right into it.
+  await seedHistory(signedIn.id, [
+    { daysAgo: 1, answerBy: "type", rounds: words.map(right) },
+    {
+      daysAgo: 1,
+      direction: "toBase",
+      answerBy: "type",
+      rounds: words.map(toBase),
+    },
+  ]);
+  await openWordbook(page);
+
+  const part = focus(page).getByRole("group", {
+    name: en.wordbook.focus.tripsTitle,
+  });
+  const { base, target } = pack.meta;
+  const name = t("practice.directionWay", {
+    from: target.name,
+    to: base.name,
+  });
+
+  await expect(part).toContainText(name.toUpperCase());
+  await expect(part).toContainText(
+    t("wordbook.focus.tripsRight", { right: 50, rest: 100 }),
+  );
+
+  const play = part.getByRole("link", {
+    name: t("wordbook.focus.tripsPlayAria.wordbies", {
+      name: name.toLowerCase(),
+    }),
+  });
+
+  await expectHydrated(play);
+  await play.click();
+  await expect(page).toHaveURL(/\/arcade\/wordbies$/);
+  await openSettings(page);
+  await expect(
+    settingValue(
+      page,
+      en.readyChips.directionLabel,
+      t("readyChips.direction", {
+        from: target.code.toUpperCase(),
+        to: base.code.toUpperCase(),
+      }),
+    ),
+  ).toBeChecked();
 });
 
 test("PROGRESS's counts jump to their groups, over its weekly charts", async ({

@@ -1,7 +1,11 @@
 import { randomUUID } from "node:crypto";
 
 import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
-import type { PromptKind, Reason } from "@fluency-arcade/core/game/types";
+import type {
+  AnswerBy,
+  PromptKind,
+  Reason,
+} from "@fluency-arcade/core/game/types";
 import gaps from "@fluency-arcade/core/packs/es-en/gaps.json";
 import grammar from "@fluency-arcade/core/packs/es-en/grammar.json";
 import phrases from "@fluency-arcade/core/packs/es-en/phrases.json";
@@ -129,6 +133,8 @@ export type SeedDuel = {
   minigameId?: MinigameId;
   /** Word Strike's direction (toTarget when left out); other minigames keep none. */
   direction?: "toTarget" | "toBase";
+  /** How its answers were given (#1210); none when left out, as for a duel from before. */
+  answerBy?: AnswerBy;
 };
 
 /**
@@ -191,6 +197,7 @@ export async function seedHistory(userId: string, duels: SeedDuel[]) {
         minigameId,
         direction:
           minigameId === "word-strike" ? (d.direction ?? "toTarget") : null,
+        answerBy: d.answerBy,
         score: 0,
         stageReached: 1,
         rounds: d.rounds.length,

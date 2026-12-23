@@ -990,6 +990,15 @@ export const ja = {
       weakTopicTitle: "いちばん苦手なトピック",
       weakTopicSolid: "{total, number}個中{solid, number}個が定着",
       weakTopicPlayAria: "ワードビーをプレイ：{name}",
+      tripsTitle: "つまずきやすい答え方",
+      ways: { listening: "リスニング", typing: "タイピング" },
+      tripsRight: "正解{right, number}%・ほかは{rest, number}%",
+      tripsTyping: "正解{right, number}%・選ぶと{rest, number}%",
+      tripsPlayAria: {
+        wordbies: "ワードビーをプレイ：{name}",
+        listening: "ダンスバトルをプレイ：{name}",
+        study: "穴埋めガードで学習：{name}",
+      },
     },
     progress: {
       title: "進み具合",

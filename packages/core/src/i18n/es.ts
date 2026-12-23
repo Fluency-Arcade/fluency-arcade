@@ -968,6 +968,15 @@ export const es = {
       weakTopicTitle: "TEMA MÁS FLOJO",
       weakTopicSolid: "{solid, number} DE {total, number} SABIDAS",
       weakTopicPlayAria: "Jugar Wordbies: {name}",
+      tripsTitle: "LO QUE MÁS TE CUESTA",
+      ways: { listening: "Escucha", typing: "Escribir" },
+      tripsRight: "{right, number} % BIEN · {rest, number} % EN EL RESTO",
+      tripsTyping: "{right, number} % BIEN · {rest, number} % AL ELEGIR",
+      tripsPlayAria: {
+        wordbies: "Jugar Wordbies: {name}",
+        listening: "Jugar Duelo de baile: {name}",
+        study: "Estudiar con Guardián de huecos: {name}",
+      },
     },
     progress: {
       title: "PROGRESO",

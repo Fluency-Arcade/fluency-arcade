@@ -1164,6 +1164,20 @@ export const en = {
       weakTopicSolid: "{solid, number} OF {total, number} SOLID",
       /** {name} is the topic's, in lower case. */
       weakTopicPlayAria: "Play Wordbies: {name}",
+      /** TRIPS YOU UP (#592): the way of answering the player is weakest at, over 30 days. */
+      tripsTitle: "TRIPS YOU UP",
+      /** Its names besides the prompt kinds' (`kinds`, `practice.directionWay`). */
+      ways: { listening: "Listening", typing: "Typing" },
+      /** {right} the way's share right in percent, {rest} the other ways'. */
+      tripsRight: "{right, number}% RIGHT · {rest, number}% IN THE REST",
+      /** Typing: {right} typed, {rest} picked, on the same words. */
+      tripsTyping: "{right, number}% RIGHT · {rest, number}% WHEN PICKED",
+      /** {name} is the way's, in lower case. */
+      tripsPlayAria: {
+        wordbies: "Play Wordbies: {name}",
+        listening: "Play Dance-off: {name}",
+        study: "Study in Gap Guard: {name}",
+      },
     },
     /** PROGRESS, over the list (board Wb52Progress): the label counts and two weekly charts. */
     progress: {

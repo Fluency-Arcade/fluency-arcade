@@ -237,7 +237,7 @@
   text-align: center;
 }
 
-/* WEAKEST TOPIC: the topic's name over its SOLID words, and PLAY. */
+/* WEAKEST TOPIC and TRIPS YOU UP: a name over its figure line, and PLAY. */
 .weakRow {
   display: flex;
   gap: 12px;
