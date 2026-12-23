@@ -70,7 +70,8 @@ export function useChoiceKeys(
 
 /**
  * The picking layout shared by the choice minigames: the options in a row
- * (two by two when there are four, on a phone), picked by tap, keys 1 to 9,
+ * (on a phone, two by two when there are four, one above the other when there
+ * are three), picked by tap, keys 1 to 9,
  * or the arrow keys and Enter.
  */
 export function ChoiceControls(props: ControlsProps) {
@@ -79,10 +80,25 @@ export function ChoiceControls(props: ControlsProps) {
   return (
     <ChoiceRow
       {...props}
-      className={
-        four ? `${styles.choiceRow} ${styles.choiceRowFour}` : styles.choiceRow
-      }
+      className={`${styles.choiceRow} ${four ? styles.choiceRowFour : styles.choiceRowThree}`}
     />
+  );
+}
+
+/**
+ * The width an option's words have inside its button's padding, less a pixel,
+ * since the DOM rounds the widths it is compared with. Counting the padding
+ * let a word too wide by that much break between its letters (#1261).
+ */
+function textRoom(button: HTMLElement | null | undefined): number {
+  if (!button) {
+    return 0;
+  }
+
+  const { paddingLeft, paddingRight } = getComputedStyle(button);
+
+  return (
+    button.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight) - 1
   );
 }
 
@@ -95,7 +111,7 @@ export function ChoiceRow({
   className,
 }: Omit<ControlsProps, "pack"> & { className: string }) {
   const rowRef = useRef<HTMLDivElement>(null);
-  const buttonRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const textRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const options = round.options ?? NO_OPTIONS;
   const live = phase === "playing";
   // Before the first round the choices stay blank so they don't give the sample away.
@@ -104,9 +120,8 @@ export function ChoiceRow({
   // One shared size for the row, so a short option doesn't look oddly large
   // next to a long one that had to shrink.
   useFitText(
-    () =>
-      buttonRefs.current.filter((el): el is HTMLButtonElement => el != null),
-    () => buttonRefs.current[0]?.clientWidth ?? 0,
+    () => textRefs.current.filter((el): el is HTMLSpanElement => el != null),
+    () => textRoom(textRefs.current[0]?.parentElement),
     [round.promptId],
     FIT_STEPS_CHOICE,
   );
@@ -118,9 +133,6 @@ export function ChoiceRow({
       {options.map((option, i) => (
         <ChoiceButton
           key={`${round.promptId}-${option}`}
-          ref={(el) => {
-            buttonRefs.current[i] = el;
-          }}
           keyNumber={i + 1}
           mark={choiceMark(option, round, outcome)}
           className={styles.choiceButton}
@@ -129,11 +141,21 @@ export function ChoiceRow({
           disabled={!live}
           onClick={() => onSubmit(option)}
         >
-          {waiting ? (
-            "\u00A0"
-          ) : (
-            <WordWithReading text={option} reading={round.readings?.[option]} />
-          )}
+          <span
+            ref={(el) => {
+              textRefs.current[i] = el;
+            }}
+            className={styles.choiceText}
+          >
+            {waiting ? (
+              "\u00A0"
+            ) : (
+              <WordWithReading
+                text={option}
+                reading={round.readings?.[option]}
+              />
+            )}
+          </span>
         </ChoiceButton>
       ))}
     </div>

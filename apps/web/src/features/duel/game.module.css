@@ -1017,6 +1017,22 @@
   gap: calc(10px * var(--s));
 }
 
+/* Three options (Gap Guard): one above the other on a phone, where three
+   across are too narrow for a long word. */
+@media (width < 600px) {
+  .choiceRowThree {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  /* One height in every script and at every size step, so no round moves the
+     board, and all three fit a 320x568 phone. */
+  .choiceRowThree .choiceButton {
+    height: 44px;
+    padding-block: 0;
+  }
+}
+
 /* Four options (Multiple choice): a row, or two by two on a narrow screen. */
 .choiceRowFour {
   grid-template-columns: repeat(4, 1fr);
@@ -1032,6 +1048,15 @@
 .choiceButton {
   padding: calc(12px * var(--s)) calc(8px * var(--s));
   font-size: calc((26px * var(--s)) * var(--fit, 1));
+}
+
+/* An option's words in a box of their own width, so useFitText can measure
+   them. --fit is set here, on top of the button's size. */
+.choiceText {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+  font-size: calc(1em * var(--fit, 1));
 }
 
 /* ---------- Phone width ---------- */
