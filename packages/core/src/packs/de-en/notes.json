@@ -1,0 +1,1326 @@
+[
+  {
+    "itemId": "bekommen.to-get",
+    "note": "False friend: bekommen means to get or receive, not to become (that is werden)."
+  },
+  {
+    "itemId": "das-gift.poison",
+    "note": "False friend: das Gift is poison, not a present (that is das Geschenk)."
+  },
+  {
+    "itemId": "das-mädchen.girl",
+    "note": "Gender surprise: das Mädchen is neuter, as are all diminutives in -chen (das Hähnchen)."
+  },
+  {
+    "itemId": "der-rock.skirt",
+    "note": "Usually a skirt, plural die Röcke; der Rock can also be rock music."
+  },
+  {
+    "itemId": "die-brille.glasses",
+    "note": "Singular in German: Die Brille ist neu means the glasses are new."
+  },
+  {
+    "itemId": "das-handy.mobile-phone",
+    "note": "Looks English, but das Handy is the German word for a mobile phone."
+  },
+  {
+    "itemId": "der-chef.boss",
+    "note": "Not a cook: der Chef is the boss; a cook is der Koch."
+  },
+  {
+    "itemId": "also.thus",
+    "note": "False friend: also means so or thus; auch is the word for also."
+  },
+  {
+    "itemId": "auch.also",
+    "note": "Means also or too; don't mix it up with also, which means so."
+  },
+  {
+    "itemId": "bald.soon",
+    "note": "Not bald: bald means soon."
+  },
+  {
+    "itemId": "die-art.kind",
+    "note": "Not art: die Art is a kind or a way; art is die Kunst."
+  },
+  {
+    "itemId": "die-kunst.art",
+    "note": "Art as in painting or music is die Kunst; die Art means a kind of."
+  },
+  {
+    "itemId": "der-gast.guest",
+    "note": "Not a gas: der Gast is a guest. Gas is das Gas."
+  },
+  {
+    "itemId": "die-hose.trousers",
+    "note": "Not a hose: die Hose is trousers, and it is singular in German."
+  },
+  {
+    "itemId": "die-wand.wall",
+    "note": "Die Wand is a wall of a room or building; a free-standing wall is die Mauer."
+  },
+  {
+    "itemId": "das-brot.bread",
+    "note": "Not a brother: das Brot is bread; der Bruder is the brother."
+  },
+  {
+    "itemId": "der-bruder.brother",
+    "note": "Not bread: der Bruder is a brother; bread is das Brot."
+  },
+  {
+    "itemId": "fast.almost",
+    "note": "False friend: fast means almost; fast in English is schnell."
+  },
+  {
+    "itemId": "schnell.fast",
+    "note": "Means fast or quick; German fast means almost."
+  },
+  {
+    "itemId": "danke.thanks",
+    "note": "Thanks. Answer a thank-you with bitte, which means you're welcome."
+  },
+  {
+    "itemId": "sehen.to-see",
+    "note": "Means to see; schauen is to look and ansehen is to look at."
+  },
+  {
+    "itemId": "die-hilfe.help",
+    "note": "Hilfe! shouted means Help! Plural is rare; use die Hilfe for help in general."
+  },
+  {
+    "itemId": "der-herr.gentleman",
+    "note": "Also Mr. before a name: Herr Müller. It takes -n in most cases (den Herrn)."
+  },
+  {
+    "itemId": "die-frau.woman",
+    "note": "Means both woman and wife; Frau Müller is Mrs. or Ms. Müller."
+  },
+  {
+    "itemId": "der-mann.man",
+    "note": "Means both man and husband; the husband is also der Ehemann."
+  },
+  {
+    "itemId": "das-kind.child",
+    "note": "Plural die Kinder. Kind is neuter, even for a boy or a girl."
+  },
+  {
+    "itemId": "der-junge.boy",
+    "note": "Weak noun: der Junge, but den Jungen, dem Jungen; the plural is die Jungen."
+  },
+  {
+    "itemId": "die-leute.people",
+    "note": "Plural only: die Leute are people; one person is der Mensch."
+  },
+  {
+    "itemId": "der-mensch.human",
+    "note": "A person or human being; people is die Leute, and der Mensch takes -en."
+  },
+  {
+    "itemId": "die-eltern.parents",
+    "note": "Plural only: die Eltern are parents; a parent is ein Elternteil."
+  },
+  {
+    "itemId": "das-zimmer.room",
+    "note": "A room in a house; for a room in general think of der Raum."
+  },
+  {
+    "itemId": "der-raum.room",
+    "note": "Space or a room as a place; for a bedroom or living room use das Zimmer."
+  },
+  {
+    "itemId": "die-wohnung.apartment",
+    "note": "An apartment (a flat), not a house; a house is das Haus."
+  },
+  {
+    "itemId": "wohnen.to-live",
+    "note": "To live in the sense of reside; leben is to be alive."
+  },
+  {
+    "itemId": "leben.to-live",
+    "note": "To be alive; for where you live, use wohnen."
+  },
+  {
+    "itemId": "die-stadt.city",
+    "note": "A town or a city; in the plural: die Städte."
+  },
+  {
+    "itemId": "das-dorf.village",
+    "note": "A village, in the plural die Dörfer."
+  },
+  {
+    "itemId": "das-land.country",
+    "note": "Means both country and countryside; auf dem Land is in the countryside."
+  },
+  {
+    "itemId": "das-essen.food",
+    "note": "Also the meal itself: Das Essen ist fertig! means dinner is ready."
+  },
+  {
+    "itemId": "essen.to-eat",
+    "note": "Strong verb: du isst, er isst, but ich esse."
+  },
+  {
+    "itemId": "das-obst.fruit",
+    "note": "Fruit as a mass noun: no plural, so you say viel Obst."
+  },
+  {
+    "itemId": "das-gemüse.vegetables",
+    "note": "Vegetables as a mass noun: das Gemüse, with no plural."
+  },
+  {
+    "itemId": "der-kuchen.cake",
+    "note": "A cake you bake; a cream cake or gateau is die Torte."
+  },
+  {
+    "itemId": "das-eis.ice",
+    "note": "Ice cream; ice itself is also das Eis."
+  },
+  {
+    "itemId": "der-hut.hat",
+    "note": "Not a hut: der Hut is a hat; a hut is die Hütte."
+  },
+  {
+    "itemId": "der-brief.letter",
+    "note": "Not brief: der Brief is a letter that you post."
+  },
+  {
+    "itemId": "die-tablette.pill",
+    "note": "Not a tablet computer: die Tablette is a pill."
+  },
+  {
+    "itemId": "das-bad.bathroom",
+    "note": "Means a bath and also the bathroom; the toilet is die Toilette."
+  },
+  {
+    "itemId": "die-toilette.toilet",
+    "note": "Ask for die Toilette, not das Bad, if you only need the toilet."
+  },
+  {
+    "itemId": "eventuell.possibly",
+    "note": "False friend: eventuell means possibly or perhaps, not eventually."
+  },
+  {
+    "itemId": "die-bank.bank",
+    "note": "Both a bench (plural die Bänke) and a bank (plural die Banken)."
+  },
+  {
+    "itemId": "der-see.lake",
+    "note": "Gender trap: der See is a lake, but die See is the sea; das Meer is also the sea."
+  },
+  {
+    "itemId": "das-meer.sea",
+    "note": "The sea, as in am Meer (by the sea); die See means the sea too, but is rarer."
+  },
+  {
+    "itemId": "die-sonne.sun",
+    "note": "Feminine, while the moon is masculine: die Sonne, der Mond."
+  },
+  {
+    "itemId": "der-mond.moon",
+    "note": "Masculine, while the sun is feminine: der Mond, die Sonne."
+  },
+  {
+    "itemId": "der-käse.cheese",
+    "note": "Masculine: der Käse, and it has no plural for cheese in general."
+  },
+  {
+    "itemId": "das-auto.car",
+    "note": "Neuter, with plural die Autos (many loan words add -s)."
+  },
+  {
+    "itemId": "das-baby.baby",
+    "note": "Neuter, with plural die Babys, even though a baby is a person."
+  },
+  {
+    "itemId": "das-messer.knife",
+    "note": "Table set: das Messer (knife), die Gabel (fork), der Löffel (spoon)."
+  },
+  {
+    "itemId": "die-gabel.fork",
+    "note": "Table set: das Messer (knife), die Gabel (fork), der Löffel (spoon)."
+  },
+  {
+    "itemId": "der-löffel.spoon",
+    "note": "Table set: das Messer (knife), die Gabel (fork), der Löffel (spoon)."
+  },
+  {
+    "itemId": "der-tod.death",
+    "note": "Masculine: der Tod. Death is also personified as der Tod."
+  },
+  {
+    "itemId": "das-haus.house",
+    "note": "Plural die Häuser; nach Hause means going home, zu Hause means at home."
+  },
+  {
+    "itemId": "das-buch.book",
+    "note": "Plural die Bücher: add an umlaut and -er."
+  },
+  {
+    "itemId": "der-apfel.apple",
+    "note": "Plural die Äpfel: add an umlaut only."
+  },
+  {
+    "itemId": "die-mutter.mother",
+    "note": "Plural die Mütter: add an umlaut only."
+  },
+  {
+    "itemId": "der-vater.father",
+    "note": "Plural die Väter: add an umlaut only."
+  },
+  {
+    "itemId": "die-tochter.daughter",
+    "note": "Plural die Töchter: add an umlaut only."
+  },
+  {
+    "itemId": "der-sohn.son",
+    "note": "Plural die Söhne: add an umlaut and -e."
+  },
+  {
+    "itemId": "die-hand.hand",
+    "note": "Plural die Hände: add an umlaut and -e."
+  },
+  {
+    "itemId": "der-fuß.foot",
+    "note": "Plural die Füße: umlaut and -e; ß stays after a long vowel."
+  },
+  {
+    "itemId": "der-baum.tree",
+    "note": "Plural die Bäume: add an umlaut and -e."
+  },
+  {
+    "itemId": "die-nacht.night",
+    "note": "Plural die Nächte: add an umlaut and -e."
+  },
+  {
+    "itemId": "der-zug.train",
+    "note": "Plural die Züge: add an umlaut and -e."
+  },
+  {
+    "itemId": "der-stuhl.chair",
+    "note": "Plural die Stühle: add an umlaut and -e."
+  },
+  {
+    "itemId": "das-ei.egg",
+    "note": "Plural die Eier: add -er."
+  },
+  {
+    "itemId": "das-bild.picture",
+    "note": "Plural die Bilder: add -er."
+  },
+  {
+    "itemId": "das-wort.word",
+    "note": "Plural die Wörter (single words) or die Worte (connected speech)."
+  },
+  {
+    "itemId": "das-fenster.window",
+    "note": "Plural is the same: das Fenster, die Fenster."
+  },
+  {
+    "itemId": "der-lehrer.teacher",
+    "note": "Plural is the same: der Lehrer, die Lehrer; a woman is die Lehrerin."
+  },
+  {
+    "itemId": "die-tür.door",
+    "note": "Plural die Türen: add -en."
+  },
+  {
+    "itemId": "die-katze.cat",
+    "note": "Plural die Katzen: nouns ending in -e usually add -n."
+  },
+  {
+    "itemId": "der-hund.dog",
+    "note": "Plural die Hunde: add -e."
+  },
+  {
+    "itemId": "die-blume.flower",
+    "note": "Plural die Blumen: add -n."
+  },
+  {
+    "itemId": "das-herz.heart",
+    "note": "Odd forms: das Herz has dem Herzen and plural die Herzen."
+  },
+  {
+    "itemId": "der-name.name",
+    "note": "Weak noun: den Namen, dem Namen (but des Namens); the plural is die Namen."
+  },
+  {
+    "itemId": "der-arzt.doctor",
+    "note": "Plural die Ärzte; a woman doctor is die Ärztin."
+  },
+  {
+    "itemId": "der-student.student",
+    "note": "Weak noun: den Studenten; a woman is die Studentin."
+  },
+  {
+    "itemId": "der-nachbar.neighbour",
+    "note": "Weak noun: den Nachbarn; a woman is die Nachbarin."
+  },
+  {
+    "itemId": "der-kollege.colleague",
+    "note": "Weak noun: den Kollegen; a woman is die Kollegin."
+  },
+  {
+    "itemId": "der-park.park",
+    "note": "Plural die Parks: borrowed words often add -s."
+  },
+  {
+    "itemId": "das-hotel.hotel",
+    "note": "Plural die Hotels: borrowed words often add -s."
+  },
+  {
+    "itemId": "die-uhr.clock",
+    "note": "Means a clock or watch and also o'clock: um drei Uhr is at three o'clock."
+  },
+  {
+    "itemId": "die-zeit.time",
+    "note": "Time in general; for an occasion (three times) use das Mal."
+  },
+  {
+    "itemId": "das-mal.time",
+    "note": "A time as in once: ein Mal, zwei Mal. Time in general is die Zeit."
+  },
+  {
+    "itemId": "der-tag.day",
+    "note": "Guten Tag is hello in the daytime; heute is today, jeden Tag every day."
+  },
+  {
+    "itemId": "der-morgen.morning",
+    "note": "Capital M: der Morgen is the morning; lowercase morgen means tomorrow."
+  },
+  {
+    "itemId": "morgen.tomorrow",
+    "note": "Lowercase morgen is tomorrow; the morning is der Morgen with a capital."
+  },
+  {
+    "itemId": "der-abend.evening",
+    "note": "Guten Abend is good evening; heute Abend is tonight (capital A after heute)."
+  },
+  {
+    "itemId": "die-woche.week",
+    "note": "Feminine, plural die Wochen: nächste Woche means next week."
+  },
+  {
+    "itemId": "das-wochenende.weekend",
+    "note": "Neuter, and you say am Wochenende, not \"in\"."
+  },
+  {
+    "itemId": "das-jahr.year",
+    "note": "Ages can drop Jahre alt: Ich bin zwanzig (Jahre alt) means I'm twenty."
+  },
+  {
+    "itemId": "das-frühstück.breakfast",
+    "note": "Neuter, stressed on the first syllable: das FRÜHstück. Zum Frühstück is for breakfast."
+  },
+  {
+    "itemId": "der-montag.monday",
+    "note": "Weekdays are masculine, and am Montag means on Monday."
+  },
+  {
+    "itemId": "wissen.to-know",
+    "note": "To know a fact: ich weiß, du weißt, er weiß; kennen is to know a person."
+  },
+  {
+    "itemId": "kennen.to-know",
+    "note": "To know a person or place; wissen is to know a fact."
+  },
+  {
+    "itemId": "gehen.to-go",
+    "note": "To go on foot; to go by vehicle is fahren."
+  },
+  {
+    "itemId": "fahren.to-drive",
+    "note": "To drive or go by vehicle: du fährst, er fährt; the perfect usually uses sein."
+  },
+  {
+    "itemId": "kommen.to-come",
+    "note": "Also asks where from: Woher kommst du? means where do you come from?"
+  },
+  {
+    "itemId": "sollen.to-be-supposed-to",
+    "note": "Not a firm must: sollen means should or to be supposed to, from someone else."
+  },
+  {
+    "itemId": "müssen.to-have-to",
+    "note": "Ich muss nicht means I don't have to; you must not is ich darf nicht."
+  },
+  {
+    "itemId": "dürfen.to-be-allowed-to",
+    "note": "Ich darf nicht means I must not; I don't have to is ich muss nicht."
+  },
+  {
+    "itemId": "können.to-be-able-to",
+    "note": "Can: ich kann, du kannst, wir können. Also used for knowing a language."
+  },
+  {
+    "itemId": "wollen.to-want",
+    "note": "Ich will is blunt, I want; politely use ich möchte (I would like)."
+  },
+  {
+    "itemId": "möchten.would-like-to",
+    "note": "Polite I would like: ich möchte, du möchtest, wir möchten."
+  },
+  {
+    "itemId": "mögen.to-like",
+    "note": "To like a person or thing: ich mag Kaffee; ich mag dich is I like you."
+  },
+  {
+    "itemId": "gefallen.to-please",
+    "note": "Dative verb: Das Haus gefällt mir means I like the house (it pleases me)."
+  },
+  {
+    "itemId": "helfen.to-help",
+    "note": "Takes the dative: Ich helfe dir, not \"dich\"; du hilfst, er hilft."
+  },
+  {
+    "itemId": "danken.to-thank",
+    "note": "Takes the dative: Ich danke dir, not \"dich\"."
+  },
+  {
+    "itemId": "antworten.to-answer",
+    "note": "Takes the dative for the person: Ich antworte ihm."
+  },
+  {
+    "itemId": "gehören.to-belong-to",
+    "note": "Takes the dative: Das Buch gehört mir means the book belongs to me."
+  },
+  {
+    "itemId": "heißen.to-be-called",
+    "note": "The usual way to give your name: Ich heiße Anna means my name is Anna."
+  },
+  {
+    "itemId": "lernen.to-learn",
+    "note": "To learn, or to study for something; studieren is to study at university."
+  },
+  {
+    "itemId": "studieren.to-study",
+    "note": "Means to study at a university; for studying in general use lernen."
+  },
+  {
+    "itemId": "arbeiten.to-work",
+    "note": "To work as a job; to function is funktionieren."
+  },
+  {
+    "itemId": "spielen.to-play",
+    "note": "Used for games, sports and instruments: Fußball, Klavier or Karten spielen."
+  },
+  {
+    "itemId": "nehmen.to-take",
+    "note": "Strong verb: ich nehme, du nimmst, er nimmt; the stem vowel changes."
+  },
+  {
+    "itemId": "geben.to-give",
+    "note": "Es gibt means there is or there are: Es gibt einen Park hier."
+  },
+  {
+    "itemId": "sprechen.to-speak",
+    "note": "Strong verb: ich spreche, du sprichst, er spricht."
+  },
+  {
+    "itemId": "lesen.to-read",
+    "note": "Strong verb: du liest, er liest; the e becomes ie."
+  },
+  {
+    "itemId": "schlafen.to-sleep",
+    "note": "Strong verb: du schläfst, er schläft; the a gets an umlaut."
+  },
+  {
+    "itemId": "laufen.to-walk",
+    "note": "Means to walk or run; du läufst, er läuft, with an umlaut."
+  },
+  {
+    "itemId": "treffen.to-meet",
+    "note": "To meet by plan or by chance: du triffst, er trifft; also to hit."
+  },
+  {
+    "itemId": "tragen.to-carry",
+    "note": "Means to carry or to wear: du trägst, er trägt."
+  },
+  {
+    "itemId": "sitzen.to-sit",
+    "note": "To be sitting; sich setzen is to sit down."
+  },
+  {
+    "itemId": "stehen.to-stand",
+    "note": "To be standing; for putting something upright use stellen."
+  },
+  {
+    "itemId": "liegen.to-lie",
+    "note": "To be lying; for putting something flat use legen."
+  },
+  {
+    "itemId": "legen.to-lay",
+    "note": "To lay or put flat, with an object; liegen is to lie."
+  },
+  {
+    "itemId": "stellen.to-put",
+    "note": "To put upright, with an object; stehen is to stand."
+  },
+  {
+    "itemId": "lassen.to-let",
+    "note": "Means to let and to leave behind: Lass mich in Ruhe! is leave me alone."
+  },
+  {
+    "itemId": "halten.to-hold",
+    "note": "To hold or stop; du hältst, er hält; der Zug hält means the train stops."
+  },
+  {
+    "itemId": "denken.to-think",
+    "note": "To think (to have thoughts); Ich denke an dich means I think of you."
+  },
+  {
+    "itemId": "glauben.to-believe",
+    "note": "To believe or to think: Ich glaube, es regnet means I think it is raining."
+  },
+  {
+    "itemId": "bleiben.to-stay",
+    "note": "To stay; the perfect uses sein: Ich bin geblieben."
+  },
+  {
+    "itemId": "sterben.to-die",
+    "note": "To die; the perfect uses sein: Er ist gestorben."
+  },
+  {
+    "itemId": "bringen.to-bring",
+    "note": "To bring or take to someone; to fetch is holen."
+  },
+  {
+    "itemId": "holen.to-fetch",
+    "note": "To go and get: Ich hole dir Wasser means I'll get you water."
+  },
+  {
+    "itemId": "nennen.to-name",
+    "note": "To name or call: Er nennt sie Anna. Not the same as heißen."
+  },
+  {
+    "itemId": "bedeuten.to-mean",
+    "note": "To mean: Was bedeutet das? means what does that mean?"
+  },
+  {
+    "itemId": "zeigen.to-show",
+    "note": "To show; takes dative for the person: Ich zeige dir das Haus."
+  },
+  {
+    "itemId": "fragen.to-ask",
+    "note": "To ask a question; to ask for something is bitten."
+  },
+  {
+    "itemId": "bitten.to-ask-for",
+    "note": "To ask for or request: Ich bitte um Hilfe means I ask for help."
+  },
+  {
+    "itemId": "bezahlen.to-pay-for",
+    "note": "To pay for something; zahlen is also used: Ich zahle means I'll pay."
+  },
+  {
+    "itemId": "kosten.to-cost",
+    "note": "Was kostet das? means how much does that cost?"
+  },
+  {
+    "itemId": "verstehen.to-understand",
+    "note": "Not separable: ich verstehe; the stress is on -steh-, and the perfect is verstanden."
+  },
+  {
+    "itemId": "anfangen.to-begin",
+    "note": "Separable: Ich fange an. Beginnen is the same, but more formal."
+  },
+  {
+    "itemId": "aufstehen.to-get-up",
+    "note": "Separable: Ich stehe auf; the perfect uses sein: Ich bin aufgestanden."
+  },
+  {
+    "itemId": "anrufen.to-phone",
+    "note": "Separable: Ich rufe dich an; the perfect is angerufen."
+  },
+  {
+    "itemId": "einkaufen.to-shop",
+    "note": "Separable: Ich kaufe ein; einkaufen gehen means to go shopping."
+  },
+  {
+    "itemId": "mitkommen.to-come-along",
+    "note": "Separable: Kommst du mit? means are you coming along?"
+  },
+  {
+    "itemId": "ankommen.to-arrive",
+    "note": "Separable and takes sein: Der Zug ist angekommen."
+  },
+  {
+    "itemId": "einladen.to-invite",
+    "note": "Separable: Ich lade dich ein; du lädst, er lädt."
+  },
+  {
+    "itemId": "anziehen.to-put-on",
+    "note": "Separable: Ich ziehe mich an means I get dressed."
+  },
+  {
+    "itemId": "ausgehen.to-go-out",
+    "note": "Separable: to go out for the evening; the perfect uses sein."
+  },
+  {
+    "itemId": "aussehen.to-look",
+    "note": "Separable: Du siehst gut aus; add wie for like: Er sieht aus wie ich."
+  },
+  {
+    "itemId": "vergessen.to-forget",
+    "note": "To forget; du vergisst, er vergisst, perfect vergessen."
+  },
+  {
+    "itemId": "verlieren.to-lose",
+    "note": "To lose a thing or a game; verloren is the participle."
+  },
+  {
+    "itemId": "verlassen.to-leave",
+    "note": "To leave a place or person; to let is lassen."
+  },
+  {
+    "itemId": "besuchen.to-visit",
+    "note": "To visit a person or place: Ich besuche meine Tante."
+  },
+  {
+    "itemId": "bestellen.to-order",
+    "note": "To order food or a product: Ich bestelle einen Kaffee."
+  },
+  {
+    "itemId": "versuchen.to-try",
+    "note": "To try or attempt; to taste food is probieren, to try on clothes is anprobieren."
+  },
+  {
+    "itemId": "vorstellen.to-introduce",
+    "note": "Ich stelle mich vor is I introduce myself; Ich stelle mir das vor is I imagine that."
+  },
+  {
+    "itemId": "erzählen.to-tell",
+    "note": "To tell a story: Er erzählt eine Geschichte; to say is sagen."
+  },
+  {
+    "itemId": "sagen.to-say",
+    "note": "To say or tell: Ich sage dir etwas means I'm telling you something."
+  },
+  {
+    "itemId": "reden.to-talk",
+    "note": "To talk, often casual; sprechen is more neutral and formal."
+  },
+  {
+    "itemId": "die-sprache.language",
+    "note": "A language, and also speech: Ich lerne die deutsche Sprache."
+  },
+  {
+    "itemId": "das-wasser.water",
+    "note": "Mass noun: ein Glas Wasser means a glass of water."
+  },
+  {
+    "itemId": "der-kaffee.coffee",
+    "note": "Masculine: der Kaffee. Usually stressed on the first syllable, in Austria on the second."
+  },
+  {
+    "itemId": "das-fleisch.meat",
+    "note": "Meat, as a mass noun; ground meat is das Hackfleisch."
+  },
+  {
+    "itemId": "das-hähnchen.chicken",
+    "note": "Chicken as food, and neuter because it ends in -chen."
+  },
+  {
+    "itemId": "das-huhn.chicken",
+    "note": "The live chicken (hen); the food is das Hähnchen."
+  },
+  {
+    "itemId": "das-schwein.pig",
+    "note": "The pig, and informally its meat; the full word for pork is das Schweinefleisch."
+  },
+  {
+    "itemId": "das-schaf.sheep",
+    "note": "A sheep; plural die Schafe."
+  },
+  {
+    "itemId": "die-kuh.cow",
+    "note": "A cow; plural die Kühe."
+  },
+  {
+    "itemId": "die-speisekarte.menu",
+    "note": "The menu in a restaurant; die Karte also works."
+  },
+  {
+    "itemId": "die-karte.card",
+    "note": "A card, a map or a ticket, depending on the context."
+  },
+  {
+    "itemId": "das-ticket.ticket",
+    "note": "A ticket for a plane or event; for a train or bus often die Fahrkarte."
+  },
+  {
+    "itemId": "die-fahrkarte.ticket",
+    "note": "A ticket for a bus, train or tram."
+  },
+  {
+    "itemId": "der-bahnhof.train-station",
+    "note": "The train station; der Hauptbahnhof is the central station."
+  },
+  {
+    "itemId": "der-flughafen.airport",
+    "note": "Airport: der Flug (flight) plus der Hafen (harbour)."
+  },
+  {
+    "itemId": "die-haltestelle.stop",
+    "note": "A bus or tram stop; the train stop is der Bahnhof."
+  },
+  {
+    "itemId": "der-urlaub.vacation",
+    "note": "Holiday from work: im Urlaub; die Ferien are school holidays."
+  },
+  {
+    "itemId": "die-ferien.holidays",
+    "note": "Plural only: school or university holidays; Urlaub is from work."
+  },
+  {
+    "itemId": "das-ausland.abroad",
+    "note": "Abroad: im Ausland is abroad (place); ins Ausland gehen is to go abroad."
+  },
+  {
+    "itemId": "die-rechnung.bill",
+    "note": "The bill; in a restaurant you say Die Rechnung, bitte!"
+  },
+  {
+    "itemId": "das-geld.money",
+    "note": "Mass noun: das Geld; die Münzen are coins, der Schein is a note."
+  },
+  {
+    "itemId": "das-wechselgeld.change",
+    "note": "Change given back; Kleingeld is coins, small change."
+  },
+  {
+    "itemId": "der-preis.price",
+    "note": "The price; also a prize: der erste Preis is first prize."
+  },
+  {
+    "itemId": "billig.cheap",
+    "note": "Means cheap, often also poor in quality; preiswert is good value."
+  },
+  {
+    "itemId": "teuer.expensive",
+    "note": "Expensive: Das ist mir zu teuer means that's too expensive for me."
+  },
+  {
+    "itemId": "der-laden.shop",
+    "note": "A shop, plural die Läden; der Laden can also be a shutter (der Fensterladen)."
+  },
+  {
+    "itemId": "das-geschäft.business",
+    "note": "A shop or business: ein Geschäft is a shop, ins Geschäft means to the shop."
+  },
+  {
+    "itemId": "die-tüte.bag",
+    "note": "A bag, plastic or paper; die Tasche is a bag you carry."
+  },
+  {
+    "itemId": "die-tasche.bag",
+    "note": "A bag you carry, a pocket too: in der Tasche is in the bag."
+  },
+  {
+    "itemId": "der-schlüssel.key",
+    "note": "Plural die Schlüssel, same as the singular."
+  },
+  {
+    "itemId": "die-klasse.class",
+    "note": "A class of pupils, or a grade level: in der fünften Klasse."
+  },
+  {
+    "itemId": "die-prüfung.exam",
+    "note": "An exam or test; eine Prüfung machen means to take an exam."
+  },
+  {
+    "itemId": "die-arbeit.work",
+    "note": "Work; also a test at school: eine Arbeit schreiben."
+  },
+  {
+    "itemId": "der-termin.appointment",
+    "note": "An appointment with a doctor or an office; not a date with a person."
+  },
+  {
+    "itemId": "die-pause.break",
+    "note": "A break at work or school; eine Pause machen means to take a break."
+  },
+  {
+    "itemId": "die-sitzung.meeting",
+    "note": "A formal meeting at work; das Treffen is a casual meeting."
+  },
+  {
+    "itemId": "der-arm.arm",
+    "note": "The body part, plural die Arme; lowercase arm means poor."
+  },
+  {
+    "itemId": "arm.poor",
+    "note": "Without a capital arm means poor; with one der Arm is the arm."
+  },
+  {
+    "itemId": "reich.rich",
+    "note": "Rich: reich und arm means rich and poor."
+  },
+  {
+    "itemId": "nett.nice",
+    "note": "Nice in the sense of kind: ein netter Mensch."
+  },
+  {
+    "itemId": "schön.beautiful",
+    "note": "Beautiful, nice or fine: Schön! can mean great or fine."
+  },
+  {
+    "itemId": "gut.good",
+    "note": "Good, also an answer to How are you: Gut, danke!"
+  },
+  {
+    "itemId": "wirklich.really",
+    "note": "Really: Wirklich? means really?; also true, real."
+  },
+  {
+    "itemId": "klar.clear",
+    "note": "Clear, or as an answer: Klar! means sure or of course."
+  },
+  {
+    "itemId": "sicher.sure",
+    "note": "Means safe and also sure: Sicher! means certainly."
+  },
+  {
+    "itemId": "doch.yet",
+    "note": "A yes to a negative question: Hast du keinen Hunger? Doch! means yes I do."
+  },
+  {
+    "itemId": "schon.already",
+    "note": "Already, but also softens a sentence: Das geht schon means that's fine."
+  },
+  {
+    "itemId": "noch.still",
+    "note": "Still or yet: noch nicht means not yet; noch ein means one more."
+  },
+  {
+    "itemId": "nicht.not",
+    "note": "Goes before an adjective or at the end: Ich komme nicht; nicht schön."
+  },
+  {
+    "itemId": "kein.no",
+    "note": "Negates a noun with ein or no article: kein Hund means no dog."
+  },
+  {
+    "itemId": "nur.only",
+    "note": "Only; nur noch means only ... left: Es gibt nur noch ein Brot (only one loaf left)."
+  },
+  {
+    "itemId": "sehr.very",
+    "note": "Very; with a verb it means a lot: Ich mag das sehr means I like it a lot."
+  },
+  {
+    "itemId": "viel.much",
+    "note": "Much or a lot; no ending before a mass noun: viel Wasser."
+  },
+  {
+    "itemId": "viele.many",
+    "note": "Many, before plural nouns: viele Kinder means many children."
+  },
+  {
+    "itemId": "wenig.little",
+    "note": "Little: wenig Zeit means little time; ein wenig is a bit."
+  },
+  {
+    "itemId": "mehr.more",
+    "note": "More: noch mehr means even more; nicht mehr means no longer."
+  },
+  {
+    "itemId": "alle.all",
+    "note": "All, or everyone: Alle Kinder means all the children; Alle sind da, everyone is here."
+  },
+  {
+    "itemId": "alles.everything",
+    "note": "Everything: Alles ist gut means everything is fine."
+  },
+  {
+    "itemId": "nichts.nothing",
+    "note": "Nothing: Ich habe nichts means I have nothing."
+  },
+  {
+    "itemId": "etwas.something",
+    "note": "Something, also a bit: etwas Wasser means a little water."
+  },
+  {
+    "itemId": "man.one",
+    "note": "One, as in people in general: Man spricht Deutsch means German is spoken."
+  },
+  {
+    "itemId": "jemand.someone",
+    "note": "Someone: Ist da jemand? means is anyone there?"
+  },
+  {
+    "itemId": "niemand.nobody",
+    "note": "Nobody: Niemand ist da means nobody is here."
+  },
+  {
+    "itemId": "immer.always",
+    "note": "Always: immer noch means still."
+  },
+  {
+    "itemId": "nie.never",
+    "note": "Never; no extra nicht needed: Ich bin nie müde means I am never tired."
+  },
+  {
+    "itemId": "oft.often",
+    "note": "Often: sehr oft means very often."
+  },
+  {
+    "itemId": "manchmal.sometimes",
+    "note": "Sometimes: Manchmal regnet es means sometimes it rains."
+  },
+  {
+    "itemId": "heute.today",
+    "note": "Today: heute Abend is tonight, heute Morgen is this morning."
+  },
+  {
+    "itemId": "gestern.yesterday",
+    "note": "Yesterday: gestern Abend is last night."
+  },
+  {
+    "itemId": "jetzt.now",
+    "note": "Now, at the moment; nun is a more literary now."
+  },
+  {
+    "itemId": "dann.then",
+    "note": "Then, after that: Dann gehen wir means then we go."
+  },
+  {
+    "itemId": "wann.when",
+    "note": "When in a question: Wann kommst du? means when are you coming?"
+  },
+  {
+    "itemId": "wenn.if",
+    "note": "If or whenever; sends the verb to the end: Wenn ich Zeit habe, komme ich."
+  },
+  {
+    "itemId": "weil.because",
+    "note": "Because; sends the verb to the end: Ich bleibe, weil ich müde bin."
+  },
+  {
+    "itemId": "dass.that",
+    "note": "That, linking clauses; the verb goes to the end: Ich weiß, dass er kommt."
+  },
+  {
+    "itemId": "ob.whether",
+    "note": "Whether; the verb goes to the end: Ich weiß nicht, ob er kommt."
+  },
+  {
+    "itemId": "denn.because",
+    "note": "For or because in a main clause; the verb stays second: Ich bleibe, denn ich bin müde."
+  },
+  {
+    "itemId": "wo.where",
+    "note": "Where, a place: Wo bist du? Where to is wohin; where from is woher."
+  },
+  {
+    "itemId": "wohin.where-to",
+    "note": "Where to: Wohin gehst du? means where are you going?"
+  },
+  {
+    "itemId": "woher.where-from",
+    "note": "Where from: Woher kommst du? means where do you come from?"
+  },
+  {
+    "itemId": "wie.how",
+    "note": "How or like: Wie geht's? means how are you?"
+  },
+  {
+    "itemId": "was.what",
+    "note": "What: Was ist das? means what is that? In casual speech was can also mean something."
+  },
+  {
+    "itemId": "wer.who",
+    "note": "Who: Wer ist das? means who is that? Whom is wen, to whom is wem."
+  },
+  {
+    "itemId": "welcher.which",
+    "note": "Which: welcher Hund means which dog; the ending follows gender."
+  },
+  {
+    "itemId": "da.there",
+    "note": "There or here, being there: Da bist du! means there you are!"
+  },
+  {
+    "itemId": "dort.there",
+    "note": "There, away from both speakers: dort drüben means over there."
+  },
+  {
+    "itemId": "zusammen.together",
+    "note": "Together: Wir gehen zusammen means we go together."
+  },
+  {
+    "itemId": "allein.alone",
+    "note": "Alone: Ich bin allein means I am alone."
+  },
+  {
+    "itemId": "gern.gladly",
+    "note": "Gladly; ich esse gern Eis means I like eating ice cream."
+  },
+  {
+    "itemId": "vielleicht.maybe",
+    "note": "Maybe; the verb stays second: Vielleicht komme ich."
+  },
+  {
+    "itemId": "natürlich.of-course",
+    "note": "Of course: Natürlich! means naturally, of course."
+  },
+  {
+    "itemId": "leider.unfortunately",
+    "note": "Unfortunately: Leider nicht means sadly not."
+  },
+  {
+    "itemId": "bitte.please",
+    "note": "Please; also here you go; and Wie bitte? means pardon?"
+  },
+  {
+    "itemId": "hallo.hello",
+    "note": "Hello, informal; formal is Guten Tag."
+  },
+  {
+    "itemId": "tschüss.bye",
+    "note": "Bye, informal; formal is Auf Wiedersehen."
+  },
+  {
+    "itemId": "der-zucker.sugar",
+    "note": "Masculine: der Zucker, and mit or ohne Zucker means with or without sugar."
+  },
+  {
+    "itemId": "die-butter.butter",
+    "note": "Feminine in standard German: die Butter, eine Scheibe Brot mit Butter."
+  },
+  {
+    "itemId": "das-bett.bed",
+    "note": "A bed: ins Bett gehen means to go to bed."
+  },
+  {
+    "itemId": "die-küche.kitchen",
+    "note": "The kitchen, and also cooking or cuisine: die deutsche Küche."
+  },
+  {
+    "itemId": "das-wohnzimmer.living-room",
+    "note": "A living room; das Schlafzimmer is the bedroom."
+  },
+  {
+    "itemId": "das-schlafzimmer.bedroom",
+    "note": "A bedroom: schlafen plus das Zimmer."
+  },
+  {
+    "itemId": "der-keller.basement",
+    "note": "Basement or cellar: im Keller means in the basement."
+  },
+  {
+    "itemId": "die-treppe.stairs",
+    "note": "A staircase; the lift is der Aufzug."
+  },
+  {
+    "itemId": "der-boden.floor",
+    "note": "The floor or the ground: auf dem Boden means on the floor."
+  },
+  {
+    "itemId": "das-wetter.weather",
+    "note": "Weather, no plural; Wie ist das Wetter? means what's the weather like?"
+  },
+  {
+    "itemId": "der-regen.rain",
+    "note": "Rain: Es regnet means it is raining."
+  },
+  {
+    "itemId": "der-schnee.snow",
+    "note": "Snow: Es schneit means it is snowing."
+  },
+  {
+    "itemId": "der-wald.forest",
+    "note": "A forest; plural die Wälder with an umlaut."
+  },
+  {
+    "itemId": "der-berg.mountain",
+    "note": "A mountain; plural die Berge; in die Berge means to the mountains."
+  },
+  {
+    "itemId": "das-tier.animal",
+    "note": "An animal; a pet is das Haustier."
+  },
+  {
+    "itemId": "der-vogel.bird",
+    "note": "A bird; plural die Vögel with an umlaut."
+  },
+  {
+    "itemId": "der-fisch.fish",
+    "note": "A fish and also its meat: Ich esse Fisch."
+  },
+  {
+    "itemId": "die-maus.mouse",
+    "note": "A mouse, plural die Mäuse; also a computer mouse."
+  },
+  {
+    "itemId": "der-kopf.head",
+    "note": "The head: Mein Kopf tut weh means my head hurts."
+  },
+  {
+    "itemId": "die-kopfschmerzen.headache",
+    "note": "Usually plural: Ich habe Kopfschmerzen means I have a headache."
+  },
+  {
+    "itemId": "der-hals.neck",
+    "note": "Throat or neck: Ich habe Halsschmerzen means I have a sore throat."
+  },
+  {
+    "itemId": "der-rücken.back",
+    "note": "The back of the body; the back of a chair is die Lehne."
+  },
+  {
+    "itemId": "das-bein.leg",
+    "note": "The leg, plural die Beine; the foot is der Fuß."
+  },
+  {
+    "itemId": "das-auge.eye",
+    "note": "The eye; plural die Augen; ein Auge zudrücken means to turn a blind eye."
+  },
+  {
+    "itemId": "das-ohr.ear",
+    "note": "The ear, plural die Ohren: Meine Ohren tun weh means my ears hurt."
+  },
+  {
+    "itemId": "der-mund.mouth",
+    "note": "The mouth: Halt den Mund means shut up, rudely."
+  },
+  {
+    "itemId": "die-haut.skin",
+    "note": "The skin; plural die Häute."
+  },
+  {
+    "itemId": "das-fieber.fever",
+    "note": "A fever: Ich habe Fieber means I have a fever."
+  },
+  {
+    "itemId": "die-erkältung.cold",
+    "note": "A cold: Ich habe eine Erkältung means I have a cold."
+  },
+  {
+    "itemId": "der-husten.cough",
+    "note": "A cough; der Husten is a noun, husten is to cough."
+  },
+  {
+    "itemId": "die-apotheke.pharmacy",
+    "note": "A pharmacy, for medicine; a shop for toiletries and cosmetics is die Drogerie."
+  },
+  {
+    "itemId": "das-krankenhaus.hospital",
+    "note": "A hospital: krank (sick) plus das Haus (house)."
+  },
+  {
+    "itemId": "der-unfall.accident",
+    "note": "An accident, plural die Unfälle; the emergency number is der Notruf (112)."
+  },
+  {
+    "itemId": "die-polizei.police",
+    "note": "Police, singular in German: Die Polizei kommt means the police are coming."
+  },
+  {
+    "itemId": "die-gefahr.danger",
+    "note": "Danger; the adjective is gefährlich (dangerous). As a warning, shout Vorsicht!"
+  },
+  {
+    "itemId": "gefährlich.dangerous",
+    "note": "Dangerous; the noun is die Gefahr (danger)."
+  },
+  {
+    "itemId": "vorsichtig.careful",
+    "note": "Careful: Sei vorsichtig! means be careful!"
+  },
+  {
+    "itemId": "die-hochzeit.wedding",
+    "note": "A wedding; the honeymoon is die Flitterwochen."
+  },
+  {
+    "itemId": "der-geburtstag.birthday",
+    "note": "A birthday: Alles Gute zum Geburtstag! means happy birthday."
+  },
+  {
+    "itemId": "weihnachten.christmas",
+    "note": "Christmas, with no article: Frohe Weihnachten! means merry Christmas."
+  },
+  {
+    "itemId": "das-geschenk.present",
+    "note": "A present; remember the other: das Gift is poison."
+  },
+  {
+    "itemId": "das-spiel.game",
+    "note": "A game and also a match: Das Spiel dauert neunzig Minuten."
+  },
+  {
+    "itemId": "die-nachricht.message",
+    "note": "A message or a piece of news; die Nachrichten are the news."
+  },
+  {
+    "itemId": "das-foto.photo",
+    "note": "A photo; also die Foto in some regions, but das Foto is standard."
+  },
+  {
+    "itemId": "die-geschichte.story",
+    "note": "Means both a story and history: Geschichte lernen is to study history."
+  },
+  {
+    "itemId": "die-welt.world",
+    "note": "The world: auf der Welt means in the world."
+  },
+  {
+    "itemId": "der-krieg.war",
+    "note": "War; peace is der Frieden."
+  },
+  {
+    "itemId": "der-frieden.peace",
+    "note": "Peace: in Frieden means in peace; Frieden is the form most used."
+  },
+  {
+    "itemId": "lieben.to-love",
+    "note": "To love, stronger than mögen; mostly for a partner or family."
+  },
+  {
+    "itemId": "das-leben.life",
+    "note": "Life: Das Leben ist schön means life is beautiful."
+  },
+  {
+    "itemId": "das-glück.luck",
+    "note": "Both luck and happiness: Viel Glück! means good luck."
+  },
+  {
+    "itemId": "die-angst.fear",
+    "note": "Fear: Ich habe Angst means I am afraid; plural die Ängste."
+  },
+  {
+    "itemId": "der-hunger.hunger",
+    "note": "Hunger: Ich habe Hunger means I am hungry (lit. I have hunger)."
+  },
+  {
+    "itemId": "der-durst.thirst",
+    "note": "Thirst: Ich habe Durst means I am thirsty (lit. I have thirst)."
+  },
+  {
+    "itemId": "die-familie.family",
+    "note": "Family; die Familie is singular: Die Familie wohnt hier."
+  },
+  {
+    "itemId": "die-oma.grandma",
+    "note": "Grandma, informal; formal is die Großmutter."
+  },
+  {
+    "itemId": "der-opa.grandpa",
+    "note": "Grandpa, informal; formal is der Großvater."
+  },
+  {
+    "itemId": "die-großeltern.grandparents",
+    "note": "Plural only: die Großeltern are the grandparents."
+  },
+  {
+    "itemId": "der-freund.friend",
+    "note": "A friend, and also a boyfriend; a girlfriend is die Freundin."
+  },
+  {
+    "itemId": "die-freundin.friend",
+    "note": "A female friend or a girlfriend, depending on the context."
+  },
+  {
+    "itemId": "der-fremde.stranger",
+    "note": "A stranger: the adjective fremd is foreign or unfamiliar."
+  }
+]

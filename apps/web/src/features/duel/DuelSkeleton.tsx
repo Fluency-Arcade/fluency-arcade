@@ -17,20 +17,24 @@ import styles from "./game.module.css";
  * taking `t`, so the page's static shell (with the shell's translator) and
  * the screen waiting for its words (with the pack's) show the same frame.
  * `arcade` gives it an arcade game's wider screen, as tall as the window
- * (#840).
+ * (#840), and `edge` its board edge to edge on a phone (`edgeToEdge`).
  */
 export function DuelSkeleton({
   t,
   plate,
   arcade = false,
+  edge = false,
 }: {
   t: Translator;
   plate?: string;
   arcade?: boolean;
+  edge?: boolean;
 }) {
   return (
     <Skeleton status={t("nav.loading")}>
-      <div className={`${styles.screen} ${arcade ? styles.arcadeScreen : ""}`}>
+      <div
+        className={`${styles.screen} ${arcade ? styles.arcadeScreen : ""} ${edge ? styles.edgeScreen : ""}`}
+      >
         <ModeBarSkeleton t={t} />
         <div className={styles.board}>
           {plate && <h1 className={styles.namePlate}>{plate}</h1>}

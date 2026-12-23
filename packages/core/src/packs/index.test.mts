@@ -140,7 +140,7 @@ describe("coursesFor", () => {
   it("lists the courses learned from a player language, in registry order", () => {
     assert.deepEqual(
       coursesFor("en").map((p) => p.id),
-      ["ko-en", "es-en", "fr-en", "pl-en", "ja-en", "zh-en"],
+      ["ko-en", "es-en", "fr-en", "pl-en", "ja-en", "zh-en", "de-en"],
     );
     assert.deepEqual(
       coursesFor("ko").map((p) => p.id),

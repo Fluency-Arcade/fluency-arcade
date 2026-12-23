@@ -1,5 +1,7 @@
 import { LEVEL_CHECK } from "@fluency-arcade/core/config/game";
+import { racePool } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
 import { en } from "@fluency-arcade/core/i18n/en";
+import { loadPack } from "@fluency-arcade/core/packs/index";
 import madeUp from "@fluency-arcade/core/packs/ko-en/madeUp.json";
 import words from "@fluency-arcade/core/packs/ko-en/words.json";
 import {
@@ -412,14 +414,27 @@ test("A Typing race all right after the check asks TOO EASY?, and MOVE UP sets t
   await expect(text).toBeVisible();
   await expectHydrated(input);
   // Enough sentences right for the nudge to judge the game: a run deals
-  // sentences only (#1218), each one round, ended by its . ? or !.
+  // sentences only (#1218), each one round, ended by its . ? or !. A piece
+  // can hold two sentences ("피곤해요. 집에서 쉬어요.", #1232), and the draw
+  // deals every piece once before any again, so typing one more ending for
+  // each extra sentence in the easy pool always finishes enough rounds.
+  const endsSentence = (word: string) => /[.?!]$/u.test(word);
+  const extraEnds = racePool(await loadPack("ko-en"), "easy").reduce(
+    (sum, piece) =>
+      sum + Math.max(0, piece.words.filter(endsSentence).length - 1),
+    0,
+  );
   const words = text.locator(":scope > span");
 
-  for (let i = 0, ended = 0; ended < LEVEL_CHECK.nudgeMinRounds; i++) {
+  for (
+    let i = 0, ended = 0;
+    ended < LEVEL_CHECK.nudgeMinRounds + extraEnds;
+    i++
+  ) {
     const word = await words.nth(i).innerText();
 
     await input.pressSequentially(`${word} `);
-    ended += /[.?!]$/u.test(word) ? 1 : 0;
+    ended += endsSentence(word) ? 1 : 0;
   }
 
   // Nothing more typed: the snow catches Stik, which ends the run.

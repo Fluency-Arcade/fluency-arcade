@@ -321,8 +321,8 @@ for (const [kind, random] of [
     // Once the round is over the bubble still shows what was said.
     await expect(written).toBeVisible();
 
-    // No time or date is written 99:99, no sum makes 9999 and no price in euros costs it.
-    await expect(boxes).toBeEditable();
+    // The next round: PAID is gone. No time or date is written 99:99, no sum makes 9999 and no price in euros costs it.
+    await expect(page.getByText(en.numbers.paid)).toBeHidden();
     await boxes.fill("9999");
     await boxes.press("Enter");
     await expect(
@@ -340,6 +340,35 @@ for (const [kind, random] of [
     await startAgain(page);
   });
 }
+
+test("Ticket office keeps the answer box focused and editable between rounds, and drops what is typed then", async ({
+  page,
+}) => {
+  const boxes = page.getByRole("main").getByRole("textbox");
+
+  // Every round a time.
+  await page.addInitScript(() => {
+    Math.random = () => 0.1;
+  });
+  await startDuel(page, en.modes.numbers);
+  await expect(boxes).toBeEditable();
+  await boxes.fill(await numberDigits(page));
+  await boxes.press("Enter");
+  await expect(page.getByText(en.numbers.paid)).toBeVisible();
+
+  // The round stays over while the test types: a read-only field would close a phone's keyboard (#1217).
+  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 50));
+  await expect(page.getByText(en.numbers.paid)).toBeVisible();
+  await expect(boxes).toBeFocused();
+  await expect(boxes).toBeEditable();
+  await boxes.pressSequentially("12");
+  await expect(boxes).toHaveValue(/^\d{4}$/);
+
+  await page.clock.resume();
+  await expect(page.getByText(en.numbers.paid)).toBeHidden();
+  await expect(boxes).toBeFocused();
+  await expect(boxes).toHaveValue("");
+});
 
 test("Ticket office: a date typed month then day is PAID", async ({ page }) => {
   const boxes = page.getByRole("main").getByRole("textbox");
@@ -376,7 +405,7 @@ test("Ticket office: a traveller served, the next out of patience, then NO TICKE
   await expect(page.getByText(en.numbers.paid)).toBeVisible();
 
   // The next traveller runs out of patience: their ticket is VOID and a heart breaks.
-  await expect(boxes).toBeEditable();
+  await expect(page.getByText(en.numbers.paid)).toBeHidden();
   await fastForwardTo(page, page.getByText(en.numbers.void));
   await expect(hearts(page, RULES.startHearts - 1)).toBeVisible();
 
@@ -517,7 +546,8 @@ test.describe("Ticket office in Korean", () => {
     // Once the round is over the bubble still shows what was said.
     await expect(written).toBeVisible();
 
-    await expect(box).toBeEditable();
+    // The next round: PAID is gone (the box stays editable between rounds, #1217).
+    await expect(page.getByText(en.numbers.paid)).toBeHidden();
     await box.fill("99");
     await box.press("Enter");
     await expect(

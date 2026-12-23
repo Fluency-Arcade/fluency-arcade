@@ -1,0 +1,112 @@
+{
+  "id": "de-en",
+  "target": {
+    "name": "German",
+    "nativeName": "Deutsch",
+    "code": "de",
+    "dir": "ltr",
+    "script": "latin",
+    "wordBreak": "normal",
+    "voices": [
+      {
+        "name": "Anna",
+        "gender": "female"
+      },
+      {
+        "name": "Petra",
+        "gender": "female"
+      },
+      {
+        "name": "Katja",
+        "gender": "female"
+      },
+      {
+        "name": "Hedda",
+        "gender": "female"
+      },
+      {
+        "name": "Markus",
+        "gender": "male"
+      },
+      {
+        "name": "Yannick",
+        "gender": "male"
+      },
+      {
+        "name": "Conrad",
+        "gender": "male"
+      },
+      {
+        "name": "Stefan",
+        "gender": "male"
+      },
+      {
+        "name": "Google Deutsch",
+        "gender": "female"
+      }
+    ]
+  },
+  "base": {
+    "name": "English",
+    "nativeName": "English",
+    "code": "en",
+    "dir": "ltr",
+    "script": "latin"
+  },
+  "flag": [
+    {
+      "fill": "#1A1A1A",
+      "rects": [
+        [
+          0,
+          0,
+          24,
+          5
+        ]
+      ]
+    },
+    {
+      "fill": "#DD2A2A",
+      "rects": [
+        [
+          0,
+          5,
+          24,
+          6
+        ]
+      ]
+    },
+    {
+      "fill": "#FFCE00",
+      "rects": [
+        [
+          0,
+          11,
+          24,
+          5
+        ]
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "name": "FrequencyWords (German, OpenSubtitles 2018)",
+      "author": "Hermit Dave",
+      "url": "https://github.com/hermitdave/FrequencyWords",
+      "licence": "CC BY-SA 4.0",
+      "usage": "Word selection and tiers: each word's most frequent form ranked in the top 1,000, 3,000 or 6,000 (tiers 1, 2 and 3)."
+    },
+    {
+      "name": "English Wiktionary",
+      "author": "Wiktionary contributors",
+      "url": "https://en.wiktionary.org/",
+      "licence": "CC BY-SA 4.0",
+      "usage": "Reference for meanings; English answers were written by hand."
+    }
+  ],
+  "numbers": {
+    "plus": "plus",
+    "minus": "minus"
+  },
+  "currency": "EUR"
+}

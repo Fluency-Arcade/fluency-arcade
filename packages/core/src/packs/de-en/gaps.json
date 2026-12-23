@@ -1,0 +1,6333 @@
+[
+  {
+    "id": "gap.the-dog-is-big",
+    "kind": "gap",
+    "tests": "grammar.definite-article",
+    "sentence": "___ Hund ist groß.",
+    "translation": "The dog is big.",
+    "answer": "Der",
+    "options": [
+      "Der",
+      "Die",
+      "Das"
+    ]
+  },
+  {
+    "id": "gap.the-cat-sleeps-on-the-sofa",
+    "kind": "gap",
+    "tests": "grammar.definite-article",
+    "sentence": "___ Katze schläft auf dem Sofa.",
+    "translation": "The cat sleeps on the sofa.",
+    "answer": "Die",
+    "options": [
+      "Die",
+      "Der",
+      "Das"
+    ],
+    "orders": [
+      "Auf dem Sofa schläft die Katze."
+    ]
+  },
+  {
+    "id": "gap.the-house-is-new",
+    "kind": "gap",
+    "tests": "grammar.definite-article",
+    "sentence": "___ Haus ist neu.",
+    "translation": "The house is new.",
+    "answer": "Das",
+    "options": [
+      "Das",
+      "Der",
+      "Die"
+    ]
+  },
+  {
+    "id": "gap.the-children-play-in-the-garden",
+    "kind": "gap",
+    "tests": "grammar.definite-article",
+    "sentence": "___ Kinder spielen im Garten.",
+    "translation": "The children play in the garden.",
+    "answer": "Die",
+    "options": [
+      "Die",
+      "Der",
+      "Das"
+    ],
+    "orders": [
+      "Im Garten spielen die Kinder."
+    ]
+  },
+  {
+    "id": "gap.the-man-is-very-tired",
+    "kind": "gap",
+    "tests": "grammar.definite-article",
+    "sentence": "___ Mann ist sehr müde.",
+    "translation": "The man is very tired.",
+    "answer": "Der",
+    "options": [
+      "Der",
+      "Das",
+      "Die"
+    ]
+  },
+  {
+    "id": "gap.the-woman-reads-a-book",
+    "kind": "gap",
+    "tests": "grammar.definite-article",
+    "sentence": "___ Frau liest ein Buch.",
+    "translation": "The woman reads a book.",
+    "answer": "Die",
+    "options": [
+      "Die",
+      "Der",
+      "Das"
+    ]
+  },
+  {
+    "id": "gap.the-girl-laughs-loudly",
+    "kind": "gap",
+    "tests": "grammar.definite-article",
+    "sentence": "___ Mädchen lacht laut.",
+    "translation": "The girl laughs loudly.",
+    "answer": "Das",
+    "options": [
+      "Das",
+      "Die",
+      "Der"
+    ]
+  },
+  {
+    "id": "gap.the-table-is-brown",
+    "kind": "gap",
+    "tests": "grammar.definite-article",
+    "sentence": "___ Tisch ist braun.",
+    "translation": "The table is brown.",
+    "answer": "Der",
+    "options": [
+      "Der",
+      "Die",
+      "Das"
+    ]
+  },
+  {
+    "id": "gap.the-car-is-red",
+    "kind": "gap",
+    "tests": "grammar.definite-article",
+    "sentence": "___ Auto ist rot.",
+    "translation": "The car is red.",
+    "answer": "Das",
+    "options": [
+      "Das",
+      "Der",
+      "Die"
+    ]
+  },
+  {
+    "id": "gap.the-sun-is-shining-today",
+    "kind": "gap",
+    "tests": "grammar.definite-article",
+    "sentence": "___ Sonne scheint heute.",
+    "translation": "The sun is shining today.",
+    "answer": "Die",
+    "options": [
+      "Die",
+      "Der",
+      "Das"
+    ],
+    "orders": [
+      "Heute scheint die Sonne."
+    ]
+  },
+  {
+    "id": "gap.the-moon-is-bright",
+    "kind": "gap",
+    "tests": "grammar.definite-article",
+    "sentence": "___ Mond ist hell.",
+    "translation": "The moon is bright.",
+    "answer": "Der",
+    "options": [
+      "Der",
+      "Das",
+      "Die"
+    ]
+  },
+  {
+    "id": "gap.the-water-is-cold",
+    "kind": "gap",
+    "tests": "grammar.definite-article",
+    "sentence": "___ Wasser ist kalt.",
+    "translation": "The water is cold.",
+    "answer": "Das",
+    "options": [
+      "Das",
+      "Die",
+      "Der"
+    ]
+  },
+  {
+    "id": "gap.the-milk-is-fresh",
+    "kind": "gap",
+    "tests": "grammar.definite-article",
+    "sentence": "___ Milch ist frisch.",
+    "translation": "The milk is fresh.",
+    "answer": "Die",
+    "options": [
+      "Die",
+      "Das",
+      "Der"
+    ]
+  },
+  {
+    "id": "gap.the-bread-tastes-good",
+    "kind": "gap",
+    "tests": "grammar.definite-article",
+    "sentence": "___ Brot schmeckt gut.",
+    "translation": "The bread tastes good.",
+    "answer": "Das",
+    "options": [
+      "Das",
+      "Der",
+      "Die"
+    ]
+  },
+  {
+    "id": "gap.school-starts-at-eight",
+    "kind": "gap",
+    "tests": "grammar.definite-article",
+    "sentence": "___ Schule beginnt um acht.",
+    "translation": "School starts at eight.",
+    "answer": "Die",
+    "options": [
+      "Die",
+      "Der",
+      "Das"
+    ],
+    "orders": [
+      "Um acht beginnt die Schule."
+    ]
+  },
+  {
+    "id": "gap.the-brother-lives-in-berlin",
+    "kind": "gap",
+    "tests": "grammar.definite-article",
+    "sentence": "___ Bruder wohnt in Berlin.",
+    "translation": "The brother lives in Berlin.",
+    "answer": "Der",
+    "options": [
+      "Der",
+      "Die",
+      "Das"
+    ]
+  },
+  {
+    "id": "gap.that-is-a-dog",
+    "kind": "gap",
+    "tests": "grammar.indefinite-article",
+    "sentence": "Das ist ___ Hund.",
+    "translation": "That is a dog.",
+    "answer": "ein",
+    "options": [
+      "ein",
+      "eine",
+      "einen"
+    ]
+  },
+  {
+    "id": "gap.that-is-a-cat",
+    "kind": "gap",
+    "tests": "grammar.indefinite-article",
+    "sentence": "Das ist ___ Katze.",
+    "translation": "That is a cat.",
+    "answer": "eine",
+    "options": [
+      "eine",
+      "ein",
+      "einer"
+    ]
+  },
+  {
+    "id": "gap.i-have-a-sister",
+    "kind": "gap",
+    "tests": "grammar.indefinite-article",
+    "sentence": "Ich habe ___ Schwester.",
+    "translation": "I have a sister.",
+    "answer": "eine",
+    "options": [
+      "eine",
+      "ein",
+      "einen"
+    ]
+  },
+  {
+    "id": "gap.she-has-a-sister",
+    "kind": "gap",
+    "tests": "grammar.indefinite-article",
+    "sentence": "Sie hat ___ Schwester.",
+    "translation": "She has a sister.",
+    "answer": "eine",
+    "options": [
+      "eine",
+      "ein",
+      "einen"
+    ]
+  },
+  {
+    "id": "gap.he-has-a-car",
+    "kind": "gap",
+    "tests": "grammar.indefinite-article",
+    "sentence": "Er hat ___ Auto.",
+    "translation": "He has a car.",
+    "answer": "ein",
+    "options": [
+      "ein",
+      "eine",
+      "einen"
+    ]
+  },
+  {
+    "id": "gap.we-have-a-house",
+    "kind": "gap",
+    "tests": "grammar.indefinite-article",
+    "sentence": "Wir haben ___ Haus.",
+    "translation": "We have a house.",
+    "answer": "ein",
+    "options": [
+      "ein",
+      "eine",
+      "einen"
+    ]
+  },
+  {
+    "id": "gap.i-see-a-cat",
+    "kind": "gap",
+    "tests": "grammar.indefinite-article",
+    "sentence": "Ich sehe ___ Katze.",
+    "translation": "I see a cat.",
+    "answer": "eine",
+    "options": [
+      "eine",
+      "ein",
+      "einen"
+    ]
+  },
+  {
+    "id": "gap.there-is-a-door",
+    "kind": "gap",
+    "tests": "grammar.indefinite-article",
+    "sentence": "Da ist ___ Tür.",
+    "translation": "There is a door.",
+    "answer": "eine",
+    "options": [
+      "eine",
+      "ein",
+      "einen"
+    ]
+  },
+  {
+    "id": "gap.that-is-a-book",
+    "kind": "gap",
+    "tests": "grammar.indefinite-article",
+    "sentence": "Das ist ___ Buch.",
+    "translation": "That is a book.",
+    "answer": "ein",
+    "options": [
+      "ein",
+      "eine",
+      "einen"
+    ]
+  },
+  {
+    "id": "gap.i-need-a-lamp",
+    "kind": "gap",
+    "tests": "grammar.indefinite-article",
+    "sentence": "Ich brauche ___ Lampe.",
+    "translation": "I need a lamp.",
+    "answer": "eine",
+    "options": [
+      "eine",
+      "ein",
+      "einen"
+    ]
+  },
+  {
+    "id": "gap.here-is-a-table",
+    "kind": "gap",
+    "tests": "grammar.indefinite-article",
+    "sentence": "Hier ist ___ Tisch.",
+    "translation": "Here is a table.",
+    "answer": "ein",
+    "options": [
+      "ein",
+      "eine",
+      "einen"
+    ]
+  },
+  {
+    "id": "gap.he-eats-an-egg",
+    "kind": "gap",
+    "tests": "grammar.indefinite-article",
+    "sentence": "Er isst ___ Ei.",
+    "translation": "He eats an egg.",
+    "answer": "ein",
+    "options": [
+      "ein",
+      "eine",
+      "einen"
+    ]
+  },
+  {
+    "id": "gap.she-reads-a-newspaper",
+    "kind": "gap",
+    "tests": "grammar.indefinite-article",
+    "sentence": "Sie liest ___ Zeitung.",
+    "translation": "She reads a newspaper.",
+    "answer": "eine",
+    "options": [
+      "eine",
+      "ein",
+      "einen"
+    ]
+  },
+  {
+    "id": "gap.i-buy-a-loaf-of-bread",
+    "kind": "gap",
+    "tests": "grammar.indefinite-article",
+    "sentence": "Ich kaufe ___ Brot.",
+    "translation": "I buy a loaf of bread.",
+    "answer": "ein",
+    "options": [
+      "ein",
+      "eine",
+      "einen"
+    ]
+  },
+  {
+    "id": "gap.that-is-a-girl",
+    "kind": "gap",
+    "tests": "grammar.indefinite-article",
+    "sentence": "Das ist ___ Mädchen.",
+    "translation": "That is a girl.",
+    "answer": "ein",
+    "options": [
+      "ein",
+      "eine",
+      "einen"
+    ]
+  },
+  {
+    "id": "gap.we-are-looking-for-a-room",
+    "kind": "gap",
+    "tests": "grammar.indefinite-article",
+    "sentence": "Wir suchen ___ Zimmer.",
+    "translation": "We are looking for a room.",
+    "answer": "ein",
+    "options": [
+      "ein",
+      "eine",
+      "einen"
+    ]
+  },
+  {
+    "id": "gap.i-am-tired",
+    "kind": "gap",
+    "tests": "grammar.sein",
+    "sentence": "Ich ___ müde.",
+    "translation": "I am tired.",
+    "answer": "bin",
+    "options": [
+      "bin",
+      "bist",
+      "ist"
+    ]
+  },
+  {
+    "id": "gap.you-are-my-friend",
+    "kind": "gap",
+    "tests": "grammar.sein",
+    "sentence": "Du ___ mein Freund.",
+    "translation": "You are my friend.",
+    "answer": "bist",
+    "options": [
+      "bist",
+      "bin",
+      "ist"
+    ]
+  },
+  {
+    "id": "gap.he-is-a-teacher",
+    "kind": "gap",
+    "tests": "grammar.sein",
+    "sentence": "Er ___ Lehrer.",
+    "translation": "He is a teacher.",
+    "answer": "ist",
+    "options": [
+      "ist",
+      "bin",
+      "sind"
+    ]
+  },
+  {
+    "id": "gap.we-are-at-home",
+    "kind": "gap",
+    "tests": "grammar.sein",
+    "sentence": "Wir ___ zu Hause.",
+    "translation": "We are at home.",
+    "answer": "sind",
+    "options": [
+      "sind",
+      "ist",
+      "seid"
+    ]
+  },
+  {
+    "id": "gap.you-are-very-nice",
+    "kind": "gap",
+    "tests": "grammar.sein",
+    "sentence": "Ihr ___ sehr nett.",
+    "translation": "You are very nice.",
+    "answer": "seid",
+    "options": [
+      "seid",
+      "sind",
+      "bist"
+    ]
+  },
+  {
+    "id": "gap.the-pupils-are-at-school",
+    "kind": "gap",
+    "tests": "grammar.sein",
+    "sentence": "Die Schüler ___ in der Schule.",
+    "translation": "The pupils are at school.",
+    "answer": "sind",
+    "options": [
+      "sind",
+      "ist",
+      "bin"
+    ]
+  },
+  {
+    "id": "gap.the-weather-is-nice",
+    "kind": "gap",
+    "tests": "grammar.sein",
+    "sentence": "Das Wetter ___ schön.",
+    "translation": "The weather is nice.",
+    "answer": "ist",
+    "options": [
+      "ist",
+      "sind",
+      "bist"
+    ]
+  },
+  {
+    "id": "gap.the-children-are-in-the-garden",
+    "kind": "gap",
+    "tests": "grammar.sein",
+    "sentence": "Die Kinder ___ im Garten.",
+    "translation": "The children are in the garden.",
+    "answer": "sind",
+    "options": [
+      "sind",
+      "ist",
+      "seid"
+    ]
+  },
+  {
+    "id": "gap.i-am-from-germany",
+    "kind": "gap",
+    "tests": "grammar.sein",
+    "sentence": "Ich ___ aus Deutschland.",
+    "translation": "I am from Germany.",
+    "answer": "bin",
+    "options": [
+      "bin",
+      "bist",
+      "sind"
+    ]
+  },
+  {
+    "id": "gap.where-are-you",
+    "kind": "gap",
+    "tests": "grammar.sein",
+    "sentence": "Wo ___ du?",
+    "translation": "Where are you?",
+    "answer": "bist",
+    "options": [
+      "bist",
+      "bin",
+      "ist"
+    ]
+  },
+  {
+    "id": "gap.how-old-are-you",
+    "kind": "gap",
+    "tests": "grammar.sein",
+    "sentence": "Wie alt ___ du?",
+    "translation": "How old are you?",
+    "answer": "bist",
+    "options": [
+      "bist",
+      "ist",
+      "bin"
+    ]
+  },
+  {
+    "id": "gap.that-is-my-mother",
+    "kind": "gap",
+    "tests": "grammar.sein",
+    "sentence": "Das ___ meine Mutter.",
+    "translation": "That is my mother.",
+    "answer": "ist",
+    "options": [
+      "ist",
+      "sind",
+      "bin"
+    ]
+  },
+  {
+    "id": "gap.we-are-free-today",
+    "kind": "gap",
+    "tests": "grammar.sein",
+    "sentence": "Wir ___ heute frei.",
+    "translation": "We are free today.",
+    "answer": "sind",
+    "options": [
+      "sind",
+      "seid",
+      "ist"
+    ],
+    "orders": [
+      "Heute sind wir frei."
+    ]
+  },
+  {
+    "id": "gap.you-are-too-late",
+    "kind": "gap",
+    "tests": "grammar.sein",
+    "sentence": "Ihr ___ zu spät.",
+    "translation": "You are too late.",
+    "answer": "seid",
+    "options": [
+      "seid",
+      "sind",
+      "bist"
+    ]
+  },
+  {
+    "id": "gap.the-soup-is-hot",
+    "kind": "gap",
+    "tests": "grammar.sein",
+    "sentence": "Die Suppe ___ heiß.",
+    "translation": "The soup is hot.",
+    "answer": "ist",
+    "options": [
+      "ist",
+      "sind",
+      "bin"
+    ]
+  },
+  {
+    "id": "gap.what-is-that",
+    "kind": "gap",
+    "tests": "grammar.sein",
+    "sentence": "Was ___ das?",
+    "translation": "What is that?",
+    "answer": "ist",
+    "options": [
+      "ist",
+      "bin",
+      "bist"
+    ]
+  },
+  {
+    "id": "gap.i-am-hungry",
+    "kind": "gap",
+    "tests": "grammar.haben",
+    "sentence": "Ich ___ Hunger.",
+    "translation": "I am hungry.",
+    "answer": "habe",
+    "options": [
+      "habe",
+      "hast",
+      "hat"
+    ]
+  },
+  {
+    "id": "gap.you-have-a-dog",
+    "kind": "gap",
+    "tests": "grammar.haben",
+    "sentence": "Du ___ einen Hund.",
+    "translation": "You have a dog.",
+    "answer": "hast",
+    "options": [
+      "hast",
+      "habe",
+      "hat"
+    ]
+  },
+  {
+    "id": "gap.he-has-a-lot-of-time",
+    "kind": "gap",
+    "tests": "grammar.haben",
+    "sentence": "Er ___ viel Zeit.",
+    "translation": "He has a lot of time.",
+    "answer": "hat",
+    "options": [
+      "hat",
+      "haben",
+      "hast"
+    ]
+  },
+  {
+    "id": "gap.we-have-a-car",
+    "kind": "gap",
+    "tests": "grammar.haben",
+    "sentence": "Wir ___ ein Auto.",
+    "translation": "We have a car.",
+    "answer": "haben",
+    "options": [
+      "haben",
+      "hat",
+      "habt"
+    ]
+  },
+  {
+    "id": "gap.you-are-lucky",
+    "kind": "gap",
+    "tests": "grammar.haben",
+    "sentence": "Ihr ___ Glück.",
+    "translation": "You are lucky.",
+    "answer": "habt",
+    "options": [
+      "habt",
+      "hat",
+      "haben"
+    ]
+  },
+  {
+    "id": "gap.my-neighbours-have-two-children",
+    "kind": "gap",
+    "tests": "grammar.haben",
+    "sentence": "Meine Nachbarn ___ zwei Kinder.",
+    "translation": "My neighbours have two children.",
+    "answer": "haben",
+    "options": [
+      "haben",
+      "hat",
+      "habe"
+    ]
+  },
+  {
+    "id": "gap.my-aunt-has-a-cat",
+    "kind": "gap",
+    "tests": "grammar.haben",
+    "sentence": "Meine Tante ___ eine Katze.",
+    "translation": "My aunt has a cat.",
+    "answer": "hat",
+    "options": [
+      "hat",
+      "hast",
+      "haben"
+    ]
+  },
+  {
+    "id": "gap.you-have-a-lot-of-time",
+    "kind": "gap",
+    "tests": "grammar.haben",
+    "sentence": "Ihr ___ viel Zeit.",
+    "translation": "You have a lot of time.",
+    "answer": "habt",
+    "options": [
+      "habt",
+      "hat",
+      "haben"
+    ]
+  },
+  {
+    "id": "gap.i-am-thirsty",
+    "kind": "gap",
+    "tests": "grammar.haben",
+    "sentence": "Ich ___ Durst.",
+    "translation": "I am thirsty.",
+    "answer": "habe",
+    "options": [
+      "habe",
+      "habt",
+      "hat"
+    ]
+  },
+  {
+    "id": "gap.we-have-no-time",
+    "kind": "gap",
+    "tests": "grammar.haben",
+    "sentence": "Wir ___ keine Zeit.",
+    "translation": "We have no time.",
+    "answer": "haben",
+    "options": [
+      "haben",
+      "hat",
+      "habe"
+    ]
+  },
+  {
+    "id": "gap.the-house-has-four-rooms",
+    "kind": "gap",
+    "tests": "grammar.haben",
+    "sentence": "Das Haus ___ vier Zimmer.",
+    "translation": "The house has four rooms.",
+    "answer": "hat",
+    "options": [
+      "hat",
+      "haben",
+      "hast"
+    ]
+  },
+  {
+    "id": "gap.the-children-are-afraid",
+    "kind": "gap",
+    "tests": "grammar.haben",
+    "sentence": "Die Kinder ___ Angst.",
+    "translation": "The children are afraid.",
+    "answer": "haben",
+    "options": [
+      "haben",
+      "hat",
+      "habt"
+    ]
+  },
+  {
+    "id": "gap.are-you-hungry",
+    "kind": "gap",
+    "tests": "grammar.haben",
+    "sentence": "___ du Hunger?",
+    "translation": "Are you hungry?",
+    "answer": "Hast",
+    "options": [
+      "Hast",
+      "Habe",
+      "Hat"
+    ]
+  },
+  {
+    "id": "gap.my-parents-have-a-house",
+    "kind": "gap",
+    "tests": "grammar.haben",
+    "sentence": "Meine Eltern ___ ein Haus.",
+    "translation": "My parents have a house.",
+    "answer": "haben",
+    "options": [
+      "haben",
+      "hat",
+      "habt"
+    ]
+  },
+  {
+    "id": "gap.it-is-my-birthday-tomorrow",
+    "kind": "gap",
+    "tests": "grammar.haben",
+    "sentence": "Ich ___ morgen Geburtstag.",
+    "translation": "It is my birthday tomorrow.",
+    "answer": "habe",
+    "options": [
+      "habe",
+      "hat",
+      "hast"
+    ],
+    "orders": [
+      "Morgen habe ich Geburtstag."
+    ]
+  },
+  {
+    "id": "gap.he-has-a-fever",
+    "kind": "gap",
+    "tests": "grammar.haben",
+    "sentence": "Er ___ Fieber.",
+    "translation": "He has a fever.",
+    "answer": "hat",
+    "options": [
+      "hat",
+      "hast",
+      "haben"
+    ]
+  },
+  {
+    "id": "gap.i-drink-coffee",
+    "kind": "gap",
+    "tests": "grammar.present",
+    "sentence": "Ich ___ Kaffee.",
+    "translation": "I drink coffee.",
+    "answer": "trinke",
+    "options": [
+      "trinke",
+      "trinkst",
+      "trinkt"
+    ]
+  },
+  {
+    "id": "gap.you-speak-german-well",
+    "kind": "gap",
+    "tests": "grammar.present",
+    "sentence": "Du ___ gut Deutsch.",
+    "translation": "You speak German well.",
+    "answer": "sprichst",
+    "options": [
+      "sprichst",
+      "spreche",
+      "sprechen"
+    ]
+  },
+  {
+    "id": "gap.he-works-every-day",
+    "kind": "gap",
+    "tests": "grammar.present",
+    "sentence": "Er ___ jeden Tag.",
+    "translation": "He works every day.",
+    "answer": "arbeitet",
+    "options": [
+      "arbeitet",
+      "arbeitest",
+      "arbeiten"
+    ],
+    "orders": [
+      "Jeden Tag arbeitet er."
+    ]
+  },
+  {
+    "id": "gap.we-live-in-berlin",
+    "kind": "gap",
+    "tests": "grammar.present",
+    "sentence": "Wir ___ in Berlin.",
+    "translation": "We live in Berlin.",
+    "answer": "wohnen",
+    "options": [
+      "wohnen",
+      "wohnt",
+      "wohne"
+    ]
+  },
+  {
+    "id": "gap.you-work-too-much",
+    "kind": "gap",
+    "tests": "grammar.present",
+    "sentence": "Ihr ___ zu viel.",
+    "translation": "You work too much.",
+    "answer": "arbeitet",
+    "options": [
+      "arbeitet",
+      "arbeiten",
+      "arbeite"
+    ]
+  },
+  {
+    "id": "gap.the-children-play-football",
+    "kind": "gap",
+    "tests": "grammar.present",
+    "sentence": "Die Kinder ___ Fußball.",
+    "translation": "The children play football.",
+    "answer": "spielen",
+    "options": [
+      "spielen",
+      "spielt",
+      "spiele"
+    ]
+  },
+  {
+    "id": "gap.i-like-listening-to-music",
+    "kind": "gap",
+    "tests": "grammar.present",
+    "sentence": "Ich ___ gern Musik.",
+    "translation": "I like listening to music.",
+    "answer": "höre",
+    "options": [
+      "höre",
+      "hört",
+      "hörst"
+    ]
+  },
+  {
+    "id": "gap.you-laugh-a-lot",
+    "kind": "gap",
+    "tests": "grammar.present",
+    "sentence": "Du ___ viel.",
+    "translation": "You laugh a lot.",
+    "answer": "lachst",
+    "options": [
+      "lachst",
+      "lache",
+      "lacht"
+    ]
+  },
+  {
+    "id": "gap.he-is-reading-a-book",
+    "kind": "gap",
+    "tests": "grammar.present",
+    "sentence": "Er ___ ein Buch.",
+    "translation": "He is reading a book.",
+    "answer": "liest",
+    "options": [
+      "liest",
+      "lest",
+      "lesen"
+    ]
+  },
+  {
+    "id": "gap.we-are-eating-pizza",
+    "kind": "gap",
+    "tests": "grammar.present",
+    "sentence": "Wir ___ Pizza.",
+    "translation": "We are eating pizza.",
+    "answer": "essen",
+    "options": [
+      "essen",
+      "esst",
+      "esse"
+    ]
+  },
+  {
+    "id": "gap.you-are-drinking-water",
+    "kind": "gap",
+    "tests": "grammar.present",
+    "sentence": "Du ___ Wasser.",
+    "translation": "You are drinking water.",
+    "answer": "trinkst",
+    "options": [
+      "trinkst",
+      "trinke",
+      "trinkt"
+    ]
+  },
+  {
+    "id": "gap.he-lives-in-the-city",
+    "kind": "gap",
+    "tests": "grammar.present",
+    "sentence": "Er ___ in der Stadt.",
+    "translation": "He lives in the city.",
+    "answer": "wohnt",
+    "options": [
+      "wohnt",
+      "wohnst",
+      "wohnen"
+    ]
+  },
+  {
+    "id": "gap.i-am-staying-home-today",
+    "kind": "gap",
+    "tests": "grammar.present",
+    "sentence": "Ich ___ heute zu Hause.",
+    "translation": "I am staying home today.",
+    "answer": "bleibe",
+    "options": [
+      "bleibe",
+      "bleibst",
+      "bleibt"
+    ],
+    "orders": [
+      "Heute bleibe ich zu Hause."
+    ]
+  },
+  {
+    "id": "gap.my-sister-cooks-every-evening",
+    "kind": "gap",
+    "tests": "grammar.present",
+    "sentence": "Meine Schwester ___ jeden Abend.",
+    "translation": "My sister cooks every evening.",
+    "answer": "kocht",
+    "options": [
+      "kocht",
+      "kochst",
+      "kochen"
+    ],
+    "orders": [
+      "Jeden Abend kocht meine Schwester."
+    ]
+  },
+  {
+    "id": "gap.you-run-very-fast",
+    "kind": "gap",
+    "tests": "grammar.present",
+    "sentence": "Ihr ___ sehr schnell.",
+    "translation": "You run very fast.",
+    "answer": "lauft",
+    "options": [
+      "lauft",
+      "laufen",
+      "laufe"
+    ]
+  },
+  {
+    "id": "gap.my-mother-works-in-an-office",
+    "kind": "gap",
+    "tests": "grammar.present",
+    "sentence": "Meine Mutter ___ im Büro.",
+    "translation": "My mother works in an office.",
+    "answer": "arbeitet",
+    "options": [
+      "arbeitet",
+      "arbeitest",
+      "arbeiten"
+    ]
+  },
+  {
+    "id": "gap.that-is-my-dog",
+    "kind": "gap",
+    "tests": "grammar.possessive",
+    "sentence": "Das ist ___ Hund.",
+    "translation": "That is my dog.",
+    "answer": "mein",
+    "options": [
+      "mein",
+      "meine",
+      "meinen"
+    ]
+  },
+  {
+    "id": "gap.where-is-your-bag",
+    "kind": "gap",
+    "tests": "grammar.possessive",
+    "sentence": "Wo ist ___ Tasche?",
+    "translation": "Where is your bag?",
+    "answer": "deine",
+    "options": [
+      "deine",
+      "dein",
+      "deinen"
+    ]
+  },
+  {
+    "id": "gap.he-loves-his-wife",
+    "kind": "gap",
+    "tests": "grammar.possessive",
+    "sentence": "Er liebt ___ Frau.",
+    "translation": "He loves his wife.",
+    "answer": "seine",
+    "options": [
+      "seine",
+      "sein",
+      "seinen"
+    ]
+  },
+  {
+    "id": "gap.she-loves-her-husband",
+    "kind": "gap",
+    "tests": "grammar.possessive",
+    "sentence": "Sie liebt ___ Mann.",
+    "translation": "She loves her husband.",
+    "answer": "ihren",
+    "options": [
+      "ihren",
+      "ihre",
+      "ihrem"
+    ]
+  },
+  {
+    "id": "gap.that-is-our-house",
+    "kind": "gap",
+    "tests": "grammar.possessive",
+    "sentence": "Das ist ___ Haus.",
+    "translation": "That is our house.",
+    "answer": "unser",
+    "options": [
+      "unser",
+      "unsere",
+      "unseren"
+    ]
+  },
+  {
+    "id": "gap.those-are-my-children",
+    "kind": "gap",
+    "tests": "grammar.possessive",
+    "sentence": "Das sind ___ Kinder.",
+    "translation": "Those are my children.",
+    "answer": "meine",
+    "options": [
+      "meine",
+      "mein",
+      "meinen"
+    ]
+  },
+  {
+    "id": "gap.i-call-my-mother",
+    "kind": "gap",
+    "tests": "grammar.possessive",
+    "sentence": "Ich rufe ___ Mutter an.",
+    "translation": "I call my mother.",
+    "answer": "meine",
+    "options": [
+      "meine",
+      "mein",
+      "meinen"
+    ]
+  },
+  {
+    "id": "gap.where-does-your-brother-live",
+    "kind": "gap",
+    "tests": "grammar.possessive",
+    "sentence": "Wo wohnt ___ Bruder?",
+    "translation": "Where does your brother live?",
+    "answer": "dein",
+    "options": [
+      "dein",
+      "deine",
+      "deinem"
+    ]
+  },
+  {
+    "id": "gap.he-has-lost-his-key",
+    "kind": "gap",
+    "tests": "grammar.possessive",
+    "sentence": "Er hat ___ Schlüssel verloren.",
+    "translation": "He has lost his key.",
+    "answer": "seinen",
+    "options": [
+      "seinen",
+      "seinem",
+      "sein"
+    ]
+  },
+  {
+    "id": "gap.she-is-looking-for-her-mobile",
+    "kind": "gap",
+    "tests": "grammar.possessive",
+    "sentence": "Sie sucht ___ Handy.",
+    "translation": "She is looking for her mobile phone.",
+    "answer": "ihr",
+    "options": [
+      "ihr",
+      "ihre",
+      "ihren"
+    ]
+  },
+  {
+    "id": "gap.that-is-my-car-not-yours",
+    "kind": "gap",
+    "tests": "grammar.possessive",
+    "sentence": "Das ist ___ Auto, nicht deins.",
+    "translation": "That is my car, not yours.",
+    "answer": "mein",
+    "options": [
+      "mein",
+      "meine",
+      "meinen"
+    ]
+  },
+  {
+    "id": "gap.we-love-our-city",
+    "kind": "gap",
+    "tests": "grammar.possessive",
+    "sentence": "Wir lieben ___ Stadt.",
+    "translation": "We love our city.",
+    "answer": "unsere",
+    "options": [
+      "unsere",
+      "unser",
+      "unseren"
+    ]
+  },
+  {
+    "id": "gap.that-is-his-book",
+    "kind": "gap",
+    "tests": "grammar.possessive",
+    "sentence": "Das ist ___ Buch.",
+    "translation": "That is his book.",
+    "answer": "sein",
+    "options": [
+      "sein",
+      "seine",
+      "seinen"
+    ]
+  },
+  {
+    "id": "gap.i-dont-know-your-name",
+    "kind": "gap",
+    "tests": "grammar.possessive",
+    "sentence": "Ich kenne ___ Namen nicht.",
+    "translation": "I don't know your name.",
+    "answer": "deinen",
+    "options": [
+      "deinen",
+      "deinem",
+      "dein"
+    ]
+  },
+  {
+    "id": "gap.are-those-your-shoes",
+    "kind": "gap",
+    "tests": "grammar.possessive",
+    "sentence": "Sind das ___ Schuhe?",
+    "translation": "Are those your shoes?",
+    "answer": "deine",
+    "options": [
+      "deine",
+      "dein",
+      "deinen"
+    ]
+  },
+  {
+    "id": "gap.that-is-his-daughter",
+    "kind": "gap",
+    "tests": "grammar.possessive",
+    "sentence": "Das ist ___ Tochter.",
+    "translation": "That is his daughter.",
+    "answer": "seine",
+    "options": [
+      "seine",
+      "sein",
+      "seinen"
+    ]
+  },
+  {
+    "id": "gap.you-speak-german-very-well",
+    "kind": "gap",
+    "tests": "grammar.du-sie",
+    "sentence": "___ sprichst sehr gut Deutsch.",
+    "translation": "You speak German very well.",
+    "answer": "Du",
+    "options": [
+      "Du",
+      "Sie",
+      "Ihr"
+    ]
+  },
+  {
+    "id": "gap.what-is-your-name-formal",
+    "kind": "gap",
+    "tests": "grammar.du-sie",
+    "sentence": "Wie heißen ___?",
+    "translation": "What is your name? (formal)",
+    "answer": "Sie",
+    "options": [
+      "Sie",
+      "du",
+      "er"
+    ]
+  },
+  {
+    "id": "gap.what-is-your-name-informal",
+    "kind": "gap",
+    "tests": "grammar.du-sie",
+    "sentence": "Wie heißt ___?",
+    "translation": "What is your name? (informal)",
+    "answer": "du",
+    "options": [
+      "du",
+      "wir",
+      "ich"
+    ]
+  },
+  {
+    "id": "gap.where-do-you-come-from-mr",
+    "kind": "gap",
+    "tests": "grammar.du-sie",
+    "sentence": "Woher kommen ___, Herr Müller?",
+    "translation": "Where do you come from, Mr. Müller?",
+    "answer": "Sie",
+    "options": [
+      "Sie",
+      "du",
+      "ich"
+    ]
+  },
+  {
+    "id": "gap.do-you-come-from-vienna-to",
+    "kind": "gap",
+    "tests": "grammar.du-sie",
+    "sentence": "Kommst ___ aus Wien?",
+    "translation": "Do you come from Vienna? (to a friend)",
+    "answer": "du",
+    "options": [
+      "du",
+      "Sie",
+      "wir"
+    ]
+  },
+  {
+    "id": "gap.do-you-have-children-mrs-schmidt",
+    "kind": "gap",
+    "tests": "grammar.du-sie",
+    "sentence": "Haben ___ Kinder, Frau Schmidt?",
+    "translation": "Do you have children, Mrs. Schmidt?",
+    "answer": "Sie",
+    "options": [
+      "Sie",
+      "du",
+      "ich"
+    ]
+  },
+  {
+    "id": "gap.what-would-you-like-to-drink",
+    "kind": "gap",
+    "tests": "grammar.du-sie",
+    "sentence": "Was möchtest ___ trinken?",
+    "translation": "What would you like to drink? (to a friend)",
+    "answer": "du",
+    "options": [
+      "du",
+      "Sie",
+      "ihr"
+    ]
+  },
+  {
+    "id": "gap.what-would-you-like-to-drink-2",
+    "kind": "gap",
+    "tests": "grammar.du-sie",
+    "sentence": "Was möchten ___ trinken?",
+    "translation": "What would you like to drink? (formal)",
+    "answer": "Sie",
+    "options": [
+      "Sie",
+      "du",
+      "ich"
+    ]
+  },
+  {
+    "id": "gap.where-do-you-live-to-a",
+    "kind": "gap",
+    "tests": "grammar.du-sie",
+    "sentence": "Wo wohnst ___?",
+    "translation": "Where do you live? (to a child)",
+    "answer": "du",
+    "options": [
+      "du",
+      "Sie",
+      "ihr"
+    ]
+  },
+  {
+    "id": "gap.can-you-help-me-please-to",
+    "kind": "gap",
+    "tests": "grammar.du-sie",
+    "sentence": "Können ___ mir bitte helfen?",
+    "translation": "Can you help me, please? (to a stranger)",
+    "answer": "Sie",
+    "options": [
+      "Sie",
+      "du",
+      "ich"
+    ]
+  },
+  {
+    "id": "gap.can-you-help-me-to-a",
+    "kind": "gap",
+    "tests": "grammar.du-sie",
+    "sentence": "Kannst ___ mir helfen?",
+    "translation": "Can you help me? (to a friend)",
+    "answer": "du",
+    "options": [
+      "du",
+      "Sie",
+      "ihr"
+    ]
+  },
+  {
+    "id": "gap.you-can-come-now-mrs-meier",
+    "kind": "gap",
+    "tests": "grammar.du-sie",
+    "sentence": "___ können jetzt kommen, Frau Meier.",
+    "translation": "You can come now, Mrs. Meier.",
+    "answer": "Sie",
+    "options": [
+      "Sie",
+      "Du",
+      "Ich"
+    ],
+    "orders": [
+      "Jetzt können Sie kommen, Frau Meier."
+    ],
+    "keepCapital": true
+  },
+  {
+    "id": "gap.you-can-come-now",
+    "kind": "gap",
+    "tests": "grammar.du-sie",
+    "sentence": "___ kannst jetzt kommen.",
+    "translation": "You can come now.",
+    "answer": "Du",
+    "options": [
+      "Du",
+      "Sie",
+      "Ihr"
+    ],
+    "orders": [
+      "Jetzt kannst du kommen."
+    ]
+  },
+  {
+    "id": "gap.are-you-hungry-children",
+    "kind": "gap",
+    "tests": "grammar.du-sie",
+    "sentence": "Habt ___ Hunger, Kinder?",
+    "translation": "Are you hungry, children?",
+    "answer": "ihr",
+    "options": [
+      "ihr",
+      "Sie",
+      "du"
+    ]
+  },
+  {
+    "id": "gap.where-are-you-going-today-mrs",
+    "kind": "gap",
+    "tests": "grammar.du-sie",
+    "sentence": "Wohin gehen ___ heute, Frau Weber?",
+    "translation": "Where are you going today, Mrs. Weber?",
+    "answer": "Sie",
+    "options": [
+      "Sie",
+      "du",
+      "ich"
+    ]
+  },
+  {
+    "id": "gap.are-you-tired-boys",
+    "kind": "gap",
+    "tests": "grammar.du-sie",
+    "sentence": "Seid ___ müde, Jungs?",
+    "translation": "Are you tired, boys?",
+    "answer": "ihr",
+    "options": [
+      "ihr",
+      "Sie",
+      "du"
+    ]
+  },
+  {
+    "id": "gap.i-have-no-dog",
+    "kind": "gap",
+    "tests": "grammar.negation",
+    "sentence": "Ich habe ___ Hund.",
+    "translation": "I have no dog.",
+    "answer": "keinen",
+    "options": [
+      "keinen",
+      "nicht",
+      "kein"
+    ]
+  },
+  {
+    "id": "gap.that-is-not-a-cat",
+    "kind": "gap",
+    "tests": "grammar.negation",
+    "sentence": "Das ist ___ Katze.",
+    "translation": "That is not a cat.",
+    "answer": "keine",
+    "options": [
+      "keine",
+      "nicht",
+      "kein"
+    ]
+  },
+  {
+    "id": "gap.i-have-no-time",
+    "kind": "gap",
+    "tests": "grammar.negation",
+    "sentence": "Ich habe ___ Zeit.",
+    "translation": "I have no time.",
+    "answer": "keine",
+    "options": [
+      "keine",
+      "keinen",
+      "kein"
+    ]
+  },
+  {
+    "id": "gap.he-is-not-tired",
+    "kind": "gap",
+    "tests": "grammar.negation",
+    "sentence": "Er ist ___ müde.",
+    "translation": "He is not tired.",
+    "answer": "nicht",
+    "options": [
+      "nicht",
+      "kein",
+      "keine"
+    ]
+  },
+  {
+    "id": "gap.we-are-not-going-to-the",
+    "kind": "gap",
+    "tests": "grammar.negation",
+    "sentence": "Wir gehen heute ___ ins Kino.",
+    "translation": "We are not going to the cinema today.",
+    "answer": "nicht",
+    "options": [
+      "nicht",
+      "kein",
+      "keine"
+    ],
+    "orders": [
+      "Heute gehen wir nicht ins Kino."
+    ]
+  },
+  {
+    "id": "gap.that-is-no-problem",
+    "kind": "gap",
+    "tests": "grammar.negation",
+    "sentence": "Das ist ___ Problem.",
+    "translation": "That is no problem.",
+    "answer": "kein",
+    "options": [
+      "kein",
+      "nicht",
+      "keine"
+    ]
+  },
+  {
+    "id": "gap.i-dont-understand-that",
+    "kind": "gap",
+    "tests": "grammar.negation",
+    "sentence": "Ich verstehe das ___.",
+    "translation": "I don't understand that.",
+    "answer": "nicht",
+    "options": [
+      "nicht",
+      "kein",
+      "keine"
+    ],
+    "orders": [
+      "Das verstehe ich nicht."
+    ]
+  },
+  {
+    "id": "gap.she-has-no-money",
+    "kind": "gap",
+    "tests": "grammar.negation",
+    "sentence": "Sie hat ___ Geld.",
+    "translation": "She has no money.",
+    "answer": "kein",
+    "options": [
+      "kein",
+      "nicht",
+      "keine"
+    ]
+  },
+  {
+    "id": "gap.the-film-is-not-good",
+    "kind": "gap",
+    "tests": "grammar.negation",
+    "sentence": "Der Film ist ___ gut.",
+    "translation": "The film is not good.",
+    "answer": "nicht",
+    "options": [
+      "nicht",
+      "kein",
+      "keine"
+    ]
+  },
+  {
+    "id": "gap.i-am-not-hungry",
+    "kind": "gap",
+    "tests": "grammar.negation",
+    "sentence": "Ich habe ___ Hunger.",
+    "translation": "I am not hungry.",
+    "answer": "keinen",
+    "options": [
+      "keinen",
+      "keine",
+      "kein"
+    ]
+  },
+  {
+    "id": "gap.we-have-no-children",
+    "kind": "gap",
+    "tests": "grammar.negation",
+    "sentence": "Wir haben ___ Kinder.",
+    "translation": "We have no children.",
+    "answer": "keine",
+    "options": [
+      "keine",
+      "nicht",
+      "kein"
+    ]
+  },
+  {
+    "id": "gap.the-water-is-not-cold",
+    "kind": "gap",
+    "tests": "grammar.negation",
+    "sentence": "Das Wasser ist ___ kalt.",
+    "translation": "The water is not cold.",
+    "answer": "nicht",
+    "options": [
+      "nicht",
+      "kein",
+      "keine"
+    ]
+  },
+  {
+    "id": "gap.that-is-not-a-good-idea",
+    "kind": "gap",
+    "tests": "grammar.negation",
+    "sentence": "Das ist ___ gute Idee.",
+    "translation": "That is not a good idea.",
+    "answer": "keine",
+    "options": [
+      "keine",
+      "nicht",
+      "kein"
+    ]
+  },
+  {
+    "id": "gap.im-not-coming-today",
+    "kind": "gap",
+    "tests": "grammar.negation",
+    "sentence": "Ich komme heute ___.",
+    "translation": "I'm not coming today.",
+    "answer": "nicht",
+    "options": [
+      "nicht",
+      "kein",
+      "keine"
+    ],
+    "orders": [
+      "Heute komme ich nicht."
+    ]
+  },
+  {
+    "id": "gap.he-has-no-car",
+    "kind": "gap",
+    "tests": "grammar.negation",
+    "sentence": "Er hat ___ Auto.",
+    "translation": "He has no car.",
+    "answer": "kein",
+    "options": [
+      "kein",
+      "nicht",
+      "keine"
+    ]
+  },
+  {
+    "id": "gap.that-is-not-my-bag",
+    "kind": "gap",
+    "tests": "grammar.negation",
+    "sentence": "Das ist ___ meine Tasche.",
+    "translation": "That is not my bag.",
+    "answer": "nicht",
+    "options": [
+      "nicht",
+      "kein",
+      "keine"
+    ]
+  },
+  {
+    "id": "gap.today-i-am-at-home",
+    "kind": "gap",
+    "tests": "grammar.word-order",
+    "sentence": "Heute ___ zu Hause.",
+    "translation": "Today I am at home.",
+    "answer": "bin ich",
+    "options": [
+      "bin ich",
+      "ich bin",
+      "bin"
+    ],
+    "orders": [
+      "Ich bin heute zu Hause."
+    ]
+  },
+  {
+    "id": "gap.tomorrow-we-are-going-to-the",
+    "kind": "gap",
+    "tests": "grammar.word-order",
+    "sentence": "Morgen ___ ins Kino.",
+    "translation": "Tomorrow we are going to the cinema.",
+    "answer": "gehen wir",
+    "options": [
+      "gehen wir",
+      "wir gehen",
+      "gehen"
+    ],
+    "orders": [
+      "Wir gehen morgen ins Kino."
+    ]
+  },
+  {
+    "id": "gap.in-the-evening-he-reads-a",
+    "kind": "gap",
+    "tests": "grammar.word-order",
+    "sentence": "Am Abend ___ ein Buch.",
+    "translation": "In the evening he reads a book.",
+    "answer": "liest er",
+    "options": [
+      "liest er",
+      "er liest",
+      "liest"
+    ],
+    "orders": [
+      "Er liest am Abend ein Buch."
+    ]
+  },
+  {
+    "id": "gap.now-you-go-home",
+    "kind": "gap",
+    "tests": "grammar.word-order",
+    "sentence": "Jetzt ___ nach Hause.",
+    "translation": "Now you go home.",
+    "answer": "gehst du",
+    "options": [
+      "gehst du",
+      "du gehst",
+      "gehst"
+    ],
+    "orders": [
+      "Du gehst jetzt nach Hause."
+    ]
+  },
+  {
+    "id": "gap.then-she-drinks-coffee",
+    "kind": "gap",
+    "tests": "grammar.word-order",
+    "sentence": "Dann ___ Kaffee.",
+    "translation": "Then she drinks coffee.",
+    "answer": "trinkt sie",
+    "options": [
+      "trinkt sie",
+      "sie trinkt",
+      "trinken"
+    ],
+    "orders": [
+      "Sie trinkt dann Kaffee."
+    ]
+  },
+  {
+    "id": "gap.we-like-living-here",
+    "kind": "gap",
+    "tests": "grammar.word-order",
+    "sentence": "Hier ___ gern.",
+    "translation": "We like living here.",
+    "answer": "wohnen wir",
+    "options": [
+      "wohnen wir",
+      "wir wohnen",
+      "wohnen"
+    ],
+    "orders": [
+      "Wir wohnen gern hier.",
+      "Wir wohnen hier gern."
+    ]
+  },
+  {
+    "id": "gap.in-summer-we-travel-to-italy",
+    "kind": "gap",
+    "tests": "grammar.word-order",
+    "sentence": "Im Sommer ___ nach Italien.",
+    "translation": "In summer we travel to Italy.",
+    "answer": "fahren wir",
+    "options": [
+      "fahren wir",
+      "wir fahren",
+      "fahren"
+    ],
+    "orders": [
+      "Wir fahren im Sommer nach Italien."
+    ]
+  },
+  {
+    "id": "gap.after-work-i-do-sport",
+    "kind": "gap",
+    "tests": "grammar.word-order",
+    "sentence": "Nach der Arbeit ___ Sport.",
+    "translation": "After work I do sport.",
+    "answer": "mache ich",
+    "options": [
+      "mache ich",
+      "ich mache",
+      "machen"
+    ],
+    "orders": [
+      "Ich mache nach der Arbeit Sport."
+    ]
+  },
+  {
+    "id": "gap.first-he-drinks-water",
+    "kind": "gap",
+    "tests": "grammar.word-order",
+    "sentence": "Zuerst ___ Wasser.",
+    "translation": "First he drinks water.",
+    "answer": "trinkt er",
+    "options": [
+      "trinkt er",
+      "er trinkt",
+      "trinken"
+    ],
+    "orders": [
+      "Er trinkt zuerst Wasser."
+    ]
+  },
+  {
+    "id": "gap.yesterday-i-slept-for-a-long",
+    "kind": "gap",
+    "tests": "grammar.word-order",
+    "sentence": "Gestern ___ lange.",
+    "translation": "Yesterday I slept for a long time.",
+    "answer": "schlief ich",
+    "options": [
+      "schlief ich",
+      "ich schlief",
+      "schlief"
+    ],
+    "orders": [
+      "Ich schlief gestern lange."
+    ]
+  },
+  {
+    "id": "gap.on-monday-we-are-off",
+    "kind": "gap",
+    "tests": "grammar.word-order",
+    "sentence": "Am Montag ___ frei.",
+    "translation": "On Monday we are off.",
+    "answer": "haben wir",
+    "options": [
+      "haben wir",
+      "wir haben",
+      "haben"
+    ],
+    "orders": [
+      "Wir haben am Montag frei."
+    ]
+  },
+  {
+    "id": "gap.my-brother-lives-over-there",
+    "kind": "gap",
+    "tests": "grammar.word-order",
+    "sentence": "Dort ___ Bruder.",
+    "translation": "My brother lives over there.",
+    "answer": "wohnt mein",
+    "options": [
+      "wohnt mein",
+      "mein wohnt",
+      "wohnt"
+    ],
+    "orders": [
+      "Mein Bruder wohnt dort."
+    ]
+  },
+  {
+    "id": "gap.later-she-will-call-you",
+    "kind": "gap",
+    "tests": "grammar.word-order",
+    "sentence": "Später ___ dich an.",
+    "translation": "Later she will call you.",
+    "answer": "ruft sie",
+    "options": [
+      "ruft sie",
+      "sie ruft",
+      "ruft"
+    ],
+    "orders": [
+      "Sie ruft dich später an."
+    ]
+  },
+  {
+    "id": "gap.he-is-often-late",
+    "kind": "gap",
+    "tests": "grammar.word-order",
+    "sentence": "Oft ___ zu spät.",
+    "translation": "He is often late.",
+    "answer": "kommt er",
+    "options": [
+      "kommt er",
+      "er kommt",
+      "kommt"
+    ],
+    "orders": [
+      "Er kommt oft zu spät."
+    ]
+  },
+  {
+    "id": "gap.unfortunately-i-have-no-time",
+    "kind": "gap",
+    "tests": "grammar.word-order",
+    "sentence": "Leider ___ keine Zeit.",
+    "translation": "Unfortunately I have no time.",
+    "answer": "habe ich",
+    "options": [
+      "habe ich",
+      "ich habe",
+      "habe"
+    ],
+    "orders": [
+      "Ich habe leider keine Zeit."
+    ]
+  },
+  {
+    "id": "gap.the-train-is-coming-soon",
+    "kind": "gap",
+    "tests": "grammar.word-order",
+    "sentence": "Bald ___ Zug.",
+    "translation": "The train is coming soon.",
+    "answer": "kommt der",
+    "options": [
+      "kommt der",
+      "der kommt",
+      "kommt"
+    ],
+    "orders": [
+      "Der Zug kommt bald."
+    ]
+  },
+  {
+    "id": "gap.i-see-the-man",
+    "kind": "gap",
+    "tests": "grammar.accusative",
+    "sentence": "Ich sehe ___ Mann.",
+    "translation": "I see the man.",
+    "answer": "den",
+    "options": [
+      "den",
+      "der",
+      "dem"
+    ]
+  },
+  {
+    "id": "gap.he-loves-the-dog",
+    "kind": "gap",
+    "tests": "grammar.accusative",
+    "sentence": "Er liebt ___ Hund.",
+    "translation": "He loves the dog.",
+    "answer": "den",
+    "options": [
+      "den",
+      "der",
+      "dem"
+    ]
+  },
+  {
+    "id": "gap.he-buys-the-table",
+    "kind": "gap",
+    "tests": "grammar.accusative",
+    "sentence": "Er kauft ___ Tisch.",
+    "translation": "He buys the table.",
+    "answer": "den",
+    "options": [
+      "den",
+      "der",
+      "dem"
+    ]
+  },
+  {
+    "id": "gap.we-know-the-teacher",
+    "kind": "gap",
+    "tests": "grammar.accusative",
+    "sentence": "Wir kennen ___ Lehrer.",
+    "translation": "We know the teacher.",
+    "answer": "den",
+    "options": [
+      "den",
+      "der",
+      "dem"
+    ]
+  },
+  {
+    "id": "gap.i-am-looking-for-the-key",
+    "kind": "gap",
+    "tests": "grammar.accusative",
+    "sentence": "Ich suche ___ Schlüssel.",
+    "translation": "I am looking for the key.",
+    "answer": "den",
+    "options": [
+      "den",
+      "der",
+      "dem"
+    ]
+  },
+  {
+    "id": "gap.he-has-a-brother",
+    "kind": "gap",
+    "tests": "grammar.accusative",
+    "sentence": "Er hat ___ Bruder.",
+    "translation": "He has a brother.",
+    "answer": "einen",
+    "options": [
+      "einen",
+      "ein",
+      "eine"
+    ]
+  },
+  {
+    "id": "gap.i-am-eating-an-apple",
+    "kind": "gap",
+    "tests": "grammar.accusative",
+    "sentence": "Ich esse ___ Apfel.",
+    "translation": "I am eating an apple.",
+    "answer": "einen",
+    "options": [
+      "einen",
+      "ein",
+      "eine"
+    ]
+  },
+  {
+    "id": "gap.he-reads-the-letter",
+    "kind": "gap",
+    "tests": "grammar.accusative",
+    "sentence": "Er liest ___ Brief.",
+    "translation": "He reads the letter.",
+    "answer": "den",
+    "options": [
+      "den",
+      "die",
+      "dem"
+    ]
+  },
+  {
+    "id": "gap.i-see-the-woman",
+    "kind": "gap",
+    "tests": "grammar.accusative",
+    "sentence": "Ich sehe ___ Frau.",
+    "translation": "I see the woman.",
+    "answer": "die",
+    "options": [
+      "die",
+      "der",
+      "den"
+    ]
+  },
+  {
+    "id": "gap.she-buys-the-newspaper",
+    "kind": "gap",
+    "tests": "grammar.accusative",
+    "sentence": "Sie kauft ___ Zeitung.",
+    "translation": "She buys the newspaper.",
+    "answer": "die",
+    "options": [
+      "die",
+      "der",
+      "den"
+    ]
+  },
+  {
+    "id": "gap.we-see-the-child",
+    "kind": "gap",
+    "tests": "grammar.accusative",
+    "sentence": "Wir sehen ___ Kind.",
+    "translation": "We see the child.",
+    "answer": "das",
+    "options": [
+      "das",
+      "der",
+      "dem"
+    ]
+  },
+  {
+    "id": "gap.he-drinks-the-water",
+    "kind": "gap",
+    "tests": "grammar.accusative",
+    "sentence": "Er trinkt ___ Wasser.",
+    "translation": "He drinks the water.",
+    "answer": "das",
+    "options": [
+      "das",
+      "der",
+      "dem"
+    ]
+  },
+  {
+    "id": "gap.i-take-the-train",
+    "kind": "gap",
+    "tests": "grammar.accusative",
+    "sentence": "Ich nehme ___ Zug.",
+    "translation": "I take the train.",
+    "answer": "den",
+    "options": [
+      "den",
+      "der",
+      "dem"
+    ]
+  },
+  {
+    "id": "gap.did-you-see-the-bus",
+    "kind": "gap",
+    "tests": "grammar.accusative",
+    "sentence": "Hast du ___ Bus gesehen?",
+    "translation": "Did you see the bus?",
+    "answer": "den",
+    "options": [
+      "den",
+      "der",
+      "dem"
+    ]
+  },
+  {
+    "id": "gap.he-needs-the-lamp",
+    "kind": "gap",
+    "tests": "grammar.accusative",
+    "sentence": "Er braucht ___ Lampe.",
+    "translation": "He needs the lamp.",
+    "answer": "die",
+    "options": [
+      "die",
+      "der",
+      "den"
+    ]
+  },
+  {
+    "id": "gap.she-opens-the-window",
+    "kind": "gap",
+    "tests": "grammar.accusative",
+    "sentence": "Sie öffnet ___ Fenster.",
+    "translation": "She opens the window.",
+    "answer": "das",
+    "options": [
+      "das",
+      "der",
+      "dem"
+    ]
+  },
+  {
+    "id": "gap.i-give-the-man-the-book",
+    "kind": "gap",
+    "tests": "grammar.dative",
+    "sentence": "Ich gebe ___ Mann das Buch.",
+    "translation": "I give the man the book.",
+    "answer": "dem",
+    "options": [
+      "dem",
+      "den",
+      "der"
+    ],
+    "orders": [
+      "Ich gebe das Buch dem Mann."
+    ]
+  },
+  {
+    "id": "gap.he-gives-the-woman-a-flower",
+    "kind": "gap",
+    "tests": "grammar.dative",
+    "sentence": "Er schenkt ___ Frau eine Blume.",
+    "translation": "He gives the woman a flower.",
+    "answer": "der",
+    "options": [
+      "der",
+      "die",
+      "dem"
+    ]
+  },
+  {
+    "id": "gap.she-helps-the-child",
+    "kind": "gap",
+    "tests": "grammar.dative",
+    "sentence": "Sie hilft ___ Kind.",
+    "translation": "She helps the child.",
+    "answer": "dem",
+    "options": [
+      "dem",
+      "das",
+      "den"
+    ]
+  },
+  {
+    "id": "gap.we-thank-the-teacher",
+    "kind": "gap",
+    "tests": "grammar.dative",
+    "sentence": "Wir danken ___ Lehrer.",
+    "translation": "We thank the teacher.",
+    "answer": "dem",
+    "options": [
+      "dem",
+      "den",
+      "der"
+    ]
+  },
+  {
+    "id": "gap.i-show-the-girl-the-picture",
+    "kind": "gap",
+    "tests": "grammar.dative",
+    "sentence": "Ich zeige ___ Mädchen das Bild.",
+    "translation": "I show the girl the picture.",
+    "answer": "dem",
+    "options": [
+      "dem",
+      "das",
+      "der"
+    ],
+    "orders": [
+      "Ich zeige das Bild dem Mädchen."
+    ]
+  },
+  {
+    "id": "gap.he-answers-the-boss",
+    "kind": "gap",
+    "tests": "grammar.dative",
+    "sentence": "Er antwortet ___ Chef.",
+    "translation": "He answers the boss.",
+    "answer": "dem",
+    "options": [
+      "dem",
+      "den",
+      "der"
+    ]
+  },
+  {
+    "id": "gap.the-book-belongs-to-the-brother",
+    "kind": "gap",
+    "tests": "grammar.dative",
+    "sentence": "Das Buch gehört ___ Bruder.",
+    "translation": "The book belongs to the brother.",
+    "answer": "dem",
+    "options": [
+      "dem",
+      "den",
+      "der"
+    ]
+  },
+  {
+    "id": "gap.how-do-you-like-the-house",
+    "kind": "gap",
+    "tests": "grammar.dative",
+    "sentence": "Wie gefällt ___ das Haus?",
+    "translation": "How do you like the house? (to a friend)",
+    "answer": "dir",
+    "options": [
+      "dir",
+      "dich",
+      "du"
+    ]
+  },
+  {
+    "id": "gap.the-food-tastes-good-to-me",
+    "kind": "gap",
+    "tests": "grammar.dative",
+    "sentence": "Das Essen schmeckt ___ gut.",
+    "translation": "The food tastes good to me.",
+    "answer": "mir",
+    "options": [
+      "mir",
+      "mich",
+      "ich"
+    ]
+  },
+  {
+    "id": "gap.i-help-you-with-the-work",
+    "kind": "gap",
+    "tests": "grammar.dative",
+    "sentence": "Ich helfe ___ bei der Arbeit.",
+    "translation": "I help you with the work.",
+    "answer": "dir",
+    "options": [
+      "dir",
+      "dich",
+      "du"
+    ],
+    "orders": [
+      "Bei der Arbeit helfe ich dir."
+    ]
+  },
+  {
+    "id": "gap.he-gives-me-the-money",
+    "kind": "gap",
+    "tests": "grammar.dative",
+    "sentence": "Er gibt ___ das Geld.",
+    "translation": "He gives me the money.",
+    "answer": "mir",
+    "options": [
+      "mir",
+      "mich",
+      "ich"
+    ]
+  },
+  {
+    "id": "gap.she-writes-him-a-letter",
+    "kind": "gap",
+    "tests": "grammar.dative",
+    "sentence": "Sie schreibt ___ einen Brief.",
+    "translation": "She writes him a letter.",
+    "answer": "ihm",
+    "options": [
+      "ihm",
+      "ihn",
+      "er"
+    ]
+  },
+  {
+    "id": "gap.i-explain-the-game-to-the",
+    "kind": "gap",
+    "tests": "grammar.dative",
+    "sentence": "Ich erkläre ___ Kindern das Spiel.",
+    "translation": "I explain the game to the children.",
+    "answer": "den",
+    "options": [
+      "den",
+      "dem",
+      "die"
+    ],
+    "orders": [
+      "Ich erkläre das Spiel den Kindern."
+    ]
+  },
+  {
+    "id": "gap.we-send-the-parents-a-photo",
+    "kind": "gap",
+    "tests": "grammar.dative",
+    "sentence": "Wir schicken ___ Eltern ein Foto.",
+    "translation": "We send the parents a photo.",
+    "answer": "den",
+    "options": [
+      "den",
+      "die",
+      "dem"
+    ]
+  },
+  {
+    "id": "gap.can-you-help-us",
+    "kind": "gap",
+    "tests": "grammar.dative",
+    "sentence": "Kannst du ___ helfen?",
+    "translation": "Can you help us?",
+    "answer": "uns",
+    "options": [
+      "uns",
+      "wir",
+      "unser"
+    ]
+  },
+  {
+    "id": "gap.that-belongs-to-her",
+    "kind": "gap",
+    "tests": "grammar.dative",
+    "sentence": "Das gehört ___.",
+    "translation": "That belongs to her.",
+    "answer": "ihr",
+    "options": [
+      "ihr",
+      "sie",
+      "ihre"
+    ]
+  },
+  {
+    "id": "gap.i-have-two-brothers",
+    "kind": "gap",
+    "tests": "grammar.plural",
+    "sentence": "Ich habe zwei ___.",
+    "translation": "I have two brothers.",
+    "answer": "Brüder",
+    "options": [
+      "Brüder",
+      "Bruder",
+      "Brüdern"
+    ]
+  },
+  {
+    "id": "gap.three-houses-stand-there",
+    "kind": "gap",
+    "tests": "grammar.plural",
+    "sentence": "Dort stehen drei ___.",
+    "translation": "Three houses stand there.",
+    "answer": "Häuser",
+    "options": [
+      "Häuser",
+      "Haus",
+      "Hause"
+    ],
+    "orders": [
+      "Drei Häuser stehen dort."
+    ]
+  },
+  {
+    "id": "gap.the-children-are-playing-in-the",
+    "kind": "gap",
+    "tests": "grammar.plural",
+    "sentence": "Die ___ spielen im Park.",
+    "translation": "The children are playing in the park.",
+    "answer": "Kinder",
+    "options": [
+      "Kinder",
+      "Kind",
+      "Kindes"
+    ],
+    "orders": [
+      "Im Park spielen die Kinder."
+    ]
+  },
+  {
+    "id": "gap.we-buy-four-books",
+    "kind": "gap",
+    "tests": "grammar.plural",
+    "sentence": "Wir kaufen vier ___.",
+    "translation": "We buy four books.",
+    "answer": "Bücher",
+    "options": [
+      "Bücher",
+      "Buch",
+      "Büchern"
+    ]
+  },
+  {
+    "id": "gap.i-see-many-dogs",
+    "kind": "gap",
+    "tests": "grammar.plural",
+    "sentence": "Ich sehe viele ___.",
+    "translation": "I see many dogs.",
+    "answer": "Hunde",
+    "options": [
+      "Hunde",
+      "Hund",
+      "Hunden"
+    ]
+  },
+  {
+    "id": "gap.two-apples-lie-on-the-table",
+    "kind": "gap",
+    "tests": "grammar.plural",
+    "sentence": "Auf dem Tisch liegen zwei ___.",
+    "translation": "Two apples lie on the table.",
+    "answer": "Äpfel",
+    "options": [
+      "Äpfel",
+      "Apfel",
+      "Äpfeln"
+    ],
+    "orders": [
+      "Zwei Äpfel liegen auf dem Tisch."
+    ]
+  },
+  {
+    "id": "gap.the-men-are-old",
+    "kind": "gap",
+    "tests": "grammar.plural",
+    "sentence": "Die ___ sind alt.",
+    "translation": "The men are old.",
+    "answer": "Männer",
+    "options": [
+      "Männer",
+      "Mann",
+      "Manns"
+    ]
+  },
+  {
+    "id": "gap.she-has-two-daughters",
+    "kind": "gap",
+    "tests": "grammar.plural",
+    "sentence": "Sie hat zwei ___.",
+    "translation": "She has two daughters.",
+    "answer": "Töchter",
+    "options": [
+      "Töchter",
+      "Tochter",
+      "Töchtern"
+    ]
+  },
+  {
+    "id": "gap.we-have-three-cats",
+    "kind": "gap",
+    "tests": "grammar.plural",
+    "sentence": "Wir haben drei ___.",
+    "translation": "We have three cats.",
+    "answer": "Katzen",
+    "options": [
+      "Katzen",
+      "Katze",
+      "Katzes"
+    ]
+  },
+  {
+    "id": "gap.the-doors-are-closed",
+    "kind": "gap",
+    "tests": "grammar.plural",
+    "sentence": "Die ___ sind geschlossen.",
+    "translation": "The doors are closed.",
+    "answer": "Türen",
+    "options": [
+      "Türen",
+      "Tür",
+      "Türs"
+    ]
+  },
+  {
+    "id": "gap.i-need-two-tickets",
+    "kind": "gap",
+    "tests": "grammar.plural",
+    "sentence": "Ich brauche zwei ___.",
+    "translation": "I need two tickets.",
+    "answer": "Karten",
+    "options": [
+      "Karten",
+      "Karte",
+      "Kartes"
+    ]
+  },
+  {
+    "id": "gap.the-shoes-are-expensive",
+    "kind": "gap",
+    "tests": "grammar.plural",
+    "sentence": "Die ___ sind teuer.",
+    "translation": "The shoes are expensive.",
+    "answer": "Schuhe",
+    "options": [
+      "Schuhe",
+      "Schuh",
+      "Schuhs"
+    ]
+  },
+  {
+    "id": "gap.she-has-small-hands",
+    "kind": "gap",
+    "tests": "grammar.plural",
+    "sentence": "Sie hat kleine ___.",
+    "translation": "She has small hands.",
+    "answer": "Hände",
+    "options": [
+      "Hände",
+      "Hand",
+      "Handen"
+    ]
+  },
+  {
+    "id": "gap.there-are-many-cars-in-the",
+    "kind": "gap",
+    "tests": "grammar.plural",
+    "sentence": "Es gibt viele ___ in der Stadt.",
+    "translation": "There are many cars in the city.",
+    "answer": "Autos",
+    "options": [
+      "Autos",
+      "Auto",
+      "Autoen"
+    ],
+    "orders": [
+      "In der Stadt gibt es viele Autos.",
+      "Es gibt in der Stadt viele Autos."
+    ]
+  },
+  {
+    "id": "gap.the-flowers-are-red",
+    "kind": "gap",
+    "tests": "grammar.plural",
+    "sentence": "Die ___ sind rot.",
+    "translation": "The flowers are red.",
+    "answer": "Blumen",
+    "options": [
+      "Blumen",
+      "Blume",
+      "Blumes"
+    ]
+  },
+  {
+    "id": "gap.he-has-two-sons",
+    "kind": "gap",
+    "tests": "grammar.plural",
+    "sentence": "Er hat zwei ___.",
+    "translation": "He has two sons.",
+    "answer": "Söhne",
+    "options": [
+      "Söhne",
+      "Sohn",
+      "Söhnen"
+    ]
+  },
+  {
+    "id": "gap.i-can-swim-well",
+    "kind": "gap",
+    "tests": "grammar.modal",
+    "sentence": "Ich ___ gut schwimmen.",
+    "translation": "I can swim well.",
+    "answer": "kann",
+    "options": [
+      "kann",
+      "kannst",
+      "können"
+    ]
+  },
+  {
+    "id": "gap.you-may-go-now",
+    "kind": "gap",
+    "tests": "grammar.modal",
+    "sentence": "Du ___ jetzt gehen.",
+    "translation": "You may go now.",
+    "answer": "darfst",
+    "options": [
+      "darfst",
+      "darf",
+      "dürfen"
+    ],
+    "orders": [
+      "Jetzt darfst du gehen."
+    ]
+  },
+  {
+    "id": "gap.we-have-to-work-today",
+    "kind": "gap",
+    "tests": "grammar.modal",
+    "sentence": "Wir ___ heute arbeiten.",
+    "translation": "We have to work today.",
+    "answer": "müssen",
+    "options": [
+      "müssen",
+      "muss",
+      "musst"
+    ],
+    "orders": [
+      "Heute müssen wir arbeiten."
+    ]
+  },
+  {
+    "id": "gap.he-wants-to-drive-home",
+    "kind": "gap",
+    "tests": "grammar.modal",
+    "sentence": "Er ___ nach Hause fahren.",
+    "translation": "He wants to drive home.",
+    "answer": "will",
+    "options": [
+      "will",
+      "willst",
+      "wollen"
+    ]
+  },
+  {
+    "id": "gap.i-would-like-a-coffee-please",
+    "kind": "gap",
+    "tests": "grammar.modal",
+    "sentence": "Ich ___ einen Kaffee, bitte.",
+    "translation": "I would like a coffee, please.",
+    "answer": "möchte",
+    "options": [
+      "möchte",
+      "möchtest",
+      "möchten"
+    ]
+  },
+  {
+    "id": "gap.you-must-be-quiet",
+    "kind": "gap",
+    "tests": "grammar.modal",
+    "sentence": "Ihr ___ leise sein.",
+    "translation": "You must be quiet.",
+    "answer": "müsst",
+    "options": [
+      "müsst",
+      "muss",
+      "müssen"
+    ]
+  },
+  {
+    "id": "gap.children-must-not-smoke",
+    "kind": "gap",
+    "tests": "grammar.modal",
+    "sentence": "Kinder ___ nicht rauchen.",
+    "translation": "Children must not smoke.",
+    "answer": "dürfen",
+    "options": [
+      "dürfen",
+      "darf",
+      "darfst"
+    ],
+    "keepCapital": true
+  },
+  {
+    "id": "gap.my-wife-can-speak-german-well",
+    "kind": "gap",
+    "tests": "grammar.modal",
+    "sentence": "Meine Frau ___ gut Deutsch sprechen.",
+    "translation": "My wife can speak German well.",
+    "answer": "kann",
+    "options": [
+      "kann",
+      "kannst",
+      "können"
+    ]
+  },
+  {
+    "id": "gap.what-should-i-do",
+    "kind": "gap",
+    "tests": "grammar.modal",
+    "sentence": "Was ___ ich tun?",
+    "translation": "What should I do?",
+    "answer": "soll",
+    "options": [
+      "soll",
+      "sollst",
+      "sollen"
+    ]
+  },
+  {
+    "id": "gap.you-should-sleep-more",
+    "kind": "gap",
+    "tests": "grammar.modal",
+    "sentence": "Du ___ mehr schlafen.",
+    "translation": "You should sleep more.",
+    "answer": "solltest",
+    "options": [
+      "solltest",
+      "sollte",
+      "sollten"
+    ]
+  },
+  {
+    "id": "gap.we-cannot-come-today",
+    "kind": "gap",
+    "tests": "grammar.modal",
+    "sentence": "Wir ___ heute nicht kommen.",
+    "translation": "We cannot come today.",
+    "answer": "können",
+    "options": [
+      "können",
+      "kann",
+      "kannst"
+    ],
+    "orders": [
+      "Heute können wir nicht kommen."
+    ]
+  },
+  {
+    "id": "gap.i-dont-want-to-work-today",
+    "kind": "gap",
+    "tests": "grammar.modal",
+    "sentence": "Ich ___ heute nicht arbeiten.",
+    "translation": "I don't want to work today.",
+    "answer": "will",
+    "options": [
+      "will",
+      "willst",
+      "wollen"
+    ],
+    "orders": [
+      "Heute will ich nicht arbeiten."
+    ]
+  },
+  {
+    "id": "gap.you-mustnt-speak-so-loudly",
+    "kind": "gap",
+    "tests": "grammar.modal",
+    "sentence": "Du ___ nicht so laut sprechen.",
+    "translation": "You mustn't speak so loudly.",
+    "answer": "darfst",
+    "options": [
+      "darfst",
+      "darf",
+      "dürfen"
+    ]
+  },
+  {
+    "id": "gap.can-you-play-the-piano",
+    "kind": "gap",
+    "tests": "grammar.modal",
+    "sentence": "___ du Klavier spielen?",
+    "translation": "Can you play the piano?",
+    "answer": "Kannst",
+    "options": [
+      "Kannst",
+      "Kann",
+      "Können"
+    ]
+  },
+  {
+    "id": "gap.i-have-to-get-up-early",
+    "kind": "gap",
+    "tests": "grammar.modal",
+    "sentence": "Ich ___ morgen früh aufstehen.",
+    "translation": "I have to get up early tomorrow.",
+    "answer": "muss",
+    "options": [
+      "muss",
+      "musst",
+      "müssen"
+    ],
+    "orders": [
+      "Morgen muss ich früh aufstehen."
+    ]
+  },
+  {
+    "id": "gap.we-want-to-eat-an-ice",
+    "kind": "gap",
+    "tests": "grammar.modal",
+    "sentence": "Wir ___ ein Eis essen.",
+    "translation": "We want to eat an ice cream.",
+    "answer": "wollen",
+    "options": [
+      "wollen",
+      "will",
+      "willst"
+    ]
+  },
+  {
+    "id": "gap.i-get-up-at-seven-oclock",
+    "kind": "gap",
+    "tests": "grammar.separable",
+    "sentence": "Ich ___ um sieben Uhr auf.",
+    "translation": "I get up at seven o'clock.",
+    "answer": "stehe",
+    "options": [
+      "stehe",
+      "stehst",
+      "aufstehe"
+    ],
+    "orders": [
+      "Um sieben Uhr stehe ich auf."
+    ]
+  },
+  {
+    "id": "gap.the-train-arrives-at-eight-oclock",
+    "kind": "gap",
+    "tests": "grammar.separable",
+    "sentence": "Der Zug ___ um acht Uhr an.",
+    "translation": "The train arrives at eight o'clock.",
+    "answer": "kommt",
+    "options": [
+      "kommt",
+      "kommst",
+      "ankommt"
+    ],
+    "orders": [
+      "Um acht Uhr kommt der Zug an."
+    ]
+  },
+  {
+    "id": "gap.he-turns-the-light-on",
+    "kind": "gap",
+    "tests": "grammar.separable",
+    "sentence": "Er ___ das Licht an.",
+    "translation": "He turns the light on.",
+    "answer": "macht",
+    "options": [
+      "macht",
+      "machst",
+      "anmacht"
+    ]
+  },
+  {
+    "id": "gap.we-are-going-out-tonight",
+    "kind": "gap",
+    "tests": "grammar.separable",
+    "sentence": "Wir ___ heute Abend aus.",
+    "translation": "We are going out tonight.",
+    "answer": "gehen",
+    "options": [
+      "gehen",
+      "geht",
+      "ausgehen"
+    ],
+    "orders": [
+      "Heute Abend gehen wir aus."
+    ]
+  },
+  {
+    "id": "gap.she-calls-her-friend",
+    "kind": "gap",
+    "tests": "grammar.separable",
+    "sentence": "Sie ___ ihre Freundin an.",
+    "translation": "She calls her friend.",
+    "answer": "ruft",
+    "options": [
+      "ruft",
+      "rufst",
+      "anruft"
+    ]
+  },
+  {
+    "id": "gap.i-shop-at-the-supermarket",
+    "kind": "gap",
+    "tests": "grammar.separable",
+    "sentence": "Ich ___ im Supermarkt ein.",
+    "translation": "I shop at the supermarket.",
+    "answer": "kaufe",
+    "options": [
+      "kaufe",
+      "kaufst",
+      "einkaufe"
+    ],
+    "orders": [
+      "Im Supermarkt kaufe ich ein."
+    ]
+  },
+  {
+    "id": "gap.the-bus-is-leaving-right-away",
+    "kind": "gap",
+    "tests": "grammar.separable",
+    "sentence": "Der Bus ___ gleich ab.",
+    "translation": "The bus is leaving right away.",
+    "answer": "fährt",
+    "options": [
+      "fährt",
+      "fährst",
+      "abfährt"
+    ],
+    "orders": [
+      "Gleich fährt der Bus ab."
+    ]
+  },
+  {
+    "id": "gap.i-open-the-door",
+    "kind": "gap",
+    "tests": "grammar.separable",
+    "sentence": "Ich ___ die Tür auf.",
+    "translation": "I open the door.",
+    "answer": "mache",
+    "options": [
+      "mache",
+      "machst",
+      "aufmache"
+    ]
+  },
+  {
+    "id": "gap.he-closes-the-door",
+    "kind": "gap",
+    "tests": "grammar.separable",
+    "sentence": "Er ___ die Tür zu.",
+    "translation": "He closes the door.",
+    "answer": "macht",
+    "options": [
+      "macht",
+      "machen",
+      "zumacht"
+    ]
+  },
+  {
+    "id": "gap.we-change-trains-in-berlin",
+    "kind": "gap",
+    "tests": "grammar.separable",
+    "sentence": "Wir ___ in Berlin um.",
+    "translation": "We change trains in Berlin.",
+    "answer": "steigen",
+    "options": [
+      "steigen",
+      "steigt",
+      "umsteigen"
+    ],
+    "orders": [
+      "In Berlin steigen wir um."
+    ]
+  },
+  {
+    "id": "gap.the-concert-takes-place-tomorrow",
+    "kind": "gap",
+    "tests": "grammar.separable",
+    "sentence": "Das Konzert ___ morgen statt.",
+    "translation": "The concert takes place tomorrow.",
+    "answer": "findet",
+    "options": [
+      "findet",
+      "findest",
+      "stattfindet"
+    ],
+    "orders": [
+      "Morgen findet das Konzert statt."
+    ]
+  },
+  {
+    "id": "gap.she-invites-me-to-the-party",
+    "kind": "gap",
+    "tests": "grammar.separable",
+    "sentence": "Sie ___ mich zur Party ein.",
+    "translation": "She invites me to the party.",
+    "answer": "lädt",
+    "options": [
+      "lädt",
+      "lädst",
+      "einlädt"
+    ]
+  },
+  {
+    "id": "gap.i-pick-you-up-from-the",
+    "kind": "gap",
+    "tests": "grammar.separable",
+    "sentence": "Ich ___ dich vom Bahnhof ab.",
+    "translation": "I pick you up from the station.",
+    "answer": "hole",
+    "options": [
+      "hole",
+      "holst",
+      "abhole"
+    ],
+    "orders": [
+      "Vom Bahnhof hole ich dich ab."
+    ]
+  },
+  {
+    "id": "gap.you-look-tired",
+    "kind": "gap",
+    "tests": "grammar.separable",
+    "sentence": "Du ___ müde aus.",
+    "translation": "You look tired.",
+    "answer": "siehst",
+    "options": [
+      "siehst",
+      "sehe",
+      "aussiehst"
+    ]
+  },
+  {
+    "id": "gap.i-take-my-keys-along",
+    "kind": "gap",
+    "tests": "grammar.separable",
+    "sentence": "Ich ___ meine Schlüssel mit.",
+    "translation": "I take my keys along.",
+    "answer": "nehme",
+    "options": [
+      "nehme",
+      "nimmst",
+      "mitnehme"
+    ]
+  },
+  {
+    "id": "gap.he-switches-the-television-off",
+    "kind": "gap",
+    "tests": "grammar.separable",
+    "sentence": "Er ___ den Fernseher aus.",
+    "translation": "He switches the television off.",
+    "answer": "macht",
+    "options": [
+      "macht",
+      "machst",
+      "ausmacht"
+    ]
+  },
+  {
+    "id": "gap.the-present-is-for-you",
+    "kind": "gap",
+    "tests": "grammar.prep-accusative",
+    "sentence": "Das Geschenk ist ___ dich.",
+    "translation": "The present is for you.",
+    "answer": "für",
+    "options": [
+      "für",
+      "mit",
+      "von"
+    ]
+  },
+  {
+    "id": "gap.we-walk-through-the-park",
+    "kind": "gap",
+    "tests": "grammar.prep-accusative",
+    "sentence": "Wir gehen ___ den Park.",
+    "translation": "We walk through the park.",
+    "answer": "durch",
+    "options": [
+      "durch",
+      "aus",
+      "bei"
+    ]
+  },
+  {
+    "id": "gap.he-runs-into-the-wall",
+    "kind": "gap",
+    "tests": "grammar.prep-accusative",
+    "sentence": "Er läuft ___ die Wand.",
+    "translation": "He runs into the wall.",
+    "answer": "gegen",
+    "options": [
+      "gegen",
+      "mit",
+      "zu"
+    ]
+  },
+  {
+    "id": "gap.she-comes-without-her-brother",
+    "kind": "gap",
+    "tests": "grammar.prep-accusative",
+    "sentence": "Sie kommt ___ ihren Bruder.",
+    "translation": "She comes without her brother.",
+    "answer": "ohne",
+    "options": [
+      "ohne",
+      "aus",
+      "nach"
+    ]
+  },
+  {
+    "id": "gap.the-train-goes-through-the-city",
+    "kind": "gap",
+    "tests": "grammar.prep-accusative",
+    "sentence": "Der Zug fährt ___ die Stadt.",
+    "translation": "The train goes through the city.",
+    "answer": "durch",
+    "options": [
+      "durch",
+      "von",
+      "aus"
+    ]
+  },
+  {
+    "id": "gap.we-sit-around-the-table",
+    "kind": "gap",
+    "tests": "grammar.prep-accusative",
+    "sentence": "Wir sitzen ___ den Tisch.",
+    "translation": "We sit around the table.",
+    "answer": "um",
+    "options": [
+      "um",
+      "mit",
+      "zu"
+    ]
+  },
+  {
+    "id": "gap.she-buys-flowers-for-her-mother",
+    "kind": "gap",
+    "tests": "grammar.prep-accusative",
+    "sentence": "Sie kauft Blumen ___ ihre Mutter.",
+    "translation": "She buys flowers for her mother.",
+    "answer": "für",
+    "options": [
+      "für",
+      "von",
+      "bei"
+    ],
+    "orders": [
+      "Sie kauft für ihre Mutter Blumen."
+    ]
+  },
+  {
+    "id": "gap.he-cannot-read-without-his-glasses",
+    "kind": "gap",
+    "tests": "grammar.prep-accusative",
+    "sentence": "Er kann ___ seine Brille nicht lesen.",
+    "translation": "He cannot read without his glasses.",
+    "answer": "ohne",
+    "options": [
+      "ohne",
+      "mit",
+      "aus"
+    ],
+    "orders": [
+      "Ohne seine Brille kann er nicht lesen."
+    ]
+  },
+  {
+    "id": "gap.the-car-drives-into-the-tree",
+    "kind": "gap",
+    "tests": "grammar.prep-accusative",
+    "sentence": "Das Auto fährt ___ den Baum.",
+    "translation": "The car drives into the tree.",
+    "answer": "gegen",
+    "options": [
+      "gegen",
+      "bei",
+      "von"
+    ]
+  },
+  {
+    "id": "gap.she-goes-through-the-gate",
+    "kind": "gap",
+    "tests": "grammar.prep-accusative",
+    "sentence": "Sie geht ___ das Tor.",
+    "translation": "She goes through the gate.",
+    "answer": "durch",
+    "options": [
+      "durch",
+      "aus",
+      "nach"
+    ]
+  },
+  {
+    "id": "gap.we-play-against-the-other-team",
+    "kind": "gap",
+    "tests": "grammar.prep-accusative",
+    "sentence": "Wir spielen ___ die andere Mannschaft.",
+    "translation": "We play against the other team.",
+    "answer": "gegen",
+    "options": [
+      "gegen",
+      "mit",
+      "zu"
+    ]
+  },
+  {
+    "id": "gap.that-is-a-letter-for-you",
+    "kind": "gap",
+    "tests": "grammar.prep-accusative",
+    "sentence": "Das ist ein Brief ___ dich.",
+    "translation": "That is a letter for you.",
+    "answer": "für",
+    "options": [
+      "für",
+      "von",
+      "aus"
+    ]
+  },
+  {
+    "id": "gap.they-live-for-their-children",
+    "kind": "gap",
+    "tests": "grammar.prep-accusative",
+    "sentence": "Sie leben ___ ihre Kinder.",
+    "translation": "They live for their children.",
+    "answer": "für",
+    "options": [
+      "für",
+      "mit",
+      "bei"
+    ]
+  },
+  {
+    "id": "gap.i-cannot-live-without-you",
+    "kind": "gap",
+    "tests": "grammar.prep-accusative",
+    "sentence": "Ich kann nicht ___ dich leben.",
+    "translation": "I cannot live without you.",
+    "answer": "ohne",
+    "options": [
+      "ohne",
+      "mit",
+      "bei"
+    ],
+    "orders": [
+      "Ich kann ohne dich nicht leben.",
+      "Ohne dich kann ich nicht leben."
+    ]
+  },
+  {
+    "id": "gap.we-walk-through-the-forest",
+    "kind": "gap",
+    "tests": "grammar.prep-accusative",
+    "sentence": "Wir laufen ___ den Wald.",
+    "translation": "We walk through the forest.",
+    "answer": "durch",
+    "options": [
+      "durch",
+      "aus",
+      "bei"
+    ]
+  },
+  {
+    "id": "gap.the-book-is-for-my-brother",
+    "kind": "gap",
+    "tests": "grammar.prep-accusative",
+    "sentence": "Das Buch ist ___ meinen Bruder.",
+    "translation": "The book is for my brother.",
+    "answer": "für",
+    "options": [
+      "für",
+      "von",
+      "mit"
+    ]
+  },
+  {
+    "id": "gap.i-go-by-bus",
+    "kind": "gap",
+    "tests": "grammar.prep-dative",
+    "sentence": "Ich fahre ___ dem Bus.",
+    "translation": "I go by bus.",
+    "answer": "mit",
+    "options": [
+      "mit",
+      "für",
+      "durch"
+    ]
+  },
+  {
+    "id": "gap.he-comes-out-of-the-school",
+    "kind": "gap",
+    "tests": "grammar.prep-dative",
+    "sentence": "Er kommt ___ der Schule.",
+    "translation": "He comes out of the school.",
+    "answer": "aus",
+    "options": [
+      "aus",
+      "für",
+      "ohne"
+    ]
+  },
+  {
+    "id": "gap.she-goes-to-her-doctor",
+    "kind": "gap",
+    "tests": "grammar.prep-dative",
+    "sentence": "Sie geht ___ ihrem Arzt.",
+    "translation": "She goes to her doctor.",
+    "answer": "zu",
+    "options": [
+      "zu",
+      "für",
+      "durch"
+    ]
+  },
+  {
+    "id": "gap.we-live-with-my-parents",
+    "kind": "gap",
+    "tests": "grammar.prep-dative",
+    "sentence": "Wir wohnen ___ meinen Eltern.",
+    "translation": "We live with my parents.",
+    "answer": "bei",
+    "options": [
+      "bei",
+      "durch",
+      "für"
+    ]
+  },
+  {
+    "id": "gap.i-come-after-the-meal",
+    "kind": "gap",
+    "tests": "grammar.prep-dative",
+    "sentence": "Ich komme ___ dem Essen.",
+    "translation": "I come after the meal.",
+    "answer": "nach",
+    "options": [
+      "nach",
+      "gegen",
+      "ohne"
+    ],
+    "orders": [
+      "Nach dem Essen komme ich."
+    ]
+  },
+  {
+    "id": "gap.the-book-is-from-my-brother",
+    "kind": "gap",
+    "tests": "grammar.prep-dative",
+    "sentence": "Das Buch ist ___ meinem Bruder.",
+    "translation": "The book is from my brother.",
+    "answer": "von",
+    "options": [
+      "von",
+      "für",
+      "ohne"
+    ]
+  },
+  {
+    "id": "gap.i-have-lived-here-for-three",
+    "kind": "gap",
+    "tests": "grammar.prep-dative",
+    "sentence": "Ich wohne ___ drei Jahren hier.",
+    "translation": "I have lived here for three years.",
+    "answer": "seit",
+    "options": [
+      "seit",
+      "für",
+      "durch"
+    ],
+    "orders": [
+      "Ich wohne hier seit drei Jahren.",
+      "Seit drei Jahren wohne ich hier.",
+      "Hier wohne ich seit drei Jahren."
+    ]
+  },
+  {
+    "id": "gap.she-works-at-a-bank",
+    "kind": "gap",
+    "tests": "grammar.prep-dative",
+    "sentence": "Sie arbeitet ___ einer Bank.",
+    "translation": "She works at a bank.",
+    "answer": "bei",
+    "options": [
+      "bei",
+      "für",
+      "gegen"
+    ]
+  },
+  {
+    "id": "gap.he-speaks-with-his-father",
+    "kind": "gap",
+    "tests": "grammar.prep-dative",
+    "sentence": "Er spricht ___ seinem Vater.",
+    "translation": "He speaks with his father.",
+    "answer": "mit",
+    "options": [
+      "mit",
+      "für",
+      "durch"
+    ]
+  },
+  {
+    "id": "gap.i-come-from-germany",
+    "kind": "gap",
+    "tests": "grammar.prep-dative",
+    "sentence": "Ich komme ___ Deutschland.",
+    "translation": "I come from Germany.",
+    "answer": "aus",
+    "options": [
+      "aus",
+      "zu",
+      "bei"
+    ]
+  },
+  {
+    "id": "gap.she-drives-to-berlin",
+    "kind": "gap",
+    "tests": "grammar.prep-dative",
+    "sentence": "Sie fährt ___ Berlin.",
+    "translation": "She drives to Berlin.",
+    "answer": "nach",
+    "options": [
+      "nach",
+      "auf",
+      "zu"
+    ]
+  },
+  {
+    "id": "gap.i-eat-with-a-spoon",
+    "kind": "gap",
+    "tests": "grammar.prep-dative",
+    "sentence": "Ich esse ___ einem Löffel.",
+    "translation": "I eat with a spoon.",
+    "answer": "mit",
+    "options": [
+      "mit",
+      "für",
+      "durch"
+    ]
+  },
+  {
+    "id": "gap.the-present-is-from-my-mother",
+    "kind": "gap",
+    "tests": "grammar.prep-dative",
+    "sentence": "Das Geschenk ist ___ meiner Mutter.",
+    "translation": "The present is from my mother.",
+    "answer": "von",
+    "options": [
+      "von",
+      "für",
+      "ohne"
+    ]
+  },
+  {
+    "id": "gap.he-goes-home-after-work",
+    "kind": "gap",
+    "tests": "grammar.prep-dative",
+    "sentence": "Er geht ___ der Arbeit nach Hause.",
+    "translation": "He goes home after work.",
+    "answer": "nach",
+    "options": [
+      "nach",
+      "gegen",
+      "durch"
+    ],
+    "orders": [
+      "Nach der Arbeit geht er nach Hause."
+    ]
+  },
+  {
+    "id": "gap.i-go-on-holiday-with-my",
+    "kind": "gap",
+    "tests": "grammar.prep-dative",
+    "sentence": "Ich fahre ___ meinen Freunden in den Urlaub.",
+    "translation": "I go on holiday with my friends.",
+    "answer": "mit",
+    "options": [
+      "mit",
+      "für",
+      "ohne"
+    ],
+    "orders": [
+      "Mit meinen Freunden fahre ich in den Urlaub."
+    ]
+  },
+  {
+    "id": "gap.we-are-at-my-aunts",
+    "kind": "gap",
+    "tests": "grammar.prep-dative",
+    "sentence": "Wir sind ___ meiner Tante.",
+    "translation": "We are at my aunt's.",
+    "answer": "bei",
+    "options": [
+      "bei",
+      "durch",
+      "für"
+    ]
+  },
+  {
+    "id": "gap.i-drank-coffee",
+    "kind": "gap",
+    "tests": "grammar.perfect-haben",
+    "sentence": "Ich habe Kaffee ___.",
+    "translation": "I drank coffee.",
+    "answer": "getrunken",
+    "options": [
+      "getrunken",
+      "getrinkt",
+      "trinken"
+    ]
+  },
+  {
+    "id": "gap.she-read-a-book",
+    "kind": "gap",
+    "tests": "grammar.perfect-haben",
+    "sentence": "Sie hat ein Buch ___.",
+    "translation": "She read a book.",
+    "answer": "gelesen",
+    "options": [
+      "gelesen",
+      "gelest",
+      "lesen"
+    ]
+  },
+  {
+    "id": "gap.we-ate-pizza",
+    "kind": "gap",
+    "tests": "grammar.perfect-haben",
+    "sentence": "Wir haben Pizza ___.",
+    "translation": "We ate pizza.",
+    "answer": "gegessen",
+    "options": [
+      "gegessen",
+      "geesst",
+      "essen"
+    ]
+  },
+  {
+    "id": "gap.he-slept-for-a-long-time",
+    "kind": "gap",
+    "tests": "grammar.perfect-haben",
+    "sentence": "Er hat gestern lange ___.",
+    "translation": "He slept for a long time yesterday.",
+    "answer": "geschlafen",
+    "options": [
+      "geschlafen",
+      "geschläft",
+      "schlafen"
+    ],
+    "orders": [
+      "Gestern hat er lange geschlafen."
+    ]
+  },
+  {
+    "id": "gap.i-did-not-hear-you",
+    "kind": "gap",
+    "tests": "grammar.perfect-haben",
+    "sentence": "Ich habe dich nicht ___.",
+    "translation": "I did not hear you.",
+    "answer": "gehört",
+    "options": [
+      "gehört",
+      "gehören",
+      "hören"
+    ]
+  },
+  {
+    "id": "gap.did-you-understand-that",
+    "kind": "gap",
+    "tests": "grammar.perfect-haben",
+    "sentence": "Hast du das ___?",
+    "translation": "Did you understand that?",
+    "answer": "verstanden",
+    "options": [
+      "verstanden",
+      "verstehen",
+      "verstandet"
+    ]
+  },
+  {
+    "id": "gap.we-worked-all-day",
+    "kind": "gap",
+    "tests": "grammar.perfect-haben",
+    "sentence": "Wir haben den ganzen Tag ___.",
+    "translation": "We worked all day.",
+    "answer": "gearbeitet",
+    "options": [
+      "gearbeitet",
+      "gearbeiten",
+      "arbeitet"
+    ],
+    "orders": [
+      "Den ganzen Tag haben wir gearbeitet."
+    ]
+  },
+  {
+    "id": "gap.she-phoned-me-yesterday",
+    "kind": "gap",
+    "tests": "grammar.perfect-haben",
+    "sentence": "Sie hat mich gestern ___.",
+    "translation": "She phoned me yesterday.",
+    "answer": "angerufen",
+    "options": [
+      "angerufen",
+      "anrufen",
+      "anrufet"
+    ],
+    "orders": [
+      "Gestern hat sie mich angerufen."
+    ]
+  },
+  {
+    "id": "gap.he-made-a-mistake",
+    "kind": "gap",
+    "tests": "grammar.perfect-haben",
+    "sentence": "Er hat einen Fehler ___.",
+    "translation": "He made a mistake.",
+    "answer": "gemacht",
+    "options": [
+      "gemacht",
+      "machen",
+      "gemachen"
+    ]
+  },
+  {
+    "id": "gap.i-saw-a-cat",
+    "kind": "gap",
+    "tests": "grammar.perfect-haben",
+    "sentence": "Ich habe eine Katze ___.",
+    "translation": "I saw a cat.",
+    "answer": "gesehen",
+    "options": [
+      "gesehen",
+      "sehen",
+      "gesieht"
+    ]
+  },
+  {
+    "id": "gap.we-waited-a-long-time",
+    "kind": "gap",
+    "tests": "grammar.perfect-haben",
+    "sentence": "Wir haben lange ___.",
+    "translation": "We waited a long time.",
+    "answer": "gewartet",
+    "options": [
+      "gewartet",
+      "warten",
+      "gewarte"
+    ]
+  },
+  {
+    "id": "gap.have-you-eaten-already",
+    "kind": "gap",
+    "tests": "grammar.perfect-haben",
+    "sentence": "Hast du schon ___?",
+    "translation": "Have you eaten already?",
+    "answer": "gegessen",
+    "options": [
+      "gegessen",
+      "essen",
+      "geesst"
+    ]
+  },
+  {
+    "id": "gap.they-bought-the-house",
+    "kind": "gap",
+    "tests": "grammar.perfect-haben",
+    "sentence": "Sie haben das Haus ___.",
+    "translation": "They bought the house.",
+    "answer": "gekauft",
+    "options": [
+      "gekauft",
+      "kaufen",
+      "kaufst"
+    ]
+  },
+  {
+    "id": "gap.i-lost-my-phone",
+    "kind": "gap",
+    "tests": "grammar.perfect-haben",
+    "sentence": "Ich habe mein Handy ___.",
+    "translation": "I lost my phone.",
+    "answer": "verloren",
+    "options": [
+      "verloren",
+      "verlieren",
+      "geverloren"
+    ]
+  },
+  {
+    "id": "gap.he-wrote-the-letter",
+    "kind": "gap",
+    "tests": "grammar.perfect-haben",
+    "sentence": "Er hat den Brief ___.",
+    "translation": "He wrote the letter.",
+    "answer": "geschrieben",
+    "options": [
+      "geschrieben",
+      "schreiben",
+      "geschreibt"
+    ]
+  },
+  {
+    "id": "gap.she-learned-german",
+    "kind": "gap",
+    "tests": "grammar.perfect-haben",
+    "sentence": "Sie hat Deutsch ___.",
+    "translation": "She learned German.",
+    "answer": "gelernt",
+    "options": [
+      "gelernt",
+      "lernen",
+      "gelernen"
+    ]
+  },
+  {
+    "id": "gap.i-went-home-yesterday",
+    "kind": "gap",
+    "tests": "grammar.perfect-sein",
+    "sentence": "Ich ___ gestern nach Hause gegangen.",
+    "translation": "I went home yesterday.",
+    "answer": "bin",
+    "options": [
+      "bin",
+      "habe",
+      "hat"
+    ],
+    "orders": [
+      "Gestern bin ich nach Hause gegangen."
+    ]
+  },
+  {
+    "id": "gap.we-went-by-train",
+    "kind": "gap",
+    "tests": "grammar.perfect-sein",
+    "sentence": "Wir ___ mit dem Zug gefahren.",
+    "translation": "We went by train.",
+    "answer": "sind",
+    "options": [
+      "sind",
+      "haben",
+      "hat"
+    ]
+  },
+  {
+    "id": "gap.he-flew-to-berlin",
+    "kind": "gap",
+    "tests": "grammar.perfect-sein",
+    "sentence": "Er ___ nach Berlin geflogen.",
+    "translation": "He flew to Berlin.",
+    "answer": "ist",
+    "options": [
+      "ist",
+      "hat",
+      "haben"
+    ]
+  },
+  {
+    "id": "gap.she-got-up-late",
+    "kind": "gap",
+    "tests": "grammar.perfect-sein",
+    "sentence": "Sie ___ spät aufgestanden.",
+    "translation": "She got up late.",
+    "answer": "ist",
+    "options": [
+      "ist",
+      "hat",
+      "haben"
+    ]
+  },
+  {
+    "id": "gap.i-stayed-at-home",
+    "kind": "gap",
+    "tests": "grammar.perfect-sein",
+    "sentence": "Ich ___ zu Hause geblieben.",
+    "translation": "I stayed at home.",
+    "answer": "bin",
+    "options": [
+      "bin",
+      "habe",
+      "hat"
+    ]
+  },
+  {
+    "id": "gap.the-train-arrived-on-time",
+    "kind": "gap",
+    "tests": "grammar.perfect-sein",
+    "sentence": "Der Zug ___ pünktlich angekommen.",
+    "translation": "The train arrived on time.",
+    "answer": "ist",
+    "options": [
+      "ist",
+      "hat",
+      "haben"
+    ]
+  },
+  {
+    "id": "gap.the-children-ran-fast",
+    "kind": "gap",
+    "tests": "grammar.perfect-sein",
+    "sentence": "Die Kinder ___ schnell gelaufen.",
+    "translation": "The children ran fast.",
+    "answer": "sind",
+    "options": [
+      "sind",
+      "haben",
+      "hat"
+    ]
+  },
+  {
+    "id": "gap.what-happened",
+    "kind": "gap",
+    "tests": "grammar.perfect-sein",
+    "sentence": "Was ___ passiert?",
+    "translation": "What happened?",
+    "answer": "ist",
+    "options": [
+      "ist",
+      "hat",
+      "haben"
+    ]
+  },
+  {
+    "id": "gap.my-grandpa-died-last-year",
+    "kind": "gap",
+    "tests": "grammar.perfect-sein",
+    "sentence": "Mein Opa ___ letztes Jahr gestorben.",
+    "translation": "My grandpa died last year.",
+    "answer": "ist",
+    "options": [
+      "ist",
+      "hat",
+      "haben"
+    ],
+    "orders": [
+      "Letztes Jahr ist mein Opa gestorben."
+    ]
+  },
+  {
+    "id": "gap.he-fell-asleep-at-school",
+    "kind": "gap",
+    "tests": "grammar.perfect-sein",
+    "sentence": "Er ___ in der Schule eingeschlafen.",
+    "translation": "He fell asleep at school.",
+    "answer": "ist",
+    "options": [
+      "ist",
+      "hat",
+      "haben"
+    ]
+  },
+  {
+    "id": "gap.she-drove-into-town",
+    "kind": "gap",
+    "tests": "grammar.perfect-sein",
+    "sentence": "Sie ___ in die Stadt gefahren.",
+    "translation": "She drove into town.",
+    "answer": "ist",
+    "options": [
+      "ist",
+      "hat",
+      "haben"
+    ]
+  },
+  {
+    "id": "gap.we-went-for-a-walk-in",
+    "kind": "gap",
+    "tests": "grammar.perfect-sein",
+    "sentence": "Wir ___ im Park spazieren gegangen.",
+    "translation": "We went for a walk in the park.",
+    "answer": "sind",
+    "options": [
+      "sind",
+      "haben",
+      "hat"
+    ],
+    "orders": [
+      "Im Park sind wir spazieren gegangen."
+    ]
+  },
+  {
+    "id": "gap.you-came-too-late",
+    "kind": "gap",
+    "tests": "grammar.perfect-sein",
+    "sentence": "Ihr ___ zu spät gekommen.",
+    "translation": "You came too late.",
+    "answer": "seid",
+    "options": [
+      "seid",
+      "habt",
+      "sind"
+    ]
+  },
+  {
+    "id": "gap.you-did-not-come-yesterday",
+    "kind": "gap",
+    "tests": "grammar.perfect-sein",
+    "sentence": "Du ___ gestern nicht gekommen.",
+    "translation": "You did not come yesterday.",
+    "answer": "bist",
+    "options": [
+      "bist",
+      "hast",
+      "ist"
+    ],
+    "orders": [
+      "Gestern bist du nicht gekommen."
+    ]
+  },
+  {
+    "id": "gap.he-went-home",
+    "kind": "gap",
+    "tests": "grammar.perfect-sein",
+    "sentence": "Er ist nach Hause ___.",
+    "translation": "He went home.",
+    "answer": "gegangen",
+    "options": [
+      "gegangen",
+      "gehen",
+      "gegeht"
+    ]
+  },
+  {
+    "id": "gap.i-arrived-late-yesterday",
+    "kind": "gap",
+    "tests": "grammar.perfect-sein",
+    "sentence": "Ich bin gestern spät ___.",
+    "translation": "I arrived late yesterday.",
+    "answer": "angekommen",
+    "options": [
+      "angekommen",
+      "ankommen",
+      "angekommt"
+    ],
+    "orders": [
+      "Gestern bin ich spät angekommen."
+    ]
+  },
+  {
+    "id": "gap.i-go-into-the-kitchen",
+    "kind": "gap",
+    "tests": "grammar.two-way",
+    "sentence": "Ich gehe in ___ Küche.",
+    "translation": "I go into the kitchen.",
+    "answer": "die",
+    "options": [
+      "die",
+      "den",
+      "dem"
+    ]
+  },
+  {
+    "id": "gap.i-am-in-the-kitchen",
+    "kind": "gap",
+    "tests": "grammar.two-way",
+    "sentence": "Ich bin in ___ Küche.",
+    "translation": "I am in the kitchen.",
+    "answer": "der",
+    "options": [
+      "der",
+      "die",
+      "den"
+    ]
+  },
+  {
+    "id": "gap.the-book-lies-on-the-table",
+    "kind": "gap",
+    "tests": "grammar.two-way",
+    "sentence": "Das Buch liegt auf ___ Tisch.",
+    "translation": "The book lies on the table.",
+    "answer": "dem",
+    "options": [
+      "dem",
+      "den",
+      "der"
+    ]
+  },
+  {
+    "id": "gap.i-put-the-book-on-the",
+    "kind": "gap",
+    "tests": "grammar.two-way",
+    "sentence": "Ich lege das Buch auf ___ Tisch.",
+    "translation": "I put the book on the table.",
+    "answer": "den",
+    "options": [
+      "den",
+      "dem",
+      "der"
+    ]
+  },
+  {
+    "id": "gap.he-hangs-the-picture-on-the",
+    "kind": "gap",
+    "tests": "grammar.two-way",
+    "sentence": "Er hängt das Bild an ___ Wand.",
+    "translation": "He hangs the picture on the wall.",
+    "answer": "die",
+    "options": [
+      "die",
+      "der",
+      "dem"
+    ]
+  },
+  {
+    "id": "gap.the-picture-hangs-on-the-wall",
+    "kind": "gap",
+    "tests": "grammar.two-way",
+    "sentence": "Das Bild hängt an ___ Wand.",
+    "translation": "The picture hangs on the wall.",
+    "answer": "der",
+    "options": [
+      "der",
+      "die",
+      "den"
+    ]
+  },
+  {
+    "id": "gap.we-drive-into-the-city",
+    "kind": "gap",
+    "tests": "grammar.two-way",
+    "sentence": "Wir fahren in ___ Stadt.",
+    "translation": "We drive into the city.",
+    "answer": "die",
+    "options": [
+      "die",
+      "den",
+      "dem"
+    ]
+  },
+  {
+    "id": "gap.we-live-in-the-city",
+    "kind": "gap",
+    "tests": "grammar.two-way",
+    "sentence": "Wir wohnen in ___ Stadt.",
+    "translation": "We live in the city.",
+    "answer": "der",
+    "options": [
+      "der",
+      "die",
+      "dem"
+    ]
+  },
+  {
+    "id": "gap.the-cat-jumps-onto-the-sofa",
+    "kind": "gap",
+    "tests": "grammar.two-way",
+    "sentence": "Die Katze springt auf ___ Sofa.",
+    "translation": "The cat jumps onto the sofa.",
+    "answer": "das",
+    "options": [
+      "das",
+      "den",
+      "der"
+    ]
+  },
+  {
+    "id": "gap.the-cat-sits-on-the-sofa",
+    "kind": "gap",
+    "tests": "grammar.two-way",
+    "sentence": "Die Katze sitzt auf ___ Sofa.",
+    "translation": "The cat sits on the sofa.",
+    "answer": "dem",
+    "options": [
+      "dem",
+      "das",
+      "den"
+    ]
+  },
+  {
+    "id": "gap.i-put-the-bottle-on-the",
+    "kind": "gap",
+    "tests": "grammar.two-way",
+    "sentence": "Ich stelle die Flasche auf ___ Tisch.",
+    "translation": "I put the bottle on the table.",
+    "answer": "den",
+    "options": [
+      "den",
+      "dem",
+      "der"
+    ]
+  },
+  {
+    "id": "gap.the-bottle-stands-on-the-table",
+    "kind": "gap",
+    "tests": "grammar.two-way",
+    "sentence": "Die Flasche steht auf ___ Tisch.",
+    "translation": "The bottle stands on the table.",
+    "answer": "dem",
+    "options": [
+      "dem",
+      "den",
+      "der"
+    ]
+  },
+  {
+    "id": "gap.we-go-to-school",
+    "kind": "gap",
+    "tests": "grammar.two-way",
+    "sentence": "Wir gehen in ___ Schule.",
+    "translation": "We go to school.",
+    "answer": "die",
+    "options": [
+      "die",
+      "dem",
+      "den"
+    ]
+  },
+  {
+    "id": "gap.we-are-at-school",
+    "kind": "gap",
+    "tests": "grammar.two-way",
+    "sentence": "Wir sind in ___ Schule.",
+    "translation": "We are at school.",
+    "answer": "der",
+    "options": [
+      "der",
+      "die",
+      "dem"
+    ]
+  },
+  {
+    "id": "gap.he-sits-down-on-the-chair",
+    "kind": "gap",
+    "tests": "grammar.two-way",
+    "sentence": "Er setzt sich auf ___ Stuhl.",
+    "translation": "He sits down on the chair.",
+    "answer": "den",
+    "options": [
+      "den",
+      "dem",
+      "der"
+    ]
+  },
+  {
+    "id": "gap.he-is-sitting-on-the-chair",
+    "kind": "gap",
+    "tests": "grammar.two-way",
+    "sentence": "Er sitzt auf ___ Stuhl.",
+    "translation": "He is sitting on the chair.",
+    "answer": "dem",
+    "options": [
+      "dem",
+      "den",
+      "der"
+    ]
+  },
+  {
+    "id": "gap.that-is-a-big-dog",
+    "kind": "gap",
+    "tests": "grammar.adjective-endings",
+    "sentence": "Das ist ein ___ Hund.",
+    "translation": "That is a big dog.",
+    "answer": "großer",
+    "options": [
+      "großer",
+      "große",
+      "großes"
+    ]
+  },
+  {
+    "id": "gap.that-is-a-small-cat",
+    "kind": "gap",
+    "tests": "grammar.adjective-endings",
+    "sentence": "Das ist eine ___ Katze.",
+    "translation": "That is a small cat.",
+    "answer": "kleine",
+    "options": [
+      "kleine",
+      "kleiner",
+      "kleines"
+    ]
+  },
+  {
+    "id": "gap.that-is-a-big-house",
+    "kind": "gap",
+    "tests": "grammar.adjective-endings",
+    "sentence": "Das ist ein ___ Haus.",
+    "translation": "That is a big house.",
+    "answer": "großes",
+    "options": [
+      "großes",
+      "großer",
+      "große"
+    ]
+  },
+  {
+    "id": "gap.the-old-man-is-tired",
+    "kind": "gap",
+    "tests": "grammar.adjective-endings",
+    "sentence": "Der ___ Mann ist müde.",
+    "translation": "The old man is tired.",
+    "answer": "alte",
+    "options": [
+      "alte",
+      "alter",
+      "altes"
+    ]
+  },
+  {
+    "id": "gap.the-young-woman-laughs",
+    "kind": "gap",
+    "tests": "grammar.adjective-endings",
+    "sentence": "Die ___ Frau lacht.",
+    "translation": "The young woman laughs.",
+    "answer": "junge",
+    "options": [
+      "junge",
+      "junger",
+      "jungen"
+    ]
+  },
+  {
+    "id": "gap.the-small-child-sleeps",
+    "kind": "gap",
+    "tests": "grammar.adjective-endings",
+    "sentence": "Das ___ Kind schläft.",
+    "translation": "The small child sleeps.",
+    "answer": "kleine",
+    "options": [
+      "kleine",
+      "kleinen",
+      "kleiner"
+    ]
+  },
+  {
+    "id": "gap.i-have-a-big-dog",
+    "kind": "gap",
+    "tests": "grammar.adjective-endings",
+    "sentence": "Ich habe einen ___ Hund.",
+    "translation": "I have a big dog.",
+    "answer": "großen",
+    "options": [
+      "großen",
+      "großer",
+      "großes"
+    ]
+  },
+  {
+    "id": "gap.i-see-the-old-man",
+    "kind": "gap",
+    "tests": "grammar.adjective-endings",
+    "sentence": "Ich sehe den ___ Mann.",
+    "translation": "I see the old man.",
+    "answer": "alten",
+    "options": [
+      "alten",
+      "alte",
+      "alter"
+    ]
+  },
+  {
+    "id": "gap.she-wears-a-red-dress",
+    "kind": "gap",
+    "tests": "grammar.adjective-endings",
+    "sentence": "Sie trägt ein ___ Kleid.",
+    "translation": "She wears a red dress.",
+    "answer": "rotes",
+    "options": [
+      "rotes",
+      "roten",
+      "roter"
+    ]
+  },
+  {
+    "id": "gap.he-buys-a-new-bag",
+    "kind": "gap",
+    "tests": "grammar.adjective-endings",
+    "sentence": "Er kauft eine ___ Tasche.",
+    "translation": "He buys a new bag.",
+    "answer": "neue",
+    "options": [
+      "neue",
+      "neuen",
+      "neues"
+    ]
+  },
+  {
+    "id": "gap.we-live-in-a-small-house",
+    "kind": "gap",
+    "tests": "grammar.adjective-endings",
+    "sentence": "Wir wohnen in einem ___ Haus.",
+    "translation": "We live in a small house.",
+    "answer": "kleinen",
+    "options": [
+      "kleinen",
+      "kleine",
+      "kleines"
+    ]
+  },
+  {
+    "id": "gap.that-is-a-beautiful-day",
+    "kind": "gap",
+    "tests": "grammar.adjective-endings",
+    "sentence": "Das ist ein ___ Tag.",
+    "translation": "That is a beautiful day.",
+    "answer": "schöner",
+    "options": [
+      "schöner",
+      "schöne",
+      "schönes"
+    ]
+  },
+  {
+    "id": "gap.i-need-a-big-room",
+    "kind": "gap",
+    "tests": "grammar.adjective-endings",
+    "sentence": "Ich brauche ein ___ Zimmer.",
+    "translation": "I need a big room.",
+    "answer": "großes",
+    "options": [
+      "großes",
+      "großen",
+      "großer"
+    ]
+  },
+  {
+    "id": "gap.she-has-long-hair",
+    "kind": "gap",
+    "tests": "grammar.adjective-endings",
+    "sentence": "Sie hat ___ Haare.",
+    "translation": "She has long hair.",
+    "answer": "lange",
+    "options": [
+      "lange",
+      "langen",
+      "langer"
+    ]
+  },
+  {
+    "id": "gap.the-small-children-play",
+    "kind": "gap",
+    "tests": "grammar.adjective-endings",
+    "sentence": "Die ___ Kinder spielen.",
+    "translation": "The small children play.",
+    "answer": "kleinen",
+    "options": [
+      "kleinen",
+      "kleine",
+      "kleiner"
+    ]
+  },
+  {
+    "id": "gap.the-house-is-big",
+    "kind": "gap",
+    "tests": "grammar.adjective-endings",
+    "sentence": "Das Haus ist ___.",
+    "translation": "The house is big.",
+    "answer": "groß",
+    "options": [
+      "groß",
+      "große",
+      "großes"
+    ]
+  },
+  {
+    "id": "gap.the-dog-barks-loudly",
+    "kind": "gap",
+    "tests": "der-hund.dog",
+    "sentence": "Der ___ bellt laut.",
+    "translation": "The dog barks loudly.",
+    "answer": "Hund",
+    "options": [
+      "Hund",
+      "Katze",
+      "Tisch"
+    ]
+  },
+  {
+    "id": "gap.the-cat-drinks-milk",
+    "kind": "gap",
+    "tests": "die-katze.cat",
+    "sentence": "Die ___ trinkt Milch.",
+    "translation": "The cat drinks milk.",
+    "answer": "Katze",
+    "options": [
+      "Katze",
+      "Tür",
+      "Blume"
+    ]
+  },
+  {
+    "id": "gap.we-live-in-a-big-house",
+    "kind": "gap",
+    "tests": "das-haus.house",
+    "sentence": "Wir wohnen in einem großen ___.",
+    "translation": "We live in a big house.",
+    "answer": "Haus",
+    "options": [
+      "Haus",
+      "Brot",
+      "Buch"
+    ]
+  },
+  {
+    "id": "gap.i-drink-a-glass-of-water",
+    "kind": "gap",
+    "tests": "das-wasser.water",
+    "sentence": "Ich trinke ein Glas ___.",
+    "translation": "I drink a glass of water.",
+    "answer": "Wasser",
+    "options": [
+      "Wasser",
+      "Brot",
+      "Auto"
+    ]
+  },
+  {
+    "id": "gap.for-breakfast-i-eat-bread-with",
+    "kind": "gap",
+    "tests": "das-brot.bread",
+    "sentence": "Zum Frühstück esse ich ___ mit Butter.",
+    "translation": "For breakfast I eat bread with butter.",
+    "answer": "Brot",
+    "options": [
+      "Brot",
+      "Haus",
+      "Auto"
+    ]
+  },
+  {
+    "id": "gap.the-cat-likes-to-drink-milk",
+    "kind": "gap",
+    "tests": "die-milch.milk",
+    "sentence": "Die Katze trinkt gern ___.",
+    "translation": "The cat likes to drink milk.",
+    "answer": "Milch",
+    "options": [
+      "Milch",
+      "Bett",
+      "Schuh"
+    ]
+  },
+  {
+    "id": "gap.he-eats-a-red-apple",
+    "kind": "gap",
+    "tests": "der-apfel.apple",
+    "sentence": "Er isst einen roten ___.",
+    "translation": "He eats a red apple.",
+    "answer": "Apfel",
+    "options": [
+      "Apfel",
+      "Tisch",
+      "Hund"
+    ]
+  },
+  {
+    "id": "gap.i-am-reading-a-good-book",
+    "kind": "gap",
+    "tests": "das-buch.book",
+    "sentence": "Ich lese ein gutes ___.",
+    "translation": "I am reading a good book.",
+    "answer": "Buch",
+    "options": [
+      "Buch",
+      "Brot",
+      "Fenster"
+    ]
+  },
+  {
+    "id": "gap.the-food-is-on-the-table",
+    "kind": "gap",
+    "tests": "der-tisch.table",
+    "sentence": "Das Essen steht auf dem ___.",
+    "translation": "The food is on the table.",
+    "answer": "Tisch",
+    "options": [
+      "Tisch",
+      "Brot",
+      "Hund"
+    ]
+  },
+  {
+    "id": "gap.sit-down-on-the-chair",
+    "kind": "gap",
+    "tests": "der-stuhl.chair",
+    "sentence": "Setz dich auf den ___!",
+    "translation": "Sit down on the chair!",
+    "answer": "Stuhl",
+    "options": [
+      "Stuhl",
+      "Wald",
+      "Bett"
+    ]
+  },
+  {
+    "id": "gap.i-lie-down-in-bed",
+    "kind": "gap",
+    "tests": "das-bett.bed",
+    "sentence": "Ich lege mich ins ___.",
+    "translation": "I lie down in bed.",
+    "answer": "Bett",
+    "options": [
+      "Bett",
+      "Brot",
+      "Fleisch"
+    ]
+  },
+  {
+    "id": "gap.please-close-the-door",
+    "kind": "gap",
+    "tests": "die-tür.door",
+    "sentence": "Mach bitte die ___ zu!",
+    "translation": "Please close the door!",
+    "answer": "Tür",
+    "options": [
+      "Tür",
+      "Katze",
+      "Sonne"
+    ]
+  },
+  {
+    "id": "gap.it-is-hot-open-the-window",
+    "kind": "gap",
+    "tests": "das-fenster.window",
+    "sentence": "Es ist heiß, mach das ___ auf!",
+    "translation": "It is hot, open the window!",
+    "answer": "Fenster",
+    "options": [
+      "Fenster",
+      "Bett",
+      "Brot"
+    ]
+  },
+  {
+    "id": "gap.i-drive-to-work-in-my",
+    "kind": "gap",
+    "tests": "das-auto.car",
+    "sentence": "Ich fahre mit meinem ___ zur Arbeit.",
+    "translation": "I drive to work in my car.",
+    "answer": "Auto",
+    "options": [
+      "Auto",
+      "Katze",
+      "Tür"
+    ]
+  },
+  {
+    "id": "gap.the-train-arrives-at-eight-oclock-2",
+    "kind": "gap",
+    "tests": "der-zug.train",
+    "sentence": "Der ___ kommt um acht Uhr an.",
+    "translation": "The train arrives at eight o'clock.",
+    "answer": "Zug",
+    "options": [
+      "Zug",
+      "Tür",
+      "Milch"
+    ]
+  },
+  {
+    "id": "gap.berlin-is-a-big-city",
+    "kind": "gap",
+    "tests": "die-stadt.city",
+    "sentence": "Berlin ist eine große ___.",
+    "translation": "Berlin is a big city.",
+    "answer": "Stadt",
+    "options": [
+      "Stadt",
+      "Tür",
+      "Milch"
+    ],
+    "keepCapital": true
+  },
+  {
+    "id": "gap.i-have-no-money-for-a",
+    "kind": "gap",
+    "tests": "das-geld.money",
+    "sentence": "Ich habe kein ___ für ein Taxi.",
+    "translation": "I have no money for a taxi.",
+    "answer": "Geld",
+    "options": [
+      "Geld",
+      "Haus",
+      "Bett"
+    ]
+  },
+  {
+    "id": "gap.today-is-a-beautiful-day",
+    "kind": "gap",
+    "tests": "der-tag.day",
+    "sentence": "Heute ist ein schöner ___.",
+    "translation": "Today is a beautiful day.",
+    "answer": "Tag",
+    "options": [
+      "Tag",
+      "Nacht",
+      "Woche"
+    ]
+  },
+  {
+    "id": "gap.the-moon-shines-at-night",
+    "kind": "gap",
+    "tests": "die-nacht.night",
+    "sentence": "Der Mond scheint in der ___.",
+    "translation": "The moon shines at night.",
+    "answer": "Nacht",
+    "options": [
+      "Nacht",
+      "Sonne",
+      "Woche"
+    ]
+  },
+  {
+    "id": "gap.the-sun-shines-in-the-daytime",
+    "kind": "gap",
+    "tests": "die-sonne.sun",
+    "sentence": "Am Tag scheint die ___.",
+    "translation": "The sun shines in the daytime.",
+    "answer": "Sonne",
+    "options": [
+      "Sonne",
+      "Nacht",
+      "Kuh"
+    ]
+  },
+  {
+    "id": "gap.at-night-the-moon-shines-in",
+    "kind": "gap",
+    "tests": "der-mond.moon",
+    "sentence": "Nachts scheint der ___ am Himmel.",
+    "translation": "At night the moon shines in the sky.",
+    "answer": "Mond",
+    "options": [
+      "Mond",
+      "Hund",
+      "Tisch"
+    ]
+  },
+  {
+    "id": "gap.the-man-wears-a-hat",
+    "kind": "gap",
+    "tests": "der-mann.man",
+    "sentence": "Der ___ trägt einen Hut.",
+    "translation": "The man wears a hat.",
+    "answer": "Mann",
+    "options": [
+      "Mann",
+      "Frau",
+      "Kind"
+    ]
+  },
+  {
+    "id": "gap.the-woman-reads-a-newspaper",
+    "kind": "gap",
+    "tests": "die-frau.woman",
+    "sentence": "Die ___ liest eine Zeitung.",
+    "translation": "The woman reads a newspaper.",
+    "answer": "Frau",
+    "options": [
+      "Frau",
+      "Mann",
+      "Kind"
+    ]
+  },
+  {
+    "id": "gap.the-child-plays-with-the-ball",
+    "kind": "gap",
+    "tests": "das-kind.child",
+    "sentence": "Das ___ spielt mit dem Ball.",
+    "translation": "The child plays with the ball.",
+    "answer": "Kind",
+    "options": [
+      "Kind",
+      "Haus",
+      "Wasser"
+    ]
+  },
+  {
+    "id": "gap.my-friend-is-called-tom",
+    "kind": "gap",
+    "tests": "der-freund.friend",
+    "sentence": "Mein ___ heißt Tom.",
+    "translation": "My friend is called Tom.",
+    "answer": "Freund",
+    "options": [
+      "Freund",
+      "Tisch",
+      "Wald"
+    ]
+  },
+  {
+    "id": "gap.my-mother-is-cooking-tonight",
+    "kind": "gap",
+    "tests": "die-mutter.mother",
+    "sentence": "Meine ___ kocht heute Abend.",
+    "translation": "My mother is cooking tonight.",
+    "answer": "Mutter",
+    "options": [
+      "Mutter",
+      "Vater",
+      "Bruder"
+    ]
+  },
+  {
+    "id": "gap.my-father-works-in-an-office",
+    "kind": "gap",
+    "tests": "der-vater.father",
+    "sentence": "Mein ___ arbeitet im Büro.",
+    "translation": "My father works in an office.",
+    "answer": "Vater",
+    "options": [
+      "Vater",
+      "Mutter",
+      "Schwester"
+    ]
+  },
+  {
+    "id": "gap.my-brother-is-ten-years-old",
+    "kind": "gap",
+    "tests": "der-bruder.brother",
+    "sentence": "Mein ___ ist zehn Jahre alt.",
+    "translation": "My brother is ten years old.",
+    "answer": "Bruder",
+    "options": [
+      "Bruder",
+      "Schwester",
+      "Mutter"
+    ]
+  },
+  {
+    "id": "gap.my-sister-has-long-hair",
+    "kind": "gap",
+    "tests": "die-schwester.sister",
+    "sentence": "Meine ___ hat lange Haare.",
+    "translation": "My sister has long hair.",
+    "answer": "Schwester",
+    "options": [
+      "Schwester",
+      "Bruder",
+      "Vater"
+    ]
+  },
+  {
+    "id": "gap.the-children-go-to-school",
+    "kind": "gap",
+    "tests": "die-schule.school",
+    "sentence": "Die Kinder gehen in die ___.",
+    "translation": "The children go to school.",
+    "answer": "Schule",
+    "options": [
+      "Schule",
+      "Milch",
+      "Zeit"
+    ]
+  },
+  {
+    "id": "gap.i-am-an-engineer-and-love",
+    "kind": "gap",
+    "tests": "die-arbeit.work",
+    "sentence": "Ich bin Ingenieur und liebe meine ___.",
+    "translation": "I am an engineer and love my work.",
+    "answer": "Arbeit",
+    "options": [
+      "Arbeit",
+      "Regen",
+      "Wasser"
+    ]
+  },
+  {
+    "id": "gap.the-food-is-ready",
+    "kind": "gap",
+    "tests": "das-essen.food",
+    "sentence": "Das ___ ist fertig!",
+    "translation": "The food is ready!",
+    "answer": "Essen",
+    "options": [
+      "Essen",
+      "Suppe",
+      "Kaffee"
+    ]
+  },
+  {
+    "id": "gap.i-drink-coffee-every-morning",
+    "kind": "gap",
+    "tests": "der-kaffee.coffee",
+    "sentence": "Ich trinke jeden Morgen ___.",
+    "translation": "I drink coffee every morning.",
+    "answer": "Kaffee",
+    "options": [
+      "Kaffee",
+      "Brot",
+      "Zug"
+    ]
+  },
+  {
+    "id": "gap.i-would-like-a-sandwich-with",
+    "kind": "gap",
+    "tests": "der-käse.cheese",
+    "sentence": "Ich möchte ein Brot mit ___.",
+    "translation": "I would like a sandwich with cheese.",
+    "answer": "Käse",
+    "options": [
+      "Käse",
+      "Auto",
+      "Stuhl"
+    ]
+  },
+  {
+    "id": "gap.on-friday-we-eat-fish",
+    "kind": "gap",
+    "tests": "der-fisch.fish",
+    "sentence": "Am Freitag essen wir ___.",
+    "translation": "On Friday we eat fish.",
+    "answer": "Fisch",
+    "options": [
+      "Fisch",
+      "Stuhl",
+      "Schuh"
+    ]
+  },
+  {
+    "id": "gap.he-eats-no-meat",
+    "kind": "gap",
+    "tests": "das-fleisch.meat",
+    "sentence": "Er isst kein ___.",
+    "translation": "He eats no meat.",
+    "answer": "Fleisch",
+    "options": [
+      "Fleisch",
+      "Fenster",
+      "Schuh"
+    ]
+  },
+  {
+    "id": "gap.i-eat-the-soup-with-a",
+    "kind": "gap",
+    "tests": "die-suppe.soup",
+    "sentence": "Ich esse die ___ mit einem Löffel.",
+    "translation": "I eat the soup with a spoon.",
+    "answer": "Suppe",
+    "options": [
+      "Suppe",
+      "Katze",
+      "Tür"
+    ]
+  },
+  {
+    "id": "gap.with-the-meal-she-drinks-a",
+    "kind": "gap",
+    "tests": "der-wein.wine",
+    "sentence": "Zum Essen trinkt sie ein Glas ___.",
+    "translation": "With the meal she drinks a glass of wine.",
+    "answer": "Wein",
+    "options": [
+      "Wein",
+      "Brot",
+      "Fisch"
+    ]
+  },
+  {
+    "id": "gap.in-the-beer-garden-he-drinks",
+    "kind": "gap",
+    "tests": "das-bier.beer",
+    "sentence": "Im Biergarten trinkt er ein kaltes ___.",
+    "translation": "In the beer garden he drinks a cold beer.",
+    "answer": "Bier",
+    "options": [
+      "Bier",
+      "Brot",
+      "Zimmer"
+    ]
+  },
+  {
+    "id": "gap.the-car-drives-on-the-road",
+    "kind": "gap",
+    "tests": "die-straße.street",
+    "sentence": "Das Auto fährt auf der ___.",
+    "translation": "The car drives on the road.",
+    "answer": "Straße",
+    "options": [
+      "Straße",
+      "Wand",
+      "Tür"
+    ]
+  },
+  {
+    "id": "gap.the-train-leaves-from-the-station",
+    "kind": "gap",
+    "tests": "der-bahnhof.train-station",
+    "sentence": "Der Zug fährt vom ___ ab.",
+    "translation": "The train leaves from the station.",
+    "answer": "Bahnhof",
+    "options": [
+      "Bahnhof",
+      "Garten",
+      "Stuhl"
+    ]
+  },
+  {
+    "id": "gap.the-airplane-lands-in-munich",
+    "kind": "gap",
+    "tests": "das-flugzeug.airplane",
+    "sentence": "Das ___ landet in München.",
+    "translation": "The airplane lands in Munich.",
+    "answer": "Flugzeug",
+    "options": [
+      "Flugzeug",
+      "Brot",
+      "Hund"
+    ]
+  },
+  {
+    "id": "gap.what-time-is-it",
+    "kind": "gap",
+    "tests": "die-uhr.clock",
+    "sentence": "Wie viel ___ ist es?",
+    "translation": "What time is it?",
+    "answer": "Uhr",
+    "options": [
+      "Uhr",
+      "Tag",
+      "Mal"
+    ]
+  },
+  {
+    "id": "gap.the-telephone-rings",
+    "kind": "gap",
+    "tests": "das-telefon.telephone",
+    "sentence": "Das ___ klingelt.",
+    "translation": "The telephone rings.",
+    "answer": "Telefon",
+    "options": [
+      "Telefon",
+      "Fenster",
+      "Bett"
+    ]
+  },
+  {
+    "id": "gap.i-wear-a-hat-on-my",
+    "kind": "gap",
+    "tests": "der-kopf.head",
+    "sentence": "Ich trage einen Hut auf dem ___.",
+    "translation": "I wear a hat on my head.",
+    "answer": "Kopf",
+    "options": [
+      "Kopf",
+      "Fuß",
+      "Arm"
+    ]
+  },
+  {
+    "id": "gap.give-me-your-hand",
+    "kind": "gap",
+    "tests": "die-hand.hand",
+    "sentence": "Gib mir deine ___!",
+    "translation": "Give me your hand!",
+    "answer": "Hand",
+    "options": [
+      "Hand",
+      "Nase",
+      "Tür"
+    ]
+  },
+  {
+    "id": "gap.i-see-badly-with-my-right",
+    "kind": "gap",
+    "tests": "das-auge.eye",
+    "sentence": "Mit dem rechten ___ sehe ich schlecht.",
+    "translation": "I see badly with my right eye.",
+    "answer": "Auge",
+    "options": [
+      "Auge",
+      "Fuß",
+      "Ohr"
+    ]
+  },
+  {
+    "id": "gap.i-smell-with-my-nose",
+    "kind": "gap",
+    "tests": "die-nase.nose",
+    "sentence": "Ich rieche mit der ___.",
+    "translation": "I smell with my nose.",
+    "answer": "Nase",
+    "options": [
+      "Nase",
+      "Hand",
+      "Zeit"
+    ]
+  },
+  {
+    "id": "gap.the-shoe-does-not-fit-my",
+    "kind": "gap",
+    "tests": "der-fuß.foot",
+    "sentence": "Der Schuh passt nicht an meinen ___.",
+    "translation": "The shoe does not fit my foot.",
+    "answer": "Fuß",
+    "options": [
+      "Fuß",
+      "Hand",
+      "Bein"
+    ]
+  },
+  {
+    "id": "gap.my-heart-beats-fast",
+    "kind": "gap",
+    "tests": "das-herz.heart",
+    "sentence": "Mein ___ schlägt schnell.",
+    "translation": "My heart beats fast.",
+    "answer": "Herz",
+    "options": [
+      "Herz",
+      "Kopf",
+      "Bein"
+    ]
+  },
+  {
+    "id": "gap.a-tall-tree-stands-in-the",
+    "kind": "gap",
+    "tests": "der-baum.tree",
+    "sentence": "Im Garten steht ein hoher ___.",
+    "translation": "A tall tree stands in the garden.",
+    "answer": "Baum",
+    "options": [
+      "Baum",
+      "Blume",
+      "Katze"
+    ]
+  },
+  {
+    "id": "gap.she-gives-him-a-red-flower",
+    "kind": "gap",
+    "tests": "die-blume.flower",
+    "sentence": "Sie schenkt ihm eine rote ___.",
+    "translation": "She gives him a red flower.",
+    "answer": "Blume",
+    "options": [
+      "Blume",
+      "Tisch",
+      "Hund"
+    ]
+  },
+  {
+    "id": "gap.she-rides-a-horse",
+    "kind": "gap",
+    "tests": "das-pferd.horse",
+    "sentence": "Sie reitet auf einem ___.",
+    "translation": "She rides a horse.",
+    "answer": "Pferd",
+    "options": [
+      "Pferd",
+      "Auto",
+      "Haus"
+    ]
+  },
+  {
+    "id": "gap.the-bird-sings-in-the-tree",
+    "kind": "gap",
+    "tests": "der-vogel.bird",
+    "sentence": "Der ___ singt im Baum.",
+    "translation": "The bird sings in the tree.",
+    "answer": "Vogel",
+    "options": [
+      "Vogel",
+      "Fisch",
+      "Hund"
+    ]
+  },
+  {
+    "id": "gap.i-sleep-in-my-room",
+    "kind": "gap",
+    "tests": "das-zimmer.room",
+    "sentence": "Ich schlafe in meinem ___.",
+    "translation": "I sleep in my room.",
+    "answer": "Zimmer",
+    "options": [
+      "Zimmer",
+      "Brot",
+      "Wasser"
+    ]
+  },
+  {
+    "id": "gap.my-mother-cooks-in-the-kitchen",
+    "kind": "gap",
+    "tests": "die-küche.kitchen",
+    "sentence": "Meine Mutter kocht in der ___.",
+    "translation": "My mother cooks in the kitchen.",
+    "answer": "Küche",
+    "options": [
+      "Küche",
+      "Tür",
+      "Katze"
+    ]
+  },
+  {
+    "id": "gap.the-children-play-in-the-garden-2",
+    "kind": "gap",
+    "tests": "der-garten.garden",
+    "sentence": "Die Kinder spielen im ___.",
+    "translation": "The children play in the garden.",
+    "answer": "Garten",
+    "options": [
+      "Garten",
+      "Mond",
+      "Kuchen"
+    ]
+  },
+  {
+    "id": "gap.my-family-consists-of-parents-and",
+    "kind": "gap",
+    "tests": "die-familie.family",
+    "sentence": "Meine ___ besteht aus Eltern und zwei Kindern.",
+    "translation": "My family consists of parents and two children.",
+    "answer": "Familie",
+    "options": [
+      "Familie",
+      "Straße",
+      "Tür"
+    ]
+  },
+  {
+    "id": "gap.my-name-is-anna",
+    "kind": "gap",
+    "tests": "der-name.name",
+    "sentence": "Mein ___ ist Anna.",
+    "translation": "My name is Anna.",
+    "answer": "Name",
+    "options": [
+      "Name",
+      "Tür",
+      "Tisch"
+    ]
+  },
+  {
+    "id": "gap.may-i-ask-you-a-question",
+    "kind": "gap",
+    "tests": "die-frage.question",
+    "sentence": "Darf ich Ihnen eine ___ stellen?",
+    "translation": "May I ask you a question?",
+    "answer": "Frage",
+    "options": [
+      "Frage",
+      "Antwort",
+      "Nase"
+    ]
+  },
+  {
+    "id": "gap.he-gives-no-answer-to-my",
+    "kind": "gap",
+    "tests": "die-antwort.answer",
+    "sentence": "Auf meine Frage gibt er keine ___.",
+    "translation": "He gives no answer to my question.",
+    "answer": "Antwort",
+    "options": [
+      "Antwort",
+      "Frage",
+      "Tür"
+    ]
+  },
+  {
+    "id": "gap.i-do-not-understand-this-word",
+    "kind": "gap",
+    "tests": "das-wort.word",
+    "sentence": "Dieses ___ verstehe ich nicht.",
+    "translation": "I do not understand this word.",
+    "answer": "Wort",
+    "options": [
+      "Wort",
+      "Bein",
+      "Brot"
+    ]
+  },
+  {
+    "id": "gap.she-writes-a-letter",
+    "kind": "gap",
+    "tests": "der-brief.letter",
+    "sentence": "Sie schreibt einen ___.",
+    "translation": "She writes a letter.",
+    "answer": "Brief",
+    "options": [
+      "Brief",
+      "Stuhl",
+      "Hund"
+    ]
+  },
+  {
+    "id": "gap.i-open-the-door-with-the",
+    "kind": "gap",
+    "tests": "der-schlüssel.key",
+    "sentence": "Mit dem ___ öffne ich die Tür.",
+    "translation": "I open the door with the key.",
+    "answer": "Schlüssel",
+    "options": [
+      "Schlüssel",
+      "Brief",
+      "Zug"
+    ]
+  },
+  {
+    "id": "gap.i-get-a-present-for-my",
+    "kind": "gap",
+    "tests": "das-geschenk.present",
+    "sentence": "Zum Geburtstag bekomme ich ein ___.",
+    "translation": "I get a present for my birthday.",
+    "answer": "Geschenk",
+    "options": [
+      "Geschenk",
+      "Wetter",
+      "Regen"
+    ]
+  },
+  {
+    "id": "gap.that-is-too-expensive-the-price",
+    "kind": "gap",
+    "tests": "der-preis.price",
+    "sentence": "Das ist zu teuer, der ___ ist zu hoch.",
+    "translation": "That is too expensive, the price is too high.",
+    "answer": "Preis",
+    "options": [
+      "Preis",
+      "Name",
+      "Fisch"
+    ]
+  },
+  {
+    "id": "gap.the-weather-is-nice-today",
+    "kind": "gap",
+    "tests": "das-wetter.weather",
+    "sentence": "Das ___ ist heute schön.",
+    "translation": "The weather is nice today.",
+    "answer": "Wetter",
+    "options": [
+      "Wetter",
+      "Geld",
+      "Wort"
+    ]
+  },
+  {
+    "id": "gap.we-are-staying-home-because-the",
+    "kind": "gap",
+    "tests": "der-regen.rain",
+    "sentence": "Wir bleiben zu Hause, denn der ___ hört nicht auf.",
+    "translation": "We are staying home because the rain is not stopping.",
+    "answer": "Regen",
+    "options": [
+      "Regen",
+      "Fisch",
+      "Name"
+    ]
+  },
+  {
+    "id": "gap.in-winter-a-lot-of-snow",
+    "kind": "gap",
+    "tests": "der-schnee.snow",
+    "sentence": "Im Winter fällt viel ___.",
+    "translation": "In winter a lot of snow falls.",
+    "answer": "Schnee",
+    "options": [
+      "Schnee",
+      "Hund",
+      "Buch"
+    ]
+  },
+  {
+    "id": "gap.the-food-tastes-good",
+    "kind": "gap",
+    "tests": "gut.good",
+    "sentence": "Das Essen schmeckt ___.",
+    "translation": "The food tastes good.",
+    "answer": "gut",
+    "options": [
+      "gut",
+      "gestern",
+      "schnell"
+    ]
+  },
+  {
+    "id": "gap.the-train-goes-very-fast",
+    "kind": "gap",
+    "tests": "schnell.fast",
+    "sentence": "Der Zug fährt sehr ___.",
+    "translation": "The train goes very fast.",
+    "answer": "schnell",
+    "options": [
+      "schnell",
+      "blau",
+      "kalt"
+    ]
+  },
+  {
+    "id": "gap.the-turtle-needs-a-lot-of",
+    "kind": "gap",
+    "tests": "langsam.slow",
+    "sentence": "Die Schildkröte braucht viel Zeit, sie ist sehr ___.",
+    "translation": "The turtle needs a lot of time, it is very slow.",
+    "answer": "langsam",
+    "options": [
+      "langsam",
+      "schnell",
+      "laut"
+    ]
+  },
+  {
+    "id": "gap.the-elephant-does-not-fit-through",
+    "kind": "gap",
+    "tests": "groß.big",
+    "sentence": "Der Elefant passt nicht durch die Tür, er ist sehr ___.",
+    "translation": "The elephant does not fit through the door, it is very big.",
+    "answer": "groß",
+    "options": [
+      "groß",
+      "klein",
+      "kurz"
+    ]
+  },
+  {
+    "id": "gap.the-mouse-fits-in-my-hand",
+    "kind": "gap",
+    "tests": "klein.small",
+    "sentence": "Die Maus passt in meine Hand, sie ist sehr ___.",
+    "translation": "The mouse fits in my hand, it is very small.",
+    "answer": "klein",
+    "options": [
+      "klein",
+      "groß",
+      "hoch"
+    ]
+  },
+  {
+    "id": "gap.my-grandpa-is-already-old",
+    "kind": "gap",
+    "tests": "alt.old",
+    "sentence": "Mein Opa ist schon ___.",
+    "translation": "My grandpa is already old.",
+    "answer": "alt",
+    "options": [
+      "alt",
+      "jung",
+      "neu"
+    ]
+  },
+  {
+    "id": "gap.in-winter-it-is-cold",
+    "kind": "gap",
+    "tests": "kalt.cold",
+    "sentence": "Im Winter ist es ___.",
+    "translation": "In winter it is cold.",
+    "answer": "kalt",
+    "options": [
+      "kalt",
+      "heiß",
+      "warm"
+    ]
+  },
+  {
+    "id": "gap.careful-the-coffee-is-hot",
+    "kind": "gap",
+    "tests": "heiß.hot",
+    "sentence": "Vorsicht, der Kaffee ist ___!",
+    "translation": "Careful, the coffee is hot!",
+    "answer": "heiß",
+    "options": [
+      "heiß",
+      "müde",
+      "jung"
+    ],
+    "keepCapital": true
+  },
+  {
+    "id": "gap.i-am-tired-and-go-to",
+    "kind": "gap",
+    "tests": "müde.tired",
+    "sentence": "Ich bin ___ und gehe ins Bett.",
+    "translation": "I am tired and go to bed.",
+    "answer": "müde",
+    "options": [
+      "müde",
+      "teuer",
+      "billig"
+    ]
+  },
+  {
+    "id": "gap.i-am-hungry-i-am-very",
+    "kind": "gap",
+    "tests": "hungrig.hungry",
+    "sentence": "Ich habe Hunger, ich bin sehr ___.",
+    "translation": "I am hungry, I am very hungry.",
+    "answer": "hungrig",
+    "options": [
+      "hungrig",
+      "schnell",
+      "blau"
+    ]
+  },
+  {
+    "id": "gap.he-lies-sick-in-bed",
+    "kind": "gap",
+    "tests": "krank.sick",
+    "sentence": "Er liegt ___ im Bett.",
+    "translation": "He lies sick in bed.",
+    "answer": "krank",
+    "options": [
+      "krank",
+      "billig",
+      "rot"
+    ]
+  },
+  {
+    "id": "gap.i-cant-pay-for-that-it",
+    "kind": "gap",
+    "tests": "teuer.expensive",
+    "sentence": "Ich kann das nicht bezahlen, es ist zu ___.",
+    "translation": "I can't pay for that, it is too expensive.",
+    "answer": "teuer",
+    "options": [
+      "teuer",
+      "billig",
+      "klein"
+    ]
+  },
+  {
+    "id": "gap.it-costs-only-one-euro-it",
+    "kind": "gap",
+    "tests": "billig.cheap",
+    "sentence": "Es kostet nur einen Euro, es ist sehr ___.",
+    "translation": "It costs only one euro, it is very cheap.",
+    "answer": "billig",
+    "options": [
+      "billig",
+      "teuer",
+      "rot"
+    ]
+  },
+  {
+    "id": "gap.without-milk-the-coffee-is-black",
+    "kind": "gap",
+    "tests": "schwarz.black",
+    "sentence": "Ohne Milch ist der Kaffee ___.",
+    "translation": "Without milk the coffee is black.",
+    "answer": "schwarz",
+    "options": [
+      "schwarz",
+      "weiß",
+      "grün"
+    ]
+  },
+  {
+    "id": "gap.blood-is-red",
+    "kind": "gap",
+    "tests": "rot.red",
+    "sentence": "Das Blut ist ___.",
+    "translation": "Blood is red.",
+    "answer": "rot",
+    "options": [
+      "rot",
+      "blau",
+      "grün"
+    ]
+  },
+  {
+    "id": "gap.i-would-like-to-buy-a",
+    "kind": "gap",
+    "tests": "kaufen.to-buy",
+    "sentence": "Ich möchte ein Brot ___.",
+    "translation": "I would like to buy a loaf of bread.",
+    "answer": "kaufen",
+    "options": [
+      "kaufen",
+      "liegen",
+      "regnen"
+    ]
+  },
+  {
+    "id": "gap.we-are-hungry-and-would-like",
+    "kind": "gap",
+    "tests": "essen.to-eat",
+    "sentence": "Wir haben Hunger und möchten jetzt ___.",
+    "translation": "We are hungry and would like to eat now.",
+    "answer": "essen",
+    "options": [
+      "essen",
+      "regnen",
+      "schneien"
+    ]
+  },
+  {
+    "id": "gap.i-would-like-to-drink-water",
+    "kind": "gap",
+    "tests": "trinken.to-drink",
+    "sentence": "Ich möchte Wasser ___.",
+    "translation": "I would like to drink water.",
+    "answer": "trinken",
+    "options": [
+      "trinken",
+      "essen",
+      "lesen"
+    ]
+  },
+  {
+    "id": "gap.it-is-night-the-children-want",
+    "kind": "gap",
+    "tests": "schlafen.to-sleep",
+    "sentence": "Es ist Nacht, die Kinder wollen ___.",
+    "translation": "It is night, the children want to sleep.",
+    "answer": "schlafen",
+    "options": [
+      "schlafen",
+      "kaufen",
+      "regnen"
+    ]
+  },
+  {
+    "id": "gap.i-would-like-to-read-a",
+    "kind": "gap",
+    "tests": "lesen.to-read",
+    "sentence": "Ich möchte ein Buch ___.",
+    "translation": "I would like to read a book.",
+    "answer": "lesen",
+    "options": [
+      "lesen",
+      "trinken",
+      "laufen"
+    ]
+  },
+  {
+    "id": "gap.he-wants-to-write-a-letter",
+    "kind": "gap",
+    "tests": "schreiben.to-write",
+    "sentence": "Er will einen Brief ___.",
+    "translation": "He wants to write a letter.",
+    "answer": "schreiben",
+    "options": [
+      "schreiben",
+      "trinken",
+      "essen"
+    ]
+  },
+  {
+    "id": "gap.can-you-speak-german",
+    "kind": "gap",
+    "tests": "sprechen.to-speak",
+    "sentence": "Kannst du Deutsch ___?",
+    "translation": "Can you speak German?",
+    "answer": "sprechen",
+    "options": [
+      "sprechen",
+      "essen",
+      "liegen"
+    ]
+  },
+  {
+    "id": "gap.i-have-to-work-tomorrow",
+    "kind": "gap",
+    "tests": "arbeiten.to-work",
+    "sentence": "Ich muss morgen ___.",
+    "translation": "I have to work tomorrow.",
+    "answer": "arbeiten",
+    "options": [
+      "arbeiten",
+      "regnen",
+      "schneien"
+    ]
+  },
+  {
+    "id": "gap.we-have-to-study-for-the",
+    "kind": "gap",
+    "tests": "lernen.to-learn",
+    "sentence": "Wir müssen für die Prüfung ___.",
+    "translation": "We have to study for the exam.",
+    "answer": "lernen",
+    "options": [
+      "lernen",
+      "regnen",
+      "schneien"
+    ]
+  },
+  {
+    "id": "gap.can-you-please-help-me",
+    "kind": "gap",
+    "tests": "helfen.to-help",
+    "sentence": "Kannst du mir bitte ___?",
+    "translation": "Can you please help me?",
+    "answer": "helfen",
+    "options": [
+      "helfen",
+      "essen",
+      "regnen"
+    ]
+  },
+  {
+    "id": "gap.the-bus-comes-later-we-have",
+    "kind": "gap",
+    "tests": "warten.to-wait",
+    "sentence": "Der Bus kommt später, wir müssen ___.",
+    "translation": "The bus comes later, we have to wait.",
+    "answer": "warten",
+    "options": [
+      "warten",
+      "regnen",
+      "schneien"
+    ]
+  },
+  {
+    "id": "gap.he-can-run-very-fast",
+    "kind": "gap",
+    "tests": "laufen.to-walk",
+    "sentence": "Er kann sehr schnell ___.",
+    "translation": "He can run very fast.",
+    "answer": "laufen",
+    "options": [
+      "laufen",
+      "liegen",
+      "regnen"
+    ]
+  },
+  {
+    "id": "gap.i-would-like-to-go-to",
+    "kind": "gap",
+    "tests": "fahren.to-drive",
+    "sentence": "Ich möchte nach Berlin ___.",
+    "translation": "I would like to go to Berlin (by vehicle).",
+    "answer": "fahren",
+    "options": [
+      "fahren",
+      "essen",
+      "lesen"
+    ]
+  },
+  {
+    "id": "gap.birds-can-fly-high-in-the",
+    "kind": "gap",
+    "tests": "fliegen.to-fly",
+    "sentence": "Vögel können hoch am Himmel ___.",
+    "translation": "Birds can fly high in the sky.",
+    "answer": "fliegen",
+    "options": [
+      "fliegen",
+      "lesen",
+      "kaufen"
+    ],
+    "keepCapital": true
+  },
+  {
+    "id": "gap.do-you-want-to-come-to",
+    "kind": "gap",
+    "tests": "kommen.to-come",
+    "sentence": "Willst du heute Abend zu mir ___?",
+    "translation": "Do you want to come to my place tonight?",
+    "answer": "kommen",
+    "options": [
+      "kommen",
+      "essen",
+      "lesen"
+    ]
+  },
+  {
+    "id": "gap.we-want-to-go-to-the",
+    "kind": "gap",
+    "tests": "gehen.to-go",
+    "sentence": "Wir wollen heute ins Kino ___.",
+    "translation": "We want to go to the cinema today.",
+    "answer": "gehen",
+    "options": [
+      "gehen",
+      "trinken",
+      "lesen"
+    ]
+  },
+  {
+    "id": "gap.it-is-too-dark-i-cannot",
+    "kind": "gap",
+    "tests": "sehen.to-see",
+    "sentence": "Es ist zu dunkel, ich kann dich nicht ___.",
+    "translation": "It is too dark, I cannot see you.",
+    "answer": "sehen",
+    "options": [
+      "sehen",
+      "regnen",
+      "schlafen"
+    ]
+  },
+  {
+    "id": "gap.i-cannot-hear-you-well",
+    "kind": "gap",
+    "tests": "hören.to-hear",
+    "sentence": "Ich kann dich nicht gut ___.",
+    "translation": "I cannot hear you well.",
+    "answer": "hören",
+    "options": [
+      "hören",
+      "essen",
+      "liegen"
+    ]
+  },
+  {
+    "id": "gap.the-children-want-to-play-outside",
+    "kind": "gap",
+    "tests": "spielen.to-play",
+    "sentence": "Die Kinder wollen draußen ___.",
+    "translation": "The children want to play outside.",
+    "answer": "spielen",
+    "options": [
+      "spielen",
+      "brauchen",
+      "regnen"
+    ]
+  },
+  {
+    "id": "gap.can-you-please-open-the-door",
+    "kind": "gap",
+    "tests": "öffnen.to-open",
+    "sentence": "Kannst du bitte die Tür ___?",
+    "translation": "Can you please open the door?",
+    "answer": "öffnen",
+    "options": [
+      "öffnen",
+      "essen",
+      "trinken"
+    ]
+  },
+  {
+    "id": "gap.i-would-like-to-stay-home",
+    "kind": "gap",
+    "tests": "bleiben.to-stay",
+    "sentence": "Ich möchte heute zu Hause ___.",
+    "translation": "I would like to stay home today.",
+    "answer": "bleiben",
+    "options": [
+      "bleiben",
+      "fliegen",
+      "kaufen"
+    ]
+  },
+  {
+    "id": "gap.we-are-looking-for-a-house",
+    "kind": "gap",
+    "tests": "wohnen.to-live",
+    "sentence": "Wir suchen ein Haus und möchten in Berlin ___.",
+    "translation": "We are looking for a house and would like to live in Berlin.",
+    "answer": "wohnen",
+    "options": [
+      "wohnen",
+      "regnen",
+      "schneien"
+    ]
+  },
+  {
+    "id": "gap.he-speaks-too-fast-i-cannot",
+    "kind": "gap",
+    "tests": "verstehen.to-understand",
+    "sentence": "Er spricht zu schnell, ich kann ihn nicht ___.",
+    "translation": "He speaks too fast, I cannot understand him.",
+    "answer": "verstehen",
+    "options": [
+      "verstehen",
+      "regnen",
+      "laufen"
+    ]
+  },
+  {
+    "id": "gap.i-have-a-question-but-he",
+    "kind": "gap",
+    "tests": "antworten.to-answer",
+    "sentence": "Ich habe eine Frage, aber er will nicht ___.",
+    "translation": "I have a question, but he does not want to answer.",
+    "answer": "antworten",
+    "options": [
+      "antworten",
+      "regnen",
+      "schneien"
+    ]
+  },
+  {
+    "id": "gap.i-will-need-more-time",
+    "kind": "gap",
+    "tests": "brauchen.to-need",
+    "sentence": "Ich werde mehr Zeit ___.",
+    "translation": "I will need more time.",
+    "answer": "brauchen",
+    "options": [
+      "brauchen",
+      "liegen",
+      "regnen"
+    ]
+  },
+  {
+    "id": "gap.i-cannot-find-my-key",
+    "kind": "gap",
+    "tests": "finden.to-find",
+    "sentence": "Ich kann meinen Schlüssel nicht ___.",
+    "translation": "I cannot find my key.",
+    "answer": "finden",
+    "options": [
+      "finden",
+      "regnen",
+      "schlafen"
+    ]
+  },
+  {
+    "id": "gap.we-have-to-look-for-the",
+    "kind": "gap",
+    "tests": "suchen.to-look-for",
+    "sentence": "Wir müssen den Bahnhof ___.",
+    "translation": "We have to look for the station.",
+    "answer": "suchen",
+    "options": [
+      "suchen",
+      "trinken",
+      "regnen"
+    ]
+  },
+  {
+    "id": "gap.the-waiter-is-coming-i-would",
+    "kind": "gap",
+    "tests": "zahlen.to-pay",
+    "sentence": "Der Kellner kommt, ich möchte ___.",
+    "translation": "The waiter is coming, I would like to pay.",
+    "answer": "zahlen",
+    "options": [
+      "zahlen",
+      "regnen",
+      "schneien"
+    ]
+  },
+  {
+    "id": "gap.we-would-like-to-order-two",
+    "kind": "gap",
+    "tests": "bestellen.to-order",
+    "sentence": "Wir möchten zwei Kaffee ___.",
+    "translation": "We would like to order two coffees.",
+    "answer": "bestellen",
+    "options": [
+      "bestellen",
+      "schlafen",
+      "landen"
+    ]
+  },
+  {
+    "id": "gap.today-i-want-to-cook-soup",
+    "kind": "gap",
+    "tests": "kochen.to-cook",
+    "sentence": "Heute will ich Suppe ___.",
+    "translation": "Today I want to cook soup.",
+    "answer": "kochen",
+    "options": [
+      "kochen",
+      "schlafen",
+      "fliegen"
+    ]
+  },
+  {
+    "id": "gap.she-can-sing-very-beautifully",
+    "kind": "gap",
+    "tests": "singen.to-sing",
+    "sentence": "Sie kann sehr schön ___.",
+    "translation": "She can sing very beautifully.",
+    "answer": "singen",
+    "options": [
+      "singen",
+      "regnen",
+      "schneien"
+    ]
+  },
+  {
+    "id": "gap.shall-we-dance-tonight",
+    "kind": "gap",
+    "tests": "tanzen.to-dance",
+    "sentence": "Wollen wir heute Abend ___?",
+    "translation": "Shall we dance tonight?",
+    "answer": "tanzen",
+    "options": [
+      "tanzen",
+      "regnen",
+      "schneien"
+    ]
+  },
+  {
+    "id": "gap.in-summer-we-want-to-swim",
+    "kind": "gap",
+    "tests": "schwimmen.to-swim",
+    "sentence": "Im Sommer wollen wir im See ___.",
+    "translation": "In summer we want to swim in the lake.",
+    "answer": "schwimmen",
+    "options": [
+      "schwimmen",
+      "regnen",
+      "schneien"
+    ]
+  },
+  {
+    "id": "gap.i-have-a-fever-and-go",
+    "kind": "gap",
+    "tests": "der-arzt.doctor",
+    "sentence": "Ich habe Fieber und gehe zum ___.",
+    "translation": "I have a fever and go to the doctor.",
+    "answer": "Arzt",
+    "options": [
+      "Arzt",
+      "Nase",
+      "Katze"
+    ]
+  },
+  {
+    "id": "gap.the-doctors-work-in-the-hospital",
+    "kind": "gap",
+    "tests": "das-krankenhaus.hospital",
+    "sentence": "Die Ärzte arbeiten im ___.",
+    "translation": "The doctors work in the hospital.",
+    "answer": "Krankenhaus",
+    "options": [
+      "Krankenhaus",
+      "Brot",
+      "Käse"
+    ]
+  },
+  {
+    "id": "gap.we-book-a-room-at-the",
+    "kind": "gap",
+    "tests": "das-hotel.hotel",
+    "sentence": "Wir buchen ein Zimmer im ___.",
+    "translation": "We book a room at the hotel.",
+    "answer": "Hotel",
+    "options": [
+      "Hotel",
+      "Wasser",
+      "Fleisch"
+    ]
+  },
+  {
+    "id": "gap.we-order-from-the-waiter-at",
+    "kind": "gap",
+    "tests": "das-restaurant.restaurant",
+    "sentence": "Wir bestellen beim Kellner im ___.",
+    "translation": "We order from the waiter at the restaurant.",
+    "answer": "Restaurant",
+    "options": [
+      "Restaurant",
+      "Bett",
+      "Fenster"
+    ]
+  },
+  {
+    "id": "gap.we-would-like-to-pay-the",
+    "kind": "gap",
+    "tests": "die-rechnung.bill",
+    "sentence": "Wir möchten zahlen. Die ___, bitte!",
+    "translation": "We would like to pay. The bill, please!",
+    "answer": "Rechnung",
+    "options": [
+      "Rechnung",
+      "Katze",
+      "Reise"
+    ]
+  },
+  {
+    "id": "gap.i-pack-my-suitcase-for-the",
+    "kind": "gap",
+    "tests": "der-koffer.suitcase",
+    "sentence": "Ich packe meinen ___ für die Reise.",
+    "translation": "I pack my suitcase for the trip.",
+    "answer": "Koffer",
+    "options": [
+      "Koffer",
+      "Tasche",
+      "Mond"
+    ]
+  },
+  {
+    "id": "gap.the-trip-to-spain-was-long",
+    "kind": "gap",
+    "tests": "die-reise.trip",
+    "sentence": "Die ___ nach Spanien war lang.",
+    "translation": "The trip to Spain was long.",
+    "answer": "Reise",
+    "options": [
+      "Reise",
+      "Rechnung",
+      "Katze"
+    ]
+  },
+  {
+    "id": "gap.we-watch-a-film-at-the",
+    "kind": "gap",
+    "tests": "das-kino.cinema",
+    "sentence": "Wir sehen im ___ einen Film.",
+    "translation": "We watch a film at the cinema.",
+    "answer": "Kino",
+    "options": [
+      "Kino",
+      "Brot",
+      "Fleisch"
+    ]
+  },
+  {
+    "id": "gap.the-children-play-in-the-park",
+    "kind": "gap",
+    "tests": "der-park.park",
+    "sentence": "Die Kinder spielen im ___.",
+    "translation": "The children play in the park.",
+    "answer": "Park",
+    "options": [
+      "Park",
+      "Brot",
+      "Geld"
+    ]
+  },
+  {
+    "id": "gap.the-church-stands-in-the-middle",
+    "kind": "gap",
+    "tests": "die-kirche.church",
+    "sentence": "Die ___ steht mitten in der Stadt.",
+    "translation": "The church stands in the middle of the town.",
+    "answer": "Kirche",
+    "options": [
+      "Kirche",
+      "Milch",
+      "Zeit"
+    ]
+  },
+  {
+    "id": "gap.on-holiday-we-go-to-the",
+    "kind": "gap",
+    "tests": "das-meer.sea",
+    "sentence": "Im Urlaub fahren wir ans ___.",
+    "translation": "On holiday we go to the sea.",
+    "answer": "Meer",
+    "options": [
+      "Meer",
+      "Bett",
+      "Brot"
+    ]
+  },
+  {
+    "id": "gap.we-climb-the-highest-mountain",
+    "kind": "gap",
+    "tests": "der-berg.mountain",
+    "sentence": "Wir steigen auf den höchsten ___.",
+    "translation": "We climb the highest mountain.",
+    "answer": "Berg",
+    "options": [
+      "Berg",
+      "See",
+      "Fluss"
+    ]
+  },
+  {
+    "id": "gap.in-the-forest-there-are-many",
+    "kind": "gap",
+    "tests": "der-wald.forest",
+    "sentence": "Im ___ gibt es viele Bäume.",
+    "translation": "In the forest there are many trees.",
+    "answer": "Wald",
+    "options": [
+      "Wald",
+      "Schuh",
+      "Meer"
+    ]
+  },
+  {
+    "id": "gap.a-bridge-leads-over-the-river",
+    "kind": "gap",
+    "tests": "der-fluss.river",
+    "sentence": "Eine Brücke führt über den ___.",
+    "translation": "A bridge leads over the river.",
+    "answer": "Fluss",
+    "options": [
+      "Fluss",
+      "Hund",
+      "Brief"
+    ]
+  },
+  {
+    "id": "gap.we-walk-across-the-bridge",
+    "kind": "gap",
+    "tests": "die-brücke.bridge",
+    "sentence": "Wir gehen über die ___.",
+    "translation": "We walk across the bridge.",
+    "answer": "Brücke",
+    "options": [
+      "Brücke",
+      "Brust",
+      "Milch"
+    ]
+  },
+  {
+    "id": "gap.i-take-the-bus-to-work",
+    "kind": "gap",
+    "tests": "der-bus.bus",
+    "sentence": "Ich fahre mit dem ___ zur Arbeit.",
+    "translation": "I take the bus to work.",
+    "answer": "Bus",
+    "options": [
+      "Bus",
+      "Mond",
+      "Brot"
+    ]
+  },
+  {
+    "id": "gap.i-call-you-with-the-mobile",
+    "kind": "gap",
+    "tests": "das-handy.mobile-phone",
+    "sentence": "Ich rufe dich mit dem ___ an.",
+    "translation": "I call you with the mobile phone.",
+    "answer": "Handy",
+    "options": [
+      "Handy",
+      "Haus",
+      "Brot"
+    ]
+  },
+  {
+    "id": "gap.he-works-on-the-computer",
+    "kind": "gap",
+    "tests": "der-computer.computer",
+    "sentence": "Er arbeitet am ___.",
+    "translation": "He works on the computer.",
+    "answer": "Computer",
+    "options": [
+      "Computer",
+      "Schnee",
+      "Wetter"
+    ]
+  },
+  {
+    "id": "gap.she-takes-a-photo-of-the",
+    "kind": "gap",
+    "tests": "das-foto.photo",
+    "sentence": "Sie macht ein ___ von dem Hund.",
+    "translation": "She takes a photo of the dog.",
+    "answer": "Foto",
+    "options": [
+      "Foto",
+      "Fenster",
+      "Brot"
+    ]
+  },
+  {
+    "id": "gap.i-like-listening-to-music-2",
+    "kind": "gap",
+    "tests": "die-musik.music",
+    "sentence": "Ich höre gern ___.",
+    "translation": "I like listening to music.",
+    "answer": "Musik",
+    "options": [
+      "Musik",
+      "Milch",
+      "Tür"
+    ]
+  },
+  {
+    "id": "gap.the-film-starts-at-eight",
+    "kind": "gap",
+    "tests": "der-film.film",
+    "sentence": "Der ___ beginnt um acht.",
+    "translation": "The film starts at eight.",
+    "answer": "Film",
+    "options": [
+      "Film",
+      "Stuhl",
+      "Tisch"
+    ]
+  },
+  {
+    "id": "gap.the-game-lasts-ninety-minutes",
+    "kind": "gap",
+    "tests": "das-spiel.game",
+    "sentence": "Das ___ dauert neunzig Minuten.",
+    "translation": "The game lasts ninety minutes.",
+    "answer": "Spiel",
+    "options": [
+      "Spiel",
+      "Buch",
+      "Bett"
+    ]
+  },
+  {
+    "id": "gap.i-do-sport-every-day",
+    "kind": "gap",
+    "tests": "der-sport.sport",
+    "sentence": "Ich mache jeden Tag ___.",
+    "translation": "I do sport every day.",
+    "answer": "Sport",
+    "options": [
+      "Sport",
+      "Regen",
+      "Wetter"
+    ]
+  },
+  {
+    "id": "gap.the-child-throws-the-ball",
+    "kind": "gap",
+    "tests": "der-ball.ball",
+    "sentence": "Das Kind wirft den ___.",
+    "translation": "The child throws the ball.",
+    "answer": "Ball",
+    "options": [
+      "Ball",
+      "Milch",
+      "Tür"
+    ]
+  },
+  {
+    "id": "gap.on-saturday-i-go-to-a",
+    "kind": "gap",
+    "tests": "die-party.party",
+    "sentence": "Am Samstag gehe ich auf eine ___.",
+    "translation": "On Saturday I go to a party.",
+    "answer": "Party",
+    "options": [
+      "Party",
+      "Nase",
+      "Zeit"
+    ]
+  },
+  {
+    "id": "gap.at-seven-in-the-morning-we",
+    "kind": "gap",
+    "tests": "das-frühstück.breakfast",
+    "sentence": "Um sieben Uhr morgens essen wir das ___.",
+    "translation": "At seven in the morning we eat breakfast.",
+    "answer": "Frühstück",
+    "options": [
+      "Frühstück",
+      "Abendessen",
+      "Mittagessen"
+    ]
+  },
+  {
+    "id": "gap.i-take-no-sugar-in-my",
+    "kind": "gap",
+    "tests": "der-zucker.sugar",
+    "sentence": "Ich nehme keinen ___ in den Tee.",
+    "translation": "I take no sugar in my tea.",
+    "answer": "Zucker",
+    "options": [
+      "Zucker",
+      "Salz",
+      "Tisch"
+    ]
+  },
+  {
+    "id": "gap.the-soup-still-needs-salt",
+    "kind": "gap",
+    "tests": "das-salz.salt",
+    "sentence": "Die Suppe braucht noch ___.",
+    "translation": "The soup still needs salt.",
+    "answer": "Salz",
+    "options": [
+      "Salz",
+      "Bett",
+      "Dach"
+    ]
+  },
+  {
+    "id": "gap.the-evening-follows-the-afternoon",
+    "kind": "gap",
+    "tests": "der-abend.evening",
+    "sentence": "Auf den Nachmittag folgt der ___.",
+    "translation": "The evening follows the afternoon.",
+    "answer": "Abend",
+    "options": [
+      "Abend",
+      "Morgen",
+      "Mittag"
+    ]
+  },
+  {
+    "id": "gap.a-year-has-twelve-months",
+    "kind": "gap",
+    "tests": "das-jahr.year",
+    "sentence": "Ein ___ hat zwölf Monate.",
+    "translation": "A year has twelve months.",
+    "answer": "Jahr",
+    "options": [
+      "Jahr",
+      "Tag",
+      "Mal"
+    ]
+  },
+  {
+    "id": "gap.a-week-has-seven-days",
+    "kind": "gap",
+    "tests": "die-woche.week",
+    "sentence": "Eine ___ hat sieben Tage.",
+    "translation": "A week has seven days.",
+    "answer": "Woche",
+    "options": [
+      "Woche",
+      "Stunde",
+      "Minute"
+    ]
+  },
+  {
+    "id": "gap.after-sunday-comes-monday",
+    "kind": "gap",
+    "tests": "der-montag.monday",
+    "sentence": "Nach dem Sonntag kommt der ___.",
+    "translation": "After Sunday comes Monday.",
+    "answer": "Montag",
+    "options": [
+      "Montag",
+      "Freitag",
+      "Dienstag"
+    ]
+  },
+  {
+    "id": "gap.in-winter-it-is-cold-and",
+    "kind": "gap",
+    "tests": "der-winter.winter",
+    "sentence": "Im ___ ist es kalt und es schneit.",
+    "translation": "In winter it is cold and it snows.",
+    "answer": "Winter",
+    "options": [
+      "Winter",
+      "Sommer",
+      "Juli"
+    ]
+  },
+  {
+    "id": "gap.in-summer-it-is-hot",
+    "kind": "gap",
+    "tests": "der-sommer.summer",
+    "sentence": "Im ___ ist es heiß.",
+    "translation": "In summer it is hot.",
+    "answer": "Sommer",
+    "options": [
+      "Sommer",
+      "Winter",
+      "Herbst"
+    ]
+  }
+]

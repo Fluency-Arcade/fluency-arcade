@@ -1,0 +1,1840 @@
+[
+  {
+    "id": "cafe",
+    "name": "At the café",
+    "target": "Im Café",
+    "icon": "cup",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Guten Tag. Hier ist die Speisekarte.",
+        "base": "Hello. Here is the menu.",
+        "items": [
+          {
+            "id": "die-speisekarte.menu",
+            "form": "Speisekarte"
+          },
+          {
+            "id": "hier.here",
+            "form": "Hier"
+          },
+          {
+            "id": "sein.to-be",
+            "form": "ist"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Guten Tag",
+            "base": "hello"
+          },
+          {
+            "text": "Hier",
+            "base": "here"
+          },
+          {
+            "text": "ist",
+            "base": "is",
+            "grammar": "grammar.sein"
+          },
+          {
+            "text": "die Speisekarte",
+            "base": "the menu"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Einen Kaffee, bitte.",
+        "base": "One coffee, please.",
+        "items": [
+          {
+            "id": "der-kaffee.coffee",
+            "form": "Kaffee"
+          },
+          {
+            "id": "bitte.please",
+            "form": "bitte"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Einen Kaffee",
+            "base": "one coffee",
+            "grammar": "grammar.accusative",
+            "note": "Kaffee is masculine, so ein becomes einen"
+          },
+          {
+            "text": "bitte",
+            "base": "please"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Möchten Sie einen großen Kaffee?",
+        "base": "Would you like a large coffee?",
+        "items": [
+          {
+            "id": "möchten.would-like-to",
+            "form": "Möchten"
+          },
+          {
+            "id": "groß.big",
+            "form": "großen"
+          },
+          {
+            "id": "der-kaffee.coffee",
+            "form": "Kaffee"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Möchten Sie",
+            "base": "would you like",
+            "grammar": "grammar.modal",
+            "note": "in a question the verb comes first"
+          },
+          {
+            "text": "einen großen Kaffee",
+            "base": "a large coffee",
+            "grammar": "grammar.adjective-endings"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Nein, einen kleinen Kaffee, bitte.",
+        "base": "No, a small coffee, please.",
+        "items": [
+          {
+            "id": "nein.no",
+            "form": "Nein"
+          },
+          {
+            "id": "klein.small",
+            "form": "kleinen"
+          },
+          {
+            "id": "der-kaffee.coffee",
+            "form": "Kaffee"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Nein",
+            "base": "no"
+          },
+          {
+            "text": "einen kleinen Kaffee",
+            "base": "a small coffee",
+            "grammar": "grammar.adjective-endings"
+          },
+          {
+            "text": "bitte",
+            "base": "please"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Möchten Sie Milch und Zucker?",
+        "base": "Would you like milk and sugar?",
+        "items": [
+          {
+            "id": "die-milch.milk",
+            "form": "Milch"
+          },
+          {
+            "id": "der-zucker.sugar",
+            "form": "Zucker"
+          },
+          {
+            "id": "und.and"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Möchten Sie",
+            "base": "would you like",
+            "grammar": "grammar.modal"
+          },
+          {
+            "text": "Milch",
+            "base": "milk"
+          },
+          {
+            "text": "und",
+            "base": "and"
+          },
+          {
+            "text": "Zucker",
+            "base": "sugar"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Nur Milch, bitte. Und ein Stück Kuchen.",
+        "base": "Just milk, please. And a piece of cake.",
+        "items": [
+          {
+            "id": "nur.only",
+            "form": "Nur"
+          },
+          {
+            "id": "die-milch.milk",
+            "form": "Milch"
+          },
+          {
+            "id": "das-stück.piece",
+            "form": "Stück"
+          },
+          {
+            "id": "der-kuchen.cake",
+            "form": "Kuchen"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Nur Milch",
+            "base": "just milk"
+          },
+          {
+            "text": "bitte",
+            "base": "please"
+          },
+          {
+            "text": "ein Stück Kuchen",
+            "base": "a piece of cake",
+            "grammar": "grammar.indefinite-article"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Zahlen Sie bar oder mit Karte?",
+        "base": "Are you paying in cash or by card?",
+        "items": [
+          {
+            "id": "zahlen.to-pay",
+            "form": "Zahlen"
+          },
+          {
+            "id": "oder.or"
+          },
+          {
+            "id": "die-karte.card",
+            "form": "Karte"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Zahlen Sie",
+            "base": "are you paying"
+          },
+          {
+            "text": "bar",
+            "base": "in cash"
+          },
+          {
+            "text": "oder",
+            "base": "or"
+          },
+          {
+            "text": "mit Karte",
+            "base": "by card",
+            "grammar": "grammar.prep-dative",
+            "note": "mit always takes the dative"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Mit Karte. Vielen Dank!",
+        "base": "By card. Thank you very much!",
+        "items": [
+          {
+            "id": "die-karte.card",
+            "form": "Karte"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Mit Karte",
+            "base": "by card",
+            "grammar": "grammar.prep-dative"
+          },
+          {
+            "text": "Vielen Dank",
+            "base": "thank you very much"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "train",
+    "name": "On the train",
+    "target": "Im Zug",
+    "icon": "train",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Ihre Fahrkarte, bitte.",
+        "base": "Your ticket, please.",
+        "items": [
+          {
+            "id": "die-fahrkarte.ticket",
+            "form": "Fahrkarte"
+          },
+          {
+            "id": "bitte.please",
+            "form": "bitte"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Ihre Fahrkarte",
+            "base": "your ticket",
+            "grammar": "grammar.possessive",
+            "note": "Ihre with a capital is the formal your"
+          },
+          {
+            "text": "bitte",
+            "base": "please"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Hier ist meine Fahrkarte.",
+        "base": "Here is my ticket.",
+        "items": [
+          {
+            "id": "hier.here",
+            "form": "Hier"
+          },
+          {
+            "id": "die-fahrkarte.ticket",
+            "form": "Fahrkarte"
+          },
+          {
+            "id": "mein.my",
+            "form": "meine"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Hier",
+            "base": "here"
+          },
+          {
+            "text": "ist",
+            "base": "is",
+            "grammar": "grammar.sein"
+          },
+          {
+            "text": "meine Fahrkarte",
+            "base": "my ticket",
+            "grammar": "grammar.possessive"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Danke. Ihr Platz ist dort.",
+        "base": "Thanks. Your seat is over there.",
+        "items": [
+          {
+            "id": "danke.thanks",
+            "form": "Danke"
+          },
+          {
+            "id": "der-platz.square",
+            "form": "Platz"
+          },
+          {
+            "id": "dort.there"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Danke",
+            "base": "thanks"
+          },
+          {
+            "text": "Ihr Platz",
+            "base": "your seat",
+            "grammar": "grammar.possessive"
+          },
+          {
+            "text": "ist",
+            "base": "is",
+            "grammar": "grammar.sein"
+          },
+          {
+            "text": "dort",
+            "base": "over there"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Wo ist die Toilette?",
+        "base": "Where is the toilet?",
+        "items": [
+          {
+            "id": "wo.where",
+            "form": "Wo"
+          },
+          {
+            "id": "die-toilette.toilet",
+            "form": "Toilette"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Wo",
+            "base": "where"
+          },
+          {
+            "text": "ist",
+            "base": "is",
+            "grammar": "grammar.sein"
+          },
+          {
+            "text": "die Toilette",
+            "base": "the toilet",
+            "grammar": "grammar.definite-article"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Die Toilette ist dort hinten.",
+        "base": "The toilet is back there.",
+        "items": [
+          {
+            "id": "die-toilette.toilet",
+            "form": "Toilette"
+          },
+          {
+            "id": "dort.there"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Die Toilette",
+            "base": "the toilet"
+          },
+          {
+            "text": "ist",
+            "base": "is",
+            "grammar": "grammar.sein"
+          },
+          {
+            "text": "dort hinten",
+            "base": "back there"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Wann kommen wir in Berlin an?",
+        "base": "When do we arrive in Berlin?",
+        "items": [
+          {
+            "id": "wann.when",
+            "form": "Wann"
+          },
+          {
+            "id": "ankommen.to-arrive",
+            "form": "an"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Wann",
+            "base": "when"
+          },
+          {
+            "text": "kommen wir",
+            "base": "do we come",
+            "grammar": "grammar.separable",
+            "note": "ankommen splits: kommen stays second"
+          },
+          {
+            "text": "in Berlin",
+            "base": "in Berlin"
+          },
+          {
+            "text": "an",
+            "base": "arrive",
+            "note": "an goes to the end and finishes the verb ankommen"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Wir kommen um drei Uhr an.",
+        "base": "We arrive at three o'clock.",
+        "items": [
+          {
+            "id": "ankommen.to-arrive",
+            "form": "an"
+          },
+          {
+            "id": "die-uhr.clock",
+            "form": "Uhr"
+          },
+          {
+            "id": "drei.three"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Wir kommen",
+            "base": "we come",
+            "grammar": "grammar.separable"
+          },
+          {
+            "text": "um drei Uhr",
+            "base": "at three o'clock"
+          },
+          {
+            "text": "an",
+            "base": "arrive",
+            "note": "an completes the verb ankommen"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Danke schön. Auf Wiedersehen!",
+        "base": "Thank you very much. Goodbye!",
+        "items": [
+          {
+            "id": "danke.thanks",
+            "form": "Danke"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Danke schön",
+            "base": "thank you very much"
+          },
+          {
+            "text": "Auf Wiedersehen",
+            "base": "goodbye"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "market",
+    "name": "At the market",
+    "target": "Auf dem Markt",
+    "icon": "apple",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Guten Tag! Was möchten Sie?",
+        "base": "Hello! What would you like?",
+        "items": [
+          {
+            "id": "was.what",
+            "form": "Was"
+          },
+          {
+            "id": "möchten.would-like-to"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Guten Tag",
+            "base": "hello"
+          },
+          {
+            "text": "Was",
+            "base": "what"
+          },
+          {
+            "text": "möchten Sie",
+            "base": "would you like",
+            "grammar": "grammar.modal"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Ich möchte Äpfel, bitte.",
+        "base": "I would like apples, please.",
+        "items": [
+          {
+            "id": "möchten.would-like-to",
+            "form": "möchte"
+          },
+          {
+            "id": "der-apfel.apple",
+            "form": "Äpfel"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Ich möchte",
+            "base": "I would like",
+            "grammar": "grammar.modal"
+          },
+          {
+            "text": "Äpfel",
+            "base": "apples",
+            "grammar": "grammar.plural",
+            "note": "der Apfel becomes die Äpfel"
+          },
+          {
+            "text": "bitte",
+            "base": "please"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Gern. Möchten Sie auch Gemüse?",
+        "base": "Gladly. Would you like vegetables too?",
+        "items": [
+          {
+            "id": "gern.gladly",
+            "form": "Gern"
+          },
+          {
+            "id": "auch.also"
+          },
+          {
+            "id": "das-gemüse.vegetables",
+            "form": "Gemüse"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Gern",
+            "base": "gladly"
+          },
+          {
+            "text": "Möchten Sie",
+            "base": "would you like",
+            "grammar": "grammar.modal"
+          },
+          {
+            "text": "auch",
+            "base": "also"
+          },
+          {
+            "text": "Gemüse",
+            "base": "vegetables"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Nein, danke. Wie viel kostet das?",
+        "base": "No, thank you. How much does that cost?",
+        "items": [
+          {
+            "id": "nein.no",
+            "form": "Nein"
+          },
+          {
+            "id": "danke.thanks"
+          },
+          {
+            "id": "kosten.to-cost",
+            "form": "kostet"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Nein, danke",
+            "base": "no, thank you"
+          },
+          {
+            "text": "Wie viel",
+            "base": "how much"
+          },
+          {
+            "text": "kostet das",
+            "base": "does that cost"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Das kostet drei Euro.",
+        "base": "That costs three euros.",
+        "items": [
+          {
+            "id": "kosten.to-cost",
+            "form": "kostet"
+          },
+          {
+            "id": "der-euro.euro",
+            "form": "Euro"
+          },
+          {
+            "id": "drei.three"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Das",
+            "base": "that"
+          },
+          {
+            "text": "kostet",
+            "base": "costs",
+            "grammar": "grammar.present"
+          },
+          {
+            "text": "drei Euro",
+            "base": "three euros"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Das ist billig. Ich nehme auch Brot.",
+        "base": "That is cheap. I will take bread too.",
+        "items": [
+          {
+            "id": "billig.cheap"
+          },
+          {
+            "id": "nehmen.to-take",
+            "form": "nehme"
+          },
+          {
+            "id": "das-brot.bread",
+            "form": "Brot"
+          },
+          {
+            "id": "auch.also"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Das ist billig",
+            "base": "that is cheap",
+            "grammar": "grammar.sein"
+          },
+          {
+            "text": "Ich nehme",
+            "base": "I take",
+            "grammar": "grammar.present"
+          },
+          {
+            "text": "auch",
+            "base": "also"
+          },
+          {
+            "text": "Brot",
+            "base": "bread"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Hier ist Ihre Tüte.",
+        "base": "Here is your bag.",
+        "items": [
+          {
+            "id": "hier.here",
+            "form": "Hier"
+          },
+          {
+            "id": "die-tüte.bag",
+            "form": "Tüte"
+          },
+          {
+            "id": "ihr.your",
+            "form": "Ihre"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Hier ist",
+            "base": "here is"
+          },
+          {
+            "text": "Ihre Tüte",
+            "base": "your bag",
+            "grammar": "grammar.possessive"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Danke! Tschüss!",
+        "base": "Thanks! Bye!",
+        "items": [
+          {
+            "id": "danke.thanks",
+            "form": "Danke"
+          },
+          {
+            "id": "tschüss.bye",
+            "form": "Tschüss"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Danke",
+            "base": "thanks"
+          },
+          {
+            "text": "Tschüss",
+            "base": "bye"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bus-stop",
+    "name": "At the bus stop",
+    "target": "An der Haltestelle",
+    "icon": "bus",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Hallo, kann ich Ihnen helfen?",
+        "base": "Hello, can I help you?",
+        "items": [
+          {
+            "id": "können.to-be-able-to",
+            "form": "kann"
+          },
+          {
+            "id": "helfen.to-help"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Hallo",
+            "base": "hello"
+          },
+          {
+            "text": "kann ich",
+            "base": "can I",
+            "grammar": "grammar.modal"
+          },
+          {
+            "text": "Ihnen helfen",
+            "base": "help you",
+            "grammar": "grammar.dative",
+            "note": "helfen takes the dative"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Ja, bitte. Wo fährt der Bus zum Bahnhof ab?",
+        "base": "Yes, please. Where does the bus to the station leave from?",
+        "items": [
+          {
+            "id": "der-bus.bus",
+            "form": "Bus"
+          },
+          {
+            "id": "der-bahnhof.train-station",
+            "form": "Bahnhof"
+          },
+          {
+            "id": "abfahren.to-depart",
+            "form": "fährt"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Ja, bitte",
+            "base": "yes, please"
+          },
+          {
+            "text": "Wo",
+            "base": "where"
+          },
+          {
+            "text": "fährt",
+            "base": "goes"
+          },
+          {
+            "text": "der Bus",
+            "base": "the bus"
+          },
+          {
+            "text": "zum Bahnhof",
+            "base": "to the station",
+            "grammar": "grammar.prep-dative",
+            "note": "zum is zu plus dem"
+          },
+          {
+            "text": "ab",
+            "base": "leave",
+            "grammar": "grammar.separable",
+            "note": "ab goes to the end and finishes the verb abfahren"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Der Bus fährt von der Haltestelle dort.",
+        "base": "The bus leaves from the stop over there.",
+        "items": [
+          {
+            "id": "der-bus.bus",
+            "form": "Bus"
+          },
+          {
+            "id": "fahren.to-drive",
+            "form": "fährt"
+          },
+          {
+            "id": "die-haltestelle.stop",
+            "form": "Haltestelle"
+          },
+          {
+            "id": "dort.there"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Der Bus",
+            "base": "the bus"
+          },
+          {
+            "text": "fährt",
+            "base": "leaves"
+          },
+          {
+            "text": "von der Haltestelle",
+            "base": "from the stop",
+            "grammar": "grammar.prep-dative"
+          },
+          {
+            "text": "dort",
+            "base": "over there"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Wann kommt der nächste Bus?",
+        "base": "When does the next bus come?",
+        "items": [
+          {
+            "id": "kommen.to-come",
+            "form": "kommt"
+          },
+          {
+            "id": "nächste.next"
+          },
+          {
+            "id": "der-bus.bus",
+            "form": "Bus"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Wann",
+            "base": "when"
+          },
+          {
+            "text": "kommt",
+            "base": "comes"
+          },
+          {
+            "text": "der nächste Bus",
+            "base": "the next bus",
+            "grammar": "grammar.adjective-endings"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "In fünf Minuten.",
+        "base": "In five minutes.",
+        "items": [
+          {
+            "id": "fünf.five"
+          },
+          {
+            "id": "die-minute.minute",
+            "form": "Minuten"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "In fünf Minuten",
+            "base": "in five minutes",
+            "grammar": "grammar.two-way",
+            "note": "in takes the dative here, and Minuten is the plural of die Minute"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Wie viel kostet die Fahrkarte?",
+        "base": "How much does the ticket cost?",
+        "items": [
+          {
+            "id": "kosten.to-cost",
+            "form": "kostet"
+          },
+          {
+            "id": "die-fahrkarte.ticket",
+            "form": "Fahrkarte"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Wie viel",
+            "base": "how much"
+          },
+          {
+            "text": "kostet",
+            "base": "costs"
+          },
+          {
+            "text": "die Fahrkarte",
+            "base": "the ticket"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Eine Fahrkarte kostet zwei Euro.",
+        "base": "A ticket costs two euros.",
+        "items": [
+          {
+            "id": "die-fahrkarte.ticket",
+            "form": "Fahrkarte"
+          },
+          {
+            "id": "kosten.to-cost",
+            "form": "kostet"
+          },
+          {
+            "id": "zwei.two"
+          },
+          {
+            "id": "der-euro.euro",
+            "form": "Euro"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Eine Fahrkarte",
+            "base": "a ticket",
+            "grammar": "grammar.indefinite-article"
+          },
+          {
+            "text": "kostet",
+            "base": "costs"
+          },
+          {
+            "text": "zwei Euro",
+            "base": "two euros"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Danke schön. Da kommt der Bus!",
+        "base": "Thank you very much. Here comes the bus!",
+        "items": [
+          {
+            "id": "danke.thanks",
+            "form": "Danke"
+          },
+          {
+            "id": "kommen.to-come",
+            "form": "kommt"
+          },
+          {
+            "id": "der-bus.bus",
+            "form": "Bus"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Danke schön",
+            "base": "thank you very much"
+          },
+          {
+            "text": "Da kommt",
+            "base": "here comes",
+            "note": "da means there or here, as in Da kommt …!"
+          },
+          {
+            "text": "der Bus",
+            "base": "the bus"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "restaurant",
+    "name": "At the restaurant",
+    "target": "Im Restaurant",
+    "icon": "bowl",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Guten Abend. Ein Tisch für zwei?",
+        "base": "Good evening. A table for two?",
+        "items": [
+          {
+            "id": "der-abend.evening",
+            "form": "Abend"
+          },
+          {
+            "id": "der-tisch.table",
+            "form": "Tisch"
+          },
+          {
+            "id": "zwei.two"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Guten Abend",
+            "base": "good evening"
+          },
+          {
+            "text": "Ein Tisch",
+            "base": "a table",
+            "grammar": "grammar.indefinite-article"
+          },
+          {
+            "text": "für zwei",
+            "base": "for two",
+            "grammar": "grammar.prep-accusative"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Ja, bitte. Wir möchten essen.",
+        "base": "Yes, please. We would like to eat.",
+        "items": [
+          {
+            "id": "ja.yes",
+            "form": "Ja"
+          },
+          {
+            "id": "möchten.would-like-to"
+          },
+          {
+            "id": "essen.to-eat",
+            "form": "essen"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Ja, bitte",
+            "base": "yes, please"
+          },
+          {
+            "text": "Wir möchten",
+            "base": "we would like",
+            "grammar": "grammar.modal"
+          },
+          {
+            "text": "essen",
+            "base": "to eat"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Hier ist die Speisekarte. Was möchten Sie trinken?",
+        "base": "Here is the menu. What would you like to drink?",
+        "items": [
+          {
+            "id": "die-speisekarte.menu",
+            "form": "Speisekarte"
+          },
+          {
+            "id": "trinken.to-drink"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Hier ist",
+            "base": "here is",
+            "grammar": "grammar.sein"
+          },
+          {
+            "text": "die Speisekarte",
+            "base": "the menu"
+          },
+          {
+            "text": "Was",
+            "base": "what"
+          },
+          {
+            "text": "möchten Sie trinken",
+            "base": "would you like to drink",
+            "grammar": "grammar.modal"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Wir möchten Wasser und ein Bier.",
+        "base": "We would like water and a beer.",
+        "items": [
+          {
+            "id": "das-wasser.water",
+            "form": "Wasser"
+          },
+          {
+            "id": "das-bier.beer",
+            "form": "Bier"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Wir möchten",
+            "base": "we would like",
+            "grammar": "grammar.modal"
+          },
+          {
+            "text": "Wasser",
+            "base": "water"
+          },
+          {
+            "text": "und",
+            "base": "and"
+          },
+          {
+            "text": "ein Bier",
+            "base": "a beer",
+            "grammar": "grammar.indefinite-article"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Und zum Essen?",
+        "base": "And to eat?",
+        "items": [
+          {
+            "id": "das-essen.food",
+            "form": "Essen"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Und",
+            "base": "and"
+          },
+          {
+            "text": "zum Essen",
+            "base": "to eat, for the meal",
+            "grammar": "grammar.prep-dative",
+            "note": "zum is zu plus dem"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Ich nehme die Suppe und den Fisch.",
+        "base": "I will take the soup and the fish.",
+        "items": [
+          {
+            "id": "nehmen.to-take",
+            "form": "nehme"
+          },
+          {
+            "id": "die-suppe.soup",
+            "form": "Suppe"
+          },
+          {
+            "id": "der-fisch.fish",
+            "form": "Fisch"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Ich nehme",
+            "base": "I take",
+            "grammar": "grammar.present"
+          },
+          {
+            "text": "die Suppe",
+            "base": "the soup"
+          },
+          {
+            "text": "und",
+            "base": "and"
+          },
+          {
+            "text": "den Fisch",
+            "base": "the fish",
+            "grammar": "grammar.accusative",
+            "note": "der Fisch becomes den Fisch as the object"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Sehr gern. Guten Appetit!",
+        "base": "Gladly. Enjoy your meal!",
+        "items": [
+          {
+            "id": "sehr.very",
+            "form": "Sehr"
+          },
+          {
+            "id": "gern.gladly"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Sehr gern",
+            "base": "gladly, with pleasure"
+          },
+          {
+            "text": "Guten Appetit",
+            "base": "enjoy your meal"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Die Rechnung, bitte.",
+        "base": "The bill, please.",
+        "items": [
+          {
+            "id": "die-rechnung.bill",
+            "form": "Rechnung"
+          },
+          {
+            "id": "bitte.please",
+            "form": "bitte"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Die Rechnung",
+            "base": "the bill",
+            "grammar": "grammar.definite-article"
+          },
+          {
+            "text": "bitte",
+            "base": "please"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hotel",
+    "name": "At the hotel",
+    "target": "Im Hotel",
+    "icon": "bowl",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Guten Tag. Wie kann ich helfen?",
+        "base": "Hello. How can I help?",
+        "items": [
+          {
+            "id": "können.to-be-able-to",
+            "form": "kann"
+          },
+          {
+            "id": "helfen.to-help"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Guten Tag",
+            "base": "hello"
+          },
+          {
+            "text": "Wie",
+            "base": "how"
+          },
+          {
+            "text": "kann ich helfen",
+            "base": "can I help",
+            "grammar": "grammar.modal"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Ich brauche ein Zimmer für eine Nacht.",
+        "base": "I need a room for one night.",
+        "items": [
+          {
+            "id": "brauchen.to-need",
+            "form": "brauche"
+          },
+          {
+            "id": "das-zimmer.room",
+            "form": "Zimmer"
+          },
+          {
+            "id": "die-nacht.night",
+            "form": "Nacht"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Ich brauche",
+            "base": "I need"
+          },
+          {
+            "text": "ein Zimmer",
+            "base": "a room",
+            "grammar": "grammar.accusative"
+          },
+          {
+            "text": "für eine Nacht",
+            "base": "for one night",
+            "grammar": "grammar.prep-accusative"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Gern. Möchten Sie Frühstück?",
+        "base": "Gladly. Would you like breakfast?",
+        "items": [
+          {
+            "id": "gern.gladly",
+            "form": "Gern"
+          },
+          {
+            "id": "das-frühstück.breakfast",
+            "form": "Frühstück"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Gern",
+            "base": "gladly"
+          },
+          {
+            "text": "Möchten Sie",
+            "base": "would you like",
+            "grammar": "grammar.modal"
+          },
+          {
+            "text": "Frühstück",
+            "base": "breakfast"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Ja, mit Frühstück, bitte.",
+        "base": "Yes, with breakfast, please.",
+        "items": [
+          {
+            "id": "ja.yes",
+            "form": "Ja"
+          },
+          {
+            "id": "das-frühstück.breakfast",
+            "form": "Frühstück"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Ja",
+            "base": "yes"
+          },
+          {
+            "text": "mit Frühstück",
+            "base": "with breakfast",
+            "grammar": "grammar.prep-dative"
+          },
+          {
+            "text": "bitte",
+            "base": "please"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Das kostet dreißig Euro.",
+        "base": "That costs thirty euros.",
+        "items": [
+          {
+            "id": "kosten.to-cost",
+            "form": "kostet"
+          },
+          {
+            "id": "dreißig.thirty"
+          },
+          {
+            "id": "der-euro.euro",
+            "form": "Euro"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Das kostet",
+            "base": "that costs"
+          },
+          {
+            "text": "dreißig Euro",
+            "base": "thirty euros"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Das ist nicht teuer. Ich nehme es.",
+        "base": "That is not expensive. I will take it.",
+        "items": [
+          {
+            "id": "nicht.not"
+          },
+          {
+            "id": "teuer.expensive"
+          },
+          {
+            "id": "nehmen.to-take",
+            "form": "nehme"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Das ist nicht teuer",
+            "base": "that is not expensive",
+            "grammar": "grammar.negation",
+            "note": "nicht goes before the adjective"
+          },
+          {
+            "text": "Ich nehme es",
+            "base": "I take it",
+            "grammar": "grammar.present"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Hier ist Ihr Schlüssel. Das Zimmer ist oben.",
+        "base": "Here is your key. The room is upstairs.",
+        "items": [
+          {
+            "id": "der-schlüssel.key",
+            "form": "Schlüssel"
+          },
+          {
+            "id": "das-zimmer.room",
+            "form": "Zimmer"
+          },
+          {
+            "id": "oben.above"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Hier ist",
+            "base": "here is"
+          },
+          {
+            "text": "Ihr Schlüssel",
+            "base": "your key",
+            "grammar": "grammar.possessive"
+          },
+          {
+            "text": "Das Zimmer",
+            "base": "the room"
+          },
+          {
+            "text": "ist oben",
+            "base": "is upstairs"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Danke. Gute Nacht!",
+        "base": "Thanks. Good night!",
+        "items": [
+          {
+            "id": "danke.thanks",
+            "form": "Danke"
+          },
+          {
+            "id": "die-nacht.night",
+            "form": "Nacht"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Danke",
+            "base": "thanks"
+          },
+          {
+            "text": "Gute Nacht",
+            "base": "good night"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "directions",
+    "name": "Asking the way",
+    "target": "Nach dem Weg fragen",
+    "icon": "bus",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Hallo, brauchen Sie Hilfe?",
+        "base": "Hello, do you need help?",
+        "items": [
+          {
+            "id": "brauchen.to-need"
+          },
+          {
+            "id": "die-hilfe.help",
+            "form": "Hilfe"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Hallo",
+            "base": "hello"
+          },
+          {
+            "text": "brauchen Sie",
+            "base": "do you need",
+            "grammar": "grammar.du-sie",
+            "note": "Sie with a capital is the formal you"
+          },
+          {
+            "text": "Hilfe",
+            "base": "help"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Ja, wo ist der Bahnhof, bitte?",
+        "base": "Yes, where is the station, please?",
+        "items": [
+          {
+            "id": "wo.where"
+          },
+          {
+            "id": "der-bahnhof.train-station",
+            "form": "Bahnhof"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Ja",
+            "base": "yes"
+          },
+          {
+            "text": "wo ist",
+            "base": "where is",
+            "grammar": "grammar.sein"
+          },
+          {
+            "text": "der Bahnhof",
+            "base": "the station"
+          },
+          {
+            "text": "bitte",
+            "base": "please"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Gehen Sie geradeaus.",
+        "base": "Go straight ahead.",
+        "items": [
+          {
+            "id": "gehen.to-go",
+            "form": "Gehen"
+          },
+          {
+            "id": "geradeaus.straight-ahead"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Gehen Sie",
+            "base": "go",
+            "note": "the Sie command puts the verb first"
+          },
+          {
+            "text": "geradeaus",
+            "base": "straight ahead"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Ist es weit von hier?",
+        "base": "Is it far from here?",
+        "items": [
+          {
+            "id": "weit.far"
+          },
+          {
+            "id": "hier.here"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Ist es",
+            "base": "is it",
+            "grammar": "grammar.sein"
+          },
+          {
+            "text": "weit",
+            "base": "far"
+          },
+          {
+            "text": "von hier",
+            "base": "from here"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Nein, nur fünf Minuten zu Fuß.",
+        "base": "No, only five minutes on foot.",
+        "items": [
+          {
+            "id": "nein.no",
+            "form": "Nein"
+          },
+          {
+            "id": "nur.only"
+          },
+          {
+            "id": "der-fuß.foot",
+            "form": "Fuß"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Nein",
+            "base": "no"
+          },
+          {
+            "text": "nur fünf Minuten",
+            "base": "only five minutes"
+          },
+          {
+            "text": "zu Fuß",
+            "base": "on foot",
+            "grammar": "grammar.prep-dative"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Und dann links oder rechts?",
+        "base": "And then left or right?",
+        "items": [
+          {
+            "id": "dann.then"
+          },
+          {
+            "id": "links.left"
+          },
+          {
+            "id": "rechts.right"
+          },
+          {
+            "id": "oder.or"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Und dann",
+            "base": "and then"
+          },
+          {
+            "text": "links oder rechts",
+            "base": "left or right"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Dann links. Der Bahnhof ist neben der Post.",
+        "base": "Then left. The station is next to the post office.",
+        "items": [
+          {
+            "id": "links.left"
+          },
+          {
+            "id": "neben.next-to"
+          },
+          {
+            "id": "die-post.post-office",
+            "form": "Post"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Dann links",
+            "base": "then left"
+          },
+          {
+            "text": "Der Bahnhof ist",
+            "base": "the station is",
+            "grammar": "grammar.sein"
+          },
+          {
+            "text": "neben der Post",
+            "base": "next to the post office",
+            "grammar": "grammar.two-way",
+            "note": "neben takes the dative here: where something is"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Danke schön. Tschüss!",
+        "base": "Thank you very much. Bye!",
+        "items": [
+          {
+            "id": "danke.thanks",
+            "form": "Danke"
+          },
+          {
+            "id": "tschüss.bye",
+            "form": "Tschüss"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Danke schön",
+            "base": "thank you very much"
+          },
+          {
+            "text": "Tschüss",
+            "base": "bye"
+          }
+        ]
+      }
+    ]
+  }
+]

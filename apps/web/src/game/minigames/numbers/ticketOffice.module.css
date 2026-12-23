@@ -889,7 +889,7 @@ button.say:hover:not([aria-disabled="true"]) {
   .strip {
     --t: calc(0.8 * var(--s));
 
-    padding-inline: 10px;
+    padding-inline: 6px;
   }
 
   .ticketSpot {
@@ -900,23 +900,51 @@ button.say:hover:not([aria-disabled="true"]) {
     width: 100%;
   }
 
+  /* A miss's IT WAS goes over the scene's bottom, above the ticket and its
+     VOID stamp, as a light label on ink, so it stays above the keyboard
+     (#1217). */
+  .itWas {
+    top: auto;
+    right: auto;
+    bottom: calc(100% + 22px * var(--t) + 4px);
+    z-index: 12;
+    padding: 2px 8px;
+    color: var(--board);
+    background: var(--ink);
+  }
+
+  .itWas b {
+    color: var(--player);
+  }
+
+  /* The ready screen's blank ticket keeps no room for its hidden word, so
+     its four boxes fit a 320px phone (#1217). */
+  .ghost .stubKind {
+    display: none;
+  }
+
   .ticketBody {
     flex: 1;
     align-items: center;
-    padding-inline: 8px;
+    padding-inline: 4px;
   }
 
   .ticketAsk {
     align-self: flex-start;
   }
 
+  /* A time's or a date's four boxes fit the narrowest phone, 320px (#1217). */
   .barcode {
-    width: 24px;
-    margin-inline-end: 8px;
+    width: 16px;
+    margin-inline-end: 6px;
   }
 
   .stub {
-    padding-inline: 8px;
+    padding-inline: 6px;
+  }
+
+  .stubKind {
+    letter-spacing: 0;
   }
 
   .pickGroup {
@@ -947,27 +975,109 @@ button.say:hover:not([aria-disabled="true"]) {
     );
   }
 
-  /* A short phone scene has no room over SLOWER for the line (#880): a
-     written round's whole bubble, the line, SLOWER, REPLAY and the
-     patience, is drawn smaller there, so the longest line fits over SLOWER
-     inside the scene and covers nobody. It is the same size every round,
-     so REPLAY and the patience still never move. */
-  @container (height < 330px) {
-    .written {
-      position: static;
-      width: auto;
-      max-width: none;
-    }
-
-    .spelled {
-      --s: 0.5;
-    }
-  }
-
   /* The platform is cropped at the right: SLOWER stacks over REPLAY. */
   .sayings {
     flex-direction: column-reverse;
     align-items: flex-start;
+  }
+
+  /* A short phone scene, as with the keyboard up (#1217): the floor in front
+     is cropped first, the travellers stand at the scene's bottom, and the
+     bubble is hung from the scene's top across its width, so it is whole
+     whatever the scene's height: REPLAY and SLOWER folded to their icons
+     over a narrower patience, and the written line beside them, up to three
+     lines high, so REPLAY and the patience never move (#878). Below 400px the
+     bubble over the traveller, its line, SLOWER, REPLAY and the patience,
+     would rise past the scene's top. */
+  @container (height < 400px) {
+    .ground {
+      --floor: 4;
+    }
+
+    .bubble {
+      top: calc(var(--floor) * var(--art) - 100cqh + 4px);
+      bottom: auto;
+      left: 6px;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 4px 6px;
+      align-items: stretch;
+      width: calc(100cqw - 12px);
+      max-width: none;
+    }
+
+    .written {
+      position: static;
+      grid-row: 1 / span 2;
+      grid-column: 2;
+      width: auto;
+      max-width: none;
+      min-height: 0;
+      padding-block: 0;
+    }
+
+    .spelled .words {
+      font-size: calc(15px * var(--s));
+    }
+
+    /* What they said, once the round is over, across the bubble. */
+    .hit,
+    .miss {
+      grid-column: 1 / -1;
+    }
+
+    .sayings {
+      flex-direction: row;
+      grid-row: 1;
+    }
+
+    .patience {
+      grid-column: 1;
+      justify-self: start;
+    }
+
+    .patience span {
+      width: 6px;
+    }
+
+    .say:not(.words) {
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+    }
+
+    .say:not(.words) > span,
+    .say::after {
+      display: none;
+    }
+  }
+
+  /* A short phone screen, as with the keyboard up (#1217): the ticket keeps
+     its boxes and gives up its spacing, so the scene keeps the rest, and the
+     scene can shrink to just the folded bubble (66px at most). */
+  @container duel (height < 472px) {
+    .scene {
+      min-height: 70px;
+    }
+
+    .strip {
+      min-height: 0;
+      padding-block: 4px 6px;
+    }
+
+    .stub {
+      padding-block: 6px;
+    }
+
+    .ticketBody {
+      gap: 4px;
+      padding-block: 4px 6px;
+    }
+
+    .barcode {
+      margin-block: 6px;
+    }
   }
 }
 

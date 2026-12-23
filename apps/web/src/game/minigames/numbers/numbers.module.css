@@ -63,10 +63,10 @@
   letter-spacing: 2px;
 }
 
-/* While the input has focus and takes typing, the box the next digit goes in
+/* While the input has focus in a live round, the box the next digit goes in
    (or a sum's, price's or count's one box) has the focus colour, as every
    answer input's border does (#872). */
-.field:has(.input:focus:read-write) :is(.cell.next, .cell.open) {
+.field:has(.input:focus) .cell.next {
   border-color: var(--player);
 }
 
@@ -144,4 +144,19 @@
   letter-spacing: 1px;
   background: var(--board);
   border: 2px solid var(--player-ink);
+}
+
+/* A phone: the boxes sit a little closer, so a time's four fit 320px, and
+   on a short screen, as with the keyboard up, they are shorter, keeping
+   their width (#1217). */
+@media (width < 600px) {
+  .cells {
+    gap: 5px;
+  }
+
+  @container duel (height < 472px) {
+    .field .cell {
+      height: calc(60px * var(--t));
+    }
+  }
 }
