@@ -6,6 +6,7 @@ import {
   expectSetting,
   openSettings,
   settingRow,
+  settingsChip,
 } from "./fixtures/chips";
 import { test as guest } from "./fixtures/guest";
 import { right, seedHistory, WORDS } from "./fixtures/history";
@@ -39,11 +40,9 @@ signedIn(
       { daysAgo: 1, rounds: WORDS.slice(0, 40).map(right) },
     ]);
 
+    // In Spanish, with no sentence topics, nothing is left to set (#1218).
     await openReady(page, "/arcade/avalanche-run");
-    await openSettings(page);
-    await expect(page.getByRole("dialog")).toBeVisible();
-    await expect(settingRow(page, en.race.textLabel)).toHaveCount(0);
-    await expect(settingRow(page, en.wordsFrom.label)).toHaveCount(0);
+    await expect(settingsChip(page)).toHaveCount(0);
 
     await openReady(page, "/arcade/dance-off");
     await expectSetting(page, en.wordsFrom.label, en.wordsFrom.steps.half);

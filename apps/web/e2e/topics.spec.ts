@@ -7,7 +7,12 @@ import { en } from "@fluency-arcade/core/i18n/en";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import { expect, type Page } from "@playwright/test";
 
-import { chip, closeSettings, openSettings } from "./fixtures/chips";
+import {
+  chip,
+  closeSettings,
+  openSettings,
+  settingsChip,
+} from "./fixtures/chips";
 import { test } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";
 
@@ -84,13 +89,22 @@ test.describe("Korean", () => {
 test.describe("Spanish, with no gap sentence topics yet", () => {
   test.use({ guestPack: "es-en", voiceLang: "es-ES" });
 
-  test("Avalanche run's TOPIC is greyed at ALL, with no grammar points", async ({
+  test("Avalanche run has no TOPIC, so no SETTINGS, and Dance-off keeps its WORDS one (#1218)", async ({
     page,
+    isMobile,
   }) => {
     await openRace(page);
+    await expect(page.getByRole("button", { name: en.start })).toBeVisible();
+    await expect(settingsChip(page)).toHaveCount(0);
+
+    if (!isMobile) {
+      // Key 2 opens nothing with no SETTINGS.
+      await page.keyboard.press("2");
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+    }
+
+    await page.goto("/arcade/dance-off");
     await openSettings(page);
-    await expect(topicMenu(page)).toBeDisabled();
-    await expect(topicMenu(page)).toHaveValue("all");
-    await expect(topicMenu(page).getByRole("option")).toHaveCount(1);
+    await expect(topicMenu(page)).toBeEnabled();
   });
 });

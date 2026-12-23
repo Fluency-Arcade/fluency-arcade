@@ -14,6 +14,7 @@ import {
   type SettingRow,
   settingRow,
 } from "@fluency-arcade/core/features/arcade/settingRow";
+import { rowTopics } from "@fluency-arcade/core/features/arcade/topicChoice";
 import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
 import type { WordsFrom } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
@@ -211,7 +212,7 @@ export function useAnswerInSetting(
 /**
  * A word game's TOPIC (#593): ALL, then each topic the pack offers for this
  * text (#1004); a grammar point is not a topic (#1099). None (null) in a
- * pack with no tags yet. With a text that has none, the row stays in
+ * pack with no tags yet for the texts the game plays (`rowTopics`). With a text that has none, the row stays in
  * place, greyed at ALL. Each text keeps its own choice (`useTopic`).
  */
 export function useTopicSetting(
@@ -223,7 +224,7 @@ export function useTopicSetting(
   const { offered, value, set } = useTopic(game, pack, text);
   const values = ["all", ...offered[text]] as const;
 
-  if (offered.words.length === 0 && offered.sentences.length === 0) {
+  if (rowTopics(pack, game).length === 0) {
     return null;
   }
 
