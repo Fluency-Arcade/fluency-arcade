@@ -3,6 +3,7 @@ import {
   openingSet,
   stepBoard,
   studyBoard,
+  typeOpeningSet,
 } from "@fluency-arcade/core/features/study/studyBoard";
 import type {
   StudyDeck,
@@ -18,6 +19,8 @@ import { useState } from "react";
 
 import { useSettings } from "@/features/settings/SettingsProvider";
 
+import { useAskedType } from "./useAskedType";
+
 /**
  * The deck a link opened study mode on, as on the web: SCENE, a story mode
  * scene's words (its STUDY step), or a game over's missed words (STUDY
@@ -32,7 +35,8 @@ export type LinkedSet = { name: string; deck: StudyDeck } & (
 /**
  * The options board's choices (#1094, as the web's #1090): DECK opens on
  * the deck a link asks for (`opening`), else DUE when anything is due
- * either way, else NEW WORDS, and only DECK's own arrows change it after;
+ * either way, else NEW WORDS, moved to the first deck that plays a TYPE a
+ * link asks for (`type`, #1211), and only DECK's own arrows change it after;
  * SIZE opens at `STUDY.size` (all of a game over's missed words); DIRECTION
  * and TYPE are remembered on the device, LEVEL is the shared difficulty.
  * Each row steps past the values it can't take now (`studyBoard`). `row`
@@ -45,9 +49,30 @@ export function useStudyBoard(
   opening: StudySet | null,
 ) {
   const settings = useSettings();
-  // Fixed as the screen opens, from the shelf alone, so no other row's
-  // step changes it.
-  const [openedOn] = useState(() => openingSet(opening, shelf));
+
+  const pickType = (e: StudyExercise) => {
+    settings.setStudyType(e);
+
+    if (!directionOpen("both", e)) {
+      settings.setStudyBoth("one");
+    }
+  };
+
+  const askedType = useAskedType(pickType);
+  // Fixed as the screen opens, from the shelf and a link's TYPE alone (no
+  // stored setting), so no other row's step changes it.
+  const [openedOn] = useState(() => {
+    const opened = openingSet(opening, shelf);
+
+    return askedType
+      ? typeOpeningSet(opened, askedType, {
+          shelf,
+          link: linked,
+          direction: settings.studyDirection,
+          difficulty: settings.difficulty,
+        })
+      : opened;
+  });
   const [set, setSet] = useState(openedOn);
   // Until the player steps DIRECTION, a DUE opening takes the way with
   // cards due when the remembered one has none.
@@ -78,14 +103,6 @@ export function useStudyBoard(
       settings.setStudyBoth("both");
     } else {
       settings.setStudyDirection(d);
-      settings.setStudyBoth("one");
-    }
-  };
-
-  const pickType = (e: StudyExercise) => {
-    settings.setStudyType(e);
-
-    if (!directionOpen("both", e)) {
       settings.setStudyBoth("one");
     }
   };
