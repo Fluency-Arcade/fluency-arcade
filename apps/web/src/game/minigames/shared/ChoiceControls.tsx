@@ -1,7 +1,13 @@
 "use client";
 
 import { choiceMark } from "@fluency-arcade/core/game/minigames/shared/choiceMark";
-import { type RefObject, useEffect, useEffectEvent, useRef } from "react";
+import {
+  type RefObject,
+  useEffect,
+  useEffectEvent,
+  useLayoutEffect,
+  useRef,
+} from "react";
 
 import { WordWithReading } from "@/components/LangSpan";
 import { ChoiceButton } from "@/components/ui/ChoiceButton";
@@ -30,15 +36,12 @@ export function useChoiceKeys(
   useArrowFocus(rowRef);
   const submitFromEffect = useEffectEvent(onSubmit);
 
-  useEffect(() => {
+  // A layout effect, so the number keys listen from the commit that shows
+  // the round: a passive effect runs after paint, and the browser may handle
+  // a key pressed in between first, losing it (#1199).
+  useLayoutEffect(() => {
     if (!live) {
       return;
-    }
-
-    if (document.activeElement === document.body) {
-      rowRef.current
-        ?.querySelector<HTMLButtonElement>("button")
-        ?.focus({ preventScroll: true });
     }
 
     const onKey = (e: globalThis.KeyboardEvent) => {
@@ -52,6 +55,16 @@ export function useChoiceKeys(
     window.addEventListener("keydown", onKey);
 
     return () => window.removeEventListener("keydown", onKey);
+  }, [live, options]);
+
+  // After paint, so a screen's own focus effect (the script lesson's row)
+  // goes first; again on each new round's options.
+  useEffect(() => {
+    if (live && document.activeElement === document.body) {
+      rowRef.current
+        ?.querySelector<HTMLButtonElement>("button")
+        ?.focus({ preventScroll: true });
+    }
   }, [rowRef, live, options]);
 }
 
