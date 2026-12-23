@@ -6,11 +6,9 @@ import {
   stepBoard,
   studyBoard,
   type StudyChoice,
+  typeOpeningSet,
 } from "@fluency-arcade/core/features/study/studyBoard";
-import {
-  STUDY_EXERCISES,
-  type StudyExercise,
-} from "@fluency-arcade/core/features/study/studyExercises";
+import type { StudyExercise } from "@fluency-arcade/core/features/study/studyExercises";
 import {
   directionOpen,
   stepValue,
@@ -18,7 +16,6 @@ import {
 } from "@fluency-arcade/core/features/study/studyOptions";
 import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
 import type { StudyShelf } from "@fluency-arcade/core/features/study/studyShelf";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { type RefObject, useEffect, useEffectEvent, useState } from "react";
 import { flushSync } from "react-dom";
 
@@ -28,6 +25,16 @@ import { useSoloSettings } from "../arcade/soloSettings";
 import { studyBoth, studyType } from "./studyChoices";
 import type { LinkedSet } from "./studyDealing";
 import { studyDirection } from "./studyDirection";
+import { useAskedType } from "./useAskedType";
+
+/** Saves TYPE, and puts DIRECTION off BOTH for a drill, which BOTH can't take. */
+function pickType(e: StudyExercise) {
+  studyType.set(e);
+
+  if (!directionOpen("both", e)) {
+    studyBoth.set("one");
+  }
+}
 
 /**
  * The options board's choices (#1090): DECK opens on the deck a link asks
@@ -65,9 +72,21 @@ export function useStudyBoard({
   const both = studyBoth.useValue();
   const storedType = studyType.useValue();
   const { difficulty, setDifficulty } = useSoloSettings();
-  // Fixed as the screen opens, from the shelf alone (no stored setting),
-  // so no other row's step changes it.
-  const [openedOn] = useState(() => openingSet(opening, shelf));
+  const askedType = useAskedType(pickType);
+  // Fixed as the screen opens, from the shelf and a link's TYPE alone (no
+  // stored setting), so no other row's step changes it.
+  const [openedOn] = useState(() => {
+    const opened = openingSet(opening, shelf);
+
+    return askedType
+      ? typeOpeningSet(opened, askedType, {
+          shelf,
+          link: linked,
+          direction: remembered,
+          difficulty,
+        })
+      : opened;
+  });
   const [set, setSet] = useState(openedOn);
   // Until the player steps DIRECTION, a DUE opening takes the way with
   // cards due when the remembered one has none.
@@ -102,42 +121,6 @@ export function useStudyBoard({
       studyBoth.set("one");
     }
   };
-
-  const pickType = (e: StudyExercise) => {
-    studyType.set(e);
-
-    if (!directionOpen("both", e)) {
-      studyBoth.set("one");
-    }
-  };
-
-  // `?type=` (TRIPS YOU UP's gap sentences, #592) is saved as TYPE, then
-  // leaves the address so a reload doesn't undo a TYPE picked later; an
-  // unknown one is dropped unsaved.
-  const router = useRouter();
-  const pathname = usePathname();
-  const params = useSearchParams();
-  const askedType = params.get("type");
-  const takeAskedType = useEffectEvent(() => {
-    const asked = STUDY_EXERCISES.find((e) => e === askedType);
-
-    if (asked) {
-      pickType(asked);
-    }
-
-    const rest = new URLSearchParams(params);
-
-    rest.delete("type");
-    router.replace(rest.size > 0 ? `${pathname}?${rest}` : pathname, {
-      scroll: false,
-    });
-  });
-
-  useEffect(() => {
-    if (askedType !== null) {
-      takeAskedType();
-    }
-  }, [askedType]);
 
   const pickSet = (s: StudySet) => {
     setSet(s);

@@ -168,8 +168,12 @@ export const sixWays = (
   { daysAgo, minigameId: "listening", rounds: [right(word)] },
 ];
 
-/** Stores the duels, oldest first, with their rounds and the item stats they add up to. */
-export async function seedHistory(userId: string, duels: SeedDuel[]) {
+/** Stores the duels, oldest first, with their rounds and the item stats they add up to, in PACK unless another pack is given. */
+export async function seedHistory(
+  userId: string,
+  duels: SeedDuel[],
+  packId: string = PACK,
+) {
   const now = Date.now();
   const played: { duelId: string; r: Round; at: Date }[] = [];
   const duelRows = [...duels]
@@ -193,7 +197,7 @@ export async function seedHistory(userId: string, duels: SeedDuel[]) {
       return {
         id,
         userId,
-        packId: PACK,
+        packId,
         minigameId,
         direction:
           minigameId === "word-strike" ? (d.direction ?? "toTarget") : null,
@@ -212,7 +216,7 @@ export async function seedHistory(userId: string, duels: SeedDuel[]) {
       played.map(({ duelId, r, at }) => ({
         duelId,
         userId,
-        packId: PACK,
+        packId,
         ...r,
         stage: 1,
         at,
@@ -220,8 +224,6 @@ export async function seedHistory(userId: string, duels: SeedDuel[]) {
     ),
     testDb
       .insert(schema.itemStat)
-      .values(
-        totalsByItem(played).map((t) => ({ userId, packId: PACK, ...t })),
-      ),
+      .values(totalsByItem(played).map((t) => ({ userId, packId, ...t }))),
   ]);
 }
