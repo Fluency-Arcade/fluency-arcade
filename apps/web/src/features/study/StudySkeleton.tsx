@@ -5,8 +5,10 @@ import { boardSets } from "@fluency-arcade/core/features/study/studyBoard";
 import { STUDY_EXERCISES } from "@fluency-arcade/core/features/study/studyExercises";
 import { STUDY_DIRECTIONS } from "@fluency-arcade/core/features/study/studyOptions";
 import { useTranslations } from "next-intl";
+import { useId } from "react";
 
-import { CycleRow } from "./BoardRows";
+import { Select } from "../../components/ui/Select";
+import { CycleRow, Row } from "./BoardRows";
 import { AnkiDeckIcon } from "./DeckIcons";
 import { SizeRow } from "./SizeRow";
 import { WordbookLink } from "./StudyBarLinks";
@@ -49,6 +51,7 @@ export function StudySkeleton() {
             line={<Block text={t("study.board.lines.due")} />}
             of={boardSets(null).length}
           />
+          <TopicSkeleton />
           <CycleRow
             {...cycle}
             row="level"
@@ -103,6 +106,33 @@ export function StudySkeleton() {
         </section>
       </div>
     </main>
+  );
+}
+
+/** TOPIC's row (#1245) with its menu on ALL, disabled: every pack offers topics today. */
+function TopicSkeleton() {
+  const t = useTranslations();
+  const labelId = useId();
+
+  return (
+    <Row
+      row="topic"
+      current={false}
+      off={false}
+      onCursor={still}
+      labelId={labelId}
+      label={
+        <span id={labelId} className={b.label}>
+          {t("study.board.topic")}
+        </span>
+      }
+    >
+      <span className={b.menu}>
+        <Select aria-labelledby={labelId} disabled>
+          <option>{t("topics.all")}</option>
+        </Select>
+      </span>
+    </Row>
   );
 }
 

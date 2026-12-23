@@ -2,6 +2,7 @@
 import type { StudyDirection } from "@fluency-arcade/core/features/study/studyOptions";
 import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
 import type { StudyShelf } from "@fluency-arcade/core/features/study/studyShelf";
+import type { Topic } from "@fluency-arcade/core/packs/topics";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useRef } from "react";
@@ -24,11 +25,14 @@ import s from "./study.module.css";
  * session's `id` keys it, so STUDY MORE deals the same choice again fresh.
  */
 export function Study({
+  topics,
   shelf,
   linked,
   opening,
   bar,
 }: {
+  /** The topics the pack offers (none: no TOPIC row). */
+  topics: readonly Topic[];
   shelf: StudyShelf | null;
   /** The deck a link opened study mode on (`/study/session?scene=`, `/study/session?missed=`); null for none. */
   linked: LinkedSet | null;
@@ -41,6 +45,8 @@ export function Study({
   const { run, failed, dealing, deal, close } = useStudyDeal(linked);
   const boardRef = useRef<HTMLElement>(null);
   const board = useStudyBoard({
+    packId: pack.meta.id,
+    topics,
     shelf,
     linked,
     opening,
@@ -61,6 +67,7 @@ export function Study({
         onMore={() =>
           deal({
             set: run.set,
+            ...(run.topic && { topic: run.topic }),
             direction: run.direction,
             type: "flashcards",
             size: run.size,

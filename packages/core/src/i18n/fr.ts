@@ -832,6 +832,7 @@ export const fr = {
     board: {
       title: "Options d'étude",
       deck: "PAQUET",
+      topic: "THÈME",
       level: "NIVEAU",
       direction: "SENS",
       size: "TAILLE",
@@ -1006,7 +1007,7 @@ export const fr = {
         "Pas encore de mots difficiles. Les mots que tu rates sans cesse apparaissent ici.",
       weakTopicTitle: "THÈME LE PLUS FAIBLE",
       weakTopicSolid: "{solid, number} SOLIDES SUR {total, number}",
-      weakTopicPlayAria: "Jouer à Wordbies : {name}",
+      weakTopicStudyAria: "Étudier : {name}",
       tripsTitle: "CE QUI TE FAIT TRÉBUCHER",
       ways: { listening: "Écoute", typing: "Saisie" },
       tripsRight:

@@ -1,6 +1,7 @@
 import {
   BOARD_ROWS,
   type BoardRow,
+  boardTopic,
   hasWords,
   openingSet,
   stepBoard,
@@ -16,16 +17,17 @@ import {
 } from "@fluency-arcade/core/features/study/studyOptions";
 import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
 import type { StudyShelf } from "@fluency-arcade/core/features/study/studyShelf";
+import type { Topic } from "@fluency-arcade/core/packs/topics";
 import { type RefObject, useEffect, useEffectEvent, useState } from "react";
 import { flushSync } from "react-dom";
 
 import { keyOwnedElsewhere } from "@/lib/keys";
 
 import { useSoloSettings } from "../arcade/soloSettings";
-import { studyBoth, studyType } from "./studyChoices";
+import { studyBoth, studyTopic, studyType } from "./studyChoices";
 import type { LinkedSet } from "./studyDealing";
 import { studyDirection } from "./studyDirection";
-import { useAskedType } from "./useAskedType";
+import { useAskedChoices } from "./useAskedChoices";
 
 /** Saves TYPE, and puts DIRECTION off BOTH for a drill, which BOTH can't take. */
 function pickType(e: StudyExercise) {
@@ -42,7 +44,8 @@ function pickType(e: StudyExercise) {
  * with cards due), else NEW WORDS, and only DECK's own arrows change it
  * after; SIZE opens at
  * `STUDY.size` (all of LAST GAME's words from a game over); DIRECTION and
- * TYPE are remembered, LEVEL is the shared difficulty. Each row steps
+ * TYPE are remembered, TOPIC remembered per pack (#1245), LEVEL is the
+ * shared difficulty. Each row steps
  * past the values it can't take now: an empty deck, a type the deck has
  * too few words for, BOTH under a drill. The ▶ cursor's row (`row`) takes
  * the keys while `keysOn` (signed in, no session open or being dealt): ↑/↓
@@ -52,6 +55,8 @@ function pickType(e: StudyExercise) {
  * `deck` is null while the shelf is unknown (a failed read).
  */
 export function useStudyBoard({
+  packId,
+  topics,
   shelf,
   linked,
   opening,
@@ -59,6 +64,9 @@ export function useStudyBoard({
   boardRef,
   onStart,
 }: {
+  packId: string;
+  /** The topics the pack offers (none: no TOPIC row). */
+  topics: readonly Topic[];
   shelf: StudyShelf | null;
   linked: LinkedSet | null;
   /** The deck a link asks for; null for DUE when anything is due, else NEW WORDS. */
@@ -71,19 +79,28 @@ export function useStudyBoard({
   const remembered = studyDirection.useValue();
   const both = studyBoth.useValue();
   const storedType = studyType.useValue();
+  const topicSetting = studyTopic(packId);
+  const rememberedTopic = topicSetting.useValue();
   const { difficulty, setDifficulty } = useSoloSettings();
-  const askedType = useAskedType(pickType);
-  // Fixed as the screen opens, from the shelf and a link's TYPE alone (no
-  // stored setting), so no other row's step changes it.
+  const asked = useAskedChoices(topics, {
+    type: pickType,
+    topic: topicSetting.set,
+  });
+  // A link's topic shows from the first render, before it is saved.
+  const storedTopic = asked.topic ?? rememberedTopic;
+  // Fixed as the screen opens, from the shelf, the topic and a link's TYPE,
+  // so no other row's step changes it.
   const [openedOn] = useState(() => {
-    const opened = openingSet(opening, shelf);
+    const topic = boardTopic(topics, storedTopic);
+    const opened = openingSet(opening, shelf, topic);
 
-    return askedType
-      ? typeOpeningSet(opened, askedType, {
+    return asked.type
+      ? typeOpeningSet(opened, asked.type, {
           shelf,
           link: linked,
           direction: remembered,
           difficulty,
+          topic,
         })
       : opened;
   });
@@ -104,6 +121,8 @@ export function useStudyBoard({
     storedType,
     chosenSize,
     difficulty,
+    topics,
+    storedTopic,
   });
   const { choice, deck, single, open } = board;
 
@@ -129,12 +148,21 @@ export function useStudyBoard({
 
   const setSize = (n: number) => setChosenSize(n);
 
+  /** TOPIC narrows the deck, so SIZE opens again on the narrowed count. */
+  const pickTopic = (topic: Topic | "all") => {
+    topicSetting.set(topic);
+    setChosenSize(null);
+  };
+
   const step = (r: BoardRow, delta: 1 | -1) => {
     const picked = stepBoard(board, r, delta);
 
     switch (picked?.row) {
       case "deck":
         pickSet(picked.set);
+        break;
+      case "topic":
+        pickTopic(picked.topic);
         break;
       case "level":
         setDifficulty(picked.difficulty);
@@ -212,6 +240,7 @@ export function useStudyBoard({
     step,
     moveRow,
     setSize,
+    pickTopic,
     start,
   };
 }

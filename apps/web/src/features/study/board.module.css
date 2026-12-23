@@ -113,6 +113,19 @@
   cursor: default;
 }
 
+/* TOPIC's native menu (#1245), the width of the other rows' controls. */
+.menu {
+  display: grid;
+}
+
+.menu > [data-focus-field] {
+  display: grid;
+}
+
+.menu select {
+  min-width: 0;
+}
+
 /* ◂ and ▸, drawn as pixel triangles. */
 .arrowGlyph {
   width: 0;

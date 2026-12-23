@@ -1,6 +1,7 @@
 import { PRACTICE_MIN_MISSED } from "@fluency-arcade/core/config/game";
 import { en } from "@fluency-arcade/core/i18n/en";
 import gaps from "@fluency-arcade/core/packs/es-en/gaps.json";
+import { TOPICS } from "@fluency-arcade/core/packs/topics";
 import { expect, type Page } from "@playwright/test";
 
 import { fastForwardTo, prompt } from "./fixtures/duel";
@@ -29,11 +30,12 @@ import { duePractise, openWordbook } from "./fixtures/wordbook";
  * building (#882), on its words with a sentence. TROUBLE WORDS and
  * LEARNING (#778) deal the Wordbook's trouble words and LEARNING items,
  * JUST MET and SOLID (#1040) its NEW and SOLID items, LAST GAME the words
- * missed in the account's last game. The guest's locked board is in
+ * missed in the account's last game. TOPIC (#1245) narrows every deck to
+ * a topic's words. The guest's locked board is in
  * `account-only.spec.ts` and `studyMissed.spec.ts`.
  */
 
-const { deck, direction, size, type } = en.study.board;
+const { deck, direction, size, topic, type } = en.study.board;
 
 /** Flip the card shown with Space, check its answer, and rate it by its number key. */
 async function flipAndRate(page: Page, target: string, key: string) {
@@ -574,7 +576,16 @@ test("the board works by keyboard alone: ↑/↓ move the cursor, ←/→ change
     "aria-valuetext",
     t("study.count", { n: 2, total: 2 }),
   );
-  // DECK, then DIRECTION (past LEVEL, greyed off NEW WORDS), then SIZE.
+  // DECK, then TOPIC, whose ←/→ step its menu.
+  await page.keyboard.press("ArrowDown");
+
+  const topicMenu = option(page, topic).getByRole("combobox");
+
+  await page.keyboard.press("ArrowRight");
+  await expect(topicMenu).toHaveValue(TOPICS[0]);
+  await page.keyboard.press("ArrowLeft");
+  await expect(topicMenu).toHaveValue("all");
+  // Then DIRECTION (past LEVEL, greyed off NEW WORDS), then SIZE.
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("ArrowLeft");
@@ -587,6 +598,46 @@ test("the board works by keyboard alone: ↑/↓ move the cursor, ←/→ change
   await expect(
     page.getByRole("img", { name: t("study.countAria", { n: 1, total: 1 }) }),
   ).toBeVisible();
+});
+
+test("TOPIC narrows DUE to its words and deals only them, is remembered, and ALL brings the whole deck back", async ({
+  page,
+  signedIn,
+}) => {
+  const food = WORDS.filter((w) => "topics" in w && w.topics?.includes("food"));
+  const others = WORDS.filter(
+    (w) => !("topics" in w && w.topics?.includes("food")),
+  );
+  const missed = [...food.slice(0, 2), ...others.slice(0, 3)];
+
+  await seedHistory(signedIn.id, [
+    { daysAgo: 1, rounds: missed.map((w) => wrong(w)) },
+  ]);
+  await openStudy(page);
+  await expect(startStudy(page, 5)).toBeVisible();
+
+  const topicMenu = option(page, topic).getByRole("combobox");
+
+  await topicMenu.selectOption("food");
+  await expect(option(page, deck)).toContainText(en.study.sets.due);
+  await expect(startStudy(page, 2)).toBeVisible();
+  // Remembered in this browser for the pack.
+  await openStudy(page);
+  await expect(topicMenu).toHaveValue("food");
+  await startStudy(page, 2).click();
+  await expect(sessionTitle(page, en.study.sets.due)).toBeVisible();
+  await page.keyboard.press("Space");
+  await expect(page.getByRole("main")).toContainText(
+    new RegExp(
+      food
+        .slice(0, 2)
+        .map((w) => escapeRegExp(w.target))
+        .join("|"),
+    ),
+  );
+  await openStudy(page);
+  await topicMenu.selectOption("all");
+  await expect(startStudy(page, 5)).toBeVisible();
 });
 
 test("DECK opens on DUE in the way cards are due, and stepping DIRECTION leaves it there", async ({

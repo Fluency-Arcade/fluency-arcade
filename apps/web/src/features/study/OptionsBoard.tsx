@@ -17,6 +17,7 @@ import { CycleRow } from "./BoardRows";
 import { GuestAsk } from "./GuestAsk";
 import { SizeRow } from "./SizeRow";
 import type { LinkedSet } from "./studyDealing";
+import { TopicRow } from "./TopicRow";
 import type { useStudyBoard } from "./useStudyBoard";
 
 import b from "./board.module.css";
@@ -33,8 +34,8 @@ type RowParts = {
 };
 
 /**
- * The options board (board round 72, option A): DECK, LEVEL, DIRECTION,
- * SIZE and TYPE, one row each, the ▶ cursor on the current one. A guest
+ * The options board (board round 72, option A): DECK, TOPIC (#1245; none
+ * in a pack with no topics), LEVEL, DIRECTION, SIZE and TYPE, one row each, the ▶ cursor on the current one. A guest
  * sees every row locked, DECK with its count and line when the deck is
  * known (a link's), and the sign-in ask under them, where it moves no row
  * from where the skeleton, which can't know the account, draws it; with no
@@ -85,6 +86,7 @@ export function OptionsBoard({
         linked={linked}
         played={played}
       />
+      <TopicRow {...row("topic")} board={board} />
       <CycleRow
         {...row("level")}
         label={t("study.board.level")}

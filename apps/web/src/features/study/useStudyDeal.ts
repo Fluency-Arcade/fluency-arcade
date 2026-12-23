@@ -23,13 +23,14 @@ export function useStudyDeal(linked: LinkedSet | null) {
   const [failed, setFailed] = useState(false);
   const [dealing, startDeal] = useTransition();
 
-  const deal = ({ set, direction, type, size }: StudyChoice) => {
+  const deal = ({ set, topic, direction, type, size }: StudyChoice) => {
     const ownLinked = linked?.set === set ? linked : null;
 
     startDeal(async () => {
       const dealt = await dealOrOffline(
         pack.meta.id,
         set,
+        topic,
         direction,
         difficulty,
         ownLinked,

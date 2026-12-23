@@ -804,6 +804,7 @@ export const es = {
     board: {
       title: "Opciones de estudio",
       deck: "MAZO",
+      topic: "TEMA",
       level: "NIVEL",
       direction: "DIRECCIÓN",
       size: "TAMAÑO",
@@ -969,7 +970,7 @@ export const es = {
         "Aún no hay palabras difíciles. Las palabras que sigues fallando aparecen aquí.",
       weakTopicTitle: "TEMA MÁS FLOJO",
       weakTopicSolid: "{solid, number} DE {total, number} SABIDAS",
-      weakTopicPlayAria: "Jugar Wordbies: {name}",
+      weakTopicStudyAria: "Estudiar: {name}",
       tripsTitle: "LO QUE MÁS TE CUESTA",
       ways: { listening: "Escucha", typing: "Escribir" },
       tripsRight:
