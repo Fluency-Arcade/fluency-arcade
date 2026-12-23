@@ -1,8 +1,31 @@
 import { HISTORY_LIMITS } from "../../config/game.ts";
 import type { DuelState } from "../../game/duel.ts";
 import type { MinigameId } from "../../game/minigames/shared/ids.ts";
-import type { Direction } from "../../game/types.ts";
+import type { AnswerBy, Direction } from "../../game/types.ts";
 import type { StoryGameId } from "../story/storyRecord.ts";
+
+/**
+ * How a game's answers were given, kept with its duel for stats (#1210):
+ * Wordbies (kept as Word Strike) and Dance-off by the ANSWER BY the run was
+ * played with, typed when it has none; Multiple choice picked, Sentence
+ * building built; null for a game where it doesn't apply.
+ */
+function answerByOf(
+  minigameId: MinigameId | StoryGameId,
+  chosen: AnswerBy = "type",
+): AnswerBy | null {
+  switch (minigameId) {
+    case "word-strike":
+    case "listening":
+      return chosen;
+    case "multiple-choice":
+      return "pick";
+    case "sentence-building":
+      return "build";
+    default:
+      return null;
+  }
+}
 
 /**
  * A finished or abandoned solo duel as an app sends it to the account's word
@@ -17,16 +40,19 @@ export function duelRecordOf(
     minigameId: MinigameId | StoryGameId;
     direction: Direction | null;
     daily?: { day: string };
+    /** The run's ANSWER BY, for a game that has one (Wordbies, Dance-off). */
+    answerBy?: AnswerBy;
   },
   state: Pick<DuelState, "score" | "stage" | "startedAt" | "rounds">,
   endedAt: number,
 ) {
-  const { daily, ...rest } = meta;
+  const { daily, answerBy, ...rest } = meta;
 
   return {
     id,
     ...rest,
     daily,
+    answerBy: answerByOf(meta.minigameId, answerBy),
     mode: "solo" as const,
     score: state.score,
     stageReached: state.stage,
