@@ -516,7 +516,8 @@
   }
 
   .name {
-    font-size: 96px;
+    /* The longest name (FRANÇAIS) fits a 320px phone. */
+    font-size: min(96px, 23vw);
     text-shadow: 6px 6px 0 #000;
   }
 
