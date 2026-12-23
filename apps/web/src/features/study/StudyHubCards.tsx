@@ -8,11 +8,14 @@ import { HubCard } from "../hub/HubCard";
 import { CardStackIcon } from "./DeckIcons";
 
 import n from "../../components/nav.module.css";
+import c from "../coach/coach.module.css";
 
 /**
  * The study hub's cards (#1220), in the hub's card style: STUDY, which
  * opens study mode's options board, and WORDBOOK. It reads no study data,
- * so its fallback is the same cards in the static shell's language. The
+ * so its fallback is the same cards in the static shell's language. Each
+ * card is the size of the hub's, where the hub's sit: empty boxes hold the
+ * room of the hub's coach strip and legal links. The
  * arrow keys move between the cards (`ArrowNav`).
  */
 export async function StudyHubCards({
@@ -25,7 +28,11 @@ export async function StudyHubCards({
 
   return (
     <main className={n.hubMain}>
-      <ArrowNav className={n.hub} aria-label={t("study.hubLabel")}>
+      <div className={`${c.coach} ${n.hubRoomAbove}`} aria-hidden="true" />
+      <ArrowNav
+        className={`${n.hub} ${n.hubPair}`}
+        aria-label={t("study.hubLabel")}
+      >
         <HubCard
           href="/study/session"
           className={n.cardStudy}
@@ -39,6 +46,7 @@ export async function StudyHubCards({
           icon={<BookIcon className={n.cardIcon} />}
         />
       </ArrowNav>
+      <div className={n.hubRoomBelow} aria-hidden="true" />
     </main>
   );
 }

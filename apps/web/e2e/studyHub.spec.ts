@@ -68,9 +68,45 @@ test("the arrow keys move between the study hub's cards", async ({ page }) => {
   await expect(studyCard).toBeFocused();
 });
 
-test("an old study link that picks a deck opens the options board on it", async ({
+for (const deck of ["deck=due", "missed=word.dog&from=daily", "scene=cafe"]) {
+  test(`an old study link with ?${deck} opens the options board`, async ({
+    page,
+  }) => {
+    await page.goto(`/study?${deck}`);
+    await expect(page).toHaveURL(`/study/session?${deck}`);
+  });
+}
+
+test("on a tablet or desktop the study hub's cards are the hub's size, where the hub's sit", async ({
   page,
 }) => {
-  await page.goto("/study?deck=due");
-  await expect(page).toHaveURL("/study/session?deck=due");
+  test.skip(
+    (page.viewportSize()?.width ?? 0) < 600,
+    "a phone stacks the cards in rows under the top bar",
+  );
+
+  const boxes = async (name: string) => {
+    const cards = page.getByRole("navigation", { name }).locator("> *");
+
+    await expect(cards.first()).toBeVisible();
+
+    // To the pixel, as the two pages lay their cards out alike.
+    return Promise.all(
+      (await cards.all()).map(async (c) => {
+        const box = await c.boundingBox();
+
+        return box && [box.x, box.y, box.width, box.height].map(Math.round);
+      }),
+    );
+  };
+
+  await page.goto("/");
+  const hub = await boxes(en.nav.areasLabel);
+
+  await page.goto("/study");
+  const study = await boxes(en.study.hubLabel);
+
+  // The hub's four cards: the study hub's two take the middle two places.
+  expect(hub).toHaveLength(4);
+  expect(study).toEqual([hub[1], hub[2]]);
 });
