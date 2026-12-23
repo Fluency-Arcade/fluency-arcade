@@ -4,6 +4,7 @@ import { en, type InterfaceText } from "@fluency-arcade/core/i18n/en";
 import { listPacks, loadPack } from "@fluency-arcade/core/packs/index";
 import japanesePhrases from "@fluency-arcade/core/packs/ja-en/phrases.json";
 import kana from "@fluency-arcade/core/packs/ja-en/script.json";
+import japaneseWords from "@fluency-arcade/core/packs/ja-en/words.json";
 import hangul from "@fluency-arcade/core/packs/ko-en/script.json";
 import characters from "@fluency-arcade/core/packs/zh-en/script.json";
 import { expect, type Locator, type Page, test } from "@playwright/test";
@@ -801,6 +802,75 @@ signedIn(
       .boundingBox();
 
     expect(back?.y).toBe(sound?.y);
+    expect(await scrollsSideways(page)).toBe(false);
+  },
+);
+
+// Japanese has the longest way name, ENGLISH TO JAPANESE (#592).
+signedIn(
+  "TRIPS YOU UP's way name wraps whole beside PLAY at 320px",
+  async ({ page, signedIn: player }) => {
+    const pack = "ja-en";
+    const words = japaneseWords.slice(0, 20);
+    const round = (
+      w: (typeof japaneseWords)[number],
+      promptKind: "toTarget" | "toBase",
+      right: boolean,
+    ) => ({
+      itemId: w.id,
+      promptId: w.id,
+      promptKind,
+      outcome: right ? ("correct" as const) : ("wrong" as const),
+      given: right ? w.target : "zzzz",
+      answerMs: 2000,
+    });
+
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page
+      .context()
+      .addCookies([
+        { name: PACK_COOKIE, value: pack, domain: "localhost", path: "/" },
+      ]);
+    // Half right into Japanese, all right out of it.
+    await seedHistory(
+      player.id,
+      [
+        {
+          daysAgo: 1,
+          answerBy: "type",
+          rounds: words.map((w, i) => round(w, "toTarget", i % 2 === 0)),
+        },
+        {
+          daysAgo: 1,
+          direction: "toBase",
+          answerBy: "type",
+          rounds: words.map((w) => round(w, "toBase", true)),
+        },
+      ],
+      pack,
+    );
+    await page.goto("/wordbook");
+
+    const part = page.getByRole("group", {
+      name: en.wordbook.focus.tripsTitle,
+    });
+    const name = part.getByText("ENGLISH TO JAPANESE", { exact: true });
+    const play = part.getByRole("link", { name: /^Play Wordbies/ });
+
+    await expect(name).toBeVisible();
+    // Whole: nothing clipped, and clear of PLAY.
+    expect(await name.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
+      true,
+    );
+
+    const [nameBox, playBox] = await Promise.all([
+      name.boundingBox(),
+      play.boundingBox(),
+    ]);
+
+    expect((nameBox?.x ?? 0) + (nameBox?.width ?? 0)).toBeLessThanOrEqual(
+      playBox?.x ?? 0,
+    );
     expect(await scrollsSideways(page)).toBe(false);
   },
 );

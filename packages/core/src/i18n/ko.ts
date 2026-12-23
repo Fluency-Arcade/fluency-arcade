@@ -984,6 +984,15 @@ export const ko = {
       weakTopicTitle: "가장 약한 주제",
       weakTopicSolid: "{total, number}개 중 {solid, number}개 탄탄함",
       weakTopicPlayAria: "워드비 플레이: {name}",
+      tripsTitle: "자주 틀리는 방식",
+      ways: { listening: "듣기", typing: "타이핑" },
+      tripsRight: "정답 {right, number}% · 나머지 {rest, number}%",
+      tripsTyping: "정답 {right, number}% · 고를 때 {rest, number}%",
+      tripsPlayAria: {
+        wordbies: "워드비 플레이: {name}",
+        listening: "댄스 배틀 플레이: {name}",
+        study: "빈칸 가드로 학습: {name}",
+      },
     },
     progress: {
       title: "진행 상황",

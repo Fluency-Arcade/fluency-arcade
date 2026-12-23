@@ -5,6 +5,7 @@ import type { ProgressWeek } from "./progressWeeks.ts";
 import type { WordLanes } from "./speedLanes.ts";
 import type { TroubleWord } from "./troubleWords.ts";
 import type { WeakTopic } from "./weakestTopic.ts";
+import type { WeakWay } from "./weakWay.ts";
 import type { LabelledItem } from "./wordbookLabels.ts";
 import type { StatsAnswer } from "./wordHistory.ts";
 
@@ -81,6 +82,8 @@ export type FocusToday = {
   trouble: TroubleWord[];
   /** All time, every game and tier, like `trouble`; null when no topic is weakest (`weakestTopic`). */
   weakTopic: WeakTopic | null;
+  /** The last 30 days, every game and tier, like `trouble`; null when no way is weak (`weakWay`). */
+  weakWay: WeakWay | null;
 };
 
 /** What FOCUS TODAY and PROGRESS show over the Wordbook's list, besides the label counts the list has. */

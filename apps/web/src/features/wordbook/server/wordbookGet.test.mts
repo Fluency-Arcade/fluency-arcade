@@ -49,6 +49,7 @@ const WORDBOOK: AppWordbook = {
       answerMs: 2400,
       trouble: [],
       weakTopic: null,
+      weakWay: null,
     },
   },
   missed: 1,

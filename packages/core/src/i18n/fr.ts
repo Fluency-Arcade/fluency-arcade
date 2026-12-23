@@ -1005,6 +1005,15 @@ export const fr = {
       weakTopicTitle: "THÈME LE PLUS FAIBLE",
       weakTopicSolid: "{solid, number} SOLIDES SUR {total, number}",
       weakTopicPlayAria: "Jouer à Wordbies : {name}",
+      tripsTitle: "CE QUI TE FAIT TRÉBUCHER",
+      ways: { listening: "Écoute", typing: "Saisie" },
+      tripsRight: "{right, number} % JUSTES · {rest, number} % AILLEURS",
+      tripsTyping: "{right, number} % JUSTES · {rest, number} % EN CHOISISSANT",
+      tripsPlayAria: {
+        wordbies: "Jouer à Wordbies : {name}",
+        listening: "Jouer à Duel de danse : {name}",
+        study: "Étudier avec Gardien des trous : {name}",
+      },
     },
     progress: {
       title: "PROGRÈS",

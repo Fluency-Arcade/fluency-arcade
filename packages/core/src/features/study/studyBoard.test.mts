@@ -13,6 +13,7 @@ import {
   openingSet,
   stepBoard,
   studyBoard,
+  typeOpeningSet,
 } from "./studyBoard.ts";
 import type { StudyDeck } from "./studyExercises.ts";
 import type { StudyShelf } from "./studyShelf.ts";
@@ -170,5 +171,57 @@ describe("openingSet", () => {
     assert.equal(openingSet(null, shelfOf({ toTarget: 1, toBase: 0 })), "due");
     assert.equal(openingSet(null, none), "new");
     assert.equal(openingSet(null, null), "due");
+  });
+});
+
+describe("typeOpeningSet", () => {
+  const opening = (
+    shelf: StudyShelf | null,
+    opened: "due" | "new" = "due",
+    over: Partial<Parameters<typeof typeOpeningSet>[2]> = {},
+  ) =>
+    typeOpeningSet(opened, "gap-guard", {
+      shelf,
+      link: null,
+      direction: "toTarget",
+      difficulty: "normal",
+      ...over,
+    });
+
+  it("keeps the opening deck when it can be played as the asked type", () => {
+    assert.equal(opening(shelfOf({ toTarget: 8, toBase: 0 })), "due");
+  });
+
+  it("moves to the first deck in DECK's order that can, when it can't", () => {
+    // 3 due, under the drill's 5: LAST GAME's 6 are next in DECK's order.
+    assert.equal(opening(shelfOf({ toTarget: 3, toBase: 0 })), "missed");
+    assert.equal(
+      opening({ ...shelfOf({ toTarget: 3, toBase: 0 }), lastGame: null }),
+      "new",
+    );
+    // HARD's new words have 2 gap sentences: the next deck with 5 is taken.
+    assert.equal(
+      opening(
+        {
+          ...shelfOf({ toTarget: 0, toBase: 0 }),
+          lastGame: null,
+          trouble: deck(7),
+        },
+        "new",
+        { difficulty: "hard" },
+      ),
+      "trouble",
+    );
+  });
+
+  it("keeps the opening deck when no deck can, or the shelf isn't known", () => {
+    const none = { ...shelfOf({ toTarget: 0, toBase: 0 }), lastGame: null };
+    const empty = {
+      ...none,
+      newDecks: { easy: deck(30, 0), normal: deck(30, 0), hard: deck(30, 0) },
+    };
+
+    assert.equal(opening(empty, "new"), "new");
+    assert.equal(opening(null), "due");
   });
 });

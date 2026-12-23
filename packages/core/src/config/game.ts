@@ -376,6 +376,16 @@ export const WORDBOOK = {
   troubleWords: 5,
   /** Misses in a row, ending at the latest answer, before a trouble word says MISSED THE LAST N. */
   troubleMissedLast: 2,
+  /** TRIPS YOU UP (#592): days of the round log it reads, ending now. */
+  weakWayDays: 30,
+  /** Answers a way needs, and the other ways together, before it can be the weak way. */
+  weakWayAnswers: 20,
+  /** Points, 0 to 1, a way's share right trails the rest's before it is weak. */
+  weakWayGap: 0.1,
+  /** Items answered both typed and picked before typing can be the weak way. */
+  weakTypingItems: 10,
+  /** Points, 0 to 1, typed trails picked on those items before typing is weak. */
+  weakTypingGap: 0.2,
   /** The answer times at the bottom and top of a speed lanes chart; quicker and slower answers sit at its edges. */
   chartFastMs: 1_000,
   chartSlowMs: 4_000,

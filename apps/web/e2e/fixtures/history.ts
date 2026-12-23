@@ -1,7 +1,11 @@
 import { randomUUID } from "node:crypto";
 
 import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
-import type { PromptKind, Reason } from "@fluency-arcade/core/game/types";
+import type {
+  AnswerBy,
+  PromptKind,
+  Reason,
+} from "@fluency-arcade/core/game/types";
 import gaps from "@fluency-arcade/core/packs/es-en/gaps.json";
 import grammar from "@fluency-arcade/core/packs/es-en/grammar.json";
 import phrases from "@fluency-arcade/core/packs/es-en/phrases.json";
@@ -129,6 +133,8 @@ export type SeedDuel = {
   minigameId?: MinigameId;
   /** Word Strike's direction (toTarget when left out); other minigames keep none. */
   direction?: "toTarget" | "toBase";
+  /** How its answers were given (#1210); none when left out, as for a duel from before. */
+  answerBy?: AnswerBy;
 };
 
 /**
@@ -162,8 +168,12 @@ export const sixWays = (
   { daysAgo, minigameId: "listening", rounds: [right(word)] },
 ];
 
-/** Stores the duels, oldest first, with their rounds and the item stats they add up to. */
-export async function seedHistory(userId: string, duels: SeedDuel[]) {
+/** Stores the duels, oldest first, with their rounds and the item stats they add up to, in PACK unless another pack is given. */
+export async function seedHistory(
+  userId: string,
+  duels: SeedDuel[],
+  packId: string = PACK,
+) {
   const now = Date.now();
   const played: { duelId: string; r: Round; at: Date }[] = [];
   const duelRows = [...duels]
@@ -187,10 +197,11 @@ export async function seedHistory(userId: string, duels: SeedDuel[]) {
       return {
         id,
         userId,
-        packId: PACK,
+        packId,
         minigameId,
         direction:
           minigameId === "word-strike" ? (d.direction ?? "toTarget") : null,
+        answerBy: d.answerBy,
         score: 0,
         stageReached: 1,
         rounds: d.rounds.length,
@@ -205,7 +216,7 @@ export async function seedHistory(userId: string, duels: SeedDuel[]) {
       played.map(({ duelId, r, at }) => ({
         duelId,
         userId,
-        packId: PACK,
+        packId,
         ...r,
         stage: 1,
         at,
@@ -213,8 +224,6 @@ export async function seedHistory(userId: string, duels: SeedDuel[]) {
     ),
     testDb
       .insert(schema.itemStat)
-      .values(
-        totalsByItem(played).map((t) => ({ userId, packId: PACK, ...t })),
-      ),
+      .values(totalsByItem(played).map((t) => ({ userId, packId, ...t }))),
   ]);
 }
