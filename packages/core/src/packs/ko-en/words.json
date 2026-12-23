@@ -2,6 +2,7 @@
   {
     "id": "물.water",
     "kind": "word",
+    "wordType": "noun",
     "target": "물",
     "base": [
       "water"
@@ -15,6 +16,7 @@
   {
     "id": "불.fire",
     "kind": "word",
+    "wordType": "noun",
     "target": "불",
     "base": [
       "fire",
@@ -26,6 +28,7 @@
   {
     "id": "집.house",
     "kind": "word",
+    "wordType": "noun",
     "target": "집",
     "base": [
       "house",
@@ -39,6 +42,7 @@
   {
     "id": "친구.friend",
     "kind": "word",
+    "wordType": "noun",
     "target": "친구",
     "base": [
       "friend"
@@ -51,6 +55,7 @@
   {
     "id": "학교.school",
     "kind": "word",
+    "wordType": "noun",
     "target": "학교",
     "base": [
       "school"
@@ -63,6 +68,7 @@
   {
     "id": "사랑.love",
     "kind": "word",
+    "wordType": "noun",
     "target": "사랑",
     "base": [
       "love"
@@ -73,6 +79,7 @@
   {
     "id": "고양이.cat",
     "kind": "word",
+    "wordType": "noun",
     "target": "고양이",
     "base": [
       "cat"
@@ -85,6 +92,7 @@
   {
     "id": "강아지.puppy",
     "kind": "word",
+    "wordType": "noun",
     "target": "강아지",
     "base": [
       "puppy",
@@ -99,6 +107,7 @@
   {
     "id": "책.book",
     "kind": "word",
+    "wordType": "noun",
     "target": "책",
     "base": [
       "book"
@@ -111,6 +120,7 @@
   {
     "id": "밥.rice",
     "kind": "word",
+    "wordType": "noun",
     "target": "밥",
     "base": [
       "rice (cooked)",
@@ -126,6 +136,7 @@
   {
     "id": "우유.milk",
     "kind": "word",
+    "wordType": "noun",
     "target": "우유",
     "base": [
       "milk"
@@ -139,6 +150,7 @@
   {
     "id": "사과.apple",
     "kind": "word",
+    "wordType": "noun",
     "target": "사과",
     "base": [
       "apple"
@@ -151,6 +163,7 @@
   {
     "id": "사과.apology",
     "kind": "word",
+    "wordType": "noun",
     "target": "사과",
     "base": [
       "apology",
@@ -161,6 +174,7 @@
   {
     "id": "바다.sea",
     "kind": "word",
+    "wordType": "noun",
     "target": "바다",
     "base": [
       "sea",
@@ -174,6 +188,7 @@
   {
     "id": "하늘.sky",
     "kind": "word",
+    "wordType": "noun",
     "target": "하늘",
     "base": [
       "sky"
@@ -186,6 +201,7 @@
   {
     "id": "달.moon",
     "kind": "word",
+    "wordType": "noun",
     "target": "달",
     "base": [
       "moon",
@@ -199,6 +215,7 @@
   {
     "id": "별.star",
     "kind": "word",
+    "wordType": "noun",
     "target": "별",
     "base": [
       "star"
@@ -211,6 +228,7 @@
   {
     "id": "나무.tree",
     "kind": "word",
+    "wordType": "noun",
     "target": "나무",
     "base": [
       "tree",
@@ -224,6 +242,7 @@
   {
     "id": "시간.time",
     "kind": "word",
+    "wordType": "noun",
     "target": "시간",
     "base": [
       "time (on the clock)",
@@ -234,6 +253,7 @@
   {
     "id": "사람.person",
     "kind": "word",
+    "wordType": "noun",
     "target": "사람",
     "base": [
       "person",
@@ -249,6 +269,7 @@
   {
     "id": "문제.problem",
     "kind": "word",
+    "wordType": "noun",
     "target": "문제",
     "base": [
       "problem",
@@ -261,6 +282,7 @@
   {
     "id": "생각.thought",
     "kind": "word",
+    "wordType": "noun",
     "target": "생각",
     "base": [
       "thought",
@@ -272,6 +294,7 @@
   {
     "id": "여자.woman",
     "kind": "word",
+    "wordType": "noun",
     "target": "여자",
     "base": [
       "woman",
@@ -285,6 +308,7 @@
   {
     "id": "아이.child",
     "kind": "word",
+    "wordType": "noun",
     "target": "아이",
     "base": [
       "child",
@@ -298,6 +322,7 @@
   {
     "id": "어머니.mother",
     "kind": "word",
+    "wordType": "noun",
     "target": "어머니",
     "base": [
       "mother",
@@ -312,6 +337,7 @@
   {
     "id": "눈.eye",
     "kind": "word",
+    "wordType": "noun",
     "target": "눈",
     "base": [
       "eye",
@@ -325,6 +351,7 @@
   {
     "id": "눈.snow",
     "kind": "word",
+    "wordType": "noun",
     "target": "눈",
     "base": [
       "snow"
@@ -337,6 +364,7 @@
   {
     "id": "다음.next",
     "kind": "word",
+    "wordType": "noun",
     "target": "다음",
     "base": [
       "next",
@@ -347,6 +375,7 @@
   {
     "id": "곳.place",
     "kind": "word",
+    "wordType": "noun",
     "target": "곳",
     "base": [
       "place",
@@ -357,6 +386,7 @@
   {
     "id": "운동.exercise",
     "kind": "word",
+    "wordType": "noun",
     "target": "운동",
     "base": [
       "exercise",
@@ -372,6 +402,7 @@
   {
     "id": "돈.money",
     "kind": "word",
+    "wordType": "noun",
     "target": "돈",
     "base": [
       "money"
@@ -385,6 +416,7 @@
   {
     "id": "날.day",
     "kind": "word",
+    "wordType": "noun",
     "target": "날",
     "base": [
       "day (a certain day)"
@@ -394,6 +426,7 @@
   {
     "id": "마음.heart",
     "kind": "word",
+    "wordType": "noun",
     "target": "마음",
     "base": [
       "heart (feelings)",
@@ -405,6 +438,7 @@
   {
     "id": "아버지.father",
     "kind": "word",
+    "wordType": "noun",
     "target": "아버지",
     "base": [
       "father",
@@ -418,6 +452,7 @@
   {
     "id": "남자.man",
     "kind": "word",
+    "wordType": "noun",
     "target": "남자",
     "base": [
       "man",
@@ -431,6 +466,7 @@
   {
     "id": "몸.body",
     "kind": "word",
+    "wordType": "noun",
     "target": "몸",
     "base": [
       "body"
@@ -443,6 +479,7 @@
   {
     "id": "얼굴.face",
     "kind": "word",
+    "wordType": "noun",
     "target": "얼굴",
     "base": [
       "face"
@@ -455,6 +492,7 @@
   {
     "id": "길.road",
     "kind": "word",
+    "wordType": "noun",
     "target": "길",
     "base": [
       "road",
@@ -471,6 +509,7 @@
   {
     "id": "생활.life",
     "kind": "word",
+    "wordType": "noun",
     "target": "생활",
     "base": [
       "life (day to day)",
@@ -483,6 +522,7 @@
   {
     "id": "지금.now",
     "kind": "word",
+    "wordType": "noun",
     "target": "지금",
     "base": [
       "now",
@@ -493,6 +533,7 @@
   {
     "id": "손.hand",
     "kind": "word",
+    "wordType": "noun",
     "target": "손",
     "base": [
       "hand",
@@ -506,6 +547,7 @@
   {
     "id": "이야기.story",
     "kind": "word",
+    "wordType": "noun",
     "target": "이야기",
     "base": [
       "story",
@@ -518,6 +560,7 @@
   {
     "id": "선생님.teacher",
     "kind": "word",
+    "wordType": "noun",
     "target": "선생님",
     "base": [
       "teacher"
@@ -530,6 +573,7 @@
   {
     "id": "역사.history",
     "kind": "word",
+    "wordType": "noun",
     "target": "역사",
     "base": [
       "history"
@@ -540,6 +584,7 @@
   {
     "id": "시장.market",
     "kind": "word",
+    "wordType": "noun",
     "target": "시장",
     "base": [
       "market",
@@ -554,6 +599,7 @@
   {
     "id": "힘.strength",
     "kind": "word",
+    "wordType": "noun",
     "target": "힘",
     "base": [
       "strength",
@@ -565,6 +611,7 @@
   {
     "id": "나라.country",
     "kind": "word",
+    "wordType": "noun",
     "target": "나라",
     "base": [
       "country",
@@ -576,6 +623,7 @@
   {
     "id": "학생.student",
     "kind": "word",
+    "wordType": "noun",
     "target": "학생",
     "base": [
       "student (at school)",
@@ -589,6 +637,7 @@
   {
     "id": "엄마.mom",
     "kind": "word",
+    "wordType": "noun",
     "target": "엄마",
     "base": [
       "mom",
@@ -606,6 +655,7 @@
   {
     "id": "이름.name",
     "kind": "word",
+    "wordType": "noun",
     "target": "이름",
     "base": [
       "name"
@@ -616,6 +666,7 @@
   {
     "id": "하나.one",
     "kind": "word",
+    "wordType": "other",
     "target": "하나",
     "base": [
       "one"
@@ -625,6 +676,7 @@
   {
     "id": "남편.husband",
     "kind": "word",
+    "wordType": "noun",
     "target": "남편",
     "base": [
       "husband"
@@ -637,6 +689,7 @@
   {
     "id": "밖.outside",
     "kind": "word",
+    "wordType": "noun",
     "target": "밖",
     "base": [
       "outside",
@@ -649,6 +702,7 @@
   {
     "id": "대학.university",
     "kind": "word",
+    "wordType": "noun",
     "target": "대학",
     "base": [
       "university",
@@ -663,6 +717,7 @@
   {
     "id": "가운데.middle",
     "kind": "word",
+    "wordType": "noun",
     "target": "가운데",
     "base": [
       "middle",
@@ -674,6 +729,7 @@
   {
     "id": "밤.night",
     "kind": "word",
+    "wordType": "noun",
     "target": "밤",
     "base": [
       "night",
@@ -685,6 +741,7 @@
   {
     "id": "밤.chestnut",
     "kind": "word",
+    "wordType": "noun",
     "target": "밤",
     "base": [
       "chestnut",
@@ -698,6 +755,7 @@
   {
     "id": "컴퓨터.computer",
     "kind": "word",
+    "wordType": "noun",
     "target": "컴퓨터",
     "base": [
       "computer",
@@ -711,6 +769,7 @@
   {
     "id": "머리.head",
     "kind": "word",
+    "wordType": "noun",
     "target": "머리",
     "base": [
       "head",
@@ -724,6 +783,7 @@
   {
     "id": "아들.son",
     "kind": "word",
+    "wordType": "noun",
     "target": "아들",
     "base": [
       "son"
@@ -736,6 +796,7 @@
   {
     "id": "오늘.today",
     "kind": "word",
+    "wordType": "noun",
     "target": "오늘",
     "base": [
       "today"
@@ -745,6 +806,7 @@
   {
     "id": "방.room",
     "kind": "word",
+    "wordType": "noun",
     "target": "방",
     "base": [
       "room"
@@ -757,6 +819,7 @@
   {
     "id": "아침.morning",
     "kind": "word",
+    "wordType": "noun",
     "target": "아침",
     "base": [
       "morning (early)",
@@ -767,6 +830,7 @@
   {
     "id": "끝.end",
     "kind": "word",
+    "wordType": "noun",
     "target": "끝",
     "base": [
       "end",
@@ -779,6 +843,7 @@
   {
     "id": "입.mouth",
     "kind": "word",
+    "wordType": "noun",
     "target": "입",
     "base": [
       "mouth"
@@ -791,6 +856,7 @@
   {
     "id": "영화.movie",
     "kind": "word",
+    "wordType": "noun",
     "target": "영화",
     "base": [
       "movie",
@@ -804,6 +870,7 @@
   {
     "id": "그림.picture",
     "kind": "word",
+    "wordType": "noun",
     "target": "그림",
     "base": [
       "picture",
@@ -818,6 +885,7 @@
   {
     "id": "교수.professor",
     "kind": "word",
+    "wordType": "noun",
     "target": "교수",
     "base": [
       "professor",
@@ -831,6 +899,7 @@
   {
     "id": "술.alcohol",
     "kind": "word",
+    "wordType": "noun",
     "target": "술",
     "base": [
       "alcohol",
@@ -847,6 +916,7 @@
   {
     "id": "전화.phone",
     "kind": "word",
+    "wordType": "noun",
     "target": "전화",
     "base": [
       "phone",
@@ -859,6 +929,7 @@
   {
     "id": "아빠.dad",
     "kind": "word",
+    "wordType": "noun",
     "target": "아빠",
     "base": [
       "dad",
@@ -872,6 +943,7 @@
   {
     "id": "커피.coffee",
     "kind": "word",
+    "wordType": "noun",
     "target": "커피",
     "base": [
       "coffee"
@@ -885,6 +957,7 @@
   {
     "id": "가슴.chest",
     "kind": "word",
+    "wordType": "noun",
     "target": "가슴",
     "base": [
       "chest",
@@ -898,6 +971,7 @@
   {
     "id": "회사.company",
     "kind": "word",
+    "wordType": "noun",
     "target": "회사",
     "base": [
       "company",
@@ -912,6 +986,7 @@
   {
     "id": "맛.taste",
     "kind": "word",
+    "wordType": "noun",
     "target": "맛",
     "base": [
       "taste",
@@ -926,6 +1001,7 @@
   {
     "id": "음식.food",
     "kind": "word",
+    "wordType": "noun",
     "target": "음식",
     "base": [
       "food",
@@ -940,6 +1016,7 @@
   {
     "id": "계획.plan",
     "kind": "word",
+    "wordType": "noun",
     "target": "계획",
     "base": [
       "plan",
@@ -951,6 +1028,7 @@
   {
     "id": "아내.wife",
     "kind": "word",
+    "wordType": "noun",
     "target": "아내",
     "base": [
       "wife"
@@ -963,6 +1041,7 @@
   {
     "id": "가족.family",
     "kind": "word",
+    "wordType": "noun",
     "target": "가족",
     "base": [
       "family"
@@ -975,6 +1054,7 @@
   {
     "id": "차.car",
     "kind": "word",
+    "wordType": "noun",
     "target": "차",
     "base": [
       "car",
@@ -988,6 +1068,7 @@
   {
     "id": "차.tea",
     "kind": "word",
+    "wordType": "noun",
     "target": "차",
     "base": [
       "tea"
@@ -1000,6 +1081,7 @@
   {
     "id": "도시.city",
     "kind": "word",
+    "wordType": "noun",
     "target": "도시",
     "base": [
       "city"
@@ -1012,6 +1094,7 @@
   {
     "id": "나이.age",
     "kind": "word",
+    "wordType": "noun",
     "target": "나이",
     "base": [
       "age (how old)"
@@ -1021,6 +1104,7 @@
   {
     "id": "산.mountain",
     "kind": "word",
+    "wordType": "noun",
     "target": "산",
     "base": [
       "mountain"
@@ -1033,6 +1117,7 @@
   {
     "id": "문.door",
     "kind": "word",
+    "wordType": "noun",
     "target": "문",
     "base": [
       "door",
@@ -1046,6 +1131,7 @@
   {
     "id": "꽃.flower",
     "kind": "word",
+    "wordType": "noun",
     "target": "꽃",
     "base": [
       "flower"
@@ -1058,6 +1144,7 @@
   {
     "id": "바람.wind",
     "kind": "word",
+    "wordType": "noun",
     "target": "바람",
     "base": [
       "wind",
@@ -1071,6 +1158,7 @@
   {
     "id": "노래.song",
     "kind": "word",
+    "wordType": "noun",
     "target": "노래",
     "base": [
       "song"
@@ -1083,6 +1171,7 @@
   {
     "id": "공부.study",
     "kind": "word",
+    "wordType": "noun",
     "target": "공부",
     "base": [
       "study",
@@ -1096,6 +1185,7 @@
   {
     "id": "언니.older-sister",
     "kind": "word",
+    "wordType": "noun",
     "target": "언니",
     "base": [
       "older sister (said by a woman)",
@@ -1110,6 +1200,7 @@
   {
     "id": "신문.newspaper",
     "kind": "word",
+    "wordType": "noun",
     "target": "신문",
     "base": [
       "newspaper"
@@ -1120,6 +1211,7 @@
   {
     "id": "기분.mood",
     "kind": "word",
+    "wordType": "noun",
     "target": "기분",
     "base": [
       "mood",
@@ -1131,6 +1223,7 @@
   {
     "id": "옷.clothes",
     "kind": "word",
+    "wordType": "noun",
     "target": "옷",
     "base": [
       "clothes",
@@ -1146,6 +1239,7 @@
   {
     "id": "꿈.dream",
     "kind": "word",
+    "wordType": "noun",
     "target": "꿈",
     "base": [
       "dream"
@@ -1155,6 +1249,7 @@
   {
     "id": "할머니.grandmother",
     "kind": "word",
+    "wordType": "noun",
     "target": "할머니",
     "base": [
       "grandmother",
@@ -1170,6 +1265,7 @@
   {
     "id": "회의.meeting",
     "kind": "word",
+    "wordType": "noun",
     "target": "회의",
     "base": [
       "meeting (work)",
@@ -1183,6 +1279,7 @@
   {
     "id": "물건.thing",
     "kind": "word",
+    "wordType": "noun",
     "target": "물건",
     "base": [
       "thing",
@@ -1197,6 +1294,7 @@
   {
     "id": "발.foot",
     "kind": "word",
+    "wordType": "noun",
     "target": "발",
     "base": [
       "foot",
@@ -1210,6 +1308,7 @@
   {
     "id": "음악.music",
     "kind": "word",
+    "wordType": "noun",
     "target": "음악",
     "base": [
       "music"
@@ -1222,6 +1321,7 @@
   {
     "id": "비.rain",
     "kind": "word",
+    "wordType": "noun",
     "target": "비",
     "base": [
       "rain"
@@ -1234,6 +1334,7 @@
   {
     "id": "고향.hometown",
     "kind": "word",
+    "wordType": "noun",
     "target": "고향",
     "base": [
       "hometown",
@@ -1245,6 +1346,7 @@
   {
     "id": "은행.bank",
     "kind": "word",
+    "wordType": "noun",
     "target": "은행",
     "base": [
       "bank (money)"
@@ -1258,6 +1360,7 @@
   {
     "id": "결혼.marriage",
     "kind": "word",
+    "wordType": "noun",
     "target": "결혼",
     "base": [
       "marriage"
@@ -1270,6 +1373,7 @@
   {
     "id": "동생.younger-sibling",
     "kind": "word",
+    "wordType": "noun",
     "target": "동생",
     "base": [
       "younger sibling",
@@ -1287,6 +1391,7 @@
   {
     "id": "오후.afternoon",
     "kind": "word",
+    "wordType": "noun",
     "target": "오후",
     "base": [
       "afternoon"
@@ -1296,6 +1401,7 @@
   {
     "id": "아기.baby",
     "kind": "word",
+    "wordType": "noun",
     "target": "아기",
     "base": [
       "baby",
@@ -1309,6 +1415,7 @@
   {
     "id": "딸.daughter",
     "kind": "word",
+    "wordType": "noun",
     "target": "딸",
     "base": [
       "daughter"
@@ -1321,6 +1428,7 @@
   {
     "id": "병원.hospital",
     "kind": "word",
+    "wordType": "noun",
     "target": "병원",
     "base": [
       "hospital"
@@ -1335,6 +1443,7 @@
   {
     "id": "경찰.police",
     "kind": "word",
+    "wordType": "noun",
     "target": "경찰",
     "base": [
       "police",
@@ -1351,6 +1460,7 @@
   {
     "id": "저녁.evening",
     "kind": "word",
+    "wordType": "noun",
     "target": "저녁",
     "base": [
       "evening",
@@ -1361,6 +1471,7 @@
   {
     "id": "시험.test",
     "kind": "word",
+    "wordType": "noun",
     "target": "시험",
     "base": [
       "test",
@@ -1375,6 +1486,7 @@
   {
     "id": "잠.sleep",
     "kind": "word",
+    "wordType": "noun",
     "target": "잠",
     "base": [
       "sleep"
@@ -1385,6 +1497,7 @@
   {
     "id": "건강.health",
     "kind": "word",
+    "wordType": "noun",
     "target": "건강",
     "base": [
       "health"
@@ -1397,6 +1510,7 @@
   {
     "id": "건물.building",
     "kind": "word",
+    "wordType": "noun",
     "target": "건물",
     "base": [
       "building"
@@ -1409,6 +1523,7 @@
   {
     "id": "외국.foreign-country",
     "kind": "word",
+    "wordType": "noun",
     "target": "외국",
     "base": [
       "foreign country",
@@ -1424,6 +1539,7 @@
   {
     "id": "어른.adult",
     "kind": "word",
+    "wordType": "noun",
     "target": "어른",
     "base": [
       "adult",
@@ -1439,6 +1555,7 @@
   {
     "id": "팀.team",
     "kind": "word",
+    "wordType": "noun",
     "target": "팀",
     "base": [
       "team"
@@ -1449,6 +1566,7 @@
   {
     "id": "부모.parents",
     "kind": "word",
+    "wordType": "noun",
     "target": "부모",
     "base": [
       "parents"
@@ -1461,6 +1579,7 @@
   {
     "id": "담배.cigarette",
     "kind": "word",
+    "wordType": "noun",
     "target": "담배",
     "base": [
       "cigarette",
@@ -1472,6 +1591,7 @@
   {
     "id": "할아버지.grandfather",
     "kind": "word",
+    "wordType": "noun",
     "target": "할아버지",
     "base": [
       "grandfather",
@@ -1487,6 +1607,7 @@
   {
     "id": "환자.patient",
     "kind": "word",
+    "wordType": "noun",
     "target": "환자",
     "base": [
       "patient"
@@ -1499,6 +1620,7 @@
   {
     "id": "대화.conversation",
     "kind": "word",
+    "wordType": "noun",
     "target": "대화",
     "base": [
       "conversation",
@@ -1511,6 +1633,7 @@
   {
     "id": "올해.this-year",
     "kind": "word",
+    "wordType": "noun",
     "target": "올해",
     "base": [
       "this year"
@@ -1520,6 +1643,7 @@
   {
     "id": "형.older-brother",
     "kind": "word",
+    "wordType": "noun",
     "target": "형",
     "base": [
       "older brother (said by a man)",
@@ -1534,6 +1658,7 @@
   {
     "id": "버스.bus",
     "kind": "word",
+    "wordType": "noun",
     "target": "버스",
     "base": [
       "bus"
@@ -1547,6 +1672,7 @@
   {
     "id": "사진.photo",
     "kind": "word",
+    "wordType": "noun",
     "target": "사진",
     "base": [
       "photo",
@@ -1561,6 +1687,7 @@
   {
     "id": "여름.summer",
     "kind": "word",
+    "wordType": "noun",
     "target": "여름",
     "base": [
       "summer"
@@ -1573,6 +1700,7 @@
   {
     "id": "값.price",
     "kind": "word",
+    "wordType": "noun",
     "target": "값",
     "base": [
       "price",
@@ -1587,6 +1715,7 @@
   {
     "id": "자동차.car",
     "kind": "word",
+    "wordType": "noun",
     "target": "자동차",
     "base": [
       "car",
@@ -1601,6 +1730,7 @@
   {
     "id": "어린이.child",
     "kind": "word",
+    "wordType": "noun",
     "target": "어린이",
     "base": [
       "child",
@@ -1615,6 +1745,7 @@
   {
     "id": "눈물.tears",
     "kind": "word",
+    "wordType": "noun",
     "target": "눈물",
     "base": [
       "tears",
@@ -1628,6 +1759,7 @@
   {
     "id": "주인.owner",
     "kind": "word",
+    "wordType": "noun",
     "target": "주인",
     "base": [
       "owner",
@@ -1640,6 +1772,7 @@
   {
     "id": "귀.ear",
     "kind": "word",
+    "wordType": "noun",
     "target": "귀",
     "base": [
       "ear",
@@ -1653,6 +1786,7 @@
   {
     "id": "배.stomach",
     "kind": "word",
+    "wordType": "noun",
     "target": "배",
     "base": [
       "stomach",
@@ -1666,6 +1800,7 @@
   {
     "id": "배.pear",
     "kind": "word",
+    "wordType": "noun",
     "target": "배",
     "base": [
       "pear"
@@ -1678,6 +1813,7 @@
   {
     "id": "배.boat",
     "kind": "word",
+    "wordType": "noun",
     "target": "배",
     "base": [
       "boat",
@@ -1691,6 +1827,7 @@
   {
     "id": "다리.leg",
     "kind": "word",
+    "wordType": "noun",
     "target": "다리",
     "base": [
       "leg",
@@ -1704,6 +1841,7 @@
   {
     "id": "다리.bridge",
     "kind": "word",
+    "wordType": "noun",
     "target": "다리",
     "base": [
       "bridge"
@@ -1716,6 +1854,7 @@
   {
     "id": "아파트.apartment",
     "kind": "word",
+    "wordType": "noun",
     "target": "아파트",
     "base": [
       "apartment",
@@ -1729,6 +1868,7 @@
   {
     "id": "게임.game",
     "kind": "word",
+    "wordType": "noun",
     "target": "게임",
     "base": [
       "game (video, board)"
@@ -1741,6 +1881,7 @@
   {
     "id": "손님.guest",
     "kind": "word",
+    "wordType": "noun",
     "target": "손님",
     "base": [
       "guest",
@@ -1754,6 +1895,7 @@
   {
     "id": "뉴스.news",
     "kind": "word",
+    "wordType": "noun",
     "target": "뉴스",
     "base": [
       "news (broadcast)"
@@ -1764,6 +1906,7 @@
   {
     "id": "수업.class",
     "kind": "word",
+    "wordType": "noun",
     "target": "수업",
     "base": [
       "class",
@@ -1777,6 +1920,7 @@
   {
     "id": "겨울.winter",
     "kind": "word",
+    "wordType": "noun",
     "target": "겨울",
     "base": [
       "winter"
@@ -1789,6 +1933,7 @@
   {
     "id": "식사.meal",
     "kind": "word",
+    "wordType": "noun",
     "target": "식사",
     "base": [
       "meal"
@@ -1801,6 +1946,7 @@
   {
     "id": "텔레비전.television",
     "kind": "word",
+    "wordType": "noun",
     "target": "텔레비전",
     "base": [
       "television",
@@ -1816,6 +1962,7 @@
   {
     "id": "편지.letter",
     "kind": "word",
+    "wordType": "noun",
     "target": "편지",
     "base": [
       "letter (mail)"
@@ -1825,6 +1972,7 @@
   {
     "id": "팔.arm",
     "kind": "word",
+    "wordType": "noun",
     "target": "팔",
     "base": [
       "arm",
@@ -1838,6 +1986,7 @@
   {
     "id": "설명.explanation",
     "kind": "word",
+    "wordType": "noun",
     "target": "설명",
     "base": [
       "explanation",
@@ -1849,6 +1998,7 @@
   {
     "id": "봄.spring",
     "kind": "word",
+    "wordType": "noun",
     "target": "봄",
     "base": [
       "spring (season)"
@@ -1861,6 +2011,7 @@
   {
     "id": "어깨.shoulder",
     "kind": "word",
+    "wordType": "noun",
     "target": "어깨",
     "base": [
       "shoulder",
@@ -1874,6 +2025,7 @@
   {
     "id": "부부.married-couple",
     "kind": "word",
+    "wordType": "noun",
     "target": "부부",
     "base": [
       "married couple",
@@ -1888,6 +2040,7 @@
   {
     "id": "여행.trip",
     "kind": "word",
+    "wordType": "noun",
     "target": "여행",
     "base": [
       "trip",
@@ -1905,6 +2058,7 @@
   {
     "id": "공.ball",
     "kind": "word",
+    "wordType": "noun",
     "target": "공",
     "base": [
       "ball"
@@ -1917,6 +2071,7 @@
   {
     "id": "오월.may",
     "kind": "word",
+    "wordType": "noun",
     "target": "오월",
     "base": [
       "May"
@@ -1926,6 +2081,7 @@
   {
     "id": "오빠.older-brother",
     "kind": "word",
+    "wordType": "noun",
     "target": "오빠",
     "base": [
       "older brother (said by a woman)",
@@ -1940,6 +2096,7 @@
   {
     "id": "사월.april",
     "kind": "word",
+    "wordType": "noun",
     "target": "사월",
     "base": [
       "April"
@@ -1949,6 +2106,7 @@
   {
     "id": "작년.last-year",
     "kind": "word",
+    "wordType": "noun",
     "target": "작년",
     "base": [
       "last year"
@@ -1958,6 +2116,7 @@
   {
     "id": "쓰레기.trash",
     "kind": "word",
+    "wordType": "noun",
     "target": "쓰레기",
     "base": [
       "trash",
@@ -1972,6 +2131,7 @@
   {
     "id": "고기.meat",
     "kind": "word",
+    "wordType": "noun",
     "target": "고기",
     "base": [
       "meat"
@@ -1984,6 +2144,7 @@
   {
     "id": "준비.preparation",
     "kind": "word",
+    "wordType": "noun",
     "target": "준비",
     "base": [
       "preparation",
@@ -1995,6 +2156,7 @@
   {
     "id": "구월.september",
     "kind": "word",
+    "wordType": "noun",
     "target": "구월",
     "base": [
       "September"
@@ -2004,6 +2166,7 @@
   {
     "id": "유월.june",
     "kind": "word",
+    "wordType": "noun",
     "target": "유월",
     "base": [
       "June"
@@ -2013,6 +2176,7 @@
   {
     "id": "허리.waist",
     "kind": "word",
+    "wordType": "noun",
     "target": "허리",
     "base": [
       "waist",
@@ -2026,6 +2190,7 @@
   {
     "id": "새.bird",
     "kind": "word",
+    "wordType": "noun",
     "target": "새",
     "base": [
       "bird"
@@ -2038,6 +2203,7 @@
   {
     "id": "영어.english",
     "kind": "word",
+    "wordType": "noun",
     "target": "영어",
     "base": [
       "English"
@@ -2048,6 +2214,7 @@
   {
     "id": "사장.boss",
     "kind": "word",
+    "wordType": "noun",
     "target": "사장",
     "base": [
       "boss",
@@ -2063,6 +2230,7 @@
   {
     "id": "삼월.march",
     "kind": "word",
+    "wordType": "noun",
     "target": "삼월",
     "base": [
       "March"
@@ -2072,6 +2240,7 @@
   {
     "id": "키.height",
     "kind": "word",
+    "wordType": "noun",
     "target": "키",
     "base": [
       "height"
@@ -2084,6 +2253,7 @@
   {
     "id": "걱정.worry",
     "kind": "word",
+    "wordType": "noun",
     "target": "걱정",
     "base": [
       "worry",
@@ -2095,6 +2265,7 @@
   {
     "id": "누나.older-sister",
     "kind": "word",
+    "wordType": "noun",
     "target": "누나",
     "base": [
       "older sister (said by a man)",
@@ -2109,6 +2280,7 @@
   {
     "id": "질문.question",
     "kind": "word",
+    "wordType": "noun",
     "target": "질문",
     "base": [
       "question"
@@ -2119,6 +2291,7 @@
   {
     "id": "근처.nearby",
     "kind": "word",
+    "wordType": "noun",
     "target": "근처",
     "base": [
       "nearby",
@@ -2134,6 +2307,7 @@
   {
     "id": "부모님.parents",
     "kind": "word",
+    "wordType": "noun",
     "target": "부모님",
     "base": [
       "parents"
@@ -2146,6 +2320,7 @@
   {
     "id": "비행기.airplane",
     "kind": "word",
+    "wordType": "noun",
     "target": "비행기",
     "base": [
       "airplane",
@@ -2162,6 +2337,7 @@
   {
     "id": "낮.daytime",
     "kind": "word",
+    "wordType": "noun",
     "target": "낮",
     "base": [
       "daytime",
@@ -2172,6 +2348,7 @@
   {
     "id": "오전.morning",
     "kind": "word",
+    "wordType": "noun",
     "target": "오전",
     "base": [
       "morning (a.m.)",
@@ -2184,6 +2361,7 @@
   {
     "id": "가게.shop",
     "kind": "word",
+    "wordType": "noun",
     "target": "가게",
     "base": [
       "shop",
@@ -2198,6 +2376,7 @@
   {
     "id": "약속.promise",
     "kind": "word",
+    "wordType": "noun",
     "target": "약속",
     "base": [
       "promise",
@@ -2208,6 +2387,7 @@
   {
     "id": "인사.greeting",
     "kind": "word",
+    "wordType": "noun",
     "target": "인사",
     "base": [
       "greeting",
@@ -2218,6 +2398,7 @@
   {
     "id": "소금.salt",
     "kind": "word",
+    "wordType": "noun",
     "target": "소금",
     "base": [
       "salt"
@@ -2230,6 +2411,7 @@
   {
     "id": "자전거.bicycle",
     "kind": "word",
+    "wordType": "noun",
     "target": "자전거",
     "base": [
       "bicycle",
@@ -2243,6 +2425,7 @@
   {
     "id": "목.neck",
     "kind": "word",
+    "wordType": "noun",
     "target": "목",
     "base": [
       "neck",
@@ -2256,6 +2439,7 @@
   {
     "id": "교통.traffic",
     "kind": "word",
+    "wordType": "noun",
     "target": "교통",
     "base": [
       "traffic",
@@ -2270,6 +2454,7 @@
   {
     "id": "거리.street",
     "kind": "word",
+    "wordType": "noun",
     "target": "거리",
     "base": [
       "street"
@@ -2282,6 +2467,7 @@
   {
     "id": "거리.distance",
     "kind": "word",
+    "wordType": "noun",
     "target": "거리",
     "base": [
       "distance"
@@ -2291,6 +2477,7 @@
   {
     "id": "한글.hangul",
     "kind": "word",
+    "wordType": "noun",
     "target": "한글",
     "base": [
       "Hangul",
@@ -2303,6 +2490,7 @@
   {
     "id": "가을.autumn",
     "kind": "word",
+    "wordType": "noun",
     "target": "가을",
     "base": [
       "autumn",
@@ -2316,6 +2504,7 @@
   {
     "id": "내일.tomorrow",
     "kind": "word",
+    "wordType": "noun",
     "target": "내일",
     "base": [
       "tomorrow"
@@ -2325,6 +2514,7 @@
   {
     "id": "손가락.finger",
     "kind": "word",
+    "wordType": "noun",
     "target": "손가락",
     "base": [
       "finger",
@@ -2338,6 +2528,7 @@
   {
     "id": "날씨.weather",
     "kind": "word",
+    "wordType": "noun",
     "target": "날씨",
     "base": [
       "weather"
@@ -2350,6 +2541,7 @@
   {
     "id": "동물.animal",
     "kind": "word",
+    "wordType": "noun",
     "target": "동물",
     "base": [
       "animal"
@@ -2362,6 +2554,7 @@
   {
     "id": "의사.doctor",
     "kind": "word",
+    "wordType": "noun",
     "target": "의사",
     "base": [
       "doctor (medical)",
@@ -2376,6 +2569,7 @@
   {
     "id": "병.illness",
     "kind": "word",
+    "wordType": "noun",
     "target": "병",
     "base": [
       "illness",
@@ -2390,6 +2584,7 @@
   {
     "id": "병.bottle",
     "kind": "word",
+    "wordType": "noun",
     "target": "병",
     "base": [
       "bottle"
@@ -2400,6 +2595,7 @@
   {
     "id": "축구.soccer",
     "kind": "word",
+    "wordType": "noun",
     "target": "축구",
     "base": [
       "soccer",
@@ -2413,6 +2609,7 @@
   {
     "id": "장소.place",
     "kind": "word",
+    "wordType": "noun",
     "target": "장소",
     "base": [
       "place",
@@ -2425,6 +2622,7 @@
   {
     "id": "코.nose",
     "kind": "word",
+    "wordType": "noun",
     "target": "코",
     "base": [
       "nose"
@@ -2437,6 +2635,7 @@
   {
     "id": "고등학교.high-school",
     "kind": "word",
+    "wordType": "noun",
     "target": "고등학교",
     "base": [
       "high school"
@@ -2449,6 +2648,7 @@
   {
     "id": "교실.classroom",
     "kind": "word",
+    "wordType": "noun",
     "target": "교실",
     "base": [
       "classroom"
@@ -2461,6 +2661,7 @@
   {
     "id": "색.color",
     "kind": "word",
+    "wordType": "noun",
     "target": "색",
     "base": [
       "color",
@@ -2471,6 +2672,7 @@
   {
     "id": "식당.restaurant",
     "kind": "word",
+    "wordType": "noun",
     "target": "식당",
     "base": [
       "restaurant",
@@ -2488,6 +2690,7 @@
   {
     "id": "칠월.july",
     "kind": "word",
+    "wordType": "noun",
     "target": "칠월",
     "base": [
       "July"
@@ -2497,6 +2700,7 @@
   {
     "id": "십이월.december",
     "kind": "word",
+    "wordType": "noun",
     "target": "십이월",
     "base": [
       "December"
@@ -2506,6 +2710,7 @@
   {
     "id": "컵.cup",
     "kind": "word",
+    "wordType": "noun",
     "target": "컵",
     "base": [
       "cup"
@@ -2518,6 +2723,7 @@
   {
     "id": "종이.paper",
     "kind": "word",
+    "wordType": "noun",
     "target": "종이",
     "base": [
       "paper"
@@ -2528,6 +2734,7 @@
   {
     "id": "재미.fun",
     "kind": "word",
+    "wordType": "noun",
     "target": "재미",
     "base": [
       "fun",
@@ -2538,6 +2745,7 @@
   {
     "id": "떡.rice-cake",
     "kind": "word",
+    "wordType": "noun",
     "target": "떡",
     "base": [
       "rice cake"
@@ -2550,6 +2758,7 @@
   {
     "id": "대답.answer",
     "kind": "word",
+    "wordType": "noun",
     "target": "대답",
     "base": [
       "answer",
@@ -2561,6 +2770,7 @@
   {
     "id": "시작.start",
     "kind": "word",
+    "wordType": "noun",
     "target": "시작",
     "base": [
       "start",
@@ -2571,6 +2781,7 @@
   {
     "id": "일주일.week",
     "kind": "word",
+    "wordType": "noun",
     "target": "일주일",
     "base": [
       "week",
@@ -2581,6 +2792,7 @@
   {
     "id": "춤.dance",
     "kind": "word",
+    "wordType": "noun",
     "target": "춤",
     "base": [
       "dance",
@@ -2594,6 +2806,7 @@
   {
     "id": "스트레스.stress",
     "kind": "word",
+    "wordType": "noun",
     "target": "스트레스",
     "base": [
       "stress"
@@ -2603,6 +2816,7 @@
   {
     "id": "과일.fruit",
     "kind": "word",
+    "wordType": "noun",
     "target": "과일",
     "base": [
       "fruit",
@@ -2616,6 +2830,7 @@
   {
     "id": "시월.october",
     "kind": "word",
+    "wordType": "noun",
     "target": "시월",
     "base": [
       "October"
@@ -2625,6 +2840,7 @@
   {
     "id": "박물관.museum",
     "kind": "word",
+    "wordType": "noun",
     "target": "박물관",
     "base": [
       "museum"
@@ -2637,6 +2853,7 @@
   {
     "id": "팔월.august",
     "kind": "word",
+    "wordType": "noun",
     "target": "팔월",
     "base": [
       "August"
@@ -2646,6 +2863,7 @@
   {
     "id": "가방.bag",
     "kind": "word",
+    "wordType": "noun",
     "target": "가방",
     "base": [
       "bag"
@@ -2658,6 +2876,7 @@
   {
     "id": "그릇.bowl",
     "kind": "word",
+    "wordType": "noun",
     "target": "그릇",
     "base": [
       "bowl",
@@ -2672,6 +2891,7 @@
   {
     "id": "개.dog",
     "kind": "word",
+    "wordType": "noun",
     "target": "개",
     "base": [
       "dog"
@@ -2684,6 +2904,7 @@
   {
     "id": "라디오.radio",
     "kind": "word",
+    "wordType": "noun",
     "target": "라디오",
     "base": [
       "radio"
@@ -2696,6 +2917,7 @@
   {
     "id": "방학.school-vacation",
     "kind": "word",
+    "wordType": "noun",
     "target": "방학",
     "base": [
       "school vacation",
@@ -2711,6 +2933,7 @@
   {
     "id": "남쪽.south",
     "kind": "word",
+    "wordType": "noun",
     "target": "남쪽",
     "base": [
       "south"
@@ -2720,6 +2943,7 @@
   {
     "id": "색깔.color",
     "kind": "word",
+    "wordType": "noun",
     "target": "색깔",
     "base": [
       "color",
@@ -2730,6 +2954,7 @@
   {
     "id": "요리.cooking",
     "kind": "word",
+    "wordType": "noun",
     "target": "요리",
     "base": [
       "cooking",
@@ -2744,6 +2969,7 @@
   {
     "id": "외국인.foreigner",
     "kind": "word",
+    "wordType": "noun",
     "target": "외국인",
     "base": [
       "foreigner"
@@ -2754,6 +2980,7 @@
   {
     "id": "숙제.homework",
     "kind": "word",
+    "wordType": "noun",
     "target": "숙제",
     "base": [
       "homework"
@@ -2766,6 +2993,7 @@
   {
     "id": "지난달.last-month",
     "kind": "word",
+    "wordType": "noun",
     "target": "지난달",
     "base": [
       "last month"
@@ -2775,6 +3003,7 @@
   {
     "id": "책상.desk",
     "kind": "word",
+    "wordType": "noun",
     "target": "책상",
     "base": [
       "desk"
@@ -2787,6 +3016,7 @@
   {
     "id": "침대.bed",
     "kind": "word",
+    "wordType": "noun",
     "target": "침대",
     "base": [
       "bed"
@@ -2799,6 +3029,7 @@
   {
     "id": "시계.clock",
     "kind": "word",
+    "wordType": "noun",
     "target": "시계",
     "base": [
       "clock",
@@ -2810,6 +3041,7 @@
   {
     "id": "잎.leaf",
     "kind": "word",
+    "wordType": "noun",
     "target": "잎",
     "base": [
       "leaf",
@@ -2823,6 +3055,7 @@
   {
     "id": "스포츠.sports",
     "kind": "word",
+    "wordType": "noun",
     "target": "스포츠",
     "base": [
       "sports",
@@ -2836,6 +3069,7 @@
   {
     "id": "교회.church",
     "kind": "word",
+    "wordType": "noun",
     "target": "교회",
     "base": [
       "church"
@@ -2848,6 +3082,7 @@
   {
     "id": "일월.january",
     "kind": "word",
+    "wordType": "noun",
     "target": "일월",
     "base": [
       "January"
@@ -2857,6 +3092,7 @@
   {
     "id": "도서관.library",
     "kind": "word",
+    "wordType": "noun",
     "target": "도서관",
     "base": [
       "library"
@@ -2869,6 +3105,7 @@
   {
     "id": "선물.gift",
     "kind": "word",
+    "wordType": "noun",
     "target": "선물",
     "base": [
       "gift",
@@ -2882,6 +3119,7 @@
   {
     "id": "위험.danger",
     "kind": "word",
+    "wordType": "noun",
     "target": "위험",
     "base": [
       "danger",
@@ -2892,6 +3130,7 @@
   {
     "id": "지하.underground",
     "kind": "word",
+    "wordType": "noun",
     "target": "지하",
     "base": [
       "underground",
@@ -2903,6 +3142,7 @@
   {
     "id": "지하철.subway",
     "kind": "word",
+    "wordType": "noun",
     "target": "지하철",
     "base": [
       "subway",
@@ -2917,6 +3157,7 @@
   {
     "id": "사무실.office",
     "kind": "word",
+    "wordType": "noun",
     "target": "사무실",
     "base": [
       "office"
@@ -2929,6 +3170,7 @@
   {
     "id": "이월.february",
     "kind": "word",
+    "wordType": "noun",
     "target": "이월",
     "base": [
       "February"
@@ -2938,6 +3180,7 @@
   {
     "id": "일요일.sunday",
     "kind": "word",
+    "wordType": "noun",
     "target": "일요일",
     "base": [
       "Sunday"
@@ -2947,6 +3190,7 @@
   {
     "id": "강.river",
     "kind": "word",
+    "wordType": "noun",
     "target": "강",
     "base": [
       "river"
@@ -2959,6 +3203,7 @@
   {
     "id": "왼쪽.left",
     "kind": "word",
+    "wordType": "noun",
     "target": "왼쪽",
     "base": [
       "left",
@@ -2970,6 +3215,7 @@
   {
     "id": "택시.taxi",
     "kind": "word",
+    "wordType": "noun",
     "target": "택시",
     "base": [
       "taxi",
@@ -2984,6 +3230,7 @@
   {
     "id": "잡지.magazine",
     "kind": "word",
+    "wordType": "noun",
     "target": "잡지",
     "base": [
       "magazine"
@@ -2996,6 +3243,7 @@
   {
     "id": "비디오.video",
     "kind": "word",
+    "wordType": "noun",
     "target": "비디오",
     "base": [
       "video"
@@ -3008,6 +3256,7 @@
   {
     "id": "연습.practice",
     "kind": "word",
+    "wordType": "noun",
     "target": "연습",
     "base": [
       "practice",
@@ -3019,6 +3268,7 @@
   {
     "id": "오른쪽.right",
     "kind": "word",
+    "wordType": "noun",
     "target": "오른쪽",
     "base": [
       "right (side)",
@@ -3030,6 +3280,7 @@
   {
     "id": "지도.map",
     "kind": "word",
+    "wordType": "noun",
     "target": "지도",
     "base": [
       "map"
@@ -3043,6 +3294,7 @@
   {
     "id": "화장실.bathroom",
     "kind": "word",
+    "wordType": "noun",
     "target": "화장실",
     "base": [
       "bathroom",
@@ -3062,6 +3314,7 @@
   {
     "id": "주말.weekend",
     "kind": "word",
+    "wordType": "noun",
     "target": "주말",
     "base": [
       "weekend"
@@ -3074,6 +3327,7 @@
   {
     "id": "내년.next-year",
     "kind": "word",
+    "wordType": "noun",
     "target": "내년",
     "base": [
       "next year"
@@ -3083,6 +3337,7 @@
   {
     "id": "대학생.college-student",
     "kind": "word",
+    "wordType": "noun",
     "target": "대학생",
     "base": [
       "college student",
@@ -3096,6 +3351,7 @@
   {
     "id": "생일.birthday",
     "kind": "word",
+    "wordType": "noun",
     "target": "생일",
     "base": [
       "birthday"
@@ -3106,6 +3362,7 @@
   {
     "id": "백화점.department-store",
     "kind": "word",
+    "wordType": "noun",
     "target": "백화점",
     "base": [
       "department store"
@@ -3118,6 +3375,7 @@
   {
     "id": "중학교.middle-school",
     "kind": "word",
+    "wordType": "noun",
     "target": "중학교",
     "base": [
       "middle school",
@@ -3132,6 +3390,7 @@
   {
     "id": "흰색.white",
     "kind": "word",
+    "wordType": "noun",
     "target": "흰색",
     "base": [
       "white"
@@ -3141,6 +3400,7 @@
   {
     "id": "가수.singer",
     "kind": "word",
+    "wordType": "noun",
     "target": "가수",
     "base": [
       "singer"
@@ -3153,6 +3413,7 @@
   {
     "id": "약.medicine",
     "kind": "word",
+    "wordType": "noun",
     "target": "약",
     "base": [
       "medicine (a drug)",
@@ -3167,6 +3428,7 @@
   {
     "id": "창문.window",
     "kind": "word",
+    "wordType": "noun",
     "target": "창문",
     "base": [
       "window"
@@ -3179,6 +3441,7 @@
   {
     "id": "십일월.november",
     "kind": "word",
+    "wordType": "noun",
     "target": "십일월",
     "base": [
       "November"
@@ -3188,6 +3451,7 @@
   {
     "id": "거울.mirror",
     "kind": "word",
+    "wordType": "noun",
     "target": "거울",
     "base": [
       "mirror"
@@ -3200,6 +3464,7 @@
   {
     "id": "빵.bread",
     "kind": "word",
+    "wordType": "noun",
     "target": "빵",
     "base": [
       "bread"
@@ -3212,6 +3477,7 @@
   {
     "id": "부엌.kitchen",
     "kind": "word",
+    "wordType": "noun",
     "target": "부엌",
     "base": [
       "kitchen"
@@ -3224,6 +3490,7 @@
   {
     "id": "북쪽.north",
     "kind": "word",
+    "wordType": "noun",
     "target": "북쪽",
     "base": [
       "north"
@@ -3233,6 +3500,7 @@
   {
     "id": "쇠고기.beef",
     "kind": "word",
+    "wordType": "noun",
     "target": "쇠고기",
     "targetAlt": [
       "소고기"
@@ -3248,6 +3516,7 @@
   {
     "id": "카드.card",
     "kind": "word",
+    "wordType": "noun",
     "target": "카드",
     "base": [
       "card"
@@ -3259,6 +3528,7 @@
   {
     "id": "단어.word",
     "kind": "word",
+    "wordType": "noun",
     "target": "단어",
     "base": [
       "word"
@@ -3269,6 +3539,7 @@
   {
     "id": "신발.shoes",
     "kind": "word",
+    "wordType": "noun",
     "target": "신발",
     "base": [
       "shoes",
@@ -3283,6 +3554,7 @@
   {
     "id": "김치.kimchi",
     "kind": "word",
+    "wordType": "noun",
     "target": "김치",
     "base": [
       "kimchi"
@@ -3295,6 +3567,7 @@
   {
     "id": "설탕.sugar",
     "kind": "word",
+    "wordType": "noun",
     "target": "설탕",
     "base": [
       "sugar"
@@ -3307,6 +3580,7 @@
   {
     "id": "어제.yesterday",
     "kind": "word",
+    "wordType": "noun",
     "target": "어제",
     "base": [
       "yesterday"
@@ -3316,6 +3590,7 @@
   {
     "id": "점심.lunch",
     "kind": "word",
+    "wordType": "noun",
     "target": "점심",
     "base": [
       "lunch"
@@ -3328,6 +3603,7 @@
   {
     "id": "칼.knife",
     "kind": "word",
+    "wordType": "noun",
     "target": "칼",
     "base": [
       "knife",
@@ -3341,6 +3617,7 @@
   {
     "id": "의자.chair",
     "kind": "word",
+    "wordType": "noun",
     "target": "의자",
     "base": [
       "chair",
@@ -3354,6 +3631,7 @@
   {
     "id": "카메라.camera",
     "kind": "word",
+    "wordType": "noun",
     "target": "카메라",
     "base": [
       "camera"
@@ -3366,6 +3644,7 @@
   {
     "id": "토요일.saturday",
     "kind": "word",
+    "wordType": "noun",
     "target": "토요일",
     "base": [
       "Saturday"
@@ -3375,6 +3654,7 @@
   {
     "id": "경찰관.police-officer",
     "kind": "word",
+    "wordType": "noun",
     "target": "경찰관",
     "base": [
       "police officer",
@@ -3389,6 +3669,7 @@
   {
     "id": "극장.theater",
     "kind": "word",
+    "wordType": "noun",
     "target": "극장",
     "base": [
       "theater",
@@ -3405,6 +3686,7 @@
   {
     "id": "공항.airport",
     "kind": "word",
+    "wordType": "noun",
     "target": "공항",
     "base": [
       "airport"
@@ -3418,6 +3700,7 @@
   {
     "id": "군인.soldier",
     "kind": "word",
+    "wordType": "noun",
     "target": "군인",
     "base": [
       "soldier"
@@ -3430,6 +3713,7 @@
   {
     "id": "치마.skirt",
     "kind": "word",
+    "wordType": "noun",
     "target": "치마",
     "base": [
       "skirt"
@@ -3442,6 +3726,7 @@
   {
     "id": "호텔.hotel",
     "kind": "word",
+    "wordType": "noun",
     "target": "호텔",
     "base": [
       "hotel"
@@ -3455,6 +3740,7 @@
   {
     "id": "청소.cleaning",
     "kind": "word",
+    "wordType": "noun",
     "target": "청소",
     "base": [
       "cleaning",
@@ -3470,6 +3756,7 @@
   {
     "id": "구름.cloud",
     "kind": "word",
+    "wordType": "noun",
     "target": "구름",
     "base": [
       "cloud",
@@ -3483,6 +3770,7 @@
   {
     "id": "계절.season",
     "kind": "word",
+    "wordType": "noun",
     "target": "계절",
     "base": [
       "season"
@@ -3495,6 +3783,7 @@
   {
     "id": "운동장.playground",
     "kind": "word",
+    "wordType": "noun",
     "target": "운동장",
     "base": [
       "playground",
@@ -3509,6 +3798,7 @@
   {
     "id": "동쪽.east",
     "kind": "word",
+    "wordType": "noun",
     "target": "동쪽",
     "base": [
       "east"
@@ -3518,6 +3808,7 @@
   {
     "id": "한복.hanbok",
     "kind": "word",
+    "wordType": "noun",
     "target": "한복",
     "base": [
       "hanbok"
@@ -3530,6 +3821,7 @@
   {
     "id": "라면.ramen",
     "kind": "word",
+    "wordType": "noun",
     "target": "라면",
     "base": [
       "ramen",
@@ -3545,6 +3837,7 @@
   {
     "id": "바지.pants",
     "kind": "word",
+    "wordType": "noun",
     "target": "바지",
     "base": [
       "pants",
@@ -3558,6 +3851,7 @@
   {
     "id": "테이블.table",
     "kind": "word",
+    "wordType": "noun",
     "target": "테이블",
     "base": [
       "table"
@@ -3570,6 +3864,7 @@
   {
     "id": "한국어.korean",
     "kind": "word",
+    "wordType": "noun",
     "target": "한국어",
     "base": [
       "Korean",
@@ -3581,6 +3876,7 @@
   {
     "id": "안경.glasses",
     "kind": "word",
+    "wordType": "noun",
     "target": "안경",
     "base": [
       "glasses",
@@ -3593,6 +3889,7 @@
   {
     "id": "취미.hobby",
     "kind": "word",
+    "wordType": "noun",
     "target": "취미",
     "base": [
       "hobby",
@@ -3606,6 +3903,7 @@
   {
     "id": "야구.baseball",
     "kind": "word",
+    "wordType": "noun",
     "target": "야구",
     "base": [
       "baseball"
@@ -3618,6 +3916,7 @@
   {
     "id": "이.tooth",
     "kind": "word",
+    "wordType": "noun",
     "target": "이",
     "base": [
       "tooth",
@@ -3631,6 +3930,7 @@
   {
     "id": "생선.fish",
     "kind": "word",
+    "wordType": "noun",
     "target": "생선",
     "base": [
       "fish"
@@ -3643,6 +3943,7 @@
   {
     "id": "졸업.graduation",
     "kind": "word",
+    "wordType": "noun",
     "target": "졸업",
     "base": [
       "graduation"
@@ -3655,6 +3956,7 @@
   {
     "id": "닭.chicken",
     "kind": "word",
+    "wordType": "noun",
     "target": "닭",
     "base": [
       "chicken (bird)",
@@ -3668,6 +3970,7 @@
   {
     "id": "맥주.beer",
     "kind": "word",
+    "wordType": "noun",
     "target": "맥주",
     "base": [
       "beer"
@@ -3681,6 +3984,7 @@
   {
     "id": "교과서.textbook",
     "kind": "word",
+    "wordType": "noun",
     "target": "교과서",
     "base": [
       "textbook"
@@ -3693,6 +3997,7 @@
   {
     "id": "돼지.pig",
     "kind": "word",
+    "wordType": "noun",
     "target": "돼지",
     "base": [
       "pig",
@@ -3706,6 +4011,7 @@
   {
     "id": "수영.swimming",
     "kind": "word",
+    "wordType": "noun",
     "target": "수영",
     "base": [
       "swimming",
@@ -3719,6 +4025,7 @@
   {
     "id": "기차.train",
     "kind": "word",
+    "wordType": "noun",
     "target": "기차",
     "base": [
       "train"
@@ -3731,6 +4038,7 @@
   {
     "id": "식탁.dining-table",
     "kind": "word",
+    "wordType": "noun",
     "target": "식탁",
     "base": [
       "dining table (with chairs)",
@@ -3744,6 +4052,7 @@
   {
     "id": "공원.park",
     "kind": "word",
+    "wordType": "noun",
     "target": "공원",
     "base": [
       "park"
@@ -3756,6 +4065,7 @@
   {
     "id": "날짜.date",
     "kind": "word",
+    "wordType": "noun",
     "target": "날짜",
     "base": [
       "date (calendar)"
@@ -3765,6 +4075,7 @@
   {
     "id": "샌드위치.sandwich",
     "kind": "word",
+    "wordType": "noun",
     "target": "샌드위치",
     "base": [
       "sandwich"
@@ -3777,6 +4088,7 @@
   {
     "id": "검은색.black",
     "kind": "word",
+    "wordType": "noun",
     "target": "검은색",
     "base": [
       "black"
@@ -3786,6 +4098,7 @@
   {
     "id": "서쪽.west",
     "kind": "word",
+    "wordType": "noun",
     "target": "서쪽",
     "base": [
       "west"
@@ -3795,6 +4108,7 @@
   {
     "id": "경찰서.police-station",
     "kind": "word",
+    "wordType": "noun",
     "target": "경찰서",
     "base": [
       "police station"
@@ -3807,6 +4121,7 @@
   {
     "id": "구두.dress-shoes",
     "kind": "word",
+    "wordType": "noun",
     "target": "구두",
     "base": [
       "dress shoes",
@@ -3822,6 +4137,7 @@
   {
     "id": "여학생.female-student",
     "kind": "word",
+    "wordType": "noun",
     "target": "여학생",
     "base": [
       "female student",
@@ -3836,6 +4152,7 @@
   {
     "id": "냉장고.refrigerator",
     "kind": "word",
+    "wordType": "noun",
     "target": "냉장고",
     "base": [
       "refrigerator",
@@ -3849,6 +4166,7 @@
   {
     "id": "감기.cold",
     "kind": "word",
+    "wordType": "noun",
     "target": "감기",
     "base": [
       "cold (illness)",
@@ -3862,6 +4180,7 @@
   {
     "id": "결혼식.wedding",
     "kind": "word",
+    "wordType": "noun",
     "target": "결혼식",
     "base": [
       "wedding"
@@ -3874,6 +4193,7 @@
   {
     "id": "연필.pencil",
     "kind": "word",
+    "wordType": "noun",
     "target": "연필",
     "base": [
       "pencil"
@@ -3886,6 +4206,7 @@
   {
     "id": "운전.driving",
     "kind": "word",
+    "wordType": "noun",
     "target": "운전",
     "base": [
       "driving",
@@ -3899,6 +4220,7 @@
   {
     "id": "불고기.bulgogi",
     "kind": "word",
+    "wordType": "noun",
     "target": "불고기",
     "base": [
       "bulgogi"
@@ -3911,6 +4233,7 @@
   {
     "id": "목욕.bath",
     "kind": "word",
+    "wordType": "noun",
     "target": "목욕",
     "base": [
       "bath",
@@ -3924,6 +4247,7 @@
   {
     "id": "전화번호.phone-number",
     "kind": "word",
+    "wordType": "noun",
     "target": "전화번호",
     "base": [
       "phone number",
@@ -3934,6 +4258,7 @@
   {
     "id": "지갑.wallet",
     "kind": "word",
+    "wordType": "noun",
     "target": "지갑",
     "base": [
       "wallet",
@@ -3948,6 +4273,7 @@
   {
     "id": "모자.hat",
     "kind": "word",
+    "wordType": "noun",
     "target": "모자",
     "base": [
       "hat",
@@ -3961,6 +4287,7 @@
   {
     "id": "소파.sofa",
     "kind": "word",
+    "wordType": "noun",
     "target": "소파",
     "base": [
       "sofa",
@@ -3974,6 +4301,7 @@
   {
     "id": "역.station",
     "kind": "word",
+    "wordType": "noun",
     "target": "역",
     "base": [
       "station",
@@ -3989,6 +4317,7 @@
   {
     "id": "여권.passport",
     "kind": "word",
+    "wordType": "noun",
     "target": "여권",
     "base": [
       "passport"
@@ -4002,6 +4331,7 @@
   {
     "id": "열쇠.key",
     "kind": "word",
+    "wordType": "noun",
     "target": "열쇠",
     "base": [
       "key (lock)"
@@ -4014,6 +4344,7 @@
   {
     "id": "오렌지.orange",
     "kind": "word",
+    "wordType": "noun",
     "target": "오렌지",
     "base": [
       "orange (fruit)"
@@ -4026,6 +4357,7 @@
   {
     "id": "번호.number",
     "kind": "word",
+    "wordType": "noun",
     "target": "번호",
     "base": [
       "number (phone, room)"
@@ -4035,6 +4367,7 @@
   {
     "id": "수박.watermelon",
     "kind": "word",
+    "wordType": "noun",
     "target": "수박",
     "base": [
       "watermelon"
@@ -4047,6 +4380,7 @@
   {
     "id": "과자.snack",
     "kind": "word",
+    "wordType": "noun",
     "target": "과자",
     "base": [
       "snack",
@@ -4068,6 +4402,7 @@
   {
     "id": "대학교.university",
     "kind": "word",
+    "wordType": "noun",
     "target": "대학교",
     "base": [
       "university",
@@ -4079,6 +4414,7 @@
   {
     "id": "돼지고기.pork",
     "kind": "word",
+    "wordType": "noun",
     "target": "돼지고기",
     "base": [
       "pork"
@@ -4091,6 +4427,7 @@
   {
     "id": "수건.towel",
     "kind": "word",
+    "wordType": "noun",
     "target": "수건",
     "base": [
       "towel"
@@ -4104,6 +4441,7 @@
   {
     "id": "양복.suit",
     "kind": "word",
+    "wordType": "noun",
     "target": "양복",
     "base": [
       "suit",
@@ -4117,6 +4455,7 @@
   {
     "id": "젓가락.chopsticks",
     "kind": "word",
+    "wordType": "noun",
     "target": "젓가락",
     "base": [
       "chopsticks",
@@ -4131,6 +4470,7 @@
   {
     "id": "피아노.piano",
     "kind": "word",
+    "wordType": "noun",
     "target": "피아노",
     "base": [
       "piano"
@@ -4143,6 +4483,7 @@
   {
     "id": "기숙사.dormitory",
     "kind": "word",
+    "wordType": "noun",
     "target": "기숙사",
     "base": [
       "dormitory",
@@ -4158,6 +4499,7 @@
   {
     "id": "산책.walk",
     "kind": "word",
+    "wordType": "noun",
     "target": "산책",
     "base": [
       "walk",
@@ -4172,6 +4514,7 @@
   {
     "id": "월요일.monday",
     "kind": "word",
+    "wordType": "noun",
     "target": "월요일",
     "base": [
       "Monday"
@@ -4181,6 +4524,7 @@
   {
     "id": "주소.address",
     "kind": "word",
+    "wordType": "noun",
     "target": "주소",
     "base": [
       "address"
@@ -4191,6 +4535,7 @@
   {
     "id": "파티.party",
     "kind": "word",
+    "wordType": "noun",
     "target": "파티",
     "base": [
       "party (celebration)"
@@ -4203,6 +4548,7 @@
   {
     "id": "등산.hiking",
     "kind": "word",
+    "wordType": "noun",
     "target": "등산",
     "base": [
       "hiking",
@@ -4219,6 +4565,7 @@
   {
     "id": "메뉴.menu",
     "kind": "word",
+    "wordType": "noun",
     "target": "메뉴",
     "base": [
       "menu"
@@ -4232,6 +4579,7 @@
   {
     "id": "외국어.foreign-language",
     "kind": "word",
+    "wordType": "noun",
     "target": "외국어",
     "base": [
       "foreign language"
@@ -4242,6 +4590,7 @@
   {
     "id": "자장면.jajangmyeon",
     "kind": "word",
+    "wordType": "noun",
     "target": "자장면",
     "targetAlt": [
       "짜장면"
@@ -4258,6 +4607,7 @@
   {
     "id": "중학생.middle-school-student",
     "kind": "word",
+    "wordType": "noun",
     "target": "중학생",
     "base": [
       "middle school student"
@@ -4270,6 +4620,7 @@
   {
     "id": "휴일.holiday",
     "kind": "word",
+    "wordType": "noun",
     "target": "휴일",
     "base": [
       "holiday",
@@ -4283,6 +4634,7 @@
   {
     "id": "달력.calendar",
     "kind": "word",
+    "wordType": "noun",
     "target": "달력",
     "base": [
       "calendar"
@@ -4293,6 +4645,7 @@
   {
     "id": "소풍.picnic",
     "kind": "word",
+    "wordType": "noun",
     "target": "소풍",
     "base": [
       "picnic",
@@ -4307,6 +4660,7 @@
   {
     "id": "테니스.tennis",
     "kind": "word",
+    "wordType": "noun",
     "target": "테니스",
     "base": [
       "tennis"
@@ -4319,6 +4673,7 @@
   {
     "id": "공책.notebook",
     "kind": "word",
+    "wordType": "noun",
     "target": "공책",
     "base": [
       "notebook",
@@ -4332,6 +4687,7 @@
   {
     "id": "서점.bookstore",
     "kind": "word",
+    "wordType": "noun",
     "target": "서점",
     "base": [
       "bookstore",
@@ -4345,6 +4701,7 @@
   {
     "id": "양말.socks",
     "kind": "word",
+    "wordType": "noun",
     "target": "양말",
     "base": [
       "socks",
@@ -4358,6 +4715,7 @@
   {
     "id": "경치.scenery",
     "kind": "word",
+    "wordType": "noun",
     "target": "경치",
     "base": [
       "scenery",
@@ -4372,6 +4730,7 @@
   {
     "id": "발음.pronunciation",
     "kind": "word",
+    "wordType": "noun",
     "target": "발음",
     "base": [
       "pronunciation"
@@ -4382,6 +4741,7 @@
   {
     "id": "주스.juice",
     "kind": "word",
+    "wordType": "noun",
     "target": "주스",
     "base": [
       "juice"
@@ -4394,6 +4754,7 @@
   {
     "id": "콜라.cola",
     "kind": "word",
+    "wordType": "noun",
     "target": "콜라",
     "base": [
       "cola",
@@ -4407,6 +4768,7 @@
   {
     "id": "남학생.male-student",
     "kind": "word",
+    "wordType": "noun",
     "target": "남학생",
     "base": [
       "male student",
@@ -4421,6 +4783,7 @@
   {
     "id": "우체국.post-office",
     "kind": "word",
+    "wordType": "noun",
     "target": "우체국",
     "base": [
       "post office"
@@ -4433,6 +4796,7 @@
   {
     "id": "대사관.embassy",
     "kind": "word",
+    "wordType": "noun",
     "target": "대사관",
     "base": [
       "embassy"
@@ -4445,6 +4809,7 @@
   {
     "id": "정류장.bus-stop",
     "kind": "word",
+    "wordType": "noun",
     "target": "정류장",
     "base": [
       "bus stop",
@@ -4458,6 +4823,7 @@
   {
     "id": "여동생.younger-sister",
     "kind": "word",
+    "wordType": "noun",
     "target": "여동생",
     "base": [
       "younger sister",
@@ -4471,6 +4837,7 @@
   {
     "id": "점심시간.lunchtime",
     "kind": "word",
+    "wordType": "noun",
     "target": "점심시간",
     "base": [
       "lunchtime",
@@ -4483,6 +4850,7 @@
   {
     "id": "휴지.tissue",
     "kind": "word",
+    "wordType": "noun",
     "target": "휴지",
     "base": [
       "tissue",
@@ -4499,6 +4867,7 @@
   {
     "id": "태권도.taekwondo",
     "kind": "word",
+    "wordType": "noun",
     "target": "태권도",
     "base": [
       "taekwondo"
@@ -4511,6 +4880,7 @@
   {
     "id": "햄버거.hamburger",
     "kind": "word",
+    "wordType": "noun",
     "target": "햄버거",
     "base": [
       "hamburger",
@@ -4524,6 +4894,7 @@
   {
     "id": "슈퍼마켓.supermarket",
     "kind": "word",
+    "wordType": "noun",
     "target": "슈퍼마켓",
     "base": [
       "supermarket"
@@ -4536,6 +4907,7 @@
   {
     "id": "비누.soap",
     "kind": "word",
+    "wordType": "noun",
     "target": "비누",
     "base": [
       "soap"
@@ -4548,6 +4920,7 @@
   {
     "id": "찌개.stew",
     "kind": "word",
+    "wordType": "noun",
     "target": "찌개",
     "base": [
       "stew",
@@ -4562,6 +4935,7 @@
   {
     "id": "넥타이.tie",
     "kind": "word",
+    "wordType": "noun",
     "target": "넥타이",
     "base": [
       "tie (necktie)",
@@ -4575,6 +4949,7 @@
   {
     "id": "한국말.korean",
     "kind": "word",
+    "wordType": "noun",
     "target": "한국말",
     "base": [
       "Korean",
@@ -4586,6 +4961,7 @@
   {
     "id": "계란.egg",
     "kind": "word",
+    "wordType": "noun",
     "target": "계란",
     "base": [
       "egg",
@@ -4599,6 +4975,7 @@
   {
     "id": "에어컨.air-conditioner",
     "kind": "word",
+    "wordType": "noun",
     "target": "에어컨",
     "base": [
       "air conditioner",
@@ -4614,6 +4991,7 @@
   {
     "id": "사전.dictionary",
     "kind": "word",
+    "wordType": "noun",
     "target": "사전",
     "base": [
       "dictionary"
@@ -4626,6 +5004,7 @@
   {
     "id": "약국.pharmacy",
     "kind": "word",
+    "wordType": "noun",
     "target": "약국",
     "base": [
       "pharmacy",
@@ -4643,6 +5022,7 @@
   {
     "id": "지난주.last-week",
     "kind": "word",
+    "wordType": "noun",
     "target": "지난주",
     "base": [
       "last week"
@@ -4652,6 +5032,7 @@
   {
     "id": "간호사.nurse",
     "kind": "word",
+    "wordType": "noun",
     "target": "간호사",
     "base": [
       "nurse"
@@ -4664,6 +5045,7 @@
   {
     "id": "고등학생.high-school-student",
     "kind": "word",
+    "wordType": "noun",
     "target": "고등학생",
     "base": [
       "high school student"
@@ -4676,6 +5058,7 @@
   {
     "id": "닭고기.chicken",
     "kind": "word",
+    "wordType": "noun",
     "target": "닭고기",
     "base": [
       "chicken (meat)"
@@ -4688,6 +5071,7 @@
   {
     "id": "숟가락.spoon",
     "kind": "word",
+    "wordType": "noun",
     "target": "숟가락",
     "base": [
       "spoon"
@@ -4701,6 +5085,7 @@
   {
     "id": "치약.toothpaste",
     "kind": "word",
+    "wordType": "noun",
     "target": "치약",
     "base": [
       "toothpaste"
@@ -4713,6 +5098,7 @@
   {
     "id": "금요일.friday",
     "kind": "word",
+    "wordType": "noun",
     "target": "금요일",
     "base": [
       "Friday"
@@ -4722,6 +5108,7 @@
   {
     "id": "김밥.gimbap",
     "kind": "word",
+    "wordType": "noun",
     "target": "김밥",
     "base": [
       "gimbap",
@@ -4735,6 +5122,7 @@
   {
     "id": "바나나.banana",
     "kind": "word",
+    "wordType": "noun",
     "target": "바나나",
     "base": [
       "banana"
@@ -4747,6 +5135,7 @@
   {
     "id": "수요일.wednesday",
     "kind": "word",
+    "wordType": "noun",
     "target": "수요일",
     "base": [
       "Wednesday"
@@ -4756,6 +5145,7 @@
   {
     "id": "노트.notebook",
     "kind": "word",
+    "wordType": "noun",
     "target": "노트",
     "base": [
       "notebook"
@@ -4768,6 +5158,7 @@
   {
     "id": "딸기.strawberry",
     "kind": "word",
+    "wordType": "noun",
     "target": "딸기",
     "base": [
       "strawberry",
@@ -4781,6 +5172,7 @@
   {
     "id": "초콜릿.chocolate",
     "kind": "word",
+    "wordType": "noun",
     "target": "초콜릿",
     "base": [
       "chocolate"
@@ -4793,6 +5185,7 @@
   {
     "id": "피자.pizza",
     "kind": "word",
+    "wordType": "noun",
     "target": "피자",
     "base": [
       "pizza"
@@ -4805,6 +5198,7 @@
   {
     "id": "노란색.yellow",
     "kind": "word",
+    "wordType": "noun",
     "target": "노란색",
     "base": [
       "yellow"
@@ -4814,6 +5208,7 @@
   {
     "id": "달러.dollar",
     "kind": "word",
+    "wordType": "noun",
     "target": "달러",
     "base": [
       "dollar"
@@ -4826,6 +5221,7 @@
   {
     "id": "칫솔.toothbrush",
     "kind": "word",
+    "wordType": "noun",
     "target": "칫솔",
     "base": [
       "toothbrush"
@@ -4838,6 +5234,7 @@
   {
     "id": "포도.grape",
     "kind": "word",
+    "wordType": "noun",
     "target": "포도",
     "base": [
       "grape",
@@ -4851,6 +5248,7 @@
   {
     "id": "공중전화.payphone",
     "kind": "word",
+    "wordType": "noun",
     "target": "공중전화",
     "base": [
       "payphone",
@@ -4867,6 +5265,7 @@
   {
     "id": "샤워.shower",
     "kind": "word",
+    "wordType": "noun",
     "target": "샤워",
     "base": [
       "shower"
@@ -4879,6 +5278,7 @@
   {
     "id": "세탁기.washing-machine",
     "kind": "word",
+    "wordType": "noun",
     "target": "세탁기",
     "base": [
       "washing machine",
@@ -4892,6 +5292,7 @@
   {
     "id": "남동생.younger-brother",
     "kind": "word",
+    "wordType": "noun",
     "target": "남동생",
     "base": [
       "younger brother",
@@ -4905,6 +5306,7 @@
   {
     "id": "도착.arrival",
     "kind": "word",
+    "wordType": "noun",
     "target": "도착",
     "base": [
       "arrival",
@@ -4918,6 +5320,7 @@
   {
     "id": "쇼핑.shopping",
     "kind": "word",
+    "wordType": "noun",
     "target": "쇼핑",
     "base": [
       "shopping"
@@ -4930,6 +5333,7 @@
   {
     "id": "스키.skiing",
     "kind": "word",
+    "wordType": "noun",
     "target": "스키",
     "base": [
       "skiing",
@@ -4943,6 +5347,7 @@
   {
     "id": "운동화.sneakers",
     "kind": "word",
+    "wordType": "noun",
     "target": "운동화",
     "base": [
       "sneakers",
@@ -4959,6 +5364,7 @@
   {
     "id": "초등학교.elementary-school",
     "kind": "word",
+    "wordType": "noun",
     "target": "초등학교",
     "base": [
       "elementary school",
@@ -4973,6 +5379,7 @@
   {
     "id": "공휴일.public-holiday",
     "kind": "word",
+    "wordType": "noun",
     "target": "공휴일",
     "base": [
       "public holiday",
@@ -4986,6 +5393,7 @@
   {
     "id": "볼펜.ballpoint-pen",
     "kind": "word",
+    "wordType": "noun",
     "target": "볼펜",
     "base": [
       "ballpoint pen",
@@ -5001,6 +5409,7 @@
   {
     "id": "빨간색.red",
     "kind": "word",
+    "wordType": "noun",
     "target": "빨간색",
     "base": [
       "red"
@@ -5010,6 +5419,7 @@
   {
     "id": "청바지.jeans",
     "kind": "word",
+    "wordType": "noun",
     "target": "청바지",
     "base": [
       "jeans"
@@ -5022,6 +5432,7 @@
   {
     "id": "핸드폰.cell-phone",
     "kind": "word",
+    "wordType": "noun",
     "target": "핸드폰",
     "base": [
       "cell phone",
@@ -5037,6 +5448,7 @@
   {
     "id": "휴지통.trash-can",
     "kind": "word",
+    "wordType": "noun",
     "target": "휴지통",
     "base": [
       "trash can",
@@ -5055,6 +5467,7 @@
   {
     "id": "칠판.blackboard",
     "kind": "word",
+    "wordType": "noun",
     "target": "칠판",
     "base": [
       "blackboard",
@@ -5069,6 +5482,7 @@
   {
     "id": "크리스마스.christmas",
     "kind": "word",
+    "wordType": "noun",
     "target": "크리스마스",
     "base": [
       "Christmas"
@@ -5079,6 +5493,7 @@
   {
     "id": "목요일.thursday",
     "kind": "word",
+    "wordType": "noun",
     "target": "목요일",
     "base": [
       "Thursday"
@@ -5088,6 +5503,7 @@
   {
     "id": "지우개.eraser",
     "kind": "word",
+    "wordType": "noun",
     "target": "지우개",
     "base": [
       "eraser",
@@ -5101,6 +5517,7 @@
   {
     "id": "수영장.swimming-pool",
     "kind": "word",
+    "wordType": "noun",
     "target": "수영장",
     "base": [
       "swimming pool",
@@ -5114,6 +5531,7 @@
   {
     "id": "일본어.japanese",
     "kind": "word",
+    "wordType": "noun",
     "target": "일본어",
     "base": [
       "Japanese"
@@ -5124,6 +5542,7 @@
   {
     "id": "갈비.ribs",
     "kind": "word",
+    "wordType": "noun",
     "target": "갈비",
     "base": [
       "ribs",
@@ -5138,6 +5557,7 @@
   {
     "id": "장미.rose",
     "kind": "word",
+    "wordType": "noun",
     "target": "장미",
     "base": [
       "rose"
@@ -5150,6 +5570,7 @@
   {
     "id": "파란색.blue",
     "kind": "word",
+    "wordType": "noun",
     "target": "파란색",
     "base": [
       "blue"
@@ -5159,6 +5580,7 @@
   {
     "id": "냉면.cold-noodles",
     "kind": "word",
+    "wordType": "noun",
     "target": "냉면",
     "base": [
       "cold noodles",
@@ -5172,6 +5594,7 @@
   {
     "id": "비빔밥.bibimbap",
     "kind": "word",
+    "wordType": "noun",
     "target": "비빔밥",
     "base": [
       "bibimbap"
@@ -5184,6 +5607,7 @@
   {
     "id": "화요일.tuesday",
     "kind": "word",
+    "wordType": "noun",
     "target": "화요일",
     "base": [
       "Tuesday"
@@ -5193,6 +5617,7 @@
   {
     "id": "아이스크림.ice-cream",
     "kind": "word",
+    "wordType": "noun",
     "target": "아이스크림",
     "base": [
       "ice cream"
@@ -5205,6 +5630,7 @@
   {
     "id": "중국어.chinese",
     "kind": "word",
+    "wordType": "noun",
     "target": "중국어",
     "base": [
       "Chinese"
@@ -5215,6 +5641,7 @@
   {
     "id": "사탕.candy",
     "kind": "word",
+    "wordType": "noun",
     "target": "사탕",
     "base": [
       "candy",
@@ -5229,6 +5656,7 @@
   {
     "id": "사회.society",
     "kind": "word",
+    "wordType": "noun",
     "target": "사회",
     "base": [
       "society"
@@ -5238,6 +5666,7 @@
   {
     "id": "문화.culture",
     "kind": "word",
+    "wordType": "noun",
     "target": "문화",
     "base": [
       "culture"
@@ -5247,6 +5676,7 @@
   {
     "id": "소리.sound",
     "kind": "word",
+    "wordType": "noun",
     "target": "소리",
     "base": [
       "sound",
@@ -5257,6 +5687,7 @@
   {
     "id": "인간.human",
     "kind": "word",
+    "wordType": "noun",
     "target": "인간",
     "base": [
       "human",
@@ -5271,6 +5702,7 @@
   {
     "id": "사실.fact",
     "kind": "word",
+    "wordType": "noun",
     "target": "사실",
     "base": [
       "fact",
@@ -5281,6 +5713,7 @@
   {
     "id": "시대.era",
     "kind": "word",
+    "wordType": "noun",
     "target": "시대",
     "base": [
       "era",
@@ -5294,6 +5727,7 @@
   {
     "id": "세계.world",
     "kind": "word",
+    "wordType": "noun",
     "target": "세계",
     "base": [
       "world (the globe)"
@@ -5303,6 +5737,7 @@
   {
     "id": "대통령.president",
     "kind": "word",
+    "wordType": "noun",
     "target": "대통령",
     "base": [
       "president"
@@ -5312,6 +5747,7 @@
   {
     "id": "국가.nation",
     "kind": "word",
+    "wordType": "noun",
     "target": "국가",
     "base": [
       "nation",
@@ -5323,6 +5759,7 @@
   {
     "id": "여성.woman",
     "kind": "word",
+    "wordType": "noun",
     "target": "여성",
     "base": [
       "woman",
@@ -5337,6 +5774,7 @@
   {
     "id": "관계.relationship",
     "kind": "word",
+    "wordType": "noun",
     "target": "관계",
     "base": [
       "relationship",
@@ -5348,6 +5786,7 @@
   {
     "id": "지역.region",
     "kind": "word",
+    "wordType": "noun",
     "target": "지역",
     "base": [
       "region",
@@ -5360,6 +5799,7 @@
   {
     "id": "방법.method",
     "kind": "word",
+    "wordType": "noun",
     "target": "방법",
     "base": [
       "method",
@@ -5372,6 +5812,7 @@
   {
     "id": "교육.education",
     "kind": "word",
+    "wordType": "noun",
     "target": "교육",
     "base": [
       "education"
@@ -5384,6 +5825,7 @@
   {
     "id": "경제.economy",
     "kind": "word",
+    "wordType": "noun",
     "target": "경제",
     "base": [
       "economy",
@@ -5394,6 +5836,7 @@
   {
     "id": "예술.art",
     "kind": "word",
+    "wordType": "noun",
     "target": "예술",
     "base": [
       "art (the arts)",
@@ -5404,6 +5847,7 @@
   {
     "id": "결과.result",
     "kind": "word",
+    "wordType": "noun",
     "target": "결과",
     "base": [
       "result",
@@ -5415,6 +5859,7 @@
   {
     "id": "내용.content",
     "kind": "word",
+    "wordType": "noun",
     "target": "내용",
     "base": [
       "content",
@@ -5425,6 +5870,7 @@
   {
     "id": "의미.meaning",
     "kind": "word",
+    "wordType": "noun",
     "target": "의미",
     "base": [
       "meaning",
@@ -5435,6 +5881,7 @@
   {
     "id": "정치.politics",
     "kind": "word",
+    "wordType": "noun",
     "target": "정치",
     "base": [
       "politics"
@@ -5444,6 +5891,7 @@
   {
     "id": "국민.citizens",
     "kind": "word",
+    "wordType": "noun",
     "target": "국민",
     "base": [
       "citizens",
@@ -5455,6 +5903,7 @@
   {
     "id": "연구.research",
     "kind": "word",
+    "wordType": "noun",
     "target": "연구",
     "base": [
       "research",
@@ -5466,6 +5915,7 @@
   {
     "id": "이유.reason",
     "kind": "word",
+    "wordType": "noun",
     "target": "이유",
     "base": [
       "reason"
@@ -5475,6 +5925,7 @@
   {
     "id": "글.writing",
     "kind": "word",
+    "wordType": "noun",
     "target": "글",
     "base": [
       "writing",
@@ -5485,6 +5936,7 @@
   {
     "id": "세상.world",
     "kind": "word",
+    "wordType": "noun",
     "target": "세상",
     "base": [
       "world (society, life)"
@@ -5494,6 +5946,7 @@
   {
     "id": "문학.literature",
     "kind": "word",
+    "wordType": "noun",
     "target": "문학",
     "base": [
       "literature"
@@ -5504,6 +5957,7 @@
   {
     "id": "환경.environment",
     "kind": "word",
+    "wordType": "noun",
     "target": "환경",
     "base": [
       "environment"
@@ -5516,6 +5970,7 @@
   {
     "id": "변화.change",
     "kind": "word",
+    "wordType": "noun",
     "target": "변화",
     "base": [
       "change",
@@ -5527,6 +5982,7 @@
   {
     "id": "뜻.meaning",
     "kind": "word",
+    "wordType": "noun",
     "target": "뜻",
     "base": [
       "meaning",
@@ -5537,6 +5993,7 @@
   {
     "id": "중심.center",
     "kind": "word",
+    "wordType": "noun",
     "target": "중심",
     "base": [
       "center",
@@ -5548,6 +6005,7 @@
   {
     "id": "활동.activity",
     "kind": "word",
+    "wordType": "noun",
     "target": "활동",
     "base": [
       "activity",
@@ -5558,6 +6016,7 @@
   {
     "id": "관심.interest",
     "kind": "word",
+    "wordType": "noun",
     "target": "관심",
     "base": [
       "interest (attention)",
@@ -5568,6 +6027,7 @@
   {
     "id": "광고.advertisement",
     "kind": "word",
+    "wordType": "noun",
     "target": "광고",
     "base": [
       "advertisement",
@@ -5582,6 +6042,7 @@
   {
     "id": "정신.mind",
     "kind": "word",
+    "wordType": "noun",
     "target": "정신",
     "base": [
       "mind",
@@ -5593,6 +6054,7 @@
   {
     "id": "땅.land",
     "kind": "word",
+    "wordType": "noun",
     "target": "땅",
     "base": [
       "land",
@@ -5607,6 +6069,7 @@
   {
     "id": "기술.technology",
     "kind": "word",
+    "wordType": "noun",
     "target": "기술",
     "base": [
       "technology",
@@ -5618,6 +6081,7 @@
   {
     "id": "과학.science",
     "kind": "word",
+    "wordType": "noun",
     "target": "과학",
     "base": [
       "science"
@@ -5628,6 +6092,7 @@
   {
     "id": "자연.nature",
     "kind": "word",
+    "wordType": "noun",
     "target": "자연",
     "base": [
       "nature"
@@ -5640,6 +6105,7 @@
   {
     "id": "하루.day",
     "kind": "word",
+    "wordType": "noun",
     "target": "하루",
     "base": [
       "day (all day long)",
@@ -5651,6 +6117,7 @@
   {
     "id": "표정.facial-expression",
     "kind": "word",
+    "wordType": "noun",
     "target": "표정",
     "base": [
       "facial expression",
@@ -5662,6 +6129,7 @@
   {
     "id": "느낌.feeling",
     "kind": "word",
+    "wordType": "noun",
     "target": "느낌",
     "base": [
       "feeling",
@@ -5672,6 +6140,7 @@
   {
     "id": "성격.personality",
     "kind": "word",
+    "wordType": "noun",
     "target": "성격",
     "base": [
       "personality",
@@ -5682,6 +6151,7 @@
   {
     "id": "세기.century",
     "kind": "word",
+    "wordType": "noun",
     "target": "세기",
     "base": [
       "century"
@@ -5691,6 +6161,7 @@
   {
     "id": "발전.development",
     "kind": "word",
+    "wordType": "noun",
     "target": "발전",
     "base": [
       "development",
@@ -5702,6 +6173,7 @@
   {
     "id": "분위기.atmosphere",
     "kind": "word",
+    "wordType": "noun",
     "target": "분위기",
     "base": [
       "atmosphere",
@@ -5715,6 +6187,7 @@
   {
     "id": "정보.information",
     "kind": "word",
+    "wordType": "noun",
     "target": "정보",
     "base": [
       "information",
@@ -5725,6 +6198,7 @@
   {
     "id": "역할.role",
     "kind": "word",
+    "wordType": "noun",
     "target": "역할",
     "base": [
       "role",
@@ -5735,6 +6209,7 @@
   {
     "id": "행동.behavior",
     "kind": "word",
+    "wordType": "noun",
     "target": "행동",
     "base": [
       "behavior",
@@ -5748,6 +6223,7 @@
   {
     "id": "모양.shape",
     "kind": "word",
+    "wordType": "noun",
     "target": "모양",
     "base": [
       "shape",
@@ -5759,6 +6235,7 @@
   {
     "id": "조건.condition",
     "kind": "word",
+    "wordType": "noun",
     "target": "조건",
     "base": [
       "condition (requirement)",
@@ -5770,6 +6247,7 @@
   {
     "id": "마을.village",
     "kind": "word",
+    "wordType": "noun",
     "target": "마을",
     "base": [
       "village"
@@ -5782,6 +6260,7 @@
   {
     "id": "대표.representative",
     "kind": "word",
+    "wordType": "noun",
     "target": "대표",
     "base": [
       "representative",
@@ -5793,6 +6272,7 @@
   {
     "id": "가능성.possibility",
     "kind": "word",
+    "wordType": "noun",
     "target": "가능성",
     "base": [
       "possibility",
@@ -5805,6 +6285,7 @@
   {
     "id": "방향.direction",
     "kind": "word",
+    "wordType": "noun",
     "target": "방향",
     "base": [
       "direction",
@@ -5816,6 +6297,7 @@
   {
     "id": "대회.competition",
     "kind": "word",
+    "wordType": "noun",
     "target": "대회",
     "base": [
       "competition (contest)",
@@ -5828,6 +6310,7 @@
   {
     "id": "목소리.voice",
     "kind": "word",
+    "wordType": "noun",
     "target": "목소리",
     "base": [
       "voice"
@@ -5837,6 +6320,7 @@
   {
     "id": "노력.effort",
     "kind": "word",
+    "wordType": "noun",
     "target": "노력",
     "base": [
       "effort",
@@ -5849,6 +6333,7 @@
   {
     "id": "단체.group",
     "kind": "word",
+    "wordType": "noun",
     "target": "단체",
     "base": [
       "group",
@@ -5861,6 +6346,7 @@
   {
     "id": "능력.ability",
     "kind": "word",
+    "wordType": "noun",
     "target": "능력",
     "base": [
       "ability",
@@ -5872,6 +6358,7 @@
   {
     "id": "자료.data",
     "kind": "word",
+    "wordType": "noun",
     "target": "자료",
     "base": [
       "data",
@@ -5883,6 +6370,7 @@
   {
     "id": "제품.product",
     "kind": "word",
+    "wordType": "noun",
     "target": "제품",
     "base": [
       "product",
@@ -5897,6 +6385,7 @@
   {
     "id": "사업.business",
     "kind": "word",
+    "wordType": "noun",
     "target": "사업",
     "base": [
       "business",
@@ -5910,6 +6399,7 @@
   {
     "id": "표현.expression",
     "kind": "word",
+    "wordType": "noun",
     "target": "표현",
     "base": [
       "expression"
@@ -5919,6 +6409,7 @@
   {
     "id": "순간.moment",
     "kind": "word",
+    "wordType": "noun",
     "target": "순간",
     "base": [
       "moment",
@@ -5929,6 +6420,7 @@
   {
     "id": "전쟁.war",
     "kind": "word",
+    "wordType": "noun",
     "target": "전쟁",
     "base": [
       "war",
@@ -5939,6 +6431,7 @@
   {
     "id": "방송.broadcast",
     "kind": "word",
+    "wordType": "noun",
     "target": "방송",
     "base": [
       "broadcast",
@@ -5950,6 +6443,7 @@
   {
     "id": "과거.past",
     "kind": "word",
+    "wordType": "noun",
     "target": "과거",
     "base": [
       "past"
@@ -5959,6 +6453,7 @@
   {
     "id": "차이.difference",
     "kind": "word",
+    "wordType": "noun",
     "target": "차이",
     "base": [
       "difference",
@@ -5969,6 +6464,7 @@
   {
     "id": "개인.individual",
     "kind": "word",
+    "wordType": "noun",
     "target": "개인",
     "base": [
       "individual"
@@ -5978,6 +6474,7 @@
   {
     "id": "작가.writer",
     "kind": "word",
+    "wordType": "noun",
     "target": "작가",
     "base": [
       "writer",
@@ -5991,6 +6488,7 @@
   {
     "id": "효과.effect",
     "kind": "word",
+    "wordType": "noun",
     "target": "효과",
     "base": [
       "effect"
@@ -6000,6 +6498,7 @@
   {
     "id": "경험.experience",
     "kind": "word",
+    "wordType": "noun",
     "target": "경험",
     "base": [
       "experience (in general)"
@@ -6009,6 +6508,7 @@
   {
     "id": "법.law",
     "kind": "word",
+    "wordType": "noun",
     "target": "법",
     "base": [
       "law"
@@ -6018,6 +6518,7 @@
   {
     "id": "소설.novel",
     "kind": "word",
+    "wordType": "noun",
     "target": "소설",
     "base": [
       "novel",
@@ -6031,6 +6532,7 @@
   {
     "id": "질서.order",
     "kind": "word",
+    "wordType": "noun",
     "target": "질서",
     "base": [
       "order (law and order)"
@@ -6040,6 +6542,7 @@
   {
     "id": "시민.citizen",
     "kind": "word",
+    "wordType": "noun",
     "target": "시민",
     "base": [
       "citizen"
@@ -6050,6 +6553,7 @@
   {
     "id": "기자.reporter",
     "kind": "word",
+    "wordType": "noun",
     "target": "기자",
     "base": [
       "reporter",
@@ -6063,6 +6567,7 @@
   {
     "id": "통일.unification",
     "kind": "word",
+    "wordType": "noun",
     "target": "통일",
     "base": [
       "unification",
@@ -6073,6 +6578,7 @@
   {
     "id": "공장.factory",
     "kind": "word",
+    "wordType": "noun",
     "target": "공장",
     "base": [
       "factory"
@@ -6085,6 +6591,7 @@
   {
     "id": "사고.accident",
     "kind": "word",
+    "wordType": "noun",
     "target": "사고",
     "base": [
       "accident",
@@ -6097,6 +6604,7 @@
   {
     "id": "쌀.rice",
     "kind": "word",
+    "wordType": "noun",
     "target": "쌀",
     "base": [
       "rice (uncooked)",
@@ -6110,6 +6618,7 @@
   {
     "id": "도움.help",
     "kind": "word",
+    "wordType": "noun",
     "target": "도움",
     "base": [
       "help",
@@ -6122,6 +6631,7 @@
   {
     "id": "가정.home",
     "kind": "word",
+    "wordType": "noun",
     "target": "가정",
     "base": [
       "home",
@@ -6136,6 +6646,7 @@
   {
     "id": "농업.agriculture",
     "kind": "word",
+    "wordType": "noun",
     "target": "농업",
     "base": [
       "agriculture",
@@ -6147,6 +6658,7 @@
   {
     "id": "의견.opinion",
     "kind": "word",
+    "wordType": "noun",
     "target": "의견",
     "base": [
       "opinion",
@@ -6158,6 +6670,7 @@
   {
     "id": "목적.purpose",
     "kind": "word",
+    "wordType": "noun",
     "target": "목적",
     "base": [
       "purpose",
@@ -6170,6 +6683,7 @@
   {
     "id": "태도.attitude",
     "kind": "word",
+    "wordType": "noun",
     "target": "태도",
     "base": [
       "attitude"
@@ -6179,6 +6693,7 @@
   {
     "id": "남성.man",
     "kind": "word",
+    "wordType": "noun",
     "target": "남성",
     "base": [
       "man",
@@ -6192,6 +6707,7 @@
   {
     "id": "재료.ingredient",
     "kind": "word",
+    "wordType": "noun",
     "target": "재료",
     "base": [
       "ingredient",
@@ -6206,6 +6722,7 @@
   {
     "id": "자유.freedom",
     "kind": "word",
+    "wordType": "noun",
     "target": "자유",
     "base": [
       "freedom",
@@ -6216,6 +6733,7 @@
   {
     "id": "책임.responsibility",
     "kind": "word",
+    "wordType": "noun",
     "target": "책임",
     "base": [
       "responsibility"
@@ -6225,6 +6743,7 @@
   {
     "id": "기회.opportunity",
     "kind": "word",
+    "wordType": "noun",
     "target": "기회",
     "base": [
       "opportunity",
@@ -6235,6 +6754,7 @@
   {
     "id": "지구.earth",
     "kind": "word",
+    "wordType": "noun",
     "target": "지구",
     "base": [
       "earth",
@@ -6250,6 +6770,7 @@
   {
     "id": "소비자.consumer",
     "kind": "word",
+    "wordType": "noun",
     "target": "소비자",
     "base": [
       "consumer"
@@ -6262,6 +6783,7 @@
   {
     "id": "기준.standard",
     "kind": "word",
+    "wordType": "noun",
     "target": "기준",
     "base": [
       "standard",
@@ -6274,6 +6796,7 @@
   {
     "id": "노동자.worker",
     "kind": "word",
+    "wordType": "noun",
     "target": "노동자",
     "base": [
       "worker",
@@ -6288,6 +6811,7 @@
   {
     "id": "동네.neighborhood",
     "kind": "word",
+    "wordType": "noun",
     "target": "동네",
     "base": [
       "neighborhood",
@@ -6301,6 +6825,7 @@
   {
     "id": "빛.light",
     "kind": "word",
+    "wordType": "noun",
     "target": "빛",
     "base": [
       "light (brightness)"
@@ -6310,6 +6835,7 @@
   {
     "id": "현재.present",
     "kind": "word",
+    "wordType": "noun",
     "target": "현재",
     "base": [
       "present (time)",
@@ -6322,6 +6848,7 @@
   {
     "id": "선수.player",
     "kind": "word",
+    "wordType": "noun",
     "target": "선수",
     "base": [
       "player",
@@ -6335,6 +6862,7 @@
   {
     "id": "주제.topic",
     "kind": "word",
+    "wordType": "noun",
     "target": "주제",
     "base": [
       "topic",
@@ -6346,6 +6874,7 @@
   {
     "id": "감정.emotion",
     "kind": "word",
+    "wordType": "noun",
     "target": "감정",
     "base": [
       "emotion",
@@ -6358,6 +6887,7 @@
   {
     "id": "기억.memory",
     "kind": "word",
+    "wordType": "noun",
     "target": "기억",
     "base": [
       "memory",
@@ -6369,6 +6899,7 @@
   {
     "id": "인기.popularity",
     "kind": "word",
+    "wordType": "noun",
     "target": "인기",
     "base": [
       "popularity"
@@ -6378,6 +6909,7 @@
   {
     "id": "인생.life",
     "kind": "word",
+    "wordType": "noun",
     "target": "인생",
     "base": [
       "life (a lifetime)"
@@ -6387,6 +6919,7 @@
   {
     "id": "전통.tradition",
     "kind": "word",
+    "wordType": "noun",
     "target": "전통",
     "base": [
       "tradition"
@@ -6396,6 +6929,7 @@
   {
     "id": "시인.poet",
     "kind": "word",
+    "wordType": "noun",
     "target": "시인",
     "base": [
       "poet"
@@ -6406,6 +6940,7 @@
   {
     "id": "위치.location",
     "kind": "word",
+    "wordType": "noun",
     "target": "위치",
     "base": [
       "location",
@@ -6416,6 +6951,7 @@
   {
     "id": "가격.price",
     "kind": "word",
+    "wordType": "noun",
     "target": "가격",
     "base": [
       "price",
@@ -6430,6 +6966,7 @@
   {
     "id": "모임.meeting",
     "kind": "word",
+    "wordType": "noun",
     "target": "모임",
     "base": [
       "meeting (social)",
@@ -6444,6 +6981,7 @@
   {
     "id": "웃음.laugh",
     "kind": "word",
+    "wordType": "noun",
     "target": "웃음",
     "base": [
       "laugh",
@@ -6454,6 +6992,7 @@
   {
     "id": "기계.machine",
     "kind": "word",
+    "wordType": "noun",
     "target": "기계",
     "base": [
       "machine",
@@ -6464,6 +7003,7 @@
   {
     "id": "아나운서.announcer",
     "kind": "word",
+    "wordType": "noun",
     "target": "아나운서",
     "base": [
       "announcer",
@@ -6477,6 +7017,7 @@
   {
     "id": "종교.religion",
     "kind": "word",
+    "wordType": "noun",
     "target": "종교",
     "base": [
       "religion"
@@ -6486,6 +7027,7 @@
   {
     "id": "이웃.neighbor",
     "kind": "word",
+    "wordType": "noun",
     "target": "이웃",
     "base": [
       "neighbor",
@@ -6501,6 +7043,7 @@
   {
     "id": "소녀.girl",
     "kind": "word",
+    "wordType": "noun",
     "target": "소녀",
     "base": [
       "girl",
@@ -6514,6 +7057,7 @@
   {
     "id": "상품.goods",
     "kind": "word",
+    "wordType": "noun",
     "target": "상품",
     "base": [
       "goods",
@@ -6528,6 +7072,7 @@
   {
     "id": "종류.kind",
     "kind": "word",
+    "wordType": "noun",
     "target": "종류",
     "base": [
       "kind",
@@ -6540,6 +7085,7 @@
   {
     "id": "죽음.death",
     "kind": "word",
+    "wordType": "noun",
     "target": "죽음",
     "base": [
       "death"
@@ -6549,6 +7095,7 @@
   {
     "id": "고통.pain",
     "kind": "word",
+    "wordType": "noun",
     "target": "고통",
     "base": [
       "pain",
@@ -6563,6 +7110,7 @@
   {
     "id": "소식.news",
     "kind": "word",
+    "wordType": "noun",
     "target": "소식",
     "base": [
       "news (word from someone)"
@@ -6572,6 +7120,7 @@
   {
     "id": "노인.old-person",
     "kind": "word",
+    "wordType": "noun",
     "target": "노인",
     "base": [
       "old person",
@@ -6591,6 +7140,7 @@
   {
     "id": "청소년.teenager",
     "kind": "word",
+    "wordType": "noun",
     "target": "청소년",
     "base": [
       "teenager",
@@ -6607,6 +7157,7 @@
   {
     "id": "선배.senior",
     "kind": "word",
+    "wordType": "noun",
     "target": "선배",
     "base": [
       "senior",
@@ -6620,6 +7171,7 @@
   {
     "id": "숨.breath",
     "kind": "word",
+    "wordType": "noun",
     "target": "숨",
     "base": [
       "breath",
@@ -6633,6 +7185,7 @@
   {
     "id": "왕.king",
     "kind": "word",
+    "wordType": "noun",
     "target": "왕",
     "base": [
       "king",
@@ -6644,6 +7197,7 @@
   {
     "id": "수출.export",
     "kind": "word",
+    "wordType": "noun",
     "target": "수출",
     "base": [
       "export",
@@ -6655,6 +7209,7 @@
   {
     "id": "비용.cost",
     "kind": "word",
+    "wordType": "noun",
     "target": "비용",
     "base": [
       "cost",
@@ -6670,6 +7225,7 @@
   {
     "id": "놀이.game",
     "kind": "word",
+    "wordType": "noun",
     "target": "놀이",
     "base": [
       "game (children's play)",
@@ -6684,6 +7240,7 @@
   {
     "id": "뿌리.root",
     "kind": "word",
+    "wordType": "noun",
     "target": "뿌리",
     "base": [
       "root",
@@ -6697,6 +7254,7 @@
   {
     "id": "직원.employee",
     "kind": "word",
+    "wordType": "noun",
     "target": "직원",
     "base": [
       "employee",
@@ -6712,6 +7270,7 @@
   {
     "id": "피부.skin",
     "kind": "word",
+    "wordType": "noun",
     "target": "피부",
     "base": [
       "skin (body)"
@@ -6724,6 +7283,7 @@
   {
     "id": "벽.wall",
     "kind": "word",
+    "wordType": "noun",
     "target": "벽",
     "base": [
       "wall"
@@ -6736,6 +7296,7 @@
   {
     "id": "장군.general",
     "kind": "word",
+    "wordType": "noun",
     "target": "장군",
     "base": [
       "general (army)"
@@ -6746,6 +7307,7 @@
   {
     "id": "무역.trade",
     "kind": "word",
+    "wordType": "noun",
     "target": "무역",
     "base": [
       "trade",
@@ -6757,6 +7319,7 @@
   {
     "id": "에너지.energy",
     "kind": "word",
+    "wordType": "noun",
     "target": "에너지",
     "base": [
       "energy"
@@ -6766,6 +7329,7 @@
   {
     "id": "배경.background",
     "kind": "word",
+    "wordType": "noun",
     "target": "배경",
     "base": [
       "background",
@@ -6777,6 +7341,7 @@
   {
     "id": "미래.future",
     "kind": "word",
+    "wordType": "noun",
     "target": "미래",
     "base": [
       "future"
@@ -6786,6 +7351,7 @@
   {
     "id": "인구.population",
     "kind": "word",
+    "wordType": "noun",
     "target": "인구",
     "base": [
       "population"
@@ -6795,6 +7361,7 @@
   {
     "id": "주인공.main-character",
     "kind": "word",
+    "wordType": "noun",
     "target": "주인공",
     "base": [
       "main character",
@@ -6809,6 +7376,7 @@
   {
     "id": "바닥.floor",
     "kind": "word",
+    "wordType": "noun",
     "target": "바닥",
     "base": [
       "floor",
@@ -6821,6 +7389,7 @@
   {
     "id": "서비스.service",
     "kind": "word",
+    "wordType": "noun",
     "target": "서비스",
     "base": [
       "service"
@@ -6830,6 +7399,7 @@
   {
     "id": "비밀.secret",
     "kind": "word",
+    "wordType": "noun",
     "target": "비밀",
     "base": [
       "secret"
@@ -6839,6 +7409,7 @@
   {
     "id": "평화.peace",
     "kind": "word",
+    "wordType": "noun",
     "target": "평화",
     "base": [
       "peace"
@@ -6848,6 +7419,7 @@
   {
     "id": "돌.stone",
     "kind": "word",
+    "wordType": "noun",
     "target": "돌",
     "base": [
       "stone",
@@ -6861,6 +7433,7 @@
   {
     "id": "박사.doctor",
     "kind": "word",
+    "wordType": "noun",
     "target": "박사",
     "base": [
       "doctor (PhD)",
@@ -6876,6 +7449,7 @@
   {
     "id": "전문가.expert",
     "kind": "word",
+    "wordType": "noun",
     "target": "전문가",
     "base": [
       "expert",
@@ -6889,6 +7463,7 @@
   {
     "id": "싸움.fight",
     "kind": "word",
+    "wordType": "noun",
     "target": "싸움",
     "base": [
       "fight",
@@ -6901,6 +7476,7 @@
   {
     "id": "미소.smile",
     "kind": "word",
+    "wordType": "noun",
     "target": "미소",
     "base": [
       "smile"
@@ -6910,6 +7486,7 @@
   {
     "id": "땀.sweat",
     "kind": "word",
+    "wordType": "noun",
     "target": "땀",
     "base": [
       "sweat",
@@ -6923,6 +7500,7 @@
   {
     "id": "공기.air",
     "kind": "word",
+    "wordType": "noun",
     "target": "공기",
     "base": [
       "air"
@@ -6935,6 +7513,7 @@
   {
     "id": "식물.plant",
     "kind": "word",
+    "wordType": "noun",
     "target": "식물",
     "base": [
       "plant",
@@ -6948,6 +7527,7 @@
   {
     "id": "주택.house",
     "kind": "word",
+    "wordType": "noun",
     "target": "주택",
     "base": [
       "house",
@@ -6963,6 +7543,7 @@
   {
     "id": "그림자.shadow",
     "kind": "word",
+    "wordType": "noun",
     "target": "그림자",
     "base": [
       "shadow"
@@ -6973,6 +7554,7 @@
   {
     "id": "제목.title",
     "kind": "word",
+    "wordType": "noun",
     "target": "제목",
     "base": [
       "title",
@@ -6983,6 +7565,7 @@
   {
     "id": "희망.hope",
     "kind": "word",
+    "wordType": "noun",
     "target": "희망",
     "base": [
       "hope"
@@ -6992,6 +7575,7 @@
   {
     "id": "군대.army",
     "kind": "word",
+    "wordType": "noun",
     "target": "군대",
     "base": [
       "army",
@@ -7005,6 +7589,7 @@
   {
     "id": "시골.countryside",
     "kind": "word",
+    "wordType": "noun",
     "target": "시골",
     "base": [
       "countryside",
@@ -7019,6 +7604,7 @@
   {
     "id": "실수.mistake",
     "kind": "word",
+    "wordType": "noun",
     "target": "실수",
     "base": [
       "mistake",
@@ -7029,6 +7615,7 @@
   {
     "id": "치료.treatment",
     "kind": "word",
+    "wordType": "noun",
     "target": "치료",
     "base": [
       "treatment",
@@ -7044,6 +7631,7 @@
   {
     "id": "밭.field",
     "kind": "word",
+    "wordType": "noun",
     "target": "밭",
     "base": [
       "field (farm)",
@@ -7057,6 +7645,7 @@
   {
     "id": "식구.family",
     "kind": "word",
+    "wordType": "noun",
     "target": "식구",
     "base": [
       "family",
@@ -7072,6 +7661,7 @@
   {
     "id": "글자.letter",
     "kind": "word",
+    "wordType": "noun",
     "target": "글자",
     "base": [
       "letter (of the alphabet)",
@@ -7084,6 +7674,7 @@
   {
     "id": "직업.job",
     "kind": "word",
+    "wordType": "noun",
     "target": "직업",
     "base": [
       "job",
@@ -7099,6 +7690,7 @@
   {
     "id": "조상.ancestor",
     "kind": "word",
+    "wordType": "noun",
     "target": "조상",
     "base": [
       "ancestor",
@@ -7113,6 +7705,7 @@
   {
     "id": "충격.shock",
     "kind": "word",
+    "wordType": "noun",
     "target": "충격",
     "base": [
       "shock",
@@ -7123,6 +7716,7 @@
   {
     "id": "미술.art",
     "kind": "word",
+    "wordType": "noun",
     "target": "미술",
     "base": [
       "art (drawing, painting)",
@@ -7137,6 +7731,7 @@
   {
     "id": "기쁨.joy",
     "kind": "word",
+    "wordType": "noun",
     "target": "기쁨",
     "base": [
       "joy",
@@ -7147,6 +7742,7 @@
   {
     "id": "무릎.knee",
     "kind": "word",
+    "wordType": "noun",
     "target": "무릎",
     "base": [
       "knee",
@@ -7161,6 +7757,7 @@
   {
     "id": "입술.lip",
     "kind": "word",
+    "wordType": "noun",
     "target": "입술",
     "base": [
       "lip",
@@ -7174,6 +7771,7 @@
   {
     "id": "흙.soil",
     "kind": "word",
+    "wordType": "noun",
     "target": "흙",
     "base": [
       "soil",
@@ -7188,6 +7786,7 @@
   {
     "id": "고객.customer",
     "kind": "word",
+    "wordType": "noun",
     "target": "고객",
     "base": [
       "customer",
@@ -7201,6 +7800,7 @@
   {
     "id": "과학자.scientist",
     "kind": "word",
+    "wordType": "noun",
     "target": "과학자",
     "base": [
       "scientist"
@@ -7213,6 +7813,7 @@
   {
     "id": "관광.tourism",
     "kind": "word",
+    "wordType": "noun",
     "target": "관광",
     "base": [
       "tourism",
@@ -7226,6 +7827,7 @@
   {
     "id": "수술.surgery",
     "kind": "word",
+    "wordType": "noun",
     "target": "수술",
     "base": [
       "surgery",
@@ -7239,6 +7841,7 @@
   {
     "id": "마늘.garlic",
     "kind": "word",
+    "wordType": "noun",
     "target": "마늘",
     "base": [
       "garlic"
@@ -7251,6 +7854,7 @@
   {
     "id": "습관.habit",
     "kind": "word",
+    "wordType": "noun",
     "target": "습관",
     "base": [
       "habit"
@@ -7260,6 +7864,7 @@
   {
     "id": "상처.wound",
     "kind": "word",
+    "wordType": "noun",
     "target": "상처",
     "base": [
       "wound",
@@ -7276,6 +7881,7 @@
   {
     "id": "태양.sun",
     "kind": "word",
+    "wordType": "noun",
     "target": "태양",
     "base": [
       "sun"
@@ -7288,6 +7894,7 @@
   {
     "id": "도로.road",
     "kind": "word",
+    "wordType": "noun",
     "target": "도로",
     "base": [
       "road",
@@ -7301,6 +7908,7 @@
   {
     "id": "피.blood",
     "kind": "word",
+    "wordType": "noun",
     "target": "피",
     "base": [
       "blood"
@@ -7313,6 +7921,7 @@
   {
     "id": "관객.audience",
     "kind": "word",
+    "wordType": "noun",
     "target": "관객",
     "base": [
       "audience",
@@ -7325,6 +7934,7 @@
   {
     "id": "숫자.number",
     "kind": "word",
+    "wordType": "noun",
     "target": "숫자",
     "base": [
       "number (digit)",
@@ -7337,6 +7947,7 @@
   {
     "id": "계산.calculation",
     "kind": "word",
+    "wordType": "noun",
     "target": "계산",
     "base": [
       "calculation",
@@ -7351,6 +7962,7 @@
   {
     "id": "전기.electricity",
     "kind": "word",
+    "wordType": "noun",
     "target": "전기",
     "base": [
       "electricity",
@@ -7362,6 +7974,7 @@
   {
     "id": "기름.oil",
     "kind": "word",
+    "wordType": "noun",
     "target": "기름",
     "base": [
       "oil",
@@ -7374,6 +7987,7 @@
   {
     "id": "공무원.civil-servant",
     "kind": "word",
+    "wordType": "noun",
     "target": "공무원",
     "base": [
       "civil servant",
@@ -7390,6 +8004,7 @@
   {
     "id": "화장품.cosmetics",
     "kind": "word",
+    "wordType": "noun",
     "target": "화장품",
     "base": [
       "cosmetics",
@@ -7404,6 +8019,7 @@
   {
     "id": "순서.order",
     "kind": "word",
+    "wordType": "noun",
     "target": "순서",
     "base": [
       "order (sequence)",
@@ -7414,6 +8030,7 @@
   {
     "id": "섬.island",
     "kind": "word",
+    "wordType": "noun",
     "target": "섬",
     "base": [
       "island"
@@ -7426,6 +8043,7 @@
   {
     "id": "행복.happiness",
     "kind": "word",
+    "wordType": "noun",
     "target": "행복",
     "base": [
       "happiness"
@@ -7435,6 +8053,7 @@
   {
     "id": "파도.wave",
     "kind": "word",
+    "wordType": "noun",
     "target": "파도",
     "base": [
       "wave (at sea)",
@@ -7448,6 +8067,7 @@
   {
     "id": "치즈.cheese",
     "kind": "word",
+    "wordType": "noun",
     "target": "치즈",
     "base": [
       "cheese"
@@ -7460,6 +8080,7 @@
   {
     "id": "구멍.hole",
     "kind": "word",
+    "wordType": "noun",
     "target": "구멍",
     "base": [
       "hole"
@@ -7469,6 +8090,7 @@
   {
     "id": "만화.comic",
     "kind": "word",
+    "wordType": "noun",
     "target": "만화",
     "base": [
       "comic",
@@ -7486,6 +8108,7 @@
   {
     "id": "날개.wing",
     "kind": "word",
+    "wordType": "noun",
     "target": "날개",
     "base": [
       "wing",
@@ -7499,6 +8122,7 @@
   {
     "id": "소나무.pine",
     "kind": "word",
+    "wordType": "noun",
     "target": "소나무",
     "base": [
       "pine",
@@ -7512,6 +8136,7 @@
   {
     "id": "형제.brothers",
     "kind": "word",
+    "wordType": "noun",
     "target": "형제",
     "base": [
       "brothers",
@@ -7526,6 +8151,7 @@
   {
     "id": "양파.onion",
     "kind": "word",
+    "wordType": "noun",
     "target": "양파",
     "base": [
       "onion"
@@ -7538,6 +8164,7 @@
   {
     "id": "고추.chili",
     "kind": "word",
+    "wordType": "noun",
     "target": "고추",
     "base": [
       "chili",
@@ -7555,6 +8182,7 @@
   {
     "id": "규칙.rule",
     "kind": "word",
+    "wordType": "noun",
     "target": "규칙",
     "base": [
       "rule",
@@ -7566,6 +8194,7 @@
   {
     "id": "호랑이.tiger",
     "kind": "word",
+    "wordType": "noun",
     "target": "호랑이",
     "base": [
       "tiger"
@@ -7578,6 +8207,7 @@
   {
     "id": "세금.tax",
     "kind": "word",
+    "wordType": "noun",
     "target": "세금",
     "base": [
       "tax",
@@ -7591,6 +8221,7 @@
   {
     "id": "입구.entrance",
     "kind": "word",
+    "wordType": "noun",
     "target": "입구",
     "base": [
       "entrance",
@@ -7604,6 +8235,7 @@
   {
     "id": "배우.actor",
     "kind": "word",
+    "wordType": "noun",
     "target": "배우",
     "base": [
       "actor",
@@ -7617,6 +8249,7 @@
   {
     "id": "계단.stairs",
     "kind": "word",
+    "wordType": "noun",
     "target": "계단",
     "base": [
       "stairs",
@@ -7634,6 +8267,7 @@
   {
     "id": "뼈.bone",
     "kind": "word",
+    "wordType": "noun",
     "target": "뼈",
     "base": [
       "bone",
@@ -7647,6 +8281,7 @@
   {
     "id": "콩.bean",
     "kind": "word",
+    "wordType": "noun",
     "target": "콩",
     "base": [
       "bean",
@@ -7661,6 +8296,7 @@
   {
     "id": "혀.tongue",
     "kind": "word",
+    "wordType": "noun",
     "target": "혀",
     "base": [
       "tongue"
@@ -7673,6 +8309,7 @@
   {
     "id": "낚시.fishing",
     "kind": "word",
+    "wordType": "noun",
     "target": "낚시",
     "base": [
       "fishing"
@@ -7685,6 +8322,7 @@
   {
     "id": "오징어.squid",
     "kind": "word",
+    "wordType": "noun",
     "target": "오징어",
     "base": [
       "squid"
@@ -7697,6 +8335,7 @@
   {
     "id": "요금.fee",
     "kind": "word",
+    "wordType": "noun",
     "target": "요금",
     "base": [
       "fee",
@@ -7712,6 +8351,7 @@
   {
     "id": "용돈.pocket-money",
     "kind": "word",
+    "wordType": "noun",
     "target": "용돈",
     "base": [
       "pocket money",
@@ -7725,6 +8365,7 @@
   {
     "id": "음료.drink",
     "kind": "word",
+    "wordType": "noun",
     "target": "음료",
     "base": [
       "drink",
@@ -7740,6 +8381,7 @@
   {
     "id": "현금.cash",
     "kind": "word",
+    "wordType": "noun",
     "target": "현금",
     "base": [
       "cash"
@@ -7753,6 +8395,7 @@
   {
     "id": "껍질.peel",
     "kind": "word",
+    "wordType": "noun",
     "target": "껍질",
     "base": [
       "peel",
@@ -7767,6 +8410,7 @@
   {
     "id": "줄기.stem",
     "kind": "word",
+    "wordType": "noun",
     "target": "줄기",
     "base": [
       "stem",
@@ -7780,6 +8424,7 @@
   {
     "id": "주머니.pocket",
     "kind": "word",
+    "wordType": "noun",
     "target": "주머니",
     "base": [
       "pocket",
@@ -7791,6 +8436,7 @@
   {
     "id": "계약.contract",
     "kind": "word",
+    "wordType": "noun",
     "target": "계약",
     "base": [
       "contract",
@@ -7804,6 +8450,7 @@
   {
     "id": "성공.success",
     "kind": "word",
+    "wordType": "noun",
     "target": "성공",
     "base": [
       "success"
@@ -7813,6 +8460,7 @@
   {
     "id": "바위.rock",
     "kind": "word",
+    "wordType": "noun",
     "target": "바위",
     "base": [
       "rock (stone)",
@@ -7826,6 +8474,7 @@
   {
     "id": "풍경.scenery",
     "kind": "word",
+    "wordType": "noun",
     "target": "풍경",
     "base": [
       "scenery",
@@ -7840,6 +8489,7 @@
   {
     "id": "도구.tool",
     "kind": "word",
+    "wordType": "noun",
     "target": "도구",
     "base": [
       "tool",
@@ -7852,6 +8502,7 @@
   {
     "id": "보험.insurance",
     "kind": "word",
+    "wordType": "noun",
     "target": "보험",
     "base": [
       "insurance"
@@ -7861,6 +8512,7 @@
   {
     "id": "무게.weight",
     "kind": "word",
+    "wordType": "noun",
     "target": "무게",
     "base": [
       "weight"
@@ -7873,6 +8525,7 @@
   {
     "id": "친척.relative",
     "kind": "word",
+    "wordType": "noun",
     "target": "친척",
     "base": [
       "relative",
@@ -7888,6 +8541,7 @@
   {
     "id": "온도.temperature",
     "kind": "word",
+    "wordType": "noun",
     "target": "온도",
     "base": [
       "temperature"
@@ -7900,6 +8554,7 @@
   {
     "id": "이마.forehead",
     "kind": "word",
+    "wordType": "noun",
     "target": "이마",
     "base": [
       "forehead",
@@ -7913,6 +8568,7 @@
   {
     "id": "지붕.roof",
     "kind": "word",
+    "wordType": "noun",
     "target": "지붕",
     "base": [
       "roof"
@@ -7925,6 +8581,7 @@
   {
     "id": "바늘.needle",
     "kind": "word",
+    "wordType": "noun",
     "target": "바늘",
     "base": [
       "needle"
@@ -7935,6 +8592,7 @@
   {
     "id": "짐.luggage",
     "kind": "word",
+    "wordType": "noun",
     "target": "짐",
     "base": [
       "luggage",
@@ -7950,6 +8608,7 @@
   {
     "id": "휴가.vacation",
     "kind": "word",
+    "wordType": "noun",
     "target": "휴가",
     "base": [
       "vacation",
@@ -7966,6 +8625,7 @@
   {
     "id": "인터넷.internet",
     "kind": "word",
+    "wordType": "noun",
     "target": "인터넷",
     "base": [
       "internet",
@@ -7978,6 +8638,7 @@
   {
     "id": "정부.government",
     "kind": "word",
+    "wordType": "noun",
     "target": "정부",
     "base": [
       "government"
@@ -7987,6 +8648,7 @@
   {
     "id": "과정.process",
     "kind": "word",
+    "wordType": "noun",
     "target": "과정",
     "base": [
       "process",
@@ -7997,6 +8659,7 @@
   {
     "id": "삶.life",
     "kind": "word",
+    "wordType": "noun",
     "target": "삶",
     "base": [
       "life (living it)"
@@ -8006,6 +8669,7 @@
   {
     "id": "생명.life",
     "kind": "word",
+    "wordType": "noun",
     "target": "생명",
     "base": [
       "life (being alive)"
@@ -8015,6 +8679,7 @@
   {
     "id": "사건.incident",
     "kind": "word",
+    "wordType": "noun",
     "target": "사건",
     "base": [
       "incident",
@@ -8027,6 +8692,7 @@
   {
     "id": "작품.work",
     "kind": "word",
+    "wordType": "noun",
     "target": "작품",
     "base": [
       "work (of art)",
@@ -8041,6 +8707,7 @@
   {
     "id": "상황.situation",
     "kind": "word",
+    "wordType": "noun",
     "target": "상황",
     "base": [
       "situation",
@@ -8052,6 +8719,7 @@
   {
     "id": "상태.condition",
     "kind": "word",
+    "wordType": "noun",
     "target": "상태",
     "base": [
       "condition (state)",
@@ -8063,6 +8731,7 @@
   {
     "id": "현실.reality",
     "kind": "word",
+    "wordType": "noun",
     "target": "현실",
     "base": [
       "reality"
@@ -8072,6 +8741,7 @@
   {
     "id": "기업.company",
     "kind": "word",
+    "wordType": "noun",
     "target": "기업",
     "base": [
       "company",
@@ -8088,6 +8758,7 @@
   {
     "id": "선거.election",
     "kind": "word",
+    "wordType": "noun",
     "target": "선거",
     "base": [
       "election"
@@ -8097,6 +8768,7 @@
   {
     "id": "현상.phenomenon",
     "kind": "word",
+    "wordType": "noun",
     "target": "현상",
     "base": [
       "phenomenon"
@@ -8106,6 +8778,7 @@
   {
     "id": "구조.structure",
     "kind": "word",
+    "wordType": "noun",
     "target": "구조",
     "base": [
       "structure",
@@ -8116,6 +8789,7 @@
   {
     "id": "산업.industry",
     "kind": "word",
+    "wordType": "noun",
     "target": "산업",
     "base": [
       "industry"
@@ -8128,6 +8802,7 @@
   {
     "id": "시.poem",
     "kind": "word",
+    "wordType": "noun",
     "target": "시",
     "base": [
       "poem",
@@ -8139,6 +8814,7 @@
   {
     "id": "교사.teacher",
     "kind": "word",
+    "wordType": "noun",
     "target": "교사",
     "base": [
       "teacher",
@@ -8152,6 +8828,7 @@
   {
     "id": "주민.resident",
     "kind": "word",
+    "wordType": "noun",
     "target": "주민",
     "base": [
       "resident",
@@ -8165,6 +8842,7 @@
   {
     "id": "존재.existence",
     "kind": "word",
+    "wordType": "noun",
     "target": "존재",
     "base": [
       "existence",
@@ -8176,6 +8854,7 @@
   {
     "id": "분야.field",
     "kind": "word",
+    "wordType": "noun",
     "target": "분야",
     "base": [
       "field (of work, study)",
@@ -8188,6 +8867,7 @@
   {
     "id": "연극.play",
     "kind": "word",
+    "wordType": "noun",
     "target": "연극",
     "base": [
       "play (theatre)",
@@ -8203,6 +8883,7 @@
   {
     "id": "노동.labor",
     "kind": "word",
+    "wordType": "noun",
     "target": "노동",
     "base": [
       "labor",
@@ -8217,6 +8898,7 @@
   {
     "id": "가치.value",
     "kind": "word",
+    "wordType": "noun",
     "target": "가치",
     "base": [
       "value",
@@ -8227,6 +8909,7 @@
   {
     "id": "장관.minister",
     "kind": "word",
+    "wordType": "noun",
     "target": "장관",
     "base": [
       "minister",
@@ -8237,6 +8920,7 @@
   {
     "id": "우주.universe",
     "kind": "word",
+    "wordType": "noun",
     "target": "우주",
     "base": [
       "universe",
@@ -8250,6 +8934,7 @@
   {
     "id": "생산.production",
     "kind": "word",
+    "wordType": "noun",
     "target": "생산",
     "base": [
       "production",
@@ -8261,6 +8946,7 @@
   {
     "id": "농민.farmer",
     "kind": "word",
+    "wordType": "noun",
     "target": "농민",
     "base": [
       "farmer",
@@ -8274,6 +8960,7 @@
   {
     "id": "원인.cause",
     "kind": "word",
+    "wordType": "noun",
     "target": "원인",
     "base": [
       "cause",
@@ -8284,6 +8971,7 @@
   {
     "id": "언어.language",
     "kind": "word",
+    "wordType": "noun",
     "target": "언어",
     "base": [
       "language"
@@ -8293,6 +8981,7 @@
   {
     "id": "감독.director",
     "kind": "word",
+    "wordType": "noun",
     "target": "감독",
     "base": [
       "director (film, sports)",
@@ -8307,6 +8996,7 @@
   {
     "id": "조직.organization",
     "kind": "word",
+    "wordType": "noun",
     "target": "조직",
     "base": [
       "organization",
@@ -8317,6 +9007,7 @@
   {
     "id": "인물.figure",
     "kind": "word",
+    "wordType": "noun",
     "target": "인물",
     "base": [
       "figure (person)",
@@ -8328,6 +9019,7 @@
   {
     "id": "무대.stage",
     "kind": "word",
+    "wordType": "noun",
     "target": "무대",
     "base": [
       "stage (theatre)"
@@ -8338,6 +9030,7 @@
   {
     "id": "주장.claim",
     "kind": "word",
+    "wordType": "noun",
     "target": "주장",
     "base": [
       "claim",
@@ -8349,6 +9042,7 @@
   {
     "id": "경쟁.competition",
     "kind": "word",
+    "wordType": "noun",
     "target": "경쟁",
     "base": [
       "competition (rivalry)",
@@ -8360,6 +9054,7 @@
   {
     "id": "규모.scale",
     "kind": "word",
+    "wordType": "noun",
     "target": "규모",
     "base": [
       "scale (size)",
@@ -8370,6 +9065,7 @@
   {
     "id": "현장.site",
     "kind": "word",
+    "wordType": "noun",
     "target": "현장",
     "base": [
       "site",
@@ -8380,6 +9076,7 @@
   {
     "id": "건설.construction",
     "kind": "word",
+    "wordType": "noun",
     "target": "건설",
     "base": [
       "construction"
@@ -8390,6 +9087,7 @@
   {
     "id": "지식.knowledge",
     "kind": "word",
+    "wordType": "noun",
     "target": "지식",
     "base": [
       "knowledge"
@@ -8399,6 +9097,7 @@
   {
     "id": "선.line",
     "kind": "word",
+    "wordType": "noun",
     "target": "선",
     "base": [
       "line"
@@ -8408,6 +9107,7 @@
   {
     "id": "인류.humanity",
     "kind": "word",
+    "wordType": "noun",
     "target": "인류",
     "base": [
       "humanity",
@@ -8419,6 +9119,7 @@
   {
     "id": "중앙.center",
     "kind": "word",
+    "wordType": "noun",
     "target": "중앙",
     "base": [
       "center",
@@ -8430,6 +9131,7 @@
   {
     "id": "평가.evaluation",
     "kind": "word",
+    "wordType": "noun",
     "target": "평가",
     "base": [
       "evaluation",
@@ -8441,6 +9143,7 @@
   {
     "id": "물질.substance",
     "kind": "word",
+    "wordType": "noun",
     "target": "물질",
     "base": [
       "substance",
@@ -8452,6 +9155,7 @@
   {
     "id": "분석.analysis",
     "kind": "word",
+    "wordType": "noun",
     "target": "분석",
     "base": [
       "analysis"
@@ -8461,6 +9165,7 @@
   {
     "id": "한계.limit",
     "kind": "word",
+    "wordType": "noun",
     "target": "한계",
     "base": [
       "limit",
@@ -8472,6 +9177,7 @@
   {
     "id": "갈등.conflict",
     "kind": "word",
+    "wordType": "noun",
     "target": "갈등",
     "base": [
       "conflict",
@@ -8482,6 +9188,7 @@
   {
     "id": "의지.will",
     "kind": "word",
+    "wordType": "noun",
     "target": "의지",
     "base": [
       "will (willpower)",
@@ -8493,6 +9200,7 @@
   {
     "id": "신경.nerve",
     "kind": "word",
+    "wordType": "noun",
     "target": "신경",
     "base": [
       "nerve",
@@ -8506,6 +9214,7 @@
   {
     "id": "시선.gaze",
     "kind": "word",
+    "wordType": "noun",
     "target": "시선",
     "base": [
       "gaze",
@@ -8518,6 +9227,7 @@
   {
     "id": "언론.press",
     "kind": "word",
+    "wordType": "noun",
     "target": "언론",
     "base": [
       "press (the media)",
@@ -8530,6 +9240,7 @@
   {
     "id": "투자.investment",
     "kind": "word",
+    "wordType": "noun",
     "target": "투자",
     "base": [
       "investment"
@@ -8539,6 +9250,7 @@
   {
     "id": "성장.growth",
     "kind": "word",
+    "wordType": "noun",
     "target": "성장",
     "base": [
       "growth"
@@ -8548,6 +9260,7 @@
   {
     "id": "피해.damage",
     "kind": "word",
+    "wordType": "noun",
     "target": "피해",
     "base": [
       "damage",
@@ -8560,6 +9273,7 @@
   {
     "id": "기록.record",
     "kind": "word",
+    "wordType": "noun",
     "target": "기록",
     "base": [
       "record",
@@ -8570,6 +9284,7 @@
   {
     "id": "교장.principal",
     "kind": "word",
+    "wordType": "noun",
     "target": "교장",
     "base": [
       "principal",
@@ -8586,6 +9301,7 @@
   {
     "id": "국회.national-assembly",
     "kind": "word",
+    "wordType": "noun",
     "target": "국회",
     "base": [
       "national assembly",
@@ -8597,6 +9313,7 @@
   {
     "id": "세월.time",
     "kind": "word",
+    "wordType": "noun",
     "target": "세월",
     "base": [
       "time (the years)",
@@ -8607,6 +9324,7 @@
   {
     "id": "신.god",
     "kind": "word",
+    "wordType": "noun",
     "target": "신",
     "base": [
       "god",
@@ -8618,6 +9336,7 @@
   {
     "id": "범죄.crime",
     "kind": "word",
+    "wordType": "noun",
     "target": "범죄",
     "base": [
       "crime"
@@ -8627,6 +9346,7 @@
   {
     "id": "논리.logic",
     "kind": "word",
+    "wordType": "noun",
     "target": "논리",
     "base": [
       "logic"
@@ -8636,6 +9356,7 @@
   {
     "id": "감각.sense",
     "kind": "word",
+    "wordType": "noun",
     "target": "감각",
     "base": [
       "sense",
@@ -8647,6 +9368,7 @@
   {
     "id": "후보.candidate",
     "kind": "word",
+    "wordType": "noun",
     "target": "후보",
     "base": [
       "candidate",
@@ -8657,6 +9379,7 @@
   {
     "id": "근거.basis",
     "kind": "word",
+    "wordType": "noun",
     "target": "근거",
     "base": [
       "basis",
@@ -8669,6 +9392,7 @@
   {
     "id": "수단.means",
     "kind": "word",
+    "wordType": "noun",
     "target": "수단",
     "base": [
       "means",
@@ -8680,6 +9404,7 @@
   {
     "id": "장면.scene",
     "kind": "word",
+    "wordType": "noun",
     "target": "장면",
     "base": [
       "scene"
@@ -8689,6 +9414,7 @@
   {
     "id": "반응.reaction",
     "kind": "word",
+    "wordType": "noun",
     "target": "반응",
     "base": [
       "reaction",
@@ -8699,6 +9425,7 @@
   {
     "id": "비판.criticism",
     "kind": "word",
+    "wordType": "noun",
     "target": "비판",
     "base": [
       "criticism",
@@ -8709,6 +9436,7 @@
   {
     "id": "세대.generation",
     "kind": "word",
+    "wordType": "noun",
     "target": "세대",
     "base": [
       "generation"
@@ -8718,6 +9446,7 @@
   {
     "id": "매체.medium",
     "kind": "word",
+    "wordType": "noun",
     "target": "매체",
     "base": [
       "medium (media)",
@@ -8728,6 +9457,7 @@
   {
     "id": "체험.experience",
     "kind": "word",
+    "wordType": "noun",
     "target": "체험",
     "base": [
       "experience (hands-on)",
@@ -8738,6 +9468,7 @@
   {
     "id": "문화재.cultural-heritage",
     "kind": "word",
+    "wordType": "noun",
     "target": "문화재",
     "base": [
       "cultural heritage",
@@ -8750,6 +9481,7 @@
   {
     "id": "평균.average",
     "kind": "word",
+    "wordType": "noun",
     "target": "평균",
     "base": [
       "average",
@@ -8760,6 +9492,7 @@
   {
     "id": "훈련.training",
     "kind": "word",
+    "wordType": "noun",
     "target": "훈련",
     "base": [
       "training",
@@ -8770,6 +9503,7 @@
   {
     "id": "흐름.flow",
     "kind": "word",
+    "wordType": "noun",
     "target": "흐름",
     "base": [
       "flow",
@@ -8781,6 +9515,7 @@
   {
     "id": "위기.crisis",
     "kind": "word",
+    "wordType": "noun",
     "target": "위기",
     "base": [
       "crisis"
@@ -8790,6 +9525,7 @@
   {
     "id": "정당.political-party",
     "kind": "word",
+    "wordType": "noun",
     "target": "정당",
     "base": [
       "political party",
@@ -8800,6 +9536,7 @@
   {
     "id": "폭력.violence",
     "kind": "word",
+    "wordType": "noun",
     "target": "폭력",
     "base": [
       "violence"
@@ -8809,6 +9546,7 @@
   {
     "id": "절차.procedure",
     "kind": "word",
+    "wordType": "noun",
     "target": "절차",
     "base": [
       "procedure",
@@ -8820,6 +9558,7 @@
   {
     "id": "권리.right",
     "kind": "word",
+    "wordType": "noun",
     "target": "권리",
     "base": [
       "right (entitlement)",
@@ -8830,6 +9569,7 @@
   {
     "id": "자원.resource",
     "kind": "word",
+    "wordType": "noun",
     "target": "자원",
     "base": [
       "resource",
@@ -8840,6 +9580,7 @@
   {
     "id": "물체.object",
     "kind": "word",
+    "wordType": "noun",
     "target": "물체",
     "base": [
       "object",
@@ -8850,6 +9591,7 @@
   {
     "id": "시위.protest",
     "kind": "word",
+    "wordType": "noun",
     "target": "시위",
     "base": [
       "protest",
@@ -8861,6 +9603,7 @@
   {
     "id": "결론.conclusion",
     "kind": "word",
+    "wordType": "noun",
     "target": "결론",
     "base": [
       "conclusion"
@@ -8870,6 +9613,7 @@
   {
     "id": "자녀.children",
     "kind": "word",
+    "wordType": "noun",
     "target": "자녀",
     "base": [
       "children",
@@ -8886,6 +9630,7 @@
   {
     "id": "판결.ruling",
     "kind": "word",
+    "wordType": "noun",
     "target": "판결",
     "base": [
       "ruling",
@@ -8899,6 +9644,7 @@
   {
     "id": "신화.myth",
     "kind": "word",
+    "wordType": "noun",
     "target": "신화",
     "base": [
       "myth",
@@ -8909,6 +9655,7 @@
   {
     "id": "범위.range",
     "kind": "word",
+    "wordType": "noun",
     "target": "범위",
     "base": [
       "range",
@@ -8920,6 +9667,7 @@
   {
     "id": "철학.philosophy",
     "kind": "word",
+    "wordType": "noun",
     "target": "철학",
     "base": [
       "philosophy"
@@ -8929,6 +9677,7 @@
   {
     "id": "예산.budget",
     "kind": "word",
+    "wordType": "noun",
     "target": "예산",
     "base": [
       "budget"
@@ -8939,6 +9688,7 @@
   {
     "id": "소득.income",
     "kind": "word",
+    "wordType": "noun",
     "target": "소득",
     "base": [
       "income",
@@ -8950,6 +9700,7 @@
   {
     "id": "수도.capital",
     "kind": "word",
+    "wordType": "noun",
     "target": "수도",
     "base": [
       "capital (city)",
@@ -8961,6 +9712,7 @@
   {
     "id": "지도자.leader",
     "kind": "word",
+    "wordType": "noun",
     "target": "지도자",
     "base": [
       "leader"
@@ -8970,6 +9722,7 @@
   {
     "id": "법률.law",
     "kind": "word",
+    "wordType": "noun",
     "target": "법률",
     "base": [
       "law",
@@ -8981,6 +9734,7 @@
   {
     "id": "화면.screen",
     "kind": "word",
+    "wordType": "noun",
     "target": "화면",
     "base": [
       "screen",
@@ -8992,6 +9746,7 @@
   {
     "id": "진리.truth",
     "kind": "word",
+    "wordType": "noun",
     "target": "진리",
     "base": [
       "truth (universal)"
@@ -9001,6 +9756,7 @@
   {
     "id": "공급.supply",
     "kind": "word",
+    "wordType": "noun",
     "target": "공급",
     "base": [
       "supply"
@@ -9010,6 +9766,7 @@
   {
     "id": "동료.colleague",
     "kind": "word",
+    "wordType": "noun",
     "target": "동료",
     "base": [
       "colleague",
@@ -9025,6 +9782,7 @@
   {
     "id": "균형.balance",
     "kind": "word",
+    "wordType": "noun",
     "target": "균형",
     "base": [
       "balance"
@@ -9034,6 +9792,7 @@
   {
     "id": "죄.sin",
     "kind": "word",
+    "wordType": "noun",
     "target": "죄",
     "base": [
       "sin",
@@ -9045,6 +9804,7 @@
   {
     "id": "핵심.core",
     "kind": "word",
+    "wordType": "noun",
     "target": "핵심",
     "base": [
       "core",
@@ -9058,6 +9818,7 @@
   {
     "id": "동작.movement",
     "kind": "word",
+    "wordType": "noun",
     "target": "동작",
     "base": [
       "movement",
@@ -9071,6 +9832,7 @@
   {
     "id": "꼬리.tail",
     "kind": "word",
+    "wordType": "noun",
     "target": "꼬리",
     "base": [
       "tail"
@@ -9083,6 +9845,7 @@
   {
     "id": "주식.stock",
     "kind": "word",
+    "wordType": "noun",
     "target": "주식",
     "base": [
       "stock (shares)",
@@ -9095,6 +9858,7 @@
   {
     "id": "상식.common-sense",
     "kind": "word",
+    "wordType": "noun",
     "target": "상식",
     "base": [
       "common sense",
@@ -9105,6 +9869,7 @@
   {
     "id": "상표.brand",
     "kind": "word",
+    "wordType": "noun",
     "target": "상표",
     "base": [
       "brand",
@@ -9119,6 +9884,7 @@
   {
     "id": "지혜.wisdom",
     "kind": "word",
+    "wordType": "noun",
     "target": "지혜",
     "base": [
       "wisdom"
@@ -9128,6 +9894,7 @@
   {
     "id": "참새.sparrow",
     "kind": "word",
+    "wordType": "noun",
     "target": "참새",
     "base": [
       "sparrow"
@@ -9140,6 +9907,7 @@
   {
     "id": "농산물.farm-produce",
     "kind": "word",
+    "wordType": "noun",
     "target": "농산물",
     "base": [
       "farm produce",
@@ -9155,6 +9923,7 @@
   {
     "id": "목숨.life",
     "kind": "word",
+    "wordType": "noun",
     "target": "목숨",
     "base": [
       "life (to save or lose)"
@@ -9164,6 +9933,7 @@
   {
     "id": "여론.public-opinion",
     "kind": "word",
+    "wordType": "noun",
     "target": "여론",
     "base": [
       "public opinion"
@@ -9173,6 +9943,7 @@
   {
     "id": "체조.gymnastics",
     "kind": "word",
+    "wordType": "noun",
     "target": "체조",
     "base": [
       "gymnastics",
@@ -9186,6 +9957,7 @@
   {
     "id": "공격.attack",
     "kind": "word",
+    "wordType": "noun",
     "target": "공격",
     "base": [
       "attack",
@@ -9198,6 +9970,7 @@
   {
     "id": "물가.prices",
     "kind": "word",
+    "wordType": "noun",
     "target": "물가",
     "base": [
       "prices",
@@ -9211,6 +9984,7 @@
   {
     "id": "민주주의.democracy",
     "kind": "word",
+    "wordType": "noun",
     "target": "민주주의",
     "base": [
       "democracy"
@@ -9220,6 +9994,7 @@
   {
     "id": "압력.pressure",
     "kind": "word",
+    "wordType": "noun",
     "target": "압력",
     "base": [
       "pressure"
@@ -9229,6 +10004,7 @@
   {
     "id": "재판.trial",
     "kind": "word",
+    "wordType": "noun",
     "target": "재판",
     "base": [
       "trial",
@@ -9239,6 +10015,7 @@
   {
     "id": "제자.student",
     "kind": "word",
+    "wordType": "noun",
     "target": "제자",
     "base": [
       "student (disciple)",
@@ -9251,6 +10028,7 @@
   {
     "id": "회복.recovery",
     "kind": "word",
+    "wordType": "noun",
     "target": "회복",
     "base": [
       "recovery",
@@ -9261,6 +10039,7 @@
   {
     "id": "심장.heart",
     "kind": "word",
+    "wordType": "noun",
     "target": "심장",
     "base": [
       "heart (organ)"
@@ -9273,6 +10052,7 @@
   {
     "id": "진실.truth",
     "kind": "word",
+    "wordType": "noun",
     "target": "진실",
     "base": [
       "truth (what really happened)"
@@ -9282,6 +10062,7 @@
   {
     "id": "무기.weapon",
     "kind": "word",
+    "wordType": "noun",
     "target": "무기",
     "base": [
       "weapon",
@@ -9293,6 +10074,7 @@
   {
     "id": "증거.evidence",
     "kind": "word",
+    "wordType": "noun",
     "target": "증거",
     "base": [
       "evidence",
@@ -9303,6 +10085,7 @@
   {
     "id": "공포.fear",
     "kind": "word",
+    "wordType": "noun",
     "target": "공포",
     "base": [
       "fear",
@@ -9314,6 +10097,7 @@
   {
     "id": "영양.nutrition",
     "kind": "word",
+    "wordType": "noun",
     "target": "영양",
     "base": [
       "nutrition",
@@ -9325,6 +10109,7 @@
   {
     "id": "독립.independence",
     "kind": "word",
+    "wordType": "noun",
     "target": "독립",
     "base": [
       "independence"
@@ -9334,6 +10119,7 @@
   {
     "id": "하천.river",
     "kind": "word",
+    "wordType": "noun",
     "target": "하천",
     "base": [
       "river",
@@ -9347,6 +10133,7 @@
   {
     "id": "화학.chemistry",
     "kind": "word",
+    "wordType": "noun",
     "target": "화학",
     "base": [
       "chemistry"
@@ -9356,6 +10143,7 @@
   {
     "id": "비극.tragedy",
     "kind": "word",
+    "wordType": "noun",
     "target": "비극",
     "base": [
       "tragedy"
@@ -9365,6 +10153,7 @@
   {
     "id": "솜씨.skill",
     "kind": "word",
+    "wordType": "noun",
     "target": "솜씨",
     "base": [
       "skill",
@@ -9376,6 +10165,7 @@
   {
     "id": "기후.climate",
     "kind": "word",
+    "wordType": "noun",
     "target": "기후",
     "base": [
       "climate"
@@ -9388,6 +10178,7 @@
   {
     "id": "형사.detective",
     "kind": "word",
+    "wordType": "noun",
     "target": "형사",
     "base": [
       "detective",
@@ -9399,6 +10190,7 @@
   {
     "id": "명예.honor",
     "kind": "word",
+    "wordType": "noun",
     "target": "명예",
     "base": [
       "honor",
@@ -9409,6 +10201,7 @@
   {
     "id": "침묵.silence",
     "kind": "word",
+    "wordType": "noun",
     "target": "침묵",
     "base": [
       "silence"
@@ -9418,6 +10211,7 @@
   {
     "id": "구석.corner",
     "kind": "word",
+    "wordType": "noun",
     "target": "구석",
     "base": [
       "corner",
@@ -9429,6 +10223,7 @@
   {
     "id": "둥지.nest",
     "kind": "word",
+    "wordType": "noun",
     "target": "둥지",
     "base": [
       "nest"
@@ -9441,6 +10236,7 @@
   {
     "id": "계곡.valley",
     "kind": "word",
+    "wordType": "noun",
     "target": "계곡",
     "base": [
       "valley",
@@ -9455,6 +10251,7 @@
   {
     "id": "영혼.soul",
     "kind": "word",
+    "wordType": "noun",
     "target": "영혼",
     "base": [
       "soul",
@@ -9465,6 +10262,7 @@
   {
     "id": "운전사.driver",
     "kind": "word",
+    "wordType": "noun",
     "target": "운전사",
     "base": [
       "driver",
@@ -9478,6 +10276,7 @@
   {
     "id": "분노.anger",
     "kind": "word",
+    "wordType": "noun",
     "target": "분노",
     "base": [
       "anger",
@@ -9490,6 +10289,7 @@
   {
     "id": "의무.duty",
     "kind": "word",
+    "wordType": "noun",
     "target": "의무",
     "base": [
       "duty",
@@ -9500,6 +10300,7 @@
   {
     "id": "근육.muscle",
     "kind": "word",
+    "wordType": "noun",
     "target": "근육",
     "base": [
       "muscle",
@@ -9513,6 +10314,7 @@
   {
     "id": "흔적.trace",
     "kind": "word",
+    "wordType": "noun",
     "target": "흔적",
     "base": [
       "trace",
@@ -9525,6 +10327,7 @@
   {
     "id": "뇌.brain",
     "kind": "word",
+    "wordType": "noun",
     "target": "뇌",
     "base": [
       "brain"
@@ -9537,6 +10340,7 @@
   {
     "id": "승리.victory",
     "kind": "word",
+    "wordType": "noun",
     "target": "승리",
     "base": [
       "victory",
@@ -9548,6 +10352,7 @@
   {
     "id": "의학.medicine",
     "kind": "word",
+    "wordType": "noun",
     "target": "의학",
     "base": [
       "medicine (the science)",
@@ -9561,6 +10366,7 @@
   {
     "id": "호기심.curiosity",
     "kind": "word",
+    "wordType": "noun",
     "target": "호기심",
     "base": [
       "curiosity"
@@ -9570,6 +10376,7 @@
   {
     "id": "장비.equipment",
     "kind": "word",
+    "wordType": "noun",
     "target": "장비",
     "base": [
       "equipment",
@@ -9581,6 +10388,7 @@
   {
     "id": "살인.murder",
     "kind": "word",
+    "wordType": "noun",
     "target": "살인",
     "base": [
       "murder",
@@ -9592,6 +10400,7 @@
   {
     "id": "자판.keyboard",
     "kind": "word",
+    "wordType": "noun",
     "target": "자판",
     "base": [
       "keyboard"
@@ -9602,6 +10411,7 @@
   {
     "id": "대륙.continent",
     "kind": "word",
+    "wordType": "noun",
     "target": "대륙",
     "base": [
       "continent"
@@ -9612,6 +10422,7 @@
   {
     "id": "범인.criminal",
     "kind": "word",
+    "wordType": "noun",
     "target": "범인",
     "base": [
       "criminal",
@@ -9625,6 +10436,7 @@
   {
     "id": "손해.loss",
     "kind": "word",
+    "wordType": "noun",
     "target": "손해",
     "base": [
       "loss",
@@ -9636,6 +10448,7 @@
   {
     "id": "자존심.pride",
     "kind": "word",
+    "wordType": "noun",
     "target": "자존심",
     "base": [
       "pride",
@@ -9648,6 +10461,7 @@
   {
     "id": "초원.grassland",
     "kind": "word",
+    "wordType": "noun",
     "target": "초원",
     "base": [
       "grassland",
@@ -9662,6 +10476,7 @@
   {
     "id": "생물.living-thing",
     "kind": "word",
+    "wordType": "noun",
     "target": "생물",
     "base": [
       "living thing",
@@ -9678,6 +10493,7 @@
   {
     "id": "소음.noise",
     "kind": "word",
+    "wordType": "noun",
     "target": "소음",
     "base": [
       "noise"
@@ -9687,6 +10503,7 @@
   {
     "id": "조각.piece",
     "kind": "word",
+    "wordType": "noun",
     "target": "조각",
     "base": [
       "piece (fragment)",
@@ -9699,6 +10516,7 @@
   {
     "id": "침.saliva",
     "kind": "word",
+    "wordType": "noun",
     "target": "침",
     "base": [
       "saliva",
@@ -9712,6 +10530,7 @@
   {
     "id": "애정.affection",
     "kind": "word",
+    "wordType": "noun",
     "target": "애정",
     "base": [
       "affection",
@@ -9723,6 +10542,7 @@
   {
     "id": "강의.lecture",
     "kind": "word",
+    "wordType": "noun",
     "target": "강의",
     "base": [
       "lecture"
@@ -9735,6 +10555,7 @@
   {
     "id": "원고.manuscript",
     "kind": "word",
+    "wordType": "noun",
     "target": "원고",
     "base": [
       "manuscript",
@@ -9745,6 +10566,7 @@
   {
     "id": "천장.ceiling",
     "kind": "word",
+    "wordType": "noun",
     "target": "천장",
     "base": [
       "ceiling"
@@ -9757,6 +10579,7 @@
   {
     "id": "엉덩이.buttocks",
     "kind": "word",
+    "wordType": "noun",
     "target": "엉덩이",
     "base": [
       "buttocks",
@@ -9774,6 +10597,7 @@
   {
     "id": "질병.disease",
     "kind": "word",
+    "wordType": "noun",
     "target": "질병",
     "base": [
       "disease",
@@ -9788,6 +10612,7 @@
   {
     "id": "체력.stamina",
     "kind": "word",
+    "wordType": "noun",
     "target": "체력",
     "base": [
       "stamina",
@@ -9802,6 +10627,7 @@
   {
     "id": "관찰.observation",
     "kind": "word",
+    "wordType": "noun",
     "target": "관찰",
     "base": [
       "observation"
@@ -9811,6 +10637,7 @@
   {
     "id": "귀신.ghost",
     "kind": "word",
+    "wordType": "noun",
     "target": "귀신",
     "base": [
       "ghost",
@@ -9821,6 +10648,7 @@
   {
     "id": "무덤.grave",
     "kind": "word",
+    "wordType": "noun",
     "target": "무덤",
     "base": [
       "grave",
@@ -9831,6 +10659,7 @@
   {
     "id": "물결.wave",
     "kind": "word",
+    "wordType": "noun",
     "target": "물결",
     "base": [
       "wave (ripple)",
@@ -9841,6 +10670,7 @@
   {
     "id": "밥상.dining-table",
     "kind": "word",
+    "wordType": "noun",
     "target": "밥상",
     "base": [
       "dining table (low, for a meal)",
@@ -9854,6 +10684,7 @@
   {
     "id": "휴식.rest",
     "kind": "word",
+    "wordType": "noun",
     "target": "휴식",
     "base": [
       "rest (a break)",
@@ -9865,6 +10696,7 @@
   {
     "id": "나침반.compass",
     "kind": "word",
+    "wordType": "noun",
     "target": "나침반",
     "base": [
       "compass"
@@ -9875,6 +10707,7 @@
   {
     "id": "농부.farmer",
     "kind": "word",
+    "wordType": "noun",
     "target": "농부",
     "base": [
       "farmer"
@@ -9887,6 +10720,7 @@
   {
     "id": "예방.prevention",
     "kind": "word",
+    "wordType": "noun",
     "target": "예방",
     "base": [
       "prevention"
@@ -9896,6 +10730,7 @@
   {
     "id": "통계.statistics",
     "kind": "word",
+    "wordType": "noun",
     "target": "통계",
     "base": [
       "statistics",
@@ -9906,6 +10741,7 @@
   {
     "id": "피해자.victim",
     "kind": "word",
+    "wordType": "noun",
     "target": "피해자",
     "base": [
       "victim"
@@ -9915,6 +10751,7 @@
   {
     "id": "학용품.school-supplies",
     "kind": "word",
+    "wordType": "noun",
     "target": "학용품",
     "base": [
       "school supplies",
@@ -9928,6 +10765,7 @@
   {
     "id": "가다.go",
     "kind": "word",
+    "wordType": "verb",
     "target": "가다",
     "base": [
       "to go"
@@ -9937,6 +10775,7 @@
   {
     "id": "오다.come",
     "kind": "word",
+    "wordType": "verb",
     "target": "오다",
     "base": [
       "to come"
@@ -9946,6 +10785,7 @@
   {
     "id": "보다.see",
     "kind": "word",
+    "wordType": "verb",
     "target": "보다",
     "base": [
       "to see",
@@ -9959,6 +10799,7 @@
   {
     "id": "먹다.eat",
     "kind": "word",
+    "wordType": "verb",
     "target": "먹다",
     "base": [
       "to eat"
@@ -9971,6 +10812,7 @@
   {
     "id": "마시다.drink",
     "kind": "word",
+    "wordType": "verb",
     "target": "마시다",
     "base": [
       "to drink"
@@ -9983,6 +10825,7 @@
   {
     "id": "자다.sleep",
     "kind": "word",
+    "wordType": "verb",
     "target": "자다",
     "base": [
       "to sleep"
@@ -9993,6 +10836,7 @@
   {
     "id": "읽다.read",
     "kind": "word",
+    "wordType": "verb",
     "target": "읽다",
     "base": [
       "to read"
@@ -10002,6 +10846,7 @@
   {
     "id": "쓰다.write",
     "kind": "word",
+    "wordType": "verb",
     "target": "쓰다",
     "base": [
       "to write"
@@ -10011,6 +10856,7 @@
   {
     "id": "쓰다.use",
     "kind": "word",
+    "wordType": "verb",
     "target": "쓰다",
     "base": [
       "to use"
@@ -10020,6 +10866,7 @@
   {
     "id": "쓰다.bitter",
     "kind": "word",
+    "wordType": "adjective",
     "target": "쓰다",
     "base": [
       "bitter"
@@ -10032,6 +10879,7 @@
   {
     "id": "듣다.listen",
     "kind": "word",
+    "wordType": "verb",
     "target": "듣다",
     "base": [
       "to listen",
@@ -10042,6 +10890,7 @@
   {
     "id": "말하다.speak",
     "kind": "word",
+    "wordType": "verb",
     "target": "말하다",
     "base": [
       "to speak",
@@ -10054,6 +10903,7 @@
   {
     "id": "알다.know",
     "kind": "word",
+    "wordType": "verb",
     "target": "알다",
     "base": [
       "to know"
@@ -10063,6 +10913,7 @@
   {
     "id": "만들다.make",
     "kind": "word",
+    "wordType": "verb",
     "target": "만들다",
     "base": [
       "to make",
@@ -10073,6 +10924,7 @@
   {
     "id": "주다.give",
     "kind": "word",
+    "wordType": "verb",
     "target": "주다",
     "base": [
       "to give"
@@ -10082,6 +10934,7 @@
   {
     "id": "받다.receive",
     "kind": "word",
+    "wordType": "verb",
     "target": "받다",
     "base": [
       "to receive",
@@ -10092,6 +10945,7 @@
   {
     "id": "사다.buy",
     "kind": "word",
+    "wordType": "verb",
     "target": "사다",
     "base": [
       "to buy",
@@ -10105,6 +10959,7 @@
   {
     "id": "팔다.sell",
     "kind": "word",
+    "wordType": "verb",
     "target": "팔다",
     "base": [
       "to sell"
@@ -10117,6 +10972,7 @@
   {
     "id": "만나다.meet",
     "kind": "word",
+    "wordType": "verb",
     "target": "만나다",
     "base": [
       "to meet"
@@ -10126,6 +10982,7 @@
   {
     "id": "앉다.sit",
     "kind": "word",
+    "wordType": "verb",
     "target": "앉다",
     "base": [
       "to sit",
@@ -10136,6 +10993,7 @@
   {
     "id": "서다.stand",
     "kind": "word",
+    "wordType": "verb",
     "target": "서다",
     "base": [
       "to stand",
@@ -10146,6 +11004,7 @@
   {
     "id": "찾다.find",
     "kind": "word",
+    "wordType": "verb",
     "target": "찾다",
     "base": [
       "to find",
@@ -10158,6 +11017,7 @@
   {
     "id": "열다.open",
     "kind": "word",
+    "wordType": "verb",
     "target": "열다",
     "base": [
       "to open"
@@ -10167,6 +11027,7 @@
   {
     "id": "닫다.close",
     "kind": "word",
+    "wordType": "verb",
     "target": "닫다",
     "base": [
       "to close",
@@ -10177,6 +11038,7 @@
   {
     "id": "입다.wear",
     "kind": "word",
+    "wordType": "verb",
     "target": "입다",
     "base": [
       "to wear",
@@ -10188,6 +11050,7 @@
   {
     "id": "벗다.take-off",
     "kind": "word",
+    "wordType": "verb",
     "target": "벗다",
     "base": [
       "to take off",
@@ -10199,6 +11062,7 @@
   {
     "id": "웃다.laugh",
     "kind": "word",
+    "wordType": "verb",
     "target": "웃다",
     "base": [
       "to laugh",
@@ -10209,6 +11073,7 @@
   {
     "id": "울다.cry",
     "kind": "word",
+    "wordType": "verb",
     "target": "울다",
     "base": [
       "to cry",
@@ -10219,6 +11084,7 @@
   {
     "id": "걷다.walk",
     "kind": "word",
+    "wordType": "verb",
     "target": "걷다",
     "base": [
       "to walk"
@@ -10228,6 +11094,7 @@
   {
     "id": "뛰다.run",
     "kind": "word",
+    "wordType": "verb",
     "target": "뛰다",
     "base": [
       "to run",
@@ -10238,6 +11105,7 @@
   {
     "id": "배우다.learn",
     "kind": "word",
+    "wordType": "verb",
     "target": "배우다",
     "base": [
       "to learn"
@@ -10250,6 +11118,7 @@
   {
     "id": "가르치다.teach",
     "kind": "word",
+    "wordType": "verb",
     "target": "가르치다",
     "base": [
       "to teach"
@@ -10262,6 +11131,7 @@
   {
     "id": "놀다.play",
     "kind": "word",
+    "wordType": "verb",
     "target": "놀다",
     "base": [
       "to play (have fun)",
@@ -10276,6 +11146,7 @@
   {
     "id": "기다리다.wait",
     "kind": "word",
+    "wordType": "verb",
     "target": "기다리다",
     "base": [
       "to wait",
@@ -10286,6 +11157,7 @@
   {
     "id": "살다.live",
     "kind": "word",
+    "wordType": "verb",
     "target": "살다",
     "base": [
       "to live",
@@ -10296,6 +11168,7 @@
   {
     "id": "죽다.die",
     "kind": "word",
+    "wordType": "verb",
     "target": "죽다",
     "base": [
       "to die",
@@ -10306,6 +11179,7 @@
   {
     "id": "일어나다.get-up",
     "kind": "word",
+    "wordType": "verb",
     "target": "일어나다",
     "base": [
       "to get up",
@@ -10320,6 +11194,7 @@
   {
     "id": "씻다.wash",
     "kind": "word",
+    "wordType": "verb",
     "target": "씻다",
     "base": [
       "to wash"
@@ -10330,6 +11205,7 @@
   {
     "id": "쉬다.rest",
     "kind": "word",
+    "wordType": "verb",
     "target": "쉬다",
     "base": [
       "to rest",
@@ -10341,6 +11217,7 @@
   {
     "id": "싸우다.fight",
     "kind": "word",
+    "wordType": "verb",
     "target": "싸우다",
     "base": [
       "to fight",
@@ -10352,6 +11229,7 @@
   {
     "id": "돕다.help",
     "kind": "word",
+    "wordType": "verb",
     "target": "돕다",
     "base": [
       "to help",
@@ -10362,6 +11240,7 @@
   {
     "id": "잊다.forget",
     "kind": "word",
+    "wordType": "verb",
     "target": "잊다",
     "base": [
       "to forget"
@@ -10371,6 +11250,7 @@
   {
     "id": "잃다.lose",
     "kind": "word",
+    "wordType": "verb",
     "target": "잃다",
     "base": [
       "to lose (an item)"
@@ -10380,6 +11260,7 @@
   {
     "id": "타다.ride",
     "kind": "word",
+    "wordType": "verb",
     "target": "타다",
     "base": [
       "to ride",
@@ -10394,6 +11275,7 @@
   {
     "id": "타다.burn",
     "kind": "word",
+    "wordType": "verb",
     "target": "타다",
     "base": [
       "to burn"
@@ -10403,6 +11285,7 @@
   {
     "id": "내리다.get-off",
     "kind": "word",
+    "wordType": "verb",
     "target": "내리다",
     "base": [
       "to get off",
@@ -10415,6 +11298,7 @@
   {
     "id": "보내다.send",
     "kind": "word",
+    "wordType": "verb",
     "target": "보내다",
     "base": [
       "to send",
@@ -10425,6 +11309,7 @@
   {
     "id": "떠나다.leave",
     "kind": "word",
+    "wordType": "verb",
     "target": "떠나다",
     "base": [
       "to leave",
@@ -10438,6 +11323,7 @@
   {
     "id": "돌아오다.come-back",
     "kind": "word",
+    "wordType": "verb",
     "target": "돌아오다",
     "base": [
       "to come back",
@@ -10448,6 +11334,7 @@
   {
     "id": "들어가다.go-in",
     "kind": "word",
+    "wordType": "verb",
     "target": "들어가다",
     "base": [
       "to go in",
@@ -10458,6 +11345,7 @@
   {
     "id": "나가다.go-out",
     "kind": "word",
+    "wordType": "verb",
     "target": "나가다",
     "base": [
       "to go out",
@@ -10469,6 +11357,7 @@
   {
     "id": "나오다.come-out",
     "kind": "word",
+    "wordType": "verb",
     "target": "나오다",
     "base": [
       "to come out"
@@ -10478,6 +11367,7 @@
   {
     "id": "올라가다.go-up",
     "kind": "word",
+    "wordType": "verb",
     "target": "올라가다",
     "base": [
       "to go up",
@@ -10489,6 +11379,7 @@
   {
     "id": "묻다.ask",
     "kind": "word",
+    "wordType": "verb",
     "target": "묻다",
     "base": [
       "to ask"
@@ -10498,6 +11389,7 @@
   {
     "id": "부르다.call",
     "kind": "word",
+    "wordType": "verb",
     "target": "부르다",
     "base": [
       "to call (someone over)",
@@ -10508,6 +11400,7 @@
   {
     "id": "놓다.put",
     "kind": "word",
+    "wordType": "verb",
     "target": "놓다",
     "base": [
       "to put",
@@ -10520,6 +11413,7 @@
   {
     "id": "잡다.catch",
     "kind": "word",
+    "wordType": "verb",
     "target": "잡다",
     "base": [
       "to catch",
@@ -10531,6 +11425,7 @@
   {
     "id": "바꾸다.change",
     "kind": "word",
+    "wordType": "verb",
     "target": "바꾸다",
     "base": [
       "to change",
@@ -10543,6 +11438,7 @@
   {
     "id": "그리다.draw",
     "kind": "word",
+    "wordType": "verb",
     "target": "그리다",
     "base": [
       "to draw",
@@ -10556,6 +11452,7 @@
   {
     "id": "좋아하다.like",
     "kind": "word",
+    "wordType": "verb",
     "target": "좋아하다",
     "base": [
       "to like",
@@ -10566,6 +11463,7 @@
   {
     "id": "싫어하다.dislike",
     "kind": "word",
+    "wordType": "verb",
     "target": "싫어하다",
     "base": [
       "to dislike",
@@ -10576,6 +11474,7 @@
   {
     "id": "이해하다.understand",
     "kind": "word",
+    "wordType": "verb",
     "target": "이해하다",
     "base": [
       "to understand",
@@ -10586,6 +11485,7 @@
   {
     "id": "놀라다.surprised",
     "kind": "word",
+    "wordType": "verb",
     "target": "놀라다",
     "base": [
       "to be surprised",
@@ -10598,6 +11498,7 @@
   {
     "id": "끝나다.end",
     "kind": "word",
+    "wordType": "verb",
     "target": "끝나다",
     "base": [
       "to end",
@@ -10609,6 +11510,7 @@
   {
     "id": "태어나다.born",
     "kind": "word",
+    "wordType": "verb",
     "target": "태어나다",
     "base": [
       "to be born"
@@ -10618,6 +11520,7 @@
   {
     "id": "날다.fly",
     "kind": "word",
+    "wordType": "verb",
     "target": "날다",
     "base": [
       "to fly"
@@ -10628,6 +11531,7 @@
   {
     "id": "켜다.turn-on",
     "kind": "word",
+    "wordType": "verb",
     "target": "켜다",
     "base": [
       "to turn on",
@@ -10638,6 +11542,7 @@
   {
     "id": "끄다.turn-off",
     "kind": "word",
+    "wordType": "verb",
     "target": "끄다",
     "base": [
       "to turn off",
@@ -10649,6 +11554,7 @@
   {
     "id": "믿다.believe",
     "kind": "word",
+    "wordType": "verb",
     "target": "믿다",
     "base": [
       "to believe",
@@ -10659,6 +11565,7 @@
   {
     "id": "던지다.throw",
     "kind": "word",
+    "wordType": "verb",
     "target": "던지다",
     "base": [
       "to throw",
@@ -10669,6 +11576,7 @@
   {
     "id": "버리다.throw-away",
     "kind": "word",
+    "wordType": "verb",
     "target": "버리다",
     "base": [
       "to throw away",
@@ -10683,6 +11591,7 @@
   {
     "id": "고르다.choose",
     "kind": "word",
+    "wordType": "verb",
     "target": "고르다",
     "base": [
       "to choose",
@@ -10694,6 +11603,7 @@
   {
     "id": "빌리다.borrow",
     "kind": "word",
+    "wordType": "verb",
     "target": "빌리다",
     "base": [
       "to borrow",
@@ -10704,6 +11614,7 @@
   {
     "id": "자르다.cut",
     "kind": "word",
+    "wordType": "verb",
     "target": "자르다",
     "base": [
       "to cut",
@@ -10718,6 +11629,7 @@
   {
     "id": "끓이다.boil",
     "kind": "word",
+    "wordType": "verb",
     "target": "끓이다",
     "base": [
       "to boil"
@@ -10730,6 +11642,7 @@
   {
     "id": "굽다.bake",
     "kind": "word",
+    "wordType": "verb",
     "target": "굽다",
     "base": [
       "to bake",
@@ -10746,6 +11659,7 @@
   {
     "id": "섞다.mix",
     "kind": "word",
+    "wordType": "verb",
     "target": "섞다",
     "base": [
       "to mix",
@@ -10759,6 +11673,7 @@
   {
     "id": "숨다.hide",
     "kind": "word",
+    "wordType": "verb",
     "target": "숨다",
     "base": [
       "to hide"
@@ -10768,6 +11683,7 @@
   {
     "id": "밀다.push",
     "kind": "word",
+    "wordType": "verb",
     "target": "밀다",
     "base": [
       "to push"
@@ -10777,6 +11693,7 @@
   {
     "id": "당기다.pull",
     "kind": "word",
+    "wordType": "verb",
     "target": "당기다",
     "base": [
       "to pull"
@@ -10786,6 +11703,7 @@
   {
     "id": "외우다.memorize",
     "kind": "word",
+    "wordType": "verb",
     "target": "외우다",
     "base": [
       "to memorize",
@@ -10800,6 +11718,7 @@
   {
     "id": "이기다.win",
     "kind": "word",
+    "wordType": "verb",
     "target": "이기다",
     "base": [
       "to win",
@@ -10811,6 +11730,7 @@
   {
     "id": "넘어지다.fall-over",
     "kind": "word",
+    "wordType": "verb",
     "target": "넘어지다",
     "base": [
       "to fall over",
@@ -10823,6 +11743,7 @@
   {
     "id": "다치다.get-hurt",
     "kind": "word",
+    "wordType": "verb",
     "target": "다치다",
     "base": [
       "to get hurt",
@@ -10838,6 +11759,7 @@
   {
     "id": "고치다.fix",
     "kind": "word",
+    "wordType": "verb",
     "target": "고치다",
     "base": [
       "to fix",
@@ -10849,6 +11771,7 @@
   {
     "id": "만지다.touch",
     "kind": "word",
+    "wordType": "verb",
     "target": "만지다",
     "base": [
       "to touch"
@@ -10858,6 +11781,7 @@
   {
     "id": "모으다.collect",
     "kind": "word",
+    "wordType": "verb",
     "target": "모으다",
     "base": [
       "to collect",
@@ -10870,6 +11794,7 @@
   {
     "id": "느끼다.feel",
     "kind": "word",
+    "wordType": "verb",
     "target": "느끼다",
     "base": [
       "to feel"
@@ -10879,6 +11804,7 @@
   {
     "id": "움직이다.move",
     "kind": "word",
+    "wordType": "verb",
     "target": "움직이다",
     "base": [
       "to move"
@@ -10888,6 +11814,7 @@
   {
     "id": "나누다.share",
     "kind": "word",
+    "wordType": "verb",
     "target": "나누다",
     "base": [
       "to share",
@@ -10899,6 +11826,7 @@
   {
     "id": "자라다.grow",
     "kind": "word",
+    "wordType": "verb",
     "target": "자라다",
     "base": [
       "to grow",
@@ -10909,6 +11837,7 @@
   {
     "id": "눕다.lie-down",
     "kind": "word",
+    "wordType": "verb",
     "target": "눕다",
     "base": [
       "to lie down",
@@ -10919,6 +11848,7 @@
   {
     "id": "그만두다.quit",
     "kind": "word",
+    "wordType": "verb",
     "target": "그만두다",
     "base": [
       "to quit",
@@ -10929,6 +11859,7 @@
   {
     "id": "헤어지다.break-up",
     "kind": "word",
+    "wordType": "verb",
     "target": "헤어지다",
     "base": [
       "to break up",
@@ -10941,6 +11872,7 @@
   {
     "id": "건너다.cross",
     "kind": "word",
+    "wordType": "verb",
     "target": "건너다",
     "base": [
       "to cross"
@@ -10951,6 +11883,7 @@
   {
     "id": "방문하다.visit",
     "kind": "word",
+    "wordType": "verb",
     "target": "방문하다",
     "base": [
       "to visit"
@@ -10960,6 +11893,7 @@
   {
     "id": "원하다.want",
     "kind": "word",
+    "wordType": "verb",
     "target": "원하다",
     "base": [
       "to want",
@@ -10970,6 +11904,7 @@
   {
     "id": "즐기다.enjoy",
     "kind": "word",
+    "wordType": "verb",
     "target": "즐기다",
     "base": [
       "to enjoy"
@@ -10979,6 +11914,7 @@
   {
     "id": "피하다.avoid",
     "kind": "word",
+    "wordType": "verb",
     "target": "피하다",
     "base": [
       "to avoid",
@@ -10989,6 +11925,7 @@
   {
     "id": "깨닫다.realize",
     "kind": "word",
+    "wordType": "verb",
     "target": "깨닫다",
     "base": [
       "to realize",
@@ -10999,6 +11936,7 @@
   {
     "id": "훔치다.steal",
     "kind": "word",
+    "wordType": "verb",
     "target": "훔치다",
     "base": [
       "to steal"
@@ -11008,6 +11946,7 @@
   {
     "id": "외치다.shout",
     "kind": "word",
+    "wordType": "verb",
     "target": "외치다",
     "base": [
       "to shout",
@@ -11020,6 +11959,7 @@
   {
     "id": "빛나다.shine",
     "kind": "word",
+    "wordType": "verb",
     "target": "빛나다",
     "base": [
       "to shine",
@@ -11031,6 +11971,7 @@
   {
     "id": "미루다.put-off",
     "kind": "word",
+    "wordType": "verb",
     "target": "미루다",
     "base": [
       "to put off",
@@ -11042,6 +11983,7 @@
   {
     "id": "크다.big",
     "kind": "word",
+    "wordType": "adjective",
     "target": "크다",
     "base": [
       "big",
@@ -11053,6 +11995,7 @@
   {
     "id": "작다.small",
     "kind": "word",
+    "wordType": "adjective",
     "target": "작다",
     "base": [
       "small",
@@ -11063,6 +12006,7 @@
   {
     "id": "많다.many",
     "kind": "word",
+    "wordType": "adjective",
     "target": "많다",
     "base": [
       "many",
@@ -11077,6 +12021,7 @@
   {
     "id": "좋다.good",
     "kind": "word",
+    "wordType": "adjective",
     "target": "좋다",
     "base": [
       "good",
@@ -11088,6 +12033,7 @@
   {
     "id": "나쁘다.bad",
     "kind": "word",
+    "wordType": "adjective",
     "target": "나쁘다",
     "base": [
       "bad"
@@ -11097,6 +12043,7 @@
   {
     "id": "어렵다.difficult",
     "kind": "word",
+    "wordType": "adjective",
     "target": "어렵다",
     "base": [
       "difficult",
@@ -11108,6 +12055,7 @@
   {
     "id": "쉽다.easy",
     "kind": "word",
+    "wordType": "adjective",
     "target": "쉽다",
     "base": [
       "easy",
@@ -11118,6 +12066,7 @@
   {
     "id": "높다.high",
     "kind": "word",
+    "wordType": "adjective",
     "target": "높다",
     "base": [
       "high",
@@ -11128,6 +12077,7 @@
   {
     "id": "길다.long",
     "kind": "word",
+    "wordType": "adjective",
     "target": "길다",
     "base": [
       "long"
@@ -11137,6 +12087,7 @@
   {
     "id": "짧다.short",
     "kind": "word",
+    "wordType": "adjective",
     "target": "짧다",
     "base": [
       "short"
@@ -11146,6 +12097,7 @@
   {
     "id": "아름답다.beautiful",
     "kind": "word",
+    "wordType": "adjective",
     "target": "아름답다",
     "base": [
       "beautiful",
@@ -11156,6 +12108,7 @@
   {
     "id": "예쁘다.pretty",
     "kind": "word",
+    "wordType": "adjective",
     "target": "예쁘다",
     "base": [
       "pretty",
@@ -11167,6 +12120,7 @@
   {
     "id": "아프다.sick",
     "kind": "word",
+    "wordType": "adjective",
     "target": "아프다",
     "base": [
       "sick",
@@ -11183,6 +12137,7 @@
   {
     "id": "빠르다.fast",
     "kind": "word",
+    "wordType": "adjective",
     "target": "빠르다",
     "base": [
       "fast",
@@ -11194,6 +12149,7 @@
   {
     "id": "가깝다.near",
     "kind": "word",
+    "wordType": "adjective",
     "target": "가깝다",
     "base": [
       "near",
@@ -11204,6 +12160,7 @@
   {
     "id": "멀다.far",
     "kind": "word",
+    "wordType": "adjective",
     "target": "멀다",
     "base": [
       "far",
@@ -11214,6 +12171,7 @@
   {
     "id": "재미있다.interesting",
     "kind": "word",
+    "wordType": "adjective",
     "target": "재미있다",
     "base": [
       "interesting",
@@ -11225,6 +12183,7 @@
   {
     "id": "바쁘다.busy",
     "kind": "word",
+    "wordType": "adjective",
     "target": "바쁘다",
     "base": [
       "busy"
@@ -11234,6 +12193,7 @@
   {
     "id": "맛있다.delicious",
     "kind": "word",
+    "wordType": "adjective",
     "target": "맛있다",
     "base": [
       "delicious",
@@ -11248,6 +12208,7 @@
   {
     "id": "뜨겁다.hot",
     "kind": "word",
+    "wordType": "adjective",
     "target": "뜨겁다",
     "base": [
       "hot (to the touch)"
@@ -11257,6 +12218,7 @@
   {
     "id": "춥다.cold",
     "kind": "word",
+    "wordType": "adjective",
     "target": "춥다",
     "base": [
       "cold (weather)"
@@ -11269,6 +12231,7 @@
   {
     "id": "따뜻하다.warm",
     "kind": "word",
+    "wordType": "adjective",
     "target": "따뜻하다",
     "base": [
       "warm"
@@ -11279,6 +12242,7 @@
   {
     "id": "시원하다.cool",
     "kind": "word",
+    "wordType": "adjective",
     "target": "시원하다",
     "base": [
       "cool",
@@ -11289,6 +12253,7 @@
   {
     "id": "무겁다.heavy",
     "kind": "word",
+    "wordType": "adjective",
     "target": "무겁다",
     "base": [
       "heavy"
@@ -11298,6 +12263,7 @@
   {
     "id": "깨끗하다.clean",
     "kind": "word",
+    "wordType": "adjective",
     "target": "깨끗하다",
     "base": [
       "clean"
@@ -11308,6 +12274,7 @@
   {
     "id": "비싸다.expensive",
     "kind": "word",
+    "wordType": "adjective",
     "target": "비싸다",
     "base": [
       "expensive",
@@ -11322,6 +12289,7 @@
   {
     "id": "싸다.cheap",
     "kind": "word",
+    "wordType": "adjective",
     "target": "싸다",
     "base": [
       "cheap",
@@ -11335,6 +12303,7 @@
   {
     "id": "싸다.wrap",
     "kind": "word",
+    "wordType": "verb",
     "target": "싸다",
     "base": [
       "to wrap",
@@ -11345,6 +12314,7 @@
   {
     "id": "슬프다.sad",
     "kind": "word",
+    "wordType": "adjective",
     "target": "슬프다",
     "base": [
       "sad"
@@ -11354,6 +12324,7 @@
   {
     "id": "조용하다.quiet",
     "kind": "word",
+    "wordType": "adjective",
     "target": "조용하다",
     "base": [
       "quiet",
@@ -11364,6 +12335,7 @@
   {
     "id": "피곤하다.tired",
     "kind": "word",
+    "wordType": "adjective",
     "target": "피곤하다",
     "base": [
       "tired"
@@ -11374,6 +12346,7 @@
   {
     "id": "맵다.spicy",
     "kind": "word",
+    "wordType": "adjective",
     "target": "맵다",
     "base": [
       "spicy",
@@ -11387,6 +12360,7 @@
   {
     "id": "달다.sweet",
     "kind": "word",
+    "wordType": "adjective",
     "target": "달다",
     "base": [
       "sweet"
@@ -11399,6 +12373,7 @@
   {
     "id": "배고프다.hungry",
     "kind": "word",
+    "wordType": "adjective",
     "target": "배고프다",
     "base": [
       "hungry"
@@ -11411,6 +12386,7 @@
   {
     "id": "유명하다.famous",
     "kind": "word",
+    "wordType": "adjective",
     "target": "유명하다",
     "base": [
       "famous",
@@ -11421,6 +12397,7 @@
   {
     "id": "중요하다.important",
     "kind": "word",
+    "wordType": "adjective",
     "target": "중요하다",
     "base": [
       "important"
@@ -11430,6 +12407,7 @@
   {
     "id": "다르다.different",
     "kind": "word",
+    "wordType": "adjective",
     "target": "다르다",
     "base": [
       "different"
@@ -11439,6 +12417,7 @@
   {
     "id": "같다.same",
     "kind": "word",
+    "wordType": "adjective",
     "target": "같다",
     "base": [
       "same",
@@ -11449,6 +12428,7 @@
   {
     "id": "깊다.deep",
     "kind": "word",
+    "wordType": "adjective",
     "target": "깊다",
     "base": [
       "deep"
@@ -11458,6 +12438,7 @@
   {
     "id": "젊다.young",
     "kind": "word",
+    "wordType": "adjective",
     "target": "젊다",
     "base": [
       "young",
@@ -11468,6 +12449,7 @@
   {
     "id": "강하다.strong",
     "kind": "word",
+    "wordType": "adjective",
     "target": "강하다",
     "base": [
       "strong",
@@ -11478,6 +12460,7 @@
   {
     "id": "약하다.weak",
     "kind": "word",
+    "wordType": "adjective",
     "target": "약하다",
     "base": [
       "weak"
@@ -11487,6 +12470,7 @@
   {
     "id": "무섭다.scary",
     "kind": "word",
+    "wordType": "adjective",
     "target": "무섭다",
     "base": [
       "scary",
@@ -11501,6 +12485,7 @@
   {
     "id": "기쁘다.happy",
     "kind": "word",
+    "wordType": "adjective",
     "target": "기쁘다",
     "base": [
       "happy",
@@ -11513,6 +12498,7 @@
   {
     "id": "어둡다.dark",
     "kind": "word",
+    "wordType": "adjective",
     "target": "어둡다",
     "base": [
       "dark"
@@ -11522,6 +12508,7 @@
   {
     "id": "귀엽다.cute",
     "kind": "word",
+    "wordType": "adjective",
     "target": "귀엽다",
     "base": [
       "cute",
@@ -11532,6 +12519,7 @@
   {
     "id": "더럽다.dirty",
     "kind": "word",
+    "wordType": "adjective",
     "target": "더럽다",
     "base": [
       "dirty",
@@ -11543,6 +12531,7 @@
   {
     "id": "외롭다.lonely",
     "kind": "word",
+    "wordType": "adjective",
     "target": "외롭다",
     "base": [
       "lonely"
@@ -11552,6 +12541,7 @@
   {
     "id": "느리다.slow",
     "kind": "word",
+    "wordType": "adjective",
     "target": "느리다",
     "base": [
       "slow"
@@ -11561,6 +12551,7 @@
   {
     "id": "시끄럽다.noisy",
     "kind": "word",
+    "wordType": "adjective",
     "target": "시끄럽다",
     "base": [
       "noisy",
@@ -11571,6 +12562,7 @@
   {
     "id": "똑똑하다.smart",
     "kind": "word",
+    "wordType": "adjective",
     "target": "똑똑하다",
     "base": [
       "smart",
@@ -11583,6 +12575,7 @@
   {
     "id": "얇다.thin",
     "kind": "word",
+    "wordType": "adjective",
     "target": "얇다",
     "base": [
       "thin"
@@ -11592,6 +12585,7 @@
   {
     "id": "이상하다.strange",
     "kind": "word",
+    "wordType": "adjective",
     "target": "이상하다",
     "base": [
       "strange",
@@ -11603,6 +12597,7 @@
   {
     "id": "새롭다.new",
     "kind": "word",
+    "wordType": "adjective",
     "target": "새롭다",
     "base": [
       "new"
@@ -11612,6 +12607,7 @@
   {
     "id": "지루하다.boring",
     "kind": "word",
+    "wordType": "adjective",
     "target": "지루하다",
     "base": [
       "boring",
@@ -11623,6 +12619,7 @@
   {
     "id": "심심하다.bored",
     "kind": "word",
+    "wordType": "adjective",
     "target": "심심하다",
     "base": [
       "bored"
@@ -11632,6 +12629,7 @@
   {
     "id": "날카롭다.sharp",
     "kind": "word",
+    "wordType": "adjective",
     "target": "날카롭다",
     "base": [
       "sharp"
@@ -11641,6 +12639,7 @@
   {
     "id": "표.ticket",
     "kind": "word",
+    "wordType": "noun",
     "target": "표",
     "base": [
       "ticket"
@@ -11653,6 +12652,7 @@
   {
     "id": "자리.seat",
     "kind": "word",
+    "wordType": "noun",
     "target": "자리",
     "base": [
       "seat"
@@ -11663,6 +12663,7 @@
   {
     "id": "여기.here",
     "kind": "word",
+    "wordType": "other",
     "target": "여기",
     "base": [
       "here"
@@ -11672,6 +12673,7 @@
   {
     "id": "어디.where",
     "kind": "word",
+    "wordType": "other",
     "target": "어디",
     "base": [
       "where"
@@ -11681,6 +12683,7 @@
   {
     "id": "언제.when",
     "kind": "word",
+    "wordType": "other",
     "target": "언제",
     "base": [
       "when"
@@ -11690,6 +12693,7 @@
   {
     "id": "뒤.behind",
     "kind": "word",
+    "wordType": "noun",
     "target": "뒤",
     "base": [
       "behind",
@@ -11700,6 +12704,7 @@
   {
     "id": "얼마.how-much",
     "kind": "word",
+    "wordType": "other",
     "target": "얼마",
     "base": [
       "how much"
@@ -11712,6 +12717,7 @@
   {
     "id": "원.won",
     "kind": "word",
+    "wordType": "noun",
     "target": "원",
     "base": [
       "won (Korean money)",
@@ -11725,6 +12731,7 @@
   {
     "id": "조금.a-little",
     "kind": "word",
+    "wordType": "other",
     "target": "조금",
     "base": [
       "a little",
@@ -11735,6 +12742,7 @@
   {
     "id": "분.minute",
     "kind": "word",
+    "wordType": "noun",
     "target": "분",
     "base": [
       "minute",
@@ -11745,6 +12753,7 @@
   {
     "id": "걸리다.take-time",
     "kind": "word",
+    "wordType": "verb",
     "target": "걸리다",
     "base": [
       "to take (time)"
@@ -11754,6 +12763,7 @@
   {
     "id": "괜찮다.okay",
     "kind": "word",
+    "wordType": "adjective",
     "target": "괜찮다",
     "base": [
       "okay",
@@ -11765,6 +12775,7 @@
   {
     "id": "깎다.discount",
     "kind": "word",
+    "wordType": "verb",
     "target": "깎다",
     "base": [
       "to give a discount",
@@ -11778,6 +12789,7 @@
   {
     "id": "보이다.show",
     "kind": "word",
+    "wordType": "verb",
     "target": "보이다",
     "base": [
       "to show"
@@ -11787,6 +12799,7 @@
   {
     "id": "있다.be-there",
     "kind": "word",
+    "wordType": "verb",
     "target": "있다",
     "base": [
       "to be (there)",
@@ -11797,6 +12810,7 @@
   {
     "id": "저쪽.over-there",
     "kind": "word",
+    "wordType": "other",
     "target": "저쪽",
     "base": [
       "over there"
@@ -11806,6 +12820,7 @@
   {
     "id": "아주.very",
     "kind": "word",
+    "wordType": "other",
     "target": "아주",
     "base": [
       "very"
@@ -11815,6 +12830,7 @@
   {
     "id": "드리다.offer",
     "kind": "word",
+    "wordType": "verb",
     "target": "드리다",
     "base": [
       "to offer (humble)"
@@ -11824,6 +12840,7 @@
   {
     "id": "모두.altogether",
     "kind": "word",
+    "wordType": "other",
     "target": "모두",
     "base": [
       "altogether",
@@ -11834,6 +12851,7 @@
   {
     "id": "후.after",
     "kind": "word",
+    "wordType": "noun",
     "target": "후",
     "base": [
       "after (later)"
@@ -11843,6 +12861,7 @@
   {
     "id": "뭐.what",
     "kind": "word",
+    "wordType": "other",
     "target": "뭐",
     "base": [
       "what"
@@ -11852,6 +12871,7 @@
   {
     "id": "드시다.dine",
     "kind": "word",
+    "wordType": "verb",
     "target": "드시다",
     "base": [
       "to have a meal (honorific)"
@@ -11864,6 +12884,7 @@
   {
     "id": "몇.how-many",
     "kind": "word",
+    "wordType": "other",
     "target": "몇",
     "base": [
       "how many"
@@ -11873,6 +12894,7 @@
   {
     "id": "영수증.receipt",
     "kind": "word",
+    "wordType": "noun",
     "target": "영수증",
     "base": [
       "receipt"
@@ -11886,6 +12908,7 @@
   {
     "id": "할인.discount",
     "kind": "word",
+    "wordType": "noun",
     "target": "할인",
     "base": [
       "discount"
@@ -11899,6 +12922,7 @@
   {
     "id": "출구.exit",
     "kind": "word",
+    "wordType": "noun",
     "target": "출구",
     "base": [
       "exit",
@@ -11911,6 +12935,7 @@
   {
     "id": "횡단보도.crosswalk",
     "kind": "word",
+    "wordType": "noun",
     "target": "횡단보도",
     "base": [
       "crosswalk",
@@ -11925,6 +12950,7 @@
   {
     "id": "신호등.traffic-light",
     "kind": "word",
+    "wordType": "noun",
     "target": "신호등",
     "base": [
       "traffic light",
@@ -11939,6 +12965,7 @@
   {
     "id": "사거리.intersection",
     "kind": "word",
+    "wordType": "noun",
     "target": "사거리",
     "base": [
       "intersection",
@@ -11952,6 +12979,7 @@
   {
     "id": "골목.alley",
     "kind": "word",
+    "wordType": "noun",
     "target": "골목",
     "base": [
       "alley",
@@ -11966,6 +12994,7 @@
   {
     "id": "편의점.convenience-store",
     "kind": "word",
+    "wordType": "noun",
     "target": "편의점",
     "base": [
       "convenience store"
@@ -11979,6 +13008,7 @@
   {
     "id": "빵집.bakery",
     "kind": "word",
+    "wordType": "noun",
     "target": "빵집",
     "base": [
       "bakery"
@@ -11992,6 +13022,7 @@
   {
     "id": "미용실.hair-salon",
     "kind": "word",
+    "wordType": "noun",
     "target": "미용실",
     "base": [
       "hair salon",
@@ -12006,6 +13037,7 @@
   {
     "id": "시청.city-hall",
     "kind": "word",
+    "wordType": "noun",
     "target": "시청",
     "base": [
       "city hall",
@@ -12019,6 +13051,7 @@
   {
     "id": "주차장.parking-lot",
     "kind": "word",
+    "wordType": "noun",
     "target": "주차장",
     "base": [
       "parking lot",
@@ -12033,6 +13066,7 @@
   {
     "id": "광장.square",
     "kind": "word",
+    "wordType": "noun",
     "target": "광장",
     "base": [
       "square (plaza)",
@@ -12047,6 +13081,7 @@
   {
     "id": "항구.harbour",
     "kind": "word",
+    "wordType": "noun",
     "target": "항구",
     "base": [
       "harbour",
@@ -12062,6 +13097,7 @@
   {
     "id": "고속도로.highway",
     "kind": "word",
+    "wordType": "noun",
     "target": "고속도로",
     "base": [
       "highway",
@@ -12078,6 +13114,7 @@
   {
     "id": "출발.departure",
     "kind": "word",
+    "wordType": "noun",
     "target": "출발",
     "base": [
       "departure",
@@ -12091,6 +13128,7 @@
   {
     "id": "예약하다.book",
     "kind": "word",
+    "wordType": "verb",
     "target": "예약하다",
     "base": [
       "to book (a room)",
@@ -12105,6 +13143,7 @@
   {
     "id": "숙소.accommodation",
     "kind": "word",
+    "wordType": "noun",
     "target": "숙소",
     "base": [
       "accommodation",
@@ -12119,6 +13158,7 @@
   {
     "id": "비자.visa",
     "kind": "word",
+    "wordType": "noun",
     "target": "비자",
     "base": [
       "visa"
@@ -12131,6 +13171,7 @@
   {
     "id": "승객.passenger",
     "kind": "word",
+    "wordType": "noun",
     "target": "승객",
     "base": [
       "passenger"
@@ -12143,6 +13184,7 @@
   {
     "id": "왕복.round-trip",
     "kind": "word",
+    "wordType": "noun",
     "target": "왕복",
     "base": [
       "round trip",
@@ -12156,6 +13198,7 @@
   {
     "id": "편도.one-way",
     "kind": "word",
+    "wordType": "noun",
     "target": "편도",
     "base": [
       "one-way (trip)",
@@ -12170,6 +13213,7 @@
   {
     "id": "환승하다.transfer",
     "kind": "word",
+    "wordType": "verb",
     "target": "환승하다",
     "base": [
       "to transfer (between trains or buses)",
@@ -12184,6 +13228,7 @@
   {
     "id": "여행사.travel-agency",
     "kind": "word",
+    "wordType": "noun",
     "target": "여행사",
     "base": [
       "travel agency"
@@ -12196,6 +13241,7 @@
   {
     "id": "직진하다.go-straight",
     "kind": "word",
+    "wordType": "verb",
     "target": "직진하다",
     "base": ["to go straight", "to go straight ahead"],
     "tier": 2

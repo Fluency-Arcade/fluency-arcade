@@ -57,6 +57,7 @@ const pack: LanguagePack = {
       target: "이/가",
       base: "subject particle",
       tier: 2,
+      group: "particles",
     },
   ],
   gaps: [

@@ -20,7 +20,14 @@ const ITEMS: Item[] = [
     base: ["car"],
     tier: 1,
   },
-  { id: "을/를", kind: "grammar", target: "을/를", base: "object", tier: 1 },
+  {
+    id: "을/를",
+    kind: "grammar",
+    target: "을/를",
+    base: "object",
+    tier: 1,
+    group: "particles",
+  },
 ];
 
 /** Thirty made-up words that are none of the items. */
