@@ -188,7 +188,7 @@ async function expectInView(locator: Locator, visible: number) {
 }
 
 for (const phone of KEYBOARD_PHONES) {
-  test(`Ticket office keeps the written prompt, REPLAY, SLOWER, the patience and the whole ticket above the keyboard at ${String(phone.width)}x${String(phone.height)}, for every kind of number`, async ({
+  test(`Ticket office keeps the written prompt, REPLAY, SLOWER, the patience and the whole ticket, and a miss's IT WAS, above the keyboard at ${String(phone.width)}x${String(phone.height)}, for every kind of number`, async ({
     page,
   }) => {
     await page.setViewportSize(phone);
@@ -220,6 +220,11 @@ for (const phone of KEYBOARD_PHONES) {
       ]) {
         await expectInView(part, phone.visible);
       }
+
+      // A miss: what it was shows above the keyboard too, which stays up.
+      await page.getByRole("textbox").fill("9999");
+      await page.getByRole("textbox").press("Enter");
+      await expectInView(main.getByText(/^IT WAS/), phone.visible);
     }
   });
 }

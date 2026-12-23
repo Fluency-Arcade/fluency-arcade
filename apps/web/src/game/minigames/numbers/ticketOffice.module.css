@@ -900,6 +900,23 @@ button.say:hover:not([aria-disabled="true"]) {
     width: 100%;
   }
 
+  /* A miss's IT WAS goes over the scene's bottom, above the ticket and its
+     VOID stamp, as a light label on ink, so it stays above the keyboard
+     (#1217). */
+  .itWas {
+    top: auto;
+    right: auto;
+    bottom: calc(100% + 22px * var(--t) + 4px);
+    z-index: 12;
+    padding: 2px 8px;
+    color: var(--board);
+    background: var(--ink);
+  }
+
+  .itWas b {
+    color: var(--player);
+  }
+
   /* The ready screen's blank ticket keeps no room for its hidden word, so
      its four boxes fit a 320px phone (#1217). */
   .ghost .stubKind {
