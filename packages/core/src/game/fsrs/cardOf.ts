@@ -66,6 +66,14 @@ const INTERVAL_MODIFIER = scheduler.calculate_interval_modifier(DESIRED_RECALL);
 
 const DAY_MS = 86_400_000;
 
+/**
+ * When a card answered at `at` comes DUE: its recall chance falls under
+ * `DESIRED_RECALL` on the first whole day past its interval (its stability
+ * at 90%), as FSRS counts recall in whole days elapsed (ADR 0039).
+ */
+const dueAfter = (at: number, card: FsrsCard): Date =>
+  new Date(at + (Math.floor(card.stability * INTERVAL_MODIFIER) + 1) * DAY_MS);
+
 /** The card just after one answer, with what `Card` reads from the answers up to it. */
 type Step = {
   at: number;
@@ -108,10 +116,7 @@ function replay(answers: readonly CardAnswer[]): Step[] {
 const cardAfter = (step: Step, now: Date): Card => ({
   recall: scheduler.get_retrievability(step.card, now, false),
   stability: step.card.stability,
-  due: new Date(
-    step.at +
-      (Math.floor(step.card.stability * INTERVAL_MODIFIER) + 1) * DAY_MS,
-  ),
+  due: dueAfter(step.at, step.card),
   lastRight: step.right,
   lastMissedAt: step.lastMissedAt,
 });
@@ -129,8 +134,10 @@ export function cardOf(answers: readonly CardAnswer[], now: Date): Card {
 
 /**
  * When the card would come back after each rating given `now`, after
- * `answers` (none for a card never answered): FSRS's own preview, for the
- * flashcard's rating buttons.
+ * `answers` (none for a card never answered), for the flashcard's rating
+ * buttons: AGAIN's is FSRS's own learning step, since the session deals the
+ * card again; the others' are when it comes DUE, as every other screen
+ * shows (`dueAfter`, ADR 0039).
  */
 export function comeBackTimes(
   answers: readonly CardAnswer[],
@@ -142,11 +149,13 @@ export function comeBackTimes(
     now,
   );
 
+  const at = now.getTime();
+
   return {
     again: preview[Rating.Again].card.due,
-    hard: preview[Rating.Hard].card.due,
-    good: preview[Rating.Good].card.due,
-    easy: preview[Rating.Easy].card.due,
+    hard: dueAfter(at, preview[Rating.Hard].card),
+    good: dueAfter(at, preview[Rating.Good].card),
+    easy: dueAfter(at, preview[Rating.Easy].card),
   };
 }
 

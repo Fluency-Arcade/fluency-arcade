@@ -185,17 +185,29 @@ describe("comeBackTimes", () => {
     assert.ok(times.again > now);
   });
 
-  it("is FSRS's own schedule, never later than the card comes due after each rating", () => {
-    const answers = [right("2026-12-01T10:00:00Z")];
-    const times = comeBackTimes(answers, now);
+  it("is when the card comes due after HARD, GOOD and EASY, as the Wordbook shows (#1246)", () => {
+    for (const answers of [[], [right("2026-12-01T10:00:00Z")]]) {
+      const times = comeBackTimes(answers, now);
 
-    for (const rating of ["again", "hard", "good", "easy"] as const) {
-      const card = cardOf(
-        [...answers, { at: now, right: rating !== "again", rating }],
-        now,
-      );
-
-      assert.ok(times[rating] <= card.due, rating);
+      for (const rating of ["hard", "good", "easy"] as const) {
+        assert.deepEqual(
+          times[rating],
+          cardOf([...answers, { at: now, right: true, rating }], now).due,
+          rating,
+        );
+      }
     }
+  });
+
+  it("brings the card back after AGAIN within the session, FSRS's own learning step", () => {
+    const times = comeBackTimes([], now);
+
+    assert.ok(times.again.getTime() - now.getTime() < 3_600_000);
+  });
+
+  it("says days, not minutes, for GOOD on a new card", () => {
+    const { good } = comeBackTimes([], now);
+
+    assert.equal((good.getTime() - now.getTime()) / 86_400_000, 3);
   });
 });
