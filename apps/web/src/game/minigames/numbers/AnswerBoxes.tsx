@@ -31,8 +31,10 @@ const PAIR = NUMBER_DIGITS / 2;
  * (round 63, `Tk63Tickets`). Digits fill left to right, the next box
  * outlined, each with the printer's quiet tick; Backspace steps back and Enter answers. Once the round is over the
  * boxes turn green, or red with what was typed, struck through on a wrong
- * answer (round 68; the ticket says what it was), and a screen-reader-only line says which. The field stays mounted,
- * read-only between rounds, so it keeps focus and a phone keyboard stays open.
+ * answer (round 68; the ticket says what it was), and a screen-reader-only line says which. The field stays mounted
+ * and editable between rounds, so it keeps focus and a phone keyboard stays
+ * open (a read-only field closes Android's, #1217); what is typed then is
+ * dropped, so it never leaks into the next round.
  */
 export function AnswerBoxes({
   round,
@@ -67,6 +69,12 @@ export function AnswerBoxes({
     const field = inputRef.current;
 
     if (!field) {
+      return;
+    }
+
+    if (!live) {
+      field.value = digits;
+
       return;
     }
 
@@ -119,7 +127,6 @@ export function AnswerBoxes({
           lang={round.answerLang.code}
           inputMode="numeric"
           maxLength={most}
-          readOnly={!live}
         />
         <Cells kind={kind} shown={digits} next={live ? digits.length : null} />
       </span>
@@ -176,7 +183,11 @@ export function Cells({
           {kind === "count" && (
             <span className={styles.times}>{t("numbers.times")}</span>
           )}
-          <span className={`${styles.cell} ${styles.open}`}>{shown}</span>
+          <span
+            className={`${styles.cell} ${styles.open} ${next == null ? "" : styles.next}`}
+          >
+            {shown}
+          </span>
         </>
       ) : (
         Array.from({ length: NUMBER_DIGITS }, (_, i) => (

@@ -13,6 +13,7 @@ import { Suspense } from "react";
 import { CourseScreen } from "@/components/CourseScreen";
 import { SoloScreen } from "@/features/arcade/SoloScreen";
 import { DuelSkeleton } from "@/features/duel/DuelSkeleton";
+import { edgeToEdge } from "@/features/duel/edgeToEdge";
 import { loadChosenMissedLists } from "@/features/study/server/data/missed";
 import { WordbiesScreen } from "@/features/wordbies/WordbiesScreen";
 import { WordbiesSkeleton } from "@/features/wordbies/WordbiesSkeleton";
@@ -102,6 +103,7 @@ async function Fallback({ game }: { game?: GameId }) {
           t={t}
           plate={arcade ? undefined : modeName(t, game).toUpperCase()}
           arcade={arcade}
+          edge={edgeToEdge(game)}
         />
       )}
     </div>

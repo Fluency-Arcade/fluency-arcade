@@ -25,6 +25,7 @@ import { useSoloDuelSounds } from "../sound/useSoloDuelSounds";
 import { duelCoachGame } from "./duelCoachGame";
 import { DuelModeBar } from "./DuelModeBar";
 import { DuelPlay } from "./DuelPlay";
+import { edgeToEdge } from "./edgeToEdge";
 import { Hud } from "./Hud";
 import { KeyboardTip } from "./KeyboardTip.tsx";
 import { NamePlate } from "./NamePlate";
@@ -100,7 +101,9 @@ export function Duel({
   const dailyLoad = useDailyStatus(pack.meta.id, daily != null && settled);
 
   return (
-    <main className={`${styles.screen} ${arcade ? styles.arcadeScreen : ""}`}>
+    <main
+      className={`${styles.screen} ${arcade ? styles.arcadeScreen : ""} ${edgeToEdge(minigame.id) ? styles.edgeScreen : ""}`}
+    >
       {lost && (
         <div
           key={state.hurtKey}
