@@ -50,6 +50,8 @@ export interface StoredSettings {
   topic: Record<AppWordsGame, Topic | "all">;
   /** Typing race's TOPIC, as it plays sentences only (#1218), and Listening's under SENTENCES, kept apart from its WORDS one as on the web (#1005); a theme only, never a grammar point. */
   sentenceTopic: Record<AppSentenceGame, Topic | "all">;
+  /** The study screen's TOPIC in each pack (#1245), by pack id; a pack left out studies ALL. */
+  studyTopic: Partial<Record<string, Topic>>;
   /** The study screen's TYPE (#1094), one for every deck, Flashcards until picked. */
   studyType: StudyExercise;
   /** Whether the study screen's DIRECTION is on BOTH; off, it is `studyDirection`, the last single direction. */
@@ -59,7 +61,8 @@ export interface StoredSettings {
 }
 
 /** The settings kept for each game apart, under their own keys. */
-export type GameSettings = "ownDifficulty" | "topic" | "sentenceTopic";
+export type GameSettings =
+  "ownDifficulty" | "topic" | "sentenceTopic" | "studyTopic";
 
 /** The settings as the device keeps them: strings, or null for one never stored. */
 export type StoredStrings = Record<
@@ -69,6 +72,7 @@ export type StoredStrings = Record<
   ownDifficulty: Record<AppArcadeGame, string | null>;
   topic: Record<AppWordsGame, string | null>;
   sentenceTopic: Record<AppSentenceGame, string | null>;
+  studyTopic: Partial<Record<string, string | null>>;
 };
 
 /** The difficulty a game plays at: its own once set there, else the shared one. */
@@ -94,12 +98,21 @@ const NUDGE_COUNTS = Array.from(
  */
 export function parseSettings(stored: StoredStrings): StoredSettings {
   const ownDifficulty: StoredSettings["ownDifficulty"] = {};
+  const studyTopic: StoredSettings["studyTopic"] = {};
 
   for (const game of APP_ARCADE_GAMES) {
     const own = DIFFICULTIES.find((d) => d === stored.ownDifficulty[game]);
 
     if (own != null) {
       ownDifficulty[game] = own;
+    }
+  }
+
+  for (const [packId, kept] of Object.entries(stored.studyTopic)) {
+    const topic = TOPICS.find((t) => t === kept);
+
+    if (topic) {
+      studyTopic[packId] = topic;
     }
   }
 
@@ -130,6 +143,7 @@ export function parseSettings(stored: StoredStrings): StoredSettings {
       "typing-race": topicOf(stored.sentenceTopic["typing-race"]),
       listening: topicOf(stored.sentenceTopic.listening),
     },
+    studyTopic,
     studyType:
       STUDY_EXERCISES.find((e) => e === stored.studyType) ?? "flashcards",
     studyBoth: stored.studyBoth === "both" ? "both" : "one",

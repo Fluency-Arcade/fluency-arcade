@@ -15,6 +15,7 @@ import type { StudyDirection } from "@fluency-arcade/core/features/study/studyOp
 import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
 import type { StudyShelf } from "@fluency-arcade/core/features/study/studyShelf";
 import type { Difficulty } from "@fluency-arcade/core/game/types";
+import type { Topic } from "@fluency-arcade/core/packs/topics";
 import { type QueryClient, queryOptions } from "@tanstack/react-query";
 import { randomUUID } from "expo-crypto";
 
@@ -49,9 +50,10 @@ export const studyShelfQuery = (packId: string) =>
     },
   });
 
-/** What a session is dealt from (#1094): its study set, direction (BOTH for Flashcards), difficulty, exercise and size, SCENE's scene and MISSED's items (left out, LAST GAME's). */
+/** What a session is dealt from (#1094): its study set, its TOPIC (#1245; left out, ALL), direction (BOTH for Flashcards), difficulty, exercise and size, SCENE's scene and MISSED's items (left out, LAST GAME's). */
 export type Deal = {
   set: StudySet;
+  topic?: Topic;
   direction: StudyDirection;
   difficulty: Difficulty;
   exercise: StudyExercise;

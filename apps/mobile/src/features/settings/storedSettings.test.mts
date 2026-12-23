@@ -30,6 +30,7 @@ const NONE = {
   },
   topic: { wordbies: null, listening: null },
   sentenceTopic: { "typing-race": null, listening: null },
+  studyTopic: {},
   studyType: null,
   studyBoth: null,
   reminder: null,
@@ -50,6 +51,7 @@ describe("parseSettings", () => {
       ownDifficulty: {},
       topic: { wordbies: "all", listening: "all" },
       sentenceTopic: { "typing-race": "all", listening: "all" },
+      studyTopic: {},
       studyType: "flashcards",
       studyBoth: "one",
       reminder: "off",
@@ -69,6 +71,7 @@ describe("parseSettings", () => {
       ownDifficulty: { wordbies: "easy", "typing-race": "hard" },
       topic: { wordbies: "body", listening: "all" },
       sentenceTopic: { "typing-race": "travel", listening: "all" },
+      studyTopic: { "es-en": "food", "ko-en": "home" },
       studyType: "gap-guard",
       studyBoth: "both",
       reminder: "on",
@@ -173,6 +176,16 @@ describe("parseSettings", () => {
         sentenceTopic: { "typing-race": "dragons", listening: "ko-g-eun-neun" },
       }).sentenceTopic,
       { "typing-race": "all", listening: "all" },
+    );
+  });
+
+  it("studies ALL in a pack with no study TOPIC, or one it doesn't know", () => {
+    assert.deepEqual(
+      parseSettings({
+        ...NONE,
+        studyTopic: { "es-en": "all", "fr-en": "dragons", "ko-en": null },
+      }).studyTopic,
+      {},
     );
   });
 

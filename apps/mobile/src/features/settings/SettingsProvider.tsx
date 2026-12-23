@@ -16,6 +16,7 @@ import {
   readSettings,
   saveOwnDifficulty,
   saveSetting,
+  saveStudyTopic,
   saveTopic,
 } from "./deviceSettings";
 import {
@@ -40,6 +41,8 @@ interface Settings extends StoredSettings {
   /** Sets the study screen's TYPE, and whether DIRECTION is on BOTH. */
   setStudyType: (type: StudyExercise) => void;
   setStudyBoth: (both: "one" | "both") => void;
+  /** Sets the study screen's TOPIC in a pack (#1245). */
+  setStudyTopic: (packId: string, topic: Topic | "all") => void;
   setListeningText: (listeningText: RaceText) => void;
   setSoundOn: (on: boolean) => void;
   setStoryDifficulty: (difficulty: StoryDifficulty) => void;
@@ -115,6 +118,16 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
         setStudyDirection: (direction) => set("studyDirection", direction),
         setStudyType: (type) => set("studyType", type),
         setStudyBoth: (both) => set("studyBoth", both),
+        setStudyTopic: (packId, topic) => {
+          setSettings((s) => ({
+            ...s,
+            studyTopic: {
+              ...s.studyTopic,
+              [packId]: topic === "all" ? undefined : topic,
+            },
+          }));
+          void saveStudyTopic(packId, topic);
+        },
         setListeningText: (listeningText) =>
           set("listeningText", listeningText),
         setSoundOn: (on) => set("sound", on ? "on" : "off"),

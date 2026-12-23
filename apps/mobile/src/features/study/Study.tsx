@@ -84,7 +84,7 @@ function StudyBoard({
   beside: boolean;
 }) {
   const t = useTranslations();
-  const board = useStudyBoard(shelf, linked, opening);
+  const board = useStudyBoard(pack, shelf, linked, opening);
   const { run, busy, failed, deal, act, close } = useStudyRun(pack, linked);
   const { choice } = board;
   const direction = directionName(t, pack.meta, choice.direction);
@@ -110,6 +110,7 @@ function StudyBoard({
           onMore={() =>
             deal({
               set: run.deal.set,
+              ...(run.deal.topic && { topic: run.deal.topic }),
               direction: run.deal.direction,
               type: "flashcards",
               size: run.deal.size,
