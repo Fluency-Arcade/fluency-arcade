@@ -7,8 +7,10 @@
 import { DIFFICULTIES, DIRECTIONS } from "../../config/game.ts";
 import { type CardAnswer, RATINGS } from "../../game/fsrs/cardOf.ts";
 import type { Difficulty } from "../../game/types.ts";
+import { TOPICS } from "../../packs/topics.ts";
 import type { StudyCard } from "./flashcards.ts";
 import {
+  type DeckCounts,
   SENTENCE_DRILLS,
   type SentenceCounts,
   type StudyDeck,
@@ -74,8 +76,8 @@ function firstFromJson(v: unknown): StudyDeck["first"] | null {
   return first;
 }
 
-/** A deck's word count, sentence-drill counts and first cards (TROUBLE WORDS, LEARNING, JUST MET, SOLID, and the options board's DUE, NEW WORDS and LAST GAME, #1090). */
-function studyDeckFromJson(v: unknown): StudyDeck | null {
+/** A deck's word count, sentence-drill counts and first cards. */
+function deckCountsFromJson(v: unknown): DeckCounts | null {
   if (!isRecord(v) || !isCount(v.words)) {
     return null;
   }
@@ -84,6 +86,45 @@ function studyDeckFromJson(v: unknown): StudyDeck | null {
   const first = firstFromJson(v.first);
 
   return sentences && first ? { words: v.words, sentences, first } : null;
+}
+
+/**
+ * A deck's counts in each topic (#1245), by the topics it knows; one it
+ * doesn't know (from a later server) is left out, and none at all (a
+ * server from before TOPIC) is no topics.
+ */
+function topicsFromJson(v: unknown): StudyDeck["topics"] | null {
+  if (v === undefined) {
+    return {};
+  }
+
+  if (!isRecord(v)) {
+    return null;
+  }
+
+  const topics: StudyDeck["topics"] = {};
+
+  for (const topic of TOPICS) {
+    if (topic in v) {
+      const deck = deckCountsFromJson(v[topic]);
+
+      if (!deck) {
+        return null;
+      }
+
+      topics[topic] = deck;
+    }
+  }
+
+  return topics;
+}
+
+/** A deck's counts, and its counts in each topic (TROUBLE WORDS, LEARNING, JUST MET, SOLID, and the options board's DUE, NEW WORDS and LAST GAME, #1090). */
+function studyDeckFromJson(v: unknown): StudyDeck | null {
+  const deck = deckCountsFromJson(v);
+  const topics = isRecord(v) ? topicsFromJson(v.topics) : null;
+
+  return deck && topics ? { ...deck, topics } : null;
 }
 
 /** One deck for each of `keys`, or null when any is missing or isn't one. */

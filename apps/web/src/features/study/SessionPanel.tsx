@@ -2,8 +2,8 @@
 
 import type { StudyChoice } from "@fluency-arcade/core/features/study/studyBoard";
 import {
+  type DeckCounts,
   exerciseFirst,
-  type StudyDeck,
 } from "@fluency-arcade/core/features/study/studyExercises";
 import { practiceMinutes } from "@fluency-arcade/core/features/wordbook/dueToday";
 import { modeName } from "@fluency-arcade/core/game/modeName";
@@ -37,7 +37,7 @@ export function SessionPanel({
 }: {
   choice: StudyChoice;
   /** Null while unknown (the shelf didn't load): START still deals. */
-  deck: StudyDeck | null;
+  deck: DeckCounts | null;
   /** DIRECTION as the board shows it. */
   direction: string;
   answerMs: number | null;
@@ -147,7 +147,7 @@ function SessionStart({
  * is only dealt at START, so it shows both sides, the word over its
  * meaning. Waits for the pack's words, inside the screen's one Suspense.
  */
-function Preview({ deck, choice }: { deck: StudyDeck; choice: StudyChoice }) {
+function Preview({ deck, choice }: { deck: DeckCounts; choice: StudyChoice }) {
   const { pack } = useMenuScreen();
   const full = use(loadPack(pack.meta.id));
   const id = exerciseFirst(choice.type, deck);

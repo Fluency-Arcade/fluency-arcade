@@ -12,9 +12,14 @@ import {
   type MinigameId,
   promptKindFor,
 } from "../../game/minigames/shared/ids.ts";
+import {
+  inTopic,
+  offeredTopics,
+} from "../../game/minigames/shared/topicWords.ts";
 import { practiceWords } from "../../game/minigames/word-strike/wordStrikeRounds.ts";
 import type { Direction, PromptKind } from "../../game/types.ts";
 import { askableGaps } from "../../packs/index.ts";
+import type { Topic } from "../../packs/topics.ts";
 import type { LanguagePack } from "../../packs/types.ts";
 
 /** Every study exercise, in the exercise list's order. */
@@ -73,42 +78,61 @@ export function sentenceCounts(
 /** A deck's first card as each exercise deals it: Flashcards and the word drills (`words`), and each sentence drill; left out when it deals none. */
 type DeckFirst = Partial<Record<"words" | SentenceDrill, string>>;
 
-/** A study screen's deck (#1090): its counts as each exercise, and the first card each deals, which the session panel previews. */
-export type StudyDeck = DeckWords & { first: DeckFirst };
+/** A deck's counts as each exercise, and the first card each deals, which the session panel previews. */
+export type DeckCounts = DeckWords & { first: DeckFirst };
+
+/**
+ * A study screen's deck (#1090): its counts, and the same for its words in
+ * each topic the pack offers (#1245), which TOPIC narrows it to; a topic
+ * left out is one the pack doesn't offer.
+ */
+export type StudyDeck = DeckCounts & {
+  topics: Partial<Record<Topic, DeckCounts>>;
+};
 
 /** A deck of `itemIds`, in the order its deal takes them. */
 export function studyDeckOf(
   pack: LanguagePack,
   itemIds: readonly string[],
 ): StudyDeck {
-  const first: DeckFirst = {};
-  const word = itemIds.at(0);
+  const drills = SENTENCE_DRILLS.filter((d) => HAS_CONTENT[d](pack)).map(
+    (d) => [d, sentenceItems(d, pack)] as const,
+  );
+  const countsOf = (ids: readonly string[]): DeckCounts => {
+    const sentences: SentenceCounts = {};
+    const first: DeckFirst = {};
+    const word = ids.at(0);
 
-  if (word !== undefined) {
-    first.words = word;
-  }
-
-  for (const drill of SENTENCE_DRILLS) {
-    const id = HAS_CONTENT[drill](pack)
-      ? exerciseDeal(drill, pack, itemIds, 1).at(0)
-      : undefined;
-
-    if (id !== undefined) {
-      first[drill] = id;
+    if (word !== undefined) {
+      first.words = word;
     }
+
+    for (const [drill, items] of drills) {
+      const asked = ids.filter((id) => items.has(id));
+      const id = asked.at(0);
+
+      sentences[drill] = asked.length;
+
+      if (id !== undefined) {
+        first[drill] = id;
+      }
+    }
+
+    return { words: ids.length, sentences, first };
+  };
+  const topics: StudyDeck["topics"] = {};
+
+  for (const topic of offeredTopics(pack, "words")) {
+    topics[topic] = countsOf(inTopic(pack, topic, itemIds));
   }
 
-  return {
-    words: itemIds.length,
-    sentences: sentenceCounts(pack, itemIds),
-    first,
-  };
+  return { ...countsOf(itemIds), topics };
 }
 
 /** The first card a deck deals as this exercise; undefined for none. */
 export const exerciseFirst = (
   exercise: StudyExercise,
-  deck: StudyDeck,
+  deck: DeckCounts,
 ): string | undefined =>
   deck.first[isSentenceDrill(exercise) ? exercise : "words"];
 

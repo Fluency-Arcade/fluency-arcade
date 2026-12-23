@@ -24,6 +24,17 @@ import type { RaceText } from "../typing-race/raceText.ts";
 export const topicWords = (pack: LanguagePack, topic: Topic): WordItem[] =>
   askableWords(pack).filter((w) => w.topics?.includes(topic));
 
+/** The ids among `itemIds` of the topic's askable words, in their order: study mode's TOPIC (#1245) narrows a deck to them. */
+export function inTopic(
+  pack: LanguagePack,
+  topic: Topic,
+  itemIds: readonly string[],
+): string[] {
+  const inIt = new Set(topicWords(pack, topic).map((w) => w.id));
+
+  return itemIds.filter((id) => inIt.has(id));
+}
+
 /** The pack's askable gap sentences tagged with the topic (by what the whole sentence is about, not its tested item). */
 export const topicGaps = (pack: LanguagePack, topic: Topic): GapPrompt[] =>
   askableGaps(pack).filter((g) => g.topics?.includes(topic));

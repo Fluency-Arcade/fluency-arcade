@@ -18,10 +18,16 @@ import {
 import type { StudyDeck } from "./studyExercises.ts";
 import type { StudyShelf } from "./studyShelf.ts";
 
-const deck = (words: number, gaps = words): StudyDeck => ({
+const counts = (words: number, gaps = words) => ({
   words,
   sentences: { "gap-guard": gaps },
   first: {},
+});
+
+/** A deck of `words` words, `gaps` with a gap sentence, and `food` of them in FOOD AND DRINK (HOME offered, with none). */
+const deck = (words: number, gaps = words, food = 0): StudyDeck => ({
+  ...counts(words, gaps),
+  topics: { food: counts(food), home: counts(0) },
 });
 
 /** A shelf with `due` cards due each way, 30 new words and a last game that missed 6. */
@@ -64,6 +70,8 @@ const state = (over: Partial<BoardState>): BoardState => ({
   storedType: "flashcards",
   chosenSize: null,
   difficulty: "normal",
+  topics: ["food", "home"],
+  storedTopic: "all",
   ...over,
 });
 
@@ -138,6 +146,69 @@ describe("studyBoard", () => {
   });
 });
 
+describe("studyBoard with a topic", () => {
+  const shelf = {
+    ...shelfOf({ toTarget: 0, toBase: 12 }),
+    dueDecks: {
+      toTarget: deck(0),
+      toBase: deck(12, 12, 7),
+      both: deck(12, 12, 7),
+    },
+  };
+
+  it("narrows the deck to the topic's words, and deals it", () => {
+    const board = studyBoard(state({ shelf, storedTopic: "food" }));
+
+    assert.equal(board.topic, "food");
+    assert.equal(board.count, 7);
+    assert.deepEqual(board.choice, {
+      set: "due",
+      direction: "toBase",
+      type: "flashcards",
+      size: 7,
+      topic: "food",
+    });
+  });
+
+  it("plays ALL for a topic the pack doesn't offer", () => {
+    const board = studyBoard(state({ shelf, storedTopic: "travel" }));
+
+    assert.equal(board.topic, "all");
+    assert.equal(board.count, 12);
+    assert.equal(board.choice.topic, undefined);
+  });
+
+  it("skips the decks with none of the topic's words, and the drills it has too few for", () => {
+    const board = studyBoard(
+      state({ shelf, storedTopic: "home", storedType: "gap-guard" }),
+    );
+
+    assert.equal(board.open.deck("due"), false);
+    assert.equal(board.open.deck("new"), false);
+    assert.equal(board.open.type("gap-guard"), false);
+    assert.equal(board.choice.type, "flashcards");
+  });
+
+  it("has no TOPIC row in a pack with no topics", () => {
+    assert.equal(studyBoard(state({})).open.row("topic"), true);
+    assert.equal(studyBoard(state({ topics: [] })).open.row("topic"), false);
+    assert.equal(
+      studyBoard(state({ topics: [], storedTopic: "food" })).topic,
+      "all",
+    );
+  });
+
+  it("steps TOPIC from ALL through the pack's topics and round", () => {
+    const step = (storedTopic: string, delta: 1 | -1) =>
+      stepBoard(studyBoard(state({ shelf, storedTopic })), "topic", delta);
+
+    assert.deepEqual(step("all", 1), { row: "topic", topic: "food" });
+    assert.deepEqual(step("food", 1), { row: "topic", topic: "home" });
+    assert.deepEqual(step("home", 1), { row: "topic", topic: "all" });
+    assert.deepEqual(step("all", -1), { row: "topic", topic: "home" });
+  });
+});
+
 describe("stepBoard", () => {
   it("steps DIRECTION past BOTH under a drill", () => {
     const board = studyBoard(state({ storedType: "word-strike" }));
@@ -171,6 +242,20 @@ describe("openingSet", () => {
     assert.equal(openingSet(null, shelfOf({ toTarget: 1, toBase: 0 })), "due");
     assert.equal(openingSet(null, none), "new");
     assert.equal(openingSet(null, null), "due");
+  });
+
+  it("opens on NEW WORDS when nothing in the topic is due", () => {
+    const due = shelfOf({ toTarget: 3, toBase: 0 });
+
+    assert.equal(openingSet(null, due, "food"), "new");
+    assert.equal(
+      openingSet(
+        null,
+        { ...due, dueDecks: { ...due.dueDecks, both: deck(3, 3, 1) } },
+        "food",
+      ),
+      "due",
+    );
   });
 });
 
@@ -212,6 +297,16 @@ describe("typeOpeningSet", () => {
       ),
       "trouble",
     );
+  });
+
+  it("counts only the topic's words", () => {
+    // 8 due, none of them food; LAST GAME's 6 neither; NEW WORDS' 30 hold 5.
+    const shelf = {
+      ...shelfOf({ toTarget: 8, toBase: 0 }),
+      newDecks: { easy: deck(30), normal: deck(30, 30, 5), hard: deck(30) },
+    };
+
+    assert.equal(opening(shelf, "due", { topic: "food" }), "new");
   });
 
   it("keeps the opening deck when no deck can, or the shelf isn't known", () => {

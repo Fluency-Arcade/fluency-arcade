@@ -4,9 +4,11 @@
  * value one ◂ ▸ step picks. The apps keep the choices (remembered or not)
  * and draw the rows.
  */
-import { DIFFICULTIES, STUDY } from "../../config/game.ts";
+import { DIFFICULTIES, SETTING_KEYS, STUDY } from "../../config/game.ts";
 import type { Difficulty, Direction } from "../../game/types.ts";
+import type { Topic } from "../../packs/topics.ts";
 import {
+  type DeckCounts,
   exerciseOpen,
   exerciseWords,
   playedExercise,
@@ -30,6 +32,7 @@ import type { StudyShelf } from "./studyShelf.ts";
 /** The options board's rows, top to bottom (round 72 option A). */
 export const BOARD_ROWS = [
   "deck",
+  "topic",
   "level",
   "direction",
   "size",
@@ -40,9 +43,10 @@ export type BoardRow = (typeof BOARD_ROWS)[number];
 /** The deck a link opened the screen on: a story mode scene's, or a game over's missed words (LAST GAME's, over the shelf's). */
 type BoardLink = { set: "scene" | "missed"; deck: StudyDeck };
 
-/** What START plays: the deck, its direction, the exercise and how many cards. */
+/** What START plays: the deck, the topic it is narrowed to (none: ALL), its direction, the exercise and how many cards. */
 export type StudyChoice = {
   set: StudySet;
+  topic?: Topic;
   direction: StudyDirection;
   type: StudyExercise;
   size: number;
@@ -55,15 +59,35 @@ export const boardSets = (link: StudySet | null): StudySet[] => [
   ...SHELF_SETS,
 ];
 
-/** The deck DECK opens on: the one a link asks for, else DUE when anything is due either way, else NEW WORDS. */
+/** Where a pack's study TOPIC is remembered (#1245), on the web and the device alike. */
+export const studyTopicKey = (packId: string): string =>
+  `${SETTING_KEYS.studyTopic}:${packId}`;
+
+/** The topic a remembered TOPIC plays: it where the pack offers it; undefined (ALL) for ALL or any other. */
+export const boardTopic = (
+  topics: readonly Topic[],
+  stored: string,
+): Topic | undefined => topics.find((t) => t === stored);
+
+/** A deck narrowed to a topic's words (#1245); the deck itself under ALL (no topic). */
+function topicDeck(deck: StudyDeck, topic: Topic | undefined): DeckCounts {
+  return topic ? (deck.topics[topic] ?? NO_WORDS) : deck;
+}
+
+/** The deck DECK opens on: the one a link asks for, else DUE when anything (in the topic) is due either way, else NEW WORDS. */
 export const openingSet = (
   asked: StudySet | null,
   shelf: StudyShelf | null,
+  topic?: Topic,
 ): StudySet =>
-  asked ?? (shelf && shelf.dueDecks.both.words === 0 ? "new" : "due");
+  asked ??
+  (shelf && topicDeck(shelf.dueDecks.both, topic).words === 0 ? "new" : "due");
+
+/** A deck with nothing to deal. */
+const NO_WORDS: DeckCounts = { words: 0, sentences: {}, first: {} };
 
 /** LAST GAME before the account's first game: nothing to deal. */
-const NO_GAME: StudyDeck = { words: 0, sentences: {}, first: {} };
+const NO_GAME: StudyDeck = { ...NO_WORDS, topics: {} };
 
 /**
  * A deck as the board deals it: DUE in the direction (BOTH's own), NEW
@@ -116,12 +140,16 @@ export function typeOpeningSet(
     link: BoardLink | null;
     direction: StudyDirection;
     difficulty: Difficulty;
+    topic?: Topic;
   },
 ): StudySet {
   const playable = (set: StudySet) => {
     const deck = boardDeck(set, s.shelf, s.link, s.direction, s.difficulty);
 
-    return deck === null || exerciseOpen(type, exerciseWords(type, deck));
+    return (
+      deck === null ||
+      exerciseOpen(type, exerciseWords(type, topicDeck(deck, s.topic)))
+    );
   };
 
   return playable(opened)
@@ -130,7 +158,7 @@ export function typeOpeningSet(
 }
 
 /** Whether a deck has words to deal, or isn't known (the shelf didn't load), so START still deals. */
-export const hasWords = (deck: StudyDeck | null): boolean =>
+export const hasWords = (deck: DeckCounts | null): boolean =>
   deck === null || deck.words > 0;
 
 /** The board's choices as the app keeps them. */
@@ -150,6 +178,9 @@ export type BoardState = {
   /** SIZE as moved; null until it is. */
   chosenSize: number | null;
   difficulty: Difficulty;
+  /** The topics the pack offers (`offeredTopics` with WORDS; none: no TOPIC row), and the remembered TOPIC: a topic id, or `all`. */
+  topics: readonly Topic[];
+  storedTopic: string;
 };
 
 /**
@@ -157,12 +188,15 @@ export type BoardState = {
  * with cards due when the remembered one has none, until DIRECTION is
  * stepped), BOTH only under Flashcards, TYPE back to Flashcards for a deck
  * too small for the drill, SIZE at `STUDY.size` (all of a game over's
- * missed words) held to the deck; and which values each row can take: an
- * empty deck, a type the deck has too few words for and BOTH under a drill
- * are skipped, and LEVEL is greyed off NEW WORDS.
+ * missed words) held to the deck; TOPIC (#1245) narrowing every deck to
+ * its words, ALL for a topic the pack doesn't offer; and which values each
+ * row can take: an empty deck, a type the deck has too few words for and
+ * BOTH under a drill are skipped, LEVEL is greyed off NEW WORDS, and a
+ * pack with no topics has no TOPIC row.
  */
 export function studyBoard(s: BoardState) {
   const { shelf, link, set, difficulty } = s;
+  const topic = boardTopic(s.topics, s.storedTopic);
   const single =
     s.wayPicked || s.openedOn !== "due" || shelf === null
       ? s.remembered
@@ -172,8 +206,11 @@ export function studyBoard(s: BoardState) {
         });
   const direction: StudyDirection =
     s.both && s.storedType === "flashcards" ? "both" : single;
-  const deckOf = (d: StudySet) =>
-    boardDeck(d, shelf, link, direction, difficulty);
+  const deckOf = (d: StudySet) => {
+    const whole = boardDeck(d, shelf, link, direction, difficulty);
+
+    return whole && topicDeck(whole, topic);
+  };
   const deck = deckOf(set);
   const type = playedExercise(s.storedType, deck);
   const count = exerciseWords(type, deck);
@@ -186,7 +223,13 @@ export function studyBoard(s: BoardState) {
           link?.set === "missed" && set === "missed",
           type,
         );
-  const choice: StudyChoice = { set, direction, type, size };
+  const choice: StudyChoice = {
+    set,
+    ...(topic && { topic }),
+    direction,
+    type,
+    size,
+  };
 
   return {
     choice,
@@ -194,13 +237,16 @@ export function studyBoard(s: BoardState) {
     deck,
     count,
     sets: boardSets(link?.set ?? null),
+    topic: topic ?? ("all" as const),
+    topicValues: ["all", ...s.topics] as const,
     difficulty,
     open: {
       deck: (d: StudySet) => hasWords(deckOf(d)),
       type: (e: StudyExercise) =>
         deck === null || exerciseOpen(e, exerciseWords(e, deck)),
       direction: (d: StudyDirection) => directionOpen(d, type),
-      row: (r: BoardRow) => r !== "level" || set === "new",
+      row: (r: BoardRow) =>
+        r === "topic" ? s.topics.length > 0 : r !== "level" || set === "new",
     },
   };
 }
@@ -210,6 +256,7 @@ export type StudyBoard = ReturnType<typeof studyBoard>;
 /** What one ◂ ▸ step on a row picks. */
 export type BoardStep =
   | { row: "deck"; set: StudySet }
+  | { row: "topic"; topic: Topic | "all" }
   | { row: "level"; difficulty: Difficulty }
   | { row: "direction"; direction: StudyDirection }
   | { row: "size"; size: number }
@@ -232,6 +279,11 @@ export function stepBoard(
       return {
         row,
         set: stepValue(board.sets, choice.set, delta, open.deck),
+      };
+    case "topic":
+      return {
+        row,
+        topic: stepValue(board.topicValues, board.topic, delta, () => true),
       };
     case "level":
       return {

@@ -30,28 +30,53 @@ const SHELF = {
     words: 6,
     sentences: { "gap-guard": 2 },
     first: { words: "gato.cat", "gap-guard": "perro.dog" },
+    topics: {
+      food: { words: 2, sentences: { "gap-guard": 1 }, first: {} },
+    },
   },
-  learning: { words: 0, sentences: {}, first: {} },
+  learning: { words: 0, sentences: {}, first: {}, topics: {} },
   justMet: {
     words: 3,
     sentences: { "sentence-building": 1 },
     first: { words: "gato.cat", "sentence-building": "gato.cat" },
+    topics: {},
   },
-  solid: { words: 0, sentences: {}, first: {} },
+  solid: { words: 0, sentences: {}, first: {}, topics: {} },
   dueDecks: {
-    toTarget: { words: 1, sentences: {}, first: { words: "gato.cat" } },
-    toBase: { words: 0, sentences: {}, first: {} },
-    both: { words: 1, sentences: {}, first: { words: "gato.cat" } },
+    toTarget: {
+      words: 1,
+      sentences: {},
+      first: { words: "gato.cat" },
+      topics: {},
+    },
+    toBase: { words: 0, sentences: {}, first: {}, topics: {} },
+    both: { words: 1, sentences: {}, first: { words: "gato.cat" }, topics: {} },
   },
   newDecks: {
-    easy: { words: 10, sentences: {}, first: { words: "perro.dog" } },
-    normal: { words: 20, sentences: {}, first: { words: "perro.dog" } },
-    hard: { words: 30, sentences: {}, first: { words: "perro.dog" } },
+    easy: {
+      words: 10,
+      sentences: {},
+      first: { words: "perro.dog" },
+      topics: {},
+    },
+    normal: {
+      words: 20,
+      sentences: {},
+      first: { words: "perro.dog" },
+      topics: {},
+    },
+    hard: {
+      words: 30,
+      sentences: {},
+      first: { words: "perro.dog" },
+      topics: {},
+    },
   },
   lastGame: {
     words: 1,
     sentences: {},
     first: { words: "gato.cat" },
+    topics: {},
   },
 };
 
@@ -67,6 +92,31 @@ describe("studyShelfFromJson", () => {
     const shelf = { ...SHELF, lastGame: null };
 
     assert.deepEqual(studyShelfFromJson(shelf), shelf);
+  });
+
+  it("reads a deck from before TOPIC (#1245) as one with no topics", () => {
+    const trouble = {
+      words: SHELF.trouble.words,
+      sentences: SHELF.trouble.sentences,
+      first: SHELF.trouble.first,
+    };
+
+    assert.deepEqual(studyShelfFromJson({ ...SHELF, trouble })?.trouble, {
+      ...trouble,
+      topics: {},
+    });
+  });
+
+  it("leaves out a topic it doesn't know", () => {
+    const trouble = {
+      ...SHELF.trouble,
+      topics: { ...SHELF.trouble.topics, space: SHELF.trouble.topics.food },
+    };
+
+    assert.deepEqual(
+      studyShelfFromJson({ ...SHELF, trouble })?.trouble,
+      SHELF.trouble,
+    );
   });
 
   for (const [name, bad] of [
@@ -113,6 +163,13 @@ describe("studyShelfFromJson", () => {
       { ...SHELF, dueDecks: { ...SHELF.dueDecks, both: undefined } },
     ],
     ["no NEW WORDS decks", { ...SHELF, newDecks: undefined }],
+    [
+      "a topic's deck with no word count",
+      {
+        ...SHELF,
+        trouble: { ...SHELF.trouble, topics: { food: { sentences: {} } } },
+      },
+    ],
     [
       "a LAST GAME with no count",
       { ...SHELF, lastGame: { ...SHELF.lastGame, words: "1" } },
