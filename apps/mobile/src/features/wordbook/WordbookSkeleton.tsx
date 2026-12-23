@@ -87,12 +87,12 @@ export function WordbookSkeleton() {
   );
 }
 
-/** WEAKEST TOPIC's or TRIPS YOU UP's caption, blocks for its name and figure line, and PLAY's. */
-function NamePart({ caption }: { caption: string }) {
+/** WEAKEST TOPIC's or TRIPS YOU UP's caption, blocks for its name and figure line, and PLAY's, in the part's row (`tripsRow`, TRIPS YOU UP's taller one). */
+function NamePart({ caption, trips }: { caption: string; trips?: boolean }) {
   return (
     <View style={focusStyles.part}>
       <Text style={boardStyles.caption}>{caption}</Text>
-      <View style={focusStyles.weakRow}>
+      <View style={[focusStyles.weakRow, trips && focusStyles.tripsRow]}>
         <View style={focusStyles.weakTopic}>
           <View style={[styles.block, styles.weakName]} />
           <View style={[styles.block, styles.weakSolid]} />
@@ -139,7 +139,7 @@ function FocusSkeleton() {
         </View>
       </View>
       <NamePart caption={t("wordbook.focus.weakTopicTitle")} />
-      <NamePart caption={t("wordbook.focus.tripsTitle")} />
+      <NamePart caption={t("wordbook.focus.tripsTitle")} trips />
     </View>
   );
 }

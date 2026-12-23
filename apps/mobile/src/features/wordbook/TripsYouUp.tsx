@@ -65,12 +65,12 @@ export function TripsYouUp({
       <Text accessibilityRole="header" style={boardStyles.caption}>
         {t("wordbook.focus.tripsTitle")}
       </Text>
-      <View style={focusStyles.weakRow}>
+      <View style={[focusStyles.weakRow, focusStyles.tripsRow]}>
         <View style={focusStyles.weakTopic}>
           <Text numberOfLines={2} style={focusStyles.weakName}>
             {name.toUpperCase()}
           </Text>
-          <Text style={focusStyles.weakSolid}>
+          <Text numberOfLines={2} style={focusStyles.weakSolid}>
             {t(
               way === "typing"
                 ? "wordbook.focus.tripsTyping"

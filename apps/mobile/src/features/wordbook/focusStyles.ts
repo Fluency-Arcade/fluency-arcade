@@ -43,6 +43,9 @@ export const focusStyles = StyleSheet.create({
     gap: 12,
     minHeight: 60,
   },
+  // TRIPS YOU UP's row: two lines of name and two of figures, as the
+  // longest in every interface language take on a 320dp phone.
+  tripsRow: { minHeight: 2 * 20 + 4 + 2 * 15 },
   weakTopic: { flexShrink: 1, gap: 4, minWidth: 0 },
   // Up to two lines, which the row keeps room for, so a long name fits on a 320dp phone.
   weakName: {
