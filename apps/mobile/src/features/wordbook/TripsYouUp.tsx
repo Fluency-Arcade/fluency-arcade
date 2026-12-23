@@ -9,6 +9,7 @@ import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { PixelButton } from "@/components/ui/PixelButton";
+import { useSpeaks } from "@/game/minigames/listening/useDeviceVoices";
 import { useInFlight } from "@/lib/useInFlight";
 
 import { boardStyles } from "./boardStyles";
@@ -54,6 +55,8 @@ export function TripsYouUp({
       ? t(`wordbook.focus.ways.${way}`)
       : focusKindName(way, pack, t);
   const { href, game } = PLAY[way];
+  // Dance-off needs a voice, as on ARCADE: without one PLAY shows disabled.
+  const speaks = useSpeaks(pack.meta.target.code);
   // One run a press: a double tap would push the game twice.
   const opening = useInFlight<true>();
 
@@ -84,6 +87,7 @@ export function TripsYouUp({
           accessibilityLabel={t(`wordbook.focus.tripsPlayAria.${game}`, {
             name: name.toLowerCase(),
           })}
+          disabled={way === "listening" && !speaks}
           onPress={() => {
             if (opening.start(true)) {
               router.push(href);
