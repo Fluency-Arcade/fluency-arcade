@@ -22,8 +22,9 @@ const FSRS_RATING = {
 
 /**
  * One answer from the round log: right, or a miss (wrong or too slow), and
- * a flashcard's rating; null or left out for a game's round, which counts
- * right as Good and a miss as Again.
+ * its rating (a flashcard's, or Hard for a right answer picked from four,
+ * #1246); null or left out for any other round, which counts right as Good
+ * and a miss as Again.
  */
 export interface CardAnswer {
   at: Date;
