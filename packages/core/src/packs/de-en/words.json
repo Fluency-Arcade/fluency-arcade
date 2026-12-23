@@ -2,6 +2,7 @@
   {
     "id": "ich.i",
     "kind": "word",
+    "wordType": "other",
     "target": "ich",
     "base": [
       "I"
@@ -11,6 +12,7 @@
   {
     "id": "du.you",
     "kind": "word",
+    "wordType": "other",
     "target": "du",
     "base": [
       "you (informal, one person)"
@@ -20,6 +22,7 @@
   {
     "id": "er.he",
     "kind": "word",
+    "wordType": "other",
     "target": "er",
     "base": [
       "he"
@@ -29,6 +32,7 @@
   {
     "id": "sie.she",
     "kind": "word",
+    "wordType": "other",
     "target": "sie (she)",
     "base": [
       "she"
@@ -38,6 +42,7 @@
   {
     "id": "sie.they",
     "kind": "word",
+    "wordType": "other",
     "target": "sie (they)",
     "base": [
       "they"
@@ -47,6 +52,7 @@
   {
     "id": "es.it",
     "kind": "word",
+    "wordType": "other",
     "target": "es",
     "base": [
       "it"
@@ -56,6 +62,7 @@
   {
     "id": "wir.we",
     "kind": "word",
+    "wordType": "other",
     "target": "wir",
     "base": [
       "we"
@@ -65,6 +72,7 @@
   {
     "id": "ihr.you",
     "kind": "word",
+    "wordType": "other",
     "target": "ihr (you all)",
     "base": [
       "you (informal, several people)"
@@ -74,6 +82,7 @@
   {
     "id": "sie.you",
     "kind": "word",
+    "wordType": "other",
     "target": "Sie (formal you)",
     "base": [
       "you (formal)"
@@ -83,6 +92,7 @@
   {
     "id": "mich.me",
     "kind": "word",
+    "wordType": "other",
     "target": "mich",
     "base": [
       "me (object)"
@@ -92,6 +102,7 @@
   {
     "id": "mir.me",
     "kind": "word",
+    "wordType": "other",
     "target": "mir",
     "base": [
       "me (to me)"
@@ -101,6 +112,7 @@
   {
     "id": "dich.you",
     "kind": "word",
+    "wordType": "other",
     "target": "dich",
     "base": [
       "you (object, informal)"
@@ -110,6 +122,7 @@
   {
     "id": "uns.us",
     "kind": "word",
+    "wordType": "other",
     "target": "uns",
     "base": [
       "us"
@@ -119,6 +132,7 @@
   {
     "id": "ja.yes",
     "kind": "word",
+    "wordType": "other",
     "target": "ja",
     "base": [
       "yes"
@@ -128,6 +142,7 @@
   {
     "id": "nein.no",
     "kind": "word",
+    "wordType": "other",
     "target": "nein",
     "base": [
       "no (as an answer)"
@@ -137,6 +152,7 @@
   {
     "id": "nicht.not",
     "kind": "word",
+    "wordType": "other",
     "target": "nicht",
     "base": [
       "not"
@@ -146,6 +162,7 @@
   {
     "id": "kein.no",
     "kind": "word",
+    "wordType": "other",
     "target": "kein",
     "base": [
       "no (not any)"
@@ -155,6 +172,7 @@
   {
     "id": "und.and",
     "kind": "word",
+    "wordType": "other",
     "target": "und",
     "base": [
       "and"
@@ -164,6 +182,7 @@
   {
     "id": "oder.or",
     "kind": "word",
+    "wordType": "other",
     "target": "oder",
     "base": [
       "or"
@@ -173,6 +192,7 @@
   {
     "id": "aber.but",
     "kind": "word",
+    "wordType": "other",
     "target": "aber",
     "base": [
       "but"
@@ -182,6 +202,7 @@
   {
     "id": "weil.because",
     "kind": "word",
+    "wordType": "other",
     "target": "weil",
     "base": [
       "because (verb to the end)"
@@ -191,6 +212,7 @@
   {
     "id": "wenn.if",
     "kind": "word",
+    "wordType": "other",
     "target": "wenn",
     "base": [
       "if",
@@ -201,6 +223,7 @@
   {
     "id": "dass.that",
     "kind": "word",
+    "wordType": "other",
     "target": "dass",
     "base": [
       "that (conjunction)"
@@ -210,6 +233,7 @@
   {
     "id": "auch.also",
     "kind": "word",
+    "wordType": "other",
     "target": "auch",
     "base": [
       "also",
@@ -220,6 +244,7 @@
   {
     "id": "nur.only",
     "kind": "word",
+    "wordType": "other",
     "target": "nur",
     "base": [
       "only",
@@ -230,6 +255,7 @@
   {
     "id": "noch.still",
     "kind": "word",
+    "wordType": "other",
     "target": "noch",
     "base": [
       "still",
@@ -240,6 +266,7 @@
   {
     "id": "schon.already",
     "kind": "word",
+    "wordType": "other",
     "target": "schon",
     "base": [
       "already"
@@ -249,6 +276,7 @@
   {
     "id": "sehr.very",
     "kind": "word",
+    "wordType": "other",
     "target": "sehr",
     "base": [
       "very"
@@ -258,6 +286,7 @@
   {
     "id": "mehr.more",
     "kind": "word",
+    "wordType": "other",
     "target": "mehr",
     "base": [
       "more"
@@ -267,6 +296,7 @@
   {
     "id": "viel.much",
     "kind": "word",
+    "wordType": "other",
     "target": "viel",
     "base": [
       "much",
@@ -277,6 +307,7 @@
   {
     "id": "wenig.little",
     "kind": "word",
+    "wordType": "other",
     "target": "wenig",
     "base": [
       "little (not much)"
@@ -286,6 +317,7 @@
   {
     "id": "alle.all",
     "kind": "word",
+    "wordType": "other",
     "target": "alle",
     "base": [
       "all",
@@ -296,6 +328,7 @@
   {
     "id": "alles.everything",
     "kind": "word",
+    "wordType": "other",
     "target": "alles",
     "base": [
       "everything"
@@ -305,6 +338,7 @@
   {
     "id": "nichts.nothing",
     "kind": "word",
+    "wordType": "other",
     "target": "nichts",
     "base": [
       "nothing"
@@ -314,6 +348,7 @@
   {
     "id": "etwas.something",
     "kind": "word",
+    "wordType": "other",
     "target": "etwas",
     "base": [
       "something"
@@ -323,6 +358,7 @@
   {
     "id": "jemand.someone",
     "kind": "word",
+    "wordType": "other",
     "target": "jemand",
     "base": [
       "someone",
@@ -333,6 +369,7 @@
   {
     "id": "niemand.nobody",
     "kind": "word",
+    "wordType": "other",
     "target": "niemand",
     "base": [
       "nobody",
@@ -343,6 +380,7 @@
   {
     "id": "man.one",
     "kind": "word",
+    "wordType": "other",
     "target": "man",
     "base": [
       "one (people in general)",
@@ -353,6 +391,7 @@
   {
     "id": "hier.here",
     "kind": "word",
+    "wordType": "other",
     "target": "hier",
     "base": [
       "here"
@@ -362,6 +401,7 @@
   {
     "id": "da.there",
     "kind": "word",
+    "wordType": "other",
     "target": "da",
     "base": [
       "there (at that spot)"
@@ -371,6 +411,7 @@
   {
     "id": "dort.there",
     "kind": "word",
+    "wordType": "other",
     "target": "dort",
     "base": [
       "there (over there)"
@@ -380,6 +421,7 @@
   {
     "id": "wo.where",
     "kind": "word",
+    "wordType": "other",
     "target": "wo",
     "base": [
       "where"
@@ -389,6 +431,7 @@
   {
     "id": "wohin.where-to",
     "kind": "word",
+    "wordType": "other",
     "target": "wohin",
     "base": [
       "where to"
@@ -398,6 +441,7 @@
   {
     "id": "woher.where-from",
     "kind": "word",
+    "wordType": "other",
     "target": "woher",
     "base": [
       "where from"
@@ -407,6 +451,7 @@
   {
     "id": "wann.when",
     "kind": "word",
+    "wordType": "other",
     "target": "wann",
     "base": [
       "when (in questions)"
@@ -416,6 +461,7 @@
   {
     "id": "wie.how",
     "kind": "word",
+    "wordType": "other",
     "target": "wie",
     "base": [
       "how",
@@ -426,6 +472,7 @@
   {
     "id": "was.what",
     "kind": "word",
+    "wordType": "other",
     "target": "was",
     "base": [
       "what"
@@ -435,6 +482,7 @@
   {
     "id": "wer.who",
     "kind": "word",
+    "wordType": "other",
     "target": "wer",
     "base": [
       "who"
@@ -444,6 +492,7 @@
   {
     "id": "warum.why",
     "kind": "word",
+    "wordType": "other",
     "target": "warum",
     "base": [
       "why (for what reason)"
@@ -453,6 +502,7 @@
   {
     "id": "wieso.why",
     "kind": "word",
+    "wordType": "other",
     "target": "wieso",
     "base": [
       "why (how come)"
@@ -462,6 +512,7 @@
   {
     "id": "welcher.which",
     "kind": "word",
+    "wordType": "other",
     "target": "welcher",
     "base": [
       "which"
@@ -471,6 +522,7 @@
   {
     "id": "immer.always",
     "kind": "word",
+    "wordType": "other",
     "target": "immer",
     "base": [
       "always"
@@ -480,6 +532,7 @@
   {
     "id": "nie.never",
     "kind": "word",
+    "wordType": "other",
     "target": "nie",
     "base": [
       "never"
@@ -489,6 +542,7 @@
   {
     "id": "oft.often",
     "kind": "word",
+    "wordType": "other",
     "target": "oft",
     "base": [
       "often"
@@ -498,6 +552,7 @@
   {
     "id": "manchmal.sometimes",
     "kind": "word",
+    "wordType": "other",
     "target": "manchmal",
     "base": [
       "sometimes"
@@ -507,6 +562,7 @@
   {
     "id": "heute.today",
     "kind": "word",
+    "wordType": "other",
     "target": "heute",
     "base": [
       "today"
@@ -517,6 +573,7 @@
   {
     "id": "morgen.tomorrow",
     "kind": "word",
+    "wordType": "other",
     "target": "morgen (tomorrow)",
     "base": [
       "tomorrow"
@@ -526,6 +583,7 @@
   {
     "id": "gestern.yesterday",
     "kind": "word",
+    "wordType": "other",
     "target": "gestern",
     "base": [
       "yesterday"
@@ -535,6 +593,7 @@
   {
     "id": "jetzt.now",
     "kind": "word",
+    "wordType": "other",
     "target": "jetzt",
     "base": [
       "now"
@@ -544,6 +603,7 @@
   {
     "id": "dann.then",
     "kind": "word",
+    "wordType": "other",
     "target": "dann",
     "base": [
       "then"
@@ -553,6 +613,7 @@
   {
     "id": "später.later",
     "kind": "word",
+    "wordType": "other",
     "target": "später",
     "base": [
       "later"
@@ -562,6 +623,7 @@
   {
     "id": "früh.early",
     "kind": "word",
+    "wordType": "adjective",
     "target": "früh",
     "base": [
       "early"
@@ -571,6 +633,7 @@
   {
     "id": "spät.late",
     "kind": "word",
+    "wordType": "adjective",
     "target": "spät",
     "base": [
       "late (not early)"
@@ -580,6 +643,7 @@
   {
     "id": "bald.soon",
     "kind": "word",
+    "wordType": "other",
     "target": "bald",
     "base": [
       "soon"
@@ -589,6 +653,7 @@
   {
     "id": "gleich.right-away",
     "kind": "word",
+    "wordType": "other",
     "target": "gleich",
     "base": [
       "right away",
@@ -599,6 +664,7 @@
   {
     "id": "wieder.again",
     "kind": "word",
+    "wordType": "other",
     "target": "wieder",
     "base": [
       "again"
@@ -608,6 +674,7 @@
   {
     "id": "zusammen.together",
     "kind": "word",
+    "wordType": "other",
     "target": "zusammen",
     "base": [
       "together"
@@ -617,6 +684,7 @@
   {
     "id": "allein.alone",
     "kind": "word",
+    "wordType": "adjective",
     "target": "allein",
     "base": [
       "alone"
@@ -626,6 +694,7 @@
   {
     "id": "gern.gladly",
     "kind": "word",
+    "wordType": "other",
     "target": "gern",
     "base": [
       "gladly",
@@ -636,6 +705,7 @@
   {
     "id": "vielleicht.maybe",
     "kind": "word",
+    "wordType": "other",
     "target": "vielleicht",
     "base": [
       "maybe",
@@ -646,6 +716,7 @@
   {
     "id": "natürlich.of-course",
     "kind": "word",
+    "wordType": "other",
     "target": "natürlich",
     "base": [
       "of course",
@@ -656,6 +727,7 @@
   {
     "id": "bitte.please",
     "kind": "word",
+    "wordType": "other",
     "target": "bitte (please)",
     "base": [
       "please",
@@ -667,6 +739,7 @@
   {
     "id": "danke.thanks",
     "kind": "word",
+    "wordType": "other",
     "target": "danke",
     "base": [
       "thanks",
@@ -678,6 +751,7 @@
   {
     "id": "hallo.hello",
     "kind": "word",
+    "wordType": "other",
     "target": "hallo",
     "base": [
       "hello"
@@ -691,6 +765,7 @@
   {
     "id": "tschüss.bye",
     "kind": "word",
+    "wordType": "other",
     "target": "tschüss",
     "base": [
       "bye",
@@ -701,6 +776,7 @@
   {
     "id": "gut.good",
     "kind": "word",
+    "wordType": "adjective",
     "target": "gut",
     "base": [
       "good",
@@ -711,6 +787,7 @@
   {
     "id": "schlecht.bad",
     "kind": "word",
+    "wordType": "adjective",
     "target": "schlecht",
     "base": [
       "bad"
@@ -720,6 +797,7 @@
   {
     "id": "schön.beautiful",
     "kind": "word",
+    "wordType": "adjective",
     "target": "schön",
     "base": [
       "beautiful",
@@ -730,6 +808,7 @@
   {
     "id": "groß.big",
     "kind": "word",
+    "wordType": "adjective",
     "target": "groß",
     "base": [
       "big",
@@ -740,6 +819,7 @@
   {
     "id": "klein.small",
     "kind": "word",
+    "wordType": "adjective",
     "target": "klein",
     "base": [
       "small",
@@ -750,6 +830,7 @@
   {
     "id": "neu.new",
     "kind": "word",
+    "wordType": "adjective",
     "target": "neu",
     "base": [
       "new"
@@ -759,6 +840,7 @@
   {
     "id": "alt.old",
     "kind": "word",
+    "wordType": "adjective",
     "target": "alt",
     "base": [
       "old"
@@ -768,6 +850,7 @@
   {
     "id": "jung.young",
     "kind": "word",
+    "wordType": "adjective",
     "target": "jung",
     "base": [
       "young"
@@ -777,6 +860,7 @@
   {
     "id": "lang.long",
     "kind": "word",
+    "wordType": "adjective",
     "target": "lang",
     "base": [
       "long"
@@ -786,6 +870,7 @@
   {
     "id": "kurz.short",
     "kind": "word",
+    "wordType": "adjective",
     "target": "kurz",
     "base": [
       "short (length)"
@@ -795,6 +880,7 @@
   {
     "id": "hoch.high",
     "kind": "word",
+    "wordType": "adjective",
     "target": "hoch",
     "base": [
       "high"
@@ -804,6 +890,7 @@
   {
     "id": "schnell.fast",
     "kind": "word",
+    "wordType": "adjective",
     "target": "schnell",
     "base": [
       "fast",
@@ -814,6 +901,7 @@
   {
     "id": "langsam.slow",
     "kind": "word",
+    "wordType": "adjective",
     "target": "langsam",
     "base": [
       "slow"
@@ -823,6 +911,7 @@
   {
     "id": "richtig.right",
     "kind": "word",
+    "wordType": "adjective",
     "target": "richtig",
     "base": [
       "right (correct)",
@@ -833,6 +922,7 @@
   {
     "id": "falsch.wrong",
     "kind": "word",
+    "wordType": "adjective",
     "target": "falsch",
     "base": [
       "wrong",
@@ -843,6 +933,7 @@
   {
     "id": "wichtig.important",
     "kind": "word",
+    "wordType": "adjective",
     "target": "wichtig",
     "base": [
       "important"
@@ -852,6 +943,7 @@
   {
     "id": "einfach.simple",
     "kind": "word",
+    "wordType": "adjective",
     "target": "einfach",
     "base": [
       "simple",
@@ -863,6 +955,7 @@
   {
     "id": "schwer.heavy",
     "kind": "word",
+    "wordType": "adjective",
     "target": "schwer",
     "base": [
       "heavy",
@@ -874,6 +967,7 @@
   {
     "id": "leicht.light",
     "kind": "word",
+    "wordType": "adjective",
     "target": "leicht",
     "base": [
       "light (not heavy)",
@@ -884,6 +978,7 @@
   {
     "id": "viele.many",
     "kind": "word",
+    "wordType": "other",
     "target": "viele",
     "base": [
       "many"
@@ -893,6 +988,7 @@
   {
     "id": "andere.other",
     "kind": "word",
+    "wordType": "other",
     "target": "andere",
     "base": [
       "other"
@@ -902,6 +998,7 @@
   {
     "id": "ganz.whole",
     "kind": "word",
+    "wordType": "adjective",
     "target": "ganz",
     "base": [
       "whole",
@@ -913,6 +1010,7 @@
   {
     "id": "genug.enough",
     "kind": "word",
+    "wordType": "other",
     "target": "genug",
     "base": [
       "enough"
@@ -922,6 +1020,7 @@
   {
     "id": "fertig.finished",
     "kind": "word",
+    "wordType": "adjective",
     "target": "fertig",
     "base": [
       "finished",
@@ -932,6 +1031,7 @@
   {
     "id": "froh.glad",
     "kind": "word",
+    "wordType": "adjective",
     "target": "froh",
     "base": [
       "glad"
@@ -941,6 +1041,7 @@
   {
     "id": "glücklich.happy",
     "kind": "word",
+    "wordType": "adjective",
     "target": "glücklich",
     "base": [
       "happy"
@@ -950,6 +1051,7 @@
   {
     "id": "traurig.sad",
     "kind": "word",
+    "wordType": "adjective",
     "target": "traurig",
     "base": [
       "sad"
@@ -959,6 +1061,7 @@
   {
     "id": "müde.tired",
     "kind": "word",
+    "wordType": "adjective",
     "target": "müde",
     "base": [
       "tired"
@@ -968,6 +1071,7 @@
   {
     "id": "krank.sick",
     "kind": "word",
+    "wordType": "adjective",
     "target": "krank",
     "base": [
       "sick",
@@ -981,6 +1085,7 @@
   {
     "id": "gesund.healthy",
     "kind": "word",
+    "wordType": "adjective",
     "target": "gesund",
     "base": [
       "healthy"
@@ -993,6 +1098,7 @@
   {
     "id": "hungrig.hungry",
     "kind": "word",
+    "wordType": "adjective",
     "target": "hungrig",
     "base": [
       "hungry"
@@ -1005,6 +1111,7 @@
   {
     "id": "heiß.hot",
     "kind": "word",
+    "wordType": "adjective",
     "target": "heiß",
     "base": [
       "hot"
@@ -1014,6 +1121,7 @@
   {
     "id": "kalt.cold",
     "kind": "word",
+    "wordType": "adjective",
     "target": "kalt",
     "base": [
       "cold (not hot)"
@@ -1023,6 +1131,7 @@
   {
     "id": "warm.warm",
     "kind": "word",
+    "wordType": "adjective",
     "target": "warm",
     "base": [
       "warm"
@@ -1032,6 +1141,7 @@
   {
     "id": "schwarz.black",
     "kind": "word",
+    "wordType": "adjective",
     "target": "schwarz",
     "base": [
       "black"
@@ -1041,6 +1151,7 @@
   {
     "id": "weiß.white",
     "kind": "word",
+    "wordType": "adjective",
     "target": "weiß",
     "base": [
       "white"
@@ -1050,6 +1161,7 @@
   {
     "id": "rot.red",
     "kind": "word",
+    "wordType": "adjective",
     "target": "rot",
     "base": [
       "red"
@@ -1059,6 +1171,7 @@
   {
     "id": "blau.blue",
     "kind": "word",
+    "wordType": "adjective",
     "target": "blau",
     "base": [
       "blue"
@@ -1068,6 +1181,7 @@
   {
     "id": "grün.green",
     "kind": "word",
+    "wordType": "adjective",
     "target": "grün",
     "base": [
       "green"
@@ -1077,6 +1191,7 @@
   {
     "id": "gelb.yellow",
     "kind": "word",
+    "wordType": "adjective",
     "target": "gelb",
     "base": [
       "yellow"
@@ -1086,6 +1201,7 @@
   {
     "id": "eins.one",
     "kind": "word",
+    "wordType": "other",
     "target": "eins",
     "base": [
       "one (the number)"
@@ -1095,6 +1211,7 @@
   {
     "id": "zwei.two",
     "kind": "word",
+    "wordType": "other",
     "target": "zwei",
     "base": [
       "two"
@@ -1104,6 +1221,7 @@
   {
     "id": "drei.three",
     "kind": "word",
+    "wordType": "other",
     "target": "drei",
     "base": [
       "three"
@@ -1113,6 +1231,7 @@
   {
     "id": "vier.four",
     "kind": "word",
+    "wordType": "other",
     "target": "vier",
     "base": [
       "four"
@@ -1122,6 +1241,7 @@
   {
     "id": "fünf.five",
     "kind": "word",
+    "wordType": "other",
     "target": "fünf",
     "base": [
       "five"
@@ -1131,6 +1251,7 @@
   {
     "id": "sechs.six",
     "kind": "word",
+    "wordType": "other",
     "target": "sechs",
     "base": [
       "six"
@@ -1140,6 +1261,7 @@
   {
     "id": "sieben.seven",
     "kind": "word",
+    "wordType": "other",
     "target": "sieben",
     "base": [
       "seven"
@@ -1149,6 +1271,7 @@
   {
     "id": "acht.eight",
     "kind": "word",
+    "wordType": "other",
     "target": "acht",
     "base": [
       "eight"
@@ -1158,6 +1281,7 @@
   {
     "id": "neun.nine",
     "kind": "word",
+    "wordType": "other",
     "target": "neun",
     "base": [
       "nine"
@@ -1167,6 +1291,7 @@
   {
     "id": "zehn.ten",
     "kind": "word",
+    "wordType": "other",
     "target": "zehn",
     "base": [
       "ten"
@@ -1176,6 +1301,7 @@
   {
     "id": "erste.first",
     "kind": "word",
+    "wordType": "other",
     "target": "erste",
     "base": [
       "first (in order)"
@@ -1185,6 +1311,7 @@
   {
     "id": "sein.to-be",
     "kind": "word",
+    "wordType": "verb",
     "target": "sein (to be)",
     "base": [
       "to be"
@@ -1194,6 +1321,7 @@
   {
     "id": "haben.to-have",
     "kind": "word",
+    "wordType": "verb",
     "target": "haben",
     "base": [
       "to have"
@@ -1203,6 +1331,7 @@
   {
     "id": "werden.to-become",
     "kind": "word",
+    "wordType": "verb",
     "target": "werden",
     "base": [
       "to become",
@@ -1213,6 +1342,7 @@
   {
     "id": "machen.to-make",
     "kind": "word",
+    "wordType": "verb",
     "target": "machen",
     "base": [
       "to make",
@@ -1223,6 +1353,7 @@
   {
     "id": "tun.to-do",
     "kind": "word",
+    "wordType": "verb",
     "target": "tun",
     "base": [
       "to do (to act)"
@@ -1232,6 +1363,7 @@
   {
     "id": "gehen.to-go",
     "kind": "word",
+    "wordType": "verb",
     "target": "gehen",
     "base": [
       "to go (on foot)",
@@ -1242,6 +1374,7 @@
   {
     "id": "kommen.to-come",
     "kind": "word",
+    "wordType": "verb",
     "target": "kommen",
     "base": [
       "to come"
@@ -1251,6 +1384,7 @@
   {
     "id": "sagen.to-say",
     "kind": "word",
+    "wordType": "verb",
     "target": "sagen",
     "base": [
       "to say",
@@ -1261,6 +1395,7 @@
   {
     "id": "sehen.to-see",
     "kind": "word",
+    "wordType": "verb",
     "target": "sehen",
     "base": [
       "to see"
@@ -1270,6 +1405,7 @@
   {
     "id": "wissen.to-know",
     "kind": "word",
+    "wordType": "verb",
     "target": "wissen",
     "base": [
       "to know (a fact)"
@@ -1279,6 +1415,7 @@
   {
     "id": "kennen.to-know",
     "kind": "word",
+    "wordType": "verb",
     "target": "kennen",
     "base": [
       "to know (a person, a place)"
@@ -1288,6 +1425,7 @@
   {
     "id": "denken.to-think",
     "kind": "word",
+    "wordType": "verb",
     "target": "denken",
     "base": [
       "to think"
@@ -1297,6 +1435,7 @@
   {
     "id": "glauben.to-believe",
     "kind": "word",
+    "wordType": "verb",
     "target": "glauben",
     "base": [
       "to believe",
@@ -1307,6 +1446,7 @@
   {
     "id": "wollen.to-want",
     "kind": "word",
+    "wordType": "verb",
     "target": "wollen",
     "base": [
       "to want"
@@ -1316,6 +1456,7 @@
   {
     "id": "können.to-be-able-to",
     "kind": "word",
+    "wordType": "verb",
     "target": "können",
     "base": [
       "to be able to",
@@ -1326,6 +1467,7 @@
   {
     "id": "müssen.to-have-to",
     "kind": "word",
+    "wordType": "verb",
     "target": "müssen",
     "base": [
       "to have to",
@@ -1336,6 +1478,7 @@
   {
     "id": "sollen.to-be-supposed-to",
     "kind": "word",
+    "wordType": "verb",
     "target": "sollen",
     "base": [
       "to be supposed to",
@@ -1346,6 +1489,7 @@
   {
     "id": "dürfen.to-be-allowed-to",
     "kind": "word",
+    "wordType": "verb",
     "target": "dürfen",
     "base": [
       "to be allowed to",
@@ -1356,6 +1500,7 @@
   {
     "id": "mögen.to-like",
     "kind": "word",
+    "wordType": "verb",
     "target": "mögen",
     "base": [
       "to like (a person, a thing)"
@@ -1365,6 +1510,7 @@
   {
     "id": "möchten.would-like-to",
     "kind": "word",
+    "wordType": "verb",
     "target": "möchten",
     "base": [
       "would like to",
@@ -1375,6 +1521,7 @@
   {
     "id": "geben.to-give",
     "kind": "word",
+    "wordType": "verb",
     "target": "geben",
     "base": [
       "to give"
@@ -1384,6 +1531,7 @@
   {
     "id": "nehmen.to-take",
     "kind": "word",
+    "wordType": "verb",
     "target": "nehmen",
     "base": [
       "to take"
@@ -1393,6 +1541,7 @@
   {
     "id": "bringen.to-bring",
     "kind": "word",
+    "wordType": "verb",
     "target": "bringen",
     "base": [
       "to bring"
@@ -1402,6 +1551,7 @@
   {
     "id": "finden.to-find",
     "kind": "word",
+    "wordType": "verb",
     "target": "finden",
     "base": [
       "to find"
@@ -1411,6 +1561,7 @@
   {
     "id": "suchen.to-look-for",
     "kind": "word",
+    "wordType": "verb",
     "target": "suchen",
     "base": [
       "to look for",
@@ -1421,6 +1572,7 @@
   {
     "id": "fragen.to-ask",
     "kind": "word",
+    "wordType": "verb",
     "target": "fragen",
     "base": [
       "to ask (a question)"
@@ -1430,6 +1582,7 @@
   {
     "id": "antworten.to-answer",
     "kind": "word",
+    "wordType": "verb",
     "target": "antworten",
     "base": [
       "to answer"
@@ -1439,6 +1592,7 @@
   {
     "id": "helfen.to-help",
     "kind": "word",
+    "wordType": "verb",
     "target": "helfen",
     "base": [
       "to help"
@@ -1448,6 +1602,7 @@
   {
     "id": "brauchen.to-need",
     "kind": "word",
+    "wordType": "verb",
     "target": "brauchen",
     "base": [
       "to need"
@@ -1457,6 +1612,7 @@
   {
     "id": "bleiben.to-stay",
     "kind": "word",
+    "wordType": "verb",
     "target": "bleiben",
     "base": [
       "to stay",
@@ -1467,6 +1623,7 @@
   {
     "id": "leben.to-live",
     "kind": "word",
+    "wordType": "verb",
     "target": "leben (to live)",
     "base": [
       "to live (be alive)"
@@ -1476,6 +1633,7 @@
   {
     "id": "wohnen.to-live",
     "kind": "word",
+    "wordType": "verb",
     "target": "wohnen",
     "base": [
       "to live (reside)"
@@ -1488,6 +1646,7 @@
   {
     "id": "arbeiten.to-work",
     "kind": "word",
+    "wordType": "verb",
     "target": "arbeiten",
     "base": [
       "to work"
@@ -1501,6 +1660,7 @@
   {
     "id": "spielen.to-play",
     "kind": "word",
+    "wordType": "verb",
     "target": "spielen",
     "base": [
       "to play"
@@ -1513,6 +1673,7 @@
   {
     "id": "lernen.to-learn",
     "kind": "word",
+    "wordType": "verb",
     "target": "lernen",
     "base": [
       "to learn",
@@ -1523,6 +1684,7 @@
   {
     "id": "verstehen.to-understand",
     "kind": "word",
+    "wordType": "verb",
     "target": "verstehen",
     "base": [
       "to understand"
@@ -1532,6 +1694,7 @@
   {
     "id": "sprechen.to-speak",
     "kind": "word",
+    "wordType": "verb",
     "target": "sprechen",
     "base": [
       "to speak",
@@ -1542,6 +1705,7 @@
   {
     "id": "reden.to-talk",
     "kind": "word",
+    "wordType": "verb",
     "target": "reden",
     "base": [
       "to talk",
@@ -1552,6 +1716,7 @@
   {
     "id": "hören.to-hear",
     "kind": "word",
+    "wordType": "verb",
     "target": "hören",
     "base": [
       "to hear",
@@ -1562,6 +1727,7 @@
   {
     "id": "lesen.to-read",
     "kind": "word",
+    "wordType": "verb",
     "target": "lesen",
     "base": [
       "to read"
@@ -1574,6 +1740,7 @@
   {
     "id": "schreiben.to-write",
     "kind": "word",
+    "wordType": "verb",
     "target": "schreiben",
     "base": [
       "to write"
@@ -1583,6 +1750,7 @@
   {
     "id": "essen.to-eat",
     "kind": "word",
+    "wordType": "verb",
     "target": "essen (to eat)",
     "base": [
       "to eat"
@@ -1596,6 +1764,7 @@
   {
     "id": "trinken.to-drink",
     "kind": "word",
+    "wordType": "verb",
     "target": "trinken",
     "base": [
       "to drink"
@@ -1609,6 +1778,7 @@
   {
     "id": "schlafen.to-sleep",
     "kind": "word",
+    "wordType": "verb",
     "target": "schlafen",
     "base": [
       "to sleep"
@@ -1621,6 +1791,7 @@
   {
     "id": "laufen.to-walk",
     "kind": "word",
+    "wordType": "verb",
     "target": "laufen",
     "base": [
       "to walk",
@@ -1631,6 +1802,7 @@
   {
     "id": "fahren.to-drive",
     "kind": "word",
+    "wordType": "verb",
     "target": "fahren",
     "base": [
       "to drive",
@@ -1644,6 +1816,7 @@
   {
     "id": "fliegen.to-fly",
     "kind": "word",
+    "wordType": "verb",
     "target": "fliegen",
     "base": [
       "to fly"
@@ -1656,6 +1829,7 @@
   {
     "id": "warten.to-wait",
     "kind": "word",
+    "wordType": "verb",
     "target": "warten",
     "base": [
       "to wait"
@@ -1665,6 +1839,7 @@
   {
     "id": "heißen.to-be-called",
     "kind": "word",
+    "wordType": "verb",
     "target": "heißen",
     "base": [
       "to be called"
@@ -1674,6 +1849,7 @@
   {
     "id": "lieben.to-love",
     "kind": "word",
+    "wordType": "verb",
     "target": "lieben",
     "base": [
       "to love"
@@ -1683,6 +1859,7 @@
   {
     "id": "lachen.to-laugh",
     "kind": "word",
+    "wordType": "verb",
     "target": "lachen",
     "base": [
       "to laugh"
@@ -1692,6 +1869,7 @@
   {
     "id": "weinen.to-cry",
     "kind": "word",
+    "wordType": "verb",
     "target": "weinen",
     "base": [
       "to cry"
@@ -1701,6 +1879,7 @@
   {
     "id": "kaufen.to-buy",
     "kind": "word",
+    "wordType": "verb",
     "target": "kaufen",
     "base": [
       "to buy"
@@ -1714,6 +1893,7 @@
   {
     "id": "zahlen.to-pay",
     "kind": "word",
+    "wordType": "verb",
     "target": "zahlen",
     "base": [
       "to pay"
@@ -1726,6 +1906,7 @@
   {
     "id": "öffnen.to-open",
     "kind": "word",
+    "wordType": "verb",
     "target": "öffnen",
     "base": [
       "to open"
@@ -1735,6 +1916,7 @@
   {
     "id": "schließen.to-close",
     "kind": "word",
+    "wordType": "verb",
     "target": "schließen",
     "base": [
       "to close"
@@ -1744,6 +1926,7 @@
   {
     "id": "verlieren.to-lose",
     "kind": "word",
+    "wordType": "verb",
     "target": "verlieren",
     "base": [
       "to lose"
@@ -1753,6 +1936,7 @@
   {
     "id": "legen.to-lay",
     "kind": "word",
+    "wordType": "verb",
     "target": "legen",
     "base": [
       "to lay",
@@ -1763,6 +1947,7 @@
   {
     "id": "stellen.to-put",
     "kind": "word",
+    "wordType": "verb",
     "target": "stellen",
     "base": [
       "to put (upright)",
@@ -1773,6 +1958,7 @@
   {
     "id": "sitzen.to-sit",
     "kind": "word",
+    "wordType": "verb",
     "target": "sitzen",
     "base": [
       "to sit",
@@ -1783,6 +1969,7 @@
   {
     "id": "stehen.to-stand",
     "kind": "word",
+    "wordType": "verb",
     "target": "stehen",
     "base": [
       "to stand",
@@ -1793,6 +1980,7 @@
   {
     "id": "liegen.to-lie",
     "kind": "word",
+    "wordType": "verb",
     "target": "liegen",
     "base": [
       "to lie (be lying down)",
@@ -1803,6 +1991,7 @@
   {
     "id": "der-mann.man",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Mann",
     "base": [
       "man",
@@ -1816,6 +2005,7 @@
   {
     "id": "die-frau.woman",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Frau",
     "base": [
       "woman",
@@ -1829,6 +2019,7 @@
   {
     "id": "das-kind.child",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Kind",
     "base": [
       "child"
@@ -1841,6 +2032,7 @@
   {
     "id": "der-junge.boy",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Junge",
     "base": [
       "boy"
@@ -1853,6 +2045,7 @@
   {
     "id": "das-mädchen.girl",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Mädchen",
     "base": [
       "girl"
@@ -1865,6 +2058,7 @@
   {
     "id": "der-mensch.human",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Mensch",
     "base": [
       "human",
@@ -1878,6 +2072,7 @@
   {
     "id": "die-leute.people",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Leute",
     "base": [
       "people (persons)"
@@ -1890,6 +2085,7 @@
   {
     "id": "der-freund.friend",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Freund",
     "base": [
       "friend (male)",
@@ -1903,6 +2099,7 @@
   {
     "id": "die-freundin.friend",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Freundin",
     "base": [
       "friend (female)",
@@ -1916,6 +2113,7 @@
   {
     "id": "der-vater.father",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Vater",
     "base": [
       "father"
@@ -1928,6 +2126,7 @@
   {
     "id": "die-mutter.mother",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Mutter",
     "base": [
       "mother"
@@ -1940,6 +2139,7 @@
   {
     "id": "der-bruder.brother",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Bruder",
     "base": [
       "brother"
@@ -1952,6 +2152,7 @@
   {
     "id": "die-schwester.sister",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Schwester",
     "base": [
       "sister"
@@ -1964,6 +2165,7 @@
   {
     "id": "der-sohn.son",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Sohn",
     "base": [
       "son"
@@ -1976,6 +2178,7 @@
   {
     "id": "die-tochter.daughter",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Tochter",
     "base": [
       "daughter"
@@ -1988,6 +2191,7 @@
   {
     "id": "die-eltern.parents",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Eltern",
     "base": [
       "parents"
@@ -2000,6 +2204,7 @@
   {
     "id": "die-familie.family",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Familie",
     "base": [
       "family"
@@ -2012,6 +2217,7 @@
   {
     "id": "der-herr.gentleman",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Herr",
     "base": [
       "gentleman",
@@ -2026,6 +2232,7 @@
   {
     "id": "der-name.name",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Name",
     "base": [
       "name"
@@ -2039,6 +2246,7 @@
   {
     "id": "das-haus.house",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Haus",
     "base": [
       "house"
@@ -2051,6 +2259,7 @@
   {
     "id": "die-wohnung.apartment",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Wohnung",
     "base": [
       "apartment",
@@ -2065,6 +2274,7 @@
   {
     "id": "das-zimmer.room",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Zimmer",
     "base": [
       "room (in a house)"
@@ -2077,6 +2287,7 @@
   {
     "id": "die-tür.door",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Tür",
     "base": [
       "door"
@@ -2089,6 +2300,7 @@
   {
     "id": "das-fenster.window",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Fenster",
     "base": [
       "window"
@@ -2101,6 +2313,7 @@
   {
     "id": "der-tisch.table",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Tisch",
     "base": [
       "table"
@@ -2113,6 +2326,7 @@
   {
     "id": "der-stuhl.chair",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Stuhl",
     "base": [
       "chair"
@@ -2125,6 +2339,7 @@
   {
     "id": "das-bett.bed",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Bett",
     "base": [
       "bed"
@@ -2137,6 +2352,7 @@
   {
     "id": "die-küche.kitchen",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Küche",
     "base": [
       "kitchen"
@@ -2149,6 +2365,7 @@
   {
     "id": "das-bad.bathroom",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Bad",
     "base": [
       "bathroom",
@@ -2162,6 +2379,7 @@
   {
     "id": "der-garten.garden",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Garten",
     "base": [
       "garden"
@@ -2175,6 +2393,7 @@
   {
     "id": "die-stadt.city",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Stadt",
     "base": [
       "city",
@@ -2188,6 +2407,7 @@
   {
     "id": "das-dorf.village",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Dorf",
     "base": [
       "village"
@@ -2200,6 +2420,7 @@
   {
     "id": "die-straße.street",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Straße",
     "base": [
       "street",
@@ -2213,6 +2434,7 @@
   {
     "id": "das-land.country",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Land",
     "base": [
       "country",
@@ -2226,6 +2448,7 @@
   {
     "id": "die-welt.world",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Welt",
     "base": [
       "world"
@@ -2235,6 +2458,7 @@
   {
     "id": "das-auto.car",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Auto",
     "base": [
       "car"
@@ -2248,6 +2472,7 @@
   {
     "id": "der-zug.train",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Zug",
     "base": [
       "train"
@@ -2261,6 +2486,7 @@
   {
     "id": "der-bus.bus",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Bus",
     "base": [
       "bus"
@@ -2274,6 +2500,7 @@
   {
     "id": "das-flugzeug.airplane",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Flugzeug",
     "base": [
       "airplane",
@@ -2288,6 +2515,7 @@
   {
     "id": "das-schiff.ship",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Schiff",
     "base": [
       "ship"
@@ -2300,6 +2528,7 @@
   {
     "id": "das-wasser.water",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Wasser",
     "base": [
       "water"
@@ -2314,6 +2543,7 @@
   {
     "id": "das-brot.bread",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Brot",
     "base": [
       "bread"
@@ -2327,6 +2557,7 @@
   {
     "id": "das-essen.food",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Essen (food)",
     "base": [
       "food",
@@ -2341,6 +2572,7 @@
   {
     "id": "das-fleisch.meat",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Fleisch",
     "base": [
       "meat"
@@ -2353,6 +2585,7 @@
   {
     "id": "der-fisch.fish",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Fisch",
     "base": [
       "fish"
@@ -2366,6 +2599,7 @@
   {
     "id": "das-obst.fruit",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Obst",
     "base": [
       "fruit"
@@ -2378,6 +2612,7 @@
   {
     "id": "das-gemüse.vegetables",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Gemüse",
     "base": [
       "vegetables"
@@ -2390,6 +2625,7 @@
   {
     "id": "der-apfel.apple",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Apfel",
     "base": [
       "apple"
@@ -2402,6 +2638,7 @@
   {
     "id": "das-ei.egg",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Ei",
     "base": [
       "egg"
@@ -2414,6 +2651,7 @@
   {
     "id": "die-milch.milk",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Milch",
     "base": [
       "milk"
@@ -2427,6 +2665,7 @@
   {
     "id": "der-käse.cheese",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Käse",
     "base": [
       "cheese"
@@ -2439,6 +2678,7 @@
   {
     "id": "der-kaffee.coffee",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Kaffee",
     "base": [
       "coffee"
@@ -2452,6 +2692,7 @@
   {
     "id": "der-tee.tea",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Tee",
     "base": [
       "tea"
@@ -2465,6 +2706,7 @@
   {
     "id": "das-bier.beer",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Bier",
     "base": [
       "beer"
@@ -2478,6 +2720,7 @@
   {
     "id": "der-wein.wine",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Wein",
     "base": [
       "wine"
@@ -2491,6 +2734,7 @@
   {
     "id": "der-zucker.sugar",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Zucker",
     "base": [
       "sugar"
@@ -2503,6 +2747,7 @@
   {
     "id": "das-salz.salt",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Salz",
     "base": [
       "salt"
@@ -2515,6 +2760,7 @@
   {
     "id": "das-geld.money",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Geld",
     "base": [
       "money"
@@ -2528,6 +2774,7 @@
   {
     "id": "der-tag.day",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Tag",
     "base": [
       "day"
@@ -2537,6 +2784,7 @@
   {
     "id": "die-nacht.night",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Nacht",
     "base": [
       "night"
@@ -2546,6 +2794,7 @@
   {
     "id": "der-morgen.morning",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Morgen (morning)",
     "base": [
       "morning"
@@ -2555,6 +2804,7 @@
   {
     "id": "der-abend.evening",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Abend",
     "base": [
       "evening"
@@ -2564,6 +2814,7 @@
   {
     "id": "die-woche.week",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Woche",
     "base": [
       "week"
@@ -2573,6 +2824,7 @@
   {
     "id": "der-monat.month",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Monat",
     "base": [
       "month"
@@ -2582,6 +2834,7 @@
   {
     "id": "das-jahr.year",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Jahr",
     "base": [
       "year"
@@ -2591,6 +2844,7 @@
   {
     "id": "die-zeit.time",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Zeit",
     "base": [
       "time (in general)"
@@ -2600,6 +2854,7 @@
   {
     "id": "die-stunde.hour",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Stunde",
     "base": [
       "hour"
@@ -2609,6 +2864,7 @@
   {
     "id": "die-minute.minute",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Minute",
     "base": [
       "minute (time)"
@@ -2618,6 +2874,7 @@
   {
     "id": "die-uhr.clock",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Uhr",
     "base": [
       "clock",
@@ -2630,6 +2887,7 @@
   {
     "id": "das-mal.time",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Mal",
     "base": [
       "time (occasion)"
@@ -2639,6 +2897,7 @@
   {
     "id": "die-arbeit.work",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Arbeit",
     "base": [
       "work (labour)",
@@ -2652,6 +2911,7 @@
   {
     "id": "der-job.job",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Job",
     "base": [
       "job"
@@ -2664,6 +2924,7 @@
   {
     "id": "das-büro.office",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Büro",
     "base": [
       "office"
@@ -2676,6 +2937,7 @@
   {
     "id": "die-schule.school",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Schule",
     "base": [
       "school"
@@ -2689,6 +2951,7 @@
   {
     "id": "der-lehrer.teacher",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Lehrer",
     "base": [
       "teacher (male)"
@@ -2701,6 +2964,7 @@
   {
     "id": "die-hilfe.help",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Hilfe",
     "base": [
       "help"
@@ -2711,6 +2975,7 @@
   {
     "id": "das-problem.problem",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Problem",
     "base": [
       "problem"
@@ -2720,6 +2985,7 @@
   {
     "id": "die-frage.question",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Frage",
     "base": [
       "question"
@@ -2729,6 +2995,7 @@
   {
     "id": "die-antwort.answer",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Antwort",
     "base": [
       "answer"
@@ -2738,6 +3005,7 @@
   {
     "id": "die-idee.idea",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Idee",
     "base": [
       "idea"
@@ -2747,6 +3015,7 @@
   {
     "id": "die-sache.thing",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Sache",
     "base": [
       "thing (matter)"
@@ -2756,6 +3025,7 @@
   {
     "id": "das-ding.thing",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Ding",
     "base": [
       "thing (object)"
@@ -2765,6 +3035,7 @@
   {
     "id": "das-leben.life",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Leben (life)",
     "base": [
       "life"
@@ -2774,6 +3045,7 @@
   {
     "id": "der-tod.death",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Tod",
     "base": [
       "death"
@@ -2783,6 +3055,7 @@
   {
     "id": "die-liebe.love",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Liebe",
     "base": [
       "love"
@@ -2792,6 +3065,7 @@
   {
     "id": "das-glück.luck",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Glück",
     "base": [
       "luck",
@@ -2802,6 +3076,7 @@
   {
     "id": "die-angst.fear",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Angst",
     "base": [
       "fear"
@@ -2811,6 +3086,7 @@
   {
     "id": "die-wahrheit.truth",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Wahrheit",
     "base": [
       "truth"
@@ -2820,6 +3096,7 @@
   {
     "id": "die-geschichte.story",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Geschichte",
     "base": [
       "story",
@@ -2830,6 +3107,7 @@
   {
     "id": "die-musik.music",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Musik",
     "base": [
       "music"
@@ -2842,6 +3120,7 @@
   {
     "id": "das-lied.song",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Lied",
     "base": [
       "song"
@@ -2854,6 +3133,7 @@
   {
     "id": "das-spiel.game",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Spiel",
     "base": [
       "game"
@@ -2866,6 +3146,7 @@
   {
     "id": "das-buch.book",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Buch",
     "base": [
       "book"
@@ -2878,6 +3159,7 @@
   {
     "id": "der-brief.letter",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Brief",
     "base": [
       "letter (mail)"
@@ -2887,6 +3169,7 @@
   {
     "id": "das-telefon.telephone",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Telefon",
     "base": [
       "telephone",
@@ -2897,6 +3180,7 @@
   {
     "id": "das-handy.mobile-phone",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Handy",
     "base": [
       "mobile phone",
@@ -2909,6 +3193,7 @@
   {
     "id": "der-film.film",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Film",
     "base": [
       "film",
@@ -2922,6 +3207,7 @@
   {
     "id": "das-foto.photo",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Foto",
     "base": [
       "photo",
@@ -2935,6 +3221,7 @@
   {
     "id": "der-kopf.head",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Kopf",
     "base": [
       "head"
@@ -2947,6 +3234,7 @@
   {
     "id": "das-gesicht.face",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Gesicht",
     "base": [
       "face"
@@ -2959,6 +3247,7 @@
   {
     "id": "das-auge.eye",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Auge",
     "base": [
       "eye"
@@ -2971,6 +3260,7 @@
   {
     "id": "das-ohr.ear",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Ohr",
     "base": [
       "ear"
@@ -2983,6 +3273,7 @@
   {
     "id": "die-nase.nose",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Nase",
     "base": [
       "nose"
@@ -2995,6 +3286,7 @@
   {
     "id": "der-mund.mouth",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Mund",
     "base": [
       "mouth"
@@ -3007,6 +3299,7 @@
   {
     "id": "die-hand.hand",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Hand",
     "base": [
       "hand"
@@ -3019,6 +3312,7 @@
   {
     "id": "der-arm.arm",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Arm (body)",
     "base": [
       "arm"
@@ -3031,6 +3325,7 @@
   {
     "id": "das-bein.leg",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Bein",
     "base": [
       "leg"
@@ -3043,6 +3338,7 @@
   {
     "id": "der-fuß.foot",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Fuß",
     "base": [
       "foot"
@@ -3055,6 +3351,7 @@
   {
     "id": "das-herz.heart",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Herz",
     "base": [
       "heart"
@@ -3067,6 +3364,7 @@
   {
     "id": "das-blut.blood",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Blut",
     "base": [
       "blood"
@@ -3079,6 +3377,7 @@
   {
     "id": "die-sonne.sun",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Sonne",
     "base": [
       "sun"
@@ -3091,6 +3390,7 @@
   {
     "id": "der-mond.moon",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Mond",
     "base": [
       "moon"
@@ -3103,6 +3403,7 @@
   {
     "id": "der-himmel.sky",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Himmel",
     "base": [
       "sky",
@@ -3116,6 +3417,7 @@
   {
     "id": "der-regen.rain",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Regen",
     "base": [
       "rain"
@@ -3128,6 +3430,7 @@
   {
     "id": "der-baum.tree",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Baum",
     "base": [
       "tree"
@@ -3140,6 +3443,7 @@
   {
     "id": "die-blume.flower",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Blume",
     "base": [
       "flower"
@@ -3153,6 +3457,7 @@
   {
     "id": "das-tier.animal",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Tier",
     "base": [
       "animal"
@@ -3165,6 +3470,7 @@
   {
     "id": "der-hund.dog",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Hund",
     "base": [
       "dog"
@@ -3177,6 +3483,7 @@
   {
     "id": "die-katze.cat",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Katze",
     "base": [
       "cat"
@@ -3189,6 +3496,7 @@
   {
     "id": "das-pferd.horse",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Pferd",
     "base": [
       "horse"
@@ -3201,6 +3509,7 @@
   {
     "id": "der-vogel.bird",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Vogel",
     "base": [
       "bird"
@@ -3213,6 +3522,7 @@
   {
     "id": "der-gott.god",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Gott",
     "base": [
       "god"
@@ -3222,6 +3532,7 @@
   {
     "id": "der-krieg.war",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Krieg",
     "base": [
       "war"
@@ -3231,6 +3542,7 @@
   {
     "id": "das-ende.end",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Ende",
     "base": [
       "end"
@@ -3240,6 +3552,7 @@
   {
     "id": "der-anfang.beginning",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Anfang",
     "base": [
       "beginning",
@@ -3250,6 +3563,7 @@
   {
     "id": "der-teil.part",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Teil",
     "base": [
       "part"
@@ -3259,6 +3573,7 @@
   {
     "id": "die-seite.side",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Seite",
     "base": [
       "side",
@@ -3269,6 +3584,7 @@
   {
     "id": "der-weg.way",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Weg",
     "base": [
       "way",
@@ -3279,6 +3595,7 @@
   {
     "id": "der-ort.place",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Ort",
     "base": [
       "place (location)"
@@ -3288,6 +3605,7 @@
   {
     "id": "der-platz.square",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Platz",
     "base": [
       "square",
@@ -3300,6 +3618,7 @@
   {
     "id": "das-ziel.goal",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Ziel",
     "base": [
       "goal",
@@ -3310,6 +3629,7 @@
   {
     "id": "der-grund.reason",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Grund",
     "base": [
       "reason"
@@ -3319,6 +3639,7 @@
   {
     "id": "der-fall.case",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Fall",
     "base": [
       "case"
@@ -3328,6 +3649,7 @@
   {
     "id": "der-moment.moment",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Moment",
     "base": [
       "moment"
@@ -3337,6 +3659,7 @@
   {
     "id": "die-nummer.number",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Nummer",
     "base": [
       "number (in a list, on a door)"
@@ -3346,6 +3669,7 @@
   {
     "id": "das-wort.word",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Wort",
     "base": [
       "word"
@@ -3355,6 +3679,7 @@
   {
     "id": "die-sprache.language",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Sprache",
     "base": [
       "language"
@@ -3364,6 +3689,7 @@
   {
     "id": "der-fehler.mistake",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Fehler",
     "base": [
       "mistake",
@@ -3374,6 +3700,7 @@
   {
     "id": "die-polizei.police",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Polizei",
     "base": [
       "police"
@@ -3387,6 +3714,7 @@
   {
     "id": "der-arzt.doctor",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Arzt",
     "base": [
       "doctor (male)"
@@ -3401,6 +3729,7 @@
   {
     "id": "das-krankenhaus.hospital",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Krankenhaus",
     "base": [
       "hospital"
@@ -3415,6 +3744,7 @@
   {
     "id": "der-hunger.hunger",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Hunger",
     "base": [
       "hunger"
@@ -3427,6 +3757,7 @@
   {
     "id": "der-durst.thirst",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Durst",
     "base": [
       "thirst"
@@ -3439,6 +3770,7 @@
   {
     "id": "die-kleidung.clothes",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Kleidung",
     "base": [
       "clothes"
@@ -3451,6 +3783,7 @@
   {
     "id": "der-schuh.shoe",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Schuh",
     "base": [
       "shoe"
@@ -3463,6 +3796,7 @@
   {
     "id": "die-tasche.bag",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Tasche",
     "base": [
       "bag (carried)",
@@ -3476,6 +3810,7 @@
   {
     "id": "die-karte.card",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Karte",
     "base": [
       "card",
@@ -3488,6 +3823,7 @@
   {
     "id": "der-schlüssel.key",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Schlüssel",
     "base": [
       "key"
@@ -3501,6 +3837,7 @@
   {
     "id": "mein.my",
     "kind": "word",
+    "wordType": "other",
     "target": "mein",
     "base": [
       "my"
@@ -3510,6 +3847,7 @@
   {
     "id": "dein.your",
     "kind": "word",
+    "wordType": "other",
     "target": "dein",
     "base": [
       "your (informal)"
@@ -3519,6 +3857,7 @@
   {
     "id": "sein.his",
     "kind": "word",
+    "wordType": "other",
     "target": "sein (his)",
     "base": [
       "his",
@@ -3529,6 +3868,7 @@
   {
     "id": "ihr.her",
     "kind": "word",
+    "wordType": "other",
     "target": "ihr (her, their)",
     "base": [
       "her (possessive)",
@@ -3539,6 +3879,7 @@
   {
     "id": "unser.our",
     "kind": "word",
+    "wordType": "other",
     "target": "unser",
     "base": [
       "our"
@@ -3548,6 +3889,7 @@
   {
     "id": "mit.with",
     "kind": "word",
+    "wordType": "other",
     "target": "mit",
     "base": [
       "with"
@@ -3557,6 +3899,7 @@
   {
     "id": "von.from",
     "kind": "word",
+    "wordType": "other",
     "target": "von",
     "base": [
       "from",
@@ -3567,6 +3910,7 @@
   {
     "id": "zu.to",
     "kind": "word",
+    "wordType": "other",
     "target": "zu (to)",
     "base": [
       "to (towards)"
@@ -3576,6 +3920,7 @@
   {
     "id": "zu.too",
     "kind": "word",
+    "wordType": "other",
     "target": "zu (too)",
     "base": [
       "too (excessively)"
@@ -3585,6 +3930,7 @@
   {
     "id": "für.for",
     "kind": "word",
+    "wordType": "other",
     "target": "für",
     "base": [
       "for"
@@ -3594,6 +3940,7 @@
   {
     "id": "in.in",
     "kind": "word",
+    "wordType": "other",
     "target": "in",
     "base": [
       "in",
@@ -3604,6 +3951,7 @@
   {
     "id": "auf.on",
     "kind": "word",
+    "wordType": "other",
     "target": "auf",
     "base": [
       "on",
@@ -3615,6 +3963,7 @@
   {
     "id": "an.at",
     "kind": "word",
+    "wordType": "other",
     "target": "an",
     "base": [
       "at (next to)",
@@ -3625,6 +3974,7 @@
   {
     "id": "aus.out-of",
     "kind": "word",
+    "wordType": "other",
     "target": "aus",
     "base": [
       "out of",
@@ -3635,6 +3985,7 @@
   {
     "id": "bei.at",
     "kind": "word",
+    "wordType": "other",
     "target": "bei",
     "base": [
       "at (someone's place)",
@@ -3645,6 +3996,7 @@
   {
     "id": "nach.after",
     "kind": "word",
+    "wordType": "other",
     "target": "nach",
     "base": [
       "after (a time)",
@@ -3655,6 +4007,7 @@
   {
     "id": "über.over",
     "kind": "word",
+    "wordType": "other",
     "target": "über",
     "base": [
       "over",
@@ -3665,6 +4018,7 @@
   {
     "id": "unter.under",
     "kind": "word",
+    "wordType": "other",
     "target": "unter",
     "base": [
       "under"
@@ -3674,6 +4028,7 @@
   {
     "id": "vor.in-front-of",
     "kind": "word",
+    "wordType": "other",
     "target": "vor",
     "base": [
       "in front of",
@@ -3685,6 +4040,7 @@
   {
     "id": "ohne.without",
     "kind": "word",
+    "wordType": "other",
     "target": "ohne",
     "base": [
       "without"
@@ -3694,6 +4050,7 @@
   {
     "id": "gegen.against",
     "kind": "word",
+    "wordType": "other",
     "target": "gegen",
     "base": [
       "against"
@@ -3703,6 +4060,7 @@
   {
     "id": "durch.through",
     "kind": "word",
+    "wordType": "other",
     "target": "durch",
     "base": [
       "through"
@@ -3712,6 +4070,7 @@
   {
     "id": "um.around",
     "kind": "word",
+    "wordType": "other",
     "target": "um",
     "base": [
       "around",
@@ -3722,6 +4081,7 @@
   {
     "id": "bis.until",
     "kind": "word",
+    "wordType": "other",
     "target": "bis",
     "base": [
       "until",
@@ -3732,6 +4092,7 @@
   {
     "id": "seit.since",
     "kind": "word",
+    "wordType": "other",
     "target": "seit",
     "base": [
       "since",
@@ -3742,6 +4103,7 @@
   {
     "id": "so.so",
     "kind": "word",
+    "wordType": "other",
     "target": "so",
     "base": [
       "so",
@@ -3752,6 +4114,7 @@
   {
     "id": "sondern.but-rather",
     "kind": "word",
+    "wordType": "other",
     "target": "sondern",
     "base": [
       "but rather",
@@ -3762,6 +4125,7 @@
   {
     "id": "denn.because",
     "kind": "word",
+    "wordType": "other",
     "target": "denn",
     "base": [
       "because (verb stays second)",
@@ -3772,6 +4136,7 @@
   {
     "id": "ob.whether",
     "kind": "word",
+    "wordType": "other",
     "target": "ob",
     "base": [
       "whether"
@@ -3781,6 +4146,7 @@
   {
     "id": "doch.yet",
     "kind": "word",
+    "wordType": "other",
     "target": "doch",
     "base": [
       "yet",
@@ -3792,6 +4158,7 @@
   {
     "id": "also.thus",
     "kind": "word",
+    "wordType": "other",
     "target": "also",
     "base": [
       "thus",
@@ -3804,6 +4171,7 @@
   {
     "id": "sogar.even",
     "kind": "word",
+    "wordType": "other",
     "target": "sogar",
     "base": [
       "even"
@@ -3813,6 +4181,7 @@
   {
     "id": "wirklich.really",
     "kind": "word",
+    "wordType": "other",
     "target": "wirklich",
     "base": [
       "really"
@@ -3822,6 +4191,7 @@
   {
     "id": "eigentlich.actually",
     "kind": "word",
+    "wordType": "other",
     "target": "eigentlich",
     "base": [
       "actually"
@@ -3831,6 +4201,7 @@
   {
     "id": "genau.exactly",
     "kind": "word",
+    "wordType": "other",
     "target": "genau",
     "base": [
       "exactly"
@@ -3840,6 +4211,7 @@
   {
     "id": "fast.almost",
     "kind": "word",
+    "wordType": "other",
     "target": "fast",
     "base": [
       "almost",
@@ -3850,6 +4222,7 @@
   {
     "id": "ziemlich.quite",
     "kind": "word",
+    "wordType": "other",
     "target": "ziemlich",
     "base": [
       "quite",
@@ -3860,6 +4233,7 @@
   {
     "id": "der-onkel.uncle",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Onkel",
     "base": [
       "uncle"
@@ -3872,6 +4246,7 @@
   {
     "id": "die-tante.aunt",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Tante",
     "base": [
       "aunt"
@@ -3884,6 +4259,7 @@
   {
     "id": "die-oma.grandma",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Oma",
     "base": [
       "grandma"
@@ -3896,6 +4272,7 @@
   {
     "id": "der-opa.grandpa",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Opa",
     "base": [
       "grandpa"
@@ -3908,6 +4285,7 @@
   {
     "id": "die-suppe.soup",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Suppe",
     "base": [
       "soup"
@@ -3921,6 +4299,7 @@
   {
     "id": "die-kartoffel.potato",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Kartoffel",
     "base": [
       "potato"
@@ -3933,6 +4312,7 @@
   {
     "id": "das-frühstück.breakfast",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Frühstück",
     "base": [
       "breakfast"
@@ -3946,6 +4326,7 @@
   {
     "id": "das-glas.glass",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Glas",
     "base": [
       "glass"
@@ -3955,6 +4336,7 @@
   {
     "id": "die-flasche.bottle",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Flasche",
     "base": [
       "bottle"
@@ -3968,6 +4350,7 @@
   {
     "id": "das-haar.hair",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Haar",
     "base": [
       "hair"
@@ -3980,6 +4363,7 @@
   {
     "id": "der-bauch.belly",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Bauch",
     "base": [
       "belly",
@@ -3993,6 +4377,7 @@
   {
     "id": "der-wald.forest",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Wald",
     "base": [
       "forest",
@@ -4006,6 +4391,7 @@
   {
     "id": "der-berg.mountain",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Berg",
     "base": [
       "mountain"
@@ -4018,6 +4404,7 @@
   {
     "id": "das-meer.sea",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Meer",
     "base": [
       "sea",
@@ -4032,6 +4419,7 @@
   {
     "id": "der-schnee.snow",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Schnee",
     "base": [
       "snow"
@@ -4044,6 +4432,7 @@
   {
     "id": "der-wind.wind",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Wind",
     "base": [
       "wind"
@@ -4056,6 +4445,7 @@
   {
     "id": "das-wetter.weather",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Wetter",
     "base": [
       "weather"
@@ -4068,6 +4458,7 @@
   {
     "id": "das-licht.light",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Licht",
     "base": [
       "light (brightness)"
@@ -4080,6 +4471,7 @@
   {
     "id": "der-bahnhof.train-station",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Bahnhof",
     "base": [
       "train station"
@@ -4094,6 +4486,7 @@
   {
     "id": "das-geschäft.business",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Geschäft",
     "base": [
       "business",
@@ -4109,6 +4502,7 @@
   {
     "id": "der-laden.shop",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Laden",
     "base": [
       "shop",
@@ -4124,6 +4518,7 @@
   {
     "id": "der-markt.market",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Markt",
     "base": [
       "market"
@@ -4138,6 +4533,7 @@
   {
     "id": "das-hotel.hotel",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Hotel",
     "base": [
       "hotel"
@@ -4151,6 +4547,7 @@
   {
     "id": "das-restaurant.restaurant",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Restaurant",
     "base": [
       "restaurant"
@@ -4165,6 +4562,7 @@
   {
     "id": "der-preis.price",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Preis",
     "base": [
       "price",
@@ -4179,6 +4577,7 @@
   {
     "id": "der-chef.boss",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Chef",
     "base": [
       "boss"
@@ -4191,6 +4590,7 @@
   {
     "id": "die-firma.company",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Firma",
     "base": [
       "company"
@@ -4203,6 +4603,7 @@
   {
     "id": "bekommen.to-get",
     "kind": "word",
+    "wordType": "verb",
     "target": "bekommen",
     "base": [
       "to get",
@@ -4213,6 +4614,7 @@
   {
     "id": "kosten.to-cost",
     "kind": "word",
+    "wordType": "verb",
     "target": "kosten (to cost)",
     "base": [
       "to cost"
@@ -4225,6 +4627,7 @@
   {
     "id": "kochen.to-cook",
     "kind": "word",
+    "wordType": "verb",
     "target": "kochen",
     "base": [
       "to cook"
@@ -4238,6 +4641,7 @@
   {
     "id": "treffen.to-meet",
     "kind": "word",
+    "wordType": "verb",
     "target": "treffen",
     "base": [
       "to meet",
@@ -4248,6 +4652,7 @@
   {
     "id": "zeigen.to-show",
     "kind": "word",
+    "wordType": "verb",
     "target": "zeigen",
     "base": [
       "to show"
@@ -4257,6 +4662,7 @@
   {
     "id": "bedeuten.to-mean",
     "kind": "word",
+    "wordType": "verb",
     "target": "bedeuten",
     "base": [
       "to mean"
@@ -4266,6 +4672,7 @@
   {
     "id": "gehören.to-belong-to",
     "kind": "word",
+    "wordType": "verb",
     "target": "gehören",
     "base": [
       "to belong to",
@@ -4276,6 +4683,7 @@
   {
     "id": "sterben.to-die",
     "kind": "word",
+    "wordType": "verb",
     "target": "sterben",
     "base": [
       "to die"
@@ -4285,6 +4693,7 @@
   {
     "id": "tanzen.to-dance",
     "kind": "word",
+    "wordType": "verb",
     "target": "tanzen",
     "base": [
       "to dance"
@@ -4297,6 +4706,7 @@
   {
     "id": "singen.to-sing",
     "kind": "word",
+    "wordType": "verb",
     "target": "singen",
     "base": [
       "to sing"
@@ -4309,6 +4719,7 @@
   {
     "id": "schwimmen.to-swim",
     "kind": "word",
+    "wordType": "verb",
     "target": "schwimmen",
     "base": [
       "to swim"
@@ -4321,6 +4732,7 @@
   {
     "id": "fühlen.to-feel",
     "kind": "word",
+    "wordType": "verb",
     "target": "fühlen",
     "base": [
       "to feel"
@@ -4330,6 +4742,7 @@
   {
     "id": "hoffen.to-hope",
     "kind": "word",
+    "wordType": "verb",
     "target": "hoffen",
     "base": [
       "to hope"
@@ -4339,6 +4752,7 @@
   {
     "id": "rufen.to-call",
     "kind": "word",
+    "wordType": "verb",
     "target": "rufen",
     "base": [
       "to call (shout)"
@@ -4348,6 +4762,7 @@
   {
     "id": "holen.to-fetch",
     "kind": "word",
+    "wordType": "verb",
     "target": "holen",
     "base": [
       "to fetch",
@@ -4358,6 +4773,7 @@
   {
     "id": "halten.to-hold",
     "kind": "word",
+    "wordType": "verb",
     "target": "halten",
     "base": [
       "to hold",
@@ -4368,6 +4784,7 @@
   {
     "id": "lassen.to-let",
     "kind": "word",
+    "wordType": "verb",
     "target": "lassen",
     "base": [
       "to let",
@@ -4378,6 +4795,7 @@
   {
     "id": "gefallen.to-please",
     "kind": "word",
+    "wordType": "verb",
     "target": "gefallen",
     "base": [
       "to please",
@@ -4388,6 +4806,7 @@
   {
     "id": "die-toilette.toilet",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Toilette",
     "base": [
       "toilet"
@@ -4402,6 +4821,7 @@
   {
     "id": "ihr.your",
     "kind": "word",
+    "wordType": "other",
     "target": "Ihr (formal your)",
     "base": [
       "your (formal)"
@@ -4411,6 +4831,7 @@
   {
     "id": "euer.your",
     "kind": "word",
+    "wordType": "other",
     "target": "euer",
     "base": [
       "your (informal, several people)"
@@ -4420,6 +4841,7 @@
   {
     "id": "ihn.him",
     "kind": "word",
+    "wordType": "other",
     "target": "ihn",
     "base": [
       "him (object)"
@@ -4429,6 +4851,7 @@
   {
     "id": "ihm.him",
     "kind": "word",
+    "wordType": "other",
     "target": "ihm",
     "base": [
       "him (to him)"
@@ -4438,6 +4861,7 @@
   {
     "id": "ihnen.them",
     "kind": "word",
+    "wordType": "other",
     "target": "ihnen",
     "base": [
       "them (to them)",
@@ -4448,6 +4872,7 @@
   {
     "id": "euch.you",
     "kind": "word",
+    "wordType": "other",
     "target": "euch",
     "base": [
       "you (object, several people)",
@@ -4458,6 +4883,7 @@
   {
     "id": "sich.himself",
     "kind": "word",
+    "wordType": "other",
     "target": "sich",
     "base": [
       "himself",
@@ -4472,6 +4898,7 @@
   {
     "id": "jeder.every",
     "kind": "word",
+    "wordType": "other",
     "target": "jeder",
     "base": [
       "every (masculine)",
@@ -4483,6 +4910,7 @@
   {
     "id": "manche.some",
     "kind": "word",
+    "wordType": "other",
     "target": "manche",
     "base": [
       "some"
@@ -4492,6 +4920,7 @@
   {
     "id": "einige.a-few",
     "kind": "word",
+    "wordType": "other",
     "target": "einige",
     "base": [
       "a few",
@@ -4502,6 +4931,7 @@
   {
     "id": "beide.both",
     "kind": "word",
+    "wordType": "other",
     "target": "beide",
     "base": [
       "both"
@@ -4511,6 +4941,7 @@
   {
     "id": "selbst.oneself",
     "kind": "word",
+    "wordType": "other",
     "target": "selbst",
     "base": [
       "oneself",
@@ -4521,6 +4952,7 @@
   {
     "id": "etwa.about",
     "kind": "word",
+    "wordType": "other",
     "target": "etwa",
     "base": [
       "about",
@@ -4531,6 +4963,7 @@
   {
     "id": "kaum.hardly",
     "kind": "word",
+    "wordType": "other",
     "target": "kaum",
     "base": [
       "hardly",
@@ -4541,6 +4974,7 @@
   {
     "id": "gar.at-all",
     "kind": "word",
+    "wordType": "other",
     "target": "gar",
     "base": [
       "at all (in \"not at all\")"
@@ -4550,6 +4984,7 @@
   {
     "id": "überall.everywhere",
     "kind": "word",
+    "wordType": "other",
     "target": "überall",
     "base": [
       "everywhere"
@@ -4559,6 +4994,7 @@
   {
     "id": "irgendwo.somewhere",
     "kind": "word",
+    "wordType": "other",
     "target": "irgendwo",
     "base": [
       "somewhere"
@@ -4568,6 +5004,7 @@
   {
     "id": "irgendwie.somehow",
     "kind": "word",
+    "wordType": "other",
     "target": "irgendwie",
     "base": [
       "somehow"
@@ -4577,6 +5014,7 @@
   {
     "id": "wahrscheinlich.probably",
     "kind": "word",
+    "wordType": "other",
     "target": "wahrscheinlich",
     "base": [
       "probably"
@@ -4586,6 +5024,7 @@
   {
     "id": "leider.unfortunately",
     "kind": "word",
+    "wordType": "other",
     "target": "leider",
     "base": [
       "unfortunately"
@@ -4595,6 +5034,7 @@
   {
     "id": "endlich.finally",
     "kind": "word",
+    "wordType": "other",
     "target": "endlich",
     "base": [
       "finally"
@@ -4604,6 +5044,7 @@
   {
     "id": "plötzlich.suddenly",
     "kind": "word",
+    "wordType": "other",
     "target": "plötzlich",
     "base": [
       "suddenly"
@@ -4613,6 +5054,7 @@
   {
     "id": "vorher.before",
     "kind": "word",
+    "wordType": "other",
     "target": "vorher",
     "base": [
       "before (earlier)"
@@ -4622,6 +5064,7 @@
   {
     "id": "nachher.afterwards",
     "kind": "word",
+    "wordType": "other",
     "target": "nachher",
     "base": [
       "afterwards"
@@ -4631,6 +5074,7 @@
   {
     "id": "zuerst.first",
     "kind": "word",
+    "wordType": "other",
     "target": "zuerst",
     "base": [
       "first (at first)"
@@ -4640,6 +5084,7 @@
   {
     "id": "zuletzt.last",
     "kind": "word",
+    "wordType": "other",
     "target": "zuletzt",
     "base": [
       "last (at the end)"
@@ -4649,6 +5094,7 @@
   {
     "id": "inzwischen.meanwhile",
     "kind": "word",
+    "wordType": "other",
     "target": "inzwischen",
     "base": [
       "meanwhile"
@@ -4658,6 +5104,7 @@
   {
     "id": "damals.back-then",
     "kind": "word",
+    "wordType": "other",
     "target": "damals",
     "base": [
       "back then"
@@ -4667,6 +5114,7 @@
   {
     "id": "sofort.immediately",
     "kind": "word",
+    "wordType": "other",
     "target": "sofort",
     "base": [
       "immediately"
@@ -4676,6 +5124,7 @@
   {
     "id": "nämlich.namely",
     "kind": "word",
+    "wordType": "other",
     "target": "nämlich",
     "base": [
       "namely",
@@ -4686,6 +5135,7 @@
   {
     "id": "trotzdem.nevertheless",
     "kind": "word",
+    "wordType": "other",
     "target": "trotzdem",
     "base": [
       "nevertheless",
@@ -4696,6 +5146,7 @@
   {
     "id": "deshalb.therefore",
     "kind": "word",
+    "wordType": "other",
     "target": "deshalb",
     "base": [
       "therefore",
@@ -4706,6 +5157,7 @@
   {
     "id": "obwohl.although",
     "kind": "word",
+    "wordType": "other",
     "target": "obwohl",
     "base": [
       "although"
@@ -4715,6 +5167,7 @@
   {
     "id": "während.during",
     "kind": "word",
+    "wordType": "other",
     "target": "während",
     "base": [
       "during",
@@ -4725,6 +5178,7 @@
   {
     "id": "damit.so-that",
     "kind": "word",
+    "wordType": "other",
     "target": "damit",
     "base": [
       "so that",
@@ -4735,6 +5189,7 @@
   {
     "id": "bevor.before",
     "kind": "word",
+    "wordType": "other",
     "target": "bevor",
     "base": [
       "before (conjunction)"
@@ -4744,6 +5199,7 @@
   {
     "id": "nachdem.after",
     "kind": "word",
+    "wordType": "other",
     "target": "nachdem",
     "base": [
       "after (conjunction)"
@@ -4753,6 +5209,7 @@
   {
     "id": "sobald.as-soon-as",
     "kind": "word",
+    "wordType": "other",
     "target": "sobald",
     "base": [
       "as soon as"
@@ -4762,6 +5219,7 @@
   {
     "id": "außer.except",
     "kind": "word",
+    "wordType": "other",
     "target": "außer",
     "base": [
       "except",
@@ -4772,6 +5230,7 @@
   {
     "id": "entlang.along",
     "kind": "word",
+    "wordType": "other",
     "target": "entlang",
     "base": [
       "along"
@@ -4781,6 +5240,7 @@
   {
     "id": "neben.next-to",
     "kind": "word",
+    "wordType": "other",
     "target": "neben",
     "base": [
       "next to",
@@ -4791,6 +5251,7 @@
   {
     "id": "hinter.behind",
     "kind": "word",
+    "wordType": "other",
     "target": "hinter",
     "base": [
       "behind"
@@ -4800,6 +5261,7 @@
   {
     "id": "zwischen.between",
     "kind": "word",
+    "wordType": "other",
     "target": "zwischen",
     "base": [
       "between"
@@ -4809,6 +5271,7 @@
   {
     "id": "innen.inside",
     "kind": "word",
+    "wordType": "other",
     "target": "innen",
     "base": [
       "inside (the inner side)"
@@ -4818,6 +5281,7 @@
   {
     "id": "außen.outside",
     "kind": "word",
+    "wordType": "other",
     "target": "außen",
     "base": [
       "outside (the outer side)"
@@ -4827,6 +5291,7 @@
   {
     "id": "oben.above",
     "kind": "word",
+    "wordType": "other",
     "target": "oben",
     "base": [
       "above",
@@ -4837,6 +5302,7 @@
   {
     "id": "unten.below",
     "kind": "word",
+    "wordType": "other",
     "target": "unten",
     "base": [
       "below",
@@ -4847,6 +5313,7 @@
   {
     "id": "links.left",
     "kind": "word",
+    "wordType": "other",
     "target": "links",
     "base": [
       "left"
@@ -4856,6 +5323,7 @@
   {
     "id": "rechts.right",
     "kind": "word",
+    "wordType": "other",
     "target": "rechts",
     "base": [
       "right (direction)"
@@ -4865,6 +5333,7 @@
   {
     "id": "geradeaus.straight-ahead",
     "kind": "word",
+    "wordType": "other",
     "target": "geradeaus",
     "base": [
       "straight ahead"
@@ -4874,6 +5343,7 @@
   {
     "id": "draußen.outside",
     "kind": "word",
+    "wordType": "other",
     "target": "draußen",
     "base": [
       "outside (outdoors)"
@@ -4883,6 +5353,7 @@
   {
     "id": "drinnen.inside",
     "kind": "word",
+    "wordType": "other",
     "target": "drinnen",
     "base": [
       "inside (indoors)"
@@ -4892,6 +5363,7 @@
   {
     "id": "weit.far",
     "kind": "word",
+    "wordType": "adjective",
     "target": "weit",
     "base": [
       "far",
@@ -4902,6 +5374,7 @@
   {
     "id": "nah.near",
     "kind": "word",
+    "wordType": "adjective",
     "target": "nah",
     "base": [
       "near",
@@ -4912,6 +5385,7 @@
   {
     "id": "offen.open",
     "kind": "word",
+    "wordType": "adjective",
     "target": "offen",
     "base": [
       "open"
@@ -4921,6 +5395,7 @@
   {
     "id": "frei.free",
     "kind": "word",
+    "wordType": "adjective",
     "target": "frei",
     "base": [
       "free (at liberty)"
@@ -4930,6 +5405,7 @@
   {
     "id": "voll.full",
     "kind": "word",
+    "wordType": "adjective",
     "target": "voll",
     "base": [
       "full"
@@ -4939,6 +5415,7 @@
   {
     "id": "leer.empty",
     "kind": "word",
+    "wordType": "adjective",
     "target": "leer",
     "base": [
       "empty"
@@ -4948,6 +5425,7 @@
   {
     "id": "stark.strong",
     "kind": "word",
+    "wordType": "adjective",
     "target": "stark",
     "base": [
       "strong"
@@ -4957,6 +5435,7 @@
   {
     "id": "schwach.weak",
     "kind": "word",
+    "wordType": "adjective",
     "target": "schwach",
     "base": [
       "weak"
@@ -4966,6 +5445,7 @@
   {
     "id": "dick.thick",
     "kind": "word",
+    "wordType": "adjective",
     "target": "dick",
     "base": [
       "thick",
@@ -4976,6 +5456,7 @@
   {
     "id": "dünn.thin",
     "kind": "word",
+    "wordType": "adjective",
     "target": "dünn",
     "base": [
       "thin"
@@ -4985,6 +5466,7 @@
   {
     "id": "laut.loud",
     "kind": "word",
+    "wordType": "adjective",
     "target": "laut",
     "base": [
       "loud"
@@ -4994,6 +5476,7 @@
   {
     "id": "leise.quiet",
     "kind": "word",
+    "wordType": "adjective",
     "target": "leise",
     "base": [
       "quiet (not loud)",
@@ -5004,6 +5487,7 @@
   {
     "id": "ruhig.calm",
     "kind": "word",
+    "wordType": "adjective",
     "target": "ruhig",
     "base": [
       "calm",
@@ -5014,6 +5498,7 @@
   {
     "id": "sauber.clean",
     "kind": "word",
+    "wordType": "adjective",
     "target": "sauber",
     "base": [
       "clean"
@@ -5023,6 +5508,7 @@
   {
     "id": "schmutzig.dirty",
     "kind": "word",
+    "wordType": "adjective",
     "target": "schmutzig",
     "base": [
       "dirty"
@@ -5032,6 +5518,7 @@
   {
     "id": "billig.cheap",
     "kind": "word",
+    "wordType": "adjective",
     "target": "billig",
     "base": [
       "cheap"
@@ -5044,6 +5531,7 @@
   {
     "id": "teuer.expensive",
     "kind": "word",
+    "wordType": "adjective",
     "target": "teuer",
     "base": [
       "expensive"
@@ -5056,6 +5544,7 @@
   {
     "id": "reich.rich",
     "kind": "word",
+    "wordType": "adjective",
     "target": "reich",
     "base": [
       "rich"
@@ -5065,6 +5554,7 @@
   {
     "id": "sicher.sure",
     "kind": "word",
+    "wordType": "adjective",
     "target": "sicher",
     "base": [
       "sure",
@@ -5075,6 +5565,7 @@
   {
     "id": "der-rock.skirt",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Rock",
     "base": [
       "skirt"
@@ -5087,6 +5578,7 @@
   {
     "id": "arm.poor",
     "kind": "word",
+    "wordType": "adjective",
     "target": "arm (poor)",
     "base": [
       "poor"
@@ -5096,6 +5588,7 @@
   {
     "id": "nett.nice",
     "kind": "word",
+    "wordType": "adjective",
     "target": "nett",
     "base": [
       "nice (kind)"
@@ -5105,6 +5598,7 @@
   {
     "id": "freundlich.friendly",
     "kind": "word",
+    "wordType": "adjective",
     "target": "freundlich",
     "base": [
       "friendly"
@@ -5114,6 +5608,7 @@
   {
     "id": "lustig.funny",
     "kind": "word",
+    "wordType": "adjective",
     "target": "lustig",
     "base": [
       "funny",
@@ -5124,6 +5619,7 @@
   {
     "id": "komisch.strange",
     "kind": "word",
+    "wordType": "adjective",
     "target": "komisch",
     "base": [
       "strange (funny)",
@@ -5134,6 +5630,7 @@
   {
     "id": "seltsam.odd",
     "kind": "word",
+    "wordType": "adjective",
     "target": "seltsam",
     "base": [
       "odd",
@@ -5144,6 +5641,7 @@
   {
     "id": "verrückt.crazy",
     "kind": "word",
+    "wordType": "adjective",
     "target": "verrückt",
     "base": [
       "crazy"
@@ -5153,6 +5651,7 @@
   {
     "id": "böse.evil",
     "kind": "word",
+    "wordType": "adjective",
     "target": "böse",
     "base": [
       "evil",
@@ -5163,6 +5662,7 @@
   {
     "id": "gefährlich.dangerous",
     "kind": "word",
+    "wordType": "adjective",
     "target": "gefährlich",
     "base": [
       "dangerous"
@@ -5172,6 +5672,7 @@
   {
     "id": "möglich.possible",
     "kind": "word",
+    "wordType": "adjective",
     "target": "möglich",
     "base": [
       "possible"
@@ -5181,6 +5682,7 @@
   {
     "id": "unmöglich.impossible",
     "kind": "word",
+    "wordType": "adjective",
     "target": "unmöglich",
     "base": [
       "impossible"
@@ -5190,6 +5692,7 @@
   {
     "id": "nötig.necessary",
     "kind": "word",
+    "wordType": "adjective",
     "target": "nötig",
     "base": [
       "necessary"
@@ -5199,6 +5702,7 @@
   {
     "id": "bereit.ready",
     "kind": "word",
+    "wordType": "adjective",
     "target": "bereit",
     "base": [
       "ready",
@@ -5209,6 +5713,7 @@
   {
     "id": "fremd.foreign",
     "kind": "word",
+    "wordType": "adjective",
     "target": "fremd",
     "base": [
       "foreign",
@@ -5219,6 +5724,7 @@
   {
     "id": "echt.real",
     "kind": "word",
+    "wordType": "adjective",
     "target": "echt",
     "base": [
       "real",
@@ -5229,6 +5735,7 @@
   {
     "id": "wahr.true",
     "kind": "word",
+    "wordType": "adjective",
     "target": "wahr",
     "base": [
       "true"
@@ -5238,6 +5745,7 @@
   {
     "id": "ehrlich.honest",
     "kind": "word",
+    "wordType": "adjective",
     "target": "ehrlich",
     "base": [
       "honest"
@@ -5247,6 +5755,7 @@
   {
     "id": "dumm.stupid",
     "kind": "word",
+    "wordType": "adjective",
     "target": "dumm",
     "base": [
       "stupid"
@@ -5256,6 +5765,7 @@
   {
     "id": "klug.clever",
     "kind": "word",
+    "wordType": "adjective",
     "target": "klug",
     "base": [
       "clever",
@@ -5266,6 +5776,7 @@
   {
     "id": "interessant.interesting",
     "kind": "word",
+    "wordType": "adjective",
     "target": "interessant",
     "base": [
       "interesting"
@@ -5275,6 +5786,7 @@
   {
     "id": "wunderbar.wonderful",
     "kind": "word",
+    "wordType": "adjective",
     "target": "wunderbar",
     "base": [
       "wonderful"
@@ -5284,6 +5796,7 @@
   {
     "id": "toll.great",
     "kind": "word",
+    "wordType": "adjective",
     "target": "toll",
     "base": [
       "great",
@@ -5294,6 +5807,7 @@
   {
     "id": "super.super",
     "kind": "word",
+    "wordType": "adjective",
     "target": "super",
     "base": [
       "super",
@@ -5304,6 +5818,7 @@
   {
     "id": "normal.normal",
     "kind": "word",
+    "wordType": "adjective",
     "target": "normal",
     "base": [
       "normal"
@@ -5313,6 +5828,7 @@
   {
     "id": "besonders.especially",
     "kind": "word",
+    "wordType": "other",
     "target": "besonders",
     "base": [
       "especially",
@@ -5323,6 +5839,7 @@
   {
     "id": "nächste.next",
     "kind": "word",
+    "wordType": "adjective",
     "target": "nächste",
     "base": [
       "next"
@@ -5332,6 +5849,7 @@
   {
     "id": "letzte.last",
     "kind": "word",
+    "wordType": "adjective",
     "target": "letzte",
     "base": [
       "last (final)"
@@ -5341,6 +5859,7 @@
   {
     "id": "braun.brown",
     "kind": "word",
+    "wordType": "adjective",
     "target": "braun",
     "base": [
       "brown"
@@ -5350,6 +5869,7 @@
   {
     "id": "grau.grey",
     "kind": "word",
+    "wordType": "adjective",
     "target": "grau",
     "base": [
       "grey",
@@ -5360,6 +5880,7 @@
   {
     "id": "bunt.colourful",
     "kind": "word",
+    "wordType": "adjective",
     "target": "bunt",
     "base": [
       "colourful",
@@ -5370,6 +5891,7 @@
   {
     "id": "rund.round",
     "kind": "word",
+    "wordType": "adjective",
     "target": "rund",
     "base": [
       "round"
@@ -5379,6 +5901,7 @@
   {
     "id": "sauer.sour",
     "kind": "word",
+    "wordType": "adjective",
     "target": "sauer",
     "base": [
       "sour",
@@ -5392,6 +5915,7 @@
   {
     "id": "süß.sweet",
     "kind": "word",
+    "wordType": "adjective",
     "target": "süß",
     "base": [
       "sweet",
@@ -5405,6 +5929,7 @@
   {
     "id": "frisch.fresh",
     "kind": "word",
+    "wordType": "adjective",
     "target": "frisch",
     "base": [
       "fresh"
@@ -5417,6 +5942,7 @@
   {
     "id": "lecker.tasty",
     "kind": "word",
+    "wordType": "adjective",
     "target": "lecker",
     "base": [
       "tasty",
@@ -5430,6 +5956,7 @@
   {
     "id": "hundert.hundred",
     "kind": "word",
+    "wordType": "other",
     "target": "hundert",
     "base": [
       "hundred"
@@ -5439,6 +5966,7 @@
   {
     "id": "tausend.thousand",
     "kind": "word",
+    "wordType": "other",
     "target": "tausend",
     "base": [
       "thousand"
@@ -5448,6 +5976,7 @@
   {
     "id": "null.zero",
     "kind": "word",
+    "wordType": "other",
     "target": "null",
     "base": [
       "zero"
@@ -5457,6 +5986,7 @@
   {
     "id": "elf.eleven",
     "kind": "word",
+    "wordType": "other",
     "target": "elf",
     "base": [
       "eleven"
@@ -5466,6 +5996,7 @@
   {
     "id": "zwölf.twelve",
     "kind": "word",
+    "wordType": "other",
     "target": "zwölf",
     "base": [
       "twelve"
@@ -5475,6 +6006,7 @@
   {
     "id": "zwanzig.twenty",
     "kind": "word",
+    "wordType": "other",
     "target": "zwanzig",
     "base": [
       "twenty"
@@ -5484,6 +6016,7 @@
   {
     "id": "dreißig.thirty",
     "kind": "word",
+    "wordType": "other",
     "target": "dreißig",
     "base": [
       "thirty"
@@ -5493,6 +6026,7 @@
   {
     "id": "der-montag.monday",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Montag",
     "base": [
       "Monday"
@@ -5502,6 +6036,7 @@
   {
     "id": "der-dienstag.tuesday",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Dienstag",
     "base": [
       "Tuesday"
@@ -5511,6 +6046,7 @@
   {
     "id": "der-mittwoch.wednesday",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Mittwoch",
     "base": [
       "Wednesday"
@@ -5520,6 +6056,7 @@
   {
     "id": "der-donnerstag.thursday",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Donnerstag",
     "base": [
       "Thursday"
@@ -5529,6 +6066,7 @@
   {
     "id": "der-freitag.friday",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Freitag",
     "base": [
       "Friday"
@@ -5538,6 +6076,7 @@
   {
     "id": "der-samstag.saturday",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Samstag",
     "base": [
       "Saturday"
@@ -5547,6 +6086,7 @@
   {
     "id": "der-sonntag.sunday",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Sonntag",
     "base": [
       "Sunday"
@@ -5556,6 +6096,7 @@
   {
     "id": "der-sommer.summer",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Sommer",
     "base": [
       "summer"
@@ -5568,6 +6109,7 @@
   {
     "id": "der-winter.winter",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Winter",
     "base": [
       "winter"
@@ -5580,6 +6122,7 @@
   {
     "id": "der-frühling.spring",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Frühling",
     "base": [
       "spring (season)"
@@ -5592,6 +6135,7 @@
   {
     "id": "der-herbst.autumn",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Herbst",
     "base": [
       "autumn",
@@ -5605,6 +6149,7 @@
   {
     "id": "das-wochenende.weekend",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Wochenende",
     "base": [
       "weekend"
@@ -5617,6 +6162,7 @@
   {
     "id": "der-geburtstag.birthday",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Geburtstag",
     "base": [
       "birthday"
@@ -5631,6 +6177,7 @@
   {
     "id": "weihnachten.christmas",
     "kind": "word",
+    "wordType": "noun",
     "target": "Weihnachten",
     "base": [
       "Christmas"
@@ -5643,6 +6190,7 @@
   {
     "id": "die-ferien.holidays",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Ferien",
     "base": [
       "holidays",
@@ -5657,6 +6205,7 @@
   {
     "id": "der-urlaub.vacation",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Urlaub",
     "base": [
       "vacation",
@@ -5672,6 +6221,7 @@
   {
     "id": "die-reise.trip",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Reise",
     "base": [
       "trip",
@@ -5686,6 +6236,7 @@
   {
     "id": "der-koffer.suitcase",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Koffer",
     "base": [
       "suitcase"
@@ -5699,6 +6250,7 @@
   {
     "id": "der-pass.passport",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Pass",
     "base": [
       "passport"
@@ -5712,6 +6264,7 @@
   {
     "id": "die-fahrkarte.ticket",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Fahrkarte",
     "base": [
       "ticket (for transport)"
@@ -5725,6 +6278,7 @@
   {
     "id": "das-ticket.ticket",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Ticket",
     "base": [
       "ticket (for an event or a flight)"
@@ -5739,6 +6293,7 @@
   {
     "id": "der-flughafen.airport",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Flughafen",
     "base": [
       "airport"
@@ -5753,6 +6308,7 @@
   {
     "id": "das-taxi.taxi",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Taxi",
     "base": [
       "taxi"
@@ -5766,6 +6322,7 @@
   {
     "id": "das-fahrrad.bicycle",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Fahrrad",
     "base": [
       "bicycle",
@@ -5780,6 +6337,7 @@
   {
     "id": "die-haltestelle.stop",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Haltestelle",
     "base": [
       "stop (bus, tram)",
@@ -5795,6 +6353,7 @@
   {
     "id": "die-ampel.traffic-light",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Ampel",
     "base": [
       "traffic light"
@@ -5807,6 +6366,7 @@
   {
     "id": "die-brücke.bridge",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Brücke",
     "base": [
       "bridge"
@@ -5819,6 +6379,7 @@
   {
     "id": "die-kirche.church",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Kirche",
     "base": [
       "church"
@@ -5831,6 +6392,7 @@
   {
     "id": "der-park.park",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Park",
     "base": [
       "park"
@@ -5844,6 +6406,7 @@
   {
     "id": "die-bank.bank",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Bank",
     "base": [
       "bank (money)",
@@ -5858,6 +6421,7 @@
   {
     "id": "die-post.post-office",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Post",
     "base": [
       "post office",
@@ -5873,6 +6437,7 @@
   {
     "id": "die-apotheke.pharmacy",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Apotheke",
     "base": [
       "pharmacy",
@@ -5889,6 +6454,7 @@
   {
     "id": "das-museum.museum",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Museum",
     "base": [
       "museum"
@@ -5902,6 +6468,7 @@
   {
     "id": "das-kino.cinema",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Kino",
     "base": [
       "cinema",
@@ -5917,6 +6484,7 @@
   {
     "id": "das-theater.theatre",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Theater",
     "base": [
       "theatre",
@@ -5931,6 +6499,7 @@
   {
     "id": "das-schwimmbad.swimming-pool",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Schwimmbad",
     "base": [
       "swimming pool"
@@ -5943,6 +6512,7 @@
   {
     "id": "der-supermarkt.supermarket",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Supermarkt",
     "base": [
       "supermarket"
@@ -5957,6 +6527,7 @@
   {
     "id": "die-bäckerei.bakery",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Bäckerei",
     "base": [
       "bakery"
@@ -5970,6 +6541,7 @@
   {
     "id": "die-tüte.bag",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Tüte",
     "base": [
       "bag (paper or plastic)"
@@ -5983,6 +6555,7 @@
   {
     "id": "die-rechnung.bill",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Rechnung",
     "base": [
       "bill",
@@ -5998,6 +6571,7 @@
   {
     "id": "das-angebot.offer",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Angebot",
     "base": [
       "offer"
@@ -6010,6 +6584,7 @@
   {
     "id": "das-kleid.dress",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Kleid",
     "base": [
       "dress"
@@ -6022,6 +6597,7 @@
   {
     "id": "die-hose.trousers",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Hose",
     "base": [
       "trousers",
@@ -6035,6 +6611,7 @@
   {
     "id": "das-hemd.shirt",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Hemd",
     "base": [
       "shirt"
@@ -6047,6 +6624,7 @@
   {
     "id": "der-pullover.sweater",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Pullover",
     "base": [
       "sweater",
@@ -6061,6 +6639,7 @@
   {
     "id": "die-jacke.jacket",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Jacke",
     "base": [
       "jacket"
@@ -6073,6 +6652,7 @@
   {
     "id": "der-mantel.coat",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Mantel",
     "base": [
       "coat"
@@ -6085,6 +6665,7 @@
   {
     "id": "der-hut.hat",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Hut",
     "base": [
       "hat"
@@ -6097,6 +6678,7 @@
   {
     "id": "die-mütze.cap",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Mütze",
     "base": [
       "cap",
@@ -6111,6 +6693,7 @@
   {
     "id": "die-brille.glasses",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Brille",
     "base": [
       "glasses"
@@ -6124,6 +6707,7 @@
   {
     "id": "der-ring.ring",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Ring",
     "base": [
       "ring"
@@ -6136,6 +6720,7 @@
   {
     "id": "das-geschenk.present",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Geschenk",
     "base": [
       "present",
@@ -6150,6 +6735,7 @@
   {
     "id": "die-kasse.checkout",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Kasse",
     "base": [
       "checkout",
@@ -6164,6 +6750,7 @@
   {
     "id": "das-wechselgeld.change",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Wechselgeld",
     "base": [
       "change (money given back)"
@@ -6177,6 +6764,7 @@
   {
     "id": "der-euro.euro",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Euro",
     "base": [
       "euro"
@@ -6190,6 +6778,7 @@
   {
     "id": "das-stück.piece",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Stück",
     "base": [
       "piece"
@@ -6199,6 +6788,7 @@
   {
     "id": "die-gruppe.group",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Gruppe",
     "base": [
       "group"
@@ -6208,6 +6798,7 @@
   {
     "id": "die-menge.amount",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Menge",
     "base": [
       "amount",
@@ -6218,6 +6809,7 @@
   {
     "id": "die-art.kind",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Art",
     "base": [
       "kind",
@@ -6228,6 +6820,7 @@
   {
     "id": "die-form.shape",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Form",
     "base": [
       "shape",
@@ -6238,6 +6831,7 @@
   {
     "id": "die-farbe.colour",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Farbe",
     "base": [
       "colour",
@@ -6248,6 +6842,7 @@
   {
     "id": "die-zahl.number",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Zahl",
     "base": [
       "number (figure)",
@@ -6258,6 +6853,7 @@
   {
     "id": "die-hälfte.half",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Hälfte",
     "base": [
       "half"
@@ -6267,6 +6863,7 @@
   {
     "id": "das-beispiel.example",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Beispiel",
     "base": [
       "example"
@@ -6276,6 +6873,7 @@
   {
     "id": "die-information.information",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Information",
     "base": [
       "information"
@@ -6285,6 +6883,7 @@
   {
     "id": "die-nachricht.message",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Nachricht",
     "base": [
       "message",
@@ -6295,6 +6894,7 @@
   {
     "id": "die-zeitung.newspaper",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Zeitung",
     "base": [
       "newspaper"
@@ -6307,6 +6907,7 @@
   {
     "id": "das-bild.picture",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Bild",
     "base": [
       "picture",
@@ -6322,6 +6923,7 @@
   {
     "id": "der-computer.computer",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Computer",
     "base": [
       "computer"
@@ -6334,6 +6936,7 @@
   {
     "id": "das-internet.internet",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Internet",
     "base": [
       "internet"
@@ -6346,6 +6949,7 @@
   {
     "id": "die-e-mail.email",
     "kind": "word",
+    "wordType": "noun",
     "target": "die E-Mail",
     "base": [
       "email"
@@ -6358,6 +6962,7 @@
   {
     "id": "die-meinung.opinion",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Meinung",
     "base": [
       "opinion"
@@ -6367,6 +6972,7 @@
   {
     "id": "der-plan.plan",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Plan",
     "base": [
       "plan"
@@ -6376,6 +6982,7 @@
   {
     "id": "die-wahl.choice",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Wahl",
     "base": [
       "choice",
@@ -6386,6 +6993,7 @@
   {
     "id": "die-chance.chance",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Chance",
     "base": [
       "chance",
@@ -6396,6 +7004,7 @@
   {
     "id": "die-möglichkeit.possibility",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Möglichkeit",
     "base": [
       "possibility"
@@ -6405,6 +7014,7 @@
   {
     "id": "der-unterschied.difference",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Unterschied",
     "base": [
       "difference"
@@ -6414,6 +7024,7 @@
   {
     "id": "der-erfolg.success",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Erfolg",
     "base": [
       "success"
@@ -6426,6 +7037,7 @@
   {
     "id": "die-regel.rule",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Regel",
     "base": [
       "rule"
@@ -6435,6 +7047,7 @@
   {
     "id": "das-recht.right",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Recht",
     "base": [
       "right (legal)",
@@ -6445,6 +7058,7 @@
   {
     "id": "das-gesetz.law",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Gesetz",
     "base": [
       "law"
@@ -6454,6 +7068,7 @@
   {
     "id": "die-regierung.government",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Regierung",
     "base": [
       "government"
@@ -6463,6 +7078,7 @@
   {
     "id": "der-staat.state",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Staat",
     "base": [
       "state"
@@ -6472,6 +7088,7 @@
   {
     "id": "das-volk.people",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Volk",
     "base": [
       "people (nation)"
@@ -6481,6 +7098,7 @@
   {
     "id": "die-gesellschaft.society",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Gesellschaft",
     "base": [
       "society"
@@ -6490,6 +7108,7 @@
   {
     "id": "die-wirtschaft.economy",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Wirtschaft",
     "base": [
       "economy",
@@ -6500,6 +7119,7 @@
   {
     "id": "die-kraft.strength",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Kraft",
     "base": [
       "strength",
@@ -6510,6 +7130,7 @@
   {
     "id": "die-macht.power",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Macht",
     "base": [
       "power",
@@ -6520,6 +7141,7 @@
   {
     "id": "die-ruhe.quiet",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Ruhe",
     "base": [
       "quiet (silence)",
@@ -6532,6 +7154,7 @@
   {
     "id": "der-streit.quarrel",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Streit",
     "base": [
       "quarrel",
@@ -6545,6 +7168,7 @@
   {
     "id": "die-hoffnung.hope",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Hoffnung",
     "base": [
       "hope"
@@ -6554,6 +7178,7 @@
   {
     "id": "der-traum.dream",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Traum",
     "base": [
       "dream"
@@ -6563,6 +7188,7 @@
   {
     "id": "die-freude.joy",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Freude",
     "base": [
       "joy"
@@ -6572,6 +7198,7 @@
   {
     "id": "der-spaß.fun",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Spaß",
     "base": [
       "fun"
@@ -6581,6 +7208,7 @@
   {
     "id": "die-sorge.worry",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Sorge",
     "base": [
       "worry"
@@ -6590,6 +7218,7 @@
   {
     "id": "der-schmerz.pain",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Schmerz",
     "base": [
       "pain"
@@ -6602,6 +7231,7 @@
   {
     "id": "das-gefühl.feeling",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Gefühl",
     "base": [
       "feeling"
@@ -6611,6 +7241,7 @@
   {
     "id": "der-wunsch.wish",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Wunsch",
     "base": [
       "wish"
@@ -6620,6 +7251,7 @@
   {
     "id": "das-interesse.interest",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Interesse",
     "base": [
       "interest"
@@ -6629,6 +7261,7 @@
   {
     "id": "die-erinnerung.memory",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Erinnerung",
     "base": [
       "memory",
@@ -6639,6 +7272,7 @@
   {
     "id": "das-geheimnis.secret",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Geheimnis",
     "base": [
       "secret"
@@ -6648,6 +7282,7 @@
   {
     "id": "das-gespräch.conversation",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Gespräch",
     "base": [
       "conversation"
@@ -6660,6 +7295,7 @@
   {
     "id": "die-stimme.voice",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Stimme",
     "base": [
       "voice"
@@ -6672,6 +7308,7 @@
   {
     "id": "der-satz.sentence",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Satz",
     "base": [
       "sentence"
@@ -6681,6 +7318,7 @@
   {
     "id": "der-text.text",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Text",
     "base": [
       "text"
@@ -6690,6 +7328,7 @@
   {
     "id": "die-lehrerin.teacher",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Lehrerin",
     "base": [
       "teacher (female)"
@@ -6702,6 +7341,7 @@
   {
     "id": "der-schüler.pupil",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Schüler",
     "base": [
       "pupil",
@@ -6715,6 +7355,7 @@
   {
     "id": "der-student.student",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Student",
     "base": [
       "student (university)"
@@ -6727,6 +7368,7 @@
   {
     "id": "die-universität.university",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Universität",
     "base": [
       "university"
@@ -6740,6 +7382,7 @@
   {
     "id": "die-prüfung.exam",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Prüfung",
     "base": [
       "exam",
@@ -6753,6 +7396,7 @@
   {
     "id": "die-aufgabe.task",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Aufgabe",
     "base": [
       "task",
@@ -6766,6 +7410,7 @@
   {
     "id": "die-klasse.class",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Klasse",
     "base": [
       "class"
@@ -6778,6 +7423,7 @@
   {
     "id": "das-fach.subject",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Fach",
     "base": [
       "subject (school)",
@@ -6791,6 +7437,7 @@
   {
     "id": "die-ärztin.doctor",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Ärztin",
     "base": [
       "doctor (female)"
@@ -6804,6 +7451,7 @@
   {
     "id": "der-patient.patient",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Patient",
     "base": [
       "patient"
@@ -6816,6 +7464,7 @@
   {
     "id": "die-krankheit.illness",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Krankheit",
     "base": [
       "illness",
@@ -6830,6 +7479,7 @@
   {
     "id": "die-medizin.medicine",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Medizin",
     "base": [
       "medicine"
@@ -6842,6 +7492,7 @@
   {
     "id": "die-tablette.pill",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Tablette",
     "base": [
       "pill",
@@ -6855,6 +7506,7 @@
   {
     "id": "das-fieber.fever",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Fieber",
     "base": [
       "fever"
@@ -6868,6 +7520,7 @@
   {
     "id": "der-husten.cough",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Husten",
     "base": [
       "cough"
@@ -6880,6 +7533,7 @@
   {
     "id": "die-erkältung.cold",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Erkältung",
     "base": [
       "cold (illness)"
@@ -6893,6 +7547,7 @@
   {
     "id": "die-kopfschmerzen.headache",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Kopfschmerzen",
     "base": [
       "headache"
@@ -6906,6 +7561,7 @@
   {
     "id": "der-rücken.back",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Rücken",
     "base": [
       "back"
@@ -6918,6 +7574,7 @@
   {
     "id": "der-hals.neck",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Hals",
     "base": [
       "neck",
@@ -6931,6 +7588,7 @@
   {
     "id": "der-finger.finger",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Finger",
     "base": [
       "finger"
@@ -6943,6 +7601,7 @@
   {
     "id": "der-zahn.tooth",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Zahn",
     "base": [
       "tooth"
@@ -6955,6 +7614,7 @@
   {
     "id": "die-haut.skin",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Haut",
     "base": [
       "skin"
@@ -6967,6 +7627,7 @@
   {
     "id": "die-schulter.shoulder",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Schulter",
     "base": [
       "shoulder"
@@ -6979,6 +7640,7 @@
   {
     "id": "das-knie.knee",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Knie",
     "base": [
       "knee"
@@ -6991,6 +7653,7 @@
   {
     "id": "der-körper.body",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Körper",
     "base": [
       "body"
@@ -7003,6 +7666,7 @@
   {
     "id": "der-polizist.police-officer",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Polizist",
     "base": [
       "police officer",
@@ -7017,6 +7681,7 @@
   {
     "id": "der-soldat.soldier",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Soldat",
     "base": [
       "soldier"
@@ -7029,6 +7694,7 @@
   {
     "id": "der-koch.cook",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Koch",
     "base": [
       "cook (male)"
@@ -7042,6 +7708,7 @@
   {
     "id": "der-kellner.waiter",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Kellner",
     "base": [
       "waiter"
@@ -7055,6 +7722,7 @@
   {
     "id": "der-verkäufer.salesperson",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Verkäufer",
     "base": [
       "salesperson (male)",
@@ -7070,6 +7738,7 @@
   {
     "id": "der-fahrer.driver",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Fahrer",
     "base": [
       "driver"
@@ -7083,6 +7752,7 @@
   {
     "id": "der-nachbar.neighbour",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Nachbar",
     "base": [
       "neighbour (male)",
@@ -7097,6 +7767,7 @@
   {
     "id": "der-gast.guest",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Gast",
     "base": [
       "guest"
@@ -7109,6 +7780,7 @@
   {
     "id": "der-feind.enemy",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Feind",
     "base": [
       "enemy"
@@ -7121,6 +7793,7 @@
   {
     "id": "der-partner.partner",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Partner",
     "base": [
       "partner"
@@ -7133,6 +7806,7 @@
   {
     "id": "der-ehemann.husband",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Ehemann",
     "base": [
       "husband"
@@ -7145,6 +7819,7 @@
   {
     "id": "die-ehefrau.wife",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Ehefrau",
     "base": [
       "wife"
@@ -7157,6 +7832,7 @@
   {
     "id": "der-enkel.grandson",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Enkel",
     "base": [
       "grandson",
@@ -7170,6 +7846,7 @@
   {
     "id": "die-großeltern.grandparents",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Großeltern",
     "base": [
       "grandparents"
@@ -7182,6 +7859,7 @@
   {
     "id": "das-baby.baby",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Baby",
     "base": [
       "baby"
@@ -7194,6 +7872,7 @@
   {
     "id": "der-bauer.farmer",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Bauer",
     "base": [
       "farmer"
@@ -7207,6 +7886,7 @@
   {
     "id": "der-könig.king",
     "kind": "word",
+    "wordType": "noun",
     "target": "der König",
     "base": [
       "king"
@@ -7219,6 +7899,7 @@
   {
     "id": "die-königin.queen",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Königin",
     "base": [
       "queen"
@@ -7231,6 +7912,7 @@
   {
     "id": "der-prinz.prince",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Prinz",
     "base": [
       "prince"
@@ -7243,6 +7925,7 @@
   {
     "id": "der-dieb.thief",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Dieb",
     "base": [
       "thief"
@@ -7255,6 +7938,7 @@
   {
     "id": "der-fremde.stranger",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Fremde",
     "base": [
       "stranger"
@@ -7267,6 +7951,7 @@
   {
     "id": "der-kollege.colleague",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Kollege",
     "base": [
       "colleague (male)"
@@ -7280,6 +7965,7 @@
   {
     "id": "der-besuch.visit",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Besuch",
     "base": [
       "visit",
@@ -7293,6 +7979,7 @@
   {
     "id": "der-rest.rest",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Rest",
     "base": [
       "rest",
@@ -7303,6 +7990,7 @@
   {
     "id": "die-mitte.middle",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Mitte",
     "base": [
       "middle"
@@ -7312,6 +8000,7 @@
   {
     "id": "die-ecke.corner",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Ecke",
     "base": [
       "corner"
@@ -7324,6 +8013,7 @@
   {
     "id": "die-linie.line",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Linie",
     "base": [
       "line"
@@ -7333,6 +8023,7 @@
   {
     "id": "der-punkt.point",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Punkt",
     "base": [
       "point",
@@ -7343,6 +8034,7 @@
   {
     "id": "die-richtung.direction",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Richtung",
     "base": [
       "direction"
@@ -7355,6 +8047,7 @@
   {
     "id": "der-norden.north",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Norden",
     "base": [
       "north"
@@ -7367,6 +8060,7 @@
   {
     "id": "der-süden.south",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Süden",
     "base": [
       "south"
@@ -7379,6 +8073,7 @@
   {
     "id": "der-osten.east",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Osten",
     "base": [
       "east"
@@ -7391,6 +8086,7 @@
   {
     "id": "der-westen.west",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Westen",
     "base": [
       "west"
@@ -7403,6 +8099,7 @@
   {
     "id": "das-ausland.abroad",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Ausland",
     "base": [
       "abroad"
@@ -7415,6 +8112,7 @@
   {
     "id": "die-grenze.border",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Grenze",
     "base": [
       "border"
@@ -7427,6 +8125,7 @@
   {
     "id": "das-gebäude.building",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Gebäude",
     "base": [
       "building"
@@ -7439,6 +8138,7 @@
   {
     "id": "das-dach.roof",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Dach",
     "base": [
       "roof"
@@ -7451,6 +8151,7 @@
   {
     "id": "die-wand.wall",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Wand",
     "base": [
       "wall (inside)"
@@ -7463,6 +8164,7 @@
   {
     "id": "die-treppe.stairs",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Treppe",
     "base": [
       "stairs"
@@ -7475,6 +8177,7 @@
   {
     "id": "der-keller.basement",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Keller",
     "base": [
       "basement",
@@ -7488,6 +8191,7 @@
   {
     "id": "der-balkon.balcony",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Balkon",
     "base": [
       "balcony"
@@ -7500,6 +8204,7 @@
   {
     "id": "das-schlafzimmer.bedroom",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Schlafzimmer",
     "base": [
       "bedroom"
@@ -7512,6 +8217,7 @@
   {
     "id": "das-wohnzimmer.living-room",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Wohnzimmer",
     "base": [
       "living room"
@@ -7524,6 +8230,7 @@
   {
     "id": "die-lampe.lamp",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Lampe",
     "base": [
       "lamp"
@@ -7536,6 +8243,7 @@
   {
     "id": "der-schrank.cupboard",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Schrank",
     "base": [
       "cupboard",
@@ -7549,6 +8257,7 @@
   {
     "id": "das-sofa.sofa",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Sofa",
     "base": [
       "sofa",
@@ -7562,6 +8271,7 @@
   {
     "id": "der-spiegel.mirror",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Spiegel",
     "base": [
       "mirror"
@@ -7574,6 +8284,7 @@
   {
     "id": "der-teppich.carpet",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Teppich",
     "base": [
       "carpet",
@@ -7587,6 +8298,7 @@
   {
     "id": "die-decke.blanket",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Decke",
     "base": [
       "blanket",
@@ -7600,6 +8312,7 @@
   {
     "id": "das-handtuch.towel",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Handtuch",
     "base": [
       "towel"
@@ -7612,6 +8325,7 @@
   {
     "id": "die-seife.soap",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Seife",
     "base": [
       "soap"
@@ -7624,6 +8338,7 @@
   {
     "id": "der-müll.rubbish",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Müll",
     "base": [
       "rubbish",
@@ -7638,6 +8353,7 @@
   {
     "id": "der-ofen.oven",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Ofen",
     "base": [
       "oven",
@@ -7651,6 +8367,7 @@
   {
     "id": "der-kühlschrank.refrigerator",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Kühlschrank",
     "base": [
       "refrigerator",
@@ -7665,6 +8382,7 @@
   {
     "id": "der-teller.plate",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Teller",
     "base": [
       "plate"
@@ -7678,6 +8396,7 @@
   {
     "id": "die-tasse.cup",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Tasse",
     "base": [
       "cup"
@@ -7691,6 +8410,7 @@
   {
     "id": "die-gabel.fork",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Gabel",
     "base": [
       "fork"
@@ -7704,6 +8424,7 @@
   {
     "id": "das-messer.knife",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Messer",
     "base": [
       "knife"
@@ -7717,6 +8438,7 @@
   {
     "id": "der-löffel.spoon",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Löffel",
     "base": [
       "spoon"
@@ -7730,6 +8452,7 @@
   {
     "id": "der-topf.pot",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Topf",
     "base": [
       "pot"
@@ -7743,6 +8466,7 @@
   {
     "id": "das-mittagessen.lunch",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Mittagessen",
     "base": [
       "lunch"
@@ -7755,6 +8479,7 @@
   {
     "id": "das-abendessen.dinner",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Abendessen",
     "base": [
       "dinner",
@@ -7768,6 +8493,7 @@
   {
     "id": "die-speisekarte.menu",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Speisekarte",
     "base": [
       "menu"
@@ -7781,6 +8507,7 @@
   {
     "id": "das-getränk.drink",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Getränk",
     "base": [
       "drink",
@@ -7794,6 +8521,7 @@
   {
     "id": "der-saft.juice",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Saft",
     "base": [
       "juice"
@@ -7807,6 +8535,7 @@
   {
     "id": "die-butter.butter",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Butter",
     "base": [
       "butter"
@@ -7819,6 +8548,7 @@
   {
     "id": "der-reis.rice",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Reis",
     "base": [
       "rice"
@@ -7831,6 +8561,7 @@
   {
     "id": "die-nudel.noodle",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Nudel",
     "base": [
       "noodle"
@@ -7843,6 +8574,7 @@
   {
     "id": "der-kuchen.cake",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Kuchen",
     "base": [
       "cake"
@@ -7855,6 +8587,7 @@
   {
     "id": "die-schokolade.chocolate",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Schokolade",
     "base": [
       "chocolate"
@@ -7867,6 +8600,7 @@
   {
     "id": "das-eis.ice",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Eis",
     "base": [
       "ice",
@@ -7880,6 +8614,7 @@
   {
     "id": "die-tomate.tomato",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Tomate",
     "base": [
       "tomato"
@@ -7892,6 +8627,7 @@
   {
     "id": "die-zwiebel.onion",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Zwiebel",
     "base": [
       "onion"
@@ -7904,6 +8640,7 @@
   {
     "id": "die-banane.banana",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Banane",
     "base": [
       "banana"
@@ -7917,6 +8654,7 @@
   {
     "id": "die-orange.orange",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Orange",
     "base": [
       "orange"
@@ -7929,6 +8667,7 @@
   {
     "id": "die-erdbeere.strawberry",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Erdbeere",
     "base": [
       "strawberry"
@@ -7941,6 +8680,7 @@
   {
     "id": "das-hähnchen.chicken",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Hähnchen",
     "base": [
       "chicken (as food)"
@@ -7953,6 +8693,7 @@
   {
     "id": "das-schwein.pig",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Schwein",
     "base": [
       "pig",
@@ -7967,6 +8708,7 @@
   {
     "id": "die-kuh.cow",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Kuh",
     "base": [
       "cow"
@@ -7979,6 +8721,7 @@
   {
     "id": "das-schaf.sheep",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Schaf",
     "base": [
       "sheep"
@@ -7991,6 +8734,7 @@
   {
     "id": "die-maus.mouse",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Maus",
     "base": [
       "mouse"
@@ -8003,6 +8747,7 @@
   {
     "id": "das-huhn.chicken",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Huhn",
     "base": [
       "chicken (the bird)"
@@ -8015,6 +8760,7 @@
   {
     "id": "der-bär.bear",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Bär",
     "base": [
       "bear"
@@ -8027,6 +8773,7 @@
   {
     "id": "der-wolf.wolf",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Wolf",
     "base": [
       "wolf"
@@ -8039,6 +8786,7 @@
   {
     "id": "der-löwe.lion",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Löwe",
     "base": [
       "lion"
@@ -8051,6 +8799,7 @@
   {
     "id": "der-affe.monkey",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Affe",
     "base": [
       "monkey"
@@ -8063,6 +8812,7 @@
   {
     "id": "die-biene.bee",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Biene",
     "base": [
       "bee"
@@ -8075,6 +8825,7 @@
   {
     "id": "die-fliege.fly",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Fliege",
     "base": [
       "fly (insect)"
@@ -8087,6 +8838,7 @@
   {
     "id": "die-pflanze.plant",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Pflanze",
     "base": [
       "plant"
@@ -8099,6 +8851,7 @@
   {
     "id": "das-gras.grass",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Gras",
     "base": [
       "grass"
@@ -8111,6 +8864,7 @@
   {
     "id": "das-blatt.leaf",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Blatt",
     "base": [
       "leaf",
@@ -8124,6 +8878,7 @@
   {
     "id": "die-rose.rose",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Rose",
     "base": [
       "rose"
@@ -8136,6 +8891,7 @@
   {
     "id": "der-stein.stone",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Stein",
     "base": [
       "stone"
@@ -8148,6 +8904,7 @@
   {
     "id": "der-sand.sand",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Sand",
     "base": [
       "sand"
@@ -8160,6 +8917,7 @@
   {
     "id": "der-strand.beach",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Strand",
     "base": [
       "beach"
@@ -8173,6 +8931,7 @@
   {
     "id": "die-insel.island",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Insel",
     "base": [
       "island"
@@ -8186,6 +8945,7 @@
   {
     "id": "der-fluss.river",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Fluss",
     "base": [
       "river"
@@ -8198,6 +8958,7 @@
   {
     "id": "der-see.lake",
     "kind": "word",
+    "wordType": "noun",
     "target": "der See",
     "base": [
       "lake"
@@ -8210,6 +8971,7 @@
   {
     "id": "die-wolke.cloud",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Wolke",
     "base": [
       "cloud"
@@ -8222,6 +8984,7 @@
   {
     "id": "der-sturm.storm",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Sturm",
     "base": [
       "storm"
@@ -8234,6 +8997,7 @@
   {
     "id": "das-gewitter.thunderstorm",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Gewitter",
     "base": [
       "thunderstorm"
@@ -8246,6 +9010,7 @@
   {
     "id": "die-erde.earth",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Erde",
     "base": [
       "earth",
@@ -8259,6 +9024,7 @@
   {
     "id": "die-luft.air",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Luft",
     "base": [
       "air"
@@ -8271,6 +9037,7 @@
   {
     "id": "das-feuer.fire",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Feuer",
     "base": [
       "fire"
@@ -8283,6 +9050,7 @@
   {
     "id": "die-natur.nature",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Natur",
     "base": [
       "nature"
@@ -8295,6 +9063,7 @@
   {
     "id": "der-schatten.shadow",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Schatten",
     "base": [
       "shadow",
@@ -8305,6 +9074,7 @@
   {
     "id": "die-dunkelheit.darkness",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Dunkelheit",
     "base": [
       "darkness"
@@ -8314,6 +9084,7 @@
   {
     "id": "der-stern.star",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Stern",
     "base": [
       "star"
@@ -8326,6 +9097,7 @@
   {
     "id": "der-planet.planet",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Planet",
     "base": [
       "planet"
@@ -8338,6 +9110,7 @@
   {
     "id": "das-spielzeug.toy",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Spielzeug",
     "base": [
       "toy"
@@ -8350,6 +9123,7 @@
   {
     "id": "der-ball.ball",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Ball",
     "base": [
       "ball"
@@ -8362,6 +9136,7 @@
   {
     "id": "der-fußball.football",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Fußball",
     "base": [
       "football",
@@ -8375,6 +9150,7 @@
   {
     "id": "der-sport.sport",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Sport",
     "base": [
       "sport"
@@ -8387,6 +9163,7 @@
   {
     "id": "das-training.training",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Training",
     "base": [
       "training"
@@ -8399,6 +9176,7 @@
   {
     "id": "die-mannschaft.team",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Mannschaft",
     "base": [
       "team"
@@ -8411,6 +9189,7 @@
   {
     "id": "das-ergebnis.result",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Ergebnis",
     "base": [
       "result"
@@ -8420,6 +9199,7 @@
   {
     "id": "der-gewinn.winnings",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Gewinn",
     "base": [
       "winnings",
@@ -8430,6 +9210,7 @@
   {
     "id": "die-party.party",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Party",
     "base": [
       "party"
@@ -8442,6 +9223,7 @@
   {
     "id": "das-fest.festival",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Fest",
     "base": [
       "festival",
@@ -8455,6 +9237,7 @@
   {
     "id": "das-konzert.concert",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Konzert",
     "base": [
       "concert"
@@ -8467,6 +9250,7 @@
   {
     "id": "die-gitarre.guitar",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Gitarre",
     "base": [
       "guitar"
@@ -8479,6 +9263,7 @@
   {
     "id": "das-klavier.piano",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Klavier",
     "base": [
       "piano"
@@ -8491,6 +9276,7 @@
   {
     "id": "der-tanz.dance",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Tanz",
     "base": [
       "dance"
@@ -8503,6 +9289,7 @@
   {
     "id": "das-hobby.hobby",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Hobby",
     "base": [
       "hobby"
@@ -8515,6 +9302,7 @@
   {
     "id": "die-kamera.camera",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Kamera",
     "base": [
       "camera"
@@ -8527,6 +9315,7 @@
   {
     "id": "das-rätsel.puzzle",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Rätsel",
     "base": [
       "puzzle",
@@ -8540,6 +9329,7 @@
   {
     "id": "anfangen.to-begin",
     "kind": "word",
+    "wordType": "verb",
     "target": "anfangen",
     "base": [
       "to begin",
@@ -8550,6 +9340,7 @@
   {
     "id": "aufhören.to-stop",
     "kind": "word",
+    "wordType": "verb",
     "target": "aufhören",
     "base": [
       "to stop",
@@ -8560,6 +9351,7 @@
   {
     "id": "aufstehen.to-get-up",
     "kind": "word",
+    "wordType": "verb",
     "target": "aufstehen",
     "base": [
       "to get up",
@@ -8570,6 +9362,7 @@
   {
     "id": "ankommen.to-arrive",
     "kind": "word",
+    "wordType": "verb",
     "target": "ankommen",
     "base": [
       "to arrive"
@@ -8582,6 +9375,7 @@
   {
     "id": "abfahren.to-depart",
     "kind": "word",
+    "wordType": "verb",
     "target": "abfahren",
     "base": [
       "to depart (by vehicle)"
@@ -8594,6 +9388,7 @@
   {
     "id": "einsteigen.to-get-on",
     "kind": "word",
+    "wordType": "verb",
     "target": "einsteigen",
     "base": [
       "to get on (a vehicle)"
@@ -8606,6 +9401,7 @@
   {
     "id": "aussteigen.to-get-off",
     "kind": "word",
+    "wordType": "verb",
     "target": "aussteigen",
     "base": [
       "to get off (a vehicle)"
@@ -8618,6 +9414,7 @@
   {
     "id": "umsteigen.to-change",
     "kind": "word",
+    "wordType": "verb",
     "target": "umsteigen",
     "base": [
       "to change (trains)",
@@ -8631,6 +9428,7 @@
   {
     "id": "mitkommen.to-come-along",
     "kind": "word",
+    "wordType": "verb",
     "target": "mitkommen",
     "base": [
       "to come along"
@@ -8640,6 +9438,7 @@
   {
     "id": "mitnehmen.to-take-along",
     "kind": "word",
+    "wordType": "verb",
     "target": "mitnehmen",
     "base": [
       "to take along"
@@ -8649,6 +9448,7 @@
   {
     "id": "anrufen.to-phone",
     "kind": "word",
+    "wordType": "verb",
     "target": "anrufen",
     "base": [
       "to phone",
@@ -8659,6 +9459,7 @@
   {
     "id": "einkaufen.to-shop",
     "kind": "word",
+    "wordType": "verb",
     "target": "einkaufen",
     "base": [
       "to shop"
@@ -8671,6 +9472,7 @@
   {
     "id": "anziehen.to-put-on",
     "kind": "word",
+    "wordType": "verb",
     "target": "anziehen",
     "base": [
       "to put on (clothes)"
@@ -8680,6 +9482,7 @@
   {
     "id": "ausziehen.to-take-off",
     "kind": "word",
+    "wordType": "verb",
     "target": "ausziehen",
     "base": [
       "to take off (clothes)",
@@ -8690,6 +9493,7 @@
   {
     "id": "einladen.to-invite",
     "kind": "word",
+    "wordType": "verb",
     "target": "einladen",
     "base": [
       "to invite"
@@ -8699,6 +9503,7 @@
   {
     "id": "zurückkommen.to-come-back",
     "kind": "word",
+    "wordType": "verb",
     "target": "zurückkommen",
     "base": [
       "to come back"
@@ -8708,6 +9513,7 @@
   {
     "id": "aufräumen.to-tidy-up",
     "kind": "word",
+    "wordType": "verb",
     "target": "aufräumen",
     "base": [
       "to tidy up",
@@ -8722,6 +9528,7 @@
   {
     "id": "fernsehen.to-watch-television",
     "kind": "word",
+    "wordType": "verb",
     "target": "fernsehen",
     "base": [
       "to watch television",
@@ -8735,6 +9542,7 @@
   {
     "id": "ausgehen.to-go-out",
     "kind": "word",
+    "wordType": "verb",
     "target": "ausgehen",
     "base": [
       "to go out"
@@ -8747,6 +9555,7 @@
   {
     "id": "aussehen.to-look",
     "kind": "word",
+    "wordType": "verb",
     "target": "aussehen",
     "base": [
       "to look",
@@ -8757,6 +9566,7 @@
   {
     "id": "stattfinden.to-take-place",
     "kind": "word",
+    "wordType": "verb",
     "target": "stattfinden",
     "base": [
       "to take place"
@@ -8766,6 +9576,7 @@
   {
     "id": "vorhaben.to-intend",
     "kind": "word",
+    "wordType": "verb",
     "target": "vorhaben",
     "base": [
       "to intend",
@@ -8776,6 +9587,7 @@
   {
     "id": "weitergehen.to-go-on",
     "kind": "word",
+    "wordType": "verb",
     "target": "weitergehen",
     "base": [
       "to go on",
@@ -8786,6 +9598,7 @@
   {
     "id": "abholen.to-pick-up",
     "kind": "word",
+    "wordType": "verb",
     "target": "abholen",
     "base": [
       "to pick up",
@@ -8796,6 +9609,7 @@
   {
     "id": "anmachen.to-switch-on",
     "kind": "word",
+    "wordType": "verb",
     "target": "anmachen",
     "base": [
       "to switch on",
@@ -8806,6 +9620,7 @@
   {
     "id": "ausmachen.to-switch-off",
     "kind": "word",
+    "wordType": "verb",
     "target": "ausmachen",
     "base": [
       "to switch off",
@@ -8816,6 +9631,7 @@
   {
     "id": "besuchen.to-visit",
     "kind": "word",
+    "wordType": "verb",
     "target": "besuchen",
     "base": [
       "to visit"
@@ -8828,6 +9644,7 @@
   {
     "id": "bezahlen.to-pay-for",
     "kind": "word",
+    "wordType": "verb",
     "target": "bezahlen",
     "base": [
       "to pay for",
@@ -8841,6 +9658,7 @@
   {
     "id": "bestellen.to-order",
     "kind": "word",
+    "wordType": "verb",
     "target": "bestellen",
     "base": [
       "to order"
@@ -8854,6 +9672,7 @@
   {
     "id": "bitten.to-ask-for",
     "kind": "word",
+    "wordType": "verb",
     "target": "bitten",
     "base": [
       "to ask for",
@@ -8864,6 +9683,7 @@
   {
     "id": "danken.to-thank",
     "kind": "word",
+    "wordType": "verb",
     "target": "danken",
     "base": [
       "to thank"
@@ -8873,6 +9693,7 @@
   {
     "id": "erklären.to-explain",
     "kind": "word",
+    "wordType": "verb",
     "target": "erklären",
     "base": [
       "to explain"
@@ -8882,6 +9703,7 @@
   {
     "id": "erzählen.to-tell",
     "kind": "word",
+    "wordType": "verb",
     "target": "erzählen",
     "base": [
       "to tell (a story)"
@@ -8891,6 +9713,7 @@
   {
     "id": "erinnern.to-remind",
     "kind": "word",
+    "wordType": "verb",
     "target": "erinnern",
     "base": [
       "to remind",
@@ -8901,6 +9724,7 @@
   {
     "id": "vergessen.to-forget",
     "kind": "word",
+    "wordType": "verb",
     "target": "vergessen",
     "base": [
       "to forget"
@@ -8910,6 +9734,7 @@
   {
     "id": "verlassen.to-leave",
     "kind": "word",
+    "wordType": "verb",
     "target": "verlassen",
     "base": [
       "to leave (a place, a person)"
@@ -8919,6 +9744,7 @@
   {
     "id": "verstecken.to-hide",
     "kind": "word",
+    "wordType": "verb",
     "target": "verstecken",
     "base": [
       "to hide"
@@ -8928,6 +9754,7 @@
   {
     "id": "verkaufen.to-sell",
     "kind": "word",
+    "wordType": "verb",
     "target": "verkaufen",
     "base": [
       "to sell"
@@ -8940,6 +9767,7 @@
   {
     "id": "verbringen.to-spend",
     "kind": "word",
+    "wordType": "verb",
     "target": "verbringen",
     "base": [
       "to spend (time)"
@@ -8949,6 +9777,7 @@
   {
     "id": "versuchen.to-try",
     "kind": "word",
+    "wordType": "verb",
     "target": "versuchen",
     "base": [
       "to try"
@@ -8958,6 +9787,7 @@
   {
     "id": "vorstellen.to-introduce",
     "kind": "word",
+    "wordType": "verb",
     "target": "vorstellen",
     "base": [
       "to introduce",
@@ -8968,6 +9798,7 @@
   {
     "id": "entscheiden.to-decide",
     "kind": "word",
+    "wordType": "verb",
     "target": "entscheiden",
     "base": [
       "to decide"
@@ -8977,6 +9808,7 @@
   {
     "id": "entschuldigen.to-excuse",
     "kind": "word",
+    "wordType": "verb",
     "target": "entschuldigen",
     "base": [
       "to excuse"
@@ -8986,6 +9818,7 @@
   {
     "id": "erreichen.to-reach",
     "kind": "word",
+    "wordType": "verb",
     "target": "erreichen",
     "base": [
       "to reach"
@@ -8995,6 +9828,7 @@
   {
     "id": "erkennen.to-recognise",
     "kind": "word",
+    "wordType": "verb",
     "target": "erkennen",
     "base": [
       "to recognise",
@@ -9005,6 +9839,7 @@
   {
     "id": "gewinnen.to-win",
     "kind": "word",
+    "wordType": "verb",
     "target": "gewinnen",
     "base": [
       "to win"
@@ -9014,6 +9849,7 @@
   {
     "id": "bauen.to-build",
     "kind": "word",
+    "wordType": "verb",
     "target": "bauen",
     "base": [
       "to build"
@@ -9023,6 +9859,7 @@
   {
     "id": "benutzen.to-use",
     "kind": "word",
+    "wordType": "verb",
     "target": "benutzen",
     "base": [
       "to use"
@@ -9032,6 +9869,7 @@
   {
     "id": "beschreiben.to-describe",
     "kind": "word",
+    "wordType": "verb",
     "target": "beschreiben",
     "base": [
       "to describe"
@@ -9041,6 +9879,7 @@
   {
     "id": "brechen.to-break",
     "kind": "word",
+    "wordType": "verb",
     "target": "brechen",
     "base": [
       "to break"
@@ -9050,6 +9889,7 @@
   {
     "id": "bewegen.to-move",
     "kind": "word",
+    "wordType": "verb",
     "target": "bewegen",
     "base": [
       "to move (something)"
@@ -9059,6 +9899,7 @@
   {
     "id": "fallen.to-fall",
     "kind": "word",
+    "wordType": "verb",
     "target": "fallen",
     "base": [
       "to fall"
@@ -9068,6 +9909,7 @@
   {
     "id": "folgen.to-follow",
     "kind": "word",
+    "wordType": "verb",
     "target": "folgen",
     "base": [
       "to follow"
@@ -9077,6 +9919,7 @@
   {
     "id": "fürchten.to-fear",
     "kind": "word",
+    "wordType": "verb",
     "target": "fürchten",
     "base": [
       "to fear"
@@ -9086,6 +9929,7 @@
   {
     "id": "heiraten.to-marry",
     "kind": "word",
+    "wordType": "verb",
     "target": "heiraten",
     "base": [
       "to marry",
@@ -9096,6 +9940,7 @@
   {
     "id": "kämpfen.to-fight",
     "kind": "word",
+    "wordType": "verb",
     "target": "kämpfen",
     "base": [
       "to fight"
@@ -9105,6 +9950,7 @@
   {
     "id": "kennenlernen.to-get-to-know",
     "kind": "word",
+    "wordType": "verb",
     "target": "kennenlernen",
     "base": [
       "to get to know",
@@ -9115,6 +9961,7 @@
   {
     "id": "lächeln.to-smile",
     "kind": "word",
+    "wordType": "verb",
     "target": "lächeln",
     "base": [
       "to smile"
@@ -9124,6 +9971,7 @@
   {
     "id": "lügen.to-lie",
     "kind": "word",
+    "wordType": "verb",
     "target": "lügen",
     "base": [
       "to lie (tell a lie)"
@@ -9133,6 +9981,7 @@
   {
     "id": "mieten.to-rent",
     "kind": "word",
+    "wordType": "verb",
     "target": "mieten",
     "base": [
       "to rent"
@@ -9145,6 +9994,7 @@
   {
     "id": "nennen.to-name",
     "kind": "word",
+    "wordType": "verb",
     "target": "nennen",
     "base": [
       "to name",
@@ -9155,6 +10005,7 @@
   {
     "id": "passen.to-fit",
     "kind": "word",
+    "wordType": "verb",
     "target": "passen",
     "base": [
       "to fit",
@@ -9165,6 +10016,7 @@
   {
     "id": "passieren.to-happen",
     "kind": "word",
+    "wordType": "verb",
     "target": "passieren",
     "base": [
       "to happen"
@@ -9174,6 +10026,7 @@
   {
     "id": "rennen.to-run",
     "kind": "word",
+    "wordType": "verb",
     "target": "rennen",
     "base": [
       "to run (fast)"
@@ -9183,6 +10036,7 @@
   {
     "id": "retten.to-rescue",
     "kind": "word",
+    "wordType": "verb",
     "target": "retten",
     "base": [
       "to rescue",
@@ -9193,6 +10047,7 @@
   {
     "id": "riechen.to-smell",
     "kind": "word",
+    "wordType": "verb",
     "target": "riechen",
     "base": [
       "to smell"
@@ -9202,6 +10057,7 @@
   {
     "id": "schicken.to-send",
     "kind": "word",
+    "wordType": "verb",
     "target": "schicken",
     "base": [
       "to send"
@@ -9211,6 +10067,7 @@
   {
     "id": "schießen.to-shoot",
     "kind": "word",
+    "wordType": "verb",
     "target": "schießen",
     "base": [
       "to shoot"
@@ -9220,6 +10077,7 @@
   {
     "id": "schlagen.to-hit",
     "kind": "word",
+    "wordType": "verb",
     "target": "schlagen",
     "base": [
       "to hit",
@@ -9230,6 +10088,7 @@
   {
     "id": "schneiden.to-cut",
     "kind": "word",
+    "wordType": "verb",
     "target": "schneiden",
     "base": [
       "to cut"
@@ -9239,6 +10098,7 @@
   {
     "id": "schreien.to-shout",
     "kind": "word",
+    "wordType": "verb",
     "target": "schreien",
     "base": [
       "to shout",
@@ -9249,6 +10109,7 @@
   {
     "id": "schützen.to-protect",
     "kind": "word",
+    "wordType": "verb",
     "target": "schützen",
     "base": [
       "to protect"
@@ -9258,6 +10119,7 @@
   {
     "id": "springen.to-jump",
     "kind": "word",
+    "wordType": "verb",
     "target": "springen",
     "base": [
       "to jump"
@@ -9267,6 +10129,7 @@
   {
     "id": "stehlen.to-steal",
     "kind": "word",
+    "wordType": "verb",
     "target": "stehlen",
     "base": [
       "to steal"
@@ -9276,6 +10139,7 @@
   {
     "id": "steigen.to-rise",
     "kind": "word",
+    "wordType": "verb",
     "target": "steigen",
     "base": [
       "to rise",
@@ -9286,6 +10150,7 @@
   {
     "id": "streiten.to-quarrel",
     "kind": "word",
+    "wordType": "verb",
     "target": "streiten",
     "base": [
       "to quarrel"
@@ -9295,6 +10160,7 @@
   {
     "id": "studieren.to-study",
     "kind": "word",
+    "wordType": "verb",
     "target": "studieren",
     "base": [
       "to study (at university)"
@@ -9307,6 +10173,7 @@
   {
     "id": "tragen.to-carry",
     "kind": "word",
+    "wordType": "verb",
     "target": "tragen",
     "base": [
       "to carry",
@@ -9317,6 +10184,7 @@
   {
     "id": "trennen.to-separate",
     "kind": "word",
+    "wordType": "verb",
     "target": "trennen",
     "base": [
       "to separate"
@@ -9326,6 +10194,7 @@
   {
     "id": "überraschen.to-surprise",
     "kind": "word",
+    "wordType": "verb",
     "target": "überraschen",
     "base": [
       "to surprise"
@@ -9335,6 +10204,7 @@
   {
     "id": "übersetzen.to-translate",
     "kind": "word",
+    "wordType": "verb",
     "target": "übersetzen",
     "base": [
       "to translate"
@@ -9344,6 +10214,7 @@
   {
     "id": "unterrichten.to-teach",
     "kind": "word",
+    "wordType": "verb",
     "target": "unterrichten",
     "base": [
       "to teach"
@@ -9356,6 +10227,7 @@
   {
     "id": "verändern.to-change",
     "kind": "word",
+    "wordType": "verb",
     "target": "verändern",
     "base": [
       "to change (something)"
@@ -9365,6 +10237,7 @@
   {
     "id": "verdienen.to-earn",
     "kind": "word",
+    "wordType": "verb",
     "target": "verdienen",
     "base": [
       "to earn",
@@ -9378,6 +10251,7 @@
   {
     "id": "verletzen.to-hurt",
     "kind": "word",
+    "wordType": "verb",
     "target": "verletzen",
     "base": [
       "to hurt",
@@ -9391,6 +10265,7 @@
   {
     "id": "verschwinden.to-disappear",
     "kind": "word",
+    "wordType": "verb",
     "target": "verschwinden",
     "base": [
       "to disappear"
@@ -9400,6 +10275,7 @@
   {
     "id": "versprechen.to-promise",
     "kind": "word",
+    "wordType": "verb",
     "target": "versprechen",
     "base": [
       "to promise"
@@ -9409,6 +10285,7 @@
   {
     "id": "vertrauen.to-trust",
     "kind": "word",
+    "wordType": "verb",
     "target": "vertrauen (to trust)",
     "base": [
       "to trust"
@@ -9418,6 +10295,7 @@
   {
     "id": "waschen.to-wash",
     "kind": "word",
+    "wordType": "verb",
     "target": "waschen",
     "base": [
       "to wash"
@@ -9430,6 +10308,7 @@
   {
     "id": "werfen.to-throw",
     "kind": "word",
+    "wordType": "verb",
     "target": "werfen",
     "base": [
       "to throw"
@@ -9439,6 +10318,7 @@
   {
     "id": "wünschen.to-wish",
     "kind": "word",
+    "wordType": "verb",
     "target": "wünschen",
     "base": [
       "to wish"
@@ -9448,6 +10328,7 @@
   {
     "id": "ziehen.to-pull",
     "kind": "word",
+    "wordType": "verb",
     "target": "ziehen",
     "base": [
       "to pull",
@@ -9458,6 +10339,7 @@
   {
     "id": "zählen.to-count",
     "kind": "word",
+    "wordType": "verb",
     "target": "zählen",
     "base": [
       "to count"
@@ -9467,6 +10349,7 @@
   {
     "id": "zerstören.to-destroy",
     "kind": "word",
+    "wordType": "verb",
     "target": "zerstören",
     "base": [
       "to destroy"
@@ -9476,6 +10359,7 @@
   {
     "id": "der-frieden.peace",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Frieden",
     "base": [
       "peace"
@@ -9485,6 +10369,7 @@
   {
     "id": "die-heimat.homeland",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Heimat",
     "base": [
       "homeland"
@@ -9494,6 +10379,7 @@
   {
     "id": "der-boden.floor",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Boden",
     "base": [
       "floor",
@@ -9507,6 +10393,7 @@
   {
     "id": "der-januar.january",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Januar",
     "base": [
       "January"
@@ -9516,6 +10403,7 @@
   {
     "id": "der-februar.february",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Februar",
     "base": [
       "February"
@@ -9525,6 +10413,7 @@
   {
     "id": "der-märz.march",
     "kind": "word",
+    "wordType": "noun",
     "target": "der März",
     "base": [
       "March"
@@ -9534,6 +10423,7 @@
   {
     "id": "der-april.april",
     "kind": "word",
+    "wordType": "noun",
     "target": "der April",
     "base": [
       "April"
@@ -9543,6 +10433,7 @@
   {
     "id": "der-mai.may",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Mai",
     "base": [
       "May"
@@ -9552,6 +10443,7 @@
   {
     "id": "der-juni.june",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Juni",
     "base": [
       "June"
@@ -9561,6 +10453,7 @@
   {
     "id": "der-juli.july",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Juli",
     "base": [
       "July"
@@ -9570,6 +10463,7 @@
   {
     "id": "der-august.august",
     "kind": "word",
+    "wordType": "noun",
     "target": "der August",
     "base": [
       "August"
@@ -9579,6 +10473,7 @@
   {
     "id": "der-september.september",
     "kind": "word",
+    "wordType": "noun",
     "target": "der September",
     "base": [
       "September"
@@ -9588,6 +10483,7 @@
   {
     "id": "der-oktober.october",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Oktober",
     "base": [
       "October"
@@ -9597,6 +10493,7 @@
   {
     "id": "der-november.november",
     "kind": "word",
+    "wordType": "noun",
     "target": "der November",
     "base": [
       "November"
@@ -9606,6 +10503,7 @@
   {
     "id": "der-dezember.december",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Dezember",
     "base": [
       "December"
@@ -9615,6 +10513,7 @@
   {
     "id": "achten.to-pay-attention",
     "kind": "word",
+    "wordType": "verb",
     "target": "achten",
     "base": [
       "to pay attention",
@@ -9625,6 +10524,7 @@
   {
     "id": "ähnlich.similar",
     "kind": "word",
+    "wordType": "adjective",
     "target": "ähnlich",
     "base": [
       "similar"
@@ -9634,6 +10534,7 @@
   {
     "id": "allerdings.however",
     "kind": "word",
+    "wordType": "other",
     "target": "allerdings",
     "base": [
       "however",
@@ -9644,6 +10545,7 @@
   {
     "id": "anscheinend.apparently",
     "kind": "word",
+    "wordType": "other",
     "target": "anscheinend",
     "base": [
       "apparently"
@@ -9653,6 +10555,7 @@
   {
     "id": "außerdem.besides",
     "kind": "word",
+    "wordType": "other",
     "target": "außerdem",
     "base": [
       "besides",
@@ -9663,6 +10566,7 @@
   {
     "id": "beliebt.popular",
     "kind": "word",
+    "wordType": "adjective",
     "target": "beliebt",
     "base": [
       "popular"
@@ -9672,6 +10576,7 @@
   {
     "id": "bequem.comfortable",
     "kind": "word",
+    "wordType": "adjective",
     "target": "bequem",
     "base": [
       "comfortable"
@@ -9681,6 +10586,7 @@
   {
     "id": "bestimmt.certainly",
     "kind": "word",
+    "wordType": "other",
     "target": "bestimmt",
     "base": [
       "certainly",
@@ -9691,6 +10597,7 @@
   {
     "id": "bitter.bitter",
     "kind": "word",
+    "wordType": "adjective",
     "target": "bitter",
     "base": [
       "bitter"
@@ -9703,6 +10610,7 @@
   {
     "id": "blind.blind",
     "kind": "word",
+    "wordType": "adjective",
     "target": "blind",
     "base": [
       "blind"
@@ -9715,6 +10623,7 @@
   {
     "id": "blass.pale",
     "kind": "word",
+    "wordType": "adjective",
     "target": "blass",
     "base": [
       "pale"
@@ -9724,6 +10633,7 @@
   {
     "id": "breit.wide",
     "kind": "word",
+    "wordType": "adjective",
     "target": "breit",
     "base": [
       "wide",
@@ -9734,6 +10644,7 @@
   {
     "id": "dankbar.grateful",
     "kind": "word",
+    "wordType": "adjective",
     "target": "dankbar",
     "base": [
       "grateful"
@@ -9743,6 +10654,7 @@
   {
     "id": "deutlich.clear",
     "kind": "word",
+    "wordType": "adjective",
     "target": "deutlich",
     "base": [
       "clear (distinct)",
@@ -9753,6 +10665,7 @@
   {
     "id": "dunkel.dark",
     "kind": "word",
+    "wordType": "adjective",
     "target": "dunkel",
     "base": [
       "dark"
@@ -9762,6 +10675,7 @@
   {
     "id": "eng.narrow",
     "kind": "word",
+    "wordType": "adjective",
     "target": "eng",
     "base": [
       "narrow",
@@ -9772,6 +10686,7 @@
   {
     "id": "ernst.serious",
     "kind": "word",
+    "wordType": "adjective",
     "target": "ernst",
     "base": [
       "serious"
@@ -9781,6 +10696,7 @@
   {
     "id": "eventuell.possibly",
     "kind": "word",
+    "wordType": "other",
     "target": "eventuell",
     "base": [
       "possibly"
@@ -9790,6 +10706,7 @@
   {
     "id": "fleißig.hard-working",
     "kind": "word",
+    "wordType": "adjective",
     "target": "fleißig",
     "base": [
       "hard-working",
@@ -9804,6 +10721,7 @@
   {
     "id": "fröhlich.cheerful",
     "kind": "word",
+    "wordType": "adjective",
     "target": "fröhlich",
     "base": [
       "cheerful"
@@ -9813,6 +10731,7 @@
   {
     "id": "gemeinsam.shared",
     "kind": "word",
+    "wordType": "adjective",
     "target": "gemeinsam",
     "base": [
       "shared",
@@ -9825,6 +10744,7 @@
   {
     "id": "genauso.just-as",
     "kind": "word",
+    "wordType": "other",
     "target": "genauso",
     "base": [
       "just as",
@@ -9835,6 +10755,7 @@
   {
     "id": "gerecht.fair",
     "kind": "word",
+    "wordType": "adjective",
     "target": "gerecht",
     "base": [
       "fair",
@@ -9845,6 +10766,7 @@
   {
     "id": "hell.bright",
     "kind": "word",
+    "wordType": "adjective",
     "target": "hell",
     "base": [
       "bright",
@@ -9855,6 +10777,7 @@
   {
     "id": "höflich.polite",
     "kind": "word",
+    "wordType": "adjective",
     "target": "höflich",
     "base": [
       "polite"
@@ -9864,6 +10787,7 @@
   {
     "id": "hübsch.pretty",
     "kind": "word",
+    "wordType": "adjective",
     "target": "hübsch",
     "base": [
       "pretty"
@@ -9873,6 +10797,7 @@
   {
     "id": "irgendwann.sometime",
     "kind": "word",
+    "wordType": "other",
     "target": "irgendwann",
     "base": [
       "sometime"
@@ -9882,6 +10807,7 @@
   {
     "id": "kaputt.broken",
     "kind": "word",
+    "wordType": "adjective",
     "target": "kaputt",
     "base": [
       "broken"
@@ -9891,6 +10817,7 @@
   {
     "id": "klar.clear",
     "kind": "word",
+    "wordType": "adjective",
     "target": "klar",
     "base": [
       "clear (obvious)",
@@ -9901,6 +10828,7 @@
   {
     "id": "kostenlos.free",
     "kind": "word",
+    "wordType": "adjective",
     "target": "kostenlos",
     "base": [
       "free (of charge)"
@@ -9913,6 +10841,7 @@
   {
     "id": "lebendig.alive",
     "kind": "word",
+    "wordType": "adjective",
     "target": "lebendig",
     "base": [
       "alive",
@@ -9923,6 +10852,7 @@
   {
     "id": "mutig.brave",
     "kind": "word",
+    "wordType": "adjective",
     "target": "mutig",
     "base": [
       "brave",
@@ -9933,6 +10863,7 @@
   {
     "id": "nackt.naked",
     "kind": "word",
+    "wordType": "adjective",
     "target": "nackt",
     "base": [
       "naked"
@@ -9945,6 +10876,7 @@
   {
     "id": "neugierig.curious",
     "kind": "word",
+    "wordType": "adjective",
     "target": "neugierig",
     "base": [
       "curious"
@@ -9954,6 +10886,7 @@
   {
     "id": "nervös.nervous",
     "kind": "word",
+    "wordType": "adjective",
     "target": "nervös",
     "base": [
       "nervous"
@@ -9963,6 +10896,7 @@
   {
     "id": "pünktlich.punctual",
     "kind": "word",
+    "wordType": "adjective",
     "target": "pünktlich",
     "base": [
       "punctual",
@@ -9973,6 +10907,7 @@
   {
     "id": "rein.pure",
     "kind": "word",
+    "wordType": "adjective",
     "target": "rein",
     "base": [
       "pure",
@@ -9983,6 +10918,7 @@
   {
     "id": "scharf.sharp",
     "kind": "word",
+    "wordType": "adjective",
     "target": "scharf",
     "base": [
       "sharp",
@@ -9996,6 +10932,7 @@
   {
     "id": "schlank.slim",
     "kind": "word",
+    "wordType": "adjective",
     "target": "schlank",
     "base": [
       "slim"
@@ -10008,6 +10945,7 @@
   {
     "id": "schlau.smart",
     "kind": "word",
+    "wordType": "adjective",
     "target": "schlau",
     "base": [
       "smart",
@@ -10018,6 +10956,7 @@
   {
     "id": "schüchtern.shy",
     "kind": "word",
+    "wordType": "adjective",
     "target": "schüchtern",
     "base": [
       "shy"
@@ -10027,6 +10966,7 @@
   {
     "id": "schwanger.pregnant",
     "kind": "word",
+    "wordType": "adjective",
     "target": "schwanger",
     "base": [
       "pregnant"
@@ -10039,6 +10979,7 @@
   {
     "id": "sorgfältig.careful",
     "kind": "word",
+    "wordType": "adjective",
     "target": "sorgfältig",
     "base": [
       "careful (thorough)",
@@ -10049,6 +10990,7 @@
   {
     "id": "stolz.proud",
     "kind": "word",
+    "wordType": "adjective",
     "target": "stolz",
     "base": [
       "proud"
@@ -10058,6 +11000,7 @@
   {
     "id": "streng.strict",
     "kind": "word",
+    "wordType": "adjective",
     "target": "streng",
     "base": [
       "strict"
@@ -10067,6 +11010,7 @@
   {
     "id": "tief.deep",
     "kind": "word",
+    "wordType": "adjective",
     "target": "tief",
     "base": [
       "deep"
@@ -10076,6 +11020,7 @@
   {
     "id": "treu.faithful",
     "kind": "word",
+    "wordType": "adjective",
     "target": "treu",
     "base": [
       "faithful",
@@ -10086,6 +11031,7 @@
   {
     "id": "übrig.left-over",
     "kind": "word",
+    "wordType": "adjective",
     "target": "übrig",
     "base": [
       "left over"
@@ -10095,6 +11041,7 @@
   {
     "id": "unbekannt.unknown",
     "kind": "word",
+    "wordType": "adjective",
     "target": "unbekannt",
     "base": [
       "unknown"
@@ -10104,6 +11051,7 @@
   {
     "id": "ungefähr.approximately",
     "kind": "word",
+    "wordType": "other",
     "target": "ungefähr",
     "base": [
       "approximately",
@@ -10115,6 +11063,7 @@
   {
     "id": "unglaublich.unbelievable",
     "kind": "word",
+    "wordType": "adjective",
     "target": "unglaublich",
     "base": [
       "unbelievable",
@@ -10125,6 +11074,7 @@
   {
     "id": "vorsichtig.careful",
     "kind": "word",
+    "wordType": "adjective",
     "target": "vorsichtig",
     "base": [
       "careful (cautious)",
@@ -10135,6 +11085,7 @@
   {
     "id": "wach.awake",
     "kind": "word",
+    "wordType": "adjective",
     "target": "wach",
     "base": [
       "awake"
@@ -10144,6 +11095,7 @@
   {
     "id": "weich.soft",
     "kind": "word",
+    "wordType": "adjective",
     "target": "weich",
     "base": [
       "soft"
@@ -10153,6 +11105,7 @@
   {
     "id": "wertvoll.valuable",
     "kind": "word",
+    "wordType": "adjective",
     "target": "wertvoll",
     "base": [
       "valuable"
@@ -10162,6 +11115,7 @@
   {
     "id": "wild.wild",
     "kind": "word",
+    "wordType": "adjective",
     "target": "wild",
     "base": [
       "wild"
@@ -10171,6 +11125,7 @@
   {
     "id": "wütend.furious",
     "kind": "word",
+    "wordType": "adjective",
     "target": "wütend",
     "base": [
       "furious",
@@ -10181,6 +11136,7 @@
   {
     "id": "zufrieden.satisfied",
     "kind": "word",
+    "wordType": "adjective",
     "target": "zufrieden",
     "base": [
       "satisfied",
@@ -10191,6 +11147,7 @@
   {
     "id": "der-ausweis.id-card",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Ausweis",
     "base": [
       "ID card"
@@ -10203,6 +11160,7 @@
   {
     "id": "der-bericht.report",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Bericht",
     "base": [
       "report"
@@ -10212,6 +11170,7 @@
   {
     "id": "der-beruf.profession",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Beruf",
     "base": [
       "profession",
@@ -10226,6 +11185,7 @@
   {
     "id": "die-bewegung.movement",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Bewegung",
     "base": [
       "movement"
@@ -10235,6 +11195,7 @@
   {
     "id": "die-bitte.request",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Bitte (request)",
     "base": [
       "request"
@@ -10244,6 +11205,7 @@
   {
     "id": "die-dame.lady",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Dame",
     "base": [
       "lady"
@@ -10256,6 +11218,7 @@
   {
     "id": "das-ereignis.event",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Ereignis",
     "base": [
       "event"
@@ -10265,6 +11228,7 @@
   {
     "id": "die-erfahrung.experience",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Erfahrung",
     "base": [
       "experience"
@@ -10274,6 +11238,7 @@
   {
     "id": "die-entschuldigung.apology",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Entschuldigung",
     "base": [
       "apology",
@@ -10284,6 +11249,7 @@
   {
     "id": "das-gedicht.poem",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Gedicht",
     "base": [
       "poem"
@@ -10296,6 +11262,7 @@
   {
     "id": "das-gefängnis.prison",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Gefängnis",
     "base": [
       "prison"
@@ -10305,6 +11272,7 @@
   {
     "id": "die-gefahr.danger",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Gefahr",
     "base": [
       "danger"
@@ -10314,6 +11282,7 @@
   {
     "id": "das-gift.poison",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Gift",
     "base": [
       "poison"
@@ -10323,6 +11292,7 @@
   {
     "id": "die-gelegenheit.opportunity",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Gelegenheit",
     "base": [
       "opportunity",
@@ -10333,6 +11303,7 @@
   {
     "id": "der-gedanke.thought",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Gedanke",
     "base": [
       "thought"
@@ -10342,6 +11313,7 @@
   {
     "id": "die-hitze.heat",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Hitze",
     "base": [
       "heat"
@@ -10354,6 +11326,7 @@
   {
     "id": "die-kälte.cold",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Kälte",
     "base": [
       "cold (low temperature)"
@@ -10366,6 +11339,7 @@
   {
     "id": "der-hafen.harbour",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Hafen",
     "base": [
       "harbour",
@@ -10381,6 +11355,7 @@
   {
     "id": "die-hochzeit.wedding",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Hochzeit",
     "base": [
       "wedding"
@@ -10394,6 +11369,7 @@
   {
     "id": "das-kissen.pillow",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Kissen",
     "base": [
       "pillow",
@@ -10407,6 +11383,7 @@
   {
     "id": "die-kosten.costs",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Kosten (costs)",
     "base": [
       "costs"
@@ -10419,6 +11396,7 @@
   {
     "id": "der-kunde.customer",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Kunde",
     "base": [
       "customer"
@@ -10432,6 +11410,7 @@
   {
     "id": "die-kunst.art",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Kunst",
     "base": [
       "art"
@@ -10444,6 +11423,7 @@
   {
     "id": "der-künstler.artist",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Künstler",
     "base": [
       "artist"
@@ -10457,6 +11437,7 @@
   {
     "id": "der-kurs.course",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Kurs",
     "base": [
       "course (class)"
@@ -10469,6 +11450,7 @@
   {
     "id": "die-lösung.solution",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Lösung",
     "base": [
       "solution"
@@ -10478,6 +11460,7 @@
   {
     "id": "der-mut.courage",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Mut",
     "base": [
       "courage"
@@ -10487,6 +11470,7 @@
   {
     "id": "der-nebel.fog",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Nebel",
     "base": [
       "fog"
@@ -10499,6 +11483,7 @@
   {
     "id": "die-ordnung.order",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Ordnung",
     "base": [
       "order",
@@ -10509,6 +11494,7 @@
   {
     "id": "das-paket.parcel",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Paket",
     "base": [
       "parcel",
@@ -10522,6 +11508,7 @@
   {
     "id": "die-pause.break",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Pause",
     "base": [
       "break",
@@ -10535,6 +11522,7 @@
   {
     "id": "der-raum.room",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Raum",
     "base": [
       "room (space)",
@@ -10545,6 +11533,7 @@
   {
     "id": "der-regenschirm.umbrella",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Regenschirm",
     "base": [
       "umbrella"
@@ -10559,6 +11548,7 @@
   {
     "id": "das-reisebüro.travel-agency",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Reisebüro",
     "base": [
       "travel agency"
@@ -10571,6 +11561,7 @@
   {
     "id": "der-schatz.treasure",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Schatz",
     "base": [
       "treasure",
@@ -10581,6 +11572,7 @@
   {
     "id": "der-schutz.protection",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Schutz",
     "base": [
       "protection"
@@ -10590,6 +11582,7 @@
   {
     "id": "die-schwierigkeit.difficulty",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Schwierigkeit",
     "base": [
       "difficulty"
@@ -10599,6 +11592,7 @@
   {
     "id": "die-sehenswürdigkeit.sight",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Sehenswürdigkeit",
     "base": [
       "sight",
@@ -10612,6 +11606,7 @@
   {
     "id": "die-sicherheit.safety",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Sicherheit",
     "base": [
       "safety",
@@ -10622,6 +11617,7 @@
   {
     "id": "der-sieg.victory",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Sieg",
     "base": [
       "victory"
@@ -10631,6 +11627,7 @@
   {
     "id": "der-sinn.sense",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Sinn",
     "base": [
       "sense",
@@ -10641,6 +11638,7 @@
   {
     "id": "die-sitzung.meeting",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Sitzung",
     "base": [
       "meeting"
@@ -10653,6 +11651,7 @@
   {
     "id": "der-spaziergang.walk",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Spaziergang",
     "base": [
       "walk (stroll)"
@@ -10665,6 +11664,7 @@
   {
     "id": "die-strafe.punishment",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Strafe",
     "base": [
       "punishment",
@@ -10675,6 +11675,7 @@
   {
     "id": "der-strom.electricity",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Strom",
     "base": [
       "electricity",
@@ -10688,6 +11689,7 @@
   {
     "id": "die-tatsache.fact",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Tatsache",
     "base": [
       "fact"
@@ -10697,6 +11699,7 @@
   {
     "id": "die-technik.technology",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Technik",
     "base": [
       "technology",
@@ -10710,6 +11713,7 @@
   {
     "id": "der-termin.appointment",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Termin",
     "base": [
       "appointment"
@@ -10723,6 +11727,7 @@
   {
     "id": "der-unfall.accident",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Unfall",
     "base": [
       "accident"
@@ -10735,6 +11740,7 @@
   {
     "id": "das-verbrechen.crime",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Verbrechen",
     "base": [
       "crime"
@@ -10744,6 +11750,7 @@
   {
     "id": "der-verein.club",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Verein",
     "base": [
       "club",
@@ -10757,6 +11764,7 @@
   {
     "id": "die-verspätung.delay",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Verspätung",
     "base": [
       "delay"
@@ -10769,6 +11777,7 @@
   {
     "id": "das-vertrauen.trust",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Vertrauen (trust)",
     "base": [
       "trust"
@@ -10778,6 +11787,7 @@
   {
     "id": "der-vorschlag.suggestion",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Vorschlag",
     "base": [
       "suggestion"
@@ -10787,6 +11797,7 @@
   {
     "id": "die-waffe.weapon",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Waffe",
     "base": [
       "weapon"
@@ -10796,6 +11807,7 @@
   {
     "id": "die-wissenschaft.science",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Wissenschaft",
     "base": [
       "science"
@@ -10808,6 +11820,7 @@
   {
     "id": "der-zufall.coincidence",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Zufall",
     "base": [
       "coincidence",
@@ -10818,6 +11831,7 @@
   {
     "id": "die-zukunft.future",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Zukunft",
     "base": [
       "future"
@@ -10827,6 +11841,7 @@
   {
     "id": "die-vergangenheit.past",
     "kind": "word",
+    "wordType": "noun",
     "target": "die Vergangenheit",
     "base": [
       "past"
@@ -10836,6 +11851,7 @@
   {
     "id": "das-zelt.tent",
     "kind": "word",
+    "wordType": "noun",
     "target": "das Zelt",
     "base": [
       "tent"
@@ -10849,6 +11865,7 @@
   {
     "id": "der-zoo.zoo",
     "kind": "word",
+    "wordType": "noun",
     "target": "der Zoo",
     "base": [
       "zoo"
@@ -10862,6 +11879,7 @@
   {
     "id": "ablehnen.to-decline",
     "kind": "word",
+    "wordType": "verb",
     "target": "ablehnen",
     "base": [
       "to decline",
@@ -10872,6 +11890,7 @@
   {
     "id": "abnehmen.to-lose-weight",
     "kind": "word",
+    "wordType": "verb",
     "target": "abnehmen",
     "base": [
       "to lose weight",
@@ -10882,6 +11901,7 @@
   {
     "id": "ändern.to-change",
     "kind": "word",
+    "wordType": "verb",
     "target": "ändern",
     "base": [
       "to change (alter)"
@@ -10891,6 +11911,7 @@
   {
     "id": "anbieten.to-offer",
     "kind": "word",
+    "wordType": "verb",
     "target": "anbieten",
     "base": [
       "to offer"
@@ -10900,6 +11921,7 @@
   {
     "id": "ansehen.to-look-at",
     "kind": "word",
+    "wordType": "verb",
     "target": "ansehen",
     "base": [
       "to look at"
@@ -10909,6 +11931,7 @@
   {
     "id": "aufwachen.to-wake-up",
     "kind": "word",
+    "wordType": "verb",
     "target": "aufwachen",
     "base": [
       "to wake up"
@@ -10921,6 +11944,7 @@
   {
     "id": "ausruhen.to-rest",
     "kind": "word",
+    "wordType": "verb",
     "target": "ausruhen",
     "base": [
       "to rest"
@@ -10933,6 +11957,7 @@
   {
     "id": "ausprobieren.to-try-out",
     "kind": "word",
+    "wordType": "verb",
     "target": "ausprobieren",
     "base": [
       "to try out"
@@ -10942,6 +11967,7 @@
   {
     "id": "auswählen.to-select",
     "kind": "word",
+    "wordType": "verb",
     "target": "auswählen",
     "base": [
       "to select",
@@ -10953,6 +11979,7 @@
   {
     "id": "behalten.to-keep",
     "kind": "word",
+    "wordType": "verb",
     "target": "behalten",
     "base": [
       "to keep"
@@ -10962,6 +11989,7 @@
   {
     "id": "besorgen.to-obtain",
     "kind": "word",
+    "wordType": "verb",
     "target": "besorgen",
     "base": [
       "to obtain",
@@ -10972,6 +12000,7 @@
   {
     "id": "betrachten.to-contemplate",
     "kind": "word",
+    "wordType": "verb",
     "target": "betrachten",
     "base": [
       "to contemplate",
@@ -10984,6 +12013,7 @@
   {
     "id": "bremsen.to-brake",
     "kind": "word",
+    "wordType": "verb",
     "target": "bremsen",
     "base": [
       "to brake"
@@ -10996,6 +12026,7 @@
   {
     "id": "dauern.to-last",
     "kind": "word",
+    "wordType": "verb",
     "target": "dauern",
     "base": [
       "to last",
@@ -11006,6 +12037,7 @@
   {
     "id": "dienen.to-serve",
     "kind": "word",
+    "wordType": "verb",
     "target": "dienen",
     "base": [
       "to serve"
@@ -11015,6 +12047,7 @@
   {
     "id": "eintreten.to-enter",
     "kind": "word",
+    "wordType": "verb",
     "target": "eintreten",
     "base": [
       "to enter",
@@ -11026,6 +12059,7 @@
   {
     "id": "empfehlen.to-recommend",
     "kind": "word",
+    "wordType": "verb",
     "target": "empfehlen",
     "base": [
       "to recommend"
@@ -11035,6 +12069,7 @@
   {
     "id": "enden.to-end",
     "kind": "word",
+    "wordType": "verb",
     "target": "enden",
     "base": [
       "to end"
@@ -11044,6 +12079,7 @@
   {
     "id": "entdecken.to-discover",
     "kind": "word",
+    "wordType": "verb",
     "target": "entdecken",
     "base": [
       "to discover"
@@ -11053,6 +12089,7 @@
   {
     "id": "entfernen.to-remove",
     "kind": "word",
+    "wordType": "verb",
     "target": "entfernen",
     "base": [
       "to remove"
@@ -11062,6 +12099,7 @@
   {
     "id": "entkommen.to-escape",
     "kind": "word",
+    "wordType": "verb",
     "target": "entkommen",
     "base": [
       "to escape"
@@ -11071,6 +12109,7 @@
   {
     "id": "erfahren.to-find-out",
     "kind": "word",
+    "wordType": "verb",
     "target": "erfahren",
     "base": [
       "to find out",
@@ -11081,6 +12120,7 @@
   {
     "id": "erlauben.to-allow",
     "kind": "word",
+    "wordType": "verb",
     "target": "erlauben",
     "base": [
       "to allow"
@@ -11090,6 +12130,7 @@
   {
     "id": "erleben.to-experience",
     "kind": "word",
+    "wordType": "verb",
     "target": "erleben",
     "base": [
       "to experience"
@@ -11099,6 +12140,7 @@
   {
     "id": "erscheinen.to-appear",
     "kind": "word",
+    "wordType": "verb",
     "target": "erscheinen",
     "base": [
       "to appear"
@@ -11108,6 +12150,7 @@
   {
     "id": "erwarten.to-expect",
     "kind": "word",
+    "wordType": "verb",
     "target": "erwarten",
     "base": [
       "to expect"
@@ -11117,6 +12160,7 @@
   {
     "id": "fehlen.to-be-missing",
     "kind": "word",
+    "wordType": "verb",
     "target": "fehlen",
     "base": [
       "to be missing",
@@ -11127,6 +12171,7 @@
   {
     "id": "feiern.to-celebrate",
     "kind": "word",
+    "wordType": "verb",
     "target": "feiern",
     "base": [
       "to celebrate"
@@ -11139,6 +12184,7 @@
   {
     "id": "fliehen.to-flee",
     "kind": "word",
+    "wordType": "verb",
     "target": "fliehen",
     "base": [
       "to flee"
@@ -11148,6 +12194,7 @@
   {
     "id": "fließen.to-flow",
     "kind": "word",
+    "wordType": "verb",
     "target": "fließen",
     "base": [
       "to flow"
@@ -11157,6 +12204,7 @@
   {
     "id": "flüstern.to-whisper",
     "kind": "word",
+    "wordType": "verb",
     "target": "flüstern",
     "base": [
       "to whisper"
@@ -11166,6 +12214,7 @@
   {
     "id": "genießen.to-enjoy",
     "kind": "word",
+    "wordType": "verb",
     "target": "genießen",
     "base": [
       "to enjoy"
@@ -11175,6 +12224,7 @@
   {
     "id": "gratulieren.to-congratulate",
     "kind": "word",
+    "wordType": "verb",
     "target": "gratulieren",
     "base": [
       "to congratulate"
@@ -11184,6 +12234,7 @@
   {
     "id": "grüßen.to-greet",
     "kind": "word",
+    "wordType": "verb",
     "target": "grüßen",
     "base": [
       "to greet"
@@ -11193,6 +12244,7 @@
   {
     "id": "handeln.to-act",
     "kind": "word",
+    "wordType": "verb",
     "target": "handeln",
     "base": [
       "to act",
@@ -11203,6 +12255,7 @@
   {
     "id": "hassen.to-hate",
     "kind": "word",
+    "wordType": "verb",
     "target": "hassen",
     "base": [
       "to hate"
@@ -11212,6 +12265,7 @@
   {
     "id": "herstellen.to-produce",
     "kind": "word",
+    "wordType": "verb",
     "target": "herstellen",
     "base": [
       "to produce",
@@ -11222,6 +12276,7 @@
   {
     "id": "klettern.to-climb",
     "kind": "word",
+    "wordType": "verb",
     "target": "klettern",
     "base": [
       "to climb (clamber)"
@@ -11234,6 +12289,7 @@
   {
     "id": "küssen.to-kiss",
     "kind": "word",
+    "wordType": "verb",
     "target": "küssen",
     "base": [
       "to kiss"
@@ -11246,6 +12302,7 @@
   {
     "id": "landen.to-land",
     "kind": "word",
+    "wordType": "verb",
     "target": "landen",
     "base": [
       "to land"
@@ -11258,6 +12315,7 @@
   {
     "id": "leihen.to-lend",
     "kind": "word",
+    "wordType": "verb",
     "target": "leihen",
     "base": [
       "to lend",
@@ -11268,6 +12326,7 @@
   {
     "id": "leiden.to-suffer",
     "kind": "word",
+    "wordType": "verb",
     "target": "leiden",
     "base": [
       "to suffer"
@@ -11277,6 +12336,7 @@
   {
     "id": "löschen.to-delete",
     "kind": "word",
+    "wordType": "verb",
     "target": "löschen",
     "base": [
       "to delete",
@@ -11287,6 +12347,7 @@
   {
     "id": "malen.to-paint",
     "kind": "word",
+    "wordType": "verb",
     "target": "malen",
     "base": [
       "to paint"
@@ -11299,6 +12360,7 @@
   {
     "id": "planen.to-plan",
     "kind": "word",
+    "wordType": "verb",
     "target": "planen",
     "base": [
       "to plan"
@@ -11308,6 +12370,7 @@
   {
     "id": "prüfen.to-test",
     "kind": "word",
+    "wordType": "verb",
     "target": "prüfen",
     "base": [
       "to test",
@@ -11318,6 +12381,7 @@
   {
     "id": "putzen.to-clean",
     "kind": "word",
+    "wordType": "verb",
     "target": "putzen",
     "base": [
       "to clean"
@@ -11330,6 +12394,7 @@
   {
     "id": "raten.to-advise",
     "kind": "word",
+    "wordType": "verb",
     "target": "raten",
     "base": [
       "to advise",
@@ -11340,6 +12405,7 @@
   {
     "id": "rechnen.to-calculate",
     "kind": "word",
+    "wordType": "verb",
     "target": "rechnen",
     "base": [
       "to calculate"
@@ -11352,6 +12418,7 @@
   {
     "id": "regnen.to-rain",
     "kind": "word",
+    "wordType": "verb",
     "target": "regnen",
     "base": [
       "to rain"
@@ -11364,6 +12431,7 @@
   {
     "id": "reisen.to-travel",
     "kind": "word",
+    "wordType": "verb",
     "target": "reisen",
     "base": [
       "to travel"
@@ -11376,6 +12444,7 @@
   {
     "id": "sparen.to-save",
     "kind": "word",
+    "wordType": "verb",
     "target": "sparen",
     "base": [
       "to save (money)"
@@ -11388,6 +12457,7 @@
   {
     "id": "stimmen.to-be-correct",
     "kind": "word",
+    "wordType": "verb",
     "target": "stimmen",
     "base": [
       "to be correct",
@@ -11398,6 +12468,7 @@
   {
     "id": "tanken.to-fill-up",
     "kind": "word",
+    "wordType": "verb",
     "target": "tanken",
     "base": [
       "to fill up (fuel)",
@@ -11411,6 +12482,7 @@
   {
     "id": "teilen.to-share",
     "kind": "word",
+    "wordType": "verb",
     "target": "teilen",
     "base": [
       "to share",
@@ -11421,6 +12493,7 @@
   {
     "id": "töten.to-kill",
     "kind": "word",
+    "wordType": "verb",
     "target": "töten",
     "base": [
       "to kill"
@@ -11430,6 +12503,7 @@
   {
     "id": "überleben.to-survive",
     "kind": "word",
+    "wordType": "verb",
     "target": "überleben",
     "base": [
       "to survive"
@@ -11439,6 +12513,7 @@
   {
     "id": "überqueren.to-cross",
     "kind": "word",
+    "wordType": "verb",
     "target": "überqueren",
     "base": [
       "to cross (a street)"
@@ -11451,6 +12526,7 @@
   {
     "id": "umziehen.to-move",
     "kind": "word",
+    "wordType": "verb",
     "target": "umziehen",
     "base": [
       "to move (house)"
@@ -11463,6 +12539,7 @@
   {
     "id": "unterstützen.to-support",
     "kind": "word",
+    "wordType": "verb",
     "target": "unterstützen",
     "base": [
       "to support"
@@ -11472,6 +12549,7 @@
   {
     "id": "untersuchen.to-examine",
     "kind": "word",
+    "wordType": "verb",
     "target": "untersuchen",
     "base": [
       "to examine"
@@ -11484,6 +12562,7 @@
   {
     "id": "vergleichen.to-compare",
     "kind": "word",
+    "wordType": "verb",
     "target": "vergleichen",
     "base": [
       "to compare"
@@ -11493,6 +12572,7 @@
   {
     "id": "verpassen.to-miss",
     "kind": "word",
+    "wordType": "verb",
     "target": "verpassen",
     "base": [
       "to miss (a train, a chance)"
@@ -11505,6 +12585,7 @@
   {
     "id": "verreisen.to-go-away",
     "kind": "word",
+    "wordType": "verb",
     "target": "verreisen",
     "base": [
       "to go away (on a trip)"
@@ -11517,6 +12598,7 @@
   {
     "id": "verzeihen.to-forgive",
     "kind": "word",
+    "wordType": "verb",
     "target": "verzeihen",
     "base": [
       "to forgive"
@@ -11526,6 +12608,7 @@
   {
     "id": "vorbereiten.to-prepare",
     "kind": "word",
+    "wordType": "verb",
     "target": "vorbereiten",
     "base": [
       "to prepare"
@@ -11535,6 +12618,7 @@
   {
     "id": "wachsen.to-grow",
     "kind": "word",
+    "wordType": "verb",
     "target": "wachsen",
     "base": [
       "to grow"
@@ -11544,6 +12628,7 @@
   {
     "id": "wählen.to-choose",
     "kind": "word",
+    "wordType": "verb",
     "target": "wählen",
     "base": [
       "to choose",
@@ -11554,6 +12639,7 @@
   {
     "id": "wandern.to-hike",
     "kind": "word",
+    "wordType": "verb",
     "target": "wandern",
     "base": [
       "to hike"
@@ -11567,6 +12653,7 @@
   {
     "id": "warnen.to-warn",
     "kind": "word",
+    "wordType": "verb",
     "target": "warnen",
     "base": [
       "to warn"
@@ -11576,6 +12663,7 @@
   {
     "id": "wechseln.to-change",
     "kind": "word",
+    "wordType": "verb",
     "target": "wechseln",
     "base": [
       "to change (swap)"
@@ -11585,6 +12673,7 @@
   {
     "id": "wecken.to-wake",
     "kind": "word",
+    "wordType": "verb",
     "target": "wecken",
     "base": [
       "to wake (someone)",
@@ -11595,6 +12684,7 @@
   {
     "id": "wiederholen.to-repeat",
     "kind": "word",
+    "wordType": "verb",
     "target": "wiederholen",
     "base": [
       "to repeat"
@@ -11604,6 +12694,7 @@
   {
     "id": "zeichnen.to-draw",
     "kind": "word",
+    "wordType": "verb",
     "target": "zeichnen",
     "base": [
       "to draw"
@@ -11616,6 +12707,7 @@
   {
     "id": "zugeben.to-admit",
     "kind": "word",
+    "wordType": "verb",
     "target": "zugeben",
     "base": [
       "to admit"
@@ -11625,6 +12717,7 @@
   {
     "id": "zuhören.to-listen",
     "kind": "word",
+    "wordType": "verb",
     "target": "zuhören",
     "base": [
       "to listen (to someone)"
@@ -11634,6 +12727,7 @@
   {
     "id": "zustimmen.to-agree",
     "kind": "word",
+    "wordType": "verb",
     "target": "zustimmen",
     "base": [
       "to agree"
@@ -11643,6 +12737,7 @@
   {
     "id": "zweifeln.to-doubt",
     "kind": "word",
+    "wordType": "verb",
     "target": "zweifeln",
     "base": [
       "to doubt"
