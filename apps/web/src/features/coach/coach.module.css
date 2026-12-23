@@ -419,6 +419,15 @@
     --strip-shadow: 6px;
   }
 
+  /* The hub's strip, in its shell and loaded, is as tall as the guest tip
+     with its button under it in every interface language from 360px wide
+     (the Japanese one at 360px, #1134), so a guest's cards don't move when
+     the tip comes; shorter tips sit in the middle. A signed-in player's
+     longer tips still grow it. */
+  .coach.strip.hub {
+    min-height: 130px;
+  }
+
   .coach.strip .region .content[data-fit="under"] {
     flex-direction: column;
     align-items: stretch;

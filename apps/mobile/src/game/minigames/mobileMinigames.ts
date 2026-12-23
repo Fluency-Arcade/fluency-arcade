@@ -89,13 +89,6 @@ export const APP_SENTENCE_GAMES = [
 
 export type AppSentenceGame = (typeof APP_SENTENCE_GAMES)[number];
 
-/** The arcade games with an ANSWER BY in the app so far (#1038); the others are typed only here. */
-export const APP_ANSWER_GAMES = [
-  "numbers",
-] as const satisfies readonly AppArcadeGame[];
-
-export type AppAnswerGame = (typeof APP_ANSWER_GAMES)[number];
-
 /**
  * Whether a game's ARCADE card is dimmed, opening nothing: Listening or
  * Ticket office with no voice on the device that `speaks` the language, or a minigame the

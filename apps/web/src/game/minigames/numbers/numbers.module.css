@@ -134,6 +134,23 @@
   text-align: center;
 }
 
+/* The how-to's second step at EASY (#1248): the right answer on one of the four to pick from. */
+.stepPick {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: calc(48px * var(--s));
+  height: calc(22px * var(--s));
+  padding: 0 calc(6px * var(--s));
+  font-family: var(--font-ui);
+  font-size: calc(11px * var(--s));
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--board);
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
 /* The how-to's last step: a ticket printed PAID. */
 .stepPaid {
   padding: 1px 4px;

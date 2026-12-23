@@ -127,7 +127,7 @@ export function HubCoach({
         line={line}
         reserve={shown}
         action={action}
-        className={c.strip}
+        className={`${c.strip} ${c.hub}`}
       />
       {practising && content && userId && (
         <PracticeChooser

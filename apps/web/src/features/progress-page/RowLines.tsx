@@ -8,10 +8,8 @@ import { rightChange } from "@fluency-arcade/core/features/progress-page/progres
 import { slowPips } from "@fluency-arcade/core/features/progress-page/ring";
 import { topicSolid } from "@fluency-arcade/core/features/progress-page/topicSolid";
 import type { Label } from "@fluency-arcade/core/features/wordbook/itemLabel";
-import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
+import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
-
-import { getTranslationsIn } from "@/i18n/shellTranslations";
 
 import { LabelMeter } from "../wordbook/GroupHead";
 import { Chip } from "./Chip";
@@ -21,16 +19,8 @@ import c from "./charts.module.css";
 import p from "./progress.module.css";
 
 /** A change this week, read out in words; the dash in the row's first week. */
-async function WeekChip({
-  n,
-  first,
-  locale,
-}: {
-  n: number | null;
-  first: boolean;
-  locale: InterfaceLang | undefined;
-}) {
-  const t = await getTranslationsIn(locale);
+async function WeekChip({ n, first }: { n: number | null; first: boolean }) {
+  const t = await getTranslations();
 
   if (first) {
     return <Chip n={null} unit={String} aria={null} />;
@@ -67,13 +57,11 @@ function Line({ label, children }: { label: string; children?: ReactNode }) {
 async function PointLabel({
   spoken,
   label,
-  locale,
 }: {
   spoken: string;
   label: NonNullable<BreakdownRow["label"]>;
-  locale: InterfaceLang | undefined;
 }) {
-  const t = await getTranslationsIn(locale);
+  const t = await getTranslations();
   const name = (l: Label) => t(`wordbook.labels.${l}`);
 
   return (
@@ -104,18 +92,15 @@ async function PointLabel({
 export async function RowLines({
   spoken,
   row,
-  locale,
 }: {
   /** The row's name in words, for SOLID's aria label. */
   spoken: string;
   row: BreakdownRow | null;
-  /** The static shell's language, in the page's fallback; none is the course's. */
-  locale?: InterfaceLang | undefined;
 }) {
-  const t = await getTranslationsIn(locale);
+  const t = await getTranslations();
   const series = row?.series ?? null;
   const chip = (n: number | null) => (
-    <WeekChip n={n} first={series?.firstWeek ?? false} locale={locale} />
+    <WeekChip n={n} first={series?.firstWeek ?? false} />
   );
   const week = row?.week ?? null;
   const slow = points(series?.window.tooSlow ?? null);
@@ -131,7 +116,7 @@ export async function RowLines({
       <Line label={t("progressPage.names.solid")}>
         {series &&
           (label ? (
-            <PointLabel spoken={spoken} label={label} locale={locale} />
+            <PointLabel spoken={spoken} label={label} />
           ) : (
             <>
               <span className={b.value} aria-label={topic?.aria}>

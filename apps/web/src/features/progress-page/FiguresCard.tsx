@@ -6,11 +6,9 @@ import type {
   ProgressSeries,
   ProgressWindow,
 } from "@fluency-arcade/core/features/progress-page/progressSeries";
-import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
-import { getTranslationsIn } from "@/i18n/shellTranslations";
 import type { Translator } from "@/i18n/translator";
 
 import { Chip, FirstWeekTag } from "./Chip";
@@ -166,16 +164,13 @@ export async function FiguresCard({
   window,
   series,
   total,
-  locale,
 }: {
   window: ProgressWindow;
   series: ProgressSeries | null;
   /** The pack's items, all PACK COVERAGE's tiers together. */
   total: number;
-  /** The static shell's language, in the page's fallback; none is the course's. */
-  locale?: InterfaceLang;
 }) {
-  const t = await getTranslationsIn(locale);
+  const t = await getTranslations();
 
   if (!series) {
     return (

@@ -434,7 +434,7 @@ describe("startNumberDraw for a pack with number spelling (#878)", () => {
     const draw = startNumberDraw(korean, say, {
       year: 2027,
       random,
-      difficulty: "hard",
+      difficulty: "normal",
     });
     const rounds = Array.from({ length: 100 }, () => draw.next());
 
@@ -454,6 +454,24 @@ describe("startNumberDraw for a pack with number spelling (#878)", () => {
         isRightAnswer(korean, round, round.reveal.text.replace(/\D/g, "")),
       );
     }
+  });
+
+  it("writes nothing out at HARD, where the prompt is only heard (#1248)", () => {
+    const draw = startNumberDraw(korean, say, {
+      year: 2027,
+      random: seededRandom("by ear"),
+      difficulty: "hard",
+    });
+
+    for (let i = 0; i < 50; i++) {
+      const round = draw.next();
+
+      assert.equal(round.written, undefined, round.promptId);
+      assert.equal(round.spoken, true);
+      assert.doesNotMatch(round.prompt.text, /\d/);
+    }
+
+    assert.equal(sampleNumberRound(korean, say, "hard").written, undefined);
   });
 
   it("shows a sum's operator as a symbol and says it in the pack's words (#964)", () => {
@@ -510,32 +528,32 @@ describe("startNumberDraw for a pack with number spelling (#878)", () => {
 });
 
 describe("Numbers rounds' fuse", () => {
-  it("plays each round at ANSWER BY's time, at the duel's difficulty", () => {
-    const typed = startNumberDraw(pack, say, {
-      year: 2027,
-      difficulty: "easy",
-    });
-    const picked = startNumberDraw(pack, say, {
-      year: 2027,
-      difficulty: "hard",
-      pick: true,
-    });
+  /** The first round's fuse at a difficulty. */
+  const fuseAt = (difficulty: "easy" | "normal" | "hard") =>
+    startNumberDraw(pack, say, { year: 2027, difficulty }).next().fuse;
 
-    assert.deepEqual(typed.next().fuse, {
-      of: "numbers-type",
+  it("picks at EASY's time, types at NORMAL's, and HARD types at NORMAL's too (#1248)", () => {
+    assert.deepEqual(fuseAt("easy"), {
+      of: "numbers-pick",
       difficulty: "easy",
     });
-    assert.deepEqual(picked.next().fuse, {
-      of: "numbers-pick",
-      difficulty: "hard",
+    assert.deepEqual(fuseAt("normal"), {
+      of: "numbers-type",
+      difficulty: "normal",
+    });
+    assert.deepEqual(fuseAt("hard"), {
+      of: "numbers-type",
+      difficulty: "normal",
     });
   });
 
   it("gives the ready screen's round the time the first round will have", () => {
-    assert.deepEqual(
-      sampleNumberRound(pack, say, { difficulty: "hard", pick: true }).fuse,
-      { of: "numbers-pick", difficulty: "hard" },
-    );
+    for (const difficulty of ["easy", "normal", "hard"] as const) {
+      assert.deepEqual(
+        sampleNumberRound(pack, say, difficulty).fuse,
+        fuseAt(difficulty),
+      );
+    }
   });
 });
 
@@ -546,6 +564,16 @@ describe("sampleNumberRound", () => {
       sampleNumberRound(pack, say),
     );
     assert.equal(sampleNumberRound(pack, say).number, "time");
+  });
+
+  it("deals EASY's ready screen round four answers, the same every call, and NORMAL's and HARD's none", () => {
+    const easy = sampleNumberRound(korean, say, "easy");
+
+    assert.equal(easy.options?.length, 4);
+    assert.ok(easy.options.includes(easy.reveal.text));
+    assert.deepEqual(sampleNumberRound(korean, say, "easy"), easy);
+    assert.equal(sampleNumberRound(korean, say, "normal").options, undefined);
+    assert.equal(sampleNumberRound(korean, say, "hard").options, undefined);
   });
 });
 
@@ -558,7 +586,7 @@ describe("numberKindOf", () => {
   });
 });
 
-describe("startNumberDraw with PICK", () => {
+describe("startNumberDraw at EASY, picked from four", () => {
   /** How each kind's answer is shown on its ticket. */
   const SHAPE = {
     time: /^\d\d:\d\d$/,
@@ -573,7 +601,7 @@ describe("startNumberDraw with PICK", () => {
     const draw = startNumberDraw(korean, say, {
       year: 2027,
       random,
-      pick: true,
+      difficulty: "easy",
     });
     const kinds = new Set<string>();
 
@@ -611,7 +639,7 @@ describe("startNumberDraw with PICK", () => {
     const draw = startNumberDraw(korean, say, {
       year: 2027,
       random: seededRandom("close"),
-      pick: true,
+      difficulty: "easy",
     });
     /** Minutes into the day, or days into 2027, of a shown answer. */
     const minutes = (o: string) =>
@@ -672,7 +700,7 @@ describe("startNumberDraw with PICK", () => {
     const draw = startNumberDraw(korean, say, {
       year: 2027,
       random: seededRandom("pm"),
-      pick: true,
+      difficulty: "easy",
     });
     const hours = new Set<number>();
 
@@ -696,7 +724,7 @@ describe("startNumberDraw with PICK", () => {
     const draw = startNumberDraw(pack, say, {
       year: 2027,
       random: seededRandom("quarters"),
-      pick: true,
+      difficulty: "easy",
     });
 
     for (let i = 0; i < 50; i++) {
@@ -710,11 +738,13 @@ describe("startNumberDraw with PICK", () => {
     }
   });
 
-  it("deals no options when typed", () => {
-    assert.equal(
-      startNumberDraw(pack, say, { year: 2027 }).next().options,
-      undefined,
-    );
+  it("deals no options at NORMAL or HARD, which are typed", () => {
+    for (const difficulty of ["normal", "hard"] as const) {
+      assert.equal(
+        startNumberDraw(pack, say, { year: 2027, difficulty }).next().options,
+        undefined,
+      );
+    }
   });
 });
 

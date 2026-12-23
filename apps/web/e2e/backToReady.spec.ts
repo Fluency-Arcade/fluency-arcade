@@ -91,7 +91,7 @@ test("Escape at game over shows the ready screen", async ({
   test.skip(isMobile, "Escape is a keyboard's.");
   await page.clock.install();
   await page.goto("/arcade/ticket-office");
-  await expectHydrated(settingsChip(page));
+  await expectHydrated(chip(page, en.difficulty.label));
   await start(page).click();
   await playToGameOver(page, 3);
 

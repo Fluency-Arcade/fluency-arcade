@@ -1,7 +1,5 @@
-import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
+import { getLocale, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
-
-import { getTranslationsIn } from "@/i18n/shellTranslations";
 
 import { ArrowNav } from "../../components/ArrowNav";
 import { BookIcon } from "../../components/icons/BookIcon";
@@ -12,6 +10,7 @@ import {
 } from "../story/StoryHubCard";
 import { StoryIcon } from "../story/StoryIcons";
 import { HubCard } from "./HubCard";
+import { storyInEveryCourse } from "./server/data/hub";
 
 import n from "../../components/nav.module.css";
 
@@ -24,35 +23,30 @@ const PLAY_PATH = "M0 0h1v8h-1zM1 1h1v6h-1zM2 2h1v4h-1zM3 3h1v2h-1z";
  * `daily` (the daily challenge's card), then STUDY, which opens study
  * mode. Each card is an icon, a name and a chevron, with no line under the
  * name (Matt, #823). A page's fallback, with no pack or account yet, shows
- * the same cards, STORY waiting (only a pack with scenes keeps it once the
- * hub arrives). The arrow keys move between the cards (`ArrowNav`).
+ * the same cards, STORY waiting where every course of the shell's language
+ * has scenes (#1134). The arrow keys move between the cards (`ArrowNav`).
  */
 export async function HubCards({
   daily,
   hub,
-  locale,
 }: {
   daily: ReactNode;
-  /** The fallback's language, the static shell's; none is the course's. */
-  locale?: InterfaceLang;
   /** Story mode (null for a pack without it); none in the fallback. */
   hub?: { story: StoryHub | null };
 }) {
-  const t = await getTranslationsIn(locale);
+  const t = await getTranslations();
   const study = {
     className: n.cardStudy,
     name: t("nav.study"),
     icon: <BookIcon className={n.cardIcon} />,
   };
   const storyIcon = <StoryIcon className={n.cardIcon} />;
+  const storyWaiting = !hub && (await storyInEveryCourse(await getLocale()));
 
   return (
     <ArrowNav className={n.hub} aria-label={t("nav.areasLabel")}>
-      {hub ? (
-        hub.story && <StoryHubCard story={hub.story} icon={storyIcon} />
-      ) : (
-        <StoryHubCardWaiting icon={storyIcon} />
-      )}
+      {hub?.story && <StoryHubCard story={hub.story} icon={storyIcon} />}
+      {storyWaiting && <StoryHubCardWaiting icon={storyIcon} />}
       <HubCard
         href="/arcade"
         className={n.cardArcade}

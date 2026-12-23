@@ -1,9 +1,7 @@
 import { DEFAULT_PACK_ID } from "@fluency-arcade/core/config/game";
-import { DEFAULT_INTERFACE_LANG } from "@fluency-arcade/core/i18n/interfaceLangs";
 import { getPackShell } from "@fluency-arcade/core/packs/index";
+import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
-
-import { getShellTranslations } from "@/i18n/shellTranslations";
 
 import { packVars } from "../../components/packVars";
 import { AreaBar } from "../hub/AreaBar";
@@ -33,17 +31,13 @@ export async function LegalScreen({
       /** None: the Credits are generated. */ updated?: never;
     }
 ) & { children: ReactNode }) {
-  const t = await getShellTranslations();
+  const t = await getTranslations();
   const pack = getPackShell(DEFAULT_PACK_ID);
 
   return (
     <div className={`${styles.page} ${n.menuScale}`} style={packVars(pack)}>
       <div className={n.screen}>
-        <AreaBar
-          screen={screen}
-          account={null}
-          locale={DEFAULT_INTERFACE_LANG}
-        />
+        <AreaBar screen={screen} account={null} />
         <main className={n.legalText}>
           {updated && (
             <p className={n.legalUpdated}>

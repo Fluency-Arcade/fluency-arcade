@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
+import { DEFAULT_INTERFACE_LANG } from "@fluency-arcade/core/i18n/interfaceLangs";
 import { cacheLife } from "next/cache";
 import { ImageResponse } from "next/og";
 
@@ -13,7 +14,7 @@ import { SHARE_CARD } from "@/lib/seo";
  * on the dark grid. The logo is public/brand/logo-card.png, the 92×34 art
  * scaled ×10 with nearest neighbour, as the card can't scale pixel art.
  */
-const copy = await siteCopy();
+const copy = await siteCopy(DEFAULT_INTERFACE_LANG);
 
 export const alt = copy.cardAlt;
 export const size = { width: SHARE_CARD.width, height: SHARE_CARD.height };

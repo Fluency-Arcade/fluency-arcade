@@ -1,4 +1,4 @@
-import { getShellTranslations } from "@/i18n/shellTranslations";
+import { getTranslations } from "next-intl/server";
 
 import { Skeleton } from "../../components/Skeleton";
 
@@ -18,7 +18,7 @@ import s from "./script.module.css";
  * SKIP, over an empty lesson (#1044).
  */
 export async function ScriptLessonSkeleton() {
-  const t = await getShellTranslations();
+  const t = await getTranslations();
 
   return (
     <div className={`${styles.page} ${n.menuScale}`}>

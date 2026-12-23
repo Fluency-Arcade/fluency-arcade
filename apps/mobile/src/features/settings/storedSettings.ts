@@ -7,24 +7,18 @@ import {
   RACE_TEXTS,
   STORY_DIFFICULTIES,
 } from "@fluency-arcade/core/config/game";
-import { answerBy } from "@fluency-arcade/core/features/arcade/answerBy";
 import type { StoryDifficulty } from "@fluency-arcade/core/features/story/storyRounds";
 import {
   STUDY_EXERCISES,
   type StudyExercise,
 } from "@fluency-arcade/core/features/study/studyExercises";
 import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
-import type {
-  AnswerBy,
-  Difficulty,
-  Direction,
-} from "@fluency-arcade/core/game/types";
+import type { Difficulty, Direction } from "@fluency-arcade/core/game/types";
 import { isPackId } from "@fluency-arcade/core/packs/index";
 import { type Topic, TOPICS } from "@fluency-arcade/core/packs/topics";
 
 import {
   APP_ARCADE_GAMES,
-  type AppAnswerGame,
   type AppArcadeGame,
   type AppSentenceGame,
   type AppWordGame,
@@ -56,8 +50,6 @@ export interface StoredSettings {
   topic: Record<AppWordsGame, Topic | "all">;
   /** Typing race's TOPIC, as it plays sentences only (#1218), and Listening's under SENTENCES, kept apart from its WORDS one as on the web (#1005); a theme only, never a grammar point. */
   sentenceTopic: Record<AppSentenceGame, Topic | "all">;
-  /** Each game's ANSWER BY (#1038, the web's #839), TYPE until changed. */
-  answerBy: Record<AppAnswerGame, AnswerBy>;
   /** The study screen's TYPE (#1094), one for every deck, Flashcards until picked. */
   studyType: StudyExercise;
   /** Whether the study screen's DIRECTION is on BOTH; off, it is `studyDirection`, the last single direction. */
@@ -67,8 +59,7 @@ export interface StoredSettings {
 }
 
 /** The settings kept for each game apart, under their own keys. */
-export type GameSettings =
-  "ownDifficulty" | "topic" | "sentenceTopic" | "answerBy";
+export type GameSettings = "ownDifficulty" | "topic" | "sentenceTopic";
 
 /** The settings as the device keeps them: strings, or null for one never stored. */
 export type StoredStrings = Record<
@@ -76,7 +67,6 @@ export type StoredStrings = Record<
   string | null
 > & {
   ownDifficulty: Record<AppArcadeGame, string | null>;
-  answerBy: Record<AppAnswerGame, string | null>;
   topic: Record<AppWordsGame, string | null>;
   sentenceTopic: Record<AppSentenceGame, string | null>;
 };
@@ -98,7 +88,7 @@ const NUDGE_COUNTS = Array.from(
  * for the language again, and any other unknown
  * value is a first launch's (Normal, base → target, study mode's target →
  * base, WORDS, sound on, Easy,
- * no level check had and no nudges left, ALL, TYPE, Flashcards on one
+ * no level check had and no nudges left, ALL, Flashcards on one
  * direction, no daily reminder).
  * `null` is a value never stored.
  */
@@ -139,10 +129,6 @@ export function parseSettings(stored: StoredStrings): StoredSettings {
     sentenceTopic: {
       "typing-race": topicOf(stored.sentenceTopic["typing-race"]),
       listening: topicOf(stored.sentenceTopic.listening),
-    },
-    // Through core's rule, as the web reads it: a way the game doesn't offer is TYPE.
-    answerBy: {
-      numbers: answerBy("numbers", "words", stored.answerBy.numbers),
     },
     studyType:
       STUDY_EXERCISES.find((e) => e === stored.studyType) ?? "flashcards",

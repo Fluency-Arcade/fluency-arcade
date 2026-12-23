@@ -60,7 +60,7 @@ function OpenOffice({ state, fuseLit, onSubmit, onSpoken }: PlayAreaProps) {
       <div className={`${styles.strip} ${waiting ? styles.ghost : ""}`}>
         <span className={styles.slot} aria-hidden="true" />
         {waiting ? (
-          <BlankTicket />
+          <BlankTicket round={round} />
         ) : (
           <Ticket
             round={round}

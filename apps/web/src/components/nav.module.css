@@ -423,7 +423,8 @@
   font-weight: 700;
 
   /* The pixel font's own line height: a heading in another script (Korean,
-     drawn by a fallback font) is as tall as the shell's unseen English. */
+     drawn by a fallback font) is as tall as the shell's unseen words in
+     another. */
   line-height: 1.2;
   text-align: center;
   letter-spacing: calc(3px * var(--s));
@@ -1041,10 +1042,10 @@
 }
 
 /* The language step's fallback, before the player language is read: its
-   words hold their place unseen rather than show in English and switch
-   language when the step streams in (ADR 0037). Borders and blocks drawn in
-   the text colour still show. Other pages' shells show their English words
-   (#485). */
+   words hold their place unseen rather than show in the shell's language and
+   switch language when the step streams in (ADR 0037). Borders and blocks
+   drawn in the text colour still show. Other pages' shells show their words,
+   in the course's language (#485, #1134). */
 .shellText * {
   -webkit-text-fill-color: transparent;
 }

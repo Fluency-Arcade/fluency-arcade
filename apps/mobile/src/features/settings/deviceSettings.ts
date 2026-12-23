@@ -1,16 +1,14 @@
 import { SETTING_KEYS } from "@fluency-arcade/core/config/game";
 import { gameSettingKey } from "@fluency-arcade/core/features/arcade/arcadeGames";
 import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
-import type { AnswerBy, Difficulty } from "@fluency-arcade/core/game/types";
+import type { Difficulty } from "@fluency-arcade/core/game/types";
 import type { Topic } from "@fluency-arcade/core/packs/topics";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import {
-  APP_ANSWER_GAMES,
   APP_ARCADE_GAMES,
   APP_SENTENCE_GAMES,
   APP_WORDS_GAMES,
-  type AppAnswerGame,
   type AppArcadeGame,
   type AppSentenceGame,
   type AppWordGame,
@@ -58,10 +56,6 @@ const topicKey = (game: AppWordsGame) =>
 const sentenceTopicKey = (game: AppSentenceGame) =>
   gameSettingKey(SETTING_KEYS.sentenceTopic, game);
 
-/** Where a game keeps its ANSWER BY: the web's key for it (#839). */
-const answerByKey = (game: AppAnswerGame) =>
-  gameSettingKey(SETTING_KEYS.answerBy, game);
-
 type Key = keyof typeof KEYS;
 
 /** Every key's name, read in this order. */
@@ -102,13 +96,12 @@ const NOTHING: StoredStrings = {
   },
   topic: { wordbies: null, listening: null },
   sentenceTopic: { "typing-race": null, listening: null },
-  answerBy: { numbers: null },
 };
 
 /** The remembered settings, read once as the app opens. */
 export async function readSettings(): Promise<StoredSettings> {
   try {
-    const [values, own, topics, sentenceTopics, answers] = await Promise.all([
+    const [values, own, topics, sentenceTopics] = await Promise.all([
       Promise.all(NAMES.map((name) => AsyncStorage.getItem(KEYS[name]))),
       Promise.all(
         APP_ARCADE_GAMES.map((game) =>
@@ -123,16 +116,12 @@ export async function readSettings(): Promise<StoredSettings> {
           AsyncStorage.getItem(sentenceTopicKey(game)),
         ),
       ),
-      Promise.all(
-        APP_ANSWER_GAMES.map((game) => AsyncStorage.getItem(answerByKey(game))),
-      ),
     ]);
     const stored = {
       ...NOTHING,
       ownDifficulty: { ...NOTHING.ownDifficulty },
       topic: { ...NOTHING.topic },
       sentenceTopic: { ...NOTHING.sentenceTopic },
-      answerBy: { ...NOTHING.answerBy },
     };
 
     NAMES.forEach((name, i) => {
@@ -146,9 +135,6 @@ export async function readSettings(): Promise<StoredSettings> {
     });
     APP_SENTENCE_GAMES.forEach((game, i) => {
       stored.sentenceTopic[game] = sentenceTopics[i] ?? null;
-    });
-    APP_ANSWER_GAMES.forEach((game, i) => {
-      stored.answerBy[game] = answers[i] ?? null;
     });
 
     return parseSettings(stored);
@@ -183,14 +169,6 @@ export async function saveTopic(
     kept.text === "words" ? topicKey(kept.game) : sentenceTopicKey(kept.game),
     topic,
   );
-}
-
-/** Remembers a game's ANSWER BY on the device. */
-export async function saveAnswerBy(
-  game: AppAnswerGame,
-  value: AnswerBy,
-): Promise<void> {
-  await save(answerByKey(game), value);
 }
 
 /** Forgets every game's own difficulty, so each plays the shared one (the level check's result). */

@@ -1,7 +1,7 @@
 import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
 import Link from "next/link";
 
-import { getTranslationsIn } from "@/i18n/shellTranslations";
+import { getTranslationsIn } from "@/i18n/translationsIn";
 
 import n from "../../components/nav.module.css";
 
@@ -13,7 +13,7 @@ import n from "../../components/nav.module.css";
 export async function LegalLinks({
   locale,
 }: {
-  /** The static shell's language, or the language step's player language; none is the course's. */
+  /** The language step's player language; none is the page's shell language. */
   locale?: InterfaceLang;
 }) {
   const t = await getTranslationsIn(locale);

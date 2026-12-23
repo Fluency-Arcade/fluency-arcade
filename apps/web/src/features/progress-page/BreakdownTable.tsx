@@ -11,11 +11,9 @@ import {
 } from "@fluency-arcade/core/features/progress-page/offeredRows";
 import type { ProgressWindow } from "@fluency-arcade/core/features/progress-page/progressSeries";
 import { rowName } from "@fluency-arcade/core/features/progress-page/rowName";
-import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
 import Link from "next/link";
-
-import { getTranslationsIn } from "@/i18n/shellTranslations";
+import { getTranslations } from "next-intl/server";
 
 import { BreakdownList } from "./BreakdownList";
 import { grammarName } from "./GrammarName";
@@ -27,13 +25,8 @@ import b from "./breakdown.module.css";
 import p from "./progress.module.css";
 
 /** A row's name, in words for aria labels (`spoken`), and how its charts' captions name it ("in Word Strike"): a grammar row's by its grammar point. */
-async function rowNameOf(
-  k: RowKey,
-  pack: PackShell,
-  offered: OfferedRows,
-  locale: InterfaceLang | undefined,
-) {
-  const t = await getTranslationsIn(locale);
+async function rowNameOf(k: RowKey, pack: PackShell, offered: OfferedRows) {
+  const t = await getTranslations();
 
   if (k.by !== "grammar") {
     return rowName(k, pack, t);
@@ -51,15 +44,12 @@ async function BreakdownSwitch({
   window,
   by,
   offered,
-  locale,
 }: {
   window: ProgressWindow;
   by: Breakdown;
   offered: OfferedRows;
-  /** The static shell's language, in the page's fallback; none is the course's. */
-  locale?: InterfaceLang | undefined;
 }) {
-  const t = await getTranslationsIn(locale);
+  const t = await getTranslations();
 
   return (
     <nav
@@ -94,7 +84,6 @@ export async function BreakdownTable({
   pack,
   offered,
   rows,
-  locale,
 }: {
   window: ProgressWindow;
   by: Breakdown;
@@ -103,16 +92,14 @@ export async function BreakdownTable({
   offered: OfferedRows;
   /** Null while loading. */
   rows: BreakdownRow[] | null;
-  /** The static shell's language, in the page's fallback; none is the course's. */
-  locale?: InterfaceLang | undefined;
 }) {
-  const t = await getTranslationsIn(locale);
+  const t = await getTranslations();
   const entries: { k: RowKey; row: BreakdownRow | null }[] = rows
     ? rows.map((row) => ({ k: row, row }))
     : rowKeys(by, offeredIds(offered)).map((k) => ({ k, row: null }));
   const listRows = await Promise.all(
     entries.map(async ({ k, row }) => {
-      const { name, spoken, where } = await rowNameOf(k, pack, offered, locale);
+      const { name, spoken, where } = await rowNameOf(k, pack, offered);
 
       return {
         id: k.key,
@@ -122,7 +109,6 @@ export async function BreakdownTable({
             spoken={spoken}
             point={k.by === "grammar"}
             row={row}
-            locale={locale}
           />
         ),
         unplayed: row !== null && row.series === null,
@@ -144,12 +130,7 @@ export async function BreakdownTable({
         <h2 id="breakdown-name" className={p.name}>
           {t("progressPage.breakdown.name")}
         </h2>
-        <BreakdownSwitch
-          window={window}
-          by={by}
-          offered={offered}
-          locale={locale}
-        />
+        <BreakdownSwitch window={window} by={by} offered={offered} />
       </div>
       <BreakdownList rows={listRows} />
     </section>

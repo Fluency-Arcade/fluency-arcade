@@ -16,7 +16,6 @@ import { HurtFlash } from "@/features/duel/HurtFlash";
 import { useGameBack } from "@/features/duel/useGameBack";
 import { useSaveDuel } from "@/features/duel/useSaveGame";
 import { LevelNudge } from "@/features/level-check/LevelNudge";
-import { useSettings } from "@/features/settings/SettingsProvider";
 import { useSoloDuel } from "@/game/useSoloDuel";
 
 import { ClosedOffice } from "./ClosedOffice";
@@ -25,8 +24,8 @@ import { TicketOffice } from "./TicketOffice";
 
 /**
  * Ticket office on the ARCADE list: the ready screen, the rounds and game
- * over, in the duel frame, at the game's own difficulty, typed or picked
- * from four by its ANSWER BY (#1038). Its number prompts
+ * over, in the duel frame, at the game's own difficulty, which sets how
+ * it is answered (#1248). Its number prompts
  * aren't pack items, so it keeps only an account's best score: no word
  * history, comebacks or STUDY MISSED.
  */
@@ -42,12 +41,11 @@ export function TicketOfficeScreen({
   const t = useTranslations();
   const packId = pack.meta.id;
   const { data: best = null } = useQuery(bestQuery(packId, "numbers"));
-  const { answerBy } = useSettings();
   const { state, fuseLit, start, ready, submit, spoken } = useSoloDuel(
     pack,
     numbersRules,
     // Number prompts are said in the target language and answered in digits: no direction.
-    { direction: "toTarget", difficulty, answerBy: answerBy.numbers },
+    { direction: "toTarget", difficulty },
     best,
     { sounds: ticketOfficeSounds },
   );

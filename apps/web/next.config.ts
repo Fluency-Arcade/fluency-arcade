@@ -1,16 +1,30 @@
 import { GAME_SLUGS } from "@fluency-arcade/core/game/gamePaths";
+import { INTERFACE_LANG_CODES } from "@fluency-arcade/core/i18n/interfaceLangs";
 import { withSentryConfig } from "@sentry/nextjs/config";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+
+/** The interface languages, as a regular expression's alternatives: each has a prerendered shell under `app/[lang]/`, which `src/proxy.ts` serves each page from (ADR 0037). */
+const LANGS = INTERFACE_LANG_CODES.join("|");
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
   reactCompiler: true,
   partialPrefetching: true,
+  // Workers open their own server at 127.0.0.1; the dev server allows only localhost unless told.
+  allowedDevOrigins: ["127.0.0.1"],
   // The shared game rules, packs and interface text ship as TypeScript source (ADR 0025).
   transpilePackages: ["@fluency-arcade/core"],
   redirects() {
     return [
+      // A shell's own address isn't one (ADR 0037): it opens the page at its plain address.
+      // Redirects run before the proxy, so its rewrite to a shell never meets them.
+      { source: `/:lang(${LANGS})`, destination: "/", permanent: true },
+      {
+        source: `/:lang(${LANGS})/:path*`,
+        destination: "/:path*",
+        permanent: true,
+      },
       // Multiplayer was removed (#766): old Multiplayer, Versus and Arena links land on the hub.
       ...[
         "/multiplayer",

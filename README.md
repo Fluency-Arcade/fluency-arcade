@@ -250,7 +250,7 @@ export ANDROID_HOME=~/Library/Android/sdk PATH=~/Library/Android/sdk/emulator:~/
 EMU=5586 METRO=8186 API=3186 S=emulator-5586
 emulator @Medium_Phone_API_37.0 -read-only -no-audio -port $EMU </dev/null >/tmp/emulator-$EMU.log 2>&1 &
 adb -s $S wait-for-device; until [ "$(adb -s $S shell getprop sys.boot_completed | tr -d '\r')" = 1 ]; do sleep 2; done
-pnpm dev --port $API --hostname 127.0.0.1 </dev/null >/tmp/web-$API.log 2>&1 &
+pnpm dev --port $API </dev/null >/tmp/web-$API.log 2>&1 &
 echo "EXPO_PUBLIC_API_URL=http://localhost:$API" >> apps/mobile/.env.development.local
 adb -s $S reverse tcp:$API tcp:$API
 adb -s $S reverse tcp:$METRO tcp:$METRO

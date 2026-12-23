@@ -19,7 +19,7 @@ import {
 import { setChip } from "./fixtures/chips";
 import { gameOver, hearts } from "./fixtures/duel";
 import { fakeSpeech, PACK as PRACTICE_PACK } from "./fixtures/guest";
-import { lastSaid } from "./fixtures/heard";
+import { lastSaid, numberDigits } from "./fixtures/heard";
 import {
   right,
   rightGap,
@@ -234,30 +234,122 @@ for (const phone of KEYBOARD_PHONES) {
   });
 }
 
+/** The page's `Math.random` once `pickableRandom` runs: the picks a test deals from, in turn and over and over, while it has any. */
+interface PickedWindow {
+  e2ePicks?: { picks: number[]; at: number };
+}
+
+/** Swaps the page's `Math.random` for the picks `dealFrom` sets, else its own. */
+function pickableRandom() {
+  const own = Math.random.bind(Math);
+  const picked = window as unknown as PickedWindow;
+
+  Math.random = () => {
+    const deal = picked.e2ePicks;
+
+    return deal ? deal.picks[deal.at++ % deal.picks.length] : own();
+  };
+}
+
+/** The next draws from `Math.random` are `picks`, from the first. */
+const dealFrom = (page: Page, picks: readonly number[]) =>
+  page.evaluate(
+    (p) => {
+      (window as unknown as PickedWindow).e2ePicks = { picks: p, at: 0 };
+    },
+    [...picks],
+  );
+
+/** A time on the hour (every 15 minutes on the easy rules, the first pick 0.1 a time). */
+const onTheHour = (hour: number) => [0.1, 0.1, (hour + 0.5) / 24];
+
 /**
- * Ticket office's written prompt (#878) on HARD, Math.random dealing `picks`
- * over and over: Korean's [0.8] deals a COUNT of 25 of the puppy, a long
- * line (강아지 스물다섯 마리), and [0.97] a COUNT of 30 of the book, a short
- * one (책 서른 권). Returns whether its line sits inside the scene that crops
- * it, the line's height and where REPLAY is.
+ * Moves the clock on until the next round is live and said: a prompt other
+ * than `before`, which it was until then.
+ */
+async function toNextRound(page: Page, before: string) {
+  const box = page.getByRole("textbox");
+
+  await expect(async () => {
+    await page.clock.fastForward(1000);
+    await expect(box).toBeEditable({ timeout: 100 });
+    expect(await lastSaid(page)).not.toBe(before);
+  }).toPass({ intervals: [0], timeout: 20_000 });
+}
+
+/**
+ * Types `digits` for the round, which shows `outcome` (PAID or VOID), then
+ * deals the next round from `picks`, up to when it's said. Nothing but the
+ * next round draws at NORMAL, so the picks are set first.
+ */
+async function answerThenDeal(
+  page: Page,
+  digits: string,
+  outcome: string,
+  picks: readonly number[],
+) {
+  const box = page.getByRole("textbox");
+  const before = await lastSaid(page);
+
+  await dealFrom(page, picks);
+  await box.fill(digits);
+  await box.press("Enter");
+  await expect(page.getByText(outcome).first()).toBeVisible();
+  await toNextRound(page, before);
+}
+
+/**
+ * Ticket office at NORMAL, played right for two stages (six rounds, each a
+ * time on another hour) to stage 3, where NORMAL draws on the harder rules
+ * (#1248), the longest prompts. Its first round there is dealt from `picks`.
+ */
+async function toStage3(page: Page, picks: readonly number[]) {
+  await page.clock.install();
+  await page.goto("/play?game=numbers");
+  await setChip(page, en.difficulty.label, en.difficulty.names.normal);
+  await page.evaluate(pickableRandom);
+  await dealFrom(page, onTheHour(1));
+  const before = await lastSaid(page);
+
+  await page.getByRole("button", { name: en.start }).click();
+  await toNextRound(page, before);
+
+  const stage3 = RULES.startHearts * 2;
+
+  for (let right = 1; right <= stage3; right++) {
+    await answerThenDeal(
+      page,
+      await numberDigits(page),
+      en.numbers.paid,
+      right < stage3 ? onTheHour(right + 1) : picks,
+    );
+  }
+}
+
+/** A miss, then the next round dealt from `picks`, still at the stage. */
+const missThenDeal = (page: Page, picks: readonly number[]) =>
+  answerThenDeal(page, "9999", en.numbers.void, picks);
+
+/** The page at this size, once it has laid out again. */
+async function resize(page: Page, size: { width: number; height: number }) {
+  await page.setViewportSize(size);
+  await page.evaluate(
+    () =>
+      new Promise((done) =>
+        requestAnimationFrame(() => requestAnimationFrame(done)),
+      ),
+  );
+}
+
+/**
+ * Ticket office's written prompt (#878) in the round on screen: whether its
+ * line sits inside the scene that crops it, whether it keeps its units
+ * whole, the line's height and where REPLAY is.
  */
 async function writtenPrompt(
   page: Page,
-  picks: number[],
   kind: keyof typeof en.numbers.replayAria = "count",
 ) {
-  await page.goto("/play?game=numbers");
-  await setChip(page, en.difficulty.label, en.difficulty.names.hard);
-  await page.evaluate((p) => {
-    let i = 0;
-
-    Math.random = () => p[i++ % p.length];
-  }, picks);
-  await page.getByRole("button", { name: en.start }).click();
-  await expect(page.getByRole("textbox")).toBeEditable();
-  // The prompt may be said just after the box opens.
-  await expect.poll(() => lastSaid(page)).not.toBe("");
-
   // A sum is said in the pack's words but shown with + and − (#964).
   const shown = (await lastSaid(page))
     .replace(/ (plus|más) /, " + ")
@@ -340,8 +432,14 @@ async function writtenPrompt(
 test("Ticket office's written prompt fits the phone's scene, long or short, and REPLAY never moves", async ({
   page,
 }) => {
-  const long = await writtenPrompt(page, [0.8]);
-  const short = await writtenPrompt(page, [0.97]);
+  // Korean's [0.8] deals a COUNT of 25 of the puppy, a long line
+  // (강아지 스물다섯 마리), and [0.97] a COUNT of 30 of the book, a short
+  // one (책 서른 권).
+  await toStage3(page, [0.8]);
+  const long = await writtenPrompt(page);
+
+  await missThenDeal(page, [0.97]);
+  const short = await writtenPrompt(page);
 
   expect(long.fits).toBe(true);
   expect(short.fits).toBe(true);
@@ -367,7 +465,7 @@ const WRITTEN = [
     language: "French",
     pack: "fr-en",
     voice: "fr-FR",
-    // A HARD sum, quatre-vingt-dix-sept − quatre-vingt-dix-sept (#988)
+    // A sum on the harder rules, quatre-vingt-dix-sept − quatre-vingt-dix-sept (#988)
     longest: { picks: [0.6, 0.6, 0.965, 0.995], kind: "sum" },
     // le dix avril
     short: [0.3],
@@ -376,7 +474,7 @@ const WRITTEN = [
     language: "German",
     pack: "de-en",
     voice: "de-DE",
-    // A HARD sum, siebenundneunzig − siebenundneunzig (#1208)
+    // A sum on the harder rules, siebenundneunzig − siebenundneunzig (#1208)
     longest: { picks: [0.6, 0.6, 0.965, 0.995], kind: "sum" },
     // der zehnte April
     short: [0.3],
@@ -385,7 +483,7 @@ const WRITTEN = [
     language: "Polish",
     pack: "pl-en",
     voice: "pl-PL",
-    // A HARD sum, dziewięćdziesiąt dziewięć − dziewięćdziesiąt dziewięć (#989)
+    // A sum on the harder rules, dziewięćdziesiąt dziewięć − dziewięćdziesiąt dziewięć (#989)
     longest: { picks: [0.6, 0.6, 0.985, 0.995], kind: "sum" },
     // dziesiąty kwietnia
     short: [0.3],
@@ -424,53 +522,66 @@ for (const written of WRITTEN) {
       await context.addInitScript(fakeSpeech, written.voice);
     });
 
-    const longest = (page: Page) =>
-      writtenPrompt(page, [...written.longest.picks], written.longest.kind);
-
-    const short = (page: Page) =>
-      writtenPrompt(page, [...written.short], "date");
-
     // A longer line wraps upwards over SLOWER, so its height isn't the short
     // one's. A short phone scene folds the bubble under the scene's top, the
-    // line under REPLAY and SLOWER (#1217).
-    for (const [where, size, over] of [
-      ["over SLOWER in the phone's scene", null, true],
-      [
-        "under REPLAY in a short phone scene",
-        { width: 375, height: 667 },
-        false,
-      ],
-    ] as const) {
-      test(`fits ${where}, longest or short, and REPLAY never moves`, async ({
-        page,
-      }) => {
-        if (size) {
-          await page.setViewportSize(size);
-        }
-
-        const long = await longest(page);
-        const brief = await short(page);
-
-        expect(long.fits).toBe(true);
-        expect(brief.fits).toBe(true);
-        expect(long.keepsUnits).toBe(true);
-        expect(long.over).toBe(over);
-        expect(brief.over).toBe(over);
-        expect(long.replay).toEqual(brief.replay);
-      });
-    }
-
-    test("fits a scene too short for the line over REPLAY, and REPLAY never moves", async ({
+    // line under REPLAY and SLOWER (#1217); a scene too short for the line
+    // over REPLAY has it fit all the same.
+    test("fits the scene, longest or short, and REPLAY never moves", async ({
       page,
     }) => {
-      await page.setViewportSize({ width: 1024, height: 640 });
+      const phone = page.viewportSize();
 
-      const long = await longest(page);
-      const brief = await short(page);
+      expect(phone).not.toBeNull();
 
-      expect(long.fits).toBe(true);
-      expect(brief.fits).toBe(true);
-      expect(long.replay).toEqual(brief.replay);
+      const sizes = [
+        { where: "over SLOWER in the phone's scene", size: phone, over: true },
+        {
+          where: "under REPLAY in a short phone scene",
+          size: { width: 375, height: 667 },
+          over: false,
+        },
+        {
+          where: "in a scene too short for the line over REPLAY",
+          size: { width: 1024, height: 640 },
+          over: null,
+        },
+      ] as const;
+      /** The round on screen measured at each size, back at the phone's after. */
+      const atEachSize = async (kind: keyof typeof en.numbers.replayAria) => {
+        const measured = [];
+
+        for (const { size } of sizes) {
+          if (size) {
+            await resize(page, size);
+          }
+
+          measured.push(await writtenPrompt(page, kind));
+        }
+
+        return measured;
+      };
+
+      await toStage3(page, written.longest.picks);
+      const longest = await atEachSize(written.longest.kind);
+
+      await missThenDeal(page, written.short);
+      const short = await atEachSize("date");
+
+      sizes.forEach(({ where, over }, i) => {
+        const [long, brief] = [longest[i], short[i]];
+
+        expect(long.fits, `the longest fits ${where}`).toBe(true);
+        expect(brief.fits, `the short one fits ${where}`).toBe(true);
+        expect(long.replay, `REPLAY stays put ${where}`).toEqual(brief.replay);
+
+        if (over !== null) {
+          expect(long.keepsUnits, `the longest keeps its units ${where}`).toBe(
+            true,
+          );
+          expect(long.over, `the longest sits ${where}`).toBe(over);
+          expect(brief.over, `the short one sits ${where}`).toBe(over);
+        }
+      });
     });
   });
 }

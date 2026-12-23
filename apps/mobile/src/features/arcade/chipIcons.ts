@@ -62,20 +62,6 @@ export const CHIP_ICONS = {
     "111011011111",
     "000011000000",
   ],
-  pick: [
-    "000000000000",
-    "011110011110",
-    "010010011110",
-    "010010011110",
-    "011110011110",
-    "000000000000",
-    "000000000000",
-    "011110011110",
-    "010010010010",
-    "010010010010",
-    "011110011110",
-    "000000000000",
-  ],
   help: [
     "000000000000",
     "000111110000",
@@ -93,4 +79,4 @@ export const CHIP_ICONS = {
 } as const;
 
 /** A setting's icon in the SETTINGS pop-up. */
-export type ChipIcon = "text" | "swap" | "pick";
+export type ChipIcon = "text" | "swap";
