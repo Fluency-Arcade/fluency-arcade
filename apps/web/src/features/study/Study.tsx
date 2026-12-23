@@ -30,7 +30,7 @@ export function Study({
   bar,
 }: {
   shelf: StudyShelf | null;
-  /** The deck a link opened study mode on (`/study?scene=`, `/study?missed=`); null for none. */
+  /** The deck a link opened study mode on (`/study/session?scene=`, `/study/session?missed=`); null for none. */
   linked: LinkedSet | null;
   /** The deck a link asks DECK to open on; null for DUE when anything is due, else NEW WORDS. */
   opening: StudySet | null;

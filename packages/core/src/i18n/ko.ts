@@ -791,6 +791,7 @@ export const ko = {
   },
   study: {
     pageTitle: "공부",
+    hubLabel: "공부 메뉴",
     title: "공부",
     sessionTitle: "공부 · {set}",
     flashcards: "플래시카드",

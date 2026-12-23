@@ -44,7 +44,7 @@ export async function WordsScreen({
           <SceneWordCards sceneId={scene.id} target={target} words={words} />
           <div className={s.wordsFoot}>
             <Link
-              href={`/study?scene=${scene.id}`}
+              href={`/study/session?scene=${scene.id}`}
               className={`${u.button} ${u.primary} ${s.nextStudy}`}
             >
               {t("story.nextStudy")}

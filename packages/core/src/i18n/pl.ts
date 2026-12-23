@@ -779,6 +779,7 @@ export const pl = {
   },
   study: {
     pageTitle: "Nauka",
+    hubLabel: "Menu nauki",
     title: "NAUKA",
     sessionTitle: "NAUKA · {set}",
     flashcards: "Fiszki",

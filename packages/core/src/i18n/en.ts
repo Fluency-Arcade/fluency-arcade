@@ -945,9 +945,11 @@ export const en = {
       body: "Someone, maybe you, tried to make a {game} account with this email, but it already has one. Sign in the way you did before, or use FORGOT PASSWORD? on the sign-in panel to add a password:\n\n{link}\n\nIf it wasn't you, you can ignore this email.",
     },
   },
-  /** Study mode at `/study` (#764, round 58 option A · Deck shelf): the study sets as decks, then flashcard sessions. */
+  /** The study hub at `/study` (#1220), and study mode at `/study/session` (#764, round 58 option A · Deck shelf): the study sets as decks, then flashcard sessions. */
   study: {
     pageTitle: "Study",
+    /** The study hub's cards, STUDY and WORDBOOK (#1220). */
+    hubLabel: "Study menu",
     title: "STUDY",
     /** A session's title strip: STUDY and the study set. */
     sessionTitle: "STUDY · {set}",

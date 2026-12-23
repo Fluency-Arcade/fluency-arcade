@@ -1,6 +1,6 @@
 /**
  * Unit tests for STUDY MISSED's address (#925): a game over's misses as
- * `/study?missed=&from=`, and study mode reading them back.
+ * `/study/session?missed=&from=`, and study mode reading them back.
  *
  *   pnpm test
  */
@@ -17,7 +17,7 @@ describe("studyMissedHref", () => {
   it("names the game by its address slug, not its id", () => {
     assert.equal(
       studyMissedHref(["word.dog", "word.cat"], "typing-race"),
-      "/study?missed=word.dog%2Cword.cat&from=avalanche-run",
+      "/study/session?missed=word.dog%2Cword.cat&from=avalanche-run",
     );
   });
 

@@ -9,8 +9,8 @@ import { StudyBarLinks } from "./StudyBarLinks";
 import type { LinkedSet } from "./studyDealing";
 
 /**
- * `/study` (#764, #1090): the options board under the shared top bar,
- * whose BACK goes to the hub, with WORDBOOK and the Anki export beside the
+ * `/study/session` (#764, #1090, #1220): the options board under the shared top bar,
+ * whose BACK goes to the study hub, with WORDBOOK and the Anki export beside the
  * corner; a session swaps in its own bar. `shelf` is the account's decks,
  * null for a guest or a failed read.
  */

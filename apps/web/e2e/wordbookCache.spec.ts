@@ -52,16 +52,16 @@ function wordbookLoads(page: Page) {
   return loads;
 }
 
-/** The top bar's BACK, to the hub. */
-async function backToHub(page: Page) {
+/** The top bar's BACK, to `to`: the hub, or the study hub from the Wordbook. */
+async function backToHub(page: Page, to = "/") {
   const back = page.getByRole("link", { name: en.nav.backAria, exact: true });
 
   await expectHydrated(back);
   await back.click();
-  await expect(page).toHaveURL("/");
+  await expect(page).toHaveURL(to);
 }
 
-/** STUDY on the hub, then study mode's WORDBOOK, once its rows have hydrated. */
+/** STUDY on the hub, then the study hub's WORDBOOK, once the Wordbook is ready. */
 async function study(page: Page) {
   const link = page.getByRole("link", { name: new RegExp(en.nav.study) });
 
@@ -104,6 +104,7 @@ test("the Wordbook stays cached until a game records words", async ({
   expect(loads).toEqual([]);
 
   // A practice duel with a miss, reached without a page load.
+  await backToHub(page, "/study");
   await backToHub(page);
   await choosePractice(page, "word-strike");
   await page.getByRole("button", { name: en.start }).click();

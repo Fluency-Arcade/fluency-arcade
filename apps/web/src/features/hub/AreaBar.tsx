@@ -10,9 +10,10 @@ import { TopBar } from "../../components/TopBar";
 
 import n from "../../components/nav.module.css";
 
-/** A screen under the shared top bar: the ARCADE page, study mode (the hub's Study card), story mode's scene list, the Wordbook with its Progress page and word stats pages, the account page, or a legal page (Credits among them). */
+/** A screen under the shared top bar: the ARCADE page, the study hub (the hub's Study card) and study mode, story mode's scene list, the Wordbook with its Progress page and word stats pages, the account page, or a legal page (Credits among them). */
 export type BarScreen =
   | "arcade"
+  | "studyHub"
   | "study"
   | "story"
   | "wordbook"
@@ -27,6 +28,7 @@ export type BarScreen =
 function screens(t: Translator) {
   return {
     arcade: { name: t("nav.arcade"), strip: n.areaArcade },
+    studyHub: { name: t("study.title"), strip: n.areaStudy },
     study: { name: t("study.title"), strip: n.areaStudy },
     story: { name: t("story.title"), strip: n.areaStory },
     wordbook: { name: t("wordbook.title"), strip: n.areaStudy },
@@ -54,11 +56,19 @@ function screens(t: Translator) {
   >;
 }
 
+/** Where BACK goes from a screen another screen opens; the hub for the rest. */
+const PARENTS: Partial<Record<BarScreen, string>> = {
+  study: "/study",
+  wordbook: "/study",
+  progress: "/wordbook",
+  wordStats: "/wordbook",
+};
+
 /**
  * An area screen's top bar (board LayoutSet): BACK (`<` alone on a phone),
  * the screen's title strip in its colour beside it, the sound button and
  * the account. BACK goes to the hub, or to the screen that opens this
- * one: the Wordbook for its Progress page; a story mode `scene`'s page names its scene in the strip,
+ * one: the study hub for study mode and the Wordbook (#1220), the Wordbook for its Progress page; a story mode `scene`'s page names its scene in the strip,
  * and it or study mode opened from a scene goes back where `scene` says (a
  * scene page's fallback holds BACK inert, `back` null). Escape goes back too, unless a menu or dialog is open (it
  * closes that instead) or the player is typing.
@@ -86,10 +96,7 @@ export async function AreaBar({
   const t = await getTranslationsIn(locale);
   const shown = screens(t)[screen];
   const { name, strip } = scene?.name ? { ...shown, name: scene.name } : shown;
-  const inWordbook = screen === "progress" || screen === "wordStats";
-  const back = scene
-    ? scene.back
-    : (backTo ?? (inWordbook ? "/wordbook" : "/"));
+  const back = scene ? scene.back : (backTo ?? PARENTS[screen] ?? "/");
   // A word stats page's BACK names the Wordbook it goes back to.
   const backLabel =
     screen === "wordStats"
