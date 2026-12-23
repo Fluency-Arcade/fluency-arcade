@@ -5,19 +5,34 @@ import {
   interfaceLangInfo,
 } from "@fluency-arcade/core/i18n/interfaceLangs";
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
+import {
+  createContext,
+  type ReactNode,
+  type RefObject,
+  use,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 
 import { SpeakingIcon } from "../../components/icons/SpeakingIcon";
 import { PlayerLangDialog } from "./PlayerLangDialog";
 
 import n from "../../components/nav.module.css";
 
+const FocusAfterSave = createContext<RefObject<boolean> | null>(null);
+
 /**
- * Set by a SAVE of another language: the step is drawn again in it, this
- * button with it (`InterfaceText`), and the new one takes the focus the
- * dialog would have handed back to the old.
+ * Around the language step's `InterfaceText`, so it outlives the step: a
+ * SAVE to or from English draws the step again with a new I SPEAK (the
+ * default language has no wrapper), which takes the focus the dialog would
+ * have handed back to the old one. Each visit to the step starts afresh.
  */
-let focusAfterSave = false;
+export function PlayerLangFocus({ children }: { children: ReactNode }) {
+  const focusAfterSaveRef = useRef(false);
+
+  return <FocusAfterSave value={focusAfterSaveRef}>{children}</FocusAfterSave>;
+}
 
 /**
  * I SPEAK on the language step (#1219): the player language in its own
@@ -28,14 +43,17 @@ export function PlayerLangButton({ lang }: { lang: InterfaceLang }) {
   const t = useTranslations();
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
+  const focusAfterSaveRef = use(FocusAfterSave);
   const { ownName, dir } = interfaceLangInfo(lang);
 
+  // Runs on a new button and on a new language in the same one, so a save
+  // between two other languages clears the flag too.
   useEffect(() => {
-    if (focusAfterSave) {
-      focusAfterSave = false;
+    if (focusAfterSaveRef?.current) {
+      focusAfterSaveRef.current = false;
       button.current?.focus();
     }
-  }, []);
+  }, [focusAfterSaveRef, lang]);
 
   return (
     <>
@@ -55,7 +73,10 @@ export function PlayerLangButton({ lang }: { lang: InterfaceLang }) {
         <PlayerLangDialog
           lang={lang}
           onSaved={(saved) => {
-            focusAfterSave = saved !== lang;
+            if (focusAfterSaveRef) {
+              focusAfterSaveRef.current = saved !== lang;
+            }
+
             setOpen(false);
           }}
           onClose={() => setOpen(false)}

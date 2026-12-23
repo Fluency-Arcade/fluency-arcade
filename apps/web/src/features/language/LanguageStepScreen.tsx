@@ -4,7 +4,7 @@ import { Brand } from "@/components/Brand";
 import { InterfaceText } from "@/i18n/InterfaceText";
 import { getCurrentUser } from "@/server/data/user";
 
-import { PlayerLangButton } from "../account/PlayerLangButton";
+import { PlayerLangButton, PlayerLangFocus } from "../account/PlayerLangButton";
 import { LegalLinks } from "../legal/LegalLinks";
 import { ChosenPackProvider } from "./ChosenPack";
 import { LanguageStep } from "./LanguageStep";
@@ -28,15 +28,17 @@ export async function LanguageStepScreen({
 
   return (
     <ChosenPackProvider packId={packId}>
-      <InterfaceText lang={lang}>
-        <LanguageStep
-          withBack={withBack}
-          courses={coursesFor(lang).map((p) => p.id)}
-          brand={<Brand place="languageStep" />}
-          playerLang={user && <PlayerLangButton lang={lang} />}
-          legalLinks={<LegalLinks locale={lang} />}
-        />
-      </InterfaceText>
+      <PlayerLangFocus>
+        <InterfaceText lang={lang}>
+          <LanguageStep
+            withBack={withBack}
+            courses={coursesFor(lang).map((p) => p.id)}
+            brand={<Brand place="languageStep" />}
+            playerLang={user && <PlayerLangButton lang={lang} />}
+            legalLinks={<LegalLinks locale={lang} />}
+          />
+        </InterfaceText>
+      </PlayerLangFocus>
     </ChosenPackProvider>
   );
 }

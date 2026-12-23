@@ -412,7 +412,7 @@
 
 /* A narrow tablet: the logo would reach the corners, so it starts below them. */
 @media (600px <= width < 700px) {
-  .languageStep {
+  .languageStep:has(.languageBack, .playerLang) {
     padding-top: calc(88px * var(--s));
   }
 }
@@ -844,9 +844,14 @@
     display: none;
   }
 
-  /* The logo starts below the corners' row, whether or not they show. */
   .languageStep {
     gap: 22px;
+  }
+
+  /* The logo starts below BACK and I SPEAK, where either can show: always on
+     `/language`, whose fallback has BACK too, and only signed in on `/`,
+     whose fallback is the hub's. */
+  .languageStep:has(.languageBack, .playerLang) {
     padding-top: 72px;
   }
 

@@ -1,4 +1,5 @@
 import { en } from "@fluency-arcade/core/i18n/en";
+import { es } from "@fluency-arcade/core/i18n/es";
 import { ko } from "@fluency-arcade/core/i18n/ko";
 import { coursesFor } from "@fluency-arcade/core/packs/index";
 import { expect, type Page, test as base } from "@playwright/test";
@@ -175,5 +176,61 @@ signedIn(
     await expect(page).toHaveURL("/");
     await expect(dialog).toBeHidden();
     await expect(page.getByRole("radio")).toHaveCount(1);
+  },
+);
+
+signedIn(
+  "a SAVE between two languages other than English keeps focus on I SPEAK, and coming back to the step later doesn't move focus there",
+  async ({ page }) => {
+    await page.goto("/language");
+
+    // I SPEAK in the step's own language (the dialog is in it too).
+    const button = (text: typeof ko | typeof es, language: string) =>
+      page.getByRole("button", {
+        name: text.account.playerLang.buttonAria.replace(
+          "{language}",
+          language,
+        ),
+      });
+    const saveAs = async (
+      opener: ReturnType<typeof button>,
+      text: typeof en | typeof ko,
+      language: string,
+    ) => {
+      await opener.click();
+
+      const dialog = page.getByRole("dialog", {
+        name: text.account.playerLang.title,
+      });
+
+      await dialog.getByRole("radio", { name: language }).click();
+      await dialog
+        .getByRole("button", { name: text.account.playerLang.save })
+        .click();
+      await expect(dialog).toBeHidden();
+    };
+
+    await expectHydrated(playerLangButton(page, "English"));
+    await saveAs(playerLangButton(page, "English"), en, "한국어");
+    await expect(button(ko, "한국어")).toBeFocused();
+    await saveAs(button(ko, "한국어"), ko, "Español");
+    await expect(button(es, "Español")).toBeFocused();
+
+    // Back to the hub, then to the step again from the account menu.
+    await page.getByRole("link", { name: es.nav.backAria }).click();
+
+    const chip = page.getByRole("button", {
+      name: t("account.accountAria", { name: PLAYER_NAME }),
+    });
+
+    await expectHydrated(chip);
+    await chip.click();
+    await page
+      .getByRole("menu")
+      .getByRole("menuitem", { name: en.account.menu.language })
+      .click();
+    await expect(page).toHaveURL("/language");
+    await expect(button(es, "Español")).toBeVisible();
+    await expect(button(es, "Español")).not.toBeFocused();
   },
 );
