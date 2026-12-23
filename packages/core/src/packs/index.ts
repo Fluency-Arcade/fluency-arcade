@@ -2,6 +2,7 @@ import type { SpellNumber } from "../game/minigames/numbers/spelling.ts";
 import deEnFeedback from "./de-en/feedback.json" with { type: "json" };
 import deEnMatching from "./de-en/matching.json" with { type: "json" };
 import deEnMeta from "./de-en/meta.json" with { type: "json" };
+import { spellNumber as spellGerman } from "./de-en/numberWords.ts";
 import { ENGLISH_COURSES } from "./englishCourses.ts";
 import esEnFeedback from "./es-en/feedback.json" with { type: "json" };
 import esEnMatching from "./es-en/matching.json" with { type: "json" };
@@ -154,6 +155,7 @@ const PACKS: Record<string, PackEntry> = {
     loadContent: async () => (await import("./de-en/content.ts")).content,
     loadScenes: async () => (await import("./de-en/story.ts")).story.scenes,
     loadMadeUp: async () => (await import("./de-en/madeUp.ts")).madeUp,
+    spellNumber: spellGerman,
   },
   ...ENGLISH_COURSES,
 };
