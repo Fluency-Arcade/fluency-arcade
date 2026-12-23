@@ -10,10 +10,8 @@ import type {
   ProgressSeries,
   ProgressWindow,
 } from "@fluency-arcade/core/features/progress-page/progressSeries";
-import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
 import { getLocale } from "next-intl/server";
-
-import { getTranslationsIn } from "@/i18n/shellTranslations";
+import { getTranslations } from "next-intl/server";
 
 import { Bars } from "./Bars";
 import { WeekSquares } from "./WeekSquares";
@@ -39,15 +37,12 @@ const LANES = [
 export async function LanesCard({
   window,
   series,
-  locale,
 }: {
   window: ProgressWindow;
   series: ProgressSeries | null;
-  /** The static shell's language, in the page's fallback; none is the course's. */
-  locale?: InterfaceLang;
 }) {
-  const t = await getTranslationsIn(locale);
-  const lang = locale ?? (await getLocale());
+  const t = await getTranslations();
+  const lang = await getLocale();
   const per = t(`progressPage.per.${window}`);
   const names = {
     solid: t("progressPage.names.solid"),

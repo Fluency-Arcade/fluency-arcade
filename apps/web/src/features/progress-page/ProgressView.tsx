@@ -6,11 +6,9 @@ import type {
 } from "@fluency-arcade/core/features/progress-page/progressSeries";
 import { dayText } from "@fluency-arcade/core/features/progress-page/progressText";
 import { focusKindName } from "@fluency-arcade/core/features/wordbook/focusKindName";
-import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
 import { getLocale } from "next-intl/server";
-
-import { getTranslationsIn } from "@/i18n/shellTranslations";
+import { getTranslations } from "next-intl/server";
 
 import { CoverageCard } from "./CoverageCard";
 import { FiguresCard } from "./FiguresCard";
@@ -21,16 +19,9 @@ import { WindowSwitch } from "./WindowSwitch";
 import p from "./progress.module.css";
 
 /** The pack's language and how long the account has played it: a flat block while loading. */
-async function Since({
-  series,
-  locale,
-}: {
-  series: ProgressSeries | null;
-  /** The static shell's language, in the page's fallback; none is the course's. */
-  locale?: InterfaceLang;
-}) {
-  const t = await getTranslationsIn(locale);
-  const lang = locale ?? (await getLocale());
+async function Since({ series }: { series: ProgressSeries | null }) {
+  const t = await getTranslations();
+  const lang = await getLocale();
 
   if (!series) {
     return <span className={`${p.block} ${p.sinceBlock}`} />;
@@ -54,17 +45,8 @@ async function Since({
 }
 
 /** The ? button's dialog: what each figure means, and what the chosen breakdown counts. */
-async function Help({
-  by,
-  pack,
-  locale,
-}: {
-  by: Breakdown;
-  pack: PackShell;
-  /** The static shell's language, in the page's fallback; none is the course's. */
-  locale?: InterfaceLang;
-}) {
-  const t = await getTranslationsIn(locale);
+async function Help({ by, pack }: { by: Breakdown; pack: PackShell }) {
+  const t = await getTranslations();
   const typingRace = t("modes.typing-race");
 
   return (
@@ -120,7 +102,6 @@ export function ProgressView({
   window,
   by,
   progress,
-  locale,
 }: {
   /** The pack's target language, as the interface names it; null in the page's shell, before the pack is read. */
   language: string | null;
@@ -130,8 +111,6 @@ export function ProgressView({
   by: Breakdown;
   /** Null while loading. */
   progress: Progress | null;
-  /** The static shell's language, in the page's fallback; none is the course's. */
-  locale?: InterfaceLang;
 }) {
   const series = progress?.series ?? null;
   const coverage = progress?.coverage ?? null;
@@ -145,20 +124,19 @@ export function ProgressView({
           ) : (
             <span className={p.lang}>{language.toUpperCase()}</span>
           )}
-          <Since series={series} locale={locale} />
+          <Since series={series} />
         </p>
-        <Help by={by} pack={pack} locale={locale} />
-        <WindowSwitch window={window} by={by} locale={locale} />
+        <Help by={by} pack={pack} />
+        <WindowSwitch window={window} by={by} />
       </div>
       <FiguresCard
         window={window}
         series={series}
         total={coverage?.reduce((n, c) => n + c.size, 0) ?? 0}
-        locale={locale}
       />
       <div className={p.row}>
-        <LanesCard window={window} series={series} locale={locale} />
-        <CoverageCard coverage={coverage} locale={locale} />
+        <LanesCard window={window} series={series} />
+        <CoverageCard coverage={coverage} />
       </div>
     </>
   );

@@ -1,4 +1,5 @@
 import { GAME_NAME } from "@fluency-arcade/core/config/game";
+import { DEFAULT_INTERFACE_LANG } from "@fluency-arcade/core/i18n/interfaceLangs";
 import type { MetadataRoute } from "next";
 
 import { siteCopy } from "@/config/site";
@@ -11,7 +12,7 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
   return {
     name: GAME_NAME,
     short_name: GAME_NAME,
-    description: (await siteCopy()).descriptions["/"],
+    description: (await siteCopy(DEFAULT_INTERFACE_LANG)).descriptions["/"],
     start_url: "/",
     display: "standalone",
     background_color: SCREEN,

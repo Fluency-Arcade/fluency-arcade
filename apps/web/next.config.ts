@@ -1,7 +1,43 @@
+import { readdirSync } from "node:fs";
+
 import { GAME_SLUGS } from "@fluency-arcade/core/game/gamePaths";
+import {
+  DEFAULT_INTERFACE_LANG,
+  INTERFACE_LANG_CODES,
+} from "@fluency-arcade/core/i18n/interfaceLangs";
 import { withSentryConfig } from "@sentry/nextjs/config";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+
+import { PACK_COOKIE } from "./src/features/language/packCookie";
+
+/** The interface languages, as a regular expression's alternatives: each has a prerendered shell under `app/[lang]/` (ADR 0037). */
+const LANGS = INTERFACE_LANG_CODES.join("|");
+
+/**
+ * What no shell's rewrite takes: route handlers, Next's and Vercel's own
+ * paths, the share image, the files at the root (each has a dot: the icons,
+ * `robots.txt`, `sitemap.xml`, `manifest.webmanifest`), `public/`'s folders
+ * and an address already under a shell. Every other address is a page.
+ */
+const NOT_PAGES = [
+  "api",
+  "_next",
+  "_vercel",
+  "__nextjs[^/]*",
+  "opengraph-image[^/]*",
+  "[^/]*\\.[^/]*",
+  ...readdirSync("public", { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name),
+  `(?:${LANGS})`,
+].join("|");
+
+/** A page's address, with its path as `:path`. */
+const PAGE = `/:path((?!(?:${NOT_PAGES})(?:/|$)).*)`;
+
+/** Pages outside a course, always in the default language's shell. */
+const OUTSIDE_COURSE = "learn|privacy|terms|credits";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
@@ -9,8 +45,38 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   // The shared game rules, packs and interface text ship as TypeScript source (ADR 0025).
   transpilePackages: ["@fluency-arcade/core"],
+  /**
+   * Each page is served from its course's shell (ADR 0037): the base
+   * language of the `wd-pack` cookie's course (ids are `<target>-<base>`)
+   * where it has interface text, else the default language's, as for pages
+   * outside a course. The address stays as it is.
+   */
+  rewrites() {
+    return {
+      beforeFiles: [
+        {
+          source: `/:path((?!(?:${NOT_PAGES}|${OUTSIDE_COURSE})(?:/|$)).*)`,
+          has: [
+            {
+              type: "cookie" as const,
+              key: PACK_COOKIE,
+              value: `[^-]+-(?<lang>${LANGS})`,
+            },
+          ],
+          destination: "/:lang/:path",
+        },
+        { source: PAGE, destination: `/${DEFAULT_INTERFACE_LANG}/:path` },
+      ],
+    };
+  },
   redirects() {
     return [
+      // A shell's own address isn't one (ADR 0037): it opens the page at its plain address.
+      {
+        source: `/:lang(${LANGS})/:path*`,
+        destination: "/:path*",
+        permanent: true,
+      },
       // Multiplayer was removed (#766): old Multiplayer, Versus and Arena links land on the hub.
       ...[
         "/multiplayer",

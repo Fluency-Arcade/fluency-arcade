@@ -1,7 +1,5 @@
 import { LABELS } from "@fluency-arcade/core/features/wordbook/itemLabel";
-import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
-
-import { getTranslationsIn } from "@/i18n/shellTranslations";
+import { getTranslations } from "next-intl/server";
 
 import { ChevronIcon } from "../../components/icons/ChevronIcon";
 import { Bar } from "../../components/Skeleton";
@@ -63,11 +61,10 @@ function NamePart({ caption, play }: { caption: string; play: string }) {
  * FOCUS TODAY and PROGRESS while they load (rounds 52 and 56, loading):
  * their headings and labels in place, flat blocks where the numbers, bars,
  * PRACTISE, the trouble words, the weakest topic and TRIPS YOU UP go, in the boards' own classes so nothing moves when they
- * arrive. Inside the Wordbook's inert skeleton. `locale` is the static
- * shell's language; none is the course's.
+ * arrive. Inside the Wordbook's inert skeleton.
  */
-export async function BoardsSkeleton({ locale }: { locale?: InterfaceLang }) {
-  const t = await getTranslationsIn(locale);
+export async function BoardsSkeleton() {
+  const t = await getTranslations();
   const play = t("wordbook.play");
 
   return (

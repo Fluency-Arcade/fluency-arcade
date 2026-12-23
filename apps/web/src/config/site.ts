@@ -1,10 +1,7 @@
 import { GAME_NAME } from "@fluency-arcade/core/config/game";
-import {
-  DEFAULT_INTERFACE_LANG,
-  type InterfaceLang,
-} from "@fluency-arcade/core/i18n/interfaceLangs";
+import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
 import { coursesFor } from "@fluency-arcade/core/packs/index";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 
 import { operatorFrom } from "@/features/legal/operator";
 import { seoCopy } from "@/lib/seo";
@@ -27,17 +24,20 @@ export function siteUrl(): URL {
 export const isProductionSite = () => process.env.VERCEL_ENV === "production";
 
 /**
- * The SEO texts for this build in `lang`, English unless a page in another
- * language asks (a language page, in its course's base language): the
- * game's name and the target language of every course learned from `lang`.
- * Asked for by name, so no cookie is read.
+ * The SEO texts in `lang`, the page's shell language unless one is named (a
+ * language page's, its course's base language; a file outside the pages'
+ * root layout names one): the game's name and the target language of every
+ * course learned from `lang`.
  */
-export const siteCopy = async (lang: InterfaceLang = DEFAULT_INTERFACE_LANG) =>
-  seoCopy(
+export async function siteCopy(lang?: InterfaceLang) {
+  const locale = lang ?? (await getLocale());
+
+  return seoCopy(
     GAME_NAME,
-    coursesFor(lang).map((p) => p.target.name),
-    { t: await getTranslations({ locale: lang }), locale: lang },
+    coursesFor(locale).map((p) => p.target.name),
+    { t: await getTranslations({ locale }), locale },
   );
+}
 
 /** Who runs the site and how to reach them, as the Privacy Policy and Terms of Service name them. */
 export const OPERATOR = operatorFrom(process.env);
