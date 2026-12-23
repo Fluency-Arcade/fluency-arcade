@@ -9,24 +9,22 @@ import { HubCard } from "@/features/hub/HubCard";
 import { BookArt } from "@/features/wordbook/BookArt";
 import { colors } from "@/theme/theme";
 
-/** STUDY's stack of flashcards, the web's `CardStackIcon`: the cards' edges, and the front card's face. */
+/** STUDY's stack of flashcards, the web's `CardStackIcon`, on the book's 7 × 6 grid and at its px, which leaves no seam between rows: the cards' edges, and the front card's face. */
 const STACK_ROWS = [
-  "00111111",
-  "00100001",
-  "11111101",
-  "10000101",
-  "10000111",
-  "10000100",
-  "11111100",
+  "0011111",
+  "0010001",
+  "1111101",
+  "1000101",
+  "1000111",
+  "1111100",
 ] as const;
 const FACE_ROWS = [
-  "00000000",
-  "00000000",
-  "00000000",
-  "01111000",
-  "01111000",
-  "01111000",
-  "00000000",
+  "0000000",
+  "0000000",
+  "0000000",
+  "0111000",
+  "0111000",
+  "0000000",
 ] as const;
 
 /**
@@ -48,9 +46,9 @@ export function StudyHub() {
         <HubCard
           icon={
             <View>
-              <PixelArt rows={STACK_ROWS} px={5} color={colors.player} />
+              <PixelArt rows={STACK_ROWS} px={6} color={colors.player} />
               <View style={styles.face}>
-                <PixelArt rows={FACE_ROWS} px={5} color={colors.accent} />
+                <PixelArt rows={FACE_ROWS} px={6} color={colors.accent} />
               </View>
             </View>
           }

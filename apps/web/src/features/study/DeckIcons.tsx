@@ -48,20 +48,20 @@ export function AnkiDeckIcon() {
   );
 }
 
-/** The study hub's STUDY card: a stack of flashcards, the front card's face in the accent colour. */
+/** The study hub's STUDY card: a stack of flashcards, the front card's face in the accent colour, on the Wordbook book's 7 × 6 grid. */
 export function CardStackIcon({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 8 7"
+      viewBox="0 0 7 6"
       className={className}
       shapeRendering="crispEdges"
       aria-hidden="true"
     >
       <path
         fill="currentColor"
-        d="M2 0h6v1h-6zM2 1h1v1h-1zM7 1h1v3h-1zM6 4h2v1h-2zM0 2h6v1h-6zM0 3h1v3h-1zM5 3h1v3h-1zM0 6h6v1h-6z"
+        d="M2 0h5v1h-5zM2 1h1v1h-1zM6 1h1v3h-1zM5 4h2v1h-2zM0 2h5v1h-5zM0 3h1v2h-1zM4 3h1v2h-1zM0 5h5v1h-5z"
       />
-      <path fill="var(--accent)" d="M1 3h4v3h-4z" />
+      <path fill="var(--accent)" d="M1 3h3v2h-3z" />
     </svg>
   );
 }
