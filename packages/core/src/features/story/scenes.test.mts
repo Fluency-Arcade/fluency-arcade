@@ -33,6 +33,7 @@ const POLITE: Item = {
   target: "-요",
   base: "polite ending",
   tier: 1,
+  group: "verb-forms",
 };
 
 const ITEMS: Item[] = [
