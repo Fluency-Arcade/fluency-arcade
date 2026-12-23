@@ -41,8 +41,8 @@ function TroubleBoxSkeleton() {
   );
 }
 
-/** WEAKEST TOPIC's or TRIPS YOU UP's caption, flat blocks for its name and figure line, and PLAY. */
-function NamePart({ caption, play }: { caption: string; play: string }) {
+/** WEAKEST TOPIC's or TRIPS YOU UP's caption, flat blocks for its name and figure line, and its button (STUDY or PLAY). */
+function NamePart({ caption, action }: { caption: string; action: string }) {
   return (
     <div className={b.part}>
       <span className={`${b.caption} ${b.partTitle}`}>{caption}</span>
@@ -51,7 +51,7 @@ function NamePart({ caption, play }: { caption: string; play: string }) {
           <span className={`${b.block} ${b.nameBlock}`} />
           <span className={`${b.block} ${b.solidBlock}`} />
         </span>
-        <span className={`${w.gold} ${b.action}`}>{play}</span>
+        <span className={`${w.gold} ${b.action}`}>{action}</span>
       </span>
     </div>
   );
@@ -85,8 +85,11 @@ export async function BoardsSkeleton() {
           </span>
           <TroubleBoxSkeleton />
         </div>
-        <NamePart caption={t("wordbook.focus.weakTopicTitle")} play={play} />
-        <NamePart caption={t("wordbook.focus.tripsTitle")} play={play} />
+        <NamePart
+          caption={t("wordbook.focus.weakTopicTitle")}
+          action={t("study.study")}
+        />
+        <NamePart caption={t("wordbook.focus.tripsTitle")} action={play} />
       </section>
       <section className={`${b.board} ${b.progress}`}>
         <div className={b.boardHead}>

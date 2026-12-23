@@ -22,8 +22,8 @@ import { group, openWordbook, wordRow } from "./fixtures/wordbook";
 
 /**
  * FOCUS TODAY and PROGRESS over the Wordbook's list (#599, #661): a new
- * account's first week, the trouble words, the weakest topic and its PLAY
- * into Wordbies (#1033), TRIPS YOU UP and its PLAY with the settings it
+ * account's first week, the trouble words, the weakest topic and its STUDY
+ * into study mode on that topic (#1245), TRIPS YOU UP and its PLAY with the settings it
  * saves (#592), DUE TODAY
  * following the search,
  * PROGRESS's counts jumping to their groups over its weekly charts, and
