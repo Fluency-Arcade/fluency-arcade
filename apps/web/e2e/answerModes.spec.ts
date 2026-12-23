@@ -184,9 +184,19 @@ test("Dance-off: BUILD the sentence heard from its tiles, with UNDO", async ({
   await expect(band(page, en.danceOff.miss)).toBeVisible();
 });
 
-test("Ticket office: PICK what they ask for from four", async ({ page }) => {
+test("Ticket office: the ready ticket follows the difficulty, and EASY picks what they ask for from four (#1248)", async ({
+  page,
+}) => {
   await openGame(page, en.modes.numbers);
-  await setChip(page, en.readyChips.answerByLabel, en.readyChips.answerBy.pick);
+  // The blank ticket's answer row: four answers at EASY, the boxes at NORMAL and HARD.
+  const readyPicks = page
+    .getByRole("group", { name: en.numbers.answerLabel.time })
+    .getByRole("button");
+
+  await setChip(page, en.difficulty.label, en.difficulty.names.normal);
+  await expect(readyPicks).toHaveCount(0);
+  await setChip(page, en.difficulty.label, en.difficulty.names.easy);
+  await expect(readyPicks).toHaveCount(4);
   await page.getByRole("button", { name: en.start }).click();
 
   const row = page.getByRole("main").getByRole("group").last();
@@ -209,6 +219,41 @@ test("Ticket office: PICK what they ask for from four", async ({ page }) => {
 
   await pick(page, row, (text) => text.replace(/\D/g, "") === next, false);
   await expect(page.getByText(en.numbers.void)).toBeVisible();
+});
+
+test("Ticket office: NORMAL shows what they ask for, HARD only says it until the round is over (#1248)", async ({
+  page,
+}) => {
+  // Every random pick 0.1: the first round is a time, said as written.
+  await page.addInitScript(() => {
+    Math.random = () => 0.1;
+  });
+  const boxes = page.getByRole("main").getByRole("textbox");
+  /** The first round's prompt in the bubble, once the voice has said it. */
+  const firstPrompt = async (difficulty: string) => {
+    await setChip(page, en.difficulty.label, difficulty);
+    await page.getByRole("button", { name: en.start }).click();
+    await expect(boxes).toBeEditable();
+    await expect.poll(() => lastSaid(page)).not.toBe("");
+
+    return page.getByText(await lastSaid(page), { exact: true });
+  };
+
+  await openGame(page, en.modes.numbers);
+  await expect(await firstPrompt(en.difficulty.names.normal)).toBeVisible();
+
+  await page.reload();
+  const heard = await firstPrompt(en.difficulty.names.hard);
+
+  await expect(
+    page.getByRole("button", { name: en.numbers.replayAria.time }),
+  ).toBeVisible();
+  await expect(heard).toHaveCount(0);
+  // A miss: the words show once the round is over.
+  await boxes.fill("9999");
+  await boxes.press("Enter");
+  await expect(page.getByText(en.numbers.void)).toBeVisible();
+  await expect(heard).toBeVisible();
 });
 
 test("Wordbies: PICK shows no letters, and a wrong pick costs a heart and moves to the next Wordbie", async ({
