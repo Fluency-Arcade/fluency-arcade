@@ -1,0 +1,26 @@
+{
+  "normalization": "NFC",
+  "caseInsensitive": true,
+  "ignoreDiacritics": true,
+  "ignoreLeadingWords": {
+    "en": [
+      "a",
+      "an",
+      "the"
+    ],
+    "de": [
+      "der",
+      "die",
+      "das",
+      "ein",
+      "eine"
+    ]
+  },
+  "ignoreWordClassMarkers": {
+    "en": [
+      "to be",
+      "to",
+      "be"
+    ]
+  }
+}
