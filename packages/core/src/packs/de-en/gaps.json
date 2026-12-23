@@ -5421,7 +5421,7 @@
   {
     "id": "gap.he-can-run-very-fast",
     "kind": "gap",
-    "tests": "laufen.to-run",
+    "tests": "laufen.to-walk",
     "sentence": "Er kann sehr schnell ___.",
     "translation": "He can run very fast.",
     "answer": "laufen",

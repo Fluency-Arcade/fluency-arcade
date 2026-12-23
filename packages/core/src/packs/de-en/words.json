@@ -130,7 +130,7 @@
     "kind": "word",
     "target": "nein",
     "base": [
-      "no"
+      "no (as an answer)"
     ],
     "tier": 1
   },
@@ -184,7 +184,7 @@
     "kind": "word",
     "target": "weil",
     "base": [
-      "because"
+      "because (verb to the end)"
     ],
     "tier": 1
   },
@@ -446,7 +446,7 @@
     "kind": "word",
     "target": "warum",
     "base": [
-      "why"
+      "why (for what reason)"
     ],
     "tier": 1
   },
@@ -1013,7 +1013,7 @@
     "kind": "word",
     "target": "kalt",
     "base": [
-      "cold"
+      "cold (not hot)"
     ],
     "tier": 1
   },
@@ -1175,7 +1175,7 @@
     "kind": "word",
     "target": "erste",
     "base": [
-      "first"
+      "first (in order)"
     ],
     "tier": 1
   },
@@ -1613,12 +1613,12 @@
     ]
   },
   {
-    "id": "laufen.to-run",
+    "id": "laufen.to-walk",
     "kind": "word",
     "target": "laufen",
     "base": [
-      "to run",
-      "to walk (go on foot, run)"
+      "to walk",
+      "to run"
     ],
     "tier": 1
   },
@@ -1789,7 +1789,7 @@
     "kind": "word",
     "target": "liegen",
     "base": [
-      "to lie",
+      "to lie (be lying down)",
       "to be lying"
     ],
     "tier": 1
@@ -1870,7 +1870,7 @@
     "kind": "word",
     "target": "die Leute",
     "base": [
-      "people"
+      "people (persons)"
     ],
     "tier": 1,
     "topics": [
@@ -2056,7 +2056,7 @@
     "kind": "word",
     "target": "das Zimmer",
     "base": [
-      "room"
+      "room (in a house)"
     ],
     "tier": 1,
     "topics": [
@@ -3444,7 +3444,7 @@
     "kind": "word",
     "target": "die Tasche",
     "base": [
-      "bag",
+      "bag (carried)",
       "pocket"
     ],
     "tier": 1,
@@ -3595,8 +3595,8 @@
     "kind": "word",
     "target": "an",
     "base": [
-      "at",
-      "on (against)"
+      "at (next to)",
+      "on (a wall)"
     ],
     "tier": 1
   },
@@ -3625,7 +3625,7 @@
     "kind": "word",
     "target": "nach",
     "base": [
-      "after",
+      "after (a time)",
       "to (a city, a country)"
     ],
     "tier": 1
@@ -3740,7 +3740,7 @@
     "kind": "word",
     "target": "denn",
     "base": [
-      "because (in a main clause)",
+      "because (verb stays second)",
       "for"
     ],
     "tier": 1
@@ -4040,7 +4040,7 @@
     "kind": "word",
     "target": "das Licht",
     "base": [
-      "light"
+      "light (brightness)"
     ],
     "tier": 1,
     "topics": [
@@ -4437,18 +4437,8 @@
     "kind": "word",
     "target": "jeder",
     "base": [
-      "every",
+      "every (masculine)",
       "each"
-    ],
-    "tier": 2
-  },
-  {
-    "id": "jede.every",
-    "kind": "word",
-    "target": "jede",
-    "base": [
-      "every (feminine)",
-      "each (feminine)"
     ],
     "tier": 2
   },
@@ -4783,7 +4773,7 @@
     "kind": "word",
     "target": "innen",
     "base": [
-      "inside"
+      "inside (the inner side)"
     ],
     "tier": 2
   },
@@ -4792,7 +4782,7 @@
     "kind": "word",
     "target": "außen",
     "base": [
-      "outside"
+      "outside (the outer side)"
     ],
     "tier": 2
   },
@@ -4830,7 +4820,7 @@
     "kind": "word",
     "target": "rechts",
     "base": [
-      "right"
+      "right (direction)"
     ],
     "tier": 2
   },
@@ -4895,7 +4885,7 @@
     "kind": "word",
     "target": "frei",
     "base": [
-      "free"
+      "free (at liberty)"
     ],
     "tier": 2
   },
@@ -4968,7 +4958,7 @@
     "kind": "word",
     "target": "leise",
     "base": [
-      "quiet",
+      "quiet (not loud)",
       "soft"
     ],
     "tier": 2
@@ -5033,6 +5023,28 @@
       "rich"
     ],
     "tier": 2
+  },
+  {
+    "id": "sicher.sure",
+    "kind": "word",
+    "target": "sicher",
+    "base": [
+      "sure",
+      "safe"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "der-rock.skirt",
+    "kind": "word",
+    "target": "der Rock",
+    "base": [
+      "skirt"
+    ],
+    "tier": 2,
+    "topics": [
+      "shopping"
+    ]
   },
   {
     "id": "arm.poor",
@@ -8577,24 +8589,6 @@
     ]
   },
   {
-    "id": "aufmachen.to-open",
-    "kind": "word",
-    "target": "aufmachen",
-    "base": [
-      "to open (up)"
-    ],
-    "tier": 2
-  },
-  {
-    "id": "zumachen.to-close",
-    "kind": "word",
-    "target": "zumachen",
-    "base": [
-      "to close (shut)"
-    ],
-    "tier": 2
-  },
-  {
     "id": "anziehen.to-put-on",
     "kind": "word",
     "target": "anziehen",
@@ -8730,15 +8724,6 @@
     "target": "ausmachen",
     "base": [
       "to switch off"
-    ],
-    "tier": 2
-  },
-  {
-    "id": "beginnen.to-begin",
-    "kind": "word",
-    "target": "beginnen",
-    "base": [
-      "to begin (formal)"
     ],
     "tier": 2
   },
@@ -9106,12 +9091,12 @@
     "tier": 3
   },
   {
-    "id": "retten.to-save",
+    "id": "retten.to-rescue",
     "kind": "word",
     "target": "retten",
     "base": [
-      "to save",
-      "to rescue"
+      "to rescue",
+      "to save"
     ],
     "tier": 3
   },
@@ -9199,12 +9184,12 @@
     "tier": 3
   },
   {
-    "id": "steigen.to-climb",
+    "id": "steigen.to-rise",
     "kind": "word",
     "target": "steigen",
     "base": [
-      "to climb",
-      "to rise"
+      "to rise",
+      "to climb"
     ],
     "tier": 3
   },
