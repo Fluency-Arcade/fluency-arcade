@@ -33,7 +33,8 @@
 
 @media (width <= 700px) {
   .title {
-    font-size: 48px;
+    /* The longest word of a title (L'AVALANCHE) fits a 320px phone. */
+    font-size: min(48px, 12.5vw);
     text-shadow: 6px 6px 0 #000;
   }
 
