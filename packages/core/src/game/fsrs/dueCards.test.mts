@@ -7,7 +7,14 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import type { PromptKind, Reason } from "../types.ts";
-import { dueCards, dueIdsOf, isDueCards } from "./dueCards.ts";
+import { cardOf } from "./cardOf.ts";
+import {
+  type AnswerRow,
+  cardAnswerOf,
+  dueCards,
+  dueIdsOf,
+  isDueCards,
+} from "./dueCards.ts";
 
 const now = new Date("2026-12-07T12:00:00Z");
 const row = (
@@ -15,7 +22,7 @@ const row = (
   promptKind: PromptKind,
   outcome: Reason,
   iso: string,
-) => ({ itemId, promptKind, outcome, at: new Date(iso) });
+) => ({ itemId, promptKind, outcome, at: new Date(iso), answerBy: null });
 const keys = (cards: { itemId: string; promptKind: PromptKind }[]) =>
   cards.map((c) => `${c.itemId}:${c.promptKind}`);
 
@@ -89,7 +96,15 @@ describe("dueCards with flashcard rows", () => {
   it("replays a flashcard row as its rating: HARD remembers less than a game's right answer", () => {
     const at = new Date("2026-11-07T12:00:00Z");
     const [game] = dueCards(
-      [{ itemId: "w1", promptKind: "toBase", outcome: "correct", at }],
+      [
+        {
+          itemId: "w1",
+          promptKind: "toBase",
+          outcome: "correct",
+          at,
+          answerBy: null,
+        },
+      ],
       now,
     );
     const [hard] = dueCards(
@@ -100,6 +115,7 @@ describe("dueCards with flashcard rows", () => {
           outcome: "correct",
           at,
           rating: "hard",
+          answerBy: null,
         },
       ],
       now,
@@ -146,5 +162,50 @@ describe("isDueCards", () => {
       isDueCards([{ itemId: 1, promptKind: "toTarget", recall: 0.8 }]),
       false,
     );
+  });
+});
+
+describe("cardAnswerOf", () => {
+  const at = new Date("2026-12-01T09:00:00Z");
+  const rated = (row: Partial<AnswerRow>) =>
+    cardAnswerOf({ at, outcome: "correct", answerBy: null, ...row }).rating ??
+    null;
+
+  it("counts a right answer picked from four as Hard (#1246)", () => {
+    assert.equal(rated({ answerBy: "pick" }), "hard");
+  });
+
+  it("leaves a typed, built or older game's right answer as Good", () => {
+    assert.equal(rated({ answerBy: "type" }), null);
+    assert.equal(rated({ answerBy: "build" }), null);
+    assert.equal(rated({ answerBy: null }), null);
+  });
+
+  it("leaves a picked miss as Again", () => {
+    const answer = cardAnswerOf({ at, outcome: "wrong", answerBy: "pick" });
+
+    assert.equal(answer.right, false);
+    assert.equal(answer.rating ?? null, null);
+  });
+
+  it("keeps a flashcard's own rating", () => {
+    assert.equal(rated({ rating: "easy", answerBy: "pick" }), "easy");
+  });
+
+  it("brings a picked word back sooner than a typed one", () => {
+    const dueAfter = (answerBy: AnswerRow["answerBy"]) =>
+      cardOf(
+        [
+          cardAnswerOf({ at, outcome: "correct", answerBy }),
+          cardAnswerOf({
+            at: new Date("2026-12-05T09:00:00Z"),
+            outcome: "correct",
+            answerBy,
+          }),
+        ],
+        at,
+      ).due.getTime();
+
+    assert.ok(dueAfter("pick") < dueAfter("type"));
   });
 });

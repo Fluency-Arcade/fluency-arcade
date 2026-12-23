@@ -18,7 +18,7 @@ import { expectHydrated } from "./fixtures/hydration";
 import { test } from "./fixtures/signedIn";
 import { openStudy, option } from "./fixtures/study";
 import { t } from "./fixtures/text";
-import { group, openWordbook } from "./fixtures/wordbook";
+import { group, openWordbook, wordRow } from "./fixtures/wordbook";
 
 /**
  * FOCUS TODAY and PROGRESS over the Wordbook's list (#599, #661): a new
@@ -355,13 +355,13 @@ test("DUE TODAY counts the DUE items and PROGRESS the ones due tomorrow, both fo
   page,
   signedIn,
 }) => {
-  // el amor ("love") comes due in about 23 hours: right 7 and 6 days ago.
-  // la familia comes due later, el hermano ("brother") and la cabeza are DUE.
+  // el amor ("love") comes due in about 23 hours: right once 2 days ago
+  // (its recall falls under 90% 3 days after, ADR 0039). la familia comes
+  // due later, el hermano ("brother") and la cabeza are DUE.
   const [tomorrow, later, ...missed] = [30, 31, 34, 35].map((i) => WORDS[i]);
 
   await seedHistory(signedIn.id, [
-    { daysAgo: 7, rounds: [right(tomorrow)] },
-    { daysAgo: 6, rounds: [right(tomorrow)] },
+    { daysAgo: 2, rounds: [right(tomorrow)] },
     { daysAgo: 2, rounds: [right(later)] },
     { daysAgo: 1, rounds: [right(later), ...missed.map((w) => wrong(w))] },
   ]);
@@ -409,4 +409,44 @@ test("DUE TODAY counts the DUE items and PROGRESS the ones due tomorrow, both fo
   await expect(
     focus(page).getByText(en.wordbook.focus.noTrouble),
   ).toBeVisible();
+});
+
+test("a word picked from four comes back sooner than a typed one (#1246)", async ({
+  page,
+  signedIn,
+}) => {
+  // Both right once yesterday: picked in Multiple choice, la puerta ("door")
+  // comes due in about 23 hours (FSRS's Hard); typed in Word Strike, la
+  // semana ("week") in about 47 (Good, ADR 0039).
+  const [picked, typed] = [41, 42].map((i) => WORDS[i]);
+
+  await seedHistory(signedIn.id, [
+    {
+      daysAgo: 1,
+      minigameId: "multiple-choice",
+      answerBy: "pick",
+      rounds: [right(picked)],
+    },
+    {
+      daysAgo: 1,
+      answerBy: "type",
+      rounds: [right(typed)],
+    },
+  ]);
+  await openWordbook(page);
+
+  const dueTomorrow = (n: number) =>
+    progress(page).getByText(t("wordbook.progress.tomorrow", { n }));
+
+  await expect(dueTomorrow(1)).toBeVisible();
+
+  const search = page.getByRole("searchbox", { name: en.wordbook.search });
+
+  await expectHydrated(search);
+  await search.fill(picked.base[0]);
+  await expect(dueTomorrow(1)).toBeVisible();
+
+  await search.fill(typed.base[0]);
+  await expect(wordRow(page, typed.target)).toBeVisible();
+  await expect(progress(page)).not.toContainText(/TOMORROW/);
 });

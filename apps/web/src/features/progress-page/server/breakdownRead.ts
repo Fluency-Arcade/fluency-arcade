@@ -21,7 +21,8 @@ import "server-only";
 
 /**
  * An account's round log in one pack outside Typing race, each round with
- * the minigame its duel was played in.
+ * the minigame its duel was played in, how it was answered and a
+ * flashcard's rating, as its cards replay them (#1246).
  */
 function readGameRows(
   userId: string,
@@ -36,6 +37,8 @@ function readGameRows(
       outcome: roundResult.outcome,
       answerMs: roundResult.answerMs,
       at: roundResult.at,
+      rating: roundResult.rating,
+      answerBy: duel.answerBy,
       game: duel.minigameId,
     })
     .from(roundResult)

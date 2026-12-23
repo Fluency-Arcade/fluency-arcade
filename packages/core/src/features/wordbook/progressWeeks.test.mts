@@ -20,6 +20,7 @@ const row = (
   outcome: Reason = "correct",
   promptKind: PromptKind = "toTarget",
 ): AnswerRow => ({
+  answerBy: null,
   itemId,
   promptKind,
   outcome,
