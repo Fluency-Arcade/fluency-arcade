@@ -110,9 +110,10 @@ export function studyReducer(
 }
 
 /**
- * When a card would come back after each rating, as of `now`: FSRS's own
- * preview from its answers so far, this session's ratings of it included
- * (AGAIN as a miss), for the rating buttons under a flipped card.
+ * When a card would come back after each rating, as of `now`, from its
+ * answers so far, this session's ratings of it included (AGAIN as a miss),
+ * for the rating buttons under a flipped card: `comeBackTimes`, so HARD,
+ * GOOD and EASY show when it comes due, as the Wordbook does (ADR 0039).
  */
 export function sessionComeBackTimes(
   card: StudyCard,
