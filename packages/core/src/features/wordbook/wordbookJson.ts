@@ -7,7 +7,7 @@ import {
   isRecord,
   listFromJson,
 } from "../../lib/jsonGuards.ts";
-import { isBoards } from "./boardsJson.ts";
+import { boardsFromJson } from "./boardsJson.ts";
 import { byLabel, type ItemLabel, type Label, LABELS } from "./itemLabel.ts";
 import type { SpeedGame, SpeedSlot, WordLanes } from "./speedLanes.ts";
 import type {
@@ -176,16 +176,18 @@ function groupsFromJson(v: unknown): WordbookGroups | null {
 
 /** The mobile app's Wordbook route's answer, the groups' days back as dates; null when it doesn't read. */
 export function appWordbookFromJson(v: unknown): AppWordbook | null {
-  if (!isRecord(v) || !isBoards(v.boards)) {
+  if (!isRecord(v)) {
     return null;
   }
 
+  const boards = boardsFromJson(v.boards);
   const book = groupsFromJson(v.book);
 
   return (
+    boards &&
     book && {
       book,
-      boards: v.boards,
+      boards,
       missed: isCount(v.missed) ? v.missed : null,
     }
   );

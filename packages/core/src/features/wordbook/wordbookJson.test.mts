@@ -116,6 +116,23 @@ describe("appWordbookFromJson", () => {
     });
   });
 
+  it("reads no weak way as none, sent null or missing (a server from before #1211)", () => {
+    const base = answer();
+    const before: Record<string, unknown> = { ...base.boards.today };
+
+    delete before.weakWay;
+
+    for (const today of [{ ...before, weakWay: null }, before]) {
+      const read = appWordbookFromJson({
+        ...base,
+        boards: { ...base.boards, today },
+      });
+
+      assert.ok(read?.boards.today);
+      assert.equal(read.boards.today.weakWay, null);
+    }
+  });
+
   it("keeps a DUE item never missed, and boards for a new account", () => {
     const base = answer();
     const read = appWordbookFromJson({
