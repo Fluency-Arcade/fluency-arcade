@@ -15,8 +15,9 @@ import { BlankTicket, Ticket } from "./Ticket";
  * short phone, #1173): REPLAY and SLOWER fold to icons beside the ticket,
  * as Dance-off's beside its box (round 74), and the strip is only as tall
  * as the ticket and the line under it, so the scene keeps its room.
- * At EASY (#1248) the ticket is taller, its four answers two by two, from
- * the ready screen on, with room kept under it for IT WAS.
+ * At EASY (#1248) the round's ticket is taller, its four answers two by
+ * two, with room kept under it for IT WAS; the ready screen's blank one
+ * keeps the boxes' one row, so stepping the difficulty moves nothing.
  */
 export function TicketStrip({
   state,
@@ -52,7 +53,7 @@ export function TicketStrip({
     <View
       style={[
         styles.strip,
-        pick && styles.picking,
+        pick && !waiting && styles.picking,
         folded && [styles.folded, { paddingBottom: under }],
       ]}
     >

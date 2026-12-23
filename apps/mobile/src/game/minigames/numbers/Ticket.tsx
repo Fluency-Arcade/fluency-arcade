@@ -32,7 +32,8 @@ const BLANK_PICKS = ["1", "2", "3", "4"];
 /**
  * The ready screen's ticket in the printer: blank and greyed out, ANSWER
  * WHAT THEY ASK FOR, with the boxes or, given EASY's `sample` round (#1248),
- * four blank answers, so the ticket keeps its height as the round starts.
+ * four blank answers side by side, one row as tall as the boxes, so
+ * stepping the difficulty moves nothing on the ready screen.
  */
 export function BlankTicket({ sample }: { sample: Round | null }) {
   const t = useTranslations();
@@ -45,13 +46,16 @@ export function BlankTicket({ sample }: { sample: Round | null }) {
       blank
     >
       {sample ? (
-        <ChoiceControls
-          round={{ ...sample, options: BLANK_PICKS }}
-          phase="idle"
-          outcome={null}
-          onSubmit={() => undefined}
-          compact
-        />
+        <View style={styles.picks}>
+          <ChoiceControls
+            round={{ ...sample, options: BLANK_PICKS }}
+            phase="idle"
+            outcome={null}
+            onSubmit={() => undefined}
+            compact
+            oneRow
+          />
+        </View>
       ) : (
         <Cells kind="time" shown="" next={null} />
       )}

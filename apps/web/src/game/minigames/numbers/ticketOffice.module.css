@@ -719,6 +719,19 @@ button.say:hover:not([aria-disabled="true"]) {
   font-family: var(--font-ui);
 }
 
+/* The blank ready ticket's four (#1248): one row at every width, as tall as
+   the boxes, so stepping the difficulty never moves the scene. */
+.picks.readyPicks {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.picks.readyPicks button {
+  box-sizing: border-box;
+  height: calc(70px * var(--t));
+  min-height: 0;
+  padding-block: 0;
+}
+
 .ticketAsk {
   font-size: calc(17px * var(--t));
   font-weight: 700;

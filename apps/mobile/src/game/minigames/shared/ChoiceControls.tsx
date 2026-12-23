@@ -19,7 +19,9 @@ const MARK_COLOR: Record<ChoiceMark, string> = {
  * The picking layout the choice minigames share: the round's options side by
  * side (two by two when there are four), or one per row in a `column` (the
  * daily quiz's), picked by a tap. `compact` is a ticket's (Ticket office's
- * PICK, #1038): shorter, in the pixel font, as the web's ticket picks.
+ * EASY, #1248): shorter, in the pixel font, as the web's ticket picks;
+ * `oneRow` puts four side by side at the ticket's boxes' size (its blank
+ * ready ticket, so stepping the difficulty moves nothing).
  */
 export function ChoiceControls({
   round,
@@ -28,7 +30,8 @@ export function ChoiceControls({
   onSubmit,
   column = false,
   compact = false,
-}: ControlsProps & { column?: boolean; compact?: boolean }) {
+  oneRow = false,
+}: ControlsProps & { column?: boolean; compact?: boolean; oneRow?: boolean }) {
   const live = phase === "playing";
   // Before the first round the choices stay blank so they don't give the sample away.
   const waiting = phase === "idle" || phase === "countdown";
@@ -36,7 +39,7 @@ export function ChoiceControls({
   const options = round.options ?? [];
 
   return (
-    <View style={styles.row}>
+    <View style={[styles.row, oneRow && styles.noWrap]}>
       {options.map((option) => {
         const mark = choiceMark(option, round, outcome);
         const reading = waiting ? undefined : round.readings?.[option];
@@ -53,6 +56,7 @@ export function ChoiceControls({
               options.length === 4 && styles.oneOfFour,
               column && styles.oneRow,
               compact && styles.compact,
+              oneRow && styles.fourInRow,
               mark && { backgroundColor: MARK_COLOR[mark] },
               pressed && styles.pressed,
             ]}
@@ -89,6 +93,15 @@ const styles = StyleSheet.create({
   oneOfFour: { flexBasis: "40%" },
   oneRow: { flexBasis: "100%", minHeight: 48 },
   compact: { minHeight: 48 },
+  noWrap: { flexWrap: "nowrap" },
+  // The ticket's boxes' size (`AnswerBoxes`, 46 by 56): blank, they have no text to set their width.
+  fourInRow: {
+    flexGrow: 0,
+    flexBasis: "auto",
+    width: 50,
+    height: 56,
+    minHeight: 0,
+  },
   compactText: { fontFamily: fonts.pixelBold, fontSize: 22 },
   pressed: { transform: [{ translateX: 2 }, { translateY: 2 }] },
   text: { fontSize: 24, color: colors.ink, textAlign: "center" },

@@ -54,7 +54,8 @@ function TicketFrame({
 /**
  * The ready screen's ticket in the printer: blank, ANSWER WHAT THEY ASK FOR,
  * with the boxes or, at EASY, the sample `round`'s four answers, blank
- * until the round starts (#1248), so the answer row follows the difficulty.
+ * until the round starts (#1248), so the answer row follows the difficulty
+ * and keeps its height.
  */
 export function BlankTicket({ round }: { round: Round }) {
   const t = useTranslations();
@@ -67,7 +68,13 @@ export function BlankTicket({ round }: { round: Round }) {
       blank
     >
       {round.options ? (
-        <Picks round={round} phase="idle" outcome={null} onSubmit={noAnswer} />
+        <Picks
+          round={round}
+          phase="idle"
+          outcome={null}
+          onSubmit={noAnswer}
+          ready
+        />
       ) : (
         <Cells kind="time" shown="" next={null} />
       )}
@@ -78,17 +85,23 @@ export function BlankTicket({ round }: { round: Round }) {
 /** The blank ticket takes no answer. */
 const noAnswer = () => undefined;
 
-/** EASY's four answers of the round's kind, by tap or keys 1 to 4 (#839). */
+/**
+ * EASY's four answers of the round's kind, by tap or keys 1 to 4 (#839);
+ * `ready`, the blank ready ticket's, four in one row as tall as the boxes at
+ * every width, so stepping the difficulty moves nothing.
+ */
 function Picks({
   round,
   phase,
   outcome,
   onSubmit,
+  ready = false,
 }: {
   round: Round;
   phase: Phase;
   outcome: Outcome | null;
   onSubmit: (answer: string) => void;
+  ready?: boolean;
 }) {
   const t = useTranslations();
 
@@ -103,7 +116,7 @@ function Picks({
         phase={phase}
         outcome={outcome}
         onSubmit={onSubmit}
-        className={`${g.choiceRow} ${g.choiceRowFour} ${styles.picks}`}
+        className={`${g.choiceRow} ${g.choiceRowFour} ${styles.picks} ${ready ? styles.readyPicks : ""}`}
       />
     </div>
   );
