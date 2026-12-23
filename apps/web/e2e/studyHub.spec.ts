@@ -86,9 +86,11 @@ test("on a tablet or desktop the study hub's cards are the hub's size, where the
   );
 
   const boxes = async (name: string) => {
-    const cards = page.getByRole("navigation", { name }).locator("> *");
+    // Links, and a guest's locked DAILY, announced as one.
+    const cards = page.getByRole("navigation", { name }).getByRole("link");
 
-    await expect(cards.first()).toBeVisible();
+    // Measured once the screen has streamed in over its fallback.
+    await expectHydrated(cards.last());
 
     // To the pixel, as the two pages lay their cards out alike.
     return Promise.all(

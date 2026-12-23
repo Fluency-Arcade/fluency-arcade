@@ -93,6 +93,7 @@ test("the Wordbook stays cached until a game records words", async ({
   const loads = wordbookLoads(page);
 
   // Wordbook, the ARCADE page, back to the Wordbook.
+  await backToHub(page, "/study");
   await backToHub(page);
   const arcade = page.getByRole("link", { name: new RegExp(en.nav.arcade) });
 
