@@ -368,6 +368,15 @@ const WRITTEN = [
     short: [0.3],
   },
   {
+    language: "German",
+    pack: "de-en",
+    voice: "de-DE",
+    // A HARD sum, siebenundneunzig − siebenundneunzig (#1208)
+    longest: { picks: [0.6, 0.6, 0.965, 0.995], kind: "sum" },
+    // der zehnte April
+    short: [0.3],
+  },
+  {
     language: "Polish",
     pack: "pl-en",
     voice: "pl-PL",
