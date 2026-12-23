@@ -133,6 +133,9 @@ export function ChoiceRow({
       {options.map((option, i) => (
         <ChoiceButton
           key={`${round.promptId}-${option}`}
+          textRef={(el) => {
+            textRefs.current[i] = el;
+          }}
           keyNumber={i + 1}
           mark={choiceMark(option, round, outcome)}
           className={styles.choiceButton}
@@ -141,21 +144,11 @@ export function ChoiceRow({
           disabled={!live}
           onClick={() => onSubmit(option)}
         >
-          <span
-            ref={(el) => {
-              textRefs.current[i] = el;
-            }}
-            className={styles.choiceText}
-          >
-            {waiting ? (
-              "\u00A0"
-            ) : (
-              <WordWithReading
-                text={option}
-                reading={round.readings?.[option]}
-              />
-            )}
-          </span>
+          {waiting ? (
+            "\u00A0"
+          ) : (
+            <WordWithReading text={option} reading={round.readings?.[option]} />
+          )}
         </ChoiceButton>
       ))}
     </div>

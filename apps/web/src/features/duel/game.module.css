@@ -1050,15 +1050,6 @@
   font-size: calc((26px * var(--s)) * var(--fit, 1));
 }
 
-/* An option's words in a box of their own width, so useFitText can measure
-   them. --fit is set here, on top of the button's size. */
-.choiceText {
-  display: block;
-  width: fit-content;
-  margin-inline: auto;
-  font-size: calc(1em * var(--fit, 1));
-}
-
 /* ---------- Phone width ---------- */
 
 @media (width <= 520px) {
