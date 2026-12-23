@@ -1,4 +1,5 @@
 import type { ChoiceMark } from "@fluency-arcade/core/game/minigames/shared/choiceMark";
+import type { Ref } from "react";
 
 import { CrossIcon, TickIcon } from "../icons/MarkIcons";
 import { Button, type ButtonProps } from "./Button";
@@ -23,6 +24,7 @@ export function ChoiceButton({
   mark,
   className,
   keyClassName,
+  textRef,
   children,
   ...props
 }: Omit<ButtonProps, "variant"> & {
@@ -30,7 +32,11 @@ export function ChoiceButton({
   mark?: ChoiceMark;
   /** Listening draws the number as a badge beside the text instead of in the corner. */
   keyClassName?: string;
+  /** For a row that sizes its options to fit (useFitText): the words' own box, the same element through every mark. */
+  textRef?: Ref<HTMLSpanElement>;
 }) {
+  const words = mark === "wrong" ? <s>{children}</s> : children;
+
   return (
     <Button
       silent
@@ -40,7 +46,13 @@ export function ChoiceButton({
       <span className={keyClassName ?? u.choiceKey} aria-hidden="true">
         {keyNumber}
       </span>
-      {mark === "wrong" ? <s>{children}</s> : children}
+      {textRef ? (
+        <span ref={textRef} className={u.choiceText}>
+          {words}
+        </span>
+      ) : (
+        words
+      )}
       {(mark === "wrong" || mark === "reveal") && (
         <span className={u.choiceBadge} aria-hidden="true">
           {mark === "wrong" ? (
