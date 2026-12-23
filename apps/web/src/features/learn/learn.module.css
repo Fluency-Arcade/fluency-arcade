@@ -483,8 +483,14 @@
 .languages {
   display: flex;
   flex: none;
-  gap: 18px;
+  flex-wrap: wrap;
+  gap: 12px 18px;
   letter-spacing: 1px;
+}
+
+/* A name moves to the next line whole, never broken between its letters. */
+.languages a {
+  white-space: nowrap;
 }
 
 /* Phone board: cards become rows, the item beside the name, and the lists stack. */
