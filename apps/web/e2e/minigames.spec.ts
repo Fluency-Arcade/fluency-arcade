@@ -549,7 +549,8 @@ test.describe("Ticket office in Korean", () => {
     // Once the round is over the bubble still shows what was said.
     await expect(written).toBeVisible();
 
-    await expect(box).toBeEditable();
+    // The next round: PAID is gone (the box stays editable between rounds, #1217).
+    await expect(page.getByText(en.numbers.paid)).toBeHidden();
     await box.fill("99");
     await box.press("Enter");
     await expect(

@@ -834,7 +834,8 @@ async function loseNumbers(page: Page) {
   const input = page.getByRole("textbox");
 
   for (let left = RULES.startHearts - 1; left >= 0; left--) {
-    // The box is live once the round is: typing before it is cleared.
+    // The next round once the last one's VOID is gone: the box stays editable between rounds (#1217) and drops what is typed then.
+    await expect(page.getByText(en.numbers.void)).toBeHidden();
     await expect(input).toBeEditable();
     // No time or date is written 99:99, no sum makes 9999 and no price costs it.
     await input.fill("9999");
