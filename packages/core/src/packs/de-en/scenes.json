@@ -7,12 +7,12 @@
     "lines": [
       {
         "speaker": "staff",
-        "target": "Guten Tag. Hier ist die Karte.",
+        "target": "Guten Tag. Hier ist die Speisekarte.",
         "base": "Hello. Here is the menu.",
         "items": [
           {
-            "id": "die-karte.card",
-            "form": "Karte"
+            "id": "die-speisekarte.menu",
+            "form": "Speisekarte"
           },
           {
             "id": "hier.here",
@@ -38,7 +38,7 @@
             "grammar": "grammar.sein"
           },
           {
-            "text": "die Karte",
+            "text": "die Speisekarte",
             "base": "the menu"
           }
         ]
@@ -72,16 +72,16 @@
       },
       {
         "speaker": "staff",
-        "target": "Möchten Sie einen heißen Kaffee?",
-        "base": "Would you like a hot coffee?",
+        "target": "Möchten Sie einen großen Kaffee?",
+        "base": "Would you like a large coffee?",
         "items": [
           {
             "id": "möchten.would-like-to",
             "form": "Möchten"
           },
           {
-            "id": "heiß.hot",
-            "form": "heißen"
+            "id": "groß.big",
+            "form": "großen"
           },
           {
             "id": "der-kaffee.coffee",
@@ -93,27 +93,27 @@
             "text": "Möchten Sie",
             "base": "would you like",
             "grammar": "grammar.modal",
-            "note": "möchten with Sie: the verb comes first in a question"
+            "note": "in a question the verb comes first"
           },
           {
-            "text": "einen heißen Kaffee",
-            "base": "a hot coffee",
+            "text": "einen großen Kaffee",
+            "base": "a large coffee",
             "grammar": "grammar.adjective-endings"
           }
         ]
       },
       {
         "speaker": "you",
-        "target": "Nein, einen kalten Kaffee, bitte.",
-        "base": "No, a cold coffee, please.",
+        "target": "Nein, einen kleinen Kaffee, bitte.",
+        "base": "No, a small coffee, please.",
         "items": [
           {
             "id": "nein.no",
             "form": "Nein"
           },
           {
-            "id": "kalt.cold",
-            "form": "kalten"
+            "id": "klein.small",
+            "form": "kleinen"
           },
           {
             "id": "der-kaffee.coffee",
@@ -126,8 +126,8 @@
             "base": "no"
           },
           {
-            "text": "einen kalten Kaffee",
-            "base": "a cold coffee",
+            "text": "einen kleinen Kaffee",
+            "base": "a small coffee",
             "grammar": "grammar.adjective-endings"
           },
           {
@@ -214,7 +214,7 @@
       {
         "speaker": "staff",
         "target": "Zahlen Sie bar oder mit Karte?",
-        "base": "Do you pay in cash or by card?",
+        "base": "Are you paying in cash or by card?",
         "items": [
           {
             "id": "zahlen.to-pay",
@@ -231,7 +231,7 @@
         "breakdown": [
           {
             "text": "Zahlen Sie",
-            "base": "do you pay"
+            "base": "are you paying"
           },
           {
             "text": "bar",
@@ -412,20 +412,15 @@
       },
       {
         "speaker": "staff",
-        "target": "Die Toilette ist am Ende vom Zug.",
-        "base": "The toilet is at the end of the train.",
+        "target": "Die Toilette ist dort hinten.",
+        "base": "The toilet is back there.",
         "items": [
           {
             "id": "die-toilette.toilet",
             "form": "Toilette"
           },
           {
-            "id": "das-ende.end",
-            "form": "Ende"
-          },
-          {
-            "id": "der-zug.train",
-            "form": "Zug"
+            "id": "dort.there"
           }
         ],
         "breakdown": [
@@ -435,18 +430,12 @@
           },
           {
             "text": "ist",
-            "base": "is"
+            "base": "is",
+            "grammar": "grammar.sein"
           },
           {
-            "text": "am Ende",
-            "base": "at the end",
-            "grammar": "grammar.prep-dative",
-            "note": "am is an plus dem"
-          },
-          {
-            "text": "vom Zug",
-            "base": "of the train",
-            "note": "vom is von plus dem"
+            "text": "dort hinten",
+            "base": "back there"
           }
         ]
       },
@@ -461,6 +450,10 @@
           },
           {
             "id": "kommen.to-come"
+          },
+          {
+            "id": "ankommen.to-arrive",
+            "form": "an"
           }
         ],
         "breakdown": [
@@ -492,6 +485,10 @@
         "items": [
           {
             "id": "kommen.to-come"
+          },
+          {
+            "id": "ankommen.to-arrive",
+            "form": "an"
           },
           {
             "id": "die-uhr.clock",
@@ -610,8 +607,8 @@
       },
       {
         "speaker": "staff",
-        "target": "Gern. Möchten Sie auch Obst oder Gemüse?",
-        "base": "Gladly. Would you like fruit or vegetables too?",
+        "target": "Gern. Möchten Sie auch Gemüse?",
+        "base": "Gladly. Would you like vegetables too?",
         "items": [
           {
             "id": "gern.gladly",
@@ -619,13 +616,6 @@
           },
           {
             "id": "auch.also"
-          },
-          {
-            "id": "das-obst.fruit",
-            "form": "Obst"
-          },
-          {
-            "id": "oder.or"
           },
           {
             "id": "das-gemüse.vegetables",
@@ -647,8 +637,8 @@
             "base": "also"
           },
           {
-            "text": "Obst oder Gemüse",
-            "base": "fruit or vegetables"
+            "text": "Gemüse",
+            "base": "vegetables"
           }
         ]
       },
@@ -854,8 +844,8 @@
       },
       {
         "speaker": "you",
-        "target": "Ja, bitte. Wo fährt der Bus zum Bahnhof?",
-        "base": "Yes, please. Where does the bus to the station go from?",
+        "target": "Ja, bitte. Wo fährt der Bus zum Bahnhof ab?",
+        "base": "Yes, please. Where does the bus to the station leave from?",
         "items": [
           {
             "id": "der-bus.bus",
@@ -866,7 +856,7 @@
             "form": "Bahnhof"
           },
           {
-            "id": "fahren.to-drive",
+            "id": "abfahren.to-depart",
             "form": "fährt"
           }
         ],
@@ -892,6 +882,12 @@
             "base": "to the station",
             "grammar": "grammar.prep-dative",
             "note": "zum is zu plus dem"
+          },
+          {
+            "text": "ab",
+            "base": "leave",
+            "grammar": "grammar.separable",
+            "note": "ab goes to the end and finishes the verb abfahren"
           }
         ]
       },
@@ -986,8 +982,8 @@
           {
             "text": "In fünf Minuten",
             "base": "in five minutes",
-            "grammar": "grammar.prep-dative",
-            "note": "Minuten is the plural of die Minute"
+            "grammar": "grammar.two-way",
+            "note": "in takes the dative here, and Minuten is the plural of die Minute"
           }
         ]
       },
@@ -1422,7 +1418,7 @@
       },
       {
         "speaker": "staff",
-        "target": "Gern. Möchten Sie das Frühstück?",
+        "target": "Gern. Möchten Sie Frühstück?",
         "base": "Gladly. Would you like breakfast?",
         "items": [
           {
@@ -1445,15 +1441,15 @@
             "grammar": "grammar.modal"
           },
           {
-            "text": "das Frühstück",
+            "text": "Frühstück",
             "base": "breakfast"
           }
         ]
       },
       {
         "speaker": "you",
-        "target": "Ja, das Frühstück, bitte.",
-        "base": "Yes, breakfast, please.",
+        "target": "Ja, mit Frühstück, bitte.",
+        "base": "Yes, with breakfast, please.",
         "items": [
           {
             "id": "ja.yes",
@@ -1470,8 +1466,9 @@
             "base": "yes"
           },
           {
-            "text": "das Frühstück",
-            "base": "the breakfast"
+            "text": "mit Frühstück",
+            "base": "with breakfast",
+            "grammar": "grammar.prep-dative"
           },
           {
             "text": "bitte",

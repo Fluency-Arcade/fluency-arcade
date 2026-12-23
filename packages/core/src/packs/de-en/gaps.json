@@ -23,6 +23,9 @@
       "Die",
       "Der",
       "Das"
+    ],
+    "orders": [
+      "Auf dem Sofa schläft die Katze."
     ]
   },
   {
@@ -49,6 +52,9 @@
       "Die",
       "Der",
       "Das"
+    ],
+    "orders": [
+      "Im Garten spielen die Kinder."
     ]
   },
   {
@@ -127,6 +133,9 @@
       "Die",
       "Der",
       "Das"
+    ],
+    "orders": [
+      "Heute scheint die Sonne."
     ]
   },
   {
@@ -192,6 +201,9 @@
       "Die",
       "Der",
       "Das"
+    ],
+    "orders": [
+      "Um acht beginnt die Schule."
     ]
   },
   {
@@ -234,16 +246,16 @@
     ]
   },
   {
-    "id": "gap.i-have-a-brother",
+    "id": "gap.i-have-a-sister",
     "kind": "gap",
     "tests": "grammar.indefinite-article",
-    "sentence": "Ich habe ___ Bruder.",
-    "translation": "I have a brother.",
-    "answer": "einen",
+    "sentence": "Ich habe ___ Schwester.",
+    "translation": "I have a sister.",
+    "answer": "eine",
     "options": [
-      "einen",
+      "eine",
       "ein",
-      "eine"
+      "einen"
     ]
   },
   {
@@ -286,16 +298,16 @@
     ]
   },
   {
-    "id": "gap.i-see-a-bird",
+    "id": "gap.i-see-a-cat",
     "kind": "gap",
     "tests": "grammar.indefinite-article",
-    "sentence": "Ich sehe ___ Vogel.",
-    "translation": "I see a bird.",
-    "answer": "einen",
+    "sentence": "Ich sehe ___ Katze.",
+    "translation": "I see a cat.",
+    "answer": "eine",
     "options": [
-      "einen",
+      "eine",
       "ein",
-      "eine"
+      "einen"
     ]
   },
   {
@@ -325,16 +337,16 @@
     ]
   },
   {
-    "id": "gap.i-need-a-pen",
+    "id": "gap.i-need-a-lamp",
     "kind": "gap",
     "tests": "grammar.indefinite-article",
-    "sentence": "Ich brauche ___ Stift.",
-    "translation": "I need a pen.",
-    "answer": "einen",
+    "sentence": "Ich brauche ___ Lampe.",
+    "translation": "I need a lamp.",
+    "answer": "eine",
     "options": [
-      "einen",
+      "eine",
       "ein",
-      "eine"
+      "einen"
     ]
   },
   {
@@ -351,16 +363,16 @@
     ]
   },
   {
-    "id": "gap.he-eats-an-apple",
+    "id": "gap.he-eats-an-egg",
     "kind": "gap",
     "tests": "grammar.indefinite-article",
-    "sentence": "Er isst ___ Apfel.",
-    "translation": "He eats an apple.",
-    "answer": "einen",
+    "sentence": "Er isst ___ Ei.",
+    "translation": "He eats an egg.",
+    "answer": "ein",
     "options": [
-      "einen",
       "ein",
-      "eine"
+      "eine",
+      "einen"
     ]
   },
   {
@@ -572,16 +584,19 @@
     ]
   },
   {
-    "id": "gap.we-are-off-today",
+    "id": "gap.we-are-free-today",
     "kind": "gap",
     "tests": "grammar.sein",
     "sentence": "Wir ___ heute frei.",
-    "translation": "We are off today.",
+    "translation": "We are free today.",
     "answer": "sind",
     "options": [
       "sind",
       "seid",
       "ist"
+    ],
+    "orders": [
+      "Heute sind wir frei."
     ]
   },
   {
@@ -619,7 +634,7 @@
     "answer": "ist",
     "options": [
       "ist",
-      "sind",
+      "bin",
       "bist"
     ]
   },
@@ -710,7 +725,7 @@
     "answer": "hat",
     "options": [
       "hat",
-      "habe",
+      "hast",
       "haben"
     ]
   },
@@ -816,6 +831,9 @@
       "habe",
       "hat",
       "hast"
+    ],
+    "orders": [
+      "Morgen habe ich Geburtstag."
     ]
   },
   {
@@ -828,7 +846,7 @@
     "options": [
       "hat",
       "hast",
-      "habe"
+      "haben"
     ]
   },
   {
@@ -866,8 +884,11 @@
     "answer": "arbeitet",
     "options": [
       "arbeitet",
-      "arbeite",
+      "arbeitest",
       "arbeiten"
+    ],
+    "orders": [
+      "Jeden Tag arbeitet er."
     ]
   },
   {
@@ -944,7 +965,7 @@
     "answer": "liest",
     "options": [
       "liest",
-      "lese",
+      "lest",
       "lesen"
     ]
   },
@@ -983,8 +1004,8 @@
     "answer": "wohnt",
     "options": [
       "wohnt",
-      "wohne",
-      "wohnst"
+      "wohnst",
+      "wohnen"
     ]
   },
   {
@@ -998,6 +1019,9 @@
       "bleibe",
       "bleibst",
       "bleibt"
+    ],
+    "orders": [
+      "Heute bleibe ich zu Hause."
     ]
   },
   {
@@ -1009,8 +1033,11 @@
     "answer": "kocht",
     "options": [
       "kocht",
-      "koche",
+      "kochst",
       "kochen"
+    ],
+    "orders": [
+      "Jeden Abend kocht meine Schwester."
     ]
   },
   {
@@ -1035,7 +1062,7 @@
     "answer": "arbeitet",
     "options": [
       "arbeitet",
-      "arbeite",
+      "arbeitest",
       "arbeiten"
     ]
   },
@@ -1152,7 +1179,7 @@
     "answer": "seinen",
     "options": [
       "seinen",
-      "seine",
+      "seinem",
       "sein"
     ]
   },
@@ -1217,7 +1244,7 @@
     "answer": "deinen",
     "options": [
       "deinen",
-      "deine",
+      "deinem",
       "dein"
     ]
   },
@@ -1368,7 +1395,7 @@
     "id": "gap.can-you-help-me-please-to",
     "kind": "gap",
     "tests": "grammar.du-sie",
-    "sentence": "Können ___ mir helfen, bitte?",
+    "sentence": "Können ___ mir bitte helfen?",
     "translation": "Can you help me, please? (to a stranger)",
     "answer": "Sie",
     "options": [
@@ -1401,7 +1428,11 @@
       "Sie",
       "Du",
       "Ich"
-    ]
+    ],
+    "orders": [
+      "Jetzt können Sie kommen, Frau Meier."
+    ],
+    "keepCapital": true
   },
   {
     "id": "gap.you-can-come-now",
@@ -1414,6 +1445,9 @@
       "Du",
       "Sie",
       "Ihr"
+    ],
+    "orders": [
+      "Jetzt kannst du kommen."
     ]
   },
   {
@@ -1518,6 +1552,9 @@
       "nicht",
       "kein",
       "keine"
+    ],
+    "orders": [
+      "Heute gehen wir nicht ins Kino."
     ]
   },
   {
@@ -1544,6 +1581,9 @@
       "nicht",
       "kein",
       "keine"
+    ],
+    "orders": [
+      "Das verstehe ich nicht."
     ]
   },
   {
@@ -1635,6 +1675,9 @@
       "nicht",
       "kein",
       "keine"
+    ],
+    "orders": [
+      "Heute komme ich nicht."
     ]
   },
   {
@@ -1667,208 +1710,257 @@
     "id": "gap.today-i-am-at-home",
     "kind": "gap",
     "tests": "grammar.word-order",
-    "sentence": "Heute ___ ich zu Hause.",
+    "sentence": "Heute ___ zu Hause.",
     "translation": "Today I am at home.",
-    "answer": "bin",
+    "answer": "bin ich",
     "options": [
-      "bin",
-      "ich",
-      "zu"
+      "bin ich",
+      "ich bin",
+      "bin"
+    ],
+    "orders": [
+      "Ich bin heute zu Hause."
     ]
   },
   {
     "id": "gap.tomorrow-we-are-going-to-the",
     "kind": "gap",
     "tests": "grammar.word-order",
-    "sentence": "Morgen ___ wir ins Kino.",
+    "sentence": "Morgen ___ ins Kino.",
     "translation": "Tomorrow we are going to the cinema.",
-    "answer": "gehen",
+    "answer": "gehen wir",
     "options": [
-      "gehen",
-      "wir",
-      "ins"
+      "gehen wir",
+      "wir gehen",
+      "gehen"
+    ],
+    "orders": [
+      "Wir gehen morgen ins Kino."
     ]
   },
   {
     "id": "gap.in-the-evening-he-reads-a",
     "kind": "gap",
     "tests": "grammar.word-order",
-    "sentence": "Am Abend ___ er ein Buch.",
+    "sentence": "Am Abend ___ ein Buch.",
     "translation": "In the evening he reads a book.",
-    "answer": "liest",
+    "answer": "liest er",
     "options": [
-      "liest",
-      "er",
-      "ein"
+      "liest er",
+      "er liest",
+      "liest"
+    ],
+    "orders": [
+      "Er liest am Abend ein Buch."
     ]
   },
   {
     "id": "gap.now-you-go-home",
     "kind": "gap",
     "tests": "grammar.word-order",
-    "sentence": "Jetzt ___ du nach Hause.",
+    "sentence": "Jetzt ___ nach Hause.",
     "translation": "Now you go home.",
-    "answer": "gehst",
+    "answer": "gehst du",
     "options": [
-      "gehst",
-      "du",
-      "nach"
+      "gehst du",
+      "du gehst",
+      "gehst"
+    ],
+    "orders": [
+      "Du gehst jetzt nach Hause."
     ]
   },
   {
     "id": "gap.then-she-drinks-coffee",
     "kind": "gap",
     "tests": "grammar.word-order",
-    "sentence": "Dann ___ sie Kaffee.",
+    "sentence": "Dann ___ Kaffee.",
     "translation": "Then she drinks coffee.",
-    "answer": "trinkt",
+    "answer": "trinkt sie",
     "options": [
-      "trinkt",
-      "sie",
-      "Kaffee"
+      "trinkt sie",
+      "sie trinkt",
+      "trinkt"
+    ],
+    "orders": [
+      "Sie trinkt dann Kaffee."
     ]
   },
   {
     "id": "gap.we-like-living-here",
     "kind": "gap",
     "tests": "grammar.word-order",
-    "sentence": "Hier ___ wir gern.",
+    "sentence": "Hier ___ gern.",
     "translation": "We like living here.",
-    "answer": "wohnen",
+    "answer": "wohnen wir",
     "options": [
-      "wohnen",
-      "wir",
-      "gern"
+      "wohnen wir",
+      "wir wohnen",
+      "wohnen"
+    ],
+    "orders": [
+      "Wir wohnen gern hier.",
+      "Wir wohnen hier gern."
     ]
   },
   {
     "id": "gap.in-summer-we-travel-to-italy",
     "kind": "gap",
     "tests": "grammar.word-order",
-    "sentence": "Im Sommer ___ wir nach Italien.",
+    "sentence": "Im Sommer ___ nach Italien.",
     "translation": "In summer we travel to Italy.",
-    "answer": "fahren",
+    "answer": "fahren wir",
     "options": [
-      "fahren",
-      "wir",
-      "nach"
+      "fahren wir",
+      "wir fahren",
+      "fahren"
+    ],
+    "orders": [
+      "Wir fahren im Sommer nach Italien."
     ]
   },
   {
     "id": "gap.after-work-i-do-sport",
     "kind": "gap",
     "tests": "grammar.word-order",
-    "sentence": "Nach der Arbeit ___ ich Sport.",
+    "sentence": "Nach der Arbeit ___ Sport.",
     "translation": "After work I do sport.",
-    "answer": "mache",
+    "answer": "mache ich",
     "options": [
-      "mache",
-      "ich",
-      "Sport"
+      "mache ich",
+      "ich mache",
+      "mache"
+    ],
+    "orders": [
+      "Ich mache nach der Arbeit Sport."
     ]
   },
   {
     "id": "gap.first-he-drinks-water",
     "kind": "gap",
     "tests": "grammar.word-order",
-    "sentence": "Zuerst ___ er Wasser.",
+    "sentence": "Zuerst ___ Wasser.",
     "translation": "First he drinks water.",
-    "answer": "trinkt",
+    "answer": "trinkt er",
     "options": [
-      "trinkt",
-      "er",
-      "Wasser"
+      "trinkt er",
+      "er trinkt",
+      "trinkt"
+    ],
+    "orders": [
+      "Er trinkt zuerst Wasser."
     ]
   },
   {
     "id": "gap.yesterday-i-slept-for-a-long",
     "kind": "gap",
     "tests": "grammar.word-order",
-    "sentence": "Gestern ___ ich lange.",
+    "sentence": "Gestern ___ lange.",
     "translation": "Yesterday I slept for a long time.",
-    "answer": "schlief",
+    "answer": "schlief ich",
     "options": [
-      "schlief",
-      "ich",
-      "lange"
+      "schlief ich",
+      "ich schlief",
+      "schlief"
+    ],
+    "orders": [
+      "Ich schlief gestern lange."
     ]
   },
   {
     "id": "gap.on-monday-we-are-off",
     "kind": "gap",
     "tests": "grammar.word-order",
-    "sentence": "Am Montag ___ wir frei.",
+    "sentence": "Am Montag ___ frei.",
     "translation": "On Monday we are off.",
-    "answer": "haben",
+    "answer": "haben wir",
     "options": [
-      "haben",
-      "wir",
-      "frei"
+      "haben wir",
+      "wir haben",
+      "haben"
+    ],
+    "orders": [
+      "Wir haben am Montag frei."
     ]
   },
   {
     "id": "gap.my-brother-lives-over-there",
     "kind": "gap",
     "tests": "grammar.word-order",
-    "sentence": "Dort ___ mein Bruder.",
+    "sentence": "Dort ___ Bruder.",
     "translation": "My brother lives over there.",
-    "answer": "wohnt",
+    "answer": "wohnt mein",
     "options": [
-      "wohnt",
-      "mein",
-      "Bruder"
+      "wohnt mein",
+      "mein wohnt",
+      "wohnt"
+    ],
+    "orders": [
+      "Mein Bruder wohnt dort."
     ]
   },
   {
     "id": "gap.later-she-will-call-you",
     "kind": "gap",
     "tests": "grammar.word-order",
-    "sentence": "Später ___ sie dich an.",
+    "sentence": "Später ___ dich an.",
     "translation": "Later she will call you.",
-    "answer": "ruft",
+    "answer": "ruft sie",
     "options": [
-      "ruft",
-      "sie",
-      "dich"
+      "ruft sie",
+      "sie ruft",
+      "ruft"
+    ],
+    "orders": [
+      "Sie ruft dich später an."
     ]
   },
   {
     "id": "gap.he-is-often-late",
     "kind": "gap",
     "tests": "grammar.word-order",
-    "sentence": "Oft ___ er zu spät.",
+    "sentence": "Oft ___ zu spät.",
     "translation": "He is often late.",
-    "answer": "kommt",
+    "answer": "kommt er",
     "options": [
-      "kommt",
-      "er",
-      "zu"
+      "kommt er",
+      "er kommt",
+      "kommt"
+    ],
+    "orders": [
+      "Er kommt oft zu spät."
     ]
   },
   {
     "id": "gap.unfortunately-i-have-no-time",
     "kind": "gap",
     "tests": "grammar.word-order",
-    "sentence": "Leider ___ ich keine Zeit.",
+    "sentence": "Leider ___ keine Zeit.",
     "translation": "Unfortunately I have no time.",
-    "answer": "habe",
+    "answer": "habe ich",
     "options": [
-      "habe",
-      "ich",
-      "keine"
+      "habe ich",
+      "ich habe",
+      "habe"
+    ],
+    "orders": [
+      "Ich habe leider keine Zeit."
     ]
   },
   {
     "id": "gap.the-train-is-coming-soon",
     "kind": "gap",
     "tests": "grammar.word-order",
-    "sentence": "Bald ___ der Zug.",
+    "sentence": "Bald ___ Zug.",
     "translation": "The train is coming soon.",
-    "answer": "kommt",
+    "answer": "kommt der",
     "options": [
-      "kommt",
-      "der",
-      "Zug"
+      "kommt der",
+      "der kommt",
+      "kommt"
+    ],
+    "orders": [
+      "Der Zug kommt bald."
     ]
   },
   {
@@ -2054,11 +2146,11 @@
     ]
   },
   {
-    "id": "gap.he-needs-help",
+    "id": "gap.he-needs-the-lamp",
     "kind": "gap",
     "tests": "grammar.accusative",
-    "sentence": "Er braucht ___ Hilfe.",
-    "translation": "He needs help.",
+    "sentence": "Er braucht ___ Lampe.",
+    "translation": "He needs the lamp.",
     "answer": "die",
     "options": [
       "die",
@@ -2090,6 +2182,9 @@
       "dem",
       "den",
       "der"
+    ],
+    "orders": [
+      "Ich gebe das Buch dem Mann."
     ]
   },
   {
@@ -2142,6 +2237,9 @@
       "dem",
       "das",
       "der"
+    ],
+    "orders": [
+      "Ich zeige das Bild dem Mädchen."
     ]
   },
   {
@@ -2207,6 +2305,9 @@
       "dir",
       "dich",
       "du"
+    ],
+    "orders": [
+      "Bei der Arbeit helfe ich dir."
     ]
   },
   {
@@ -2246,6 +2347,9 @@
       "den",
       "dem",
       "die"
+    ],
+    "orders": [
+      "Ich erkläre das Spiel den Kindern."
     ]
   },
   {
@@ -2311,6 +2415,9 @@
       "Häuser",
       "Haus",
       "Hause"
+    ],
+    "orders": [
+      "Drei Häuser stehen dort."
     ]
   },
   {
@@ -2324,6 +2431,9 @@
       "Kinder",
       "Kind",
       "Kindes"
+    ],
+    "orders": [
+      "Im Park spielen die Kinder."
     ]
   },
   {
@@ -2363,6 +2473,9 @@
       "Äpfel",
       "Apfel",
       "Äpfeln"
+    ],
+    "orders": [
+      "Zwei Äpfel liegen auf dem Tisch."
     ]
   },
   {
@@ -2444,11 +2557,11 @@
     ]
   },
   {
-    "id": "gap.she-has-long-hands",
+    "id": "gap.she-has-small-hands",
     "kind": "gap",
     "tests": "grammar.plural",
-    "sentence": "Sie hat lange ___.",
-    "translation": "She has long hands.",
+    "sentence": "Sie hat kleine ___.",
+    "translation": "She has small hands.",
     "answer": "Hände",
     "options": [
       "Hände",
@@ -2467,6 +2580,10 @@
       "Autos",
       "Auto",
       "Autoen"
+    ],
+    "orders": [
+      "In der Stadt gibt es viele Autos.",
+      "Es gibt in der Stadt viele Autos."
     ]
   },
   {
@@ -2519,6 +2636,9 @@
       "darfst",
       "darf",
       "dürfen"
+    ],
+    "orders": [
+      "Jetzt darfst du gehen."
     ]
   },
   {
@@ -2532,6 +2652,9 @@
       "müssen",
       "muss",
       "musst"
+    ],
+    "orders": [
+      "Heute müssen wir arbeiten."
     ]
   },
   {
@@ -2584,7 +2707,8 @@
       "dürfen",
       "darf",
       "darfst"
-    ]
+    ],
+    "keepCapital": true
   },
   {
     "id": "gap.my-wife-can-speak-german-well",
@@ -2636,6 +2760,9 @@
       "können",
       "kann",
       "kannst"
+    ],
+    "orders": [
+      "Heute können wir nicht kommen."
     ]
   },
   {
@@ -2649,6 +2776,9 @@
       "will",
       "willst",
       "wollen"
+    ],
+    "orders": [
+      "Heute will ich nicht arbeiten."
     ]
   },
   {
@@ -2688,6 +2818,10 @@
       "muss",
       "musst",
       "müssen"
+    ],
+    "orders": [
+      "Morgen muss ich früh aufstehen.",
+      "Morgen früh muss ich aufstehen."
     ]
   },
   {
@@ -2728,7 +2862,7 @@
     "answer": "kommt",
     "options": [
       "kommt",
-      "komme",
+      "kommst",
       "ankommt"
     ],
     "orders": [
@@ -2744,7 +2878,7 @@
     "answer": "macht",
     "options": [
       "macht",
-      "mache",
+      "machst",
       "anmacht"
     ]
   },
@@ -2773,7 +2907,7 @@
     "answer": "ruft",
     "options": [
       "ruft",
-      "rufe",
+      "rufst",
       "anruft"
     ]
   },
@@ -2802,7 +2936,7 @@
     "answer": "fährt",
     "options": [
       "fährt",
-      "fahre",
+      "fährst",
       "abfährt"
     ],
     "orders": [
@@ -2860,7 +2994,7 @@
     "answer": "findet",
     "options": [
       "findet",
-      "finde",
+      "findest",
       "stattfindet"
     ],
     "orders": [
@@ -2876,7 +3010,7 @@
     "answer": "lädt",
     "options": [
       "lädt",
-      "lade",
+      "lädst",
       "einlädt"
     ]
   },
@@ -2931,7 +3065,7 @@
     "answer": "macht",
     "options": [
       "macht",
-      "mache",
+      "machst",
       "ausmacht"
     ]
   },
@@ -3024,19 +3158,25 @@
       "für",
       "von",
       "bei"
+    ],
+    "orders": [
+      "Sie kauft für ihre Mutter Blumen."
     ]
   },
   {
     "id": "gap.he-cannot-read-without-his-glasses",
     "kind": "gap",
     "tests": "grammar.prep-accusative",
-    "sentence": "Er kann nicht ___ seine Brille lesen.",
+    "sentence": "Er kann ___ seine Brille nicht lesen.",
     "translation": "He cannot read without his glasses.",
     "answer": "ohne",
     "options": [
       "ohne",
       "mit",
       "aus"
+    ],
+    "orders": [
+      "Ohne seine Brille kann er nicht lesen."
     ]
   },
   {
@@ -3115,6 +3255,10 @@
       "ohne",
       "mit",
       "bei"
+    ],
+    "orders": [
+      "Ich kann ohne dich nicht leben.",
+      "Ohne dich kann ich nicht leben."
     ]
   },
   {
@@ -3170,11 +3314,11 @@
     ]
   },
   {
-    "id": "gap.she-goes-to-the-doctor",
+    "id": "gap.she-goes-to-her-doctor",
     "kind": "gap",
     "tests": "grammar.prep-dative",
-    "sentence": "Sie geht ___ dem Arzt.",
-    "translation": "She goes to the doctor.",
+    "sentence": "Sie geht ___ ihrem Arzt.",
+    "translation": "She goes to her doctor.",
     "answer": "zu",
     "options": [
       "zu",
@@ -3206,6 +3350,9 @@
       "nach",
       "gegen",
       "ohne"
+    ],
+    "orders": [
+      "Nach dem Essen komme ich."
     ]
   },
   {
@@ -3232,6 +3379,11 @@
       "seit",
       "für",
       "durch"
+    ],
+    "orders": [
+      "Ich wohne hier seit drei Jahren.",
+      "Seit drei Jahren wohne ich hier.",
+      "Hier wohne ich seit drei Jahren."
     ]
   },
   {
@@ -3269,8 +3421,8 @@
     "answer": "aus",
     "options": [
       "aus",
-      "für",
-      "durch"
+      "zu",
+      "bei"
     ]
   },
   {
@@ -3282,8 +3434,8 @@
     "answer": "nach",
     "options": [
       "nach",
-      "mit",
-      "ohne"
+      "auf",
+      "zu"
     ]
   },
   {
@@ -3323,6 +3475,9 @@
       "nach",
       "gegen",
       "durch"
+    ],
+    "orders": [
+      "Nach der Arbeit geht er nach Hause."
     ]
   },
   {
@@ -3336,6 +3491,9 @@
       "mit",
       "für",
       "ohne"
+    ],
+    "orders": [
+      "Mit meinen Freunden fahre ich in den Urlaub."
     ]
   },
   {
@@ -3401,6 +3559,9 @@
       "geschlafen",
       "geschläft",
       "schlafen"
+    ],
+    "orders": [
+      "Gestern hat er lange geschlafen."
     ]
   },
   {
@@ -3440,6 +3601,9 @@
       "gearbeitet",
       "gearbeiten",
       "arbeitet"
+    ],
+    "orders": [
+      "Den ganzen Tag haben wir gearbeitet."
     ]
   },
   {
@@ -3453,6 +3617,9 @@
       "angerufen",
       "anrufen",
       "anrufet"
+    ],
+    "orders": [
+      "Gestern hat sie mich angerufen."
     ]
   },
   {
@@ -3570,6 +3737,9 @@
       "bin",
       "habe",
       "hat"
+    ],
+    "orders": [
+      "Gestern bin ich nach Hause gegangen."
     ]
   },
   {
@@ -3674,6 +3844,9 @@
       "ist",
       "hat",
       "haben"
+    ],
+    "orders": [
+      "Letztes Jahr ist mein Opa gestorben."
     ]
   },
   {
@@ -3713,6 +3886,9 @@
       "sind",
       "haben",
       "hat"
+    ],
+    "orders": [
+      "Im Park sind wir spazieren gegangen."
     ]
   },
   {
@@ -3739,6 +3915,9 @@
       "bist",
       "hast",
       "ist"
+    ],
+    "orders": [
+      "Gestern bist du nicht gekommen."
     ]
   },
   {
@@ -3765,6 +3944,9 @@
       "angekommen",
       "ankommen",
       "angekommt"
+    ],
+    "orders": [
+      "Gestern bin ich spät angekommen."
     ]
   },
   {
@@ -3776,7 +3958,7 @@
     "answer": "die",
     "options": [
       "die",
-      "der",
+      "den",
       "dem"
     ]
   },
@@ -3854,7 +4036,7 @@
     "answer": "die",
     "options": [
       "die",
-      "der",
+      "den",
       "dem"
     ]
   },
@@ -3880,7 +4062,7 @@
     "answer": "das",
     "options": [
       "das",
-      "dem",
+      "den",
       "der"
     ]
   },
@@ -3924,29 +4106,29 @@
     ]
   },
   {
-    "id": "gap.we-go-to-the-cinema",
+    "id": "gap.we-go-to-school",
     "kind": "gap",
     "tests": "grammar.two-way",
-    "sentence": "Wir gehen in ___ Kino.",
-    "translation": "We go to the cinema.",
-    "answer": "das",
+    "sentence": "Wir gehen in ___ Schule.",
+    "translation": "We go to school.",
+    "answer": "die",
     "options": [
-      "das",
+      "die",
       "dem",
-      "der"
+      "den"
     ]
   },
   {
-    "id": "gap.we-are-at-the-cinema",
+    "id": "gap.we-are-at-school",
     "kind": "gap",
     "tests": "grammar.two-way",
-    "sentence": "Wir sind in ___ Kino.",
-    "translation": "We are at the cinema.",
-    "answer": "dem",
+    "sentence": "Wir sind in ___ Schule.",
+    "translation": "We are at school.",
+    "answer": "der",
     "options": [
-      "dem",
-      "das",
-      "den"
+      "der",
+      "die",
+      "dem"
     ]
   },
   {
@@ -4192,8 +4374,8 @@
     "answer": "Hund",
     "options": [
       "Hund",
-      "Tisch",
-      "Mann"
+      "Katze",
+      "Tisch"
     ]
   },
   {
@@ -4310,7 +4492,7 @@
     "options": [
       "Stuhl",
       "Wald",
-      "Hund"
+      "Bett"
     ]
   },
   {
@@ -4361,8 +4543,8 @@
     "answer": "Auto",
     "options": [
       "Auto",
-      "Buch",
-      "Brot"
+      "Katze",
+      "Tür"
     ]
   },
   {
@@ -4389,7 +4571,8 @@
       "Stadt",
       "Tür",
       "Milch"
-    ]
+    ],
+    "keepCapital": true
   },
   {
     "id": "gap.i-have-no-money-for-a",
@@ -4595,8 +4778,8 @@
     "answer": "Essen",
     "options": [
       "Essen",
-      "Trinken",
-      "Bett"
+      "Suppe",
+      "Kaffee"
     ]
   },
   {
@@ -4816,8 +4999,8 @@
     "answer": "Fuß",
     "options": [
       "Fuß",
-      "Kopf",
-      "Arm"
+      "Hand",
+      "Bein"
     ]
   },
   {
@@ -4842,8 +5025,8 @@
     "answer": "Baum",
     "options": [
       "Baum",
-      "Tisch",
-      "Fuß"
+      "Blume",
+      "Katze"
     ]
   },
   {
@@ -4855,8 +5038,8 @@
     "answer": "Blume",
     "options": [
       "Blume",
-      "Hund",
-      "Tür"
+      "Tisch",
+      "Hund"
     ]
   },
   {
@@ -4946,7 +5129,7 @@
     "answer": "Name",
     "options": [
       "Name",
-      "Hund",
+      "Tür",
       "Tisch"
     ]
   },
@@ -5055,11 +5238,11 @@
     ]
   },
   {
-    "id": "gap.we-stay-home-because-of-the",
+    "id": "gap.we-are-staying-home-because-the",
     "kind": "gap",
     "tests": "der-regen.rain",
-    "sentence": "Wir bleiben wegen dem ___ zu Hause.",
-    "translation": "We stay home because of the rain.",
+    "sentence": "Wir bleiben zu Hause, denn der ___ hört nicht auf.",
+    "translation": "We are staying home because the rain is not stopping.",
     "answer": "Regen",
     "options": [
       "Regen",
@@ -5107,11 +5290,11 @@
     ]
   },
   {
-    "id": "gap.the-turtle-is-very-slow",
+    "id": "gap.the-turtle-needs-a-lot-of",
     "kind": "gap",
     "tests": "langsam.slow",
-    "sentence": "Die Schildkröte ist sehr ___.",
-    "translation": "The turtle is very slow.",
+    "sentence": "Die Schildkröte braucht viel Zeit, sie ist sehr ___.",
+    "translation": "The turtle needs a lot of time, it is very slow.",
     "answer": "langsam",
     "options": [
       "langsam",
@@ -5133,11 +5316,11 @@
     ]
   },
   {
-    "id": "gap.the-mouse-is-very-small",
+    "id": "gap.the-mouse-fits-in-my-hand",
     "kind": "gap",
     "tests": "klein.small",
-    "sentence": "Die Maus ist sehr ___.",
-    "translation": "The mouse is very small.",
+    "sentence": "Die Maus passt in meine Hand, sie ist sehr ___.",
+    "translation": "The mouse fits in my hand, it is very small.",
     "answer": "klein",
     "options": [
       "klein",
@@ -5180,9 +5363,10 @@
     "answer": "heiß",
     "options": [
       "heiß",
-      "kalt",
-      "leer"
-    ]
+      "müde",
+      "jung"
+    ],
+    "keepCapital": true
   },
   {
     "id": "gap.i-am-tired-and-go-to",
@@ -5193,8 +5377,8 @@
     "answer": "müde",
     "options": [
       "müde",
-      "froh",
-      "laut"
+      "teuer",
+      "billig"
     ]
   },
   {
@@ -5389,7 +5573,7 @@
     "options": [
       "lernen",
       "regnen",
-      "fliegen"
+      "schneien"
     ]
   },
   {
@@ -5455,7 +5639,8 @@
       "fliegen",
       "lesen",
       "kaufen"
-    ]
+    ],
+    "keepCapital": true
   },
   {
     "id": "gap.do-you-want-to-come-to",
@@ -5675,7 +5860,7 @@
     "options": [
       "singen",
       "regnen",
-      "landen"
+      "schneien"
     ]
   },
   {
@@ -5713,8 +5898,8 @@
     "answer": "Arzt",
     "options": [
       "Arzt",
-      "Tisch",
-      "Mond"
+      "Nase",
+      "Katze"
     ]
   },
   {
@@ -5726,8 +5911,8 @@
     "answer": "Krankenhaus",
     "options": [
       "Krankenhaus",
-      "Kino",
-      "Brot"
+      "Brot",
+      "Käse"
     ]
   },
   {
@@ -5757,11 +5942,11 @@
     ]
   },
   {
-    "id": "gap.the-bill-please",
+    "id": "gap.we-would-like-to-pay-the",
     "kind": "gap",
     "tests": "die-rechnung.bill",
-    "sentence": "Die ___, bitte!",
-    "translation": "The bill, please!",
+    "sentence": "Wir möchten zahlen. Die ___, bitte!",
+    "translation": "We would like to pay. The bill, please!",
     "answer": "Rechnung",
     "options": [
       "Rechnung",
@@ -5778,7 +5963,7 @@
     "answer": "Koffer",
     "options": [
       "Koffer",
-      "Hund",
+      "Tasche",
       "Mond"
     ]
   },
@@ -5869,7 +6054,7 @@
     "answer": "Wald",
     "options": [
       "Wald",
-      "Zimmer",
+      "Schuh",
       "Meer"
     ]
   },
@@ -5896,7 +6081,7 @@
     "options": [
       "Brücke",
       "Brust",
-      "Küche"
+      "Milch"
     ]
   },
   {
@@ -5908,7 +6093,7 @@
     "answer": "Bus",
     "options": [
       "Bus",
-      "Hund",
+      "Mond",
       "Brot"
     ]
   },
@@ -5934,8 +6119,8 @@
     "answer": "Computer",
     "options": [
       "Computer",
-      "Käse",
-      "Regen"
+      "Schnee",
+      "Wetter"
     ]
   },
   {
@@ -5973,16 +6158,16 @@
     "answer": "Film",
     "options": [
       "Film",
-      "Zug",
+      "Stuhl",
       "Tisch"
     ]
   },
   {
-    "id": "gap.the-match-lasts-ninety-minutes",
+    "id": "gap.the-game-lasts-ninety-minutes",
     "kind": "gap",
     "tests": "das-spiel.game",
     "sentence": "Das ___ dauert neunzig Minuten.",
-    "translation": "The match lasts ninety minutes.",
+    "translation": "The game lasts ninety minutes.",
     "answer": "Spiel",
     "options": [
       "Spiel",
@@ -6012,8 +6197,8 @@
     "answer": "Ball",
     "options": [
       "Ball",
-      "Hund",
-      "Tisch"
+      "Milch",
+      "Tür"
     ]
   },
   {
@@ -6046,7 +6231,7 @@
     "id": "gap.i-take-no-sugar-in-my",
     "kind": "gap",
     "tests": "der-zucker.sugar",
-    "sentence": "Ich nehme keinen ___ im Tee.",
+    "sentence": "Ich nehme keinen ___ in den Tee.",
     "translation": "I take no sugar in my tea.",
     "answer": "Zucker",
     "options": [
@@ -6130,7 +6315,7 @@
     "options": [
       "Winter",
       "Sommer",
-      "Frühling"
+      "Juli"
     ]
   },
   {

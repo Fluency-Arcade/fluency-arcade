@@ -96,8 +96,7 @@
     "kind": "phrase",
     "target": "Bitte schön.",
     "base": [
-      "You're welcome.",
-      "Here you are."
+      "You're welcome."
     ],
     "tier": 1
   },
@@ -106,7 +105,8 @@
     "kind": "phrase",
     "target": "Entschuldigung.",
     "base": [
-      "Excuse me."
+      "Excuse me.",
+      "Sorry."
     ],
     "tier": 1
   },
@@ -202,11 +202,11 @@
     "tier": 1
   },
   {
-    "id": "phrase.do-you-speak-english",
+    "id": "phrase.do-you-speak-english-formal",
     "kind": "phrase",
     "target": "Sprechen Sie Englisch?",
     "base": [
-      "Do you speak English?"
+      "Do you speak English? (formal)"
     ],
     "tier": 1
   },
@@ -345,14 +345,14 @@
     "kind": "phrase",
     "target": "Haben Sie einen Tisch für zwei?",
     "base": [
-      "Do you have a table for two?"
+      "Do you have a table for two? (formal)"
     ],
     "tier": 2
   },
   {
     "id": "phrase.a-table-for-two-please",
     "kind": "phrase",
-    "target": "Ein Tisch für zwei, bitte.",
+    "target": "Einen Tisch für zwei, bitte.",
     "base": [
       "A table for two, please."
     ],
@@ -395,11 +395,11 @@
     "tier": 2
   },
   {
-    "id": "phrase.can-you-help-me",
+    "id": "phrase.can-you-help-me-formal",
     "kind": "phrase",
     "target": "Können Sie mir helfen?",
     "base": [
-      "Can you help me?"
+      "Can you help me? (formal)"
     ],
     "tier": 2
   },
@@ -570,7 +570,7 @@
     "kind": "phrase",
     "target": "Haben Sie ein Zimmer frei?",
     "base": [
-      "Do you have a room available?"
+      "Do you have a room available? (formal)"
     ],
     "tier": 2
   },
@@ -593,12 +593,12 @@
     "tier": 3
   },
   {
-    "id": "phrase.i-dont-mind",
+    "id": "phrase.i-dont-care",
     "kind": "phrase",
     "target": "Das ist mir egal.",
     "base": [
-      "I don't mind.",
-      "I don't care."
+      "I don't care.",
+      "It's all the same to me."
     ],
     "tier": 3
   },
@@ -752,7 +752,7 @@
     "kind": "phrase",
     "target": "Können Sie das bitte wiederholen?",
     "base": [
-      "Can you repeat that, please?"
+      "Can you repeat that, please? (formal)"
     ],
     "tier": 3
   }

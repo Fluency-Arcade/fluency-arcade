@@ -1364,7 +1364,8 @@
     "kind": "word",
     "target": "möchten",
     "base": [
-      "would like to"
+      "would like to",
+      "would like"
     ],
     "tier": 1
   },
@@ -1530,7 +1531,8 @@
     "kind": "word",
     "target": "sprechen",
     "base": [
-      "to speak"
+      "to speak",
+      "to talk"
     ],
     "tier": 1
   },
@@ -1539,7 +1541,8 @@
     "kind": "word",
     "target": "reden",
     "base": [
-      "to talk"
+      "to talk",
+      "to speak"
     ],
     "tier": 1
   },
@@ -1799,9 +1802,13 @@
     "kind": "word",
     "target": "der Mann",
     "base": [
-      "man"
+      "man",
+      "husband"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": [
+      "people"
+    ]
   },
   {
     "id": "die-frau.woman",
@@ -2140,7 +2147,8 @@
     "kind": "word",
     "target": "das Bad",
     "base": [
-      "bathroom"
+      "bathroom",
+      "bath"
     ],
     "tier": 1,
     "topics": [
@@ -2264,7 +2272,9 @@
     "kind": "word",
     "target": "das Flugzeug",
     "base": [
-      "airplane"
+      "airplane",
+      "plane",
+      "aeroplane"
     ],
     "tier": 1,
     "topics": [
@@ -2341,11 +2351,12 @@
     "kind": "word",
     "target": "der Fisch",
     "base": [
-      "fish (food)"
+      "fish"
     ],
     "tier": 1,
     "topics": [
-      "food"
+      "food",
+      "nature"
     ]
   },
   {
@@ -2874,7 +2885,8 @@
     "kind": "word",
     "target": "das Telefon",
     "base": [
-      "telephone"
+      "telephone",
+      "phone"
     ],
     "tier": 1
   },
@@ -2883,7 +2895,9 @@
     "kind": "word",
     "target": "das Handy",
     "base": [
-      "mobile phone"
+      "mobile phone",
+      "cell phone",
+      "mobile"
     ],
     "tier": 1,
     "everyday": true
@@ -2906,7 +2920,8 @@
     "kind": "word",
     "target": "das Foto",
     "base": [
-      "photo"
+      "photo",
+      "picture"
     ],
     "tier": 1,
     "topics": [
@@ -3152,8 +3167,7 @@
     ],
     "tier": 1,
     "topics": [
-      "nature",
-      "people"
+      "nature"
     ]
   },
   {
@@ -3224,7 +3238,8 @@
     "kind": "word",
     "target": "der Anfang",
     "base": [
-      "beginning"
+      "beginning",
+      "start"
     ],
     "tier": 1
   },
@@ -3273,7 +3288,7 @@
     "base": [
       "square",
       "seat",
-      "place (room)"
+      "space (room)"
     ],
     "tier": 1
   },
@@ -3508,9 +3523,10 @@
   {
     "id": "ihr.her",
     "kind": "word",
-    "target": "ihr (her)",
+    "target": "ihr (her, their)",
     "base": [
-      "her"
+      "her (possessive)",
+      "their"
     ],
     "tier": 1
   },
@@ -3655,7 +3671,8 @@
     "target": "vor",
     "base": [
       "in front of",
-      "before"
+      "before",
+      "ago"
     ],
     "tier": 1
   },
@@ -3967,7 +3984,8 @@
     "kind": "word",
     "target": "der Wald",
     "base": [
-      "forest"
+      "forest",
+      "woods"
     ],
     "tier": 1,
     "topics": [
@@ -3991,7 +4009,8 @@
     "kind": "word",
     "target": "das Meer",
     "base": [
-      "sea"
+      "sea",
+      "ocean"
     ],
     "tier": 1,
     "topics": [
@@ -4067,7 +4086,8 @@
     "target": "das Geschäft",
     "base": [
       "business",
-      "store"
+      "store",
+      "shop"
     ],
     "tier": 1,
     "topics": [
@@ -4080,7 +4100,8 @@
     "kind": "word",
     "target": "der Laden",
     "base": [
-      "shop"
+      "shop",
+      "store"
     ],
     "tier": 1,
     "everyday": true,
@@ -4135,7 +4156,8 @@
     "kind": "word",
     "target": "der Preis",
     "base": [
-      "price"
+      "price",
+      "prize"
     ],
     "tier": 1,
     "everyday": true,
@@ -4281,8 +4303,7 @@
     ],
     "tier": 1,
     "topics": [
-      "free-time",
-      "nature"
+      "free-time"
     ]
   },
   {
@@ -4428,7 +4449,10 @@
     "base": [
       "himself",
       "herself",
-      "themselves (reflexive)"
+      "themselves",
+      "itself",
+      "yourself (formal)",
+      "oneself"
     ],
     "tier": 2
   },
@@ -4438,7 +4462,8 @@
     "target": "jeder",
     "base": [
       "every (masculine)",
-      "each"
+      "each",
+      "everyone"
     ],
     "tier": 2
   },
@@ -5219,7 +5244,8 @@
     "kind": "word",
     "target": "klug",
     "base": [
-      "clever"
+      "clever",
+      "smart"
     ],
     "tier": 2
   },
@@ -5276,7 +5302,7 @@
     "target": "besonders",
     "base": [
       "especially",
-      "special (in particular)"
+      "particularly"
     ],
     "tier": 2
   },
@@ -5312,7 +5338,8 @@
     "kind": "word",
     "target": "grau",
     "base": [
-      "grey"
+      "grey",
+      "gray"
     ],
     "tier": 2
   },
@@ -5321,7 +5348,8 @@
     "kind": "word",
     "target": "bunt",
     "base": [
-      "colourful"
+      "colourful",
+      "colorful"
     ],
     "tier": 2
   },
@@ -5549,7 +5577,8 @@
     "kind": "word",
     "target": "der Herbst",
     "base": [
-      "autumn"
+      "autumn",
+      "fall (season)"
     ],
     "tier": 2,
     "topics": [
@@ -5681,12 +5710,13 @@
     "kind": "word",
     "target": "das Ticket",
     "base": [
-      "ticket (for an event)"
+      "ticket (for an event or a flight)"
     ],
     "tier": 2,
     "everyday": true,
     "topics": [
-      "free-time"
+      "free-time",
+      "travel"
     ]
   },
   {
@@ -5721,7 +5751,8 @@
     "kind": "word",
     "target": "das Fahrrad",
     "base": [
-      "bicycle"
+      "bicycle",
+      "bike"
     ],
     "tier": 2,
     "topics": [
@@ -5734,7 +5765,8 @@
     "kind": "word",
     "target": "die Haltestelle",
     "base": [
-      "stop (bus, tram)"
+      "stop (bus, tram)",
+      "bus stop"
     ],
     "tier": 2,
     "everyday": true,
@@ -5797,7 +5829,8 @@
     "kind": "word",
     "target": "die Bank",
     "base": [
-      "bank"
+      "bank (money)",
+      "bench"
     ],
     "tier": 2,
     "everyday": true,
@@ -5824,7 +5857,9 @@
     "kind": "word",
     "target": "die Apotheke",
     "base": [
-      "pharmacy"
+      "pharmacy",
+      "chemist's",
+      "drugstore"
     ],
     "tier": 2,
     "everyday": true,
@@ -5851,7 +5886,9 @@
     "kind": "word",
     "target": "das Kino",
     "base": [
-      "cinema"
+      "cinema",
+      "movie theater",
+      "movies"
     ],
     "tier": 2,
     "topics": [
@@ -5864,7 +5901,8 @@
     "kind": "word",
     "target": "das Theater",
     "base": [
-      "theatre"
+      "theatre",
+      "theater"
     ],
     "tier": 2,
     "topics": [
@@ -5930,7 +5968,7 @@
     "target": "die Rechnung",
     "base": [
       "bill",
-      "invoice"
+      "check (restaurant)"
     ],
     "tier": 2,
     "everyday": true,
@@ -5968,7 +6006,8 @@
     "kind": "word",
     "target": "die Hose",
     "base": [
-      "trousers"
+      "trousers",
+      "pants"
     ],
     "tier": 2,
     "topics": [
@@ -5992,7 +6031,9 @@
     "kind": "word",
     "target": "der Pullover",
     "base": [
-      "sweater"
+      "sweater",
+      "jumper",
+      "pullover"
     ],
     "tier": 2,
     "topics": [
@@ -6040,7 +6081,9 @@
     "kind": "word",
     "target": "die Mütze",
     "base": [
-      "cap"
+      "cap",
+      "hat (woolly)",
+      "beanie"
     ],
     "tier": 2,
     "topics": [
@@ -6179,7 +6222,8 @@
     "kind": "word",
     "target": "die Farbe",
     "base": [
-      "colour"
+      "colour",
+      "color"
     ],
     "tier": 2,
     "topics": [
@@ -6191,7 +6235,8 @@
     "kind": "word",
     "target": "die Zahl",
     "base": [
-      "number (quantity)"
+      "number (figure)",
+      "figure"
     ],
     "tier": 2
   },
@@ -6249,7 +6294,9 @@
     "kind": "word",
     "target": "das Bild",
     "base": [
-      "picture"
+      "picture",
+      "image",
+      "painting"
     ],
     "tier": 2,
     "topics": [
@@ -6326,7 +6373,8 @@
     "kind": "word",
     "target": "die Chance",
     "base": [
-      "chance"
+      "chance",
+      "opportunity"
     ],
     "tier": 2
   },
@@ -6459,7 +6507,10 @@
     "kind": "word",
     "target": "die Ruhe",
     "base": [
-      "quiet (silence)"
+      "quiet (silence)",
+      "calm",
+      "peace",
+      "rest"
     ],
     "tier": 2
   },
@@ -7014,7 +7065,8 @@
     "kind": "word",
     "target": "der Nachbar",
     "base": [
-      "neighbour (male)"
+      "neighbour (male)",
+      "neighbor (male)"
     ],
     "tier": 2,
     "topics": [
@@ -7087,7 +7139,8 @@
     "kind": "word",
     "target": "der Enkel",
     "base": [
-      "grandson"
+      "grandson",
+      "grandchild"
     ],
     "tier": 2,
     "topics": [
@@ -7404,7 +7457,8 @@
     "kind": "word",
     "target": "der Keller",
     "base": [
-      "basement"
+      "basement",
+      "cellar"
     ],
     "tier": 2,
     "topics": [
@@ -7501,7 +7555,8 @@
     "kind": "word",
     "target": "der Teppich",
     "base": [
-      "carpet"
+      "carpet",
+      "rug"
     ],
     "tier": 2,
     "topics": [
@@ -7576,7 +7631,8 @@
     "kind": "word",
     "target": "der Kühlschrank",
     "base": [
-      "refrigerator"
+      "refrigerator",
+      "fridge"
     ],
     "tier": 2,
     "topics": [
@@ -8219,7 +8275,8 @@
     "kind": "word",
     "target": "der Schatten",
     "base": [
-      "shadow"
+      "shadow",
+      "shade"
     ],
     "tier": 2
   },
@@ -8630,7 +8687,9 @@
     "kind": "word",
     "target": "aufräumen",
     "base": [
-      "to tidy up"
+      "to tidy up",
+      "to clean up",
+      "to tidy"
     ],
     "tier": 2,
     "topics": [
@@ -8642,7 +8701,8 @@
     "kind": "word",
     "target": "fernsehen",
     "base": [
-      "to watch television"
+      "to watch television",
+      "to watch TV"
     ],
     "tier": 2,
     "topics": [
@@ -8685,7 +8745,8 @@
     "kind": "word",
     "target": "vorhaben",
     "base": [
-      "to intend"
+      "to intend",
+      "to plan"
     ],
     "tier": 2
   },
@@ -8714,7 +8775,8 @@
     "kind": "word",
     "target": "anmachen",
     "base": [
-      "to switch on"
+      "to switch on",
+      "to turn on"
     ],
     "tier": 2
   },
@@ -8723,7 +8785,8 @@
     "kind": "word",
     "target": "ausmachen",
     "base": [
-      "to switch off"
+      "to switch off",
+      "to turn off"
     ],
     "tier": 2
   },
@@ -8744,7 +8807,8 @@
     "kind": "word",
     "target": "bezahlen",
     "base": [
-      "to pay for"
+      "to pay for",
+      "to pay"
     ],
     "tier": 2,
     "topics": [
@@ -8806,7 +8870,8 @@
     "kind": "word",
     "target": "erinnern",
     "base": [
-      "to remind"
+      "to remind",
+      "to remember (with sich)"
     ],
     "tier": 2
   },
@@ -8909,7 +8974,8 @@
     "kind": "word",
     "target": "erkennen",
     "base": [
-      "to recognise"
+      "to recognise",
+      "to recognize"
     ],
     "tier": 2
   },
@@ -8929,7 +8995,7 @@
     "base": [
       "to build"
     ],
-    "tier": 3
+    "tier": 2
   },
   {
     "id": "benutzen.to-use",
@@ -8938,7 +9004,7 @@
     "base": [
       "to use"
     ],
-    "tier": 3
+    "tier": 2
   },
   {
     "id": "beschreiben.to-describe",
@@ -8974,7 +9040,7 @@
     "base": [
       "to fall"
     ],
-    "tier": 3
+    "tier": 2
   },
   {
     "id": "folgen.to-follow",
@@ -9332,7 +9398,7 @@
     "base": [
       "to wash"
     ],
-    "tier": 3,
+    "tier": 2,
     "topics": [
       "home"
     ]
@@ -9399,10 +9465,7 @@
     "base": [
       "homeland"
     ],
-    "tier": 3,
-    "topics": [
-      "travel"
-    ]
+    "tier": 3
   },
   {
     "id": "der-boden.floor",
@@ -9424,7 +9487,7 @@
     "base": [
       "January"
     ],
-    "tier": 3
+    "tier": 2
   },
   {
     "id": "der-februar.february",
@@ -9433,7 +9496,7 @@
     "base": [
       "February"
     ],
-    "tier": 3
+    "tier": 2
   },
   {
     "id": "der-märz.march",
@@ -9442,7 +9505,7 @@
     "base": [
       "March"
     ],
-    "tier": 3
+    "tier": 2
   },
   {
     "id": "der-april.april",
@@ -9451,7 +9514,7 @@
     "base": [
       "April"
     ],
-    "tier": 3
+    "tier": 2
   },
   {
     "id": "der-mai.may",
@@ -9460,7 +9523,7 @@
     "base": [
       "May"
     ],
-    "tier": 3
+    "tier": 2
   },
   {
     "id": "der-juni.june",
@@ -9469,7 +9532,7 @@
     "base": [
       "June"
     ],
-    "tier": 3
+    "tier": 2
   },
   {
     "id": "der-juli.july",
@@ -9478,7 +9541,7 @@
     "base": [
       "July"
     ],
-    "tier": 3
+    "tier": 2
   },
   {
     "id": "der-august.august",
@@ -9487,7 +9550,7 @@
     "base": [
       "August"
     ],
-    "tier": 3
+    "tier": 2
   },
   {
     "id": "der-september.september",
@@ -9496,7 +9559,7 @@
     "base": [
       "September"
     ],
-    "tier": 3
+    "tier": 2
   },
   {
     "id": "der-oktober.october",
@@ -9505,7 +9568,7 @@
     "base": [
       "October"
     ],
-    "tier": 3
+    "tier": 2
   },
   {
     "id": "der-november.november",
@@ -9514,7 +9577,7 @@
     "base": [
       "November"
     ],
-    "tier": 3
+    "tier": 2
   },
   {
     "id": "der-dezember.december",
@@ -9523,7 +9586,7 @@
     "base": [
       "December"
     ],
-    "tier": 3
+    "tier": 2
   },
   {
     "id": "achten.to-pay-attention",
@@ -9654,12 +9717,12 @@
     "tier": 3
   },
   {
-    "id": "deutlich.distinct",
+    "id": "deutlich.clear",
     "kind": "word",
     "target": "deutlich",
     "base": [
-      "distinct",
-      "clear"
+      "clear (distinct)",
+      "distinct"
     ],
     "tier": 3
   },
@@ -9670,7 +9733,7 @@
     "base": [
       "dark"
     ],
-    "tier": 3
+    "tier": 2
   },
   {
     "id": "eng.narrow",
@@ -9722,12 +9785,13 @@
     "tier": 3
   },
   {
-    "id": "gemeinsam.joint",
+    "id": "gemeinsam.shared",
     "kind": "word",
     "target": "gemeinsam",
     "base": [
+      "shared",
       "joint",
-      "together (shared)"
+      "common"
     ],
     "tier": 3
   },
@@ -9802,7 +9866,7 @@
     "kind": "word",
     "target": "klar",
     "base": [
-      "clear",
+      "clear (obvious)",
       "obvious"
     ],
     "tier": 3
@@ -9834,7 +9898,8 @@
     "kind": "word",
     "target": "mutig",
     "base": [
-      "brave"
+      "brave",
+      "courageous"
     ],
     "tier": 3
   },
@@ -9945,12 +10010,12 @@
     ]
   },
   {
-    "id": "sorgfältig.thorough",
+    "id": "sorgfältig.careful",
     "kind": "word",
     "target": "sorgfältig",
     "base": [
-      "thorough",
-      "careful"
+      "careful (thorough)",
+      "thorough"
     ],
     "tier": 3
   },
@@ -9986,7 +10051,8 @@
     "kind": "word",
     "target": "treu",
     "base": [
-      "faithful"
+      "faithful",
+      "loyal"
     ],
     "tier": 3
   },
@@ -10013,7 +10079,9 @@
     "kind": "word",
     "target": "ungefähr",
     "base": [
-      "approximately"
+      "approximately",
+      "about",
+      "roughly"
     ],
     "tier": 3
   },
@@ -10031,7 +10099,7 @@
     "kind": "word",
     "target": "vorsichtig",
     "base": [
-      "careful",
+      "careful (cautious)",
       "cautious"
     ],
     "tier": 3
@@ -10118,7 +10186,9 @@
     "kind": "word",
     "target": "der Beruf",
     "base": [
-      "profession"
+      "profession",
+      "occupation",
+      "job"
     ],
     "tier": 3,
     "topics": [
@@ -10179,10 +10249,9 @@
     "target": "die Entschuldigung",
     "base": [
       "apology",
-      "excuse me"
+      "excuse"
     ],
-    "tier": 3,
-    "everyday": true
+    "tier": 3
   },
   {
     "id": "das-gedicht.poem",
@@ -10274,7 +10343,9 @@
     "kind": "word",
     "target": "der Hafen",
     "base": [
-      "harbour"
+      "harbour",
+      "harbor",
+      "port"
     ],
     "tier": 3,
     "topics": [
@@ -10300,7 +10371,8 @@
     "kind": "word",
     "target": "das Kissen",
     "base": [
-      "pillow"
+      "pillow",
+      "cushion"
     ],
     "tier": 3,
     "topics": [
@@ -10632,7 +10704,7 @@
     ],
     "tier": 3,
     "topics": [
-      "town"
+      "travel"
     ]
   },
   {
@@ -10847,7 +10919,9 @@
     "kind": "word",
     "target": "auswählen",
     "base": [
-      "to select"
+      "to select",
+      "to choose",
+      "to pick"
     ],
     "tier": 3
   },
@@ -10876,7 +10950,9 @@
     "target": "betrachten",
     "base": [
       "to regard",
-      "to consider"
+      "to consider",
+      "to contemplate",
+      "to look at"
     ],
     "tier": 3
   },
@@ -10912,10 +10988,11 @@
     "tier": 3
   },
   {
-    "id": "eintreten.to-step-in",
+    "id": "eintreten.to-enter",
     "kind": "word",
     "target": "eintreten",
     "base": [
+      "to enter",
       "to step in",
       "to join"
     ],
@@ -11254,7 +11331,7 @@
     "base": [
       "to rain"
     ],
-    "tier": 3,
+    "tier": 2,
     "topics": [
       "nature"
     ]

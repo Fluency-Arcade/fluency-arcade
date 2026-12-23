@@ -9,15 +9,15 @@
   },
   {
     "itemId": "das-mädchen.girl",
-    "note": "Gender surprise: das Mädchen is neuter, as every word ending in -chen is."
+    "note": "Gender surprise: das Mädchen is neuter, as are all diminutives in -chen (das Hähnchen)."
   },
   {
     "itemId": "der-rock.skirt",
-    "note": "Not rock music: der Rock is a skirt."
+    "note": "Usually a skirt, plural die Röcke; der Rock can also be rock music."
   },
   {
     "itemId": "die-brille.glasses",
-    "note": "Not bright: die Brille is a pair of glasses, and it is singular."
+    "note": "Singular in German: die Brille ist neu means the glasses are new."
   },
   {
     "itemId": "das-handy.mobile-phone",
@@ -57,7 +57,7 @@
   },
   {
     "itemId": "die-wand.wall",
-    "note": "Not wand: die Wand is a wall inside a room; a wall outside is die Mauer."
+    "note": "Die Wand is a wall of a room or building; a free-standing wall is die Mauer."
   },
   {
     "itemId": "das-brot.bread",
@@ -105,7 +105,7 @@
   },
   {
     "itemId": "der-junge.boy",
-    "note": "Weak noun: boy takes -n in cases (den Jungen), but die Jungen is just plural."
+    "note": "Weak noun: der Junge, but den Jungen, dem Jungen; the plural is die Jungen."
   },
   {
     "itemId": "die-leute.people",
@@ -325,7 +325,7 @@
   },
   {
     "itemId": "die-katze.cat",
-    "note": "Plural die Katzen: nouns on -e usually add -n or -en."
+    "note": "Plural die Katzen: nouns ending in -e usually add -n."
   },
   {
     "itemId": "der-hund.dog",
@@ -341,7 +341,7 @@
   },
   {
     "itemId": "der-name.name",
-    "note": "Weak noun: den Namen, dem Namen, but the plural is die Namen."
+    "note": "Weak noun: den Namen, dem Namen (but des Namens); the plural is die Namen."
   },
   {
     "itemId": "der-arzt.doctor",
@@ -397,7 +397,7 @@
   },
   {
     "itemId": "die-woche.week",
-    "note": "Feminine: die Woche; am Wochenende is at the weekend."
+    "note": "Feminine, plural die Wochen: nächste Woche means next week."
   },
   {
     "itemId": "das-wochenende.weekend",
@@ -405,11 +405,11 @@
   },
   {
     "itemId": "das-jahr.year",
-    "note": "Ages use no word for years old: ich bin zwanzig Jahre alt."
+    "note": "Ages can drop Jahre alt: Ich bin zwanzig (Jahre alt) means I'm twenty."
   },
   {
     "itemId": "das-frühstück.breakfast",
-    "note": "Note the stress, and that it is neuter: das Frühstück, das Mittagessen."
+    "note": "Neuter, stressed on the first syllable: das FRÜHstück. Zum Frühstück is for breakfast."
   },
   {
     "itemId": "der-montag.monday",
@@ -425,11 +425,11 @@
   },
   {
     "itemId": "gehen.to-go",
-    "note": "Means to go on foot; to go by a vehicle use fahren."
+    "note": "To go on foot; to go by vehicle is fahren."
   },
   {
     "itemId": "fahren.to-drive",
-    "note": "Means to go or drive by a vehicle: du fährst, er fährt."
+    "note": "To drive or go by vehicle: du fährst, er fährt; the perfect usually uses sein."
   },
   {
     "itemId": "kommen.to-come",
@@ -485,7 +485,7 @@
   },
   {
     "itemId": "heißen.to-be-called",
-    "note": "Ich heiße Anna means my name is Anna, not \"I am called\" in spoken German."
+    "note": "The usual way to give your name: Ich heiße Anna means my name is Anna."
   },
   {
     "itemId": "lernen.to-learn",
@@ -681,11 +681,11 @@
   },
   {
     "itemId": "versuchen.to-try",
-    "note": "To try or attempt; to try on clothes or taste food is probieren."
+    "note": "To try or attempt; to taste food is probieren, to try on clothes is anprobieren."
   },
   {
     "itemId": "vorstellen.to-introduce",
-    "note": "Means to introduce (sich vorstellen) and to imagine."
+    "note": "Ich stelle mich vor is I introduce myself; Ich stelle mir das vor is I imagine that."
   },
   {
     "itemId": "erzählen.to-tell",
@@ -709,7 +709,7 @@
   },
   {
     "itemId": "der-kaffee.coffee",
-    "note": "Said with the stress on the second syllable in German: der Kaffee."
+    "note": "Masculine: der Kaffee. Usually stressed on the first syllable, in Austria on the second."
   },
   {
     "itemId": "das-fleisch.meat",
@@ -725,7 +725,7 @@
   },
   {
     "itemId": "das-schwein.pig",
-    "note": "Both the pig and its meat: das Schweinefleisch is pork."
+    "note": "The pig, and informally its meat; the full word for pork is das Schweinefleisch."
   },
   {
     "itemId": "das-schaf.sheep",
@@ -801,7 +801,7 @@
   },
   {
     "itemId": "der-laden.shop",
-    "note": "A small shop; shutters are der Fensterladen."
+    "note": "A shop, plural die Läden; der Laden can also be a shutter (der Fensterladen)."
   },
   {
     "itemId": "das-geschäft.business",
@@ -845,7 +845,7 @@
   },
   {
     "itemId": "der-arm.arm",
-    "note": "A body part; an arm is also der Arm, and arm without article means poor."
+    "note": "The body part, plural die Arme; lowercase arm means poor."
   },
   {
     "itemId": "arm.poor",
@@ -901,11 +901,11 @@
   },
   {
     "itemId": "nur.only",
-    "note": "Only; also nur noch means only still: Es gibt nur noch ein Brot."
+    "note": "Only; nur noch means only ... left: Es gibt nur noch ein Brot (only one loaf left)."
   },
   {
     "itemId": "sehr.very",
-    "note": "Very; before a verb it is viel: Ich mag das sehr means I like it a lot."
+    "note": "Very; with a verb it means a lot: Ich mag das sehr means I like it a lot."
   },
   {
     "itemId": "viel.much",
@@ -957,7 +957,7 @@
   },
   {
     "itemId": "nie.never",
-    "note": "Never, like nicht ever: Ich bin nie müde means I am never tired."
+    "note": "Never; no extra nicht needed: Ich bin nie müde means I am never tired."
   },
   {
     "itemId": "oft.often",
@@ -1025,7 +1025,7 @@
   },
   {
     "itemId": "was.what",
-    "note": "What; also used for something: Was ist das? means what is that?"
+    "note": "What: Was ist das? means what is that? In casual speech was can also mean something."
   },
   {
     "itemId": "wer.who",
@@ -1169,7 +1169,7 @@
   },
   {
     "itemId": "das-bein.leg",
-    "note": "The leg; the foot is der Fuß, plural die Beine."
+    "note": "The leg, plural die Beine; the foot is der Fuß."
   },
   {
     "itemId": "das-auge.eye",
@@ -1177,7 +1177,7 @@
   },
   {
     "itemId": "das-ohr.ear",
-    "note": "The ear: Ohren is plural; not related to the word for hear."
+    "note": "The ear, plural die Ohren: Meine Ohren tun weh means my ears hurt."
   },
   {
     "itemId": "der-mund.mouth",
@@ -1209,7 +1209,7 @@
   },
   {
     "itemId": "der-unfall.accident",
-    "note": "An accident: ein Unfall; in an emergency call der Notruf."
+    "note": "An accident, plural die Unfälle; the emergency number is der Notruf (112)."
   },
   {
     "itemId": "die-polizei.police",
@@ -1221,7 +1221,7 @@
   },
   {
     "itemId": "gefährlich.dangerous",
-    "note": "Dangerous: gefährlich ending in -lich, as in many adjectives."
+    "note": "Dangerous; the noun is die Gefahr (danger)."
   },
   {
     "itemId": "vorsichtig.careful",

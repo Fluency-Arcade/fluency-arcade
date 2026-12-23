@@ -31,21 +31,21 @@
     "id": "grammar.present",
     "kind": "grammar",
     "target": "-e/-st/-t/-en",
-    "base": "present tense, regular verbs",
+    "base": "present tense: the verb endings",
     "tier": 1
   },
   {
     "id": "grammar.possessive",
     "kind": "grammar",
-    "target": "mein/dein/sein/ihr",
-    "base": "my, your, his, her",
+    "target": "mein/dein/sein/ihr/unser",
+    "base": "my, your, his, her, our",
     "tier": 1
   },
   {
     "id": "grammar.du-sie",
     "kind": "grammar",
-    "target": "du/Sie",
-    "base": "you: informal du and formal Sie",
+    "target": "du/ihr/Sie",
+    "base": "you: informal du, plural ihr and formal Sie",
     "tier": 1
   },
   {
