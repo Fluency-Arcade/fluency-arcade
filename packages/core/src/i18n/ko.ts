@@ -690,11 +690,10 @@ export const ko = {
       account: "계정",
       about: "정보",
       feedback: "의견 보내기",
-      playerLang: "사용 언어",
-      playerLangAria: "사용 언어: {language}. 바꾸기",
     },
     playerLang: {
       title: "사용 언어",
+      buttonAria: "사용 언어: {language}. 바꾸기",
       label: "내가 쓰는 언어",
       cancel: "취소",
       save: "저장",

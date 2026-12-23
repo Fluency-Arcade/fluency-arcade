@@ -678,11 +678,10 @@ export const es = {
       account: "CUENTA",
       about: "ACERCA DE",
       feedback: "ENVIAR COMENTARIOS",
-      playerLang: "HABLO",
-      playerLangAria: "Hablo: {language}. Cambiar",
     },
     playerLang: {
       title: "HABLO",
+      buttonAria: "Hablo: {language}. Cambiar",
       label: "El idioma que hablas",
       cancel: "CANCELAR",
       save: "GUARDAR",

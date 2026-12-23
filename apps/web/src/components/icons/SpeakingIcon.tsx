@@ -1,4 +1,4 @@
-/** The account menu's I SPEAK row: a pixel head in profile, speaking. */
+/** I SPEAK on the language step: a pixel head in profile, speaking. */
 export function SpeakingIcon({ className }: { className?: string }) {
   return (
     <svg

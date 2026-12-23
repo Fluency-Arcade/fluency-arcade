@@ -1,4 +1,3 @@
-import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
 import { useTranslations } from "next-intl";
 import { Suspense, use } from "react";
 
@@ -14,7 +13,6 @@ import {
   DailyRowFallback,
   FeedbackRow,
   LanguageRow,
-  PlayerLangRow,
 } from "./MenuRows";
 import { SoundMenuRow } from "./SoundMenuRow";
 
@@ -22,7 +20,7 @@ import a from "./account.module.css";
 
 /**
  * The account menu's contents (round 47, AcFinalMenu): the account's name,
- * I SPEAK with the player language (#1059), on a phone the SOUND setting
+ * on a phone the SOUND setting
  * (round 54), then shortcuts to the
  * Wordbook, the daily challenge, the language step and
  * the account page, SEND FEEDBACK (#1109), then SIGN OUT. The Wordbook's
@@ -31,8 +29,6 @@ import a from "./account.module.css";
  */
 export function AccountMenu({
   name,
-  playerLang,
-  onPlayerLang,
   stats,
   wordbookHref,
   signOutFailed,
@@ -40,10 +36,6 @@ export function AccountMenu({
   onSignOut,
 }: {
   name: string;
-  /** The player language, read with the page. */
-  playerLang: InterfaceLang;
-  /** I SPEAK was chosen: its dialog opens over the page, the menu closing. */
-  onPlayerLang: () => void;
   /** The missed count and today's daily challenge, streamed after the page. */
   stats: Promise<AccountStats | null>;
   /** Where the Wordbook row leads (`useWordbookHref`). */
@@ -62,7 +54,6 @@ export function AccountMenu({
         <AccountInitial name={name} large />
         <span className={a.menuName}>{name.toUpperCase()}</span>
       </div>
-      <PlayerLangRow lang={playerLang} onOpen={onPlayerLang} />
       <SoundMenuRow />
       <Suspense
         fallback={

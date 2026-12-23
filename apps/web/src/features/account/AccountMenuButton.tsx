@@ -1,6 +1,5 @@
 "use client";
 
-import { DEFAULT_INTERFACE_LANG } from "@fluency-arcade/core/i18n/interfaceLangs";
 import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 
@@ -11,11 +10,10 @@ import { Menu } from "../../components/ui/Menu";
 import { useWordbookHref } from "../wordbook/useWordbookHref";
 import { AccountChip } from "./AccountChip";
 import { AccountMenu } from "./AccountMenu";
-import { PlayerLangDialog } from "./PlayerLangDialog";
 
 import a from "./account.module.css";
 
-/** A signed-in corner: the account chip, opening the account menu's shortcuts and SIGN OUT, and I SPEAK's dialog. */
+/** A signed-in corner: the account chip, opening the account menu's shortcuts and SIGN OUT. */
 export function AccountMenuButton({
   account,
   name,
@@ -30,10 +28,7 @@ export function AccountMenuButton({
 
   const [signOutFailed, setSignOutFailed] = useState(false);
   const chip = useRef<HTMLButtonElement>(null);
-  const [playerLangOpen, setPlayerLangOpen] = useState(false);
-  const { stats, playerLang } = useScreenAccount();
-  // Read with the page for an account; the default only outside one.
-  const lang = playerLang ?? DEFAULT_INTERFACE_LANG;
+  const { stats } = useScreenAccount();
   const wordbookHref = useWordbookHref(packId);
   const accountAria = t("account.accountAria", { name });
 
@@ -54,8 +49,6 @@ export function AccountMenuButton({
       >
         <AccountMenu
           name={name}
-          playerLang={lang}
-          onPlayerLang={() => setPlayerLangOpen(true)}
           stats={stats}
           wordbookHref={wordbookHref}
           signOutFailed={signOutFailed}
@@ -67,13 +60,6 @@ export function AccountMenuButton({
           }}
         />
       </Menu>
-      {playerLangOpen && (
-        <PlayerLangDialog
-          lang={lang}
-          onClose={() => setPlayerLangOpen(false)}
-          returnFocus={chip}
-        />
-      )}
     </>
   );
 }
