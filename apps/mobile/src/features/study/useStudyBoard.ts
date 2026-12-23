@@ -78,19 +78,22 @@ export function useStudyBoard(
   const storedTopic = asked.topic ?? settings.studyTopic[packId] ?? "all";
   // Fixed as the screen opens, from the shelf, the topic and a link's TYPE,
   // so no other row's step changes it.
-  const [openedOn] = useState(() => {
+  const [{ openedOn, openedTopic }] = useState(() => {
     const topic = boardTopic(topics, storedTopic);
     const opened = openingSet(opening, shelf, topic);
 
-    return asked.type
-      ? typeOpeningSet(opened, asked.type, {
-          shelf,
-          link: linked,
-          direction: settings.studyDirection,
-          difficulty: settings.difficulty,
-          topic,
-        })
-      : opened;
+    return {
+      openedTopic: storedTopic,
+      openedOn: asked.type
+        ? typeOpeningSet(opened, asked.type, {
+            shelf,
+            link: linked,
+            direction: settings.studyDirection,
+            difficulty: settings.difficulty,
+            topic,
+          })
+        : opened,
+    };
   });
   const [set, setSet] = useState(openedOn);
   // Until the player steps DIRECTION, a DUE opening takes the way with
@@ -111,6 +114,7 @@ export function useStudyBoard(
     difficulty: settings.difficulty,
     topics,
     storedTopic,
+    openedTopic,
   });
 
   const pickDirection = (d: StudyDirection) => {

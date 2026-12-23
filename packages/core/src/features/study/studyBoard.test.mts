@@ -72,6 +72,7 @@ const state = (over: Partial<BoardState>): BoardState => ({
   difficulty: "normal",
   topics: ["food", "home"],
   storedTopic: "all",
+  openedTopic: "all",
   ...over,
 });
 
@@ -182,12 +183,32 @@ describe("studyBoard with a topic", () => {
             both: deck(15, 15, 3),
           },
         },
+        openedTopic: "food",
         storedTopic: "food",
       }),
     );
 
     assert.equal(board.choice.direction, "toTarget");
     assert.equal(board.count, 3);
+  });
+
+  it("keeps the opening way when TOPIC changes, as it is decided once", () => {
+    const board = studyBoard(
+      state({
+        shelf: {
+          ...shelf,
+          dueDecks: {
+            toTarget: deck(3, 3, 3),
+            toBase: deck(12),
+            both: deck(15, 15, 3),
+          },
+        },
+        openedTopic: "all",
+        storedTopic: "food",
+      }),
+    );
+
+    assert.equal(board.choice.direction, "toBase");
   });
 
   it("plays ALL for a topic the pack doesn't offer", () => {

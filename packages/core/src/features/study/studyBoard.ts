@@ -181,11 +181,13 @@ export type BoardState = {
   /** The topics the pack offers (`offeredTopics` with WORDS; none: no TOPIC row), and the remembered TOPIC: a topic id, or `all`. */
   topics: readonly Topic[];
   storedTopic: string;
+  /** The remembered TOPIC as the screen opened, which a DUE opening's way is decided by, once. */
+  openedTopic: string;
 };
 
 /**
  * The board as shown: DIRECTION's single way (a DUE opening takes the way
- * with cards (in the topic) due when the remembered one has none, until DIRECTION is
+ * with cards (in the topic it opened on) due when the remembered one has none, until DIRECTION is
  * stepped), BOTH only under Flashcards, TYPE back to Flashcards for a deck
  * too small for the drill, SIZE at `STUDY.size` (all of a game over's
  * missed words) held to the deck; TOPIC (#1245) narrowing every deck to
@@ -197,12 +199,13 @@ export type BoardState = {
 export function studyBoard(s: BoardState) {
   const { shelf, link, set, difficulty } = s;
   const topic = boardTopic(s.topics, s.storedTopic);
+  const openedTopic = boardTopic(s.topics, s.openedTopic);
   const single =
     s.wayPicked || s.openedOn !== "due" || shelf === null
       ? s.remembered
       : openingWay(s.remembered, {
-          toTarget: topicDeck(shelf.dueDecks.toTarget, topic).words,
-          toBase: topicDeck(shelf.dueDecks.toBase, topic).words,
+          toTarget: topicDeck(shelf.dueDecks.toTarget, openedTopic).words,
+          toBase: topicDeck(shelf.dueDecks.toBase, openedTopic).words,
         });
   const direction: StudyDirection =
     s.both && s.storedType === "flashcards" ? "both" : single;
