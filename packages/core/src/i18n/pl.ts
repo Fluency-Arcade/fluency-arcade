@@ -678,11 +678,10 @@ export const pl = {
       account: "KONTO",
       about: "O APLIKACJI",
       feedback: "WYŚLIJ OPINIĘ",
-      playerLang: "MÓJ JĘZYK",
-      playerLangAria: "Mój język: {language}. Zmień",
     },
     playerLang: {
       title: "MÓJ JĘZYK",
+      buttonAria: "Mój język: {language}. Zmień",
       label: "Język, którym mówisz",
       cancel: "ANULUJ",
       save: "ZAPISZ",

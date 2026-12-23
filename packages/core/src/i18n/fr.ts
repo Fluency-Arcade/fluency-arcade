@@ -705,11 +705,10 @@ export const fr = {
       account: "COMPTE",
       about: "À PROPOS",
       feedback: "ENVOYER UN AVIS",
-      playerLang: "JE PARLE",
-      playerLangAria: "Je parle : {language}. Changer",
     },
     playerLang: {
       title: "JE PARLE",
+      buttonAria: "Je parle : {language}. Changer",
       label: "La langue que tu parles",
       cancel: "ANNULER",
       save: "ENREGISTRER",

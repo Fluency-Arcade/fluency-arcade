@@ -4,6 +4,7 @@ import { Brand } from "@/components/Brand";
 import { InterfaceText } from "@/i18n/InterfaceText";
 import { getCurrentUser } from "@/server/data/user";
 
+import { PlayerLangButton, PlayerLangFocus } from "../account/PlayerLangButton";
 import { LegalLinks } from "../legal/LegalLinks";
 import { ChosenPackProvider } from "./ChosenPack";
 import { LanguageStep } from "./LanguageStep";
@@ -12,7 +13,7 @@ import { readPlayerLang } from "./server/playerLang";
 /**
  * The language step inside its page's Suspense hole: the courses for the
  * player language, with the step's words in it (ADR 0037), whatever the
- * chosen course's language.
+ * chosen course's language. A signed-in player changes it there with I SPEAK.
  */
 export async function LanguageStepScreen({
   packId,
@@ -22,18 +23,22 @@ export async function LanguageStepScreen({
   packId: string | null;
   withBack?: boolean;
 }) {
-  const lang = await readPlayerLang(await getCurrentUser());
+  const user = await getCurrentUser();
+  const lang = await readPlayerLang(user);
 
   return (
     <ChosenPackProvider packId={packId}>
-      <InterfaceText lang={lang}>
-        <LanguageStep
-          withBack={withBack}
-          courses={coursesFor(lang).map((p) => p.id)}
-          brand={<Brand place="languageStep" />}
-          legalLinks={<LegalLinks locale={lang} />}
-        />
-      </InterfaceText>
+      <PlayerLangFocus>
+        <InterfaceText lang={lang}>
+          <LanguageStep
+            withBack={withBack}
+            courses={coursesFor(lang).map((p) => p.id)}
+            brand={<Brand place="languageStep" />}
+            playerLang={user && <PlayerLangButton lang={lang} />}
+            legalLinks={<LegalLinks locale={lang} />}
+          />
+        </InterfaceText>
+      </PlayerLangFocus>
     </ChosenPackProvider>
   );
 }

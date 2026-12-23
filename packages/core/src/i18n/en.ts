@@ -829,13 +829,11 @@ export const en = {
       about: "ABOUT",
       /** Opens the feedback form (`feedback`). */
       feedback: "SEND FEEDBACK",
-      /** The player language row (#1059); its value is the language's own name. */
-      playerLang: "I SPEAK",
-      playerLangAria: "I speak: {language}. Change",
     },
-    /** I SPEAK's dialog: the language the player speaks, which their courses are for. */
+    /** I SPEAK's dialog: the language the player speaks, which their courses are for. Its button on the language step names the language in its own words (#1219). */
     playerLang: {
       title: "I SPEAK",
+      buttonAria: "I speak: {language}. Change",
       label: "The language you speak",
       cancel: "CANCEL",
       save: "SAVE",

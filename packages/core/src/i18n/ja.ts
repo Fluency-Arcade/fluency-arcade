@@ -692,11 +692,10 @@ export const ja = {
       account: "アカウント",
       about: "このゲームについて",
       feedback: "フィードバックを送る",
-      playerLang: "私が話す言語",
-      playerLangAria: "私が話す言語：{language}。変更する",
     },
     playerLang: {
       title: "私が話す言語",
+      buttonAria: "私が話す言語：{language}。変更する",
       label: "あなたが話す言語",
       cancel: "キャンセル",
       save: "保存",
