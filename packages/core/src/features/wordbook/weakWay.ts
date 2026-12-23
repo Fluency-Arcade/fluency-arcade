@@ -85,10 +85,20 @@ function answerWay(row: WayRow): AnswerWay | null {
  * Guard's, where its PLAY would have nothing to open.
  */
 function answerCandidates(rows: readonly WayRow[], gaps: boolean): Candidate[] {
-  const byWay = Map.groupBy(rows, answerWay);
-  const shares = new Map(
-    ANSWER_WAYS.map((way) => [way, shareOf(byWay.get(way) ?? [])]),
+  // Loops rather than Map.groupBy, which the mobile app's Hermes lacks.
+  const shares = new Map<AnswerWay, Share>(
+    ANSWER_WAYS.map((way) => [way, { right: 0, total: 0 }]),
   );
+
+  for (const row of rows) {
+    const way = answerWay(row);
+    const share = way && shares.get(way);
+
+    if (share) {
+      share.total += 1;
+      share.right += row.outcome === "correct" ? 1 : 0;
+    }
+  }
 
   return ANSWER_WAYS.flatMap((way): Candidate[] => {
     if (way === "gap" && !gaps) {
@@ -130,9 +140,8 @@ const answeredBy = (row: WayRow): "type" | "pick" | null =>
  * from four is easier: the items answered both ways, enough of them.
  */
 function typingCandidate(rows: readonly WayRow[]): Candidate[] {
-  const byWay = Map.groupBy(rows, answeredBy);
-  const typed = byWay.get("type") ?? [];
-  const picked = byWay.get("pick") ?? [];
+  const typed = rows.filter((r) => answeredBy(r) === "type");
+  const picked = rows.filter((r) => answeredBy(r) === "pick");
   const pickedItems = new Set(picked.map((r) => r.itemId));
   const both = new Set(
     typed.map((r) => r.itemId).filter((id) => pickedItems.has(id)),
@@ -151,8 +160,15 @@ function typingCandidate(rows: readonly WayRow[]): Candidate[] {
     : [];
 }
 
-/** Whether a gap reaches its limit, with room for floating point (70% - 60% is a hair under 0.1). */
-const weakEnough = (gap: number, limit: number) => gap > limit - 1e-9;
+/** Room for floating point when gaps are compared: 70% - 60% is a hair under 0.1. */
+const TOLERANCE = 1e-9;
+
+/** Whether a gap reaches its limit. */
+const weakEnough = (gap: number, limit: number) => gap > limit - TOLERANCE;
+
+/** Bigger gaps first; gaps equal but for floating point tie. */
+const byGap = (a: Candidate, b: Candidate) =>
+  Math.abs(b.gap - a.gap) < TOLERANCE ? 0 : b.gap - a.gap;
 
 /**
  * The way with the biggest gap of those weak enough to show, ties in
@@ -174,7 +190,7 @@ export function weakWay(
     ...typingCandidate(recent),
   ]
     // A stable sort keeps the ways' order on a tie.
-    .sort((a, b) => b.gap - a.gap)
+    .sort(byGap)
     .at(0);
 
   return weak

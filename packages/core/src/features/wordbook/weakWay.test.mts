@@ -156,6 +156,17 @@ describe("weakWay", () => {
     );
   });
 
+  it("keeps a tie in the table's order when floating point splits it", () => {
+    // Both gaps are 0.45: 35/70 - 1/20 and 33/60 - 3/30.
+    const rows = [
+      ...ws("toTarget", 20, 1),
+      ...ws("toBase", 30, 3),
+      ...rounds(40, 32, { kind: "gap" }),
+    ];
+
+    assert.equal(weakWay(rows, NOW, ON)?.way, "toTarget");
+  });
+
   /** `n` items, `ids` `<tag>0`…, answered once each `by` in `game`, `right` of them right. */
   const each = (
     tag: string,
