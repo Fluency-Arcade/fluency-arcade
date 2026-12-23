@@ -146,9 +146,14 @@
   border: 2px solid var(--player-ink);
 }
 
-/* A short phone screen, as with the keyboard up (#1217): the answer's boxes
-   are shorter, keeping their width. */
+/* A phone: the boxes sit a little closer, so a time's four fit 320px, and
+   on a short screen, as with the keyboard up, they are shorter, keeping
+   their width (#1217). */
 @media (width < 600px) {
+  .cells {
+    gap: 5px;
+  }
+
   @container duel (height < 472px) {
     .field .cell {
       height: calc(60px * var(--t));

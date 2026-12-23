@@ -889,7 +889,7 @@ button.say:hover:not([aria-disabled="true"]) {
   .strip {
     --t: calc(0.8 * var(--s));
 
-    padding-inline: 10px;
+    padding-inline: 6px;
   }
 
   .ticketSpot {
@@ -926,20 +926,25 @@ button.say:hover:not([aria-disabled="true"]) {
   .ticketBody {
     flex: 1;
     align-items: center;
-    padding-inline: 8px;
+    padding-inline: 4px;
   }
 
   .ticketAsk {
     align-self: flex-start;
   }
 
+  /* A time's or a date's four boxes fit the narrowest phone, 320px (#1217). */
   .barcode {
-    width: 24px;
-    margin-inline-end: 8px;
+    width: 16px;
+    margin-inline-end: 6px;
   }
 
   .stub {
-    padding-inline: 8px;
+    padding-inline: 6px;
+  }
+
+  .stubKind {
+    letter-spacing: 0;
   }
 
   .pickGroup {
@@ -1058,11 +1063,11 @@ button.say:hover:not([aria-disabled="true"]) {
 
     .strip {
       min-height: 0;
-      padding: 4px 6px 6px;
+      padding-block: 4px 6px;
     }
 
     .stub {
-      padding: 6px;
+      padding-block: 6px;
     }
 
     .ticketBody {
@@ -1071,8 +1076,7 @@ button.say:hover:not([aria-disabled="true"]) {
     }
 
     .barcode {
-      width: 16px;
-      margin: 6px 6px 6px 0;
+      margin-block: 6px;
     }
   }
 }
