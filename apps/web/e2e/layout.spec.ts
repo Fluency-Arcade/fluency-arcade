@@ -1230,7 +1230,9 @@ test("Gap Guard's options keep their text size and height when a wrong one is pi
   await page.clock.install();
   await page.goto("/arcade/gap-guard");
   // Letters set wide, so whichever row is dealt has to shrink.
-  await page.addStyleTag({ content: "main button { letter-spacing: 2em }" });
+  const wide = await page.addStyleTag({
+    content: "main button { letter-spacing: 2em }",
+  });
 
   const start = page.getByRole("button", { name: en.start });
   const main = page.getByRole("main");
@@ -1266,12 +1268,14 @@ test("Gap Guard's options keep their text size and height when a wrong one is pi
   await expect(options.nth(wrong).locator("s")).toBeVisible();
   expect(await optionSizes(options)).toEqual(before);
 
+  // With its letters back to normal, a resize measures the judged row again.
+  await wide.evaluate((style) => {
+    style.parentNode?.removeChild(style);
+  });
   await page.setViewportSize({ width: 390, height: 800 });
-  const [first, ...rest] = await optionSizes(options);
-
-  for (const option of rest) {
-    expect(option).toEqual(first);
-  }
+  await expect
+    .poll(async () => (await optionSizes(options)).map(({ text }) => text))
+    .not.toContain(before[0].text);
 });
 
 // The language's name and the footer's row of the other languages fit a 320px phone (#1238).
