@@ -302,6 +302,9 @@ export const pl = {
     result: "WYNIK {score} · OBSŁUŻONO {served}",
     noTicket: "BEZ BILETU · {n}",
     served: "OBSŁUŻONO · {n}",
+    pickStep: "Wybierz odpowiedź spośród czterech na bilecie",
+    hardAskStep:
+      "Podróżny mówi godzinę, datę, sumę, cenę lub liczbę, bez napisów",
     appDone: "GOTOWE",
     appRule:
       "Godziny można podać w obu systemach: 3:45 po południu to 03:45 albo 15:45. Daty można podać w obu kolejnościach: 4 grudnia to 04/12 albo 12/04. Suma, cena i liczba to jedna liczba całkowita. Naciśnij JESZCZE RAZ, żeby posłuchać ponownie, albo WOLNIEJ, żeby usłyszeć wolniej.",
@@ -576,7 +579,7 @@ export const pl = {
     numbers: {
       steps: [
         "Podróżny pyta o godzinę, datę, sumę, cenę lub liczbę",
-        "Wpisz cyfry na bilecie albo wybierz spośród czterech",
+        "Wpisz cyfry na bilecie",
         "Dobra odpowiedź drukuje bilet. Zła lub za wolna łamie serce",
       ],
       rule: "Godziny można podać w obu systemach: 3:45 po południu to 03:45 albo 15:45. Daty można podać w obu kolejnościach: 4 grudnia to 04/12 albo 12/04. Suma, cena i liczba to jedna liczba całkowita. Naciśnij JESZCZE RAZ, żeby posłuchać ponownie, albo WOLNIEJ, żeby usłyszeć wolniej: spacja powtarza, gdy bilet jest pusty, a S zawsze odtwarza wolniej.",

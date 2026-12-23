@@ -8,7 +8,7 @@
  * (`./counters.ts`).
  */
 import { RULES } from "../../../config/game.ts";
-import { shuffle } from "../../../lib/random.ts";
+import { seededRandom, shuffle } from "../../../lib/random.ts";
 import type { LanguagePack, PackMeta } from "../../../packs/types.ts";
 import {
   answerLang,
@@ -244,7 +244,7 @@ function drawOfKind(
 const CHOICE_TRIES = 200;
 
 /**
- * A round's four answers for PICK (#839), shuffled: the one said and three
+ * A round's four answers at EASY (#1248), shuffled: the one said and three
  * close wrong answers (`closeAnswers`, #963), as its boxes would show them,
  * none an answer the round takes (a time's other clock, a date's other
  * order). Only a kind too small to give three close ones at the stage is
@@ -300,24 +300,34 @@ export function numberKindOf(round: Round): NumberKind {
   return round.number;
 }
 
-/** How a duel deals: at which difficulty, and whether its answers are picked from four (PICK, #839) or typed. */
-interface DealSettings {
-  difficulty: Difficulty;
-  pick: boolean;
-}
+/**
+ * How Ticket office's difficulty plays (#1248): EASY picks from four at its
+ * own time; NORMAL and HARD type, HARD with the prompt heard and not
+ * written, at NORMAL's time, as taking the words away is HARD enough.
+ */
+const DEALS = {
+  easy: { pick: true, written: true, time: "easy" },
+  normal: { pick: false, written: true, time: "normal" },
+  hard: { pick: false, written: false, time: "normal" },
+} as const satisfies Record<
+  Difficulty,
+  { pick: boolean; written: boolean; time: Difficulty }
+>;
 
 /**
  * The round for a prompt: said once before the fuse starts (written out
- * too, for a pack with a spelling module, #878; a sum shown with + and −, #964), answered in digits, or with `choices` (PICK) picked from four of its kind drawn by
- * these settings. It plays at its ANSWER BY's time at the difficulty's (#867).
+ * too, for a pack with a spelling module, #878, except at HARD; a sum shown
+ * with + and −, #964), answered in digits, or at EASY picked from four of
+ * its kind drawn by `choices`. It plays at its difficulty's time (#867).
  */
 function numberRound(
   pack: LanguagePack,
   prompt: NumberPrompt,
   say: SayNumber,
-  { difficulty, pick: picked }: DealSettings,
-  choices?: DrawSettings,
+  difficulty: Difficulty,
+  choices: DrawSettings,
 ): Round {
+  const deal = DEALS[difficulty];
   const { target } = pack.meta;
   const spelled = spellPrompt(pack, prompt, SUM_SYMBOLS);
   const shown =
@@ -344,12 +354,15 @@ function numberRound(
     reveal: langText(target, shownAnswer(prompt.kind, digits)),
     answerLang: answerLang(target),
     spoken: true,
-    ...(spelled && { written: true }),
+    ...(spelled && deal.written && { written: true }),
     number: prompt.kind,
-    fuse: { of: picked ? "numbers-pick" : "numbers-type", difficulty },
+    fuse: {
+      of: deal.pick ? "numbers-pick" : "numbers-type",
+      difficulty: deal.time,
+    },
   };
 
-  return choices
+  return deal.pick
     ? {
         ...round,
         options: numberChoices(pack, prompt, round, shown.twelveHour, choices),
@@ -357,18 +370,27 @@ function numberRound(
     : round;
 }
 
-/** The ready screen's round: always 3:45 in the afternoon, at the time the first round will have. */
+/**
+ * The ready screen's round: always 3:45 in the afternoon, played as the
+ * first round will be, at EASY with the same four answers every call.
+ */
 export const sampleNumberRound = (
   pack: LanguagePack,
   say: SayNumber,
-  deal: DealSettings = { difficulty: "normal", pick: false },
+  difficulty: Difficulty = "normal",
 ): Round =>
-  numberRound(pack, { kind: "time", hour: 15, minute: 45 }, say, deal);
+  numberRound(pack, { kind: "time", hour: 15, minute: 45 }, say, difficulty, {
+    stage: 1,
+    difficulty,
+    // A time's answers fall on no date: any year will do.
+    year: 2000,
+    random: seededRandom("ticket-office:sample"),
+  });
 
 /**
  * A Numbers duel's draw: a fresh prompt each round, in random order, at the
- * difficulty's rules and time (#867), typed or with `pick` (PICK, #839)
- * picked from four. It counts right answers as they settle to know the
+ * difficulty's rules and time (#867), picked from four at EASY and typed
+ * at NORMAL and HARD (#1248). It counts right answers as they settle to know the
  * stage, since a solo stage clears with the rival's last heart
  * (`RULES.startHearts` right answers).
  */
@@ -379,12 +401,10 @@ export function startNumberDraw(
     year,
     difficulty = "normal",
     random = Math.random,
-    pick: picked = false,
   }: {
     year: number;
     difficulty?: Difficulty;
     random?: () => number;
-    pick?: boolean;
   },
 ): RoundDraw {
   let right = 0;
@@ -402,8 +422,8 @@ export function startNumberDraw(
         pack,
         drawNumberPrompt({ ...settings, meta: pack.meta }),
         say,
-        { difficulty, pick: picked },
-        picked ? settings : undefined,
+        difficulty,
+        settings,
       );
     },
     // Number prompts are generated: there are no due items to work in.

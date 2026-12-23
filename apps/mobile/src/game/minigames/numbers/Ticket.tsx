@@ -26,12 +26,12 @@ const ticketNo = (roundNo: number) => String(roundNo + 1).padStart(2, "0");
 /** Printed PAID, the ticket lifts to the traveller (the web's `lift`). */
 const LIFT = { ms: 360, steps: 4, y: -24 };
 
-/** The four blank answers of PICK's ready ticket: shown blank before the first round. */
+/** The four blank answers of EASY's ready ticket: shown blank before the first round. */
 const BLANK_PICKS = ["1", "2", "3", "4"];
 
 /**
  * The ready screen's ticket in the printer: blank and greyed out, ANSWER
- * WHAT THEY ASK FOR, with the boxes or, given PICK's `sample` round (#1038),
+ * WHAT THEY ASK FOR, with the boxes or, given EASY's `sample` round (#1248),
  * four blank answers, so the ticket keeps its height as the round starts.
  */
 export function BlankTicket({ sample }: { sample: Round | null }) {
@@ -62,8 +62,8 @@ export function BlankTicket({ sample }: { sample: Round | null }) {
 /**
  * The round's ticket (round 63, `Tk63Tickets`): the stub shows the kind and
  * the ticket's number, the line the question (not while `folded`, the
- * keyboard up on a short phone, #1173), then the answer boxes, or with
- * PICK four answers (#1038). A right
+ * keyboard up on a short phone, #1173), then the answer boxes, or
+ * at EASY four answers (#1248). A right
  * answer prints it PAID and lifts it to the traveller; a miss makes it VOID,
  * with what it was under it, after TOO SLOW on a time-out (round 68). The
  * screen reader hears "Right" or "Wrong, it was 03:45".
@@ -142,7 +142,7 @@ export function Ticket({
   );
 }
 
-/** The ticket's answer row: the boxes the digits are typed in, or with PICK (#1038) four answers of the round's kind, two by two, picked by a tap. */
+/** The ticket's answer row: the boxes the digits are typed in, or at EASY (#1248) four answers of the round's kind, two by two, picked by a tap. */
 function TicketAnswer({
   roundNo,
   ...controls
@@ -163,7 +163,7 @@ function TicketAnswer({
 }
 
 /**
- * PAID or VOID, stamped over the question, or with PICK (#1038) `above`
+ * PAID or VOID, stamped over the question, or at EASY (#1248) `above`
  * it on the ticket's top edge, so it covers neither the question nor an
  * answer.
  * Read out as `said`.
@@ -241,7 +241,7 @@ const styles = StyleSheet.create({
     borderColor: colors.playerInk,
   },
   onEdge: { position: "absolute", top: -18, right: 19 },
-  // PICK's (#1038): on the ticket's top edge, above the question, so it covers neither the question nor an answer in any language.
+  // EASY's (#1248): on the ticket's top edge, above the question, so it covers neither the question nor an answer in any language.
   aboveTicket: {
     position: "absolute",
     bottom: "100%",

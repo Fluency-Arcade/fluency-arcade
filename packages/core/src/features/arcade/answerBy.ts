@@ -8,13 +8,16 @@ import type { RaceText } from "../../game/minigames/typing-race/raceText.ts";
 import type { AnswerBy } from "../../game/types.ts";
 import { type ArcadeGame, ownOrShared } from "./arcadeGames.ts";
 
+/** The arcade games answered by the player's choice: Ticket office is answered by its difficulty (#1248). */
+type AnswerByGame = Exclude<ArcadeGame, "numbers">;
+
 /**
  * The ways a game can be answered with this text: Avalanche run is typed
- * only; Wordbies, Ticket office and Dance-off's words typed or picked; Dance-off's
+ * only; Wordbies and Dance-off's words typed or picked; Dance-off's
  * sentences built from tiles too.
  */
 export function answerBySteps(
-  game: ArcadeGame,
+  game: AnswerByGame,
   text: RaceText,
 ): readonly AnswerBy[] {
   if (game === "typing-race") {
@@ -28,7 +31,7 @@ export function answerBySteps(
 
 /** The way a game is answered: the remembered one (null before the player first sets it) where the game offers it with this text, else TYPE. */
 export const answerBy = (
-  game: ArcadeGame,
+  game: AnswerByGame,
   text: RaceText,
   remembered: string | null,
 ): AnswerBy => ownOrShared(remembered, answerBySteps(game, text), "type");

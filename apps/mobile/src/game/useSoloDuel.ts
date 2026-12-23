@@ -177,5 +177,14 @@ export function useSoloDuel(
   /** Listening: the round's word has been said once. */
   const spoken = () => dispatch({ type: "spoken" });
 
-  return { state, fuseLit, start, ready, submit, spoken };
+  // The duel keeps the sample it opened with, but the ready screen's chips
+  // can change: until the first round it shows the sample for the settings
+  // as they are now (Ticket office's answer row follows its difficulty, #1248).
+  const waiting =
+    story == null && (state.phase === "idle" || state.phase === "countdown");
+  const shown = waiting
+    ? { ...state, round: rules.sampleRound(pack, opts) }
+    : state;
+
+  return { state: shown, fuseLit, start, ready, submit, spoken };
 }

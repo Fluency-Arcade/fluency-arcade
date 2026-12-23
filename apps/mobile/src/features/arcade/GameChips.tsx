@@ -1,5 +1,6 @@
 import { AVALANCHE, RACE_TEXTS } from "@fluency-arcade/core/config/game";
 import { hasListeningSentences } from "@fluency-arcade/core/game/minigames/listening/listeningRounds";
+import { ticketHowToSteps } from "@fluency-arcade/core/game/minigames/numbers/ticketOffice";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "use-intl";
 
@@ -9,7 +10,6 @@ import { ReadyChips } from "./ReadyChips";
 import {
   type GameSetting,
   textSetting,
-  useAnswerBySetting,
   useDifficultyChip,
   useDirectionSetting,
   useTopicSetting,
@@ -76,17 +76,19 @@ export function ListeningChips({ pack }: { pack: LanguagePack }) {
 }
 
 /**
- * Ticket office's row: difficulty, and ANSWER BY in SETTINGS (#1038). Its
- * HOW TO PLAY is the web's steps, with the app's rule, which has no keys.
+ * Ticket office's row: difficulty, which sets how it is answered (#1248),
+ * and no SETTINGS. Its HOW TO PLAY is the web's steps at that difficulty,
+ * with the app's rule, which has no keys.
  */
 export function NumbersChips() {
   const t = useTranslations();
+  const difficulty = useSettings().difficultyFor("numbers");
 
   return (
     <ReadyChips
       difficulty={useDifficultyChip("numbers")}
-      settings={[useAnswerBySetting("numbers")]}
-      steps={STEP_INDEXES.map((i) => t(`minigameInfo.numbers.steps.${i}`))}
+      settings={[]}
+      steps={ticketHowToSteps(difficulty).map((key) => t(key))}
       rules={[t("numbers.appRule")]}
     />
   );

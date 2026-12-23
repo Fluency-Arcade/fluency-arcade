@@ -3,6 +3,7 @@ import {
   sampleNumberRound,
   startNumberDraw,
 } from "@fluency-arcade/core/game/minigames/numbers/numberPrompts";
+import { ticketHowToSteps } from "@fluency-arcade/core/game/minigames/numbers/ticketOffice";
 import { HAS_CONTENT } from "@fluency-arcade/core/game/minigames/shared/content";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
@@ -30,16 +31,25 @@ const sayerFor = (pack: LanguagePack) =>
     pack.meta.currency,
   );
 
-/** HOW TO PLAY: the traveller's words written out for a pack with number spelling (#878), else the voice. */
-function NumbersHowTo({ pack }: ShowcaseProps) {
+/**
+ * HOW TO PLAY at the chosen difficulty (#1248): the traveller's words
+ * written out (#878), or at HARD the voice alone, then the answer picked
+ * from four at EASY, else typed into the ticket's boxes.
+ */
+function NumbersHowTo({ pack, opts }: ShowcaseProps) {
   const t = useTranslations();
-  const { prompt, written } = sampleNumberRound(pack, sayerFor(pack));
+  const { prompt, written, options, reveal } = sampleNumberRound(
+    pack,
+    sayerFor(pack),
+    opts.difficulty,
+  );
+  const [ask, answer, paid] = ticketHowToSteps(opts.difficulty);
 
   return (
     <>
       <HowToStep
         n={1}
-        text={t("minigameInfo.numbers.steps.0")}
+        text={t(ask)}
         visual={
           written ? (
             <LangSpan
@@ -54,16 +64,20 @@ function NumbersHowTo({ pack }: ShowcaseProps) {
       />
       <HowToStep
         n={2}
-        text={t("minigameInfo.numbers.steps.1")}
+        text={t(answer)}
         visual={
-          <span className={styles.stepCells}>
-            <Cells kind="time" shown={STEP_TIME} next={null} />
-          </span>
+          options ? (
+            <span className={styles.stepPick}>{reveal.text}</span>
+          ) : (
+            <span className={styles.stepCells}>
+              <Cells kind="time" shown={STEP_TIME} next={null} />
+            </span>
+          )
         }
       />
       <HowToStep
         n={3}
-        text={t("minigameInfo.numbers.steps.2")}
+        text={t(paid)}
         visual={
           <span className={styles.stepPaid} aria-hidden="true">
             {t("numbers.paid")}
@@ -76,20 +90,16 @@ function NumbersHowTo({ pack }: ShowcaseProps) {
 
 export const numbers: Minigame = {
   id: "numbers",
-  // Ticket office: a time, a date, a sum, a price or a count heard in the target language, typed in digits or picked from four (#839).
+  // Ticket office: a time, a date, a sum, a price or a count heard in the target language, picked from four at EASY, else typed in digits (#1248).
   usesDirection: false,
   usesDifficulty: true,
   hasContent: HAS_CONTENT.numbers,
   sampleRound: (pack, opts) =>
-    sampleNumberRound(pack, sayerFor(pack), {
-      difficulty: opts.difficulty,
-      pick: opts.answerBy === "pick",
-    }),
+    sampleNumberRound(pack, sayerFor(pack), opts.difficulty),
   startDraw: (pack, opts) =>
     startNumberDraw(pack, sayerFor(pack), {
       year: new Date().getFullYear(),
       difficulty: opts.difficulty,
-      pick: opts.answerBy === "pick",
     }),
   PlayArea: TicketOffice,
   arcade: {

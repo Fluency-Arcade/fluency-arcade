@@ -710,7 +710,7 @@ button.say:hover:not([aria-disabled="true"]) {
   padding: calc(10px * var(--t)) calc(20px * var(--t)) calc(14px * var(--t));
 }
 
-/* PICK (#839): the four answers in the boxes' place, in the ticket's size. */
+/* EASY (#1248): the four answers in the boxes' place, in the ticket's size. */
 .picks {
   min-width: calc(380px * var(--t));
 }

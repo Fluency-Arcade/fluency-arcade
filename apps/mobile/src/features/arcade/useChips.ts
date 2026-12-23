@@ -3,7 +3,6 @@ import {
   DIRECTIONS,
   RACE_TEXTS,
 } from "@fluency-arcade/core/config/game";
-import { answerBySteps } from "@fluency-arcade/core/features/arcade/answerBy";
 import { nextStep } from "@fluency-arcade/core/features/arcade/arcadeGames";
 import {
   type SettingRow,
@@ -22,7 +21,6 @@ import { useTranslations } from "use-intl";
 import { useSettings } from "@/features/settings/SettingsProvider";
 import { storedTopic } from "@/features/settings/storedSettings";
 import type {
-  AppAnswerGame,
   AppArcadeGame,
   AppWordGame,
 } from "@/game/minigames/mobileMinigames";
@@ -118,25 +116,6 @@ export function useDirectionSetting(pack: PackShell): GameSetting {
           to: to.code.toUpperCase(),
         });
       },
-    }),
-  };
-}
-
-/** A game's ANSWER BY (#1038, the web's #839): TYPE or PICK, each one the game offers. */
-export function useAnswerBySetting(game: AppAnswerGame): GameSetting {
-  const t = useTranslations();
-  const { answerBy, setAnswerBy } = useSettings();
-  const steps = answerBySteps(game, "words");
-
-  return {
-    label: t("readyChips.answerByLabel"),
-    icon: "pick",
-    ...settingRow({
-      values: steps,
-      open: steps,
-      value: answerBy[game],
-      set: (value) => setAnswerBy(game, value),
-      name: (v) => t(`readyChips.answerBy.${v}`),
     }),
   };
 }

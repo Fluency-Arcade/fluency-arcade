@@ -1,6 +1,7 @@
 /**
  * Unit tests for Ticket office's view rules: which traveller comes to the
- * hatch each round, who waits in the queue, and the traveller's face.
+ * hatch each round, who waits in the queue, the traveller's face and
+ * HOW TO PLAY's steps.
  *
  *   pnpm test
  */
@@ -11,6 +12,7 @@ import { FUSE_SEGMENTS } from "../../../config/game.ts";
 import {
   queueAt,
   queueLength,
+  ticketHowToSteps,
   travellerAt,
   travellerFace,
   TRAVELLERS,
@@ -129,5 +131,25 @@ describe("travellerFace", () => {
     assert.equal(after("correct"), "happy");
     assert.equal(after("wrong"), "cross");
     assert.equal(after("timeout"), "cross");
+  });
+});
+
+describe("ticketHowToSteps", () => {
+  it("picks from four at EASY, types at NORMAL, and types by ear at HARD (#1248)", () => {
+    assert.deepEqual(ticketHowToSteps("easy"), [
+      "minigameInfo.numbers.steps.0",
+      "numbers.pickStep",
+      "minigameInfo.numbers.steps.2",
+    ]);
+    assert.deepEqual(ticketHowToSteps("normal"), [
+      "minigameInfo.numbers.steps.0",
+      "minigameInfo.numbers.steps.1",
+      "minigameInfo.numbers.steps.2",
+    ]);
+    assert.deepEqual(ticketHowToSteps("hard"), [
+      "numbers.hardAskStep",
+      "minigameInfo.numbers.steps.1",
+      "minigameInfo.numbers.steps.2",
+    ]);
   });
 });

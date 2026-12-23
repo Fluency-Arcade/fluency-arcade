@@ -5,7 +5,7 @@
  */
 import { FUSE_SEGMENTS, FUSE_TICK_FROM } from "../../../config/game.ts";
 import { seededRandom } from "../../../lib/random.ts";
-import type { Outcome, Phase } from "../../types.ts";
+import type { Difficulty, Outcome, Phase } from "../../types.ts";
 
 /** The six travellers who come to the hatch: a cat, a commuter and a frog kid, each in two colours. */
 export const TRAVELLERS = [
@@ -108,3 +108,17 @@ export function travellerFace({
 
   return fuseLit <= FUSE_SEGMENTS / 2 ? "wait" : "stand";
 }
+
+/**
+ * HOW TO PLAY's three steps at a difficulty, by message key (#1248): at
+ * HARD the traveller is only heard, and at EASY the answer is picked from
+ * four.
+ */
+export const ticketHowToSteps = (difficulty: Difficulty) =>
+  [
+    difficulty === "hard"
+      ? "numbers.hardAskStep"
+      : "minigameInfo.numbers.steps.0",
+    difficulty === "easy" ? "numbers.pickStep" : "minigameInfo.numbers.steps.1",
+    "minigameInfo.numbers.steps.2",
+  ] as const;

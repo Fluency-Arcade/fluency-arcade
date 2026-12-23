@@ -51,8 +51,12 @@ function TicketFrame({
   );
 }
 
-/** The ready screen's ticket in the printer: blank, ANSWER WHAT THEY ASK FOR. */
-export function BlankTicket() {
+/**
+ * The ready screen's ticket in the printer: blank, ANSWER WHAT THEY ASK FOR,
+ * with the boxes or, at EASY, the sample `round`'s four answers, blank
+ * until the round starts (#1248), so the answer row follows the difficulty.
+ */
+export function BlankTicket({ round }: { round: Round }) {
   const t = useTranslations();
 
   return (
@@ -62,15 +66,53 @@ export function BlankTicket() {
       ask={t("numbers.readyAsk")}
       blank
     >
-      <Cells kind="time" shown="" next={null} />
+      {round.options ? (
+        <Picks round={round} phase="idle" outcome={null} onSubmit={noAnswer} />
+      ) : (
+        <Cells kind="time" shown="" next={null} />
+      )}
     </TicketFrame>
+  );
+}
+
+/** The blank ticket takes no answer. */
+const noAnswer = () => undefined;
+
+/** EASY's four answers of the round's kind, by tap or keys 1 to 4 (#839). */
+function Picks({
+  round,
+  phase,
+  outcome,
+  onSubmit,
+}: {
+  round: Round;
+  phase: Phase;
+  outcome: Outcome | null;
+  onSubmit: (answer: string) => void;
+}) {
+  const t = useTranslations();
+
+  return (
+    <div
+      role="group"
+      aria-label={t(`numbers.answerLabel.${numberKindOf(round)}`)}
+      className={styles.pickGroup}
+    >
+      <ChoiceRow
+        round={round}
+        phase={phase}
+        outcome={outcome}
+        onSubmit={onSubmit}
+        className={`${g.choiceRow} ${g.choiceRowFour} ${styles.picks}`}
+      />
+    </div>
   );
 }
 
 /**
  * The round's ticket (round 63, `Tk63Tickets`): the stub shows the kind and
  * the ticket's number, the line the question, then the answer boxes, or
- * with PICK four answers (#839). A right
+ * at EASY four answers (#1248). A right
  * answer prints it PAID and lifts it to the traveller; a miss makes it VOID,
  * with a tick and what it was under it, after TOO SLOW on a time-out (round 68).
  */
@@ -106,20 +148,12 @@ export function Ticket({
         className={result === "paid" ? styles.lift : ""}
       >
         {round.options ? (
-          // PICK (#839): four answers of the round's kind, by tap or keys 1 to 4.
-          <div
-            role="group"
-            aria-label={t(`numbers.answerLabel.${kind}`)}
-            className={styles.pickGroup}
-          >
-            <ChoiceRow
-              round={round}
-              phase={phase}
-              outcome={outcome}
-              onSubmit={onSubmit}
-              className={`${g.choiceRow} ${g.choiceRowFour} ${styles.picks}`}
-            />
-          </div>
+          <Picks
+            round={round}
+            phase={phase}
+            outcome={outcome}
+            onSubmit={onSubmit}
+          />
         ) : (
           <AnswerBoxes
             round={round}
