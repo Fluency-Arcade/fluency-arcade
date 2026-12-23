@@ -22,7 +22,7 @@ Fluency Arcade turns vocabulary practice into short arcade runs. You pick a lang
 
 - **Arcade games:** Wordbies, Avalanche run (typing), Dance-off (listening) and Ticket office (numbers, times and prices).
 - **Practice games:** Word Strike, Gap Guard, Multiple choice, Sentence building and Matching pairs, played from the Wordbook, study mode, story mode and the daily challenge.
-- **Languages:** Korean, Spanish, French, Polish, Japanese and Chinese, learned from English.
+- **Languages:** Korean, Spanish, French, Polish, Japanese, Chinese and German, learned from English.
 - **Learning that sticks:** the Wordbook tracks every word you meet, and spaced repetition brings back the ones you are about to forget.
 - **Guest first:** everything plays without an account. Signing in keeps your progress across devices.
 - **Web and mobile:** the web app is live; the iPhone and Android app shares the same rules, packs and account, and isn't in the stores yet.
@@ -361,3 +361,8 @@ Each pack's credits are also in its `meta.json` and shown under the game screen.
 - Word selection, tiers and pinyin readings: drkameleon's [Complete HSK Vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) (HSK 2.0 lists): HSK 1 and 2 words are tier 1, HSK 3 tier 2 and HSK 4 tier 3 (ADR 0009). MIT.
 - English answers and gap sentences: written by hand, with [CC-CEDICT](https://cc-cedict.org/wiki/) (MDBG) as reference for meanings and readings. CC BY-SA 4.0.
 
+
+### German pack
+
+- Word selection and tiers: Hermit Dave, [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (German, OpenSubtitles 2018): each word's most frequent form ranked in the top 1,000, 3,000 or 6,000 sets tiers 1, 2 and 3 (ADR 0009). CC BY-SA 4.0.
+- English answers, gap sentences and notes: written by hand, with [English Wiktionary](https://en.wiktionary.org/) as reference for meanings and inflection tables. CC BY-SA 4.0.

@@ -21,14 +21,14 @@ Google Play has one category: Education (app, not game).
 
 **Subtitle** (30; this is 25): Pixel games for new words
 
-**Promotional text** (170; this is 165):
+**Promotional text** (170; this is 170):
 
-> Learn Korean, Spanish, French, Polish, Japanese or Chinese words in quick pixel-art games, then keep them with flashcards that come back when you're about to forget.
+> Learn Korean, Spanish, French, Polish, Japanese, Chinese or German words in quick pixel-art games, then keep them with flashcards that return when you're about to forget.
 
-**Keywords** (100, commas, no spaces; this is 100):
+**Keywords** (100, commas, no spaces; this is 96):
 
 ```
-vocabulary,korean,spanish,french,japanese,chinese,polish,flashcards,language,learn,words,typing,quiz
+vocabulary,korean,spanish,french,japanese,chinese,polish,german,flashcards,language,learn,typing
 ```
 
 ## Google Play
@@ -43,7 +43,7 @@ vocabulary,korean,spanish,french,japanese,chinese,polish,flashcards,language,lea
 Fluency Arcade turns vocabulary practice into short pixel-art games. Pick a language, play a round in a couple of minutes, and the words you miss come back until they stick.
 
 LANGUAGES
-Learn Korean, Spanish, French, Polish, Japanese or Chinese from English.
+Learn Korean, Spanish, French, Polish, Japanese, Chinese or German from English.
 
 THE ARCADE
 • Wordbies: type the word before the Wordbies reach you.
