@@ -14,6 +14,7 @@ import type { AccountUser } from "@/server/data/user";
 import { renderAccountAgain } from "@/server/session";
 
 import { authClient } from "./authClient";
+import { signInReturn } from "./signInReturn";
 
 /** How a provider link went, read from the URL the link redirect returns to. */
 export type LinkResult = {
@@ -126,10 +127,10 @@ export function useAccount(): Account {
   };
 
   const signIn = async (provider: ProviderId) => {
-    // Back to the page the player signed in from (the hub, an area screen or the wordbook).
+    // Back to the page the player signed in from, query and all (a scene's deck).
     const { error } = await authClient.signIn.social({
       provider,
-      callbackURL: window.location.pathname,
+      callbackURL: signInReturn(new URL(window.location.href)),
     });
 
     return !error;
