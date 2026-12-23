@@ -22,23 +22,15 @@ const STEP_INDEXES = [0, 1, 2] as const;
 const shown = (settings: readonly (GameSetting | null)[]): GameSetting[] =>
   settings.filter((setting) => setting != null);
 
-/** Avalanche run's row: difficulty, and WORDS or SENTENCES and TOPIC in SETTINGS. Its HOW TO PLAY is the web's. */
+/** Avalanche run's row: difficulty, and TOPIC in SETTINGS; it plays sentences only (#1218). Its HOW TO PLAY is the web's. */
 export function RaceChips({ pack }: { pack: LanguagePack }) {
   const t = useTranslations();
-  const { raceText, setRaceText } = useSettings();
-  const topic = useTopicSetting("typing-race", pack, raceText);
+  const topic = useTopicSetting("typing-race", pack, "sentences");
 
   return (
     <ReadyChips
       difficulty={useDifficultyChip("typing-race")}
-      settings={shown([
-        textSetting(t, t("race.textLabel"), {
-          value: raceText,
-          set: setRaceText,
-          open: RACE_TEXTS,
-        }),
-        topic,
-      ])}
+      settings={shown([topic])}
       steps={STEP_INDEXES.map((i) => t(`minigameInfo.typing-race.steps.${i}`))}
       rules={[
         // The rule names the time between the run's checkpoints.

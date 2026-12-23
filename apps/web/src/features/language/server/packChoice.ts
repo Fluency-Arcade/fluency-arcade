@@ -57,7 +57,7 @@ export async function enterGame(id: unknown, game: unknown): Promise<never> {
 
 /**
  * A Learn page grammar point's press (#1031): choose the pack and open
- * Avalanche run's ready screen on SENTENCES with only that point's gap
+ * Avalanche run's ready screen with only that point's gap
  * sentences (`grammarEntry` checks both ids).
  */
 export async function enterGrammar(

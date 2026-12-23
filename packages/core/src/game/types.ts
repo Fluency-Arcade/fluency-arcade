@@ -162,7 +162,7 @@ interface RoundFuse {
 export interface MinigameOptions {
   direction: Direction;
   difficulty: Difficulty;
-  /** Listening's WORDS or SENTENCES switch, as Typing race's; WORDS when left out. */
+  /** Listening's WORDS or SENTENCES switch; WORDS when left out. */
   text?: RaceText;
   /** ANSWER BY: typed (when left out), picked from four or built from tiles (#839). */
   answerBy?: AnswerBy;

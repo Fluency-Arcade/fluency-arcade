@@ -24,9 +24,7 @@ export const SETTING_KEYS = {
   answerBy: "word-duel:answer-by",
   /** Dance-off's ANSWER IN (#839): the target language or the base. */
   answerIn: "word-duel:answer-in",
-  /** Typing race's text: WORDS or SENTENCES. */
-  raceText: "word-duel:race-text",
-  /** Listening's text, WORDS or SENTENCES, kept apart from Typing race's. */
+  /** Listening's text, WORDS or SENTENCES; Typing race plays sentences only (#1218). */
   listeningText: "word-duel:listening-text",
   /** Study mode's direction switch (#764), apart from the minigames' direction. */
   studyDirection: "word-duel:study-direction",
@@ -266,7 +264,7 @@ export const AVALANCHE = {
 export const DIRECTIONS = ["toTarget", "toBase"] as const;
 export const DEFAULT_DIRECTION = "toTarget";
 
-/** Typing race's texts, in switch order: WORDS (a first visit's) or SENTENCES. */
+/** Dance-off's texts, in switch order: WORDS (a first visit's) or SENTENCES; Typing race plays SENTENCES only (#1218). */
 export const RACE_TEXTS = ["words", "sentences"] as const;
 
 /**
@@ -309,10 +307,7 @@ export const TOPIC_MIN_WORDS = 20;
 export const GRAMMAR_MIN_GAPS = 5;
 
 /** The minigames WORDS FROM applies to: those that draw pack words by difficulty, with WORDS. */
-export const WORD_MIX_MINIGAMES: readonly MinigameId[] = [
-  "listening",
-  "typing-race",
-];
+export const WORD_MIX_MINIGAMES: readonly MinigameId[] = ["listening"];
 
 /** Dance-off, Listening's arcade look (#827): its fuse is a beat, and its drum loop plays at that beat. */
 export const DANCE_OFF = {

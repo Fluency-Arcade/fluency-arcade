@@ -597,7 +597,7 @@ export const fr = {
     },
     "typing-race": {
       steps: [
-        "Écris les mots le plus vite possible",
+        "Écris les phrases le plus vite possible",
         "Espace passe au mot suivant, même avec une erreur",
         "Les mots justes gardent Stik devant la neige. Si elle le rattrape, la course s'arrête",
       ],

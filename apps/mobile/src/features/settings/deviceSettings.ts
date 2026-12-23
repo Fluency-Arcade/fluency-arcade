@@ -9,11 +9,12 @@ import {
   APP_ANSWER_GAMES,
   APP_ARCADE_GAMES,
   APP_SENTENCE_GAMES,
-  APP_WORD_GAMES,
+  APP_WORDS_GAMES,
   type AppAnswerGame,
   type AppArcadeGame,
   type AppSentenceGame,
   type AppWordGame,
+  type AppWordsGame,
 } from "@/game/minigames/mobileMinigames";
 
 import {
@@ -21,6 +22,7 @@ import {
   parseSettings,
   type StoredSettings,
   type StoredStrings,
+  topicGameOf,
 } from "./storedSettings";
 
 /** Where the device keeps each setting; the game settings' keys are the web app's. */
@@ -29,7 +31,6 @@ const KEYS = {
   difficulty: SETTING_KEYS.difficulty,
   direction: SETTING_KEYS.direction,
   studyDirection: SETTING_KEYS.studyDirection,
-  raceText: SETTING_KEYS.raceText,
   listeningText: SETTING_KEYS.listeningText,
   sound: SETTING_KEYS.sound,
   storyDifficulty: SETTING_KEYS.storyDifficulty,
@@ -49,8 +50,8 @@ const KEYS = {
 const ownDifficultyKey = (game: AppArcadeGame) =>
   gameSettingKey(SETTING_KEYS.difficulty, game);
 
-/** Where a word game keeps its TOPIC: the web's key for it (#593). */
-const topicKey = (game: AppWordGame) =>
+/** Where a game keeps its TOPIC under WORDS: the web's key for it (#593). */
+const topicKey = (game: AppWordsGame) =>
   gameSettingKey(SETTING_KEYS.topic, game);
 
 /** Where a game keeps its TOPIC under SENTENCES: the web's key for it (#1005). */
@@ -69,7 +70,6 @@ const NAMES = [
   "difficulty",
   "direction",
   "studyDirection",
-  "raceText",
   "listeningText",
   "sound",
   "storyDifficulty",
@@ -86,7 +86,6 @@ const NOTHING: StoredStrings = {
   difficulty: null,
   direction: null,
   studyDirection: null,
-  raceText: null,
   listeningText: null,
   sound: null,
   storyDifficulty: null,
@@ -101,7 +100,7 @@ const NOTHING: StoredStrings = {
     listening: null,
     numbers: null,
   },
-  topic: { wordbies: null, "typing-race": null, listening: null },
+  topic: { wordbies: null, listening: null },
   sentenceTopic: { "typing-race": null, listening: null },
   answerBy: { numbers: null },
 };
@@ -117,7 +116,7 @@ export async function readSettings(): Promise<StoredSettings> {
         ),
       ),
       Promise.all(
-        APP_WORD_GAMES.map((game) => AsyncStorage.getItem(topicKey(game))),
+        APP_WORDS_GAMES.map((game) => AsyncStorage.getItem(topicKey(game))),
       ),
       Promise.all(
         APP_SENTENCE_GAMES.map((game) =>
@@ -142,7 +141,7 @@ export async function readSettings(): Promise<StoredSettings> {
     APP_ARCADE_GAMES.forEach((game, i) => {
       stored.ownDifficulty[game] = own[i] ?? null;
     });
-    APP_WORD_GAMES.forEach((game, i) => {
+    APP_WORDS_GAMES.forEach((game, i) => {
       stored.topic[game] = topics[i] ?? null;
     });
     APP_SENTENCE_GAMES.forEach((game, i) => {
@@ -178,10 +177,10 @@ export async function saveTopic(
   text: RaceText,
   topic: Topic | "all",
 ): Promise<void> {
+  const kept = topicGameOf(game, text);
+
   await save(
-    text === "sentences" && game !== "wordbies"
-      ? sentenceTopicKey(game)
-      : topicKey(game),
+    kept.text === "words" ? topicKey(kept.game) : sentenceTopicKey(kept.game),
     topic,
   );
 }

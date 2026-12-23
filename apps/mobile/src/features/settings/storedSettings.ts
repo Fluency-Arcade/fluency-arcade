@@ -28,6 +28,7 @@ import {
   type AppArcadeGame,
   type AppSentenceGame,
   type AppWordGame,
+  type AppWordsGame,
 } from "../../game/minigames/mobileMinigames.ts";
 
 /** What the device remembers: the language, the game settings, sound and the level check's, nothing else. */
@@ -39,9 +40,7 @@ export interface StoredSettings {
   direction: Direction;
   /** Study mode's direction, apart from the games' (#780). */
   studyDirection: Direction;
-  /** Typing race's text: WORDS or SENTENCES. */
-  raceText: RaceText;
-  /** Listening's text: WORDS or SENTENCES, apart from Typing race's. */
+  /** Listening's text: WORDS or SENTENCES. */
   listeningText: RaceText;
   /** The sound button: whether sound effects and UI sounds play (ADR 0016). */
   sound: "on" | "off";
@@ -53,9 +52,9 @@ export interface StoredSettings {
   levelNudges: number;
   /** Each arcade game's own difficulty, once the player has changed it on its ready screen; until then it plays `difficulty`. */
   ownDifficulty: Partial<Record<AppArcadeGame, Difficulty>>;
-  /** Each word game's TOPIC (#1006), ALL until changed; played only where the pack offers it (`playedTopic`). */
-  topic: Record<AppWordGame, Topic | "all">;
-  /** Typing race's and Listening's TOPIC under SENTENCES, kept apart from their WORDS one as on the web (#1005); a theme only, never a grammar point. */
+  /** Wordbies' and Listening's TOPIC under WORDS (#1006), ALL until changed; played only where the pack offers it (`playedTopic`). */
+  topic: Record<AppWordsGame, Topic | "all">;
+  /** Typing race's TOPIC, as it plays sentences only (#1218), and Listening's under SENTENCES, kept apart from its WORDS one as on the web (#1005); a theme only, never a grammar point. */
   sentenceTopic: Record<AppSentenceGame, Topic | "all">;
   /** Each game's ANSWER BY (#1038, the web's #839), TYPE until changed. */
   answerBy: Record<AppAnswerGame, AnswerBy>;
@@ -78,7 +77,7 @@ export type StoredStrings = Record<
 > & {
   ownDifficulty: Record<AppArcadeGame, string | null>;
   answerBy: Record<AppAnswerGame, string | null>;
-  topic: Record<AppWordGame, string | null>;
+  topic: Record<AppWordsGame, string | null>;
   sentenceTopic: Record<AppSentenceGame, string | null>;
 };
 
@@ -123,7 +122,6 @@ export function parseSettings(stored: StoredStrings): StoredSettings {
     // The web's first visit: target → base, the target word on the front.
     studyDirection:
       DIRECTIONS.find((d) => d === stored.studyDirection) ?? "toBase",
-    raceText: RACE_TEXTS.find((text) => text === stored.raceText) ?? "words",
     listeningText:
       RACE_TEXTS.find((text) => text === stored.listeningText) ?? "words",
     // On unless the player turned it off.
@@ -136,7 +134,6 @@ export function parseSettings(stored: StoredStrings): StoredSettings {
     ownDifficulty,
     topic: {
       wordbies: topicOf(stored.topic.wordbies),
-      "typing-race": topicOf(stored.topic["typing-race"]),
       listening: topicOf(stored.topic.listening),
     },
     sentenceTopic: {
@@ -158,12 +155,35 @@ export function parseSettings(stored: StoredStrings): StoredSettings {
 const topicOf = (stored: string | null): Topic | "all" =>
   TOPICS.find((topic) => topic === stored) ?? "all";
 
-/** The TOPIC a word game has stored for this text: under SENTENCES its own SENTENCES one (#1005), else its WORDS one. Wordbies plays only words. */
+/**
+ * The TOPIC a word game has stored for this text: under SENTENCES its own
+ * SENTENCES one (#1005), else its WORDS one. Wordbies plays only words,
+ * Avalanche run only sentences (#1218).
+ */
 export const storedTopic = (
   settings: Pick<StoredSettings, "topic" | "sentenceTopic">,
   game: AppWordGame,
   text: RaceText,
-): Topic | "all" =>
-  text === "sentences" && game !== "wordbies"
-    ? settings.sentenceTopic[game]
-    : settings.topic[game];
+): Topic | "all" => {
+  const kept = topicGameOf(game, text);
+
+  return kept.text === "words"
+    ? settings.topic[kept.game]
+    : settings.sentenceTopic[kept.game];
+};
+
+/** Which game's TOPIC for which text a word game reads and sets with this text. */
+export const topicGameOf = (
+  game: AppWordGame,
+  text: RaceText,
+):
+  | { text: "words"; game: AppWordsGame }
+  | { text: "sentences"; game: AppSentenceGame } => {
+  if (game === "wordbies") {
+    return { text: "words", game };
+  }
+
+  return game === "typing-race" || text === "sentences"
+    ? { text: "sentences", game }
+    : { text: "words", game };
+};

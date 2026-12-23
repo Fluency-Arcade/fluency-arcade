@@ -703,7 +703,7 @@ export const en = {
     "typing-race": {
       /** Avalanche run's, on the web (#863) and in the mobile app (#1187). The rule's {seconds} is the time between checkpoints (`AVALANCHE.checkpointEveryMs`). */
       steps: [
-        "Type the words as fast as you can",
+        "Type the sentences as fast as you can",
         "Space moves on to the next word, even with a mistake",
         "Right words keep Stik ahead of the snow. If it catches him, the run ends",
       ],

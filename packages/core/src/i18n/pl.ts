@@ -559,7 +559,7 @@ export const pl = {
     },
     "typing-race": {
       steps: [
-        "Pisz słowa tak szybko, jak umiesz",
+        "Pisz zdania tak szybko, jak umiesz",
         "Spacja przechodzi do następnego słowa, nawet z błędem",
         "Dobre słowa utrzymują Stika przed śniegiem. Jeśli go dogoni, bieg się kończy",
       ],

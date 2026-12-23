@@ -64,7 +64,7 @@ export function useDifficultyChip(game: AppArcadeGame): DifficultyChip {
 }
 
 /**
- * Typing race's or Listening's WORDS or SENTENCES; `label` names which.
+ * Listening's WORDS or SENTENCES; `label` names which.
  * `open` is the texts the game plays now: WORDS alone greys SENTENCES.
  */
 export function textSetting(

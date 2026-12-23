@@ -14,14 +14,10 @@ import {
   dealAhead,
   type RaceDraw,
   racePool,
-  type RaceText,
   startRaceDraw,
 } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
 import { splitTyped } from "@fluency-arcade/core/game/minigames/typing-race/raceWord";
-import type {
-  Difficulty,
-  WordMixChoice,
-} from "@fluency-arcade/core/game/types";
+import type { Difficulty } from "@fluency-arcade/core/game/types";
 import type { Topic } from "@fluency-arcade/core/packs/topics";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useQueryClient } from "@tanstack/react-query";
@@ -51,12 +47,9 @@ import { WORD_STATS_KEY } from "@/features/wordbook/wordStats";
 export function useRace(
   pack: LanguagePack,
   difficulty: Difficulty,
-  text: RaceText,
-  /** WORDS FROM's word mix for WORDS; absent for a guest. */
-  mix?: WordMixChoice,
   /** TOPIC (#593, #1004); absent under ALL. */
   topic?: Topic,
-  /** A Learn page's grammar point for SENTENCES (#1031), over the topic; absent for none. */
+  /** A Learn page's grammar point (#1031), over the topic; absent for none. */
   grammar?: string,
 ) {
   const [state, dispatch] = useReducer(raceReducer, undefined, initialRace);
@@ -104,9 +97,7 @@ export function useRace(
   // GO: a fresh draw, run id and clock, and the first stretch of text.
   // Only the countdown's timeout calls it.
   const begin = useEffectEvent(() => {
-    const draw = startRaceDraw(
-      racePool(pack, text, difficulty, mix, topic, grammar),
-    );
+    const draw = startRaceDraw(racePool(pack, difficulty, topic, grammar));
 
     if (missedRef.current?.length) {
       draw.workIn(missedRef.current);

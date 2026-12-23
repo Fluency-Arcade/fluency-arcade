@@ -570,7 +570,7 @@ export const es = {
     },
     "typing-race": {
       steps: [
-        "Escribe las palabras lo más rápido que puedas",
+        "Escribe las frases lo más rápido que puedas",
         "Espacio pasa a la siguiente palabra, aunque tengas un error",
         "Las palabras correctas mantienen a Stik por delante de la nieve. Si lo alcanza, termina la carrera",
       ],

@@ -21,7 +21,7 @@ import { useTranslations } from "next-intl";
 
 import { type AnswerGame, useAnswerBy, useAnswerIn } from "./answerSettings";
 import { useGameDifficulty, useSoloSettings } from "./soloSettings";
-import { useTopic } from "./topicSetting";
+import { type TopicGame, useTopic } from "./topicSetting";
 import { useWordsFrom, type WordMixGame } from "./wordsFrom";
 
 /** A setting's picture in the chip icon sheet (`public/brand/arcade/chip-icons.png`). */
@@ -63,7 +63,7 @@ export function useDifficultyChip(game: ArcadeGame) {
   return { chip, value };
 }
 
-/** Avalanche run's or Dance-off's WORDS or SENTENCES; `label` names which. */
+/** Dance-off's WORDS or SENTENCES. */
 export function textSetting(
   t: ReturnType<typeof useTranslations>,
   label: string,
@@ -215,7 +215,7 @@ export function useAnswerInSetting(
  * place, greyed at ALL. Each text keeps its own choice (`useTopic`).
  */
 export function useTopicSetting(
-  game: WordMixGame,
+  game: TopicGame,
   pack: LanguagePack,
   text: RaceText,
 ): GameSetting | null {

@@ -8,7 +8,6 @@ import { ReadyLayer } from "@/features/arcade/ReadyLayer";
 import { usePlayedTopic } from "@/features/arcade/useChips";
 import { DuelFrame } from "@/features/duel/DuelFrame";
 import { useGameBack } from "@/features/duel/useGameBack";
-import { useSettings } from "@/features/settings/SettingsProvider";
 
 import { AvalancheScene } from "./AvalancheScene";
 import { RaceBoard } from "./RaceBoard";
@@ -35,12 +34,10 @@ export function RaceScreen({
   difficulty: Difficulty;
   onBack: () => void;
 }) {
-  const { raceText } = useSettings();
   const { state, now, secondsSurvived, start, toReady, type, enter } = useRace(
     pack,
     difficulty,
-    raceText,
-    usePlayedTopic("typing-race", pack, raceText),
+    usePlayedTopic("typing-race", pack, "sentences"),
   );
   const { phase } = state;
   const view = avalancheView(state, difficulty, now);
@@ -68,7 +65,7 @@ export function RaceScreen({
         )}
         {phase === "idle" ? (
           <>
-            <RaceGhost text={raceText} />
+            <RaceGhost />
             <ReadyLayer onStart={start} settings={<RaceChips pack={pack} />} />
           </>
         ) : (
@@ -76,7 +73,6 @@ export function RaceScreen({
             <RaceBoard
               state={state}
               pack={pack}
-              text={raceText}
               onType={type}
               onEnter={enter}
             />
