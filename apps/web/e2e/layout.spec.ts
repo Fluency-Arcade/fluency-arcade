@@ -1,7 +1,11 @@
 import { RULES, SCRIPT_LESSON } from "@fluency-arcade/core/config/game";
 import { offeredGrammar } from "@fluency-arcade/core/game/minigames/shared/grammarGaps";
 import { en, type InterfaceText } from "@fluency-arcade/core/i18n/en";
-import { listPacks, loadPack } from "@fluency-arcade/core/packs/index";
+import {
+  askableGaps,
+  listPacks,
+  loadPack,
+} from "@fluency-arcade/core/packs/index";
 import japanesePhrases from "@fluency-arcade/core/packs/ja-en/phrases.json";
 import kana from "@fluency-arcade/core/packs/ja-en/script.json";
 import japaneseWords from "@fluency-arcade/core/packs/ja-en/words.json";
@@ -11,6 +15,7 @@ import { expect, type Locator, type Page, test } from "@playwright/test";
 import { createTranslator } from "next-intl";
 
 import { PACK_COOKIE } from "../src/features/language/packCookie";
+import { learnGamePaths } from "../src/features/learn/learnGamePage";
 import {
   learnCourses,
   learnLang,
@@ -1088,6 +1093,114 @@ test("no screen scrolls sideways", async ({ page }) => {
   await startNumbers(page);
   expect(await scrollsSideways(page)).toBe(false);
 });
+
+// A game page's title is a game's name in the page's language, COURSE À L'AVALANCHE the widest (#1261).
+for (const meta of learnCourses()) {
+  test(`no game's Learn page in ${meta.target.name} for ${meta.base.name} speakers scrolls sideways at 320`, async ({
+    page,
+  }) => {
+    const paths = (await learnGamePaths()).filter((path) =>
+      path.startsWith(`${learnPath(meta)}/`),
+    );
+
+    expect(paths.length).toBeGreaterThan(0);
+    await page.setViewportSize({ width: 320, height: 700 });
+
+    for (const path of paths) {
+      await page.goto(path);
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      expect(await scrollsSideways(page), path).toBe(false);
+    }
+  });
+}
+
+/** The options on Gap Guard's ready screen, blank and disabled until a duel starts. */
+const readyOptions = (page: Page) =>
+  page.getByRole("main").locator("button:disabled");
+
+/**
+ * Writes each row of options into the three buttons, has the game size them
+ * as it does when the window resizes, and returns the options with a word
+ * broken over two lines.
+ */
+const brokenOptions = (page: Page, rows: readonly (readonly string[])[]) =>
+  readyOptions(page).evaluateAll(async (buttons, all) => {
+    const texts = buttons.flatMap((button) => {
+      const text = button.lastElementChild?.firstChild;
+
+      return text instanceof Text ? [text] : [];
+    });
+
+    if (texts.length !== 3) {
+      throw new Error(`Gap Guard shows ${String(texts.length)} options, not 3`);
+    }
+
+    // Every letter once, so the font files that hold them are loaded.
+    texts[0].data = [...new Set(all.flat().join(""))].join(" ");
+    texts[0].parentElement?.getBoundingClientRect();
+    await document.fonts.ready;
+
+    if (buttons.some((button) => button.getClientRects().length === 0)) {
+      throw new Error("Gap Guard's options aren't on screen to be measured");
+    }
+
+    const breaks = (text: Text) =>
+      [...text.data.matchAll(/\S+/g)].some((word) => {
+        const range = document.createRange();
+
+        range.setStart(text, word.index);
+        range.setEnd(text, word.index + word[0].length);
+
+        const tops = [...range.getClientRects()].map((r) => Math.round(r.top));
+
+        return new Set(tops).size > 1;
+      });
+
+    return all.flatMap((options) => {
+      for (const [i, text] of texts.entries()) {
+        text.data = options[i];
+      }
+
+      window.dispatchEvent(new Event("resize"));
+
+      return texts.filter(breaks).map((text) => text.data);
+    });
+  }, rows);
+
+/** The first pack of each target language: its gap sentences are the same in every pack that teaches it. */
+const targetPacks = listPacks().filter(
+  (meta, i, all) =>
+    all.findIndex((m) => m.target.code === meta.target.code) === i,
+);
+
+// On a phone the options stack; side by side, a word too wide by the button's padding broke even on a desktop (勉強しませんでした, #1261).
+for (const meta of targetPacks) {
+  test(`Gap Guard never breaks a word of its options in ${meta.target.name}, and all three fit a 320x568 phone`, async ({
+    page,
+  }) => {
+    const pack = await loadPack(meta.id);
+    const rows = askableGaps(pack).map((gap) => gap.options);
+
+    await page
+      .context()
+      .addCookies([
+        { name: PACK_COOKIE, value: meta.id, domain: "localhost", path: "/" },
+      ]);
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.goto("/arcade/gap-guard");
+    await expect(readyOptions(page)).toHaveCount(3);
+    await expectHydrated(readyOptions(page).last());
+    await expect(readyOptions(page).last()).toBeInViewport({ ratio: 1 });
+    expect(await scrollsSideways(page)).toBe(false);
+
+    for (const width of [320, 390, 599, 600, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      expect(await brokenOptions(page, rows), `at ${String(width)}`).toEqual(
+        [],
+      );
+    }
+  });
+}
 
 // The language's name and the footer's row of the other languages fit a 320px phone (#1238).
 for (const meta of learnCourses()) {
