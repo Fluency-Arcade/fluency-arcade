@@ -57,8 +57,16 @@ guest.describe("in English for Korean speakers", () => {
       await expect(
         page.getByRole("heading", { name: en.nav.languageHeading }),
       ).toBeVisible();
-      await page.getByRole("radio", { name: /KOREAN/ }).click();
-      await page.getByRole("button", { name: en.nav.continue }).click();
+      const korean = page.getByRole("radio", { name: /KOREAN/ });
+      const continueButton = page.getByRole("button", {
+        name: en.nav.continue,
+      });
+
+      // The step streams in as HTML before React owns it: a tap before then does nothing.
+      await expectHydrated(korean);
+      await korean.click();
+      await expectHydrated(continueButton);
+      await continueButton.click();
 
       await expect(page).toHaveURL("/");
       await expect(arcadeCard(page, en)).toBeVisible();
@@ -97,8 +105,11 @@ guest.describe("in English for Korean speakers", () => {
       await expect(page).toHaveURL("/arcade");
       await expect(arcadeList(page, ko)).toBeVisible();
 
-      await page.goto("/ko");
-      await expect(page).toHaveURL("/");
+      for (const path of ["/ko", "/ko/"]) {
+        await page.goto(path);
+        await expect(page).toHaveURL("/");
+      }
+
       await expect(arcadeCard(page, ko)).toBeVisible();
     },
   );
@@ -106,7 +117,7 @@ guest.describe("in English for Korean speakers", () => {
   guest(
     "an unknown address, one part or deeper, is the 404 page with a 404 status",
     async ({ page }) => {
-      for (const path of ["/foo", "/foo/bar/baz", "/arcade/no-such-game"]) {
+      for (const path of ["/foo", "/foo/bar/baz", "/foo.png"]) {
         const response = await page.goto(path);
 
         expect(response?.status(), path).toBe(404);
