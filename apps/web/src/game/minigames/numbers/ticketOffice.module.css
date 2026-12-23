@@ -1032,8 +1032,13 @@ button.say:hover:not([aria-disabled="true"]) {
   }
 
   /* A short phone screen, as with the keyboard up (#1217): the ticket keeps
-     its boxes and gives up its spacing, so the scene keeps the rest. */
+     its boxes and gives up its spacing, so the scene keeps the rest, and the
+     scene can shrink to just the folded bubble (66px at most). */
   @container duel (height < 472px) {
+    .scene {
+      min-height: 70px;
+    }
+
     .strip {
       min-height: 0;
       padding: 4px 6px 6px;
