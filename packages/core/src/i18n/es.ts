@@ -1263,7 +1263,7 @@ export const es = {
       wordbies:
         "Responde con su traducción a la palabra en {language} de cada Wordbie antes de que llegue a Stik.",
       "typing-race":
-        "Escribe rápido palabras y frases en {language} para que Stik vaya por delante de la nieve.",
+        "Escribe rápido frases en {language} para que Stik vaya por delante de la nieve.",
       listening:
         "Escucha palabras y frases en {language} y responde lo que oyes antes de que el ritmo llegue a Stik.",
       numbers:

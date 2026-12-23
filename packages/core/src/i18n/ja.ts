@@ -1301,7 +1301,7 @@ export const ja = {
       wordbies:
         "ワードビーが{language}の単語を持って歩いてきます。スティックに届く前に、その訳で答えよう。",
       "typing-race":
-        "{language}の単語や文を速く入力して、スティックを雪から逃がそう。",
+        "{language}の文を速く入力して、スティックを雪から逃がそう。",
       listening:
         "{language}の単語や文を聞いて、ビートがスティックに届く前に、聞こえたものに答えよう。",
       numbers:

@@ -1290,7 +1290,7 @@ export const ko = {
       wordbies:
         "워드비가 스틱에게 닿기 전에 {language} 단어를 번역으로 답하세요.",
       "typing-race":
-        "{language} 단어와 문장을 빨리 입력해서 스틱이 눈보다 앞서게 하세요.",
+        "{language} 문장을 빨리 입력해서 스틱이 눈보다 앞서게 하세요.",
       listening:
         "{language} 단어와 문장을 듣고 비트가 스틱에게 닿기 전에 들은 것을 답하세요.",
       numbers:

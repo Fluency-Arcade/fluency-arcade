@@ -1536,7 +1536,7 @@ export const en = {
       wordbies:
         "Answer each Wordbie's {language} word with its translation before it reaches Stik.",
       "typing-race":
-        "Type {language} words and sentences fast to keep Stik ahead of the snow.",
+        "Type {language} sentences fast to keep Stik ahead of the snow.",
       listening:
         "Hear {language} words and sentences and answer what you hear before the beat reaches Stik.",
       numbers:

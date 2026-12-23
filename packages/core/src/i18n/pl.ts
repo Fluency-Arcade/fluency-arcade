@@ -1267,7 +1267,7 @@ export const pl = {
       wordbies:
         "Odpowiedz tłumaczeniem na słowo każdego Wordbie, zanim dotrze do Stika. Język: {language}.",
       "typing-race":
-        "Pisz słowa i zdania szybko, żeby Stik był przed śniegiem. Język: {language}.",
+        "Pisz zdania szybko, żeby Stik był przed śniegiem. Język: {language}.",
       listening:
         "Słuchaj słów i zdań i odpowiadaj na to, co słyszysz, zanim rytm dotrze do Stika. Język: {language}.",
       numbers:

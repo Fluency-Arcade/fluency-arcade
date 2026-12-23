@@ -1319,7 +1319,7 @@ export const fr = {
       wordbies:
         "Réponds au mot {language} de chaque Wordbie avec sa traduction avant qu'il n'atteigne Stik.",
       "typing-race":
-        "Écris vite des mots et des phrases en {language} pour garder Stik devant la neige.",
+        "Écris vite des phrases en {language} pour garder Stik devant la neige.",
       listening:
         "Écoute des mots et des phrases en {language} et réponds à ce que tu entends avant que le rythme n'atteigne Stik.",
       numbers:
