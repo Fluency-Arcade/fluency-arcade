@@ -117,6 +117,8 @@ test("Wordbies: letters fill in from half the walk, a knockout then scores 0, an
 
   await fastForwardTo(page, letters);
   await expect(letters).not.toHaveText(answer);
+  // A meaning's bracket isn't typed, so it never fills in (#1216).
+  await expect(letters).not.toHaveText(/[()]/);
 
   // Typed with letters showing: knocked out for +0, the score stays put.
   const input = page.getByRole("textbox", { name: en.inputLabel });
