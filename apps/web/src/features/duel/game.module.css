@@ -1142,6 +1142,33 @@
   }
 }
 
+/* Ticket office on a phone (#1217): the board runs edge to edge, as the
+   app's games do (#1168), with no margin, border or shadow around it; only
+   the bar over it keeps its inset. */
+@media (width < 600px) {
+  .edgeScreen {
+    --screen-gap: 0;
+
+    padding: 0;
+  }
+
+  .edgeScreen > .modeBar {
+    padding-inline: 10px;
+  }
+
+  .edgeScreen > .board {
+    border: 0;
+    box-shadow: none;
+  }
+
+  /* Short, as with the keyboard up: the HUD gives up its spacing too. */
+  @container duel (max-height: 472px) {
+    .edgeScreen .hud {
+      padding-block: 2px;
+    }
+  }
+}
+
 /* ---------- Short screen: a phone with its keyboard open ---------- */
 
 /* Everything down to the answer input fits in about 370px, the shortest
