@@ -145,3 +145,13 @@
   background: var(--board);
   border: 2px solid var(--player-ink);
 }
+
+/* A short phone screen, as with the keyboard up (#1217): the answer's boxes
+   are shorter, keeping their width. */
+@media (width < 600px) {
+  @container duel (height < 472px) {
+    .field .cell {
+      height: calc(60px * var(--t));
+    }
+  }
+}
