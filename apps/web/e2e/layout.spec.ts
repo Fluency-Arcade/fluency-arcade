@@ -957,6 +957,8 @@ signedIn(
       .locator("[lang='ja']");
 
     await expect(target).toBeVisible();
+    // Changed before React hydrates it, the phrase would be drawn again with today's (#1234).
+    await expectHydrated(target);
     await target.evaluate((el, text) => {
       el.textContent = text;
     }, longest);
@@ -1039,6 +1041,8 @@ signedIn(
       .first();
 
     await expect(solid).toBeVisible();
+    // Text changed before React hydrates it is drawn again, and the element measured is gone (#1234): its figure holds it and its week change.
+    await expectHydrated(solid.locator(".."));
     // The widest a topic under 100 words can show.
     await solid.evaluate((el) => {
       el.textContent = "99/99";
