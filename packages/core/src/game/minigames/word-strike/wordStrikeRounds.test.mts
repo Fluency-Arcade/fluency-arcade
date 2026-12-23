@@ -8,6 +8,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { withoutClarifier } from "../../../lib/matching.ts";
 import { askableWords, loadPack } from "../../../packs/index.ts";
 import type { LanguagePack, WordItem } from "../../../packs/types.ts";
 import {
@@ -126,5 +127,26 @@ describe("Word Strike's rules", () => {
     const dealt = new Set(book.map(() => draw.next().itemId));
 
     assert.ok([...dealt].every((id) => book.includes(id)));
+  });
+});
+
+describe("HOW TO PLAY's typed answer (#1241)", () => {
+  const lose = word("lose", "지다", ["to lose (a game)"]);
+  const sample = (direction: "toTarget" | "toBase") =>
+    wordStrikeRules.sampleRound(
+      { ...ja, words: [lose] },
+      { direction, difficulty: "normal" },
+    );
+
+  it("types a meaning without its bracket", () => {
+    assert.equal(withoutClarifier(sample("toBase").reveal.text), "to lose");
+  });
+
+  it("keeps the bracket on the prompt, where it says which meaning is asked", () => {
+    assert.equal(sample("toTarget").prompt.text, "to lose (a game)");
+  });
+
+  it("leaves an answer without a bracket as it is", () => {
+    assert.equal(withoutClarifier(sample("toTarget").reveal.text), "지다");
   });
 });

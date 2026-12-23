@@ -8,6 +8,7 @@ import {
   langText,
   type MinigameOptions,
 } from "@fluency-arcade/core/game/types";
+import { withoutClarifier } from "@fluency-arcade/core/lib/matching";
 import { askableWords } from "@fluency-arcade/core/packs/index";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
@@ -62,7 +63,7 @@ function WordStrikeHowTo({ pack, opts }: ShowcaseProps) {
         visual={
           <>
             <span className={tm.stepInput} lang={answer.lang} dir={answer.dir}>
-              {answer.text}
+              {withoutClarifier(answer.text)}
             </span>
             <span className={tm.stepKey}>{t("enterKey")}</span>
           </>

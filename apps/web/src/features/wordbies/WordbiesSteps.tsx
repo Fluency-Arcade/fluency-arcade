@@ -4,6 +4,7 @@ import {
 } from "@fluency-arcade/core/features/wordbies/wordbiesHints";
 import { wordStrikeRules } from "@fluency-arcade/core/game/minigames/word-strike/wordStrikeRounds";
 import type { AnswerBy, Direction } from "@fluency-arcade/core/game/types";
+import { withoutClarifier } from "@fluency-arcade/core/lib/matching";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 
@@ -21,8 +22,9 @@ const halfShown = (answer: string) =>
 /**
  * Wordbies' HOW TO PLAY steps, drawn with the run's own parts and the pack's
  * first word, as a run deals it (Word Strike's round, in the chosen
- * direction): a Wordbie walking in with its tag, the answer typed, and, with
- * TYPE, the tag filling in a letter at a time (PICK's tags never do, #977).
+ * direction): a Wordbie walking in with its tag, the answer typed (without its
+ * bracket, #1241), and, with TYPE, the tag filling in a letter at a time
+ * (PICK's tags never do, #977).
  */
 export function WordbiesSteps({
   pack,
@@ -58,7 +60,7 @@ export function WordbiesSteps({
         visual={
           <>
             <span className={tm.stepInput} lang={reveal.lang} dir={reveal.dir}>
-              {reveal.text}
+              {withoutClarifier(reveal.text)}
             </span>
             <span className={tm.stepKey}>{t("enterKey")}</span>
           </>
