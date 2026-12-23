@@ -422,29 +422,29 @@
     "tier": 2
   },
   {
-    "id": "phrase.go-straight-ahead",
+    "id": "phrase.go-straight-ahead-formal",
     "kind": "phrase",
     "target": "Gehen Sie geradeaus.",
     "base": [
-      "Go straight ahead."
+      "Go straight ahead. (formal)"
     ],
     "tier": 2
   },
   {
-    "id": "phrase.turn-left",
+    "id": "phrase.turn-left-formal",
     "kind": "phrase",
     "target": "Biegen Sie links ab.",
     "base": [
-      "Turn left."
+      "Turn left. (formal)"
     ],
     "tier": 2
   },
   {
-    "id": "phrase.turn-right",
+    "id": "phrase.turn-right-formal",
     "kind": "phrase",
     "target": "Biegen Sie rechts ab.",
     "base": [
-      "Turn right."
+      "Turn right. (formal)"
     ],
     "tier": 2
   },
@@ -739,11 +739,11 @@
     "tier": 3
   },
   {
-    "id": "phrase.sorry-for-being-late",
+    "id": "phrase.sorry-for-being-late-formal",
     "kind": "phrase",
     "target": "Entschuldigen Sie die Verspätung.",
     "base": [
-      "Sorry for being late."
+      "Sorry for being late. (formal)"
     ],
     "tier": 3
   },

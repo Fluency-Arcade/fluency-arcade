@@ -693,7 +693,8 @@
     "kind": "word",
     "target": "tschüss",
     "base": [
-      "bye"
+      "bye",
+      "goodbye"
     ],
     "tier": 1
   },
@@ -865,7 +866,8 @@
     "target": "schwer",
     "base": [
       "heavy",
-      "hard (difficult)"
+      "hard (difficult)",
+      "difficult"
     ],
     "tier": 1
   },
@@ -2013,7 +2015,8 @@
     "target": "der Herr",
     "base": [
       "gentleman",
-      "Mr."
+      "Mr.",
+      "Mr"
     ],
     "tier": 1,
     "topics": [
@@ -3289,7 +3292,8 @@
     "base": [
       "square",
       "seat",
-      "space (room)"
+      "space (room)",
+      "place (spot)"
     ],
     "tier": 1
   },
@@ -3838,7 +3842,8 @@
     "kind": "word",
     "target": "fast",
     "base": [
-      "almost"
+      "almost",
+      "nearly"
     ],
     "tier": 1
   },
@@ -5379,7 +5384,10 @@
       "sour",
       "annoyed"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": [
+      "food"
+    ]
   },
   {
     "id": "süß.sweet",
@@ -6145,7 +6153,7 @@
     "target": "die Kasse",
     "base": [
       "checkout",
-      "cash desk"
+      "cash register"
     ],
     "tier": 2,
     "everyday": true,
@@ -6232,7 +6240,8 @@
     "kind": "word",
     "target": "die Farbe",
     "base": [
-      "colour"
+      "colour",
+      "color"
     ],
     "tier": 2
   },
@@ -6809,7 +6818,9 @@
     "kind": "word",
     "target": "die Krankheit",
     "base": [
-      "illness"
+      "illness",
+      "disease",
+      "sickness"
     ],
     "tier": 2,
     "topics": [
@@ -9782,6 +9793,7 @@
     "target": "fleißig",
     "base": [
       "hard-working",
+      "hardworking",
       "diligent"
     ],
     "tier": 3,
