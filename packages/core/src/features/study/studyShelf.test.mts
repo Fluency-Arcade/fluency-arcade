@@ -15,7 +15,13 @@ const row = (
   promptKind: AnswerRow["promptKind"],
   outcome: AnswerRow["outcome"],
   iso: string,
-): AnswerRow => ({ itemId, promptKind, outcome, at: new Date(iso) });
+): AnswerRow => ({
+  itemId,
+  promptKind,
+  outcome,
+  at: new Date(iso),
+  answerBy: null,
+});
 
 describe("dueDecks", () => {
   it("splits the due cards by direction, most at risk first", () => {

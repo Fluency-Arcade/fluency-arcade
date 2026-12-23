@@ -26,7 +26,13 @@ const row = (
   iso: string,
   outcome: Reason = "correct",
   promptKind: PromptKind = "toTarget",
-): AnswerRow => ({ itemId, promptKind, outcome, at: at(iso) });
+): AnswerRow => ({
+  itemId,
+  promptKind,
+  outcome,
+  at: at(iso),
+  answerBy: null,
+});
 
 /** Right `n` times, an hour apart, the last an hour ago. */
 const steady = (itemId: string, n: number): AnswerRow[] =>

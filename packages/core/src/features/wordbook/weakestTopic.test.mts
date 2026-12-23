@@ -37,7 +37,13 @@ const row = (
   itemId: string,
   outcome: Reason = "correct",
   promptKind: PromptKind = "toBase",
-): AnswerRow => ({ itemId, promptKind, outcome, at: AT });
+): AnswerRow => ({
+  itemId,
+  promptKind,
+  outcome,
+  at: AT,
+  answerBy: null,
+});
 
 /** Items with labels: the first `n` of a topic's words, each `label`. */
 const labelled = (topic: string, n: number, label: Label = "solid") =>

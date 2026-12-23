@@ -28,6 +28,7 @@ const row = (
   promptKind: PromptKind = "toTarget",
   outcome: Reason = "correct",
 ): GameAnswerRow => ({
+  answerBy: null,
   itemId,
   promptKind,
   outcome,

@@ -22,7 +22,7 @@ const row = (
   promptKind: PromptKind,
   outcome: Reason,
   iso: string,
-) => ({ itemId, promptKind, outcome, at: new Date(iso) });
+) => ({ itemId, promptKind, outcome, at: new Date(iso), answerBy: null });
 const keys = (cards: { itemId: string; promptKind: PromptKind }[]) =>
   cards.map((c) => `${c.itemId}:${c.promptKind}`);
 
@@ -96,7 +96,15 @@ describe("dueCards with flashcard rows", () => {
   it("replays a flashcard row as its rating: HARD remembers less than a game's right answer", () => {
     const at = new Date("2026-11-07T12:00:00Z");
     const [game] = dueCards(
-      [{ itemId: "w1", promptKind: "toBase", outcome: "correct", at }],
+      [
+        {
+          itemId: "w1",
+          promptKind: "toBase",
+          outcome: "correct",
+          at,
+          answerBy: null,
+        },
+      ],
       now,
     );
     const [hard] = dueCards(
@@ -107,6 +115,7 @@ describe("dueCards with flashcard rows", () => {
           outcome: "correct",
           at,
           rating: "hard",
+          answerBy: null,
         },
       ],
       now,
@@ -159,7 +168,8 @@ describe("isDueCards", () => {
 describe("cardAnswerOf", () => {
   const at = new Date("2026-12-01T09:00:00Z");
   const rated = (row: Partial<AnswerRow>) =>
-    cardAnswerOf({ at, outcome: "correct", ...row }).rating ?? null;
+    cardAnswerOf({ at, outcome: "correct", answerBy: null, ...row }).rating ??
+    null;
 
   it("counts a right answer picked from four as Hard (#1246)", () => {
     assert.equal(rated({ answerBy: "pick" }), "hard");
@@ -169,7 +179,6 @@ describe("cardAnswerOf", () => {
     assert.equal(rated({ answerBy: "type" }), null);
     assert.equal(rated({ answerBy: "build" }), null);
     assert.equal(rated({ answerBy: null }), null);
-    assert.equal(rated({}), null);
   });
 
   it("leaves a picked miss as Again", () => {

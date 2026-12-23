@@ -20,8 +20,12 @@ export interface AnswerRow {
   at: Date;
   /** A flashcard's rating (#764); null or left out for a game's round. */
   rating?: CardRating | null;
-  /** How its duel was answered (#1210); null or left out for a flashcard or a game kept before then. */
-  answerBy?: AnswerBy | null;
+  /**
+   * How its duel was answered (#1210); null for a flashcard, a game that
+   * keeps none or one kept before then. Required, so a read that builds
+   * cards can't leave it out (#1246).
+   */
+  answerBy: AnswerBy | null;
 }
 
 /**

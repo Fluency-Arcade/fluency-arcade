@@ -19,6 +19,7 @@ const row = (
   hoursAgo: number,
   promptKind: PromptKind = "toBase",
 ): AnswerRow => ({
+  answerBy: null,
   itemId,
   promptKind,
   outcome,
