@@ -806,6 +806,7 @@ export const fr = {
   },
   study: {
     pageTitle: "Étude",
+    hubLabel: "Menu d'étude",
     title: "ÉTUDE",
     sessionTitle: "ÉTUDE · {set}",
     flashcards: "Cartes mémoire",

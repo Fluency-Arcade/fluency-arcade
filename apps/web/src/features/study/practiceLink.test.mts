@@ -44,8 +44,8 @@ describe("practice way", () => {
   });
 
   it("carries where BACK goes: study mode, for a drill it started", () => {
-    startPractice("matching-pairs", ["a"], "/study");
-    assert.equal(takePractice()?.back, "/study");
+    startPractice("matching-pairs", ["a"], "/study/session");
+    assert.equal(takePractice()?.back, "/study/session");
   });
 });
 

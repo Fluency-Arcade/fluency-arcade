@@ -24,7 +24,7 @@ import { duelsSent } from "../duel/history";
 export type LinkedSet = {
   name: string;
   deck: StudyDeck;
-  href: `/study?${string}`;
+  href: `/study/session?${string}`;
 } & (
   { set: "scene"; id: string } | { set: "missed"; itemIds: readonly string[] }
 );

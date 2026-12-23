@@ -33,6 +33,14 @@ const nextConfig: NextConfig = {
         permanent: true,
       })),
       { source: "/play", destination: "/arcade", permanent: true },
+      // Study mode moved under the study hub (#1220): a link that picks a deck still opens the options board on it.
+      ...["missed", "scene", "deck"].map((key) => ({
+        source: "/study",
+        has: [{ type: "query" as const, key }],
+        destination: "/study/session",
+        // Not cached by browsers, so the study hub can be taken back out.
+        permanent: false,
+      })),
     ];
   },
 };

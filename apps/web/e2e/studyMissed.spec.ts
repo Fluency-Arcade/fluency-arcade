@@ -35,7 +35,7 @@ guest(
 
     await expect(link).toBeVisible();
     await link.click();
-    await expect(page).toHaveURL(/\/study\?missed=.+&from=wordbies$/);
+    await expect(page).toHaveURL(/\/study\/session\?missed=.+&from=wordbies$/);
 
     await expect(option(page, en.study.board.deck)).toContainText(
       en.study.sets.missed,
@@ -68,7 +68,7 @@ guest("a run with no misses shows no STUDY MISSED", async ({ page }) => {
 guest(
   "a link with no word the pack has opens study mode on its usual deck",
   async ({ page }) => {
-    await openStudy(page, "/study?missed=nope.nope&from=avalanche-run");
+    await openStudy(page, "/study/session?missed=nope.nope&from=avalanche-run");
     await expect(option(page, en.study.board.deck)).toContainText(
       en.study.sets.due,
     );
@@ -83,7 +83,7 @@ signedIn(
 
     await openStudy(
       page,
-      `/study?missed=${missed.join(",")}&from=avalanche-run`,
+      `/study/session?missed=${missed.join(",")}&from=avalanche-run`,
     );
     const game = t("study.missedIn", { game: en.modes["typing-race"] });
 

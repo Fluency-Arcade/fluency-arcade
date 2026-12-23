@@ -28,7 +28,7 @@ export function DueBlock() {
 
 /**
  * DUE TODAY: PRACTISE N DUE opens study mode's DUE deck with its exercise
- * list open (`/study?deck=due`, #786) in the direction counted here, with about how long it takes and the
+ * list open (`/study/session?deck=due`, #786) in the direction counted here, with about how long it takes and the
  * due tomorrow count under it. Its count is what a practice duel over the
  * DUE items (`duePractice`) could ask. Under `PRACTICE_MIN_MISSED` items it can ask, it is a disabled
  * block with the counts; its accessible name says why.
@@ -102,7 +102,7 @@ function Practise({
 
   return (
     <Link
-      href="/study?deck=due"
+      href="/study/session?deck=due"
       onNavigate={() => {
         // DUE's deck in study mode opens in the direction counted here, not BOTH.
         const handOff = dueHandOff(pick.kind);

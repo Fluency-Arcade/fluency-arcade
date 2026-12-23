@@ -130,7 +130,7 @@ test("the daily, learned then played to the end through misses, is kept for the 
   // STUDY MISSED (#925): study mode's MISSED deck on the two items missed.
   await expect(
     done.getByRole("link", { name: t("studyMissed", { n: 2 }) }),
-  ).toHaveAttribute("href", /^\/study\?missed=[^&]+&from=daily$/);
+  ).toHaveAttribute("href", /^\/study\/session\?missed=[^&]+&from=daily$/);
   // Its BACK is named "Back", not "< BACK", and has focus.
   await expect(
     done.getByRole("button", { name: en.nav.backAria, exact: true }),

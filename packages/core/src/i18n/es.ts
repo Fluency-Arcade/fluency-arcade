@@ -778,6 +778,7 @@ export const es = {
   },
   study: {
     pageTitle: "Estudio",
+    hubLabel: "Menú de estudio",
     title: "ESTUDIO",
     sessionTitle: "ESTUDIO · {set}",
     flashcards: "Tarjetas",

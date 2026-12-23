@@ -130,7 +130,7 @@ test("a DUE deck studied as Word Strike plays its practice duel, and BACK comes 
   await page
     .getByRole("button", { name: en.nav.backAria, exact: true })
     .click();
-  await expect(page).toHaveURL("/study");
+  await expect(page).toHaveURL("/study/session");
   // TYPE and DIRECTION are remembered.
   await expect(option(page, type)).toContainText("WORD STRIKE");
   await expect(option(page, direction)).toContainText(TO_TARGET);
@@ -337,7 +337,7 @@ test("the Wordbook's PRACTISE N DUE opens study mode on DUE, in the way it count
   ]);
   await openWordbook(page);
   await duePractise(page, missed.length).click();
-  await expect(page).toHaveURL("/study?deck=due");
+  await expect(page).toHaveURL("/study/session?deck=due");
 
   const deckRow = option(page, deck);
 
@@ -396,7 +396,7 @@ test("a DUE deck studied as Gap Guard deals only its words with a gap sentence, 
   await page
     .getByRole("button", { name: en.nav.backAria, exact: true })
     .click();
-  await expect(page).toHaveURL("/study");
+  await expect(page).toHaveURL("/study/session");
   await expect(startStudy(page, sentenced.length)).toBeVisible();
 });
 
@@ -548,7 +548,7 @@ test("SIZE's slider deals fewer cards", async ({ page, signedIn }) => {
 test("Enter on SIZE starts nothing while the deck is empty", async ({
   page,
 }) => {
-  await openStudy(page, "/study?deck=due");
+  await openStudy(page, "/study/session?deck=due");
   await expect(option(page, deck)).toContainText(en.study.sets.due);
   await expect(page.getByText(en.study.board.nothing)).toBeVisible();
   await option(page, size).getByRole("slider").focus();
@@ -638,7 +638,7 @@ test("the Anki export downloads every Wordbook item as an .apkg", async ({
   await seedHistory(signedIn.id, [
     { daysAgo: 1, rounds: [wrong(WORDS[0]), wrong(WORDS[1])] },
   ]);
-  await page.goto("/study");
+  await page.goto("/study/session");
 
   const exportButton = page.getByRole("button", {
     name: en.study.ankiExport,
@@ -659,7 +659,7 @@ test("the Anki export downloads every Wordbook item as an .apkg", async ({
 test("an account with no Wordbook items finds the Anki export disabled with the reason", async ({
   page,
 }) => {
-  await page.goto("/study");
+  await page.goto("/study/session");
 
   await expect(
     page.getByRole("button", { name: en.study.ankiExportNone }),

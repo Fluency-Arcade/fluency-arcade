@@ -97,7 +97,7 @@ export function WordsScreen({
           ))}
           <PixelButton
             label={t("story.nextStudy")}
-            onPress={() => router.push(`/study?scene=${scene.id}`)}
+            onPress={() => router.push(`/study/session?scene=${scene.id}`)}
             style={styles.next}
           />
         </View>
