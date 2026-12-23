@@ -836,7 +836,6 @@ export const es = {
     guestTitle: "ESTUDIA TUS PALABRAS",
     guestBody:
       "Inicia sesión para estudiar las tarjetas pendientes y las palabras nuevas del paquete, como tarjetas o como juego. También puedes jugar como invitado.",
-    signInToStudy: "INICIA SESIÓN PARA ESTUDIAR",
     backAria: "Volver a la pantalla de estudio",
     loadFailed:
       "No se pudieron cargar las tarjetas. Comprueba tu conexión e inténtalo de nuevo.",

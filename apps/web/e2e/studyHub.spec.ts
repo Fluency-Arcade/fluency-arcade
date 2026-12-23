@@ -41,7 +41,9 @@ test("the study hub opens study mode and the Wordbook, and BACK comes back to it
   await expectHydrated(card(page, en.nav.study));
   await card(page, en.nav.study).click();
   await expect(page).toHaveURL("/study/session");
-  await expect(page.getByText(en.study.guestTitle)).toBeVisible();
+  await expect(
+    page.getByText(en.study.guestTitle).locator("visible=true"),
+  ).toBeVisible();
   await back(page, "/study");
 
   await card(page, en.study.wordbook).click();

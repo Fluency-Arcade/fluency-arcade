@@ -13,8 +13,8 @@ import { useTranslations } from "next-intl";
 import type { RefObject } from "react";
 
 import { useMenuScreen } from "../../components/MenuScreen";
-import { Button } from "../../components/ui/Button";
 import { CycleRow } from "./BoardRows";
+import { GuestAsk } from "./GuestAsk";
 import { SizeRow } from "./SizeRow";
 import type { LinkedSet } from "./studyDealing";
 import type { useStudyBoard } from "./useStudyBoard";
@@ -35,8 +35,10 @@ type RowParts = {
 /**
  * The options board (board round 72, option A): DECK, LEVEL, DIRECTION,
  * SIZE and TYPE, one row each, the ▶ cursor on the current one. A guest
- * sees every row locked and the sign-in ask under them, where it moves no
- * row from where the skeleton, which can't know the account, draws it.
+ * sees every row locked, DECK with its count and line when the deck is
+ * known (a link's), and the sign-in ask under them, where it moves no row
+ * from where the skeleton, which can't know the account, draws it; with no
+ * deck known, the ask is in YOUR SESSION, and here only on a phone.
  */
 export function OptionsBoard({
   board,
@@ -117,7 +119,7 @@ export function OptionsBoard({
         of={STUDY_EXERCISES.length}
         skipped={(i) => !open.type(STUDY_EXERCISES[i])}
       />
-      {locked && <GuestAsk />}
+      {locked && <GuestAsk at={board.deck ? "board" : "boardPhone"} />}
     </section>
   );
 }
@@ -144,12 +146,16 @@ function DeckRow({
       value={
         <>
           {t(`study.sets.${set}`)}
-          {!row.off && board.count !== null && (
+          {board.count !== null && (
             <span className={b.count}>{board.count}</span>
           )}
         </>
       }
-      line={row.off ? "" : deckLine(t, set, board.deck, linked, played)}
+      line={
+        row.off && board.deck === null
+          ? ""
+          : deckLine(t, set, board.deck, linked, played)
+      }
       missed={set === "missed"}
       at={board.sets.indexOf(set)}
       of={board.sets.length}
@@ -166,23 +172,5 @@ function LoadFailed() {
     <p className={b.failed} role="alert">
       {t("study.loadFailed")}
     </p>
-  );
-}
-
-/** A guest's sign-in ask, under the locked rows. */
-function GuestAsk() {
-  const t = useTranslations();
-  const { openSignIn } = useMenuScreen();
-
-  return (
-    <div className={b.guest}>
-      <span className={b.guestText}>
-        <h2 className={b.guestTitle}>{t("study.guestTitle")}</h2>
-        <span className={b.guestBody}>{t("study.guestBody")}</span>
-      </span>
-      <Button variant="primary" className={b.guestSignIn} onClick={openSignIn}>
-        {t("account.signIn")}
-      </Button>
-    </div>
   );
 }

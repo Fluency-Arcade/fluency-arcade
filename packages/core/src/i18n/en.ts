@@ -1023,7 +1023,6 @@ export const en = {
     guestTitle: "STUDY YOUR WORDS",
     guestBody:
       "Sign in to study the cards that are due and new words from the pack, as flashcards or as a game. You can still play as a guest.",
-    signInToStudy: "SIGN IN TO STUDY",
     backAria: "Back to the study screen",
     loadFailed: "Couldn't load the cards. Check your connection and try again.",
     /** The session's card count in the top bar, and its progress steps. */

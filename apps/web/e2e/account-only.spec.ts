@@ -1,7 +1,12 @@
+import { sceneWordIds } from "@fluency-arcade/core/features/story/scenes";
+import { sessionSize } from "@fluency-arcade/core/features/study/studyOptions";
 import { en } from "@fluency-arcade/core/i18n/en";
+import scenesJson from "@fluency-arcade/core/packs/es-en/scenes.json";
+import { scenesSchema } from "@fluency-arcade/core/packs/schema";
 import { expect, type Locator, type Page } from "@playwright/test";
 
 import { test } from "./fixtures/guest";
+import { WORDS } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
 import { openStudy, option } from "./fixtures/study";
 
@@ -18,6 +23,38 @@ const signInDialog = (page: Page) =>
 /** A guest's locked hub card, announced as a link that is unavailable. */
 const lockedCard = (page: Page, name: string) =>
   page.getByRole("link", { name, exact: true });
+
+/** Study mode's one SIGN IN, in START's place. */
+const studySignIn = (page: Page) =>
+  page
+    .getByRole("main")
+    .getByRole("button", { name: en.account.signIn, exact: true });
+
+/** STUDY YOUR WORDS where it shows: YOUR SESSION, or on a phone or with a known deck under the rows. */
+const guestAsk = (page: Page) =>
+  page
+    .getByRole("heading", { name: en.study.guestTitle })
+    .locator("visible=true");
+
+/** Scrolled to the end, the pinned SIGN IN is on screen and covers none of the sign-in ask: under it on a phone, beside it on a desktop. */
+async function expectUncovered(page: Page) {
+  await page.evaluate(() =>
+    window.scrollTo(0, document.documentElement.scrollHeight),
+  );
+  await expect(studySignIn(page)).toBeInViewport();
+  const ask = await guestAsk(page).locator("..").boundingBox();
+  const button = await studySignIn(page).boundingBox();
+
+  const apart =
+    ask !== null &&
+    button !== null &&
+    (ask.y + ask.height <= button.y ||
+      button.y + button.height <= ask.y ||
+      ask.x + ask.width <= button.x ||
+      button.x + button.width <= ask.x);
+
+  expect(apart).toBe(true);
+}
 
 /** `button` opens the sign-in dialog, and KEEP PLAYING AS A GUEST closes it. */
 async function expectSignInOffer(page: Page, button: Locator) {
@@ -94,17 +131,54 @@ test("the study hub's STUDY opens study mode, which asks a guest to sign in and 
   await expect(page).toHaveURL("/study");
   await page.getByRole("link", { name: en.nav.study, exact: true }).click();
   await expect(page).toHaveURL("/study/session");
-  await expect(page.getByText(en.study.guestTitle)).toBeVisible();
-  await expect(
-    page.getByText(en.study.signInToStudy, { exact: true }),
-  ).toHaveCount(1);
+  await expect(guestAsk(page)).toBeVisible();
+  await expect(studySignIn(page)).toHaveCount(1);
   await expect(
     page.getByRole("button", { name: en.study.ankiExport }),
   ).toHaveCount(0);
-  await expectSignInOffer(
-    page,
-    page.getByRole("main").getByRole("button", { name: en.account.signIn }),
+  await expectSignInOffer(page, studySignIn(page));
+});
+
+test("study mode from the hub: YOUR SESSION holds the sign-in ask, and SIGN IN covers nothing", async ({
+  page,
+}) => {
+  await openStudy(page);
+  const session = page.getByRole("region", { name: en.study.board.session });
+
+  await expect(guestAsk(page)).toBeVisible();
+  await expect(session).not.toContainText("–");
+  await expectUncovered(page);
+  await expectSignInOffer(page, studySignIn(page));
+});
+
+test("study mode from a scene: DECK shows the scene and its count, YOUR SESSION the size and first card", async ({
+  page,
+}) => {
+  const [scene] = scenesSchema.parse(scenesJson);
+  const ids = sceneWordIds(scene);
+  const first = WORDS.find((w) => w.id === ids[0]);
+  const session = page.getByRole("region", { name: en.study.board.session });
+
+  await openStudy(page, `/study/session?scene=${scene.id}`);
+  await expect(option(page, en.study.board.deck)).toContainText(
+    `${en.study.sets.scene}${ids.length}`,
   );
+  await expect(option(page, en.study.board.deck)).toContainText(scene.name);
+  await expect(session).toContainText(
+    String(sessionSize(null, ids.length, false, "flashcards")),
+  );
+
+  // The target word on the front, a first visit's direction; a phone shows only START's line.
+  if ((page.viewportSize()?.width ?? 0) >= 600) {
+    await expect(session).toContainText(first?.target ?? "");
+  }
+
+  await expect(guestAsk(page)).toBeVisible();
+  await expect(
+    option(page, en.study.board.type).getByRole("button").first(),
+  ).toHaveAttribute("aria-disabled", "true");
+  await expectUncovered(page);
+  await expectSignInOffer(page, studySignIn(page));
 });
 
 test("Enter on study mode's SIZE starts nothing for a guest", async ({
@@ -115,9 +189,7 @@ test("Enter on study mode's SIZE starts nothing for a guest", async ({
   await page.keyboard.press("Enter");
   await page.waitForLoadState("networkidle");
   await expect(page.getByText(en.study.loadFailed)).toHaveCount(0);
-  await expect(
-    page.getByText(en.study.signInToStudy, { exact: true }),
-  ).toBeVisible();
+  await expect(studySignIn(page)).toBeVisible();
 });
 
 test("the Wordbook asks a guest to sign in", async ({ page }) => {

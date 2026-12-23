@@ -42,7 +42,9 @@ guest(
     );
     await expect(studyBoard(page)).toContainText(en.study.guestTitle);
     await expect(
-      page.getByText(en.study.signInToStudy, { exact: true }),
+      page
+        .getByRole("main")
+        .getByRole("button", { name: en.account.signIn, exact: true }),
     ).toBeVisible();
     await expect(
       option(page, en.study.board.type).getByRole("button").first(),
