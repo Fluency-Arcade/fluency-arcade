@@ -2289,10 +2289,12 @@ for (const phone of [
     await page.clock.install();
     await page.goto("/arcade/letter-soup");
     await setChip(page, en.difficulty.label, en.difficulty.names.hard);
+    // Paused before START, as Avalanche run's test is: from here the clock only
+    // moves when the test moves it, so the bowl's time and the band wait for it.
+    // The ready screen runs no clock, and no runner takes a minute to get here.
+    await page.clock.pauseAt(await page.evaluate(() => Date.now() + 60_000));
     await page.getByRole("button", { name: en.start }).click();
     await fastForwardTo(page, cells.first());
-    // From here the clock only moves when the test moves it: the bowl's time and the band wait for it.
-    await page.clock.pauseAt(await page.evaluate(() => Date.now() + 50));
     await expect(cells).toHaveCount(side * side);
 
     const smallest = await cells.evaluateAll((letters) =>
@@ -2315,9 +2317,12 @@ for (const phone of [
     expect(await below(clues)).toBeLessThanOrEqual(0);
 
     // TIME UP is read on every phone, on the stall's wall or along the pot's rim, above the letters, and the clues stay where they were.
-    await page.clock.fastForward(timeMs + 200);
+    // The bowl began within the last steps of the countdown, so the clock stops short of its end and walks up to it.
     const band = page.getByRole("status").filter({ hasText: en.timeUp });
 
+    await page.clock.fastForward(timeMs - 3000);
+    await expect(band).toBeHidden();
+    await fastForwardTo(page, band);
     await expect(band).toBeInViewport({ ratio: 1 });
     expect(
       await band.evaluate((el) => el.getBoundingClientRect().bottom),

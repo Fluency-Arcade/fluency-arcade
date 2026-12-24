@@ -123,12 +123,14 @@ test("TODAY'S BOWL: the day's pot found by keyboard up to BOWL 2, then the run l
 
   await openSoup(page, isMobile);
   await expect(sign).toBeVisible();
+  // Paused before START, as Avalanche run's test is: from here the clock only
+  // moves when the test moves it, so a band stays up until it is read. The
+  // ready screen runs no clock, and no runner takes a minute to get here.
+  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 60_000));
   await page.getByRole("button", { name: en.start }).click();
 
   // The countdown, then the lid lifts on the day's first pot.
   await fastForwardTo(page, cells.first());
-  // From here the clock only moves when the test moves it, so a band stays up until it is read.
-  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 50));
   await expect(cells).toHaveText(first.pot.letters);
   await expect(clues(page)).toHaveCount(first.rounds.length);
 
