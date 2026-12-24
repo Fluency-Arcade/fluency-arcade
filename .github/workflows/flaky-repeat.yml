@@ -19,31 +19,11 @@ jobs:
         version: [after]
         case: [gap-guard]
         include:
-          - case: size
-            project: desktop
-            spec: e2e/study.spec.ts
-            grep: "slider deals fewer cards"
-            repeat: 300
-          - case: anki
-            project: desktop
-            spec: e2e/study.spec.ts
-            grep: "Anki export downloads"
-            repeat: 300
-          - case: wordbook-cache
-            project: phone
-            spec: e2e/wordbookCache.spec.ts
-            grep: "stays cached until a game records"
-            repeat: 80
           - case: gap-guard
             project: phone
             spec: e2e/layout.spec.ts
-            grep: "keep their text size and height"
-            repeat: 300
-          - case: progress
-            project: phone
-            spec: e2e/progress.spec.ts
-            grep: "misses go into the Wordbook"
-            repeat: 60
+            grep: "keep their text size and height|stay put on a 320x568"
+            repeat: 150
     steps:
       - uses: actions/checkout@v5
         with:

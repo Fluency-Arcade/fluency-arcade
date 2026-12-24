@@ -1249,14 +1249,16 @@ async function gapPicks(page: Page) {
   };
 }
 
-/** Where Gap Guard's clock starts; it stands still an hour on, so only the test moves it. */
+/** Where Gap Guard's clock starts. */
 const GAP_CLOCK = new Date("2026-01-05T10:00:00");
 
 /**
  * Starts Gap Guard at this size in the pack `gapAnswers` knows, up to its
  * first live round, where time stands still, so a judged round stays on
- * screen. Paused before the page opens: pausing a running clock a moment
- * ahead of the time read from it failed when that moment had passed.
+ * screen. The clock pauses on the ready screen, at a time fixed from where it
+ * started, which the page can't have reached yet: pausing a moment ahead of
+ * the time read from a running clock failed when that moment had passed, and
+ * a clock paused before the page opens stops it hydrating.
  */
 async function startGapGuard(
   page: Page,
@@ -1272,11 +1274,11 @@ async function startGapGuard(
   ]);
   await page.setViewportSize(size);
   await page.clock.install({ time: GAP_CLOCK });
-  await page.clock.pauseAt(GAP_CLOCK.getTime() + 60 * 60 * 1000);
   await page.goto("/arcade/gap-guard");
   const start = page.getByRole("button", { name: en.start });
 
   await expectHydrated(start);
+  await page.clock.pauseAt(GAP_CLOCK.getTime() + 10 * 60 * 1000);
   await start.click();
   await fastForwardTo(
     page,
