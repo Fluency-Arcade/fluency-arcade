@@ -22,9 +22,17 @@ async function box(locator: Locator) {
   return b && [b.x, b.y, b.width, b.height].map(Math.round);
 }
 
-/** START and the row under it, where they sit. */
+/** Wordbies' graveyard, and the answer strip under it. */
+const graveyard = (page: Page) =>
+  page.getByRole("list", { name: en.wordbies.sceneAria }).locator("xpath=..");
+const strip = (page: Page) =>
+  graveyard(page).locator("xpath=following-sibling::*[1]");
+
+/** START, the row under it, and Wordbies' graveyard and answer strip, where they sit. */
 const readyBoxes = async (page: Page) => [
   await box(start(page)),
+  await box(graveyard(page)),
+  await box(strip(page)),
   await box(chip(page, en.difficulty.label)),
   await box(chip(page, en.readyChips.languageLabel)),
   await box(page.getByRole("button", { name: en.readyChips.howToAria })),
@@ -40,7 +48,7 @@ test("nothing moves as the chips step under START", async ({ page }) => {
   const before = await readyBoxes(page);
   const difficulty = chip(page, en.difficulty.label);
 
-  // The difficulty steps round its three values; its chip keeps its width.
+  // The difficulty steps round its three values; its chip keeps its width, and the graveyard and strip stay put, EASY's four as tall as the typed row (#1252).
   for (const name of ["HARD", "EASY", "NORMAL"] as const) {
     await difficulty.click();
     await expect(difficulty).toHaveAccessibleName(new RegExp(name));
@@ -142,4 +150,40 @@ test("Dance-off's answer row follows the difficulty, and nothing else on the flo
     await expect(built).toHaveCount(picked ? 0 : 1);
     expect(await box(replay)).toEqual(spot);
   }
+});
+
+test("Wordbies' HOW TO PLAY follows the difficulty: EASY picks from four, NORMAL's tag fills in, HARD's never does (#1252)", async ({
+  page,
+}) => {
+  await openReady(page, "/arcade/wordbies");
+  const difficulty = chip(page, en.difficulty.label);
+  const dialog = page.getByRole("dialog");
+  const steps = async () => {
+    await page.getByRole("button", { name: en.readyChips.howToAria }).click();
+    const texts = await dialog.getByRole("listitem").allInnerTexts();
+
+    await dialog.getByRole("button", { name: en.title.close }).click();
+    await expect(dialog).toHaveCount(0);
+
+    return texts.join("\n");
+  };
+
+  // NORMAL, the first visit's: typed, and the tag fills in.
+  let shown = await steps();
+
+  expect(shown).toContain(en.wordbies.howTo.steps[1]);
+  expect(shown).toContain(en.wordbies.howTo.steps[2]);
+
+  await difficulty.click();
+  await expect(difficulty).toHaveAccessibleName(/HARD/);
+  shown = await steps();
+  expect(shown).toContain(en.wordbies.howTo.steps[1]);
+  expect(shown).not.toContain(en.wordbies.howTo.steps[2]);
+
+  await difficulty.click();
+  await expect(difficulty).toHaveAccessibleName(/EASY/);
+  shown = await steps();
+  expect(shown).toContain(en.wordbies.howTo.pickStep);
+  expect(shown).not.toContain(en.wordbies.howTo.steps[1]);
+  expect(shown).not.toContain(en.enterKey);
 });
