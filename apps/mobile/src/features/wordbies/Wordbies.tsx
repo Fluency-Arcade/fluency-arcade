@@ -1,3 +1,4 @@
+import { wordbiesMode } from "@fluency-arcade/core/features/wordbies/wordbiesMode";
 import {
   answerLang,
   type ArcadeBook,
@@ -19,16 +20,16 @@ import { useGameBack } from "@/features/duel/useGameBack";
 import { useSaveGame } from "@/features/duel/useSaveGame";
 
 import { useWordbies } from "./useWordbies";
+import { WordbiesAnswer } from "./WordbiesAnswer";
 import { WordbiesGameOver } from "./WordbiesGameOver";
 import { WordbiesHud } from "./WordbiesHud";
-import { WordbiesInput } from "./WordbiesInput";
 import { WordbiesOverlay } from "./WordbiesOverlay";
 import { WordbiesScene } from "./WordbiesScene";
 
 /**
  * A Wordbies run in the duel frame (round 53, `Wd53AApp`; round 74's
  * frame): the HUD row with BACK and sound at its ends and the wave bar, the
- * graveyard and the answer input on the board, or game over in their place.
+ * graveyard and the answer strip (EASY's picks, else the input) on the board, or game over in their place.
  * The run keeps the account's best score and word history, and its missed
  * items this way come in early (read again once a run is saved). `best` is
  * the account's best in this pack, read before the run mounts; null when
@@ -97,11 +98,11 @@ export function Wordbies({
               overlay={<WordbiesOverlay state={state} />}
               onRoom={room}
             />
-            <WordbiesInput
-              phase={phase}
+            <WordbiesAnswer
+              // The ready screen shows the chip's difficulty; a run, its own.
+              mode={phase === "idle" ? wordbiesMode(difficulty) : state.mode}
+              state={state}
               answerLang={lang}
-              wrongKey={state.wrongKey}
-              answered={state.score + state.wrongKey}
               onAnswer={answer}
             />
             {phase === "idle" && (

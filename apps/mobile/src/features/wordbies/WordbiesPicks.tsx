@@ -1,0 +1,102 @@
+import type { WordbiesState } from "@fluency-arcade/core/features/wordbies/wordbies";
+import {
+  picksFor,
+  struckAnswer,
+} from "@fluency-arcade/core/features/wordbies/wordbiesMatch";
+import type { AnswerLang } from "@fluency-arcade/core/game/types";
+import { Animated, StyleSheet, View } from "react-native";
+import { useTranslations } from "use-intl";
+
+import { ChoiceButton } from "@/game/minigames/shared/ChoiceButton";
+import { useReduceMotion } from "@/lib/useReduceMotion";
+
+import { Locked, useShake } from "./WrongAnswer";
+
+/** Four blank answers while no Wordbie walks. */
+const BLANK = ["", "", "", ""] as const;
+
+/**
+ * EASY under the scene (#1253, the web's PICK, #839): four answers for the
+ * Wordbie closest to Stik, two by two as on the web's phone, picked by a
+ * tap, and the next one's once it is gone; the keyboard stays closed. A
+ * wrong pick costs a heart and clears its Wordbie (#977); its four stay
+ * for the stun, the pick struck on red with LOCKED over the row and the
+ * row shaking, as a wrong typed answer does, and no right one is shown.
+ */
+export function WordbiesPicks({
+  state,
+  answerLang,
+  onAnswer,
+}: {
+  state: WordbiesState;
+  answerLang: AnswerLang;
+  /** Sends a pick to be judged; one sent during a wrong pick's stun is ignored. */
+  onAnswer: (given: string) => void;
+}) {
+  const t = useTranslations();
+  const shake = useShake(state.wrongKey, useReduceMotion());
+  const front = picksFor(state);
+  const struck = struckAnswer(state);
+  const live = state.phase === "playing" && front != null;
+  const { code, dir } = answerLang;
+
+  return (
+    <View>
+      <Animated.View
+        accessibilityLabel={t("wordbies.picksLabel")}
+        style={[styles.row, { transform: [{ translateX: shake }] }]}
+      >
+        {(front?.round.options ?? BLANK).map((option, i) => (
+          <ChoiceButton
+            key={`${String(front?.id)}-${String(i)}`}
+            t={{
+              text: front ? option : " ",
+              lang: code,
+              dir,
+              reading: front?.round.readings?.[option],
+            }}
+            mark={front && option === struck ? "wrong" : undefined}
+            disabled={!live}
+            onPress={() => onAnswer(option)}
+            style={styles.pick}
+          />
+        ))}
+      </Animated.View>
+      {state.wrongKey > 0 && <Locked key={state.wrongKey} />}
+    </View>
+  );
+}
+
+/**
+ * EASY's four, blank and unseen, under a typed ready screen's input (#1253,
+ * the web's `TypedStrip`): the strip keeps the picks' height at every
+ * difficulty, so stepping the chip moves nothing.
+ */
+export function PicksRoom({ answerLang }: { answerLang: AnswerLang }) {
+  return (
+    <View
+      style={[styles.row, styles.unseen]}
+      pointerEvents="none"
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+    >
+      {BLANK.map((_, i) => (
+        <ChoiceButton
+          key={i}
+          t={{ text: " ", lang: answerLang.code, dir: answerLang.dir }}
+          mark={undefined}
+          disabled
+          onPress={() => undefined}
+          style={styles.pick}
+        />
+      ))}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
+  // Two to a row: wider than a third of it, so the third wraps.
+  pick: { flexBasis: "40%" },
+  unseen: { opacity: 0 },
+});
