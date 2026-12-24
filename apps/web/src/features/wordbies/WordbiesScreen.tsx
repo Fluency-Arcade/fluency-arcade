@@ -50,11 +50,13 @@ export function WordbiesScreen() {
   const params = useSearchParams();
   const askedDirection = params.get("direction");
   const askedDifficulty = params.get("difficulty");
+  // TRIPS YOU UP's old `?answer=`, from before the difficulty set it (#1252): only dropped.
+  const oldAnswer = params.has("answer");
 
   // The params then leave the address, so a reload or a shared link doesn't
   // undo a setting the player picks later; an unknown value is dropped unsaved.
   useEffect(() => {
-    if (askedDirection === null && askedDifficulty === null) {
+    if (askedDirection === null && askedDifficulty === null && !oldAnswer) {
       return;
     }
 
@@ -70,7 +72,14 @@ export function WordbiesScreen() {
     }
 
     router.replace(gameHref(WORDBIES_ID), { scroll: false });
-  }, [askedDirection, askedDifficulty, router, setDirection, setDifficulty]);
+  }, [
+    askedDirection,
+    askedDifficulty,
+    oldAnswer,
+    router,
+    setDirection,
+    setDifficulty,
+  ]);
 
   return (
     <PortalRoot
