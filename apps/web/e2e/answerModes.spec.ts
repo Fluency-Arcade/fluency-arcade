@@ -155,8 +155,9 @@ test("Dance-off: HARD says the sentence once, REPLAY and SLOWER greyed and their
 
   await expect(replay).toHaveAttribute("aria-disabled", "true");
   await expect(slower).toHaveAttribute("aria-disabled", "true");
-  await replay.click();
-  await slower.click();
+  // Forced: Playwright waits for an aria-disabled button, but a player can still press it.
+  await replay.click({ force: true });
+  await slower.click({ force: true });
   await page.keyboard.press("Space");
   await page.keyboard.press("s");
   // Still live, still said only once, and nothing placed: Space doesn't press the focused tile.
