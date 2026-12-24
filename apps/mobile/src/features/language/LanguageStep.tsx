@@ -1,7 +1,13 @@
 import { coursesFor } from "@fluency-arcade/core/packs/index";
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import {
+  ScrollView,
+  StyleSheet,
+  Text,
+  useWindowDimensions,
+  View,
+} from "react-native";
 import { useTranslations } from "use-intl";
 
 import { Screen } from "@/components/Screen";
@@ -91,7 +97,11 @@ function Step({ withBack, courses }: { withBack: boolean; courses: string[] }) {
           {signedIn && <PlayerLangButton style={styles.playerLang} />}
         </View>
       )}
-      <View style={styles.step}>
+      {/* Scrolls only on a phone too short for every tile; centred where it fits. */}
+      <ScrollView
+        alwaysBounceVertical={false}
+        contentContainerStyle={styles.step}
+      >
         <LogoRise />
         <Text accessibilityRole="header" style={styles.title}>
           {t("nav.languageHeading")}
@@ -117,7 +127,7 @@ function Step({ withBack, courses }: { withBack: boolean; courses: string[] }) {
           onPress={go}
           style={styles.continue}
         />
-      </View>
+      </ScrollView>
     </Screen>
   );
 }
@@ -126,7 +136,12 @@ const styles = StyleSheet.create({
   top: { flexDirection: "row" },
   back: { paddingHorizontal: 12 },
   playerLang: { marginStart: "auto" },
-  step: { flex: 1, alignItems: "center", justifyContent: "center", gap: 20 },
+  step: {
+    flexGrow: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 20,
+  },
   title: {
     fontFamily: fonts.pixelBold,
     fontSize: 20,
