@@ -101,5 +101,6 @@ const styles = StyleSheet.create({
   tightBank: { gap: 6 },
   tightChip: { paddingHorizontal: 8 },
   tightText: { fontSize: 18, lineHeight: 24 },
-  spaceText: { color: "transparent" },
+  // Not a transparent colour: Android draws that as black.
+  spaceText: { opacity: 0 },
 });

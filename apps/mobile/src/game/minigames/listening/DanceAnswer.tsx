@@ -232,7 +232,12 @@ function BuiltBox({
         outcome && (right ? styles.boxRight : styles.boxMissed),
       ]}
     >
-      <LangText t={{ text, lang: code, dir }} style={[styles.built, ink]} />
+      <LangText
+        // Mounted afresh as the round ends: Android doesn't add the strike to a text already drawn.
+        key={outcome ? "over" : "live"}
+        t={{ text, lang: code, dir }}
+        style={[styles.built, ink]}
+      />
     </View>
   );
 }
