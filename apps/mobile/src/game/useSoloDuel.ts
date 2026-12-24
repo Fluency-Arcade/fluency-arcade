@@ -11,7 +11,11 @@ import {
 } from "@fluency-arcade/core/features/story/storyRounds";
 import { keepOnly } from "@fluency-arcade/core/features/wordbook/wordbookFilter";
 import { answered } from "@fluency-arcade/core/game/answer";
-import { duelReducer, initialDuel } from "@fluency-arcade/core/game/duel";
+import {
+  dealtFuse,
+  duelReducer,
+  initialDuel,
+} from "@fluency-arcade/core/game/duel";
 import type {
   MinigameOptions,
   RoundDraw,
@@ -178,12 +182,14 @@ export function useSoloDuel(
   const spoken = () => dispatch({ type: "spoken" });
 
   // The duel keeps the sample it opened with, but the ready screen's chips
-  // can change: until the first round it shows the sample for the settings
-  // as they are now (Ticket office's answer row follows its difficulty, #1248).
+  // can change: until the first round it shows the sample and the time that
+  // round will have for the settings as they are now (Dance-off's answers
+  // and beat, #1251; Ticket office's answer row, #1248).
   const waiting =
     story == null && (state.phase === "idle" || state.phase === "countdown");
-  const shown = waiting
-    ? { ...state, round: rules.sampleRound(pack, opts) }
+  const sample = waiting ? rules.sampleRound(pack, opts) : null;
+  const shown = sample
+    ? { ...state, round: sample, fuseMs: dealtFuse(rules.id, 1, sample) }
     : state;
 
   return { state: shown, fuseLit, start, ready, submit, spoken };
