@@ -35,6 +35,8 @@ export const SETTING_KEYS = {
   wordLevel: "word-duel:word-level",
   /** The solo game overs left that may nudge the difficulty after a level check (#769). */
   levelNudges: "word-duel:level-nudges",
+  /** Letter soup's TODAY'S BOWL days (#1290), one per pack under `<key>:<pack id>`: the last day finished, the bowl streak and the difficulties done, as JSON. */
+  soupDays: "word-duel:soup-days",
 } as const;
 
 /** Solo duel rules. */
@@ -214,6 +216,9 @@ export const WORDBIES = {
   /** How long a Wordbie that reached Stik stays there with its answer on a red tag. */
   missTagMs: 1_500,
 } as const;
+
+/** Letter soup's id where an account keeps a best score per pack, beside Wordbies'. */
+export const LETTER_SOUP_ID = "letter-soup";
 
 /** Difficulties in switch order, and the highest item tier each draws (ADR 0009). */
 export const DIFFICULTIES = ["easy", "normal", "hard"] as const;

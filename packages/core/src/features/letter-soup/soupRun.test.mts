@@ -1,0 +1,421 @@
+/**
+ * Unit tests for a Letter soup run's reducer (#1290): the two presses, a
+ * bowl's time, hearts, score and the bowls dealt after one another.
+ *
+ *   pnpm test
+ */
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+
+import { LETTER_SOUP } from "../../config/letterSoup.ts";
+import type { Round } from "../../game/types.ts";
+import { graphemes } from "../../lib/graphemes.ts";
+import { cellLook, flamesLit } from "./soupLook.ts";
+import {
+  type Bowl,
+  bowlTime,
+  dealDue,
+  initialSoup,
+  type SoupAction,
+  soupReducer,
+  type SoupState,
+} from "./soupRun.ts";
+import type { SoupWord } from "./soupWords.ts";
+
+const round = (word: string, tier: number): Round => ({
+  itemId: `word.${word}`,
+  promptId: `word.${word}`,
+  tier,
+  promptKind: "toTarget",
+  prompt: { text: `the ${word}`, lang: "en", dir: "ltr" },
+  accepted: [word],
+  reveal: { text: `el ${word}`, lang: "es", dir: "ltr" },
+  answerLang: { code: "es", dir: "ltr", name: "Spanish", script: "latin" },
+});
+const hidden = (word: string): SoupWord =>
+  ({ item: { id: `word.${word}` }, letters: graphemes(word) }) as SoupWord;
+
+/** GATO across the top row and SOL down the last column of a 5 × 5 pot. */
+const BOWL: Bowl = {
+  pot: {
+    side: 5,
+    letters: graphemes("gatoxxxxxsxxxxoxxxxlxxxxx"),
+    placed: [
+      { word: hidden("gato"), cells: [0, 1, 2, 3] },
+      { word: hidden("sol"), cells: [9, 14, 19] },
+    ],
+  },
+  rounds: [round("gato", 1), round("sol", 2)],
+};
+
+const play = (state: SoupState, ...actions: SoupAction[]) =>
+  actions.reduce(soupReducer, state);
+
+/** A NORMAL run at GO, on the run clock's 1000. */
+const started = (
+  over: Partial<{ best: number | null; daily: string }> = {},
+  difficulty: "easy" | "normal" | "hard" = "normal",
+) =>
+  play(
+    initialSoup(over.best ?? null),
+    { type: "countdown", difficulty, daily: over.daily ?? null },
+    { type: "tick" },
+    { type: "tick" },
+    { type: "tick" },
+    { type: "start", bowl: BOWL, at: 1000 },
+  );
+const press = (cell: number, at = 2000): SoupAction => ({
+  type: "press",
+  cell,
+  at,
+});
+const clock = (at: number): SoupAction => ({ type: "clock", at });
+const NORMAL_MS = LETTER_SOUP.pots.normal.timeMs;
+
+describe("a run's start", () => {
+  it("waits on the ready screen with three hearts", () => {
+    const s = initialSoup(120);
+
+    assert.equal(s.phase, "idle");
+    assert.equal(s.hearts, 3);
+    assert.equal(s.best, 120);
+  });
+
+  it("counts 3, 2, 1, GO, then deals the first bowl", () => {
+    let s = soupReducer(initialSoup(null), {
+      type: "countdown",
+      difficulty: "normal",
+      daily: "2026-12-24",
+    });
+
+    assert.deepEqual(
+      [s.phase, s.count, s.daily],
+      ["countdown", 3, "2026-12-24"],
+    );
+    s = play(s, { type: "tick" }, { type: "tick" }, { type: "tick" });
+    assert.equal(s.count, 0);
+    s = soupReducer(s, { type: "start", bowl: BOWL, at: 1000 });
+    assert.equal(s.phase, "playing");
+    assert.equal(s.bowl, 1);
+    assert.equal(s.dealt?.pot, BOWL.pot);
+    assert.equal(s.timeMs, NORMAL_MS);
+  });
+
+  it("ignores a late countdown beat or GO outside the countdown", () => {
+    const idle = initialSoup(null);
+
+    assert.equal(soupReducer(idle, { type: "tick" }), idle);
+    assert.equal(soupReducer(idle, { type: "start", bowl: BOWL, at: 5 }), idle);
+
+    const s = started();
+
+    assert.equal(soupReducer(s, { type: "start", bowl: BOWL, at: 9000 }), s);
+  });
+});
+
+describe("the two presses", () => {
+  it("holds the first letter pressed, and lets go of it when pressed again", () => {
+    const s = soupReducer(started(), press(0));
+
+    assert.equal(s.held, 0);
+    assert.equal(soupReducer(s, press(0)).held, null);
+    assert.equal(soupReducer(s, { type: "release" }).held, null);
+  });
+
+  it("finds a word from its first letter to its last", () => {
+    const s = play(started(), press(0, 2000), press(3, 4000));
+
+    assert.deepEqual(s.found, [0]);
+    assert.equal(s.held, null);
+    assert.equal(s.score, 10);
+    assert.deepEqual(s.rounds, [
+      {
+        round: BOWL.rounds[0],
+        reason: "correct",
+        given: "el gato",
+        answerMs: 3000,
+        atMs: 3000,
+        stage: 1,
+      },
+    ]);
+  });
+
+  it("finds a word from its last letter to its first too", () => {
+    assert.deepEqual(play(started(), press(19), press(9)).found, [1]);
+  });
+
+  it("scores 10 points times the word's tier", () => {
+    assert.equal(play(started(), press(9), press(19)).score, 20);
+  });
+
+  it("shakes a pick that isn't a hidden word for 0.4 s, and costs nothing", () => {
+    const s = play(started(), press(0, 2000), press(2, 2100));
+
+    assert.deepEqual(s.wrong?.cells, [0, 1, 2]);
+    assert.equal(s.wrongKey, 1);
+    assert.equal(s.held, null);
+    assert.deepEqual([s.hearts, s.score, s.rounds.length], [3, 0, 0]);
+    assert.ok(soupReducer(s, clock(2499)).wrong);
+    assert.equal(soupReducer(s, clock(2500)).wrong, null);
+  });
+
+  it("shakes only the two letters pressed when they share no line", () => {
+    assert.deepEqual(play(started(), press(0), press(7)).wrong?.cells, [0, 7]);
+  });
+
+  it("doesn't find a word twice", () => {
+    const s = play(started(), press(0), press(3), press(0), press(3));
+
+    assert.deepEqual(s.found, [0]);
+    assert.equal(s.score, 10);
+    assert.deepEqual(s.wrong?.cells, [0, 1, 2, 3]);
+  });
+
+  it("ignores a press off the pot, or outside a bowl", () => {
+    const s = started();
+
+    assert.equal(soupReducer(s, press(25)), s);
+    assert.equal(soupReducer(s, press(-1)), s);
+    assert.equal(soupReducer(initialSoup(null), press(0)).held, null);
+  });
+});
+
+describe("a bowl cleared", () => {
+  const cleared = () =>
+    play(started(), press(0), press(3), press(9, 5000), press(19, 6000));
+
+  it("scores 50, shows the BOWL band and counts the bowl", () => {
+    const s = cleared();
+
+    assert.equal(s.score, 10 + 20 + 50);
+    assert.equal(s.bowl, 2);
+    assert.deepEqual(s.band, {
+      kind: "cleared",
+      until: 6000 + LETTER_SOUP.bowlBandMs,
+    });
+    assert.deepEqual(s.bowls, [{ found: 2, left: 0 }]);
+    assert.equal(s.hearts, 3);
+  });
+
+  it("deals the next bowl once the band is over, with 5 s less", () => {
+    const s = cleared();
+    const until = 6000 + LETTER_SOUP.bowlBandMs;
+
+    assert.equal(dealDue(s, until - 1), false);
+    assert.equal(dealDue(s, until), true);
+    assert.equal(
+      soupReducer(s, { type: "deal", bowl: BOWL, at: until - 1 }),
+      s,
+    );
+
+    const next = soupReducer(s, { type: "deal", bowl: BOWL, at: until });
+
+    assert.equal(next.band, null);
+    assert.deepEqual(next.found, []);
+    assert.equal(next.dealtAt, until);
+    assert.equal(next.timeMs, NORMAL_MS - 5000);
+    assert.equal(next.pots, 2);
+  });
+
+  it("takes no press and runs no time while the band shows", () => {
+    const s = cleared();
+
+    assert.equal(soupReducer(s, press(0, 6100)), s);
+    assert.equal(soupReducer(s, clock(1000 + NORMAL_MS)).hearts, 3);
+  });
+
+  it("isn't due a bowl while one is being played", () => {
+    assert.equal(dealDue(started(), 99_999), false);
+  });
+});
+
+describe("bowlTime", () => {
+  it("is the difficulty's time for bowl 1", () => {
+    assert.equal(bowlTime("easy", 0), 100_000);
+    assert.equal(bowlTime("normal", 0), 75_000);
+    assert.equal(bowlTime("hard", 0), 75_000);
+  });
+
+  it("loses 5 s a bowl cleared, down to 45 s, or EASY's 60 s", () => {
+    assert.equal(bowlTime("normal", 1), 70_000);
+    assert.equal(bowlTime("normal", 6), 45_000);
+    assert.equal(bowlTime("normal", 7), 45_000);
+    assert.equal(bowlTime("hard", 20), 45_000);
+    assert.equal(bowlTime("easy", 8), 60_000);
+    assert.equal(bowlTime("easy", 9), 60_000);
+  });
+});
+
+describe("a bowl's time", () => {
+  const end = 1000 + NORMAL_MS;
+
+  it("runs from when the bowl is dealt and doesn't refill on a found word", () => {
+    const s = play(started(), press(0, 30_000), press(3, 31_000));
+
+    assert.equal(soupReducer(s, clock(end - 1)).band, null);
+    assert.equal(soupReducer(s, clock(end)).band?.kind, "timeUp");
+  });
+
+  it("at TIME UP breaks a heart, keeps the bowl count and marks the words left too slow", () => {
+    const s = play(started(), press(0, 2000), press(3, 3000), clock(end));
+
+    assert.equal(s.hearts, 2);
+    assert.equal(s.hurtKey, 1);
+    assert.equal(s.bowl, 1);
+    assert.deepEqual(s.band, { kind: "timeUp", until: end + 2500 });
+    assert.deepEqual(s.bowls, [{ found: 1, left: 1 }]);
+    assert.deepEqual(s.rounds.at(-1), {
+      round: BOWL.rounds[1],
+      reason: "timeout",
+      answerMs: null,
+      atMs: NORMAL_MS,
+      stage: 1,
+    });
+    assert.equal(s.held, null);
+  });
+
+  it("deals a new bowl 2.5 s later with the same time", () => {
+    const s = play(started(), clock(end));
+
+    assert.equal(dealDue(s, end + 2499), false);
+    assert.equal(dealDue(s, end + 2500), true);
+
+    const next = soupReducer(s, { type: "deal", bowl: BOWL, at: end + 2500 });
+
+    assert.equal(next.timeMs, NORMAL_MS);
+    assert.equal(next.bowl, 1);
+  });
+
+  it("is over with the last heart, once TIME UP has shown the words left", () => {
+    let s = started({ best: 5 });
+    let at = 1000;
+
+    for (let heart = 0; heart < 3; heart++) {
+      at += NORMAL_MS;
+      s = soupReducer(s, clock(at));
+
+      if (heart < 2) {
+        at += 2500;
+        s = soupReducer(s, { type: "deal", bowl: BOWL, at });
+      }
+    }
+
+    assert.equal(s.hearts, 0);
+    assert.equal(s.phase, "playing");
+    assert.equal(dealDue(s, at + 2500), false);
+    s = soupReducer(s, clock(at + 2500));
+    assert.equal(s.phase, "gameOver");
+    assert.equal(s.band, null);
+    assert.equal(s.rounds.length, 6);
+    assert.equal(s.newBest, false);
+  });
+});
+
+describe("the best score", () => {
+  const lose = (s: SoupState) => {
+    let at = 50_000;
+
+    while (s.phase !== "gameOver") {
+      at += 200_000;
+      s = soupReducer(s, clock(at));
+
+      if (dealDue(s, at + 2500)) {
+        at += 2500;
+        s = soupReducer(s, { type: "deal", bowl: BOWL, at });
+      }
+    }
+
+    return s;
+  };
+
+  it("is beaten by a higher score, for an account", () => {
+    const s = lose(play(started({ best: 5 }), press(0), press(3)));
+
+    assert.deepEqual([s.score, s.newBest, s.best], [10, true, 10]);
+  });
+
+  it("is never a guest's", () => {
+    const s = lose(play(started(), press(0), press(3)));
+
+    assert.deepEqual([s.newBest, s.best], [false, null]);
+  });
+
+  it("is kept through play again and BACK to the ready screen", () => {
+    const over = lose(play(started({ best: 5 }), press(0), press(3)));
+    const again = soupReducer(over, {
+      type: "countdown",
+      difficulty: "hard",
+      daily: null,
+    });
+
+    assert.deepEqual(
+      [again.best, again.score, again.hearts, again.bowl, again.rounds.length],
+      [10, 0, 3, 1, 0],
+    );
+    assert.equal(again.difficulty, "hard");
+
+    const ready = soupReducer(over, { type: "ready" });
+
+    assert.deepEqual([ready.phase, ready.best, ready.score], ["idle", 10, 0]);
+  });
+});
+
+describe("the tab hidden", () => {
+  it("pauses the bowl's time, the band and the shake", () => {
+    const s = play(
+      started(),
+      press(0, 2000),
+      press(2, 2100),
+      { type: "pause", at: 2200 },
+      { type: "resume", at: 60_200 },
+    );
+
+    assert.equal(s.dealtAt, 1000 + 58_000);
+    assert.equal(s.startedAt, 1000 + 58_000);
+    assert.equal(s.wrong?.until, 2500 + 58_000);
+    assert.equal(soupReducer(s, clock(1000 + NORMAL_MS)).band, null);
+  });
+
+  it("takes no press and runs no time while paused", () => {
+    const s = soupReducer(started(), { type: "pause", at: 2000 });
+
+    assert.equal(soupReducer(s, press(0, 2100)), s);
+    assert.equal(soupReducer(s, clock(999_999)), s);
+  });
+});
+
+describe("flamesLit", () => {
+  it("is every flame as the bowl is dealt, going out one by one to none", () => {
+    const s = started();
+    const lit = (at: number) => flamesLit(soupReducer(s, clock(at)));
+
+    assert.equal(flamesLit(s), LETTER_SOUP.flames);
+    assert.equal(lit(1000 + NORMAL_MS / LETTER_SOUP.flames), 14);
+    assert.equal(lit(1000 + NORMAL_MS - 1), 1);
+    assert.equal(lit(1000 + NORMAL_MS), 0);
+  });
+
+  it("is every flame before a run", () => {
+    assert.equal(flamesLit(initialSoup(null)), LETTER_SOUP.flames);
+  });
+});
+
+describe("cellLook", () => {
+  it("is found, held, wrong or plain while a bowl plays", () => {
+    const s = play(started(), press(0), press(3), press(9), press(4, 3000));
+    const held = soupReducer(s, press(20, 3100));
+
+    assert.equal(cellLook(s, 0), "found");
+    assert.equal(cellLook(s, 4), "wrong");
+    assert.equal(cellLook(held, 20), "held");
+    assert.equal(cellLook(s, 21), "plain");
+  });
+
+  it("is left for the words not found at TIME UP", () => {
+    const s = play(started(), press(0), press(3), clock(1000 + NORMAL_MS));
+
+    assert.equal(cellLook(s, 9), "left");
+    assert.equal(cellLook(s, 0), "found");
+    assert.equal(cellLook(s, 5), "plain");
+  });
+});
