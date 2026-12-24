@@ -186,4 +186,19 @@ test("Wordbies' HOW TO PLAY follows the difficulty: EASY picks from four, NORMAL
   expect(shown).toContain(en.wordbies.howTo.pickStep);
   expect(shown).not.toContain(en.wordbies.howTo.steps[1]);
   expect(shown).not.toContain(en.enterKey);
+
+  // The marked answer lies wholly inside its box (a guest plays Spanish, whose answers are long).
+  await page.getByRole("button", { name: en.readyChips.howToAria }).click();
+  const picked = dialog.getByRole("listitem").nth(1).locator("[lang]");
+  const [inner, outer] = await Promise.all([
+    picked.boundingBox(),
+    picked.locator("xpath=..").boundingBox(),
+  ]);
+
+  expect(inner && outer).toBeTruthy();
+
+  if (inner && outer) {
+    expect(inner.x).toBeGreaterThanOrEqual(outer.x);
+    expect(inner.x + inner.width).toBeLessThanOrEqual(outer.x + outer.width);
+  }
 });
