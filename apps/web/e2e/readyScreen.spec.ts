@@ -15,7 +15,7 @@ import { expectHydrated } from "./fixtures/hydration";
 /**
  * An arcade game's ready screen (#859): under START only the difficulty,
  * SETTINGS and ?, with the rest in a SETTINGS pop-up; nothing moves as a
- * setting changes, and START sits in one spot in all four games. Played as
+ * setting changes, and START sits in one spot in all five games. Played as
  * a guest.
  */
 
@@ -72,7 +72,7 @@ test("nothing moves as the settings change, under START or in SETTINGS", async (
   expect(await readyBoxes(page)).toEqual(before);
 });
 
-test("START sits in the same spot in all four games", async ({ page }) => {
+test("START sits in the same spot in all five games", async ({ page }) => {
   await openReady(page, "/arcade/dance-off");
   const spot = await box(start(page));
 
@@ -80,6 +80,7 @@ test("START sits in the same spot in all four games", async ({ page }) => {
     "/arcade/wordbies",
     "/arcade/avalanche-run",
     "/arcade/ticket-office",
+    "/arcade/letter-soup",
   ]) {
     await openReady(page, url);
     expect(await box(start(page))).toEqual(spot);

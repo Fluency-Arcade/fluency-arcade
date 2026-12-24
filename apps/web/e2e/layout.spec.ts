@@ -3,6 +3,7 @@ import {
   SCRIPT_LESSON,
   SETTING_KEYS,
 } from "@fluency-arcade/core/config/game";
+import { LETTER_SOUP } from "@fluency-arcade/core/config/letterSoup";
 import { gameSettingKey } from "@fluency-arcade/core/features/arcade/arcadeGames";
 import { offeredGrammar } from "@fluency-arcade/core/game/minigames/shared/grammarGaps";
 import { en, type InterfaceText } from "@fluency-arcade/core/i18n/en";
@@ -2257,6 +2258,54 @@ for (const meta of learnCourses()) {
       expect((chip?.x ?? 0) + (chip?.width ?? 0)).toBeLessThanOrEqual(width);
       expect((x?.x ?? 0) + (x?.width ?? 0)).toBeLessThanOrEqual(width);
       expect(await scrollsSideways(page)).toBe(false);
+    }
+  });
+}
+
+// Letter soup (#1290): HARD's pot is the biggest, 7 by 7, with six clues under it.
+for (const phone of [
+  { width: 390, height: 844 },
+  { width: 320, height: 640 },
+]) {
+  test(`Letter soup's HARD pot fits a ${String(phone.width)}x${String(phone.height)} phone with every letter 40px or more`, async ({
+    page,
+  }) => {
+    const { side } = LETTER_SOUP.pots.hard;
+    const cells = page
+      .getByRole("group", { name: t("letterSoup.potAria", { side }) })
+      .getByRole("button");
+
+    await page.setViewportSize(phone);
+    await page.clock.install();
+    await page.goto("/arcade/letter-soup");
+    await setChip(page, en.difficulty.label, en.difficulty.names.hard);
+    await page.getByRole("button", { name: en.start }).click();
+    await fastForwardTo(page, cells.first());
+    await expect(cells).toHaveCount(side * side);
+
+    const smallest = await cells.evaluateAll((letters) =>
+      Math.min(
+        ...letters.flatMap((letter) => {
+          const box = letter.getBoundingClientRect();
+
+          return [box.width, box.height];
+        }),
+      ),
+    );
+
+    // A letter is a tap target: 40px, less only by a part of a pixel.
+    expect(Math.round(smallest)).toBeGreaterThanOrEqual(40);
+    expect(await scrollsSideways(page)).toBe(false);
+
+    // On the taller phone the six clues show whole under the pot, with nothing to scroll to.
+    if (phone.height >= 844) {
+      const below = await page
+        .getByRole("list", { name: en.letterSoup.cluesLabel })
+        .evaluate(
+          (clues) => clues.getBoundingClientRect().bottom - window.innerHeight,
+        );
+
+      expect(below).toBeLessThanOrEqual(0);
     }
   });
 }
