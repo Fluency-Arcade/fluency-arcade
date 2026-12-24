@@ -175,7 +175,7 @@ export interface MinigameOptions {
   text?: RaceText;
   /** ANSWER BY: typed (when left out), picked from four or built from tiles (#839). */
   answerBy?: AnswerBy;
-  /** An arcade run's Wordbook and word level (#1247): Wordbies, Dance-off and Avalanche run deal from it at every difficulty; left out, the difficulty's tiers. */
+  /** An arcade run's Wordbook and word level (#1247): Wordbies, Dance-off and Avalanche run deal from it at every difficulty (Avalanche run from the difficulty's length group, #1249); left out, the difficulty's tiers. */
   arcade?: ArcadeBook;
   /** Avalanche run's and Dance-off's grammar point under SENTENCES (#1005), a grammar item's id: only the gap sentences testing it are dealt, at any difficulty, over `arcade`; left out, ALL. */
   grammar?: string;

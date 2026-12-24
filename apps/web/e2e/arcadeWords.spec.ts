@@ -1,13 +1,9 @@
-import { fullSentence } from "@fluency-arcade/core/game/minigames/sentence-building/sentenceBuildingRounds";
+import { racePool } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
 import { en } from "@fluency-arcade/core/i18n/en";
-import {
-  askableGaps,
-  itemTier,
-  loadPack,
-} from "@fluency-arcade/core/packs/index";
+import { loadPack } from "@fluency-arcade/core/packs/index";
 import { expect, type Page } from "@playwright/test";
 
-import { chip, settingsChip } from "./fixtures/chips";
+import { chip, setChip, settingsChip } from "./fixtures/chips";
 import { test as guest } from "./fixtures/guest";
 import { right, seedHistory, WORDS } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
@@ -36,36 +32,45 @@ guest.describe("Korean", () => {
   });
 
   guest(
-    "a guest's Avalanche run has no SETTINGS and deals sentences testing tier 1 items",
+    "a guest's Avalanche run has no SETTINGS and deals its difficulty's sentences testing tier 1 items",
     async ({ page, isMobile }) => {
       const pack = await loadPack("ko-en");
-      // A sentence is typed word by word, its gap filled, split at any space.
-      const common = new Set(
-        askableGaps(pack)
-          .filter((g) => itemTier(pack, g.tests) === 1)
-          .flatMap((g) => fullSentence(g).split(/\s+/u)),
-      );
 
-      await openReady(page, "/arcade/avalanche-run");
-      await expect(settingsChip(page)).toHaveCount(0);
+      for (const difficulty of ["easy", "hard"] as const) {
+        // A sentence is typed word by word, split at any space (#1249: the difficulty's length group).
+        const dealt = new Set(
+          racePool(pack, {
+            difficulty,
+            arcade: { book: null, level: 1 },
+          }).flatMap((piece) => piece.words),
+        );
 
-      if (!isMobile) {
-        // Key 2 opens nothing with no SETTINGS.
-        await page.keyboard.press("2");
-        await expect(page.getByRole("dialog")).toHaveCount(0);
-      }
+        await openReady(page, "/arcade/avalanche-run");
+        await expect(settingsChip(page)).toHaveCount(0);
 
-      await page.getByRole("button", { name: en.start }).click();
+        if (!isMobile) {
+          // Key 2 opens nothing with no SETTINGS.
+          await page.keyboard.press("2");
+          await expect(page.getByRole("dialog")).toHaveCount(0);
+        }
 
-      const text = page
-        .locator("label")
-        .filter({ hasText: en.race.textLabel })
-        .locator("[lang='ko'] > span");
+        await setChip(
+          page,
+          en.difficulty.label,
+          en.difficulty.names[difficulty],
+        );
+        await page.getByRole("button", { name: en.start }).click();
 
-      await expect(text.first()).toBeVisible();
+        const text = page
+          .locator("label")
+          .filter({ hasText: en.race.textLabel })
+          .locator("[lang='ko'] > span");
 
-      for (const word of await text.allInnerTexts()) {
-        expect(common).toContain(word);
+        await expect(text.first()).toBeVisible();
+
+        for (const word of await text.allInnerTexts()) {
+          expect(dealt).toContain(word);
+        }
       }
     },
   );
