@@ -44,7 +44,12 @@ export function WordbiesPicks({
     <View>
       <Animated.View
         accessibilityLabel={t("wordbies.picksLabel")}
-        style={[styles.row, { transform: [{ translateX: shake }] }]}
+        style={[
+          styles.row,
+          // Faded until START, as the input is.
+          state.phase === "idle" && styles.idle,
+          { transform: [{ translateX: shake }] },
+        ]}
       >
         {(front?.round.options ?? BLANK).map((option, i) => (
           <ChoiceButton
@@ -98,5 +103,6 @@ const styles = StyleSheet.create({
   row: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
   // Two to a row: wider than a third of it, so the third wraps.
   pick: { flexBasis: "40%" },
+  idle: { opacity: 0.6 },
   unseen: { opacity: 0 },
 });
