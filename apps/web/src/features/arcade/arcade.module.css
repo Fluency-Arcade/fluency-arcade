@@ -98,7 +98,8 @@
   background-position: 100% 0;
 }
 
-/* Two lines' room: five cards across are narrow, and a two-word name (AVALANCHE RUN) wraps, so every card's line starts level. */
+/* Two lines' room: five cards across are narrow, and a two-word name (AVALANCHE RUN) wraps, so every card's line starts level.
+   A name of one long word (BUCHSTABENSUPPE) is hyphenated, and broken anywhere by a browser with no rules for the language. */
 .name {
   min-height: 2.2em;
   margin-top: calc(6px * var(--s));
@@ -107,6 +108,8 @@
   line-height: 1.1;
   text-transform: uppercase;
   letter-spacing: 2px;
+  hyphens: auto;
+  overflow-wrap: anywhere;
 }
 
 .line {
