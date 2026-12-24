@@ -90,7 +90,7 @@ export function ChoiceControls(props: ControlsProps) {
  * since the DOM rounds the widths it is compared with. Counting the padding
  * let a word too wide by that much break between its letters (#1261).
  */
-function textRoom(button: HTMLElement | null | undefined): number {
+export function textRoom(button: HTMLElement | null | undefined): number {
   if (!button) {
     return 0;
   }
