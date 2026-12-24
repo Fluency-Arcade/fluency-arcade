@@ -579,7 +579,7 @@ export const de = {
         "Mit der Leertaste geht es zum nächsten Wort, auch mit einem Fehler",
         "Richtige Wörter halten Stik vor dem Schnee. Holt der Schnee ihn ein, endet der Lauf",
       ],
-      rule: "Der Lauf dauert, bis der Schnee Stik einholt. Alle {seconds} Sekunden wird der Hang steiler und der Schnee schneller. Akzente, Großbuchstaben und Satzzeichen müssen stimmen.",
+      rule: "Der Lauf dauert, bis der Schnee Stik einholt. Alle {seconds} Sekunden wird der Hang steiler und der Schnee schneller. Akzente, Großbuchstaben und Satzzeichen müssen stimmen. LEICHT hat kurze Sätze und langsamen Schnee, SCHWER lange Sätze und schnellen Schnee.",
     },
     listening: {
       steps: [

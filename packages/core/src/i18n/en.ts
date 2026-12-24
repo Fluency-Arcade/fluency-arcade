@@ -703,7 +703,7 @@ export const en = {
         "Space moves on to the next word, even with a mistake",
         "Right words keep Stik ahead of the snow. If it catches him, the run ends",
       ],
-      rule: "The run lasts until the snow catches Stik. Every {seconds} seconds the slope gets steeper and the snow speeds up. Accents, capitals and punctuation must match.",
+      rule: "The run lasts until the snow catches Stik. Every {seconds} seconds the slope gets steeper and the snow speeds up. Accents, capitals and punctuation must match. EASY has short sentences and slow snow, HARD long sentences and fast snow.",
     },
     listening: {
       steps: [
