@@ -1,12 +1,8 @@
 "use client";
 
 import type { DuelState } from "@fluency-arcade/core/game/duel";
-import type { AnswerBy } from "@fluency-arcade/core/game/types";
-import { needsOwnKeyboard } from "@fluency-arcade/core/lib/script";
 import { useTranslations } from "next-intl";
 import { useEffect, useEffectEvent } from "react";
-
-import { useAnswerBy } from "@/features/arcade/answerSettings";
 
 import type { PlayAreaProps } from "../../types";
 import { DanceAnswer } from "./DanceAnswer";
@@ -14,7 +10,6 @@ import { DanceNote } from "./DanceNote";
 import { DanceScene } from "./DanceScene";
 import { ListeningReplay, useReplayKeys } from "./ListeningReplay";
 import { useBeatLoop } from "./useBeatLoop";
-import { useListeningText } from "./useListeningText";
 import { useSpokenWord } from "./useSpokenWord";
 
 import g from "@/features/duel/game.module.css";
@@ -26,18 +21,14 @@ const BEAT_SRC = "/sounds/beat.wav";
 
 /**
  * Listening, played as Dance-off (#827, round 62 option A, boards Dn62F*):
- * the disco floor over REPLAY, SLOWER, the answer box and ENTER, with the
- * drum loop on while a round runs. The floor also holds the countdown, and is game over's picture. The answer box stays mounted from
- * the ready screen, where it and the controls are greyed out, to the last
- * round, so it keeps focus and a phone keyboard stays open.
+ * the disco floor over REPLAY, SLOWER and the answer row, with the drum
+ * loop on while a round runs. The floor also holds the countdown, and is
+ * game over's picture. The answer row, four meanings to pick or a sentence's
+ * tiles to build by the difficulty (#1250), shows from the ready screen,
+ * greyed out with the controls, so nothing moves on START.
  */
 export function ListeningPlayArea(props: PlayAreaProps) {
-  const { state, pack, onSubmit } = props;
-  // The duel deals by the same ANSWER BY (#839); its row shows from the ready screen.
-  const answerBy = useAnswerBy(
-    "listening",
-    useListeningText("listening", pack),
-  ).value;
+  const { state, onSubmit } = props;
   const { phase, rounds, outcome, round } = state;
   const live = phase === "playing" || phase === "resolving";
   // The round's number, so each round is said afresh and its box starts empty.
@@ -47,17 +38,12 @@ export function ListeningPlayArea(props: PlayAreaProps) {
 
   return (
     <div
-      className={`${d.floor} ${phase === "gameOver" ? d.floorOver : live ? "" : d.floorReady} ${answerBy === "build" && phase !== "gameOver" ? d.floorBuild : ""}`}
+      className={`${d.floor} ${phase === "gameOver" ? d.floorOver : live ? "" : d.floorReady} ${phase === "gameOver" ? "" : d.floorBuild}`}
     >
       {/* eslint-disable-next-line jsx-a11y/media-has-caption -- a drum loop: no words to caption. */}
       <audio ref={beatRef} src={BEAT_SRC} loop preload="auto" />
       {live ? (
-        <DanceRound
-          key={roundNo}
-          {...props}
-          answerBy={answerBy}
-          onCalling={setCalling}
-        />
+        <DanceRound key={roundNo} {...props} onCalling={setCalling} />
       ) : (
         <>
           <DanceScene
@@ -69,7 +55,6 @@ export function ListeningPlayArea(props: PlayAreaProps) {
       )}
       {phase !== "gameOver" && (
         <DanceAnswer
-          answerBy={answerBy}
           round={round}
           roundNo={roundNo}
           phase={phase}
@@ -105,15 +90,17 @@ function ReadyControls({ state }: { state: DuelState }) {
   );
 }
 
-/** One round on the floor: Boom calls the word (REPLAY and SLOWER call it again), the note hops, the outcome shows. Mounted once per round. */
+/**
+ * One round on the floor: Boom calls it (REPLAY and SLOWER, or Space and
+ * S, call it again, except at HARD, where it is said once and they stay
+ * greyed in place), the note hops, the outcome shows. Mounted once per round.
+ */
 function DanceRound({
   state,
   fuseLit,
   onSpoken,
   onCalling,
-  answerBy,
 }: PlayAreaProps & {
-  answerBy: AnswerBy;
   /** Boom starts or stops calling: the beat pauses under the call. */
   onCalling: (calling: boolean) => void;
 }) {
@@ -124,14 +111,13 @@ function DanceRound({
     onSpoken,
   );
 
-  // S is free for SLOWER unless it is a letter typed into the box.
+  // Nothing is typed, so S is always free for SLOWER.
+  // At HARD they are still swallowed, saying nothing, so Space never presses the focused tile.
   useReplayKeys(
     live,
-    say,
-    saySlower,
-    answerBy !== "type" || needsOwnKeyboard(round.answerLang.script)
-      ? "whileEmpty"
-      : "never",
+    round.saidOnce ? silent : say,
+    round.saidOnce ? silent : saySlower,
+    "always",
   );
   const callingFromEffect = useEffectEvent(onCalling);
 
@@ -145,6 +131,7 @@ function DanceRound({
         speaking={speaking}
         voiceless={voiceless}
         live={live}
+        saidOnce={round.saidOnce}
         say={say}
         saySlower={saySlower}
       />

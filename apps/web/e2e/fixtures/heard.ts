@@ -14,6 +14,14 @@ export const lastSaid = (page: Page) =>
       : "",
   );
 
+/** The rate the fake voice said its last saying at. */
+export const lastRate = (page: Page) =>
+  page.evaluate(() =>
+    "e2eRates" in window && Array.isArray(window.e2eRates)
+      ? Number(window.e2eRates.at(-1))
+      : 0,
+  );
+
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /**

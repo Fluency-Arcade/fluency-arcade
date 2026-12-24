@@ -222,14 +222,19 @@ export const es = {
     slowerAria: "Escucharlo otra vez, más despacio",
     textLabel: "Texto para escuchar",
     answerLabel: "Escribe lo que oyes",
-    meaningLabel: "Escribe lo que significa",
-    picksLabel: "Elige lo que oyes",
     meaningPicksLabel: "Elige lo que significa",
     builtLabel: "La frase que has construido",
     undo: "DESHACER",
     undoAria: "Quitar la última palabra",
   },
   danceOff: {
+    howTo: {
+      word: "Se dice una palabra",
+      wordOnce: "Se dice una palabra, una sola vez",
+      sentence: "Se dice una frase",
+      sentenceOnce: "Se dice una frase, una sola vez",
+      build: "Constrúyela con sus palabras",
+    },
     combo: "COMBO ×{n}",
     comboLost: "COMBO PERDIDO",
     bpm: "♪ {bpm} BPM",
@@ -411,7 +416,6 @@ export const es = {
     directionLabel: "Dirección",
     answerByLabel: "Responder con",
     answerBy: { type: "ESCRIBIR", pick: "ELEGIR", build: "CONSTRUIR" },
-    answerInLabel: "Responder en",
     grammarClear: "Dejar de jugar solo {form} {name}",
   },
   wordbies: {
@@ -576,7 +580,7 @@ export const es = {
         "Responde lo que oyes: escríbelo, elígelo o constrúyelo",
         "Responde antes de que la nota llegue a Stik. Si fallas o llegas tarde, se rompe un corazón",
       ],
-      rule: "Pulsa REPETIR para oírlo otra vez y MÁS LENTO para oírlo más despacio. Al escribir: Espacio lo repite mientras la casilla está vacía, S lo dice más despacio donde S no es una letra que escribas, y los espacios y la puntuación no cuentan. La nota sale cuando ya se ha dicho y llega a Stik en 16 tiempos; en cada nivel el ritmo es más rápido.",
+      rule: "Pulsa REPETIR para oírlo otra vez y MÁS LENTO para oírlo más despacio, o Espacio y S. En DIFÍCIL se dice una sola vez. La nota sale cuando ya se ha dicho y llega a Stik en 16 tiempos; en cada nivel el ritmo es más rápido.",
     },
     numbers: {
       steps: [

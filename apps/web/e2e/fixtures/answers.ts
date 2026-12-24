@@ -1,7 +1,4 @@
-import {
-  buildSentenceRound,
-  fullSentence,
-} from "@fluency-arcade/core/game/minigames/sentence-building/sentenceBuildingRounds";
+import { buildSentenceRound } from "@fluency-arcade/core/game/minigames/sentence-building/sentenceBuildingRounds";
 import { acceptedTargets } from "@fluency-arcade/core/game/minigames/word-strike/wordStrikeRounds";
 import { withoutClarifier } from "@fluency-arcade/core/lib/matching";
 import gaps from "@fluency-arcade/core/packs/es-en/gaps.json";
@@ -14,10 +11,7 @@ import {
   askableWords,
   getPackShell,
 } from "@fluency-arcade/core/packs/index";
-import {
-  GAP_MARKER,
-  type LanguagePack,
-} from "@fluency-arcade/core/packs/types";
+import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 
 import { PACK } from "./guest";
 
@@ -98,18 +92,6 @@ export function answersFor(pack: LanguagePack) {
 
       return words;
     },
-
-    /** Dance-off's sentence PICK (#965): the sentence said with its gap's wrong fillers in, for each gap sentence said so. */
-    wrongFillings: (said: string) =>
-      askableGaps(pack)
-        .filter((g) => fullSentence(g) === said)
-        .map((g) =>
-          g.options
-            .filter((o) => o !== g.answer)
-            .map((o) => g.sentence.replace(GAP_MARKER, o))
-            // A filling that is one of its word orders is right, so not dealt.
-            .filter((s) => !(g.orders ?? []).includes(s)),
-        ),
   };
 }
 
@@ -120,5 +102,4 @@ export const {
   answersTo,
   gapAnswers,
   sentenceWords,
-  wrongFillings,
 } = answersFor(pack);

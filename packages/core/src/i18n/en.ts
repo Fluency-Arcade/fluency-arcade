@@ -258,10 +258,7 @@ export const en = {
     slowerAria: "Hear it again, slower",
     textLabel: "Text to hear",
     answerLabel: "Type what you hear",
-    /** The answer box with ANSWER IN set to the base language (#839). */
-    meaningLabel: "Type what it means",
-    /** PICK's four answers (#839): what was said, or with ANSWER IN set to the base language what it means. */
-    picksLabel: "Pick what you hear",
+    /** EASY's four meanings to pick from (#1250), and HOW TO PLAY's step for them. */
     meaningPicksLabel: "Pick what it means",
     /** BUILD (#839): the sentence as built so far, and the tile that takes the last word back. */
     builtLabel: "The sentence you built",
@@ -270,6 +267,14 @@ export const en = {
   },
   /** Dance-off, Listening as an arcade game (#827, the app's #1118): Boom the boombox calls, and a note hops along the lane to Stik on the beat. */
   danceOff: {
+    /** HOW TO PLAY's steps by difficulty (#1250): what is said, only once at HARD, and building a sentence from its tiles. */
+    howTo: {
+      word: "A word is spoken",
+      wordOnce: "A word is spoken, only once",
+      sentence: "A sentence is spoken",
+      sentenceOnce: "A sentence is spoken, only once",
+      build: "Build it from its words",
+    },
     combo: "COMBO ×{n}",
     comboLost: "COMBO LOST",
     /** The beat: the round's 16 beats fit its fuse. */
@@ -501,8 +506,6 @@ export const en = {
     /** ANSWER BY (#839): how a game's rounds are answered. */
     answerByLabel: "Answer by",
     answerBy: { type: "TYPE", pick: "PICK", build: "BUILD" },
-    /** Dance-off's ANSWER IN (#839): the language its words are answered in, named by the pack. */
-    answerInLabel: "Answer in",
     /** The × on Avalanche run's grammar point chip (#1031), which goes back to the player's own settings: the point's form and name. */
     grammarClear: "Stop playing only {form} {name}",
   },
@@ -527,7 +530,6 @@ export const en = {
     waveBarAria: "{n} of {max} Wordbies in this wave knocked out",
     /** Beside the input while a wrong answer locks it. */
     locked: "LOCKED",
-    /** PICK's four answers (#839), for the Wordbie closest to Stik. */
     picksLabel: "Pick the answer for the closest Wordbie",
     /** The button beside the input that sends the answer, as Enter does; its name for screen readers. */
     enterKey: "ENTER ↵",
@@ -709,7 +711,7 @@ export const en = {
         "Answer what you hear: type it, pick it or build it",
         "Answer before the note reaches Stik. Wrong or too late breaks a heart",
       ],
-      rule: "Press REPLAY to hear it again and SLOWER to hear it slower. When you type: Space says it again while the box is empty, S says it slower where S isn't a letter you type, and spaces and punctuation don't count. The note sets off once it has been said and reaches Stik in 16 beats; each stage the beat gets faster.",
+      rule: "Press REPLAY to hear it again and SLOWER to hear it slower, or Space and S. At HARD it is said only once. The note sets off once it has been said and reaches Stik in 16 beats; each stage the beat gets faster.",
     },
     numbers: {
       steps: [

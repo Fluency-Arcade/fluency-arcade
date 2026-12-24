@@ -1,9 +1,4 @@
-import type {
-  ANSWER_BY,
-  ANSWER_IN,
-  FuseId,
-  WORD_LEVELS,
-} from "../config/game.ts";
+import type { ANSWER_BY, FuseId, WORD_LEVELS } from "../config/game.ts";
 import type {
   Item,
   LanguageInfo,
@@ -92,6 +87,8 @@ export interface Round {
   itemKind?: "phrase" | "word";
   /** Listening: the prompt is spoken, never written, until the round is over, and the fuse waits until it has been said once. */
   spoken?: boolean;
+  /** Dance-off at HARD (#1250): said once, REPLAY and SLOWER greyed in place and their keys dead. */
+  saidOnce?: true;
   /** What the voice says when it isn't the prompt as shown: a sum's operators in the pack's words, shown as + and − (#964). */
   said?: LangText;
   /** Numbers, for a pack with number spelling (#878): the spoken prompt is also shown, written out in words, from the start of the round. */
@@ -174,12 +171,10 @@ interface RoundFuse {
 export interface MinigameOptions {
   direction: Direction;
   difficulty: Difficulty;
-  /** Listening's WORDS or SENTENCES switch; WORDS when left out. */
+  /** The phone app's Listening WORDS or SENTENCES switch; WORDS when left out. */
   text?: RaceText;
   /** ANSWER BY: typed (when left out), picked from four or built from tiles (#839). */
   answerBy?: AnswerBy;
-  /** Dance-off's ANSWER IN for words: the target language (when left out) or the base (#839). */
-  answerIn?: AnswerIn;
   /** An arcade run's Wordbook and word level (#1247): Wordbies, Dance-off and Avalanche run deal from it at every difficulty; left out, the difficulty's tiers. */
   arcade?: ArcadeBook;
   /** Avalanche run's and Dance-off's grammar point under SENTENCES (#1005), a grammar item's id: only the gap sentences testing it are dealt, at any difficulty, over `arcade`; left out, ALL. */
@@ -188,9 +183,6 @@ export interface MinigameOptions {
 
 /** How an arcade game is answered: TYPE, PICK or BUILD. */
 export type AnswerBy = (typeof ANSWER_BY)[number];
-
-/** The language Dance-off's words are answered in. */
-export type AnswerIn = (typeof ANSWER_IN)[number];
 
 /**
  * "idle" is the ready screen with START; "countdown" runs 3, 2, 1, GO.

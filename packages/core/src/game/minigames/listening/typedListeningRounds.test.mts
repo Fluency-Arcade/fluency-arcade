@@ -10,7 +10,6 @@ import {
   withoutSpacing,
   withoutUnheard,
 } from "../../../features/story/lineAnswer.ts";
-import { isAcceptedAnswer } from "../../../lib/matching.ts";
 import {
   askableGaps,
   askableWords,
@@ -19,14 +18,9 @@ import {
   loadPack,
 } from "../../../packs/index.ts";
 import { isRightAnswer } from "../../answer.ts";
-import type { MinigameOptions, Round } from "../../types.ts";
+import type { MinigameOptions } from "../../types.ts";
 import { withWordChoices } from "../multiple-choice/multipleChoiceRounds.ts";
-import {
-  buildSentenceRound,
-  builtSentence,
-  fullSentence,
-  isBuildable,
-} from "../sentence-building/sentenceBuildingRounds.ts";
+import { fullSentence } from "../sentence-building/sentenceBuildingRounds.ts";
 import { hasListeningSentences, heardBases } from "./listeningRounds.ts";
 import {
   buildTypedListeningRound,
@@ -275,59 +269,42 @@ describe("startTypedListeningDraw: the arcade's word mix (#1247)", () => {
     return Array.from({ length: n }, () => draw.next());
   };
 
-  it("deals an arcade run's words at every difficulty, typed or picked: the Wordbook's of any tier, then new ones", () => {
+  it("deals an arcade run's words at every difficulty: the Wordbook's of any tier, then new ones", () => {
     const book = askableWords(ko)
       .filter((w) => w.tier === 3)
       .slice(0, 30)
       .map((w) => w.id);
 
-    for (const answerBy of ["type", "pick"] as const) {
-      const rounds = dealt({ arcade: { book, level: 1 }, answerBy }, 80);
-      const fresh = rounds.filter((r) => !book.includes(r.itemId));
+    const rounds = dealt({ arcade: { book, level: 1 } }, 80);
+    const fresh = rounds.filter((r) => !book.includes(r.itemId));
 
-      assert.ok(
-        rounds.some((r) => book.includes(r.itemId)),
-        answerBy,
-      );
-      assert.ok(
-        fresh.every((r) => itemTier(ko, r.itemId) === 1),
-        answerBy,
-      );
-    }
+    assert.ok(rounds.some((r) => book.includes(r.itemId)));
+    assert.ok(fresh.every((r) => itemTier(ko, r.itemId) === 1));
   });
 
-  it("deals a guest's arcade sentences testing tier 1 items, typed, picked or built", () => {
-    for (const answerBy of ["type", "pick", "build"] as const) {
+  it("deals a guest's arcade sentences testing tier 1 items", () => {
+    const rounds = dealt({
+      text: "sentences",
+      arcade: { book: null, level: 3 },
+      difficulty: "hard",
+    });
+
+    assert.ok(rounds.every((r) => itemTier(ko, r.itemId) === 1));
+  });
+
+  it("deals only the grammar point's sentences with SENTENCES (#1005)", () => {
+    for (const difficulty of ["easy", "hard"] as const) {
       const rounds = dealt({
         text: "sentences",
-        arcade: { book: null, level: 3 },
-        answerBy,
-        difficulty: "hard",
+        grammar: "grammar.topic-particle",
+        difficulty,
+        arcade: { book: [], level: 1 },
       });
 
       assert.ok(
-        rounds.every((r) => itemTier(ko, r.itemId) === 1),
-        answerBy,
+        rounds.every((r) => r.itemId === "grammar.topic-particle"),
+        difficulty,
       );
-    }
-  });
-
-  it("deals only the grammar point's sentences with SENTENCES (#1005), typed, picked or built", () => {
-    for (const answerBy of ["type", "pick", "build"] as const) {
-      for (const difficulty of ["easy", "hard"] as const) {
-        const rounds = dealt({
-          text: "sentences",
-          grammar: "grammar.topic-particle",
-          answerBy,
-          difficulty,
-          arcade: { book: [], level: 1 },
-        });
-
-        assert.ok(
-          rounds.every((r) => r.itemId === "grammar.topic-particle"),
-          answerBy,
-        );
-      }
     }
   });
 });
@@ -342,59 +319,6 @@ describe("typedListeningRules", () => {
       assert.ok(askableWords(pack).some((w) => w.id === sample.itemId));
     }
   });
-});
-
-/** The tile indices that place `words` in their order, each tile once. */
-function placing(tiles: readonly string[], words: readonly string[]): number[] {
-  const used = new Set<number>();
-
-  return words.map((word) => {
-    const i = tiles.findIndex((t, j) => t === word && !used.has(j));
-
-    used.add(i);
-
-    return i;
-  });
-}
-
-/** Rounds from a draw until `n` are dealt. */
-const deal = (draw: { next: () => Round }, n: number): Round[] =>
-  Array.from({ length: n }, () => draw.next());
-
-describe("startTypedListeningDraw: PICK in the target language", () => {
-  for (const pack of packs) {
-    it(`${pack.meta.id}: four target words, the said one right and the others pack words that are wrong`, () => {
-      const draw = startTypedListeningDraw(pack, {
-        direction: "toTarget",
-        difficulty: "hard",
-        answerBy: "pick",
-      });
-      const targets = new Set(askableWords(pack).map((w) => w.target));
-
-      for (const round of deal(draw, 30)) {
-        const options = round.options ?? [];
-
-        assert.equal(options.length, 4, round.promptId);
-        assert.equal(new Set(options).size, 4, round.promptId);
-        assert.ok(options.includes(round.prompt.text), round.promptId);
-        assert.ok(
-          options.every((o) => targets.has(o)),
-          round.promptId,
-        );
-        assert.ok(isRightAnswer(pack, round, round.prompt.text));
-
-        for (const wrong of options.filter((o) => o !== round.prompt.text)) {
-          assert.ok(
-            !isRightAnswer(pack, round, wrong),
-            `${round.promptId}: ${wrong}`,
-          );
-        }
-
-        assert.equal(round.answerLang.code, pack.meta.target.code);
-        assert.equal(round.promptKind, "toTarget");
-      }
-    });
-  }
 });
 
 describe("a heard word's options (#963)", () => {
@@ -434,225 +358,35 @@ describe("a heard word's options (#963)", () => {
   }
 });
 
-describe("startTypedListeningDraw: ANSWER IN the base language", () => {
-  for (const pack of packs) {
-    it(`${pack.meta.id}: TYPE takes any meaning of the word said, typed loosely as Word Strike takes them`, () => {
-      const draw = startTypedListeningDraw(pack, {
-        direction: "toTarget",
-        difficulty: "hard",
-        answerIn: "base",
-      });
-
-      for (const round of deal(draw, 30)) {
-        const word = askableWords(pack).find((w) => w.id === round.itemId);
-
-        assert.ok(word, round.itemId);
-        assert.equal(round.answerLang.code, pack.meta.base.code);
-        assert.equal(round.options, undefined);
-        assert.equal(round.prompt.text, word.target);
-        assert.equal(round.reveal.text, word.base[0]);
-
-        for (const meaning of word.base) {
-          assert.ok(
-            isRightAnswer(pack, round, meaning),
-            `${word.id}: ${meaning}`,
-          );
-          assert.ok(
-            isRightAnswer(pack, round, ` ${meaning.toUpperCase()} `),
-            `${word.id}: ${meaning} loosely`,
-          );
-        }
-
-        assert.equal(round.promptKind, "toTarget");
-      }
-    });
-
-    it(`${pack.meta.id}: PICK shows four meanings, the word's right and the others wrong`, () => {
-      const draw = startTypedListeningDraw(pack, {
-        direction: "toTarget",
-        difficulty: "hard",
-        answerBy: "pick",
-        answerIn: "base",
-      });
-
-      for (const round of deal(draw, 30)) {
-        const options = round.options ?? [];
-
-        assert.equal(options.length, 4, round.promptId);
-        assert.ok(options.includes(round.reveal.text), round.promptId);
-        assert.ok(isRightAnswer(pack, round, round.reveal.text));
-        assert.equal(
-          options.filter((o) => isRightAnswer(pack, round, o)).length,
-          1,
-          round.promptId,
-        );
-      }
-    });
-  }
-});
-
 describe("startTypedListeningDraw: round time", () => {
   const pack = packs.find((p) => hasListeningSentences(p)) ?? packs[0];
-  const fuseOf = (opts: Omit<MinigameOptions, "direction">) =>
-    startTypedListeningDraw(pack, { direction: "toTarget", ...opts }).next()
-      .fuse;
+  const opts = { direction: "toTarget" } as const;
 
-  it("plays each round at its answer's time, at the difficulty's", () => {
-    assert.deepEqual(fuseOf({ difficulty: "easy", answerBy: "pick" }), {
-      of: "words-pick",
-      difficulty: "easy",
-    });
-    assert.deepEqual(fuseOf({ difficulty: "normal" }), {
-      of: "words-type",
-      difficulty: "normal",
-    });
-    assert.deepEqual(
-      fuseOf({ difficulty: "hard", text: "sentences", answerBy: "build" }),
-      { of: "sentences-build", difficulty: "hard" },
-    );
-    assert.deepEqual(fuseOf({ difficulty: "easy", text: "sentences" }), {
-      of: "sentences-type",
-      difficulty: "easy",
-    });
-  });
+  it("types words and sentences at their answer's time, at the difficulty's, the ready screen's round too", () => {
+    for (const [settings, of] of [
+      [{ difficulty: "easy" }, "words-type"],
+      [{ difficulty: "hard", text: "sentences" }, "sentences-type"],
+    ] as const) {
+      const fuse = { of, difficulty: settings.difficulty };
 
-  it("gives sentences picked from four BUILD's time", () => {
-    assert.deepEqual(
-      fuseOf({ difficulty: "normal", text: "sentences", answerBy: "pick" }),
-      { of: "sentences-build", difficulty: "normal" },
-    );
-  });
-});
-
-describe("startTypedListeningDraw: SENTENCES", () => {
-  for (const pack of packs.filter((p) => hasListeningSentences(p))) {
-    it(`${pack.meta.id}: PICK shows four sentences, the one said right and the others wrong`, () => {
-      const draw = startTypedListeningDraw(pack, {
-        direction: "toTarget",
-        difficulty: "hard",
-        text: "sentences",
-        answerBy: "pick",
-        // Sentences are always answered in the target language.
-        answerIn: "base",
-      });
-
-      for (const round of deal(draw, 30)) {
-        const options = round.options ?? [];
-
-        assert.equal(round.promptKind, "gap");
-        assert.equal(round.answerLang.code, pack.meta.target.code);
-        assert.equal(options.length, 4, round.promptId);
-        assert.equal(new Set(options).size, 4, round.promptId);
-        assert.ok(options.includes(round.prompt.text), round.promptId);
-        assert.ok(isRightAnswer(pack, round, round.prompt.text));
-        assert.equal(
-          options.filter((o) => isRightAnswer(pack, round, o)).length,
-          1,
-          round.promptId,
-        );
-      }
-    });
-
-    it(`${pack.meta.id}: BUILD shuffles the sentence's tiles; placed in its order it is right, in any other order wrong`, () => {
-      const pool = askableGaps(pack).filter(isBuildable);
-      const draw = startTypedListeningDraw(pack, {
-        direction: "toTarget",
-        difficulty: "hard",
-        text: "sentences",
-        answerBy: "build",
-      });
-      const rounds = deal(draw, pool.length);
-
-      assert.equal(new Set(rounds.map((r) => r.promptId)).size, pool.length);
-
-      for (const round of rounds) {
-        const gap = pool.find((g) => g.id === round.promptId);
-        const tiles = round.options ?? [];
-
-        assert.ok(gap, round.promptId);
-        assert.equal(round.promptKind, "gap");
-        assert.equal(round.prompt.text, fullSentence(gap));
-        assert.ok(tiles.length >= 3, round.promptId);
-
-        const inOrder = placing(
-          tiles,
-          buildSentenceRound(pack, gap, false).options ?? [],
-        );
-        const ordered = builtSentence(round, inOrder);
-
-        assert.ok(
-          isRightAnswer(pack, round, ordered),
-          `${round.promptId}: ${ordered}`,
-        );
-
-        // Every rotation puts a different tile first, whatever the deal.
-        for (const k of inOrder.keys()) {
-          const built = builtSentence(round, [
-            ...inOrder.slice(k),
-            ...inOrder.slice(0, k),
-          ]);
-
-          if (
-            !isAcceptedAnswer(
-              built,
-              round.accepted,
-              pack.matching,
-              pack.meta.target.code,
-            )
-          ) {
-            assert.ok(
-              !isRightAnswer(pack, round, built),
-              `${round.promptId}: ${built}`,
-            );
-          }
-        }
-      }
-    });
-  }
-});
-
-describe("typedListeningRules.sampleRound: round time", () => {
-  const pack = packs.find((p) => hasListeningSentences(p)) ?? packs[0];
-  const fuseOf = (opts: Omit<MinigameOptions, "direction">, of = pack) =>
-    typedListeningRules.sampleRound(of, { direction: "toTarget", ...opts })
-      .fuse;
-
-  it("is the first round's time for the chips as they are, so the ready screen's beat matches", () => {
-    assert.deepEqual(fuseOf({ difficulty: "easy", text: "sentences" }), {
-      of: "sentences-type",
-      difficulty: "easy",
-    });
-    assert.deepEqual(
-      fuseOf({ difficulty: "hard", text: "sentences", answerBy: "build" }),
-      { of: "sentences-build", difficulty: "hard" },
-    );
-    assert.deepEqual(fuseOf({ difficulty: "normal", answerBy: "pick" }), {
-      of: "words-pick",
-      difficulty: "normal",
-    });
+      assert.deepEqual(
+        startTypedListeningDraw(pack, { ...opts, ...settings }).next().fuse,
+        fuse,
+      );
+      assert.deepEqual(
+        typedListeningRules.sampleRound(pack, { ...opts, ...settings }).fuse,
+        fuse,
+      );
+    }
   });
 
   it("is typed words' with SENTENCES when the pack has no gap sentences", () => {
     assert.deepEqual(
-      fuseOf({ difficulty: "easy", text: "sentences" }, { ...pack, gaps: [] }),
+      typedListeningRules.sampleRound(
+        { ...pack, gaps: [] },
+        { ...opts, difficulty: "easy", text: "sentences" },
+      ).fuse,
       { of: "words-type", difficulty: "easy" },
     );
   });
-});
-
-describe("typedListeningRules.sampleRound", () => {
-  for (const pack of packs) {
-    it(`${pack.meta.id}: the ready screen's round is answered in the language ANSWER IN names`, () => {
-      const opts = { direction: "toTarget", difficulty: "normal" } as const;
-      const base = typedListeningRules.sampleRound(pack, {
-        ...opts,
-        answerIn: "base",
-      });
-      const target = typedListeningRules.sampleRound(pack, opts);
-
-      assert.equal(base.answerLang.code, pack.meta.base.code);
-      assert.equal(target.answerLang.code, pack.meta.target.code);
-      assert.equal(base.prompt.text, target.prompt.text);
-    });
-  }
 });

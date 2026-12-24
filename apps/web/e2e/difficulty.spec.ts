@@ -12,8 +12,8 @@ import { expectHydrated } from "./fixtures/hydration";
 import { t } from "./fixtures/text";
 
 /**
- * Difficulty sets time as well as words (#858): Dance-off's beat follows the
- * answer kind and the difficulty, on the ready screen and in the first round.
+ * Difficulty sets time as well as words (#858): Dance-off's beat follows its
+ * difficulty (#1250), on the ready screen and in the first round.
  * Ticket office's sets its prompts (#867). Played as a guest.
  */
 
@@ -23,39 +23,27 @@ const beat = (page: Page, ms: number) =>
     exact: true,
   });
 
-test("Dance-off: typed sentences on EASY get a slower beat than on HARD", async ({
+test("Dance-off: EASY picks at EASY's beat, NORMAL builds at NORMAL's, and HARD builds at NORMAL's too (#1250)", async ({
   page,
 }) => {
   await openGame(page, en.modes.listening);
-  await setChip(page, en.listening.textLabel, en.race.texts.sentences);
-  await setChip(page, en.readyChips.answerByLabel, en.readyChips.answerBy.type);
-  await setChip(page, en.difficulty.label, en.difficulty.names.hard);
-  await expect(
-    beat(page, fuseForStage("sentences-type", 1, "hard")),
-  ).toBeVisible();
-
   await setChip(page, en.difficulty.label, en.difficulty.names.easy);
-  const easy = beat(page, fuseForStage("sentences-type", 1, "easy"));
+  await expect(beat(page, fuseForStage("words-pick", 1, "easy"))).toBeVisible();
+  await setChip(page, en.difficulty.label, en.difficulty.names.normal);
+  const built = beat(page, fuseForStage("sentences-build", 1));
 
-  await expect(easy).toBeVisible();
+  await expect(built).toBeVisible();
+  await setChip(page, en.difficulty.label, en.difficulty.names.hard);
+  await expect(built).toBeVisible();
+
   await page.getByRole("button", { name: en.start }).click();
   await expect(
-    page.getByRole("textbox", { name: en.listening.answerLabel }),
-  ).toBeEditable();
-  await expect(easy).toBeVisible();
-});
-
-test("Dance-off: words picked from four get a quicker beat than typed", async ({
-  page,
-}) => {
-  await openGame(page, en.modes.listening);
-  await setChip(page, en.listening.textLabel, en.race.texts.words);
-  await setChip(page, en.difficulty.label, en.difficulty.names.normal);
-  await setChip(page, en.readyChips.answerByLabel, en.readyChips.answerBy.type);
-  await expect(beat(page, fuseForStage("words-type", 1))).toBeVisible();
-
-  await setChip(page, en.readyChips.answerByLabel, en.readyChips.answerBy.pick);
-  await expect(beat(page, fuseForStage("words-pick", 1))).toBeVisible();
+    page
+      .getByRole("group", { name: en.sentence.tileRow })
+      .getByRole("button")
+      .first(),
+  ).toBeVisible();
+  await expect(built).toBeVisible();
 });
 
 /** Ticket office's first round at this difficulty, its digits as said: typed at HARD, picked at EASY (#1248), so it waits for the ticket's kind and the voice. */

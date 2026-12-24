@@ -78,15 +78,11 @@ guest.describe("Korean", () => {
   );
 
   guest(
-    "Dance-off's and Wordbies' SETTINGS have no TOPIC",
+    "Dance-off has no SETTINGS, and Wordbies' SETTINGS have no TOPIC",
     async ({ page }) => {
+      // Dance-off is played by its difficulty (#1250).
       await openReady(page, "/arcade/dance-off");
-      await openSettings(page);
-      expect(await rowNames(page)).toEqual([
-        en.listening.textLabel,
-        en.readyChips.answerByLabel,
-        en.readyChips.answerInLabel,
-      ]);
+      await expect(settingsChip(page)).toHaveCount(0);
 
       await openReady(page, "/arcade/wordbies");
       await openSettings(page);

@@ -75,14 +75,16 @@ export function useReplayKeys(
 
 /**
  * REPLAY, which says it again (yellow while Boom calls), beside SLOWER,
- * which says it again slower. With no voice for the language, the prompt is
- * written in their place, so the round can still be played.
+ * which says it again slower; at HARD (`saidOnce`, #1250) both stay in
+ * place, greyed, and do nothing. With no voice for the language, the prompt
+ * is written in their place, so the round can still be played.
  */
 export function ListeningReplay({
   prompt,
   speaking,
   voiceless,
   live,
+  saidOnce = false,
   say,
   saySlower,
 }: {
@@ -90,11 +92,13 @@ export function ListeningReplay({
   speaking: boolean;
   voiceless: boolean;
   live: boolean;
+  saidOnce?: boolean;
   say: () => void;
   saySlower: () => void;
 }) {
   const t = useTranslations();
-  const canSay = live && !voiceless;
+  const canSay = live && !voiceless && !saidOnce;
+  const greyed = saidOnce ? styles.saidOnce : "";
 
   if (voiceless) {
     return (
@@ -119,7 +123,7 @@ export function ListeningReplay({
     <>
       <Button
         silent
-        className={`${styles.replay} ${speaking ? styles.saying : ""}`}
+        className={`${styles.replay} ${speaking && !saidOnce ? styles.saying : ""} ${greyed}`}
         aria-label={t("listening.replayAria")}
         aria-disabled={!canSay}
         // A click keeps the answer box focused, so the player types straight on.
@@ -131,7 +135,7 @@ export function ListeningReplay({
       </Button>
       <Button
         silent
-        className={styles.slower}
+        className={`${styles.slower} ${greyed}`}
         aria-label={t("listening.slowerAria")}
         aria-disabled={!canSay}
         onMouseDown={(e) => e.preventDefault()}

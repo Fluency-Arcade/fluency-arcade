@@ -32,6 +32,11 @@
   opacity: 0.45;
 }
 
+/* HARD (#1250): said once, REPLAY and SLOWER greyed in place, as before the first round. */
+.saidOnce {
+  opacity: 0.45;
+}
+
 /* Game over: the short picture over the panel, as wide as the floor. */
 .floorOver {
   flex: none;
@@ -456,17 +461,21 @@
   margin-block-start: calc(20px * var(--s));
 }
 
-/* PICK (#839): the four answers in the box's and ENTER's place. */
+/* EASY's four meanings (#839, #1250) in the box's and CHECK's place, BUILD's tiles row kept empty under them. */
 .picks {
+  display: grid;
   grid-row: field;
   grid-column: field-start / enter-end;
   align-self: end;
-  margin-block-start: calc(20px * var(--s));
+
+  /* The box's height and margin, so the row is BUILD's height. */
+  min-height: calc(68px * var(--s));
+  margin-block-start: calc(12px * var(--s));
 }
 
-/* Sentences are long: two by two. */
-.pickSentences {
-  grid-template-columns: repeat(2, 1fr);
+/* One row of four wherever the floor isn't a phone's, 600px wide included. */
+.floor .picks > * {
+  grid-template-columns: repeat(4, 1fr);
 }
 
 /* BUILD (#839): a row for the tiles and UNDO under the box. */
@@ -590,6 +599,11 @@
       ". note note note note ." auto
       / var(--strip-pad) auto auto minmax(0, 1fr) auto var(--strip-pad);
   }
+
+  /* CHECK as wide as its word: at 600px REPLAY, SLOWER and a wider CHECK overran the floor. */
+  .check {
+    min-width: 0;
+  }
 }
 
 /* Phones: REPLAY and SLOWER in a compact row of their own above a full-width answer (round 66, option A, boards Ar66A*Phone), and the board's sizes are plain px. ENTER hides on phones, so the box spans the row. */
@@ -687,14 +701,25 @@
     font-size: 20px;
   }
 
-  /* PICK: two by two across the full width. */
+  /* EASY's four, two by two across the full width, in BUILD's box and tiles
+     rows: one-line picks are as tall as the box, the tiles' margin and their
+     row (52px + 8px + 48px), so stepping the difficulty moves nothing. */
   .picks {
-    grid-column: field;
+    grid-row: field-start / tiles-end;
     margin-block-start: 10px;
   }
 
+  .picks + .tiles {
+    display: none;
+  }
+
+  .floor .picks > * {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .picks button {
-    min-height: 52px;
+    min-height: calc((52px + 8px + 48px - 10px) / 2);
+    padding-block: 8px;
     font-size: calc(20px * var(--fit, 1));
   }
 
@@ -722,6 +747,33 @@
 
   .floorBuild .enter {
     min-height: 44px;
+  }
+
+  /* Below 400px REPLAY, SLOWER and CHECK don't fit in one row: CHECK gets a
+     row of its own under the tiles, and EASY's four are as tall as it too. */
+  @media (width < 400px) {
+    .floorBuild {
+      grid-template:
+        "scene scene scene scene scene scene" minmax(120px, 1fr)
+        ". replay slower . . ." auto
+        ". field field field field ." auto
+        ". tiles tiles tiles tiles ." auto
+        ". enter enter enter enter ." auto
+        ". note note note note ." auto
+        / var(--strip-pad) auto auto minmax(0, 1fr) auto var(--strip-pad);
+    }
+
+    .floorBuild .check {
+      justify-self: end;
+    }
+
+    .picks {
+      grid-row: field-start / enter-end;
+    }
+
+    .picks button {
+      min-height: calc((52px + 8px + 48px + 10px + 44px - 10px) / 2);
+    }
   }
 
   /* The tiles wrap across the full width, UNDO with them. */

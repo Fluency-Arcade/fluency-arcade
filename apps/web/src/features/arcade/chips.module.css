@@ -51,20 +51,12 @@
   background-position: 0 0;
 }
 
-.iconText {
-  background-position: calc(-12 * var(--ip)) 0;
-}
-
 .iconSwap {
   background-position: calc(-36 * var(--ip)) 0;
 }
 
 .iconPick {
   background-position: calc(-96 * var(--ip)) 0;
-}
-
-.iconSay {
-  background-position: calc(-108 * var(--ip)) 0;
 }
 
 .iconSettings {

@@ -1,8 +1,4 @@
-import {
-  ANSWER_BY,
-  ANSWER_IN,
-  SETTING_KEYS,
-} from "@fluency-arcade/core/config/game";
+import { ANSWER_BY, SETTING_KEYS } from "@fluency-arcade/core/config/game";
 import {
   answerBy,
   answerBySteps,
@@ -11,20 +7,15 @@ import {
   type ArcadeGame,
   gameSettingKey,
 } from "@fluency-arcade/core/features/arcade/arcadeGames";
-import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
-import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
-import type {
-  AnswerBy,
-  AnswerIn,
-  MinigameOptions,
-} from "@fluency-arcade/core/game/types";
-import type { LanguagePack } from "@fluency-arcade/core/packs/types";
+import type { AnswerBy } from "@fluency-arcade/core/game/types";
 
-import { useListeningText } from "@/game/minigames/listening/useListeningText";
 import { storedSetting } from "@/lib/storedSetting";
 
-/** The arcade games with an ANSWER BY chip (#839); Avalanche run is typed only, and Ticket office is answered by its difficulty (#1248). */
-export type AnswerGame = Exclude<ArcadeGame, "typing-race" | "numbers">;
+/** The arcade games with an ANSWER BY chip (#839): Avalanche run is typed only, and Ticket office and Dance-off are answered by their difficulty (#1248, #1250). */
+export type AnswerGame = Exclude<
+  ArcadeGame,
+  "typing-race" | "numbers" | "listening"
+>;
 
 const answerBySetting = (game: AnswerGame) =>
   storedSetting<AnswerBy>(
@@ -36,56 +27,18 @@ const answerBySetting = (game: AnswerGame) =>
 /** Each game's ANSWER BY, remembered in this browser (ADR 0011); TYPE on a first visit. */
 const ANSWER_BY_SETTINGS = {
   wordbies: answerBySetting("wordbies"),
-  listening: answerBySetting("listening"),
 } satisfies Record<AnswerGame, unknown>;
 
 /**
- * A game's ANSWER BY with this text (#839): the steps its chip offers and
- * the one it plays, the remembered one where offered (BUILD is Dance-off's
- * sentences' only), else TYPE.
+ * A game's ANSWER BY (#839): the steps its chip offers and the one it
+ * plays, the remembered one where offered, else TYPE.
  */
-export function useAnswerBy(game: AnswerGame, text: RaceText) {
+export function useAnswerBy(game: AnswerGame) {
   const setting = ANSWER_BY_SETTINGS[game];
 
   return {
-    value: answerBy(game, text, setting.useValue()),
-    steps: answerBySteps(game, text),
+    value: answerBy(game, setting.useValue()),
+    steps: answerBySteps(game),
     set: setting.set,
   };
-}
-
-/** Dance-off's ANSWER IN (#839), remembered in this browser; the target language on a first visit. */
-const answerInSetting = storedSetting<AnswerIn>(
-  SETTING_KEYS.answerIn,
-  ANSWER_IN,
-  "target",
-);
-
-/** Dance-off's ANSWER IN: the remembered one for words; sentences are always answered in the target language. */
-export function useAnswerIn(text: RaceText) {
-  const value = answerInSetting.useValue();
-
-  return {
-    value: text === "words" ? value : "target",
-    set: answerInSetting.set,
-  };
-}
-
-/**
- * What a duel deals by besides its difficulty and direction: Dance-off's
- * WORDS or SENTENCES, and its ANSWER BY and ANSWER IN
- * (#839); none for any other minigame, which deals words and is typed or
- * answered its own way (Ticket office by its difficulty, #1248).
- */
-export function useArcadeOptions(
-  minigame: MinigameId,
-  pack: LanguagePack,
-): Pick<MinigameOptions, "text" | "answerBy" | "answerIn"> {
-  const text = useListeningText(minigame, pack);
-  const dance = useAnswerBy("listening", text).value;
-  const answerIn = useAnswerIn(text).value;
-
-  return minigame === "listening"
-    ? { text, answerBy: dance, answerIn }
-    : { text };
 }

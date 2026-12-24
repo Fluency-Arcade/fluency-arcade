@@ -237,14 +237,19 @@ export const fr = {
     slowerAria: "Écouter encore une fois, plus lentement",
     textLabel: "Texte à écouter",
     answerLabel: "Écris ce que tu entends",
-    meaningLabel: "Écris ce que ça signifie",
-    picksLabel: "Choisis ce que tu entends",
     meaningPicksLabel: "Choisis ce que ça signifie",
     builtLabel: "La phrase que tu as construite",
     undo: "ANNULER",
     undoAria: "Reprendre le dernier mot",
   },
   danceOff: {
+    howTo: {
+      word: "Un mot est dit",
+      wordOnce: "Un mot est dit, une seule fois",
+      sentence: "Une phrase est dite",
+      sentenceOnce: "Une phrase est dite, une seule fois",
+      build: "Construis-la avec ses mots",
+    },
     combo: "COMBO ×{n}",
     comboLost: "COMBO PERDU",
     bpm: "♪ {bpm} BPM",
@@ -434,7 +439,6 @@ export const fr = {
       pick: "CHOISIR",
       build: "CONSTRUIRE",
     },
-    answerInLabel: "Répondre en",
     grammarClear: "Ne plus jouer seulement {form} {name}",
   },
   wordbies: {
@@ -603,7 +607,7 @@ export const fr = {
         "Réponds à ce que tu entends : écris-le, choisis-le ou construis-le",
         "Réponds avant que la note n'atteigne Stik. Une mauvaise réponse ou trop tardive brise un cœur",
       ],
-      rule: "Appuie sur RÉÉCOUTER pour l'entendre encore et sur PLUS LENT pour l'entendre plus lentement. Quand tu écris : Espace le redit tant que la zone est vide, S le redit plus lentement là où S n'est pas une lettre à écrire, et les espaces et la ponctuation ne comptent pas. La note part une fois le mot dit et atteint Stik en 16 temps ; à chaque niveau, le rythme s'accélère.",
+      rule: "Appuie sur RÉÉCOUTER pour l'entendre encore et sur PLUS LENT pour l'entendre plus lentement, ou sur Espace et S. En DIFFICILE, on ne l'entend qu'une fois. La note part une fois le mot dit et atteint Stik en 16 temps ; à chaque niveau, le rythme s'accélère.",
     },
     numbers: {
       steps: [

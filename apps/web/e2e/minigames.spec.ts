@@ -11,7 +11,6 @@ import {
   avalanchePace,
 } from "@fluency-arcade/core/game/minigames/typing-race/avalanche";
 import { en } from "@fluency-arcade/core/i18n/en";
-import { withoutClarifier } from "@fluency-arcade/core/lib/matching";
 import type { Locator, Page } from "@playwright/test";
 import { expect } from "@playwright/test";
 
@@ -23,7 +22,7 @@ import {
   sentenceWords,
   targetFor,
 } from "./fixtures/answers";
-import { expectSetting, setChip } from "./fixtures/chips";
+import { setChip } from "./fixtures/chips";
 import {
   band,
   fastForwardTo,
@@ -37,7 +36,7 @@ import {
   startDuel,
 } from "./fixtures/duel";
 import { test } from "./fixtures/guest";
-import { lastSaid, numberDigits } from "./fixtures/heard";
+import { lastRate, lastSaid, numberDigits } from "./fixtures/heard";
 import { expectHydrated } from "./fixtures/hydration";
 import { macKoreanCalls, replayIme } from "./fixtures/macKorean";
 import { startPractice } from "./fixtures/practice";
@@ -167,56 +166,25 @@ signedIn("Multiple choice", async ({ page, signedIn: player }) => {
   await finish(page);
 });
 
-/** The rate the fake voice said its last saying at. */
-const lastRate = (page: Page) =>
-  page.evaluate(() =>
-    "e2eRates" in window && Array.isArray(window.e2eRates)
-      ? Number(window.e2eRates.at(-1))
-      : 0,
-  );
-
-/** Listening's answer box. */
-const listeningBox = (page: Page) =>
-  page.getByRole("textbox", { name: en.listening.answerLabel });
-
-/**
- * Types what was said last into Dance-off's box, then in the next round
- * something wrong. `heard` turns what was said into what is typed. The line
- * under the box says RIGHT, then MISS with what was said.
- */
-async function answerListening(page: Page, heard: (said: string) => string) {
-  const box = listeningBox(page);
-
-  await expect(box).toBeEditable();
-  await box.fill(heard(await lastSaid(page)));
-  await box.press("Enter");
-  await expect(band(page, en.danceOff.right)).toBeVisible();
-
-  await expect(box).toBeEditable();
-  await expect(box).toHaveValue("");
-  const said = await lastSaid(page);
-
-  await box.fill("zzzz");
-  await box.press("Enter");
-  await expect(box).toHaveValue("zzzz");
-  await expect(band(page, en.danceOff.miss)).toContainText(said);
-  await expect(box).toHaveCSS("text-decoration-line", "line-through");
-}
-
 test("Dance-off: Listening as an arcade game", async ({ page }) => {
-  await startDuel(page, en.modes.listening);
-  // No meanings to pick from: the box is the only answer, and the beat shows.
-  await expect(listeningBox(page)).toBeEditable();
+  await openGame(page, en.modes.listening);
+  await setChip(page, en.difficulty.label, en.difficulty.names.easy);
+  await page.getByRole("button", { name: en.start }).click();
+  // EASY (#1250): four meanings to pick from, nothing to type, at EASY's beat.
+  await expect(
+    page
+      .getByRole("group", { name: en.listening.meaningPicksLabel })
+      .getByRole("button")
+      .first(),
+  ).toBeEnabled();
+  await expect(page.getByRole("textbox")).toHaveCount(0);
   await expect(
     page.getByText(
       t("danceOff.bpm", {
-        bpm: beatsPerMinute(fuseForStage("words-type", 1)),
+        bpm: beatsPerMinute(fuseForStage("words-pick", 1, "easy")),
       }),
     ),
   ).toBeVisible();
-  await expect(
-    page.getByRole("group", { name: en.listening.picksLabel }),
-  ).toHaveCount(0);
   // Said in the device's own voice for the pack's language: the fake es-ES
   // voice is marked default, so only `lang` is set, no voice (#838, #926).
   expect(
@@ -226,18 +194,10 @@ test("Dance-off: Listening as an arcade game", async ({ page }) => {
         : null,
     ),
   ).toEqual({ lang: "es", voice: null });
-  await answerListening(page, withoutClarifier);
-  await expect(hearts(page, RULES.startHearts - 1)).toBeVisible();
 
-  // LATE: what was typed before the note landed was never sent, so it isn't struck (round 68).
-  const box = listeningBox(page);
-
-  await expect(box).toBeEditable();
-  await box.fill("zz");
   await fastForwardTo(page, band(page, en.danceOff.late));
-  await expect(box).toHaveValue("zz");
-  await expect(box).toHaveCSS("text-decoration-line", "none");
-  await playToGameOver(page, RULES.startHearts - 2);
+  await expect(hearts(page, RULES.startHearts - 1)).toBeVisible();
+  await playToGameOver(page, RULES.startHearts - 1);
   // The result shows the score as the HUD does: four digits, zero-padded.
   await expect(
     page.getByText(
@@ -247,42 +207,6 @@ test("Dance-off: Listening as an arcade game", async ({ page }) => {
     ),
   ).toBeVisible();
   await startAgain(page);
-});
-
-test("Listening's SENTENCES says a sentence, again slower, and is remembered", async ({
-  page,
-}) => {
-  // A steady draw that says "¿Dónde está la llave?" first, so there is
-  // punctuation you can't hear to leave out.
-  await page.addInitScript(() => {
-    Math.random = () => 0.019;
-  });
-  await openGame(page, en.modes.listening);
-  await setChip(page, en.listening.textLabel, en.race.texts.sentences);
-  await page.getByRole("button", { name: en.start }).click();
-  await expect(listeningBox(page)).toBeEditable();
-  const said = await lastSaid(page);
-
-  expect(said).toBe("¿Dónde está la llave?");
-  await page.getByRole("button", { name: en.listening.slowerAria }).click();
-  await expect.poll(() => lastRate(page)).toBe(LISTENING.slowerRate);
-  await expect.poll(() => lastSaid(page)).toBe(said);
-
-  // Typed without its spaces and the punctuation you can't hear (¿ ? , and
-  // the rest): still right. The empty box says what goes in it, with no
-  // note under it (#872).
-  await expect(listeningBox(page)).toHaveAttribute(
-    "placeholder",
-    en.listening.answerLabel,
-  );
-  await answerListening(page, (sentence) =>
-    sentence.replace(/[\s.?¿!¡,;:…«»"“”]/g, ""),
-  );
-  await finish(page);
-
-  // Remembered in this browser: a fresh visit opens Listening on SENTENCES.
-  await openGame(page, en.modes.listening);
-  await expectSetting(page, en.listening.textLabel, en.race.texts.sentences);
 });
 
 /**

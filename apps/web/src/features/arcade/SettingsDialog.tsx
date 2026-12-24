@@ -13,10 +13,8 @@ import type { ChipIcon, GameSetting } from "./useChips";
 import c from "./chips.module.css";
 
 const ICON = {
-  text: c.iconText,
   swap: c.iconSwap,
   pick: c.iconPick,
-  say: c.iconSay,
 } satisfies Record<ChipIcon, string>;
 
 /**

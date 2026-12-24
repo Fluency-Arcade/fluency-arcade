@@ -43,7 +43,7 @@ export function WordbiesScreen() {
   const { user, stats } = useScreenAccount();
   const bests = use(stats)?.bests ?? null;
   const book = useArcadeBook(shell.meta.id, user != null);
-  const answer = useAnswerBy("wordbies", "words");
+  const answer = useAnswerBy("wordbies");
   const params = useSearchParams();
   const askedDirection = params.get("direction");
   const askedAnswer = params.get("answer");

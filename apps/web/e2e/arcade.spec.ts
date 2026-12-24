@@ -137,7 +137,7 @@ test("each arcade game's answer row sits at the bottom of the screen", async ({
   await page.goto("/arcade/dance-off");
   await expectAtBottom(
     page,
-    page.getByRole("textbox", { name: en.listening.answerLabel }),
+    page.getByRole("button", { name: en.listening.undoAria }),
   );
 
   await page.goto("/arcade/wordbies");

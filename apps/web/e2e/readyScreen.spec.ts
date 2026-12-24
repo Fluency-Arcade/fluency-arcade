@@ -43,7 +43,7 @@ async function openReady(page: Page, url: string) {
 test("nothing moves as the settings change, under START or in SETTINGS", async ({
   page,
 }) => {
-  await openReady(page, "/arcade/dance-off");
+  await openReady(page, "/arcade/wordbies");
   const before = await readyBoxes(page);
   const difficulty = chip(page, en.difficulty.label);
 
@@ -57,24 +57,11 @@ test("nothing moves as the settings change, under START or in SETTINGS", async (
   await openSettings(page);
   const dialog = page.getByRole("dialog");
   const height = (await dialog.boundingBox())?.height;
-  const build = settingValue(
-    page,
-    en.readyChips.answerByLabel,
-    en.readyChips.answerBy.build,
-  );
 
-  // With WORDS, BUILD stays in its place, greyed.
-  await expect(build).toBeDisabled();
-  await settingValue(
-    page,
-    en.listening.textLabel,
-    en.race.texts.sentences,
-  ).click();
-  // With SENTENCES, BUILD can be picked, and ANSWER IN is greyed in place.
-  await expect(build).toBeEnabled();
-  await expect(
-    settingRow(page, en.readyChips.answerInLabel).getByRole("radio").first(),
-  ).toBeDisabled();
+  await settingRow(page, en.readyChips.directionLabel)
+    .getByRole("radio")
+    .last()
+    .click();
   await settingValue(
     page,
     en.readyChips.answerByLabel,
@@ -104,29 +91,64 @@ test("the ready screen's keys: 1 steps the difficulty, 2 opens SETTINGS, its own
   isMobile,
 }) => {
   test.skip(isMobile, "The number keys are for a keyboard.");
-  await openReady(page, "/arcade/dance-off");
+  await openReady(page, "/arcade/wordbies");
   const difficulty = chip(page, en.difficulty.label);
-  const text = (value: string) =>
-    settingValue(page, en.listening.textLabel, value);
+  const direction = settingRow(page, en.readyChips.directionLabel).getByRole(
+    "radio",
+  );
 
   await page.keyboard.press("1");
   await expect(difficulty).toHaveAccessibleName(/HARD/);
   await page.keyboard.press("2");
   await expect(page.getByRole("dialog")).toBeVisible();
   // In the pop-up, 1 steps its first row, not the difficulty.
+  await expect(direction.first()).toBeChecked();
   await page.keyboard.press("1");
-  await expect(text(en.race.texts.sentences)).toBeChecked();
+  await expect(direction.last()).toBeChecked();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(difficulty).toHaveAccessibleName(/HARD/);
-  await expect(page).toHaveURL("/arcade/dance-off");
+  await expect(page).toHaveURL("/arcade/wordbies");
 
-  // Ticket office has its own difficulty too (#867), which sets how it is answered, so no SETTINGS (#1248): 1 steps it, 2 opens nothing.
-  await openReady(page, "/arcade/ticket-office");
-  await expect(difficulty).toHaveAccessibleName(/NORMAL/);
-  await page.keyboard.press("1");
-  await expect(difficulty).toHaveAccessibleName(/HARD/);
-  await expect(settingsChip(page)).toHaveCount(0);
-  await page.keyboard.press("2");
-  await expect(page.getByRole("dialog")).toHaveCount(0);
+  // Ticket office (#1248) and Dance-off (#1250) have their own difficulty, which sets how they are answered, so no SETTINGS: 1 steps it, 2 opens nothing.
+  for (const url of ["/arcade/ticket-office", "/arcade/dance-off"]) {
+    await openReady(page, url);
+    await expect(difficulty).toHaveAccessibleName(/NORMAL/);
+    await page.keyboard.press("1");
+    await expect(difficulty).toHaveAccessibleName(/HARD/);
+    await expect(settingsChip(page)).toHaveCount(0);
+    await page.keyboard.press("2");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+  }
+});
+
+test("Dance-off's answer row follows the difficulty, and nothing else on the floor moves (#1250)", async ({
+  page,
+}) => {
+  await openReady(page, "/arcade/dance-off");
+  const difficulty = chip(page, en.difficulty.label);
+  const replay = page.getByRole("button", {
+    name: en.listening.replayAria,
+    exact: true,
+  });
+  const picks = page
+    .getByRole("group", { name: en.listening.meaningPicksLabel })
+    .getByRole("button");
+  const built = page.getByRole("status", { name: en.listening.builtLabel });
+  const spot = await box(replay);
+
+  // NORMAL builds; stepping round HARD, EASY and back to NORMAL.
+  await expect(built).toBeVisible();
+
+  for (const [name, picked] of [
+    ["HARD", false],
+    ["EASY", true],
+    ["NORMAL", false],
+  ] as const) {
+    await difficulty.click();
+    await expect(difficulty).toHaveAccessibleName(new RegExp(name));
+    await expect(picks).toHaveCount(picked ? 4 : 0);
+    await expect(built).toHaveCount(picked ? 0 : 1);
+    expect(await box(replay)).toEqual(spot);
+  }
 });

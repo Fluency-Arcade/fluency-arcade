@@ -16,7 +16,7 @@ export interface SettingRow {
   options: readonly SettingOption[];
   /** The chosen value's id. */
   value: string;
-  /** Nothing applies now (ANSWER IN with SENTENCES): the whole row greyed. */
+  /** Nothing applies now (no value open): the whole row greyed. */
   grey: boolean;
   /** Chooses a value by its id; a greyed one stays unchosen. */
   pick: (id: string) => void;

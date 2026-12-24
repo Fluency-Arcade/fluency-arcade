@@ -72,7 +72,7 @@ export function WordbiesHowTo({
 }) {
   const t = useTranslations();
   const { direction } = useSoloSettings();
-  const answerBy = useAnswerBy("wordbies", "words").value;
+  const answerBy = useAnswerBy("wordbies").value;
 
   return (
     <HowToBody

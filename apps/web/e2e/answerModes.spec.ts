@@ -1,18 +1,19 @@
-import { WORDBIES } from "@fluency-arcade/core/config/game";
+import { LISTENING, WORDBIES } from "@fluency-arcade/core/config/game";
 import { en } from "@fluency-arcade/core/i18n/en";
 import { withoutClarifier } from "@fluency-arcade/core/lib/matching";
 import { expect, type Locator, type Page } from "@playwright/test";
 
-import { answersTo, meaningsOf, wrongFillings } from "./fixtures/answers";
-import { expectSetting, howToChip, setChip } from "./fixtures/chips";
+import { answersTo, meaningsOf } from "./fixtures/answers";
+import { howToChip, setChip } from "./fixtures/chips";
 import { band, fastForwardTo, hearts, openGame } from "./fixtures/duel";
 import { test } from "./fixtures/guest";
-import { lastSaid, numberDigits } from "./fixtures/heard";
+import { lastRate, lastSaid, numberDigits } from "./fixtures/heard";
 
 /**
- * More ways to answer (#839): ANSWER BY's PICK and BUILD, and Dance-off's
- * ANSWER IN, each set with its chip on a game's ready screen and remembered
- * per game in this browser. Played as a guest in Spanish.
+ * More ways to answer (#839): ANSWER BY's PICK, set with its chip on
+ * Wordbies' ready screen and remembered in this browser, and the ways
+ * Dance-off's and Ticket office's difficulties are answered (#1248,
+ * #1250). Played as a guest in Spanish.
  */
 
 /** A phone-width page, where the answer rows have phone rules of their own (#860). */
@@ -51,49 +52,19 @@ async function pick(
   await page.keyboard.press(String(at + 1));
 }
 
-test("Dance-off: PICK the word heard from four, then remembered", async ({
+/** How many times the fake voice has spoken. */
+const sayings = (page: Page) =>
+  page.evaluate(() =>
+    "e2eSpoken" in window && Array.isArray(window.e2eSpoken)
+      ? window.e2eSpoken.length
+      : 0,
+  );
+
+test("Dance-off: EASY picks what the word heard means from four (#1250)", async ({
   page,
 }) => {
   await openGame(page, en.modes.listening);
-  await setChip(page, en.readyChips.answerByLabel, en.readyChips.answerBy.pick);
-  await page.getByRole("button", { name: en.start }).click();
-
-  const row = page.getByRole("group", { name: en.listening.picksLabel });
-
-  await live(row);
-  const first = await lastSaid(page);
-
-  await pick(page, row, (text) => text === first);
-  await expect(band(page, en.danceOff.right)).toBeVisible();
-
-  await live(row);
-  const said = await lastSaid(page);
-
-  await pick(page, row, (text) => text === said, false);
-  await expect(band(page, en.danceOff.miss)).toContainText(said);
-
-  await openGame(page, en.modes.listening);
-  await expectSetting(
-    page,
-    en.readyChips.answerByLabel,
-    en.readyChips.answerBy.pick,
-  );
-});
-
-test("Dance-off: ANSWER IN English, typed and picked", async ({ page }) => {
-  await openGame(page, en.modes.listening);
-  await setChip(page, en.readyChips.answerInLabel, "ENGLISH");
-  const box = page.getByRole("textbox", { name: en.listening.meaningLabel });
-
-  await page.getByRole("button", { name: en.start }).click();
-  await expect(box).toBeEditable();
-  await box.fill(withoutClarifier(meaningsOf(await lastSaid(page))[0] ?? ""));
-  await box.press("Enter");
-  await expect(band(page, en.danceOff.right)).toBeVisible();
-
-  // PICK shows four meanings.
-  await openGame(page, en.modes.listening);
-  await setChip(page, en.readyChips.answerByLabel, en.readyChips.answerBy.pick);
+  await setChip(page, en.difficulty.label, en.difficulty.names.easy);
   await page.getByRole("button", { name: en.start }).click();
   const row = page.getByRole("group", {
     name: en.listening.meaningPicksLabel,
@@ -105,36 +76,15 @@ test("Dance-off: ANSWER IN English, typed and picked", async ({ page }) => {
 
   await pick(page, row, (text) => meanings.includes(text));
   await expect(band(page, en.danceOff.right)).toBeVisible();
-});
-
-test("Dance-off: PICK the sentence heard from four, the same sentence with one word changed", async ({
-  page,
-}) => {
-  await openGame(page, en.modes.listening);
-  await setChip(page, en.listening.textLabel, en.race.texts.sentences);
-  await setChip(page, en.readyChips.answerByLabel, en.readyChips.answerBy.pick);
-  await page.getByRole("button", { name: en.start }).click();
-
-  const row = page.getByRole("group", { name: en.listening.picksLabel });
 
   await live(row);
-  const said = await lastSaid(page);
-  const options = (await row.getByRole("button").allInnerTexts()).map((s) =>
-    s.replace(/^\d\s*/, "").trim(),
-  );
+  const next = meaningsOf(await lastSaid(page)).map(withoutClarifier);
 
-  // The gap's own wrong fillers, filled in, are among the four (#965).
-  expect(
-    wrongFillings(said).some((wrong) =>
-      wrong.every((w) => options.includes(w)),
-    ),
-    options.join(" / "),
-  ).toBe(true);
-  await pick(page, row, (text) => text === said);
-  await expect(band(page, en.danceOff.right)).toBeVisible();
+  await pick(page, row, (text) => next.includes(text), false);
+  await expect(band(page, en.danceOff.miss)).toBeVisible();
 });
 
-test("Dance-off: BUILD the sentence heard from its tiles, with UNDO", async ({
+test("Dance-off: NORMAL builds the sentence heard from its tiles, with SLOWER and UNDO (#1250)", async ({
   page,
 }) => {
   // A steady draw that says "¿Dónde está la llave?" first.
@@ -142,12 +92,7 @@ test("Dance-off: BUILD the sentence heard from its tiles, with UNDO", async ({
     Math.random = () => 0.019;
   });
   await openGame(page, en.modes.listening);
-  await setChip(page, en.listening.textLabel, en.race.texts.sentences);
-  await setChip(
-    page,
-    en.readyChips.answerByLabel,
-    en.readyChips.answerBy.build,
-  );
+  await setChip(page, en.difficulty.label, en.difficulty.names.normal);
   await page.getByRole("button", { name: en.start }).click();
 
   const bank = page.getByRole("group", { name: en.sentence.tileRow });
@@ -157,6 +102,8 @@ test("Dance-off: BUILD the sentence heard from its tiles, with UNDO", async ({
 
   await expect(tile("llave")).toBeVisible();
   expect(await lastSaid(page)).toBe("¿Dónde está la llave?");
+  await page.getByRole("button", { name: en.listening.slowerAria }).click();
+  await expect.poll(() => lastRate(page)).toBe(LISTENING.slowerRate);
 
   // A word placed and taken back with UNDO.
   await tile("la").click();
@@ -182,6 +129,62 @@ test("Dance-off: BUILD the sentence heard from its tiles, with UNDO", async ({
 
   await page.keyboard.press("Enter");
   await expect(band(page, en.danceOff.miss)).toBeVisible();
+});
+
+test("Dance-off: HARD says the sentence once, REPLAY and SLOWER greyed and their keys dead (#1250)", async ({
+  page,
+}) => {
+  await openGame(page, en.modes.listening);
+  await setChip(page, en.difficulty.label, en.difficulty.names.hard);
+  await page.getByRole("button", { name: en.start }).click();
+
+  const bank = page.getByRole("group", { name: en.sentence.tileRow });
+  const replay = page.getByRole("button", {
+    name: en.listening.replayAria,
+    exact: true,
+  });
+  const slower = page.getByRole("button", { name: en.listening.slowerAria });
+  const built = page.getByRole("status", { name: en.listening.builtLabel });
+
+  await expect(bank.getByRole("button").first()).toBeVisible();
+  const tiles = await bank.getByRole("button").allInnerTexts();
+
+  // Said once: a sentence, as the round's fuse waits for it.
+  await expect.poll(() => lastSaid(page)).toMatch(/\S\s\S/u);
+  const said = await sayings(page);
+
+  await expect(replay).toHaveAttribute("aria-disabled", "true");
+  await expect(slower).toHaveAttribute("aria-disabled", "true");
+  // Forced: Playwright waits for an aria-disabled button, but a player can still press it.
+  await replay.click({ force: true });
+  await slower.click({ force: true });
+  await page.keyboard.press("Space");
+  await page.keyboard.press("s");
+  // Still live, still said only once, and nothing placed: Space doesn't press the focused tile.
+  await expect(bank.getByRole("button").first()).toBeEnabled();
+  expect(await sayings(page)).toBe(said);
+  await expect(built).toHaveText(/^\s*$/u);
+  expect(await bank.getByRole("button").allInnerTexts()).toEqual(tiles);
+});
+
+test("Dance-off: HOW TO PLAY follows the difficulty (#1250)", async ({
+  page,
+}) => {
+  const dialog = page.getByRole("dialog");
+  const step = (text: string) => dialog.getByText(text, { exact: true });
+
+  await openGame(page, en.modes.listening);
+  await setChip(page, en.difficulty.label, en.difficulty.names.easy);
+  await howToChip(page).click();
+  await expect(step(en.danceOff.howTo.word)).toBeVisible();
+  await expect(step(en.listening.meaningPicksLabel)).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+
+  await setChip(page, en.difficulty.label, en.difficulty.names.hard);
+  await howToChip(page).click();
+  await expect(step(en.danceOff.howTo.sentenceOnce)).toBeVisible();
+  await expect(step(en.danceOff.howTo.build)).toBeVisible();
 });
 
 test("Ticket office: the ready ticket follows the difficulty, and EASY picks what they ask for from four (#1248)", async ({
