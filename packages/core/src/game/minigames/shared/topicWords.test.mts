@@ -14,6 +14,7 @@ import type { LanguagePack, WordItem } from "../../../packs/types.ts";
 import { gapPool } from "../gap-guard/gapGuardRounds.ts";
 import {
   drawGaps,
+  inTopic,
   offeredTopics,
   playedTopic,
   topicGaps,
@@ -96,6 +97,23 @@ describe("topicWords", () => {
     ]);
 
     assert.deepEqual(ids(topicWords(pack, "food")), ["apple", "menu"]);
+  });
+});
+
+describe("inTopic", () => {
+  it("keeps the ids of the topic's askable words, in their order", () => {
+    const pack = packOf([
+      word("apple", { topics: ["food"] }),
+      word("bus", { topics: ["travel"] }),
+      word("menu", { topics: ["town", "food"] }),
+      word("old", { topics: ["food"], retired: true }),
+      word("big"),
+    ]);
+
+    assert.deepEqual(
+      inTopic(pack, "food", ["menu", "bus", "old", "big", "phrase-1", "apple"]),
+      ["menu", "apple"],
+    );
   });
 });
 

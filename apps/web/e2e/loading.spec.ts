@@ -330,6 +330,7 @@ const studyFrames = (page: Page, start: Locator) => [
   studyBoard(page),
   ...[
     en.study.board.deck,
+    en.study.board.topic,
     en.study.board.level,
     en.study.board.direction,
     en.study.board.size,
@@ -448,6 +449,7 @@ guest(
 
     for (const label of [
       en.study.board.deck,
+      en.study.board.topic,
       en.study.board.level,
       en.study.board.direction,
       en.study.board.size,

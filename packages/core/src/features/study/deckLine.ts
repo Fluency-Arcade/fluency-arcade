@@ -1,4 +1,4 @@
-import type { StudyDeck } from "./studyExercises.ts";
+import type { DeckCounts } from "./studyExercises.ts";
 import type { StudySet } from "./studySets.ts";
 
 /** The deck lines' text: an app's translator (next-intl's on the web, use-intl's in the mobile app), which reads these keys. */
@@ -20,7 +20,7 @@ export type DeckLineCopy = (
 export function deckLine(
   t: DeckLineCopy,
   set: StudySet,
-  deck: StudyDeck | null,
+  deck: DeckCounts | null,
   link: { set: StudySet; name: string } | null,
   played: boolean,
 ): string {

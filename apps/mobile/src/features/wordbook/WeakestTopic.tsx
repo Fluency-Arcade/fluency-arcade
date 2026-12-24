@@ -9,7 +9,7 @@ import { useInFlight } from "@/lib/useInFlight";
 import { boardStyles } from "./boardStyles";
 import { focusStyles } from "./focusStyles";
 
-/** WEAKEST TOPIC, as the web's (#1033): the topic's name over its SOLID words, and PLAY, which opens Wordbies on it. */
+/** WEAKEST TOPIC, as the web's (#1033): the topic's name over its SOLID words, and STUDY, which opens study mode on it (#1245). */
 export function WeakestTopic({
   weak: { topic, solid, total },
 }: {
@@ -18,10 +18,10 @@ export function WeakestTopic({
   const t = useTranslations();
   const router = useRouter();
   const name = t(`topics.names.${topic}`);
-  // One run a press: a double tap would push Wordbies twice.
+  // One push a press: a double tap would open study mode twice.
   const opening = useInFlight<true>();
 
-  // Back on the Wordbook, PLAY opens Wordbies again.
+  // Back on the Wordbook, STUDY opens study mode again.
   useFocusEffect(opening.stop);
 
   return (
@@ -39,13 +39,13 @@ export function WeakestTopic({
           </Text>
         </View>
         <PixelButton
-          label={t("wordbook.play")}
-          accessibilityLabel={t("wordbook.focus.weakTopicPlayAria", {
+          label={t("study.study")}
+          accessibilityLabel={t("wordbook.focus.weakTopicStudyAria", {
             name: name.toLowerCase(),
           })}
           onPress={() => {
             if (opening.start(true)) {
-              router.push({ pathname: "/wordbies", params: { topic } });
+              router.push({ pathname: "/study/session", params: { topic } });
             }
           }}
           style={[focusStyles.action, styles.play]}

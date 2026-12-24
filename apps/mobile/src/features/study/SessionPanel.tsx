@@ -1,7 +1,7 @@
 import type { StudyChoice } from "@fluency-arcade/core/features/study/studyBoard";
 import {
+  type DeckCounts,
   exerciseFirst,
-  type StudyDeck,
 } from "@fluency-arcade/core/features/study/studyExercises";
 import { practiceMinutes } from "@fluency-arcade/core/features/wordbook/dueToday";
 import { modeName } from "@fluency-arcade/core/game/modeName";
@@ -44,7 +44,7 @@ export function SessionPanel({
   pack: LanguagePack;
   choice: StudyChoice;
   /** Null while unknown (the shelf didn't load): START still deals. */
-  deck: StudyDeck | null;
+  deck: DeckCounts | null;
   /** DIRECTION as the board shows it. */
   direction: string;
   answerMs: number | null;

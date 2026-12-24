@@ -177,6 +177,9 @@ test("study mode from a scene: DECK shows the scene and its count, YOUR SESSION 
   await expect(
     option(page, en.study.board.type).getByRole("button").first(),
   ).toHaveAttribute("aria-disabled", "true");
+  await expect(
+    option(page, en.study.board.topic).getByRole("combobox"),
+  ).toBeDisabled();
   await expectUncovered(page);
   await expectSignInOffer(page, studySignIn(page));
 });

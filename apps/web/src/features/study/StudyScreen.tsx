@@ -1,5 +1,6 @@
 import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
 import type { StudyShelf } from "@fluency-arcade/core/features/study/studyShelf";
+import type { Topic } from "@fluency-arcade/core/packs/topics";
 
 import { MenuScreen } from "../../components/MenuScreen";
 import { MenuAccountCorner } from "../account/AccountCorner";
@@ -15,10 +16,13 @@ import type { LinkedSet } from "./studyDealing";
  * null for a guest or a failed read.
  */
 export function StudyScreen({
+  topics,
   shelf,
   linked,
   opening,
 }: {
+  /** The topics the pack offers (none: no TOPIC row). */
+  topics: readonly Topic[];
   shelf: StudyShelf | null;
   /** Opened on a linked deck: a story mode scene's STUDY step (BACK goes to the scene) or a game over's STUDY MISSED. */
   linked: LinkedSet | null;
@@ -28,6 +32,7 @@ export function StudyScreen({
   return (
     <MenuScreen>
       <Study
+        topics={topics}
         shelf={shelf}
         linked={linked}
         opening={opening}

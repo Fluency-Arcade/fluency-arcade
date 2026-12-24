@@ -186,7 +186,33 @@ describe("studyDeckOf", () => {
       words: 3,
       sentences: { "gap-guard": 2, "sentence-building": 1 },
       first: { words: "g", "gap-guard": "f", "sentence-building": "a" },
+      topics: {},
     });
+  });
+
+  it("counts each topic the pack offers, as the deck's words in it", () => {
+    // 20 food words (the least a topic is offered at), f0 to f19, f0 and
+    // f1 with a gap sentence; one travel word, too few to be offered.
+    const food = Array.from({ length: 20 }, (_, i) => ({
+      ...word(`f${String(i)}`),
+      topics: ["food"],
+    }));
+    const topicPack = {
+      ...sentencePack,
+      words: [...food, { ...word("bus"), topics: ["travel"] }, word("big")],
+      gaps: [gap("f0"), gap("f1", 12)],
+    } as unknown as LanguagePack;
+
+    assert.deepEqual(
+      studyDeckOf(topicPack, ["big", "f1", "bus", "f0", "f2"]).topics,
+      {
+        food: {
+          words: 3,
+          sentences: { "gap-guard": 2, "sentence-building": 1 },
+          first: { words: "f1", "gap-guard": "f1", "sentence-building": "f0" },
+        },
+      },
+    );
   });
 
   it("has no first card for an empty deck", () => {

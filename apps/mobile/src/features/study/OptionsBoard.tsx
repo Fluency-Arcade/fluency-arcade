@@ -14,13 +14,15 @@ import { useTranslations } from "use-intl";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
 import { BOARD_SIZES } from "./boardArt";
-import { CycleRow } from "./BoardRows";
+import { CycleRow, type RowProps } from "./BoardRows";
 import { SizeRow } from "./SizeRow";
 import type { Board, LinkedSet } from "./useStudyBoard";
 
 /**
- * The options board (board round 72, option A, as the web's): DECK, LEVEL,
- * DIRECTION, SIZE and TYPE, one row each, the ▶ cursor on the row last
+ * The options board (board round 72, option A, as the web's): DECK, TOPIC
+ * (#1245; none in a pack with no topics), LEVEL, DIRECTION, SIZE and TYPE,
+ * one row each, TOPIC a ◂ value ▸ row like the others where the web has a
+ * native menu, the ▶ cursor on the row last
  * touched. The app has no guests (ADR 0008), so no row is ever locked.
  */
 export function OptionsBoard({
@@ -69,6 +71,7 @@ export function OptionsBoard({
         of={sets.length}
         skipped={(i) => !open.deck(sets[i])}
       />
+      <TopicRow board={board} {...row("topic")} />
       <CycleRow
         {...row("level")}
         label={t("study.board.level")}
@@ -103,6 +106,28 @@ export function OptionsBoard({
       />
     </BoardFrame>
   );
+}
+
+/** TOPIC (#1245): ALL, then the topics the pack offers; none in a pack with none. */
+function TopicRow({
+  board,
+  ...row
+}: Omit<RowProps, "label"> & {
+  board: Board;
+  onStep: (delta: 1 | -1) => void;
+}) {
+  const t = useTranslations();
+  const { topic, topicValues } = board;
+
+  return board.open.row("topic") ? (
+    <CycleRow
+      {...row}
+      label={t("study.board.topic")}
+      value={topic === "all" ? t("topics.all") : t(`topics.names.${topic}`)}
+      at={topicValues.indexOf(topic)}
+      of={topicValues.length}
+    />
+  ) : null;
 }
 
 /** The board's white panel with its teal edge, the rows inside; shared with the skeleton. */

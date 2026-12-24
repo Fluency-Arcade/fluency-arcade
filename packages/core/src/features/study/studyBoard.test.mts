@@ -10,6 +10,7 @@ import { describe, it } from "node:test";
 
 import {
   type BoardState,
+  linkTopic,
   openingSet,
   stepBoard,
   studyBoard,
@@ -18,10 +19,16 @@ import {
 import type { StudyDeck } from "./studyExercises.ts";
 import type { StudyShelf } from "./studyShelf.ts";
 
-const deck = (words: number, gaps = words): StudyDeck => ({
+const counts = (words: number, gaps = words) => ({
   words,
   sentences: { "gap-guard": gaps },
   first: {},
+});
+
+/** A deck of `words` words, `gaps` with a gap sentence, and `food` of them in FOOD AND DRINK (HOME offered, with none). */
+const deck = (words: number, gaps = words, food = 0): StudyDeck => ({
+  ...counts(words, gaps),
+  topics: { food: counts(food), home: counts(0) },
 });
 
 /** A shelf with `due` cards due each way, 30 new words and a last game that missed 6. */
@@ -64,6 +71,9 @@ const state = (over: Partial<BoardState>): BoardState => ({
   storedType: "flashcards",
   chosenSize: null,
   difficulty: "normal",
+  topics: ["food", "home"],
+  storedTopic: "all",
+  openedTopic: "all",
   ...over,
 });
 
@@ -138,6 +148,109 @@ describe("studyBoard", () => {
   });
 });
 
+describe("studyBoard with a topic", () => {
+  const shelf = {
+    ...shelfOf({ toTarget: 0, toBase: 12 }),
+    dueDecks: {
+      toTarget: deck(0),
+      toBase: deck(12, 12, 7),
+      both: deck(12, 12, 7),
+    },
+  };
+
+  it("narrows the deck to the topic's words, and deals it", () => {
+    const board = studyBoard(state({ shelf, storedTopic: "food" }));
+
+    assert.equal(board.topic, "food");
+    assert.equal(board.count, 7);
+    assert.deepEqual(board.choice, {
+      set: "due",
+      direction: "toBase",
+      type: "flashcards",
+      size: 7,
+      topic: "food",
+    });
+  });
+
+  it("opens DIRECTION on the way with the topic's cards due", () => {
+    // 12 due target → base, none of them food; 3 base → target, all food.
+    const board = studyBoard(
+      state({
+        shelf: {
+          ...shelf,
+          dueDecks: {
+            toTarget: deck(3, 3, 3),
+            toBase: deck(12),
+            both: deck(15, 15, 3),
+          },
+        },
+        openedTopic: "food",
+        storedTopic: "food",
+      }),
+    );
+
+    assert.equal(board.choice.direction, "toTarget");
+    assert.equal(board.count, 3);
+  });
+
+  it("keeps the opening way when TOPIC changes, as it is decided once", () => {
+    const board = studyBoard(
+      state({
+        shelf: {
+          ...shelf,
+          dueDecks: {
+            toTarget: deck(3, 3, 3),
+            toBase: deck(12),
+            both: deck(15, 15, 3),
+          },
+        },
+        openedTopic: "all",
+        storedTopic: "food",
+      }),
+    );
+
+    assert.equal(board.choice.direction, "toBase");
+  });
+
+  it("plays ALL for a topic the pack doesn't offer", () => {
+    const board = studyBoard(state({ shelf, storedTopic: "travel" }));
+
+    assert.equal(board.topic, "all");
+    assert.equal(board.count, 12);
+    assert.equal(board.choice.topic, undefined);
+  });
+
+  it("skips the decks with none of the topic's words, and the drills it has too few for", () => {
+    const board = studyBoard(
+      state({ shelf, storedTopic: "home", storedType: "gap-guard" }),
+    );
+
+    assert.equal(board.open.deck("due"), false);
+    assert.equal(board.open.deck("new"), false);
+    assert.equal(board.open.type("gap-guard"), false);
+    assert.equal(board.choice.type, "flashcards");
+  });
+
+  it("has no TOPIC row in a pack with no topics", () => {
+    assert.equal(studyBoard(state({})).open.row("topic"), true);
+    assert.equal(studyBoard(state({ topics: [] })).open.row("topic"), false);
+    assert.equal(
+      studyBoard(state({ topics: [], storedTopic: "food" })).topic,
+      "all",
+    );
+  });
+
+  it("steps TOPIC from ALL through the pack's topics and round", () => {
+    const step = (storedTopic: string, delta: 1 | -1) =>
+      stepBoard(studyBoard(state({ shelf, storedTopic })), "topic", delta);
+
+    assert.deepEqual(step("all", 1), { row: "topic", topic: "food" });
+    assert.deepEqual(step("food", 1), { row: "topic", topic: "home" });
+    assert.deepEqual(step("home", 1), { row: "topic", topic: "all" });
+    assert.deepEqual(step("all", -1), { row: "topic", topic: "home" });
+  });
+});
+
 describe("stepBoard", () => {
   it("steps DIRECTION past BOTH under a drill", () => {
     const board = studyBoard(state({ storedType: "word-strike" }));
@@ -163,6 +276,17 @@ describe("stepBoard", () => {
   });
 });
 
+describe("linkTopic", () => {
+  it("opens a link's own deck (STUDY MISSED, a scene) on ALL for the visit", () => {
+    assert.equal(linkTopic(true, null), "all");
+  });
+
+  it("follows the remembered topic without a linked deck, or when the link names a topic", () => {
+    assert.equal(linkTopic(false, null), null);
+    assert.equal(linkTopic(true, "food"), null);
+  });
+});
+
 describe("openingSet", () => {
   it("opens on the linked deck, else DUE with cards due, else NEW WORDS", () => {
     const none = shelfOf({ toTarget: 0, toBase: 0 });
@@ -171,6 +295,57 @@ describe("openingSet", () => {
     assert.equal(openingSet(null, shelfOf({ toTarget: 1, toBase: 0 })), "due");
     assert.equal(openingSet(null, none), "new");
     assert.equal(openingSet(null, null), "due");
+  });
+
+  const food = { topic: "food", difficulty: "normal" } as const;
+
+  it("opens on NEW WORDS when nothing in the topic is due", () => {
+    const due = shelfOf({ toTarget: 3, toBase: 0 });
+    const shelf = {
+      ...due,
+      newDecks: { easy: deck(30), normal: deck(30, 30, 4), hard: deck(30) },
+    };
+
+    assert.equal(openingSet(null, shelf, food), "new");
+    assert.equal(
+      openingSet(
+        null,
+        { ...shelf, dueDecks: { ...due.dueDecks, both: deck(3, 3, 1) } },
+        food,
+      ),
+      "due",
+    );
+  });
+
+  it("opens on the first shelf deck with the topic's words when DUE and NEW WORDS have none", () => {
+    // Nothing due or new in FOOD at NORMAL; LAST GAME and LEARNING hold some.
+    const shelf = {
+      ...shelfOf({ toTarget: 0, toBase: 0 }),
+      lastGame: deck(6, 6, 2),
+      learning: deck(5, 5, 3),
+      justMet: deck(4, 4, 2),
+    };
+
+    assert.equal(openingSet(null, shelf, food), "learning");
+    assert.equal(
+      openingSet(null, shelf, { topic: "food", difficulty: "hard" }),
+      "learning",
+    );
+    // Nothing in the topic anywhere on the shelf: NEW WORDS, as before.
+    assert.equal(
+      openingSet(null, { ...shelf, learning: deck(5), justMet: deck(4) }, food),
+      "new",
+    );
+  });
+
+  it("leaves ALL's opening as it was, even on an empty NEW WORDS", () => {
+    const shelf = {
+      ...shelfOf({ toTarget: 0, toBase: 0 }),
+      newDecks: { easy: deck(0), normal: deck(0), hard: deck(0) },
+      learning: deck(5),
+    };
+
+    assert.equal(openingSet(null, shelf), "new");
   });
 });
 
@@ -212,6 +387,16 @@ describe("typeOpeningSet", () => {
       ),
       "trouble",
     );
+  });
+
+  it("counts only the topic's words", () => {
+    // 8 due, none of them food; LAST GAME's 6 neither; NEW WORDS' 30 hold 5.
+    const shelf = {
+      ...shelfOf({ toTarget: 8, toBase: 0 }),
+      newDecks: { easy: deck(30), normal: deck(30, 30, 5), hard: deck(30) },
+    };
+
+    assert.equal(opening(shelf, "due", { topic: "food" }), "new");
   });
 
   it("keeps the opening deck when no deck can, or the shelf isn't known", () => {

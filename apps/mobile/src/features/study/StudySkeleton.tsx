@@ -2,6 +2,7 @@ import { DIFFICULTIES, STUDY } from "@fluency-arcade/core/config/game";
 import { boardSets } from "@fluency-arcade/core/features/study/studyBoard";
 import { STUDY_EXERCISES } from "@fluency-arcade/core/features/study/studyExercises";
 import { STUDY_DIRECTIONS } from "@fluency-arcade/core/features/study/studyOptions";
+import { TOPICS } from "@fluency-arcade/core/packs/topics";
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
@@ -87,6 +88,13 @@ function SkeletonRows({ wide }: { wide: boolean }) {
         value={<Block text={t("study.sets.due")} />}
         line={<Block text={t("study.board.lines.due")} />}
         of={boardSets(null).length}
+      />
+      {/* TOPIC: every pack offers topics today. */}
+      <CycleRow
+        {...cycle}
+        label={t("study.board.topic")}
+        value={<Block text={t("topics.all")} />}
+        of={TOPICS.length + 1}
       />
       <CycleRow
         {...cycle}

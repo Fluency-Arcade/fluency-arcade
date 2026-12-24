@@ -1,5 +1,7 @@
 import {
   type BoardRow,
+  boardTopic,
+  linkTopic,
   openingSet,
   stepBoard,
   studyBoard,
@@ -15,11 +17,14 @@ import {
 } from "@fluency-arcade/core/features/study/studyOptions";
 import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
 import type { StudyShelf } from "@fluency-arcade/core/features/study/studyShelf";
+import { offeredTopics } from "@fluency-arcade/core/game/minigames/shared/topicWords";
+import type { Topic } from "@fluency-arcade/core/packs/topics";
+import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useState } from "react";
 
 import { useSettings } from "@/features/settings/SettingsProvider";
 
-import { useAskedType } from "./useAskedType";
+import { useAskedChoices } from "./useAskedChoices";
 
 /**
  * The deck a link opened study mode on, as on the web: SCENE, a story mode
@@ -38,12 +43,14 @@ export type LinkedSet = { name: string; deck: StudyDeck } & (
  * either way, else NEW WORDS, moved to the first deck that plays a TYPE a
  * link asks for (`type`, #1211), and only DECK's own arrows change it after;
  * SIZE opens at `STUDY.size` (all of a game over's missed words); DIRECTION
- * and TYPE are remembered on the device, LEVEL is the shared difficulty.
+ * and TYPE are remembered on the device, TOPIC per pack (#1245, and a
+ * link's `topic` opens on it), LEVEL is the shared difficulty.
  * Each row steps past the values it can't take now (`studyBoard`). `row`
  * is the ▶ cursor's, the row last touched. `shelf` is null when it
  * couldn't be read: the counts are unknown and START still deals.
  */
 export function useStudyBoard(
+  pack: LanguagePack,
   shelf: StudyShelf | null,
   linked: LinkedSet | null,
   opening: StudySet | null,
@@ -58,26 +65,57 @@ export function useStudyBoard(
     }
   };
 
-  const askedType = useAskedType(pickType);
-  // Fixed as the screen opens, from the shelf and a link's TYPE alone (no
-  // stored setting), so no other row's step changes it.
-  const [openedOn] = useState(() => {
-    const opened = openingSet(opening, shelf);
-
-    return askedType
-      ? typeOpeningSet(opened, askedType, {
-          shelf,
-          link: linked,
-          direction: settings.studyDirection,
-          difficulty: settings.difficulty,
-        })
-      : opened;
+  const packId = pack.meta.id;
+  const topics = offeredTopics(pack, "words");
+  const rememberedTopic = settings.studyTopic[packId] ?? "all";
+  /** TOPIC narrows the deck, so SIZE opens again on the narrowed count; picked, it is remembered and the visit follows it. */
+  const pickTopic = (topic: Topic | "all") => {
+    settings.setStudyTopic(packId, topic);
+    setVisit((v) => ({ ...v, chosenSize: null, topic: null }));
+  };
+  const asked = useAskedChoices(topics, {
+    type: pickType,
+    topic: (topic) => settings.setStudyTopic(packId, topic),
   });
-  const [set, setSet] = useState(openedOn);
+  // A link's own deck opens on ALL for the visit (`linkTopic`).
+  const visitTopic = linkTopic(linked !== null, asked.topic);
+  // Fixed as the screen opens, from the shelf, the topic and a link's TYPE,
+  // so no other row's step changes it.
+  const [{ openedOn, openedTopic }] = useState(() => {
+    const openTopic = asked.topic ?? visitTopic ?? rememberedTopic;
+    const topic = boardTopic(topics, openTopic);
+    const opened = openingSet(
+      opening,
+      shelf,
+      topic && { topic, difficulty: settings.difficulty },
+    );
+
+    return {
+      openedTopic: openTopic,
+      openedOn: asked.type
+        ? typeOpeningSet(opened, asked.type, {
+            shelf,
+            link: linked,
+            direction: settings.studyDirection,
+            difficulty: settings.difficulty,
+            topic,
+          })
+        : opened,
+    };
+  });
+  // This visit's DECK, SIZE as moved (null until it is) and its own topic
+  // until TOPIC is picked (null: the remembered one).
+  const [visit, setVisit] = useState<{
+    set: StudySet;
+    chosenSize: number | null;
+    topic: "all" | null;
+  }>({ set: openedOn, chosenSize: null, topic: visitTopic });
+  const { set, chosenSize } = visit;
+  // A link's topic shows from the first render, before it is saved.
+  const storedTopic = asked.topic ?? visit.topic ?? rememberedTopic;
   // Until the player steps DIRECTION, a DUE opening takes the way with
   // cards due when the remembered one has none.
   const [wayPicked, setWayPicked] = useState(false);
-  const [chosenSize, setChosenSize] = useState<number | null>(null);
   const [row, setRow] = useState<BoardRow>("deck");
   const board = studyBoard({
     shelf,
@@ -90,6 +128,9 @@ export function useStudyBoard(
     storedType: settings.studyType,
     chosenSize,
     difficulty: settings.difficulty,
+    topics,
+    storedTopic,
+    openedTopic,
   });
 
   const pickDirection = (d: StudyDirection) => {
@@ -117,8 +158,10 @@ export function useStudyBoard(
 
       switch (picked?.row) {
         case "deck":
-          setSet(picked.set);
-          setChosenSize(null);
+          setVisit((v) => ({ ...v, set: picked.set, chosenSize: null }));
+          break;
+        case "topic":
+          pickTopic(picked.topic);
           break;
         case "level":
           settings.setDifficulty(picked.difficulty);
@@ -127,7 +170,7 @@ export function useStudyBoard(
           pickDirection(picked.direction);
           break;
         case "size":
-          setChosenSize(picked.size);
+          setVisit((v) => ({ ...v, chosenSize: picked.size }));
           break;
         case "type":
           pickType(picked.type);
@@ -136,7 +179,7 @@ export function useStudyBoard(
     },
     setSize: (n: number) => {
       setRow("size");
-      setChosenSize(n);
+      setVisit((v) => ({ ...v, chosenSize: n }));
     },
   };
 }
