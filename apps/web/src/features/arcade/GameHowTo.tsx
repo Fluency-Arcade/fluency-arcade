@@ -1,6 +1,7 @@
 "use client";
 
 import { AVALANCHE, RULES } from "@fluency-arcade/core/config/game";
+import { LETTER_SOUP } from "@fluency-arcade/core/config/letterSoup";
 import type { Difficulty } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
@@ -8,6 +9,7 @@ import type { ReactNode } from "react";
 
 import { type AnyMinigame, isRoundMinigame } from "@/game/types";
 
+import { SoupSteps } from "../letter-soup/SoupSteps";
 import { FindMyLevel } from "../level-check/FindMyLevel";
 import { WordbiesSteps } from "../wordbies/WordbiesSteps";
 import { useAnswerBy } from "./answerSettings";
@@ -80,6 +82,32 @@ export function WordbiesHowTo({
         <WordbiesSteps pack={pack} direction={direction} answerBy={answerBy} />
       }
       rules={[t("wordbies.howTo.rule")]}
+      findMyLevel={<FindMyLevel packId={pack.meta.id} signedIn={signedIn} />}
+    />
+  );
+}
+
+/** Letter soup's HOW TO PLAY (#1290): its steps at the chip's difficulty, its rule, how its words run, and FIND MY LEVEL. */
+export function SoupHowTo({
+  pack,
+  difficulty,
+  signedIn,
+}: {
+  pack: LanguagePack;
+  difficulty: Difficulty;
+  signedIn: boolean;
+}) {
+  const t = useTranslations();
+
+  return (
+    <HowToBody
+      steps={<SoupSteps pack={pack} difficulty={difficulty} />}
+      rules={[
+        t("letterSoup.howTo.rule"),
+        LETTER_SOUP.pots[difficulty].diagonal
+          ? t("letterSoup.howTo.waysHard")
+          : t("letterSoup.howTo.ways"),
+      ]}
       findMyLevel={<FindMyLevel packId={pack.meta.id} signedIn={signedIn} />}
     />
   );

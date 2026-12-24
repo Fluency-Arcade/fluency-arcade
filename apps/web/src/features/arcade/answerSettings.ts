@@ -11,10 +11,10 @@ import type { AnswerBy } from "@fluency-arcade/core/game/types";
 
 import { storedSetting } from "@/lib/storedSetting";
 
-/** The arcade games with an ANSWER BY chip (#839): Avalanche run is typed only, and Ticket office and Dance-off are answered by their difficulty (#1248, #1250). */
+/** The arcade games with an ANSWER BY chip (#839): Avalanche run is typed only, Ticket office and Dance-off are answered by their difficulty (#1248, #1250), and Letter soup by pressing letters (#1290). */
 export type AnswerGame = Exclude<
   ArcadeGame,
-  "typing-race" | "numbers" | "listening"
+  "typing-race" | "numbers" | "listening" | "letter-soup"
 >;
 
 const answerBySetting = (game: AnswerGame) =>
