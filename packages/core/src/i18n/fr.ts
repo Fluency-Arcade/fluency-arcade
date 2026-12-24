@@ -819,6 +819,8 @@ export const fr = {
       solid: "SOLIDES",
       scene: "SCÈNE",
       missed: "DERNIÈRE PARTIE",
+      mixed: "CONFONDUS",
+      slow: "JUSTE MAIS LENT",
     },
     board: {
       title: "Options d'étude",
@@ -840,6 +842,8 @@ export const fr = {
         justMet: "vus une ou deux fois",
         solid: "tu les connais",
         missed: "ratés à ta dernière partie",
+        mixed: "tu les confonds",
+        slow: "justes, mais lents à venir",
       },
       noGame: "Joue d'abord une partie",
       noneMissed: "Rien de raté à la dernière partie",
@@ -1010,6 +1014,15 @@ export const fr = {
         listening: "Jouer à Duel de danse : {name}",
         study: "Étudier avec Gardien des trous : {name}",
       },
+      mixedTitle: "CONFONDUS",
+      mixedPair: "<a>{a}</a> · <b>{b}</b>",
+      mixedTimes: "{n, plural, one {# FOIS} other {# FOIS}}",
+      mixedStudyAria: "Étudier les mots que tu confonds : {a} et {b}",
+      slowTitle: "JUSTE MAIS LENT",
+      slowCount: "{n, plural, one {# MOT} other {# MOTS}}",
+      slowest: "<word>{word}</word> · {seconds}",
+      slowStudyAria:
+        "Étudier {n, plural, one {le mot} other {les # mots}} auxquels tu réponds lentement",
     },
     progress: {
       title: "PROGRÈS",

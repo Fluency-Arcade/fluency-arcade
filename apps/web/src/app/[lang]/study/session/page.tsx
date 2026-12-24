@@ -16,6 +16,7 @@ import { InScreen } from "@/components/InScreen";
 import { AreaFallback } from "@/components/ScreenFallbacks";
 import { shownPackId } from "@/features/language/packCookie";
 import { readChosenPack } from "@/features/language/server/chosenPack";
+import { loadFocusDeck } from "@/features/study/server/data/focusDeck";
 import { loadStudyShelf } from "@/features/study/server/data/studyShelf";
 import type { LinkedSet } from "@/features/study/studyDealing";
 import { StudyScreen } from "@/features/study/StudyScreen";
@@ -83,9 +84,10 @@ async function Shelf({
 
 /**
  * The deck a link asks for: a game over's STUDY MISSED (`?missed=&from=`,
- * #925), the missed words the pack has, or a story mode scene's STUDY step
- * (`?scene=`), the pack's scene if it has that one. Null for neither, or
- * nothing to deal.
+ * #925), the missed words the pack has, FOCUS TODAY's MIXED UP or RIGHT
+ * BUT SLOW (`?deck=mixed`, `?deck=slow`, #1212), the account's words, or a
+ * story mode scene's STUDY step (`?scene=`), the pack's scene if it has
+ * that one. Null for none, or nothing to deal.
  */
 async function linkedSet(
   packId: string,
@@ -108,6 +110,24 @@ async function linkedSet(
           name: t("study.missedIn", { game }),
           deck: studyDeckOf(pack, itemIds),
           href: studyMissedHref(itemIds, missed.from),
+        }
+      : null;
+  }
+
+  if (params.deck === "mixed" || params.deck === "slow") {
+    const set = params.deck;
+    const [pack, t, itemIds] = await Promise.all([
+      loadPack(packId),
+      getTranslations(),
+      loadFocusDeck(packId, set),
+    ]);
+
+    return itemIds.length > 0
+      ? {
+          set,
+          name: t(`study.sets.${set}`),
+          deck: studyDeckOf(pack, itemIds),
+          href: `/study/session?deck=${set}`,
         }
       : null;
   }

@@ -6,9 +6,9 @@ import { expect, type Page } from "@playwright/test";
 import { PACK_COOKIE } from "../src/features/language/packCookie";
 import { test as guest } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";
-import { PLAYER_NAME, test as signedIn } from "./fixtures/signedIn";
+import { accountChip, test as signedIn } from "./fixtures/signedIn";
 import { signInButton } from "./fixtures/signInPanel";
-import { t, textIn } from "./fixtures/text";
+import { textIn } from "./fixtures/text";
 
 /**
  * Each page is served from its course's prerendered shell, picked from the
@@ -146,20 +146,18 @@ guest.describe("in English for Korean speakers", () => {
 });
 
 signedIn("signing out leaves no page showing the account", async ({ page }) => {
-  const accountChip = page.getByRole("button", {
-    name: t("account.accountAria", { name: PLAYER_NAME }),
-  });
-
   // The router keeps ARCADE, signed in.
   await page.goto("/arcade");
-  await expect(accountChip).toBeVisible();
+  await expect(accountChip(page)).toBeVisible();
   await page.goto("/");
+  // The loaded hub, not its loading state: a card tapped as one replaces the other is lost (#1272).
+  await expect(accountChip(page)).toBeVisible();
   await arcadeCard(page, en).click();
   await expect(arcadeList(page, en)).toBeVisible();
   await page.goBack();
 
-  await expectHydrated(accountChip);
-  await accountChip.click();
+  await expectHydrated(accountChip(page));
+  await accountChip(page).click();
   await page
     .getByRole("menu")
     .getByRole("menuitem", { name: en.account.signOut })
@@ -169,12 +167,12 @@ signedIn("signing out leaves no page showing the account", async ({ page }) => {
   await arcadeCard(page, en).click();
   await expect(arcadeList(page, en)).toBeVisible();
   await expect(signInButton(page)).toBeVisible();
-  await expect(accountChip).toBeHidden();
+  await expect(accountChip(page)).toBeHidden();
 
   await page.goBack();
   await expect(arcadeCard(page, en)).toBeVisible();
-  await expect(accountChip).toBeHidden();
+  await expect(accountChip(page)).toBeHidden();
   await page.goBack();
   await expect(arcadeList(page, en)).toBeVisible();
-  await expect(accountChip).toBeHidden();
+  await expect(accountChip(page)).toBeHidden();
 });

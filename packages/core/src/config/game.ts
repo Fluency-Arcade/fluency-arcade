@@ -365,8 +365,13 @@ export const WORDBOOK = {
   troubleWords: 5,
   /** Misses in a row, ending at the latest answer, before a trouble word says MISSED THE LAST N. */
   troubleMissedLast: 2,
-  /** TRIPS YOU UP (#592): days of the round log it reads, ending now. */
+  /** TRIPS YOU UP (#592), MIXED UP and RIGHT BUT SLOW (#1212): days of the round log they read, ending now. */
   weakWayDays: 30,
+  /** Mix-ups, either way round, a pair of words needs for MIXED UP. */
+  mixedUpTimes: 2,
+  /** Timed right answers a word needs for RIGHT BUT SLOW, and the least share right, 0 to 1, of its answers; its typical time is over `laneSlowOverMs`. */
+  slowRights: 3,
+  slowRight: 0.8,
   /** Answers a way needs, and the other ways together, before it can be the weak way. */
   weakWayAnswers: 20,
   /** Points, 0 to 1, a way's share right trails the rest's before it is weak. */

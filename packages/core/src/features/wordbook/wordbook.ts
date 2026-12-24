@@ -1,7 +1,9 @@
 import type { PromptKind } from "../../game/types.ts";
 import type { DueItem } from "./dueToday.ts";
 import type { Label } from "./itemLabel.ts";
+import type { MixedPair } from "./mixedUp.ts";
 import type { ProgressWeek } from "./progressWeeks.ts";
+import type { SlowWord } from "./slowWords.ts";
 import type { WordLanes } from "./speedLanes.ts";
 import type { TroubleWord } from "./troubleWords.ts";
 import type { WeakTopic } from "./weakestTopic.ts";
@@ -72,7 +74,7 @@ export type WordbookGroups = {
   at: Date;
 };
 
-/** FOCUS TODAY (#661): the DUE items PRACTISE picks from, the answer time ABOUT N MIN reads, the trouble words and the weakest topic (#1033). */
+/** FOCUS TODAY (#661): the DUE items PRACTISE picks from, the answer time ABOUT N MIN reads, the trouble words, the weakest topic (#1033), the weak way (#592), and the words mixed up and slow (#1212). */
 export type FocusToday = {
   /** Every DUE item, lowest recall chance first; the browser keeps the ones its search and filters match. */
   due: DueItem[];
@@ -84,7 +86,14 @@ export type FocusToday = {
   weakTopic: WeakTopic | null;
   /** The last 30 days, every game and tier, like `trouble`; null when no way is weak (`weakWay`). */
   weakWay: WeakWay | null;
+  /** MIXED UP (#1212): the pair mixed up most over the last 30 days; null with none (`mixedUpPairs`). */
+  mixedUp: MixedPair | null;
+  /** RIGHT BUT SLOW (#1212): how many words are known but slow over the last 30 days, and the slowest; null with none (`slowWords`). */
+  slow: SlowWords | null;
 };
+
+/** RIGHT BUT SLOW's row: the slow words' count and the slowest of them. */
+export type SlowWords = { count: number; slowest: SlowWord };
 
 /** What FOCUS TODAY and PROGRESS show over the Wordbook's list, besides the label counts the list has. */
 export type WordbookBoards = {

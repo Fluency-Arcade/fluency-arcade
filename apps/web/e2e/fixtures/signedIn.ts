@@ -2,7 +2,7 @@ import { randomBytes, randomUUID } from "node:crypto";
 
 import { neon, neonConfig } from "@neondatabase/serverless";
 import { loadEnvConfig } from "@next/env";
-import type { BrowserContext } from "@playwright/test";
+import type { BrowserContext, Page } from "@playwright/test";
 import { getCookies } from "better-auth/cookies";
 import { makeSignature } from "better-auth/crypto";
 import { drizzle } from "drizzle-orm/neon-http";
@@ -13,11 +13,22 @@ import {
 } from "../../src/server/localProxy";
 import * as schema from "../../src/server/schema";
 import { test as guest } from "./guest";
+import { t } from "./text";
 
 /** A test player's account, made straight in the test database, and the token of the session the browser holds. */
 export type TestPlayer = { id: string; name: string; token: string };
 
 export const PLAYER_NAME = "Test Player";
+
+/**
+ * The top bar's account button. The loaded hub has it and its loading state
+ * doesn't: wait for it before tapping a hub card, as a card tapped while the
+ * loaded hub replaces its loading state is lost (#1272).
+ */
+export const accountChip = (page: Page) =>
+  page.getByRole("button", {
+    name: t("account.accountAria", { name: PLAYER_NAME }),
+  });
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 

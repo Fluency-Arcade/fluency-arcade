@@ -59,6 +59,8 @@ const answer = (over: Record<string, unknown> = {}) => ({
       trouble: [{ itemId: "t1", right: 2, total: 9, missedLast: 3 }],
       weakTopic: { topic: "food", solid: 31, total: 44 },
       weakWay: { way: "toTarget", right: 48, rest: 71 },
+      mixedUp: { itemIds: ["m1", "m2"], times: 4 },
+      slow: { count: 12, slowest: { itemId: "s1", typicalMs: 4200 } },
     },
   },
   missed: 12,
@@ -135,6 +137,47 @@ describe("appWordbookFromJson", () => {
 
       assert.ok(read?.boards.today);
       assert.equal(read.boards.today.weakWay, null);
+    }
+  });
+
+  it("reads MIXED UP's pair and RIGHT BUT SLOW's count and slowest word", () => {
+    const today = appWordbookFromJson(answer())?.boards.today;
+
+    assert.ok(today);
+    assert.deepEqual(today.mixedUp, {
+      itemIds: ["m1", "m2"],
+      times: 4,
+    });
+    assert.deepEqual(today.slow, {
+      count: 12,
+      slowest: { itemId: "s1", typicalMs: 4200 },
+    });
+  });
+
+  it("reads MIXED UP and RIGHT BUT SLOW sent null, missing (a server from before #1212) or in another shape as none", () => {
+    const base = answer();
+    const before: Record<string, unknown> = { ...base.boards.today };
+
+    delete before.mixedUp;
+    delete before.slow;
+
+    for (const today of [
+      { ...before, mixedUp: null, slow: null },
+      before,
+      {
+        ...before,
+        mixedUp: { itemIds: ["m1"], times: 4 },
+        slow: { count: 12, slowest: { itemId: "s1", typicalMs: "slow" } },
+      },
+    ]) {
+      const read = appWordbookFromJson({
+        ...base,
+        boards: { ...base.boards, today },
+      });
+
+      assert.ok(read?.boards.today);
+      assert.equal(read.boards.today.mixedUp, null);
+      assert.equal(read.boards.today.slow, null);
     }
   });
 

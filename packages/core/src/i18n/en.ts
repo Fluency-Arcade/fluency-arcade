@@ -965,6 +965,8 @@ export const en = {
       solid: "SOLID",
       scene: "SCENE",
       missed: "LAST GAME",
+      mixed: "MIXED UP",
+      slow: "RIGHT BUT SLOW",
     },
     /** The options board (#1090, round 72 option A): a row per choice, and YOUR SESSION beside it. */
     board: {
@@ -991,6 +993,8 @@ export const en = {
         solid: "you know these",
         /** LAST GAME's, which doesn't name the game: a Wordbies or daily run is kept under another game's id. */
         missed: "missed in your last game",
+        mixed: "words you mix up",
+        slow: "right, but slow to answer",
       },
       /** LAST GAME before the account's first game. */
       noGame: "Play a game first",
@@ -1172,6 +1176,18 @@ export const en = {
         listening: "Play Dance-off: {name}",
         study: "Study in Gap Guard: {name}",
       },
+      /** MIXED UP (#1212): the pair of words mixed up most over 30 days, each its target word and main meaning. */
+      mixedTitle: "MIXED UP",
+      mixedPair: "<a>{a}</a> · <b>{b}</b>",
+      mixedTimes: "{n, plural, one {# TIME} other {# TIMES}}",
+      /** {a} and {b} are the two target words. */
+      mixedStudyAria: "Study the words you mix up: {a} and {b}",
+      /** RIGHT BUT SLOW (#1212): how many words are known but slow over 30 days, over the slowest and its typical time. */
+      slowTitle: "RIGHT BUT SLOW",
+      slowCount: "{n, plural, one {# WORD} other {# WORDS}}",
+      slowest: "<word>{word}</word> · {seconds}",
+      slowStudyAria:
+        "Study the {n, plural, one {word} other {# words}} you answer slowly",
     },
     /** PROGRESS, over the list (board Wb52Progress): the label counts and two weekly charts. */
     progress: {

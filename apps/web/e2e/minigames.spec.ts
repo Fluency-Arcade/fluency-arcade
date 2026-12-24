@@ -30,6 +30,7 @@ import {
   gameOver,
   hearts,
   openGame,
+  openGameFromHub,
   playToGameOver,
   stageBar,
   startAgain,
@@ -40,7 +41,7 @@ import { lastSaid, numberDigits } from "./fixtures/heard";
 import { expectHydrated } from "./fixtures/hydration";
 import { macKoreanCalls, replayIme } from "./fixtures/macKorean";
 import { startPractice } from "./fixtures/practice";
-import { test as signedIn } from "./fixtures/signedIn";
+import { accountChip, test as signedIn } from "./fixtures/signedIn";
 import { escapeRegExp, t } from "./fixtures/text";
 
 /**
@@ -427,7 +428,11 @@ signedIn(
   async ({ page }) => {
     const boxes = page.getByRole("main").getByRole("textbox");
 
-    await startDuel(page, en.modes.numbers);
+    await page.goto("/");
+    // The loaded hub, not its loading state: a card tapped as one replaces the other is lost (#1272).
+    await expect(accountChip(page)).toBeVisible();
+    await openGameFromHub(page, en.modes.numbers);
+    await page.getByRole("button", { name: en.start }).click();
     await expect(boxes).toBeEditable();
     await playToGameOver(page, RULES.startHearts);
 

@@ -142,6 +142,18 @@ describe("studyBoard", () => {
     });
   });
 
+  it("puts MIXED UP's or RIGHT BUT SLOW's linked deck first, ten cards to start", () => {
+    for (const set of ["mixed", "slow"] as const) {
+      const board = studyBoard(state({ link: { set, deck: deck(14) }, set }));
+
+      assert.deepEqual(board.sets.slice(0, 2), [set, "missed"]);
+      assert.equal(board.count, 14);
+      assert.equal(board.choice.size, 10);
+    }
+
+    assert.equal(studyBoard(state({})).sets.includes("mixed"), false);
+  });
+
   it("greys LEVEL off NEW WORDS", () => {
     assert.equal(studyBoard(state({})).open.row("level"), false);
     assert.equal(studyBoard(state({ set: "new" })).open.row("level"), true);
