@@ -125,6 +125,33 @@ describe("paintedCells", () => {
     );
   });
 
+  it("keeps what each new pixel was at the last visit, to draw under it until it arrives", () => {
+    const cells = paintedCells(
+      "food",
+      { painted: 3, sketched: 6 },
+      { painted: 1, sketched: 4 },
+    );
+
+    assert.deepEqual(
+      cells.slice(0, 7).map((cell) => cell.was),
+      [
+        "painted",
+        "sketched",
+        "sketched",
+        "sketched",
+        "blank",
+        "blank",
+        "blank",
+      ],
+    );
+  });
+
+  it("has every pixel as it is now on a first visit", () => {
+    const cells = paintedCells("food", { painted: 3, sketched: 5 }, null);
+
+    assert.ok(cells.every((cell) => cell.was === cell.state));
+  });
+
   it("draws nothing new when a word left SOLID: its pixels are back in pencil", () => {
     const cells = paintedCells(
       "food",

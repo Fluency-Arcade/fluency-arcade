@@ -49,9 +49,20 @@ export function paintCutOffs({
 
 export type CellState = "painted" | "sketched" | "blank";
 
-/** A pixel as the gallery draws it: its state, and its place among the pixels new since the last visit (they draw in one at a time, in this order); null when it isn't new. */
+/** How far along a state is: a pixel is new when its state is further along than at the last visit. */
+const STEP: Record<CellState, number> = { blank: 0, sketched: 1, painted: 2 };
+
+const stateAt = (i: number, at: PaintCutOffs): CellState =>
+  i < at.painted ? "painted" : i < at.sketched ? "sketched" : "blank";
+
+/**
+ * A pixel as the gallery draws it: its state now and at the last visit
+ * (`was`), and its place among the pixels new since then (they draw in one
+ * at a time, in this order, over what they were); null when it isn't new.
+ */
 export interface PaintedCell extends PaintPixel {
   state: CellState;
+  was: CellState;
   newAt: number | null;
 }
 
@@ -69,14 +80,15 @@ export function paintedCells(
   let fresh = 0;
 
   return paintOrder(topic).map((pixel, i) => {
-    const state: CellState =
-      i < now.painted ? "painted" : i < now.sketched ? "sketched" : "blank";
-    const isNew =
-      seen !== null &&
-      ((state === "painted" && i >= seen.painted) ||
-        (state === "sketched" && i >= seen.sketched));
+    const state = stateAt(i, now);
+    const was = seen ? stateAt(i, seen) : state;
 
-    return { ...pixel, state, newAt: isNew ? fresh++ : null };
+    return {
+      ...pixel,
+      state,
+      was,
+      newAt: STEP[state] > STEP[was] ? fresh++ : null,
+    };
   });
 }
 
