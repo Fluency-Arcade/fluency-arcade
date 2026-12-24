@@ -134,20 +134,15 @@
   border: 2px solid var(--ink);
 }
 
-/* Four chips squeezed into the step's visual (Multiple choice), two by two
-   when they are too wide for one row, as Sentence building's tiles wrap. */
+/* Four chips squeezed into the step's visual (Multiple choice). */
 .stepChipsFour {
   display: flex;
-  flex-wrap: wrap;
   gap: calc(2px * var(--s));
-  justify-content: center;
 }
 
 .stepChipsFour .stepChip {
   min-width: calc(14px * var(--s));
-  height: calc(15px * var(--s));
-  padding-inline: calc(2px * var(--s));
-  font-size: calc(9px * var(--s));
+  font-size: calc(10px * var(--s));
 }
 
 /* Sentence building's tiles squeezed into the step's visual: low enough
