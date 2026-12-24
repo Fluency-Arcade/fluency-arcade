@@ -52,7 +52,7 @@ function Chips({ state }: { state: DuelState }) {
  * calls the word, and the note hops along the lane of beat pips to Stik on
  * the left. The picture stands on the floor's bottom edge at the app's art
  * size, cropped at the sides, and the wall's stripes carry on above it; a
- * short floor (the keyboard up) crops its top, down to the web's 120px;
+ * short floor (a long sentence's tiles under it) crops its top, down to the web's 120px;
  * shorter than that, the screen scrolls (DuelFrame's `scroll`). At game over it is the
  * picture's lower half over the panel, the two dancing. `overlay` sits over
  * it: the countdown.

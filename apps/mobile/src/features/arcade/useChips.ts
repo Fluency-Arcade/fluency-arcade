@@ -1,14 +1,9 @@
-import {
-  DIFFICULTIES,
-  DIRECTIONS,
-  RACE_TEXTS,
-} from "@fluency-arcade/core/config/game";
+import { DIFFICULTIES, DIRECTIONS } from "@fluency-arcade/core/config/game";
 import { nextStep } from "@fluency-arcade/core/features/arcade/arcadeGames";
 import {
   type SettingRow,
   settingRow,
 } from "@fluency-arcade/core/features/arcade/settingRow";
-import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "use-intl";
 
@@ -51,36 +46,6 @@ export function useDifficultyChip(game: AppArcadeGame): DifficultyChip {
     onStep: () => {
       setGameDifficulty(game, nextStep(DIFFICULTIES, value));
     },
-  };
-}
-
-/**
- * Listening's WORDS or SENTENCES; `label` names which.
- * `open` is the texts the game plays now: WORDS alone greys SENTENCES.
- */
-export function textSetting(
-  t: ReturnType<typeof useTranslations>,
-  label: string,
-  {
-    value,
-    set,
-    open,
-  }: {
-    value: RaceText;
-    set: (text: RaceText) => void;
-    open: readonly RaceText[];
-  },
-): GameSetting {
-  return {
-    label,
-    icon: "text",
-    ...settingRow({
-      values: RACE_TEXTS,
-      open,
-      value,
-      set,
-      name: (v) => t(`race.texts.${v}`),
-    }),
   };
 }
 

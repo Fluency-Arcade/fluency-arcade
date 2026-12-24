@@ -1,7 +1,7 @@
 /**
  * Unit tests for reading the settings the device remembers: the chosen
  * language pack, the difficulty (shared and each arcade game's own), Word
- * Strike's direction, Listening's text, Ticket office's ANSWER BY, the
+ * Strike's direction, the
  * sound button, story mode's difficulty and the word level (#1247).
  *
  *   pnpm test
@@ -17,7 +17,6 @@ const NONE = {
   difficulty: null,
   direction: null,
   studyDirection: null,
-  listeningText: null,
   sound: null,
   storyDifficulty: null,
   levelCheck: null,
@@ -36,13 +35,12 @@ const NONE = {
 };
 
 describe("parseSettings", () => {
-  it("has no language, Normal, base to target and WORDS on a first launch", () => {
+  it("has no language, Normal, base to target on a first launch", () => {
     assert.deepEqual(parseSettings(NONE), {
       packId: null,
       difficulty: "normal",
       direction: "toTarget",
       studyDirection: "toBase",
-      listeningText: "words",
       sound: "on",
       storyDifficulty: "easy",
       levelCheck: null,
@@ -63,7 +61,6 @@ describe("parseSettings", () => {
       difficulty: "hard",
       direction: "toBase",
       studyDirection: "toTarget",
-      listeningText: "sentences",
       sound: "off",
       storyDifficulty: "hard",
       ownDifficulty: { wordbies: "easy", "typing-race": "hard" },
@@ -88,17 +85,15 @@ describe("parseSettings", () => {
     );
   });
 
-  it("falls back to base to target and WORDS for values it doesn't know", () => {
-    const { direction, studyDirection, listeningText } = parseSettings({
+  it("falls back to base to target for values it doesn't know", () => {
+    const { direction, studyDirection } = parseSettings({
       ...NONE,
       direction: "sideways",
       studyDirection: "up",
-      listeningText: "songs",
     });
 
     assert.equal(direction, "toTarget");
     assert.equal(studyDirection, "toBase");
-    assert.equal(listeningText, "words");
   });
 
   it("keeps the daily reminder off unless it was turned on", () => {

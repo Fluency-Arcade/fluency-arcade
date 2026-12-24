@@ -6,18 +6,21 @@ import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
 /**
  * The words still to place, each placed by a tap. A placed word leaves a
- * space of its own width, so nothing moves.
+ * space of its own width, so nothing moves. `tight` is Dance-off's (#1251):
+ * smaller tiles, so the longest sentence's fit under the floor.
  */
 export function WordBank({
   round,
   placed,
   live,
   onPlace,
+  tight = false,
 }: {
   round: Round;
   placed: readonly number[];
   live: boolean;
   onPlace: (tile: number) => void;
+  tight?: boolean;
 }) {
   const t = useTranslations();
   const { code, dir } = round.answerLang;
@@ -25,7 +28,7 @@ export function WordBank({
   return (
     <View
       accessibilityLabel={t("sentence.tileRow")}
-      style={[styles.bank, { direction: dir }]}
+      style={[styles.bank, tight && styles.tightBank, { direction: dir }]}
     >
       {/* Index keys: a round's tiles are fixed while it is shown. */}
       {round.options?.map((word, i) =>
@@ -34,9 +37,13 @@ export function WordBank({
             key={i}
             accessibilityElementsHidden
             importantForAccessibility="no-hide-descendants"
-            style={[styles.chip, styles.space]}
+            style={[styles.chip, tight && styles.tightChip, styles.space]}
           >
-            <Text style={[styles.text, styles.spaceText]}>{word}</Text>
+            <Text
+              style={[styles.text, tight && styles.tightText, styles.spaceText]}
+            >
+              {word}
+            </Text>
           </View>
         ) : (
           <Pressable
@@ -48,11 +55,12 @@ export function WordBank({
             onPress={() => onPlace(i)}
             style={({ pressed }) => [
               styles.chip,
+              tight && styles.tightChip,
               styles.tile,
               pressed && styles.pressed,
             ]}
           >
-            <Text style={styles.text}>{word}</Text>
+            <Text style={[styles.text, tight && styles.tightText]}>{word}</Text>
           </Pressable>
         ),
       )}
@@ -90,5 +98,8 @@ const styles = StyleSheet.create({
     lineHeight: 26,
     color: colors.ink,
   },
+  tightBank: { gap: 6 },
+  tightChip: { paddingHorizontal: 8 },
+  tightText: { fontSize: 18, lineHeight: 24 },
   spaceText: { color: "transparent" },
 });

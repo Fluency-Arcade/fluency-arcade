@@ -90,7 +90,7 @@ export function DanceOutcome({ state }: { state: DuelState }) {
  * (`CARD`) where the floor has the room, and otherwise kept whole inside the
  * floor, its width capped by the floor's and its top no higher than the
  * floor's top edge, over the chips; a sentence's card is a size smaller than
- * the web's, so the longest fits. A short floor (the keyboard up on a
+ * the web's, so the longest fits. A short floor (a long sentence on a
  * 320-wide phone) crops the picture's top, where the slot is (#1118).
  */
 export function DanceCard({ state }: { state: DuelState }) {
@@ -101,7 +101,7 @@ export function DanceCard({ state }: { state: DuelState }) {
   }
 
   const right = outcome.loser === "rival";
-  // A sentence (SENTENCES) steps down a size, so the longest fits a 120 floor.
+  // A sentence steps down a size, so the longest fits a 120 floor.
   const sentence = round.promptKind === "gap";
 
   return (
@@ -251,7 +251,7 @@ const styles = StyleSheet.create({
   sentenceWord: { fontSize: 16, lineHeight: 18 },
   sentenceMeaning: { fontSize: 12 },
   // The whole floor: the band 60 from its top, as the web's, or higher on a
-  // short floor (the keyboard up on a 320-wide phone), where the room above
+  // short floor (a long sentence on a 320-wide phone), where the room above
   // it gives way first, so FASTER BEAT stays inside the floor (#1118).
   bandSlot: {
     position: "absolute",

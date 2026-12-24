@@ -25,7 +25,7 @@ import {
 } from "@fluency-arcade/core/game/minigames/typing-race/race";
 import { raceRecord } from "@fluency-arcade/core/game/minigames/typing-race/raceRecord";
 import { raceSave } from "@fluency-arcade/core/game/minigames/typing-race/raceSave";
-import type { Direction } from "@fluency-arcade/core/game/types";
+import type { AnswerBy, Direction } from "@fluency-arcade/core/game/types";
 import {
   type QueryClient,
   queryOptions,
@@ -40,12 +40,13 @@ import { studyShelfKey } from "@/features/study/studyShelfKey";
 
 import { readDuelReadsAgain } from "./duelReads";
 
-/** Which account's game this is: the pack, the minigame, the direction it asked in, and for a daily challenge the UTC day of its set. */
+/** Which account's game this is: the pack, the minigame, the direction it asked in, for a daily challenge the UTC day of its set, and for Dance-off how its difficulty has it answered. */
 export type DuelMeta = {
   packId: string;
   minigameId: MinigameId;
   direction: Direction | null;
   daily?: { day: string };
+  answerBy?: AnswerBy;
 };
 
 const bestPath = (packId: string, minigameId: string) =>
