@@ -16,8 +16,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: [before, after]
-        case: [size, anki, wordbook-cache, gap-guard, progress]
+        version: [after]
+        case: [gap-guard]
         include:
           - case: size
             project: desktop
@@ -95,7 +95,7 @@ jobs:
       fail-fast: false
       matrix:
         shard: [1, 2]
-        project: [desktop, phone]
+        project: [phone]
     steps:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/setup

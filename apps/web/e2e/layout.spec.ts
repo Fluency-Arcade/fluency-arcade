@@ -1249,7 +1249,15 @@ async function gapPicks(page: Page) {
   };
 }
 
-/** Starts Gap Guard at this size in the pack `gapAnswers` knows, up to its first live round. */
+/** Where Gap Guard's clock starts; it stands still an hour on, so only the test moves it. */
+const GAP_CLOCK = new Date("2026-01-05T10:00:00");
+
+/**
+ * Starts Gap Guard at this size in the pack `gapAnswers` knows, up to its
+ * first live round, where time stands still, so a judged round stays on
+ * screen. Paused before the page opens: pausing a running clock a moment
+ * ahead of the time read from it failed when that moment had passed.
+ */
 async function startGapGuard(
   page: Page,
   size: { width: number; height: number },
@@ -1263,7 +1271,8 @@ async function startGapGuard(
     },
   ]);
   await page.setViewportSize(size);
-  await page.clock.install();
+  await page.clock.install({ time: GAP_CLOCK });
+  await page.clock.pauseAt(GAP_CLOCK.getTime() + 60 * 60 * 1000);
   await page.goto("/arcade/gap-guard");
   const start = page.getByRole("button", { name: en.start });
 
@@ -1275,10 +1284,6 @@ async function startGapGuard(
   );
   await expect(liveOptions(page)).toHaveCount(3);
 }
-
-/** Time stands still from here, so a judged round stays on screen. */
-const freeze = async (page: Page) =>
-  page.clock.pauseAt(await page.evaluate(() => Date.now() + 50));
 
 test("Gap Guard's options stay put on a 320x568 phone when a right one is picked and its points show", async ({
   page,
@@ -1292,7 +1297,6 @@ test("Gap Guard's options stay put on a 320x568 phone when a right one is picked
     );
   const before = await tops();
 
-  await freeze(page);
   await options.nth(pick).click();
   await expect(page.getByText(/^\+\d+$/)).toBeVisible();
   expect(await tops()).toEqual(before);
@@ -1320,7 +1324,6 @@ test("Gap Guard's options keep their text size and height when a wrong one is pi
   const before = await optionSizes(options);
 
   expect(before[0].text).not.toBe(full);
-  await freeze(page);
   await options.nth(wrong).click();
   await expect(options.nth(wrong).locator("s")).toBeVisible();
   expect(await optionSizes(options)).toEqual(before);
