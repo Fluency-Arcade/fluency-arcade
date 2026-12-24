@@ -122,6 +122,7 @@ describe("learnPaths", () => {
       "/learn/english-for-french-speakers",
       "/learn/english-for-polish-speakers",
       "/learn/english-for-japanese-speakers",
+      "/learn/english-for-german-speakers",
     ]);
   });
 });
@@ -138,6 +139,7 @@ describe("learnAlternates", () => {
       fr: "/learn/english-for-french-speakers",
       pl: "/learn/english-for-polish-speakers",
       ja: "/learn/english-for-japanese-speakers",
+      de: "/learn/english-for-german-speakers",
     });
   });
 

@@ -1,4 +1,5 @@
 import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
+import * as de from "@formatjs/intl-pluralrules/locale-data/de.js";
 import * as en from "@formatjs/intl-pluralrules/locale-data/en.js";
 import * as es from "@formatjs/intl-pluralrules/locale-data/es.js";
 import * as fr from "@formatjs/intl-pluralrules/locale-data/fr.js";
@@ -18,6 +19,7 @@ export const PLURAL_RULES: Record<InterfaceLang, object> = {
   es,
   fr,
   pl,
+  de,
   ja,
   ko,
 };

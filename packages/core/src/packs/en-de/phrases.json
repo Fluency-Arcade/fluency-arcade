@@ -1,0 +1,449 @@
+{
+  "phrase.excuse-me": [
+    "Entschuldigung.",
+    "Entschuldigen Sie.",
+    "Verzeihung.",
+    "Entschuldige.",
+    "Entschuldigen Sie bitte.",
+    "Entschuldige bitte."
+  ],
+  "phrase.thank-you-very-much": [
+    "Vielen Dank.",
+    "Danke schön.",
+    "Danke sehr.",
+    "Herzlichen Dank.",
+    "Vielen herzlichen Dank.",
+    "Tausend Dank."
+  ],
+  "phrase.youre-welcome": [
+    "Gern geschehen.",
+    "Bitte schön.",
+    "Keine Ursache.",
+    "Nichts zu danken.",
+    "Bitte.",
+    "Gerne."
+  ],
+  "phrase.im-sorry": [
+    "Es tut mir leid.",
+    "Tut mir leid.",
+    "Entschuldigung.",
+    "Entschuldige.",
+    "Verzeihung.",
+    "Es tut mir wirklich leid."
+  ],
+  "phrase.nice-to-meet-you": [
+    "Freut mich, Sie kennenzulernen.",
+    "Freut mich, dich kennenzulernen.",
+    "Schön, dich kennenzulernen.",
+    "Schön, Sie kennenzulernen.",
+    "Angenehm.",
+    "Freut mich.",
+    "Nett, dich kennenzulernen.",
+    "Sehr erfreut."
+  ],
+  "phrase.how-are-you": [
+    "Wie geht es dir?",
+    "Wie geht es Ihnen?",
+    "Wie geht's?",
+    "Wie geht's dir?",
+    "Wie geht's Ihnen?"
+  ],
+  "phrase.im-fine-thanks": [
+    "Gut, danke.",
+    "Mir geht es gut, danke.",
+    "Danke, gut.",
+    "Mir geht's gut, danke.",
+    "Es geht mir gut, danke.",
+    "Danke, mir geht es gut."
+  ],
+  "phrase.whats-your-name": [
+    "Wie heißt du?",
+    "Wie heißen Sie?",
+    "Wie ist dein Name?",
+    "Wie ist Ihr Name?"
+  ],
+  "phrase.my-name-is": [
+    "Ich heiße Anna.",
+    "Mein Name ist Anna.",
+    "Ich bin Anna."
+  ],
+  "phrase.where-is-bathroom": [
+    "Wo ist die Toilette?",
+    "Wo ist das Badezimmer?",
+    "Wo ist das Bad?",
+    "Wo sind die Toiletten?",
+    "Wo ist das WC?"
+  ],
+  "phrase.how-much-is-this": [
+    "Wie viel kostet das?",
+    "Was kostet das?",
+    "Wie teuer ist das?",
+    "Wieviel kostet das?"
+  ],
+  "phrase.could-i-have-the-bill": [
+    "Die Rechnung, bitte.",
+    "Könnte ich bitte die Rechnung haben?",
+    "Kann ich bitte die Rechnung haben?",
+    "Ich hätte gern die Rechnung.",
+    "Ich möchte bitte zahlen.",
+    "Zahlen, bitte.",
+    "Die Rechnung bitte."
+  ],
+  "phrase.i-dont-understand": [
+    "Ich verstehe nicht.",
+    "Ich verstehe das nicht.",
+    "Das verstehe ich nicht.",
+    "Ich verstehe es nicht."
+  ],
+  "phrase.say-that-again": [
+    "Kannst du das bitte wiederholen?",
+    "Könnten Sie das bitte wiederholen?",
+    "Können Sie das bitte wiederholen?",
+    "Kannst du das noch einmal sagen?",
+    "Könnten Sie das noch einmal sagen?",
+    "Können Sie das noch einmal sagen?",
+    "Könntest du das bitte wiederholen?",
+    "Kannst du das nochmal sagen?"
+  ],
+  "phrase.speak-more-slowly": [
+    "Kannst du bitte langsamer sprechen?",
+    "Könnten Sie bitte langsamer sprechen?",
+    "Können Sie bitte langsamer sprechen?",
+    "Könntest du bitte langsamer sprechen?",
+    "Kannst du langsamer sprechen?",
+    "Können Sie langsamer sprechen?",
+    "Bitte sprich langsamer.",
+    "Bitte sprechen Sie langsamer."
+  ],
+  "phrase.do-you-speak-english": [
+    "Sprichst du Englisch?",
+    "Sprechen Sie Englisch?",
+    "Kannst du Englisch sprechen?",
+    "Können Sie Englisch sprechen?"
+  ],
+  "phrase.im-lost": [
+    "Ich habe mich verlaufen.",
+    "Ich habe mich verirrt.",
+    "Ich weiß nicht, wo ich bin."
+  ],
+  "phrase.can-you-help-me": [
+    "Kannst du mir helfen?",
+    "Können Sie mir helfen?",
+    "Könntest du mir helfen?",
+    "Könnten Sie mir helfen?",
+    "Kannst du mir bitte helfen?",
+    "Können Sie mir bitte helfen?"
+  ],
+  "phrase.id-like-a-coffee": [
+    "Ich hätte gern einen Kaffee.",
+    "Einen Kaffee, bitte.",
+    "Ich möchte einen Kaffee, bitte.",
+    "Ich hätte gerne einen Kaffee.",
+    "Ich nehme einen Kaffee.",
+    "Ich möchte gern einen Kaffee.",
+    "Ich möchte gerne einen Kaffee."
+  ],
+  "phrase.book-a-table": [
+    "Ich möchte einen Tisch reservieren.",
+    "Ich würde gern einen Tisch reservieren.",
+    "Ich würde gerne einen Tisch reservieren.",
+    "Ich möchte einen Tisch buchen.",
+    "Ich möchte gern einen Tisch reservieren.",
+    "Ich möchte gerne einen Tisch reservieren."
+  ],
+  "phrase.is-this-seat-taken": [
+    "Ist dieser Platz besetzt?",
+    "Ist hier noch frei?",
+    "Ist dieser Platz frei?",
+    "Ist der Platz hier noch frei?",
+    "Ist dieser Sitz besetzt?",
+    "Ist hier besetzt?"
+  ],
+  "phrase.where-is-the-station": [
+    "Wo ist der Bahnhof?",
+    "Wo finde ich den Bahnhof?",
+    "Wo geht es zum Bahnhof?"
+  ],
+  "phrase.what-time-is-it": [
+    "Wie spät ist es?",
+    "Wie viel Uhr ist es?",
+    "Wieviel Uhr ist es?"
+  ],
+  "phrase.see-you-tomorrow": [
+    "Bis morgen.",
+    "Wir sehen uns morgen.",
+    "Bis morgen dann."
+  ],
+  "phrase.have-a-nice-day": [
+    "Einen schönen Tag noch.",
+    "Schönen Tag noch.",
+    "Hab einen schönen Tag.",
+    "Haben Sie einen schönen Tag.",
+    "Einen schönen Tag.",
+    "Schönen Tag."
+  ],
+  "phrase.good-night": [
+    "Gute Nacht."
+  ],
+  "phrase.good-morning": [
+    "Guten Morgen."
+  ],
+  "phrase.happy-birthday": [
+    "Alles Gute zum Geburtstag!",
+    "Herzlichen Glückwunsch zum Geburtstag!",
+    "Alles Gute zum Geburtstag.",
+    "Herzlichen Glückwunsch!",
+    "Happy Birthday!"
+  ],
+  "phrase.congratulations": [
+    "Herzlichen Glückwunsch!",
+    "Glückwunsch!",
+    "Gratuliere!",
+    "Ich gratuliere!",
+    "Gratulation!"
+  ],
+  "phrase.good-luck": [
+    "Viel Glück!",
+    "Viel Erfolg!",
+    "Toi, toi, toi!",
+    "Viel Glück."
+  ],
+  "phrase.cheers": [
+    "Prost!",
+    "Zum Wohl!",
+    "Zum Wohle!",
+    "Prosit!"
+  ],
+  "phrase.take-care": [
+    "Pass auf dich auf.",
+    "Passen Sie auf sich auf.",
+    "Mach's gut.",
+    "Machen Sie's gut.",
+    "Passen Sie gut auf sich auf.",
+    "Pass gut auf dich auf.",
+    "Pass auf dich auf!"
+  ],
+  "phrase.im-hungry": [
+    "Ich habe Hunger.",
+    "Ich bin hungrig.",
+    "Ich habe großen Hunger."
+  ],
+  "phrase.im-tired": [
+    "Ich bin müde.",
+    "Ich bin sehr müde."
+  ],
+  "phrase.i-dont-know": [
+    "Ich weiß nicht.",
+    "Ich weiß es nicht.",
+    "Keine Ahnung.",
+    "Das weiß ich nicht."
+  ],
+  "phrase.i-agree": [
+    "Ich bin deiner Meinung.",
+    "Ich bin Ihrer Meinung.",
+    "Ich stimme zu.",
+    "Ich bin einverstanden.",
+    "Einverstanden.",
+    "Da stimme ich zu."
+  ],
+  "phrase.good-idea": [
+    "Das ist eine gute Idee.",
+    "Gute Idee.",
+    "Das ist eine tolle Idee.",
+    "Das ist ein guter Einfall."
+  ],
+  "phrase.just-a-moment": [
+    "Einen Moment, bitte.",
+    "Einen Augenblick, bitte.",
+    "Moment, bitte.",
+    "Einen Moment bitte.",
+    "Kleinen Moment, bitte.",
+    "Einen Moment noch, bitte."
+  ],
+  "phrase.wait-for-me": [
+    "Warte auf mich.",
+    "Warten Sie auf mich.",
+    "Wartet auf mich.",
+    "Warte bitte auf mich.",
+    "Warten Sie bitte auf mich.",
+    "Wartet bitte auf mich."
+  ],
+  "phrase.please-come-in": [
+    "Bitte kommen Sie herein.",
+    "Bitte komm herein.",
+    "Komm bitte herein.",
+    "Kommen Sie bitte herein.",
+    "Treten Sie bitte ein.",
+    "Komm rein.",
+    "Herein, bitte.",
+    "Kommt bitte herein.",
+    "Bitte kommt herein.",
+    "Bitte treten Sie ein."
+  ],
+  "phrase.please-sit-down": [
+    "Bitte setzen Sie sich.",
+    "Bitte setz dich.",
+    "Setz dich bitte.",
+    "Setzen Sie sich bitte.",
+    "Nimm bitte Platz.",
+    "Nehmen Sie bitte Platz.",
+    "Bitte nehmen Sie Platz.",
+    "Setzt euch bitte.",
+    "Bitte setzt euch."
+  ],
+  "phrase.pay-by-card": [
+    "Kann ich mit Karte bezahlen?",
+    "Kann ich mit der Karte bezahlen?",
+    "Kann ich mit Kreditkarte bezahlen?",
+    "Kann man mit Karte zahlen?",
+    "Kann ich per Karte bezahlen?",
+    "Kann ich per Karte zahlen?",
+    "Kann ich mit Karte zahlen?",
+    "Kann ich mit der Karte zahlen?"
+  ],
+  "phrase.table-for-two": [
+    "Haben Sie einen Tisch für zwei?",
+    "Habt ihr einen Tisch für zwei?",
+    "Haben Sie einen Tisch für zwei Personen?",
+    "Habt ihr einen Tisch für zwei Personen?",
+    "Haben Sie einen Zweiertisch?",
+    "Ein Tisch für zwei, bitte.",
+    "Haben Sie einen Tisch für zwei Personen frei?"
+  ],
+  "phrase.where-buy-ticket": [
+    "Wo kann ich eine Fahrkarte kaufen?",
+    "Wo kann ich ein Ticket kaufen?",
+    "Wo kann ich einen Fahrschein kaufen?",
+    "Wo bekomme ich eine Fahrkarte?",
+    "Wo bekomme ich ein Ticket?",
+    "Wo kann man eine Fahrkarte kaufen?",
+    "Wo kann man ein Ticket kaufen?",
+    "Wo gibt es Fahrkarten?",
+    "Wo kann ich eine Eintrittskarte kaufen?"
+  ],
+  "phrase.how-get-to-airport": [
+    "Wie komme ich zum Flughafen?",
+    "Wie kommt man zum Flughafen?",
+    "Wie gelange ich zum Flughafen?",
+    "Wie finde ich zum Flughafen?",
+    "Wie komme ich am besten zum Flughafen?"
+  ],
+  "phrase.i-have-a-reservation": [
+    "Ich habe eine Reservierung.",
+    "Ich habe reserviert.",
+    "Ich habe einen Tisch reserviert.",
+    "Ich habe eine Buchung.",
+    "Ich habe gebucht."
+  ],
+  "phrase.very-cold-today": [
+    "Heute ist es sehr kalt.",
+    "Es ist heute sehr kalt.",
+    "Es ist sehr kalt heute.",
+    "Heute ist es richtig kalt.",
+    "Heute ist es eiskalt."
+  ],
+  "phrase.learning-english": [
+    "Ich lerne Englisch.",
+    "Ich lerne gerade Englisch.",
+    "Ich lerne die englische Sprache."
+  ],
+  "phrase.too-expensive": [
+    "Das ist zu teuer.",
+    "Das ist mir zu teuer.",
+    "Das ist viel zu teuer."
+  ],
+  "phrase.try-it-on": [
+    "Kann ich es anprobieren?",
+    "Darf ich es anprobieren?",
+    "Kann ich das anprobieren?",
+    "Darf ich das anprobieren?",
+    "Kann ich es mal anprobieren?",
+    "Kann ich das mal anprobieren?"
+  ],
+  "phrase.just-looking": [
+    "Ich schaue nur, danke.",
+    "Ich schau nur mal, danke.",
+    "Ich schaue mich nur um, danke.",
+    "Ich sehe mich nur um, danke.",
+    "Ich gucke nur, danke."
+  ],
+  "phrase.keep-the-change": [
+    "Stimmt so.",
+    "Der Rest ist für Sie.",
+    "Behalten Sie das Wechselgeld.",
+    "Behalte das Wechselgeld.",
+    "Das Wechselgeld können Sie behalten.",
+    "Der Rest ist für dich.",
+    "Behalten Sie den Rest.",
+    "Behalte den Rest.",
+    "Passt so.",
+    "Stimmt so, danke."
+  ],
+  "phrase.pharmacy-near-here": [
+    "Gibt es hier in der Nähe eine Apotheke?",
+    "Gibt es in der Nähe eine Apotheke?",
+    "Ist hier in der Nähe eine Apotheke?",
+    "Ist hier eine Apotheke in der Nähe?",
+    "Gibt es eine Apotheke in der Nähe?",
+    "Gibt es hier eine Apotheke?",
+    "Ist in der Nähe eine Apotheke?"
+  ],
+  "phrase.i-need-a-doctor": [
+    "Ich brauche einen Arzt.",
+    "Ich brauche dringend einen Arzt.",
+    "Ich brauche eine Ärztin.",
+    "Ich brauche einen Doktor.",
+    "Ich benötige einen Arzt."
+  ],
+  "phrase.call-the-police": [
+    "Rufen Sie die Polizei!",
+    "Ruf die Polizei!",
+    "Ruft die Polizei!",
+    "Holen Sie die Polizei!",
+    "Hol die Polizei!",
+    "Rufen Sie die Polizei.",
+    "Ruf die Polizei.",
+    "Ruft die Polizei.",
+    "Holt die Polizei!"
+  ],
+  "phrase.watch-out": [
+    "Vorsicht!",
+    "Pass auf!",
+    "Passen Sie auf!",
+    "Achtung!",
+    "Aufgepasst!",
+    "Passt auf!",
+    "Vorsicht.",
+    "Pass auf.",
+    "Passen Sie auf."
+  ],
+  "phrase.lets-go": [
+    "Los geht's.",
+    "Lass uns gehen.",
+    "Gehen wir.",
+    "Lasst uns gehen.",
+    "Auf geht's.",
+    "Komm, wir gehen.",
+    "Lass uns losgehen.",
+    "Gehen wir los.",
+    "Auf geht's!"
+  ],
+  "phrase.no-problem": [
+    "Kein Problem.",
+    "Es ist kein Problem.",
+    "Das ist kein Problem.",
+    "Gar kein Problem."
+  ],
+  "phrase.never-mind": [
+    "Schon gut.",
+    "Macht nichts.",
+    "Vergiss es.",
+    "Egal.",
+    "Vergessen Sie es.",
+    "Nicht so wichtig.",
+    "Ist nicht so wichtig.",
+    "Ist schon gut.",
+    "Das macht nichts.",
+    "Es ist nicht wichtig."
+  ]
+}
