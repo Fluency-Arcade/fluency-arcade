@@ -15,7 +15,7 @@ import { LEVEL_CHECK_COOKIE } from "../src/features/level-check/levelCheckCookie
 import { chip, chipName, howToChip } from "./fixtures/chips";
 import { fastForwardTo, openGameFromHub } from "./fixtures/duel";
 import { expectHydrated } from "./fixtures/hydration";
-import { test } from "./fixtures/signedIn";
+import { accountChip, test } from "./fixtures/signedIn";
 import { t } from "./fixtures/text";
 import { groupRows, openWordbook, wordRow } from "./fixtures/wordbook";
 
@@ -398,7 +398,8 @@ test("A Typing race all right after the check asks TOO EASY?, and MOVE UP sets t
   await brandNew(page);
   await expect(hubLink(page)).toBeVisible();
   await keepCookie(context, baseURL);
-
+  // The loaded hub, not its loading state: a card tapped as one replaces the other is lost (#1272).
+  await expect(accountChip(page)).toBeVisible();
   await openGameFromHub(page, en.modes["typing-race"]);
   await page.getByRole("button", { name: en.start }).click();
   // Korean has a keyboard of its own: its one-time tip comes first, and
