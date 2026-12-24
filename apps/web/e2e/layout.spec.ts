@@ -1141,7 +1141,8 @@ const readyOptions = (page: Page) =>
 /**
  * Writes each row of options into the buttons, has the game size them as it
  * does when the window resizes, and returns the options with a word broken
- * over two lines and the text step their row was at.
+ * over two lines, whether the break is inside a run of letters, and the text
+ * step their row was at.
  */
 const brokenOptions = (
   options: Locator,
@@ -1171,8 +1172,10 @@ const brokenOptions = (
       throw new Error("The options aren't on screen to be measured");
     }
 
-    const breaks = (text: Text) =>
-      [...text.data.matchAll(/\S+/g)].some((word) => {
+    // Whether one of `words` (whole words, or runs of letters between
+    // hyphens and CJK characters) spans two lines.
+    const breaks = (text: Text, words = /\S+/g) =>
+      [...text.data.matchAll(words)].some((word) => {
         const range = document.createRange();
 
         range.setStart(text, word.index);
@@ -1190,13 +1193,19 @@ const brokenOptions = (
 
       window.dispatchEvent(new Event("resize"));
 
-      return texts.filter(breaks).map((text) => ({
-        option: text.data,
-        // The row's shared text step, on the words' box or their button.
-        fit: getComputedStyle(text.parentElement ?? document.body)
-          .getPropertyValue("--fit")
-          .trim(),
-      }));
+      return texts
+        .filter((text) => breaks(text))
+        .map((text) => ({
+          option: text.data,
+          letters: breaks(
+            text,
+            /[^\s\-\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}\u30FC]+/gu,
+          ),
+          // The row's shared text step, on the words' box or their button.
+          fit: getComputedStyle(text.parentElement ?? document.body)
+            .getPropertyValue("--fit")
+            .trim(),
+        }));
     });
   }, rows);
 
@@ -1269,11 +1278,16 @@ for (const meta of listPacks()) {
     await page.goto("/arcade/wordbies");
     await expect(picks).toHaveCount(4);
     await expectHydrated(picks.last());
-    // A word too long even at the smallest step wraps as a last resort (#1261).
+    // At the smallest step a line may still break at a hyphen or between CJK
+    // characters ("experience (hands-on)", "パーティー (祝いの会)"), never
+    // inside a run of letters.
     const broken = await brokenOptions(picks, rows);
 
     expect(
-      broken.filter(({ fit }) => fit !== String(FIT_STEPS_CHOICE.at(-1))),
+      broken.filter(
+        ({ fit, letters }) =>
+          letters || fit !== String(FIT_STEPS_CHOICE.at(-1)),
+      ),
     ).toEqual([]);
   });
 }
