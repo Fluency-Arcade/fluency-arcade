@@ -260,7 +260,7 @@ describe("startTypedListeningDraw", () => {
   });
 });
 
-describe("startTypedListeningDraw: WORDS FROM and TOPIC (#593)", () => {
+describe("startTypedListeningDraw: the arcade's word mix (#1247)", () => {
   const ko = packs.find((p) => p.meta.id === "ko-en");
 
   assert.ok(ko);

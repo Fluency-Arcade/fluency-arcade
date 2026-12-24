@@ -4,7 +4,7 @@ import { currentUserId } from "@/server/auth";
 
 /**
  * The signed-in account's Wordbook in one pack, for the mobile app and the
- * arcade games' word mix (WORDS FROM, #771): every item grouped by
+ * arcade games' word mix (#1247): every item grouped by
  * label, with FOCUS TODAY and PROGRESS (#600). An opened row's stats come
  * from `words/[itemId]/stats`, the web's own route.
  */
