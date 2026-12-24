@@ -16,6 +16,7 @@ import {
   wordbiesReducer,
   type WordbiesState,
 } from "./wordbies.ts";
+import { wordbiesMode } from "./wordbiesMode.ts";
 import { waveOf } from "./wordbiesWaves.ts";
 
 const round = (id: string): Round => ({
@@ -35,8 +36,7 @@ const play = (...actions: WordbiesAction[]): WordbiesState =>
     // In the countdown, where GO can start the run.
     wordbiesReducer(initialWordbies(), {
       type: "countdown",
-      difficulty: "normal",
-      answerBy: "type",
+      mode: wordbiesMode("normal"),
     }),
   );
 
@@ -94,7 +94,7 @@ describe("the scene's room", () => {
   it("keeps the room for the next run", () => {
     const again = play(
       narrow,
-      { type: "countdown", difficulty: "normal", answerBy: "type" },
+      { type: "countdown", mode: wordbiesMode("normal") },
       { type: "start", at: 0 },
       spawn("night", 0),
     );

@@ -5,14 +5,9 @@
  * `node --test`.
  */
 import { RULES, WORDBIES, WORDBIES_ID } from "../../config/game.ts";
-import type {
-  AnswerBy,
-  Difficulty,
-  PlayedRound,
-  ReadyAction,
-  Round,
-} from "../../game/types.ts";
+import type { PlayedRound, ReadyAction, Round } from "../../game/types.ts";
 import { answered } from "./wordbiesAnswer.ts";
+import { type WordbiesMode, wordbiesMode } from "./wordbiesMode.ts";
 import { resumed } from "./wordbiesPause.ts";
 import { noRoom, type Room, roomFor, walkedClear } from "./wordbiesRoom.ts";
 import { tagLevelAt } from "./wordbiesTags.ts";
@@ -28,11 +23,12 @@ export interface Wordbie {
   /** How many tag heights its word tag sits above the lowest, so it doesn't cover a close neighbour's (`tagLevelAt`). */
   tagLevel: number;
   /**
-   * Whether its tag shows its answer: the letters as it nears Stik
-   * (`hintLetters`), and the answer once knocked out or at Stik. Not with
+   * Whether its tag shows its answer once knocked out or at Stik. Not with
    * PICK, which tests the player instead (#977).
    */
   showsAnswer: boolean;
+  /** Whether its tag fills in the answer's letters as it nears Stik (`hintLetters`): typed on NORMAL only (#1252). */
+  fillsIn: boolean;
 }
 
 /** An account's Wordbies best in a pack, from its best scores there; 0 before its first run. */
@@ -70,9 +66,8 @@ export type WordbiesPhase = "idle" | "countdown" | "playing" | "gameOver";
 
 export interface WordbiesState {
   phase: WordbiesPhase;
-  /** The run's difficulty and ANSWER BY, from START: they set its waves' times (`waveOf`). */
-  difficulty: Difficulty;
-  answerBy: AnswerBy;
+  /** How the run is played, from START's difficulty (#1252): its waves' times (`waveOf`), PICK or TYPE, and its tags' letters. */
+  mode: WordbiesMode;
   /** The countdown's number; 0 is GO. */
   count: number;
   hearts: number;
@@ -122,8 +117,8 @@ export interface WordbiesState {
 }
 
 export type WordbiesAction =
-  /** START, or play again after game over, at the ready screen's difficulty and ANSWER BY. */
-  | { type: "countdown"; difficulty: Difficulty; answerBy: AnswerBy }
+  /** START, or play again after game over, played as the ready screen's difficulty sets. */
+  | { type: "countdown"; mode: WordbiesMode }
   | { type: "tick" }
   /** GO: the first moment the player can type. */
   | { type: "start"; at: number }
@@ -158,8 +153,7 @@ const live = (state: WordbiesState) =>
 export function initialWordbies(best: number | null = null): WordbiesState {
   return {
     phase: "idle",
-    difficulty: "normal",
-    answerBy: "type",
+    mode: wordbiesMode("normal"),
     count: RULES.countdownFrom,
     hearts: WORDBIES.hearts,
     wave: 1,
@@ -314,8 +308,7 @@ export function wordbiesReducer(
       return {
         ...initialWordbies(state.best),
         room: state.room,
-        difficulty: action.difficulty,
-        answerBy: action.answerBy,
+        mode: action.mode,
         phase: "countdown",
       };
     case "ready":
@@ -324,8 +317,7 @@ export function wordbiesReducer(
         : {
             ...initialWordbies(state.best),
             room: state.room,
-            difficulty: state.difficulty,
-            answerBy: state.answerBy,
+            mode: state.mode,
           };
     // A beat or GO that lands after BACK left the countdown does nothing.
     case "tick":
@@ -346,8 +338,8 @@ export function wordbiesReducer(
 
       const { walkMs, spawnGapMs } = waveOf(
         state.wave,
-        state.difficulty,
-        state.answerBy,
+        state.mode.pace,
+        state.mode.answerBy,
       );
 
       return {
@@ -368,7 +360,8 @@ export function wordbiesReducer(
               walkMs,
               state.room.tagShare,
             ),
-            showsAnswer: state.answerBy === "type",
+            showsAnswer: state.mode.answerBy === "type",
+            fillsIn: state.mode.letters,
           },
         ],
       };
@@ -383,7 +376,7 @@ export function wordbiesReducer(
       }
 
       const picked =
-        state.answerBy === "pick" ? pickedWordbie(state.walking) : null;
+        state.mode.answerBy === "pick" ? pickedWordbie(state.walking) : null;
 
       return waveCleared(ended(answered(state, action, picked)), action.at);
     }

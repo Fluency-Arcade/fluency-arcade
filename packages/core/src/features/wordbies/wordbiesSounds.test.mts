@@ -16,6 +16,7 @@ import {
   wordbiesReducer,
   type WordbiesState,
 } from "./wordbies.ts";
+import { wordbiesMode } from "./wordbiesMode.ts";
 import { wordbiesSounds } from "./wordbiesSounds.ts";
 
 const round = (id: string): Round => ({
@@ -35,8 +36,7 @@ const play = (...actions: WordbiesAction[]): WordbiesState =>
     // In the countdown, where GO can start the run.
     wordbiesReducer(initialWordbies(), {
       type: "countdown",
-      difficulty: "normal",
-      answerBy: "type",
+      mode: wordbiesMode("normal"),
     }),
   );
 
@@ -72,8 +72,7 @@ describe("wordbiesSounds", () => {
   it("counts down 3, 2, 1, then GO", () => {
     const counting = wordbiesReducer(initialWordbies(), {
       type: "countdown",
-      difficulty: "normal",
-      answerBy: "type",
+      mode: wordbiesMode("normal"),
     });
 
     assert.deepEqual(wordbiesSounds(initialWordbies(), counting), ["count"]);
@@ -96,6 +95,7 @@ describe("wordbiesSounds", () => {
           walkMs: 14_000,
           tagLevel: 0,
           showsAnswer: true,
+          fillsIn: true,
         },
         at: walked,
         wrong: false,
@@ -142,8 +142,7 @@ describe("wordbiesSounds", () => {
       wordbiesReducer(
         wordbiesReducer(initialWordbies(), {
           type: "countdown",
-          difficulty: "normal",
-          answerBy: "pick",
+          mode: { pace: "normal", answerBy: "pick", letters: false },
         }),
         { type: "start", at: 0 },
       ),
@@ -201,6 +200,7 @@ describe("wordbiesSounds", () => {
       walkMs: 14_000,
       tagLevel: 0,
       showsAnswer: true,
+      fillsIn: true,
     });
     const two = { ...playing, walking: [walker(1, 0), walker(2, 10)] };
 
@@ -256,8 +256,7 @@ describe("wordbiesSounds", () => {
     };
     const again = wordbiesReducer(over, {
       type: "countdown",
-      difficulty: "normal",
-      answerBy: "type",
+      mode: wordbiesMode("normal"),
     });
 
     assert.equal(again.count, RULES.countdownFrom);

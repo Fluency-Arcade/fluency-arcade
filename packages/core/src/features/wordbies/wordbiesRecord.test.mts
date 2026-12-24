@@ -14,6 +14,7 @@ import {
   wordbiesReducer,
   type WordbiesState,
 } from "./wordbies.ts";
+import { wordbiesMode } from "./wordbiesMode.ts";
 import {
   gotThrough,
   knockedOut,
@@ -38,8 +39,7 @@ const play = (...actions: WordbiesAction[]): WordbiesState =>
     // In the countdown, where GO can start the run.
     wordbiesReducer(initialWordbies(), {
       type: "countdown",
-      difficulty: "normal",
-      answerBy: "type",
+      mode: wordbiesMode("normal"),
     }),
   );
 
@@ -72,7 +72,10 @@ describe("wordbiesRecord", () => {
         "id-2",
         "ko-en",
         "toBase",
-        { ...picked, answerBy: "pick" },
+        {
+          ...picked,
+          mode: { pace: "normal", answerBy: "pick", letters: false },
+        },
         2_000,
       ).answerBy,
       "pick",
@@ -109,7 +112,10 @@ describe("gotThrough", () => {
 describe("gotThrough with PICK", () => {
   it("lists a wrongly picked word too, where it cost the heart (#977)", () => {
     const picked = play(
-      { type: "countdown", difficulty: "normal", answerBy: "pick" },
+      {
+        type: "countdown",
+        mode: { pace: "normal", answerBy: "pick", letters: false },
+      },
       { type: "start", at: 1_000 },
       { type: "spawn", round: round("night"), at: 1_000 },
       { type: "answer", hit: null, given: "moon!", at: 2_000 },

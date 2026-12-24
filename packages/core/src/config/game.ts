@@ -17,8 +17,6 @@ export const SETTING_KEYS = {
   direction: "word-duel:direction",
   /** Sound effects on or off (ADR 0016). */
   sound: "word-duel:sound",
-  /** Each arcade game's ANSWER BY (#839), under `gameSettingKey`. */
-  answerBy: "word-duel:answer-by",
   /** Study mode's direction switch (#764), apart from the minigames' direction. */
   studyDirection: "word-duel:study-direction",
   /** The study screen's TYPE (#1090), one for every deck. */

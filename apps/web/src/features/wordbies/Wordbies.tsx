@@ -1,7 +1,10 @@
 "use client";
 
 import {
-  type AnswerBy,
+  type WordbiesMode,
+  wordbiesMode,
+} from "@fluency-arcade/core/features/wordbies/wordbiesMode";
+import {
   answerLang,
   type ArcadeBook,
   type Difficulty,
@@ -32,8 +35,7 @@ import w from "./wordbies.module.css";
 const TIP_BY = {
   type: { typesAnswers: true },
   pick: {},
-  build: {},
-} as const satisfies Record<AnswerBy, { typesAnswers?: true }>;
+} as const satisfies Record<WordbiesMode["answerBy"], { typesAnswers?: true }>;
 
 /**
  * A Wordbies run in the duel frame (round 53, option A): BACK and sound in
@@ -48,7 +50,6 @@ export function Wordbies({
   direction,
   arcade,
   best,
-  answerBy,
   onMenu,
   settings,
 }: {
@@ -59,8 +60,6 @@ export function Wordbies({
   arcade: ArcadeBook;
   /** The account's best in this pack; null for a guest. */
   best: number | null;
-  /** TYPE, or PICK from four (#839). */
-  answerBy: AnswerBy;
   onMenu: () => void;
   /** Its settings under START on the ready screen (`WordbiesChips`). */
   settings: ReactNode;
@@ -73,8 +72,8 @@ export function Wordbies({
     direction,
     arcade,
     best,
-    answerBy,
   );
+  const { answerBy } = wordbiesMode(difficulty);
   const lang = answerLang(
     direction === "toTarget" ? pack.meta.target : pack.meta.base,
   );

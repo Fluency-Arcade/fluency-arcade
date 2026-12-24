@@ -10,10 +10,8 @@ import { test } from "./fixtures/guest";
 import { lastRate, lastSaid, numberDigits } from "./fixtures/heard";
 
 /**
- * More ways to answer (#839): ANSWER BY's PICK, set with its chip on
- * Wordbies' ready screen and remembered in this browser, and the ways
- * Dance-off's and Ticket office's difficulties are answered (#1248,
- * #1250). Played as a guest in Spanish.
+ * More ways to answer (#839): the ways Wordbies', Dance-off's and Ticket
+ * office's difficulties are answered (#1252, #1250, #1248). Played as a guest in Spanish.
  */
 
 /** A phone-width page, where the answer rows have phone rules of their own (#860). */
@@ -282,11 +280,11 @@ test("Ticket office: NORMAL shows what they ask for, HARD only says it until the
   await expect(heard).toBeVisible();
 });
 
-test("Wordbies: PICK shows no letters, and a wrong pick costs a heart and moves to the next Wordbie", async ({
+test("Wordbies on EASY: PICK shows no letters, and a wrong pick costs a heart and moves to the next Wordbie", async ({
   page,
 }) => {
   await page.goto("/arcade/wordbies");
-  await setChip(page, en.readyChips.answerByLabel, en.readyChips.answerBy.pick);
+  await setChip(page, en.difficulty.label, en.difficulty.names.easy);
   await page.getByRole("button", { name: en.start }).click();
 
   const scene = page.getByRole("list", { name: en.wordbies.sceneAria });
@@ -300,8 +298,8 @@ test("Wordbies: PICK shows no letters, and a wrong pick costs a heart and moves 
     (await walker.innerText()).split("\n")[0] ?? "";
   const prompt = await promptOf(first);
 
-  // Past half its 10.5 s walk, where a typed run's tag fills in letters, it still shows only its word (#977).
-  await page.clock.fastForward(6000);
+  // Past half its 14.2 s walk (EASY's pace for PICK), where a typed run's tag fills in letters, it still shows only its word (#977).
+  await page.clock.fastForward(8000);
   await expect(scene.getByText(/_/)).toHaveCount(0);
 
   // A wrong pick breaks a heart and clears that Wordbie, its pick struck while the row locks.

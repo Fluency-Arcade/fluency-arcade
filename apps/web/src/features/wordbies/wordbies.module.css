@@ -356,10 +356,36 @@
   color: var(--ink);
 }
 
+/* HOW TO PLAY's EASY step: the right pick on its marked tile, room either side of its word. */
+.stepPick {
+  padding-inline: calc(5px * var(--s));
+}
+
 /* ---------- The answer input ---------- */
 
 .strip {
   flex: none;
+}
+
+/*
+ * The typed row over EASY's four, unseen (`TypedStrip`, #1252): the strip
+ * keeps the pick grid's height at every difficulty, the typed row centred
+ * in it.
+ */
+.answerCell {
+  display: grid;
+}
+
+.answerCell > * {
+  grid-area: 1 / 1;
+}
+
+.answerCell > .typeRow {
+  align-self: center;
+}
+
+.room {
+  visibility: hidden;
 }
 
 .typeRow {
@@ -645,6 +671,11 @@
 
   .picks button {
     min-height: 52px;
+  }
+
+  /* A typed run gives the four's extra room back to the graveyard, where the open keyboard leaves least. */
+  .running .room {
+    display: none;
   }
 }
 
