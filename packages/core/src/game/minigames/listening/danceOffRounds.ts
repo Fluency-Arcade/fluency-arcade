@@ -1,14 +1,14 @@
 /**
- * Dance-off's rounds on the web (#1250): the difficulty sets how it is
+ * Dance-off's rounds (#1250, the phone app's #1251): the difficulty sets how it is
  * played. EASY says a word and its meaning is picked from four; NORMAL
  * says a sentence and it is built from its tiles; HARD builds one said
- * only once. Plain
- * functions with no React, so they can be tested with `node --test`.
+ * only once. Plain functions with no React, so they can be tested with `node --test`.
  * Relative imports keep it loadable there.
  */
 import type { DanceFuse } from "../../../config/game.ts";
 import { drawWords } from "../../../features/arcade/arcadeWords.ts";
 import { seededRandom } from "../../../lib/random.ts";
+import { itemTier } from "../../../packs/index.ts";
 import type {
   GapPrompt,
   LanguagePack,
@@ -32,18 +32,16 @@ import {
 } from "../multiple-choice/multipleChoiceRounds.ts";
 import {
   buildSentenceRound,
+  fullSentence,
   isBuildable,
 } from "../sentence-building/sentenceBuildingRounds.ts";
 import { sentencePool } from "../shared/grammarGaps.ts";
 import {
   hasListeningSentences,
   heardBases,
+  sampleWord,
   withFuse,
 } from "./listeningRounds.ts";
-import {
-  buildTypedListeningSentenceRound,
-  sampleWord,
-} from "./typedListeningRounds.ts";
 
 /**
  * How each difficulty plays (Matt, #1250): what is said, whether only once,
@@ -62,8 +60,7 @@ const DEALS = {
 /**
  * A word as Dance-off's EASY asks it: the target word spoken, answered with
  * its meaning, any meaning of a word said the same. It counts under the same
- * prompt kind as a word typed back, so word history keeps one record
- * whichever way it is answered.
+ * prompt kind as a word typed back did, so word history keeps one record.
  */
 function meaningRound(pack: LanguagePack, word: WordItem): Round {
   const { target, base } = pack.meta;
@@ -85,13 +82,16 @@ function meaningRound(pack: LanguagePack, word: WordItem): Round {
 /**
  * A sentence as Dance-off's NORMAL and HARD ask it: spoken, then built from
  * its shuffled tiles as Sentence building's are, any of its listed word
- * orders right.
+ * orders right. It counts under the gap prompt kind of the item it tests, as
+ * Sentence building's rounds do.
  */
 function tilesRound(
   pack: LanguagePack,
   gap: GapPrompt,
   random: boolean,
 ): Round {
+  const { target, base } = pack.meta;
+  const said = langText(target, fullSentence(gap));
   const { options, edges, joined, accepted } = buildSentenceRound(
     pack,
     gap,
@@ -99,8 +99,17 @@ function tilesRound(
   );
 
   return {
-    ...buildTypedListeningSentenceRound(pack, gap),
+    itemId: gap.tests,
+    promptId: gap.id,
+    promptKind: "gap",
+    tier: itemTier(pack, gap.tests),
+    prompt: said,
+    translation: langText(base, gap.translation),
     accepted,
+    reveal: said,
+    answerLang: answerLang(target),
+    spoken: true,
+    ignores: "unheard",
     options,
     edges,
     ...(joined && { joined }),
@@ -155,7 +164,7 @@ function startDanceOffDraw(
 }
 
 /**
- * Dance-off's rules on the web. The ready screen's round is played as the
+ * Dance-off's rules, in both apps. The ready screen's round is played as the
  * first round will be, the same every call (its first sentence in order, or
  * the sample word with its four drawn the same way), so the answer row and
  * the beat it shows match the difficulty as it is stepped.

@@ -8,7 +8,7 @@ import {
   beatsPerMinute,
   bestCombo,
 } from "@fluency-arcade/core/game/minigames/listening/danceOff";
-import { hasListeningSentences } from "@fluency-arcade/core/game/minigames/listening/listeningRounds";
+import { danceAnswerBy } from "@fluency-arcade/core/game/minigames/listening/danceOffRounds";
 import {
   duelDirection,
   promptKindsOf,
@@ -17,6 +17,7 @@ import type {
   ArcadeBook,
   Difficulty,
   Direction,
+  MinigameOptions,
 } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useQuery } from "@tanstack/react-query";
@@ -25,7 +26,6 @@ import { useTranslations } from "use-intl";
 import { Screen } from "@/components/Screen";
 import { ListeningChips } from "@/features/arcade/GameChips";
 import { LevelNudge } from "@/features/level-check/LevelNudge";
-import { useSettings } from "@/features/settings/SettingsProvider";
 import { DanceScene } from "@/game/minigames/listening/DanceScene";
 import {
   MINIGAME_RULES,
@@ -72,31 +72,34 @@ export function Duel({
   practice?: readonly string[] | null;
 }) {
   const packId = pack.meta.id;
-  // A practice duel has no best, and deals only its items, already counted as missed.
-  const enabled = !practice;
-  const { data: best = null } = useQuery({
-    ...bestQuery(packId, minigameId),
-    enabled,
-  });
-  const { text, arcade } = useListeningPlay(minigameId, pack, practice);
   const dance = minigameId === "listening";
-  const kinds = promptKindsOf(minigameId, direction, text);
-  const { data: due } = useQuery({ ...dueQuery(packId, kinds), enabled });
-  const { data: missed } = useQuery({ ...missedQuery(packId, kinds), enabled });
+  // Dance-off as an arcade game has its chips on the ready screen; a practice duel has none.
+  const arcade = dance && practice == null;
+  const opts: MinigameOptions = { direction, difficulty, arcade: book };
+  // How Dance-off's difficulty has it answered, kept with its saved game (#1210).
+  const answerBy = dance ? danceAnswerBy(pack, opts) : undefined;
+  const kinds = promptKindsOf(minigameId, direction, answerBy);
+  // A practice duel has no best, and deals only its items, already counted as missed.
+  const { best, ...account } = useReads(packId, minigameId, kinds, !practice);
   const { state, fuseLit, start, ready, submit, spoken } = useSoloDuel(
     pack,
     MINIGAME_RULES[minigameId],
-    { direction, difficulty, text, arcade: book },
+    opts,
     best,
     {
       practice,
-      account: { due, missed },
+      account,
       sounds: dance ? danceOffSounds : undefined,
     },
   );
 
   const { leave } = useSaveDuel(
-    { packId, minigameId, direction: duelDirection(minigameId, direction) },
+    {
+      packId,
+      minigameId,
+      direction: duelDirection(minigameId, direction),
+      answerBy,
+    },
     state,
   );
   // Dance-off on the ARCADE list steps back to its settings; a practice duel has none.
@@ -127,13 +130,30 @@ export function Duel({
             onStart={start}
             onSubmit={submit}
             onSpoken={spoken}
-            ready={arcade && <ListeningChips pack={pack} />}
+            ready={arcade && <ListeningChips pack={pack} opts={opts} />}
           />
         )}
       </DuelFrame>
       {state.hurtKey > 0 && <HurtFlash key={state.hurtKey} />}
     </Screen>
   );
+}
+
+/** What the account has for a duel: its best score, and the due and last missed items of the prompt `kinds` it asks. */
+function useReads(
+  packId: string,
+  minigameId: MobileRoundMinigameId,
+  kinds: ReturnType<typeof promptKindsOf>,
+  enabled: boolean,
+) {
+  const { data: best = null } = useQuery({
+    ...bestQuery(packId, minigameId),
+    enabled,
+  });
+  const { data: due } = useQuery({ ...dueQuery(packId, kinds), enabled });
+  const { data: missed } = useQuery({ ...missedQuery(packId, kinds), enabled });
+
+  return { best, due, missed };
 }
 
 /**
@@ -191,22 +211,4 @@ function DuelOver({
       />
     </>
   );
-}
-
-/**
- * What a duel plays: Listening its chosen text where the pack has sentences
- * for it, otherwise words. Listening as an arcade game, not a practice duel
- * (`arcade`), has its chips on the ready screen.
- */
-function useListeningPlay(
-  minigameId: MobileRoundMinigameId,
-  pack: LanguagePack,
-  practice: readonly string[] | null,
-) {
-  const { listeningText } = useSettings();
-  const offered = minigameId === "listening" && hasListeningSentences(pack);
-  const text = offered ? listeningText : "words";
-  const arcade = minigameId === "listening" && practice == null;
-
-  return { text, arcade };
 }

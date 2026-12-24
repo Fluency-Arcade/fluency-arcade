@@ -4,7 +4,6 @@ import {
   DIFFICULTIES,
   DIRECTIONS,
   LEVEL_CHECK,
-  RACE_TEXTS,
   STORY_DIFFICULTIES,
   WORD_LEVELS,
 } from "@fluency-arcade/core/config/game";
@@ -13,7 +12,6 @@ import {
   STUDY_EXERCISES,
   type StudyExercise,
 } from "@fluency-arcade/core/features/study/studyExercises";
-import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
 import type {
   Difficulty,
   Direction,
@@ -36,8 +34,6 @@ export interface StoredSettings {
   direction: Direction;
   /** Study mode's direction, apart from the games' (#780). */
   studyDirection: Direction;
-  /** Listening's text: WORDS or SENTENCES. */
-  listeningText: RaceText;
   /** The sound button: whether sound effects and UI sounds play (ADR 0016). */
   sound: "on" | "off";
   /** Story mode's difficulty, the one last picked on a scene page. */
@@ -88,7 +84,7 @@ const NUDGE_COUNTS = Array.from(
  * The settings as stored, each value checked: a pack that is unknown asks
  * for the language again, and any other unknown
  * value is a first launch's (Normal, base → target, study mode's target →
- * base, WORDS, sound on, Easy,
+ * base, sound on, Easy,
  * no level check had and no nudges left, word level 1, ALL, Flashcards on
  * one direction, no daily reminder).
  * `null` is a value never stored.
@@ -122,8 +118,6 @@ export function parseSettings(stored: StoredStrings): StoredSettings {
     // The web's first visit: target → base, the target word on the front.
     studyDirection:
       DIRECTIONS.find((d) => d === stored.studyDirection) ?? "toBase",
-    listeningText:
-      RACE_TEXTS.find((text) => text === stored.listeningText) ?? "words",
     // On unless the player turned it off.
     sound: stored.sound === "off" ? "off" : "on",
     storyDifficulty:

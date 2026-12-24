@@ -18,7 +18,7 @@ export const HAS_CONTENT = {
   // Only gap sentences of 3 to 8 words are used.
   "sentence-building": (pack) => buildableGaps(pack).length > 0,
   "matching-pairs": (pack) => askableWords(pack).length >= MATCH.pairsPerBoard,
-  // WORDS is the default text; SENTENCES falls back to words without gap sentences.
+  // Its sentences fall back to words in a pack without gap sentences.
   "typing-race": (pack) => askableWords(pack).length > 0,
   // Multiple choice's options; whether a voice speaks the language is known only in the browser.
   listening: (pack) => askableWords(pack).length >= RULES.choiceOptions,

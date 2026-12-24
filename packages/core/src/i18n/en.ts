@@ -250,14 +250,12 @@ export const en = {
   hintTypeIn: "Type it in {language}",
   /** Word Strike's how-to card: the key that sends the answer, beside it. */
   enterKey: "ENTER",
-  /** Listening's duel: the word or sentence is spoken, never written, until the round is over, and typed back. */
+  /** Listening's duel: the word or sentence is spoken, never written, until the round is over. */
   listening: {
     replay: "REPLAY",
     replayAria: "Hear it again",
     slower: "SLOWER",
     slowerAria: "Hear it again, slower",
-    textLabel: "Text to hear",
-    answerLabel: "Type what you hear",
     /** EASY's four meanings to pick from (#1250), and HOW TO PLAY's step for them. */
     meaningPicksLabel: "Pick what it means",
     /** BUILD (#839): the sentence as built so far, and the tile that takes the last word back. */
@@ -283,10 +281,10 @@ export const en = {
     point: "POINT!",
     miss: "MISS",
     late: "LATE",
-    /** Under the answer box after a right answer: its points, times the combo once there is one. */
+    /** Under the answer after a right answer: its points, times the combo once there is one. */
     right: "RIGHT",
     points: "{combo, plural, =1 {+{base}} other {+{base} × {combo}}}",
-    /** Under the answer box after a miss, before what was said: "MISS · it was bailar". */
+    /** Under the answer after a miss, before what was said: "MISS · it was bailar". */
     itWas: "it was",
     /** The STAGE band's second line: the beat before and after. */
     fasterBeat: "FASTER BEAT · {from} → {to} BPM",
@@ -295,10 +293,9 @@ export const en = {
     /** Game over's result, in place of the score. */
     result: "SCORE {score} · STAGE {stage}",
     resultBeat: "BEST COMBO ×{combo} · {bpm} BPM",
-    /** The phone app's HOW TO PLAY, where answers are only typed (no ANSWER BY yet, #1038): its second step, in place of `minigameInfo.listening.steps.1`, and its rule, with no keys. */
-    appTypeStep: "Type what you hear",
+    /** The phone app's HOW TO PLAY rule, in place of `minigameInfo.listening.rule`: the same, with no keys. */
     appRule:
-      "Press REPLAY to hear it again and SLOWER to hear it slower. Spaces and punctuation don't count. The note sets off once it has been said and reaches Stik in 16 beats; each stage the beat gets faster.",
+      "Press REPLAY to hear it again and SLOWER to hear it slower. At HARD it is said only once. The note sets off once it has been said and reaches Stik in 16 beats; each stage the beat gets faster.",
   },
   /** Numbers: a time, a date, a sum, a price or a count heard and typed in digits. */
   numbers: {
@@ -367,7 +364,6 @@ export const en = {
   },
   /** Typing race, played as Avalanche run: the text typed until the snow catches Stik, and its run's result. */
   race: {
-    texts: { words: "WORDS", sentences: "SENTENCES" },
     textLabel: "Text to type",
     inputLabel: "Type the text",
     /** Avalanche run's HUD clock, counting up from GO (#923). */

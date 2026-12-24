@@ -11,7 +11,6 @@ import type {
   LanguagePack,
   WordItem,
 } from "../../../packs/types.ts";
-import type { RaceText } from "../typing-race/raceText.ts";
 
 /** The pack's askable words tagged with the topic. */
 export const topicWords = (pack: LanguagePack, topic: Topic): WordItem[] =>
@@ -37,7 +36,10 @@ export const topicGaps = (pack: LanguagePack, topic: Topic): GapPrompt[] =>
  * those with at least `TOPIC_MIN_WORDS` askable words, or with SENTENCES
  * gap sentences; none in a pack with no tags for it.
  */
-export const offeredTopics = (pack: LanguagePack, text: RaceText): Topic[] =>
+export const offeredTopics = (
+  pack: LanguagePack,
+  text: "words" | "sentences",
+): Topic[] =>
   TOPICS.filter(
     (topic) =>
       (text === "words" ? topicWords : topicGaps)(pack, topic).length >=

@@ -1,3 +1,4 @@
+import { reviewAsked } from "@fluency-arcade/core/game/duel";
 import type { Miss, Round } from "@fluency-arcade/core/game/types";
 import { useTranslations } from "next-intl";
 
@@ -35,9 +36,7 @@ export function ReviewList({ misses }: { misses: Miss[] }) {
 
 function MissRow({ miss }: { miss: Miss }) {
   const { round } = miss;
-  // A gap round's own prompt is the answer's sentence, and a spoken round's
-  // is what was typed back, so their translation stands for what was asked.
-  const asked = round.gap || round.spoken ? round.translation : round.prompt;
+  const asked = reviewAsked(round);
 
   return (
     <li className={styles.row}>

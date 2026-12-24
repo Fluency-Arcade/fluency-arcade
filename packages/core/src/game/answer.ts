@@ -14,7 +14,7 @@ import type { Round, RoundRules } from "./types.ts";
  * matching forgives typing, and Gap Guard's options often differ only by an
  * accent. Anything typed or built is matched by the pack's settings; a
  * story line typed at Hard leaves out its spaces and full stops first, and a
- * Listening answer the punctuation you can't hear as well.
+ * sentence built in Dance-off the punctuation you can't hear as well.
  */
 export function isRightAnswer(
   pack: LanguagePack,
