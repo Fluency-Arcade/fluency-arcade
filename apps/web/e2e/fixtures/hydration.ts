@@ -2,17 +2,13 @@ import { expect, type Locator } from "@playwright/test";
 
 /**
  * Waits until React has committed `locator`'s element, so a tap or key on
- * it is handled: a static page shows its controls before they work. React
- * puts its fiber on an element while it renders the hydration, which is
- * time-sliced and can take tens of milliseconds to commit on CI; an input in
- * between is lost (a slider's step put back, a link's click dropped). So
- * this asks what React's own event dispatch asks: the element counts once no
- * uncommitted fiber above it is still being placed or hydrated (the
- * Placement and Hydrating flags, which the commit clears), and its tree ends
- * at a root. The fiber's key and flags are React's own, not public (checked
- * on React 19.3): if an upgrade changes them, every test that waits here
- * times out at this line. A test racing a timer that starts at hydration
- * polls at its own `intervals`.
+ * it is handled. React puts its fiber on an element while it renders the
+ * hydration, before the commit, and an input in between is lost. The check
+ * is a copy of react-dom's `getNearestMountedFiber` (in Next's vendored
+ * `next/dist/compiled/react-dom`, React 19.3), which event dispatch uses:
+ * if an upgrade changes it, every test that waits here times out at this
+ * line. A test racing a timer that starts at hydration polls at its own
+ * `intervals`.
  */
 export async function expectHydrated(locator: Locator, intervals?: number[]) {
   await expect
