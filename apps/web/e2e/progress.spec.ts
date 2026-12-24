@@ -7,6 +7,7 @@ import { expect } from "@playwright/test";
 
 import { meaningsOf } from "./fixtures/answers";
 import { hearts, playToGameOver, startDuel } from "./fixtures/duel";
+import { lastSaid } from "./fixtures/heard";
 import { seedHistory, WORDS, wrong } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
 import { test } from "./fixtures/signedIn";
@@ -23,12 +24,13 @@ test("a game's misses go into the Wordbook", async ({ page, isMobile }) => {
   await startDuel(page, en.modes.listening);
   await expect(box).toBeEditable();
 
-  // The word the fake voice said, typed wrong.
-  const word = await page.evaluate(() =>
-    "e2eSpoken" in window && Array.isArray(window.e2eSpoken)
-      ? String(window.e2eSpoken.at(-1))
-      : "",
-  );
+  // The word the fake voice said, typed wrong. The round says it from a
+  // timer, after the box opens; until then the last thing said can be the
+  // silent speech unlock (" ").
+  await expect
+    .poll(async () => meaningsOf(await lastSaid(page)))
+    .not.toEqual([]);
+  const word = await lastSaid(page);
   const meanings = meaningsOf(word);
 
   await box.fill("zzzz");
