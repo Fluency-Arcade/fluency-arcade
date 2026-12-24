@@ -62,6 +62,9 @@ function Clue({
   );
 }
 
+/** The most clues that sit in two rows of two: a short phone then gives each the height of a full clue, where more get two lines each. */
+const TWO_ROWS = 4;
+
 /**
  * A bowl's clues, one per hidden word in the pot's order. Before a bowl is
  * dealt they are grey blocks, as many as the difficulty's bowl has words.
@@ -71,15 +74,16 @@ export function SoupClues({
   words,
 }: {
   state: Pick<SoupState, "dealt" | "found" | "band" | "difficulty">;
-  /** The clues to block out before a bowl is dealt. */
+  /** The words of the difficulty's bowl: the clues to block out before one is dealt. */
   words: number;
 }) {
   const t = useTranslations();
   const { dealt, found, band } = state;
+  const list = `${s.clues} ${words <= TWO_ROWS ? s.cluesFew : ""}`;
 
   if (!dealt) {
     return (
-      <ol className={s.clues} aria-hidden="true">
+      <ol className={list} aria-hidden="true">
         {Array.from({ length: words }, (_, i) => (
           <li key={i} className={`${s.clue} ${s.clueBlank}`} />
         ))}
@@ -88,7 +92,7 @@ export function SoupClues({
   }
 
   return (
-    <ol className={s.clues} aria-label={t("letterSoup.cluesLabel")}>
+    <ol className={list} aria-label={t("letterSoup.cluesLabel")}>
       {/* Index keys: a bowl's clues keep their order. */}
       {dealt.rounds.map((round, i) => (
         <Clue

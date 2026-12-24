@@ -958,6 +958,47 @@
   }
 }
 
+/* The shortest phones (375x553, 320x568): a thinner rim, and six clues in
+   two lines each, a clue's word taking its second line once it shows.
+   EASY's four keep the full clue, two rows in the same room, as its words
+   show from the start. Letters stay 40px. */
+@media (width < 600px) and (height < 640px) {
+  .screen {
+    --pot-rim: 2px;
+    --pot-edge: 2px;
+    --pad: 2px;
+    --gap: 3px;
+    --clue-pad: 1px;
+    --clue-gap: 3px;
+    --clue-h: calc(2 * var(--meaning-line) + 2 * var(--clue-pad) + 6px);
+  }
+
+  .hud {
+    padding-block: 4px;
+  }
+
+  .cluesFew {
+    grid-auto-rows: calc((var(--clues-h) - var(--clue-gap)) / 2);
+  }
+
+  .clues:not(.cluesFew) .wordLine {
+    height: 16px;
+  }
+
+  .clues:not(.cluesFew) .wordLine:empty {
+    display: none;
+  }
+
+  .clues:not(.cluesFew) .word {
+    font-size: 15px;
+    line-height: 16px;
+  }
+
+  .clues:not(.cluesFew) :is(.clueFound, .clueLeft) .meaning {
+    -webkit-line-clamp: 1;
+  }
+}
+
 @keyframes tileFlash {
   0%,
   50% {
