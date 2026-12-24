@@ -1256,6 +1256,27 @@ export const es = {
     loading: "Cargando tu progreso",
     loadFailed: "No se cargó tu progreso.",
   },
+  /** The gallery (#1292): a pixel picture for each topic that fills in as its words are learned. */
+  gallery: {
+    title: "GALERÍA",
+    pageTitle: "Galería",
+    loading: "Cargando la galería",
+    framesLabel: "Cuadros",
+    done: "{done, number} DE {of, number} CUADROS TERMINADOS",
+    painted: "{painted, number} DE {words, number} PINTADAS",
+    finished: "{words, number} DE {words, number} · TERMINADO",
+    pictureAria:
+      "{name}, {painted, number} de {words, number} palabras pintadas, {sketched, number} en boceto",
+    freshAria: "Píxeles nuevos desde tu última visita: {n, number}",
+    counts: {
+      painted: "PINTADAS {n, number}",
+      sketched: "EN BOCETO {n, number}",
+      blank: "EN BLANCO {n, number}",
+    },
+    empty:
+      "Juega una partida o estudia un tema. Las palabras que encuentras se dibujan a lápiz y las que sabes se pintan.",
+    close: "Cerrar",
+  },
   learn: {
     logoAria: "{game} inicio",
     free: "GRATIS · SIN REGISTRO",

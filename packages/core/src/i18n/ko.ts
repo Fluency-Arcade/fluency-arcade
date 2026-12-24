@@ -1276,6 +1276,27 @@ export const ko = {
     loading: "진행 상황을 불러오는 중",
     loadFailed: "진행 상황을 불러오지 못했어요.",
   },
+  /** The gallery (#1292): a pixel picture for each topic that fills in as its words are learned. */
+  gallery: {
+    title: "갤러리",
+    pageTitle: "갤러리",
+    loading: "갤러리를 불러오는 중",
+    framesLabel: "그림",
+    done: "그림 {of, number}개 중 {done, number}개 완성",
+    painted: "{words, number}개 중 {painted, number}개 칠함",
+    finished: "{words, number}개 중 {words, number}개 · 완성",
+    pictureAria:
+      "{name}, 단어 {words, number}개 중 {painted, number}개 칠함, {sketched, number}개 스케치",
+    freshAria: "지난 방문 이후 새 픽셀: {n, number}개",
+    counts: {
+      painted: "칠함 {n, number}",
+      sketched: "스케치 {n, number}",
+      blank: "빈칸 {n, number}",
+    },
+    empty:
+      "게임을 하거나 주제를 공부해 보세요. 만난 단어는 연필로 스케치되고, 아는 단어는 색이 칠해져요.",
+    close: "닫기",
+  },
   learn: {
     logoAria: "{game} 홈",
     free: "무료 · 가입 필요 없음",

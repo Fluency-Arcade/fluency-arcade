@@ -376,6 +376,70 @@ guest(
   },
 );
 
+/** The gallery's first and last frames as `main` shows them, each with its picture, and each given row under it (#1292). */
+const galleryFrames = (page: Page, count: number, rows: string[] = []) => {
+  const frames = page.getByRole("main").locator("li");
+
+  return [0, count - 1].flatMap((nth) => [
+    { at: frames.nth(nth), nth, sides: ALL_SIDES },
+    // The picture in its wooden frame: a button for an account.
+    {
+      at: frames.nth(nth).locator(":scope > :first-child"),
+      nth,
+      sides: ALL_SIDES,
+    },
+    ...rows.map((row) => ({
+      at: frames.nth(nth).locator(row),
+      nth,
+      sides: ["x", "y", "height"] as const,
+    })),
+  ]);
+};
+
+signedIn(
+  "Gallery: the frames, their pictures and STUDY's row don't move",
+  async ({ page, browser, signedIn: player }) => {
+    // A word met, so the frames aren't under a new account's one line.
+    await seedHistory(player.id, [{ daysAgo: 1, rounds: [right(WORDS[0])] }]);
+    await page.goto("/wordbook/gallery");
+
+    const frames = page
+      .getByRole("list", { name: en.gallery.framesLabel })
+      .getByRole("listitem");
+
+    await expectHydrated(frames.first().getByRole("button"));
+    await expectNoShift(
+      page,
+      browser,
+      "/wordbook/gallery",
+      galleryFrames(page, await frames.count(), [
+        // STUDY's row, by its link.
+        ":scope > span:has(> a)",
+      ]),
+      // Its own line: "Loading the gallery".
+      { status: false },
+    );
+  },
+);
+
+guest(
+  "Gallery as a guest: the blank frames don't move",
+  async ({ page, browser }) => {
+    await page.goto("/wordbook/gallery");
+    await expect(
+      page.getByRole("main").getByText(en.wordbook.guestTitle),
+    ).toBeVisible();
+
+    await expectNoShift(
+      page,
+      browser,
+      "/wordbook/gallery",
+      galleryFrames(page, await page.getByRole("main").locator("li").count()),
+      { status: false },
+    );
+  },
+);
+
 /**
  * YOUR SESSION's lines of text as shown, each with its place among the
  * panel's parts of its class; not START, a frame of its own, nor a guest's

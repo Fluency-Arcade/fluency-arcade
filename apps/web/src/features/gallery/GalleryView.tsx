@@ -1,0 +1,53 @@
+"use client";
+
+import type { GalleryTopic } from "@fluency-arcade/core/features/gallery/galleryTopics";
+import {
+  isFinished,
+  paintCutOffs,
+} from "@fluency-arcade/core/features/gallery/paintedCells";
+import { useTranslations } from "next-intl";
+
+import { useMenuScreen } from "../../components/MenuScreen";
+import { Frame } from "./Frame";
+import { GalleryHead } from "./GalleryHead";
+import { seenText } from "./seenPaint";
+import { useSeenPaint } from "./useSeenPaint";
+
+import g from "./gallery.module.css";
+
+/**
+ * An account's gallery in the chosen pack (#1292): the pack's language and
+ * how many pictures are finished, then a frame per offered topic, in the
+ * topics' order, so no frame moves from visit to visit. While no word is
+ * met, one line over the frames says how they fill.
+ */
+export function GalleryView({ topics }: { topics: readonly GalleryTopic[] }) {
+  const t = useTranslations();
+  const { pack } = useMenuScreen();
+  const seen = useSeenPaint(
+    pack.meta.id,
+    seenText(
+      Object.fromEntries(topics.map((at) => [at.topic, paintCutOffs(at)])),
+    ),
+  );
+
+  return (
+    <>
+      <GalleryHead
+        language={pack.meta.target.name}
+        done={t("gallery.done", {
+          done: topics.filter(isFinished).length,
+          of: topics.length,
+        })}
+      />
+      {topics.every((at) => at.met === 0) && (
+        <p className={g.hint}>{t("gallery.empty")}</p>
+      )}
+      <ul className={g.frames} aria-label={t("gallery.framesLabel")}>
+        {topics.map((at) => (
+          <Frame key={at.topic} at={at} seen={seen[at.topic] ?? null} />
+        ))}
+      </ul>
+    </>
+  );
+}
