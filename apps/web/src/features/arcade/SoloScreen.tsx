@@ -25,9 +25,9 @@ import { packVars } from "../../components/packVars";
 import { PortalRoot } from "../../components/ui/PortalRoot";
 import { Duel } from "../duel/Duel";
 import { StartHeld } from "../duel/ReadyStart";
+import { useArcadeBook } from "./arcadeBook";
 import { DanceChips, RaceChips, TicketChips } from "./GameChips";
 import { useSoloView } from "./useSoloView";
-import { usesWordMix, useWordsFrom, type WordMixGame } from "./wordsFrom";
 
 import styles from "../duel/game.module.css";
 
@@ -38,9 +38,9 @@ import styles from "../duel/game.module.css";
 const ownDifficultyGame = (id: MinigameId): ArcadeGame | null =>
   id === "typing-race" || id === "listening" || id === "numbers" ? id : null;
 
-/** The arcade minigames with WORDS FROM of their own (#823); null for any other, which reads the shared one. */
-const ownWordsFromGame = (id: MinigameId): WordMixGame | null =>
-  id === "listening" ? id : null;
+/** The arcade minigames that deal the arcade's words (#1247): Avalanche run and Dance-off. */
+const dealsArcadeWords = (id: MinigameId) =>
+  id === "typing-race" || id === "listening";
 
 /**
  * A game's settings under START (#823): an arcade game's own chips; none
@@ -95,17 +95,14 @@ function SoloView({
   const minigame = getMinigame(game);
   const difficulty = useGameDifficulty(ownDifficultyGame(game)).value;
   const { direction } = useSoloSettings();
-  const wordsFrom = useWordsFrom(
-    ownWordsFromGame(game),
-    shell.meta.id,
-    pack,
-    account.user != null,
-  );
+  const book = useArcadeBook(shell.meta.id, account.user != null);
   // The duel fits the visible height, so a phone keyboard doesn't push it off screen.
   const visible = useViewportHeight();
   const { run, practice } = useSoloView(pack, direction, missed);
-  const mix = usesWordMix(game) ? wordsFrom?.mix : undefined;
-  const held = usesWordMix(game) && (wordsFrom?.waiting ?? false);
+  // A drill deals its own items, not the arcade's.
+  const arcade =
+    practice == null && dealsArcadeWords(game) ? book.arcade : undefined;
+  const held = arcade !== undefined && book.waiting;
   // A drill started in study mode goes back there (#786).
   const back = () => router.push(practice?.back ?? "/arcade");
   const settings =
@@ -124,7 +121,7 @@ function SoloView({
             minigame={minigame}
             direction={practice?.direction ?? direction}
             difficulty={difficulty}
-            mix={mix}
+            book={arcade}
             practice={practice?.itemIds ?? null}
             onMenu={back}
             account={account}
@@ -136,7 +133,7 @@ function SoloView({
             key={`${game}-${String(run)}`}
             pack={pack}
             difficulty={difficulty}
-            mix={mix}
+            book={arcade}
             account={account}
             onMenu={back}
             onOpenSignIn={openSignIn}

@@ -1,17 +1,12 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import {
-  type KeyboardEvent as KeyEvent,
-  useEffect,
-  useEffectEvent,
-} from "react";
+import { useEffect, useEffectEvent } from "react";
 
 import { numberKey } from "@/lib/keys";
 
 import { Button } from "../../components/ui/Button";
 import { Dialog } from "../../components/ui/Dialog";
-import { Select } from "../../components/ui/Select";
 import { ToggleGroup } from "../../components/ui/ToggleGroup";
 import type { ChipIcon, GameSetting } from "./useChips";
 
@@ -19,11 +14,9 @@ import c from "./chips.module.css";
 
 const ICON = {
   text: c.iconText,
-  book: c.iconBook,
   swap: c.iconSwap,
   pick: c.iconPick,
   say: c.iconSay,
-  tag: c.iconTag,
 } satisfies Record<ChipIcon, string>;
 
 /**
@@ -31,7 +24,7 @@ const ICON = {
  * setting, every value in place and the chosen one gold. A value that
  * doesn't apply now stays, greyed, so the pop-up keeps its height.
  * Settings apply as they are chosen; the number keys step the rows, ← → pick in a row,
- * Escape or DONE closes. TOPIC (#593) is a native menu in the row's place.
+ * Escape or DONE closes.
  */
 export function SettingsDialog({
   settings,
@@ -84,22 +77,18 @@ export function SettingsDialog({
               />
               {setting.label}
             </span>
-            {setting.menu ? (
-              <SettingMenu setting={setting} />
-            ) : (
-              <ToggleGroup
-                label={setting.label}
-                options={setting.options.map((o) => o.id)}
-                value={setting.value}
-                onValueChange={setting.pick}
-                className={c.settingValues}
-                optionClassName={() => c.settingValue}
-                isDisabled={(id) =>
-                  setting.options.find((o) => o.id === id)?.off ?? true
-                }
-                renderOption={(_, i) => setting.options[i]?.name}
-              />
-            )}
+            <ToggleGroup
+              label={setting.label}
+              options={setting.options.map((o) => o.id)}
+              value={setting.value}
+              onValueChange={setting.pick}
+              className={c.settingValues}
+              optionClassName={() => c.settingValue}
+              isDisabled={(id) =>
+                setting.options.find((o) => o.id === id)?.off ?? true
+              }
+              renderOption={(_, i) => setting.options[i]?.name}
+            />
           </div>
         ))}
         <div className={c.settingsFoot}>
@@ -112,53 +101,5 @@ export function SettingsDialog({
         </div>
       </div>
     </Dialog>
-  );
-}
-
-/** ← and → move a menu by this many values, as they pick in the other rows. */
-const ARROW_STEP: Partial<Record<string, number>> = {
-  ArrowLeft: -1,
-  ArrowRight: 1,
-};
-
-/**
- * A setting picked from a native menu (TOPIC), disabled while greyed. ← →
- * pick the value before or after, as in the other rows; a closed native
- * menu leaves those keys alone.
- */
-function SettingMenu({ setting }: { setting: GameSetting }) {
-  const open = setting.options.filter((o) => !o.off);
-  const onKeyDown = (e: KeyEvent<HTMLSelectElement>) => {
-    const step = ARROW_STEP[e.key];
-    const at = open.findIndex((o) => o.id === setting.value);
-    const next = step === undefined ? undefined : open[at + step];
-
-    if (step === undefined) {
-      return;
-    }
-
-    e.preventDefault();
-
-    if (next) {
-      setting.pick(next.id);
-    }
-  };
-
-  return (
-    <Select
-      aria-label={setting.label}
-      value={setting.value}
-      disabled={setting.grey}
-      onKeyDown={onKeyDown}
-      onChange={(e) => {
-        setting.pick(e.target.value);
-      }}
-    >
-      {setting.options.map((o) => (
-        <option key={o.id} value={o.id} disabled={o.off}>
-          {o.name}
-        </option>
-      ))}
-    </Select>
   );
 }

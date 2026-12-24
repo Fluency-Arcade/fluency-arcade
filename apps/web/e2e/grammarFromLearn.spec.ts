@@ -9,7 +9,7 @@ import { expect, type Page, test as base } from "@playwright/test";
 
 import { PACK_COOKIE } from "../src/features/language/packCookie";
 import { learnContent, learnPath } from "../src/features/learn/learnPage";
-import { closeSettings, openSettings } from "./fixtures/chips";
+import { settingsChip } from "./fixtures/chips";
 import { test } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";
 import { t } from "./fixtures/text";
@@ -20,10 +20,6 @@ import { t } from "./fixtures/text";
  * sentences, shown as a chip whose × goes back to the player's own
  * settings. The guest starts in Spanish, so the press must pick Korean.
  */
-
-/** The TOPIC menu in the open SETTINGS pop-up. */
-const topicMenu = (page: Page) =>
-  page.getByRole("dialog").getByRole("combobox", { name: en.topics.label });
 
 /** Each word of the run's text: every one is its own span. */
 const raceText = (page: Page) =>
@@ -87,12 +83,8 @@ test("a guest presses a Korean grammar point on its Learn page and plays only it
     ]);
   }
 
-  // TOPIC doesn't apply: greyed at ALL.
-  await openSettings(page);
-  await expect(topicMenu(page)).toBeDisabled();
-  await expect(topicMenu(page)).toHaveValue("all");
-  await closeSettings(page);
-
+  // Avalanche run has no SETTINGS (#1247).
+  await expect(settingsChip(page)).toHaveCount(0);
   await page.getByRole("button", { name: en.start }).click();
 
   const text = raceText(page);
@@ -110,8 +102,6 @@ test("a guest presses a Korean grammar point on its Learn page and plays only it
   await expect(page).toHaveURL("/arcade/avalanche-run");
   await expect(clear).toHaveCount(0);
   await expect(page.getByRole("button", { name: en.start })).toBeFocused();
-  await openSettings(page);
-  await expect(topicMenu(page)).toBeEnabled();
 });
 
 test("an unknown grammar point is ignored", async ({ page }) => {

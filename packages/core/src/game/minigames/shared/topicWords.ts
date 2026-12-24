@@ -1,23 +1,16 @@
 /**
- * Topics in the word games (#593) and their SENTENCES (#1004): which topics
- * a pack offers for each text, the topic a stored TOPIC plays, and the
- * words or gap sentences a topic's draw takes. Under ALL (no topic) a draw
- * is the difficulty's tier list, as before.
+ * Topics (#593, #1004): which topics a pack offers for each text, as study
+ * mode's TOPIC, the Wordbook and the level check's topic bands show them,
+ * and the words or gap sentences each one has.
  */
 import { MAX_TIER, TOPIC_MIN_WORDS } from "../../../config/game.ts";
-import {
-  askableGaps,
-  askableWords,
-  gapsUpToTier,
-  itemTier,
-} from "../../../packs/index.ts";
+import { askableGaps, askableWords } from "../../../packs/index.ts";
 import { type Topic, TOPICS } from "../../../packs/topics.ts";
 import type {
   GapPrompt,
   LanguagePack,
   WordItem,
 } from "../../../packs/types.ts";
-import type { Difficulty } from "../../types.ts";
 import type { RaceText } from "../typing-race/raceText.ts";
 
 /** The pack's askable words tagged with the topic. */
@@ -40,7 +33,7 @@ export const topicGaps = (pack: LanguagePack, topic: Topic): GapPrompt[] =>
   askableGaps(pack).filter((g) => g.topics?.includes(topic));
 
 /**
- * The topics the TOPIC row offers with this text, in the list's order:
+ * The topics a pack offers with this text, in the list's order:
  * those with at least `TOPIC_MIN_WORDS` askable words, or with SENTENCES
  * gap sentences; none in a pack with no tags for it.
  */
@@ -50,34 +43,6 @@ export const offeredTopics = (pack: LanguagePack, text: RaceText): Topic[] =>
       (text === "words" ? topicWords : topicGaps)(pack, topic).length >=
       TOPIC_MIN_WORDS,
   );
-
-/** The topic a stored TOPIC plays with this text: it where the pack offers it for the text; undefined (ALL) for ALL or any other. */
-export const playedTopic = (
-  pack: LanguagePack,
-  stored: string,
-  text: RaceText,
-): Topic | undefined =>
-  offeredTopics(pack, text).find((topic) => topic === stored);
-
-/**
- * The gap sentences a game deals at the difficulty: with a `topic` only
- * its sentences, a short tier list topped up from its higher tiers to
- * `TOPIC_MIN_WORDS`; else the difficulty's, as before. A sentence's tier
- * is its tested item's.
- */
-export const drawGaps = (
-  pack: LanguagePack,
-  difficulty: Difficulty,
-  topic: Topic | undefined,
-): GapPrompt[] =>
-  topic
-    ? upToTier(
-        topicGaps(pack, topic),
-        MAX_TIER[difficulty],
-        TOPIC_MIN_WORDS,
-        (g) => itemTier(pack, g.tests),
-      )
-    : gapsUpToTier(pack, MAX_TIER[difficulty]);
 
 /**
  * The items up to `maxTier` (each one's tier as `tierOf` reads it), in

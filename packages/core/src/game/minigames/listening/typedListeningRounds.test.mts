@@ -27,7 +27,6 @@ import {
   fullSentence,
   isBuildable,
 } from "../sentence-building/sentenceBuildingRounds.ts";
-import { topicGaps, topicWords } from "../shared/topicWords.ts";
 import { hasListeningSentences, heardBases } from "./listeningRounds.ts";
 import {
   buildTypedListeningRound,
@@ -276,24 +275,38 @@ describe("startTypedListeningDraw: WORDS FROM and TOPIC (#593)", () => {
     return Array.from({ length: n }, () => draw.next());
   };
 
-  it("deals only the topic's words, typed or picked", () => {
-    const food = new Set(topicWords(ko, "food").map((w) => w.id));
+  it("deals an arcade run's words at every difficulty, typed or picked: the Wordbook's of any tier, then new ones", () => {
+    const book = askableWords(ko)
+      .filter((w) => w.tier === 3)
+      .slice(0, 30)
+      .map((w) => w.id);
 
     for (const answerBy of ["type", "pick"] as const) {
-      const rounds = dealt({ topic: "food", answerBy });
+      const rounds = dealt({ arcade: { book, level: 1 }, answerBy }, 80);
+      const fresh = rounds.filter((r) => !book.includes(r.itemId));
 
-      assert.ok(rounds.every((r) => food.has(r.itemId)));
+      assert.ok(
+        rounds.some((r) => book.includes(r.itemId)),
+        answerBy,
+      );
+      assert.ok(
+        fresh.every((r) => itemTier(ko, r.itemId) === 1),
+        answerBy,
+      );
     }
   });
 
-  it("deals only the topic's sentences with SENTENCES (#1004), typed, picked or built", () => {
-    const travel = new Set(topicGaps(ko, "travel").map((g) => g.id));
-
+  it("deals a guest's arcade sentences testing tier 1 items, typed, picked or built", () => {
     for (const answerBy of ["type", "pick", "build"] as const) {
-      const rounds = dealt({ text: "sentences", topic: "travel", answerBy });
+      const rounds = dealt({
+        text: "sentences",
+        arcade: { book: null, level: 3 },
+        answerBy,
+        difficulty: "hard",
+      });
 
       assert.ok(
-        rounds.every((r) => travel.has(r.promptId)),
+        rounds.every((r) => itemTier(ko, r.itemId) === 1),
         answerBy,
       );
     }
@@ -307,6 +320,7 @@ describe("startTypedListeningDraw: WORDS FROM and TOPIC (#593)", () => {
           grammar: "grammar.topic-particle",
           answerBy,
           difficulty,
+          arcade: { book: [], level: 1 },
         });
 
         assert.ok(
@@ -315,26 +329,6 @@ describe("startTypedListeningDraw: WORDS FROM and TOPIC (#593)", () => {
         );
       }
     }
-  });
-
-  it("deals from the word mix with WORDS FROM: ALL WORDBOOK takes the Wordbook's words, any tier", () => {
-    const book = askableWords(ko)
-      .filter((w) => w.tier === 3)
-      .slice(0, 40)
-      .map((w) => w.id);
-    const rounds = dealt({ mix: { book, wordsFrom: 100 } });
-
-    assert.ok(rounds.every((r) => book.includes(r.itemId)));
-  });
-
-  it("deals both WORDS FROM sides from the topic", () => {
-    const travel = new Set(topicWords(ko, "travel").map((w) => w.id));
-    const book = askableWords(ko)
-      .slice(0, 60)
-      .map((w) => w.id);
-    const rounds = dealt({ topic: "travel", mix: { book, wordsFrom: 50 } });
-
-    assert.ok(rounds.every((r) => travel.has(r.itemId)));
   });
 });
 

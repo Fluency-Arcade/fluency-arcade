@@ -1,7 +1,4 @@
-import type {
-  MinigameId,
-  RoundMinigameId,
-} from "../game/minigames/shared/ids.ts";
+import type { RoundMinigameId } from "../game/minigames/shared/ids.ts";
 import type { Difficulty } from "../game/types.ts";
 
 /** Display name of the game. Rename here. */
@@ -36,14 +33,10 @@ export const SETTING_KEYS = {
   studyTopic: "word-duel:study-topic",
   /** Story mode's difficulty, the one last picked on a scene page (#594). */
   storyDifficulty: "word-duel:story-difficulty",
-  /** WORDS FROM, the Wordbook's share of a word mix (#771); unset until the player first moves it. */
-  wordsFrom: "word-duel:words-from",
+  /** The word level, where an account's new words in the arcade start (#1247): 1 until the level check sets it. */
+  wordLevel: "word-duel:word-level",
   /** The solo game overs left that may nudge the difficulty after a level check (#769). */
   levelNudges: "word-duel:level-nudges",
-  /** Each word game's TOPIC with WORDS (#593), under `gameSettingKey`: a topic id, or `all`. */
-  topic: "word-duel:topic",
-  /** Avalanche run's and Dance-off's TOPIC under SENTENCES (#1005), kept apart from WORDS' under `gameSettingKey`: a topic id, or `all`. */
-  sentenceTopic: "word-duel:sentence-topic",
 } as const;
 
 /** Solo duel rules. */
@@ -187,6 +180,8 @@ export const WORDBIES = {
   hearts: 3,
   /** Wordbies in wave 1, and how many more each wave sends. */
   firstWave: 5,
+  /** Waves one set of arcade words lasts before the next is drawn (#1247). */
+  wavesPerSet: 3,
   waveStep: 2,
   /** A Wordbie's walk across the scene to Stik: wave 1's, the step each wave takes off, and the floor. */
   walkMs: 14_000,
@@ -286,30 +281,22 @@ export const MATCH = {
   fuseShare: 0.5,
 } as const;
 
-/** WORDS FROM's five steps, NEW to WORDBOOK: the Wordbook's share of a word mix, in percent. */
-export const WORDS_FROM = [0, 25, 50, 75, 100] as const;
+/** The word levels, each a tier: where an account's new words in the arcade start (#1247). */
+export const WORD_LEVELS = [1, 2, 3] as const;
 
-/** The word mix a solo game draws from for a signed-in player (#771). */
-export const WORD_MIX = {
-  /** Words in a mix: the Wordbook share and the new share together. */
-  size: 40,
-  /** WORDS FROM before it's first moved: ALL NEW under this many Wordbook words in the pack, HALF from then. */
-  halfFrom: 30,
+/** What an arcade run deals an account (#1247): its Wordbook items, most due first, and items it never answered. */
+export const ARCADE_WORDS = {
+  /** Wordbook items at most, more when too few new ones are left. */
+  book: 30,
+  /** Items never answered at most; a short Wordbook side is not filled with more. */
+  fresh: 10,
 } as const;
 
-/**
- * A topic is offered in a pack once it has this many askable words (#593),
- * or for SENTENCES this many askable gap sentences (#1004), and a draw that
- * has fewer of the topic's at its difficulty is topped up to this many from
- * the topic's higher tiers.
- */
+/** A topic is offered in a pack once it has this many askable words (#593), or for SENTENCES this many askable gap sentences (#1004). */
 export const TOPIC_MIN_WORDS = 20;
 
 /** A grammar point is offered under SENTENCES once it has this many askable gap sentences (#1005). */
 export const GRAMMAR_MIN_GAPS = 5;
-
-/** The minigames WORDS FROM applies to: those that draw pack words by difficulty, with WORDS. */
-export const WORD_MIX_MINIGAMES: readonly MinigameId[] = ["listening"];
 
 /** Dance-off, Listening's arcade look (#827): its fuse is a beat, and its drum loop plays at that beat. */
 export const DANCE_OFF = {

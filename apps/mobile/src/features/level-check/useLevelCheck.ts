@@ -10,7 +10,6 @@ import {
   type ScriptAnswer,
   WHERE_ANSWERS,
 } from "@fluency-arcade/core/features/level-check/levelCheck";
-import type { Difficulty } from "@fluency-arcade/core/game/types";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { randomUUID } from "expo-crypto";
@@ -28,7 +27,7 @@ import { knownWordsSave, opensTopics } from "./topicFlow";
 
 /**
  * The level check's pack, state and ways out (#792, #1039): `finish` sets
- * the difficulty found (none on SKIP) and leaves, `start` sets it and opens
+ * the level found (none on SKIP) and leaves, `start` sets it and opens
  * TOPICS YOU KNOW? on a pack that offers topics, `leave` saves the words its
  * topic bands proved and leaves (`leaving` meanwhile), `begin` starts the
  * bands at WHERE ARE YOU?'s answer (BRAND NEW: EASY and done), `readScript`
@@ -40,7 +39,7 @@ export function useLevelCheck(
   packId: string,
   onDone: (() => void) | undefined,
 ) {
-  const { setLevelDifficulty, finishLevelCheck } = useSettings();
+  const { setLevelResult, finishLevelCheck } = useSettings();
   const queryClient = useQueryClient();
   const leaving = useInFlight<"leave" | "lesson">();
   const navigation = useNavigation();
@@ -56,25 +55,25 @@ export function useLevelCheck(
   );
   const script = askedScript(pack);
 
-  /** Sets the difficulty found (none on SKIP) and leaves the check; nothing while a save is leaving, as on the web. */
-  const finish = (difficulty: Difficulty | null) => {
+  /** Sets the level found (none on SKIP) and leaves the check; nothing while a save is leaving, as on the web. */
+  const finish = (level: number | null) => {
     if (leaving.busy !== null) {
       return;
     }
 
-    finishLevelCheck(difficulty);
+    finishLevelCheck(level);
     onDone?.();
   };
 
-  /** START PLAYING: sets the difficulty, then TOPICS YOU KNOW? where the pack offers topics. */
-  const start = (difficulty: Difficulty) => {
+  /** START PLAYING: sets the level found, then TOPICS YOU KNOW? where the pack offers topics. */
+  const start = (level: number) => {
     if (!opensTopics(pack)) {
-      finish(difficulty);
+      finish(level);
 
       return;
     }
 
-    setLevelDifficulty(difficulty);
+    setLevelResult(level);
     dispatch({ type: "topics" });
   };
 
@@ -108,7 +107,7 @@ export function useLevelCheck(
 
   const begin = (band: Band | null) => {
     if (band === null) {
-      finish("easy");
+      finish(0);
 
       return;
     }
@@ -128,7 +127,7 @@ export function useLevelCheck(
     } else if (opensScriptLesson(pack)) {
       // Once per press: a double tap's second CONTINUE would push a second lesson.
       if (leaving.start("lesson")) {
-        finishLevelCheck("easy");
+        finishLevelCheck(0);
         onDone?.();
         router.push("/read");
       }

@@ -5,13 +5,13 @@ import {
   wordbiesReducer,
   type WordbiesState,
 } from "@fluency-arcade/core/features/wordbies/wordbies";
+import type { WordbiesDraw } from "@fluency-arcade/core/features/wordbies/wordbiesDraw";
 import { wordbiesSounds } from "@fluency-arcade/core/features/wordbies/wordbiesSounds";
 import type {
+  ArcadeBook,
   Difficulty,
   Direction,
-  RoundDraw,
 } from "@fluency-arcade/core/game/types";
-import type { Topic } from "@fluency-arcade/core/packs/topics";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useEffect, useEffectEvent, useReducer, useRef } from "react";
 import { AppState } from "react-native";
@@ -30,7 +30,7 @@ const CLOCK_MS = 50;
  * draw and the app going to the background, which pauses the run. Each run,
  * play again included, deals a fresh draw. `best` is the account's best in
  * this pack, read before the run mounts; null when that read failed.
- * `topic` is its TOPIC, undefined for ALL (#1006).
+ * `book` is what the run deals from (#1247).
  * `missed` is the account's missed items this way, worked in early (ADR
  * 0010); undefined offline or while it is read.
  */
@@ -38,14 +38,14 @@ export function useWordbies(
   pack: LanguagePack,
   difficulty: Difficulty,
   direction: Direction,
-  topic: Topic | undefined,
+  book: ArcadeBook,
   best: number | null,
   missed: readonly string[] | undefined,
 ) {
   const [state, dispatch] = useReducer(wordbiesReducer, best, initialWordbies);
   // The run as the clock and answers last saw it, between renders.
   const stateRef = useRef(state);
-  const drawRef = useRef<RoundDraw | null>(null);
+  const drawRef = useRef<WordbiesDraw | null>(null);
   const { phase, count } = state;
 
   useEffect(() => {
@@ -77,7 +77,7 @@ export function useWordbies(
   const begin = useEffectEvent(() => {
     drawRef.current = wordbiesDraw(
       pack,
-      { direction, difficulty, topic },
+      { direction, difficulty, arcade: book },
       missed,
     );
     dispatch({ type: "start", at: performance.now() });

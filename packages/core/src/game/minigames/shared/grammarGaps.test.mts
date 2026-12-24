@@ -8,9 +8,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { gapsUpToTier } from "../../../packs/index.ts";
 import type { LanguagePack } from "../../../packs/types.ts";
 import { offeredGrammar, playedGrammar, sentencePool } from "./grammarGaps.ts";
-import { drawGaps } from "./topicWords.ts";
 
 const point = (id: string, tier: number, retired?: boolean) => ({
   id,
@@ -136,20 +136,22 @@ describe("sentencePool", () => {
   it("is the point's askable sentences at every difficulty, its tier aside", () => {
     for (const difficulty of ["easy", "normal", "hard"] as const) {
       assert.deepEqual(
-        ids(sentencePool(pack, difficulty, undefined, "past")),
+        ids(sentencePool(pack, { difficulty, grammar: "past" })),
         ids(gapsFor("past", 6)),
       );
     }
 
     assert.deepEqual(
-      ids(sentencePool(pack, "hard", undefined, "topic")),
+      ids(sentencePool(pack, { difficulty: "hard", grammar: "topic" })),
       ids(gapsFor("topic", 5)),
     );
   });
 
-  it("plays a chosen point over a stored topic", () => {
+  it("plays a chosen point over an arcade run's sentences", () => {
+    const arcade = { book: [], level: 1 } as const;
+
     assert.deepEqual(
-      ids(sentencePool(pack, "easy", "food", "past")),
+      ids(sentencePool(pack, { difficulty: "easy", grammar: "past", arcade })),
       ids(gapsFor("past", 6)),
     );
   });
@@ -157,8 +159,8 @@ describe("sentencePool", () => {
   it("is the difficulty's sentences under ALL, an unknown point or one under 5", () => {
     for (const grammar of [undefined, "grammar.elsewhere", "four"]) {
       assert.deepEqual(
-        ids(sentencePool(pack, "easy", undefined, grammar)),
-        ids(drawGaps(pack, "easy", undefined)),
+        ids(sentencePool(pack, { difficulty: "easy", grammar })),
+        ids(gapsUpToTier(pack, 1)),
       );
     }
   });

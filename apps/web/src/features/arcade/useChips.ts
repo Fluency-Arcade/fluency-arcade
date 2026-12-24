@@ -3,7 +3,6 @@ import {
   DIFFICULTIES,
   DIRECTIONS,
   RACE_TEXTS,
-  WORDS_FROM,
 } from "@fluency-arcade/core/config/game";
 import { answerBySteps } from "@fluency-arcade/core/features/arcade/answerBy";
 import {
@@ -14,19 +13,15 @@ import {
   type SettingRow,
   settingRow,
 } from "@fluency-arcade/core/features/arcade/settingRow";
-import { rowTopics } from "@fluency-arcade/core/features/arcade/topicChoice";
 import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
-import type { WordsFrom } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 
 import { type AnswerGame, useAnswerBy, useAnswerIn } from "./answerSettings";
 import { useGameDifficulty, useSoloSettings } from "./soloSettings";
-import { type TopicGame, useTopic } from "./topicSetting";
-import { useWordsFrom, type WordMixGame } from "./wordsFrom";
 
 /** A setting's picture in the chip icon sheet (`public/brand/arcade/chip-icons.png`). */
-export type ChipIcon = "text" | "book" | "swap" | "pick" | "say" | "tag";
+export type ChipIcon = "text" | "swap" | "pick" | "say";
 
 /**
  * The difficulty chip under START (#859, option A): every value's name, so
@@ -44,8 +39,6 @@ export interface DifficultyChip {
 export type GameSetting = SettingRow & {
   label: string;
   icon: ChipIcon;
-  /** Picked from a native menu, not a row of values: TOPIC's ten don't fit one row (#593). */
-  menu?: true;
 };
 
 /** A game's own difficulty (#823), its chip, and the value its HOW TO PLAY shows. */
@@ -82,53 +75,6 @@ export function textSetting(
       name: (v) => t(`race.texts.${v}`),
     }),
   };
-}
-
-/**
- * A row that doesn't apply now, showing `value` (what plays): every value
- * greyed and none can be picked, as with a Learn page's grammar point,
- * which plays SENTENCES whatever WORDS and TOPIC are (#1031).
- */
-export const greyed = (setting: GameSetting, value: string): GameSetting => ({
-  ...setting,
-  options: setting.options.map((o) => ({ ...o, off: true })),
-  value,
-  grey: true,
-  pick: () => undefined,
-  step: () => undefined,
-});
-
-/** Each step's name, NEW to WORDBOOK. */
-const STEP_NAMES = {
-  0: "allNew",
-  25: "quarter",
-  50: "half",
-  75: "threeQuarters",
-  100: "allWordbook",
-} as const satisfies Record<WordsFrom, string>;
-
-/** A game's own WORDS FROM: an account's only, so null for a guest, who has no Wordbook. */
-export function useWordsFromSetting(
-  game: WordMixGame,
-  pack: LanguagePack,
-  signedIn: boolean,
-): GameSetting | null {
-  const t = useTranslations();
-  const wordsFrom = useWordsFrom(game, pack.meta.id, pack, signedIn);
-
-  return (
-    wordsFrom && {
-      label: t("wordsFrom.label"),
-      icon: "book",
-      ...settingRow({
-        values: WORDS_FROM,
-        open: WORDS_FROM,
-        value: wordsFrom.value,
-        set: wordsFrom.set,
-        name: (v) => t(`wordsFrom.steps.${STEP_NAMES[v]}`),
-      }),
-    }
-  );
 }
 
 /** Wordbies' direction, Word Strike's: base → target or back, by the languages' codes. */
@@ -205,39 +151,6 @@ export function useAnswerInSetting(
       value,
       set,
       name: (v) => (v === "target" ? target : base).name.toUpperCase(),
-    }),
-  };
-}
-
-/**
- * A word game's TOPIC (#593): ALL, then each topic the pack offers for this
- * text (#1004); a grammar point is not a topic (#1099). None (null) in a
- * pack with no tags yet for the texts the game plays (`rowTopics`). With a text that has none, the row stays in
- * place, greyed at ALL. Each text keeps its own choice (`useTopic`).
- */
-export function useTopicSetting(
-  game: TopicGame,
-  pack: LanguagePack,
-  text: RaceText,
-): GameSetting | null {
-  const t = useTranslations();
-  const { offered, value, set } = useTopic(game, pack, text);
-  const values = ["all", ...offered[text]] as const;
-
-  if (rowTopics(pack, game).length === 0) {
-    return null;
-  }
-
-  return {
-    label: t("topics.label"),
-    icon: "tag",
-    menu: true,
-    ...settingRow({
-      values,
-      open: offered[text].length > 0 ? values : [],
-      value,
-      set,
-      name: (v) => (v === "all" ? t("topics.all") : t(`topics.names.${v}`)),
     }),
   };
 }

@@ -13,8 +13,7 @@ import {
   racePool,
   startRaceDraw,
 } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
-import type { Difficulty } from "@fluency-arcade/core/game/types";
-import type { Topic } from "@fluency-arcade/core/packs/topics";
+import type { ArcadeBook, Difficulty } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useEffectEvent, useReducer, useRef, useState } from "react";
@@ -31,7 +30,8 @@ import { useSaveGame } from "@/features/duel/useSaveGame";
 export function useRace(
   pack: LanguagePack,
   difficulty: Difficulty,
-  topic: Topic | undefined,
+  /** What the run deals from (#1247). */
+  book: ArcadeBook,
 ) {
   const [state, dispatch] = useReducer(raceReducer, undefined, initialRace);
   // The clock's last tick (`performance.now()`): one clock for the HUD, the scene and its sounds.
@@ -63,7 +63,7 @@ export function useRace(
 
   // GO: a fresh draw and clock, and the first stretch of text.
   const begin = useEffectEvent(() => {
-    const draw = startRaceDraw(racePool(pack, difficulty, topic));
+    const draw = startRaceDraw(racePool(pack, { difficulty, arcade: book }));
 
     drawRef.current = draw;
     dispatch({

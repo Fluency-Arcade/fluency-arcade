@@ -1,5 +1,6 @@
 import {
   answerLang,
+  type ArcadeBook,
   type Difficulty,
   type Direction,
 } from "@fluency-arcade/core/game/types";
@@ -10,7 +11,6 @@ import { useTranslations } from "use-intl";
 import { Screen } from "@/components/Screen";
 import { WordbiesChips } from "@/features/arcade/GameChips";
 import { ReadyLayer } from "@/features/arcade/ReadyLayer";
-import { usePlayedTopic } from "@/features/arcade/useChips";
 import { saveWordbies } from "@/features/duel/accountSaves";
 import { DuelFrame } from "@/features/duel/DuelFrame";
 import { missedQuery } from "@/features/duel/duelReads";
@@ -38,12 +38,15 @@ export function Wordbies({
   pack,
   difficulty,
   direction,
+  book,
   best,
   onBack,
 }: {
   pack: LanguagePack;
   difficulty: Difficulty;
   direction: Direction;
+  /** What the run deals from (#1247). */
+  book: ArcadeBook;
   best: number | null;
   onBack: () => void;
 }) {
@@ -54,7 +57,7 @@ export function Wordbies({
     pack,
     difficulty,
     direction,
-    usePlayedTopic("wordbies", pack, "words"),
+    book,
     best,
     missed,
   );

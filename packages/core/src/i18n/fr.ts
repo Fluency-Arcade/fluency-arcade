@@ -31,16 +31,6 @@ export const fr = {
       hard: "DIFFICILE",
     },
   },
-  wordsFrom: {
-    label: "Mots de",
-    steps: {
-      allNew: "TOUS NOUVEAUX",
-      quarter: "25 %",
-      half: "LA MOITIÉ",
-      threeQuarters: "75 %",
-      allWordbook: "TOUT LE CARNET",
-    },
-  },
   topics: {
     label: "Thème",
     all: "TOUS",
@@ -137,10 +127,11 @@ export const fr = {
     resultHeading: "TON NIVEAU",
     resultSet: "Difficulté réglée sur {difficulty}",
     resultLine: {
-      easy: "FACILE reste sur les mots les plus courants pendant que tu les apprends.",
-      normal:
-        "Tu connais les mots les plus courants. NORMAL les mélange avec le palier suivant, pour que les nouveaux mots arrivent à ton niveau.",
-      hard: "Tu connais bien les mots courants. DIFFICILE ajoute aussi les moins courants.",
+      level1: "Les nouveaux mots de l’arcade commencent par les plus courants.",
+      level2:
+        "Tu connais les mots les plus courants, alors les nouveaux mots de l’arcade commencent au palier suivant.",
+      level3:
+        "Tu connais bien les mots courants, alors les nouveaux mots de l’arcade commencent par les moins courants.",
     },
     passed: "{n} SUR {of} · RÉUSSI",
     passedShort: "{n}/{of} RÉUSSI",

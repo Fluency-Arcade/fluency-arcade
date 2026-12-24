@@ -17,7 +17,6 @@ import {
 } from "../../../packs/index.ts";
 import { GAP_MARKER } from "../../../packs/types.ts";
 import { offeredGrammar } from "../shared/grammarGaps.ts";
-import { offeredTopics, topicGaps } from "../shared/topicWords.ts";
 import { dealAhead, racePool, startRaceDraw } from "./raceText.ts";
 
 const packs = await Promise.all(listPacks().map((m) => loadPack(m.id)));
@@ -27,7 +26,7 @@ const sentencePacks = packs.filter((p) => askableGaps(p).length > 0);
 describe("the text", () => {
   it("is each gap sentence with its gap filled in, split into words", () => {
     for (const pack of sentencePacks) {
-      const pool = racePool(pack, "hard");
+      const pool = racePool(pack, { difficulty: "hard" });
 
       assert.equal(pool.length, askableGaps(pack).length, pack.meta.id);
 
@@ -48,30 +47,26 @@ describe("the text", () => {
 
   it("counts a sentence as the tier of the item it tests", () => {
     for (const pack of sentencePacks) {
-      for (const piece of racePool(pack, "easy")) {
+      for (const piece of racePool(pack, { difficulty: "easy" })) {
         assert.ok(itemTier(pack, piece.itemId) <= MAX_TIER.easy);
       }
     }
   });
 
-  it("deals only a topic's sentences with one (#1004), at every difficulty", () => {
+  it("deals an arcade run's sentences (#1247): Wordbook items' first, at every difficulty", () => {
     const ko = packs.find((p) => p.meta.id === "ko-en");
 
     assert.ok(ko);
-    assert.ok(offeredTopics(ko, "sentences").length > 0);
 
-    for (const topic of offeredTopics(ko, "sentences")) {
-      const ids = new Set(topicGaps(ko, topic).map((g) => g.id));
+    const book = [...new Set(askableGaps(ko).map((g) => g.tests))].slice(-5);
 
-      for (const difficulty of ["easy", "normal", "hard"] as const) {
-        const pool = racePool(ko, difficulty, topic);
+    for (const difficulty of ["easy", "hard"] as const) {
+      const pool = racePool(ko, { difficulty, arcade: { book, level: 1 } });
+      const own = pool.filter((piece) => book.includes(piece.itemId));
 
-        assert.ok(pool.length > 0, topic);
-        assert.ok(
-          pool.every((piece) => ids.has(piece.promptId)),
-          topic,
-        );
-      }
+      assert.ok(own.length > 0);
+      assert.deepEqual(pool.slice(0, own.length), own);
+      assert.ok(pool.length <= 40);
     }
   });
 
@@ -86,7 +81,11 @@ describe("the text", () => {
     for (const pack of withGrammar) {
       for (const point of offeredGrammar(pack)) {
         for (const difficulty of ["easy", "normal", "hard"] as const) {
-          const pool = racePool(pack, difficulty, "food", point.id);
+          const pool = racePool(pack, {
+            difficulty,
+            grammar: point.id,
+            arcade: { book: [], level: 1 },
+          });
 
           assert.ok(pool.length >= 5, point.id);
           assert.ok(
@@ -101,7 +100,7 @@ describe("the text", () => {
   it("falls back to every word when the difficulty has no sentences", () => {
     for (const source of packs) {
       const pack = { ...source, gaps: [] };
-      const pool = racePool(pack, "easy");
+      const pool = racePool(pack, { difficulty: "easy" });
 
       assert.ok(pool.length > 0, pack.meta.id);
 
@@ -122,7 +121,8 @@ describe("the text", () => {
 
     assert.ok(bat);
     assert.deepEqual(
-      racePool(pack, "hard").find((p) => p.itemId === bat.id)?.words,
+      racePool(pack, { difficulty: "hard" }).find((p) => p.itemId === bat.id)
+        ?.words,
       ["bat"],
     );
   });
@@ -131,7 +131,7 @@ describe("the text", () => {
 describe("the draw", () => {
   it("never deals the same piece twice in a row, endlessly", () => {
     const pack = packs[0];
-    const draw = startRaceDraw(racePool(pack, "easy"));
+    const draw = startRaceDraw(racePool(pack, { difficulty: "easy" }));
     let last = "";
 
     for (let i = 0; i < 500; i++) {
@@ -144,7 +144,7 @@ describe("the draw", () => {
 
   it("works missed items in early", () => {
     const pack = packs[0];
-    const pool = racePool(pack, "hard");
+    const pool = racePool(pack, { difficulty: "hard" });
     const missed = pool.slice(-3).map((p) => p.itemId);
     const draw = startRaceDraw(pool);
 
@@ -155,7 +155,7 @@ describe("the draw", () => {
   });
 
   it("deals pieces until enough words are ahead", () => {
-    const draw = startRaceDraw(racePool(packs[0], "hard"));
+    const draw = startRaceDraw(racePool(packs[0], { difficulty: "hard" }));
     const pieces = dealAhead(draw, 30);
     const words = pieces.flatMap((p) => p.words).length;
 

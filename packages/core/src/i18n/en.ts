@@ -39,19 +39,7 @@ export const en = {
     label: "Difficulty",
     names: { easy: "EASY", normal: "NORMAL", hard: "HARD" },
   },
-  /** WORDS FROM (#771): how much of a solo game comes from the Wordbook, for an account. */
-  wordsFrom: {
-    label: "Words from",
-    /** The five steps, NEW to WORDBOOK, as its chip on a ready screen shows them. */
-    steps: {
-      allNew: "ALL NEW",
-      quarter: "25%",
-      half: "HALF",
-      threeQuarters: "75%",
-      allWordbook: "ALL WORDBOOK",
-    },
-  },
-  /** TOPIC in a word game's SETTINGS (#593): ALL, or one topic's words only. */
+  /** TOPIC in study mode and the Wordbook's filters: ALL, or one topic's words only. */
   topics: {
     label: "Topic",
     all: "ALL",
@@ -142,12 +130,13 @@ export const en = {
     meanings: "Meanings",
     resultHeading: "YOUR LEVEL",
     resultSet: "Difficulty set to {difficulty}",
-    /** What the difficulty found means, by difficulty. */
+    /** Where new words in the arcade start, by the word level found (#1247). */
     resultLine: {
-      easy: "EASY sticks to the most common words while you learn them.",
-      normal:
-        "You know the most common words. NORMAL mixes them with the next band, so new words come in at your level.",
-      hard: "You know the common words well. HARD adds the less common ones too.",
+      level1: "New words in the arcade start from the most common ones.",
+      level2:
+        "You know the most common words, so new words in the arcade start from the next band.",
+      level3:
+        "You know the common words well, so new words in the arcade start from the less common ones.",
     },
     passed: "{n} OF {of} · PASSED",
     passedShort: "{n}/{of} PASSED",

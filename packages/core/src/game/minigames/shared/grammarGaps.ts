@@ -4,16 +4,15 @@
  * deals with one chosen. A gap sentence tests its grammar point (`tests`),
  * so no tags are needed.
  */
-import { GRAMMAR_MIN_GAPS } from "../../../config/game.ts";
-import { askableGaps } from "../../../packs/index.ts";
-import type { Topic } from "../../../packs/topics.ts";
+import { GRAMMAR_MIN_GAPS, MAX_TIER } from "../../../config/game.ts";
+import { arcadeGaps } from "../../../features/arcade/arcadeWords.ts";
+import { askableGaps, gapsUpToTier } from "../../../packs/index.ts";
 import type {
   GapPrompt,
   GrammarItem,
   LanguagePack,
 } from "../../../packs/types.ts";
-import type { Difficulty } from "../../types.ts";
-import { drawGaps } from "./topicWords.ts";
+import type { MinigameOptions } from "../../types.ts";
 
 /** The pack's askable gap sentences that test this grammar point, at any tier. */
 const grammarGaps = (pack: LanguagePack, grammar: string): GapPrompt[] =>
@@ -47,21 +46,30 @@ export const playedGrammar = (
 ): GrammarItem | undefined => offeredGrammar(pack).find((g) => g.id === chosen);
 
 /**
- * The gap sentences SENTENCES deals: with a `grammar` point the pack
- * offers, all its sentences at any difficulty (a point's sentences share
- * its tier, so a tier cut would leave nothing); else the difficulty's,
- * only the `topic`'s with one (#1004).
+ * The gap sentences SENTENCES deals, those `keep` takes: with a `grammar`
+ * point the pack offers, all its sentences at any difficulty (a point's
+ * sentences share its tier, so a tier cut would leave nothing); else an
+ * arcade run's (`arcadeGaps`, #1247), or the difficulty's.
  */
-export const sentencePool = (
+export function sentencePool(
   pack: LanguagePack,
-  difficulty: Difficulty,
-  topic: Topic | undefined,
-  grammar: string | undefined,
-): GapPrompt[] => {
+  { difficulty, grammar, arcade }: SentenceChoice,
+  keep: (gap: GapPrompt) => boolean = () => true,
+): GapPrompt[] {
   const played =
     grammar === undefined ? undefined : playedGrammar(pack, grammar);
 
-  return played
-    ? grammarGaps(pack, played.id)
-    : drawGaps(pack, difficulty, topic);
-};
+  if (played) {
+    return grammarGaps(pack, played.id).filter(keep);
+  }
+
+  return arcade
+    ? arcadeGaps(pack, askableGaps(pack).filter(keep), arcade)
+    : gapsUpToTier(pack, MAX_TIER[difficulty]).filter(keep);
+}
+
+/** What `sentencePool` deals by. */
+type SentenceChoice = Pick<
+  MinigameOptions,
+  "difficulty" | "grammar" | "arcade"
+>;

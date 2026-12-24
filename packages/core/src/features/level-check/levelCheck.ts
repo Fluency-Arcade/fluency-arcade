@@ -7,7 +7,7 @@
 import { LEVEL_CHECK } from "../../config/game.ts";
 import { isRightAnswer } from "../../game/answer.ts";
 import { choiceRound } from "../../game/minigames/multiple-choice/multipleChoiceRounds.ts";
-import type { Difficulty, Round } from "../../game/types.ts";
+import type { Difficulty, Round, WordLevel } from "../../game/types.ts";
 import { seededRandom, seededShuffle, shuffle } from "../../lib/random.ts";
 import { askableWords } from "../../packs/index.ts";
 import type {
@@ -124,6 +124,10 @@ export function checkedLevel(
 
   return misses >= LEVEL_CHECK.checkDrop ? Math.max(0, passed - 1) : passed;
 }
+
+/** The word level a level sets (#1247): 1 at 0, 2 at 1 (its words are known), 3 from 2. */
+export const wordLevelFor = (level: number): WordLevel =>
+  level <= 0 ? 1 : level === 1 ? 2 : 3;
 
 /** The difficulty a level sets: EASY at 0, NORMAL at 1, HARD from 2. */
 export function difficultyForLevel(level: number): Difficulty {

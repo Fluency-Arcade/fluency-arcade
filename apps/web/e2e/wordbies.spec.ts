@@ -1,5 +1,6 @@
-import { SETTING_KEYS, WORDBIES } from "@fluency-arcade/core/config/game";
+import { WORDBIES } from "@fluency-arcade/core/config/game";
 import { en } from "@fluency-arcade/core/i18n/en";
+import { withoutClarifier } from "@fluency-arcade/core/lib/matching";
 import { expect, type Locator, type Page } from "@playwright/test";
 
 import { answersTo, targetFor } from "./fixtures/answers";
@@ -216,19 +217,19 @@ test("Wordbies: a tab hidden during the countdown starts the run paused, and it 
 });
 
 signedIn(
-  "Wordbies at ALL WORDBOOK: every Wordbie carries a Wordbook word",
+  "Wordbies at EASY deals an account's Wordbook words of any tier, its new words from word level 1",
   async ({ page, signedIn: player }) => {
-    // Tier 1, so every difficulty's word mix takes them.
-    const book = WORDS.filter((w) => w.tier === 1).slice(0, 40);
-    const targets = new Set(book.map((w) => w.target));
-
-    await seedHistory(player.id, [{ daysAgo: 1, rounds: book.map(right) }]);
-    await page.addInitScript(
-      ([key]) => localStorage.setItem(key, "100"),
-      [SETTING_KEYS.wordsFrom],
+    // Tier 3, which EASY never dealt before the arcade's words (#1247).
+    const book = WORDS.filter((w) => w.tier === 3).slice(0, 40);
+    // Shown and answered without a clarifier, as `answersTo` gives them.
+    const targets = new Set(book.map((w) => withoutClarifier(w.target)));
+    const common = new Set(
+      WORDS.filter((w) => w.tier === 1).map((w) => withoutClarifier(w.target)),
     );
 
-    // The run's word mix is taken at GO, so START waits for the Wordbook.
+    await seedHistory(player.id, [{ daysAgo: 1, rounds: book.map(right) }]);
+
+    // The run's words are taken at GO, so START waits for the Wordbook.
     const wordbook = page.waitForResponse(/\/api\/packs\/[^/]+\/wordbook/);
 
     await page.goto("/arcade/wordbies");
@@ -238,13 +239,34 @@ signedIn(
     await expectHydrated(start);
     await start.click();
 
-    for (let n = 1; n <= 3; n++) {
-      const walker = walkers(page).nth(n - 1);
+    // 30 of a set's 40 are Wordbook words, so six Wordbies all new is
+    // under one in 4,000; each is a Wordbook word or a tier 1 one. Each is
+    // knocked out, so no heart breaks.
+    const input = page.getByRole("textbox", { name: en.inputLabel });
+    const seen: string[] = [];
+    let fromBook = 0;
+
+    for (let n = 1; n <= 6; n++) {
+      const walker = (
+        seen.length > 0
+          ? walkers(page).filter({ hasNotText: anyOf(seen) })
+          : walkers(page)
+      ).first();
 
       await fastForwardTo(page, walker);
-      const answers = answersTo(await promptOf(walker));
+      const prompt = await promptOf(walker);
+      const answers = answersTo(prompt);
 
-      expect(answers.some((a) => targets.has(a))).toBe(true);
+      expect(answers.some((a) => targets.has(a) || common.has(a))).toBe(true);
+      fromBook += answers.some((a) => targets.has(a)) ? 1 : 0;
+      seen.push(prompt);
+      await input.fill(targetFor(prompt));
+      await input.press("Enter");
+      await expect(
+        page.getByRole("img", { name: `${en.score} ${String(n)}` }),
+      ).toBeVisible();
     }
+
+    expect(fromBook).toBeGreaterThan(0);
   },
 );

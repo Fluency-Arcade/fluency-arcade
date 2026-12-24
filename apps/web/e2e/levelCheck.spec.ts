@@ -1,4 +1,4 @@
-import { LEVEL_CHECK } from "@fluency-arcade/core/config/game";
+import { LEVEL_CHECK, SETTING_KEYS } from "@fluency-arcade/core/config/game";
 import { racePool } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
 import { en } from "@fluency-arcade/core/i18n/en";
 import { loadPack } from "@fluency-arcade/core/packs/index";
@@ -95,6 +95,26 @@ const expectDifficulty = (page: Page, name: string) =>
   expect(chip(page, en.difficulty.label)).toHaveAccessibleName(
     chipName(en.difficulty.label, name),
   );
+
+/**
+ * The level check's result (#1247): the shared difficulty, which study
+ * uses, and the word level, both kept in this browser, while Avalanche run
+ * keeps the difficulty it played at, NORMAL on a first visit.
+ */
+async function expectLevelSet(
+  page: Page,
+  difficulty: string,
+  wordLevel: string,
+) {
+  await openDifficulty(page);
+  await expectDifficulty(page, en.difficulty.names.normal);
+  expect(
+    await page.evaluate(
+      (keys) => keys.map((key) => localStorage.getItem(key)),
+      [SETTING_KEYS.difficulty, SETTING_KEYS.wordLevel],
+    ),
+  ).toEqual([difficulty, wordLevel]);
+}
 
 /** FIND MY LEVEL, in the game's HOW TO PLAY. */
 async function findMyLevel(page: Page) {
@@ -233,8 +253,7 @@ test("NOT YET on CAN YOU READ HANGUL? sets EASY and opens LEARN HANGUL, whose SK
   await page.getByRole("link", { name: en.script.skip }).click();
   await expect(hubLink(page)).toBeVisible();
 
-  await openDifficulty(page);
-  await expectDifficulty(page, en.difficulty.names.easy);
+  await expectLevelSet(page, "easy", "1");
 });
 
 test("A new account finds its level: band 2 fails, band 1 passes, 4 of 5 in the quick check sets NORMAL", async ({
@@ -280,6 +299,7 @@ test("A new account finds its level: band 2 fails, band 1 passes, 4 of 5 in the 
       }),
     }),
   ).toBeVisible();
+  await expect(page.getByText(en.levelCheck.resultLine.level2)).toBeVisible();
   // A phone shows the rows' short text.
   await expect(
     page.getByText(
@@ -311,9 +331,9 @@ test("A new account finds its level: band 2 fails, band 1 passes, 4 of 5 in the 
   await page.keyboard.press("Enter");
   await expect(hubLink(page)).toBeVisible();
 
-  // Each game plays at NORMAL now, with FIND MY LEVEL in its HOW TO PLAY.
-  await openDifficulty(page);
-  await expectDifficulty(page, en.difficulty.names.normal);
+  // Study plays at NORMAL now and new words start at level 2, while each
+  // game keeps its difficulty, with FIND MY LEVEL in its HOW TO PLAY.
+  await expectLevelSet(page, "normal", "2");
   await expect(await findMyLevel(page)).toBeVisible();
 });
 
@@ -384,11 +404,10 @@ test("FIND MY LEVEL retakes the check from a game's HOW TO PLAY, with BACK in pl
   await brandNew(page);
   await expect(page).toHaveURL("/arcade");
 
-  await openDifficulty(page);
-  await expectDifficulty(page, en.difficulty.names.easy);
+  await expectLevelSet(page, "easy", "1");
 });
 
-test("A Typing race all right after the check asks TOO EASY?, and MOVE UP sets the next difficulty", async ({
+test("A Typing race all right after the check asks TOO EASY?, and MOVE UP sets the game's next difficulty", async ({
   page,
   context,
   baseURL,
@@ -415,20 +434,21 @@ test("A Typing race all right after the check asks TOO EASY?, and MOVE UP sets t
   await expectHydrated(input);
   // Enough sentences right for the nudge to judge the game: a run deals
   // sentences only (#1218), each one round, ended by its . ? or !. A piece
-  // can hold two sentences ("피곤해요. 집에서 쉬어요.", #1232), and the draw
-  // deals every piece once before any again, so typing one more ending for
-  // each extra sentence in the easy pool always finishes enough rounds.
+  // can hold two sentences ("피곤해요. 집에서 쉬어요.", #1232), and a new
+  // account's run deals its few new ones again and again (#1247), so typing
+  // as many endings for each round as the longest piece has always finishes
+  // enough rounds.
   const endsSentence = (word: string) => /[.?!]$/u.test(word);
-  const extraEnds = racePool(await loadPack("ko-en"), "easy").reduce(
-    (sum, piece) =>
-      sum + Math.max(0, piece.words.filter(endsSentence).length - 1),
-    0,
+  const mostEnds = Math.max(
+    ...racePool(await loadPack("ko-en"), { difficulty: "hard" }).map(
+      (piece) => piece.words.filter(endsSentence).length,
+    ),
   );
   const words = text.locator(":scope > span");
 
   for (
     let i = 0, ended = 0;
-    ended < LEVEL_CHECK.nudgeMinRounds + extraEnds;
+    ended < LEVEL_CHECK.nudgeMinRounds * mostEnds;
     i++
   ) {
     const word = await words.nth(i).innerText();
@@ -443,11 +463,12 @@ test("A Typing race all right after the check asks TOO EASY?, and MOVE UP sets t
   await expect(page.getByText(en.levelNudge.upTitle)).toBeVisible();
   await page
     .getByRole("button", {
-      name: t("levelNudge.moveUp", { to: en.difficulty.names.normal }),
+      name: t("levelNudge.moveUp", { to: en.difficulty.names.hard }),
     })
     .click();
   await expect(page.getByText(en.levelNudge.upTitle)).toHaveCount(0);
 
+  // The check left Typing race at NORMAL, its first difficulty.
   await openDifficulty(page);
-  await expectDifficulty(page, en.difficulty.names.normal);
+  await expectDifficulty(page, en.difficulty.names.hard);
 });

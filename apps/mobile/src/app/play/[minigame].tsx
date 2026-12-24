@@ -5,6 +5,7 @@ import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
 import { Suspense, use } from "react";
 
 import { Screen } from "@/components/Screen";
+import { useArcadeBook } from "@/features/arcade/arcadeBook";
 import { Duel } from "@/features/duel/Duel";
 import { useSettings } from "@/features/settings/SettingsProvider";
 import { useSpeaks } from "@/game/minigames/listening/useDeviceVoices";
@@ -67,6 +68,13 @@ function PlayDuel({
   const onBack = () => goBack(router, "/arcade");
   const pack = use(loadPack(packId));
   const speaks = useSpeaks(pack.meta.target.code);
+  const book = useArcadeBook(packId);
+  // Avalanche run and Dance-off deal the arcade's words (#1247); a practice duel its own items.
+  const arcade =
+    practice == null &&
+    (minigameId === "typing-race" || minigameId === "listening")
+      ? book.arcade
+      : undefined;
 
   // A pack with nothing for this minigame to ask never deals a round, and
   // Listening and Ticket office need a voice.
@@ -74,11 +82,17 @@ function PlayDuel({
     return <Redirect href="/arcade" />;
   }
 
+  // The run's words are taken at GO, so the ready screen waits for the Wordbook.
+  if (arcade && book.waiting) {
+    return <Screen>{null}</Screen>;
+  }
+
   if (minigameId === "typing-race") {
     return (
       <RaceScreen
         pack={pack}
         difficulty={difficultyFor("typing-race")}
+        book={book.arcade}
         onBack={onBack}
       />
     );
@@ -105,6 +119,7 @@ function PlayDuel({
           : difficulty
       }
       direction={way ?? direction}
+      book={arcade}
       onBack={onBack}
       practice={practice}
     />

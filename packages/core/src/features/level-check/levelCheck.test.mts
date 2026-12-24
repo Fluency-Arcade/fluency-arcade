@@ -25,6 +25,7 @@ import {
   stepCount,
   stepNumber,
   WHERE_ANSWERS,
+  wordLevelFor,
 } from "./levelCheck.ts";
 
 const pack = await loadPack("ko-en");
@@ -158,6 +159,12 @@ describe("checkedLevel", () => {
     assert.equal(checkedLevel([pass(1), pass(2), fail(3)], 2), 1);
     assert.equal(checkedLevel([pass(3)], 5), 2);
     assert.equal(checkedLevel([fail(2), pass(1)], 2), 0);
+  });
+});
+
+describe("wordLevelFor", () => {
+  it("starts new words at 1 with no band passed, 2 after the first, 3 after the second or third", () => {
+    assert.deepEqual([0, 1, 2, 3].map(wordLevelFor), [1, 2, 3, 3]);
   });
 });
 

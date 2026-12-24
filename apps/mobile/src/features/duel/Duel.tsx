@@ -13,14 +13,17 @@ import {
   duelDirection,
   promptKindsOf,
 } from "@fluency-arcade/core/game/minigames/shared/ids";
-import type { Difficulty, Direction } from "@fluency-arcade/core/game/types";
+import type {
+  ArcadeBook,
+  Difficulty,
+  Direction,
+} from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
 
 import { Screen } from "@/components/Screen";
 import { ListeningChips } from "@/features/arcade/GameChips";
-import { usePlayedTopic } from "@/features/arcade/useChips";
 import { LevelNudge } from "@/features/level-check/LevelNudge";
 import { useSettings } from "@/features/settings/SettingsProvider";
 import { DanceScene } from "@/game/minigames/listening/DanceScene";
@@ -53,6 +56,7 @@ export function Duel({
   minigameId,
   difficulty,
   direction,
+  book,
   onBack,
   practice = null,
 }: {
@@ -61,6 +65,8 @@ export function Duel({
   difficulty: Difficulty;
   /** Word Strike's; the other minigames ask their own way round. */
   direction: Direction;
+  /** What Dance-off on the ARCADE list deals from (#1247); absent for every other duel. */
+  book?: ArcadeBook;
   onBack: () => void;
   /** The items a practice duel asks; null for a duel of the whole pool. */
   practice?: readonly string[] | null;
@@ -72,7 +78,7 @@ export function Duel({
     ...bestQuery(packId, minigameId),
     enabled,
   });
-  const { text, arcade, topic } = useListeningPlay(minigameId, pack, practice);
+  const { text, arcade } = useListeningPlay(minigameId, pack, practice);
   const dance = minigameId === "listening";
   const kinds = promptKindsOf(minigameId, direction, text);
   const { data: due } = useQuery({ ...dueQuery(packId, kinds), enabled });
@@ -80,7 +86,7 @@ export function Duel({
   const { state, fuseLit, start, ready, submit, spoken } = useSoloDuel(
     pack,
     MINIGAME_RULES[minigameId],
-    { direction, difficulty, text, topic },
+    { direction, difficulty, text, arcade: book },
     best,
     {
       practice,
@@ -190,7 +196,7 @@ function DuelOver({
 /**
  * What a duel plays: Listening its chosen text where the pack has sentences
  * for it, otherwise words. Listening as an arcade game, not a practice duel
- * (`arcade`), has its chips on the ready screen and plays its TOPIC.
+ * (`arcade`), has its chips on the ready screen.
  */
 function useListeningPlay(
   minigameId: MobileRoundMinigameId,
@@ -201,7 +207,6 @@ function useListeningPlay(
   const offered = minigameId === "listening" && hasListeningSentences(pack);
   const text = offered ? listeningText : "words";
   const arcade = minigameId === "listening" && practice == null;
-  const topic = usePlayedTopic("listening", pack, text);
 
-  return { text, arcade, topic: arcade ? topic : undefined };
+  return { text, arcade };
 }

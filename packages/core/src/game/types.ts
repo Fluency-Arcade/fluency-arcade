@@ -2,9 +2,8 @@ import type {
   ANSWER_BY,
   ANSWER_IN,
   FuseId,
-  WORDS_FROM,
+  WORD_LEVELS,
 } from "../config/game.ts";
-import type { Topic } from "../packs/topics.ts";
 import type {
   Item,
   LanguageInfo,
@@ -153,6 +152,19 @@ export type PromptKind = Direction | "gap" | MatchKind | "typing";
 /** Which tiers a duel draws from: Easy tier 1, Normal tiers 1–2, Hard every tier (ADR 0009). */
 export type Difficulty = "easy" | "normal" | "hard";
 
+/** A word level (#1247): the tier an account's new words in the arcade start from, kept on the device. */
+export type WordLevel = (typeof WORD_LEVELS)[number];
+
+/**
+ * What an arcade run deals from (#1247): the account's Wordbook item ids
+ * most due first (`recallOrder`), null for a guest or a Wordbook that
+ * couldn't be read, and the word level its new items start from.
+ */
+export interface ArcadeBook {
+  book: readonly string[] | null;
+  level: WordLevel;
+}
+
 /** A round's own fuse: which one in the tables, at which difficulty's time. */
 interface RoundFuse {
   of: FuseId;
@@ -168,11 +180,9 @@ export interface MinigameOptions {
   answerBy?: AnswerBy;
   /** Dance-off's ANSWER IN for words: the target language (when left out) or the base (#839). */
   answerIn?: AnswerIn;
-  /** A signed-in player's WORDS FROM and Wordbook, for a game that draws a word mix (#771); left out, it draws the difficulty's tier list. */
-  mix?: WordMixChoice;
-  /** The word games' TOPIC (#593): only its words are drawn; left out, ALL. */
-  topic?: Topic;
-  /** Avalanche run's and Dance-off's grammar point under SENTENCES (#1005), a grammar item's id: only the gap sentences testing it are dealt, over `topic`; left out, ALL. */
+  /** An arcade run's Wordbook and word level (#1247): Wordbies, Dance-off and Avalanche run deal from it at every difficulty; left out, the difficulty's tiers. */
+  arcade?: ArcadeBook;
+  /** Avalanche run's and Dance-off's grammar point under SENTENCES (#1005), a grammar item's id: only the gap sentences testing it are dealt, at any difficulty, over `arcade`; left out, ALL. */
   grammar?: string;
 }
 
@@ -181,17 +191,6 @@ export type AnswerBy = (typeof ANSWER_BY)[number];
 
 /** The language Dance-off's words are answered in. */
 export type AnswerIn = (typeof ANSWER_IN)[number];
-
-/** One step of WORDS FROM: the Wordbook's share of a word mix, in percent. */
-export type WordsFrom = (typeof WORDS_FROM)[number];
-
-/** What a word mix is drawn from: WORDS FROM and the account's Wordbook item ids, lowest recall chance first (`recallOrder`). */
-export interface WordMixChoice {
-  book: readonly string[];
-  wordsFrom: WordsFrom;
-  /** Wordbook words only from the difficulty's tiers, as Wordbies takes them (#785); any tier when left out. */
-  capBookTier?: boolean;
-}
 
 /**
  * "idle" is the ready screen with START; "countdown" runs 3, 2, 1, GO.
