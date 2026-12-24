@@ -338,9 +338,9 @@ const missThenDeal = (page: Page, picks: readonly number[]) =>
 
 /**
  * The page at this size, once the window's resize event has been handled:
- * a fit measures again on it. Waiting frames
- * instead can't work under `page.clock`, whose animation frames are fake
- * and not drawn, so they could come before the event.
+ * a fit measures again on it. Waiting frames instead can't work under
+ * `page.clock`, whose animation frames are fake and not drawn, so they
+ * could come before the event.
  */
 async function resize(page: Page, size: { width: number; height: number }) {
   const now = page.viewportSize();
