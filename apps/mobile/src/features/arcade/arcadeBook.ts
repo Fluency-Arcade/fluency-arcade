@@ -22,6 +22,8 @@ export function useArcadeBook(packId: string): {
   const { data, isPending } = useQuery({
     ...wordbookQuery(packId),
     enabled: signedIn,
+    // As the web's query: one retry, so a failed read soon deals a guest's.
+    retry: 1,
   });
 
   return {
