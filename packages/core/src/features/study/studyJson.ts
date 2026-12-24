@@ -234,6 +234,15 @@ export function studyShelfFromJson(v: unknown): StudyShelf | null {
     : null;
 }
 
+/**
+ * The linked deck the study shelf route adds when the app asks for
+ * FOCUS TODAY's MIXED UP or RIGHT BUT SLOW (`?deck=mixed`, `?deck=slow`,
+ * #1213); null when a server from before it sends none, or it doesn't read.
+ */
+export function focusDeckFromJson(v: unknown): StudyDeck | null {
+  return isRecord(v) ? studyDeckFromJson(v.focusDeck) : null;
+}
+
 /** One answer of a card's, its time back as a date; a game's round has no rating (null). */
 function answerFromJson(v: unknown): CardAnswer | null {
   if (

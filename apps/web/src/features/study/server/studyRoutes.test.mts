@@ -83,7 +83,8 @@ const CARDS = [
   { itemId: "gato.cat", direction: "toTarget", answers: [], note: null },
 ] as const satisfies StudyCard[];
 const ctx = (packId: string) => ({ params: Promise.resolve({ packId }) });
-const get = () => new Request("http://localhost/api/packs/es-en/study");
+const get = (query = "") =>
+  new Request(`http://localhost/api/packs/es-en/study${query}`);
 const post = (body: string) =>
   new Request("http://localhost/api/packs/es-en/study/deal", {
     method: "POST",
@@ -102,6 +103,7 @@ describe("studyShelfGet", () => {
 
         return Promise.resolve(SHELF);
       },
+      readFocusDeck: () => assert.fail("no deck asked for"),
     });
     const res = await GET(get(), ctx("es-en"));
 
@@ -115,6 +117,7 @@ describe("studyShelfGet", () => {
     const GET = studyShelfGet({
       currentUserId: guest,
       readStudyShelf: () => assert.fail("a guest has no shelf"),
+      readFocusDeck: () => assert.fail("a guest has no deck"),
     });
     const res = await GET(get(), ctx("es-en"));
 
@@ -126,10 +129,40 @@ describe("studyShelfGet", () => {
     const GET = studyShelfGet({
       currentUserId: signedIn,
       readStudyShelf: () => Promise.resolve(null),
+      readFocusDeck: () => Promise.resolve(null),
     });
-    const res = await GET(get(), ctx("xx-yy"));
+    const res = await GET(get("?deck=mixed"), ctx("xx-yy"));
 
     assert.equal(res.status, 404);
+  });
+
+  it("adds FOCUS TODAY's deck the app asks for, read for the account in the pack (#1213)", async () => {
+    const asked: unknown[] = [];
+    const GET = studyShelfGet({
+      currentUserId: signedIn,
+      readStudyShelf: () => Promise.resolve(SHELF),
+      readFocusDeck: (userId, packId, deck) => {
+        asked.push([userId, packId, deck]);
+
+        return Promise.resolve(SHELF.learning);
+      },
+    });
+    const res = await GET(get("?deck=slow"), ctx("es-en"));
+
+    assert.equal(res.status, 200);
+    assert.deepEqual(await res.json(), { ...SHELF, focusDeck: SHELF.learning });
+    assert.deepEqual(asked, [["u1", "es-en", "slow"]]);
+  });
+
+  it("answers 400 for a deck that isn't one of FOCUS TODAY's, without reading", async () => {
+    const GET = studyShelfGet({
+      currentUserId: signedIn,
+      readStudyShelf: () => assert.fail("not a deck"),
+      readFocusDeck: () => assert.fail("not a deck"),
+    });
+    const res = await GET(get("?deck=due"), ctx("es-en"));
+
+    assert.equal(res.status, 400);
   });
 });
 

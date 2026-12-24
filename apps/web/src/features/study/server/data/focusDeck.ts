@@ -1,6 +1,11 @@
+import {
+  type StudyDeck,
+  studyDeckOf,
+} from "@fluency-arcade/core/features/study/studyExercises";
+import type { FocusSet } from "@fluency-arcade/core/features/study/studySets";
 import { mixedUpIds } from "@fluency-arcade/core/features/wordbook/mixedUp";
 import { slowWordIds } from "@fluency-arcade/core/features/wordbook/slowWords";
-import { loadPack } from "@fluency-arcade/core/packs/index";
+import { isPackId, loadPack } from "@fluency-arcade/core/packs/index";
 import { cacheLife, cacheTag } from "next/cache";
 
 import { currentUserId } from "../../../../server/auth";
@@ -8,9 +13,6 @@ import { readRecentRows } from "../../../wordbook/server/data/recentRows";
 import { WORDBOOK_TAG } from "../../../wordbook/server/wordbookPage";
 
 import "server-only";
-
-/** FOCUS TODAY's linked decks (#1212): MIXED UP's and RIGHT BUT SLOW's. */
-export type FocusDeck = "mixed" | "slow";
 
 /**
  * A FOCUS TODAY deck's words for an account in one pack, worst first, as
@@ -20,7 +22,7 @@ export type FocusDeck = "mixed" | "slow";
 export async function readFocusDeck(
   userId: string,
   packId: string,
-  deck: FocusDeck,
+  deck: FocusSet,
 ): Promise<string[]> {
   const now = new Date();
   const [pack, rows] = await Promise.all([
@@ -34,13 +36,35 @@ export async function readFocusDeck(
 }
 
 /**
+ * A FOCUS TODAY deck (`readFocusDeck`) as study mode deals it, for the
+ * mobile app's study shelf route (#1213); null for a pack the server
+ * doesn't know.
+ */
+export async function readFocusStudyDeck(
+  userId: string,
+  packId: string,
+  deck: FocusSet,
+): Promise<StudyDeck | null> {
+  if (!isPackId(packId)) {
+    return null;
+  }
+
+  const [pack, itemIds] = await Promise.all([
+    loadPack(packId),
+    readFocusDeck(userId, packId, deck),
+  ]);
+
+  return studyDeckOf(pack, itemIds);
+}
+
+/**
  * The signed-in account's FOCUS TODAY deck (`readFocusDeck`), for
  * `/study/session?deck=mixed` and `?deck=slow`; none for a guest. Kept like
  * the Wordbook (`WORDBOOK_TAG`), so a session recorded brings it up to date.
  */
 export async function loadFocusDeck(
   packId: string,
-  deck: FocusDeck,
+  deck: FocusSet,
 ): Promise<string[]> {
   "use cache: private";
   cacheLife("minutes");
