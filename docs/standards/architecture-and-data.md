@@ -4,7 +4,7 @@ Part of the code standards; [`docs/standards.md`](../standards.md) is the index.
 
 ## Architecture and ADRs (§7)
 
-Follow every ADR in `docs/adr/`. A change that breaks one needs a new or updated ADR in the same PR, agreed with Matt. ADR 0004 lists directions not to bring back.
+Follow every ADR in `docs/adr/`. A change that breaks one needs a new or updated ADR in the same PR, agreed with Matt: a change to a rule an ADR states in words ("the same at every difficulty") updates that sentence in the same PR, so search `docs/adr/` for the rule's names (`arcadeGaps`, word mix) before committing. ADR 0004 lists directions not to bring back.
 
 - **No language specifics in game code** (ADR 0001). Words, gap sentences, system fallback fonts, text direction, word-break, feedback phrases and matching settings live in `packages/core/src/packs/<id>/` JSON; components never name a language, script or font (fonts are declared only in `src/fonts/`, ADR 0003).
 - **Pack content only through the registry** (`packages/core/src/packs/index.ts`; ADR 0007). Every item and prompt has an `id` that is never changed or reused; retire an item instead of deleting it.
