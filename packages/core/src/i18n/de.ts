@@ -13,13 +13,13 @@ import type { InterfaceText } from "./en.ts";
 export const de = {
   modes: {
     "word-strike": "Wortschlag",
-    "gap-guard": "Lückenwächter",
+    "gap-guard": "Lückenwart",
     "multiple-choice": "Multiple Choice",
     "sentence-building": "Satzbau",
     "matching-pairs": "Paare finden",
     "typing-race": "Lawinenlauf",
     listening: "Tanzduell",
-    numbers: "Fahrkartenschalter",
+    numbers: "Ticketbüro",
   },
   modesLabel: "Minispiel",
   days: {
@@ -985,7 +985,7 @@ export const de = {
       tripsPlayAria: {
         wordbies: "Wordbies spielen: {name}",
         listening: "Tanzduell spielen: {name}",
-        study: "Im Lückenwächter lernen: {name}",
+        study: "Im Lückenwart lernen: {name}",
       },
     },
     progress: {
