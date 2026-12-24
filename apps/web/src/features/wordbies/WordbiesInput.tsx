@@ -7,8 +7,9 @@ import { useId, useRef, useState } from "react";
 import { TextInput } from "@/components/ui/TextInput";
 import { EnterButton } from "@/features/duel/EnterButton";
 
+import { TypedStrip } from "./TypedStrip";
+
 import styles from "../duel/game.module.css";
-import k from "../duel/keyboard.module.css";
 import w from "./wordbies.module.css";
 
 /**
@@ -69,7 +70,11 @@ export function WordbiesInput({
   };
 
   return (
-    <div className={`${styles.controlStrip} ${w.strip}`}>
+    <TypedStrip
+      running={phase !== "idle"}
+      hint={caught ? t("switchKeyboard", { language }) : null}
+      hintId={hintId}
+    >
       <div className={w.typeRow}>
         {/* The two shakes are alike; taking turns replays it on every wrong answer. */}
         <span
@@ -101,12 +106,7 @@ export function WordbiesInput({
         )}
         <EnterButton disabled={phase !== "playing"} onPress={enter} />
       </div>
-      {caught && (
-        <p id={hintId} className={k.hint} role="status">
-          {t("switchKeyboard", { language })}
-        </p>
-      )}
-    </div>
+    </TypedStrip>
   );
 }
 
