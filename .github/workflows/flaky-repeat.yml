@@ -1,0 +1,127 @@
+# TEMPORARY (browser-test-failures): repeats the tests that failed at random, before and after the fix. Removed before review.
+name: Flaky repeat
+
+on:
+  push:
+    branches: [matthewalton/browser-test-failures]
+
+permissions:
+  contents: read
+
+jobs:
+  repeat:
+    name: ${{ matrix.case }} ${{ matrix.project }} (${{ matrix.version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [before, after]
+        case: [size, anki, wordbook-cache, gap-guard, progress]
+        include:
+          - case: size
+            project: desktop
+            spec: e2e/study.spec.ts
+            grep: "slider deals fewer cards"
+            repeat: 300
+          - case: anki
+            project: desktop
+            spec: e2e/study.spec.ts
+            grep: "Anki export downloads"
+            repeat: 300
+          - case: wordbook-cache
+            project: phone
+            spec: e2e/wordbookCache.spec.ts
+            grep: "stays cached until a game records"
+            repeat: 80
+          - case: gap-guard
+            project: phone
+            spec: e2e/layout.spec.ts
+            grep: "keep their text size and height"
+            repeat: 300
+          - case: progress
+            project: phone
+            spec: e2e/progress.spec.ts
+            grep: "misses go into the Wordbook"
+            repeat: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: The tests as on main
+        if: matrix.version == 'before'
+        run: git checkout cd6e53966 -- apps/web/e2e apps/web/src/app/opengraph-image.tsx
+
+      - uses: ./.github/actions/setup
+
+      - name: Playwright version
+        id: playwright
+        run: echo "version=$(pnpm --filter @fluency-arcade/web exec playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+
+      - name: Cache the browser
+        id: browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ matrix.project == 'desktop' && 'chromium' || 'webkit' }}-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+
+      - name: Install the browser
+        if: steps.browsers.outputs.cache-hit != 'true'
+        run: pnpm --filter @fluency-arcade/web exec playwright install --with-deps ${{ matrix.project == 'desktop' && 'chromium' || 'webkit' }}
+
+      - name: Install the browser's system libraries
+        if: steps.browsers.outputs.cache-hit == 'true'
+        run: pnpm --filter @fluency-arcade/web exec playwright install-deps ${{ matrix.project == 'desktop' && 'chromium' || 'webkit' }}
+
+      - name: Repeat
+        run: pnpm test:e2e --project=${{ matrix.project }} --repeat-each=${{ matrix.repeat }} --workers=4 --reporter=dot ${{ matrix.spec }} -g "${{ matrix.grep }}"
+        env:
+          BETTER_AUTH_SECRET: ci-placeholder-not-a-secret-0123456789abcdef
+
+      - name: Upload traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: traces-${{ matrix.case }}-${{ matrix.version }}
+          path: apps/web/test-results/
+          retention-days: 3
+
+  suite:
+    name: Whole suite ${{ matrix.project }} ${{ matrix.shard }}/2 (after)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+        project: [desktop, phone]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - name: Playwright version
+        id: playwright
+        run: echo "version=$(pnpm --filter @fluency-arcade/web exec playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+      - name: Cache the browser
+        id: browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ matrix.project == 'desktop' && 'chromium' || 'webkit' }}-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+      - name: Install the browser
+        if: steps.browsers.outputs.cache-hit != 'true'
+        run: pnpm --filter @fluency-arcade/web exec playwright install --with-deps ${{ matrix.project == 'desktop' && 'chromium' || 'webkit' }}
+      - name: Install the browser's system libraries
+        if: steps.browsers.outputs.cache-hit == 'true'
+        run: pnpm --filter @fluency-arcade/web exec playwright install-deps ${{ matrix.project == 'desktop' && 'chromium' || 'webkit' }}
+      - name: Browser tests
+        run: pnpm test:e2e --project=${{ matrix.project }} --shard=${{ matrix.shard }}/2
+        env:
+          BETTER_AUTH_SECRET: ci-placeholder-not-a-secret-0123456789abcdef
+      - name: Upload traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: traces-suite-${{ matrix.project }}-${{ matrix.shard }}
+          path: apps/web/test-results/
+          retention-days: 3
