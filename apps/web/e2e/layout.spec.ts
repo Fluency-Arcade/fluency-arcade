@@ -2262,18 +2262,28 @@ for (const meta of learnCourses()) {
   });
 }
 
-// Letter soup (#1290): HARD's pot is the biggest, 7 by 7, with six clues under it.
+// Letter soup (#1290): HARD's pot is the biggest, 7 by 7, with six clues
+// under it. A whole phone screen, then the page a phone's browser leaves
+// with its bars showing (iPhone 13, iPhone SE), where the stall has no room,
+// and the smallest phone.
 for (const phone of [
   { width: 390, height: 844 },
-  { width: 320, height: 640 },
+  { width: 390, height: 664 },
+  { width: 375, height: 553 },
+  { width: 320, height: 568 },
 ]) {
-  test(`Letter soup's HARD pot fits a ${String(phone.width)}x${String(phone.height)} phone with every letter 40px or more`, async ({
+  test(`Letter soup's HARD pot, its six clues and the TIME UP band fit a ${String(phone.width)}x${String(phone.height)} phone, every letter 40px or more`, async ({
     page,
   }) => {
-    const { side } = LETTER_SOUP.pots.hard;
+    const { side, timeMs } = LETTER_SOUP.pots.hard;
     const cells = page
       .getByRole("group", { name: t("letterSoup.potAria", { side }) })
       .getByRole("button");
+    /** How far an element's bottom edge is below the window's. */
+    const below = (part: Locator) =>
+      part.evaluate(
+        (el) => el.getBoundingClientRect().bottom - window.innerHeight,
+      );
 
     await page.setViewportSize(phone);
     await page.clock.install();
@@ -2297,15 +2307,22 @@ for (const phone of [
     expect(Math.round(smallest)).toBeGreaterThanOrEqual(40);
     expect(await scrollsSideways(page)).toBe(false);
 
-    // On the taller phone the six clues show whole under the pot, with nothing to scroll to.
-    if (phone.height >= 844) {
-      const below = await page
-        .getByRole("list", { name: en.letterSoup.cluesLabel })
-        .evaluate(
-          (clues) => clues.getBoundingClientRect().bottom - window.innerHeight,
-        );
+    // The six clues show whole under the pot while the bowl's time runs, with nothing to scroll to.
+    const clues = page.getByRole("list", { name: en.letterSoup.cluesLabel });
 
-      expect(below).toBeLessThanOrEqual(0);
-    }
+    expect(await below(clues)).toBeLessThanOrEqual(0);
+
+    // TIME UP is read on every phone, on the stall's wall or along the pot's rim, above the letters, and the clues stay where they were.
+    await page.clock.pauseAt(await page.evaluate(() => Date.now() + 50));
+    await page.clock.fastForward(timeMs + 200);
+    const band = page.getByRole("status").filter({ hasText: en.timeUp });
+
+    await expect(band).toBeInViewport({ ratio: 1 });
+    expect(
+      await band.evaluate((el) => el.getBoundingClientRect().bottom),
+    ).toBeLessThanOrEqual(
+      await cells.first().evaluate((el) => el.getBoundingClientRect().top),
+    );
+    expect(await below(clues)).toBeLessThanOrEqual(0);
   });
 }
