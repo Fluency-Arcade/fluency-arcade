@@ -39,6 +39,7 @@ const wordbie = (answer: string): Wordbie => {
     walkMs: 10_000,
     tagLevel: 0,
     showsAnswer: true,
+    fillsIn: true,
   };
 };
 

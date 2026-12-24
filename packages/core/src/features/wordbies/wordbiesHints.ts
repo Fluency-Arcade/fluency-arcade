@@ -20,14 +20,14 @@ export const letterCount = (answer: string): number =>
  * How many of a Wordbie's answer letters (`round.reveal`, counted by
  * grapheme) its tag shows at `at`: none for the first `hintFrom` of its walk,
  * then one more at even steps, so the last is still hidden at Stik. None
- * ever on a tag that doesn't show its answer (PICK, #977).
+ * ever on a tag that doesn't fill in (PICK, #977, or HARD, #1252).
  */
 export function hintLetters(wordbie: Wordbie, at: number): number {
   const letters = letterCount(wordbie.round.reveal.text);
   const from = wordbie.walkMs * WORDBIES.hintFrom;
   const walked = at - wordbie.spawnAt;
 
-  if (!wordbie.showsAnswer || letters < 2 || walked < from) {
+  if (!wordbie.fillsIn || letters < 2 || walked < from) {
     return 0;
   }
 
@@ -41,7 +41,7 @@ export function nextHintAt(wordbie: Wordbie, at: number): number {
   const letters = letterCount(wordbie.round.reveal.text);
   const shown = hintLetters(wordbie, at);
 
-  if (!wordbie.showsAnswer || shown >= letters - 1) {
+  if (!wordbie.fillsIn || shown >= letters - 1) {
     return Infinity;
   }
 

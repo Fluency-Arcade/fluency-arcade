@@ -15,6 +15,7 @@ import {
   wordbiesReducer,
   type WordbiesState,
 } from "./wordbies.ts";
+import { wordbiesMode } from "./wordbiesMode.ts";
 import { tagLevelAt } from "./wordbiesTags.ts";
 
 const round = (id: string): Round => ({
@@ -34,8 +35,7 @@ const play = (...actions: WordbiesAction[]): WordbiesState =>
     // In the countdown, where GO can start the run.
     wordbiesReducer(initialWordbies(), {
       type: "countdown",
-      difficulty: "normal",
-      answerBy: "type",
+      mode: wordbiesMode("normal"),
     }),
   );
 
@@ -62,6 +62,7 @@ describe("tag levels", () => {
     walkMs,
     tagLevel,
     showsAnswer: true,
+    fillsIn: true,
   });
 
   it("puts the first Wordbie's tag on the lowest level", () => {

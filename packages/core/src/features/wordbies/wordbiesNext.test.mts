@@ -14,6 +14,7 @@ import {
   type WordbiesAction,
   wordbiesReducer,
 } from "./wordbies.ts";
+import { wordbiesMode } from "./wordbiesMode.ts";
 import { nextVisibleAt } from "./wordbiesNext.ts";
 
 const round = (id: string, answer = `${id}!`): Round => ({
@@ -33,8 +34,7 @@ const play = (...actions: WordbiesAction[]) =>
     // In the countdown, where GO can start the run.
     wordbiesReducer(initialWordbies(), {
       type: "countdown",
-      difficulty: "normal",
-      answerBy: "type",
+      mode: wordbiesMode("normal"),
     }),
   );
 
