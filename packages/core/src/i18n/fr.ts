@@ -1319,8 +1319,6 @@ export const fr = {
       sketched: "ESQUISSÉS {n, number}",
       blank: "VIDES {n, number}",
     },
-    empty:
-      "Joue une partie ou étudie un thème. Les mots que tu rencontres sont esquissés, ceux que tu connais sont peints.",
     close: "Fermer",
   },
   learn: {

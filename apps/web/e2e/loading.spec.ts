@@ -376,9 +376,14 @@ guest(
   },
 );
 
-/** The gallery's first and last frames as `main` shows them, each with its picture, and each given row under it (#1292). */
-const galleryFrames = (page: Page, count: number, rows: string[] = []) => {
-  const frames = page.getByRole("main").locator("li");
+/** The gallery's first and last frames (`main`'s `frame` elements), each with its picture, and each given row under it (#1292). */
+const galleryFrames = (
+  page: Page,
+  frame: string,
+  count: number,
+  rows: string[] = [],
+) => {
+  const frames = page.getByRole("main").locator(frame);
 
   return [0, count - 1].flatMap((nth) => [
     { at: frames.nth(nth), nth, sides: ALL_SIDES },
@@ -396,31 +401,38 @@ const galleryFrames = (page: Page, count: number, rows: string[] = []) => {
   ]);
 };
 
-signedIn(
-  "Gallery: the frames, their pictures and STUDY's row don't move",
-  async ({ page, browser, signedIn: player }) => {
-    // A word met, so the frames aren't under a new account's one line.
-    await seedHistory(player.id, [{ daysAgo: 1, rounds: [right(WORDS[0])] }]);
-    await page.goto("/wordbook/gallery");
+// A new account's blank frames too: nothing only it sees stands over them.
+for (const met of [true, false]) {
+  signedIn(
+    `Gallery${met ? "" : ", nothing answered yet"}: the frames, their pictures and STUDY's row don't move`,
+    async ({ page, browser, signedIn: player }) => {
+      if (met) {
+        await seedHistory(player.id, [
+          { daysAgo: 1, rounds: [right(WORDS[0])] },
+        ]);
+      }
 
-    const frames = page
-      .getByRole("list", { name: en.gallery.framesLabel })
-      .getByRole("listitem");
+      await page.goto("/wordbook/gallery");
 
-    await expectHydrated(frames.first().getByRole("button"));
-    await expectNoShift(
-      page,
-      browser,
-      "/wordbook/gallery",
-      galleryFrames(page, await frames.count(), [
-        // STUDY's row, by its link.
-        ":scope > span:has(> a)",
-      ]),
-      // Its own line: "Loading the gallery".
-      { status: false },
-    );
-  },
-);
+      const frames = page
+        .getByRole("list", { name: en.gallery.framesLabel })
+        .getByRole("listitem");
+
+      await expectHydrated(frames.first().getByRole("button"));
+      await expectNoShift(
+        page,
+        browser,
+        "/wordbook/gallery",
+        galleryFrames(page, "li", await frames.count(), [
+          // STUDY's row, by its link.
+          ":scope > span:has(> a)",
+        ]),
+        // Its own line: "Loading the gallery".
+        { status: false },
+      );
+    },
+  );
+}
 
 guest(
   "Gallery as a guest: the blank frames don't move",
@@ -430,11 +442,18 @@ guest(
       page.getByRole("main").getByText(en.wordbook.guestTitle),
     ).toBeVisible();
 
+    // The dimmed frames; the sign-in ask lies over them in an item of its own.
+    const frame = "li[inert]";
+
     await expectNoShift(
       page,
       browser,
       "/wordbook/gallery",
-      galleryFrames(page, await page.getByRole("main").locator("li").count()),
+      galleryFrames(
+        page,
+        frame,
+        await page.getByRole("main").locator(frame).count(),
+      ),
       { status: false },
     );
   },

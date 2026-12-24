@@ -65,15 +65,6 @@
   width: 200px;
 }
 
-/* Over the frames while no word is met. */
-.hint {
-  max-width: 640px;
-  margin: 0;
-  font-family: var(--font-words);
-  font-size: 16px;
-  line-height: 1.4;
-}
-
 /* ---------- The frames ---------- */
 
 .frames {

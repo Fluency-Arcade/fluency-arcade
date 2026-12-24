@@ -1540,9 +1540,6 @@ export const en = {
       sketched: "SKETCHED {n, number}",
       blank: "BLANK {n, number}",
     },
-    /** Over the frames while no word is met. */
-    empty:
-      "Play a game or study a topic. Words you meet are sketched in, words you know are painted.",
     close: "Close",
   },
   /** The public language page (`/learn/korean`). Counts and samples come from the pack. */

@@ -1269,8 +1269,6 @@ export const es = {
       sketched: "EN BOCETO {n, number}",
       blank: "EN BLANCO {n, number}",
     },
-    empty:
-      "Juega una partida o estudia un tema. Las palabras que encuentras se dibujan a lápiz y las que sabes se pintan.",
     close: "Cerrar",
   },
   learn: {

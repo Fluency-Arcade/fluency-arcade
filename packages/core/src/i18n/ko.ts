@@ -1286,8 +1286,6 @@ export const ko = {
       sketched: "스케치 {n, number}",
       blank: "빈칸 {n, number}",
     },
-    empty:
-      "게임을 하거나 주제를 공부해 보세요. 만난 단어는 연필로 스케치되고, 아는 단어는 색이 칠해져요.",
     close: "닫기",
   },
   learn: {

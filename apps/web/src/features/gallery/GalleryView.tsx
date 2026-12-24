@@ -18,8 +18,7 @@ import g from "./gallery.module.css";
 /**
  * An account's gallery in the chosen pack (#1292): the pack's language and
  * how many pictures are finished, then a frame per offered topic, in the
- * topics' order, so no frame moves from visit to visit. While no word is
- * met, one line over the frames says how they fill.
+ * topics' order, so no frame moves from visit to visit.
  */
 export function GalleryView({ topics }: { topics: readonly GalleryTopic[] }) {
   const t = useTranslations();
@@ -42,9 +41,6 @@ export function GalleryView({ topics }: { topics: readonly GalleryTopic[] }) {
           of: topics.length,
         })}
       />
-      {topics.every((at) => at.met === 0) && (
-        <p className={g.hint}>{t("gallery.empty")}</p>
-      )}
       <ul className={g.frames} aria-label={t("gallery.framesLabel")}>
         {topics.map((at) => (
           <Frame

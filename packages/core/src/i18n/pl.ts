@@ -1272,8 +1272,6 @@ export const pl = {
       sketched: "NASZKICOWANE {n, number}",
       blank: "PUSTE {n, number}",
     },
-    empty:
-      "Zagraj w grę albo poucz się tematu. Poznane słowa są szkicowane ołówkiem, a te, które znasz, malowane.",
     close: "Zamknij",
   },
   learn: {

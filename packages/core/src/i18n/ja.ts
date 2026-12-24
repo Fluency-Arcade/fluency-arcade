@@ -1297,8 +1297,6 @@ export const ja = {
       sketched: "下書き {n, number}",
       blank: "空白 {n, number}",
     },
-    empty:
-      "ゲームで遊ぶか、トピックを学習しましょう。出会った単語は下書きされ、覚えた単語には色がつきます。",
     close: "閉じる",
   },
   learn: {

@@ -1276,8 +1276,6 @@ export const de = {
       sketched: "SKIZZIERT {n, number}",
       blank: "LEER {n, number}",
     },
-    empty:
-      "Spiel eine Runde oder lerne ein Thema. Wörter, die dir begegnen, werden skizziert, und Wörter, die du kannst, gemalt.",
     close: "Schließen",
   },
   learn: {
