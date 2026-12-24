@@ -141,6 +141,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     gap: 20,
+    // Room for CONTINUE's shadow and a gap under BACK when it scrolls.
+    paddingVertical: 12,
   },
   title: {
     fontFamily: fonts.pixelBold,
