@@ -7,6 +7,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { graphemes } from "@fluency-arcade/core/lib/graphemes";
 import { getPackShell, loadPack } from "@fluency-arcade/core/packs/index";
 
 import {
@@ -16,6 +17,7 @@ import {
   learnGamePath,
   learnGamePaths,
   learnGames,
+  soupSamples,
   ticketSamples,
 } from "./learnGamePage.ts";
 import { learnCourses } from "./learnPage.ts";
@@ -24,12 +26,13 @@ const pack = await loadPack("ko-en");
 const englishForKorean = getPackShell("en-ko").meta;
 
 describe("learnGames", () => {
-  it("is Wordbies and every ARCADE minigame the pack deals, in the ARCADE page's order", () => {
+  it("is Wordbies, every ARCADE minigame the pack deals and Letter soup, in the ARCADE page's order", () => {
     assert.deepEqual(learnGames(pack), [
       "wordbies",
       "typing-race",
       "listening",
       "numbers",
+      "letter-soup",
     ]);
   });
 
@@ -40,6 +43,7 @@ describe("learnGames", () => {
       "wordbies",
       "typing-race",
       "numbers",
+      "letter-soup",
     ]);
   });
 });
@@ -154,5 +158,26 @@ describe("ticketSamples", () => {
 
   it("gives each sample its own id", () => {
     assert.equal(new Set(samples.map((s) => s.id)).size, samples.length);
+  });
+});
+
+describe("soupSamples", () => {
+  it("shows three clues, each a meaning and the word EASY's pot hides for it", () => {
+    const samples = soupSamples(pack);
+
+    assert.equal(samples.length, 3);
+
+    for (const s of samples) {
+      assert.equal(s.word.lang, "ko");
+      assert.equal(s.meaning.lang, "en");
+      assert.ok(graphemes(s.word.text).length <= 5);
+      assert.doesNotMatch(s.word.text, /[\s(]/);
+    }
+  });
+
+  it("names each word once", () => {
+    const words = soupSamples(pack).map((s) => s.word.text);
+
+    assert.equal(new Set(words).size, 3);
   });
 });

@@ -1,14 +1,18 @@
-import { WORDBIES_ID } from "@fluency-arcade/core/config/game";
+import { LETTER_SOUP_ID, WORDBIES_ID } from "@fluency-arcade/core/config/game";
+import { LETTER_SOUP } from "@fluency-arcade/core/config/letterSoup";
 import {
   ARCADE_GAMES,
   type ArcadeGame,
   arcadeMinigamesDealt,
 } from "@fluency-arcade/core/features/arcade/arcadeGames";
+import { potWords } from "@fluency-arcade/core/features/letter-soup/soupWords";
 import { GAME_SLUGS } from "@fluency-arcade/core/game/gamePaths";
 import { startNumberDraw } from "@fluency-arcade/core/game/minigames/numbers/numberPrompts";
+import { buildRound } from "@fluency-arcade/core/game/minigames/word-strike/wordStrikeRounds";
 import type { LangText } from "@fluency-arcade/core/game/types";
+import { withoutClarifier } from "@fluency-arcade/core/lib/matching";
 import { seededRandom } from "@fluency-arcade/core/lib/random";
-import { loadPack } from "@fluency-arcade/core/packs/index";
+import { askableWords, loadPack } from "@fluency-arcade/core/packs/index";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 
 import { numberSayer } from "../../game/minigames/numbers/sayNumber.ts";
@@ -27,11 +31,13 @@ import {
  * game's slug, so it matches the game's own `/arcade/<slug>`.
  */
 
-/** The ARCADE games a pack has a page for, in the ARCADE page's order: Wordbies and every minigame it deals. */
+/** The ARCADE games a pack has a page for, in the ARCADE page's order: Wordbies, every minigame it deals, and Letter soup. */
 export function learnGames(pack: LanguagePack): ArcadeGame[] {
   const dealt: readonly string[] = arcadeMinigamesDealt(pack);
 
-  return ARCADE_GAMES.filter((g) => g === WORDBIES_ID || dealt.includes(g));
+  return ARCADE_GAMES.filter(
+    (g) => g === WORDBIES_ID || g === LETTER_SOUP_ID || dealt.includes(g),
+  );
 }
 
 export const learnGamePath = (course: LearnCourse, game: ArcadeGame) =>
@@ -128,4 +134,35 @@ export function ticketSamples(pack: LanguagePack): TicketSample[] {
   }
 
   return [...samples.values()];
+}
+
+const SOUP_SAMPLES = 3;
+
+/** A Letter soup clue: a word's meaning, and the word as the pot hides it found. */
+export interface SoupSample {
+  id: string;
+  meaning: LangText;
+  word: LangText;
+}
+
+/**
+ * Letter soup's samples: the clues of the pack's first words EASY's pot can
+ * hide, in pack order, so every build shows the same ones.
+ */
+export function soupSamples(pack: LanguagePack): SoupSample[] {
+  return potWords(pack, askableWords(pack), LETTER_SOUP.pots.easy.side)
+    .slice(0, SOUP_SAMPLES)
+    .map(({ item }) => {
+      const { prompt, reveal } = buildRound(
+        pack,
+        { direction: "toTarget", difficulty: "easy" },
+        item,
+      );
+
+      return {
+        id: item.id,
+        meaning: prompt,
+        word: { ...reveal, text: withoutClarifier(reveal.text) },
+      };
+    });
 }

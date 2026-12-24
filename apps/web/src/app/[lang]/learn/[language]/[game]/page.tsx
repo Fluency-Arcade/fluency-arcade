@@ -9,11 +9,13 @@ import {
   learnGameFor,
   learnGameParams,
   learnGamePath,
+  soupSamples,
   ticketSamples,
 } from "@/features/learn/learnGamePage";
 import { LearnGameScreen } from "@/features/learn/LearnGameScreen";
 import { learnContent, learnLang } from "@/features/learn/learnPage";
 import { learnShellParams } from "@/features/learn/learnShellParams";
+import { LearnSoup } from "@/features/learn/LearnSoup";
 import { LearnTickets } from "@/features/learn/LearnTickets";
 import { LearnWords } from "@/features/learn/LearnWords";
 import { learnGameMetadata } from "@/lib/seo";
@@ -82,6 +84,8 @@ async function LearnGame({ params }: { params: Params }) {
       sample={
         game === "numbers" ? (
           <LearnTickets lang={lang} samples={ticketSamples(pack)} />
+        ) : game === "letter-soup" ? (
+          <LearnSoup lang={lang} samples={soupSamples(pack)} />
         ) : (
           <LearnWords
             lang={lang}
