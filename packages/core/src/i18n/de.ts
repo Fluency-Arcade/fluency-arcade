@@ -814,6 +814,8 @@ export const de = {
       solid: "SICHER",
       scene: "SZENE",
       missed: "LETZTES SPIEL",
+      mixed: "VERWECHSELT",
+      slow: "LANGSAM",
     },
     board: {
       title: "Lernoptionen",
@@ -835,6 +837,8 @@ export const de = {
         justMet: "ein- oder zweimal gesehen",
         solid: "die kannst du",
         missed: "in deinem letzten Spiel verpasst",
+        mixed: "die verwechselst du",
+        slow: "richtig, aber du brauchst lange",
       },
       noGame: "Spiele zuerst ein Spiel",
       noneMissed: "Im letzten Spiel nichts verpasst",
@@ -988,6 +992,15 @@ export const de = {
         listening: "Tanzduell spielen: {name}",
         study: "Im Lückenwart lernen: {name}",
       },
+      mixedTitle: "VERWECHSELT",
+      mixedPair: "<a>{a}</a> · <b>{b}</b>",
+      mixedTimes: "{n, plural, one {# MAL} other {# MAL}}",
+      mixedStudyAria: "Wörter lernen, die du verwechselst: {a} und {b}",
+      slowTitle: "RICHTIG, ABER LANGSAM",
+      slowCount: "{n, plural, one {# WORT} other {# WÖRTER}}",
+      slowest: "<word>{word}</word> · {seconds}",
+      slowStudyAria:
+        "{n, plural, one {Das Wort lernen, bei dem du lange brauchst} other {Die # Wörter lernen, bei denen du lange brauchst}}",
     },
     progress: {
       title: "FORTSCHRITT",

@@ -800,6 +800,8 @@ export const es = {
       solid: "SABIDAS",
       scene: "ESCENA",
       missed: "ÚLTIMA PARTIDA",
+      mixed: "CONFUNDIDAS",
+      slow: "BIEN PERO LENTO",
     },
     board: {
       title: "Opciones de estudio",
@@ -821,6 +823,8 @@ export const es = {
         justMet: "vistas una o dos veces",
         solid: "estas ya las sabes",
         missed: "falladas en tu última partida",
+        mixed: "las confundes entre sí",
+        slow: "bien, pero tardas en responder",
       },
       noGame: "Juega primero una partida",
       noneMissed: "Nada fallado en la última partida",
@@ -982,6 +986,15 @@ export const es = {
         listening: "Jugar Duelo de baile: {name}",
         study: "Estudiar con Guardián de huecos: {name}",
       },
+      mixedTitle: "CONFUNDIDAS",
+      mixedPair: "<a>{a}</a> · <b>{b}</b>",
+      mixedTimes: "{n, plural, one {# VEZ} other {# VECES}}",
+      mixedStudyAria: "Estudiar las palabras que confundes: {a} y {b}",
+      slowTitle: "BIEN PERO LENTO",
+      slowCount: "{n, plural, one {# PALABRA} other {# PALABRAS}}",
+      slowest: "<word>{word}</word> · {seconds}",
+      slowStudyAria:
+        "Estudiar {n, plural, one {la palabra} other {las # palabras}} que respondes despacio",
     },
     progress: {
       title: "PROGRESO",

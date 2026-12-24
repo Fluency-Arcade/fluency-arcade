@@ -43,6 +43,7 @@ import { z } from "zod";
 import { readWordNotes } from "../../../server/data/notes";
 import { readAnsweredIds } from "./data/answered";
 import { readAnswerRows } from "./data/due";
+import { readFocusDeck } from "./data/focusDeck";
 import { readLastGame } from "./data/lastGame";
 
 import "server-only";
@@ -138,6 +139,10 @@ async function setIds(
       );
     }
 
+    case "mixed":
+    case "slow":
+      return dealOf(await readFocusDeck(userId, packId, set));
+
     default: {
       const unhandled: never = set;
 
@@ -146,7 +151,7 @@ async function setIds(
   }
 }
 
-/** Each set's session size when the deal names none (an app build from before #1094): DUE and the Wordbook's decks `STUDY.dueSession`, NEW WORDS `STUDY.newSession`, a scene and MISSED all of theirs. */
+/** Each set's session size when the deal names none (an app build from before #1094): DUE and the Wordbook's decks `STUDY.dueSession`, NEW WORDS `STUDY.newSession`, a scene, MISSED and FOCUS TODAY's decks all of theirs. */
 const SET_SIZES = {
   due: STUDY.dueSession,
   new: STUDY.newSession,
@@ -156,6 +161,8 @@ const SET_SIZES = {
   solid: STUDY.dueSession,
   scene: Infinity,
   missed: Infinity,
+  mixed: Infinity,
+  slow: Infinity,
 } as const satisfies Record<Deal["set"], number>;
 
 /**
@@ -166,7 +173,8 @@ const SET_SIZES = {
  * LEARNING items, JUST MET (the NEW label's) and SOLID the most recently
  * answered of theirs, in either direction; SCENE deals a scene's words and
  * MISSED the missed words it is handed (or, with none, LAST GAME's), the
- * pack has, shuffled. A shuffled set keeps its first card first, the one
+ * pack has, shuffled; MIXED UP and RIGHT BUT SLOW (#1212) deal FOCUS
+ * TODAY's mixed-up or slow words, worst first. A shuffled set keeps its first card first, the one
  * the study screen previews. Each deals the session's `size` (#1090), or
  * its own size (`SET_SIZES`). Gap Guard and Sentence building deal the
  * same way from the set's words they can ask (#882), and with a topic

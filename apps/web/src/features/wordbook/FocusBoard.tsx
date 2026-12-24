@@ -7,6 +7,8 @@ import { useTranslations } from "next-intl";
 import { useId } from "react";
 
 import { DuePractice } from "./DuePractice";
+import { MixedUp } from "./MixedUp";
+import { RightButSlow } from "./RightButSlow";
 import { TripsYouUp } from "./TripsYouUp";
 import { TroubleWords } from "./TroubleWords";
 import { WeakestTopic } from "./WeakestTopic";
@@ -17,8 +19,8 @@ import w from "./wordbook.module.css";
 /**
  * FOCUS TODAY (round 56, option F, boards Wb56FDesk and Wb56FPhone): one
  * wide PRACTISE N DUE over the DUE items, then the trouble words and the
- * weakest topic (#1033) and the way that trips the player up (#592),
- * each left out when there is none. A new
+ * weakest topic (#1033), the way that trips the player up (#592), and
+ * the words mixed up and slow (#1212), each left out when there is none. A new
  * account, with nothing answered: a line and PLAY.
  */
 export function FocusBoard({
@@ -46,6 +48,8 @@ export function FocusBoard({
           <TroubleWords trouble={today.trouble} />
           {today.weakTopic && <WeakestTopic weak={today.weakTopic} />}
           {today.weakWay && <TripsYouUp weak={today.weakWay} />}
+          {today.mixedUp && <MixedUp pair={today.mixedUp} />}
+          {today.slow && <RightButSlow slow={today.slow} />}
         </>
       ) : (
         <>

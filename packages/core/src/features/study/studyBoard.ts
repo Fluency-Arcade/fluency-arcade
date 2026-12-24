@@ -40,8 +40,11 @@ export const BOARD_ROWS = [
 ] as const;
 export type BoardRow = (typeof BOARD_ROWS)[number];
 
-/** The deck a link opened the screen on: a story mode scene's, or a game over's missed words (LAST GAME's, over the shelf's). */
-type BoardLink = { set: "scene" | "missed"; deck: StudyDeck };
+/** The deck a link opened the screen on: a story mode scene's, a game over's missed words (LAST GAME's, over the shelf's), or FOCUS TODAY's mixed-up or slow words (#1212). */
+type BoardLink = {
+  set: "scene" | "missed" | "mixed" | "slow";
+  deck: StudyDeck;
+};
 
 /** What START plays: the deck, the topic it is narrowed to (none: ALL), its direction, the exercise and how many cards. */
 export type StudyChoice = {
@@ -52,9 +55,9 @@ export type StudyChoice = {
   size: number;
 };
 
-/** DECK's values, in order: a story mode scene's when the screen was opened from one, then LAST GAME and the shelf's own. */
+/** DECK's values, in order: a story mode scene's, MIXED UP's or RIGHT BUT SLOW's when the screen was opened from one, then LAST GAME and the shelf's own. */
 export const boardSets = (link: StudySet | null): StudySet[] => [
-  ...(link === "scene" ? (["scene"] as const) : []),
+  ...(link === "scene" || link === "mixed" || link === "slow" ? [link] : []),
   "missed",
   ...SHELF_SETS,
 ];
@@ -128,7 +131,7 @@ const NO_GAME: StudyDeck = { ...NO_WORDS, topics: {} };
 /**
  * A deck as the board deals it: DUE in the direction (BOTH's own), NEW
  * WORDS at the difficulty, LAST GAME a game over's link's (which wins) or
- * the shelf's, and a scene's from its link. Null when the shelf didn't
+ * the shelf's, and a scene's, MIXED UP's and RIGHT BUT SLOW's from their link. Null when the shelf didn't
  * load (counts unknown: START still deals).
  */
 function boardDeck(
@@ -154,6 +157,8 @@ function boardDeck(
     case "missed":
       return shelf.lastGame ?? NO_GAME;
     case "scene":
+    case "mixed":
+    case "slow":
       return null;
     default:
       return shelf[set];

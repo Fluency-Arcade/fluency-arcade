@@ -2,7 +2,9 @@ import { WORDBOOK } from "../../config/game.ts";
 import type { StatsAnswer } from "./wordHistory.ts";
 
 /** A game's typical speed: the median time of its timed right answers; null with none. */
-export function typicalMs(answers: readonly StatsAnswer[]): number | null {
+export function typicalMs(
+  answers: readonly Pick<StatsAnswer, "outcome" | "answerMs">[],
+): number | null {
   const times = answers
     .flatMap((s) =>
       s.outcome === "correct" && s.answerMs !== null ? [s.answerMs] : [],

@@ -2,11 +2,12 @@ import { isCount, isRecord } from "../../lib/jsonGuards.ts";
 import { TOPICS } from "../../packs/topics.ts";
 import type { DueItem } from "./dueToday.ts";
 import { FOCUS_KINDS, type FocusKind } from "./focusKinds.ts";
+import type { MixedPair } from "./mixedUp.ts";
 import type { ProgressWeek } from "./progressWeeks.ts";
 import type { TroubleWord } from "./troubleWords.ts";
 import type { WeakTopic } from "./weakestTopic.ts";
 import { WEAK_WAYS, type WeakWay } from "./weakWay.ts";
-import type { FocusToday, WordbookBoards } from "./wordbook.ts";
+import type { FocusToday, SlowWords, WordbookBoards } from "./wordbook.ts";
 
 const isFocusKind = (v: unknown): v is FocusKind =>
   FOCUS_KINDS.some((k) => k === v);
@@ -41,10 +42,27 @@ const isWeakWay = (v: unknown): v is WeakWay =>
   isPercent(v.right) &&
   isPercent(v.rest);
 
-/** FOCUS TODAY but its weak way, which a server from before TRIPS YOU UP (#1211) leaves out. */
+const isMixedPair = (v: unknown): v is MixedPair =>
+  isRecord(v) &&
+  Array.isArray(v.itemIds) &&
+  v.itemIds.length === 2 &&
+  v.itemIds.every((id) => typeof id === "string") &&
+  isCount(v.times);
+
+const isSlowWords = (v: unknown): v is SlowWords =>
+  isRecord(v) &&
+  isCount(v.count) &&
+  isRecord(v.slowest) &&
+  typeof v.slowest.itemId === "string" &&
+  typeof v.slowest.typicalMs === "number";
+
+/** The parts a server from before them leaves out: TRIPS YOU UP (#1211), MIXED UP and RIGHT BUT SLOW (#1212). */
+type Later = "weakWay" | "mixedUp" | "slow";
+
+/** FOCUS TODAY but its later parts (`Later`). */
 const isTodayRest = (
   v: unknown,
-): v is Omit<FocusToday, "weakWay"> & { weakWay?: unknown } =>
+): v is Omit<FocusToday, Later> & Partial<Record<Later, unknown>> =>
   isRecord(v) &&
   Array.isArray(v.due) &&
   v.due.every(isDueItem) &&
@@ -54,16 +72,21 @@ const isTodayRest = (
   (v.weakTopic === null || isWeakTopic(v.weakTopic));
 
 /**
- * FOCUS TODAY, a weak way sent null, not at all, or in a shape this core
- * doesn't know (a way a later release adds) read as none, so only TRIPS
- * YOU UP is left out; undefined when the rest doesn't read.
+ * FOCUS TODAY, a later part sent null, not at all, or in a shape this core
+ * doesn't know (a way a later release adds) read as none, so only that
+ * part is left out; undefined when the rest doesn't read.
  */
 function todayFromJson(v: unknown): FocusToday | undefined {
   if (!isTodayRest(v)) {
     return undefined;
   }
 
-  return { ...v, weakWay: isWeakWay(v.weakWay) ? v.weakWay : null };
+  return {
+    ...v,
+    weakWay: isWeakWay(v.weakWay) ? v.weakWay : null,
+    mixedUp: isMixedPair(v.mixedUp) ? v.mixedUp : null,
+    slow: isSlowWords(v.slow) ? v.slow : null,
+  };
 }
 
 /** FOCUS TODAY and PROGRESS as the mobile app's Wordbook route sends them; null when they don't read. */

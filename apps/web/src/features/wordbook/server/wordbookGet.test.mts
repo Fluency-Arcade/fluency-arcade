@@ -50,6 +50,8 @@ const WORDBOOK: AppWordbook = {
       trouble: [],
       weakTopic: null,
       weakWay: null,
+      mixedUp: null,
+      slow: null,
     },
   },
   missed: 1,

@@ -189,6 +189,31 @@ function acceptedForms(
   return suffix ? [...forms, ...forms.map((f) => f + suffix)] : forms;
 }
 
+/**
+ * Every normalised form an accepted answer matches (`acceptedForms`), so a
+ * caller can key a map by what the game accepts and look a given answer up
+ * with `givenKey` (MIXED UP, #1212).
+ */
+export function acceptedKeys(
+  accepted: readonly string[],
+  settings: MatchingSettings,
+  lang: string,
+): string[] {
+  return accepted.flatMap((a) => acceptedForms(a, settings, lang));
+}
+
+/** A given answer as `acceptedKeys` writes the forms it matches; null for one that normalises to nothing. */
+export function givenKey(
+  input: string,
+  settings: MatchingSettings,
+  lang: string,
+): string | null {
+  const { plain, suffix } = splitClarifier(input, settings, lang);
+  const given = normalizeAnswer(plain, settings, lang);
+
+  return given ? given + suffix : null;
+}
+
 /** Strict right/wrong check: no partial credit. */
 export function isAcceptedAnswer(
   input: string,
@@ -196,14 +221,9 @@ export function isAcceptedAnswer(
   settings: MatchingSettings,
   lang: string,
 ): boolean {
-  const { plain, suffix } = splitClarifier(input, settings, lang);
-  const given = normalizeAnswer(plain, settings, lang);
+  const given = givenKey(input, settings, lang);
 
-  if (!given) {
-    return false;
-  }
-
-  return accepted.some((a) =>
-    acceptedForms(a, settings, lang).includes(given + suffix),
+  return (
+    given !== null && acceptedKeys(accepted, settings, lang).includes(given)
   );
 }

@@ -800,6 +800,8 @@ export const pl = {
       solid: "OPANOWANE",
       scene: "SCENA",
       missed: "OSTATNIA GRA",
+      mixed: "MYLONE",
+      slow: "DOBRZE, ALE WOLNO",
     },
     board: {
       title: "Opcje nauki",
@@ -821,6 +823,8 @@ export const pl = {
         justMet: "widziane raz lub dwa",
         solid: "te już znasz",
         missed: "błędne w ostatniej grze",
+        mixed: "mylisz je ze sobą",
+        slow: "dobrze, ale powoli",
       },
       noGame: "Najpierw zagraj w grę",
       noneMissed: "W ostatniej grze bez błędów",
@@ -981,6 +985,16 @@ export const pl = {
         listening: "Zagraj w Taneczny pojedynek: {name}",
         study: "Ucz się w Strażniku luk: {name}",
       },
+      mixedTitle: "MYLONE",
+      mixedPair: "<a>{a}</a> · <b>{b}</b>",
+      mixedTimes: "{n, plural, one {# RAZ} other {# RAZY}}",
+      mixedStudyAria: "Ucz się słów, które mylisz: {a} i {b}",
+      slowTitle: "DOBRZE, ALE WOLNO",
+      slowCount:
+        "{n, plural, one {# SŁOWO} few {# SŁOWA} many {# SŁÓW} other {# SŁOWA}}",
+      slowest: "<word>{word}</word> · {seconds}",
+      slowStudyAria:
+        "Ucz się {n, plural, one {# słowa} few {# słów} many {# słów} other {# słowa}}, na które odpowiadasz powoli",
     },
     progress: {
       title: "POSTĘPY",

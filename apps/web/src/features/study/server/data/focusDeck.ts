@@ -1,0 +1,52 @@
+import { mixedUpIds } from "@fluency-arcade/core/features/wordbook/mixedUp";
+import { slowWordIds } from "@fluency-arcade/core/features/wordbook/slowWords";
+import { loadPack } from "@fluency-arcade/core/packs/index";
+import { cacheLife, cacheTag } from "next/cache";
+
+import { currentUserId } from "../../../../server/auth";
+import { readRecentRows } from "../../../wordbook/server/data/recentRows";
+import { WORDBOOK_TAG } from "../../../wordbook/server/wordbookPage";
+
+import "server-only";
+
+/** FOCUS TODAY's linked decks (#1212): MIXED UP's and RIGHT BUT SLOW's. */
+export type FocusDeck = "mixed" | "slow";
+
+/**
+ * A FOCUS TODAY deck's words for an account in one pack, worst first, as
+ * its row counts them (`mixedUpIds`, `slowWordIds`), worked out on read
+ * from the last days of its round log.
+ */
+export async function readFocusDeck(
+  userId: string,
+  packId: string,
+  deck: FocusDeck,
+): Promise<string[]> {
+  const now = new Date();
+  const [pack, rows] = await Promise.all([
+    loadPack(packId),
+    readRecentRows(userId, packId, now),
+  ]);
+
+  return deck === "mixed"
+    ? mixedUpIds(pack, rows, now)
+    : slowWordIds(pack, rows, now);
+}
+
+/**
+ * The signed-in account's FOCUS TODAY deck (`readFocusDeck`), for
+ * `/study/session?deck=mixed` and `?deck=slow`; none for a guest. Kept like
+ * the Wordbook (`WORDBOOK_TAG`), so a session recorded brings it up to date.
+ */
+export async function loadFocusDeck(
+  packId: string,
+  deck: FocusDeck,
+): Promise<string[]> {
+  "use cache: private";
+  cacheLife("minutes");
+  cacheTag(WORDBOOK_TAG);
+
+  const userId = await currentUserId();
+
+  return userId ? readFocusDeck(userId, packId, deck) : [];
+}
