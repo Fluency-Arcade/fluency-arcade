@@ -6,6 +6,7 @@ import { Countdown } from "@/features/duel/Countdown";
 import type { PlayAreaProps } from "@/game/controlsProps";
 import { colors } from "@/theme/theme";
 
+import { STRIP_PAD } from "./answerRoom";
 import { DanceAnswer } from "./DanceAnswer";
 import { DanceNote } from "./DanceNote";
 import { DanceScene } from "./DanceScene";
@@ -124,7 +125,7 @@ function CountdownOverlay({ state }: { state: DuelState }) {
 const styles = StyleSheet.create({
   // The strip under the floor ends under the note; the floor gives way first when a long sentence's tiles need the room.
   floor: { flex: 1, paddingBottom: 10, backgroundColor: colors.strip },
-  strip: { paddingHorizontal: 10 },
+  strip: { paddingHorizontal: STRIP_PAD },
   // Before the first round: the round's controls already in the strip, greyed out.
   faded: { opacity: 0.45 },
   overlay: {

@@ -1,7 +1,7 @@
 /**
- * How Dance-off's answers fit under the floor (#1251): sizes worked out from
- * the text before it is drawn, so nothing moves as a sentence is built.
- * Plain functions with no React; loadable by `node --test`.
+ * How Dance-off's answers fit under the floor (#1251): the strip's sizes,
+ * and the type size the four meanings share. Plain values and functions
+ * with no React; loadable by `node --test`.
  */
 import { graphemes } from "@fluency-arcade/core/lib/graphemes";
 
@@ -11,10 +11,17 @@ import { ems } from "../../../lib/ems.ts";
 const PICK_FONT = { most: 20, least: 9 };
 
 /** A line's height over its type size. */
-export const LINE = 1.2;
+const LINE = 1.2;
 
-/** The built sentence's type size, and the room its box keeps around it: padding and edges. */
-export const BOX = { font: 20, padX: 10, padY: 4, minHeight: 52 };
+/** The strip's room at the sides. */
+export const STRIP_PAD = 10;
+
+/** The strip's parts as BUILD stacks them before the first round, which PICK's options match in height: the sentence's box, a row of tiles, and a narrow phone's UNDO and CHECK, each with the space above it. */
+export const BUILD = {
+  box: 52,
+  tiles: { above: 8, height: 48 },
+  foot: { above: 10, height: 44 },
+};
 
 /** Scripts written without spaces, which wrap between any two characters. */
 const UNSPACED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
@@ -56,7 +63,9 @@ function linesOf(text: string, room: number): number | null {
 
 /**
  * The type size the four meanings share, as the web's: the largest at which
- * each fits its option's `width` and `height` with every word whole.
+ * each fits its option's `width` and `height` with every word whole. It is
+ * estimated, as one size for four texts can't come from React Native's
+ * layout of any one of them.
  * `fontScale` is the phone's own text size.
  */
 export function pickFont(
@@ -81,17 +90,4 @@ export function pickFont(
   }
 
   return PICK_FONT.least;
-}
-
-/** The built sentence's box, tall enough from the round's start for the whole `sentence`, so placing a tile never moves the ones under it. `width` is the box's room for text. */
-export function boxHeight(
-  sentence: string,
-  width: number,
-  fontScale: number,
-): number {
-  const size = BOX.font * fontScale;
-  const lines = linesOf(sentence, width / size) ?? 1;
-
-  // Its padding and 4px edges, above and below.
-  return Math.max(BOX.minHeight, lines * size * LINE + 2 * (BOX.padY + 4));
 }

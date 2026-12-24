@@ -18,10 +18,9 @@ import { WordBank } from "@/game/minigames/sentence-building/WordBank";
 import { ChoiceControls } from "@/game/minigames/shared/ChoiceControls";
 import { BORDER, colors, pixelShadow } from "@/theme/theme";
 
-import { BOX, boxHeight, LINE, pickFont } from "./answerRoom";
+import { BUILD, pickFont, STRIP_PAD } from "./answerRoom";
 
-/** The strip's room at the sides, and the gap between two options. */
-const STRIP_PAD = 10;
+/** The gap between two options. */
 const GAP = 10;
 
 /** A tablet's card is no wider than this inside its edges. */
@@ -84,7 +83,9 @@ function DancePicks({
 }: DanceAnswerProps) {
   const t = useTranslations();
   const { room, narrow, fontScale } = useStrip();
-  const rows = BOX.minHeight + 8 + 48 + (narrow ? 10 + 44 : 0);
+  const { box, tiles, foot } = BUILD;
+  const rows =
+    box + tiles.above + tiles.height + (narrow ? foot.above + foot.height : 0);
   const height = (rows - GAP) / 2;
 
   return (
@@ -205,7 +206,6 @@ function BuiltBox({
   waiting: boolean;
 }) {
   const t = useTranslations();
-  const { room, fontScale } = useStrip();
   const { code, dir } = round.answerLang;
   const late = outcome?.reason === "timeout";
   const right = outcome?.loser === "rival";
@@ -220,24 +220,30 @@ function BuiltBox({
       accessibilityValue={{ text }}
       style={[
         styles.box,
-        {
-          minHeight: waiting
-            ? BOX.minHeight
-            : boxHeight(
-                round.reveal.text,
-                room - 2 * (BOX.padX + BORDER),
-                fontScale,
-              ),
-        },
         outcome && (right ? styles.boxRight : styles.boxMissed),
       ]}
     >
-      <LangText
-        // Mounted afresh as the round ends: Android doesn't add the strike to a text already drawn.
-        key={outcome ? "over" : "live"}
-        t={{ text, lang: code, dir }}
-        style={[styles.built, ink]}
-      />
+      {!waiting && (
+        // The whole sentence unseen, so the box is its height from the round's start and placing a tile never moves the ones under it.
+        <View
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+          style={styles.unseen}
+        >
+          <LangText
+            t={{ text: round.reveal.text, lang: code, dir }}
+            style={styles.built}
+          />
+        </View>
+      )}
+      <View style={[StyleSheet.absoluteFill, styles.over]}>
+        <LangText
+          // Mounted afresh as the round ends: Android doesn't add the strike to a text already drawn.
+          key={outcome ? "over" : "live"}
+          t={{ text, lang: code, dir }}
+          style={[styles.built, ink]}
+        />
+      </View>
     </View>
   );
 }
@@ -246,13 +252,14 @@ const styles = StyleSheet.create({
   picks: { marginTop: GAP },
   row: { flexDirection: "row", alignItems: "flex-end", gap: 8 },
   grow: { flex: 1 },
-  check: { minHeight: 44, paddingHorizontal: 10 },
+  check: { minHeight: BUILD.foot.height, paddingHorizontal: 10 },
   checkLabel: { fontSize: 14 },
   box: {
     justifyContent: "center",
+    minHeight: BUILD.box,
     marginTop: 10,
-    paddingHorizontal: BOX.padX,
-    paddingVertical: BOX.padY,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
     backgroundColor: colors.board,
     borderWidth: BORDER,
     borderColor: colors.ink,
@@ -265,11 +272,10 @@ const styles = StyleSheet.create({
     backgroundColor: colors.wrongPale,
     borderColor: colors.wrongInk,
   },
-  built: {
-    fontSize: BOX.font,
-    lineHeight: BOX.font * LINE,
-    color: colors.ink,
-  },
+  unseen: { opacity: 0 },
+  // As wide as the unseen sentence, so both wrap alike.
+  over: { justifyContent: "center", paddingHorizontal: 10 },
+  built: { fontSize: 20, lineHeight: 24, color: colors.ink },
   rightInk: { color: colors.playerInk },
   struck: { color: colors.wrongInk, textDecorationLine: "line-through" },
   lateInk: { color: colors.muted },
@@ -278,16 +284,16 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
-    minHeight: 48,
-    marginTop: 8,
+    minHeight: BUILD.tiles.height,
+    marginTop: BUILD.tiles.above,
   },
   foot: {
     flexDirection: "row",
     justifyContent: "space-between",
-    marginTop: 10,
+    marginTop: BUILD.foot.above,
   },
   undo: {
-    minHeight: 44,
+    minHeight: BUILD.foot.height,
     paddingHorizontal: 10,
     backgroundColor: colors.board,
     boxShadow: pixelShadow(4, colors.ink),

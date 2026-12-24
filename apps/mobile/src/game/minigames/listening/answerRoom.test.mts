@@ -1,13 +1,13 @@
 /**
  * Unit tests for how Dance-off's answers fit under the floor: the four
- * meanings' shared type size, and the room kept for a built sentence.
+ * meanings' shared type size.
  *
  *   pnpm test
  */
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { boxHeight, pickFont } from "./answerRoom.ts";
+import { pickFont } from "./answerRoom.ts";
 
 describe("pickFont", () => {
   /** A 320dp phone's option, inside its padding and edges. */
@@ -52,19 +52,5 @@ describe("pickFont", () => {
     });
 
     assert.equal(large, 10);
-  });
-});
-
-describe("boxHeight", () => {
-  it("is one line's until the sentence needs more, and then holds the whole sentence from the start", () => {
-    assert.equal(boxHeight("Como pan.", 272, 1), 52);
-    assert.equal(
-      boxHeight(
-        "Nous allons déménager dans un appartement plus grand.",
-        272,
-        1,
-      ),
-      88,
-    );
   });
 });
