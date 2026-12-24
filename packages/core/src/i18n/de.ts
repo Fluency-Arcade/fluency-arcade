@@ -431,6 +431,7 @@ export const de = {
         "Antworte mit der Übersetzung, bevor es Stik erreicht",
         "Wartest du, füllt sich sein Schild Buchstabe für Buchstabe; dann gibt es keine Punkte",
       ],
+      pickStep: "Wähle die Übersetzung aus vier, bevor es Stik erreicht",
       rule: "Ein Wordbie, das Stik erreicht, zerbricht ein Herz. Jede Welle ist größer und schneller.",
     },
     wave: "WELLE {n}",

@@ -426,6 +426,7 @@ export const es = {
         "Responde con su traducción antes de que llegue a Stik",
         "Si esperas, su etiqueta se rellena letra a letra; entonces no da puntos",
       ],
+      pickStep: "Elige su traducción entre cuatro antes de que llegue a Stik",
       rule: "Un Wordbie que llega a Stik rompe un corazón. Cada oleada es más grande y más rápida.",
     },
     wave: "OLEADA {n}",

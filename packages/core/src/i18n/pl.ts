@@ -426,6 +426,7 @@ export const pl = {
         "Odpowiedz jego tłumaczeniem, zanim dotrze do Stika",
         "Jeśli poczekasz, tabliczka wypełnia się literka po literce; wtedy nie dostaniesz punktów",
       ],
+      pickStep: "Wybierz jego tłumaczenie z czterech, zanim dotrze do Stika",
       rule: "Wordbie, który dotrze do Stika, łamie serce. Każda fala jest większa i szybsza.",
     },
     wave: "FALA {n}",

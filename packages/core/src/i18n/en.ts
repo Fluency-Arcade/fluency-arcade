@@ -519,6 +519,8 @@ export const en = {
         "Answer with its translation before it reaches Stik",
         "Wait and its tag fills in, a letter at a time; then it scores nothing",
       ],
+      /** Step 2 on EASY, which picks from four (#1252). */
+      pickStep: "Pick its translation from four before it reaches Stik",
       rule: "A Wordbie that reaches Stik breaks a heart. Each wave is bigger and faster.",
     },
     wave: "WAVE {n}",

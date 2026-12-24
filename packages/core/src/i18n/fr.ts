@@ -445,6 +445,8 @@ export const fr = {
         "Réponds avec sa traduction avant qu'il n'atteigne Stik",
         "Si tu attends, son étiquette se remplit lettre par lettre ; il ne rapporte alors plus rien",
       ],
+      pickStep:
+        "Choisis sa traduction parmi quatre avant qu'il n'atteigne Stik",
       rule: "Un Wordbie qui atteint Stik brise un cœur. Chaque vague est plus grande et plus rapide.",
     },
     wave: "VAGUE {n}",
