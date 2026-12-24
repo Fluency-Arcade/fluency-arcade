@@ -6,8 +6,8 @@ import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
 /**
  * A pop-up over the screen: its `title` and × in a head over `children`,
- * on a gold shadow, as an arcade game's HOW TO PLAY and SETTINGS. × or the
- * device's back closes it.
+ * on a gold shadow, as an arcade game's HOW TO PLAY. × or the device's
+ * back closes it.
  */
 export function PixelDialog({
   title,
