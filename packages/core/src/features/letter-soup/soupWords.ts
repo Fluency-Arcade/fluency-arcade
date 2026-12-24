@@ -4,6 +4,7 @@
  * same in every app; relative imports keep it loadable by `node --test`.
  */
 import { LETTER_SOUP } from "../../config/letterSoup.ts";
+import { mainMeaning } from "../../game/types.ts";
 import { graphemes } from "../../lib/graphemes.ts";
 import { bareForm } from "../../lib/matching.ts";
 import { askableWords } from "../../packs/index.ts";
@@ -44,6 +45,45 @@ export function hideableWords(pack: LanguagePack): SoupWord[] {
   return words;
 }
 
+/** Each pack's words that hold a shorter one of the same meaning, by item id. */
+const holders = new WeakMap<LanguagePack, Set<string>>();
+
+/**
+ * The hideable words that hold a shorter hideable word with the same main
+ * meaning (부모 inside 부모님, both "parents"), by item id. A pot never
+ * hides one: picking the shorter word in it would be a right answer that
+ * shakes. Built once per pack.
+ */
+function sameMeaningHolders(pack: LanguagePack): Set<string> {
+  let ids = holders.get(pack);
+
+  if (!ids) {
+    const byMeaning = new Map<string, string[]>();
+    const words = hideableWords(pack).map((w) => ({
+      id: w.item.id,
+      meaning: mainMeaning(w.item),
+      run: w.letters.join(""),
+    }));
+
+    for (const { meaning, run } of words) {
+      byMeaning.set(meaning, [...(byMeaning.get(meaning) ?? []), run]);
+    }
+
+    ids = new Set(
+      words
+        .filter(({ meaning, run }) =>
+          byMeaning
+            .get(meaning)
+            ?.some((other) => other !== run && run.includes(other)),
+        )
+        .map(({ id }) => id),
+    );
+    holders.set(pack, ids);
+  }
+
+  return ids;
+}
+
 /**
  * The shortest word a pot hides, in letters, worked out from the pack: 3
  * where its hideable words use few letters (an alphabet, where a 2-letter
@@ -59,8 +99,9 @@ export function shortestWord(pack: LanguagePack): number {
 
 /**
  * The words among `items` a pot of this `side` can hide, in their order:
- * hideable, from the pack's shortest word up to the pot's side, and one for
- * each run of letters.
+ * hideable, from the pack's shortest word up to the pot's side, one for
+ * each run of letters, and none that holds a shorter word of its own
+ * meaning.
  */
 export function potWords(
   pack: LanguagePack,
@@ -69,6 +110,7 @@ export function potWords(
 ): SoupWord[] {
   const byId = new Map(hideableWords(pack).map((w) => [w.item.id, w]));
   const min = shortestWord(pack);
+  const holds = sameMeaningHolders(pack);
   const seen = new Set<string>();
 
   return items.flatMap((item) => {
@@ -80,6 +122,7 @@ export function potWords(
       run === undefined ||
       word.letters.length < min ||
       word.letters.length > side ||
+      holds.has(item.id) ||
       seen.has(run)
     ) {
       return [];

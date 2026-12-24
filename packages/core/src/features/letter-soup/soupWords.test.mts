@@ -127,6 +127,27 @@ describe("potWords", () => {
     assert.deepEqual(fit(6), ["sol", "gatos", "planta", "camino"]);
   });
 
+  it("leaves out a word that holds a shorter word with the same meaning: picking the shorter would be right and shake", () => {
+    const meaning = (target: string, base: string): WordItem => ({
+      ...word(target),
+      base: [base],
+    });
+    const pack: LanguagePack = {
+      ...es,
+      words: [
+        meaning("padres", "parents"),
+        meaning("padre", "parents"),
+        meaning("girasol", "sunflower"),
+        meaning("sol", "sun"),
+      ],
+    };
+
+    assert.deepEqual(
+      potWords(pack, pack.words, 7).map((w) => w.letters.join("")),
+      ["padre", "girasol", "sol"],
+    );
+  });
+
   it("takes a word with the same letters once", () => {
     const pack = packOf("el capital", "la capital", "sol");
 
@@ -149,14 +170,14 @@ describe("potWords", () => {
 });
 
 describe("every pack", () => {
-  /** The spec's count of 2026-12-24: tier 1 words of up to 5 letters, tiers 1–2 up to 6, all tiers up to 7. */
+  /** The spec's count of 2026-12-24: tier 1 words of up to 5 letters, tiers 1–2 up to 6, all tiers up to 7; less the words that hold a shorter one of the same meaning (5 in Korean, 1 each in Japanese and Chinese). */
   const COUNTS: Record<string, [number, number, number, number]> = {
-    ko: [2, 476, 749, 941],
+    ko: [2, 472, 745, 936],
     es: [3, 184, 487, 811],
     fr: [3, 236, 518, 843],
     pl: [3, 196, 452, 780],
-    ja: [2, 347, 709, 949],
-    "zh-CN": [2, 148, 374, 854],
+    ja: [2, 347, 708, 948],
+    "zh-CN": [2, 148, 374, 853],
     de: [3, 244, 572, 804],
     en: [3, 134, 422, 750],
   };
