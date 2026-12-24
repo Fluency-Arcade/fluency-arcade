@@ -376,12 +376,12 @@ guest(
   },
 );
 
-/** The gallery's first and last frames (`main`'s `frame` elements), each with its picture, and each given row under it (#1292). */
+/** The gallery's first and last frames (`main`'s `frame` elements), each with its picture, and each row `rows` finds in it (#1292). */
 const galleryFrames = (
   page: Page,
   frame: string,
   count: number,
-  rows: string[] = [],
+  rows: ((frame: Locator) => Locator)[] = [],
 ) => {
   const frames = page.getByRole("main").locator(frame);
 
@@ -394,7 +394,7 @@ const galleryFrames = (
       sides: ALL_SIDES,
     },
     ...rows.map((row) => ({
-      at: frames.nth(nth).locator(row),
+      at: row(frames.nth(nth)),
       nth,
       sides: ["x", "y", "height"] as const,
     })),
@@ -424,8 +424,8 @@ for (const met of [true, false]) {
         browser,
         "/wordbook/gallery",
         galleryFrames(page, "li", await frames.count(), [
-          // STUDY's row, by its link.
-          ":scope > span:has(> a)",
+          // STUDY's row, around its link.
+          (frame) => frame.getByRole("link").locator(".."),
         ]),
         // Its own line: "Loading the gallery".
         { status: false },
