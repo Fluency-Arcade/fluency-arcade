@@ -336,15 +336,28 @@ async function toStage3(page: Page, picks: readonly number[]) {
 const missThenDeal = (page: Page, picks: readonly number[]) =>
   answerThenDeal(page, "9999", en.numbers.void, picks);
 
-/** The page at this size, once it has laid out again. */
+/**
+ * The page at this size, once the window's resize event has been handled:
+ * a fit measures again on it, and its listener came first. Waiting frames
+ * instead can't work under `page.clock`, whose animation frames are fake
+ * and not drawn, so they could come before the event.
+ */
 async function resize(page: Page, size: { width: number; height: number }) {
+  const now = page.viewportSize();
+
+  if (now?.width === size.width && now.height === size.height) {
+    return;
+  }
+
+  const resized = await page.evaluateHandle(() => ({
+    done: new Promise<void>((done) =>
+      window.addEventListener("resize", () => done(), { once: true }),
+    ),
+  }));
+
   await page.setViewportSize(size);
-  await page.evaluate(
-    () =>
-      new Promise((done) =>
-        requestAnimationFrame(() => requestAnimationFrame(done)),
-      ),
-  );
+  await resized.evaluate(({ done }) => done);
+  await resized.dispose();
 }
 
 /**
@@ -1294,9 +1307,10 @@ test("Gap Guard's options keep their text size and height when a wrong one is pi
   await startGapGuard(page, { width: 600, height: 800 });
   const options = liveOptions(page);
   const { wrong } = await gapPicks(page);
-  // Letters set wide, so whichever row was dealt has to shrink.
+  // Letters set wider than an option, so whichever row was dealt has to
+  // shrink: at 2em a two-letter row ("su", "tu", "mi") could fit.
   const wide = await page.addStyleTag({
-    content: "main button { letter-spacing: 2em }",
+    content: "main button { letter-spacing: 8em }",
   });
 
   await resize(page, { width: 601, height: 800 });
