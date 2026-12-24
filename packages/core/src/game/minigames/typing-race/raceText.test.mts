@@ -7,26 +7,32 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { MAX_TIER } from "../../../config/game.ts";
+import { graphemes } from "../../../lib/graphemes.ts";
 import { withoutClarifier } from "../../../lib/matching.ts";
-import {
-  askableGaps,
-  itemTier,
-  listPacks,
-  loadPack,
-} from "../../../packs/index.ts";
-import { GAP_MARKER } from "../../../packs/types.ts";
+import { askableGaps, listPacks, loadPack } from "../../../packs/index.ts";
+import { GAP_MARKER, type GapPrompt } from "../../../packs/types.ts";
 import { offeredGrammar } from "../shared/grammarGaps.ts";
-import { dealAhead, racePool, startRaceDraw } from "./raceText.ts";
+import {
+  dealAhead,
+  type RacePiece,
+  racePool,
+  startRaceDraw,
+} from "./raceText.ts";
 
 const packs = await Promise.all(listPacks().map((m) => loadPack(m.id)));
 /** Packs with gap sentences; one without deals words (tested below). */
 const sentencePacks = packs.filter((p) => askableGaps(p).length > 0);
+const DIFFICULTIES = ["easy", "normal", "hard"] as const;
+/** A guest's run deals a group's tier 1 sentences: at least this many, so they don't come round too often. */
+const GUEST_MIN = 15;
+const length = (piece: RacePiece) => graphemes(piece.words.join("")).length;
 
 describe("the text", () => {
   it("is each gap sentence with its gap filled in, split into words", () => {
     for (const pack of sentencePacks) {
-      const pool = racePool(pack, { difficulty: "hard" });
+      const pool = DIFFICULTIES.flatMap((difficulty) =>
+        racePool(pack, { difficulty }),
+      );
 
       assert.equal(pool.length, askableGaps(pack).length, pack.meta.id);
 
@@ -45,28 +51,87 @@ describe("the text", () => {
     }
   });
 
-  it("counts a sentence as the tier of the item it tests", () => {
+  it("splits the sentences into three equal groups by length (#1249): EASY the shortest, HARD the longest", () => {
     for (const pack of sentencePacks) {
-      for (const piece of racePool(pack, { difficulty: "easy" })) {
-        assert.ok(itemTier(pack, piece.itemId) <= MAX_TIER.easy);
-      }
+      const [easy, normal, hard] = DIFFICULTIES.map((difficulty) =>
+        racePool(pack, { difficulty }).map(length),
+      );
+      const ids = DIFFICULTIES.flatMap((difficulty) =>
+        racePool(pack, { difficulty }).map((p) => p.promptId),
+      );
+
+      assert.equal(new Set(ids).size, ids.length, pack.meta.id);
+      assert.ok(
+        Math.max(easy.length, normal.length, hard.length) -
+          Math.min(easy.length, normal.length, hard.length) <=
+          1,
+        pack.meta.id,
+      );
+      assert.ok(Math.max(...easy) <= Math.min(...normal), pack.meta.id);
+      assert.ok(Math.max(...normal) <= Math.min(...hard), pack.meta.id);
     }
   });
 
-  it("deals an arcade run's sentences (#1247): Wordbook items' first, at every difficulty", () => {
+  it("counts a sentence's length in letters without its spaces", () => {
+    const pack = sentencePacks[0];
+    const gap = (id: string, sentence: string): GapPrompt => ({
+      ...askableGaps(pack)[0],
+      id,
+      sentence,
+      answer: "",
+    });
+    // Fewer letters but more spaces: the spaces don't count.
+    const spaced = gap("spaced", `가 나 다 라${GAP_MARKER}`);
+    const tight = gap("tight", `가나다라마${GAP_MARKER}`);
+    const one = {
+      ...pack,
+      gaps: [tight, spaced, gap("long", `가나다라마바사${GAP_MARKER}`)],
+    };
+
+    assert.deepEqual(
+      DIFFICULTIES.map((difficulty) =>
+        racePool(one, { difficulty }).map((p) => p.promptId),
+      ),
+      [["spaced"], ["tight"], ["long"]],
+    );
+  });
+
+  it("deals an arcade run's sentences (#1247) from the difficulty's group, Wordbook items' first", () => {
     const ko = packs.find((p) => p.meta.id === "ko-en");
 
     assert.ok(ko);
 
-    const book = [...new Set(askableGaps(ko).map((g) => g.tests))].slice(-5);
-
-    for (const difficulty of ["easy", "hard"] as const) {
+    for (const difficulty of DIFFICULTIES) {
+      const group = new Set(
+        racePool(ko, { difficulty }).map((p) => p.promptId),
+      );
+      const book: string[] = [
+        ...new Set(
+          askableGaps(ko)
+            .filter((g) => group.has(g.id))
+            .map((g) => g.tests),
+        ),
+      ].slice(-5);
       const pool = racePool(ko, { difficulty, arcade: { book, level: 1 } });
       const own = pool.filter((piece) => book.includes(piece.itemId));
 
       assert.ok(own.length > 0);
       assert.deepEqual(pool.slice(0, own.length), own);
       assert.ok(pool.length <= 40);
+      assert.ok(pool.every((p) => group.has(p.promptId)));
+    }
+  });
+
+  it("leaves a guest enough of its group's sentences in every pack, at every difficulty", () => {
+    for (const pack of sentencePacks) {
+      for (const difficulty of DIFFICULTIES) {
+        const pool = racePool(pack, {
+          difficulty,
+          arcade: { book: null, level: 1 },
+        });
+
+        assert.ok(pool.length >= GUEST_MIN, `${pack.meta.id} ${difficulty}`);
+      }
     }
   });
 
@@ -145,9 +210,14 @@ describe("the draw", () => {
   it("works missed items in early", () => {
     const pack = packs[0];
     const pool = racePool(pack, { difficulty: "hard" });
-    const missed = pool.slice(-3).map((p) => p.itemId);
+    // Items with one sentence each, so each block of the weave deals a different one.
+    const missed = pool
+      .map((p) => p.itemId)
+      .filter((id, _, ids) => ids.indexOf(id) === ids.lastIndexOf(id))
+      .slice(-3);
     const draw = startRaceDraw(pool);
 
+    assert.equal(missed.length, 3);
     draw.workIn(missed);
     const first = Array.from({ length: 9 }, () => draw.next().itemId);
 
