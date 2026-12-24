@@ -820,6 +820,7 @@ export const de = {
     board: {
       title: "Lernoptionen",
       deck: "STAPEL",
+      topic: "THEMA",
       level: "NIVEAU",
       direction: "RICHTUNG",
       size: "UMFANG",
@@ -981,7 +982,7 @@ export const de = {
         "Noch keine Problemwörter. Wörter, die du immer wieder verpasst, erscheinen hier.",
       weakTopicTitle: "SCHWÄCHSTES THEMA",
       weakTopicSolid: "{solid, number} VON {total, number} SICHER",
-      weakTopicPlayAria: "Wordbies spielen: {name}",
+      weakTopicStudyAria: "Lernen: {name}",
       tripsTitle: "DAS LÄSST DICH STOLPERN",
       ways: { listening: "Hören", typing: "Tippen" },
       tripsRight: "{right, number}% RICHTIG · {rest, number}% BEI DEN ÜBRIGEN",

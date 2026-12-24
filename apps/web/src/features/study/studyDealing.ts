@@ -7,6 +7,7 @@ import type { StudyDirection } from "@fluency-arcade/core/features/study/studyOp
 import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
 import type { Difficulty } from "@fluency-arcade/core/game/types";
 import { loadPack } from "@fluency-arcade/core/packs/index";
+import type { Topic } from "@fluency-arcade/core/packs/topics";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 
 import { loadStudyDeal } from "@/server/reads";
@@ -33,9 +34,10 @@ export type LinkedSet = {
   | { set: "mixed" | "slow" }
 );
 
-/** A session dealt: its study set (and the linked deck it is, if any), direction and size, the pack's words and its cards. */
+/** A session dealt: its study set (and the linked deck it is, if any), its topic (none: ALL), direction and size, the pack's words and its cards. */
 export type StudyRun = {
   set: StudySet;
+  topic: Topic | undefined;
   linked: LinkedSet | null;
   direction: StudyDirection;
   size: number;
@@ -52,6 +54,7 @@ export type StudyRun = {
 export async function dealOrOffline(
   packId: string,
   set: StudySet,
+  topic: Topic | undefined,
   direction: StudyDirection,
   difficulty: Difficulty,
   /** The linked deck, when `set` is its set. */
@@ -66,6 +69,7 @@ export async function dealOrOffline(
       loadStudyDeal({
         packId,
         set,
+        ...(topic && { topic }),
         direction,
         difficulty,
         exercise,
@@ -76,7 +80,9 @@ export async function dealOrOffline(
       loadPack(packId),
     ]);
 
-    return cards ? { set, linked, direction, size, pack, cards } : undefined;
+    return cards
+      ? { set, topic, linked, direction, size, pack, cards }
+      : undefined;
   } catch {
     return undefined;
   }

@@ -41,14 +41,14 @@ function TroubleBoxSkeleton() {
   );
 }
 
-/** WEAKEST TOPIC's, TRIPS YOU UP's, MIXED UP's (`pair`, its room for two words) or RIGHT BUT SLOW's caption, flat blocks for its name and figure line, and its button. */
+/** WEAKEST TOPIC's, TRIPS YOU UP's, MIXED UP's (`pair`, its room for two words) or RIGHT BUT SLOW's caption, flat blocks for its name and figure line, and its button (STUDY or PLAY). */
 function NamePart({
   caption,
-  play,
+  action,
   pair = false,
 }: {
   caption: string;
-  play: string;
+  action: string;
   pair?: boolean;
 }) {
   return (
@@ -59,7 +59,7 @@ function NamePart({
           <span className={`${b.block} ${b.nameBlock}`} />
           <span className={`${b.block} ${b.solidBlock}`} />
         </span>
-        <span className={`${w.gold} ${b.action}`}>{play}</span>
+        <span className={`${w.gold} ${b.action}`}>{action}</span>
       </span>
     </div>
   );
@@ -93,16 +93,19 @@ export async function BoardsSkeleton() {
           </span>
           <TroubleBoxSkeleton />
         </div>
-        <NamePart caption={t("wordbook.focus.weakTopicTitle")} play={play} />
-        <NamePart caption={t("wordbook.focus.tripsTitle")} play={play} />
+        <NamePart
+          caption={t("wordbook.focus.weakTopicTitle")}
+          action={t("study.study")}
+        />
+        <NamePart caption={t("wordbook.focus.tripsTitle")} action={play} />
         <NamePart
           caption={t("wordbook.focus.mixedTitle")}
-          play={t("study.study")}
+          action={t("study.study")}
           pair
         />
         <NamePart
           caption={t("wordbook.focus.slowTitle")}
-          play={t("study.study")}
+          action={t("study.study")}
         />
       </section>
       <section className={`${b.board} ${b.progress}`}>

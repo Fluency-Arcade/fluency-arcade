@@ -31,11 +31,13 @@ import {
   dueCards,
   dueIdsOf,
 } from "@fluency-arcade/core/game/fsrs/dueCards";
+import { inTopic } from "@fluency-arcade/core/game/minigames/shared/topicWords";
 import {
   isPackId,
   loadPack,
   loadScenes,
 } from "@fluency-arcade/core/packs/index";
+import { TOPICS } from "@fluency-arcade/core/packs/topics";
 import { z } from "zod";
 
 import { readWordNotes } from "../../../server/data/notes";
@@ -50,6 +52,8 @@ const dealSchema = z
   .strictObject({
     packId: z.string().refine(isPackId),
     set: z.enum(STUDY_SETS),
+    /** TOPIC (#1245): the set narrowed to the topic's words; left out, ALL (and by an app build from before it). */
+    topic: z.enum(TOPICS).optional(),
     /** BOTH (#1090) asks each card one way or the other, in Flashcards only. */
     direction: z.enum(STUDY_DIRECTIONS),
     difficulty: z.enum(DIFFICULTIES),
@@ -78,10 +82,17 @@ async function setIds(
   rows: Awaited<ReturnType<typeof readAnswerRows>>,
   due: readonly DueCard[],
 ): Promise<string[] | null> {
-  const { packId, set, direction, difficulty, sceneId, missedIds } = deal;
+  const { packId, set, topic, direction, difficulty, sceneId, missedIds } =
+    deal;
   const pack = await loadPack(packId);
+  // Narrowed before a shuffled set's first card is kept first, so the card
+  // the study screen previews is the one dealt first.
   const dealOf = (ids: readonly string[]) =>
-    exerciseDeal(deal.exercise ?? "flashcards", pack, ids);
+    exerciseDeal(
+      deal.exercise ?? "flashcards",
+      pack,
+      topic ? inTopic(pack, topic, ids) : ids,
+    );
 
   switch (set) {
     case "due":
@@ -166,7 +177,8 @@ const SET_SIZES = {
  * TODAY's mixed-up or slow words, worst first. A shuffled set keeps its first card first, the one
  * the study screen previews. Each deals the session's `size` (#1090), or
  * its own size (`SET_SIZES`). Gap Guard and Sentence building deal the
- * same way from the set's words they can ask (#882). Under BOTH each card
+ * same way from the set's words they can ask (#882), and with a topic
+ * (#1245) every set deals only its words in that topic. Under BOTH each card
  * is asked in the direction it is most at risk in when due, else a random
  * one. Null for a request that doesn't read.
  */

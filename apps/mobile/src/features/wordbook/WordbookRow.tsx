@@ -137,15 +137,24 @@ const styles = StyleSheet.create({
   },
   headOpen: { backgroundColor: colors.track },
   wordsAndLine: { flex: 1, gap: 4, minWidth: 0 },
+  // Shut, the meaning sits beside the word, or drops under it when the two
+  // don't fit side by side, as on the web; a word wider than the row wraps.
   words: {
     flexDirection: "row",
+    flexWrap: "wrap",
     alignItems: "baseline",
-    gap: 12,
+    rowGap: 2,
+    columnGap: 12,
     minWidth: 0,
   },
   // Open, the word stacks over its meaning (two lines at most), as on round 55's app board.
-  wordsOpen: { flexDirection: "column", alignItems: "flex-start", gap: 4 },
-  target: { flexShrink: 0, fontSize: 20, color: colors.ink },
+  wordsOpen: {
+    flexDirection: "column",
+    flexWrap: "nowrap",
+    alignItems: "flex-start",
+    rowGap: 4,
+  },
+  target: { flexShrink: 1, fontSize: 20, color: colors.ink },
   targetOpen: { fontSize: 24 },
   base: { flexShrink: 1, fontSize: 15, color: colors.softInk },
   meta: { alignItems: "flex-end", gap: 4 },

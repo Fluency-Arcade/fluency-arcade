@@ -32,6 +32,8 @@ export const SETTING_KEYS = {
   studyType: "word-duel:study-type",
   /** Whether the study screen's DIRECTION is on BOTH (#1090); `studyDirection` keeps the last single direction. */
   studyBoth: "word-duel:study-both",
+  /** The study screen's TOPIC (#1245), one per pack under `<key>:<pack id>`: a topic id, or `all`. */
+  studyTopic: "word-duel:study-topic",
   /** Story mode's difficulty, the one last picked on a scene page (#594). */
   storyDifficulty: "word-duel:story-difficulty",
   /** WORDS FROM, the Wordbook's share of a word mix (#771); unset until the player first moves it. */

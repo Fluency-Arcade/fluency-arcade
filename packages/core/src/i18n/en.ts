@@ -983,6 +983,7 @@ export const en = {
     board: {
       title: "Study options",
       deck: "DECK",
+      topic: "TOPIC",
       level: "LEVEL",
       direction: "DIRECTION",
       size: "SIZE",
@@ -1171,7 +1172,7 @@ export const en = {
       weakTopicTitle: "WEAKEST TOPIC",
       weakTopicSolid: "{solid, number} OF {total, number} SOLID",
       /** {name} is the topic's, in lower case. */
-      weakTopicPlayAria: "Play Wordbies: {name}",
+      weakTopicStudyAria: "Study: {name}",
       /** TRIPS YOU UP (#592): the way of answering the player is weakest at, over 30 days. */
       tripsTitle: "TRIPS YOU UP",
       /** Its names besides the prompt kinds' (`kinds`, `practice.directionWay`). */

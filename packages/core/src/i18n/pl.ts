@@ -806,6 +806,7 @@ export const pl = {
     board: {
       title: "Opcje nauki",
       deck: "TALIA",
+      topic: "TEMAT",
       level: "POZIOM",
       direction: "KIERUNEK",
       size: "ROZMIAR",
@@ -974,7 +975,7 @@ export const pl = {
         "Na razie brak trudnych słów. Słowa, w których ciągle się mylisz, pojawią się tutaj.",
       weakTopicTitle: "NAJSŁABSZY TEMAT",
       weakTopicSolid: "OPANOWANE {solid, number} Z {total, number}",
-      weakTopicPlayAria: "Zagraj w Wordbies: {name}",
+      weakTopicStudyAria: "Ucz się: {name}",
       tripsTitle: "NA CZYM SIĘ POTYKASZ",
       ways: { listening: "Słuchanie", typing: "Pisanie" },
       tripsRight: "{right, number}% DOBRZE · {rest, number}% W RESZCIE",

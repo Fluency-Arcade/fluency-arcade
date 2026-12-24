@@ -818,6 +818,7 @@ export const ko = {
     board: {
       title: "공부 옵션",
       deck: "덱",
+      topic: "주제",
       level: "레벨",
       direction: "방향",
       size: "크기",
@@ -989,7 +990,7 @@ export const ko = {
       noTrouble: "아직 어려운 단어가 없어요. 자꾸 틀리는 단어가 여기에 나와요.",
       weakTopicTitle: "가장 약한 주제",
       weakTopicSolid: "{total, number}개 중 {solid, number}개 탄탄함",
-      weakTopicPlayAria: "워드비 플레이: {name}",
+      weakTopicStudyAria: "공부: {name}",
       tripsTitle: "자주 틀리는 방식",
       ways: { listening: "듣기", typing: "타이핑" },
       tripsRight: "정답 {right, number}% · 나머지 {rest, number}%",

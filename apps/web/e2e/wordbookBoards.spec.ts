@@ -22,8 +22,8 @@ import { group, openWordbook, wordRow } from "./fixtures/wordbook";
 
 /**
  * FOCUS TODAY and PROGRESS over the Wordbook's list (#599, #661): a new
- * account's first week, the trouble words, the weakest topic and its PLAY
- * into Wordbies (#1033), TRIPS YOU UP and its PLAY with the settings it
+ * account's first week, the trouble words, the weakest topic and its STUDY
+ * into study mode on that topic (#1245), TRIPS YOU UP and its PLAY with the settings it
  * saves (#592), MIXED UP and RIGHT BUT SLOW and their STUDY decks (#1212), DUE TODAY
  * following the search,
  * PROGRESS's counts jumping to their groups over its weekly charts, and
@@ -90,7 +90,7 @@ test("trouble words list the items the account keeps missing, over all time", as
   await expect(rows).toContainText(t("wordbook.focus.troubleMissed", { n: 3 }));
 });
 
-test("WEAKEST TOPIC is the played topic with the lowest SOLID share, and PLAY opens Wordbies on it", async ({
+test("WEAKEST TOPIC is the played topic with the lowest SOLID share, and STUDY opens study mode on it", async ({
   page,
   signedIn,
 }) => {
@@ -104,9 +104,19 @@ test("WEAKEST TOPIC is the played topic with the lowest SOLID share, and PLAY op
     return word ? [{ topic, word }] : [];
   });
 
+  // A word in no topic, missed too: due, but not in the weakest topic's deck.
+  const untagged = WORDS.find((w) => !("topics" in w && w.topics?.length));
+
   // Neither word is SOLID yet: the lower right share is the weaker.
   await seedHistory(signedIn.id, [
-    { daysAgo: 1, rounds: [wrong(weak.word), right(strong.word)] },
+    {
+      daysAgo: 1,
+      rounds: [
+        wrong(weak.word),
+        right(strong.word),
+        ...(untagged ? [wrong(untagged)] : []),
+      ],
+    },
   ]);
   await openWordbook(page);
 
@@ -123,17 +133,22 @@ test("WEAKEST TOPIC is the played topic with the lowest SOLID share, and PLAY op
     }),
   );
 
-  const play = part.getByRole("link", {
-    name: t("wordbook.focus.weakTopicPlayAria", { name: name.toLowerCase() }),
+  const study = part.getByRole("link", {
+    name: t("wordbook.focus.weakTopicStudyAria", { name: name.toLowerCase() }),
   });
 
-  await expectHydrated(play);
-  await play.click();
-  await expect(page).toHaveURL(/\/arcade\/wordbies$/);
-  await openSettings(page);
+  await expectHydrated(study);
+  await study.click();
+  // The topic is saved as TOPIC, and the param leaves the address.
+  await expect(page).toHaveURL(/\/study\/session$/);
   await expect(
-    page.getByRole("dialog").getByRole("combobox", { name: en.topics.label }),
+    option(page, en.study.board.topic).getByRole("combobox"),
   ).toHaveValue(weak.topic);
+  // DUE, narrowed to the topic: its missed word, not the untagged one.
+  await expect(option(page, en.study.board.deck)).toContainText(
+    en.study.sets.due,
+  );
+  await expect(startStudy(page, 1)).toBeVisible();
 });
 
 test("TRIPS YOU UP names the weak way with both shares, and PLAY opens Wordbies in that direction", async ({

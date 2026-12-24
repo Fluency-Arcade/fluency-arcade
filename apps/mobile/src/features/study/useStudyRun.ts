@@ -139,13 +139,14 @@ export function useStudyRun(pack: LanguagePack, linked: LinkedSet | null) {
     run,
     busy: dealing.isPending || (played && over && kept === undefined),
     failed: dealing.isError,
-    deal: ({ set, direction, type, size }: StudyChoice) => {
+    deal: ({ set, topic, direction, type, size }: StudyChoice) => {
       if (!inFlight.start(true)) {
         return;
       }
 
       const deal: Deal = {
         set,
+        ...(topic && { topic }),
         direction,
         difficulty,
         exercise: type,

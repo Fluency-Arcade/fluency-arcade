@@ -820,6 +820,7 @@ export const ja = {
     board: {
       title: "学習オプション",
       deck: "デッキ",
+      topic: "トピック",
       level: "レベル",
       direction: "方向",
       size: "枚数",
@@ -995,7 +996,7 @@ export const ja = {
         "苦手な単語はまだありません。まちがえ続けている単語がここに表示されます。",
       weakTopicTitle: "いちばん苦手なトピック",
       weakTopicSolid: "{total, number}個中{solid, number}個が定着",
-      weakTopicPlayAria: "ワードビーをプレイ：{name}",
+      weakTopicStudyAria: "学習：{name}",
       tripsTitle: "つまずきやすい答え方",
       ways: { listening: "リスニング", typing: "タイピング" },
       tripsRight: "正解{right, number}%・ほかは{rest, number}%",

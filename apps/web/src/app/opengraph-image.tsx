@@ -2,7 +2,6 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
 import { DEFAULT_INTERFACE_LANG } from "@fluency-arcade/core/i18n/interfaceLangs";
-import { cacheLife } from "next/cache";
 import { ImageResponse } from "next/og";
 
 import { siteCopy } from "@/config/site";
@@ -27,48 +26,15 @@ const GRID = "rgba(255, 255, 255, 0.05)";
 const LOGO = { width: 920, height: 340 };
 
 /**
- * Pixelify Sans, the game's pixel font, from Google Fonts (ADR 0003), cut to
- * the card's letters. Without a browser user agent Google serves TrueType,
- * which is what `ImageResponse` reads. Cached, so the card is drawn once at
- * build time instead of on each request.
+ * Pixelify Sans Bold, the game's pixel font, as the TrueType `ImageResponse`
+ * reads, self-hosted (OFL, `src/fonts/PixelifySans-OFL.txt`): fetched from
+ * Google Fonts at build time, a timeout there failed the whole build.
  */
-async function pixelFont(text: string): Promise<ArrayBuffer> {
-  "use cache";
-  cacheLife("max");
-  const sheet = await download(
-    `https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&text=${encodeURIComponent(text)}`,
-  );
-  const css = await sheet.text();
-  const url = /src: url\((.+?)\) format\('(?:opentype|truetype)'\)/.exec(
-    css,
-  )?.[1];
-
-  if (!url) {
-    throw new Error(
-      "Share card: no TrueType Pixelify Sans in the Google Fonts response",
-    );
-  }
-
-  const font = await download(url);
-
-  return font.arrayBuffer();
-}
-
-/** A fetch that fails the build with a clear message when Google answers with an error. */
-async function download(url: string): Promise<Response> {
-  const r = await fetch(url);
-
-  if (!r.ok) {
-    throw new Error(
-      `Share card: Pixelify Sans download failed (${r.status} from ${url})`,
-    );
-  }
-
-  return r;
-}
+const pixelFont = () =>
+  readFile(join(process.cwd(), "src/fonts/PixelifySans-Bold-card.ttf"));
 
 export default async function Image() {
-  const font = await pixelFont(copy.tagline);
+  const font = await pixelFont();
   const logo = await readFile(
     join(process.cwd(), "public/brand/logo-card.png"),
   );

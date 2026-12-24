@@ -5,6 +5,7 @@ import {
 } from "@fluency-arcade/core/features/study/missedLink";
 import { studyDeckOf } from "@fluency-arcade/core/features/study/studyExercises";
 import { missedStudyIds } from "@fluency-arcade/core/features/study/studySets";
+import { offeredTopics } from "@fluency-arcade/core/game/minigames/shared/topicWords";
 import { modeName } from "@fluency-arcade/core/game/modeName";
 import { loadPack, loadScenes } from "@fluency-arcade/core/packs/index";
 import type { Metadata } from "next";
@@ -64,14 +65,16 @@ async function Shelf({
   // Before a language is chosen study mode, like the top bar, shows the default pack.
   const packId = shownPackId(await readChosenPack());
   const params = await searchParams;
-  const [shelf, linked] = await Promise.all([
+  const [shelf, linked, pack] = await Promise.all([
     readShelf(packId),
     linkedSet(packId, params),
+    loadPack(packId),
   ]);
 
   // `?deck=due`, from the Wordbook's PRACTISE N DUE (#786): DECK opens on DUE.
   return (
     <StudyScreen
+      topics={offeredTopics(pack, "words")}
       shelf={shelf}
       linked={linked}
       opening={linked ? linked.set : params.deck === "due" ? "due" : null}
