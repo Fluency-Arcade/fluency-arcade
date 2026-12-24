@@ -141,8 +141,11 @@ test("Dance-off: HARD says the sentence once, REPLAY and SLOWER greyed and their
   const bank = page.getByRole("group", { name: en.sentence.tileRow });
   const replay = page.getByRole("button", { name: en.listening.replayAria });
   const slower = page.getByRole("button", { name: en.listening.slowerAria });
+  const built = page.getByRole("status", { name: en.listening.builtLabel });
 
   await expect(bank.getByRole("button").first()).toBeVisible();
+  const tiles = await bank.getByRole("button").allInnerTexts();
+
   // Said once: a sentence, as the round's fuse waits for it.
   await expect.poll(() => lastSaid(page)).toMatch(/\S\s\S/u);
   const said = await sayings(page);
@@ -153,9 +156,11 @@ test("Dance-off: HARD says the sentence once, REPLAY and SLOWER greyed and their
   await slower.click();
   await page.keyboard.press("Space");
   await page.keyboard.press("s");
-  // Still live, and still said only once.
+  // Still live, still said only once, and nothing placed: Space doesn't press the focused tile.
   await expect(bank.getByRole("button").first()).toBeEnabled();
   expect(await sayings(page)).toBe(said);
+  await expect(built).toHaveText(/^\s*$/u);
+  expect(await bank.getByRole("button").allInnerTexts()).toEqual(tiles);
 });
 
 test("Dance-off: HOW TO PLAY follows the difficulty (#1250)", async ({

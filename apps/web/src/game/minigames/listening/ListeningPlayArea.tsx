@@ -112,7 +112,13 @@ function DanceRound({
   );
 
   // Nothing is typed, so S is always free for SLOWER.
-  useReplayKeys(live && !round.saidOnce, say, saySlower, "always");
+  // At HARD they are still swallowed, saying nothing, so Space never presses the focused tile.
+  useReplayKeys(
+    live,
+    round.saidOnce ? silent : say,
+    round.saidOnce ? silent : saySlower,
+    "always",
+  );
   const callingFromEffect = useEffectEvent(onCalling);
 
   useEffect(() => callingFromEffect(speaking), [speaking]);
