@@ -5,6 +5,7 @@ import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
 import { usePlaySound } from "@/features/sound/usePlaySound";
+import { useSettledPress } from "@/lib/useSettledPress";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
 import { levelStyles } from "./levelStyles";
@@ -12,7 +13,8 @@ import { levelStyles } from "./levelStyles";
 /**
  * The quick check (board Lv59BPhone, third screen): one of the words tapped
  * at a time with four meanings two by two. An answer moves straight on,
- * with no right or wrong shown.
+ * with no right or wrong shown, ignoring a double tap's second press on
+ * the next word.
  */
 export function QuickStep({
   pack,
@@ -26,6 +28,7 @@ export function QuickStep({
 }) {
   const t = useTranslations();
   const playSound = usePlaySound();
+  const settled = useSettledPress(state.answered);
   const round = state.rounds.at(state.answered);
   const of = state.rounds.length;
   const counts = { n: state.answered + 1, of };
@@ -69,10 +72,10 @@ export function QuickStep({
           <Pressable
             key={`${String(state.answered)}:${option}`}
             accessibilityRole="button"
-            onPress={() => {
+            onPress={settled(() => {
               playSound("click");
               onAnswer(option);
-            }}
+            })}
             style={({ pressed }) => [styles.meaning, pressed && styles.pressed]}
           >
             <LangText

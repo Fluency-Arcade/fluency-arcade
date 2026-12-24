@@ -8,6 +8,7 @@ import { LangText } from "@/components/LangText";
 import { PixelArt } from "@/components/ui/PixelArt";
 import { PixelButton } from "@/components/ui/PixelButton";
 import { usePlaySound } from "@/features/sound/usePlaySound";
+import { useSettledPress } from "@/lib/useSettledPress";
 import { colors, fonts, pixelShadow } from "@/theme/theme";
 
 import { levelStyles } from "./levelStyles";
@@ -19,7 +20,7 @@ export const TICK = ["000001", "000010", "100100", "011000", "001000"] as const;
  * A word band (board Lv59BPhone, second screen), a level band or a topic
  * band (#1039) under its `heading`: 15 tiles of its words and made-up words
  * in three columns, each a toggle tapped as known; the count tapped beside
- * NEXT.
+ * NEXT, which ignores a double tap's second press on the next band.
  */
 export function BandStep({
   pack,
@@ -42,6 +43,7 @@ export function BandStep({
 }) {
   const t = useTranslations();
   const playSound = usePlaySound();
+  const settled = useSettledPress(wordsLabel);
 
   return (
     <View style={levelStyles.panel}>
@@ -81,7 +83,12 @@ export function BandStep({
         </Text>
         <PixelButton
           label={t("levelCheck.next")}
-          onPress={onNext}
+          // Its click only for a press it takes.
+          silent
+          onPress={settled(() => {
+            playSound("click");
+            onNext();
+          })}
           style={levelStyles.go}
           labelStyle={levelStyles.goLabel}
         />
