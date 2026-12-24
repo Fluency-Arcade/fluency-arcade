@@ -127,7 +127,10 @@ test("Dance-off's answer row follows the difficulty, and nothing else on the flo
 }) => {
   await openReady(page, "/arcade/dance-off");
   const difficulty = chip(page, en.difficulty.label);
-  const replay = page.getByRole("button", { name: en.listening.replayAria });
+  const replay = page.getByRole("button", {
+    name: en.listening.replayAria,
+    exact: true,
+  });
   const picks = page
     .getByRole("group", { name: en.listening.meaningPicksLabel })
     .getByRole("button");

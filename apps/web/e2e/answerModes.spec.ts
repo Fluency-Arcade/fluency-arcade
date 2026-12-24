@@ -139,7 +139,10 @@ test("Dance-off: HARD says the sentence once, REPLAY and SLOWER greyed and their
   await page.getByRole("button", { name: en.start }).click();
 
   const bank = page.getByRole("group", { name: en.sentence.tileRow });
-  const replay = page.getByRole("button", { name: en.listening.replayAria });
+  const replay = page.getByRole("button", {
+    name: en.listening.replayAria,
+    exact: true,
+  });
   const slower = page.getByRole("button", { name: en.listening.slowerAria });
   const built = page.getByRole("status", { name: en.listening.builtLabel });
 
