@@ -2,10 +2,12 @@ import { PRACTICE_MIN_MISSED, RULES } from "@fluency-arcade/core/config/game";
 import { HAS_CONTENT } from "@fluency-arcade/core/game/minigames/shared/content";
 import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
 import { en } from "@fluency-arcade/core/i18n/en";
+import { withoutClarifier } from "@fluency-arcade/core/lib/matching";
 import meta from "@fluency-arcade/core/packs/es-en/meta.json";
 import { expect } from "@playwright/test";
 
 import { meaningsOf } from "./fixtures/answers";
+import { setChip } from "./fixtures/chips";
 import { hearts, openGameFromHub, playToGameOver } from "./fixtures/duel";
 import { lastSaid } from "./fixtures/heard";
 import { seedHistory, WORDS, wrong } from "./fixtures/history";
@@ -19,26 +21,32 @@ test("a game's misses go into the Wordbook", async ({ page, isMobile }) => {
     isMobile,
     "A whole game, then the Wordbook and an opened row: past 30s on a CI phone",
   );
-  const box = page.getByRole("textbox", { name: en.listening.answerLabel });
+  const picks = page
+    .getByRole("group", { name: en.listening.meaningPicksLabel })
+    .getByRole("button");
 
   await page.goto("/");
   // The loaded hub, not its loading state: a card tapped as one replaces the other is lost (#1272).
   await expect(accountChip(page)).toBeVisible();
   await openGameFromHub(page, en.modes.listening);
+  await setChip(page, en.difficulty.label, en.difficulty.names.easy);
   await page.getByRole("button", { name: en.start }).click();
-  await expect(box).toBeEditable();
+  await expect(picks.first()).toBeEnabled();
 
-  // The word the fake voice said, typed wrong. The round says it from a
-  // timer, after the box opens; until then the last thing said can be the
+  // The word the fake voice said, picked wrong. The round says it from a
+  // timer, after the four open; until then the last thing said can be the
   // silent speech unlock (" ").
   await expect
     .poll(async () => meaningsOf(await lastSaid(page)))
     .not.toEqual([]);
   const word = await lastSaid(page);
   const meanings = meaningsOf(word);
+  const right = new Set(meanings.map(withoutClarifier));
+  const shown = (await picks.allInnerTexts()).map((s) =>
+    withoutClarifier(s.replace(/^\d\s*/, "").trim()),
+  );
 
-  await box.fill("zzzz");
-  await box.press("Enter");
+  await picks.nth(shown.findIndex((text) => !right.has(text))).click();
   await expect(hearts(page, RULES.startHearts - 1)).toBeVisible();
   await playToGameOver(page, RULES.startHearts - 1);
 

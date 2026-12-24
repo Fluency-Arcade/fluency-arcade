@@ -29,7 +29,7 @@ import {
 import { FIT_STEPS_CHOICE } from "../src/lib/useFitText";
 import { gapAnswers } from "./fixtures/answers";
 import { setChip } from "./fixtures/chips";
-import { fastForwardTo, gameOver, hearts } from "./fixtures/duel";
+import { fastForwardTo, gameOver, playToGameOver } from "./fixtures/duel";
 import { fakeSpeech, PACK as PRACTICE_PACK } from "./fixtures/guest";
 import { lastSaid, numberDigits } from "./fixtures/heard";
 import {
@@ -784,22 +784,24 @@ test("Typing race's text fits above the phone keyboard", async ({ page }) => {
   );
 });
 
-test("Dance-off's answer box spans the row under REPLAY and SLOWER, above the phone keyboard", async ({
+test("Dance-off's sentence box spans the row under REPLAY and SLOWER, and BUILD's row fits a 320px phone (#1250)", async ({
   page,
 }) => {
-  // PACK's one-time keyboard tip already seen, so START goes straight to play.
-  await page.addInitScript(() => {
-    localStorage.setItem("keyboardTip.ko", "1");
-  });
   await page.goto("/arcade/dance-off");
   await page.getByRole("button", { name: en.start }).click();
-  const box = page.getByRole("textbox", { name: en.listening.answerLabel });
+  const built = page.getByRole("status", { name: en.listening.builtLabel });
   const slower = page.getByRole("button", { name: en.listening.slowerAria });
+  const check = page.getByRole("button", { name: en.sentence.check });
 
-  await expect(box).toBeEditable();
+  await expect(
+    page
+      .getByRole("group", { name: en.sentence.tileRow })
+      .getByRole("button")
+      .first(),
+  ).toBeVisible();
 
   // REPLAY and SLOWER have a row of their own, so the box keeps the row's width.
-  const boxAt = await box.boundingBox();
+  const boxAt = await built.boundingBox();
   const slowerAt = await slower.boundingBox();
   const width = page.viewportSize()?.width ?? 0;
 
@@ -811,29 +813,41 @@ test("Dance-off's answer box spans the row under REPLAY and SLOWER, above the ph
     expect(boxAt.width).toBeGreaterThan(width * 0.8);
   }
 
-  await moveViewport(page, KEYBOARD_UP);
-  await expectAboveKeyboard(page, box);
+  // At 320px CHECK has a row of its own: nothing runs off the side.
+  await page.setViewportSize({ width: 320, height: 640 });
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
+    .toBeLessThanOrEqual(320);
+  const checkAt = await check.boundingBox();
+
+  expect(checkAt).not.toBeNull();
+
+  if (checkAt) {
+    expect(checkAt.x + checkAt.width).toBeLessThanOrEqual(320);
+  }
 });
 
-test("on a tablet held upright, Dance-off's answer box and PICK's four take the row under REPLAY and SLOWER", async ({
+test("on a tablet held upright, Dance-off's sentence box and EASY's four take the row under REPLAY and SLOWER", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 768, height: 1024 });
-  await page.addInitScript(() => {
-    localStorage.setItem("keyboardTip.ko", "1");
-  });
   await page.goto("/arcade/dance-off");
   await page.getByRole("button", { name: en.start }).click();
-  const box = page.getByRole("textbox", { name: en.listening.answerLabel });
+  const built = page.getByRole("status", { name: en.listening.builtLabel });
   const replay = page.getByRole("button", {
     name: en.listening.replayAria,
     exact: true,
   });
   const slower = page.getByRole("button", { name: en.listening.slowerAria });
 
-  await expect(box).toBeEditable();
+  await expect(
+    page
+      .getByRole("group", { name: en.sentence.tileRow })
+      .getByRole("button")
+      .first(),
+  ).toBeVisible();
 
-  const boxAt = await box.boundingBox();
+  const boxAt = await built.boundingBox();
   const replayAt = await replay.boundingBox();
   const slowerAt = await slower.boundingBox();
 
@@ -846,12 +860,12 @@ test("on a tablet held upright, Dance-off's answer box and PICK's four take the 
     expect(boxAt.width).toBeGreaterThan(replayAt.width + slowerAt.width);
   }
 
-  // PICK: each of the four answers keeps its word on one line.
+  // EASY: each of the four meanings keeps its word on one line.
   await page.goto("/arcade/dance-off");
-  await setChip(page, en.readyChips.answerByLabel, en.readyChips.answerBy.pick);
+  await setChip(page, en.difficulty.label, en.difficulty.names.easy);
   await page.getByRole("button", { name: en.start }).click();
   const answers = page
-    .getByRole("group", { name: en.listening.picksLabel })
+    .getByRole("group", { name: en.listening.meaningPicksLabel })
     .getByRole("button");
 
   await expect(answers.first()).toBeEnabled();
@@ -872,20 +886,11 @@ test("on a tablet held upright, game over stacks its header: Dance-off's result 
   page,
 }) => {
   await page.setViewportSize({ width: 768, height: 1024 });
-  await page.addInitScript(() => {
-    localStorage.setItem("keyboardTip.ko", "1");
-  });
   await page.goto("/arcade/dance-off");
   await page.getByRole("button", { name: en.start }).click();
-  const box = page.getByRole("textbox", { name: en.listening.answerLabel });
 
-  // A wrong answer on every heart, up to game over.
-  for (let left = RULES.startHearts - 1; left >= 0; left--) {
-    await expect(box).toBeEditable();
-    await box.fill("zzz");
-    await box.press("Enter");
-    await expect(hearts(page, left)).toBeVisible();
-  }
+  // Every heart run out, up to game over.
+  await playToGameOver(page, RULES.startHearts);
 
   const over = gameOver(page);
   const beat = over.getByText(/^BEST COMBO/);
