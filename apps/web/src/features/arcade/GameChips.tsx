@@ -1,24 +1,15 @@
 "use client";
 
-import { hasListeningSentences } from "@fluency-arcade/core/game/minigames/listening/listeningRounds";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
-import { useTranslations } from "next-intl";
 
 import { getMinigame } from "@/game/minigames";
-import {
-  listeningTextSetting,
-  useListeningText,
-} from "@/game/minigames/listening/useListeningText";
 import { useChosenGrammar } from "@/game/minigames/typing-race/useChosenGrammar";
 
 import { MinigameHowTo, WordbiesHowTo } from "./GameHowTo";
 import { GrammarChip } from "./GrammarChip";
 import { ReadyChips } from "./ReadyChips";
 import {
-  type GameSetting,
-  textSetting,
   useAnswerBySetting,
-  useAnswerInSetting,
   useDifficultyChip,
   useDirectionSetting,
 } from "./useChips";
@@ -28,10 +19,6 @@ interface ChipsProps {
   pack: LanguagePack;
   signedIn: boolean;
 }
-
-/** The settings a game's pop-up shows: Dance-off's text is left out (null) for a pack without its sentences. */
-const shown = (settings: readonly (GameSetting | null)[]): GameSetting[] =>
-  settings.filter((setting) => setting != null);
 
 /**
  * Avalanche run's row: difficulty and no SETTINGS; it plays sentences only
@@ -68,32 +55,15 @@ export function RaceChips({ pack, signedIn }: ChipsProps) {
   );
 }
 
-/**
- * Dance-off's row (`Rd65AUDesk`): difficulty, then SETTINGS with WORDS or
- * SENTENCES where the pack has its sentences, ANSWER BY and ANSWER IN (#839).
- */
+/** Dance-off's row: difficulty, which sets how it is played (#1250), then ? for HOW TO PLAY; no SETTINGS. */
 export function DanceChips({ pack, signedIn }: ChipsProps) {
-  const t = useTranslations();
   const difficulty = useDifficultyChip("listening");
-  const played = useListeningText("listening", pack);
-  const text = textSetting(
-    t,
-    t("listening.textLabel"),
-    listeningTextSetting.useValue(),
-    listeningTextSetting.set,
-  );
-  const answerBy = useAnswerBySetting("listening", played);
-  const answerIn = useAnswerInSetting(pack, played);
 
   return (
     <ReadyChips
       game="listening"
       difficulty={difficulty.chip}
-      settings={shown([
-        hasListeningSentences(pack) ? text : null,
-        answerBy,
-        answerIn,
-      ])}
+      settings={[]}
       howTo={
         <MinigameHowTo
           minigame={getMinigame("listening")}
@@ -131,7 +101,7 @@ export function TicketChips({ pack, signedIn }: ChipsProps) {
 export function WordbiesChips({ pack, signedIn }: ChipsProps) {
   const difficulty = useDifficultyChip("wordbies");
   const direction = useDirectionSetting(pack);
-  const answerBy = useAnswerBySetting("wordbies", "words");
+  const answerBy = useAnswerBySetting("wordbies");
 
   return (
     <ReadyChips

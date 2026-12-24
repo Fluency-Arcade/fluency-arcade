@@ -224,14 +224,19 @@ export const pl = {
     slowerAria: "Posłuchaj jeszcze raz, wolniej",
     textLabel: "Tekst do wysłuchania",
     answerLabel: "Wpisz to, co słyszysz",
-    meaningLabel: "Wpisz, co to znaczy",
-    picksLabel: "Wybierz to, co słyszysz",
     meaningPicksLabel: "Wybierz, co to znaczy",
     builtLabel: "Ułożone zdanie",
     undo: "COFNIJ",
     undoAria: "Cofnij ostatnie słowo",
   },
   danceOff: {
+    howTo: {
+      word: "Słychać słowo",
+      wordOnce: "Słychać słowo, tylko raz",
+      sentence: "Słychać zdanie",
+      sentenceOnce: "Słychać zdanie, tylko raz",
+      build: "Ułóż je z jego słów",
+    },
     combo: "KOMBO ×{n}",
     comboLost: "KOMBO UTRACONE",
     bpm: "♪ {bpm} BPM",
@@ -411,7 +416,6 @@ export const pl = {
     directionLabel: "Kierunek",
     answerByLabel: "Odpowiadaj",
     answerBy: { type: "WPISZ", pick: "WYBIERZ", build: "UŁÓŻ" },
-    answerInLabel: "Język odpowiedzi",
     grammarClear: "Wyłącz filtr: {form} {name}",
   },
   wordbies: {
@@ -565,7 +569,7 @@ export const pl = {
         "Odpowiedz na to, co słyszysz: wpisz, wybierz albo ułóż",
         "Odpowiedz, zanim nuta dotrze do Stika. Zła lub za późna łamie serce",
       ],
-      rule: "Naciśnij JESZCZE RAZ, żeby posłuchać ponownie, albo WOLNIEJ, żeby usłyszeć wolniej. Podczas pisania: spacja powtarza, gdy pole jest puste, S odtwarza wolniej tam, gdzie S nie jest wpisywaną literą, a spacje i interpunkcja się nie liczą. Nuta rusza po wypowiedzeniu słowa i dociera do Stika w 16 uderzeń; z każdym etapem rytm przyspiesza.",
+      rule: "Naciśnij JESZCZE RAZ, żeby posłuchać ponownie, albo WOLNIEJ, żeby usłyszeć wolniej, lub spację i S. Na poziomie TRUDNY słychać je tylko raz. Nuta rusza po wypowiedzeniu słowa i dociera do Stika w 16 uderzeń; z każdym etapem rytm przyspiesza.",
     },
     numbers: {
       steps: [

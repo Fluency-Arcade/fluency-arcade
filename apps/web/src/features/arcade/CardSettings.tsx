@@ -6,7 +6,6 @@ import type { PackShell } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 
 import { useChosenPackId } from "@/features/language/ChosenPack";
-import { listeningTextSetting } from "@/game/minigames/listening/useListeningText";
 
 import { useGameDifficulty, useSoloSettings } from "./soloSettings";
 
@@ -14,9 +13,9 @@ import a from "./arcade.module.css";
 
 /**
  * What a game's ARCADE card says is set, as on its ready screen's chips:
- * the difficulty, then Wordbies' direction or Dance-off's text (Avalanche
- * run, which plays sentences only, and Ticket office have only their
- * difficulty). The page's fallback doesn't know the
+ * the difficulty, then Wordbies' direction (Avalanche run, which plays
+ * sentences only, and Dance-off and Ticket office, played by their
+ * difficulty, have only their difficulty). The page's fallback doesn't know the
  * pack yet: it keeps the line's place empty, so the cards stay one height.
  */
 export function CardSettings({ game }: { game: ArcadeGame }) {
@@ -33,22 +32,18 @@ function Summary({ game, pack }: { game: ArcadeGame; pack: PackShell }) {
   const t = useTranslations();
   const difficulty = useGameDifficulty(game).value;
   const { direction } = useSoloSettings();
-  const listeningText = listeningTextSetting.useValue();
   const { base, target } = pack.meta;
   const [from, to] = direction === "toTarget" ? [base, target] : [target, base];
   const name = t(`difficulty.names.${difficulty}`);
 
-  if (game === "typing-race" || game === "numbers") {
+  if (game !== "wordbies") {
     return <span className={a.settings}>{name}</span>;
   }
 
-  const second =
-    game === "wordbies"
-      ? t("readyChips.direction", {
-          from: from.code.toUpperCase(),
-          to: to.code.toUpperCase(),
-        })
-      : t(`race.texts.${listeningText}`);
+  const second = t("readyChips.direction", {
+    from: from.code.toUpperCase(),
+    to: to.code.toUpperCase(),
+  });
 
   return (
     <span className={a.settings}>

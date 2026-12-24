@@ -1,10 +1,4 @@
-import {
-  ANSWER_IN,
-  DIFFICULTIES,
-  DIRECTIONS,
-  RACE_TEXTS,
-} from "@fluency-arcade/core/config/game";
-import { answerBySteps } from "@fluency-arcade/core/features/arcade/answerBy";
+import { DIFFICULTIES, DIRECTIONS } from "@fluency-arcade/core/config/game";
 import {
   type ArcadeGame,
   nextStep,
@@ -13,15 +7,14 @@ import {
   type SettingRow,
   settingRow,
 } from "@fluency-arcade/core/features/arcade/settingRow";
-import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 
-import { type AnswerGame, useAnswerBy, useAnswerIn } from "./answerSettings";
+import { type AnswerGame, useAnswerBy } from "./answerSettings";
 import { useGameDifficulty, useSoloSettings } from "./soloSettings";
 
 /** A setting's picture in the chip icon sheet (`public/brand/arcade/chip-icons.png`). */
-export type ChipIcon = "text" | "swap" | "pick" | "say";
+export type ChipIcon = "swap" | "pick";
 
 /**
  * The difficulty chip under START (#859, option A): every value's name, so
@@ -57,26 +50,6 @@ export function useDifficultyChip(game: ArcadeGame) {
   return { chip, value };
 }
 
-/** Dance-off's WORDS or SENTENCES. */
-export function textSetting(
-  t: ReturnType<typeof useTranslations>,
-  label: string,
-  value: RaceText,
-  set: (text: RaceText) => void,
-): GameSetting {
-  return {
-    label,
-    icon: "text",
-    ...settingRow({
-      values: RACE_TEXTS,
-      open: RACE_TEXTS,
-      value,
-      set,
-      name: (v) => t(`race.texts.${v}`),
-    }),
-  };
-}
-
 /** Wordbies' direction, Word Strike's: base → target or back, by the languages' codes. */
 export function useDirectionSetting(pack: LanguagePack): GameSetting {
   const t = useTranslations();
@@ -103,54 +76,20 @@ export function useDirectionSetting(pack: LanguagePack): GameSetting {
   };
 }
 
-/**
- * A game's ANSWER BY (#839): every way the game has (BUILD is Dance-off's
- * only), BUILD greyed with WORDS, as it plays sentences only.
- */
-export function useAnswerBySetting(
-  game: AnswerGame,
-  text: RaceText,
-): GameSetting {
+/** A game's ANSWER BY (#839): every way the game has. */
+export function useAnswerBySetting(game: AnswerGame): GameSetting {
   const t = useTranslations();
-  const { value, steps, set } = useAnswerBy(game, text);
-  const values = answerBySteps(game, "sentences");
+  const { value, steps, set } = useAnswerBy(game);
 
   return {
     label: t("readyChips.answerByLabel"),
     icon: "pick",
     ...settingRow({
-      values,
+      values: steps,
       open: steps,
       value,
       set,
       name: (v) => t(`readyChips.answerBy.${v}`),
-    }),
-  };
-}
-
-/**
- * Dance-off's ANSWER IN (#839): the target language or the base, by the
- * pack's names for them. Greyed with SENTENCES, which are always answered in
- * the target language.
- */
-export function useAnswerInSetting(
-  pack: LanguagePack,
-  text: RaceText,
-): GameSetting {
-  const t = useTranslations();
-  const { value, set } = useAnswerIn(text);
-  const { target, base } = pack.meta;
-  const words = text === "words";
-
-  return {
-    label: t("readyChips.answerInLabel"),
-    icon: "say",
-    ...settingRow({
-      values: ANSWER_IN,
-      open: words ? ANSWER_IN : [],
-      value,
-      set,
-      name: (v) => (v === "target" ? target : base).name.toUpperCase(),
     }),
   };
 }

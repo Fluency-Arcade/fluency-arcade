@@ -227,14 +227,19 @@ export const de = {
     slowerAria: "Noch einmal anhören, langsamer",
     textLabel: "Text zum Anhören",
     answerLabel: "Tippe, was du hörst",
-    meaningLabel: "Tippe, was es bedeutet",
-    picksLabel: "Wähle, was du hörst",
     meaningPicksLabel: "Wähle, was es bedeutet",
     builtLabel: "Der Satz, den du gebaut hast",
     undo: "ZURÜCK",
     undoAria: "Das letzte Wort zurücknehmen",
   },
   danceOff: {
+    howTo: {
+      word: "Ein Wort wird gesagt",
+      wordOnce: "Ein Wort wird gesagt, nur einmal",
+      sentence: "Ein Satz wird gesagt",
+      sentenceOnce: "Ein Satz wird gesagt, nur einmal",
+      build: "Bau ihn aus seinen Wörtern",
+    },
     combo: "COMBO ×{n}",
     comboLost: "COMBO VERLOREN",
     bpm: "♪ {bpm} BPM",
@@ -416,7 +421,6 @@ export const de = {
     directionLabel: "Richtung",
     answerByLabel: "Antworten per",
     answerBy: { type: "TIPPEN", pick: "WÄHLEN", build: "BAUEN" },
-    answerInLabel: "Antworten auf",
     grammarClear: "Nicht mehr nur {form} {name} spielen",
   },
   wordbies: {
@@ -583,7 +587,7 @@ export const de = {
         "Antworte auf das, was du hörst: tippen, wählen oder bauen",
         "Antworte, bevor die Note Stik erreicht. Falsch oder zu spät zerbricht ein Herz",
       ],
-      rule: "Drücke NOCHMAL, um es noch einmal zu hören, und LANGSAMER, um es langsamer zu hören. Beim Tippen: Die Leertaste spricht es noch einmal, solange das Feld leer ist, S spricht es langsamer, wo S kein Buchstabe ist, den du tippst, und Leerzeichen und Satzzeichen zählen nicht. Die Note startet, sobald es gesagt wurde, und erreicht Stik nach 16 Schlägen; mit jeder Stufe wird der Beat schneller.",
+      rule: "Drücke NOCHMAL, um es noch einmal zu hören, und LANGSAMER, um es langsamer zu hören, oder die Leertaste und S. Auf SCHWER wird es nur einmal gesagt. Die Note startet, sobald es gesagt wurde, und erreicht Stik nach 16 Schlägen; mit jeder Stufe wird der Beat schneller.",
     },
     numbers: {
       steps: [

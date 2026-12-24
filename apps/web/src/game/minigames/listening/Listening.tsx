@@ -1,9 +1,11 @@
 import { danceOffSounds } from "@fluency-arcade/core/features/sound/arcadeDuelSounds";
 import {
-  sampleTypedListeningRound,
-  typedListeningRules,
-} from "@fluency-arcade/core/game/minigames/listening/typedListeningRounds";
+  danceHowToSteps,
+  danceOffRules,
+} from "@fluency-arcade/core/game/minigames/listening/danceOffRounds";
+import { sampleTypedListeningRound } from "@fluency-arcade/core/game/minigames/listening/typedListeningRounds";
 import { HAS_CONTENT } from "@fluency-arcade/core/game/minigames/shared/content";
+import type { LangText } from "@fluency-arcade/core/game/types";
 import { useTranslations } from "next-intl";
 
 import { HowToStep } from "@/components/HowToParts";
@@ -17,40 +19,46 @@ import { ListeningPlayArea } from "./ListeningPlayArea";
 
 import styles from "./listening.module.css";
 
-/** The sample word as the answer, on a tile that fits typing, picking and building it alike. */
-function SampleBox({ pack, className }: ShowcaseProps & { className: string }) {
-  const { prompt } = sampleTypedListeningRound(pack);
-
+/** A sample answer on a tile: a word's meaning to pick, or a word of the sentence to build. */
+function SampleBox({ text, className }: { text: LangText; className: string }) {
   return (
     <span
       className={className}
-      lang={prompt.lang}
-      dir={prompt.dir}
-      style={wordBreakStyle(prompt)}
+      lang={text.lang}
+      dir={text.dir}
+      style={wordBreakStyle(text)}
     >
-      {prompt.text}
+      {text.text}
     </span>
   );
 }
 
-function ListeningHowTo(props: ShowcaseProps) {
+/** HOW TO PLAY at the chosen difficulty (#1250): what is said, once at HARD, and how it is answered. */
+function ListeningHowTo({ pack, opts }: ShowcaseProps) {
   const t = useTranslations();
+  const [heard, answer, beat] = danceHowToSteps(pack, opts);
+  const sample = danceOffRules.sampleRound(pack, opts);
+  // A built sentence's tile is the sample word; a picked word's, its meaning.
+  const tile =
+    sample.promptKind === "gap"
+      ? sampleTypedListeningRound(pack).prompt
+      : sample.reveal;
 
   return (
     <>
       <HowToStep
         n={1}
-        text={t("minigameInfo.listening.steps.0")}
+        text={t(heard)}
         visual={<ListenIcon saying className={styles.stepSpeaker} />}
       />
       <HowToStep
         n={2}
-        text={t("minigameInfo.listening.steps.1")}
-        visual={<SampleBox {...props} className={styles.stepTile} />}
+        text={t(answer)}
+        visual={<SampleBox text={tile} className={styles.stepTile} />}
       />
       <HowToStep
         n={3}
-        text={t("minigameInfo.listening.steps.2")}
+        text={t(beat)}
         visual={<DanceLaneStep className={styles.stepLane} />}
       />
     </>
@@ -58,8 +66,8 @@ function ListeningHowTo(props: ShowcaseProps) {
 }
 
 export const listening: Minigame = {
-  ...typedListeningRules,
-  // Always hear the target word or sentence and type it.
+  ...danceOffRules,
+  // Always hear the target word or sentence; the difficulty sets how it is answered (#1250).
   usesDirection: false,
   usesDifficulty: true,
   hasContent: HAS_CONTENT.listening,

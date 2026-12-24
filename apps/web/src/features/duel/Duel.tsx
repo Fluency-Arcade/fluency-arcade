@@ -2,18 +2,19 @@
 
 import { missedIds } from "@fluency-arcade/core/features/coach/gameOverTip";
 import { missesOf } from "@fluency-arcade/core/game/duel";
+import { danceAnswerBy } from "@fluency-arcade/core/game/minigames/listening/danceOffRounds";
 import { modeName } from "@fluency-arcade/core/game/modeName";
 import type {
   ArcadeBook,
   Difficulty,
   Direction,
+  MinigameOptions,
 } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
 import type { Account } from "@/features/account/useAccount";
-import { useArcadeOptions } from "@/features/arcade/answerSettings";
 import { usePrefetchGameOverReads } from "@/features/coach/usePrefetchGameOverReads";
 import { DailyQuizBar } from "@/features/daily/DailyQuizBar";
 import { useDailyStatus } from "@/features/daily/useDailyStatus";
@@ -52,6 +53,17 @@ interface DuelProps {
   settings?: ReactNode;
 }
 
+/** A duel's options: Dance-off's also say how its difficulty has it answered, kept with its saved game (#1210, #1250). */
+function duelOptions(
+  minigame: Minigame,
+  pack: LanguagePack,
+  dealt: MinigameOptions,
+): MinigameOptions {
+  return minigame.id === "listening"
+    ? { ...dealt, answerBy: danceAnswerBy(pack, dealt) }
+    : dealt;
+}
+
 /**
  * One duel: the ready screen, the rounds and game over; Escape is BACK
  * outside a live round. A daily challenge is the day's fixed set, under the
@@ -73,8 +85,8 @@ export function Duel({
 }: DuelProps) {
   const t = useTranslations();
 
-  const played = useArcadeOptions(minigame.id, pack);
-  const opts = { direction, difficulty, arcade: book, ...played };
+  const dealt = { direction, difficulty, arcade: book };
+  const opts = duelOptions(minigame, pack, dealt);
   const { state, fuseLit, settled, start, toReady, submit, spoken } = useDuel(
     pack,
     minigame,

@@ -237,14 +237,19 @@ export const ko = {
     slowerAria: "천천히 다시 듣기",
     textLabel: "들을 문장",
     answerLabel: "들은 것을 입력하세요",
-    meaningLabel: "뜻을 입력하세요",
-    picksLabel: "들은 것을 고르세요",
     meaningPicksLabel: "뜻을 고르세요",
     builtLabel: "만든 문장",
     undo: "되돌리기",
     undoAria: "마지막 단어 되돌리기",
   },
   danceOff: {
+    howTo: {
+      word: "단어를 들려줘요",
+      wordOnce: "단어를 한 번만 들려줘요",
+      sentence: "문장을 들려줘요",
+      sentenceOnce: "문장을 한 번만 들려줘요",
+      build: "단어를 골라 문장을 만드세요",
+    },
     combo: "콤보 ×{n}",
     comboLost: "콤보 끊김",
     bpm: "♪ {bpm} BPM",
@@ -427,7 +432,6 @@ export const ko = {
       pick: "고르기",
       build: "만들기",
     },
-    answerInLabel: "답하는 언어",
     grammarClear: "{form} {name}만 하지 않기",
   },
   wordbies: {
@@ -591,7 +595,7 @@ export const ko = {
         "들은 것을 답하세요: 입력하거나, 고르거나, 만드세요",
         "음표가 스틱에게 닿기 전에 답하세요. 틀리거나 너무 늦으면 하트가 깨져요",
       ],
-      rule: "다시 들으려면 다시 듣기를, 천천히 들으려면 천천히를 누르세요. 입력할 때: 칸이 비어 있으면 스페이스로 다시 듣고, S가 입력하는 글자가 아니면 S로 천천히 들어요. 띄어쓰기와 문장 부호는 세지 않아요. 음표는 말이 끝나면 출발해서 16박 뒤에 스틱에게 닿아요. 스테이지마다 비트가 빨라져요.",
+      rule: "다시 들으려면 다시 듣기를, 천천히 들으려면 천천히를 누르세요. 스페이스와 S 키도 돼요. 어려움에서는 한 번만 들려줘요. 음표는 말이 끝나면 출발해서 16박 뒤에 스틱에게 닿아요. 스테이지마다 비트가 빨라져요.",
     },
     numbers: {
       steps: [
