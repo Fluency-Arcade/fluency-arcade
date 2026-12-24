@@ -172,6 +172,20 @@ describe("the two presses", () => {
     assert.deepEqual(s.wrong?.cells, [0, 1, 2, 3]);
   });
 
+  it("doesn't hold the letter that finished a word when it is pressed again", () => {
+    const s = play(started(), press(0), press(3), press(3));
+
+    assert.deepEqual(s.found, [0]);
+    assert.equal(s.held, null);
+  });
+
+  it("holds that letter again once another has been pressed", () => {
+    const s = play(started(), press(0), press(3), press(9), press(9));
+
+    assert.equal(s.held, null);
+    assert.equal(soupReducer(s, press(3)).held, 3);
+  });
+
   it("ignores a press off the pot, or outside a bowl", () => {
     const s = started();
 

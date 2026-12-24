@@ -58,6 +58,8 @@ export interface SoupState {
   found: number[];
   /** The letter held, gold: the first of two presses; null with none. */
   held: number | null;
+  /** The letter whose press just found a word: pressing it again holds nothing, until another letter is pressed. */
+  done: number | null;
   /** The last pick that wasn't a hidden word, shaking until `until`; null with none. */
   wrong: { cells: number[]; until: number } | null;
   /** Counts each such pick, so the shake replays. */
@@ -125,6 +127,7 @@ export function initialSoup(best: number | null): SoupState {
     dealt: null,
     found: [],
     held: null,
+    done: null,
     wrong: null,
     wrongKey: 0,
     dealtAt: 0,
@@ -157,6 +160,7 @@ const withBowl = (state: SoupState, bowl: Bowl, at: number): SoupState => ({
   pots: state.pots + 1,
   found: [],
   held: null,
+  done: null,
   wrong: null,
   band: null,
   dealtAt: at,
@@ -165,13 +169,19 @@ const withBowl = (state: SoupState, bowl: Bowl, at: number): SoupState => ({
 });
 
 /**
- * A hidden word found: its points and its round, and with the bowl's last
- * word the bowl's points and the BOWL band. The round has no answer time: a
- * bowl's clues all show at once, so no clock runs from one clue to its
- * word, and the run is kept as Word Strike rounds, whose answer times are
- * read as how fast a word is recalled.
+ * A hidden word found by a press on `cell`: its points and its round, and
+ * with the bowl's last word the bowl's points and the BOWL band. The round
+ * has no answer time: a bowl's clues all show at once, so no clock runs
+ * from one clue to its word, and the run is kept as Word Strike rounds,
+ * whose answer times are read as how fast a word is recalled.
  */
-function found(state: SoupState, bowl: Bowl, place: number, at: number) {
+function found(
+  state: SoupState,
+  bowl: Bowl,
+  place: number,
+  cell: number,
+  at: number,
+) {
   const round = bowl.rounds[place];
   const all = [...state.found, place];
   const cleared = all.length === bowl.pot.placed.length;
@@ -179,6 +189,7 @@ function found(state: SoupState, bowl: Bowl, place: number, at: number) {
     ...state,
     found: all,
     held: null,
+    done: cell,
     score:
       state.score +
       LETTER_SOUP.wordPoints * round.tier +
@@ -221,19 +232,25 @@ function pressed(state: SoupState, cell: number, at: number): SoupState {
     return state;
   }
 
+  // A second tap on the letter that just finished a word (a double tap) holds nothing.
+  if (held === null && cell === state.done) {
+    return state;
+  }
+
   if (held === null || held === cell) {
-    return { ...state, held: held === null ? cell : null };
+    return { ...state, held: held === null ? cell : null, done: null };
   }
 
   const place = wordPicked(dealt.pot, state.found, held, cell);
 
   if (place !== null) {
-    return found(state, dealt, place, at);
+    return found(state, dealt, place, cell, at);
   }
 
   return {
     ...state,
     held: null,
+    done: null,
     wrong: {
       cells: pickedCells(dealt.pot.side, held, cell),
       until: at + LETTER_SOUP.wrongMs,
