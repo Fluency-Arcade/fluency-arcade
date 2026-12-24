@@ -152,7 +152,7 @@ const styles = StyleSheet.create({
     flexDirection: "column",
     flexWrap: "nowrap",
     alignItems: "flex-start",
-    gap: 4,
+    rowGap: 4,
   },
   target: { flexShrink: 1, fontSize: 20, color: colors.ink },
   targetOpen: { fontSize: 24 },
