@@ -399,13 +399,14 @@ export const de = {
         "Antworte auf das, was Boom ruft, bevor der Beat Stik erreicht.",
       numbers:
         "Gib Reisenden die Uhrzeiten, Daten und Preise, nach denen sie fragen.",
+      "letter-soup": "Finde die Wörter, die sich in der Suppe verstecken.",
     },
     noVoice: "Keine Stimme für {language} auf diesem Gerät.",
     needsSound: "Braucht Ton",
     best: "BESTWERT",
     bestWpm: "BESTE WPM",
     play: "SPIELEN",
-    keys: "<k>1–4</k> öffnen ein Spiel · <k>← →</k> bewegen · <k>ENTER</k> öffnet es.",
+    keys: "<k>1–5</k> öffnen ein Spiel · <k>← →</k> bewegen · <k>ENTER</k> öffnet es.",
     keysApp:
       "Die Einstellungen jedes Spiels findest du auf seinem Startbildschirm, neben START.",
   },
@@ -446,6 +447,40 @@ export const de = {
     gotThrough: "DURCHGEKOMMEN · {n}",
     knockedOut: "K.O. · {n}",
     sceneAria: "Wordbies laufen auf Stik zu",
+  },
+  letterSoup: {
+    title: "Buchstabensuppe",
+    name: "BUCHSTABENSUPPE",
+    howTo: {
+      stepRead: "Lies den Hinweis und erinnere dich an das Wort",
+      stepReadEasy: "Lies den Hinweis: das Wort und seine Bedeutung",
+      stepFirst: "Drücke im Topf den ersten Buchstaben des Wortes",
+      stepLast: "Dann den letzten: Das Wort ist gefunden",
+      rule: "Finde alle Wörter, bevor die Flammen ausgehen, sonst zerbricht ein Herz. Eine falsche Auswahl kostet nichts.",
+      ways: "Wörter stehen waagerecht oder senkrecht.",
+      waysHard: "Wörter stehen waagerecht, senkrecht oder diagonal nach unten.",
+    },
+    bowl: "SCHALE {n}",
+    today: "HEUTE",
+    todaysBowl: "SCHALE DES TAGES",
+    day: "TAG {n}",
+    potAria: "Buchstabentopf, {side} mal {side}",
+    cellAria:
+      "{letter}, Zeile {row}, Spalte {column}{look, select, held {, gehalten} found {, gefunden} left {, nicht gefunden} other {}}",
+    timeAria: "Restzeit: {n} von {max} Flammen",
+    cluesLabel: "Hinweise",
+    clueFound: "Gefunden",
+    clueLeft: "Nicht gefunden",
+    result:
+      "PUNKTE {score} · {bowls, plural, one {# SCHALE} other {# SCHALEN}}",
+    leftInPot: "IM TOPF GEBLIEBEN · {n}",
+    found: "GEFUNDEN · {n}",
+    share: "TEILEN",
+    copied: "KOPIERT",
+    shareTitle: "{site} · BUCHSTABENSUPPE",
+    shareAbout: "{language} · {date} · {difficulty}",
+    shareSummary:
+      "{bowls, plural, one {# SCHALE} other {# SCHALEN}} · {words, plural, one {# WORT} other {# WÖRTER}} · TAG {day}",
   },
   daily: {
     tag: "TÄGLICH",
@@ -1297,8 +1332,11 @@ export const de = {
         "Höre Wörter und Sätze ({language}) und antworte auf das, was du hörst, bevor der Beat Stik erreicht.",
       numbers:
         "Reisende fragen nach Uhrzeiten, Daten und anderen Zahlen ({language}): Antworte auf ihrem Ticket.",
+      "letter-soup":
+        "Lies die Bedeutung, erinnere dich an das Wort ({language}) und finde es in einem Topf voller Buchstaben. Jeden Tag eine neue Schale.",
     },
     ticketHeading: "REISENDE FRAGEN NACH",
+    soupHeading: "HINWEISE ZUM FINDEN",
   },
   legal: {
     privacyTitle: "Datenschutzerklärung",
@@ -1325,7 +1363,7 @@ export const de = {
     homeDescription:
       "{game} ist kostenloses Pixel-Art-Vokabeltraining: {languages}. Ein Fehler zerbricht ein Herz.",
     arcadeDescription:
-      "{wordbies}, {typingRace}, {listening} und {numbers}: vier Arcade-Spiele für deinen Wortschatz, in {difficulties} Schwierigkeitsstufen.",
+      "{wordbies}, {typingRace}, {listening}, {numbers} und {letterSoup}: fünf Arcade-Spiele für deinen Wortschatz, in {difficulties} Schwierigkeitsstufen.",
     privacyDescription:
       "Was {game} über dich speichert, warum, wer es verarbeitet und wie du dein Konto und seine Daten löschst.",
     learnTitle: "Vokabeln lernen ({language}) mit Arcade-Wortspielen",
@@ -1338,6 +1376,7 @@ export const de = {
       "typing-race": "ein Tippspiel ({language})",
       listening: "ein Hörspiel ({language})",
       numbers: "Zahlentraining ({language})",
+      "letter-soup": "ein Wortsuchrätsel ({language})",
     },
     creditsDescription:
       "Dank und Lizenzen für die Wortlisten, Bibliotheken und Schriftarten, aus denen {game} gebaut ist.",
