@@ -3,6 +3,7 @@ import {
   CROSS_ROWS,
   TICK_ROWS,
 } from "@fluency-arcade/core/config/pixelArt";
+import { reviewAsked } from "@fluency-arcade/core/game/duel";
 import type { Miss, Round } from "@fluency-arcade/core/game/types";
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
@@ -33,9 +34,7 @@ export function ReviewList({ misses }: { misses: Miss[] }) {
 function MissRow({ miss }: { miss: Miss }) {
   const t = useTranslations();
   const { round } = miss;
-  // A gap round's own prompt is the answer's sentence, and a spoken round's
-  // is what was typed back, so their translation stands for what was asked.
-  const asked = round.gap || round.spoken ? round.translation : round.prompt;
+  const asked = reviewAsked(round);
 
   return (
     <View style={styles.row}>

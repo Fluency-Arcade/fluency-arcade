@@ -235,8 +235,6 @@ export const ko = {
     replayAria: "다시 듣기",
     slower: "천천히",
     slowerAria: "천천히 다시 듣기",
-    textLabel: "들을 문장",
-    answerLabel: "들은 것을 입력하세요",
     meaningPicksLabel: "뜻을 고르세요",
     builtLabel: "만든 문장",
     undo: "되돌리기",
@@ -263,9 +261,8 @@ export const ko = {
     sameBeat: "{bpm} BPM",
     result: "점수 {score} · {stage}스테이지",
     resultBeat: "최고 콤보 ×{combo} · {bpm} BPM",
-    appTypeStep: "들은 것을 입력하세요",
     appRule:
-      "다시 들으려면 다시 듣기를, 천천히 들으려면 천천히를 누르세요. 띄어쓰기와 문장 부호는 세지 않아요. 음표는 말이 끝나면 출발해서 16박 뒤에 스틱에게 닿아요. 스테이지마다 비트가 빨라져요.",
+      "다시 들으려면 다시 듣기를, 천천히 들으려면 천천히를 누르세요. 어려움에서는 한 번만 들려줘요. 음표는 말이 끝나면 출발해서 16박 뒤에 스틱에게 닿아요. 스테이지마다 비트가 빨라져요.",
   },
   numbers: {
     kinds: {
@@ -324,10 +321,6 @@ export const ko = {
     comboAria: "콤보 {n}",
   },
   race: {
-    texts: {
-      words: "단어",
-      sentences: "문장",
-    },
     textLabel: "입력할 문장",
     inputLabel: "문장을 입력하세요",
     timeSurvivedAria: "버틴 시간 {n, plural, other {#초}}",

@@ -1,5 +1,5 @@
 /**
- * Unit tests for Dance-off's rounds by difficulty on the web (#1250), run
+ * Unit tests for Dance-off's rounds by difficulty (#1250), run
  * against the real packs.
  *
  *   pnpm test
@@ -99,6 +99,32 @@ function placing(tiles: readonly string[], words: readonly string[]): number[] {
   });
 }
 
+describe("Dance-off's words said alike (#963)", () => {
+  // Written apart, said the same: 花 and 鼻 are both はな, 书 and 输 both shū.
+  for (const { packId, heard, meaning } of [
+    { packId: "ja-en", heard: "花", meaning: "nose" },
+    { packId: "zh-en", heard: "书", meaning: "to lose (a game)" },
+  ]) {
+    it(`${packId}: never offers the meaning of a word said like ${heard} as a wrong one`, async () => {
+      const pack = await loadPack(packId);
+      const word = askableWords(pack).find((w) => w.target === heard);
+
+      assert.ok(word);
+
+      const opts = { arcade: { book: [word.id], level: 1 } } as const;
+      const rounds = dealt(pack, { difficulty: "easy", ...opts }, 200).filter(
+        (r) => r.itemId === word.id,
+      );
+
+      assert.ok(rounds.length > 0);
+
+      for (const round of rounds) {
+        assert.ok(!round.options?.includes(meaning), round.options?.join());
+      }
+    });
+  }
+});
+
 describe("Dance-off at NORMAL", () => {
   for (const pack of packs.filter((p) => hasListeningSentences(p))) {
     it(`${pack.meta.id}: says a sentence short enough to build and shuffles its tiles; placed in its order it is right, in any other order wrong`, () => {
@@ -116,6 +142,11 @@ describe("Dance-off at NORMAL", () => {
         assert.equal(round.promptKind, "gap");
         assert.equal(round.prompt.text, fullSentence(gap));
         assert.equal(round.answerLang.code, pack.meta.target.code);
+        assert.equal(round.spoken, true);
+        assert.equal(round.itemId, gap.tests);
+        assert.equal(round.tier, itemTier(pack, gap.tests));
+        assert.equal(round.translation?.text, gap.translation);
+        assert.equal(round.reveal.text, fullSentence(gap));
         assert.equal(round.saidOnce, undefined);
         assert.ok(tiles.length >= 3, round.promptId);
 
@@ -246,6 +277,27 @@ describe("Dance-off's arcade word mix (#1247)", () => {
 
     assert.ok(rounds.every((r) => r.promptKind === "gap"));
     assert.ok(rounds.every((r) => itemTier(ko, r.itemId) === 1));
+  });
+});
+
+describe("Dance-off's grammar point (#1005)", () => {
+  it("builds only the sentences testing it", () => {
+    const ko = packs.find((p) => p.meta.id === "ko-en");
+
+    assert.ok(ko);
+
+    for (const difficulty of ["normal", "hard"] as const) {
+      const rounds = dealt(ko, {
+        difficulty,
+        grammar: "grammar.topic-particle",
+        arcade: { book: [], level: 1 },
+      });
+
+      assert.ok(
+        rounds.every((r) => r.itemId === "grammar.topic-particle"),
+        difficulty,
+      );
+    }
   });
 });
 

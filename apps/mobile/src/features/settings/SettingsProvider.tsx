@@ -5,7 +5,6 @@ import {
 } from "@fluency-arcade/core/features/level-check/levelCheck";
 import type { StoryDifficulty } from "@fluency-arcade/core/features/story/storyRounds";
 import type { StudyExercise } from "@fluency-arcade/core/features/study/studyExercises";
-import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
 import type { Difficulty, Direction } from "@fluency-arcade/core/game/types";
 import type { Topic } from "@fluency-arcade/core/packs/topics";
 import { createContext, type ReactNode, use, useState } from "react";
@@ -41,7 +40,6 @@ interface Settings extends StoredSettings {
   setStudyBoth: (both: "one" | "both") => void;
   /** Sets the study screen's TOPIC in a pack (#1245). */
   setStudyTopic: (packId: string, topic: Topic | "all") => void;
-  setListeningText: (listeningText: RaceText) => void;
   setSoundOn: (on: boolean) => void;
   setStoryDifficulty: (difficulty: StoryDifficulty) => void;
   /**
@@ -134,8 +132,6 @@ export function SettingsProvider({ stored, children }: ProviderProps) {
           }));
           void saveStudyTopic(packId, topic);
         },
-        setListeningText: (listeningText) =>
-          set("listeningText", listeningText),
         setSoundOn: (on) => set("sound", on ? "on" : "off"),
         setStoryDifficulty: (difficulty) => set("storyDifficulty", difficulty),
         setLevelResult,

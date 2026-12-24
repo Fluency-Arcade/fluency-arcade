@@ -6,6 +6,7 @@
 import { graphemes } from "@fluency-arcade/core/lib/graphemes";
 import type { AppStateStatus } from "react-native";
 
+import { ems } from "../../lib/ems.ts";
 import { ART } from "../../lib/pixelSteps.ts";
 
 /** Stik's left edge in the scene, and where a walk ends: Stik's front. */
@@ -36,18 +37,6 @@ export const HINT = {
 
 /** The tag's room for a line, inside its padding and edges. */
 const TAG_ROOM = TAG.maxWidth - 2 * (TAG.padX + TAG.edge);
-
-/**
- * A letter's width in ems, from the words font (Jua): Latin letters and `_`
- * are about half an em, Hangul 0.87, and kana and hanzi, drawn by the
- * system's fallback font, a whole em. Rounded up so the estimate is wide.
- */
-const ems = (grapheme: string) =>
-  /\p{Script=Hangul}/u.test(grapheme)
-    ? 0.9
-    : /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(grapheme)
-      ? 1
-      : 0.55;
 
 /** How wide `masked` draws at `font`, its letter spacing included. */
 export const hintWidth = (masked: string, font: number) =>

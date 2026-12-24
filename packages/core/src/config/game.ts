@@ -17,8 +17,6 @@ export const SETTING_KEYS = {
   direction: "word-duel:direction",
   /** Sound effects on or off (ADR 0016). */
   sound: "word-duel:sound",
-  /** The phone app's Listening text, WORDS or SENTENCES (the web's Dance-off plays by its difficulty, #1250); Typing race plays sentences only (#1218). */
-  listeningText: "word-duel:listening-text",
   /** Study mode's direction switch (#764), apart from the minigames' direction. */
   studyDirection: "word-duel:study-direction",
   /** The study screen's TYPE (#1090), one for every deck. */
@@ -73,14 +71,12 @@ interface FuseTimes {
 
 /**
  * Dance-off's round time by what is answered (#858), at NORMAL: words picked
- * from four or typed, sentences built from tiles or typed. Per answer, not per
+ * from four, sentences built from tiles. Per answer, not per
  * letter, so the beat stays steady within a stage.
  */
 const DANCE_FUSE = {
   "words-pick": { soloStartMs: 8_000, floorMs: 4_000 },
-  "words-type": { soloStartMs: 11_000, floorMs: 6_000 },
   "sentences-build": { soloStartMs: 16_000, floorMs: 9_000 },
-  "sentences-type": { soloStartMs: 22_000, floorMs: 12_000 },
 } as const satisfies Record<string, FuseTimes>;
 
 export type DanceFuse = keyof typeof DANCE_FUSE;
@@ -133,8 +129,8 @@ export const FUSE = {
     soloStartMs: 15_000,
     floorMs: 8_000,
   },
-  // Dance-off's rounds each carry their answer's (`DANCE_FUSE`); this is typed words'.
-  listening: DANCE_FUSE["words-type"],
+  // Dance-off's rounds each carry their answer's (`DANCE_FUSE`); this is picked words'.
+  listening: DANCE_FUSE["words-pick"],
   // Ticket office's rounds each carry their ANSWER BY's (`NUMBERS_FUSE`); this is typed digits'.
   numbers: NUMBERS_FUSE["numbers-type"],
 } as const satisfies Record<RoundMinigameId, FuseTimes>;
@@ -256,9 +252,6 @@ export const AVALANCHE = {
 /** Word Strike's directions, in switch order: base → target is a first visit's. */
 export const DIRECTIONS = ["toTarget", "toBase"] as const;
 export const DEFAULT_DIRECTION = "toTarget";
-
-/** Dance-off's texts, in switch order: WORDS (a first visit's) or SENTENCES; Typing race plays SENTENCES only (#1218). */
-export const RACE_TEXTS = ["words", "sentences"] as const;
 
 /**
  * How an arcade game is answered (#839), in its chip's order: TYPE it (a

@@ -235,8 +235,6 @@ export const fr = {
     replayAria: "Écouter encore une fois",
     slower: "PLUS LENT",
     slowerAria: "Écouter encore une fois, plus lentement",
-    textLabel: "Texte à écouter",
-    answerLabel: "Écris ce que tu entends",
     meaningPicksLabel: "Choisis ce que ça signifie",
     builtLabel: "La phrase que tu as construite",
     undo: "ANNULER",
@@ -263,9 +261,8 @@ export const fr = {
     sameBeat: "{bpm} BPM",
     result: "SCORE {score} · NIVEAU {stage}",
     resultBeat: "MEILLEUR COMBO ×{combo} · {bpm} BPM",
-    appTypeStep: "Écris ce que tu entends",
     appRule:
-      "Appuie sur RÉÉCOUTER pour l'entendre encore et sur PLUS LENT pour l'entendre plus lentement. Les espaces et la ponctuation ne comptent pas. La note part une fois le mot dit et atteint Stik en 16 temps ; à chaque niveau, le rythme s'accélère.",
+      "Appuie sur RÉÉCOUTER pour l'entendre encore et sur PLUS LENT pour l'entendre plus lentement. En DIFFICILE, on ne l'entend qu'une fois. La note part une fois le mot dit et atteint Stik en 16 temps ; à chaque niveau, le rythme s'accélère.",
   },
   numbers: {
     kinds: {
@@ -324,10 +321,6 @@ export const fr = {
     comboAria: "Combo {n}",
   },
   race: {
-    texts: {
-      words: "MOTS",
-      sentences: "PHRASES",
-    },
     textLabel: "Texte à écrire",
     inputLabel: "Écris le texte",
     timeSurvivedAria:

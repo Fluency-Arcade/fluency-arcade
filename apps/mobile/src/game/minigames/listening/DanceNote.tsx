@@ -7,7 +7,7 @@ import { LangText } from "@/components/LangText";
 import { colors, fonts } from "@/theme/theme";
 
 /**
- * The line under the answer box (the web's `DanceNote`): blank until the
+ * The line under the answer (the web's `DanceNote`): blank until the
  * round is answered, so the row never moves, then RIGHT with its points
  * (times the combo), or MISS (LATE when the note got there first) with the
  * right answer.

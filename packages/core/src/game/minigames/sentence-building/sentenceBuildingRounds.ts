@@ -291,6 +291,28 @@ export function builtSentence(
   return start + boardWords(round, placed).join(round.joined ? "" : " ") + end;
 }
 
+/**
+ * The sentence as Dance-off's box shows it while it is built: its opening
+ * punctuation and the placed words, the closing punctuation once every tile
+ * is placed, and nothing before the first.
+ */
+export function builtSoFar(
+  round: Pick<Round, "options" | "edges" | "joined">,
+  placed: readonly number[],
+): string {
+  if (placed.length === 0) {
+    return "";
+  }
+
+  const complete = placed.length === (round.options?.length ?? 0);
+  const { start, end } = round.edges ?? NO_EDGES;
+
+  return builtSentence(
+    { ...round, edges: { start, end: complete ? end : "" } },
+    placed,
+  );
+}
+
 /** The words shuffled so they don't already read as the sentence, unless every order does (all words alike). */
 export function shuffleTiles(words: readonly string[]): string[] {
   if (new Set(words).size < 2) {

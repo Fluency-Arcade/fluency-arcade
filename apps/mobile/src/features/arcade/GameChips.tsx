@@ -1,17 +1,14 @@
-import { AVALANCHE, RACE_TEXTS } from "@fluency-arcade/core/config/game";
-import { hasListeningSentences } from "@fluency-arcade/core/game/minigames/listening/listeningRounds";
+import { AVALANCHE } from "@fluency-arcade/core/config/game";
+import { danceHowToSteps } from "@fluency-arcade/core/game/minigames/listening/danceOffRounds";
 import { ticketHowToSteps } from "@fluency-arcade/core/game/minigames/numbers/ticketOffice";
+import type { MinigameOptions } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "use-intl";
 
 import { useSettings } from "@/features/settings/SettingsProvider";
 
 import { ReadyChips } from "./ReadyChips";
-import {
-  textSetting,
-  useDifficultyChip,
-  useDirectionSetting,
-} from "./useChips";
+import { useDifficultyChip, useDirectionSetting } from "./useChips";
 
 /** Each game's three how-to steps, by index. */
 const STEP_INDEXES = [0, 1, 2] as const;
@@ -36,30 +33,24 @@ export function RaceChips() {
 }
 
 /**
- * Dance-off's row: difficulty, and WORDS or SENTENCES in SETTINGS. A pack
- * without sentences for it plays WORDS, with SENTENCES greyed. Its HOW TO PLAY is the web's, answers only typed.
+ * Dance-off's row: difficulty, which sets how it is played (#1251), and no
+ * SETTINGS. Its HOW TO PLAY is the web's steps at that difficulty (`opts`),
+ * with the app's rule, which has no keys.
  */
-export function ListeningChips({ pack }: { pack: LanguagePack }) {
+export function ListeningChips({
+  pack,
+  opts,
+}: {
+  pack: LanguagePack;
+  opts: MinigameOptions;
+}) {
   const t = useTranslations();
-  const { listeningText, setListeningText } = useSettings();
-  const sentences = hasListeningSentences(pack);
-  const played = sentences ? listeningText : "words";
 
   return (
     <ReadyChips
       difficulty={useDifficultyChip("listening")}
-      settings={[
-        textSetting(t, t("listening.textLabel"), {
-          value: played,
-          set: setListeningText,
-          open: sentences ? RACE_TEXTS : ["words"],
-        }),
-      ]}
-      steps={STEP_INDEXES.map((i) =>
-        i === 1
-          ? t("danceOff.appTypeStep")
-          : t(`minigameInfo.listening.steps.${i}`),
-      )}
+      settings={[]}
+      steps={danceHowToSteps(pack, opts).map((key) => t(key))}
       rules={[t("danceOff.appRule")]}
     />
   );

@@ -234,8 +234,6 @@ export const ja = {
     replayAria: "もう一度聞く",
     slower: "ゆっくり",
     slowerAria: "ゆっくりもう一度聞く",
-    textLabel: "聞くテキスト",
-    answerLabel: "聞こえたとおりに入力",
     meaningPicksLabel: "意味を選ぶ",
     builtLabel: "作った文",
     undo: "もどす",
@@ -262,9 +260,8 @@ export const ja = {
     sameBeat: "{bpm} BPM",
     result: "スコア {score}・ステージ {stage}",
     resultBeat: "最高コンボ ×{combo}・{bpm} BPM",
-    appTypeStep: "聞こえたものを入力",
     appRule:
-      "「もう一度」でもう一度聞き、「ゆっくり」でゆっくり聞けます。スペースと句読点は数えません。音符は読み上げが終わると出発し、16拍でスティックに届きます。ステージが進むごとにビートが速くなります。",
+      "「もう一度」でもう一度聞き、「ゆっくり」でゆっくり聞けます。「むずかしい」では一度しか読み上げられません。音符は読み上げが終わると出発し、16拍でスティックに届きます。ステージが進むごとにビートが速くなります。",
   },
   numbers: {
     kinds: {
@@ -323,10 +320,6 @@ export const ja = {
     comboAria: "コンボ {n}",
   },
   race: {
-    texts: {
-      words: "単語",
-      sentences: "文",
-    },
     textLabel: "入力するテキスト",
     inputLabel: "テキストを入力",
     timeSurvivedAria: "生き残った時間 {n, plural, other {#秒}}",

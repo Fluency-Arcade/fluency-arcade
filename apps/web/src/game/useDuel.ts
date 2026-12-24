@@ -119,7 +119,7 @@ export function useDuel(
   // The account's due items in this duel's prompt kinds, most at risk first:
   // the draw works them in early (ADR 0027). Null for a guest.
   const dueRef = useRef<string[] | null>(null);
-  const { direction, text } = opts;
+  const { direction, answerBy } = opts;
   // Numbers keeps no word history: no due or missed items, and nothing is sent.
   const keeps = keepsHistory(minigame.id);
   const drawsDue = !noBest && keeps;
@@ -127,7 +127,7 @@ export function useDuel(
   /** Keeps the due items read, and works them into the draw under way. */
   const workInDue = (cards: DueCard[] | null) => {
     const ids =
-      cards && dueIdsOf(cards, promptKindsOf(minigame.id, direction, text));
+      cards && dueIdsOf(cards, promptKindsOf(minigame.id, direction, answerBy));
 
     dueRef.current = ids;
 
@@ -158,7 +158,7 @@ export function useDuel(
     return () => {
       live = false;
     };
-  }, [pack.meta.id, minigame, direction, text, drawsDue]);
+  }, [pack.meta.id, minigame, direction, answerBy, drawsDue]);
 
   // Items last missed in this prompt kind, for comebacks (accounts only).
   // Play again carries the list on from the duel's rounds instead of reloading.
@@ -172,7 +172,7 @@ export function useDuel(
     const load = async () => {
       const lists = await loadMissedOrOffline(
         pack.meta.id,
-        promptKindsOf(minigame.id, direction, text),
+        promptKindsOf(minigame.id, direction, answerBy),
       );
 
       // Offline (undefined): no comebacks this time.
@@ -191,7 +191,7 @@ export function useDuel(
     return () => {
       live = false;
     };
-  }, [pack.meta.id, minigame, direction, text, keeps]);
+  }, [pack.meta.id, minigame, direction, answerBy, keeps]);
 
   useEffect(() => {
     // Every solo score is offered; progress sends it if it may be a new best.

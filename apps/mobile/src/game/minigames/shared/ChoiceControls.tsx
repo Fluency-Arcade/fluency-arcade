@@ -21,7 +21,9 @@ const MARK_COLOR: Record<ChoiceMark, string> = {
  * daily quiz's), picked by a tap. `compact` is a ticket's (Ticket office's
  * EASY, #1248): shorter, in the pixel font, as the web's ticket picks;
  * `oneRow` puts four side by side at the ticket's boxes' size (its blank
- * ready ticket, so stepping the difficulty moves nothing).
+ * ready ticket, so stepping the difficulty moves nothing). `fit` is
+ * Dance-off's EASY (#1251): options of a set height, their words at a size
+ * worked out to fit, wrapping only between words.
  */
 export function ChoiceControls({
   round,
@@ -31,7 +33,13 @@ export function ChoiceControls({
   column = false,
   compact = false,
   oneRow = false,
-}: ControlsProps & { column?: boolean; compact?: boolean; oneRow?: boolean }) {
+  fit,
+}: ControlsProps & {
+  column?: boolean;
+  compact?: boolean;
+  oneRow?: boolean;
+  fit?: { height: number; font: number };
+}) {
   const live = phase === "playing";
   // Before the first round the choices stay blank so they don't give the sample away.
   const waiting = phase === "idle" || phase === "countdown";
@@ -57,15 +65,20 @@ export function ChoiceControls({
               column && styles.oneRow,
               compact && styles.compact,
               oneRow && styles.fourInRow,
+              fit && { minHeight: fit.height },
               mark && { backgroundColor: MARK_COLOR[mark] },
               pressed && styles.pressed,
             ]}
           >
             <LangText
               t={{ text: waiting ? " " : option, lang: code, dir, reading }}
-              numberOfLines={reading == null ? 1 : 2}
-              adjustsFontSizeToFit
-              style={[styles.text, compact && styles.compactText]}
+              numberOfLines={fit ? undefined : reading == null ? 1 : 2}
+              adjustsFontSizeToFit={!fit}
+              style={[
+                styles.text,
+                compact && styles.compactText,
+                fit && { fontSize: fit.font, lineHeight: fit.font * 1.2 },
+              ]}
             />
           </Pressable>
         );
