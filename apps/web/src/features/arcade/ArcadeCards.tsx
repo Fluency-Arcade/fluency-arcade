@@ -15,7 +15,7 @@ import a from "./arcade.module.css";
 
 /**
  * The ARCADE page's list (#823, round 64 option B, `Ar64BDesk`): every game
- * as an equal card, numbered 1 to 4, and under them on a desktop the keys
+ * as an equal card, numbered 1 to 5, and under them on a desktop the keys
  * that open one. `bests` is the account's best scores in the pack: null
  * for a guest and undefined in the page's fallback, which show no BEST.
  */

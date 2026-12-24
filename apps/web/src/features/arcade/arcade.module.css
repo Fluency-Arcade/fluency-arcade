@@ -1,7 +1,7 @@
 /*
  * The ARCADE page (#823, round 64 option B, boards Ar64BDesk and Ar64BPhone):
- * four equal cards in a row on a desktop, a column on a phone, each with its
- * game's art from the card sheet (public/brand/arcade/cards.png: four
+ * five equal cards in a row on a desktop, a column on a phone, each with its
+ * game's art from the card sheet (public/brand/arcade/cards.png: five
  * 128×72 art-pixel pictures side by side).
  */
 
@@ -14,8 +14,8 @@
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: calc(28px * var(--s));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: calc(20px * var(--s));
   margin-top: calc(48px * var(--s));
 }
 
@@ -75,7 +75,7 @@
   outline: 4px solid var(--night);
   image-rendering: pixelated;
   background: url("/brand/arcade/cards.png") no-repeat;
-  background-size: 400% 100%;
+  background-size: 500% 100%;
 }
 
 .artWordbies {
@@ -83,18 +83,24 @@
 }
 
 .artAvalanche {
-  background-position: calc(100% / 3) 0;
+  background-position: 25% 0;
 }
 
 .artDance {
-  background-position: calc(200% / 3) 0;
+  background-position: 50% 0;
 }
 
 .artTicket {
+  background-position: 75% 0;
+}
+
+.artSoup {
   background-position: 100% 0;
 }
 
+/* Two lines' room: five cards across are narrow, and a two-word name (AVALANCHE RUN) wraps, so every card's line starts level. */
 .name {
+  min-height: 2.2em;
   margin-top: calc(6px * var(--s));
   font-size: calc(18px * var(--s));
   font-weight: 700;
@@ -154,12 +160,13 @@
   transform: scaleX(-1);
 }
 
-/* The card's last row: what is set, then a spoken game's headphones mark at its end (#1036). */
+/* The card's last row: what is set, then a spoken game's headphones mark at its end (#1036). Two lines' room, as Wordbies' wraps in a narrow card, so every card's PLAY sits level. */
 .meta {
   display: flex;
   gap: calc(10px * var(--s));
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
+  min-height: calc(44px * var(--s));
 }
 
 /* Two art pixels a pixel, in the colour of the card's other small marks. */
@@ -217,7 +224,13 @@
   }
 
   .name {
+    min-height: 0;
     font-size: calc(20px * var(--s));
+  }
+
+  .meta {
+    align-items: center;
+    min-height: 0;
   }
 
   .line {
