@@ -14,10 +14,11 @@ import { useEscape } from "@/lib/useEscape";
 import { DuelModeBar } from "../duel/DuelModeBar";
 import { ReadyLayer } from "../duel/ReadyStart";
 import { useGameBack } from "../duel/useGameBack";
+import { SoupBand } from "./SoupBand";
 import { useSoupDays } from "./soupDays";
 import { SoupGameOver } from "./SoupGameOver";
 import { SoupHud } from "./SoupHud";
-import { SceneBand, SoupScene } from "./SoupScene";
+import { SoupScene } from "./SoupScene";
 import { SoupTable } from "./SoupTable";
 import { useLetterSoup } from "./useLetterSoup";
 
@@ -83,10 +84,10 @@ export function LetterSoup({
       <div
         className={`${styles.board} ${s.board} ${hurtKey ? (hurtKey % 2 ? styles.boardJolt : styles.boardJoltAgain) : ""}`}
       >
-        <SoupHud state={state} todays={todays} />
+        <SoupHud state={state} todays={todays} streak={streak} />
         {/* No sign hangs until this browser's days are read. */}
         <SoupScene state={state} sign={kept && { todays, streak }}>
-          <SceneBand state={state} pack={pack} />
+          <SoupBand state={state} pack={pack} />
         </SoupScene>
         {phase === "gameOver" ? (
           <SoupGameOver

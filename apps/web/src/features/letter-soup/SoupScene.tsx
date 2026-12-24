@@ -2,13 +2,11 @@
 
 import { LETTER_SOUP } from "@fluency-arcade/core/config/letterSoup";
 import type { SoupState } from "@fluency-arcade/core/features/letter-soup/soupRun";
-import type { PackShell } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 import type { CSSProperties, ReactNode } from "react";
 
 import { Stik } from "../coach/Stik.tsx";
 
-import styles from "../duel/game.module.css";
 import s from "./letterSoup.module.css";
 
 /** The soup bowl's sheet: an empty bowl, then a ladle more in each of its frames. */
@@ -96,51 +94,11 @@ function CounterBowls({ state }: { state: SceneState }) {
   );
 }
 
-/** The band on the stall's wall between two bowls: BOWL n with the pack's stage-clear phrase, or TIME UP. */
-export function SceneBand({
-  state,
-  pack,
-}: {
-  state: Pick<SoupState, "band" | "bowl" | "pots">;
-  pack: PackShell;
-}) {
-  const t = useTranslations();
-
-  const { band, bowl, pots } = state;
-  const { target } = pack.meta;
-
-  return (
-    <div className={s.bandSlot} role="status" aria-live="polite">
-      {band && (
-        <div
-          key={`${pots}-${band.kind}`}
-          className={`${s.band} ${band.kind === "cleared" ? styles.bandStage : styles.bandWrong}`}
-        >
-          <span className={styles.bandLabel}>
-            {band.kind === "cleared"
-              ? t("letterSoup.bowl", { n: bowl })
-              : t("timeUp")}
-          </span>
-          {band.kind === "cleared" && (
-            <span
-              className={`${styles.bandWord} ${s.bandWord}`}
-              lang={target.code}
-              dir={target.dir}
-            >
-              {pack.feedback.stageClear ?? pack.feedback.correct}
-            </span>
-          )}
-        </div>
-      )}
-    </div>
-  );
-}
-
 /**
  * The soup stall over the pot (#1290): the awning and wall, Stik at the
  * counter with his ladle and stock pot, the bowls served this run, the
  * lantern, and the sign hanging from the awning. Only the sign and the
- * band (`SceneBand`, its children) are read out; the rest is a picture.
+ * band (`SoupBand`, its children) are read out; the rest is a picture.
  */
 export function SoupScene({
   state,

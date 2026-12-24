@@ -30,7 +30,7 @@ export function SoupSkeleton({ t }: { t: Translator }) {
       >
         <ModeBarSkeleton t={t} />
         <div className={`${styles.board} ${s.board}`}>
-          <SoupHud state={fresh} todays={false} />
+          <SoupHud state={fresh} todays={false} streak={0} />
           <SoupScene state={fresh} sign={undefined} />
           <div className={s.table}>
             <div className={s.tableIn}>

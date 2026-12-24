@@ -22,6 +22,7 @@ import {
 } from "react";
 
 import { Button } from "../../components/ui/Button";
+import { SoupBand } from "./SoupBand";
 
 import s from "./letterSoup.module.css";
 
@@ -177,6 +178,7 @@ export function SoupPot({
       style={{ "--side": dealt?.pot.side ?? side } as CSSProperties}
     >
       <Flames state={state} />
+      <SoupBand state={state} pack={pack} rim />
       <div className={s.broth}>
         {dealt ? (
           <Letters
