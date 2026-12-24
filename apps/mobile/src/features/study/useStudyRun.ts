@@ -151,10 +151,10 @@ export function useStudyRun(pack: LanguagePack, linked: LinkedSet | null) {
         difficulty,
         exercise: type,
         size,
-        ...(linked?.set === set &&
-          (linked.set === "scene"
-            ? { sceneId: linked.id }
-            : { missedIds: linked.itemIds })),
+        ...(linked?.set === "scene" &&
+          set === "scene" && { sceneId: linked.id }),
+        ...(linked?.set === "missed" &&
+          set === "missed" && { missedIds: linked.itemIds }),
       };
 
       // The call's own callbacks: TanStack drops them once the board is

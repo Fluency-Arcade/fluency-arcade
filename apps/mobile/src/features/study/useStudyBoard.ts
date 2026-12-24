@@ -15,7 +15,10 @@ import {
   directionOpen,
   type StudyDirection,
 } from "@fluency-arcade/core/features/study/studyOptions";
-import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
+import type {
+  FocusSet,
+  StudySet,
+} from "@fluency-arcade/core/features/study/studySets";
 import type { StudyShelf } from "@fluency-arcade/core/features/study/studyShelf";
 import { offeredTopics } from "@fluency-arcade/core/game/minigames/shared/topicWords";
 import type { Topic } from "@fluency-arcade/core/packs/topics";
@@ -29,12 +32,15 @@ import { useAskedChoices } from "./useAskedChoices";
 /**
  * The deck a link opened study mode on, as on the web: SCENE, a story mode
  * scene's words (its STUDY step), or a game over's missed words (STUDY
- * MISSED, #966), LAST GAME's in place of the shelf's. Its name (the
- * scene's, or where the words were missed) and what it deals as each
- * exercise.
+ * MISSED, #966), LAST GAME's in place of the shelf's, or FOCUS TODAY's
+ * MIXED UP or RIGHT BUT SLOW (#1213), whose words the deal works out again.
+ * Its name (the scene's, where the words were missed, or the deck's) and
+ * what it deals as each exercise.
  */
 export type LinkedSet = { name: string; deck: StudyDeck } & (
-  { set: "scene"; id: string } | { set: "missed"; itemIds: readonly string[] }
+  | { set: "scene"; id: string }
+  | { set: "missed"; itemIds: readonly string[] }
+  | { set: FocusSet }
 );
 
 /**

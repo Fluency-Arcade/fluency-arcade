@@ -6,13 +6,20 @@ import {
   studyRecordOf,
   type StudySession,
 } from "@fluency-arcade/core/features/study/flashcards";
-import type { StudyExercise } from "@fluency-arcade/core/features/study/studyExercises";
+import type {
+  StudyDeck,
+  StudyExercise,
+} from "@fluency-arcade/core/features/study/studyExercises";
 import {
+  focusDeckFromJson,
   studyCardsFromJson,
   studyShelfFromJson,
 } from "@fluency-arcade/core/features/study/studyJson";
 import type { StudyDirection } from "@fluency-arcade/core/features/study/studyOptions";
-import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
+import type {
+  FocusSet,
+  StudySet,
+} from "@fluency-arcade/core/features/study/studySets";
 import type { StudyShelf } from "@fluency-arcade/core/features/study/studyShelf";
 import type { Difficulty } from "@fluency-arcade/core/game/types";
 import type { Topic } from "@fluency-arcade/core/packs/topics";
@@ -32,21 +39,29 @@ const studyPath = (packId: string) =>
  * The account's study shelf in one pack (#780): every deck the options
  * board deals (DUE in each direction and BOTH, NEW WORDS at each
  * difficulty, LAST GAME and the Wordbook's), the cards due tomorrow and
- * the average answer time, the web's own read. Read again once any game is kept (`saveGame`).
+ * the average answer time, the web's own read, and with `deck` FOCUS
+ * TODAY's linked deck (#1213; null when the server sends none), kept apart
+ * from the plain shelf. Read again once any game is kept (`saveGame`).
  */
-export const studyShelfQuery = (packId: string) =>
+export const studyShelfQuery = (packId: string, deck: FocusSet | null) =>
   queryOptions({
-    queryKey: studyShelfKey(packId),
-    queryFn: async (): Promise<StudyShelf> => {
-      const shelf = studyShelfFromJson(
-        await (await api(studyPath(packId))).json(),
-      );
+    queryKey: deck ? [...studyShelfKey(packId), deck] : studyShelfKey(packId),
+    queryFn: async (): Promise<{
+      shelf: StudyShelf;
+      focusDeck: StudyDeck | null;
+    }> => {
+      const json: unknown = await (
+        await api(
+          deck ? `${studyPath(packId)}?deck=${deck}` : studyPath(packId),
+        )
+      ).json();
+      const shelf = studyShelfFromJson(json);
 
       if (!shelf) {
         throw new Error("Not a study shelf");
       }
 
-      return shelf;
+      return { shelf, focusDeck: focusDeckFromJson(json) };
     },
   });
 

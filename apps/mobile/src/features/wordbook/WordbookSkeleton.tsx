@@ -87,12 +87,24 @@ export function WordbookSkeleton() {
   );
 }
 
-/** WEAKEST TOPIC's or TRIPS YOU UP's caption, blocks for its name and figure line, and PLAY's, in the part's row (`tripsRow`, TRIPS YOU UP's taller one). */
-function NamePart({ caption, trips }: { caption: string; trips?: boolean }) {
+/** WEAKEST TOPIC's, TRIPS YOU UP's, MIXED UP's or RIGHT BUT SLOW's caption, blocks for its name and figure line, and its button's, in the part's row (`row`: TRIPS YOU UP's or MIXED UP's taller one). */
+function NamePart({
+  caption,
+  row,
+}: {
+  caption: string;
+  row?: "trips" | "pair";
+}) {
   return (
     <View style={focusStyles.part}>
       <Text style={boardStyles.caption}>{caption}</Text>
-      <View style={[focusStyles.weakRow, trips && focusStyles.tripsRow]}>
+      <View
+        style={[
+          focusStyles.weakRow,
+          row === "trips" && focusStyles.tripsRow,
+          row === "pair" && focusStyles.pairRow,
+        ]}
+      >
         <View style={focusStyles.weakTopic}>
           <View style={[styles.block, styles.weakName]} />
           <View style={[styles.block, styles.weakSolid]} />
@@ -103,7 +115,7 @@ function NamePart({ caption, trips }: { caption: string; trips?: boolean }) {
   );
 }
 
-/** FOCUS TODAY while it loads: its headings, PRACTISE's block, the trouble words' rows of blocks, and the weakest topic's and TRIPS YOU UP's, PLAY's included. */
+/** FOCUS TODAY while it loads: its headings, PRACTISE's block, the trouble words' rows of blocks, and the weakest topic's, TRIPS YOU UP's, MIXED UP's and RIGHT BUT SLOW's, their buttons included. */
 function FocusSkeleton() {
   const t = useTranslations();
 
@@ -139,7 +151,9 @@ function FocusSkeleton() {
         </View>
       </View>
       <NamePart caption={t("wordbook.focus.weakTopicTitle")} />
-      <NamePart caption={t("wordbook.focus.tripsTitle")} trips />
+      <NamePart caption={t("wordbook.focus.tripsTitle")} row="trips" />
+      <NamePart caption={t("wordbook.focus.mixedTitle")} row="pair" />
+      <NamePart caption={t("wordbook.focus.slowTitle")} />
     </View>
   );
 }

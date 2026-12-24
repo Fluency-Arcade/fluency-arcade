@@ -7,7 +7,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { studyCardsFromJson, studyShelfFromJson } from "./studyJson.ts";
+import {
+  focusDeckFromJson,
+  studyCardsFromJson,
+  studyShelfFromJson,
+} from "./studyJson.ts";
 
 const SHELF = {
   due: {
@@ -179,6 +183,34 @@ describe("studyShelfFromJson", () => {
       assert.equal(studyShelfFromJson(bad), null);
     });
   }
+});
+
+describe("focusDeckFromJson", () => {
+  const deck = {
+    words: 2,
+    sentences: { "gap-guard": 1 },
+    first: { words: "gato.cat" },
+    topics: {},
+  };
+
+  it("reads the deck the route adds for ?deck=mixed or ?deck=slow (#1213)", () => {
+    assert.deepEqual(
+      focusDeckFromJson(
+        JSON.parse(JSON.stringify({ ...SHELF, focusDeck: deck })),
+      ),
+      deck,
+    );
+  });
+
+  it("reads none from a server from before it, or a deck it can't read", () => {
+    assert.equal(focusDeckFromJson(SHELF), null);
+    assert.equal(focusDeckFromJson({ ...SHELF, focusDeck: null }), null);
+    assert.equal(
+      focusDeckFromJson({ ...SHELF, focusDeck: { words: -1 } }),
+      null,
+    );
+    assert.equal(focusDeckFromJson(null), null);
+  });
 });
 
 describe("studyCardsFromJson", () => {
