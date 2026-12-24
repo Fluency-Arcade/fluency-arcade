@@ -42,6 +42,15 @@ describe("deckLine", () => {
     );
   });
 
+  it("gives FOCUS TODAY's linked decks their own line, not the link's name", () => {
+    for (const set of ["mixed", "slow"] as const) {
+      assert.equal(
+        deckLine(t, set, deck(3), { set, name: "MIXED UP" }, true),
+        `study.board.lines.${set}`,
+      );
+    }
+  });
+
   it("says when there is no game yet, or the last missed nothing", () => {
     assert.equal(
       deckLine(t, "missed", deck(0), null, false),

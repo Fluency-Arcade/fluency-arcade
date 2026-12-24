@@ -24,7 +24,8 @@ export function deckLine(
   link: { set: StudySet; name: string } | null,
   played: boolean,
 ): string {
-  if (link?.set === set) {
+  // MIXED UP's and RIGHT BUT SLOW's links (#1212) are named by the deck itself.
+  if (link?.set === set && set !== "mixed" && set !== "slow") {
     return link.name;
   }
 

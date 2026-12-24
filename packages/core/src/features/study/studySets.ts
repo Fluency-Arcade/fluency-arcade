@@ -129,6 +129,12 @@ export const SHELF_SETS = [
   "solid",
 ] as const;
 
-/** The study sets the study screen shows as decks, in its order: the shelf's own, then the linked deck's (a link's SCENE or MISSED). */
-export const STUDY_SETS = [...SHELF_SETS, "scene", "missed"] as const;
+/** The study sets the study screen shows as decks, in its order: the shelf's own, then the linked deck's (a link's SCENE or MISSED, or FOCUS TODAY's MIXED UP or RIGHT BUT SLOW, #1212). */
+export const STUDY_SETS = [
+  ...SHELF_SETS,
+  "scene",
+  "missed",
+  "mixed",
+  "slow",
+] as const;
 export type StudySet = (typeof STUDY_SETS)[number];
