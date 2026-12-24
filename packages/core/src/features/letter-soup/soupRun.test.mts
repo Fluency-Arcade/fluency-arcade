@@ -133,7 +133,8 @@ describe("the two presses", () => {
         round: BOWL.rounds[0],
         reason: "correct",
         given: "el gato",
-        answerMs: 3000,
+        // No answer time: a bowl's clues all show at once, so none is timed.
+        answerMs: null,
         atMs: 3000,
         stage: 1,
       },

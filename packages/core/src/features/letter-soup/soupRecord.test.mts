@@ -25,7 +25,7 @@ const found: PlayedRound = {
   round: round("gato"),
   reason: "correct",
   given: "gato",
-  answerMs: 3000.4,
+  answerMs: null,
   atMs: 3000.4,
   stage: 1,
 };
@@ -75,7 +75,7 @@ describe("soupRecord", () => {
         promptKind: "toTarget",
         outcome: "correct",
         given: "gato",
-        answerMs: 3000,
+        answerMs: null,
         stage: 1,
         atMs: 3000,
       },

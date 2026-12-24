@@ -164,7 +164,13 @@ const withBowl = (state: SoupState, bowl: Bowl, at: number): SoupState => ({
   timeMs: bowlTime(state.difficulty, state.bowl - 1),
 });
 
-/** A hidden word found: its points and its round, and with the bowl's last word the bowl's points and the BOWL band. */
+/**
+ * A hidden word found: its points and its round, and with the bowl's last
+ * word the bowl's points and the BOWL band. The round has no answer time: a
+ * bowl's clues all show at once, so no clock runs from one clue to its
+ * word, and the run is kept as Word Strike rounds, whose answer times are
+ * read as how fast a word is recalled.
+ */
 function found(state: SoupState, bowl: Bowl, place: number, at: number) {
   const round = bowl.rounds[place];
   const all = [...state.found, place];
@@ -183,7 +189,7 @@ function found(state: SoupState, bowl: Bowl, place: number, at: number) {
         round,
         reason: "correct",
         given: round.reveal.text,
-        answerMs: at - state.dealtAt,
+        answerMs: null,
         atMs: at - state.startedAt,
         stage: state.bowl,
       },
