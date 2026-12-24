@@ -592,7 +592,7 @@ export const fr = {
         "Espace passe au mot suivant, même avec une erreur",
         "Les mots justes gardent Stik devant la neige. Si elle le rattrape, la course s'arrête",
       ],
-      rule: "La course dure jusqu'à ce que la neige rattrape Stik. Toutes les {seconds} secondes, la pente devient plus raide et la neige accélère. Les accents, les majuscules et la ponctuation doivent correspondre.",
+      rule: "La course dure jusqu'à ce que la neige rattrape Stik. Toutes les {seconds} secondes, la pente devient plus raide et la neige accélère. Les accents, les majuscules et la ponctuation doivent correspondre. FACILE a des phrases courtes et une neige lente, DIFFICILE des phrases longues et une neige rapide.",
     },
     listening: {
       steps: [

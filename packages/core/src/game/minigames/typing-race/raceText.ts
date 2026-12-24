@@ -3,17 +3,20 @@
  * filled in, or word items where it has none) and their shuffled draw order. Plain functions
  * with no React; relative imports keep it loadable by `node --test`.
  */
+import { DIFFICULTIES } from "../../../config/game.ts";
+import { arcadeGaps } from "../../../features/arcade/arcadeWords.ts";
+import { graphemes } from "../../../lib/graphemes.ts";
 import { withoutClarifier } from "../../../lib/matching.ts";
 import { drawOrder } from "../../../lib/random.ts";
-import { askableWords } from "../../../packs/index.ts";
+import { askableGaps, askableWords } from "../../../packs/index.ts";
 import type {
   GapPrompt,
   LanguagePack,
   WordItem,
 } from "../../../packs/types.ts";
-import type { MinigameOptions } from "../../types.ts";
+import type { Difficulty, MinigameOptions } from "../../types.ts";
 import { fullSentence } from "../sentence-building/sentenceBuildingRounds.ts";
-import { sentencePool } from "../shared/grammarGaps.ts";
+import { playedGrammar, sentencePool } from "../shared/grammarGaps.ts";
 
 /** One dealt piece of text: a word item's target form (without its context), or a gap sentence filled in. */
 export interface RacePiece {
@@ -47,17 +50,53 @@ const gapPiece = (gap: GapPrompt): RacePiece => ({
   translation: gap.translation,
 });
 
+/** A sentence's length as typed: its letters without its spaces, so Japanese and Chinese count like the rest. */
+const typedLength = (gap: GapPrompt): number =>
+  graphemes(fullSentence(gap).replace(/\s+/gu, "")).length;
+
 /**
- * Everything the run can deal: the gap sentences (#1218) `sentencePool`
- * gives, a grammar point's with one (#1005), an arcade run's from the
- * Wordbook (#1247). A pack with no sentences deals every word instead, so
- * a run never has nothing to type (`hasContent` asks for words).
+ * The difficulty's group (#1249): the pack's askable gap sentences split
+ * into three equal groups by `typedLength`, EASY the shortest, NORMAL the
+ * middle, HARD the longest. Ties go by id, so a group is the same every run.
+ */
+function lengthGroup(pack: LanguagePack, difficulty: Difficulty): GapPrompt[] {
+  const byLength = askableGaps(pack)
+    .map((gap) => ({ gap, length: typedLength(gap) }))
+    .sort((a, b) => a.length - b.length || a.gap.id.localeCompare(b.gap.id));
+  const third = DIFFICULTIES.indexOf(difficulty);
+  const cut = (i: number) => Math.round((byLength.length * i) / 3);
+
+  return byLength.slice(cut(third), cut(third + 1)).map((e) => e.gap);
+}
+
+/**
+ * The gap sentences a run deals: a grammar point's with one (#1005), all
+ * of them at any difficulty (`sentencePool`); else the difficulty's
+ * `lengthGroup`, an arcade run's from it by the Wordbook (#1247).
+ */
+function raceGaps(
+  pack: LanguagePack,
+  opts: Pick<MinigameOptions, "difficulty" | "grammar" | "arcade">,
+): GapPrompt[] {
+  if (playedGrammar(pack, opts.grammar ?? null)) {
+    return sentencePool(pack, opts);
+  }
+
+  const group = lengthGroup(pack, opts.difficulty);
+
+  return opts.arcade ? arcadeGaps(pack, group, opts.arcade) : group;
+}
+
+/**
+ * Everything the run can deal: its gap sentences (#1218, `raceGaps`). A
+ * pack with no sentences deals every word instead, so a run never has
+ * nothing to type (`hasContent` asks for words).
  */
 export function racePool(
   pack: LanguagePack,
   opts: Pick<MinigameOptions, "difficulty" | "grammar" | "arcade">,
 ): RacePiece[] {
-  const pool = sentencePool(pack, opts).map(gapPiece);
+  const pool = raceGaps(pack, opts).map(gapPiece);
 
   return pool.length > 0 ? pool : askableWords(pack).map(wordPiece);
 }

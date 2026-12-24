@@ -557,7 +557,7 @@ export const pl = {
         "Spacja przechodzi do następnego słowa, nawet z błędem",
         "Dobre słowa utrzymują Stika przed śniegiem. Jeśli go dogoni, bieg się kończy",
       ],
-      rule: "Bieg trwa, dopóki śnieg nie dogoni Stika. Co {seconds} sekund stok robi się bardziej stromy, a śnieg przyspiesza. Akcenty, wielkie litery i interpunkcja muszą się zgadzać.",
+      rule: "Bieg trwa, dopóki śnieg nie dogoni Stika. Co {seconds} sekund stok robi się bardziej stromy, a śnieg przyspiesza. Akcenty, wielkie litery i interpunkcja muszą się zgadzać. ŁATWY ma krótkie zdania i wolny śnieg, TRUDNY długie zdania i szybki śnieg.",
     },
     listening: {
       steps: [
