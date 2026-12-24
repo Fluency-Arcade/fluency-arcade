@@ -79,7 +79,12 @@ export function WordbiesSteps({
   );
 }
 
-/** Step 2: the answer typed and ENTER, or on EASY the four a run deals, the right one marked (#1252). */
+/**
+ * Step 2: the answer typed and ENTER, or on EASY the right one of the four
+ * a run deals, marked, as Ticket office's EASY step shows it (#1252): the
+ * wrong ones can be long ("to cross (a road or river)"), and four don't fit
+ * the step's box at a readable size.
+ */
 function AnswerStep({
   pack,
   direction,
@@ -94,28 +99,25 @@ function AnswerStep({
   const t = useTranslations();
   const { reveal } = round;
   const word = findItem(pack, round.itemId);
-  // A fixed order, so the four stay put while the dialog is open.
-  const options =
+  // The right one as the pick shows it, not the reveal's "水 / みず".
+  const picked =
     mode.answerBy === "pick" && word?.kind === "word"
-      ? (withWordChoices(pack, word, round, direction, () => 0.5).options ?? [])
-      : [];
+      ? withWordChoices(pack, word, round, direction).options?.find((o) =>
+          round.accepted.includes(o),
+        )
+      : undefined;
 
-  return options.length > 0 ? (
+  return picked ? (
     <HowToStep
       n={2}
       text={t("wordbies.howTo.pickStep")}
       visual={
-        <span className={tm.stepChipsFour}>
-          {options.map((o) => (
-            <span
-              key={o}
-              lang={reveal.lang}
-              dir={reveal.dir}
-              className={`${tm.stepChip} ${o === reveal.text ? tm.stepChipOn : ""}`}
-            >
-              {o}
-            </span>
-          ))}
+        <span
+          lang={reveal.lang}
+          dir={reveal.dir}
+          className={`${tm.stepChip} ${tm.stepChipOn} ${w.stepPick}`}
+        >
+          {picked}
         </span>
       }
     />

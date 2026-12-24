@@ -356,6 +356,11 @@
   color: var(--ink);
 }
 
+/* HOW TO PLAY's EASY step: the right pick on its marked tile, room either side of its word. */
+.stepPick {
+  padding-inline: calc(5px * var(--s));
+}
+
 /* ---------- The answer input ---------- */
 
 .strip {
