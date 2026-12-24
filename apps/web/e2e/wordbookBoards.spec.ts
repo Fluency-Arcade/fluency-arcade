@@ -16,7 +16,7 @@ import { PACK } from "./fixtures/guest";
 import { right, seedHistory, WORDS, wrong } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
 import { test } from "./fixtures/signedIn";
-import { openStudy, option } from "./fixtures/study";
+import { openStudy, option, startStudy } from "./fixtures/study";
 import { t } from "./fixtures/text";
 import { group, openWordbook, wordRow } from "./fixtures/wordbook";
 
@@ -24,7 +24,7 @@ import { group, openWordbook, wordRow } from "./fixtures/wordbook";
  * FOCUS TODAY and PROGRESS over the Wordbook's list (#599, #661): a new
  * account's first week, the trouble words, the weakest topic and its PLAY
  * into Wordbies (#1033), TRIPS YOU UP and its PLAY with the settings it
- * saves (#592), DUE TODAY
+ * saves (#592), MIXED UP and RIGHT BUT SLOW and their STUDY decks (#1212), DUE TODAY
  * following the search,
  * PROGRESS's counts jumping to their groups over its weekly charts, and
  * the charts' oldest bar named by its own week.
@@ -48,12 +48,16 @@ test("a new account sees its first week and nothing to practise yet", async ({
     progress(page).getByText(en.wordbook.progress.firstWeekBody),
   ).toBeVisible();
   await expect(focus(page).getByText(en.wordbook.focus.nothing)).toBeVisible();
-  await expect(
-    focus(page).getByRole("group", { name: en.wordbook.focus.weakTopicTitle }),
-  ).toHaveCount(0);
-  await expect(
-    focus(page).getByRole("group", { name: en.wordbook.focus.tripsTitle }),
-  ).toHaveCount(0);
+
+  for (const name of [
+    en.wordbook.focus.weakTopicTitle,
+    en.wordbook.focus.tripsTitle,
+    en.wordbook.focus.mixedTitle,
+    en.wordbook.focus.slowTitle,
+  ]) {
+    await expect(focus(page).getByRole("group", { name })).toHaveCount(0);
+  }
+
   await expect(
     focus(page).getByRole("link", { name: en.wordbook.play }),
   ).toHaveAttribute("href", "/arcade");
@@ -259,6 +263,110 @@ test("Wordbies ignores an unknown ?answer= and drops it from the address", async
       en.readyChips.answerBy.pick,
     ),
   ).toBeChecked();
+});
+
+test("MIXED UP shows the pair mixed up most, and STUDY opens study mode on every mixed-up word", async ({
+  page,
+  signedIn,
+}) => {
+  const [a, b] = WORDS;
+
+  // Three times a's answer was b's word, once the other way round.
+  await seedHistory(signedIn.id, [
+    {
+      daysAgo: 1,
+      rounds: [
+        wrong(a, b.target),
+        wrong(a, b.target),
+        wrong(a, b.target),
+        wrong(b, a.target),
+      ],
+    },
+  ]);
+  await openWordbook(page);
+
+  const part = focus(page).getByRole("group", {
+    name: en.wordbook.focus.mixedTitle,
+  });
+
+  await expect(part).toContainText(a.target);
+  await expect(part).toContainText(b.target);
+  await expect(part).toContainText(a.base[0]);
+  await expect(part).toContainText(t("wordbook.focus.mixedTimes", { n: 4 }));
+  await expect(
+    focus(page).getByRole("group", { name: en.wordbook.focus.slowTitle }),
+  ).toHaveCount(0);
+
+  const study = part.getByRole("link", {
+    name: t("wordbook.focus.mixedStudyAria", { a: a.target, b: b.target }),
+  });
+
+  await expectHydrated(study);
+  await study.click();
+  await expect(page).toHaveURL(/\/study\/session\?deck=mixed$/);
+  await expectHydrated(startStudy(page, 2));
+  await expect(option(page, en.study.board.deck)).toContainText(
+    en.study.sets.mixed,
+  );
+  await startStudy(page, 2).click();
+  await expect(
+    page.getByRole("heading", {
+      name: t("study.sessionTitle", { set: en.study.sets.mixed }),
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("img", { name: t("study.countAria", { n: 1, total: 2 }) }),
+  ).toBeVisible();
+});
+
+test("RIGHT BUT SLOW counts the words known but slow, and STUDY opens study mode on them", async ({
+  page,
+  signedIn,
+}) => {
+  const [, , quick, slow, slowest] = WORDS;
+  const timed = (w: (typeof WORDS)[number], answerMs: number) =>
+    Array.from({ length: 3 }, () => ({ ...right(w), answerMs }));
+
+  await seedHistory(signedIn.id, [
+    {
+      daysAgo: 1,
+      rounds: [
+        ...timed(quick, 2_500),
+        ...timed(slow, 4_000),
+        ...timed(slowest, 5_000),
+      ],
+    },
+  ]);
+  await openWordbook(page);
+
+  const part = focus(page).getByRole("group", {
+    name: en.wordbook.focus.slowTitle,
+  });
+
+  await expect(part).toContainText(t("wordbook.focus.slowCount", { n: 2 }));
+  await expect(part).toContainText(slowest.target);
+  await expect(part).toContainText(t("wordbook.seconds", { n: "5.0" }));
+  await expect(
+    focus(page).getByRole("group", { name: en.wordbook.focus.mixedTitle }),
+  ).toHaveCount(0);
+
+  const study = part.getByRole("link", {
+    name: t("wordbook.focus.slowStudyAria", { n: 2 }),
+  });
+
+  await expectHydrated(study);
+  await study.click();
+  await expect(page).toHaveURL(/\/study\/session\?deck=slow$/);
+  await expectHydrated(startStudy(page, 2));
+  await expect(option(page, en.study.board.deck)).toContainText(
+    en.study.sets.slow,
+  );
+  await startStudy(page, 2).click();
+  await expect(
+    page.getByRole("heading", {
+      name: t("study.sessionTitle", { set: en.study.sets.slow }),
+    }),
+  ).toBeVisible();
 });
 
 test("study mode's ?type=gap-guard, with cards due, opens on a deck GAP GUARD plays and shows it on TYPE", async ({
