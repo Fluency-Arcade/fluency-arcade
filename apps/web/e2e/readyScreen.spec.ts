@@ -160,6 +160,7 @@ test("Wordbies' HOW TO PLAY follows the difficulty: EASY picks from four, NORMAL
   const dialog = page.getByRole("dialog");
   const steps = async () => {
     await page.getByRole("button", { name: en.readyChips.howToAria }).click();
+    await expect(dialog.getByRole("listitem").first()).toBeVisible();
     const texts = await dialog.getByRole("listitem").allInnerTexts();
 
     await dialog.getByRole("button", { name: en.title.close }).click();
@@ -190,6 +191,8 @@ test("Wordbies' HOW TO PLAY follows the difficulty: EASY picks from four, NORMAL
   // The marked answer lies wholly inside its box (a guest plays Spanish, whose answers are long).
   await page.getByRole("button", { name: en.readyChips.howToAria }).click();
   const picked = dialog.getByRole("listitem").nth(1).locator("[lang]");
+
+  await expect(picked).toBeVisible();
   const [inner, outer] = await Promise.all([
     picked.boundingBox(),
     picked.locator("xpath=..").boundingBox(),
