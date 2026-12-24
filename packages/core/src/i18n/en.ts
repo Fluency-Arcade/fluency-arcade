@@ -579,7 +579,7 @@ export const en = {
     share: "SHARE",
     /** SHARE for 2 s once the result is copied. */
     copied: "COPIED",
-    /** The shared result's lines: {site} is GAME_NAME, {date} the run's UTC day (24 DEC). */
+    /** The shared result's lines: {site} is GAME_NAME, {date} the run's UTC day as the interface language writes it (DEC 24, `shareDay`). */
     shareTitle: "{site} · LETTER SOUP",
     shareAbout: "{language} · {date} · {difficulty}",
     shareSummary:

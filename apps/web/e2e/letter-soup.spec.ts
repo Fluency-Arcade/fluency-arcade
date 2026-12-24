@@ -236,7 +236,7 @@ test("TODAY'S BOWL: the day's pot found by keyboard up to BOWL 2, then the run l
       [
         isMobile ? "sheet" : "copied",
         `${GAME_NAME.toUpperCase()} · LETTER SOUP`,
-        "SPANISH · 5 MAR · NORMAL",
+        "SPANISH · MAR 5 · NORMAL",
         "🟩".repeat(first.rounds.length),
         ...left.map((n) => "🟥".repeat(n)),
         `1 BOWL · ${first.rounds.length} WORDS · DAY 1`,

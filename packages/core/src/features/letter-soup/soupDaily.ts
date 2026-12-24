@@ -134,18 +134,16 @@ export function shareText(
 }
 
 /**
- * A UTC day ("2026-12-24") as the shared result names it, "24 DEC": the day
- * before the short month in the interface language `lang`, as the Wordbook
- * card's dates read (`dayDateText`).
+ * A UTC day ("2026-12-24") as the shared result names it: the day and its
+ * short month as the interface language `lang` writes them, in capitals
+ * (DEC 24, 24 DIC, 12月24日). The formatter's own text, whole: a language
+ * orders the two its own way and may add a dot or a suffix.
  */
-export function shareDay(day: string, lang: string): string {
-  const parts = new Intl.DateTimeFormat(lang, {
+export const shareDay = (day: string, lang: string): string =>
+  new Intl.DateTimeFormat(lang, {
     day: "numeric",
     month: "short",
     timeZone: "UTC",
-  }).formatToParts(new Date(`${day}T00:00:00Z`));
-  const part = (type: Intl.DateTimeFormatPartTypes) =>
-    parts.find((p) => p.type === type)?.value ?? "";
-
-  return `${part("day")} ${part("month")}`.toUpperCase();
-}
+  })
+    .format(new Date(`${day}T00:00:00Z`))
+    .toUpperCase();

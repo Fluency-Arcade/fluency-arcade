@@ -8,6 +8,10 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { LETTER_SOUP } from "../../config/letterSoup.ts";
+import {
+  INTERFACE_LANG_CODES,
+  type InterfaceLang,
+} from "../../i18n/interfaceLangs.ts";
 import { seededRandom } from "../../lib/random.ts";
 import { askableWords, loadPack } from "../../packs/index.ts";
 import {
@@ -164,7 +168,7 @@ describe("the bowl streak", () => {
 describe("shareText", () => {
   const lines = {
     title: "FLUENCY ARCADE · LETTER SOUP",
-    about: "KOREAN · 24 DEC · NORMAL",
+    about: "KOREAN · DEC 24 · NORMAL",
     summary: "2 BOWLS · 13 WORDS · DAY 4",
     url: "https://example.test/learn/korean/letter-soup",
   };
@@ -178,7 +182,7 @@ describe("shareText", () => {
       ]),
       [
         "FLUENCY ARCADE · LETTER SOUP",
-        "KOREAN · 24 DEC · NORMAL",
+        "KOREAN · DEC 24 · NORMAL",
         "🟩🟩🟩🟩🟩",
         "🟩🟩🟩🟩🟩",
         "🟩🟩🟩🟥🟥",
@@ -229,12 +233,24 @@ describe("wordsFound", () => {
 });
 
 describe("shareDay", () => {
-  it("is the UTC day before its short month, in capitals", () => {
-    assert.equal(shareDay("2026-12-24", "en"), "24 DEC");
-    assert.equal(shareDay("2027-01-01", "en"), "1 JAN");
-  });
+  /** 24 December as each interface language writes a day and its short month, in capitals. */
+  const DAYS: Record<InterfaceLang, string> = {
+    en: "DEC 24",
+    es: "24 DIC",
+    fr: "24 DÉC.",
+    pl: "24 GRU",
+    de: "24. DEZ.",
+    ja: "12月24日",
+    ko: "12월 24일",
+  };
 
-  it("names the month in the interface language", () => {
-    assert.equal(shareDay("2026-12-24", "es"), "24 DIC");
+  for (const lang of INTERFACE_LANG_CODES) {
+    it(`is the day and its short month as ${lang} writes them, in capitals`, () => {
+      assert.equal(shareDay("2026-12-24", lang), DAYS[lang]);
+    });
+  }
+
+  it("is the UTC day, whatever the time zone", () => {
+    assert.equal(shareDay("2027-01-01", "en"), "JAN 1");
   });
 });
