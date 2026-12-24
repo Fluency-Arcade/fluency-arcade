@@ -1,6 +1,6 @@
 /**
- * Unit tests for Wordbies' draw (#785): Word Strike's rounds from the word
- * mix by WORDS FROM, its Wordbook words only from the difficulty's tiers.
+ * Unit tests for Wordbies' draw (#785): Word Strike's rounds from the
+ * arcade's words (#1247), a set every three waves.
  *
  *   pnpm test
  */
@@ -21,44 +21,63 @@ const tierOf = (itemId: string) => {
 };
 
 describe("startWordbiesDraw", () => {
-  it("at ALL WORDBOOK, deals Wordbook words only from the difficulty's tiers", () => {
-    const book = [
-      ...askableWords(es).filter((w) => w.tier === 3),
-      ...askableWords(es).filter((w) => w.tier === 1),
-    ]
-      .slice(0, 80)
+  const deal = (draw: { next: () => { itemId: string } }, n: number) =>
+    Array.from({ length: n }, () => draw.next().itemId);
+
+  it("deals an account's Wordbook words of any tier, even at EASY", () => {
+    const book = askableWords(es)
+      .filter((w) => w.tier === 3)
+      .slice(0, 30)
       .map((w) => w.id);
     const draw = startWordbiesDraw(es, {
       ...opts,
-      mix: { book, wordsFrom: 100 },
+      arcade: { book, level: 1 },
     });
-    const dealt = Array.from({ length: 40 }, () => draw.next().itemId);
 
-    assert.ok(dealt.every((id) => tierOf(id) === 1));
+    assert.ok(deal(draw, 80).some((id) => tierOf(id) === 3));
   });
 
-  it("draws a fresh word mix for each wave, its new words shuffled again", () => {
+  it("keeps one set for three waves, then draws the next without the words already dealt", () => {
     const draw = startWordbiesDraw(es, {
       ...opts,
-      mix: { book: [], wordsFrom: 0 },
+      arcade: { book: [], level: 1 },
     });
-    const wave = () =>
-      new Set(Array.from({ length: 40 }, () => draw.next().itemId));
-    const first = wave();
+    const first = deal(draw, 20);
 
-    draw.nextWave();
-    const second = wave();
+    draw.atWave(2);
+    draw.atWave(3);
+    // Told the same wave again, as each beat of the clock does.
+    draw.atWave(3);
+    first.push(...deal(draw, 20));
+    // A new account's set is its 10 new words, all three waves.
+    assert.equal(new Set(first).size, 10);
 
-    assert.ok([...second].some((id) => !first.has(id)));
+    draw.atWave(4);
+    const next = new Set(deal(draw, 20));
+
+    assert.equal(next.size, 10);
+    assert.ok([...next].every((id) => !first.includes(id)));
   });
 
-  it("without a word mix, a new wave carries on through the tier list's draw", () => {
+  it("starts the run's words again once every one has been dealt", () => {
+    const draw = startWordbiesDraw(es, {
+      ...opts,
+      arcade: { book: null, level: 1 },
+    });
+    const common = askableWords(es).filter((w) => w.tier === 1).length;
+
+    deal(draw, common * 4);
+    draw.atWave(4);
+    assert.equal(tierOf(draw.next().itemId), 1);
+  });
+
+  it("outside the arcade, a new wave carries on through the tier list's draw", () => {
     const draw = startWordbiesDraw(es, opts);
     // One pass through the tier list deals each prompt card once.
     const half = Math.floor(promptCards(es, opts).length / 2);
     const dealt = Array.from({ length: half }, () => draw.next().promptId);
 
-    draw.nextWave();
+    draw.atWave(2);
     dealt.push(...Array.from({ length: half }, () => draw.next().promptId));
 
     assert.equal(new Set(dealt).size, dealt.length);

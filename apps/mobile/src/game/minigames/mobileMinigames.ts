@@ -67,28 +67,6 @@ export const APP_ARCADE_GAMES = [
 
 export type AppArcadeGame = (typeof APP_ARCADE_GAMES)[number];
 
-/** The word games, the arcade games with a TOPIC (#593, #1006). */
-export type AppWordGame = Extract<
-  AppArcadeGame,
-  "wordbies" | "typing-race" | "listening"
->;
-
-/** The word games that play WORDS, each with a TOPIC for them (#593); Avalanche run plays sentences only (#1218). */
-export const APP_WORDS_GAMES = [
-  "wordbies",
-  "listening",
-] as const satisfies readonly AppWordGame[];
-
-export type AppWordsGame = (typeof APP_WORDS_GAMES)[number];
-
-/** The word games that play SENTENCES, each with a TOPIC of its own for them (#1005). */
-export const APP_SENTENCE_GAMES = [
-  "typing-race",
-  "listening",
-] as const satisfies readonly AppWordGame[];
-
-export type AppSentenceGame = (typeof APP_SENTENCE_GAMES)[number];
-
 /**
  * Whether a game's ARCADE card is dimmed, opening nothing: Listening or
  * Ticket office with no voice on the device that `speaks` the language, or a minigame the

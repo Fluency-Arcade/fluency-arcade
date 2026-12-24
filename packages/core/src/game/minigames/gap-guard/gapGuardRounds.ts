@@ -44,10 +44,8 @@ export function buildGapRound(
 }
 
 /** The askable gap sentences whose tested item is within the difficulty. */
-export const gapPool = (
-  pack: LanguagePack,
-  difficulty: Difficulty,
-): GapPrompt[] => gapsUpToTier(pack, MAX_TIER[difficulty]);
+const gapPool = (pack: LanguagePack, difficulty: Difficulty): GapPrompt[] =>
+  gapsUpToTier(pack, MAX_TIER[difficulty]);
 
 /** These gap sentences for each item they test. */
 export function gapsByItem(

@@ -3,7 +3,6 @@
 import { avalancheView } from "@fluency-arcade/core/game/minigames/typing-race/avalancheView";
 import { answerLang } from "@fluency-arcade/core/game/types";
 
-import { useTopic } from "@/features/arcade/topicSetting";
 import { DuelModeBar } from "@/features/duel/DuelModeBar";
 import { KeyboardTip } from "@/features/duel/KeyboardTip.tsx";
 import { ReadyLayer } from "@/features/duel/ReadyStart";
@@ -36,18 +35,18 @@ const TYPES_ANSWERS = { typesAnswers: true } as const;
 export function RaceScreen({
   pack,
   difficulty,
+  book,
   account,
   onMenu,
   onOpenSignIn,
   settings,
 }: MinigameScreenProps) {
   const { point } = useChosenGrammar(pack);
-  const { topic } = useTopic("typing-race", pack, "sentences");
-  // A grammar point from a Learn page plays over the stored TOPIC (#1031).
+  // A grammar point from a Learn page deals only its own sentences (#1031).
   const { state, now, secondsSurvived, start, toReady, type, enter } = useRace(
     pack,
     difficulty,
-    point ? undefined : topic,
+    book,
     point?.id,
   );
   const tip = useKeyboardTip(

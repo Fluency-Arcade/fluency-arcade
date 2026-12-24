@@ -1,4 +1,8 @@
 import { LEVEL_CHECK } from "@fluency-arcade/core/config/game";
+import {
+  difficultyForLevel,
+  wordLevelFor,
+} from "@fluency-arcade/core/features/level-check/levelCheck";
 import type { StoryDifficulty } from "@fluency-arcade/core/features/story/storyRounds";
 import type { StudyExercise } from "@fluency-arcade/core/features/study/studyExercises";
 import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
@@ -6,24 +10,21 @@ import type { Difficulty, Direction } from "@fluency-arcade/core/game/types";
 import type { Topic } from "@fluency-arcade/core/packs/topics";
 import { createContext, type ReactNode, use, useState } from "react";
 
-import type {
-  AppArcadeGame,
-  AppWordGame,
+import {
+  APP_ARCADE_GAMES,
+  type AppArcadeGame,
 } from "@/game/minigames/mobileMinigames";
 
 import {
-  clearOwnDifficulties,
   readSettings,
   saveOwnDifficulty,
   saveSetting,
   saveStudyTopic,
-  saveTopic,
 } from "./deviceSettings";
 import {
   difficultyOf,
   type GameSettings,
   type StoredSettings,
-  topicGameOf,
 } from "./storedSettings";
 
 interface Settings extends StoredSettings {
@@ -34,8 +35,6 @@ interface Settings extends StoredSettings {
   difficultyFor: (game: AppArcadeGame) => Difficulty;
   /** Sets `game`'s own difficulty, from the chip on its ready screen. */
   setGameDifficulty: (game: AppArcadeGame, difficulty: Difficulty) => void;
-  /** Sets a word game's TOPIC for this text, from its SETTINGS pop-up: under SENTENCES its own (#1005). */
-  setTopic: (game: AppWordGame, text: RaceText, topic: Topic | "all") => void;
   setDirection: (direction: Direction) => void;
   setStudyDirection: (direction: Direction) => void;
   /** Sets the study screen's TYPE, and whether DIRECTION is on BOTH. */
@@ -47,15 +46,17 @@ interface Settings extends StoredSettings {
   setSoundOn: (on: boolean) => void;
   setStoryDifficulty: (difficulty: StoryDifficulty) => void;
   /**
-   * The level check's result (START PLAYING): sets every game's difficulty
-   * to it and starts the game over nudges.
+   * The level check's result (START PLAYING), by the level found: sets the
+   * shared difficulty and the word level (#1247), and starts the game over
+   * nudges. An arcade game still on the shared difficulty keeps the one it
+   * plays now, so the check changes no arcade game's difficulty.
    */
-  setLevelDifficulty: (difficulty: Difficulty) => void;
+  setLevelResult: (level: number) => void;
   /**
    * SKIP (null) or the end of the level check: remembers this device has had
-   * it and, with a result, sets the difficulty as `setLevelDifficulty` does.
+   * it and, with a level, sets it as `setLevelResult` does.
    */
-  finishLevelCheck: (difficulty: Difficulty | null) => void;
+  finishLevelCheck: (level: number | null) => void;
   /** The game over nudges left, as one game over takes one. */
   setLevelNudges: (left: number) => void;
   /** Turns the daily reminder on (once permission is granted) or off. */
@@ -80,10 +81,26 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     void saveSetting(setting, String(value));
   };
 
-  const setLevelDifficulty = (difficulty: Difficulty) => {
-    set("difficulty", difficulty);
-    setSettings((s) => ({ ...s, ownDifficulty: {} }));
-    void clearOwnDifficulties();
+  const setLevelResult = (level: number) => {
+    const played = settings.difficulty;
+    const unset = APP_ARCADE_GAMES.filter(
+      (game) => settings.ownDifficulty[game] === undefined,
+    );
+
+    setSettings((s) => ({
+      ...s,
+      ownDifficulty: {
+        ...Object.fromEntries(unset.map((game) => [game, played])),
+        ...s.ownDifficulty,
+      },
+    }));
+
+    for (const game of unset) {
+      void saveOwnDifficulty(game, played);
+    }
+
+    set("difficulty", difficultyForLevel(level));
+    set("wordLevel", wordLevelFor(level));
     set("levelNudges", LEVEL_CHECK.nudgeGames);
   };
 
@@ -100,19 +117,6 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
             ownDifficulty: { ...s.ownDifficulty, [game]: difficulty },
           }));
           void saveOwnDifficulty(game, difficulty);
-        },
-        setTopic: (game, text, topic) => {
-          const kept = topicGameOf(game, text);
-
-          setSettings((s) =>
-            kept.text === "sentences"
-              ? {
-                  ...s,
-                  sentenceTopic: { ...s.sentenceTopic, [kept.game]: topic },
-                }
-              : { ...s, topic: { ...s.topic, [kept.game]: topic } },
-          );
-          void saveTopic(game, text, topic);
         },
         setDirection: (direction) => set("direction", direction),
         setStudyDirection: (direction) => set("studyDirection", direction),
@@ -132,10 +136,10 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
           set("listeningText", listeningText),
         setSoundOn: (on) => set("sound", on ? "on" : "off"),
         setStoryDifficulty: (difficulty) => set("storyDifficulty", difficulty),
-        setLevelDifficulty,
-        finishLevelCheck: (difficulty) => {
-          if (difficulty) {
-            setLevelDifficulty(difficulty);
+        setLevelResult,
+        finishLevelCheck: (level) => {
+          if (level !== null) {
+            setLevelResult(level);
           }
 
           set("levelCheck", "done");

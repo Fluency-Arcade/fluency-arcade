@@ -1,6 +1,7 @@
 import { LEVEL_CHECK } from "@fluency-arcade/core/config/game";
 import {
   type Band,
+  difficultyForLevel,
   firstStep,
   levelCheck,
   type LevelCheckAction,
@@ -9,13 +10,14 @@ import {
   SCRIPT_ANSWERS,
   type ScriptAnswer,
   WHERE_ANSWERS,
+  wordLevelFor,
 } from "@fluency-arcade/core/features/level-check/levelCheck";
 import { knownRecordOf } from "@fluency-arcade/core/features/level-check/topicCheck";
 import { offeredTopics } from "@fluency-arcade/core/game/minigames/shared/topicWords";
-import type { Difficulty } from "@fluency-arcade/core/game/types";
 import { useReducer, useTransition } from "react";
 
-import { setEveryDifficulty } from "@/features/arcade/soloSettings";
+import { setWordLevel } from "@/features/arcade/arcadeBook";
+import { setLevelDifficulty } from "@/features/arcade/soloSettings";
 import { newDuelId, sendRecord } from "@/features/duel/history";
 
 import type { LevelPlace } from "./LevelCheck";
@@ -24,10 +26,10 @@ import { finishLevelCheck } from "./server/levelCheckDone";
 
 /**
  * The level check's state, from the pack's first step, and its ways out:
- * `finish` sets the difficulty found (none on SKIP) and leaves, `start`
+ * `finish` sets the level found (none on SKIP) and leaves, `start`
  * sets it and opens TOPICS YOU KNOW? on a pack that offers topics (#996),
  * `leave` saves the words its topic bands proved and leaves, `begin`
- * starts the bands at WHERE ARE YOU?'s answer (BRAND NEW: EASY and done),
+ * starts the bands at WHERE ARE YOU?'s answer (BRAND NEW: level 0 and done),
  * `readScript` answers CAN YOU READ …? (YES: WHERE ARE YOU?, NOT YET: as
  * BRAND NEW, then the script lesson where the pack has one, #995).
  */
@@ -58,29 +60,30 @@ export function useLevelCheck(
     });
   };
 
-  const setDifficulty = (difficulty: Difficulty) => {
-    setEveryDifficulty(difficulty);
+  const setLevel = (level: number) => {
+    setLevelDifficulty(difficultyForLevel(level));
+    setWordLevel(wordLevelFor(level));
     levelNudges.set(String(LEVEL_CHECK.nudgeGames));
   };
 
-  const finish = (difficulty: Difficulty | null, toLesson = false) => {
+  const finish = (level: number | null, toLesson = false) => {
     if (leaving) {
       return;
     }
 
-    if (difficulty) {
-      setDifficulty(difficulty);
+    if (level !== null) {
+      setLevel(level);
     }
 
     leave([], toLesson);
   };
 
-  const start = (difficulty: Difficulty) => {
+  const start = (level: number) => {
     if (leaving) {
       return;
     }
 
-    setDifficulty(difficulty);
+    setLevel(level);
 
     if (offeredTopics(deck.pack, "words").length > 0) {
       dispatch({ type: "topics" });
@@ -95,7 +98,7 @@ export function useLevelCheck(
     }
 
     if (band === null) {
-      finish("easy");
+      finish(0);
 
       return;
     }
@@ -113,7 +116,7 @@ export function useLevelCheck(
     if (where === null) {
       dispatch({ type: "readsScript" });
     } else if (hasLesson) {
-      finish("easy", true);
+      finish(0, true);
     } else {
       begin(WHERE_ANSWERS[where]);
     }

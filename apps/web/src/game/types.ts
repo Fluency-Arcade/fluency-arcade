@@ -6,13 +6,13 @@ import type {
   RoundMinigameId,
 } from "@fluency-arcade/core/game/minigames/shared/ids";
 import type {
+  ArcadeBook,
   Difficulty,
   MinigameOptions,
   Outcome,
   Phase,
   Round,
   RoundRules,
-  WordMixChoice,
 } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import type { ComponentType, ReactNode } from "react";
@@ -139,8 +139,8 @@ interface MinigameRules extends MinigameBasics<RoundMinigameId>, RoundRules {
 export interface MinigameScreenProps {
   pack: LanguagePack;
   difficulty: Difficulty;
-  /** WORDS FROM's word mix for WORDS; absent for a guest. */
-  mix?: WordMixChoice;
+  /** What an arcade run deals from (#1247); absent for a drill. */
+  book?: ArcadeBook;
   account: Account;
   onMenu: () => void;
   /** Opens the sign-in dialog for a guest's coach tip. */

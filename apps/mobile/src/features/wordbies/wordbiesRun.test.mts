@@ -15,7 +15,10 @@ import {
   wordbiesReducer,
   type WordbiesState,
 } from "@fluency-arcade/core/features/wordbies/wordbies";
-import { wordStrikeRules } from "@fluency-arcade/core/game/minigames/word-strike/wordStrikeRounds";
+import {
+  startWordbiesDraw,
+  type WordbiesDraw,
+} from "@fluency-arcade/core/features/wordbies/wordbiesDraw";
 import type { RoundDraw } from "@fluency-arcade/core/game/types";
 import { MISSED_EVERY } from "@fluency-arcade/core/lib/random";
 import { loadPack } from "@fluency-arcade/core/packs/index";
@@ -41,8 +44,8 @@ const pack: LanguagePack = {
   ],
 };
 
-const newDraw = () =>
-  wordStrikeRules.startDraw(pack, {
+const newDraw = (): WordbiesDraw =>
+  startWordbiesDraw(pack, {
     direction: "toBase",
     difficulty: "easy",
   });
@@ -63,6 +66,14 @@ const beat = (state: WordbiesState, at: number, draw = newDraw()) =>
   play(state, ...beatActions(state, at, pack, draw));
 
 describe("beatActions", () => {
+  it("tells the draw the wave before dealing, so a new set of waves draws its words (#1247)", () => {
+    const waves: number[] = [];
+    const draw = { ...newDraw(), atWave: (wave: number) => waves.push(wave) };
+
+    beat(started(), 0, draw);
+    assert.deepEqual(waves, [1]);
+  });
+
   it("sends the first Wordbie off at GO, then waits a spawn gap for the next", () => {
     const draw = newDraw();
     const first = beat(started(), 0, draw);
@@ -147,13 +158,17 @@ describe("answerAction", () => {
 });
 
 describe("wordbiesDraw", () => {
-  const opts = { direction: "toBase", difficulty: "easy" } as const;
+  const opts = {
+    direction: "toBase",
+    difficulty: "easy",
+    arcade: { book: null, level: 1 },
+  } as const;
   const firstItems = (draw: RoundDraw, n: number) =>
     Array.from({ length: n }, () => draw.next().itemId);
 
   it("works the account's missed items in early, one in each block of rounds", async () => {
     const full = await loadPack("es-en");
-    // Easy deals tier 1 only.
+    // A guest's arcade words are tier 1 only.
     const missed = full.words
       .filter((w) => w.tier === 1)
       .slice(-2)
@@ -173,7 +188,7 @@ describe("wordbiesDraw", () => {
     );
   });
 
-  it("deals a plain shuffle with no missed items, or before they are read", () => {
+  it("deals a guest's arcade words, a plain shuffle with no missed items or before they are read", () => {
     for (const missed of [[], undefined]) {
       const first = firstItems(wordbiesDraw(pack, opts, missed), 4);
 

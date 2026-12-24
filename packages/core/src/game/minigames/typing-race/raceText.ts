@@ -7,13 +7,12 @@ import type { RACE_TEXTS } from "../../../config/game.ts";
 import { withoutClarifier } from "../../../lib/matching.ts";
 import { drawOrder } from "../../../lib/random.ts";
 import { askableWords } from "../../../packs/index.ts";
-import type { Topic } from "../../../packs/topics.ts";
 import type {
   GapPrompt,
   LanguagePack,
   WordItem,
 } from "../../../packs/types.ts";
-import type { Difficulty } from "../../types.ts";
+import type { MinigameOptions } from "../../types.ts";
 import { fullSentence } from "../sentence-building/sentenceBuildingRounds.ts";
 import { sentencePool } from "../shared/grammarGaps.ts";
 
@@ -53,19 +52,16 @@ const gapPiece = (gap: GapPrompt): RacePiece => ({
 });
 
 /**
- * Everything the run can deal at this difficulty: the gap sentences (#1218),
- * only the `topic`'s with one (#1004), or the `grammar` point's with one,
- * over the topic (#1005). A difficulty or topic with no sentences deals
- * every word instead, so a run never has nothing to type (`hasContent` asks
- * for words).
+ * Everything the run can deal: the gap sentences (#1218) `sentencePool`
+ * gives, a grammar point's with one (#1005), an arcade run's from the
+ * Wordbook (#1247). A pack with no sentences deals every word instead, so
+ * a run never has nothing to type (`hasContent` asks for words).
  */
 export function racePool(
   pack: LanguagePack,
-  difficulty: Difficulty,
-  topic?: Topic,
-  grammar?: string,
+  opts: Pick<MinigameOptions, "difficulty" | "grammar" | "arcade">,
 ): RacePiece[] {
-  const pool = sentencePool(pack, difficulty, topic, grammar).map(gapPiece);
+  const pool = sentencePool(pack, opts).map(gapPiece);
 
   return pool.length > 0 ? pool : askableWords(pack).map(wordPiece);
 }

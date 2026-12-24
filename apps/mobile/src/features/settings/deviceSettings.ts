@@ -1,7 +1,6 @@
 import { SETTING_KEYS } from "@fluency-arcade/core/config/game";
 import { gameSettingKey } from "@fluency-arcade/core/features/arcade/arcadeGames";
 import { studyTopicKey } from "@fluency-arcade/core/features/study/studyBoard";
-import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
 import type { Difficulty } from "@fluency-arcade/core/game/types";
 import { listPacks } from "@fluency-arcade/core/packs/index";
 import type { Topic } from "@fluency-arcade/core/packs/topics";
@@ -9,12 +8,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import {
   APP_ARCADE_GAMES,
-  APP_SENTENCE_GAMES,
-  APP_WORDS_GAMES,
   type AppArcadeGame,
-  type AppSentenceGame,
-  type AppWordGame,
-  type AppWordsGame,
 } from "@/game/minigames/mobileMinigames";
 
 import {
@@ -22,7 +16,6 @@ import {
   parseSettings,
   type StoredSettings,
   type StoredStrings,
-  topicGameOf,
 } from "./storedSettings";
 
 /** Where the device keeps each setting; the game settings' keys are the web app's. */
@@ -37,6 +30,7 @@ const KEYS = {
   // The web keeps this in its `wd-level-check` cookie (ADR 0032).
   levelCheck: "word-duel:level-check",
   levelNudges: SETTING_KEYS.levelNudges,
+  wordLevel: SETTING_KEYS.wordLevel,
   studyType: SETTING_KEYS.studyType,
   studyBoth: SETTING_KEYS.studyBoth,
   // The app's own: the web has no reminder.
@@ -49,14 +43,6 @@ const KEYS = {
 /** Where a game keeps its own difficulty: the web's key for it (#823). */
 const ownDifficultyKey = (game: AppArcadeGame) =>
   gameSettingKey(SETTING_KEYS.difficulty, game);
-
-/** Where a game keeps its TOPIC under WORDS: the web's key for it (#593). */
-const topicKey = (game: AppWordsGame) =>
-  gameSettingKey(SETTING_KEYS.topic, game);
-
-/** Where a game keeps its TOPIC under SENTENCES: the web's key for it (#1005). */
-const sentenceTopicKey = (game: AppSentenceGame) =>
-  gameSettingKey(SETTING_KEYS.sentenceTopic, game);
 
 type Key = keyof typeof KEYS;
 
@@ -71,6 +57,7 @@ const NAMES = [
   "storyDifficulty",
   "levelCheck",
   "levelNudges",
+  "wordLevel",
   "studyType",
   "studyBoth",
   "reminder",
@@ -87,6 +74,7 @@ const NOTHING: StoredStrings = {
   storyDifficulty: null,
   levelCheck: null,
   levelNudges: null,
+  wordLevel: null,
   studyType: null,
   studyBoth: null,
   reminder: null,
@@ -96,8 +84,6 @@ const NOTHING: StoredStrings = {
     listening: null,
     numbers: null,
   },
-  topic: { wordbies: null, listening: null },
-  sentenceTopic: { "typing-race": null, listening: null },
   studyTopic: {},
 };
 
@@ -107,31 +93,20 @@ const PACK_IDS = listPacks().map((p) => p.id);
 /** The remembered settings, read once as the app opens. */
 export async function readSettings(): Promise<StoredSettings> {
   try {
-    const [values, own, topics, sentenceTopics, studyTopics] =
-      await Promise.all([
-        Promise.all(NAMES.map((name) => AsyncStorage.getItem(KEYS[name]))),
-        Promise.all(
-          APP_ARCADE_GAMES.map((game) =>
-            AsyncStorage.getItem(ownDifficultyKey(game)),
-          ),
+    const [values, own, studyTopics] = await Promise.all([
+      Promise.all(NAMES.map((name) => AsyncStorage.getItem(KEYS[name]))),
+      Promise.all(
+        APP_ARCADE_GAMES.map((game) =>
+          AsyncStorage.getItem(ownDifficultyKey(game)),
         ),
-        Promise.all(
-          APP_WORDS_GAMES.map((game) => AsyncStorage.getItem(topicKey(game))),
-        ),
-        Promise.all(
-          APP_SENTENCE_GAMES.map((game) =>
-            AsyncStorage.getItem(sentenceTopicKey(game)),
-          ),
-        ),
-        Promise.all(
-          PACK_IDS.map((id) => AsyncStorage.getItem(studyTopicKey(id))),
-        ),
-      ]);
+      ),
+      Promise.all(
+        PACK_IDS.map((id) => AsyncStorage.getItem(studyTopicKey(id))),
+      ),
+    ]);
     const stored = {
       ...NOTHING,
       ownDifficulty: { ...NOTHING.ownDifficulty },
-      topic: { ...NOTHING.topic },
-      sentenceTopic: { ...NOTHING.sentenceTopic },
       studyTopic: { ...NOTHING.studyTopic },
     };
 
@@ -140,12 +115,6 @@ export async function readSettings(): Promise<StoredSettings> {
     });
     APP_ARCADE_GAMES.forEach((game, i) => {
       stored.ownDifficulty[game] = own[i] ?? null;
-    });
-    APP_WORDS_GAMES.forEach((game, i) => {
-      stored.topic[game] = topics[i] ?? null;
-    });
-    APP_SENTENCE_GAMES.forEach((game, i) => {
-      stored.sentenceTopic[game] = sentenceTopics[i] ?? null;
     });
     PACK_IDS.forEach((id, i) => {
       stored.studyTopic[id] = studyTopics[i] ?? null;
@@ -171,35 +140,12 @@ export async function saveOwnDifficulty(
   await save(ownDifficultyKey(game), difficulty);
 }
 
-/** Remembers a word game's TOPIC for this text on the device: under SENTENCES its own (#1005). */
-export async function saveTopic(
-  game: AppWordGame,
-  text: RaceText,
-  topic: Topic | "all",
-): Promise<void> {
-  const kept = topicGameOf(game, text);
-
-  await save(
-    kept.text === "words" ? topicKey(kept.game) : sentenceTopicKey(kept.game),
-    topic,
-  );
-}
-
 /** Remembers a pack's study TOPIC on the device (#1245). */
 export async function saveStudyTopic(
   packId: string,
   topic: Topic | "all",
 ): Promise<void> {
   await save(studyTopicKey(packId), topic);
-}
-
-/** Forgets every game's own difficulty, so each plays the shared one (the level check's result). */
-export async function clearOwnDifficulties(): Promise<void> {
-  try {
-    await AsyncStorage.multiRemove(APP_ARCADE_GAMES.map(ownDifficultyKey));
-  } catch {
-    // Storage is blocked: the games play the shared difficulty until the app closes.
-  }
 }
 
 async function save(key: string, value: string) {

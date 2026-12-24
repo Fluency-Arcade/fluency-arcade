@@ -15,11 +15,10 @@ import {
 import { wordbiesRecord } from "@fluency-arcade/core/features/wordbies/wordbiesRecord";
 import type {
   AnswerBy,
+  ArcadeBook,
   Difficulty,
   Direction,
-  WordMixChoice,
 } from "@fluency-arcade/core/game/types";
-import type { Topic } from "@fluency-arcade/core/packs/topics";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useEffectEvent, useReducer, useRef } from "react";
@@ -37,7 +36,7 @@ const CLOCK_MS = 50;
 
 /**
  * A Wordbies run's controller: wires the pure reducer to the countdown, the
- * run clock, Wordbies' draw (a fresh word mix each wave with one), the tab
+ * run clock, Wordbies' draw (the next set of words every three waves), the tab
  * being hidden, the best score and word history (accounts only). Each run,
  * play again included, deals a fresh draw.
  */
@@ -45,20 +44,16 @@ export function useWordbies(
   pack: LanguagePack,
   difficulty: Difficulty,
   direction: Direction,
-  /** An account's WORDS FROM and Wordbook at GO; undefined: the tier list. */
-  mix: WordMixChoice | undefined,
+  /** What the run deals from at GO (#1247). */
+  arcade: ArcadeBook,
   /** The account's best in this pack, as the page read it; null for a guest. */
   best: number | null,
   /** TYPE, or PICK from four for the Wordbie closest to Stik (#839). */
   answerBy: AnswerBy,
-  /** TOPIC (#593); undefined: ALL. */
-  topic: Topic | undefined,
 ) {
   const [state, dispatch] = useReducer(wordbiesReducer, best, initialWordbies);
   const stateRef = useRef(state);
   const drawRef = useRef<WordbiesDraw | null>(null);
-  // The wave the draw last dealt for: a new one draws a fresh word mix.
-  const drawWaveRef = useRef(1);
   // The account's missed Word Strike items this way, worked in early (ADR 0010); null for a guest or while loading.
   const missedRef = useRef<string[] | null>(null);
   const runIdRef = useRef<string | null>(null);
@@ -97,9 +92,8 @@ export function useWordbies(
     const draw = startWordbiesDraw(pack, {
       direction,
       difficulty,
-      mix,
+      arcade,
       answerBy,
-      topic,
     });
 
     if (missedRef.current?.length) {
@@ -107,7 +101,6 @@ export function useWordbies(
     }
 
     drawRef.current = draw;
-    drawWaveRef.current = 1;
     runIdRef.current = newDuelId();
     dispatch({ type: "start", at: performance.now() });
   });
@@ -133,10 +126,8 @@ export function useWordbies(
 
     dispatch({ type: "clock", at });
 
-    if (draw && stateRef.current.wave !== drawWaveRef.current) {
-      drawWaveRef.current = stateRef.current.wave;
-      draw.nextWave();
-    }
+    // A new wave may draw the next set of words.
+    draw?.atWave(stateRef.current.wave);
 
     if (draw && spawnDue(stateRef.current, at)) {
       const round = dealWordbie(pack, draw, stateRef.current.walking);

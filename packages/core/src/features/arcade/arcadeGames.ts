@@ -30,7 +30,7 @@ export const arcadeMinigamesDealt = (pack: LanguagePack): MinigameId[] =>
 
 /**
  * Where a game keeps its own value of a setting every game once shared
- * (the difficulty, WORDS FROM): the shared key with the game's id after it.
+ * (the difficulty): the shared key with the game's id after it.
  */
 export const gameSettingKey = (key: string, game: ArcadeGame): string =>
   `${key}:${game}`;

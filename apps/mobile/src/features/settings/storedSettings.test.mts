@@ -2,14 +2,14 @@
  * Unit tests for reading the settings the device remembers: the chosen
  * language pack, the difficulty (shared and each arcade game's own), Word
  * Strike's direction, Listening's text, Ticket office's ANSWER BY, the
- * sound button and story mode's difficulty.
+ * sound button, story mode's difficulty and the word level (#1247).
  *
  *   pnpm test
  */
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { difficultyOf, parseSettings, storedTopic } from "./storedSettings.ts";
+import { difficultyOf, parseSettings } from "./storedSettings.ts";
 
 /** Nothing stored: a first launch. */
 const NONE = {
@@ -28,8 +28,7 @@ const NONE = {
     listening: null,
     numbers: null,
   },
-  topic: { wordbies: null, listening: null },
-  sentenceTopic: { "typing-race": null, listening: null },
+  wordLevel: null,
   studyTopic: {},
   studyType: null,
   studyBoth: null,
@@ -49,8 +48,7 @@ describe("parseSettings", () => {
       levelCheck: null,
       levelNudges: 0,
       ownDifficulty: {},
-      topic: { wordbies: "all", listening: "all" },
-      sentenceTopic: { "typing-race": "all", listening: "all" },
+      wordLevel: 1,
       studyTopic: {},
       studyType: "flashcards",
       studyBoth: "one",
@@ -69,8 +67,6 @@ describe("parseSettings", () => {
       sound: "off",
       storyDifficulty: "hard",
       ownDifficulty: { wordbies: "easy", "typing-race": "hard" },
-      topic: { wordbies: "body", listening: "all" },
-      sentenceTopic: { "typing-race": "travel", listening: "all" },
       studyTopic: { "es-en": "food", "ko-en": "home" },
       studyType: "gap-guard",
       studyBoth: "both",
@@ -81,13 +77,14 @@ describe("parseSettings", () => {
       parseSettings({
         ...stored,
         levelNudges: "3",
+        wordLevel: "2",
         ownDifficulty: {
           ...stored.ownDifficulty,
           listening: null,
           numbers: null,
         },
       }),
-      { ...stored, levelNudges: 3 },
+      { ...stored, levelNudges: 3, wordLevel: 2 },
     );
   });
 
@@ -159,24 +156,12 @@ describe("parseSettings", () => {
     );
   });
 
-  it("plays ALL for a game's topic it doesn't know", () => {
-    assert.deepEqual(
-      parseSettings({
-        ...NONE,
-        topic: { wordbies: "dragons", listening: "travel" },
-      }).topic,
-      { wordbies: "all", listening: "travel" },
-    );
-  });
+  it("starts new words at word level 1 for a level it doesn't know", () => {
+    for (const wordLevel of ["0", "4", "1.5", "two"]) {
+      assert.equal(parseSettings({ ...NONE, wordLevel }).wordLevel, 1);
+    }
 
-  it("plays ALL for a SENTENCES topic it doesn't know, a grammar point's id among them", () => {
-    assert.deepEqual(
-      parseSettings({
-        ...NONE,
-        sentenceTopic: { "typing-race": "dragons", listening: "ko-g-eun-neun" },
-      }).sentenceTopic,
-      { "typing-race": "all", listening: "all" },
-    );
+    assert.equal(parseSettings({ ...NONE, wordLevel: "3" }).wordLevel, 3);
   });
 
   it("studies ALL in a pack with no study TOPIC, or one it doesn't know", () => {
@@ -214,29 +199,5 @@ describe("difficultyOf", () => {
 
   it("is the shared difficulty until then", () => {
     assert.equal(difficultyOf(settings, "listening"), "hard");
-  });
-});
-
-describe("storedTopic", () => {
-  const settings = {
-    topic: { wordbies: "body", listening: "town" },
-    sentenceTopic: { "typing-race": "travel", listening: "all" },
-  } as const;
-
-  it("reads the WORDS topic with WORDS", () => {
-    assert.equal(storedTopic(settings, "listening", "words"), "town");
-  });
-
-  it("reads the SENTENCES topic, kept apart, with SENTENCES", () => {
-    assert.equal(storedTopic(settings, "typing-race", "sentences"), "travel");
-    assert.equal(storedTopic(settings, "listening", "sentences"), "all");
-  });
-
-  it("reads Wordbies' one topic, as it plays only words", () => {
-    assert.equal(storedTopic(settings, "wordbies", "sentences"), "body");
-  });
-
-  it("reads Avalanche run's one topic, its SENTENCES one, as it plays only sentences (#1218)", () => {
-    assert.equal(storedTopic(settings, "typing-race", "words"), "travel");
   });
 });

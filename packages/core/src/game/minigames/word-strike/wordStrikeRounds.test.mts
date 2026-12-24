@@ -14,6 +14,7 @@ import {
   acceptedBases,
   acceptedTargets,
   buildRound,
+  startCardDraw,
   wordStrikeRules,
 } from "./wordStrikeRounds.ts";
 
@@ -114,17 +115,14 @@ describe("Word Strike's rules", () => {
     assert.deepEqual(dealt.toSorted(), pack.words.map((w) => w.id).toSorted());
   });
 
-  it("deals from the word mix when it has one (Wordbies, #785)", () => {
-    const book = askableWords(es)
-      .filter((w) => w.tier === 1)
-      .slice(0, 40)
-      .map((w) => w.id);
-    const draw = wordStrikeRules.startDraw(es, {
-      ...opts,
-      mix: { book, wordsFrom: 100, capBookTier: true },
-    });
-    const dealt = new Set(book.map(() => draw.next().itemId));
+  it("deals only the words it is given (a Wordbies set, #1247)", () => {
+    const words = askableWords(es)
+      .filter((w) => w.tier === 3)
+      .slice(0, 40);
+    const ids = words.map((w) => w.id);
+    const draw = startCardDraw(es, opts, words);
+    const dealt = new Set(ids.map(() => draw.next().itemId));
 
-    assert.ok([...dealt].every((id) => book.includes(id)));
+    assert.ok([...dealt].every((id) => ids.includes(id)));
   });
 });

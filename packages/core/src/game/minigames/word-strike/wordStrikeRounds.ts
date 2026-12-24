@@ -2,6 +2,7 @@
  * Word Strike's rounds: plain functions with no React, so they can be tested
  * with `node --test`. Relative imports keep it loadable there.
  */
+import { drawWords } from "../../../features/arcade/arcadeWords.ts";
 import { normalizeAnswer } from "../../../lib/matching.ts";
 import { drawOrder, dueRankOf } from "../../../lib/random.ts";
 import { isWrongScript } from "../../../lib/script.ts";
@@ -16,7 +17,6 @@ import {
   type RoundRules,
   targetText,
 } from "../../types.ts";
-import { drawWords } from "../shared/wordMix.ts";
 
 const unique = (items: string[]) =>
   items.filter((x, i) => items.indexOf(x) === i);
@@ -127,20 +127,21 @@ export function buildRound(
 }
 
 /**
- * The words in the difficulty's tiers, or the word mix with `opts.mix`
- * (Wordbies, #785), grouped by the prompt text they show in
+ * `words` (the difficulty's tiers, or an arcade run's, `drawWords`),
+ * grouped by the prompt text they show in
  * this direction: "house" (집, 주택) or 눈 (eye, snow) is one card, asked once
  * per pass through the pool. Any word of the card's answers is accepted.
  */
 export function promptCards(
   pack: LanguagePack,
   opts: MinigameOptions,
+  words: readonly WordItem[] = drawWords(pack, opts),
 ): WordItem[][] {
   const lang =
     opts.direction === "toTarget" ? pack.meta.base.code : pack.meta.target.code;
   const cards = new Map<string, WordItem[]>();
 
-  for (const word of drawWords(pack, opts.difficulty, opts.mix, opts.topic)) {
+  for (const word of words) {
     const text = opts.direction === "toTarget" ? word.base[0] : word.target;
     const key = promptKey(text, pack, lang);
 
@@ -151,11 +152,16 @@ export function promptCards(
 }
 
 /**
- * Deals rounds from a shuffled draw order of prompt cards; each round records
- * against one of its card's words. A card counts as missed if any of its words is.
+ * Deals rounds from a shuffled draw order of `words`' prompt cards; each
+ * round records against one of its card's words. A card counts as missed
+ * if any of its words is.
  */
-function startDraw(pack: LanguagePack, opts: MinigameOptions): RoundDraw {
-  const draw = drawOrder(promptCards(pack, opts));
+export function startCardDraw(
+  pack: LanguagePack,
+  opts: MinigameOptions,
+  words: readonly WordItem[] = drawWords(pack, opts),
+): RoundDraw {
+  const draw = drawOrder(promptCards(pack, opts, words));
 
   return {
     next: () => {
@@ -201,6 +207,6 @@ function startPracticeDraw(
 export const wordStrikeRules: RoundRules = {
   id: "word-strike",
   sampleRound: (pack, opts) => buildRound(pack, opts, askableWords(pack)[0]),
-  startDraw,
+  startDraw: (pack, opts) => startCardDraw(pack, opts),
   startPracticeDraw,
 };

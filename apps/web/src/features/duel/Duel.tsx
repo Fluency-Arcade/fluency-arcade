@@ -4,10 +4,9 @@ import { missedIds } from "@fluency-arcade/core/features/coach/gameOverTip";
 import { missesOf } from "@fluency-arcade/core/game/duel";
 import { modeName } from "@fluency-arcade/core/game/modeName";
 import type {
+  ArcadeBook,
   Difficulty,
   Direction,
-  MinigameOptions,
-  WordMixChoice,
 } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
@@ -39,8 +38,8 @@ interface DuelProps {
   minigame: Minigame;
   direction: Direction;
   difficulty: Difficulty;
-  /** WORDS FROM's word mix to draw from in place of the tier list; absent for a guest and every game it doesn't apply to. */
-  mix?: WordMixChoice;
+  /** What an arcade run deals from (#1247), in place of the difficulty's tiers; absent for every other game and a drill. */
+  book?: ArcadeBook;
   /** A practice duel's missed items, the only ones it draws; null for any other duel. */
   practice: readonly string[] | null;
   /** Set for the daily challenge: the day whose set is asked. Keep it stable between renders. */
@@ -64,7 +63,7 @@ export function Duel({
   minigame,
   direction,
   difficulty,
-  mix,
+  book,
   practice,
   daily = null,
   onMenu,
@@ -75,7 +74,7 @@ export function Duel({
   const t = useTranslations();
 
   const played = useArcadeOptions(minigame.id, pack);
-  const opts: MinigameOptions = { direction, difficulty, mix, ...played };
+  const opts = { direction, difficulty, arcade: book, ...played };
   const { state, fuseLit, settled, start, toReady, submit, spoken } = useDuel(
     pack,
     minigame,

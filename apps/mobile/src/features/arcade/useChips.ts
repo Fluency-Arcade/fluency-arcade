@@ -8,22 +8,12 @@ import {
   type SettingRow,
   settingRow,
 } from "@fluency-arcade/core/features/arcade/settingRow";
-import {
-  rowTopics,
-  topicChoice,
-} from "@fluency-arcade/core/features/arcade/topicChoice";
-import { offeredTopics } from "@fluency-arcade/core/game/minigames/shared/topicWords";
 import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
-import type { Topic } from "@fluency-arcade/core/packs/topics";
-import type { LanguagePack, PackShell } from "@fluency-arcade/core/packs/types";
+import type { PackShell } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "use-intl";
 
 import { useSettings } from "@/features/settings/SettingsProvider";
-import { storedTopic } from "@/features/settings/storedSettings";
-import type {
-  AppArcadeGame,
-  AppWordGame,
-} from "@/game/minigames/mobileMinigames";
+import type { AppArcadeGame } from "@/game/minigames/mobileMinigames";
 
 import type { ChipIcon } from "./chipIcons";
 
@@ -116,57 +106,6 @@ export function useDirectionSetting(pack: PackShell): GameSetting {
           to: to.code.toUpperCase(),
         });
       },
-    }),
-  };
-}
-
-/** The topic a word game plays with this text: the TOPIC stored for that text where the pack offers it for the text, else undefined (ALL). Themes only: the app's TOPIC has no grammar points. */
-export function usePlayedTopic(
-  game: AppWordGame,
-  pack: LanguagePack,
-  text: RaceText,
-): Topic | undefined {
-  const settings = useSettings();
-
-  return topicChoice(pack, text, storedTopic(settings, game, text)).topic;
-}
-
-/**
- * A word game's TOPIC (#1006, the web's #593 and #1004): ALL, then each
- * topic the pack offers, two to a row, those not offered for this text
- * greyed. None (null) in a pack with no topics. With a text that has none,
- * the row keeps its cells, all greyed, at ALL.
- */
-export function useTopicSetting(
-  game: AppWordGame,
-  pack: LanguagePack,
-  text: RaceText,
-): GameSetting | null {
-  const t = useTranslations();
-  const { setTopic } = useSettings();
-  const played = usePlayedTopic(game, pack, text);
-  const offered = {
-    words: offeredTopics(pack, "words"),
-    sentences: offeredTopics(pack, "sentences"),
-  };
-  // Every topic offered for a text the game plays, so the grid keeps its cells as the text changes.
-  const topics = rowTopics(pack, game);
-  const values = ["all", ...topics] as const;
-
-  if (topics.length === 0) {
-    return null;
-  }
-
-  return {
-    label: t("topics.label"),
-    icon: "text",
-    cols: 2,
-    ...settingRow({
-      values,
-      open: offered[text].length > 0 ? ["all", ...offered[text]] : [],
-      value: played ?? "all",
-      set: (topic) => setTopic(game, text, topic),
-      name: (v) => (v === "all" ? t("topics.all") : t(`topics.names.${v}`)),
     }),
   };
 }

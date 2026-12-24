@@ -18,7 +18,7 @@ const STEP_PIPS = 4;
 
 /** The pack's shortest Easy sentence, as a run deals it (#1218), so it fits the step. */
 const sampleSentence = (pack: LanguagePack): string =>
-  racePool(pack, "easy")
+  racePool(pack, { difficulty: "easy" })
     .map((piece) => piece.words.join(" "))
     .reduce<string | undefined>(
       (shortest, text) =>

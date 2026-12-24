@@ -30,16 +30,6 @@ export const pl = {
     label: "Poziom trudności",
     names: { easy: "ŁATWY", normal: "ŚREDNI", hard: "TRUDNY" },
   },
-  wordsFrom: {
-    label: "Słowa z",
-    steps: {
-      allNew: "SAME NOWE",
-      quarter: "25%",
-      half: "POŁOWA",
-      threeQuarters: "75%",
-      allWordbook: "CAŁY SŁOWNICZEK",
-    },
-  },
   topics: {
     label: "Temat",
     all: "WSZYSTKIE",
@@ -123,10 +113,11 @@ export const pl = {
     resultHeading: "TWÓJ POZIOM",
     resultSet: "Ustawiono poziom trudności: {difficulty}",
     resultLine: {
-      easy: "ŁATWY zostaje przy najczęstszych słowach, dopóki ich się uczysz.",
-      normal:
-        "Znasz najczęstsze słowa. ŚREDNI miesza je z następną grupą, więc nowe słowa pojawiają się na twoim poziomie.",
-      hard: "Dobrze znasz częste słowa. TRUDNY dodaje też te rzadsze.",
+      level1: "Nowe słowa w grach arcade zaczynają się od najczęstszych.",
+      level2:
+        "Znasz najczęstsze słowa, więc nowe słowa w grach arcade zaczynają się od następnej grupy.",
+      level3:
+        "Dobrze znasz częste słowa, więc nowe słowa w grach arcade zaczynają się od rzadszych.",
     },
     passed: "{n} Z {of} · ZALICZONE",
     passedShort: "{n}/{of} ZALICZONE",

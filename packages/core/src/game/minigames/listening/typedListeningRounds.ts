@@ -5,6 +5,7 @@
  * loadable there. Both apps deal them (#1107).
  */
 import type { DanceFuse } from "../../../config/game.ts";
+import { drawWords } from "../../../features/arcade/arcadeWords.ts";
 import { isWrongScript } from "../../../lib/script.ts";
 import { askableWords, itemTier } from "../../../packs/index.ts";
 import type {
@@ -32,7 +33,6 @@ import {
   isBuildable,
 } from "../sentence-building/sentenceBuildingRounds.ts";
 import { sentencePool } from "../shared/grammarGaps.ts";
-import { drawWords } from "../shared/wordMix.ts";
 import { closeSentenceChoices } from "./closeSentences.ts";
 import {
   hasListeningSentences,
@@ -178,25 +178,28 @@ export const sampleTypedListeningRound = (pack: LanguagePack): Round =>
   buildTypedListeningRound(pack, sampleWord(pack));
 
 /**
- * What Dance-off deals for these settings (#839): with SENTENCES the
- * difficulty's gap sentences, only the topic's or grammar point's with one
- * (#1004, #1005), and only
- * those short enough to build with BUILD (all of them when none are); none
- * when the pack has too few; and the time
- * each answer plays at (#858). A sentence picked from four reads four
- * sentences, so it gets BUILD's time.
+ * What Dance-off deals for these settings (#839): with SENTENCES the gap
+ * sentences `sentencePool` gives (the difficulty's, a grammar point's, or
+ * an arcade run's from the Wordbook, #1247), and with BUILD only those
+ * short enough to build (all of them when none are); none when the pack
+ * has too few; and the time each answer plays at (#858). A sentence
+ * picked from four reads four sentences, so it gets BUILD's time.
  */
 function dealOf(
   pack: LanguagePack,
-  { text, answerBy, difficulty, topic, grammar }: MinigameOptions,
+  opts: MinigameOptions,
 ): { sentences: GapPrompt[]; fuse: DanceFuse } {
+  const { text, answerBy } = opts;
   const sentences =
     text === "sentences" && hasListeningSentences(pack)
-      ? sentencePool(pack, difficulty, topic, grammar)
+      ? sentencePool(pack, opts)
       : [];
-  const buildable = sentences.filter(isBuildable);
+  const buildable =
+    answerBy === "build" && sentences.length > 0
+      ? sentencePool(pack, opts, isBuildable)
+      : [];
 
-  if (answerBy === "build" && buildable.length > 0) {
+  if (buildable.length > 0) {
     return { sentences: buildable, fuse: "sentences-build" };
   }
 
@@ -211,8 +214,8 @@ function dealOf(
 }
 
 /**
- * The difficulty's tiers in a shuffled draw order: its words (or the word
- * mix, and only the topic's with one, #593), or with
+ * A shuffled draw order of the words `drawWords` gives (the difficulty's
+ * tiers, or an arcade run's, #1247), or with
  * SENTENCES its gap sentences (words when it has none, or the pack too few),
  * each asked as ANSWER BY and ANSWER IN say (#839) and played at its answer's
  * time (`dealOf`). Sentences are always answered in the target language;
@@ -243,20 +246,17 @@ export function startTypedListeningDraw(
 
   const meaning = opts.answerIn === "base";
 
-  return choiceDraw(
-    drawWords(pack, difficulty, opts.mix, opts.topic),
-    (word) => {
-      const round = meaning
-        ? buildListeningMeaningRound(pack, word)
-        : buildTypedListeningRound(pack, word);
+  return choiceDraw(drawWords(pack, opts), (word) => {
+    const round = meaning
+      ? buildListeningMeaningRound(pack, word)
+      : buildTypedListeningRound(pack, word);
 
-      return timed(
-        answerBy === "pick"
-          ? withWordChoices(pack, word, round, meaning ? "toBase" : "toTarget")
-          : round,
-      );
-    },
-  );
+    return timed(
+      answerBy === "pick"
+        ? withWordChoices(pack, word, round, meaning ? "toBase" : "toTarget")
+        : round,
+    );
+  });
 }
 
 /** Listening's rules, the same in both apps: its sample round and its draw. */

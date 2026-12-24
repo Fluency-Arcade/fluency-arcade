@@ -10,30 +10,28 @@ import {
   type WordbiesState,
 } from "@fluency-arcade/core/features/wordbies/wordbies";
 import {
+  startWordbiesDraw,
+  type WordbiesDraw,
+} from "@fluency-arcade/core/features/wordbies/wordbiesDraw";
+import {
   dealWordbie,
   wordbieHit,
 } from "@fluency-arcade/core/features/wordbies/wordbiesMatch";
 import { nextVisibleAt } from "@fluency-arcade/core/features/wordbies/wordbiesNext";
-import { wordStrikeRules } from "@fluency-arcade/core/game/minigames/word-strike/wordStrikeRounds";
-import type {
-  Difficulty,
-  Direction,
-  RoundDraw,
-} from "@fluency-arcade/core/game/types";
-import type { Topic } from "@fluency-arcade/core/packs/topics";
+import type { MinigameOptions } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 
 /**
- * A run's draw at GO: Word Strike's, with the account's missed items this
- * way worked in early (ADR 0010), as on the web. None (offline, or not read
- * yet) deals a plain shuffle.
+ * A run's draw at GO: Wordbies' own, from the arcade's words (#1247), with
+ * the account's missed items this way worked in early (ADR 0010), as on
+ * the web. None (offline, or not read yet) deals a plain shuffle.
  */
 export function wordbiesDraw(
   pack: LanguagePack,
-  opts: { direction: Direction; difficulty: Difficulty; topic?: Topic },
+  opts: MinigameOptions,
   missed: readonly string[] | undefined,
-): RoundDraw {
-  const draw = wordStrikeRules.startDraw(pack, opts);
+): WordbiesDraw {
+  const draw = startWordbiesDraw(pack, opts);
 
   if (missed?.length) {
     draw.workIn(missed);
@@ -47,13 +45,14 @@ export function wordbiesDraw(
  * due, dealt from `draw` so that no two on screen share an answer. Nothing
  * until something drawn changes (`nextVisibleAt`), so the duel frame
  * re-renders only then: a render every beat stalled Android for seconds
- * (#1116). No draw (before GO) sends no Wordbie.
+ * (#1116). The draw is told the wave first, so a new set of waves deals
+ * its own words (#1247). No draw (before GO) sends no Wordbie.
  */
 export function beatActions(
   state: WordbiesState,
   at: number,
   pack: LanguagePack,
-  draw: RoundDraw | null,
+  draw: WordbiesDraw | null,
 ): WordbiesAction[] {
   if (at < nextVisibleAt(state)) {
     return [];
@@ -61,6 +60,8 @@ export function beatActions(
 
   const clock = { type: "clock", at } as const;
   const clocked = wordbiesReducer(state, clock);
+
+  draw?.atWave(clocked.wave);
 
   if (!draw || !spawnDue(clocked, at)) {
     return [clock];

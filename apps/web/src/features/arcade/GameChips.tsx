@@ -16,42 +16,37 @@ import { GrammarChip } from "./GrammarChip";
 import { ReadyChips } from "./ReadyChips";
 import {
   type GameSetting,
-  greyed,
   textSetting,
   useAnswerBySetting,
   useAnswerInSetting,
   useDifficultyChip,
   useDirectionSetting,
-  useTopicSetting,
-  useWordsFromSetting,
 } from "./useChips";
 
-/** What every game's chips read: the pack with its words, and whether an account plays (WORDS FROM and FIND MY LEVEL are an account's). */
+/** What every game's chips read: the pack with its words, and whether an account plays (FIND MY LEVEL is an account's). */
 interface ChipsProps {
   pack: LanguagePack;
   signedIn: boolean;
 }
 
-/** The settings a game's pop-up shows: WORDS FROM is left out (null) for a guest, Dance-off's text for a pack without its sentences, and TOPIC for a pack with no topics. */
+/** The settings a game's pop-up shows: Dance-off's text is left out (null) for a pack without its sentences. */
 const shown = (settings: readonly (GameSetting | null)[]): GameSetting[] =>
   settings.filter((setting) => setting != null);
 
 /**
- * Avalanche run's row: difficulty, then SETTINGS with TOPIC; it plays
- * sentences only (#1218). With a Learn page's grammar point (#1031) its
- * chip ends the row, and TOPIC is greyed at ALL, its stored choice kept.
+ * Avalanche run's row: difficulty and no SETTINGS; it plays sentences only
+ * (#1218), from the arcade's words (#1247). With a Learn page's grammar
+ * point (#1031) its chip ends the row.
  */
 export function RaceChips({ pack, signedIn }: ChipsProps) {
   const difficulty = useDifficultyChip("typing-race");
   const grammar = useChosenGrammar(pack);
-  const topic = useTopicSetting("typing-race", pack, "sentences");
-  const settings = [grammar.point && topic ? greyed(topic, "all") : topic];
 
   return (
     <ReadyChips
       game="typing-race"
       difficulty={difficulty.chip}
-      settings={shown(settings)}
+      settings={[]}
       howTo={
         <MinigameHowTo
           minigame={getMinigame("typing-race")}
@@ -75,8 +70,7 @@ export function RaceChips({ pack, signedIn }: ChipsProps) {
 
 /**
  * Dance-off's row (`Rd65AUDesk`): difficulty, then SETTINGS with WORDS or
- * SENTENCES where the pack has its sentences, ANSWER BY, ANSWER IN (#839),
- * WORDS FROM and TOPIC.
+ * SENTENCES where the pack has its sentences, ANSWER BY and ANSWER IN (#839).
  */
 export function DanceChips({ pack, signedIn }: ChipsProps) {
   const t = useTranslations();
@@ -90,8 +84,6 @@ export function DanceChips({ pack, signedIn }: ChipsProps) {
   );
   const answerBy = useAnswerBySetting("listening", played);
   const answerIn = useAnswerInSetting(pack, played);
-  const wordsFrom = useWordsFromSetting("listening", pack, signedIn);
-  const topic = useTopicSetting("listening", pack, played);
 
   return (
     <ReadyChips
@@ -101,8 +93,6 @@ export function DanceChips({ pack, signedIn }: ChipsProps) {
         hasListeningSentences(pack) ? text : null,
         answerBy,
         answerIn,
-        wordsFrom,
-        topic,
       ])}
       howTo={
         <MinigameHowTo
@@ -137,19 +127,17 @@ export function TicketChips({ pack, signedIn }: ChipsProps) {
   );
 }
 
-/** Wordbies' row: difficulty, then SETTINGS with direction, ANSWER BY (#839), WORDS FROM, which it draws a word mix by too, and TOPIC. */
+/** Wordbies' row: difficulty, then SETTINGS with direction and ANSWER BY (#839). */
 export function WordbiesChips({ pack, signedIn }: ChipsProps) {
   const difficulty = useDifficultyChip("wordbies");
   const direction = useDirectionSetting(pack);
   const answerBy = useAnswerBySetting("wordbies", "words");
-  const wordsFrom = useWordsFromSetting("wordbies", pack, signedIn);
-  const topic = useTopicSetting("wordbies", pack, "words");
 
   return (
     <ReadyChips
       game="wordbies"
       difficulty={difficulty.chip}
-      settings={shown([direction, answerBy, wordsFrom, topic])}
+      settings={[direction, answerBy]}
       howTo={<WordbiesHowTo pack={pack} signedIn={signedIn} />}
     />
   );

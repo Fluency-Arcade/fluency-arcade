@@ -14,7 +14,7 @@ import styles from "./game.module.css";
 
 /**
  * True while START must wait: an account's game whose word mix draws on
- * the Wordbook, before the Wordbook is read (WORDS FROM, #771). START shows
+ * the Wordbook, before the Wordbook is read (#1247). START shows
  * but can't be pressed, by click or by Enter.
  */
 export const StartHeld = createContext(false);

@@ -6,6 +6,7 @@ import {
   LEVEL_CHECK,
   RACE_TEXTS,
   STORY_DIFFICULTIES,
+  WORD_LEVELS,
 } from "@fluency-arcade/core/config/game";
 import type { StoryDifficulty } from "@fluency-arcade/core/features/story/storyRounds";
 import {
@@ -13,16 +14,17 @@ import {
   type StudyExercise,
 } from "@fluency-arcade/core/features/study/studyExercises";
 import type { RaceText } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
-import type { Difficulty, Direction } from "@fluency-arcade/core/game/types";
+import type {
+  Difficulty,
+  Direction,
+  WordLevel,
+} from "@fluency-arcade/core/game/types";
 import { isPackId } from "@fluency-arcade/core/packs/index";
 import { type Topic, TOPICS } from "@fluency-arcade/core/packs/topics";
 
 import {
   APP_ARCADE_GAMES,
   type AppArcadeGame,
-  type AppSentenceGame,
-  type AppWordGame,
-  type AppWordsGame,
 } from "../../game/minigames/mobileMinigames.ts";
 
 /** What the device remembers: the language, the game settings, sound and the level check's, nothing else. */
@@ -46,10 +48,8 @@ export interface StoredSettings {
   levelNudges: number;
   /** Each arcade game's own difficulty, once the player has changed it on its ready screen; until then it plays `difficulty`. */
   ownDifficulty: Partial<Record<AppArcadeGame, Difficulty>>;
-  /** Wordbies' and Listening's TOPIC under WORDS (#1006), ALL until changed; played only where the pack offers it (`playedTopic`). */
-  topic: Record<AppWordsGame, Topic | "all">;
-  /** Typing race's TOPIC, as it plays sentences only (#1218), and Listening's under SENTENCES, kept apart from its WORDS one as on the web (#1005); a theme only, never a grammar point. */
-  sentenceTopic: Record<AppSentenceGame, Topic | "all">;
+  /** The word level, where an account's new words in the arcade start (#1247): 1 until the level check sets it. */
+  wordLevel: WordLevel;
   /** The study screen's TOPIC in each pack (#1245), by pack id; a pack left out studies ALL. */
   studyTopic: Partial<Record<string, Topic>>;
   /** The study screen's TYPE (#1094), one for every deck, Flashcards until picked. */
@@ -61,8 +61,7 @@ export interface StoredSettings {
 }
 
 /** The settings kept for each game apart, under their own keys. */
-export type GameSettings =
-  "ownDifficulty" | "topic" | "sentenceTopic" | "studyTopic";
+export type GameSettings = "ownDifficulty" | "studyTopic";
 
 /** The settings as the device keeps them: strings, or null for one never stored. */
 export type StoredStrings = Record<
@@ -70,8 +69,6 @@ export type StoredStrings = Record<
   string | null
 > & {
   ownDifficulty: Record<AppArcadeGame, string | null>;
-  topic: Record<AppWordsGame, string | null>;
-  sentenceTopic: Record<AppSentenceGame, string | null>;
   studyTopic: Partial<Record<string, string | null>>;
 };
 
@@ -92,8 +89,8 @@ const NUDGE_COUNTS = Array.from(
  * for the language again, and any other unknown
  * value is a first launch's (Normal, base → target, study mode's target →
  * base, WORDS, sound on, Easy,
- * no level check had and no nudges left, ALL, Flashcards on one
- * direction, no daily reminder).
+ * no level check had and no nudges left, word level 1, ALL, Flashcards on
+ * one direction, no daily reminder).
  * `null` is a value never stored.
  */
 export function parseSettings(stored: StoredStrings): StoredSettings {
@@ -135,14 +132,7 @@ export function parseSettings(stored: StoredStrings): StoredSettings {
     levelNudges:
       NUDGE_COUNTS.find((n) => String(n) === stored.levelNudges) ?? 0,
     ownDifficulty,
-    topic: {
-      wordbies: topicOf(stored.topic.wordbies),
-      listening: topicOf(stored.topic.listening),
-    },
-    sentenceTopic: {
-      "typing-race": topicOf(stored.sentenceTopic["typing-race"]),
-      listening: topicOf(stored.sentenceTopic.listening),
-    },
+    wordLevel: WORD_LEVELS.find((l) => String(l) === stored.wordLevel) ?? 1,
     studyTopic,
     studyType:
       STUDY_EXERCISES.find((e) => e === stored.studyType) ?? "flashcards",
@@ -150,40 +140,3 @@ export function parseSettings(stored: StoredStrings): StoredSettings {
     reminder: stored.reminder === "on" ? "on" : "off",
   };
 }
-
-/** A game's stored TOPIC, or ALL for one that isn't a topic. */
-const topicOf = (stored: string | null): Topic | "all" =>
-  TOPICS.find((topic) => topic === stored) ?? "all";
-
-/**
- * The TOPIC a word game has stored for this text: under SENTENCES its own
- * SENTENCES one (#1005), else its WORDS one. Wordbies plays only words,
- * Avalanche run only sentences (#1218).
- */
-export const storedTopic = (
-  settings: Pick<StoredSettings, "topic" | "sentenceTopic">,
-  game: AppWordGame,
-  text: RaceText,
-): Topic | "all" => {
-  const kept = topicGameOf(game, text);
-
-  return kept.text === "words"
-    ? settings.topic[kept.game]
-    : settings.sentenceTopic[kept.game];
-};
-
-/** Which game's TOPIC for which text a word game reads and sets with this text. */
-export const topicGameOf = (
-  game: AppWordGame,
-  text: RaceText,
-):
-  | { text: "words"; game: AppWordsGame }
-  | { text: "sentences"; game: AppSentenceGame } => {
-  if (game === "wordbies") {
-    return { text: "words", game };
-  }
-
-  return game === "typing-race" || text === "sentences"
-    ? { text: "sentences", game }
-    : { text: "words", game };
-};

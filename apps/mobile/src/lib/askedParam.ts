@@ -1,7 +1,7 @@
 /**
  * The value a route param asks for, where it is one of `values`, the first
  * of a repeated param; undefined for any other, which is ignored unsaved
- * (TRIPS YOU UP's PLAY, #1211, as WEAKEST TOPIC's `topic`, #1056).
+ * (TRIPS YOU UP's PLAY, #1211).
  */
 export function askedParam<T extends string>(
   values: readonly T[],

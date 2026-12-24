@@ -1,11 +1,10 @@
 import { avalancheView } from "@fluency-arcade/core/game/minigames/typing-race/avalancheView";
-import type { Difficulty } from "@fluency-arcade/core/game/types";
+import type { ArcadeBook, Difficulty } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 
 import { Screen } from "@/components/Screen";
 import { RaceChips } from "@/features/arcade/GameChips";
 import { ReadyLayer } from "@/features/arcade/ReadyLayer";
-import { usePlayedTopic } from "@/features/arcade/useChips";
 import { DuelFrame } from "@/features/duel/DuelFrame";
 import { useGameBack } from "@/features/duel/useGameBack";
 
@@ -28,16 +27,19 @@ import { useRaceSounds } from "./useRaceSounds";
 export function RaceScreen({
   pack,
   difficulty,
+  book,
   onBack,
 }: {
   pack: LanguagePack;
   difficulty: Difficulty;
+  /** What the run deals from (#1247). */
+  book: ArcadeBook;
   onBack: () => void;
 }) {
   const { state, now, secondsSurvived, start, toReady, type, enter } = useRace(
     pack,
     difficulty,
-    usePlayedTopic("typing-race", pack, "sentences"),
+    book,
   );
   const { phase } = state;
   const view = avalancheView(state, difficulty, now);
@@ -66,7 +68,7 @@ export function RaceScreen({
         {phase === "idle" ? (
           <>
             <RaceGhost />
-            <ReadyLayer onStart={start} settings={<RaceChips pack={pack} />} />
+            <ReadyLayer onStart={start} settings={<RaceChips />} />
           </>
         ) : (
           phase !== "gameOver" && (

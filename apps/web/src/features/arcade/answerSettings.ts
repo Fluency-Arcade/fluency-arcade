@@ -23,8 +23,6 @@ import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useListeningText } from "@/game/minigames/listening/useListeningText";
 import { storedSetting } from "@/lib/storedSetting";
 
-import { useTopic } from "./topicSetting";
-
 /** The arcade games with an ANSWER BY chip (#839); Avalanche run is typed only, and Ticket office is answered by its difficulty (#1248). */
 export type AnswerGame = Exclude<ArcadeGame, "typing-race" | "numbers">;
 
@@ -75,20 +73,19 @@ export function useAnswerIn(text: RaceText) {
 
 /**
  * What a duel deals by besides its difficulty and direction: Dance-off's
- * WORDS or SENTENCES and TOPIC (#593), and its ANSWER BY and ANSWER IN
+ * WORDS or SENTENCES, and its ANSWER BY and ANSWER IN
  * (#839); none for any other minigame, which deals words and is typed or
  * answered its own way (Ticket office by its difficulty, #1248).
  */
 export function useArcadeOptions(
   minigame: MinigameId,
   pack: LanguagePack,
-): Pick<MinigameOptions, "text" | "answerBy" | "answerIn" | "topic"> {
+): Pick<MinigameOptions, "text" | "answerBy" | "answerIn"> {
   const text = useListeningText(minigame, pack);
   const dance = useAnswerBy("listening", text).value;
   const answerIn = useAnswerIn(text).value;
-  const { topic } = useTopic("listening", pack, text);
 
   return minigame === "listening"
-    ? { text, answerBy: dance, answerIn, topic }
+    ? { text, answerBy: dance, answerIn }
     : { text };
 }

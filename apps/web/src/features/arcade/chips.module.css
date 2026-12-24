@@ -55,10 +55,6 @@
   background-position: calc(-12 * var(--ip)) 0;
 }
 
-.iconBook {
-  background-position: calc(-24 * var(--ip)) 0;
-}
-
 .iconSwap {
   background-position: calc(-36 * var(--ip)) 0;
 }
@@ -69,10 +65,6 @@
 
 .iconSay {
   background-position: calc(-108 * var(--ip)) 0;
-}
-
-.iconTag {
-  background-position: calc(-132 * var(--ip)) 0;
 }
 
 .iconSettings {

@@ -3,11 +3,10 @@
 import {
   type AnswerBy,
   answerLang,
+  type ArcadeBook,
   type Difficulty,
   type Direction,
-  type WordMixChoice,
 } from "@fluency-arcade/core/game/types";
-import type { Topic } from "@fluency-arcade/core/packs/topics";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
@@ -47,24 +46,21 @@ export function Wordbies({
   pack,
   difficulty,
   direction,
-  mix,
+  arcade,
   best,
   answerBy,
-  topic,
   onMenu,
   settings,
 }: {
   pack: LanguagePack;
   difficulty: Difficulty;
   direction: Direction;
-  /** An account's WORDS FROM and Wordbook; undefined: the tier list. */
-  mix: WordMixChoice | undefined;
+  /** What the run deals from (#1247). */
+  arcade: ArcadeBook;
   /** The account's best in this pack; null for a guest. */
   best: number | null;
   /** TYPE, or PICK from four (#839). */
   answerBy: AnswerBy;
-  /** TOPIC (#593); undefined: ALL. */
-  topic: Topic | undefined;
   onMenu: () => void;
   /** Its settings under START on the ready screen (`WordbiesChips`). */
   settings: ReactNode;
@@ -75,10 +71,9 @@ export function Wordbies({
     pack,
     difficulty,
     direction,
-    mix,
+    arcade,
     best,
     answerBy,
-    topic,
   );
   const lang = answerLang(
     direction === "toTarget" ? pack.meta.target : pack.meta.base,

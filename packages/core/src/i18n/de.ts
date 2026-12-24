@@ -31,16 +31,6 @@ export const de = {
     label: "Schwierigkeit",
     names: { easy: "LEICHT", normal: "NORMAL", hard: "SCHWER" },
   },
-  wordsFrom: {
-    label: "Wörter aus",
-    steps: {
-      allNew: "NUR NEUE",
-      quarter: "25%",
-      half: "HÄLFTE",
-      threeQuarters: "75%",
-      allWordbook: "GANZES HEFT",
-    },
-  },
   topics: {
     label: "Thema",
     all: "ALLE",
@@ -127,10 +117,11 @@ export const de = {
     resultHeading: "DEIN NIVEAU",
     resultSet: "Schwierigkeit auf {difficulty} gestellt",
     resultLine: {
-      easy: "LEICHT bleibt bei den häufigsten Wörtern, während du sie lernst.",
-      normal:
-        "Du kennst die häufigsten Wörter. NORMAL mischt sie mit dem nächsten Bereich, so kommen neue Wörter auf deinem Niveau dazu.",
-      hard: "Du kennst die häufigen Wörter gut. SCHWER fügt auch die selteneren hinzu.",
+      level1: "Neue Wörter in den Arcade-Spielen beginnen bei den häufigsten.",
+      level2:
+        "Du kennst die häufigsten Wörter, also beginnen neue Wörter in den Arcade-Spielen beim nächsten Bereich.",
+      level3:
+        "Du kennst die häufigen Wörter gut, also beginnen neue Wörter in den Arcade-Spielen bei den selteneren.",
     },
     passed: "{n} VON {of} · BESTANDEN",
     passedShort: "{n}/{of} BESTANDEN",

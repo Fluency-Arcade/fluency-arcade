@@ -2,8 +2,8 @@ import { DIFFICULTIES } from "@fluency-arcade/core/config/game";
 import {
   difficultyForLevel,
   type LevelCheckState,
+  wordLevelFor,
 } from "@fluency-arcade/core/features/level-check/levelCheck";
-import type { Difficulty } from "@fluency-arcade/core/game/types";
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
@@ -15,7 +15,7 @@ import { levelStyles } from "./levelStyles";
 
 /**
  * The result (board Lv59BPhone, fourth screen): YOUR LEVEL, the difficulty
- * it sets on the EASY / NORMAL / HARD row, what it means, each band and the
+ * it sets on the EASY / NORMAL / HARD row, where new words start (#1247), each band and the
  * quick check's score, then START PLAYING, which sets it.
  */
 export function ResultStep({
@@ -23,7 +23,8 @@ export function ResultStep({
   onStart,
 }: {
   state: Extract<LevelCheckState, { step: "result" }>;
-  onStart: (difficulty: Difficulty) => void;
+  /** START PLAYING, with the level found. */
+  onStart: (level: number) => void;
 }) {
   const t = useTranslations();
   const difficulty = difficultyForLevel(state.level);
@@ -57,7 +58,7 @@ export function ResultStep({
         </View>
       </View>
       <Text style={levelStyles.line}>
-        {t(`levelCheck.resultLine.${difficulty}`)}
+        {t(`levelCheck.resultLine.level${wordLevelFor(state.level)}`)}
       </Text>
       <BandRows
         checked={state.checked}
@@ -67,7 +68,7 @@ export function ResultStep({
       <Text style={styles.keep}>{t("levelCheck.keepChecking")}</Text>
       <PixelButton
         label={t("levelCheck.start")}
-        onPress={() => onStart(difficulty)}
+        onPress={() => onStart(state.level)}
         style={levelStyles.go}
         labelStyle={levelStyles.goLabel}
       />

@@ -30,7 +30,7 @@ export type LevelPlace = "first" | "retake";
 /**
  * The level check (#769, boards Lv59BDesk and Lv59BPhone): CAN YOU READ …?
  * on a pack not written in latin letters (#790), WHERE ARE YOU?, the word
- * bands, the quick check and the result, which sets this browser's difficulty and starts the game over nudges, then TOPICS YOU KNOW? on a pack that offers topics (#996). SKIP or the end
+ * bands, the quick check and the result, which sets this browser's shared difficulty and word level (#1247) and starts the game over nudges, then TOPICS YOU KNOW? on a pack that offers topics (#996). SKIP or the end
  * set its cookie and open the hub, or the ARCADE page after a retake.
  * Suspends until the pack's words have loaded; `madeUp` is the pack's
  * made-up words, read on the server.

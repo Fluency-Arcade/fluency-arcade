@@ -27,16 +27,6 @@ export const es = {
     label: "Dificultad",
     names: { easy: "FÁCIL", normal: "NORMAL", hard: "DIFÍCIL" },
   },
-  wordsFrom: {
-    label: "Palabras de",
-    steps: {
-      allNew: "TODAS NUEVAS",
-      quarter: "25%",
-      half: "LA MITAD",
-      threeQuarters: "75%",
-      allWordbook: "TODO EL CUADERNO",
-    },
-  },
   topics: {
     label: "Tema",
     all: "TODOS",
@@ -122,10 +112,11 @@ export const es = {
     resultHeading: "TU NIVEL",
     resultSet: "Dificultad fijada en {difficulty}",
     resultLine: {
-      easy: "FÁCIL se queda con las palabras más comunes mientras las aprendes.",
-      normal:
-        "Conoces las palabras más comunes. NORMAL las mezcla con el siguiente nivel, así las palabras nuevas llegan a tu ritmo.",
-      hard: "Conoces bien las palabras comunes. DIFÍCIL añade también las menos comunes.",
+      level1: "Las palabras nuevas del arcade empiezan por las más comunes.",
+      level2:
+        "Conoces las palabras más comunes, así que las palabras nuevas del arcade empiezan por el siguiente nivel.",
+      level3:
+        "Conoces bien las palabras comunes, así que las palabras nuevas del arcade empiezan por las menos comunes.",
     },
     passed: "{n} DE {of} · SUPERADO",
     passedShort: "{n}/{of} SUPERADO",

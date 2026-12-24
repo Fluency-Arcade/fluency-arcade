@@ -24,7 +24,7 @@ export interface SettingRow {
   step: () => void;
 }
 
-/** A row from every value of a setting (WORDS FROM's are numbers, named by id as strings), the ones that apply now (`open`), the chosen one and its setter. */
+/** A row from every value of a setting (a number is named by id as a string), the ones that apply now (`open`), the chosen one and its setter. */
 export function settingRow<T extends string | number>({
   values,
   open,

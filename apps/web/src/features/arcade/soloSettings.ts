@@ -79,11 +79,19 @@ export function useGameDifficulty(game: ArcadeGame | null) {
   };
 }
 
-/** The level check's result: the shared difficulty and every game's own. */
-export function setEveryDifficulty(d: Difficulty) {
-  difficultySetting.set(d);
+/**
+ * The level check's result (#1247): the shared difficulty, which study and
+ * practice use. An arcade game still on the shared one keeps the one it
+ * plays now, so the check changes no arcade game's difficulty.
+ */
+export function setLevelDifficulty(d: Difficulty) {
+  const played = difficultySetting.read();
 
   for (const own of Object.values(OWN_DIFFICULTY)) {
-    own.set(d);
+    if (own.read() === "unset") {
+      own.set(played);
+    }
   }
+
+  difficultySetting.set(d);
 }

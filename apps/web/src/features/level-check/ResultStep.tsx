@@ -4,8 +4,8 @@ import { DIFFICULTIES } from "@fluency-arcade/core/config/game";
 import {
   difficultyForLevel,
   type LevelCheckState,
+  wordLevelFor,
 } from "@fluency-arcade/core/features/level-check/levelCheck";
-import type { Difficulty } from "@fluency-arcade/core/game/types";
 import { useTranslations } from "next-intl";
 import { useId } from "react";
 
@@ -16,7 +16,7 @@ import l from "./level.module.css";
 
 /**
  * The result (board Lv59BDesk, fourth screen): YOUR LEVEL, the difficulty it
- * sets on the EASY / NORMAL / HARD row, what it means, each band and the
+ * sets on the EASY / NORMAL / HARD row, where new words start (#1247), each band and the
  * quick check's score, then START PLAYING, which sets it and, on a pack
  * that offers topics, opens TOPICS YOU KNOW? in this one's place (#996).
  */
@@ -27,7 +27,8 @@ export function ResultStep({
 }: {
   state: Extract<LevelCheckState, { step: "result" }>;
   busy: boolean;
-  onStart: (difficulty: Difficulty) => void;
+  /** START PLAYING, with the level found. */
+  onStart: (level: number) => void;
 }) {
   const t = useTranslations();
 
@@ -57,7 +58,9 @@ export function ResultStep({
           ))}
         </span>
       </span>
-      <p className={l.resultLine}>{t(`levelCheck.resultLine.${difficulty}`)}</p>
+      <p className={l.resultLine}>
+        {t(`levelCheck.resultLine.level${wordLevelFor(state.level)}`)}
+      </p>
       <BandRows
         checked={state.checked}
         level={state.level}
@@ -76,7 +79,7 @@ export function ResultStep({
             return;
           }
 
-          onStart(difficulty);
+          onStart(state.level);
         }}
       >
         {t("levelCheck.start")}

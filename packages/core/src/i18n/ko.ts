@@ -31,16 +31,6 @@ export const ko = {
       hard: "어려움",
     },
   },
-  wordsFrom: {
-    label: "단어 출처",
-    steps: {
-      allNew: "모두 새 단어",
-      quarter: "25%",
-      half: "절반",
-      threeQuarters: "75%",
-      allWordbook: "모두 단어장",
-    },
-  },
   topics: {
     label: "주제",
     all: "전체",
@@ -136,10 +126,11 @@ export const ko = {
     resultHeading: "내 레벨",
     resultSet: "난이도를 {difficulty}(으)로 정했어요",
     resultLine: {
-      easy: "쉬움은 배우는 동안 가장 흔한 단어만 써요.",
-      normal:
-        "가장 흔한 단어를 알고 있어요. 보통은 다음 단계 단어를 섞어서, 새 단어가 내 레벨에 맞게 나와요.",
-      hard: "흔한 단어를 잘 알고 있어요. 어려움은 덜 흔한 단어도 더해요.",
+      level1: "아케이드의 새 단어는 가장 흔한 단어부터 시작해요.",
+      level2:
+        "가장 흔한 단어를 알고 있어요. 아케이드의 새 단어는 다음 단계부터 시작해요.",
+      level3:
+        "흔한 단어를 잘 알고 있어요. 아케이드의 새 단어는 덜 흔한 단어부터 시작해요.",
     },
     passed: "{of}개 중 {n}개 · 통과",
     passedShort: "{n}/{of} 통과",
