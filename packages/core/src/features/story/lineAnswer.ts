@@ -13,6 +13,6 @@ const UNHEARD = /[?¿!¡,;:…«»"“”„？！，、；：]/gu;
 export const withoutSpacing = (text: string): string =>
   text.replace(SPACING, "");
 
-/** A typed Listening answer without its spaces, full stops and the punctuation you can't hear. */
+/** A sentence built in Dance-off without its spaces, full stops and the punctuation you can't hear. */
 export const withoutUnheard = (text: string): string =>
   withoutSpacing(text).replace(UNHEARD, "");

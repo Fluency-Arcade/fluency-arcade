@@ -1,5 +1,5 @@
 /**
- * What Listening's rounds share (`typedListeningRounds.ts` deals them):
+ * What Dance-off's rounds are made from (`danceOffRounds.ts` deals them):
  * plain functions with no React, so they can be tested with `node --test`.
  * Relative imports keep it loadable there.
  */
@@ -14,7 +14,7 @@ import type { Difficulty, Round } from "../../types.ts";
  * read はな, so the ear can't tell them apart. A clarifier, "bat (animal)", is
  * not read out.
  */
-export const saidForms = (word: WordItem) =>
+const saidForms = (word: WordItem) =>
   [
     word.target,
     ...(word.targetAlt ?? []),
@@ -35,13 +35,20 @@ export function heardBases(pack: LanguagePack, word: WordItem): string[] {
   return [...new Set(bases)];
 }
 
-/** The longest sample word the card's preview and the how-to show, so it fits their sample box. */
-export const PREVIEW_MAX_CHARS = 7;
+/** The longest sample word the how-to shows, so it fits its sample box. */
+const PREVIEW_MAX_CHARS = 7;
 
-/** Whether the pack has sentences enough for SENTENCES: at least four that mean different things. */
+/** Whether the pack has sentences enough for Dance-off: at least four that mean different things. */
 export const hasListeningSentences = (pack: LanguagePack): boolean =>
   new Set(askableGaps(pack).map((g) => g.translation)).size >=
   RULES.choiceOptions;
+
+/** The how-to's and the ready screen's sample word: the pack's first short enough to fit the sample box, or its first. */
+export function sampleWord(pack: LanguagePack): WordItem {
+  const words = askableWords(pack);
+
+  return words.find((w) => w.target.length <= PREVIEW_MAX_CHARS) ?? words[0];
+}
 
 /** A round played at one of Dance-off's answer times, at this difficulty's (#858). */
 export const withFuse = (

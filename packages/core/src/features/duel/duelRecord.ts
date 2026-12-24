@@ -6,8 +6,8 @@ import type { StoryGameId } from "../story/storyRecord.ts";
 
 /**
  * How a game's answers were given, kept with its duel for stats (#1210):
- * Wordbies (kept as Word Strike) and Dance-off by the ANSWER BY the run was
- * played with, typed when it has none; Multiple choice picked, Sentence
+ * Wordbies (kept as Word Strike) by the ANSWER BY the run was played with and
+ * Dance-off by its difficulty's, typed when it has none; Multiple choice picked, Sentence
  * building built; null for a game where it doesn't apply.
  */
 function answerByOf(
@@ -40,7 +40,7 @@ export function duelRecordOf(
     minigameId: MinigameId | StoryGameId;
     direction: Direction | null;
     daily?: { day: string };
-    /** The run's ANSWER BY, for a game that has one (Wordbies, Dance-off). */
+    /** How the run was answered, for a game with more than one way (Wordbies, Dance-off). */
     answerBy?: AnswerBy;
   },
   state: Pick<DuelState, "score" | "stage" | "startedAt" | "rounds">,

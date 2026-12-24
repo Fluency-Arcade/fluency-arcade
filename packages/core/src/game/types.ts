@@ -6,7 +6,6 @@ import type {
   TextDirection,
 } from "../packs/types.ts";
 import type { RoundMinigameId } from "./minigames/shared/ids.ts";
-import type { RaceText } from "./minigames/typing-race/raceText.ts";
 
 /** A piece of text plus the language attributes it must be rendered with. */
 export interface LangText {
@@ -112,7 +111,7 @@ export interface Round {
   /**
    * What a typed answer leaves out before it is matched: `spacing`, spaces
    * and full stops (story mode's Hard); `unheard`, those and the punctuation
-   * you can't hear too (Listening).
+   * you can't hear too (Dance-off's built sentences).
    */
   ignores?: "spacing" | "unheard";
 }
@@ -171,13 +170,11 @@ interface RoundFuse {
 export interface MinigameOptions {
   direction: Direction;
   difficulty: Difficulty;
-  /** The phone app's Listening WORDS or SENTENCES switch; WORDS when left out. */
-  text?: RaceText;
   /** ANSWER BY: typed (when left out), picked from four or built from tiles (#839). */
   answerBy?: AnswerBy;
   /** An arcade run's Wordbook and word level (#1247): Wordbies, Dance-off and Avalanche run deal from it at every difficulty; left out, the difficulty's tiers. */
   arcade?: ArcadeBook;
-  /** Avalanche run's and Dance-off's grammar point under SENTENCES (#1005), a grammar item's id: only the gap sentences testing it are dealt, at any difficulty, over `arcade`; left out, ALL. */
+  /** Avalanche run's and Dance-off's grammar point (#1005), a grammar item's id: only the gap sentences testing it are dealt, at any difficulty, over `arcade`; left out, ALL. */
   grammar?: string;
 }
 

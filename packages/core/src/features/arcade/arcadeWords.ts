@@ -108,7 +108,7 @@ export const drawWords = (
 
 /**
  * The gap sentences an arcade run deals from `gaps` (Avalanche run's and
- * Dance-off's SENTENCES): `arcadeDeal` by the item each one tests, at
+ * Dance-off's sentences): `arcadeDeal` by the item each one tests, at
  * that item's tier.
  */
 export const arcadeGaps = (

@@ -3,7 +3,6 @@
  * filled in, or word items where it has none) and their shuffled draw order. Plain functions
  * with no React; relative imports keep it loadable by `node --test`.
  */
-import type { RACE_TEXTS } from "../../../config/game.ts";
 import { withoutClarifier } from "../../../lib/matching.ts";
 import { drawOrder } from "../../../lib/random.ts";
 import { askableWords } from "../../../packs/index.ts";
@@ -15,9 +14,6 @@ import type {
 import type { MinigameOptions } from "../../types.ts";
 import { fullSentence } from "../sentence-building/sentenceBuildingRounds.ts";
 import { sentencePool } from "../shared/grammarGaps.ts";
-
-/** Dance-off's WORDS or SENTENCES, picked before START; Typing race plays sentences only (#1218). */
-export type RaceText = (typeof RACE_TEXTS)[number];
 
 /** One dealt piece of text: a word item's target form (without its context), or a gap sentence filled in. */
 export interface RacePiece {

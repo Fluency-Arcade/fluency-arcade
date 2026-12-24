@@ -15,6 +15,7 @@ import {
   buildableGaps,
   buildSentenceRound,
   builtSentence,
+  builtSoFar,
   fullSentence,
   isBuildable,
   sampleSentenceRound,
@@ -149,6 +150,30 @@ describe("the board's sentence", () => {
     assert.equal(
       board(gap("Ana come ___.", "pan", undefined, true), [2, 1, 0]),
       "Pan come Ana.",
+    );
+  });
+});
+
+describe("the sentence built so far", () => {
+  const round = {
+    options: ["está", "dónde", "Ana"],
+    edges: { start: "¿", end: "?" },
+  };
+
+  it("opens with its punctuation and a capital, and ends with it only once every tile is placed", () => {
+    assert.equal(builtSoFar(round, [1]), "¿Dónde");
+    assert.equal(builtSoFar(round, [1, 0]), "¿Dónde está");
+    assert.equal(builtSoFar(round, [1, 0, 2]), "¿Dónde está Ana?");
+  });
+
+  it("is empty with nothing placed", () => {
+    assert.equal(builtSoFar(round, []), "");
+  });
+
+  it("joins without spaces in a language written without them", () => {
+    assert.equal(
+      builtSoFar({ options: ["私", "は", "学生"], joined: true }, [0, 1]),
+      "私は",
     );
   });
 });

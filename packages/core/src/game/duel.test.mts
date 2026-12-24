@@ -11,6 +11,7 @@ import {
   type DuelState,
   initialDuel,
   padScore,
+  reviewAsked,
   scoredPoints,
 } from "./duel.ts";
 import type { Round } from "./types.ts";
@@ -218,11 +219,11 @@ describe("padScore", () => {
   });
 });
 
-describe("a round with its own fuse (Dance-off's typed sentences on EASY)", () => {
+describe("a round with its own fuse (a built sentence on EASY)", () => {
   const sentence: Round = {
     ...decided,
     spoken: true,
-    fuse: { of: "sentences-type", difficulty: "easy" },
+    fuse: { of: "sentences-build", difficulty: "easy" },
   };
   const started = () =>
     duelReducer(
@@ -235,12 +236,12 @@ describe("a round with its own fuse (Dance-off's typed sentences on EASY)", () =
   it("shows the sample's own fuse on the ready screen", () => {
     assert.equal(
       initialDuel(sentence, { minigame: "listening" }).fuseMs,
-      29_700,
+      21_600,
     );
   });
 
   it("starts at its answer's fuse at its difficulty, not the duel's", () => {
-    assert.equal(started().fuseMs, 29_700);
+    assert.equal(started().fuseMs, 21_600);
   });
 
   it("shortens it a step on the next stage", () => {
@@ -258,7 +259,7 @@ describe("a round with its own fuse (Dance-off's typed sentences on EASY)", () =
     };
     const next = duelReducer(cleared, { type: "next", round: sentence, at: 1 });
 
-    assert.equal(next.fuseMs, 28_350);
+    assert.equal(next.fuseMs, 20_250);
   });
 });
 
@@ -341,5 +342,47 @@ describe("ready, BACK from a duel to its ready screen (#1175)", () => {
     const idle = initialDuel(dealt, { minigame: "numbers" });
 
     assert.equal(duelReducer(idle, { type: "ready" }), idle);
+  });
+});
+
+describe("reviewAsked", () => {
+  const lang = (text: string, code: string) => ({
+    text,
+    lang: code,
+    dir: "ltr" as const,
+  });
+
+  it("is the word heard when its meaning was picked, so the row isn't the meaning twice (#1251)", () => {
+    const round = {
+      spoken: true,
+      prompt: lang("perro", "es"),
+      translation: lang("dog", "en"),
+      reveal: lang("dog", "en"),
+    };
+
+    assert.equal(reviewAsked(round)?.text, "perro");
+  });
+
+  it("is the meaning of a sentence heard and built, whose answer is the sentence", () => {
+    const round = {
+      spoken: true,
+      prompt: lang("El perro come.", "es"),
+      translation: lang("The dog eats.", "en"),
+      reveal: lang("El perro come.", "es"),
+    };
+
+    assert.equal(reviewAsked(round)?.text, "The dog eats.");
+  });
+
+  it("is a gap sentence's translation, and any other round's prompt", () => {
+    const shown = { prompt: lang("dog", "en"), reveal: lang("perro", "es") };
+    const gap = {
+      ...shown,
+      gap: { before: "El ", after: " come." },
+      translation: lang("The dog eats.", "en"),
+    };
+
+    assert.equal(reviewAsked(gap)?.text, "The dog eats.");
+    assert.equal(reviewAsked(shown)?.text, "dog");
   });
 });

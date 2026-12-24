@@ -27,13 +27,11 @@ describe("promptKindsOf", () => {
     assert.deepEqual(promptKindsOf("listening", "toTarget"), ["toTarget"]);
   });
 
-  it("asks Listening's text's kind: words base to target, as they are typed, sentences gaps", () => {
-    assert.deepEqual(promptKindsOf("listening", "toTarget", "words"), [
+  it("asks Dance-off's kind by how its difficulty is answered: picked words base to target, built sentences gaps", () => {
+    assert.deepEqual(promptKindsOf("listening", "toTarget", "pick"), [
       "toTarget",
     ]);
-    assert.deepEqual(promptKindsOf("listening", "toTarget", "sentences"), [
-      "gap",
-    ]);
+    assert.deepEqual(promptKindsOf("listening", "toTarget", "build"), ["gap"]);
   });
 });
 

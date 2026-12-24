@@ -225,8 +225,6 @@ export const de = {
     replayAria: "Noch einmal anhören",
     slower: "LANGSAMER",
     slowerAria: "Noch einmal anhören, langsamer",
-    textLabel: "Text zum Anhören",
-    answerLabel: "Tippe, was du hörst",
     meaningPicksLabel: "Wähle, was es bedeutet",
     builtLabel: "Der Satz, den du gebaut hast",
     undo: "ZURÜCK",
@@ -253,9 +251,8 @@ export const de = {
     sameBeat: "{bpm} BPM",
     result: "PUNKTE {score} · STUFE {stage}",
     resultBeat: "BESTE COMBO ×{combo} · {bpm} BPM",
-    appTypeStep: "Tippe, was du hörst",
     appRule:
-      "Drücke NOCHMAL, um es noch einmal zu hören, und LANGSAMER, um es langsamer zu hören. Leerzeichen und Satzzeichen zählen nicht. Die Note startet, sobald es gesagt wurde, und erreicht Stik nach 16 Schlägen; mit jeder Stufe wird der Beat schneller.",
+      "Drücke NOCHMAL, um es noch einmal zu hören, und LANGSAMER, um es langsamer zu hören. Auf SCHWER wird es nur einmal gesagt. Die Note startet, sobald es gesagt wurde, und erreicht Stik nach 16 Schlägen; mit jeder Stufe wird der Beat schneller.",
   },
   numbers: {
     kinds: {
@@ -314,7 +311,6 @@ export const de = {
     comboAria: "Combo {n}",
   },
   race: {
-    texts: { words: "WÖRTER", sentences: "SÄTZE" },
     textLabel: "Text zum Abtippen",
     inputLabel: "Tippe den Text",
     timeSurvivedAria:
