@@ -336,15 +336,28 @@ async function toStage3(page: Page, picks: readonly number[]) {
 const missThenDeal = (page: Page, picks: readonly number[]) =>
   answerThenDeal(page, "9999", en.numbers.void, picks);
 
-/** The page at this size, once it has laid out again. */
+/**
+ * The page at this size, once the window's resize event has been handled:
+ * a fit measures again on it. Waiting frames instead can't work under
+ * `page.clock`, whose animation frames are fake and not drawn, so they
+ * could come before the event.
+ */
 async function resize(page: Page, size: { width: number; height: number }) {
+  const now = page.viewportSize();
+
+  if (now?.width === size.width && now.height === size.height) {
+    return;
+  }
+
+  const resized = await page.evaluateHandle(() => ({
+    done: new Promise<void>((done) =>
+      window.addEventListener("resize", () => done(), { once: true }),
+    ),
+  }));
+
   await page.setViewportSize(size);
-  await page.evaluate(
-    () =>
-      new Promise((done) =>
-        requestAnimationFrame(() => requestAnimationFrame(done)),
-      ),
-  );
+  await resized.evaluate(({ done }) => done);
+  await resized.dispose();
 }
 
 /**
@@ -1236,7 +1249,17 @@ async function gapPicks(page: Page) {
   };
 }
 
-/** Starts Gap Guard at this size in the pack `gapAnswers` knows, up to its first live round. */
+/** Where Gap Guard's clock starts. */
+const GAP_CLOCK = new Date("2026-01-05T10:00:00");
+
+/**
+ * Starts Gap Guard at this size in the pack `gapAnswers` knows, up to its
+ * first live round, where time stands still, so a judged round stays on
+ * screen. The clock pauses on the ready screen, at a time fixed from where it
+ * started, which the page can't have reached yet: pausing a moment ahead of
+ * the time read from a running clock failed when that moment had passed, and
+ * a clock paused before the page opens stops it hydrating.
+ */
 async function startGapGuard(
   page: Page,
   size: { width: number; height: number },
@@ -1250,11 +1273,12 @@ async function startGapGuard(
     },
   ]);
   await page.setViewportSize(size);
-  await page.clock.install();
+  await page.clock.install({ time: GAP_CLOCK });
   await page.goto("/arcade/gap-guard");
   const start = page.getByRole("button", { name: en.start });
 
   await expectHydrated(start);
+  await page.clock.pauseAt(GAP_CLOCK.getTime() + 10 * 60 * 1000);
   await start.click();
   await fastForwardTo(
     page,
@@ -1262,10 +1286,6 @@ async function startGapGuard(
   );
   await expect(liveOptions(page)).toHaveCount(3);
 }
-
-/** Time stands still from here, so a judged round stays on screen. */
-const freeze = async (page: Page) =>
-  page.clock.pauseAt(await page.evaluate(() => Date.now() + 50));
 
 test("Gap Guard's options stay put on a 320x568 phone when a right one is picked and its points show", async ({
   page,
@@ -1279,7 +1299,6 @@ test("Gap Guard's options stay put on a 320x568 phone when a right one is picked
     );
   const before = await tops();
 
-  await freeze(page);
   await options.nth(pick).click();
   await expect(page.getByText(/^\+\d+$/)).toBeVisible();
   expect(await tops()).toEqual(before);
@@ -1294,9 +1313,10 @@ test("Gap Guard's options keep their text size and height when a wrong one is pi
   await startGapGuard(page, { width: 600, height: 800 });
   const options = liveOptions(page);
   const { wrong } = await gapPicks(page);
-  // Letters set wide, so whichever row was dealt has to shrink.
+  // Letters set wider than an option, so whichever row was dealt has to
+  // shrink: at 2em a two-letter row ("su", "tu", "mi") could fit.
   const wide = await page.addStyleTag({
-    content: "main button { letter-spacing: 2em }",
+    content: "main button { letter-spacing: 8em }",
   });
 
   await resize(page, { width: 601, height: 800 });
@@ -1306,7 +1326,6 @@ test("Gap Guard's options keep their text size and height when a wrong one is pi
   const before = await optionSizes(options);
 
   expect(before[0].text).not.toBe(full);
-  await freeze(page);
   await options.nth(wrong).click();
   await expect(options.nth(wrong).locator("s")).toBeVisible();
   expect(await optionSizes(options)).toEqual(before);
