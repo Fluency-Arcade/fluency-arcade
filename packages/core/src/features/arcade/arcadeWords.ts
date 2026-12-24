@@ -1,6 +1,7 @@
 /**
  * The arcade's words (#1247): what a run of Wordbies, Dance-off or
- * Avalanche run deals, the same at every difficulty. An account gets its
+ * Avalanche run deals, the same at every difficulty (Avalanche run picks
+ * its sentences from the difficulty's length group, #1249). An account gets its
  * Wordbook items most due first and a few it never answered, by its word
  * level; a guest, who has no Wordbook, the pack's tier 1. Relative imports
  * keep it loadable by `node --test`.

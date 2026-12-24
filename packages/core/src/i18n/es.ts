@@ -572,7 +572,7 @@ export const es = {
         "Espacio pasa a la siguiente palabra, aunque tengas un error",
         "Las palabras correctas mantienen a Stik por delante de la nieve. Si lo alcanza, termina la carrera",
       ],
-      rule: "La carrera dura hasta que la nieve alcanza a Stik. Cada {seconds} segundos la pendiente se vuelve más empinada y la nieve acelera. Las tildes, las mayúsculas y la puntuación deben coincidir.",
+      rule: "La carrera dura hasta que la nieve alcanza a Stik. Cada {seconds} segundos la pendiente se vuelve más empinada y la nieve acelera. Las tildes, las mayúsculas y la puntuación deben coincidir. FÁCIL tiene frases cortas y nieve lenta; DIFÍCIL, frases largas y nieve rápida.",
     },
     listening: {
       steps: [
