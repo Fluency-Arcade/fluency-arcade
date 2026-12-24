@@ -128,7 +128,7 @@ const playedIn = (
  * Lower case with accents taken off Latin letters only, so "cafe" finds
  * "café" but kana keep their voicing marks (が is not か).
  */
-export const fold = (s: string): string =>
+const fold = (s: string): string =>
   s
     .normalize("NFD")
     .replace(/(\p{Script=Latin})\p{M}+/gu, "$1")

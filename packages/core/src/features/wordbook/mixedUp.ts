@@ -5,11 +5,11 @@
  */
 import { STUDY, WORDBOOK } from "../../config/game.ts";
 import type { PromptKind } from "../../game/types.ts";
-import { withoutClarifier } from "../../lib/matching.ts";
+import { acceptedKeys, givenKey } from "../../lib/matching.ts";
+import { isWrongScript } from "../../lib/script.ts";
 import { askablePhrases, askableWords } from "../../packs/index.ts";
 import type { LanguagePack, WordItem } from "../../packs/types.ts";
 import { type FocusRound, focusRounds } from "./focusRounds.ts";
-import { fold } from "./wordbookFilter.ts";
 
 /** A round with the answer given, which a mix-up is read from. */
 export type MixRow = FocusRound & { given: string | null };
@@ -40,18 +40,28 @@ function answerSide(kind: PromptKind): Side | null {
   }
 }
 
-/** A word's accepted answers on one side, folded as the Wordbook's search folds them; a meaning's bracket is optional. */
-const acceptedOn = (word: WordItem, side: Side): string[] =>
-  (side === "target"
+/** A word's accepted answers on one side, as Word Strike takes them: its reading only in the target's script (`acceptedTargets`). */
+const acceptedOn = (pack: LanguagePack, word: WordItem, side: Side) =>
+  side === "target"
     ? [
         word.target,
         ...(word.targetAlt ?? []),
-        ...(word.reading ? [word.reading] : []),
+        ...(word.reading &&
+        !isWrongScript(word.reading, pack.meta.target.script)
+          ? [word.reading]
+          : []),
       ]
-    : word.base.flatMap((b) => [b, withoutClarifier(b)])
-  ).map((a) => fold(a.trim()));
+    : word.base;
 
-/** Each side's folded answers to the askable words accepting them, in pack order. */
+/** The language of a side's answers, which the pack's matching settings are read for. */
+const sideLang = (pack: LanguagePack, side: Side) =>
+  side === "target" ? pack.meta.target.code : pack.meta.base.code;
+
+/**
+ * Each side's answers, in the form the game matches them (`acceptedKeys`),
+ * to the askable words accepting them, in pack order: built once, so each
+ * given answer is one lookup (`givenKey`).
+ */
 function answerMap(pack: LanguagePack): Record<Side, Map<string, string[]>> {
   const map = {
     target: new Map<string, string[]>(),
@@ -60,8 +70,14 @@ function answerMap(pack: LanguagePack): Record<Side, Map<string, string[]>> {
 
   for (const word of askableWords(pack)) {
     for (const side of ["target", "base"] as const) {
-      for (const answer of new Set(acceptedOn(word, side))) {
-        map[side].set(answer, [...(map[side].get(answer) ?? []), word.id]);
+      const keys = acceptedKeys(
+        acceptedOn(pack, word, side),
+        pack.matching,
+        sideLang(pack, side),
+      );
+
+      for (const key of new Set(keys)) {
+        map[side].set(key, [...(map[side].get(key) ?? []), word.id]);
       }
     }
   }
@@ -74,8 +90,9 @@ type Tally = MixedPair & { latest: number; key: string };
 /**
  * Every pair of words mixed up at least `WORDBOOK.mixedUpTimes` times in the
  * last days: a wrong answer (not a timeout) to a word or phrase that is an
- * accepted answer of another askable word, on the side answered in,
- * ignoring case, accents and a meaning's bracket. Both ways round count
+ * accepted answer of another askable word, on the side answered in, as
+ * the game matches answers (the pack's matching settings: case, accents,
+ * a dropped "to" or article, a meaning's bracket). Both ways round count
  * towards one pair; an answer several words accept counts for the first
  * other one in pack order. Most times first, then the latest, then item id.
  */
@@ -102,9 +119,11 @@ export function mixedUpPairs(
       continue;
     }
 
-    const other = answers[side]
-      .get(fold(row.given.trim()))
-      ?.find((id) => id !== row.itemId);
+    const given = givenKey(row.given, pack.matching, sideLang(pack, side));
+    const other =
+      given === null
+        ? undefined
+        : answers[side].get(given)?.find((id) => id !== row.itemId);
     const at = other === undefined ? undefined : order.get(other);
 
     if (other === undefined || at === undefined) {

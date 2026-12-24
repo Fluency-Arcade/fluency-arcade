@@ -28,6 +28,15 @@ const packOf = (
   phrases: ReturnType<typeof word>[] = [],
 ) =>
   ({
+    meta: {
+      target: { code: "ja", script: "japanese" },
+      base: { code: "en", script: "latin" },
+    },
+    matching: {
+      caseInsensitive: true,
+      ignoreDiacritics: true,
+      ignoreWordClassMarkers: { en: ["to"] },
+    },
     words,
     gaps: [],
     grammar: [{ id: "g", kind: "grammar", target: "을", base: "object" }],
@@ -124,12 +133,42 @@ describe("mixedUpPairs", () => {
     );
   });
 
-  it("matches a word's other spellings and reading", () => {
+  it('matches a given answer as the game accepts it: a dropped "to", and a bracket given or left off', async () => {
+    const ko = await loadPack("ko-en");
+    const rows = [
+      miss("이기다.win", "lose", "toBase"),
+      miss("이기다.win", "Lose (an item)", "toBase"),
+    ];
+
+    assert.deepEqual(mixedUpPairs(ko, rows, NOW), [
+      { itemIds: ["잃다.lose", "이기다.win"], times: 2 },
+    ]);
+  });
+
+  it("matches a given answer with its article dropped, elided ones too", async () => {
+    const fr = await loadPack("fr-en");
+    const rows = [
+      miss("le-chien.dog", "chose", "toTarget"),
+      miss("le-chien.dog", "Chose", "toTarget"),
+      miss("le-chien.dog", "été", "toTarget"),
+      miss("le-chien.dog", "ete", "toTarget"),
+    ];
+
+    assert.deepEqual(
+      mixedUpPairs(fr, rows, NOW).map((p) => p.itemIds),
+      [
+        ["l'été.summer", "le-chien.dog"],
+        ["la-chose.thing", "le-chien.dog"],
+      ],
+    );
+  });
+
+  it("matches a word's other spellings and its reading in the target's script", () => {
     const pack = packOf([
-      word("a", "猫", ["cat"], { targetAlt: ["ねこ"], reading: "neko" }),
+      word("a", "猫", ["cat"], { targetAlt: ["ネコ"], reading: "ねこ" }),
       word("b", "犬", ["dog"]),
     ]);
-    const rows = [miss("b", "ねこ", "toTarget"), miss("b", "neko", "toTarget")];
+    const rows = [miss("b", "ネコ", "toTarget"), miss("b", "ねこ", "toTarget")];
 
     assert.deepEqual(mixedUpPairs(pack, rows, NOW), [
       { itemIds: ["a", "b"], times: 2 },
