@@ -17,8 +17,8 @@ export function PixelArt({
   px: number;
   color: string;
 }) {
-  const ratio = PixelRatio.get();
-  const edge = (i: number) => pixelEdge(i, px, ratio);
+  const edge = (i: number) =>
+    pixelEdge(i, px, (points) => PixelRatio.roundToNearestPixel(points));
 
   return (
     <View
