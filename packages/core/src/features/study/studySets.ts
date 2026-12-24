@@ -129,12 +129,20 @@ export const SHELF_SETS = [
   "solid",
 ] as const;
 
-/** The study sets the study screen shows as decks, in its order: the shelf's own, then the linked deck's (a link's SCENE or MISSED, or FOCUS TODAY's MIXED UP or RIGHT BUT SLOW, #1212). */
+/** FOCUS TODAY's linked decks (#1212): MIXED UP's and RIGHT BUT SLOW's, opened by their STUDY at `?deck=mixed` and `?deck=slow`. */
+export const FOCUS_SETS = ["mixed", "slow"] as const;
+export type FocusSet = (typeof FOCUS_SETS)[number];
+
+/** A study link's `deck` param read as FOCUS TODAY's deck it names; null for any other, or none. */
+export const focusSetOfParam = (
+  deck: string | string[] | undefined,
+): FocusSet | null => FOCUS_SETS.find((s) => s === deck) ?? null;
+
+/** The study sets the study screen shows as decks, in its order: the shelf's own, then the linked deck's (a link's SCENE or MISSED, or FOCUS TODAY's, `FOCUS_SETS`). */
 export const STUDY_SETS = [
   ...SHELF_SETS,
   "scene",
   "missed",
-  "mixed",
-  "slow",
+  ...FOCUS_SETS,
 ] as const;
 export type StudySet = (typeof STUDY_SETS)[number];

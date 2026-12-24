@@ -11,6 +11,7 @@ import type { AnswerRow } from "../../game/fsrs/dueCards.ts";
 import type { Reason } from "../../game/types.ts";
 import type { LanguagePack } from "../../packs/types.ts";
 import {
+  focusSetOfParam,
   justMetStudyIds,
   lastGameStudyIds,
   learningStudyIds,
@@ -254,5 +255,18 @@ describe("solidStudyIds", () => {
 
   it("is empty with nothing solid", () => {
     assert.deepEqual(solidStudyIds(pack, answers("a", [R, R, R]), NOW), []);
+  });
+});
+
+describe("focusSetOfParam", () => {
+  it("reads MIXED UP's and RIGHT BUT SLOW's `deck` params (#1213)", () => {
+    assert.equal(focusSetOfParam("mixed"), "mixed");
+    assert.equal(focusSetOfParam("slow"), "slow");
+  });
+
+  it("reads any other deck, or none, as neither", () => {
+    assert.equal(focusSetOfParam("due"), null);
+    assert.equal(focusSetOfParam(["mixed", "slow"]), null);
+    assert.equal(focusSetOfParam(undefined), null);
   });
 });

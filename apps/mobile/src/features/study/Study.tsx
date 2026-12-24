@@ -1,5 +1,8 @@
 import type { StudyDirection } from "@fluency-arcade/core/features/study/studyOptions";
-import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
+import type {
+  FocusSet,
+  StudySet,
+} from "@fluency-arcade/core/features/study/studySets";
 import type { StudyShelf } from "@fluency-arcade/core/features/study/studyShelf";
 import type { LanguagePack, PackShell } from "@fluency-arcade/core/packs/types";
 import { useQuery } from "@tanstack/react-query";
@@ -24,20 +27,33 @@ import { useStudyRun } from "./useStudyRun";
  * flashcard session once START deals one (`useStudyRun`); a drill opens
  * its practice round over it. While the shelf is read the board's skeleton
  * stands in its place. The edge swipe is off while a session is shown, so
- * it is left only by BACK, to the board.
+ * it is left only by BACK, to the board. FOCUS TODAY's deck (`focus`,
+ * #1213) is read with the shelf and, with words, is the linked deck DECK
+ * opens on; with none, as on the web, the board opens as it would unlinked.
  */
 export function Study({
   pack,
   linked,
+  focus,
   opening,
 }: {
   pack: LanguagePack;
   linked: LinkedSet | null;
+  /** MIXED UP's or RIGHT BUT SLOW's STUDY (`?deck=mixed`, `?deck=slow`); null for neither. */
+  focus: FocusSet | null;
   /** The deck a link asks DECK to open on; null for DUE when anything is due, else NEW WORDS. */
   opening: StudySet | null;
 }) {
-  const { data, isPending, isError } = useQuery(studyShelfQuery(pack.meta.id));
+  const t = useTranslations();
+  const { data, isPending, isError } = useQuery(
+    studyShelfQuery(pack.meta.id, focus),
+  );
   const layout = useLayout();
+  const focusDeck = data?.focusDeck;
+  const focusLink: LinkedSet | null =
+    focus && focusDeck && focusDeck.words > 0
+      ? { set: focus, name: t(`study.sets.${focus}`), deck: focusDeck }
+      : null;
 
   return (
     <Screen>
@@ -46,10 +62,10 @@ export function Study({
       ) : (
         <StudyBoard
           pack={pack}
-          shelf={data ?? null}
+          shelf={data?.shelf ?? null}
           shelfFailed={isError}
-          linked={linked}
-          opening={opening}
+          linked={focusLink ?? linked}
+          opening={focusLink?.set ?? opening}
           {...layout}
         />
       )}

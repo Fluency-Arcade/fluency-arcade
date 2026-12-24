@@ -5,7 +5,10 @@ import {
   missedOfParams,
 } from "@fluency-arcade/core/features/study/missedLink";
 import { studyDeckOf } from "@fluency-arcade/core/features/study/studyExercises";
-import { missedStudyIds } from "@fluency-arcade/core/features/study/studySets";
+import {
+  focusSetOfParam,
+  missedStudyIds,
+} from "@fluency-arcade/core/features/study/studySets";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import { Redirect, useLocalSearchParams } from "expo-router";
 import { Suspense, use } from "react";
@@ -18,7 +21,7 @@ import { Study } from "@/features/study/Study";
 import type { LinkedSet } from "@/features/study/useStudyBoard";
 import { minigameName } from "@/game/minigames/minigameName";
 
-/** The links study mode reads: a scene's STUDY step, STUDY MISSED's items and game, or the Wordbook's PRACTISE N DUE. */
+/** The links study mode reads: a scene's STUDY step, STUDY MISSED's items and game, or the Wordbook's PRACTISE N DUE, MIXED UP's and RIGHT BUT SLOW's STUDY. */
 type Params = Partial<
   Record<"scene" | "missed" | "from" | "deck", string | string[] | undefined>
 >;
@@ -27,7 +30,9 @@ type Params = Partial<
  * Study mode (#780), at `/study/session` under the study hub (#1220), with a linked deck when a link opened it on one: a
  * game over's STUDY MISSED (`?missed=&from=`, #966) or a story mode
  * scene's STUDY step (`?scene=`), DECK opening on it (#1094). From the
- * Wordbook's PRACTISE N DUE (`?deck=due`, as the web's), DECK opens on DUE.
+ * Wordbook's PRACTISE N DUE (`?deck=due`, as the web's), DECK opens on DUE;
+ * from FOCUS TODAY's MIXED UP or RIGHT BUT SLOW (`?deck=mixed`,
+ * `?deck=slow`, #1213), on that deck, which `Study` reads with the shelf.
  */
 export default function StudyPage() {
   const params = useLocalSearchParams<Params>();
@@ -79,6 +84,7 @@ function StudyFor({ packId, params }: { packId: string; params: Params }) {
     <Study
       pack={pack}
       linked={linked}
+      focus={focusSetOfParam(params.deck)}
       opening={linked ? linked.set : params.deck === "due" ? "due" : null}
     />
   );
