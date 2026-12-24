@@ -2291,6 +2291,8 @@ for (const phone of [
     await setChip(page, en.difficulty.label, en.difficulty.names.hard);
     await page.getByRole("button", { name: en.start }).click();
     await fastForwardTo(page, cells.first());
+    // From here the clock only moves when the test moves it: the bowl's time and the band wait for it.
+    await page.clock.pauseAt(await page.evaluate(() => Date.now() + 50));
     await expect(cells).toHaveCount(side * side);
 
     const smallest = await cells.evaluateAll((letters) =>
@@ -2313,7 +2315,6 @@ for (const phone of [
     expect(await below(clues)).toBeLessThanOrEqual(0);
 
     // TIME UP is read on every phone, on the stall's wall or along the pot's rim, above the letters, and the clues stay where they were.
-    await page.clock.pauseAt(await page.evaluate(() => Date.now() + 50));
     await page.clock.fastForward(timeMs + 200);
     const band = page.getByRole("status").filter({ hasText: en.timeUp });
 
