@@ -73,6 +73,7 @@ describe("learnGameAlternates", () => {
       fr: "/learn/english-for-french-speakers/dance-off",
       pl: "/learn/english-for-polish-speakers/dance-off",
       ja: "/learn/english-for-japanese-speakers/dance-off",
+      de: "/learn/english-for-german-speakers/dance-off",
     });
   });
 });

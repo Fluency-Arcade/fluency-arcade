@@ -1,0 +1,628 @@
+{
+  "cafe": {
+    "name": "Im Café",
+    "lines": [
+      {
+        "base": "Hallo! Was darf es sein?",
+        "breakdown": [
+          {
+            "base": "Hallo"
+          },
+          {
+            "base": "Was"
+          },
+          {
+            "base": "darf es sein",
+            "note": "Would you like ist höflicher als Do you want; so bestellt man."
+          }
+        ]
+      },
+      {
+        "base": "Einen Kaffee, bitte.",
+        "breakdown": [
+          {
+            "base": "Einen Kaffee",
+            "note": "A heißt „ein“ und steht vor zählbaren Nomen."
+          },
+          {
+            "base": "bitte",
+            "note": "Please steht meist am Ende der Bitte."
+          }
+        ]
+      },
+      {
+        "base": "Heiß oder kalt?",
+        "breakdown": [
+          {
+            "base": "Heiß"
+          },
+          {
+            "base": "oder"
+          },
+          {
+            "base": "kalt"
+          }
+        ]
+      },
+      {
+        "base": "Kalt, bitte. Und einen Kuchen.",
+        "breakdown": [
+          {
+            "base": "Kalt"
+          },
+          {
+            "base": "bitte"
+          },
+          {
+            "base": "Und"
+          },
+          {
+            "base": "einen Kuchen"
+          }
+        ]
+      },
+      {
+        "base": "Möchten Sie Milch oder Zucker?",
+        "breakdown": [
+          {
+            "base": "Möchten Sie",
+            "note": "Would you like fragt höflich; du und Sie heißen beide you."
+          },
+          {
+            "base": "Milch"
+          },
+          {
+            "base": "oder"
+          },
+          {
+            "base": "Zucker"
+          }
+        ]
+      },
+      {
+        "base": "Nur Milch, bitte.",
+        "breakdown": [
+          {
+            "base": "Nur",
+            "note": "Just heißt hier „nur“, nicht „gerade“."
+          },
+          {
+            "base": "Milch"
+          },
+          {
+            "base": "bitte"
+          }
+        ]
+      },
+      {
+        "base": "Das macht fünf Dollar.",
+        "breakdown": [
+          {
+            "base": "Das macht",
+            "note": "That is nennt den Preis; deutsch: „Das macht ...“."
+          },
+          {
+            "base": "fünf"
+          },
+          {
+            "base": "Dollar"
+          }
+        ]
+      },
+      {
+        "base": "Bitte sehr. Danke!",
+        "breakdown": [
+          {
+            "base": "Bitte sehr",
+            "note": "Here you are sagst du, wenn du jemandem etwas gibst."
+          },
+          {
+            "base": "Danke"
+          }
+        ]
+      }
+    ]
+  },
+  "train": {
+    "name": "Im Zug",
+    "lines": [
+      {
+        "base": "Entschuldigung, ist dieser Platz frei?",
+        "breakdown": [
+          {
+            "base": "Entschuldigung",
+            "note": "Excuse me spricht jemanden an oder bittet um Platz."
+          },
+          {
+            "base": "ist dieser Platz frei",
+            "note": "Free heißt hier „frei“, nicht „kostenlos“."
+          }
+        ]
+      },
+      {
+        "base": "Ja, bitte setzen Sie sich.",
+        "breakdown": [
+          {
+            "base": "Ja"
+          },
+          {
+            "base": "bitte"
+          },
+          {
+            "base": "setzen Sie sich",
+            "note": "Sit down = „sich setzen“; im Englischen ohne „sich“."
+          }
+        ]
+      },
+      {
+        "base": "Danke. Wohin fährt dieser Zug?",
+        "breakdown": [
+          {
+            "base": "Danke"
+          },
+          {
+            "base": "Wohin",
+            "note": "Where heißt „wo“ und „wohin“."
+          },
+          {
+            "base": "fährt dieser Zug",
+            "note": "Does bildet die Frage; go bleibt ohne -s."
+          }
+        ]
+      },
+      {
+        "base": "In die Stadt. Die Fahrt dauert eine Stunde.",
+        "breakdown": [
+          {
+            "base": "In die Stadt"
+          },
+          {
+            "base": "Die Fahrt dauert",
+            "note": "It takes sagt, wie lange etwas dauert."
+          },
+          {
+            "base": "eine Stunde"
+          }
+        ]
+      },
+      {
+        "base": "Gut. Wo kann ich eine Fahrkarte kaufen?",
+        "breakdown": [
+          {
+            "base": "Gut"
+          },
+          {
+            "base": "Wo"
+          },
+          {
+            "base": "kann ich kaufen",
+            "note": "Nach can steht das Verb ohne to: can I buy."
+          },
+          {
+            "base": "eine Fahrkarte"
+          }
+        ]
+      },
+      {
+        "base": "Hier im Zug. Sie kostet zehn Dollar.",
+        "breakdown": [
+          {
+            "base": "Hier"
+          },
+          {
+            "base": "im Zug",
+            "note": "Bei Verkehrsmitteln sagt man on: on the train."
+          },
+          {
+            "base": "Sie kostet",
+            "note": "It is steht hier für den Preis."
+          },
+          {
+            "base": "zehn Dollar"
+          }
+        ]
+      },
+      {
+        "base": "Hier ist das Geld. Danke.",
+        "breakdown": [
+          {
+            "base": "Hier ist"
+          },
+          {
+            "base": "das Geld"
+          },
+          {
+            "base": "Danke"
+          }
+        ]
+      },
+      {
+        "base": "Gute Reise!",
+        "breakdown": [
+          {
+            "base": "Gute",
+            "note": "Have a good ... wünscht etwas: Have a good day!"
+          },
+          {
+            "base": "Reise"
+          }
+        ]
+      }
+    ]
+  },
+  "market": {
+    "name": "Auf dem Markt",
+    "lines": [
+      {
+        "base": "Guten Morgen! Heute frische Äpfel.",
+        "breakdown": [
+          {
+            "base": "Guten Morgen",
+            "note": "Good morning sagt man bis zum Mittag."
+          },
+          {
+            "base": "Frische Äpfel",
+            "note": "Das Adjektiv steht vor dem Nomen und wird nicht gebeugt."
+          },
+          {
+            "base": "heute"
+          }
+        ]
+      },
+      {
+        "base": "Wie viel kosten die Äpfel?",
+        "breakdown": [
+          {
+            "base": "Wie viel",
+            "note": "How much fragt nach dem Preis."
+          },
+          {
+            "base": "kosten die Äpfel",
+            "note": "Bei der Mehrzahl steht are: are the apples."
+          }
+        ]
+      },
+      {
+        "base": "Sie kosten zwei Dollar.",
+        "breakdown": [
+          {
+            "base": "Sie kosten",
+            "note": "They steht für „die Äpfel“; are ist die Mehrzahl von is."
+          },
+          {
+            "base": "zwei Dollar"
+          }
+        ]
+      },
+      {
+        "base": "Das ist günstig. Ich will drei Äpfel, bitte.",
+        "breakdown": [
+          {
+            "base": "Das ist"
+          },
+          {
+            "base": "günstig"
+          },
+          {
+            "base": "Ich will",
+            "note": "I want ist direkt; höflicher: I would like („ich möchte“)."
+          },
+          {
+            "base": "drei Äpfel"
+          },
+          {
+            "base": "bitte"
+          }
+        ]
+      },
+      {
+        "base": "Bitte sehr. Sonst noch etwas?",
+        "breakdown": [
+          {
+            "base": "Bitte sehr"
+          },
+          {
+            "base": "Sonst noch etwas",
+            "note": "Anything else? fragt: Möchten Sie noch etwas?"
+          }
+        ]
+      },
+      {
+        "base": "Ja, eine Banane und eine Zitrone, bitte.",
+        "breakdown": [
+          {
+            "base": "Ja"
+          },
+          {
+            "base": "eine Banane"
+          },
+          {
+            "base": "und"
+          },
+          {
+            "base": "eine Zitrone"
+          },
+          {
+            "base": "bitte"
+          }
+        ]
+      },
+      {
+        "base": "Das macht acht Dollar.",
+        "breakdown": [
+          {
+            "base": "Das macht",
+            "note": "That is nennt den Preis; deutsch: „Das macht ...“."
+          },
+          {
+            "base": "acht Dollar"
+          }
+        ]
+      },
+      {
+        "base": "Hier ist das Geld. Danke!",
+        "breakdown": [
+          {
+            "base": "Hier ist"
+          },
+          {
+            "base": "das Geld"
+          },
+          {
+            "base": "Danke"
+          }
+        ]
+      }
+    ]
+  },
+  "bus-stop": {
+    "name": "An der Bushaltestelle",
+    "lines": [
+      {
+        "base": "Entschuldigung, fährt dieser Bus zum Park?",
+        "breakdown": [
+          {
+            "base": "Entschuldigung"
+          },
+          {
+            "base": "fährt dieser Bus",
+            "note": "Does bildet die Frage; go bleibt ohne -s."
+          },
+          {
+            "base": "zum Park",
+            "note": "To zeigt das Ziel."
+          }
+        ]
+      },
+      {
+        "base": "Nein, er fährt zum Bahnhof.",
+        "breakdown": [
+          {
+            "base": "Nein"
+          },
+          {
+            "base": "er fährt",
+            "note": "Nach it (3. Person) bekommt go ein -es: it goes."
+          },
+          {
+            "base": "zum Bahnhof"
+          }
+        ]
+      },
+      {
+        "base": "Welcher Bus fährt zum Park?",
+        "breakdown": [
+          {
+            "base": "Welcher Bus",
+            "note": "Which fragt bei einer Auswahl: Which bus?"
+          },
+          {
+            "base": "fährt"
+          },
+          {
+            "base": "zum Park"
+          }
+        ]
+      },
+      {
+        "base": "Nehmen Sie den Bus Nummer zehn.",
+        "breakdown": [
+          {
+            "base": "Nehmen Sie",
+            "note": "Take: Imperativ ohne you; gilt für du und Sie."
+          },
+          {
+            "base": "den Bus Nummer zehn",
+            "note": "Die Zahl steht nach number: the number ten bus."
+          }
+        ]
+      },
+      {
+        "base": "Wann kommt er?",
+        "breakdown": [
+          {
+            "base": "Wann"
+          },
+          {
+            "base": "kommt er",
+            "note": "Im Fragesatz steht does, und come hat kein -s."
+          }
+        ]
+      },
+      {
+        "base": "In fünf Minuten.",
+        "breakdown": [
+          {
+            "base": "In",
+            "note": "In sagt, wie lange es noch dauert: in five minutes."
+          },
+          {
+            "base": "fünf Minuten"
+          }
+        ]
+      },
+      {
+        "base": "Danke. Ist es weit?",
+        "breakdown": [
+          {
+            "base": "Danke"
+          },
+          {
+            "base": "Ist es weit"
+          }
+        ]
+      },
+      {
+        "base": "Nein, der Park ist nah.",
+        "breakdown": [
+          {
+            "base": "Nein"
+          },
+          {
+            "base": "der Park"
+          },
+          {
+            "base": "ist nah"
+          }
+        ]
+      }
+    ]
+  },
+  "restaurant": {
+    "name": "Im Restaurant",
+    "lines": [
+      {
+        "base": "Guten Abend! Einen Tisch für zwei?",
+        "breakdown": [
+          {
+            "base": "Guten Abend",
+            "note": "Good evening sagt man zur Begrüßung; good night zum Abschied."
+          },
+          {
+            "base": "Einen Tisch"
+          },
+          {
+            "base": "für zwei",
+            "note": "For two: for plus Zahl der Personen."
+          }
+        ]
+      },
+      {
+        "base": "Ja, bitte. Können wir die Speisekarte sehen?",
+        "breakdown": [
+          {
+            "base": "Ja"
+          },
+          {
+            "base": "bitte"
+          },
+          {
+            "base": "Können wir sehen",
+            "note": "Can we see ist eine höfliche Bitte."
+          },
+          {
+            "base": "die Speisekarte",
+            "note": "Menu heißt „Speisekarte“; ein „Menü“ ist a set meal."
+          }
+        ]
+      },
+      {
+        "base": "Bitte sehr. Was möchten Sie trinken?",
+        "breakdown": [
+          {
+            "base": "Bitte sehr"
+          },
+          {
+            "base": "Was"
+          },
+          {
+            "base": "möchten Sie"
+          },
+          {
+            "base": "trinken"
+          }
+        ]
+      },
+      {
+        "base": "Wasser für mich und Tee für meinen Freund.",
+        "breakdown": [
+          {
+            "base": "Wasser"
+          },
+          {
+            "base": "für mich"
+          },
+          {
+            "base": "und"
+          },
+          {
+            "base": "Tee"
+          },
+          {
+            "base": "für meinen Freund"
+          }
+        ]
+      },
+      {
+        "base": "Und zu essen?",
+        "breakdown": [
+          {
+            "base": "Und"
+          },
+          {
+            "base": "zu essen"
+          }
+        ]
+      },
+      {
+        "base": "Ich hätte gern Hähnchen und Reis, bitte.",
+        "breakdown": [
+          {
+            "base": "Ich hätte gern",
+            "note": "I would like ist höflicher als I want."
+          },
+          {
+            "base": "Hähnchen"
+          },
+          {
+            "base": "und"
+          },
+          {
+            "base": "Reis",
+            "note": "Rice ist nicht zählbar: kein a, keine Mehrzahl."
+          },
+          {
+            "base": "bitte"
+          }
+        ]
+      },
+      {
+        "base": "Möchten Sie etwas Suppe?",
+        "breakdown": [
+          {
+            "base": "Möchten Sie"
+          },
+          {
+            "base": "etwas Suppe",
+            "note": "Some steht bei Angeboten: some soup."
+          }
+        ]
+      },
+      {
+        "base": "Nein, danke. Die Rechnung, bitte.",
+        "breakdown": [
+          {
+            "base": "Nein, danke",
+            "note": "No, thank you ist eine höfliche Ablehnung."
+          },
+          {
+            "base": "Die Rechnung"
+          },
+          {
+            "base": "bitte"
+          }
+        ]
+      }
+    ]
+  }
+}

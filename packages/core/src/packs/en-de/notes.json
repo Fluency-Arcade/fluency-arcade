@@ -1,0 +1,558 @@
+[
+  {
+    "itemId": "water.물",
+    "note": "Als Verb heißt to water auch „gießen“ (Pflanzen)."
+  },
+  {
+    "itemId": "time.시간-때",
+    "note": "„Uhrzeit“ oder „Zeit“ allgemein. „Stunde“ (60 Min.) heißt hour."
+  },
+  {
+    "itemId": "back.등-신체",
+    "note": "Hier „Rücken“. Als Adverb heißt back „zurück“."
+  },
+  {
+    "itemId": "way.방법",
+    "note": "Hier „Art und Weise“. Way heißt auch „Weg“ oder „Richtung“."
+  },
+  {
+    "itemId": "work.일",
+    "note": "Als Nomen „Arbeit“. Das Verb to work heißt „arbeiten“."
+  },
+  {
+    "itemId": "to-work.일하다",
+    "note": "Von Menschen: „arbeiten“. Bei Geräten heißt to work „funktionieren“."
+  },
+  {
+    "itemId": "to-work.작동하다",
+    "note": "Von Geräten: „funktionieren“: The phone doesn't work. Menschen: „arbeiten“."
+  },
+  {
+    "itemId": "room.방",
+    "note": "„Zimmer“. Room heißt auch „Platz“: no room = „kein Platz“."
+  },
+  {
+    "itemId": "watch.손목시계",
+    "note": "„Armbanduhr“. Eine „Wanduhr“ heißt clock."
+  },
+  {
+    "itemId": "clock.시계",
+    "note": "„Wanduhr“ oder Standuhr. Die „Armbanduhr“ heißt watch."
+  },
+  {
+    "itemId": "to-watch.지켜보다",
+    "note": "Bewegtes ansehen: to watch TV. Watch ist auch die „Armbanduhr“."
+  },
+  {
+    "itemId": "to-see.보다",
+    "note": "To see = „sehen“ ohne Mühe; genau hinschauen heißt to watch."
+  },
+  {
+    "itemId": "to-look.바라보다",
+    "note": "„Schauen auf“ heißt to look at (mit at!). Bewegtes: to watch."
+  },
+  {
+    "itemId": "to-look-for.찾아보다",
+    "note": "To look for = „suchen“; to find = „finden“."
+  },
+  {
+    "itemId": "to-find.찾다",
+    "note": "To find = „finden“. Solange du suchst, sagst du to look for."
+  },
+  {
+    "itemId": "to-say.말하다",
+    "note": "Say + das Gesagte: say hello. Tell + Person: tell me."
+  },
+  {
+    "itemId": "to-tell.알려주다",
+    "note": "Tell + Person: tell me a story. Nur das Gesagte: say hello."
+  },
+  {
+    "itemId": "to-talk.이야기하다",
+    "note": "To talk = „reden“; eine Sprache sprechen heißt to speak."
+  },
+  {
+    "itemId": "to-speak.말하다",
+    "note": "Von Sprachen: speak English. Vom Unterhalten: to talk."
+  },
+  {
+    "itemId": "to-hear.듣다",
+    "note": "To hear = „hören“ ohne Absicht; bewusst zuhören: to listen to."
+  },
+  {
+    "itemId": "to-listen.귀-기울이다",
+    "note": "Fast immer to listen to ... (mit to!). Ungewollt hören: to hear."
+  },
+  {
+    "itemId": "second.초",
+    "note": "„Sekunde“. Second heißt auch „zweiter“ in der Reihenfolge."
+  },
+  {
+    "itemId": "minute.분",
+    "note": "„Minute“. Als Adjektiv minute (mai-NJUT) heißt es „winzig“."
+  },
+  {
+    "itemId": "party.파티",
+    "note": "„Party“. Party heißt auch „Partei“ (Politik) oder „Gruppe“."
+  },
+  {
+    "itemId": "story.이야기",
+    "note": "„Geschichte“ als Erzählung. Die Vergangenheit heißt history."
+  },
+  {
+    "itemId": "to-call.전화하다",
+    "note": "„Anrufen“. To call heißt auch „nennen“: They call him Tom."
+  },
+  {
+    "itemId": "to-leave.떠나다",
+    "note": "„Weggehen, abfahren“. Etwas irgendwo lassen heißt auch to leave."
+  },
+  {
+    "itemId": "to-miss.그리워하다",
+    "note": "„Vermissen“: I miss you = „Ich vermisse dich“. Den Bus verpassen: to miss."
+  },
+  {
+    "itemId": "to-miss.놓치다",
+    "note": "„Verpassen“ (Bus). „Vermissen“ (jemanden) heißt auch to miss."
+  },
+  {
+    "itemId": "to-play.놀다",
+    "note": "Für Spiele und Sport. Auch Instrumente spielt man mit to play."
+  },
+  {
+    "itemId": "to-play.연주하다",
+    "note": "Instrument: play the piano (mit the, anders als „Klavier spielen“)."
+  },
+  {
+    "itemId": "to-rest.쉬다",
+    "note": "„Sich ausruhen“. The rest heißt „der Rest“."
+  },
+  {
+    "itemId": "right.맞다",
+    "note": "„Richtig“. Die Seite „rechts“ heißt ebenfalls right."
+  },
+  {
+    "itemId": "right.오른쪽의",
+    "note": "Seite „rechts“. Right heißt auch „richtig“."
+  },
+  {
+    "itemId": "left.왼쪽의",
+    "note": "Seite „links“. Left ist auch die Vergangenheit von leave."
+  },
+  {
+    "itemId": "mean.못되다",
+    "note": "„Gemein“. To mean („bedeuten“) ist ein anderes Wort."
+  },
+  {
+    "itemId": "to-mean.의미하다",
+    "note": "„Bedeuten“. Das Adjektiv mean heißt „gemein“."
+  },
+  {
+    "itemId": "fine.괜찮다",
+    "note": "„In Ordnung, gut“. Das Nomen fine heißt „Geldstrafe“."
+  },
+  {
+    "itemId": "kind.친절하다",
+    "note": "„Freundlich, gütig“. A kind of heißt „eine Art von“."
+  },
+  {
+    "itemId": "old.낡다",
+    "note": "Von Dingen, die nicht neu sind. Gegenteil: new."
+  },
+  {
+    "itemId": "old.늙다",
+    "note": "Vom Alter: How old are you? = „Wie alt bist du?“ Gegenteil: young."
+  },
+  {
+    "itemId": "hard.단단하다",
+    "note": "„Hart“, nicht weich. Hard heißt auch „schwer, schwierig“."
+  },
+  {
+    "itemId": "hard.힘들다",
+    "note": "„Schwierig, schwer“. Hard heißt auch „hart“, nicht weich."
+  },
+  {
+    "itemId": "open.열려-있는",
+    "note": "„Offen“. Das Verb to open heißt „öffnen“."
+  },
+  {
+    "itemId": "close.가까이-있는",
+    "note": "Als „nah“ mit stimmlosem s; das Verb close („schließen“) mit z."
+  },
+  {
+    "itemId": "to-close.닫다",
+    "note": "„Schließen“ mit z gesprochen; das Adjektiv close („nah“) mit s."
+  },
+  {
+    "itemId": "free.무료의",
+    "note": "„Kostenlos“. Free heißt auch „frei“ (von Terminen)."
+  },
+  {
+    "itemId": "free.한가하다",
+    "note": "„Frei“, ohne Termine. Free heißt auch „kostenlos“."
+  },
+  {
+    "itemId": "cool.시원하다",
+    "note": "„Kühl“. Cool heißt auch „cool, toll“ und ist sehr häufig."
+  },
+  {
+    "itemId": "line.선",
+    "note": "„Linie“. Eine „Schlange“ von Leuten heißt auch line."
+  },
+  {
+    "itemId": "light.불빛",
+    "note": "„Licht“ oder Lampe. Light heißt auch „leicht“ und „hell“."
+  },
+  {
+    "itemId": "light.가볍다",
+    "note": "„Leicht“. Gegenteil: heavy. Light heißt auch „Licht“."
+  },
+  {
+    "itemId": "light.연하다",
+    "note": "„Hell“ bei Farben. Gegenteil: dark."
+  },
+  {
+    "itemId": "country.나라",
+    "note": "„Land“ (Staat). In the country heißt auch „auf dem Land“."
+  },
+  {
+    "itemId": "book.책",
+    "note": "„Buch“. Das Verb to book heißt „buchen“."
+  },
+  {
+    "itemId": "to-book.예약하다",
+    "note": "„Buchen, reservieren“. Das Nomen book heißt „Buch“."
+  },
+  {
+    "itemId": "sound.소리",
+    "note": "„Geräusch, Klang“. Das Verb to sound = „klingen“: That sounds good."
+  },
+  {
+    "itemId": "company.회사",
+    "note": "„Firma“. Company heißt auch „Gesellschaft“ (Leute um dich herum)."
+  },
+  {
+    "itemId": "cold.감기",
+    "note": "„Erkältung“: catch a cold. Das Adjektiv cold heißt „kalt“."
+  },
+  {
+    "itemId": "cold.차갑다",
+    "note": "„Kalt“. A cold ist eine „Erkältung“."
+  },
+  {
+    "itemId": "lie.거짓말",
+    "note": "„Lüge“: tell a lie. Das Verb to lie heißt „lügen“ und „liegen“."
+  },
+  {
+    "itemId": "to-lie.거짓말하다",
+    "note": "„Lügen“; Vergangenheit: lied. „Liegen“ heißt auch to lie."
+  },
+  {
+    "itemId": "to-lie.눕다",
+    "note": "„Liegen, sich hinlegen“; Vergangenheit: lay. „Lügen“ heißt auch to lie."
+  },
+  {
+    "itemId": "dream.꿈",
+    "note": "„Traum“ im Schlaf. Auch ein Wunschtraum heißt dream."
+  },
+  {
+    "itemId": "fall.가을",
+    "note": "„Herbst“ (amerikanisch). To fall heißt „fallen“."
+  },
+  {
+    "itemId": "to-fall.떨어지다",
+    "note": "„Fallen“. Das Nomen fall heißt auch „Herbst“ (amerikanisch)."
+  },
+  {
+    "itemId": "class.수업",
+    "note": "„Unterricht, Kurs“. Class heißt auch soziale „Schicht“ oder „Klasse“."
+  },
+  {
+    "itemId": "train.기차",
+    "note": "„Zug“. To train heißt „trainieren“."
+  },
+  {
+    "itemId": "to-train.훈련하다",
+    "note": "„Trainieren“. Das Nomen train heißt „Zug“."
+  },
+  {
+    "itemId": "table.탁자",
+    "note": "„Tisch“. Table heißt auch „Tabelle“ mit Daten."
+  },
+  {
+    "itemId": "floor.바닥",
+    "note": "„Boden“. Das „Stockwerk“ eines Gebäudes heißt auch floor."
+  },
+  {
+    "itemId": "ring.반지",
+    "note": "„Ring“. To ring heißt „klingeln“ (Glocke)."
+  },
+  {
+    "itemId": "letter.편지",
+    "note": "„Brief“ per Post. Ein „Buchstabe“ heißt auch letter."
+  },
+  {
+    "itemId": "test.시험",
+    "note": "„Test, Prüfung“. To test heißt „testen, prüfen“."
+  },
+  {
+    "itemId": "box.상자",
+    "note": "„Schachtel, Kiste“. To box heißt „boxen“."
+  },
+  {
+    "itemId": "ball.공",
+    "note": "„Ball“ im Sport. Auch ein festlicher Tanzabend heißt ball."
+  },
+  {
+    "itemId": "key.열쇠",
+    "note": "„Schlüssel“. Auch „Taste“ auf der Tastatur und „wichtig“."
+  },
+  {
+    "itemId": "lock.자물쇠",
+    "note": "„Schloss“ (an der Tür) oder „abschließen“. Der Schlüssel heißt key."
+  },
+  {
+    "itemId": "star.별",
+    "note": "„Stern“ am Himmel. Ein berühmter Mensch heißt auch star."
+  },
+  {
+    "itemId": "bank.은행",
+    "note": "„Bank“ für Geld. Bank heißt auch „Ufer“ eines Flusses."
+  },
+  {
+    "itemId": "park.공원",
+    "note": "„Park“. To park heißt „parken“."
+  },
+  {
+    "itemId": "to-park.주차하다",
+    "note": "„Parken“. Das Nomen park heißt „Park“."
+  },
+  {
+    "itemId": "dress.드레스",
+    "note": "„Kleid“. To get dressed heißt „sich anziehen“."
+  },
+  {
+    "itemId": "store.가게",
+    "note": "„Laden“. To store heißt „lagern, aufbewahren“."
+  },
+  {
+    "itemId": "glass.유리잔",
+    "note": "„Glas“ zum Trinken. „Brille“ heißt glasses, immer im Plural."
+  },
+  {
+    "itemId": "cup.컵",
+    "note": "„Tasse“, meist mit Henkel. Ein „Glas“ heißt glass."
+  },
+  {
+    "itemId": "plane.비행기",
+    "note": "„Flugzeug“ (airplane). Plane heißt auch „Ebene“."
+  },
+  {
+    "itemId": "bear.곰",
+    "note": "„Bär“. To bear heißt „ertragen, aushalten“."
+  },
+  {
+    "itemId": "wind.바람",
+    "note": "„Wind“. Das Verb to wind (waind) heißt „wickeln, aufziehen“."
+  },
+  {
+    "itemId": "spring.봄",
+    "note": "„Frühling“. Spring heißt auch „Feder“ und „Quelle“."
+  },
+  {
+    "itemId": "page.페이지",
+    "note": "„Seite“ im Buch. Auch eine Webseite heißt page."
+  },
+  {
+    "itemId": "cook.요리사",
+    "note": "„Koch, Köchin“. To cook heißt „kochen“."
+  },
+  {
+    "itemId": "to-cook.요리하다",
+    "note": "„Kochen“. Ein Koch heißt a cook."
+  },
+  {
+    "itemId": "iron.철",
+    "note": "„Eisen“. An iron ist auch ein „Bügeleisen“."
+  },
+  {
+    "itemId": "plate.접시",
+    "note": "„Teller“, flach. Ein Gericht darauf heißt dish."
+  },
+  {
+    "itemId": "duck.오리",
+    "note": "„Ente“. To duck heißt „sich ducken“."
+  },
+  {
+    "itemId": "orange.오렌지",
+    "note": "Die Frucht, „Orange“. Die Farbe „orange“ heißt auch orange."
+  },
+  {
+    "itemId": "orange.주황색",
+    "note": "Die Farbe „orange“. Die Frucht heißt auch orange."
+  },
+  {
+    "itemId": "bat.박쥐",
+    "note": "„Fledermaus“. Ein Schlagholz für Baseball heißt auch bat."
+  },
+  {
+    "itemId": "bat.방망이",
+    "note": "„Schläger“ für Baseball. „Fledermaus“ heißt auch bat."
+  },
+  {
+    "itemId": "mouse.쥐",
+    "note": "„Maus“ als Tier. Die Computermaus heißt auch mouse."
+  },
+  {
+    "itemId": "to-save.저축하다",
+    "note": "„Sparen“ (Geld). „Retten“ heißt auch to save."
+  },
+  {
+    "itemId": "to-save.구하다",
+    "note": "„Retten“. „Sparen“ (Geld) heißt auch to save."
+  },
+  {
+    "itemId": "to-order.주문하다",
+    "note": "„Bestellen“ (Essen). Order heißt auch „Ordnung“ und „Auftrag“."
+  },
+  {
+    "itemId": "to-lose.잃어버리다",
+    "note": "„Verlieren“ (Gegenstand). Ein Spiel „verlieren“ heißt auch to lose."
+  },
+  {
+    "itemId": "to-win.이기다",
+    "note": "„Gewinnen“ (Spiel). Gegenteil: to lose."
+  },
+  {
+    "itemId": "to-fly.날다",
+    "note": "„Fliegen“ in der Luft. Das Nomen fly heißt „Fliege“."
+  },
+  {
+    "itemId": "to-smell.냄새-맡다",
+    "note": "„Riechen“. Das Nomen smell heißt „Geruch“."
+  },
+  {
+    "itemId": "smell.냄새",
+    "note": "„Geruch“. To smell heißt „riechen“."
+  },
+  {
+    "itemId": "to-draw.그리다",
+    "note": "„Zeichnen“. To draw heißt auch „ziehen“ oder „unentschieden spielen“."
+  },
+  {
+    "itemId": "single.미혼의",
+    "note": "„Ledig“. Single heißt auch „einzeln“."
+  },
+  {
+    "itemId": "safe.안전하다",
+    "note": "„Sicher“ (geschützt). A safe ist ein „Tresor“."
+  },
+  {
+    "itemId": "short.짧다",
+    "note": "„Kurz“. Von Personen heißt „klein“ auch short."
+  },
+  {
+    "itemId": "sweet.달다",
+    "note": "„Süß“ im Geschmack. Von Menschen heißt „lieb“ auch sweet."
+  },
+  {
+    "itemId": "round.둥글다",
+    "note": "„Rund“. A round ist eine „Runde“ im Spiel."
+  },
+  {
+    "itemId": "hot.뜨겁다",
+    "note": "„Heiß“. Auch scharfes Essen ist oft hot."
+  },
+  {
+    "itemId": "bill-check",
+    "note": "„Rechnung“ im Restaurant. Bill heißt auch „Geldschein“ (USA)."
+  },
+  {
+    "itemId": "aunt",
+    "note": "„Tante“: Schwester von Mama oder Papa, oder Frau des Onkels."
+  },
+  {
+    "itemId": "never",
+    "note": "Never ist schon verneint, kein not! I never eat = „Ich esse nie“."
+  },
+  {
+    "itemId": "actually",
+    "note": "Falscher Freund: actually = „eigentlich“, nicht „aktuell“ (das ist currently)."
+  },
+  {
+    "itemId": "library.도서관",
+    "note": "„Bibliothek“. Eine „Buchhandlung“ heißt bookstore."
+  },
+  {
+    "itemId": "to-realize",
+    "note": "„Merken, begreifen“: plötzlich wird dir etwas klar. Nicht „umsetzen“."
+  },
+  {
+    "itemId": "to-succeed",
+    "note": "To succeed = „Erfolg haben“. Auch „nachfolgen“: he succeeded his father."
+  },
+  {
+    "itemId": "parents.부모님",
+    "note": "Parents sind nur „Mutter und Vater“. „Verwandte“ heißen relatives."
+  },
+  {
+    "itemId": "carpet",
+    "note": "Carpet ist „Teppichboden“ oder „Teppich“. Ein kleiner Teppich: rug."
+  },
+  {
+    "itemId": "to-introduce",
+    "note": "„Vorstellen“ (jemanden). Auch „einführen“: to introduce a law."
+  },
+  {
+    "itemId": "to-be.이다",
+    "note": "To be = „sein“, auch beim Alter: I am twenty (nicht „habe“)."
+  },
+  {
+    "itemId": "exit",
+    "note": "Exit heißt „Ausgang“ und auch „Autobahnausfahrt“."
+  },
+  {
+    "itemId": "to-wait.기다리다",
+    "note": "„Warten auf“ jemanden: to wait for (mit for!). I wait for you."
+  },
+  {
+    "itemId": "to-expect",
+    "note": "„Erwarten“. Auf jemanden warten heißt to wait for."
+  },
+  {
+    "itemId": "to-become.되다",
+    "note": "To become = „werden“, nicht „bekommen“ (das ist to get)."
+  },
+  {
+    "itemId": "gift.선물",
+    "note": "Gift = „Geschenk“, nicht „Gift“ (das heißt poison)."
+  },
+  {
+    "itemId": "fast.빠르다",
+    "note": "„Schnell“. Das deutsche „fast“ heißt almost."
+  },
+  {
+    "itemId": "bad.나쁘다",
+    "note": "Bad = „schlecht“. Ein „Bad“ nehmen heißt have a bath."
+  },
+  {
+    "itemId": "art.예술",
+    "note": "Art = „Kunst“, nicht „Art“ (die Art heißt kind oder type)."
+  },
+  {
+    "itemId": "also",
+    "note": "„Auch“. Nicht „also“ im Sinn von „daher“: das heißt so."
+  },
+  {
+    "itemId": "if",
+    "note": "If = „wenn (falls), ob“. Zeitliches „wenn/als/wann“ heißt when."
+  },
+  {
+    "itemId": "phrase.how-are-you",
+    "note": "Du und Sie heißen beide you: How are you? passt immer."
+  },
+  {
+    "itemId": "phrase.nice-to-meet-you",
+    "note": "Beim ersten Treffen. Antwort: Nice to meet you, too."
+  }
+]
