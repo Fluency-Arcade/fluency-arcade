@@ -1,3 +1,6 @@
+import enDeFeedback from "./en-de/feedback.json" with { type: "json" };
+import enDeMatching from "./en-de/matching.json" with { type: "json" };
+import enDeMeta from "./en-de/meta.json" with { type: "json" };
 import enEsFeedback from "./en-es/feedback.json" with { type: "json" };
 import enEsMatching from "./en-es/matching.json" with { type: "json" };
 import enEsMeta from "./en-es/meta.json" with { type: "json" };
@@ -63,5 +66,14 @@ export const ENGLISH_COURSES: Record<string, PackEntry> = {
     },
     () => import("./en-ja/content.ts"),
     () => import("./en-ja/story.ts"),
+  ),
+  "en-de": englishCourse(
+    {
+      meta: enDeMeta as Layer["meta"],
+      feedback: enDeFeedback,
+      matching: enDeMatching as MatchingSettings,
+    },
+    () => import("./en-de/content.ts"),
+    () => import("./en-de/story.ts"),
   ),
 };

@@ -1,3 +1,4 @@
+import { de } from "@fluency-arcade/core/i18n/de";
 import {
   en,
   type InterfaceText as Messages,
@@ -12,7 +13,15 @@ import type { ReactNode } from "react";
 import { IntlProvider } from "use-intl";
 
 /** Every interface language's messages, the same files as the web's (ADR 0037). */
-const MESSAGES: Record<InterfaceLang, Messages> = { en, es, fr, pl, ja, ko };
+const MESSAGES: Record<InterfaceLang, Messages> = {
+  en,
+  es,
+  fr,
+  pl,
+  de,
+  ja,
+  ko,
+};
 
 /**
  * Its children's interface text in `lang`: the chosen course's base

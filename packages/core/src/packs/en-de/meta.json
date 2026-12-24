@@ -1,0 +1,21 @@
+{
+  "id": "en-de",
+  "targetName": "Englisch",
+  "base": {
+    "name": "Deutsch",
+    "nativeName": "Deutsch",
+    "code": "de",
+    "dir": "ltr",
+    "script": "latin",
+    "wordBreak": "normal"
+  },
+  "credits": [
+    {
+      "name": "FrequencyWords (English, OpenSubtitles 2018)",
+      "author": "Hermit Dave",
+      "url": "https://github.com/hermitdave/FrequencyWords",
+      "licence": "CC BY-SA 4.0",
+      "usage": "Word selection and tiers: words ranked by their most frequent form and split into thirds (tiers 1, 2 and 3). German meanings, notes and sentences were written by hand."
+    }
+  ]
+}

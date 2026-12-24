@@ -1,0 +1,9 @@
+{
+  "normalization": "NFC",
+  "caseInsensitive": true,
+  "ignoreDiacritics": true,
+  "foldLetters": {
+    "de": { "ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss", "ẞ": "ss" }
+  },
+  "ignoreLeadingWords": { "de": ["der", "die", "das", "ein", "eine", "einen"] }
+}
