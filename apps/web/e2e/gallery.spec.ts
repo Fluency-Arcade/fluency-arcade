@@ -4,6 +4,7 @@ import { en } from "@fluency-arcade/core/i18n/en";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import { expect, type Page } from "@playwright/test";
 
+import { seenKey } from "../src/features/gallery/seenPaint";
 import { PACK, test as guest } from "./fixtures/guest";
 import { right, seedHistory, WORDS } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
@@ -114,6 +115,28 @@ async function openFromStudyHub(page: Page) {
   await expectHydrated(frame(page).getByRole("button"));
 }
 
+/**
+ * The gallery opened at its address, once this browser holds what the visit
+ * showed `userId`: the counts are stored after the frames hydrate, and the
+ * next visit is compared with them.
+ */
+async function firstVisit(page: Page, userId: string) {
+  await page.goto("/wordbook/gallery");
+  await expectHydrated(frame(page).getByRole("button"));
+  await expect
+    .poll(() =>
+      page.evaluate((key) => localStorage.getItem(key), seenKey(userId, PACK)),
+    )
+    .not.toBeNull();
+}
+
+/** The words met between two visits: enough new pixels that the last ones draw in after a second, where a pixel once vanished again. */
+const MET = FOOD.slice(0, 5);
+
+/** MET, each answered right once today. */
+const meetWords = (userId: string) =>
+  seedHistory(userId, [{ daysAgo: 0, rounds: MET.map((w) => right(w)) }]);
+
 /** Every `+n` on show. */
 const plusses = (page: Page) => frames(page).getByText(/^\+\d+$/);
 
@@ -128,14 +151,14 @@ const hiddenPixels = (page: Page) =>
         ).length,
     );
 
-/** TOPIC's picture with one of its `words` met and none painted. */
-const oneSketched = (page: Page, words: number) =>
+/** TOPIC's picture with MET of its `words` met and none painted. */
+const metPicture = (page: Page, words: number) =>
   frame(page).getByRole("button", {
     name: t("gallery.pictureAria", {
       name: NAME,
       painted: 0,
       words,
-      sketched: 1,
+      sketched: MET.length,
     }),
   });
 
@@ -155,22 +178,18 @@ test("a new account's frames are blank; the next visit draws the new pixels in a
 }) => {
   const topics = await blankTopics();
   const words = topics.find((at) => at.topic === TOPIC)?.words ?? 0;
-  // The pixels one met word of the topic sketches in.
-  const fresh = paintCutOffs({ words, met: 1, painted: 0 }).sketched;
+  // The pixels the met words sketch in.
+  const fresh = paintCutOffs({ words, met: MET.length, painted: 0 }).sketched;
   const plus = frame(page).getByText(`+${String(fresh)}`, { exact: true });
 
-  expect(fresh).toBeGreaterThan(0);
-
-  await page.goto("/wordbook/gallery");
+  await firstVisit(page, signedIn.id);
   await expect(frames(page).getByRole("listitem")).toHaveCount(topics.length);
   await expect(frame(page)).toContainText(
     t("gallery.painted", { painted: 0, words }),
   );
-  // The browser keeps what this visit showed once the frames have hydrated.
-  await expectHydrated(frame(page).getByRole("button"));
   await expect(plusses(page)).toHaveCount(0);
 
-  await seedHistory(signedIn.id, [{ daysAgo: 0, rounds: [right(FOOD[0])] }]);
+  await meetWords(signedIn.id);
   await page.goto("/study");
   await openFromStudyHub(page);
 
@@ -179,6 +198,16 @@ test("a new account's frames are blank; the next visit draws the new pixels in a
     frame(page).getByText(t("gallery.freshAria", { n: fresh })),
   ).toBeAttached();
   await expect(drawnIn(page)).toHaveCount(fresh);
+  // Some are due after a second.
+  expect(
+    await drawnIn(page).evaluateAll((pixels) =>
+      Math.max(
+        ...pixels.map((pixel) =>
+          parseFloat(getComputedStyle(pixel).animationDelay),
+        ),
+      ),
+    ),
+  ).toBeGreaterThanOrEqual(1);
   // Every new pixel is there once the draw-in is over, the last ones too.
   await expect.poll(() => drawing(page)).toBe(0);
   expect(await hiddenPixels(page)).toBe(0);
@@ -188,7 +217,7 @@ test("a new account's frames are blank; the next visit draws the new pixels in a
   await page.getByRole("link", { name: en.nav.backAria, exact: true }).click();
   await expect(page).toHaveURL("/study");
   await openFromStudyHub(page);
-  await expect(oneSketched(page, words)).toBeVisible();
+  await expect(metPicture(page, words)).toBeVisible();
   await expect(plusses(page)).toHaveCount(0);
   await expect(drawnIn(page)).toHaveCount(0);
 
@@ -202,10 +231,8 @@ test("on a full page load the new pixels are counted, and none the page came pai
   page,
   signedIn,
 }) => {
-  await page.goto("/wordbook/gallery");
-  await expectHydrated(frame(page).getByRole("button"));
-
-  await seedHistory(signedIn.id, [{ daysAgo: 0, rounds: [right(FOOD[0])] }]);
+  await firstVisit(page, signedIn.id);
+  await meetWords(signedIn.id);
   await page.reload();
 
   await expect(frame(page).getByText(/^\+\d+$/)).toBeVisible();
@@ -216,22 +243,22 @@ test("a second account in the same browser starts on its own first visit", async
   page,
   context,
   baseURL,
+  signedIn,
 }) => {
   const words =
     (await blankTopics()).find((at) => at.topic === TOPIC)?.words ?? 0;
 
   // The first account's visit, nothing met, kept by this browser.
-  await page.goto("/wordbook/gallery");
-  await expectHydrated(frame(page).getByRole("button"));
+  await firstVisit(page, signedIn.id);
 
   const second = await signInNewPlayer(context, baseURL ?? "");
 
-  await seedHistory(second.id, [{ daysAgo: 0, rounds: [right(FOOD[0])] }]);
+  await meetWords(second.id);
   await page.goto("/study");
   await openFromStudyHub(page);
 
   // A first visit draws at once, with no +n.
-  await expect(oneSketched(page, words)).toBeVisible();
+  await expect(metPicture(page, words)).toBeVisible();
   await expect(plusses(page)).toHaveCount(0);
 });
 
@@ -240,10 +267,8 @@ test("with less motion asked for, new pixels are counted but don't draw in", asy
   signedIn,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/wordbook/gallery");
-  await expectHydrated(frame(page).getByRole("button"));
-
-  await seedHistory(signedIn.id, [{ daysAgo: 0, rounds: [right(FOOD[0])] }]);
+  await firstVisit(page, signedIn.id);
+  await meetWords(signedIn.id);
   await page.goto("/study");
   await openFromStudyHub(page);
 
