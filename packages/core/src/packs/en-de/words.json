@@ -2513,8 +2513,8 @@
     "Backrohr"
   ],
   "yard": [
-    "Hausgarten",
-    "Hof",
+    "Hof (am Haus)",
+    "Garten",
     "Hinterhof",
     "Vorgarten"
   ],
@@ -3394,7 +3394,8 @@
   ],
   "charger": [
     "Ladegerät",
-    "Ladekabel"
+    "Netzteil",
+    "Ladestation"
   ],
   "headphones": [
     "Kopfhörer"
@@ -3781,8 +3782,7 @@
     "warnen"
   ],
   "to-wonder": [
-    "sich fragen",
-    "sich überlegen"
+    "sich fragen"
   ],
   "to-cancel": [
     "absagen",
@@ -3952,7 +3952,7 @@
     "bevorzugen",
     "vorziehen",
     "lieber haben",
-    "lieber wollen"
+    "lieber mögen"
   ],
   "to-realize": [
     "erkennen",
@@ -4185,9 +4185,10 @@
     "beruflich"
   ],
   "recent": [
-    "jüngste",
-    "kürzlich",
     "neueste",
+    "jüngste",
+    "kürzliche",
+    "kürzlich",
     "vor Kurzem"
   ],
   "sudden": [
@@ -4203,17 +4204,16 @@
     "wie immer"
   ],
   "main": [
-    "hauptsächlich",
+    "wichtigste",
     "Haupt-",
-    "wichtigste"
+    "hauptsächlich"
   ],
   "similar": [
     "ähnlich"
   ],
   "ancient": [
     "uralt",
-    "antik",
-    "altertümlich"
+    "antik"
   ],
   "wild": [
     "wild"
