@@ -1,7 +1,7 @@
 import { en } from "@fluency-arcade/core/i18n/en";
 import { expect, type Page } from "@playwright/test";
 
-import { chip, settingsChip } from "./fixtures/chips";
+import { chip } from "./fixtures/chips";
 import { gameOver, playToGameOver } from "./fixtures/duel";
 import { test } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";
@@ -71,7 +71,7 @@ test("Wordbies: BACK during a run shows the ready screen, then leaves to ARCADE"
   page,
 }) => {
   await page.goto("/arcade/wordbies");
-  await expectHydrated(settingsChip(page));
+  await expectHydrated(chip(page, en.readyChips.languageLabel));
   await start(page).click();
   await expect(
     page.getByRole("textbox", { name: en.inputLabel }),

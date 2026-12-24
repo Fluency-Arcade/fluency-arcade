@@ -1,8 +1,8 @@
 /*
- * A game's row under START (#859, round 65 option A, boards Rd65AU*) and
- * its SETTINGS pop-up (Rd65ASheet*): pixel chips with an icon from the chip
- * sheet (public/brand/arcade/chip-icons.png: twelve 12×12 art-pixel icons in
- * a row, dark over light), the difficulty's value and dots for its steps.
+ * A game's row under START (#859, round 65 option A, boards Rd65AU*; the
+ * language chip round 75 option C, #1252): pixel chips with an icon from
+ * the chip sheet (public/brand/arcade/chip-icons.png: twelve 12×12
+ * art-pixel icons in a row, dark over light), a value and dots for its steps.
  */
 
 .chips {
@@ -51,16 +51,8 @@
   background-position: 0 0;
 }
 
-.iconSwap {
-  background-position: calc(-36 * var(--ip)) 0;
-}
-
-.iconPick {
-  background-position: calc(-96 * var(--ip)) 0;
-}
-
-.iconSettings {
-  background-position: calc(-120 * var(--ip)) 0;
+.iconSpeech {
+  background-position: calc(-108 * var(--ip)) 0;
 }
 
 .iconHelp {
@@ -249,121 +241,5 @@
     align-self: center;
     padding: var(--ip);
     margin: 0;
-  }
-}
-
-/* ---------- The SETTINGS pop-up (Rd65ASheetDesk) ---------- */
-
-.settingsDialog {
-  max-width: calc(760px * var(--s));
-}
-
-.settingsBody {
-  display: flex;
-  flex-direction: column;
-  gap: calc(16px * var(--s));
-}
-
-.settingRow {
-  display: grid;
-  grid-template-columns: calc(210px * var(--s)) 1fr;
-  gap: calc(16px * var(--s));
-  align-items: center;
-}
-
-.settingName {
-  display: flex;
-  gap: calc(10px * var(--s));
-  align-items: center;
-  font-size: calc(15px * var(--s));
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: calc(2px * var(--s));
-}
-
-.settingValue {
-  padding: 0 calc(8px * var(--s));
-  font-size: calc(14px * var(--s));
-  white-space: nowrap;
-}
-
-/* Nothing in the row applies now: greyed in place, the chosen value pale. */
-.grey .settingName {
-  color: var(--muted);
-}
-
-.grey .settingName .icon {
-  opacity: 0.45;
-}
-
-.grey .settingValue[data-state="on"] {
-  background: var(--track);
-}
-
-.settingsFoot {
-  display: flex;
-  gap: calc(16px * var(--s));
-  align-items: center;
-  justify-content: space-between;
-  margin-top: calc(6px * var(--s));
-}
-
-.settingsKeys {
-  font-size: calc(12px * var(--s));
-  color: var(--muted);
-  letter-spacing: calc(2px * var(--s));
-}
-
-.done {
-  padding: calc(10px * var(--s)) calc(30px * var(--s));
-  font-size: calc(20px * var(--s));
-  letter-spacing: calc(2px * var(--s));
-}
-
-/* Touch screens have no keys to point at. */
-@media (hover: none) {
-  .settingsKeys {
-    display: none;
-  }
-}
-
-/* A phone (Rd65ASheetPhone): each label over its values, DONE across. */
-@media (width < 600px) {
-  .settingsDialog {
-    gap: 16px;
-    padding: 20px 18px 22px;
-  }
-
-  .settingsBody {
-    gap: 12px;
-  }
-
-  .settingRow {
-    grid-template-columns: 1fr;
-    gap: 6px;
-  }
-
-  .settingName {
-    gap: 8px;
-    font-size: 13px;
-    letter-spacing: 1.5px;
-  }
-
-  .settingValue {
-    min-height: 42px;
-    padding: 0 4px;
-    font-size: 11px;
-    letter-spacing: 1px;
-    white-space: normal;
-    border-width: 3px;
-  }
-
-  .settingValue + .settingValue {
-    margin-inline-start: -3px;
-  }
-
-  .settingsFoot {
-    flex-direction: column;
-    align-items: stretch;
   }
 }

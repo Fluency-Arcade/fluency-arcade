@@ -2,8 +2,11 @@ import {
   letterCount,
   maskedAnswer,
 } from "@fluency-arcade/core/features/wordbies/wordbiesHints";
+import type { WordbiesMode } from "@fluency-arcade/core/features/wordbies/wordbiesMode";
+import { withWordChoices } from "@fluency-arcade/core/game/minigames/multiple-choice/multipleChoiceRounds";
 import { wordStrikeRules } from "@fluency-arcade/core/game/minigames/word-strike/wordStrikeRounds";
-import type { AnswerBy, Direction } from "@fluency-arcade/core/game/types";
+import type { Direction, Round } from "@fluency-arcade/core/game/types";
+import { findItem } from "@fluency-arcade/core/packs/index";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 
@@ -21,24 +24,27 @@ const halfShown = (answer: string) =>
 /**
  * Wordbies' HOW TO PLAY steps, drawn with the run's own parts and the pack's
  * first word, as a run deals it (Word Strike's round, in the chosen
- * direction): a Wordbie walking in with its tag, the answer typed, and, with
- * TYPE, the tag filling in a letter at a time (PICK's tags never do, #977).
+ * direction): a Wordbie walking in with its tag, the answer typed, or on
+ * EASY picked from four as a run deals them (#1252), and, on
+ * NORMAL, the tag filling in a letter at a time (EASY's picks and HARD's
+ * tags never do, #977, #1252).
  */
 export function WordbiesSteps({
   pack,
   direction,
-  answerBy,
+  mode,
 }: {
   pack: LanguagePack;
   direction: Direction;
-  answerBy: AnswerBy;
+  mode: WordbiesMode;
 }) {
   const t = useTranslations();
 
-  const { prompt, reveal } = wordStrikeRules.sampleRound(pack, {
+  const round = wordStrikeRules.sampleRound(pack, {
     direction,
     difficulty: "normal",
   });
+  const { prompt, reveal } = round;
 
   return (
     <>
@@ -52,19 +58,8 @@ export function WordbiesSteps({
           </span>
         }
       />
-      <HowToStep
-        n={2}
-        text={t("wordbies.howTo.steps.1")}
-        visual={
-          <>
-            <span className={tm.stepInput} lang={reveal.lang} dir={reveal.dir}>
-              {reveal.text}
-            </span>
-            <span className={tm.stepKey}>{t("enterKey")}</span>
-          </>
-        }
-      />
-      {answerBy === "type" && (
+      <AnswerStep pack={pack} direction={direction} round={round} mode={mode} />
+      {mode.letters && (
         <HowToStep
           n={3}
           text={t("wordbies.howTo.steps.2")}
@@ -81,5 +76,63 @@ export function WordbiesSteps({
         />
       )}
     </>
+  );
+}
+
+/**
+ * Step 2: the answer typed and ENTER, or on EASY the right one of the four
+ * a run deals, marked, as Ticket office's EASY step shows it (#1252): the
+ * wrong ones can be long ("to cross (a road or river)"), and four don't fit
+ * the step's box at a readable size.
+ */
+function AnswerStep({
+  pack,
+  direction,
+  round,
+  mode,
+}: {
+  pack: LanguagePack;
+  direction: Direction;
+  round: Round;
+  mode: WordbiesMode;
+}) {
+  const t = useTranslations();
+  const { reveal } = round;
+  const word = findItem(pack, round.itemId);
+  // The right one as the pick shows it, not the reveal's "水 / みず".
+  const picked =
+    mode.answerBy === "pick" && word?.kind === "word"
+      ? withWordChoices(pack, word, round, direction).options?.find((o) =>
+          round.accepted.includes(o),
+        )
+      : undefined;
+
+  return picked ? (
+    <HowToStep
+      n={2}
+      text={t("wordbies.howTo.pickStep")}
+      visual={
+        <span
+          lang={reveal.lang}
+          dir={reveal.dir}
+          className={`${tm.stepChip} ${tm.stepChipOn} ${w.stepPick}`}
+        >
+          {picked}
+        </span>
+      }
+    />
+  ) : (
+    <HowToStep
+      n={2}
+      text={t("wordbies.howTo.steps.1")}
+      visual={
+        <>
+          <span className={tm.stepInput} lang={reveal.lang} dir={reveal.dir}>
+            {reveal.text}
+          </span>
+          <span className={tm.stepKey}>{t("enterKey")}</span>
+        </>
+      }
+    />
   );
 }

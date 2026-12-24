@@ -1,6 +1,7 @@
 import { en } from "@fluency-arcade/core/i18n/en";
 import { expect, type Locator, type Page } from "@playwright/test";
 
+import { setChip } from "./fixtures/chips";
 import { test } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";
 import { t } from "./fixtures/text";
@@ -67,6 +68,16 @@ test("the spoken games show the headphones mark on their card and ready screen, 
     await expectHydrated(page.getByRole("button", { name: en.start }));
     await expect(mark(page)).toHaveCount(shows ? 1 : 0);
   }
+});
+
+test("Wordbies' card reads its difficulty and the language it is answered in, as its chips set them (#1252)", async ({
+  page,
+}) => {
+  await page.goto("/arcade/wordbies");
+  await setChip(page, en.difficulty.label, en.difficulty.names.hard);
+  await setChip(page, en.readyChips.languageLabel, "ENGLISH");
+  await page.goto("/arcade");
+  await expect(card(page, en.wordbies.title)).toContainText("HARD · ENGLISH");
 });
 
 test("Single player's old addresses land on the ARCADE page", async ({

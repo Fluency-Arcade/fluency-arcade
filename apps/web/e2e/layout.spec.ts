@@ -1273,12 +1273,12 @@ for (const meta of listPacks()) {
       .addCookies([
         { name: PACK_COOKIE, value: meta.id, domain: "localhost", path: "/" },
       ]);
-    // ANSWER BY set to PICK, as the SETTINGS pop-up stores it.
+    // EASY, which picks from four (#1252), as the difficulty chip stores it.
     await page.addInitScript(
       (key) => {
-        localStorage.setItem(key, "pick");
+        localStorage.setItem(key, "easy");
       },
-      gameSettingKey(SETTING_KEYS.answerBy, "wordbies"),
+      gameSettingKey(SETTING_KEYS.difficulty, "wordbies"),
     );
     await page.setViewportSize({ width: 320, height: 568 });
     await page.goto("/arcade/wordbies");

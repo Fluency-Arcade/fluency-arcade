@@ -124,9 +124,12 @@ export function useWordbies(
     };
   }, [phase]);
 
-  /** START on the ready screen, or play again after game over. */
+  /** START on the ready screen, or play again after game over: typed, its tags filling in, at its difficulty's pace (the web's modes are #1252). */
   const start = () =>
-    dispatch({ type: "countdown", difficulty, answerBy: "type" });
+    dispatch({
+      type: "countdown",
+      mode: { pace: difficulty, answerBy: "type", letters: true },
+    });
 
   /** BACK to the ready screen (#1175); the screen sends the run first, as leaving does. */
   const ready = () => dispatch({ type: "ready" });

@@ -1,21 +1,15 @@
 import { en } from "@fluency-arcade/core/i18n/en";
 import { expect, type Locator, type Page } from "@playwright/test";
 
-import {
-  chip,
-  closeSettings,
-  openSettings,
-  settingRow,
-  settingsChip,
-  settingValue,
-} from "./fixtures/chips";
+import { chip, settingsChip } from "./fixtures/chips";
 import { test } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";
+import { t } from "./fixtures/text";
 
 /**
  * An arcade game's ready screen (#859): under START only the difficulty,
- * SETTINGS and ?, with the rest in a SETTINGS pop-up; nothing moves as a
- * setting changes, and START sits in one spot in all five games. Played as
+ * Wordbies' language chip (#1252) and ?, no SETTINGS; nothing moves as a
+ * chip steps, and START sits in one spot in all five games. Played as
  * a guest.
  */
 
@@ -28,11 +22,20 @@ async function box(locator: Locator) {
   return b && [b.x, b.y, b.width, b.height].map(Math.round);
 }
 
-/** START and the row under it, where they sit. */
+/** Wordbies' graveyard, and the answer strip under it. */
+const graveyard = (page: Page) =>
+  page.getByRole("list", { name: en.wordbies.sceneAria }).locator("xpath=..");
+const strip = (page: Page) =>
+  graveyard(page).locator("xpath=following-sibling::*[1]");
+
+/** START, the row under it, and Wordbies' graveyard and answer strip, where they sit. */
 const readyBoxes = async (page: Page) => [
   await box(start(page)),
+  await box(graveyard(page)),
+  await box(strip(page)),
   await box(chip(page, en.difficulty.label)),
-  await box(settingsChip(page)),
+  await box(chip(page, en.readyChips.languageLabel)),
+  await box(page.getByRole("button", { name: en.readyChips.howToAria })),
 ];
 
 async function openReady(page: Page, url: string) {
@@ -40,36 +43,38 @@ async function openReady(page: Page, url: string) {
   await expectHydrated(chip(page, en.difficulty.label));
 }
 
-test("nothing moves as the settings change, under START or in SETTINGS", async ({
-  page,
-}) => {
+test("nothing moves as the chips step under START", async ({ page }) => {
   await openReady(page, "/arcade/wordbies");
   const before = await readyBoxes(page);
   const difficulty = chip(page, en.difficulty.label);
 
-  // The difficulty steps round its three values; its chip keeps its width.
+  // The difficulty steps round its three values; its chip keeps its width, and the graveyard and strip stay put, EASY's four as tall as the typed row (#1252).
   for (const name of ["HARD", "EASY", "NORMAL"] as const) {
     await difficulty.click();
     await expect(difficulty).toHaveAccessibleName(new RegExp(name));
     expect(await readyBoxes(page)).toEqual(before);
   }
 
-  await openSettings(page);
-  const dialog = page.getByRole("dialog");
-  const height = (await dialog.boundingBox())?.height;
+  // The language chip steps between the two languages; its chip keeps the wider name's width, and the answer line follows it.
+  const language = chip(page, en.readyChips.languageLabel);
+  const field = page.getByRole("textbox", { name: en.inputLabel });
 
-  await settingRow(page, en.readyChips.directionLabel)
-    .getByRole("radio")
-    .last()
-    .click();
-  await settingValue(
-    page,
-    en.readyChips.answerByLabel,
-    en.readyChips.answerBy.pick,
-  ).click();
-  expect((await dialog.boundingBox())?.height).toBe(height);
-  await closeSettings(page);
+  await expect(language).toHaveAccessibleName(/SPANISH/);
+  await expect(field).toHaveAttribute(
+    "placeholder",
+    t("hintTypeIn", { language: "Spanish" }),
+  );
+  await language.click();
+  await expect(language).toHaveAccessibleName(/ENGLISH/);
+  await expect(field).toHaveAttribute(
+    "placeholder",
+    t("hintTypeIn", { language: "English" }),
+  );
   expect(await readyBoxes(page)).toEqual(before);
+  await language.click();
+  await expect(language).toHaveAccessibleName(/SPANISH/);
+  expect(await readyBoxes(page)).toEqual(before);
+  await expect(settingsChip(page)).toHaveCount(0);
 });
 
 test("START sits in the same spot in all five games", async ({ page }) => {
@@ -87,31 +92,25 @@ test("START sits in the same spot in all five games", async ({ page }) => {
   }
 });
 
-test("the ready screen's keys: 1 steps the difficulty, 2 opens SETTINGS, its own keys step its rows", async ({
+test("the ready screen's keys: 1 steps the difficulty, 2 Wordbies' language", async ({
   page,
   isMobile,
 }) => {
   test.skip(isMobile, "The number keys are for a keyboard.");
   await openReady(page, "/arcade/wordbies");
   const difficulty = chip(page, en.difficulty.label);
-  const direction = settingRow(page, en.readyChips.directionLabel).getByRole(
-    "radio",
-  );
+  const language = chip(page, en.readyChips.languageLabel);
 
   await page.keyboard.press("1");
   await expect(difficulty).toHaveAccessibleName(/HARD/);
+  await expect(language).toHaveAccessibleName(/SPANISH/);
   await page.keyboard.press("2");
-  await expect(page.getByRole("dialog")).toBeVisible();
-  // In the pop-up, 1 steps its first row, not the difficulty.
-  await expect(direction.first()).toBeChecked();
-  await page.keyboard.press("1");
-  await expect(direction.last()).toBeChecked();
-  await page.keyboard.press("Escape");
-  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(language).toHaveAccessibleName(/ENGLISH/);
   await expect(difficulty).toHaveAccessibleName(/HARD/);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(page).toHaveURL("/arcade/wordbies");
 
-  // Ticket office (#1248) and Dance-off (#1250) have their own difficulty, which sets how they are answered, so no SETTINGS: 1 steps it, 2 opens nothing.
+  // Ticket office (#1248) and Dance-off (#1250) have their own difficulty, which sets how they are answered, so their row has no language chip: 1 steps it, 2 does nothing.
   for (const url of ["/arcade/ticket-office", "/arcade/dance-off"]) {
     await openReady(page, url);
     await expect(difficulty).toHaveAccessibleName(/NORMAL/);
@@ -151,5 +150,59 @@ test("Dance-off's answer row follows the difficulty, and nothing else on the flo
     await expect(picks).toHaveCount(picked ? 4 : 0);
     await expect(built).toHaveCount(picked ? 0 : 1);
     expect(await box(replay)).toEqual(spot);
+  }
+});
+
+test("Wordbies' HOW TO PLAY follows the difficulty: EASY picks from four, NORMAL's tag fills in, HARD's never does (#1252)", async ({
+  page,
+}) => {
+  await openReady(page, "/arcade/wordbies");
+  const difficulty = chip(page, en.difficulty.label);
+  const dialog = page.getByRole("dialog");
+  const steps = async () => {
+    await page.getByRole("button", { name: en.readyChips.howToAria }).click();
+    await expect(dialog.getByRole("listitem").first()).toBeVisible();
+    const texts = await dialog.getByRole("listitem").allInnerTexts();
+
+    await dialog.getByRole("button", { name: en.title.close }).click();
+    await expect(dialog).toHaveCount(0);
+
+    return texts.join("\n");
+  };
+
+  // NORMAL, the first visit's: typed, and the tag fills in.
+  let shown = await steps();
+
+  expect(shown).toContain(en.wordbies.howTo.steps[1]);
+  expect(shown).toContain(en.wordbies.howTo.steps[2]);
+
+  await difficulty.click();
+  await expect(difficulty).toHaveAccessibleName(/HARD/);
+  shown = await steps();
+  expect(shown).toContain(en.wordbies.howTo.steps[1]);
+  expect(shown).not.toContain(en.wordbies.howTo.steps[2]);
+
+  await difficulty.click();
+  await expect(difficulty).toHaveAccessibleName(/EASY/);
+  shown = await steps();
+  expect(shown).toContain(en.wordbies.howTo.pickStep);
+  expect(shown).not.toContain(en.wordbies.howTo.steps[1]);
+  expect(shown).not.toContain(en.enterKey);
+
+  // The marked answer lies wholly inside its box (a guest plays Spanish, whose answers are long).
+  await page.getByRole("button", { name: en.readyChips.howToAria }).click();
+  const picked = dialog.getByRole("listitem").nth(1).locator("[lang]");
+
+  await expect(picked).toBeVisible();
+  const [inner, outer] = await Promise.all([
+    picked.boundingBox(),
+    picked.locator("xpath=..").boundingBox(),
+  ]);
+
+  expect(inner && outer).toBeTruthy();
+
+  if (inner && outer) {
+    expect(inner.x).toBeGreaterThanOrEqual(outer.x);
+    expect(inner.x + inner.width).toBeLessThanOrEqual(outer.x + outer.width);
   }
 });

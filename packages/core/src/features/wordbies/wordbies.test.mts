@@ -20,8 +20,9 @@ import {
   type WordbiesState,
 } from "./wordbies.ts";
 import { inDanger } from "./wordbiesDanger.ts";
-import { hintLetters } from "./wordbiesHints.ts";
+import { heldTag, hintLetters } from "./wordbiesHints.ts";
 import { picksFor, struckAnswer } from "./wordbiesMatch.ts";
+import { wordbiesMode } from "./wordbiesMode.ts";
 import { waveOf } from "./wordbiesWaves.ts";
 
 const round = (id: string): Round => ({
@@ -40,7 +41,7 @@ const play = (...actions: WordbiesAction[]): WordbiesState =>
 
 /** A run that started at 0 ms, through the countdown. */
 const started: WordbiesAction[] = [
-  { type: "countdown", difficulty: "normal", answerBy: "type" },
+  { type: "countdown", mode: wordbiesMode("normal") },
   { type: "start", at: 0 },
 ];
 
@@ -104,7 +105,7 @@ describe("waveOf", () => {
 describe("a run's difficulty and ANSWER BY", () => {
   it("set how fast its Wordbies walk and how far apart they set off", () => {
     const s = play(
-      { type: "countdown", difficulty: "easy", answerBy: "pick" },
+      { type: "countdown", mode: wordbiesMode("easy") },
       { type: "start", at: 0 },
       { type: "spawn", round: round("night"), at: 0 },
       // Not yet due: wave 1's gap is 2.835 s on EASY with PICK.
@@ -303,9 +304,45 @@ describe("answering", () => {
   });
 });
 
+describe("typing on HARD (#1252)", () => {
+  const hard: WordbiesAction[] = [
+    { type: "countdown", mode: wordbiesMode("hard") },
+    { type: "start", at: 0 },
+    { type: "spawn", round: round("night"), at: 0 },
+  ];
+  // night walks 14 s at NORMAL's pace: past half its walk at 10 s, when NORMAL's tag would show letters.
+  const late = 10_000;
+
+  it("walks at NORMAL's pace, its tag never filling in, so a late knockout still scores 1", () => {
+    const s = play(...hard, { type: "clock", at: late });
+
+    assert.deepEqual(
+      s.walking.map((w) => [w.walkMs, hintLetters(w, late)]),
+      [[14_000, 0]],
+    );
+    assert.equal(
+      play(...hard, { type: "answer", hit: 1, given: "night!", at: late })
+        .score,
+      1,
+    );
+  });
+
+  it("still shows the answer on the red tag at Stik", () => {
+    const s = play(...hard, { type: "clock", at: 14_000 });
+
+    assert.deepEqual(
+      s.reached.map((r) => heldTag(r.wordbie).text),
+      ["night!"],
+    );
+  });
+});
+
 describe("answering by PICK (#977)", () => {
   const picking: WordbiesAction[] = [
-    { type: "countdown", difficulty: "normal", answerBy: "pick" },
+    {
+      type: "countdown",
+      mode: { pace: "normal", answerBy: "pick", letters: false },
+    },
     { type: "start", at: 0 },
     { type: "spawn", round: round("night"), at: 0 },
     { type: "spawn", round: round("moon"), at: 2_100 },
@@ -856,7 +893,7 @@ describe("ready, BACK from a run to its ready screen (#1175)", () => {
 
   it("ignores the countdown's late beat and GO once BACK has left it", () => {
     const ready = play(
-      { type: "countdown", difficulty: "normal", answerBy: "type" },
+      { type: "countdown", mode: wordbiesMode("normal") },
       { type: "ready" },
     );
 

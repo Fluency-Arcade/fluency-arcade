@@ -29,7 +29,10 @@ const PLAY: Record<
   },
   gap: { href: "/study/session?type=gap-guard", game: "study" },
   listening: { href: gameHref("listening"), game: "listening" },
-  typing: { href: `${gameHref(WORDBIES_ID)}?answer=type`, game: "wordbies" },
+  typing: {
+    href: `${gameHref(WORDBIES_ID)}?difficulty=normal`,
+    game: "wordbies",
+  },
 };
 
 /** TRIPS YOU UP (#592): the weak way's name over its share right and the rest's, and PLAY into a game that practises it. */

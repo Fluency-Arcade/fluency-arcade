@@ -57,7 +57,10 @@ const play = (state: WordbiesState, ...actions: WordbiesAction[]) =>
 const started = () =>
   play(
     initialWordbies(null),
-    { type: "countdown", difficulty: "normal", answerBy: "type" },
+    {
+      type: "countdown",
+      mode: { pace: "normal", answerBy: "type", letters: true },
+    },
     { type: "start", at: 0 },
   );
 
@@ -86,8 +89,7 @@ describe("beatActions", () => {
   it("sends none before GO, while there is no draw", () => {
     const counting = play(initialWordbies(null), {
       type: "countdown",
-      difficulty: "normal",
-      answerBy: "type",
+      mode: { pace: "normal", answerBy: "type", letters: true },
     });
 
     assert.deepEqual(beatActions(counting, 0, pack, null), []);

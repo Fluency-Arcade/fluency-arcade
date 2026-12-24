@@ -2,6 +2,7 @@
 
 import { AVALANCHE, RULES } from "@fluency-arcade/core/config/game";
 import { LETTER_SOUP } from "@fluency-arcade/core/config/letterSoup";
+import { wordbiesMode } from "@fluency-arcade/core/features/wordbies/wordbiesMode";
 import type { Difficulty } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
@@ -12,7 +13,6 @@ import { type AnyMinigame, isRoundMinigame } from "@/game/types";
 import { SoupSteps } from "../letter-soup/SoupSteps";
 import { FindMyLevel } from "../level-check/FindMyLevel";
 import { WordbiesSteps } from "../wordbies/WordbiesSteps";
-import { useAnswerBy } from "./answerSettings";
 import { useSoloSettings } from "./soloSettings";
 
 import tm from "../../components/title.module.css";
@@ -64,22 +64,27 @@ export function MinigameHowTo({
   );
 }
 
-/** Wordbies' HOW TO PLAY: its steps, drawn with the run's parts, its rule and FIND MY LEVEL. */
+/** Wordbies' HOW TO PLAY at the chosen difficulty (#1252): its steps, drawn with the run's parts, its rule and FIND MY LEVEL. */
 export function WordbiesHowTo({
   pack,
+  difficulty,
   signedIn,
 }: {
   pack: LanguagePack;
+  difficulty: Difficulty;
   signedIn: boolean;
 }) {
   const t = useTranslations();
   const { direction } = useSoloSettings();
-  const answerBy = useAnswerBy("wordbies").value;
 
   return (
     <HowToBody
       steps={
-        <WordbiesSteps pack={pack} direction={direction} answerBy={answerBy} />
+        <WordbiesSteps
+          pack={pack}
+          direction={direction}
+          mode={wordbiesMode(difficulty)}
+        />
       }
       rules={[t("wordbies.howTo.rule")]}
       findMyLevel={<FindMyLevel packId={pack.meta.id} signedIn={signedIn} />}

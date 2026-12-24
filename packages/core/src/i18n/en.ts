@@ -493,20 +493,17 @@ export const en = {
     chipAria: "{label}: {value}. Press to change.",
     /** The chip that opens HOW TO PLAY. */
     howToAria: "How to play",
-    /** The chip that opens the SETTINGS pop-up (#859), and the pop-up's title. */
+    /** The phone app's SETTINGS chip, which opens its pop-up, and the pop-up's title (#859). */
     settings: "SETTINGS",
     /** The SETTINGS pop-up's button that closes it. */
     done: "DONE",
     /** START's key tag on a desktop (#859). */
     enterKey: "ENTER",
-    /** The SETTINGS pop-up's keys line on a desktop; `n` is how many rows it has. */
-    keys: "{n, plural, one {1 CHANGES THE ROW} other {1–{n} CHANGE A ROW}} · ← → PICK · ESC CLOSES",
-    /** Wordbies' direction chip: the base and target codes, from → to. */
+    /** The phone app's Wordbies direction row: the base and target codes, from → to. */
     direction: "{from} → {to}",
     directionLabel: "Direction",
-    /** ANSWER BY (#839): how a game's rounds are answered. */
-    answerByLabel: "Answer by",
-    answerBy: { type: "TYPE", pick: "PICK", build: "BUILD" },
+    /** Wordbies' language chip (#1252): the language answered in. */
+    languageLabel: "Answer in",
     /** The × on Avalanche run's grammar point chip (#1031), which goes back to the player's own settings: the point's form and name. */
     grammarClear: "Stop playing only {form} {name}",
   },
@@ -523,6 +520,8 @@ export const en = {
         "Answer with its translation before it reaches Stik",
         "Wait and its tag fills in, a letter at a time; then it scores nothing",
       ],
+      /** Step 2 on EASY, which picks from four (#1252). */
+      pickStep: "Pick its translation from four before it reaches Stik",
       rule: "A Wordbie that reaches Stik breaks a heart. Each wave is bigger and faster.",
     },
     wave: "WAVE {n}",
