@@ -11,7 +11,7 @@ import { en } from "@fluency-arcade/core/i18n/en";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import { expect, type Page } from "@playwright/test";
 
-import { openSettings, settingValue } from "./fixtures/chips";
+import { chip, chipName } from "./fixtures/chips";
 import { PACK } from "./fixtures/guest";
 import { right, seedHistory, WORDS, wrong } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
@@ -30,8 +30,8 @@ import { group, openWordbook, wordRow } from "./fixtures/wordbook";
  * the charts' oldest bar named by its own week.
  */
 
-/** Wordbies' remembered ANSWER BY. */
-const ANSWER_BY_KEY = gameSettingKey(SETTING_KEYS.answerBy, "wordbies");
+/** Wordbies' remembered difficulty. */
+const DIFFICULTY_KEY = gameSettingKey(SETTING_KEYS.difficulty, "wordbies");
 
 const focus = (page: Page) =>
   page.getByRole("region", { name: en.wordbook.focus.title });
@@ -197,20 +197,12 @@ test("TRIPS YOU UP names the weak way with both shares, and PLAY opens Wordbies 
   await expectHydrated(play);
   await play.click();
   await expect(page).toHaveURL(/\/arcade\/wordbies$/);
-  await openSettings(page);
-  await expect(
-    settingValue(
-      page,
-      en.readyChips.directionLabel,
-      t("readyChips.direction", {
-        from: target.code.toUpperCase(),
-        to: base.code.toUpperCase(),
-      }),
-    ),
-  ).toBeChecked();
+  await expect(chip(page, en.readyChips.languageLabel)).toHaveAccessibleName(
+    chipName(en.readyChips.languageLabel, base.name.toUpperCase()),
+  );
 });
 
-test("TRIPS YOU UP names TYPING when typed trails picked on the same words, and PLAY puts ANSWER BY on TYPE", async ({
+test("TRIPS YOU UP names TYPING when typed trails picked on the same words, and PLAY puts Wordbies on NORMAL, which types", async ({
   page,
   signedIn,
 }) => {
@@ -227,8 +219,8 @@ test("TRIPS YOU UP names TYPING when typed trails picked on the same words, and 
   ]);
   await openWordbook(page);
   await page.evaluate(
-    ([key]) => localStorage.setItem(key, "pick"),
-    [ANSWER_BY_KEY],
+    ([key]) => localStorage.setItem(key, "easy"),
+    [DIFFICULTY_KEY],
   );
 
   const part = focus(page).getByRole("group", {
@@ -250,34 +242,24 @@ test("TRIPS YOU UP names TYPING when typed trails picked on the same words, and 
   await expectHydrated(play);
   await play.click();
   await expect(page).toHaveURL(/\/arcade\/wordbies$/);
-  await openSettings(page);
-  await expect(
-    settingValue(
-      page,
-      en.readyChips.answerByLabel,
-      en.readyChips.answerBy.type,
-    ),
-  ).toBeChecked();
+  await expect(chip(page, en.difficulty.label)).toHaveAccessibleName(
+    chipName(en.difficulty.label, en.difficulty.names.normal),
+  );
 });
 
-test("Wordbies ignores an unknown ?answer= and drops it from the address", async ({
+test("Wordbies ignores an unknown ?difficulty= and drops it from the address", async ({
   page,
 }) => {
   await page.goto("/arcade/wordbies");
   await page.evaluate(
-    ([key]) => localStorage.setItem(key, "pick"),
-    [ANSWER_BY_KEY],
+    ([key]) => localStorage.setItem(key, "easy"),
+    [DIFFICULTY_KEY],
   );
-  await page.goto("/arcade/wordbies?answer=bogus");
+  await page.goto("/arcade/wordbies?difficulty=bogus");
   await expect(page).toHaveURL(/\/arcade\/wordbies$/);
-  await openSettings(page);
-  await expect(
-    settingValue(
-      page,
-      en.readyChips.answerByLabel,
-      en.readyChips.answerBy.pick,
-    ),
-  ).toBeChecked();
+  await expect(chip(page, en.difficulty.label)).toHaveAccessibleName(
+    chipName(en.difficulty.label, en.difficulty.names.easy),
+  );
 });
 
 test("MIXED UP shows the pair mixed up most, and STUDY opens study mode on every mixed-up word", async ({

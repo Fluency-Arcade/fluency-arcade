@@ -7,7 +7,7 @@ import {
 } from "@fluency-arcade/core/packs/index";
 import { expect, type Page } from "@playwright/test";
 
-import { chip, openSettings, settingRow, settingsChip } from "./fixtures/chips";
+import { chip, settingsChip } from "./fixtures/chips";
 import { test as guest } from "./fixtures/guest";
 import { right, seedHistory, WORDS } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
@@ -15,7 +15,7 @@ import { test as signedIn } from "./fixtures/signedIn";
 
 /**
  * The arcade's words (#1247): difficulty no longer picks them, so no arcade
- * game has TOPIC or WORDS FROM, and Avalanche run has no SETTINGS. A guest
+ * game has TOPIC or WORDS FROM, and no web game has SETTINGS (#1252). A guest
  * deals the pack's tier 1 words; an account's START waits for its Wordbook.
  */
 
@@ -24,13 +24,6 @@ async function openReady(page: Page, url: string) {
   await page.goto(url);
   await expectHydrated(chip(page, en.difficulty.label));
 }
-
-/** The open SETTINGS pop-up's rows, by name. */
-const rowNames = (page: Page) =>
-  page
-    .getByRole("dialog")
-    .getByRole("radiogroup")
-    .evaluateAll((rows) => rows.map((row) => row.getAttribute("aria-label")));
 
 guest.describe("Korean", () => {
   guest.use({ guestPack: "ko-en", voiceLang: "ko-KR" });
@@ -78,19 +71,19 @@ guest.describe("Korean", () => {
   );
 
   guest(
-    "Dance-off has no SETTINGS, and Wordbies' SETTINGS have no TOPIC",
+    "Dance-off and Wordbies have no SETTINGS, and Wordbies' row no TOPIC",
     async ({ page }) => {
-      // Dance-off is played by its difficulty (#1250).
+      // Dance-off and Wordbies are played by their difficulty (#1250, #1252).
       await openReady(page, "/arcade/dance-off");
       await expect(settingsChip(page)).toHaveCount(0);
 
       await openReady(page, "/arcade/wordbies");
-      await openSettings(page);
-      expect(await rowNames(page)).toEqual([
-        en.readyChips.directionLabel,
-        en.readyChips.answerByLabel,
-      ]);
-      await expect(settingRow(page, en.topics.label)).toHaveCount(0);
+      await expect(settingsChip(page)).toHaveCount(0);
+      await expect(
+        page
+          .getByRole("group", { name: en.readyChips.label })
+          .getByRole("button"),
+      ).toHaveText([/NORMAL/, /KOREAN/, ""]);
     },
   );
 });
