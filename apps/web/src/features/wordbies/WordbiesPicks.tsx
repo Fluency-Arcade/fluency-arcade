@@ -11,7 +11,10 @@ import { useRef } from "react";
 
 import { WordWithReading } from "@/components/LangSpan";
 import { ChoiceButton } from "@/components/ui/ChoiceButton";
-import { useChoiceKeys } from "@/game/minigames/shared/ChoiceControls";
+import {
+  textRoom,
+  useChoiceKeys,
+} from "@/game/minigames/shared/ChoiceControls";
 import { FIT_STEPS_CHOICE, useFitText } from "@/lib/useFitText";
 
 import { WordbiesInput } from "./WordbiesInput";
@@ -68,7 +71,7 @@ function WordbiesPicks({
   const t = useTranslations();
 
   const rowRef = useRef<HTMLDivElement>(null);
-  const buttonRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const textRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const { phase, wrongKey } = state;
   const front = picksFor(state);
   const options = front?.round.options ?? BLANK;
@@ -78,11 +81,11 @@ function WordbiesPicks({
     onAnswer(option);
   };
 
-  // One shared size for the row, as a duel's choices have.
+  // One shared size for the row, as a duel's choices have, measured inside
+  // the buttons' padding as theirs are (#1277).
   useFitText(
-    () =>
-      buttonRefs.current.filter((el): el is HTMLButtonElement => el != null),
-    () => buttonRefs.current[0]?.clientWidth ?? 0,
+    () => textRefs.current.filter((el): el is HTMLSpanElement => el != null),
+    () => textRoom(textRefs.current[0]?.parentElement),
     [front?.id],
     FIT_STEPS_CHOICE,
   );
@@ -101,8 +104,8 @@ function WordbiesPicks({
           {options.map((option, i) => (
             <ChoiceButton
               key={`${String(front?.id)}-${String(i)}`}
-              ref={(el) => {
-                buttonRefs.current[i] = el;
+              textRef={(el) => {
+                textRefs.current[i] = el;
               }}
               keyNumber={i + 1}
               mark={option === struck ? "wrong" : undefined}
