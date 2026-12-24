@@ -273,6 +273,28 @@
   align-self: center;
 }
 
+/* MIXED UP (#1212): two words with their meanings, which may wrap; the row, the skeleton's too, holds two lines of them (three on a narrow phone, below). */
+.pairRow {
+  min-height: calc(2 * 1.2 * 16px * var(--s) + 4px + 1.2 * 12px * var(--s));
+}
+
+.pairWords {
+  font-family: var(--font-words);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.pairMeaning {
+  font-size: calc(13px * var(--s));
+  color: var(--muted);
+}
+
+/* RIGHT BUT SLOW's slowest word, in its figure line. */
+.slowWord {
+  font-family: var(--font-words);
+  letter-spacing: 0;
+}
+
 /* ---------- PROGRESS ---------- */
 
 .counts {
@@ -500,6 +522,10 @@
     min-height: calc(
       2 * 1.2 * 16px * var(--s) + 4px + 2 * 1.2 * 12px * var(--s)
     );
+  }
+
+  .pairRow {
+    min-height: calc(3 * 1.2 * 16px * var(--s) + 4px + 1.2 * 12px * var(--s));
   }
 }
 

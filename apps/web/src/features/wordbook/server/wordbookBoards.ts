@@ -2,7 +2,9 @@ import {
   answerTimeMs,
   dueItems,
 } from "@fluency-arcade/core/features/wordbook/dueToday";
+import { mixedUpPairs } from "@fluency-arcade/core/features/wordbook/mixedUp";
 import { progressWeeks } from "@fluency-arcade/core/features/wordbook/progressWeeks";
+import { slowWords } from "@fluency-arcade/core/features/wordbook/slowWords";
 import { troubleWords } from "@fluency-arcade/core/features/wordbook/troubleWords";
 import { weakestTopic } from "@fluency-arcade/core/features/wordbook/weakestTopic";
 import { weakWay } from "@fluency-arcade/core/features/wordbook/weakWay";
@@ -17,7 +19,7 @@ import {
 
 import { readAnswerRows } from "@/features/study/server/data/due";
 
-import { readWayRows } from "./data/wayRows";
+import { readRecentRows } from "./data/recentRows";
 
 import "server-only";
 
@@ -40,7 +42,7 @@ async function readLabelled(
 }
 
 /**
- * FOCUS TODAY and PROGRESS for an account in one pack (#599, #661, #1033, #592), for the
+ * FOCUS TODAY and PROGRESS for an account in one pack (#599, #661, #1033, #592, #1212), for the
  * `/wordbook` page and the mobile app's Wordbook route (#691), worked out
  * from its round log on read with the Wordbook's labels: nothing is stored.
  * `answers` is the log when the caller has already started that read. The
@@ -52,10 +54,12 @@ export async function readWordbookBoards(
   answers?: Promise<TimedAnswerRow[]>,
 ): Promise<WordbookBoards> {
   const now = new Date();
-  const [{ pack, known, rows, items }, ways] = await Promise.all([
+  const [{ pack, known, rows, items }, recent] = await Promise.all([
     readLabelled(userId, packId, now, answers),
-    readWayRows(userId, packId, now),
+    readRecentRows(userId, packId, now),
   ]);
+  const slow = slowWords(pack, recent, now);
+  const slowest = slow.at(0);
 
   return {
     weeks: progressWeeks(rows, now),
@@ -68,10 +72,12 @@ export async function readWordbookBoards(
             trouble: troubleWords(rows),
             weakTopic: weakestTopic(pack, rows, items),
             weakWay: weakWay(
-              ways.filter((r) => known.has(r.itemId)),
+              recent.filter((r) => known.has(r.itemId)),
               now,
               { gaps: askableGaps(pack).length > 0 },
             ),
+            mixedUp: mixedUpPairs(pack, recent, now).at(0) ?? null,
+            slow: slowest ? { count: slow.length, slowest } : null,
           },
   };
 }

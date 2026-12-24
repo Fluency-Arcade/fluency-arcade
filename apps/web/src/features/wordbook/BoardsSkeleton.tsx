@@ -41,12 +41,20 @@ function TroubleBoxSkeleton() {
   );
 }
 
-/** WEAKEST TOPIC's or TRIPS YOU UP's caption, flat blocks for its name and figure line, and PLAY. */
-function NamePart({ caption, play }: { caption: string; play: string }) {
+/** WEAKEST TOPIC's, TRIPS YOU UP's, MIXED UP's (`pair`, its room for two words) or RIGHT BUT SLOW's caption, flat blocks for its name and figure line, and its button. */
+function NamePart({
+  caption,
+  play,
+  pair = false,
+}: {
+  caption: string;
+  play: string;
+  pair?: boolean;
+}) {
   return (
     <div className={b.part}>
       <span className={`${b.caption} ${b.partTitle}`}>{caption}</span>
-      <span className={b.weakRow}>
+      <span className={pair ? `${b.weakRow} ${b.pairRow}` : b.weakRow}>
         <span className={b.weakTopic}>
           <span className={`${b.block} ${b.nameBlock}`} />
           <span className={`${b.block} ${b.solidBlock}`} />
@@ -60,7 +68,7 @@ function NamePart({ caption, play }: { caption: string; play: string }) {
 /**
  * FOCUS TODAY and PROGRESS while they load (rounds 52 and 56, loading):
  * their headings and labels in place, flat blocks where the numbers, bars,
- * PRACTISE, the trouble words, the weakest topic and TRIPS YOU UP go, in the boards' own classes so nothing moves when they
+ * PRACTISE, the trouble words, the weakest topic, TRIPS YOU UP, MIXED UP and RIGHT BUT SLOW go, in the boards' own classes so nothing moves when they
  * arrive. Inside the Wordbook's inert skeleton.
  */
 export async function BoardsSkeleton() {
@@ -87,6 +95,15 @@ export async function BoardsSkeleton() {
         </div>
         <NamePart caption={t("wordbook.focus.weakTopicTitle")} play={play} />
         <NamePart caption={t("wordbook.focus.tripsTitle")} play={play} />
+        <NamePart
+          caption={t("wordbook.focus.mixedTitle")}
+          play={t("study.study")}
+          pair
+        />
+        <NamePart
+          caption={t("wordbook.focus.slowTitle")}
+          play={t("study.study")}
+        />
       </section>
       <section className={`${b.board} ${b.progress}`}>
         <div className={b.boardHead}>
