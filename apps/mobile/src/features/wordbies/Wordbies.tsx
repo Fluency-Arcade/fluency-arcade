@@ -1,4 +1,5 @@
 import { wordbiesMode } from "@fluency-arcade/core/features/wordbies/wordbiesMode";
+import { choicesRead } from "@fluency-arcade/core/game/minigames/multiple-choice/multipleChoiceRounds";
 import {
   answerLang,
   type ArcadeBook,
@@ -103,6 +104,7 @@ export function Wordbies({
               mode={phase === "idle" ? wordbiesMode(difficulty) : state.mode}
               state={state}
               answerLang={lang}
+              read={choicesRead(pack, direction)}
               onAnswer={answer}
             />
             {phase === "idle" && (

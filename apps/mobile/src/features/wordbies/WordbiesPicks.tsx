@@ -15,6 +15,9 @@ import { Locked, useShake } from "./WrongAnswer";
 /** Four blank answers while no Wordbie walks. */
 const BLANK = ["", "", "", ""] as const;
 
+/** The reading of a pick that has none (or is blank): an empty line where picks carry one. */
+const blankReading = (read: boolean) => (read ? " " : undefined);
+
 /**
  * EASY under the scene (#1253, the web's PICK, #839): four answers for the
  * Wordbie closest to Stik, two by two as on the web's phone, picked by a
@@ -26,10 +29,13 @@ const BLANK = ["", "", "", ""] as const;
 export function WordbiesPicks({
   state,
   answerLang,
+  read,
   onAnswer,
 }: {
   state: WordbiesState;
   answerLang: AnswerLang;
+  /** Whether picks carry a reading (`choicesRead`): a blank one keeps its line, so the row never changes height. */
+  read: boolean;
   /** Sends a pick to be judged; one sent during a wrong pick's stun is ignored. */
   onAnswer: (given: string) => void;
 }) {
@@ -58,7 +64,7 @@ export function WordbiesPicks({
               text: front ? option : " ",
               lang: code,
               dir,
-              reading: front?.round.readings?.[option],
+              reading: front?.round.readings?.[option] ?? blankReading(read),
             }}
             mark={front && option === struck ? "wrong" : undefined}
             disabled={!live}
@@ -77,7 +83,13 @@ export function WordbiesPicks({
  * the web's `TypedStrip`): the strip keeps the picks' height at every
  * difficulty, so stepping the chip moves nothing.
  */
-export function PicksRoom({ answerLang }: { answerLang: AnswerLang }) {
+export function PicksRoom({
+  answerLang,
+  read,
+}: {
+  answerLang: AnswerLang;
+  read: boolean;
+}) {
   return (
     <View
       style={[styles.row, styles.unseen]}
@@ -88,7 +100,12 @@ export function PicksRoom({ answerLang }: { answerLang: AnswerLang }) {
       {BLANK.map((_, i) => (
         <ChoiceButton
           key={i}
-          t={{ text: " ", lang: answerLang.code, dir: answerLang.dir }}
+          t={{
+            text: " ",
+            lang: answerLang.code,
+            dir: answerLang.dir,
+            reading: blankReading(read),
+          }}
           mark={undefined}
           disabled
           onPress={() => undefined}

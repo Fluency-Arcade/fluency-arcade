@@ -18,6 +18,7 @@ import {
 } from "../word-strike/wordStrikeRounds.ts";
 import {
   buildChoiceRound,
+  choicesRead,
   distractors,
   multipleChoiceRules,
   startChoiceDraw,
@@ -497,5 +498,26 @@ describe("Multiple choice's rules", () => {
       assert.equal(round.tier, 1);
       assert.equal(round.options?.length, RULES.choiceOptions);
     }
+  });
+});
+
+describe("choicesRead", () => {
+  it("is true exactly when a pack's word picks answered in the target language can carry a reading (#1253)", () => {
+    for (const pack of packs) {
+      const read = askableWords(pack).some((w) => w.reading);
+
+      assert.equal(choicesRead(pack, "toTarget"), read, pack.meta.id);
+      assert.equal(choicesRead(pack, "toBase"), false, pack.meta.id);
+    }
+  });
+
+  it("is true for Japanese answered in Japanese and false for Korean", () => {
+    const by = (id: string) => packs.find((p) => p.meta.id === id);
+    const ja = by("ja-en");
+    const ko = by("ko-en");
+
+    assert.ok(ja && ko);
+    assert.equal(choicesRead(ja, "toTarget"), true);
+    assert.equal(choicesRead(ko, "toTarget"), false);
   });
 });

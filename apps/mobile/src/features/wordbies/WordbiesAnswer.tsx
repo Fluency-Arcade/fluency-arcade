@@ -19,11 +19,14 @@ export function WordbiesAnswer({
   mode,
   state,
   answerLang,
+  read,
   onAnswer,
 }: {
   mode: WordbiesMode;
   state: WordbiesState;
   answerLang: AnswerLang;
+  /** Whether picks carry a reading (`choicesRead`), so blank ones keep its line. */
+  read: boolean;
   onAnswer: (given: string) => void;
 }) {
   const { phase } = state;
@@ -35,11 +38,12 @@ export function WordbiesAnswer({
         <WordbiesPicks
           state={state}
           answerLang={answerLang}
+          read={read}
           onAnswer={onAnswer}
         />
       ) : (
         <View>
-          {room && <PicksRoom answerLang={answerLang} />}
+          {room && <PicksRoom answerLang={answerLang} read={read} />}
           {/* The same slot with or without the room, so GO keeps the input and its focus. */}
           <View style={room && styles.overRoom}>
             <WordbiesInput
