@@ -411,11 +411,9 @@ export const pl = {
     settings: "USTAWIENIA",
     done: "GOTOWE",
     enterKey: "ENTER",
-    keys: "{n, plural, one {1 ZMIENIA WIERSZ} other {1–{n} ZMIENIAJĄ WIERSZ}} · ← → WYBÓR · ESC ZAMYKA",
     direction: "{from} → {to}",
     directionLabel: "Kierunek",
-    answerByLabel: "Odpowiadaj",
-    answerBy: { type: "WPISZ", pick: "WYBIERZ", build: "UŁÓŻ" },
+    languageLabel: "Odpowiadaj po",
     grammarClear: "Wyłącz filtr: {form} {name}",
   },
   wordbies: {

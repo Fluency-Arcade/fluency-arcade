@@ -422,15 +422,9 @@ export const ja = {
     settings: "設定",
     done: "完了",
     enterKey: "ENTER",
-    keys: "{n, plural, other {1–{n}で行を変更}}・← → で選択・ESCで閉じる",
     direction: "{from} → {to}",
     directionLabel: "方向",
-    answerByLabel: "答え方",
-    answerBy: {
-      type: "入力",
-      pick: "選ぶ",
-      build: "組み立て",
-    },
+    languageLabel: "答える言語",
     grammarClear: "{form}の{name}だけの出題をやめる",
   },
   wordbies: {

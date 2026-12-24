@@ -13,71 +13,47 @@ import { HeadphonesIcon } from "../../components/icons/HeadphonesIcon";
 import { Button } from "../../components/ui/Button";
 import { Dialog } from "../../components/ui/Dialog";
 import { KeyTag } from "../duel/ReadyStart";
-import { SettingsDialog } from "./SettingsDialog";
-import type { DifficultyChip, GameSetting } from "./useChips";
+import type { StepChip } from "./useChips";
 
 import c from "./chips.module.css";
 
-/** SETTINGS' key: key 1 steps the difficulty. */
-const SETTINGS_KEY = 2;
-
-/** SETTINGS, key 2, which opens the pop-up. */
-function SettingsChip({ onOpen }: { onOpen: () => void }) {
-  const t = useTranslations();
-
-  return (
-    <Button
-      className={c.chip}
-      aria-haspopup="dialog"
-      aria-keyshortcuts={String(SETTINGS_KEY)}
-      onClick={onOpen}
-    >
-      <KeyTag name={String(SETTINGS_KEY)} />
-      <i className={`${c.icon} ${c.iconSettings}`} aria-hidden="true" />
-      <span className={c.value}>{t("readyChips.settings")}</span>
-    </Button>
-  );
-}
+/** The chips' icons in the chip sheet. */
+const ICON = { bars: c.iconBars, speech: c.iconSpeech } as const;
 
 /**
  * A game's row under START (#859, round 65 option A, boards Rd65AU*): the
- * difficulty chip (key 1), which a tap steps, SETTINGS (the next key), which
- * opens the game's other settings in a pop-up (none for a game with none
- * now, as Avalanche run in a course without sentence topics), and ? for HOW TO PLAY
- * (`howTo`), then a spoken game's headphones mark (#1036), and out of
- * the row's flow what a Learn page chose to play (`chosen`, Avalanche
- * run's grammar point, #1031). Nothing in the
- * row changes size as the settings change: the difficulty chip is as wide
+ * difficulty chip (key 1), which a tap steps, Wordbies' language chip (key
+ * 2, round 75 option C, #1252), and ? for HOW TO PLAY (`howTo`), then a
+ * spoken game's headphones mark (#1036), and out of the row's flow what a
+ * Learn page chose to play (`chosen`, Avalanche run's grammar point,
+ * #1031). Nothing in the row changes size as a chip steps: each is as wide
  * as its widest value.
  */
 export function ReadyChips({
   game,
   difficulty,
-  settings,
+  language,
   howTo,
   chosen,
 }: {
   game: ArcadeGame;
-  difficulty: DifficultyChip;
-  settings: readonly GameSetting[];
+  difficulty: StepChip;
+  /** The language answered in, for a game that has the choice (Wordbies). */
+  language?: StepChip;
   howTo: ReactNode;
   chosen?: ReactNode;
 }) {
   const t = useTranslations();
-  const [open, setOpen] = useState<"settings" | "howTo" | null>(null);
+  const [howToOpen, setHowToOpen] = useState(false);
+  const chips = language ? [difficulty, language] : [difficulty];
   const keyFromEffect = useEffectEvent((n: number) => {
-    if (n === SETTINGS_KEY) {
-      if (settings.length > 0) {
-        setOpen("settings");
-      }
-    } else {
-      difficulty.onStep();
-    }
+    chips[n - 1]?.onStep();
   });
 
+  // Key 2 is read even without a language chip, so it never falls through to the page.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const n = numberKey(e, SETTINGS_KEY);
+      const n = numberKey(e, 2);
 
       if (n === undefined || keyOwnedElsewhere(e)) {
         return;
@@ -95,15 +71,13 @@ export function ReadyChips({
   return (
     <>
       <div className={c.chips} role="group" aria-label={t("readyChips.label")}>
-        <Difficulty chip={difficulty} />
-        {settings.length > 0 && (
-          <SettingsChip onOpen={() => setOpen("settings")} />
-        )}
+        <Stepper chip={difficulty} n={1} icon="bars" />
+        {language && <Stepper chip={language} n={2} icon="speech" />}
         <Button
           className={`${c.chip} ${c.help}`}
           aria-label={t("readyChips.howToAria")}
           aria-haspopup="dialog"
-          onClick={() => setOpen("howTo")}
+          onClick={() => setHowToOpen(true)}
         >
           <i className={`${c.icon} ${c.iconHelp}`} aria-hidden="true" />
         </Button>
@@ -115,14 +89,11 @@ export function ReadyChips({
         )}
         {chosen}
       </div>
-      {open === "settings" && (
-        <SettingsDialog settings={settings} onClose={() => setOpen(null)} />
-      )}
-      {open === "howTo" && (
+      {howToOpen && (
         <Dialog
           title={t("title.howTo")}
           closeLabel={t("title.close")}
-          onClose={() => setOpen(null)}
+          onClose={() => setHowToOpen(false)}
           className={c.howToDialog}
         >
           {howTo}
@@ -133,11 +104,19 @@ export function ReadyChips({
 }
 
 /**
- * The difficulty chip: every value in one grid cell, only the chosen one
- * visible, so the chip keeps the widest one's width (CSS only), with dots
- * for where it sits.
+ * A chip a tap or its number key steps: every value in one grid cell, only
+ * the chosen one visible, so the chip keeps the widest one's width (CSS
+ * only), with dots for where it sits.
  */
-function Difficulty({ chip }: { chip: DifficultyChip }) {
+function Stepper({
+  chip,
+  n,
+  icon,
+}: {
+  chip: StepChip;
+  n: number;
+  icon: keyof typeof ICON;
+}) {
   const t = useTranslations();
 
   return (
@@ -147,11 +126,11 @@ function Difficulty({ chip }: { chip: DifficultyChip }) {
         label: chip.label,
         value: chip.names[chip.at] ?? "",
       })}
-      aria-keyshortcuts="1"
+      aria-keyshortcuts={String(n)}
       onClick={chip.onStep}
     >
-      <KeyTag name="1" />
-      <i className={`${c.icon} ${c.iconBars}`} aria-hidden="true" />
+      <KeyTag name={String(n)} />
+      <i className={`${c.icon} ${ICON[icon]}`} aria-hidden="true" />
       <span className={c.value}>
         <span className={c.stack}>
           {chip.names.map((name, i) => (

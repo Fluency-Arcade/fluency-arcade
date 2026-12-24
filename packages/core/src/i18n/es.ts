@@ -411,11 +411,9 @@ export const es = {
     settings: "AJUSTES",
     done: "LISTO",
     enterKey: "ENTER",
-    keys: "{n, plural, one {1 CAMBIA LA FILA} other {1–{n} CAMBIAN UNA FILA}} · ← → ELEGIR · ESC CIERRA",
     direction: "{from} → {to}",
     directionLabel: "Dirección",
-    answerByLabel: "Responder con",
-    answerBy: { type: "ESCRIBIR", pick: "ELEGIR", build: "CONSTRUIR" },
+    languageLabel: "Responder en",
     grammarClear: "Dejar de jugar solo {form} {name}",
   },
   wordbies: {

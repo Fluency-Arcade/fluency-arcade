@@ -430,15 +430,9 @@ export const fr = {
     settings: "RÉGLAGES",
     done: "TERMINÉ",
     enterKey: "ENTRÉE",
-    keys: "{n, plural, one {1 CHANGE LA LIGNE} other {1–{n} CHANGENT UNE LIGNE}} · ← → CHOISIR · ÉCHAP FERME",
     direction: "{from} → {to}",
     directionLabel: "Sens",
-    answerByLabel: "Réponse",
-    answerBy: {
-      type: "ÉCRIRE",
-      pick: "CHOISIR",
-      build: "CONSTRUIRE",
-    },
+    languageLabel: "Répondre en",
     grammarClear: "Ne plus jouer seulement {form} {name}",
   },
   wordbies: {
