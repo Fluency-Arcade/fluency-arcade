@@ -39,7 +39,7 @@ export default function WordbiesPage() {
  * The run, once the pack's words have arrived and the account's best and
  * Wordbook have been read, so BEST shows from the first frame and START
  * deals the Wordbook's words. A read that fails (offline) starts the run
- * with no best, or a guest's words, at once, rather than retrying.
+ * with no best at once, or with a guest's words after one retry.
  */
 function WordbiesRun({ packId }: { packId: string }) {
   const router = useRouter();
