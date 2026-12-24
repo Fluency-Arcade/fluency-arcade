@@ -14,7 +14,6 @@ import { fonts } from "@/theme/theme";
 
 import { boardStyles } from "./boardStyles";
 import { focusStyles } from "./focusStyles";
-import { inLine } from "./MixedUp";
 
 /** RIGHT BUT SLOW, as the web's (#1212, #1213): how many words are known but slow, over the slowest and its typical time, and STUDY, which opens study mode on them. */
 export function RightButSlow({
@@ -48,11 +47,11 @@ export function RightButSlow({
           <Text style={focusStyles.weakName}>
             {t("wordbook.focus.slowCount", { n: count })}
           </Text>
-          <Text numberOfLines={2} style={focusStyles.weakSolid}>
+          <Text style={focusStyles.weakSolid}>
             {t.rich("wordbook.focus.slowest", {
               word: () => (
                 <LangText
-                  t={inLine(langText(pack.meta.target, item.target))}
+                  t={langText(pack.meta.target, item.target)}
                   style={styles.word}
                 />
               ),

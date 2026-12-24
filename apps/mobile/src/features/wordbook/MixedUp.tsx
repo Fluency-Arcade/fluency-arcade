@@ -1,9 +1,5 @@
 import type { MixedPair } from "@fluency-arcade/core/features/wordbook/mixedUp";
-import {
-  type LangText as LangTextValue,
-  langText,
-  mainMeaning,
-} from "@fluency-arcade/core/game/types";
+import { langText, mainMeaning } from "@fluency-arcade/core/game/types";
 import { findItem } from "@fluency-arcade/core/packs/index";
 import type { Item, LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useFocusEffect, useRouter } from "expo-router";
@@ -17,13 +13,6 @@ import { colors, fonts } from "@/theme/theme";
 
 import { boardStyles } from "./boardStyles";
 import { focusStyles } from "./focusStyles";
-
-/** A word's text in a line of others: its reading, which `LangText` puts on a line of its own, is left out. */
-export const inLine = ({ text, lang, dir }: LangTextValue) => ({
-  text,
-  lang,
-  dir,
-});
 
 /** MIXED UP, as the web's (#1212, #1213): the pair mixed up most, each its target word and main meaning, over how many times, and STUDY, which opens study mode on every mixed-up word. */
 export function MixedUp({
@@ -50,11 +39,8 @@ export function MixedUp({
   const { target, base } = pack.meta;
   const word = (item: Item) => (
     <>
-      <LangText t={inLine(langText(target, item.target))} />{" "}
-      <LangText
-        t={inLine(langText(base, mainMeaning(item)))}
-        style={styles.meaning}
-      />
+      <LangText t={langText(target, item.target)} />{" "}
+      <LangText t={langText(base, mainMeaning(item))} style={styles.meaning} />
     </>
   );
 
@@ -65,7 +51,7 @@ export function MixedUp({
       </Text>
       <View style={[focusStyles.weakRow, focusStyles.pairRow]}>
         <View style={focusStyles.weakTopic}>
-          <Text numberOfLines={3} style={[focusStyles.weakName, styles.pair]}>
+          <Text style={[focusStyles.weakName, styles.pair]}>
             {t.rich("wordbook.focus.mixedPair", {
               a: () => word(a),
               b: () => word(b),
