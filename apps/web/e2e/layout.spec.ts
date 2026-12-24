@@ -1,4 +1,9 @@
-import { RULES, SCRIPT_LESSON } from "@fluency-arcade/core/config/game";
+import {
+  RULES,
+  SCRIPT_LESSON,
+  SETTING_KEYS,
+} from "@fluency-arcade/core/config/game";
+import { gameSettingKey } from "@fluency-arcade/core/features/arcade/arcadeGames";
 import { offeredGrammar } from "@fluency-arcade/core/game/minigames/shared/grammarGaps";
 import { en, type InterfaceText } from "@fluency-arcade/core/i18n/en";
 import {
@@ -21,6 +26,7 @@ import {
   learnLang,
   learnPath,
 } from "../src/features/learn/learnPage";
+import { FIT_STEPS_CHOICE } from "../src/lib/useFitText";
 import { gapAnswers } from "./fixtures/answers";
 import { setChip } from "./fixtures/chips";
 import { fastForwardTo, gameOver, hearts } from "./fixtures/duel";
@@ -1133,20 +1139,27 @@ const readyOptions = (page: Page) =>
   page.getByRole("main").locator("button:disabled");
 
 /**
- * Writes each row of options into the three buttons, has the game size them
- * as it does when the window resizes, and returns the options with a word
- * broken over two lines.
+ * Writes each row of options into the buttons, has the game size them as it
+ * does when the window resizes, and returns the options with a word broken
+ * over two lines and the text step their row was at.
  */
-const brokenOptions = (page: Page, rows: readonly (readonly string[])[]) =>
-  readyOptions(page).evaluateAll(async (buttons, all) => {
+const brokenOptions = (
+  options: Locator,
+  rows: readonly (readonly string[])[],
+) =>
+  options.evaluateAll(async (buttons, all) => {
     const texts = buttons.flatMap((button) => {
-      const text = button.lastElementChild?.firstChild;
+      // The words after the key's number, in a box of their own or bare.
+      const words = button.lastChild;
+      const text = words instanceof Text ? words : words?.firstChild;
 
       return text instanceof Text ? [text] : [];
     });
 
-    if (texts.length !== 3) {
-      throw new Error(`Gap Guard shows ${String(texts.length)} options, not 3`);
+    if (texts.length !== all[0].length) {
+      throw new Error(
+        `${String(texts.length)} options show, not ${String(all[0].length)}`,
+      );
     }
 
     // Every letter once, so the font files that hold them are loaded.
@@ -1155,7 +1168,7 @@ const brokenOptions = (page: Page, rows: readonly (readonly string[])[]) =>
     await document.fonts.ready;
 
     if (buttons.some((button) => button.getClientRects().length === 0)) {
-      throw new Error("Gap Guard's options aren't on screen to be measured");
+      throw new Error("The options aren't on screen to be measured");
     }
 
     const breaks = (text: Text) =>
@@ -1177,7 +1190,13 @@ const brokenOptions = (page: Page, rows: readonly (readonly string[])[]) =>
 
       window.dispatchEvent(new Event("resize"));
 
-      return texts.filter(breaks).map((text) => text.data);
+      return texts.filter(breaks).map((text) => ({
+        option: text.data,
+        // The row's shared text step, on the words' box or their button.
+        fit: getComputedStyle(text.parentElement ?? document.body)
+          .getPropertyValue("--fit")
+          .trim(),
+      }));
     });
   }, rows);
 
@@ -1209,10 +1228,53 @@ for (const meta of targetPacks) {
 
     for (const width of [320, 390, 599, 600, 1280]) {
       await page.setViewportSize({ width, height: 800 });
-      expect(await brokenOptions(page, rows), `at ${String(width)}`).toEqual(
-        [],
-      );
+      expect(
+        await brokenOptions(readyOptions(page), rows),
+        `at ${String(width)}`,
+      ).toEqual([]);
     }
+  });
+}
+
+// Wordbies' picks measured the buttons' padding as room for their words, and
+// "conversation" broke between its letters on a 320px phone (#1277).
+for (const meta of listPacks()) {
+  test(`Wordbies' picks never break a word in ${meta.target.name} for ${meta.base.name} speakers on a 320x568 phone`, async ({
+    page,
+  }) => {
+    const pack = await loadPack(meta.id);
+    // A word alone in the row is the largest it is ever shown.
+    const rows = pack.words
+      .flatMap((word) => [word.target, word.base[0]])
+      .map((option) => Array<string>(4).fill(option));
+    const picks = page
+      .getByRole("group", {
+        name: textIn(learnLang(meta))("wordbies.picksLabel"),
+      })
+      .getByRole("button");
+
+    await page
+      .context()
+      .addCookies([
+        { name: PACK_COOKIE, value: meta.id, domain: "localhost", path: "/" },
+      ]);
+    // ANSWER BY set to PICK, as the SETTINGS pop-up stores it.
+    await page.addInitScript(
+      (key) => {
+        localStorage.setItem(key, "pick");
+      },
+      gameSettingKey(SETTING_KEYS.answerBy, "wordbies"),
+    );
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.goto("/arcade/wordbies");
+    await expect(picks).toHaveCount(4);
+    await expectHydrated(picks.last());
+    // A word too long even at the smallest step wraps as a last resort (#1261).
+    const broken = await brokenOptions(picks, rows);
+
+    expect(
+      broken.filter(({ fit }) => fit !== String(FIT_STEPS_CHOICE.at(-1))),
+    ).toEqual([]);
   });
 }
 
