@@ -23,8 +23,10 @@ import g from "./gallery.module.css";
  */
 export function GalleryView({ topics }: { topics: readonly GalleryTopic[] }) {
   const t = useTranslations();
-  const { pack } = useMenuScreen();
-  const seen = useSeenPaint(
+  const { pack, account } = useMenuScreen();
+  const { seen, draws } = useSeenPaint(
+    // The page gives this view to an account only.
+    account.user?.id ?? "",
     pack.meta.id,
     seenText(
       Object.fromEntries(topics.map((at) => [at.topic, paintCutOffs(at)])),
@@ -45,7 +47,12 @@ export function GalleryView({ topics }: { topics: readonly GalleryTopic[] }) {
       )}
       <ul className={g.frames} aria-label={t("gallery.framesLabel")}>
         {topics.map((at) => (
-          <Frame key={at.topic} at={at} seen={seen[at.topic] ?? null} />
+          <Frame
+            key={at.topic}
+            at={at}
+            seen={seen[at.topic] ?? null}
+            draws={draws}
+          />
         ))}
       </ul>
     </>

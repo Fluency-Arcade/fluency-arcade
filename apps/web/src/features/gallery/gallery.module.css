@@ -139,9 +139,11 @@
   fill: var(--track-edge);
 }
 
-/* A pixel new since the last visit: there from its step on. */
+/* A pixel new since the last visit: hidden until its step, then its own
+   self. Filled backwards only: a 1ms animation filled forwards after a
+   delay of a second or more ends on its first frame in Chrome. */
 .fresh {
-  animation: drawIn 1ms steps(1, end) both;
+  animation: drawIn 1ms steps(1, end) backwards;
 }
 
 @keyframes drawIn {

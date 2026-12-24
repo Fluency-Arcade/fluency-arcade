@@ -3,15 +3,16 @@ import { PICTURE_SIZE } from "@fluency-arcade/core/features/gallery/pictures";
 import { type Topic, TOPICS } from "@fluency-arcade/core/packs/topics";
 
 /**
- * Each topic's paint when the gallery was last opened in this browser
- * (#1292), so the next visit can draw in what is new. Decoration only: it
- * holds pixel counts, never scores or word history. A topic with none is
- * on its first visit.
+ * Each topic's paint when the account last opened the gallery in this
+ * browser (#1292), so the next visit can draw in what is new. Decoration
+ * only: it holds pixel counts, never scores or word history. A topic with
+ * none is on its first visit.
  */
 export type SeenPaint = Partial<Record<Topic, PaintCutOffs>>;
 
-/** One key per language pack. */
-const keyOf = (packId: string) => `word-duel:gallery:${packId}`;
+/** One key per account and language pack, so a second account in this browser starts on its own first visit. */
+export const seenKey = (userId: string, packId: string) =>
+  `word-duel:gallery:${userId}:${packId}`;
 
 const PIXELS = PICTURE_SIZE * PICTURE_SIZE;
 
@@ -70,19 +71,19 @@ export const seenText = (seen: SeenPaint): string =>
     ),
   );
 
-/** The stored string for one pack, for `parseSeen`; null when none or storage is blocked. */
-export function storedSeen(packId: string): string | null {
+/** The string stored under `key` (`seenKey`), for `parseSeen`; null when none or storage is blocked. */
+export function storedSeen(key: string): string | null {
   try {
-    return window.localStorage.getItem(keyOf(packId));
+    return window.localStorage.getItem(key);
   } catch {
     return null;
   }
 }
 
-/** Remembers this visit's paint for a pack. */
-export function writeSeen(packId: string, text: string): void {
+/** Remembers this visit's paint under `key`. */
+export function writeSeen(key: string, text: string): void {
   try {
-    window.localStorage.setItem(keyOf(packId), text);
+    window.localStorage.setItem(key, text);
   } catch {
     // Blocked storage: every visit draws the pictures at once, as a first visit does.
   }

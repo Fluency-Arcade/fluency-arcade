@@ -7,7 +7,7 @@ import { expect, type Page } from "@playwright/test";
 import { PACK, test as guest } from "./fixtures/guest";
 import { right, seedHistory, WORDS } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
-import { test } from "./fixtures/signedIn";
+import { signInNewPlayer, test } from "./fixtures/signedIn";
 import { option } from "./fixtures/study";
 import { t } from "./fixtures/text";
 
@@ -95,48 +95,144 @@ test("a picture opens by keyboard with its topic's three counts, and STUDY opens
   await expect(picture).toBeFocused();
 
   await frame(page).getByRole("link", { name: STUDY }).click();
-  await expect(page).toHaveURL(`/study/session?topic=${TOPIC}`);
+  // Study mode keeps the topic and takes it out of the address as it opens.
+  await expect(page).toHaveURL(/\/study\/session$/);
   await expect(
     option(page, en.study.board.topic).getByRole("combobox"),
   ).toHaveValue(TOPIC);
 });
 
-test("a new account's frames are blank under one line that says how they fill, and the next visit counts the new pixels", async ({
+/** The gallery opened from the study hub's card, as a player comes to it: its frames mount in the browser. */
+async function openFromStudyHub(page: Page) {
+  const card = page
+    .getByRole("navigation", { name: en.study.hubLabel })
+    .getByRole("link", { name: en.gallery.title, exact: true });
+
+  await expectHydrated(card);
+  await card.click();
+  await expect(page).toHaveURL("/wordbook/gallery");
+  await expectHydrated(frame(page).getByRole("button"));
+}
+
+/** Every `+n` on show. */
+const plusses = (page: Page) => frames(page).getByText(/^\+\d+$/);
+
+/** The picture's pixels still drawing in or not there yet: none once the draw-in is over. */
+const hiddenPixels = (page: Page) =>
+  frame(page)
+    .getByRole("button")
+    .evaluate(
+      (el) =>
+        [...el.querySelectorAll("svg g")].filter(
+          (pixel) => getComputedStyle(pixel).opacity !== "1",
+        ).length,
+    );
+
+/** TOPIC's picture with one of its `words` met and none painted. */
+const oneSketched = (page: Page, words: number) =>
+  frame(page).getByRole("button", {
+    name: t("gallery.pictureAria", {
+      name: NAME,
+      painted: 0,
+      words,
+      sketched: 1,
+    }),
+  });
+
+/** The animations running or waiting in TOPIC's picture. */
+const drawing = (page: Page) =>
+  frame(page)
+    .getByRole("button")
+    .evaluate((el) => el.getAnimations({ subtree: true }).length);
+
+/** The pixels of TOPIC's picture set to draw in, each in a group of its own. */
+const drawnIn = (page: Page) =>
+  frame(page).getByRole("button").locator("svg g");
+
+test("a new account's frames are blank; the next visit draws the new pixels in and counts them until the page is left", async ({
   page,
   signedIn,
 }) => {
-  const words =
-    (await blankTopics()).find((at) => at.topic === TOPIC)?.words ?? 0;
+  const topics = await blankTopics();
+  const words = topics.find((at) => at.topic === TOPIC)?.words ?? 0;
   // The pixels one met word of the topic sketches in.
   const fresh = paintCutOffs({ words, met: 1, painted: 0 }).sketched;
-  const plus = (n: number) =>
-    frame(page).getByText(`+${String(n)}`, { exact: true });
+  const plus = frame(page).getByText(`+${String(fresh)}`, { exact: true });
 
   expect(fresh).toBeGreaterThan(0);
 
   await page.goto("/wordbook/gallery");
-  await expect(page.getByText(en.gallery.empty)).toBeVisible();
+  await expect(frames(page).getByRole("listitem")).toHaveCount(topics.length);
+  await expect(frame(page)).toContainText(
+    t("gallery.painted", { painted: 0, words }),
+  );
   // The browser keeps what this visit showed once the frames have hydrated.
   await expectHydrated(frame(page).getByRole("button"));
-  await expect(frames(page).getByText(/^\+\d/)).toHaveCount(0);
+  await expect(plusses(page)).toHaveCount(0);
+
+  await seedHistory(signedIn.id, [{ daysAgo: 0, rounds: [right(FOOD[0])] }]);
+  await page.goto("/study");
+  await openFromStudyHub(page);
+
+  await expect(plus).toBeVisible();
+  await expect(
+    frame(page).getByText(t("gallery.freshAria", { n: fresh })),
+  ).toBeAttached();
+  await expect(drawnIn(page)).toHaveCount(fresh);
+  // Every new pixel is there once the draw-in is over, the last ones too.
+  await expect.poll(() => drawing(page)).toBe(0);
+  expect(await hiddenPixels(page)).toBe(0);
+  await expect(plus).toBeVisible();
+
+  // Left by a link and opened again: seen now, so nothing is new or draws in.
+  await page.getByRole("link", { name: en.nav.backAria, exact: true }).click();
+  await expect(page).toHaveURL("/study");
+  await openFromStudyHub(page);
+  await expect(oneSketched(page, words)).toBeVisible();
+  await expect(plusses(page)).toHaveCount(0);
+  await expect(drawnIn(page)).toHaveCount(0);
+
+  // And on a full load after it.
+  await page.reload();
+  await expectHydrated(frame(page).getByRole("button"));
+  await expect(plusses(page)).toHaveCount(0);
+});
+
+test("on a full page load the new pixels are counted, and none the page came painted with is taken away to draw in", async ({
+  page,
+  signedIn,
+}) => {
+  await page.goto("/wordbook/gallery");
+  await expectHydrated(frame(page).getByRole("button"));
 
   await seedHistory(signedIn.id, [{ daysAgo: 0, rounds: [right(FOOD[0])] }]);
   await page.reload();
 
-  await expect(plus(fresh)).toBeVisible();
-  await expect(
-    frame(page).getByText(t("gallery.freshAria", { n: fresh })),
-  ).toBeAttached();
-  await expect(page.getByText(en.gallery.empty)).toBeHidden();
+  await expect(frame(page).getByText(/^\+\d+$/)).toBeVisible();
+  await expect(drawnIn(page)).toHaveCount(0);
+});
 
-  // Seen now: nothing is new on the visit after.
+test("a second account in the same browser starts on its own first visit", async ({
+  page,
+  context,
+  baseURL,
+}) => {
+  const words =
+    (await blankTopics()).find((at) => at.topic === TOPIC)?.words ?? 0;
+
+  // The first account's visit, nothing met, kept by this browser.
+  await page.goto("/wordbook/gallery");
   await expectHydrated(frame(page).getByRole("button"));
-  await page.reload();
-  await expect(
-    frame(page).getByText(t("gallery.painted", { painted: 0, words })),
-  ).toBeVisible();
-  await expectHydrated(frame(page).getByRole("button"));
-  await expect(frames(page).getByText(/^\+\d/)).toHaveCount(0);
+
+  const second = await signInNewPlayer(context, baseURL ?? "");
+
+  await seedHistory(second.id, [{ daysAgo: 0, rounds: [right(FOOD[0])] }]);
+  await page.goto("/study");
+  await openFromStudyHub(page);
+
+  // A first visit draws at once, with no +n.
+  await expect(oneSketched(page, words)).toBeVisible();
+  await expect(plusses(page)).toHaveCount(0);
 });
 
 test("with less motion asked for, new pixels are counted but don't draw in", async ({
@@ -148,14 +244,12 @@ test("with less motion asked for, new pixels are counted but don't draw in", asy
   await expectHydrated(frame(page).getByRole("button"));
 
   await seedHistory(signedIn.id, [{ daysAgo: 0, rounds: [right(FOOD[0])] }]);
-  await page.reload();
+  await page.goto("/study");
+  await openFromStudyHub(page);
 
   await expect(frame(page).getByText(/^\+\d+$/)).toBeVisible();
-  expect(
-    await frame(page)
-      .getByRole("button")
-      .evaluate((el) => el.getAnimations({ subtree: true }).length),
-  ).toBe(0);
+  expect(await drawing(page)).toBe(0);
+  expect(await hiddenPixels(page)).toBe(0);
 });
 
 guest(

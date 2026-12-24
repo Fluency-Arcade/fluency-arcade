@@ -24,21 +24,26 @@ import g from "./gallery.module.css";
  * (gold once every word is painted), a button that opens it big; then the
  * topic's name, its painted words out of all, and STUDY, which opens study
  * mode on the topic, with how many pixels are new since `seen`, the paint of
- * the last visit (null on a first one: the picture is drawn at once).
+ * the last visit (null on a first one: the picture is drawn at once). The
+ * new pixels draw in when `draws`; otherwise they are only counted.
  */
 export function Frame({
   at,
   seen,
+  draws,
 }: {
   at: GalleryTopic;
   seen: PaintCutOffs | null;
+  draws: boolean;
 }) {
   const t = useTranslations();
   const [open, setOpen] = useState(false);
   const name = t(`topics.names.${at.topic}`);
   const finished = isFinished(at);
-  const cells = paintedCells(at.topic, paintCutOffs(at), seen);
-  const fresh = cells.filter((cell) => cell.newAt !== null).length;
+  const now = paintCutOffs(at);
+  const fresh = paintedCells(at.topic, now, seen).filter(
+    (cell) => cell.newAt !== null,
+  ).length;
   // The sparkle is for the visit that finds the picture finished, once its last pixels are in.
   const sparkles = finished && fresh > 0;
 
@@ -56,7 +61,7 @@ export function Frame({
           setOpen(true);
         }}
       >
-        <Picture cells={cells} />
+        <Picture cells={paintedCells(at.topic, now, draws ? seen : null)} />
         {sparkles && (
           <span className={g.sparkle} aria-hidden="true">
             <span />
