@@ -254,9 +254,12 @@ test("TODAY'S BOWL: the day's pot found by keyboard up to BOWL 2, then the run l
   }
 
   // The day's bowl is done here: START plays an ordinary run, under the streak's sign.
+  // DAY 1 shows once: on the stall's sign here, not also in the HUD, its place on a short screen.
   await gameOver(page).getByRole("button", { name: en.start }).click();
   await expect(gameOver(page)).toBeHidden();
-  await expect(page.getByText(t("letterSoup.day", { n: 1 }))).toBeVisible();
+  await expect(
+    page.getByText(t("letterSoup.day", { n: 1 })).filter({ visible: true }),
+  ).toHaveCount(1);
   await expect(sign).toBeHidden();
   await expect(
     page.getByText(en.letterSoup.today, { exact: true }),
