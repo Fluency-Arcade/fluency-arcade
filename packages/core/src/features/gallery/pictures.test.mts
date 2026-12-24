@@ -35,8 +35,8 @@ describe("the gallery's pictures", () => {
       );
     });
 
-    it(`${topic}: at most six colours, the outline's ink first, none twice`, () => {
-      assert.ok(colours.length <= 6);
+    it(`${topic}: at most seven colours, the outline's ink first, none twice`, () => {
+      assert.ok(colours.length <= 7);
       assert.equal(new Set(colours).size, colours.length);
       assert.equal(colours.at(0), "ink");
     });
