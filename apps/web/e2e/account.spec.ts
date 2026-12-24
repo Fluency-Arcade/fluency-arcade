@@ -13,16 +13,17 @@ import * as schema from "../src/server/schema";
 import { PACK } from "./fixtures/guest";
 import { seedHistory, WORDS, wrong } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
-import { PLAYER_NAME, signIn, test, testDb } from "./fixtures/signedIn";
+import {
+  accountChip,
+  PLAYER_NAME,
+  signIn,
+  test,
+  testDb,
+} from "./fixtures/signedIn";
 import { openSignIn, signInButton } from "./fixtures/signInPanel";
 import { t } from "./fixtures/text";
 
-/** The top bar's account chip, which opens the account menu. */
-const accountChip = (page: Page) =>
-  page.getByRole("button", {
-    name: t("account.accountAria", { name: PLAYER_NAME }),
-  });
-
+/** Opens the account menu from the top bar's account chip. */
 async function openAccountMenu(page: Page) {
   await expectHydrated(accountChip(page));
   await accountChip(page).click();

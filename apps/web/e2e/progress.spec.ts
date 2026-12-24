@@ -6,11 +6,11 @@ import meta from "@fluency-arcade/core/packs/es-en/meta.json";
 import { expect } from "@playwright/test";
 
 import { meaningsOf } from "./fixtures/answers";
-import { hearts, playToGameOver, startDuel } from "./fixtures/duel";
+import { hearts, openGameFromHub, playToGameOver } from "./fixtures/duel";
 import { lastSaid } from "./fixtures/heard";
 import { seedHistory, WORDS, wrong } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
-import { test } from "./fixtures/signedIn";
+import { accountChip, test } from "./fixtures/signedIn";
 import { t } from "./fixtures/text";
 import { wordRow } from "./fixtures/wordbook";
 
@@ -21,7 +21,11 @@ test("a game's misses go into the Wordbook", async ({ page, isMobile }) => {
   );
   const box = page.getByRole("textbox", { name: en.listening.answerLabel });
 
-  await startDuel(page, en.modes.listening);
+  await page.goto("/");
+  // The loaded hub, not its loading state: a card tapped as one replaces the other is lost (#1272).
+  await expect(accountChip(page)).toBeVisible();
+  await openGameFromHub(page, en.modes.listening);
+  await page.getByRole("button", { name: en.start }).click();
   await expect(box).toBeEditable();
 
   // The word the fake voice said, typed wrong. The round says it from a

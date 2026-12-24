@@ -6,7 +6,7 @@ import { answersTo } from "./fixtures/answers";
 import { band, hearts, playToGameOver, prompt } from "./fixtures/duel";
 import { expectHydrated } from "./fixtures/hydration";
 import { choosePractice, seedPractice } from "./fixtures/practice";
-import { test } from "./fixtures/signedIn";
+import { accountChip, test } from "./fixtures/signedIn";
 import { openWordbook, wordbookReady, wordRow } from "./fixtures/wordbook";
 
 /** The wrong answer the game gives: no other request carries it. */
@@ -59,6 +59,11 @@ async function backToHub(page: Page, to = "/") {
   await expectHydrated(back);
   await back.click();
   await expect(page).toHaveURL(to);
+
+  if (to === "/") {
+    // The loaded hub, not its loading state: a card tapped as one replaces the other is lost (#1272).
+    await expect(accountChip(page)).toBeVisible();
+  }
 }
 
 /** STUDY on the hub, then the study hub's WORDBOOK, once the Wordbook is ready. */
