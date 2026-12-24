@@ -1,3 +1,4 @@
+import { de } from "@fluency-arcade/core/i18n/de";
 import { en, type InterfaceText } from "@fluency-arcade/core/i18n/en";
 import { es } from "@fluency-arcade/core/i18n/es";
 import { fr } from "@fluency-arcade/core/i18n/fr";
@@ -17,6 +18,7 @@ const MESSAGES: Record<InterfaceLang, InterfaceText> = {
   es,
   fr,
   pl,
+  de,
   ja,
   ko,
 };

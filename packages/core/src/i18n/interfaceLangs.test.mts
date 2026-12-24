@@ -16,7 +16,7 @@ describe("playerLang", () => {
 
   it("without a saved one, is the browser's highest-ranked language that has interface text", () => {
     assert.equal(playerLang(null, "ko-KR,ko;q=0.9,en-US;q=0.8"), "ko");
-    assert.equal(playerLang(null, "de-DE,de;q=0.9,ko;q=0.5,en;q=0.4"), "ko");
+    assert.equal(playerLang(null, "it-IT,it;q=0.9,ko;q=0.5,en;q=0.4"), "ko");
     assert.equal(playerLang(null, "en;q=0.5,KO;q=0.8"), "ko");
     assert.equal(playerLang(null, "en-US,ko;q=0.9"), "en");
   });
@@ -28,7 +28,7 @@ describe("playerLang", () => {
   it("is English for no header, an unknown language or a saved value that isn't one", () => {
     assert.equal(playerLang(null, null), "en");
     assert.equal(playerLang(null, ""), "en");
-    assert.equal(playerLang(null, "de-DE,it;q=0.8,*;q=0.5"), "en");
+    assert.equal(playerLang(null, "it-IT,it;q=0.8,*;q=0.5"), "en");
     assert.equal(playerLang("xx", "ko"), "ko");
   });
 });
@@ -40,13 +40,13 @@ describe("playerLangOf", () => {
 
   it("without a saved one, is the device's first language that has interface text", () => {
     assert.equal(playerLangOf(null, ["ko"]), "ko");
-    assert.equal(playerLangOf(null, ["de", "ko-KR", "en"]), "ko");
+    assert.equal(playerLangOf(null, ["it", "ko-KR", "en"]), "ko");
     assert.equal(playerLangOf(null, ["FR"]), "fr");
   });
 
   it("is English for no languages, unknown ones or a missing code", () => {
     assert.equal(playerLangOf(null, []), "en");
-    assert.equal(playerLangOf(null, ["de", null]), "en");
+    assert.equal(playerLangOf(null, ["it", null]), "en");
     assert.equal(playerLangOf("xx", ["xx"]), "en");
   });
 });
