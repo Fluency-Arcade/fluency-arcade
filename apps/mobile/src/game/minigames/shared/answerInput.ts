@@ -11,7 +11,7 @@ export const PLAIN_TEXT = {
   returnKeyType: "go",
 } as const;
 
-/** The typed answer's box, Word Strike's and Listening's. */
+/** The typed answer's box, Word Strike's. */
 export const answerInput = StyleSheet.create({
   input: {
     paddingHorizontal: 14,

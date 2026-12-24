@@ -1,7 +1,13 @@
 import { dealtFuse, type DuelState } from "@fluency-arcade/core/game/duel";
 import { beatsPerMinute } from "@fluency-arcade/core/game/minigames/listening/danceOff";
 import type { Outcome } from "@fluency-arcade/core/game/types";
-import { Animated, StyleSheet, Text, View } from "react-native";
+import {
+  Animated,
+  StyleSheet,
+  Text,
+  useWindowDimensions,
+  View,
+} from "react-native";
 import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
@@ -25,8 +31,8 @@ export const nextBeat = (state: DuelState, next: boolean) =>
 /** The web's `popUp`: the word over Stik rises into place in 3 steps. */
 const POP_UP = { ms: 300, from: 10, ...keyframes([0, 1], 3) };
 
-/** Where the word over Stik stands on (its bottom centre), and the card's centre and top (art pixels). */
-const POP = { x: 132, y: 61, width: 120 };
+/** Where the word over Stik stands on (its bottom centre; higher over a sentence's wide card), and the card's centre and top (art pixels). */
+const POP = { x: 132, y: 61, sentenceY: 55 };
 const CARD = { x: 198, y: 58, width: 170 };
 
 /** The word over Stik's head: POINT! (or COMEBACK), MISS, or LATE when the note got there first. */
@@ -52,7 +58,7 @@ function popOf(outcome: Outcome, t: Translator) {
  */
 export function DanceOutcome({ state }: { state: DuelState }) {
   const t = useTranslations();
-  const { phase, outcome } = state;
+  const { phase, outcome, round } = state;
 
   if (phase !== "resolving" || !outcome) {
     return null;
@@ -78,7 +84,10 @@ export function DanceOutcome({ state }: { state: DuelState }) {
           />
         </>
       )}
-      <Pop {...popOf(outcome, t)} />
+      <Pop
+        {...popOf(outcome, t)}
+        y={round.promptKind === "gap" ? POP.sentenceY : POP.y}
+      />
     </>
   );
 }
@@ -90,7 +99,7 @@ export function DanceOutcome({ state }: { state: DuelState }) {
  * (`CARD`) where the floor has the room, and otherwise kept whole inside the
  * floor, its width capped by the floor's and its top no higher than the
  * floor's top edge, over the chips; a sentence's card is a size smaller than
- * the web's, so the longest fits. A short floor (the keyboard up on a
+ * the web's, so the longest fits. A short floor (a long sentence on a
  * 320-wide phone) crops the picture's top, where the slot is (#1118).
  */
 export function DanceCard({ state }: { state: DuelState }) {
@@ -101,7 +110,7 @@ export function DanceCard({ state }: { state: DuelState }) {
   }
 
   const right = outcome.loser === "rival";
-  // A sentence (SENTENCES) steps down a size, so the longest fits a 120 floor.
+  // A sentence steps down a size, so the longest fits a 120 floor.
   const sentence = round.promptKind === "gap";
 
   return (
@@ -138,7 +147,10 @@ export function DanceCard({ state }: { state: DuelState }) {
 }
 
 /** POINT!, MISS or LATE, rising into place over Stik; held in place with Reduce Motion. */
-function Pop({ label, color }: { label: string; color: string }) {
+function Pop({ label, color, y }: { label: string; color: string; y: number }) {
+  const { width } = useWindowDimensions();
+  // Centred over Stik, or from the screen's edge when the word is wider than that leaves (COMEBACK at 320dp).
+  const left = pt(PICTURE.width) / 2 - width / 2 + 4;
   const still = useReduceMotion();
   const clock = useSpriteClock({
     ms: POP_UP.ms,
@@ -156,7 +168,15 @@ function Pop({ label, color }: { label: string; color: string }) {
     <Animated.View
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
-      style={[styles.popSlot, { transform: [{ translateY }] }]}
+      style={[
+        styles.popSlot,
+        {
+          left,
+          bottom: pt(PICTURE.height - y),
+          minWidth: 2 * (pt(POP.x) - left),
+        },
+        { transform: [{ translateY }] },
+      ]}
     >
       <Text style={[styles.pop, { color }]}>{label}</Text>
     </Animated.View>
@@ -190,9 +210,6 @@ export function StageBand({ state }: { state: DuelState }) {
 const styles = StyleSheet.create({
   popSlot: {
     position: "absolute",
-    bottom: pt(PICTURE.height - POP.y),
-    left: pt(POP.x - POP.width / 2),
-    width: pt(POP.width),
     alignItems: "center",
   },
   // The web's outlined pixel letters, drawn as the app's scenes draw theirs: a hard ink shadow.
@@ -251,7 +268,7 @@ const styles = StyleSheet.create({
   sentenceWord: { fontSize: 16, lineHeight: 18 },
   sentenceMeaning: { fontSize: 12 },
   // The whole floor: the band 60 from its top, as the web's, or higher on a
-  // short floor (the keyboard up on a 320-wide phone), where the room above
+  // short floor (a long sentence on a 320-wide phone), where the room above
   // it gives way first, so FASTER BEAT stays inside the floor (#1118).
   bandSlot: {
     position: "absolute",

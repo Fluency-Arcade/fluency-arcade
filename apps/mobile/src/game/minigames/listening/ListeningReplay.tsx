@@ -10,11 +10,12 @@ import { SlowerIcon } from "./SlowerIcon";
 
 /**
  * REPLAY, which says it again (yellow while Boom calls), beside SLOWER,
- * which says it again slower, in a compact row of their own above the
- * answer box (round 66, option A, boards Ar66A*Phone). With no voice for
+ * which says it again slower, in a compact row above the answer (round 66,
+ * option A, boards Ar66A*Phone); at HARD (`saidOnce`, #1250) both stay in
+ * place, greyed, and do nothing. With no voice for
  * the language, the prompt is written across the row in their place, so
  * the round can still be played. `live`: they work only while it runs.
- * `folded` (the keyboard up, round 74): two square icon buttons beside the
+ * `folded` (Ticket office with the keyboard up, round 74): two square icon buttons beside the
  * answer box, the written prompt on a line of its own over it. `replayAria` names
  * what REPLAY says again, the word unless told.
  */
@@ -23,6 +24,7 @@ export function ListeningReplay({
   speaking,
   voiceless,
   live,
+  saidOnce = false,
   say,
   saySlower,
   folded = false,
@@ -32,13 +34,14 @@ export function ListeningReplay({
   speaking: boolean;
   voiceless: boolean;
   live: boolean;
+  saidOnce?: boolean;
   say: () => void;
   saySlower: () => void;
   folded?: boolean;
   replayAria?: string;
 }) {
   const t = useTranslations();
-  const canSay = live && !voiceless;
+  const canSay = live && !voiceless && !saidOnce;
 
   if (voiceless) {
     return (
@@ -65,7 +68,8 @@ export function ListeningReplay({
         style={({ pressed }) => [
           styles.button,
           folded && styles.square,
-          speaking && styles.saying,
+          speaking && !saidOnce && styles.saying,
+          saidOnce && styles.saidOnce,
           pressed && styles.pressed,
         ]}
       >
@@ -81,6 +85,7 @@ export function ListeningReplay({
         style={({ pressed }) => [
           styles.button,
           folded && styles.square,
+          saidOnce && styles.saidOnce,
           pressed && styles.pressed,
         ]}
       >
@@ -113,6 +118,8 @@ const styles = StyleSheet.create({
   },
   // While Boom calls.
   saying: { backgroundColor: colors.accent },
+  // HARD: as faded as the controls before the first round.
+  saidOnce: { opacity: 0.45 },
   pressed: { transform: [{ translateX: 2 }, { translateY: 2 }] },
   label: {
     fontFamily: fonts.pixelBold,

@@ -9,6 +9,7 @@ import type { AnimatingPair } from "./matchBoard.ts";
 import type { RoundMinigameId } from "./minigames/shared/ids.ts";
 import { resolveRound } from "./resolveRound.ts";
 import type {
+  LangText,
   Miss,
   Outcome,
   Phase,
@@ -118,6 +119,22 @@ export const scoredPoints = ({
 /** The rounds the player lost, for the review list at game over. */
 export function missesOf(rounds: PlayedRound[]): Miss[] {
   return rounds.filter((r): r is Miss => r.reason !== "correct");
+}
+
+/**
+ * What was asked, for a missed round's row in the review list. A gap
+ * round's own prompt is the answer's sentence, and a heard sentence is what
+ * was built, so their translation stands for it; a heard word whose meaning
+ * was picked is itself what was asked.
+ */
+export function reviewAsked(
+  round: Pick<Round, "gap" | "spoken" | "prompt" | "translation" | "reveal">,
+): LangText | undefined {
+  const answered = round.reveal.lang === round.prompt.lang;
+
+  return round.gap || (round.spoken && answered)
+    ? round.translation
+    : round.prompt;
 }
 
 /** Whether a daily challenge has asked all of its items, win or lose: it counts as done. */

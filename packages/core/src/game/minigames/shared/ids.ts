@@ -1,5 +1,4 @@
-import type { Direction, PromptKind } from "../../types.ts";
-import type { RaceText } from "../typing-race/raceText.ts";
+import type { AnswerBy, Direction, PromptKind } from "../../types.ts";
 
 /**
  * Every minigame's id and the prompt kinds it may ask. Plain data, so the
@@ -14,9 +13,9 @@ export const MINIGAME_PROMPT_KINDS = {
   "sentence-building": ["gap"],
   // A shown word or sentence typed out: its own kind, so copying text never counts as a recall miss elsewhere.
   "typing-race": ["typing"],
-  // Hear the target word and type it: Word Strike's base → target kind, as the player makes the word (#804).
-  // SENTENCES counts under the gap sentence heard, as Sentence building does. Target → base stays
-  // for a phone app from before it typed too (#1107), which picked the meaning from four.
+  // Dance-off's words count base → target however they are answered (typed back until #1251), so word
+  // history keeps one record; its sentences under the gap sentence heard, as Sentence building's do. Target → base
+  // stays for a phone app from before #1107, which kept picked meanings under it.
   listening: ["toTarget", "toBase", "gap"],
   // Number prompts are generated, not pack items: none is kept in word history.
   numbers: [],
@@ -117,16 +116,17 @@ export const duelDirection = (
 
 /**
  * The prompt kinds a duel of this minigame asks, so the missed and due items
- * it works in come from them: its one direction's kind, Listening's text's
- * kind (WORDS, the default, or SENTENCES), or every kind it may ask.
+ * it works in come from them: its one direction's kind, Dance-off's by how
+ * its difficulty is answered (words picked, sentences built, #1250), or
+ * every kind it may ask.
  */
 export function promptKindsOf(
   minigame: MinigameId,
   direction: Direction,
-  text: RaceText = "words",
+  answerBy?: AnswerBy,
 ): readonly PromptKind[] {
   if (minigame === "listening") {
-    return text === "sentences" ? ["gap"] : ["toTarget"];
+    return answerBy === "build" ? ["gap"] : ["toTarget"];
   }
 
   return FIXED_DIRECTION_MINIGAMES.includes(minigame)

@@ -222,8 +222,6 @@ export const pl = {
     replayAria: "Posłuchaj jeszcze raz",
     slower: "WOLNIEJ",
     slowerAria: "Posłuchaj jeszcze raz, wolniej",
-    textLabel: "Tekst do wysłuchania",
-    answerLabel: "Wpisz to, co słyszysz",
     meaningPicksLabel: "Wybierz, co to znaczy",
     builtLabel: "Ułożone zdanie",
     undo: "COFNIJ",
@@ -250,9 +248,8 @@ export const pl = {
     sameBeat: "{bpm} BPM",
     result: "WYNIK {score} · ETAP {stage}",
     resultBeat: "NAJLEPSZE KOMBO ×{combo} · {bpm} BPM",
-    appTypeStep: "Wpisz to, co słyszysz",
     appRule:
-      "Naciśnij JESZCZE RAZ, żeby posłuchać ponownie, albo WOLNIEJ, żeby usłyszeć wolniej. Spacje i znaki interpunkcyjne się nie liczą. Nuta rusza po wypowiedzeniu słowa i dociera do Stika w 16 uderzeń; z każdym etapem rytm przyspiesza.",
+      "Naciśnij JESZCZE RAZ, żeby posłuchać ponownie, albo WOLNIEJ, żeby usłyszeć wolniej. Na poziomie TRUDNY słychać je tylko raz. Nuta rusza po wypowiedzeniu słowa i dociera do Stika w 16 uderzeń; z każdym etapem rytm przyspiesza.",
   },
   numbers: {
     kinds: {
@@ -311,7 +308,6 @@ export const pl = {
     comboAria: "Kombo {n}",
   },
   race: {
-    texts: { words: "SŁOWA", sentences: "ZDANIA" },
     textLabel: "Tekst do przepisania",
     inputLabel: "Przepisz tekst",
     timeSurvivedAria:

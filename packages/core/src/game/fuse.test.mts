@@ -39,15 +39,13 @@ describe("the fuse table", () => {
     }
   });
 
-  it("fits each game's time to answer: Sentence building longest of the word games, Word Strike shorter than Listening", () => {
+  it("fits each game's time to answer: Sentence building longest of the word games", () => {
     const start = (game: RoundMinigameId) => FUSE[game].soloStartMs;
 
     // Ticket office's digits are heard before they are typed, so it gets longer (#867).
     for (const game of GAMES.filter((g) => g !== "numbers")) {
       assert.ok(start("sentence-building") >= start(game), game);
     }
-
-    assert.ok(start("word-strike") < start("listening"));
   });
 });
 
@@ -76,7 +74,7 @@ describe("a solo duel's fuse", () => {
 });
 
 describe("Dance-off's round time", () => {
-  it("is set by what is answered, at NORMAL: words picked or typed, sentences built or typed", () => {
+  it("is set by what is answered, at NORMAL: words picked, sentences built", () => {
     const times = (fuse: DanceFuse) => [
       fuseForStage(fuse, 1),
       fuseForStage(fuse, 2),
@@ -84,9 +82,7 @@ describe("Dance-off's round time", () => {
     ];
 
     assert.deepEqual(times("words-pick"), [8_000, 7_000, 4_000]);
-    assert.deepEqual(times("words-type"), [11_000, 10_000, 6_000]);
     assert.deepEqual(times("sentences-build"), [16_000, 15_000, 9_000]);
-    assert.deepEqual(times("sentences-type"), [22_000, 21_000, 12_000]);
   });
 });
 
@@ -111,14 +107,14 @@ describe("Ticket office's round time", () => {
 describe("difficulty's time", () => {
   it("gives EASY 1.35 and HARD 0.75 of NORMAL's start, step and floor", () => {
     const times = (difficulty: Difficulty) => [
-      fuseForStage("sentences-type", 1, difficulty),
-      fuseForStage("sentences-type", 2, difficulty),
-      fuseForStage("sentences-type", 99, difficulty),
+      fuseForStage("sentences-build", 1, difficulty),
+      fuseForStage("sentences-build", 2, difficulty),
+      fuseForStage("sentences-build", 99, difficulty),
     ];
 
-    assert.deepEqual(times("easy"), [29_700, 28_350, 16_200]);
-    assert.deepEqual(times("normal"), [22_000, 21_000, 12_000]);
-    assert.deepEqual(times("hard"), [16_500, 15_750, 9_000]);
+    assert.deepEqual(times("easy"), [21_600, 20_250, 12_150]);
+    assert.deepEqual(times("normal"), [16_000, 15_000, 9_000]);
+    assert.deepEqual(times("hard"), [12_000, 11_250, 6_750]);
   });
 });
 

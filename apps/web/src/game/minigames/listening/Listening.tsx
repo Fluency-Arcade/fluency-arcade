@@ -3,9 +3,9 @@ import {
   danceHowToSteps,
   danceOffRules,
 } from "@fluency-arcade/core/game/minigames/listening/danceOffRounds";
-import { sampleTypedListeningRound } from "@fluency-arcade/core/game/minigames/listening/typedListeningRounds";
+import { sampleWord } from "@fluency-arcade/core/game/minigames/listening/listeningRounds";
 import { HAS_CONTENT } from "@fluency-arcade/core/game/minigames/shared/content";
-import type { LangText } from "@fluency-arcade/core/game/types";
+import { type LangText, targetText } from "@fluency-arcade/core/game/types";
 import { useTranslations } from "next-intl";
 
 import { HowToStep } from "@/components/HowToParts";
@@ -41,7 +41,7 @@ function ListeningHowTo({ pack, opts }: ShowcaseProps) {
   // A built sentence's tile is the sample word; a picked word's, its meaning.
   const tile =
     sample.promptKind === "gap"
-      ? sampleTypedListeningRound(pack).prompt
+      ? targetText(pack.meta.target, sampleWord(pack))
       : sample.reveal;
 
   return (

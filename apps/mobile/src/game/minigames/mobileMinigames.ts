@@ -1,6 +1,6 @@
 import type { ArcadeGame } from "@fluency-arcade/core/features/arcade/arcadeGames";
 import { gapGuardRules } from "@fluency-arcade/core/game/minigames/gap-guard/gapGuardRounds";
-import { typedListeningRules } from "@fluency-arcade/core/game/minigames/listening/typedListeningRounds";
+import { danceOffRules } from "@fluency-arcade/core/game/minigames/listening/danceOffRounds";
 import { matchingPairsRules } from "@fluency-arcade/core/game/minigames/matching-pairs/matchingPairsRounds";
 import { multipleChoiceRules } from "@fluency-arcade/core/game/minigames/multiple-choice/multipleChoiceRounds";
 import { sentenceBuildingRules } from "@fluency-arcade/core/game/minigames/sentence-building/sentenceBuildingRounds";
@@ -36,7 +36,7 @@ export const MINIGAME_RULES: Record<MobileRoundMinigameId, RoundRules> = {
   "multiple-choice": multipleChoiceRules,
   "sentence-building": sentenceBuildingRules,
   "matching-pairs": matchingPairsRules,
-  listening: typedListeningRules,
+  listening: danceOffRules,
 };
 
 export const isMinigameId = (id: unknown): id is MobileMinigameId =>

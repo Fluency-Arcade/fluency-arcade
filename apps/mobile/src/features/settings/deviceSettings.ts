@@ -24,7 +24,6 @@ const KEYS = {
   difficulty: SETTING_KEYS.difficulty,
   direction: SETTING_KEYS.direction,
   studyDirection: SETTING_KEYS.studyDirection,
-  listeningText: SETTING_KEYS.listeningText,
   sound: SETTING_KEYS.sound,
   storyDifficulty: SETTING_KEYS.storyDifficulty,
   // The web keeps this in its `wd-level-check` cookie (ADR 0032).
@@ -52,7 +51,6 @@ const NAMES = [
   "difficulty",
   "direction",
   "studyDirection",
-  "listeningText",
   "sound",
   "storyDifficulty",
   "levelCheck",
@@ -69,7 +67,6 @@ const NOTHING: StoredStrings = {
   difficulty: null,
   direction: null,
   studyDirection: null,
-  listeningText: null,
   sound: null,
   storyDifficulty: null,
   levelCheck: null,

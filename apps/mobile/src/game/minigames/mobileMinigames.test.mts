@@ -9,6 +9,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import type { Difficulty } from "@fluency-arcade/core/game/types";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 
 import {
@@ -66,28 +67,28 @@ describe("minigamesFor", () => {
   });
 });
 
-describe("Listening's rounds", () => {
-  const opts = {
-    direction: "toTarget",
-    difficulty: "normal",
-  } as const;
-
-  it("deals a heard word to type back, with no options, under base to target", () => {
-    const round = MINIGAME_RULES.listening.startDraw(pack, opts).next();
-
-    assert.equal(round.options, undefined);
-    assert.equal(round.promptKind, "toTarget");
-    assert.equal(round.ignores, "unheard");
-    assert.ok(round.accepted.includes(round.prompt.text));
-  });
-
-  it("deals a heard sentence to type back with SENTENCES", () => {
-    const round = MINIGAME_RULES.listening
-      .startDraw(pack, { ...opts, text: "sentences" })
+describe("Dance-off's rounds", () => {
+  const dealt = (difficulty: Difficulty) =>
+    MINIGAME_RULES.listening
+      .startDraw(pack, { direction: "toTarget", difficulty })
       .next();
 
-    assert.equal(round.options, undefined);
-    assert.equal(round.promptKind, "gap");
-    assert.equal(round.ignores, "unheard");
+  it("says a word at EASY and picks its meaning from four", () => {
+    const round = dealt("easy");
+
+    assert.equal(round.spoken, true);
+    assert.equal(round.options?.length, 4);
+    assert.equal(round.answerLang.code, "en");
+  });
+
+  it("builds a sentence from its tiles at NORMAL, and one said only once at HARD (#1251)", () => {
+    const normal = dealt("normal");
+    const hard = dealt("hard");
+
+    assert.equal(normal.promptKind, "gap");
+    assert.ok((normal.options?.length ?? 0) >= 3);
+    assert.equal(normal.saidOnce, undefined);
+    assert.equal(hard.promptKind, "gap");
+    assert.equal(hard.saidOnce, true);
   });
 });
