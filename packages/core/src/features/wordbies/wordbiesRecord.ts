@@ -22,7 +22,12 @@ export function wordbiesRecord(
 ) {
   return duelRecordOf(
     id,
-    { packId, minigameId: "word-strike", direction, answerBy: state.answerBy },
+    {
+      packId,
+      minigameId: "word-strike",
+      direction,
+      answerBy: state.mode.answerBy,
+    },
     {
       score: 0,
       stage: state.wave,

@@ -12,9 +12,9 @@ import {
   dealWordbie,
   wordbieHit,
 } from "@fluency-arcade/core/features/wordbies/wordbiesMatch";
+import { wordbiesMode } from "@fluency-arcade/core/features/wordbies/wordbiesMode";
 import { wordbiesRecord } from "@fluency-arcade/core/features/wordbies/wordbiesRecord";
 import type {
-  AnswerBy,
   ArcadeBook,
   Difficulty,
   Direction,
@@ -48,9 +48,8 @@ export function useWordbies(
   arcade: ArcadeBook,
   /** The account's best in this pack, as the page read it; null for a guest. */
   best: number | null,
-  /** TYPE, or PICK from four for the Wordbie closest to Stik (#839). */
-  answerBy: AnswerBy,
 ) {
+  const mode = wordbiesMode(difficulty);
   const [state, dispatch] = useReducer(wordbiesReducer, best, initialWordbies);
   const stateRef = useRef(state);
   const drawRef = useRef<WordbiesDraw | null>(null);
@@ -93,7 +92,7 @@ export function useWordbies(
       direction,
       difficulty,
       arcade,
-      answerBy,
+      answerBy: mode.answerBy,
     });
 
     if (missedRef.current?.length) {
@@ -208,7 +207,7 @@ export function useWordbies(
   useEffect(() => () => sendFromEffect(), []);
 
   /** START on the ready screen, or play again after game over. */
-  const start = () => dispatch({ type: "countdown", difficulty, answerBy });
+  const start = () => dispatch({ type: "countdown", mode });
 
   /** BACK during the run or at game over: sent as leaving it is, then the ready screen (#1175). */
   const toReady = () => {

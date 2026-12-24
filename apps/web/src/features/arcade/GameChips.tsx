@@ -8,11 +8,7 @@ import { useChosenGrammar } from "@/game/minigames/typing-race/useChosenGrammar"
 import { MinigameHowTo, WordbiesHowTo } from "./GameHowTo";
 import { GrammarChip } from "./GrammarChip";
 import { ReadyChips } from "./ReadyChips";
-import {
-  useAnswerBySetting,
-  useDifficultyChip,
-  useDirectionSetting,
-} from "./useChips";
+import { useDifficultyChip, useLanguageChip } from "./useChips";
 
 /** What every game's chips read: the pack with its words, and whether an account plays (FIND MY LEVEL is an account's). */
 interface ChipsProps {
@@ -21,7 +17,7 @@ interface ChipsProps {
 }
 
 /**
- * Avalanche run's row: difficulty and no SETTINGS; it plays sentences only
+ * Avalanche run's row: difficulty; it plays sentences only
  * (#1218), from the arcade's words (#1247). With a Learn page's grammar
  * point (#1031) its chip ends the row.
  */
@@ -33,7 +29,6 @@ export function RaceChips({ pack, signedIn }: ChipsProps) {
     <ReadyChips
       game="typing-race"
       difficulty={difficulty.chip}
-      settings={[]}
       howTo={
         <MinigameHowTo
           minigame={getMinigame("typing-race")}
@@ -55,7 +50,7 @@ export function RaceChips({ pack, signedIn }: ChipsProps) {
   );
 }
 
-/** Dance-off's row: difficulty, which sets how it is played (#1250), then ? for HOW TO PLAY; no SETTINGS. */
+/** Dance-off's row: difficulty, which sets how it is played (#1250), then ? for HOW TO PLAY. */
 export function DanceChips({ pack, signedIn }: ChipsProps) {
   const difficulty = useDifficultyChip("listening");
 
@@ -63,7 +58,6 @@ export function DanceChips({ pack, signedIn }: ChipsProps) {
     <ReadyChips
       game="listening"
       difficulty={difficulty.chip}
-      settings={[]}
       howTo={
         <MinigameHowTo
           minigame={getMinigame("listening")}
@@ -76,7 +70,7 @@ export function DanceChips({ pack, signedIn }: ChipsProps) {
   );
 }
 
-/** Ticket office's row: difficulty (#867), which sets how it is answered (#1248), then ? for HOW TO PLAY; no SETTINGS. */
+/** Ticket office's row: difficulty (#867), which sets how it is answered (#1248), then ? for HOW TO PLAY. */
 export function TicketChips({ pack, signedIn }: ChipsProps) {
   const difficulty = useDifficultyChip("numbers");
 
@@ -84,7 +78,6 @@ export function TicketChips({ pack, signedIn }: ChipsProps) {
     <ReadyChips
       game="numbers"
       difficulty={difficulty.chip}
-      settings={[]}
       howTo={
         <MinigameHowTo
           minigame={getMinigame("numbers")}
@@ -97,18 +90,23 @@ export function TicketChips({ pack, signedIn }: ChipsProps) {
   );
 }
 
-/** Wordbies' row: difficulty, then SETTINGS with direction and ANSWER BY (#839). */
+/** Wordbies' row: difficulty, which sets how it is played, and the language answered in (#1252), then ? for HOW TO PLAY. */
 export function WordbiesChips({ pack, signedIn }: ChipsProps) {
   const difficulty = useDifficultyChip("wordbies");
-  const direction = useDirectionSetting(pack);
-  const answerBy = useAnswerBySetting("wordbies");
+  const language = useLanguageChip(pack);
 
   return (
     <ReadyChips
       game="wordbies"
       difficulty={difficulty.chip}
-      settings={[direction, answerBy]}
-      howTo={<WordbiesHowTo pack={pack} signedIn={signedIn} />}
+      language={language}
+      howTo={
+        <WordbiesHowTo
+          pack={pack}
+          difficulty={difficulty.value}
+          signedIn={signedIn}
+        />
+      }
     />
   );
 }

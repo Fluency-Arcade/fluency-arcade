@@ -4,6 +4,7 @@ import { withoutClarifier } from "@fluency-arcade/core/lib/matching";
 import { expect, type Locator, type Page } from "@playwright/test";
 
 import { answersTo, targetFor } from "./fixtures/answers";
+import { setChip } from "./fixtures/chips";
 import { fastForwardTo, gameOver, hearts } from "./fixtures/duel";
 import { test } from "./fixtures/guest";
 import { right, seedHistory, WORDS } from "./fixtures/history";
@@ -138,6 +139,36 @@ test("Wordbies: letters fill in from half the walk, a knockout then scores 0, an
   await expect(missed).toBeVisible();
   await page.clock.fastForward(WORDBIES.missTagMs);
   await expect(missed).toBeHidden();
+});
+
+test("Wordbies on HARD: no letters ever, so a late knockout scores 1, and one that reaches Stik still shows its answer (#1252)", async ({
+  page,
+}) => {
+  await page.goto("/arcade/wordbies");
+  await setChip(page, en.difficulty.label, en.difficulty.names.hard);
+  await page.getByRole("button", { name: en.start }).click();
+
+  const first = walkers(page).first();
+
+  await fastForwardTo(page, first);
+  const answer = targetFor(await promptOf(first));
+
+  // Past half its 14 s walk (NORMAL's pace), where NORMAL's tag fills in letters, it still shows only its word.
+  await page.clock.fastForward(8000);
+  await expect(scene(page).getByText(/_/)).toHaveCount(0);
+
+  const input = page.getByRole("textbox", { name: en.inputLabel });
+
+  await input.fill(answer);
+  await input.press("Enter");
+  await expect(page.getByRole("img", { name: `${en.score} 1` })).toBeVisible();
+
+  // The next one reaches Stik: a heart breaks and its answer shows on its red tag.
+  const next = walkers(page).first();
+  const missed = scene(page).getByText(anyOf(answersTo(await promptOf(next))));
+
+  await fastForwardTo(page, hearts(page, WORDBIES.hearts - 1));
+  await expect(missed).toBeVisible();
 });
 
 test("Wordbies: two knockouts in quick succession show the combo", async ({
