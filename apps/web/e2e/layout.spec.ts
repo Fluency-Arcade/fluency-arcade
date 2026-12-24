@@ -2273,8 +2273,8 @@ for (const meta of listPacks()) {
     await page.setViewportSize({ width: 320, height: 700 });
     await page.goto("/wordbook/gallery");
 
-    // A guest's frames: an account's have the same names in the same places.
-    const frames = page.getByRole("main").locator("li");
+    // A guest's dimmed frames: an account's have the same names in the same places.
+    const frames = page.getByRole("main").locator("li[inert]");
 
     await expect(frames.first()).toBeVisible();
 
@@ -2306,6 +2306,17 @@ for (const meta of listPacks()) {
       expect(box.lines).toBeGreaterThan(0);
       expect(box.lines).toBeLessThanOrEqual(2.01);
     }
+
+    // The sign-in ask lies under the first row's pictures, inside the page.
+    const ask = await page
+      .getByRole("main")
+      .locator("li:not([inert])")
+      .boundingBox();
+    const picture = await frames.first().locator("svg").boundingBox();
+
+    expect(ask?.y).toBeGreaterThan((picture?.y ?? 0) + (picture?.height ?? 0));
+    expect(ask?.x).toBeGreaterThanOrEqual(0);
+    expect((ask?.x ?? 0) + (ask?.width ?? 0)).toBeLessThanOrEqual(320);
 
     expect(await scrollsSideways(page)).toBe(false);
   });

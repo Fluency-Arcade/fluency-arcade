@@ -260,29 +260,27 @@
 
 /* ---------- A guest: the blank frames, dimmed, under the sign-in ask ---------- */
 
-.guest {
-  display: grid;
-}
-
-.dimmed,
-.ask {
-  grid-area: 1 / 1;
-}
-
 .dimmed {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
   opacity: 0.4;
 }
 
+.guestFrames {
+  position: relative;
+}
+
+/* The ask lies over the frames and takes no room in their grid, so they
+   stay where the skeleton drew them. Two across, it starts under the first
+   row's count, in the room of a guest's empty STUDY row (44px, the frame's
+   8px gap and the rows' 24px), so that row of frames stays on show. */
 .ask {
-  position: sticky;
-  top: 16px;
+  position: absolute;
+  inset: -68px 0 auto;
   z-index: 1;
-  place-self: start center;
-  max-width: 520px;
-  margin: 64px 8px 0;
+  grid-row: 2;
+  grid-column: 1 / -1;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
 }
 
 /* ---------- A picture opened big ---------- */
@@ -388,6 +386,11 @@
     gap: 12px;
     align-items: baseline;
   }
+
+  /* The rows are 32px apart here. */
+  .ask {
+    top: -76px;
+  }
 }
 
 @container gallery (width >= 740px) {
@@ -397,6 +400,13 @@
 
     grid-template-columns: repeat(5, calc(16 * var(--cell) + 24px));
     gap: 28px 12px;
+  }
+
+  /* Five across the ask lies over the middle of the frames, as wide as the Wordbook's. */
+  .ask {
+    top: 32px;
+    grid-row: auto;
+    max-width: 520px;
   }
 }
 
