@@ -16,7 +16,6 @@ import {
 } from "@/game/minigames/mobileMinigames";
 
 import {
-  readSettings,
   saveOwnDifficulty,
   saveSetting,
   saveStudyTopic,
@@ -65,11 +64,14 @@ interface Settings extends StoredSettings {
 
 const SettingsContext = createContext<Settings | null>(null);
 
-/** Read once as the app opens; the provider suspends until it has arrived. */
-const stored = readSettings();
+interface ProviderProps {
+  /** The device's read (`readSettings`), made by the app's frame as it mounts; the provider suspends until it has arrived. */
+  stored: Promise<StoredSettings>;
+  children: ReactNode;
+}
 
 /** The player's settings for every screen, remembered on the device as they change. */
-export function SettingsProvider({ children }: { children: ReactNode }) {
+export function SettingsProvider({ stored, children }: ProviderProps) {
   const [settings, setSettings] = useState(use(stored));
 
   /** Changes one setting on every screen, and remembers it. */

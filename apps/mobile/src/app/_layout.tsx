@@ -12,12 +12,13 @@ import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
-import { type ReactNode, Suspense, useEffect } from "react";
+import { type ReactNode, Suspense, useEffect, useState } from "react";
 import { AppState } from "react-native";
 
 import { authClient } from "@/features/account/authClient";
 import { feedbackIntegration } from "@/features/feedback/feedbackIntegration";
 import { useDailyReminder } from "@/features/reminder/useDailyReminder";
+import { readSettings } from "@/features/settings/deviceSettings";
 import {
   SettingsProvider,
   useSettings,
@@ -164,6 +165,12 @@ function RootLayout() {
     Jua_400Regular,
   });
 
+  // The remembered settings, read once each time the frame mounts, not once
+  // per module: Android can end the app's screen and start it again with the
+  // JavaScript still running (a density change), and the settings changed
+  // since the app opened must come back with it (#1283).
+  const [stored] = useState(readSettings);
+
   // The app back in front counts as focus, as TanStack Query's React Native
   // guide wires it: reads that may have changed (the daily status, after a
   // daily played on the web) are read again.
@@ -184,7 +191,7 @@ function RootLayout() {
       <StatusBar style="light" />
       <Suspense fallback={null}>
         <QueryClientProvider client={queryClient}>
-          <SettingsProvider>
+          <SettingsProvider stored={stored}>
             <CourseText>
               <StoryStepsProvider>
                 <ReduceMotionProvider>
