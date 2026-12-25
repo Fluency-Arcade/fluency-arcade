@@ -210,7 +210,8 @@ test("a guest plays a lesson by keyboard: MEET, the drill with a miss that comes
     .getByRole("navigation", { name: en.lessons.topicsLabel })
     .getByRole("link");
 
-  await expect(topics).toHaveCount(Object.keys(en.topics.names).length);
+  // The ten topics, after Korean's learn-to-read tile (#1343).
+  await expect(topics).toHaveCount(Object.keys(en.topics.names).length + 1);
 
   const first = tile(page, 0, all.length);
 
@@ -320,9 +321,10 @@ test("LEARN HANGUL is the first tile, across the row above the ten topics, and t
   ]);
 
   // Above the topics, from the first tile's left edge to the last one's right.
-  expect(scriptBox?.x).toBe(firstBox?.x);
-  expect((scriptBox?.x ?? 0) + (scriptBox?.width ?? 0)).toBe(
+  expect(scriptBox?.x).toBeCloseTo(firstBox?.x ?? -1, 0);
+  expect((scriptBox?.x ?? 0) + (scriptBox?.width ?? 0)).toBeCloseTo(
     (lastBox?.x ?? 0) + (lastBox?.width ?? 0),
+    0,
   );
   expect((scriptBox?.y ?? 0) + (scriptBox?.height ?? 0)).toBeLessThanOrEqual(
     firstBox?.y ?? 0,

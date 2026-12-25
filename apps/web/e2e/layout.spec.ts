@@ -1275,7 +1275,7 @@ test("after a guest's first lesson, Stik's SIGN IN on the hub's strip opens sign
 }) => {
   await page.addInitScript(
     ([key, value]) => localStorage.setItem(key, value),
-    [lessonsDoneKey(PRACTICE_PACK), JSON.stringify({ food: [1] })],
+    [lessonsDoneKey(PACK), JSON.stringify({ food: [1] })],
   );
   await page.goto("/");
   const coach = hubCoach(page, en.coach.guest);
