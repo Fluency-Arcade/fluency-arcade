@@ -142,9 +142,16 @@ const INTERFACES = [
   ["en-zh", zh],
 ] as const;
 
-/** 1280 wide, and the narrowest screen that sets the four cards side by side. */
+/**
+ * 1280 wide, a short laptop window (1366 by 768 less a taskbar and the
+ * browser's bars), two big screens, and the narrowest screen that sets the
+ * four cards side by side.
+ */
 const FOUR_CARD_SCREENS = [
   { width: 1280, height: 800 },
+  { width: 1366, height: 608 },
+  { width: 1920, height: 1080 },
+  { width: 2560, height: 1400 },
   { width: 600, height: 500 },
 ];
 
@@ -152,7 +159,7 @@ for (const [pack, messages] of INTERFACES) {
   test.describe(`in the ${pack} course's interface language`, () => {
     test.use({ guestPack: pack });
 
-    test("every hub and study hub card's name fits inside its card (round 77)", async ({
+    test("every hub and study hub card's name fits inside its card, under its picture (round 77)", async ({
       page,
     }) => {
       test.skip(
@@ -216,6 +223,33 @@ for (const [pack, messages] of INTERFACES) {
           );
 
           expect(over, `${path} at ${String(screen.width)}`).toEqual([]);
+
+          // The picture ends above the name, in a short window too (DAILY's
+          // flame is the tallest).
+          const gaps = await cards.evaluateAll((links) =>
+            links.map((link) => {
+              const picture = link.querySelector("svg");
+              const texts = document.createTreeWalker(
+                link,
+                NodeFilter.SHOW_TEXT,
+              );
+              const name = document.createRange();
+
+              name.selectNodeContents(texts.nextNode() ?? link);
+
+              return (
+                name.getBoundingClientRect().top -
+                (picture?.getBoundingClientRect().bottom ?? 0)
+              );
+            }),
+          );
+
+          for (const gap of gaps) {
+            expect(
+              gap,
+              `${path} at ${String(screen.width)}x${String(screen.height)}`,
+            ).toBeGreaterThanOrEqual(6);
+          }
         }
       }
     });

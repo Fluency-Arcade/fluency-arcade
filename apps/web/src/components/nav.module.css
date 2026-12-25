@@ -771,8 +771,14 @@
   display: block;
   grid-row: 1;
 
-  /* Round 77: the picture fills the card, at most three quarters of its width. */
-  width: min(calc(120px * var(--s)), calc(var(--card-w) * 0.75));
+  /* Round 77: the picture fills the card, at most three quarters of its
+     width, and smaller in a short window, where the card is short too, so
+     the tallest picture (DAILY's flame) stays clear of the name. */
+  width: min(
+    calc(120px * var(--s)),
+    calc(var(--card-w) * 0.75),
+    max(32px, calc(88vh - 437px))
+  );
   height: auto;
   margin-bottom: calc(24px * var(--s));
   color: var(--icon);
@@ -781,25 +787,31 @@
 .cardName {
   grid-row: 3;
 
-  /* Round 77: 34px, or the share of the card's width that fits the
-     longest name (WORDBOOK); the spacing shrinks with the text, so a name
-     that fits one width fits them all. */
-  font-size: min(34px, calc(var(--card-w) * var(--name-share, 0.17)));
+  /* Round 77: 34px at 1280 by 800, growing with the card, or the share of
+     the card's width that fits the longest name (WORDBOOK); the spacing
+     shrinks with the text, so a name that fits one width fits them all. */
+  font-size: min(
+    calc(27.2px * var(--s)),
+    calc(var(--card-w) * var(--name-share, 0.17))
+  );
   font-weight: 700;
-  letter-spacing: min(4px, 0.118em);
+  letter-spacing: min(calc(3.2px * var(--s)), 0.118em);
   white-space: nowrap;
 }
 
 /* The interface languages with a longer name than WORDBOOK get a smaller
-   share: Spanish LECCIONES and French QUOTIDIEN, then German VOKABELHEFT
-   and Polish SŁOWNICZEK. */
+   share: Spanish LECCIONES and French QUOTIDIEN, then Polish SŁOWNICZEK,
+   then German VOKABELHEFT. */
 .cardName:lang(es),
 .cardName:lang(fr) {
   --name-share: 0.16;
 }
 
-.cardName:lang(de),
 .cardName:lang(pl) {
+  --name-share: 0.14;
+}
+
+.cardName:lang(de) {
   --name-share: 0.127;
 }
 

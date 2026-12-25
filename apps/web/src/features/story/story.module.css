@@ -190,9 +190,10 @@
   color: var(--line);
 }
 
+/* 20 by 24px on a phone, and no smaller on a wider screen. */
 .lock .glyph {
-  width: calc(16px * var(--s));
-  height: calc(19px * var(--s));
+  width: max(20px, calc(16px * var(--s)));
+  height: max(24px, calc(19px * var(--s)));
 }
 
 /* ---------- Phone and tablet portrait: one column of rows ---------- */
