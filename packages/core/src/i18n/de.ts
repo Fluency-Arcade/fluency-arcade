@@ -397,13 +397,14 @@ export const de = {
         "Gib Reisenden die Uhrzeiten, Daten und Preise, nach denen sie fragen.",
       "letter-soup": "Finde die Wörter, die sich in der Suppe verstecken.",
       "red-pen": "Tippe das falsche Wort im Satz an.",
+      "road-signs": "Lies das Wort auf dem Schild, bevor es weg ist.",
     },
     noVoice: "Keine Stimme für {language} auf diesem Gerät.",
     needsSound: "Braucht Ton",
     best: "BESTWERT",
     bestWpm: "BESTE WPM",
     play: "SPIELEN",
-    keys: "<k>1–6</k> öffnen ein Spiel · <k>← → ↑ ↓</k> bewegen · <k>ENTER</k> öffnet es.",
+    keys: "<k>1–7</k> öffnen ein Spiel · <k>← → ↑ ↓</k> bewegen · <k>ENTER</k> öffnet es.",
     keysApp:
       "Die Einstellungen jedes Spiels findest du auf seinem Startbildschirm, neben START.",
   },
@@ -491,6 +492,24 @@ export const de = {
     nothingWrong: "Es war nichts falsch",
     fixAria: "Wähle das richtige",
     result: "PUNKTE {score} · STUFE {stage}",
+  },
+  roadSigns: {
+    title: "Schilder",
+    howTo: {
+      stepRead: "Lies das Schild, bevor es weg ist",
+      stepReadHard: "Lies beide Schilder, bevor sie weg sind",
+      stepPick: "Wähle, was darauf stand",
+      stepPickHard: "Wähle, was auf dem ersten stand, dann auf dem zweiten",
+      stepFaster: "Mit jeder Stufe werden die Schilder schneller",
+      rule: "Eine falsche Wahl oder abgelaufene Zeit kostet ein Herz.",
+    },
+    signTime: "{seconds} S",
+    signTimeAria: "Jedes Schild steht {seconds} Sekunden",
+    first: "1.",
+    second: "2.",
+    answersAria: "Was auf dem Schild stand",
+    result: "PUNKTE {score} · STUFE {stage}",
+    fastest: "SCHNELLSTES SCHILD {seconds} S",
   },
   daily: {
     tag: "TÄGLICH",
@@ -1401,10 +1420,13 @@ export const de = {
         "Lies die Bedeutung, erinnere dich an das Wort ({language}) und finde es in einem Topf voller Buchstaben. Jeden Tag eine neue Schale.",
       "red-pen":
         "Lies einen Satz ({language}) und seine Bedeutung und tippe das eine falsche Wort an.",
+      "road-signs":
+        "Ein Wort ({language}) fährt auf einem Straßenschild vorbei und ist weg: Wähle, was darauf stand. Mit jeder Stufe stehen die Schilder kürzer.",
     },
     ticketHeading: "REISENDE FRAGEN NACH",
     soupHeading: "HINWEISE ZUM FINDEN",
     penHeading: "FINDE DEN FEHLER",
+    signsHeading: "LIES DAS SCHILD",
   },
   legal: {
     privacyTitle: "Datenschutzerklärung",
@@ -1431,7 +1453,7 @@ export const de = {
     homeDescription:
       "{game} ist kostenloses Pixel-Art-Vokabeltraining: {languages}. Ein Fehler zerbricht ein Herz.",
     arcadeDescription:
-      "{wordbies}, {typingRace}, {listening}, {numbers}, {letterSoup} und {redPen}: sechs Arcade-Spiele für deinen Wortschatz, in {difficulties} Schwierigkeitsstufen.",
+      "{wordbies}, {typingRace}, {listening}, {numbers}, {letterSoup}, {redPen} und {roadSigns}: sieben Arcade-Spiele für deinen Wortschatz, in {difficulties} Stufen.",
     privacyDescription:
       "Was {game} über dich speichert, warum, wer es verarbeitet und wie du dein Konto und seine Daten löschst.",
     learnTitle: "Vokabeln lernen ({language}) mit Arcade-Wortspielen",
@@ -1446,6 +1468,7 @@ export const de = {
       numbers: "Zahlentraining ({language})",
       "letter-soup": "ein Wortsuchrätsel ({language})",
       "red-pen": "ein Grammatikspiel ({language})",
+      "road-signs": "ein Schnelllesespiel ({language})",
     },
     creditsDescription:
       "Dank und Lizenzen für die Wortlisten, Bibliotheken und Schriftarten, aus denen {game} gebaut ist.",

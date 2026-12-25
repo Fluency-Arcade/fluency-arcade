@@ -1,4 +1,9 @@
-import { LETTER_SOUP_ID, RED_PEN_ID, WORDBIES_ID } from "../../config/game.ts";
+import {
+  LETTER_SOUP_ID,
+  RED_PEN_ID,
+  ROAD_SIGNS_ID,
+  WORDBIES_ID,
+} from "../../config/game.ts";
 import { HAS_CONTENT } from "../../game/minigames/shared/content.ts";
 import type { MinigameId } from "../../game/minigames/shared/ids.ts";
 import type { LanguagePack } from "../../packs/types.ts";
@@ -6,8 +11,8 @@ import { speaksLanguage, type VoiceLike } from "../sound/voices.ts";
 
 /**
  * The games on the ARCADE page (#823), in its order: Wordbies, the three
- * minigames played as arcade games, then Letter soup (#1290) and Red pen
- * (#1308). Each is a
+ * minigames played as arcade games, then Letter soup (#1290), Red pen
+ * (#1308) and Road signs (#1318). Each is a
  * card of its own, as equals; the practice games are played from practice,
  * Daily and story mode instead (ADR 0031).
  */
@@ -18,21 +23,29 @@ export const ARCADE_GAMES = [
   "numbers",
   "letter-soup",
   "red-pen",
+  "road-signs",
 ] as const satisfies readonly (
-  typeof WORDBIES_ID | typeof LETTER_SOUP_ID | typeof RED_PEN_ID | MinigameId
+  | typeof WORDBIES_ID
+  | typeof LETTER_SOUP_ID
+  | typeof RED_PEN_ID
+  | typeof ROAD_SIGNS_ID
+  | MinigameId
 )[];
 
 export type ArcadeGame = (typeof ARCADE_GAMES)[number];
 
 /**
  * The minigames on the ARCADE page a pack can deal, in the page's order:
- * Wordbies, Letter soup and Red pen left out, as their runs are kept as
- * Word Strike and Gap Guard duels.
+ * Wordbies, Letter soup, Red pen and Road signs left out, as their runs are
+ * kept as Word Strike and Gap Guard duels.
  */
 export const arcadeMinigamesDealt = (pack: LanguagePack): MinigameId[] =>
   ARCADE_GAMES.filter(
     (game) =>
-      game !== WORDBIES_ID && game !== LETTER_SOUP_ID && game !== RED_PEN_ID,
+      game !== WORDBIES_ID &&
+      game !== LETTER_SOUP_ID &&
+      game !== RED_PEN_ID &&
+      game !== ROAD_SIGNS_ID,
   ).filter((game) => HAS_CONTENT[game](pack));
 
 /**

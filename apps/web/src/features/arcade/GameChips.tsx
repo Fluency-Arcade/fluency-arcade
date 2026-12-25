@@ -5,7 +5,13 @@ import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { getMinigame } from "@/game/minigames";
 import { useChosenGrammar } from "@/game/minigames/typing-race/useChosenGrammar";
 
-import { MinigameHowTo, PenHowTo, SoupHowTo, WordbiesHowTo } from "./GameHowTo";
+import {
+  MinigameHowTo,
+  PenHowTo,
+  SignsHowTo,
+  SoupHowTo,
+  WordbiesHowTo,
+} from "./GameHowTo";
 import { GrammarChip } from "./GrammarChip";
 import { ReadyChips } from "./ReadyChips";
 import { useDifficultyChip, useLanguageChip } from "./useChips";
@@ -140,6 +146,25 @@ export function PenChips({ pack, signedIn }: ChipsProps) {
       difficulty={difficulty.chip}
       howTo={
         <PenHowTo
+          pack={pack}
+          difficulty={difficulty.value}
+          signedIn={signedIn}
+        />
+      }
+    />
+  );
+}
+
+/** Road signs' row (#1318): difficulty, which sets the sign time and whether two signs pass, then ? for HOW TO PLAY. */
+export function SignChips({ pack, signedIn }: ChipsProps) {
+  const difficulty = useDifficultyChip("road-signs");
+
+  return (
+    <ReadyChips
+      game="road-signs"
+      difficulty={difficulty.chip}
+      howTo={
+        <SignsHowTo
           pack={pack}
           difficulty={difficulty.value}
           signedIn={signedIn}

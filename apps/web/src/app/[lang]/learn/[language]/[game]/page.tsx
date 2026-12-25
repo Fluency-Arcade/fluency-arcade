@@ -1,3 +1,5 @@
+import { ROAD_SIGNS_ID } from "@fluency-arcade/core/config/game";
+import { sampleSign } from "@fluency-arcade/core/features/road-signs/signRounds";
 import { getPackShell } from "@fluency-arcade/core/packs/index";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -17,6 +19,7 @@ import { LearnGameScreen } from "@/features/learn/LearnGameScreen";
 import { learnContent, learnLang } from "@/features/learn/learnPage";
 import { LearnPen } from "@/features/learn/LearnPen";
 import { learnShellParams } from "@/features/learn/learnShellParams";
+import { LearnSigns } from "@/features/learn/LearnSigns";
 import { LearnSoup } from "@/features/learn/LearnSoup";
 import { LearnTickets } from "@/features/learn/LearnTickets";
 import { LearnWords } from "@/features/learn/LearnWords";
@@ -91,6 +94,8 @@ async function LearnGame({ params }: { params: Params }) {
           <LearnSoup lang={lang} samples={soupSamples(pack)} />
         ) : pen ? (
           <LearnPen lang={lang} sample={pen} />
+        ) : game === ROAD_SIGNS_ID ? (
+          <LearnSigns lang={lang} sample={sampleSign(pack)} />
         ) : (
           <LearnWords
             lang={lang}

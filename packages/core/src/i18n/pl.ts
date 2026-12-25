@@ -393,13 +393,14 @@ export const pl = {
       numbers: "Podawaj podróżnym godziny, daty i ceny, o które pytają.",
       "letter-soup": "Znajdź słowa ukryte w zupie.",
       "red-pen": "Dotknij błędnego słowa w zdaniu.",
+      "road-signs": "Przeczytaj słowo na znaku, zanim zniknie.",
     },
     noVoice: "Brak głosu ({language}) na tym urządzeniu.",
     needsSound: "Wymaga dźwięku",
     best: "REKORD",
     bestWpm: "REKORD SŁÓW/MIN",
     play: "GRAJ",
-    keys: "<k>1–6</k> otwiera grę · <k>← → ↑ ↓</k> przesuwa · <k>ENTER</k> ją otwiera.",
+    keys: "<k>1–7</k> otwiera grę · <k>← → ↑ ↓</k> przesuwa · <k>ENTER</k> ją otwiera.",
     keysApp: "Ustawienia każdej gry są na jej ekranie startowym, obok START.",
   },
   readyChips: {
@@ -486,6 +487,24 @@ export const pl = {
     nothingWrong: "Nie było błędu",
     fixAria: "Wybierz poprawne",
     result: "WYNIK {score} · ETAP {stage}",
+  },
+  roadSigns: {
+    title: "Znaki drogowe",
+    howTo: {
+      stepRead: "Przeczytaj znak, zanim zniknie",
+      stepReadHard: "Przeczytaj oba znaki, zanim znikną",
+      stepPick: "Wybierz, co na nim było",
+      stepPickHard: "Wybierz, co było na pierwszym, a potem na drugim",
+      stepFaster: "Z każdym etapem znaki znikają szybciej",
+      rule: "Zły wybór albo koniec czasu łamie serce.",
+    },
+    signTime: "{seconds} S",
+    signTimeAria: "Każdy znak stoi {seconds} s",
+    first: "1.",
+    second: "2.",
+    answersAria: "Co było na znaku",
+    result: "WYNIK {score} · ETAP {stage}",
+    fastest: "NAJSZYBSZY ZNAK {seconds} S",
   },
   daily: {
     tag: "CODZIENNE",
@@ -1397,10 +1416,13 @@ export const pl = {
         "Przeczytaj znaczenie, przypomnij sobie słowo i znajdź je w garnku liter. Codziennie nowa miska. Język: {language}.",
       "red-pen":
         "Przeczytaj zdanie i jego znaczenie, a potem dotknij jedynego błędnego słowa. Język: {language}.",
+      "road-signs":
+        "Słowo przejeżdża na znaku drogowym i znika: wybierz, co na nim było. Z każdym etapem znaki stoją krócej. Język: {language}.",
     },
     ticketHeading: "PODRÓŻNI PYTAJĄ O",
     soupHeading: "WSKAZÓWKI DO ZNALEZIENIA",
     penHeading: "ZNAJDŹ BŁĄD",
+    signsHeading: "PRZECZYTAJ ZNAK",
   },
   legal: {
     privacyTitle: "Polityka prywatności",
@@ -1427,7 +1449,7 @@ export const pl = {
     homeDescription:
       "{game} to darmowa nauka słownictwa w stylu pixel art: {languages}. Przechodź kolejne etapy; błąd łamie serce.",
     arcadeDescription:
-      "{wordbies}, {typingRace}, {listening}, {numbers}, {letterSoup} i {redPen}: sześć gier arcade do nauki słownictwa, na poziomach trudności: {difficulties}.",
+      "{wordbies}, {typingRace}, {listening}, {numbers}, {letterSoup}, {redPen} i {roadSigns}: siedem gier na {difficulties} poziomach.",
     privacyDescription:
       "Co {game} przechowuje o tobie, dlaczego, kto to przetwarza i jak usunąć konto wraz z danymi.",
     learnTitle: "Nauka słownictwa ({language}) w arkadowych grach słownych",
@@ -1442,6 +1464,7 @@ export const pl = {
       numbers: "ćwiczenie liczb, język: {language}",
       "letter-soup": "wykreślanka słowna, język: {language}",
       "red-pen": "gra gramatyczna, język: {language}",
+      "road-signs": "gra w szybkie czytanie, język: {language}",
     },
     creditsDescription:
       "Podziękowania i licencje do list słów, bibliotek i czcionek, z których zbudowano {game}.",

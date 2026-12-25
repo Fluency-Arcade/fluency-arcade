@@ -1,0 +1,698 @@
+/*
+ * Road signs' scene (#1318): a seaside road on a clear day, drawn from the
+ * sprites in /brand/road-signs at whole pixels of art (`--art`), sizes and
+ * places in art pixels from the scene's bottom edge. Everything moves in
+ * steps, never smoothly.
+ */
+
+.screen {
+  --sky: #9fdcf5;
+  --sea-shade: #1e9c8a;
+  --sand: #ffe08a;
+
+  /* The scene's width a sign's board leaves clear each side (`SIGN_MARGIN`). */
+  --sign-margin: 16px;
+}
+
+/* With the road on it, as tall as the scene at least: a short screen
+   scrolls the page, never cuts the sign off. Game over scrolls inside the
+   board, as in every game. */
+.screen > div:has(> .scene) {
+  min-height: auto;
+}
+
+/* ---------- The seaside road ---------- */
+
+.scene {
+  position: relative;
+  flex: 1 0 auto;
+
+  /* The road, the sea and Stik at two screen pixels a pixel of art, and the sign's board over his head. */
+  min-height: 218px;
+  container: road / size;
+  overflow: hidden;
+  background: var(--sky);
+  border-block-start: var(--border);
+}
+
+/* One art pixel: whole, as many screen pixels as the scene's width and height leave room for. */
+.stage {
+  --art: clamp(
+    2px,
+    round(down, min(100cqw / 100, (100cqh - 110px) / 54), 1px),
+    4px
+  );
+
+  /* Art pixels from the scene's bottom: the kerb, the road, the sand, the sea. */
+  --kerb-h: calc(4 * var(--art));
+  --road-h: calc(30 * var(--art));
+  --sand-top: calc(46 * var(--art));
+
+  /* Where a board's bottom edge sits: clear of Stik's head. */
+  --board-bottom: calc(54 * var(--art));
+
+  position: absolute;
+  inset: 0;
+}
+
+.art {
+  position: absolute;
+  inset: 0;
+}
+
+.art > * {
+  position: absolute;
+  inset-inline: 0;
+  image-rendering: pixelated;
+}
+
+.clouds {
+  top: calc(4 * var(--art));
+  height: calc(24 * var(--art));
+  background: url("/brand/road-signs/clouds.png") repeat-x 0 0 /
+    calc(192 * var(--art)) calc(24 * var(--art));
+}
+
+.sea {
+  bottom: var(--sand-top);
+  height: calc(20 * var(--art));
+  background: url("/brand/road-signs/sea.png") repeat-x 0 0 /
+    calc(64 * var(--art)) calc(20 * var(--art));
+}
+
+.sand {
+  bottom: calc(var(--kerb-h) + var(--road-h));
+  height: calc(12 * var(--art));
+  background: var(--sand);
+  border-block-start: var(--art) solid var(--ink);
+}
+
+/* The palms stand on the sand, in front of the sea. */
+.palms {
+  bottom: calc(40 * var(--art));
+  height: calc(28 * var(--art));
+  background: url("/brand/road-signs/palms.png") repeat-x 0 0 /
+    calc(96 * var(--art)) calc(28 * var(--art));
+}
+
+.road {
+  bottom: var(--kerb-h);
+  height: var(--road-h);
+  background: var(--muted);
+  border-block-start: var(--art) solid var(--ink);
+}
+
+/* The dashed centre line. */
+.dashes {
+  bottom: calc(var(--kerb-h) + 15 * var(--art));
+  height: calc(2 * var(--art));
+  background: repeating-linear-gradient(
+    90deg,
+    var(--board) 0 calc(12 * var(--art)),
+    transparent calc(12 * var(--art)) calc(24 * var(--art))
+  );
+}
+
+.kerb {
+  bottom: 0;
+  height: var(--kerb-h);
+  background: var(--board);
+  border-block-start: var(--art) solid var(--ink);
+}
+
+/* From GO the road runs under the scooter; the palms and the sea pass at half its speed. */
+.running .dashes {
+  animation: roadRun var(--road-ms) steps(4) infinite;
+}
+
+.running .palms {
+  animation: palmsRun calc(8 * var(--road-ms)) steps(32) infinite;
+}
+
+.running .sea {
+  animation: seaRun calc(var(--road-ms) * 16 / 3) steps(16) infinite;
+}
+
+@keyframes roadRun {
+  to {
+    background-position-x: calc(-24 * var(--art));
+  }
+}
+
+@keyframes palmsRun {
+  to {
+    background-position-x: calc(-96 * var(--art));
+  }
+}
+
+@keyframes seaRun {
+  to {
+    background-position-x: calc(-64 * var(--art));
+  }
+}
+
+/* A right answer: the lane flashes teal. */
+.laneFlash {
+  bottom: var(--kerb-h);
+  height: var(--road-h);
+  background: var(--player);
+  opacity: 0;
+  animation: laneFlash 420ms steps(1, end);
+}
+
+@keyframes laneFlash {
+  0%,
+  50% {
+    opacity: 0.75;
+  }
+
+  25%,
+  75%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* A stage cleared: speed lines behind the scooter for the band's time. */
+.art > .speedLines {
+  inset-inline: 0 auto;
+  bottom: calc(14 * var(--art));
+  width: 34%;
+  height: calc(36 * var(--art));
+  background: repeating-linear-gradient(
+    180deg,
+    var(--board) 0 var(--art),
+    transparent var(--art) calc(7 * var(--art))
+  );
+  animation: speedLines 240ms steps(1, end) infinite;
+}
+
+@keyframes speedLines {
+  50% {
+    transform: translateX(calc(-6 * var(--art)));
+  }
+}
+
+/* The sign time now, where Dance-off has its beat. */
+.chip {
+  position: absolute;
+  top: calc(10px * var(--s));
+  right: calc(12px * var(--s));
+  z-index: 4;
+  padding: calc(4px * var(--s)) calc(10px * var(--s));
+  font-size: calc(18px * var(--s));
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  background: var(--board);
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+/* ---------- Stik on his scooter ---------- */
+
+/* A third of the way along, his wheels on the near lane. */
+.rider {
+  position: absolute;
+  bottom: calc(9 * var(--art));
+  left: max(2 * var(--art), 100% / 3 - 32 * var(--art));
+  z-index: 3;
+  width: calc(64 * var(--art));
+  height: calc(56 * var(--art));
+  pointer-events: none;
+}
+
+/* The sheet (stik-scooter.png): 64x56 art-pixel cells: riding (2), wheelie (2), wobble (2), parked. */
+.scooter {
+  position: absolute;
+  inset: 0;
+  image-rendering: pixelated;
+  background: url("/brand/road-signs/stik-scooter.png") no-repeat 0 0 /
+    calc(448 * var(--art)) calc(56 * var(--art));
+}
+
+.parked {
+  background-position-x: calc(-384 * var(--art));
+}
+
+.ride {
+  animation: ride 320ms steps(2) infinite;
+}
+
+.wheelie {
+  animation:
+    wheelie 650ms step-end 1,
+    ride 320ms steps(2) 650ms infinite;
+}
+
+.wobble {
+  animation:
+    wobble 600ms step-end 1,
+    ride 320ms steps(2) 600ms infinite;
+}
+
+.stopped {
+  animation: wobbleToStop 600ms step-end 1 forwards;
+}
+
+@keyframes ride {
+  to {
+    background-position-x: calc(-128 * var(--art));
+  }
+}
+
+@keyframes wheelie {
+  0%,
+  75% {
+    background-position-x: calc(-128 * var(--art));
+  }
+
+  25% {
+    background-position-x: calc(-192 * var(--art));
+  }
+}
+
+@keyframes wobble {
+  0%,
+  50% {
+    background-position-x: calc(-256 * var(--art));
+  }
+
+  25%,
+  75% {
+    background-position-x: calc(-320 * var(--art));
+  }
+}
+
+@keyframes wobbleToStop {
+  0%,
+  50% {
+    background-position-x: calc(-256 * var(--art));
+  }
+
+  25%,
+  75% {
+    background-position-x: calc(-320 * var(--art));
+  }
+
+  100% {
+    background-position-x: calc(-384 * var(--art));
+  }
+}
+
+/* Three teal sparks off the back wheel, in art pixels. */
+.sparks {
+  position: absolute;
+  bottom: calc(3 * var(--art));
+  left: calc(2 * var(--art));
+  width: calc(2 * var(--art));
+  height: calc(2 * var(--art));
+  background: var(--player);
+  box-shadow:
+    calc(-5 * var(--art)) calc(-4 * var(--art)) 0 var(--player),
+    calc(-9 * var(--art)) calc(1 * var(--art)) 0 var(--board);
+  opacity: 0;
+  animation: sparks 480ms steps(1, end);
+}
+
+@keyframes sparks {
+  0% {
+    opacity: 1;
+  }
+
+  34% {
+    opacity: 1;
+    transform: translate(calc(-3 * var(--art)), calc(-2 * var(--art)));
+  }
+
+  67% {
+    opacity: 1;
+    transform: translate(calc(-6 * var(--art)), calc(-3 * var(--art)));
+  }
+}
+
+/* A miss: a traffic cone spins away from the front wheel. */
+.cone {
+  position: absolute;
+  bottom: 0;
+  left: calc(58 * var(--art));
+  width: calc(12 * var(--art));
+  height: calc(12 * var(--art));
+  image-rendering: pixelated;
+  background: url("/brand/road-signs/cone.png") no-repeat 0 0 / 100% 100%;
+  opacity: 0;
+  animation: coneFly 900ms step-end 1;
+}
+
+@keyframes coneFly {
+  0% {
+    opacity: 1;
+  }
+
+  16% {
+    opacity: 1;
+    transform: translate(calc(8 * var(--art)), calc(-14 * var(--art)))
+      rotate(90deg);
+  }
+
+  33% {
+    opacity: 1;
+    transform: translate(calc(16 * var(--art)), calc(-22 * var(--art)))
+      rotate(180deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translate(calc(26 * var(--art)), calc(-24 * var(--art)))
+      rotate(270deg);
+  }
+
+  66% {
+    opacity: 1;
+    transform: translate(calc(36 * var(--art)), calc(-18 * var(--art)));
+  }
+
+  83% {
+    opacity: 1;
+    transform: translate(calc(46 * var(--art)), calc(-6 * var(--art)))
+      rotate(90deg);
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- The sign ---------- */
+
+/* Planted on the sand, its board over the middle of the road, clear of Stik's head. */
+.sign {
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(42 * var(--art));
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+/* In from the right in two steps, standing for the sign time, then off to the left in two. */
+.signPassing {
+  animation:
+    signIn 200ms steps(2, end) both,
+    signOut 200ms steps(2, start) calc(200ms + var(--sign-ms)) forwards;
+}
+
+@keyframes signIn {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes signOut {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* Before GO a blank sign waits at the scene's right edge. */
+.signWaiting {
+  inset-inline: auto calc(6 * var(--art));
+}
+
+.signBoard {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: calc(30 * var(--art));
+  max-width: calc(100cqw - 2 * var(--sign-margin));
+  min-height: calc(52px * var(--s));
+  padding: calc(4px * var(--s)) calc(14px * var(--s));
+  background: var(--board);
+  border: 4px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+/* HARD's second sign has a gold edge inside its ink one, so the two are told apart. */
+.signSecond {
+  box-shadow:
+    inset 0 0 0 4px var(--accent),
+    4px 4px 0 var(--ink);
+}
+
+/* --fit is the step the word shrinks to once the board is as wide as the scene lets it be (useFitText). */
+.signWord {
+  font-family: var(--font-words);
+  font-size: calc(38px * var(--s) * var(--fit, 1));
+  line-height: 1.15;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* The post: grey, with a red and white band under the board. */
+.signPost {
+  width: calc(3 * var(--art));
+  height: calc(12 * var(--art));
+  background: linear-gradient(
+    var(--muted) 0 calc(2 * var(--art)),
+    var(--rival) 0 calc(4 * var(--art)),
+    var(--board) 0 calc(6 * var(--art)),
+    var(--rival) 0 calc(8 * var(--art)),
+    var(--muted) 0
+  );
+  border-inline: var(--art) solid var(--ink);
+}
+
+/* ---------- The card, the countdown and the STAGE band ---------- */
+
+/* Where the sign stood. */
+.cardSlot {
+  position: absolute;
+  inset-inline: var(--sign-margin);
+  bottom: var(--board-bottom);
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: calc(6px * var(--s)) calc(14px * var(--s));
+  text-align: center;
+  background: #fff;
+  border: 4px solid var(--line);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.cardWord {
+  font-family: var(--font-words);
+  font-size: calc(26px * var(--s));
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.cardMeaning {
+  font-family: var(--font-words);
+  font-size: calc(17px * var(--s));
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.count {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  width: fit-content;
+  height: fit-content;
+  margin: auto;
+}
+
+/* The STAGE band lies along the kerb, over the wheels. */
+.band {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 6;
+}
+
+/* ---------- The answers ---------- */
+
+.answers {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: calc(8px * var(--s));
+  padding-block: calc(10px * var(--s)) calc(14px * var(--s));
+}
+
+/* The answer time, and on HARD the sign being answered. */
+.clock {
+  display: flex;
+  gap: calc(10px * var(--s));
+  align-items: center;
+  justify-content: center;
+  height: calc(22px * var(--s));
+}
+
+.clock .fuse {
+  margin: 0;
+}
+
+.tag {
+  padding: 0 calc(8px * var(--s));
+  font-size: calc(15px * var(--s));
+  font-weight: 700;
+  line-height: calc(22px * var(--s));
+  color: var(--board);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  background: var(--ink);
+}
+
+.tagOff {
+  visibility: hidden;
+}
+
+/* A meaning of two lines stays inside its button, so the row is one height blank and filled. */
+.choices button {
+  height: var(--answer-h);
+  padding-block: 0;
+  line-height: 1.05;
+}
+
+/* ---------- Game over and HOW TO PLAY ---------- */
+
+.fastest {
+  font-size: calc(18px * var(--s));
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+.stepSign {
+  padding: calc(2px * var(--s)) calc(8px * var(--s));
+  font-family: var(--font-words);
+  font-size: calc(16px * var(--s));
+  color: var(--ink);
+  background: var(--board);
+  border: 3px solid var(--ink);
+}
+
+/* Three signs' times, each shorter than the last. */
+.stepTimes {
+  display: flex;
+  flex-direction: column;
+  gap: calc(3px * var(--s));
+  align-items: flex-start;
+  width: calc(44px * var(--s));
+}
+
+.stepBar {
+  height: calc(5px * var(--s));
+  background: var(--accent);
+  border: 2px solid var(--ink);
+}
+
+.stepBar:nth-child(1) {
+  width: 100%;
+}
+
+.stepBar:nth-child(2) {
+  width: 66%;
+}
+
+.stepBar:nth-child(3) {
+  width: 36%;
+}
+
+/* The language game page's sample: a sign and its four answers. */
+.sample {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  font-family: var(--font-words);
+}
+
+.sampleSign {
+  padding: 10px 20px;
+  font-size: 26px;
+  color: var(--ink);
+  background: var(--board);
+  border: 4px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.sampleAnswers {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 8px 28px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* The road, the sea and the palms stand still; the sign appears in the
+   middle, stays for the sign time and disappears. */
+@media (prefers-reduced-motion: reduce) {
+  .running .dashes,
+  .running .palms,
+  .running .sea,
+  .speedLines,
+  .laneFlash,
+  .sparks,
+  .cone,
+  .ride {
+    animation: none;
+  }
+
+  .wheelie,
+  .wobble,
+  .stopped {
+    animation: none;
+  }
+
+  .wheelie {
+    background-position-x: calc(-128 * var(--art));
+  }
+
+  .wobble,
+  .stopped {
+    background-position-x: calc(-256 * var(--art));
+  }
+
+  .signPassing {
+    animation:
+      signShow 200ms step-end both,
+      signHide 1ms step-end calc(200ms + var(--sign-ms)) forwards;
+  }
+
+  @keyframes signShow {
+    from {
+      visibility: hidden;
+    }
+
+    to {
+      visibility: visible;
+    }
+  }
+
+  @keyframes signHide {
+    to {
+      visibility: hidden;
+    }
+  }
+}

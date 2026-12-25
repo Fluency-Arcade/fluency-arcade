@@ -401,13 +401,14 @@ export const ja = {
       numbers: "旅行者が聞く時刻、日付、料金を答えよう。",
       "letter-soup": "スープにかくれた単語を見つけよう。",
       "red-pen": "文の中のまちがった単語をタップしよう。",
+      "road-signs": "標識の単語を、消える前に読もう。",
     },
     noVoice: "この端末には{language}の音声がありません。",
     needsSound: "音が必要です",
     best: "ベスト",
     bestWpm: "ベストWPM",
     play: "プレイ",
-    keys: "<k>1–6</k> でゲームを開く・<k>← → ↑ ↓</k> で移動・<k>ENTER</k> で開く。",
+    keys: "<k>1–7</k> でゲームを開く・<k>← → ↑ ↓</k> で移動・<k>ENTER</k> で開く。",
     keysApp: "各ゲームの設定は、スタートの横の準備画面にあります。",
   },
   readyChips: {
@@ -491,6 +492,24 @@ export const ja = {
     nothingWrong: "まちがいはありませんでした",
     fixAria: "正しいものをえらぶ",
     result: "スコア {score}・ステージ {stage}",
+  },
+  roadSigns: {
+    title: "ロードサイン",
+    howTo: {
+      stepRead: "標識が消える前に読む",
+      stepReadHard: "2つの標識が消える前に読む",
+      stepPick: "何と書いてあったかえらぶ",
+      stepPickHard: "1つ目、つぎに2つ目の意味をえらぶ",
+      stepFaster: "ステージごとに標識が速くなる",
+      rule: "まちがってえらぶか時間切れでハートが1つこわれます。",
+    },
+    signTime: "{seconds}秒",
+    signTimeAria: "標識は{seconds}秒間見えます",
+    first: "1つ目",
+    second: "2つ目",
+    answersAria: "標識に書いてあったこと",
+    result: "スコア {score}・ステージ {stage}",
+    fastest: "最速の標識 {seconds}秒",
   },
   daily: {
     tag: "デイリー",
@@ -1419,10 +1438,13 @@ export const ja = {
         "意味を読んで{language}の単語を思い出し、文字のなべから見つけよう。毎日、新しい一杯が出ます。",
       "red-pen":
         "{language}の文とその意味を読んで、1つだけまちがっている単語をタップしよう。",
+      "road-signs":
+        "{language}の単語が標識にのって通りすぎます。何と書いてあったかえらぼう。ステージごとに標識が見える時間は短くなります。",
     },
     ticketHeading: "旅行者が聞くもの",
     soupHeading: "見つける単語のヒント",
     penHeading: "まちがいさがし",
+    signsHeading: "標識を読もう",
   },
   legal: {
     privacyTitle: "プライバシーポリシー",
@@ -1449,7 +1471,7 @@ export const ja = {
     homeDescription:
       "{game}は、{languages}を無料で練習できるピクセルアートの単語ゲームです。ステージを上がろう。まちがえるとハートが1つ割れます。",
     arcadeDescription:
-      "{wordbies}、{typingRace}、{listening}、{numbers}、{letterSoup}、{redPen}：{difficulties}段階のむずかしさで楽しめる、単語のための6つのアーケードゲームです。",
+      "{wordbies}、{typingRace}、{listening}、{numbers}、{letterSoup}、{redPen}、{roadSigns}：{difficulties}段階のむずかしさで楽しめる、単語のための7つのアーケードゲームです。",
     privacyDescription:
       "{game}があなたについて何を保存し、なぜ保存するのか、誰が処理するのか、アカウントとデータの削除方法を説明します。",
     learnTitle: "アーケード風の単語ゲームで{language}の単語を学ぼう",
@@ -1464,6 +1486,7 @@ export const ja = {
       numbers: "{language}の数の練習",
       "letter-soup": "{language}の単語さがしゲーム",
       "red-pen": "{language}の文法ゲーム",
+      "road-signs": "{language}の速読ゲーム",
     },
     creditsDescription:
       "{game}の元になった単語リスト、ライブラリ、フォントへの感謝とライセンスです。",

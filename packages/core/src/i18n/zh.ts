@@ -397,13 +397,14 @@ export const zh = {
       numbers: "告诉旅客他们问的时间、日期和票价。",
       "letter-soup": "找出藏在汤里的单词。",
       "red-pen": "点出句子里错的那个词。",
+      "road-signs": "在路牌消失前读出上面的词。",
     },
     noVoice: "这台设备上没有{language}语音。",
     needsSound: "需要声音",
     best: "最高分",
     bestWpm: "最高词/分",
     play: "开始玩",
-    keys: "<k>1–6</k> 打开游戏 · <k>← → ↑ ↓</k> 移动 · <k>ENTER</k> 打开。",
+    keys: "<k>1–7</k> 打开游戏 · <k>← → ↑ ↓</k> 移动 · <k>ENTER</k> 打开。",
     keysApp: "每个游戏的设置在它的准备界面，就在“开始”旁边。",
   },
   readyChips: {
@@ -487,6 +488,24 @@ export const zh = {
     nothingWrong: "句子没有错",
     fixAria: "选出正确的",
     result: "得分 {score} · 第 {stage} 关",
+  },
+  roadSigns: {
+    title: "路牌",
+    howTo: {
+      stepRead: "在路牌消失前读完",
+      stepReadHard: "在两块路牌消失前都读完",
+      stepPick: "选出它写的意思",
+      stepPickHard: "先选第一块的意思，再选第二块的",
+      stepFaster: "每过一关，路牌消失得更快",
+      rule: "选错或时间用完都会碎一颗心。",
+    },
+    signTime: "{seconds} 秒",
+    signTimeAria: "每块路牌停留 {seconds} 秒",
+    first: "第一块",
+    second: "第二块",
+    answersAria: "路牌上写的是什么",
+    result: "得分 {score} · 第 {stage} 关",
+    fastest: "最快路牌 {seconds} 秒",
   },
   daily: {
     tag: "每日",
@@ -1387,10 +1406,13 @@ export const zh = {
       "letter-soup":
         "读意思，想出{language}单词，再在一锅字母里找到它。每天都有新的一碗。",
       "red-pen": "读一个{language}句子和它的意思，点出唯一错的那个词。",
+      "road-signs":
+        "一个{language}单词随路牌闪过就消失：选出它的意思。每过一关，路牌停留的时间更短。",
     },
     ticketHeading: "旅客会问",
     soupHeading: "要找的线索",
     penHeading: "找出错误",
+    signsHeading: "读路牌",
   },
   legal: {
     privacyTitle: "隐私政策",
@@ -1416,7 +1438,7 @@ export const zh = {
     homeDescription:
       "{game} 是免费的像素风{languages}单词练习。答错会打碎一颗心。",
     arcadeDescription:
-      "{wordbies}、{typingRace}、{listening}、{numbers}、{letterSoup}和{redPen}：六个练单词的街机游戏，共有 {difficulties} 个难度级别。",
+      "{wordbies}、{typingRace}、{listening}、{numbers}、{letterSoup}、{redPen}和{roadSigns}：七个练单词的街机游戏，共有 {difficulties} 个难度级别。",
     privacyDescription:
       "{game} 会保存你的哪些信息、为什么保存、谁在处理，以及如何删除你的账号和数据。",
     learnTitle: "用街机单词游戏学{language}词汇",
@@ -1431,6 +1453,7 @@ export const zh = {
       numbers: "{language}数字练习",
       "letter-soup": "一款{language}找单词游戏",
       "red-pen": "一款{language}语法游戏",
+      "road-signs": "一款{language}速读游戏",
     },
     creditsDescription:
       "致谢，以及 {game} 所用单词表、软件库和字体的许可信息。",

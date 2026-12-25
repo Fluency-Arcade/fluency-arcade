@@ -62,6 +62,7 @@ const OWN_DIFFICULTY = {
   numbers: ownDifficulty("numbers"),
   "letter-soup": ownDifficulty("letter-soup"),
   "red-pen": ownDifficulty("red-pen"),
+  "road-signs": ownDifficulty("road-signs"),
 } satisfies Record<ArcadeGame, unknown>;
 
 /**

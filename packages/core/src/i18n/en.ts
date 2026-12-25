@@ -470,6 +470,7 @@ export const en = {
       numbers: "Give travellers the times, dates and fares they ask for.",
       "letter-soup": "Find the words hiding in the soup.",
       "red-pen": "Tap the wrong word in the sentence.",
+      "road-signs": "Read the word on the sign before it's gone.",
     },
     /** The line of a spoken game's card when the device has no voice for the language; the card is dimmed. */
     noVoice: "No {language} voice on this device.",
@@ -479,7 +480,7 @@ export const en = {
     bestWpm: "BEST WPM",
     play: "PLAY",
     /** Under the cards on a desktop. */
-    keys: "<k>1–6</k> open a game · <k>← → ↑ ↓</k> move · <k>ENTER</k> opens it.",
+    keys: "<k>1–7</k> open a game · <k>← → ↑ ↓</k> move · <k>ENTER</k> opens it.",
     /** The mobile app's line under its cards. */
     keysApp: "Each game's settings are on its ready screen, next to START.",
   },
@@ -601,6 +602,32 @@ export const en = {
     fixAria: "Pick the right one",
     /** Game over's result, in place of the score. */
     result: "SCORE {score} · STAGE {stage}",
+  },
+  /** Road signs (#1318): a word on a sign that is gone before its four meanings show. */
+  roadSigns: {
+    /** The page title. */
+    title: "Road signs",
+    /** HOW TO PLAY, from the ? chip on the ready screen: the HARD steps are for its two signs. */
+    howTo: {
+      stepRead: "Read the sign before it's gone",
+      stepReadHard: "Read both signs before they're gone",
+      stepPick: "Pick what it said",
+      stepPickHard: "Pick what the first said, then the second",
+      stepFaster: "The signs get faster each stage",
+      rule: "A wrong pick or running out of time breaks a heart.",
+    },
+    /** The scene's chip: the sign time now, in seconds as the interface language writes them (1.36). */
+    signTime: "{seconds} S",
+    signTimeAria: "Each sign stands for {seconds} seconds",
+    /** HARD: the tag over the answers, naming the sign they are for. */
+    first: "1ST",
+    second: "2ND",
+    /** The four answers, for screen readers. */
+    answersAria: "What the sign said",
+    /** Game over's result, in place of the score. */
+    result: "SCORE {score} · STAGE {stage}",
+    /** Game over: the shortest sign time of a sign read right this run. */
+    fastest: "FASTEST SIGN {seconds} S",
   },
   /** The daily challenge: its hub card, its duel and its game over. */
   daily: {
@@ -1703,6 +1730,8 @@ export const en = {
         "Read a meaning, recall the {language} word and find it in a pot of letters. A new bowl every day.",
       "red-pen":
         "Read a {language} sentence and its meaning, and tap the one word that is wrong.",
+      "road-signs":
+        "A {language} word rides past on a road sign and is gone: pick what it said. Each stage the signs stand for less time.",
     },
     /** Ticket office's page: a few prompts as travellers say them, each with its ticket. */
     ticketHeading: "TRAVELLERS ASK FOR",
@@ -1710,6 +1739,7 @@ export const en = {
     soupHeading: "CLUES TO FIND",
     /** Red pen's page: one wrong sentence with its ring and the right form. */
     penHeading: "SPOT THE MISTAKE",
+    signsHeading: "READ THE SIGN",
   },
   /** The Privacy Policy and Terms of Service: their titles and the links to them. Their prose sits in their pages. */
   legal: {
@@ -1748,7 +1778,7 @@ export const en = {
     homeDescription:
       "{game} is free pixel-art vocabulary practice in {languages}. A miss breaks a heart.",
     arcadeDescription:
-      "{wordbies}, {typingRace}, {listening}, {numbers}, {letterSoup} and {redPen}: six arcade games for your vocabulary, at {difficulties} difficulty levels.",
+      "{wordbies}, {typingRace}, {listening}, {numbers}, {letterSoup}, {redPen} and {roadSigns}: seven vocabulary arcade games, at {difficulties} difficulty levels.",
     privacyDescription:
       "What {game} keeps about you, why, who processes it, and how to delete your account and its data.",
     learnTitle: "Learn {language} vocabulary with arcade word games",
@@ -1766,6 +1796,7 @@ export const en = {
       numbers: "{language} numbers practice",
       "letter-soup": "a {language} word search",
       "red-pen": "a {language} grammar game",
+      "road-signs": "a {language} speed reading game",
     },
     creditsDescription:
       "Thanks and licences for the word lists, libraries and fonts {game} is built from.",
