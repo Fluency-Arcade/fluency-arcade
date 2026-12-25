@@ -1,0 +1,71 @@
+"use client";
+
+import type { GalleryTopic } from "@fluency-arcade/core/features/gallery/galleryTopics";
+import {
+  isFinished,
+  paintCutOffs,
+  paintedCells,
+} from "@fluency-arcade/core/features/gallery/paintedCells";
+import Link from "next/link";
+import { useTranslations } from "next-intl";
+
+import { Dialog } from "../../components/ui/Dialog";
+import { Picture } from "./Picture";
+
+import w from "../wordbook/wordbook.module.css";
+import g from "./gallery.module.css";
+
+/**
+ * A frame's picture opened big (#1292): the picture, its topic's words in
+ * three counts (painted, sketched, blank) and STUDY, which opens study mode
+ * on the topic. Nothing draws in here: the frame behind it has shown what is new.
+ */
+export function PictureDialog({
+  at,
+  name,
+  onClose,
+}: {
+  at: GalleryTopic;
+  /** The topic's name, the dialog's title. */
+  name: string;
+  onClose: () => void;
+}) {
+  const t = useTranslations();
+  const counts = {
+    painted: at.painted,
+    sketched: at.met - at.painted,
+    blank: at.words - at.met,
+  };
+
+  return (
+    <Dialog
+      title={name}
+      closeLabel={t("gallery.close")}
+      onClose={onClose}
+      className={g.dialog}
+    >
+      <div className={g.opened}>
+        <span className={`${g.wood} ${isFinished(at) ? g.goldWood : ""}`}>
+          <Picture cells={paintedCells(at.topic, paintCutOffs(at), null)} />
+        </span>
+        <ul className={g.counts}>
+          {(["painted", "sketched", "blank"] as const).map((state) => (
+            <li key={state} className={g.count}>
+              <span className={`${g.swatch} ${g[state]}`} aria-hidden="true" />
+              {t(`gallery.counts.${state}`, { n: counts[state] })}
+            </li>
+          ))}
+        </ul>
+        <Link
+          href={`/study/session?topic=${at.topic}`}
+          aria-label={t("wordbook.focus.weakTopicStudyAria", {
+            name: name.toLowerCase(),
+          })}
+          className={`${w.gold} ${g.study}`}
+        >
+          {t("study.study")}
+        </Link>
+      </div>
+    </Dialog>
+  );
+}

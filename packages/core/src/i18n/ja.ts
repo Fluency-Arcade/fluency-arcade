@@ -1346,6 +1346,25 @@ export const ja = {
     loading: "進み具合を読み込み中",
     loadFailed: "進み具合を読み込めませんでした。",
   },
+  /** The gallery (#1292): a pixel picture for each topic that fills in as its words are learned. */
+  gallery: {
+    title: "ギャラリー",
+    pageTitle: "ギャラリー",
+    loading: "ギャラリーを読み込み中",
+    framesLabel: "絵",
+    done: "{of, number}枚中{done, number}枚が完成",
+    painted: "{words, number}語中{painted, number}語に色",
+    finished: "{words, number}語中{words, number}語・完成",
+    pictureAria:
+      "{name}、{words, number}語中{painted, number}語に色、{sketched, number}語は下書き",
+    freshAria: "前回から増えたピクセル：{n, number}",
+    counts: {
+      painted: "色つき {n, number}",
+      sketched: "下書き {n, number}",
+      blank: "空白 {n, number}",
+    },
+    close: "閉じる",
+  },
   learn: {
     logoAria: "{game}のホーム",
     free: "無料・登録不要",

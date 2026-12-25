@@ -90,3 +90,22 @@ export function LessonSquaresIcon({ className }: { className?: string }) {
     </svg>
   );
 }
+
+/** The study hub's GALLERY card (#1292): a small gold frame around four pixels of colour on a canvas, on the other cards' 7 × 6 grid. */
+export function FramedPictureIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 7 6"
+      className={className}
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+    >
+      <path fill="var(--accent)" d="M0 0h6v6h-6z" />
+      <path fill="var(--board)" d="M1 1h4v4h-4z" />
+      <path fill="var(--rival)" d="M2 2h1v1h-1z" />
+      <path fill="var(--player)" d="M3 2h1v1h-1z" />
+      <path fill="#9fdcf5" d="M2 3h1v1h-1z" />
+      <path fill="#4caf6d" d="M3 3h1v1h-1z" />
+    </svg>
+  );
+}

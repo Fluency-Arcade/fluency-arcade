@@ -349,7 +349,7 @@ The hub's STUDY card: it opens the **study hub**.
 _Avoid_: Study area, review area
 
 **Study hub**:
-The screen at `/study`, on the web and in the mobile app (#1220): cards in the hub's card style under the top bar titled STUDY, STUDY (which opens **study mode**) and WORDBOOK (the **Wordbook**), and on the web LESSONS first (the topics screen of **word lessons**, #1299). Its BACK goes to the hub, and theirs come back to it. It reads no study data, and a guest can open every card. Links that pick a deck (STUDY MISSED, PRACTISE N DUE, a scene's STUDY) skip it.
+The screen at `/study`, on the web and in the mobile app (#1220): cards in the hub's card style under the top bar titled STUDY: STUDY (which opens **study mode**) and WORDBOOK (the **Wordbook**), and on the web LESSONS first (the topics screen of **word lessons**, #1299) and GALLERY last (the **gallery**, #1292). Its BACK goes to the hub, and theirs come back to it. It reads no study data, and a guest can open every card. Links that pick a deck (STUDY MISSED, PRACTISE N DUE, a scene's STUDY) skip it.
 _Avoid_: Study area, study page
 
 **Word lesson**:
@@ -522,6 +522,22 @@ _Avoid_: Speed chart (the Progress page's), dot chart (the opened row's)
 **Pack coverage**:
 How much of a pack an account has met, per difficulty (EASY, NORMAL, HARD, the tiers the Wordbook's filter names): the share of the tier's items still asked that were answered at least once outside Typing race (seen), and the share SOLID now. Always as of now; on the **Progress page** it doesn't follow the window.
 _Avoid_: Completion, progress bar
+
+**Gallery**:
+An account's page for one pack (the one the Wordbook shows) at `/wordbook/gallery`, on the web only, opened from the **study hub**'s GALLERY card (#1292): one **frame** per offered **topic**, in the topics' order, each a 16 × 16 pixel picture that fills in as the account learns the topic's words. Of a picture's 256 pixels, in its **paint order**, the first `floor(256 × painted words ÷ all words)` are painted in their colour (at least 1 once a word is painted, all 256 only when every word is), the ones from there up to `floor(256 × met words ÷ all words)` are sketched in pencil grey (at least 1 while a **met** word isn't painted), and the rest are blank canvas. A word is painted while its **label** is SOLID, so a word that stops being SOLID turns its pixels back to pencil. Over the frames one line gives the language and how many pictures are finished. The browser remembers, per account, pack and topic, the painted and sketched pixels of the last visit (`localStorage`, never on the account): on the next visit the new pixels draw in over 1.2 seconds and the frame shows `+n` until the page is left; a first visit draws at once, with reduced motion nothing draws in, and on a full page load, which arrives painted, the new pixels are only counted. A guest sees the blank frames dimmed under the Wordbook's sign-in ask, which lies under the first row of frames where they are two across. Nothing is stored on the server: it is worked out on read from the account's labels (`packages/core/src/features/gallery/`).
+_Avoid_: Paint by words (the issue's working title), collection, album
+
+**Frame**:
+One topic's place in the **gallery**: its picture in a wooden border (a button that opens the picture big in a dialog, with the topic's words as three counts, PAINTED, SKETCHED and BLANK), the topic's name, its painted words out of all (`31 OF 44 PAINTED`) and a gold STUDY that opens study mode on the topic (`/study/session?topic=food`). Once every word is painted the border is gold and the line reads `44 OF 44 · DONE`.
+_Avoid_: Card, tile (a frame here is never the screen's frame or an animation's)
+
+**Met**:
+A word the account has answered at least once outside Typing race, so it has a **label** in the Wordbook. The **gallery** sketches a topic's met words in pencil and paints the SOLID ones.
+_Avoid_: Seen (pack coverage's word for the same count per difficulty), unlocked
+
+**Paint order**:
+The fixed order a **gallery** picture's 256 pixels fill in, the same for every player: the picture's colours in the order it lists them (outline first, the subject next, the background last) and, within a colour, a shuffle seeded by the topic's id and the colour (`paintOrder` in `packages/core/src/features/gallery/paintOrder.ts`).
+_Avoid_: Fill order, reveal order
 
 **Weak spot**:
 The game and direction an item does worst in, shown under WHERE in its opened row as "Trips you up: Word Strike to Korean": the lowest WHERE line whose right rate is at least 30 points below the item's best line, both lines with 3 answers or more; an item has at most one, and often none.

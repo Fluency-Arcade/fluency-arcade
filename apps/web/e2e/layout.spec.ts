@@ -2262,6 +2262,67 @@ for (const meta of learnCourses()) {
   });
 }
 
+// The gallery's frames (#1292) are two across on the narrowest phone, each topic's name in at most two lines, in every course's interface language.
+for (const meta of listPacks()) {
+  test(`the gallery's frames fit a 320px phone two across in ${meta.target.name} for ${meta.base.name} speakers`, async ({
+    page,
+    context,
+  }) => {
+    await context.addCookies([
+      { name: PACK_COOKIE, value: meta.id, domain: "localhost", path: "/" },
+    ]);
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto("/wordbook/gallery");
+
+    // A guest's dimmed frames: an account's have the same names in the same places.
+    const frames = page.getByRole("main").locator("li[inert]");
+
+    await expect(frames.first()).toBeVisible();
+
+    const boxes = await frames.evaluateAll((all) =>
+      all.map((li) => {
+        const { x, y, width } = li.getBoundingClientRect();
+        const name = li.querySelector("h2");
+
+        return {
+          x,
+          y,
+          right: x + width,
+          lines: name
+            ? name.getBoundingClientRect().height /
+              parseFloat(getComputedStyle(name).lineHeight)
+            : 0,
+        };
+      }),
+    );
+
+    expect(boxes.length).toBeGreaterThan(2);
+    expect(boxes[1].y).toBe(boxes[0].y);
+    expect(boxes[1].x).toBeGreaterThan(boxes[0].right);
+    expect(boxes[2].y).toBeGreaterThan(boxes[0].y);
+
+    for (const box of boxes) {
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.right).toBeLessThanOrEqual(320);
+      expect(box.lines).toBeGreaterThan(0);
+      expect(box.lines).toBeLessThanOrEqual(2.01);
+    }
+
+    // The sign-in ask lies under the first row's pictures, inside the page.
+    const ask = await page
+      .getByRole("main")
+      .locator("li:not([inert])")
+      .boundingBox();
+    const picture = await frames.first().locator("svg").boundingBox();
+
+    expect(ask?.y).toBeGreaterThan((picture?.y ?? 0) + (picture?.height ?? 0));
+    expect(ask?.x).toBeGreaterThanOrEqual(0);
+    expect((ask?.x ?? 0) + (ask?.width ?? 0)).toBeLessThanOrEqual(320);
+
+    expect(await scrollsSideways(page)).toBe(false);
+  });
+}
+
 // Letter soup (#1290): HARD's pot is the biggest, 7 by 7, with six clues
 // under it. A whole phone screen, then the page a phone's browser leaves
 // with its bars showing (iPhone 13, iPhone SE), where the stall has no room,

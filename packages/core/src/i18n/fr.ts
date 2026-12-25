@@ -1370,6 +1370,25 @@ export const fr = {
     loading: "Chargement de tes progrès",
     loadFailed: "Tes progrès n'ont pas chargé.",
   },
+  /** The gallery (#1292): a pixel picture for each topic that fills in as its words are learned. */
+  gallery: {
+    title: "GALERIE",
+    pageTitle: "Galerie",
+    loading: "Chargement de la galerie",
+    framesLabel: "Tableaux",
+    done: "{done, number} TABLEAUX TERMINÉS SUR {of, number}",
+    painted: "{painted, number} PEINTS SUR {words, number}",
+    finished: "{words, number} SUR {words, number} · TERMINÉ",
+    pictureAria:
+      "{name}, {painted, number} mots peints sur {words, number}, {sketched, number} esquissés",
+    freshAria: "Nouveaux pixels depuis ta dernière visite : {n, number}",
+    counts: {
+      painted: "PEINTS {n, number}",
+      sketched: "ESQUISSÉS {n, number}",
+      blank: "VIDES {n, number}",
+    },
+    close: "Fermer",
+  },
   learn: {
     logoAria: "Accueil de {game}",
     free: "GRATUIT · SANS INSCRIPTION",
