@@ -391,13 +391,14 @@ export const es = {
         "Responde lo que dice Boom antes de que el ritmo llegue a Stik.",
       numbers: "Dales a los viajeros las horas, fechas y precios que piden.",
       "letter-soup": "Encuentra las palabras escondidas en la sopa.",
+      "red-pen": "Toca la palabra incorrecta de la frase.",
     },
     noVoice: "Este dispositivo no tiene voz en {language}.",
     needsSound: "Necesita sonido",
     best: "MEJOR",
     bestWpm: "MEJOR PPM",
     play: "JUGAR",
-    keys: "<k>1–5</k> abren un juego · <k>← →</k> mover · <k>ENTER</k> lo abre.",
+    keys: "<k>1–6</k> abren un juego · <k>← → ↑ ↓</k> mover · <k>ENTER</k> lo abre.",
     keysApp:
       "Los ajustes de cada juego están en su pantalla de inicio, junto a EMPEZAR.",
   },
@@ -468,6 +469,23 @@ export const es = {
     shareAbout: "{language} · {date} · {difficulty}",
     shareSummary:
       "{bowls, plural, one {# CUENCO} other {# CUENCOS}} · {words, plural, one {# PALABRA} other {# PALABRAS}} · DÍA {day}",
+  },
+  redPen: {
+    title: "Bolígrafo rojo",
+    howTo: {
+      stepRead: "Lee la frase y lo que significa",
+      stepTap: "Toca la palabra incorrecta, o TODO BIEN si no hay ninguna",
+      stepTapEasy: "Toca la palabra incorrecta",
+      stepFix: "Después elige la correcta",
+      rule: "Un toque equivocado, una corrección equivocada o quedarte sin tiempo rompe un corazón.",
+    },
+    allGood: "TODO BIEN",
+    sentenceAria: "La frase, palabra por palabra",
+    shouldBe: "debería ser",
+    youTapped: "tu toque, no es el error",
+    nothingWrong: "No había ningún error",
+    fixAria: "Elige la correcta",
+    result: "PUNTOS {score} · NIVEL {stage}",
   },
   daily: {
     tag: "DIARIO",
@@ -1374,9 +1392,12 @@ export const es = {
         "Los viajeros piden horas, fechas y otros números en {language}: responde en su billete.",
       "letter-soup":
         "Lee el significado, recuerda la palabra en {language} y encuéntrala en una olla de letras. Cada día, un cuenco nuevo.",
+      "red-pen":
+        "Lee una frase en {language} y su significado, y toca la única palabra incorrecta.",
     },
     ticketHeading: "LOS VIAJEROS PIDEN",
     soupHeading: "PISTAS PARA ENCONTRAR",
+    penHeading: "ENCUENTRA EL ERROR",
   },
   legal: {
     privacyTitle: "Política de privacidad",
@@ -1403,7 +1424,7 @@ export const es = {
     homeDescription:
       "{game} es práctica gratuita de vocabulario en {languages}, con arte pixelado. Sube de nivel; un fallo rompe un corazón.",
     arcadeDescription:
-      "{wordbies}, {typingRace}, {listening}, {numbers} y {letterSoup}: cinco juegos arcade para tu vocabulario, en {difficulties} niveles de dificultad.",
+      "{wordbies}, {typingRace}, {listening}, {numbers}, {letterSoup} y {redPen}: seis juegos arcade para tu vocabulario, en {difficulties} niveles de dificultad.",
     privacyDescription:
       "Qué guarda {game} sobre ti, por qué, quién lo trata y cómo eliminar tu cuenta y sus datos.",
     learnTitle:
@@ -1418,6 +1439,7 @@ export const es = {
       listening: "un juego de comprensión oral de {language}",
       numbers: "práctica de números en {language}",
       "letter-soup": "una sopa de letras en {language}",
+      "red-pen": "un juego de gramática en {language}",
     },
     creditsDescription:
       "Agradecimientos y licencias de las listas de palabras, bibliotecas y tipografías con las que se construye {game}.",

@@ -1,0 +1,801 @@
+/*
+ * Red pen (#1308): the classroom, the chalkboard with its note and tiles,
+ * and the answer row. --art is one art pixel of the classroom's sprites: two
+ * screen pixels, three on a big screen. Everything moves in steps, never
+ * eased.
+ */
+
+/* The board's colours, for the game and for its small pictures in HOW TO PLAY and on the Learn page. */
+.screen,
+.picture {
+  --slate: #2f6b4f;
+  --tile: #3b7f5f;
+  --tile-edge: #24543e;
+  --chalk: var(--board);
+}
+
+.screen {
+  --art: 2px;
+  --wood: #b5743a;
+  --wood-line: #8a5326;
+  --note: #fff8dc;
+
+  /* A tile is a finger tall, and a row keeps room over it for the right form. */
+  --tile-h: 44px;
+  --tile-font: 20px;
+  --row-gap: 18px;
+  --rows: 3;
+  --tiles-h: calc(var(--rows) * (var(--tile-h) + var(--row-gap)));
+
+  /* The note: two lines of meaning. */
+  --note-font: 14px;
+  --note-line: 18px;
+  --note-h: calc(2 * var(--note-line) + 14px);
+  --note-top: calc(5 * var(--art));
+
+  /* The frame round the slate (ink, wood, ink), its padding, and the row the chalk line sits in. */
+  --frame: calc(6 * var(--art));
+  --pad: 8px;
+  --time-h: 30px;
+  --chalkboard-h: calc(
+    2 * (var(--frame) + var(--pad)) + var(--note-top) + var(--note-h) +
+      var(--tiles-h) + var(--time-h) + 8px
+  );
+  --floor-h: calc(18 * var(--art));
+}
+
+/* With the classroom on it, as tall as the chalkboard at least: a short
+   screen scrolls the page, never cuts the sentence off. Game over scrolls
+   inside the board, as in every game. */
+.screen > div:has(> .scene) {
+  min-height: auto;
+}
+
+/* ---------- The classroom ---------- */
+
+.scene {
+  position: relative;
+  display: grid;
+  flex: 1 0 auto;
+  grid-template-rows: minmax(0, 1fr) auto minmax(var(--floor-h), 1fr);
+  min-height: calc(var(--chalkboard-h) + var(--floor-h));
+  padding-inline: 6px;
+  container: classroom / size;
+  overflow: hidden;
+  background: var(--accent-pale);
+  border-block-start: var(--border);
+}
+
+.art {
+  position: absolute;
+  inset: 0;
+}
+
+.art > * {
+  position: absolute;
+  image-rendering: pixelated;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+.clock {
+  top: calc(5 * var(--art));
+  left: calc(14 * var(--art));
+  width: calc(16 * var(--art));
+  height: calc(16 * var(--art));
+  background-image: url("/brand/red-pen/clock.png");
+}
+
+.window {
+  top: calc(4 * var(--art));
+  right: calc(8 * var(--art));
+  width: calc(40 * var(--art));
+  height: calc(32 * var(--art));
+  background-image: url("/brand/red-pen/window.png");
+}
+
+/* Lilac floorboards: a seam every 16 art pixels, and one along the middle. */
+.art > .floor {
+  inset: auto 0 0;
+  height: var(--floor-h);
+  background:
+    linear-gradient(#b9a9c4 0 0) 0 55% / 100% var(--art) no-repeat,
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 calc(15 * var(--art)),
+      #b9a9c4 calc(15 * var(--art)) calc(16 * var(--art))
+    ),
+    var(--line);
+  border-block-start: var(--art) solid var(--ink);
+}
+
+/* Stik and his pen stand on the floor, in front of the board's corner. */
+.teacher {
+  position: absolute;
+  bottom: calc(5 * var(--art));
+  left: 0;
+  z-index: 3;
+  width: calc(44 * var(--art));
+  height: calc(44 * var(--art));
+  pointer-events: none;
+}
+
+/* A picture here, not the tap toy he is elsewhere. */
+.stik {
+  --stik-px: var(--art);
+
+  position: absolute;
+  bottom: 0;
+  left: calc(-3 * var(--art));
+}
+
+.pen {
+  position: absolute;
+  bottom: 0;
+  left: calc(29 * var(--art));
+  width: calc(8 * var(--art));
+  height: calc(44 * var(--art));
+  image-rendering: pixelated;
+  background: url("/brand/red-pen/pen.png") no-repeat 0 0 / 100% 100%;
+}
+
+/* A cheer lifts the pen with his arms. */
+.penUp {
+  animation: penUp 480ms steps(1, end);
+}
+
+@keyframes penUp {
+  0%,
+  50% {
+    transform: translateY(calc(-4 * var(--art)));
+  }
+
+  25%,
+  75%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* ---------- The chalkboard ---------- */
+
+.chalkboard {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  grid-row: 2;
+  height: var(--chalkboard-h);
+  padding: calc(var(--frame) + var(--pad));
+  color: var(--chalk);
+  background: var(--slate);
+  border: calc(2 * var(--art)) solid var(--ink);
+  box-shadow:
+    inset 0 0 0 calc(3 * var(--art)) var(--wood),
+    inset 0 0 0 calc(4 * var(--art)) var(--ink);
+}
+
+/* The chalk tray along the bottom, with a duster and two stubs on it. */
+.tray {
+  position: absolute;
+  inset: auto calc(-3 * var(--art)) calc(-4 * var(--art));
+  height: calc(5 * var(--art));
+  background: linear-gradient(var(--wood) 60%, var(--wood-line) 60%);
+  border: var(--art) solid var(--ink);
+}
+
+.tray::after {
+  position: absolute;
+  right: calc(8 * var(--art));
+  bottom: calc(100% + var(--art));
+  width: calc(36 * var(--art));
+  height: calc(8 * var(--art));
+  content: "";
+  image-rendering: pixelated;
+  background: url("/brand/red-pen/chalk.png") no-repeat 0 0 / 100% 100%;
+}
+
+.shake {
+  animation: boardShake 240ms steps(1, end);
+}
+
+.shakeAgain {
+  animation: boardShakeAgain 240ms steps(1, end);
+}
+
+@keyframes boardShake {
+  0% {
+    transform: translateX(-6px);
+  }
+
+  50% {
+    transform: translateX(6px);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes boardShakeAgain {
+  0% {
+    transform: translateX(-6px);
+  }
+
+  50% {
+    transform: translateX(6px);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* The meaning, on cream paper under a red pin. Its room is always there, blank before the first sentence. */
+.note {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: var(--note-h);
+  padding: 8px 10px 4px;
+  margin-block-start: var(--note-top);
+  overflow: hidden;
+  font-family: var(--font-words);
+  font-size: calc(var(--note-font) * var(--fit, 1));
+  line-height: var(--note-line);
+  color: var(--ink);
+  text-align: center;
+  background: var(--note);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--tile-edge);
+}
+
+/* The pin holds the note from outside its clipped box. */
+.pin {
+  position: absolute;
+  top: calc(var(--frame) + var(--pad));
+  left: 50%;
+  z-index: 2;
+  width: calc(7 * var(--art));
+  height: calc(8 * var(--art));
+  margin-inline-start: calc(-3.5 * var(--art));
+  image-rendering: pixelated;
+  background: url("/brand/red-pen/pin.png") no-repeat 0 0 / 100% 100%;
+}
+
+.noteText {
+  overflow-wrap: anywhere;
+}
+
+/* The sentence's room: three rows of tiles on a phone, whatever the sentence, so nothing moves from round to round. */
+.sentence {
+  position: relative;
+  flex: none;
+  height: var(--tiles-h);
+}
+
+.tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--row-gap) 8px;
+  place-content: center;
+  align-items: center;
+  height: 100%;
+  padding-block-start: var(--row-gap);
+  animation: wipeOn 300ms steps(3, jump-none);
+}
+
+/* Each new sentence is wiped on behind the duster, in three steps. */
+@keyframes wipeOn {
+  from {
+    clip-path: inset(-40px 100% -40px -40px);
+  }
+
+  to {
+    clip-path: inset(-40px);
+  }
+}
+
+.duster {
+  position: absolute;
+  top: calc(50% - 4 * var(--art));
+  left: 0;
+  width: calc(14 * var(--art));
+  height: calc(8 * var(--art));
+  pointer-events: none;
+  image-rendering: pixelated;
+  background: url("/brand/red-pen/duster.png") no-repeat 0 0 / 100% 100%;
+  opacity: 0;
+  animation: dusterWipe 300ms steps(3, jump-none);
+}
+
+@keyframes dusterWipe {
+  from {
+    left: 0;
+    opacity: 1;
+  }
+
+  to {
+    left: calc(100% - 14 * var(--art));
+    opacity: 1;
+  }
+}
+
+/* A tile: chalk on a lighter block with a darker edge under it, so it reads as a button. */
+.tile {
+  --focus-border: 0px;
+  --focus-shadow: 4px;
+
+  position: relative;
+  min-width: 44px;
+  min-height: var(--tile-h);
+  padding: 0 12px;
+  font-family: var(--font-words);
+  font-size: calc(var(--tile-font) * var(--fit, 1));
+  line-height: 1.15;
+  color: var(--chalk);
+  background: var(--tile);
+  border: 0;
+  box-shadow: 0 4px 0 var(--tile-edge);
+}
+
+/* The tile under the pointer or the focus lifts. */
+@media (hover: hover) {
+  .tile:hover:not([aria-disabled="true"]) {
+    box-shadow: 0 8px 0 var(--tile-edge);
+    transform: translateY(-4px);
+  }
+}
+
+.tile:focus-visible:not([aria-disabled="true"]) {
+  box-shadow: 0 8px 0 var(--tile-edge);
+  transform: translateY(-4px);
+}
+
+.tile[aria-disabled="true"] {
+  cursor: default;
+}
+
+/* Answered: the ring and the right form take the tile's edge, so the focus corners wait for the next sentence. */
+.tile[aria-disabled="true"]:focus-visible::after {
+  display: none;
+}
+
+/* HARD's fix step: the wrong word in red on the note's paper, inside its ring. */
+.tileFixing {
+  color: var(--wrong-ink);
+  background: var(--note);
+}
+
+/* Its number key sits over the middle of its top edge, in the gap between the rows: clear of the focus corners. */
+.tile > b {
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Gone once the sentence is answered: the ring and the right form take its corner. */
+.tile[aria-disabled="true"] > b {
+  display: none;
+}
+
+/* The red ring, drawn round the wrong tile in three steps. */
+.ring {
+  position: absolute;
+  inset: -8px -8px -10px;
+  pointer-events: none;
+  image-rendering: pixelated;
+  border: 12px solid transparent;
+  border-image: url("/brand/red-pen/ring.png") 6 / 12px stretch;
+  animation: ringIn 240ms steps(1, end);
+}
+
+@keyframes ringIn {
+  0% {
+    clip-path: inset(0 67% 0 0);
+  }
+
+  33% {
+    clip-path: inset(0 34% 0 0);
+  }
+
+  66%,
+  100% {
+    clip-path: inset(0);
+  }
+}
+
+/* The right form, chalked in teal over the ring's top edge. */
+.rightForm {
+  position: absolute;
+  bottom: calc(100% - 2px);
+  left: 50%;
+  z-index: 2;
+  padding: 0 5px;
+  font-size: 16px;
+  line-height: 18px;
+  color: var(--player);
+  white-space: nowrap;
+  background: var(--slate);
+  transform: translateX(-50%);
+}
+
+/* A wrong tap's small red cross, on the tile's corner. */
+.cross {
+  position: absolute;
+  top: -9px;
+  right: -9px;
+  z-index: 2;
+  width: calc(11 * var(--art));
+  height: calc(11 * var(--art));
+  image-rendering: pixelated;
+  background: url("/brand/red-pen/cross.png") no-repeat 0 0 / 100% 100%;
+}
+
+/* The teal tick, stamped across a right sentence in two steps. */
+.tick {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 3;
+  width: calc(64 * var(--art));
+  height: calc(52 * var(--art));
+  margin: calc(-22 * var(--art)) 0 0 calc(-32 * var(--art));
+  pointer-events: none;
+  image-rendering: pixelated;
+  background: url("/brand/red-pen/tick.png") no-repeat 100% 0 / 200% 100%;
+  animation: tickIn 200ms steps(1, end);
+}
+
+@keyframes tickIn {
+  0% {
+    background-position: 0 0;
+  }
+
+  50%,
+  100% {
+    background-position: 100% 0;
+  }
+}
+
+/* Chalk dust falls off the board at a miss, three steps and gone. */
+.dust {
+  position: absolute;
+  bottom: calc(-12 * var(--art));
+  left: 50%;
+  z-index: 2;
+  width: calc(48 * var(--art));
+  height: calc(32 * var(--art));
+  margin-inline-start: calc(-24 * var(--art));
+  pointer-events: none;
+  image-rendering: pixelated;
+  background: url("/brand/red-pen/dust.png") no-repeat calc(-144 * var(--art))
+    0 / calc(144 * var(--art)) 100%;
+  animation: dust 420ms steps(3, jump-none);
+}
+
+@keyframes dust {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: calc(-96 * var(--art)) 0;
+  }
+}
+
+/* The time: a chalk line under the sentence, rubbed out from the right. On
+   a phone it starts clear of Stik, who stands in front of this corner. */
+.time {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: var(--time-h);
+  margin-inline-start: calc(40 * var(--art));
+}
+
+.chalkLine {
+  width: calc(100% * var(--lit));
+  height: 4px;
+  background: var(--chalk);
+}
+
+.chalkLow {
+  background: var(--rival);
+}
+
+/* 3, 2, 1, GO! in chalk on the clean board. */
+.count {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: fit-content;
+  height: fit-content;
+  margin: auto;
+}
+
+span.count:not([class*="countGo"]) {
+  color: var(--chalk);
+}
+
+/* ---------- The answer row ---------- */
+
+/* One height at every difficulty and step: ALL GOOD, only as wide as it needs, or HARD's three options. */
+.answer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--answer-h) + 20px);
+  padding-block: 0;
+}
+
+.allGood {
+  position: relative;
+  min-width: 0;
+  height: var(--answer-h);
+  padding: 0 28px;
+  font-size: 22px;
+}
+
+.allGood[aria-disabled="true"] {
+  color: var(--muted);
+  cursor: default;
+  background: var(--line);
+  box-shadow: 4px 4px 0 var(--muted);
+}
+
+.allGood > b {
+  top: -10px;
+  left: -10px;
+}
+
+.fix {
+  width: 100%;
+  max-width: 640px;
+}
+
+.fixRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--answer-gap);
+}
+
+.fixRow > button {
+  height: var(--answer-h);
+  padding: 0 6px;
+  font-size: calc(20px * var(--fit, 1));
+  line-height: 1.05;
+}
+
+/* ---------- HOW TO PLAY and the Learn page: the sentence as small tiles ---------- */
+
+.picture {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  font-family: var(--font-words);
+  font-size: calc(9px * var(--s));
+  line-height: 1.2;
+  color: var(--chalk);
+  background: var(--slate);
+}
+
+.pictureTile {
+  padding: 0 3px;
+  white-space: nowrap;
+  background: var(--tile);
+  box-shadow: 0 1px 0 var(--tile-edge);
+}
+
+.pictureRinged {
+  outline: 2px solid var(--rival);
+  outline-offset: 1px;
+}
+
+/* The Learn page's sample: the meaning, the sentence at reading size, and the right form under it. */
+.sample {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  font-family: var(--font-words);
+}
+
+.pictureBig {
+  gap: 8px;
+  padding: 14px;
+  font-size: 20px;
+  border: 4px solid var(--ink);
+}
+
+.pictureBig > span {
+  padding: 4px 8px;
+  box-shadow: 0 3px 0 var(--tile-edge);
+}
+
+/* ---------- A tablet and a desktop ---------- */
+
+/* Bigger tiles in one or two rows, and the note pinned at the board's top left. */
+@media (width >= 600px) {
+  .screen {
+    --tile-h: 56px;
+    --tile-font: 28px;
+    --row-gap: 22px;
+    --rows: 2;
+    --note-font: 17px;
+    --note-line: 21px;
+    --pad: 14px;
+    --time-h: 26px;
+  }
+
+  .scene {
+    padding-inline: 16px;
+  }
+
+  .chalkboard {
+    width: 100%;
+    max-width: 860px;
+    margin-inline: auto;
+  }
+
+  .note {
+    align-self: flex-start;
+    min-width: 260px;
+    max-width: 70%;
+  }
+
+  .pin {
+    left: calc(var(--frame) + var(--pad) + 30px);
+  }
+
+  .answer {
+    height: calc(var(--answer-h) + 24px);
+  }
+}
+
+@media (width >= 600px) and (height >= 700px) {
+  .screen {
+    --art: 3px;
+  }
+}
+
+/* The desktop layout (a tablet on its side too): Stik has his own place left of the board, the window and the clock theirs on the wall. */
+@media (width >= 1200px), (width >= 600px) and (orientation: landscape) {
+  .scene {
+    grid-template-columns:
+      calc(50 * var(--art)) minmax(0, 1fr)
+      calc(50 * var(--art));
+    padding-inline: 0;
+  }
+
+  .chalkboard {
+    grid-column: 2;
+  }
+
+  .teacher {
+    bottom: calc(var(--floor-h) - 10 * var(--art));
+    left: calc(4 * var(--art));
+  }
+
+  .clock {
+    top: calc(8 * var(--art));
+    left: calc(17 * var(--art));
+  }
+
+  .window {
+    right: calc(5 * var(--art));
+  }
+
+  .time {
+    margin-inline-start: 0;
+  }
+}
+
+/* ---------- Phones ---------- */
+
+/* The board fills the scene: only as much wall over it as the clock and the
+   window need, and the floor under it, where Stik stands in front of its
+   corner. The tiles' three rows sit in the middle of the room that leaves. */
+@media (width < 600px) {
+  .scene {
+    grid-template-rows:
+      calc(40 * var(--art)) minmax(0, 1fr)
+      var(--floor-h);
+  }
+
+  .chalkboard {
+    height: auto;
+  }
+
+  .sentence {
+    flex: 1 0 var(--tiles-h);
+    height: auto;
+  }
+
+  /* The ready screen: START sits where the note is pinned, so the blank note waits for the countdown. Its room stays. */
+  .clean .note,
+  .clean .pin {
+    visibility: hidden;
+  }
+
+  /* No room for the wall: the board takes its row too, and the clock and the window step out. */
+  @container classroom (height < 440px) {
+    .chalkboard {
+      grid-row: 1 / 3;
+    }
+
+    .clock,
+    .window {
+      display: none;
+    }
+  }
+
+  /* A tall phone's board has room for bigger tiles. */
+  @container classroom (height >= 600px) {
+    .chalkboard {
+      --tile-h: 52px;
+      --tile-font: 23px;
+      --row-gap: 24px;
+      --tiles-h: calc(var(--rows) * (var(--tile-h) + var(--row-gap)));
+    }
+  }
+}
+
+/* Too short for the floor under the board: the board keeps its whole
+   sentence, and Stik, who would stand on the tiles, steps out. */
+@media (width < 600px) and (height < 620px) {
+  .screen {
+    --floor-h: 0px;
+    --time-h: 16px;
+  }
+
+  /* Room under the board for its chalk tray, which a floor holds elsewhere: hanging out of the scene, it let the scene scroll. */
+  .scene {
+    padding-bottom: calc(2 * var(--art));
+  }
+
+  .teacher,
+  .art > .floor {
+    display: none;
+  }
+
+  .time {
+    margin-inline-start: 0;
+  }
+}
+
+/* An upright tablet with wall under the board for Stik: the chalk line runs the board's whole width. */
+@media (width >= 600px) and (orientation: portrait) {
+  @container classroom (height >= 530px) {
+    .time {
+      margin-inline-start: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shake,
+  .shakeAgain,
+  .ring,
+  .tick,
+  .tiles,
+  .penUp {
+    animation: none;
+  }
+
+  .duster,
+  .dust {
+    display: none;
+  }
+
+  .tile:hover:not([aria-disabled="true"]),
+  .tile:focus-visible:not([aria-disabled="true"]) {
+    transform: none;
+  }
+}

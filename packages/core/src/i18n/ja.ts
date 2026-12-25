@@ -400,13 +400,14 @@ export const ja = {
       listening: "ビートがスティックに届く前に、ブームの呼びかけに答えよう。",
       numbers: "旅行者が聞く時刻、日付、料金を答えよう。",
       "letter-soup": "スープにかくれた単語を見つけよう。",
+      "red-pen": "文の中のまちがった単語をタップしよう。",
     },
     noVoice: "この端末には{language}の音声がありません。",
     needsSound: "音が必要です",
     best: "ベスト",
     bestWpm: "ベストWPM",
     play: "プレイ",
-    keys: "<k>1–5</k> でゲームを開く・<k>← →</k> で移動・<k>ENTER</k> で開く。",
+    keys: "<k>1–6</k> でゲームを開く・<k>← → ↑ ↓</k> で移動・<k>ENTER</k> で開く。",
     keysApp: "各ゲームの設定は、スタートの横の準備画面にあります。",
   },
   readyChips: {
@@ -473,6 +474,23 @@ export const ja = {
     shareTitle: "{site}・もじスープ",
     shareAbout: "{language}・{date}・{difficulty}",
     shareSummary: "{bowls}杯・{words}語・{day}日目",
+  },
+  redPen: {
+    title: "赤ペン",
+    howTo: {
+      stepRead: "文とその意味を読む",
+      stepTap: "まちがった単語をタップ。まちがいがなければ「まちがいなし」",
+      stepTapEasy: "まちがった単語をタップ",
+      stepFix: "つぎに正しいものをえらぶ",
+      rule: "まちがったタップ、まちがった直し、時間切れでハートが1つこわれます。",
+    },
+    allGood: "まちがいなし",
+    sentenceAria: "文（単語ごと）",
+    shouldBe: "正しくは",
+    youTapped: "あなたのタップ（まちがいではありません）",
+    nothingWrong: "まちがいはありませんでした",
+    fixAria: "正しいものをえらぶ",
+    result: "スコア {score}・ステージ {stage}",
   },
   daily: {
     tag: "デイリー",
@@ -1399,9 +1417,12 @@ export const ja = {
         "旅行者が{language}で時刻、日付、ほかの数を聞きます。切符に答えよう。",
       "letter-soup":
         "意味を読んで{language}の単語を思い出し、文字のなべから見つけよう。毎日、新しい一杯が出ます。",
+      "red-pen":
+        "{language}の文とその意味を読んで、1つだけまちがっている単語をタップしよう。",
     },
     ticketHeading: "旅行者が聞くもの",
     soupHeading: "見つける単語のヒント",
+    penHeading: "まちがいさがし",
   },
   legal: {
     privacyTitle: "プライバシーポリシー",
@@ -1428,7 +1449,7 @@ export const ja = {
     homeDescription:
       "{game}は、{languages}を無料で練習できるピクセルアートの単語ゲームです。ステージを上がろう。まちがえるとハートが1つ割れます。",
     arcadeDescription:
-      "{wordbies}、{typingRace}、{listening}、{numbers}、{letterSoup}：{difficulties}段階のむずかしさで楽しめる、単語のための5つのアーケードゲームです。",
+      "{wordbies}、{typingRace}、{listening}、{numbers}、{letterSoup}、{redPen}：{difficulties}段階のむずかしさで楽しめる、単語のための6つのアーケードゲームです。",
     privacyDescription:
       "{game}があなたについて何を保存し、なぜ保存するのか、誰が処理するのか、アカウントとデータの削除方法を説明します。",
     learnTitle: "アーケード風の単語ゲームで{language}の単語を学ぼう",
@@ -1442,6 +1463,7 @@ export const ja = {
       listening: "{language}のリスニングゲーム",
       numbers: "{language}の数の練習",
       "letter-soup": "{language}の単語さがしゲーム",
+      "red-pen": "{language}の文法ゲーム",
     },
     creditsDescription:
       "{game}の元になった単語リスト、ライブラリ、フォントへの感謝とライセンスです。",

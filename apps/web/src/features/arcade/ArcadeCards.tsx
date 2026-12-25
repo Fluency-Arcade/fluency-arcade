@@ -6,6 +6,7 @@ import {
 import { padScore } from "@fluency-arcade/core/game/duel";
 import { modeName } from "@fluency-arcade/core/game/modeName";
 import { getTranslations } from "next-intl/server";
+import type { CSSProperties } from "react";
 
 import { ARCADE_ART } from "./arcadeArt";
 import { ArcadeCard } from "./ArcadeCard";
@@ -15,8 +16,8 @@ import a from "./arcade.module.css";
 
 /**
  * The ARCADE page's list (#823, round 64 option B, `Ar64BDesk`): every game
- * as an equal card, numbered 1 to 5, and under them on a desktop the keys
- * that open one. `bests` is the account's best scores in the pack: null
+ * as an equal card, numbered 1 to 6, in two rows on a desktop (#1308), and
+ * under them the keys that open one. `bests` is the account's best scores in the pack: null
  * for a guest and undefined in the page's fallback, which show no BEST.
  */
 export async function ArcadeCards({
@@ -25,6 +26,8 @@ export async function ArcadeCards({
   bests?: Readonly<Record<string, number>> | null;
 }) {
   const t = await getTranslations();
+  // Two rows on a desktop: three and three, four and three with a seventh game.
+  const across = Math.ceil(ARCADE_GAMES.length / 2);
 
   const name = (game: ArcadeGame) =>
     game === "wordbies" ? t("wordbies.title") : modeName(t, game);
@@ -49,7 +52,8 @@ export async function ArcadeCards({
     <main className={a.page}>
       <ArcadeNav
         live={bests !== undefined}
-        className={a.cards}
+        className={`${a.cards} ${across > 3 ? a.tight : ""}`}
+        style={{ "--across": across } as CSSProperties}
         aria-label={t("arcadePage.listLabel")}
       >
         {ARCADE_GAMES.map((game, i) => (

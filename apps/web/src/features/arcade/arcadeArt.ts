@@ -13,4 +13,5 @@ export const ARCADE_ART = {
   listening: a.artDance,
   numbers: a.artTicket,
   "letter-soup": a.artSoup,
+  "red-pen": a.artPen,
 } satisfies Record<ArcadeGame, string>;

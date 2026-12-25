@@ -17,6 +17,7 @@ import {
   learnGamePath,
   learnGamePaths,
   learnGames,
+  penSample,
   soupSamples,
   ticketSamples,
 } from "./learnGamePage.ts";
@@ -26,13 +27,14 @@ const pack = await loadPack("ko-en");
 const englishForKorean = getPackShell("en-ko").meta;
 
 describe("learnGames", () => {
-  it("is Wordbies, every ARCADE minigame the pack deals and Letter soup, in the ARCADE page's order", () => {
+  it("is Wordbies, every ARCADE minigame the pack deals, Letter soup and Red pen, in the ARCADE page's order", () => {
     assert.deepEqual(learnGames(pack), [
       "wordbies",
       "typing-race",
       "listening",
       "numbers",
       "letter-soup",
+      "red-pen",
     ]);
   });
 
@@ -44,6 +46,7 @@ describe("learnGames", () => {
       "typing-race",
       "numbers",
       "letter-soup",
+      "red-pen",
     ]);
   });
 });
@@ -180,5 +183,24 @@ describe("soupSamples", () => {
     const words = soupSamples(pack).map((s) => s.word.text);
 
     assert.equal(new Set(words).size, 3);
+  });
+});
+
+describe("penSample", () => {
+  it("is one wrong sentence, with its meaning and the right form of its wrong word", () => {
+    const sample = penSample(pack);
+
+    assert.ok(sample);
+    assert.equal(sample.sentence.lang, "ko");
+    assert.equal(sample.meaning.lang, "en");
+    assert.equal(sample.sentence.text, sample.pen.tiles.join(" "));
+    assert.notEqual(
+      sample.pen.tiles[sample.pen.wrong.index],
+      sample.pen.wrong.right,
+    );
+  });
+
+  it("is the same on every build", () => {
+    assert.deepEqual(penSample(pack), penSample(pack));
   });
 });

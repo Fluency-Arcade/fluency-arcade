@@ -9,7 +9,7 @@ import { t } from "./fixtures/text";
 /**
  * An arcade game's ready screen (#859): under START only the difficulty,
  * Wordbies' language chip (#1252) and ?, no SETTINGS; nothing moves as a
- * chip steps, and START sits in one spot in all five games, inside
+ * chip steps, and START sits in one spot in all six games, inside
  * Dance-off's scene on the smallest phone (#1288). Played as a guest.
  */
 
@@ -77,7 +77,7 @@ test("nothing moves as the chips step under START", async ({ page }) => {
   await expect(settingsChip(page)).toHaveCount(0);
 });
 
-test("START sits in the same spot in all five games", async ({ page }) => {
+test("START sits in the same spot in all six games", async ({ page }) => {
   await openReady(page, "/arcade/dance-off");
   const spot = await box(start(page));
 
@@ -86,6 +86,7 @@ test("START sits in the same spot in all five games", async ({ page }) => {
     "/arcade/avalanche-run",
     "/arcade/ticket-office",
     "/arcade/letter-soup",
+    "/arcade/red-pen",
   ]) {
     await openReady(page, url);
     expect(await box(start(page))).toEqual(spot);
@@ -121,7 +122,7 @@ test("on the smallest phone, START's row stays inside Dance-off's scene at every
     }
   }
 
-  // START keeps one spot in all five games on this phone too.
+  // START keeps one spot in all six games on this phone too.
   const spot = await box(start(page));
 
   for (const url of [
@@ -129,6 +130,7 @@ test("on the smallest phone, START's row stays inside Dance-off's scene at every
     "/arcade/avalanche-run",
     "/arcade/ticket-office",
     "/arcade/letter-soup",
+    "/arcade/red-pen",
   ]) {
     await openReady(page, url);
     expect(await box(start(page))).toEqual(spot);

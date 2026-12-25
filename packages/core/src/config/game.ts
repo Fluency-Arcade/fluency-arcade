@@ -94,8 +94,14 @@ const NUMBERS_FUSE = {
 
 export type NumbersFuse = keyof typeof NUMBERS_FUSE;
 
-/** A fuse in the tables: a minigame's own, one of Dance-off's answers or one of Ticket office's. */
-export type FuseId = RoundMinigameId | DanceFuse | NumbersFuse;
+/** Red pen's round time (#1308), at NORMAL: reading a sentence and its meaning, then judging it. HARD's fix runs on the same clock. */
+const RED_PEN_FUSE = {
+  "red-pen": { soloStartMs: 14_000, floorMs: 7_000 },
+} as const satisfies Record<string, FuseTimes>;
+
+/** A fuse in the tables: a minigame's own, one of Dance-off's answers, one of Ticket office's or Red pen's. */
+export type FuseId =
+  RoundMinigameId | DanceFuse | NumbersFuse | keyof typeof RED_PEN_FUSE;
 
 /**
  * Time by difficulty (#858): EASY gets this times NORMAL's, HARD this, on the
@@ -141,6 +147,7 @@ const FUSES: Record<FuseId, FuseTimes> = {
   ...FUSE,
   ...DANCE_FUSE,
   ...NUMBERS_FUSE,
+  ...RED_PEN_FUSE,
 };
 
 /**
@@ -213,6 +220,15 @@ export const WORDBIES = {
 
 /** Letter soup's id where an account keeps a best score per pack, beside Wordbies'. */
 export const LETTER_SOUP_ID = "letter-soup";
+
+/** Red pen's id where an account keeps a best score per pack, beside Wordbies'. */
+export const RED_PEN_ID = "red-pen";
+
+/** Red pen runs (#1308): a sentence with one wrong word, or none. */
+export const RED_PEN = {
+  /** On NORMAL and HARD one sentence in this many is right, never two running; EASY has none. */
+  rightEvery: 4,
+} as const;
 
 /** Difficulties in switch order, and the highest item tier each draws (ADR 0009). */
 export const DIFFICULTIES = ["easy", "normal", "hard"] as const;

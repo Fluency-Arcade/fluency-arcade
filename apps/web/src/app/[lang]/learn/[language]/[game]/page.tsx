@@ -9,11 +9,13 @@ import {
   learnGameFor,
   learnGameParams,
   learnGamePath,
+  penSample,
   soupSamples,
   ticketSamples,
 } from "@/features/learn/learnGamePage";
 import { LearnGameScreen } from "@/features/learn/LearnGameScreen";
 import { learnContent, learnLang } from "@/features/learn/learnPage";
+import { LearnPen } from "@/features/learn/LearnPen";
 import { learnShellParams } from "@/features/learn/learnShellParams";
 import { LearnSoup } from "@/features/learn/LearnSoup";
 import { LearnTickets } from "@/features/learn/LearnTickets";
@@ -75,6 +77,7 @@ async function LearnGame({ params }: { params: Params }) {
   const { pack, game } = await pageFor(params);
   const id = pack.meta.id;
   const lang = learnLang(pack.meta);
+  const pen = game === "red-pen" ? penSample(pack) : null;
 
   return (
     <LearnGameScreen
@@ -86,6 +89,8 @@ async function LearnGame({ params }: { params: Params }) {
           <LearnTickets lang={lang} samples={ticketSamples(pack)} />
         ) : game === "letter-soup" ? (
           <LearnSoup lang={lang} samples={soupSamples(pack)} />
+        ) : pen ? (
+          <LearnPen lang={lang} sample={pen} />
         ) : (
           <LearnWords
             lang={lang}

@@ -396,13 +396,14 @@ export const zh = {
       listening: "在节拍到达斯蒂克之前，回答布姆喊出的内容。",
       numbers: "告诉旅客他们问的时间、日期和票价。",
       "letter-soup": "找出藏在汤里的单词。",
+      "red-pen": "点出句子里错的那个词。",
     },
     noVoice: "这台设备上没有{language}语音。",
     needsSound: "需要声音",
     best: "最高分",
     bestWpm: "最高词/分",
     play: "开始玩",
-    keys: "<k>1–5</k> 打开游戏 · <k>← →</k> 移动 · <k>ENTER</k> 打开。",
+    keys: "<k>1–6</k> 打开游戏 · <k>← → ↑ ↓</k> 移动 · <k>ENTER</k> 打开。",
     keysApp: "每个游戏的设置在它的准备界面，就在“开始”旁边。",
   },
   readyChips: {
@@ -469,6 +470,23 @@ export const zh = {
     shareTitle: "{site} · 字母汤",
     shareAbout: "{language} · {date} · {difficulty}",
     shareSummary: "{bowls} 碗 · {words} 个单词 · 第 {day} 天",
+  },
+  redPen: {
+    title: "红笔",
+    howTo: {
+      stepRead: "读句子和它的意思",
+      stepTap: "点错的那个词；没有错就点“全对”",
+      stepTapEasy: "点错的那个词",
+      stepFix: "然后选出正确的",
+      rule: "点错、改错或时间用完都会碎一颗心。",
+    },
+    allGood: "全对",
+    sentenceAria: "句子，逐词",
+    shouldBe: "应为",
+    youTapped: "你点的词，不是错处",
+    nothingWrong: "句子没有错",
+    fixAria: "选出正确的",
+    result: "得分 {score} · 第 {stage} 关",
   },
   daily: {
     tag: "每日",
@@ -1368,9 +1386,11 @@ export const zh = {
       numbers: "旅客用{language}询问时间、日期和其他数字：在他们的车票上回答。",
       "letter-soup":
         "读意思，想出{language}单词，再在一锅字母里找到它。每天都有新的一碗。",
+      "red-pen": "读一个{language}句子和它的意思，点出唯一错的那个词。",
     },
     ticketHeading: "旅客会问",
     soupHeading: "要找的线索",
+    penHeading: "找出错误",
   },
   legal: {
     privacyTitle: "隐私政策",
@@ -1396,7 +1416,7 @@ export const zh = {
     homeDescription:
       "{game} 是免费的像素风{languages}单词练习。答错会打碎一颗心。",
     arcadeDescription:
-      "{wordbies}、{typingRace}、{listening}、{numbers}和{letterSoup}：五个练单词的街机游戏，共有 {difficulties} 个难度级别。",
+      "{wordbies}、{typingRace}、{listening}、{numbers}、{letterSoup}和{redPen}：六个练单词的街机游戏，共有 {difficulties} 个难度级别。",
     privacyDescription:
       "{game} 会保存你的哪些信息、为什么保存、谁在处理，以及如何删除你的账号和数据。",
     learnTitle: "用街机单词游戏学{language}词汇",
@@ -1410,6 +1430,7 @@ export const zh = {
       listening: "一款{language}听力游戏",
       numbers: "{language}数字练习",
       "letter-soup": "一款{language}找单词游戏",
+      "red-pen": "一款{language}语法游戏",
     },
     creditsDescription:
       "致谢，以及 {game} 所用单词表、软件库和字体的许可信息。",

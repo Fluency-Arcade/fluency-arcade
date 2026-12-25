@@ -4,7 +4,11 @@ import {
   SETTING_KEYS,
 } from "@fluency-arcade/core/config/game";
 import { LETTER_SOUP } from "@fluency-arcade/core/config/letterSoup";
-import { gameSettingKey } from "@fluency-arcade/core/features/arcade/arcadeGames";
+import {
+  ARCADE_GAMES,
+  gameSettingKey,
+} from "@fluency-arcade/core/features/arcade/arcadeGames";
+import { redPenGaps } from "@fluency-arcade/core/features/red-pen/redPenRounds";
 import { offeredGrammar } from "@fluency-arcade/core/game/minigames/shared/grammarGaps";
 import { en, type InterfaceText } from "@fluency-arcade/core/i18n/en";
 import { es } from "@fluency-arcade/core/i18n/es";
@@ -29,6 +33,7 @@ import {
   learnPath,
 } from "../src/features/learn/learnPage";
 import { FIT_STEPS_CHOICE } from "../src/lib/useFitText";
+import { bestScore } from "../src/server/schema";
 import { gapAnswers } from "./fixtures/answers";
 import { setChip } from "./fixtures/chips";
 import { fastForwardTo, gameOver, playToGameOver } from "./fixtures/duel";
@@ -43,7 +48,8 @@ import {
 } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
 import { choosePractice, seedPractice } from "./fixtures/practice";
-import { test as signedIn } from "./fixtures/signedIn";
+import { allGood, hitBand, liveTile, onBoard, tiles } from "./fixtures/redPen";
+import { test as signedIn, testDb } from "./fixtures/signedIn";
 import { textIn } from "./fixtures/text";
 
 const messages: InterfaceText = en;
@@ -2603,3 +2609,193 @@ for (const phone of [
     expect(await below(clues)).toBeLessThanOrEqual(0);
   });
 }
+
+// Red pen (#1308): the board is one height whatever the sentence, its tiles
+// in up to three rows, each a finger tall, with ALL GOOD under it. A whole
+// phone screen, the page a phone's browser leaves with its bars showing, and
+// the smallest phone; in Korean, and in French, whose sentences run to
+// eight words.
+for (const pack of [PACK, "fr-en"]) {
+  for (const phone of [
+    { width: 390, height: 844 },
+    { width: 390, height: 664 },
+    { width: 375, height: 553 },
+    { width: 320, height: 568 },
+  ]) {
+    test(`Red pen's sentences fit their board on a ${String(phone.width)}x${String(phone.height)} phone in ${pack}, and nothing moves from one to the next`, async ({
+      context,
+      page,
+    }) => {
+      const gaps = redPenGaps(await loadPack(pack));
+      /** The chalkboard: the frame round the sentence's tiles. */
+      const chalkboard = tiles(page).first().locator("xpath=../../..");
+      /** Where the board and ALL GOOD sit, to the pixel. */
+      const boxes = async () =>
+        Promise.all(
+          [chalkboard, allGood(page)].map(async (part) => {
+            const b = await part.boundingBox();
+
+            return b && [b.x, b.y, b.width, b.height].map(Math.round);
+          }),
+        );
+
+      await context.addCookies([
+        { name: PACK_COOKIE, value: pack, domain: "localhost", path: "/" },
+      ]);
+      await page.setViewportSize(phone);
+      await page.clock.install();
+      await page.goto("/arcade/red-pen");
+      // EASY: every sentence has a wrong word to tap, so the run goes on.
+      await setChip(page, en.difficulty.label, en.difficulty.names.easy);
+      await page.getByRole("button", { name: en.start }).click();
+      await fastForwardTo(page, liveTile(page));
+
+      const first = await boxes();
+      // The board fills the scene: only the clock's and the window's strip of wall over it, and the floor under it.
+      const [board, scene] = await Promise.all([
+        chalkboard.boundingBox(),
+        chalkboard.locator("xpath=..").boundingBox(),
+      ]);
+
+      expect(board?.height ?? 0).toBeGreaterThanOrEqual(
+        0.7 * (scene?.height ?? 0),
+      );
+      expect((board?.y ?? 0) - (scene?.y ?? 0)).toBeLessThanOrEqual(90);
+      // And it ends inside the scene, which would cut its bottom frame off.
+      expect((board?.y ?? 0) + (board?.height ?? 0)).toBeLessThanOrEqual(
+        (scene?.y ?? 0) + (scene?.height ?? 0),
+      );
+
+      for (let round = 0; round < 6; round++) {
+        const { wrong } = await onBoard(page, gaps);
+        const frame = await chalkboard.boundingBox();
+        const tileBoxes = await tiles(page).evaluateAll((all) =>
+          all.map((tile) => {
+            const b = tile.getBoundingClientRect();
+
+            return {
+              top: b.top,
+              bottom: b.bottom,
+              left: b.left,
+              right: b.right,
+            };
+          }),
+        );
+
+        expect(await boxes()).toEqual(first);
+        expect(await scrollsSideways(page)).toBe(false);
+        await expect(allGood(page)).toBeInViewport({ ratio: 1 });
+
+        for (const tile of tileBoxes) {
+          // A tile is a tap target, whole inside the board.
+          expect(Math.round(tile.bottom - tile.top)).toBeGreaterThanOrEqual(44);
+          expect(tile.left).toBeGreaterThanOrEqual(frame?.x ?? 0);
+          expect(tile.right).toBeLessThanOrEqual(
+            (frame?.x ?? 0) + (frame?.width ?? 0),
+          );
+          expect(tile.top).toBeGreaterThanOrEqual(frame?.y ?? 0);
+          expect(tile.bottom).toBeLessThanOrEqual(
+            (frame?.y ?? 0) + (frame?.height ?? 0),
+          );
+        }
+
+        // No more than three rows of tiles.
+        expect(
+          new Set(tileBoxes.map((tile) => Math.round(tile.top))).size,
+        ).toBeLessThanOrEqual(3);
+
+        await tiles(page)
+          .nth(wrong ?? 0)
+          .click();
+        // The outcome's band is read whole, and the board stays where it was.
+        await expect(hitBand(page)).toBeInViewport({ ratio: 1 });
+        expect(await boxes()).toEqual(first);
+        await fastForwardTo(page, liveTile(page));
+      }
+    });
+  }
+}
+
+// The ARCADE page (#1308): six cards in one row were too narrow for an
+// account's BEST beside PLAY, so they sit in two rows. German has the
+// longest BEST and PLAY (BESTWERT, SPIELEN), and only an account has a BEST.
+signedIn.describe("the ARCADE page in German", () => {
+  const pack = "en-de";
+
+  signedIn(
+    "its cards hold an account's BEST and PLAY at every desktop width, and the page fits 1280x800",
+    async ({ page, signedIn: player }) => {
+      await page
+        .context()
+        .addCookies([
+          { name: PACK_COOKIE, value: pack, domain: "localhost", path: "/" },
+        ]);
+      // An English voice after this file's Korean one, so the two spoken games' cards are lit.
+      await page.context().addInitScript(fakeSpeech, "en-US");
+      await testDb.insert(bestScore).values(
+        ARCADE_GAMES.map((minigameId) => ({
+          userId: player.id,
+          packId: pack,
+          minigameId,
+          score: 8888,
+        })),
+      );
+
+      for (const size of [
+        { width: 1024, height: 768 },
+        { width: 1180, height: 820 },
+        { width: 1280, height: 800 },
+        { width: 1440, height: 900 },
+      ]) {
+        await page.setViewportSize(size);
+        await page.goto("/arcade");
+
+        const cards = page.getByRole("main").getByRole("link");
+
+        await expect(cards).toHaveCount(ARCADE_GAMES.length);
+        await expect(cards.first()).toContainText("8888");
+
+        // How far any part of a card runs past the card's own edge.
+        const over = await cards.evaluateAll((all) =>
+          all.map((card) => {
+            const box = card.getBoundingClientRect();
+            const style = getComputedStyle(card);
+            // The card's inner edge: a part on its border is over it too.
+            const edge = {
+              right: box.right - parseFloat(style.borderRightWidth),
+              bottom: box.bottom - parseFloat(style.borderBottomWidth),
+            };
+
+            return Math.max(
+              0,
+              ...[...card.querySelectorAll("*")]
+                .filter(
+                  (part) => getComputedStyle(part).position !== "absolute",
+                )
+                .map((part) => {
+                  const b = part.getBoundingClientRect();
+
+                  return Math.max(b.right - edge.right, b.bottom - edge.bottom);
+                }),
+            );
+          }),
+        );
+
+        expect(over, `at ${String(size.width)}px`).toEqual(
+          ARCADE_GAMES.map(() => 0),
+        );
+        expect(await scrollsSideways(page)).toBe(false);
+
+        if (size.width === 1280) {
+          expect(
+            await page.evaluate(
+              () =>
+                document.documentElement.scrollHeight -
+                document.documentElement.clientHeight,
+            ),
+          ).toBe(0);
+        }
+      }
+    },
+  );
+});
