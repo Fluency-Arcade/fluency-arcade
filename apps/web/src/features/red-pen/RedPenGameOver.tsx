@@ -37,7 +37,7 @@ function MissedSentence({ miss }: { miss: Miss }) {
         <span className={`${o.line} ${o.given}`}>
           <CrossIcon className={o.icon} />
           <span className={game.srOnly}>{t("youAnswered")}</span>
-          <s className={o.givenAnswer}>{t("redPen.allGood")}</s>
+          <span className={o.givenAnswer}>{t("redPen.allGood")}</span>
         </span>
       ) : (
         <MissLine miss={miss} />

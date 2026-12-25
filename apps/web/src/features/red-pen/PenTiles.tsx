@@ -25,7 +25,7 @@ function PenTile({
   index,
   wrong,
   crossed,
-  struck,
+  fixing,
   live,
   onTap,
 }: {
@@ -34,8 +34,8 @@ function PenTile({
   /** Set once the wrong tile is shown: what it should read. */
   wrong: string | null;
   crossed: boolean;
-  /** HARD's fix step: the wrong tile's text is struck while its fix is picked. */
-  struck: boolean;
+  /** HARD's fix step: the wrong tile's text is red on paper while its fix is picked, never struck. */
+  fixing: boolean;
   live: boolean;
   onTap: (index: number) => void;
 }) {
@@ -44,17 +44,17 @@ function PenTile({
   return (
     <Button
       silent
-      className={`${p.tile} ${wrong === null ? "" : p.ringed} ${crossed ? p.crossed : ""}`}
+      className={`${p.tile} ${fixing ? p.tileFixing : ""}`}
       aria-disabled={!live}
       aria-keyshortcuts={String(index + 1)}
       onClick={() => onTap(index)}
     >
       <KeyTag name={String(index + 1)} />
-      {struck ? <s>{text}</s> : text}
+      {text}
       {wrong !== null && (
         <>
           <span className={p.ring} aria-hidden="true" />
-          {!struck && (
+          {!fixing && (
             <span className={p.rightForm}>
               <span className={game.srOnly}>{t("redPen.shouldBe")}</span>
               {wrong}
@@ -146,7 +146,7 @@ export function PenTiles({
           index={i}
           wrong={shown && pen.wrong?.index === i ? pen.wrong.right : null}
           crossed={shown && tapped === i && pen.wrong?.index !== i}
-          struck={fixing && pen.wrong?.index === i}
+          fixing={fixing && pen.wrong?.index === i}
           live={live}
           onTap={onTap}
         />
