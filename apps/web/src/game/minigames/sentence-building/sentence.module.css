@@ -227,22 +227,34 @@
     font-size: calc(26px * var(--fit, 1));
   }
 
-  /* Three rows of tiles. */
+  /* CHECK at the end of a row over the tiles, which keep the full width;
+     the strip grows with their rows, up to three, then they shrink to fit
+     (WordBank's useFitHeight). */
   .strip {
-    height: 172px;
+    flex-direction: column;
+    gap: var(--answer-gap);
+    align-items: stretch;
+    height: auto;
+    max-height: calc(
+      var(--answer-h) + 3 * var(--tap) + 3 * var(--answer-gap) + 32px
+    );
     padding: 12px;
   }
 
   .bank {
-    gap: 8px;
+    flex: 0 1 auto;
+    gap: var(--answer-gap);
   }
 
   .chip {
-    padding: 6px 10px;
+    min-height: var(--tap);
+    padding: 0 10px;
     font-size: calc(22px * var(--fit, 1));
   }
 
   .strip .check {
+    align-self: flex-end;
+    order: -1;
     padding-inline: 12px;
     font-size: 16px;
   }
@@ -262,12 +274,7 @@
     font-size: calc(24px * var(--fit, 1));
   }
 
-  .strip {
-    height: 160px;
-  }
-
   .chip {
-    padding: 5px 9px;
     font-size: calc(20px * var(--fit, 1));
   }
 }
@@ -301,7 +308,10 @@
   }
 
   .strip {
+    flex-direction: row;
+    align-items: flex-end;
     height: calc(108px * var(--s));
+    max-height: none;
     padding: 8px 12px;
   }
 
@@ -316,6 +326,7 @@
   }
 
   .strip .check {
+    order: 0;
     min-height: var(--tap);
   }
 }
