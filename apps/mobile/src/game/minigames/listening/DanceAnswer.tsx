@@ -25,7 +25,7 @@ const TILE_SIZES = [
   { font: 18, pad: 6 },
   { font: 16, pad: 6 },
   { font: 14, pad: 4 },
-  { font: 14, pad: 2, gap: 4 },
+  { font: 14, pad: 2, gap: 6 },
 ];
 
 /** The tiles' room under their last row, for its shadows. */
