@@ -527,8 +527,15 @@ h1.topicStrip {
     letter-spacing: 1px;
   }
 
+  /* The drill's card takes the room the two-by-two picks leave (#1305), its word centred, the picks at the foot. */
+  .main .board {
+    flex: 1 1 auto;
+  }
+
   .promptBox {
-    height: 104px;
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 104px;
   }
 
   .promptWord {
@@ -581,7 +588,7 @@ h1.topicStrip {
  */
 @media (width < 600px) and (height < 640px) {
   .promptBox {
-    height: 84px;
+    min-height: 84px;
   }
 
   .doneWord {
