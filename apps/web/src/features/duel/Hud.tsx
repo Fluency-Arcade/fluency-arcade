@@ -86,11 +86,7 @@ export function Hud({
           {state.practice ? (
             <span className={styles.best}>{t("practice.tag")}</span>
           ) : arcade ? (
-            <span className={styles.best}>
-              {t("arcade.stage", { stage })}
-              {state.best != null &&
-                ` · ${t("best", { score: padScore(state.best) })}`}
-            </span>
+            <StageLine name={t("arcade.stage", { stage })} best={state.best} />
           ) : (
             state.best != null && (
               <span className={styles.best}>
@@ -124,6 +120,27 @@ export function Hud({
             !state.round.board && <StageProgress state={state} stage={stage} />
           )))}
     </>
+  );
+}
+
+/**
+ * The line over an arcade game's score, written one way in every game
+ * (#1347): its stage, wave or bowl, then the account's best where it has one.
+ */
+export function StageLine({
+  name,
+  best,
+}: {
+  name: string;
+  best: number | null | undefined;
+}) {
+  const t = useTranslations();
+
+  return (
+    <span className={styles.best}>
+      {name}
+      {best != null && ` · ${t("best", { score: padScore(best) })}`}
+    </span>
   );
 }
 

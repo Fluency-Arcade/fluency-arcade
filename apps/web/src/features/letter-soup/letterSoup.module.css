@@ -62,19 +62,6 @@
   min-height: auto;
 }
 
-/* ---------- The HUD ---------- */
-
-.bowlLine {
-  display: flex;
-  gap: calc(10px * var(--s));
-  align-items: center;
-}
-
-.bowlNum {
-  font-weight: 700;
-  color: var(--ink);
-}
-
 /* ---------- The stall ---------- */
 
 /* It takes what the pot and clues leave, from Stik's hat up to the whole
