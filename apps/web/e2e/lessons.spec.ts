@@ -44,6 +44,20 @@ const tile = (page: Page, done: number, of: number) =>
     }),
   });
 
+/**
+ * Lessons of the topic already done in this browser, kept as the page keeps
+ * them. Written once: a later page load leaves what the page added.
+ */
+const seedDone = (page: Page, done: number[]) =>
+  page.addInitScript(
+    ([key, value]) => {
+      if (localStorage.getItem(key) == null) {
+        localStorage.setItem(key, value);
+      }
+    },
+    [lessonsDoneKey(PACK), JSON.stringify({ [TOPIC]: done })],
+  );
+
 const meet = (page: Page) =>
   page.getByRole("heading", {
     name: t("lessons.meet", { n: WORD_LESSON.words }),
@@ -201,6 +215,8 @@ test("a guest plays a lesson by keyboard: MEET, the drill with a miss that comes
 
   // MEET 5 WORDS: each word with its meaning, and its note where the pack has one.
   await expect(meet(page)).toBeVisible();
+  // Enter on a tile lands on START.
+  await expect(start(page)).toBeFocused();
   await expect(
     // A phone shows the short count.
     page.getByText(
@@ -241,8 +257,8 @@ test("a guest plays a lesson by keyboard: MEET, the drill with a miss that comes
     .click();
   await expect.poll(() => lastSaid(page)).toBe(words[1].target);
 
-  // Enter on a tile lands on START, and Enter there starts the drill.
-  await expect(start(page)).toBeFocused();
+  // The speaker took focus with the click: back on START, Enter starts the drill.
+  await start(page).focus();
   await page.keyboard.press("Enter");
 
   const missed = await playDrill(page, words, 3);
@@ -311,11 +327,7 @@ test("a topic's address with no number opens its next lesson not done, and an un
 }) => {
   const all = await lessons();
 
-  // Lessons 1 and 2 done, in this browser, as a guest.
-  await page.addInitScript(
-    ([key, value]) => localStorage.setItem(key, value),
-    [lessonsDoneKey(PACK, null), JSON.stringify({ [TOPIC]: [1, 2] })],
-  );
+  await seedDone(page, [1, 2]);
 
   await page.goto(`${TOPICS_URL}/${TOPIC}`);
   await expect(page).toHaveURL(lessonUrl(3));
@@ -362,21 +374,22 @@ signedIn.describe("signed in", () => {
   signedIn.use({ guestPack: PACK, voiceLang: "ko-KR" });
 
   signedIn(
-    "an account's drill answers go to its word history, with no score, and its done lessons are its own",
+    "the squares a guest filled stay after signing in, and an account's drill answers go to its word history, with no score",
     async ({ page, signedIn: player }) => {
       const all = await lessons();
 
-      // A guest's done lessons in this browser aren't the account's.
-      await page.addInitScript(
-        ([key, value]) => localStorage.setItem(key, value),
-        [lessonsDoneKey(PACK, null), JSON.stringify({ [TOPIC]: [1, 2] })],
-      );
+      // Lessons 1 and 2 were done in this browser before signing in.
+      await seedDone(page, [1, 2]);
 
       await page.goto(TOPICS_URL);
-      await expect(tile(page, 0, all.length)).toBeVisible();
+      await expect(tile(page, 2, all.length)).toBeVisible();
+      await expect(tile(page, 2, all.length)).toHaveAttribute(
+        "href",
+        new RegExp(`${TOPIC}\\?n=3$`),
+      );
 
-      await page.goto(lessonUrl(1));
-      await playLesson(page, all[0], 2);
+      await page.goto(lessonUrl(3));
+      await playLesson(page, all[2], 2);
 
       // One record: the ten rounds and the one that came back.
       await expect
@@ -399,23 +412,24 @@ signedIn.describe("signed in", () => {
 
       expect(rounds.filter((r) => r.outcome === "wrong")).toHaveLength(1);
       expect(new Set(rounds.map((r) => r.itemId))).toEqual(
-        new Set(all[0].map((w) => w.id)),
+        new Set(all[2].map((w) => w.id)),
       );
 
+      // The account's lesson joins the two already kept, under the one key.
       await page.goto(TOPICS_URL);
-      await expect(tile(page, 1, all.length)).toBeVisible();
+      await expect(tile(page, 3, all.length)).toBeVisible();
       expect(
         await page.evaluate(
           (key) => localStorage.getItem(key),
-          lessonsDoneKey(PACK, player.id),
+          lessonsDoneKey(PACK),
         ),
-      ).toBe(JSON.stringify({ [TOPIC]: [1] }));
+      ).toBe(JSON.stringify({ [TOPIC]: [1, 2, 3] }));
     },
   );
 });
 
 // Interface text is in the course's base language (ADR 0037): the screens in
-// each of the seven, on a 320px phone, where the longest of them must fit.
+// every interface language, on a 320px phone, where the longest must fit.
 for (const lang of INTERFACE_LANG_CODES) {
   const course = coursesFor(lang)[0];
   const text = textIn(lang);
@@ -522,11 +536,14 @@ for (const lang of INTERFACE_LANG_CODES) {
         ).toBeVisible();
       }
 
-      // AGAIN and NEXT LESSON share the row, inside the screen's width.
+      // AGAIN and NEXT LESSON share the row, on the screen (pinned to its
+      // foot where long words make the board taller than it) and in its width.
       for (const control of [
         page.getByRole("button", { name: text("script.again") }),
         page.getByRole("link", { name: text("lessons.next"), exact: true }),
       ]) {
+        await expect(control).toBeInViewport({ ratio: 1 });
+
         const box = await control.boundingBox();
 
         expect(box).not.toBeNull();
