@@ -8,7 +8,8 @@ import { t } from "./fixtures/text";
 
 /**
  * The ARCADE page (#823): every game as an equal card, Wordbies included,
- * opened from the hub; Single player's old addresses land on it.
+ * opened from the hub, as tiles that fit one screen (#1328); Single
+ * player's old addresses land on it.
  */
 
 /** A game's card on the ARCADE page, which opens its ready screen. */
@@ -74,14 +75,80 @@ test("the spoken games show the headphones mark on their card and ready screen, 
   }
 });
 
-test("Wordbies' card reads its difficulty and the language it is answered in, as its chips set them (#1252)", async ({
+test("a card reads its game's difficulty alone: Wordbies' answer language is on its ready screen (#1328)", async ({
   page,
 }) => {
   await page.goto("/arcade/wordbies");
   await setChip(page, en.difficulty.label, en.difficulty.names.hard);
   await setChip(page, en.readyChips.languageLabel, "ENGLISH");
   await page.goto("/arcade");
-  await expect(card(page, en.wordbies.title)).toContainText("HARD · ENGLISH");
+  await expect(card(page, en.wordbies.title)).toContainText(
+    en.difficulty.names.hard,
+  );
+  await expect(card(page, en.wordbies.title)).not.toContainText("ENGLISH");
+  // Its line is read out, and PLAY is gone.
+  await expect(card(page, en.wordbies.title)).toContainText(
+    en.arcadePage.lines.wordbies,
+  );
+  await expect(page.getByText(en.arcadePage.play, { exact: true })).toHaveCount(
+    0,
+  );
+});
+
+test("every game fits one screen, the last row centred, and the arrow keys move into it and back (#1328)", async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto("/arcade");
+  await expectHydrated(card(page, en.roadSigns.title));
+
+  const boxes = await Promise.all(
+    GAMES.map(async (name) => {
+      const box = await card(page, name).boundingBox();
+
+      expect(box).not.toBeNull();
+
+      return box ?? { x: 0, y: 0, width: 0, height: 0 };
+    }),
+  );
+  const { width, height } = page.viewportSize() ?? { width: 0, height: 0 };
+
+  // Nothing to scroll to: the last card ends on screen.
+  for (const box of boxes) {
+    expect(box.y + box.height).toBeLessThanOrEqual(height);
+  }
+
+  // The last row isn't full: it sits as far from the left edge as from the right.
+  const last = boxes.filter((box) => box.y === boxes[boxes.length - 1].y);
+  const left = Math.min(...last.map((box) => box.x));
+  const right = width - Math.max(...last.map((box) => box.x + box.width));
+
+  expect(last.length).toBeLessThan(
+    boxes.filter((box) => box.y === boxes[0].y).length,
+  );
+  expect(Math.abs(left - right)).toBeLessThan(2);
+
+  if (isMobile) {
+    return;
+  }
+
+  // Four and three on a desktop. Down from a row's end lands under it; sideways stays in the row.
+  await card(page, GAMES[0]).focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(card(page, GAMES[4])).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await expect(card(page, GAMES[5])).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await expect(card(page, GAMES[6])).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await expect(card(page, GAMES[6])).toBeFocused();
+  await page.keyboard.press("ArrowUp");
+  await expect(card(page, GAMES[6])).not.toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("ArrowRight");
+  await expect(card(page, GAMES[3])).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await expect(card(page, GAMES[6])).toBeFocused();
 });
 
 test("Single player's old addresses land on the ARCADE page", async ({
