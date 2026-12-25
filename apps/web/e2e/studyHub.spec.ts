@@ -5,10 +5,11 @@ import { test } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";
 
 /**
- * The study hub (#1220): the hub's STUDY card opens `/study`, three cards,
- * LESSONS (word lessons' topics, #1299), STUDY (study mode's options board)
- * and WORDBOOK, which a guest can open too. BACK from each comes back to
- * it, and its own BACK goes to the hub. A link that picks a deck skips it.
+ * The study hub (#1220): the hub's STUDY card opens `/study`, four cards,
+ * LESSONS (word lessons' topics, #1299), STUDY (study mode's options board),
+ * WORDBOOK and GALLERY (#1292), which a guest can open too. BACK from each
+ * comes back to it, and its own BACK goes to the hub. A link that picks a
+ * deck skips it.
  */
 
 const card = (page: Page, name: string) =>
@@ -25,7 +26,7 @@ async function back(page: Page, to: string) {
   await expect(page).toHaveURL(to);
 }
 
-test("the study hub opens word lessons, study mode and the Wordbook, and BACK comes back to it", async ({
+test("the study hub opens word lessons, study mode, the Wordbook and the gallery, and BACK comes back to it", async ({
   page,
 }) => {
   const study = page.getByRole("link", { name: new RegExp(en.nav.study) });
@@ -56,6 +57,13 @@ test("the study hub opens word lessons, study mode and the Wordbook, and BACK co
   await card(page, en.study.wordbook).click();
   await expect(page).toHaveURL("/wordbook");
   await back(page, "/study");
+
+  await card(page, en.gallery.title).click();
+  await expect(page).toHaveURL("/wordbook/gallery");
+  await expect(
+    page.getByRole("heading", { name: en.gallery.title, level: 1 }),
+  ).toBeVisible();
+  await back(page, "/study");
   await back(page, "/");
 });
 
@@ -75,6 +83,9 @@ test("the arrow keys move between the study hub's cards", async ({ page }) => {
   await expect(card(page, en.nav.study)).toBeFocused();
   await page.keyboard.press(next);
   await expect(card(page, en.study.wordbook)).toBeFocused();
+  await page.keyboard.press(next);
+  await expect(card(page, en.gallery.title)).toBeFocused();
+  await page.keyboard.press(previous);
   await page.keyboard.press(previous);
   await page.keyboard.press(previous);
   await expect(lessonsCard).toBeFocused();
@@ -119,16 +130,14 @@ test("on a tablet or desktop the study hub's cards are the hub's size, where the
   await page.goto("/study");
   const study = await boxes(en.study.hubLabel);
 
-  // The hub's four cards; the study hub's three are centred on the same row,
-  // so each sits half a step right of the hub's card of the same number.
+  // The hub's four cards, and the study hub's four on the same row, each
+  // where the hub's card of the same number sits.
   expect(hub).toHaveLength(4);
-  expect(study).toHaveLength(3);
-
-  const halfStep = (hub[1].x - hub[0].x) / 2;
+  expect(study).toHaveLength(4);
 
   study.forEach((box, i) => {
     const moved = [
-      box.x - (hub[i].x + halfStep),
+      box.x - hub[i].x,
       box.y - hub[i].y,
       box.width - hub[i].width,
       box.height - hub[i].height,

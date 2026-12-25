@@ -1304,6 +1304,25 @@ export const pl = {
     loading: "Wczytywanie postępów",
     loadFailed: "Nie udało się wczytać postępów.",
   },
+  /** The gallery (#1292): a pixel picture for each topic that fills in as its words are learned. */
+  gallery: {
+    title: "GALERIA",
+    pageTitle: "Galeria",
+    loading: "Wczytywanie galerii",
+    framesLabel: "Obrazy",
+    done: "GOTOWE OBRAZY: {done, number} Z {of, number}",
+    painted: "W KOLORZE {painted, number} Z {words, number}",
+    finished: "{words, number} Z {words, number} · GOTOWE",
+    pictureAria:
+      "{name}, pomalowane słowa: {painted, number} z {words, number}, naszkicowane: {sketched, number}",
+    freshAria: "Nowe piksele od ostatniej wizyty: {n, number}",
+    counts: {
+      painted: "POMALOWANE {n, number}",
+      sketched: "NASZKICOWANE {n, number}",
+      blank: "PUSTE {n, number}",
+    },
+    close: "Zamknij",
+  },
   learn: {
     logoAria: "{game}: strona główna",
     free: "ZA DARMO · BEZ REJESTRACJI",

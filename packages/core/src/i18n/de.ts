@@ -1308,6 +1308,25 @@ export const de = {
     loading: "Dein Fortschritt lädt",
     loadFailed: "Dein Fortschritt wurde nicht geladen.",
   },
+  /** The gallery (#1292): a pixel picture for each topic that fills in as its words are learned. */
+  gallery: {
+    title: "GALERIE",
+    pageTitle: "Galerie",
+    loading: "Galerie wird geladen",
+    framesLabel: "Bilder",
+    done: "{done, number} VON {of, number} BILDERN FERTIG",
+    painted: "{painted, number} VON {words, number} GEMALT",
+    finished: "{words, number} VON {words, number} · FERTIG",
+    pictureAria:
+      "{name}, {painted, number} von {words, number} Wörtern gemalt, {sketched, number} skizziert",
+    freshAria: "Neue Pixel seit deinem letzten Besuch: {n, number}",
+    counts: {
+      painted: "GEMALT {n, number}",
+      sketched: "SKIZZIERT {n, number}",
+      blank: "LEER {n, number}",
+    },
+    close: "Schließen",
+  },
   learn: {
     logoAria: "{game} Startseite",
     free: "KOSTENLOS · OHNE ANMELDUNG",

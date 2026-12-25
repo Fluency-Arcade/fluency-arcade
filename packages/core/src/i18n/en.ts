@@ -1584,6 +1584,29 @@ export const en = {
     /** The page's charts or BREAKDOWN didn't read (offline, say), over the Wordbook's TRY AGAIN. */
     loadFailed: "Your progress didn't load.",
   },
+  /** The gallery (#1292): a pixel picture for each topic that fills in as its words are learned. */
+  gallery: {
+    title: "GALLERY",
+    pageTitle: "Gallery",
+    loading: "Loading the gallery",
+    framesLabel: "Pictures",
+    /** Finished pictures out of the pack's offered topics. */
+    done: "{done, number} OF {of, number} PICTURES DONE",
+    /** A frame's line: the topic's SOLID words out of all its words. */
+    painted: "{painted, number} OF {words, number} PAINTED",
+    finished: "{words, number} OF {words, number} · DONE",
+    pictureAria:
+      "{name}, {painted, number} of {words, number} words painted, {sketched, number} sketched",
+    /** Read out for a frame's +n. */
+    freshAria: "New pixels since your last visit: {n, number}",
+    /** The opened picture's three counts of words. */
+    counts: {
+      painted: "PAINTED {n, number}",
+      sketched: "SKETCHED {n, number}",
+      blank: "BLANK {n, number}",
+    },
+    close: "Close",
+  },
   /** The public language page (`/learn/korean`). Counts and samples come from the pack. */
   learn: {
     /** The logo link to `/`; starts with the visible name (WCAG 2.5.3). */

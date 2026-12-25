@@ -421,6 +421,89 @@ guest(
   },
 );
 
+/** The gallery's first and last frames (`main`'s `frame` elements), each with its picture, and each row `rows` finds in it (#1292). */
+const galleryFrames = (
+  page: Page,
+  frame: string,
+  count: number,
+  rows: ((frame: Locator) => Locator)[] = [],
+) => {
+  const frames = page.getByRole("main").locator(frame);
+
+  return [0, count - 1].flatMap((nth) => [
+    { at: frames.nth(nth), nth, sides: ALL_SIDES },
+    // The picture in its wooden frame: a button for an account.
+    {
+      at: frames.nth(nth).locator(":scope > :first-child"),
+      nth,
+      sides: ALL_SIDES,
+    },
+    ...rows.map((row) => ({
+      at: row(frames.nth(nth)),
+      nth,
+      sides: ["x", "y", "height"] as const,
+    })),
+  ]);
+};
+
+// A new account's blank frames too: nothing only it sees stands over them.
+for (const met of [true, false]) {
+  signedIn(
+    `Gallery${met ? "" : ", nothing answered yet"}: the frames, their pictures and STUDY's row don't move`,
+    async ({ page, browser, signedIn: player }) => {
+      if (met) {
+        await seedHistory(player.id, [
+          { daysAgo: 1, rounds: [right(WORDS[0])] },
+        ]);
+      }
+
+      await page.goto("/wordbook/gallery");
+
+      const frames = page
+        .getByRole("list", { name: en.gallery.framesLabel })
+        .getByRole("listitem");
+
+      await expectHydrated(frames.first().getByRole("button"));
+      await expectNoShift(
+        page,
+        browser,
+        "/wordbook/gallery",
+        galleryFrames(page, "li", await frames.count(), [
+          // STUDY's row, around its link.
+          (frame) => frame.getByRole("link").locator(".."),
+        ]),
+        // Its own line: "Loading the gallery".
+        { status: false },
+      );
+    },
+  );
+}
+
+guest(
+  "Gallery as a guest: the blank frames don't move",
+  async ({ page, browser }) => {
+    await page.goto("/wordbook/gallery");
+    await expect(
+      page.getByRole("main").getByText(en.wordbook.guestTitle),
+    ).toBeVisible();
+
+    // The dimmed frames; the sign-in ask lies over them in an item of its own.
+    const frame = "li[inert]";
+
+    await expectNoShift(
+      page,
+      browser,
+      "/wordbook/gallery",
+      galleryFrames(
+        page,
+        frame,
+        await page.getByRole("main").locator(frame).count(),
+      ),
+      { status: false },
+    );
+  },
+);
+
 /**
  * YOUR SESSION's lines of text as shown, each with its place among the
  * panel's parts of its class; not START, a frame of its own, nor a guest's
