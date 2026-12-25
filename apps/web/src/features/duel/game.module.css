@@ -513,11 +513,11 @@
   }
 }
 
-/* A phone: Dance-off's compact strip (#1305) is as tall as Ticket office's ticket. */
+/* A phone: Dance-off's compact strip with its two tile rows (#1305). */
 @media (width < 600px) {
   .readyLayer {
     --ready-top: 100px;
-    --ready-bottom: 194px;
+    --ready-bottom: 246px;
   }
 }
 
@@ -1199,13 +1199,13 @@
      padding and gap and the board's border. */
   .edgeScreen .readyLayer {
     --ready-top: calc(100px + 38px * var(--s) + 4px);
-    --ready-bottom: calc(194px + 24px * var(--s) + 4px);
+    --ready-bottom: calc(246px + 24px * var(--s) + 4px);
   }
 
   @media (width <= 520px) {
     .edgeScreen .readyLayer {
       --ready-top: calc(100px + 24px);
-      --ready-bottom: calc(194px + 14px);
+      --ready-bottom: calc(246px + 14px);
     }
   }
 

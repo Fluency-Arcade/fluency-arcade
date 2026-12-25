@@ -420,29 +420,23 @@
   grid-area: field;
 }
 
-/* The sentence built so far, in the box's look, on one line clear of UNDO at its right end. */
+/* The sentence built so far, in the box's look, clear of UNDO at its right
+   end: one line, else two, at a box of one height (useFitHeight). */
 .field .built {
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
   width: 100%;
   min-width: 0;
-  min-height: var(--answer-h);
+  height: var(--answer-h);
   padding-inline: calc(14px * var(--s)) calc(var(--icon) + 8px * var(--s));
   overflow: hidden;
   font-family: var(--font-words);
-  font-size: calc(26px * var(--s));
-  line-height: 1.2;
+  font-size: calc(26px * var(--s) * var(--fit, 1));
+  line-height: 1.1;
+  overflow-wrap: anywhere;
   background: var(--board);
   border: var(--border);
-}
-
-/* Its words, shrunk to the box (useFitText); past the smallest step the start gives way, so the last word placed still shows. */
-.builtText {
-  flex: 1 0 auto;
-  font-size: calc(1em * var(--fit, 1));
-  white-space: nowrap;
 }
 
 .fieldRight .built {
@@ -670,12 +664,22 @@
 
   .field .built {
     padding-inline-start: 10px;
-    font-size: 20px;
+    font-size: calc(20px * var(--fit, 1));
   }
 
-  /* At most two rows of tiles: a longer sentence's shrink to fit them (WordBank's useFitHeight). */
+  /* Two rows of tiles, kept from the ready screen on, so nothing moves on
+     START or between rounds; a longer sentence's shrink to fit them
+     (WordBank's useFitHeight), their side padding trimmed first. */
+  .tiles {
+    min-height: calc(2 * var(--tap) + var(--answer-gap));
+  }
+
   .tiles > * {
     max-height: calc(2 * var(--tap) + var(--answer-gap) + 8px);
+  }
+
+  .tiles button {
+    padding-inline: 6px;
   }
 
   .enter {
@@ -686,7 +690,7 @@
 
   .picks {
     grid-area: field;
-    min-height: calc(var(--answer-h) + var(--answer-gap) + var(--tap));
+    min-height: calc(var(--answer-h) + 2 * var(--answer-gap) + 2 * var(--tap));
   }
 
   .picks + .tiles {

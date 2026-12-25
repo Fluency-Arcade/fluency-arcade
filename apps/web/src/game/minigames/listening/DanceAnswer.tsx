@@ -7,7 +7,7 @@ import { useRef } from "react";
 
 import { wordBreakStyle } from "@/components/LangSpan";
 import { Button } from "@/components/ui/Button";
-import { useFitText } from "@/lib/useFitText";
+import { useFitHeight } from "@/lib/useFitText";
 
 import { useSentenceTiles } from "../sentence-building/useSentenceTiles";
 import { ChoiceRow } from "../shared/ChoiceControls";
@@ -27,6 +27,9 @@ interface DanceAnswerProps {
   outcome: Outcome | null;
   onSubmit: (answer: string) => void;
 }
+
+/** The sentence box's text sizes: 20, 17 and 14px on a phone. */
+const BOX_STEPS = [1, 0.85, 0.7];
 
 /** Four blank answers on the ready screen and in the countdown, before a round deals its own. */
 const BLANK_PICKS = ["1", "2", "3", "4"];
@@ -85,14 +88,10 @@ function DanceBuild({ round, phase, outcome, onSubmit }: DanceAnswerProps) {
   const { placed, complete, tileRefs, checkRef, place, takeBack, check } =
     useSentenceTiles(round, live, onSubmit);
   const last = placed.at(-1);
-  const textRef = useRef<HTMLSpanElement>(null);
+  const boxRef = useRef<HTMLOutputElement>(null);
 
-  // One line in the box: the longest sentence shrinks to its width.
-  useFitText(
-    () => (textRef.current ? [textRef.current] : []),
-    () => contentWidth(textRef.current?.parentElement),
-    [placed.length],
-  );
+  // One line at the box's size, else two, shrinking only as far as they need (never under 14px on a phone).
+  useFitHeight(boxRef, [placed.length], BOX_STEPS);
   const result =
     outcome && !live
       ? outcome.loser === "rival"
@@ -104,15 +103,14 @@ function DanceBuild({ round, phase, outcome, onSubmit }: DanceAnswerProps) {
     <>
       <span className={`${d.field} ${result}`}>
         <output
+          ref={boxRef}
           className={d.built}
           aria-label={t("listening.builtLabel")}
           lang={round.answerLang.code}
           dir={round.answerLang.dir}
           style={wordBreakStyle(round.answerLang)}
         >
-          <span ref={textRef} className={d.builtText}>
-            {builtSoFar(round, placed) || "\u00A0"}
-          </span>
+          {builtSoFar(round, placed) || "\u00A0"}
         </output>
         <Button
           className={d.undo}
@@ -149,20 +147,5 @@ function DanceBuild({ round, phase, outcome, onSubmit }: DanceAnswerProps) {
         )}
       </div>
     </>
-  );
-}
-
-/** A box's width inside its padding, where its words go. */
-function contentWidth(box: HTMLElement | null | undefined): number {
-  if (!box) {
-    return 0;
-  }
-
-  const style = getComputedStyle(box);
-
-  return (
-    box.clientWidth -
-    parseFloat(style.paddingInlineStart) -
-    parseFloat(style.paddingInlineEnd)
   );
 }
