@@ -65,3 +65,47 @@ export function CardStackIcon({ className }: { className?: string }) {
     </svg>
   );
 }
+
+/**
+ * The study hub's LESSONS card (#1299): a word card, its face in the accent
+ * colour as the STUDY card's is, over five lesson squares, three done and
+ * two faint. Drawn on a grid twice as fine as the other cards' 7 × 6: every
+ * part is one of their pixels thick, and only the gaps between the squares
+ * are half of one, so five fit the box.
+ */
+export function LessonSquaresIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 14 12"
+      className={className}
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+    >
+      <path
+        fill="currentColor"
+        d="M0 0h14v2h-14zM0 2h2v4h-2zM12 2h2v4h-2zM0 6h14v2h-14zM0 10h2v2h-2zM3 10h2v2h-2zM6 10h2v2h-2z"
+      />
+      <path fill="var(--accent)" d="M2 2h10v4h-10z" />
+      <path fill="var(--muted)" d="M9 10h2v2h-2zM12 10h2v2h-2z" />
+    </svg>
+  );
+}
+
+/** The study hub's GALLERY card (#1292): a small gold frame around four pixels of colour on a canvas, on the other cards' 7 × 6 grid. */
+export function FramedPictureIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 7 6"
+      className={className}
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+    >
+      <path fill="var(--accent)" d="M0 0h6v6h-6z" />
+      <path fill="var(--board)" d="M1 1h4v4h-4z" />
+      <path fill="var(--rival)" d="M2 2h1v1h-1z" />
+      <path fill="var(--player)" d="M3 2h1v1h-1z" />
+      <path fill="#9fdcf5" d="M2 3h1v1h-1z" />
+      <path fill="#4caf6d" d="M3 3h1v1h-1z" />
+    </svg>
+  );
+}

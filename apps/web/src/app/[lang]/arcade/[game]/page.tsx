@@ -1,4 +1,4 @@
-import { WORDBIES_ID } from "@fluency-arcade/core/config/game";
+import { LETTER_SOUP_ID, WORDBIES_ID } from "@fluency-arcade/core/config/game";
 import { ARCADE_GAMES } from "@fluency-arcade/core/features/arcade/arcadeGames";
 import {
   GAME_SLUGS,
@@ -15,6 +15,8 @@ import { CourseScreen } from "@/components/CourseScreen";
 import { SoloScreen } from "@/features/arcade/SoloScreen";
 import { DuelSkeleton } from "@/features/duel/DuelSkeleton";
 import { edgeToEdge } from "@/features/duel/edgeToEdge";
+import { LetterSoupScreen } from "@/features/letter-soup/LetterSoupScreen";
+import { SoupSkeleton } from "@/features/letter-soup/SoupSkeleton";
 import { loadChosenMissedLists } from "@/features/study/server/data/missed";
 import { WordbiesScreen } from "@/features/wordbies/WordbiesScreen";
 import { WordbiesSkeleton } from "@/features/wordbies/WordbiesSkeleton";
@@ -77,7 +79,13 @@ async function GameShell({ params }: { params: Params }) {
 
   return (
     <Suspense fallback={<Fallback game={game} />}>
-      {game === WORDBIES_ID ? <WordbiesRun /> : <Game game={game} />}
+      {game === WORDBIES_ID ? (
+        <WordbiesRun />
+      ) : game === LETTER_SOUP_ID ? (
+        <SoupRun />
+      ) : (
+        <Game game={game} />
+      )}
     </Suspense>
   );
 }
@@ -97,6 +105,8 @@ async function Fallback({ game }: { game?: GameId }) {
     <div className={styles.page}>
       {game === WORDBIES_ID ? (
         <WordbiesSkeleton t={t} />
+      ) : game === LETTER_SOUP_ID ? (
+        <SoupSkeleton t={t} />
       ) : (
         <DuelSkeleton
           t={t}
@@ -120,12 +130,27 @@ async function WordbiesRun() {
   );
 }
 
+/** A Letter soup run (#1290): guests play too; only an account keeps its best and word history. */
+async function SoupRun() {
+  const screen = await loadScreen();
+
+  return (
+    <CourseScreen screen={screen}>
+      <LetterSoupScreen />
+    </CourseScreen>
+  );
+}
+
 /**
  * A minigame, the account's missed items read alongside the account so they
  * arrive together: a practice duel from the Wordbook deals the missed
  * items from its first START.
  */
-async function Game({ game }: { game: Exclude<GameId, typeof WORDBIES_ID> }) {
+async function Game({
+  game,
+}: {
+  game: Exclude<GameId, typeof WORDBIES_ID | typeof LETTER_SOUP_ID>;
+}) {
   const [screen, missed] = await Promise.all([
     loadScreen(),
     loadChosenMissedLists(),

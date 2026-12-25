@@ -6,6 +6,8 @@
   font-weight: 700;
   line-height: 1;
   letter-spacing: 4px;
+  hyphens: auto;
+  overflow-wrap: anywhere;
   text-shadow: calc(8px * var(--k)) calc(8px * var(--k)) 0 #000;
 }
 
@@ -33,7 +35,8 @@
 
 @media (width <= 700px) {
   .title {
-    /* The longest word of a title (L'AVALANCHE) fits a 320px phone. */
+    /* A title's word of up to eleven letters (L'AVALANCHE) fits a 320px
+       phone; a longer one (BUCHSTABENSUPPE) is hyphenated. */
     font-size: min(48px, 12.5vw);
     text-shadow: 6px 6px 0 #000;
   }

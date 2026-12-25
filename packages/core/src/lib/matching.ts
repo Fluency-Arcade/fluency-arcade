@@ -140,6 +140,31 @@ export function withoutClarifier(text: string): string {
 }
 
 /**
+ * A form as it is said on its own, in lower case: its clarifier, a leading
+ * word the pack ignores ("el agua") and an elided one ("l'été") dropped,
+ * accents kept. Word-class markers stay: they are part of what is said.
+ */
+export function bareForm(
+  raw: string,
+  settings: MatchingSettings,
+  lang: string,
+): string {
+  const form = settings.normalization ?? "NFC";
+  const s = straightApostrophes(withoutClarifier(raw).normalize(form))
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .trim();
+  const led = stripLeading(s, listFor(settings.ignoreLeadingWords, lang), form);
+  const split = splitElided(
+    led,
+    listFor(settings.ignoreElidedWords, lang),
+    form,
+  );
+
+  return split ? split[1] : led;
+}
+
+/**
  * The meaning normalised apart from its clarifier, which is only cleaned and
  * joined back on, so a word-class marker or article never swallows it:
  * "to be (a state)" is "be (a state)", never "(a state)".

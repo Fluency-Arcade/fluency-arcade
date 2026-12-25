@@ -9,8 +9,8 @@ import { t } from "./fixtures/text";
 /**
  * An arcade game's ready screen (#859): under START only the difficulty,
  * Wordbies' language chip (#1252) and ?, no SETTINGS; nothing moves as a
- * chip steps, and START sits in one spot in all four games. Played as
- * a guest.
+ * chip steps, and START sits in one spot in all five games, inside
+ * Dance-off's scene on the smallest phone (#1288). Played as a guest.
  */
 
 const start = (page: Page) => page.getByRole("button", { name: en.start });
@@ -77,7 +77,7 @@ test("nothing moves as the chips step under START", async ({ page }) => {
   await expect(settingsChip(page)).toHaveCount(0);
 });
 
-test("START sits in the same spot in all four games", async ({ page }) => {
+test("START sits in the same spot in all five games", async ({ page }) => {
   await openReady(page, "/arcade/dance-off");
   const spot = await box(start(page));
 
@@ -85,6 +85,50 @@ test("START sits in the same spot in all four games", async ({ page }) => {
     "/arcade/wordbies",
     "/arcade/avalanche-run",
     "/arcade/ticket-office",
+    "/arcade/letter-soup",
+  ]) {
+    await openReady(page, url);
+    expect(await box(start(page))).toEqual(spot);
+  }
+});
+
+test("on the smallest phone, START's row stays inside Dance-off's scene at every difficulty (#1288)", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await openReady(page, "/arcade/dance-off");
+  const difficulty = chip(page, en.difficulty.label);
+  const howTo = page.getByRole("button", { name: en.readyChips.howToAria });
+  const replay = page.getByRole("button", {
+    name: en.listening.replayAria,
+    exact: true,
+  });
+  // The scene is the picture just before REPLAY on the floor.
+  const scene = replay.locator("xpath=preceding-sibling::*[1]");
+  const sceneEnd = await scene.evaluate(
+    (s) => s.getBoundingClientRect().bottom,
+  );
+
+  for (const name of ["HARD", "EASY", "NORMAL"] as const) {
+    await difficulty.click();
+    await expect(difficulty).toHaveAccessibleName(new RegExp(name));
+
+    for (const control of [start(page), difficulty, howTo]) {
+      const b = await control.boundingBox();
+
+      expect(b && b.y + b.height).toBeLessThanOrEqual(sceneEnd);
+      expect(b?.height).toBeGreaterThanOrEqual(44);
+    }
+  }
+
+  // START keeps one spot in all five games on this phone too.
+  const spot = await box(start(page));
+
+  for (const url of [
+    "/arcade/wordbies",
+    "/arcade/avalanche-run",
+    "/arcade/ticket-office",
+    "/arcade/letter-soup",
   ]) {
     await openReady(page, url);
     expect(await box(start(page))).toEqual(spot);

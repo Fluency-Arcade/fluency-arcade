@@ -1,0 +1,1038 @@
+/*
+ * A Letter soup run (#1290): the duel frame with the soup stall over the
+ * pot and its clues. --art is one art pixel of the stall's sprites: two
+ * screen pixels, three on a tall screen and four on a big one. Everything
+ * moves in steps, never eased.
+ */
+.screen {
+  --art: 2px;
+  --broth: #f6a04d;
+  --rim: #c8323c;
+  --wood: #b5743a;
+  --wood-line: #8a5326;
+  --wall: #ffe08a;
+
+  /* The pot's parts: its outline, its red rim, the ink edge round the broth, and the broth between two tiles. */
+  --pot-line: 2px;
+  --pot-rim: 4px;
+  --pot-edge: 4px;
+  --tile-gap: 2px;
+
+  /* The strip of flames along the top rim: as tall as a flame at its biggest here. */
+  --flames-h: 20px;
+  --pot-top: calc(var(--flames-h) + var(--pot-rim));
+
+  /* The band's words along that rim, where a screen has no stall for it. */
+  --rim-text: 13px;
+
+  /* The smallest pot: HARD's seven letters a side, each 40px, the least a finger needs. */
+  --pot-min: calc(
+    7 * 40px + 8 * var(--tile-gap) + 2 *
+      (var(--pot-line) + var(--pot-rim) + var(--pot-edge))
+  );
+
+  /* A letter never grows past this, on a tablet held upright. */
+  --pot-max: 520px;
+
+  /* The table's padding, and the gap between the pot and its clues. */
+  --pad: 8px;
+  --gap: 8px;
+
+  /* A clue: two lines of meaning over the word's line, under the pot in two columns of three. */
+  --meaning: 13px;
+  --meaning-line: 15px;
+  --word: 17px;
+  --word-line: 22px;
+  --clue-pad: 3px;
+  --clue-gap: 4px;
+  --clue-h: calc(
+    2 * var(--meaning-line) + var(--word-line) + 2 * var(--clue-pad) + 4px
+  );
+  --clues-h: calc(3 * var(--clue-h) + 2 * var(--clue-gap));
+  --table-min: calc(
+    var(--pot-min) + var(--pot-top) + var(--gap) + var(--clues-h) + 2 *
+      var(--pad)
+  );
+}
+
+/* With the pot on it, as tall as what it holds at least: a short screen
+   scrolls the page, never cuts the clues off. Game over scrolls inside the
+   board, as in every game. */
+.screen .board:has(> .table) {
+  min-height: auto;
+}
+
+/* ---------- The HUD ---------- */
+
+.bowlLine {
+  display: flex;
+  gap: calc(10px * var(--s));
+  align-items: center;
+}
+
+.bowlNum {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.todayTag {
+  padding: 1px calc(5px * var(--s));
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--accent);
+}
+
+/* The bowl streak, as the stall's sign reads it: only where a screen is too short for the stall. */
+.dayTag {
+  display: none;
+  padding: 1px calc(5px * var(--s));
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--ink);
+}
+
+/* ---------- The stall ---------- */
+
+/* It takes what the pot and clues leave, from Stik's hat up to the whole
+   awning: the picture stands on its bottom edge, so a short band only loses
+   the top of the awning. */
+.scene {
+  position: relative;
+  flex: 100 1 calc(54 * var(--art));
+  min-height: calc(54 * var(--art));
+  max-height: calc(64 * var(--art));
+  overflow: hidden;
+  image-rendering: pixelated;
+  background: var(--wall) url("/brand/letter-soup/stall.png") repeat-x left
+    bottom / calc(32 * var(--art)) calc(64 * var(--art));
+  border-block: var(--border);
+}
+
+.art {
+  position: absolute;
+  inset: 0;
+}
+
+.art > * {
+  position: absolute;
+  background-repeat: no-repeat;
+}
+
+.lantern {
+  right: calc(8 * var(--art));
+  bottom: calc(43 * var(--art));
+  width: calc(12 * var(--art));
+  height: calc(20 * var(--art));
+  background-image: url("/brand/letter-soup/lantern.png");
+  background-size: 100% 100%;
+}
+
+/* Stik and, over him, his hat: one cell of each sheet, the hat's with 8 art pixels of headroom. */
+.chef {
+  bottom: calc(10 * var(--art));
+  left: calc(6 * var(--art));
+  width: calc(40 * var(--art));
+  height: calc(52 * var(--art));
+}
+
+/* A picture here, not the tap toy he is elsewhere: his hat follows only this scene's poses. */
+.stik {
+  --stik-px: var(--art);
+
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.hat {
+  position: absolute;
+  inset: 0;
+  background: url("/brand/letter-soup/chef-hat.png") no-repeat 0 0 /
+    calc(320 * var(--art)) calc(156 * var(--art));
+}
+
+/* The hat's rows are Stik's own (stik.module.css), frame for frame: idle, right, miss. */
+.hatIdle {
+  animation: hatIdle 1140ms steps(6) infinite;
+}
+
+.hatRight {
+  animation:
+    hatRight var(--react) steps(8) 1,
+    hatIdle 1140ms steps(6) var(--react) infinite;
+}
+
+.hatMiss {
+  animation:
+    hatMiss var(--react) steps(8) 1,
+    hatIdle 1140ms steps(6) var(--react) infinite;
+}
+
+@keyframes hatIdle {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: calc(-240 * var(--art)) 0;
+  }
+}
+
+@keyframes hatRight {
+  from {
+    background-position: 0 calc(-52 * var(--art));
+  }
+
+  to {
+    background-position: calc(-320 * var(--art)) calc(-52 * var(--art));
+  }
+}
+
+@keyframes hatMiss {
+  from {
+    background-position: 0 calc(-104 * var(--art));
+  }
+
+  to {
+    background-position: calc(-320 * var(--art)) calc(-104 * var(--art));
+  }
+}
+
+/* Held upright; for a found word it dips into the stock pot, lifts full and is raised. */
+.ladle {
+  bottom: calc(22 * var(--art));
+  left: calc(39 * var(--art));
+  width: calc(24 * var(--art));
+  height: calc(22 * var(--art));
+  background-image: url("/brand/letter-soup/ladle.png");
+  background-size: calc(96 * var(--art)) 100%;
+}
+
+.ladling {
+  animation: ladle 640ms steps(1, end);
+}
+
+@keyframes ladle {
+  0% {
+    background-position: calc(-24 * var(--art)) 0;
+  }
+
+  25% {
+    background-position: calc(-48 * var(--art)) 0;
+  }
+
+  50% {
+    background-position: calc(-72 * var(--art)) 0;
+  }
+
+  100% {
+    background-position: 0 0;
+  }
+}
+
+/* Three puffs of steam rising in steps; at TIME UP it boils over. */
+.stockPot {
+  bottom: calc(12 * var(--art));
+  left: calc(52 * var(--art));
+  width: calc(24 * var(--art));
+  height: calc(30 * var(--art));
+  background-image: url("/brand/letter-soup/stock-pot.png");
+  background-size: calc(120 * var(--art)) 100%;
+  animation: steam 960ms steps(3) infinite;
+}
+
+.boilingOver {
+  animation: boilOver 400ms steps(2) infinite;
+}
+
+@keyframes steam {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: calc(-72 * var(--art)) 0;
+  }
+}
+
+@keyframes boilOver {
+  from {
+    background-position: calc(-72 * var(--art)) 0;
+  }
+
+  to {
+    background-position: calc(-120 * var(--art)) 0;
+  }
+}
+
+/* In front of Stik and the stock pot, across the whole stall. */
+.counter {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: calc(16 * var(--art));
+  background: url("/brand/letter-soup/counter.png") repeat-x left top /
+    calc(32 * var(--art)) 100%;
+}
+
+/* The bowls stand on the counter from its right end; a full counter pushes the oldest off the left. */
+.bowls {
+  right: calc(6 * var(--art));
+  bottom: calc(15 * var(--art));
+  left: calc(80 * var(--art));
+  display: flex;
+  gap: calc(4 * var(--art));
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.bowl {
+  flex: none;
+  width: calc(16 * var(--art));
+  height: calc(10 * var(--art));
+  background: url("/brand/letter-soup/bowls.png") no-repeat
+    calc(var(--level) * -16 * var(--art)) 0 / calc(112 * var(--art)) 100%;
+}
+
+/* A wooden board on two cords from the awning: TODAY'S BOWL in gold, or the bowl streak. */
+.sign {
+  position: absolute;
+  top: calc(100% - 46 * var(--art));
+  right: calc(26 * var(--art));
+  padding: calc(3px * var(--s)) calc(8px * var(--s));
+  font-size: calc(13px * var(--s));
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--board);
+  letter-spacing: 1px;
+  white-space: nowrap;
+  outline: var(--art) solid var(--ink);
+  background: var(--ink);
+  border: var(--art) solid var(--wood);
+}
+
+.sign::before,
+.sign::after {
+  position: absolute;
+  bottom: calc(100% + 2 * var(--art));
+  width: var(--art);
+  height: calc(12 * var(--art));
+  content: "";
+  background: var(--ink);
+}
+
+.sign::before {
+  left: calc(4 * var(--art));
+}
+
+.sign::after {
+  right: calc(4 * var(--art));
+}
+
+.signToday {
+  color: var(--accent);
+}
+
+/* The band on the wall, right of the stock pot, over the sign: BOWL n or TIME UP. */
+.bandSlot {
+  position: absolute;
+  top: calc(100% - 52 * var(--art));
+  right: calc(4 * var(--art));
+  left: calc(82 * var(--art));
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+}
+
+.band {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 calc(12px * var(--s));
+  align-items: baseline;
+  justify-content: center;
+  min-height: calc(30 * var(--art));
+  padding: calc(6px * var(--s)) calc(14px * var(--s));
+  color: var(--ink);
+  border: var(--border);
+  box-shadow: 4px 4px 0 var(--ink);
+  animation: bandDrop 160ms steps(2, end);
+}
+
+.bandWord {
+  font-size: calc(22px * var(--s));
+  line-height: 1.2;
+}
+
+@keyframes bandDrop {
+  from {
+    transform: translateY(-100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* ---------- The table: the pot and its clues ---------- */
+
+/* A size container: the pot is as wide as the height left over lets it be. */
+.table {
+  flex: 1 0 var(--table-min);
+  min-height: var(--table-min);
+  container: soup / size;
+}
+
+.tableIn {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  align-items: center;
+  justify-content: safe center;
+  height: 100%;
+  padding: var(--pad) 0;
+
+  /* As wide as the screen, or as the height left after the clues: never under the smallest pot. */
+  --pot-w: clamp(
+    var(--pot-min),
+    100cqh - var(--pot-top) - var(--gap) - var(--clues-h) - 2 * var(--pad),
+    min(100cqw, var(--pot-max))
+  );
+}
+
+.potSlot {
+  position: relative;
+  flex: none;
+}
+
+/* Seen from above: a dark red rim with the flames along its top, and the broth inside an ink edge. */
+.pot {
+  position: relative;
+  box-sizing: border-box;
+  width: var(--pot-w);
+  padding: var(--pot-rim);
+  background: var(--rim);
+  border: var(--pot-line) solid var(--ink);
+}
+
+/* The time bar: gas flames that go out one by one from the right. One
+   pixel of a flame is two screen pixels, three where fifteen flames that
+   size fit along the rim. */
+.flames {
+  --flame: clamp(2px, round(down, (var(--pot-w) - 40px) / 120, 1px), 3px);
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: var(--flames-h);
+  padding-inline: var(--pot-edge);
+  image-rendering: pixelated;
+}
+
+.flame,
+.flameOut {
+  flex: none;
+  width: calc(8 * var(--flame));
+  height: calc(10 * var(--flame));
+  background: url("/brand/letter-soup/flames.png") no-repeat 0 0 /
+    calc(24 * var(--flame)) 100%;
+}
+
+.flame {
+  animation: flicker 360ms steps(2) infinite;
+}
+
+.flameOut {
+  background-position: calc(-16 * var(--flame)) 0;
+}
+
+@keyframes flicker {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: calc(-16 * var(--flame)) 0;
+  }
+}
+
+/* The band of a screen with no stall: along the pot's top rim, over the
+   flames, which count nothing while it is up. It covers no letter and
+   moves nothing. */
+.rimSlot {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  display: none;
+  height: var(--pot-top);
+  overflow: hidden;
+}
+
+.rimBand {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  font-size: var(--rim-text);
+  line-height: 1;
+  color: var(--ink);
+  white-space: nowrap;
+  animation: bandDrop 160ms steps(2, end);
+}
+
+.rimLabel {
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.rimWord {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--font-words);
+  font-size: calc(var(--rim-text) + 2px);
+}
+
+.broth {
+  position: relative;
+  box-sizing: border-box;
+  aspect-ratio: 1;
+  padding: var(--tile-gap);
+  container-type: inline-size;
+  overflow: hidden;
+  background: var(--broth);
+  border: var(--pot-edge) solid var(--ink);
+}
+
+.letters {
+  display: grid;
+  grid-template-columns: repeat(var(--side), 1fr);
+  gap: var(--tile-gap);
+  height: 100%;
+}
+
+/* A cream noodle tile, its letter in the words font, in lower case. The
+   focus corners sit on the tile's own edge, inside the pot. */
+.cell {
+  --focus-border: -8px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 0;
+  font-family: var(--font-words);
+  font-size: calc(
+    (100cqw - (var(--side) + 1) * var(--tile-gap)) / var(--side) * 0.56
+  );
+  line-height: 1;
+  color: var(--ink);
+  text-transform: none;
+  background: var(--accent-pale);
+  box-shadow: inset 0 calc(-1 * var(--tile-gap)) 0 #e6cf86;
+}
+
+/* The letter being held: the first of two presses. */
+.held {
+  background: var(--accent);
+  box-shadow: inset 0 0 0 var(--pot-line) var(--ink);
+}
+
+/* A found word's tiles turn teal one by one, from its first letter. */
+.found {
+  background: var(--player);
+  box-shadow: none;
+  animation: tileFound 80ms steps(1, end) calc(var(--i) * 70ms) backwards;
+}
+
+@keyframes tileFound {
+  from {
+    background: var(--accent-pale);
+  }
+}
+
+/* A word left at TIME UP. */
+.left {
+  background: var(--rival);
+  box-shadow: none;
+}
+
+/* A pick that isn't a hidden word: its letters shake and flash red. The two are alike and take turns. */
+.wrong {
+  animation: tileShake 400ms steps(1, end);
+}
+
+.wrongAgain {
+  animation: tileShakeAgain 400ms steps(1, end);
+}
+
+@keyframes tileShake {
+  0%,
+  50% {
+    background: var(--rival);
+    transform: translateX(-3px);
+  }
+
+  25%,
+  75% {
+    background: var(--wrong-pale);
+    transform: translateX(3px);
+  }
+}
+
+@keyframes tileShakeAgain {
+  0%,
+  50% {
+    background: var(--rival);
+    transform: translateX(-3px);
+  }
+
+  25%,
+  75% {
+    background: var(--wrong-pale);
+    transform: translateX(3px);
+  }
+}
+
+/* The lid, on until GO: grey, scored where the letters lie under it, with a knob. It lifts off in four steps. */
+.lid {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(var(--track-edge) var(--tile-gap), transparent 0) 0 0 / 100%
+      calc((100% - var(--tile-gap)) / var(--side)),
+    linear-gradient(90deg, var(--track-edge) var(--tile-gap), transparent 0) 0
+      0 / calc((100% - var(--tile-gap)) / var(--side)) 100%,
+    var(--line);
+}
+
+.lid::after {
+  position: absolute;
+  inset: 40%;
+  content: "";
+  background: var(--track-edge);
+  border: var(--pot-edge) solid var(--ink);
+}
+
+.lidOff {
+  animation: lidLift 480ms steps(4, end) forwards;
+}
+
+@keyframes lidLift {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    visibility: hidden;
+    transform: translateY(-100%);
+  }
+}
+
+/* 3 · 2 · 1 · GO! over the lid. */
+.count {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* ---------- The clues ---------- */
+
+.clues {
+  box-sizing: border-box;
+  display: grid;
+  flex: none;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: var(--clue-h);
+  gap: var(--clue-gap);
+  align-content: start;
+  width: min(100cqw, max(var(--pot-w), 680px));
+  height: var(--clues-h);
+  padding: 0 var(--clue-gap);
+  margin: 0;
+  list-style: none;
+}
+
+/* A white row with a lilac edge: the meaning, then the word's line, empty until it is found or shown. */
+.clue {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  padding: var(--clue-pad) 6px;
+  background: #fff;
+  border: 2px solid var(--line);
+}
+
+.clueBlank {
+  background: var(--track);
+}
+
+.meaning {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  font-family: var(--font-words);
+  font-size: var(--meaning);
+  line-height: var(--meaning-line);
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+}
+
+.wordLine {
+  display: flex;
+  flex: none;
+  gap: 5px;
+  align-items: center;
+  min-width: 0;
+  height: var(--word-line);
+}
+
+.mark {
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+
+.word {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--font-words);
+  font-size: var(--word);
+  line-height: var(--word-line);
+  white-space: nowrap;
+}
+
+.clueFound {
+  border-color: var(--player);
+}
+
+.clueFound .word {
+  color: var(--player-ink);
+}
+
+.clueLeft {
+  border-color: var(--rival);
+}
+
+.clueLeft .word {
+  color: var(--wrong-ink);
+}
+
+/* ---------- The skeleton ---------- */
+
+.potBlank .broth {
+  background: var(--track);
+}
+
+/* ---------- Game over ---------- */
+
+/* Under the score, the day's row: as tall as SHARE on every game over, so START never moves. */
+.dayRow {
+  display: flex;
+  gap: calc(12px * var(--s));
+  align-items: center;
+  min-height: 44px;
+}
+
+.dayCount {
+  padding: 2px 8px;
+  font-size: calc(15px * var(--s));
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 1px;
+  background: var(--ink);
+}
+
+/* An outlined button in the white board's colours. */
+.share {
+  --btn-ink: var(--ink);
+  --btn-edge: var(--ink);
+  --btn-hover-bg: var(--accent-pale);
+  --btn-hover-edge: var(--ink);
+
+  font-size: calc(15px * var(--s));
+}
+
+/* SHARE and COPIED in one cell, only one showing: the button keeps the wider one's width. */
+.shareStack {
+  display: grid;
+  justify-items: center;
+}
+
+.shareStack > * {
+  grid-area: 1 / 1;
+}
+
+.shareOff {
+  visibility: hidden;
+}
+
+/* FOUND, under LEFT IN THE POT: folded until the player opens it. */
+.foundList {
+  margin-block-start: calc(14px * var(--s));
+}
+
+.foundHeading {
+  padding-block: 4px;
+  cursor: pointer;
+}
+
+.foundHeading::marker {
+  color: var(--player-ink);
+}
+
+/* ---------- HOW TO PLAY and the Learn page ---------- */
+
+.stepClue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  font-family: var(--font-words);
+  font-size: calc(12px * var(--s));
+  line-height: 1.15;
+  text-align: center;
+}
+
+.stepWord {
+  font-size: calc(14px * var(--s));
+  font-weight: 700;
+}
+
+.stepTiles {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  background: var(--broth);
+  border: 2px solid var(--ink);
+}
+
+.stepTile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(16px * var(--s));
+  height: calc(16px * var(--s));
+  font-family: var(--font-words);
+  font-size: calc(11px * var(--s));
+  line-height: 1;
+  background: var(--accent-pale);
+}
+
+.stepTile.held {
+  background: var(--accent);
+}
+
+.stepTile.found {
+  background: var(--player);
+  animation: none;
+}
+
+/* ---------- Bigger screens ---------- */
+
+/* A tablet and up (the layouts in globals.css): thicker lines, bigger clue text. */
+@media (width >= 600px) {
+  .screen {
+    --pot-line: 4px;
+    --pot-rim: 6px;
+    --tile-gap: 4px;
+    --flames-h: 30px;
+    --rim-text: 18px;
+    --pad: calc(12px * var(--s));
+    --gap: calc(12px * var(--s));
+    --meaning: calc(15px * var(--s));
+    --meaning-line: calc(17px * var(--s));
+    --word: calc(20px * var(--s));
+    --word-line: calc(26px * var(--s));
+    --clue-pad: calc(4px * var(--s));
+    --clue-gap: calc(6px * var(--s));
+
+    /* A clue is one row here: two lines of meaning, then the word beside them. */
+    --clue-h: calc(2 * var(--meaning-line) + 2 * var(--clue-pad) + 4px);
+  }
+
+  .clue {
+    flex-direction: row;
+    gap: calc(10px * var(--s));
+    align-items: center;
+    padding-inline: calc(10px * var(--s));
+  }
+
+  .meaning {
+    flex: 1;
+  }
+
+  .wordLine {
+    flex: 0 1 auto;
+    max-width: 55%;
+  }
+
+  .mark {
+    width: calc(14px * var(--s));
+    height: calc(14px * var(--s));
+  }
+}
+
+/* A tall screen, with room for a taller stall over the pot and six clues: three screen pixels an art pixel. */
+@media (width >= 600px) and (height >= 900px) {
+  .screen {
+    --art: 3px;
+  }
+}
+
+@media (width >= 1200px) and (height >= 1100px) {
+  .screen {
+    --art: 4px;
+  }
+}
+
+/* A desktop and a tablet held sideways: the pot on the left, its clues in
+   one column on its right. */
+@media (width >= 600px) and (orientation: landscape) {
+  .screen {
+    --clues-h: calc(6 * var(--clue-h) + 5 * var(--clue-gap));
+    --clues-w: calc(380px * var(--s));
+    --table-min: calc(
+      max(var(--pot-min) + var(--pot-top), var(--clues-h)) + 2 * var(--pad)
+    );
+  }
+
+  .tableIn {
+    flex-direction: row;
+    gap: calc(24px * var(--s));
+    justify-content: center;
+    padding-inline: var(--pad);
+
+    --pot-w: clamp(
+      var(--pot-min),
+      100cqh - var(--pot-top) - 2 * var(--pad),
+      min(100cqw - var(--clues-w) - 24px * var(--s) - 2 * var(--pad), 640px)
+    );
+  }
+
+  .clues {
+    grid-template-columns: 1fr;
+    width: var(--clues-w);
+    padding: 0;
+  }
+}
+
+/* A short screen has no room for the stall over the smallest pot and its
+   clues: they come first. What the stall says moves: its sign's bowl
+   streak to the HUD, its band to the pot's rim. A phone in a browser with
+   its bars showing is this short (390x664), and a small laptop sideways. */
+@media (width < 600px) and (height < 760px), (height < 650px) {
+  .scene {
+    display: none;
+  }
+
+  .dayTag {
+    display: block;
+  }
+
+  .rimSlot {
+    display: flex;
+  }
+}
+
+/* A phone without the stall: the pot and clues set closer together. */
+@media (width < 600px) and (height < 760px) {
+  .screen {
+    --pad: 4px;
+    --gap: 4px;
+    --meaning-line: 14px;
+    --word-line: 20px;
+    --clue-pad: 2px;
+  }
+
+  .hud {
+    padding-block: 6px;
+  }
+}
+
+/* The shortest phones (375x553, 320x568): a thinner rim, and six clues in
+   two lines each, a clue's word taking its second line once it shows.
+   EASY's four keep the full clue, two rows in the same room, as its words
+   show from the start. Letters stay 40px. */
+@media (width < 600px) and (height < 640px) {
+  .screen {
+    --pot-rim: 2px;
+    --pot-edge: 2px;
+    --pad: 2px;
+    --gap: 3px;
+    --clue-pad: 1px;
+    --clue-gap: 3px;
+    --clue-h: calc(2 * var(--meaning-line) + 2 * var(--clue-pad) + 6px);
+  }
+
+  .hud {
+    padding-block: 4px;
+  }
+
+  .cluesFew {
+    grid-auto-rows: calc((var(--clues-h) - var(--clue-gap)) / 2);
+  }
+
+  .clues:not(.cluesFew) .wordLine {
+    height: 16px;
+  }
+
+  .clues:not(.cluesFew) .wordLine:empty {
+    display: none;
+  }
+
+  .clues:not(.cluesFew) .word {
+    font-size: 15px;
+    line-height: 16px;
+  }
+
+  .clues:not(.cluesFew) :is(.clueFound, .clueLeft) .meaning {
+    -webkit-line-clamp: 1;
+  }
+}
+
+@keyframes tileFlash {
+  0%,
+  50% {
+    background: var(--rival);
+  }
+
+  25%,
+  75% {
+    background: var(--wrong-pale);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hatIdle,
+  .hatRight,
+  .hatMiss,
+  .ladling,
+  .stockPot,
+  .boilingOver,
+  .flame,
+  .found,
+  .band,
+  .rimBand {
+    animation: none;
+  }
+
+  /* A wrong pick only flashes. */
+  .wrong,
+  .wrongAgain {
+    animation-name: tileFlash;
+  }
+
+  .lidOff {
+    visibility: hidden;
+    animation: none;
+  }
+}

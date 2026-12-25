@@ -1,4 +1,8 @@
-import { DAILY_ITEMS, STUDY } from "@fluency-arcade/core/config/game";
+import {
+  DAILY_ITEMS,
+  STUDY,
+  WORD_LESSON,
+} from "@fluency-arcade/core/config/game";
 import { en } from "@fluency-arcade/core/i18n/en";
 import {
   DEFAULT_INTERFACE_LANG,
@@ -213,6 +217,47 @@ guest("Study hub: the cards don't move", async ({ page, browser }) => {
 
 const ALL_SIDES = ["x", "y", "width", "height"] as const;
 
+guest(
+  "Word lessons: the topics' tiles don't move",
+  async ({ page, browser }) => {
+    await page.goto("/study/lessons");
+    const tiles = page.getByRole("navigation", {
+      name: en.lessons.topicsLabel,
+    });
+
+    await expectHydrated(tiles.getByRole("link").first());
+    // Each tile's name, squares and count have their room in the skeleton's.
+    await expectNoShift(page, browser, "/study/lessons", [
+      tiles,
+      { at: tiles.getByRole("link").first(), sides: ALL_SIDES },
+      { at: tiles.getByRole("link").last(), nth: 9, sides: ALL_SIDES },
+    ]);
+  },
+);
+
+guest(
+  "A word lesson: MEET's heading, its rows and START don't move",
+  async ({ page, browser }) => {
+    const url = "/study/lessons/food?n=1";
+
+    await page.goto(url);
+    const start = page.getByRole("button", {
+      name: en.lessons.start,
+      exact: true,
+    });
+
+    await expectHydrated(start);
+    // The pack's notes are in the rows: a row with one stands no taller.
+    await expectNoShift(page, browser, url, [
+      page.getByRole("heading", {
+        name: t("lessons.meet", { n: WORD_LESSON.words }),
+      }),
+      page.getByRole("list", { name: en.lessons.wordsLabel }),
+      { at: start, sides: ALL_SIDES },
+    ]);
+  },
+);
+
 // The language step's shell can't know the player language: its tile area
 // and heading take the same room for every one (#1059). CONTINUE's width
 // follows its word, a follow-up; where it sits doesn't.
@@ -373,6 +418,89 @@ guest(
       ...studyFrames(page, start),
       ...(await sessionLines(page)),
     ]);
+  },
+);
+
+/** The gallery's first and last frames (`main`'s `frame` elements), each with its picture, and each row `rows` finds in it (#1292). */
+const galleryFrames = (
+  page: Page,
+  frame: string,
+  count: number,
+  rows: ((frame: Locator) => Locator)[] = [],
+) => {
+  const frames = page.getByRole("main").locator(frame);
+
+  return [0, count - 1].flatMap((nth) => [
+    { at: frames.nth(nth), nth, sides: ALL_SIDES },
+    // The picture in its wooden frame: a button for an account.
+    {
+      at: frames.nth(nth).locator(":scope > :first-child"),
+      nth,
+      sides: ALL_SIDES,
+    },
+    ...rows.map((row) => ({
+      at: row(frames.nth(nth)),
+      nth,
+      sides: ["x", "y", "height"] as const,
+    })),
+  ]);
+};
+
+// A new account's blank frames too: nothing only it sees stands over them.
+for (const met of [true, false]) {
+  signedIn(
+    `Gallery${met ? "" : ", nothing answered yet"}: the frames, their pictures and STUDY's row don't move`,
+    async ({ page, browser, signedIn: player }) => {
+      if (met) {
+        await seedHistory(player.id, [
+          { daysAgo: 1, rounds: [right(WORDS[0])] },
+        ]);
+      }
+
+      await page.goto("/wordbook/gallery");
+
+      const frames = page
+        .getByRole("list", { name: en.gallery.framesLabel })
+        .getByRole("listitem");
+
+      await expectHydrated(frames.first().getByRole("button"));
+      await expectNoShift(
+        page,
+        browser,
+        "/wordbook/gallery",
+        galleryFrames(page, "li", await frames.count(), [
+          // STUDY's row, around its link.
+          (frame) => frame.getByRole("link").locator(".."),
+        ]),
+        // Its own line: "Loading the gallery".
+        { status: false },
+      );
+    },
+  );
+}
+
+guest(
+  "Gallery as a guest: the blank frames don't move",
+  async ({ page, browser }) => {
+    await page.goto("/wordbook/gallery");
+    await expect(
+      page.getByRole("main").getByText(en.wordbook.guestTitle),
+    ).toBeVisible();
+
+    // The dimmed frames; the sign-in ask lies over them in an item of its own.
+    const frame = "li[inert]";
+
+    await expectNoShift(
+      page,
+      browser,
+      "/wordbook/gallery",
+      galleryFrames(
+        page,
+        frame,
+        await page.getByRole("main").locator(frame).count(),
+      ),
+      { status: false },
+    );
   },
 );
 

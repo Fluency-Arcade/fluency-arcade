@@ -31,6 +31,8 @@ export const SETTING_KEYS = {
   wordLevel: "word-duel:word-level",
   /** The solo game overs left that may nudge the difficulty after a level check (#769). */
   levelNudges: "word-duel:level-nudges",
+  /** Letter soup's TODAY'S BOWL days (#1290), one per pack under `<key>:<pack id>`: the last day finished, the bowl streak and the difficulties done, as JSON. */
+  soupDays: "word-duel:soup-days",
 } as const;
 
 /** Solo duel rules. */
@@ -208,6 +210,9 @@ export const WORDBIES = {
   /** How long a Wordbie that reached Stik stays there with its answer on a red tag. */
   missTagMs: 1_500,
 } as const;
+
+/** Letter soup's id where an account keeps a best score per pack, beside Wordbies'. */
+export const LETTER_SOUP_ID = "letter-soup";
 
 /** Difficulties in switch order, and the highest item tier each draws (ADR 0009). */
 export const DIFFICULTIES = ["easy", "normal", "hard"] as const;
@@ -387,6 +392,10 @@ export const HISTORY_LIMITS = {
   maxRounds: 1_000,
   /** Longest answer kept; longer answers are cut before sending. */
   maxGivenLength: 200,
+  /** Longest time one answer may take: longer than any fuse, to allow for a throttled tab. */
+  maxAnswerMs: 10 * 60_000,
+  /** Longest a duel may last, first prompt to game over or leaving. */
+  maxDurationMs: 12 * 60 * 60_000,
 } as const;
 
 /** Items in each pack's daily challenge: the same list for every player on a UTC day. */
@@ -519,6 +528,21 @@ export const LEVEL_CHECK = {
   nudgeMinRounds: 10,
   nudgeUpShare: 0.9,
   nudgeDownShare: 0.4,
+} as const;
+
+/** A word lesson (#1299): five of a topic's words met, then drilled both ways. */
+export const WORD_LESSON = {
+  /** The words a lesson teaches. */
+  words: 5,
+  /** The most meanings MEET 5 WORDS shows for a word, the main one first. */
+  meaningsShown: 3,
+  /** A drill round's options: the right one and three of the lesson's other words. */
+  options: 4,
+  /** How long a right pick shows before the next round, and a wrong one (long enough to read the right one). */
+  rightBeatMs: 900,
+  wrongBeatMs: 1_600,
+  /** The lesson squares a topic tile holds, two rows of twelve: the most lessons a topic may make (`lessonProblems`). */
+  tileSquares: 24,
 } as const;
 
 /** The script lesson (#995, round 71 option D). */

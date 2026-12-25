@@ -12,7 +12,7 @@ import { useArcadeVoice } from "./useArcadeVoice";
 
 /**
  * The ARCADE page's list of cards: the arrow keys move between them, Enter
- * opens one, and 1 to 4 open the game with that number, unless its card
+ * opens one, and 1 to 5 open the game with that number, unless its card
  * is dimmed for want of a voice. In the skeleton (`live` false) the number
  * keys do nothing: before the pack is read no card is dimmed yet.
  */

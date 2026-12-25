@@ -8,7 +8,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { wordbiesMode } from "./wordbiesMode.ts";
+import { wordbiesHowToSteps, wordbiesMode } from "./wordbiesMode.ts";
 
 describe("wordbiesMode", () => {
   it("picks from four on EASY, at EASY's pace, with no letters", () => {
@@ -33,5 +33,29 @@ describe("wordbiesMode", () => {
       answerBy: "type",
       letters: false,
     });
+  });
+});
+
+describe("wordbiesHowToSteps", () => {
+  it("picks from four on EASY, with no step for the letters (#1253)", () => {
+    assert.deepEqual(wordbiesHowToSteps(wordbiesMode("easy")), [
+      "wordbies.howTo.steps.0",
+      "wordbies.howTo.pickStep",
+    ]);
+  });
+
+  it("types on NORMAL, and its tag fills in", () => {
+    assert.deepEqual(wordbiesHowToSteps(wordbiesMode("normal")), [
+      "wordbies.howTo.steps.0",
+      "wordbies.howTo.steps.1",
+      "wordbies.howTo.steps.2",
+    ]);
+  });
+
+  it("types on HARD, where no tag fills in", () => {
+    assert.deepEqual(wordbiesHowToSteps(wordbiesMode("hard")), [
+      "wordbies.howTo.steps.0",
+      "wordbies.howTo.steps.1",
+    ]);
   });
 });

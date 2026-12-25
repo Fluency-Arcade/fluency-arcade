@@ -22,9 +22,9 @@ import { SENT_MODES } from "./sentMode.ts";
 const MAX_SCORE = 10_000_000;
 const MAX_STAGE = 1_000;
 const MAX_ID_LENGTH = 100;
-/** Longer than any fuse, to allow for a throttled tab. */
-const MAX_ANSWER_MS = 10 * 60_000;
-const MAX_DURATION_MS = 12 * 60 * 60_000;
+// Shared with core, so a record an app builds never passes them (a word lesson has no fuse, #1299).
+const { maxAnswerMs: MAX_ANSWER_MS, maxDurationMs: MAX_DURATION_MS } =
+  HISTORY_LIMITS;
 
 const id = z.string().min(1).max(MAX_ID_LENGTH);
 const ms = (max: number) => z.int().min(0).max(max);

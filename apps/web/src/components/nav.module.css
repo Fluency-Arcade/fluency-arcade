@@ -636,9 +636,9 @@
   container-type: inline-size;
 }
 
-/* The study hub's two cards (#1220): each as wide as one of the hub's four,
-   centred. */
-.hubPair {
+/* The study hub's cards (#1220, #1299, #1292): each as wide as one of the
+   hub's four, centred. */
+.hubStudy {
   grid-auto-columns: calc((100% - 3 * 30px * var(--s)) / 4);
   justify-content: center;
 }
@@ -819,7 +819,7 @@
     display: none;
   }
 
-  .hub.hubPair {
+  .hub.hubStudy {
     align-content: start;
   }
 

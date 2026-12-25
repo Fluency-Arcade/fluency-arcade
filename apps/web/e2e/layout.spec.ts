@@ -3,6 +3,7 @@ import {
   SCRIPT_LESSON,
   SETTING_KEYS,
 } from "@fluency-arcade/core/config/game";
+import { LETTER_SOUP } from "@fluency-arcade/core/config/letterSoup";
 import { gameSettingKey } from "@fluency-arcade/core/features/arcade/arcadeGames";
 import { offeredGrammar } from "@fluency-arcade/core/game/minigames/shared/grammarGaps";
 import { en, type InterfaceText } from "@fluency-arcade/core/i18n/en";
@@ -2321,5 +2322,137 @@ for (const meta of learnCourses()) {
       expect((x?.x ?? 0) + (x?.width ?? 0)).toBeLessThanOrEqual(width);
       expect(await scrollsSideways(page)).toBe(false);
     }
+  });
+}
+
+// The gallery's frames (#1292) are two across on the narrowest phone, each topic's name in at most two lines, in every course's interface language.
+for (const meta of listPacks()) {
+  test(`the gallery's frames fit a 320px phone two across in ${meta.target.name} for ${meta.base.name} speakers`, async ({
+    page,
+    context,
+  }) => {
+    await context.addCookies([
+      { name: PACK_COOKIE, value: meta.id, domain: "localhost", path: "/" },
+    ]);
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto("/wordbook/gallery");
+
+    // A guest's dimmed frames: an account's have the same names in the same places.
+    const frames = page.getByRole("main").locator("li[inert]");
+
+    await expect(frames.first()).toBeVisible();
+
+    const boxes = await frames.evaluateAll((all) =>
+      all.map((li) => {
+        const { x, y, width } = li.getBoundingClientRect();
+        const name = li.querySelector("h2");
+
+        return {
+          x,
+          y,
+          right: x + width,
+          lines: name
+            ? name.getBoundingClientRect().height /
+              parseFloat(getComputedStyle(name).lineHeight)
+            : 0,
+        };
+      }),
+    );
+
+    expect(boxes.length).toBeGreaterThan(2);
+    expect(boxes[1].y).toBe(boxes[0].y);
+    expect(boxes[1].x).toBeGreaterThan(boxes[0].right);
+    expect(boxes[2].y).toBeGreaterThan(boxes[0].y);
+
+    for (const box of boxes) {
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.right).toBeLessThanOrEqual(320);
+      expect(box.lines).toBeGreaterThan(0);
+      expect(box.lines).toBeLessThanOrEqual(2.01);
+    }
+
+    // The sign-in ask lies under the first row's pictures, inside the page.
+    const ask = await page
+      .getByRole("main")
+      .locator("li:not([inert])")
+      .boundingBox();
+    const picture = await frames.first().locator("svg").boundingBox();
+
+    expect(ask?.y).toBeGreaterThan((picture?.y ?? 0) + (picture?.height ?? 0));
+    expect(ask?.x).toBeGreaterThanOrEqual(0);
+    expect((ask?.x ?? 0) + (ask?.width ?? 0)).toBeLessThanOrEqual(320);
+
+    expect(await scrollsSideways(page)).toBe(false);
+  });
+}
+
+// Letter soup (#1290): HARD's pot is the biggest, 7 by 7, with six clues
+// under it. A whole phone screen, then the page a phone's browser leaves
+// with its bars showing (iPhone 13, iPhone SE), where the stall has no room,
+// and the smallest phone.
+for (const phone of [
+  { width: 390, height: 844 },
+  { width: 390, height: 664 },
+  { width: 375, height: 553 },
+  { width: 320, height: 568 },
+]) {
+  test(`Letter soup's HARD pot, its six clues and the TIME UP band fit a ${String(phone.width)}x${String(phone.height)} phone, every letter 40px or more`, async ({
+    page,
+  }) => {
+    const { side, timeMs } = LETTER_SOUP.pots.hard;
+    const cells = page
+      .getByRole("group", { name: t("letterSoup.potAria", { side }) })
+      .getByRole("button");
+    /** How far an element's bottom edge is below the window's. */
+    const below = (part: Locator) =>
+      part.evaluate(
+        (el) => el.getBoundingClientRect().bottom - window.innerHeight,
+      );
+
+    await page.setViewportSize(phone);
+    await page.clock.install();
+    await page.goto("/arcade/letter-soup");
+    await setChip(page, en.difficulty.label, en.difficulty.names.hard);
+    // Paused before START, as Avalanche run's test is: from here the clock only
+    // moves when the test moves it, so the bowl's time and the band wait for it.
+    // The ready screen runs no clock, and no runner takes a minute to get here.
+    await page.clock.pauseAt(await page.evaluate(() => Date.now() + 60_000));
+    await page.getByRole("button", { name: en.start }).click();
+    await fastForwardTo(page, cells.first());
+    await expect(cells).toHaveCount(side * side);
+
+    const smallest = await cells.evaluateAll((letters) =>
+      Math.min(
+        ...letters.flatMap((letter) => {
+          const box = letter.getBoundingClientRect();
+
+          return [box.width, box.height];
+        }),
+      ),
+    );
+
+    // A letter is a tap target: 40px, less only by a part of a pixel.
+    expect(Math.round(smallest)).toBeGreaterThanOrEqual(40);
+    expect(await scrollsSideways(page)).toBe(false);
+
+    // The six clues show whole under the pot while the bowl's time runs, with nothing to scroll to.
+    const clues = page.getByRole("list", { name: en.letterSoup.cluesLabel });
+
+    expect(await below(clues)).toBeLessThanOrEqual(0);
+
+    // TIME UP is read on every phone, on the stall's wall or along the pot's rim, above the letters, and the clues stay where they were.
+    // The bowl began within the last steps of the countdown, so the clock stops short of its end and walks up to it.
+    const band = page.getByRole("status").filter({ hasText: en.timeUp });
+
+    await page.clock.fastForward(timeMs - 3000);
+    await expect(band).toBeHidden();
+    await fastForwardTo(page, band);
+    await expect(band).toBeInViewport({ ratio: 1 });
+    expect(
+      await band.evaluate((el) => el.getBoundingClientRect().bottom),
+    ).toBeLessThanOrEqual(
+      await cells.first().evaluate((el) => el.getBoundingClientRect().top),
+    );
+    expect(await below(clues)).toBeLessThanOrEqual(0);
   });
 }

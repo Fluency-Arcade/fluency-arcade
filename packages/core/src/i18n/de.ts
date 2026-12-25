@@ -395,13 +395,14 @@ export const de = {
         "Antworte auf das, was Boom ruft, bevor der Beat Stik erreicht.",
       numbers:
         "Gib Reisenden die Uhrzeiten, Daten und Preise, nach denen sie fragen.",
+      "letter-soup": "Finde die Wörter, die sich in der Suppe verstecken.",
     },
     noVoice: "Keine Stimme für {language} auf diesem Gerät.",
     needsSound: "Braucht Ton",
     best: "BESTWERT",
     bestWpm: "BESTE WPM",
     play: "SPIELEN",
-    keys: "<k>1–4</k> öffnen ein Spiel · <k>← →</k> bewegen · <k>ENTER</k> öffnet es.",
+    keys: "<k>1–5</k> öffnen ein Spiel · <k>← →</k> bewegen · <k>ENTER</k> öffnet es.",
     keysApp:
       "Die Einstellungen jedes Spiels findest du auf seinem Startbildschirm, neben START.",
   },
@@ -409,11 +410,7 @@ export const de = {
     label: "Einstellungen",
     chipAria: "{label}: {value}. Zum Ändern drücken.",
     howToAria: "So wird gespielt",
-    settings: "EINSTELLUNGEN",
-    done: "FERTIG",
     enterKey: "ENTER",
-    direction: "{from} → {to}",
-    directionLabel: "Richtung",
     languageLabel: "Antworten auf",
     grammarClear: "Nicht mehr nur {form} {name} spielen",
   },
@@ -441,6 +438,40 @@ export const de = {
     gotThrough: "DURCHGEKOMMEN · {n}",
     knockedOut: "K.O. · {n}",
     sceneAria: "Wordbies laufen auf Stik zu",
+  },
+  letterSoup: {
+    title: "Buchstabensuppe",
+    name: "BUCHSTABENSUPPE",
+    howTo: {
+      stepRead: "Lies den Hinweis und erinnere dich an das Wort",
+      stepReadEasy: "Lies den Hinweis: das Wort und seine Bedeutung",
+      stepFirst: "Drücke im Topf den ersten Buchstaben des Wortes",
+      stepLast: "Dann den letzten: Das Wort ist gefunden",
+      rule: "Finde alle Wörter, bevor die Flammen ausgehen, sonst zerbricht ein Herz. Eine falsche Auswahl kostet nichts.",
+      ways: "Wörter stehen waagerecht oder senkrecht.",
+      waysHard: "Wörter stehen waagerecht, senkrecht oder diagonal nach unten.",
+    },
+    bowl: "SCHALE {n}",
+    today: "HEUTE",
+    todaysBowl: "SCHALE DES TAGES",
+    day: "TAG {n}",
+    potAria: "Buchstabentopf, {side} mal {side}",
+    cellAria:
+      "{letter}, Zeile {row}, Spalte {column}{look, select, held {, gehalten} found {, gefunden} left {, nicht gefunden} other {}}",
+    timeAria: "Restzeit: {n} von {max} Flammen",
+    cluesLabel: "Hinweise",
+    clueFound: "Gefunden",
+    clueLeft: "Nicht gefunden",
+    result:
+      "PUNKTE {score} · {bowls, plural, one {# SCHALE} other {# SCHALEN}}",
+    leftInPot: "IM TOPF GEBLIEBEN · {n}",
+    found: "GEFUNDEN · {n}",
+    share: "TEILEN",
+    copied: "KOPIERT",
+    shareTitle: "{site} · BUCHSTABENSUPPE",
+    shareAbout: "{language} · {date} · {difficulty}",
+    shareSummary:
+      "{bowls, plural, one {# SCHALE} other {# SCHALEN}} · {words, plural, one {# WORT} other {# WÖRTER}} · TAG {day}",
   },
   daily: {
     tag: "TÄGLICH",
@@ -880,6 +911,24 @@ export const de = {
       back: "ZURÜCK",
     },
   },
+  lessons: {
+    pageTitle: "Lektionen",
+    title: "LEKTIONEN",
+    topicsLabel: "Themen",
+    count: "{done} / {of}",
+    tileAria: "{topic}: {done} von {of} Lektionen geschafft",
+    lesson: "LEKTION {n} VON {of}",
+    lessonShort: "{n}/{of}",
+    meet: "{n} WÖRTER ENTDECKEN",
+    wordsLabel: "Die Wörter dieser Lektion",
+    start: "START",
+    words: "Wörter",
+    done: "LEKTION GESCHAFFT",
+    markRight: "{word}: richtig",
+    markMissed: "{word}: falsch",
+    next: "NÄCHSTE LEKTION",
+    allTopics: "ALLE THEMEN",
+  },
   story: {
     pageTitle: "Story",
     title: "STORY",
@@ -1267,6 +1316,25 @@ export const de = {
     loading: "Dein Fortschritt lädt",
     loadFailed: "Dein Fortschritt wurde nicht geladen.",
   },
+  /** The gallery (#1292): a pixel picture for each topic that fills in as its words are learned. */
+  gallery: {
+    title: "GALERIE",
+    pageTitle: "Galerie",
+    loading: "Galerie wird geladen",
+    framesLabel: "Bilder",
+    done: "{done, number} VON {of, number} BILDERN FERTIG",
+    painted: "{painted, number} VON {words, number} GEMALT",
+    finished: "{words, number} VON {words, number} · FERTIG",
+    pictureAria:
+      "{name}, {painted, number} von {words, number} Wörtern gemalt, {sketched, number} skizziert",
+    freshAria: "Neue Pixel seit deinem letzten Besuch: {n, number}",
+    counts: {
+      painted: "GEMALT {n, number}",
+      sketched: "SKIZZIERT {n, number}",
+      blank: "LEER {n, number}",
+    },
+    close: "Schließen",
+  },
   learn: {
     logoAria: "{game} Startseite",
     free: "KOSTENLOS · OHNE ANMELDUNG",
@@ -1300,8 +1368,11 @@ export const de = {
         "Höre Wörter und Sätze ({language}) und antworte auf das, was du hörst, bevor der Beat Stik erreicht.",
       numbers:
         "Reisende fragen nach Uhrzeiten, Daten und anderen Zahlen ({language}): Antworte auf ihrem Ticket.",
+      "letter-soup":
+        "Lies die Bedeutung, erinnere dich an das Wort ({language}) und finde es in einem Topf voller Buchstaben. Jeden Tag eine neue Schale.",
     },
     ticketHeading: "REISENDE FRAGEN NACH",
+    soupHeading: "HINWEISE ZUM FINDEN",
   },
   legal: {
     privacyTitle: "Datenschutzerklärung",
@@ -1328,7 +1399,7 @@ export const de = {
     homeDescription:
       "{game} ist kostenloses Pixel-Art-Vokabeltraining: {languages}. Ein Fehler zerbricht ein Herz.",
     arcadeDescription:
-      "{wordbies}, {typingRace}, {listening} und {numbers}: vier Arcade-Spiele für deinen Wortschatz, in {difficulties} Schwierigkeitsstufen.",
+      "{wordbies}, {typingRace}, {listening}, {numbers} und {letterSoup}: fünf Arcade-Spiele für deinen Wortschatz, in {difficulties} Schwierigkeitsstufen.",
     privacyDescription:
       "Was {game} über dich speichert, warum, wer es verarbeitet und wie du dein Konto und seine Daten löschst.",
     learnTitle: "Vokabeln lernen ({language}) mit Arcade-Wortspielen",
@@ -1341,6 +1412,7 @@ export const de = {
       "typing-race": "ein Tippspiel ({language})",
       listening: "ein Hörspiel ({language})",
       numbers: "Zahlentraining ({language})",
+      "letter-soup": "ein Wortsuchrätsel ({language})",
     },
     creditsDescription:
       "Dank und Lizenzen für die Wortlisten, Bibliotheken und Schriftarten, aus denen {game} gebaut ist.",

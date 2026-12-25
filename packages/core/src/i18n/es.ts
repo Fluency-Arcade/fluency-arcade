@@ -390,13 +390,14 @@ export const es = {
       listening:
         "Responde lo que dice Boom antes de que el ritmo llegue a Stik.",
       numbers: "Dales a los viajeros las horas, fechas y precios que piden.",
+      "letter-soup": "Encuentra las palabras escondidas en la sopa.",
     },
     noVoice: "Este dispositivo no tiene voz en {language}.",
     needsSound: "Necesita sonido",
     best: "MEJOR",
     bestWpm: "MEJOR PPM",
     play: "JUGAR",
-    keys: "<k>1–4</k> abren un juego · <k>← →</k> mover · <k>ENTER</k> lo abre.",
+    keys: "<k>1–5</k> abren un juego · <k>← →</k> mover · <k>ENTER</k> lo abre.",
     keysApp:
       "Los ajustes de cada juego están en su pantalla de inicio, junto a EMPEZAR.",
   },
@@ -404,11 +405,7 @@ export const es = {
     label: "Ajustes",
     chipAria: "{label}: {value}. Pulsa para cambiar.",
     howToAria: "Cómo se juega",
-    settings: "AJUSTES",
-    done: "LISTO",
     enterKey: "ENTER",
-    direction: "{from} → {to}",
-    directionLabel: "Dirección",
     languageLabel: "Responder en",
     grammarClear: "Dejar de jugar solo {form} {name}",
   },
@@ -436,6 +433,41 @@ export const es = {
     gotThrough: "SE COLARON · {n}",
     knockedOut: "DERROTADOS · {n}",
     sceneAria: "Wordbies caminando hacia Stik",
+  },
+  letterSoup: {
+    title: "Sopa de letras",
+    name: "SOPA DE LETRAS",
+    howTo: {
+      stepRead: "Lee la pista y recuerda la palabra",
+      stepReadEasy: "Lee la pista: la palabra y su significado",
+      stepFirst: "Pulsa la primera letra de la palabra en la olla",
+      stepLast: "Luego la última: palabra encontrada",
+      rule: "Encuentra todas las palabras antes de que se apaguen las llamas o se rompe un corazón. Equivocarte al elegir no cuesta nada.",
+      ways: "Las palabras se leen en horizontal o en vertical.",
+      waysHard:
+        "Las palabras se leen en horizontal, en vertical o en diagonal hacia abajo.",
+    },
+    bowl: "CUENCO {n}",
+    today: "HOY",
+    todaysBowl: "CUENCO DE HOY",
+    day: "DÍA {n}",
+    potAria: "Olla de letras, {side} por {side}",
+    cellAria:
+      "{letter}, fila {row}, columna {column}{look, select, held {, sujeta} found {, encontrada} left {, sin encontrar} other {}}",
+    timeAria: "Tiempo restante: {n} de {max} llamas",
+    cluesLabel: "Pistas",
+    clueFound: "Encontrada",
+    clueLeft: "Sin encontrar",
+    result:
+      "PUNTOS {score} · {bowls, plural, one {# CUENCO} other {# CUENCOS}}",
+    leftInPot: "QUEDARON EN LA OLLA · {n}",
+    found: "ENCONTRADAS · {n}",
+    share: "COMPARTIR",
+    copied: "COPIADO",
+    shareTitle: "{site} · SOPA DE LETRAS",
+    shareAbout: "{language} · {date} · {difficulty}",
+    shareSummary:
+      "{bowls, plural, one {# CUENCO} other {# CUENCOS}} · {words, plural, one {# PALABRA} other {# PALABRAS}} · DÍA {day}",
   },
   daily: {
     tag: "DIARIO",
@@ -872,6 +904,24 @@ export const es = {
       back: "ATRÁS",
     },
   },
+  lessons: {
+    pageTitle: "Lecciones",
+    title: "LECCIONES",
+    topicsLabel: "Temas",
+    count: "{done} / {of}",
+    tileAria: "{topic}: {done} de {of} lecciones hechas",
+    lesson: "LECCIÓN {n} DE {of}",
+    lessonShort: "{n}/{of}",
+    meet: "CONOCE {n} PALABRAS",
+    wordsLabel: "Las palabras de esta lección",
+    start: "EMPEZAR",
+    words: "Palabras",
+    done: "LECCIÓN TERMINADA",
+    markRight: "{word}: bien",
+    markMissed: "{word}: fallo",
+    next: "SIGUIENTE LECCIÓN",
+    allTopics: "TODOS LOS TEMAS",
+  },
   story: {
     pageTitle: "Historia",
     title: "HISTORIA",
@@ -1260,6 +1310,25 @@ export const es = {
     loading: "Cargando tu progreso",
     loadFailed: "No se cargó tu progreso.",
   },
+  /** The gallery (#1292): a pixel picture for each topic that fills in as its words are learned. */
+  gallery: {
+    title: "GALERÍA",
+    pageTitle: "Galería",
+    loading: "Cargando la galería",
+    framesLabel: "Cuadros",
+    done: "{done, number} DE {of, number} CUADROS TERMINADOS",
+    painted: "{painted, number} DE {words, number} PINTADAS",
+    finished: "{words, number} DE {words, number} · TERMINADO",
+    pictureAria:
+      "{name}, {painted, number} de {words, number} palabras pintadas, {sketched, number} en boceto",
+    freshAria: "Píxeles nuevos desde tu última visita: {n, number}",
+    counts: {
+      painted: "PINTADAS {n, number}",
+      sketched: "EN BOCETO {n, number}",
+      blank: "EN BLANCO {n, number}",
+    },
+    close: "Cerrar",
+  },
   learn: {
     logoAria: "{game} inicio",
     free: "GRATIS · SIN REGISTRO",
@@ -1293,8 +1362,11 @@ export const es = {
         "Escucha palabras y frases en {language} y responde lo que oyes antes de que el ritmo llegue a Stik.",
       numbers:
         "Los viajeros piden horas, fechas y otros números en {language}: responde en su billete.",
+      "letter-soup":
+        "Lee el significado, recuerda la palabra en {language} y encuéntrala en una olla de letras. Cada día, un cuenco nuevo.",
     },
     ticketHeading: "LOS VIAJEROS PIDEN",
+    soupHeading: "PISTAS PARA ENCONTRAR",
   },
   legal: {
     privacyTitle: "Política de privacidad",
@@ -1321,7 +1393,7 @@ export const es = {
     homeDescription:
       "{game} es práctica gratuita de vocabulario en {languages}, con arte pixelado. Sube de nivel; un fallo rompe un corazón.",
     arcadeDescription:
-      "{wordbies}, {typingRace}, {listening} y {numbers}: cuatro juegos arcade para tu vocabulario, en {difficulties} niveles de dificultad.",
+      "{wordbies}, {typingRace}, {listening}, {numbers} y {letterSoup}: cinco juegos arcade para tu vocabulario, en {difficulties} niveles de dificultad.",
     privacyDescription:
       "Qué guarda {game} sobre ti, por qué, quién lo trata y cómo eliminar tu cuenta y sus datos.",
     learnTitle:
@@ -1335,6 +1407,7 @@ export const es = {
       "typing-race": "un juego de mecanografía en {language}",
       listening: "un juego de comprensión oral de {language}",
       numbers: "práctica de números en {language}",
+      "letter-soup": "una sopa de letras en {language}",
     },
     creditsDescription:
       "Agradecimientos y licencias de las listas de palabras, bibliotecas y tipografías con las que se construye {game}.",

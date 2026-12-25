@@ -9,15 +9,17 @@ import { TopBar } from "../../components/TopBar";
 
 import n from "../../components/nav.module.css";
 
-/** A screen under the shared top bar: the ARCADE page, the study hub (the hub's Study card) and study mode, story mode's scene list, the Wordbook with its Progress page and word stats pages, the account page, or a legal page (Credits among them). */
+/** A screen under the shared top bar: the ARCADE page, the study hub (the hub's Study card), study mode and the word lessons' topics screen, story mode's scene list, the Wordbook with its Progress page and word stats pages, the gallery, the account page, or a legal page (Credits among them). */
 export type BarScreen =
   | "arcade"
   | "studyHub"
   | "study"
+  | "lessons"
   | "story"
   | "wordbook"
   | "progress"
   | "wordStats"
+  | "gallery"
   | "account"
   | "privacy"
   | "terms"
@@ -29,10 +31,12 @@ function screens(t: Translator) {
     arcade: { name: t("nav.arcade"), strip: n.areaArcade },
     studyHub: { name: t("study.title"), strip: n.areaStudy },
     study: { name: t("study.title"), strip: n.areaStudy },
+    lessons: { name: t("lessons.title"), strip: n.areaStudy },
     story: { name: t("story.title"), strip: n.areaStory },
     wordbook: { name: t("wordbook.title"), strip: n.areaStudy },
     progress: { name: t("progressPage.title"), strip: n.areaStudy },
     wordStats: { name: t("wordStats.title"), strip: n.areaStudy },
+    gallery: { name: t("gallery.title"), strip: n.areaStudy },
     account: {
       name: t("account.page.title"),
       strip: `${n.areaLegal} ${n.areaTitleInline}`,
@@ -58,16 +62,18 @@ function screens(t: Translator) {
 /** Where BACK goes from a screen another screen opens; the hub for the rest. */
 const PARENTS: Partial<Record<BarScreen, string>> = {
   study: "/study",
+  lessons: "/study",
   wordbook: "/study",
   progress: "/wordbook",
   wordStats: "/wordbook",
+  gallery: "/study",
 };
 
 /**
  * An area screen's top bar (board LayoutSet): BACK (`<` alone on a phone),
  * the screen's title strip in its colour beside it, the sound button and
  * the account. BACK goes to the hub, or to the screen that opens this
- * one: the study hub for study mode and the Wordbook (#1220), the Wordbook for its Progress page; a story mode `scene`'s page names its scene in the strip,
+ * one: the study hub for study mode, the Wordbook (#1220) and the gallery (#1292), the Wordbook for its Progress page; a story mode `scene`'s page names its scene in the strip,
  * and it or study mode opened from a scene goes back where `scene` says (a
  * scene page's fallback holds BACK inert, `back` null). Escape goes back too, unless a menu or dialog is open (it
  * closes that instead) or the player is typing.
