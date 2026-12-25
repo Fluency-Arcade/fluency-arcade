@@ -29,7 +29,8 @@
   text-decoration: none;
 }
 
-.arcadeArt {
+/* Under its link, so it wins over the ARCADE card's own art rule whichever file loads last. */
+.arcadeLink .arcadeArt {
   outline-color: var(--tone);
 }
 
@@ -50,7 +51,7 @@
     font-size: 16px;
   }
 
-  .arcadeArt {
+  .arcadeLink .arcadeArt {
     flex-shrink: 0;
     width: 96px;
   }
