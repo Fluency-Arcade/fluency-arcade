@@ -46,7 +46,8 @@ NAMES = {
 
 
 def main(jua_path: str) -> None:
-    jua = TTFont(jua_path)
+    # Without a new time stamp, so the same two fonts always give the same file.
+    jua = TTFont(jua_path, recalcTimestamp=False)
     fill = TTFont(FILL)
 
     if jua["head"].unitsPerEm != fill["head"].unitsPerEm:
@@ -95,7 +96,7 @@ def main(jua_path: str) -> None:
     jua.save(OUT)
 
     # Saving measured the box again with the taller accented capitals in it: put Jua's back.
-    joined = TTFont(OUT, recalcBBoxes=False)
+    joined = TTFont(OUT, recalcBBoxes=False, recalcTimestamp=False)
 
     for key, value in box.items():
         setattr(joined["head"], key, value)
