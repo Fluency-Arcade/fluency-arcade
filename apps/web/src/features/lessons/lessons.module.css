@@ -57,6 +57,34 @@ a.tile:hover {
   overflow-wrap: break-word;
 }
 
+/* The script lesson's tile (#1343): first, across the whole row, its name over its first letters. */
+.scriptTile {
+  grid-column: 1 / -1;
+}
+
+/* One tile on its row: its name needs no second line's room. */
+.scriptTile > .tileName {
+  min-height: 0;
+}
+
+/* Its first letters, in the pack's font, each in a square of the squares' faint fill. */
+.scriptLetters {
+  display: flex;
+  gap: calc(6px * var(--s));
+  font-family: var(--font-words);
+  font-size: calc(18px * var(--s));
+  line-height: 1;
+}
+
+.scriptLetters > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(32px * var(--s));
+  height: calc(32px * var(--s));
+  background: rgb(214 201 221 / 22%);
+}
+
 /*
  * The lesson squares: 8px at the menu size step, twelve to a row, wrapping
  * onto a second; both rows' room is kept on every tile (a topic has at most
