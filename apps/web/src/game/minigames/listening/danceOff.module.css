@@ -420,23 +420,39 @@
   grid-area: field;
 }
 
-.field .input {
+/* The sentence built so far, in the box's look, on one line clear of UNDO at its right end. */
+.field .built {
   box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
   width: 100%;
+  min-width: 0;
   min-height: var(--answer-h);
-  padding: 0 calc(14px * var(--s));
+  padding-inline: calc(14px * var(--s)) calc(var(--icon) + 8px * var(--s));
+  overflow: hidden;
+  font-family: var(--font-words);
+  font-size: calc(26px * var(--s));
+  line-height: 1.2;
   background: var(--board);
   border: var(--border);
 }
 
-.fieldRight .input {
+/* Its words, shrunk to the box (useFitText); past the smallest step the start gives way, so the last word placed still shows. */
+.builtText {
+  flex: 1 0 auto;
+  font-size: calc(1em * var(--fit, 1));
+  white-space: nowrap;
+}
+
+.fieldRight .built {
   color: var(--player-ink);
   background: var(--player-pale);
   border-color: var(--player-ink);
 }
 
 /* A miss: what was built, struck through; the note under it says what was said. */
-.fieldMissed .input {
+.fieldMissed .built {
   color: var(--wrong-ink);
   text-decoration: line-through 3px;
   background: var(--wrong-pale);
@@ -444,7 +460,7 @@
 }
 
 /* LATE (round 68): what was built before the note landed was never sent, so it stays grey, unstruck. */
-.fieldLate .input {
+.fieldLate .built {
   color: var(--muted);
   text-decoration: none;
 }
@@ -473,16 +489,6 @@
 .picks button {
   min-height: var(--answer-h);
   padding-block: calc(4px * var(--s));
-}
-
-/* The sentence built so far, in the box's look, clear of UNDO at its right end. */
-.built {
-  display: flex;
-  align-items: center;
-  padding-inline-end: calc(var(--icon) + 8px * var(--s));
-  font-family: var(--font-words);
-  font-size: calc(26px * var(--s));
-  line-height: 1.2;
 }
 
 /* The tiles, wrapping in as few rows as they need. */
@@ -662,9 +668,14 @@
     height: 16px;
   }
 
-  .built {
+  .field .built {
     padding-inline-start: 10px;
     font-size: 20px;
+  }
+
+  /* At most two rows of tiles: a longer sentence's shrink to fit them (WordBank's useFitHeight). */
+  .tiles > * {
+    max-height: calc(2 * var(--tap) + var(--answer-gap) + 8px);
   }
 
   .enter {

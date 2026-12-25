@@ -3,9 +3,11 @@
 import { builtSoFar } from "@fluency-arcade/core/game/minigames/sentence-building/sentenceBuildingRounds";
 import type { Outcome, Phase, Round } from "@fluency-arcade/core/game/types";
 import { useTranslations } from "next-intl";
+import { useRef } from "react";
 
 import { wordBreakStyle } from "@/components/LangSpan";
 import { Button } from "@/components/ui/Button";
+import { useFitText } from "@/lib/useFitText";
 
 import { useSentenceTiles } from "../sentence-building/useSentenceTiles";
 import { ChoiceRow } from "../shared/ChoiceControls";
@@ -83,6 +85,14 @@ function DanceBuild({ round, phase, outcome, onSubmit }: DanceAnswerProps) {
   const { placed, complete, tileRefs, checkRef, place, takeBack, check } =
     useSentenceTiles(round, live, onSubmit);
   const last = placed.at(-1);
+  const textRef = useRef<HTMLSpanElement>(null);
+
+  // One line in the box: the longest sentence shrinks to its width.
+  useFitText(
+    () => (textRef.current ? [textRef.current] : []),
+    () => contentWidth(textRef.current?.parentElement),
+    [placed.length],
+  );
   const result =
     outcome && !live
       ? outcome.loser === "rival"
@@ -94,13 +104,15 @@ function DanceBuild({ round, phase, outcome, onSubmit }: DanceAnswerProps) {
     <>
       <span className={`${d.field} ${result}`}>
         <output
-          className={`${d.input} ${d.built}`}
+          className={d.built}
           aria-label={t("listening.builtLabel")}
           lang={round.answerLang.code}
           dir={round.answerLang.dir}
           style={wordBreakStyle(round.answerLang)}
         >
-          {builtSoFar(round, placed) || "\u00A0"}
+          <span ref={textRef} className={d.builtText}>
+            {builtSoFar(round, placed) || "\u00A0"}
+          </span>
         </output>
         <Button
           className={d.undo}
@@ -137,5 +149,20 @@ function DanceBuild({ round, phase, outcome, onSubmit }: DanceAnswerProps) {
         )}
       </div>
     </>
+  );
+}
+
+/** A box's width inside its padding, where its words go. */
+function contentWidth(box: HTMLElement | null | undefined): number {
+  if (!box) {
+    return 0;
+  }
+
+  const style = getComputedStyle(box);
+
+  return (
+    box.clientWidth -
+    parseFloat(style.paddingInlineStart) -
+    parseFloat(style.paddingInlineEnd)
   );
 }
