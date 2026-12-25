@@ -2880,3 +2880,66 @@ signedIn.describe("the ARCADE page in German", () => {
     },
   );
 });
+
+// Scene names and counts fell out of the fixed-height cards at 320px (#1324). A guest's SIGN IN is the widest button.
+for (const pack of ["ja-en", "en-de"]) {
+  test.describe(`the story list in ${pack}`, () => {
+    test.beforeEach(async ({ context }) => {
+      await context.addCookies([
+        { name: PACK_COOKIE, value: pack, domain: "localhost", path: "/" },
+      ]);
+    });
+
+    test("keeps every scene card's text inside the card and clear of its button on a phone", async ({
+      page,
+    }) => {
+      for (const width of [320, 390]) {
+        await page.setViewportSize({ width, height: 693 });
+        await page.goto("/story");
+
+        const cards = page.getByRole("main").getByRole("listitem");
+
+        await expect(cards.first()).toBeVisible();
+
+        const wrong = await cards.evaluateAll((items) =>
+          items.flatMap((item) => {
+            const card = item.firstElementChild;
+            const button = card?.lastElementChild;
+
+            if (!card || !button) {
+              return ["a card with no button"];
+            }
+
+            const box = card.getBoundingClientRect();
+            const chip = button.getBoundingClientRect();
+
+            return [...card.querySelectorAll("span")]
+              .filter((part) => !button.contains(part))
+              .flatMap((part) => {
+                const b = part.getBoundingClientRect();
+
+                if (b.width === 0) {
+                  return [];
+                }
+
+                const outside =
+                  b.top < box.top ||
+                  b.bottom > box.bottom ||
+                  b.left < box.left ||
+                  b.right > box.right;
+                const overButton =
+                  b.left < chip.right &&
+                  b.right > chip.left &&
+                  b.top < chip.bottom &&
+                  b.bottom > chip.top;
+
+                return outside || overButton ? [part.textContent] : [];
+              });
+          }),
+        );
+
+        expect(wrong, `at ${String(width)}px`).toEqual([]);
+      }
+    });
+  });
+}
