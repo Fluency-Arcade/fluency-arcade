@@ -1,5 +1,6 @@
 /**
- * Unit tests for the app's first screen's choice between the language
+ * Unit tests for the app's first screen's choice: signed out, between the
+ * language step and sign-in (#1341); signed in, between the language
  * step, the level check and the hub (#792).
  *
  *   pnpm test
@@ -7,7 +8,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { asksPlayed, firstScreen } from "./firstScreen.ts";
+import { asksPlayed, firstScreen, signedOutScreen } from "./firstScreen.ts";
 
 /** A new account on the Korean pack, which has made-up words, with no game yet. */
 const NEW = {
@@ -15,6 +16,16 @@ const NEW = {
   levelCheck: null,
   played: false,
 } as const;
+
+describe("signedOutScreen", () => {
+  it("is the language step with no language chosen on the device", () => {
+    assert.equal(signedOutScreen(null), "start");
+  });
+
+  it("is sign-in once a language is chosen on the device", () => {
+    assert.equal(signedOutScreen("ko-en"), "sign-in");
+  });
+});
 
 describe("firstScreen", () => {
   it("is the language step until a language is chosen", () => {
