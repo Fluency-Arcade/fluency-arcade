@@ -459,12 +459,14 @@
   text-decoration: none;
 }
 
-/* CHECK, as tall as the box and only as wide as its word. */
+/* CHECK, as tall as the box and EASY's picks (its padding once made it 2px
+   taller, so the scene moved with the difficulty) and only as wide as its word. */
 .enter {
   grid-area: enter;
   align-self: center;
   min-width: 0;
   min-height: var(--answer-h);
+  padding-block: 0;
 }
 
 /* EASY's four meanings (#839, #1250) in the box's and CHECK's place, BUILD's tiles row kept empty under them. */
