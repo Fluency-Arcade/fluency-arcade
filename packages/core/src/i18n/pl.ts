@@ -391,13 +391,14 @@ export const pl = {
       "typing-race": "Pisz szybko, żeby Stik był przed śniegiem.",
       listening: "Odpowiedz na to, co woła Boom, zanim rytm dotrze do Stika.",
       numbers: "Podawaj podróżnym godziny, daty i ceny, o które pytają.",
+      "letter-soup": "Znajdź słowa ukryte w zupie.",
     },
     noVoice: "Brak głosu ({language}) na tym urządzeniu.",
     needsSound: "Wymaga dźwięku",
     best: "REKORD",
     bestWpm: "REKORD SŁÓW/MIN",
     play: "GRAJ",
-    keys: "<k>1–4</k> otwiera grę · <k>← →</k> przesuwa · <k>ENTER</k> ją otwiera.",
+    keys: "<k>1–5</k> otwiera grę · <k>← →</k> przesuwa · <k>ENTER</k> ją otwiera.",
     keysApp: "Ustawienia każdej gry są na jej ekranie startowym, obok START.",
   },
   readyChips: {
@@ -432,6 +433,40 @@ export const pl = {
     gotThrough: "PRZESZŁO · {n}",
     knockedOut: "POWALONE · {n}",
     sceneAria: "Wordbies idące na Stika",
+  },
+  letterSoup: {
+    title: "Zupa literkowa",
+    name: "ZUPA LITERKOWA",
+    howTo: {
+      stepRead: "Przeczytaj wskazówkę i przypomnij sobie słowo",
+      stepReadEasy: "Przeczytaj wskazówkę: słowo i jego znaczenie",
+      stepFirst: "Naciśnij pierwszą literę słowa w garnku",
+      stepLast: "Potem ostatnią: słowo znalezione",
+      rule: "Znajdź wszystkie słowa, zanim zgasną płomienie, inaczej pęknie serce. Zły wybór nic nie kosztuje.",
+      ways: "Słowa czyta się poziomo albo pionowo.",
+      waysHard: "Słowa czyta się poziomo, pionowo albo po skosie w dół.",
+    },
+    bowl: "MISKA {n}",
+    today: "DZIŚ",
+    todaysBowl: "MISKA DNIA",
+    day: "DZIEŃ {n}",
+    potAria: "Garnek liter, {side} na {side}",
+    cellAria:
+      "{letter}, wiersz {row}, kolumna {column}{look, select, held {, trzymana} found {, znaleziona} left {, nieznaleziona} other {}}",
+    timeAria: "Pozostały czas: {n} z {max} płomieni",
+    cluesLabel: "Wskazówki",
+    clueFound: "Znalezione",
+    clueLeft: "Nieznalezione",
+    result:
+      "WYNIK {score} · {bowls, plural, one {# MISKA} few {# MISKI} many {# MISEK} other {# MISKI}}",
+    leftInPot: "ZOSTAŁY W GARNKU · {n}",
+    found: "ZNALEZIONE · {n}",
+    share: "UDOSTĘPNIJ",
+    copied: "SKOPIOWANO",
+    shareTitle: "{site} · ZUPA LITERKOWA",
+    shareAbout: "{language} · {date} · {difficulty}",
+    shareSummary:
+      "{bowls, plural, one {# MISKA} few {# MISKI} many {# MISEK} other {# MISKI}} · {words, plural, one {# SŁOWO} few {# SŁOWA} many {# SŁÓW} other {# SŁOWA}} · DZIEŃ {day}",
   },
   daily: {
     tag: "CODZIENNE",
@@ -1320,8 +1355,11 @@ export const pl = {
         "Słuchaj słów i zdań i odpowiadaj na to, co słyszysz, zanim rytm dotrze do Stika. Język: {language}.",
       numbers:
         "Podróżni pytają o godziny, daty i inne liczby: odpowiedz na ich bilecie. Język: {language}.",
+      "letter-soup":
+        "Przeczytaj znaczenie, przypomnij sobie słowo i znajdź je w garnku liter. Codziennie nowa miska. Język: {language}.",
     },
     ticketHeading: "PODRÓŻNI PYTAJĄ O",
+    soupHeading: "WSKAZÓWKI DO ZNALEZIENIA",
   },
   legal: {
     privacyTitle: "Polityka prywatności",
@@ -1348,7 +1386,7 @@ export const pl = {
     homeDescription:
       "{game} to darmowa nauka słownictwa w stylu pixel art: {languages}. Przechodź kolejne etapy; błąd łamie serce.",
     arcadeDescription:
-      "{wordbies}, {typingRace}, {listening} i {numbers}: cztery gry arcade do nauki słownictwa, na poziomach trudności: {difficulties}.",
+      "{wordbies}, {typingRace}, {listening}, {numbers} i {letterSoup}: pięć gier arcade do nauki słownictwa, na poziomach trudności: {difficulties}.",
     privacyDescription:
       "Co {game} przechowuje o tobie, dlaczego, kto to przetwarza i jak usunąć konto wraz z danymi.",
     learnTitle: "Nauka słownictwa ({language}) w arkadowych grach słownych",
@@ -1361,6 +1399,7 @@ export const pl = {
       "typing-race": "gra w szybkie pisanie, język: {language}",
       listening: "gra na słuchanie, język: {language}",
       numbers: "ćwiczenie liczb, język: {language}",
+      "letter-soup": "wykreślanka słowna, język: {language}",
     },
     creditsDescription:
       "Podziękowania i licencje do list słów, bibliotek i czcionek, z których zbudowano {game}.",

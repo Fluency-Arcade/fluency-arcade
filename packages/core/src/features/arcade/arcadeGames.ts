@@ -1,32 +1,36 @@
-import { WORDBIES_ID } from "../../config/game.ts";
+import { LETTER_SOUP_ID, WORDBIES_ID } from "../../config/game.ts";
 import { HAS_CONTENT } from "../../game/minigames/shared/content.ts";
 import type { MinigameId } from "../../game/minigames/shared/ids.ts";
 import type { LanguagePack } from "../../packs/types.ts";
 import { speaksLanguage, type VoiceLike } from "../sound/voices.ts";
 
 /**
- * The games on the ARCADE page (#823), in its order: Wordbies, then the
- * three minigames played as arcade games. Each is a card of its own, as
- * equals; the practice games are played from practice, Daily and story
- * mode instead (ADR 0031).
+ * The games on the ARCADE page (#823), in its order: Wordbies, the three
+ * minigames played as arcade games, then Letter soup (#1290). Each is a
+ * card of its own, as equals; the practice games are played from practice,
+ * Daily and story mode instead (ADR 0031).
  */
 export const ARCADE_GAMES = [
   "wordbies",
   "typing-race",
   "listening",
   "numbers",
-] as const satisfies readonly ("wordbies" | MinigameId)[];
+  "letter-soup",
+] as const satisfies readonly (
+  typeof WORDBIES_ID | typeof LETTER_SOUP_ID | MinigameId
+)[];
 
 export type ArcadeGame = (typeof ARCADE_GAMES)[number];
 
 /**
  * The minigames on the ARCADE page a pack can deal, in the page's order:
- * Wordbies left out, as its runs are kept as Word Strike duels.
+ * Wordbies and Letter soup left out, as their runs are kept as Word Strike
+ * duels.
  */
 export const arcadeMinigamesDealt = (pack: LanguagePack): MinigameId[] =>
-  ARCADE_GAMES.filter((game) => game !== WORDBIES_ID).filter((game) =>
-    HAS_CONTENT[game](pack),
-  );
+  ARCADE_GAMES.filter(
+    (game) => game !== WORDBIES_ID && game !== LETTER_SOUP_ID,
+  ).filter((game) => HAS_CONTENT[game](pack));
 
 /**
  * Where a game keeps its own value of a setting every game once shared
