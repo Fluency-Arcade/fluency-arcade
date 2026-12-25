@@ -70,11 +70,14 @@
   letter-spacing: 2px;
 }
 
+/* FOCUS TODAY's smaller buttons: white, as ALL PROGRESS is, so PRACTISE is
+   the board's one gold button (round 77). */
 .action {
   gap: 10px;
   align-self: flex-start;
   min-height: 44px;
   font-size: calc(16px * var(--s));
+  background: var(--board);
 }
 
 .action:disabled {
