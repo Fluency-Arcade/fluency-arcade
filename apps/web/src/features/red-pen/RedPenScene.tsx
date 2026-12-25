@@ -12,6 +12,23 @@ import p from "./redPen.module.css";
  * He cheers at a right answer and winces at a miss. A picture only: the
  * board (its children) holds everything that is read.
  */
+/** Game over's strip over the result: the classroom without its board, Stik wincing beside his pen. */
+export function RedPenStrip() {
+  return (
+    <div className={`${p.scene} ${p.strip}`} aria-hidden="true">
+      <span className={p.art}>
+        <span className={p.clock} />
+        <span className={p.window} />
+        <span className={p.floor} />
+      </span>
+      <span className={p.teacher}>
+        <Stik pose="miss" className={p.stik} />
+        <span className={p.pen} />
+      </span>
+    </div>
+  );
+}
+
 export function RedPenScene({
   state,
   children,
