@@ -4,6 +4,8 @@ type InterfaceLangInfo = {
   dir: "ltr" | "rtl";
   /** Korean keeps its words whole when a line wraps. */
   wordBreak: "normal" | "keep-all";
+  /** The locale its short dates are written in, when not its own code: English dates read day first ("24 DEC"). */
+  dateLocale?: string;
 };
 
 /**
@@ -13,7 +15,12 @@ type InterfaceLangInfo = {
  * ADR 0037).
  */
 const INTERFACE_LANGS = {
-  en: { ownName: "English", dir: "ltr", wordBreak: "normal" },
+  en: {
+    ownName: "English",
+    dir: "ltr",
+    wordBreak: "normal",
+    dateLocale: "en-GB",
+  },
   es: { ownName: "Español", dir: "ltr", wordBreak: "normal" },
   fr: { ownName: "Français", dir: "ltr", wordBreak: "normal" },
   pl: { ownName: "Polski", dir: "ltr", wordBreak: "normal" },
@@ -36,7 +43,7 @@ export const DEFAULT_INTERFACE_LANG: InterfaceLang = "en";
 export const isInterfaceLang = (code: unknown): code is InterfaceLang =>
   typeof code === "string" && Object.hasOwn(INTERFACE_LANGS, code);
 
-/** An interface language's name, direction and word break. */
+/** An interface language's name, direction, word break and date locale. */
 export const interfaceLangInfo = (lang: InterfaceLang): InterfaceLangInfo =>
   INTERFACE_LANGS[lang];
 

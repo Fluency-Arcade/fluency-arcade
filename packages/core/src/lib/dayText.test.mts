@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { en } from "../i18n/en.ts";
-import { dateText, dayDateText, dayText } from "./dayText.ts";
+import { dayDateText, dayText } from "./dayText.ts";
 
 /** Noon `days` local calendar days before today, clear of midnight. */
 const daysBack = (days: number) => {
@@ -38,25 +38,24 @@ describe("dayText", () => {
   });
 });
 
-describe("dateText", () => {
-  it("says TODAY for today, else the day and short month", () => {
-    assert.equal(dateText(daysBack(0), "en", t), "TODAY");
-    assert.equal(dateText(new Date(2024, 10, 26, 12), "en", t), "NOV 26");
-  });
-
-  it("formats dates in the interface language it is given", () => {
-    assert.equal(dateText(new Date(2024, 10, 26, 12), "fr", t), "26 NOV.");
-  });
-});
-
 describe("dayDateText", () => {
   it("says TODAY for today, else the day before the short month", () => {
     assert.equal(dayDateText(daysBack(0), "en", t), "TODAY");
     assert.equal(dayDateText(new Date(2024, 10, 21, 12), "en", t), "21 NOV");
   });
 
-  it("keeps the interface language's month word", () => {
-    assert.equal(dayDateText(new Date(2024, 10, 21, 12), "fr", t), "21 NOV.");
+  it("writes the interface language's own short date", () => {
+    const d = new Date(2024, 11, 24, 12);
+
+    assert.equal(dayDateText(d, "fr", t), "24 DÉC.");
+    assert.equal(dayDateText(d, "de", t), "24. DEZ.");
+    assert.equal(dayDateText(d, "ja", t), "12月24日");
+    assert.equal(dayDateText(d, "ko", t), "12월 24일");
+    assert.equal(dayDateText(d, "zh", t), "12月24日");
+  });
+
+  it("keeps English day first", () => {
+    assert.equal(dayDateText(new Date(2024, 11, 24, 12), "en", t), "24 DEC");
   });
 
   it("counts TODAY from the moment given, for a page read at that time", () => {
