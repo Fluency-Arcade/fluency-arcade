@@ -99,7 +99,7 @@
   position: absolute;
   right: 0;
   bottom: 100%;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   line-height: 14px;
   white-space: nowrap;
@@ -109,7 +109,7 @@
   display: flex;
   justify-content: space-between;
   height: 14px;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 14px;
   color: var(--muted);
   letter-spacing: 1px;
@@ -147,11 +147,10 @@
   background: var(--track);
 }
 
+/* The chips' 13px and 1px spacing: at 2px, ERSTE WOCHE ran past its figure's column at 320px (#1346). */
 .tag {
   padding: 0 8px;
-  font-size: 12px;
   color: var(--ink);
-  letter-spacing: 2px;
   background: var(--accent);
 }
 
@@ -188,7 +187,7 @@
 }
 
 .day {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   line-height: 14px;
   color: var(--muted);
