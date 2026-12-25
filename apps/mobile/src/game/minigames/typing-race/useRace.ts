@@ -10,8 +10,6 @@ import { raceRounds } from "@fluency-arcade/core/game/minigames/typing-race/race
 import {
   dealAhead,
   type RaceDraw,
-  racePool,
-  startRaceDraw,
 } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
 import type { ArcadeBook, Difficulty } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
@@ -19,13 +17,17 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect, useEffectEvent, useReducer, useRef, useState } from "react";
 
 import { bestQuery, saveRace } from "@/features/duel/accountSaves";
+import { missedQuery } from "@/features/duel/duelReads";
 import { useSaveGame } from "@/features/duel/useSaveGame";
+
+import { raceDraw } from "./raceRun";
 
 /**
  * An Avalanche run: wires core's pure reducer to this device's timers (the
  * countdown, and the clock counting up until the snow catches Stik, #923),
- * to the text's draw order, and to the account's best WPM and word history
- * (ADR 0008). Each run, START AGAIN included, deals a fresh draw.
+ * to the text's draw order, and to the account's best WPM, missed items and
+ * word history (ADR 0008). Each run, START AGAIN included, deals a fresh
+ * draw, with the missed items as the last saved run left them.
  */
 export function useRace(
   pack: LanguagePack,
@@ -42,6 +44,9 @@ export function useRace(
   const packId = pack.meta.id;
   // Null until it loads.
   const { data: best = null } = useQuery(bestQuery(packId, "typing-race"));
+  // The account's missed Typing race items, worked in early (ADR 0010);
+  // undefined offline or while it is read: START never waits for it.
+  const { data: missed } = useQuery(missedQuery(packId, ["typing"]));
 
   useEffect(() => {
     stateRef.current = state;
@@ -61,9 +66,16 @@ export function useRace(
     (queryClient, endedAt) => saveRace(queryClient, packId, state, endedAt),
   );
 
+  // Missed items read after GO are worked in from then on.
+  useEffect(() => {
+    if (missed?.length) {
+      drawRef.current?.workIn(missed);
+    }
+  }, [missed]);
+
   // GO: a fresh draw and clock, and the first stretch of text.
   const begin = useEffectEvent(() => {
-    const draw = startRaceDraw(racePool(pack, { difficulty, arcade: book }));
+    const draw = raceDraw(pack, { difficulty, arcade: book }, missed);
 
     drawRef.current = draw;
     dispatch({
