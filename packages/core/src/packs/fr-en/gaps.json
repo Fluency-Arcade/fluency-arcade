@@ -6,7 +6,8 @@
     "sentence": "___ chat dort sur le lit.",
     "translation": "The cat is sleeping on the bed.",
     "answer": "Le",
-    "options": ["Le", "La", "Les"]
+    "options": ["Le", "La", "Les"],
+    "topics": ["home", "nature"]
   },
   {
     "id": "gap.house-big",
@@ -15,7 +16,8 @@
     "sentence": "___ maison est grande.",
     "translation": "The house is big.",
     "answer": "La",
-    "options": ["La", "Le", "Les"]
+    "options": ["La", "Le", "Les"],
+    "topics": ["home"]
   },
   {
     "id": "gap.children-playing-garden",
@@ -24,7 +26,8 @@
     "sentence": "___ enfants jouent dans le jardin.",
     "translation": "The children are playing in the garden.",
     "answer": "Les",
-    "options": ["Les", "Le", "La"]
+    "options": ["Les", "Le", "La"],
+    "topics": ["free-time", "people"]
   },
   {
     "id": "gap.school-closed-today",
@@ -34,7 +37,8 @@
     "translation": "The school is closed today.",
     "answer": "L'",
     "options": ["L'", "La", "Le"],
-    "orders": ["Aujourd'hui l'école est fermée."]
+    "orders": ["Aujourd'hui l'école est fermée."],
+    "topics": ["work"]
   },
   {
     "id": "gap.my-father-s-car-red",
@@ -43,7 +47,8 @@
     "sentence": "___ voiture de mon père est rouge.",
     "translation": "My father's car is red.",
     "answer": "La",
-    "options": ["La", "Le", "L'"]
+    "options": ["La", "Le", "L'"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.i-m-looking-for-keys",
@@ -61,7 +66,8 @@
     "sentence": "___ soleil brille.",
     "translation": "The sun is shining.",
     "answer": "Le",
-    "options": ["Le", "La", "L'"]
+    "options": ["Le", "La", "L'"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.water-cold",
@@ -70,7 +76,8 @@
     "sentence": "___eau est froide.",
     "translation": "The water is cold.",
     "answer": "L'",
-    "options": ["L'", "La", "Le"]
+    "options": ["L'", "La", "Le"],
+    "topics": ["food"]
   },
   {
     "id": "gap.she-closes-door",
@@ -79,7 +86,8 @@
     "sentence": "Elle ferme ___ porte.",
     "translation": "She closes the door.",
     "answer": "la",
-    "options": ["la", "le", "les"]
+    "options": ["la", "le", "les"],
+    "topics": ["home"]
   },
   {
     "id": "gap.books-on-table",
@@ -97,7 +105,8 @@
     "sentence": "Où est ___hôpital ?",
     "translation": "Where is the hospital?",
     "answer": "l'",
-    "options": ["l'", "le", "la"]
+    "options": ["l'", "le", "la"],
+    "topics": ["body", "town"]
   },
   {
     "id": "gap.moon-beautiful-tonight",
@@ -107,7 +116,8 @@
     "translation": "The moon is beautiful tonight.",
     "answer": "La",
     "options": ["La", "Le", "Les"],
-    "orders": ["Ce soir la lune est belle."]
+    "orders": ["Ce soir la lune est belle."],
+    "topics": ["nature"]
   },
   {
     "id": "gap.like-music",
@@ -116,7 +126,8 @@
     "sentence": "J'aime ___ musique.",
     "translation": "I like music.",
     "answer": "la",
-    "options": ["la", "le", "les"]
+    "options": ["la", "le", "les"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.flowers-yellow",
@@ -125,7 +136,8 @@
     "sentence": "___ fleurs sont jaunes.",
     "translation": "The flowers are yellow.",
     "answer": "Les",
-    "options": ["Les", "La", "Le"]
+    "options": ["Les", "La", "Le"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.train-leaves-noon",
@@ -134,7 +146,8 @@
     "sentence": "___ train part à midi.",
     "translation": "The train leaves at noon.",
     "answer": "Le",
-    "options": ["Le", "La", "L'"]
+    "options": ["Le", "La", "L'"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.man-talking-police",
@@ -143,7 +156,8 @@
     "sentence": "___homme parle à la police.",
     "translation": "The man is talking to the police.",
     "answer": "L'",
-    "options": ["L'", "Le", "La"]
+    "options": ["L'", "Le", "La"],
+    "topics": ["town"]
   },
   {
     "id": "gap.he-s-looking-sea",
@@ -152,7 +166,8 @@
     "sentence": "Il regarde ___ mer.",
     "translation": "He's looking at the sea.",
     "answer": "la",
-    "options": ["la", "le", "l'"]
+    "options": ["la", "le", "l'"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.have-dog",
@@ -161,7 +176,8 @@
     "sentence": "J'ai ___ chien.",
     "translation": "I have a dog.",
     "answer": "un",
-    "options": ["un", "une", "des"]
+    "options": ["un", "une", "des"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.she-has-red-car",
@@ -197,7 +213,8 @@
     "sentence": "Nous avons ___ maison à la campagne.",
     "translation": "We have a house in the country.",
     "answer": "une",
-    "options": ["une", "un", "des"]
+    "options": ["une", "un", "des"],
+    "topics": ["home"]
   },
   {
     "id": "gap.i-d-like-coffee-please",
@@ -206,7 +223,8 @@
     "sentence": "Je voudrais ___ café, s'il vous plaît.",
     "translation": "I'd like a coffee, please.",
     "answer": "un",
-    "options": ["un", "une", "des"]
+    "options": ["un", "une", "des"],
+    "topics": ["food"]
   },
   {
     "id": "gap.there-s-man-door",
@@ -224,7 +242,8 @@
     "sentence": "Elle mange ___ pomme.",
     "translation": "She's eating an apple.",
     "answer": "une",
-    "options": ["une", "un", "des"]
+    "options": ["une", "un", "des"],
+    "topics": ["food"]
   },
   {
     "id": "gap.they-have-children",
@@ -233,7 +252,8 @@
     "sentence": "Ils ont ___ enfants.",
     "translation": "They have children.",
     "answer": "des",
-    "options": ["des", "un", "une"]
+    "options": ["des", "un", "une"],
+    "topics": ["people"]
   },
   {
     "id": "gap.it-s-problem",
@@ -269,7 +289,8 @@
     "sentence": "Il porte ___ chaussures noires.",
     "translation": "He's wearing black shoes.",
     "answer": "des",
-    "options": ["des", "un", "une"]
+    "options": ["des", "un", "une"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.paris-big-city",
@@ -279,7 +300,8 @@
     "translation": "Paris is a big city.",
     "answer": "une",
     "options": ["une", "un", "des"],
-    "keepCapital": true
+    "keepCapital": true,
+    "topics": ["town"]
   },
   {
     "id": "gap.i-m-reading-letter-from-my-mother",
@@ -288,7 +310,8 @@
     "sentence": "Je lis ___ lettre de ma mère.",
     "translation": "I'm reading a letter from my mother.",
     "answer": "une",
-    "options": ["une", "un", "des"]
+    "options": ["une", "un", "des"],
+    "topics": ["people"]
   },
   {
     "id": "gap.there-s-bird-tree",
@@ -297,7 +320,8 @@
     "sentence": "Il y a ___ oiseau dans l'arbre.",
     "translation": "There's a bird in the tree.",
     "answer": "un",
-    "options": ["un", "une", "des"]
+    "options": ["un", "une", "des"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.we-can-see-stars-sky",
@@ -306,7 +330,8 @@
     "sentence": "Nous voyons ___ étoiles dans le ciel.",
     "translation": "We can see stars in the sky.",
     "answer": "des",
-    "options": ["des", "un", "une"]
+    "options": ["des", "un", "une"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.our-house-big",
@@ -315,7 +340,8 @@
     "sentence": "Notre maison est ___.",
     "translation": "Our house is big.",
     "answer": "grande",
-    "options": ["grande", "grand", "grands"]
+    "options": ["grande", "grand", "grands"],
+    "topics": ["home"]
   },
   {
     "id": "gap.my-brother-tall",
@@ -324,7 +350,8 @@
     "sentence": "Mon frère est ___.",
     "translation": "My brother is tall.",
     "answer": "grand",
-    "options": ["grand", "grande", "grandes"]
+    "options": ["grand", "grande", "grandes"],
+    "topics": ["people"]
   },
   {
     "id": "gap.flowers-pretty",
@@ -333,7 +360,8 @@
     "sentence": "Les fleurs sont ___.",
     "translation": "The flowers are pretty.",
     "answer": "jolies",
-    "options": ["jolies", "joli", "jolie"]
+    "options": ["jolies", "joli", "jolie"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.she-very-happy",
@@ -342,7 +370,8 @@
     "sentence": "Elle est très ___.",
     "translation": "She is very happy.",
     "answer": "heureuse",
-    "options": ["heureuse", "heureux", "heureuses"]
+    "options": ["heureuse", "heureux", "heureuses"],
+    "topics": ["people"]
   },
   {
     "id": "gap.that-s-good-idea",
@@ -369,7 +398,8 @@
     "sentence": "Il a les yeux ___.",
     "translation": "He has blue eyes.",
     "answer": "bleus",
-    "options": ["bleus", "bleu", "bleue"]
+    "options": ["bleus", "bleu", "bleue"],
+    "topics": ["body"]
   },
   {
     "id": "gap.soup-hot",
@@ -378,7 +408,8 @@
     "sentence": "La soupe est ___.",
     "translation": "The soup is hot.",
     "answer": "chaude",
-    "options": ["chaude", "chaud", "chauds"]
+    "options": ["chaude", "chaud", "chauds"],
+    "topics": ["food"]
   },
   {
     "id": "gap.my-sister-tired",
@@ -387,7 +418,8 @@
     "sentence": "Ma sœur est ___.",
     "translation": "My sister is tired.",
     "answer": "fatiguée",
-    "options": ["fatiguée", "fatigué", "fatigués"]
+    "options": ["fatiguée", "fatigué", "fatigués"],
+    "topics": ["people", "body"]
   },
   {
     "id": "gap.she-s-old-woman",
@@ -396,7 +428,8 @@
     "sentence": "C'est une ___ femme.",
     "translation": "She's an old woman.",
     "answer": "vieille",
-    "options": ["vieille", "vieux", "vieil"]
+    "options": ["vieille", "vieux", "vieil"],
+    "topics": ["people"]
   },
   {
     "id": "gap.boys-small",
@@ -414,7 +447,8 @@
     "sentence": "La porte est ___.",
     "translation": "The door is open.",
     "answer": "ouverte",
-    "options": ["ouverte", "ouvert", "ouverts"]
+    "options": ["ouverte", "ouvert", "ouverts"],
+    "topics": ["home"]
   },
   {
     "id": "gap.we-have-new-car",
@@ -423,7 +457,8 @@
     "sentence": "Nous avons une ___ voiture.",
     "translation": "We have a new car.",
     "answer": "nouvelle",
-    "options": ["nouvelle", "nouveau", "nouvel"]
+    "options": ["nouvelle", "nouveau", "nouvel"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.girls-ready",
@@ -441,7 +476,8 @@
     "sentence": "La rue est ___.",
     "translation": "The street is long.",
     "answer": "longue",
-    "options": ["longue", "long", "longs"]
+    "options": ["longue", "long", "longs"],
+    "topics": ["town"]
   },
   {
     "id": "gap.my-father-proud-of-me",
@@ -450,7 +486,8 @@
     "sentence": "Mon père est ___ de moi.",
     "translation": "My father is proud of me.",
     "answer": "fier",
-    "options": ["fier", "fière", "fiers"]
+    "options": ["fier", "fière", "fiers"],
+    "topics": ["people"]
   },
   {
     "id": "gap.walls-white",
@@ -459,7 +496,8 @@
     "sentence": "Les murs sont ___.",
     "translation": "The walls are white.",
     "answer": "blancs",
-    "options": ["blancs", "blanc", "blanche"]
+    "options": ["blancs", "blanc", "blanche"],
+    "topics": ["home"]
   },
   {
     "id": "gap.tired",
@@ -468,7 +506,8 @@
     "sentence": "Je ___ fatigué.",
     "translation": "I am tired.",
     "answer": "suis",
-    "options": ["suis", "es", "est"]
+    "options": ["suis", "es", "est"],
+    "topics": ["body"]
   },
   {
     "id": "gap.you-very-kind",
@@ -486,7 +525,8 @@
     "sentence": "Elle ___ médecin.",
     "translation": "She is a doctor.",
     "answer": "est",
-    "options": ["est", "es", "sont"]
+    "options": ["est", "es", "sont"],
+    "topics": ["work"]
   },
   {
     "id": "gap.we-late",
@@ -513,7 +553,8 @@
     "sentence": "Ils ___ à la maison.",
     "translation": "They are at home.",
     "answer": "sont",
-    "options": ["sont", "est", "sommes"]
+    "options": ["sont", "est", "sommes"],
+    "topics": ["home"]
   },
   {
     "id": "gap.sky-blue",
@@ -522,7 +563,8 @@
     "sentence": "Le ciel ___ bleu.",
     "translation": "The sky is blue.",
     "answer": "est",
-    "options": ["est", "es", "sont"]
+    "options": ["est", "es", "sont"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.children-happy",
@@ -531,7 +573,8 @@
     "sentence": "Les enfants ___ contents.",
     "translation": "The children are happy.",
     "answer": "sont",
-    "options": ["sont", "est", "êtes"]
+    "options": ["sont", "est", "êtes"],
+    "topics": ["people"]
   },
   {
     "id": "gap.garden",
@@ -540,7 +583,8 @@
     "sentence": "Je ___ dans le jardin.",
     "translation": "I am in the garden.",
     "answer": "suis",
-    "options": ["suis", "est", "sommes"]
+    "options": ["suis", "est", "sommes"],
+    "topics": ["home", "nature"]
   },
   {
     "id": "gap.where-you",
@@ -567,7 +611,8 @@
     "sentence": "Ce livre ___ intéressant.",
     "translation": "This book is interesting.",
     "answer": "est",
-    "options": ["est", "es", "sont"]
+    "options": ["est", "es", "sont"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.marie-paul-married",
@@ -578,7 +623,8 @@
     "answer": "sont",
     "options": ["sont", "est", "sommes"],
     "keepCapital": true,
-    "orders": ["Paul et Marie sont mariés."]
+    "orders": ["Paul et Marie sont mariés."],
+    "topics": ["people"]
   },
   {
     "id": "gap.you-very-beautiful-madam",
@@ -587,7 +633,8 @@
     "sentence": "Vous ___ très belle, madame.",
     "translation": "You are very beautiful, madam.",
     "answer": "êtes",
-    "options": ["êtes", "es", "sont"]
+    "options": ["êtes", "es", "sont"],
+    "topics": ["people"]
   },
   {
     "id": "gap.you-ill",
@@ -596,7 +643,8 @@
     "sentence": "Tu ___ malade ?",
     "translation": "Are you ill?",
     "answer": "es",
-    "options": ["es", "est", "suis"]
+    "options": ["es", "est", "suis"],
+    "topics": ["body"]
   },
   {
     "id": "gap.door-closed",
@@ -605,7 +653,8 @@
     "sentence": "La porte ___ fermée.",
     "translation": "The door is closed.",
     "answer": "est",
-    "options": ["est", "es", "sont"]
+    "options": ["est", "es", "sont"],
+    "topics": ["home"]
   },
   {
     "id": "gap.we-have-been-friends-for-long-time",
@@ -614,7 +663,8 @@
     "sentence": "Nous ___ amis depuis longtemps.",
     "translation": "We have been friends for a long time.",
     "answer": "sommes",
-    "options": ["sommes", "sont", "êtes"]
+    "options": ["sommes", "sont", "êtes"],
+    "topics": ["people"]
   },
   {
     "id": "gap.have-cat",
@@ -623,7 +673,8 @@
     "sentence": "J'___ un chat.",
     "translation": "I have a cat.",
     "answer": "ai",
-    "options": ["ai", "as", "a"]
+    "options": ["ai", "as", "a"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.you-hungry",
@@ -632,7 +683,8 @@
     "sentence": "Tu ___ faim ?",
     "translation": "Are you hungry?",
     "answer": "as",
-    "options": ["as", "a", "ai"]
+    "options": ["as", "a", "ai"],
+    "topics": ["food", "body"]
   },
   {
     "id": "gap.he-twenty-years-old",
@@ -650,7 +702,8 @@
     "sentence": "Nous ___ une grande maison.",
     "translation": "We have a big house.",
     "answer": "avons",
-    "options": ["avons", "avez", "ont"]
+    "options": ["avons", "avez", "ont"],
+    "topics": ["home"]
   },
   {
     "id": "gap.do-you-have-children",
@@ -659,7 +712,8 @@
     "sentence": "Vous ___ des enfants ?",
     "translation": "Do you have children?",
     "answer": "avez",
-    "options": ["avez", "avons", "ont"]
+    "options": ["avez", "avons", "ont"],
+    "topics": ["people"]
   },
   {
     "id": "gap.they-afraid-of-dark",
@@ -668,7 +722,8 @@
     "sentence": "Elles ___ peur du noir.",
     "translation": "They are afraid of the dark.",
     "answer": "ont",
-    "options": ["ont", "a", "avons"]
+    "options": ["ont", "a", "avons"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.thirsty",
@@ -677,7 +732,8 @@
     "sentence": "J'___ soif.",
     "translation": "I am thirsty.",
     "answer": "ai",
-    "options": ["ai", "a", "as"]
+    "options": ["ai", "a", "as"],
+    "topics": ["food", "body"]
   },
   {
     "id": "gap.my-father-has-blue-car",
@@ -686,7 +742,8 @@
     "sentence": "Mon père ___ une voiture bleue.",
     "translation": "My father has a blue car.",
     "answer": "a",
-    "options": ["a", "as", "ont"]
+    "options": ["a", "as", "ont"],
+    "topics": ["people"]
   },
   {
     "id": "gap.children-sleepy",
@@ -695,7 +752,8 @@
     "sentence": "Les enfants ___ sommeil.",
     "translation": "The children are sleepy.",
     "answer": "ont",
-    "options": ["ont", "a", "avez"]
+    "options": ["ont", "a", "avez"],
+    "topics": ["people", "body"]
   },
   {
     "id": "gap.you-right",
@@ -713,7 +771,8 @@
     "sentence": "Nous ___ froid.",
     "translation": "We are cold.",
     "answer": "avons",
-    "options": ["avons", "ont", "avez"]
+    "options": ["avons", "ont", "avez"],
+    "topics": ["nature", "body"]
   },
   {
     "id": "gap.you-lucky",
@@ -731,7 +790,8 @@
     "sentence": "Elle ___ les yeux verts.",
     "translation": "She has green eyes.",
     "answer": "a",
-    "options": ["a", "as", "ont"]
+    "options": ["a", "as", "ont"],
+    "topics": ["body"]
   },
   {
     "id": "gap.need-help",
@@ -740,7 +800,8 @@
     "sentence": "J'___ besoin d'aide.",
     "translation": "I need help.",
     "answer": "ai",
-    "options": ["ai", "as", "a"]
+    "options": ["ai", "as", "a"],
+    "topics": ["body"]
   },
   {
     "id": "gap.they-have-dog-two-cats",
@@ -750,7 +811,8 @@
     "translation": "They have a dog and two cats.",
     "answer": "ont",
     "options": ["ont", "a", "avons"],
-    "orders": ["Ils ont deux chats et un chien."]
+    "orders": ["Ils ont deux chats et un chien."],
+    "topics": ["nature"]
   },
   {
     "id": "gap.do-you-have-brother",
@@ -759,7 +821,8 @@
     "sentence": "Tu ___ un frère ?",
     "translation": "Do you have a brother?",
     "answer": "as",
-    "options": ["as", "a", "avez"]
+    "options": ["as", "a", "avez"],
+    "topics": ["people"]
   },
   {
     "id": "gap.we-have-meeting-noon",
@@ -768,7 +831,8 @@
     "sentence": "Nous ___ rendez-vous à midi.",
     "translation": "We have a meeting at noon.",
     "answer": "avons",
-    "options": ["avons", "avez", "ont"]
+    "options": ["avons", "avez", "ont"],
+    "topics": ["work"]
   },
   {
     "id": "gap.i-m-going-cinema",
@@ -777,7 +841,8 @@
     "sentence": "Je vais ___ cinéma.",
     "translation": "I'm going to the cinema.",
     "answer": "au",
-    "options": ["au", "aux", "à la"]
+    "options": ["au", "aux", "à la"],
+    "topics": ["free-time", "town"]
   },
   {
     "id": "gap.she-talking-children",
@@ -786,7 +851,8 @@
     "sentence": "Elle parle ___ enfants.",
     "translation": "She is talking to the children.",
     "answer": "aux",
-    "options": ["aux", "au", "à la"]
+    "options": ["aux", "au", "à la"],
+    "topics": ["people"]
   },
   {
     "id": "gap.it-s-teacher-s-book",
@@ -795,7 +861,8 @@
     "sentence": "C'est le livre ___ professeur.",
     "translation": "It's the teacher's book.",
     "answer": "du",
-    "options": ["du", "des", "au"]
+    "options": ["du", "des", "au"],
+    "topics": ["work"]
   },
   {
     "id": "gap.colour-of-flowers-beautiful",
@@ -804,7 +871,8 @@
     "sentence": "La couleur ___ fleurs est belle.",
     "translation": "The colour of the flowers is beautiful.",
     "answer": "des",
-    "options": ["des", "du", "aux"]
+    "options": ["des", "du", "aux"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.we-going-market",
@@ -813,7 +881,8 @@
     "sentence": "Nous allons ___ marché.",
     "translation": "We are going to the market.",
     "answer": "au",
-    "options": ["au", "aux", "du"]
+    "options": ["au", "aux", "du"],
+    "topics": ["shopping", "town"]
   },
   {
     "id": "gap.he-coming-back-from-office",
@@ -822,7 +891,8 @@
     "sentence": "Il revient ___ bureau.",
     "translation": "He is coming back from the office.",
     "answer": "du",
-    "options": ["du", "des", "de la"]
+    "options": ["du", "des", "de la"],
+    "topics": ["work"]
   },
   {
     "id": "gap.i-m-thinking-about-holidays",
@@ -831,7 +901,8 @@
     "sentence": "Je pense ___ vacances.",
     "translation": "I'm thinking about the holidays.",
     "answer": "aux",
-    "options": ["aux", "au", "des"]
+    "options": ["aux", "au", "des"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.garden-door-open",
@@ -840,7 +911,8 @@
     "sentence": "La porte ___ jardin est ouverte.",
     "translation": "The garden door is open.",
     "answer": "du",
-    "options": ["du", "des", "au"]
+    "options": ["du", "des", "au"],
+    "topics": ["home"]
   },
   {
     "id": "gap.they-play-football",
@@ -849,7 +921,8 @@
     "sentence": "Ils jouent ___ football.",
     "translation": "They play football.",
     "answer": "au",
-    "options": ["au", "du", "aux"]
+    "options": ["au", "du", "aux"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.she-afraid-of-dogs",
@@ -858,7 +931,8 @@
     "sentence": "Elle a peur ___ chiens.",
     "translation": "She is afraid of dogs.",
     "answer": "des",
-    "options": ["des", "du", "aux"]
+    "options": ["des", "du", "aux"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.you-going-united-states",
@@ -867,7 +941,8 @@
     "sentence": "Tu vas ___ États-Unis ?",
     "translation": "Are you going to the United States?",
     "answer": "aux",
-    "options": ["aux", "au", "des"]
+    "options": ["aux", "au", "des"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.neighbour-s-cat-black",
@@ -876,7 +951,8 @@
     "sentence": "Le chat ___ voisin est noir.",
     "translation": "The neighbour's cat is black.",
     "answer": "du",
-    "options": ["du", "des", "au"]
+    "options": ["du", "des", "au"],
+    "topics": ["nature", "people"]
   },
   {
     "id": "gap.give-bread-birds",
@@ -885,7 +961,8 @@
     "sentence": "Je donne du pain ___ oiseaux.",
     "translation": "I give bread to the birds.",
     "answer": "aux",
-    "options": ["aux", "au", "des"]
+    "options": ["aux", "au", "des"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.he-leaving-restaurant",
@@ -894,7 +971,8 @@
     "sentence": "Il sort ___ restaurant.",
     "translation": "He is leaving the restaurant.",
     "answer": "du",
-    "options": ["du", "des", "de la"]
+    "options": ["du", "des", "de la"],
+    "topics": ["food", "town"]
   },
   {
     "id": "gap.we-talking-about-town-s-problems",
@@ -903,7 +981,8 @@
     "sentence": "On parle ___ problèmes de la ville.",
     "translation": "We are talking about the town's problems.",
     "answer": "des",
-    "options": ["des", "du", "aux"]
+    "options": ["des", "du", "aux"],
+    "topics": ["town"]
   },
   {
     "id": "gap.she-lives-canada",
@@ -912,7 +991,8 @@
     "sentence": "Elle habite ___ Canada.",
     "translation": "She lives in Canada.",
     "answer": "au",
-    "options": ["au", "aux", "du"]
+    "options": ["au", "aux", "du"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.it-s-end-of-film",
@@ -921,7 +1001,8 @@
     "sentence": "C'est la fin ___ film.",
     "translation": "It's the end of the film.",
     "answer": "du",
-    "options": ["du", "des", "au"]
+    "options": ["du", "des", "au"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.i-m-drinking-milk",
@@ -930,7 +1011,8 @@
     "sentence": "Je bois ___ lait.",
     "translation": "I'm drinking milk.",
     "answer": "du",
-    "options": ["du", "de la", "de l'"]
+    "options": ["du", "de la", "de l'"],
+    "topics": ["food"]
   },
   {
     "id": "gap.she-s-eating-soup",
@@ -939,7 +1021,8 @@
     "sentence": "Elle mange ___ soupe.",
     "translation": "She's eating soup.",
     "answer": "de la",
-    "options": ["de la", "du", "de l'"]
+    "options": ["de la", "du", "de l'"],
+    "topics": ["food"]
   },
   {
     "id": "gap.do-you-want-some-water",
@@ -948,7 +1031,8 @@
     "sentence": "Tu veux ___eau ?",
     "translation": "Do you want some water?",
     "answer": "de l'",
-    "options": ["de l'", "du", "de la"]
+    "options": ["de l'", "du", "de la"],
+    "topics": ["food"]
   },
   {
     "id": "gap.he-s-buying-bread",
@@ -957,7 +1041,8 @@
     "sentence": "Il achète ___ pain.",
     "translation": "He's buying bread.",
     "answer": "du",
-    "options": ["du", "de la", "de l'"]
+    "options": ["du", "de la", "de l'"],
+    "topics": ["shopping", "food"]
   },
   {
     "id": "gap.we-eat-meat",
@@ -966,7 +1051,8 @@
     "sentence": "Nous mangeons ___ viande.",
     "translation": "We eat meat.",
     "answer": "de la",
-    "options": ["de la", "du", "de l'"]
+    "options": ["de la", "du", "de l'"],
+    "topics": ["food"]
   },
   {
     "id": "gap.would-you-like-some-tea",
@@ -975,7 +1061,8 @@
     "sentence": "Vous voulez ___ thé ?",
     "translation": "Would you like some tea?",
     "answer": "du",
-    "options": ["du", "de la", "de l'"]
+    "options": ["du", "de la", "de l'"],
+    "topics": ["food"]
   },
   {
     "id": "gap.put-sugar-my-coffee",
@@ -984,7 +1071,8 @@
     "sentence": "Je mets ___ sucre dans mon café.",
     "translation": "I put sugar in my coffee.",
     "answer": "du",
-    "options": ["du", "de la", "de l'"]
+    "options": ["du", "de la", "de l'"],
+    "topics": ["food"]
   },
   {
     "id": "gap.oil-kitchen",
@@ -993,7 +1081,8 @@
     "sentence": "Il y a ___huile dans la cuisine.",
     "translation": "There is oil in the kitchen.",
     "answer": "de l'",
-    "options": ["de l'", "du", "de la"]
+    "options": ["de l'", "du", "de la"],
+    "topics": ["home", "food"]
   },
   {
     "id": "gap.she-lucky",
@@ -1011,7 +1100,8 @@
     "sentence": "On boit ___ vin rouge.",
     "translation": "We drink red wine.",
     "answer": "du",
-    "options": ["du", "de la", "de l'"]
+    "options": ["du", "de la", "de l'"],
+    "topics": ["food"]
   },
   {
     "id": "gap.it-takes-patience",
@@ -1029,7 +1119,8 @@
     "sentence": "Je prends ___ salade.",
     "translation": "I'm having some salad.",
     "answer": "de la",
-    "options": ["de la", "du", "de l'"]
+    "options": ["de la", "du", "de l'"],
+    "topics": ["food"]
   },
   {
     "id": "gap.do-you-have-any-money",
@@ -1038,7 +1129,8 @@
     "sentence": "Tu as ___argent ?",
     "translation": "Do you have any money?",
     "answer": "de l'",
-    "options": ["de l'", "du", "de la"]
+    "options": ["de l'", "du", "de la"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.he-does-sport-every-day",
@@ -1048,7 +1140,8 @@
     "translation": "He does sport every day.",
     "answer": "du",
     "options": ["du", "de la", "de l'"],
-    "orders": ["Tous les jours il fait du sport."]
+    "orders": ["Tous les jours il fait du sport."],
+    "topics": ["free-time", "body"]
   },
   {
     "id": "gap.she-s-listening-music",
@@ -1057,7 +1150,8 @@
     "sentence": "Elle écoute ___ musique.",
     "translation": "She's listening to music.",
     "answer": "de la",
-    "options": ["de la", "du", "de l'"]
+    "options": ["de la", "du", "de l'"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.i-d-like-some-cheese",
@@ -1066,7 +1160,8 @@
     "sentence": "Je voudrais ___ fromage.",
     "translation": "I'd like some cheese.",
     "answer": "du",
-    "options": ["du", "de la", "de l'"]
+    "options": ["du", "de la", "de l'"],
+    "topics": ["food"]
   },
   {
     "id": "gap.he-never-drinks-alcohol",
@@ -1075,7 +1170,8 @@
     "sentence": "Il ne boit jamais ___alcool.",
     "translation": "He never drinks alcohol.",
     "answer": "d'",
-    "options": ["d'", "de l'", "du"]
+    "options": ["d'", "de l'", "du"],
+    "topics": ["food"]
   },
   {
     "id": "gap.i-m-not-tired",
@@ -1093,7 +1189,8 @@
     "sentence": "Il ___ mange pas de viande.",
     "translation": "He doesn't eat meat.",
     "answer": "ne",
-    "options": ["ne", "pas", "non"]
+    "options": ["ne", "pas", "non"],
+    "topics": ["food"]
   },
   {
     "id": "gap.we-don-t-speak-english",
@@ -1111,7 +1208,8 @@
     "sentence": "Elle ___aime pas le café.",
     "translation": "She doesn't like coffee.",
     "answer": "n'",
-    "options": ["n'", "ne", "pas"]
+    "options": ["n'", "ne", "pas"],
+    "topics": ["food"]
   },
   {
     "id": "gap.aren-t-you-coming",
@@ -1147,7 +1245,8 @@
     "sentence": "Ils ___ont pas faim.",
     "translation": "They aren't hungry.",
     "answer": "n'",
-    "options": ["n'", "ne", "pas"]
+    "options": ["n'", "ne", "pas"],
+    "topics": ["food", "body"]
   },
   {
     "id": "gap.aren-t-you-working-today",
@@ -1165,7 +1264,8 @@
     "sentence": "Le bus ___arrive pas.",
     "translation": "The bus isn't coming.",
     "answer": "n'",
-    "options": ["n'", "ne", "pas"]
+    "options": ["n'", "ne", "pas"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.don-t-understand",
@@ -1201,7 +1301,8 @@
     "sentence": "Il ne pleut ___.",
     "translation": "It isn't raining.",
     "answer": "pas",
-    "options": ["pas", "ne", "non"]
+    "options": ["pas", "ne", "non"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.can-t-find-my-keys",
@@ -1210,7 +1311,8 @@
     "sentence": "Je ___ trouve pas mes clés.",
     "translation": "I can't find my keys.",
     "answer": "ne",
-    "options": ["ne", "pas", "non"]
+    "options": ["ne", "pas", "non"],
+    "topics": ["home"]
   },
   {
     "id": "gap.my-brother-doesn-t-play-football",
@@ -1228,7 +1330,8 @@
     "sentence": "Nous ___avons pas de voiture.",
     "translation": "We don't have a car.",
     "answer": "n'",
-    "options": ["n'", "ne", "pas"]
+    "options": ["n'", "ne", "pas"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.cat-on-table",
@@ -1255,7 +1358,8 @@
     "sentence": "Les clés sont ___ mon sac.",
     "translation": "The keys are in my bag.",
     "answer": "dans",
-    "options": ["dans", "sur", "pour"]
+    "options": ["dans", "sur", "pour"],
+    "topics": ["home"]
   },
   {
     "id": "gap.live-paris",
@@ -1264,7 +1368,8 @@
     "sentence": "J'habite ___ Paris.",
     "translation": "I live in Paris.",
     "answer": "à",
-    "options": ["à", "en", "sur"]
+    "options": ["à", "en", "sur"],
+    "topics": ["town"]
   },
   {
     "id": "gap.she-going-france",
@@ -1273,7 +1378,8 @@
     "sentence": "Elle va ___ France.",
     "translation": "She is going to France.",
     "answer": "en",
-    "options": ["en", "à", "dans"]
+    "options": ["en", "à", "dans"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.come-from-lyon",
@@ -1282,7 +1388,8 @@
     "sentence": "Je viens ___ Lyon.",
     "translation": "I come from Lyon.",
     "answer": "de",
-    "options": ["de", "à", "en"]
+    "options": ["de", "à", "en"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.he-talking-his-brother",
@@ -1291,7 +1398,8 @@
     "sentence": "Il parle ___ son frère.",
     "translation": "He is talking with his brother.",
     "answer": "avec",
-    "options": ["avec", "pour", "sous"]
+    "options": ["avec", "pour", "sous"],
+    "topics": ["people"]
   },
   {
     "id": "gap.present-for-you",
@@ -1300,7 +1408,8 @@
     "sentence": "Ce cadeau est ___ toi.",
     "translation": "This present is for you.",
     "answer": "pour",
-    "options": ["pour", "avec", "sur"]
+    "options": ["pour", "avec", "sur"],
+    "topics": ["people", "shopping"]
   },
   {
     "id": "gap.we-re-going-my-place-tonight",
@@ -1310,7 +1419,8 @@
     "translation": "We're going to my place tonight.",
     "answer": "chez",
     "options": ["chez", "à", "dans"],
-    "orders": ["Ce soir on va chez moi."]
+    "orders": ["Ce soir on va chez moi."],
+    "topics": ["people", "home"]
   },
   {
     "id": "gap.travel-by-train",
@@ -1319,7 +1429,8 @@
     "sentence": "Je voyage ___ train.",
     "translation": "I travel by train.",
     "answer": "en",
-    "options": ["en", "à", "sur"]
+    "options": ["en", "à", "sur"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.he-walks-school",
@@ -1329,7 +1440,8 @@
     "translation": "He walks to school.",
     "answer": "à",
     "options": ["à", "en", "sur"],
-    "orders": ["Il va à pied à l'école."]
+    "orders": ["Il va à pied à l'école."],
+    "topics": ["work", "town"]
   },
   {
     "id": "gap.we-go-on-holiday-tomorrow",
@@ -1339,7 +1451,8 @@
     "translation": "We go on holiday tomorrow.",
     "answer": "en",
     "options": ["en", "à", "pour"],
-    "orders": ["Demain nous partons en vacances."]
+    "orders": ["Demain nous partons en vacances."],
+    "topics": ["travel"]
   },
   {
     "id": "gap.photo-on-wall",
@@ -1348,7 +1461,8 @@
     "sentence": "La photo est ___ le mur.",
     "translation": "The photo is on the wall.",
     "answer": "sur",
-    "options": ["sur", "sous", "avec"]
+    "options": ["sur", "sous", "avec"],
+    "topics": ["home"]
   },
   {
     "id": "gap.she-works-hospital",
@@ -1357,7 +1471,8 @@
     "sentence": "Elle travaille ___ un hôpital.",
     "translation": "She works in a hospital.",
     "answer": "dans",
-    "options": ["dans", "sur", "chez"]
+    "options": ["dans", "sur", "chez"],
+    "topics": ["work", "town"]
   },
   {
     "id": "gap.i-m-going-doctor-s",
@@ -1366,7 +1481,8 @@
     "sentence": "Je vais ___ le médecin.",
     "translation": "I'm going to the doctor's.",
     "answer": "chez",
-    "options": ["chez", "sur", "avec"]
+    "options": ["chez", "sur", "avec"],
+    "topics": ["body"]
   },
   {
     "id": "gap.he-drinks-his-coffee-without-sugar",
@@ -1375,7 +1491,8 @@
     "sentence": "Il boit son café ___ sucre.",
     "translation": "He drinks his coffee without sugar.",
     "answer": "sans",
-    "options": ["sans", "sous", "sur"]
+    "options": ["sans", "sous", "sur"],
+    "topics": ["food"]
   },
   {
     "id": "gap.film-starts-eight-o-clock",
@@ -1384,7 +1501,8 @@
     "sentence": "Le film commence ___ huit heures.",
     "translation": "The film starts at eight o'clock.",
     "answer": "à",
-    "options": ["à", "en", "dans"]
+    "options": ["à", "en", "dans"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.speak-french",
@@ -1402,7 +1520,8 @@
     "sentence": "Tu ___ la télé ?",
     "translation": "Are you watching TV?",
     "answer": "regardes",
-    "options": ["regardes", "regarde", "regardez"]
+    "options": ["regardes", "regarde", "regardez"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.he-works-office",
@@ -1411,7 +1530,8 @@
     "sentence": "Il ___ dans un bureau.",
     "translation": "He works in an office.",
     "answer": "travaille",
-    "options": ["travaille", "travailles", "travaillent"]
+    "options": ["travaille", "travailles", "travaillent"],
+    "topics": ["work"]
   },
   {
     "id": "gap.we-re-eating-restaurant-tonight",
@@ -1424,7 +1544,8 @@
     "orders": [
       "Ce soir nous mangeons au restaurant.",
       "Nous mangeons ce soir au restaurant."
-    ]
+    ],
+    "topics": ["food", "town"]
   },
   {
     "id": "gap.do-you-live-here",
@@ -1442,7 +1563,8 @@
     "sentence": "Ils ___ au tennis.",
     "translation": "They play tennis.",
     "answer": "jouent",
-    "options": ["jouent", "joue", "jouons"]
+    "options": ["jouent", "joue", "jouons"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.she-sings-song",
@@ -1451,7 +1573,8 @@
     "sentence": "Elle ___ une chanson.",
     "translation": "She sings a song.",
     "answer": "chante",
-    "options": ["chante", "chantes", "chantent"]
+    "options": ["chante", "chantes", "chantent"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.love-music",
@@ -1460,7 +1583,8 @@
     "sentence": "J'___ la musique.",
     "translation": "I love music.",
     "answer": "aime",
-    "options": ["aime", "aimes", "aimons"]
+    "options": ["aime", "aimes", "aimons"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.you-dance-very-well",
@@ -1469,7 +1593,8 @@
     "sentence": "Tu ___ très bien.",
     "translation": "You dance very well.",
     "answer": "danses",
-    "options": ["danses", "danse", "dansez"]
+    "options": ["danses", "danse", "dansez"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.we-listen-radio",
@@ -1478,7 +1603,8 @@
     "sentence": "Nous ___ la radio.",
     "translation": "We listen to the radio.",
     "answer": "écoutons",
-    "options": ["écoutons", "écoutez", "écoutent"]
+    "options": ["écoutons", "écoutez", "écoutent"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.children-swimming-pool",
@@ -1487,7 +1613,8 @@
     "sentence": "Les enfants ___ dans la piscine.",
     "translation": "The children are swimming in the pool.",
     "answer": "nagent",
-    "options": ["nagent", "nage", "nageons"]
+    "options": ["nagent", "nage", "nageons"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.you-looking-for-something",
@@ -1505,7 +1632,8 @@
     "sentence": "Mon père ___ la voiture.",
     "translation": "My father is washing the car.",
     "answer": "lave",
-    "options": ["lave", "laves", "lavent"]
+    "options": ["lave", "laves", "lavent"],
+    "topics": ["people"]
   },
   {
     "id": "gap.phone-my-mother-every-day",
@@ -1515,7 +1643,8 @@
     "translation": "I phone my mother every day.",
     "answer": "téléphone",
     "options": ["téléphone", "téléphones", "téléphonez"],
-    "orders": ["Tous les jours je téléphone à ma mère."]
+    "orders": ["Tous les jours je téléphone à ma mère."],
+    "topics": ["people"]
   },
   {
     "id": "gap.they-making-dinner",
@@ -1524,7 +1653,8 @@
     "sentence": "Elles ___ le dîner.",
     "translation": "They are making dinner.",
     "answer": "préparent",
-    "options": ["préparent", "prépare", "préparez"]
+    "options": ["préparent", "prépare", "préparez"],
+    "topics": ["food"]
   },
   {
     "id": "gap.when-do-you-arrive",
@@ -1543,7 +1673,8 @@
     "translation": "We are travelling in France this summer.",
     "answer": "voyageons",
     "options": ["voyageons", "voyagez", "voyagent"],
-    "orders": ["Cet été nous voyageons en France."]
+    "orders": ["Cet été nous voyageons en France."],
+    "topics": ["travel"]
   },
   {
     "id": "gap.my-mother-works-hospital",
@@ -1552,7 +1683,8 @@
     "sentence": "___ mère travaille à l'hôpital.",
     "translation": "My mother works at the hospital.",
     "answer": "Ma",
-    "options": ["Ma", "Mon", "Mes"]
+    "options": ["Ma", "Mon", "Mes"],
+    "topics": ["work", "people"]
   },
   {
     "id": "gap.my-brother-lives-lyon",
@@ -1561,7 +1693,8 @@
     "sentence": "___ frère habite à Lyon.",
     "translation": "My brother lives in Lyon.",
     "answer": "Mon",
-    "options": ["Mon", "Ma", "Mes"]
+    "options": ["Mon", "Ma", "Mes"],
+    "topics": ["people", "town"]
   },
   {
     "id": "gap.my-friend-arriving-tomorrow",
@@ -1571,7 +1704,8 @@
     "translation": "My friend is arriving tomorrow.",
     "answer": "Mon",
     "options": ["Mon", "Ma", "Mes"],
-    "orders": ["Demain mon amie arrive."]
+    "orders": ["Demain mon amie arrive."],
+    "topics": ["people"]
   },
   {
     "id": "gap.you-always-forget-your-keys",
@@ -1580,7 +1714,8 @@
     "sentence": "Tu oublies toujours ___ clés !",
     "translation": "You always forget your keys!",
     "answer": "tes",
-    "options": ["tes", "ta", "ton"]
+    "options": ["tes", "ta", "ton"],
+    "topics": ["home"]
   },
   {
     "id": "gap.where-your-car",
@@ -1589,7 +1724,8 @@
     "sentence": "Où est ___ voiture ?",
     "translation": "Where is your car?",
     "answer": "ta",
-    "options": ["ta", "ton", "tes"]
+    "options": ["ta", "ton", "tes"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.your-school-far-away",
@@ -1598,7 +1734,8 @@
     "sentence": "___ école est loin ?",
     "translation": "Is your school far away?",
     "answer": "Ton",
-    "options": ["Ton", "Ta", "Tes"]
+    "options": ["Ton", "Ta", "Tes"],
+    "topics": ["work"]
   },
   {
     "id": "gap.he-s-looking-for-his-dog",
@@ -1607,7 +1744,8 @@
     "sentence": "Il cherche ___ chien.",
     "translation": "He's looking for his dog.",
     "answer": "son",
-    "options": ["son", "sa", "ses"]
+    "options": ["son", "sa", "ses"],
+    "topics": ["nature", "people"]
   },
   {
     "id": "gap.she-loves-her-father",
@@ -1616,7 +1754,8 @@
     "sentence": "Elle aime ___ père.",
     "translation": "She loves her father.",
     "answer": "son",
-    "options": ["son", "sa", "ses"]
+    "options": ["son", "sa", "ses"],
+    "topics": ["people"]
   },
   {
     "id": "gap.he-s-waiting-for-his-sister",
@@ -1625,7 +1764,8 @@
     "sentence": "Il attend ___ sœur.",
     "translation": "He's waiting for his sister.",
     "answer": "sa",
-    "options": ["sa", "son", "ses"]
+    "options": ["sa", "son", "ses"],
+    "topics": ["people", "travel"]
   },
   {
     "id": "gap.her-parents-on-holiday",
@@ -1634,7 +1774,8 @@
     "sentence": "___ parents sont en vacances.",
     "translation": "Her parents are on holiday.",
     "answer": "Ses",
-    "options": ["Ses", "Son", "Sa"]
+    "options": ["Ses", "Son", "Sa"],
+    "topics": ["people", "travel"]
   },
   {
     "id": "gap.my-shoes-under-bed",
@@ -1643,7 +1784,8 @@
     "sentence": "___ chaussures sont sous le lit.",
     "translation": "My shoes are under the bed.",
     "answer": "Mes",
-    "options": ["Mes", "Mon", "Ma"]
+    "options": ["Mes", "Mon", "Ma"],
+    "topics": ["home"]
   },
   {
     "id": "gap.is-your-bedroom-small",
@@ -1652,7 +1794,8 @@
     "sentence": "___ chambre est petite ?",
     "translation": "Is your bedroom small?",
     "answer": "Ta",
-    "options": ["Ta", "Ton", "Tes"]
+    "options": ["Ta", "Ton", "Tes"],
+    "topics": ["home"]
   },
   {
     "id": "gap.she-s-calling-her-uncle",
@@ -1661,7 +1804,8 @@
     "sentence": "Elle appelle ___ oncle.",
     "translation": "She's calling her uncle.",
     "answer": "son",
-    "options": ["son", "sa", "ses"]
+    "options": ["son", "sa", "ses"],
+    "topics": ["people"]
   },
   {
     "id": "gap.he-s-washing-his-car",
@@ -1670,7 +1814,8 @@
     "sentence": "Il lave ___ voiture.",
     "translation": "He's washing his car.",
     "answer": "sa",
-    "options": ["sa", "son", "ses"]
+    "options": ["sa", "son", "ses"],
+    "topics": ["people"]
   },
   {
     "id": "gap.my-story-true",
@@ -1688,7 +1833,8 @@
     "sentence": "Tu aimes ___ professeur ?",
     "translation": "Do you like your teacher?",
     "answer": "ton",
-    "options": ["ton", "ta", "tes"]
+    "options": ["ton", "ta", "tes"],
+    "topics": ["work"]
   },
   {
     "id": "gap.she-s-putting-away-her-clothes",
@@ -1697,7 +1843,8 @@
     "sentence": "Elle range ___ vêtements.",
     "translation": "She's putting away her clothes.",
     "answer": "ses",
-    "options": ["ses", "son", "sa"]
+    "options": ["ses", "son", "sa"],
+    "topics": ["home"]
   },
   {
     "id": "gap.want-read-book",
@@ -1706,7 +1853,8 @@
     "sentence": "Je veux lire ___ livre.",
     "translation": "I want to read this book.",
     "answer": "ce",
-    "options": ["ce", "cette", "cet"]
+    "options": ["ce", "cette", "cet"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.that-man-my-father",
@@ -1715,7 +1863,8 @@
     "sentence": "___ homme est mon père.",
     "translation": "That man is my father.",
     "answer": "Cet",
-    "options": ["Cet", "Ce", "Cette"]
+    "options": ["Cet", "Ce", "Cette"],
+    "topics": ["people"]
   },
   {
     "id": "gap.house-very-old",
@@ -1724,7 +1873,8 @@
     "sentence": "___ maison est très vieille.",
     "translation": "This house is very old.",
     "answer": "Cette",
-    "options": ["Cette", "Ce", "Ces"]
+    "options": ["Cette", "Ce", "Ces"],
+    "topics": ["home"]
   },
   {
     "id": "gap.these-shoes-too-small",
@@ -1733,7 +1883,8 @@
     "sentence": "___ chaussures sont trop petites.",
     "translation": "These shoes are too small.",
     "answer": "Ces",
-    "options": ["Ces", "Cette", "Ce"]
+    "options": ["Ces", "Cette", "Ce"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.do-you-know-that-girl",
@@ -1751,7 +1902,8 @@
     "sentence": "___ hôtel est cher.",
     "translation": "This hotel is expensive.",
     "answer": "Cet",
-    "options": ["Cet", "Ce", "Cette"]
+    "options": ["Cet", "Ce", "Cette"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.love-song",
@@ -1760,7 +1912,8 @@
     "sentence": "J'adore ___ chanson.",
     "translation": "I love this song.",
     "answer": "cette",
-    "options": ["cette", "ce", "ces"]
+    "options": ["cette", "ce", "ces"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.these-children-tired",
@@ -1769,7 +1922,8 @@
     "sentence": "___ enfants sont fatigués.",
     "translation": "These children are tired.",
     "answer": "Ces",
-    "options": ["Ces", "Cet", "Cette"]
+    "options": ["Ces", "Cet", "Cette"],
+    "topics": ["people", "body"]
   },
   {
     "id": "gap.it-s-cold-morning",
@@ -1779,7 +1933,8 @@
     "translation": "It's cold this morning.",
     "answer": "ce",
     "options": ["ce", "cet", "cette"],
-    "orders": ["Ce matin il fait froid."]
+    "orders": ["Ce matin il fait froid."],
+    "topics": ["nature"]
   },
   {
     "id": "gap.that-idea-stupid",
@@ -1797,7 +1952,8 @@
     "sentence": "___ voiture est trop chère.",
     "translation": "This car is too expensive.",
     "answer": "Cette",
-    "options": ["Cette", "Ce", "Ces"]
+    "options": ["Cette", "Ce", "Ces"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.that-dog-very-friendly",
@@ -1806,7 +1962,8 @@
     "sentence": "___ chien est très gentil.",
     "translation": "That dog is very friendly.",
     "answer": "Ce",
-    "options": ["Ce", "Cet", "Cette"]
+    "options": ["Ce", "Cet", "Cette"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.do-you-want-these-flowers",
@@ -1815,7 +1972,8 @@
     "sentence": "Tu veux ___ fleurs ?",
     "translation": "Do you want these flowers?",
     "answer": "ces",
-    "options": ["ces", "cette", "ce"]
+    "options": ["ces", "cette", "ce"],
+    "topics": ["shopping", "nature"]
   },
   {
     "id": "gap.i-like-this-tree",
@@ -1824,7 +1982,8 @@
     "sentence": "J'aime ___ arbre.",
     "translation": "I like this tree.",
     "answer": "cet",
-    "options": ["cet", "ce", "cette"]
+    "options": ["cet", "ce", "cette"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.we-re-leaving-this-evening",
@@ -1834,7 +1993,8 @@
     "translation": "We're leaving this evening.",
     "answer": "ce",
     "options": ["ce", "cet", "cette"],
-    "orders": ["Ce soir nous partons."]
+    "orders": ["Ce soir nous partons."],
+    "topics": ["travel"]
   },
   {
     "id": "gap.this-animal-dangerous",
@@ -1843,7 +2003,8 @@
     "sentence": "___ animal est dangereux.",
     "translation": "This animal is dangerous.",
     "answer": "Cet",
-    "options": ["Cet", "Ce", "Cette"]
+    "options": ["Cet", "Ce", "Cette"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.these-photos-beautiful",
@@ -1852,7 +2013,8 @@
     "sentence": "___ photos sont belles.",
     "translation": "These photos are beautiful.",
     "answer": "Ces",
-    "options": ["Ces", "Cette", "Cet"]
+    "options": ["Ces", "Cette", "Cet"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.finish-work-six",
@@ -1861,7 +2023,8 @@
     "sentence": "Je ___ le travail à six heures.",
     "translation": "I finish work at six.",
     "answer": "finis",
-    "options": ["finis", "finit", "finissent"]
+    "options": ["finis", "finit", "finissent"],
+    "topics": ["work"]
   },
   {
     "id": "gap.we-re-waiting-for-bus",
@@ -1870,7 +2033,8 @@
     "sentence": "Nous ___ le bus.",
     "translation": "We're waiting for the bus.",
     "answer": "attendons",
-    "options": ["attendons", "attendez", "attendent"]
+    "options": ["attendons", "attendez", "attendent"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.she-s-choosing-red-dress",
@@ -1879,7 +2043,8 @@
     "sentence": "Elle ___ une robe rouge.",
     "translation": "She's choosing a red dress.",
     "answer": "choisit",
-    "options": ["choisit", "choisis", "choisissent"]
+    "options": ["choisit", "choisis", "choisissent"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.can-you-hear-noise-street",
@@ -1888,7 +2053,8 @@
     "sentence": "Tu ___ le bruit dans la rue ?",
     "translation": "Can you hear the noise in the street?",
     "answer": "entends",
-    "options": ["entends", "entend", "entendez"]
+    "options": ["entends", "entend", "entendez"],
+    "topics": ["town"]
   },
   {
     "id": "gap.my-father-often-loses-his-keys",
@@ -1897,7 +2063,8 @@
     "sentence": "Mon père ___ souvent ses clés.",
     "translation": "My father often loses his keys.",
     "answer": "perd",
-    "options": ["perd", "perds", "perdent"]
+    "options": ["perd", "perds", "perdent"],
+    "topics": ["home"]
   },
   {
     "id": "gap.do-you-sell-flowers-market",
@@ -1906,7 +2073,8 @@
     "sentence": "Vous ___ des fleurs au marché ?",
     "translation": "Do you sell flowers at the market?",
     "answer": "vendez",
-    "options": ["vendez", "vendons", "vend"]
+    "options": ["vendez", "vendons", "vend"],
+    "topics": ["shopping", "nature"]
   },
   {
     "id": "gap.children-answering-question",
@@ -1915,7 +2083,8 @@
     "sentence": "Les enfants ___ à la question.",
     "translation": "The children are answering the question.",
     "answer": "répondent",
-    "options": ["répondent", "répond", "répondez"]
+    "options": ["répondent", "répond", "répondez"],
+    "topics": ["work"]
   },
   {
     "id": "gap.we-always-finish-late",
@@ -1933,7 +2102,8 @@
     "sentence": "Tu ___ toujours !",
     "translation": "You always succeed!",
     "answer": "réussis",
-    "options": ["réussis", "réussit", "réussissez"]
+    "options": ["réussis", "réussit", "réussissez"],
+    "topics": ["work"]
   },
   {
     "id": "gap.i-m-waiting-for-my-friend-outside-school",
@@ -1942,7 +2112,8 @@
     "sentence": "J'___ mon ami devant l'école.",
     "translation": "I'm waiting for my friend outside the school.",
     "answer": "attends",
-    "options": ["attends", "attend", "attendons"]
+    "options": ["attends", "attend", "attendons"],
+    "topics": ["people", "work"]
   },
   {
     "id": "gap.my-parents-selling-house",
@@ -1951,7 +2122,8 @@
     "sentence": "Mes parents ___ la maison.",
     "translation": "My parents are selling the house.",
     "answer": "vendent",
-    "options": ["vendent", "vend", "vendons"]
+    "options": ["vendent", "vend", "vendons"],
+    "topics": ["home", "shopping"]
   },
   {
     "id": "gap.are-you-choosing-restaurant-tonight",
@@ -1960,7 +2132,8 @@
     "sentence": "Tu ___ le restaurant ce soir ?",
     "translation": "Are you choosing the restaurant tonight?",
     "answer": "choisis",
-    "options": ["choisis", "choisit", "choisissez"]
+    "options": ["choisis", "choisit", "choisissez"],
+    "topics": ["food", "town"]
   },
   {
     "id": "gap.she-s-answering-phone",
@@ -1969,7 +2142,8 @@
     "sentence": "Elle ___ au téléphone.",
     "translation": "She's answering the phone.",
     "answer": "répond",
-    "options": ["répond", "réponds", "répondent"]
+    "options": ["répond", "réponds", "répondent"],
+    "topics": ["people"]
   },
   {
     "id": "gap.we-can-hear-music",
@@ -1978,7 +2152,8 @@
     "sentence": "Nous ___ la musique.",
     "translation": "We can hear the music.",
     "answer": "entendons",
-    "options": ["entendons", "entendez", "entendent"]
+    "options": ["entendons", "entendez", "entendent"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.film-ends-at-ten",
@@ -1987,7 +2162,8 @@
     "sentence": "Le film ___ à dix heures.",
     "translation": "The film ends at ten.",
     "answer": "finit",
-    "options": ["finit", "finis", "finissent"]
+    "options": ["finit", "finis", "finissent"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.children-still-sleeping",
@@ -1996,7 +2172,8 @@
     "sentence": "Les enfants ___ encore.",
     "translation": "The children are still sleeping.",
     "answer": "dorment",
-    "options": ["dorment", "dort", "dormez"]
+    "options": ["dorment", "dort", "dormez"],
+    "topics": ["people", "body"]
   },
   {
     "id": "gap.are-you-leaving-tomorrow",
@@ -2005,7 +2182,8 @@
     "sentence": "Vous ___ demain ?",
     "translation": "Are you leaving tomorrow?",
     "answer": "partez",
-    "options": ["partez", "partons", "part"]
+    "options": ["partez", "partons", "part"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.i-m-going-call-my-mother",
@@ -2014,7 +2192,8 @@
     "sentence": "Je ___ appeler ma mère.",
     "translation": "I'm going to call my mother.",
     "answer": "vais",
-    "options": ["vais", "va", "vas"]
+    "options": ["vais", "va", "vas"],
+    "topics": ["people"]
   },
   {
     "id": "gap.you-re-going-miss-train",
@@ -2023,7 +2202,8 @@
     "sentence": "Tu ___ rater le train !",
     "translation": "You're going to miss the train!",
     "answer": "vas",
-    "options": ["vas", "va", "vais"]
+    "options": ["vas", "va", "vais"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.it-s-going-rain-tomorrow",
@@ -2033,7 +2213,8 @@
     "translation": "It's going to rain tomorrow.",
     "answer": "va",
     "options": ["va", "vas", "vont"],
-    "orders": ["Demain il va pleuvoir."]
+    "orders": ["Demain il va pleuvoir."],
+    "topics": ["nature"]
   },
   {
     "id": "gap.we-re-going-visit-museum",
@@ -2042,7 +2223,8 @@
     "sentence": "Nous ___ visiter le musée.",
     "translation": "We're going to visit the museum.",
     "answer": "allons",
-    "options": ["allons", "allez", "vont"]
+    "options": ["allons", "allez", "vont"],
+    "topics": ["travel", "town"]
   },
   {
     "id": "gap.you-re-going-love-film",
@@ -2051,7 +2233,8 @@
     "sentence": "Vous ___ adorer ce film.",
     "translation": "You're going to love this film.",
     "answer": "allez",
-    "options": ["allez", "allons", "va"]
+    "options": ["allez", "allons", "va"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.they-re-going-dance-tonight",
@@ -2061,7 +2244,8 @@
     "translation": "They're going to dance tonight.",
     "answer": "vont",
     "options": ["vont", "va", "allons"],
-    "orders": ["Ce soir elles vont danser."]
+    "orders": ["Ce soir elles vont danser."],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.my-parents-going-buy-house",
@@ -2070,7 +2254,8 @@
     "sentence": "Mes parents ___ acheter une maison.",
     "translation": "My parents are going to buy a house.",
     "answer": "vont",
-    "options": ["vont", "va", "allez"]
+    "options": ["vont", "va", "allez"],
+    "topics": ["shopping", "home"]
   },
   {
     "id": "gap.i-m-going-write-letter",
@@ -2079,7 +2264,8 @@
     "sentence": "Je vais ___ une lettre.",
     "translation": "I'm going to write a letter.",
     "answer": "écrire",
-    "options": ["écrire", "écris", "écrit"]
+    "options": ["écrire", "écris", "écrit"],
+    "topics": ["people"]
   },
   {
     "id": "gap.my-sister-going-leave-tomorrow",
@@ -2089,7 +2275,8 @@
     "translation": "My sister is going to leave tomorrow.",
     "answer": "partir",
     "options": ["partir", "part", "parti"],
-    "orders": ["Demain ma sœur va partir."]
+    "orders": ["Demain ma sœur va partir."],
+    "topics": ["people"]
   },
   {
     "id": "gap.we-re-going-take-bus",
@@ -2098,7 +2285,8 @@
     "sentence": "On va ___ le bus.",
     "translation": "We're going to take the bus.",
     "answer": "prendre",
-    "options": ["prendre", "prend", "pris"]
+    "options": ["prendre", "prend", "pris"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.tonight-going-sleep-at-my-aunt-s",
@@ -2107,7 +2295,8 @@
     "sentence": "Ce soir, je ___ dormir chez ma tante.",
     "translation": "Tonight I'm going to sleep at my aunt's.",
     "answer": "vais",
-    "options": ["vais", "vas", "va"]
+    "options": ["vais", "vas", "va"],
+    "topics": ["people", "body"]
   },
   {
     "id": "gap.she-s-going-buy-bread",
@@ -2116,7 +2305,8 @@
     "sentence": "Elle ___ acheter du pain.",
     "translation": "She's going to buy some bread.",
     "answer": "va",
-    "options": ["va", "vas", "vont"]
+    "options": ["va", "vas", "vont"],
+    "topics": ["shopping", "food"]
   },
   {
     "id": "gap.are-you-going-eat-with-us",
@@ -2125,7 +2315,8 @@
     "sentence": "Tu ___ manger avec nous ?",
     "translation": "Are you going to eat with us?",
     "answer": "vas",
-    "options": ["vas", "vais", "va"]
+    "options": ["vas", "vais", "va"],
+    "topics": ["food"]
   },
   {
     "id": "gap.we-re-going-be-late",
@@ -2143,7 +2334,8 @@
     "sentence": "Ils ___ jouer au foot.",
     "translation": "They're going to play football.",
     "answer": "vont",
-    "options": ["vont", "va", "allons"]
+    "options": ["vont", "va", "allons"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.are-you-going-watch-film",
@@ -2152,7 +2344,8 @@
     "sentence": "Vous allez ___ le film ?",
     "translation": "Are you going to watch the film?",
     "answer": "regarder",
-    "options": ["regarder", "regardez", "regardé"]
+    "options": ["regarder", "regardez", "regardé"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.i-m-going-open-window",
@@ -2161,7 +2354,8 @@
     "sentence": "Je vais ___ la fenêtre.",
     "translation": "I'm going to open the window.",
     "answer": "ouvrir",
-    "options": ["ouvrir", "ouvre", "ouvert"]
+    "options": ["ouvrir", "ouvre", "ouvert"],
+    "topics": ["home"]
   },
   {
     "id": "gap.get-up-seven",
@@ -2170,7 +2364,8 @@
     "sentence": "Je ___ lève à sept heures.",
     "translation": "I get up at seven.",
     "answer": "me",
-    "options": ["me", "te", "se"]
+    "options": ["me", "te", "se"],
+    "topics": ["body"]
   },
   {
     "id": "gap.you-go-bed-late",
@@ -2179,7 +2374,8 @@
     "sentence": "Tu ___ couches tard.",
     "translation": "You go to bed late.",
     "answer": "te",
-    "options": ["te", "me", "se"]
+    "options": ["te", "me", "se"],
+    "topics": ["body"]
   },
   {
     "id": "gap.she-s-getting-ready-for-party",
@@ -2188,7 +2384,8 @@
     "sentence": "Elle ___ prépare pour la fête.",
     "translation": "She's getting ready for the party.",
     "answer": "se",
-    "options": ["se", "me", "te"]
+    "options": ["se", "me", "te"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.we-re-having-good-time",
@@ -2197,7 +2394,8 @@
     "sentence": "Nous ___ amusons bien.",
     "translation": "We're having a good time.",
     "answer": "nous",
-    "options": ["nous", "vous", "se"]
+    "options": ["nous", "vous", "se"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.do-you-feel-ill",
@@ -2206,7 +2404,8 @@
     "sentence": "Vous ___ sentez malade ?",
     "translation": "Do you feel ill?",
     "answer": "vous",
-    "options": ["vous", "nous", "se"]
+    "options": ["vous", "nous", "se"],
+    "topics": ["body"]
   },
   {
     "id": "gap.they-re-hiding-behind-door",
@@ -2215,7 +2414,8 @@
     "sentence": "Ils ___ cachent derrière la porte.",
     "translation": "They're hiding behind the door.",
     "answer": "se",
-    "options": ["se", "nous", "vous"]
+    "options": ["se", "nous", "vous"],
+    "topics": ["home"]
   },
   {
     "id": "gap.i-m-worried-about-my-brother",
@@ -2224,7 +2424,8 @@
     "sentence": "Je ___inquiète pour mon frère.",
     "translation": "I'm worried about my brother.",
     "answer": "m'",
-    "options": ["m'", "t'", "s'"]
+    "options": ["m'", "t'", "s'"],
+    "topics": ["people"]
   },
   {
     "id": "gap.what-s-your-name",
@@ -2242,7 +2443,8 @@
     "sentence": "Les enfants ___ battent dans la rue.",
     "translation": "The children are fighting in the street.",
     "answer": "se",
-    "options": ["se", "nous", "vous"]
+    "options": ["se", "nous", "vous"],
+    "topics": ["town", "people"]
   },
   {
     "id": "gap.we-re-getting-lost-city",
@@ -2251,7 +2453,8 @@
     "sentence": "Nous ___ perdons dans la ville.",
     "translation": "We're getting lost in the city.",
     "answer": "nous",
-    "options": ["nous", "vous", "se"]
+    "options": ["nous", "vous", "se"],
+    "topics": ["town"]
   },
   {
     "id": "gap.i-feel-tired-this-evening",
@@ -2261,7 +2464,8 @@
     "translation": "I feel tired this evening.",
     "answer": "me",
     "options": ["me", "te", "se"],
-    "orders": ["Ce soir je me sens fatigué."]
+    "orders": ["Ce soir je me sens fatigué."],
+    "topics": ["body"]
   },
   {
     "id": "gap.do-you-wake-up-early-sundays",
@@ -2270,7 +2474,8 @@
     "sentence": "Tu ___ réveilles tôt le dimanche ?",
     "translation": "Do you wake up early on Sundays?",
     "answer": "te",
-    "options": ["te", "me", "se"]
+    "options": ["te", "me", "se"],
+    "topics": ["body"]
   },
   {
     "id": "gap.he-sits-down-near-window",
@@ -2279,7 +2484,8 @@
     "sentence": "Il ___assoit près de la fenêtre.",
     "translation": "He sits down near the window.",
     "answer": "s'",
-    "options": ["s'", "m'", "t'"]
+    "options": ["s'", "m'", "t'"],
+    "topics": ["home"]
   },
   {
     "id": "gap.we-re-getting-married-this-summer",
@@ -2289,7 +2495,8 @@
     "translation": "We're getting married this summer.",
     "answer": "nous",
     "options": ["nous", "vous", "se"],
-    "orders": ["Cet été nous nous marions."]
+    "orders": ["Cet été nous nous marions."],
+    "topics": ["people"]
   },
   {
     "id": "gap.are-you-washing-your-hands",
@@ -2298,7 +2505,8 @@
     "sentence": "Vous ___ lavez les mains ?",
     "translation": "Are you washing your hands?",
     "answer": "vous",
-    "options": ["vous", "nous", "se"]
+    "options": ["vous", "nous", "se"],
+    "topics": ["body"]
   },
   {
     "id": "gap.my-brothers-hiding-in-garden",
@@ -2307,7 +2515,8 @@
     "sentence": "Mes frères ___ cachent dans le jardin.",
     "translation": "My brothers are hiding in the garden.",
     "answer": "se",
-    "options": ["se", "nous", "vous"]
+    "options": ["se", "nous", "vous"],
+    "topics": ["nature", "people"]
   },
   {
     "id": "gap.i-apologise-for-delay",
@@ -2316,7 +2525,8 @@
     "sentence": "Je ___excuse pour le retard.",
     "translation": "I apologise for the delay.",
     "answer": "m'",
-    "options": ["m'", "t'", "s'"]
+    "options": ["m'", "t'", "s'"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.yesterday-saw-film",
@@ -2325,7 +2535,8 @@
     "sentence": "Hier, j'ai ___ un film.",
     "translation": "Yesterday I saw a film.",
     "answer": "vu",
-    "options": ["vu", "vois", "voir"]
+    "options": ["vu", "vois", "voir"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.she-left-morning",
@@ -2335,7 +2546,8 @@
     "translation": "She left this morning.",
     "answer": "est",
     "options": ["est", "a", "sont"],
-    "orders": ["Ce matin elle est partie."]
+    "orders": ["Ce matin elle est partie."],
+    "topics": ["travel"]
   },
   {
     "id": "gap.we-took-train",
@@ -2344,7 +2556,8 @@
     "sentence": "Nous avons ___ le train.",
     "translation": "We took the train.",
     "answer": "pris",
-    "options": ["pris", "prenons", "prendre"]
+    "options": ["pris", "prenons", "prendre"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.they-arrived-late",
@@ -2353,7 +2566,8 @@
     "sentence": "Ils ___ arrivés en retard.",
     "translation": "They arrived late.",
     "answer": "sont",
-    "options": ["sont", "ont", "est"]
+    "options": ["sont", "ont", "est"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.did-you-read-my-message",
@@ -2362,7 +2576,8 @@
     "sentence": "Tu as ___ mon message ?",
     "translation": "Did you read my message?",
     "answer": "lu",
-    "options": ["lu", "lis", "lire"]
+    "options": ["lu", "lis", "lire"],
+    "topics": ["people"]
   },
   {
     "id": "gap.my-brother-fell-over-street",
@@ -2371,7 +2586,8 @@
     "sentence": "Mon frère ___ tombé dans la rue.",
     "translation": "My brother fell over in the street.",
     "answer": "est",
-    "options": ["est", "a", "sont"]
+    "options": ["est", "a", "sont"],
+    "topics": ["town"]
   },
   {
     "id": "gap.did-you-tell-truth",
@@ -2389,7 +2605,8 @@
     "sentence": "Nous ___ allés chez ma grand-mère.",
     "translation": "We went to my grandmother's.",
     "answer": "sommes",
-    "options": ["sommes", "avons", "êtes"]
+    "options": ["sommes", "avons", "êtes"],
+    "topics": ["people", "travel"]
   },
   {
     "id": "gap.he-wrote-letter",
@@ -2407,7 +2624,8 @@
     "sentence": "Elle a ___ la porte.",
     "translation": "She opened the door.",
     "answer": "ouvert",
-    "options": ["ouvert", "ouvre", "ouvrir"]
+    "options": ["ouvert", "ouvre", "ouvrir"],
+    "topics": ["home"]
   },
   {
     "id": "gap.i-ate-at-restaurant",
@@ -2416,7 +2634,8 @@
     "sentence": "J'ai ___ au restaurant.",
     "translation": "I ate at the restaurant.",
     "answer": "mangé",
-    "options": ["mangé", "mange", "manger"]
+    "options": ["mangé", "mange", "manger"],
+    "topics": ["food", "town"]
   },
   {
     "id": "gap.she-came-with-her-brother",
@@ -2425,7 +2644,8 @@
     "sentence": "Elle ___ venue avec son frère.",
     "translation": "She came with her brother.",
     "answer": "est",
-    "options": ["est", "a", "sont"]
+    "options": ["est", "a", "sont"],
+    "topics": ["people"]
   },
   {
     "id": "gap.she-finished-her-book",
@@ -2434,7 +2654,8 @@
     "sentence": "Elle a ___ son livre.",
     "translation": "She finished her book.",
     "answer": "fini",
-    "options": ["fini", "finit", "finir"]
+    "options": ["fini", "finit", "finir"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.they-stayed-at-home",
@@ -2443,7 +2664,8 @@
     "sentence": "Ils ___ restés à la maison.",
     "translation": "They stayed at home.",
     "answer": "sont",
-    "options": ["sont", "ont", "est"]
+    "options": ["sont", "ont", "est"],
+    "topics": ["home"]
   },
   {
     "id": "gap.did-you-sleep-well",
@@ -2452,7 +2674,8 @@
     "sentence": "Tu ___ bien dormi ?",
     "translation": "Did you sleep well?",
     "answer": "as",
-    "options": ["as", "es", "a"]
+    "options": ["as", "es", "a"],
+    "topics": ["body"]
   },
   {
     "id": "gap.did-you-go-out-last-night",
@@ -2461,7 +2684,8 @@
     "sentence": "Tu ___ sorti hier soir ?",
     "translation": "Did you go out last night?",
     "answer": "es",
-    "options": ["es", "as", "a"]
+    "options": ["es", "as", "a"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.they-made-cake",
@@ -2470,7 +2694,8 @@
     "sentence": "Ils ont ___ un gâteau.",
     "translation": "They made a cake.",
     "answer": "fait",
-    "options": ["fait", "font", "faire"]
+    "options": ["fait", "font", "faire"],
+    "topics": ["food"]
   },
   {
     "id": "gap.i-m-drinking-glass-of-water",
@@ -2479,7 +2704,8 @@
     "sentence": "Je bois un verre d'___.",
     "translation": "I'm drinking a glass of water.",
     "answer": "eau",
-    "options": ["eau", "école", "idée"]
+    "options": ["eau", "école", "idée"],
+    "topics": ["food"]
   },
   {
     "id": "gap.dog-barking-garden",
@@ -2488,7 +2714,8 @@
     "sentence": "Le ___ aboie dans le jardin.",
     "translation": "The dog is barking in the garden.",
     "answer": "chien",
-    "options": ["chien", "livre", "lit"]
+    "options": ["chien", "livre", "lit"],
+    "topics": ["nature", "home"]
   },
   {
     "id": "gap.we-live-big-house",
@@ -2497,7 +2724,8 @@
     "sentence": "Nous habitons dans une grande ___.",
     "translation": "We live in a big house.",
     "answer": "maison",
-    "options": ["maison", "faim", "colère"]
+    "options": ["maison", "faim", "colère"],
+    "topics": ["home"]
   },
   {
     "id": "gap.my-father-drives-red-car",
@@ -2506,7 +2734,8 @@
     "sentence": "Mon père conduit une ___ rouge.",
     "translation": "My father drives a red car.",
     "answer": "voiture",
-    "options": ["voiture", "faim", "vérité"]
+    "options": ["voiture", "faim", "vérité"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.i-m-hungry-want-eat-something",
@@ -2515,7 +2744,8 @@
     "sentence": "J'ai faim, je veux ___ quelque chose.",
     "translation": "I'm hungry, I want to eat something.",
     "answer": "manger",
-    "options": ["manger", "dormir", "tomber"]
+    "options": ["manger", "dormir", "tomber"],
+    "topics": ["food", "body"]
   },
   {
     "id": "gap.i-m-very-tired-need-sleep",
@@ -2524,7 +2754,8 @@
     "sentence": "Je suis très fatigué, j'ai besoin de ___.",
     "translation": "I'm very tired, I need to sleep.",
     "answer": "dormir",
-    "options": ["dormir", "mentir", "vendre"]
+    "options": ["dormir", "mentir", "vendre"],
+    "topics": ["body"]
   },
   {
     "id": "gap.like-reading-newspaper-morning",
@@ -2533,7 +2764,8 @@
     "sentence": "J'aime ___ le journal le matin.",
     "translation": "I like reading the newspaper in the morning.",
     "answer": "lire",
-    "options": ["lire", "boire", "tuer"]
+    "options": ["lire", "boire", "tuer"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.morning-drink-coffee-milk",
@@ -2542,7 +2774,8 @@
     "sentence": "Le matin, je bois un ___ avec du lait.",
     "translation": "In the morning, I drink a coffee with milk.",
     "answer": "café",
-    "options": ["café", "lit", "chien"]
+    "options": ["café", "lit", "chien"],
+    "topics": ["food"]
   },
   {
     "id": "gap.can-you-close-door-please-it-s-cold",
@@ -2551,7 +2784,8 @@
     "sentence": "Tu peux fermer la ___, s'il te plaît ? Il fait froid.",
     "translation": "Can you close the door, please? It's cold.",
     "answer": "porte",
-    "options": ["porte", "faim", "vérité"]
+    "options": ["porte", "faim", "vérité"],
+    "topics": ["home", "nature"]
   },
   {
     "id": "gap.book-has-three-hundred-pages",
@@ -2560,7 +2794,8 @@
     "sentence": "Ce ___ a trois cents pages.",
     "translation": "This book has three hundred pages.",
     "answer": "livre",
-    "options": ["livre", "chien", "café"]
+    "options": ["livre", "chien", "café"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.she-s-smiling-because-she-s-happy",
@@ -2569,7 +2804,8 @@
     "sentence": "Elle sourit parce qu'elle est ___.",
     "translation": "She's smiling because she's happy.",
     "answer": "heureuse",
-    "options": ["heureuse", "malade", "inquiète"]
+    "options": ["heureuse", "malade", "inquiète"],
+    "topics": ["people"]
   },
   {
     "id": "gap.evening-read-bed",
@@ -2578,7 +2814,8 @@
     "sentence": "Le soir, je lis dans mon ___.",
     "translation": "In the evening, I read in bed.",
     "answer": "lit",
-    "options": ["lit", "nez", "mur"]
+    "options": ["lit", "nez", "mur"],
+    "topics": ["home", "free-time"]
   },
   {
     "id": "gap.seven-days-week",
@@ -2587,7 +2824,8 @@
     "sentence": "Il y a sept jours dans une ___.",
     "translation": "There are seven days in a week.",
     "answer": "semaine",
-    "options": ["semaine", "maison", "voiture"]
+    "options": ["semaine", "maison", "voiture"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.i-m-going-market-buy-vegetables",
@@ -2596,7 +2834,8 @@
     "sentence": "Je vais au marché pour ___ des légumes.",
     "translation": "I'm going to the market to buy vegetables.",
     "answer": "acheter",
-    "options": ["acheter", "dormir", "mourir"]
+    "options": ["acheter", "dormir", "mourir"],
+    "topics": ["shopping", "food"]
   },
   {
     "id": "gap.my-grandfather-ninety-he-s-very-old",
@@ -2605,7 +2844,8 @@
     "sentence": "Mon grand-père a quatre-vingt-dix ans, il est très ___.",
     "translation": "My grandfather is ninety, he's very old.",
     "answer": "vieux",
-    "options": ["vieux", "jeune", "propre"]
+    "options": ["vieux", "jeune", "propre"],
+    "topics": ["people"]
   },
   {
     "id": "gap.he-writes-his-left-hand",
@@ -2614,7 +2854,8 @@
     "sentence": "Il écrit de la ___ gauche.",
     "translation": "He writes with his left hand.",
     "answer": "main",
-    "options": ["main", "porte", "table"]
+    "options": ["main", "porte", "table"],
+    "topics": ["body"]
   },
   {
     "id": "gap.drink-tea-little-sugar",
@@ -2623,7 +2864,8 @@
     "sentence": "Je bois du ___ avec un peu de sucre.",
     "translation": "I drink tea with a little sugar.",
     "answer": "thé",
-    "options": ["thé", "mur", "nez"]
+    "options": ["thé", "mur", "nez"],
+    "topics": ["food"]
   },
   {
     "id": "gap.i-ve-lost-house-key-can-t-get",
@@ -2632,7 +2874,8 @@
     "sentence": "J'ai perdu la ___ de la maison, je ne peux pas entrer.",
     "translation": "I've lost the house key, I can't get in.",
     "answer": "clé",
-    "options": ["clé", "honte", "lune"]
+    "options": ["clé", "honte", "lune"],
+    "topics": ["home"]
   },
   {
     "id": "gap.open-window-let-some-air",
@@ -2641,7 +2884,8 @@
     "sentence": "Ouvre la ___ pour faire entrer un peu d'air.",
     "translation": "Open the window to let some air in.",
     "answer": "fenêtre",
-    "options": ["fenêtre", "lune", "reine"]
+    "options": ["fenêtre", "lune", "reine"],
+    "topics": ["home"]
   },
   {
     "id": "gap.cat-sleeping-on-sofa-purring",
@@ -2650,7 +2894,8 @@
     "sentence": "Le ___ dort sur le canapé et ronronne.",
     "translation": "The cat is sleeping on the sofa and purring.",
     "answer": "chat",
-    "options": ["chat", "mur", "nord"]
+    "options": ["chat", "mur", "nord"],
+    "topics": ["home", "nature"]
   },
   {
     "id": "gap.she-loves-singing-shower",
@@ -2659,7 +2904,8 @@
     "sentence": "Elle adore ___ sous la douche.",
     "translation": "She loves singing in the shower.",
     "answer": "chanter",
-    "options": ["chanter", "vendre", "conduire"]
+    "options": ["chanter", "vendre", "conduire"],
+    "topics": ["free-time", "home"]
   },
   {
     "id": "gap.baby-hungry-so-he-starts-cry",
@@ -2668,7 +2914,8 @@
     "sentence": "Le bébé a faim, alors il commence à ___.",
     "translation": "The baby is hungry, so he starts to cry.",
     "answer": "pleurer",
-    "options": ["pleurer", "conduire", "vendre"]
+    "options": ["pleurer", "conduire", "vendre"],
+    "topics": ["people", "food"]
   },
   {
     "id": "gap.fridge-empty-we-need-go-shopping",
@@ -2677,7 +2924,8 @@
     "sentence": "Le frigo est ___, il faut faire les courses.",
     "translation": "The fridge is empty, we need to go shopping.",
     "answer": "vide",
-    "options": ["vide", "jaloux", "marié"]
+    "options": ["vide", "jaloux", "marié"],
+    "topics": ["home", "shopping"]
   },
   {
     "id": "gap.summer-we-swim-sea",
@@ -2686,7 +2934,8 @@
     "sentence": "En été, nous nageons dans la ___.",
     "translation": "In summer, we swim in the sea.",
     "answer": "mer",
-    "options": ["mer", "honte", "reine"]
+    "options": ["mer", "honte", "reine"],
+    "topics": ["free-time", "nature"]
   },
   {
     "id": "gap.bottle-of-red-wine-please",
@@ -2695,7 +2944,8 @@
     "sentence": "Une bouteille de ___ rouge, s'il vous plaît.",
     "translation": "A bottle of red wine, please.",
     "answer": "vin",
-    "options": ["vin", "nez", "mur"]
+    "options": ["vin", "nez", "mur"],
+    "topics": ["food"]
   },
   {
     "id": "gap.shop-going-close-8-p-m",
@@ -2704,7 +2954,8 @@
     "sentence": "Le magasin va ___ à vingt heures.",
     "translation": "The shop is going to close at 8 p.m.",
     "answer": "fermer",
-    "options": ["fermer", "pleurer", "mentir"]
+    "options": ["fermer", "pleurer", "mentir"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.breakfast-most-important-meal-of-day",
@@ -2713,7 +2964,8 @@
     "sentence": "Le petit-déjeuner est le ___ le plus important de la journée.",
     "translation": "Breakfast is the most important meal of the day.",
     "answer": "repas",
-    "options": ["repas", "nez", "trou"]
+    "options": ["repas", "nez", "trou"],
+    "topics": ["food"]
   },
   {
     "id": "gap.tgv-very-fast-train",
@@ -2722,7 +2974,8 @@
     "sentence": "Le TGV est un train très ___.",
     "translation": "The TGV is a very fast train.",
     "answer": "rapide",
-    "options": ["rapide", "bavard", "amoureux"]
+    "options": ["rapide", "bavard", "amoureux"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.my-teeth-hurt-have-go-dentist",
@@ -2731,7 +2984,8 @@
     "sentence": "J'ai mal aux ___, je dois aller chez le dentiste.",
     "translation": "My teeth hurt, I have to go to the dentist.",
     "answer": "dents",
-    "options": ["dents", "lunes", "reines"]
+    "options": ["dents", "lunes", "reines"],
+    "topics": ["body"]
   },
   {
     "id": "gap.shop-sells-shoes-clothes",
@@ -2741,7 +2995,8 @@
     "translation": "This shop sells shoes and clothes.",
     "answer": "magasin",
     "options": ["magasin", "nez", "vent"],
-    "orders": ["Ce magasin vend des vêtements et des chaussures."]
+    "orders": ["Ce magasin vend des vêtements et des chaussures."],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.put-butter-on-my-bread",
@@ -2750,7 +3005,8 @@
     "sentence": "Je mets du ___ sur mon pain.",
     "translation": "I put butter on my bread.",
     "answer": "beurre",
-    "options": ["beurre", "sable", "taux"]
+    "options": ["beurre", "sable", "taux"],
+    "topics": ["food"]
   },
   {
     "id": "gap.before-trip-pack-my-suitcase",
@@ -2759,7 +3015,8 @@
     "sentence": "Avant le voyage, je fais ma ___.",
     "translation": "Before the trip, I pack my suitcase.",
     "answer": "valise",
-    "options": ["valise", "poule", "croix"]
+    "options": ["valise", "poule", "croix"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.take-umbrella-it-s-going-rain",
@@ -2768,7 +3025,8 @@
     "sentence": "Prends un parapluie, il va ___.",
     "translation": "Take an umbrella, it's going to rain.",
     "answer": "pleuvoir",
-    "options": ["pleuvoir", "livrer", "enterrer"]
+    "options": ["pleuvoir", "livrer", "enterrer"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.forgot-my-wallet-have-no-money-on-me",
@@ -2777,7 +3035,8 @@
     "sentence": "J'ai oublié mon ___, je n'ai pas d'argent sur moi.",
     "translation": "I forgot my wallet, I have no money on me.",
     "answer": "portefeuille",
-    "options": ["portefeuille", "sommet", "cercle"]
+    "options": ["portefeuille", "sommet", "cercle"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.flowers-grow-spring",
@@ -2786,7 +3045,8 @@
     "sentence": "Les fleurs poussent au ___.",
     "translation": "Flowers grow in spring.",
     "answer": "printemps",
-    "options": ["printemps", "loyer", "beurre"]
+    "options": ["printemps", "loyer", "beurre"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.can-borrow-your-bike",
@@ -2795,7 +3055,8 @@
     "sentence": "Est-ce que je peux ___ ton vélo ?",
     "translation": "Can I borrow your bike?",
     "answer": "emprunter",
-    "options": ["emprunter", "enterrer", "guérir"]
+    "options": ["emprunter", "enterrer", "guérir"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.museum-you-can-see-famous-paintings",
@@ -2804,7 +3065,8 @@
     "sentence": "Au ___, on peut voir des tableaux célèbres.",
     "translation": "At the museum, you can see famous paintings.",
     "answer": "musée",
-    "options": ["musée", "loyer", "sable"]
+    "options": ["musée", "loyer", "sable"],
+    "topics": ["town", "free-time"]
   },
   {
     "id": "gap.child-ill-he-has-fever",
@@ -2813,7 +3075,8 @@
     "sentence": "L'enfant est malade, il a de la ___.",
     "translation": "The child is ill, he has a fever.",
     "answer": "fièvre",
-    "options": ["fièvre", "croix", "légende"]
+    "options": ["fièvre", "croix", "légende"],
+    "topics": ["body", "people"]
   },
   {
     "id": "gap.ripe-bananas-yellow",
@@ -2822,7 +3085,8 @@
     "sentence": "Les bananes mûres sont ___.",
     "translation": "Ripe bananas are yellow.",
     "answer": "jaunes",
-    "options": ["jaunes", "dignes", "incapables"]
+    "options": ["jaunes", "dignes", "incapables"],
+    "topics": ["food"]
   },
   {
     "id": "gap.put-little-olive-oil-pan",
@@ -2831,7 +3095,8 @@
     "sentence": "Mets un peu d'___ d'olive dans la poêle.",
     "translation": "Put a little olive oil in the pan.",
     "answer": "huile",
-    "options": ["huile", "aube", "épaule"]
+    "options": ["huile", "aube", "épaule"],
+    "topics": ["food", "home"]
   },
   {
     "id": "gap.it-s-dark-turn-on-light-please",
@@ -2840,7 +3105,8 @@
     "sentence": "Il fait sombre, allume la ___, s'il te plaît.",
     "translation": "It's dark, turn on the light, please.",
     "answer": "lumière",
-    "options": ["lumière", "honte", "pluie"]
+    "options": ["lumière", "honte", "pluie"],
+    "topics": ["home"]
   },
   {
     "id": "gap.start-work-eight-every-morning",
@@ -2849,7 +3115,8 @@
     "sentence": "Je commence le ___ à huit heures tous les matins.",
     "translation": "I start work at eight every morning.",
     "answer": "boulot",
-    "options": ["boulot", "nuage", "genou"]
+    "options": ["boulot", "nuage", "genou"],
+    "topics": ["work"]
   },
   {
     "id": "gap.train-has-twenty-minute-delay",
@@ -2858,7 +3125,8 @@
     "sentence": "Le train a vingt minutes de ___.",
     "translation": "The train has a twenty-minute delay.",
     "answer": "retard",
-    "options": ["retard", "fromage", "plafond"]
+    "options": ["retard", "fromage", "plafond"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.i-m-habit-of-drinking-coffee-morning",
@@ -2867,7 +3135,8 @@
     "sentence": "J'ai l'___ de boire un café le matin.",
     "translation": "I'm in the habit of drinking a coffee in the morning.",
     "answer": "habitude",
-    "options": ["habitude", "épaule", "oreille"]
+    "options": ["habitude", "épaule", "oreille"],
+    "topics": ["food"]
   },
   {
     "id": "gap.my-phone-was-off-didn-t-hear-your-call",
@@ -2876,7 +3145,8 @@
     "sentence": "Mon téléphone était éteint, je n'ai pas entendu ton ___.",
     "translation": "My phone was off, I didn't hear your call.",
     "answer": "appel",
-    "options": ["appel", "nez", "coude"]
+    "options": ["appel", "nez", "coude"],
+    "topics": ["people"]
   },
   {
     "id": "gap.actors-bow-audience-on-stage",
@@ -2885,7 +3155,8 @@
     "sentence": "Les acteurs saluent le public sur ___.",
     "translation": "The actors bow to the audience on stage.",
     "answer": "scène",
-    "options": ["scène", "dette", "barbe"]
+    "options": ["scène", "dette", "barbe"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.police-have-opened-investigation-into-theft",
@@ -2894,7 +3165,8 @@
     "sentence": "La police a ouvert une ___ sur le vol.",
     "translation": "The police have opened an investigation into the theft.",
     "answer": "enquête",
-    "options": ["enquête", "barbe", "neige"]
+    "options": ["enquête", "barbe", "neige"],
+    "topics": ["town"]
   },
   {
     "id": "gap.we-had-picnic-on-edge-of-river",
@@ -2903,7 +3175,8 @@
     "sentence": "Nous avons pique-niqué au ___ de la rivière.",
     "translation": "We had a picnic on the edge of the river.",
     "answer": "bord",
-    "options": ["bord", "cou", "poids"]
+    "options": ["bord", "cou", "poids"],
+    "topics": ["free-time", "nature"]
   },
   {
     "id": "gap.you-seem-tired-did-you-sleep-badly",
@@ -2912,7 +3185,8 @@
     "sentence": "Tu ___ fatigué, tu as mal dormi ?",
     "translation": "You seem tired, did you sleep badly?",
     "answer": "sembles",
-    "options": ["sembles", "creuses", "ranges"]
+    "options": ["sembles", "creuses", "ranges"],
+    "topics": ["body"]
   },
   {
     "id": "gap.hate-cold-prefer-summer",
@@ -2921,7 +3195,8 @@
     "sentence": "Je ___ le froid, je préfère l'été.",
     "translation": "I hate the cold, I prefer summer.",
     "answer": "déteste",
-    "options": ["déteste", "creuse", "mords"]
+    "options": ["déteste", "creuse", "mords"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.cat-disappeared-for-three-days-then-it-came-back",
@@ -2930,7 +3205,8 @@
     "sentence": "Le chat a ___ pendant trois jours, puis il est revenu.",
     "translation": "The cat disappeared for three days, then it came back.",
     "answer": "disparu",
-    "options": ["disparu", "loué", "rangé"]
+    "options": ["disparu", "loué", "rangé"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.she-looks-lot-like-her-mother",
@@ -2939,7 +3215,8 @@
     "sentence": "Elle ___ beaucoup à sa mère.",
     "translation": "She looks a lot like her mother.",
     "answer": "ressemble",
-    "options": ["ressemble", "nage", "creuse"]
+    "options": ["ressemble", "nage", "creuse"],
+    "topics": ["people"]
   },
   {
     "id": "gap.you-can-put-your-bag-down-on-chair",
@@ -2948,7 +3225,8 @@
     "sentence": "Tu peux ___ ton sac sur la chaise.",
     "translation": "You can put your bag down on the chair.",
     "answer": "poser",
-    "options": ["poser", "punir", "respirer"]
+    "options": ["poser", "punir", "respirer"],
+    "topics": ["home"]
   },
   {
     "id": "gap.swear-you-didn-t-say-anything",
@@ -2966,7 +3244,8 @@
     "sentence": "Je suis ___, je ne voulais pas te faire mal.",
     "translation": "I'm sorry, I didn't mean to hurt you.",
     "answer": "désolé",
-    "options": ["désolé", "vert", "gratuit"]
+    "options": ["désolé", "vert", "gratuit"],
+    "topics": ["people"]
   },
   {
     "id": "gap.haven-t-seen-him-for-long-time",
@@ -2984,7 +3263,8 @@
     "sentence": "J'aime les fruits, ___ les fraises.",
     "translation": "I like fruit, especially strawberries.",
     "answer": "surtout",
-    "options": ["surtout", "longtemps", "hier"]
+    "options": ["surtout", "longtemps", "hier"],
+    "topics": ["food"]
   },
   {
     "id": "gap.lights-turn-left-then-go-straight-on",
@@ -2993,7 +3273,8 @@
     "sentence": "Au feu, tourne à ___, puis continue tout droit.",
     "translation": "At the lights, turn left, then go straight on.",
     "answer": "gauche",
-    "options": ["gauche", "triste", "vide"]
+    "options": ["gauche", "triste", "vide"],
+    "topics": ["town"]
   },
   {
     "id": "gap.wall-too-high-can-t-jump-over-it",
@@ -3002,7 +3283,8 @@
     "sentence": "Ce mur est trop ___, je ne peux pas sauter par-dessus.",
     "translation": "This wall is too high, I can't jump over it.",
     "answer": "haut",
-    "options": ["haut", "gratuit", "honnête"]
+    "options": ["haut", "gratuit", "honnête"],
+    "topics": ["town"]
   },
   {
     "id": "gap.he-isn-t-here-suppose-he-s-ill",
@@ -3011,7 +3293,8 @@
     "sentence": "Il n'est pas là, je ___ qu'il est malade.",
     "translation": "He isn't here, I suppose he's ill.",
     "answer": "suppose",
-    "options": ["suppose", "coupe", "lave"]
+    "options": ["suppose", "coupe", "lave"],
+    "topics": ["body"]
   },
   {
     "id": "gap.on-saturdays-sundays-don-t-work-it-s-weekend",
@@ -3020,7 +3303,8 @@
     "sentence": "Le ___ et le dimanche, je ne travaille pas : c'est le week-end.",
     "translation": "On Saturdays and Sundays I don't work: it's the weekend.",
     "answer": "samedi",
-    "options": ["samedi", "doigt", "chapeau"]
+    "options": ["samedi", "doigt", "chapeau"],
+    "topics": ["free-time", "work"]
   },
   {
     "id": "gap.corsica-island-mediterranean",
@@ -3029,7 +3313,8 @@
     "sentence": "La Corse est une ___ de la Méditerranée.",
     "translation": "Corsica is an island in the Mediterranean.",
     "answer": "île",
-    "options": ["île", "chemise", "douche"]
+    "options": ["île", "chemise", "douche"],
+    "topics": ["travel", "nature"]
   },
   {
     "id": "gap.fish-swimming-its-bowl",
@@ -3038,7 +3323,8 @@
     "sentence": "Le ___ nage dans son bocal.",
     "translation": "The fish is swimming in its bowl.",
     "answer": "poisson",
-    "options": ["poisson", "chapeau", "pantalon"]
+    "options": ["poisson", "chapeau", "pantalon"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.he-cut-his-finger-while-preparing-vegetables",
@@ -3047,7 +3333,8 @@
     "sentence": "Il s'est coupé le ___ en préparant les légumes.",
     "translation": "He cut his finger while preparing the vegetables.",
     "answer": "doigt",
-    "options": ["doigt", "lycée", "succès"]
+    "options": ["doigt", "lycée", "succès"],
+    "topics": ["food", "body"]
   },
   {
     "id": "gap.after-sport-he-drinks-bottle-of-water",
@@ -3056,7 +3343,8 @@
     "sentence": "Après le sport, il boit une ___ d'eau.",
     "translation": "After sport, he drinks a bottle of water.",
     "answer": "bouteille",
-    "options": ["bouteille", "chaise", "plage"]
+    "options": ["bouteille", "chaise", "plage"],
+    "topics": ["free-time", "food"]
   },
   {
     "id": "gap.for-my-sister-s-birthday-made-chocolate-cake",
@@ -3065,7 +3353,8 @@
     "sentence": "Pour l'anniversaire de ma sœur, j'ai fait un ___ au chocolat.",
     "translation": "For my sister's birthday, I made a chocolate cake.",
     "answer": "gâteau",
-    "options": ["gâteau", "cou", "terrain"]
+    "options": ["gâteau", "cou", "terrain"],
+    "topics": ["food", "people"]
   },
   {
     "id": "gap.it-s-very-hot-put-on-hat-protect-yourself-from-sun",
@@ -3074,7 +3363,8 @@
     "sentence": "Il fait très chaud, mets un ___ pour te protéger du soleil.",
     "translation": "It's very hot, put on a hat to protect yourself from the sun.",
     "answer": "chapeau",
-    "options": ["chapeau", "doigt", "cou"]
+    "options": ["chapeau", "doigt", "cou"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.summer-we-go-beach-swim",
@@ -3083,7 +3373,8 @@
     "sentence": "En été, on va à la ___ pour se baigner.",
     "translation": "In summer, we go to the beach to swim.",
     "answer": "plage",
-    "options": ["plage", "chemise", "chaise"]
+    "options": ["plage", "chemise", "chaise"],
+    "topics": ["travel", "free-time"]
   },
   {
     "id": "gap.puddles-everywhere-after-rain",
@@ -3092,7 +3383,8 @@
     "sentence": "Il y a des flaques partout après la ___.",
     "translation": "There are puddles everywhere after the rain.",
     "answer": "pluie",
-    "options": ["pluie", "chemise", "poche"]
+    "options": ["pluie", "chemise", "poche"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.children-making-snowman",
@@ -3101,7 +3393,8 @@
     "sentence": "Les enfants font un bonhomme de ___.",
     "translation": "The children are making a snowman.",
     "answer": "neige",
-    "options": ["neige", "chaise", "viande"]
+    "options": ["neige", "chaise", "viande"],
+    "topics": ["free-time", "nature"]
   },
   {
     "id": "gap.bird-singing-tree-outside-my-window",
@@ -3110,7 +3403,8 @@
     "sentence": "Un ___ chante dans l'arbre devant ma fenêtre.",
     "translation": "A bird is singing in the tree outside my window.",
     "answer": "oiseau",
-    "options": ["oiseau", "pantalon", "gâteau"]
+    "options": ["oiseau", "pantalon", "gâteau"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.cat-climbed-top-of-tree",
@@ -3119,7 +3413,8 @@
     "sentence": "Le chat est monté en haut de l'___.",
     "translation": "The cat climbed to the top of the tree.",
     "answer": "arbre",
-    "options": ["arbre", "odeur", "espoir"]
+    "options": ["arbre", "odeur", "espoir"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.put-keys-my-pocket",
@@ -3128,7 +3423,8 @@
     "sentence": "J'ai mis les clés dans ma ___.",
     "translation": "I put the keys in my pocket.",
     "answer": "poche",
-    "options": ["poche", "viande", "joie"]
+    "options": ["poche", "viande", "joie"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.sit-on-chair",
@@ -3137,7 +3433,8 @@
     "sentence": "Assieds-toi sur cette ___.",
     "translation": "Sit on this chair.",
     "answer": "chaise",
-    "options": ["chaise", "pluie", "joie"]
+    "options": ["chaise", "pluie", "joie"],
+    "topics": ["home"]
   },
   {
     "id": "gap.open-window-we-can-t-breathe-here-any-more",
@@ -3146,7 +3443,8 @@
     "sentence": "Ouvre la fenêtre, on ne peut plus ___ ici !",
     "translation": "Open the window, we can't breathe in here any more!",
     "answer": "respirer",
-    "options": ["respirer", "réparer", "attraper"]
+    "options": ["respirer", "réparer", "attraper"],
+    "topics": ["home"]
   },
   {
     "id": "gap.these-clothes-need-washing-they-re-dirty",
@@ -3155,7 +3453,8 @@
     "sentence": "Il faut ___ ces vêtements, ils sont sales.",
     "translation": "These clothes need washing, they're dirty.",
     "answer": "laver",
-    "options": ["laver", "traverser", "raconter"]
+    "options": ["laver", "traverser", "raconter"],
+    "topics": ["home"]
   },
   {
     "id": "gap.look-left-right-before-crossing-road",
@@ -3164,7 +3463,8 @@
     "sentence": "Regarde à gauche et à droite avant de ___ la rue.",
     "translation": "Look left and right before crossing the road.",
     "answer": "traverser",
-    "options": ["traverser", "embrasser", "respirer"]
+    "options": ["traverser", "embrasser", "respirer"],
+    "topics": ["town"]
   },
   {
     "id": "gap.pass-me-knife-cut-bread",
@@ -3173,7 +3473,8 @@
     "sentence": "Passe-moi le couteau pour ___ le pain.",
     "translation": "Pass me the knife to cut the bread.",
     "answer": "couper",
-    "options": ["couper", "marier", "réveiller"]
+    "options": ["couper", "marier", "réveiller"],
+    "topics": ["food"]
   },
   {
     "id": "gap.elephant-huge-animal",
@@ -3182,7 +3483,8 @@
     "sentence": "Un éléphant est un animal ___.",
     "translation": "An elephant is a huge animal.",
     "answer": "énorme",
-    "options": ["énorme", "coupable", "honnête"]
+    "options": ["énorme", "coupable", "honnête"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.spring-leaves-on-trees-green",
@@ -3191,7 +3493,8 @@
     "sentence": "Au printemps, les feuilles des arbres sont ___.",
     "translation": "In spring, the leaves on the trees are green.",
     "answer": "vertes",
-    "options": ["vertes", "coupables", "honnêtes"]
+    "options": ["vertes", "coupables", "honnêtes"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.after-ten-hours-of-work-i-m-very-tired",
@@ -3200,7 +3503,8 @@
     "sentence": "Après dix heures de travail, je suis très ___.",
     "translation": "After ten hours of work, I'm very tired.",
     "answer": "fatigué",
-    "options": ["fatigué", "bleu", "coupable"]
+    "options": ["fatigué", "bleu", "coupable"],
+    "topics": ["work", "body"]
   },
   {
     "id": "gap.missed-bus-but-fortunately-friend-gave-me-lift",
@@ -3209,7 +3513,8 @@
     "sentence": "J'ai raté le bus, mais ___ un ami m'a emmené en voiture.",
     "translation": "I missed the bus, but fortunately a friend gave me a lift.",
     "answer": "heureusement",
-    "options": ["heureusement", "environ", "longtemps"]
+    "options": ["heureusement", "environ", "longtemps"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.make-omelette-you-have-break-eggs",
@@ -3218,7 +3523,8 @@
     "sentence": "Pour faire une omelette, il faut casser des ___.",
     "translation": "To make an omelette, you have to break eggs.",
     "answer": "œufs",
-    "options": ["œufs", "gants", "tatouages"]
+    "options": ["œufs", "gants", "tatouages"],
+    "topics": ["food"]
   },
   {
     "id": "gap.put-milk-fridge-so-it-stays-fresh",
@@ -3227,7 +3533,8 @@
     "sentence": "Mets le lait dans le ___ pour qu'il reste frais.",
     "translation": "Put the milk in the fridge so it stays fresh.",
     "answer": "frigo",
-    "options": ["frigo", "stylo", "drapeau"]
+    "options": ["frigo", "stylo", "drapeau"],
+    "topics": ["food", "home"]
   },
   {
     "id": "gap.can-you-pass-me-pen-have-sign-paper",
@@ -3236,7 +3543,8 @@
     "sentence": "Tu peux me passer un ___ ? Je dois signer ce papier.",
     "translation": "Can you pass me a pen? I have to sign this paper.",
     "answer": "stylo",
-    "options": ["stylo", "lion", "canard"]
+    "options": ["stylo", "lion", "canard"],
+    "topics": ["work"]
   },
   {
     "id": "gap.sushi-made-rice-fish",
@@ -3245,7 +3553,8 @@
     "sentence": "Les sushis sont faits avec du ___ et du poisson.",
     "translation": "Sushi is made with rice and fish.",
     "answer": "riz",
-    "options": ["riz", "métal", "plastique"]
+    "options": ["riz", "métal", "plastique"],
+    "topics": ["food"]
   },
   {
     "id": "gap.my-grandfather-has-long-white-beard",
@@ -3254,7 +3563,8 @@
     "sentence": "Mon grand-père a une longue ___ blanche.",
     "translation": "My grandfather has a long white beard.",
     "answer": "barbe",
-    "options": ["barbe", "dette", "noix"]
+    "options": ["barbe", "dette", "noix"],
+    "topics": ["people"]
   },
   {
     "id": "gap.travel-abroad-you-need-valid-passport",
@@ -3263,7 +3573,8 @@
     "sentence": "Pour voyager à l'étranger, il faut un ___ valide.",
     "translation": "To travel abroad, you need a valid passport.",
     "answer": "passeport",
-    "options": ["passeport", "canard", "tatouage"]
+    "options": ["passeport", "canard", "tatouage"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.cake-bakes-oven-for-forty-minutes",
@@ -3273,7 +3584,8 @@
     "translation": "The cake bakes in the oven for forty minutes.",
     "answer": "four",
     "options": ["four", "jouet", "drapeau"],
-    "orders": ["Le gâteau cuit pendant quarante minutes au four."]
+    "orders": ["Le gâteau cuit pendant quarante minutes au four."],
+    "topics": ["food", "home"]
   },
   {
     "id": "gap.after-shower-dry-myself-towel",
@@ -3282,7 +3594,8 @@
     "sentence": "Après la douche, je me sèche avec une ___.",
     "translation": "After the shower, I dry myself with a towel.",
     "answer": "serviette",
-    "options": ["serviette", "dinde", "colline"]
+    "options": ["serviette", "dinde", "colline"],
+    "topics": ["home", "body"]
   },
   {
     "id": "gap.children-feeding-bread-ducks-on-pond",
@@ -3291,7 +3604,8 @@
     "sentence": "Les enfants donnent du pain aux ___ sur l'étang.",
     "translation": "The children are feeding bread to the ducks on the pond.",
     "answer": "canards",
-    "options": ["canards", "stylos", "drapeaux"]
+    "options": ["canards", "stylos", "drapeaux"],
+    "topics": ["nature", "free-time"]
   },
   {
     "id": "gap.lift-out-of-order-take-stairs",
@@ -3300,7 +3614,8 @@
     "sentence": "L'ascenseur est en panne, prenez l'___.",
     "translation": "The lift is out of order, take the stairs.",
     "answer": "escalier",
-    "options": ["escalier", "impôt", "appétit"]
+    "options": ["escalier", "impôt", "appétit"],
+    "topics": ["home", "town"]
   },
   {
     "id": "gap.my-brother-learning-swim-swimming-pool",
@@ -3309,7 +3624,8 @@
     "sentence": "Mon frère apprend à ___ à la piscine.",
     "translation": "My brother is learning to swim at the swimming pool.",
     "answer": "nager",
-    "options": ["nager", "punir", "emporter"]
+    "options": ["nager", "punir", "emporter"],
+    "topics": ["free-time", "town"]
   },
   {
     "id": "gap.don-t-forget-turn-off-light-when-you-leave",
@@ -3318,7 +3634,8 @@
     "sentence": "N'oublie pas d'___ la lumière en partant.",
     "translation": "Don't forget to turn off the light when you leave.",
     "answer": "éteindre",
-    "options": ["éteindre", "enseigner", "exprimer"]
+    "options": ["éteindre", "enseigner", "exprimer"],
+    "topics": ["home"]
   },
   {
     "id": "gap.careful-dog-can-bite",
@@ -3327,7 +3644,8 @@
     "sentence": "Attention, ce chien peut ___ !",
     "translation": "Careful, this dog can bite!",
     "answer": "mordre",
-    "options": ["mordre", "rembourser", "enseigner"]
+    "options": ["mordre", "rembourser", "enseigner"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.can-you-lend-me-your-bike-i-ll-give-it-back-tomorrow",
@@ -3336,7 +3654,8 @@
     "sentence": "Tu peux me ___ ton vélo ? Je te le rends demain.",
     "translation": "Can you lend me your bike? I'll give it back tomorrow.",
     "answer": "prêter",
-    "options": ["prêter", "punir", "creuser"]
+    "options": ["prêter", "punir", "creuser"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.we-re-going-move-into-bigger-flat",
@@ -3345,7 +3664,8 @@
     "sentence": "Nous allons ___ dans un appartement plus grand.",
     "translation": "We're going to move into a bigger flat.",
     "answer": "déménager",
-    "options": ["déménager", "rembourser", "effacer"]
+    "options": ["déménager", "rembourser", "effacer"],
+    "topics": ["home"]
   },
   {
     "id": "gap.entry-museum-free-on-sundays",
@@ -3355,7 +3675,8 @@
     "translation": "Entry to the museum is free on Sundays.",
     "answer": "gratuite",
     "options": ["gratuite", "ivre", "égoïste"],
-    "orders": ["Le dimanche l'entrée du musée est gratuite."]
+    "orders": ["Le dimanche l'entrée du musée est gratuite."],
+    "topics": ["free-time", "town"]
   },
   {
     "id": "gap.he-drank-too-much-wine-he-s-completely-drunk",
@@ -3364,7 +3685,8 @@
     "sentence": "Il a bu trop de vin, il est complètement ___.",
     "translation": "He drank too much wine, he's completely drunk.",
     "answer": "ivre",
-    "options": ["ivre", "généreux", "gratuit"]
+    "options": ["ivre", "généreux", "gratuit"],
+    "topics": ["food", "body"]
   },
   {
     "id": "gap.jumper-really-ugly-i-m-never-going-wear-it",
@@ -3373,7 +3695,8 @@
     "sentence": "Ce pull est vraiment ___, je ne vais jamais le porter.",
     "translation": "This jumper is really ugly, I'm never going to wear it.",
     "answer": "moche",
-    "options": ["moche", "ivre", "fidèle"]
+    "options": ["moche", "ivre", "fidèle"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.wash-my-hands-soap",
@@ -3382,7 +3705,8 @@
     "sentence": "Je me lave les mains avec du ___.",
     "translation": "I wash my hands with soap.",
     "answer": "savon",
-    "options": ["savon", "vent", "silence"]
+    "options": ["savon", "vent", "silence"],
+    "topics": ["body"]
   },
   {
     "id": "gap.my-father-knows-how-repair-cars",
@@ -3391,7 +3715,8 @@
     "sentence": "Mon père sait ___ les voitures.",
     "translation": "My father knows how to repair cars.",
     "answer": "réparer",
-    "options": ["réparer", "boire", "chanter"]
+    "options": ["réparer", "boire", "chanter"],
+    "topics": ["work"]
   },
   {
     "id": "gap.on-saturdays-have-clean-my-flat",
@@ -3400,7 +3725,8 @@
     "sentence": "Le samedi, je dois ___ mon appartement.",
     "translation": "On Saturdays, I have to clean my flat.",
     "answer": "nettoyer",
-    "options": ["nettoyer", "conduire", "mordre"]
+    "options": ["nettoyer", "conduire", "mordre"],
+    "topics": ["home"]
   },
   {
     "id": "gap.night-you-can-see-moon-sky",
@@ -3409,7 +3735,8 @@
     "sentence": "La nuit, on voit la ___ dans le ciel.",
     "translation": "At night, you can see the moon in the sky.",
     "answer": "lune",
-    "options": ["lune", "chemise", "viande"]
+    "options": ["lune", "chemise", "viande"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.meat-has-no-taste-add-little-salt",
@@ -3418,7 +3745,8 @@
     "sentence": "La viande n'a pas de goût, ajoute un peu de ___.",
     "translation": "The meat has no taste, add a little salt.",
     "answer": "sel",
-    "options": ["sel", "drapeau", "loyer"]
+    "options": ["sel", "drapeau", "loyer"],
+    "topics": ["food"]
   },
   {
     "id": "gap.throw-old-newspaper-bin",
@@ -3427,7 +3755,8 @@
     "sentence": "Jette ce vieux journal à la ___.",
     "translation": "Throw this old newspaper in the bin.",
     "answer": "poubelle",
-    "options": ["poubelle", "jeunesse", "patience"]
+    "options": ["poubelle", "jeunesse", "patience"],
+    "topics": ["home"]
   },
   {
     "id": "gap.look-myself-mirror",
@@ -3436,7 +3765,8 @@
     "sentence": "Je me regarde dans le ___.",
     "translation": "I look at myself in the mirror.",
     "answer": "miroir",
-    "options": ["miroir", "taux", "péché"]
+    "options": ["miroir", "taux", "péché"],
+    "topics": ["home"]
   },
   {
     "id": "gap.pay-rent-my-flat",
@@ -3445,7 +3775,8 @@
     "sentence": "Je paie le ___ de mon appartement.",
     "translation": "I pay the rent for my flat.",
     "answer": "loyer",
-    "options": ["loyer", "sable", "lion"]
+    "options": ["loyer", "sable", "lion"],
+    "topics": ["home", "shopping"]
   },
   {
     "id": "gap.paris-take-underground-go-work",
@@ -3454,7 +3785,8 @@
     "sentence": "À Paris, je prends le ___ pour aller au travail.",
     "translation": "In Paris, I take the underground to go to work.",
     "answer": "métro",
-    "options": ["métro", "sel", "drapeau"]
+    "options": ["métro", "sel", "drapeau"],
+    "topics": ["town", "work"]
   },
   {
     "id": "gap.need-lamp-read-bed",
@@ -3463,7 +3795,8 @@
     "sentence": "J'ai besoin d'une ___ pour lire au lit.",
     "translation": "I need a lamp to read in bed.",
     "answer": "lampe",
-    "options": ["lampe", "poule", "tarte"]
+    "options": ["lampe", "poule", "tarte"],
+    "topics": ["home"]
   },
   {
     "id": "gap.my-son-has-tidy-up-his-toys-before-going-sleep",
@@ -3472,7 +3805,8 @@
     "sentence": "Mon fils doit ___ ses jouets avant de dormir.",
     "translation": "My son has to tidy up his toys before going to sleep.",
     "answer": "ranger",
-    "options": ["ranger", "vomir", "guérir"]
+    "options": ["ranger", "vomir", "guérir"],
+    "topics": ["home", "people"]
   },
   {
     "id": "gap.director-ill-we-have-cancel-meeting",
@@ -3481,7 +3815,8 @@
     "sentence": "Le directeur est malade, il faut ___ la réunion.",
     "translation": "The director is ill, we have to cancel the meeting.",
     "answer": "annuler",
-    "options": ["annuler", "creuser", "vomir"]
+    "options": ["annuler", "creuser", "vomir"],
+    "topics": ["work"]
   },
   {
     "id": "gap.waiter-brings-menu-our-table",
@@ -3490,7 +3825,8 @@
     "sentence": "Le ___ apporte le menu à notre table.",
     "translation": "The waiter brings the menu to our table.",
     "answer": "serveur",
-    "options": ["serveur", "lion", "drapeau"]
+    "options": ["serveur", "lion", "drapeau"],
+    "topics": ["food", "town"]
   },
   {
     "id": "gap.my-grandfather-reads-newspaper-his-armchair",
@@ -3499,7 +3835,8 @@
     "sentence": "Mon grand-père lit le journal dans son ___.",
     "translation": "My grandfather reads the newspaper in his armchair.",
     "answer": "fauteuil",
-    "options": ["fauteuil", "taux", "sel"]
+    "options": ["fauteuil", "taux", "sel"],
+    "topics": ["home", "people"]
   },
   {
     "id": "gap.for-meeting-he-wears-shirt-tie",
@@ -3508,7 +3845,8 @@
     "sentence": "Pour la réunion, il porte une chemise et une ___.",
     "translation": "For the meeting, he wears a shirt and a tie.",
     "answer": "cravate",
-    "options": ["cravate", "noix", "poubelle"]
+    "options": ["cravate", "noix", "poubelle"],
+    "topics": ["work"]
   },
   {
     "id": "gap.bag-very-light-child-can-carry-it",
@@ -3530,7 +3868,8 @@
     "orders": [
       "Le samedi la banque ferme à midi.",
       "La banque ferme le samedi à midi."
-    ]
+    ],
+    "topics": ["town", "shopping"]
   },
   {
     "id": "gap.is-there-library-near-here",
@@ -3540,7 +3879,8 @@
     "translation": "Is there a library near here?",
     "answer": "une",
     "options": ["une", "un", "des"],
-    "orders": ["Près d'ici il y a une bibliothèque ?"]
+    "orders": ["Près d'ici il y a une bibliothèque ?"],
+    "topics": ["town"]
   },
   {
     "id": "gap.these-mountains-very-high",
@@ -3549,7 +3889,8 @@
     "sentence": "Ces montagnes sont très ___.",
     "translation": "These mountains are very high.",
     "answer": "hautes",
-    "options": ["hautes", "haute", "hauts"]
+    "options": ["hautes", "haute", "hauts"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.we-at-train-station",
@@ -3558,7 +3899,8 @@
     "sentence": "Nous ___ à la gare.",
     "translation": "We're at the train station.",
     "answer": "sommes",
-    "options": ["sommes", "sont", "êtes"]
+    "options": ["sommes", "sont", "êtes"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.my-grandfather-has-new-glasses",
@@ -3567,7 +3909,8 @@
     "sentence": "Mon grand-père ___ de nouvelles lunettes.",
     "translation": "My grandfather has new glasses.",
     "answer": "a",
-    "options": ["a", "ont", "as"]
+    "options": ["a", "ont", "as"],
+    "topics": ["people", "shopping"]
   },
   {
     "id": "gap.we-meet-station-cafe-before-noon",
@@ -3580,7 +3923,8 @@
     "orders": [
       "Avant midi on se retrouve au café de la gare.",
       "On se retrouve avant midi au café de la gare."
-    ]
+    ],
+    "topics": ["town", "food"]
   },
   {
     "id": "gap.would-you-like-cheese-after-meal",
@@ -3590,7 +3934,8 @@
     "translation": "Would you like some cheese after the meal?",
     "answer": "du",
     "options": ["du", "de la", "de l'"],
-    "orders": ["Après le repas vous voulez du fromage ?"]
+    "orders": ["Après le repas vous voulez du fromage ?"],
+    "topics": ["food"]
   },
   {
     "id": "gap.i-never-drink-milk-morning",
@@ -3600,7 +3945,8 @@
     "translation": "I never drink milk in the morning.",
     "answer": "ne",
     "options": ["ne", "pas", "non"],
-    "orders": ["Le matin je ne bois jamais de lait."]
+    "orders": ["Le matin je ne bois jamais de lait."],
+    "topics": ["food"]
   },
   {
     "id": "gap.she-goes-out-without-coat-winter",
@@ -3613,7 +3959,8 @@
     "orders": [
       "En hiver elle sort sans manteau.",
       "Elle sort en hiver sans manteau."
-    ]
+    ],
+    "topics": ["nature"]
   },
   {
     "id": "gap.every-summer-we-stay-grandparents",
@@ -3626,7 +3973,8 @@
     "orders": [
       "Chaque été nous restons chez mes grands-parents.",
       "Nous restons chaque été chez mes grands-parents."
-    ]
+    ],
+    "topics": ["travel", "people"]
   },
   {
     "id": "gap.i-forgot-my-glasses-office",
@@ -3636,7 +3984,8 @@
     "translation": "I forgot my glasses at the office.",
     "answer": "mes",
     "options": ["mes", "mon", "ma"],
-    "orders": ["Au bureau j'ai oublié mes lunettes."]
+    "orders": ["Au bureau j'ai oublié mes lunettes."],
+    "topics": ["work"]
   },
   {
     "id": "gap.this-autumn-very-mild",
@@ -3645,7 +3994,8 @@
     "sentence": "___ automne est très doux.",
     "translation": "This autumn is very mild.",
     "answer": "Cet",
-    "options": ["Cet", "Ce", "Cette"]
+    "options": ["Cet", "Ce", "Cette"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.leaves-turn-yellow-autumn",
@@ -3655,7 +4005,8 @@
     "translation": "In autumn, the leaves turn yellow.",
     "answer": "jaunissent",
     "options": ["jaunissent", "jaunit", "jaunissons"],
-    "orders": ["En automne les feuilles jaunissent."]
+    "orders": ["En automne les feuilles jaunissent."],
+    "topics": ["nature"]
   },
   {
     "id": "gap.it-going-be-cold-winter",
@@ -3665,7 +4016,8 @@
     "translation": "It's going to be cold this winter.",
     "answer": "va",
     "options": ["va", "vais", "vont"],
-    "orders": ["Cet hiver il va faire froid."]
+    "orders": ["Cet hiver il va faire froid."],
+    "topics": ["nature"]
   },
   {
     "id": "gap.children-get-dressed-before-breakfast",
@@ -3675,7 +4027,8 @@
     "translation": "The children get dressed before breakfast.",
     "answer": "s'",
     "options": ["s'", "m'", "t'"],
-    "orders": ["Avant le petit-déjeuner les enfants s'habillent."]
+    "orders": ["Avant le petit-déjeuner les enfants s'habillent."],
+    "topics": ["home", "food"]
   },
   {
     "id": "gap.she-left-before-end",
@@ -3694,7 +4047,8 @@
     "sentence": "___ soupe est chaude.",
     "translation": "The soup is hot.",
     "answer": "La",
-    "options": ["La", "Le", "Les"]
+    "options": ["La", "Le", "Les"],
+    "topics": ["food"]
   },
   {
     "id": "gap.rabbit-eats-carrot",
@@ -3703,7 +4057,8 @@
     "sentence": "___ lapin mange une carotte.",
     "translation": "The rabbit is eating a carrot.",
     "answer": "Le",
-    "options": ["Le", "La", "Les"]
+    "options": ["Le", "La", "Les"],
+    "topics": ["nature", "food"]
   },
   {
     "id": "gap.umbrella-in-bag",
@@ -3712,7 +4067,8 @@
     "sentence": "J'ai ___ parapluie dans mon sac.",
     "translation": "I have an umbrella in my bag.",
     "answer": "un",
-    "options": ["un", "une", "des"]
+    "options": ["un", "une", "des"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.she-eats-strawberry",
@@ -3721,7 +4077,8 @@
     "sentence": "Elle mange ___ fraise.",
     "translation": "She is eating a strawberry.",
     "answer": "une",
-    "options": ["une", "un", "des"]
+    "options": ["une", "un", "des"],
+    "topics": ["food"]
   },
   {
     "id": "gap.socks-wet",
@@ -3730,7 +4087,8 @@
     "sentence": "Les chaussettes sont ___.",
     "translation": "The socks are wet.",
     "answer": "mouillées",
-    "options": ["mouillées", "mouillé", "mouillés"]
+    "options": ["mouillées", "mouillé", "mouillés"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.my-neighbour-very-kind",
@@ -3739,7 +4097,8 @@
     "sentence": "___ voisin est très gentil.",
     "translation": "My neighbour is very kind.",
     "answer": "Mon",
-    "options": ["Mon", "Ma", "Mes"]
+    "options": ["Mon", "Ma", "Mes"],
+    "topics": ["people", "town"]
   },
   {
     "id": "gap.coat-too-big",
@@ -3748,7 +4107,8 @@
     "sentence": "___ manteau est trop grand.",
     "translation": "This coat is too big.",
     "answer": "Ce",
-    "options": ["Ce", "Cette", "Ces"]
+    "options": ["Ce", "Cette", "Ces"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.would-like-jam",
@@ -3757,7 +4117,8 @@
     "sentence": "Je voudrais ___ confiture.",
     "translation": "I would like some jam.",
     "answer": "de la",
-    "options": ["de la", "du", "de l'"]
+    "options": ["de la", "du", "de l'"],
+    "topics": ["food"]
   },
   {
     "id": "gap.postman-talks-neighbour",
@@ -3766,7 +4127,8 @@
     "sentence": "Le facteur parle ___ voisin.",
     "translation": "The postman is talking to the neighbour.",
     "answer": "au",
-    "options": ["au", "aux", "à la"]
+    "options": ["au", "aux", "à la"],
+    "topics": ["town", "people"]
   },
   {
     "id": "gap.umbrella-behind-door",
@@ -3775,7 +4137,8 @@
     "sentence": "Le parapluie est ___ la porte.",
     "translation": "The umbrella is behind the door.",
     "answer": "derrière",
-    "options": ["derrière", "devant", "sur"]
+    "options": ["derrière", "devant", "sur"],
+    "topics": ["home"]
   },
   {
     "id": "gap.do-not-like-spiders",
@@ -3784,7 +4147,8 @@
     "sentence": "Je n'aime ___ les araignées.",
     "translation": "I don't like spiders.",
     "answer": "pas",
-    "options": ["pas", "ne", "non"]
+    "options": ["pas", "ne", "non"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.fox-hides-field",
@@ -3794,7 +4158,8 @@
     "translation": "The fox hides in the field.",
     "answer": "se",
     "options": ["se", "me", "nous"],
-    "orders": ["Dans le champ le renard se cache."]
+    "orders": ["Dans le champ le renard se cache."],
+    "topics": ["nature"]
   },
   {
     "id": "gap.postman-gives-letter",
@@ -3803,7 +4168,8 @@
     "sentence": "Le facteur ___ une lettre à ma voisine.",
     "translation": "The postman gives a letter to my neighbour.",
     "answer": "donne",
-    "options": ["donne", "donnes", "donnons"]
+    "options": ["donne", "donnes", "donnons"],
+    "topics": ["people", "town"]
   },
   {
     "id": "gap.going-to-rain-umbrella",
@@ -3812,7 +4178,8 @@
     "sentence": "Il ___ pleuvoir, prends ton parapluie.",
     "translation": "It is going to rain, take your umbrella.",
     "answer": "va",
-    "options": ["va", "vas", "vont"]
+    "options": ["va", "vas", "vont"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.ate-salad-yesterday",
@@ -3822,7 +4189,8 @@
     "translation": "Yesterday we ate a salad.",
     "answer": "avons",
     "options": ["avons", "sommes", "ai"],
-    "orders": ["Nous avons mangé une salade hier."]
+    "orders": ["Nous avons mangé une salade hier."],
+    "topics": ["food"]
   },
   {
     "id": "gap.i-have-sore-throat",
@@ -3831,7 +4199,8 @@
     "sentence": "J'___ mal à la gorge.",
     "translation": "I have a sore throat.",
     "answer": "ai",
-    "options": ["ai", "as", "a"]
+    "options": ["ai", "as", "a"],
+    "topics": ["body"]
   },
   {
     "id": "gap.brother-has-cold",
@@ -3840,7 +4209,8 @@
     "sentence": "Mon frère ___ un rhume.",
     "translation": "My brother has a cold.",
     "answer": "a",
-    "options": ["a", "as", "ont"]
+    "options": ["a", "as", "ont"],
+    "topics": ["body", "people"]
   },
   {
     "id": "gap.new-rug-living-room",
@@ -3850,7 +4220,8 @@
     "translation": "We have a new rug in the living room.",
     "answer": "avons",
     "options": ["avons", "avez", "ont"],
-    "orders": ["Dans le salon nous avons un nouveau tapis."]
+    "orders": ["Dans le salon nous avons un nouveau tapis."],
+    "topics": ["home"]
   },
   {
     "id": "gap.do-you-have-bike",
@@ -3859,7 +4230,8 @@
     "sentence": "Vous ___ un vélo ?",
     "translation": "Do you have a bike?",
     "answer": "avez",
-    "options": ["avez", "avons", "ont"]
+    "options": ["avez", "avons", "ont"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.pillows-in-cupboard",
@@ -3868,7 +4240,8 @@
     "sentence": "Les oreillers ___ dans le placard.",
     "translation": "The pillows are in the cupboard.",
     "answer": "sont",
-    "options": ["sont", "est", "sommes"]
+    "options": ["sont", "est", "sommes"],
+    "topics": ["home"]
   },
   {
     "id": "gap.internship-this-week",
@@ -3887,7 +4260,8 @@
     "sentence": "Je ___ à la boulangerie.",
     "translation": "I'm at the bakery.",
     "answer": "suis",
-    "options": ["suis", "es", "est"]
+    "options": ["suis", "es", "est"],
+    "topics": ["town", "food"]
   },
   {
     "id": "gap.we-are-on-platform",
@@ -3896,7 +4270,8 @@
     "sentence": "Nous ___ sur le quai.",
     "translation": "We're on the platform.",
     "answer": "sommes",
-    "options": ["sommes", "sont", "êtes"]
+    "options": ["sommes", "sont", "êtes"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.selling-my-bike",
@@ -3905,7 +4280,8 @@
     "sentence": "Je ___ mon vélo.",
     "translation": "I'm selling my bike.",
     "answer": "vends",
-    "options": ["vends", "vend", "vendons"]
+    "options": ["vends", "vend", "vendons"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.expecting-parcel-today",
@@ -3915,7 +4291,8 @@
     "translation": "We're expecting a parcel today.",
     "answer": "attendons",
     "options": ["attendons", "attendez", "attendent"],
-    "orders": ["Aujourd'hui nous attendons un colis."]
+    "orders": ["Aujourd'hui nous attendons un colis."],
+    "topics": ["shopping", "home"]
   },
   {
     "id": "gap.cat-sleeps-on-blanket",
@@ -3924,7 +4301,8 @@
     "sentence": "Le chat ___ sur la couverture.",
     "translation": "The cat is sleeping on the blanket.",
     "answer": "dort",
-    "options": ["dort", "dors", "dorment"]
+    "options": ["dort", "dors", "dorment"],
+    "topics": ["home", "nature"]
   },
   {
     "id": "gap.honey-in-tea",
@@ -3934,7 +4312,8 @@
     "translation": "I put some honey in my tea.",
     "answer": "du",
     "options": ["du", "de la", "de l'"],
-    "orders": ["Dans mon thé je mets du miel."]
+    "orders": ["Dans mon thé je mets du miel."],
+    "topics": ["food"]
   },
   {
     "id": "gap.irons-shirts-sunday",
@@ -3944,7 +4323,8 @@
     "translation": "My father irons his shirts on Sundays.",
     "answer": "repasse",
     "options": ["repasse", "repasses", "repassent"],
-    "orders": ["Le dimanche mon père repasse ses chemises."]
+    "orders": ["Le dimanche mon père repasse ses chemises."],
+    "topics": ["home", "people"]
   },
   {
     "id": "gap.tip-for-waiter",
@@ -3953,7 +4333,8 @@
     "sentence": "Elle laisse un pourboire ___ serveur.",
     "translation": "She leaves a tip for the waiter.",
     "answer": "au",
-    "options": ["au", "aux", "à la"]
+    "options": ["au", "aux", "à la"],
+    "topics": ["food", "shopping"]
   },
   {
     "id": "gap.frying-pan-very-hot",
@@ -3962,7 +4343,8 @@
     "sentence": "___ poêle est très chaude.",
     "translation": "This frying pan is very hot.",
     "answer": "Cette",
-    "options": ["Cette", "Ce", "Cet"]
+    "options": ["Cette", "Ce", "Cet"],
+    "topics": ["home", "food"]
   },
   {
     "id": "gap.speak-to-mayor-town-hall",

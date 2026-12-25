@@ -7,7 +7,8 @@
     "translation": "I am a student.",
     "answer": "是",
     "options": ["是", "很", "在"],
-    "tiles": ["我", "是", "学生。"]
+    "tiles": ["我", "是", "学生。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.he-is-a-teacher",
@@ -17,7 +18,8 @@
     "translation": "He is a teacher.",
     "answer": "是",
     "options": ["是", "很", "在"],
-    "tiles": ["他", "是", "老师。"]
+    "tiles": ["他", "是", "老师。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.she-is-a-doctor",
@@ -27,7 +29,8 @@
     "translation": "She is a doctor.",
     "answer": "是",
     "options": ["是", "很", "在"],
-    "tiles": ["她", "是", "医生。"]
+    "tiles": ["她", "是", "医生。"],
+    "topics": ["work", "body"]
   },
   {
     "id": "gap.this-is-a-book",
@@ -47,7 +50,8 @@
     "translation": "That is my dog.",
     "answer": "是",
     "options": ["是", "很", "在"],
-    "tiles": ["那", "是", "我", "的", "狗。"]
+    "tiles": ["那", "是", "我", "的", "狗。"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.is-she-a-student",
@@ -67,7 +71,8 @@
     "translation": "She is my mom.",
     "answer": "是",
     "options": ["是", "很", "在"],
-    "tiles": ["她", "是", "我", "妈妈。"]
+    "tiles": ["她", "是", "我", "妈妈。"],
+    "topics": ["people"]
   },
   {
     "id": "gap.he-is-my-dad",
@@ -77,7 +82,8 @@
     "translation": "He is my dad.",
     "answer": "是",
     "options": ["是", "很", "在"],
-    "tiles": ["他", "是", "我", "爸爸。"]
+    "tiles": ["他", "是", "我", "爸爸。"],
+    "topics": ["people"]
   },
   {
     "id": "gap.what-is-this",
@@ -107,7 +113,8 @@
     "translation": "Today is Monday.",
     "answer": "是",
     "options": ["是", "很", "在"],
-    "tiles": ["今天", "是", "星期", "一。"]
+    "tiles": ["今天", "是", "星期", "一。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.we-are-classmates",
@@ -117,7 +124,8 @@
     "translation": "We are classmates.",
     "answer": "是",
     "options": ["是", "很", "在"],
-    "tiles": ["我们", "是", "同学。"]
+    "tiles": ["我们", "是", "同学。"],
+    "topics": ["people", "work"]
   },
   {
     "id": "gap.they-are-my-friends",
@@ -127,7 +135,8 @@
     "translation": "They are my friends.",
     "answer": "是",
     "options": ["是", "很", "在"],
-    "tiles": ["他们", "是", "我", "的", "朋友。"]
+    "tiles": ["他们", "是", "我", "的", "朋友。"],
+    "topics": ["people"]
   },
   {
     "id": "gap.this-is-my-computer",
@@ -137,7 +146,8 @@
     "translation": "This is my computer.",
     "answer": "是",
     "options": ["是", "很", "在"],
-    "tiles": ["这", "是", "我", "的", "电脑。"]
+    "tiles": ["这", "是", "我", "的", "电脑。"],
+    "topics": ["work", "free-time"]
   },
   {
     "id": "gap.that-is-an-apple",
@@ -147,7 +157,8 @@
     "translation": "That is an apple.",
     "answer": "是",
     "options": ["是", "很", "在"],
-    "tiles": ["那", "是", "一", "个", "苹果。"]
+    "tiles": ["那", "是", "一", "个", "苹果。"],
+    "topics": ["food"]
   },
   {
     "id": "gap.mr-wang-is-a-doctor",
@@ -157,7 +168,8 @@
     "translation": "Mr. Wang is a doctor.",
     "answer": "是",
     "options": ["是", "很", "在"],
-    "tiles": ["王", "先生", "是", "医生。"]
+    "tiles": ["王", "先生", "是", "医生。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.is-miss-li-a-teacher",
@@ -167,7 +179,8 @@
     "translation": "Is Miss Li a teacher?",
     "answer": "是",
     "options": ["是", "很", "在"],
-    "tiles": ["李", "小姐", "是", "老师", "吗？"]
+    "tiles": ["李", "小姐", "是", "老师", "吗？"],
+    "topics": ["work"]
   },
   {
     "id": "gap.these-are-my-clothes",
@@ -177,7 +190,8 @@
     "translation": "These are my clothes.",
     "answer": "是",
     "options": ["是", "很", "在"],
-    "tiles": ["这些", "是", "我", "的", "衣服。"]
+    "tiles": ["这些", "是", "我", "的", "衣服。"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.whose-daughter-is-she",
@@ -197,7 +211,8 @@
     "translation": "My father is a doctor.",
     "answer": "是",
     "options": ["是", "很", "在"],
-    "tiles": ["我", "的", "爸爸", "是", "医生。"]
+    "tiles": ["我", "的", "爸爸", "是", "医生。"],
+    "topics": ["people", "work"]
   },
   {
     "id": "gap.this-is-chinese-food",
@@ -207,7 +222,8 @@
     "translation": "This is Chinese food.",
     "answer": "是",
     "options": ["是", "很", "在"],
-    "tiles": ["这", "是", "中国", "菜。"]
+    "tiles": ["这", "是", "中国", "菜。"],
+    "topics": ["food"]
   },
   {
     "id": "gap.is-that-your-cup",
@@ -217,7 +233,8 @@
     "translation": "Is that your cup?",
     "answer": "是",
     "options": ["是", "很", "在"],
-    "tiles": ["那", "是", "你", "的", "杯子", "吗？"]
+    "tiles": ["那", "是", "你", "的", "杯子", "吗？"],
+    "topics": ["food"]
   },
   {
     "id": "gap.which-country-is-he-from",
@@ -277,7 +294,8 @@
     "translation": "The teacher's computer is good.",
     "answer": "的",
     "options": ["的", "吗", "呢"],
-    "tiles": ["老师", "的", "电脑", "很", "好。"]
+    "tiles": ["老师", "的", "电脑", "很", "好。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.my-dog-is-big",
@@ -287,7 +305,8 @@
     "translation": "My dog is big.",
     "answer": "的",
     "options": ["的", "吗", "呢"],
-    "tiles": ["我", "的", "狗", "很", "大。"]
+    "tiles": ["我", "的", "狗", "很", "大。"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.whose-clothes-are-these",
@@ -307,7 +326,8 @@
     "translation": "Mom's job is very busy.",
     "answer": "的",
     "options": ["的", "吗", "呢"],
-    "tiles": ["妈妈", "的", "工作", "很", "忙。"]
+    "tiles": ["妈妈", "的", "工作", "很", "忙。"],
+    "topics": ["people", "work"]
   },
   {
     "id": "gap.your-name-sounds-nice",
@@ -337,7 +357,8 @@
     "translation": "Our school is big.",
     "answer": "的",
     "options": ["的", "吗", "呢"],
-    "tiles": ["我们", "的", "学校", "很", "大。"]
+    "tiles": ["我们", "的", "学校", "很", "大。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.dads-chair-is-over-there",
@@ -347,7 +368,8 @@
     "translation": "Dad's chair is over there.",
     "answer": "的",
     "options": ["的", "吗", "呢"],
-    "tiles": ["爸爸", "的", "椅子", "在", "那儿。"]
+    "tiles": ["爸爸", "的", "椅子", "在", "那儿。"],
+    "topics": ["people", "home"]
   },
   {
     "id": "gap.this-is-the-teachers-desk",
@@ -357,7 +379,8 @@
     "translation": "This is the teacher's desk.",
     "answer": "的",
     "options": ["的", "吗", "呢"],
-    "tiles": ["这", "是", "老师", "的", "桌子。"]
+    "tiles": ["这", "是", "老师", "的", "桌子。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.his-cat-is-small",
@@ -367,7 +390,8 @@
     "translation": "His cat is small.",
     "answer": "的",
     "options": ["的", "吗", "呢"],
-    "tiles": ["他", "的", "猫", "很", "小。"]
+    "tiles": ["他", "的", "猫", "很", "小。"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.your-chinese-is-very-good",
@@ -387,7 +411,8 @@
     "translation": "That is the doctor's car.",
     "answer": "的",
     "options": ["的", "吗", "呢"],
-    "tiles": ["那", "是", "医生", "的", "车。"]
+    "tiles": ["那", "是", "医生", "的", "车。"],
+    "topics": ["work", "travel"]
   },
   {
     "id": "gap.my-home-is-in-beijing",
@@ -397,7 +422,8 @@
     "translation": "My home is in Beijing.",
     "answer": "的",
     "options": ["的", "吗", "呢"],
-    "tiles": ["我", "的", "家", "在", "北京。"]
+    "tiles": ["我", "的", "家", "在", "北京。"],
+    "topics": ["home", "town"]
   },
   {
     "id": "gap.the-students-book-is-on-the-table",
@@ -407,7 +433,8 @@
     "translation": "The student's book is on the table.",
     "answer": "的",
     "options": ["的", "吗", "呢"],
-    "tiles": ["学生", "的", "书", "在", "桌子", "上。"]
+    "tiles": ["学生", "的", "书", "在", "桌子", "上。"],
+    "topics": ["work", "home"]
   },
   {
     "id": "gap.this-is-my-sons-tv",
@@ -417,7 +444,8 @@
     "translation": "This is my son's TV.",
     "answer": "的",
     "options": ["的", "吗", "呢"],
-    "tiles": ["这", "是", "我", "儿子", "的", "电视。"]
+    "tiles": ["这", "是", "我", "儿子", "的", "电视。"],
+    "topics": ["people", "free-time"]
   },
   {
     "id": "gap.my-friends-home-is-far",
@@ -427,7 +455,8 @@
     "translation": "My friend's home is far.",
     "answer": "的",
     "options": ["的", "吗", "呢"],
-    "tiles": ["朋友", "的", "家", "很", "远。"]
+    "tiles": ["朋友", "的", "家", "很", "远。"],
+    "topics": ["people", "town"]
   },
   {
     "id": "gap.their-teacher-is-chinese",
@@ -437,7 +466,8 @@
     "translation": "Their teacher is Chinese.",
     "answer": "的",
     "options": ["的", "吗", "呢"],
-    "tiles": ["他们", "的", "老师", "是", "中国", "人。"]
+    "tiles": ["他们", "的", "老师", "是", "中国", "人。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.todays-weather-is-nice",
@@ -447,7 +477,8 @@
     "translation": "Today's weather is nice.",
     "answer": "的",
     "options": ["的", "吗", "呢"],
-    "tiles": ["今天", "的", "天气", "很", "好。"]
+    "tiles": ["今天", "的", "天气", "很", "好。"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.that-shop-has-lots-of-things",
@@ -457,7 +488,8 @@
     "translation": "That shop has lots of things.",
     "answer": "的",
     "options": ["的", "吗", "呢"],
-    "tiles": ["那个", "商店", "的", "东西", "很", "多。"]
+    "tiles": ["那个", "商店", "的", "东西", "很", "多。"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.where-is-your-rice",
@@ -467,7 +499,8 @@
     "translation": "Where is your rice?",
     "answer": "的",
     "options": ["的", "吗", "呢"],
-    "tiles": ["你", "的", "米饭", "在", "哪儿？"]
+    "tiles": ["你", "的", "米饭", "在", "哪儿？"],
+    "topics": ["food"]
   },
   {
     "id": "gap.the-kittens-eyes-are-big",
@@ -477,7 +510,8 @@
     "translation": "The kitten's eyes are big.",
     "answer": "的",
     "options": ["的", "吗", "呢"],
-    "tiles": ["小", "猫", "的", "眼睛", "很", "大。"]
+    "tiles": ["小", "猫", "的", "眼睛", "很", "大。"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.he-is-not-a-teacher",
@@ -497,7 +531,8 @@
     "translation": "I don't have money.",
     "answer": "没",
     "options": ["不", "没", "吗"],
-    "tiles": ["我", "没", "有", "钱。"]
+    "tiles": ["我", "没", "有", "钱。"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.this-is-not-my-book",
@@ -517,7 +552,8 @@
     "translation": "She doesn't have an older brother.",
     "answer": "没",
     "options": ["不", "没", "吗"],
-    "tiles": ["她", "没", "有", "哥哥。"]
+    "tiles": ["她", "没", "有", "哥哥。"],
+    "topics": ["people"]
   },
   {
     "id": "gap.it-is-not-cold-today",
@@ -527,7 +563,8 @@
     "translation": "It is not cold today.",
     "answer": "不",
     "options": ["不", "没", "吗"],
-    "tiles": ["今天", "不", "冷。"]
+    "tiles": ["今天", "不", "冷。"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.i-didnt-see-him",
@@ -547,7 +584,8 @@
     "translation": "I don't know.",
     "answer": "不",
     "options": ["不", "没", "吗"],
-    "tiles": ["我", "不", "知道。"]
+    "tiles": ["我", "不", "知道。"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.we-dont-have-time",
@@ -557,7 +595,8 @@
     "translation": "We don't have time.",
     "answer": "没",
     "options": ["不", "没", "吗"],
-    "tiles": ["我们", "没", "有", "时间。"]
+    "tiles": ["我们", "没", "有", "时间。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.i-dont-know-that-person",
@@ -589,7 +628,8 @@
     "translation": "This is not expensive.",
     "answer": "不",
     "options": ["不", "没", "吗"],
-    "tiles": ["这个", "不", "贵。"]
+    "tiles": ["这个", "不", "贵。"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.he-has-never-been-to-beijing",
@@ -599,7 +639,8 @@
     "translation": "He has never been to Beijing.",
     "answer": "没",
     "options": ["不", "没", "吗"],
-    "tiles": ["他", "没", "去", "过", "北京。"]
+    "tiles": ["他", "没", "去", "过", "北京。"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.she-doesnt-like-drinking-tea",
@@ -609,7 +650,8 @@
     "translation": "She doesn't like drinking tea.",
     "answer": "不",
     "options": ["不", "没", "吗"],
-    "tiles": ["她", "不", "喜欢", "喝", "茶。"]
+    "tiles": ["她", "不", "喜欢", "喝", "茶。"],
+    "topics": ["food"]
   },
   {
     "id": "gap.i-have-never-eaten-lamb",
@@ -620,7 +662,8 @@
     "answer": "没",
     "options": ["不", "没", "吗"],
     "orders": ["羊肉我没吃过。"],
-    "tiles": ["我", "没", "吃", "过", "羊肉。"]
+    "tiles": ["我", "没", "吃", "过", "羊肉。"],
+    "topics": ["food"]
   },
   {
     "id": "gap.my-room-is-not-big",
@@ -630,7 +673,8 @@
     "translation": "My room is not big.",
     "answer": "不",
     "options": ["不", "没", "吗"],
-    "tiles": ["我", "的", "房间", "不", "大。"]
+    "tiles": ["我", "的", "房间", "不", "大。"],
+    "topics": ["home"]
   },
   {
     "id": "gap.i-didnt-understand-yesterdays-film",
@@ -641,7 +685,8 @@
     "answer": "没",
     "options": ["不", "没", "吗"],
     "orders": ["我没看懂昨天的电影。"],
-    "tiles": ["昨天", "的", "电影", "我", "没", "看懂。"]
+    "tiles": ["昨天", "的", "电影", "我", "没", "看懂。"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.his-surname-is-not-wang",
@@ -661,7 +706,8 @@
     "translation": "Don't you have a mobile phone?",
     "answer": "没",
     "options": ["不", "没", "吗"],
-    "tiles": ["你", "没", "有", "手机", "吗？"]
+    "tiles": ["你", "没", "有", "手机", "吗？"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.the-school-is-not-far",
@@ -671,7 +717,8 @@
     "translation": "The school is not far.",
     "answer": "不",
     "options": ["不", "没", "吗"],
-    "tiles": ["学校", "不", "远。"]
+    "tiles": ["学校", "不", "远。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.my-watch-hasnt-been-found",
@@ -681,7 +728,8 @@
     "translation": "My watch hasn't been found.",
     "answer": "没",
     "options": ["不", "没", "吗"],
-    "tiles": ["我", "的", "手表", "没", "找到。"]
+    "tiles": ["我", "的", "手表", "没", "找到。"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.we-are-not-chinese",
@@ -701,7 +749,8 @@
     "translation": "There is no fruit at home.",
     "answer": "没",
     "options": ["不", "没", "吗"],
-    "tiles": ["家", "里", "没", "有", "水果。"]
+    "tiles": ["家", "里", "没", "有", "水果。"],
+    "topics": ["food", "home"]
   },
   {
     "id": "gap.arent-you-a-student",
@@ -721,7 +770,8 @@
     "translation": "I didn't hear the phone.",
     "answer": "没",
     "options": ["不", "没", "吗"],
-    "tiles": ["我", "没", "听见", "电话。"]
+    "tiles": ["我", "没", "听见", "电话。"],
+    "topics": ["home"]
   },
   {
     "id": "gap.are-you-a-student",
@@ -751,7 +801,8 @@
     "translation": "Do you like drinking tea?",
     "answer": "吗",
     "options": ["吗", "很", "也"],
-    "tiles": ["你", "喜欢", "喝", "茶", "吗？"]
+    "tiles": ["你", "喜欢", "喝", "茶", "吗？"],
+    "topics": ["food"]
   },
   {
     "id": "gap.is-he-a-doctor",
@@ -771,7 +822,8 @@
     "translation": "Is it hot today?",
     "answer": "吗",
     "options": ["吗", "很", "也"],
-    "tiles": ["今天", "热", "吗？"]
+    "tiles": ["今天", "热", "吗？"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.do-you-have-money",
@@ -781,7 +833,8 @@
     "translation": "Do you have money?",
     "answer": "吗",
     "options": ["吗", "很", "也"],
-    "tiles": ["你", "有", "钱", "吗？"]
+    "tiles": ["你", "有", "钱", "吗？"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.do-you-know-him",
@@ -811,7 +864,8 @@
     "translation": "Can you speak Chinese?",
     "answer": "吗",
     "options": ["吗", "很", "也"],
-    "tiles": ["你", "会", "说", "汉语", "吗？"]
+    "tiles": ["你", "会", "说", "汉语", "吗？"],
+    "topics": ["work"]
   },
   {
     "id": "gap.is-mom-at-home",
@@ -821,7 +875,8 @@
     "translation": "Is Mom at home?",
     "answer": "吗",
     "options": ["吗", "很", "也"],
-    "tiles": ["妈妈", "在", "家", "吗？"]
+    "tiles": ["妈妈", "在", "家", "吗？"],
+    "topics": ["people", "home"]
   },
   {
     "id": "gap.do-you-want-to-watch-a-film",
@@ -831,7 +886,8 @@
     "translation": "Do you want to watch a film?",
     "answer": "吗",
     "options": ["吗", "很", "也"],
-    "tiles": ["你", "想", "看", "电影", "吗？"]
+    "tiles": ["你", "想", "看", "电影", "吗？"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.has-the-teacher-come",
@@ -841,7 +897,8 @@
     "translation": "Has the teacher come?",
     "answer": "吗",
     "options": ["吗", "很", "也"],
-    "tiles": ["老师", "来", "了", "吗？"]
+    "tiles": ["老师", "来", "了", "吗？"],
+    "topics": ["work"]
   },
   {
     "id": "gap.are-you-classmates",
@@ -861,7 +918,8 @@
     "translation": "Is this apple tasty?",
     "answer": "吗",
     "options": ["吗", "很", "也"],
-    "tiles": ["这个", "苹果", "好吃", "吗？"]
+    "tiles": ["这个", "苹果", "好吃", "吗？"],
+    "topics": ["food"]
   },
   {
     "id": "gap.is-your-work-busy",
@@ -871,7 +929,8 @@
     "translation": "Is your work busy?",
     "answer": "吗",
     "options": ["吗", "很", "也"],
-    "tiles": ["你", "工作", "忙", "吗？"]
+    "tiles": ["你", "工作", "忙", "吗？"],
+    "topics": ["work"]
   },
   {
     "id": "gap.are-you-going-to-school-tomorrow",
@@ -882,7 +941,8 @@
     "answer": "吗",
     "options": ["吗", "很", "也"],
     "orders": ["你明天去学校吗？"],
-    "tiles": ["明天", "你", "去", "学校", "吗？"]
+    "tiles": ["明天", "你", "去", "学校", "吗？"],
+    "topics": ["work"]
   },
   {
     "id": "gap.is-she-pretty",
@@ -892,7 +952,8 @@
     "translation": "Is she pretty?",
     "answer": "吗",
     "options": ["吗", "很", "也"],
-    "tiles": ["她", "漂亮", "吗？"]
+    "tiles": ["她", "漂亮", "吗？"],
+    "topics": ["people"]
   },
   {
     "id": "gap.do-you-like-your-job",
@@ -902,7 +963,8 @@
     "translation": "Do you like your job?",
     "answer": "吗",
     "options": ["吗", "很", "也"],
-    "tiles": ["你", "喜欢", "你", "的", "工作", "吗？"]
+    "tiles": ["你", "喜欢", "你", "的", "工作", "吗？"],
+    "topics": ["work"]
   },
   {
     "id": "gap.is-beijing-cold",
@@ -912,7 +974,8 @@
     "translation": "Is Beijing cold?",
     "answer": "吗",
     "options": ["吗", "很", "也"],
-    "tiles": ["北京", "冷", "吗？"]
+    "tiles": ["北京", "冷", "吗？"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.do-you-have-an-older-brother",
@@ -922,7 +985,8 @@
     "translation": "Do you have an older brother?",
     "answer": "吗",
     "options": ["吗", "很", "也"],
-    "tiles": ["你", "有", "哥哥", "吗？"]
+    "tiles": ["你", "有", "哥哥", "吗？"],
+    "topics": ["people"]
   },
   {
     "id": "gap.is-that-shop-far",
@@ -932,7 +996,8 @@
     "translation": "Is that shop far?",
     "answer": "吗",
     "options": ["吗", "很", "也"],
-    "tiles": ["那个", "商店", "远", "吗？"]
+    "tiles": ["那个", "商店", "远", "吗？"],
+    "topics": ["shopping", "town"]
   },
   {
     "id": "gap.can-you-come",
@@ -952,7 +1017,8 @@
     "translation": "Is it raining now?",
     "answer": "吗",
     "options": ["吗", "很", "也"],
-    "tiles": ["现在", "下雨", "吗？"]
+    "tiles": ["现在", "下雨", "吗？"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.is-your-friend-happy",
@@ -992,7 +1058,8 @@
     "translation": "I want a ticket.",
     "answer": "张",
     "options": ["本", "只", "张"],
-    "tiles": ["我", "要", "一", "张", "票。"]
+    "tiles": ["我", "要", "一", "张", "票。"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.that-book-is-new",
@@ -1002,7 +1069,8 @@
     "translation": "That book is new.",
     "answer": "本",
     "options": ["本", "只", "张"],
-    "tiles": ["那", "本", "书", "很", "新。"]
+    "tiles": ["那", "本", "书", "很", "新。"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.that-dog-is-big",
@@ -1012,7 +1080,8 @@
     "translation": "That dog is big.",
     "answer": "只",
     "options": ["本", "只", "张"],
-    "tiles": ["那", "只", "狗", "很", "大。"]
+    "tiles": ["那", "只", "狗", "很", "大。"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.this-table-is-small",
@@ -1032,7 +1101,8 @@
     "translation": "She bought three books.",
     "answer": "本",
     "options": ["本", "只", "张"],
-    "tiles": ["她", "买", "了", "三", "本", "书。"]
+    "tiles": ["她", "买", "了", "三", "本", "书。"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.my-family-has-two-dogs",
@@ -1042,7 +1112,8 @@
     "translation": "My family has two dogs.",
     "answer": "只",
     "options": ["本", "只", "张"],
-    "tiles": ["我", "家", "有", "两", "只", "狗。"]
+    "tiles": ["我", "家", "有", "两", "只", "狗。"],
+    "topics": ["people", "nature"]
   },
   {
     "id": "gap.please-give-me-two-tickets",
@@ -1052,7 +1123,8 @@
     "translation": "Please give me two tickets.",
     "answer": "张",
     "options": ["本", "只", "张"],
-    "tiles": ["请", "给", "我", "两", "张", "票。"]
+    "tiles": ["请", "给", "我", "两", "张", "票。"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.i-have-an-older-brother",
@@ -1062,7 +1134,8 @@
     "translation": "I have an older brother.",
     "answer": "个",
     "options": ["个", "本", "张"],
-    "tiles": ["我", "有", "一", "个", "哥哥。"]
+    "tiles": ["我", "有", "一", "个", "哥哥。"],
+    "topics": ["people"]
   },
   {
     "id": "gap.he-ate-an-apple",
@@ -1072,7 +1145,8 @@
     "translation": "He ate an apple.",
     "answer": "个",
     "options": ["个", "本", "张"],
-    "tiles": ["他", "吃", "了", "一", "个", "苹果。"]
+    "tiles": ["他", "吃", "了", "一", "个", "苹果。"],
+    "topics": ["food"]
   },
   {
     "id": "gap.i-have-two-sons",
@@ -1082,7 +1156,8 @@
     "translation": "I have two sons.",
     "answer": "个",
     "options": ["个", "本", "张"],
-    "tiles": ["我", "有", "两", "个", "儿子。"]
+    "tiles": ["我", "有", "两", "个", "儿子。"],
+    "topics": ["people"]
   },
   {
     "id": "gap.who-is-that-person",
@@ -1102,7 +1177,8 @@
     "translation": "I want to buy a cup.",
     "answer": "个",
     "options": ["个", "本", "张"],
-    "tiles": ["我", "想", "买", "一", "个", "杯子。"]
+    "tiles": ["我", "想", "买", "一", "个", "杯子。"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.this-is-a-chinese-textbook",
@@ -1112,7 +1188,8 @@
     "translation": "This is a Chinese textbook.",
     "answer": "本",
     "options": ["本", "只", "张"],
-    "tiles": ["这", "是", "一", "本", "汉语", "书。"]
+    "tiles": ["这", "是", "一", "本", "汉语", "书。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.i-see-a-little-dog",
@@ -1122,7 +1199,8 @@
     "translation": "I see a little dog.",
     "answer": "只",
     "options": ["本", "只", "张"],
-    "tiles": ["我", "看见", "一", "只", "小", "狗。"]
+    "tiles": ["我", "看见", "一", "只", "小", "狗。"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.please-look-at-this-ticket",
@@ -1132,7 +1210,8 @@
     "translation": "Please look at this ticket.",
     "answer": "张",
     "options": ["本", "只", "张"],
-    "tiles": ["请", "看", "这", "张", "票。"]
+    "tiles": ["请", "看", "这", "张", "票。"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.have-you-read-that-book",
@@ -1143,7 +1222,8 @@
     "answer": "本",
     "options": ["本", "只", "张"],
     "orders": ["那本书你看过吗？"],
-    "tiles": ["你", "看", "过", "那", "本", "书", "吗？"]
+    "tiles": ["你", "看", "过", "那", "本", "书", "吗？"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.i-like-that-little-cat",
@@ -1153,7 +1233,8 @@
     "translation": "I like that little cat.",
     "answer": "只",
     "options": ["本", "只", "张"],
-    "tiles": ["我", "喜欢", "那", "只", "小", "猫。"]
+    "tiles": ["我", "喜欢", "那", "只", "小", "猫。"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.there-are-three-books-on-the-table",
@@ -1163,7 +1244,8 @@
     "translation": "There are three books on the table.",
     "answer": "本",
     "options": ["本", "只", "张"],
-    "tiles": ["桌子", "上", "有", "三", "本", "书。"]
+    "tiles": ["桌子", "上", "有", "三", "本", "书。"],
+    "topics": ["home"]
   },
   {
     "id": "gap.she-has-three-friends",
@@ -1173,7 +1255,8 @@
     "translation": "She has three friends.",
     "answer": "个",
     "options": ["个", "本", "张"],
-    "tiles": ["她", "有", "三", "个", "朋友。"]
+    "tiles": ["她", "有", "三", "个", "朋友。"],
+    "topics": ["people"]
   },
   {
     "id": "gap.a-week-has-seven-days",
@@ -1183,7 +1266,8 @@
     "translation": "A week has seven days.",
     "answer": "个",
     "options": ["个", "本", "张"],
-    "tiles": ["一", "个", "星期", "有", "七", "天。"]
+    "tiles": ["一", "个", "星期", "有", "七", "天。"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.there-is-a-dog-behind-the-restaurant",
@@ -1193,7 +1277,8 @@
     "translation": "There is a dog behind the restaurant.",
     "answer": "只",
     "options": ["本", "只", "张"],
-    "tiles": ["饭馆", "后面", "有", "一", "只", "狗。"]
+    "tiles": ["饭馆", "后面", "有", "一", "只", "狗。"],
+    "topics": ["food", "town"]
   },
   {
     "id": "gap.this-table-is-big",
@@ -1203,7 +1288,8 @@
     "translation": "This table is big.",
     "answer": "张",
     "options": ["本", "只", "张"],
-    "tiles": ["这", "张", "桌子", "很", "大。"]
+    "tiles": ["这", "张", "桌子", "很", "大。"],
+    "topics": ["home"]
   },
   {
     "id": "gap.the-book-is-on-the-table",
@@ -1213,7 +1299,8 @@
     "translation": "The book is on the table.",
     "answer": "在",
     "options": ["在", "是", "有"],
-    "tiles": ["书", "在", "桌子", "上。"]
+    "tiles": ["书", "在", "桌子", "上。"],
+    "topics": ["home"]
   },
   {
     "id": "gap.the-cat-is-under-the-chair",
@@ -1223,7 +1310,8 @@
     "translation": "The cat is under the chair.",
     "answer": "在",
     "options": ["在", "是", "有"],
-    "tiles": ["猫", "在", "椅子", "下面。"]
+    "tiles": ["猫", "在", "椅子", "下面。"],
+    "topics": ["home", "nature"]
   },
   {
     "id": "gap.i-watch-tv-at-home",
@@ -1233,7 +1321,8 @@
     "translation": "I watch TV at home.",
     "answer": "在",
     "options": ["在", "是", "有"],
-    "tiles": ["我", "在", "家", "看", "电视。"]
+    "tiles": ["我", "在", "家", "看", "电视。"],
+    "topics": ["free-time", "home"]
   },
   {
     "id": "gap.he-studies-at-school",
@@ -1243,7 +1332,8 @@
     "translation": "He studies at school.",
     "answer": "在",
     "options": ["在", "是", "有"],
-    "tiles": ["他", "在", "学校", "学习。"]
+    "tiles": ["他", "在", "学校", "学习。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.the-school-is-behind-the-shop",
@@ -1253,7 +1343,8 @@
     "translation": "The school is behind the shop.",
     "answer": "在",
     "options": ["在", "是", "有"],
-    "tiles": ["学校", "在", "商店", "后面。"]
+    "tiles": ["学校", "在", "商店", "后面。"],
+    "topics": ["work", "town"]
   },
   {
     "id": "gap.the-hospital-is-ahead",
@@ -1263,7 +1354,8 @@
     "translation": "The hospital is ahead.",
     "answer": "在",
     "options": ["在", "是", "有"],
-    "tiles": ["医院", "在", "前面。"]
+    "tiles": ["医院", "在", "前面。"],
+    "topics": ["town", "body"]
   },
   {
     "id": "gap.where-is-your-phone",
@@ -1283,7 +1375,8 @@
     "translation": "Dad works at a hospital.",
     "answer": "在",
     "options": ["在", "是", "有"],
-    "tiles": ["爸爸", "在", "医院", "工作。"]
+    "tiles": ["爸爸", "在", "医院", "工作。"],
+    "topics": ["work", "people"]
   },
   {
     "id": "gap.we-eat-at-a-restaurant",
@@ -1293,7 +1386,8 @@
     "translation": "We eat at a restaurant.",
     "answer": "在",
     "options": ["在", "是", "有"],
-    "tiles": ["我们", "在", "饭馆", "吃", "饭。"]
+    "tiles": ["我们", "在", "饭馆", "吃", "饭。"],
+    "topics": ["food", "town"]
   },
   {
     "id": "gap.she-lives-in-beijing",
@@ -1304,7 +1398,8 @@
     "answer": "在",
     "options": ["在", "是", "有"],
     "orders": ["她住在北京。"],
-    "tiles": ["她", "在", "北京", "住。"]
+    "tiles": ["她", "在", "北京", "住。"],
+    "topics": ["town"]
   },
   {
     "id": "gap.the-dog-is-in-the-room",
@@ -1314,7 +1409,8 @@
     "translation": "The dog is in the room.",
     "answer": "在",
     "options": ["在", "是", "有"],
-    "tiles": ["狗", "在", "房间", "里。"]
+    "tiles": ["狗", "在", "房间", "里。"],
+    "topics": ["nature", "home"]
   },
   {
     "id": "gap.the-money-is-in-my-clothes",
@@ -1324,7 +1420,8 @@
     "translation": "The money is in my clothes.",
     "answer": "在",
     "options": ["在", "是", "有"],
-    "tiles": ["钱", "在", "我", "的", "衣服", "里。"]
+    "tiles": ["钱", "在", "我", "的", "衣服", "里。"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.the-teacher-is-behind-the-students",
@@ -1334,7 +1431,8 @@
     "translation": "The teacher is behind the students.",
     "answer": "在",
     "options": ["在", "是", "有"],
-    "tiles": ["老师", "在", "学生", "后面。"]
+    "tiles": ["老师", "在", "学生", "后面。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.i-want-to-sit-here",
@@ -1355,7 +1453,8 @@
     "translation": "Where is the train station?",
     "answer": "在",
     "options": ["在", "是", "有"],
-    "tiles": ["火车站", "在", "哪儿？"]
+    "tiles": ["火车站", "在", "哪儿？"],
+    "topics": ["travel", "town"]
   },
   {
     "id": "gap.mom-is-shopping-at-the-store",
@@ -1365,7 +1464,8 @@
     "translation": "Mom is shopping at the store.",
     "answer": "在",
     "options": ["在", "是", "有"],
-    "tiles": ["妈妈", "在", "商店", "买", "东西。"]
+    "tiles": ["妈妈", "在", "商店", "买", "东西。"],
+    "topics": ["shopping", "people"]
   },
   {
     "id": "gap.his-home-is-in-front-of-the-school",
@@ -1375,7 +1475,8 @@
     "translation": "His home is in front of the school.",
     "answer": "在",
     "options": ["在", "是", "有"],
-    "tiles": ["他", "的", "家", "在", "学校", "前面。"]
+    "tiles": ["他", "的", "家", "在", "学校", "前面。"],
+    "topics": ["town", "home"]
   },
   {
     "id": "gap.the-cup-is-to-the-left-of-the-computer",
@@ -1385,7 +1486,8 @@
     "translation": "The cup is to the left of the computer.",
     "answer": "在",
     "options": ["在", "是", "有"],
-    "tiles": ["杯子", "在", "电脑", "左边。"]
+    "tiles": ["杯子", "在", "电脑", "左边。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.i-study-chinese-in-china",
@@ -1395,7 +1497,8 @@
     "translation": "I study Chinese in China.",
     "answer": "在",
     "options": ["在", "是", "有"],
-    "tiles": ["我", "在", "中国", "学习", "汉语。"]
+    "tiles": ["我", "在", "中国", "学习", "汉语。"],
+    "topics": ["work", "travel"]
   },
   {
     "id": "gap.the-apples-are-on-top-of-the-table",
@@ -1405,7 +1508,8 @@
     "translation": "The apples are on top of the table.",
     "answer": "在",
     "options": ["在", "是", "有"],
-    "tiles": ["苹果", "在", "桌子", "上面。"]
+    "tiles": ["苹果", "在", "桌子", "上面。"],
+    "topics": ["food", "home"]
   },
   {
     "id": "gap.they-play-outside",
@@ -1415,7 +1519,8 @@
     "translation": "They play outside.",
     "answer": "在",
     "options": ["在", "是", "有"],
-    "tiles": ["他们", "在", "外面", "玩。"]
+    "tiles": ["他们", "在", "外面", "玩。"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.my-friend-is-in-shanghai",
@@ -1425,7 +1530,8 @@
     "translation": "My friend is in Shanghai.",
     "answer": "在",
     "options": ["在", "是", "有"],
-    "tiles": ["我", "的", "朋友", "在", "上海。"]
+    "tiles": ["我", "的", "朋友", "在", "上海。"],
+    "topics": ["people", "travel"]
   },
   {
     "id": "gap.please-write-your-name-here",
@@ -1435,7 +1541,8 @@
     "translation": "Please write your name here.",
     "answer": "在",
     "options": ["在", "是", "有"],
-    "tiles": ["请", "在", "这儿", "写", "你", "的", "名字。"]
+    "tiles": ["请", "在", "这儿", "写", "你", "的", "名字。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.the-clothes-are-on-the-chair",
@@ -1445,7 +1552,8 @@
     "translation": "The clothes are on the chair.",
     "answer": "在",
     "options": ["在", "是", "有"],
-    "tiles": ["衣服", "在", "椅子", "上。"]
+    "tiles": ["衣服", "在", "椅子", "上。"],
+    "topics": ["home"]
   },
   {
     "id": "gap.she-is-pretty",
@@ -1455,7 +1563,8 @@
     "translation": "She is pretty.",
     "answer": "很",
     "options": ["很", "和", "吗"],
-    "tiles": ["她", "很", "漂亮。"]
+    "tiles": ["她", "很", "漂亮。"],
+    "topics": ["people"]
   },
   {
     "id": "gap.it-is-hot-today",
@@ -1465,7 +1574,8 @@
     "translation": "It is hot today.",
     "answer": "很",
     "options": ["很", "和", "吗"],
-    "tiles": ["今天", "很", "热。"]
+    "tiles": ["今天", "很", "热。"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.i-am-happy",
@@ -1475,7 +1585,8 @@
     "translation": "I am happy.",
     "answer": "很",
     "options": ["很", "和", "吗"],
-    "tiles": ["我", "很", "高兴。"]
+    "tiles": ["我", "很", "高兴。"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.he-is-tall",
@@ -1485,7 +1596,8 @@
     "translation": "He is tall.",
     "answer": "很",
     "options": ["很", "和", "吗"],
-    "tiles": ["他", "很", "高。"]
+    "tiles": ["他", "很", "高。"],
+    "topics": ["people", "body"]
   },
   {
     "id": "gap.this-room-is-big",
@@ -1495,7 +1607,8 @@
     "translation": "This room is big.",
     "answer": "很",
     "options": ["很", "和", "吗"],
-    "tiles": ["这个", "房间", "很", "大。"]
+    "tiles": ["这个", "房间", "很", "大。"],
+    "topics": ["home"]
   },
   {
     "id": "gap.my-dog-is-small",
@@ -1505,7 +1618,8 @@
     "translation": "My dog is small.",
     "answer": "很",
     "options": ["很", "和", "吗"],
-    "tiles": ["我", "的", "狗", "很", "小。"]
+    "tiles": ["我", "的", "狗", "很", "小。"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.the-school-is-far",
@@ -1515,7 +1629,8 @@
     "translation": "The school is far.",
     "answer": "很",
     "options": ["很", "和", "吗"],
-    "tiles": ["学校", "很", "远。"]
+    "tiles": ["学校", "很", "远。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.this-book-is-good",
@@ -1525,7 +1640,8 @@
     "translation": "This book is good.",
     "answer": "很",
     "options": ["很", "和", "吗"],
-    "tiles": ["这", "本", "书", "很", "好。"]
+    "tiles": ["这", "本", "书", "很", "好。"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.winter-in-beijing-is-cold",
@@ -1535,7 +1651,8 @@
     "translation": "Winter in Beijing is cold.",
     "answer": "很",
     "options": ["很", "和", "吗"],
-    "tiles": ["北京", "的", "冬天", "很", "冷。"]
+    "tiles": ["北京", "的", "冬天", "很", "冷。"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.dad-is-busy-with-work",
@@ -1545,7 +1662,8 @@
     "translation": "Dad is busy with work.",
     "answer": "很",
     "options": ["很", "和", "吗"],
-    "tiles": ["爸爸", "工作", "很", "忙。"]
+    "tiles": ["爸爸", "工作", "很", "忙。"],
+    "topics": ["work", "people"]
   },
   {
     "id": "gap.chinese-food-is-tasty",
@@ -1555,7 +1673,8 @@
     "translation": "Chinese food is tasty.",
     "answer": "很",
     "options": ["很", "和", "吗"],
-    "tiles": ["中国", "菜", "很", "好吃。"]
+    "tiles": ["中国", "菜", "很", "好吃。"],
+    "topics": ["food"]
   },
   {
     "id": "gap.this-piece-of-clothing-is-expensive",
@@ -1565,7 +1684,8 @@
     "translation": "This piece of clothing is expensive.",
     "answer": "很",
     "options": ["很", "和", "吗"],
-    "tiles": ["这", "件", "衣服", "很", "贵。"]
+    "tiles": ["这", "件", "衣服", "很", "贵。"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.we-are-all-tired",
@@ -1575,7 +1695,8 @@
     "translation": "We are all tired.",
     "answer": "很",
     "options": ["很", "和", "吗"],
-    "tiles": ["我们", "都", "很", "累。"]
+    "tiles": ["我们", "都", "很", "累。"],
+    "topics": ["body"]
   },
   {
     "id": "gap.the-weather-is-good",
@@ -1585,7 +1706,8 @@
     "translation": "The weather is good.",
     "answer": "很",
     "options": ["很", "和", "吗"],
-    "tiles": ["天气", "很", "好。"]
+    "tiles": ["天气", "很", "好。"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.that-hospital-is-near",
@@ -1595,7 +1717,8 @@
     "translation": "That hospital is near.",
     "answer": "很",
     "options": ["很", "和", "吗"],
-    "tiles": ["那个", "医院", "很", "近。"]
+    "tiles": ["那个", "医院", "很", "近。"],
+    "topics": ["town", "body"]
   },
   {
     "id": "gap.he-has-a-lot-of-money",
@@ -1605,7 +1728,8 @@
     "translation": "He has a lot of money.",
     "answer": "很",
     "options": ["很", "和", "吗"],
-    "tiles": ["他", "的", "钱", "很", "多。"]
+    "tiles": ["他", "的", "钱", "很", "多。"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.apples-are-cheap",
@@ -1615,7 +1739,8 @@
     "translation": "Apples are cheap.",
     "answer": "很",
     "options": ["很", "和", "吗"],
-    "tiles": ["苹果", "很", "便宜。"]
+    "tiles": ["苹果", "很", "便宜。"],
+    "topics": ["shopping", "food"]
   },
   {
     "id": "gap.your-son-is-tall",
@@ -1625,7 +1750,8 @@
     "translation": "Your son is tall.",
     "answer": "很",
     "options": ["很", "和", "吗"],
-    "tiles": ["你", "的", "儿子", "很", "高。"]
+    "tiles": ["你", "的", "儿子", "很", "高。"],
+    "topics": ["people"]
   },
   {
     "id": "gap.the-chinese-teacher-is-nice",
@@ -1635,7 +1761,8 @@
     "translation": "The Chinese teacher is nice.",
     "answer": "很",
     "options": ["很", "和", "吗"],
-    "tiles": ["汉语", "老师", "很", "好。"]
+    "tiles": ["汉语", "老师", "很", "好。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.my-younger-sister-is-joyful",
@@ -1645,7 +1772,8 @@
     "translation": "My younger sister is joyful.",
     "answer": "很",
     "options": ["很", "和", "吗"],
-    "tiles": ["我", "妹妹", "很", "快乐。"]
+    "tiles": ["我", "妹妹", "很", "快乐。"],
+    "topics": ["people"]
   },
   {
     "id": "gap.this-road-is-long",
@@ -1655,7 +1783,8 @@
     "translation": "This road is long.",
     "answer": "很",
     "options": ["很", "和", "吗"],
-    "tiles": ["这", "条", "路", "很", "长。"]
+    "tiles": ["这", "条", "路", "很", "长。"],
+    "topics": ["town"]
   },
   {
     "id": "gap.my-older-brother-is-fast-when-running",
@@ -1665,7 +1794,8 @@
     "translation": "My older brother is fast when running.",
     "answer": "很",
     "options": ["很", "和", "吗"],
-    "tiles": ["哥哥", "跑步", "的", "时候", "很", "快。"]
+    "tiles": ["哥哥", "跑步", "的", "时候", "很", "快。"],
+    "topics": ["people", "free-time"]
   },
   {
     "id": "gap.the-watermelon-is-big",
@@ -1675,7 +1805,8 @@
     "translation": "The watermelon is big.",
     "answer": "很",
     "options": ["很", "和", "吗"],
-    "tiles": ["西瓜", "很", "大。"]
+    "tiles": ["西瓜", "很", "大。"],
+    "topics": ["food", "nature"]
   },
   {
     "id": "gap.it-is-cold-here-at-night",
@@ -1686,7 +1817,8 @@
     "answer": "很",
     "options": ["很", "和", "吗"],
     "orders": ["这里晚上很冷。"],
-    "tiles": ["晚上", "这里", "很", "冷。"]
+    "tiles": ["晚上", "这里", "很", "冷。"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.i-bought-a-book",
@@ -1696,7 +1828,8 @@
     "translation": "I bought a book.",
     "answer": "了",
     "options": ["了", "吗", "很"],
-    "tiles": ["我", "买", "了", "一", "本", "书。"]
+    "tiles": ["我", "买", "了", "一", "本", "书。"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.he-drank-two-glasses-of-water",
@@ -1706,7 +1839,8 @@
     "translation": "He drank two glasses of water.",
     "answer": "了",
     "options": ["了", "吗", "很"],
-    "tiles": ["他", "喝", "了", "两", "杯", "水。"]
+    "tiles": ["他", "喝", "了", "两", "杯", "水。"],
+    "topics": ["food"]
   },
   {
     "id": "gap.we-watched-a-film",
@@ -1716,7 +1850,8 @@
     "translation": "We watched a film.",
     "answer": "了",
     "options": ["了", "吗", "很"],
-    "tiles": ["我们", "看", "了", "一", "个", "电影。"]
+    "tiles": ["我们", "看", "了", "一", "个", "电影。"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.she-bought-a-piece-of-clothing-yesterday",
@@ -1727,7 +1862,8 @@
     "answer": "了",
     "options": ["了", "吗", "很"],
     "orders": ["昨天她买了一件衣服。"],
-    "tiles": ["她", "昨天", "买", "了", "一", "件", "衣服。"]
+    "tiles": ["她", "昨天", "买", "了", "一", "件", "衣服。"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.i-ate-three-apples",
@@ -1737,7 +1873,8 @@
     "translation": "I ate three apples.",
     "answer": "了",
     "options": ["了", "吗", "很"],
-    "tiles": ["我", "吃", "了", "三", "个", "苹果。"]
+    "tiles": ["我", "吃", "了", "三", "个", "苹果。"],
+    "topics": ["food"]
   },
   {
     "id": "gap.it-has-started-raining-outside",
@@ -1747,7 +1884,8 @@
     "translation": "It has started raining outside.",
     "answer": "了",
     "options": ["了", "吗", "很"],
-    "tiles": ["外面", "下雨", "了。"]
+    "tiles": ["外面", "下雨", "了。"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.he-has-already-left",
@@ -1757,7 +1895,8 @@
     "translation": "He has already left.",
     "answer": "了",
     "options": ["了", "吗", "很"],
-    "tiles": ["他", "已经", "走", "了。"]
+    "tiles": ["他", "已经", "走", "了。"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.i-saw-the-teacher-yesterday",
@@ -1768,7 +1907,8 @@
     "answer": "了",
     "options": ["了", "吗", "很"],
     "orders": ["昨天我看见了老师。"],
-    "tiles": ["我", "昨天", "看见", "了", "老师。"]
+    "tiles": ["我", "昨天", "看见", "了", "老师。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.mom-made-a-lot-of-dishes",
@@ -1778,7 +1918,8 @@
     "translation": "Mom made a lot of dishes.",
     "answer": "了",
     "options": ["了", "吗", "很"],
-    "tiles": ["妈妈", "做", "了", "很多", "菜。"]
+    "tiles": ["妈妈", "做", "了", "很多", "菜。"],
+    "topics": ["food", "people"]
   },
   {
     "id": "gap.dad-has-come-home",
@@ -1788,7 +1929,8 @@
     "translation": "Dad has come home.",
     "answer": "了",
     "options": ["了", "吗", "很"],
-    "tiles": ["爸爸", "回家", "了。"]
+    "tiles": ["爸爸", "回家", "了。"],
+    "topics": ["people", "home"]
   },
   {
     "id": "gap.i-made-a-phone-call-to-a-friend",
@@ -1798,7 +1940,8 @@
     "translation": "I made a phone call to a friend.",
     "answer": "了",
     "options": ["了", "吗", "很"],
-    "tiles": ["我", "给", "朋友", "打", "了", "一", "个", "电话。"]
+    "tiles": ["我", "给", "朋友", "打", "了", "一", "个", "电话。"],
+    "topics": ["people"]
   },
   {
     "id": "gap.what-did-you-eat",
@@ -1808,7 +1951,8 @@
     "translation": "What did you eat?",
     "answer": "了",
     "options": ["了", "吗", "很"],
-    "tiles": ["你", "吃", "了", "什么？"]
+    "tiles": ["你", "吃", "了", "什么？"],
+    "topics": ["food"]
   },
   {
     "id": "gap.my-younger-brother-has-grown-taller",
@@ -1818,7 +1962,8 @@
     "translation": "My younger brother has grown taller.",
     "answer": "了",
     "options": ["了", "吗", "很"],
-    "tiles": ["弟弟", "长高", "了。"]
+    "tiles": ["弟弟", "长高", "了。"],
+    "topics": ["people", "body"]
   },
   {
     "id": "gap.she-sang-for-three-hours",
@@ -1828,7 +1973,8 @@
     "translation": "She sang for three hours.",
     "answer": "了",
     "options": ["了", "吗", "很"],
-    "tiles": ["她", "唱", "了", "三", "个", "小时。"]
+    "tiles": ["她", "唱", "了", "三", "个", "小时。"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.i-forgot-his-name",
@@ -1839,7 +1985,8 @@
     "answer": "了",
     "options": ["了", "吗", "很"],
     "orders": ["他的名字我忘了。"],
-    "tiles": ["我", "忘", "了", "他", "的", "名字。"]
+    "tiles": ["我", "忘", "了", "他", "的", "名字。"],
+    "topics": ["people"]
   },
   {
     "id": "gap.the-weather-has-turned-cold",
@@ -1849,7 +1996,8 @@
     "translation": "The weather has turned cold.",
     "answer": "了",
     "options": ["了", "吗", "很"],
-    "tiles": ["天气", "冷", "了。"]
+    "tiles": ["天气", "冷", "了。"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.we-arrived-at-the-airport",
@@ -1859,7 +2007,8 @@
     "translation": "We arrived at the airport.",
     "answer": "了",
     "options": ["了", "吗", "很"],
-    "tiles": ["我们", "到", "了", "机场。"]
+    "tiles": ["我们", "到", "了", "机场。"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.he-found-a-job",
@@ -1869,7 +2018,8 @@
     "translation": "He found a job.",
     "answer": "了",
     "options": ["了", "吗", "很"],
-    "tiles": ["他", "找到", "了", "工作。"]
+    "tiles": ["他", "找到", "了", "工作。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.my-watch-broke",
@@ -1879,7 +2029,8 @@
     "translation": "My watch broke.",
     "answer": "了",
     "options": ["了", "吗", "很"],
-    "tiles": ["我", "的", "手表", "坏", "了。"]
+    "tiles": ["我", "的", "手表", "坏", "了。"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.i-slept-for-ten-hours-yesterday",
@@ -1890,7 +2041,8 @@
     "answer": "了",
     "options": ["了", "吗", "很"],
     "orders": ["我昨天睡了十个小时。"],
-    "tiles": ["昨天", "我", "睡", "了", "十", "个", "小时。"]
+    "tiles": ["昨天", "我", "睡", "了", "十", "个", "小时。"],
+    "topics": ["body"]
   },
   {
     "id": "gap.the-exam-has-started",
@@ -1900,7 +2052,8 @@
     "translation": "The exam has started.",
     "answer": "了",
     "options": ["了", "吗", "很"],
-    "tiles": ["考试", "开始", "了。"]
+    "tiles": ["考试", "开始", "了。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.my-older-brother-bought-a-bicycle",
@@ -1910,7 +2063,8 @@
     "translation": "My older brother bought a bicycle.",
     "answer": "了",
     "options": ["了", "吗", "很"],
-    "tiles": ["哥哥", "买", "了", "一", "辆", "自行车。"]
+    "tiles": ["哥哥", "买", "了", "一", "辆", "自行车。"],
+    "topics": ["people", "travel"]
   },
   {
     "id": "gap.she-got-sick",
@@ -1920,7 +2074,8 @@
     "translation": "She got sick.",
     "answer": "了",
     "options": ["了", "吗", "很"],
-    "tiles": ["她", "生病", "了。"]
+    "tiles": ["她", "生病", "了。"],
+    "topics": ["body"]
   },
   {
     "id": "gap.i-wrote-a-letter",
@@ -1930,7 +2085,8 @@
     "translation": "I wrote a letter.",
     "answer": "了",
     "options": ["了", "吗", "很"],
-    "tiles": ["我", "写", "了", "一", "封", "信。"]
+    "tiles": ["我", "写", "了", "一", "封", "信。"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.i-have-been-to-beijing",
@@ -1941,7 +2097,8 @@
     "answer": "过",
     "options": ["过", "吗", "很"],
     "orders": ["北京我去过。"],
-    "tiles": ["我", "去", "过", "北京。"]
+    "tiles": ["我", "去", "过", "北京。"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.have-you-ever-eaten-lamb",
@@ -1952,7 +2109,8 @@
     "answer": "过",
     "options": ["过", "吗", "很"],
     "orders": ["羊肉你吃过吗？"],
-    "tiles": ["你", "吃", "过", "羊肉", "吗？"]
+    "tiles": ["你", "吃", "过", "羊肉", "吗？"],
+    "topics": ["food"]
   },
   {
     "id": "gap.he-has-never-been-to-china",
@@ -1963,7 +2121,8 @@
     "answer": "过",
     "options": ["过", "吗", "很"],
     "orders": ["中国他没去过。"],
-    "tiles": ["他", "没", "去", "过", "中国。"]
+    "tiles": ["他", "没", "去", "过", "中国。"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.i-have-seen-this-film-before",
@@ -1974,7 +2133,8 @@
     "answer": "过",
     "options": ["过", "吗", "很"],
     "orders": ["这个电影我看过。"],
-    "tiles": ["我", "看", "过", "这个", "电影。"]
+    "tiles": ["我", "看", "过", "这个", "电影。"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.have-you-ever-studied-chinese",
@@ -1985,7 +2145,8 @@
     "answer": "过",
     "options": ["过", "吗", "很"],
     "orders": ["汉语你学过吗？"],
-    "tiles": ["你", "学", "过", "汉语", "吗？"]
+    "tiles": ["你", "学", "过", "汉语", "吗？"],
+    "topics": ["work"]
   },
   {
     "id": "gap.she-has-been-to-my-home",
@@ -1995,7 +2156,8 @@
     "translation": "She has been to my home.",
     "answer": "过",
     "options": ["过", "吗", "很"],
-    "tiles": ["她", "来", "过", "我", "家。"]
+    "tiles": ["她", "来", "过", "我", "家。"],
+    "topics": ["people", "home"]
   },
   {
     "id": "gap.i-have-never-drunk-this-kind-of-tea",
@@ -2006,7 +2168,8 @@
     "answer": "过",
     "options": ["过", "吗", "很"],
     "orders": ["这种茶我没喝过。"],
-    "tiles": ["我", "没", "喝", "过", "这种", "茶。"]
+    "tiles": ["我", "没", "喝", "过", "这种", "茶。"],
+    "topics": ["food"]
   },
   {
     "id": "gap.we-have-met-before",
@@ -2026,7 +2189,8 @@
     "translation": "Have you ever been on a boat?",
     "answer": "过",
     "options": ["过", "吗", "很"],
-    "tiles": ["你", "坐", "过", "船", "吗？"]
+    "tiles": ["你", "坐", "过", "船", "吗？"],
+    "topics": ["travel", "free-time"]
   },
   {
     "id": "gap.i-have-climbed-that-mountain",
@@ -2037,7 +2201,8 @@
     "answer": "过",
     "options": ["过", "吗", "很"],
     "orders": ["那座山我爬过。"],
-    "tiles": ["我", "爬", "过", "那", "座", "山。"]
+    "tiles": ["我", "爬", "过", "那", "座", "山。"],
+    "topics": ["nature", "free-time"]
   },
   {
     "id": "gap.he-has-been-a-teacher-before",
@@ -2047,7 +2212,8 @@
     "translation": "He has been a teacher before.",
     "answer": "过",
     "options": ["过", "吗", "很"],
-    "tiles": ["他", "当", "过", "老师。"]
+    "tiles": ["他", "当", "过", "老师。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.i-have-heard-this-story-before",
@@ -2058,7 +2224,8 @@
     "answer": "过",
     "options": ["过", "吗", "很"],
     "orders": ["这个故事我听过。"],
-    "tiles": ["我", "听", "过", "这个", "故事。"]
+    "tiles": ["我", "听", "过", "这个", "故事。"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.have-you-ever-ridden-a-horse",
@@ -2068,7 +2235,8 @@
     "translation": "Have you ever ridden a horse?",
     "answer": "过",
     "options": ["过", "吗", "很"],
-    "tiles": ["你", "骑", "过", "马", "吗？"]
+    "tiles": ["你", "骑", "过", "马", "吗？"],
+    "topics": ["free-time", "nature"]
   },
   {
     "id": "gap.dad-has-been-to-shanghai-twice",
@@ -2079,7 +2247,8 @@
     "answer": "过",
     "options": ["过", "吗", "很"],
     "orders": ["爸爸去过上海两次。"],
-    "tiles": ["爸爸", "去", "过", "两", "次", "上海。"]
+    "tiles": ["爸爸", "去", "过", "两", "次", "上海。"],
+    "topics": ["travel", "people"]
   },
   {
     "id": "gap.i-have-never-seen-a-panda",
@@ -2089,7 +2258,8 @@
     "translation": "I have never seen a panda.",
     "answer": "过",
     "options": ["过", "吗", "很"],
-    "tiles": ["我", "从来", "没", "见", "过", "熊猫。"]
+    "tiles": ["我", "从来", "没", "见", "过", "熊猫。"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.she-has-sung-this-song-before",
@@ -2100,7 +2270,8 @@
     "answer": "过",
     "options": ["过", "吗", "很"],
     "orders": ["这首歌她唱过。"],
-    "tiles": ["她", "唱", "过", "这", "首", "歌。"]
+    "tiles": ["她", "唱", "过", "这", "首", "歌。"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.have-you-ever-read-this-book",
@@ -2111,7 +2282,8 @@
     "answer": "过",
     "options": ["过", "吗", "很"],
     "orders": ["这本书你看过吗？"],
-    "tiles": ["你", "看", "过", "这", "本", "书", "吗？"]
+    "tiles": ["你", "看", "过", "这", "本", "书", "吗？"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.i-have-stayed-at-that-hotel-before",
@@ -2122,7 +2294,8 @@
     "answer": "过",
     "options": ["过", "吗", "很"],
     "orders": ["那个宾馆我住过。"],
-    "tiles": ["我", "住", "过", "那个", "宾馆。"]
+    "tiles": ["我", "住", "过", "那个", "宾馆。"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.they-have-never-taken-the-subway",
@@ -2132,7 +2305,8 @@
     "translation": "They have never taken the subway.",
     "answer": "过",
     "options": ["过", "吗", "很"],
-    "tiles": ["他们", "没", "坐", "过", "地铁。"]
+    "tiles": ["他们", "没", "坐", "过", "地铁。"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.i-have-used-this-kind-of-phone-before",
@@ -2143,7 +2317,8 @@
     "answer": "过",
     "options": ["过", "吗", "很"],
     "orders": ["这种手机我用过。"],
-    "tiles": ["我", "用", "过", "这种", "手机。"]
+    "tiles": ["我", "用", "过", "这种", "手机。"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.have-you-ever-played-basketball",
@@ -2153,7 +2328,8 @@
     "translation": "Have you ever played basketball?",
     "answer": "过",
     "options": ["过", "吗", "很"],
-    "tiles": ["你", "打", "过", "篮球", "吗？"]
+    "tiles": ["你", "打", "过", "篮球", "吗？"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.i-have-asked-the-teacher-this-question-before",
@@ -2164,7 +2340,8 @@
     "answer": "过",
     "options": ["过", "吗", "很"],
     "orders": ["这个问题我问过老师。"],
-    "tiles": ["我", "问", "过", "老师", "这个", "问题。"]
+    "tiles": ["我", "问", "过", "老师", "这个", "问题。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.my-mom-has-never-driven-a-car",
@@ -2174,7 +2351,8 @@
     "translation": "My mom has never driven a car.",
     "answer": "过",
     "options": ["过", "吗", "很"],
-    "tiles": ["我", "妈妈", "没", "开", "过", "车。"]
+    "tiles": ["我", "妈妈", "没", "开", "过", "车。"],
+    "topics": ["travel", "people"]
   },
   {
     "id": "gap.have-you-ever-written-him-a-letter",
@@ -2184,7 +2362,8 @@
     "translation": "Have you ever written him a letter?",
     "answer": "过",
     "options": ["过", "吗", "很"],
-    "tiles": ["你", "给", "他", "写", "过", "信", "吗？"]
+    "tiles": ["你", "给", "他", "写", "过", "信", "吗？"],
+    "topics": ["work"]
   },
   {
     "id": "gap.i-miss-you-a-lot",
@@ -2204,7 +2383,8 @@
     "translation": "I would like to go and see China.",
     "answer": "想",
     "options": ["想", "会", "能"],
-    "tiles": ["我", "想", "去", "中国", "看看。"]
+    "tiles": ["我", "想", "去", "中国", "看看。"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.what-would-you-like-to-drink",
@@ -2214,7 +2394,8 @@
     "translation": "What would you like to drink?",
     "answer": "想",
     "options": ["想", "会", "能"],
-    "tiles": ["你", "想", "喝", "点儿", "什么？"]
+    "tiles": ["你", "想", "喝", "点儿", "什么？"],
+    "topics": ["food"]
   },
   {
     "id": "gap.she-really-misses-her-mom",
@@ -2224,7 +2405,8 @@
     "translation": "She really misses her mom.",
     "answer": "想",
     "options": ["想", "会", "能"],
-    "tiles": ["她", "很", "想", "妈妈。"]
+    "tiles": ["她", "很", "想", "妈妈。"],
+    "topics": ["people"]
   },
   {
     "id": "gap.i-would-like-to-rest-at-home-this-weekend",
@@ -2235,7 +2417,8 @@
     "answer": "想",
     "options": ["想", "会", "能"],
     "orders": ["我周末想在家休息。"],
-    "tiles": ["周末", "我", "想", "在", "家", "休息。"]
+    "tiles": ["周末", "我", "想", "在", "家", "休息。"],
+    "topics": ["home", "free-time"]
   },
   {
     "id": "gap.i-want-a-cup-of-coffee",
@@ -2245,7 +2428,8 @@
     "translation": "I want a cup of coffee.",
     "answer": "要",
     "options": ["要", "会", "能"],
-    "tiles": ["我", "要", "一", "杯", "咖啡。"]
+    "tiles": ["我", "要", "一", "杯", "咖啡。"],
+    "topics": ["food"]
   },
   {
     "id": "gap.i-want-two-tickets",
@@ -2255,7 +2439,8 @@
     "translation": "I want two tickets.",
     "answer": "要",
     "options": ["要", "会", "能"],
-    "tiles": ["我", "要", "两", "张", "票。"]
+    "tiles": ["我", "要", "两", "张", "票。"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.how-many-apples-do-you-want",
@@ -2265,7 +2450,8 @@
     "translation": "How many apples do you want?",
     "answer": "要",
     "options": ["要", "会", "能"],
-    "tiles": ["你", "要", "几", "个", "苹果？"]
+    "tiles": ["你", "要", "几", "个", "苹果？"],
+    "topics": ["shopping", "food"]
   },
   {
     "id": "gap.i-want-this-piece-of-clothing",
@@ -2275,7 +2461,8 @@
     "translation": "I want this piece of clothing.",
     "answer": "要",
     "options": ["要", "会", "能"],
-    "tiles": ["我", "要", "这", "件", "衣服。"]
+    "tiles": ["我", "要", "这", "件", "衣服。"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.he-wants-a-bowl-of-rice",
@@ -2285,7 +2472,8 @@
     "translation": "He wants a bowl of rice.",
     "answer": "要",
     "options": ["要", "会", "能"],
-    "tiles": ["他", "要", "一", "碗", "米饭。"]
+    "tiles": ["他", "要", "一", "碗", "米饭。"],
+    "topics": ["food"]
   },
   {
     "id": "gap.i-can-speak-chinese",
@@ -2305,7 +2493,8 @@
     "translation": "He doesn't know how to swim.",
     "answer": "会",
     "options": ["会", "想", "要"],
-    "tiles": ["他", "不", "会", "游泳。"]
+    "tiles": ["他", "不", "会", "游泳。"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.do-you-know-how-to-cook-chinese-food",
@@ -2316,7 +2505,8 @@
     "answer": "会",
     "options": ["会", "想", "要"],
     "orders": ["中国菜你会做吗？"],
-    "tiles": ["你", "会", "做", "中国", "菜", "吗？"]
+    "tiles": ["你", "会", "做", "中国", "菜", "吗？"],
+    "topics": ["food"]
   },
   {
     "id": "gap.she-knows-how-to-drive",
@@ -2326,7 +2516,8 @@
     "translation": "She knows how to drive.",
     "answer": "会",
     "options": ["会", "想", "要"],
-    "tiles": ["她", "会", "开车。"]
+    "tiles": ["她", "会", "开车。"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.my-younger-brother-can-ride-a-bike-now",
@@ -2336,7 +2527,8 @@
     "translation": "My younger brother can ride a bike now.",
     "answer": "会",
     "options": ["会", "想", "要"],
-    "tiles": ["我", "弟弟", "会", "骑", "自行车", "了。"]
+    "tiles": ["我", "弟弟", "会", "骑", "自行车", "了。"],
+    "topics": ["free-time", "people"]
   },
   {
     "id": "gap.i-dont-know-how-to-write-this-character",
@@ -2347,7 +2539,8 @@
     "answer": "会",
     "options": ["会", "想", "要"],
     "orders": ["这个字我不会写。"],
-    "tiles": ["我", "不", "会", "写", "这个", "字。"]
+    "tiles": ["我", "不", "会", "写", "这个", "字。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.do-you-know-how-to-sing-this-song",
@@ -2358,7 +2551,8 @@
     "answer": "会",
     "options": ["会", "想", "要"],
     "orders": ["这首歌你会唱吗？"],
-    "tiles": ["你", "会", "唱", "这", "首", "歌", "吗？"]
+    "tiles": ["你", "会", "唱", "这", "首", "歌", "吗？"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.are-you-able-to-come-tomorrow",
@@ -2379,7 +2573,8 @@
     "translation": "I'm sick, so I can't go to work.",
     "answer": "能",
     "options": ["能", "想", "要"],
-    "tiles": ["我", "生病", "了，", "不", "能", "上班。"]
+    "tiles": ["我", "生病", "了，", "不", "能", "上班。"],
+    "topics": ["work", "body"]
   },
   {
     "id": "gap.can-phone-calls-be-made-here",
@@ -2389,7 +2584,8 @@
     "translation": "Can phone calls be made here?",
     "answer": "能",
     "options": ["能", "想", "要"],
-    "tiles": ["这儿", "能", "打电话", "吗？"]
+    "tiles": ["这儿", "能", "打电话", "吗？"],
+    "topics": ["people"]
   },
   {
     "id": "gap.im-busy-today-so-i-cant-go",
@@ -2400,7 +2596,8 @@
     "answer": "能",
     "options": ["能", "想", "要"],
     "orders": ["今天我很忙，不能去。"],
-    "tiles": ["我", "今天", "很", "忙，", "不", "能", "去。"]
+    "tiles": ["我", "今天", "很", "忙，", "不", "能", "去。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.are-you-able-to-help-me",
@@ -2410,7 +2607,8 @@
     "translation": "Are you able to help me?",
     "answer": "能",
     "options": ["能", "想", "要"],
-    "tiles": ["你", "能", "帮", "我", "吗？"]
+    "tiles": ["你", "能", "帮", "我", "吗？"],
+    "topics": ["people"]
   },
   {
     "id": "gap.may-i-come-in-now",
@@ -2421,7 +2619,8 @@
     "answer": "能",
     "options": ["能", "想", "要"],
     "orders": ["现在我能进来吗？"],
-    "tiles": ["我", "现在", "能", "进来", "吗？"]
+    "tiles": ["我", "现在", "能", "进来", "吗？"],
+    "topics": ["home"]
   },
   {
     "id": "gap.my-leg-hurts-so-i-cant-walk",
@@ -2431,7 +2630,8 @@
     "translation": "My leg hurts, so I can't walk.",
     "answer": "能",
     "options": ["能", "想", "要"],
-    "tiles": ["我", "的", "腿", "很", "疼，", "不", "能", "走路。"]
+    "tiles": ["我", "的", "腿", "很", "疼，", "不", "能", "走路。"],
+    "topics": ["body"]
   },
   {
     "id": "gap.he-and-i-are-both-students",
@@ -2442,7 +2642,8 @@
     "answer": "和",
     "options": ["和", "也", "吗"],
     "orders": ["他和我都是学生。"],
-    "tiles": ["我", "和", "他", "都", "是", "学生。"]
+    "tiles": ["我", "和", "他", "都", "是", "学生。"],
+    "topics": ["people", "work"]
   },
   {
     "id": "gap.he-is-a-teacher-and-i-am-also-a-teacher",
@@ -2452,7 +2653,8 @@
     "translation": "He is a teacher, and I am also a teacher.",
     "answer": "也",
     "options": ["和", "也", "吗"],
-    "tiles": ["他", "是", "老师，", "我", "也", "是", "老师。"]
+    "tiles": ["他", "是", "老师，", "我", "也", "是", "老师。"],
+    "topics": ["people", "work"]
   },
   {
     "id": "gap.i-like-cats-and-dogs",
@@ -2463,7 +2665,8 @@
     "answer": "和",
     "options": ["和", "也", "吗"],
     "orders": ["我喜欢狗和猫。"],
-    "tiles": ["我", "喜欢", "猫", "和", "狗。"]
+    "tiles": ["我", "喜欢", "猫", "和", "狗。"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.i-also-like-drinking-tea",
@@ -2473,7 +2676,8 @@
     "translation": "I also like drinking tea.",
     "answer": "也",
     "options": ["和", "也", "吗"],
-    "tiles": ["我", "也", "喜欢", "喝", "茶。"]
+    "tiles": ["我", "也", "喜欢", "喝", "茶。"],
+    "topics": ["food"]
   },
   {
     "id": "gap.dad-and-mom-are-at-home",
@@ -2484,7 +2688,8 @@
     "answer": "和",
     "options": ["和", "也", "吗"],
     "orders": ["妈妈和爸爸在家。"],
-    "tiles": ["爸爸", "和", "妈妈", "在", "家。"]
+    "tiles": ["爸爸", "和", "妈妈", "在", "家。"],
+    "topics": ["people", "home"]
   },
   {
     "id": "gap.youre-going-to-beijing-and-im-going-too",
@@ -2494,7 +2699,8 @@
     "translation": "You're going to Beijing, and I'm going too.",
     "answer": "也",
     "options": ["和", "也", "吗"],
-    "tiles": ["你", "去", "北京，", "我", "也", "去。"]
+    "tiles": ["你", "去", "北京，", "我", "也", "去。"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.there-are-books-and-cups-on-the-table",
@@ -2505,7 +2711,8 @@
     "answer": "和",
     "options": ["和", "也", "吗"],
     "orders": ["桌子上有杯子和书。"],
-    "tiles": ["桌子", "上", "有", "书", "和", "杯子。"]
+    "tiles": ["桌子", "上", "有", "书", "和", "杯子。"],
+    "topics": ["home"]
   },
   {
     "id": "gap.he-can-speak-chinese-and-can-also-speak-english",
@@ -2515,7 +2722,8 @@
     "translation": "He can speak Chinese and can also speak English.",
     "answer": "也",
     "options": ["和", "也", "吗"],
-    "tiles": ["他", "会", "说", "汉语，", "也", "会", "说", "英语。"]
+    "tiles": ["他", "会", "说", "汉语，", "也", "会", "说", "英语。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.i-want-rice-and-eggs",
@@ -2526,7 +2734,8 @@
     "answer": "和",
     "options": ["和", "也", "吗"],
     "orders": ["我要鸡蛋和米饭。"],
-    "tiles": ["我", "要", "米饭", "和", "鸡蛋。"]
+    "tiles": ["我", "要", "米饭", "和", "鸡蛋。"],
+    "topics": ["food"]
   },
   {
     "id": "gap.it-is-cold-today-and-it-was-also-cold-yesterday",
@@ -2547,7 +2756,8 @@
     "answer": "和",
     "options": ["和", "也", "吗"],
     "orders": ["姐姐和哥哥都工作了。"],
-    "tiles": ["哥哥", "和", "姐姐", "都", "工作", "了。"]
+    "tiles": ["哥哥", "和", "姐姐", "都", "工作", "了。"],
+    "topics": ["people", "work"]
   },
   {
     "id": "gap.i-dont-know-either",
@@ -2568,7 +2778,8 @@
     "answer": "和",
     "options": ["和", "也", "吗"],
     "orders": ["她买了西瓜和苹果。"],
-    "tiles": ["她", "买", "了", "苹果", "和", "西瓜。"]
+    "tiles": ["她", "买", "了", "苹果", "和", "西瓜。"],
+    "topics": ["shopping", "food"]
   },
   {
     "id": "gap.this-one-is-good-and-that-one-is-also-good",
@@ -2589,7 +2800,8 @@
     "answer": "和",
     "options": ["和", "也", "吗"],
     "orders": ["朋友和我去看电影。"],
-    "tiles": ["我", "和", "朋友", "去", "看", "电影。"]
+    "tiles": ["我", "和", "朋友", "去", "看", "电影。"],
+    "topics": ["free-time", "people"]
   },
   {
     "id": "gap.we-are-also-chinese",
@@ -2610,7 +2822,8 @@
     "answer": "和",
     "options": ["和", "也", "吗"],
     "orders": ["他喝咖啡和牛奶。"],
-    "tiles": ["他", "喝", "牛奶", "和", "咖啡。"]
+    "tiles": ["他", "喝", "牛奶", "和", "咖啡。"],
+    "topics": ["food"]
   },
   {
     "id": "gap.do-you-also-know-teacher-wang",
@@ -2620,7 +2833,8 @@
     "translation": "Do you also know Teacher Wang?",
     "answer": "也",
     "options": ["和", "也", "吗"],
-    "tiles": ["你", "也", "认识", "王", "老师", "吗？"]
+    "tiles": ["你", "也", "认识", "王", "老师", "吗？"],
+    "topics": ["work"]
   },
   {
     "id": "gap.i-have-a-son-and-a-daughter",
@@ -2631,7 +2845,8 @@
     "answer": "和",
     "options": ["和", "也", "吗"],
     "orders": ["我有女儿和儿子。"],
-    "tiles": ["我", "有", "儿子", "和", "女儿。"]
+    "tiles": ["我", "有", "儿子", "和", "女儿。"],
+    "topics": ["people"]
   },
   {
     "id": "gap.my-younger-brother-likes-singing-and-also-likes-dancing",
@@ -2641,7 +2856,8 @@
     "translation": "My younger brother likes singing and also likes dancing.",
     "answer": "也",
     "options": ["和", "也", "吗"],
-    "tiles": ["弟弟", "喜欢", "唱歌，", "也", "喜欢", "跳舞。"]
+    "tiles": ["弟弟", "喜欢", "唱歌，", "也", "喜欢", "跳舞。"],
+    "topics": ["free-time", "people"]
   },
   {
     "id": "gap.the-teacher-and-the-students-have-all-come",
@@ -2652,7 +2868,8 @@
     "answer": "和",
     "options": ["和", "也", "吗"],
     "orders": ["学生和老师都来了。"],
-    "tiles": ["老师", "和", "学生", "都", "来", "了。"]
+    "tiles": ["老师", "和", "学生", "都", "来", "了。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.my-younger-sister-wants-to-go-too",
@@ -2662,7 +2879,8 @@
     "translation": "My younger sister wants to go too.",
     "answer": "也",
     "options": ["和", "也", "吗"],
-    "tiles": ["妹妹", "也", "想", "去。"]
+    "tiles": ["妹妹", "也", "想", "去。"],
+    "topics": ["people", "free-time"]
   },
   {
     "id": "gap.i-bought-clothes-and-shoes",
@@ -2673,7 +2891,8 @@
     "answer": "和",
     "options": ["和", "也", "吗"],
     "orders": ["我买了鞋和衣服。"],
-    "tiles": ["我", "买", "了", "衣服", "和", "鞋。"]
+    "tiles": ["我", "买", "了", "衣服", "和", "鞋。"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.i-also-have-time-tomorrow",
@@ -2684,7 +2903,8 @@
     "answer": "也",
     "options": ["和", "也", "吗"],
     "orders": ["我明天也有时间。"],
-    "tiles": ["明天", "我", "也", "有", "时间。"]
+    "tiles": ["明天", "我", "也", "有", "时间。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.i-want-a-cup-of-tea",
@@ -2694,7 +2914,8 @@
     "translation": "I want a cup of tea.",
     "answer": "杯",
     "options": ["杯", "件", "条"],
-    "tiles": ["我", "要", "一", "杯", "茶。"]
+    "tiles": ["我", "要", "一", "杯", "茶。"],
+    "topics": ["food"]
   },
   {
     "id": "gap.he-drank-two-cups-of-coffee",
@@ -2704,7 +2925,8 @@
     "translation": "He drank two cups of coffee.",
     "answer": "杯",
     "options": ["杯", "件", "条"],
-    "tiles": ["他", "喝", "了", "两", "杯", "咖啡。"]
+    "tiles": ["他", "喝", "了", "两", "杯", "咖啡。"],
+    "topics": ["food"]
   },
   {
     "id": "gap.please-give-me-a-glass-of-water",
@@ -2714,7 +2936,8 @@
     "translation": "Please give me a glass of water.",
     "answer": "杯",
     "options": ["杯", "件", "条"],
-    "tiles": ["请", "给", "我", "一", "杯", "水。"]
+    "tiles": ["请", "给", "我", "一", "杯", "水。"],
+    "topics": ["food"]
   },
   {
     "id": "gap.this-glass-of-milk-is-hot",
@@ -2724,7 +2947,8 @@
     "translation": "This glass of milk is hot.",
     "answer": "杯",
     "options": ["杯", "件", "条"],
-    "tiles": ["这", "杯", "牛奶", "很", "热。"]
+    "tiles": ["这", "杯", "牛奶", "很", "热。"],
+    "topics": ["food"]
   },
   {
     "id": "gap.would-you-like-a-glass-of-juice",
@@ -2734,7 +2958,8 @@
     "translation": "Would you like a glass of juice?",
     "answer": "杯",
     "options": ["杯", "件", "条"],
-    "tiles": ["你", "想", "喝", "一", "杯", "果汁", "吗？"]
+    "tiles": ["你", "想", "喝", "一", "杯", "果汁", "吗？"],
+    "topics": ["food"]
   },
   {
     "id": "gap.dad-wants-a-glass-of-beer",
@@ -2744,7 +2969,8 @@
     "translation": "Dad wants a glass of beer.",
     "answer": "杯",
     "options": ["杯", "件", "条"],
-    "tiles": ["爸爸", "要", "一", "杯", "啤酒。"]
+    "tiles": ["爸爸", "要", "一", "杯", "啤酒。"],
+    "topics": ["food"]
   },
   {
     "id": "gap.i-bought-a-shirt",
@@ -2754,7 +2980,8 @@
     "translation": "I bought a shirt.",
     "answer": "件",
     "options": ["件", "杯", "双"],
-    "tiles": ["我", "买", "了", "一", "件", "衬衫。"]
+    "tiles": ["我", "买", "了", "一", "件", "衬衫。"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.this-top-is-pretty",
@@ -2764,7 +2991,8 @@
     "translation": "This top is pretty.",
     "answer": "件",
     "options": ["件", "杯", "双"],
-    "tiles": ["这", "件", "衣服", "很", "漂亮。"]
+    "tiles": ["这", "件", "衣服", "很", "漂亮。"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.i-have-a-matter-to-ask-you-about",
@@ -2784,7 +3012,8 @@
     "translation": "She gave me a present.",
     "answer": "件",
     "options": ["件", "杯", "条"],
-    "tiles": ["她", "送", "了", "我", "一", "件", "礼物。"]
+    "tiles": ["她", "送", "了", "我", "一", "件", "礼物。"],
+    "topics": ["shopping", "people"]
   },
   {
     "id": "gap.how-much-is-that-shirt",
@@ -2794,7 +3023,8 @@
     "translation": "How much is that shirt?",
     "answer": "件",
     "options": ["件", "杯", "双"],
-    "tiles": ["那", "件", "衬衫", "多少", "钱？"]
+    "tiles": ["那", "件", "衬衫", "多少", "钱？"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.he-put-on-a-pair-of-trousers",
@@ -2804,7 +3034,8 @@
     "translation": "He put on a pair of trousers.",
     "answer": "条",
     "options": ["条", "杯", "双"],
-    "tiles": ["他", "穿", "了", "一", "条", "裤子。"]
+    "tiles": ["他", "穿", "了", "一", "条", "裤子。"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.this-skirt-is-expensive",
@@ -2814,7 +3045,8 @@
     "translation": "This skirt is expensive.",
     "answer": "条",
     "options": ["条", "杯", "双"],
-    "tiles": ["这", "条", "裙子", "很", "贵。"]
+    "tiles": ["这", "条", "裙子", "很", "贵。"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.we-ate-a-fish-in-the-evening",
@@ -2825,7 +3057,8 @@
     "answer": "条",
     "options": ["条", "杯", "件"],
     "orders": ["晚上我们吃了一条鱼。"],
-    "tiles": ["我们", "晚上", "吃", "了", "一", "条", "鱼。"]
+    "tiles": ["我们", "晚上", "吃", "了", "一", "条", "鱼。"],
+    "topics": ["food"]
   },
   {
     "id": "gap.there-is-a-river-ahead",
@@ -2835,7 +3068,8 @@
     "translation": "There is a river ahead.",
     "answer": "条",
     "options": ["条", "杯", "件"],
-    "tiles": ["前面", "有", "一", "条", "河。"]
+    "tiles": ["前面", "有", "一", "条", "河。"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.this-road-is-very-clean",
@@ -2855,7 +3089,8 @@
     "translation": "He has a pair of black trousers.",
     "answer": "条",
     "options": ["条", "杯", "双"],
-    "tiles": ["他", "有", "一", "条", "黑", "裤子。"]
+    "tiles": ["他", "有", "一", "条", "黑", "裤子。"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.i-want-to-buy-a-pair-of-shoes",
@@ -2865,7 +3100,8 @@
     "translation": "I want to buy a pair of shoes.",
     "answer": "双",
     "options": ["双", "杯", "条"],
-    "tiles": ["我", "想", "买", "一", "双", "鞋。"]
+    "tiles": ["我", "想", "买", "一", "双", "鞋。"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.there-is-a-pair-of-chopsticks-on-the-table",
@@ -2875,7 +3111,8 @@
     "translation": "There is a pair of chopsticks on the table.",
     "answer": "双",
     "options": ["双", "杯", "条"],
-    "tiles": ["桌子", "上", "有", "一", "双", "筷子。"]
+    "tiles": ["桌子", "上", "有", "一", "双", "筷子。"],
+    "topics": ["food"]
   },
   {
     "id": "gap.this-pair-of-shoes-is-clean",
@@ -2885,7 +3122,8 @@
     "translation": "This pair of shoes is clean.",
     "answer": "双",
     "options": ["双", "杯", "条"],
-    "tiles": ["这", "双", "鞋", "很", "干净。"]
+    "tiles": ["这", "双", "鞋", "很", "干净。"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.that-pair-of-shoes-of-his-is-old",
@@ -2895,7 +3133,8 @@
     "translation": "That pair of shoes of his is old.",
     "answer": "双",
     "options": ["双", "杯", "条"],
-    "tiles": ["他", "的", "那", "双", "鞋", "很", "旧。"]
+    "tiles": ["他", "的", "那", "双", "鞋", "很", "旧。"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.she-has-three-skirts",
@@ -2905,7 +3144,8 @@
     "translation": "She has three skirts.",
     "answer": "条",
     "options": ["条", "杯", "双"],
-    "tiles": ["她", "有", "三", "条", "裙子。"]
+    "tiles": ["她", "有", "三", "条", "裙子。"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.mom-washed-five-pieces-of-clothing",
@@ -2915,7 +3155,8 @@
     "translation": "Mom washed five pieces of clothing.",
     "answer": "件",
     "options": ["件", "杯", "双"],
-    "tiles": ["妈妈", "洗", "了", "五", "件", "衣服。"]
+    "tiles": ["妈妈", "洗", "了", "五", "件", "衣服。"],
+    "topics": ["home"]
   },
   {
     "id": "gap.please-bring-one-more-pair-of-chopsticks",
@@ -2925,7 +3166,8 @@
     "translation": "Please bring one more pair of chopsticks.",
     "answer": "双",
     "options": ["双", "杯", "件"],
-    "tiles": ["请", "再", "拿", "一", "双", "筷子。"]
+    "tiles": ["请", "再", "拿", "一", "双", "筷子。"],
+    "topics": ["food"]
   },
   {
     "id": "gap.he-runs-fast",
@@ -2935,7 +3177,8 @@
     "translation": "He runs fast.",
     "answer": "得",
     "options": ["得", "地", "吗"],
-    "tiles": ["他", "跑", "得", "很", "快。"]
+    "tiles": ["他", "跑", "得", "很", "快。"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.she-sings-beautifully",
@@ -2945,7 +3188,8 @@
     "translation": "She sings beautifully.",
     "answer": "得",
     "options": ["得", "地", "吗"],
-    "tiles": ["她", "唱歌", "唱", "得", "很", "好听。"]
+    "tiles": ["她", "唱歌", "唱", "得", "很", "好听。"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.he-speaks-quietly",
@@ -2955,7 +3199,8 @@
     "translation": "He speaks quietly.",
     "answer": "地",
     "options": ["的", "得", "地"],
-    "tiles": ["他", "小声", "地", "说话。"]
+    "tiles": ["他", "小声", "地", "说话。"],
+    "topics": ["people"]
   },
   {
     "id": "gap.this-is-a-pretty-piece-of-clothing",
@@ -2965,7 +3210,8 @@
     "translation": "This is a pretty piece of clothing.",
     "answer": "的",
     "options": ["的", "得", "地"],
-    "tiles": ["这", "是", "一", "件", "漂亮", "的", "衣服。"]
+    "tiles": ["这", "是", "一", "件", "漂亮", "的", "衣服。"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.you-speak-chinese-well",
@@ -2976,7 +3222,8 @@
     "answer": "得",
     "options": ["得", "地", "吗"],
     "orders": ["汉语你说得很好。"],
-    "tiles": ["你", "汉语", "说", "得", "很", "好。"]
+    "tiles": ["你", "汉语", "说", "得", "很", "好。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.he-studies-chinese-earnestly",
@@ -2986,7 +3233,8 @@
     "translation": "He studies Chinese earnestly.",
     "answer": "地",
     "options": ["的", "得", "地"],
-    "tiles": ["他", "认真", "地", "学习", "汉语。"]
+    "tiles": ["他", "认真", "地", "学习", "汉语。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.i-like-red-apples",
@@ -2996,7 +3244,8 @@
     "translation": "I like red apples.",
     "answer": "的",
     "options": ["的", "得", "地"],
-    "tiles": ["我", "喜欢", "红色", "的", "苹果。"]
+    "tiles": ["我", "喜欢", "红色", "的", "苹果。"],
+    "topics": ["food"]
   },
   {
     "id": "gap.my-younger-sister-draws-a-good-likeness",
@@ -3006,7 +3255,8 @@
     "translation": "My younger sister draws a good likeness.",
     "answer": "得",
     "options": ["得", "地", "吗"],
-    "tiles": ["妹妹", "画", "得", "很", "像。"]
+    "tiles": ["妹妹", "画", "得", "很", "像。"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.she-sat-there-quietly",
@@ -3017,7 +3267,8 @@
     "answer": "地",
     "options": ["的", "得", "地"],
     "orders": ["她在那儿安静地坐。"],
-    "tiles": ["她", "安静", "地", "坐", "在", "那儿。"]
+    "tiles": ["她", "安静", "地", "坐", "在", "那儿。"],
+    "topics": ["home"]
   },
   {
     "id": "gap.the-book-bought-yesterday-is-interesting",
@@ -3027,7 +3278,8 @@
     "translation": "The book bought yesterday is interesting.",
     "answer": "的",
     "options": ["的", "得", "地"],
-    "tiles": ["昨天", "买", "的", "书", "很", "有意思。"]
+    "tiles": ["昨天", "买", "的", "书", "很", "有意思。"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.i-got-up-early-today",
@@ -3038,7 +3290,8 @@
     "answer": "得",
     "options": ["得", "地", "吗"],
     "orders": ["我今天起得很早。"],
-    "tiles": ["今天", "我", "起", "得", "很", "早。"]
+    "tiles": ["今天", "我", "起", "得", "很", "早。"],
+    "topics": ["body"]
   },
   {
     "id": "gap.the-teacher-warmly-welcomed-us",
@@ -3048,7 +3301,8 @@
     "translation": "The teacher warmly welcomed us.",
     "answer": "地",
     "options": ["的", "得", "地"],
-    "tiles": ["老师", "热情", "地", "欢迎", "我们。"]
+    "tiles": ["老师", "热情", "地", "欢迎", "我们。"],
+    "topics": ["people"]
   },
   {
     "id": "gap.he-is-a-clever-child",
@@ -3058,7 +3312,8 @@
     "translation": "He is a clever child.",
     "answer": "的",
     "options": ["的", "得", "地"],
-    "tiles": ["他", "是", "一", "个", "聪明", "的", "孩子。"]
+    "tiles": ["他", "是", "一", "个", "聪明", "的", "孩子。"],
+    "topics": ["people"]
   },
   {
     "id": "gap.dad-is-so-busy-he-has-no-time-to-eat",
@@ -3068,7 +3323,8 @@
     "translation": "Dad is so busy he has no time to eat.",
     "answer": "得",
     "options": ["得", "地", "吗"],
-    "tiles": ["爸爸", "忙", "得", "没", "时间", "吃", "饭。"]
+    "tiles": ["爸爸", "忙", "得", "没", "时间", "吃", "饭。"],
+    "topics": ["work", "food"]
   },
   {
     "id": "gap.the-students-are-working-hard-to-prepare-for-the-exam",
@@ -3078,7 +3334,8 @@
     "translation": "The students are working hard to prepare for the exam.",
     "answer": "地",
     "options": ["的", "得", "地"],
-    "tiles": ["学生们", "努力", "地", "准备", "考试。"]
+    "tiles": ["学生们", "努力", "地", "准备", "考试。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.i-went-to-bed-late-yesterday",
@@ -3089,7 +3346,8 @@
     "answer": "得",
     "options": ["得", "地", "吗"],
     "orders": ["昨天我睡得很晚。"],
-    "tiles": ["我", "昨天", "睡", "得", "很", "晚。"]
+    "tiles": ["我", "昨天", "睡", "得", "很", "晚。"],
+    "topics": ["body"]
   },
   {
     "id": "gap.who-is-the-person-wearing-black",
@@ -3099,7 +3357,8 @@
     "translation": "Who is the person wearing black?",
     "answer": "的",
     "options": ["的", "得", "地"],
-    "tiles": ["穿", "黑", "衣服", "的", "人", "是", "谁？"]
+    "tiles": ["穿", "黑", "衣服", "的", "人", "是", "谁？"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.he-checks-the-passport-carefully",
@@ -3109,7 +3368,8 @@
     "translation": "He checks the passport carefully.",
     "answer": "地",
     "options": ["的", "得", "地"],
-    "tiles": ["他", "仔细", "地", "检查", "护照。"]
+    "tiles": ["他", "仔细", "地", "检查", "护照。"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.you-did-it-right",
@@ -3129,7 +3389,8 @@
     "translation": "This is my favourite film.",
     "answer": "的",
     "options": ["的", "得", "地"],
-    "tiles": ["这", "是", "我", "最", "喜欢", "的", "电影。"]
+    "tiles": ["这", "是", "我", "最", "喜欢", "的", "电影。"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.she-slowly-walked-home",
@@ -3139,7 +3400,8 @@
     "translation": "She slowly walked home.",
     "answer": "地",
     "options": ["的", "得", "地"],
-    "tiles": ["她", "慢慢", "地", "走", "回家。"]
+    "tiles": ["她", "慢慢", "地", "走", "回家。"],
+    "topics": ["home"]
   },
   {
     "id": "gap.my-younger-brother-ate-too-much",
@@ -3149,7 +3411,8 @@
     "translation": "My younger brother ate too much.",
     "answer": "得",
     "options": ["得", "地", "吗"],
-    "tiles": ["弟弟", "吃", "得", "太", "多", "了。"]
+    "tiles": ["弟弟", "吃", "得", "太", "多", "了。"],
+    "topics": ["food"]
   },
   {
     "id": "gap.there-are-lots-of-tasty-things-there",
@@ -3159,7 +3422,8 @@
     "translation": "There are lots of tasty things there.",
     "answer": "的",
     "options": ["的", "得", "地"],
-    "tiles": ["那里", "有", "很多", "好吃", "的", "东西。"]
+    "tiles": ["那里", "有", "很多", "好吃", "的", "东西。"],
+    "topics": ["food"]
   },
   {
     "id": "gap.everyone-please-read-the-questions-carefully",
@@ -3169,7 +3433,8 @@
     "translation": "Everyone, please read the questions carefully.",
     "answer": "地",
     "options": ["的", "得", "地"],
-    "tiles": ["请", "大家", "仔细", "地", "看", "题。"]
+    "tiles": ["请", "大家", "仔细", "地", "看", "题。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.the-door-is-standing-open",
@@ -3179,7 +3444,8 @@
     "translation": "The door is standing open.",
     "answer": "着",
     "options": ["着", "吗", "很"],
-    "tiles": ["门", "开", "着。"]
+    "tiles": ["门", "开", "着。"],
+    "topics": ["home"]
   },
   {
     "id": "gap.he-said-with-a-smile-its-all-right",
@@ -3199,7 +3465,8 @@
     "translation": "She is wearing a red top.",
     "answer": "着",
     "options": ["着", "吗", "很"],
-    "tiles": ["她", "穿", "着", "一", "件", "红", "衣服。"]
+    "tiles": ["她", "穿", "着", "一", "件", "红", "衣服。"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.the-teacher-teaches-standing-up",
@@ -3209,7 +3476,8 @@
     "translation": "The teacher teaches standing up.",
     "answer": "着",
     "options": ["着", "吗", "很"],
-    "tiles": ["老师", "站", "着", "上课。"]
+    "tiles": ["老师", "站", "着", "上课。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.a-map-is-hanging-on-the-wall",
@@ -3219,7 +3487,8 @@
     "translation": "A map is hanging on the wall.",
     "answer": "着",
     "options": ["着", "吗", "很"],
-    "tiles": ["墙", "上", "挂", "着", "一", "张", "地图。"]
+    "tiles": ["墙", "上", "挂", "着", "一", "张", "地图。"],
+    "topics": ["home"]
   },
   {
     "id": "gap.a-book-is-lying-on-the-table",
@@ -3229,7 +3498,8 @@
     "translation": "A book is lying on the table.",
     "answer": "着",
     "options": ["着", "吗", "很"],
-    "tiles": ["桌子", "上", "放", "着", "一", "本", "书。"]
+    "tiles": ["桌子", "上", "放", "着", "一", "本", "书。"],
+    "topics": ["home"]
   },
   {
     "id": "gap.he-looks-at-his-phone-lying-down",
@@ -3239,7 +3509,8 @@
     "translation": "He looks at his phone lying down.",
     "answer": "着",
     "options": ["着", "吗", "很"],
-    "tiles": ["他", "躺", "着", "看", "手机。"]
+    "tiles": ["他", "躺", "着", "看", "手机。"],
+    "topics": ["home"]
   },
   {
     "id": "gap.the-light-is-still-on",
@@ -3249,7 +3520,8 @@
     "translation": "The light is still on.",
     "answer": "着",
     "options": ["着", "吗", "很"],
-    "tiles": ["灯", "还", "开", "着。"]
+    "tiles": ["灯", "还", "开", "着。"],
+    "topics": ["home"]
   },
   {
     "id": "gap.she-is-holding-a-cup-of-coffee-in-her-hand",
@@ -3259,7 +3531,8 @@
     "translation": "She is holding a cup of coffee in her hand.",
     "answer": "着",
     "options": ["着", "吗", "很"],
-    "tiles": ["她", "手", "里", "拿", "着", "一", "杯", "咖啡。"]
+    "tiles": ["她", "手", "里", "拿", "着", "一", "杯", "咖啡。"],
+    "topics": ["food", "people"]
   },
   {
     "id": "gap.we-go-to-school-on-foot",
@@ -3269,7 +3542,8 @@
     "translation": "We go to school on foot.",
     "answer": "着",
     "options": ["着", "吗", "很"],
-    "tiles": ["我们", "走", "着", "去", "学校。"]
+    "tiles": ["我们", "走", "着", "去", "学校。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.grandpa-is-sitting-in-the-chair",
@@ -3279,7 +3553,8 @@
     "translation": "Grandpa is sitting in the chair.",
     "answer": "着",
     "options": ["着", "吗", "很"],
-    "tiles": ["爷爷", "在", "椅子", "上", "坐", "着。"]
+    "tiles": ["爷爷", "在", "椅子", "上", "坐", "着。"],
+    "topics": ["people", "home"]
   },
   {
     "id": "gap.heavy-rain-is-falling-outside",
@@ -3289,7 +3564,8 @@
     "translation": "Heavy rain is falling outside.",
     "answer": "着",
     "options": ["着", "吗", "很"],
-    "tiles": ["外面", "下", "着", "大", "雨。"]
+    "tiles": ["外面", "下", "着", "大", "雨。"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.the-window-is-closed",
@@ -3299,7 +3575,8 @@
     "translation": "The window is closed.",
     "answer": "着",
     "options": ["着", "吗", "很"],
-    "tiles": ["窗户", "关", "着。"]
+    "tiles": ["窗户", "关", "着。"],
+    "topics": ["home"]
   },
   {
     "id": "gap.he-is-wearing-a-hat",
@@ -3309,7 +3586,8 @@
     "translation": "He is wearing a hat.",
     "answer": "着",
     "options": ["着", "吗", "很"],
-    "tiles": ["他", "戴", "着", "一", "个", "帽子。"]
+    "tiles": ["他", "戴", "着", "一", "个", "帽子。"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.the-child-is-crying-and-looking-for-mom",
@@ -3319,7 +3597,8 @@
     "translation": "The child is crying and looking for Mom.",
     "answer": "着",
     "options": ["着", "吗", "很"],
-    "tiles": ["孩子", "哭", "着", "找", "妈妈。"]
+    "tiles": ["孩子", "哭", "着", "找", "妈妈。"],
+    "topics": ["people"]
   },
   {
     "id": "gap.dont-just-stand-there-please-sit",
@@ -3339,7 +3618,8 @@
     "translation": "She does homework while listening to music.",
     "answer": "着",
     "options": ["着", "吗", "很"],
-    "tiles": ["她", "听", "着", "音乐", "做", "作业。"]
+    "tiles": ["她", "听", "着", "音乐", "做", "作业。"],
+    "topics": ["work", "free-time"]
   },
   {
     "id": "gap.ill-be-waiting-for-you-at-the-door",
@@ -3349,7 +3629,8 @@
     "translation": "I'll be waiting for you at the door.",
     "answer": "着",
     "options": ["着", "吗", "很"],
-    "tiles": ["我", "在", "门口", "等", "着", "你。"]
+    "tiles": ["我", "在", "门口", "等", "着", "你。"],
+    "topics": ["home"]
   },
   {
     "id": "gap.his-name-is-written-on-the-blackboard",
@@ -3359,7 +3640,8 @@
     "translation": "His name is written on the blackboard.",
     "answer": "着",
     "options": ["着", "吗", "很"],
-    "tiles": ["黑板", "上", "写", "着", "他", "的", "名字。"]
+    "tiles": ["黑板", "上", "写", "着", "他", "的", "名字。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.blushing-she-says-nothing",
@@ -3369,7 +3651,8 @@
     "translation": "Blushing, she says nothing.",
     "answer": "着",
     "options": ["着", "吗", "很"],
-    "tiles": ["她", "红", "着", "脸", "不", "说话。"]
+    "tiles": ["她", "红", "着", "脸", "不", "说话。"],
+    "topics": ["people"]
   },
   {
     "id": "gap.they-are-looking-at-me-and-laughing",
@@ -3379,7 +3662,8 @@
     "translation": "They are looking at me and laughing.",
     "answer": "着",
     "options": ["着", "吗", "很"],
-    "tiles": ["他们", "看", "着", "我", "笑。"]
+    "tiles": ["他们", "看", "着", "我", "笑。"],
+    "topics": ["people"]
   },
   {
     "id": "gap.you-hold-it-and-ill-open-the-door",
@@ -3399,7 +3683,8 @@
     "translation": "Dad makes calls while driving.",
     "answer": "着",
     "options": ["着", "吗", "很"],
-    "tiles": ["爸爸", "开", "着", "车", "打电话。"]
+    "tiles": ["爸爸", "开", "着", "车", "打电话。"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.do-you-have-your-passport-on-you",
@@ -3410,7 +3695,8 @@
     "answer": "着",
     "options": ["着", "吗", "很"],
     "orders": ["你护照带着吗？", "你带着护照吗？"],
-    "tiles": ["护照", "你", "带", "着", "吗？"]
+    "tiles": ["护照", "你", "带", "着", "吗？"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.please-close-the-door",
@@ -3420,7 +3706,8 @@
     "translation": "Please close the door.",
     "answer": "把",
     "options": ["把", "很", "吗"],
-    "tiles": ["请", "把", "门", "关上。"]
+    "tiles": ["请", "把", "门", "关上。"],
+    "topics": ["home"]
   },
   {
     "id": "gap.i-have-finished-the-homework",
@@ -3430,7 +3717,8 @@
     "translation": "I have finished the homework.",
     "answer": "把",
     "options": ["把", "很", "吗"],
-    "tiles": ["我", "把", "作业", "做完", "了。"]
+    "tiles": ["我", "把", "作业", "做完", "了。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.he-took-my-book-away",
@@ -3440,7 +3728,8 @@
     "translation": "He took my book away.",
     "answer": "把",
     "options": ["把", "很", "吗"],
-    "tiles": ["他", "把", "我", "的", "书", "拿走", "了。"]
+    "tiles": ["他", "把", "我", "的", "书", "拿走", "了。"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.please-turn-on-the-light",
@@ -3450,7 +3739,8 @@
     "translation": "Please turn on the light.",
     "answer": "把",
     "options": ["把", "很", "吗"],
-    "tiles": ["请", "把", "灯", "打开。"]
+    "tiles": ["请", "把", "灯", "打开。"],
+    "topics": ["home"]
   },
   {
     "id": "gap.mom-washed-the-clothes-clean",
@@ -3460,7 +3750,8 @@
     "translation": "Mom washed the clothes clean.",
     "answer": "把",
     "options": ["把", "很", "吗"],
-    "tiles": ["妈妈", "把", "衣服", "洗", "干净", "了。"]
+    "tiles": ["妈妈", "把", "衣服", "洗", "干净", "了。"],
+    "topics": ["home"]
   },
   {
     "id": "gap.where-did-you-put-the-keys",
@@ -3470,7 +3761,8 @@
     "translation": "Where did you put the keys?",
     "answer": "把",
     "options": ["把", "很", "吗"],
-    "tiles": ["你", "把", "钥匙", "放", "在", "哪儿", "了？"]
+    "tiles": ["你", "把", "钥匙", "放", "在", "哪儿", "了？"],
+    "topics": ["home"]
   },
   {
     "id": "gap.my-younger-brother-broke-the-cup",
@@ -3480,7 +3772,8 @@
     "translation": "My younger brother broke the cup.",
     "answer": "把",
     "options": ["把", "很", "吗"],
-    "tiles": ["弟弟", "把", "杯子", "打破", "了。"]
+    "tiles": ["弟弟", "把", "杯子", "打破", "了。"],
+    "topics": ["home"]
   },
   {
     "id": "gap.i-left-my-phone-at-home",
@@ -3490,7 +3783,8 @@
     "translation": "I left my phone at home.",
     "answer": "把",
     "options": ["把", "很", "吗"],
-    "tiles": ["我", "把", "手机", "忘", "在", "家", "里", "了。"]
+    "tiles": ["我", "把", "手机", "忘", "在", "家", "里", "了。"],
+    "topics": ["home"]
   },
   {
     "id": "gap.please-write-your-address-here",
@@ -3500,7 +3794,8 @@
     "translation": "Please write your address here.",
     "answer": "把",
     "options": ["把", "很", "吗"],
-    "tiles": ["请", "把", "你", "的", "地址", "写", "在", "这儿。"]
+    "tiles": ["请", "把", "你", "的", "地址", "写", "在", "这儿。"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.she-finished-off-the-cake",
@@ -3510,7 +3805,8 @@
     "translation": "She finished off the cake.",
     "answer": "把",
     "options": ["把", "很", "吗"],
-    "tiles": ["她", "把", "蛋糕", "吃完", "了。"]
+    "tiles": ["她", "把", "蛋糕", "吃完", "了。"],
+    "topics": ["food"]
   },
   {
     "id": "gap.dont-throw-rubbish-on-the-ground",
@@ -3520,7 +3816,8 @@
     "translation": "Don't throw rubbish on the ground.",
     "answer": "把",
     "options": ["把", "很", "吗"],
-    "tiles": ["别", "把", "垃圾", "扔", "在", "地", "上。"]
+    "tiles": ["别", "把", "垃圾", "扔", "在", "地", "上。"],
+    "topics": ["town"]
   },
   {
     "id": "gap.he-cleaned-the-room-up",
@@ -3530,7 +3827,8 @@
     "translation": "He cleaned the room up.",
     "answer": "把",
     "options": ["把", "很", "吗"],
-    "tiles": ["他", "把", "房间", "打扫", "干净", "了。"]
+    "tiles": ["他", "把", "房间", "打扫", "干净", "了。"],
+    "topics": ["home"]
   },
   {
     "id": "gap.i-gave-the-money-back-to-him",
@@ -3540,7 +3838,8 @@
     "translation": "I gave the money back to him.",
     "answer": "把",
     "options": ["把", "很", "吗"],
-    "tiles": ["我", "把", "钱", "还给", "他", "了。"]
+    "tiles": ["我", "把", "钱", "还给", "他", "了。"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.please-switch-off-the-air-conditioner",
@@ -3550,7 +3849,8 @@
     "translation": "Please switch off the air conditioner.",
     "answer": "把",
     "options": ["把", "很", "吗"],
-    "tiles": ["请", "把", "空调", "关", "了。"]
+    "tiles": ["请", "把", "空调", "关", "了。"],
+    "topics": ["home"]
   },
   {
     "id": "gap.the-waiter-handed-us-the-menu",
@@ -3560,7 +3860,8 @@
     "translation": "The waiter handed us the menu.",
     "answer": "把",
     "options": ["把", "很", "吗"],
-    "tiles": ["服务员", "把", "菜单", "给", "了", "我们。"]
+    "tiles": ["服务员", "把", "菜单", "给", "了", "我们。"],
+    "topics": ["food", "town"]
   },
   {
     "id": "gap.we-should-get-the-problem-solved",
@@ -3570,7 +3871,8 @@
     "translation": "We should get the problem solved.",
     "answer": "把",
     "options": ["把", "很", "吗"],
-    "tiles": ["我们", "应该", "把", "问题", "解决", "了。"]
+    "tiles": ["我们", "应该", "把", "问题", "解决", "了。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.can-you-pass-me-the-salt",
@@ -3580,7 +3882,8 @@
     "translation": "Can you pass me the salt?",
     "answer": "把",
     "options": ["把", "很", "吗"],
-    "tiles": ["你", "能", "把", "盐", "给", "我", "吗？"]
+    "tiles": ["你", "能", "把", "盐", "给", "我", "吗？"],
+    "topics": ["food"]
   },
   {
     "id": "gap.dad-drove-the-car-away",
@@ -3590,7 +3893,8 @@
     "translation": "Dad drove the car away.",
     "answer": "把",
     "options": ["把", "很", "吗"],
-    "tiles": ["爸爸", "把", "车", "开走", "了。"]
+    "tiles": ["爸爸", "把", "车", "开走", "了。"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.i-want-to-lend-this-book-to-you",
@@ -3610,7 +3914,8 @@
     "translation": "She cut her hair short.",
     "answer": "把",
     "options": ["把", "很", "吗"],
-    "tiles": ["她", "把", "头发", "剪短", "了。"]
+    "tiles": ["她", "把", "头发", "剪短", "了。"],
+    "topics": ["body"]
   },
   {
     "id": "gap.please-take-out-your-passport",
@@ -3620,7 +3925,8 @@
     "translation": "Please take out your passport.",
     "answer": "把",
     "options": ["把", "很", "吗"],
-    "tiles": ["请", "把", "护照", "拿出来。"]
+    "tiles": ["请", "把", "护照", "拿出来。"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.he-told-everyone-this-news",
@@ -3630,7 +3936,8 @@
     "translation": "He told everyone this news.",
     "answer": "把",
     "options": ["把", "很", "吗"],
-    "tiles": ["他", "把", "这个", "消息", "告诉", "了", "大家。"]
+    "tiles": ["他", "把", "这个", "消息", "告诉", "了", "大家。"],
+    "topics": ["people"]
   },
   {
     "id": "gap.i-broke-the-computer",
@@ -3640,7 +3947,8 @@
     "translation": "I broke the computer.",
     "answer": "把",
     "options": ["把", "很", "吗"],
-    "tiles": ["我", "把", "电脑", "弄坏", "了。"]
+    "tiles": ["我", "把", "电脑", "弄坏", "了。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.the-teacher-opened-the-window",
@@ -3650,7 +3958,8 @@
     "translation": "The teacher opened the window.",
     "answer": "把",
     "options": ["把", "很", "吗"],
-    "tiles": ["老师", "把", "窗户", "打开", "了。"]
+    "tiles": ["老师", "把", "窗户", "打开", "了。"],
+    "topics": ["home"]
   },
   {
     "id": "gap.i-am-taller-than-him",
@@ -3660,7 +3969,8 @@
     "translation": "I am taller than him.",
     "answer": "比",
     "options": ["比", "很", "也"],
-    "tiles": ["我", "比", "他", "高。"]
+    "tiles": ["我", "比", "他", "高。"],
+    "topics": ["people"]
   },
   {
     "id": "gap.today-is-hotter-than-yesterday",
@@ -3670,7 +3980,8 @@
     "translation": "Today is hotter than yesterday.",
     "answer": "比",
     "options": ["比", "很", "也"],
-    "tiles": ["今天", "比", "昨天", "热。"]
+    "tiles": ["今天", "比", "昨天", "热。"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.my-older-brother-is-three-years-older-than-me",
@@ -3680,7 +3991,8 @@
     "translation": "My older brother is three years older than me.",
     "answer": "比",
     "options": ["比", "很", "也"],
-    "tiles": ["哥哥", "比", "我", "大", "三", "岁。"]
+    "tiles": ["哥哥", "比", "我", "大", "三", "岁。"],
+    "topics": ["people"]
   },
   {
     "id": "gap.apples-are-smaller-than-watermelons",
@@ -3690,7 +4002,8 @@
     "translation": "Apples are smaller than watermelons.",
     "answer": "比",
     "options": ["比", "很", "也"],
-    "tiles": ["苹果", "比", "西瓜", "小。"]
+    "tiles": ["苹果", "比", "西瓜", "小。"],
+    "topics": ["food", "nature"]
   },
   {
     "id": "gap.beijing-is-colder-than-shanghai",
@@ -3700,7 +4013,8 @@
     "translation": "Beijing is colder than Shanghai.",
     "answer": "比",
     "options": ["比", "很", "也"],
-    "tiles": ["北京", "比", "上海", "冷。"]
+    "tiles": ["北京", "比", "上海", "冷。"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.this-top-is-more-expensive-than-that-one",
@@ -3710,7 +4024,8 @@
     "translation": "This top is more expensive than that one.",
     "answer": "比",
     "options": ["比", "很", "也"],
-    "tiles": ["这", "件", "衣服", "比", "那", "件", "贵。"]
+    "tiles": ["这", "件", "衣服", "比", "那", "件", "贵。"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.she-is-busier-than-me",
@@ -3720,7 +4035,8 @@
     "translation": "She is busier than me.",
     "answer": "比",
     "options": ["比", "很", "也"],
-    "tiles": ["她", "比", "我", "忙。"]
+    "tiles": ["她", "比", "我", "忙。"],
+    "topics": ["people", "work"]
   },
   {
     "id": "gap.flying-is-faster-than-taking-the-train",
@@ -3730,7 +4046,8 @@
     "translation": "Flying is faster than taking the train.",
     "answer": "比",
     "options": ["比", "很", "也"],
-    "tiles": ["坐", "飞机", "比", "坐", "火车", "快。"]
+    "tiles": ["坐", "飞机", "比", "坐", "火车", "快。"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.my-room-is-bigger-than-yours",
@@ -3740,7 +4057,8 @@
     "translation": "My room is bigger than yours.",
     "answer": "比",
     "options": ["比", "很", "也"],
-    "tiles": ["我", "的", "房间", "比", "你", "的", "大。"]
+    "tiles": ["我", "的", "房间", "比", "你", "的", "大。"],
+    "topics": ["home"]
   },
   {
     "id": "gap.my-younger-brother-is-a-bit-shorter-than-my-younger-sister",
@@ -3750,7 +4068,8 @@
     "translation": "My younger brother is a bit shorter than my younger sister.",
     "answer": "比",
     "options": ["比", "很", "也"],
-    "tiles": ["弟弟", "比", "妹妹", "矮", "一点儿。"]
+    "tiles": ["弟弟", "比", "妹妹", "矮", "一点儿。"],
+    "topics": ["people"]
   },
   {
     "id": "gap.this-book-is-more-interesting-than-that-one",
@@ -3760,7 +4079,8 @@
     "translation": "This book is more interesting than that one.",
     "answer": "比",
     "options": ["比", "很", "也"],
-    "tiles": ["这", "本", "书", "比", "那", "本", "有意思。"]
+    "tiles": ["这", "本", "书", "比", "那", "本", "有意思。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.is-chinese-harder-than-maths",
@@ -3770,7 +4090,8 @@
     "translation": "Is Chinese harder than maths?",
     "answer": "比",
     "options": ["比", "很", "也"],
-    "tiles": ["汉语", "比", "数学", "难", "吗？"]
+    "tiles": ["汉语", "比", "数学", "难", "吗？"],
+    "topics": ["work"]
   },
   {
     "id": "gap.he-runs-faster-than-i-do",
@@ -3781,7 +4102,8 @@
     "answer": "比",
     "options": ["比", "很", "也"],
     "orders": ["他比我跑得快。"],
-    "tiles": ["他", "跑", "得", "比", "我", "快。"]
+    "tiles": ["他", "跑", "得", "比", "我", "快。"],
+    "topics": ["people", "free-time"]
   },
   {
     "id": "gap.this-summer-is-hotter-than-last-years",
@@ -3791,7 +4113,8 @@
     "translation": "This summer is hotter than last year's.",
     "answer": "比",
     "options": ["比", "很", "也"],
-    "tiles": ["今年", "的", "夏天", "比", "去年", "热。"]
+    "tiles": ["今年", "的", "夏天", "比", "去年", "热。"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.walking-is-slower-than-cycling",
@@ -3801,7 +4124,8 @@
     "translation": "Walking is slower than cycling.",
     "answer": "比",
     "options": ["比", "很", "也"],
-    "tiles": ["走路", "比", "骑车", "慢。"]
+    "tiles": ["走路", "比", "骑车", "慢。"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.this-method-is-better-than-that-one",
@@ -3811,7 +4135,8 @@
     "translation": "This method is better than that one.",
     "answer": "比",
     "options": ["比", "很", "也"],
-    "tiles": ["这个", "办法", "比", "那个", "好。"]
+    "tiles": ["这个", "办法", "比", "那个", "好。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.mom-gets-up-earlier-than-dad",
@@ -3822,7 +4147,8 @@
     "answer": "比",
     "options": ["比", "很", "也"],
     "orders": ["妈妈起得比爸爸早。"],
-    "tiles": ["妈妈", "比", "爸爸", "起", "得", "早。"]
+    "tiles": ["妈妈", "比", "爸爸", "起", "得", "早。"],
+    "topics": ["people", "body"]
   },
   {
     "id": "gap.things-here-are-cheaper-than-over-there",
@@ -3832,7 +4158,8 @@
     "translation": "Things here are cheaper than over there.",
     "answer": "比",
     "options": ["比", "很", "也"],
-    "tiles": ["这里", "的", "东西", "比", "那里", "便宜。"]
+    "tiles": ["这里", "的", "东西", "比", "那里", "便宜。"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.her-grades-are-much-better-than-before",
@@ -3842,7 +4169,8 @@
     "translation": "Her grades are much better than before.",
     "answer": "比",
     "options": ["比", "很", "也"],
-    "tiles": ["她", "的", "成绩", "比", "以前", "好", "多", "了。"]
+    "tiles": ["她", "的", "成绩", "比", "以前", "好", "多", "了。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.the-subway-is-more-convenient-than-the-bus",
@@ -3852,7 +4180,8 @@
     "translation": "The subway is more convenient than the bus.",
     "answer": "比",
     "options": ["比", "很", "也"],
-    "tiles": ["地铁", "比", "公共汽车", "方便。"]
+    "tiles": ["地铁", "比", "公共汽车", "方便。"],
+    "topics": ["travel", "town"]
   },
   {
     "id": "gap.i-am-fatter-now-than-before",
@@ -3863,7 +4192,8 @@
     "answer": "比",
     "options": ["比", "很", "也"],
     "orders": ["现在我比以前胖。"],
-    "tiles": ["我", "现在", "比", "以前", "胖。"]
+    "tiles": ["我", "现在", "比", "以前", "胖。"],
+    "topics": ["body"]
   },
   {
     "id": "gap.that-river-is-longer-than-this-one",
@@ -3873,7 +4203,8 @@
     "translation": "That river is longer than this one.",
     "answer": "比",
     "options": ["比", "很", "也"],
-    "tiles": ["那", "条", "河", "比", "这", "条", "长。"]
+    "tiles": ["那", "条", "河", "比", "这", "条", "长。"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.winter-in-the-north-is-colder-than-in-the-south",
@@ -3883,7 +4214,8 @@
     "translation": "Winter in the north is colder than in the south.",
     "answer": "比",
     "options": ["比", "很", "也"],
-    "tiles": ["北方", "的", "冬天", "比", "南方", "冷。"]
+    "tiles": ["北方", "的", "冬天", "比", "南方", "冷。"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.today-there-is-more-homework-than-yesterday",
@@ -3893,7 +4225,8 @@
     "translation": "Today there is more homework than yesterday.",
     "answer": "比",
     "options": ["比", "很", "也"],
-    "tiles": ["今天", "的", "作业", "比", "昨天", "多。"]
+    "tiles": ["今天", "的", "作业", "比", "昨天", "多。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.because-its-raining-were-not-going",
@@ -3904,7 +4237,8 @@
     "answer": "因为",
     "options": ["因为", "所以", "虽然"],
     "orders": ["我们因为下雨，所以不去了。"],
-    "tiles": ["因为", "下雨，", "所以", "我们", "不", "去", "了。"]
+    "tiles": ["因为", "下雨，", "所以", "我们", "不", "去", "了。"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.because-he-was-ill-he-didnt-come",
@@ -3915,7 +4249,8 @@
     "answer": "所以",
     "options": ["因为", "所以", "虽然"],
     "orders": ["他因为病了，所以没来。", "因为病了，所以他没来。"],
-    "tiles": ["因为", "他", "病", "了，", "所以", "没", "来。"]
+    "tiles": ["因为", "他", "病", "了，", "所以", "没", "来。"],
+    "topics": ["body"]
   },
   {
     "id": "gap.because-the-weather-is-nice-were-going-to-the-park",
@@ -3926,7 +4261,8 @@
     "answer": "因为",
     "options": ["因为", "所以", "虽然"],
     "orders": ["我们因为天气很好，所以去公园。"],
-    "tiles": ["因为", "天气", "很", "好，", "所以", "我们", "去", "公园。"]
+    "tiles": ["因为", "天气", "很", "好，", "所以", "我们", "去", "公园。"],
+    "topics": ["nature", "free-time"]
   },
   {
     "id": "gap.because-im-tired-i-want-to-sleep",
@@ -3937,7 +4273,8 @@
     "answer": "所以",
     "options": ["因为", "所以", "虽然"],
     "orders": ["我因为很累，所以想睡觉。", "因为很累，所以我想睡觉。"],
-    "tiles": ["因为", "我", "很", "累，", "所以", "想", "睡觉。"]
+    "tiles": ["因为", "我", "很", "累，", "所以", "想", "睡觉。"],
+    "topics": ["body"]
   },
   {
     "id": "gap.because-it-was-too-expensive-i-didnt-buy-it",
@@ -3948,7 +4285,8 @@
     "answer": "因为",
     "options": ["因为", "所以", "虽然"],
     "orders": ["我因为太贵，所以没买。"],
-    "tiles": ["因为", "太", "贵，", "所以", "我", "没", "买。"]
+    "tiles": ["因为", "太", "贵，", "所以", "我", "没", "买。"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.because-of-the-traffic-jam-i-was-late",
@@ -3959,7 +4297,8 @@
     "answer": "所以",
     "options": ["因为", "所以", "虽然"],
     "orders": ["我因为路上堵车，所以迟到了。"],
-    "tiles": ["因为", "路", "上", "堵车，", "所以", "我", "迟到", "了。"]
+    "tiles": ["因为", "路", "上", "堵车，", "所以", "我", "迟到", "了。"],
+    "topics": ["travel", "town"]
   },
   {
     "id": "gap.because-she-likes-china-she-studies-chinese",
@@ -3970,7 +4309,8 @@
     "answer": "因为",
     "options": ["因为", "所以", "虽然"],
     "orders": ["她因为喜欢中国，所以学汉语。"],
-    "tiles": ["因为", "喜欢", "中国，", "所以", "她", "学", "汉语。"]
+    "tiles": ["因为", "喜欢", "中国，", "所以", "她", "学", "汉语。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.because-theres-an-exam-tomorrow-im-revising",
@@ -3981,7 +4321,8 @@
     "answer": "所以",
     "options": ["因为", "所以", "虽然"],
     "orders": ["我因为明天有考试，所以在复习。"],
-    "tiles": ["因为", "明天", "有", "考试，", "所以", "我", "在", "复习。"]
+    "tiles": ["因为", "明天", "有", "考试，", "所以", "我", "在", "复习。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.because-he-was-busy-he-didnt-eat",
@@ -3992,7 +4333,8 @@
     "answer": "因为",
     "options": ["因为", "所以", "虽然"],
     "orders": ["他因为很忙，所以没吃饭。"],
-    "tiles": ["因为", "很", "忙，", "所以", "他", "没", "吃", "饭。"]
+    "tiles": ["因为", "很", "忙，", "所以", "他", "没", "吃", "饭。"],
+    "topics": ["food"]
   },
   {
     "id": "gap.because-the-battery-died-the-phone-switched-off",
@@ -4014,7 +4356,8 @@
     "answer": "因为",
     "options": ["因为", "所以", "虽然"],
     "orders": ["我因为太热，所以开空调。"],
-    "tiles": ["因为", "太", "热，", "所以", "我", "开", "空调。"]
+    "tiles": ["因为", "太", "热，", "所以", "我", "开", "空调。"],
+    "topics": ["nature", "home"]
   },
   {
     "id": "gap.because-he-works-hard-his-grades-are-good",
@@ -4025,7 +4368,8 @@
     "answer": "所以",
     "options": ["因为", "所以", "虽然"],
     "orders": ["他因为很努力，所以成绩很好。", "因为很努力，所以他成绩很好。"],
-    "tiles": ["因为", "他", "很", "努力，", "所以", "成绩", "很", "好。"]
+    "tiles": ["因为", "他", "很", "努力，", "所以", "成绩", "很", "好。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.because-i-have-a-cold-im-going-to-the-hospital",
@@ -4036,7 +4380,8 @@
     "answer": "因为",
     "options": ["因为", "所以", "虽然"],
     "orders": ["我因为感冒了，所以要去医院。", "因为感冒了，所以我要去医院。"],
-    "tiles": ["因为", "我", "感冒", "了，", "所以", "要", "去", "医院。"]
+    "tiles": ["因为", "我", "感冒", "了，", "所以", "要", "去", "医院。"],
+    "topics": ["body", "town"]
   },
   {
     "id": "gap.because-home-is-far-i-take-the-subway",
@@ -4047,7 +4392,8 @@
     "answer": "所以",
     "options": ["因为", "所以", "虽然"],
     "orders": ["我因为家很远，所以坐地铁。"],
-    "tiles": ["因为", "家", "很", "远，", "所以", "我", "坐", "地铁。"]
+    "tiles": ["因为", "家", "很", "远，", "所以", "我", "坐", "地铁。"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.because-the-milk-has-run-out-im-going-to-the-supermarket",
@@ -4058,7 +4404,8 @@
     "answer": "因为",
     "options": ["因为", "所以", "虽然"],
     "orders": ["我因为牛奶没有了，所以去超市。"],
-    "tiles": ["因为", "牛奶", "没有", "了，", "所以", "我", "去", "超市。"]
+    "tiles": ["因为", "牛奶", "没有", "了，", "所以", "我", "去", "超市。"],
+    "topics": ["shopping", "food"]
   },
   {
     "id": "gap.because-she-is-warm-hearted-everyone-likes-her",
@@ -4069,7 +4416,8 @@
     "answer": "所以",
     "options": ["因为", "所以", "虽然"],
     "orders": ["她因为很热情，所以大家喜欢她。"],
-    "tiles": ["因为", "她", "很", "热情，", "所以", "大家", "喜欢", "她。"]
+    "tiles": ["因为", "她", "很", "热情，", "所以", "大家", "喜欢", "她。"],
+    "topics": ["people"]
   },
   {
     "id": "gap.because-i-got-up-late-i-didnt-have-breakfast",
@@ -4079,7 +4427,8 @@
     "translation": "Because I got up late, I didn't have breakfast.",
     "answer": "因为",
     "options": ["因为", "所以", "虽然"],
-    "tiles": ["因为", "起", "晚", "了，", "所以", "没", "吃", "早饭。"]
+    "tiles": ["因为", "起", "晚", "了，", "所以", "没", "吃", "早饭。"],
+    "topics": ["food"]
   },
   {
     "id": "gap.because-its-cold-outside-wear-more",
@@ -4089,7 +4438,8 @@
     "translation": "Because it's cold outside, wear more.",
     "answer": "所以",
     "options": ["因为", "所以", "虽然"],
-    "tiles": ["因为", "外面", "很", "冷，", "所以", "多", "穿", "点儿。"]
+    "tiles": ["因为", "外面", "很", "冷，", "所以", "多", "穿", "点儿。"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.because-the-lift-is-broken-were-walking-up",
@@ -4100,7 +4450,8 @@
     "answer": "因为",
     "options": ["因为", "所以", "虽然"],
     "orders": ["我们因为电梯坏了，所以走上去。"],
-    "tiles": ["因为", "电梯", "坏", "了，", "所以", "我们", "走", "上去。"]
+    "tiles": ["因为", "电梯", "坏", "了，", "所以", "我们", "走", "上去。"],
+    "topics": ["home"]
   },
   {
     "id": "gap.because-its-the-weekend-there-are-lots-of-people",
@@ -4111,7 +4462,8 @@
     "answer": "所以",
     "options": ["因为", "所以", "虽然"],
     "orders": ["今天因为是周末，所以人很多。"],
-    "tiles": ["因为", "今天", "是", "周末，", "所以", "人", "很", "多。"]
+    "tiles": ["因为", "今天", "是", "周末，", "所以", "人", "很", "多。"],
+    "topics": ["town"]
   },
   {
     "id": "gap.because-he-didnt-know-the-way-he-was-late",
@@ -4122,7 +4474,8 @@
     "answer": "因为",
     "options": ["因为", "所以", "虽然"],
     "orders": ["他因为不认识路，所以迟到了。"],
-    "tiles": ["因为", "不", "认识", "路，", "所以", "他", "迟到", "了。"]
+    "tiles": ["因为", "不", "认识", "路，", "所以", "他", "迟到", "了。"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.because-i-didnt-bring-money-i-cant-buy-it",
@@ -4132,7 +4485,8 @@
     "translation": "Because I didn't bring money, I can't buy it.",
     "answer": "所以",
     "options": ["因为", "所以", "虽然"],
-    "tiles": ["因为", "没", "带", "钱，", "所以", "不", "能", "买。"]
+    "tiles": ["因为", "没", "带", "钱，", "所以", "不", "能", "买。"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.because-there-is-too-much-work-dad-is-tired",
@@ -4143,7 +4497,8 @@
     "answer": "因为",
     "options": ["因为", "所以", "虽然"],
     "orders": ["爸爸因为工作太多，所以很累。"],
-    "tiles": ["因为", "工作", "太", "多，", "所以", "爸爸", "很", "累。"]
+    "tiles": ["因为", "工作", "太", "多，", "所以", "爸爸", "很", "累。"],
+    "topics": ["work", "people"]
   },
   {
     "id": "gap.because-the-food-was-tasty-we-ate-it-all",
@@ -4154,7 +4509,8 @@
     "answer": "所以",
     "options": ["因为", "所以", "虽然"],
     "orders": ["我们因为菜很好吃，所以吃完了。"],
-    "tiles": ["因为", "菜", "很", "好吃，", "所以", "我们", "吃完", "了。"]
+    "tiles": ["因为", "菜", "很", "好吃，", "所以", "我们", "吃完", "了。"],
+    "topics": ["food"]
   },
   {
     "id": "gap.i-dont-drink-coffee",
@@ -4165,7 +4521,8 @@
     "answer": "不",
     "options": ["不", "没", "吗"],
     "orders": ["咖啡我不喝。"],
-    "tiles": ["我", "不", "喝", "咖啡。"]
+    "tiles": ["我", "不", "喝", "咖啡。"],
+    "topics": ["food"]
   },
   {
     "id": "gap.i-didnt-go-to-school-yesterday",
@@ -4176,7 +4533,8 @@
     "answer": "没",
     "options": ["不", "没", "吗"],
     "orders": ["我昨天没去学校。"],
-    "tiles": ["昨天", "我", "没", "去", "学校。"]
+    "tiles": ["昨天", "我", "没", "去", "学校。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.i-have-two-dogs",
@@ -4186,7 +4544,8 @@
     "translation": "I have two dogs.",
     "answer": "只",
     "options": ["只", "本", "张"],
-    "tiles": ["我", "有", "两", "只", "狗。"]
+    "tiles": ["我", "有", "两", "只", "狗。"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.i-bought-a-coat",
@@ -4196,7 +4555,8 @@
     "translation": "I bought a coat.",
     "answer": "件",
     "options": ["件", "杯", "条"],
-    "tiles": ["我", "买", "了", "一", "件", "外套。"]
+    "tiles": ["我", "买", "了", "一", "件", "外套。"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.these-trousers-are-cheap",
@@ -4206,7 +4566,8 @@
     "translation": "These trousers are cheap.",
     "answer": "条",
     "options": ["条", "件", "杯"],
-    "tiles": ["这", "条", "裤子", "很", "便宜。"]
+    "tiles": ["这", "条", "裤子", "很", "便宜。"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.my-dad-works-at-the-hospital",
@@ -4216,7 +4577,8 @@
     "translation": "My dad works at the hospital.",
     "answer": "在",
     "options": ["在", "是", "有"],
-    "tiles": ["我", "爸爸", "在", "医院", "工作。"]
+    "tiles": ["我", "爸爸", "在", "医院", "工作。"],
+    "topics": ["work", "people"]
   },
   {
     "id": "gap.the-weather-is-very-good-today",
@@ -4226,7 +4588,8 @@
     "translation": "The weather is very good today.",
     "answer": "很",
     "options": ["很", "和", "吗"],
-    "tiles": ["今天", "天气", "很", "好。"]
+    "tiles": ["今天", "天气", "很", "好。"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.i-went-to-the-post-office-yesterday",
@@ -4237,7 +4600,8 @@
     "answer": "了",
     "options": ["了", "吗", "很"],
     "orders": ["昨天我去了邮局。"],
-    "tiles": ["我", "昨天", "去", "了", "邮局。"]
+    "tiles": ["我", "昨天", "去", "了", "邮局。"],
+    "topics": ["town"]
   },
   {
     "id": "gap.i-have-never-eaten-beef",
@@ -4248,7 +4612,8 @@
     "answer": "过",
     "options": ["过", "吗", "很"],
     "orders": ["牛肉我没吃过。"],
-    "tiles": ["我", "没", "吃", "过", "牛肉。"]
+    "tiles": ["我", "没", "吃", "过", "牛肉。"],
+    "topics": ["food"]
   },
   {
     "id": "gap.he-can-speak-chinese",
@@ -4258,7 +4623,8 @@
     "translation": "He can speak Chinese.",
     "answer": "会",
     "options": ["会", "很", "吗"],
-    "tiles": ["他", "会", "说", "汉语。"]
+    "tiles": ["他", "会", "说", "汉语。"],
+    "topics": ["work"]
   },
   {
     "id": "gap.i-like-pork-and-beef",
@@ -4269,7 +4635,8 @@
     "answer": "和",
     "options": ["和", "也", "吗"],
     "orders": ["我喜欢牛肉和猪肉。"],
-    "tiles": ["我", "喜欢", "猪肉", "和", "牛肉。"]
+    "tiles": ["我", "喜欢", "猪肉", "和", "牛肉。"],
+    "topics": ["food"]
   },
   {
     "id": "gap.she-sings-very-well",
@@ -4279,7 +4646,8 @@
     "translation": "She sings very well.",
     "answer": "得",
     "options": ["得", "地", "吗"],
-    "tiles": ["她", "唱歌", "唱", "得", "很", "好。"]
+    "tiles": ["她", "唱歌", "唱", "得", "很", "好。"],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.he-is-wearing-a-scarf",
@@ -4289,7 +4657,8 @@
     "translation": "He is wearing a scarf.",
     "answer": "着",
     "options": ["着", "吗", "很"],
-    "tiles": ["他", "戴", "着", "围巾。"]
+    "tiles": ["他", "戴", "着", "围巾。"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.please-put-on-your-coat",
@@ -4299,7 +4668,8 @@
     "translation": "Please put on your coat.",
     "answer": "把",
     "options": ["把", "很", "吗"],
-    "tiles": ["请", "把", "外套", "穿上。"]
+    "tiles": ["请", "把", "外套", "穿上。"],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.today-is-colder-than-yesterday",
@@ -4309,7 +4679,8 @@
     "translation": "Today is colder than yesterday.",
     "answer": "比",
     "options": ["比", "很", "也"],
-    "tiles": ["今天", "比", "昨天", "冷。"]
+    "tiles": ["今天", "比", "昨天", "冷。"],
+    "topics": ["nature"]
   },
   {
     "id": "gap.i-was-late-because-i-got-lost",
@@ -4320,7 +4691,8 @@
     "answer": "因为",
     "options": ["因为", "所以", "虽然"],
     "orders": ["我因为迷路了，所以迟到了。"],
-    "tiles": ["因为", "我", "迷路", "了，", "所以", "迟到", "了。"]
+    "tiles": ["因为", "我", "迷路", "了，", "所以", "迟到", "了。"],
+    "topics": ["travel"]
   },
   {
     "id": "gap.drink-water-every-day",
