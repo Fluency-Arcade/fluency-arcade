@@ -1,9 +1,7 @@
 import { getTranslations } from "next-intl/server";
-import type { CSSProperties } from "react";
 
 import { ArrowNav } from "../../components/ArrowNav";
 import { BookIcon } from "../../components/icons/BookIcon";
-import { cardNameFit } from "../hub/cardNameFit";
 import { HubCard } from "../hub/HubCard";
 import {
   CardStackIcon,
@@ -31,14 +29,6 @@ export async function StudyHubCards() {
       <div className={`${c.coach} ${n.hubRoomAbove}`} aria-hidden="true" />
       <ArrowNav
         className={`${n.hub} ${n.hubStudy}`}
-        style={
-          cardNameFit([
-            t("lessons.title"),
-            t("nav.study"),
-            t("study.wordbook"),
-            t("gallery.title"),
-          ]) as CSSProperties
-        }
         aria-label={t("study.hubLabel")}
       >
         <HubCard

@@ -781,16 +781,26 @@
 .cardName {
   grid-row: 3;
 
-  /* Round 77: 34px, or what lets the row's widest name fit its card
-     (`cardNameFit` sets the two variables on the row), so one row's names
-     share a size. */
-  font-size: min(
-    34px,
-    calc((var(--card-w) - 4px * var(--name-chars, 8)) / var(--name-em, 4.7))
-  );
+  /* Round 77: 34px, or the share of the card's width that fits the
+     longest name (WORDBOOK); the spacing shrinks with the text, so a name
+     that fits one width fits them all. */
+  font-size: min(34px, calc(var(--card-w) * var(--name-share, 0.17)));
   font-weight: 700;
-  letter-spacing: 4px;
+  letter-spacing: min(4px, 0.118em);
   white-space: nowrap;
+}
+
+/* The interface languages with a longer name than WORDBOOK get a smaller
+   share: Spanish LECCIONES and French QUOTIDIEN, then German VOKABELHEFT
+   and Polish SŁOWNICZEK. */
+.cardName:lang(es),
+.cardName:lang(fr) {
+  --name-share: 0.16;
+}
+
+.cardName:lang(de),
+.cardName:lang(pl) {
+  --name-share: 0.127;
 }
 
 .cardChevron {
