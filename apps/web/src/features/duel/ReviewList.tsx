@@ -59,7 +59,7 @@ function MissRow({ miss }: { miss: Miss }) {
   );
 }
 
-/** Under the accepted answer: what the player answered, in red and never struck (#1308), or TOO SLOW. */
+/** Under the accepted answer: what the player answered, struck (round 68), or TOO SLOW. */
 export function MissLine({ miss }: { miss: Miss }) {
   const t = useTranslations();
 
@@ -79,13 +79,13 @@ export function MissLine({ miss }: { miss: Miss }) {
       <span className={`${styles.line} ${styles.given}`}>
         <CrossIcon className={styles.icon} />
         <span className={game.srOnly}>{t("youAnswered")}</span>
-        <span
+        <s
           className={styles.givenAnswer}
           lang={round.answerLang.code}
           dir={round.answerLang.dir}
         >
           {miss.given}
-        </span>
+        </s>
       </span>
     )
   );

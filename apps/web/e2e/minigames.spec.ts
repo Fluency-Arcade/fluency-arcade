@@ -257,11 +257,10 @@ for (const [kind, random] of [
     await expect(page.getByText(/^IT WAS/)).toBeVisible();
     await expect(hearts(page, RULES.startHearts - 1)).toBeVisible();
     await playToGameOver(page, RULES.startHearts - 1);
-    // NO TICKET shows what was typed in red under the answer, never struck (#1308), and says TOO SLOW for the rest.
+    // NO TICKET strikes what was typed under the answer, and says TOO SLOW for the rest (round 68).
     const missed = gameOver(page).getByRole("listitem");
 
-    await expect(missed.first().getByText(/^99\D?99$/)).toBeVisible();
-    await expect(missed.first().locator("s, del")).toHaveCount(0);
+    await expect(missed.first().locator("s")).toHaveText(/^99\D?99$/);
     await expect(missed.last()).toContainText(en.tooSlowShort);
     await startAgain(page);
   });

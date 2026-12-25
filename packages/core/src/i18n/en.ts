@@ -587,7 +587,7 @@ export const en = {
       stepFix: "Then pick the right one",
       rule: "A wrong tap, a wrong fix or running out of time breaks a heart.",
     },
-    /** The button under the board: nothing in the sentence is wrong. Also what the player gave, in red, in TO REVIEW. */
+    /** The button under the board: nothing in the sentence is wrong. Also what the player gave, struck, in TO REVIEW. */
     allGood: "ALL GOOD",
     /** The sentence's tiles, for screen readers. */
     sentenceAria: "The sentence, word by word",
@@ -1207,7 +1207,7 @@ export const en = {
       linesAria: "{n} of {total} lines right",
       toReview: "TO REVIEW",
       line: "LINE {n}",
-      /** Read before the answer the player gave. */
+      /** Read before the struck-through answer the player gave. */
       youSaid: "You answered",
       timedOut: "Out of time",
       nextScene: "NEXT SCENE",
