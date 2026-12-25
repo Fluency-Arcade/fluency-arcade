@@ -119,7 +119,7 @@ export function useRoundClock({
           advanceFromEffect();
         }
       },
-      holdMs(outcome, board != null),
+      holdMs(outcome, { board }),
     );
 
     return () => clearTimeout(t);

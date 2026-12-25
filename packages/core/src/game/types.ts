@@ -122,8 +122,8 @@ export interface Round {
 export interface PenSentence {
   /** The tiles as chalked: a wrong sentence's wrong tile holds the gap's wrong option. */
   tiles: string[];
-  /** The wrong tile and what it should read; null for a right sentence. */
-  wrong: { index: number; right: string } | null;
+  /** The wrong tile, what it should read, and the wrong option chalked in its gap; null for a right sentence. */
+  wrong: { index: number; right: string; filling: string } | null;
   /** Whether ALL GOOD can be pressed: not on EASY, where every sentence is wrong. */
   allGood: boolean;
   /** HARD: spotting the wrong tile is followed by the fix, picked from the round's `options`. */

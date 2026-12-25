@@ -1,8 +1,8 @@
 /**
  * Letter soup's draw (#1290): the words of each bowl, from sets of words
- * the run is handed (the word mix, or TODAY'S BOWL's tiers). Takes a random
- * function, so a seed deals the same bowls; relative imports keep it
- * loadable by `node --test`.
+ * the run is handed (the word mix). Takes a random function, so a test's
+ * seed deals the same bowls; relative imports keep it loadable by
+ * `node --test`.
  */
 import { LETTER_SOUP } from "../../config/letterSoup.ts";
 import { buildRound } from "../../game/minigames/word-strike/wordStrikeRounds.ts";

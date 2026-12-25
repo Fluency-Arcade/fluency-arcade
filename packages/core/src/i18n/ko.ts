@@ -457,9 +457,6 @@ export const ko = {
       waysHard: "단어는 가로, 세로, 또는 오른쪽 아래 대각선으로 읽어요.",
     },
     bowl: "{n}번째 그릇",
-    today: "오늘",
-    todaysBowl: "오늘의 그릇",
-    day: "{n}일째",
     potAria: "글자 냄비, {side}×{side}",
     cellAria:
       "{letter}, {row}행 {column}열{look, select, held {, 잡음} found {, 찾음} left {, 못 찾음} other {}}",
@@ -470,11 +467,6 @@ export const ko = {
     result: "점수 {score} · 그릇 {bowls}개",
     leftInPot: "냄비에 남은 단어 · {n}",
     found: "찾은 단어 · {n}",
-    share: "공유",
-    copied: "복사됨",
-    shareTitle: "{site} · 글자 수프",
-    shareAbout: "{language} · {date} · {difficulty}",
-    shareSummary: "그릇 {bowls}개 · 단어 {words}개 · {day}일째",
   },
   redPen: {
     title: "빨간 펜",
@@ -553,7 +545,7 @@ export const ko = {
   coach: {
     guest: "로그인하면 기록을 남겨 둘게요.",
     signIn: "로그인",
-    welcome: "게임을 하면 기록을 시작할게요.",
+    welcome: "단어를 몇 개 배우면 기록을 시작할게요.",
     play: "플레이",
     missed: "이번 주에 {word}을(를) {n}번 틀렸어요.",
     missedOnce: "이번 주에 {word}을(를) 한 번 틀렸어요.",
@@ -1043,6 +1035,8 @@ export const ko = {
       practise: "연습",
       nothing:
         "아직 연습할 게 없어요. 게임을 몇 번 하면 연습할 만한 것이 매일 여기에 나와요.",
+      nothingLessons:
+        "아직 연습할 게 없어요. 단어를 몇 개 배우면 연습할 만한 것이 매일 여기에 나와요.",
       dueTitle: "오늘 복습",
       practiseDue: "복습 {n, number}개 연습",
       dueMeta: "약 {min, number}분{tomorrow, plural, =0 {} other { · 내일 +#}}",
@@ -1185,6 +1179,8 @@ export const ko = {
     emptyTitle: "아직 단어가 없어요",
     emptyBody:
       "게임을 하면 답한 단어가 여기에 나와요: 연습할 단어도, 가장 잘 아는 단어도요.",
+    emptyBodyLessons:
+      "단어를 배우면 여기에 나와요: 연습할 단어도, 가장 잘 아는 단어도요.",
     play: "플레이",
   },
   wordStats: {
@@ -1425,7 +1421,7 @@ export const ko = {
       numbers:
         "여행객이 {language}로 시간, 날짜, 다른 숫자를 물어요: 승차권에 답하세요.",
       "letter-soup":
-        "뜻을 읽고 {language} 단어를 떠올려 글자 냄비에서 찾아보세요. 매일 새로운 그릇이 나와요.",
+        "뜻을 읽고 {language} 단어를 떠올려 글자 냄비에서 찾아보세요.",
       "red-pen": "{language} 문장과 뜻을 읽고, 틀린 단어 하나를 눌러 보세요.",
       "road-signs":
         "{language} 단어가 표지판에 잠깐 보였다 사라져요. 뭐라고 쓰여 있었는지 골라 보세요. 스테이지마다 표지판이 더 빨리 사라져요.",

@@ -31,11 +31,11 @@ export const hitBand = (page: Page) =>
 /** A control's own text: its last line, under the key tag a desktop shows. */
 export const ownText = (text: string) => text.trim().split("\n").at(-1) ?? "";
 
-/** The sentence on the board: its gap in the pack, and its wrong tile's place, or null for a right sentence. */
+/** The sentence on the board: its gap in the pack, its wrong tile's place, or null for a right sentence, and the option chalked in its gap. */
 export async function onBoard(
   page: Page,
   gaps: readonly GapPrompt[],
-): Promise<{ gap: GapPrompt; wrong: number | null }> {
+): Promise<{ gap: GapPrompt; wrong: number | null; filling: string }> {
   const shown = (await tiles(page).allInnerTexts()).map(ownText);
   const board = await page.getByRole("main").innerText();
 
@@ -48,7 +48,7 @@ export async function onBoard(
       const { tiles: chalk, index } = chalked(gap, filling);
 
       if (chalk.join("\n") === shown.join("\n")) {
-        return { gap, wrong: filling === gap.answer ? null : index };
+        return { gap, wrong: filling === gap.answer ? null : index, filling };
       }
     }
   }
