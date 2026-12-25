@@ -159,11 +159,15 @@
 }
 
 .action > * {
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+/* A game over's button is smaller than a menu's, to fit its panel. */
+.over .action > * {
   min-height: 0;
   padding: calc(10px * var(--s)) calc(16px * var(--s));
   font-size: calc(16px * var(--s));
-  white-space: nowrap;
-  text-decoration: none;
 }
 
 .region[data-phase="typing"] .action {
@@ -314,7 +318,7 @@
     align-self: flex-end;
   }
 
-  .action > * {
+  .over .action > * {
     padding: 8px 12px;
     font-size: 13px;
     letter-spacing: 1px;

@@ -2161,6 +2161,71 @@ test("the script lesson's letter tiles share one row on a phone, with no sideway
   expect(await scrollsSideways(page)).toBe(false);
 });
 
+/** START buttons are never full-width (#1345): at most this share of a phone's width. */
+const COMPACT_SHARE = 0.6;
+
+test("a lesson's START is compact and centred on a phone", async ({ page }) => {
+  await page.goto("/study/lessons/food?n=1");
+
+  const start = page.getByRole("button", {
+    name: en.lessons.start,
+    exact: true,
+  });
+
+  await expect(start).toBeVisible();
+
+  const found = await start.boundingBox();
+  const width = page.viewportSize()?.width ?? 0;
+
+  expect(found?.width).toBeLessThan(width * COMPACT_SHARE);
+  expect(
+    Math.abs((found?.x ?? 0) + (found?.width ?? 0) / 2 - width / 2),
+  ).toBeLessThan(4);
+});
+
+test("a scene's START is compact, at the row's end, on a phone", async ({
+  page,
+}) => {
+  await page.goto("/story/cafe");
+
+  const start = page.getByRole("link", { name: en.story.start });
+  const levels = page.getByRole("radiogroup");
+
+  await expect(start).toBeVisible();
+
+  const found = await start.boundingBox();
+  const row = await levels.boundingBox();
+  const width = page.viewportSize()?.width ?? 0;
+
+  expect(found?.width).toBeLessThan(width * COMPACT_SHARE);
+  expect((found?.x ?? 0) + (found?.width ?? 0)).toBeGreaterThan(
+    (row?.x ?? 0) + (row?.width ?? 0) - 12,
+  );
+});
+
+test("a story row keeps its line and word counts on one line on a phone", async ({
+  page,
+}) => {
+  await page.goto("/story");
+
+  const counts = page.getByRole("main").getByText(/\d+ lines · \d+ words/);
+
+  await expect(counts.first()).toBeVisible();
+
+  const lines = await counts.evaluateAll((all) =>
+    all.map((el) =>
+      Math.round(
+        el.getBoundingClientRect().height /
+          Number.parseFloat(getComputedStyle(el).lineHeight),
+      ),
+    ),
+  );
+
+  expect(lines.length).toBeGreaterThan(1);
+  expect(new Set(lines)).toEqual(new Set([1]));
+  expect(await scrollsSideways(page)).toBe(false);
+});
+
 type Box = { x: number; y: number; width: number; height: number };
 
 /** A visible element's box. */

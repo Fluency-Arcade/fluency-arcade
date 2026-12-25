@@ -594,10 +594,6 @@
 
 .continue {
   align-self: center;
-  min-height: 56px;
-  padding: 0 calc(40px * var(--s));
-  font-size: calc(21px * var(--s));
-  letter-spacing: 3px;
 }
 
 /* ---------- Hub ---------- */
@@ -1039,6 +1035,20 @@
 
 .legalLinks a:hover {
   color: var(--board);
+}
+
+/* A finger's height to tap on a phone, without moving the links: the area
+   reaches 10px above and below the 24px link. */
+@media (width < 600px) {
+  .legalLinks a {
+    position: relative;
+  }
+
+  .legalLinks a::before {
+    position: absolute;
+    inset: -10px -8px;
+    content: "";
+  }
 }
 
 /* The language step's fallback, before the player language is read: its

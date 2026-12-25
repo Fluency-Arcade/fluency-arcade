@@ -19,6 +19,8 @@ export type ButtonProps = Omit<ComponentProps<"button">, "type"> & {
   type?: "button" | "submit";
   /** No click on press: a Choice button (the answer's duel sound plays) and the sound button. */
   silent?: boolean;
+  /** A yellow button's menu size (48px high); without it the caller's class sets the size. */
+  size?: "menu";
 } & Variant;
 
 /**
@@ -28,8 +30,9 @@ export type ButtonProps = Omit<ComponentProps<"button">, "type"> & {
 export function buttonClass(
   className?: string,
   variant?: ButtonProps["variant"],
+  size?: ButtonProps["size"],
 ) {
-  return `${u.button} ${variant ? u[variant] : ""} ${className ?? ""}`;
+  return `${u.button} ${variant ? u[variant] : ""} ${size ? u.menuSize : ""} ${className ?? ""}`;
 }
 
 /**
@@ -39,6 +42,7 @@ export function buttonClass(
  */
 export function Button({
   variant,
+  size,
   type = "button",
   className,
   silent,
@@ -51,7 +55,7 @@ export function Button({
   return (
     <button
       type={type}
-      className={buttonClass(className, variant)}
+      className={buttonClass(className, variant, size)}
       onClick={(e) => {
         onClick?.(e);
 

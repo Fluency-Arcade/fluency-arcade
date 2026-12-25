@@ -35,7 +35,7 @@ const PracticeChooser = dynamic(
 const link = (href: string, label: string, onClick?: () => void) => (
   <Link
     href={href}
-    className={buttonClass(undefined, "primary")}
+    className={buttonClass(undefined, "primary", "menu")}
     onClick={onClick}
   >
     {label}
@@ -55,13 +55,18 @@ function tipAction(
   switch (tip?.kind) {
     case "guest":
       return (
-        <Button variant="primary" onClick={on.signIn}>
+        <Button variant="primary" size="menu" onClick={on.signIn}>
           {t("coach.signIn")}
         </Button>
       );
     case "missed":
       return (
-        <Button variant="primary" aria-haspopup="dialog" onClick={on.practise}>
+        <Button
+          variant="primary"
+          size="menu"
+          aria-haspopup="dialog"
+          onClick={on.practise}
+        >
           {t("practice.button")}
         </Button>
       );

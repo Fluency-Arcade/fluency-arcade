@@ -75,6 +75,7 @@ export function MeetWords({
       <Button
         ref={start}
         variant="primary"
+        size="menu"
         className={c.go}
         onKeyDown={(e) => {
           // A held Enter starts once: its repeats must not answer a round unseen.

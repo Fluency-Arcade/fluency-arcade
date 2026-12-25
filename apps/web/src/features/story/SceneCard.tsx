@@ -93,7 +93,6 @@ export function SceneCard({
         <span className={s.sceneName}>{scene.name.toUpperCase()}</span>
         <span className={s.sceneTarget}>
           <LangSpan t={langText(pack.meta.target, scene.target)} />
-          <span className={s.sceneCountsInline}> · {counts}</span>
         </span>
         <span className={s.sceneCounts}>{counts}</span>
       </span>
