@@ -18,7 +18,13 @@ import { expectHydrated } from "./fixtures/hydration";
 import { test } from "./fixtures/signedIn";
 import { openStudy, option, startStudy } from "./fixtures/study";
 import { t } from "./fixtures/text";
-import { group, openWordbook, wordRow } from "./fixtures/wordbook";
+import {
+  duePractise,
+  group,
+  openWordbook,
+  wordbookReady,
+  wordRow,
+} from "./fixtures/wordbook";
 
 /**
  * FOCUS TODAY and PROGRESS over the Wordbook's list (#599, #661): a new
@@ -314,6 +320,48 @@ test("MIXED UP shows the pair mixed up most, and STUDY opens study mode on every
   await expect(
     page.getByRole("img", { name: t("study.countAria", { n: 1, total: 2 }) }),
   ).toBeVisible();
+});
+
+test("with study mode opened before, MIXED UP's STUDY and PRACTISE N DUE each open their own deck", async ({
+  page,
+  signedIn,
+}) => {
+  const [a, b] = WORDS;
+  const deck = option(page, en.study.board.deck);
+  /** The study screen's WORDBOOK, to the Wordbook once it takes a tap. */
+  const toWordbook = async () => {
+    const link = page.getByRole("link", { name: en.study.wordbook });
+
+    await expectHydrated(link);
+    await link.click();
+    await expect(page).toHaveURL("/wordbook");
+    await wordbookReady(page);
+  };
+
+  // Both words were missed, so both are due and mixed up.
+  await seedHistory(signedIn.id, [
+    { daysAgo: 1, rounds: [wrong(a, b.target), wrong(b, a.target)] },
+  ]);
+  // Plain study mode first: Next keeps its page's state from here on.
+  await openStudy(page);
+  await expect(deck).toContainText(en.study.sets.due);
+  await toWordbook();
+
+  const study = focus(page)
+    .getByRole("group", { name: en.wordbook.focus.mixedTitle })
+    .getByRole("link");
+
+  await expectHydrated(study);
+  await study.click();
+  await expect(page).toHaveURL(/\/study\/session\?deck=mixed$/);
+  await expectHydrated(startStudy(page, 2));
+  await expect(deck).toContainText(en.study.sets.mixed);
+  await toWordbook();
+  await expectHydrated(duePractise(page, 2));
+  await duePractise(page, 2).click();
+  await expect(page).toHaveURL("/study/session?deck=due");
+  await expectHydrated(startStudy(page, 2));
+  await expect(deck).toContainText(en.study.sets.due);
 });
 
 test("RIGHT BUT SLOW counts the words known but slow, and STUDY opens study mode on them", async ({
