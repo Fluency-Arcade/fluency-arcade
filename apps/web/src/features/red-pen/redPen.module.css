@@ -37,6 +37,10 @@
   --frame: calc(6 * var(--art));
   --pad: 8px;
   --time-h: 30px;
+
+  /* The answer controls' shared sizes (#1305): the main button's and a pick's height, and the gap between picks. */
+  --control-h: var(--answer-h, 48px);
+  --control-gap: var(--answer-gap, 8px);
   --chalkboard-h: calc(
     2 * (var(--frame) + var(--pad)) + var(--note-top) + var(--note-h) +
       var(--tiles-h) + var(--time-h) + 8px
@@ -521,14 +525,14 @@ span.count:not([class*="countGo"]) {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 68px;
+  height: calc(var(--control-h) + 20px);
   padding-block: 0;
 }
 
 .allGood {
   position: relative;
   min-width: 0;
-  height: 46px;
+  height: var(--control-h);
   padding: 0 28px;
   font-size: 22px;
 }
@@ -553,11 +557,11 @@ span.count:not([class*="countGo"]) {
 .fixRow {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
+  gap: var(--control-gap);
 }
 
 .fixRow > button {
-  height: 46px;
+  height: var(--control-h);
   padding: 0 6px;
   font-size: calc(20px * var(--fit, 1));
   line-height: 1.05;
@@ -625,6 +629,8 @@ span.count:not([class*="countGo"]) {
     --note-line: 21px;
     --pad: 14px;
     --time-h: 26px;
+    --control-h: var(--answer-h, 52px);
+    --control-gap: var(--answer-gap, 10px);
   }
 
   .scene {
@@ -642,7 +648,7 @@ span.count:not([class*="countGo"]) {
   }
 
   .answer {
-    height: 76px;
+    height: calc(var(--control-h) + 24px);
   }
 }
 
