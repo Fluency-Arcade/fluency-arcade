@@ -1,4 +1,4 @@
-import type { Breakdown } from "@fluency-arcade/core/features/progress-page/breakdown";
+import type { ShownBreakdown } from "@fluency-arcade/core/features/progress-page/breakdown";
 import type { ProgressWindow } from "@fluency-arcade/core/features/progress-page/progressSeries";
 import { getPackShell } from "@fluency-arcade/core/packs/index";
 import { useQuery } from "@tanstack/react-query";
@@ -30,7 +30,7 @@ function Charts({
 }: {
   packId: string;
   window: ProgressWindow;
-  by: Breakdown;
+  by: ShownBreakdown;
 }) {
   const t = useTranslations();
   const { data, isError, refetch } = useQuery(progressQuery(packId, window));
@@ -94,7 +94,7 @@ export function ProgressPage({
 }: {
   packId: string;
   window: ProgressWindow;
-  by: Breakdown;
+  by: ShownBreakdown;
 }) {
   const t = useTranslations();
   const router = useRouter();

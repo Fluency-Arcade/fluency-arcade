@@ -1235,11 +1235,26 @@ export const de = {
       name: "AUFSCHLÜSSELUNG",
       switchLabel: "Aufschlüsseln nach",
       by: {
-        game: "SPIEL",
+        skill: "FERTIGKEIT",
         difficulty: "SCHWIERIGKEIT",
         prompt: "AUFGABE",
         topic: "THEMA",
         grammar: "GRAMMATIK",
+      },
+      skills: {
+        noun: "Nomen",
+        verb: "Verben",
+        adjective: "Adjektive",
+        other: "andere Wörter",
+        listening: "Hören",
+        "sentence-order": "Satzstellung",
+        particles: "Partikeln",
+        "verb-forms": "Verbformen",
+        "noun-forms": "Artikel und Endungen",
+        pronouns: "Pronomen",
+        prepositions: "Präpositionen",
+        counters: "Zählwörter",
+        patterns: "Satzmuster",
       },
       change: "{n, select, 0 {±0} other {{n, number, ::sign-always}}}",
       changeAria: "{change} diese Woche",
@@ -1250,16 +1265,19 @@ export const de = {
       inPrompt: "in {name}-Aufgaben",
       inTopic: "in {name}",
       forGrammar: "für {name}",
+      forSkill: "für {name}",
       wasLabel: "WAR {label}",
       grammarLabelAria:
         "{name}: {label}{was, select, none {} other {, vor einer Woche {was}}}",
       topicSolid: "{solid}/{words}",
       topicSolidAria: "{solid} von {words} {name}-Wörtern sicher, {share}%",
+      skillSolidAria: "{name}: {solid} von {words} sicher, {share}%",
       per: "{where}, {per}",
       solidAria:
         "{n, plural, one {# Eintrag sicher} other {# Einträge sicher}}",
       foot: {
-        game: "{typingRace} zählt nicht: Ein Wort zu tippen, das du siehst, heißt nicht, es zu behalten. Tägliche und Übungsrunden zählen unter ihrem Spiel, und ein Eintrag zählt in jedem Spiel, in dem er gespielt wurde.",
+        skill:
+          "Eine Wortzeile zählt jede Runde der Wörter dieser Art im Paket, eine Grammatikzeile jede Runde der Grammatikpunkte ihrer Gruppe, in jedem Spiel; ihr SICHER zählt von allen, gespielt oder nicht. HÖREN zählt die Runden in {danceOff}, SATZSTELLUNG die in {sentenceBuilding}, einen Eintrag ab seiner ersten Runde dort. Eine Runde kann in zwei Zeilen zählen: Ein in {danceOff} gehörtes Nomen zählt unter NOMEN und HÖREN. {typingRace} zählt nicht.",
         difficulty:
           "Die Schwierigkeit ist die Stufe des Eintrags, wie der Filter Schwierigkeit im Vokabelheft sie nennt.",
         prompt:

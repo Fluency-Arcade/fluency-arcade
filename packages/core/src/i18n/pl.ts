@@ -1231,11 +1231,26 @@ export const pl = {
       name: "PODZIAŁ",
       switchLabel: "Dziel według",
       by: {
-        game: "GRY",
+        skill: "UMIEJĘTNOŚCI",
         difficulty: "POZIOMU TRUDNOŚCI",
         prompt: "POLECENIA",
         topic: "TEMATU",
         grammar: "GRAMATYKI",
+      },
+      skills: {
+        noun: "rzeczowniki",
+        verb: "czasowniki",
+        adjective: "przymiotniki",
+        other: "inne słowa",
+        listening: "słuchanie",
+        "sentence-order": "szyk zdania",
+        particles: "partykuły",
+        "verb-forms": "formy czasowników",
+        "noun-forms": "rodzajniki i końcówki",
+        pronouns: "zaimki",
+        prepositions: "przyimki",
+        counters: "klasyfikatory",
+        patterns: "wzorce zdań",
       },
       change: "{n, select, 0 {±0} other {{n, number, ::sign-always}}}",
       changeAria: "{change} w tym tygodniu",
@@ -1246,16 +1261,19 @@ export const pl = {
       inPrompt: "w poleceniach: {name}",
       inTopic: "w temacie: {name}",
       forGrammar: "dla: {name}",
+      forSkill: "dla: {name}",
       wasLabel: "BYŁO: {label}",
       grammarLabelAria:
         "{name}: {label}{was, select, none {} other {, tydzień temu było: {was}}}",
       topicSolid: "{solid}/{words}",
       topicSolidAria: "{name}: opanowane słowa {solid} z {words}, {share}%",
+      skillSolidAria: "{name}: opanowane {solid} z {words}, {share}%",
       per: "{where}, {per}",
       solidAria:
         "{n, plural, one {# pozycja opanowana} few {# pozycje opanowane} many {# pozycji opanowanych} other {# pozycji opanowanej}}",
       foot: {
-        game: "{typingRace} się nie liczy: pisanie słowa, które widzisz, to nie przypominanie go sobie. Wyzwanie dnia i ćwiczenia liczą się w swojej grze, a pozycja liczy się w każdej grze, w której była grana.",
+        skill:
+          "Wiersz słów liczy każdą rundę słów tego rodzaju z pakietu, a wiersz gramatyki każdą rundę zagadnień z jego grupy, w każdej grze; jego OPANOWANE liczą się ze wszystkich, granych czy nie. SŁUCHANIE liczy rundy z {danceOff}, a SZYK ZDANIA z {sentenceBuilding}, pozycję od jej pierwszej rundy w tej grze. Runda może liczyć się w dwóch wierszach: rzeczownik usłyszany w {danceOff} liczy się w RZECZOWNIKACH i w SŁUCHANIU. {typingRace} się nie liczy.",
         difficulty:
           "Poziom trudności to poziom pozycji, tak jak nazywa go filtr poziomu trudności w słowniczku.",
         prompt:

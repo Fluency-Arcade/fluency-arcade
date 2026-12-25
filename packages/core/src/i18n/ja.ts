@@ -1257,11 +1257,26 @@ export const ja = {
       name: "内訳",
       switchLabel: "内訳の分け方",
       by: {
-        game: "ゲーム",
+        skill: "スキル",
         difficulty: "むずかしさ",
         prompt: "出題",
         topic: "トピック",
         grammar: "文法",
+      },
+      skills: {
+        noun: "名詞",
+        verb: "動詞",
+        adjective: "形容詞",
+        other: "その他の単語",
+        listening: "リスニング",
+        "sentence-order": "語順",
+        particles: "助詞",
+        "verb-forms": "動詞の形",
+        "noun-forms": "冠詞と語尾",
+        pronouns: "代名詞",
+        prepositions: "前置詞",
+        counters: "助数詞",
+        patterns: "文型",
       },
       change: "{n, select, 0 {±0} other {{n, number, ::sign-always}}}",
       changeAria: "今週{change}",
@@ -1272,15 +1287,18 @@ export const ja = {
       inPrompt: "{name}の出題での",
       inTopic: "{name}での",
       forGrammar: "{name}の",
+      forSkill: "{name}の",
       wasLabel: "前は{label}",
       grammarLabelAria:
         "{name}：{label}{was, select, none {} other {、1週間前は{was}}}",
       topicSolid: "{solid}/{words}",
       topicSolidAria: "{name}の単語{words}個中{solid}個が定着、{share}%",
+      skillSolidAria: "{name}{words}個中{solid}個が定着、{share}%",
       per: "{where}、{per}",
       solidAria: "{n, plural, other {#個が定着}}",
       foot: {
-        game: "{typingRace}は数えません。見えている単語を入力することは、覚えていることではないからです。デイリーと練習のラウンドはそれぞれのゲームに数えられ、1つの項目は遊んだすべてのゲームで数えられます。",
+        skill:
+          "単語の行はパックのその種類の単語を、文法の行はそのグループの文法項目を、どのゲームのラウンドでも数えます。定着は遊んだかどうかにかかわらず、その全体のうちの数です。リスニングは{danceOff}の、語順は{sentenceBuilding}のラウンドを数え、項目はそのゲームで初めて遊んだラウンドから数えます。1つのラウンドが2つの行に入ることがあります。{danceOff}で聞いた名詞は、名詞とリスニングの両方に数えられます。{typingRace}は数えません。",
         difficulty:
           "むずかしさは項目の段階で、単語帳の「むずかしさ」の絞り込みと同じ名前です。",
         prompt:

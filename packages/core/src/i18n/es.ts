@@ -1228,11 +1228,26 @@ export const es = {
       name: "DESGLOSE",
       switchLabel: "Desglosar por",
       by: {
-        game: "JUEGO",
+        skill: "HABILIDAD",
         difficulty: "DIFICULTAD",
         prompt: "PREGUNTA",
         topic: "TEMA",
         grammar: "GRAMÁTICA",
+      },
+      skills: {
+        noun: "sustantivos",
+        verb: "verbos",
+        adjective: "adjetivos",
+        other: "otras palabras",
+        listening: "escucha",
+        "sentence-order": "orden de la frase",
+        particles: "partículas",
+        "verb-forms": "formas verbales",
+        "noun-forms": "artículos y terminaciones",
+        pronouns: "pronombres",
+        prepositions: "preposiciones",
+        counters: "clasificadores",
+        patterns: "estructuras de frase",
       },
       change: "{n, select, 0 {±0} other {{n, number, ::sign-always}}}",
       changeAria: "{change} esta semana",
@@ -1243,16 +1258,19 @@ export const es = {
       inPrompt: "en preguntas {name}",
       inTopic: "en {name}",
       forGrammar: "para {name}",
+      forSkill: "para {name}",
       wasLabel: "ERA {label}",
       grammarLabelAria:
         "{name}: {label}{was, select, none {} other {, era {was} hace una semana}}",
       topicSolid: "{solid}/{words}",
       topicSolidAria: "{solid} de {words} palabras de {name} sabidas, {share}%",
+      skillSolidAria: "{name}: {solid} de {words} sabidos, {share}%",
       per: "{where}, {per}",
       solidAria:
         "{n, plural, one {# elemento sabido} other {# elementos sabidos}}",
       foot: {
-        game: "{typingRace} no cuenta: escribir una palabra que ves no es recordarla. Las rondas del diario y de práctica cuentan en su juego, y un elemento cuenta en cada juego en que se jugó.",
+        skill:
+          "Una fila de palabras cuenta cada ronda de las palabras de ese tipo del paquete, y una de gramática cada ronda de los puntos de su grupo, en cualquier juego; sus SABIDAS son sobre todos ellos, jugados o no. ESCUCHA cuenta las rondas de {danceOff} y ORDEN DE LA FRASE las de {sentenceBuilding}, un elemento desde su primera ronda allí. Una ronda puede contar en dos filas: un sustantivo oído en {danceOff} cuenta en SUSTANTIVOS y en ESCUCHA. {typingRace} no cuenta.",
         difficulty:
           "La dificultad es el nivel del elemento, como lo nombra el filtro de Dificultad del Cuaderno.",
         prompt:
