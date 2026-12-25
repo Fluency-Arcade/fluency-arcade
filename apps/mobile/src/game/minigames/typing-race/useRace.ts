@@ -66,9 +66,10 @@ export function useRace(
     (queryClient, endedAt) => saveRace(queryClient, packId, state, endedAt),
   );
 
-  // Missed items read after GO are worked in from then on.
+  // Missed items read after GO are worked in from then on; an empty re-read
+  // after a save drops those the last run typed right, as on the web.
   useEffect(() => {
-    if (missed?.length) {
+    if (missed) {
       drawRef.current?.workIn(missed);
     }
   }, [missed]);
