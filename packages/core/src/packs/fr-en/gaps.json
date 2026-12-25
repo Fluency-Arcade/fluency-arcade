@@ -2552,8 +2552,7 @@
     "sentence": "Ils ___ arrivés en retard.",
     "translation": "They arrived late.",
     "answer": "sont",
-    "options": ["sont", "ont", "est"],
-    "topics": ["travel"]
+    "options": ["sont", "ont", "est"]
   },
   {
     "id": "gap.did-you-read-my-message",

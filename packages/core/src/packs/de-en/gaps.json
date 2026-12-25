@@ -453,7 +453,7 @@
       "eine",
       "einen"
     ],
-    "topics": ["home", "travel"]
+    "topics": ["home"]
   },
   {
     "id": "gap.i-am-tired",
@@ -716,8 +716,7 @@
       "hat",
       "haben",
       "hast"
-    ],
-    "topics": ["free-time"]
+    ]
   },
   {
     "id": "gap.we-have-a-car",
@@ -785,8 +784,7 @@
       "habt",
       "hat",
       "haben"
-    ],
-    "topics": ["free-time"]
+    ]
   },
   {
     "id": "gap.i-am-thirsty",
@@ -1115,8 +1113,7 @@
       "lauft",
       "laufen",
       "laufe"
-    ],
-    "topics": ["body"]
+    ]
   },
   {
     "id": "gap.my-mother-works-in-an-office",
@@ -6070,7 +6067,7 @@
       "regnen",
       "schneien"
     ],
-    "topics": ["home", "travel"]
+    "topics": ["home"]
   },
   {
     "id": "gap.he-speaks-too-fast-i-cannot",

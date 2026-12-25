@@ -1694,8 +1694,7 @@
     "sentence": "Nie pamiętam ___.",
     "translation": "I don't remember the address.",
     "answer": "adresu",
-    "options": ["adresu", "adres", "adresem"],
-    "topics": ["town"]
+    "options": ["adresu", "adres", "adresem"]
   },
   {
     "id": "gap.there-s-no-hospital-here",
@@ -3579,8 +3578,7 @@
     "sentence": "Na stole leży pięć ___.",
     "translation": "There are five books on the table.",
     "answer": "książek",
-    "options": ["książek", "książka", "książki"],
-    "topics": ["free-time"]
+    "options": ["książek", "książka", "książki"]
   },
   {
     "id": "gap.house-has-ten-windows",
@@ -3679,8 +3677,7 @@
     "sentence": "Mieszkam tu od pięciu ___.",
     "translation": "I've lived here for five months.",
     "answer": "miesięcy",
-    "options": ["miesięcy", "miesiąc", "miesiące"],
-    "topics": ["home"]
+    "options": ["miesięcy", "miesiąc", "miesiące"]
   },
   {
     "id": "gap.six-chairs-room",
@@ -4689,8 +4686,7 @@
     "translation": "I don't have an umbrella today.",
     "answer": "parasola",
     "options": ["parasola", "parasol", "parasolem"],
-    "orders": ["Nie mam dzisiaj parasola.", "Nie mam parasola dzisiaj."],
-    "topics": ["nature"]
+    "orders": ["Nie mam dzisiaj parasola.", "Nie mam parasola dzisiaj."]
   },
   {
     "id": "gap.not-a-single-cloud",

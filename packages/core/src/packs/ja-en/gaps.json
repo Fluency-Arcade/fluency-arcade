@@ -103,7 +103,7 @@
     "answer": "は",
     "options": ["は", "が", "を"],
     "tiles": ["先生", "の", "家", "は", "どこ", "ですか。"],
-    "topics": ["people", "work"]
+    "topics": ["people", "home"]
   },
   {
     "id": "gap.where-is-the-post-office",
@@ -2171,7 +2171,7 @@
     "answer": "へ",
     "options": ["へ", "と", "を"],
     "tiles": ["夏", "は", "北", "へ", "行きます。"],
-    "topics": ["travel", "nature"]
+    "topics": ["travel"]
   },
   {
     "id": "gap.where-are-you-going",

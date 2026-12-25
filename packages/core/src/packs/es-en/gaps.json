@@ -272,8 +272,7 @@
     "sentence": "Ella lleva ___ vestido azul.",
     "translation": "She wears a blue dress.",
     "answer": "un",
-    "options": ["un", "una", "unas"],
-    "topics": ["shopping"]
+    "options": ["un", "una", "unas"]
   },
   {
     "id": "gap.table-kitchen",

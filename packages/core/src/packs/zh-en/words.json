@@ -5332,7 +5332,7 @@
     "reading": "zuìjìn",
     "base": ["recently", "lately"],
     "tier": 2,
-    "wordType": "noun"
+    "wordType": "other"
   },
   {
     "id": "作业.homework",
@@ -5590,7 +5590,7 @@
     "reading": "bùdébù",
     "base": ["to have to", "to have no choice but"],
     "tier": 3,
-    "wordType": "other"
+    "wordType": "verb"
   },
   {
     "id": "不管.no-matter",
@@ -6459,7 +6459,7 @@
     "base": ["cheers", "to drink a toast"],
     "tier": 3,
     "topics": ["food"],
-    "wordType": "verb"
+    "wordType": "other"
   },
   {
     "id": "干燥.dry",
@@ -6635,7 +6635,7 @@
     "reading": "guānjiàn",
     "base": ["key (crucial)", "key", "crucial", "crux"],
     "tier": 3,
-    "wordType": "noun"
+    "wordType": "adjective"
   },
   {
     "id": "观众.audience",
@@ -10376,7 +10376,7 @@
     "reading": "zhǐhǎo",
     "base": ["to have to", "to have no choice but"],
     "tier": 3,
-    "wordType": "other"
+    "wordType": "verb"
   },
   {
     "id": "只要.as-long-as",
@@ -11265,7 +11265,7 @@
     "target": "阳台",
     "reading": "yángtái",
     "base": ["balcony"],
-    "tier": 1,
+    "tier": 3,
     "topics": ["home"],
     "wordType": "noun"
   },
@@ -11285,7 +11285,7 @@
     "target": "被子",
     "reading": "bèizi",
     "base": ["quilt", "duvet"],
-    "tier": 1,
+    "tier": 3,
     "topics": ["home"],
     "wordType": "noun"
   },
