@@ -548,7 +548,7 @@ export const zh = {
   coach: {
     guest: "登录后我会帮你记录成绩。",
     signIn: "登录",
-    welcome: "玩一局，我就开始记录你的成绩。",
+    welcome: "学几个单词，我就开始记录你的成绩。",
     play: "开始玩",
     missed: "这周你已经答错 {word} {n} 次了。",
     missedOnce: "这周你答错过 {word} 一次。",
@@ -1025,6 +1025,8 @@ export const zh = {
       },
       practise: "练习",
       nothing: "暂时没有要练习的。多玩几局，值得练习的内容每天都会显示在这里。",
+      nothingLessons:
+        "暂时没有要练习的。学几个单词，值得练习的每天都会显示在这里。",
       dueTitle: "今天到期",
       practiseDue: "练习 {n, number} 个到期项目",
       dueMeta:
@@ -1170,6 +1172,8 @@ export const zh = {
     emptyTitle: "还没有单词",
     emptyBody:
       "玩一局游戏，你答过的单词就会显示在这里：需要练习的，和你最熟悉的。",
+    emptyBodyLessons:
+      "学几个单词，它们就会显示在这里：需要练习的，和你最熟悉的。",
     play: "开始玩",
   },
   wordStats: {

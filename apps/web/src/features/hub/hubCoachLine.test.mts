@@ -93,6 +93,17 @@ describe("reserveFor", () => {
   });
 });
 
+describe("the welcome tip", () => {
+  it("sends a player with no game in the course to learn words first, beside its button", () => {
+    const line = lineFor({ kind: "welcome" }, null, t);
+
+    assert.deepEqual(line?.text, [
+      "Learn a few words and I'll start your stats.",
+    ]);
+    assert.equal(fitsBeside(line.text), true);
+  });
+});
+
 describe("fitsBeside", () => {
   it("keeps the button beside a short tip and puts it under a long one", () => {
     assert.equal(fitsBeside(["Sign in and I'll keep your stats."]), true);

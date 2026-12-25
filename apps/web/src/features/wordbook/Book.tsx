@@ -75,7 +75,7 @@ function NoWords({
         />
       )}
       <div className={w.panel}>
-        <Empty play={!boards} />
+        <Empty lessons={!boards} />
       </div>
     </>
   );
@@ -171,7 +171,7 @@ export function Book({
       <div className={w.panel}>
         <ListHead nav={nav} />
         {LABELS.every((label) => list.counts[label] === 0) ? (
-          <Empty play={!boards} />
+          <Empty lessons={!boards} />
         ) : found?.length === 0 ? (
           <NoMatches nav={nav} />
         ) : (

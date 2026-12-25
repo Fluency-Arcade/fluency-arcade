@@ -546,7 +546,7 @@ export const es = {
   coach: {
     guest: "Inicia sesión y guardaré tus estadísticas.",
     signIn: "INICIAR SESIÓN",
-    welcome: "Juega una partida y empezaré tus estadísticas.",
+    welcome: "Aprende palabras y empezaré tus estadísticas.",
     play: "JUGAR",
     missed: "Has fallado {word} {n} veces esta semana.",
     missedOnce: "Has fallado {word} una vez esta semana.",
@@ -1036,6 +1036,8 @@ export const es = {
       practise: "PRACTICAR",
       nothing:
         "Aún no hay nada que practicar. Juega unas partidas y los elementos que valga la pena practicar aparecerán aquí cada día.",
+      nothingLessons:
+        "Aún no hay nada que practicar. Aprende unas palabras y las que valga la pena practicar aparecerán aquí cada día.",
       dueTitle: "PENDIENTES DE HOY",
       practiseDue: "PRACTICAR {n, number} PENDIENTES",
       dueMeta:
@@ -1183,6 +1185,8 @@ export const es = {
     emptyTitle: "AÚN NO HAY PALABRAS",
     emptyBody:
       "Juega una partida y las palabras que respondas aparecerán aquí: las que hay que practicar y las que mejor sabes.",
+    emptyBodyLessons:
+      "Aprende unas palabras y aparecerán aquí: las que hay que practicar y las que mejor sabes.",
     play: "JUGAR",
   },
   wordStats: {

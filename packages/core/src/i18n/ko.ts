@@ -554,7 +554,7 @@ export const ko = {
   coach: {
     guest: "로그인하면 기록을 남겨 둘게요.",
     signIn: "로그인",
-    welcome: "게임을 하면 기록을 시작할게요.",
+    welcome: "단어를 몇 개 배우면 기록을 시작할게요.",
     play: "플레이",
     missed: "이번 주에 {word}을(를) {n}번 틀렸어요.",
     missedOnce: "이번 주에 {word}을(를) 한 번 틀렸어요.",
@@ -1044,6 +1044,8 @@ export const ko = {
       practise: "연습",
       nothing:
         "아직 연습할 게 없어요. 게임을 몇 번 하면 연습할 만한 것이 매일 여기에 나와요.",
+      nothingLessons:
+        "아직 연습할 게 없어요. 단어를 몇 개 배우면 연습할 만한 것이 매일 여기에 나와요.",
       dueTitle: "오늘 복습",
       practiseDue: "복습 {n, number}개 연습",
       dueMeta: "약 {min, number}분{tomorrow, plural, =0 {} other { · 내일 +#}}",
@@ -1186,6 +1188,8 @@ export const ko = {
     emptyTitle: "아직 단어가 없어요",
     emptyBody:
       "게임을 하면 답한 단어가 여기에 나와요: 연습할 단어도, 가장 잘 아는 단어도요.",
+    emptyBodyLessons:
+      "단어를 배우면 여기에 나와요: 연습할 단어도, 가장 잘 아는 단어도요.",
     play: "플레이",
   },
   wordStats: {

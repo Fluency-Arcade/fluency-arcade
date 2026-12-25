@@ -42,15 +42,18 @@ export function GuestPrompt({ onSignIn }: { onSignIn: () => void }) {
   );
 }
 
-/** No words yet; PLAY unless Stik's welcome above already offers it. */
-export function Empty({ play }: { play: boolean }) {
+/** No words yet; LESSONS (#1325) unless FOCUS TODAY above already offers it. */
+export function Empty({ lessons }: { lessons: boolean }) {
   const t = useTranslations();
 
   return (
-    <Message title={t("wordbook.emptyTitle")} text={t("wordbook.emptyBody")}>
-      {play && (
-        <Link href="/arcade" className={w.gold}>
-          {t("wordbook.play")}
+    <Message
+      title={t("wordbook.emptyTitle")}
+      text={t("wordbook.emptyBodyLessons")}
+    >
+      {lessons && (
+        <Link href="/study/lessons" className={w.gold}>
+          {t("lessons.title")}
         </Link>
       )}
     </Message>

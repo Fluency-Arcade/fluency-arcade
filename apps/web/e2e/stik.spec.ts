@@ -105,6 +105,22 @@ signedIn(
 );
 
 signedIn(
+  "the hub's welcome tip sends an account with no game in the course to LESSONS (#1325)",
+  async ({ page }) => {
+    await page.goto("/");
+
+    const coach = page
+      .getByRole("status")
+      .filter({ hasText: en.coach.welcome })
+      .locator("..");
+
+    await expect(coach).toBeVisible();
+    await coach.getByRole("link", { name: en.lessons.title }).click();
+    await expect(page).toHaveURL("/study/lessons");
+  },
+);
+
+signedIn(
   "with only practice-game and Avalanche run bests, the hub gives no best tip",
   async ({ page, signedIn: player }) => {
     await seedBests(player.id, { "word-strike": 900, "typing-race": 500 });
