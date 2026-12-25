@@ -115,13 +115,13 @@
   background: var(--accent);
 }
 
-/* The strip: two rows of words, with CHECK beside them. */
+/* The strip: the words, with CHECK beside them at every size (#1305). */
 .strip {
   position: relative;
   display: flex;
   flex-shrink: 0;
-  gap: calc(20px * var(--s));
-  align-items: center;
+  gap: var(--answer-gap);
+  align-items: flex-end;
   height: calc(148px * var(--s));
   padding: calc(14px * var(--s)) calc(20px * var(--s)) calc(16px * var(--s));
   overflow: hidden;
@@ -176,10 +176,11 @@
   border: 4px dashed var(--line);
 }
 
+/* CHECK, as tall as an answer box and only as wide as its word. */
 .strip .check {
   flex-shrink: 0;
-  min-width: calc(140px * var(--s));
-  min-height: calc(52px * var(--s));
+  min-width: 0;
+  min-height: var(--answer-h);
 }
 
 /* Stays focusable between rounds (aria-disabled), so it dims and stops pressing in by hand. */
@@ -189,7 +190,7 @@
   opacity: 0.5;
 }
 
-/* Tablet portrait and phones: CHECK centred under the words. */
+/* Tablet portrait and phones: a taller sentence box. */
 @media (orientation: portrait), (width < 600px) {
   .built {
     height: calc(116px * var(--s));
@@ -198,19 +199,6 @@
   .word,
   .cursor {
     font-size: calc(40px * var(--s) * var(--fit, 1));
-  }
-
-  .strip {
-    flex-direction: column;
-    gap: calc(12px * var(--s));
-    height: calc(210px * var(--s));
-    padding-block: calc(14px * var(--s));
-  }
-
-  .bank {
-    flex: 1;
-    align-self: auto;
-    width: calc(100% + 12px);
   }
 }
 
@@ -239,9 +227,9 @@
     font-size: calc(26px * var(--fit, 1));
   }
 
+  /* Three rows of tiles. */
   .strip {
-    gap: 10px;
-    height: 250px;
+    height: 172px;
     padding: 12px;
   }
 
@@ -255,9 +243,8 @@
   }
 
   .strip .check {
-    min-width: 150px;
-    min-height: 52px;
-    font-size: 20px;
+    padding-inline: 12px;
+    font-size: 16px;
   }
 }
 
@@ -276,7 +263,7 @@
   }
 
   .strip {
-    height: 232px;
+    height: 160px;
   }
 
   .chip {
@@ -314,8 +301,6 @@
   }
 
   .strip {
-    flex-direction: row;
-    gap: 12px;
     height: calc(108px * var(--s));
     padding: 8px 12px;
   }
@@ -331,8 +316,7 @@
   }
 
   .strip .check {
-    min-width: 96px;
-    min-height: 44px;
+    min-height: var(--tap);
   }
 }
 
