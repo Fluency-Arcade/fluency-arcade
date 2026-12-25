@@ -18,7 +18,7 @@ import type {
 } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useQueryClient } from "@tanstack/react-query";
-import { useEffect, useEffectEvent, useReducer, useRef } from "react";
+import { useEffect, useEffectEvent, useReducer, useRef, useState } from "react";
 
 import { recordBest } from "@/features/account/progress";
 import { newDuelId, sendRecord } from "@/features/duel/history";
@@ -49,6 +49,9 @@ export function useRoadSigns(
   const runIdRef = useRef<string | null>(null);
   // The next round's signs wait here while the tab is hidden.
   const heldRef = useRef(false);
+  // A sign that passed while the tab was hidden waits here to be shown again.
+  const unseenRef = useRef(false);
+  const [showing, setShowing] = useState(0);
   const packId = pack.meta.id;
   const { phase, step, turn, signs, signMs, score } = state;
 
@@ -63,6 +66,7 @@ export function useRoadSigns(
     drawRef.current = draw;
     runIdRef.current = newDuelId();
     heldRef.current = false;
+    unseenRef.current = false;
     dispatch({
       type: "go",
       signs: draw.next(),
@@ -94,7 +98,16 @@ export function useRoadSigns(
 
   useEffect(() => {
     const onVisible = () => {
-      if (!document.hidden && heldRef.current) {
+      if (document.hidden) {
+        return;
+      }
+
+      if (unseenRef.current) {
+        unseenRef.current = false;
+        setShowing((n) => n + 1);
+      }
+
+      if (heldRef.current) {
         heldRef.current = false;
         dealFromEffect();
       }
@@ -108,7 +121,9 @@ export function useRoadSigns(
   const fuseLit = useRoundClock({ state, dispatch, begin, advance });
 
   // A sign rides in, stands for the sign time and rides out; HARD's first
-  // leaves the road empty a moment before its second.
+  // leaves the road empty a moment before its second. One that passed in a
+  // hidden tab is shown again (`showing`) once the tab is seen, so no
+  // answer time runs for a sign nobody saw.
   const last = turn + 1 >= signs.length;
 
   useEffect(() => {
@@ -117,12 +132,18 @@ export function useRoadSigns(
     }
 
     const t = window.setTimeout(
-      () => dispatch({ type: "passed", at: performance.now() }),
+      () => {
+        if (document.hidden) {
+          unseenRef.current = true;
+        } else {
+          dispatch({ type: "passed", at: performance.now() });
+        }
+      },
       2 * ROAD_SIGNS.rideMs + signMs + (last ? 0 : ROAD_SIGNS.betweenMs),
     );
 
     return () => window.clearTimeout(t);
-  }, [phase, step, turn, signs, signMs, last]);
+  }, [phase, step, turn, signs, signMs, last, showing]);
 
   useEffect(() => {
     // Every run's score is offered; progress sends it if it may be a new best.
@@ -190,5 +211,5 @@ export function useRoadSigns(
     ? { ...state, difficulty, signMs: signTime(1, difficulty) }
     : state;
 
-  return { state: shown, fuseLit, start, toReady, pick };
+  return { state: shown, showing, fuseLit, start, toReady, pick };
 }

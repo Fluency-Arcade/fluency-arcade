@@ -79,9 +79,12 @@ function OutcomeCard({
  */
 export function RoadScene({
   state,
+  showing,
   pack,
 }: {
   state: RoadSignsState;
+  /** Goes up when a sign is shown again, having passed in a hidden tab. */
+  showing: number;
   pack: PackShell;
 }) {
   const t = useTranslations();
@@ -129,7 +132,7 @@ export function RoadScene({
         {waiting && <Sign word={null} />}
         {phase === "playing" && step === "sign" && (
           <Sign
-            key={`${state.rounds.length}-${turn}`}
+            key={`${state.rounds.length}-${turn}-${showing}`}
             word={round.prompt}
             second={turn > 0}
           />

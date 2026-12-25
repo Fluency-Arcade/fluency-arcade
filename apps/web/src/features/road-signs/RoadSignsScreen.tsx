@@ -111,7 +111,7 @@ function RoadSignsRun({
   /** Its row under START on the ready screen (`SignChips`). */
   settings: ReactNode;
 }) {
-  const { state, fuseLit, start, toReady, pick } = useRoadSigns(
+  const { state, showing, fuseLit, start, toReady, pick } = useRoadSigns(
     pack,
     difficulty,
     arcade,
@@ -147,7 +147,7 @@ function RoadSignsRun({
           />
         ) : (
           <>
-            <RoadScene state={state} pack={pack} />
+            <RoadScene state={state} showing={showing} pack={pack} />
             <SignAnswers state={state} fuseLit={fuseLit} onPick={pick} />
           </>
         )}
