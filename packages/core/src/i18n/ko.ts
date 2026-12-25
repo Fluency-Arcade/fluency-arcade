@@ -410,7 +410,6 @@ export const ko = {
     bestWpm: "최고 WPM",
     play: "플레이",
     keys: "<k>1–7</k> 게임 열기 · <k>← → ↑ ↓</k> 이동 · <k>ENTER</k> 열기.",
-    keysApp: "각 게임의 설정은 준비 화면의 시작 옆에 있어요.",
   },
   readyChips: {
     label: "설정",

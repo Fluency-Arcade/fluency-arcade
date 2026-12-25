@@ -405,7 +405,6 @@ export const zh = {
     bestWpm: "最高词/分",
     play: "开始玩",
     keys: "<k>1–7</k> 打开游戏 · <k>← → ↑ ↓</k> 移动 · <k>ENTER</k> 打开。",
-    keysApp: "每个游戏的设置在它的准备界面，就在“开始”旁边。",
   },
   readyChips: {
     label: "设置",
