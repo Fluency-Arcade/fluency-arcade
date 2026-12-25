@@ -478,6 +478,8 @@ export const en = {
     needsSound: "Needs sound",
     best: "BEST",
     bestWpm: "BEST WPM",
+    /** Avalanche run's best on its ARCADE tile, where the number stands where the other tiles have theirs: the unit alone. */
+    bestUnit: "WPM",
     play: "PLAY",
     /** Under the cards on a desktop. */
     keys: "<k>1–7</k> open a game · <k>← → ↑ ↓</k> move · <k>ENTER</k> opens it.",

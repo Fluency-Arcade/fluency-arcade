@@ -6,10 +6,12 @@ import {
 import { padScore } from "@fluency-arcade/core/game/duel";
 import { modeName } from "@fluency-arcade/core/game/modeName";
 import { getTranslations } from "next-intl/server";
+import type { CSSProperties } from "react";
 
 import { ARCADE_ART } from "./arcadeArt";
 import { ArcadeCard } from "./ArcadeCard";
 import { ArcadeNav } from "./ArcadeNav";
+import { nameLetters } from "./nameLetters";
 
 import a from "./arcade.module.css";
 
@@ -41,7 +43,7 @@ export async function ArcadeCards({
     return (
       <span className={a.best}>
         <b>{wpm ? score : padScore(score)}</b>
-        <small>{t(wpm ? "arcadePage.bestWpm" : "arcadePage.best")}</small>
+        <small>{t(wpm ? "arcadePage.bestUnit" : "arcadePage.best")}</small>
       </span>
     );
   };
@@ -63,7 +65,14 @@ export async function ArcadeCards({
                   {i + 1}
                 </span>
                 <span className={`${a.art} ${ARCADE_ART[game]}`} />
-                <span className={a.name}>{name(game)}</span>
+                <span
+                  className={a.name}
+                  style={
+                    { "--letters": nameLetters(name(game)) } as CSSProperties
+                  }
+                >
+                  {name(game)}
+                </span>
               </>
             }
             line={t(`arcadePage.lines.${game}`)}

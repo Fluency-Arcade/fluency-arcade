@@ -1,10 +1,17 @@
+import { DIFFICULTIES, SETTING_KEYS } from "@fluency-arcade/core/config/game";
+import { ARCADE_GAMES } from "@fluency-arcade/core/features/arcade/arcadeGames";
+import { modeName } from "@fluency-arcade/core/game/modeName";
 import { en } from "@fluency-arcade/core/i18n/en";
+import { INTERFACE_LANG_CODES } from "@fluency-arcade/core/i18n/interfaceLangs";
+import { coursesFor } from "@fluency-arcade/core/packs/index";
 import { expect, type Locator, type Page } from "@playwright/test";
 
+import { bestScore } from "../src/server/schema";
 import { setChip } from "./fixtures/chips";
 import { test } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";
-import { t } from "./fixtures/text";
+import { test as signedIn, testDb } from "./fixtures/signedIn";
+import { t, textIn } from "./fixtures/text";
 
 /**
  * The ARCADE page (#823): every game as an equal card, Wordbies included,
@@ -263,3 +270,129 @@ test.describe("with no voice for the language", () => {
     await expect(card(page, en.modes["typing-race"])).toBeVisible();
   });
 });
+
+/** A best wider than any real one: five digits. */
+const WIDE_BEST = 12345;
+
+/** A small phone, the board's phone, and a phone held sideways, where the tiles are four across. */
+const NARROW_SCREENS = [
+  { width: 320, height: 568 },
+  { width: 390, height: 844 },
+  { width: 667, height: 375 },
+];
+
+/**
+ * Each card as laid out: whether its difficulty, BEST's number and BEST's
+ * label were all found, whether the difficulty meets either of the other
+ * two, and its name's font size.
+ */
+const tiles = (
+  page: Page,
+  texts: { chip: string; score: string; labels: string[]; names: string[] },
+) =>
+  page
+    .getByRole("main")
+    .getByRole("link")
+    .evaluateAll((cards, { chip, score, labels, names }) => {
+      const meet = (a: DOMRect, b: DOMRect) =>
+        a.left < b.right &&
+        b.left < a.right &&
+        a.top < b.bottom &&
+        b.top < a.bottom;
+
+      return cards.map((card) => {
+        const leaf = (wanted: string[]) =>
+          [...card.querySelectorAll("*")].find(
+            (el) =>
+              el.children.length === 0 &&
+              wanted.includes(el.textContent.trim()),
+          );
+        const [difficulty, number, label, name] = [
+          leaf([chip]),
+          leaf([score]),
+          leaf(labels),
+          leaf(names),
+        ];
+
+        if (!difficulty || !number || !label || !name) {
+          return { found: false, meets: false, nameSize: 0 };
+        }
+
+        const box = difficulty.getBoundingClientRect();
+
+        return {
+          found: true,
+          meets:
+            meet(box, number.getBoundingClientRect()) ||
+            meet(box, label.getBoundingClientRect()),
+          nameSize: parseFloat(getComputedStyle(name).fontSize),
+        };
+      });
+    }, texts);
+
+// The difficulty and BEST are two interface texts side by side: every
+// interface language's, at each difficulty, on the narrowest tiles.
+for (const lang of INTERFACE_LANG_CODES) {
+  const course = coursesFor(lang)[0];
+  const text = textIn(lang);
+
+  signedIn.describe(`in a course learned from ${lang} (${course.id})`, () => {
+    signedIn.use({ guestPack: course.id, voiceLang: course.target.code });
+
+    signedIn(
+      "a card's difficulty never meets its BEST, and no name is smaller than 11px (#1328)",
+      async ({ page, signedIn: player }) => {
+        await testDb.insert(bestScore).values(
+          ARCADE_GAMES.map((minigameId) => ({
+            userId: player.id,
+            packId: course.id,
+            minigameId,
+            score: WIDE_BEST,
+          })),
+        );
+        await page.goto("/arcade");
+
+        for (const difficulty of DIFFICULTIES) {
+          const chip = text(`difficulty.names.${difficulty}`);
+
+          await page.evaluate(
+            ([key, value]) => {
+              window.localStorage.setItem(key, value);
+            },
+            [SETTING_KEYS.difficulty, difficulty],
+          );
+          await page.reload();
+          await expect(
+            page.getByRole("main").getByText(chip, { exact: true }),
+          ).toHaveCount(ARCADE_GAMES.length);
+
+          for (const screen of NARROW_SCREENS) {
+            await page.setViewportSize(screen);
+
+            const laidOut = await tiles(page, {
+              chip,
+              score: String(WIDE_BEST),
+              labels: [text("arcadePage.best"), text("arcadePage.bestUnit")],
+              names: ARCADE_GAMES.map((game) =>
+                game === "wordbies"
+                  ? text("wordbies.title")
+                  : modeName(text, game),
+              ),
+            });
+            const at = `${difficulty} at ${screen.width}x${screen.height}`;
+
+            expect(laidOut, at).toHaveLength(ARCADE_GAMES.length);
+
+            for (const [i, tile] of laidOut.entries()) {
+              const which = `${ARCADE_GAMES[i]}, ${at}`;
+
+              expect(tile.found, which).toBe(true);
+              expect(tile.meets, which).toBe(false);
+              expect(tile.nameSize, which).toBeGreaterThanOrEqual(11);
+            }
+          }
+        }
+      },
+    );
+  });
+}

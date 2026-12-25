@@ -133,17 +133,22 @@
 }
 
 /*
- * A name breaks only between words. One long word shrinks to fit its tile on
- * a narrow phone: the pixel font's letters are 0.6 of its size wide, and the
- * longest one-word name (BUCHSTABENSUPPE) has fifteen. A longer one still is
- * hyphenated, and broken anywhere by a browser with no rules for the language.
+ * A name breaks only between words. A long word (BUCHSTABENSUPPE) shrinks to
+ * fit a narrow tile, by its own letters (`--letters`, its longest word's;
+ * the pixel font's are 0.6 of its size wide) and never under 11px: past
+ * that it is hyphenated, and broken anywhere by a browser with no rules for
+ * the language.
  */
 .name {
   --size: calc(16px * var(--s));
   --track: 2px;
 
   grid-area: name;
-  font-size: min(var(--size), calc((100cqi / 15.2 - var(--track)) / 0.6));
+  font-size: clamp(
+    11px,
+    calc(((100cqi - 2px) / var(--letters, 1) - var(--track)) / 0.6),
+    var(--size)
+  );
   font-weight: 700;
   line-height: 1.1;
   text-transform: uppercase;
@@ -192,6 +197,34 @@
   color: var(--line);
   letter-spacing: 1px;
   white-space: nowrap;
+}
+
+/*
+ * A tile too narrow for the longest difficulty beside BEST, in any interface
+ * language (French: DIFFICILE and MEILLEUR), puts BEST on a line of its own
+ * under the difficulty, its number then its label: a small phone, and a
+ * phone held sideways. A guest's tile keeps that line too. Each layout has
+ * its own width, as its text sizes differ.
+ */
+@media (width >= 1200px), (width >= 600px) and (orientation: landscape) {
+  @container (width < 160px) {
+    .settings {
+      grid-column: 1 / -1;
+    }
+
+    .best {
+      flex-direction: row;
+      grid-row: 4;
+      grid-column: 1 / -1;
+      gap: calc(6px * var(--s));
+      align-items: baseline;
+      min-height: calc(16px * var(--s));
+    }
+
+    .best small {
+      margin-top: 0;
+    }
+  }
 }
 
 /* A spoken game's headphones (#1036), two art pixels a pixel, as a badge on the tile's corner. */
@@ -243,7 +276,7 @@
     display: none;
   }
 
-  .art {
+  .card > .art {
     outline-width: 3px;
   }
 
@@ -276,11 +309,49 @@
     top: calc(-7px * var(--s));
     right: calc(-7px * var(--s));
   }
+
+  @container (width < 140px) {
+    .settings {
+      grid-column: 1 / -1;
+    }
+
+    .best {
+      flex-direction: row;
+      grid-row: 4;
+      grid-column: 1 / -1;
+      gap: calc(6px * var(--s));
+      align-items: baseline;
+      min-height: calc(15px * var(--s));
+    }
+
+    .best small {
+      margin-top: 0;
+    }
+  }
 }
 
-/* A portrait tablet: three across. */
+/* A portrait tablet: three across, and its text a size step up. */
 @media (600px <= width < 1200px) and (orientation: portrait) {
   .cards {
     --across: 3;
+  }
+
+  @container (width < 162px) {
+    .settings {
+      grid-column: 1 / -1;
+    }
+
+    .best {
+      flex-direction: row;
+      grid-row: 4;
+      grid-column: 1 / -1;
+      gap: calc(6px * var(--s));
+      align-items: baseline;
+      min-height: calc(15px * var(--s));
+    }
+
+    .best small {
+      margin-top: 0;
+    }
   }
 }
