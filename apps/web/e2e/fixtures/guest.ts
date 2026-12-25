@@ -76,33 +76,20 @@ export function fakeSpeech(lang: string) {
  * `voiceLang`), so `/` is the hub, with speech faked and Playwright's clock
  * installed: time runs as usual until a test fast forwards it to run a fuse
  * down. The browser has seen the level check, so a test that signs in gets the
- * hub at `/`; `seenLevelCheck: false` leaves the check to show. `fakeClock:
- * false` leaves the browser's own clock, for a page that reads the browser's
- * record of how it was loaded: Playwright's clock puts an empty
- * `performance.getEntriesByType` in its place (#1292).
+ * hub at `/`; `seenLevelCheck: false` leaves the check to show.
  */
 export const test = base.extend<{
   guest: undefined;
   guestPack: string;
   voiceLang: string;
   seenLevelCheck: boolean;
-  fakeClock: boolean;
 }>({
   guestPack: [PACK, { option: true }],
   voiceLang: [VOICE_LANG, { option: true }],
   seenLevelCheck: [true, { option: true }],
-  fakeClock: [true, { option: true }],
   guest: [
     async (
-      {
-        context,
-        page,
-        baseURL,
-        guestPack,
-        voiceLang,
-        seenLevelCheck,
-        fakeClock,
-      },
+      { context, page, baseURL, guestPack, voiceLang, seenLevelCheck },
       use,
     ) => {
       await context.addCookies([
@@ -112,11 +99,7 @@ export const test = base.extend<{
           : []),
       ]);
       await context.addInitScript(fakeSpeech, voiceLang);
-
-      if (fakeClock) {
-        await page.clock.install();
-      }
-
+      await page.clock.install();
       await use(undefined);
     },
     { auto: true },

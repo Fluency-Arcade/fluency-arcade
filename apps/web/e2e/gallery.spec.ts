@@ -19,10 +19,6 @@ import { t } from "./fixtures/text";
  * pixels are new, and a guest is asked to sign in.
  */
 
-// The gallery reads the browser's record of the page load to tell a full
-// load from a visit by link, and Playwright's clock would empty it.
-test.use({ fakeClock: false });
-
 const TOPIC = "food";
 const NAME = en.topics.names[TOPIC];
 
