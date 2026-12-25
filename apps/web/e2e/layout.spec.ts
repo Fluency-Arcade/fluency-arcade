@@ -2551,7 +2551,13 @@ signedIn.describe("the ARCADE page in German", () => {
         // How far any part of a card runs past the card's own edge.
         const over = await cards.evaluateAll((all) =>
           all.map((card) => {
-            const edge = card.getBoundingClientRect();
+            const box = card.getBoundingClientRect();
+            const style = getComputedStyle(card);
+            // The card's inner edge: a part on its border is over it too.
+            const edge = {
+              right: box.right - parseFloat(style.borderRightWidth),
+              bottom: box.bottom - parseFloat(style.borderBottomWidth),
+            };
 
             return Math.max(
               0,
