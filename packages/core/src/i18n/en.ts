@@ -693,7 +693,7 @@ export const en = {
   coach: {
     guest: "Sign in and I'll keep your stats.",
     signIn: "SIGN IN",
-    welcome: "Play a game and I'll start your stats.",
+    welcome: "Learn a few words and I'll start your stats.",
     play: "PLAY",
     missed: "You've missed {word} {n} times this week.",
     missedOnce: "You've missed {word} once this week.",
@@ -1256,6 +1256,8 @@ export const en = {
       practise: "PRACTISE",
       nothing:
         "Nothing to practise yet. Play a few games and the items worth practising show up here each day.",
+      nothingLessons:
+        "Nothing to practise yet. Learn a few words and the ones worth practising show up here each day.",
       /** DUE TODAY (board Wb56F): one button over the DUE items. */
       dueTitle: "DUE TODAY",
       /** {n} is the DUE count, following the search and filters. */
@@ -1444,6 +1446,8 @@ export const en = {
     emptyTitle: "NO WORDS YET",
     emptyBody:
       "Play a game and the words you answer show up here: the ones to practise, and the ones you know best.",
+    emptyBodyLessons:
+      "Learn a few words and they show up here: the ones to practise, and the ones you know best.",
     play: "PLAY",
   },
   /** A word stats page (#647): one Wordbook item's speed in each game over a time range, opened from MORE › on its opened row. */

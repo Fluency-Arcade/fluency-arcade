@@ -553,7 +553,7 @@ export const ja = {
   coach: {
     guest: "ログインすると、成績を記録しておきます。",
     signIn: "ログイン",
-    welcome: "ゲームをプレイすると、成績の記録を始めます。",
+    welcome: "単語をいくつか覚えると、成績の記録を始めます。",
     play: "プレイ",
     missed: "今週は{word}を{n}回まちがえました。",
     missedOnce: "今週は{word}を1回まちがえました。",
@@ -1049,6 +1049,8 @@ export const ja = {
       practise: "練習",
       nothing:
         "まだ練習するものがありません。いくつかゲームをプレイすると、練習したいものが毎日ここに表示されます。",
+      nothingLessons:
+        "まだ練習するものがありません。単語をいくつか覚えると、練習したいものが毎日ここに表示されます。",
       dueTitle: "今日が復習の時期",
       practiseDue: "{n, number}個を練習",
       dueMeta: "約{min, number}分{tomorrow, plural, =0 {} other {・明日+#個}}",
@@ -1196,6 +1198,8 @@ export const ja = {
     emptyTitle: "まだ単語がありません",
     emptyBody:
       "ゲームをプレイすると、答えた単語がここに表示されます。練習したい単語も、よく知っている単語も。",
+    emptyBodyLessons:
+      "単語を覚えると、ここに表示されます。練習したい単語も、よく知っている単語も。",
     play: "プレイ",
   },
   wordStats: {

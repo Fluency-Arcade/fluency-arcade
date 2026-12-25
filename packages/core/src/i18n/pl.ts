@@ -548,7 +548,7 @@ export const pl = {
   coach: {
     guest: "Zaloguj się, a zachowam twoje statystyki.",
     signIn: "ZALOGUJ SIĘ",
-    welcome: "Zagraj w grę, a zacznę prowadzić twoje statystyki.",
+    welcome: "Naucz się kilku słów, a zacznę prowadzić twoje statystyki.",
     play: "GRAJ",
     missed: "W tym tygodniu {word} poszło źle {n} razy.",
     missedOnce: "W tym tygodniu {word} poszło źle raz.",
@@ -1037,6 +1037,8 @@ export const pl = {
       practise: "ĆWICZ",
       nothing:
         "Na razie nie ma nic do ćwiczenia. Zagraj kilka gier, a pozycje warte ćwiczenia będą się tu pojawiać każdego dnia.",
+      nothingLessons:
+        "Na razie nie ma nic do ćwiczenia. Naucz się kilku słów, a te warte ćwiczenia będą się tu pojawiać każdego dnia.",
       dueTitle: "DO POWTÓRKI DZIŚ",
       practiseDue: "ĆWICZ POWTÓRKI: {n, number}",
       dueMeta:
@@ -1187,6 +1189,8 @@ export const pl = {
     emptyTitle: "NA RAZIE BRAK SŁÓW",
     emptyBody:
       "Zagraj w grę, a słowa, na które odpowiesz, pojawią się tutaj: te do ćwiczenia i te, które znasz najlepiej.",
+    emptyBodyLessons:
+      "Naucz się kilku słów, a pojawią się tutaj: te do ćwiczenia i te, które znasz najlepiej.",
     play: "GRAJ",
   },
   wordStats: {
