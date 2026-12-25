@@ -666,11 +666,11 @@
 
   /* Never under 48px, even with the keyboard open; the tags' slimmer padding above keeps two levels of long meanings in the scene there (#663). */
   .field input {
-    min-height: 48px;
+    min-height: var(--answer-h);
   }
 
   .picks button {
-    min-height: 52px;
+    min-height: var(--answer-h);
   }
 
   /* A typed run gives the four's extra room back to the graveyard, where the open keyboard leaves least. */

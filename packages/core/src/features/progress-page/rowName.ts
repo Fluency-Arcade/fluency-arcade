@@ -11,20 +11,32 @@ type RowCopy = (
     | `modes.${Extract<RowKey, { by: "game" }>["key"]}`
     | `difficulty.names.${Extract<RowKey, { by: "difficulty" }>["key"]}`
     | `topics.names.${Topic}`
-    | `progressPage.breakdown.${"inGame" | "inDifficulty" | "inPrompt" | "inTopic" | "forGrammar"}`,
+    | `progressPage.breakdown.skills.${Extract<RowKey, { by: "skill" }>["key"]}`
+    | `progressPage.breakdown.${"inGame" | "inDifficulty" | "inPrompt" | "inTopic" | "forGrammar" | "forSkill"}`,
   values?: Record<string, string>,
 ) => string;
 
 /** A breakdown row's name: as the row shows it, in words for accessibility labels (`spoken`), and as its charts' captions name it (`where`, "in Word Strike"). */
 type RowName = { name: string; spoken: string; where: string };
 
-/** How the BREAKDOWN table names a game, difficulty, prompt kind or topic row; a grammar row is named by its grammar point. */
+/** How the BREAKDOWN table names a skill, game, difficulty, prompt kind or topic row; a grammar row is named by its grammar point. */
 export function rowName(
   k: Exclude<RowKey, { by: "grammar" }>,
   pack: Pick<LanguagePack, "meta">,
   t: RowCopy,
 ): RowName {
   switch (k.by) {
+    // Kept as it reads in a sentence ("other words", German's "Nomen"), so only the row's name is in capitals.
+    case "skill": {
+      const name = t(`progressPage.breakdown.skills.${k.key}`);
+
+      return {
+        name: name.toUpperCase(),
+        spoken: name,
+        where: t("progressPage.breakdown.forSkill", { name }),
+      };
+    }
+
     case "game": {
       const name = t(`modes.${k.key}`);
 

@@ -75,8 +75,8 @@ export function useReplayKeys(
 
 /**
  * REPLAY, which says it again (yellow while Boom calls), beside SLOWER,
- * which says it again slower; at HARD (`saidOnce`, #1250) both stay in
- * place, greyed, and do nothing. With no voice for the language, the prompt
+ * which says it again slower: icons, named for screen readers (#1305). At
+ * HARD (`saidOnce`, #1250) both stay in place, greyed, and do nothing. With no voice for the language, the prompt
  * is written in their place, so the round can still be played.
  */
 export function ListeningReplay({
@@ -131,7 +131,6 @@ export function ListeningReplay({
         onClick={canSay ? say : undefined}
       >
         <ListenIcon saying={speaking} className={styles.speaker} />
-        <span>{t("listening.replay")}</span>
       </Button>
       <Button
         silent
@@ -142,7 +141,6 @@ export function ListeningReplay({
         onClick={canSay ? saySlower : undefined}
       >
         <SlowerIcon className={styles.speaker} />
-        <span>{t("listening.slower")}</span>
       </Button>
     </>
   );

@@ -2,6 +2,7 @@ import {
   type Breakdown,
   type BreakdownRow,
   breakdownRows,
+  breakdownSkills,
   breakdownTopics,
   type GameAnswerRow,
 } from "@fluency-arcade/core/features/progress-page/breakdown";
@@ -57,7 +58,8 @@ function readGameRows(
  * worked out on read from its round log as the charts are (`readProgress`):
  * rounds of items the pack doesn't know are left out, and an item's
  * difficulty is its tier, its topics are the offered topics' words and
- * the grammar rows are the offered grammar points. The caller has read the session and checked the pack.
+ * the grammar rows are the offered grammar points, SKILL's words and
+ * grammar points by word type and grammar group. The caller has read the session and checked the pack.
  */
 export async function readBreakdown(
   userId: string,
@@ -78,6 +80,7 @@ export async function readBreakdown(
       tierOf: (id) => tiers.get(id),
       topics: breakdownTopics(pack),
       grammar: offeredGrammar(pack).map((g) => g.id),
+      skills: breakdownSkills(pack),
     },
     window,
     new Date(),

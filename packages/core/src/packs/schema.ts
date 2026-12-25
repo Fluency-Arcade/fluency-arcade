@@ -71,8 +71,8 @@ export const wordItemSchema = z.strictObject({
   everyday: z.literal(true).optional(),
   /** The one or two topics the word clearly fits (#593, ADR 0035); a word that fits none has no topics and plays only under ALL. */
   topics,
-  /** The word's class in the target language (#1204, ADR 0038); optional until every pack is tagged (#604). */
-  wordType: z.enum(WORD_TYPES).optional(),
+  /** The word's class in the target language (#1204, ADR 0038), required so a new word can't miss SKILL's rows (#604). */
+  wordType: z.enum(WORD_TYPES),
 });
 
 /**

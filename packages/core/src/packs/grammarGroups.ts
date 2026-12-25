@@ -11,3 +11,4 @@ export const GRAMMAR_GROUPS = [
   "counters",
   "patterns",
 ] as const;
+export type GrammarGroup = (typeof GRAMMAR_GROUPS)[number];

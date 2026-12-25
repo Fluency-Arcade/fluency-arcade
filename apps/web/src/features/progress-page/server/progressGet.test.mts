@@ -132,7 +132,7 @@ describe("breakdownGet", () => {
     assert.equal(res.headers.get("Cache-Control"), "private, no-store");
   });
 
-  it("reads GAME over 4 WEEKS when they are missing or unknown", async () => {
+  it("reads GAME, for the app builds already installed, over 4 WEEKS when they are missing or unknown, and SKILL when asked", async () => {
     const asked: unknown[] = [];
     const GET = breakdownGet({
       currentUserId: signedIn,
@@ -148,10 +148,15 @@ describe("breakdownGet", () => {
       get("/api/packs/ko-en/progress/breakdown?window=1y&by=colour"),
       ctx("ko-en"),
     );
+    await GET(
+      get("/api/packs/ko-en/progress/breakdown?by=skill"),
+      ctx("ko-en"),
+    );
 
     assert.deepEqual(asked, [
       ["4w", "game"],
       ["4w", "game"],
+      ["4w", "skill"],
     ]);
   });
 

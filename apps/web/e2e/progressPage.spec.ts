@@ -2,6 +2,7 @@ import { offeredGrammar } from "@fluency-arcade/core/game/minigames/shared/gramm
 import { en } from "@fluency-arcade/core/i18n/en";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import { TOPICS } from "@fluency-arcade/core/packs/topics";
+import { WORD_TYPES } from "@fluency-arcade/core/packs/wordTypes";
 import { expect, type Page } from "@playwright/test";
 
 import { PACK } from "./fixtures/guest";
@@ -15,8 +16,8 @@ import { openWordbook } from "./fixtures/wordbook";
  * The Progress page (#596, rings and lanes since #1091): ALL PROGRESS in
  * the Wordbook's PROGRESS opens it, its window switch lives in the URL, a
  * new account sees its first week and the ? button explains the figures.
- * Its breakdown (#605) switches by URL too, by GRAMMAR among them (#1032),
- * and a card opens to its own charts.
+ * Its breakdown (#605) opens on SKILL (#604) and switches by URL too, by
+ * GRAMMAR among them (#1032), and a card opens to its own charts.
  */
 
 const chart = (page: Page, name: string, per: string) =>
@@ -130,50 +131,70 @@ const byLink = (page: Page, by: keyof typeof en.progressPage.breakdown.by) =>
     .getByRole("navigation", { name: en.progressPage.breakdown.switchLabel })
     .getByRole("link", { name: en.progressPage.breakdown.by[by] });
 
-test("BREAKDOWN switches GAME, DIFFICULTY and PROMPT by URL, and a card opens to its charts", async ({
+test("BREAKDOWN opens on SKILL, an old GAME link too, switches DIFFICULTY and PROMPT by URL, and a card opens to its charts", async ({
   page,
   signedIn,
 }) => {
+  const played = WORDS.slice(0, 4);
+  const types = WORD_TYPES.filter((k) => played.some((w) => w.wordType === k));
+  const groups = new Set(
+    offeredGrammar(await loadPack(PACK)).map((g) => g.group),
+  );
+  const skills = en.progressPage.breakdown.skills;
+
   await seedHistory(
     signedIn.id,
     [60, 30, 10, 1].map((daysAgo) => ({
       daysAgo,
-      rounds: WORDS.slice(0, 4).map((w) => right(w)),
+      rounds: played.map((w) => right(w)),
     })),
   );
   await page.goto("/wordbook/progress");
 
   const table = breakdown(page);
-  const strike = table.getByRole("button", {
-    name: new RegExp(`^${escapeRegExp(en.modes["word-strike"].toUpperCase())}`),
+  const [type] = types;
+  const name = skills[type];
+  const row = table.getByRole("button", {
+    name: new RegExp(`^${escapeRegExp(name.toUpperCase())}`),
   });
 
-  // Every game shows, an unplayed one as NOT PLAYED YET.
+  // The four word types, LISTENING, SENTENCE ORDER and the pack's grammar groups, every one but the played words' types NOT PLAYED YET.
+  await expect(byLink(page, "skill")).toHaveAttribute("aria-current", "page");
+  await expect(table.getByRole("listitem")).toHaveCount(6 + groups.size);
   await expect(
     table.getByText(en.progressPage.breakdown.notPlayed),
-  ).toHaveCount(5);
-  await expect(byLink(page, "game")).toHaveAttribute("aria-current", "page");
+  ).toHaveCount(6 + groups.size - types.length);
+  await expect(row).toContainText(
+    new RegExp(
+      `\\d+/${String(WORDS.filter((w) => w.wordType === type).length)}`,
+    ),
+  );
 
-  await expectHydrated(strike);
-  await expect(strike).toHaveAttribute("aria-expanded", "false");
-  await strike.click();
-  await expect(strike).toHaveAttribute("aria-expanded", "true");
+  await expectHydrated(row);
+  await expect(row).toHaveAttribute("aria-expanded", "false");
+  await row.click();
+  await expect(row).toHaveAttribute("aria-expanded", "true");
 
-  const per = `in ${en.modes["word-strike"]}, ${en.progressPage.per["4w"]}`;
+  const per = `for ${name}, ${en.progressPage.per["4w"]}`;
 
-  for (const name of [
+  for (const chartName of [
     "Solid items",
     "Share of right answers",
     "Average answer time",
     "Share of answers too slow",
   ]) {
-    await expect(chart(page, name, per)).toBeVisible();
+    await expect(chart(page, chartName, per)).toBeVisible();
   }
 
   // The keyboard closes it as the pointer opened it.
-  await strike.press("Enter");
-  await expect(strike).toHaveAttribute("aria-expanded", "false");
+  await row.press("Enter");
+  await expect(row).toHaveAttribute("aria-expanded", "false");
   await expect(chart(page, "Solid items", per)).toHaveCount(0);
+
+  // An old GAME link, from before SKILL took its place, shows SKILL.
+  await page.goto("/wordbook/progress?by=game");
+  await expect(byLink(page, "skill")).toHaveAttribute("aria-current", "page");
+  await expect(row).toBeVisible();
 
   await byLink(page, "difficulty").click();
   await expect(page).toHaveURL(/\?by=difficulty$/);

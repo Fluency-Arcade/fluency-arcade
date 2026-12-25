@@ -33,6 +33,7 @@ const word = (
   }: { tier?: 1 | 2 | 3; base?: string[]; topics?: Topic[] } = {},
 ): WordItem => ({
   kind: "word",
+  wordType: "noun",
   id,
   target: `palabra ${id}`,
   base,

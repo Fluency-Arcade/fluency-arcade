@@ -28,7 +28,15 @@ const word = (
   target: string,
   base: string[],
   reading?: string,
-): WordItem => ({ kind: "word", id, tier: 1, target, base, reading });
+): WordItem => ({
+  kind: "word",
+  wordType: "noun",
+  id,
+  tier: 1,
+  target,
+  base,
+  reading,
+});
 
 const cat = word("cat", "猫", ["cat"], "ねこ");
 const bridge = word("bridge", "橋", ["bridge"], "はし");

@@ -630,7 +630,7 @@ export const ko = {
         "들은 것을 답하세요: 입력하거나, 고르거나, 만드세요",
         "음표가 스틱에게 닿기 전에 답하세요. 틀리거나 너무 늦으면 하트가 깨져요",
       ],
-      rule: "다시 들으려면 다시 듣기를, 천천히 들으려면 천천히를 누르세요. 스페이스와 S 키도 돼요. 어려움에서는 한 번만 들려줘요. 음표는 말이 끝나면 출발해서 16박 뒤에 스틱에게 닿아요. 스테이지마다 비트가 빨라져요.",
+      rule: "다시 들으려면 스피커를, 천천히 들으려면 달팽이를 누르세요. 스페이스와 S 키도 돼요. 어려움에서는 한 번만 들려줘요. 음표는 말이 끝나면 출발해서 16박 뒤에 스틱에게 닿아요. 스테이지마다 비트가 빨라져요.",
     },
     numbers: {
       steps: [
@@ -1298,11 +1298,26 @@ export const ko = {
       name: "세부 내역",
       switchLabel: "나눠 보기",
       by: {
-        game: "게임",
+        skill: "영역",
         difficulty: "난이도",
         prompt: "문제",
         topic: "주제",
         grammar: "문법",
+      },
+      skills: {
+        noun: "명사",
+        verb: "동사",
+        adjective: "형용사",
+        other: "기타 단어",
+        listening: "듣기",
+        "sentence-order": "문장 순서",
+        particles: "조사",
+        "verb-forms": "동사 활용",
+        "noun-forms": "관사와 어미",
+        pronouns: "대명사",
+        prepositions: "전치사",
+        counters: "단위 명사",
+        patterns: "문형",
       },
       change: "{n, select, 0 {±0} other {{n, number, ::sign-always}}}",
       changeAria: "이번 주 {change}",
@@ -1313,15 +1328,18 @@ export const ko = {
       inPrompt: "{name} 문제에서",
       inTopic: "{name}에서",
       forGrammar: "{name}의",
+      forSkill: "{name}의",
       wasLabel: "이전 {label}",
       grammarLabelAria:
         "{name}: {label}{was, select, none {} other {, 일주일 전에는 {was}}}",
       topicSolid: "{solid}/{words}",
       topicSolidAria: "{name} 단어 {words}개 중 {solid}개 탄탄함, {share}%",
+      skillSolidAria: "{name} {words}개 중 {solid}개 탄탄함, {share}%",
       per: "{where}, {per}",
       solidAria: "탄탄한 항목 {n}개",
       foot: {
-        game: "{typingRace}는 세지 않아요: 보이는 단어를 입력하는 것은 기억하는 것이 아니니까요. 데일리와 연습 라운드는 그 게임에서 세고, 항목은 플레이한 모든 게임에서 세요.",
+        skill:
+          "단어 행은 그 종류의 팩 단어를, 문법 행은 그 그룹의 문법 항목을 모든 게임에서 세고, 탄탄함은 플레이했든 안 했든 그 전체 중에서 세요. {listeningRow}는 {danceOff}의 라운드를, {sentenceOrderRow}는 {sentenceBuilding}의 라운드를 세며, 항목은 그 게임의 첫 라운드부터 세요. 한 라운드가 두 행에 들어갈 수 있어요: {danceOff}에서 들은 명사는 {nounsRow}와 {listeningRow} 둘 다에 세요. {typingRace}는 세지 않아요.",
         difficulty: "난이도는 단어장의 난이도 필터가 부르는 항목의 단계예요.",
         prompt:
           "댄스 배틀의 단어는 {listening}(으)로 세요. 문장과 문장 만들기는 빈칸 문장으로 세요. 문제 줄은 탄탄한 카드를 세요: 한 항목이 한쪽으로는 탄탄하고 다른 쪽으로는 아닐 수 있어요.",

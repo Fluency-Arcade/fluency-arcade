@@ -11,10 +11,18 @@ import { madeUpProblems } from "./madeUp.ts";
 import type { Item } from "./types.ts";
 
 const ITEMS: Item[] = [
-  { id: "눈.snow", kind: "word", target: "눈", base: ["snow"], tier: 1 },
+  {
+    id: "눈.snow",
+    kind: "word",
+    wordType: "noun",
+    target: "눈",
+    base: ["snow"],
+    tier: 1,
+  },
   {
     id: "자동차",
     kind: "word",
+    wordType: "noun",
     target: "자동차",
     targetAlt: ["차"],
     base: ["car"],

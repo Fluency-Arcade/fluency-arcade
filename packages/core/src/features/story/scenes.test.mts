@@ -22,6 +22,7 @@ import {
 const word = (id: string, target: string): Item => ({
   id,
   kind: "word",
+  wordType: "noun",
   target,
   base: [id],
   tier: 1,
@@ -289,6 +290,7 @@ describe("sceneWords", () => {
       {
         id: "메뉴.menu",
         kind: "word",
+        wordType: "noun",
         target: "메뉴",
         base: ["menu", "the menu"],
         tier: 1,
