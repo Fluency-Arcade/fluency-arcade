@@ -147,10 +147,12 @@ async function expectAtBottom(page: Page, row: Locator) {
 test("each arcade game's answer row sits at the bottom of the screen", async ({
   page,
 }) => {
+  // Dance-off's lowest row is its tiles, under the sentence box and its UNDO (#1305).
   await page.goto("/arcade/dance-off");
+  await page.getByRole("button", { name: en.start }).click();
   await expectAtBottom(
     page,
-    page.getByRole("button", { name: en.listening.undoAria }),
+    page.getByRole("group", { name: en.sentence.tileRow }),
   );
 
   await page.goto("/arcade/wordbies");
