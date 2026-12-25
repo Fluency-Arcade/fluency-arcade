@@ -425,11 +425,12 @@
 
   /* The hub's strip, in its shell and loaded, is as tall as the guest tip
      with its button under it in every interface language from 360px wide
-     (the Japanese one at 360px, #1134), so a guest's cards don't move when
-     the tip comes; shorter tips sit in the middle. A signed-in player's
-     longer tips still grow it. */
+     (#1134): two lines of text, the gap, the 48px button and the padding
+     and border come to 133.6px, so a guest's cards don't move when the tip
+     comes; shorter tips sit in the middle. A signed-in player's longer
+     tips still grow it. */
   .coach.strip.hub {
-    min-height: 130px;
+    min-height: 134px;
   }
 
   .coach.strip .region .content[data-fit="under"] {
@@ -444,6 +445,29 @@
 
   .coach.strip .content[data-fit="under"] .action {
     align-self: flex-end;
+  }
+}
+
+/* The smallest phones: the guest tip takes three lines in German, Spanish,
+   French and Polish (154.4px with its button), and the strip's button
+   takes less side padding, its label on two lines where one is still too
+   wide (Spanish INICIAR SESIÓN). */
+@media (width < 360px) {
+  .coach.strip.hub:lang(de),
+  .coach.strip.hub:lang(es),
+  .coach.strip.hub:lang(fr),
+  .coach.strip.hub:lang(pl) {
+    min-height: 155px;
+  }
+
+  .coach.strip.hub .content .action {
+    flex: 0 1 auto;
+  }
+
+  .coach.strip.hub .action > * {
+    padding-inline: 8px;
+    text-align: center;
+    white-space: normal;
   }
 }
 

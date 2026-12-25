@@ -467,7 +467,7 @@ h1.topicStrip {
   }
 
   /*
-   * START fills the row at the screen's foot, where it stays while the rows
+   * START sits centred at the screen's foot, where it stays while the rows
    * scroll under it, and while they arrive: rows with a long note are taller
    * than the skeleton's.
    */
