@@ -17,8 +17,9 @@ import { t } from "./fixtures/text";
  * board locked behind the sign-in ask; an account studies it.
  */
 
+/** A guest's carries the padlock's name before its own (#1339). */
 const studyMissed = (page: Page) =>
-  page.getByRole("link", { name: /^STUDY MISSED \(\d+\)$/ });
+  page.getByRole("link", { name: /STUDY MISSED \(\d+\)$/ });
 
 guest(
   "a Wordbies run's misses: STUDY MISSED opens MISSED's deck, locked for a guest",
@@ -34,6 +35,10 @@ guest(
     const link = studyMissed(page);
 
     await expect(link).toBeVisible();
+    // Locked for a guest: the locked scenes' padlock in the book's place.
+    await expect(
+      link.getByRole("img", { name: en.story.lockedAria }),
+    ).toBeVisible();
     await link.click();
     await expect(page).toHaveURL(/\/study\/session\?missed=.+&from=wordbies$/);
 

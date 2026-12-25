@@ -28,23 +28,6 @@ export function CheckIcon() {
   );
 }
 
-/** The padlock on a guest's locked scene, in the text colour. */
-export function LockIcon() {
-  return (
-    <svg
-      viewBox="0 0 5 6"
-      className={s.glyph}
-      shapeRendering="crispEdges"
-      aria-hidden="true"
-    >
-      <path
-        fill="currentColor"
-        d="M1 0h3v1h-3zM0 1h1v2h-1zM4 1h1v2h-1zM0 3h5v3h-5z"
-      />
-    </svg>
-  );
-}
-
 const CHEVRONS = {
   next: "M0 0h1v1h-1zM1 1h1v1h-1zM2 2h1v1h-1zM3 3h1v1h-1zM2 4h1v1h-1zM1 5h1v1h-1zM0 6h1v1h-1z",
   previous:

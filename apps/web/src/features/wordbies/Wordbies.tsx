@@ -16,7 +16,6 @@ import type { ReactNode } from "react";
 
 import { DuelModeBar } from "../duel/DuelModeBar";
 import { KeyboardTip } from "../duel/KeyboardTip.tsx";
-import { NamePlate } from "../duel/NamePlate";
 import { ReadyLayer } from "../duel/ReadyStart";
 import { useGameBack } from "../duel/useGameBack";
 import { useKeyboardTip } from "../duel/useKeyboardTip";
@@ -39,8 +38,9 @@ const TIP_BY = {
 
 /**
  * A Wordbies run in the duel frame (round 53, option A): BACK and sound in
- * the bar, then the name plate, the HUD and wave bar, the graveyard and the
- * answer input on the board, or game over in their place. Escape is BACK
+ * the bar, then the HUD and wave bar, the graveyard and the answer input on
+ * the board, or game over in their place. No arcade game shows a name plate,
+ * so the name is the page's heading for screen readers only (#1346). Escape is BACK
  * outside a live run. BACK steps back to the ready screen, and leaves for
  * ARCADE from there (#1175).
  */
@@ -94,7 +94,7 @@ export function Wordbies({
       <div
         className={`${styles.board} ${w.board} ${hurtKey ? (hurtKey % 2 ? styles.boardJolt : styles.boardJoltAgain) : ""}`}
       >
-        <NamePlate name={t("wordbies.name")} />
+        <h1 className={styles.srOnly}>{t("wordbies.name")}</h1>
         <WordbiesHud state={state} />
         {phase === "gameOver" ? (
           <WordbiesGameOver state={state} pack={pack} onStart={tip.onStart} />

@@ -17,17 +17,21 @@ import l from "./level.module.css";
 /**
  * The result (board Lv59BDesk, fourth screen): YOUR LEVEL, the difficulty it
  * sets on the EASY / NORMAL / HARD row, where new words start (#1247), each band and the
- * quick check's score, then START PLAYING, which sets it and, on a pack
- * that offers topics, opens TOPICS YOU KNOW? in this one's place (#996).
+ * quick check's score, then START PLAYING, which sets it; where
+ * `topicsFollow` the button reads CONTINUE (#1339) and opens TOPICS YOU
+ * KNOW? in this one's place (#996).
  */
 export function ResultStep({
   state,
   busy,
+  topicsFollow,
   onStart,
 }: {
   state: Extract<LevelCheckState, { step: "result" }>;
   busy: boolean;
-  /** START PLAYING, with the level found. */
+  /** Whether TOPICS YOU KNOW? comes next, on a pack that offers topics. */
+  topicsFollow: boolean;
+  /** START PLAYING or CONTINUE, with the level found. */
   onStart: (level: number) => void;
 }) {
   const t = useTranslations();
@@ -82,7 +86,7 @@ export function ResultStep({
           onStart(state.level);
         }}
       >
-        {t("levelCheck.start")}
+        {t(topicsFollow ? "levelCheck.continue" : "levelCheck.start")}
       </Button>
     </section>
   );

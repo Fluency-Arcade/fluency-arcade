@@ -39,6 +39,17 @@ const anyOf = (texts: readonly string[]) =>
     texts.map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"),
   );
 
+/** The game's name is the page's heading, with no plate drawn over the top bar (#1346). */
+async function expectNoPlate(page: Page) {
+  const heading = page.getByRole("heading", {
+    level: 1,
+    name: en.wordbies.name,
+  });
+
+  await expect(heading).toBeAttached();
+  expect((await heading.boundingBox())?.width).toBeLessThanOrEqual(1);
+}
+
 /** START from /arcade/wordbies, as a guest. */
 async function startRun(page: Page) {
   await page.goto("/arcade/wordbies");
@@ -58,7 +69,9 @@ test("ARCADE to Wordbies: a knockout, then game over with what got through and w
   const start = page.getByRole("button", { name: en.start });
 
   await expectHydrated(start);
+  await expectNoPlate(page);
   await start.click();
+  await expectNoPlate(page);
 
   // The countdown, then the first Wordbie sets off with its word.
   const first = walkers(page).first();
