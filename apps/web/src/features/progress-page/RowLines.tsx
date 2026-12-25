@@ -6,7 +6,7 @@ import {
 } from "@fluency-arcade/core/features/progress-page/figureText";
 import { rightChange } from "@fluency-arcade/core/features/progress-page/progressSeries";
 import { slowPips } from "@fluency-arcade/core/features/progress-page/ring";
-import { topicSolid } from "@fluency-arcade/core/features/progress-page/topicSolid";
+import { solidOutOf } from "@fluency-arcade/core/features/progress-page/solidOutOf";
 import type { Label } from "@fluency-arcade/core/features/wordbook/itemLabel";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
@@ -105,7 +105,7 @@ export async function RowLines({
   const week = row?.week ?? null;
   const slow = points(series?.window.tooSlow ?? null);
   const topic =
-    series && topicSolid(series.solid, row?.words ?? null, spoken, t);
+    row?.series && solidOutOf({ ...row, series: row.series }, spoken, t);
   const label = row?.label ?? null;
 
   return (

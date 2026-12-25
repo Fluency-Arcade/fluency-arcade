@@ -165,7 +165,7 @@ test("the ready screen's keys: 1 steps the difficulty, 2 Wordbies' language", as
   }
 });
 
-test("Dance-off's answer row follows the difficulty, and nothing else on the floor moves (#1250)", async ({
+test("Dance-off's answer row follows the difficulty, and the scene never moves (#1250, #1305)", async ({
   page,
 }) => {
   await openReady(page, "/arcade/dance-off");
@@ -178,7 +178,10 @@ test("Dance-off's answer row follows the difficulty, and nothing else on the flo
     .getByRole("group", { name: en.listening.meaningPicksLabel })
     .getByRole("button");
   const built = page.getByRole("status", { name: en.listening.builtLabel });
+  // The scene is the picture just before REPLAY on the floor.
+  const scene = replay.locator("xpath=preceding-sibling::*[1]");
   const spot = await box(replay);
+  const sceneSpot = await box(scene);
 
   // NORMAL builds; stepping round HARD, EASY and back to NORMAL.
   await expect(built).toBeVisible();
@@ -192,7 +195,13 @@ test("Dance-off's answer row follows the difficulty, and nothing else on the flo
     await expect(difficulty).toHaveAccessibleName(new RegExp(name));
     await expect(picks).toHaveCount(picked ? 4 : 0);
     await expect(built).toHaveCount(picked ? 0 : 1);
-    expect(await box(replay)).toEqual(spot);
+    expect(await box(scene)).toEqual(sceneSpot);
+
+    // EASY's four take the box's place; on a phone REPLAY's row moves up to
+    // centre them in the strip (#1305), so only the builds keep it still.
+    if (!picked) {
+      expect(await box(replay)).toEqual(spot);
+    }
   }
 });
 

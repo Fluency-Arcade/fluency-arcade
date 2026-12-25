@@ -25,6 +25,7 @@ import { topicLessons } from "./topicLessons.ts";
 
 const word = (id: string): WordItem => ({
   kind: "word",
+  wordType: "noun",
   id,
   target: `palabra ${id}`,
   base: [`meaning of ${id}`, `other meaning of ${id}`],

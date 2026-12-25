@@ -1,7 +1,7 @@
 /**
- * Unit tests for the word type a word item may carry and the grammar group
- * every grammar item needs (#1204, ADR 0038): the schemas take only the
- * shared ids.
+ * Unit tests for the word type every word item needs (#604) and the
+ * grammar group every grammar item needs (#1204, ADR 0038): the schemas
+ * take only the shared ids.
  *
  *   pnpm test
  */
@@ -33,8 +33,8 @@ describe("word type", () => {
     );
   });
 
-  it("may be left out", () => {
-    assert.equal(wordItemSchema.safeParse(word).success, true);
+  it("can't be left out", () => {
+    assert.equal(wordItemSchema.safeParse(word).success, false);
   });
 
   it("rejects an id that isn't a word type", () => {

@@ -1,6 +1,6 @@
 import type { Round } from "@fluency-arcade/core/game/types";
 import { useTranslations } from "next-intl";
-import { type RefObject, useRef } from "react";
+import { type ReactNode, type RefObject, useRef } from "react";
 
 import { wordBreakStyle } from "@/components/LangSpan";
 import { Button } from "@/components/ui/Button";
@@ -11,7 +11,9 @@ import styles from "../sentence-building/sentence.module.css";
 
 /**
  * The words still to place, moved between by the arrow keys. A placed word
- * leaves a dashed space of its own width, so nothing moves.
+ * leaves a dashed space of its own width, so nothing moves. `children`
+ * (Sentence building's CHECK) close the last row, wrapping only when it is
+ * full (#1305).
  */
 export function WordBank({
   round,
@@ -19,12 +21,14 @@ export function WordBank({
   live,
   tileRefs,
   onPlace,
+  children,
 }: {
   round: Round;
   placed: readonly number[];
   live: boolean;
   tileRefs: RefObject<(HTMLButtonElement | null)[]>;
   onPlace: (tile: number) => void;
+  children?: ReactNode;
 }) {
   const t = useTranslations();
 
@@ -67,6 +71,7 @@ export function WordBank({
           </Button>
         ),
       )}
+      {children}
     </div>
   );
 }

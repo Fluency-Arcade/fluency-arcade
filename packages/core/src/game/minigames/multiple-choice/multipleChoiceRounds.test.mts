@@ -173,6 +173,7 @@ describe("distractors", () => {
     ...pack,
     words: words.map((w, i) => ({
       kind: "word",
+      wordType: "noun",
       id: `w${String(i)}`,
       base: [`meaning ${String(i)}`],
       ...w,
@@ -305,7 +306,7 @@ describe("distractors", () => {
         assert.ok(
           wrong.every((w) => isVerb(w) === isVerb(word)),
           `${word.id} (${word.wordType}) ${direction}: ${wrong
-            .map((w) => `${w.target} ${String(w.wordType)}`)
+            .map((w) => `${w.target} ${w.wordType}`)
             .join(", ")}`,
         );
       }
@@ -444,7 +445,15 @@ describe("readings in a choice round", () => {
     target: string,
     base: string[],
     reading?: string,
-  ): WordItem => ({ kind: "word", id, tier: 1, target, base, reading });
+  ): WordItem => ({
+    kind: "word",
+    wordType: "noun",
+    id,
+    tier: 1,
+    target,
+    base,
+    reading,
+  });
   const cat = word("cat", "猫", ["cat"], "ねこ");
   const kana = [
     word("dog", "犬", ["dog"], "いぬ"),

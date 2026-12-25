@@ -49,6 +49,22 @@
   --s: 1;
   --px: 5px;
   --s-menu: 1;
+
+  /* Answer controls (#1305), one set of sizes in every game: an answer
+     box's, a pick's and the main button's height, a tile's and an icon
+     button's, and the gap between them. */
+  --answer-h: calc(52px * var(--s));
+  --tap: calc(48px * var(--s));
+  --answer-gap: calc(10px * var(--s));
+}
+
+/* A phone (the phone layout, under 600px): 44px tap targets at most 48px tall. */
+@media (width < 600px) {
+  :root {
+    --answer-h: 48px;
+    --tap: 44px;
+    --answer-gap: 8px;
+  }
 }
 
 @media (width <= 520px) {

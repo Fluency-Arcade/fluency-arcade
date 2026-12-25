@@ -1,6 +1,6 @@
 /**
  * Unit tests for the Progress page's breakdown table (#605): one row per
- * game, difficulty, prompt kind, offered topic (#1003) or offered grammar
+ * skill (#604), game, difficulty, prompt kind, offered topic (#1003) or offered grammar
  * point (#1032), always all of them, each with its own series and this
  * week's change.
  *
@@ -9,10 +9,13 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { offeredGrammar } from "../../game/minigames/shared/grammarGaps.ts";
 import type { PromptKind, Reason } from "../../game/types.ts";
+import { askableWords, loadPack } from "../../packs/index.ts";
 import type { LanguagePack } from "../../packs/types.ts";
 import {
   breakdownRows,
+  breakdownSkills,
   breakdownsOf,
   breakdownTopics,
   type GameAnswerRow,
@@ -51,7 +54,16 @@ const topics = new Map([
 ] as const);
 /** Offered grammar points, in their order: g2 before g1. */
 const grammar = ["g2", "g1", "g3"];
-const items = { tierOf, topics, grammar };
+/** Words a, b and the unplayed e are nouns, c a verb, d another word; g2 and g1 are particles, g3 a sentence pattern, listed out of order. */
+const skills = new Map([
+  ["noun", new Set(["a", "b", "e"])],
+  ["verb", new Set(["c"])],
+  ["adjective", new Set<string>()],
+  ["other", new Set(["d"])],
+  ["patterns", new Set(["g3"])],
+  ["particles", new Set(["g2", "g1"])],
+] as const);
+const items = { tierOf, topics, grammar, skills };
 
 const rowsBy = (
   by: Parameters<typeof breakdownRows>[0],
@@ -271,31 +283,30 @@ describe("breakdownTopics", () => {
     assert.equal(got.get("travel")?.has("old"), false);
   });
 
-  it("offers TOPIC only when there are offered topics, and GRAMMAR only when there are offered grammar points", () => {
-    assert.deepEqual(breakdownsOf({ topics: [], grammar: [] }), [
-      "game",
-      "difficulty",
-      "prompt",
-    ]);
-    assert.deepEqual(breakdownsOf({ topics: ["food"], grammar: [] }), [
-      "game",
+  it("offers SKILL first and never GAME, TOPIC only when there are offered topics, and GRAMMAR only when there are offered grammar points", () => {
+    const none = { topics: [], grammar: [], groups: [] };
+
+    assert.deepEqual(breakdownsOf(none), ["skill", "difficulty", "prompt"]);
+    assert.deepEqual(breakdownsOf({ ...none, topics: ["food"] }), [
+      "skill",
       "difficulty",
       "prompt",
       "topic",
     ]);
-    assert.deepEqual(breakdownsOf({ topics: [], grammar: ["g1"] }), [
-      "game",
+    assert.deepEqual(breakdownsOf({ ...none, grammar: ["g1"] }), [
+      "skill",
       "difficulty",
       "prompt",
       "grammar",
     ]);
-    assert.deepEqual(breakdownsOf({ topics: ["food"], grammar: ["g1"] }), [
-      "game",
-      "difficulty",
-      "prompt",
-      "topic",
-      "grammar",
-    ]);
+    assert.deepEqual(
+      breakdownsOf({
+        topics: ["food"],
+        grammar: ["g1"],
+        groups: ["particles"],
+      }),
+      ["skill", "difficulty", "prompt", "topic", "grammar"],
+    );
   });
 });
 
@@ -373,5 +384,149 @@ describe("breakdownRows: GRAMMAR", () => {
 
   it("has no label on other rows", () => {
     assert.equal(rowsBy("game", [row("a", 1)])[0].label, null);
+  });
+});
+
+describe("breakdownRows: SKILL", () => {
+  it("has the word types, LISTENING and SENTENCE ORDER, then the grammar groups given, in the groups' order", () => {
+    assert.deepEqual(
+      rowsBy("skill", []).map((r) => r.key),
+      [
+        "noun",
+        "verb",
+        "adjective",
+        "other",
+        "listening",
+        "sentence-order",
+        "particles",
+        "patterns",
+      ],
+    );
+  });
+
+  it("has only the six fixed rows in a pack with no grammar", () => {
+    const rows = breakdownRows(
+      "skill",
+      [row("a", 1)],
+      {
+        ...items,
+        skills: new Map([...skills].filter(([k]) => !k.startsWith("p"))),
+      },
+      "4w",
+      NOW,
+    );
+
+    assert.deepEqual(
+      rows.map((r) => r.key),
+      ["noun", "verb", "adjective", "other", "listening", "sentence-order"],
+    );
+  });
+
+  it("counts a word row's words in any game, out of all its words, played or not", () => {
+    const rows = rowsBy("skill", [
+      ...solidBy30("a", "gap-guard"),
+      row("b", 2, "listening", "toTarget", "wrong"),
+      row("e", 1, "typing-race", "typing"),
+    ]);
+    const nouns = rows[0];
+
+    assert.equal(nouns.series?.solid, 1);
+    assert.equal(nouns.words, 3);
+    // a right a day ago, b wrong two days ago; Typing race isn't counted.
+    assert.equal(nouns.series.window.right, 0.5);
+    // Nothing of the verbs played: NOT PLAYED YET, still out of its words.
+    assert.equal(rows[1].series, null);
+    assert.equal(rows[1].words, 1);
+  });
+
+  it("counts a grammar row's offered points, out of all of them, with no label", () => {
+    const rows = rowsBy("skill", [...solidBy30("g1"), row("g9", 1)]);
+    const particles = rows[6];
+
+    assert.equal(particles.series?.solid, 1);
+    assert.equal(particles.words, 2);
+    assert.equal(particles.label, null);
+    assert.equal(rows[7].series, null);
+  });
+
+  it("counts LISTENING and SENTENCE ORDER exactly as Dance-off's and Sentence building's game rows, SOLID a plain count", () => {
+    const played = [
+      ...solidBy30("a", "listening"),
+      row("a", 70, "word-strike"),
+      row("c", 3, "listening", "toTarget", "wrong"),
+      ...solidBy30("g1", "sentence-building", "gap"),
+      row("g2", 20, "gap-guard", "gap"),
+    ];
+    const games = rowsBy("game", played);
+    const rows = rowsBy("skill", played);
+    const game = (key: string) => games.find((r) => r.key === key)?.series;
+
+    assert.deepEqual(rows[4].series, game("listening"));
+    assert.deepEqual(rows[5].series, game("sentence-building"));
+    assert.notEqual(rows[4].series, null);
+    assert.equal(rows[4].words, null);
+    assert.equal(rows[5].words, null);
+  });
+
+  it("counts a noun heard in Dance-off under both NOUNS and LISTENING", () => {
+    const rows = rowsBy("skill", solidBy30("a", "listening"));
+
+    assert.equal(rows[0].series?.solid, 1);
+    assert.equal(rows[4].series?.solid, 1);
+  });
+
+  it("works out a word row from its own words' rounds alone: other items' rounds change neither its figures nor its cost", () => {
+    const mine = [60, 30, 10, 1].flatMap((d) => [row("a", d), row("c", d)]);
+    const others = Array.from({ length: 2000 }, (_, i) =>
+      Array.from({ length: 20 }, (_, d) => row(`w${String(i)}`, 2 * d + 1)),
+    ).flat();
+    const only = (rows: GameAnswerRow[]) =>
+      rowsBy("skill", rows).filter((r) => r.words !== null);
+    const alone = only(mine);
+    const start = performance.now();
+    const among = only([...mine, ...others]);
+    const took = performance.now() - start;
+
+    assert.deepEqual(among, alone);
+    assert.ok(took < 300, `took ${String(Math.round(took))}ms`);
+  });
+});
+
+describe("breakdownSkills", () => {
+  it("has each word type's askable words and each group of the offered grammar points, a group with none left out", async () => {
+    const pack = await loadPack("ko-en");
+    const got = breakdownSkills(pack);
+    const nouns = askableWords(pack).filter((w) => w.wordType === "noun");
+
+    assert.deepEqual(
+      [...got.keys()],
+      [
+        "noun",
+        "verb",
+        "adjective",
+        "other",
+        "particles",
+        "verb-forms",
+        "counters",
+        "patterns",
+      ],
+    );
+    assert.equal(got.get("noun")?.size, nouns.length);
+    assert.deepEqual(
+      [...(got.get("counters") ?? [])].sort(),
+      offeredGrammar(pack)
+        .filter((g) => g.group === "counters")
+        .map((g) => g.id)
+        .sort(),
+    );
+  });
+
+  it("has ARTICLES AND ENDINGS but no particles or counters in Polish, and no grammar groups in English", async () => {
+    const pl = [...breakdownSkills(await loadPack("pl-en")).keys()];
+    const en = [...breakdownSkills(await loadPack("en-ko")).keys()];
+
+    assert.ok(pl.includes("noun-forms"));
+    assert.ok(!pl.includes("particles") && !pl.includes("counters"));
+    assert.deepEqual(en, ["noun", "verb", "adjective", "other"]);
   });
 });

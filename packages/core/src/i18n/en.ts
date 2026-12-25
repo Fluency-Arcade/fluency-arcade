@@ -744,7 +744,7 @@ export const en = {
         "Answer what you hear: type it, pick it or build it",
         "Answer before the note reaches Stik. Wrong or too late breaks a heart",
       ],
-      rule: "Press REPLAY to hear it again and SLOWER to hear it slower, or Space and S. At HARD it is said only once. The note sets off once it has been said and reaches Stik in 16 beats; each stage the beat gets faster.",
+      rule: "Press the speaker to hear it again and the snail to hear it slower, or Space and S. At HARD it is said only once. The note sets off once it has been said and reaches Stik in 16 beats; each stage the beat gets faster.",
     },
     numbers: {
       steps: [
@@ -1534,11 +1534,27 @@ export const en = {
       name: "BREAKDOWN",
       switchLabel: "Break down by",
       by: {
-        game: "GAME",
+        skill: "SKILL",
         difficulty: "DIFFICULTY",
         prompt: "PROMPT",
         topic: "TOPIC",
         grammar: "GRAMMAR",
+      },
+      /** SKILL's rows (#604), as they read in a sentence; the row's name is them in capitals. */
+      skills: {
+        noun: "nouns",
+        verb: "verbs",
+        adjective: "adjectives",
+        other: "other words",
+        listening: "listening",
+        "sentence-order": "sentence order",
+        particles: "particles",
+        "verb-forms": "verb forms",
+        "noun-forms": "articles and endings",
+        pronouns: "pronouns",
+        prepositions: "prepositions",
+        counters: "counters",
+        patterns: "sentence patterns",
       },
       /** A change this week, read out with `changeAria`. */
       change: "{n, select, 0 {±0} other {{n, number, ::sign-always}}}",
@@ -1553,6 +1569,8 @@ export const en = {
       inTopic: "in {name}",
       /** {name} is the grammar point's target-language form, "은/는". */
       forGrammar: "for {name}",
+      /** {name} is the skill's, as `skills` has it. */
+      forSkill: "for {name}",
       /** A grammar row's label a week ago, in its change's place; {label} is `wordbook.labels`'. */
       wasLabel: "WAS {label}",
       /** A grammar row's label, read out: {name} is "Topic particle 은/는", {label} and {was} in lower case. */
@@ -1562,13 +1580,16 @@ export const en = {
       topicSolid: "{solid}/{words}",
       /** {name} is the topic's, in lower case. */
       topicSolidAria: "{solid} of {words} {name} words solid, {share}%",
+      /** A SKILL word or grammar row's: {name} is the skill's, as `skills` has it. */
+      skillSolidAria: "{solid} of {words} {name} solid, {share}%",
       /** {per} is `per`'s, after `inGame` and the like. */
       per: "{where}, {per}",
       /** A row's SOLID, read out in the app's row label. */
       solidAria: "{n, plural, one {# item solid} other {# items solid}}",
       foot: {
-        /** {typingRace} is `modes.typing-race`. */
-        game: "{typingRace} isn't counted: typing a word you can see isn't remembering it. Daily and practice rounds count under their game, and an item counts in every game it was played in.",
+        /** {danceOff}, {sentenceBuilding} and {typingRace} are `modes`' names, {nounsRow}, {listeningRow} and {sentenceOrderRow} the rows' (`skills`, in capitals). */
+        skill:
+          "A word row counts every round of the pack's words of that type, and a grammar row every round of its group's grammar points, in any game; its SOLID is out of all of them, played or not. {listeningRow} counts {danceOff}'s rounds and {sentenceOrderRow} {sentenceBuilding}'s, an item from its first round there. A round can count in two rows: a noun heard in {danceOff} counts under {nounsRow} and {listeningRow}. {typingRace} isn't counted.",
         difficulty:
           "Difficulty is the item's tier, as the Wordbook's Difficulty filter names it.",
         /** {listening} is the base to target prompt kind, "English to Korean". */

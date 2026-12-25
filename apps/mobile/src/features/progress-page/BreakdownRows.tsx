@@ -1,8 +1,8 @@
 import {
-  type Breakdown,
   type BreakdownRow as Row,
   type RowKey,
   rowKeys,
+  type ShownBreakdown,
 } from "@fluency-arcade/core/features/progress-page/breakdown";
 import {
   offeredIds,
@@ -74,7 +74,7 @@ export function Rows({
 }: {
   packId: string;
   window: ProgressWindow;
-  by: Breakdown;
+  by: ShownBreakdown;
   offered: OfferedRows;
   rows: Row[] | null;
 }) {

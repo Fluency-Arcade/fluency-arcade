@@ -379,6 +379,7 @@ describe("pairOf", () => {
   const pack = packs[0];
   const word = (target: string, reading?: string): WordItem => ({
     kind: "word",
+    wordType: "noun",
     id: target,
     tier: 1,
     target,
