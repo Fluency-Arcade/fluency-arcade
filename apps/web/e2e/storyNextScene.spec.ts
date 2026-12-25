@@ -30,3 +30,20 @@ test("A signed-in player clears the first scene: NEXT SCENE has the focus and En
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(`/story/${second.id}`);
 });
+
+test("A signed-in player's STUDY step has its arrow, not the guest's padlock", async ({
+  page,
+}) => {
+  await page.goto(`/story/${scene.id}`);
+
+  const study = page.getByRole("link", {
+    name: new RegExp(en.story.steps.study),
+  });
+
+  await expect(
+    study.getByRole("img", { name: en.story.opensStudy }),
+  ).toBeVisible();
+  await expect(
+    study.getByRole("img", { name: en.story.lockedAria }),
+  ).toHaveCount(0);
+});

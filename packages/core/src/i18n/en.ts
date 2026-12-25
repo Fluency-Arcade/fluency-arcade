@@ -1019,7 +1019,7 @@ export const en = {
   /** The study hub at `/study` (#1220), and study mode at `/study/session` (#764, round 58 option A · Deck shelf): the study sets as decks, then flashcard sessions. */
   study: {
     pageTitle: "Study",
-    /** The study hub's cards, STUDY and WORDBOOK (#1220). */
+    /** The study hub's cards, PRACTISE and WORDBOOK (#1220). */
     hubLabel: "Study menu",
     title: "STUDY",
     /** The study hub's card that opens study mode's options board, and the board's title (#1344): the menu is STUDY, so its card is not. */

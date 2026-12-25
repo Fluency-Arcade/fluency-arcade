@@ -199,7 +199,7 @@
 }
 
 .notPlayed {
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 2px;
 }
 
@@ -220,7 +220,7 @@
 }
 
 .label {
-  font-size: 10px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 2px;
 }
@@ -267,7 +267,7 @@
 }
 
 .slow {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   white-space: nowrap;
 }
@@ -343,7 +343,7 @@
   flex-wrap: wrap;
   gap: 2px 6px;
   place-content: flex-start space-between;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   line-height: 14px;
   letter-spacing: 2px;
@@ -460,6 +460,12 @@
 @container progress (width < 340px) {
   .charts {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* With the switch's tighter text at this width (progress.module.css), the
+     longest tab name (SCHWIERIGKEIT) stays inside its tab (#1346). */
+  .top > .switch > a {
+    padding-inline: 6px;
   }
 }
 

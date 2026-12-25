@@ -76,6 +76,31 @@ test("A guest plays the first scene at Easy: a line right, a line wrong, then SC
   ).toBeFocused();
 });
 
+test("A guest's STUDY step is locked, and still opens the locked study board", async ({
+  page,
+}) => {
+  await page.goto(`/story/${scene.id}`);
+
+  const study = page.getByRole("link", {
+    name: new RegExp(en.story.steps.study),
+  });
+
+  // The locked scenes' padlock in the arrow's place (#1339).
+  await expect(
+    study.getByRole("img", { name: en.story.lockedAria }),
+  ).toBeVisible();
+  await expect(
+    study.getByRole("img", { name: en.story.opensStudy }),
+  ).toHaveCount(0);
+
+  await expectHydrated(study);
+  await study.click();
+  await expect(page).toHaveURL(`/study/session?scene=${scene.id}`);
+  await expect(
+    page.getByRole("heading", { name: en.study.guestTitle }),
+  ).toBeVisible();
+});
+
 test("LISTEN says the scene's first line in the device's own Korean voice", async ({
   page,
 }) => {
