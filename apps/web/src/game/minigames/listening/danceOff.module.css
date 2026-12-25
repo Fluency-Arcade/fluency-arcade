@@ -583,10 +583,13 @@
     container-type: normal;
   }
 
-  /* Picking: REPLAY and SLOWER's slim row over the four, two by two, in the
-     box's, the buttons' and the tiles' room, so stepping the difficulty
+  /* Picking: REPLAY and SLOWER's slim row over the four, two by two at the
+     shared height, centred in the room the box, the buttons and the tiles
+     take (--spare, split above and below), so stepping the difficulty
      moves nothing. */
   .floor:has(.picks) {
+    --spare: calc((2 * var(--tap) + var(--answer-gap) - var(--answer-h)) / 2);
+
     grid-template:
       "scene scene scene scene scene scene" minmax(120px, 1fr)
       ". replay slower . . ." auto
@@ -688,9 +691,13 @@
     font-size: 16px;
   }
 
+  .floor:has(.picks) :is(.replay, .slower) {
+    margin-block-start: var(--spare);
+  }
+
   .picks {
     grid-area: field;
-    min-height: calc(var(--answer-h) + 2 * var(--answer-gap) + 2 * var(--tap));
+    margin-block-end: var(--spare);
   }
 
   .picks + .tiles {
@@ -703,7 +710,7 @@
   }
 
   .picks button {
-    min-height: 0;
+    min-height: var(--answer-h);
     font-size: calc(20px * var(--fit, 1));
   }
 
