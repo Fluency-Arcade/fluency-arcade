@@ -497,6 +497,8 @@ export const pl = {
       stepPickHard: "Wybierz, co było na pierwszym, a potem na drugim",
       stepFaster: "Z każdym etapem znaki znikają szybciej",
       rule: "Zły wybór albo koniec czasu łamie serce.",
+      ruleHard:
+        "Runda ze złym wyborem albo końcem czasu łamie jedno serce, nigdy dwa.",
     },
     signTime: "{seconds} S",
     signTimeAria: "Każdy znak stoi {seconds} s",

@@ -2,6 +2,7 @@
 
 import { AVALANCHE, RULES } from "@fluency-arcade/core/config/game";
 import { LETTER_SOUP } from "@fluency-arcade/core/config/letterSoup";
+import { ROAD_SIGNS } from "@fluency-arcade/core/config/roadSigns";
 import { wordbiesMode } from "@fluency-arcade/core/features/wordbies/wordbiesMode";
 import type { Difficulty } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
@@ -164,7 +165,12 @@ export function SignsHowTo({
       rules={[
         // A stage shortens the sign time, not the time to answer: step 3 says so.
         t("sharedRules.combo", { cap: RULES.comboCap }),
-        t("roadSigns.howTo.rule"),
+        // HARD's two signs cost one heart between them.
+        t(
+          ROAD_SIGNS.signs[difficulty] > 1
+            ? "roadSigns.howTo.ruleHard"
+            : "roadSigns.howTo.rule",
+        ),
       ]}
       findMyLevel={<FindMyLevel packId={pack.meta.id} signedIn={signedIn} />}
     />

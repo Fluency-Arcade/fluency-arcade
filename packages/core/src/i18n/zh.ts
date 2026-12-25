@@ -498,6 +498,7 @@ export const zh = {
       stepPickHard: "先选第一块的意思，再选第二块的",
       stepFaster: "每过一关，路牌消失得更快",
       rule: "选错或时间用完都会碎一颗心。",
+      ruleHard: "一轮里选错或时间用完，只会碎一颗心，不会碎两颗。",
     },
     signTime: "{seconds} 秒",
     signTimeAria: "每块路牌停留 {seconds} 秒",

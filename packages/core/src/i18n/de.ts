@@ -502,6 +502,8 @@ export const de = {
       stepPickHard: "Wähle, was auf dem ersten stand, dann auf dem zweiten",
       stepFaster: "Mit jeder Stufe werden die Schilder schneller",
       rule: "Eine falsche Wahl oder abgelaufene Zeit kostet ein Herz.",
+      ruleHard:
+        "Eine Runde mit falscher Wahl oder abgelaufener Zeit kostet ein Herz, nie zwei.",
     },
     signTime: "{seconds} S",
     signTimeAria: "Jedes Schild steht {seconds} Sekunden",

@@ -503,6 +503,8 @@ export const ko = {
       stepPickHard: "첫 번째, 그다음 두 번째 표지판의 뜻을 골라요",
       stepFaster: "스테이지마다 표지판이 더 빨리 사라져요",
       rule: "잘못 고르거나 시간이 다 되면 하트가 하나 깨져요.",
+      ruleHard:
+        "한 라운드에서 잘못 고르거나 시간이 다 돼도 하트는 하나만 깨져요.",
     },
     signTime: "{seconds}초",
     signTimeAria: "표지판이 {seconds}초 동안 보여요",

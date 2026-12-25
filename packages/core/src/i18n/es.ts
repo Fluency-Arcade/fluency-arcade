@@ -497,6 +497,8 @@ export const es = {
       stepPickHard: "Elige lo que decía la primera y luego la segunda",
       stepFaster: "Las señales van más rápido en cada nivel",
       rule: "Una elección equivocada o quedarte sin tiempo rompe un corazón.",
+      ruleHard:
+        "Una ronda con una elección equivocada o sin tiempo rompe un corazón, nunca dos.",
     },
     signTime: "{seconds} S",
     signTimeAria: "Cada señal dura {seconds} segundos",

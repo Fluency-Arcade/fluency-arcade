@@ -502,6 +502,8 @@ export const ja = {
       stepPickHard: "1つ目、つぎに2つ目の意味をえらぶ",
       stepFaster: "ステージごとに標識が速くなる",
       rule: "まちがってえらぶか時間切れでハートが1つこわれます。",
+      ruleHard:
+        "1ラウンドでまちがえても時間切れでも、こわれるハートは1つだけです。",
     },
     signTime: "{seconds}秒",
     signTimeAria: "標識は{seconds}秒間見えます",

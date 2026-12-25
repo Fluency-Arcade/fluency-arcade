@@ -615,6 +615,8 @@ export const en = {
       stepPickHard: "Pick what the first said, then the second",
       stepFaster: "The signs get faster each stage",
       rule: "A wrong pick or running out of time breaks a heart.",
+      ruleHard:
+        "A round with a wrong pick or a time-out breaks one heart, never two.",
     },
     /** The scene's chip: the sign time now, in seconds as the interface language writes them (1.36). */
     signTime: "{seconds} S",

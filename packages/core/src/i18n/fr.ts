@@ -513,6 +513,8 @@ export const fr = {
       stepPickHard: "Choisis ce que disait le premier, puis le second",
       stepFaster: "Les panneaux vont plus vite à chaque niveau",
       rule: "Un mauvais choix ou le temps écoulé brise un cœur.",
+      ruleHard:
+        "Une manche avec un mauvais choix ou le temps écoulé brise un cœur, jamais deux.",
     },
     signTime: "{seconds} S",
     signTimeAria: "Chaque panneau reste {seconds} secondes",
