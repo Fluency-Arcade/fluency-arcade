@@ -19,7 +19,8 @@ import styles from "./sentence.module.css";
 /**
  * Sentence building's board while a round is on (design canvas, design C): the
  * line to translate, the sentence being built and the fuse, over a strip of the
- * words to place and CHECK. The right or wrong band covers the strip.
+ * words to place, CHECK at the end of their last row. The right or wrong band
+ * covers the strip.
  */
 export function SentencePlayArea(props: PlayAreaProps) {
   const { rounds, outcome } = props.state;
@@ -64,16 +65,17 @@ function SentenceRound({ state, pack, fuseLit, onSubmit }: PlayAreaProps) {
           live={live}
           tileRefs={tileRefs}
           onPlace={place}
-        />
-        <Button
-          ref={checkRef}
-          variant="primary"
-          className={`${game.goldButton} ${styles.check}`}
-          aria-disabled={!live || !complete}
-          onClick={check}
         >
-          {t("sentence.check")}
-        </Button>
+          <Button
+            ref={checkRef}
+            variant="primary"
+            className={`${game.goldButton} ${styles.check}`}
+            aria-disabled={!live || !complete}
+            onClick={check}
+          >
+            {t("sentence.check")}
+          </Button>
+        </WordBank>
         <FeedbackBand state={state} pack={pack} cover />
       </div>
     </>

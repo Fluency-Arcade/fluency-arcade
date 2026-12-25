@@ -115,7 +115,7 @@
   background: var(--accent);
 }
 
-/* The strip: the words, with CHECK beside them at every size (#1305). */
+/* The strip: the words, with CHECK closing their last row at every size (#1305). */
 .strip {
   position: relative;
   display: flex;
@@ -176,11 +176,17 @@
   border: 4px dashed var(--line);
 }
 
-/* CHECK, as tall as an answer box and only as wide as its word. */
+/* The tiles from the row's start, so CHECK can take the last row's end. */
+.strip .bank {
+  justify-content: flex-start;
+}
+
+/* CHECK at the end of the tiles' last row, as tall as an answer box and only as wide as its word; it wraps only when that row is full. */
 .strip .check {
   flex-shrink: 0;
   min-width: 0;
   min-height: var(--answer-h);
+  margin-inline-start: auto;
 }
 
 /* Stays focusable between rounds (aria-disabled), so it dims and stops pressing in by hand. */
@@ -227,22 +233,15 @@
     font-size: calc(26px * var(--fit, 1));
   }
 
-  /* CHECK at the end of a row over the tiles, which keep the full width;
-     the strip grows with their rows, up to three, then they shrink to fit
-     (WordBank's useFitHeight). */
+  /* The strip grows with the tiles' rows, up to four, then they shrink to
+     fit (WordBank's useFitHeight). */
   .strip {
-    flex-direction: column;
-    gap: var(--answer-gap);
-    align-items: stretch;
     height: auto;
-    max-height: calc(
-      var(--answer-h) + 3 * var(--tap) + 3 * var(--answer-gap) + 32px
-    );
+    max-height: calc(4 * var(--tap) + 3 * var(--answer-gap) + 32px);
     padding: 12px;
   }
 
   .bank {
-    flex: 0 1 auto;
     gap: var(--answer-gap);
   }
 
@@ -253,8 +252,7 @@
   }
 
   .strip .check {
-    align-self: flex-end;
-    order: -1;
+    min-height: var(--tap);
     padding-inline: 12px;
     font-size: 16px;
   }
@@ -308,8 +306,6 @@
   }
 
   .strip {
-    flex-direction: row;
-    align-items: flex-end;
     height: calc(108px * var(--s));
     max-height: none;
     padding: 8px 12px;
@@ -326,7 +322,6 @@
   }
 
   .strip .check {
-    order: 0;
     min-height: var(--tap);
   }
 }
