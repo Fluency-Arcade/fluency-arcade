@@ -25,7 +25,13 @@ import {
   TO_TARGET,
 } from "./fixtures/study";
 import { t } from "./fixtures/text";
-import { group, openWordbook, wordRow } from "./fixtures/wordbook";
+import {
+  duePractise,
+  group,
+  openWordbook,
+  wordbookReady,
+  wordRow,
+} from "./fixtures/wordbook";
 
 /**
  * FOCUS TODAY and PROGRESS over the Wordbook's list (#599, #661): a new
@@ -447,6 +453,55 @@ test("ONE LETTER OFF shows the worst slip word, and STUDY opens a typed drill on
   await studyHydrated(page);
   await expect(type).toContainText(wordStrike);
   await expect(option(page, en.study.board.direction)).toContainText(TO_TARGET);
+});
+
+test("with study mode opened before, ONE LETTER OFF's STUDY and PRACTISE N DUE each open their own board", async ({
+  page,
+  signedIn,
+}) => {
+  const words = WORDS.slice(10, 15);
+  const deck = option(page, en.study.board.deck);
+  const type = option(page, en.study.board.type);
+  const flashcards = en.study.flashcards.toUpperCase();
+  /** The study screen's WORDBOOK, to the Wordbook once it takes a tap. */
+  const toWordbook = async () => {
+    const link = page.getByRole("link", { name: en.study.wordbook });
+
+    await expectHydrated(link);
+    await link.click();
+    await expect(page).toHaveURL("/wordbook");
+    await wordbookReady(page);
+  };
+
+  await seedHistory(signedIn.id, [
+    { daysAgo: 1, answerBy: "type", rounds: words.map(slip) },
+  ]);
+  // Study mode first: its page's state is kept from here on.
+  await openStudy(page);
+  await expect(deck).toContainText(en.study.sets.due);
+  await expect(type).toContainText(flashcards);
+  await toWordbook();
+
+  const study = focus(page)
+    .getByRole("group", { name: en.wordbook.focus.slipsTitle })
+    .getByRole("link");
+
+  await expectHydrated(study);
+  await study.click();
+  await expect(page).toHaveURL(/\/study\/session\?deck=slips$/);
+  await studyHydrated(page);
+  await expect(deck).toContainText(`${en.study.sets.slips}5`);
+  await expect(type).toContainText(en.modes["word-strike"].toUpperCase());
+  await expect(option(page, en.study.board.direction)).toContainText(TO_TARGET);
+  await toWordbook();
+
+  // Another link, its own board: DUE, on the TYPE this browser remembers.
+  await expectHydrated(duePractise(page, 5));
+  await duePractise(page, 5).click();
+  await expect(page).toHaveURL("/study/session?deck=due");
+  await studyHydrated(page);
+  await expect(deck).toContainText(`${en.study.sets.due}5`);
+  await expect(type).toContainText(flashcards);
 });
 
 test("ONE LETTER OFF drops a word typed right since, and under a drill's five words STUDY opens FLASHCARDS", async ({

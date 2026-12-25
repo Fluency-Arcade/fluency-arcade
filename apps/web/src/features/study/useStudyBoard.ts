@@ -139,9 +139,10 @@ export function useStudyBoard({
   });
   const { set, chosenSize } = visit;
 
-  // Next keeps the page's state when it is left (Activity), and the link's
-  // TYPE and DIRECTION belong to one visit: the next STUDY from ONE LETTER
-  // OFF opens on its typed drill again, whatever was stepped last time.
+  // Another link gets a board of its own (the key in `StudyScreen`); the
+  // same link followed again finds this one as it was left (Activity), and
+  // its TYPE and DIRECTION belong to one visit: the next STUDY from ONE
+  // LETTER OFF opens on its typed drill again, whatever was stepped last time.
   useLayoutEffect(
     () => () => setVisit((v) => ({ ...v, drill: openedDrill })),
     [openedDrill],

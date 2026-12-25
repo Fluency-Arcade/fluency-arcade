@@ -31,7 +31,9 @@ export function StudyScreen({
 }) {
   return (
     <MenuScreen>
+      {/* Next keeps this page's state from one link to the next (Activity): each link gets its own board. */}
       <Study
+        key={linked?.href ?? opening ?? "open"}
         topics={topics}
         shelf={shelf}
         linked={linked}
