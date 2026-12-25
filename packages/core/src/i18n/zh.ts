@@ -1262,11 +1262,11 @@ export const zh = {
     painted: "已上色 {painted, number}/{words, number}",
     finished: "{words, number}/{words, number} · 完成",
     pictureAria:
-      "{name}，{words, number} 个单词中已上色 {painted, number} 个，已起草 {sketched, number} 个",
-    freshAria: "自上次来访后新增的像素：{n, number}",
+      "{name}，{words, number} 个单词中已上色 {painted, number} 个，已画草图 {sketched, number} 个",
+    freshAria: "你上次来过之后新增的像素：{n, number}",
     counts: {
       painted: "已上色 {n, number}",
-      sketched: "已起草 {n, number}",
+      sketched: "已画草图 {n, number}",
       blank: "空白 {n, number}",
     },
     close: "关闭",
