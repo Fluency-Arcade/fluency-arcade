@@ -8,6 +8,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { LEVEL_CHECK } from "../../config/game.ts";
 import { isRightAnswer } from "../../game/answer.ts";
 import { getPackShell, loadMadeUp, loadPack } from "../../packs/index.ts";
 import {
@@ -180,7 +181,7 @@ describe("difficultyForLevel", () => {
 });
 
 describe("dealBand", () => {
-  const tiles = dealBand(deck, 2, "seed");
+  const tiles = dealBand(deck, 2, "seed", 0);
   const real = tiles.filter((t) => t.real);
 
   it("deals 10 of the tier's words and 5 made-up words", () => {
@@ -208,8 +209,47 @@ describe("dealBand", () => {
   });
 
   it("deals the same band for the same seed", () => {
-    assert.deepEqual(dealBand(deck, 2, "seed"), tiles);
-    assert.notDeepEqual(dealBand(deck, 2, "other"), tiles);
+    assert.deepEqual(dealBand(deck, 2, "seed", 0), tiles);
+    assert.notDeepEqual(dealBand(deck, 2, "other", 0), tiles);
+  });
+});
+
+describe("made-up words across the bands (#1320)", () => {
+  // As few as a pack may hold: just enough for every band of a check.
+  const few = { pack, madeUp: madeUp.slice(0, LEVEL_CHECK.minMadeUp) };
+
+  /** The made-up words each band of a check by `seed` shows, every real word tapped so all three pass. */
+  function bandsMadeUp(seed: string): string[][] {
+    const shown: string[][] = [];
+    let s = levelCheck(
+      few,
+      { step: "where" },
+      { type: "begin", band: 1, seed },
+    );
+
+    while (s.step === "band") {
+      shown.push(s.tiles.filter((t) => !t.real).map((t) => t.text));
+      s = levelCheck(
+        few,
+        { ...s, tapped: s.tiles.filter((t) => t.real).map((t) => t.id) },
+        { type: "next" },
+      );
+    }
+
+    return shown;
+  }
+
+  it("shows no made-up word on two bands", () => {
+    for (let i = 0; i < 200; i++) {
+      const shown = bandsMadeUp(String(i));
+
+      assert.equal(shown.length, 3);
+      assert.equal(new Set(shown.flat()).size, 3 * LEVEL_CHECK.madeUpTiles);
+    }
+  });
+
+  it("shows other made-up words, or in another order, for another seed", () => {
+    assert.notDeepEqual(bandsMadeUp("a"), bandsMadeUp("b"));
   });
 });
 
@@ -294,6 +334,7 @@ describe("levelCheck", () => {
       checked: quick.checked,
       level: 1,
       quick: { right: 4, of: 5 },
+      madeUpLeft: quick.madeUpLeft,
     });
   });
 
@@ -321,9 +362,11 @@ describe("levelCheck", () => {
       quick,
     );
 
+    assert.equal(quick.step, "quick");
     assert.deepEqual(levelCheck(deck, result, { type: "topics" }), {
       step: "topics",
       difficulty: "hard",
+      madeUpLeft: quick.madeUpLeft,
     });
     assert.equal(levelCheck(deck, quick, { type: "topics" }), quick);
   });

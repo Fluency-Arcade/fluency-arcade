@@ -14,13 +14,8 @@ import type { Difficulty, Round } from "../../game/types.ts";
 import { seededRandom, shuffle } from "../../lib/random.ts";
 import type { Topic } from "../../packs/topics.ts";
 import type { WordItem } from "../../packs/types.ts";
-import {
-  dealTiles,
-  type LevelDeck,
-  quickRounds,
-  tapResult,
-  type Tile,
-} from "./levelCheck.ts";
+import { type LevelDeck, quickRounds, tapResult } from "./levelCheck.ts";
+import { bandMadeUp, dealTiles, madeUpOrder, type Tile } from "./tiles.ts";
 
 /** The topic's words, one per text, each text kept at its lowest tier. */
 function oncePerText(words: readonly WordItem[]): WordItem[] {
@@ -34,13 +29,15 @@ function oncePerText(words: readonly WordItem[]): WordItem[] {
 /**
  * A topic band's tiles, by `seed`: `dealTiles` from the topic's words in the
  * tiers `difficulty` draws, shuffled, topped up from its higher tiers (lowest
- * first) when they have fewer than `realTiles`, as the TOPIC setting tops up a game's draw.
+ * first) when they have fewer than `realTiles`, as the TOPIC setting tops up a game's draw,
+ * and the made-up words of the `index`th topic band dealt.
  */
 export function dealTopicBand(
   deck: LevelDeck,
   difficulty: Difficulty,
   topic: Topic,
   seed: string,
+  index: number,
 ): Tile[] {
   const random = seededRandom(`${seed}:${topic}`);
   const top = MAX_TIER[difficulty];
@@ -54,13 +51,16 @@ export function dealTopicBand(
   );
 
   return dealTiles(
-    deck,
     shuffle(words, random).sort((a, b) => rank(a) - rank(b)),
+    bandMadeUp(madeUpOrder(deck.madeUp, seed), index),
     random,
   );
 }
 
-/** What TOPICS YOU KNOW? deals from: the level check's deck and the difficulty its result set. */
+/**
+ * What TOPICS YOU KNOW? deals from: the level check's deck, with only the
+ * made-up words its bands didn't show (`madeUpLeft`), and the difficulty its result set.
+ */
 export type TopicDeck = LevelDeck & { difficulty: Difficulty };
 
 /** One topic band as checked, as `BandResult` keeps a level band. */
@@ -139,7 +139,7 @@ function nextTopic(
       seed,
       topics,
       topic,
-      tiles: dealTopicBand(deck, deck.difficulty, topic, seed),
+      tiles: dealTopicBand(deck, deck.difficulty, topic, seed, checked.length),
       tapped: [],
       checked,
     };

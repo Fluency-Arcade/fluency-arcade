@@ -1,4 +1,4 @@
-import type { Tile } from "@fluency-arcade/core/features/level-check/levelCheck";
+import type { Tile } from "@fluency-arcade/core/features/level-check/tiles";
 import { langText } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { Pressable, StyleSheet, Text, View } from "react-native";
