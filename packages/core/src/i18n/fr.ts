@@ -416,8 +416,6 @@ export const fr = {
     bestWpm: "MEILLEUR MPM",
     play: "JOUER",
     keys: "<k>1–7</k> ouvrent un jeu · <k>← → ↑ ↓</k> déplacer · <k>ENTRÉE</k> l'ouvre.",
-    keysApp:
-      "Les réglages de chaque jeu sont sur son écran de départ, à côté de COMMENCER.",
   },
   readyChips: {
     label: "Réglages",

@@ -34,7 +34,7 @@ const PLAY_ROWS = [
 /**
  * DUE TODAY, as the web's: PRACTISE N DUE opens study mode on DUE
  * (`/study/session?deck=due`, #1094) in the direction counted
- * here, with about how long it takes and the due tomorrow count under it.
+ * here, with about how long every DUE item takes (#1329) and the due tomorrow count under it.
  * Its count is what a practice duel over the DUE items (`duePractice`)
  * could ask. Under `PRACTICE_MIN_MISSED` items it can ask, it is a disabled
  * block with the counts; its name says why.
@@ -99,7 +99,8 @@ function Practise({
     );
   }
 
-  const min = practiceMinutes(n, answerMs);
+  // For the count the button shows, everything due, not one session's items (#1329).
+  const min = practiceMinutes(due.count, answerMs);
 
   return (
     <PixelButton
@@ -112,7 +113,7 @@ function Practise({
         tomorrow,
       })}
       onPress={() => {
-        // DUE's deck in study mode opens in the direction counted here, not BOTH.
+        // DUE's deck in study mode opens on BOTH, a drill in the way counted here.
         const handOff = dueHandOff(pick.kind);
 
         if (handOff) {

@@ -12,6 +12,8 @@ import type { Round } from "../../game/types.ts";
 import type { Wordbie } from "./wordbies.ts";
 import {
   heldTag,
+  hintAnswer,
+  hintAt,
   hintLetters,
   knockoutPoints,
   letterCount,
@@ -94,6 +96,78 @@ describe("hintLetters", () => {
       ),
       [0, 1, 1, 2, 5, 5, 5],
     );
+  });
+});
+
+describe("a word with several answers", () => {
+  // As a toBase round reveals it: the item's first meanings, joined.
+  const several = wordbie("grandmother (my own) / grandmother / grandma");
+
+  it("hints the first answer only, without its bracket", () => {
+    assert.equal(hintAnswer(several.round), "grandmother");
+    assert.equal(hintAt(several, 5_000), "g__________");
+    assert.equal(hintAt(several, 9_999), "grandmothe_");
+  });
+
+  it("counts its letters from that answer", () => {
+    // Eleven letters: ten show, one every 0.5 s from half the walk.
+    assert.equal(hintLetters(several, 5_499), 1);
+    assert.equal(hintLetters(several, 5_500), 2);
+    assert.equal(hintLetters(several, 20_000), 10);
+    assert.equal(nextHintAt(several, 5_000), 5_500);
+  });
+
+  it("still lists every answer on the tag after a miss", () => {
+    assert.equal(
+      heldTag(several).text,
+      "grandmother (my own) / grandmother / grandma",
+    );
+  });
+});
+
+describe("a word whose first answer is one letter", () => {
+  // A one-letter answer has no letter a tag could show and still hide one.
+  const kanji = wordbie("水 / みず");
+
+  it("hints the first answer with two or more letters", () => {
+    assert.equal(hintAnswer(kanji.round), "みず");
+    assert.equal(hintLetters(kanji, 4_999), 0);
+    assert.equal(hintAt(kanji, 5_000), "み_");
+    assert.equal(hintAt(kanji, 20_000), "み_");
+    assert.equal(nextHintAt(kanji, 0), 5_000);
+    assert.equal(nextHintAt(kanji, 5_000), Infinity);
+  });
+
+  it("skips a one-letter answer with a bracket too", () => {
+    assert.equal(hintAnswer(wordbie("I (formal) / me / myself").round), "me");
+  });
+
+  it("shows no letter of a single one-letter answer", () => {
+    const one = wordbie("水");
+
+    assert.equal(hintAnswer(one.round), "水");
+    assert.equal(hintLetters(one, 20_000), 0);
+    assert.equal(hintAt(one, 20_000), null);
+    assert.equal(nextHintAt(one, 0), Infinity);
+  });
+
+  it("shows no letter when every answer is one letter", () => {
+    const all = wordbie("我 / 俺 / 僕");
+
+    assert.equal(hintAnswer(all.round), "我");
+    assert.equal(hintLetters(all, 20_000), 0);
+    assert.equal(hintAt(all, 20_000), null);
+    assert.equal(nextHintAt(all, 0), Infinity);
+  });
+});
+
+describe("hintAt", () => {
+  it("is null before the first letter shows", () => {
+    assert.equal(hintAt(wordbie("apple"), 4_999), null);
+  });
+
+  it("draws a `_` for each letter still hidden", () => {
+    assert.equal(hintAt(wordbie("apple"), 7_500), "app__");
   });
 });
 

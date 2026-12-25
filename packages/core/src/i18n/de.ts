@@ -405,8 +405,6 @@ export const de = {
     bestWpm: "BESTE WPM",
     play: "SPIELEN",
     keys: "<k>1–7</k> öffnen ein Spiel · <k>← → ↑ ↓</k> bewegen · <k>ENTER</k> öffnet es.",
-    keysApp:
-      "Die Einstellungen jedes Spiels findest du auf seinem Startbildschirm, neben START.",
   },
   readyChips: {
     label: "Einstellungen",

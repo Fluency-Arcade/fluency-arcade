@@ -340,6 +340,9 @@ export function boardFuseMs(roundFuseMs: number, pairs: number): number {
 /** Missed items an account needs before it can start a practice duel. */
 export const PRACTICE_MIN_MISSED = 5;
 
+/** What joins a word's meanings where several are listed as its answer ("grandmother / grandma"); no pack's own text has it. */
+export const MEANINGS_JOIN = " / ";
+
 /** The wordbook page. */
 export const WORDBOOK = {
   /** Newest rounds read for one item's details. */

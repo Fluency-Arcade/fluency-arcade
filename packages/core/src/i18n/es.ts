@@ -400,8 +400,6 @@ export const es = {
     bestWpm: "MEJOR PPM",
     play: "JUGAR",
     keys: "<k>1–7</k> abren un juego · <k>← → ↑ ↓</k> mover · <k>ENTER</k> lo abre.",
-    keysApp:
-      "Los ajustes de cada juego están en su pantalla de inicio, junto a EMPEZAR.",
   },
   readyChips: {
     label: "Ajustes",

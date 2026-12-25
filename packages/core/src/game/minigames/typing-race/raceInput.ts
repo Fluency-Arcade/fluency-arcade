@@ -3,7 +3,7 @@
  * owns the keyboard, and a mistyped word as the review shows it. Plain
  * functions with no React, so they can be tested with `node --test`.
  */
-import { RACE } from "../../../config/game.ts";
+import { MEANINGS_JOIN, RACE } from "../../../config/game.ts";
 import { isWrongScript } from "../../../lib/script.ts";
 import { findItem } from "../../../packs/index.ts";
 import type { LanguagePack, Script } from "../../../packs/types.ts";
@@ -69,5 +69,5 @@ export function missMeaning(pack: LanguagePack, miss: RaceMiss): string {
 
   const item = findItem(pack, miss.piece.itemId);
 
-  return item?.kind === "word" ? item.base.slice(0, 3).join(" / ") : "";
+  return item?.kind === "word" ? item.base.slice(0, 3).join(MEANINGS_JOIN) : "";
 }

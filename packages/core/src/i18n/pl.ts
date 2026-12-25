@@ -401,7 +401,6 @@ export const pl = {
     bestWpm: "REKORD SŁÓW/MIN",
     play: "GRAJ",
     keys: "<k>1–7</k> otwiera grę · <k>← → ↑ ↓</k> przesuwa · <k>ENTER</k> ją otwiera.",
-    keysApp: "Ustawienia każdej gry są na jej ekranie startowym, obok START.",
   },
   readyChips: {
     label: "Ustawienia",

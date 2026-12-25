@@ -3,7 +3,7 @@ import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
 import { Suspense, use } from "react";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { AreaHeader } from "@/components/AreaHeader";
@@ -15,7 +15,7 @@ import {
   type AppArcadeGame,
   arcadeCardOff,
 } from "@/game/minigames/mobileMinigames";
-import { BORDER, colors, fonts } from "@/theme/theme";
+import { BORDER, colors } from "@/theme/theme";
 
 import { ArcadeCard } from "./ArcadeCard";
 import { arcadeRoute, cardText } from "./arcadeCards";
@@ -44,7 +44,6 @@ export function ArcadeList({ packId }: { packId: string }) {
         >
           <Cards packId={packId} />
         </Suspense>
-        <Text style={styles.keys}>{t("arcadePage.keysApp")}</Text>
       </ScrollView>
     </Screen>
   );
@@ -106,12 +105,5 @@ const styles = StyleSheet.create({
     backgroundColor: colors.tile,
     borderWidth: BORDER,
     borderColor: colors.muted,
-  },
-  keys: {
-    fontFamily: fonts.words,
-    fontSize: 14,
-    lineHeight: 20,
-    color: colors.line,
-    textAlign: "center",
   },
 });
