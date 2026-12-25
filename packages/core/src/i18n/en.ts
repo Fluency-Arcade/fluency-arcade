@@ -469,6 +469,7 @@ export const en = {
       listening: "Answer what Boom calls before the beat reaches Stik.",
       numbers: "Give travellers the times, dates and fares they ask for.",
       "letter-soup": "Find the words hiding in the soup.",
+      "red-pen": "Tap the wrong word in the sentence.",
     },
     /** The line of a spoken game's card when the device has no voice for the language; the card is dimmed. */
     noVoice: "No {language} voice on this device.",
@@ -478,7 +479,7 @@ export const en = {
     bestWpm: "BEST WPM",
     play: "PLAY",
     /** Under the cards on a desktop. */
-    keys: "<k>1–5</k> open a game · <k>← →</k> move · <k>ENTER</k> opens it.",
+    keys: "<k>1–6</k> open a game · <k>← →</k> move · <k>ENTER</k> opens it.",
     /** The mobile app's line under its cards. */
     keysApp: "Each game's settings are on its ready screen, next to START.",
   },
@@ -573,6 +574,33 @@ export const en = {
     shareAbout: "{language} · {date} · {difficulty}",
     shareSummary:
       "{bowls, plural, one {# BOWL} other {# BOWLS}} · {words, plural, one {# WORD} other {# WORDS}} · DAY {day}",
+  },
+  /** Red pen (#1308): a sentence with one wrong word is chalked on a classroom board, and the player taps it, or ALL GOOD when nothing is wrong. */
+  redPen: {
+    /** The page title. */
+    title: "Red pen",
+    /** HOW TO PLAY, from the ? chip on the ready screen: step 2 without ALL GOOD on EASY, step 3 on HARD only. */
+    howTo: {
+      stepRead: "Read the sentence and what it means",
+      stepTap: "Tap the word that is wrong, or ALL GOOD if none is",
+      stepTapEasy: "Tap the word that is wrong",
+      stepFix: "Then pick the right one",
+      rule: "A wrong tap, a wrong fix or running out of time breaks a heart.",
+    },
+    /** The button under the board: nothing in the sentence is wrong. Also what the player gave, struck, in TO REVIEW. */
+    allGood: "ALL GOOD",
+    /** The sentence's tiles, for screen readers. */
+    sentenceAria: "The sentence, word by word",
+    /** Before the right form over the ringed tile, for screen readers. */
+    shouldBe: "should be",
+    /** The cross on a tile tapped wrongly, for screen readers. */
+    youTapped: "your tap, not the mistake",
+    /** The tick stamped on a right sentence, for screen readers. */
+    nothingWrong: "Nothing was wrong",
+    /** HARD's three options under the board, for screen readers. */
+    fixAria: "Pick the right one",
+    /** Game over's result, in place of the score. */
+    result: "SCORE {score} · STAGE {stage}",
   },
   /** The daily challenge: its hub card, its duel and its game over. */
   daily: {
@@ -1652,11 +1680,15 @@ export const en = {
         "Travellers ask for times, dates and other numbers in {language}: answer on their ticket.",
       "letter-soup":
         "Read a meaning, recall the {language} word and find it in a pot of letters. A new bowl every day.",
+      "red-pen":
+        "Read a {language} sentence and its meaning, and tap the one word that is wrong.",
     },
     /** Ticket office's page: a few prompts as travellers say them, each with its ticket. */
     ticketHeading: "TRAVELLERS ASK FOR",
     /** Letter soup's page: three clues as a bowl shows them. */
     soupHeading: "CLUES TO FIND",
+    /** Red pen's page: one wrong sentence with its ring and the right form. */
+    penHeading: "SPOT THE MISTAKE",
   },
   /** The Privacy Policy and Terms of Service: their titles and the links to them. Their prose sits in their pages. */
   legal: {
@@ -1695,7 +1727,7 @@ export const en = {
     homeDescription:
       "{game} is free pixel-art vocabulary practice in {languages}. A miss breaks a heart.",
     arcadeDescription:
-      "{wordbies}, {typingRace}, {listening}, {numbers} and {letterSoup}: five arcade games for your vocabulary, at {difficulties} difficulty levels.",
+      "{wordbies}, {typingRace}, {listening}, {numbers}, {letterSoup} and {redPen}: six arcade games for your vocabulary, at {difficulties} difficulty levels.",
     privacyDescription:
       "What {game} keeps about you, why, who processes it, and how to delete your account and its data.",
     learnTitle: "Learn {language} vocabulary with arcade word games",
@@ -1712,6 +1744,7 @@ export const en = {
       listening: "a {language} listening game",
       numbers: "{language} numbers practice",
       "letter-soup": "a {language} word search",
+      "red-pen": "a {language} grammar game",
     },
     creditsDescription:
       "Thanks and licences for the word lists, libraries and fonts {game} is built from.",

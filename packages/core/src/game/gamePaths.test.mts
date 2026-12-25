@@ -7,7 +7,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { LETTER_SOUP_ID, WORDBIES_ID } from "../config/game.ts";
+import { LETTER_SOUP_ID, RED_PEN_ID, WORDBIES_ID } from "../config/game.ts";
 import { en } from "../i18n/en.ts";
 import { GAME_SLUGS, gameHref, gameOfSlug } from "./gamePaths.ts";
 import { MINIGAME_PROMPT_KINDS } from "./minigames/shared/ids.ts";
@@ -20,6 +20,7 @@ describe("gameHref", () => {
     assert.equal(gameHref("typing-race"), "/arcade/avalanche-run");
     assert.equal(gameHref("numbers"), "/arcade/ticket-office");
     assert.equal(gameHref("letter-soup"), "/arcade/letter-soup");
+    assert.equal(gameHref("red-pen"), "/arcade/red-pen");
   });
 
   it("opens a practice minigame at its name too", () => {
@@ -29,12 +30,13 @@ describe("gameHref", () => {
 });
 
 describe("GAME_SLUGS", () => {
-  it("has a slug for Wordbies, Letter soup and every minigame", () => {
+  it("has a slug for Wordbies, Letter soup, Red pen and every minigame", () => {
     assert.deepEqual(
       Object.keys(GAME_SLUGS).sort(),
       [
         WORDBIES_ID,
         LETTER_SOUP_ID,
+        RED_PEN_ID,
         ...Object.keys(MINIGAME_PROMPT_KINDS),
       ].sort(),
     );

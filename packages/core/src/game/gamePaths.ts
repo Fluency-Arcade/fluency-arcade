@@ -1,4 +1,4 @@
-import { LETTER_SOUP_ID, WORDBIES_ID } from "../config/game.ts";
+import { LETTER_SOUP_ID, RED_PEN_ID, WORDBIES_ID } from "../config/game.ts";
 import type { MinigameId } from "./minigames/shared/ids.ts";
 
 /**
@@ -17,12 +17,13 @@ export const GAME_SLUGS = {
   listening: "dance-off",
   numbers: "ticket-office",
   [LETTER_SOUP_ID]: "letter-soup",
+  [RED_PEN_ID]: "red-pen",
 } as const satisfies Record<
-  typeof WORDBIES_ID | typeof LETTER_SOUP_ID | MinigameId,
+  typeof WORDBIES_ID | typeof LETTER_SOUP_ID | typeof RED_PEN_ID | MinigameId,
   string
 >;
 
-/** A game with an address of its own: Wordbies, Letter soup or a minigame. */
+/** A game with an address of its own: Wordbies, Letter soup, Red pen or a minigame. */
 export type GameId = keyof typeof GAME_SLUGS;
 
 /** Where a game opens, at its ready screen. */

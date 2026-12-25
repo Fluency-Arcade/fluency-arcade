@@ -1,4 +1,9 @@
-import { FLASHCARDS_ID, LETTER_SOUP_ID, WORDBIES_ID } from "../config/game.ts";
+import {
+  FLASHCARDS_ID,
+  LETTER_SOUP_ID,
+  RED_PEN_ID,
+  WORDBIES_ID,
+} from "../config/game.ts";
 import { isStoryGameId } from "../features/story/storyRecord.ts";
 import {
   MINIGAME_PROMPT_KINDS,
@@ -11,6 +16,7 @@ export type ModeCopy = (
     | `modes.${MinigameId}`
     | "wordbies.title"
     | "letterSoup.title"
+    | "redPen.title"
     | "study.flashcards"
     | "story.pageTitle",
 ) => string;
@@ -20,8 +26,8 @@ export const isMinigameId = (id: string): id is MinigameId =>
   Object.hasOwn(MINIGAME_PROMPT_KINDS, id);
 
 /**
- * A minigame's name by its id, Wordbies' and Letter soup's (whose best
- * scores are kept under `wordbies` and `letter-soup`), study mode's flashcards (kept under `flashcards`), story
+ * A minigame's name by its id, Wordbies', Letter soup's and Red pen's (whose best
+ * scores are kept under `wordbies`, `letter-soup` and `red-pen`), study mode's flashcards (kept under `flashcards`), story
  * mode's games (`story-easy` and the rest, #594), or the id
  * itself for one that isn't a minigame (an id stored before a rename, say).
  */
@@ -32,8 +38,10 @@ export const modeName = (t: ModeCopy, id: string): string =>
       ? t("wordbies.title")
       : id === LETTER_SOUP_ID
         ? t("letterSoup.title")
-        : id === FLASHCARDS_ID
-          ? t("study.flashcards")
-          : isStoryGameId(id)
-            ? t("story.pageTitle")
-            : id;
+        : id === RED_PEN_ID
+          ? t("redPen.title")
+          : id === FLASHCARDS_ID
+            ? t("study.flashcards")
+            : isStoryGameId(id)
+              ? t("story.pageTitle")
+              : id;

@@ -392,13 +392,14 @@ export const pl = {
       listening: "Odpowiedz na to, co woła Boom, zanim rytm dotrze do Stika.",
       numbers: "Podawaj podróżnym godziny, daty i ceny, o które pytają.",
       "letter-soup": "Znajdź słowa ukryte w zupie.",
+      "red-pen": "Dotknij błędnego słowa w zdaniu.",
     },
     noVoice: "Brak głosu ({language}) na tym urządzeniu.",
     needsSound: "Wymaga dźwięku",
     best: "REKORD",
     bestWpm: "REKORD SŁÓW/MIN",
     play: "GRAJ",
-    keys: "<k>1–5</k> otwiera grę · <k>← →</k> przesuwa · <k>ENTER</k> ją otwiera.",
+    keys: "<k>1–6</k> otwiera grę · <k>← →</k> przesuwa · <k>ENTER</k> ją otwiera.",
     keysApp: "Ustawienia każdej gry są na jej ekranie startowym, obok START.",
   },
   readyChips: {
@@ -467,6 +468,24 @@ export const pl = {
     shareAbout: "{language} · {date} · {difficulty}",
     shareSummary:
       "{bowls, plural, one {# MISKA} few {# MISKI} many {# MISEK} other {# MISKI}} · {words, plural, one {# SŁOWO} few {# SŁOWA} many {# SŁÓW} other {# SŁOWA}} · DZIEŃ {day}",
+  },
+  redPen: {
+    title: "Czerwony długopis",
+    howTo: {
+      stepRead: "Przeczytaj zdanie i jego znaczenie",
+      stepTap:
+        "Dotknij błędnego słowa albo WSZYSTKO DOBRZE, jeśli błędu nie ma",
+      stepTapEasy: "Dotknij błędnego słowa",
+      stepFix: "Potem wybierz poprawne",
+      rule: "Złe dotknięcie, zła poprawka albo koniec czasu łamie serce.",
+    },
+    allGood: "WSZYSTKO DOBRZE",
+    sentenceAria: "Zdanie, słowo po słowie",
+    shouldBe: "powinno być",
+    youTapped: "twój wybór, to nie błąd",
+    nothingWrong: "Nie było błędu",
+    fixAria: "Wybierz poprawne",
+    result: "WYNIK {score} · ETAP {stage}",
   },
   daily: {
     tag: "CODZIENNE",
@@ -1358,9 +1377,12 @@ export const pl = {
         "Podróżni pytają o godziny, daty i inne liczby: odpowiedz na ich bilecie. Język: {language}.",
       "letter-soup":
         "Przeczytaj znaczenie, przypomnij sobie słowo i znajdź je w garnku liter. Codziennie nowa miska. Język: {language}.",
+      "red-pen":
+        "Przeczytaj zdanie i jego znaczenie, a potem dotknij jedynego błędnego słowa. Język: {language}.",
     },
     ticketHeading: "PODRÓŻNI PYTAJĄ O",
     soupHeading: "WSKAZÓWKI DO ZNALEZIENIA",
+    penHeading: "ZNAJDŹ BŁĄD",
   },
   legal: {
     privacyTitle: "Polityka prywatności",
@@ -1387,7 +1409,7 @@ export const pl = {
     homeDescription:
       "{game} to darmowa nauka słownictwa w stylu pixel art: {languages}. Przechodź kolejne etapy; błąd łamie serce.",
     arcadeDescription:
-      "{wordbies}, {typingRace}, {listening}, {numbers} i {letterSoup}: pięć gier arcade do nauki słownictwa, na poziomach trudności: {difficulties}.",
+      "{wordbies}, {typingRace}, {listening}, {numbers}, {letterSoup} i {redPen}: sześć gier arcade do nauki słownictwa, na poziomach trudności: {difficulties}.",
     privacyDescription:
       "Co {game} przechowuje o tobie, dlaczego, kto to przetwarza i jak usunąć konto wraz z danymi.",
     learnTitle: "Nauka słownictwa ({language}) w arkadowych grach słownych",
@@ -1401,6 +1423,7 @@ export const pl = {
       listening: "gra na słuchanie, język: {language}",
       numbers: "ćwiczenie liczb, język: {language}",
       "letter-soup": "wykreślanka słowna, język: {language}",
+      "red-pen": "gra gramatyczna, język: {language}",
     },
     creditsDescription:
       "Podziękowania i licencje do list słów, bibliotek i czcionek, z których zbudowano {game}.",

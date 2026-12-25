@@ -396,13 +396,14 @@ export const de = {
       numbers:
         "Gib Reisenden die Uhrzeiten, Daten und Preise, nach denen sie fragen.",
       "letter-soup": "Finde die Wörter, die sich in der Suppe verstecken.",
+      "red-pen": "Tippe das falsche Wort im Satz an.",
     },
     noVoice: "Keine Stimme für {language} auf diesem Gerät.",
     needsSound: "Braucht Ton",
     best: "BESTWERT",
     bestWpm: "BESTE WPM",
     play: "SPIELEN",
-    keys: "<k>1–5</k> öffnen ein Spiel · <k>← →</k> bewegen · <k>ENTER</k> öffnet es.",
+    keys: "<k>1–6</k> öffnen ein Spiel · <k>← →</k> bewegen · <k>ENTER</k> öffnet es.",
     keysApp:
       "Die Einstellungen jedes Spiels findest du auf seinem Startbildschirm, neben START.",
   },
@@ -472,6 +473,24 @@ export const de = {
     shareAbout: "{language} · {date} · {difficulty}",
     shareSummary:
       "{bowls, plural, one {# SCHALE} other {# SCHALEN}} · {words, plural, one {# WORT} other {# WÖRTER}} · TAG {day}",
+  },
+  redPen: {
+    title: "Rotstift",
+    howTo: {
+      stepRead: "Lies den Satz und seine Bedeutung",
+      stepTap:
+        "Tippe das falsche Wort an, oder ALLES RICHTIG, wenn keins falsch ist",
+      stepTapEasy: "Tippe das falsche Wort an",
+      stepFix: "Wähle dann das richtige",
+      rule: "Ein falscher Tipp, eine falsche Korrektur oder abgelaufene Zeit kostet ein Herz.",
+    },
+    allGood: "ALLES RICHTIG",
+    sentenceAria: "Der Satz, Wort für Wort",
+    shouldBe: "richtig wäre",
+    youTapped: "dein Tipp, nicht der Fehler",
+    nothingWrong: "Es war nichts falsch",
+    fixAria: "Wähle das richtige",
+    result: "PUNKTE {score} · STUFE {stage}",
   },
   daily: {
     tag: "TÄGLICH",
@@ -1362,9 +1381,12 @@ export const de = {
         "Reisende fragen nach Uhrzeiten, Daten und anderen Zahlen ({language}): Antworte auf ihrem Ticket.",
       "letter-soup":
         "Lies die Bedeutung, erinnere dich an das Wort ({language}) und finde es in einem Topf voller Buchstaben. Jeden Tag eine neue Schale.",
+      "red-pen":
+        "Lies einen Satz ({language}) und seine Bedeutung und tippe das eine falsche Wort an.",
     },
     ticketHeading: "REISENDE FRAGEN NACH",
     soupHeading: "HINWEISE ZUM FINDEN",
+    penHeading: "FINDE DEN FEHLER",
   },
   legal: {
     privacyTitle: "Datenschutzerklärung",
@@ -1391,7 +1413,7 @@ export const de = {
     homeDescription:
       "{game} ist kostenloses Pixel-Art-Vokabeltraining: {languages}. Ein Fehler zerbricht ein Herz.",
     arcadeDescription:
-      "{wordbies}, {typingRace}, {listening}, {numbers} und {letterSoup}: fünf Arcade-Spiele für deinen Wortschatz, in {difficulties} Schwierigkeitsstufen.",
+      "{wordbies}, {typingRace}, {listening}, {numbers}, {letterSoup} und {redPen}: sechs Arcade-Spiele für deinen Wortschatz, in {difficulties} Schwierigkeitsstufen.",
     privacyDescription:
       "Was {game} über dich speichert, warum, wer es verarbeitet und wie du dein Konto und seine Daten löschst.",
     learnTitle: "Vokabeln lernen ({language}) mit Arcade-Wortspielen",
@@ -1405,6 +1427,7 @@ export const de = {
       listening: "ein Hörspiel ({language})",
       numbers: "Zahlentraining ({language})",
       "letter-soup": "ein Wortsuchrätsel ({language})",
+      "red-pen": "ein Grammatikspiel ({language})",
     },
     creditsDescription:
       "Dank und Lizenzen für die Wortlisten, Bibliotheken und Schriftarten, aus denen {game} gebaut ist.",

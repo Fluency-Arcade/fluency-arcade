@@ -96,6 +96,8 @@ export interface Round {
   fuse?: RoundFuse;
   /** Numbers: what the prompt says, a time, a date, a sum, a price or a count, which sets the answer boxes. Its `reveal` is the answer as the boxes show it: 03:45, 14/12, 12, 3000 or 3. */
   number?: NumberKind;
+  /** Red pen (#1308): the sentence as its board chalks it. Its `options` are HARD's fix, its `reveal` the right sentence. */
+  pen?: PenSentence;
   /**
    * Matching pairs: the board this round is dealt on. The round itself asks
    * the board's lead pair; the player may pair any of its tiles. A board is
@@ -114,6 +116,18 @@ export interface Round {
    * you can't hear too (Dance-off's built sentences).
    */
   ignores?: "spacing" | "unheard";
+}
+
+/** A Red pen sentence on its board: its tiles in order, and which one is wrong. */
+export interface PenSentence {
+  /** The tiles as chalked: a wrong sentence's wrong tile holds the gap's wrong option. */
+  tiles: string[];
+  /** The wrong tile and what it should read; null for a right sentence. */
+  wrong: { index: number; right: string } | null;
+  /** Whether ALL GOOD can be pressed: not on EASY, where every sentence is wrong. */
+  allGood: boolean;
+  /** HARD: spotting the wrong tile is followed by the fix, picked from the round's `options`. */
+  fix: boolean;
 }
 
 /** One pair on a Matching pairs board: a word tile (dark) and its meaning tile (light). */

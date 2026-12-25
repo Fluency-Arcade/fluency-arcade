@@ -401,13 +401,14 @@ export const ko = {
       listening: "비트가 스틱에게 닿기 전에 붐이 부르는 것에 답하세요.",
       numbers: "여행객이 묻는 시간, 날짜, 요금을 알려 주세요.",
       "letter-soup": "수프 속에 숨은 단어를 찾아보세요.",
+      "red-pen": "문장에서 틀린 단어를 눌러 보세요.",
     },
     noVoice: "이 기기에 {language} 음성이 없어요.",
     needsSound: "소리 필요",
     best: "최고",
     bestWpm: "최고 WPM",
     play: "플레이",
-    keys: "<k>1–5</k> 게임 열기 · <k>← →</k> 이동 · <k>ENTER</k> 열기.",
+    keys: "<k>1–6</k> 게임 열기 · <k>← →</k> 이동 · <k>ENTER</k> 열기.",
     keysApp: "각 게임의 설정은 준비 화면의 시작 옆에 있어요.",
   },
   readyChips: {
@@ -474,6 +475,23 @@ export const ko = {
     shareTitle: "{site} · 글자 수프",
     shareAbout: "{language} · {date} · {difficulty}",
     shareSummary: "그릇 {bowls}개 · 단어 {words}개 · {day}일째",
+  },
+  redPen: {
+    title: "빨간 펜",
+    howTo: {
+      stepRead: "문장과 그 뜻을 읽어요",
+      stepTap: "틀린 단어를 눌러요. 틀린 곳이 없으면 모두 맞아요를 눌러요",
+      stepTapEasy: "틀린 단어를 눌러요",
+      stepFix: "그다음 알맞은 것을 골라요",
+      rule: "잘못 누르거나, 잘못 고치거나, 시간이 다 되면 하트가 하나 깨져요.",
+    },
+    allGood: "모두 맞아요",
+    sentenceAria: "문장, 단어별",
+    shouldBe: "바른 표현은",
+    youTapped: "내가 누른 단어예요. 틀린 곳이 아니에요",
+    nothingWrong: "틀린 곳이 없었어요",
+    fixAria: "알맞은 것을 고르세요",
+    result: "점수 {score} · {stage}스테이지",
   },
   daily: {
     tag: "데일리",
@@ -1370,9 +1388,11 @@ export const ko = {
         "여행객이 {language}로 시간, 날짜, 다른 숫자를 물어요: 승차권에 답하세요.",
       "letter-soup":
         "뜻을 읽고 {language} 단어를 떠올려 글자 냄비에서 찾아보세요. 매일 새로운 그릇이 나와요.",
+      "red-pen": "{language} 문장과 뜻을 읽고, 틀린 단어 하나를 눌러 보세요.",
     },
     ticketHeading: "여행객이 묻는 것",
     soupHeading: "찾을 단어의 힌트",
+    penHeading: "틀린 곳 찾기",
   },
   legal: {
     privacyTitle: "개인정보 처리방침",
@@ -1399,7 +1419,7 @@ export const ko = {
     homeDescription:
       "{game}은(는) {languages} 무료 픽셀 아트 단어 연습이에요. 스테이지를 오르고, 틀리면 하트가 깨져요.",
     arcadeDescription:
-      "{wordbies}, {typingRace}, {listening}, {numbers}, {letterSoup}: {difficulties}개 난이도의 아케이드 단어 게임 다섯 가지.",
+      "{wordbies}, {typingRace}, {listening}, {numbers}, {letterSoup}, {redPen}: {difficulties}개 난이도의 아케이드 단어 게임 여섯 가지.",
     privacyDescription:
       "{game}이(가) 나에 대해 무엇을 왜 보관하는지, 누가 처리하는지, 계정과 데이터를 어떻게 삭제하는지.",
     learnTitle: "아케이드 단어 게임으로 {language} 단어 배우기",
@@ -1414,6 +1434,7 @@ export const ko = {
       listening: "{language} 듣기 게임",
       numbers: "{language} 숫자 연습",
       "letter-soup": "{language} 낱말 찾기 게임",
+      "red-pen": "{language} 문법 게임",
     },
     creditsDescription:
       "{game}을(를) 만든 단어 목록, 라이브러리, 글꼴에 대한 감사와 라이선스.",

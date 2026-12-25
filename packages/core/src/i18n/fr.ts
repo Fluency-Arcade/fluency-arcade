@@ -407,13 +407,14 @@ export const fr = {
       numbers:
         "Donne aux voyageurs les heures, les dates et les tarifs qu'ils demandent.",
       "letter-soup": "Trouve les mots cachés dans la soupe.",
+      "red-pen": "Touche le mot faux dans la phrase.",
     },
     noVoice: "Pas de voix en {language} sur cet appareil.",
     needsSound: "Il faut du son",
     best: "MEILLEUR",
     bestWpm: "MEILLEUR MPM",
     play: "JOUER",
-    keys: "<k>1–5</k> ouvrent un jeu · <k>← →</k> déplacer · <k>ENTRÉE</k> l'ouvre.",
+    keys: "<k>1–6</k> ouvrent un jeu · <k>← →</k> déplacer · <k>ENTRÉE</k> l'ouvre.",
     keysApp:
       "Les réglages de chaque jeu sont sur son écran de départ, à côté de COMMENCER.",
   },
@@ -484,6 +485,23 @@ export const fr = {
     shareAbout: "{language} · {date} · {difficulty}",
     shareSummary:
       "{bowls, plural, one {# BOL} other {# BOLS}} · {words, plural, one {# MOT} other {# MOTS}} · JOUR {day}",
+  },
+  redPen: {
+    title: "Stylo rouge",
+    howTo: {
+      stepRead: "Lis la phrase et ce qu'elle veut dire",
+      stepTap: "Touche le mot faux, ou TOUT EST BON s'il n'y en a pas",
+      stepTapEasy: "Touche le mot faux",
+      stepFix: "Puis choisis le bon",
+      rule: "Un mauvais mot touché, une mauvaise correction ou le temps écoulé brise un cœur.",
+    },
+    allGood: "TOUT EST BON",
+    sentenceAria: "La phrase, mot par mot",
+    shouldBe: "devrait être",
+    youTapped: "ton choix, ce n'est pas l'erreur",
+    nothingWrong: "Il n'y avait pas d'erreur",
+    fixAria: "Choisis le bon",
+    result: "SCORE {score} · NIVEAU {stage}",
   },
   daily: {
     tag: "QUOTIDIEN",
@@ -1405,9 +1423,12 @@ export const fr = {
         "Des voyageurs demandent des heures, des dates et d'autres nombres en {language} : réponds sur leur billet.",
       "letter-soup":
         "Lis le sens, retrouve le mot en {language} et repère-le dans une marmite de lettres. Chaque jour, un nouveau bol.",
+      "red-pen":
+        "Lis une phrase en {language} et son sens, puis touche le seul mot faux.",
     },
     ticketHeading: "LES VOYAGEURS DEMANDENT",
     soupHeading: "INDICES À TROUVER",
+    penHeading: "TROUVE L'ERREUR",
   },
   legal: {
     privacyTitle: "Politique de confidentialité",
@@ -1434,7 +1455,7 @@ export const fr = {
     homeDescription:
       "{game} est un entraînement de vocabulaire en pixel art, gratuit, en {languages}. Monte de niveau ; une erreur brise un cœur.",
     arcadeDescription:
-      "{wordbies}, {typingRace}, {listening}, {numbers} et {letterSoup} : cinq jeux d'arcade pour ton vocabulaire, à {difficulties} niveaux de difficulté.",
+      "{wordbies}, {typingRace}, {listening}, {numbers}, {letterSoup} et {redPen} : six jeux d'arcade pour ton vocabulaire, à {difficulties} niveaux de difficulté.",
     privacyDescription:
       "Ce que {game} garde sur toi, pourquoi, qui le traite, et comment supprimer ton compte et ses données.",
     learnTitle:
@@ -1450,6 +1471,7 @@ export const fr = {
       listening: "un jeu d'écoute en {language}",
       numbers: "un entraînement aux nombres en {language}",
       "letter-soup": "des mots mêlés en {language}",
+      "red-pen": "un jeu de grammaire en {language}",
     },
     creditsDescription:
       "Remerciements et licences des listes de mots, des bibliothèques et des polices dont {game} est fait.",
