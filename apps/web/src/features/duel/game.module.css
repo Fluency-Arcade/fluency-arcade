@@ -250,10 +250,12 @@
   line-height: 1;
 }
 
+/* One line always: the HUD is as tall with a BEST as without (its skeleton). */
 .best {
   margin-block-end: calc(4px * var(--s));
   font-size: calc(12px * var(--s));
   color: var(--muted);
+  white-space: nowrap;
 }
 
 .scoreRow {
@@ -1124,6 +1126,23 @@
     flex-direction: row;
     gap: 12px;
     align-items: center;
+  }
+
+  /* The narrowest phones: an arcade game's hearts and gaps are smaller, so
+     the longest line over the score (German and French, with a BEST) has
+     its room beside them (#1347). */
+  @media (width < 360px) {
+    .arcadeScreen .hud {
+      --heart-w: 26px;
+      --heart-h: 22px;
+
+      gap: 8px;
+      padding-inline: 10px;
+    }
+
+    .arcadeScreen .hudSide:has(+ .scoreBox) {
+      gap: 6px;
+    }
   }
 
   .controlStrip {
