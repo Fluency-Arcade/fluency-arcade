@@ -125,6 +125,42 @@ describe("a word with several answers", () => {
   });
 });
 
+describe("a word whose first answer is one letter", () => {
+  // A one-letter answer has no letter a tag could show and still hide one.
+  const kanji = wordbie("水 / みず");
+
+  it("hints the first answer with two or more letters", () => {
+    assert.equal(hintAnswer(kanji.round), "みず");
+    assert.equal(hintLetters(kanji, 4_999), 0);
+    assert.equal(hintAt(kanji, 5_000), "み_");
+    assert.equal(hintAt(kanji, 20_000), "み_");
+    assert.equal(nextHintAt(kanji, 0), 5_000);
+    assert.equal(nextHintAt(kanji, 5_000), Infinity);
+  });
+
+  it("skips a one-letter answer with a bracket too", () => {
+    assert.equal(hintAnswer(wordbie("I (formal) / me / myself").round), "me");
+  });
+
+  it("shows no letter of a single one-letter answer", () => {
+    const one = wordbie("水");
+
+    assert.equal(hintAnswer(one.round), "水");
+    assert.equal(hintLetters(one, 20_000), 0);
+    assert.equal(hintAt(one, 20_000), null);
+    assert.equal(nextHintAt(one, 0), Infinity);
+  });
+
+  it("shows no letter when every answer is one letter", () => {
+    const all = wordbie("我 / 俺 / 僕");
+
+    assert.equal(hintAnswer(all.round), "我");
+    assert.equal(hintLetters(all, 20_000), 0);
+    assert.equal(hintAt(all, 20_000), null);
+    assert.equal(nextHintAt(all, 0), Infinity);
+  });
+});
+
 describe("hintAt", () => {
   it("is null before the first letter shows", () => {
     assert.equal(hintAt(wordbie("apple"), 4_999), null);

@@ -17,12 +17,17 @@ export const letterCount = (answer: string): number =>
   graphemes(withoutClarifier(answer)).filter(isLetter).length;
 
 /**
- * The answer a tag fills in for `round`: the first of those it reveals,
- * so the line stays short enough to read (#1329). Any accepted answer still
+ * The answer a tag fills in for `round`: one of those it reveals, so the
+ * line stays short enough to read (#1329); the first with two or more
+ * letters, as a tag never shows a whole answer and so none of a one-letter
+ * one ("水 / みず" fills in みず), else the first. Any accepted answer still
  * knocks it out, and its tag after a miss lists them all (`heldTag`).
  */
-export const hintAnswer = (round: Round): string =>
-  withoutClarifier(round.reveal.text.split(MEANINGS_JOIN)[0]);
+export function hintAnswer(round: Round): string {
+  const answers = round.reveal.text.split(MEANINGS_JOIN).map(withoutClarifier);
+
+  return answers.find((a) => letterCount(a) >= 2) ?? answers[0];
+}
 
 /**
  * How many of a Wordbie's answer letters (`hintAnswer`, counted by
