@@ -155,10 +155,7 @@ function Sayings({
         {voiceless ? (
           <LangSpan t={prompt} style={wordBreakStyle(prompt)} />
         ) : (
-          <>
-            <ListenIcon saying={speaking} className={styles.speaker} />
-            <span>{t("listening.replay")}</span>
-          </>
+          <ListenIcon saying={speaking} className={styles.speaker} />
         )}
       </Button>
       {!voiceless && (
@@ -171,7 +168,6 @@ function Sayings({
           onClick={canSay ? saySlower : undefined}
         >
           <SlowerIcon className={styles.speaker} />
-          <span>{t("listening.slower")}</span>
         </Button>
       )}
     </div>
