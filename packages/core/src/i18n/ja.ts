@@ -399,13 +399,14 @@ export const ja = {
       "typing-race": "速く入力して、スティックを雪から逃がそう。",
       listening: "ビートがスティックに届く前に、ブームの呼びかけに答えよう。",
       numbers: "旅行者が聞く時刻、日付、料金を答えよう。",
+      "letter-soup": "スープにかくれた単語を見つけよう。",
     },
     noVoice: "この端末には{language}の音声がありません。",
     needsSound: "音が必要です",
     best: "ベスト",
     bestWpm: "ベストWPM",
     play: "プレイ",
-    keys: "<k>1–4</k> でゲームを開く・<k>← →</k> で移動・<k>ENTER</k> で開く。",
+    keys: "<k>1–5</k> でゲームを開く・<k>← →</k> で移動・<k>ENTER</k> で開く。",
     keysApp: "各ゲームの設定は、スタートの横の準備画面にあります。",
   },
   readyChips: {
@@ -440,6 +441,38 @@ export const ja = {
     gotThrough: "すり抜けた・{n}",
     knockedOut: "やっつけた・{n}",
     sceneAria: "スティックに向かって歩くワードビー",
+  },
+  letterSoup: {
+    title: "もじスープ",
+    name: "もじスープ",
+    howTo: {
+      stepRead: "ヒントを読んで単語を思い出そう",
+      stepReadEasy: "ヒントを読もう：単語とその意味",
+      stepFirst: "なべの中で単語の最初の文字を押そう",
+      stepLast: "つぎに最後の文字を押すと、単語が見つかります",
+      rule: "炎がすべて消える前に単語を全部見つけましょう。間に合わないとハートが1つ割れます。まちがえて選んでも何も失いません。",
+      ways: "単語は横か縦に読みます。",
+      waysHard: "単語は横、縦、または右下へのななめに読みます。",
+    },
+    bowl: "{n}杯目",
+    today: "今日",
+    todaysBowl: "今日の一杯",
+    day: "{n}日目",
+    potAria: "文字のなべ、{side}×{side}",
+    cellAria:
+      "{letter}、{row}行{column}列{look, select, held {、選択中} found {、発見ずみ} left {、見つからず} other {}}",
+    timeAria: "残り時間：炎{max}個中{n}個",
+    cluesLabel: "ヒント",
+    clueFound: "見つけた",
+    clueLeft: "見つからず",
+    result: "スコア {score}・{bowls}杯",
+    leftInPot: "なべに残った単語・{n}",
+    found: "見つけた単語・{n}",
+    share: "シェア",
+    copied: "コピーしました",
+    shareTitle: "{site}・もじスープ",
+    shareAbout: "{language}・{date}・{difficulty}",
+    shareSummary: "{bowls}杯・{words}語・{day}日目",
   },
   daily: {
     tag: "デイリー",
@@ -1327,8 +1360,11 @@ export const ja = {
         "{language}の単語や文を聞いて、ビートがスティックに届く前に、聞こえたものに答えよう。",
       numbers:
         "旅行者が{language}で時刻、日付、ほかの数を聞きます。切符に答えよう。",
+      "letter-soup":
+        "意味を読んで{language}の単語を思い出し、文字のなべから見つけよう。毎日、新しい一杯が出ます。",
     },
     ticketHeading: "旅行者が聞くもの",
+    soupHeading: "見つける単語のヒント",
   },
   legal: {
     privacyTitle: "プライバシーポリシー",
@@ -1355,7 +1391,7 @@ export const ja = {
     homeDescription:
       "{game}は、{languages}を無料で練習できるピクセルアートの単語ゲームです。ステージを上がろう。まちがえるとハートが1つ割れます。",
     arcadeDescription:
-      "{wordbies}、{typingRace}、{listening}、{numbers}：{difficulties}段階のむずかしさで楽しめる、単語のための4つのアーケードゲームです。",
+      "{wordbies}、{typingRace}、{listening}、{numbers}、{letterSoup}：{difficulties}段階のむずかしさで楽しめる、単語のための5つのアーケードゲームです。",
     privacyDescription:
       "{game}があなたについて何を保存し、なぜ保存するのか、誰が処理するのか、アカウントとデータの削除方法を説明します。",
     learnTitle: "アーケード風の単語ゲームで{language}の単語を学ぼう",
@@ -1368,6 +1404,7 @@ export const ja = {
       "typing-race": "{language}のタイピングゲーム",
       listening: "{language}のリスニングゲーム",
       numbers: "{language}の数の練習",
+      "letter-soup": "{language}の単語さがしゲーム",
     },
     creditsDescription:
       "{game}の元になった単語リスト、ライブラリ、フォントへの感謝とライセンスです。",

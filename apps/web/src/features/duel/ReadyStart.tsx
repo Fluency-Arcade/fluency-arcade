@@ -38,7 +38,7 @@ export function KeyTag({ name }: { name: string }) {
 /**
  * An arcade game's ready screen (#859, boards Rd65AU*): START and its row in
  * one layer over the board, inset by the tallest HUD band and the tallest
- * answer area of the four games, so START sits in the same spot in each and
+ * answer area of the five games, so START sits in the same spot in each and
  * nothing in the scene moves it.
  */
 export function ReadyLayer(props: {

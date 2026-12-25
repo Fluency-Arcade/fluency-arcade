@@ -20,6 +20,7 @@ const GAMES = [
   en.modes["typing-race"],
   en.modes.listening,
   en.modes.numbers,
+  en.letterSoup.title,
 ];
 
 test("the hub's ARCADE opens one list of every game", async ({ page }) => {
@@ -53,6 +54,7 @@ test("the spoken games show the headphones mark on their card and ready screen, 
     [en.modes["typing-race"]]: ["/arcade/avalanche-run", false],
     [en.modes.listening]: ["/arcade/dance-off", true],
     [en.modes.numbers]: ["/arcade/ticket-office", true],
+    [en.letterSoup.title]: ["/arcade/letter-soup", false],
   } as const;
 
   await page.goto("/arcade");
@@ -120,9 +122,9 @@ test("a number key opens the game with that number", async ({
 }) => {
   test.skip(isMobile, "The number keys are for a keyboard.");
   await page.goto("/arcade");
-  await expectHydrated(card(page, en.modes.numbers));
-  await page.keyboard.press("4");
-  await expect(page).toHaveURL("/arcade/ticket-office");
+  await expectHydrated(card(page, en.letterSoup.title));
+  await page.keyboard.press("5");
+  await expect(page).toHaveURL("/arcade/letter-soup");
 });
 
 /** The space between the bottom of a game's answer row and the bottom of the window. */
