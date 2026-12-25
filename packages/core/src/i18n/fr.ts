@@ -414,7 +414,7 @@ export const fr = {
     best: "MEILLEUR",
     bestWpm: "MEILLEUR MPM",
     play: "JOUER",
-    keys: "<k>1–6</k> ouvrent un jeu · <k>← →</k> déplacer · <k>ENTRÉE</k> l'ouvre.",
+    keys: "<k>1–6</k> ouvrent un jeu · <k>← → ↑ ↓</k> déplacer · <k>ENTRÉE</k> l'ouvre.",
     keysApp:
       "Les réglages de chaque jeu sont sur son écran de départ, à côté de COMMENCER.",
   },

@@ -479,7 +479,7 @@ export const en = {
     bestWpm: "BEST WPM",
     play: "PLAY",
     /** Under the cards on a desktop. */
-    keys: "<k>1–6</k> open a game · <k>← →</k> move · <k>ENTER</k> opens it.",
+    keys: "<k>1–6</k> open a game · <k>← → ↑ ↓</k> move · <k>ENTER</k> opens it.",
     /** The mobile app's line under its cards. */
     keysApp: "Each game's settings are on its ready screen, next to START.",
   },

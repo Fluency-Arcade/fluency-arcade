@@ -407,7 +407,7 @@ export const ja = {
     best: "ベスト",
     bestWpm: "ベストWPM",
     play: "プレイ",
-    keys: "<k>1–6</k> でゲームを開く・<k>← →</k> で移動・<k>ENTER</k> で開く。",
+    keys: "<k>1–6</k> でゲームを開く・<k>← → ↑ ↓</k> で移動・<k>ENTER</k> で開く。",
     keysApp: "各ゲームの設定は、スタートの横の準備画面にあります。",
   },
   readyChips: {

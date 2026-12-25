@@ -399,7 +399,7 @@ export const pl = {
     best: "REKORD",
     bestWpm: "REKORD SŁÓW/MIN",
     play: "GRAJ",
-    keys: "<k>1–6</k> otwiera grę · <k>← →</k> przesuwa · <k>ENTER</k> ją otwiera.",
+    keys: "<k>1–6</k> otwiera grę · <k>← → ↑ ↓</k> przesuwa · <k>ENTER</k> ją otwiera.",
     keysApp: "Ustawienia każdej gry są na jej ekranie startowym, obok START.",
   },
   readyChips: {
