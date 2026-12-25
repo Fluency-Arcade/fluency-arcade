@@ -1280,8 +1280,7 @@ export const ko = {
       name: "세부 내역",
       switchLabel: "나눠 보기",
       by: {
-        skill:
-          "단어 행은 그 종류의 팩 단어를, 문법 행은 그 그룹의 문법 항목을 모든 게임에서 세고, 탄탄함은 플레이했든 안 했든 그 전체 중에서 세요. {listeningRow}는 {danceOff}의 라운드를, {sentenceOrderRow}는 {sentenceBuilding}의 라운드를 세며, 항목은 그 게임의 첫 라운드부터 세요. 한 라운드가 두 행에 들어갈 수 있어요: {danceOff}에서 들은 명사는 {nounsRow}와 {listeningRow} 둘 다에 세요. {typingRace}는 세지 않아요.",
+        skill: "영역",
         difficulty: "난이도",
         prompt: "문제",
         topic: "주제",
@@ -1322,7 +1321,7 @@ export const ko = {
       solidAria: "탄탄한 항목 {n}개",
       foot: {
         skill:
-          "단어 행은 그 종류의 팩 단어를, 문법 행은 그 그룹의 문법 항목을 모든 게임에서 세고, 탄탄함은 플레이했든 안 했든 그 전체 중에서 세요. 듣기는 {danceOff}의 라운드를, 문장 순서는 {sentenceBuilding}의 라운드를 세며, 항목은 그 게임의 첫 라운드부터 세요. 한 라운드가 두 행에 들어갈 수 있어요: {danceOff}에서 들은 명사는 명사와 듣기 둘 다에 세요. {typingRace}는 세지 않아요.",
+          "단어 행은 그 종류의 팩 단어를, 문법 행은 그 그룹의 문법 항목을 모든 게임에서 세고, 탄탄함은 플레이했든 안 했든 그 전체 중에서 세요. {listeningRow}는 {danceOff}의 라운드를, {sentenceOrderRow}는 {sentenceBuilding}의 라운드를 세며, 항목은 그 게임의 첫 라운드부터 세요. 한 라운드가 두 행에 들어갈 수 있어요: {danceOff}에서 들은 명사는 {nounsRow}와 {listeningRow} 둘 다에 세요. {typingRace}는 세지 않아요.",
         difficulty: "난이도는 단어장의 난이도 필터가 부르는 항목의 단계예요.",
         prompt:
           "댄스 배틀의 단어는 {listening}(으)로 세요. 문장과 문장 만들기는 빈칸 문장으로 세요. 문제 줄은 탄탄한 카드를 세요: 한 항목이 한쪽으로는 탄탄하고 다른 쪽으로는 아닐 수 있어요.",

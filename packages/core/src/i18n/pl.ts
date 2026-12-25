@@ -1266,8 +1266,7 @@ export const pl = {
       name: "PODZIAŁ",
       switchLabel: "Dziel według",
       by: {
-        skill:
-          "Wiersz słów liczy każdą rundę słów tego rodzaju z pakietu, a wiersz gramatyki każdą rundę zagadnień z jego grupy, w każdej grze; jego OPANOWANE liczą się ze wszystkich, granych czy nie. Wiersz {listeningRow} liczy rundy z {danceOff}, a {sentenceOrderRow} z {sentenceBuilding}, pozycję od jej pierwszej rundy w tej grze. Runda może liczyć się w dwóch wierszach: rzeczownik usłyszany w {danceOff} liczy się w wierszach {nounsRow} i {listeningRow}. {typingRace} się nie liczy.",
+        skill: "UMIEJĘTNOŚCI",
         difficulty: "POZIOMU TRUDNOŚCI",
         prompt: "POLECENIA",
         topic: "TEMATU",
@@ -1309,7 +1308,7 @@ export const pl = {
         "{n, plural, one {# pozycja opanowana} few {# pozycje opanowane} many {# pozycji opanowanych} other {# pozycji opanowanej}}",
       foot: {
         skill:
-          "Wiersz słów liczy każdą rundę słów tego rodzaju z pakietu, a wiersz gramatyki każdą rundę zagadnień z jego grupy, w każdej grze; jego OPANOWANE liczą się ze wszystkich, granych czy nie. SŁUCHANIE liczy rundy z {danceOff}, a SZYK ZDANIA z {sentenceBuilding}, pozycję od jej pierwszej rundy w tej grze. Runda może liczyć się w dwóch wierszach: rzeczownik usłyszany w {danceOff} liczy się w RZECZOWNIKACH i w SŁUCHANIU. {typingRace} się nie liczy.",
+          "Wiersz słów liczy każdą rundę słów tego rodzaju z pakietu, a wiersz gramatyki każdą rundę zagadnień z jego grupy, w każdej grze; jego OPANOWANE liczą się ze wszystkich, granych czy nie. Wiersz {listeningRow} liczy rundy z {danceOff}, a {sentenceOrderRow} z {sentenceBuilding}, pozycję od jej pierwszej rundy w tej grze. Runda może liczyć się w dwóch wierszach: rzeczownik usłyszany w {danceOff} liczy się w wierszach {nounsRow} i {listeningRow}. {typingRace} się nie liczy.",
         difficulty:
           "Poziom trudności to poziom pozycji, tak jak nazywa go filtr poziomu trudności w słowniczku.",
         prompt:

@@ -1264,8 +1264,7 @@ export const zh = {
       name: "细分",
       switchLabel: "细分方式",
       by: {
-        skill:
-          "单词行计入这个语言包里该词类单词的每一轮，语法行计入该组语法点的每一轮，在任何游戏里都算；已掌握按全部项目计算，玩过没玩过都算在内。{listeningRow}计入{danceOff}的轮次，{sentenceOrderRow}计入{sentenceBuilding}的轮次，一个项目从它在该游戏的第一轮开始计入。一轮可以计入两行：在{danceOff}里听到的名词同时计入{nounsRow}和{listeningRow}。{typingRace}不计入。",
+        skill: "技能",
         difficulty: "难度",
         prompt: "题型",
         topic: "主题",
@@ -1306,7 +1305,7 @@ export const zh = {
       solidAria: "{n, plural, other {已掌握 # 个项目}}",
       foot: {
         skill:
-          "单词行计入这个语言包里该词类单词的每一轮，语法行计入该组语法点的每一轮，在任何游戏里都算；已掌握按全部项目计算，玩过没玩过都算在内。听力计入{danceOff}的轮次，语序计入{sentenceBuilding}的轮次，一个项目从它在该游戏的第一轮开始计入。一轮可以计入两行：在{danceOff}里听到的名词同时计入名词和听力。{typingRace}不计入。",
+          "单词行计入这个语言包里该词类单词的每一轮，语法行计入该组语法点的每一轮，在任何游戏里都算；已掌握按全部项目计算，玩过没玩过都算在内。{listeningRow}计入{danceOff}的轮次，{sentenceOrderRow}计入{sentenceBuilding}的轮次，一个项目从它在该游戏的第一轮开始计入。一轮可以计入两行：在{danceOff}里听到的名词同时计入{nounsRow}和{listeningRow}。{typingRace}不计入。",
         difficulty: "难度就是项目的等级，和单词本的“难度”筛选里的名称一致。",
         prompt:
           "舞蹈对决里的单词计入{listening}；它的句子和造句计入填空句子。题型一行统计的是已掌握的卡片：一个项目可能一种方式已掌握，另一种还没有。",

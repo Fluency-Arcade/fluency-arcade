@@ -1313,8 +1313,7 @@ export const fr = {
       name: "DÉTAIL",
       switchLabel: "Détailler par",
       by: {
-        skill:
-          "Une ligne de mots compte chaque manche des mots de ce type du pack, et une ligne de grammaire chaque manche des points de son groupe, dans tous les jeux ; ses SOLIDES sont sur le total, joués ou non. {listeningRow} compte les manches de {danceOff} et {sentenceOrderRow} celles de {sentenceBuilding}, un élément à partir de sa première manche dans ce jeu. Une manche peut compter dans deux lignes : un nom entendu dans {danceOff} compte dans {nounsRow} et dans {listeningRow}. {typingRace} n'est pas compté.",
+        skill: "COMPÉTENCE",
         difficulty: "DIFFICULTÉ",
         prompt: "QUESTION",
         topic: "THÈME",
@@ -1356,7 +1355,7 @@ export const fr = {
         "{n, plural, one {# élément solide} other {# éléments solides}}",
       foot: {
         skill:
-          "Une ligne de mots compte chaque manche des mots de ce type du pack, et une ligne de grammaire chaque manche des points de son groupe, dans tous les jeux ; ses SOLIDES sont sur le total, joués ou non. ÉCOUTE compte les manches de {danceOff} et ORDRE DE LA PHRASE celles de {sentenceBuilding}, un élément à partir de sa première manche dans ce jeu. Une manche peut compter dans deux lignes : un nom entendu dans {danceOff} compte dans NOMS et dans ÉCOUTE. {typingRace} n'est pas compté.",
+          "Une ligne de mots compte chaque manche des mots de ce type du pack, et une ligne de grammaire chaque manche des points de son groupe, dans tous les jeux ; ses SOLIDES sont sur le total, joués ou non. {listeningRow} compte les manches de {danceOff} et {sentenceOrderRow} celles de {sentenceBuilding}, un élément à partir de sa première manche dans ce jeu. Une manche peut compter dans deux lignes : un nom entendu dans {danceOff} compte dans {nounsRow} et dans {listeningRow}. {typingRace} n'est pas compté.",
         difficulty:
           "La difficulté est le palier de l'élément, comme le nomme le filtre Difficulté du carnet.",
         prompt:

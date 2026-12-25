@@ -1270,8 +1270,7 @@ export const de = {
       name: "AUFSCHLÜSSELUNG",
       switchLabel: "Aufschlüsseln nach",
       by: {
-        skill:
-          "Eine Wortzeile zählt jede Runde der Wörter dieser Art im Paket, eine Grammatikzeile jede Runde der Grammatikpunkte ihrer Gruppe, in jedem Spiel; ihr SICHER zählt von allen, gespielt oder nicht. {listeningRow} zählt die Runden in {danceOff}, {sentenceOrderRow} die in {sentenceBuilding}, einen Eintrag ab seiner ersten Runde dort. Eine Runde kann in zwei Zeilen zählen: Ein in {danceOff} gehörtes Nomen zählt unter {nounsRow} und {listeningRow}. {typingRace} zählt nicht.",
+        skill: "FERTIGKEIT",
         difficulty: "SCHWIERIGKEIT",
         prompt: "AUFGABE",
         topic: "THEMA",
@@ -1313,7 +1312,7 @@ export const de = {
         "{n, plural, one {# Eintrag sicher} other {# Einträge sicher}}",
       foot: {
         skill:
-          "Eine Wortzeile zählt jede Runde der Wörter dieser Art im Paket, eine Grammatikzeile jede Runde der Grammatikpunkte ihrer Gruppe, in jedem Spiel; ihr SICHER zählt von allen, gespielt oder nicht. HÖREN zählt die Runden in {danceOff}, SATZSTELLUNG die in {sentenceBuilding}, einen Eintrag ab seiner ersten Runde dort. Eine Runde kann in zwei Zeilen zählen: Ein in {danceOff} gehörtes Nomen zählt unter NOMEN und HÖREN. {typingRace} zählt nicht.",
+          "Eine Wortzeile zählt jede Runde der Wörter dieser Art im Paket, eine Grammatikzeile jede Runde der Grammatikpunkte ihrer Gruppe, in jedem Spiel; ihr SICHER zählt von allen, gespielt oder nicht. {listeningRow} zählt die Runden in {danceOff}, {sentenceOrderRow} die in {sentenceBuilding}, einen Eintrag ab seiner ersten Runde dort. Eine Runde kann in zwei Zeilen zählen: Ein in {danceOff} gehörtes Nomen zählt unter {nounsRow} und {listeningRow}. {typingRace} zählt nicht.",
         difficulty:
           "Die Schwierigkeit ist die Stufe des Eintrags, wie der Filter Schwierigkeit im Vokabelheft sie nennt.",
         prompt:
