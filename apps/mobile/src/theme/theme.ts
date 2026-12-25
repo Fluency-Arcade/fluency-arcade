@@ -58,13 +58,16 @@ export const colors = {
 
 /**
  * Two fonts: Pixelify Sans for short game text, Jua for every target- or
- * base-language word and anything read as sentences. A letter Jua lacks is
- * drawn by the device's own font.
+ * base-language word and anything read as sentences. The words font's file
+ * is Jua joined with the letters it lacks (accents, ¿ ¡), from the website's
+ * fill font at its size (`scripts/joinWordsFont.py`, ADR 0003); a letter
+ * neither has (kana, kanji, Chinese characters) is drawn by the device's own
+ * font.
  */
 export const fonts = {
   pixel: "PixelifySans_400Regular",
   pixelBold: "PixelifySans_700Bold",
-  words: "Jua_400Regular",
+  words: "FluencyWords",
 } as const;
 
 /** `--border`: every panel and control has a 4px edge. */
