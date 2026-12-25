@@ -47,8 +47,12 @@ test("the study hub opens word lessons, study mode, the Wordbook and the gallery
   ).toBeVisible();
   await back(page, "/study");
 
-  await card(page, en.nav.study).click();
+  await card(page, en.study.practise).click();
   await expect(page).toHaveURL("/study/session");
+  // The board has the name of the card pressed (#1344).
+  await expect(
+    page.getByRole("heading", { name: en.study.practise, level: 1 }),
+  ).toBeVisible();
   await expect(
     page.getByText(en.study.guestTitle).locator("visible=true"),
   ).toBeVisible();
@@ -80,7 +84,7 @@ test("the arrow keys move between the study hub's cards", async ({ page }) => {
 
   await lessonsCard.focus();
   await page.keyboard.press(next);
-  await expect(card(page, en.nav.study)).toBeFocused();
+  await expect(card(page, en.study.practise)).toBeFocused();
   await page.keyboard.press(next);
   await expect(card(page, en.study.wordbook)).toBeFocused();
   await page.keyboard.press(next);

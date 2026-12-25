@@ -848,6 +848,7 @@ export const de = {
     pageTitle: "Lernen",
     hubLabel: "Lernmenü",
     title: "LERNEN",
+    practise: "ÜBEN",
     sessionTitle: "LERNEN · {set}",
     flashcards: "Karteikarten",
     wordbook: "VOKABELHEFT",

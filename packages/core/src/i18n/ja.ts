@@ -840,6 +840,7 @@ export const ja = {
     pageTitle: "学習",
     hubLabel: "学習メニュー",
     title: "学習",
+    practise: "練習",
     sessionTitle: "学習・{set}",
     flashcards: "フラッシュカード",
     wordbook: "単語帳",

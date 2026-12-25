@@ -13,7 +13,7 @@ import { CHEVRON_ROWS } from "./boardArt";
 const SESSION_WIDTH = 320;
 
 /**
- * The board's screen: the top (BACK, WORDBOOK, sound, STUDY), the board
+ * The board's screen: the top (BACK, WORDBOOK, sound, PRACTISE), the board
  * scrolling if it must, and YOUR SESSION under or beside it on a tablet
  * (`panel`) or START pinned to the bottom on a phone (`pinned`).
  */
@@ -33,7 +33,7 @@ export function BoardScreen({
   return (
     <>
       <AreaHeader
-        title={t("study.title")}
+        title={t("study.practise")}
         strip={colors.player}
         back="/study"
         status={<WordbookLink />}

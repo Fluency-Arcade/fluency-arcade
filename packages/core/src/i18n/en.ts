@@ -1022,6 +1022,8 @@ export const en = {
     /** The study hub's cards, STUDY and WORDBOOK (#1220). */
     hubLabel: "Study menu",
     title: "STUDY",
+    /** The study hub's card that opens study mode's options board, and the board's title (#1344): the menu is STUDY, so its card is not. */
+    practise: "PRACTISE",
     /** A session's title strip: STUDY and the study set. */
     sessionTitle: "STUDY · {set}",
     /** The Wordbook's game filter and BY GAME rows name flashcard answers so. */
